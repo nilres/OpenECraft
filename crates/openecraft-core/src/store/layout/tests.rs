@@ -3766,3 +3766,81 @@ fn the_backup_keeps_a_linked_page() {
         assert!(!backup().files.iter().any(|f| f == name) && backup().comment.contains(name), "{name}");
     }
 }
+
+/// #1714: a page of a folder from somebody else may name a document that is a link to any file of
+/// the user; an open that took it would put it into every archive and copy.
+#[test]
+fn a_document_behind_a_link_is_read_only_when_it_is_the_one_its_name_says() {
+    let memory = fsys::MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let dir = PathBuf::from("/mem/linked-document/plant");
+    let prj = with_document();
+    let mut folder = ProjectFolder::create_in(&fs, &dir, &prj).unwrap();
+    folder.cache = CacheFor::Given(Context::new(b"secret", "build"));
+    let path = walk(&*fs, &dir.join(DOCUMENTS)).remove(0);
+    let rel = rel_path(&dir, &path);
+    // A document moved elsewhere stays readable, and in the backup.
+    let target = Path::new("/mem/linked-document/target");
+    fs.rename(&path, target).unwrap();
+    memory.link(&path, target).unwrap();
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Written);
+    assert!(folder.load().unwrap().project == prj);
+    let backup = || archive::manifest(&folder.backup_archive("2026-12-24", String::new(), zip::MAX_UNPACKED).unwrap()).unwrap();
+    assert!(backup().files.contains(&rel) && backup().comment.is_empty());
+    let (open, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Cache);
+
+    fs.write(target, b"secret outside").unwrap();
+    // From the files, from the open cache, and a drawing an open before left on disk.
+    assert!(folder.load().is_err_and(|e| e.contains(".pdf")));
+    assert!(folder.open_project(true).is_err_and(|e| e.contains(".pdf")));
+    assert!(storage::split(&open.project).is_err());
+    // Nor does the backup keep the link, whether a page names the document or not.
+    assert!(!backup().files.contains(&rel) && backup().comment.contains(&rel), "{}", backup().comment);
+}
+
+/// Links the folder `link` to `target`: a junction on Windows, which needs no right.
+fn link_folder(target: &Path, link: &Path) {
+    #[cfg(windows)]
+    assert!(std::process::Command::new("cmd").args(["/C", "mklink", "/J"]).arg(link).arg(target).output().unwrap().status.success());
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(target, link).unwrap();
+}
+
+/// `documents/`, `revisions/` or `revisions/files/` may be kept on another drive: the open and the
+/// backup take from behind the link the files that are what their names say, and no others.
+#[test]
+fn folders_of_files_named_by_their_hash_are_read_behind_a_link() {
+    let base = temp_dir("linked-stores");
+    let mut prj = with_document();
+    crate::revision::create(&mut prj, "A", "2026-12-18", "ann", "First release", false);
+    for (i, folder_at) in ["documents", "revisions", "revisions/files"].into_iter().enumerate() {
+        let (dir, moved) = (base.join(format!("plant{i}")), base.join(format!("moved{i}")));
+        let folder = ProjectFolder::create(&dir, &prj).unwrap();
+        let backup = || crate::zip::read_zip(&folder.backup_archive("2026-12-24", String::new(), zip::MAX_UNPACKED).unwrap()).unwrap();
+        let comment = |entries: &[(String, Vec<u8>)]| serde_json::from_slice::<archive::Manifest>(&entries.iter().find(|(n, _)| n == MANIFEST_FILE).unwrap().1).unwrap().comment;
+        let names = |entries: &[(String, Vec<u8>)]| entries.iter().map(|(n, _)| n.clone()).collect::<BTreeSet<String>>();
+        let before = backup();
+        assert!(names(&before).iter().any(|n| n.starts_with(folder_at)));
+        std::fs::rename(dir.join(folder_at), &moved).unwrap();
+        // With the separators of the platform (`mklink` takes no `/`).
+        link_folder(&moved, &dir.join(folder_at).components().collect::<PathBuf>());
+        let linked = backup();
+        assert_eq!(names(&linked), names(&before), "{folder_at}");
+        assert!(comment(&linked).is_empty(), "{folder_at}");
+        let loaded = folder.load().unwrap().project;
+        assert!(!loaded.revisions[0].project.is_default());
+
+        // Files that are not what they are named.
+        let own = walk(&fsys::Native, &moved).remove(0);
+        std::fs::write(&own, "secret outside").unwrap();
+        std::fs::write(moved.join("key.txt"), "secret outside").unwrap();
+        let left = backup();
+        assert!(!left.iter().any(|(_, c)| c == b"secret outside"), "{folder_at}");
+        assert!(comment(&left).contains(folder_at), "{folder_at}");
+        if folder_at == "documents" {
+            assert!(folder.load().is_err_and(|e| e.contains(".pdf")));
+        }
+    }
+    let _ = std::fs::remove_dir_all(&base);
+}

@@ -1183,14 +1183,14 @@ impl ProjectFolder {
         for path in wanted {
             let name = &path[EMBEDDED.len()..];
             // A missing file is reported by the reader (`storage::join`).
-            if let Ok(content) = fs.read(&dir.join(DOCUMENTS).join(name)) {
+            if let Ok(content) = storage::read_embedded(fs, &dir.join(DOCUMENTS).join(name)) {
                 seen.name(format!("{DOCUMENTS}/{name}"));
                 files.insert(path, content);
             }
         }
         // An embedded file a drawing on disk names and the folder lacks fails the open as it
         // fails the join of the drawing.
-        if let Some(path) = named_by_drawings.iter().find(|path| !fs.is_file(&dir.join(DOCUMENTS).join(&path[EMBEDDED.len()..]))) {
+        if let Some(path) = named_by_drawings.iter().find(|path| !storage::has_embedded(fs, &dir.join(DOCUMENTS).join(&path[EMBEDDED.len()..]))) {
             return Err(name_damaged(storage::missing_file(path)));
         }
         let (mut project, mut conversion) = storage::join(&files).map_err(name_damaged)?;
@@ -1199,7 +1199,7 @@ impl ProjectFolder {
             for (id, content) in std::mem::take(&mut drawn) {
                 for path in storage::named_embedded(&content) {
                     let name = &path[EMBEDDED.len()..];
-                    if let Ok(document) = fs.read(&dir.join(DOCUMENTS).join(name)) {
+                    if let Ok(document) = storage::read_embedded(fs, &dir.join(DOCUMENTS).join(name)) {
                         seen.name(format!("{DOCUMENTS}/{name}"));
                         files.insert(path, document);
                     }
@@ -1262,7 +1262,8 @@ impl ProjectFolder {
     /// `library/` and `history/`, the files [`ProjectFolder::archive_with`] takes, and the
     /// snapshots below `revisions/` the records name. Links are left out ([`files_beside`]) and
     /// named in the comment, except those an open reads as the project: a save writes through
-    /// them, and without them the backup would restore no whole project. A
+    /// them, and without them the backup would restore no whole project. Of the files named by the
+    /// hash of their content (`documents/`, `revisions/`) these are the links that hold it. A
     /// folder larger than an archive can be read back with (`limit` bytes,
     /// `zip::MAX_UNPACKED`) gets no backup.
     fn backup_archive(&self, today: &str, keep_until: String, limit: usize) -> Result<Vec<u8>, String> {
@@ -1270,9 +1271,15 @@ impl ProjectFolder {
         let manifest_name = self.manifest_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         let project = |rel: &str| {
             let row = (rel.starts_with("pages/") || rel.starts_with("data/")) && rel.ends_with(".json");
-            row || library::is_file(rel) || rel.strip_prefix("documents/").is_some_and(storage::is_embedded_name)
+            let document = || rel.starts_with("documents/") && storage::has_embedded(fs, &dir.join(rel));
+            row || library::is_file(rel) || document() || snapshots::holds_its_hash(fs, dir, rel)
         };
-        let (beside, mut left_out) = files_beside(fs, dir, &["pages", "data", DOCUMENTS, MODELS, LIBRARY, "history", snapshots::DIR], &|rel| !volatile(rel), &project);
+        let mut tops = vec!["pages", "data", DOCUMENTS, MODELS, LIBRARY, "history", snapshots::DIR];
+        // An open reads the snapshots also when only the folder of their files is a link.
+        if fs.link_target(&dir.join(snapshots::STORE)).is_some() {
+            tops.push(snapshots::STORE);
+        }
+        let (beside, mut left_out) = files_beside(fs, dir, &tops, &|rel| !volatile(rel) && rel != snapshots::STORE, &project);
         let mut paths = Vec::new();
         for name in [manifest_name.as_str(), INDEX_FILE, ".gitattributes", ".gitignore"] {
             let path = dir.join(name);
@@ -2092,7 +2099,7 @@ fn files_beside(fs: &dyn FileSystem, dir: &Path, tops: &[&str], takes: &dyn Fn(&
             if !takes(&rel) {
                 continue;
             }
-            if project(&rel) || !(linked || stat.is_link) {
+            if !(linked || stat.is_link) || project(&rel) {
                 files.push((rel, path));
                 continue;
             }
