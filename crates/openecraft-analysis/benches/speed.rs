@@ -49,11 +49,12 @@ use std::time::Instant;
 /// [`SIZES`] (roadmap 1.1, decision D-R8). The 500-page limits are the time measured ×1.5 (at
 /// least 1 ms): on a CI machine (the largest of the nightly runs of 2026-12-07 to 12-10, at 1,000
 /// pages), and those of the `scale` projects lowered to the time measured on them on 2026-12-25
-/// (Windows, i7-12700, release) where that is less; the others the wide margins from before. The
-/// 2,000- and 5,000-page limits are the time measured there on 2026-12-25 (the larger of two runs,
-/// one run each at 5,000 pages) ×1.5 where that is less than the margin before; the cases over their
-/// limit kept it (page drawn and switched, full checks at 5,000 pages), and so did the edit frame
-/// with the analysis inline at 5,000 pages, whose one run took 0.5 s against 40 s at 2,000 pages.
+/// (Windows, i7-12700, release) where that is less, until the first times of CI replace them; the others the wide margins from before.
+/// The 2,000- and 5,000-page limits are the time measured there on 2026-12-25 (the larger of two runs,
+/// one run each at 5,000 pages) ×1.5 where that is less than the margin before, until the first times of
+/// CI replace them too; the cases over their limit kept it (page drawn and switched, full checks at 5,000
+/// pages), and so did the edit frame with the analysis inline at 5,000 pages, whose one run took 0.5 s
+/// against 40 s at 2,000 pages.
 /// Limits are only ever lowered, to the newly measured time ×1.5 as work lands, never raised to
 /// make a change pass (`docs/architecture/speed.md`); a case without a measurement yet keeps its margin.
 struct Budget {

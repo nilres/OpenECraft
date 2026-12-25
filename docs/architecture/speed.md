@@ -20,7 +20,7 @@ cost, the most expensive first; until then they run as a background job after an
 **How the budgets are held.** The 500-page benchmark runs on every push (`bench` in `ci.yml`) and in the merge
 train's gates; the 2,000- and 5,000-page ones run nightly (`bench.yml`) and report their times against the budgets
 above in the summary of the run. The limits (`limit_ms` in `crates/openecraft-analysis/benches/speed.rs`) start at the
-time measured on CI plus half (a case not timed there yet keeps a wide margin) and are lowered as work lands (a
+time measured on CI plus half (those of the `scale` projects come from a desktop with 20 threads until CI has timed them: the first times of CI replace them, which is no raise; a case not timed at all keeps a wide margin) and are lowered as work lands (a
 ratchet), never raised to make a change pass; the edit benchmark goes through the operations and their change sets and
 includes the checks, as an edit in the editor does. Memory is measured beside time: on tablets and phones memory, not time, is the limit, and
 pages on demand (3.3, 3.27) keep only the engineering content and the shown pages in memory.
@@ -38,7 +38,7 @@ nobody records (`Draw::links`); harness order and chained order tried every pair
 net. Measured again the same day: full checks 2.1 s, edit frame 56 ms on the worker and 1.9 s inline, open
 245 ms. The own edit took 53 to 57 ms: its cable glands built the netlist twice after every edit of a page; now
 an edit of pages that leaves every net a cable core can be on as it was, told from the pages alone
-(`netlist::same_cored`), builds none, and the own edit takes 1.7 ms (2.2 ms on a page with a cable). The save of the project folder is near its limit
+(`netlist::same_cored`), builds none, and the own edit takes 1.7 ms (2.2 ms on a page with a cable) and the edit frame 7.4 ms on the worker. The save of the project folder is near its limit
 (577 to 638 ms against 600, writing the files).
 
 The 2,000- and 5,000-page runs were first measured on 2026-12-25 (same machine, other builds running). Two costs grew
