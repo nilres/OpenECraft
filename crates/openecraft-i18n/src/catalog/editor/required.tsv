@@ -2945,10 +2945,10 @@ Plug in card	Karte stecken	Insérer une carte	Insertar tarjeta
 Plugin commands	Plugin-Befehle	Commandes de plugin	Comandos de plugin
 Plugin folder	Plugin-Ordner	Dossier des plugins	Carpeta de plugins
 Plugin panes	Plugin-Fenster	Panneaux de plugin	Paneles de plugin
-Plugin {} loaded	Plugin {} geladen	Plugin {} chargé	Plugin {} cargado
 Plugin {} is uninstalled	Das Plugin {} ist deinstalliert	Le plugin {} est désinstallé	El plugin {} está desinstalado
 Plugin {} is up to date	Das Plugin {} ist aktuell	Le plugin {} est à jour	El plugin {} está actualizado
 Plugin {} is updated to {}	Das Plugin {} ist auf {} aktualisiert	Le plugin {} est mis à jour vers {}	El plugin {} se ha actualizado a {}
+Plugin {} loaded	Plugin {} geladen	Plugin {} chargé	Plugin {} cargado
 Plugin {} {} is installed. It is loaded at the next start, or now with Load plugin.	Das Plugin {} {} ist installiert. Es wird beim nächsten Start geladen oder jetzt mit „Plugin laden“.	Le plugin {} {} est installé. Il est chargé au prochain démarrage, ou maintenant avec « Charger le plugin ».	El plugin {} {} está instalado. Se carga en el próximo inicio, o ahora con «Cargar plugin».
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Plugins fügen Befehle, Prüfungen, Berichte und Exporte hinzu. Externe Plugins werden aus den Ordnern der Umgebungsvariable {} geladen (ein Unterordner mit einer plugin.json je Plugin).	Les plugins ajoutent des commandes, des vérifications, des rapports et des exports. Les plugins externes sont chargés depuis les dossiers de la variable d'environnement {} (un sous-dossier avec un plugin.json par plugin).	Los plugins añaden comandos, comprobaciones, informes y exportaciones. Los plugins externos se cargan desde las carpetas de la variable de entorno {} (una subcarpeta con un plugin.json por plugin).
 Plus and minus leads from the modules to the inverter	Plus- und Minusleitung von den Modulen zum Wechselrichter	Câbles plus et moins des modules à l'onduleur	Cables positivo y negativo de los módulos al inversor
