@@ -142,6 +142,7 @@ Actuators on the door	Bedieningselementen in de deur
 Add a command	Een opdracht toevoegen
 Add a level	Niveau toevoegen
 Add a spare terminal	Reserveklem toevoegen
+Add a standard	Norm toevoegen
 Add a target language to translate the project texts.	Voeg een doeltaal toe om de projectteksten te vertalen.
 Add an AI service	AI-dienst toevoegen
 Add control point	Steunpunt toevoegen
@@ -238,6 +239,7 @@ An archive (.oecz) is a ZIP file with the project, a manifest and the embedded d
 An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Een schatting voor het dimensioneren van ventilatoren en koelaggregaten (lineaire warmtebalans), niet de verificatie van de temperatuurstijging volgens IEC 61439-1, 10.10
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Een ingang of uitgang blijft zoals hij is ingesteld totdat hij wordt vrijgegeven, ook met een klik op zijn symbool op de pagina; een variabele van het programma wordt één keer geschreven.
 An interruption point can have its own in its property Cross reference text	Een onderbrekingspunt kan een eigen tekst hebben in zijn eigenschap Kruisverwijzingstekst
+An item is taken from the first standard that has it, down to General. Drag a standard to reorder the list.	Een item komt uit de eerste norm die het heeft, tot aan General. Sleep een norm om de lijst te herschikken.
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Een oude tekening als grafiek op een nieuwe schemapagina (lijnen, bogen, teksten, blokken)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Een open elektrische CAE-editor in de geest van EPLAN Electric P8.
 Another gesture for the same function	Nog een gebaar voor dezelfde functie
@@ -271,6 +273,7 @@ Arrow at the end	Pijl aan het eind
 Arrow at the start	Pijl aan het begin
 As a click on the page: a switch changes over, a push button is pressed for a moment	Zoals een klik op de pagina: een schakelaar schakelt om, een drukknop wordt kort ingedrukt
 As defined by the check	Zoals gedefinieerd door de controle
+As files beside the drawing	Als bestanden naast de tekening
 As in the project	Zoals in het project
 As set all year	Zoals het hele jaar ingesteld
 As set for the device	Zoals ingesteld voor het apparaat
@@ -361,6 +364,7 @@ Boundary	Grens
 Boxes	Dozen
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Uitschakelvermogen ten opzichte van de kortsluitstroom bij elk beveiligingsapparaat van het net, uitschakeling bij de laagste foutstroom aan het einde van de stroomkring, kortsluitvastheid van de kabels en selectiviteit met het voorgeschakelde apparaat.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Brug: vier draden; de verbinding komt aan één zijde binnen en gaat naar de drie andere, eerst de tegenoverliggende
+Bring forward	Naar voren
 Bring to front	Naar voorgrond
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Haalt de vensters van de deelvensters naar de monitor van het hoofdvenster (nadat een monitor is losgekoppeld)
 Build {}	Build {}
@@ -381,6 +385,8 @@ Busbar systems in the duct and rail totals	Stroomrailsystemen in de totalen van 
 By placement: the end placed first	Op plaatsing: het eerst geplaatste uiteinde
 By tag order: the end whose device tag comes first	Op volgorde van codes: het uiteinde waarvan de apparaatcode eerst komt
 Byte order mark	Bytevolgordemarkering (BOM)
+CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD-programma's tonen een kader in plaats van een afbeelding, OpenECraft leest de afbeelding weer in
+CAD programs show the pictures and can move them	CAD-programma's tonen de afbeeldingen en kunnen ze verplaatsen
 CCF	CCF
 CSV or Excel	CSV of Excel
 CSV or JSON from another system; known numbers are updated	CSV of JSON uit een ander systeem; bekende nummers worden bijgewerkt
@@ -409,6 +415,8 @@ Card	Kaart
 Cards without station: {}	Kaarten zonder station: {}
 Cell temperatures of the strings	Celtemperaturen van de strings
 Centre	Midden
+Centre on horizontal axis	Centreren op horizontale as
+Centre on vertical axis	Centreren op verticale as
 Chain: outgoing points to the next page, incoming points to the previous one	Keten: uitgaande punten naar de volgende pagina, inkomende naar de vorige
 Change project properties of the selected projects	Projecteigenschappen van de geselecteerde projecten wijzigen
 Change request	Wijzigingsverzoek
@@ -462,6 +470,7 @@ Choices	Keuzes
 Choices (separated by commas)	Keuzes (gescheiden door komma's)
 Choose	Kiezen
 Choose a cabinet first: mounting planes divide its inside.	Kies eerst een kast: montagevlakken verdelen het inwendige ervan.
+Choose a fill first: a shape without a fill needs its outline	Kies eerst een vulling: een vorm zonder vulling heeft zijn omtrek nodig
 Choose a model of the service	Kies een model van de dienst
 Choose a revision, a checkpoint or a project file to compare the project with.	Kies een revisie, een controlepunt of een projectbestand om het project mee te vergelijken.
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
@@ -506,6 +515,7 @@ Click start and end point	Klik op begin- en eindpunt
 Click start and end point, then a point on the arc	Klik op begin- en eindpunt en daarna op een punt op de boog
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Klik op het middelpunt, het beginpunt en het eindpunt van de sector (tegen de klok in) · Esc of rechtsklik om te beëindigen
 Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	Klik op de hoekpunten; dubbelklik, Enter of rechtermuisklik beëindigt de lijn, een klik op het eerste punt sluit haar
+Click the corner points; double click, Enter, right click or a click on its first point closes the polygon	Klik op de hoekpunten; dubbelklik, Enter, rechtsklik of een klik op het eerste punt sluit de veelhoek
 Click the corners of a machine or building, double-click to finish	Klik op de hoeken van een machine of gebouw, dubbelklik om te voltooien
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klik op de hoeken van de perceelgrens · klik op de eerste, dubbelklik of Enter: sluiten · Backspace: terug · Esc: stoppen
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klik op de uiteinden van de binnenwanden; elke klik begint de volgende, uiteinden bij een wand klikken daarop vast. Esc, Enter of een dubbelklik beëindigt de reeks, nogmaals Esc het gereedschap.
@@ -548,10 +558,10 @@ Close door	Deur sluiten
 Close page tab	Paginatabblad sluiten
 Close project	Project sluiten
 Close shared project	Gedeeld project sluiten
-Closed / filled	Gesloten / gevuld
 Closed arrow	Gesloten pijl
 Closed curve	Gesloten kromme
 Closed segment	Afgesloten segment
+Closed shape	Gesloten vorm
 Closed {} on the project server	{} gesloten op de projectserver
 Closes OpenECraft, installs the downloaded update and starts it again	Sluit OpenECraft, installeert de gedownloade update en start het opnieuw
 Closes the project, asking to save unsaved changes, and shows the welcome page	Sluit het project, vraagt om niet-opgeslagen wijzigingen op te slaan en toont de startpagina
@@ -730,7 +740,6 @@ Daylight of the plot	Daglicht van het perceel
 Daylight over the year	Daglicht over het jaar
 Dead	Spanningsloos
 Decimals	Decimalen
-Default	Standaard
 Default ({})	Standaard ({})
 Default for new projects	Standaard voor nieuwe projecten
 Default label	Standaardlabel
@@ -747,9 +756,7 @@ Delete air-termination rod	Opvangstaaf verwijderen
 Delete cable (its wires are removed from it)	Kabel verwijderen (de draden worden eruit verwijderd)
 Delete comment	Opmerking verwijderen
 Delete completely	Volledig verwijderen
-Delete connection point	Aansluitpunt verwijderen
 Delete earth electrode	Aardelektrode verwijderen
-Delete element	Element verwijderen
 Delete enclosure	Behuizing verwijderen
 Delete enclosure {} with everything placed in it?	Behuizing {} verwijderen met alles wat erin geplaatst is?
 Delete group	Groep verwijderen
@@ -1004,6 +1011,10 @@ Enter a user name: other users see it on your locks.	Voer een gebruikersnaam in:
 Enter coordinates	Coördinaten invoeren
 Enter coordinates…	Coördinaten invoeren…
 Entry	Item
+Equal centre distances horizontally	Gelijke hartafstand horizontaal
+Equal centre distances vertically	Gelijke hartafstand verticaal
+Equal gaps horizontally	Gelijke tussenruimte horizontaal
+Equal gaps vertically	Gelijke tussenruimte verticaal
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Geschatte luchttemperatuur voor de montageplaat (verliesvermogen van de apparaten, klimaat)
 Estimated from the luminous flux of its part	Geschat uit de lichtstroom van zijn artikel
@@ -1077,8 +1088,11 @@ File of another system (connector)	Bestand van een ander systeem (connector)
 File {}	Bestand {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Bestanden van andere systemen (CSV, JSON, KiCad, FreeCAD)
 Fill	Vullen
+Fill and stroke	Vulling en streek
+Fill:	Vulling:
 Filled	Gevuld
 Filled arrow	Gevulde pijl
+Filter by kind, key or standard	Filteren op soort, sleutel of norm
 Filter…	Filter…
 Find	Zoeken
 Find a command	Een opdracht zoeken
@@ -1092,6 +1106,7 @@ Fine	Fijn
 Finish a wire, polyline, polygon or wall	Een draad, polylijn, veelhoek of wand afronden
 Finish or cancel the drawing, then back to selecting	Tekenen afronden of annuleren, daarna terug naar selecteren
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Voltooide wijzigingen van een project dat van de projectserver is geopend, worden daar vanzelf opgeslagen; lopende invoer wordt opgeslagen zodra die is voltooid. Vergrendelingen blijven behouden. Opslaan (Ctrl+S) slaat nog steeds direct op.
+First of the list	Eerste van de lijst
 First row	Eerste rij
 First value	Eerste waarde
 Fit all plastic covers	Alle kunststof afdekkingen aanbrengen
@@ -1127,6 +1142,7 @@ Formula	Formule
 Formulas	Formules
 Form…	Formulier…
 Forward	Rechtsom
+Found in	Gevonden in
 Frame of all pages that do not choose one	Kader van alle pagina's die er geen kiezen
 Free air	Vrij in de lucht
 Free air factor	Factor vrij in de lucht
@@ -1344,6 +1360,7 @@ In development: not released yet	In ontwikkeling: nog niet uitgebracht
 In emergency operation	In noodbedrijf
 In every section counting starts again after the section number (2.3.1).	In elke sectie begint de telling opnieuw na het sectienummer (2.3.1).
 In half of the hours	In de helft van de uren
+In one file with placeholders	In één bestand met plaatshouders
 In review	In beoordeling
 In strip order; PE and other non-numeric terminals keep their designation	In volgorde van de klemmenstrook; PE en andere niet-numerieke klemmen behouden hun benaming
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	In de browser werken alleen diensten die aanvragen van webpagina's toestaan (Anthropic doet dat; stel voor Ollama OLLAMA_ORIGINS in).
@@ -1409,6 +1426,8 @@ Items, devices, placements, connections, wires and documents in one JSON file fo
 Its label, function text and properties are those of the function; editing them here changes the function.	Label, functietekst en eigenschappen zijn die van de functie; hier wijzigen wijzigt de functie.
 Its middle band is half as wide; a wider route is an open area or several routes	Zijn middenband is half zo breed; een bredere route is een open ruimte of meerdere routes
 Its middle in the floor plan of the room	Zijn midden in de plattegrond van de ruimte
+Its newer items are offered	De nieuwere items worden aangeboden
+Its newer items are taken without asking	De nieuwere items worden zonder vragen overgenomen
 Its pages and subsections go to the section above	De pagina's en subsecties gaan naar de bovenliggende sectie
 Its pages replace the pages taken out	De pagina's ervan vervangen de afgesplitste pagina's
 Its wires take their values from the potential or the project default again	De draden ervan nemen hun waarden weer over van de potentiaal of de projectstandaard
@@ -1521,6 +1540,7 @@ Linked file	Gekoppeld bestand
 Linked to this request	Gekoppeld aan dit verzoek
 Links between buildings	Verbindingen tussen gebouwen
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Koppelt magneetventielen aan de spoel met hetzelfde nummer (-QM3 › -MB3) en kopieert functieteksten
+List for	Lijst voor
 List projects	Projecten weergeven
 Listening on {}	Luistert op {}
 Live	Onder spanning
@@ -1750,6 +1770,7 @@ New scheme	Nieuw schema
 New section	Nieuwe sectie
 New shaft	Nieuwe schacht
 New stair	Nieuwe trap
+New standard, e.g. acme	Nieuwe norm, bijv. acme
 New sub-page	Nieuwe subpagina
 New subsection	Nieuwe subsectie
 New swing frame	Nieuw zwenkframe
@@ -1994,6 +2015,7 @@ Optional	Optioneel
 Options	Opties
 Orbit direction	Draairichting
 Orbit the 3D view	De 3D-weergave draaien
+Order	Volgorde
 Ordinary cable	Gewone kabel
 Origin	Herkomst
 Origin of the plant	Oorsprong van de installatie
@@ -2119,8 +2141,10 @@ Pick a room in the lighting view first	Kies eerst een ruimte in de verlichtingsw
 Pick a room or a luminaire in the lighting view	Kies een ruimte of een armatuur in de verlichtingsweergave
 Picks it in the lighting view	Kiest het in de verlichtingsweergave
 Picture of	Afbeelding van
+Pictures of the symbol	Afbeeldingen van het symbool
 Pie of a circle: centre, start point and end point	Cirkelsector: middelpunt, beginpunt en eindpunt
 Pin to the top of the list	Bovenaan de lijst vastmaken
+Pin to {}	Vastzetten op {}
 Pin-out	Pinbezetting
 Pinned at the project's revision	Vastgezet op de revisie van het project
 Pipe run	Leidingtracé
@@ -2188,7 +2212,6 @@ Points	Punten
 Points of the centre line	Punten van de hartlijn
 Polygon	Veelhoek
 Polyline	Polylijn
-Polyline / rectangle	Polylijn / rechthoek
 Port	Poort
 Port A	Poort A
 Port B	Poort B
@@ -2334,6 +2357,7 @@ Release without saving	Vrijgeven zonder opslaan
 Release: lock all pages	Vrijgeven: alle pagina's vergrendelen
 Released on {}	Uitgebracht op {}
 Released page – read only	Vrijgegeven pagina – alleen-lezen
+Released pages drawn otherwise now: {}	Vrijgegeven pagina's die nu anders worden getekend: {}
 Released pages in it keep their names	Vrijgegeven pagina's erin behouden hun naam
 Released pages keep their name.	Vrijgegeven pagina's behouden hun naam.
 Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Vrijgegeven revisies, controlepunten, opmerkingen, markeringen, goedkeuringen en wijzigingsverzoeken van het origineel. Zonder deze begint de kopie als een nieuw project.
@@ -2370,6 +2394,7 @@ Remove {}	{} verwijderen
 Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	{} uit de browser verwijderen? De kopie die daar wordt bewaard, wordt verwijderd met de wijzigingen erin; dit kan niet ongedaan worden gemaakt.
 Remove {} old marks	{} oude markeringen verwijderen
 Removes the definitions no page or device uses	Verwijdert de definities die door geen enkele pagina of geen enkel apparaat worden gebruikt
+Removes the list of this kind: its items are looked up in the project's list again	Verwijdert de lijst van deze soort: de items worden weer in de lijst van het project gezocht
 Removes the mounting plane with everything mounted on it	Verwijdert het montagevlak met alles wat erop gemonteerd is
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
 Removes the point	Verwijdert het punt
@@ -2649,6 +2674,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicircle	Halve cirkel
 Semicolon	Puntkomma
 Send	Verzenden
+Send backward	Naar achteren
 Send to back	Naar achtergrond
 Separator	Afscheider
 Separator text	Scheidingstekst
@@ -2818,6 +2844,7 @@ Standard form of the report	Standaardformulier van het rapport
 Standard size	Standaardformaat
 Standard symbols	Standaardsymbolen
 Standard workspaces	Standaardwerkruimten
+Standards of the project, first match first: {}	Normen van het project, eerste treffer eerst: {}
 Standing	Staand
 Standoff height	Afstandshoogte
 Star a command in Plugin commands to pin it here	Markeer een opdracht met de ster in Pluginopdrachten om hem hier vast te zetten
@@ -2852,6 +2879,7 @@ Strip along the walls that is no part of the working plane	Strook langs de wande
 Strip on the rail	Strook op de rail
 Strip {} mm	Strippen {} mm
 Strips / plugs	Stroken / stekkers
+Stroke:	Streek:
 Structure (IEC 81346)	Structuur (IEC 81346)
 Structure (function / location)…	Structuur (functie / locatie)…
 Structure box	Structuurkader
@@ -2907,7 +2935,6 @@ Symbols, macros, devices and unplaced functions: search, favorites, recently use
 Synchronize	Synchroniseren
 Synchronize function texts	Functieteksten synchroniseren
 Synchronize project parts from database	Projectartikelen synchroniseren vanuit de database
-T Text	T Tekst
 T-connections	T-verbindingen
 Tab	Tab
 Table import failed: {}	Tabel importeren mislukt: {}
@@ -2918,6 +2945,7 @@ Take off all plastic covers	Alle kunststof afdekkingen afnemen
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	De kunststof afdekkingen van alle velden van de veldrasters van elke kast eraf halen: de frames, de rails en de bedrading erachter zijn te zien; opnieuw om ze allemaal terug te plaatsen
 Take out a subproject	Deelproject afsplitsen
 Take out of the building	Uit het gebouw halen
+Take out of the list (its items stay)	Uit de lijst halen (de items blijven)
 Take out {} pages…	{} pagina's afsplitsen…
 Take over again	Opnieuw overnemen
 Take over cut lengths	Snijlengten overnemen
@@ -3078,6 +3106,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Het geopende project is een lokale herstelkopie. De wijzigingen ervan zijn niet op de projectserver opgeslagen; voordat het gedeelde project opent, beslist u of u ze lokaal opslaat of verwerpt.
 The open project keeps its own number of undo steps: {}	Het geopende project heeft een eigen aantal ongedaanmaakstappen: {}
 The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Het geopende symbool bevat objecten: de tekening als nieuw symbool importeren of aan het geopende symbool toevoegen?
+The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	De geordende normen waarin de bibliotheekitems van het project worden gezocht, de lijsten van afzonderlijke soorten en elk item met zijn norm en vastzetting
 The page belongs to a switched-off option – read only	De pagina hoort bij een uitgeschakelde optie – alleen-lezen
 The page has changed	De pagina is gewijzigd
 The page keeps this grid size; the other pages use yours	De pagina bewaart deze rastergrootte; de andere pagina's gebruiken die van jou
@@ -3134,6 +3163,7 @@ The project of the last session is now kept in the browser's file system.	Het pr
 The project server does not answer: changes are not saved on it until the connection is back	De projectserver antwoordt niet: wijzigingen worden daar pas opgeslagen als de verbinding terug is
 The project server has confirmed no save of this session yet	De projectserver heeft nog geen opslag van deze sessie bevestigd
 The project server {} could not open {}.	De projectserver {} kon {} niet openen.
+The project's list; a change here gives the kind a list of its own.	De lijst van het project; een wijziging hier geeft de soort een eigen lijst.
 The project's own page templates as a file	De eigen paginasjablonen van het project als bestand
 The project's own title blocks	De eigen titelblokken van het project
 The project's own title blocks and report schemes	De eigen titelblokken en rapportschema's van het project
@@ -3246,6 +3276,7 @@ Title blocks, plot frames and page templates	Titelblokken, plotkaders en paginas
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Titelblokken, rapportschema's en plotkaders die alle projecten op de onderdelenserver delen (Onderdelen › Onderdelenserver)
 Title or standard, e.g. VDE 0100-600	Titel of norm, bijv. VDE 0100-600
 To do	Te doen
+To the element selected first	Ten opzichte van het eerst gekozen element
 Toggle corner direction while drawing wires	Hoekrichting wisselen bij het tekenen van draden
 Toggle routing around symbols (wire tool)	Routering om symbolen aan / uit (draadgereedschap)
 Too bright	Te helder
@@ -3314,6 +3345,7 @@ Use as my default	Als mijn standaard gebruiken
 Use as project default	Als projectstandaard gebruiken
 Use for all pages	Voor alle pagina's gebruiken
 Use key	Sleutel gebruiken
+Use the project's list	Lijst van het project gebruiken
 Use the title bar of the system	Titelbalk van het systeem gebruiken
 Used	Gebruikt
 Used by {} pages	Gebruikt door {} pagina's
@@ -3493,11 +3525,13 @@ Zoom in in the 3D view (held)	Inzoomen in de 3D-weergave (ingedrukt houden)
 Zoom out in the 3D view (held)	Uitzoomen in de 3D-weergave (ingedrukt houden)
 all	alle
 all cards	alle kaarten
+all kinds without a list of their own	alle soorten zonder eigen lijst
 all lines	alle regels
 all, or e.g. -X*, -W1	alle, of bijv. -X*, -W1
 all, or e.g. K, Q	alle, of bijv. K, Q
 along z	langs z
 always	altijd
+always last	altijd als laatste
 any	willekeurig
 both ends	beide einden
 built-in	ingebouwd
@@ -3564,6 +3598,7 @@ no electrical data of the module	geen elektrische gegevens van de module
 no rooms	geen ruimten
 no valid levels	geen geldige verdiepingen
 no wires	geen draden
+none (pinned to {})	geen (vastgezet op {})
 not defined	niet gedefinieerd
 not in the P&ID	niet in het P&ID
 not in the library	niet in de bibliotheek
@@ -3624,6 +3659,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (locked by {})	{} (vergrendeld door {})
 {} (no such device)	{} (apparaat bestaat niet)
 {} (not placed in the layout)	{} (niet in de opbouw geplaatst)
+{} (own list)	{} (eigen lijst)
+{} (pinned to {}, which does not have it)	{} (vastgezet op {}, die het niet heeft)
+{} (pinned)	{} (vastgezet)
 {} (profile of the standard {})	{} (profiel van norm {})
 {} (project server, revision {})	{} (projectserver, revisie {})
 {} (revision {})	{} (revisie {})
@@ -3642,6 +3680,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} addresses changed	{} adressen gewijzigd
 {} air-termination rods	{} opvangstaven
 {} already exists on the project server.	{} bestaat al op de projectserver.
+{} and the shipped symbols	{} en de meegeleverde symbolen
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} zijn geen projectbestanden: zet een projectbestand (.oec, .oecz) neer om het te openen; een map opent met Bestand › Openen
 {} are not projects: drop a project file or folder to open one	{} zijn geen projecten: zet een projectbestand of -map neer om het te openen
 {} at {}, {}	{} om {}, {}
@@ -3849,6 +3888,9 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} wires, {} – {} mm	{} draden, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} loopt via zijn steunpunten: {} mm
 {} {} of building {}	{} {} van gebouw {}
+{} {}: {} instead of {}	{} {}: {} in plaats van {}
+{} {}: {} instead of {}, in the report blocks {}	{} {}: {} in plaats van {}, in de rapportblokken {}
+{} {}: {} instead of {}, on the pages {}	{} {}: {} in plaats van {}, op de pagina's {}
 {} °C (max. {} °C)	{} °C (max. {} °C)
 {} °C (max.)	{} °C (max.)
 {} × {} = {}, {}	{} × {} = {}, {}
@@ -3880,10 +3922,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} slots, ports {}	{}: {} slots, poorten {}
 {}: {} terminals renumbered	{}: {} klemmen opnieuw genummerd
 {}: {} wires, {} m wire in total	{}: {} draden, in totaal {} m draad
-— Line	— Lijn
-• Connection point	• Aansluitpunt
-○ Circle	○ Cirkel
-☐ Rect	☐ Rechthoek
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Conflicten: sinds de laatste export gewijzigd in het project en in het andere systeem; aangevinkte conflicten worden overschreven
 ⚠ conflict	⚠ conflict
 ✔ All items are mounted.	✔ Alle elementen zijn gemonteerd.
@@ -3901,7 +3939,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ➕ QR code	➕ QR-code
 ➕ Rectangle	➕ Rechthoek
 ➕ Text	➕ Tekst
-⬉ Select	⬉ Selecteren
 🌐 Parts server	🌐 Artikelserver
 📁 Project parts ({})	📁 Projectartikelen ({})
 📊 Fluid netlist	📊 Fluïdumnetlijst
