@@ -10,7 +10,7 @@ use crate::remote::{Link, Remote};
 use crate::server_save::{Settings, State};
 use crate::session::Session;
 use egui::RichText;
-use openecraft_core::collab::{restore, valid_name, CopySource, Grant, Kept, KeptReason, ProjectMeta, ProjectRight, Right, Subject, Target};
+use openecraft_core::collab::{restore, valid_name, CopySource, Grant, Kept, KeptReason, ProjectMeta, ProjectRight, Right, Shared, Subject, Target};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_parts::date_time_from_unix;
 use openecraft_i18n::{tr, tr_fmt};
@@ -841,5 +841,28 @@ fn access_section(remote: &mut Remote, ui: &mut egui::Ui) {
     if reload {
         remote.access = None;
         remote.load_access();
+    }
+}
+
+/// Text and colour of a page's lock in the page list.
+pub fn page_lock_mark(shared: Option<&Shared>, id: u64) -> Option<(String, egui::Color32)> {
+    let sh = shared?;
+    if let Some(l) = sh.holder(Target::Page(id)) {
+        return Some((format!("🔒 {}", l.user), crate::style::lock()));
+    }
+    sh.owns(Target::Page(id)).then(|| ("✏".to_string(), crate::style::ok()))
+}
+
+/// Context menu entries of a page in the page list: the target to lock, or to
+/// save and release (true).
+pub fn page_lock_menu(shared: Option<&Shared>, ui: &mut egui::Ui, id: u64) -> Option<(Target, bool)> {
+    let sh = shared?;
+    let target = Target::Page(id);
+    if sh.owns(target) {
+        ui.button(tr("Save and release page")).clicked().then_some((target, true))
+    } else if sh.holder(target).is_none() {
+        ui.button(tr("Lock page")).clicked().then_some((target, false))
+    } else {
+        None
     }
 }
