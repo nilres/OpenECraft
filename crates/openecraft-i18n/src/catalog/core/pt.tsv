@@ -104,6 +104,10 @@ Alarm limit H	Limite de alarme H
 Alarm limit HH	Limite de alarme HH
 Alarm limit L	Limite de alarme L
 Alarm limit LL	Limite de alarme LL
+Align bottom	Alinhar abaixo
+Align left	Alinhar à esquerda
+Align right	Alinhar à direita
+Align top	Alinhar acima
 All aspects (with product)	Todos os aspectos (com produto)
 All devices of page {} are in the schematic already	Todos os dispositivos da página {} já estão no esquema elétrico
 All symbols of the library instead of those the project uses	Todos os símbolos da biblioteca em vez dos que o projeto usa
@@ -273,6 +277,8 @@ Capacitor, polarized	Capacitor, polarizado
 Category tree of the part browser	Árvore de categorias do navegador de peças
 Ceiling	Teto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U média), {} °C (U mín.)
+Centre horizontally	Centralizar horizontalmente
+Centre vertically	Centralizar verticalmente
 Centrifugal pump	Bomba centrífuga
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Alterado na pasta do projeto por outro programa e também no projeto aberto: {}{}. Salve o projeto com outro nome, ou abra-o novamente e repita as alterações
 Changed since mounted	Alterado desde a montagem
@@ -840,7 +846,6 @@ Generic digital module 8 inputs / 8 outputs	Módulo digital genérico 8 entradas
 Generic digital output module 16 channels	Módulo de saída digital genérico 16 canais
 Generic digital output module 8 channels	Módulo de saída digital genérico 8 canais
 Generic function	Função genérica
-Geometry	Geometria
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	O ofuscamento não é avaliado: uma luminária tem uma área luminosa acima de 1,5 m², maior do que aquela para a qual a avaliação foi feita
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	O ofuscamento não é avaliado: uma luminária tem uma área luminosa abaixo de 0,005 m², menor do que aquela para a qual a avaliação foi feita
 Glare is not rated: a luminaire lights the room by way of the ceiling	O ofuscamento não é avaliado: uma luminária ilumina a sala por meio do teto
@@ -1016,7 +1021,6 @@ Item number {} of function definition {} names {} connection points, the definit
 Item number {} of symbol {} does not fit the numbering scheme of symbols	O número de item {} do símbolo {} não se ajusta ao esquema de numeração dos símbolos
 Item number {} of symbol {} names {} connection points, the symbol has {}	O número de item {} do símbolo {} indica {} pontos de conexão, o símbolo tem {}
 Item numbers of the project's symbols and function definitions	Números de item dos símbolos e definições de função do projeto
-Items	Itens
 Items from standards further down the list	Itens de normas mais abaixo na lista
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
@@ -1118,7 +1122,6 @@ MTTFd	MTTFd
 Machine (example identifiers)	Máquina (identificadores de exemplo)
 Machine frame	Estrutura da máquina
 Machine number	Número da máquina
-Macro	Macro
 Macro {} has no variant {}	A macro {} não tem a variante {}
 Magnetic sensor	Sensor magnético
 Magnetic trip current	Corrente de disparo magnético
@@ -1825,7 +1828,6 @@ Report kind	Tipo de relatório
 Report pages	Páginas de relatório
 Report scheme {} comes from standard {}, further down the list than {}	O esquema de relatório {} vem da norma {}, mais abaixo na lista que {}
 Report {} is not available: the plugin that provides it is not loaded	O relatório {} não está disponível: o plugin que o fornece não está carregado
-Representation types	Tipos de representação
 Residual current circuit breaker 1-pole + N (RCBO)	Disjuntor DR unipolar + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Disjuntor DR bipolar (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Disjuntor DR tripolar + N (RCBO)
@@ -2503,10 +2505,8 @@ Unknown handle: {}	Ponto de fixação desconhecido: {}
 Unknown job {}	Ordem desconhecida {}
 Unknown kind of furniture: {}	Tipo de mobília desconhecido: {}
 Unknown letter-code class: {}	Classe do código de letras desconhecida: {}
-Unknown macro	Macro desconhecida
 Unknown mounting point: {}	Ponto de montagem desconhecido: {}
 Unknown object: {}	Objeto desconhecido: {}
-Unknown representation type: {}	Tipo de representação desconhecido: {}
 Unknown revision	Revisão desconhecida
 Unknown settings level: {}	Nível de configuração desconhecido: {}
 Unknown symbol '{}'	Símbolo desconhecido '{}'
@@ -2689,6 +2689,7 @@ no list	nenhuma lista
 no path through the route network	nenhum caminho pela rede de rotas
 no way through the enclosure	nenhum caminho pelo gabinete
 no way through the installation zones	nenhum caminho pelas zonas de instalação
+normal	normal
 not in the panel layout	não está no layout do painel
 not in the same line-up or room	não está na mesma fileira nem na mesma sala
 not reached	não atingido

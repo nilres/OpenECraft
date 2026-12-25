@@ -29,10 +29,6 @@ Add link	Tilføj link
 Add to favorites	Føj til favoritter
 Address	Adresse
 Administrator	Administrator
-Align bottom	Juster nederst
-Align left	Venstrejuster
-Align right	Højrejuster
-Align top	Juster øverst
 Aluminium	Aluminium
 Ambient temperature	Omgivelsestemperatur
 Angle	Vinkel
@@ -86,9 +82,7 @@ Catalog id	Katalog-id
 Category	Kategori
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" adskiller dens niveauer, f.eks. Motorer / Stjerne-trekant
 Centimetre	Centimeter
-Centre horizontally	Centrer vandret
 Centre point	Centrum
-Centre vertically	Centrer lodret
 Centred	Centreret
 Certificates	Certifikater
 Change	Ændring
@@ -175,6 +169,7 @@ Data type	Datatype
 Datasheet	Datablad
 Date	Dato
 Daylight factor	Dagslysfaktor
+Default	Standard
 Default value	Standardværdi
 Degree of protection	Kapslingsklasse
 Delete	Slet
@@ -284,6 +279,7 @@ Fuse	Sikring
 General	Generelt
 Generate	Generer
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatortilslutningsboks (apparat), som strengene går til, derfra et DC-hovedkabel til hver inverter; tom: ingen
+Geometry	Geometri
 Gives up a subproject: its pages are unlocked again	Opgiver et delprojekt: dets sider låses op igen
 Gland plate	Flangeplade
 Glare rating	Blændingsvurdering
@@ -339,6 +335,7 @@ Invalid segment name: {}	Ugyldigt segmentnavn: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det er ikke tilknyttet, godkendt af eller sponsoreret af ejerne af disse navne.
 Italic	Kursiv
 Item ids (default: the whole page as a page macro)	Element-id'er (standard: hele siden som sidemakro)
+Items	Elementer
 Its MPP tracker (input), from 1	Dens MPP-tracker (indgang), fra 1
 Job	Ordre
 Join the Discord server	Bliv medlem af Discord-serveren
@@ -398,6 +395,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Lysstrøm
 MTTFd (years)	MTTFd (år)
 Machine	Maskine
+Macro	Makro
 Macro name	Makronavn
 Macro of the library (default: its only macro)	Bibliotekets makro (standard: dets eneste makro)
 Main	Hoved
@@ -719,6 +717,7 @@ Report blocks	Rapportblokke
 Report data and visual inspection	Rapportdata og visuel kontrol
 Report: {}	Rapport: {}
 Reports	Rapporter
+Representation types	Repræsentationstyper
 Represented by	Repræsenteret ved
 Required	Påkrævet
 Required illuminance	Krævet belysningsstyrke
@@ -790,6 +789,7 @@ Sign out	Log af
 Sign the report	Underskriv rapporten
 Signal lamp	Signallampe
 Signal type	Signaltype
+Signature	Underskrift
 Signed	Underskrevet
 Signed by {} on {}	Underskrevet af {} den {}
 Signed in as {}	Logget på som {}
@@ -918,6 +918,7 @@ Unknown function definition: {}	Ukendt funktionsdefinition: {}
 Unknown kind of library item: {}	Ukendt type bibliotekselement: {}
 Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
 Unknown language: {}	Ukendt sprog: {}
+Unknown macro	Ukendt makro
 Unknown macro box	Ukendt makroboks
 Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown node: {}	Ukendt knude: {}
@@ -927,6 +928,7 @@ Unknown part: {}	Ukendt artikel: {}
 Unknown property: {}	Ukendt egenskab: {}
 Unknown report step: {}	Ukendt rapporttrin: {}
 Unknown report: {}	Ukendt rapport: {}
+Unknown representation type: {}	Ukendt repræsentationstype: {}
 Unknown scheme: {}	Ukendt skema: {}
 Unknown segment	Ukendt segment
 Unknown segment: {}	Ukendt afsnit: {}
@@ -988,7 +990,6 @@ left	venstre
 missing	mangler
 mm	mm
 none	ingen
-normal	normal
 not bonded	ikke tilsluttet
 not connected	ikke tilsluttet
 open	åben
