@@ -69,6 +69,7 @@ pub mod wires_ui;
 pub mod compare_ui;
 pub mod import_preview_ui;
 pub mod library_items_ui;
+pub mod standards_ui;
 pub mod replay_ui;
 pub mod library_sync_ui;
 pub mod engineering;
@@ -195,6 +196,8 @@ pub struct ShellState {
     pub hide_switched_off: bool,
     /// The dark theme draws the sheets white, as on paper (`openecraft_canvas::env::dark_sheets`).
     pub white_sheets: bool,
+    /// The DXF drawing of a symbol keeps its pictures to itself, without files beside it.
+    pub symbol_pictures_inside: bool,
     /// Cross-select mode: the schematic and the panel layout select the same.
     pub cross_select: bool,
     /// The functions of the selected device are drawn highlighted on every page (View ›
@@ -275,6 +278,7 @@ impl Default for ShellState {
             dynamic_input: true,
             hide_switched_off: false,
             white_sheets: true,
+            symbol_pictures_inside: false,
             cross_select: false,
             highlight_device: true,
             double_click_other: false,
