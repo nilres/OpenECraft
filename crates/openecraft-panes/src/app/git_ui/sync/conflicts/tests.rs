@@ -71,6 +71,36 @@ fn a_merge_is_taken_back_after_a_choice_and_the_next_one_starts_without_it() {
     assert!(p.shows("The other branch: Theirs again") && p.shows("Conflicts without a side: 1"), "{}", result(&p));
 }
 
+/// The pane asks for a `git add` and a refresh: the sides taken before stay.
+#[test]
+fn the_choices_stay_when_another_file_is_resolved_with_git() {
+    let Some(mut p) = pane("conflict-other-file") else { return };
+    let notes = p.folder().join("notes.txt");
+    let theirs = p.folder().parent().unwrap().join("colleague").join("notes.txt");
+    std::fs::write(&notes, "1").unwrap();
+    commit(&mut p, "notes");
+    p.click("Push");
+    colleague(&p, |prj| {
+        prj.pages[1].description = "Theirs".into();
+        std::fs::write(&theirs, "theirs").unwrap();
+    });
+    describe(&mut p, 1, "Mine");
+    std::fs::write(&notes, "mine").unwrap();
+    commit(&mut p, "mine");
+    p.click("Refresh");
+    p.click("Pull");
+    p.click("Merge all the same");
+    p.click("The other branch: Theirs");
+    assert!(p.shows("Files are left that are not merged here: resolve them with git first"), "{}", result(&p));
+    std::fs::write(&notes, "both").unwrap();
+    p.git(&["add", "notes.txt"]);
+    p.click("Refresh");
+    assert!(!p.shows("Conflicts without a side: 1") && !p.shows("Files are left that are not merged here: resolve them with git first"), "{}", result(&p));
+    p.click("Finish the merge");
+    frame(&mut p);
+    assert_eq!((files(&p).pages[1].description.as_str(), std::fs::read_to_string(&notes).unwrap().as_str()), ("Theirs", "both"), "{}", result(&p));
+}
+
 /// A project opened while the merge waits: it holds its writes and is finished in the pane.
 #[test]
 fn a_project_opened_during_a_merge_finishes_it() {
@@ -114,6 +144,13 @@ fn a_hook_is_asked_about_and_a_refused_one_keeps_the_choices() {
     p.click("Finish the merge");
     frame(&mut p);
     assert_eq!(files(&p).pages[1].description, "Theirs", "{}", result(&p));
+}
+
+#[test]
+fn values_that_begin_alike_are_shown_from_where_they_differ() {
+    let values = |a: &str, b: &str| super::same_start(&[Some(a.into()), None, Some(b.into())]);
+    assert_eq!(values("{\n  \"id\": 1,\n  \"x\": 1\n}", "{\n  \"id\": 1,\n  \"x\": 2\n}"), "{\n  \"id\": 1,\n".len());
+    assert_eq!((values("same", "same"), super::same_start(&[None, None, Some("new".into())])), (0, 0));
 }
 
 #[test]

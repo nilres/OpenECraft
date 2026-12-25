@@ -12,7 +12,7 @@ const SHOWN: usize = 80;
 
 #[derive(Default)]
 pub(super) struct ConflictsUi {
-    /// The conflicts the choices are of: another merge starts without any.
+    /// The conflicts the choices are of: they stay for those of the same merge that did not change.
     of: Conflicts,
     choices: Choices,
     /// The numbers both sides gave, which the merge changes or leaves: shown before it is finished.
@@ -36,7 +36,8 @@ pub(super) fn part(found: &Found, st: &mut ConflictsUi, idle: bool, ui: &mut egu
         }
     };
     if st.of != *seen {
-        *st = ConflictsUi { of: seen.clone(), ..Default::default() };
+        let choices = seen.still_chosen(&st.of, std::mem::take(&mut st.choices));
+        *st = ConflictsUi { of: seen.clone(), choices, numbers: None };
     }
     if let Some(numbers) = &st.numbers {
         return clashes(numbers, idle, ui);
@@ -107,7 +108,9 @@ fn conflict(item: &Item, choices: &mut Choices, ui: &mut egui::Ui) {
         }
         return;
     }
-    let [base, ours, theirs] = conflict.values.each_ref().map(|value| value.as_deref().map(short));
+    // Of something deleted here or there, what the other side changed of it.
+    let same = if matches!(conflict.change, Change::Deleted(_)) { same_start(&conflict.values) } else { 0 };
+    let [base, ours, theirs] = conflict.values.each_ref().map(|value| value.as_deref().map(|value| if same > 0 { format!("… {}", short(&value[same..])) } else { short(value) }));
     if let Some(base) = base {
         ui.weak(tr_fmt!("Before: {}", base));
     }
@@ -129,6 +132,16 @@ fn conflict(item: &Item, choices: &mut Choices, ui: &mut egui::Ui) {
             });
         });
     }
+}
+
+/// The bytes of the whole lines the values begin with alike.
+fn same_start(values: &[Option<String>; 3]) -> usize {
+    let mut there = values.iter().flatten();
+    let (Some(a), Some(b)) = (there.next(), there.next()) else { return 0 };
+    if a == b {
+        return 0;
+    }
+    a.split_inclusive('\n').zip(b.split_inclusive('\n')).take_while(|(a, b)| a == b).map(|(line, _)| line.len()).sum()
 }
 
 /// `value` on one line, cut.
