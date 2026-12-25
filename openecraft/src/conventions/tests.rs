@@ -86,7 +86,6 @@ const GENERAL_TITLE_BLOCKS: &[&str] = &[
     "crates/openecraft-model/src/model/standards.rs",
     "crates/openecraft-model/src/text_sizes.rs",
     "crates/openecraft-panes/src/app/forms_ui.rs",
-    "openecraft/src/app/forms_ui.rs",
 ];
 
 #[test]
@@ -115,7 +114,6 @@ const GENERAL_REPORT_FORMS: &[&str] = &[
     "crates/openecraft-model/src/schema.rs",
     "crates/openecraft-model/src/text_sizes.rs",
     "crates/openecraft-panes/src/app/forms_ui.rs",
-    "openecraft/src/app/forms_ui.rs",
 ];
 
 #[test]
