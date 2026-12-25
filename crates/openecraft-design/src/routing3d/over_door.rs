@@ -242,21 +242,25 @@ pub(super) fn lead_jobs(prj: &Project, pos: &[V3], wiring: &[RoutedWire], jobs: 
     }
     let hands = manual::hands(&prj.layout, &|k| jobs.iter().any(|j| j.key == k));
     let order = manual::order(&jobs.iter().map(|j| j.key.as_str()).collect::<Vec<_>>(), &hands);
-    let mut lanes: BTreeMap<(usize, bool), usize> = BTreeMap::new();
+    let mut lanes: BTreeMap<usize, manual::Lanes> = BTreeMap::new();
     for n in order {
         let (Some((job, on)), Some(h)) = (plain.get(&n), hands.get(&jobs[n].key)) else { continue };
         let Some(l) = h.leader.as_ref().and_then(|l| jobs.iter().position(|j| j.key == *l)) else { continue };
-        // The wires that follow it have their lanes already.
-        let wires = hands.iter().filter(|(k, x)| x.leader == h.leader && jobs.iter().any(|j| j.key == **k && j.wire.is_some())).count();
         let leader = match jobs[l].wire.and_then(|w| wiring.get(w)) {
             Some(w) => DoorLine::of_wire(w),
             None => DoorLine::of_job(&jobs[l]),
         };
-        let beside = manual::beside_on_door(&prj.layout, &DoorLine::of_job(&jobs[n]), &leader, h, &mut |other| {
-            let lane = lanes.entry((l, other)).or_insert(wires);
-            *lane += 1;
-            *lane
+        let taken = lanes.entry(l).or_insert_with(|| {
+            // The wires that follow it have their lanes already.
+            let mut taken = manual::Lanes::default();
+            for (k, x) in hands.iter().filter(|(_, x)| x.leader == h.leader) {
+                if let Some(w) = jobs.iter().find(|j| j.key == *k).and_then(|j| wiring.get(j.wire?)) {
+                    manual::beside_on_door(&prj.layout, &DoorLine::of_wire(w), &leader, x, &mut taken);
+                }
+            }
+            taken
         });
+        let beside = manual::beside_on_door(&prj.layout, &DoorLine::of_job(&jobs[n]), &leader, h, taken);
         if let Some(control) = beside {
             let mut again = job.clone();
             lead(prj, pos, &mut again, *on, Some(&control));
@@ -277,7 +281,7 @@ pub fn wires_beside_cables(prj: &Project, wiring: &mut [RoutedWire], conns: &[Co
     let hands = manual::hands(&prj.layout, &|k| jobs.iter().any(|j| j.key == k));
     let at = |key: &str| jobs.iter().position(|j| j.key == key);
     let mut moved: Vec<usize> = Vec::new();
-    let mut lanes: BTreeMap<(usize, bool), usize> = BTreeMap::new();
+    let mut lanes: BTreeMap<usize, manual::Lanes> = BTreeMap::new();
     for n in manual::order(&jobs.iter().map(|j| j.key.as_str()).collect::<Vec<_>>(), &hands) {
         let Some((i, h)) = jobs[n].wire.zip(hands.get(&jobs[n].key)) else { continue };
         let Some(l) = h.leader.as_deref().and_then(at) else { continue };
@@ -286,13 +290,7 @@ pub fn wires_beside_cables(prj: &Project, wiring: &mut [RoutedWire], conns: &[Co
             None if jobs[l].kind == RouteKind::Cable => DoorLine::of_job(&jobs[l]),
             _ => continue,
         };
-        let Some(control) = manual::beside_on_door(&prj.layout, &DoorLine::of_wire(&wiring[i]), &leader, h, &mut |other| {
-            let lane = lanes.entry((l, other)).or_default();
-            *lane += 1;
-            *lane
-        }) else {
-            continue;
-        };
+        let Some(control) = manual::beside_on_door(&prj.layout, &DoorLine::of_wire(&wiring[i]), &leader, h, lanes.entry(l).or_default()) else { continue };
         let ends = (&wiring[i].from, &wiring[i].to);
         let name = |p| crate::netlist::pin_designation(prj, p);
         let Some(conn) = conns.iter().find(|c| name(c.a) == *ends.0 && name(c.b) == *ends.1) else { continue };

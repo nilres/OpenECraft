@@ -322,17 +322,11 @@ pub fn follow_doors(prj: &Project, conns: &[Connection], wired: &mut panel::Wire
     let keys: Vec<String> = wired.routed.iter().map(super::wire_key).collect();
     let hands = hands(layout, &|k| keys.iter().any(|x| x == k));
     let order = order(&keys.iter().map(String::as_str).collect::<Vec<_>>(), &hands);
-    let mut lanes: BTreeMap<(usize, bool), usize> = BTreeMap::new();
+    let mut lanes: BTreeMap<usize, Lanes> = BTreeMap::new();
     for i in order {
         let Some(h) = hands.get(&keys[i]) else { continue };
         let Some(l) = h.leader.as_ref().and_then(|l| keys.iter().position(|k| k == l)) else { continue };
-        let Some(control) = beside_on_door(layout, &DoorLine::of_wire(&wired.routed[i]), &DoorLine::of_wire(&wired.routed[l]), h, &mut |other_side| {
-            let n = lanes.entry((l, other_side)).or_default();
-            *n += 1;
-            *n
-        }) else {
-            continue;
-        };
+        let Some(control) = beside_on_door(layout, &DoorLine::of_wire(&wired.routed[i]), &DoorLine::of_wire(&wired.routed[l]), h, lanes.entry(l).or_default()) else { continue };
         let panel::Wired { mut routed, mut ends, .. } = panel::wire_led(prj, &conns[wired.routed_at[i]], &control);
         if let (Some(w), Some(e)) = (routed.pop(), ends.pop()) {
             (wired.routed[i], wired.ends[i]) = (w, e);
@@ -340,10 +334,53 @@ pub fn follow_doors(prj: &Project, conns: &[Connection], wired: &mut panel::Wire
     }
 }
 
+/// How much of the door is taken beside a route there (mm from its surface), on either side.
+#[derive(Default)]
+pub(super) struct Lanes([f32; 2]);
+
+impl Lanes {
+    /// How far from the middle of the route `lead` thick the next one, `half` thick, runs beside
+    /// it, and whether on its other side: on the side it comes from (`other`) as long as there is
+    /// `room` in the cable duct, then on the one with room left, then over those that lie there.
+    fn next(&mut self, lead: f32, half: f32, other: bool, room: [f32; 2]) -> (f32, bool) {
+        let at = |s: usize, taken: f32| (lead + taken + LAID_GAP + half, room[s] - half);
+        let fits = |s: usize, l: &Self| { let (a, r) = at(s, l.0[s]); a <= r };
+        let first = usize::from(other);
+        let side = [first, 1 - first].into_iter().find(|&s| fits(s, self)).unwrap_or(first);
+        if !fits(side, self) {
+            self.0[side] = 0.0;
+        }
+        let (a, r) = at(side, self.0[side]);
+        self.0[side] += LAID_GAP + 2.0 * half;
+        (a.min(r.max(0.0)), side == 1)
+    }
+}
+
+/// The room (mm) in the cable ducts on the door on either side of `line` along them.
+fn duct_room(e: &Enclosure, line: &[V3]) -> [f32; 2] {
+    let mut room = [f32::INFINITY; 2];
+    for s in line.windows(2) {
+        let (a, b) = (s[0], s[1]);
+        let side = cross(norm(sub(b, a)), [0.0, 0.0, 1.0]);
+        for d in e.items.iter().filter(|i| i.kind == ItemKind::Duct && i.face == Face::Door) {
+            let c = usize::from(d.w >= d.h);
+            let (lo, size) = if c == 1 { (d.y, d.h) } else { (d.x, d.w) };
+            let (from, len) = if c == 1 { (d.x, d.w) } else { (d.y, d.h) };
+            let along = a[1 - c].max(b[1 - c]).min(from + len) - a[1 - c].min(b[1 - c]).max(from);
+            if (a[c] - b[c]).abs() < 0.5 && a[c] > lo && a[c] < lo + size && along > size {
+                let (down, up) = (a[c] - lo, lo + size - a[c]);
+                let walls = if side[c] > 0.0 { [up, down] } else { [down, up] };
+                room = [room[0].min(walls[0]), room[1].min(walls[1])];
+            }
+        }
+    }
+    room
+}
+
 /// The control points that lead the wire or cable `w` along the door beside `lead` (`hand`: how it
-/// follows it; `lane`: which lane it takes there on one side of it or the other). `None`: it
-/// does not follow it on the door.
-pub(super) fn beside_on_door(layout: &Layout, w: &DoorLine, lead: &DoorLine, hand: &Hand, lane: &mut dyn FnMut(bool) -> usize) -> Option<RouteControl> {
+/// follows it; `lanes`: what runs beside that one already). `None`: it does not follow it on the
+/// door.
+pub(super) fn beside_on_door(layout: &Layout, w: &DoorLine, lead: &DoorLine, hand: &Hand, lanes: &mut Lanes) -> Option<RouteControl> {
     // Seen from its device on the door on.
     let last = w.ends[0].1.is_none();
     // shortcut: on the door it runs beside the first route only, the places of further ones lead it as its own points;
@@ -373,13 +410,17 @@ pub(super) fn beside_on_door(layout: &Layout, w: &DoorLine, lead: &DoorLine, han
     let before: Vec<ControlPoint> = own.points[..from.unwrap_or(0)].iter().filter(|p| p.on_door()).copied().collect();
     let after: Vec<ControlPoint> = to.map_or(&[][..], |n| &own.points[n + 1..]).iter().filter(|p| p.on_door()).copied().collect();
     let start = before.last().map_or(first, |p| [p.at[0], p.at[1], 0.0]);
-    let s0 = nearest_along(&line, from.map_or(start, place));
+    let s0 = from.map_or_else(|| join_on_door(e, &line, start), |n| nearest_along(&line, place(n)));
     let s1 = match to.filter(on_door) {
         Some(n) => nearest_along(&line, place(n)),
         // To the hinge with it.
         None if !w.whole && !lead.whole => grid::length(&line),
-        None => nearest_along(&line, end),
+        None => join_on_door(e, &line, end),
     };
+    // Both of its ends come to it at the same place: there is nothing to run beside.
+    if (s1 - s0).abs() < 1.0 {
+        return Some(RouteControl { points: hand.points.clone(), slant_end: hand.slant_end, ..Default::default() });
+    }
     let mut piece = between(&line, s0.min(s1), s0.max(s1));
     if s1 < s0 {
         piece.reverse();
@@ -388,17 +429,57 @@ pub(super) fn beside_on_door(layout: &Layout, w: &DoorLine, lead: &DoorLine, han
         return None;
     }
     let side = cross(norm(sub(piece[1], piece[0])), [0.0, 0.0, 1.0]);
-    let other_side = dot(sub(start, piece[0]), side) < 0.0;
-    let pitch = (w.half + lead.half + LAID_GAP) * lane(other_side) as f32;
+    let (pitch, other_side) = lanes.next(lead.half, w.half, dot(sub(start, piece[0]), side) < 0.0, duct_room(e, &piece));
     let beside = offset(&piece, scale(side, if other_side { -pitch } else { pitch })).unwrap_or(piece);
     let on_face = |(n, q): (usize, &V3)| ControlPoint { enclosure: e.id, at: [q[0].clamp(0.0, e.width), q[1].clamp(0.0, e.height), 0.0], on: Some(Surface::Face(Face::Door)), slant: n > 0, ..Default::default() };
+    let over = |a: V3, b: V3| over_to(e, a, b).1.map(|q| on_face((0, &q)));
+    let joins = over(start, beside[0]).filter(|_| before.is_empty());
+    let leaves = over(end, beside[beside.len() - 1]).filter(|_| w.whole && after.is_empty());
     let mut c = RouteControl { points: before, slant_end: own.slant_end && !after.is_empty(), ..Default::default() };
+    c.points.extend(joins);
     c.points.extend(beside.iter().enumerate().map(on_face));
+    c.points.extend(leaves);
     c.points.extend(after);
     if last {
         c.turn();
     }
     Some(c)
+}
+
+/// Where a route from `q` on the door goes over to `line` along it: by the shortest way that
+/// keeps clear of the other devices there.
+fn join_on_door(e: &Enclosure, line: &[V3], q: V3) -> f32 {
+    let mut best = (f32::INFINITY, 0.0);
+    let mut before = 0.0;
+    for s in line.windows(2) {
+        let l = dist(s[0], s[1]);
+        for t in [nearest_along(s, q), 0.0, l] {
+            let cost = over_to(e, q, between(s, t, t).first().copied().unwrap_or(s[0])).0;
+            if cost < best.0 - 1e-3 {
+                best = (cost, before + t);
+            }
+        }
+        before += l;
+    }
+    best.1
+}
+
+/// The way in right angles from `q` on the door to `to`, clear of the devices `q` is not on
+/// where it can be: how much it costs and its corner.
+fn over_to(e: &Enclosure, q: V3, to: V3) -> (f32, Option<V3>) {
+    // As long as any way round on a door.
+    const THROUGH: f32 = 10_000.0;
+    let on = |i: &&PanelItem| i.kind == ItemKind::Device && i.face == Face::Door;
+    let holds = |i: &PanelItem| (i.x..=i.x + i.w).contains(&q[0]) && (i.y..=i.y + i.h).contains(&q[1]);
+    let others: Vec<&PanelItem> = e.items.iter().filter(on).filter(|i| !holds(i)).collect();
+    let hits = |a: V3, b: V3| {
+        let within = |i: &PanelItem| a[0].min(b[0]) < i.x + i.w && a[0].max(b[0]) > i.x && a[1].min(b[1]) < i.y + i.h && a[1].max(b[1]) > i.y;
+        others.iter().filter(|i| within(i)).count() as f32
+    };
+    let cost = |c: V3| dist(q, c) + dist(c, to) + THROUGH * (hits(q, c) + hits(c, to));
+    let (up, along) = ([q[0], to[1], 0.0], [to[0], q[1], 0.0]);
+    let c = if cost(along) < cost(up) - 0.1 { along } else { up };
+    (cost(c), Some(c).filter(|c| dist(q, *c) > 0.5 && dist(*c, to) > 0.5))
 }
 
 /// The virtual wiring ([`panel::virtual_wiring`]) with the wires that follow another one.

@@ -165,10 +165,52 @@ fn what_follows_on_the_door_runs_beside_it() {
         let touch = (a.diameter + b.diameter) / 2.0;
         assert!(apart > touch - 0.1 && apart < touch + 12.0, "{key} beside {leader}: {apart} mm, {touch}");
         // Let go it keeps its way on the door as points of its own.
+        let was = on_door(&prj, b);
         assert!(manual::settle(&mut prj, &an.routing, key));
         let c = manual::control(&prj.layout, key).unwrap();
-        assert!(c.follow.is_none() && c.points.iter().filter(|p| p.on_door()).count() >= 2, "{key}: {:?}", c.points);
+        assert!(c.follow.is_none() && c.points.iter().any(|p| p.on_door()), "{key}: {:?}", c.points);
+        let an = Analysis::build(&prj);
+        let now = on_door(&prj, an.routing.item(key).unwrap());
+        // (Without the corners close to its end it may lean over a small offset there.)
+        assert!(now.iter().all(|q| off(&was, *q) < 8.0), "{key}: {was:?} {now:?}");
     }
+}
+
+#[test]
+fn what_follows_on_the_door_keeps_clear_of_the_other_devices() {
+    let mut prj = with_cable("-K1", "-P1");
+    // Along the upper cable duct of the door and down beside the hinge.
+    let points = vec![door(&prj, 255.0, 190.0), door(&prj, 50.0, 190.0), door(&prj, 50.0, 400.0)];
+    let mut an = lay(&mut prj, LEAD, points);
+    let keys: Vec<String> = an.routing.items.iter().filter(|it| it.key != LEAD && !on_door(&prj, it).is_empty()).map(|it| it.key.clone()).collect();
+    assert!(keys.len() > 8 && keys.iter().any(|k| k == CABLE), "{keys:?}");
+    for key in &keys {
+        manual::follow(&mut prj, &an.routing, &an.wiring, key, LEAD).unwrap();
+    }
+    let alone = an.routing.items.iter().map(|it| (it.key.clone(), it.length)).collect::<std::collections::BTreeMap<_, _>>();
+    an = Analysis::build(&prj);
+    let e = &prj.layout.enclosures[0];
+    let origin = panel::positions(&prj.layout)[0];
+    for key in &keys {
+        let it = an.routing.item(key).unwrap();
+        let along: Vec<V3> = on_door(&prj, it).iter().map(|q| [q[0] - origin[0], q[1] - origin[1], 0.0]).collect();
+        let own = |i: &PanelItem| it.ends.iter().any(|x| x.tag == i.tag || x.tag.starts_with(&format!("{}:", i.tag)));
+        for i in e.items.iter().filter(|i| i.kind == ItemKind::Device && i.face == Face::Door && !own(i)) {
+            let through = |s: &[V3]| s[0][0].min(s[1][0]) < i.x + i.w && s[0][0].max(s[1][0]) > i.x && s[0][1].min(s[1][1]) < i.y + i.h && s[0][1].max(s[1][1]) > i.y;
+            assert!(!along.windows(2).any(through), "{key} through {}: {along:?}", i.tag);
+        }
+    }
+    // In the cable duct with it, whatever their number.
+    let duct = duct(&prj, |i| i.w > i.h && (i.y..i.y + i.h).contains(&190.0));
+    for key in keys.iter().filter(|k| !["-P1:X2|-P2:X2", "-S2:12|-S3:13", "-S1:12|-S2:11"].contains(&k.as_str())) {
+        let along: Vec<V3> = on_door(&prj, an.routing.item(key).unwrap()).iter().map(|q| [q[0] - origin[0], q[1] - origin[1], 0.0]).collect();
+        let level = along.windows(2).filter(|s| (s[0][1] - s[1][1]).abs() < 0.1 && s[0][0].min(s[1][0]) < 150.0 && s[0][0].max(s[1][0]) > 150.0).map(|s| s[0][1]).next();
+        assert!(level.is_some_and(|y| y > duct.y && y < duct.y + duct.h), "{key}: {along:?}");
+    }
+    // Between two devices that come to it at the same place there is nothing to follow.
+    let jumper = "-P1:X2|-P2:X2";
+    let l = an.routing.item(jumper).unwrap().length;
+    assert!(l < 1.5 * alone[jumper], "{l} {}", alone[jumper]);
 }
 
 #[test]
