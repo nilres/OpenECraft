@@ -435,9 +435,12 @@ pub(super) fn beside_on_door(layout: &Layout, w: &DoorLine, lead: &DoorLine, han
     let (pitch, other_side) = lanes.next(lead.half, w.half, dot(sub(start, piece[0]), side) < 0.0, duct_room(e, &piece));
     let beside = offset(&piece, scale(side, if other_side { -pitch } else { pitch })).unwrap_or(piece);
     let on_face = |(n, q): (usize, &V3)| ControlPoint { enclosure: e.id, at: [q[0].clamp(0.0, e.width), q[1].clamp(0.0, e.height), 0.0], on: Some(Surface::Face(Face::Door)), slant: n > 0, ..Default::default() };
-    let over = |a: V3, b: V3| over_to(e, a, b).1.map(|q| on_face((0, &q)));
-    let joins = over(start, beside[0]).filter(|_| before.is_empty());
-    let leaves = over(end, beside[beside.len() - 1]).filter(|_| w.whole && after.is_empty());
+    let over = |a: V3, b: V3| over_to(e, a, b).1.iter().map(|q| on_face((0, q))).collect::<Vec<_>>();
+    let joins = if before.is_empty() { over(start, beside[0]) } else { Vec::new() };
+    let mut leaves = if (w.whole || lead.whole) && after.is_empty() { over(end, beside[beside.len() - 1]) } else { Vec::new() };
+    // (On to the hinge it runs level from its last point.)
+    leaves.retain(|p| w.whole || (p.at[0] - end[0]).abs() > 0.5);
+    leaves.reverse();
     let mut c = RouteControl { points: before, slant_end: own.slant_end && !after.is_empty(), ..Default::default() };
     c.points.extend(joins);
     c.points.extend(beside.iter().enumerate().map(on_face));
@@ -449,29 +452,49 @@ pub(super) fn beside_on_door(layout: &Layout, w: &DoorLine, lead: &DoorLine, han
     Some(c)
 }
 
+/// What a device in the way counts for what follows another route on the door: more than any way
+/// round there is long (mm).
+const THROUGH: f32 = 10_000.0;
+/// How far (mm) from the devices on the door what follows another route there goes round them.
+const ROUND: f32 = 15.0;
+
 /// Where a route from `q` on the door goes over to `line` along it: by the shortest way that
 /// keeps clear of the other devices there.
 fn join_on_door(e: &Enclosure, line: &[V3], q: V3) -> f32 {
-    let mut best = (f32::INFINITY, 0.0);
-    let mut before = 0.0;
-    for s in line.windows(2) {
-        let l = dist(s[0], s[1]);
-        for t in [nearest_along(s, q), 0.0, l] {
-            let cost = over_to(e, q, between(s, t, t).first().copied().unwrap_or(s[0])).0;
-            if cost < best.0 - 1e-3 {
-                best = (cost, before + t);
+    let nearest = |s: &[V3]| vec![nearest_along(s, q), 0.0, dist(s[0], s[1])];
+    // Before and behind the devices it runs past: at its end it lies in one.
+    let beside_devices = |s: &[V3]| {
+        let k = usize::from((s[1][1] - s[0][1]).abs() > (s[1][0] - s[0][0]).abs());
+        let devices = e.items.iter().filter(|i| i.kind == ItemKind::Device && i.face == Face::Door);
+        let edges = devices.flat_map(|i| if k == 0 { [i.x - ROUND, i.x + i.w + ROUND] } else { [i.y - ROUND, i.y + i.h + ROUND] });
+        edges.map(|v| (v - s[0][k]) * (s[1][k] - s[0][k]).signum()).filter(|t| (0.0..dist(s[0], s[1])).contains(t)).collect()
+    };
+    let best = |places: &dyn Fn(&[V3]) -> Vec<f32>| {
+        let mut best = (f32::INFINITY, 0.0);
+        let mut before = 0.0;
+        for s in line.windows(2) {
+            for t in places(s) {
+                let cost = over_to(e, q, between(s, t, t).first().copied().unwrap_or(s[0])).0;
+                if cost < best.0 - 1e-3 {
+                    best = (cost, before + t);
+                }
             }
+            before += dist(s[0], s[1]);
         }
-        before += l;
+        best
+    };
+    let first = best(&nearest);
+    if first.0 < THROUGH / 2.0 {
+        return first.1;
     }
-    best.1
+    let other = best(&beside_devices);
+    if other.0 < first.0 { other.1 } else { first.1 }
 }
 
 /// The way in right angles from `q` on the door to `to`, clear of the devices `q` is not on
-/// where it can be: how much it costs and its corner.
-fn over_to(e: &Enclosure, q: V3, to: V3) -> (f32, Option<V3>) {
-    // As long as any way round on a door.
-    const THROUGH: f32 = 10_000.0;
+/// where it can be: how much it costs and its corners. Where a device is in the way of both ways
+/// with one corner it goes round above or below the devices, or beside them.
+fn over_to(e: &Enclosure, q: V3, to: V3) -> (f32, Vec<V3>) {
     let on = |i: &&PanelItem| i.kind == ItemKind::Device && i.face == Face::Door;
     let holds = |i: &PanelItem| (i.x..=i.x + i.w).contains(&q[0]) && (i.y..=i.y + i.h).contains(&q[1]);
     let others: Vec<&PanelItem> = e.items.iter().filter(on).filter(|i| !holds(i)).collect();
@@ -479,10 +502,26 @@ fn over_to(e: &Enclosure, q: V3, to: V3) -> (f32, Option<V3>) {
         let within = |i: &PanelItem| a[0].min(b[0]) < i.x + i.w && a[0].max(b[0]) > i.x && a[1].min(b[1]) < i.y + i.h && a[1].max(b[1]) > i.y;
         others.iter().filter(|i| within(i)).count() as f32
     };
-    let cost = |c: V3| dist(q, c) + dist(c, to) + THROUGH * (hits(q, c) + hits(c, to));
-    let (up, along) = ([q[0], to[1], 0.0], [to[0], q[1], 0.0]);
-    let c = if cost(along) < cost(up) - 0.1 { along } else { up };
-    (cost(c), Some(c).filter(|c| dist(q, *c) > 0.5 && dist(*c, to) > 0.5))
+    let cost = |corners: &[V3]| {
+        let line: Vec<V3> = std::iter::once(q).chain(corners.iter().copied()).chain([to]).collect();
+        line.windows(2).map(|s| dist(s[0], s[1]) + THROUGH * hits(s[0], s[1])).sum::<f32>()
+    };
+    let (up, along) = (vec![[q[0], to[1], 0.0]], vec![[to[0], q[1], 0.0]]);
+    let mut best = if cost(&along) < cost(&up) - 0.1 { (cost(&along), along) } else { (cost(&up), up) };
+    if best.0 >= THROUGH {
+        let level = |y: f32| (y > 0.0 && y < e.height).then(|| vec![[q[0], y, 0.0], [to[0], y, 0.0]]);
+        let beside = |x: f32| (x > 0.0 && x < e.width).then(|| vec![[x, q[1], 0.0], [x, to[1], 0.0]]);
+        let round = others.iter().flat_map(|i| [level(i.y - ROUND), level(i.y + i.h + ROUND), beside(i.x - ROUND), beside(i.x + i.w + ROUND)]);
+        for corners in round.flatten() {
+            // (Only where there is no way with one corner.)
+            let c = cost(&corners) + THROUGH / 2.0;
+            if c < best.0 - 0.1 {
+                best = (c, corners);
+            }
+        }
+    }
+    best.1.retain(|c| dist(q, *c) > 0.5 && dist(*c, to) > 0.5);
+    best
 }
 
 /// The virtual wiring ([`panel::virtual_wiring`]) with the wires that follow another one.

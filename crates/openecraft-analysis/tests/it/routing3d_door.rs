@@ -3,7 +3,7 @@
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::connection::ConnectionKey;
 use openecraft_core::model::line::Core;
-use openecraft_core::model::routing3d::{ControlPoint, Surface};
+use openecraft_core::model::routing3d::{ControlPoint, Joint, Surface};
 use openecraft_core::model::{Cable, Project};
 use openecraft_core::panel::{self, doors, Face, ItemKind, PanelItem};
 use openecraft_core::parts::vec3::{dist, V3};
@@ -187,6 +187,27 @@ fn what_follows_on_the_door_keeps_clear_of_the_other_devices() {
     let jumper = "-P1:X2|-P2:X2";
     let l = an.routing.item(jumper).unwrap().length;
     assert!(l < 1.5 * alone[jumper], "{l} {}", alone[jumper]);
+}
+
+/// In a row of devices with one between it and the route it goes over to it goes round that one.
+#[test]
+fn what_follows_on_the_door_goes_round_a_device_in_its_row() {
+    let mut prj = (openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "mounting_planes").unwrap().build)();
+    let (key, leader) = ("-S2:13|-K1:13", "-P1:X2|-P2:X2");
+    let an = Analysis::build(&prj);
+    let lead = on_door(&prj, an.routing.item(leader).unwrap());
+    let middle = std::array::from_fn(|k| (lead[0][k] + lead[lead.len() - 1][k]) / 2.0);
+    manual::follow(&mut prj, &an.routing, &an.wiring, key, leader).unwrap();
+    let place = manual::joint_at(&prj, &an.routing, leader, middle).unwrap();
+    manual::join(&mut prj, &an.routing, key, Joint::From, Some(place), 0).unwrap();
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(key).unwrap();
+    let origin = panel::positions(&prj.layout)[it.ends.iter().find(|e| e.door.is_some()).unwrap().enclosure.unwrap()];
+    let along: Vec<V3> = on_door(&prj, it).iter().map(|q| [q[0] - origin[0], q[1] - origin[1], 0.0]).collect();
+    for i in prj.layout.enclosures.iter().flat_map(|e| &e.items).filter(|i| i.kind == ItemKind::Device && i.face == Face::Door && !it.ends.iter().any(|x| x.tag.split(':').next() == Some(i.tag.as_str()))) {
+        let through = |s: &[V3]| s[0][0].min(s[1][0]) < i.x + i.w && s[0][0].max(s[1][0]) > i.x && s[0][1].min(s[1][1]) < i.y + i.h && s[0][1].max(s[1][1]) > i.y;
+        assert!(!along.windows(2).any(through), "through {}: {along:?}", i.tag);
+    }
 }
 
 #[test]
