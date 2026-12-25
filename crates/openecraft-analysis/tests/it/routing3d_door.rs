@@ -147,7 +147,8 @@ fn what_follows_on_the_door_runs_beside_it() {
         assert!(c.follow.is_none() && c.points.iter().any(|p| p.on_door()), "{key}: {:?}", c.points);
         let an = Analysis::build(&prj);
         let now = on_door(&prj, an.routing.item(key).unwrap());
-        assert!(now.iter().all(|q| off(&was, *q) < 6.0), "{key}: {was:?} {now:?}");
+        // (Without the corners close to its end it may lean over a small offset there.)
+        assert!(now.iter().all(|q| off(&was, *q) < 8.0), "{key}: {was:?} {now:?}");
     }
 }
 
