@@ -160,6 +160,19 @@ impl<'a> DoorLine<'a> {
     }
 }
 
+/// The job `n` runs beside the job `lead` that stays on a leaf of the door, as `hand` says: there is
+/// nothing of that one in the cabinet it could follow.
+pub(super) fn beside_there(prj: &Project, wiring: &[RoutedWire], jobs: &[Job], n: usize, lead: &str, hand: &manual::Hand) -> bool {
+    let line = |j: usize| match jobs[j].wire.and_then(|w| wiring.get(w)) {
+        Some(w) => DoorLine::of_wire(w),
+        None => DoorLine::of_job(&jobs[j]),
+    };
+    let leader = jobs.iter().position(|j| j.key == lead).map(line).filter(|l| l.whole);
+    let led = leader.and_then(|l| manual::beside_on_door(&prj.layout, &line(n), &l, hand, &mut manual::Lanes::default()));
+    // (Its own points: both of its ends come to the other one at the same place.)
+    led.is_some_and(|c| c.points != hand.points)
+}
+
 /// The route stays on a leaf of the door.
 pub(super) fn stays(j: &Job) -> bool {
     j.ends.iter().any(|e| e.door.as_ref().is_some_and(|d| d.stays))

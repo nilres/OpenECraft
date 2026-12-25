@@ -234,6 +234,27 @@ fn what_follows_on_the_door_goes_round_a_device_in_its_row() {
     }
 }
 
+/// Beside a wire that stays on the door there is nothing to follow in the cabinet: that is no
+/// lack of room. A wire that does not come to the door is laid on its own and says so.
+#[test]
+fn what_follows_a_wire_that_stays_on_the_door_has_room_beside_it() {
+    let base = (openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "mounting_planes").unwrap().build)();
+    let leader = "-S1:12|-S2:13";
+    let an = Analysis::build(&base);
+    let length_alone = |key: &str| an.routing.item(key).unwrap().length;
+    let told = |key: &str| {
+        let mut prj = base.clone();
+        manual::follow(&mut prj, &an.routing, &an.wiring, key, leader).unwrap();
+        let an = Analysis::build(&prj);
+        let it = an.routing.item(key).unwrap();
+        assert_eq!(it.follows.as_deref(), Some(leader));
+        (it.length - length_alone(key), it.control_error.clone().unwrap_or_default())
+    };
+    let (longer, message) = told("-S2:13|-K1:13");
+    assert!(longer > 10.0 && message.is_empty(), "{longer} {message}");
+    assert!(told("-F1:1|-K1:53").1.contains("finds no free place beside"));
+}
+
 #[test]
 fn a_cable_is_stripped_on_the_door() {
     let mut prj = with_cable("-K1", "-P1");
