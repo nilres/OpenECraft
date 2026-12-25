@@ -104,6 +104,10 @@ Alarm limit H	Limită de alarmă H
 Alarm limit HH	Limită de alarmă HH
 Alarm limit L	Limită de alarmă L
 Alarm limit LL	Limită de alarmă LL
+Align bottom	Aliniere jos
+Align left	Aliniere la stânga
+Align right	Aliniere la dreapta
+Align top	Aliniere sus
 All aspects (with product)	Toate aspectele (cu produs)
 All devices of page {} are in the schematic already	Toate dispozitivele paginii {} sunt deja în schemă
 All symbols of the library instead of those the project uses	Toate simbolurile bibliotecii în locul celor folosite de proiect
@@ -273,6 +277,8 @@ Capacitor, polarized	Condensator, polarizat
 Category tree of the part browser	Arborele de categorii al browserului de piese
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturile celulelor: {} °C (U max.), {} °C (U medie), {} °C (U min.)
+Centre horizontally	Centrare pe orizontală
+Centre vertically	Centrare pe verticală
 Centrifugal pump	Pompă centrifugă
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Modificat în dosarul proiectului de alt program și, de asemenea, în proiectul deschis: {}{}. Salvați proiectul sub alt nume sau deschideți-l din nou și repetați modificările
 Changed since mounted	Modificat de la montare
@@ -841,7 +847,6 @@ Generic digital module 8 inputs / 8 outputs	Modul digital generic, 8 intrări / 
 Generic digital output module 16 channels	Modul de ieșiri digitale generic, 16 canale
 Generic digital output module 8 channels	Modul de ieșiri digitale generic, 8 canale
 Generic function	Funcție generică
-Geometry	Geometrie
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Orbirea nu este evaluată: un corp de iluminat are o suprafață luminoasă de peste 1,5 m², mai mare decât cele pentru care este făcut indicele
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Orbirea nu este evaluată: un corp de iluminat are o suprafață luminoasă sub 0,005 m², mai mică decât cele pentru care este făcut indicele
 Glare is not rated: a luminaire lights the room by way of the ceiling	Orbirea nu este evaluată: un corp de iluminat luminează încăperea prin intermediul tavanului
@@ -1017,7 +1022,6 @@ Item number {} of function definition {} names {} connection points, the definit
 Item number {} of symbol {} does not fit the numbering scheme of symbols	Numărul de element {} al simbolului {} nu se potrivește schemei de numerotare a simbolurilor
 Item number {} of symbol {} names {} connection points, the symbol has {}	Numărul de element {} al simbolului {} indică {} puncte de conexiune, simbolul are {}
 Item numbers of the project's symbols and function definitions	Numerele de element ale simbolurilor și definițiilor de funcție ale proiectului
-Items	Elemente
 Items from standards further down the list	Elemente din standarde mai jos în listă
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
@@ -2506,7 +2510,6 @@ Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown macro	Macro necunoscut
 Unknown mounting point: {}	Punct de montaj necunoscut: {}
 Unknown object: {}	Obiect necunoscut: {}
-Unknown representation type: {}	Tip de reprezentare necunoscut: {}
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}
 Unknown symbol '{}'	Simbol necunoscut '{}'
@@ -2689,6 +2692,7 @@ no list	nicio listă
 no path through the route network	niciun traseu prin rețeaua de trasee
 no way through the enclosure	nicio cale prin carcasă
 no way through the installation zones	niciun traseu prin zonele de instalare
+normal	normală
 not in the panel layout	nu este în amplasarea în tablou
 not in the same line-up or room	nu sunt în același rând de carcase sau aceeași încăpere
 not reached	neatins

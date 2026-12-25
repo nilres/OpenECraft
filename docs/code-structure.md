@@ -48,6 +48,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-core/src/render.rs` | Backend independent page renderer (used by canvas and SVG) |
 | `crates/openecraft-canvas/src/editor.rs` | Interactive canvas (tools, hit testing, pan/zoom) |
 | `crates/openecraft-panes/src/frame_stats.rs` | Frame time and frames per second for the title bar |
+| `crates/openecraft-panes/src/app/standards_ui.rs` | Pane *Standards*: the list of standards and the lists of single kinds, every library item with its standard and pin; the list in the title bar |
 | `crates/openecraft-canvas/src/jobs.rs` | Exports and imports on another thread, their results taken every frame |
 | `crates/openecraft-design/src/ops.rs` | Editing operations (placement defaults, move, rotate, paste, cable cores, page structure, …) |
 | `crates/openecraft-model/src/structure.rs` | Structure identifiers: parse / complete / shorten tags (`=A1+CAB1-K1`) |
@@ -101,7 +102,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-design/src/panel/rooms.rs` | Rooms: floor plan outline and its walls, cabinets standing in them, rails, ducts and wall-mounted devices on walls and ceiling, wall penetrations and where they lead, building entries, their checks |
 | `crates/openecraft-design/src/panel/rack.rs` | 19-inch racks: rack units, 19-inch parts snapped onto whole units, their mounting rails and checks |
 | `crates/openecraft-canvas/src/panel_ui/plan.rs` | Floor plan of a room: drawing and moving walls, placing cabinets |
-| `crates/openecraft-design/src/routing3d.rs` | 3D routing of wires, cables and tubes: rules, routing paths and reservations, grid search, bundles, shields, frozen routes; `routing3d/manual.rs` the routes laid by hand (control points on surfaces, slanted stretches, a route that follows another one) |
+| `crates/openecraft-design/src/routing3d.rs` | 3D routing of wires, cables and tubes: rules, routing paths and reservations, grid search, bundles, shields, frozen routes; `routing3d/manual.rs` the routes laid by hand (control points on surfaces, slanted stretches, a route that follows another one), `routing3d/over_door.rs` cables along a door and over its hinge, the way of a route on a door |
 | `crates/openecraft-core/src/collab.rs` | Shared projects: API types, lock targets and the merge rules of the project server |
 | `crates/openecraft-canvas/src/panel_ui.rs` | Panel layout workspace: navigator, 2D editor, properties; `panel_ui/hand_ui.rs` the tools that lay routes by hand; `panel_ui/view3d.rs` the 3D view (`panel_ui/scene3d.rs` what it shows, kept between frames; `panel_ui/gpu3d.rs` drawn by the graphics card), `panel_ui/routing_ui.rs` the 3D routing (paths, reservations, rules, frozen routes) |
 | `crates/openecraft-model/src/parts.rs` | Parts database, function templates, project parts, CSV import/export |

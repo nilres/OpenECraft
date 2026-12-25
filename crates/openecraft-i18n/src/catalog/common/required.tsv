@@ -13,6 +13,7 @@
 3D view	3D-Ansicht	Vue 3D	Vista 3D
 A connection class needs a name	Eine Verbindungsklasse braucht einen Namen	Une classe de liaison doit avoir un nom	Una clase de conexión necesita un nombre
 A device box that extends or shows a device needs the tag of that device	Eine Gerätebox, die ein Betriebsmittel erweitert oder zeigt, braucht dessen Kennzeichen	Une boîte d'appareil qui étend ou montre un appareil a besoin du repère de cet appareil	Una caja de dispositivo que amplía o muestra un dispositivo necesita la etiqueta de ese dispositivo
+A further stretch beside another route needs the place where it goes over to it (from)	Ein weiterer Abschnitt neben einer anderen Verlegung braucht die Stelle, an der er zu ihr übergeht (from)	Un tronçon supplémentaire le long d'un autre parcours a besoin de l'endroit où il le rejoint (from)	Un tramo más junto a otro recorrido necesita el lugar donde pasa a él (from)
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Eine Leuchte wird nur aus ihrem Lichtstrom berechnet: Geben Sie ihrem Artikel eine Lichtverteilung	Un luminaire est calculé à partir de son seul flux lumineux : donnez une distribution lumineuse à son article	Una luminaria se calcula solo a partir de su flujo luminoso: dé una distribución luminosa a su artículo
 A motion named {} already exists	Eine Bewegung mit dem Namen {} existiert bereits	Un mouvement nommé {} existe déjà	Ya existe un movimiento llamado {}
 A routing path needs {} points at least	Ein Verlegeweg braucht mindestens {} Punkte	Un chemin de routage nécessite au moins {} points	Una ruta de tendido necesita al menos {} puntos
@@ -34,10 +35,6 @@ Add to favorites	Zu Favoriten hinzufügen	Ajouter aux favoris	Añadir a favorito
 Address	Adresse	Adresse	Dirección
 Administrator	Administrator	Administrateur	Administrador
 Advanced	Erweitert	Avancé	Avanzado
-Align bottom	Unten ausrichten	Aligner en bas	Alinear abajo
-Align left	Links ausrichten	Aligner à gauche	Alinear a la izquierda
-Align right	Rechts ausrichten	Aligner à droite	Alinear a la derecha
-Align top	Oben ausrichten	Aligner en haut	Alinear arriba
 Aluminium	Aluminium	Aluminium	Aluminio
 Ambient temperature	Umgebungstemperatur	Température ambiante	Temperatura ambiente
 Angle	Winkel	Angle	Ángulo
@@ -102,9 +99,7 @@ Catalog id	Katalog-ID	Identifiant du catalogue	ID del catálogo
 Category	Kategorie	Catégorie	Categoría
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" trennt ihre Ebenen, z. B. Motoren / Stern-Dreieck	Catégorie ; \" / \" sépare ses niveaux, p. ex. Moteurs / Étoile-triangle	Categoría; \" / \" separa sus niveles, p. ej. Motores / Estrella-triángulo
 Centimetre	Zentimeter	Centimètre	Centímetro
-Centre horizontally	Horizontal zentrieren	Centrer horizontalement	Centrar horizontalmente
 Centre point	Zentrum	Centre	Centro
-Centre vertically	Vertikal zentrieren	Centrer verticalement	Centrar verticalmente
 Centred	Zentriert	Centré	Centrado
 Certificates	Zertifikate	Certificats	Certificados
 Change	Änderung	Modification	Cambio
@@ -194,6 +189,7 @@ Data type	Datentyp	Type de données	Tipo de datos
 Datasheet	Datenblatt	Fiche technique	Hoja de datos
 Date	Datum	Date	Fecha
 Daylight factor	Tageslichtquotient	Facteur de lumière du jour	Factor de luz diurna
+Default	Vorgabe	Par défaut	Predeterminado
 Default value	Vorgabewert	Valeur par défaut	Valor por defecto
 Degree of protection	Schutzart	Indice de protection	Grado de protección
 Delete	Löschen	Supprimer	Eliminar
@@ -314,6 +310,7 @@ Fuse	Sicherung	Fusible	Fusible
 General	Allgemein	Général	General
 Generate	Erzeugen	Générer	Generar
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoranschlusskasten (Gerät), zu dem die Strings führen, von dort eine DC-Hauptleitung zu jedem Wechselrichter; leer: keiner	Boîte de jonction générateur (appareil) vers laquelle vont les chaînes, de là un câble principal DC vers chaque onduleur ; vide : aucune	Caja de conexión del generador (equipo) a la que van los strings, desde allí un cable principal de CC a cada inversor; vacío: ninguna
+Geometry	Geometrie	Géométrie	Geometría
 Gives up a subproject: its pages are unlocked again	Verwirft ein Teilprojekt: Seine Seiten werden wieder entsperrt	Abandonne un sous-projet : ses pages sont à nouveau déverrouillées	Descarta un subproyecto: sus páginas se desbloquean de nuevo
 Gland plate	Flanschplatte	Plaque passe-câbles	Placa pasacables
 Glare rating	Blendungsbewertung	Indice d'éblouissement	Índice de deslumbramiento
@@ -378,6 +375,7 @@ Inverter	Wechselrichter	Onduleur	Inversor
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Es steht in keiner Verbindung zu den Inhabern dieser Namen und wird von ihnen weder unterstützt noch gefördert.	Il n'est ni affilié aux propriétaires de ces noms, ni approuvé ou parrainé par eux.	No está afiliado a los propietarios de estos nombres ni cuenta con su aprobación o patrocinio.
 Italic	Kursiv	Italique	Cursiva
 Item ids (default: the whole page as a page macro)	Element-IDs (Standard: die ganze Seite als Seitenmakro)	ID des éléments (par défaut : la page entière comme macro de page)	ID de los elementos (por defecto: la página entera como macro de página)
+Items	Elemente	Éléments	Elementos
 Its MPP tracker (input), from 1	Sein MPP-Tracker (Eingang), ab 1	Son tracker MPP (entrée), à partir de 1	Su seguidor MPP (entrada), desde 1
 Job	Auftrag	Ordre	Trabajo
 Join the Discord server	Dem Discord-Server beitreten	Rejoindre le serveur Discord	Unirse al servidor de Discord
@@ -523,6 +521,7 @@ No circuits found	Keine Stromkreise gefunden	Aucun circuit trouvé	No se encontr
 No connection point {}	Kein Anschlusspunkt {}	Pas de point de connexion {}	No hay punto de conexión {}
 No connection {}	Keine Verbindung {}	Aucune liaison {}	No hay conexión {}
 No core {} on cable {}	Keine Ader {} am Kabel {}	Aucun conducteur {} sur le câble {}	No hay conductor {} en la manguera {}
+No data folder on this computer to keep the answer in	Kein Datenordner auf diesem Rechner, um die Antwort zu speichern	Aucun dossier de données sur cet ordinateur pour garder la réponse	No hay carpeta de datos en este equipo para guardar la respuesta
 No device {}	Kein Betriebsmittel {}	Aucun appareil {}	No existe el equipo {}
 No editable symbol of this type was found	Kein bearbeitbares Symbol dieses Typs gefunden	Aucun symbole modifiable de ce type n'a été trouvé	No se encontró ningún símbolo editable de este tipo
 No enclosure {}	Kein Gehäuse {}	Aucune armoire {}	No hay armario {}
@@ -826,6 +825,7 @@ Rooms	Räume	Salles	Salas
 Rotation	Drehung	Rotation	Rotación
 Round	Rund	Rond	Redondo
 Route	Führen	Router	Trazar
+Route {} has no stretch {} beside another route	Verlegung {} hat keinen Abschnitt {} neben einer anderen Verlegung	Le tracé {} n'a pas de tronçon {} le long d'un autre parcours	El recorrido {} no tiene tramo {} junto a otro recorrido
 Routing	Verlegung	Cheminement	Tendido
 Routing rule {}: step {} is overruled by routing rule {}	Verlegeregel {}: Schritt {} wird von Verlegeregel {} überstimmt	Règle de routage {0} : la règle de routage {2} l'emporte sur l'étape {1}	Regla de tendido {}: el paso {} queda anulado por la regla de tendido {}
 Routing rules	Verlegeregeln	Règles de routage	Reglas de tendido
@@ -879,6 +879,7 @@ Sign out	Abmelden	Se déconnecter	Cerrar sesión
 Sign the report	Protokoll unterschreiben	Signer le rapport	Firmar el informe
 Signal lamp	Meldeleuchte	Témoin d'avertissement	Luz de aviso
 Signal type	Signalart	Type de signal	Tipo de señal
+Signature	Unterschrift	Signature	Firma
 Signed	Unterschrieben	Signé	Firmado
 Signed by {} on {}	Unterschrieben von {} am {}	Signé par {} le {}	Firmado por {} el {}
 Signed in as {}	Angemeldet als {}	Connecté en tant que {}	Sesión iniciada como {}
@@ -1035,6 +1036,7 @@ Unknown part: {}	Unbekannter Artikel: {}	Article inconnu : {}	Artículo desconoc
 Unknown property: {}	Unbekannte Eigenschaft: {}	Propriété inconnue : {}	Propiedad desconocida: {}
 Unknown report step: {}	Unbekannter Auswertungsschritt: {}	Étape de rapport inconnue : {}	Paso de informe desconocido: {}
 Unknown report: {}	Unbekannte Auswertung: {}	Rapport inconnu : {}	Informe desconocido: {}
+Unknown representation type: {}	Unbekannte Darstellungsart: {}	Type de représentation inconnu : {}	Tipo de representación desconocido: {}
 Unknown scheme: {}	Unbekanntes Schema: {}	Schéma inconnu : {}	Esquema desconocido: {}
 Unknown segment	Unbekanntes Segment	Segment inconnu	Segmento desconocido
 Unknown segment: {}	Unbekannter Abschnitt: {}	Tronçon inconnu : {}	Tramo desconocido: {}
@@ -1105,7 +1107,6 @@ left	nach links	vers la gauche	hacia la izquierda
 missing	fehlt	manquant	falta
 mm	mm	mm	mm
 none	keins	aucun	ninguno
-normal	normal	normale	normal
 not bonded	nicht angeschlossen	non relié	no conectado
 not connected	nicht angeschlossen	non raccordé	no conectado
 open	offen	ouvert	abierto

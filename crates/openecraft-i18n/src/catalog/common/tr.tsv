@@ -29,10 +29,6 @@ Add link	Bağlantı ekle
 Add to favorites	Sık kullanılanlara ekle
 Address	Adres
 Administrator	Yönetici
-Align bottom	Alta hizala
-Align left	Sola hizala
-Align right	Sağa hizala
-Align top	Üste hizala
 Aluminium	Alüminyum
 Ambient temperature	Ortam sıcaklığı
 Angle	Açı
@@ -86,9 +82,7 @@ Catalog id	Katalog kimliği
 Category	Kategori
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" düzeylerini ayırır, ör. Motorlar / Yıldız-üçgen
 Centimetre	Santimetre
-Centre horizontally	Yatay ortala
 Centre point	Merkez
-Centre vertically	Dikey ortala
 Centred	Ortalanmış
 Certificates	Sertifikalar
 Change	Değişiklik
@@ -175,6 +169,7 @@ Data type	Veri tipi
 Datasheet	Veri sayfası
 Date	Tarih
 Daylight factor	Gün ışığı faktörü
+Default	Varsayılan
 Default value	Varsayılan değer
 Degree of protection	Koruma derecesi
 Delete	Sil
@@ -283,6 +278,7 @@ Fuse	Sigorta
 General	Genel
 Generate	Oluştur
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Dizilerin gittiği jeneratör bağlantı kutusu (cihaz), oradan her invertere bir DC ana kablo; boş: yok
+Geometry	Geometri
 Gives up a subproject: its pages are unlocked again	Bir alt projeden vazgeçer: sayfalarının kilidi yeniden açılır
 Gland plate	Rakor plakası
 Glare rating	Kamaşma değerlendirmesi
@@ -338,6 +334,7 @@ Invalid segment name: {}	Geçersiz segment adı: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Bu adların sahipleriyle bağlantılı değildir, onlar tarafından onaylanmamış ve desteklenmemiştir.
 Italic	İtalik
 Item ids (default: the whole page as a page macro)	Öğe kimlikleri (varsayılan: sayfa makrosu olarak sayfanın tamamı)
+Items	Öğeler
 Its MPP tracker (input), from 1	MPP izleyicisi (giriş), 1'den itibaren
 Job	İş emri
 Join the Discord server	Discord sunucusuna katıl
@@ -789,6 +786,7 @@ Sign out	Oturumu kapat
 Sign the report	Raporu imzala
 Signal lamp	Sinyal lambası
 Signal type	Sinyal türü
+Signature	İmza
 Signed	İmzalandı
 Signed by {} on {}	{} tarafından {} tarihinde imzalandı
 Signed in as {}	{} olarak oturum açıldı
@@ -927,6 +925,7 @@ Unknown part: {}	Bilinmeyen parça: {}
 Unknown property: {}	Bilinmeyen özellik: {}
 Unknown report step: {}	Bilinmeyen rapor adımı: {}
 Unknown report: {}	Bilinmeyen rapor: {}
+Unknown representation type: {}	Bilinmeyen gösterim türü: {}
 Unknown scheme: {}	Bilinmeyen şema: {}
 Unknown segment	Bilinmeyen segment
 Unknown segment: {}	Bilinmeyen segment: {}
@@ -988,7 +987,6 @@ left	sola
 missing	eksik
 mm	mm
 none	yok
-normal	normal
 not bonded	kuşaklanmadı
 not connected	bağlı değil
 open	açık

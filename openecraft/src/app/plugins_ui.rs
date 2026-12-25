@@ -100,12 +100,34 @@ impl App {
     }
 
     pub(super) fn plugins_windows(&mut self, ctx: &egui::Context) {
-        if self.plugins_ui.installs.finish(&mut self.plugins) {
+        if self.plugins_ui.installs.finish(&mut self.plugins, &mut self.plugins_ui.trust) {
             self.plugins_changed();
         }
         self.plugin_command_window(ctx);
         self.plugin_report_window(ctx);
-        self.script_trigger_window(ctx);
+        // One question at a time.
+        if !self.plugin_trust_window(ctx) {
+            self.script_trigger_window(ctx);
+        }
+    }
+
+    /// Asks for an external plugin that was not started; whether it is asked about one.
+    fn plugin_trust_window(&mut self, ctx: &egui::Context) -> bool {
+        let Some(held) = self.plugins_ui.trust.asked(&self.plugins).cloned() else { return false };
+        let source = self.plugins_ui.installs.source_of(&held.plugin.dir);
+        if let Some(trusted) = trust::plugin_ask_window(&held, source.as_deref(), ctx) {
+            if self.plugins_ui.trust.answer(&held, trusted, &mut self.plugins) {
+                self.plugins_changed();
+            }
+            self.tell_trust_error(ctx);
+        }
+        true
+    }
+
+    fn tell_trust_error(&mut self, ctx: &egui::Context) {
+        if let Some(e) = self.plugins_ui.trust.take_error() {
+            self.notify_error(ctx, e);
+        }
     }
 
     /// Asks for a stored script that was to run by itself after a change.
@@ -134,8 +156,8 @@ impl App {
     pub(super) fn plugins_pane(&mut self, ui: &mut egui::Ui) {
         let mut toggled = Vec::new();
         let mut loaded = false;
+        let (mut step, mut ask, mut withdraw) = (None, None, None);
         let (mut open_file, mut removed) = (false, None);
-        let mut step = None;
         ui.scope(|ui| {
             card(ui, |ui| {
                 ui.weak(tr_fmt!("Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).", PLUGIN_PATH_VAR));
@@ -161,6 +183,7 @@ impl App {
             egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                 step = installs::installed_plugins(ui, &mut self.plugins_ui.installs, &self.plugins);
                 ui.add_space(6.0);
+                ask = trust::held_plugins(ui, &self.plugins);
                 for l in self.plugins.list() {
                     card(ui, |ui| {
                         ui.horizontal_wrapped(|ui| {
@@ -182,6 +205,9 @@ impl App {
                                     }
                                 }
                                 Origin::External(dir) => {
+                                    if ui.button(tr("Do not trust any more")).clicked() {
+                                        withdraw = Some(dir.clone());
+                                    }
                                     ui.weak(dir.display().to_string());
                                 }
                             }
@@ -206,7 +232,14 @@ impl App {
             self.plugins_ui.remove_file(&mut self.plugins, id);
         }
         if let Some(step) = step {
-            loaded |= self.plugins_ui.installs.start(step, &mut self.plugins, ui.ctx());
+            loaded |= self.plugins_ui.installs.start(step, &mut self.plugins, &mut self.plugins_ui.trust, ui.ctx());
+        }
+        if let Some(dir) = ask {
+            self.plugins_ui.trust.open(&dir, &self.plugins);
+        }
+        if let Some(dir) = withdraw {
+            loaded |= self.plugins_ui.trust.withdraw(&dir, &mut self.plugins);
+            self.tell_trust_error(ui.ctx());
         }
         if loaded || removed.is_some() || !toggled.is_empty() {
             for (id, on) in toggled {

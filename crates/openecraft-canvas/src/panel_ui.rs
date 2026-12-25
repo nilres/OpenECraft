@@ -736,6 +736,8 @@ pub struct PanelUi {
     pub hide_ceiling: bool,
     /// The 3D view leaves out the covers of the cable ducts.
     pub open_ducts: bool,
+    /// The context menu of the 3D view was opened on a cable duct.
+    menu_on_duct: bool,
     /// The 3D view leaves out the modules of the PV arrays: their mounting is seen.
     pub hide_pv_modules: bool,
     /// The 3D view shows the modules of the PV arrays see-through: their wiring is seen.
@@ -951,7 +953,7 @@ fn drop_highlight(ui: &egui::Ui, rect: Rect) {
 
 /// Where a row dragged over `rect` goes: after it when the pointer is in its lower
 /// half; the line it goes to is drawn.
-fn drop_line(ui: &egui::Ui, rect: Rect) -> bool {
+pub fn drop_line(ui: &egui::Ui, rect: Rect) -> bool {
     let after = ui.ctx().pointer_latest_pos().is_some_and(|q| q.y > rect.center().y);
     let y = if after { rect.bottom() } else { rect.top() };
     ui.painter().hline(rect.x_range(), y, Stroke::new(2.0, ui.visuals().selection.stroke.color));
@@ -1032,6 +1034,7 @@ impl Default for PanelUi {
             hide_front_walls: false,
             hide_ceiling: false,
             open_ducts: false,
+            menu_on_duct: false,
             hide_pv_modules: false,
             see_through_pv: false,
             selected_array: None,
@@ -1160,6 +1163,12 @@ fn door_swing(e: &Enclosure, leaf: &panel::DoorLeaf, angle: f32, q: [f32; 3]) ->
     let hinge_x = leaf.hinge_x();
     let r = door_swing_dir(leaf, angle, [q[0] - hinge_x, q[1], q[2] - e.depth]);
     [r[0] + hinge_x, r[1], r[2] + e.depth]
+}
+
+/// Point `q` (view coordinates) of the open door as it lies with the door closed: the way back of
+/// [`door_swing`].
+fn door_unswing(e: &Enclosure, leaf: &panel::DoorLeaf, angle: f32, q: [f32; 3]) -> [f32; 3] {
+    door_swing(e, leaf, -angle, q)
 }
 
 /// How far a swing frame swings out of the cabinet in the 3D view (radians).
@@ -4521,7 +4530,7 @@ impl PanelUi {
         for m in &macros {
             ui.horizontal(|ui| {
                 let active = self.tool == Tool::Macro(m.name.clone());
-                let text = if m.is_builtin() { m.title().to_string() } else { format!("★ {}", m.name) };
+                let text = if m.is_builtin() { m.title().to_string() } else { crate::with_standard(prj, "macro", &m.name, format!("★ {}", m.name)) };
                 if ui.selectable_label(active, text).on_hover_text(&m.description).clicked() {
                     self.view = View::Front;
                     self.set_tool(Tool::Macro(m.name.clone()));
@@ -5133,10 +5142,8 @@ impl PanelUi {
             let x = q.x + fm.x;
             Pos2::new(rect.min.x + offset.x + mirror.map(|m| m - x).unwrap_or(x) * zoom, rect.min.y + offset.y + (q.y + fm.y) * zoom)
         };
-        let lineup = panel::lineup_of(&prj.layout, ei);
-        let handles: Vec<(Pos2, routing_ui::Handle)> = if routes_here { self.control_handles(prj, an) } else { Vec::new() }
+        let handles: Vec<(Pos2, routing_ui::Handle)> = if routes_here { self.handles_2d(prj, an, ei) } else { Vec::new() }
             .into_iter()
-            .filter(|h| lineup.contains(&h.enclosure))
             .map(|h| (to_screen(routing_ui::face_xy(prj, &pos, ei, face, h.at)), h))
             .collect();
         let handle_at = |s: Pos2| routing_ui::handle_near(&handles, s);

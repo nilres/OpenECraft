@@ -366,7 +366,11 @@ et ne peut faire que ce qui est affiché.
 - **Un agent IA (MCP)** ne peut ni répondre ni nommer un fichier des dossiers des plugins ou le fichier des réponses, quoi que
   dise `OPENECRAFT_MCP_ROOT`. Un agent qui exécute lui-même des commandes sur cet ordinateur n'est pas retenu par cela.
 
-Le volet Plugins de l'éditeur ne demande pas encore.
+L'éditeur demande dans une fenêtre, à son démarrage ou quand vous chargez un plugin, avec les mêmes indications ; ses boutons
+n'acceptent un clic qu'après une seconde. Les réponses sont dans le même fichier : un plugin approuvé dans l'éditeur
+fonctionne aussi en ligne de commande. Le volet Plugins liste les plugins non lancés : **Répondre…** rouvre la question, même
+après un non, et **Ne plus faire confiance** retire un plugin chargé. L'assistant IA et les autres agents reliés à l'éditeur ne
+peuvent ni répondre à la question ni l'ouvrir.
 
 ### Versions de l'API
 
@@ -975,6 +979,11 @@ Une ligne regroupe un milieu (`media` de `add_cable` et `set_cable` : `cable`, `
 `list_hoses`, et refusent une liaison électrique, comme un câble refuse un flexible ; un flexible porté par un
 conducteur prend le repère de la ligne comme numéro (`-H1`, avec le conducteur, `-H1:2`, quand la ligne en a
 plusieurs). `cable_cores` signale un conducteur sur une liaison de l'autre milieu.
+Un faisceau possède des lignes (D-AG26) : ses `lines` (ID de lignes) et ses `wires` isolés (clés de liaisons qu'aucune
+ligne ne porte) remplacent les `connections` d'un fichier plus ancien, qui y sont déplacées à l'ouverture.
+`set_harness_line` (`harness`, `line`, `remove`) fait d'une ligne un membre, de sorte que les liaisons que portent ses
+conducteurs sont des fils du faisceau ; `list_harnesses` liste ses `lines`. Une liaison portée par un conducteur entre
+dans un faisceau avec toute sa ligne.
 Le numéro d'une liaison est sur ses points de définition (les points placés d'abord : sur
 une liaison entre deux points de raccordement celui qui est le plus près de sa source le
 long des fils, sinon le plus petit ID) ; la vérification `conflicting_definition_points`
@@ -1021,6 +1030,8 @@ Les articles représentant des modules d'automate complets utilisent un `Functio
 `set_plc_card` préserve les adresses de voie saisies pour les modifications qui ne touchent que les métadonnées. Fournir `start_byte`, `output_byte`, `readdress:true` ou un `slot` Rockwell reconstruit les adresses à partir de la configuration. Une description de tête importée avec des ports vides et sans bus configuré garde une liste de ports vide ; elle n'acquiert pas d'interface PROFINET déduite.
 
 Les châssis sont des lignes de leur station (`racks` d'une station dans `get_plc_hardware` : numéro, emplacements, article). `set_rack` en crée ou en modifie un, `remove_rack` le supprime et laisse ses cartes sur la station sans châssis. Une carte désigne son châssis par un ID caché ; `set_plc_card` prend le numéro de châssis de la station de la carte et crée le châssis lorsque la station n'en a aucun de ce numéro. `plc_hardware` signale une carte sur un châssis que sa station n'a pas et un emplacement au-delà des emplacements de son châssis.
+
+La structure API (F10.1) : `set_configuration_project` crée, renomme ou supprime un projet de configuration, qui regroupe des stations pour un échange (`configurations` dans `get_plc_hardware`) ; `set_station` le prend comme `configuration`, par son nom, et une station y renvoie par un identifiant caché. `set_plc_card` définit les données de structure d'une carte : `cpu` avec son `cpu_name`, `bus_coupler`, `power_supply`, `bus_distributor` et `on_head` (placée sur la station de tête de son châssis ; une station de tête est une carte avec la CPU ou le coupleur de bus), et refuse un repère qui n'est pas un appareil API (une boîte API du schéma, une carte déjà configurée ou un appareil avec un article API). `set_plc_subdevice` modifie jusqu'à 12 sous-appareils d'une carte par leur index (nom, position, octets de début, longueurs de données, adresses de sécurité, désignation de type, index dans le fichier avec son préfixe `D/`, `R/`, `DAP/` ou `M/`). Les cartes d'un châssis sont listées dans l'ordre de son tableau (`cards` d'un châssis) : `move_plc_card` en place une devant une autre, `number_rack` numérote leurs emplacements dans cet ordre à partir de `start` par `step`. Les noms des projets de configuration et des CPU ne contiennent pas de point. `plc_hardware` signale un projet de configuration sans CPU sur un châssis principal, une CPU sans nom, un nom de CPU utilisé deux fois, une carte sur une station de tête que son châssis n'a pas et des sous-appareils sans nom ni position ou avec un index ou une position utilisés deux fois.
 
 Les plages d'adresses (`areas` d'un module dans `get_plc_hardware`, sous la forme `I0:16` : entrées ou sorties, octet de début, taille en bits) sont dérivées des octets de début et de la description d'une carte. `set_plc_card` prend `areas` pour les enregistrer, ce qui fixe aussi les octets de début ; un nouvel octet de début déplace avec lui les plages enregistrées, et un texte vide revient aux plages dérivées. `plc_hardware` signale deux cartes d'un même espace d'adressage dont les plages partagent un bit. `terminal_strips_and_plc` signale une adresse symbolique utilisée par plus d'un point d'un espace d'adressage, sans tenir compte de la casse.
 
@@ -1218,6 +1229,19 @@ comme lors de son placement dans l'éditeur ; une macro de page est insérée co
 page après `page` (`page` de la réponse). `make_macro` renvoie la macro d'éléments d'une
 page (`ids`) ou de la page entière avec les définitions de symboles, appareils, câbles et
 articles qu'elle utilise, sans modifier le projet.
+
+Une macro peut contenir plusieurs types de représentation (`representations`) :
+multifilaire (ses propres éléments si `representation` ne nomme pas un autre type),
+unifilaire, implantation (`panel_2d`) et préplanification. `insert_macro` place celui
+de la page : les éléments unifilaires sur une page de vue d'ensemble, les éléments
+d'implantation sur une implantation (dans l'armoire qu'elle montre, `items` de la
+réponse), les éléments multifilaires sur toute autre page ; avec `segment` au lieu de
+`page`, il ajoute les appareils planifiés à ce segment de préplanification (`planned`
+de la réponse). Une page dont la macro n'a pas le type reçoit les propres éléments de la
+macro ; une implantation ou un segment la refuse. `representation` de la réponse nomme
+le type placé. `set_macro_representation` renvoie la macro avec un type ajouté à partir
+d'éléments d'une page (`ids`), d'éléments d'une implantation ou des appareils planifiés
+d'un `segment`, sans modifier le projet.
 
 La fonctionnalité d'hôte `parallel_cable_cores` confirme que les consommateurs de
 connexions physiques conservent des chemins d'âmes parallèles distincts tels qu'ils ont été
@@ -1553,7 +1577,7 @@ Les symboles et définitions de fonction du projet gardent un numéro d'élémen
 
 La commande `edit_routing_path` (plugin `routing` ; `enclosure`, `id` et, en option, `points`, `height`, `width`, `kind`, `classes`, `reserve`, `name`, `closed`, `length`) modifie un chemin de routage en une étape d'annulation (feuille de route 2.27) ; ce qui n'est pas indiqué reste, des `classes` vides les autorisent toutes. `closed` et `length` sont de nouveaux champs d'un chemin dans le fichier de projet, omis quand ils ne disent rien (ils demandent le format 2026.12.22, dans lequel tout projet est écrit). Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
-Les commandes `add_route_rule` (plugin `routing` ; `wire` sous la forme `from|to`, `through` et `avoid` avec des ID de goulottes et de chemins de routage, en option `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) et `remove_route_rule` (`id`) modifient la liste ordonnée des règles de routage, une étape d'annulation chacune ; `list_route_rules` donne les règles avec leurs étapes et leurs problèmes (feuille de route 2.27). La première règle a la plus haute priorité. Le contrôle `route_rules` signale chaque étape ignorée. `route_rules` est un nouveau champ de l'implantation dans le fichier de projet, omis quand il est vide (il demande le format 2026.12.22, dans lequel tout projet est écrit) : `{"id": 7, "applies_to": {"Wire": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Au lieu de `wire`, une règle générale a `potential` (un nom), `class` (`power`, `control` ou `signal`) ou `all` (`cables` ou `wires`), exactement un d'entre eux ; `list_route_rules` rend la même clé, et le fichier de projet a `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` ou `"Wires"` dans `applies_to`. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
+Les commandes `add_route_rule` (plugin `routing` ; `wire` sous la forme `from|to`, `through` et `avoid` avec des ID de goulottes et de chemins de routage, en option `position`), `edit_route_rule` (`id`), `move_route_rule` (`id`, `position`) et `remove_route_rule` (`id`) modifient la liste ordonnée des règles de routage, une étape d'annulation chacune ; `list_route_rules` donne les règles avec leurs étapes et leurs problèmes (feuille de route 2.27). La première règle a la plus haute priorité. Le contrôle `route_rules` signale chaque étape ignorée. `route_rules` est un nouveau champ de l'implantation dans le fichier de projet, omis quand il est vide (il demande le format 2026.12.22, dans lequel tout projet est écrit) : `{"id": 7, "applies_to": {"Route": "-K1:2|-X1:1"}, "steps": [{"take": "Through", "object": 12}]}`. Au lieu de `wire`, une règle générale a `potential` (un nom), `class` (`power`, `control` ou `signal`) ou `all` (`cables` ou `wires`), exactement un d'entre eux ; `list_route_rules` rend la même clé, et le fichier de projet a `{"Potential": "24V"}`, `{"Class": "Signal"}`, `"Cables"` ou `"Wires"` dans `applies_to`. Depuis le format 2026.12.24, la liste contient aussi la façon dont un tracé est posé à la main : une règle avec la cible `{"Route": "<route>"}` (`{"Wire": …}` est toujours lu comme telle), dont les étapes sont `{"point": {…}}` et `{"beside": {"route": …, "from": {…}, "to": {…}}}`. Le champ `controls` de l'implantation ne garde que la couche et les extrémités dénudées d'un tracé ; ses anciens `points`, `slant_end` et `follow` sont lus et deviennent de telles règles. Les commandes des tracés gardent leurs noms, paramètres et réponses ; `list_route_rules` donne ces règles sous la clé `route`, et `edit_route_rule` les refuse. Une telle règle peut avoir plusieurs étapes `beside`, dans leur ordre : le parcours longe chacune entre son `from` et son `to`, et le routage automatique pose le chemin entre deux d'entre elles ; `follow_route` prend `stretch` (à partir de 1) pour une étape supplémentaire et renvoie sous `further` les parcours qu'il suit plus loin. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
 Les commandes `add_door_crossing` (plugin `routing` ; `enclosure`, `y` et, en option, `leaf`, `width`, `length`, `kind`, `classes`, `name`), `edit_door_crossing` (`enclosure`, `id` et ce qui change) et `remove_door_crossing` (`enclosure`, `id`) modifient les passages des vantaux, une étape d'annulation chacune ; `list_door_crossings` les donne avec leurs problèmes, que le contrôle `door_crossings` signale aussi (feuille de route 2.27). Ils sont seulement enregistrés : rien n'y est encore routé. `leaf` compte à partir de 1 dans les commandes. `door_crossings` est un nouveau champ d'une armoire dans le fichier de projet, omis quand il est vide (il demande le format 2026.12.22, dans lequel tout projet est écrit), où `leaf` compte à partir de 0 : `{"id": 7, "name": "C1", "leaf": 0, "y": 700, "width": 50, "kind": "Wires"}`. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
