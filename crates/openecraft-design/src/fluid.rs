@@ -241,12 +241,14 @@ pub fn hose_keys(prj: &Project, open: &Netlist) -> Vec<crate::model::connection:
 }
 
 /// The hose number of each connection a core of a hose or pipe line carries (plan 2.29, PR 4):
-/// the line's tag, with the core's designation (`-H1:2`) where the line has several cores.
+/// the line's tag, with the core's designation (`-H1:2`) where the line has several cores. The row of a
+/// core the line no longer has numbers nothing (`cable_cores` reports it).
 pub fn line_numbers(prj: &Project) -> std::collections::HashMap<crate::model::connection::ConnectionKey, String> {
     let mut out = std::collections::HashMap::new();
     for c in prj.cables.iter().filter(|c| c.media.is_fluid()) {
-        let several = c.core_list().len() > 1;
-        for r in &c.core_rows {
+        let cores = c.core_list();
+        let several = cores.len() > 1;
+        for r in c.core_rows.iter().filter(|r| cores.contains(&r.name)) {
             if let Some(key) = r.connection {
                 out.entry(key).or_insert_with(|| if several { format!("{}:{}", c.tag, r.name) } else { c.tag.clone() });
             }
