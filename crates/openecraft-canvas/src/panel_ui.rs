@@ -738,6 +738,8 @@ pub struct PanelUi {
     pub hide_ceiling: bool,
     /// The 3D view leaves out the covers of the cable ducts.
     pub open_ducts: bool,
+    /// The context menu of the 3D view was opened on a cable duct.
+    menu_on_duct: bool,
     /// The 3D view leaves out the modules of the PV arrays: their mounting is seen.
     pub hide_pv_modules: bool,
     /// The 3D view shows the modules of the PV arrays see-through: their wiring is seen.
@@ -1034,6 +1036,7 @@ impl Default for PanelUi {
             hide_front_walls: false,
             hide_ceiling: false,
             open_ducts: false,
+            menu_on_duct: false,
             hide_pv_modules: false,
             see_through_pv: false,
             selected_array: None,
@@ -5159,10 +5162,8 @@ impl PanelUi {
             let x = q.x + fm.x;
             Pos2::new(rect.min.x + offset.x + mirror.map(|m| m - x).unwrap_or(x) * zoom, rect.min.y + offset.y + (q.y + fm.y) * zoom)
         };
-        let lineup = panel::lineup_of(&prj.layout, ei);
-        let handles: Vec<(Pos2, routing_ui::Handle)> = if routes_here { self.control_handles(prj, an) } else { Vec::new() }
+        let handles: Vec<(Pos2, routing_ui::Handle)> = if routes_here { self.handles_2d(prj, an, ei) } else { Vec::new() }
             .into_iter()
-            .filter(|h| lineup.contains(&h.enclosure))
             .map(|h| (to_screen(routing_ui::face_xy(prj, &pos, ei, face, h.at)), h))
             .collect();
         let handle_at = |s: Pos2| routing_ui::handle_near(&handles, s);

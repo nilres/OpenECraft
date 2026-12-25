@@ -264,6 +264,7 @@ Arrow at the end	終点の矢印
 Arrow at the start	始点の矢印
 As a click on the page: a switch changes over, a push button is pressed for a moment	ページ上でのクリックと同じ: スイッチは切り替わり、押しボタンは一瞬押されます
 As defined by the check	チェックの定義どおり
+As files beside the drawing	図面と同じフォルダーのファイルとして
 As in the project	プロジェクトと同じ
 As set all year	年間を通して設定どおり
 As set for the device	機器の設定どおり
@@ -353,6 +354,7 @@ Boundary	境界
 Boxes	ボックス
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	電源系統の各保護機器における短絡電流に対する遮断容量、回路末端の最小故障電流での遮断、ケーブルの短絡耐量、上位機器との選択遮断。
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	ブリッジ：4本の接続線。接続は一方の側から入り、他の3方向へ、まず反対側へ向かいます
+Bring forward	前面へ移動
 Bring to front	最前面へ移動
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	ペインのウィンドウをメインウィンドウのモニターに集めます（モニターを外した後）
 Build {}	ビルド {}
@@ -372,6 +374,8 @@ Busbar systems in the duct and rail totals	ダクトとレールの合計にブ�
 By placement: the end placed first	配置順：先に配置された端
 By tag order: the end whose device tag comes first	タグ順：機器タグが先に来る端
 Byte order mark	バイトオーダーマーク
+CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD プログラムは画像の代わりに枠を表示し、OpenECraft は画像を読み込みます
+CAD programs show the pictures and can move them	CAD プログラムは画像を表示し、移動できます
 CCF	CCF
 CSV or Excel	CSV または Excel
 CSV or JSON from another system; known numbers are updated	他のシステムからの CSV または JSON。既知の番号は更新されます
@@ -399,6 +403,8 @@ Card	カード
 Cards without station: {}	ステーションのないカード: {}
 Cell temperatures of the strings	ストリングのセル温度
 Centre	中央
+Centre on horizontal axis	中心を水平軸に合わせます
+Centre on vertical axis	中心を垂直軸に合わせます
 Change project properties of the selected projects	選択したプロジェクトのプロジェクトプロパティを変更
 Change request	変更依頼
 Change requests	変更依頼
@@ -451,6 +457,7 @@ Choices	選択肢
 Choices (separated by commas)	選択肢 (カンマ区切り)
 Choose	選択
 Choose a cabinet first: mounting planes divide its inside.	先にエンクロージャーを選択してください: 取付面はその内部を仕切ります。
+Choose a fill first: a shape without a fill needs its outline	先にフィルを選択してください：フィルのない図形にはストロークが必要です
 Choose a model of the service	サービスのモデルを選択
 Choose a revision, a checkpoint or a project file to compare the project with.	プロジェクトの比較対象として、リビジョン、チェックポイント、またはプロジェクトファイルを選択してください。
 Choose a room first: floor-standing parts go on its floor.	まず部屋を選択してください: 床置き部品はその床に設置します。
@@ -494,6 +501,7 @@ Click start and end point	始点と終点をクリックします
 Click start and end point, then a point on the arc	始点と終点をクリックし、次に円弧上の点をクリック
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	おうぎ形の中心、始点、終点をクリック（反時計回り） · Esc または右クリックで終了
 Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	頂点をクリック。ダブルクリック、Enter、右クリックで線を終了、最初の点をクリックすると閉じます
+Click the corner points; double click, Enter, right click or a click on its first point closes the polygon	頂点をクリックします。ダブルクリック、Enter、右クリック、または最初の点のクリックで多角形を閉じます
 Click the corners of a machine or building, double-click to finish	機械または建物の角をクリックし、ダブルクリックで終了します
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	敷地境界の頂点をクリック · 最初の頂点、ダブルクリックまたは Enter：閉じる · Backspace：戻る · Esc：終了
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	内壁の端点をクリックします。クリックごとに次の内壁が始まり、壁の近くの端点は壁に吸着します。Esc、Enter またはダブルクリックで連続作図を終了し、もう一度 Esc でツールを終了します。
@@ -536,10 +544,10 @@ Close door	扉を閉じる
 Close page tab	ページタブを閉じる
 Close project	プロジェクトを閉じる
 Close shared project	共有プロジェクトを閉じる
-Closed / filled	閉じた図形 / 塗りつぶし
 Closed arrow	閉じた矢印
 Closed curve	閉じた曲線
 Closed segment	閉止された区間
+Closed shape	閉じた図形
 Closed {} on the project server	プロジェクトサーバーで {} を閉じました
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft を閉じ、ダウンロードした更新をインストールして再起動します
 Closes the project, asking to save unsaved changes, and shows the welcome page	プロジェクトを閉じます。未保存の変更があれば保存するか確認し、スタートページを表示します
@@ -711,7 +719,6 @@ Daylight of the plot	敷地の昼光
 Daylight over the year	年間の昼光
 Dead	無電圧
 Decimals	小数点以下の桁数
-Default	既定
 Default ({})	既定（{}）
 Default label	既定のラベル
 Default medium	既定の媒体
@@ -727,9 +734,7 @@ Delete air-termination rod	突針を削除
 Delete cable (its wires are removed from it)	ケーブルを削除 (その電線はケーブルから外されます)
 Delete comment	コメントを削除
 Delete completely	完全に削除
-Delete connection point	接続ポイントを削除
 Delete earth electrode	接地極を削除
-Delete element	要素を削除
 Delete enclosure	エンクロージャーを削除
 Delete enclosure {} with everything placed in it?	エンクロージャー {} を配置済みの内容ごと削除しますか?
 Delete group	グループを削除
@@ -977,6 +982,10 @@ Enter a user name: other users see it on your locks.	ユーザー名を入力し
 Enter coordinates	座標を入力
 Enter coordinates…	座標を入力…
 Entry	エントリ
+Equal centre distances horizontally	水平方向に中心間隔を均等
+Equal centre distances vertically	垂直方向に中心間隔を均等
+Equal gaps horizontally	水平方向に等間隔
+Equal gaps vertically	垂直方向に等間隔
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	取付板前面の推定空気温度 (デバイスの損失電力、気候)
 Estimated from the luminous flux of its part	その部品の光束から推定
@@ -1049,6 +1058,8 @@ File of another system (connector)	他のシステムのファイル (コネク�
 File {}	ファイル {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	他のシステムのファイル (CSV、JSON, KiCad, FreeCAD)
 Fill	入力
+Fill and stroke	フィルとストローク
+Fill:	フィル:
 Filled	塗りつぶし
 Filled arrow	塗りつぶし矢印
 Filter…	フィルター…
@@ -1310,6 +1321,7 @@ In development: not released yet	開発中：未リリース
 In emergency operation	非常時
 In every section counting starts again after the section number (2.3.1).	各セクションでは、セクション番号の後から番号付けが再開されます (2.3.1)。
 In half of the hours	時間の半分で
+In one file with placeholders	プレースホルダー付きの 1 つのファイルに
 In review	レビュー中
 In strip order; PE and other non-numeric terminals keep their designation	端子台の順序で番号付けします。PE などの数字以外の端子は名称を保持します
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	ブラウザーでは、Web ページからのリクエストを許可するサービスだけが動作します (Anthropic は許可、Ollama には OLLAMA_ORIGINS を設定)。
@@ -1937,6 +1949,7 @@ Optional	任意
 Options	オプション
 Orbit direction	回転方向
 Orbit the 3D view	3D ビューを回転
+Order	順序
 Ordinary cable	通常のケーブル
 Origin	発生元
 Origin of the plant	設備の原点
@@ -2060,6 +2073,7 @@ Pick a room in the lighting view first	まず照明ビューで部屋を選ん�
 Pick a room or a luminaire in the lighting view	照明ビューで部屋または照明器具を選んでください
 Picks it in the lighting view	照明ビューで選択します
 Picture of	画像の元
+Pictures of the symbol	シンボルの画像
 Pie of a circle: centre, start point and end point	おうぎ形：中心、始点、終点
 Pin to the top of the list	リストの先頭に固定
 Pin-out	ピン配置
@@ -2125,7 +2139,6 @@ Points	点
 Points of the centre line	中心線の点
 Polygon	多角形
 Polyline	ポリライン
-Polyline / rectangle	ポリライン / 四角形
 Port	ポート
 Port A	ポート A
 Port B	ポート B
@@ -2569,6 +2582,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicircle	半円
 Semicolon	セミコロン
 Send	送信
+Send backward	背面へ移動
 Send to back	最背面へ移動
 Separator	分離器
 Separator text	区切りテキスト
@@ -2765,6 +2779,7 @@ Strip along the walls that is no part of the working plane	壁沿いの、作業
 Strip on the rail	レール上の端子台
 Strip {} mm	被覆剥き {} mm
 Strips / plugs	端子台 / プラグ
+Stroke:	ストローク:
 Structure (IEC 81346)	構造 (IEC 81346)
 Structure (function / location)…	構造 (機能 / 取付場所)…
 Structure box	構造ボックス
@@ -2818,7 +2833,6 @@ Symbols, macros, devices and unplaced functions: search, favorites, recently use
 Synchronize	同期
 Synchronize function texts	機能テキストを同期
 Synchronize project parts from database	データベースからプロジェクト部品を同期
-T Text	T テキスト
 T-connections	T 接続
 Tab	タブ
 Table import failed: {}	表のインポートに失敗しました: {}
@@ -3145,6 +3159,7 @@ Title blocks, plot frames and page templates	表題欄、図枠、ページテ�
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	部品サーバー上ですべてのプロジェクトが共有する表題欄、レポートスキーム、図枠（部品 › 部品サーバー）
 Title or standard, e.g. VDE 0100-600	タイトルまたは規格 (例: VDE 0100-600)
 To do	未完了
+To the element selected first	最初に選択した要素を基準
 Toggle corner direction while drawing wires	電線描画中にコーナーの向きを切り替え
 Toggle routing around symbols (wire tool)	シンボル回避ルーティングの切り替え (電線ツール)
 Too bright	明るすぎる
@@ -3759,10 +3774,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} slots, ports {}	{}: スロット {} 個、ポート {}
 {}: {} terminals renumbered	{}: {} 個の端子の番号を振り直しました
 {}: {} wires, {} m wire in total	{}: 電線 {} 本、合計 {} m
-— Line	— 線
-• Connection point	• 接続ポイント
-○ Circle	○ 円
-☐ Rect	☐ 四角形
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ 競合: 前回のエクスポート以降にプロジェクトと相手システムの両方で変更されています。選択した競合は上書きされます
 ⚠ conflict	⚠ 競合
 ✔ All items are mounted.	✔ すべてのアイテムが取付済みです。
@@ -3780,7 +3791,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ➕ QR code	➕ QR コード
 ➕ Rectangle	➕ 四角形
 ➕ Text	➕ テキスト
-⬉ Select	⬉ 選択
 🌐 Parts server	🌐 部品サーバー
 📁 Project parts ({})	📁 プロジェクト部品 ({})
 📊 Fluid netlist	📊 流体ネットリスト

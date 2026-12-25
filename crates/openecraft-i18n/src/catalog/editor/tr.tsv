@@ -273,6 +273,7 @@ Arrow at the end	Sonda ok
 Arrow at the start	Başta ok
 As a click on the page: a switch changes over, a push button is pressed for a moment	Sayfadaki bir tıklama gibi: şalter konum değiştirir, butona kısa süre basılır
 As defined by the check	Kontrolün tanımladığı gibi
+As files beside the drawing	Çizimin yanında dosyalar olarak
 As in the project	Projedeki gibi
 As set all year	Yıl boyunca ayarlandığı gibi
 As set for the device	Cihaz için ayarlandığı gibi
@@ -364,6 +365,7 @@ Boundary	Sınır
 Boxes	Kutular
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Şebekenin her koruma cihazında kısa devre akımına karşı kesme kapasitesi, devresinin sonundaki en düşük arıza akımında açma, kabloların kısa devre dayanımı ve üst kademedeki cihazla seçicilik.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Köprü: dört tel; bağlantı bir taraftan gelir ve diğer üçüne gider, önce karşı tarafa
+Bring forward	Bir öne getir
 Bring to front	Öne getir
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Panel pencerelerini ana pencerenin monitörüne getirir (bir monitörün bağlantısı kesildikten sonra)
 Build {}	Derleme {}
@@ -386,6 +388,8 @@ Busbar systems in the duct and rail totals	Kanal ve ray toplamlarında bara sist
 By placement: the end placed first	Yerleşime göre: ilk yerleştirilen uç
 By tag order: the end whose device tag comes first	Etiket sırasına göre: cihaz etiketi önce gelen uç
 Byte order mark	Bayt sırası işareti
+CAD programs show a box in place of a picture, OpenECraft reads the picture back	CAD programları resmin yerine bir kutu gösterir, OpenECraft resmi geri okur
+CAD programs show the pictures and can move them	CAD programları resimleri gösterir ve taşıyabilir
 CCF	CCF
 CSV or Excel	CSV veya Excel
 CSV or JSON from another system; known numbers are updated	Başka bir sistemden CSV veya JSON; bilinen numaralar güncellenir
@@ -414,6 +418,8 @@ Card	Kart
 Cards without station: {}	İstasyonsuz kartlar: {}
 Cell temperatures of the strings	Dizilerin hücre sıcaklıkları
 Centre	Merkez
+Centre on horizontal axis	Yatay eksende ortala
+Centre on vertical axis	Dikey eksende ortala
 Chain: outgoing points to the next page, incoming points to the previous one	Zincir: çıkan noktalar sonraki sayfaya, gelen noktalar öncekine
 Change project properties of the selected projects	Seçili projelerin proje özelliklerini değiştir
 Change request	Değişiklik talebi
@@ -467,6 +473,7 @@ Choices	Seçenekler
 Choices (separated by commas)	Seçenekler (virgülle ayrılmış)
 Choose	Seç
 Choose a cabinet first: mounting planes divide its inside.	Önce bir pano seçin: montaj düzlemleri onun içini böler.
+Choose a fill first: a shape without a fill needs its outline	Önce bir dolgu seçin: dolgusuz bir şeklin konturu olmalıdır
 Choose a model of the service	Hizmetin bir modelini seçin
 Choose a revision, a checkpoint or a project file to compare the project with.	Projeyi karşılaştırmak için bir revizyon, bir kontrol noktası veya bir proje dosyası seçin.
 Choose a room first: floor-standing parts go on its floor.	Önce bir oda seçin: zemine konan parçalar onun zeminine yerleştirilir.
@@ -511,6 +518,7 @@ Click start and end point	Başlangıç ve bitiş noktasına tıklayın
 Click start and end point, then a point on the arc	Başlangıç ve bitiş noktasına, ardından yay üzerindeki bir noktaya tıklayın
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Daire diliminin merkezine, başlangıç noktasına ve bitiş noktasına tıklayın (saat yönünün tersine) · Bitirmek için Esc veya sağ tık
 Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	Köşe noktalarına tıklayın; çift tıklama, Enter veya sağ tıklama çizgiyi bitirir, ilk noktasına tıklamak onu kapatır
+Click the corner points; double click, Enter, right click or a click on its first point closes the polygon	Köşe noktalarına tıklayın; çift tıklama, Enter, sağ tık veya ilk noktaya tıklama çokgeni kapatır
 Click the corners of a machine or building, double-click to finish	Bir makinenin veya binanın köşelerine tıklayın, bitirmek için çift tıklayın
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Arsa sınırının köşelerine tıklayın · ilkine tıklama, çift tıklama veya Enter: kapat · Geri: geri al · Esc: dur
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	İç duvarların uçlarına tıklayın; her tıklama bir sonrakini başlatır, duvara yakın uçlar duvara yapışır. Esc, Enter veya çift tıklama zinciri, ikinci Esc aracı bitirir.
@@ -553,10 +561,10 @@ Close door	Kapıyı kapat
 Close page tab	Sayfa sekmesini kapat
 Close project	Projeyi kapat
 Close shared project	Paylaşılan projeyi kapat
-Closed / filled	Kapalı / dolu
 Closed arrow	Kapalı ok
 Closed curve	Kapalı eğri
 Closed segment	Kapalı segment
+Closed shape	Kapalı şekil
 Closed {} on the project server	{} proje sunucusunda kapatıldı
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft'ı kapatır, indirilen güncellemeyi yükler ve yeniden başlatır
 Closes the project, asking to save unsaved changes, and shows the welcome page	Projeyi kapatır, kaydedilmemiş değişiklikleri kaydetmeyi sorar ve başlangıç sayfasını gösterir
@@ -737,7 +745,6 @@ Daylight of the plot	Arsanın gün ışığı
 Daylight over the year	Yıl boyunca gün ışığı
 Dead	Gerilimsiz
 Decimals	Ondalık basamak
-Default	Varsayılan
 Default ({})	Varsayılan ({})
 Default for new projects	Yeni projeler için varsayılan
 Default label	Varsayılan yazı
@@ -754,9 +761,7 @@ Delete air-termination rod	Paratoner çubuğunu sil
 Delete cable (its wires are removed from it)	Kabloyu sil (telleri kablodan çıkarılır)
 Delete comment	Yorumu sil
 Delete completely	Tamamen sil
-Delete connection point	Bağlantı noktasını sil
 Delete earth electrode	Topraklama elektrodunu sil
-Delete element	Öğeyi sil
 Delete enclosure	Panoyu sil
 Delete enclosure {} with everything placed in it?	{} panosu içine yerleştirilen her şeyle birlikte silinsin mi?
 Delete group	Grubu sil
@@ -1011,6 +1016,10 @@ Enter a user name: other users see it on your locks.	Bir kullanıcı adı girin:
 Enter coordinates	Koordinat gir
 Enter coordinates…	Koordinat gir…
 Entry	Giriş
+Equal centre distances horizontally	Yatayda eşit merkez aralığı
+Equal centre distances vertically	Dikeyde eşit merkez aralığı
+Equal gaps horizontally	Yatayda eşit boşluk
+Equal gaps vertically	Dikeyde eşit boşluk
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Montaj plakasının önündeki tahmini hava sıcaklığı (cihazların güç kaybı, iklim)
 Estimated from the luminous flux of its part	Parçasının ışık akısından tahmin edilmiştir
@@ -1085,6 +1094,8 @@ File of another system (connector)	Başka bir sistemin dosyası (bağlayıcı)
 File {}	Dosya {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Diğer sistemlerin dosyaları (CSV, JSON, KiCad, FreeCAD)
 Fill	Doldur
+Fill and stroke	Dolgu ve kontur
+Fill:	Dolgu:
 Filled	Dolu
 Filled arrow	Dolu ok
 Filter…	Filtre…
@@ -1352,6 +1363,7 @@ In development: not released yet	Geliştiriliyor: henüz yayınlanmadı
 In emergency operation	Acil durum işletiminde
 In every section counting starts again after the section number (2.3.1).	Her bölümde sayım, bölüm numarasından sonra yeniden başlar (2.3.1).
 In half of the hours	Saatlerin yarısında
+In one file with placeholders	Yer tutucularla tek dosyada
 In review	İncelemede
 In strip order; PE and other non-numeric terminals keep their designation	Şerit sırasına göre; PE ve sayısal olmayan diğer klemensler tanımlarını korur
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Tarayıcıda yalnızca web sayfalarından gelen isteklere izin veren hizmetler çalışır (Anthropic izin verir; Ollama için OLLAMA_ORIGINS ayarlayın).
@@ -2004,6 +2016,7 @@ Optional	İsteğe bağlı
 Options	Seçenekler
 Orbit direction	Döndürme yönü
 Orbit the 3D view	3B görünümü döndür
+Order	Sıra
 Ordinary cable	Normal kablo
 Origin	Köken
 Origin of the plant	Tesisin orijini
@@ -2129,6 +2142,7 @@ Pick a room in the lighting view first	Önce aydınlatma görünümünde bir oda
 Pick a room or a luminaire in the lighting view	Aydınlatma görünümünde bir oda veya armatür seçin
 Picks it in the lighting view	Onu aydınlatma görünümünde seçer
 Picture of	Resmin kaynağı
+Pictures of the symbol	Sembolün resimleri
 Pie of a circle: centre, start point and end point	Daire dilimi: merkez, başlangıç noktası ve bitiş noktası
 Pin to the top of the list	Listenin en üstüne sabitle
 Pin-out	Pin dizilimi
@@ -2198,7 +2212,6 @@ Points	Noktalar
 Points of the centre line	Orta çizginin noktaları
 Polygon	Çokgen
 Polyline	Çoklu çizgi
-Polyline / rectangle	Çoklu çizgi / dikdörtgen
 Port	Bağlantı noktası
 Port A	Port A
 Port B	Port B
@@ -2661,6 +2674,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicircle	Yarım daire
 Semicolon	Noktalı virgül
 Send	Gönder
+Send backward	Bir arkaya gönder
 Send to back	Arkaya gönder
 Separator	Ayırıcı
 Separator text	Ayırıcı metin
@@ -2864,6 +2878,7 @@ Strip along the walls that is no part of the working plane	Duvarlar boyunca çal
 Strip on the rail	Ray üzerindeki şerit
 Strip {} mm	Soyma {} mm
 Strips / plugs	Şeritler / fişler
+Stroke:	Kontur:
 Structure (IEC 81346)	Yapı (IEC 81346)
 Structure (function / location)…	Yapı (fonksiyon / konum)…
 Structure box	Yapı kutusu
@@ -2919,7 +2934,6 @@ Symbols, macros, devices and unplaced functions: search, favorites, recently use
 Synchronize	Eşitle
 Synchronize function texts	Fonksiyon metinlerini eşitle
 Synchronize project parts from database	Proje parçalarını veritabanından eşitle
-T Text	T Metin
 T-connections	T bağlantıları
 Tab	Sekme
 Table import failed: {}	Tablo içe aktarma başarısız oldu: {}
@@ -3258,6 +3272,7 @@ Title blocks, plot frames and page templates	Antetler, çizim çerçeveleri ve s
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Parça sunucusunda tüm projelerin paylaştığı antetler, rapor şemaları ve çizim çerçeveleri (Parçalar › Parça sunucusu)
 Title or standard, e.g. VDE 0100-600	Başlık veya standart, ör. VDE 0100-600
 To do	Yapılacak
+To the element selected first	İlk seçilen öğeye göre
 Toggle corner direction while drawing wires	Tel çizerken köşe yönünü değiştir
 Toggle routing around symbols (wire tool)	Sembollerin etrafından yönlendirmeyi aç / kapat (tel aracı)
 Too bright	Çok parlak
@@ -3893,10 +3908,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} slots, ports {}	{}: {} slot, portlar {}
 {}: {} terminals renumbered	{}: {} klemens yeniden numaralandırıldı
 {}: {} wires, {} m wire in total	{}: {} tel, toplam {} m tel
-— Line	— Çizgi
-• Connection point	• Bağlantı noktası
-○ Circle	○ Daire
-☐ Rect	☐ Dikdörtgen
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Çakışmalar: son dışa aktarımdan bu yana hem projede hem diğer sistemde değiştirildi; işaretlenen çakışmaların üzerine yazılır
 ⚠ conflict	⚠ çakışma
 ✔ All items are mounted.	✔ Tüm öğeler monte edildi.
@@ -3914,7 +3925,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ➕ QR code	➕ QR kodu
 ➕ Rectangle	➕ Dikdörtgen
 ➕ Text	➕ Metin
-⬉ Select	⬉ Seç
 🌐 Parts server	🌐 Parça sunucusu
 📁 Project parts ({})	📁 Proje parçaları ({})
 📊 Fluid netlist	📊 Akışkan ağ listesi
