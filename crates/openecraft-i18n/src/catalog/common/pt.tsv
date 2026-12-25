@@ -334,6 +334,7 @@ Invalid segment name: {}	Nome de segmento inválido: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Ele não é afiliado, endossado nem patrocinado pelos proprietários desses nomes.
 Italic	Itálico
 Item ids (default: the whole page as a page macro)	IDs dos itens (padrão: a página inteira como macro de página)
+Items	Itens
 Its MPP tracker (input), from 1	O seu rastreador MPP (entrada), a partir de 1
 Job	Ordem de serviço
 Join the Discord server	Entrar no servidor Discord
@@ -785,6 +786,7 @@ Sign out	Sair
 Sign the report	Assinar o relatório
 Signal lamp	Sinaleiro
 Signal type	Tipo de sinal
+Signature	Assinatura
 Signed	Assinado
 Signed by {} on {}	Assinado por {} em {}
 Signed in as {}	Conectado como {}
