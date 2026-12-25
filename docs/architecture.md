@@ -638,7 +638,7 @@ all built-in checks and the device view of roadmap 2.41 on the same project with
 keystroke in its filter (no row evaluated), each beside the grouping of today's navigator. Apart from the benchmark project it imports a device list of 100,000 rows again by the foreign keys of its system, as `import_into` applies it, and writes the list with those keys (3.22 follow-ups PR 4: each key found by the index by object of `ForeignKeys`), and it searches the mounting points in reach of a dragged device in an enclosure of 2,000 items (roadmap 2.26; alone with `-- layout`). Each result has a *target*, the budget above, which is only reported,
 and a *limit* that makes the benchmark exit with an error. The editor does not reach the
 targets yet, so a limit is the time measured ×1.5 (roadmap 1.1, decision D-R8: on a CI machine,
-and on the `scale` projects locally where that was less; a case not yet measured keeps a wide margin); limits are only ever lowered, to the new
+and on the `scale` projects on a desktop where that was less, until the first times of CI replace them; a case not yet measured keeps a wide margin); limits are only ever lowered, to the new
 measurement ×1.5 as work lands, never raised to make a change pass.
 
     cargo bench -p openecraft-analysis --bench speed -- block    # the block properties only
