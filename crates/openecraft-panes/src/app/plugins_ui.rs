@@ -2,11 +2,16 @@
 //! plugin reports and exports, and the plugin manager (enable / disable, load errors).
 
 use crate::jobs::Job;
-use openecraft_api::params::Param;
-use openecraft_api::{Command, PluginPane, Table};
+use crate::plugin_commands::PluginCommands;
+use crate::session::Session;
+use openecraft_api::params::{text, Param};
+use openecraft_api::{Command, Origin, PluginPane, Plugins, Table, PLUGIN_PATH_VAR};
 use openecraft_core::model::scripts::Script;
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr, tr_fmt, Lang};
+use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::ui_kit::{card, chip, row_from_right, toolbar};
+use egui::RichText;
 use serde_json::{Map, Value};
 use std::collections::HashMap;
 
@@ -307,6 +312,165 @@ pub fn add_plugin_symbols(session: &mut crate::session::Session, plugins: &opene
         })?;
     }
     Ok(n)
+}
+
+/// The commands of the enabled plugins by plugin, the stored scripts of the project with those of their plugin.
+pub fn plugin_groups(plugins: &Plugins, prj: &Project) -> Vec<(String, Vec<Command>)> {
+    let scripts = |id: &str| (id == openecraft_api::builtin::scripts::ID).then(|| plugins.script_commands(prj)).into_iter().flatten();
+    let commands = |l: &openecraft_api::Loaded| l.registry.commands.iter().cloned().chain(scripts(&l.info.id)).collect();
+    plugins.list().iter().filter(|l| l.enabled && !l.registry.commands.is_empty()).map(|l| (text(&l.info.name).to_string(), commands(l))).collect()
+}
+
+/// The commands of the plugins act on the open project: without one (`closed`) they are greyed out
+/// (the welcome page), except those that need none (`Command::needs_project`), which run on
+/// the empty project behind the welcome page.
+pub fn command_enabled(plugins: &Plugins, closed: bool, c: &Command) -> bool {
+    (!closed || !c.needs_project) && plugins.missing_right(c).is_none()
+}
+
+/// Why a command of a plugin is greyed out.
+pub fn command_refusal(plugins: &Plugins, closed: bool, c: &Command) -> String {
+    match plugins.missing_right(c) {
+        Some(right) if !closed => openecraft_core::collab::needs(right),
+        _ => tr("Open or create a project first").to_string(),
+    }
+}
+
+/// Manage plugins: the plugins with what they add, switched on and off.
+pub fn plugins_pane(session: &mut Session, plugins: &mut Plugins, st: &mut PluginsUi, ui: &mut egui::Ui) {
+    let mut toggled = Vec::new();
+    let mut loaded = false;
+    let mut step = None;
+    ui.scope(|ui| {
+        card(ui, |ui| {
+            ui.weak(tr_fmt!("Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).", PLUGIN_PATH_VAR));
+            ui.add_space(4.0);
+            ui.label(tr("Plugin folder"));
+            row_from_right(ui, |ui| {
+                if ui.add_enabled(!st.folder.trim().is_empty(), egui::Button::new(tr("Load plugins"))).clicked() {
+                    loaded = st.load_folder(plugins);
+                }
+                let w = ui.available_width().max(120.0);
+                ui.add(egui::TextEdit::singleline(&mut st.folder).desired_width(w))
+                    .on_hover_text(tr("Folder containing plugin subfolders with plugin.json files"));
+            });
+        });
+        ui.add_space(6.0);
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+            step = installs::installed_plugins(ui, &mut st.installs, plugins);
+            ui.add_space(6.0);
+            for l in plugins.list() {
+                card(ui, |ui| {
+                    ui.horizontal_wrapped(|ui| {
+                        let mut on = l.enabled;
+                        if ui.checkbox(&mut on, RichText::new(text(&l.info.name)).strong()).changed() {
+                            toggled.push((l.info.id.clone(), on));
+                        }
+                        if !l.info.version.is_empty() {
+                            chip(ui, &l.info.version);
+                        }
+                        match &l.origin {
+                            Origin::BuiltIn => {
+                                chip(ui, tr("built-in"));
+                            }
+                            Origin::External(dir) => {
+                                ui.weak(dir.display().to_string());
+                            }
+                        }
+                    });
+                    if !l.info.description.is_empty() {
+                        ui.label(text(&l.info.description));
+                    }
+                    let r = &l.registry;
+                    ui.weak(tr_fmt!("{} commands, {} checks, {} reports, {} exports", r.commands.len(), r.checks.len(), r.reports.len(), r.exporters.len()));
+                });
+                ui.add_space(6.0);
+            }
+            for e in &plugins.errors {
+                ui.label(RichText::new(e).color(crate::style::error()));
+            }
+        });
+    });
+    if let Some(step) = step {
+        loaded |= st.installs.start(step, plugins, ui.ctx());
+    }
+    if loaded || !toggled.is_empty() {
+        for (id, on) in toggled {
+            plugins.set_enabled(&id, on);
+        }
+        session.plugins_changed();
+    }
+}
+
+/// Plugin commands: every command of the plugins by plugin, with a search; the star
+/// pins a command to the Plugins tab. Gives the command clicked. `closed`: no project is open.
+pub fn plugin_commands_pane(prj: &Project, plugins: &Plugins, cmds: &mut PluginCommands, closed: bool, ui: &mut egui::Ui) -> Option<Command> {
+    let mut start = None;
+    let mut star = None;
+    let mut moved = None;
+    // The favorites as the Plugins tab shows them: of the plugins switched on.
+    let groups = plugin_groups(plugins, prj);
+    let all: Vec<&Command> = groups.iter().flat_map(|(_, c)| c).collect();
+    let favorites: Vec<String> = crate::plugin_commands::pick(&cmds.favorites, &all, |c| &c.name).into_iter().map(|c| c.name.clone()).collect();
+    toolbar(ui, |ui| {
+        ui.horizontal(|ui| {
+            icons::show(ui, Icon::Find, 16.0);
+            ui.add(egui::TextEdit::singleline(&mut cmds.query).hint_text(tr("Search (* and ? as placeholders)…")).desired_width(f32::INFINITY));
+        });
+    });
+    ui.add_space(6.0);
+    let searching = !cmds.query.trim().is_empty();
+    let mut found = 0;
+    card(ui, |ui| {
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+            for (plugin, commands) in &groups {
+                let hits: Vec<&Command> = commands
+                    .iter()
+                    .filter(|c| cmds.matches(&[&super::ribbon_ui::humanize(&c.name), text(&c.help), plugin, &c.name]))
+                    .collect();
+                if hits.is_empty() {
+                    continue;
+                }
+                found += hits.len();
+                let header = format!("{plugin} ({})", hits.len());
+                egui::CollapsingHeader::new(header).id_salt(("plugin_commands", &plugin)).open(searching.then_some(true)).show(ui, |ui| {
+                    for c in hits {
+                        ui.horizontal(|ui| {
+                            let fav = cmds.is_favorite(&c.name);
+                            let tip = if fav { tr("Remove from favorites") } else { tr("Add to favorites") };
+                            if icons::toggle_button(ui, if fav { Icon::StarFilled } else { Icon::Star }, tip, fav).clicked() {
+                                star = Some(c.name.clone());
+                            }
+                            if let Some(i) = favorites.iter().position(|f| *f == c.name) {
+                                for (up, icon, tip) in [(true, Icon::Upload, tr("Move up")), (false, Icon::Download, tr("Move down"))] {
+                                    let step = openecraft_core::model::list_step(&favorites, i, up);
+                                    if ui.add_enabled_ui(step.is_some(), |ui| icons::button(ui, icon, tip)).inner.clicked() {
+                                        moved = step;
+                                    }
+                                }
+                            }
+                            let enabled = command_enabled(plugins, closed, c);
+                            let r = ui.add_enabled_ui(enabled, |ui| icons::text_button(ui, Icon::Plugin, &super::ribbon_ui::humanize(&c.name))).inner;
+                            if r.on_hover_text(text(&c.help)).on_disabled_hover_text(command_refusal(plugins, closed, c)).clicked() {
+                                start = Some(c.clone());
+                            }
+                            ui.add(egui::Label::new(RichText::new(text(&c.help)).weak()).truncate());
+                        });
+                    }
+                });
+            }
+            if found == 0 {
+                ui.weak(tr("(no entries)"));
+            }
+        });
+    });
+    if let Some(name) = star {
+        cmds.toggle_favorite(&name);
+    }
+    if let Some((name, before)) = moved {
+        cmds.move_favorite(&name, before.as_deref());
+    }
+    start
 }
 
 #[cfg(test)]
