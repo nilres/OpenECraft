@@ -661,6 +661,22 @@ fn a_cable_is_stripped_and_its_cores_run_on_one_by_one() {
     }
 }
 
+/// A sheath does not end in front of the closed door, and a cable with no way tells why.
+#[test]
+fn a_sheath_ends_inside_of_the_cabinet_and_a_cable_without_a_way_tells_why() {
+    let mut s = demo();
+    let depth = s.project().unwrap().layout.enclosures[0].depth;
+    let mut strip = |z: f32| run(&mut s, "strip_cable", json!({ "key": "-W1", "end": 1, "point": { "face": "plate", "x": 130, "y": 690, "z": z } }));
+    let e = strip(depth + 40.0).unwrap_err();
+    assert!(e.contains("outside of +CAB1"), "{e}");
+    assert!(strip(30.0).is_ok());
+    let before = run(&mut s, "show_route", json!({ "key": "-W1", "surfaces": false })).unwrap();
+    assert_eq!(before["problem"], Value::Null);
+    run(&mut s, "set_cable_shield", json!({ "cable": "-W1", "diameter": 400 })).unwrap();
+    let route = run(&mut s, "show_route", json!({ "key": "-W1", "surfaces": false })).unwrap();
+    assert!(route["length_mm"] == json!(0.0) && route["problem"].as_str().is_some_and(|p| p.contains("-W1 cannot be routed")), "{route}");
+}
+
 #[test]
 fn a_route_that_follows_from_a_place_on_keeps_its_points_before_it() {
     let mut s = demo();
@@ -1198,4 +1214,32 @@ fn only_a_wire_to_the_door_is_said_to_run_there() {
     layout.controls.push(control);
     let (problem, count) = said(&s, &on_door);
     assert!(problem.is_some_and(|p| p.contains("runs to the door")) && count == 1);
+}
+
+/// Plan 2.29, PR 4: a hose line's cores carry hoses, which take its tag as their number (with the core
+/// where it has several), and refuse electrical connections; a cable refuses a hose.
+#[test]
+fn a_hose_line_carries_hoses_and_numbers_them() {
+    let mut s = with_project((openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "pneumatic_press").unwrap().build)());
+    let hoses = |s: &mut Session| run(s, "list_hoses", json!({})).unwrap()["hoses"].as_array().unwrap().clone();
+    let first = hoses(&mut s)[0].clone();
+    let key = first["key"].as_str().unwrap().to_string();
+    let wire = connections(&mut s)[0]["key"].as_str().unwrap().to_string();
+    let made = run(&mut s, "add_cable", json!({ "tag": "-H1", "cores": "1 2", "media": "hose" })).unwrap();
+    assert_eq!(made["media"], "hose");
+    assert!(run(&mut s, "assign_core", json!({ "cable": "-H1", "core": "2", "connection": wire })).unwrap_err().contains("No hose"));
+    run(&mut s, "assign_core", json!({ "cable": "-H1", "core": "1", "connection": key })).unwrap();
+    let number = |s: &mut Session| hoses(s).into_iter().find(|h| h["key"] == key.as_str()).unwrap()["number"].clone();
+    assert_eq!(number(&mut s), "-H1:1");
+    run(&mut s, "set_cable", json!({ "cable": "-H1", "cores": "1" })).unwrap();
+    assert_eq!(number(&mut s), "-H1");
+    assert_eq!(run(&mut s, "list_cable_cores", json!({ "cable": "-H1" })).unwrap()["media"], "hose");
+    run(&mut s, "add_cable", json!({ "tag": "-W90", "cores": "1" })).unwrap();
+    assert!(run(&mut s, "assign_core", json!({ "cable": "-W90", "core": "1", "connection": key })).unwrap_err().contains("No connection"));
+    assert!(run(&mut s, "set_cable", json!({ "cable": "-H1", "media": "rope" })).unwrap_err().contains("Unknown line medium"));
+    // Back to a cable, the hose keeps the number of its net.
+    run(&mut s, "set_cable", json!({ "cable": "-H1", "media": "cable" })).unwrap();
+    assert_eq!(number(&mut s), first["number"]);
+    let prj = s.project().unwrap();
+    assert_eq!(Project::from_json(&prj.to_json()).unwrap().cable("-H1"), prj.cable("-H1"));
 }
