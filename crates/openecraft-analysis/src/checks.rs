@@ -66,7 +66,7 @@ pub fn builtin() -> Vec<Check> {
             v.extend(openecraft_core::conndef::drawn_plans(prj, rd.connections()));
             v
         }),
-        reading("cable_cores", tr_const!("Cable cores and shields"), &[Area::Rest, Area::Connections], |prj, rd| check_cable_cores(prj, rd.connections())),
+        reading("cable_cores", tr_const!("Cable cores and shields"), &[Area::Pages, Area::Rest, Area::Open, Area::Connections], |prj, rd| check_cable_cores(prj, rd.open(), rd.connections())),
         reading("core_count_mismatch", tr_const!("Cores against the cable part"), &[Area::Rest], |prj, _| check_core_count(prj)).explained(tr_const!("The cable has another number of cores than its part names: a core was added or removed by hand, or the part was changed in the parts database. Fix: select the part again (select_line or apply_cable_part), or correct the cores of the cable.")),
         reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::conndef::orphans(prj)).explained(tr_const!("A connection definition point gives a wire its data (cross-section, colour, number) only where it sits on the wire. This one sits on no wire, so its data is not used. Fix: move it onto its wire, or delete it.")),
         reading("connection_symbols", tr_const!("Connection symbols"), &[Area::Pages, Area::Rest, Area::Open], |prj, rd| openecraft_core::netlist::junctions::problems(prj, rd.open())),
@@ -279,7 +279,8 @@ pub fn run_builtin(prj: &Project, an: &Analysis) -> Vec<Issue> {
 
 /// The library items a standard can hold that the project uses, by kind and key, as far as the
 /// check can tell one taken from further down: the plot frames and the title blocks of its pages, the forms, schemes
-/// and definitions of its report pages and report blocks.
+/// and definitions of its report pages and report blocks, the replacement tables its formats name, the labeling scheme
+/// chosen. An import scheme or export profile is named by whoever imports or exports, not by the project.
 /// Macros and page templates are copied where they are used; the plot style table has one key, so the first
 /// standard holding it is the one it comes from.
 fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str, String)> {
@@ -299,7 +300,9 @@ fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str,
         let form = if named { ("report_scheme", openecraft_core::model::standards::scheme_key(kind, scheme)) } else { ("report_form", kind.as_str().to_string()) };
         [form, ("report_definition", kind.as_str().to_string())]
     });
-    frames.chain(title_blocks).chain(symbols).chain(reports).collect()
+    let tables = openecraft_core::block_format::tables::used_global(prj).into_iter().map(|table| ("table", table));
+    let labeling = openecraft_core::marking::scheme(prj, None).map(|s| ("labeling_scheme", s.name));
+    frames.chain(title_blocks).chain(symbols).chain(reports).chain(tables).chain(labeling).collect()
 }
 
 /// Texts that cannot be read on the pages of the items (schematics, overviews, graphics), one
@@ -413,6 +416,8 @@ fn check_standards(prj: &Project, used: &std::collections::BTreeSet<(&'static st
             "report_form" => issue!(Severity::Warning, None, "The form of the report {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             "report_scheme" => issue!(Severity::Warning, None, "Report scheme {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             "report_definition" => issue!(Severity::Warning, None, "Report definition {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
+            "table" => issue!(Severity::Warning, None, "Replacement table {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
+            "labeling_scheme" => issue!(Severity::Warning, None, "Labeling scheme {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             _ => issue!(Severity::Warning, None, "Plot frame {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
         })
         .collect()
@@ -1077,9 +1082,12 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist, connections: &[o
 }
 
 /// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
-/// not drawn, a connection carried by two cores and a group shield over a core the cable lacks.
-fn check_cable_cores(prj: &Project, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
+/// not drawn, a connection carried by two cores, a core of a hose or pipe line on an electrical connection or of
+/// another line on a hose, and a group shield over a core the cable lacks.
+fn check_cable_cores(prj: &Project, open: &Netlist, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
     let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
+    // The hoses only where a line is one: they cost a walk of every fluid net.
+    let hoses: BTreeSet<connection::ConnectionKey> = if prj.cables.iter().any(|c| c.media.is_fluid()) { openecraft_core::fluid::hose_keys(prj, open).into_iter().collect() } else { BTreeSet::new() };
     let mut carried: BTreeMap<connection::ConnectionKey, Vec<u64>> = BTreeMap::new();
     let mut v = Vec::new();
     for c in &prj.cables {
@@ -1089,7 +1097,10 @@ fn check_cable_cores(prj: &Project, connections: &[openecraft_core::netlist::Con
                 v.push(openecraft_core::issue!(Severity::Warning, None, "{}: core {} has data but is not a core of the cable", c.tag, r.name).about([c.id, r.id]).discriminated(r.id.to_string()));
             }
             let Some(key) = r.connection else { continue };
-            if !drawn.contains(&key) {
+            let (own, other) = if c.media.is_fluid() { (&hoses, &drawn) } else { (&drawn, &hoses) };
+            if other.contains(&key) {
+                v.push(openecraft_core::issue!(Severity::Warning, None, "{}: core {} carries connection {} of another medium than the line", c.tag, r.name, key).about([c.id, r.id]).discriminated(r.id.to_string()));
+            } else if !own.contains(&key) {
                 v.push(openecraft_core::issue!(Severity::Warning, None, "{}: core {} carries connection {}, which is not drawn", c.tag, r.name, key).about([c.id, r.id]).discriminated(r.id.to_string()));
             }
             carried.entry(key).or_default().push(r.id);
