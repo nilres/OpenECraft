@@ -1,1 +1,1 @@
-- **Faster edits in large projects:** placing, deleting or renaming a symbol on a page no longer goes through the devices of the whole project: in a project of 2,000 pages the edit is recorded in about a millisecond instead of a tenth of a second.
+- **Less work per edit in large projects:** placing, deleting or renaming a symbol on a page no longer goes through the devices of the whole project to keep their ids.

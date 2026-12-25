@@ -29,10 +29,6 @@ Add link	Добавить ссылку
 Add to favorites	Добавить в избранное
 Address	Адрес
 Administrator	Администратор
-Align bottom	Выровнять по нижнему краю
-Align left	Выровнять по левому краю
-Align right	Выровнять по правому краю
-Align top	Выровнять по верхнему краю
 Aluminium	Алюминий
 Ambient temperature	Температура окружающей среды
 Angle	Угол
@@ -86,9 +82,7 @@ Catalog id	ID каталога
 Category	Категория
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категория; \" / \" разделяет её уровни, например, Двигатели / Звезда-треугольник
 Centimetre	Сантиметр
-Centre horizontally	Центрировать по горизонтали
 Centre point	Центр
-Centre vertically	Центрировать по вертикали
 Centred	По центру
 Certificates	Сертификаты
 Change	Изменение
@@ -175,6 +169,7 @@ Data type	Тип данных
 Datasheet	Техническое описание
 Date	Дата
 Daylight factor	Коэффициент естественной освещённости
+Default	По умолчанию
 Default value	Значение по умолчанию
 Degree of protection	Степень защиты
 Delete	Удалить
@@ -283,6 +278,7 @@ Fuse	Предохранитель
 General	Общие
 Generate	Создать
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторная соединительная коробка (устройство), к которой идут стринги, оттуда главный кабель DC к каждому инвертору; пусто: нет
+Geometry	Геометрия
 Gives up a subproject: its pages are unlocked again	Отменяет подпроект: его листы снова разблокируются
 Gland plate	Кабельный ввод (фланец)
 Glare rating	Оценка блескости
@@ -338,6 +334,7 @@ Invalid segment name: {}	Недопустимое имя сегмента: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Он не связан с владельцами этих названий, не одобрен и не спонсируется ими.
 Italic	Курсив
 Item ids (default: the whole page as a page macro)	ID элементов (по умолчанию: весь лист как макрос листа)
+Items	Элементы
 Its MPP tracker (input), from 1	Его MPP-трекер (вход), с 1
 Job	Задание
 Join the Discord server	Присоединиться к серверу Discord
@@ -789,6 +786,7 @@ Sign out	Выйти
 Sign the report	Подписать протокол
 Signal lamp	Сигнальная лампа
 Signal type	Тип сигнала
+Signature	Подпись
 Signed	Подписано
 Signed by {} on {}	Подписал {} {}
 Signed in as {}	Вход выполнен как {}
@@ -989,7 +987,6 @@ left	влево
 missing	отсутствует
 mm	мм
 none	нет
-normal	обычный
 not bonded	не подключён
 not connected	не подключено
 open	открыто
