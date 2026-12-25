@@ -7,7 +7,7 @@ use openecraft_core::model::Project;
 use openecraft_core::engine::Origin;
 use openecraft_core::store::history::Writer;
 use openecraft_core::store::layout::{self, ProjectFolderStore};
-use openecraft_core::store::{self, picked, FolderStore, Loaded, MemoryStore, ProjectStore as _, Tracked};
+use openecraft_core::store::{self, picked, FolderStore, MemoryStore, ProjectStore as _, Tracked};
 use openecraft_core::verify;
 use openecraft_i18n::{tr, tr_fmt};
 use std::path::Path;
@@ -326,7 +326,7 @@ fn open_as(name: &str, bytes: &[u8], edit: bool) -> Result<Opened, String> {
         return Err(tr("A split project is a folder of files: the browser cannot open it. Convert it to a project file (.oec) or an archive (.oecz) first.").into());
     }
     let store = FolderStore::open(Path::new(name))?;
-    let Loaded { project, conversion, .. } = store.load()?;
+    let store::Loaded { project, conversion, .. } = store.load()?;
     Ok(Opened { project, conversion, archive: false, tracked: store.into_seen(), changed: Vec::new() })
 }
 
@@ -345,16 +345,16 @@ pub fn changed_note(prj: &Project, changed: &[String]) -> Option<String> {
 /// The project of a folder picked in the browser: the split project of the index
 /// `index` the user chose as a file (see [`picked::pick`]).
 pub fn open_folder(index: &str, files: Vec<(String, Vec<u8>)>) -> Result<(Project, Conversion), String> {
-    let Loaded { project, conversion, .. } = MemoryStore::of_files(picked::read_picked(short_name(index), files)?.1).load()?;
+    let store::Loaded { project, conversion, .. } = MemoryStore::of_files(picked::read_picked(short_name(index), files)?.1).load()?;
     Ok((project, conversion))
 }
 
 /// [`open_folder`] with the place to save it back to (`handle`: the picked folder).
 pub fn open_folder_target(index: &str, files: Vec<(String, Vec<u8>)>, handle: Handle) -> Result<(Project, Conversion, WebTarget), String> {
     let (found, files) = picked::read_picked(short_name(index), files)?;
-    let picked = MemoryStore::of_files(files);
-    let Loaded { project: prj, conversion: conv, .. } = picked.load()?;
-    let files = picked.into_files();
+    let read = MemoryStore::of_files(files);
+    let store::Loaded { project: prj, conversion: conv, .. } = read.load()?;
+    let files = read.into_files();
     // Paths begin with the picked folder; writes go below it.
     let inside = found.split_once('/').map_or("", |(_, rest)| rest);
     let (dir, name) = inside.rsplit_once('/').map_or((String::new(), inside.to_string()), |(dir, name)| (format!("{dir}/"), name.to_string()));

@@ -6,7 +6,9 @@ use crate::store::{conformance, ProjectFolder};
 use crate::zip::{read_zip, ZipWriter};
 
 fn memory() -> (Fs, PathBuf) {
-    (MemoryFs::shared(), PathBuf::from("/mem/plant.oecz"))
+    let fs: Fs = MemoryFs::shared();
+    fs.create_dir_all(Path::new("/mem")).unwrap();
+    (fs, PathBuf::from("/mem/plant.oecz"))
 }
 
 fn renamed(prj: &Project, page: usize, name: &str) -> Project {
@@ -70,7 +72,6 @@ fn an_archive_of_version_1_gets_split_files_with_its_first_commit() {
     let prj = demo_project();
     let mut zip = ZipWriter::new("");
     zip.add("project.oec", prj.to_json().as_bytes());
-    fs.create_dir_all(Path::new("/mem")).unwrap();
     fs.write(&path, &zip.finish()).unwrap();
     let mut store = ArchiveStore::open_in(&fs, &path).unwrap();
     assert!(store.load().unwrap().project == prj);
