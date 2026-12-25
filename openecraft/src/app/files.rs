@@ -70,9 +70,9 @@ impl App {
         if let Some(name) = self.session.branch_name().filter(|_| !save_as) {
             return self.notify_warning(ctx, tr_fmt!("The branch {} is written as you edit; go back to the project to save it", name));
         }
-        // A job rewrites the files of the folder: the journal keeps the changes, they follow after it.
+        // A job or a merge of git changes the files of the folder: the session keeps the changes, they follow after it.
         if !save_as && self.session.files_held() {
-            return self.notify(ctx, tr("The project folder is being reorganised: your changes are kept and written when that is done"));
+            return self.notify(ctx, self.session.held_text());
         }
         // The project folder gets what its journal holds at once (Save folds).
         self.session.fold_now();

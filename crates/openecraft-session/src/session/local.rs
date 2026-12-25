@@ -857,6 +857,7 @@ impl Session {
     pub fn serve_clients(&mut self, can_commit: bool) -> bool {
         let retried = self.retry_hosting();
         let mut followed = self.follow(can_commit) || retried;
+        self.take_merged();
         if can_commit && self.foreign_due() {
             followed |= self.settle_foreign();
         }
@@ -1034,6 +1035,7 @@ impl Session {
     /// the front end. Returns whether the project changed.
     pub(super) fn settle_foreign(&mut self) -> bool {
         let rev = self.history.rev;
+        self.take_merged();
         if self.foreign.is_some() && !self.has_open_ops() {
             // An undo since the last commit has no line yet.
             self.feed_journal();
@@ -1042,8 +1044,8 @@ impl Session {
             if self.foreign.is_none() || self.has_open_ops() || self.discarded || self.lost {
                 break;
             }
-            // The edits since go to the files they fit first.
-            if self.folded_rev != Some(self.history.rev) {
+            // The edits since go to the files they fit first, but not into files git changed.
+            if self.foreign.as_ref().is_some_and(|foreign| !foreign.unread) && self.folded_rev != Some(self.history.rev) {
                 self.fold();
                 if self.fold_retry.is_some() {
                     break;
@@ -1062,6 +1064,9 @@ impl Session {
     /// value the files' stays and the conflict joins those of the replay. Files that cannot be read
     /// change nothing: the lines stay in the journal and the read is tried again after a wait.
     fn read_foreign(&mut self) -> bool {
+        if self.stored.is_none() {
+            return self.read_split();
+        }
         let (Some(foreign), Some(manifest)) = (&self.foreign, self.stored_at.clone()) else { return false };
         let mut files = match self.folder(&manifest).and_then(|f| f.load()) {
             Ok(loaded) => loaded.project,
@@ -1074,7 +1079,9 @@ impl Session {
         openecraft_core::line::migrate(&mut files);
         let seq = self.journal.as_ref().map_or(0, |j| j.seq());
         let (project, report) = replay::redo(&files, &foreign.base, self.history.committed(), seq);
-        self.replay_notes.push(replay::redone_note(foreign.files));
+        if foreign.files > 0 {
+            self.replay_notes.push(replay::redone_note(foreign.files));
+        }
         let (found, waiting) = (report.conflicts.len(), std::mem::take(&mut self.replay_conflicts));
         let listed = waiting.len();
         let list = crate::conflicts::join(waiting, report.conflicts, &self.prj.project, &project);
@@ -1097,6 +1104,31 @@ impl Session {
             self.replay_notes.push(replay::conflicts_note(found));
             self.undecided = true;
         }
+        true
+    }
+
+    /// [`Session::read_foreign`] of a split project after a merge of git: a Save writes the changes made here.
+    fn read_split(&mut self) -> bool {
+        let (Some(foreign), Some(index)) = (&self.foreign, self.file_name.as_deref().map(Path::new)) else { return false };
+        let (mut files, tracked) = match openecraft_core::store::split_folder::open_tracked(index) {
+            Ok((files, _, tracked)) => (files, tracked),
+            Err(e) => {
+                self.retry_fold(e);
+                return false;
+            }
+        };
+        files.normalize();
+        openecraft_core::line::migrate(&mut files);
+        let (project, report) = replay::redo(&files, &foreign.base, self.history.committed(), 0);
+        let same = project == files;
+        (self.foreign, self.fold_retry, self.tracked) = (None, None, Some(tracked));
+        if !report.conflicts.is_empty() {
+            self.replay_notes.push(replay::conflicts_note(report.conflicts.len()));
+            self.replay_conflicts = crate::conflicts::join(std::mem::take(&mut self.replay_conflicts), report.conflicts, &self.prj.project, &project);
+            self.replay_list = super::next_list();
+        }
+        self.rebase_onto(project);
+        self.saved = same.then(|| self.history.state());
         true
     }
 
