@@ -62,23 +62,23 @@ struct Budget {
 /// 5,000 nightly (bench.yml).
 const SIZES: [usize; 3] = [500, 2000, 5000];
 
-const OPEN: Budget = Budget { name: "open", target_ms: Some(1000.0), limit_ms: [370.0, 400_000.0, 400_000.0] };
+const OPEN: Budget = Budget { name: "open", target_ms: Some(1000.0), limit_ms: [360.0, 400_000.0, 400_000.0] };
 // The project folder: 2,000 and 5,000 pages have the limits measured at 5,000 (plan 3.27 PR 6: the time on 24 threads
 // under Windows plus half, times 4 for the four cores of CI's runners, rounded up; `docs/architecture/storage.md`, "Open
 // from the files and from the cache"). The open from the files alone was never timed on CI: on 500 pages it has the limit
 // of the one that writes the cache too, as it does less.
 const FOLDER_MISS: Budget = Budget { name: "open folder, cache written", target_ms: None, limit_ms: [700.0, 750_000.0, 750_000.0] };
 const FOLDER_FILES: Budget = Budget { name: "open folder from its files", target_ms: None, limit_ms: [700.0, 800_000.0, 800_000.0] };
-const FOLDER_HIT: Budget = Budget { name: "open folder from its cache", target_ms: Some(1000.0), limit_ms: [70.0, 8_000.0, 8_000.0] };
-const FOLDER_SHOW: Budget = Budget { name: "open from cache, page shown", target_ms: Some(1000.0), limit_ms: [81.0, 8_000.0, 8_000.0] };
+const FOLDER_HIT: Budget = Budget { name: "open folder from its cache", target_ms: Some(1000.0), limit_ms: [69.0, 8_000.0, 8_000.0] };
+const FOLDER_SHOW: Budget = Budget { name: "open from cache, page shown", target_ms: Some(1000.0), limit_ms: [79.0, 8_000.0, 8_000.0] };
 const FOLDER_SAVE: Budget = Budget { name: "save folder, cache written", target_ms: None, limit_ms: [600.0, 1_600_000.0, 1_600_000.0] };
-const EDIT: Budget = Budget { name: "edit + analysis refresh", target_ms: Some(100.0), limit_ms: [54.0, 200_000.0, 200_000.0] };
+const EDIT: Budget = Budget { name: "edit + analysis refresh", target_ms: Some(100.0), limit_ms: [53.0, 200_000.0, 200_000.0] };
 const EDIT_PARTS: Budget = Budget { name: "parts edit + analysis refresh", target_ms: Some(100.0), limit_ms: [44.0, 200_000.0, 200_000.0] };
-const EDIT_FRAME_WORKER: Budget = Budget { name: "edit frame, analysis on worker", target_ms: Some(100.0), limit_ms: [84.0, 200_000.0, 200_000.0] };
-const EDIT_FRAME_INLINE: Budget = Budget { name: "edit frame, analysis inline", target_ms: None, limit_ms: [2_920.0, 400_000.0, 400_000.0] };
+const EDIT_FRAME_WORKER: Budget = Budget { name: "edit frame, analysis on worker", target_ms: Some(100.0), limit_ms: [12.0, 200_000.0, 200_000.0] };
+const EDIT_FRAME_INLINE: Budget = Budget { name: "edit frame, analysis inline", target_ms: None, limit_ms: [2_900.0, 400_000.0, 400_000.0] };
 const SNAPSHOT: Budget = Budget { name: "snapshot (project + queries)", target_ms: Some(10.0), limit_ms: [2.1, 50_000.0, 50_000.0] };
 const COMMIT: Budget = Budget { name: "commit one edit (tracked)", target_ms: Some(10.0), limit_ms: [1.0, 10_000.0, 10_000.0] };
-const OWN_EDIT: Budget = Budget { name: "own edit (session commit)", target_ms: Some(10.0), limit_ms: [3.0, 10.0, 10.0] };
+const OWN_EDIT: Budget = Budget { name: "own edit (session commit)", target_ms: Some(10.0), limit_ms: [2.6, 10.0, 10.0] };
 /// [`OWN_EDIT`] on a page with a wire of a cable: the limits are those of the other pages, not measured on CI yet.
 const OWN_EDIT_CABLED: Budget = Budget { name: "own edit on a page with a cable", target_ms: Some(10.0), limit_ms: [3.0, 10.0, 10.0] };
 /// How many times the time of the own edit may grow for four times the pages: 4 would be in proportion to the project.
@@ -105,9 +105,9 @@ const BLOCK_PAGE_ROWS: usize = 200;
 const LAYOUT_CANDIDATES: Budget = Budget { name: "mounting points in reach", target_ms: Some(1.0), limit_ms: [1.0, 1.0, 1.0] };
 const LAYOUT_ITEMS: usize = 2_000;
 const COMMIT_WHOLE: Budget = Budget { name: "commit one edit (whole compare)", target_ms: None, limit_ms: [0.6, 50_000.0, 50_000.0] };
-const PAGE: Budget = Budget { name: "page to Draw", target_ms: Some(16.0), limit_ms: [7.8, 100.0, 100.0] };
-const SWITCH: Budget = Budget { name: "switch page (cold)", target_ms: Some(50.0), limit_ms: [7.5, 250.0, 250.0] };
-const COLLAB: Budget = Budget { name: "collab changes (property rows)", target_ms: Some(100.0), limit_ms: [6.8, 20_000.0, 20_000.0] };
+const PAGE: Budget = Budget { name: "page to Draw", target_ms: Some(16.0), limit_ms: [7.1, 100.0, 100.0] };
+const SWITCH: Budget = Budget { name: "switch page (cold)", target_ms: Some(50.0), limit_ms: [6.9, 250.0, 250.0] };
+const COLLAB: Budget = Budget { name: "collab changes (property rows)", target_ms: Some(100.0), limit_ms: [6.0, 20_000.0, 20_000.0] };
 const SYNC: Budget = Budget { name: "sync ids (current)", target_ms: None, limit_ms: [2.9, 10_000.0, 10_000.0] };
 const SYNC_STRUCTURE: Budget = Budget { name: "  of it: structure rows", target_ms: None, limit_ms: [1.0, 5_000.0, 5_000.0] };
 const CHECKS: Budget = Budget { name: "full checks", target_ms: None, limit_ms: [2_400.0, 120_000.0, 120_000.0] };

@@ -13,7 +13,7 @@ pub use queries::NetQueries;
 pub mod landing;
 pub use landing::landings;
 mod page_edit;
-pub(crate) use page_edit::same_connections;
+pub(crate) use page_edit::{same_connections, same_cored};
 
 use crate::geom::P;
 use crate::device_boxes;

@@ -36,8 +36,9 @@ those of every net for each page (now only the nets of a cable core with a wire 
 (now `netlist::cored`, `cored_and`); a page's interruption points placed every reference for links
 nobody records (`Draw::links`); harness order and chained order tried every pair of points of a
 net. Measured again the same day: full checks 2.1 s, edit frame 56 ms on the worker and 1.9 s inline, open
-245 ms. Still over its limit: the own edit (53 to 57 ms; it builds the netlist twice for the cable glands, and
-3 ms needs a netlist kept up to date by the commit). The save of the project folder is near its limit
+245 ms. The own edit took 53 to 57 ms: its cable glands built the netlist twice after every edit of a page; now
+an edit of pages that leaves every net a cable core can be on as it was, told from the pages alone
+(`netlist::same_cored`), builds none, and the own edit takes 1.7 ms (2.2 ms on a page with a cable). The save of the project folder is near its limit
 (577 to 638 ms against 600, writing the files).
 
 How the canvas meets them, as in a CAD program:
