@@ -104,6 +104,10 @@ Alarm limit H	Межа тривоги H
 Alarm limit HH	Межа тривоги HH
 Alarm limit L	Межа тривоги L
 Alarm limit LL	Межа тривоги LL
+Align bottom	Вирівняти вниз
+Align left	Вирівняти ліворуч
+Align right	Вирівняти праворуч
+Align top	Вирівняти вгору
 All aspects (with product)	Усі аспекти (з виробом)
 All devices of page {} are in the schematic already	Усі пристрої сторінки {} уже є на схемі
 All symbols of the library instead of those the project uses	Усі символи бібліотеки замість тих, що використовуються в проєкті
@@ -272,6 +276,8 @@ Capacitor, polarized	Конденсатор, полярний
 Category tree of the part browser	Дерево категорій оглядача виробів
 Ceiling	Стеля
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температури елементів: {} °C (U макс.), {} °C (U середн.), {} °C (U мін.)
+Centre horizontally	Центрувати по горизонталі
+Centre vertically	Центрувати по вертикалі
 Centrifugal pump	Відцентровий насос
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Змінено в папці проєкту іншою програмою, а також у відкритому проєкті: {}{}. Збережіть проєкт під іншим ім'ям або відкрийте його знову й повторіть зміни
 Changed since mounted	Змінено після встановлення
@@ -840,7 +846,6 @@ Generic digital module 8 inputs / 8 outputs	Універсальний диск�
 Generic digital output module 16 channels	Універсальний модуль дискретних виходів, 16 каналів
 Generic digital output module 8 channels	Універсальний модуль дискретних виходів, 8 каналів
 Generic function	Загальна функція
-Geometry	Геометрія
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Засліплення не оцінюється: світильник має світну поверхню понад 1,5 m², більшу, ніж та, для якої призначена оцінка
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Засліплення не оцінюється: світильник має світну поверхню менше 0,005 m², меншу, ніж та, для якої призначена оцінка
 Glare is not rated: a luminaire lights the room by way of the ceiling	Засліплення не оцінюється: світильник освітлює приміщення через стелю
@@ -1016,7 +1021,6 @@ Item number {} of function definition {} names {} connection points, the definit
 Item number {} of symbol {} does not fit the numbering scheme of symbols	Номер елемента {} символу {} не відповідає схемі нумерації символів
 Item number {} of symbol {} names {} connection points, the symbol has {}	Номер елемента {} символу {} вказує {} точок підключення, у символу їх {}
 Item numbers of the project's symbols and function definitions	Номери елементів символів і визначень функцій проєкту
-Items	Елементи
 Items from standards further down the list	Елементи зі стандартів нижче у списку
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
@@ -1118,7 +1122,6 @@ MTTFd	MTTFd
 Machine (example identifiers)	Машина (приклади позначень)
 Machine frame	Рама машини
 Machine number	Номер машини
-Macro	Макрос
 Macro {} has no variant {}	Макрос {} не має варіанта {}
 Magnetic sensor	Магнітний датчик
 Magnetic trip current	Струм електромагнітного розчеплення
@@ -1825,7 +1828,6 @@ Report kind	Вид звіту
 Report pages	Сторінки звітів
 Report scheme {} comes from standard {}, further down the list than {}	Схема звіту {} походить зі стандарту {}, нижче у списку, ніж {}
 Report {} is not available: the plugin that provides it is not loaded	Звіт {} недоступний: плагін, який його надає, не завантажено
-Representation types	Типи подання
 Residual current circuit breaker 1-pole + N (RCBO)	Автоматичний вимикач диференційного струму, 1-полюсний + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Автоматичний вимикач диференційного струму, 2-полюсний (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Автоматичний вимикач диференційного струму, 3-полюсний + N (RCBO)
@@ -2503,10 +2505,8 @@ Unknown handle: {}	Невідома точка захоплення: {}
 Unknown job {}	Невідоме завдання {}
 Unknown kind of furniture: {}	Невідомий вид меблів: {}
 Unknown letter-code class: {}	Невідомий клас літерного коду: {}
-Unknown macro	Невідомий макрос
 Unknown mounting point: {}	Невідома точка монтажу: {}
 Unknown object: {}	Невідомий об’єкт: {}
-Unknown representation type: {}	Невідомий тип подання: {}
 Unknown revision	Невідома ревізія
 Unknown settings level: {}	Невідомий рівень налаштувань: {}
 Unknown symbol '{}'	Невідомий символ '{}'
@@ -2689,6 +2689,7 @@ no list	немає списку
 no path through the route network	немає шляху через мережу трас
 no way through the enclosure	немає шляху через корпус
 no way through the installation zones	немає шляху через монтажні зони
+normal	звичайний
 not in the panel layout	немає в компонуванні шафи
 not in the same line-up or room	не в одному ряду чи приміщенні
 not reached	не досягнуто

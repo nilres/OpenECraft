@@ -99,6 +99,10 @@ Alarm limit H	경보 한계 H
 Alarm limit HH	경보 한계 HH
 Alarm limit L	경보 한계 L
 Alarm limit LL	경보 한계 LL
+Align bottom	아래쪽 맞춤
+Align left	왼쪽 맞춤
+Align right	오른쪽 맞춤
+Align top	위쪽 맞춤
 All aspects (with product)	모든 측면(제품 포함)
 All devices of page {} are in the schematic already	{} 페이지의 모든 장치가 이미 회로도에 있습니다
 Ammeter	전류계
@@ -257,6 +261,8 @@ Capacitor	커패시터
 Capacitor, polarized	커패시터, 유극
 Ceiling	천장
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	셀 온도: {} °C (U 최대), {} °C (U 평균), {} °C (U 최소)
+Centre horizontally	가로 가운데 맞춤
+Centre vertically	세로 가운데 맞춤
 Centrifugal pump	원심 펌프
 Changed since mounted	장착 후 변경됨
 Changed since wired	배선 후 변경됨
@@ -808,7 +814,6 @@ Generic digital module 8 inputs / 8 outputs	일반 디지털 모듈 입력 8점 
 Generic digital output module 16 channels	일반 디지털 출력 모듈 16채널
 Generic digital output module 8 channels	일반 디지털 출력 모듈 8채널
 Generic function	일반 기능
-Geometry	형상
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	눈부심을 평가하지 않음: 조명기구의 발광면이 1.5 m²를 넘어 평가 대상 크기보다 큽니다
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	눈부심을 평가하지 않음: 조명기구의 발광면이 0.005 m² 미만으로 평가 대상 크기보다 작습니다
 Glare is not rated: a luminaire lights the room by way of the ceiling	눈부심을 평가하지 않음: 조명기구가 천장을 거쳐 방을 비춥니다
@@ -973,7 +978,6 @@ Is UTF-16: save the file as UTF-8	UTF-16입니다: 파일을 UTF-8로 저장하�
 Isolating and switching devices in the right places	분리 및 개폐 장치가 올바른 위치에 있음
 Item	항목
 Item ID	품목 ID
-Items	항목
 Items from standards further down the list	목록 아래쪽 표준의 항목
 JIS (JIS C 0617)	JIS(JIS C 0617)
 Joule	줄
@@ -1059,7 +1063,6 @@ MTTFd	MTTFd
 Machine (example identifiers)	기계(예제 식별자)
 Machine frame	기계 프레임
 Machine number	기계 번호
-Macro	매크로
 Macro {} has no variant {}	매크로 {}에 변형 {}이(가) 없습니다
 Magnetic sensor	자기 센서
 Magnetic trip current	순시 트립 전류
@@ -1748,7 +1751,6 @@ Report kind	보고서 종류
 Report pages	보고서 페이지
 Report scheme {} comes from standard {}, further down the list than {}	보고서 스키마 {}은(는) 표준 {}에서 왔으며, 목록에서 {}보다 아래에 있습니다
 Report {} is not available: the plugin that provides it is not loaded	보고서 {}을(를) 사용할 수 없습니다: 이를 제공하는 플러그인이 로드되지 않았습니다
-Representation types	표현 유형
 Residual current circuit breaker 1-pole + N (RCBO)	과전류 보호 누전 차단기 1극 + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	과전류 보호 누전 차단기 2극 (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	과전류 보호 누전 차단기 3극 + N (RCBO)
@@ -2392,10 +2394,8 @@ Unknown handle: {}	알 수 없는 기준점: {}
 Unknown job {}	알 수 없는 작업 {}
 Unknown kind of furniture: {}	알 수 없는 가구 종류: {}
 Unknown letter-code class: {}	알 수 없는 문자 코드 클래스: {}
-Unknown macro	알 수 없는 매크로
 Unknown mounting point: {}	알 수 없는 장착점: {}
 Unknown object: {}	알 수 없는 개체: {}
-Unknown representation type: {}	알 수 없는 표현 유형: {}
 Unknown revision	알 수 없는 개정
 Unknown settings level: {}	알 수 없는 설정 수준: {}
 Unknown symbol '{}'	알 수 없는 심볼 '{}'
@@ -2577,6 +2577,7 @@ no list	목록 없음
 no path through the route network	경로 네트워크를 통과하는 경로가 없음
 no way through the enclosure	외함을 통과하는 경로 없음
 no way through the installation zones	설치 구역을 지나는 경로가 없습니다
+normal	보통
 not in the panel layout	패널 레이아웃에 없음
 not in the same line-up or room	같은 열 배치 또는 방에 있지 않음
 not reached	도달하지 못함
