@@ -18,10 +18,11 @@ pub fn fingerprint(clip: &Clip) -> u64 {
     json.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ b as u64).wrapping_mul(0x0100_0000_01b3))
 }
 
-/// The macro of a box from the library (its variant if it has one).
+/// The macro of a box from the library (its variant and representation type if it has them).
 fn library_macro(lib: &MacroLibrary, b: &MacroBox) -> Option<Macro> {
     let m = lib.get(&b.name)?;
-    if b.variant.is_empty() { Some(m.clone()) } else { m.with_variant(&b.variant) }
+    let m = if b.variant.is_empty() { m.clone() } else { m.with_variant(&b.variant)? };
+    if b.representation.is_empty() { Some(m) } else { m.as_representation(&b.representation) }
 }
 
 /// Places a window macro at `at` on a page, records the box and draws the automatic
@@ -53,7 +54,7 @@ pub fn connect(prj: &mut Project, page_i: usize, id: u64, m: &Macro, ids: &BTree
 /// Records a box for items placed from a macro.
 pub fn record(prj: &mut Project, page_i: usize, m: &Macro, values: &BTreeMap<String, String>, ids: &BTreeSet<u64>) -> u64 {
     let id = prj.new_id();
-    let b = MacroBox { id, name: m.name.clone(), variant: m.variant.clone(), values: values.clone(), items: ids.iter().copied().collect(), source: fingerprint(&m.clip) };
+    let b = MacroBox { id, name: m.name.clone(), variant: m.variant.clone(), representation: m.representation.clone(), values: values.clone(), items: ids.iter().copied().collect(), source: fingerprint(&m.clip) };
     prj.pages[page_i].macro_boxes.push(b);
     id
 }
