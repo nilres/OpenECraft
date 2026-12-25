@@ -83,9 +83,7 @@ impl Space3d<'_> {
     /// their line-ups (a cabinet before the room it stands in, otherwise the nearest one),
     /// the point in layout coordinates (door closed), and whether it lies on the open door.
     pub fn hit(&self, prj: &Project, it: &RoutedItem, v: V3) -> Option<(usize, V3, bool)> {
-        // (A route that stays on a door runs through none: those of its ends.)
-        let own = it.enclosures.iter().copied().chain(it.ends.iter().filter_map(|e| e.enclosure));
-        let near: Vec<usize> = own.flat_map(|k| panel::lineup_of(&prj.layout, k).into_iter().chain([k])).collect();
+        let near: Vec<usize> = it.all_enclosures().flat_map(|k| panel::lineup_of(&prj.layout, k).into_iter().chain([k])).collect();
         // How far it lies out of the box; on its outside is in it.
         let out = |l: V3, lo: V3, hi: V3| Some((0..3).map(|a| (lo[a] - l[a]).max(l[a] - hi[a]).max(0.0)).sum::<f32>()).filter(|d| *d >= 1.0).unwrap_or(0.0);
         let of = self.shown.iter().filter(|s| near.contains(&s.0)).flat_map(|&(k, pose)| {
