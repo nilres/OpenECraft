@@ -213,6 +213,10 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     c.step("add_shield", json!({ "cable": "-W1", "extent": "group", "cores": "BN GNYE" }));
     let shield = c.prepare("list_cable_cores", json!({ "cable": "-W1" }))["shields"][0]["id"].clone();
     c.step("remove_shield", json!({ "cable": "-W1", "shield": shield }));
+    c.step("set_core_values", json!({ "cable": "-W1", "core": "BN", "color": "VT" }));
+    c.step("select_line", json!({ "cable": "-W5", "parts": "GEN.CBL-5G2.5" }));
+    let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
+    c.step("generate_lines", json!({ "connections": bare }));
     c.covers(CTX_COMMANDS);
 }
 
@@ -1002,6 +1006,111 @@ fn a_general_rule_names_one_thing_that_exists() {
     refused(json!({ "all": "hoses" }), "Not cables or wires");
 }
 
+/// The connections of the demo as `list_connections` gives them.
+fn connections(s: &mut Session) -> Vec<Value> {
+    run(s, "list_connections", json!({})).unwrap().as_array().unwrap().clone()
+}
+
+/// Plan 2.29, PR 5: the colour and cross-section of a core row are what the connection it carries reads
+/// where its wires set none, and empty values give back those of the designation and the cable.
+#[test]
+fn the_values_of_a_core_are_read_by_its_connection() {
+    let mut s = demo();
+    let conn = connections(&mut s).into_iter().find(|c| c["cable"] == "-W1" && c["core"] != "").expect("a connection on a core of -W1");
+    let core = conn["core"].as_str().unwrap().to_string();
+    let read = |s: &mut Session| connections(s).into_iter().find(|c| c["key"] == conn["key"]).map(|c| (c["color"].clone(), c["cross_section"].clone())).unwrap();
+    // The demo's wires set their own values, which come first.
+    for w in s.project_mut().unwrap().pages.iter_mut().flat_map(|p| &mut p.wires).filter(|w| conn["wires"].as_array().unwrap().iter().any(|x| x["id"] == w.id)) {
+        (w.color, w.cross_section) = (String::new(), String::new());
+    }
+    let before = read(&mut s);
+    assert_eq!(before.0, json!(core), "the colour its designation names");
+    let out = run(&mut s, "set_core_values", json!({ "cable": "-W1", "core": core, "color": "VT", "cross_section": "4 mm²" })).unwrap();
+    assert_eq!((out["color"].as_str(), out["cross_section"].as_str()), (Some("VT"), Some("4 mm²")));
+    assert_eq!(read(&mut s), (json!("VT"), json!("4 mm²")));
+    let listed = run(&mut s, "list_cable_cores", json!({ "cable": "-W1" })).unwrap();
+    let row = listed["cores"].as_array().unwrap().iter().find(|c| c["core"] == core.as_str()).unwrap().clone();
+    assert_eq!((row["color"].as_str(), row["cross_section"].as_str()), (Some("VT"), Some("4 mm²")));
+    run(&mut s, "set_core_values", json!({ "cable": "-W1", "core": core, "color": "", "cross_section": "" })).unwrap();
+    assert_eq!(read(&mut s), before);
+    assert!(run(&mut s, "set_core_values", json!({ "cable": "-W1", "core": "XX", "color": "RD" })).unwrap_err().contains("No core"));
+}
+
+/// Plan 2.29, PR 5: `generate_lines` puts connections without a cable on new cables, one core each, the
+/// cores are no longer unused, a dry run changes nothing and a second run finds nothing left.
+#[test]
+fn lines_are_generated_for_connections_without_a_cable_and_their_cores_are_used() {
+    let mut s = demo();
+    let bare: Vec<Value> = connections(&mut s).into_iter().filter(|c| c["cable"] == "" && c["from"]["symbol"] != c["to"]["symbol"]).collect();
+    let keys: Vec<String> = bare.iter().take(3).map(|c| c["key"].as_str().unwrap().to_string()).collect();
+    assert!(!keys.is_empty(), "the demo has connections without a cable");
+    let before = serde_json::to_value(s.project().unwrap()).unwrap();
+    let dry = run(&mut s, "generate_lines", json!({ "connections": keys.join(" "), "dry_run": true })).unwrap();
+    assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before, "a dry run changes nothing");
+    let made = run(&mut s, "generate_lines", json!({ "connections": keys.join(" ") })).unwrap();
+    assert_eq!(made, dry);
+    let cables = made["cables"].as_array().unwrap();
+    let carried: Vec<String> = cables.iter().flat_map(|c| c["connections"].as_array().unwrap().iter().map(|k| k.as_str().unwrap().to_string())).collect();
+    assert_eq!(carried.len(), keys.len());
+    for c in connections(&mut s).into_iter().filter(|c| keys.iter().any(|k| c["key"] == k.as_str())) {
+        assert!(cables.iter().any(|m| m["cable"] == c["cable"]), "{c}");
+    }
+    let tag = cables[0]["cable"].as_str().unwrap();
+    let unused = run(&mut s, "unused_cores", json!({ "cable": tag })).unwrap();
+    assert_eq!(unused["unused"], json!([]), "every core carries a connection");
+    let again = run(&mut s, "generate_lines", json!({ "connections": keys.join(" ") })).unwrap();
+    assert_eq!(again["cables"], json!([]), "nothing left without a cable");
+    assert!(run(&mut s, "generate_lines", json!({ "connections": "999:0-998:0" })).unwrap_err().contains("No connection"));
+    // Without keys only connections between devices of different locations qualify.
+    let all = run(&mut s, "generate_lines", json!({ "dry_run": true })).unwrap();
+    for c in all["cables"].as_array().unwrap() {
+        let place = |t: &Value| openecraft_core::model::structure::Dt::parse(t.as_str().unwrap()).location;
+        assert_ne!(place(&c["from"]), place(&c["to"]), "{c}");
+    }
+}
+
+/// Plan 2.29, PR 5: `select_line` takes the first part of the list with enough cores for the used
+/// cores and spares, the cores keep their connections, and `unused_cores` lists the rest.
+#[test]
+fn a_line_takes_the_first_part_with_enough_cores_and_keeps_its_connections() {
+    let mut s = demo();
+    let (k1, _) = two_keys(&mut s);
+    for (number, cores) in [("TWO", "1 2"), ("THREE", "1 2 3"), ("FIVE", "1 2 3 4 5")] {
+        s.project_mut().unwrap().parts.push(openecraft_core::parts::Part { number: number.into(), group: "Cables".into(), type_number: number.into(), tech_data: format!("Cores: {cores}"), ..Default::default() });
+    }
+    let id = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().cables.push(Cable { id, tag: "-W77".into(), cores: "A B C D E F G H".into(), ..Default::default() });
+    run(&mut s, "assign_core", json!({ "cable": "-W77", "core": "G", "connection": k1 })).unwrap();
+    let unused = run(&mut s, "unused_cores", json!({ "cable": "-W77" })).unwrap();
+    assert_eq!(unused["unused"].as_array().unwrap().len(), 7);
+    let before = serde_json::to_value(s.project().unwrap()).unwrap();
+    let dry = run(&mut s, "select_line", json!({ "cable": "-W77", "parts": "TWO THREE FIVE", "spares": 2, "dry_run": true })).unwrap();
+    assert_eq!((dry["part"].as_str(), dry["cores_needed"].as_u64()), (Some("THREE"), Some(3)));
+    assert_eq!(serde_json::to_value(s.project().unwrap()).unwrap(), before);
+    run(&mut s, "select_line", json!({ "cable": "-W77", "parts": "TWO THREE FIVE", "spares": 2 })).unwrap();
+    let c = s.project().unwrap().cable("-W77").unwrap();
+    assert_eq!((c.part.as_str(), c.cores.as_str()), ("THREE", "1 2 3"));
+    assert_eq!(c.core_rows.iter().find(|r| r.connection.is_some()).map(|r| (r.name.as_str(), r.connection.unwrap().to_string())), Some(("1", k1.clone())));
+    assert!(run(&mut s, "select_line", json!({ "cable": "-W77", "parts": "TWO", "spares": 5 })).unwrap_err().contains("No cable part"));
+    assert!(run(&mut s, "select_line", json!({ "cable": "-W77", "parts": "NOPE" })).unwrap_err().contains("No part"));
+}
+
+/// Without a list no thinner cable than the planned one is taken, and blank parameters count as missing.
+#[test]
+fn a_line_selected_without_a_list_keeps_the_cross_section() {
+    let mut s = demo();
+    let id = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().cables.push(Cable { id, tag: "-W78".into(), cores: "1 2 3".into(), cross_section: "2.5 mm²".into(), ..Default::default() });
+    let out = run(&mut s, "select_line", json!({ "cable": "-W78", "spares": 3, "dry_run": true })).unwrap();
+    let number = out["part"].as_str().unwrap().to_string();
+    let part = s.project().unwrap().parts.iter().chain(openecraft_core::parts::catalog().iter()).find(|p| p.number == number).cloned().unwrap();
+    assert_eq!(part.tech_value("Cross-section"), Some("2.5 mm²"), "{number}");
+    let blank = run(&mut s, "select_line", json!({ "cable": "-W78", "parts": " ", "spares": 3, "dry_run": true })).unwrap();
+    assert_eq!(blank, out);
+    let all = run(&mut s, "generate_lines", json!({ "dry_run": true })).unwrap();
+    assert_eq!(run(&mut s, "generate_lines", json!({ "connections": "", "dry_run": true })).unwrap(), all);
+}
+
 #[test]
 fn door_crossings_are_stored_listed_and_change_no_route() {
     let mut s = demo();
@@ -1061,4 +1170,60 @@ fn a_door_crossing_keeps_its_hinge_when_hinge_and_leaves_change_in_one_step() {
     run(&mut s, "add_door_crossing", json!({ "enclosure": "+CAB1", "y": 300, "leaf": 2 })).unwrap();
     // One leaf hinged on the right: the crossing of the right leaf stays, that of the left one has no hinge.
     assert_eq!(set(&mut s, "1", "right"), [1, 0]);
+}
+
+/// #1681: a wire that its own rule leads was said to run to the door because it has control points too.
+#[test]
+fn only_a_wire_to_the_door_is_said_to_run_there() {
+    let mut s = demo();
+    let said = |s: &Session, key: &str| {
+        let an = Analysis::build(s.project().unwrap());
+        let problem = an.routing.item(key).unwrap().control_error.clone();
+        (problem, an.routing.problems.iter().filter(|p| p.message.contains("runs to the door")).count())
+    };
+    let ruled = "-K1:84|-A1:I0.2";
+    run(&mut s, "lay_route", json!({ "key": ruled, "points": [{ "face": "plate", "x": 330, "y": 480 }] })).unwrap();
+    assert_eq!(said(&s, ruled), (None, 0));
+    let duct = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == panel::ItemKind::Duct && i.w > i.h && i.y > 400.0).unwrap().id;
+    run(&mut s, "add_route_rule", json!({ "wire": ruled, "through": duct.to_string() })).unwrap();
+    assert_eq!(said(&s, ruled), (None, 0));
+    let rules = run(&mut s, "list_route_rules", json!({})).unwrap();
+    assert!(rules.to_string().contains("whose control points are not used"), "{rules}");
+    // From one device on the door to another: its points in the cabinet cannot lead it.
+    let an = Analysis::build(s.project().unwrap());
+    let on_door = an.wiring.iter().find(|w| w.door.0.is_some() && w.door.1.is_some()).map(routing3d::wire_key).unwrap();
+    let layout = &mut s.project_mut().unwrap().layout;
+    let mut control = layout.controls[0].clone();
+    control.key = on_door.as_str().into();
+    layout.controls.push(control);
+    let (problem, count) = said(&s, &on_door);
+    assert!(problem.is_some_and(|p| p.contains("runs to the door")) && count == 1);
+}
+
+/// Plan 2.29, PR 4: a hose line's cores carry hoses, which take its tag as their number (with the core
+/// where it has several), and refuse electrical connections; a cable refuses a hose.
+#[test]
+fn a_hose_line_carries_hoses_and_numbers_them() {
+    let mut s = with_project((openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "pneumatic_press").unwrap().build)());
+    let hoses = |s: &mut Session| run(s, "list_hoses", json!({})).unwrap()["hoses"].as_array().unwrap().clone();
+    let first = hoses(&mut s)[0].clone();
+    let key = first["key"].as_str().unwrap().to_string();
+    let wire = connections(&mut s)[0]["key"].as_str().unwrap().to_string();
+    let made = run(&mut s, "add_cable", json!({ "tag": "-H1", "cores": "1 2", "media": "hose" })).unwrap();
+    assert_eq!(made["media"], "hose");
+    assert!(run(&mut s, "assign_core", json!({ "cable": "-H1", "core": "2", "connection": wire })).unwrap_err().contains("No hose"));
+    run(&mut s, "assign_core", json!({ "cable": "-H1", "core": "1", "connection": key })).unwrap();
+    let number = |s: &mut Session| hoses(s).into_iter().find(|h| h["key"] == key.as_str()).unwrap()["number"].clone();
+    assert_eq!(number(&mut s), "-H1:1");
+    run(&mut s, "set_cable", json!({ "cable": "-H1", "cores": "1" })).unwrap();
+    assert_eq!(number(&mut s), "-H1");
+    assert_eq!(run(&mut s, "list_cable_cores", json!({ "cable": "-H1" })).unwrap()["media"], "hose");
+    run(&mut s, "add_cable", json!({ "tag": "-W90", "cores": "1" })).unwrap();
+    assert!(run(&mut s, "assign_core", json!({ "cable": "-W90", "core": "1", "connection": key })).unwrap_err().contains("No connection"));
+    assert!(run(&mut s, "set_cable", json!({ "cable": "-H1", "media": "rope" })).unwrap_err().contains("Unknown line medium"));
+    // Back to a cable, the hose keeps the number of its net.
+    run(&mut s, "set_cable", json!({ "cable": "-H1", "media": "cable" })).unwrap();
+    assert_eq!(number(&mut s), first["number"]);
+    let prj = s.project().unwrap();
+    assert_eq!(Project::from_json(&prj.to_json()).unwrap().cable("-H1"), prj.cable("-H1"));
 }
