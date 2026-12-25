@@ -275,7 +275,7 @@ fn laid_in(prj: &Project, ends: [V3; 2], leave: [V3; 2], straight: f32, half: f3
     space.keep_ways_out(ends[0], ends[1], &req);
     let stops: Vec<Stop> = stops.iter().enumerate().map(|(number, at)| Stop { number, at: *at, slant: false, joint: None }).collect();
     let others: Vec<Laid> = beside.iter().map(|b| Laid { points: b.line.clone(), half: b.half }).collect();
-    Laying { space: &space, req: &req, radius, rules: &rules, others: &others }.best_through(ends[0], ends[1], &stops, false, beside).unwrap()
+    Laying { space: &space, req: &req, radius, rules: &rules, others: &others }.best_through(ends[0], ends[1], &stops, false, beside.map_or(&[][..], std::slice::from_ref)).unwrap()
 }
 
 /// From a slot to a terminal beside it: where the bend has no room for its radius behind the

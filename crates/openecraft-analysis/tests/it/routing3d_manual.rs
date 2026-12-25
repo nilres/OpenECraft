@@ -402,9 +402,9 @@ fn a_wire_follows_another_one_between_two_places_only() {
     let an = Analysis::build(&prj);
     let whole = beside(an.routing.item(FIRST).unwrap(), an.routing.item(LEAD).unwrap(), 12.0);
     let from = manual::joint_at(&prj, &an.routing, LEAD, an.routing.item(LEAD).unwrap().controls[0]).unwrap();
-    manual::join(&mut prj, &an.routing, FIRST, Joint::From, Some(from)).unwrap();
+    manual::join(&mut prj, &an.routing, FIRST, Joint::From, Some(from), 0).unwrap();
     let to = plate(&prj, 300.0, 470.0);
-    manual::join(&mut prj, &an.routing, FIRST, Joint::To, Some(to)).unwrap();
+    manual::join(&mut prj, &an.routing, FIRST, Joint::To, Some(to), 0).unwrap();
     let an = Analysis::build(&prj);
     // A point of its own after it leaves the other one.
     let own = plate(&prj, 340.0, 540.0);
@@ -439,10 +439,10 @@ fn a_wire_follows_another_one_between_two_places_only() {
 fn the_joints_of_a_route_go_with_it() {
     let mut prj = followed();
     let an = Analysis::build(&prj);
-    assert!(manual::join(&mut prj, &an.routing, LEAD, Joint::From, None).is_err(), "it follows none");
+    assert!(manual::join(&mut prj, &an.routing, LEAD, Joint::From, None, 0).is_err(), "it follows none");
     let (a, b, own) = (plate(&prj, 200.0, 460.0), plate(&prj, 300.0, 500.0), plate(&prj, 100.0, 440.0));
-    manual::join(&mut prj, &an.routing, FIRST, Joint::To, Some(b)).unwrap();
-    manual::join(&mut prj, &an.routing, FIRST, Joint::From, Some(a)).unwrap();
+    manual::join(&mut prj, &an.routing, FIRST, Joint::To, Some(b), 0).unwrap();
+    manual::join(&mut prj, &an.routing, FIRST, Joint::From, Some(a), 0).unwrap();
     manual::insert(&mut prj, &an.routing, FIRST, 0, own).unwrap();
     let c = manual::control(&prj.layout, FIRST).unwrap().clone();
     assert_eq!(c.points.iter().map(|p| p.joint).collect::<Vec<_>>(), [None, Some(Joint::From), Some(Joint::To)]);
@@ -453,8 +453,8 @@ fn the_joints_of_a_route_go_with_it() {
     // Moved it stays what it is; without both it follows all its way again.
     manual::put(&mut prj, &an.routing, FIRST, 1, b).unwrap();
     assert_eq!(manual::control(&prj.layout, FIRST).unwrap().points[1].joint, Some(Joint::From));
-    manual::join(&mut prj, &an.routing, FIRST, Joint::From, None).unwrap();
-    manual::join(&mut prj, &an.routing, FIRST, Joint::To, None).unwrap();
+    manual::join(&mut prj, &an.routing, FIRST, Joint::From, None, 0).unwrap();
+    manual::join(&mut prj, &an.routing, FIRST, Joint::To, None, 0).unwrap();
     let c = manual::control(&prj.layout, FIRST).unwrap();
     assert!(c.points.is_empty() && c.follow.is_some());
 }
@@ -649,4 +649,48 @@ fn the_cores_of_a_cable_go_along_when_its_way_changes() {
     for k in &cores {
         assert_eq!(kept.routing.item(k).map(|i| &i.points), fresh.routing.item(k).map(|i| &i.points), "{k}");
     }
+}
+
+/// A wire follows one route out of a full duct, the automatic routing takes over, and further on it follows a second
+/// one (#1518): one rule with two stretches beside other routes, the way between them laid by the automatic routing.
+#[test]
+fn a_wire_follows_one_route_and_further_on_another_one() {
+    let mut prj = demo_project();
+    lay(&mut prj, LEAD, &[(140.0, 460.0), (300.0, 460.0), (300.0, 560.0)]);
+    lay(&mut prj, SECOND, &[(420.0, 460.0), (420.0, 560.0)]);
+    let an = Analysis::build(&prj);
+    manual::follow(&mut prj, &an.routing, &an.wiring, FIRST, LEAD).unwrap();
+    let an = Analysis::build(&prj);
+    let lead = an.routing.item(LEAD).unwrap();
+    let (from, to) = (manual::joint_at(&prj, &an.routing, LEAD, lead.controls[0]).unwrap(), manual::joint_at(&prj, &an.routing, LEAD, lead.controls[1]).unwrap());
+    // Beside the second one only once it leaves the first one somewhere.
+    let second = an.routing.item(SECOND).unwrap();
+    let (on, off) = (manual::joint_at(&prj, &an.routing, SECOND, second.controls[0]).unwrap(), manual::joint_at(&prj, &an.routing, SECOND, second.controls[1]).unwrap());
+    assert!(manual::follow_further(&mut prj, &an.routing, &an.wiring, FIRST, SECOND, on, Some(off)).unwrap_err().contains("up to its end"));
+    manual::join(&mut prj, &an.routing, FIRST, Joint::From, Some(from), 0).unwrap();
+    manual::join(&mut prj, &an.routing, FIRST, Joint::To, Some(to), 0).unwrap();
+    let an = Analysis::build(&prj);
+    assert_eq!(manual::follow_further(&mut prj, &an.routing, &an.wiring, FIRST, SECOND, on, Some(off)), Ok(1));
+    let rule = prj.layout.laying_rule(FIRST).unwrap();
+    assert_eq!(rule.leaders().map(|l| l.as_str()).collect::<Vec<_>>(), [LEAD, SECOND]);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let item = |k: &str| an.routing.item(k).unwrap();
+    let it = item(FIRST);
+    assert!(it.control_error.is_none() && it.missed.is_empty() && it.follows.as_deref() == Some(LEAD), "{:?} {:?}", it.control_error, it.missed);
+    let near = |other: &RoutedItem| beside(it, other, (it.diameter + other.diameter) / 2.0 + 1.6 * manual::LAID_GAP + 1.0);
+    assert!(near(item(LEAD)) > 0.1 && near(item(SECOND)) > 0.1, "{} {} {:?}", near(item(LEAD)), near(item(SECOND)), it.points);
+    // The second one goes along when it is laid another way.
+    let right = |an: &Analysis| an.routing.item(FIRST).unwrap().points.iter().map(|q| q[0]).fold(0.0, f32::max);
+    let before = right(&an);
+    for (n, y) in [(0, 460.0), (1, 560.0)] {
+        let p = plate(&prj, 460.0, y);
+        manual::put(&mut prj, &an.routing, SECOND, n, p).unwrap();
+    }
+    let an = Analysis::build(&prj);
+    assert!((right(&an) - before - 40.0).abs() < 10.0, "{before} {}", right(&an));
+    // They cannot follow each other; the further stretch can go again.
+    assert!(manual::follow(&mut prj, &an.routing, &an.wiring, SECOND, FIRST).unwrap_err().contains("cannot follow each other"));
+    manual::lead_stretch(&mut prj, &an.routing, &an.wiring, FIRST, 1, None).unwrap();
+    let c = manual::control(&prj.layout, FIRST).unwrap();
+    assert!(c.then.is_empty() && c.points.len() == 2 && c.follow.as_deref() == Some(LEAD), "{c:?}");
 }

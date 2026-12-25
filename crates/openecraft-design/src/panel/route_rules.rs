@@ -504,6 +504,13 @@ pub fn laid_problems(layout: &Layout, exists: &dyn Fn(&str) -> bool) -> Vec<Issu
             out.push(crate::issue!(Severity::Info, None, "Routing rule {}: {} is no longer in the panel layout, its control points are kept", n + 1, label).about([r.id]).discriminated("route"));
             continue;
         }
+        // A further route it runs beside that is gone ([`crate::routing3d::manual::hands`]); where the first one is
+        // gone the routes that run beside it take over its points.
+        let further = r.steps.iter().enumerate().filter_map(|(i, s)| if let RouteStep::Beside { beside } = s { Some((i, &beside.route)) } else { None }).skip(1);
+        for (i, route) in further.filter(|(_, route)| !exists(route)) {
+            let other = route.as_str().trim_start_matches("hose:").replace('|', " – ");
+            out.push(crate::issue!(Severity::Warning, None, "Routing rule {}: step {} runs beside {}, which is no longer in the panel layout; its places lead the route as control points", n + 1, i + 1, other).about([r.id]).discriminated(format!("step {}", i + 1)));
+        }
         for (i, p) in r.laid().0.iter().enumerate() {
             let Some(crate::model::routing3d::Surface::Duct(id, _)) = p.on else { continue };
             if object(layout, id).is_none() {

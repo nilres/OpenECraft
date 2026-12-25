@@ -341,6 +341,7 @@ pub fn remove_control(prj: &mut Project, key: &str, index: Option<usize>) -> Res
         Some(i) => return Err(tr_fmt!("Route {} has no control point {}", key, i + 1)),
         None => {
             let followed = usize::from(c.follow.take().is_some());
+            c.then.clear();
             std::mem::take(&mut c.points).len().max(followed)
         }
     };

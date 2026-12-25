@@ -154,9 +154,10 @@ fn turn_route(layout: &mut crate::model::Layout, before: &str, after: &str) {
     }
     for r in layout.route_rules.iter_mut().filter(|r| r.lays() && r.route().is_some_and(|k| *k == before)) {
         let (points, slant_end, follow) = r.laid();
-        let mut c = crate::model::routing3d::RouteControl { points, slant_end, follow, ..Default::default() };
+        let then = r.leaders().skip(1).cloned().collect();
+        let mut c = crate::model::routing3d::RouteControl { points, slant_end, follow, then, ..Default::default() };
         c.turn();
-        r.lay(c.points, c.slant_end, c.follow);
+        r.lay(c.points, c.slant_end, c.follow, c.then);
         r.applies_to = crate::model::routing3d::RuleTarget::Route(after.into());
     }
     beside(layout, before, after);

@@ -8,3 +8,6 @@
   new format 2026.12.24.
 - **Merging routes laid by hand:** two branches that change different routes merge without a conflict, also
   when only one of them was opened by the new version.
+- **A route beside several others (roadmap 2.27):** one routing rule can lay a route beside several routes, one
+  after the other: for example out of a full duct beside one wire, then by the automatic routing, and further on
+  beside another one. In the command line `follow_route` adds such a stretch with `stretch`.

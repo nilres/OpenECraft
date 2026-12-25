@@ -824,7 +824,7 @@ impl PanelUi {
 
     /// The route `key` goes over to `leader`, or leaves it, where that one runs nearest to `at`.
     fn join(&mut self, prj: &mut Project, an: &Analysis, key: &str, leader: &str, joint: Joint, at: V3) {
-        let done = manual::joint_at(prj, &an.routing, leader, at).and_then(|p| manual::join(prj, &an.routing, key, joint, Some(p)));
+        let done = manual::joint_at(prj, &an.routing, leader, at).and_then(|p| manual::join(prj, &an.routing, key, joint, Some(p), 0));
         match done {
             Ok(()) => {
                 self.hand.marker = manual::control(&prj.layout, key).and_then(|c| c.joint(joint));

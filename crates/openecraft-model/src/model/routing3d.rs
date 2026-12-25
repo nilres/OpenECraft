@@ -279,6 +279,10 @@ pub struct RouteControl {
     /// points it could take over.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub follow: Option<super::device_ref::RouteText>,
+    /// The routes it runs beside further on, after `follow`, in order: each between the next pair of joints of
+    /// `points` ([`joint_stretches`]); the automatic routing lays the way between two of these stretches.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub then: Vec<super::device_ref::RouteText>,
     /// Its layer in the cable ducts: it lies under the routes of higher layers and over those
     /// of lower ones. 0: that of all routes nothing is set for.
     #[serde(skip_serializing_if = "super::is_zero")]
@@ -338,7 +342,7 @@ pub fn points_to_rules(settings: &mut Vec<RouteSetting>, rules: &mut Vec<RouteRu
     let mut head = Vec::new();
     for s in old {
         let mut rule = RouteRule { id: id(&s.key), applies_to: RuleTarget::Route(s.key.clone()), ..Default::default() };
-        rule.lay(s.points, s.slant_end, s.follow);
+        rule.lay(s.points, s.slant_end, s.follow, Vec::new());
         if rule.stands_alone() {
             let (own, others) = std::mem::take(rules).into_iter().partition(|r| r.wire().is_some_and(|k| same_wire(k.as_str(), s.key.as_str())));
             head.extend::<Vec<RouteRule>>(own);
@@ -380,8 +384,9 @@ impl super::panel::Layout {
     fn put_together(&self, rule: Option<&RouteRule>, setting: Option<&RouteSetting>) -> Option<RouteControl> {
         let key = rule.and_then(|r| r.route()).or(setting.map(|s| &s.key))?.clone();
         let (points, slant_end, follow) = rule.map(RouteRule::laid).unwrap_or_default();
+        let then = rule.map_or(Vec::new(), |r| r.leaders().skip(1).cloned().collect());
         let (layer, strip) = setting.map_or((0, [None; 2]), |s| (s.layer, s.strip));
-        Some(RouteControl { key, points, slant_end, follow, layer, strip })
+        Some(RouteControl { key, points, slant_end, follow, then, layer, strip })
     }
 
     /// Whether a route is laid by hand at all.
@@ -417,7 +422,7 @@ impl super::panel::Layout {
             None => return,
         };
         let stood_alone = rule.stands_alone();
-        rule.lay(c.points, c.slant_end, c.follow);
+        rule.lay(c.points, c.slant_end, c.follow, c.then);
         if at.is_some() && !leads && rule.steps.is_empty() {
             self.route_rules.remove(at.unwrap_or(0));
             return;
@@ -583,8 +588,16 @@ impl RouteRule {
         })
     }
 
+    /// The routes it runs beside, in order.
+    pub fn leaders(&self) -> impl Iterator<Item = &super::device_ref::RouteText> {
+        self.steps.iter().filter_map(|s| match s {
+            RouteStep::Beside { beside } => Some(&beside.route),
+            _ => None,
+        })
+    }
+
     /// Its points, numbered as they are shown (where it goes over to another route and leaves it count), whether the
-    /// stretch to the end is slanted, and the route it runs beside.
+    /// stretch to the end is slanted, and the first route it runs beside (the others: [`RouteRule::leaders`]).
     pub fn laid(&self) -> (Vec<ControlPoint>, bool, Option<super::device_ref::RouteText>) {
         let (mut points, mut follow) = (Vec::new(), None);
         for s in &self.steps {
@@ -594,32 +607,69 @@ impl RouteRule {
                 RouteStep::Beside { beside } => {
                     points.extend(beside.from.map(|p| ControlPoint { joint: Some(Joint::From), ..p }));
                     points.extend(beside.to.map(|p| ControlPoint { joint: Some(Joint::To), ..p }));
-                    follow = Some(beside.route.clone());
+                    follow.get_or_insert_with(|| beside.route.clone());
                 }
             }
         }
         (points, self.slant_end, follow)
     }
 
-    /// Lays its route through `points` and beside `follow` from now on (the reverse of [`RouteRule::laid`]).
-    pub fn lay(&mut self, points: Vec<ControlPoint>, slant_end: bool, follow: Option<super::device_ref::RouteText>) {
+    /// Lays its route through `points`, beside `follow` and further on beside the routes `then` from now on (the
+    /// reverse of [`RouteRule::laid`]): each between its pair of joints ([`joint_stretches`]).
+    pub fn lay(&mut self, points: Vec<ControlPoint>, slant_end: bool, follow: Option<super::device_ref::RouteText>, then: Vec<super::device_ref::RouteText>) {
         self.steps.retain(|s| matches!(s, RouteStep::Object { .. }));
         self.slant_end = slant_end;
-        let Some(route) = follow else {
+        let leaders: Vec<super::device_ref::RouteText> = follow.into_iter().chain(then).collect();
+        if leaders.is_empty() {
             self.steps.extend(points.into_iter().map(|p| RouteStep::Point { point: ControlPoint { joint: None, ..p } }));
             return;
-        };
-        let at = |joint: Joint| points.iter().position(|p| p.joint == Some(joint));
-        let joint = |joint: Joint| at(joint).map(|n| ControlPoint { joint: None, ..points[n] });
-        let beside = RouteStep::Beside { beside: Beside { route, from: joint(Joint::From), to: joint(Joint::To) } };
+        }
+        let stretch = joint_stretches(&points);
+        let joint = |k: usize, joint: Joint| points.iter().zip(&stretch).find(|(p, s)| p.joint == Some(joint) && **s == Some(k)).map(|(p, _)| ControlPoint { joint: None, ..*p });
+        let mut placed = vec![false; leaders.len()];
+        // Between where it goes over to a route and leaves it its own points do not lead it.
+        let mut beside = false;
+        for (p, k) in points.iter().zip(&stretch) {
+            match (p.joint, *k) {
+                (Some(j), Some(k)) if k < leaders.len() => {
+                    if !placed[k] {
+                        self.steps.push(RouteStep::Beside { beside: Beside { route: leaders[k].clone(), from: joint(k, Joint::From), to: joint(k, Joint::To) } });
+                        placed[k] = true;
+                    }
+                    beside = j == Joint::From && joint(k, Joint::To).is_some();
+                }
+                (Some(_), _) => {}
+                _ if beside => {}
+                _ => self.steps.push(RouteStep::Point { point: *p }),
+            }
+        }
         // Without a place to go over at, its points lead it only where the other route is gone.
-        let first = at(Joint::From).or(at(Joint::To)).unwrap_or(points.len());
-        let last = at(Joint::To).or(at(Joint::From)).map_or(points.len(), |n| n + 1);
-        let step = |p: &ControlPoint| RouteStep::Point { point: *p };
-        self.steps.extend(points[..first].iter().map(step));
-        self.steps.push(beside);
-        self.steps.extend(points[last.max(first)..].iter().map(step));
+        for (route, _) in leaders.into_iter().zip(placed).filter(|(_, placed)| !placed) {
+            self.steps.push(RouteStep::Beside { beside: Beside { route, from: None, to: None } });
+        }
     }
+}
+
+/// The stretch beside another route each of `points` is a joint of (`None`: no joint): the first stretch is 0, and a
+/// further one begins at the next joint that is a second one of its kind, or a place to go over at after one to leave
+/// at.
+pub fn joint_stretches(points: &[ControlPoint]) -> Vec<Option<usize>> {
+    let (mut k, mut from, mut to) = (0, false, false);
+    points
+        .iter()
+        .map(|p| {
+            let j = p.joint?;
+            if (j == Joint::From && (from || to)) || (j == Joint::To && to) {
+                (k, from, to) = (k + 1, false, false);
+            }
+            if j == Joint::From {
+                from = true;
+            } else {
+                to = true;
+            }
+            Some(k)
+        })
+        .collect()
 }
 
 /// A step of a routing rule.
@@ -1020,6 +1070,17 @@ impl RouteControl {
         self.points.iter().position(|p| p.joint == Some(joint))
     }
 
+    /// The number of the control point where it goes over to the route of its stretch `k` beside another one
+    /// ([`joint_stretches`]), or where it leaves it.
+    pub fn joint_in(&self, k: usize, joint: Joint) -> Option<usize> {
+        joint_stretches(&self.points).iter().zip(&self.points).position(|(s, p)| *s == Some(k) && p.joint == Some(joint))
+    }
+
+    /// The routes it runs beside, in order.
+    pub fn leaders(&self) -> impl Iterator<Item = &super::device_ref::RouteText> {
+        self.follow.iter().chain(&self.then)
+    }
+
     /// Turned round: the last control point first, each stretch as it ran.
     pub fn turn(&mut self) {
         let mut slants: Vec<bool> = self.points.iter().map(|p| p.slant).collect();
@@ -1032,6 +1093,13 @@ impl RouteControl {
         }
         self.slant_end = slants[slants.len() - 1];
         self.strip.swap(0, 1);
+        // The routes it runs beside come the other way round too.
+        if !self.then.is_empty() {
+            let mut all: Vec<_> = self.follow.take().into_iter().chain(std::mem::take(&mut self.then)).collect();
+            all.reverse();
+            let mut all = all.into_iter();
+            (self.follow, self.then) = (all.next(), all.collect());
+        }
     }
 }
 

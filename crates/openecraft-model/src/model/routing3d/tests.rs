@@ -87,3 +87,31 @@ fn a_route_laid_by_hand_gets_its_rule_below_its_own_rules() {
     l.set_control(RouteControl { points: Vec::new(), ..l.control("-W1").unwrap() }, 0);
     assert_eq!((ids(&l), l.control("-W1").unwrap().layer), (vec![1, 2, 9, 3], 1));
 }
+
+/// A rule may run its route beside several others, one after the other; the stretches between are its own. Turned
+/// round, the routes it runs beside come the other way round.
+#[test]
+fn a_rule_runs_its_route_beside_several_routes_in_order() {
+    let joint = |x: f32, j: Joint| ControlPoint { joint: Some(j), ..point(x, false) };
+    let points = vec![point(1.0, false), joint(2.0, Joint::From), joint(3.0, Joint::To), point(4.0, false), joint(5.0, Joint::From), joint(6.0, Joint::To), point(7.0, false)];
+    assert_eq!(joint_stretches(&points), [None, Some(0), Some(0), None, Some(1), Some(1), None]);
+    let mut rule = RouteRule { id: 1, applies_to: RuleTarget::Route("-K1:1|-X1:1".into()), ..Default::default() };
+    rule.lay(points.clone(), false, Some("A".into()), vec!["B".into()]);
+    let kinds: Vec<&str> = rule.steps.iter().map(|s| if let RouteStep::Beside { beside } = s { beside.route.as_str() } else { "point" }).collect();
+    assert_eq!(kinds, ["point", "A", "point", "B", "point"]);
+    assert_eq!(rule.leaders().map(|l| l.as_str()).collect::<Vec<_>>(), ["A", "B"]);
+    let (laid, _, follow) = rule.laid();
+    assert_eq!((laid, follow.as_ref().map(|f| f.as_str())), (points.clone(), Some("A")));
+    // Through the layout: the control of the route names both, and setting it again changes nothing.
+    let mut l = crate::model::panel::Layout { route_rules: vec![rule.clone()], ..Default::default() };
+    let c = l.control("-K1:1|-X1:1").unwrap();
+    assert_eq!((c.follow.as_ref().map(|f| f.as_str()), c.then.len(), c.joint_in(1, Joint::From)), (Some("A"), 1, Some(4)));
+    l.set_control(c.clone(), 0);
+    assert_eq!(l.route_rules, vec![rule]);
+    let mut turned = c.clone();
+    turned.turn();
+    assert_eq!(turned.leaders().map(|l| l.as_str()).collect::<Vec<_>>(), ["B", "A"]);
+    assert_eq!(joint_stretches(&turned.points), [None, Some(0), Some(0), None, Some(1), Some(1), None]);
+    turned.turn();
+    assert_eq!(turned, c);
+}

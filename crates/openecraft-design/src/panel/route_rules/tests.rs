@@ -159,7 +159,7 @@ fn a_general_rule_holds_for_what_it_names_in_its_line_up() {
 /// Laid by hand by the rule `id`, with one point on `on`.
 fn laid(id: u64, key: &str, on: Option<Surface>) -> RouteRule {
     let mut r = RouteRule { id, applies_to: RuleTarget::Route(key.into()), ..Default::default() };
-    r.lay(vec![ControlPoint { on, ..Default::default() }], false, None);
+    r.lay(vec![ControlPoint { on, ..Default::default() }], false, None, Vec::new());
     r
 }
 

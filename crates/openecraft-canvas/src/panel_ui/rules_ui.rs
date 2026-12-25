@@ -382,8 +382,9 @@ impl PanelUi {
                     ui.indent("steps", |ui| {
                         if r.lays() {
                             let (points, _, beside) = r.laid();
+                            let routes: Vec<String> = r.leaders().map(|l| l.as_str().replace('|', " – ")).collect();
                             ui.label(match beside {
-                                Some(route) => tr_fmt!("laid by hand beside {}", route.as_str().replace('|', " – ")),
+                                Some(_) => tr_fmt!("laid by hand beside {}", routes.join(", ")),
                                 None => tr_fmt!("laid by hand, control points: {}", points.len()),
                             });
                         }

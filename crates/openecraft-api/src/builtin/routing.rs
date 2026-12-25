@@ -326,6 +326,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("leader", Kind::Str, tr_const!("Key of the route it follows (if missing the one it follows already with from or to, otherwise it stops following)")),
             optional("from", Kind::Object, tr_const!("Where it goes over to the leader: a point as in lay_route, taken where the leader comes nearest to it; {} for the place nearest to its first end")),
             optional("to", Kind::Object, tr_const!("Where it leaves the leader: a point as in lay_route, taken where the leader comes nearest to it; {} for the place nearest to its last end")),
+            optional("stretch", Kind::Int, tr_const!("Which of its stretches beside another route, from 1 (default 1). The number after the last one adds a further stretch beside the route leader, from from on, behind where it leaves the one before; the automatic routing lays the way between. Without leader, from and to a further stretch is removed")),
         ],
         run: follow_route,
     },
@@ -1479,6 +1480,11 @@ fn set_route_slant(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn follow_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     relay(ctx, a, |prj, an, key| {
+        match a.int("stretch") {
+            None | Some(1) => {}
+            Some(n) if n > 1 => return follow_further(prj, an, a, key, n as usize - 1),
+            Some(n) => return Err(tr_fmt!("Route {} has no stretch {} beside another route", key, n)),
+        }
         let now = routing3d::manual::control(&prj.layout, key).and_then(|c| c.follow).map(|f| f.to_string());
         let joints = [(Joint::From, "from"), (Joint::To, "to")].map(|(j, name)| (j, name, a.value(name).filter(|v| !v.is_null())));
         let some = joints.iter().any(|j| j.2.is_some());
@@ -1497,14 +1503,54 @@ fn follow_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         for (joint, name, v) in joints {
             let Some(v) = v else { continue };
             let point = if v.as_object().is_some_and(|m| m.is_empty()) { None } else { Some(point_of(prj, v, &home, &[], true).map_err(|e| format!("{name}: {e}"))?) };
-            routing3d::manual::join(prj, &an.routing, key, joint, point)?;
+            routing3d::manual::join(prj, &an.routing, key, joint, point, 0)?;
         }
         if let Some(own) = own {
             routing3d::manual::keep_own(prj, &an.routing, key, &own);
         }
-        let follows = routing3d::manual::control(&prj.layout, key).and_then(|c| c.follow).map(|f| f.to_string());
-        Ok(json!({ "follows": follows }))
+        Ok(follows_json(prj, key))
     })
+}
+
+/// What `follow_route` answers: the route it follows, and those it follows further on where it does.
+fn follows_json(prj: &Project, key: &str) -> Value {
+    let c = routing3d::manual::control(&prj.layout, key);
+    let mut v = json!({ "follows": c.as_ref().and_then(|c| c.follow.as_ref()).map(|f| f.to_string()) });
+    if let Some(c) = c.filter(|c| !c.then.is_empty()) {
+        v["further"] = json!(c.then.iter().map(|t| t.to_string()).collect::<Vec<_>>());
+    }
+    v
+}
+
+/// `follow_route` for the further stretch `stretch` (from 1) beside another route: adds, changes or removes it.
+fn follow_further(prj: &mut Project, an: &Analysis, a: &Args, key: &str, stretch: usize) -> Result<Value, String> {
+    let count = routing3d::manual::control(&prj.layout, key).map_or(0, |c| c.then.len());
+    let leader = a.str("leader").map(|l| key_of(an, l)).transpose()?;
+    let home = an.routing.item(key).map(|it| home_of(prj, it)).unwrap_or_default();
+    // Not given, `{}` (`Some(None)`) or a place.
+    let place = |name: &str| -> Result<Option<Option<ControlPoint>>, String> {
+        match a.value(name).filter(|v| !v.is_null()) {
+            None => Ok(None),
+            Some(v) if v.as_object().is_some_and(|m| m.is_empty()) => Ok(Some(None)),
+            Some(v) => point_of(prj, v, &home, &[], true).map(|p| Some(Some(p))).map_err(|e| format!("{name}: {e}")),
+        }
+    };
+    let (from, to) = (place("from")?, place("to")?);
+    if stretch == count + 1 {
+        let leader = leader.ok_or_else(|| tr("Name the route it is to run beside further on (leader)").to_string())?;
+        let from = from.flatten().ok_or_else(|| tr("A further stretch beside another route needs the place where it goes over to it (from)").to_string())?;
+        routing3d::manual::follow_further(prj, &an.routing, &an.wiring, key, &leader, from, to.flatten())?;
+    } else {
+        if leader.is_some() || (from.is_none() && to.is_none()) {
+            routing3d::manual::lead_stretch(prj, &an.routing, &an.wiring, key, stretch, leader.as_deref())?;
+        }
+        for (joint, point) in [(Joint::From, from), (Joint::To, to)] {
+            if let Some(point) = point {
+                routing3d::manual::join(prj, &an.routing, key, joint, point, stretch)?;
+            }
+        }
+    }
+    Ok(follows_json(prj, key))
 }
 
 fn stack_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

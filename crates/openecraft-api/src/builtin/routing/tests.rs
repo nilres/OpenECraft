@@ -1281,3 +1281,29 @@ fn a_hose_line_carries_hoses_and_numbers_them() {
     let prj = s.project().unwrap();
     assert_eq!(Project::from_json(&prj.to_json()).unwrap().cable("-H1"), prj.cable("-H1"));
 }
+
+/// `follow_route` with `stretch` lays a route beside a further one behind where it leaves the first (#1518), and
+/// `list_route_rules` shows both steps beside other routes in one rule.
+#[test]
+fn a_route_follows_a_further_route_by_command() {
+    let mut s = demo();
+    let (l, f, m) = ("-K1:2|-X1:1", "-K1:4|-X1:2", "-K1:6|-X1:3");
+    let at = |x: f64, y: f64| json!({ "enclosure": "+CAB1", "face": "plate", "x": x, "y": y });
+    for (key, points) in [(l, [(140.0, 460.0), (300.0, 460.0)]), (m, [(420.0, 460.0), (420.0, 560.0)])] {
+        for (x, y) in points {
+            run(&mut s, "add_control_point", json!({ "key": key, "enclosure": "+CAB1", "face": "plate", "x": x, "y": y })).unwrap();
+        }
+    }
+    run(&mut s, "follow_route", json!({ "key": f, "leader": l, "from": at(140.0, 460.0), "to": at(300.0, 460.0) })).unwrap();
+    assert!(run(&mut s, "follow_route", json!({ "key": f, "leader": m, "stretch": 2 })).unwrap_err().contains("(from)"));
+    assert!(run(&mut s, "follow_route", json!({ "key": f, "leader": m, "stretch": 3, "from": at(420.0, 460.0) })).unwrap_err().contains("no stretch 3"));
+    let out = run(&mut s, "follow_route", json!({ "key": f, "leader": m, "stretch": 2, "from": at(420.0, 460.0), "to": at(420.0, 560.0) })).unwrap();
+    assert_eq!((&out["follows"], &out["further"]), (&json!(l), &json!([m])), "{out}");
+    let rules = run(&mut s, "list_route_rules", json!({})).unwrap();
+    let rule = rules["rules"].as_array().unwrap().iter().find(|r| r["route"] == json!(f)).unwrap().clone();
+    let besides: Vec<&Value> = rule["steps"].as_array().unwrap().iter().filter_map(|s| s.get("beside")).collect();
+    assert_eq!(besides, [&json!(l), &json!(m)], "{rule}");
+    // Without leader, from and to the further stretch goes, the first one stays.
+    let out = run(&mut s, "follow_route", json!({ "key": f, "stretch": 2 })).unwrap();
+    assert_eq!((&out["follows"], out.get("further")), (&json!(l), None), "{out}");
+}
