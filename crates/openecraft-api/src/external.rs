@@ -998,8 +998,11 @@ impl Plugin for External {
         let graphics = |entry: Option<bool>| entry.unwrap_or(self.graphics);
         for c in desc.commands {
             let (t, name, g) = (self.transport.clone(), c.name.clone(), graphics(c.graphics));
+            // A module that may not read the project gets none with a command that needs none.
+            let sent = c.needs_project || !matches!(self.abilities, Abilities::Sandbox { read: false, .. });
             reg.command_ctx(c.name.clone(), text(c.help, &c.name), c.params, move |ctx, args| {
-                let mut answer = ask(&t, json!({ "method": "command", "name": name, "params": args.0, "project": project_value(ctx.project(), g)? }))?;
+                let project = if sent { project_value(ctx.project(), g)? } else { Value::Null };
+                let mut answer = ask(&t, json!({ "method": "command", "name": name, "params": args.0, "project": project }))?;
                 if let Some(changed) = answer.get_mut("project").map(Value::take) {
                     // The project the plugin answers is the typed ops of what differs (set whole where old files repeat ids).
                     crate::host::edit_copy(ctx, |p| {

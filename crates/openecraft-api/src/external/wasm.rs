@@ -13,8 +13,8 @@ use serde_json::Value;
 use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::Path;
-use std::sync::{Arc, Mutex};
-use std::time::Instant;
+use std::sync::{Arc, Mutex, MutexGuard, TryLockError};
+use std::time::{Duration, Instant};
 
 /// What a module may do, by its name in `plugin.json`.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -133,16 +133,18 @@ impl Guest {
         let mut hash = DefaultHasher::new();
         request.hash(&mut hash);
         let hash = hash.finish();
-        let mut failed = self.failed.lock().unwrap_or_else(|e| e.into_inner());
+        // The user waits for a deletion: the time of a program, the wait for a running check in it. Its answer is not
+        // kept, so the clock may end it.
+        let start = Instant::now();
+        let late = || removal && start.elapsed() > REMOVAL_TIMEOUT;
+        let too_late = || coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not answer within {} s and was stopped", REMOVAL_TIMEOUT.as_secs()));
+        let mut failed = if removal { self.free_until(&late).ok_or_else(too_late)? } else { self.failed.lock().unwrap_or_else(|e| e.into_inner()) };
         if let Some(e) = failed.get(&hash) {
             return Err(message(e, &limits));
         }
-        // The user waits for a deletion: the time of a program. Its answer is not kept, so the clock may end it.
-        let start = Instant::now();
-        let late = || removal && start.elapsed() > REMOVAL_TIMEOUT;
         self.sandbox.ask_within(request.as_bytes(), limits.fuel, &|| late() || cancel::cancelled()).map_err(|e| {
             let text = match e {
-                Error::Cancelled if late() => coded(ErrorKind::Cancelled, tr_fmt!("The plugin did not answer within {} s and was stopped", REMOVAL_TIMEOUT.as_secs())),
+                Error::Cancelled if late() => too_late(),
                 _ => message(&e, &limits),
             };
             if matches!(e, Error::Fuel | Error::Memory) {
@@ -153,6 +155,18 @@ impl Guest {
             }
             text
         })
+    }
+
+    /// [`Guest::failed`] once no request runs any more; none when `late` says so before.
+    fn free_until(&self, late: &dyn Fn() -> bool) -> Option<MutexGuard<'_, HashMap<u64, Error>>> {
+        loop {
+            match self.failed.try_lock() {
+                Ok(free) => return Some(free),
+                Err(TryLockError::Poisoned(e)) => return Some(e.into_inner()),
+                Err(TryLockError::WouldBlock) if late() => return None,
+                Err(TryLockError::WouldBlock) => std::thread::sleep(Duration::from_millis(5)),
+            }
+        }
     }
 
     fn may(&self, capability: Capability) -> Result<(), String> {
