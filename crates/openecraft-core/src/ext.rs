@@ -1215,6 +1215,7 @@ impl Registry {
     }
 }
 
+pub mod cancel;
 mod queries;
 pub use queries::CheckQueries;
 
