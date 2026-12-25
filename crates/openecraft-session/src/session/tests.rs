@@ -6101,6 +6101,22 @@ fn a_project_opened_during_a_merge_holds_the_files() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A single file has no journal to keep the edits in and no part in the merge: it is saved as ever.
+#[test]
+fn a_single_file_in_a_repository_with_a_merge_is_not_held() {
+    let dir = std::env::temp_dir().join(format!("openecraft-session-merge-single-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join(".git")).unwrap();
+    std::fs::write(dir.join(".git/MERGE_HEAD"), "1").unwrap();
+    let file = dir.join("plant.oec");
+    std::fs::write(&file, demo_project().to_json()).unwrap();
+    assert!(openecraft_core::store::merge_under_way(&file).is_some());
+    let mut s = Session::new(Project::default(), None);
+    s.replace(demo_project(), Some(file.display().to_string()), None);
+    assert!(!s.files_held() && s.take_notes().is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn a_split_project_is_read_again_after_a_merge_and_keeps_its_edits() {
     use openecraft_core::store::split_folder as folder;

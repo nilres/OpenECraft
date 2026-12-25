@@ -1809,7 +1809,9 @@ impl Session {
         if self.fs.is_some() || self.guest.is_some() || self.unhosted.is_some() {
             return;
         }
-        let Some(head) = self.file_name.as_deref().and_then(|file| openecraft_core::store::merge_under_way(std::path::Path::new(file))) else { return };
+        // Only what the Git pane works on: a single file keeps no journal, and is saved as ever.
+        let file = self.file_name.as_deref().map(std::path::Path::new).filter(|file| layout::is_manifest(file) || openecraft_core::store::is_split_index(file));
+        let Some(head) = file.and_then(openecraft_core::store::merge_under_way) else { return };
         // Without what a journal replayed: the files lack that.
         let base = self.stored.clone().unwrap_or_else(|| Arc::new(self.history.committed().clone()));
         let signals = Signals { until: Mutex::new(Some(head)), ..Signals::default() };
