@@ -170,7 +170,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`panel::Enclosure::door_crossings`]) on a save.
 /// 2026.12.24 writes the points of routes laid by hand as steps of the routing rules (roadmap 2.27): the builds
 /// before would refuse the steps or drop them. Opening an older file converts its points
-/// ([`Project::upgrade_route_points`]).
+/// ([`Project::upgrade_route_points`]). It also names the representation type of a macro box placed from a further
+/// type of its macro ([`macro_box::MacroBox::representation`], roadmap 4.2), which the builds before would drop.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
@@ -2820,9 +2821,36 @@ pub struct PlcCard {
     /// the description (`plc_hw::modules`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub areas: Vec<plc_hw::AddressArea>,
+    /// The card holds the CPU of its station (F10.1, E-10-109).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub cpu: bool,
+    /// The CPU identifier of a CPU card, without a period (E-10-175).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub cpu_name: String,
+    /// Bus coupler of a remote station; with `cpu` it makes the card a head station (E-10-007).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub bus_coupler: bool,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub power_supply: bool,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub bus_distributor: bool,
+    /// Placed on or integrated in the head station of its rack, not beside it.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub on_head: bool,
+    /// Key of the card in the manual order of its rack (`sort_key`); empty: after the keyed ones, by slot.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub sort_key: String,
+    /// Integrated modules with address ranges of their own (E-10-034), at most [`plc_hw::MAX_SUBDEVICES`].
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub subdevices: Vec<plc_hw::Subdevice>,
 }
 
 impl PlcCard {
+    /// A head station: a card with the CPU or the bus coupler of its station (E-10-109).
+    pub fn is_head(&self) -> bool {
+        self.cpu || self.bus_coupler
+    }
+
     /// First byte of the inputs (`input`) or outputs.
     pub fn start(&self, input: bool) -> u32 {
         if input { self.start_byte } else { self.output_byte.unwrap_or(self.start_byte) }
@@ -4353,6 +4381,11 @@ impl Project {
         for i in 0..self.plc.ports.len() {
             if self.plc.ports[i].id == 0 {
                 self.plc.ports[i].id = self.new_id();
+            }
+        }
+        for i in 0..self.plc.configurations.len() {
+            if self.plc.configurations[i].id == 0 {
+                self.plc.configurations[i].id = self.new_id();
             }
         }
         let ids: BTreeMap<String, u64> = self.plc.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
