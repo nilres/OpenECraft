@@ -2030,7 +2030,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                 // automatic routing are too large for them.
                 let others = laid.get(&leg.lineup).cloned().unwrap_or_default();
                 let laying = manual::Laying { space, req: &req, radius, rules, others: &others };
-                let led = job.core.as_ref().filter(|_| thawed.get(i).is_none()).and_then(|_| laying.core_or(leg.a, leg.b, along.filter(|_| i == 0).map(|_| &free)));
+                let led = job.core.as_ref().filter(|_| job.fixed.is_none() && thawed.get(i).is_none()).and_then(|_| laying.core_or(leg.a, leg.b, along.filter(|_| i == 0).map(|_| &free)));
                 led.map(|(led, r)| {
                     if r < radius {
                         tighter_bends = Some(r);
@@ -2113,7 +2113,8 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             told.extend(detours.iter().map(|&n| manual::detour_message(job.kind, &job.label, n, h.points.len(), radius)));
             told.extend(tight.iter().map(|&n| manual::tight_message(job.kind, &job.label, n, radius)));
             told.extend(blocked.iter().map(|&(i, have)| manual::blocked_message(job.kind, &job.label, &job.ends[i].tag, have, job.straight[i] + radius)));
-            if let Some(l) = h.leader.as_ref().filter(|_| beside_on.first().is_some_and(|b| b.0) && !followed && !item.ruled.led) {
+            let alone = |l: &&String| beside_on.first().is_some_and(|b| b.0) && !followed && !item.ruled.led && !over_door::beside_there(prj, wiring, &jobs, around, job, l, h);
+            if let Some(l) = h.leader.as_ref().filter(alone) {
                 told.push(manual::alone_message(job.kind, &job.label, l));
             }
             item.control_error = (!told.is_empty()).then(|| told.join("\n"));
