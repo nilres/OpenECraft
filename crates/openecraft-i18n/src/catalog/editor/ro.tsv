@@ -271,6 +271,7 @@ Arrow at the end	Săgeată la sfârșit
 Arrow at the start	Săgeată la început
 As a click on the page: a switch changes over, a push button is pressed for a moment	Ca un clic în pagină: un comutator comută, un buton este apăsat scurt
 As defined by the check	Așa cum este definit de verificare
+As files beside the drawing	Ca fișiere lângă desen
 As in the project	Ca în proiect
 As set all year	Așa cum sunt setate, tot anul
 As set for the device	Conform dispozitivului
@@ -361,6 +362,7 @@ Boundary	Limită
 Boxes	Doze
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Capacitatea de rupere față de curentul de scurtcircuit la fiecare dispozitiv de protecție al rețelei, deconectarea la cel mai mic curent de defect la capătul circuitului său, rezistența la scurtcircuit a cablurilor și selectivitatea față de dispozitivul din amonte.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Punte: patru fire; conexiunea intră pe o latură și merge spre celelalte trei, întâi spre latura opusă
+Bring forward	Adu mai în față
 Bring to front	Adu în față
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Aduce ferestrele panourilor pe monitorul ferestrei principale (după deconectarea unui monitor)
 Build {}	Compilare {}
@@ -381,6 +383,8 @@ Busbar systems in the duct and rail totals	Sisteme de bare colectoare în totalu
 By placement: the end placed first	După plasare: capătul plasat primul
 By tag order: the end whose device tag comes first	După ordinea marcajelor: capătul al cărui marcaj de echipament vine primul
 Byte order mark	Marcaj de ordine a octeților (BOM)
+CAD programs show a box in place of a picture, OpenECraft reads the picture back	Programele CAD afișează un chenar în locul imaginii, OpenECraft citește imaginea înapoi
+CAD programs show the pictures and can move them	Programele CAD afișează imaginile și le pot muta
 CCF	CCF
 CSV or Excel	CSV sau Excel
 CSV or JSON from another system; known numbers are updated	CSV sau JSON din alt sistem; numerele cunoscute se actualizează
@@ -409,6 +413,8 @@ Card	Card
 Cards without station: {}	Carduri fără stație: {}
 Cell temperatures of the strings	Temperaturile celulelor șirurilor
 Centre	Centru
+Centre on horizontal axis	Centrează pe axa orizontală
+Centre on vertical axis	Centrează pe axa verticală
 Chain: outgoing points to the next page, incoming points to the previous one	Lanț: punctele de ieșire spre pagina următoare, cele de intrare spre cea anterioară
 Change project properties of the selected projects	Modificarea proprietăților de proiect ale proiectelor selectate
 Change request	Cerere de modificare
@@ -462,6 +468,7 @@ Choices	Opțiuni de alegere
 Choices (separated by commas)	Opțiuni de alegere (separate prin virgule)
 Choose	Alegeți
 Choose a cabinet first: mounting planes divide its inside.	Alegeți mai întâi un dulap: planurile de montaj îi împart interiorul.
+Choose a fill first: a shape without a fill needs its outline	Alegeți mai întâi o umplere: o formă fără umplere are nevoie de contur
 Choose a model of the service	Alegeți un model al serviciului
 Choose a revision, a checkpoint or a project file to compare the project with.	Alegeți o revizie, un punct de control sau un fișier de proiect cu care să comparați proiectul.
 Choose a room first: floor-standing parts go on its floor.	Alegeți mai întâi o încăpere: articolele care stau pe pardoseală se pun pe pardoseala ei.
@@ -506,6 +513,7 @@ Click start and end point	Faceți clic pe punctul de start și pe cel final
 Click start and end point, then a point on the arc	Faceți clic pe punctul de început și pe cel final, apoi pe un punct de pe arc
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Faceți clic pe centrul, punctul de început și punctul de sfârșit al sectorului (în sens antiorar) · Esc sau clic dreapta pentru a termina
 Click the corner points; double click, Enter or right click ends the line, a click on its first point closes it	Faceți clic pe vârfuri; dublu clic, Enter sau clic dreapta încheie linia, un clic pe primul punct o închide
+Click the corner points; double click, Enter, right click or a click on its first point closes the polygon	Faceți clic pe vârfuri; dublu clic, Enter, clic dreapta sau un clic pe primul punct închide poligonul
 Click the corners of a machine or building, double-click to finish	Faceți clic pe colțurile unei mașini sau ale unei clădiri, dublu clic pentru a termina
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Faceți clic pe colțurile limitei terenului · clic pe primul, dublu clic sau Enter: închidere · Backspace: înapoi · Esc: oprire
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Faceți clic pe capetele pereților interiori; fiecare clic îl începe pe următorul, capetele de lângă un perete se lipesc de el. Esc, Enter sau un dublu clic încheie lanțul, încă un Esc instrumentul.
@@ -548,10 +556,10 @@ Close door	Închidere ușă
 Close page tab	Închidere filă de pagină
 Close project	Închidere proiect
 Close shared project	Închidere proiect partajat
-Closed / filled	Închis / umplut
 Closed arrow	Săgeată închisă
 Closed curve	Curbă închisă
 Closed segment	Segment închis
+Closed shape	Formă închisă
 Closed {} on the project server	{} a fost închis pe serverul de proiecte
 Closes OpenECraft, installs the downloaded update and starts it again	Închide OpenECraft, instalează actualizarea descărcată și îl pornește din nou
 Closes the project, asking to save unsaved changes, and shows the welcome page	Închide proiectul, întreabă dacă se salvează modificările nesalvate și afișează pagina de start
@@ -730,7 +738,6 @@ Daylight of the plot	Lumina naturală a terenului
 Daylight over the year	Lumina naturală pe parcursul anului
 Dead	Fără tensiune
 Decimals	Zecimale
-Default	Implicit
 Default ({})	Implicit ({})
 Default for new projects	Implicit pentru proiecte noi
 Default label	Etichetă implicită
@@ -747,9 +754,7 @@ Delete air-termination rod	Șterge tija de captare
 Delete cable (its wires are removed from it)	Ștergere cablu (conductoarele sale sunt eliminate din el)
 Delete comment	Ștergere comentariu
 Delete completely	Șterge complet
-Delete connection point	Ștergere punct de conexiune
 Delete earth electrode	Șterge priza de pământ
-Delete element	Ștergere element
 Delete enclosure	Ștergere carcasă
 Delete enclosure {} with everything placed in it?	Ștergeți carcasa {} cu tot ce este plasat în ea?
 Delete group	Ștergere grup
@@ -1004,6 +1009,10 @@ Enter a user name: other users see it on your locks.	Introduceți un nume de uti
 Enter coordinates	Introduceți coordonate
 Enter coordinates…	Introduceți coordonate…
 Entry	Intrare
+Equal centre distances horizontally	Distanțe egale între centre pe orizontală
+Equal centre distances vertically	Distanțe egale între centre pe verticală
+Equal gaps horizontally	Spații egale pe orizontală
+Equal gaps vertically	Spații egale pe verticală
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Temperatura estimată a aerului în fața plăcii de montaj (puterea disipată a dispozitivelor, climat)
 Estimated from the luminous flux of its part	Estimat din fluxul luminos al articolului său
@@ -1077,6 +1086,8 @@ File of another system (connector)	Fișier al unui alt sistem (conector)
 File {}	Fișierul {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Fișiere ale altor sisteme (CSV, JSON, KiCad, FreeCAD)
 Fill	Completare
+Fill and stroke	Umplere și contur
+Fill:	Umplere:
 Filled	Umplut
 Filled arrow	Săgeată plină
 Filter…	Filtru…
@@ -1344,6 +1355,7 @@ In development: not released yet	În dezvoltare: încă nelansată
 In emergency operation	În funcționare de siguranță
 In every section counting starts again after the section number (2.3.1).	În fiecare secțiune numărarea reîncepe după numărul secțiunii (2.3.1).
 In half of the hours	În jumătate din ore
+In one file with placeholders	Într-un singur fișier cu substituenți
 In review	În verificare
 In strip order; PE and other non-numeric terminals keep their designation	În ordinea din șir; PE și alte borne nenumerice își păstrează denumirea
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	În browser funcționează doar serviciile care permit cereri de la pagini web (Anthropic le permite; pentru Ollama setați OLLAMA_ORIGINS).
@@ -1994,6 +2006,7 @@ Optional	Opțională
 Options	Opțiuni
 Orbit direction	Direcția de rotire
 Orbit the 3D view	Rotirea vederii 3D
+Order	Ordine
 Ordinary cable	Cablu obișnuit
 Origin	Origine
 Origin of the plant	Originea instalației
@@ -2119,6 +2132,7 @@ Pick a room in the lighting view first	Alegeți mai întâi o încăpere în viz
 Pick a room or a luminaire in the lighting view	Alegeți o încăpere sau un corp de iluminat în vizualizarea iluminatului
 Picks it in the lighting view	Îl alege în vizualizarea iluminatului
 Picture of	Imaginea din
+Pictures of the symbol	Imaginile simbolului
 Pie of a circle: centre, start point and end point	Sector de cerc: centru, punct de început și punct de sfârșit
 Pin to the top of the list	Fixare în partea de sus a listei
 Pin-out	Configurația pinilor
@@ -2188,7 +2202,6 @@ Points	Puncte
 Points of the centre line	Punctele axei
 Polygon	Poligon
 Polyline	Polilinie
-Polyline / rectangle	Polilinie / dreptunghi
 Port	Port
 Port A	Port A
 Port B	Port B
@@ -2649,6 +2662,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicircle	Semicerc
 Semicolon	Punct și virgulă
 Send	Trimite
+Send backward	Trimite mai în spate
 Send to back	Trimite în spate
 Separator	Separator
 Separator text	Text separator
@@ -2852,6 +2866,7 @@ Strip along the walls that is no part of the working plane	Fâșie de-a lungul p
 Strip on the rail	Șir pe șină
 Strip {} mm	Dezizolare {} mm
 Strips / plugs	Șiruri de borne / conectori
+Stroke:	Contur:
 Structure (IEC 81346)	Structură (IEC 81346)
 Structure (function / location)…	Structură (funcție / loc de montare)…
 Structure box	Casetă de structură
@@ -2907,7 +2922,6 @@ Symbols, macros, devices and unplaced functions: search, favorites, recently use
 Synchronize	Sincronizare
 Synchronize function texts	Sincronizare texte de funcție
 Synchronize project parts from database	Sincronizare articole proiect din baza de date
-T Text	T Text
 T-connections	Joncțiuni în T
 Tab	Tabulator
 Table import failed: {}	Importul tabelului nu a reușit: {}
@@ -3245,6 +3259,7 @@ Title blocks, plot frames and page templates	Cartușe, chenare și șabloane de 
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Cartușe, scheme de rapoarte și chenare partajate de toate proiectele pe serverul de piese (Piese › Server de piese)
 Title or standard, e.g. VDE 0100-600	Titlu sau standard, de ex. VDE 0100-600
 To do	De făcut
+To the element selected first	Față de primul element selectat
 Toggle corner direction while drawing wires	Comutare direcție colț la desenarea conductoarelor
 Toggle routing around symbols (wire tool)	Comutare pozare în jurul simbolurilor (instrument conductor)
 Too bright	Prea luminos
@@ -3879,10 +3894,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}: {} slots, ports {}	{}: {} sloturi, porturi {}
 {}: {} terminals renumbered	{}: {} borne renumerotate
 {}: {} wires, {} m wire in total	{}: {} conductoare, în total {} m de conductor
-— Line	— Linie
-• Connection point	• Punct de conexiune
-○ Circle	○ Cerc
-☐ Rect	☐ Dreptunghi
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Conflicte: modificate în proiect și în celălalt sistem de la ultimul export; conflictele bifate sunt suprascrise
 ⚠ conflict	⚠ conflict
 ✔ All items are mounted.	✔ Toate elementele sunt montate.
@@ -3900,7 +3911,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ➕ QR code	➕ Cod QR
 ➕ Rectangle	➕ Dreptunghi
 ➕ Text	➕ Text
-⬉ Select	⬉ Selectare
 🌐 Parts server	🌐 Server de articole
 📁 Project parts ({})	📁 Articole proiect ({})
 📊 Fluid netlist	📊 Listă de rețele de fluid
