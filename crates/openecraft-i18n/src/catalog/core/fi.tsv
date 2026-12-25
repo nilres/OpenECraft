@@ -170,6 +170,10 @@ Alarm limit H	Hälytysraja H
 Alarm limit HH	Hälytysraja HH
 Alarm limit L	Hälytysraja L
 Alarm limit LL	Hälytysraja LL
+Align bottom	Tasaa alas
+Align left	Tasaa vasemmalle
+Align right	Tasaa oikealle
+Align top	Tasaa ylös
 All aspects (with product)	Kaikki aspektit (tuotteen kanssa)
 All devices of page {} are in the schematic already	Kaikki sivun {} laitteet ovat jo piirikaaviossa
 All harnesses as KBL files (ZIP)	Kaikki johtosarjat KBL-tiedostoina (ZIP)
@@ -395,6 +399,8 @@ Category tree of the part browser	Osaselaimen luokkapuu
 Ceiling	Katto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Kennolämpötilat: {} °C (U maks.), {} °C (U keski), {} °C (U min.)
 Cellar sockets	Kellarin pistorasiat
+Centre horizontally	Keskitä vaakasuunnassa
+Centre vertically	Keskitä pystysuunnassa
 Centrifugal pump	Keskipakopumppu
 Change request {}: {}	Muutospyyntö {}: {}
 Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes	Muutettu projektikansiossa toisella ohjelmalla ja myös avoimessa projektissa: {}{}. Tallenna projekti toisella nimellä tai avaa se uudelleen ja toista muutokset
@@ -1044,7 +1050,6 @@ Generic digital output module 16 channels	Yleinen digitaalilähtömoduuli 16 kan
 Generic digital output module 8 channels	Yleinen digitaalilähtömoduuli 8 kanavaa
 Generic function	Yleinen toiminto
 Generic parts where the chosen manufacturer has none: {}	Yleisosat kohteissa, joille valitulla valmistajalla ei ole osaa: {}
-Geometry	Geometria
 Give the property to compare	Anna verrattava ominaisuus
 Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Häikäisyä ei arvioida: valaisimen valoalue on yli 1,5 m², suurempi kuin mitä arviointi on tehty
 Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Häikäisyä ei arvioida: valaisimen valoalue on alle 0,005 m², pienempi kuin mitä arviointi on tehty
@@ -1268,7 +1273,6 @@ Item number {} of function definition {} names {} connection points, the definit
 Item number {} of symbol {} does not fit the numbering scheme of symbols	Symbolin {1} nimikenumero {0} ei sovi symbolien numerointikaavaan
 Item number {} of symbol {} names {} connection points, the symbol has {}	Symbolin {1} nimikenumero {0} ilmoittaa {2} liitäntäpistettä, symbolilla on {3}
 Item numbers of the project's symbols and function definitions	Projektin symbolien ja toimintomääritysten nimikenumerot
-Items	Kohteet
 Items from standards further down the list	Kohteet listassa alempana olevista standardeista
 JIS (JIS C 0617)	JIS (JIS C 0617)
 JIS C 0401 (Japan)	JIS C 0401 (Japani)
@@ -1402,7 +1406,6 @@ MTTFd	MTTFd
 Machine (example identifiers)	Kone (esimerkkitunnukset)
 Machine frame	Koneen runko
 Machine number	Koneen numero
-Macro	Makro
 Macro {} has no variant {}	Makrolla {} ei ole muunnelmaa {}
 Magnetic sensor	Magneettianturi
 Magnetic trip current	Magneettinen laukaisuvirta
@@ -2258,7 +2261,6 @@ Report kind	Raportin laji
 Report pages	Raporttisivut
 Report scheme {} comes from standard {}, further down the list than {}	Raporttimalli {} tulee standardista {}, listassa alempana kuin {}
 Report {} is not available: the plugin that provides it is not loaded	Raportti {} ei ole käytettävissä: sen tarjoavaa laajennusta ei ole ladattu
-Representation types	Esitystyypit
 Require explicit wire junctions	Vaadi eksplisiittiset johdinliitokset
 Required accessories	Vaaditut tarvikkeet
 Residual current circuit breaker 1-pole + N (RCBO)	Vikavirtasuojakatkaisija, 1-napainen + N (RCBO)
@@ -3138,7 +3140,6 @@ Unknown handle: {}	Tuntematon tartuntapiste: {}
 Unknown job {}	Tuntematon työ {}
 Unknown kind of furniture: {}	Tuntematon kalusteen laji: {}
 Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
-Unknown macro	Tuntematon makro
 Unknown mounting point: {}	Tuntematon asennuspiste: {}
 Unknown object: {}	Tuntematon objekti: {}
 Unknown output mode {}, use colour, grey or bw	Tuntematon tulostustila {}, käytä arvoa colour, grey tai bw
@@ -3146,7 +3147,6 @@ Unknown override level: {}	Tuntematon ohitustaso: {}
 Unknown picture type {}, use {}	Tuntematon kuvatyyppi {}, käytä: {}
 Unknown property {} in the format	Tuntematon ominaisuus {} muotoilussa
 Unknown replacement table {} in the format	Tuntematon korvaustaulukko {} muotoilussa
-Unknown representation type: {}	Tuntematon esitystyyppi: {}
 Unknown revision	Tuntematon revisio
 Unknown settings level: {}	Tuntematon asetustaso: {}
 Unknown symbol	Tuntematon symboli
@@ -3367,6 +3367,7 @@ no path through the route network	ei reittiä reittiverkon kautta
 no wall penetration leads from room to room	mikään seinäläpivienti ei johda tilasta toiseen
 no way through the enclosure	ei reittiä kotelon läpi
 no way through the installation zones	ei reittiä asennusvyöhykkeiden kautta
+normal	normaali
 not in the panel layout	ei kaappiasennuksessa
 not in the same line-up or room	ei samassa rivityksessä tai huoneessa
 not reached	ei saavutettu

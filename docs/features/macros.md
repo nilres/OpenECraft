@@ -46,6 +46,25 @@ as a macro box, a page macro becomes a new page after `page`. Without a file,
 `make_macro` returns a macro as JSON and `insert_macro` takes it, or a library, as
 text.
 
+**Representation types:** one macro can hold multi-line, single-line, panel layout
+and pre-planning items. Placed on an overview page it draws its single-line items, on
+a mounting layout its panel items, in a pre-planning segment it adds its planned
+devices (`insert_macro --segment`), on every other page its multi-line items.
+`set_macro_representation` adds a type from items of a page, panel items of a mounting
+layout or the planned devices of a segment.
+
+In the **Macros** pane the card of a macro lists its **Representation types**. **Take
+multi-line from the open page** (on an overview page single-line, on a mounting layout
+the panel layout) adds the type from the selection, or the whole page when nothing is
+selected; **Take pre-planning from the selected segment** takes the planned devices of the
+segment selected in the **Pre-planning** pane. Inserted while a mounting layout is open,
+the macro opens the **Layout space** of its enclosure and a click places its panel items. In
+the **Pre-planning** pane **Insert macro** adds the planned devices of a macro to the
+selected segment. The macro's own drawing is not taken this way: save the selection or the
+page as a macro of the same name to replace it in the variant you name.
+On the command line `insert_library_macro` takes a `segment` instead of a `page`, and
+`list_macros` names the representation types of every macro (`representations`).
+
 ## Configurator
 
 **Configurator** (*Project data › Configurator…*): options with their choices (e.g.
