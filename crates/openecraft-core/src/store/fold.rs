@@ -306,6 +306,8 @@ fn repair_one(fs: &dyn FileSystem, dir: &Path, journal: &str, writer: Option<Opt
     let mut repaired = Repaired::default();
     if let Ok(entry) = serde_json::from_slice::<Entry>(&bytes) {
         if entry.write.iter().chain(&entry.remove).all(|rel| confined(rel)) {
+            // The journal may come with a folder from somebody else, and so may a link that leads out of it.
+            super::layout::refuse_links(fs, dir, entry.write.iter().chain(&entry.remove))?;
             match entry.stage {
                 None => repaired.damaged = finish(fs, dir, &entry, retry).map_err(fenced)?,
                 Some(n) => {

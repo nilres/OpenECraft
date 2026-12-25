@@ -152,3 +152,25 @@ fn the_check_on_request_reads_every_file_and_a_refused_step_forgets_them() {
     assert_eq!(name(&made.unwrap(), "user:x").as_deref(), Some("Edited"));
     assert!(Watch::default().scan_all(&fs, &manifest).is_empty(), "seen once applied");
 }
+
+/// #1736: a library file replaced by a link that leads out of the folder is named, not read.
+#[test]
+fn a_link_that_leads_out_of_the_folder_is_told_once_and_not_read() {
+    let memory = Arc::new(MemoryFs::new());
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/watched-link/plant/plant.oecproj");
+    ProjectFolderStore::create_in(&fs, &manifest, &with_symbol()).unwrap();
+    let prj = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap().project;
+    let mut watch = Watch::default();
+    assert!(watch.scan(&fs, &manifest).is_empty());
+    let path = rename_in_file(&fs, &manifest, "user:x", "Outside");
+    let outside = Path::new("/watched-link/outside.json");
+    fs.rename(&path, outside).unwrap();
+    memory.link(&path, outside).unwrap();
+    let changes = watch.scan(&fs, &manifest);
+    assert!(changes.changed.is_empty() && changes.removed.is_empty());
+    let applied = apply(&prj, &changes);
+    assert!(applied.project.is_none() && applied.invalid.len() == 1 && applied.invalid[0].contains("leads out"), "{:?}", applied.invalid);
+    assert!(watch.scan(&fs, &manifest).is_empty(), "told once");
+    assert_eq!(watch.scan_all(&fs, &manifest).refused.len(), 1, "on request again");
+}

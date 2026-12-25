@@ -810,3 +810,19 @@ fn an_upgrade_killed_at_any_step_reopens_with_the_same_project() {
         assert!(journaled > 0 && before > 0, "{format}: {journaled} {before}");
     }
 }
+
+/// #1736: a folder from somebody else may bring a journal and a link that leads out of it.
+#[test]
+fn a_step_is_not_finished_through_a_link_that_leads_out_of_the_folder() {
+    let (fs, dir) = folder();
+    fs.create_dir_all(&dir.join(DIR)).unwrap();
+    fs.create_dir_all(Path::new("/outside")).unwrap();
+    let (outside, tmp) = (Path::new("/outside/1.json"), Path::new("/outside/1.json.tmp"));
+    fs.write(outside, b"theirs").unwrap();
+    fs.write(tmp, b"new").unwrap();
+    fs.remove_file(&dir.join("pages/1.json")).unwrap();
+    fs.link(&dir.join("pages/1.json"), outside).unwrap();
+    fs.write(&dir.join(JOURNAL), br#"{"write":["pages/1.json"],"remove":["pages/2.json"]}"#).unwrap();
+    assert!(recover(&*fs, &dir, &quick()).is_err_and(|e| e.contains("leads out")));
+    assert!(fs.read(outside).unwrap() == b"theirs" && fs.exists(&dir.join("pages/2.json")));
+}
