@@ -19,12 +19,16 @@ the part writes that `/` as `%2F` (`parts/TB/LNPG%2FM63.json`); readers take the
 from the file, never from its name. A number must not hold a `\`, start or end with
 `/`, hold `//` or a path segment `.` or `..`. When the manufacturer has a known code
 (`PXC` for Phoenix Contact, `WAGO`, `SE` for Schneider Electric), the number starts with
-that code. When the order number is present, the number is that prefix, a dot and the
-order number: the type number is the descriptive product designation, which often encodes
-product characteristics and can become very long, though not always, while the order number
-is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff).
-The type number is used after the prefix only when the order number is empty.
-The quality gate of parts reports a number that does not follow this. *Settings › Parts database* lists the parts folders: one is
+that code. The order number and the type number are both required: the number is that
+prefix, a dot and the order number. The type number is the descriptive product designation,
+which often encodes product characteristics and can become very long, though not always,
+while the order number is the manufacturer's unique ordering code (common for Phoenix
+Contact, WAGO and Balluff). When a manufacturer has only one identifier, the type number
+duplicates the order number, because labels, bill-of-materials totals, series and trip-curve
+parsing, and IFC and EPLAN exports read the type number and do not fall back to the order
+number. The quality gate of the shared catalogs refuses a part that does not follow this.
+Parts of one's own may stay incomplete; the gate then warns and the part can still be
+entered and saved. The parts manager shows those warnings while the part is edited. *Settings › Parts database* lists the parts folders: one is
 active, another (a git checkout, a share) can be added and switched to. *Reset parts
 database…* starts a new empty folder and keeps the one before. The first start of a
 version with parts folders moves the database an earlier version kept there. A parts

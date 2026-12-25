@@ -10,6 +10,9 @@
 //! own decides alone what they hold. A catalog id does not tell them apart (every server has the
 //! bundled `abb` and adds parts of its own to it), so the caller says which it is: the tests over
 //! the bundled catalogs, a parts server set up for the shared parts, `check_parts` when asked.
+//! Shared parts also need an order number, a type number and a part number made from them;
+//! parts of one's own may stay incomplete, and [`check_parts`] then reports those findings as
+//! warnings so the part can still be entered and saved.
 
 use crate::Part;
 use serde::Serialize;
@@ -63,6 +66,9 @@ pub const TEXTS: &[&str] = &[
     DATASHEET,
     ARCHIVE,
     PREFIX_MISMATCH,
+    MISSING_ORDER,
+    MISSING_TYPE,
+    MISSING_TYPE_NO_ORDER,
     ORDER_TYPE,
     ORDER_MISMATCH,
     ORDER_NO_DOT_TYPE,
@@ -94,10 +100,13 @@ const POWER_UNIT: &str = "the power '{}' needs its unit, e.g. {}";
 const DATASHEET: &str = "the datasheet '{}' is neither a web address nor a file of the part";
 const ARCHIVE: &str = "the archive address '{}' is no web address (http, https)";
 const PREFIX_MISMATCH: &str = "the part number '{}' starts with '{}', not with the manufacturer code '{}' of '{}': change the number to '{}.{}', or change the manufacturer to match the prefix '{}'";
-const ORDER_TYPE: &str = "the part number '{}' uses the type number '{}' instead of the order number '{}': change the number to '{}.{}'. The type number is the descriptive product designation, which often encodes product characteristics and can become very long, though not always; the order number is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff); the part number is the manufacturer prefix, a dot and the order number whenever the order number is present, and the type number is only a fallback when the order number is empty";
-const ORDER_MISMATCH: &str = "the part number '{}' has '{}' after the manufacturer prefix, not the order number '{}': change the number to '{}.{}'. The type number is the descriptive product designation, which often encodes product characteristics and can become very long, though not always; the order number is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff); the part number is the manufacturer prefix, a dot and the order number whenever the order number is present, and the type number is only a fallback when the order number is empty";
-const ORDER_NO_DOT_TYPE: &str = "the part number '{}' is the type number '{}' and has no manufacturer prefix: change the number to '{}.{}'. The type number is the descriptive product designation, which often encodes product characteristics and can become very long, though not always; the order number is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff); the part number is the manufacturer prefix, a dot and the order number whenever the order number is present, and the type number is only a fallback when the order number is empty";
-const ORDER_NO_DOT: &str = "the part number '{}' has no manufacturer prefix before the order number '{}': change the number to '{}.{}'. The type number is the descriptive product designation, which often encodes product characteristics and can become very long, though not always; the order number is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff); the part number is the manufacturer prefix, a dot and the order number whenever the order number is present, and the type number is only a fallback when the order number is empty";
+const MISSING_ORDER: &str = "the order number is missing: fill in the manufacturer's unique ordering code, then set the part number to the manufacturer prefix '{}', a dot and that order number. The type number is the descriptive product designation, which often encodes product characteristics and can become very long, though not always; the order number is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff); the part number is always the manufacturer prefix, a dot and the order number, so do not leave the order number empty";
+const MISSING_TYPE: &str = "the type number is missing: fill in the descriptive product designation. When the manufacturer has only one identifier, copy the order number '{}' into the type number. Labels, bill-of-materials totals, series and trip-curve parsing, and IFC and EPLAN exports read the type number and do not use the order number instead. The type number is the descriptive product designation, which often encodes product characteristics and can become very long, though not always; the order number is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff)";
+const MISSING_TYPE_NO_ORDER: &str = "the type number is missing: fill in the descriptive product designation. When the manufacturer has only one identifier, copy that identifier into both the order number and the type number. Labels, bill-of-materials totals, series and trip-curve parsing, and IFC and EPLAN exports read the type number and do not use the order number instead. The type number is the descriptive product designation, which often encodes product characteristics and can become very long, though not always; the order number is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff)";
+const ORDER_TYPE: &str = "the part number '{}' uses the type number '{}' instead of the order number '{}': change the number to '{}.{}'. The type number is the descriptive product designation, which often encodes product characteristics and can become very long, though not always; the order number is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff); the part number is the manufacturer prefix, a dot and the order number";
+const ORDER_MISMATCH: &str = "the part number '{}' has '{}' after the manufacturer prefix, not the order number '{}': change the number to '{}.{}'. The type number is the descriptive product designation, which often encodes product characteristics and can become very long, though not always; the order number is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff); the part number is the manufacturer prefix, a dot and the order number";
+const ORDER_NO_DOT_TYPE: &str = "the part number '{}' is the type number '{}' and has no manufacturer prefix: change the number to '{}.{}'. The type number is the descriptive product designation, which often encodes product characteristics and can become very long, though not always; the order number is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff); the part number is the manufacturer prefix, a dot and the order number";
+const ORDER_NO_DOT: &str = "the part number '{}' has no manufacturer prefix before the order number '{}': change the number to '{}.{}'. The type number is the descriptive product designation, which often encodes product characteristics and can become very long, though not always; the order number is the manufacturer's unique ordering code (common for Phoenix Contact, WAGO and Balluff); the part number is the manufacturer prefix, a dot and the order number";
 const TWICE: &str = "the part number '{}' is given twice";
 const CASE: &str = "the part number '{}' differs from '{}' only in case";
 const FILE_CLASH: &str = "the part numbers '{}' and '{}' would have the same file";
@@ -158,6 +167,7 @@ pub fn check_parts(parts: &[Part], shared: bool) -> Vec<(usize, Finding)> {
     let mut out = Vec::new();
     for (i, part) in parts.iter().enumerate() {
         out.extend(texts(part, &known, shared).into_iter().map(|(text, args)| (i, Finding::error("part", text, args))));
+        out.extend(consistency(part, shared).into_iter().map(|finding| (i, finding)));
         let number = part.number.trim();
         if !number.is_empty() {
             match seen.get(&number.to_lowercase()) {
@@ -279,7 +289,20 @@ fn highest_power(text: &str) -> Option<f64> {
 /// What keeps `part` from being accepted, in English; empty if nothing does.
 /// `manufacturers`: the names in use, for one spelling of each; `shared` as in [`check_parts`].
 pub fn problems(part: &Part, manufacturers: &[String], shared: bool) -> Vec<String> {
-    texts(part, manufacturers, shared).into_iter().map(|(text, args)| fill(text, &args)).collect()
+    let mut found: Vec<String> = texts(part, manufacturers, shared).into_iter().map(|(text, args)| fill(text, &args)).collect();
+    // Shared catalogs refuse an incomplete or inconsistent part number; parts of one's own
+    // are only warned about in [`check_parts`], so they can still be entered and saved.
+    if shared {
+        found.extend(consistency(part, true).into_iter().map(|finding| finding.message));
+    }
+    found
+}
+
+/// Prefix, order-number and type-number findings of `part`. Shared catalogs refuse them;
+/// parts of one's own get them as warnings so the part can still be entered and saved.
+pub fn consistency(part: &Part, shared: bool) -> Vec<Finding> {
+    let severity = if shared { Severity::Error } else { Severity::Warning };
+    consistency_problems(part).into_iter().map(|(text, args)| Finding::new(severity, "part", text, args)).collect()
 }
 
 /// [`problems`] as texts of [`TEXTS`] with their values.
@@ -292,7 +315,6 @@ fn texts(part: &Part, manufacturers: &[String], shared: bool) -> Vec<(&'static s
     }
     if !part.number.trim().is_empty() {
         out.extend(number_problems(&part.number));
-        out.extend(consistency_problems(part));
     }
     if shared && part.licence.trim().is_empty() {
         out.push((MISSING_LICENCE, Vec::new()));
@@ -325,12 +347,18 @@ fn texts(part: &Part, manufacturers: &[String], shared: bool) -> Vec<(&'static s
     out
 }
 
-/// Prefix and order-number consistency of `part.number`, as texts of [`TEXTS`]. A known
-/// manufacturer asks for its code before the first `.`; a present `order_number` asks for
-/// that code (or the prefix already in the number) and the order number after it.
+/// Prefix, order-number and type-number consistency of `part`, as texts of [`TEXTS`]. A known
+/// manufacturer asks for its code before the first `.`; the order number and the type number
+/// must both be filled in, and the part number is that prefix, a dot and the order number.
+/// When a manufacturer has only one identifier, the type number duplicates the order number:
+/// labels, bill-of-materials totals, series and trip-curve parsing, and IFC and EPLAN exports
+/// read `type_number` and do not fall back to `order_number`.
 fn consistency_problems(part: &Part) -> Vec<(&'static str, Vec<String>)> {
     let mut out = Vec::new();
     let number = part.number.trim();
+    if number.is_empty() {
+        return out;
+    }
     let code = crate::tidy::manufacturer_code(&part.manufacturer);
     if let (Some(code), Some((prefix, rest))) = (code, number.split_once('.')) {
         if !prefix.eq_ignore_ascii_case(code) {
@@ -348,29 +376,37 @@ fn consistency_problems(part: &Part) -> Vec<(&'static str, Vec<String>)> {
             ));
         }
     }
-    let order = part.order_number.trim();
-    if order.is_empty() {
-        return out;
-    }
     let prefix = code
         .map(str::to_string)
         .or_else(|| number.split_once('.').map(|(p, _)| p.to_string()))
         .filter(|p| !p.is_empty())
         .unwrap_or_else(|| part.manufacturer.trim().to_string());
+    let order = part.order_number.trim();
     let type_number = part.type_number.trim();
-    match number.split_once('.') {
-        Some((_, rest)) if rest == order => {}
-        Some((_, rest)) if !type_number.is_empty() && rest == type_number => {
-            out.push((ORDER_TYPE, vec![number.to_string(), type_number.to_string(), order.to_string(), prefix, order.to_string()]));
+    if order.is_empty() {
+        out.push((MISSING_ORDER, vec![prefix.clone()]));
+    } else {
+        match number.split_once('.') {
+            Some((_, rest)) if rest == order => {}
+            Some((_, rest)) if !type_number.is_empty() && rest == type_number => {
+                out.push((ORDER_TYPE, vec![number.to_string(), type_number.to_string(), order.to_string(), prefix.clone(), order.to_string()]));
+            }
+            Some((_, rest)) => {
+                out.push((ORDER_MISMATCH, vec![number.to_string(), rest.to_string(), order.to_string(), prefix.clone(), order.to_string()]));
+            }
+            None if !type_number.is_empty() && number == type_number => {
+                out.push((ORDER_NO_DOT_TYPE, vec![number.to_string(), type_number.to_string(), prefix.clone(), order.to_string()]));
+            }
+            None => {
+                out.push((ORDER_NO_DOT, vec![number.to_string(), order.to_string(), prefix.clone(), order.to_string()]));
+            }
         }
-        Some((_, rest)) => {
-            out.push((ORDER_MISMATCH, vec![number.to_string(), rest.to_string(), order.to_string(), prefix, order.to_string()]));
-        }
-        None if !type_number.is_empty() && number == type_number => {
-            out.push((ORDER_NO_DOT_TYPE, vec![number.to_string(), type_number.to_string(), prefix, order.to_string()]));
-        }
-        None => {
-            out.push((ORDER_NO_DOT, vec![number.to_string(), order.to_string(), prefix, order.to_string()]));
+    }
+    if type_number.is_empty() {
+        if order.is_empty() {
+            out.push((MISSING_TYPE_NO_ORDER, Vec::new()));
+        } else {
+            out.push((MISSING_TYPE, vec![order.to_string()]));
         }
     }
     out

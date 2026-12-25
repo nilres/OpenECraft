@@ -21,12 +21,17 @@ auch mit einem `/`, das Herstellerartikelnummern oft haben (`TB.LNPG/M63`,
 Namen. Eine Nummer darf keinen `\` enthalten, nicht mit `/` beginnen oder enden, kein
 `//` und kein Pfadsegment `.` oder `..` haben. Hat der Hersteller einen bekannten Code
 (`PXC` für Phoenix Contact, `WAGO`, `SE` für Schneider Electric), beginnt die Nummer mit
-diesem Code. Ist die Bestellnummer vorhanden, ist die Nummer dieses Präfix, ein Punkt und
-die Bestellnummer: die Typnummer ist die beschreibende Produktbezeichnung, die oft
-Produkteigenschaften kodiert und sehr lang werden kann, allerdings nicht immer, während
-die Bestellnummer der eindeutige Bestellcode des Herstellers ist (üblich bei Phoenix Contact,
-WAGO und Balluff). Die Typnummer steht nach dem Präfix nur, wenn die Bestellnummer leer ist.
-Die Qualitätsprüfung der Artikel meldet eine Nummer, die dem nicht folgt. *Einstellungen › Artikeldatenbank* listet die Artikelordner:
+diesem Code. Bestellnummer und Typnummer sind beide erforderlich: die Nummer ist dieses
+Präfix, ein Punkt und die Bestellnummer. Die Typnummer ist die beschreibende
+Produktbezeichnung, die oft Produkteigenschaften kodiert und sehr lang werden kann,
+allerdings nicht immer, während die Bestellnummer der eindeutige Bestellcode des Herstellers
+ist (üblich bei Phoenix Contact, WAGO und Balluff). Hat ein Hersteller nur eine Kennung,
+wiederholt die Typnummer die Bestellnummer, weil Beschriftungen, Stücklistensummen, die
+Auswertung von Baureihe und Auslösekurve sowie IFC- und EPLAN-Exporte die Typnummer lesen
+und nicht auf die Bestellnummer zurückfallen. Die Qualitätsprüfung der gemeinsamen Kataloge
+lehnt einen Artikel ab, der dem nicht folgt. Eigene Artikel dürfen unvollständig bleiben;
+die Prüfung warnt dann, und der Artikel lässt sich weiter eingeben und speichern. Die
+OpenECraft-Artikelverwaltung zeigt diese Warnungen, während der Artikel bearbeitet wird. *Einstellungen › Artikeldatenbank* listet die Artikelordner:
 einer ist aktiv, ein weiterer (ein Git-Checkout, eine Freigabe) lässt sich hinzufügen und
 aktivieren. *Artikeldatenbank zurücksetzen…* beginnt einen neuen leeren Ordner und behält
 den bisherigen. Der erste Start einer Version mit Artikelordnern verschiebt die Datenbank,
