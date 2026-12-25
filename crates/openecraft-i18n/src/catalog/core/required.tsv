@@ -2294,8 +2294,8 @@ Remove the property values at levels no longer allowed	Eigenschaftswerte auf nic
 Reopen the last project at start	Beim Start das letzte Projekt wieder öffnen	Rouvrir le dernier projet au démarrage	Volver a abrir el último proyecto al iniciar
 Replace needs the text to find	Ersetzen braucht den zu suchenden Text	Remplacer nécessite le texte à rechercher	Reemplazar necesita el texto a buscar
 Replacement part number	Ersatzartikelnummer	Référence de remplacement	Número de artículo de sustitución
-Report block {} is frozen	Der Auswertungsblock {} ist eingefroren	Le bloc de rapports {} est figé	El bloque de informes {} está congelado
 Replacement table {} comes from standard {}, further down the list than {}	Ersetzungstabelle {} kommt aus der Norm {}, weiter unten in der Liste als {}	La table de remplacement {} vient de la norme {}, plus bas dans la liste que {}	La tabla de sustitución {} viene de la norma {}, más abajo en la lista que {}
+Report block {} is frozen	Der Auswertungsblock {} ist eingefroren	Le bloc de rapports {} est figé	El bloque de informes {} está congelado
 Report definition {} comes from standard {}, further down the list than {}	Auswertungsdefinition {} kommt aus der Norm {}, weiter unten in der Liste als {}	La définition de rapport {} vient de la norme {}, plus bas dans la liste que {}	La definición de informe {} viene de la norma {}, más abajo en la lista que {}
 Report form	Berichtsformular	Formulaire de rapport	Formulario de informe
 Report kind	Berichtsart	Type de rapport	Tipo de informe
