@@ -1789,16 +1789,28 @@ fn points_along(prj: &Project, it: &RoutedItem) -> (Vec<ControlPoint>, bool) {
     let passes = |q: V3| passages.iter().any(|x| (1.0..wide).contains(&(q[0] - x.at[0]).abs()) && (q[1] - x.at[1]).abs() < x.half[0] + wide);
     // In line with the ends: there is no room for the bends of a small step to them.
     let in_line = |v: f32, k: usize| ends.iter().flatten().map(|e| e[k]).find(|e| (e - v).abs() < IN_LINE).unwrap_or(v);
+    // The corner of the way `line` on a door just before the hinge, where its tip `i` of `points` is: it says how
+    // high it crosses it, and is kept where there is room for the bends of the step to it.
+    let at_hinge = |line: &[V3], points: &[V3], i: usize| -> Option<V3> {
+        let (q, beside) = (points[i], if i == 0 { points.get(1)? } else { points.get(i - 1)? });
+        let level = |c: &&V3| (c[1] - q[1]).abs() < 0.5;
+        let c = if i == 0 { line.iter().take_while(level).last()? } else { line.iter().rev().take_while(level).last()? };
+        let tip = (i == 0 || i + 1 == points.len()) && !ends.iter().flatten().any(|e| dist(*e, if i == 0 { line[0] } else { line[line.len() - 1] }) < 0.5);
+        (tip && (c[0] - q[0]).abs() > 0.5 && (beside[1] - q[1]).abs() >= 2.0 * it.bend_radius).then_some([c[0], c[1], q[2]])
+    };
     for way in it.ways(&prj.layout, &pos) {
         let Some(first) = way.leg.or(it.enclosures.first().copied()).or(way.door.map(|d| d.0)) else { continue };
         let points = main_corners(&way.points, 1.25 * it.bend_radius + 2.0);
         for (i, q) in points.iter().enumerate() {
             if i > 0 && !passes(*q) && !passes(points[i - 1]) {
-                let d = sub(*q, points[i - 1]);
+                let at = |i: usize| way.door.and_then(|_| at_hinge(&way.points, &points, i)).unwrap_or(points[i]);
+                let d = sub(at(i), at(i - 1));
                 slant |= (0..3).filter(|&k| d[k].abs() > 0.5).count() > 1;
             }
             // (Where it comes to the hinge of a door up or down says how high it crosses it.)
-            let tip = i == 0 || i + 1 == points.len();
+            let corner = way.door.and_then(|_| at_hinge(&way.points, &points, i));
+            let q = corner.as_ref().unwrap_or(q);
+            let tip = corner.is_none() && (i == 0 || i + 1 == points.len());
             let beside = if i == 0 { points.get(1) } else { points.get(i - 1) };
             let crosses = way.door.is_some() && beside.is_some_and(|b| (b[1] - q[1]).abs() > 2.0 * near);
             // (Nor on a door straight in front of an end, where it comes out of that.)
