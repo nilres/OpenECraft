@@ -273,7 +273,7 @@ fn batch_project_properties(s: &mut Session, a: &Args) -> Result<Value, String> 
     }
     let mut files: Vec<PathBuf> = a.str("files").unwrap_or_default().split(';').map(str::trim).filter(|s| !s.is_empty()).map(PathBuf::from).collect();
     if let Some(folder) = a.str("folder") {
-        files.extend(project_files(Path::new(folder))?);
+        files.extend(project_files(Path::new(folder))?.into_iter().filter(|f| open_to(s, f)));
     }
     if files.is_empty() {
         return Err(tr("Pass files or a folder").into());
@@ -369,7 +369,7 @@ fn run_script(s: &mut Session, a: &Args) -> Result<Value, String> {
     // different subfolders keep their own.
     let mut files: Vec<(PathBuf, PathBuf)> = a.str("files").unwrap_or_default().split(';').map(str::trim).filter(|f| !f.is_empty()).map(|f| (PathBuf::from(f), PathBuf::from(Path::new(f).file_name().unwrap_or_default()))).collect();
     if let Some(folder) = a.str("folder").filter(|f| !f.trim().is_empty()) {
-        files.extend(run_files(Path::new(folder))?);
+        files.extend(run_files(Path::new(folder))?.into_iter().filter(|(f, _)| open_to(s, f)));
     }
     if files.is_empty() {
         return Err(tr("Pass files or a folder").into());
@@ -424,6 +424,12 @@ fn run_script(s: &mut Session, a: &Args) -> Result<Value, String> {
         out["warning"] = json!(tr_fmt!("Several projects have the file name {}: the files the steps name after it are the same for them", same[0]));
     }
     Ok(out)
+}
+
+/// Whether the file found in a folder may be changed: an agent names no file in the folders of the plugins, so one
+/// that names a folder around them does not reach those files either.
+fn open_to(s: &Session, file: &Path) -> bool {
+    s.mcp_limits().is_none_or(|limits| !limits.keeps(file))
 }
 
 /// The projects of `folder` and its subfolders for `run_script`, with their paths in it; not the kept originals of

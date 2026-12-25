@@ -107,7 +107,7 @@ impl Limits {
     }
 
     /// Whether `path` is one of the files no agent touches, whatever its root is.
-    fn keeps(&self, path: &Path) -> bool {
+    pub(crate) fn keeps(&self, path: &Path) -> bool {
         // A tool that writes files into a folder could write this one.
         let beside = |answers: &Path| answers.parent().is_some_and(|folder| within(path, folder) && within(folder, path));
         self.answers.as_deref().is_some_and(|answers| within(path, answers) || beside(answers)) || self.plugins.iter().any(|dir| within(path, dir))
