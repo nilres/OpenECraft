@@ -185,6 +185,8 @@ struct Description {
     report_steps: Vec<StepDesc>,
     /// Machine translations of the project texts: answered by `translate` with one translation per line.
     translators: Vec<PaneDesc>,
+    /// Data only: premade properties for the property gallery ([`Registry::gallery_property`]).
+    gallery: Vec<openecraft_core::property_gallery::Entry>,
     /// Data only: kinds of records the plugin keeps in the project ([`Registry::record_kind`]).
     record_kinds: Vec<RecordKindDesc>,
     /// Kinds of operations ([`Registry::operation_kind`]): answered by `apply`.
@@ -1252,6 +1254,9 @@ impl Plugin for External {
                 let answer = ask(&t, json!({ "method": "prompt", "name": name, "params": args.0, "project": project_value(prj, g)? }))?;
                 answer.get("text").and_then(Value::as_str).map(str::to_string).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "text"))
             });
+        }
+        for e in desc.gallery {
+            reg.gallery_property(e)?;
         }
         for d in desc.translators {
             let (t, name) = (self.transport.clone(), d.name.clone());

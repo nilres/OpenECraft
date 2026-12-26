@@ -233,7 +233,7 @@ connection point ends the way.
 **Gallery.** Texts that not every project needs are no built-in properties but entries of the gallery
 (`property_gallery`): premade formats, searched in the tab *Gallery* of the property database with a preview at an
 object of the project. An entry is not part of a project, in none of its lists and never computed, until the user
-adds it; then it is a custom property like any other. A property is built in only when nearly every project uses it
+adds it; then it is a custom property like any other. Plugins add entries of their own (`Registry::gallery`). A property is built in only when nearly every project uses it
 or no format can give it.
 
 The channels of a PLC module whose symbol has all of them are the set `channels`, with `name`, `number`, `kind`

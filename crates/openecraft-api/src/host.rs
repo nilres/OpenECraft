@@ -301,6 +301,8 @@ pub struct Plugins {
     rights: Rights,
     /// The translators of the enabled plugins, for the built-in `machine_translate`.
     translators: crate::builtin::languages::Translators,
+    /// The property gallery of the enabled plugins, for the built-in commands of it.
+    gallery: crate::builtin::properties::Gallery,
     /// The commands of the enabled plugins, for the built-in `define_script`.
     known: crate::builtin::scripts::Commands,
     /// The record kinds of the enabled plugins, for the built-in commands of records.
@@ -341,7 +343,7 @@ impl Plugins {
         // A format can read them before anything builds an index.
         openecraft_core::references::install();
         let mut p = Plugins { reserved: reserved.into_iter().map(Into::into).collect(), ..Default::default() };
-        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone(), p.known.clone(), p.record_kinds.clone()) {
+        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone(), p.known.clone(), p.record_kinds.clone(), p.gallery.clone()) {
             if let Err(e) = p.add(plugin.as_ref(), Origin::BuiltIn) {
                 p.errors.push(e);
             }
@@ -446,6 +448,9 @@ impl Plugins {
         }
         if let Ok(mut translators) = self.translators.write() {
             *translators = self.translators().cloned().collect();
+        }
+        if let Ok(mut gallery) = self.gallery.write() {
+            *gallery = self.gallery().cloned().collect();
         }
         if let Ok(mut kinds) = self.record_kinds.write() {
             *kinds = self.loaded.iter().filter(|l| l.enabled).flat_map(|l| l.registry.record_kinds.iter().map(|(name, kind)| (format!("{}.{name}", l.info.id), kind.clone()))).collect();
@@ -909,6 +914,11 @@ impl Plugins {
     /// The machine translations of the project texts, the built-in ones first.
     pub fn translators(&self) -> impl Iterator<Item = &Translator> {
         self.enabled().flat_map(|r| &r.translators)
+    }
+
+    /// The premade properties of the property gallery, those of the program first.
+    pub fn gallery(&self) -> impl Iterator<Item = &openecraft_core::property_gallery::Entry> {
+        self.enabled().flat_map(|r| &r.gallery)
     }
 
     pub fn prompts(&self) -> impl Iterator<Item = &Prompt> {

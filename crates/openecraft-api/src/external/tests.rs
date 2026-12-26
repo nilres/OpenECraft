@@ -1607,6 +1607,39 @@ fn an_external_plugin_with_a_broken_view_is_refused() {
 }
 
 #[test]
+fn a_plugin_adds_premade_properties_to_the_gallery() {
+    let plugin = |entry: Value| {
+        let info = Info { id: "shop".into(), name: Text::Owned("Shop".into()), version: "1".into(), description: Text::Owned(String::new()) };
+        External::new(info, Arc::new(move |req: &Value| match req["method"].as_str() {
+            Some("describe") => Ok(json!({ "gallery": [entry] })),
+            m => Err(format!("unexpected {m:?}")),
+        }))
+    };
+    let good = json!({ "key": "shop_tag", "name": "Shop tag", "description": "The tag of the shop", "class": "device", "format": "\"S \" & device.tag" });
+    let mut p = Plugins::new(Vec::<String>::new());
+    let shipped = p.gallery().count();
+    p.add(&plugin(good.clone()), Origin::External("shop".into())).unwrap();
+    assert_eq!(p.gallery().count(), shipped + 1);
+    let mut prj = demo_project();
+    let mut run = |name: &str, args: Value| {
+        let c = p.command(name).unwrap().clone();
+        p.run(&c, &mut prj, args.as_object().unwrap())
+    };
+    let listed = run("list_property_gallery", json!({ "filter": "shop" })).unwrap();
+    assert_eq!((listed["count"].as_u64(), listed["entries"][0]["class"].as_str()), (Some(1), Some("device")));
+    assert!(listed["entries"][0]["preview"]["text"].as_str().unwrap().starts_with("S "));
+    let added = run("add_gallery_property", json!({ "entry": "shop_tag" })).unwrap();
+    assert_eq!((added["key"].as_str(), added["name"].as_str()), (Some("user.shop_tag"), Some("Shop tag")));
+    assert!(run("add_gallery_property", json!({ "entry": "none" })).is_err());
+    // What a project could not take, and a key that is there already, refuse the plugin.
+    for (field, value) in [("format", "join("), ("class", "planet"), ("key", "wiring_list"), ("name", "")] {
+        let mut bad = good.clone();
+        bad[field] = json!(value);
+        assert!(Plugins::new(Vec::<String>::new()).add(&plugin(bad), Origin::External("shop".into())).is_err(), "{field}");
+    }
+}
+
+#[test]
 fn translators_are_read_from_describe_and_answered_by_translate() {
     let info = Info { id: "translate".into(), name: Text::Owned("Translate".into()), version: "1".into(), description: Text::Owned(String::new()) };
     let plugin = External::new(info, Arc::new(|req: &Value| match req["method"].as_str() {
@@ -1681,12 +1714,13 @@ fn every_kind_of_extension_is_open_to_external_plugins() {
         symbols: _,
         events: _,
         translators: _,
+        gallery: _,
         record_kinds: _,
         removal_checks: _,
     } = Default::default();
     let keys = [
         "commands", "operations", "checks", "reports", "report_source", "report_steps", "exporters", "importers", "mergers", "letter_schemes", "views", "prompts",
-        "device_models", "plc_gateways", "ribbon", "panes", "symbols", "events", "translators", "record_kinds", "before_removal",
+        "device_models", "plc_gateways", "ribbon", "panes", "symbols", "events", "translators", "gallery", "record_kinds", "before_removal",
     ];
     let docs = include_str!("../../../../docs/plugins.md");
     for key in keys {

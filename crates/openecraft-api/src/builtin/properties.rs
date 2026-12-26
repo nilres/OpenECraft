@@ -20,7 +20,18 @@ use serde_json::{json, Map, Value};
 
 mod placement;
 
-pub struct Properties;
+/// The property gallery of the enabled plugins of a host, kept current by `Plugins`.
+pub type Gallery = std::sync::Arc<std::sync::RwLock<Vec<property_gallery::Entry>>>;
+
+pub struct Properties {
+    gallery: Gallery,
+}
+
+impl Properties {
+    pub fn new(gallery: Gallery) -> Properties {
+        Properties { gallery }
+    }
+}
 
 impl Plugin for Properties {
     fn info(&self) -> Info {
@@ -28,7 +39,31 @@ impl Plugin for Properties {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_ctx_commands(reg, CTX_COMMANDS)
+        add_ctx_commands(reg, CTX_COMMANDS)?;
+        reg.gallery.extend(property_gallery::builtin());
+        // The entries are read when a command runs: those of other plugins may come later.
+        let entries = |g: &Gallery| g.read().map(|g| g.clone()).unwrap_or_default();
+        let g = self.gallery.clone();
+        reg.command_ctx(
+            "list_property_gallery",
+            tr_const!("Lists the premade properties that ship with the program or come from plugins, each with what it gives at an object: none is part of the project until add_gallery_property adds it"),
+            vec![
+                optional("filter", Kind::Str, tr_const!("Part of the key, name or description")),
+                optional("object", Kind::Str, tr_const!("Object to show them at, e.g. device:-A1 (default: the first of the project that gives a text)")),
+            ],
+            move |c, a| list_gallery(c.project(), a, &entries(&g)),
+        );
+        let g = self.gallery.clone();
+        reg.command_ctx(
+            "add_gallery_property",
+            tr_const!("Adds a premade property to the project as a user defined one, whose format can be changed"),
+            vec![
+                param("entry", Kind::Str, tr_const!("Key of the entry, see list_property_gallery")),
+                optional("key", Kind::Str, tr_const!("Key of the new property (default: user. and the key of the entry)")),
+            ],
+            move |c, a| c.edit(|prj| add_gallery(prj, a, &entries(&g))),
+        );
+        Ok(())
     }
 }
 
@@ -300,24 +335,6 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             let changed = properties::enter_automatic_texts(prj, &a.ids("ids"))?;
             Ok(json!({ "changed": changed }))
         }),
-    },
-    CtxSpec {
-        name: "list_property_gallery",
-        help: tr_const!("Lists the premade properties that ship with the program, each with what it gives at an object: none is part of the project until add_gallery_property adds it"),
-        params: &[
-            optional("filter", Kind::Str, tr_const!("Part of the key, name or description")),
-            optional("object", Kind::Str, tr_const!("Object to show them at, e.g. device:-A1 (default: the first of the project that gives a text)")),
-        ],
-        run: |c, a| list_gallery(c.project(), a),
-    },
-    CtxSpec {
-        name: "add_gallery_property",
-        help: tr_const!("Adds a premade property to the project as a user defined one, whose format can be changed"),
-        params: &[
-            param("entry", Kind::Str, tr_const!("Key of the entry, see list_property_gallery")),
-            optional("key", Kind::Str, tr_const!("Key of the new property (default: user. and the key of the entry)")),
-        ],
-        run: |c, a| c.edit(|prj| add_gallery(prj, a)),
     },
     CtxSpec {
         name: "place_property",
@@ -1070,9 +1087,9 @@ fn place_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "id": id, "key": key, "text": text, "placed": sym.props.len(), "settings": settings }))
 }
 
-fn list_gallery(prj: &Project, a: &Args) -> Result<Value, String> {
+fn list_gallery(prj: &Project, a: &Args, entries: &[property_gallery::Entry]) -> Result<Value, String> {
     let at = a.str("object").filter(|o| !o.trim().is_empty()).map(|o| Object::parse(prj, o)).transpose()?;
-    let entries: Vec<Value> = property_gallery::ENTRIES
+    let entries: Vec<Value> = entries
         .iter()
         .filter(|e| e.matches(a.str("filter").unwrap_or_default()))
         .map(|e| {
@@ -1094,9 +1111,9 @@ fn list_gallery(prj: &Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "count": entries.len(), "entries": entries }))
 }
 
-fn add_gallery(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn add_gallery(prj: &mut Project, a: &Args, entries: &[property_gallery::Entry]) -> Result<Value, String> {
     let name = a.req("entry").trim();
-    let e = property_gallery::entry(name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The gallery has no property {}", name)))?;
+    let e = entries.iter().find(|e| e.key == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The gallery has no property {}", name)))?;
     let key = property_gallery::add(prj, e, a.str("key"))?;
     Ok(def_json(properties::def(prj, &key).unwrap()))
 }

@@ -150,6 +150,14 @@ impl Parsed {
     }
 }
 
+/// Whether a text is a format or a list, without a project: why not, with the place.
+pub fn check_syntax(text: &str) -> Result<(), String> {
+    if text.trim().is_empty() {
+        return Err(openecraft_i18n::tr("The format is empty").into());
+    }
+    Parsed::new(text).map(|_| ()).map_err(|e| describe(text, &e))
+}
+
 // -------------------------------------------------------------------------- programs
 
 /// How many compiled programs are kept; the cache starts over when it is full.
