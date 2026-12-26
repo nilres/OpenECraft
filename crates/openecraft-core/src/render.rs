@@ -812,6 +812,8 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
         s.tag.clone()
     };
     let reference_lines = if xrefs && references::has_field(def, s) { references::shown(prj, idx, page_i, def, s) } else { Vec::new() };
+    // What a list counts is found once for all its texts at the symbol.
+    let _lists = crate::block_format::lists::keep(prj);
     // Numbered once for all texts of a card.
     let io_points: std::cell::OnceCell<Vec<&crate::index::Loc>> = std::cell::OnceCell::new();
     let io_reference = |key: &str| {

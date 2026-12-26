@@ -19,6 +19,9 @@
 //! function, `1e3` is a number, `e` alone is the constant, and `3 in` is not 3 inches
 //! (`in` is a keyword). A `--` always starts a comment: write `5 - -3`, not `5--3`.
 //!
+//! A text that begins with `each` defines a list of values ([`parse_list`]): what is
+//! counted and the parts of every entry, each an expression of the language.
+//!
 //! Texts and lists are bounded in size ([`MAX_SIZE`]) and trees in depth ([`MAX_DEPTH`]).
 //! The template dialect ([`Dialect::Template`]) has none of this syntax: the formulas of
 //! templates are read as they always were.
@@ -26,6 +29,7 @@
 mod compile;
 mod cost;
 mod elements;
+mod entries;
 mod eval;
 mod functions;
 mod lex;
@@ -40,6 +44,7 @@ mod value;
 pub use compile::{compile, Program};
 pub use cost::estimate;
 pub use elements::{Element, ElementKind, Elements, Form, List};
+pub use entries::{entry_text, is_list, parse_list, split_entry, At, Clause, Each, ListFormat};
 pub use eval::{evaluate, Elem, Options, Outcome, Resolve, ResolveError, Step, DEFAULT_BUDGET, LAZY_FUNCTIONS, MAX_SIZE};
 pub use sets::{element_arguments, members};
 pub use functions::{find as find_function, functions, Builtin, Function};
@@ -137,7 +142,7 @@ pub fn scoped_paths(expr: &Expr) -> Vec<(&str, &[Seg])> {
 
 /// The name of the set an expression gives, as its last hop: the last name of a path, that
 /// of the set a function that keeps elements (`filter`, `sort`, `first`, …) works on.
-fn set_name(e: &Expr) -> &str {
+pub fn set_name(e: &Expr) -> &str {
     match &e.kind {
         Kind::Path(segs) => segs.last().map_or("", |s| s.name.as_str()),
         Kind::Call(name, args) if sets::is_set_call(name, args) && matches!(name.as_str(), "filter" | "sort" | "distinct" | "first" | "last" | "nth") => {
