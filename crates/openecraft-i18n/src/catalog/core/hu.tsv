@@ -590,11 +590,9 @@ Drawing number	Rajzszám
 Drill	Fúró
 Drilling	Fúrás
 Drilling and milling centre	Fúró-maró megmunkálóközpont
-Drive	Hajtás
 Drive type	Hajtás típusa
 Driven by	Meghajtja
 Driven machine	Hajtott gép
-Drives	Hajtások
 Drop-out time	Elengedési idő
 Duct and rail totals (stock bars)	Csatornák és sínek összesítője (szálak)
 Duct fill levels	Kábelcsatornák töltöttsége
@@ -1400,6 +1398,7 @@ Number of sheets	Lapok száma
 Number of switch positions	Kapcsolóállások száma
 Number of symbols	Szimbólumok száma
 Number of undo steps	Visszavonási lépések száma
+Numbering schemes of the library items	A könyvtárelemek számozási sémái
 Numbers (1, 2, 3)	Számok (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objektumok csak kapcsolási rajz, áttekintő vagy grafikus oldalra másolhatók; a(z) {} oldal egyik sem ezek közül
@@ -2305,6 +2304,8 @@ The middle of the task area has to lie in the floor plan of {}	A látási felada
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A hálózati listában nincsenek csatlakozók (J, P, X, CN, TB referenciák): adja meg azokat az alkatrészeket, amelyek érintkezői a NYÁK csatlakozásai
 The next free id is already in use	A következő szabad azonosító már foglalt
+The numbering scheme of the kind {} comes from standard {}, further down the list than {}	A(z) {} fajta számozási sémája a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
+The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} fajta számozási sémája a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The operation journal cannot be written ({}): {}	A műveletnapló nem írható ({}): {}
 The operation journal stopped: its lines are not written	A műveletnapló leállt: a sorai nem íródnak ki
 The option needs a name	Az opcióhoz név szükséges
@@ -2822,6 +2823,7 @@ yellow	sárga
 {} is selective to {} only up to {} A (short-circuit current {} A)	{0} csak {2} A-ig szelektív ehhez képest: {1} (zárlati áram {3} A)
 {} is short-circuited	{} rövidre van zárva
 {} is short-circuited through {}	{} rövidre van zárva ezen át: {}
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} egy projektmappa archívuma, és csak olvasható: a projekt módosításához importálja projektmappaként
 {} is used already	A(z) {} már használatban van
 {} is used before it is defined	{} a definiálása előtt van használva
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} megtartja a struktúráját: főfunkciói különböző struktúrakeretekben vagy tartományokban vannak ({})
@@ -2861,6 +2863,7 @@ yellow	sárga
 {} takes {} values	A(z) {} {} értéket vár
 {} texts are not translated into {}	{0} szöveg nincs lefordítva erre: {1}
 {} unused device data records removed	{} nem használt készülékadatrekord eltávolítva
+{} was changed by another program since it was read: open it again and repeat the changes	{} a beolvasás óta egy másik program által módosult: nyissa meg újra, és ismételje meg a módosításokat
 {} was not applied: {}	{} nem lett alkalmazva: {}
 {} wiring marks belong to wires that no longer exist	{} huzalozási jelölés már nem létező vezetékekhez tartozik
 {} without device tag on page {}	{0} készülékazonosító nélkül a(z) {1}. oldalon
