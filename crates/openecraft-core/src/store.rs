@@ -33,16 +33,12 @@ pub mod parts_index;
 pub mod parts_zip;
 pub mod repair;
 pub mod replay;
+pub mod results;
 pub mod share;
 
 pub use crate::storage::folder::{Saved, Tracked};
 pub use archive_store::ArchiveStore;
 pub use layout::{ProjectFolder, ProjectFolderStore};
-
-/// The functions of the split project folder, for the callers a convention test pins; anything
-/// else goes through [`FolderStore`], which tells the changes of other programs too.
-/// shortcut: facade for the editor's session, until its files take `FolderStore` (roadmap 3.2)
-pub use crate::storage::folder as split_folder;
 
 /// A split project whose files a front end holds itself, without a disk: the folder the user picked
 /// in the browser. Its project is read with [`MemoryStore::of_files`].
@@ -55,10 +51,30 @@ pub fn is_split_index(path: &Path) -> bool {
     folder::is_index(path)
 }
 
+/// Where a split project saved as `chosen` goes: there, if the folder is empty or holds this
+/// project already, otherwise into a new folder named like the project.
+pub fn split_place(chosen: &Path) -> PathBuf {
+    folder::place(chosen)
+}
+
 /// The files of the split project of `index` as its reader lists them, read without finishing
 /// a save that was stopped: for tools that check the files themselves.
 pub fn split_files(index: &Path) -> Result<Files, String> {
     folder::files_of(index)
+}
+
+/// The file of git that says that a merge waits in the work tree the project file `path` lies in; none without one. Read
+/// without git, which is asked nothing before the user allowed what a repository names.
+pub fn merge_under_way(path: &Path) -> Option<PathBuf> {
+    let fs = fsys::native();
+    let path = std::path::absolute(path).ok()?;
+    let (top, git) = path.ancestors().skip(1).map(|dir| (dir, dir.join(".git"))).find(|(_, git)| fs.exists(git))?;
+    // A linked work tree and a submodule have a file that names their folder of git.
+    let folder = match fs.read(&git) {
+        Ok(content) => top.join(String::from_utf8(content).ok()?.strip_prefix("gitdir:")?.trim()),
+        Err(_) => git,
+    };
+    Some(folder.join("MERGE_HEAD")).filter(|head| fs.exists(head))
 }
 
 /// The journal of a save of the split project of `index` that was stopped (its name in the
@@ -537,6 +553,14 @@ impl FolderStore {
     pub fn peek(&self) -> Result<Loaded, String> {
         let (project, conversion) = storage::join(&folder::read_in(&*self.fs, &self.index)?)?;
         Ok(Loaded { project, conversion, changed: Vec::new() })
+    }
+
+    /// The project with what was seen of its files, for a session that keeps both and saves
+    /// with [`FolderStore::save_to`].
+    pub fn read(index: &Path) -> Result<(Loaded, Tracked), String> {
+        let store = FolderStore::open(index)?;
+        let loaded = store.load()?;
+        Ok((loaded, store.into_seen().unwrap_or_default()))
     }
 
     /// What the store knows of the files, for a session that saves later

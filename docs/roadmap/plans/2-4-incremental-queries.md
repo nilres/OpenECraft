@@ -241,11 +241,24 @@ open cache and the records, parts, library items and standards it looked up; cor
 misses a changed part), the engine version and the language; a reopen recomputes only changed pages and rebuilds global results
 from the cached page results. Tests: reopening an unchanged 2,000-page project computes no page; changing a part's rated voltage and reopening recomputes the pages that use the part.
 
+**State of E6 (#1494).** Built: `store::results` (the file, with the header, keyed hash and writer of the open cache),
+`Db::seed`, the page scans by page and the findings of the built-in checks by the whole project, taken by the open
+of a session and written by it and, after edits, by the close ([storage.md](../../architecture/storage.md#the-results-cache-roadmap-211)). Different from the plan:
+the findings are not kept per page, since even the local checks read across pages (the readability check places the
+wire numbers of nets that span pages), and a changed part therefore runs every check again; the index entries
+are not kept, since hashing a page costs what building its entries does. Open: findings by the areas a check declares (a
+stable hash of each area), the connections, wiring and routing, and the command line, which does not use the cache.
+
 **PR E7 (S to M). Memory and eviction.** Size accounting per query name; results of pages not shown are dropped after
 a number of revisions (they are recomputable) and inputs of removed pages are evicted (done in #763:
 `Db::remove_inputs` drops an input and every result read from it; the netlist, index and routing databases call it
 for the keys that disappeared, since 2026-12-24 the panel database too; the report database has no input of a page).
-Left: the size accounting and the results of pages not shown. Decided 2026-12-03, replacing "decide in C1" of the risks. Test: removing
+The rest (#1797, 2026-12-25): `Db::sizes` counts the inputs, results and recorded reads of each name, and `Db::turn`
+drops the results nobody asked for during the last 200 to 400 edits (`KEEP_TURNS`), except those a result in use read. It
+is on where results outlive their use: the values of block properties (they had no input that could be removed, so every
+object ever shown stayed), the 3D routes and the panel. Not in the index, which keeps the results of its pages and asks
+only for the changed ones, nor in the netlist and the reports, which hold nothing beyond the pages and reports there are.
+The sizes are entries, not bytes: a value has no size of its own to ask for. Decided 2026-12-03, replacing "decide in C1" of the risks. Test: removing
 500 pages frees their inputs; memory after an hour of edits stays within a bound.
 
 ## Parallelism and dependencies

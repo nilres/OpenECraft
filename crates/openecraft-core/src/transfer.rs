@@ -310,14 +310,14 @@ fn staged(from: &Project, pages: &[usize], to: &mut Project, copied: &mut Copied
 
 /// The name the page `page` copied to position `at` of `to` gets: its number within its
 /// section (`local`) in the section it comes into, or the next free one there (with page
-/// numbers per designation: among the pages of its designation).
-fn page_name(to: &Project, at: usize, local: &str, page: &Page) -> String {
+/// numbers per designation: among the pages of its designation), and whether that is a new number.
+fn page_name(to: &Project, at: usize, local: &str, page: &Page) -> (String, bool) {
     let section = crate::sections::section_at(to, at);
     let name = format!("{}{local}", crate::sections::prefix(to, section));
     if local.is_empty() || crate::sections::name_taken(to, &name, page) {
-        crate::sections::next_page_name_like(to, section, page)
+        (crate::sections::next_page_name_like(to, section, page), true)
     } else {
-        name
+        (name, false)
     }
 }
 
@@ -573,14 +573,19 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         };
         renew(&mut page.id);
         crate::options::item_ids_mut(&mut page, renew);
-        page.name = page_name(to, at, crate::sections::local_name(from, i), &page);
+        let (name, given) = page_name(to, at, crate::sections::local_name(from, i), &page);
+        page.name = name;
         // The boxes of window macros and the open line ends name the items by their ids.
         for b in &mut page.macro_boxes {
             b.id = to.new_id();
             b.items = b.items.iter().filter_map(|id| new.get(id)).copied().collect();
         }
         page.macro_boxes.retain(|b| !b.items.is_empty());
-        page.moved_lines.retain_mut(|l| new.get(&l.wire).map(|w| l.wire = *w).is_some());
+        // Those take the new ids with the placements below (`placements::remap`).
+        page.moved_lines.retain(|l| new.contains_key(&l.wire));
+        for l in page.moved_lines.iter_mut().filter(|l| !new.contains_key(&l.symbol)) {
+            (l.symbol, l.point) = (0, 0);
+        }
         page.locked = false;
         page.generated = false;
         // A fixed number the target uses already (a copy within the project) would name two
@@ -600,10 +605,18 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         // A report block of the source is no block of the target.
         if let Some(r) = &mut page.report {
             r.block.clear();
+            r.held = false;
+            // The page ids its rows lead to are those of the source.
+            if let Some(table) = r.frozen.as_mut().filter(|_| folders.is_some()) {
+                table.links.clear();
+            }
         }
         copied.pages.push(page.id);
         copied.objects.extend(crate::options::item_ids(&page));
         at = ops::insert_page(to, at, page) + 1;
+        if given {
+            to.page_number_given(at - 1);
+        }
         copy_options(from, to, &new, &mut copied);
         pages_new.push((copied.pages[copied.pages.len() - 1], new.clone()));
     }

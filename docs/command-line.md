@@ -351,6 +351,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   the pages of a revision show stays and is listed (`kept_for_revisions`).
   `remove_resolved_state` drops the accepted check messages that no finding of the
   built-in checks matches any more (those of checks switched off or of plugins stay).
+  `remove_unused_library_items` lists the library items of the project that nothing in it
+  refers to: symbols, title blocks, plot frames, report schemes, function and property
+  definitions, replacement tables, layers, rule sets, page types, segment definitions and the
+  labeling, check and revision schemes; `--dry_run false` removes them in one undo step, and
+  `--kinds layer,symbol` limits it to these kinds. Any text of the project that mentions an item
+  keeps it, and so does a revision (`kept_for_revisions`). Items used by hand, such as page
+  templates, 3D macros and scripts, stay and are named (`not_judged`).
   `reorganize_project` keeps a copy of a project folder beside it
   (`<folder>.reorganized-<date>.bak`), writes every file again in the current layout and
   format, removes the files of pages and records the project no longer has and runs the
@@ -392,6 +399,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ```
 
   `openecraft-cli setup_git` (in the project folder, or `--path <folder>`) sets both, and `core.longpaths`, for you.
+  It also registers a git hook, `post-merge`, which lists after every merge what both sides touched (`check_merged`, see
+  below). A hook `post-merge` that is there already is kept, and with `core.hooksPath` set to a folder outside `.git`
+  nothing is written there: `hook` in the answer then has the line to add to that hook.
 
   **Pull requests on GitHub:** `openecraft-cli setup_git --workflow` in the project folder also writes
   `.github/workflows/openecraft.yml` into the repository; commit it. On every pull request it
@@ -457,6 +467,36 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   index of git and the branches stay as they are. While a merge is under way in the folder, or after a save of the
   project that was stopped, it needs `--ours`. A file that cannot be read on one side is listed as `refused`, and no
   numbers are compared then (`numbers_compared`).
+- **Check after a merge**: `openecraft-cli check_merged` (`--path`: a project folder or a folder with several; also over
+  MCP) lists the same as text for the merge that is the last commit, between its parents, or for a squash merge not
+  committed yet; it prints nothing when the last commit is no merge. The hook of `setup_git` runs it, also after a
+  fast-forward (`git pull`) to a merge made elsewhere, and the editor runs it when it opens a project folder or split
+  project and shows the list as a message in the status bar until the next commit (it needs `openecraft-cli`
+  beside it, as the installers put it). git runs no hook for the commit that ends a merge with conflicts, nor after a
+  rebase: run the command yourself after the first, or open the project. For the editor git fetches nothing: in a
+  partial clone it says that the project could not be checked when objects are missing, and the command fetches them.
+  When both sides of a merge commit gave a tag or wire number automatically, the last line names `merge_renumber` (below).
+- **Give automatic values again after a merge**: `openecraft-cli merge_renumber --project plant/plant.oecproj` (also over
+  MCP) finds the tags and wire numbers that both sides of the last git merge gave to different objects, and gives those of
+  the incoming side that were given automatically the next free value: `-K5` of both branches becomes `-K5` and `-K6`.
+  `--dry_run true` lists the new values first; the change is one undo step. `changed` holds the new values, `left` what
+  stays, with the `reason`: values typed on the incoming side, page numbers (nothing says whether one was given
+  automatically), and what is released or protected. `--merge` names another merge commit than the last one of the branch that changed the project.
+  What names such an object by its text goes with it where the incoming side wrote it: the symbols of a cable, the source
+  and target of a cable, the owner and the drive of a device. After merges in both directions `note` says that the sides
+  have several merge bases and which one was used.
+  Run it before other changes are saved to the merged project: two devices with one tag are read as one, and after a
+  save nothing tells them apart any more. An MCP server that has the project open opens it again after the merge first.
+- **State of the repository**: `openecraft-cli git_status --path plant` (also over MCP) shows the branch, how many commits
+  it is `ahead` of and `behind` its upstream branch (as of the last `git fetch`), what is `under_way` (`merge`,
+  `squash_merge`, `rebase`, `cherry_pick` or `revert`) and the `changes` not committed: pages, devices and other objects
+  by name with their changed properties, as `compare_projects` lists them. Above 1,000 changes only their counts are
+  given (`changes_limited`). `other_data` names the data of the project that differ and have no such list, by their names
+  in the files (`review`, `revisions`, `clients`, `check_settings`, ...). `files` lists what nothing else names: other
+  files in the folder, files git left unmerged and, when the project cannot be read or differs only in the form of its
+  files, every changed file. `notes` says when the comparison lacks something: changes that wait in the operation
+  journal, a project in no commit yet, or one renamed or moved since the last commit. The command only reads. Over
+  MCP it is refused for a repository whose own settings name filters (`filter.<name>.clean`), which git would run.
 - **File tools** for files edited by hand or by an agent, on the command line and over
   MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
   `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the
@@ -542,8 +582,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   and shows its changes; when the first closes, the second takes over the folder and its
   journal. `fold_journal` is for the pre-commit hook of git: it asks the editor to
   write its journal into the files and fails while changes of the journal are not in the
-  files, so the commit is refused. The editor does not install the hook yet; saved as
-  `.git/hooks/pre-commit`, it is one line:
+  files, so the commit is refused. The commit of a merge is not: the changes stay in the
+  journal for the next commit. *Set up the repository* in the Git pane of the editor installs the hook; saved by
+  hand as `.git/hooks/pre-commit`, it is one line:
 
   ```bash
   #!/bin/sh
@@ -604,9 +645,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
     two copies) clash in a merge: the merge driver fails on `data/clients/<n>.json` and
     names `resolve_client_clash`, which renumbers the local copy before the merge (see
     the merge driver above).
-  - Two copies of one project edited at the same time on one computer (two clones or
-    worktrees open in two editors, or the editor and an MCP session) share its number
-    and can give the same ids. Run `openecraft-cli -p plant/plant.oecp check_project_data`
+  - Two copies of one project edited at the same time on one computer (two clones
+    open in two editors, or the editor and an MCP session) share its number
+    and can give the same ids. A linked worktree of git has a number of its own, which the
+    next new one takes over when it is removed. Run `openecraft-cli -p plant/plant.oecp check_project_data`
     after merging them: it reports ids used more than once and `--repair` renumbers
     them.
   - Only the session that edits a project takes a number; reading one (the comparison,
@@ -769,7 +811,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   the blocks at `=A1` and below it (`=A1.P2`, not `=A10`) again, `--location CAB1`
   narrows the level, and the other blocks and fixed pages stay as they are;
   `delete_report_level` deletes the blocks of a level with the pages they generated.
-  Each is one undo step.
+  Each is one undo step. `list_report_blocks` and `list_report_tree` say which blocks are
+  `out_of_date`; `set_report_block --frozen true` keeps the pages of a block as they are.
 
 The MCP server is `openecraft-cli` of the packages: on Windows the setup component
 *Command line and MCP server* (installation type *Full*, not part of *Editor*), in
@@ -854,6 +897,12 @@ Tools that write project files on disk or set up git (`run_script`, `convert_pro
 `save_project`, `extract_subproject` and `archive_project` replace no file that exists. The files of exports and reports are limited by
 `OPENECRAFT_MCP_ROOT` and `OPENECRAFT_MCP_TOOLS` only, not by the branch. Making and
 discarding a branch needs the right to edit the project, and a branch another program changed is not written over.
+
+`branch_create --name <name> --section <section>` limits the branch to a [working section](features/reports-and-checks.md):
+it may change the objects the section holds at that moment and new ones its filter selects, and everything else is there to
+read only. The project holds the section meanwhile (`branch_list` and `list_working_sections` name the branch): an edit of
+its objects there is refused until the branch is merged or `release_working_section --name <section>` gives it back. The rules
+of both sides are in [Project branches](features/revisions-and-review.md#project-branches).
 
 ## Error codes and the log file
 

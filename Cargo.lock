@@ -4196,6 +4196,7 @@ dependencies = [
  "openecraft-dxf",
  "openecraft-edz",
  "openecraft-formats",
+ "openecraft-git",
  "openecraft-i18n",
  "openecraft-integration",
  "openecraft-kicad",
@@ -4385,6 +4386,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-git"
+version = "0.1.7"
+dependencies = [
+ "openecraft-base",
+ "openecraft-core",
+ "openecraft-i18n",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-harness-formats"
 version = "0.1.7"
 dependencies = [
@@ -4471,6 +4482,7 @@ dependencies = [
  "openecraft-dxf",
  "openecraft-edz",
  "openecraft-formats",
+ "openecraft-git",
  "openecraft-i18n",
  "openecraft-integration",
  "openecraft-jobs",

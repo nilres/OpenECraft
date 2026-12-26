@@ -809,15 +809,15 @@ fn a_structure_box_change_leaves_no_phantom_undo_step_behind() {
 
 #[test]
 fn files_of_another_program_are_taken_over_and_undo_keeps_them() {
-    use openecraft_core::store::split_folder as folder;
+    use openecraft_core::store::{FolderStore, Loaded, Tracked};
     let dir = std::env::temp_dir().join(format!("openecraft-session-foreign-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let index = dir.join("p.oecp");
-    folder::save(&index, &demo_project()).unwrap();
+    FolderStore::create(&index, &demo_project()).unwrap();
     let path = index.display().to_string();
-    let (prj, _, read) = folder::open_tracked(&index).unwrap();
+    let (loaded, read) = FolderStore::read(&index).unwrap();
     let mut s = Session::new(Project::default(), None);
-    s.replace(prj, Some(path.clone()), Some(read));
+    s.replace(loaded.project, Some(path.clone()), Some(read));
     assert!(s.tracked.as_ref().is_some_and(|t| t.is_for(&index)));
     // An edit of ours, committed as an undo step.
     s.prj.test_edit().pages[0].description = "Ours".into();
@@ -827,10 +827,10 @@ fn files_of_another_program_are_taken_over_and_undo_keeps_them() {
     theirs.pages[1].description = "Theirs".into();
     let name = format!("pages/{}.json", theirs.pages[1].id);
     std::fs::write(dir.join(&name), &openecraft_core::storage::split(&theirs).unwrap()[&name]).unwrap();
-    let saved = folder::save_tracked(&index, &s.prj, &mut s.tracked).unwrap();
+    let saved = FolderStore::save_to(&index, &s.prj, &mut s.tracked).unwrap();
     assert_eq!((saved.changed, saved.foreign), (1, 1));
     let names = s.tracked.as_ref().unwrap().foreign().clone();
-    let (disk, _, read) = folder::open_tracked(&index).unwrap();
+    let (Loaded { project: disk, .. }, read) = FolderStore::read(&index).unwrap();
     s.take_over(&disk, &names, read);
     assert!(s.prj == disk && !s.dirty());
     assert_eq!((s.prj.pages[0].description.as_str(), s.prj.pages[1].description.as_str()), ("Ours", "Theirs"));
@@ -841,11 +841,13 @@ fn files_of_another_program_are_taken_over_and_undo_keeps_them() {
     assert!(s.dirty());
 
     // A restored project takes the stamps of the last run, if they are of its file.
-    let stamps = folder::track(&index).unwrap();
+    let (_, stamps) = FolderStore::read(&index).unwrap();
+    let other = dir.join("other").join("other.oecp");
+    FolderStore::create(&other, &demo_project()).unwrap();
     let mut restored = Session::new(demo_project(), Some(path));
-    assert!(restored.tracked.as_ref() == Some(&folder::Tracked::unknown(&index)));
-    restored.restore_tracked(Some(folder::track(&dir.join("other.oecp")).unwrap_or_default()));
-    assert!(restored.tracked.as_ref() == Some(&folder::Tracked::unknown(&index)));
+    assert!(restored.tracked.as_ref() == Some(&Tracked::unknown(&index)));
+    restored.restore_tracked(Some(FolderStore::read(&other).unwrap().1));
+    assert!(restored.tracked.as_ref() == Some(&Tracked::unknown(&index)));
     restored.restore_tracked(Some(stamps.clone()));
     assert!(restored.tracked.as_ref() == Some(&stamps));
     let mut file = Session::new(demo_project(), Some("demo.oec".into()));
@@ -4253,6 +4255,150 @@ fn commits_write_the_open_cache_at_most_once_a_minute_and_the_close_the_last() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Roadmap 2.11: a project folder opened again takes the page scans and the findings of the built-in
+/// checks from its results cache; one with a page changed since scans that page alone.
+#[test]
+fn a_reopened_folder_shows_the_results_kept_in_it() {
+    use openecraft_core::store::cache::Context;
+    let (dir, manifest) = project_folder("results-cache");
+    let plugins = Plugins::new(Vec::<String>::new());
+    let open = || {
+        let mut s = open_folder(&manifest);
+        s.wait_opened(&plugins);
+        s
+    };
+    layout::with_open_cache(Context::new(b"the session's user", "session build"), || {
+        let mut first = open();
+        assert!(dir.join("plant/.cache/results").is_dir() && first.cache.scanned() > 2);
+        assert!(first.cache.checks_mut().recomputed() > 0 && !first.analysis.issues.is_empty());
+        // Closed first: a second session of an open folder joins its host and writes no file.
+        let (issues, netlist) = (first.analysis.issues.clone(), first.analysis.netlist.clone());
+        drop(first);
+        let mut again = open();
+        // Those of the built-in plugins beside the built-in list are not stored: they run.
+        let unstored = plugins.checks().filter(|c| !c.stored && c.runs(&again.prj) && matches!(c.reads, openecraft_core::ext::Reads::Declared(_))).count();
+        assert_eq!((again.cache.recomputed("page_scan"), again.cache.checks_mut().recomputed()), (0, unstored));
+        assert_eq!(again.analysis.issues, issues);
+        assert!(again.analysis.netlist == netlist);
+        let page = again.prj.pages.iter().position(|p| !p.wires.is_empty()).unwrap();
+        again.prj.test_edit().pages[page].wires.pop();
+        again.commit(true);
+        drop(again);
+        let changed = open();
+        assert_eq!(changed.cache.recomputed("page_scan"), 2, "the changed page, for both netlists");
+        assert_eq!(changed.analysis.issues, {
+            let mut whole = Session::new(changed.prj.clone(), None);
+            whole.wait_opened(&plugins);
+            whole.analysis.issues.clone()
+        });
+    });
+    // Without a build ID nothing is taken and nothing is written.
+    std::fs::remove_dir_all(dir.join("plant/.cache")).unwrap();
+    let mut without = open();
+    assert!(without.cache.scanned() > 2 && without.cache.checks_mut().recomputed() > 0);
+    assert!(!dir.join("plant/.cache/results").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Refreshes until the checks of the project as it is now are done, on its searched 3D routing.
+fn checked(s: &mut Session, plugins: &Plugins) {
+    s.wait_opened(plugins);
+    for _ in 0..12_000 {
+        s.refresh(plugins, false);
+        if s.analysis_current() && s.issues_current() && !s.checking() && !s.routing() && !s.analysis.routes_pending {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    panic!("the checks do not end");
+}
+
+/// Roadmap 2.11: the close keeps the results of the project as the session left it, so the first
+/// open after an edit computes none of them, whichever way the checks ran and the project closed.
+#[test]
+fn a_project_reopened_after_an_edited_session_takes_the_results_of_its_close() {
+    use openecraft_core::store::cache::{Context, Writer};
+    let plugins = Plugins::new(Vec::<String>::new());
+    for beside in [false, true] {
+        let (dir, manifest) = project_folder(if beside { "results-close-beside" } else { "results-close" });
+        layout::with_open_cache(Context::new(b"the session's user", "session build"), || {
+            let mut s = open_folder(&manifest);
+            s.set_runner(beside.then(|| Runner::new(|work| drop(std::thread::spawn(work)), || {})));
+            checked(&mut s, &plugins);
+            assert!(s.results_write().is_none(), "the open wrote its own");
+            // A wire goes and a drawing changes: it is in memory until its file is read again.
+            let page = s.prj.pages.iter().position(|p| !p.wires.is_empty()).unwrap();
+            let id = s.prj.test_edit().new_id();
+            s.prj.test_edit().pages[page].wires.pop();
+            s.prj.test_edit().pages[page].graphics_mut().shapes_mut().push(openecraft_core::model::Shape { id, ..Default::default() });
+            s.commit(true);
+            assert!(s.results_write().is_none(), "not checked yet");
+            checked(&mut s, &plugins);
+            if beside {
+                s.close_cache();
+            } else {
+                assert_eq!(s.closing_cache_write().unwrap().run(&|| false), Ok(true));
+            }
+            let left = s.analysis.issues.clone();
+            drop(s);
+
+            let mut again = open_folder(&manifest);
+            let writer = Writer::held();
+            again.cache_writer = Some(writer.clone());
+            again.wait_opened(&plugins);
+            let unstored = plugins.checks().filter(|c| !c.stored && c.runs(&again.prj) && matches!(c.reads, openecraft_core::ext::Reads::Declared(_))).count();
+            assert_eq!((again.cache.recomputed("page_scan"), again.cache.checks_mut().recomputed()), (0, unstored), "beside: {beside}");
+            assert!(writer.take_held().is_empty(), "every stored check was taken, those that read everything too");
+            assert_eq!(again.analysis.issues, left);
+            let mut whole = Session::new(again.prj.clone(), None);
+            whole.wait_opened(&plugins);
+            assert_eq!(again.analysis.issues, whole.analysis.issues);
+        });
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+/// What the checks found on an edit not committed, or beside other settings, is not kept.
+#[test]
+fn findings_of_an_open_edit_or_of_other_settings_are_not_kept_at_the_close() {
+    use openecraft_core::settings::{with_levels, Levels};
+    use openecraft_core::store::cache::Context;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let (dir, manifest) = project_folder("results-close-not");
+    layout::with_open_cache(Context::new(b"the session's user", "session build"), || {
+        let mut s = open_folder(&manifest);
+        checked(&mut s, &plugins);
+        let edit = |s: &mut Session| {
+            s.prj.test_edit().info.name.push('x');
+            s.commit(true);
+        };
+        edit(&mut s);
+        checked(&mut s, &plugins);
+        assert!(s.results_write().is_some());
+        let page = s.prj.pages.iter().position(|p| !p.wires.is_empty()).unwrap();
+        s.prj.test_edit().pages[page].wires.pop();
+        s.invalidate();
+        checked(&mut s, &plugins);
+        s.drop_open();
+        assert!(s.results_write().is_none(), "found with the edit still open");
+        edit(&mut s);
+        checked(&mut s, &plugins);
+        assert!(s.results_write().is_some());
+        let mut levels = Levels::default();
+        levels.user.insert("project.min_text_height".into(), "3".into());
+        with_levels(levels, || {
+            edit(&mut s);
+            checked(&mut s, &plugins);
+            assert!(s.results_write().is_none());
+        });
+        // The queries may hold what they found meanwhile.
+        edit(&mut s);
+        checked(&mut s, &plugins);
+        assert!(s.results_write().is_none());
+    });
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn a_session_without_a_commit_writes_no_cache_at_the_close() {
     let (dir, manifest) = project_folder("no-commit-cache");
@@ -6005,6 +6151,203 @@ fn a_folder_of_an_older_format_is_reorganised_and_takes_the_edits_made_during_it
     let structure = |p: &Project| p.pages.iter().map(|pg| (pg.id, pg.function.clone(), pg.location.clone())).collect::<Vec<_>>();
     assert_eq!(structure(&back), structure(&demo));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+/// git changes a file while the session has edits: they are made again on what the files hold then, and no fold writes
+/// before that.
+#[test]
+fn a_merge_is_read_before_anything_is_folded_over_it() {
+    let (dir, manifest) = project_folder("merge-hold");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    rename_page(&mut s, 0, "Before");
+    let hold = s.hold_for_merge().unwrap();
+    assert_eq!(stored_page_name(&manifest, 0), "Before");
+    assert!(s.files_held() && s.hold_for_merge().is_err() && s.hold_files().is_err());
+    rename_page(&mut s, 1, "During");
+    elsewhere(&manifest, |p| p.pages[1].description = "Theirs".into());
+    frame(&mut s, &clock, 60_000);
+    s.fold_now();
+    assert_ne!(stored_page_name(&manifest, 1), "During");
+    drop(hold);
+    // Not over the files that came in, before they are read.
+    s.fold();
+    assert_ne!(stored_page_name(&manifest, 1), "During");
+    frame(&mut s, &clock, 2_000);
+    let files = peeked(&manifest);
+    assert_eq!((files.pages[1].name.as_str(), files.pages[1].description.as_str()), ("During", "Theirs"));
+    assert!(!s.dirty() && !s.files_held() && s.take_notes().is_empty() && journaled(&manifest).is_empty());
+    s.undo();
+    assert!(s.prj.pages[1].name != "During" && s.prj.pages[1].description == "Theirs");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The merge waits for the user: nothing is written until the file of git is gone, and closing keeps the edits.
+#[test]
+fn a_merge_that_waits_for_the_user_holds_the_files() {
+    let (dir, manifest) = project_folder("merge-waits");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    let head = dir.join("MERGE_HEAD");
+    std::fs::write(&head, "1").unwrap();
+    let hold = s.hold_for_merge().unwrap();
+    hold.wait_until_gone(head.clone());
+    drop(hold);
+    rename_page(&mut s, 0, "During");
+    frame(&mut s, &clock, 60_000);
+    assert!(s.files_held() && !s.fold_committed());
+    assert_ne!(stored_page_name(&manifest, 0), "During");
+    // Closing asks nothing where the journal has the edits, as in the editor, which writes beside the window.
+    assert!(s.dirty() && s.leaves_unsaved());
+    s.set_runner(Some(Runner::inline()));
+    assert!(s.dirty() && !s.leaves_unsaved());
+    // Held once more to take it back.
+    drop(s.hold_for_merge().unwrap());
+    assert!(s.files_held());
+    drop(s);
+    assert_ne!(stored_page_name(&manifest, 0), "During");
+    std::fs::remove_file(&head).unwrap();
+    let mut s = open_folder_timed(&manifest);
+    assert_eq!(s.prj.pages[0].name, "During", "the journal has it");
+    s.fold_now();
+    assert_eq!(stored_page_name(&manifest, 0), "During");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A project opened while a merge waits is written only after it, also with changes the journal kept from before.
+#[test]
+fn a_project_opened_during_a_merge_holds_the_files() {
+    let (dir, manifest) = project_folder("merge-reopened");
+    let git = dir.join("worktrees");
+    std::fs::create_dir_all(&git).unwrap();
+    std::fs::write(dir.join(".git"), "gitdir: worktrees\n").unwrap();
+    let head = git.join("MERGE_HEAD");
+    std::fs::write(&head, "1").unwrap();
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    assert!(s.files_held() && s.take_notes().iter().any(|note| note.contains("A merge of git waits")));
+    rename_page(&mut s, 0, "During");
+    frame(&mut s, &clock, 60_000);
+    assert_ne!(stored_page_name(&manifest, 0), "During");
+    drop(s);
+    // Once more, now with a journal to replay.
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    assert!(s.files_held() && s.prj.pages[0].name == "During");
+    rename_page(&mut s, 2, "Later");
+    frame(&mut s, &clock, 60_000);
+    assert_ne!(stored_page_name(&manifest, 0), "During");
+    // git finishes the merge with changes of its own.
+    let hold = s.hold_for_merge().unwrap();
+    elsewhere(&manifest, |p| p.pages[1].description = "Theirs".into());
+    std::fs::remove_file(&head).unwrap();
+    drop(hold);
+    frame(&mut s, &clock, 2_000);
+    let files = peeked(&manifest);
+    assert_eq!((files.pages[0].name.as_str(), files.pages[1].description.as_str(), files.pages[2].name.as_str()), ("During", "Theirs", "Later"));
+    assert!(!s.files_held() && !s.dirty() && journaled(&manifest).is_empty());
+    s.undo();
+    assert!(s.prj.pages[2].name != "Later" && s.prj.pages[1].description == "Theirs", "only the edit made here is undone");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A single file has no journal to keep the edits in and no part in the merge: it is saved as ever.
+#[test]
+fn a_single_file_in_a_repository_with_a_merge_is_not_held() {
+    let dir = std::env::temp_dir().join(format!("openecraft-session-merge-single-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join(".git")).unwrap();
+    std::fs::write(dir.join(".git/MERGE_HEAD"), "1").unwrap();
+    let file = dir.join("plant.oec");
+    std::fs::write(&file, demo_project().to_json()).unwrap();
+    assert!(openecraft_core::store::merge_under_way(&file).is_some());
+    let mut s = Session::new(Project::default(), None);
+    s.replace(demo_project(), Some(file.display().to_string()), None);
+    assert!(!s.files_held() && s.take_notes().is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_split_project_is_read_again_after_a_merge_and_keeps_its_edits() {
+    use openecraft_core::store::FolderStore;
+    let dir = std::env::temp_dir().join(format!("openecraft-session-merge-split-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let index = dir.join("p.oecp");
+    FolderStore::create(&index, &demo_project()).unwrap();
+    let (loaded, read) = FolderStore::read(&index).unwrap();
+    let mut s = Session::new(Project::default(), None);
+    s.replace(loaded.project, Some(index.display().to_string()), Some(read));
+    let theirs = |text: &str| {
+        let mut theirs = FolderStore::read(&index).unwrap().0.project;
+        theirs.pages[1].description = text.into();
+        FolderStore::save_to(&index, &theirs, &mut None).unwrap();
+    };
+    let hold = s.hold_for_merge().unwrap();
+    theirs("Theirs");
+    drop(hold);
+    assert!(s.serve_clients(true) && !s.dirty());
+    assert_eq!(s.prj.pages[1].description, "Theirs");
+    // With an edit during it, which the next Save writes.
+    let hold = s.hold_for_merge().unwrap();
+    rename_page(&mut s, 0, "During");
+    theirs("Theirs too");
+    drop(hold);
+    s.serve_clients(true);
+    assert!(s.dirty());
+    assert!(s.hold_for_merge().is_err(), "not saved");
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.pages[1].description.as_str()), ("During", "Theirs too"));
+    let saved = FolderStore::save_to(&index, &s.prj, &mut s.tracked).unwrap();
+    assert_eq!(saved.foreign, 0);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A hook of the merge never ends: the window that closes asks the job to stop it.
+#[test]
+fn closing_ends_a_merge_that_takes_long() {
+    let (dir, manifest) = project_folder("merge-leave");
+    let mut s = open_folder(&manifest);
+    let hold = s.hold_for_merge().unwrap();
+    assert!(!hold.leaving());
+    let job = std::thread::spawn(move || {
+        while !hold.leaving() {
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+    });
+    drop(s);
+    job.join().unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_split_project_shows_the_other_git_branch_and_keeps_the_edits_for_the_next_save() {
+    use openecraft_core::store::FolderStore;
+    let top = std::env::temp_dir().join(format!("openecraft-session-switch-split-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&top);
+    let index = top.join("p.oecp");
+    FolderStore::create(&index, &demo_project()).unwrap();
+    let (loaded, read) = FolderStore::read(&index).unwrap();
+    let mut s = Session::new(Project::default(), None);
+    s.replace(loaded.project, Some(index.display().to_string()), Some(read));
+    let mut switch = |during: Option<&str>, theirs: &str| {
+        let hold = s.hold_for_switch().unwrap();
+        if let Some(name) = during {
+            rename_page(&mut s, 0, name);
+        }
+        let mut other = FolderStore::read(&index).unwrap().0.project;
+        other.pages[1].name = theirs.into();
+        FolderStore::save_to(&index, &other, &mut None).unwrap();
+        hold.switched();
+        drop(hold);
+        s.serve_clients(true);
+        assert!(s.take_switched() && !s.can_undo());
+        assert_eq!((s.prj.pages[1].name.as_str(), s.dirty()), (theirs, during.is_some()));
+    };
+    switch(None, "One");
+    switch(Some("Mine"), "Two");
+    assert_eq!(s.prj.pages[0].name, "Mine");
+    assert!(s.hold_for_switch().is_err(), "not saved");
+    assert_eq!(FolderStore::save_to(&index, &s.prj, &mut s.tracked).unwrap().foreign, 0);
+    let _ = std::fs::remove_dir_all(&top);
 }
 
 /// A journal that cannot be written (a file in the place of its folder, as a full disk or a lost
