@@ -634,4 +634,7 @@ pub(super) const ROWS: &[Row] = &[
     r("function.io_address", tr_const!("I/O point address"), Function, General, Text, "").idx(128).ro(),
     r("function.io_description", tr_const!("I/O point description"), Function, General, MultiLine, "").idx(128).ro(),
     r("function.io_location", tr_const!("I/O point location"), Function, General, Text, "").idx(128).ro(),
+    // The function text entered, else what the format of the function, its definition or the project gives (#1813).
+    r("function.automatic_text", tr_const!("Automatic function text"), Function, General, MultiLine, "").ro(),
+    r("function.automatic_text_format", tr_const!("Format of the automatic function text"), Function, General, MultiLine, ""),
 ];

@@ -532,3 +532,5 @@
 532	function.io_address
 533	function.io_description
 534	function.io_location
+535	function.automatic_text
+536	function.automatic_text_format

@@ -300,7 +300,7 @@ impl SetSizes {
         match name {
             "device_functions" => self.functions,
             "connection_points" => self.connection_points,
-            "target" => self.target,
+            "target" | "signal_target" => self.target,
             "device_parts" => self.device_parts,
             "channels" => self.channels,
             _ => 1,
@@ -912,6 +912,9 @@ pub fn stored_text(d: &PropDef, v: &Value) -> String {
 
 /// Why a block property of an object has no value, if its format fails there.
 pub fn error(prj: &Project, obj: &Object, key: &str) -> Option<String> {
+    if key == properties::AUTOMATIC_TEXT {
+        return properties::automatic_text_error(prj, obj);
+    }
     let d = properties::def(prj, key).filter(|d| !d.format.is_empty())?;
     if properties::block_own(prj, obj, d, key).is_some() {
         return None;
