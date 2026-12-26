@@ -288,6 +288,35 @@ fn a_save_of_a_session_keeps_the_changes_of_other_programs() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// An embedded file the project no longer uses stays while another program changed files: a page of
+/// theirs may use it.
+#[test]
+fn a_folder_commit_keeps_embedded_files_beside_changes_of_other_programs() {
+    let dir = temp_dir("embedded-kept");
+    let plain = demo_project();
+    let mut with = plain.clone();
+    let id = with.new_id();
+    let mut page = crate::model::Page::new(id, "8", "Data sheet", crate::model::PageKind::Document);
+    *page.graphics_mut().document_mut() = Some(crate::document::Document::new("sheet.pdf", b"%PDF-1.4 test"));
+    with.pages.push(page);
+    let mut without = with.clone();
+    without.pages.pop();
+    for foreign in [false, true] {
+        let folder = dir.join(foreign.to_string());
+        std::fs::create_dir_all(&folder).unwrap();
+        let mut store = FolderStore::create(&folder.join("plant.oecp"), &with).unwrap();
+        if foreign {
+            let mut other = with.clone();
+            other.pages[0].name.push_str(" (other)");
+            let name = format!("pages/{}.json", with.pages[0].id);
+            std::fs::write(folder.join(&name), &storage::split(&other).unwrap()[&name]).unwrap();
+        }
+        store.commit(&Changeset::between(Some(&with), &without).unwrap()).unwrap();
+        assert_eq!(folder.join("files").exists(), foreign);
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn the_original_is_kept_under_a_name_of_its_own() {
     let dir = temp_dir("backup-names");

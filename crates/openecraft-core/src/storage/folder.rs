@@ -554,6 +554,10 @@ pub(crate) fn commit_tracked_in(fs: &dyn FileSystem, index: &Path, write: &[&Fil
             }
         }
     }
+    // An embedded file may be used by a page another program added or changed ([`save_tracked`]).
+    if disk.iter().any(|(name, now)| base.files.get(name).is_none_or(|was| was.hash != now.hash)) {
+        removes.retain(|name| !embedded(name));
+    }
     check_folder(fs, dir, index)?;
     commit(fs, dir, index, &writes, &removes)?;
     for name in &removes {
