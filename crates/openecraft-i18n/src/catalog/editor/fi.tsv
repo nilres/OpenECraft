@@ -843,7 +843,6 @@ Conflicts	Ristiriidat
 Connect an AI service in the settings first.	Yhdistä ensin tekoälypalvelu asetuksissa.
 Connect an AI service…	Yhdistä tekoälypalvelu…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Yhdistä valitsemasi tekoälypalvelu: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, tämän tietokoneen malli (Ollama, LM Studio) tai mikä tahansa palvelu, jossa on OpenAI-rajapinta.
-Connected devices	Liitetyt laitteet
 Connected to the project server	Yhdistetty projektipalvelimeen
 Connected to:	Yhdistetty kohteeseen:
 Connecting to the PLC	Muodostetaan yhteyttä PLC:hen

@@ -585,6 +585,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("text_sizes", &["forms", "model", "options", "settings", "symbols", "text_height"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
     ("schema", &["block_format", "model", "points", "properties", "units"]),
+    ("property_gallery", &["block_format", "format_lang", "model", "properties", "schema"]),
     ("props", &["draw", "frame", "geom", "graphics", "model", "properties", "references", "symbols", "symlib", "text", "uuid"]),
     // 5 feature logic and page editing
     // ops, pinout, cabledef, conndef, tables, text_fields, epj: the core given to a wire goes onto the core row of its

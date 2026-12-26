@@ -602,7 +602,6 @@ Conflicts	충돌
 Connect an AI service in the settings first.	먼저 설정에서 AI 서비스를 연결하십시오.
 Connect an AI service…	AI 서비스 연결…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	원하는 AI 서비스를 연결하십시오: Anthropic(Claude), OpenAI, Google Gemini, Mistral, OpenRouter, 이 컴퓨터의 모델(Ollama, LM Studio) 또는 OpenAI 인터페이스를 갖춘 모든 서비스.
-Connected devices	연결된 장치
 Connected to:	연결 대상:
 Connection classes	연결 클래스 목록
 Connection definition point	연결 정의점

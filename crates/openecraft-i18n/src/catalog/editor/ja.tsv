@@ -604,7 +604,6 @@ Conflicts	競合
 Connect an AI service in the settings first.	まず設定で AI サービスを接続してください。
 Connect an AI service…	AI サービスを接続…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	任意の AI サービスを接続します: Anthropic (Claude)、OpenAI、Google Gemini、Mistral、OpenRouter、このコンピューター上のモデル (Ollama、LM Studio)、または OpenAI インターフェースを持つ任意のサービス。
-Connected devices	接続されたデバイス
 Connected to:	接続先:
 Connection classes	接続クラス一覧
 Connection definition point	接続定義ポイント

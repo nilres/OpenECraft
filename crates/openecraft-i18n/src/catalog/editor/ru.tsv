@@ -618,7 +618,6 @@ Conflicts	Конфликты
 Connect an AI service in the settings first.	Сначала подключите ИИ-службу в настройках.
 Connect an AI service…	Подключить ИИ-службу…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Подключите ИИ-службу на ваш выбор: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, модель на этом компьютере (Ollama, LM Studio) или любую службу с интерфейсом OpenAI.
-Connected devices	Подключённые устройства
 Connected to:	Соединено с:
 Connection classes	Классы соединений
 Connection definition point	Точка определения соединения

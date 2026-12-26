@@ -619,7 +619,6 @@ Conflicts	Konflikter
 Connect an AI service in the settings first.	Anslut först en AI-tjänst i inställningarna.
 Connect an AI service…	Anslut en AI-tjänst…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Anslut valfri AI-tjänst: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, en modell på den här datorn (Ollama, LM Studio) eller valfri tjänst med OpenAI-gränssnittet.
-Connected devices	Anslutna apparater
 Connected to:	Ansluten till:
 Connection classes	Förbindelseklasser
 Connection definition point	Förbindelsedefinitionspunkt

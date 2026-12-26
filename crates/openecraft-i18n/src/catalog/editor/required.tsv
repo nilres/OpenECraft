@@ -263,6 +263,7 @@ Add the facing cutout in {}	Gegenüberliegenden Ausschnitt in {} hinzufügen	Ajo
 Add the missing ones	Fehlende hinzufügen	Ajouter ceux qui manquent	Añadir los que faltan
 Add the project {}	Projekt {} hinzufügen	Ajouter le projet {}	Añadir el proyecto {}
 Add to device	Zum Betriebsmittel hinzufügen	Ajouter à l'appareil	Añadir al dispositivo
+Add to project	Zum Projekt hinzufügen	Ajouter au projet	Añadir al proyecto
 Add to the device's parts	Zu den Artikeln des Betriebsmittels hinzufügen	Ajouter aux articles de l'appareil	Añadir a los artículos del dispositivo
 Add to the pre-planning	In die Vorplanung übernehmen	Ajouter à la pré-étude	Añadir a la preplanificación
 Add user	Benutzer hinzufügen	Ajouter un utilisateur	Añadir usuario
@@ -924,7 +925,6 @@ Conflicts without a side: {}	Konflikte ohne gewählte Seite: {}	Conflits sans c�
 Connect an AI service in the settings first.	Verbinden Sie zuerst in den Einstellungen einen KI-Dienst.	Connectez d'abord un service IA dans les paramètres.	Conecte primero un servicio de IA en los ajustes.
 Connect an AI service…	KI-Dienst verbinden…	Connecter un service IA…	Conectar un servicio de IA…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Verbinden Sie den KI-Dienst Ihrer Wahl: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, ein Modell auf diesem Computer (Ollama, LM Studio) oder einen beliebigen Dienst mit der OpenAI-Schnittstelle.	Connectez le service IA de votre choix : Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un modèle sur cet ordinateur (Ollama, LM Studio) ou tout service doté de l'interface OpenAI.	Conecte el servicio de IA que prefiera: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, un modelo en este equipo (Ollama, LM Studio) o cualquier servicio con la interfaz de OpenAI.
-Connected devices	Angeschlossene Betriebsmittel	Appareils raccordés	Dispositivos conectados
 Connected to the project server	Mit dem Projektserver verbunden	Connecté au serveur de projets	Conectado al servidor de proyectos
 Connected to:	Verbunden mit:	Relié à :	Conectado a:
 Connected with {} ({}). Waiting for it to let this computer in; the code is {}.	Verbunden mit {} ({}). Warten, bis er diesen Computer zulässt; der Code ist {}.	Connecté à {} ({}). En attente de l'admission de cet ordinateur ; le code est {}.	Conectado con {} ({}). Esperando a que admita este equipo; el código es {}.
@@ -1731,6 +1731,7 @@ Furniture, task areas and observers	Möbel, Bereiche der Sehaufgabe und Beobacht
 Further devices	Weitere Betriebsmittel	Autres appareils	Otros equipos
 Further placement of the function on page {}	Weitere Platzierung der Funktion auf Seite {}	Placement supplémentaire de la fonction à la page {}	Colocación adicional de la función en la página {}
 Further project settings	Weitere Projekteinstellungen	Autres paramètres du projet	Más ajustes del proyecto
+Gallery	Galerie	Galerie	Galería
 Gap	Abstand	Écart	Separación
 Gap between devices	Abstand zwischen Geräten	Écart entre appareils	Separación entre aparatos
 Gap between docked texts	Abstand zwischen angedockten Texten	Écart entre textes ancrés	Espacio entre textos acoplados
@@ -2599,6 +2600,7 @@ No luminaire for the ceiling with a light distribution or a luminous flux is kno
 No macros yet. Select items in a schematic and save them as a macro.	Noch keine Makros. Wählen Sie Elemente in einem Schaltplan und speichern Sie sie als Makro.	Aucune macro pour l'instant. Sélectionnez des éléments dans un schéma et enregistrez-les comme macro.	Aún no hay macros. Selecciona elementos en un esquema y guárdalos como macro.
 No modules: plug in PLC cards of the schematic.	Keine Baugruppen: Stecken Sie SPS-Karten des Schaltplans.	Aucun module : insérez des cartes automate du schéma.	No hay módulos: inserte tarjetas PLC del esquema.
 No numbers for	Keine Nummern für	Pas de numéros pour	Sin números para
+No object of this project gives a text for it	Kein Objekt dieses Projekts ergibt dafür einen Text	Aucun objet de ce projet ne donne de texte pour elle	Ningún objeto de este proyecto da un texto para ella
 No other symbol fits the selected symbols	Kein anderes Symbol passt zu den ausgewählten Symbolen	Aucun autre symbole ne convient aux symboles sélectionnés	Ningún otro símbolo se ajusta a los símbolos seleccionados
 No other symbol fits these placements	Kein anderes Symbol passt zu diesen Platzierungen	Aucun autre symbole ne convient à ces placements	Ningún otro símbolo se ajusta a estas colocaciones
 No page looks different	Keine Seite sieht anders aus	Aucune page n'a un aspect différent	Ninguna página se ve distinta
@@ -3150,6 +3152,7 @@ Preserve junction target paths	Zielpfade des Verbindungsknotens beibehalten	Cons
 Press a key…	Taste drücken…	Appuyez sur une touche…	Pulse una tecla…
 Pressure: {} bar	Druck: {} bar	Pression : {} bar	Presión: {} bar
 Preview	Vorschau	Aperçu	Vista previa
+Preview at {}	Vorschau an {}	Aperçu pour {}	Vista previa en {}
 Preview only. Applying replaces the manual positions of these core labels.	Nur Vorschau. Anwenden ersetzt die manuellen Positionen dieser Adertexte.	Aperçu uniquement. Appliquer remplace les positions manuelles de ces textes de conducteurs.	Solo vista previa. Aplicar sustituye las posiciones manuales de estos textos de conductores.
 Preview: {}	Vorschau: {}	Aperçu : {}	Vista previa: {}
 Previous hash	Vorheriger Hash	Hash précédent	Hash anterior
@@ -3229,6 +3232,7 @@ Property name shown	Eigenschaftsname angezeigt	Nom de la propriété affiché	No
 Property placement	Eigenschaftsplatzierung	Placement des propriétés	Colocación de propiedades
 Property removed with {} values	Eigenschaft mit {} Werten entfernt	Propriété supprimée avec {} valeurs	Propiedad eliminada con {} valores
 Property values no definition explains ({})	Eigenschaftswerte, die keine Definition erklärt ({})	Valeurs de propriétés qu'aucune définition n'explique ({})	Valores de propiedades que ninguna definición explica ({})
+Property {} added	Eigenschaft {} hinzugefügt	Propriété {} ajoutée	Propiedad {} añadida
 Proposal	Vorschlag	Proposition	Propuesta
 Propose to delete it	Zum Löschen vorschlagen	Proposer de le supprimer	Proponer su eliminación
 Proposed	Vorgeschlagen	Proposé	Propuesto
@@ -3724,6 +3728,7 @@ Select a macro.	Wählen Sie ein Makro.	Sélectionnez une macro.	Selecciona una m
 Select a part. Double click adds it to the device.	Wählen Sie einen Artikel. Doppelklick fügt ihn dem Betriebsmittel hinzu.	Sélectionnez un article. Un double-clic l'ajoute à l'appareil.	Selecciona un artículo. Doble clic lo añade al dispositivo.
 Select a part. Double click puts it in place of {}.	Wählen Sie einen Artikel. Doppelklick setzt ihn an die Stelle von {}.	Sélectionnez un article. Un double-clic le met à la place de {}.	Selecciona un artículo. Doble clic lo pone en lugar de {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Platzierungsschema auswählen. Ein Schema platziert Eigenschaften neben Symbolen; Symbole, die es verwenden, werden bei Änderungen aktualisiert.	Sélectionnez un schéma de placement. Un schéma place des propriétés à côté des symboles ; les symboles qui l'utilisent sont mis à jour lorsqu'il change.	Seleccione un esquema de colocación. Un esquema coloca propiedades junto a los símbolos; los símbolos que lo usan se actualizan cuando cambia.
+Select a premade property. It is not part of the project until you add it; then its format can be changed like that of any other.	Wählen Sie eine vorgefertigte Eigenschaft. Sie gehört erst zum Projekt, wenn Sie sie hinzufügen; danach kann ihr Format wie bei jeder anderen geändert werden.	Sélectionnez une propriété prête à l'emploi. Elle ne fait partie du projet qu'une fois ajoutée ; son format peut alors être modifié comme celui de toute autre.	Seleccione una propiedad prediseñada. No forma parte del proyecto hasta que la añada; después su formato se puede cambiar como el de cualquier otra.
 Select a project in the list	Wählen Sie ein Projekt in der Liste	Sélectionnez un projet dans la liste	Seleccione un proyecto de la lista
 Select a report block.	Einen Auswertungsblock wählen.	Sélectionnez un bloc de rapports.	Seleccione un bloque de informes.
 Select a request.	Einen Antrag auswählen.	Sélectionnez une demande.	Seleccione una solicitud.
