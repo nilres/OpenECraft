@@ -88,7 +88,8 @@ impl Company {
             }
             let is_digest = |d: &String| d.len() == 64 && d.bytes().all(|b| b.is_ascii_hexdigit());
             p.digest = p.digest.map(|d| d.trim().to_string());
-            if p.digest.as_ref().is_some_and(|d| !is_digest(d)) || p.digest.is_none() && p.version.trim().is_empty() {
+            p.version = p.version.trim().to_string();
+            if p.digest.as_ref().is_some_and(|d| !is_digest(d)) || p.digest.is_none() && p.version.is_empty() {
                 return Err(tr_fmt!("The plugin {} needs a digest, or a version and the signature of a key of the company", p.id));
             }
             let source = p.source.trim();
@@ -125,9 +126,11 @@ impl Company {
                 Verdict::Load(_) => Ok(()),
                 _ => Err(coded(ErrorKind::Refused, tr("its source holds another one than your company chose").to_string())),
             };
-            let version = Some(p.version.trim()).filter(|v| !v.is_empty());
+            let version = Some(p.version.as_str()).filter(|v| !v.is_empty());
             match installer.put(&p.id, &p.source, &p.folder, version, &fits) {
                 Ok(_) => out.installed.push((p.id.clone(), before)),
+                // Another program installed it meanwhile.
+                Err(_) if fits(&dir).is_ok() => {}
                 Err(e) => out.notes.push(tr_fmt!("The plugin {} your company chose is not installed: {}", p.id, e)),
             }
         }

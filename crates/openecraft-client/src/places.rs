@@ -65,7 +65,7 @@ pub fn plugins_dir() -> Option<PathBuf> {
 /// The file of the plugins the user trusts on this computer, or not (`openecraft_plugin_trust::answers`): in the data
 /// folder of this computer, which [`INSTALLED_PLUGINS_VAR`] does not move, since nothing in a folder of plugins may answer.
 pub fn trusted_plugins_file() -> Option<PathBuf> {
-    machine_data_dir("OpENECraft").map(|d| d.join("trusted-plugins.json"))
+    machine_data_dir("OpenECraft").map(|d| d.join("trusted-plugins.json"))
 }
 
 /// Key of the plugins loaded from files in the store of the editor (`openecraft_ui::io::Store`).

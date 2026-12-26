@@ -50,10 +50,14 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
     session.company_plugins = openecraft_client::places::company_plugins_file();
     session.editor_plugins = openecraft_client::places::kept_plugins_file();
     // The tools that install and remove plugins start none, so that a broken one can be updated or removed.
-    let external = !tools::plugins::MANAGE.contains(&command);
+    // Neither do those that use none: they wait for no source of the company.
+    let attach = command == "mcp" && inv.params.iter().any(|(k, _)| k == "attach");
+    let external = !tools::plugins::MANAGE.contains(&command) && command != "version" && !attach;
+    // The client of an MCP server gives up when it is not answered soon.
+    let patience = (command == "mcp").then_some(std::time::Duration::from_secs(5));
     session.templates = inv.options.templates.as_ref().map(std::path::PathBuf::from).or_else(openecraft_client::places::templates_dir);
     if external {
-        for note in tools::plugins::load(&mut session, inv.options.plugins.as_deref().map(std::path::Path::new)) {
+        for note in tools::plugins::load(&mut session, inv.options.plugins.as_deref().map(std::path::Path::new), patience) {
             eprintln!("{note}");
         }
     }
