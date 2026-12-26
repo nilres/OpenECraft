@@ -195,8 +195,8 @@ fn pair(a: &Project, b: &Project, rule: &KindRule, sides: &[Vec<Item>; 2]) -> Re
             group.members = Default::default();
             continue;
         }
-        for side in 0..2 {
-            group.members[side].retain(|i| std::mem::take(&mut free[side][*i]));
+        for (members, free) in group.members.iter_mut().zip(&mut free) {
+            members.retain(|i| std::mem::take(&mut free[*i]));
         }
         let names = |side: usize| group.members[side].iter().map(|i| sides[side][*i].name.clone()).collect();
         (group.shown.a, group.shown.b) = (names(0), names(1));
@@ -243,8 +243,8 @@ fn report(a: &Project, b: &Project, rule: &KindRule, sides: &[Vec<Item>; 2], pai
     if !rule.added_removed {
         return;
     }
-    for side in 0..2 {
-        ambiguous.iter().flat_map(|g| &g.members[side]).for_each(|i| seen[side][*i] = true);
+    for (side, seen) in seen.iter_mut().enumerate() {
+        ambiguous.iter().flat_map(|g| &g.members[side]).for_each(|i| seen[*i] = true);
     }
     for (side, kind) in [(1, Kind::Added), (0, Kind::Removed)] {
         let alone = sides[side].iter().zip(&seen[side]).filter(|(_, seen)| !**seen);
