@@ -505,13 +505,13 @@ impl App {
                     self.notify_ok(&ctx, n);
                 }
                 if let Some(target) = out.switch {
-                    if let Err(e) = self.switch_branch(target.as_deref()) {
+                    if let Err(e) = self.switch_branch(&ctx, target.as_deref()) {
                         self.notify_error(&ctx, e);
                     }
                 }
                 // The review compares the branch shown with its start.
                 if let Some(name) = out.review {
-                    let shown = if self.session.branch_name() == Some(name.as_str()) { Ok(()) } else { self.switch_branch(Some(&name)) };
+                    let shown = if self.session.branch_name() == Some(name.as_str()) { Ok(()) } else { self.switch_branch(&ctx, Some(&name)) };
                     match shown.and_then(|()| self.session.read_branch(&name)) {
                         Ok(b) => {
                             self.compare_ui.set_kept(openecraft_i18n::tr_fmt!("Start of the branch {}", name), b.base);
@@ -770,6 +770,7 @@ impl App {
         self.editor.dynamic.on = self.shell.dynamic_input;
         self.editor.show_switched_off = !self.shell.hide_switched_off;
         self.simulation_on_page(page);
+        self.drag_objects_to_project(&ctx);
         // The page is read where it lies; a frame that writes it gives its change as ops, an edit
         // that stays open until the gesture ends (the commit after it makes it one undo step).
         // A drag keeps the copy between its frames, so that a frame of it copies nothing.
