@@ -38,6 +38,7 @@ A let line is a variable, not an element	Строка let — это перем�
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
 A level, a sort and an input of a view need a format	Уровню, сортировке и полю ввода представления нужен формат
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Предел оценки блескости лежит между 10 и 40; 0 берёт значение назначения
+A link of the project names the collected file {}	Ссылка проекта указывает на собранный файл {}
 A list of devices outside the pages shows a tag other than the name of its device	Список устройств вне страниц показывает обозначение, отличное от имени своего устройства
 A luminaire turns in steps of 90°	Светильник поворачивается шагами по 90°
 A name expected at the end of the program	В конце программы ожидается имя
@@ -335,6 +336,7 @@ Coil voltage type	Род тока катушки
 Coils / Relays	Катушки / реле
 Coils and contacts	Катушки и контакты
 Coils, valves, lamps, heaters and motors	Катушки, клапаны, лампы, нагреватели и двигатели
+Collected files	Собранные файлы
 Collision	Коллизия
 Colour of highlighted objects	Цвет выделенных объектов
 Colour of new objects being placed	Цвет новых объектов при размещении
@@ -1054,6 +1056,7 @@ Labeling scheme (default: the scheme selected in the project)	Схема мар�
 Labeling scheme {} comes from standard {}, further down the list than {}	Схема маркировки {} взята из стандарта {}, ниже по списку, чем {}
 Lamp voltage	Напряжение лампы
 Languages and dictionary	Языки и словарь
+Larger than 20 MB	Больше 20 МБ
 Last column of the page	Последний столбец страницы
 Last edited by	Последнее изменение
 Last inspection	Последняя проверка
@@ -1321,6 +1324,7 @@ No identifying letter for the device tag.	Нет буквенного кода �
 No known column in the header row	В строке заголовка нет известных столбцов
 No level {}	Нет уровня {}
 No light	Нет света
+No link of the project names the file {}	Ни одна ссылка проекта не указывает на файл {}
 No luminaire of the room shines	Ни один светильник помещения не светит
 No luminaire {}	Нет светильника {}
 No luminaires	Нет светильников
@@ -1406,6 +1410,7 @@ Office	Офис
 Ohm	Ом
 Ohmmeter	Омметр
 Oil resistant	Маслостойкий
+On another computer, not looked at	На другом компьютере, не проверялся
 One number per connection (shared by its wires)	Один номер на соединение (общий для его проводов)
 One number per wire (between two connection points)	Один номер на провод (между двумя точками подключения)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Одна страница схемы с потенциалами +24V / 0V, кнопками, переключателем, лампами и предохранителем; изделия и спецификация.
@@ -1453,6 +1458,8 @@ Output voltage	Выходное напряжение
 Outputs to	Выходы на
 Outside	За пределами
 Outside of wall {}	Наружная сторона стены {}
+Outside the folder that may be used	Вне разрешённой папки
+Outside the project folder	Вне папки проекта
 Outside wall	Наружная стена
 Over the project	По всему проекту
 Over the structure: {}	По структуре: {}
@@ -2260,6 +2267,7 @@ The file is damaged or not a project of Elektroplanung	Файл повреждё
 The file is empty	Файл пуст
 The file is named after client {}, which has no file {}	Файл назван по клиенту {}, у которого нет файла {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Файл не является файлом погоды (EPW): его первая строка не начинается с LOCATION
+The file {} is outside the folder that may be used	Файл {} находится вне разрешённой папки
 The first column must be Key	Первый столбец должен быть Key
 The first value of a variable has to be a constant	Начальное значение переменной должно быть константой
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже содержит проект {}: разделённому проекту нужна собственная папка
@@ -3100,12 +3108,3 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 … {} more rows – see Reports window / CSV export	… ещё строк: {} – см. окно отчётов / экспорт CSV
-Collected files	Собранные файлы
-No link of the project names the file {}	Ни одна ссылка проекта не указывает на файл {}
-The file {} is outside the folder that may be used	Файл {} находится вне разрешённой папки
-The project has no collected file {}	В проекте нет собранного файла {}
-A link of the project names the collected file {}	Ссылка проекта указывает на собранный файл {}
-Larger than 20 MB	Больше 20 МБ
-Outside the project folder	Вне папки проекта
-On another computer, not looked at	На другом компьютере, не проверялся
-Outside the folder that may be used	Вне разрешённой папки

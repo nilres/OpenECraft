@@ -870,6 +870,7 @@ The plugin Sheets is switched off	플러그인 시트가 꺼져 있습니다
 The plugin of the lighting calculation is switched off	조명 계산 플러그인이 꺼져 있습니다
 The project changed: the simulation starts at rest again	프로젝트가 변경되었습니다: 시뮬레이션이 초기 상태에서 다시 시작됩니다
 The project has no circuits fed from the mains	프로젝트에 전원에서 공급되는 회로가 없습니다
+The project has no collected file {}	프로젝트에 수집된 파일 {}이(가) 없습니다
 The project name is empty	프로젝트 이름이 비어 있습니다
 The reference drawing {} has no linked file	참조 도면 {}에 연결된 파일이 없습니다
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	부지의 기준점에 위도와 경도가 없어 태양의 위치를 정할 수 없습니다

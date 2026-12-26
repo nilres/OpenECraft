@@ -878,6 +878,7 @@ The plugin Sheets is switched off	De plugin Bladen is uitgeschakeld
 The plugin of the lighting calculation is switched off	De plugin van de verlichtingsberekening is uitgeschakeld
 The project changed: the simulation starts at rest again	Het project is gewijzigd: de simulatie begint weer in rust
 The project has no circuits fed from the mains	Het project heeft geen stroomkringen die door het net worden gevoed
+The project has no collected file {}	Het project heeft geen verzameld bestand {}
 The project name is empty	De projectnaam is leeg
 The reference drawing {} has no linked file	De referentietekening {} heeft geen gekoppeld bestand
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Het referentiepunt van het perceel heeft geen breedtegraad en lengtegraad: de zon kan niet worden geplaatst

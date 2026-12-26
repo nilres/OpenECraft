@@ -878,6 +878,7 @@ The plugin Sheets is switched off	Pluginet Ark er slået fra
 The plugin of the lighting calculation is switched off	Plugin'et til belysningsberegningen er slået fra
 The project changed: the simulation starts at rest again	Projektet er ændret: simuleringen starter i hvile igen
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
+The project has no collected file {}	Projektet har ingen indsamlet fil {}
 The project name is empty	Projektnavnet er tomt
 The reference drawing {} has no linked file	Referencetegningen {} har ingen tilknyttet fil
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Grundens referencepunkt har ingen breddegrad og længdegrad: solen kan ikke placeres

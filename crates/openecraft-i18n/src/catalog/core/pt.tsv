@@ -38,6 +38,7 @@ A let line is a variable, not an element	Uma linha let é uma variável, não um
 A letter code has the letters A to Z only: {}	Um código de letras tem apenas as letras de A a Z: {}
 A level, a sort and an input of a view need a format	Um nível, uma ordenação e uma entrada de uma vista precisam de um formato
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Um limite do índice de ofuscamento fica entre 10 e 40; 0 adota o do uso
+A link of the project names the collected file {}	Um link do projeto indica o arquivo coletado {}
 A list of devices outside the pages shows a tag other than the name of its device	Uma lista de dispositivos fora das páginas mostra uma identificação diferente do nome do seu dispositivo
 A luminaire turns in steps of 90°	Uma luminária gira em passos de 90°
 A name expected at the end of the program	Um nome é esperado no fim do programa
@@ -336,6 +337,7 @@ Coil voltage type	Tipo de tensão da bobina
 Coils / Relays	Bobinas / relés
 Coils and contacts	Bobinas e contatos
 Coils, valves, lamps, heaters and motors	Bobinas, válvulas, lâmpadas, aquecedores e motores
+Collected files	Arquivos coletados
 Collision	Colisão
 Colour of highlighted objects	Cor dos objetos realçados
 Colour of new objects being placed	Cor dos novos objetos ao posicioná-los
@@ -1055,6 +1057,7 @@ Labeling scheme (default: the scheme selected in the project)	Esquema de etiquet
 Labeling scheme {} comes from standard {}, further down the list than {}	O esquema de etiquetagem {} vem da norma {}, mais abaixo na lista que {}
 Lamp voltage	Tensão da lâmpada
 Languages and dictionary	Idiomas e dicionário
+Larger than 20 MB	Maior que 20 MB
 Last column of the page	Última coluna da página
 Last edited by	Última edição por
 Last inspection	Última inspeção
@@ -1322,6 +1325,7 @@ No identifying letter for the device tag.	Nenhuma letra de identificação para 
 No known column in the header row	Nenhuma coluna conhecida na linha de cabeçalho
 No level {}	Nenhum nível {}
 No light	Sem luz
+No link of the project names the file {}	Nenhum link do projeto indica o arquivo {}
 No luminaire of the room shines	Nenhuma luminária da sala brilha
 No luminaire {}	Nenhuma luminária {}
 No luminaires	Sem luminárias
@@ -1407,6 +1411,7 @@ Office	Escritório
 Ohm	Ohm
 Ohmmeter	Ohmímetro
 Oil resistant	Resistente a óleo
+On another computer, not looked at	Em outro computador, não verificado
 One number per connection (shared by its wires)	Um número por conexão (comum aos seus fios)
 One number per wire (between two connection points)	Um número por fio (entre dois pontos de conexão)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Uma página de esquema com os potenciais +24V / 0V, botões, uma chave seletora, sinaleiros e um fusível; peças e lista de materiais.
@@ -1454,6 +1459,8 @@ Output voltage	Tensão de saída
 Outputs to	Saídas para
 Outside	Fora
 Outside of wall {}	Lado externo da parede {}
+Outside the folder that may be used	Fora da pasta permitida
+Outside the project folder	Fora da pasta do projeto
 Outside wall	Parede externa
 Over the project	Em todo o projeto
 Over the structure: {}	Pela estrutura: {}
@@ -2262,6 +2269,7 @@ The file is damaged or not a project of Elektroplanung	O arquivo está danificad
 The file is empty	O arquivo está vazio
 The file is named after client {}, which has no file {}	O arquivo tem o nome do cliente {}, que não tem o arquivo {}
 The file is no weather file (EPW): its first line does not start with LOCATION	O arquivo não é um arquivo de clima (EPW): sua primeira linha não começa com LOCATION
+The file {} is outside the folder that may be used	O arquivo {} está fora da pasta permitida
 The first column must be Key	A primeira coluna deve ser Key
 The first value of a variable has to be a constant	O valor inicial de uma variável deve ser uma constante
 The folder {} already holds the project {}: a split project needs a folder of its own	A pasta {} já contém o projeto {}: um projeto dividido precisa de uma pasta própria
@@ -3102,12 +3110,3 @@ yellow	amarelo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
 … {} more rows – see Reports window / CSV export	… mais {} linhas – consulte a janela Relatórios / exportação CSV
-Collected files	Arquivos coletados
-No link of the project names the file {}	Nenhum link do projeto indica o arquivo {}
-The file {} is outside the folder that may be used	O arquivo {} está fora da pasta permitida
-The project has no collected file {}	O projeto não tem nenhum arquivo coletado {}
-A link of the project names the collected file {}	Um link do projeto indica o arquivo coletado {}
-Larger than 20 MB	Maior que 20 MB
-Outside the project folder	Fora da pasta do projeto
-On another computer, not looked at	Em outro computador, não verificado
-Outside the folder that may be used	Fora da pasta permitida

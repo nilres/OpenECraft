@@ -878,6 +878,7 @@ The plugin Sheets is switched off	Paftalar eklentisi kapalı
 The plugin of the lighting calculation is switched off	Aydınlatma hesaplamasının eklentisi kapalı
 The project changed: the simulation starts at rest again	Proje değişti: simülasyon yeniden durağan durumda başlıyor
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
+The project has no collected file {}	Projede toplanan {} dosyası yok
 The project name is empty	Proje adı boş
 The reference drawing {} has no linked file	{} referans çiziminin ilişkilendirilmiş dosyası yok
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Arsanın referans noktasının enlemi ve boylamı yok: güneş konumlandırılamaz

@@ -38,6 +38,7 @@ A let line is a variable, not an element	O linie let este o variabilă, nu un el
 A letter code has the letters A to Z only: {}	Un cod de litere conține doar literele de la A la Z: {}
 A level, a sort and an input of a view need a format	Un nivel, o sortare și o intrare ale unei vizualizări au nevoie de un format
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	O limită a indicelui de orbire se află între 10 și 40; 0 preia pe cea a utilizării
+A link of the project names the collected file {}	Un link al proiectului indică fișierul colectat {}
 A list of devices outside the pages shows a tag other than the name of its device	O listă de dispozitive din afara paginilor afișează un identificator diferit de numele dispozitivului său
 A luminaire turns in steps of 90°	Un corp de iluminat se rotește în pași de 90°
 A name expected at the end of the program	Se așteaptă un nume la sfârșitul programului
@@ -336,6 +337,7 @@ Coil voltage type	Tipul tensiunii bobinei
 Coils / Relays	Bobine / relee
 Coils and contacts	Bobine și contacte
 Coils, valves, lamps, heaters and motors	Bobine, supape, lămpi, încălzitoare și motoare
+Collected files	Fișiere colectate
 Collision	Coliziune
 Colour of highlighted objects	Culoarea obiectelor evidențiate
 Colour of new objects being placed	Culoarea obiectelor noi în curs de plasare
@@ -1055,6 +1057,7 @@ Labeling scheme (default: the scheme selected in the project)	Schemă de marcare
 Labeling scheme {} comes from standard {}, further down the list than {}	Schema de marcare {} provine din standardul {}, mai jos în listă decât {}
 Lamp voltage	Tensiunea lămpii
 Languages and dictionary	Limbi și dicționar
+Larger than 20 MB	Mai mare de 20 MB
 Last column of the page	Ultima coloană a paginii
 Last edited by	Ultima editare de
 Last inspection	Ultima inspecție
@@ -1322,6 +1325,7 @@ No identifying letter for the device tag.	Nicio literă de identificare pentru i
 No known column in the header row	Nicio coloană cunoscută în rândul de antet
 No level {}	Niciun nivel {}
 No light	Fără lumină
+No link of the project names the file {}	Niciun link al proiectului nu indică fișierul {}
 No luminaire of the room shines	Niciun corp de iluminat al încăperii nu luminează
 No luminaire {}	Niciun corp de iluminat {}
 No luminaires	Fără corpuri de iluminat
@@ -1406,6 +1410,7 @@ Office	Birou
 Ohm	Ohm
 Ohmmeter	Ohmmetru
 Oil resistant	Rezistent la ulei
+On another computer, not looked at	Pe alt computer, neverificat
 One number per connection (shared by its wires)	Un număr pe conexiune (comun conductoarelor sale)
 One number per wire (between two connection points)	Un număr pe conductor (între două puncte de conexiune)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	O pagină de schemă cu potențialele +24V / 0V, butoane, un comutator selector, lămpi și o siguranță; piese și lista de materiale.
@@ -1453,6 +1458,8 @@ Output voltage	Tensiune de ieșire
 Outputs to	Ieșiri către
 Outside	În afară
 Outside of wall {}	Exteriorul peretelui {}
+Outside the folder that may be used	În afara dosarului permis
+Outside the project folder	În afara dosarului proiectului
 Outside wall	Perete exterior
 Over the project	În tot proiectul
 Over the structure: {}	După structură: {}
@@ -2261,6 +2268,7 @@ The file is damaged or not a project of Elektroplanung	Fișierul este deteriorat
 The file is empty	Fișierul este gol
 The file is named after client {}, which has no file {}	Fișierul poartă numele clientului {}, care nu are fișierul {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Fișierul nu este un fișier meteo (EPW): prima sa linie nu începe cu LOCATION
+The file {} is outside the folder that may be used	Fișierul {} este în afara dosarului permis
 The first column must be Key	Prima coloană trebuie să fie Key
 The first value of a variable has to be a constant	Valoarea inițială a unei variabile trebuie să fie o constantă
 The folder {} already holds the project {}: a split project needs a folder of its own	Dosarul {} conține deja proiectul {}: un proiect divizat are nevoie de un dosar propriu
@@ -3101,12 +3109,3 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 … {} more rows – see Reports window / CSV export	… încă {} rânduri – consultați fereastra Rapoarte / exportul CSV
-Collected files	Fișiere colectate
-No link of the project names the file {}	Niciun link al proiectului nu indică fișierul {}
-The file {} is outside the folder that may be used	Fișierul {} este în afara dosarului permis
-The project has no collected file {}	Proiectul nu are niciun fișier colectat {}
-A link of the project names the collected file {}	Un link al proiectului indică fișierul colectat {}
-Larger than 20 MB	Mai mare de 20 MB
-Outside the project folder	În afara dosarului proiectului
-On another computer, not looked at	Pe alt computer, neverificat
-Outside the folder that may be used	În afara dosarului permis

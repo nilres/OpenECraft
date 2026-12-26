@@ -65,6 +65,7 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Häi
 A line type needs a name	Viivatyypillä on oltava nimi
 A link joins building entries of two different rooms	Yhteys yhdistää kahden eri tilan läpiviennit
 A link joins two building entries	Yhteys yhdistää kaksi rakennuksen läpivientiä
+A link of the project names the collected file {}	Projektin linkki nimeää kootun tiedoston {}
 A list of devices outside the pages shows a tag other than the name of its device	Sivujen ulkopuolinen laiteluettelo näyttää muun tunnuksen kuin laitteensa nimen
 A luminaire turns in steps of 90°	Valaisin kääntyy 90°:n askelin
 A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
@@ -464,6 +465,7 @@ Coil voltage type	Kelan jännitelaji
 Coils / Relays	Kelat / releet
 Coils and contacts	Kelat ja koskettimet
 Coils, valves, lamps, heaters and motors	Kelat, venttiilit, merkkivalot, lämmittimet ja moottorit
+Collected files	Kootut tiedostot
 Collecting the connections	Kerätään yhteyksiä
 Collision	Törmäys
 Colour depth in bits: 24 (default; a GIF has up to 256 colours instead), 8 (grey) or 1 (black and white, not for JPG)	Värisyvyys bitteinä: 24 (oletus; GIF-kuvassa sen sijaan enintään 256 väriä), 8 (harmaa) tai 1 (mustavalkoinen, ei JPG-kuvalle)
@@ -1314,6 +1316,7 @@ Labeling scheme (default: the scheme selected in the project)	Merkintäskeema (o
 Labeling scheme {} comes from standard {}, further down the list than {}	Merkintäskeema {} tulee standardista {}, listassa alempana kuin {}
 Lamp voltage	Lampun jännite
 Languages and dictionary	Kielet ja sanakirja
+Larger than 20 MB	Suurempi kuin 20 Mt
 Last column of the page	Sivun viimeinen sarake
 Last edited by	Viimeksi muokannut
 Last inspection	Viimeisin tarkastus
@@ -1630,6 +1633,7 @@ No known column in the header row	Otsikkorivillä ei ole tunnettua saraketta
 No level {}	Ei kerrosta {}
 No library item {} of the kind {}	Kirjastokohdetta {} (laji {}) ei ole
 No light	Ei valoa
+No link of the project names the file {}	Mikään projektin linkki ei nimeä tiedostoa {}
 No luminaire of the room shines	Tilan mikään valaisin ei pala
 No luminaire {}	Ei valaisinta {}
 No luminaires	Ei valaisimia
@@ -1753,6 +1757,7 @@ Office	Toimisto
 Ohm	Ohmi
 Ohmmeter	Resistanssimittari
 Oil resistant	Öljynkestävä
+On another computer, not looked at	Toisella tietokoneella, ei tarkastettu
 On the household meter	Kotitalousmittarilla
 One number per connection (shared by its wires)	Yksi numero yhteyttä kohden (yhteinen sen johdoille)
 One number per wire (between two connection points)	Yksi numero johtoa kohden (kahden liitäntäpisteen välillä)
@@ -1808,6 +1813,8 @@ Outputs to	Lähdöt kohteeseen
 Outside	Ulkopuolella
 Outside lighting	Ulkovalaistus
 Outside of wall {}	Seinän {} ulkopuoli
+Outside the folder that may be used	Sallitun kansion ulkopuolella
+Outside the project folder	Projektikansion ulkopuolella
 Outside wall	Ulkoseinä
 Over the project	Koko projektissa
 Over the structure: {}	Rakenteen mukaan: {}
@@ -2795,6 +2802,7 @@ The file is named after client {}, which has no file {}	Tiedosto on nimetty asia
 The file is no weather file (EPW): its first line does not start with LOCATION	Tiedosto ei ole säätiedosto (EPW): sen ensimmäinen rivi ei ala sanalla LOCATION
 The file names the ID {} more than once	Tiedosto mainitsee ID:n {} useammin kuin kerran
 The file names the device {} more than once	Tiedosto mainitsee laitteen {} useammin kuin kerran
+The file {} is outside the folder that may be used	Tiedosto {} on sallitun kansion ulkopuolella
 The fill {} must be one character	Täytemerkin {} on oltava yksi merkki
 The filler cannot be a character the counter counts with	Täytemerkki ei voi olla merkki, jolla laskuri laskee
 The filler of a counter is one character	Laskurin täytemerkki on yksi merkki
@@ -3994,12 +4002,3 @@ yellow	keltainen
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} riviä lisää – katso Raportit-ikkuna / CSV-vienti
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
-Collected files	Kootut tiedostot
-No link of the project names the file {}	Mikään projektin linkki ei nimeä tiedostoa {}
-The file {} is outside the folder that may be used	Tiedosto {} on sallitun kansion ulkopuolella
-The project has no collected file {}	Projektissa ei ole koottua tiedostoa {}
-A link of the project names the collected file {}	Projektin linkki nimeää kootun tiedoston {}
-Larger than 20 MB	Suurempi kuin 20 Mt
-Outside the project folder	Projektikansion ulkopuolella
-On another computer, not looked at	Toisella tietokoneella, ei tarkastettu
-Outside the folder that may be used	Sallitun kansion ulkopuolella

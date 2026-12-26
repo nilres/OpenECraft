@@ -38,6 +38,7 @@ A let line is a variable, not an element	Bir let satırı bir değişkendir, ö�
 A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
 A level, a sort and an input of a view need a format	Bir görünümün düzeyi, sıralaması ve girişi için biçim gerekir
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Kamaşma değerlendirmesinin sınır değeri 10 ile 40 arasındadır; 0 kullanımınkini alır
+A link of the project names the collected file {}	Projenin bir bağlantısı toplanan {} dosyasını gösteriyor
 A list of devices outside the pages shows a tag other than the name of its device	Sayfaların dışındaki bir cihaz listesi, cihazının adından farklı bir etiket gösteriyor
 A luminaire turns in steps of 90°	Bir armatür 90° adımlarla döner
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
@@ -335,6 +336,7 @@ Coil voltage type	Bobin gerilimi tipi
 Coils / Relays	Bobinler / Röleler
 Coils and contacts	Bobinler ve kontaklar
 Coils, valves, lamps, heaters and motors	Bobinler, valfler, lambalar, ısıtıcılar ve motorlar
+Collected files	Toplanan dosyalar
 Collision	Çakışma
 Colour of highlighted objects	Vurgulanan nesnelerin rengi
 Colour of new objects being placed	Yerleştirilen yeni nesnelerin rengi
@@ -1054,6 +1056,7 @@ Labeling scheme (default: the scheme selected in the project)	Etiketleme şemas�
 Labeling scheme {} comes from standard {}, further down the list than {}	Etiketleme şeması {0}, listede {2} standardından daha aşağıdaki {1} standardından geliyor
 Lamp voltage	Lamba gerilimi
 Languages and dictionary	Diller ve sözlük
+Larger than 20 MB	20 MB'tan büyük
 Last column of the page	Sayfanın son sütunu
 Last edited by	Son düzenleyen
 Last inspection	Son muayene
@@ -1321,6 +1324,7 @@ No identifying letter for the device tag.	Cihaz etiketi için tanıtıcı harf y
 No known column in the header row	Başlık satırında bilinen sütun yok
 No level {}	Seviye {} yok
 No light	Işık yok
+No link of the project names the file {}	Projenin hiçbir bağlantısı {} dosyasını göstermiyor
 No luminaire of the room shines	Odanın hiçbir armatürü yanmıyor
 No luminaire {}	Armatür {} yok
 No luminaires	Armatür yok
@@ -1405,6 +1409,7 @@ Office	Ofis
 Ohm	Ohm
 Ohmmeter	Ohmmetre
 Oil resistant	Yağa dayanıklı
+On another computer, not looked at	Başka bir bilgisayarda, bakılmadı
 One number per connection (shared by its wires)	Bağlantı başına bir numara (tellerinde ortak)
 One number per wire (between two connection points)	Tel başına bir numara (iki bağlantı noktası arasında)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	+24V / 0V potansiyelleri, butonlar, bir seçici anahtar, lambalar ve bir sigorta içeren tek şema sayfası; parçalar ve malzeme listesi.
@@ -1452,6 +1457,8 @@ Output voltage	Çıkış gerilimi
 Outputs to	Çıkışlar şuraya
 Outside	Dışarıda
 Outside of wall {}	Duvar {} dış yüzü
+Outside the folder that may be used	İzin verilen klasörün dışında
+Outside the project folder	Proje klasörünün dışında
 Outside wall	Dış duvar
 Over the project	Tüm projede
 Over the structure: {}	Yapıya göre: {}
@@ -2258,6 +2265,7 @@ The file is damaged or not a project of Elektroplanung	Dosya bozuk veya bir Elek
 The file is empty	Dosya boş
 The file is named after client {}, which has no file {}	Dosya, {1} dosyası olmayan {0} istemcisinin adını taşıyor
 The file is no weather file (EPW): its first line does not start with LOCATION	Dosya bir hava durumu dosyası (EPW) değil: ilk satırı LOCATION ile başlamıyor
+The file {} is outside the folder that may be used	{} dosyası izin verilen klasörün dışında
 The first column must be Key	İlk sütun Key olmalıdır
 The first value of a variable has to be a constant	Bir değişkenin başlangıç değeri sabit olmalıdır
 The folder {} already holds the project {}: a split project needs a folder of its own	{} klasörü zaten {} projesini içeriyor: bölünmüş bir proje kendi klasörüne ihtiyaç duyar
@@ -3098,12 +3106,3 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 … {} more rows – see Reports window / CSV export	… {} satır daha – bkz. Raporlar penceresi / CSV dışa aktarma
-Collected files	Toplanan dosyalar
-No link of the project names the file {}	Projenin hiçbir bağlantısı {} dosyasını göstermiyor
-The file {} is outside the folder that may be used	{} dosyası izin verilen klasörün dışında
-The project has no collected file {}	Projede toplanan {} dosyası yok
-A link of the project names the collected file {}	Projenin bir bağlantısı toplanan {} dosyasını gösteriyor
-Larger than 20 MB	20 MB'tan büyük
-Outside the project folder	Proje klasörünün dışında
-On another computer, not looked at	Başka bir bilgisayarda, bakılmadı
-Outside the folder that may be used	İzin verilen klasörün dışında

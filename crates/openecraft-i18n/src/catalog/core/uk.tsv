@@ -38,6 +38,7 @@ A let line is a variable, not an element	Рядок let — це змінна, �
 A letter code has the letters A to Z only: {}	Літерний код містить лише літери від A до Z: {}
 A level, a sort and an input of a view need a format	Рівню, сортуванню та полю введення подання потрібен формат
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Межа оцінки засліплення лежить між 10 і 40; 0 бере значення призначення
+A link of the project names the collected file {}	Посилання проєкту вказує на зібраний файл {}
 A list of devices outside the pages shows a tag other than the name of its device	Список пристроїв поза сторінками показує позначення, відмінне від імені свого пристрою
 A luminaire turns in steps of 90°	Світильник повертається кроками по 90°
 A name expected at the end of the program	У кінці програми очікується ім’я
@@ -335,6 +336,7 @@ Coil voltage type	Рід струму котушки
 Coils / Relays	Котушки / реле
 Coils and contacts	Котушки та контакти
 Coils, valves, lamps, heaters and motors	Котушки, клапани, лампи, нагрівачі та двигуни
+Collected files	Зібрані файли
 Collision	Колізія
 Colour of highlighted objects	Колір виділених об'єктів
 Colour of new objects being placed	Колір нових об'єктів під час розміщення
@@ -1054,6 +1056,7 @@ Labeling scheme (default: the scheme selected in the project)	Схема мар�
 Labeling scheme {} comes from standard {}, further down the list than {}	Схема маркування {} походить зі стандарту {}, нижче у списку, ніж {}
 Lamp voltage	Напруга лампи
 Languages and dictionary	Мови та словник
+Larger than 20 MB	Більше 20 МБ
 Last column of the page	Останній стовпець сторінки
 Last edited by	Останнє редагування
 Last inspection	Остання перевірка
@@ -1321,6 +1324,7 @@ No identifying letter for the device tag.	Немає літерного коду
 No known column in the header row	У рядку заголовка немає відомих стовпців
 No level {}	Немає рівня {}
 No light	Немає світла
+No link of the project names the file {}	Жодне посилання проєкту не вказує на файл {}
 No luminaire of the room shines	Жоден світильник приміщення не світить
 No luminaire {}	Немає світильника {}
 No luminaires	Немає світильників
@@ -1405,6 +1409,7 @@ Office	Офіс
 Ohm	Ом
 Ohmmeter	Омметр
 Oil resistant	Оливостійкий
+On another computer, not looked at	На іншому комп'ютері, не перевірено
 One number per connection (shared by its wires)	Один номер на з’єднання (спільний для його проводів)
 One number per wire (between two connection points)	Один номер на провід (між двома точками підключення)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Одна сторінка схеми з потенціалами +24V / 0V, кнопками, перемикачем, лампами та запобіжником; вироби та специфікація.
@@ -1452,6 +1457,8 @@ Output voltage	Вихідна напруга
 Outputs to	Виходи до
 Outside	Поза межами
 Outside of wall {}	Зовнішній бік стіни {}
+Outside the folder that may be used	Поза дозволеною папкою
+Outside the project folder	Поза папкою проєкту
 Outside wall	Зовнішня стіна
 Over the project	По всьому проєкту
 Over the structure: {}	За структурою: {}
@@ -2259,6 +2266,7 @@ The file is damaged or not a project of Elektroplanung	Файл пошкодже
 The file is empty	Файл порожній
 The file is named after client {}, which has no file {}	Файл названо за клієнтом {}, у якого немає файлу {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Файл не є файлом погоди (EPW): його перший рядок не починається з LOCATION
+The file {} is outside the folder that may be used	Файл {} розташований поза дозволеною папкою
 The first column must be Key	Перший стовпець має бути Key
 The first value of a variable has to be a constant	Початкове значення змінної має бути константою
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже містить проєкт {}: розділеному проєкту потрібна власна папка
@@ -3099,12 +3107,3 @@ yellow	жовтий
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
 … {} more rows – see Reports window / CSV export	… ще рядків: {} – див. вікно звітів / експорт CSV
-Collected files	Зібрані файли
-No link of the project names the file {}	Жодне посилання проєкту не вказує на файл {}
-The file {} is outside the folder that may be used	Файл {} розташований поза дозволеною папкою
-The project has no collected file {}	У проєкті немає зібраного файлу {}
-A link of the project names the collected file {}	Посилання проєкту вказує на зібраний файл {}
-Larger than 20 MB	Більше 20 МБ
-Outside the project folder	Поза папкою проєкту
-On another computer, not looked at	На іншому комп'ютері, не перевірено
-Outside the folder that may be used	Поза дозволеною папкою

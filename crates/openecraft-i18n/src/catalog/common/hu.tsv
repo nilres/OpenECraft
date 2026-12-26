@@ -881,6 +881,7 @@ The plugin Sheets is switched off	A Rajzlapok bővítmény ki van kapcsolva
 The plugin of the lighting calculation is switched off	A világításszámítás bővítménye ki van kapcsolva
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
+The project has no collected file {}	A projektben nincs ilyen összegyűjtött fájl: {}
 The project name is empty	A projekt neve üres
 The reference drawing {} has no linked file	A(z) {} referenciarajznak nincs kapcsolt fájlja
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	A telek vonatkoztatási pontjának nincs szélessége és hosszúsága: a nap nem helyezhető el

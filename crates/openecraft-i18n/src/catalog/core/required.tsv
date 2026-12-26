@@ -68,6 +68,7 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Ein 
 A line type needs a name	Ein Linientyp braucht einen Namen	Un type de trait doit avoir un nom	Un tipo de línea necesita un nombre
 A link joins building entries of two different rooms	Eine Verbindung verbindet Gebäudeeinführungen zweier verschiedener Räume	Une liaison relie les entrées de bâtiment de deux pièces différentes	Un enlace une entradas de edificio de dos salas distintas
 A link joins two building entries	Eine Verbindung verbindet zwei Gebäudeeinführungen	Une liaison relie deux entrées de bâtiment	Un enlace une dos entradas de edificio
+A link of the project names the collected file {}	Ein Link des Projekts nennt die gesammelte Datei {}	Un lien du projet nomme le fichier collecté {}	Un enlace del proyecto nombra el archivo recopilado {}
 A list of devices outside the pages shows a tag other than the name of its device	Eine Liste von Betriebsmitteln außerhalb der Seiten zeigt ein Kennzeichen, das nicht der Name ihres Betriebsmittels ist	Une liste d'appareils hors des pages affiche un repère autre que le nom de son appareil	Una lista de aparatos fuera de las páginas muestra una designación distinta del nombre de su aparato
 A luminaire turns in steps of 90°	Eine Leuchte dreht sich in Schritten von 90°	Un luminaire tourne par pas de 90°	Una luminaria gira en pasos de 90°
 A margin of {} mm leaves no room on {}	Ein Rand von {} mm lässt auf {} keinen Platz	Une marge de {} mm ne laisse pas de place sur {}	Un margen de {} mm no deja espacio en {}
@@ -492,6 +493,7 @@ Coil voltage type	Spulenspannungsart	Type de tension de bobine	Tipo de tensión 
 Coils / Relays	Spulen / Relais	Bobines / Relais	Bobinas / Relés
 Coils and contacts	Spulen und Kontakte	Bobines et contacts	Bobinas y contactos
 Coils, valves, lamps, heaters and motors	Spulen, Ventile, Leuchten, Heizungen und Motoren	Bobines, vannes, voyants, chauffages et moteurs	Bobinas, válvulas, lámparas, calefactores y motores
+Collected files	Gesammelte Dateien	Fichiers collectés	Archivos recopilados
 Collecting the connections	Verbindungen werden gesammelt	Collecte des connexions	Reuniendo las conexiones
 Collision	Kollision	Collision	Colisión
 Colour depth in bits: 24 (default; a GIF has up to 256 colours instead), 8 (grey) or 1 (black and white, not for JPG)	Farbtiefe in Bit: 24 (Standard; ein GIF hat stattdessen bis zu 256 Farben), 8 (grau) oder 1 (schwarz-weiß, nicht für JPG)	Profondeur de couleur en bits : 24 (par défaut ; un GIF a jusqu'à 256 couleurs à la place), 8 (gris) ou 1 (noir et blanc, pas pour JPG)	Profundidad de color en bits: 24 (por defecto; un GIF tiene en su lugar hasta 256 colores), 8 (gris) o 1 (blanco y negro, no para JPG)
@@ -1358,6 +1360,7 @@ Labeling scheme (default: the scheme selected in the project)	Beschriftungsschem
 Labeling scheme {} comes from standard {}, further down the list than {}	Beschriftungsschema {} kommt aus der Norm {}, weiter unten in der Liste als {}	Le schéma de repérage {} vient de la norme {}, plus bas dans la liste que {}	El esquema de marcado {} viene de la norma {}, más abajo en la lista que {}
 Lamp voltage	Lampenspannung	Tension de la lampe	Tensión de la lámpara
 Languages and dictionary	Sprachen und Wörterbuch	Langues et dictionnaire	Idiomas y diccionario
+Larger than 20 MB	Größer als 20 MB	Plus de 20 Mo	Más de 20 MB
 Last column of the page	Letzte Spalte der Seite	Dernière colonne de la page	Última columna de la página
 Last edited by	Zuletzt bearbeitet von	Dernière modification par	Última edición por
 Last inspection	Letzte Prüfung	Dernière inspection	Última inspección
@@ -1677,6 +1680,7 @@ No known column in the header row	Keine bekannte Spalte in der Kopfzeile	Aucune 
 No level {}	Keine Etage {}	Pas de niveau {}	No hay nivel {}
 No library item {} of the kind {}	Kein Bibliothekselement {} der Art {}	Aucun élément de bibliothèque {} du type {}	Ningún elemento de biblioteca {} del tipo {}
 No light	Kein Licht	Pas de lumière	Sin luz
+No link of the project names the file {}	Kein Link des Projekts nennt die Datei {}	Aucun lien du projet ne nomme le fichier {}	Ningún enlace del proyecto nombra el archivo {}
 No luminaire of the room shines	Keine Leuchte des Raums leuchtet	Aucun luminaire de la salle n'éclaire	Ninguna luminaria de la sala ilumina
 No luminaire {}	Keine Leuchte {}	Pas de luminaire {}	No hay luminaria {}
 No luminaires	Keine Leuchten	Aucun luminaire	Sin luminarias
@@ -1803,6 +1807,7 @@ Office	Büro	Bureau	Oficina
 Ohm	Ohm	Ohm	Ohmio
 Ohmmeter	Widerstandsmesser	Ohmmètre	Óhmetro
 Oil resistant	Ölbeständig	Résistant à l'huile	Resistente al aceite
+On another computer, not looked at	Auf einem anderen Computer, nicht angesehen	Sur un autre ordinateur, non consulté	En otro ordenador, no consultado
 On the household meter	Am Haushaltszähler	Sur le compteur du logement	En el contador de la vivienda
 One number per connection (shared by its wires)	Eine Nummer je Verbindung (für alle ihre Leitungen)	Un numéro par liaison (commun à ses fils)	Un número por conexión (común a sus hilos)
 One number per wire (between two connection points)	Eine Nummer je Leitung (zwischen zwei Anschlüssen)	Un numéro par fil (entre deux points de raccordement)	Un número por hilo (entre dos puntos de conexión)
@@ -1858,6 +1863,8 @@ Outputs to	Ausgänge an	Sorties vers	Salidas a
 Outside	Außerhalb	À l'extérieur	Fuera
 Outside lighting	Außenbeleuchtung	Éclairage extérieur	Iluminación exterior
 Outside of wall {}	Außenseite Wand {}	Face extérieure du mur {}	Exterior del muro {}
+Outside the folder that may be used	Außerhalb des Ordners, der verwendet werden darf	Hors du dossier autorisé	Fuera de la carpeta permitida
+Outside the project folder	Außerhalb des Projektordners	Hors du dossier de projet	Fuera de la carpeta del proyecto
 Outside wall	Außenwand	Mur extérieur	Muro exterior
 Over the project	Über das Projekt	Sur tout le projet	En todo el proyecto
 Over the structure: {}	Über die Struktur: {}	Sur la structure : {}	Por la estructura: {}
@@ -2890,6 +2897,7 @@ The file is named after client {}, which has no file {}	Die Datei ist nach dem C
 The file is no weather file (EPW): its first line does not start with LOCATION	Die Datei ist keine Wetterdatei (EPW): Ihre erste Zeile beginnt nicht mit LOCATION	Le fichier n'est pas un fichier météo (EPW) : sa première ligne ne commence pas par LOCATION	El archivo no es un archivo meteorológico (EPW): su primera línea no empieza por LOCATION
 The file names the ID {} more than once	Die Datei nennt die ID {} mehr als einmal	Le fichier nomme l'ID {} plus d'une fois	El archivo nombra el ID {} más de una vez
 The file names the device {} more than once	Die Datei nennt das Betriebsmittel {} mehr als einmal	Le fichier nomme l'appareil {} plus d'une fois	El archivo nombra el dispositivo {} más de una vez
+The file {} is outside the folder that may be used	Die Datei {} liegt außerhalb des Ordners, der verwendet werden darf	Le fichier {} se trouve hors du dossier autorisé	El archivo {} está fuera de la carpeta permitida
 The fill {} must be one character	Das Füllzeichen {} muss ein einzelnes Zeichen sein	Le remplissage {} doit être un seul caractère	El relleno {} debe ser un solo carácter
 The filler cannot be a character the counter counts with	Das Füllzeichen kann kein Zeichen sein, mit dem der Zähler zählt	Le caractère de remplissage ne peut pas être un caractère avec lequel le compteur compte	El carácter de relleno no puede ser un carácter con el que cuenta el contador
 The filler of a counter is one character	Das Füllzeichen eines Zählers ist ein Zeichen	Le caractère de remplissage d'un compteur est un seul caractère	El carácter de relleno de un contador es un solo carácter
@@ -4172,12 +4180,3 @@ yellow	gelb	jaune	amarillo
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} weitere Zeilen – siehe Berichtsfenster / CSV-Export	… {} lignes de plus – voir la fenêtre Rapports / export CSV	… {} filas más – ver la ventana de informes / exportación CSV
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
-Collected files	Gesammelte Dateien	Fichiers collectés	Archivos recopilados
-No link of the project names the file {}	Kein Link des Projekts nennt die Datei {}	Aucun lien du projet ne nomme le fichier {}	Ningún enlace del proyecto nombra el archivo {}
-The file {} is outside the folder that may be used	Die Datei {} liegt außerhalb des Ordners, der verwendet werden darf	Le fichier {} se trouve hors du dossier autorisé	El archivo {} está fuera de la carpeta permitida
-The project has no collected file {}	Das Projekt hat keine gesammelte Datei {}	Le projet n'a pas de fichier collecté {}	El proyecto no tiene ningún archivo recopilado {}
-A link of the project names the collected file {}	Ein Link des Projekts nennt die gesammelte Datei {}	Un lien du projet nomme le fichier collecté {}	Un enlace del proyecto nombra el archivo recopilado {}
-Larger than 20 MB	Größer als 20 MB	Plus de 20 Mo	Más de 20 MB
-Outside the project folder	Außerhalb des Projektordners	Hors du dossier de projet	Fuera de la carpeta del proyecto
-On another computer, not looked at	Auf einem anderen Computer, nicht angesehen	Sur un autre ordinateur, non consulté	En otro ordenador, no consultado
-Outside the folder that may be used	Außerhalb des Ordners, der verwendet werden darf	Hors du dossier autorisé	Fuera de la carpeta permitida

@@ -38,6 +38,7 @@ A let line is a variable, not an element	Řádek let je proměnná, ne prvek
 A letter code has the letters A to Z only: {}	Písmenný kód obsahuje jen písmena A až Z: {}
 A level, a sort and an input of a view need a format	Úroveň, řazení a vstup pohledu potřebují formát
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Mezní hodnota hodnocení oslnění leží mezi 10 a 40; 0 převezme hodnotu využití
+A link of the project names the collected file {}	Odkaz projektu uvádí shromážděný soubor {}
 A list of devices outside the pages shows a tag other than the name of its device	Seznam přístrojů mimo stránky zobrazuje jiné označení než název svého přístroje
 A luminaire turns in steps of 90°	Svítidlo se otáčí po krocích 90°
 A name expected at the end of the program	Na konci programu se očekává název
@@ -336,6 +337,7 @@ Coil voltage type	Druh napětí cívky
 Coils / Relays	Cívky / relé
 Coils and contacts	Cívky a kontakty
 Coils, valves, lamps, heaters and motors	Cívky, ventily, kontrolky, topná tělesa a motory
+Collected files	Shromážděné soubory
 Collision	Kolize
 Colour of highlighted objects	Barva zvýrazněných objektů
 Colour of new objects being placed	Barva nových objektů při umísťování
@@ -1055,6 +1057,7 @@ Labeling scheme (default: the scheme selected in the project)	Schéma popisován
 Labeling scheme {} comes from standard {}, further down the list than {}	Schéma popisování {} pochází z normy {}, níže v seznamu než {}
 Lamp voltage	Napětí žárovky
 Languages and dictionary	Jazyky a slovník
+Larger than 20 MB	Větší než 20 MB
 Last column of the page	Poslední sloupec stránky
 Last edited by	Naposledy upravil
 Last inspection	Poslední revize
@@ -1322,6 +1325,7 @@ No identifying letter for the device tag.	Žádné kódové písmeno pro označe
 No known column in the header row	V záhlaví není žádný známý sloupec
 No level {}	Žádné podlaží {}
 No light	Žádné světlo
+No link of the project names the file {}	Žádný odkaz projektu neuvádí soubor {}
 No luminaire of the room shines	Žádné svítidlo místnosti nesvítí
 No luminaire {}	Žádné svítidlo {}
 No luminaires	Žádná svítidla
@@ -1406,6 +1410,7 @@ Office	Kancelář
 Ohm	Ohm
 Ohmmeter	Ohmmetr
 Oil resistant	Odolný proti oleji
+On another computer, not looked at	Na jiném počítači, nezkoumáno
 One number per connection (shared by its wires)	Jedno číslo na spojení (společné pro jeho vodiče)
 One number per wire (between two connection points)	Jedno číslo na vodič (mezi dvěma přípojnými body)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Jedna stránka schématu s potenciály +24V / 0V, tlačítky, přepínačem, kontrolkami a pojistkou; díly a kusovník.
@@ -1453,6 +1458,8 @@ Output voltage	Výstupní napětí
 Outputs to	Výstupy do
 Outside	Mimo
 Outside of wall {}	Vnější strana stěny {}
+Outside the folder that may be used	Mimo složku, která se smí používat
+Outside the project folder	Mimo složku projektu
 Outside wall	Vnější stěna
 Over the project	V celém projektu
 Over the structure: {}	Podle struktury: {}
@@ -2261,6 +2268,7 @@ The file is damaged or not a project of Elektroplanung	Soubor je poškozený neb
 The file is empty	Soubor je prázdný
 The file is named after client {}, which has no file {}	Soubor je pojmenován po klientovi {}, který nemá soubor {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Soubor není soubor počasí (EPW): jeho první řádek nezačíná slovem LOCATION
+The file {} is outside the folder that may be used	Soubor {} je mimo složku, která se smí používat
 The first column must be Key	První sloupec musí být Key
 The first value of a variable has to be a constant	Počáteční hodnota proměnné musí být konstanta
 The folder {} already holds the project {}: a split project needs a folder of its own	Složka {} již obsahuje projekt {}: rozdělený projekt potřebuje vlastní složku
@@ -3101,12 +3109,3 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 … {} more rows – see Reports window / CSV export	… další řádky ({}) – viz okno výkazů / export CSV
-Collected files	Shromážděné soubory
-No link of the project names the file {}	Žádný odkaz projektu neuvádí soubor {}
-The file {} is outside the folder that may be used	Soubor {} je mimo složku, která se smí používat
-The project has no collected file {}	Projekt nemá shromážděný soubor {}
-A link of the project names the collected file {}	Odkaz projektu uvádí shromážděný soubor {}
-Larger than 20 MB	Větší než 20 MB
-Outside the project folder	Mimo složku projektu
-On another computer, not looked at	Na jiném počítači, nezkoumáno
-Outside the folder that may be used	Mimo složku, která se smí používat

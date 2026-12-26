@@ -38,6 +38,7 @@ A let line is a variable, not an element	En let-linje er en variabel, ikke et el
 A letter code has the letters A to Z only: {}	En bogstavkode har kun bogstaverne A til Z: {}
 A level, a sort and an input of a view need a format	Et niveau, en sortering og et input i en visning skal have et format
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	En grænse for blændingsvurderingen ligger mellem 10 og 40; 0 bruger den for anvendelsen
+A link of the project names the collected file {}	Et link i projektet nævner den indsamlede fil {}
 A list of devices outside the pages shows a tag other than the name of its device	En liste over enheder uden for siderne viser en anden betegnelse end navnet på sin enhed
 A luminaire turns in steps of 90°	En armatur drejes i trin på 90°
 A name expected at the end of the program	Der forventes et navn i slutningen af programmet
@@ -336,6 +337,7 @@ Coil voltage type	Spolespændingstype
 Coils / Relays	Spoler / relæer
 Coils and contacts	Spoler og kontakter
 Coils, valves, lamps, heaters and motors	Spoler, ventiler, lamper, varmelegemer og motorer
+Collected files	Indsamlede filer
 Collision	Kollision
 Colour of highlighted objects	Farve på fremhævede objekter
 Colour of new objects being placed	Farve på nye objekter, der placeres
@@ -1055,6 +1057,7 @@ Labeling scheme (default: the scheme selected in the project)	Mærkningsskema (s
 Labeling scheme {} comes from standard {}, further down the list than {}	Mærkningsskemaet {} kommer fra standarden {}, længere nede i listen end {}
 Lamp voltage	Lampespænding
 Languages and dictionary	Sprog og ordbog
+Larger than 20 MB	Større end 20 MB
 Last column of the page	Sidens sidste kolonne
 Last edited by	Senest redigeret af
 Last inspection	Seneste inspektion
@@ -1322,6 +1325,7 @@ No identifying letter for the device tag.	Intet kendebogstav til enhedsmærkning
 No known column in the header row	Ingen kendt kolonne i overskriftsrækken
 No level {}	Intet niveau {}
 No light	Intet lys
+No link of the project names the file {}	Intet link i projektet nævner filen {}
 No luminaire of the room shines	Ingen armatur i rummet lyser
 No luminaire {}	Ingen armatur {}
 No luminaires	Ingen armaturer
@@ -1406,6 +1410,7 @@ Office	Kontor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oliebestandig
+On another computer, not looked at	På en anden computer, ikke undersøgt
 One number per connection (shared by its wires)	Ét nummer pr. forbindelse (fælles for dens ledninger)
 One number per wire (between two connection points)	Ét nummer pr. ledning (mellem to tilslutningspunkter)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Én diagramside med potentialerne +24V / 0V, trykknapper, en vælger, lamper og en sikring; artikler og styklisten.
@@ -1453,6 +1458,8 @@ Output voltage	Udgangsspænding
 Outputs to	Udgange til
 Outside	Udenfor
 Outside of wall {}	Ydersiden af væg {}
+Outside the folder that may be used	Uden for den mappe, der må bruges
+Outside the project folder	Uden for projektmappen
 Outside wall	Ydervæg
 Over the project	Over projektet
 Over the structure: {}	Over strukturen: {}
@@ -2261,6 +2268,7 @@ The file is damaged or not a project of Elektroplanung	Filen er beskadiget eller
 The file is empty	Filen er tom
 The file is named after client {}, which has no file {}	Filen er opkaldt efter klient {}, som ikke har filen {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Filen er ikke en vejrfil (EPW): dens første linje begynder ikke med LOCATION
+The file {} is outside the folder that may be used	Filen {} ligger uden for den mappe, der må bruges
 The first column must be Key	Den første kolonne skal være Key
 The first value of a variable has to be a constant	En variabels startværdi skal være en konstant
 The folder {} already holds the project {}: a split project needs a folder of its own	Mappen {} indeholder allerede projektet {}: et opdelt projekt skal have sin egen mappe
@@ -3100,12 +3108,3 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
 … {} more rows – see Reports window / CSV export	… {} rækker mere – se rapportvinduet / CSV-eksport
-Collected files	Indsamlede filer
-No link of the project names the file {}	Intet link i projektet nævner filen {}
-The file {} is outside the folder that may be used	Filen {} ligger uden for den mappe, der må bruges
-The project has no collected file {}	Projektet har ingen indsamlet fil {}
-A link of the project names the collected file {}	Et link i projektet nævner den indsamlede fil {}
-Larger than 20 MB	Større end 20 MB
-Outside the project folder	Uden for projektmappen
-On another computer, not looked at	På en anden computer, ikke undersøgt
-Outside the folder that may be used	Uden for den mappe, der må bruges

@@ -38,6 +38,7 @@ A let line is a variable, not an element	Wiersz let to zmienna, a nie element
 A letter code has the letters A to Z only: {}	Kod literowy zawiera tylko litery od A do Z: {}
 A level, a sort and an input of a view need a format	Poziom, sortowanie i pole widoku wymagają formatu
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Wartość graniczna wskaźnika olśnienia mieści się między 10 a 40; 0 przyjmuje wartość dla przeznaczenia
+A link of the project names the collected file {}	Link projektu wskazuje zebrany plik {}
 A list of devices outside the pages shows a tag other than the name of its device	Lista urządzeń poza stronami pokazuje oznaczenie inne niż nazwa jej urządzenia
 A luminaire turns in steps of 90°	Oprawa obraca się co 90°
 A name expected at the end of the program	Na końcu programu oczekiwano nazwy
@@ -339,6 +340,7 @@ Coil voltage type	Rodzaj napięcia cewki
 Coils / Relays	Cewki / przekaźniki
 Coils and contacts	Cewki i styki
 Coils, valves, lamps, heaters and motors	Cewki, zawory, lampki, grzałki i silniki
+Collected files	Zebrane pliki
 Collision	Kolizja
 Colour of highlighted objects	Kolor wyróżnionych obiektów
 Colour of new objects being placed	Kolor nowych obiektów podczas wstawiania
@@ -1065,6 +1067,7 @@ Labeling scheme (default: the scheme selected in the project)	Schemat oznaczania
 Labeling scheme {} comes from standard {}, further down the list than {}	Schemat oznaczania {} pochodzi z normy {}, niżej na liście niż {}
 Lamp voltage	Napięcie lampki
 Languages and dictionary	Języki i słownik
+Larger than 20 MB	Większy niż 20 MB
 Last column of the page	Ostatnia kolumna strony
 Last edited by	Ostatnio edytowane przez
 Last inspection	Ostatnia kontrola
@@ -1333,6 +1336,7 @@ No identifying letter for the device tag.	Brak litery kodu dla oznaczenia urząd
 No known column in the header row	Brak znanej kolumny w wierszu nagłówka
 No level {}	Brak poziomu {}
 No light	Brak światła
+No link of the project names the file {}	Żaden link projektu nie wskazuje pliku {}
 No luminaire of the room shines	Żadna oprawa pomieszczenia nie świeci
 No luminaire {}	Brak oprawy {}
 No luminaires	Brak opraw
@@ -1418,6 +1422,7 @@ Office	Biuro
 Ohm	Om
 Ohmmeter	Omomierz
 Oil resistant	Olejoodporny
+On another computer, not looked at	Na innym komputerze, nie sprawdzono
 One number per connection (shared by its wires)	Jeden numer na połączenie (wspólny dla jego przewodów)
 One number per wire (between two connection points)	Jeden numer na przewód (między dwoma punktami połączenia)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Jedna strona schematu z potencjałami +24V / 0V, przyciskami, przełącznikiem wyboru, lampkami i bezpiecznikiem; artykuły i zestawienie materiałów.
@@ -1465,6 +1470,8 @@ Output voltage	Napięcie wyjściowe
 Outputs to	Wyjścia do
 Outside	Na zewnątrz
 Outside of wall {}	Zewnętrzna strona ściany {}
+Outside the folder that may be used	Poza dozwolonym folderem
+Outside the project folder	Poza folderem projektu
 Outside wall	Ściana zewnętrzna
 Over the project	W całym projekcie
 Over the structure: {}	Według struktury: {}
@@ -2279,6 +2286,7 @@ The file is damaged or not a project of Elektroplanung	Plik jest uszkodzony lub 
 The file is empty	Plik jest pusty
 The file is named after client {}, which has no file {}	Plik nosi nazwę klienta {}, który nie ma pliku {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Plik nie jest plikiem pogodowym (EPW): jego pierwszy wiersz nie zaczyna się od LOCATION
+The file {} is outside the folder that may be used	Plik {} znajduje się poza dozwolonym folderem
 The first column must be Key	Pierwsza kolumna musi być Key
 The first value of a variable has to be a constant	Wartość początkowa zmiennej musi być stałą
 The folder {} already holds the project {}: a split project needs a folder of its own	Folder {} zawiera już projekt {}: projekt podzielony wymaga własnego folderu
@@ -3128,12 +3136,3 @@ yellow	żółty
 {}{} is {} mm off its position (tolerance {} mm)	{}{} odbiega o {} mm od swojej pozycji (tolerancja {} mm)
 ~ length assumed: no wire of the connector has a length	~ długość przyjęta: żaden przewód złącza nie ma długości
 … {} more rows – see Reports window / CSV export	… kolejne wiersze: {} – zobacz okno Raporty / eksport CSV
-Collected files	Zebrane pliki
-No link of the project names the file {}	Żaden link projektu nie wskazuje pliku {}
-The file {} is outside the folder that may be used	Plik {} znajduje się poza dozwolonym folderem
-The project has no collected file {}	Projekt nie ma zebranego pliku {}
-A link of the project names the collected file {}	Link projektu wskazuje zebrany plik {}
-Larger than 20 MB	Większy niż 20 MB
-Outside the project folder	Poza folderem projektu
-On another computer, not looked at	Na innym komputerze, nie sprawdzono
-Outside the folder that may be used	Poza dozwolonym folderem

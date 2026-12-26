@@ -38,6 +38,7 @@ A let line is a variable, not an element	Una riga let è una variabile, non un e
 A letter code has the letters A to Z only: {}	Un codice letterale contiene solo le lettere dalla A alla Z: {}
 A level, a sort and an input of a view need a format	Un livello, un ordinamento e un input di una vista richiedono un formato
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Un limite dell'indice di abbagliamento è compreso tra 10 e 40; 0 prende quello dell'uso
+A link of the project names the collected file {}	Un collegamento del progetto indica il file raccolto {}
 A list of devices outside the pages shows a tag other than the name of its device	Un elenco di dispositivi fuori dalle pagine mostra una sigla diversa dal nome del suo dispositivo
 A luminaire turns in steps of 90°	Un apparecchio di illuminazione ruota a passi di 90°
 A name expected at the end of the program	È atteso un nome alla fine del programma
@@ -336,6 +337,7 @@ Coil voltage type	Tipo di tensione della bobina
 Coils / Relays	Bobine / relè
 Coils and contacts	Bobine e contatti
 Coils, valves, lamps, heaters and motors	Bobine, valvole, lampade, riscaldatori e motori
+Collected files	File raccolti
 Collision	Collisione
 Colour of highlighted objects	Colore degli oggetti evidenziati
 Colour of new objects being placed	Colore dei nuovi oggetti durante il posizionamento
@@ -1055,6 +1057,7 @@ Labeling scheme (default: the scheme selected in the project)	Schema di marcatur
 Labeling scheme {} comes from standard {}, further down the list than {}	Lo schema di marcatura {} viene dalla norma {}, più in basso nell'elenco di {}
 Lamp voltage	Tensione della lampada
 Languages and dictionary	Lingue e dizionario
+Larger than 20 MB	Più di 20 MB
 Last column of the page	Ultima colonna della pagina
 Last edited by	Ultima modifica di
 Last inspection	Ultima ispezione
@@ -1322,6 +1325,7 @@ No identifying letter for the device tag.	Nessuna lettera identificativa per la 
 No known column in the header row	Nessuna colonna nota nella riga di intestazione
 No level {}	Nessun livello {}
 No light	Nessuna luce
+No link of the project names the file {}	Nessun collegamento del progetto indica il file {}
 No luminaire of the room shines	Nessun apparecchio di illuminazione del locale è acceso
 No luminaire {}	Nessun apparecchio di illuminazione {}
 No luminaires	Nessun apparecchio di illuminazione
@@ -1407,6 +1411,7 @@ Office	Ufficio
 Ohm	Ohm
 Ohmmeter	Ohmmetro
 Oil resistant	Resistente all'olio
+On another computer, not looked at	Su un altro computer, non esaminato
 One number per connection (shared by its wires)	Un numero per collegamento (comune ai suoi conduttori)
 One number per wire (between two connection points)	Un numero per conduttore (tra due punti di connessione)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Una pagina di schema con i potenziali +24V / 0V, pulsanti, un selettore, spie e un fusibile; articoli e distinta materiali.
@@ -1454,6 +1459,8 @@ Output voltage	Tensione di uscita
 Outputs to	Uscite verso
 Outside	All'esterno
 Outside of wall {}	Lato esterno della parete {}
+Outside the folder that may be used	Fuori dalla cartella consentita
+Outside the project folder	Fuori dalla cartella del progetto
 Outside wall	Parete esterna
 Over the project	Su tutto il progetto
 Over the structure: {}	Per la struttura: {}
@@ -2262,6 +2269,7 @@ The file is damaged or not a project of Elektroplanung	Il file è danneggiato o 
 The file is empty	Il file è vuoto
 The file is named after client {}, which has no file {}	Il file prende il nome dal client {}, che non ha un file {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Il file non è un file meteo (EPW): la sua prima riga non inizia con LOCATION
+The file {} is outside the folder that may be used	Il file {} è fuori dalla cartella consentita
 The first column must be Key	La prima colonna deve essere Key
 The first value of a variable has to be a constant	Il valore iniziale di una variabile deve essere una costante
 The folder {} already holds the project {}: a split project needs a folder of its own	La cartella {} contiene già il progetto {}: un progetto suddiviso richiede una cartella propria
@@ -3102,12 +3110,3 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 … {} more rows – see Reports window / CSV export	… altre {} righe – vedi la finestra Report / esportazione CSV
-Collected files	File raccolti
-No link of the project names the file {}	Nessun collegamento del progetto indica il file {}
-The file {} is outside the folder that may be used	Il file {} è fuori dalla cartella consentita
-The project has no collected file {}	Il progetto non ha alcun file raccolto {}
-A link of the project names the collected file {}	Un collegamento del progetto indica il file raccolto {}
-Larger than 20 MB	Più di 20 MB
-Outside the project folder	Fuori dalla cartella del progetto
-On another computer, not looked at	Su un altro computer, non esaminato
-Outside the folder that may be used	Fuori dalla cartella consentita

@@ -35,6 +35,7 @@ A let line is a variable, not an element	let 行は変数であり、要素で�
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
 A level, a sort and an input of a view need a format	ビューのレベル、並べ替え、入力には書式が必要です
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	グレア評価の上限は10～40です。0は用途の値になります
+A link of the project names the collected file {}	プロジェクトのリンクが取り込んだファイル {} を指しています
 A list of devices outside the pages shows a tag other than the name of its device	ページ外のデバイス一覧に、そのデバイスの名前と異なるタグが表示されています
 A luminaire turns in steps of 90°	照明器具は90°単位で回転します
 A name expected at the end of the program	プログラムの末尾に名前が必要です
@@ -316,6 +317,7 @@ Coil voltage type	コイル電圧の種類
 Coils / Relays	コイル / リレー
 Coils and contacts	コイルと接点
 Coils, valves, lamps, heaters and motors	コイル、バルブ、ランプ、ヒーター、モーター
+Collected files	プロジェクトに取り込んだファイル
 Collision	干渉
 Colour of highlighted objects	強調表示されたオブジェクトの色
 Colour of new objects being placed	配置中の新しいオブジェクトの色
@@ -1009,6 +1011,7 @@ Labeling scheme (default: the scheme selected in the project)	ラベリングス
 Labeling scheme {} comes from standard {}, further down the list than {}	ラベリングスキーム {} は規格 {} からのもので、リストで {} より下にあります
 Lamp voltage	ランプ電圧
 Languages and dictionary	言語と辞書
+Larger than 20 MB	20 MB を超えています
 Last column of the page	ページの最後の列
 Last edited by	最終編集者
 Last inspection	前回の点検
@@ -1271,6 +1274,7 @@ No identifying letter for the device tag.	デバイスタグの識別文字が�
 No known column in the header row	ヘッダー行に既知の列がありません
 No level {}	レベル {} はありません
 No light	光なし
+No link of the project names the file {}	ファイル {} を指すリンクはプロジェクトにありません
 No luminaire of the room shines	部屋の照明器具は点灯していません
 No luminaire {}	照明器具 {} はありません
 No luminaires	照明器具なし
@@ -1349,6 +1353,7 @@ Office	オフィス
 Ohm	オーム
 Ohmmeter	抵抗計
 Oil resistant	耐油性
+On another computer, not looked at	別のコンピューター上、未確認
 One number per connection (shared by its wires)	接続ごとに 1 つの番号（その電線で共通）
 One number per wire (between two connection points)	電線ごとに 1 つの番号（2 つの接続ポイントの間）
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	+24V / 0V の電位、押しボタン、セレクタスイッチ、表示灯、ヒューズを含む1枚の回路図ページ。部品と部品表。
@@ -1394,6 +1399,8 @@ Output signal	出力信号
 Output voltage	出力電圧
 Outputs to	出力先
 Outside	外側
+Outside the folder that may be used	使用できるフォルダーの外
+Outside the project folder	プロジェクトフォルダーの外
 Over the project	プロジェクト全体
 Over the structure: {}	構造ごと: {}
 Overcast sky	曇天
@@ -2181,6 +2188,7 @@ The file is damaged or not a project of Elektroplanung	ファイルが破損し�
 The file is empty	ファイルが空です
 The file is named after client {}, which has no file {}	ファイルはクライアント {} にちなんで命名されていますが、ファイル {} がありません
 The file is no weather file (EPW): its first line does not start with LOCATION	このファイルは気象ファイル(EPW)ではありません: 最初の行が LOCATION で始まっていません
+The file {} is outside the folder that may be used	ファイル {} は使用できるフォルダーの外にあります
 The first column must be Key	最初の列は Key である必要があります
 The first value of a variable has to be a constant	変数の初期値は定数である必要があります
 The folder {} already holds the project {}: a split project needs a folder of its own	フォルダー {} には既にプロジェクト {} があります。分割プロジェクトには専用のフォルダーが必要です
@@ -2985,12 +2993,3 @@ yellow	黄
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
 … {} more rows – see Reports window / CSV export	… ほか {} 行 – レポートウィンドウ / CSV エクスポートを参照
-Collected files	プロジェクトに取り込んだファイル
-No link of the project names the file {}	ファイル {} を指すリンクはプロジェクトにありません
-The file {} is outside the folder that may be used	ファイル {} は使用できるフォルダーの外にあります
-The project has no collected file {}	取り込んだファイル {} はプロジェクトにありません
-A link of the project names the collected file {}	プロジェクトのリンクが取り込んだファイル {} を指しています
-Larger than 20 MB	20 MB を超えています
-Outside the project folder	プロジェクトフォルダーの外
-On another computer, not looked at	別のコンピューター上、未確認
-Outside the folder that may be used	使用できるフォルダーの外

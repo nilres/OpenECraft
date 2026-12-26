@@ -38,6 +38,7 @@ A let line is a variable, not an element	Een let-regel is een variabele, geen el
 A letter code has the letters A to Z only: {}	Een lettercode bevat alleen de letters A tot en met Z: {}
 A level, a sort and an input of a view need a format	Een niveau, een sortering en een invoer van een weergave hebben een formaat nodig
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Een verblindingswaarde-limiet ligt tussen 10 en 40; 0 neemt die van het gebruik
+A link of the project names the collected file {}	Een koppeling van het project noemt het verzamelde bestand {}
 A list of devices outside the pages shows a tag other than the name of its device	Een lijst met apparaten buiten de pagina's toont een andere code dan de naam van zijn apparaat
 A luminaire turns in steps of 90°	Een armatuur draait in stappen van 90°
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
@@ -336,6 +337,7 @@ Coil voltage type	Type spoelspanning
 Coils / Relays	Spoelen / relais
 Coils and contacts	Spoelen en contacten
 Coils, valves, lamps, heaters and motors	Spoelen, ventielen, lampen, verwarmingselementen en motoren
+Collected files	Verzamelde bestanden
 Collision	Botsing
 Colour of highlighted objects	Kleur van gemarkeerde objecten
 Colour of new objects being placed	Kleur van nieuwe objecten tijdens het plaatsen
@@ -1055,6 +1057,7 @@ Labeling scheme (default: the scheme selected in the project)	Markeringsschema (
 Labeling scheme {} comes from standard {}, further down the list than {}	Markeringsschema {} komt uit norm {}, verder omlaag in de lijst dan {}
 Lamp voltage	Lampspanning
 Languages and dictionary	Talen en woordenboek
+Larger than 20 MB	Groter dan 20 MB
 Last column of the page	Laatste kolom van de pagina
 Last edited by	Laatst bewerkt door
 Last inspection	Laatste keuring
@@ -1321,6 +1324,7 @@ No identifying letter for the device tag.	Geen kenletter voor de apparaataanduid
 No known column in the header row	Geen bekende kolom in de koprij
 No level {}	Geen niveau {}
 No light	Geen licht
+No link of the project names the file {}	Geen koppeling van het project noemt het bestand {}
 No luminaire of the room shines	Geen armatuur van de ruimte brandt
 No luminaire {}	Geen armatuur {}
 No luminaires	Geen armaturen
@@ -1408,6 +1412,7 @@ Office	Kantoor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oliebestendig
+On another computer, not looked at	Op een andere computer, niet bekeken
 One number per connection (shared by its wires)	Eén nummer per verbinding (gedeeld door haar draden)
 One number per wire (between two connection points)	Eén nummer per draad (tussen twee aansluitpunten)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Eén schemapagina met de potentialen +24V / 0V, drukknoppen, een keuzeschakelaar, signaallampen en een zekering; artikelen en stuklijst.
@@ -1455,6 +1460,8 @@ Output voltage	Uitgangsspanning
 Outputs to	Uitgangen naar
 Outside	Buiten
 Outside of wall {}	Buitenzijde van muur {}
+Outside the folder that may be used	Buiten de map die gebruikt mag worden
+Outside the project folder	Buiten de projectmap
 Outside wall	Buitenmuur
 Over the project	Over het project
 Over the structure: {}	Over de structuur: {}
@@ -2263,6 +2270,7 @@ The file is damaged or not a project of Elektroplanung	Het bestand is beschadigd
 The file is empty	Het bestand is leeg
 The file is named after client {}, which has no file {}	Het bestand is genoemd naar client {}, die geen bestand {} heeft
 The file is no weather file (EPW): its first line does not start with LOCATION	Het bestand is geen weerbestand (EPW): zijn eerste regel begint niet met LOCATION
+The file {} is outside the folder that may be used	Het bestand {} ligt buiten de map die gebruikt mag worden
 The first column must be Key	De eerste kolom moet Key zijn
 The first value of a variable has to be a constant	De beginwaarde van een variabele moet een constante zijn
 The folder {} already holds the project {}: a split project needs a folder of its own	De map {} bevat al het project {}: een gesplitst project heeft een eigen map nodig
@@ -3103,12 +3111,3 @@ yellow	geel
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
 … {} more rows – see Reports window / CSV export	… nog {} rijen – zie venster Rapporten / CSV-export
-Collected files	Verzamelde bestanden
-No link of the project names the file {}	Geen koppeling van het project noemt het bestand {}
-The file {} is outside the folder that may be used	Het bestand {} ligt buiten de map die gebruikt mag worden
-The project has no collected file {}	Het project heeft geen verzameld bestand {}
-A link of the project names the collected file {}	Een koppeling van het project noemt het verzamelde bestand {}
-Larger than 20 MB	Groter dan 20 MB
-Outside the project folder	Buiten de projectmap
-On another computer, not looked at	Op een andere computer, niet bekeken
-Outside the folder that may be used	Buiten de map die gebruikt mag worden

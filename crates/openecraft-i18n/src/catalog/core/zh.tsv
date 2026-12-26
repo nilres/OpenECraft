@@ -35,6 +35,7 @@ A let line is a variable, not an element	let 行是变量，不是元素
 A letter code has the letters A to Z only: {}	字母代码只能包含字母 A 到 Z：{}
 A level, a sort and an input of a view need a format	视图的级别、排序和输入需要格式
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	眩光评级的限值介于 10 和 40 之间；0 采用用途的值
+A link of the project names the collected file {}	项目中的链接指向已收集的文件 {}
 A list of devices outside the pages shows a tag other than the name of its device	页面之外的设备列表显示的标识符与其设备名称不同
 A luminaire turns in steps of 90°	灯具以 90° 为步长旋转
 A name expected at the end of the program	程序末尾应有一个名称
@@ -313,6 +314,7 @@ Coil voltage type	线圈电压类型
 Coils / Relays	线圈 / 继电器
 Coils and contacts	线圈和触点
 Coils, valves, lamps, heaters and motors	线圈、阀、指示灯、加热器和电机
+Collected files	已收集的文件
 Collision	碰撞
 Colour of highlighted objects	突出显示的对象的颜色
 Colour of new objects being placed	正在放置的新对象的颜色
@@ -992,6 +994,7 @@ Labeling scheme (default: the scheme selected in the project)	标记方案（默
 Labeling scheme {} comes from standard {}, further down the list than {}	标记方案 {} 来自标准 {}，在列表中位于 {} 之后
 Lamp voltage	灯电压
 Languages and dictionary	语言和词典
+Larger than 20 MB	大于 20 MB
 Last column of the page	页面的最后一列
 Last edited by	上次编辑者
 Last inspection	上次检验
@@ -1249,6 +1252,7 @@ No identifying letter for the device tag.	设备标识符没有标识字母。
 No known column in the header row	标题行中没有已知列
 No level {}	没有楼层 {}
 No light	无光
+No link of the project names the file {}	项目中没有链接指向文件 {}
 No luminaire of the room shines	房间的灯具均不发光
 No luminaire {}	没有灯具 {}
 No luminaires	无灯具
@@ -1327,6 +1331,7 @@ Office	办公室
 Ohm	欧姆
 Ohmmeter	欧姆表
 Oil resistant	耐油
+On another computer, not looked at	在另一台计算机上，未查看
 One number per connection (shared by its wires)	每个连接一个编号（其导线共用）
 One number per wire (between two connection points)	每根导线一个编号（两个连接点之间）
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	一页原理图，包含 +24V / 0V 电位、按钮、选择开关、指示灯和熔断器；部件和物料清单。
@@ -1372,6 +1377,8 @@ Output signal	输出信号
 Output voltage	输出电压
 Outputs to	输出至
 Outside	超出范围
+Outside the folder that may be used	在允许使用的文件夹之外
+Outside the project folder	在项目文件夹之外
 Over the project	整个项目
 Over the structure: {}	按结构：{}
 Overcast sky	阴天天空
@@ -2155,6 +2162,7 @@ The file is damaged or not a project of Elektroplanung	文件已损坏或不是 
 The file is empty	文件为空
 The file is named after client {}, which has no file {}	文件以客户端 {} 命名，但该客户端没有文件 {}
 The file is no weather file (EPW): its first line does not start with LOCATION	该文件不是气象文件 (EPW)：其第一行不以 LOCATION 开头
+The file {} is outside the folder that may be used	文件 {} 位于允许使用的文件夹之外
 The first column must be Key	第一列必须是 Key
 The first value of a variable has to be a constant	变量的初始值必须是常量
 The folder {} already holds the project {}: a split project needs a folder of its own	文件夹 {} 已包含项目 {}：拆分项目需要单独的文件夹
@@ -2955,12 +2963,3 @@ yellow	黄色
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
 … {} more rows – see Reports window / CSV export	… 还有 {} 行 – 请参阅报表窗口 / CSV 导出
-Collected files	已收集的文件
-No link of the project names the file {}	项目中没有链接指向文件 {}
-The file {} is outside the folder that may be used	文件 {} 位于允许使用的文件夹之外
-The project has no collected file {}	项目中没有已收集的文件 {}
-A link of the project names the collected file {}	项目中的链接指向已收集的文件 {}
-Larger than 20 MB	大于 20 MB
-Outside the project folder	在项目文件夹之外
-On another computer, not looked at	在另一台计算机上，未查看
-Outside the folder that may be used	在允许使用的文件夹之外
