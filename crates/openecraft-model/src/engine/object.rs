@@ -576,10 +576,7 @@ impl TypedOp {
         }
     }
 
-    /// Whether the op only marks a value as given automatically: its counter, if it has one, stays where it is.
-    pub fn is_mark(&self) -> bool {
-        matches!(self, TypedOp::Allocate { before, after, .. } if before == after)
-    }
+
 
     /// Whether the op sets the pages, the device rows or the parts whole (what [`super::diff`]
     /// falls back to where ids repeat): a typed command never needs it.
@@ -594,6 +591,11 @@ impl TypedOp {
             o => p.pages.iter().find(|pg| pg.id == parent).map_or(0, |pg| count(pg, o.kind())),
         };
         TypedOp::Create { at: Place { parent, index }, object }
+    }
+
+    /// Whether the op only marks a value as given automatically: its counter, if it has one, stays where it is.
+    pub fn is_mark(&self) -> bool {
+        matches!(self, TypedOp::Allocate { before, after, .. } if before == after)
     }
 
     /// The op that deletes object `id`; `None` when there is none.
