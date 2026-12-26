@@ -886,6 +886,7 @@ The plugin Sheets is switched off	Плагін «Аркуші» вимкнено
 The plugin of the lighting calculation is switched off	Плагін розрахунку освітлення вимкнено
 The project changed: the simulation starts at rest again	Проєкт змінено: симуляція знову починається зі стану спокою
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
+The project has no collected file {}	У проєкті немає зібраного файлу {}
 The project is in no commit yet	Проєкту ще немає в жодному коміті
 The project is not a project folder or split project	Проєкт не є ні текою проєкту, ні розділеним проєктом
 The project name is empty	Назва проєкту порожня

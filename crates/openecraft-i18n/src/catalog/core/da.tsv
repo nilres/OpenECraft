@@ -39,6 +39,7 @@ A let line is a variable, not an element	En let-linje er en variabel, ikke et el
 A letter code has the letters A to Z only: {}	En bogstavkode har kun bogstaverne A til Z: {}
 A level, a sort and an input of a view need a format	Et niveau, en sortering og et input i en visning skal have et format
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	En grænse for blændingsvurderingen ligger mellem 10 og 40; 0 bruger den for anvendelsen
+A link of the project names the collected file {}	Et link i projektet nævner den indsamlede fil {}
 A list of devices outside the pages shows a tag other than the name of its device	En liste over enheder uden for siderne viser en anden betegnelse end navnet på sin enhed
 A luminaire turns in steps of 90°	En armatur drejes i trin på 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En fletning, rebase eller cherry-pick er i gang: afbryd den først (git merge --abort, git rebase --abort eller git cherry-pick --abort), og kør derefter resolve_client_clash
@@ -341,6 +342,7 @@ Coil voltage type	Spolespændingstype
 Coils / Relays	Spoler / relæer
 Coils and contacts	Spoler og kontakter
 Coils, valves, lamps, heaters and motors	Spoler, ventiler, lamper, varmelegemer og motorer
+Collected files	Indsamlede filer
 Collision	Kollision
 Colour of highlighted objects	Farve på fremhævede objekter
 Colour of new objects being placed	Farve på nye objekter, der placeres
@@ -1066,6 +1068,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	Mærkni
 Labeling schemes	Mærkningsskemaer
 Lamp voltage	Lampespænding
 Languages and dictionary	Sprog og ordbog
+Larger than 20 MB	Større end 20 MB
 Last column of the page	Sidens sidste kolonne
 Last edited by	Senest redigeret af
 Last inspection	Seneste inspektion
@@ -1334,6 +1337,7 @@ No identifying letter for the device tag.	Intet kendebogstav til enhedsmærkning
 No known column in the header row	Ingen kendt kolonne i overskriftsrækken
 No level {}	Intet niveau {}
 No light	Intet lys
+No link of the project names the file {}	Intet link i projektet nævner filen {}
 No luminaire of the room shines	Ingen armatur i rummet lyser
 No luminaire {}	Ingen armatur {}
 No luminaires	Ingen armaturer
@@ -1386,6 +1390,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	Ikke en ledningsfarvek
 Not actuated	Ikke aktiveret
 Not an Excel workbook (.xlsx)	Ikke en Excel-projektmappe (.xlsx)
 Not connected	Ikke tilsluttet
+Not found	Ikke fundet
 Not in the single-line diagram	Ikke i enstregsdiagrammet
 Not of the form the reader takes: {}	Ikke i den form, som læseren tager imod: {}
 Not reached	Ikke nået
@@ -1422,6 +1427,7 @@ Office	Kontor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oliebestandig
+On another computer, not looked at	På en anden computer, ikke undersøgt
 One number per connection (shared by its wires)	Ét nummer pr. forbindelse (fælles for dens ledninger)
 One number per wire (between two connection points)	Ét nummer pr. ledning (mellem to tilslutningspunkter)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Én diagramside med potentialerne +24V / 0V, trykknapper, en vælger, lamper og en sikring; artikler og styklisten.
@@ -1469,6 +1475,8 @@ Output voltage	Udgangsspænding
 Outputs to	Udgange til
 Outside	Udenfor
 Outside of wall {}	Ydersiden af væg {}
+Outside the folder that may be used	Uden for den mappe, der må bruges
+Outside the project folder	Uden for projektmappen
 Outside wall	Ydervæg
 Over the project	Over projektet
 Over the structure: {}	Over strukturen: {}
@@ -2285,6 +2293,7 @@ The file is damaged or not a project of Elektroplanung	Filen er beskadiget eller
 The file is empty	Filen er tom
 The file is named after client {}, which has no file {}	Filen er opkaldt efter klient {}, som ikke har filen {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Filen er ikke en vejrfil (EPW): dens første linje begynder ikke med LOCATION
+The file {} is outside the folder that may be used	Filen {} ligger uden for den mappe, der må bruges
 The first column must be Key	Den første kolonne skal være Key
 The first value of a variable has to be a constant	En variabels startværdi skal være en konstant
 The folder {} already holds the project {}: a split project needs a folder of its own	Mappen {} indeholder allerede projektet {}: et opdelt projekt skal have sin egen mappe

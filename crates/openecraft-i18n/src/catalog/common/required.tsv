@@ -1003,6 +1003,7 @@ The plugin Sheets is switched off	Das Plugin Blätter ist ausgeschaltet	Le plugi
 The plugin of the lighting calculation is switched off	Das Plugin der Beleuchtungsberechnung ist ausgeschaltet	Le plugin du calcul d'éclairage est désactivé	El plugin del cálculo de iluminación está desactivado
 The project changed: the simulation starts at rest again	Das Projekt wurde geändert: Die Simulation beginnt wieder im Ruhezustand	Le projet a changé : la simulation reprend au repos	El proyecto ha cambiado: la simulación vuelve a empezar en reposo
 The project has no circuits fed from the mains	Das Projekt hat keine aus dem Netz gespeisten Stromkreise	Le projet n'a aucun circuit alimenté par le réseau	El proyecto no tiene circuitos alimentados desde la red
+The project has no collected file {}	Das Projekt hat keine gesammelte Datei {}	Le projet n'a pas de fichier collecté {}	El proyecto no tiene ningún archivo recopilado {}
 The project is in no commit yet	Das Projekt ist noch in keinem Commit	Le projet n'est encore dans aucun commit	El proyecto aún no está en ningún commit
 The project is not a project folder or split project	Das Projekt ist weder ein Projektordner noch ein geteiltes Projekt	Le projet n'est ni un dossier de projet ni un projet fractionné	El proyecto no es una carpeta de proyecto ni un proyecto dividido
 The project name is empty	Der Projektname ist leer	Le nom du projet est vide	El nombre del proyecto está vacío

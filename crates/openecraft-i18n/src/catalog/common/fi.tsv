@@ -970,6 +970,7 @@ The plugin Sheets is switched off	Liitännäinen Arkit on poistettu käytöstä
 The plugin of the lighting calculation is switched off	Valaistuslaskennan laajennus on poistettu käytöstä
 The project changed: the simulation starts at rest again	Projekti muuttui: simulaatio alkaa uudelleen lepotilasta
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
+The project has no collected file {}	Projektissa ei ole koottua tiedostoa {}
 The project is in no commit yet	Projekti ei ole vielä missään commitissa
 The project is not a project folder or split project	Projekti ei ole projektikansio eikä jaettu projekti
 The project name is empty	Projektin nimi on tyhjä

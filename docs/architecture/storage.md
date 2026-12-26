@@ -893,8 +893,13 @@ ID of an item counts as a reference, followed from item to item; an item mention
 whose use the project records (`JUDGED`); items used by hand (`BY_HAND`: page templates, 3D macros, scripts, report and
 view definitions, report forms, import schemes, export profiles) and those in place of a built-in one stay and are named.
 What a revision shows stays and is listed, and the items of the other standards are not touched. Not built yet: the
-filter by structure and the planning data of compress, synchronising (3.4), collecting referenced files (#1777), the
+filter by structure and the planning data of compress, synchronising (3.4), the
 journal fold and the history entry (3.26); the editor's window offers all four.
+Collected files (#1799): a plain file put into `documents/` would be in no archive or copy, and a save may remove it. So
+the project holds them, `Project::collected_files` (`openecraft_core::collected_files`), written to `documents/` by
+their hash like every embedded document, and a link names one: `document:<name>`, read through that list, also where
+there is no folder. The tool `collect_referenced_files` reads the disk, the command `embed_referenced_files` changes the
+project. The editor does not offer it yet.
 
 ## Backups and integrity
 

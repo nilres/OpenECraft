@@ -81,6 +81,7 @@ pub enum Section {
     PageTypes,
     Scripts,
     NumberingSchemes,
+    CollectedFiles,
     Records,
     Layers,
     Workflow,
@@ -88,7 +89,7 @@ pub enum Section {
 }
 
 impl Section {
-    const ALL: [Section; 22] = [
+    const ALL: [Section; 23] = [
         Section::Info,
         Section::WireNumbering,
         Section::Wires,
@@ -107,6 +108,7 @@ impl Section {
         Section::PageTypes,
         Section::Scripts,
         Section::NumberingSchemes,
+        Section::CollectedFiles,
         Section::Records,
         Section::Layers,
         Section::Workflow,
@@ -133,6 +135,7 @@ impl Section {
             Section::PageTypes => tr("Page types"),
             Section::Scripts => tr("Stored scripts"),
             Section::NumberingSchemes => tr("Numbering schemes of the library items"),
+            Section::CollectedFiles => tr("Collected files"),
             Section::Records => tr("Records of plugins"),
             Section::Layers => tr("Layers"),
             Section::Workflow => tr("Approvers"),
@@ -161,6 +164,7 @@ impl Section {
             Section::PageTypes => a.page_types == b.page_types,
             Section::Scripts => a.scripts == b.scripts,
             Section::NumberingSchemes => a.numbering_schemes == b.numbering_schemes,
+            Section::CollectedFiles => a.collected_files == b.collected_files,
             Section::Records => a.record_kinds == b.record_kinds && a.records == b.records,
             Section::Layers => a.layers == b.layers && a.line_types == b.line_types && a.default_layers == b.default_layers,
             Section::Workflow => a.workflow == b.workflow,
@@ -268,6 +272,7 @@ impl Section {
             Section::PageTypes => to.page_types = from.page_types.clone(),
             Section::Scripts => to.scripts = from.scripts.clone(),
             Section::NumberingSchemes => to.numbering_schemes = from.numbering_schemes.clone(),
+            Section::CollectedFiles => to.collected_files = from.collected_files.clone(),
             Section::Records => {
                 to.record_kinds = from.record_kinds.clone();
                 // `from` may be another project, whose ids name other objects here.

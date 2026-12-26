@@ -39,6 +39,7 @@ A let line is a variable, not an element	Egy let sor változó, nem elem
 A letter code has the letters A to Z only: {}	A betűkód csak A és Z közötti betűkből állhat: {}
 A level, a sort and an input of a view need a format	Egy nézet szintjéhez, rendezéséhez és beviteléhez formátum kell
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	A káprázási érték határa 10 és 40 között van; a 0 a használat értékét veszi
+A link of the project names the collected file {}	A projekt egyik hivatkozása megnevezi ezt az összegyűjtött fájlt: {}
 A list of devices outside the pages shows a tag other than the name of its device	Az oldalakon kívüli készüléklista a készüléke nevétől eltérő azonosítót mutat
 A luminaire turns in steps of 90°	A lámpatest 90°-os lépésekben forog
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Egyesítés, rebase vagy cherry-pick van folyamatban: előbb szakítsa meg (git merge --abort, git rebase --abort vagy git cherry-pick --abort), majd futtassa a resolve_client_clash parancsot
@@ -340,6 +341,7 @@ Coil voltage type	Tekercsfeszültség fajtája
 Coils / Relays	Tekercsek / relék
 Coils and contacts	Tekercsek és érintkezők
 Coils, valves, lamps, heaters and motors	Tekercsek, szelepek, jelzőlámpák, fűtőtestek és motorok
+Collected files	Összegyűjtött fájlok
 Collision	Ütközés
 Colour of highlighted objects	A kiemelt objektumok színe
 Colour of new objects being placed	Az elhelyezés alatt álló új objektumok színe
@@ -1065,6 +1067,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	A(z) {}
 Labeling schemes	Feliratozási sémák
 Lamp voltage	Lámpafeszültség
 Languages and dictionary	Nyelvek és szótár
+Larger than 20 MB	Nagyobb, mint 20 MB
 Last column of the page	Az oldal utolsó oszlopa
 Last edited by	Utoljára szerkesztette
 Last inspection	Utolsó felülvizsgálat
@@ -1332,6 +1335,7 @@ No identifying letter for the device tag.	Nincs kódbetű a készülékazonosít
 No known column in the header row	A fejlécsorban nincs ismert oszlop
 No level {}	Nincs ilyen szint: {}
 No light	Nincs fény
+No link of the project names the file {}	A projekt egyik hivatkozása sem nevezi meg ezt a fájlt: {}
 No luminaire of the room shines	A helyiség egyetlen lámpatestje sem világít
 No luminaire {}	Nincs ilyen lámpatest: {}
 No luminaires	Nincsenek lámpatestek
@@ -1384,6 +1388,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	Nem érszínkód: {} (
 Not actuated	Nincs működtetve
 Not an Excel workbook (.xlsx)	Nem Excel-munkafüzet (.xlsx)
 Not connected	Nincs bekötve
+Not found	Nem található
 Not in the single-line diagram	Nincs az egyvonalas rajzon
 Not of the form the reader takes: {}	Nem az olvasó által elfogadott formájú: {}
 Not reached	Nincs elérve
@@ -1420,6 +1425,7 @@ Office	Iroda
 Ohm	Ohm
 Ohmmeter	Ellenállásmérő
 Oil resistant	Olajálló
+On another computer, not looked at	Másik számítógépen, nem vizsgálva
 One number per connection (shared by its wires)	Összeköttetésenként egy szám (közös a vezetékeinek)
 One number per wire (between two connection points)	Vezetékenként egy szám (két csatlakozási pont között)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	Egy kapcsolási rajz oldal +24V / 0V potenciálokkal, nyomógombokkal, választókapcsolóval, jelzőlámpákkal és biztosítóval; alkatrészek és anyagjegyzék.
@@ -1467,6 +1473,8 @@ Output voltage	Kimeneti feszültség
 Outputs to	Kimenetek ide
 Outside	Kívül
 Outside of wall {}	{}. fal külső oldala
+Outside the folder that may be used	A használható mappán kívül
+Outside the project folder	A projektmappán kívül
 Outside wall	Külső fal
 Over the project	A teljes projektben
 Over the structure: {}	Struktúra szerint: {}
@@ -2282,6 +2290,7 @@ The file is damaged or not a project of Elektroplanung	A fájl sérült, vagy ne
 The file is empty	A fájl üres
 The file is named after client {}, which has no file {}	A fájl a(z) {} kliensről kapta a nevét, amelynek nincs {} fájlja
 The file is no weather file (EPW): its first line does not start with LOCATION	A fájl nem időjárási fájl (EPW): az első sora nem LOCATION-nel kezdődik
+The file {} is outside the folder that may be used	A fájl a használható mappán kívül van: {}
 The first column must be Key	Az első oszlopnak Key-nek kell lennie
 The first value of a variable has to be a constant	A változó kezdőértékének konstansnak kell lennie
 The folder {} already holds the project {}: a split project needs a folder of its own	A(z) {} mappa már tartalmazza a(z) {} projektet: a felosztott projektnek saját mappa kell

@@ -39,6 +39,7 @@ A let line is a variable, not an element	En let-rad är en variabel, inte ett el
 A letter code has the letters A to Z only: {}	En bokstavskod har bara bokstäverna A till Z: {}
 A level, a sort and an input of a view need a format	En nivå, en sortering och en inmatning i en vy behöver ett format
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Ett gränsvärde för bländningsvärderingen ligger mellan 10 och 40; 0 tar det för användningen
+A link of the project names the collected file {}	En länk i projektet anger den insamlade filen {}
 A list of devices outside the pages shows a tag other than the name of its device	En lista över apparater utanför sidorna visar en annan beteckning än namnet på sin apparat
 A luminaire turns in steps of 90°	En armatur vrids i steg om 90°
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En sammanslagning, rebase eller cherry-pick pågår: avbryt den först (git merge --abort, git rebase --abort eller git cherry-pick --abort) och kör sedan resolve_client_clash
@@ -341,6 +342,7 @@ Coil voltage type	Typ av spolspänning
 Coils / Relays	Spolar / reläer
 Coils and contacts	Spolar och kontakter
 Coils, valves, lamps, heaters and motors	Spolar, ventiler, lampor, värmare och motorer
+Collected files	Insamlade filer
 Collision	Kollision
 Colour of highlighted objects	Färg på framhävda objekt
 Colour of new objects being placed	Färg på nya objekt som placeras
@@ -1066,6 +1068,7 @@ Labeling scheme {} comes from standard {}, further down the list than {}	Märkni
 Labeling schemes	Märkscheman
 Lamp voltage	Lampspänning
 Languages and dictionary	Språk och ordlista
+Larger than 20 MB	Större än 20 MB
 Last column of the page	Sidans sista kolumn
 Last edited by	Senast redigerad av
 Last inspection	Senaste besiktning
@@ -1334,6 +1337,7 @@ No identifying letter for the device tag.	Ingen kodbokstav för apparatbetecknin
 No known column in the header row	Ingen känd kolumn i rubrikraden
 No level {}	Ingen nivå {}
 No light	Inget ljus
+No link of the project names the file {}	Ingen länk i projektet anger filen {}
 No luminaire of the room shines	Ingen armatur i rummet lyser
 No luminaire {}	Ingen armatur {}
 No luminaires	Inga armaturer
@@ -1386,6 +1390,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	Ingen ledarfärgskod: 
 Not actuated	Opåverkad
 Not an Excel workbook (.xlsx)	Inte en Excel-arbetsbok (.xlsx)
 Not connected	Inte ansluten
+Not found	Hittades inte
 Not in the single-line diagram	Inte i enlinjeschemat
 Not of the form the reader takes: {}	Inte i den form som läsaren tar emot: {}
 Not reached	Ej uppnådd
@@ -1422,6 +1427,7 @@ Office	Kontor
 Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oljebeständig
+On another computer, not looked at	På en annan dator, inte undersökt
 One number per connection (shared by its wires)	Ett nummer per förbindelse (gemensamt för dess ledningar)
 One number per wire (between two connection points)	Ett nummer per ledning (mellan två anslutningspunkter)
 One schematic page with +24V / 0V potentials, push buttons, a selector switch, lamps and a fuse; parts and the bill of materials.	En schemasida med potentialerna +24V / 0V, tryckknappar, en väljare, lampor och en säkring; artiklar och stycklista.
@@ -1469,6 +1475,8 @@ Output voltage	Utgångsspänning
 Outputs to	Utgångar till
 Outside	Utanför
 Outside of wall {}	Utsidan av vägg {}
+Outside the folder that may be used	Utanför den mapp som får användas
+Outside the project folder	Utanför projektmappen
 Outside wall	Yttervägg
 Over the project	Över projektet
 Over the structure: {}	Över strukturen: {}
@@ -2285,6 +2293,7 @@ The file is damaged or not a project of Elektroplanung	Filen är skadad eller in
 The file is empty	Filen är tom
 The file is named after client {}, which has no file {}	Filen är namngiven efter klient {}, som saknar filen {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Filen är ingen väderfil (EPW): dess första rad börjar inte med LOCATION
+The file {} is outside the folder that may be used	Filen {} ligger utanför den mapp som får användas
 The first column must be Key	Den första kolumnen måste vara Key
 The first value of a variable has to be a constant	Startvärdet för en variabel måste vara en konstant
 The folder {} already holds the project {}: a split project needs a folder of its own	Mappen {} innehåller redan projektet {}: ett delat projekt behöver en egen mapp

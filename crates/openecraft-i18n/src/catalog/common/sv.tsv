@@ -886,6 +886,7 @@ The plugin Sheets is switched off	Tillägget Blad är avstängt
 The plugin of the lighting calculation is switched off	Pluginet för belysningsberäkningen är avstängt
 The project changed: the simulation starts at rest again	Projektet har ändrats: simuleringen börjar om i vila
 The project has no circuits fed from the mains	Projektet har inga kretsar som matas från nätet
+The project has no collected file {}	Projektet har ingen insamlad fil {}
 The project is in no commit yet	Projektet finns inte i någon commit än
 The project is not a project folder or split project	Projektet är varken en projektmapp eller ett delat projekt
 The project name is empty	Projektnamnet är tomt

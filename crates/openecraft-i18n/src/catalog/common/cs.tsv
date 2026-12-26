@@ -886,6 +886,7 @@ The plugin Sheets is switched off	Zásuvný modul Listy je vypnutý
 The plugin of the lighting calculation is switched off	Plugin výpočtu osvětlení je vypnutý
 The project changed: the simulation starts at rest again	Projekt se změnil: simulace začíná znovu v klidu
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
+The project has no collected file {}	Projekt nemá shromážděný soubor {}
 The project is in no commit yet	Projekt zatím není v žádném commitu
 The project is not a project folder or split project	Projekt není ani složka projektu, ani dělený projekt
 The project name is empty	Název projektu je prázdný

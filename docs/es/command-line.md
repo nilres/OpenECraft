@@ -387,6 +387,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   limita a estos tipos. Cualquier texto del proyecto que menciona un elemento lo conserva, y
   también una revisión (`kept_for_revisions`). Los elementos que se usan a mano, como las
   plantillas de página, las macros 3D y los scripts, se quedan y se nombran (`not_judged`).
+  `collect_referenced_files` lista los archivos que enlaces de textos, propiedades y
+  artículos nombran por una ruta, con su tamaño; `--dry_run false` incorpora los de la carpeta del proyecto al proyecto,
+  para que los archivos comprimidos, las copias de seguridad y las copias los contengan, y cambia los enlaces a
+  `document:<name>` en un solo paso de deshacer. Un archivo fuera de la carpeta del proyecto, en otro ordenador o de más
+  de 20 MB solo se incorpora si `--files "<path>;<path>"` lo nombra. Los originales se quedan. `list_referenced_files`
+  lista lo que contiene el proyecto, `export_collected_file --name manual.pdf --path out.pdf` vuelve a escribir un
+  archivo, y `remove_collected_file` elimina uno que ya ningún enlace nombra.
   `reorganize_project` guarda una copia de la carpeta
   de proyecto a su lado (`<folder>.reorganized-<date>.bak`), reescribe cada archivo con la
   organización y el formato actuales, elimina los archivos de páginas y registros que el
