@@ -1345,7 +1345,7 @@ Number of sheets	シート数
 Number of switch positions	切替位置の数
 Number of symbols	シンボル数
 Number of undo steps	元に戻す手順の数
-Numbering schemes of the revision index	改訂番号の採番スキーム
+Numbering schemes of the revision index	リビジョン番号の番号体系
 Numbering schemes of the library items	ライブラリ項目の番号体系
 Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
@@ -1789,7 +1789,7 @@ Results	結果
 Return / exhaust line	戻り / 排気ライン
 Revision overview (changes)	リビジョン概要 (変更)
 Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	このエクスポートで変更をマークするリビジョンスタイル（名前）。空：組み込みスタイル（既定：プロジェクトの選択）
-Revision styles	改訂スタイル
+Revision styles	リビジョンスタイル
 Revision table: author of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの作成者（2: その前 …）
 Revision table: date of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの日付（2: その前 …）
 Revision table: description of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの説明（2: その前 …）
