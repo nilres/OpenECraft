@@ -221,16 +221,17 @@ fn control_points_are_set_on_surfaces_in_the_3d_view() {
     b.ui.choose_tool(Tool::RouteByHand);
     assert_eq!(b.ui.view, View::ThreeD);
     b.click(pos2(430.0, 600.0));
-    let p = b.points(CABLE);
+    let own = |b: &Bench| b.points(CABLE).into_iter().filter(|p| !b.ui.hand.kept.contains(p)).collect::<Vec<_>>();
+    let p = own(&b);
     assert_eq!(p.len(), 1, "{}", b.ui.status);
     assert!(p[0].on.is_some(), "{p:?}");
     b.click(pos2(560.0, 640.0));
-    assert_eq!(b.points(CABLE).len(), 2);
+    assert_eq!(own(&b).len(), 2);
     b.frame(vec![egui::Event::PointerMoved(pos2(500.0, 520.0))]);
     let it = b.an.routing.item(CABLE).unwrap();
-    assert!(it.routed() && it.controls.len() == 2, "{:?}", it.control_error);
+    assert!(it.routed() && it.controls.len() == b.points(CABLE).len(), "{:?} {:?}", it.control_error, b.points(CABLE));
     // On the grid of the enclosure, whatever pixel was clicked.
-    for q in b.points(CABLE) {
+    for q in own(&b) {
         let at = panel::face_point(&b.prj.layout.enclosures[0], Face::Plate, q.at);
         assert_eq!(q.on, Some(Surface::Face(Face::Plate)));
         assert!((0..2).all(|k| (at[k] / 2.0 - (at[k] / 2.0).round()).abs() < 1e-2), "{at:?}");
@@ -340,14 +341,40 @@ fn a_wire_to_the_door_is_laid_on_the_open_door() {
     b.click(first);
     b.click(second);
     let near = |p: &ControlPoint, x: f32, y: f32| p.on_door() && (p.at[0] - x).abs() < 8.0 && (p.at[1] - y).abs() < 8.0;
+    // Among the points that keep the rest of its way.
     let p = b.points(DOOR);
-    assert!(p.len() == 2 && near(&p[0], 250.0, 500.0) && near(&p[1], 100.0, 500.0), "{} {p:?}", b.ui.status);
+    let n = p.iter().position(|p| near(p, 250.0, 500.0)).unwrap_or_else(|| panic!("{} {p:?}", b.ui.status));
+    assert!(near(&p[n + 1], 100.0, 500.0), "{} {p:?}", b.ui.status);
     let it = b.an.routing.item(DOOR).unwrap();
-    assert!(it.controls.len() == 2 && it.control_error.is_none(), "{:?}", it.control_error);
+    assert!(it.controls.len() == p.len() && it.control_error.is_none(), "{:?}", it.control_error);
     // Dragged it stays on the door.
     b.key(Key::Enter, false);
-    let from = b.ui.handles_3d.iter().find(|h| h.1.index == 0).unwrap().0;
+    let from = b.ui.handles_3d.iter().find(|h| h.1.index == n).unwrap().0;
     b.drag(from, to);
-    let p = b.points(DOOR);
-    assert!(p.len() == 2 && near(&p[0], 250.0, 620.0), "{} {p:?}", b.ui.status);
+    let q = b.points(DOOR);
+    assert!(q.len() == p.len() && near(&q[n], 250.0, 620.0), "{} {q:?}", b.ui.status);
+}
+
+#[test]
+fn control_points_on_the_door_are_not_moved_on_the_plate() {
+    let mut b = Bench::new(View::Front);
+    let key = "-S3:14|-Q1:21";
+    let e = b.prj.layout.enclosures[0].id;
+    let points = [[300.0, 580.0, 0.0], [90.0, 580.0, 0.0]].map(|at| ControlPoint { enclosure: e, at, on: Some(Surface::Face(Face::Door)), ..Default::default() });
+    manual::lay(&mut b.prj, &b.an.routing, key, points.to_vec(), false).unwrap();
+    b.route();
+    b.ui.select_key(&b.an, key);
+    b.frame(vec![]);
+    let handles = b.ui.control_handles(&b.prj, &b.an);
+    assert!(handles.len() == 2 && handles.iter().all(|h| h.leaf == Some(0)) && b.ui.handles_2d(&b.prj, &b.an, 0).is_empty());
+    let pos = panel::positions(&b.prj.layout);
+    let q = routing_ui::face_xy(&b.prj, &pos, 0, Face::Plate, handles[0].at);
+    let at = b.plate(q.x, q.y);
+    b.drag(at, at + vec2(60.0, 30.0));
+    assert_eq!(b.points(key), points);
+    // One in the cabinet is, as before.
+    b.ui.select_key(&b.an, LEAD);
+    b.ui.choose_tool(Tool::RouteByHand);
+    b.click(b.plate(140.0, 460.0));
+    assert_eq!(b.ui.handles_2d(&b.prj, &b.an, 0).len(), 1);
 }
