@@ -954,7 +954,7 @@ impl Project {
             pg.values.retain(|k, _| !gone(k));
             pg.symbols.iter_mut().for_each(|s| s.values.retain(|k, _| !gone(k)));
         });
-        self.devices.values_mut().for_each(|d| d.values.retain(|k, _| !gone(k)));
+        self.devices.update(|_, d| d.values.retain(|k, _| !gone(k)));
         self.cables.iter_mut().for_each(|c| c.values.retain(|k, _| !gone(k)));
         moved
     }
@@ -1116,7 +1116,7 @@ pub fn remove_disallowed_values(prj: &mut Project) -> usize {
         prj.whole_pages_mut().for_each(|pg| pg.values.edit(purge));
         prj.each_symbol_mut(&mut |s| s.values.edit(purge));
         prj.whole_pages_mut().flat_map(|pg| pg.regions.iter_mut()).for_each(|r| purge(&mut r.values));
-        prj.devices.values_mut().for_each(|d| purge(&mut d.values));
+        prj.devices.update(|_, d| purge(&mut d.values));
         prj.cables.iter_mut().for_each(|c| purge(&mut c.values));
     }
     found.iter().map(|(.., n)| n).sum()
@@ -1144,7 +1144,7 @@ pub fn undefine(prj: &mut Project, key: &str) -> Result<usize, String> {
     purge(&mut prj.property_db.project_defaults);
     prj.whole_pages_mut().for_each(|pg| pg.values.edit(&mut purge));
     prj.each_symbol_mut(&mut |s| s.values.edit(&mut purge));
-    prj.devices.values_mut().for_each(|d| purge(&mut d.values));
+    prj.devices.update(|_, d| purge(&mut d.values));
     prj.cables.iter_mut().for_each(|c| purge(&mut c.values));
     prj.each_symbol_mut(&mut |s| s.props.retain(|pp| split_key(&pp.key).0 != key));
     Ok(n + hidden)

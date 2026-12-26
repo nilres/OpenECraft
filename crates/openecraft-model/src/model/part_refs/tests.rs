@@ -136,3 +136,20 @@ fn a_copy_gets_new_ids_and_the_original_keeps_its_own() {
     let copy = &prj.devices["-K0"].parts;
     assert!(copy[0].id != original[0].id && copy[1].accessory_of == copy[0].id);
 }
+
+#[test]
+fn a_new_part_leaves_the_rows_of_the_other_devices_shared() {
+    let mut prj = project();
+    for n in 0..50 {
+        prj.devices.insert(format!("-S{n}"), DeviceData { parts: vec![row("A")], ..Default::default() });
+    }
+    prj.settle_part_refs();
+    let before = prj.clone();
+    prj.devices.get_mut("-S7").unwrap().parts.push(row("B"));
+    prj.settle_part_refs();
+    let shared = |tag: &str| std::sync::Arc::ptr_eq(before.devices.shared(tag).unwrap(), prj.devices.shared(tag).unwrap());
+    let changed: Vec<&String> = before.devices.keys().filter(|tag| !shared(tag)).collect();
+    assert_eq!(changed, ["-S7"]);
+    assert!(settled(prj.devices.values()));
+    assert_eq!(prj.devices["-S7"].parts[0], before.devices["-S7"].parts[0]);
+}

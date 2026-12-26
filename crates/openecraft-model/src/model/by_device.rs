@@ -13,6 +13,11 @@
 //! ([`ByDevice::set_id`]). Ids take no part in `==`: two tables are equal when they hold the
 //! same values under the same tags; that the ids are the project's is the check of
 //! [`ByDevice::ids_agree`] (`verify`).
+//!
+//! The rows are shared and copied on write (roadmap 2.4, PR E5), as the pages are ([`super::PageList`]): a
+//! clone of a table (a snapshot, a query input, the committed project of the history) costs a few
+//! reference counts. The first edit after it copies the list of the rows, but only the row it changes;
+//! the tags are copied when one is added, removed or renamed.
 
 use serde::de::{Deserialize, Deserializer, MapAccess, Visitor};
 use serde::ser::{Serialize, SerializeMap, Serializer};
@@ -20,6 +25,7 @@ use std::borrow::Borrow;
 use std::collections::{BTreeMap, HashMap};
 use std::marker::PhantomData;
 use std::ops::Index;
+use std::sync::Arc;
 
 /// The first pending id: above every client number a project hands out.
 const PENDING: u64 = 1 << 63;
@@ -30,22 +36,31 @@ pub fn is_pending(id: u64) -> bool {
 }
 
 /// Rows by the id of their device, with the calls and the order of the tags.
-#[derive(Clone, Debug)]
+#[derive(Debug)]
 pub struct ByDevice<T> {
-    rows: HashMap<u64, T>,
-    tags: BTreeMap<String, u64>,
+    rows: Arc<HashMap<u64, Arc<T>>>,
+    tags: Arc<BTreeMap<String, u64>>,
     pending: u64,
+}
+
+impl<T> Clone for ByDevice<T> {
+    fn clone(&self) -> Self {
+        ByDevice { rows: Arc::clone(&self.rows), tags: Arc::clone(&self.tags), pending: self.pending }
+    }
 }
 
 impl<T> Default for ByDevice<T> {
     fn default() -> Self {
-        ByDevice { rows: HashMap::new(), tags: BTreeMap::new(), pending: 0 }
+        ByDevice { rows: Arc::default(), tags: Arc::default(), pending: 0 }
     }
 }
 
+/// Shared rows are equal without being read.
 impl<T: PartialEq> PartialEq for ByDevice<T> {
     fn eq(&self, other: &Self) -> bool {
-        self.tags.len() == other.tags.len() && self.iter().zip(other.iter()).all(|(a, b)| a.0 == b.0 && a.1 == b.1)
+        let same_tags = Arc::ptr_eq(&self.tags, &other.tags);
+        same_tags && Arc::ptr_eq(&self.rows, &other.rows)
+            || self.tags.len() == other.tags.len() && self.iter().zip(other.iter()).all(|(a, b)| (same_tags || a.0 == b.0) && (std::ptr::eq(a.1, b.1) || a.1 == b.1))
     }
 }
 
@@ -65,8 +80,8 @@ impl<T> ByDevice<T> {
     }
 
     pub fn clear(&mut self) {
-        self.rows.clear();
-        self.tags.clear();
+        self.rows = Arc::default();
+        self.tags = Arc::default();
     }
 
     fn fresh(&mut self) -> u64 {
@@ -78,15 +93,26 @@ impl<T> ByDevice<T> {
     where
         String: Borrow<Q>,
     {
-        self.tags.get(tag).and_then(|id| self.rows.get(id))
+        self.shared(tag).map(|row| &**row)
     }
 
-    pub fn get_mut<Q: ?Sized + Ord>(&mut self, tag: &Q) -> Option<&mut T>
+    /// The row of `tag` as the table shares it: to hold it without a copy, or to tell by its address
+    /// that it did not change.
+    pub fn shared<Q: ?Sized + Ord>(&self, tag: &Q) -> Option<&Arc<T>>
     where
         String: Borrow<Q>,
     {
+        self.tags.get(tag).and_then(|id| self.rows.get(id))
+    }
+
+    /// The row of `tag` to change: it is copied when another table shares it.
+    pub fn get_mut<Q: ?Sized + Ord>(&mut self, tag: &Q) -> Option<&mut T>
+    where
+        String: Borrow<Q>,
+        T: Clone,
+    {
         let id = self.tags.get(tag)?;
-        self.rows.get_mut(id)
+        Arc::make_mut(&mut self.rows).get_mut(id).map(Arc::make_mut)
     }
 
     pub fn get_key_value<Q: ?Sized + Ord>(&self, tag: &Q) -> Option<(&String, &T)>
@@ -118,42 +144,86 @@ impl<T> ByDevice<T> {
     }
 
     /// Puts a row under `tag`; the row of that tag, if there was one, is returned.
-    pub fn insert(&mut self, tag: String, row: T) -> Option<T> {
+    pub fn insert(&mut self, tag: String, row: T) -> Option<T>
+    where
+        T: Clone,
+    {
+        self.put(tag, Arc::new(row)).map(Arc::unwrap_or_clone)
+    }
+
+    /// [`ByDevice::insert`] for a row another table shares, without a copy.
+    pub fn put(&mut self, tag: String, row: Arc<T>) -> Option<Arc<T>> {
         if let Some(id) = self.tags.get(&tag) {
-            return self.rows.insert(*id, row);
+            return Arc::make_mut(&mut self.rows).insert(*id, row);
         }
         let id = self.fresh();
-        self.tags.insert(tag, id);
-        self.rows.insert(id, row);
+        Arc::make_mut(&mut self.tags).insert(tag, id);
+        Arc::make_mut(&mut self.rows).insert(id, row);
         None
+    }
+
+    /// Puts every row of `other` under its tag, sharing it.
+    pub fn put_all(&mut self, other: &Self) {
+        for (tag, id) in other.tags.iter() {
+            self.put(tag.clone(), Arc::clone(&other.rows[id]));
+        }
+    }
+
+    /// A table of the rows of `tags`, those this one has, sharing them.
+    pub fn only<'t, Q: ?Sized + Ord + 't>(&self, tags: impl IntoIterator<Item = &'t Q>) -> Self
+    where
+        String: Borrow<Q>,
+    {
+        let mut out = ByDevice::new();
+        for tag in tags {
+            if let Some((tag, id)) = self.tags.get_key_value(tag) {
+                out.put(tag.clone(), Arc::clone(&self.rows[id]));
+            }
+        }
+        out
     }
 
     /// Puts a row under `tag` and `id`. A row the tag had before goes, and so does the row of
     /// another tag that holds `id`: an id names one device.
-    pub fn insert_with_id(&mut self, tag: String, id: u64, row: T) -> Option<T> {
+    pub fn insert_with_id(&mut self, tag: String, id: u64, row: T) -> Option<T>
+    where
+        T: Clone,
+    {
         let old = self.remove(&tag);
         if self.rows.contains_key(&id) {
             if let Some(other) = self.tag_of(id).cloned() {
                 self.remove(&other);
             }
         }
-        self.tags.insert(tag, id);
-        self.rows.insert(id, row);
+        Arc::make_mut(&mut self.tags).insert(tag, id);
+        Arc::make_mut(&mut self.rows).insert(id, Arc::new(row));
         old
     }
 
     pub fn remove<Q: ?Sized + Ord>(&mut self, tag: &Q) -> Option<T>
     where
         String: Borrow<Q>,
+        T: Clone,
     {
-        let id = self.tags.remove(tag)?;
-        self.rows.remove(&id)
+        self.take(tag).map(|(_, row)| Arc::unwrap_or_clone(row))
+    }
+
+    /// Takes the row of `tag` out with its id; a table without it stays shared.
+    fn take<Q: ?Sized + Ord>(&mut self, tag: &Q) -> Option<(u64, Arc<T>)>
+    where
+        String: Borrow<Q>,
+    {
+        let id = *self.tags.get(tag)?;
+        Arc::make_mut(&mut self.tags).remove(tag);
+        Some((id, Arc::make_mut(&mut self.rows).remove(&id)?))
     }
 
     /// Takes the row of `tag` out with its id.
-    pub fn remove_with_id(&mut self, tag: &str) -> Option<(u64, T)> {
-        let id = self.tags.remove(tag)?;
-        Some((id, self.rows.remove(&id)?))
+    pub fn remove_with_id(&mut self, tag: &str) -> Option<(u64, T)>
+    where
+        T: Clone,
+    {
+        self.take(tag).map(|(id, row)| (id, Arc::unwrap_or_clone(row)))
     }
 
     /// Moves the row of the tag `from` to the tag `to`, keeping its id. Refused (`false`) when
@@ -162,16 +232,14 @@ impl<T> ByDevice<T> {
         if from == to {
             return self.tags.contains_key(from);
         }
-        if self.tags.contains_key(to) {
+        if self.tags.contains_key(to) || !self.tags.contains_key(from) {
             return false;
         }
-        match self.tags.remove(from) {
-            Some(id) => {
-                self.tags.insert(to.to_string(), id);
-                true
-            }
-            None => false,
+        let tags = Arc::make_mut(&mut self.tags);
+        if let Some(id) = tags.remove(from) {
+            tags.insert(to.to_string(), id);
         }
+        true
     }
 
     /// Moves the rows read under the key of the id of their device (`~17`, read as `?17`:
@@ -189,16 +257,17 @@ impl<T> ByDevice<T> {
     /// Keeps every row under a pending id, in the order of the tags: the table as reading
     /// it gives it.
     pub fn forget_ids(&mut self) {
-        let mut rows = std::mem::take(&mut self.rows);
+        let mut rows = HashMap::with_capacity(self.rows.len());
         self.pending = 0;
-        for id in self.tags.values_mut() {
+        for id in Arc::make_mut(&mut self.tags).values_mut() {
             self.pending += 1;
             let pending = PENDING | self.pending;
-            if let Some(row) = rows.remove(id) {
-                self.rows.insert(pending, row);
+            if let Some(row) = self.rows.get(id) {
+                rows.insert(pending, Arc::clone(row));
             }
             *id = pending;
         }
+        self.rows = Arc::new(rows);
     }
 
     /// Keeps the row of `tag` under `id` (a pending id becomes the id of the device).
@@ -211,16 +280,19 @@ impl<T> ByDevice<T> {
         if self.rows.contains_key(&id) {
             if let Some(other) = self.tag_of(id).cloned() {
                 let spare = self.fresh();
-                if let Some(row) = self.rows.remove(&id) {
-                    self.rows.insert(spare, row);
-                }
-                self.tags.insert(other, spare);
+                self.move_row(id, spare);
+                Arc::make_mut(&mut self.tags).insert(other, spare);
             }
         }
-        if let Some(row) = self.rows.remove(&old) {
-            self.rows.insert(id, row);
+        self.move_row(old, id);
+        Arc::make_mut(&mut self.tags).insert(tag.to_string(), id);
+    }
+
+    fn move_row(&mut self, from: u64, to: u64) {
+        let rows = Arc::make_mut(&mut self.rows);
+        if let Some(row) = rows.remove(&from) {
+            rows.insert(to, row);
         }
-        self.tags.insert(tag.to_string(), id);
     }
 
     /// Whether every row is kept under the id `id_of` gives its tag (`None`: no id yet).
@@ -241,22 +313,43 @@ impl<T> ByDevice<T> {
         self.iter().map(|(_, row)| row)
     }
 
-    /// The rows in the order of their tags, to change.
-    pub fn iter_mut(&mut self) -> std::vec::IntoIter<(&String, &mut T)> {
-        let mut rows: HashMap<u64, &mut T> = self.rows.iter_mut().map(|(id, row)| (*id, row)).collect();
-        let sorted: Vec<(&String, &mut T)> = self.tags.iter().filter_map(|(tag, id)| rows.remove(id).map(|row| (tag, row))).collect();
-        sorted.into_iter()
+    /// The rows in the order of their tags, to change. A walk that changes few of them picks them with
+    /// [`IterMut::filter`] right after this, or takes [`ByDevice::update`]: a shared row is copied when it is handed out.
+    pub fn iter_mut(&mut self) -> IterMut<'_, T> {
+        let mut rows: HashMap<u64, &mut Arc<T>> = Arc::make_mut(&mut self.rows).iter_mut().map(|(id, row)| (*id, row)).collect();
+        let sorted: Vec<(&String, &mut Arc<T>)> = self.tags.iter().filter_map(|(tag, id)| rows.remove(id).map(|row| (tag, row))).collect();
+        IterMut(sorted.into_iter())
     }
 
-    pub fn values_mut(&mut self) -> impl Iterator<Item = &mut T> {
-        self.iter_mut().map(|(_, row)| row)
+    pub fn values_mut(&mut self) -> ValuesMut<'_, T> {
+        ValuesMut(self.iter_mut())
+    }
+
+    /// Runs `f` on every row, in the order of the tags, for a walk that changes few of them and knows which only
+    /// by doing it: a shared row `f` leaves equal stays shared.
+    pub fn update(&mut self, mut f: impl FnMut(&String, &mut T))
+    where
+        T: Clone + PartialEq,
+    {
+        for (tag, id) in self.tags.iter() {
+            if let Some(own) = Arc::get_mut(&mut self.rows).and_then(|rows| rows.get_mut(id)).and_then(Arc::get_mut) {
+                f(tag, own);
+                continue;
+            }
+            let Some(row) = self.rows.get(id) else { continue };
+            let mut copy = T::clone(row);
+            f(tag, &mut copy);
+            if copy != **row {
+                Arc::make_mut(&mut self.rows).insert(*id, Arc::new(copy));
+            }
+        }
     }
 
     /// Keeps the rows `keep` says yes to, called in the order of the tags.
-    pub fn retain(&mut self, mut keep: impl FnMut(&String, &mut T) -> bool) {
-        let gone: Vec<String> = self.iter_mut().filter_map(|(tag, row)| (!keep(tag, row)).then(|| tag.clone())).collect();
+    pub fn retain(&mut self, mut keep: impl FnMut(&String, &T) -> bool) {
+        let gone: Vec<String> = self.iter().filter(|(tag, row)| !keep(tag, row)).map(|(tag, _)| tag.clone()).collect();
         for tag in gone {
-            self.remove(&tag);
+            self.take(&tag);
         }
     }
 
@@ -271,8 +364,56 @@ impl<T> ByDevice<T> {
 /// The rows in the order of their tags.
 pub struct Iter<'a, T> {
     tags: std::collections::btree_map::Iter<'a, String, u64>,
-    rows: &'a HashMap<u64, T>,
+    rows: &'a HashMap<u64, Arc<T>>,
 }
+
+/// The rows to change, in the order of their tags.
+pub struct IterMut<'a, T>(std::vec::IntoIter<(&'a String, &'a mut Arc<T>)>);
+
+impl<'a, T: Clone> IterMut<'a, T> {
+    /// `Iterator::filter` that copies the rows kept only.
+    pub fn filter(self, mut keep: impl FnMut(&(&'a String, &T)) -> bool) -> impl DoubleEndedIterator<Item = (&'a String, &'a mut T)> {
+        self.0.filter(move |(tag, row)| keep(&(*tag, &***row))).map(|(tag, row)| (tag, Arc::make_mut(row)))
+    }
+}
+
+impl<'a, T: Clone> Iterator for IterMut<'a, T> {
+    type Item = (&'a String, &'a mut T);
+
+    fn next(&mut self) -> Option<Self::Item> {
+        self.0.next().map(|(tag, row)| (tag, Arc::make_mut(row)))
+    }
+
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        self.0.size_hint()
+    }
+}
+
+impl<T: Clone> ExactSizeIterator for IterMut<'_, T> {}
+
+/// The rows to change without their tags.
+pub struct ValuesMut<'a, T>(IterMut<'a, T>);
+
+impl<'a, T: Clone> ValuesMut<'a, T> {
+    /// `Iterator::filter` that copies the rows kept only.
+    pub fn filter(self, mut keep: impl FnMut(&&T) -> bool) -> impl DoubleEndedIterator<Item = &'a mut T> {
+        self.0.filter(move |(_, row)| keep(row)).map(|(_, row)| row)
+    }
+}
+
+impl<'a, T: Clone> Iterator for ValuesMut<'a, T> {
+    type Item = &'a mut T;
+
+    fn next(&mut self) -> Option<&'a mut T> {
+        self.0.next().map(|(_, row)| row)
+    }
+
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        self.0.size_hint()
+    }
+}
+
+impl<T: Clone> ExactSizeIterator for ValuesMut<'_, T> {}
 
 impl<'a, T> Iterator for Iter<'a, T> {
     type Item = (&'a String, &'a T);
@@ -305,22 +446,22 @@ impl<'a, T> IntoIterator for &'a ByDevice<T> {
     }
 }
 
-impl<'a, T> IntoIterator for &'a mut ByDevice<T> {
+impl<'a, T: Clone> IntoIterator for &'a mut ByDevice<T> {
     type Item = (&'a String, &'a mut T);
-    type IntoIter = std::vec::IntoIter<(&'a String, &'a mut T)>;
+    type IntoIter = IterMut<'a, T>;
 
     fn into_iter(self) -> Self::IntoIter {
         self.iter_mut()
     }
 }
 
-impl<T> IntoIterator for ByDevice<T> {
+impl<T: Clone> IntoIterator for ByDevice<T> {
     type Item = (String, T);
     type IntoIter = std::vec::IntoIter<(String, T)>;
 
-    fn into_iter(mut self) -> Self::IntoIter {
-        let rows = &mut self.rows;
-        let all: Vec<(String, T)> = std::mem::take(&mut self.tags).into_iter().filter_map(|(tag, id)| rows.remove(&id).map(|row| (tag, row))).collect();
+    fn into_iter(self) -> Self::IntoIter {
+        let (mut rows, tags) = (Arc::unwrap_or_clone(self.rows), Arc::unwrap_or_clone(self.tags));
+        let all: Vec<(String, T)> = tags.into_iter().filter_map(|(tag, id)| rows.remove(&id).map(|row| (tag, Arc::unwrap_or_clone(row)))).collect();
         all.into_iter()
     }
 }
@@ -336,7 +477,7 @@ impl<T> FromIterator<(String, T)> for ByDevice<T> {
 impl<T> Extend<(String, T)> for ByDevice<T> {
     fn extend<I: IntoIterator<Item = (String, T)>>(&mut self, rows: I) {
         for (tag, row) in rows {
-            self.insert(tag, row);
+            self.put(tag, Arc::new(row));
         }
     }
 }
@@ -369,7 +510,7 @@ pub struct VacantEntry<'a, T> {
     table: &'a mut ByDevice<T>,
 }
 
-impl<'a, T> OccupiedEntry<'a, T> {
+impl<'a, T: Clone> OccupiedEntry<'a, T> {
     pub fn key(&self) -> &String {
         &self.tag
     }
@@ -379,11 +520,11 @@ impl<'a, T> OccupiedEntry<'a, T> {
     }
 
     pub fn get_mut(&mut self) -> &mut T {
-        self.table.rows.get_mut(&self.id).expect("row of an occupied entry")
+        Arc::make_mut(Arc::make_mut(&mut self.table.rows).get_mut(&self.id).expect("row of an occupied entry"))
     }
 
     pub fn into_mut(self) -> &'a mut T {
-        self.table.rows.get_mut(&self.id).expect("row of an occupied entry")
+        Arc::make_mut(Arc::make_mut(&mut self.table.rows).get_mut(&self.id).expect("row of an occupied entry"))
     }
 
     pub fn insert(&mut self, row: T) -> T {
@@ -395,19 +536,19 @@ impl<'a, T> OccupiedEntry<'a, T> {
     }
 }
 
-impl<'a, T> VacantEntry<'a, T> {
+impl<'a, T: Clone> VacantEntry<'a, T> {
     pub fn key(&self) -> &String {
         &self.tag
     }
 
     pub fn insert(self, row: T) -> &'a mut T {
         let id = self.table.fresh();
-        self.table.tags.insert(self.tag, id);
-        self.table.rows.entry(id).or_insert(row)
+        Arc::make_mut(&mut self.table.tags).insert(self.tag, id);
+        Arc::make_mut(Arc::make_mut(&mut self.table.rows).entry(id).or_insert_with(|| Arc::new(row)))
     }
 }
 
-impl<'a, T> Entry<'a, T> {
+impl<'a, T: Clone> Entry<'a, T> {
     pub fn or_insert(self, row: T) -> &'a mut T {
         self.or_insert_with(|| row)
     }
@@ -465,7 +606,7 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for ByDevice<T> {
             fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Self::Value, A::Error> {
                 let mut table = ByDevice::new();
                 while let Some((tag, row)) = map.next_entry::<String, T>()? {
-                    table.insert(super::device_ref::read_key(tag), row);
+                    table.put(super::device_ref::read_key(tag), Arc::new(row));
                 }
                 Ok(table)
             }

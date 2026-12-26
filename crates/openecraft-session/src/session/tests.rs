@@ -81,6 +81,33 @@ fn the_session_and_its_history_share_the_pages_no_step_changed() {
     assert!(snapshot.prj.pages.as_arcs().iter().zip(s.prj.pages.as_arcs()).all(|(a, b)| std::sync::Arc::ptr_eq(a, b)));
 }
 
+/// The same for the rows of the devices: an edit of one copies that row alone, and undo gives the file as it was.
+#[test]
+fn the_session_and_its_history_share_the_devices_no_step_changed() {
+    let mut s = Session::new(demo_project(), None);
+    let copied = |s: &Session| {
+        let (a, b) = (&s.prj.devices, &s.history.committed().devices);
+        assert_eq!(a.len(), b.len());
+        a.keys().filter(|tag| !std::sync::Arc::ptr_eq(a.shared(tag.as_str()).unwrap(), b.shared(tag.as_str()).unwrap())).cloned().collect::<Vec<_>>()
+    };
+    assert_eq!(copied(&s), Vec::<String>::new());
+    let first = (*s.prj).clone();
+    let file = first.to_json();
+    let tag = first.devices.keys().next().unwrap().clone();
+    s.prj.test_edit().devices.get_mut(&tag).unwrap().description = "Edited".into();
+    s.commit(true);
+    assert!(copied(&s).iter().all(|t| *t == tag), "{:?}", copied(&s));
+    assert_ne!(first.devices[&tag].description, "Edited", "another copy stays as it was");
+    let edited = s.prj.to_json();
+    s.undo();
+    assert_eq!(s.prj.to_json(), file);
+    s.redo();
+    assert_eq!(s.prj.to_json(), edited);
+    assert!(copied(&s).iter().all(|t| *t == tag), "{:?}", copied(&s));
+    let snapshot = s.snapshot(&openecraft_api::Plugins::default());
+    assert!(s.prj.devices.keys().all(|t| std::sync::Arc::ptr_eq(snapshot.prj.devices.shared(t).unwrap(), s.prj.devices.shared(t).unwrap())));
+}
+
 /// Roadmap 2.34: an object deleted in the editor takes the accepted message about it along in the same undo step; undo
 /// brings both back.
 #[test]

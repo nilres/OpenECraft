@@ -102,8 +102,9 @@ pub fn visit(prj: &mut Project, f: &mut dyn FnMut(Kind, &mut String)) {
     rekey_rows(&mut prj.plugs, Kind::Device, f);
     rekey_rows(&mut prj.plc_cards, Kind::Device, f);
     rekey_names(&mut prj.names, f);
-    for d in prj.devices.values_mut() {
-        for key in ["device.material_owner", "device.driven_by"] {
+    let named = ["device.material_owner", "device.driven_by"];
+    for d in prj.devices.values_mut().filter(|d| named.iter().chain(&[FURTHER_DESIGNATIONS]).any(|k| d.values.contains_key(*k))) {
+        for key in named {
             if let Some(v) = d.values.get_mut(key) {
                 f(Kind::Device, v);
             }
@@ -308,7 +309,7 @@ fn rekey_names(table: &mut crate::model::name_table::NameTable, f: &mut dyn FnMu
 }
 
 /// [`rekey`] for the rows of a table by device: a moved row keeps its id.
-fn rekey_rows<V>(table: &mut crate::model::ByDevice<V>, kind: Kind, f: &mut dyn FnMut(Kind, &mut String)) {
+fn rekey_rows<V: Clone>(table: &mut crate::model::ByDevice<V>, kind: Kind, f: &mut dyn FnMut(Kind, &mut String)) {
     let mut renamed = Vec::new();
     let mut to = String::new();
     for key in table.keys() {

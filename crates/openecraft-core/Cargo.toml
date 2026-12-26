@@ -42,3 +42,8 @@ png = "0.18"
 [[bench]]
 name = "storage"
 harness = false
+
+# The copies of a project, table by table (roadmap 2.4, PR E5).
+[[bench]]
+name = "copies"
+harness = false
