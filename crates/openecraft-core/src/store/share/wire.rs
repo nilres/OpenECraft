@@ -4,36 +4,41 @@
 //! can read that file joins and no other program poses as the host
 //! (`docs/architecture/collaboration.md`, "Security of the connections").
 //!
-//! The guest opens with [`MAGIC`]; the host answers with a random number and the public half of
-//! a key pair of X25519 made for this connection alone; the guest sends its own of both and a
-//! proof that it knows the key (a keyed BLAKE3 hash of the transcript: [`MAGIC`], both numbers
-//! and both public halves); only then does the host prove the key over the same transcript,
-//! so that it answers nobody who does not hold the key with anything keyed by it. The key
-//! itself never crosses the network. The key and the random numbers come from the operating
-//! system ([`getrandom`]); when it gives none, nothing is hosted and nobody connects. Each
-//! direction then gets its own keys, derived from the key, the transcript and the secret both
-//! sides agree on with X25519, which neither sends and both forget with the connection: who
-//! reads the key of the session file later cannot decrypt what was recorded (forward secrecy),
-//! and who holds it cannot read a connection it does not stand in. Then each side proves the
-//! key of its user on its computer over the transcript ([`super::peer::Device`]), sealed, so that
-//! each learns who is at the other end ([`Sealed::peer`]). a message is a
-//! frame of its length and a keyed hash of its number and length, checked before the message
-//! is read (memory follows the bytes that arrive), its bytes encrypted with the BLAKE3 output
-//! of the message's number as a key stream, and a keyed hash of the number, length and
-//! encrypted bytes, checked before anything is passed on. The whole handshake has one deadline.
-//! A key in the session file and the device keys instead of the TLS certificate of the ADR
-//! (`ring` does not build for the browser that core builds for; `x25519-dalek` and
-//! `ed25519-dalek` do): who reads the session file may connect and ask to join, and the host's
-//! user approves the computer ([`super::peer::Approvals`]); who stands between a guest and the
-//! host with the key of the session file shows other codes on both screens.
+//! The connection is one of the Noise Protocol Framework (<https://noiseprotocol.org>, revision 34),
+//! made by the library `snow`: [`PATTERN`], the guest as the initiator, the key of the session file
+//! as the pre-shared key. The guest opens with [`MAGIC`] and the host answers with a random number;
+//! both are the prologue of Noise, so that a handshake of another version or one recorded earlier
+//! fails. Then come the three messages of the pattern:
+//!
+//! 1. `psk, e` of the guest: it proves that it knows the key. The host answers nobody who does not
+//!    with anything keyed by it, but with random bytes ([`accept`]). The key itself is never sent.
+//! 2. `e, ee, s, es` of the host: it proves the key too, and the key of its user on its computer
+//!    ([`super::peer::Device`]).
+//! 3. `s, se` of the guest: it proves the key of its own user.
+//!
+//! `ee` is an exchange with keys made for this connection alone, which both sides forget with it: who
+//! reads the key of the session file later cannot decrypt what was recorded (forward secrecy), and who
+//! holds it cannot read a connection it does not stand in. The names of user and computer follow as the
+//! first message each way ([`Sealed::peer`]). Whoever reads the session file may connect and ask to
+//! join, and the host's user approves the computer ([`super::peer::Approvals`]); who stands between a
+//! guest and the host with the key of the session file shows other codes on both screens.
+//!
+//! A message is a Noise message of its length ([`HEAD`]), checked before anything of it is read
+//! (memory follows the bytes that arrive), then its bytes in Noise messages of at most [`PART`]; the
+//! library numbers them, so that one changed, left out, sent again or in another order fails. Nothing is
+//! passed on before the last part came. The whole handshake has one deadline.
+//!
+//! No key is derived and nothing is encrypted here: only the library does. The one check added to it is
+//! that a public key agrees on a secret at all ([`agrees`]), which Noise leaves to its user.
 
+use snow::{HandshakeState, TransportState};
 use std::io::{self, Read, Write};
 use std::net::TcpStream;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-/// What a guest sends first: the protocol and its version.
-pub const MAGIC: &[u8; 12] = b"OECSHARE/4\r\n";
+/// What a guest sends first: the protocol and its version. The version is also in [`KEY_VERSION`].
+pub const MAGIC: &[u8; 12] = b"OECSHARE/5\r\n";
 /// The longest message (a transaction that sets whole fields), as on one computer.
 pub(crate) const MAX_MESSAGE: usize = 512 << 20;
 /// How long the whole handshake may take, on either side: a deadline, not a wait per read,
@@ -50,23 +55,30 @@ const RATE: u64 = 1 << 20;
 /// How often a read of the handshake looks whether the host cut the connection off.
 const CUT_CHECK: Duration = Duration::from_millis(50);
 
-const HOST_PROOF: &str = "OpenECraft share 2026-12-13 host proof";
-const GUEST_PROOF: &str = "OpenECraft share 2026-12-13 guest proof";
-const GUEST_CIPHER: &str = "OpenECraft share 2026-12-13 guest to host cipher";
-const GUEST_MAC: &str = "OpenECraft share 2026-12-13 guest to host mac";
-const HOST_CIPHER: &str = "OpenECraft share 2026-12-13 host to guest cipher";
-const HOST_MAC: &str = "OpenECraft share 2026-12-13 host to guest mac";
-const TRANSCRIPT: &str = "OpenECraft share 2026-12-13 transcript";
+/// The handshake and its algorithms, by the names of Noise.
+const PATTERN: &str = "Noise_XXpsk0_25519_ChaChaPoly_BLAKE2s";
+/// The lengths of the three messages of [`PATTERN`] without a payload.
+const FIRST: usize = KEY + TAG;
+const SECOND: usize = KEY + KEY + TAG + TAG;
+const THIRD: usize = KEY + TAG + TAG;
+/// The bytes of a public key, and of the tag the library adds to what it encrypts.
+const KEY: usize = 32;
+const TAG: usize = 16;
+/// The Noise message with the length of a message.
+const HEAD: usize = 4 + TAG;
+/// The most bytes of a message in one Noise message, whose limit is 65,535 with the tag.
+const PART: usize = 65_535 - TAG;
+/// How many parts are sealed before they are sent.
+const PARTS_AT_ONCE: usize = 16;
 const NAME: &str = "OpenECraft share 2026-12-13 name";
-/// The longest proof of a device ([`Identity`]).
-const IDENTITY_MAX: usize = 4096;
-/// What the proof of the guest's and of the host's device are made for ([`super::peer::Device::prove`]).
-const GUEST_DEVICE: &str = "guest";
-const HOST_DEVICE: &str = "host";
-/// The bytes of the keyed hash of the number and length of a frame.
-const HEAD_TAG: usize = 16;
+/// What the text of a key starts with: the version of [`MAGIC`] ([`Secret::to_text`]).
+const KEY_VERSION: &str = "5:";
+/// The version of the connections of this program, as [`another_version`] gives that of others.
+pub(crate) const VERSION: &str = "5";
+/// The longest message with the names of a side ([`Names`]).
+const NAMES_MAX: usize = 4096;
 
-/// The key of a session, written into its session file (hexadecimal); overwritten when it goes.
+/// The key of a session, written into its session file ([`Secret::to_text`]); overwritten when it goes.
 #[derive(Clone, PartialEq, Eq)]
 pub struct Secret([u8; 32]);
 
@@ -96,13 +108,16 @@ impl Secret {
         fresh().map(Secret)
     }
 
-    /// The key written as [`Secret::to_hex`]; none for another text.
-    pub fn from_hex(text: &str) -> Option<Secret> {
-        unhex(text).map(Secret)
+    /// The key written as [`Secret::to_text`]; none for another text.
+    pub fn from_text(text: &str) -> Option<Secret> {
+        unhex(text.trim().strip_prefix(KEY_VERSION)?).map(Secret)
     }
 
-    pub fn to_hex(&self) -> String {
-        hex(&self.0)
+    /// The key as the session file holds it: the version of the connection, then the key
+    /// (hexadecimal). Programs before [`MAGIC`] 5 wrote and read the digits alone: they find no key
+    /// here and do not connect, and this program tells their key ([`another_version`]).
+    pub fn to_text(&self) -> String {
+        format!("{KEY_VERSION}{}", hex(&self.0))
     }
 
     /// A name of the key that tells nothing of it: what the requests a host of this program
@@ -110,15 +125,14 @@ impl Secret {
     pub fn name(&self) -> String {
         hex(&blake3::derive_key(NAME, &self.0)[..8])
     }
+}
 
-    /// A keyed hash of `label` and `parts`.
-    fn proof(&self, label: &str, parts: &[&[u8]]) -> blake3::Hash {
-        let mut h = blake3::Hasher::new_keyed(&blake3::derive_key(label, &self.0));
-        for part in parts {
-            h.update(part);
-        }
-        h.finalize()
-    }
+/// The version of the connections of the program that wrote the key `text`, when it is another than
+/// this one's ([`VERSION`]): the keys before 5 did not name theirs.
+pub(crate) fn another_version(text: &str) -> Option<&str> {
+    let (version, key) = text.trim().split_once(':').unwrap_or(("1-4", text.trim()));
+    let named = version == "1-4" || !version.is_empty() && version.len() < 6 && version.bytes().all(|b| b.is_ascii_digit());
+    (named && version != VERSION && unhex::<32>(key).is_some()).then_some(version)
 }
 
 pub(crate) fn hex(bytes: &[u8]) -> String {
@@ -151,114 +165,62 @@ fn random_from(fill: impl FnOnce(&mut [u8]) -> Result<(), getrandom::Error>) -> 
     Ok(bytes)
 }
 
-/// The hash of the handshake the proofs and the keys of a connection are made of: both random
-/// numbers and both public halves of the key pairs of the connection.
-fn transcript(host: &[u8; 64], guest: &[u8; 64]) -> [u8; 32] {
-    let mut h = blake3::Hasher::new_derive_key(TRANSCRIPT);
-    h.update(MAGIC);
-    h.update(host);
-    h.update(guest);
-    *h.finalize().as_bytes()
+/// What the library reports, which is no fault of the other side.
+fn failed(e: snow::Error) -> io::Error {
+    io::Error::other(format!("Noise: {e}"))
 }
 
-/// A key pair of X25519 for one connection: its secret half, and the random number and public
-/// half this side sends.
-fn exchange() -> io::Result<(x25519_dalek::StaticSecret, [u8; 64])> {
-    let mut seed = fresh()?;
-    let secret = x25519_dalek::StaticSecret::from(seed);
-    wipe(&mut seed);
-    let sent = [&fresh()?[..], x25519_dalek::PublicKey::from(&secret).as_bytes()].concat();
-    Ok((secret, sent.try_into().map_err(|_| io::Error::other("64 bytes"))?))
+/// The handshake of one side: with the key of the session file, the key of this side's user and the
+/// random `number` of the host.
+fn handshake(guest: bool, secret: &Secret, device: &super::peer::Device, number: &[u8; 32]) -> io::Result<HandshakeState> {
+    let prologue = [&MAGIC[..], number].concat();
+    let mut own = device.exchange_key();
+    let made = PATTERN.parse().and_then(|pattern| {
+        let builder = snow::Builder::new(pattern).prologue(&prologue)?.psk(0, &secret.0)?.local_private_key(&own)?;
+        if guest { builder.build_initiator() } else { builder.build_responder() }
+    });
+    wipe(&mut own);
+    made.map_err(failed)
 }
 
-/// The secret both sides agree on: of this side's secret half and the other's public half (the
-/// last 32 bytes of what it sent); an error for a public half that agrees on nothing.
-fn agreed(secret: x25519_dalek::StaticSecret, theirs: &[u8; 64]) -> io::Result<[u8; 32]> {
-    let public: [u8; 32] = theirs[32..].try_into().map_err(io::Error::other)?;
-    let shared = secret.diffie_hellman(&x25519_dalek::PublicKey::from(public));
-    if !shared.was_contributory() {
-        return Err(refused());
+/// Writes the next message of the handshake, `N` bytes long.
+fn say<const N: usize>(noise: &mut HandshakeState) -> io::Result<[u8; N]> {
+    let mut message = [0; N];
+    match noise.write_message(&[], &mut message).map_err(failed)? {
+        n if n == N => Ok(message),
+        n => Err(io::Error::other(format!("Noise: a message of {n} bytes"))),
     }
-    Ok(*shared.as_bytes())
 }
 
-/// The proof of a side's device over the transcript of the connection ([`super::peer::Device`]).
+/// Takes the next message of the handshake: refused when the other side does not hold the key.
+fn hear(noise: &mut HandshakeState, message: &[u8]) -> io::Result<()> {
+    noise.read_message(message, &mut []).map(|_| ()).map_err(|_| refused())
+}
+
+/// Whether the public key `key` agrees on a secret with anybody's key: the few points of small order
+/// agree on zeros with all, so that nobody has to know a private key for them. The library takes them.
+fn agrees(key: &[u8; KEY]) -> bool {
+    // Any private key tells: X25519 makes each a multiple of the small orders.
+    x25519_dalek::x25519([1; 32], *key) != [0; 32]
+}
+
+/// Whether the key made for the connection that `message` starts with is one that agrees.
+fn fresh_key_agrees(message: &[u8]) -> bool {
+    message.first_chunk().is_some_and(agrees)
+}
+
+/// The names a side shows, sent sealed after the handshake.
 #[derive(serde::Serialize, serde::Deserialize)]
-struct Identity {
-    key: String,
+struct Names {
     user: String,
     computer: String,
-    proof: String,
-}
-
-/// The keys of one direction and the number of its next message; overwritten when they go.
-struct Keys {
-    cipher: [u8; 32],
-    mac: [u8; 32],
-    count: u64,
-}
-
-impl Keys {
-    fn new(secret: &Secret, cipher: &str, mac: &str, transcript: &[u8; 32], shared: &[u8; 32]) -> Keys {
-        let mut material = [&secret.0[..], transcript, shared].concat();
-        let keys = Keys { cipher: blake3::derive_key(cipher, &material), mac: blake3::derive_key(mac, &material), count: 0 };
-        wipe(&mut material);
-        keys
-    }
-
-    /// Encrypts or decrypts `bytes` as the message of number `count`.
-    fn stream(&self, count: u64, bytes: &mut [u8]) {
-        let mut key = blake3::Hasher::new_keyed(&self.cipher);
-        key.update(&count.to_le_bytes());
-        let mut reader = key.finalize_xof();
-        let mut block = [0u8; 4096];
-        for chunk in bytes.chunks_mut(block.len()) {
-            let stream = &mut block[..chunk.len()];
-            reader.fill(stream);
-            for (b, k) in chunk.iter_mut().zip(stream.iter()) {
-                *b ^= k;
-            }
-        }
-    }
-
-    /// The keyed hash of the number and length of a frame, sent before its message.
-    fn head(&self, count: u64, len: u32) -> [u8; HEAD_TAG] {
-        let mut h = blake3::Hasher::new_keyed(&self.mac);
-        h.update(b"head");
-        h.update(&count.to_le_bytes());
-        h.update(&len.to_le_bytes());
-        let mut head = [0u8; HEAD_TAG];
-        head.copy_from_slice(&h.finalize().as_bytes()[..HEAD_TAG]);
-        head
-    }
-
-    fn tag(&self, count: u64, sealed: &[u8]) -> blake3::Hash {
-        let mut h = blake3::Hasher::new_keyed(&self.mac);
-        h.update(b"body");
-        h.update(&count.to_le_bytes());
-        h.update(&(sealed.len() as u64).to_le_bytes());
-        h.update(sealed);
-        h.finalize()
-    }
-}
-
-impl Drop for Keys {
-    fn drop(&mut self) {
-        wipe(&mut self.cipher);
-        wipe(&mut self.mac);
-    }
-}
-
-/// Whether `a` and `b` are equal, in a time that does not depend on where they differ.
-fn same(a: &[u8], b: &[u8]) -> bool {
-    a.len() == b.len() && a.iter().zip(b).fold(0u8, |acc, (x, y)| acc | (x ^ y)) == 0
 }
 
 /// An authenticated and sealed connection between a guest and the host of a share.
 pub struct Sealed {
     stream: TcpStream,
-    send: Keys,
-    receive: Keys,
+    /// The keys of both directions and the numbers of their next messages.
+    noise: TransportState,
     /// Who is at the other end, as its device key proved.
     peer: super::peer::Peer,
 }
@@ -312,25 +274,22 @@ fn connect_within(mut stream: TcpStream, secret: &Secret, device: &super::peer::
     stream.set_write_timeout(Some(limit))?;
     stream.write_all(MAGIC)?;
     stream.flush()?;
-    let mut host = [0u8; 64];
-    read_by(&mut stream, &mut host, &left, None)?;
-    let (half, guest) = exchange()?;
-    let t = transcript(&host, &guest);
-    stream.write_all(&[&guest[..], secret.proof(GUEST_PROOF, &[&t]).as_bytes()].concat())?;
+    let mut number = [0u8; 32];
+    read_by(&mut stream, &mut number, &left, None)?;
+    let mut noise = handshake(true, secret, device, &number)?;
+    stream.write_all(&say::<FIRST>(&mut noise)?)?;
     stream.flush()?;
-    let mut proof = [0u8; 32];
-    read_by(&mut stream, &mut proof, &left, None)?;
-    if !same(&proof, secret.proof(HOST_PROOF, &[&t]).as_bytes()) {
+    let mut second = [0u8; SECOND];
+    read_by(&mut stream, &mut second, &left, None)?;
+    hear(&mut noise, &second)?;
+    if !fresh_key_agrees(&second) {
         return Err(refused());
     }
-    let mut shared = agreed(half, &host)?;
-    let mut sealed = Sealed { stream, send: Keys::new(secret, GUEST_CIPHER, GUEST_MAC, &t, &shared), receive: Keys::new(secret, HOST_CIPHER, HOST_MAC, &t, &shared), peer: super::peer::Peer { key: String::new(), user: String::new(), computer: String::new() } };
-    wipe(&mut shared);
-    sealed.show(device, GUEST_DEVICE, &t)?;
-    sealed.peer = sealed.proved(HOST_DEVICE, &t, &left)?;
-    sealed.stream.set_read_timeout(Some(IDLE))?;
-    sealed.stream.set_write_timeout(Some(IDLE))?;
-    Ok(sealed)
+    stream.write_all(&say::<THIRD>(&mut noise)?)?;
+    let mut sealed = Sealed::of(stream, noise)?;
+    sealed.show(device)?;
+    sealed.learn(&left)?;
+    sealed.settled()
 }
 
 /// The host's side of the handshake on `stream`: an error, nothing keyed by `secret` sent and
@@ -352,32 +311,49 @@ fn accept_within(mut stream: TcpStream, secret: &Secret, device: &super::peer::D
     if &hello != MAGIC {
         return Err(refused());
     }
-    let (half, host) = exchange()?;
-    stream.write_all(&host)?;
+    let number = fresh()?;
+    stream.write_all(&number)?;
     stream.flush()?;
-    let mut answer = [0u8; 96];
-    read_by(&mut stream, &mut answer, &left, Some(cut))?;
-    let guest: [u8; 64] = answer[..64].try_into().map_err(io::Error::other)?;
-    let t = transcript(&host, &guest);
-    if !same(&answer[64..], secret.proof(GUEST_PROOF, &[&t]).as_bytes()) {
-        // Random bytes where the proof would be: the guest learns that it was refused (not cut
+    let mut noise = handshake(false, secret, device, &number)?;
+    let mut first = [0u8; FIRST];
+    read_by(&mut stream, &mut first, &left, Some(cut))?;
+    if let Err(e) = hear(&mut noise, &first).and_then(|()| if fresh_key_agrees(&first) { Ok(()) } else { Err(refused()) }) {
+        // Random bytes where the answer would be: the guest learns that it was refused (not cut
         // off, which it would try again), and nothing keyed by the key.
-        _ = fresh().and_then(|noise| stream.write_all(&noise));
-        return Err(refused());
+        let mut bytes = [0u8; SECOND];
+        _ = getrandom::fill(&mut bytes).map_err(io::Error::other).and_then(|()| stream.write_all(&bytes));
+        return Err(e);
     }
-    stream.write_all(secret.proof(HOST_PROOF, &[&t]).as_bytes())?;
+    stream.write_all(&say::<SECOND>(&mut noise)?)?;
     stream.flush()?;
-    let mut shared = agreed(half, &guest)?;
-    let mut sealed = Sealed { stream, send: Keys::new(secret, HOST_CIPHER, HOST_MAC, &t, &shared), receive: Keys::new(secret, GUEST_CIPHER, GUEST_MAC, &t, &shared), peer: super::peer::Peer { key: String::new(), user: String::new(), computer: String::new() } };
-    wipe(&mut shared);
-    sealed.peer = sealed.proved(GUEST_DEVICE, &t, &left)?;
-    sealed.show(device, HOST_DEVICE, &t)?;
-    sealed.stream.set_read_timeout(Some(IDLE))?;
-    sealed.stream.set_write_timeout(Some(IDLE))?;
-    Ok(sealed)
+    let mut third = [0u8; THIRD];
+    read_by(&mut stream, &mut third, &left, Some(cut))?;
+    hear(&mut noise, &third)?;
+    let mut sealed = Sealed::of(stream, noise)?;
+    sealed.learn(&left)?;
+    sealed.show(device)?;
+    sealed.settled()
 }
 
 impl Sealed {
+    /// The connection after the handshake `noise`, whose other end proved its device key; one that
+    /// agrees with everybody ([`agrees`]) or is not the one encoding of its number is refused.
+    fn of(stream: TcpStream, noise: HandshakeState) -> io::Result<Sealed> {
+        let key: [u8; KEY] = noise.get_remote_static().and_then(|key| key.try_into().ok()).ok_or_else(refused)?;
+        if !agrees(&key) || !super::peer::is_plain(&key) {
+            return Err(refused());
+        }
+        let noise = noise.into_transport_mode().map_err(failed)?;
+        Ok(Sealed { stream, noise, peer: super::peer::Peer { key: hex(&key), user: String::new(), computer: String::new() } })
+    }
+
+    /// The connection with the waits of messages in place of the deadline of the handshake.
+    fn settled(self) -> io::Result<Sealed> {
+        self.stream.set_read_timeout(Some(IDLE))?;
+        self.stream.set_write_timeout(Some(IDLE))?;
+        Ok(self)
+    }
+
     /// The connection the messages go over (timeouts).
     pub fn stream(&self) -> &TcpStream {
         &self.stream
@@ -388,39 +364,34 @@ impl Sealed {
         &self.peer
     }
 
-    /// Sends the proof of `device` over the transcript `t` as the side `role`.
-    fn show(&mut self, device: &super::peer::Device, role: &str, t: &[u8; 32]) -> io::Result<()> {
-        let identity = Identity { key: device.public(), user: device.user.clone(), computer: device.computer.clone(), proof: device.prove(role, t) };
-        self.send(&serde_json::to_vec(&identity).map_err(io::Error::other)?)
+    /// Sends the names of `device`.
+    fn show(&mut self, device: &super::peer::Device) -> io::Result<()> {
+        let names = Names { user: device.user.clone(), computer: device.computer.clone() };
+        self.send(&serde_json::to_vec(&names).map_err(io::Error::other)?)
     }
 
-    /// The other side's proof of its device over the transcript `t` as the side `role`, by the
-    /// deadline of the handshake: [`io::ErrorKind::PermissionDenied`] when it does not hold.
-    fn proved(&mut self, role: &str, t: &[u8; 32], left: &dyn Fn() -> Duration) -> io::Result<super::peer::Peer> {
-        let bytes = self.receive_by(IDENTITY_MAX, left(), |_| left())?.ok_or_else(|| io::Error::from(io::ErrorKind::UnexpectedEof))?;
-        let identity: Identity = serde_json::from_slice(&bytes).map_err(|_| refused())?;
-        // One key has one text: it is compared and kept by it.
-        let key = super::peer::device_key(&identity.key).ok_or_else(refused)?;
-        if !super::peer::proves(&key, role, t, &identity.proof) {
-            return Err(refused());
-        }
-        Ok(super::peer::Peer { key, user: super::peer::clean_name(&identity.user), computer: super::peer::clean_name(&identity.computer) })
+    /// Takes the names of the other side, by the deadline of the handshake.
+    fn learn(&mut self, left: &dyn Fn() -> Duration) -> io::Result<()> {
+        let bytes = self.receive_by(NAMES_MAX, left(), |_| left())?.ok_or_else(|| io::Error::from(io::ErrorKind::UnexpectedEof))?;
+        let names: Names = serde_json::from_slice(&bytes).map_err(|_| refused())?;
+        self.peer.user = super::peer::clean_name(&names.user);
+        self.peer.computer = super::peer::clean_name(&names.computer);
+        Ok(())
     }
 
     /// Seals and sends `message`.
     pub fn send(&mut self, message: &[u8]) -> io::Result<()> {
         let len = u32::try_from(message.len()).ok().filter(|&n| n as usize <= MAX_MESSAGE).ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "message too long"))?;
-        let count = self.send.count;
-        self.send.count += 1;
-        let mut sealed = message.to_vec();
-        self.send.stream(count, &mut sealed);
-        let tag = self.send.tag(count, &sealed);
-        let mut frame = Vec::with_capacity(sealed.len() + 4 + HEAD_TAG + 32);
-        frame.extend_from_slice(&len.to_be_bytes());
-        frame.extend_from_slice(&self.send.head(count, len));
-        frame.extend_from_slice(&sealed);
-        frame.extend_from_slice(tag.as_bytes());
-        self.stream.write_all(&frame)?;
+        let mut sealed = vec![0; HEAD + message.len().min(PARTS_AT_ONCE * PART) + PARTS_AT_ONCE * TAG];
+        let mut filled = self.noise.write_message(&len.to_be_bytes(), &mut sealed).map_err(failed)?;
+        for part in message.chunks(PART) {
+            if sealed.len() - filled < part.len() + TAG {
+                self.stream.write_all(&sealed[..filled])?;
+                filled = 0;
+            }
+            filled += self.noise.write_message(part, &mut sealed[filled..]).map_err(failed)?;
+        }
+        self.stream.write_all(&sealed[..filled])?;
         self.stream.flush()
     }
 
@@ -431,8 +402,8 @@ impl Sealed {
     }
 
     /// The next message of at most `max` bytes, its length come within `wait`; none when the
-    /// other side closed between two. An error for a message whose hashes do not hold (changed
-    /// on the way, replayed, of another connection) or that is longer; a length that does not
+    /// other side closed between two. An error for a message that does not hold (changed on
+    /// the way, replayed, of another connection) or that is longer; a length that does not
     /// hold is refused before the message is read. The rest of the message has one deadline:
     /// [`IDLE`], and a second per [`RATE`] bytes, however it trickles in.
     pub(crate) fn receive_within(&mut self, max: usize, wait: Duration) -> io::Result<Option<Vec<u8>>> {
@@ -441,38 +412,33 @@ impl Sealed {
 
     /// [`Sealed::receive_within`] where the rest of a message of `len` bytes has `rest(len)`.
     fn receive_by(&mut self, max: usize, wait: Duration, rest: impl Fn(usize) -> Duration) -> io::Result<Option<Vec<u8>>> {
-        let mut head = [0u8; 4 + HEAD_TAG];
-        match read_by(&mut self.stream, &mut head, &deadline(wait), None) {
+        let mut head = [0u8; HEAD];
+        let left = deadline(wait);
+        match read_by(&mut self.stream, &mut head[..1], &left, None) {
             Ok(()) => {}
+            // Closed between two messages; within one it is cut off.
             Err(e) if e.kind() == io::ErrorKind::UnexpectedEof => return Ok(None),
             Err(e) => return Err(e),
         }
-        let changed = || io::Error::new(io::ErrorKind::InvalidData, "a message of the connection was changed");
-        let count = self.receive.count;
-        let len = u32::from_be_bytes([head[0], head[1], head[2], head[3]]);
-        if !same(&head[4..], &self.receive.head(count, len)) {
-            return Err(changed());
-        }
-        let len = len as usize;
+        read_by(&mut self.stream, &mut head[1..], &left, None)?;
+        let changed = |_| io::Error::new(io::ErrorKind::InvalidData, "a message of the connection was changed");
+        let mut len = [0u8; 4];
+        self.noise.read_message(&head, &mut len).map_err(changed)?;
+        let len = u32::from_be_bytes(len) as usize;
         if len > max {
             return Err(io::Error::new(io::ErrorKind::InvalidData, "message too long"));
         }
         let left = deadline(rest(len));
         // Grown as the bytes come, not made room for at once.
-        let mut sealed = Vec::new();
-        while sealed.len() < len {
-            let from = sealed.len();
-            sealed.resize(len.min(from + (64 << 10)), 0);
-            read_by(&mut self.stream, &mut sealed[from..], &left, None)?;
+        let (mut message, mut part) = (Vec::new(), vec![0; len.min(PART) + TAG]);
+        while message.len() < len {
+            let from = message.len();
+            let sealed = &mut part[..(len - from).min(PART) + TAG];
+            read_by(&mut self.stream, sealed, &left, None)?;
+            message.resize(from + sealed.len() - TAG, 0);
+            self.noise.read_message(sealed, &mut message[from..]).map_err(changed)?;
         }
-        let mut tag = [0u8; 32];
-        read_by(&mut self.stream, &mut tag, &left, None)?;
-        if !same(&tag, self.receive.tag(count, &sealed).as_bytes()) {
-            return Err(changed());
-        }
-        self.receive.count += 1;
-        self.receive.stream(count, &mut sealed);
-        Ok(Some(sealed))
+        Ok(Some(message))
     }
 }
 

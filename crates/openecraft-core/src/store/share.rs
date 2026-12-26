@@ -140,7 +140,7 @@ pub fn open(fs: Fs, project_dir: &Path, me: &Me, options: &Options, clock: Clock
         folded,
         address: format!("{address}:{port}"),
         version: env!("CARGO_PKG_VERSION").to_string(),
-        key: secret.to_hex(),
+        key: secret.to_text(),
         device: peer::device().map_err(fail)?.public(),
         app: me.app.to_string(),
         pid: super::local::program_number(&*fs),
@@ -181,7 +181,17 @@ fn not_announced() -> Unopened {
 
 /// The host of the session file `file` of `project_dir`.
 fn join(fs: &dyn FileSystem, project_dir: &Path, file: &SessionFile) -> Result<Opened, Unopened> {
+    if let Some(why) = other_version(file) {
+        return Err(Unopened::Failed(why));
+    }
     Client::on_share(fs, project_dir, file).map(Opened::Guest).ok_or_else(not_announced)
+}
+
+/// Why this program does not join the host of `file`, whose connections are of another version
+/// ([`wire::MAGIC`]): neither side falls back to the version of the other.
+pub(crate) fn other_version(file: &SessionFile) -> Option<String> {
+    let other = wire::another_version(&file.key).filter(|_| !file.released)?;
+    Some(tr_fmt!("{} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version", peer::clean_name(&file.computer), peer::clean_name(&file.version), other, env!("CARGO_PKG_VERSION"), wire::VERSION))
 }
 
 /// The program of this computer that holds the lock of the operating system on `project_dir`.
@@ -202,7 +212,7 @@ pub(crate) fn guests_dir(project_dir: &Path, n: u64) -> PathBuf {
 /// The start of the name of a folder of admissions ([`guests_dir`]).
 pub(crate) const GUESTS: &str = "guests-";
 /// What the file of an admission starts with: the kind of the device key it names.
-const ADMISSION_KEY: &str = "ed25519";
+const ADMISSION_KEY: &str = "x25519";
 /// The longest file of an admission that is read.
 const ADMISSION_MAX: u64 = 128;
 /// How long a host believes an admission it read before it reads its file again: one removed

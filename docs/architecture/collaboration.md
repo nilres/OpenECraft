@@ -80,8 +80,8 @@ session, as the team server would; the others join it.
 guests check the host's certificate against the fingerprint in the session file, so no other machine can pose as
 the host. Built so far (3.26 PR 5d, `store::share`) without a certificate: host and guest each prove that they know
 the key of the session file before a request passes, without sending it, and then the device key of their user on
-their computer; every message is encrypted with keys made for its connection alone (forward secrecy) and carries a
-keyed hash. See [Security of the connections](#security-of-the-connections) for what this protects and what it does
+their computer, in a handshake of the Noise Protocol Framework; every message is encrypted with keys made for its
+connection alone (forward secrecy). See [Security of the connections](#security-of-the-connections) for what this protects and what it does
 not.
 
 ### Security of the connections
@@ -97,29 +97,43 @@ comparing the code is optional.**
 - **The key and the random numbers of the handshake come from the operating system** (`getrandom`, in the browser its
   `crypto.getRandomValues`). When it gives none, nothing is hosted. The random numbers of `uuid::random` (the hash
   seeds of std) are kept for names that are not secret.
-- **The handshake** (`OECSHARE/4`): the guest sends the protocol, the host a random number and the public half of an
-  X25519 key pair made for this connection alone, the guest its own of both and its proof of the key, and only then
-  the host its proof: a host answers nobody who does not hold the key with anything keyed by it, so a scanner gets no
-  hash of the key to guess against. Proofs and keys are keyed BLAKE3 hashes of the transcript (protocol and version,
-  both random numbers, both public halves), so a changed version or a recorded handshake fails. The keys of the
-  connection also take the secret both sides agree on with X25519, which neither sends and both forget with the
-  connection (**forward secrecy**: a copy of the session file read later decrypts nothing that was recorded; a
-  public half that agrees on nothing is refused). Then, sealed, each side proves its **device key** over the
-  transcript: an Ed25519 key of its user on its computer, kept in the program's local data
-  (`%LOCALAPPDATA%\OpenECraft\data\share-device.key`, elsewhere the data folder of the user), never on the share.
+- **The handshake** (`OECSHARE/5`) is one of the [Noise Protocol Framework](https://noiseprotocol.org/noise.html),
+  `Noise_XXpsk0_25519_ChaChaPoly_BLAKE2s`, made by the library `snow`; the program derives no key and encrypts nothing
+  itself. The guest is the initiator and the key of the session file the pre-shared key. The guest sends the protocol and
+  the host a random number; both are the prologue of Noise, so that another version or a recorded handshake fails. Then:
+  1. the guest: `psk, e`, which proves that it knows the key. A host answers nobody who does not with anything keyed by
+     it, so a scanner gets nothing to check a guessed key against;
+  2. the host: `e, ee, s, es`, which proves the key and the host's **device key**;
+  3. the guest: `s, se`, which proves its own device key.
+
+  `ee` is an exchange with keys made for this connection alone (**forward secrecy**: a copy of the session file read later
+  decrypts nothing that was recorded). The device keys are sent encrypted, so who does not hold the key of the session
+  does not learn who connects. Then each side sends its names of user and computer, sealed. `snow` takes a public key that
+  agrees on zeros with everybody, as Noise allows; the program refuses one (`wire::agrees`), and a device key that is not
+  the one encoding of its number, since keys are compared by their text.
+- **The device key** is an X25519 key of a user on a computer, kept in the program's local data
+  (`%LOCALAPPDATA%\OpenECraft\data\share-device.key`, elsewhere the data folder of the user), never on the share. The file
+  holds an Ed25519 key, as programs before Noise wrote it, and the X25519 key is the one it converts to, so a computer stays
+  the one others met.
   It is written whole or not at all, and one program of the user at a time makes it. A file there that holds no key is moved aside to
   `share-device.key-<16 digits>` and a new key made; when the file can be neither read nor made, the key is one of this run alone,
   which the window Known computers and `share_requests` (`host_key_problem`) say.
-  A proof made for another connection fails. The whole handshake has one deadline of 3 seconds, not one per read. A host that refuses a
-  guest's proof answers with random bytes where its proof would be, so the guest tells a wrong key from a
+- **Deadline and refusal.** The whole handshake has one deadline of 3 seconds, not one per read. A host that refuses a
+  guest answers with random bytes where its message would be, so the guest tells a wrong key from a
   connection the host cut off or closed (tried again, see below: nothing was sent yet).
   A wrong key means that the program at the host's address is not the host the guest joined (a new host at its
   port): the guest keeps its transactions, takes the host for gone after a few tries in a row and reads the session
   file again to join the one that is.
-- **The messages**: per direction a cipher key and a hash key derived from the key and the transcript; each message
-  is encrypted with the BLAKE3 output of its number and carries a keyed hash of its number, length and bytes. Its
-  length is checked by a hash of its own before the message is read, and the message is read as it arrives: a
-  changed length costs the host no memory and no wait. A request is two messages: a head with its version, its length
+- **Versions do not mix.** The key in the session file starts with the version of the protocol (`5:`). A development build before
+  Noise finds no key it can read there and does not connect; this one tells the key of another version and says which
+  computer has the project open with which version of OpenECraft and of the connection. Neither falls back to the protocol of
+  the other. No release had these connections before Noise: OpenECraft 0.1.7 and earlier know nothing of a host and write
+  their files beside it, so they must not have the folder open meanwhile.
+- **The messages**: Noise messages hold at most 65,535 bytes, so a message is one with its length, then its bytes in parts of
+  at most 65,519. The library numbers them in each direction and adds a tag to each: one that is changed, left out, sent again
+  or in another order ends the connection. The length is checked before anything of the message is read, and the message is
+  read as it arrives: a changed length costs the host no memory and no wait. Nothing is passed on before the last part came.
+  A request is two messages: a head with its version, its length
   and, for a transaction, the admission (below), then the request. Until the admission holds, the host reads no
   message longer than 64 KiB, so a holder of the key alone cannot make it keep a long one in memory (see "Approval comes before the request is read"). A message has one
   deadline: a minute for its length to come, then a minute and a second per MiB for the rest, however it trickles in.
@@ -215,12 +229,12 @@ comparing the code is optional.**
   only what people compare or type: approving, denying and ending act on the exact request (device key, admission, role
   and *h*), and a request whose code is already on the screen is begun again with other numbers instead of being shown.
 - **Known computers, on both ends.** Each side keeps the device keys it met, by user, each with its computer and when
-  it was first and last met (`share-known.json` beside the device key). A key met before under the same names shows its user as known
+  it was first and last met (`share-known-x25519.json` beside the device key; the list of a development build before Noise, `share-known.json`, is converted once and moved aside). A key met before under the same names shows its user as known
   since then; one that shows another user or computer than before is a warning with the name it was met by (approving or confirming it records the new name); a known user on a computer of a new name is a mild note; another key under a user and computer met
   before, or under a name that only looks like one (`0` for `O`, `l` for `I`, case, spaces), is a warning to
   double-check the code: "This is not the computer you connected with before as *name*" at the host, "The host
   *name* has a different key than last time" at the guest. A list that cannot be read is no empty one: every
-  computer is then a warning. One that holds no list (a power cut) is moved aside to `share-known.json-<16 digits>` when the next key is added, which
+  computer is then a warning. One that holds no list (a power cut) is moved aside to `share-known-x25519.json-<16 digits>` when the next key is added, which
   starts a new one; one that cannot be opened at the moment is left as it is, and nothing is added. The list is flushed to the disk and changed by one program at a time. A guest in the editor sends nothing to a host with such
   a warning until its user confirms "Join *host* as editor? Compare the code first" (its key, when the host has nothing
   to ask and so there is no code); a known or new host takes no
@@ -287,9 +301,12 @@ Limits:
   Windows Server, Samba and a NAS give a reader on another computer the current listing and times is tested in
   roadmap [5.11](../roadmap/phase-5-co-authoring.md#5-11), not yet.
 - A session file left by a host that crashed keeps its key until the next host removes it.
-- The key stays in memory as text in some places (session files, announcements) and may end up in a crash dump; the
-  key itself and the keys of each connection are overwritten when they go, and the requests a host has not answered
-  are counted by a name of the key.
+- **Keys in memory.** The key of the session and the keys of each connection are overwritten when they go (`snow` does it in the
+  copy of `vendor/snow`), but not every copy: the compiler leaves some where a value was returned or moved, and the key of
+  the session stays as text in some places (session files, announcements). They may end up in a crash dump. The requests a
+  host has not answered are counted by a name of the key.
+- **Quantum computers.** A large one could compute the exchanges of X25519. Traffic recorded today stays closed to it only
+  as long as the key of its session file is not known: whoever could read the share has that key (roadmap [5.21](../roadmap/phase-5-co-authoring.md#5-21)).
 - A connection that proved the key is kept for a minute without a request; only holders of the key can keep one
   open, 32 of one address: the holders of two addresses can take all 64 and keep new guests out while they do.
 - The handshakes are not authenticated before they end: a machine with more than 8 addresses (or IPv6 networks of

@@ -489,7 +489,7 @@ impl Host {
         let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))?;
         let port = listener.local_addr()?.port();
         let secret = wire::Secret::random()?;
-        let announced = Announcement { v: VERSION, port, key: secret.to_hex(), device: share::peer::device()?.public(), client, session: session.to_string(), app: app.to_string(), pid: program_number(&*fs), computer: share::computer() };
+        let announced = Announcement { v: VERSION, port, key: secret.to_text(), device: share::peer::device()?.public(), client, session: session.to_string(), app: app.to_string(), pid: program_number(&*fs), computer: share::computer() };
         // The admissions of the guests of a host before are not this one's.
         let guests = dir.join(LOCAL_GUESTS);
         lease::remove_known(&*fs, &guests, share::is_admission_id);
@@ -1154,7 +1154,7 @@ impl Client {
     pub fn join_to_read(fs: &dyn FileSystem, project_dir: &Path) -> Result<Join, String> {
         if !is_hosted(fs, project_dir) {
             return match lease_holder(fs, project_dir) {
-                Some(file) => Client::on_share_to_read(project_dir, &file).map(Join::Joined).ok_or_else(|| tr("Another program hosts the project on the share but has not written yet where it is reached").to_string()),
+                Some(file) => Client::on_share_to_read(project_dir, &file).map(Join::Joined).ok_or_else(|| share::other_version(&file).unwrap_or_else(|| tr("Another program hosts the project on the share but has not written yet where it is reached").to_string())),
                 None => Ok(Join::Alone),
             };
         }
@@ -1185,7 +1185,7 @@ impl Client {
         if !host.computer.eq_ignore_ascii_case(here) {
             return Err(tr("A program on another computer has the project open, and this program cannot reach it: close the project there").to_string());
         }
-        let secret = wire::Secret::from_hex(&host.key).ok_or_else(|| tr("The program that has the project open is of another version: close it, then open the project again").to_string())?;
+        let secret = wire::Secret::from_text(&host.key).ok_or_else(|| tr("The program that has the project open is of another version: close it, then open the project again").to_string())?;
         let device = share::peer::device().map_err(|e| io_error(&e))?;
         Ok(Client { host: Box::new(host), author: String::new(), via: Via::Local { secret, admission: None }, admissions: None, peers: Peers::of(device) })
     }
@@ -1303,7 +1303,7 @@ impl Client {
         if file.released {
             return None;
         }
-        let secret = wire::Secret::from_hex(&file.key)?;
+        let secret = wire::Secret::from_text(&file.key)?;
         share::peer::device_key(&file.device)?;
         let device = share::peer::device().ok()?;
         let port = file.address.rsplit_once(':').and_then(|(_, port)| port.parse().ok())?;

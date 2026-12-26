@@ -6,6 +6,9 @@ the installers, the Docker images, CI and releases.
 - Test profile: `cargo test` builds the workspace crates with `opt-level = 1` (`[profile.test]`
   of the root `Cargo.toml`, debug assertions kept), `cargo build` / `cargo run` with 0: a
   test run after a debug build compiles the workspace crates once more
+- Patched crates (`vendor/`, each with its `PATCHED.md`) are no members of the workspace, so the three checks
+  do not run their tests. **After every change under `vendor/snow`** (the encryption of shared folders) run
+  `cargo test --manifest-path vendor/snow/Cargo.toml` too: only its `tests/zeroize.rs` checks that keys are overwritten
 - Speed budgets: `cargo bench -p openecraft-analysis --bench speed` measures open, edit + analysis
   refresh, drawing and switching a page and the full checks on the generated 500-page project and exits
   with an error over a limit (`-- 2000`, `-- 5000` or `-- all` for the larger ones, minutes and several

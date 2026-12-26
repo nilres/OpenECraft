@@ -1113,8 +1113,8 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   it at, a new key of 32 bytes, its program and process into `.session/<n>.json` (`SessionFile::address`, `key`,
   `app`, `pid`), and a thread renews the heartbeat, in the time of the share (`lease::share_now`), while it runs (`share::Hosting`), also when nobody edits. The
   next finds the address there and joins it with the requests of one computer (`Request`, `Answer`), sealed
-  (`share::wire`: both sides prove the key with a keyed BLAKE3 hash of two random numbers, then every message is
-  encrypted with a key stream of BLAKE3 and carries a keyed hash; the key never crosses the network). The host
+  (`share::wire`: a handshake of the Noise Protocol Framework, `Noise_XXpsk0_25519_ChaChaPoly_BLAKE2s`, with the key as
+  the pre-shared key, which never crosses the network; [collaboration.md](collaboration.md#security-of-the-connections)). The host
   flushes every transaction to the share before it publishes it to a guest or confirms it, and checks the lease
   before it applies a guest's transaction and after the flush (`Host::confirm`, `share::confirmed`, which the
   session's `apply_for_client` uses): a check that fails, also for a moment (the share), answers nothing, so the
