@@ -52,9 +52,18 @@ fn page_numbers_given_by_commands_are_marked_and_typed_names_are_not() {
     let new = |before: &Project, after: &Project| {
         after.pages.iter().filter(|a| !before.pages.iter().any(|b| b.id == a.id)).map(|a| (a.id, a.name.clone())).collect::<Vec<_>>()
     };
-    let (added, given) = marks(&p, &prj, "add_page", json!({}));
+    // `add_page` is a tool of the command line and MCP: it changes the project, the host makes the step.
+    let add = |args: serde_json::Value| {
+        let mut work = prj.clone();
+        let tool = crate::output::find("add_page").unwrap();
+        crate::output::run(tool, &p, Some(&mut work), &Args(args.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
+        let given = std::mem::take(&mut work.numbering.given);
+        let given: Vec<_> = given.into_iter().filter(|g| g.group == openecraft_core::allocation::PAGE).map(|g| (g.scope.parse().unwrap(), g.value)).collect();
+        (work, given)
+    };
+    let (added, given) = add(json!({}));
     assert_eq!((given.len(), &given), (1, &new(&prj, &added)));
-    let (typed, given) = marks(&p, &prj, "add_page", json!({ "name": "Pump" }));
+    let (typed, given) = add(json!({ "name": "Pump" }));
     assert!(given.is_empty() && new(&prj, &typed)[0].1 == "Pump");
     let (copied, given) = marks(&p, &prj, "duplicate_pages", json!({ "pages": prj.pages[1].name }));
     assert_eq!((given.len(), &given), (1, &new(&prj, &copied)));
