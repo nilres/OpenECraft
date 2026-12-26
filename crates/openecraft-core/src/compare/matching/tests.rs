@@ -3,12 +3,13 @@ use crate::model::comparison::MatchKey;
 use crate::model::{Page, PageKind};
 use crate::sample::demo_project;
 
-/// The demo copied into a new project of another client, so that no id is the same.
-fn stranger() -> Project {
+/// The pages of the demo (without that of the panel layout, which stays in its project) copied into a new project of
+/// the client `client`: two of them have no id in common.
+fn copy(client: u16) -> Project {
     let demo = demo_project();
-    let mut prj = Project { client: 7, ..Project::default() };
+    let mut prj = Project { client, ..Project::default() };
     prj.pages.clear();
-    let pages: Vec<usize> = (0..demo.pages.len()).collect();
+    let pages: Vec<usize> = (0..demo.pages.len()).filter(|i| crate::transfer::copies(demo.pages[*i].kind)).collect();
     crate::transfer::copy_pages_at(&demo, &pages, &mut prj, 0, None).unwrap();
     prj
 }
@@ -33,7 +34,7 @@ fn a_project_equals_itself_by_every_key() {
 
 #[test]
 fn projects_without_common_ids_pair_by_their_keys() {
-    let (a, mut b) = (demo_project(), stranger());
+    let (a, mut b) = (copy(3), copy(7));
     assert!(a.pages.iter().all(|p| b.pages.iter().all(|q| p.id != q.id)), "no common ids");
     // By id nothing pairs.
     assert!(changes::changes(&a, &b).iter().any(|c| c.object == "Page" && c.kind == Kind::Removed));
@@ -111,8 +112,7 @@ fn foreign_keys_pair_first_and_whether_objects_of_one_side_count_is_the_schemes(
 
 #[test]
 fn a_function_pairs_within_its_device_only_and_moves_with_it() {
-    let a = demo_project();
-    let mut b = stranger();
+    let (a, mut b) = (copy(3), copy(7));
     let m = matched(&a, &b, &scheme()).unwrap();
     assert_eq!(m.changes.iter().filter(|c| c.kind == Kind::Moved).count(), 0);
     // A symbol goes to another page.
