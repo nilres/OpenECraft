@@ -834,7 +834,7 @@ impl App {
             library_sync: Default::default(),
             library_polled: 0.0,
             library_master_due: false,
-            library_masters: library_sync_ui::MasterTrust { trusted: trusted_masters, asking: None },
+            library_masters: library_sync_ui::MasterTrust { trusted: trusted_masters, asking: Vec::new() },
             requests_ui: Default::default(),
             branches_ui: Default::default(),
             git_ui: git_ui::GitUi::with_answers(git_answers),
@@ -1773,6 +1773,8 @@ impl App {
     fn refresh_session(&mut self, ctx: &egui::Context, editing: bool) {
         if self.plugins_ui.load_kept(&mut self.plugins) {
             self.session.plugins_changed();
+            // One of them may ask.
+            ctx.request_repaint();
         }
         self.route_elsewhere();
         self.check_elsewhere(ctx);
