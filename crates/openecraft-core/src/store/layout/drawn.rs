@@ -340,13 +340,17 @@ impl GraphicsSource for FolderGraphics {
             Err(e) => return Err(cannot_read(&path, &e)),
         };
         let now = content.as_deref().map(stamps::hash).unwrap_or_default();
+        // What the open read is what it holds still; another content may lie behind a link made since.
+        if now != hash {
+            storage::refuse_links(&*self.fs, &self.dir, [rel.as_str()])?;
+        }
         let drawing = match &content {
             None => Drawing::default(),
             Some(content) => {
                 let mut embedded = Files::new();
                 for named in storage::named_embedded(content) {
                     let name = &named[EMBEDDED.len()..];
-                    if let Ok(bytes) = self.fs.read(&self.dir.join(DOCUMENTS).join(name)) {
+                    if let Ok(bytes) = storage::read_embedded(&*self.fs, &self.dir.join(DOCUMENTS).join(name)) {
                         embedded.insert(named.clone(), bytes);
                         if let Some(seen) = SEEN.lock().ok().as_mut().and_then(|all| all.get_mut(&self.key).map(Arc::make_mut)) {
                             seen.name(format!("{DOCUMENTS}/{name}"));

@@ -79,7 +79,7 @@ fn a_device_of_the_incoming_side_gets_the_next_tag_with_all_that_names_it() {
         assert_eq!(state(&files, Kind::Device, "-K1", &[ours.device_id("-K1").unwrap()], &[id]), State::Open);
         let before = open(&files);
         let mut prj = before.clone();
-        let again = tags_again(&mut prj, ENTRY, &files, theirs, &[Incoming { kind: Kind::Device, id, tag: "-K1".into() }]).unwrap();
+        let again = tags_again(&mut prj, ENTRY, &files, [ours, theirs], &[Incoming { kind: Kind::Device, id, tag: "-K1".into() }]).unwrap();
         assert_eq!(again, [Again { id, from: "-K1".into(), to: "-K2".into() }]);
         assert_eq!([prj.device_id("-K1"), prj.device_id("-K2")], [ours.device_id("-K1"), Some(id)]);
         assert_eq!([mine, other].map(|page| prj.pages[page].symbols[0].tag.as_str()), ["-K1", "-K2"]);
@@ -125,7 +125,7 @@ fn a_cable_and_a_harness_of_the_incoming_side_get_the_next_tag_too() {
         let before = open(&files);
         let mut prj = before.clone();
         let incoming = [(Kind::Cable, ids[other][0], "-W1"), (Kind::Harness, ids[other][1], "-WH1")].map(|(kind, id, tag)| Incoming { kind, id, tag: tag.into() });
-        let again = tags_again(&mut prj, ENTRY, &files, theirs, &incoming).unwrap();
+        let again = tags_again(&mut prj, ENTRY, &files, [ours, theirs], &incoming).unwrap();
         assert_eq!(again.iter().map(|a| a.to.as_str()).collect::<Vec<_>>(), ["-W2", "-WH2"]);
         for (side, [cable, harness]) in [(mine, ["-W1", "-WH1"]), (other, ["-W2", "-WH2"])] {
             assert_eq!(prj.cables.iter().find(|c| c.id == ids[side][0]).unwrap().tag, cable);
@@ -137,6 +137,48 @@ fn a_cable_and_a_harness_of_the_incoming_side_get_the_next_tag_too() {
         undone.apply_step(&engine::diff(&before, &prj).into_iter().rev().map(|op| Op::Typed(op.inverse())).collect::<Vec<_>>()).unwrap();
         assert!(undone == before && undone.refs_agree() == (true, true, true, true));
     }
+}
+
+#[test]
+fn what_names_an_incoming_object_by_its_text_goes_with_it() {
+    let mut base = Project::new_default();
+    // A cable both sides have; the incoming side alone names its new device in it.
+    ops::add_cable(&mut base, "");
+    let shared = base.cables[0].id;
+    let mut sides = branches(&mut base);
+    let mut ids = Vec::new();
+    for (page, prj) in sides.iter_mut().enumerate() {
+        place(prj, page, 100.0);
+        place(prj, page, 200.0);
+        assert_eq!(ops::add_cable(prj, ""), "-W2");
+        prj.put_cable_value("-W2", "cable.source", "-K1");
+        prj.put_device_value("-K2", "device.material_owner", "-K1");
+        prj.put_device_value("-K2", "device.driven_by", "-K1");
+        let id = prj.new_id();
+        let values = [("function.cable".to_string(), "-W2".to_string())].into();
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "coil".into(), pos: p(300.0, 100.0), tag: "-W2".into(), values, ..Default::default() });
+        prj.sync_device_ids();
+        ids.push([prj.cables[1].id, id]);
+    }
+    sides[1].put_cable_value("-W1", "cable.target", "-K1");
+    let (ours, theirs) = (&sides[0], &sides[1]);
+    let files = merged(&base, ours, theirs);
+    let mut prj = open(&files);
+    let mut incoming: Vec<Incoming> = ["-K1", "-K2", "-W2"].map(|tag| Incoming { kind: Kind::Device, id: theirs.device_id(tag).unwrap(), tag: tag.into() }).into();
+    incoming.push(Incoming { kind: Kind::Cable, id: ids[1][0], tag: "-W2".into() });
+    let again = tags_again(&mut prj, ENTRY, &files, [ours, theirs], &incoming).unwrap();
+    let new = |id: u64| again.iter().find(|a| a.id == id).unwrap().to.as_str();
+    assert_eq!(incoming.iter().map(|o| new(o.id)).collect::<Vec<_>>(), ["-K3", "-K4", "-W3", "-W3"], "the row of the cable symbol goes with the cable");
+    for (side, [device, other, cable]) in [["-K1", "-K2", "-W2"], ["-K3", "-K4", "-W3"]].into_iter().enumerate() {
+        let symbol = prj.pages[side].symbols.iter().find(|s| s.id == ids[side][1]).unwrap();
+        assert_eq!((symbol.tag.as_str(), symbol.values.cable(), symbol.cable_ref.id()), (cable, cable, Some(ids[side][0])));
+        assert_eq!(prj.device_id(cable), sides[side].device_id("-W2"));
+        assert_eq!(prj.cable(cable).unwrap().own(&prj, "cable.source").as_deref(), Some(device));
+        assert_eq!(["device.material_owner", "device.driven_by"].map(|key| prj.device_own(other, key).unwrap().into_owned()), [device, device]);
+    }
+    let target = prj.cables.iter().find(|c| c.id == shared).unwrap().own(&prj, "cable.target");
+    assert_eq!(target.as_deref(), Some("-K3"), "the incoming side wrote it");
+    assert!(prj.refs_agree() == (true, true, true, true) && prj.side_refs_agree());
 }
 
 #[test]
@@ -155,7 +197,7 @@ fn what_is_protected_keeps_its_value_and_the_others_get_theirs() {
     let mut prj = open(&files);
     let before = prj.clone();
     let incoming: Vec<Incoming> = (1..=4).map(|n| format!("-K{n}")).map(|tag| Incoming { kind: Kind::Device, id: theirs.device_id(&tag).unwrap(), tag }).collect();
-    let again = tags_again(&mut prj, ENTRY, &files, &theirs, &incoming).unwrap();
+    let again = tags_again(&mut prj, ENTRY, &files, [&ours, &theirs], &incoming).unwrap();
     assert_eq!(again.iter().map(|a| [a.from.as_str(), a.to.as_str()]).collect::<Vec<_>>(), [["-K1", "-K5"], ["-K2", "-K6"]]);
     let again = wires_again(&mut prj, &ours, &theirs).unwrap();
     assert_eq!(again, [Again { id: open_wire, from: "1".into(), to: "3".into() }]);
@@ -183,7 +225,7 @@ fn a_new_tag_follows_the_format_and_the_place_and_a_released_page_keeps_its_own(
         } else {
             files
         };
-        let again = tags_again(&mut prj, ENTRY, &files, &sides[1], &incoming).unwrap();
+        let again = tags_again(&mut prj, ENTRY, &files, [&sides[0], &sides[1]], &incoming).unwrap();
         assert_eq!(again.iter().map(|a| a.to.as_str()).collect::<Vec<_>>(), if locked { vec![] } else { vec![next.as_str()] });
     }
 }

@@ -101,9 +101,11 @@
 8. File › Export and Print: PDF, DXF / DWG, SVG and the production data.	8. Datei › Exportieren und Drucken: PDF, DXF / DWG, SVG und die Fertigungsdaten.	8. Fichier › Exporter et Imprimer : PDF, DXF / DWG, SVG et les données de production.	8. Archivo › Exportar e Imprimir: PDF, DXF / DWG, SVG y los datos de producción.
 =A1+CAB1	=A1+CAB1	=A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = noch nicht im Schaltplan	? = pas encore dans le schéma	? = aún no está en el esquema
+A DXF or DWG drawing as graphics on the open page, at the scale you choose	Eine DXF- oder DWG-Zeichnung als Grafik auf der offenen Seite, im gewählten Maßstab	Un dessin DXF ou DWG comme graphiques sur la page ouverte, à l'échelle choisie	Un dibujo DXF o DWG como gráficos en la página abierta, a la escala elegida
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Eine DXF oder DWG eines anderen Gewerks unter der Zeichnung: mit ihrer Datei verknüpft, als eingebettete Kopie gespeichert, an ihrem Ursprung platziert	Un DXF ou DWG d'un autre corps de métier sous le dessin : lié à son fichier, conservé en copie incorporée, placé par son origine	Un DXF o DWG de otro oficio bajo el dibujo: vinculado a su archivo, guardado como copia incrustada, colocado por su origen
 A PLC on its own clock runs in real time.	Eine SPS mit eigener Uhr läuft in Echtzeit.	Un automate sur sa propre horloge tourne en temps réel.	Un PLC con su propio reloj funciona en tiempo real.
 A PLC outside the simulation runs it: the program shown here is not the one running.	Eine SPS außerhalb der Simulation führt sie aus: das hier gezeigte Programm ist nicht das laufende.	Un automate hors de la simulation l'exécute : le programme affiché ici n'est pas celui qui tourne.	Un PLC fuera de la simulación la ejecuta: el programa que se muestra aquí no es el que está en marcha.
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Ein WASM-Plugin läuft ohne Zugriff auf Dateien und das Netzwerk. Es wird aus einer ZIP-Datei mit seiner plugin.json und seinem Modul geladen und bleibt für die nächsten Sitzungen erhalten.	Un plugin WASM s'exécute sans accès aux fichiers ni au réseau. Il se charge depuis un fichier ZIP avec son plugin.json et son module, et il est conservé pour les prochaines sessions.	Un plugin WASM se ejecuta sin acceso a archivos ni a la red. Se carga desde un archivo ZIP con su plugin.json y su módulo, y se conserva para las próximas sesiones.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Eine in KiCad entworfene Platine als Gerätebox mit einem Anschlusspunkt für jeden Pin ihrer Steckverbinder, aus ihrer Netzliste	Une carte conçue dans KiCad comme boîte d'appareil avec un point de connexion pour chaque broche de ses connecteurs, d'après sa liste d'équipotentielles	Una placa diseñada en KiCad como caja de dispositivo con un punto de conexión por cada pin de sus conectores, a partir de su lista de redes
 A box that shades the light and reflects it	Ein Quader, der das Licht abschattet und reflektiert	Un parallélépipède qui fait de l'ombre et réfléchit la lumière	Un prisma que da sombra y refleja la luz
 A branch, a tag or a commit	Ein Zweig, ein Tag oder ein Commit	Une branche, un tag ou un commit	Una rama, una etiqueta o un commit
@@ -1077,6 +1079,7 @@ DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	
 DWG import failed: {}	DWG-Import fehlgeschlagen: {}	Échec de l'import DWG : {}	Error al importar el DWG: {}
 DWG imported as page {}: {} drawing elements, {} texts	DWG als Seite {} importiert: {} Zeichenelemente, {} Texte	DWG importé comme page {} : {} éléments de dessin, {} textes	DWG importado como página {}: {} elementos de dibujo, {} textos
 DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG als Seite {} importiert: {} Zeichenelemente, {} Texte (nicht importiert: {})	DWG importé comme page {} : {} éléments de dessin, {} textes (non importé : {})	DWG importado como página {}: {} elementos de dibujo, {} textos (no importado: {})
+DXF / DWG…	DXF / DWG…	DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF-Import fehlgeschlagen: {}	Échec de l'import DXF : {}	Error al importar el DXF: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF als Seite {} importiert: {} Zeichenelemente, {} Texte	DXF importé comme page {} : {} éléments de dessin, {} textes	DXF importado como página {}: {} elementos de dibujo, {} textos
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF als Seite {} importiert: {} Zeichenelemente, {} Texte (nicht importiert: {})	DXF importé comme page {} : {} éléments de dessin, {} textes (non importé : {})	DXF importado como página {}: {} elementos de dibujo, {} textos (no importado: {})
@@ -1527,6 +1530,7 @@ Export this workspace	Diesen Arbeitsbereich exportieren	Exporter cet espace de t
 Export workspaces…	Arbeitsbereiche exportieren…	Exporter les espaces de travail…	Exportar espacios de trabajo…
 Exported {}	{} exportiert	{} exporté	{} exportado
 Exporting {}	Exportiere {}	Exportation de {}	Exportando {}
+Exports and commands know the section by this name: it stays	Exporte und Befehle kennen den Abschnitt unter diesem Namen: er bleibt	Les exports et les commandes connaissent la section sous ce nom : il reste	Las exportaciones y los comandos conocen la sección por este nombre: se mantiene
 Export…	Exportieren…	Exporter…	Exportar…
 Expression	Ausdruck	Expression	Expresión
 Extend guides to canvas edges	Führungslinien bis zu den Zeichenflächenrändern verlängern	Prolonger les guides jusqu'aux bords de la zone de dessin	Extender las guías hasta los bordes del lienzo
@@ -1596,6 +1600,7 @@ First row	Erste Zeile	Première ligne	Primera fila
 First rung	Erste Sprosse	Premier barreau	Primer peldaño
 First value	Erster Wert	Première valeur	Primer valor
 Fit all plastic covers	Alle Kunststoffabdeckungen anbringen	Poser tous les capots plastiques	Colocar todas las cubiertas de plástico
+Fit into the drawing area	In den Zeichenbereich einpassen	Ajuster à la zone de dessin	Ajustar al área de dibujo
 Fit level	Etage einpassen	Ajuster le niveau	Ajustar el nivel
 Fit onto the page	Auf die Seite einpassen	Ajuster à la page	Ajustar a la página
 Fit page	Seite einpassen	Ajuster la page	Ajustar página
@@ -1698,6 +1703,7 @@ From the top left corner of the drawing area	Von der linken oberen Ecke des Zeic
 From – to	Von – bis	De – à	De – a
 From: {}	Aus: {}	Provenance : {}	Procede de: {}
 Front end	Oberfläche	Interface	Interfaz
+Frozen	Eingefroren	Figé	Congelado
 Full feed-in over a meter of its own	Volleinspeisung über einen eigenen Zähler	Injection totale par un compteur propre	Inyección total por un contador propio
 Full screen	Vollbild	Plein écran	Pantalla completa
 Fullest stretch	Vollster Abschnitt	Tronçon le plus rempli	Tramo más lleno
@@ -1747,6 +1753,7 @@ Git merges into the files of the project: your changes are kept and written when
 Git needs a project saved as a project folder or split project	Git braucht ein Projekt, das als Projektordner oder aufgeteiltes Projekt gespeichert ist	Git nécessite un projet enregistré comme dossier de projet ou projet divisé	Git necesita un proyecto guardado como carpeta de proyecto o proyecto dividido
 Git switches the branch: your changes are kept and made again on the project of the new branch	Git wechselt den Zweig: Ihre Änderungen werden aufbewahrt und auf dem Projekt des neuen Zweigs wiederholt	Git change de branche : vos modifications sont gardées et refaites sur le projet de la nouvelle branche	Git cambia de rama: sus cambios se conservan y se vuelven a hacer sobre el proyecto de la nueva rama
 Git takes the hooks from a folder outside the repository (core.hooksPath), where nothing is written. Add this line to the hook {} there:	Git nimmt die Hooks aus einem Ordner außerhalb des Repositorys (core.hooksPath), in den nichts geschrieben wird. Fügen Sie dort dem Hook {} diese Zeile hinzu:	Git prend les hooks dans un dossier hors du dépôt (core.hooksPath), où rien n'est écrit. Ajoutez-y cette ligne au hook {} :	Git toma los hooks de una carpeta fuera del repositorio (core.hooksPath), donde no se escribe nada. Añada allí esta línea al hook {}:
+Git takes the hooks from another folder than its own (core.hooksPath), where nothing is written. Add this line to the hook {} there:	Git nimmt die Hooks aus einem anderen Ordner als seinem eigenen (core.hooksPath), in den nichts geschrieben wird. Fügen Sie dort dem Hook {} diese Zeile hinzu:	Git prend les hooks dans un autre dossier que le sien (core.hooksPath), où rien n'est écrit. Ajoutez-y cette ligne au hook {} :	Git toma los hooks de una carpeta distinta de la suya (core.hooksPath), donde no se escribe nada. Añada allí esta línea al hook {}:
 Git works in the desktop editor only	Git funktioniert nur im Editor für den Desktop	Git ne fonctionne que dans l'éditeur de bureau	Git solo funciona en el editor de escritorio
 Git would run programs that this repository names itself when it reads the changes. The state is shown once you allow them:	Git würde beim Lesen der Änderungen Programme starten, die dieses Repository selbst nennt. Der Zustand wird angezeigt, sobald Sie sie erlauben:	Git lancerait, en lisant les modifications, des programmes que ce dépôt nomme lui-même. L'état s'affiche dès que vous les autorisez :	Git ejecutaría, al leer los cambios, programas que este repositorio nombra él mismo. El estado se muestra en cuanto los permita:
 Give new ID	Neue ID vergeben	Donner un nouvel ID	Dar nuevo ID
@@ -1819,6 +1826,7 @@ Height of the underside of the roof over the walls above the ground level of the
 Height of the working plane above the floor	Höhe der Nutzebene über dem Boden	Hauteur du plan utile au-dessus du sol	Altura del plano de trabajo sobre el suelo
 Height reserved for the title block on a 400 mm wide border; 0: the standard 32 mm	Für das Schriftfeld reservierte Höhe bei einem 400 mm breiten Rahmen; 0: die Standardhöhe von 32 mm	Hauteur réservée au cartouche pour un cadre de 400 mm de large ; 0 : la hauteur standard de 32 mm	Altura reservada para el cajetín en un marco de 400 mm de ancho; 0: la altura estándar de 32 mm
 Heights above floor (IEC 60204-1)	Höhen über Boden (IEC 60204-1)	Hauteurs au-dessus du sol (CEI 60204-1)	Alturas sobre el suelo (IEC 60204-1)
+Held by	Gehalten von	Retenue par	Retenida por
 Held while clicking, moving or scrolling. Ctrl is Cmd on macOS.	Beim Klicken, Verschieben oder Scrollen gedrückt gehalten. Strg ist Cmd unter macOS.	Maintenue en cliquant, déplaçant ou faisant défiler. Ctrl est Cmd sous macOS.	Se mantiene pulsada al hacer clic, mover o desplazar. Ctrl es Cmd en macOS.
 Help	Hilfe	Aide	Ayuda
 Hide	Ausblenden	Masquer	Ocultar
@@ -2066,6 +2074,7 @@ Kept changes	Aufbewahrte Änderungen	Modifications conservées	Cambios conservad
 Kept in the file and written back, but this version cannot show them	Bleiben in der Datei erhalten und werden zurückgeschrieben, diese Version kann sie aber nicht anzeigen	Conservées dans le fichier et réécrites, mais cette version ne peut pas les afficher	Se conservan en el archivo y se vuelven a escribir, pero esta versión no puede mostrarlos
 Kept in the settings file of the user and used by every project.	In der Einstellungsdatei des Benutzers gespeichert und von jedem Projekt verwendet.	Conservé dans le fichier de paramètres de l'utilisateur et utilisé par chaque projet.	Se guarda en el archivo de configuración del usuario y lo usan todos los proyectos.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	In der Einstellungsdatei des Benutzers gespeichert. Ein Projekt kann eine eigene Anzahl der Rückgängig-Schritte setzen; der Name und die zuletzt verwendeten Projekte sind Einstellungen dieses Computers.	Conservés dans le fichier de paramètres de l'utilisateur. Un projet peut définir son propre nombre d'étapes d'annulation ; le nom et les projets récents sont des paramètres de cet ordinateur.	Se guardan en el archivo de ajustes del usuario. Un proyecto puede fijar su propio número de pasos de deshacer; el nombre y los proyectos recientes son ajustes de este equipo.
+Kept plugins that do not load	Behaltene Plugins, die sich nicht laden lassen	Plugins conservés qui ne se chargent pas	Plugins conservados que no se cargan
 Key tips of the ribbon	Zugriffstasten des Menübands	Touches d'accès du ruban	Teclas de acceso de la cinta
 Key: {}	Schlüssel: {}	Clé : {}	Clave: {}
 Keyboard cursor	Tastaturcursor	Curseur clavier	Cursor de teclado
@@ -2095,6 +2104,7 @@ Landscape	Querformat	Paysage	Horizontal
 Language-neutral	Sprachneutral	Neutre quant à la langue	Neutro en idioma
 Large dot	Großer Punkt	Gros point	Punto grande
 Larger texts and buttons for a touch screen at the workbench	Größere Texte und Schaltflächen für einen Touchscreen an der Werkbank	Textes et boutons plus grands pour un écran tactile à l'établi	Textos y botones más grandes para una pantalla táctil en el banco de trabajo
+Larger than the drawing area of the page ({} x {} mm)	Größer als der Zeichenbereich der Seite ({} x {} mm)	Plus grand que la zone de dessin de la page ({} x {} mm)	Mayor que el área de dibujo de la página ({} x {} mm)
 Largest	Größte	Maximum	Máxima
 Largest mesh	Größte Masche	Plus grande maille	Malla más grande
 Largest rated current of the short-circuit protective device the Icc holds for; 0 = any	Größter Bemessungsstrom der Kurzschlussschutzeinrichtung, für den der Icc gilt; 0 = beliebig	Plus grand courant assigné du dispositif de protection contre les courts-circuits pour lequel l'Icc est valable ; 0 = quelconque	Mayor corriente asignada del dispositivo de protección contra cortocircuitos para la que vale la Icc; 0 = cualquiera
@@ -2199,6 +2209,7 @@ List it	Markieren (in der Vorschau auflisten)	Le marquer (lister dans l'aperçu)
 List projects	Projekte auflisten	Lister les projets	Listar proyectos
 Listening on {}	Erreichbar unter {}	À l'écoute sur {}	Escuchando en {}
 Live	Spannungsführend	Sous tension	Con tensión
+Load WASM plugin…	WASM-Plugin laden…	Charger un plugin WASM…	Cargar plugin WASM…
 Load losses	Kurzschlussverluste	Pertes dues à la charge	Pérdidas en carga
 Load models	Modelle laden	Charger les modèles	Cargar modelos
 Load of the commercial unit	Leistung der Gewerbeeinheit	Puissance du local commercial	Potencia del local comercial
@@ -2684,6 +2695,7 @@ Nothing was committed in {}: open the project to see why	In {} wurde nichts comm
 Number contacts automatically (13/14, 21/22 …)	Kontakte automatisch nummerieren (13/14, 21/22 …)	Numéroter les contacts automatiquement (13/14, 21/22 …)	Numerar los contactos automáticamente (13/14, 21/22 …)
 Number cores	Adern nummerieren	Numéroter les conducteurs	Numerar conductores
 Number devices	Betriebsmittel nummerieren	Numéroter les appareils	Numerar dispositivos
+Number of objects	Anzahl der Objekte	Nombre d'objets	Número de objetos
 Number prefix	Nummernpräfix	Préfixe de numéro	Prefijo de número
 Number the rows as rungs	Zeilen als Sprossen nummerieren	Numéroter les lignes comme barreaux	Numerar las filas como peldaños
 Number wires	Leitungen nummerieren	Numéroter les fils	Numerar hilos
@@ -2840,6 +2852,7 @@ Other side	Andere Seite	Autre côté	Otro lado
 Other values ({})	Weitere Werte ({})	Autres valeurs ({})	Otros valores ({})
 Otherwise along its way from entry to entry	Sonst entlang ihres Wegs von Einführung zu Einführung	Sinon le long de son tracé d'entrée à entrée	Si no, a lo largo de su recorrido de entrada a entrada
 Otherwise from the plant layout, or next to the other line-ups	Sonst aus dem Anlagenlayout oder neben den anderen Anreihungen	Sinon d'après le plan d'installation, ou à côté des autres juxtapositions	Si no, según el plano de la instalación o junto a las demás alineaciones
+Out of date	Veraltet	Périmé	Desactualizado
 Out since {} (pages locked)	Ausgelagert seit {} (Seiten gesperrt)	Extrait depuis le {} (pages verrouillées)	Extraído desde {} (páginas bloqueadas)
 Outer diameter (e.g. 8 mm) or DN	Außendurchmesser (z. B. 8 mm) oder DN	Diamètre extérieur (p. ex. 8 mm) ou DN	Diámetro exterior (p. ej. 8 mm) o DN
 Outer walls	Außenwände	Murs extérieurs	Paredes exteriores
@@ -2860,6 +2873,7 @@ Over all other wires and cables	Über alle anderen Leitungen und Kabel	Au-dessus
 Over the rooms of the building with its eaves on top of the highest level	Über den Räumen des Gebäudes mit der Traufe auf der obersten Ebene	Au-dessus des salles du bâtiment, l'égout sur le niveau le plus haut	Sobre las salas del edificio con el alero sobre el nivel más alto
 Overall dimensions	Gesamtmaße	Cotes hors tout	Dimensiones totales
 Overhang	Überstand	Débord	Vuelo
+Overlaps with	Überschneidet sich mit	Recoupe	Se solapa con
 Overridden: inherited value is {}	Überschrieben: geerbter Wert ist {}	Remplacé : la valeur héritée est {}	Anulado: el valor heredado es {}
 Overwrite	Überschreiben	Écraser	Sobrescribir
 Overwrite from the template: the panes of the built-in workspace at their default places	Aus der Vorlage überschreiben: die Fenster des eingebauten Arbeitsbereichs an ihren Standardplätzen	Écraser depuis le modèle : les volets de l'espace de travail intégré à leur place par défaut	Sobrescribir desde la plantilla: los paneles del espacio de trabajo integrado en sus lugares predeterminados
@@ -3072,9 +3086,11 @@ Plugin panes	Plugin-Fenster	Panneaux de plugin	Paneles de plugin
 Plugin {} is uninstalled	Das Plugin {} ist deinstalliert	Le plugin {} est désinstallé	El plugin {} está desinstalado
 Plugin {} is up to date	Das Plugin {} ist aktuell	Le plugin {} est à jour	El plugin {} está actualizado
 Plugin {} is updated to {}	Das Plugin {} ist auf {} aktualisiert	Le plugin {} est mis à jour vers {}	El plugin {} se ha actualizado a {}
+Plugin {} loaded	Plugin {} geladen	Plugin {} chargé	Plugin {} cargado
 Plugin {} {} is installed. It is loaded at the next start, or now with Load plugin.	Das Plugin {} {} ist installiert. Es wird beim nächsten Start geladen oder jetzt mit „Plugin laden“.	Le plugin {} {} est installé. Il est chargé au prochain démarrage, ou maintenant avec « Charger le plugin ».	El plugin {} {} está instalado. Se carga en el próximo inicio, o ahora con «Cargar plugin».
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Plugins fügen Befehle, Prüfungen, Berichte und Exporte hinzu. Externe Plugins werden aus den Ordnern der Umgebungsvariable {} geladen (ein Unterordner mit einer plugin.json je Plugin).	Les plugins ajoutent des commandes, des vérifications, des rapports et des exports. Les plugins externes sont chargés depuis les dossiers de la variable d'environnement {} (un sous-dossier avec un plugin.json par plugin).	Los plugins añaden comandos, comprobaciones, informes y exportaciones. Los plugins externos se cargan desde las carpetas de la variable de entorno {} (una subcarpeta con un plugin.json por plugin).
 Plugins not started	Nicht gestartete Plugins	Plugins non lancés	Plugins no iniciados
+Plugins of an earlier session	Plugins einer früheren Sitzung	Plugins d'une session précédente	Plugins de una sesión anterior
 Plus and minus leads from the modules to the inverter	Plus- und Minusleitung von den Modulen zum Wechselrichter	Câbles plus et moins des modules à l'onduleur	Cables positivo y negativo de los módulos al inversor
 Point	Punkt	Point	Punto
 Point at a project to see where it is kept.	Zeigen Sie auf ein Projekt, um zu sehen, wo es gespeichert ist.	Pointez un projet pour voir où il est enregistré.	Señale un proyecto para ver dónde está guardado.
@@ -3300,6 +3316,7 @@ Relative to the project folder where the file lies in it or beside it	Relativ zu
 Release all	Alle freigeben	Tout libérer	Liberar todo
 Release page	Seite der Version	Page de la version	Página de la versión
 Release route	Verlegung freigeben	Libérer le tracé	Liberar el recorrido
+Release section	Abschnitt freigeben	Libérer la section	Liberar la sección
 Release without saving	Ohne Speichern freigeben	Libérer sans enregistrer	Liberar sin guardar
 Release: lock all pages	Freigeben: alle Seiten sperren	Valider : verrouiller toutes les pages	Liberar: bloquear todas las páginas
 Released on {}	Veröffentlicht am {}	Publiée le {}	Publicada el {}
@@ -3707,6 +3724,7 @@ Select objects on the page first	Wählen Sie zuerst Objekte auf der Seite aus	S�
 Select on this page	Auf dieser Seite auswählen	Sélectionner sur cette page	Seleccionar en esta página
 Select wire	Verbindung auswählen	Sélectionner le fil	Seleccionar el cable
 Select wires on this page	Verbindungsstücke auf dieser Seite auswählen	Sélectionner les fils sur cette page	Seleccionar los cables de esta página
+Selected objects: {}	Ausgewählte Objekte: {}	Objets sélectionnés : {}	Objetos seleccionados: {}
 Selection ({})	Auswahl ({})	Sélection ({})	Selección ({})
 Selective main circuit breakers	Selektive Hauptleitungsschutzschalter	Disjoncteurs de branchement sélectifs	Interruptores automáticos selectivos de acometida
 Selective up to (kA)	Selektiv bis (kA)	Sélectif jusqu'à (kA)	Selectivo hasta (kA)
@@ -3749,6 +3767,7 @@ Settings scheme (JSON)	Einstellungsschema (JSON)	Schéma de paramètres (JSON)	E
 Settings taken over: {}	Einstellungen übernommen: {}	Paramètres repris : {}	Ajustes aplicados: {}
 Settings › Parts database switches back to it.	Unter Einstellungen › Artikeldatenbank lässt sich zu ihr zurückwechseln.	Paramètres › Base d'articles permet d'y revenir.	En Ajustes › Base de datos de artículos se vuelve a ella.
 Settings…	Einstellungen…	Paramètres…	Ajustes…
+Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Unter dem Mauszeiger liegen mehrere Fenster: Klicken Sie das Fenster an, in das die Objekte sollen, und ziehen Sie sie erneut.	Plusieurs fenêtres se trouvent sous le pointeur : cliquez sur celle où déposer les objets et faites-les glisser à nouveau.	Hay varias ventanas bajo el puntero: haga clic en aquella donde soltar los objetos y arrástrelos de nuevo.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Unter dem Mauszeiger liegen mehrere Fenster: Klicken Sie das Fenster an, in das die Seite soll, und ziehen Sie die Seite erneut.	Plusieurs fenêtres se trouvent sous le pointeur : cliquez sur celle où déposer la page et faites glisser la page à nouveau.	Hay varias ventanas bajo el puntero: haga clic en aquella donde soltar la página y arrastre la página de nuevo.
 Shade every second row	Jede zweite Zeile hinterlegen	Ombrer une ligne sur deux	Sombrear una fila de cada dos
 Shafts	Schächte	Gaines	Patinillos
@@ -3890,6 +3909,7 @@ Signed out on the project server.	Vom Projektserver abgemeldet.	Déconnecté du 
 Signed out on this device.	Auf diesem Gerät abgemeldet.	Déconnecté sur cet appareil.	Sesión cerrada en este dispositivo.
 Signed out on this device. The server sign-in could not be ended; check the connection.	Auf diesem Gerät abgemeldet. Die Anmeldung am Server konnte nicht beendet werden; prüfen Sie die Verbindung.	Déconnecté sur cet appareil. La session sur le serveur n'a pas pu être fermée ; vérifiez la connexion.	Sesión cerrada en este dispositivo. No se pudo cerrar la sesión en el servidor; compruebe la conexión.
 Signed with a key that nobody here confirmed: {}	Mit einem Schlüssel signiert, den hier niemand bestätigt hat: {}	Signé avec une clé que personne ici n'a confirmée : {}	Firmado con una clave que nadie aquí ha confirmado: {}
+Signed with a trusted key: {}	Mit einem vertrauenswürdigen Schlüssel signiert: {}	Signé avec une clé de confiance : {}	Firmado con una clave de confianza: {}
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it.	Meldet im Webbrowser mit Cloudflare Access an und speichert die Anmeldung für diesen Windows-Benutzer; Abmelden entfernt sie.	Se connecte avec Cloudflare Access dans le navigateur web et enregistre la connexion pour cet utilisateur Windows ; la déconnexion la supprime.	Inicia sesión con Cloudflare Access en el navegador web y guarda el inicio de sesión para este usuario de Windows; al cerrar sesión se elimina.
 Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	Die Stromkreise des Projekts simulieren: Taster und Schalter auf der Seite betätigen und Leitungen, Leuchten und Relais beobachten	Simuler les circuits du projet : actionner les boutons et les interrupteurs sur la page et observer les fils, les voyants et les relais	Simular los circuitos del proyecto: accionar los pulsadores e interruptores en la página y observar los hilos, los pilotos y los relés
 Simulation control	Simulationssteuerung	Commande de la simulation	Control de la simulación
@@ -4162,6 +4182,7 @@ Text offset	Textversatz	Décalage du texte	Desplazamiento del texto
 Text size	Textgröße	Taille du texte	Tamaño del texto
 Texts that are not translated ({})	Texte, die nicht übersetzt werden ({})	Textes qui ne sont pas traduits ({})	Textos que no se traducen ({})
 That of the symbol	Die des Symbols	Celle du symbole	La del símbolo
+The CSV and Excel files hold only the rows of this working section	Die CSV- und Excel-Dateien enthalten nur die Zeilen dieses Arbeitsabschnitts	Les fichiers CSV et Excel ne contiennent que les lignes de cette section de travail	Los archivos CSV y Excel contienen solo las filas de esta sección de trabajo
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Das EPLAN Data Portal bietet nur das Suchen und Lesen von Artikeln: Öffnen Sie das Datenportal-Fenster, um seine Artikel zu übernehmen.	L'EPLAN Data Portal permet seulement de rechercher et de lire des articles : ouvrez la fenêtre du portail de données pour ajouter ses articles.	El EPLAN Data Portal solo permite buscar y leer artículos: abra la ventana del portal de datos para añadir sus artículos.
 The EPLAN master data could not be read: {}	Die EPLAN-Stammdaten konnten nicht gelesen werden: {}	Les données de base EPLAN n'ont pas pu être lues : {}	No se pudieron leer los datos maestros de EPLAN: {}
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Das Einfügezentrum findet Symbole, Makros, Betriebsmittel und nicht platzierte Funktionen; Favoriten und zuletzt verwendete stehen vorn.	Le centre d'insertion trouve symboles, macros, appareils et fonctions non placées ; les favoris et les éléments récents viennent en premier.	El centro de inserción encuentra símbolos, macros, dispositivos y funciones no colocadas; los favoritos y los usados recientemente aparecen primero.
@@ -4186,7 +4207,9 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Der Assistent nutzt den KI-Dienst, den Sie verbinden, mit Ihrem eigenen Schlüssel. Schlüssel liegen in der Anmeldeinformationsverwaltung des Systems (Windows) oder nur für diese Sitzung vor; nie in den Einstellungen oder im Projekt.	L'assistant utilise le service IA que vous connectez, avec votre propre clé. Les clés sont conservées dans le gestionnaire d'identifiants du système (Windows) ou pour cette session seulement ; jamais dans les paramètres ou le projet.	El asistente usa el servicio de IA que usted conecta, con su propia clave. Las claves se guardan en el almacén de credenciales del sistema (Windows) o solo durante esta sesión; nunca en los ajustes ni en el proyecto.
 The assistant wants to change the project: {}	Der Assistent möchte das Projekt ändern: {}	L'assistant veut modifier le projet : {}	El asistente quiere cambiar el proyecto: {}
 The band of 500 mm around the task area, as far as it lies in the room	Der Streifen von 500 mm um den Bereich der Sehaufgabe, soweit er im Raum liegt	La bande de 500 mm autour de la zone de travail, pour autant qu'elle se trouve dans la salle	La franja de 500 mm alrededor del área de tarea, en la medida en que queda en la sala
+The block is not generated again and its pages keep the content they show now	Der Block wird nicht neu erzeugt, und seine Seiten behalten den Inhalt, den sie jetzt zeigen	Le bloc n'est plus généré et ses pages gardent le contenu qu'elles montrent maintenant	El bloque no se vuelve a generar y sus páginas conservan el contenido que muestran ahora
 The branch {} and the project changed the same values	Der Zweig {} und das Projekt haben dieselben Werte geändert	La branche {} et le projet ont modifié les mêmes valeurs	La rama {} y el proyecto cambiaron los mismos valores
+The branch {} holds the working section {}	Der Zweig {} hält den Arbeitsabschnitt {}	La branche {} retient la section de travail {}	La rama {} retiene la sección de trabajo {}
 The branch {} is shown: its changes stay apart from the project	Der Zweig {} wird angezeigt: Seine Änderungen bleiben vom Projekt getrennt	La branche {} est affichée : ses modifications restent à part du projet	Se muestra la rama {}: sus cambios quedan aparte del proyecto
 The branch {} is shown; go back to the project first	Der Zweig {} wird angezeigt; kehren Sie zuerst zum Projekt zurück	La branche {} est affichée ; revenez d'abord au projet	Se muestra la rama {}; vuelva primero al proyecto
 The branch {} is written as you edit; go back to the project to save it	Der Zweig {} wird beim Bearbeiten geschrieben; kehren Sie zum Projekt zurück, um es zu speichern	La branche {} est écrite pendant que vous la modifiez ; revenez au projet pour l'enregistrer	La rama {} se escribe mientras la edita; vuelva al proyecto para guardarlo
@@ -4413,6 +4436,8 @@ The plugin of these records is missing or switched off: they can be read only.	D
 The plugin of this command is switched off	Das Plugin dieses Befehls ist ausgeschaltet	Le plugin de cette commande est désactivé	El plugin de este comando está desactivado
 The plugin of wiring is switched off	Das Plugin der Verdrahtung ist ausgeschaltet	Le plugin du câblage est désactivé	El plugin del cableado está desactivado
 The plugin {} is switched off	Das Plugin {} ist ausgeschaltet	Le plugin {} est désactivé	El plugin {} está desactivado
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Die aus früheren Sitzungen behaltenen Plugins konnten nicht gelesen werden. Sie bleiben, wie sie sind; jetzt aus einer Datei geladene Plugins gelten nur für diese Sitzung.	Les plugins conservés des sessions précédentes n'ont pas pu être lus. Ils restent tels quels ; les plugins chargés maintenant depuis un fichier ne valent que pour cette session.	No se pudieron leer los plugins conservados de sesiones anteriores. Se quedan como están; los plugins cargados ahora desde un archivo solo valen para esta sesión.
+The plugins of the last session are still being read. Try again in a moment.	Die Plugins der letzten Sitzung werden noch gelesen. Versuchen Sie es gleich noch einmal.	Les plugins de la dernière session sont encore en cours de lecture. Réessayez dans un instant.	Los plugins de la última sesión aún se están leyendo. Inténtelo de nuevo en un momento.
 The point's coordinates in the coordinate reference system	Die Koordinaten des Punkts im Koordinatenreferenzsystem	Les coordonnées du point dans le système de coordonnées de référence	Las coordenadas del punto en el sistema de referencia de coordenadas
 The post; its accessories are the table beams, rails and clamps	Der Pfosten; sein Zubehör sind Tischträger, Schienen und Klemmen	Le pieu ; ses accessoires sont les poutres de table, les rails et les brides	El poste; sus accesorios son las vigas de mesa, los perfiles y las grapas
 The postcode suggests {}	Die Postleitzahl deutet auf {}	Le code postal suggère {}	El código postal sugiere {}
@@ -4443,6 +4468,7 @@ The project folder is being reorganised: your changes are kept and written when 
 The project has changes that are not committed, and the other branch would replace them. Commit them first, or create a new branch, which takes them along	Das Projekt hat Änderungen, die nicht committet sind, und der andere Zweig würde sie ersetzen. Committen Sie sie zuerst, oder erzeugen Sie einen neuen Zweig, der sie mitnimmt	Le projet a des modifications sans commit, et l'autre branche les remplacerait. Faites-en d'abord le commit, ou créez une nouvelle branche, qui les emporte	El proyecto tiene cambios sin commit, y la otra rama los reemplazaría. Haga primero su commit, o cree una rama nueva, que se los lleva
 The project has no reference drawings	Das Projekt hat keine Referenzzeichnungen	Le projet n'a pas de dessins de référence	El proyecto no tiene dibujos de referencia
 The project has no rooms	Das Projekt hat keine Räume	Le projet n'a pas de salles	El proyecto no tiene salas
+The project has no working sections yet: give one a title and a filter below, then save it.	Das Projekt hat noch keine Arbeitsabschnitte: Geben Sie unten einem einen Titel und einen Filter und speichern Sie ihn.	Le projet n'a pas encore de sections de travail : donnez un titre et un filtre à une section ci-dessous, puis enregistrez-la.	El proyecto aún no tiene secciones de trabajo: dé a una un título y un filtro abajo y guárdela.
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Das Projekt wird im Hintergrund analysiert und geprüft; bis das fertig ist, zeigen die Ergebnisse einen früheren Stand. Nach dem Hinzufügen oder Löschen von Seiten, Geräten oder Leitungen bleiben die Ansichten, die die Analyse brauchen, bis dahin leer.	Le projet est analysé et vérifié en arrière-plan ; d'ici là, les résultats affichés sont ceux d'un état antérieur. Après l'ajout ou la suppression de pages, d'appareils ou de fils, les vues qui ont besoin de l'analyse restent vides jusqu'à la fin.	El proyecto se analiza y comprueba en segundo plano; hasta que termine, los resultados mostrados son los de un estado anterior. Tras añadir o eliminar páginas, aparatos o hilos, las vistas que necesitan el análisis permanecen vacías hasta entonces.
 The project is being saved.	Das Projekt wird gespeichert.	Le projet est en cours d'enregistrement.	El proyecto se está guardando.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Das Projekt wird in einem Worker neben der Seite geprüft; die angezeigten Ergebnisse sind die eines früheren Stands, bis die Prüfung endet. Wurden Seiten, Geräte oder Leitungen hinzugefügt oder gelöscht, sind Meldungen, die auf eine Stelle zeigen, bis zur nächsten Prüfung des Projekts ausgeblendet.	Le projet est vérifié dans un worker à côté de la page ; les résultats affichés sont ceux d'un état antérieur jusqu'à la fin de la vérification. Après l'ajout ou la suppression de pages, d'appareils ou de fils, les messages qui désignent un emplacement sont masqués jusqu'à la prochaine vérification du projet.	El proyecto se comprueba en un worker junto a la página; los resultados mostrados son los de un estado anterior hasta que termine. Tras añadir o eliminar páginas, dispositivos o hilos, los mensajes que señalan un lugar se ocultan hasta que el proyecto se vuelva a comprobar.
@@ -4481,6 +4507,8 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Der Bericht als Tabellen und Auswertungsseiten	Le rapport sous forme de tableaux et de pages de rapport	El informe como tablas y páginas de informe
 The report block has changed	Der Auswertungsblock hat sich geändert	Le bloc de rapports a changé	El bloque de informes ha cambiado
 The report definition comes from the standard {}: give it another name to store it as the project's own	Die Auswertungsdefinition kommt aus der Norm {}: Geben Sie ihr einen anderen Namen, um sie als eigene des Projekts zu speichern	La définition de rapport vient de la norme {} : donnez-lui un autre nom pour l'enregistrer comme définition propre au projet	La definición de informe viene de la norma {}: dele otro nombre para guardarla como propia del proyecto
+The report has changed since its pages were generated	Die Auswertung hat sich geändert, seit ihre Seiten erzeugt wurden	Le rapport a changé depuis la génération de ses pages	El informe ha cambiado desde que se generaron sus páginas
+The report of this page is frozen	Die Auswertung dieser Seite ist eingefroren	Le rapport de cette page est figé	El informe de esta página está congelado
 The repository is set up	Das Repository ist eingerichtet	Le dépôt est configuré	El repositorio está configurado
 The repository is set up. The set-up can be run again, for example to add the workflow:	Das Repository ist eingerichtet. Die Einrichtung kann erneut ausgeführt werden, etwa um den Workflow hinzuzufügen:	Le dépôt est configuré. La configuration peut être relancée, par exemple pour ajouter le workflow :	El repositorio está configurado. La configuración se puede ejecutar de nuevo, por ejemplo para añadir el workflow:
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Das Menüband mit der Registerkarte Datei ersetzt die Menüs; Strg+Umschalt+P findet jeden Befehl.	Le ruban avec l'onglet Fichier remplace les menus ; Ctrl+Maj+P trouve n'importe quelle commande.	La cinta de opciones con la pestaña Archivo sustituye a los menús; Ctrl+Mayús+P encuentra cualquier comando.
@@ -4578,12 +4606,14 @@ Their places, sizes and busbars are set in the Buildings pane.	Ihre Orte, Maße 
 Theme	Farbschema	Thème	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Es gibt mehrere geplante Geräte {} im Segment: ändern Sie das Kennzeichen eines davon	Il y a plusieurs appareils planifiés {} dans le segment : modifiez le repère de l'un d'eux	Hay varios equipos planificados {} en el segmento: cambie la identificación de uno de ellos
 There are several segments {}: rename one of them	Es gibt mehrere Segmente {}: benennen Sie eines davon um	Il y a plusieurs segments {} : renommez l'un d'eux	Hay varios segmentos {}: cambie el nombre de uno de ellos
+There is already a working section named {}	Es gibt bereits einen Arbeitsabschnitt namens {}	Il existe déjà une section de travail nommée {}	Ya hay una sección de trabajo llamada {}
 There is nothing to import	Es gibt nichts zu importieren	Il n'y a rien à importer	No hay nada que importar
 There is nothing to save	Es gibt nichts zu speichern	Il n'y a rien à enregistrer	No hay nada que guardar
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Diese Optionen kamen ohne ihre Konfiguratorbedingung mit, die das Ziel nicht hat oder nicht erfüllt: {}	Ces options ont été reprises sans leur condition de configurateur, que la cible n'a pas ou ne remplit pas : {}	Estas opciones se copiaron sin su condición del configurador, que el destino no tiene o no cumple: {}
 These settings are edited in their panes:	Diese Einstellungen werden in ihren Fenstern bearbeitet:	Ces paramètres se modifient dans leurs panneaux :	Estos ajustes se editan en sus paneles:
 They can come from someone else, with a folder that was sent or unpacked, and can do anything you can do. Allow them only when you know them. You are asked again when they change.	Sie können von jemand anderem stammen, mit einem zugesandten oder entpackten Ordner, und alles tun, was Sie tun können. Erlauben Sie sie nur, wenn Sie sie kennen. Sie werden erneut gefragt, wenn sie sich ändern.	Ils peuvent venir de quelqu'un d'autre, avec un dossier envoyé ou décompressé, et peuvent faire tout ce que vous pouvez faire. Ne les autorisez que si vous les connaissez. La question est posée de nouveau quand ils changent.	Pueden venir de otra persona, con una carpeta enviada o descomprimida, y pueden hacer todo lo que puede hacer usted. Permítalos solo si los conoce. Se le pregunta de nuevo cuando cambian.
 They stay and shine with the field; otherwise the field takes their place	Sie bleiben und leuchten mit dem Feld; sonst tritt das Feld an ihre Stelle	Ils restent et éclairent avec le champ ; sinon le champ prend leur place	Permanecen e iluminan junto con el campo; si no, el campo ocupa su lugar
+They stay kept and are tried again at the next start.	Sie bleiben erhalten und werden beim nächsten Start noch einmal versucht.	Ils restent conservés et sont réessayés au prochain démarrage.	Siguen conservados y se vuelven a intentar en el próximo inicio.
 Thickness	Dicke	Épaisseur	Grosor
 Thinner air needs more air flow	Dünnere Luft braucht mehr Luftvolumenstrom	Un air plus rare demande plus de débit d'air	El aire más enrarecido necesita más caudal de aire
 This cannot be undone.	Das kann nicht rückgängig gemacht werden.	Ceci ne peut pas être annulé.	Esto no se puede deshacer.
@@ -4660,6 +4690,7 @@ Translations of texts that are gone ({})	Übersetzungen von Texten, die es nicht
 Transmittance	Transmissionsgrad	Facteur de transmission	Transmitancia
 Transparency: how much of the paper shows through	Transparenz: wie viel vom Papier durchscheint	Transparence : part du papier qui transparaît	Transparencia: cuánto del papel se ve a través
 Trust and start	Vertrauen und starten	Faire confiance et lancer	Confiar e iniciar
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Vertrauen Sie ihm nur, wenn Sie wissen, wer es gemacht hat. Es bleibt dann für die nächsten Sitzungen erhalten; bei einer anderen Version wird erneut gefragt.	Ne lui faites confiance que si vous savez qui l'a créé. Il est alors conservé pour les prochaines sessions ; pour une autre version, la question est posée de nouveau.	Confíe en él solo si sabe quién lo hizo. Se conserva entonces para las próximas sesiones; con otra versión se vuelve a preguntar.
 Trust it only if you know who made it. This computer remembers the answer for exactly these files: after an update it asks again.	Vertrauen Sie ihm nur, wenn Sie wissen, wer es gemacht hat. Dieser Rechner merkt sich die Antwort für genau diese Dateien: Nach einer Aktualisierung fragt er erneut.	Ne lui faites confiance que si vous savez qui l'a créé. Cet ordinateur retient la réponse pour exactement ces fichiers : après une mise à jour, il demande de nouveau.	Confíe en él solo si sabe quién lo hizo. Este equipo recuerda la respuesta para exactamente estos archivos: tras una actualización pregunta de nuevo.
 Trust this plugin?	Diesem Plugin vertrauen?	Faire confiance à ce plugin ?	¿Confiar en este plugin?
 Try again	Erneut versuchen	Réessayer	Reintentar
@@ -4801,6 +4832,7 @@ Voltage at maximum power	Spannung bei maximaler Leistung	Tension à puissance ma
 Voltage drop: {} V ({} %)	Spannungsfall: {} V ({} %)	Chute de tension : {} V ({} %)	Caída de tensión: {} V ({} %)
 Voltage: {} V AC	Spannung: {} V AC	Tension : {} V CA	Tensión: {} V CA
 Voltage: {} V DC	Spannung: {} V DC	Tension : {} V CC	Tensión: {} V CC
+WASM plugin (ZIP)	WASM-Plugin (ZIP)	Plugin WASM (ZIP)	Plugin WASM (ZIP)
 WGS 84, written into the site of IFC exports	WGS 84, wird in das Grundstück von IFC-Exporten geschrieben	WGS 84, écrite dans le site des exports IFC	WGS 84, se escribe en el emplazamiento de las exportaciones IFC
 Waiting for the PLC for {} s	Seit {} s wird auf die SPS gewartet	Attente de l'automate depuis {} s	Esperando al PLC desde hace {} s
 Waiting for the model…	Warte auf das Modell…	En attente du modèle…	Esperando al modelo…
@@ -4828,6 +4860,7 @@ Welcome to OpenECraft	Willkommen bei OpenECraft	Bienvenue dans OpenECraft	Bienve
 What is new	Neuigkeiten	Nouveautés	Novedades
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Das im Schaltschrankaufbau oder in der 3D-Ansicht Markierte auf seiner Seite des Schaltplans: die Hauptfunktion eines Betriebsmittels, die Leitungen einer Verbindung, die Adern eines Kabels	Ce qui est sélectionné dans l'implantation d'armoire ou la vue 3D, sur sa page du schéma : la fonction principale d'un appareil, les fils d'une connexion, les âmes d'un câble	Lo seleccionado en el diseño del armario o en la vista 3D, en su página del esquema: la función principal de un dispositivo, los hilos de una conexión, los núcleos de un cable
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Was im Schaltplan markiert ist, wird auch im Schaltschrankaufbau und in der 3D-Ansicht markiert und umgekehrt: Betriebsmittel, Klemmen, Leitungen und Kabel	Ce qui est sélectionné dans le schéma l'est aussi dans l'implantation d'armoire et la vue 3D, et inversement : appareils, bornes, fils et câbles	Lo que se selecciona en el esquema también se selecciona en el diseño del armario y en la vista 3D, y viceversa: dispositivos, bornes, hilos y cables
+What it may do	Was es darf	Ce qu'il peut faire	Lo que puede hacer
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Wozu seine Betriebsmittel dienen (IEC 81346-2): gibt ihnen die Kennbuchstaben des Schemas des Projekts und lässt die Prüfung ihre Kennzeichen vergleichen	À quoi servent ses appareils (IEC 81346-2) : leur donne les lettres du schéma du projet et permet à la vérification de comparer leurs repères	Para qué sirven sus dispositivos (IEC 81346-2): les da las letras del esquema del proyecto y permite que la comprobación compare sus identificadores
 What should be checked or changed?	Was soll geprüft oder geändert werden?	Que faut-il vérifier ou modifier ?	¿Qué hay que comprobar o cambiar?
 What the copy holds	Was die Kopie enthält	Ce que contient la copie	Lo que contiene la copia
@@ -4859,6 +4892,7 @@ While a tool waits for a point: type it in mm as x y from the base point, @dx dy
 Who created the project on the project server and when; not the drawing author below	Wer das Projekt wann auf dem Projektserver angelegt hat; nicht der Ersteller der Zeichnung unten	Qui a créé le projet sur le serveur de projets et quand ; pas l'auteur du dessin ci-dessous	Quién creó el proyecto en el servidor de proyectos y cuándo; no el autor del dibujo de abajo
 Whole building	Ganzes Gebäude	Bâtiment entier	Edificio completo
 Whole line-up	Ganze Anreihung	Juxtaposition entière	Fila completa
+Whole project	Ganzes Projekt	Projet entier	Todo el proyecto
 Whole words	Ganze Wörter	Mots entiers	Palabras completas
 Width / going	Breite / Auftritt	Largeur / giron	Ancho / huella
 Width / height (mm)	Breite / Höhe (mm)	Largeur / hauteur (mm)	Ancho / alto (mm)
@@ -4932,6 +4966,7 @@ Work trees for agents	Arbeitsverzeichnisse für Agenten	Répertoires de travail 
 Workbench	Werkbank	Établi	Banco de trabajo
 Working	In Betrieb	En service	En funcionamiento
 Working plane with it in half of the hours	Nutzebene, die sie in der Hälfte der Stunden hat	Plan utile qui l'a pendant la moitié des heures	Plano de trabajo que la tiene en la mitad de las horas
+Working section	Arbeitsabschnitt	Section de travail	Sección de trabajo
 Workspaces	Arbeitsbereiche	Espaces de travail	Espacios de trabajo
 Workspaces (JSON)	Arbeitsbereiche (JSON)	Espaces de travail (JSON)	Espacios de trabajo (JSON)
 Workspaces for the schematic, the panel layout, the wiring and mounting assistants, the review and the pre-planning.	Arbeitsbereiche für den Schaltplan, den Schaltschrankaufbau, die Verdrahtungs- und Montageassistenten, die Kommentierung und die Vorplanung.	Espaces de travail pour le schéma, l'implantation d'armoire, les assistants de câblage et de montage, la révision et la préplanification.	Espacios de trabajo para el esquema, el diseño del armario, los asistentes de cableado y montaje, la revisión y la preplanificación.
@@ -4981,8 +5016,8 @@ all, or e.g. -X*, -W1	alle, oder z. B. -X*, -W1	tous, ou p. ex. -X*, -W1	todos, 
 all, or e.g. K, Q	alle, oder z. B. K, Q	toutes, ou p. ex. K, Q	todas, o p. ej. K, Q
 along z	entlang z	le long de z	a lo largo de z
 always	immer	toujours	siempre
-and {} more objects	und {} weitere Objekte	et {} autres objets	y {} objetos más
 always last	immer zuletzt	toujours en dernier	siempre la última
+and {} more objects	und {} weitere Objekte	et {} autres objets	y {} objetos más
 any	beliebig	quelconque	cualquiera
 both ends	beide Enden	les deux extrémités	ambos extremos
 built-in	eingebaut	intégrée	integrada
@@ -5140,6 +5175,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} (default)	{} (Standard)	{} (par défaut)	{} (predeterminado)
 {} (first column)	{} (erste Spalte)	{} (première colonne)	{} (primera columna)
 {} (fixed page from another project)	{} (feste Seite aus einem anderen Projekt)	{} (page fixe issue d'un autre projet)	{} (página fija de otro proyecto)
+{} (frozen page)	{} (eingefrorene Seite)	{} (page figée)	{} (página congelada)
 {} (in development)	{} (in Entwicklung)	{} (en développement)	{} (en desarrollo)
 {} (locked by {})	{} (gesperrt von {})	{} (verrouillé par {})	{} (bloqueado por {})
 {} (no page)	{} (keine Seite)	{} (aucune page)	{} (ninguna página)
@@ -5284,6 +5320,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} is kept in the browser and saved with every change.	{} wird im Browser aufbewahrt und mit jeder Änderung gespeichert.	{} est conservé dans le navigateur et enregistré à chaque modification.	{} se conserva en el navegador y se guarda con cada cambio.
 {} is laid by the automatic routing again	{} wird wieder automatisch verlegt	{} est de nouveau posé par le routage automatique	{} lo tiende de nuevo el enrutado automático
 {} is neither in the parts database nor on the parts server	{} ist weder in der Artikeldatenbank noch auf dem Artikelserver	{} n'est ni dans la base d'articles ni sur le serveur d'articles	{} no está ni en la base de datos de artículos ni en el servidor de artículos
+{} is no plugin that can be loaded.	{} ist kein Plugin, das geladen werden kann.	{} n'est pas un plugin qui peut être chargé.	{} no es un plugin que se pueda cargar.
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} ist keine Projektdatei: Ziehen Sie eine Projektdatei (.oec, .oecz) hierher, um sie zu öffnen; einen Ordner öffnet Datei › Öffnen	{} n'est pas un fichier de projet : déposez un fichier de projet (.oec, .oecz) pour l'ouvrir ; un dossier s'ouvre avec Fichier › Ouvrir	{} no es un archivo de proyecto: suelte un archivo de proyecto (.oec, .oecz) para abrirlo; una carpeta se abre con Archivo › Abrir
 {} is not a project kept in the browser	{} ist kein im Browser aufbewahrtes Projekt	{} n'est pas un projet conservé dans le navigateur	{} no es un proyecto guardado en el navegador
 {} is not a project: drop a project file or folder to open it	{} ist kein Projekt: Ziehen Sie eine Projektdatei oder einen Projektordner hierher, um das Projekt zu öffnen	{} n'est pas un projet : déposez un fichier ou un dossier de projet pour l'ouvrir	{} no es un proyecto: suelte un archivo o una carpeta de proyecto para abrirlo

@@ -73,6 +73,18 @@ fn scratches(repo: &Repo) -> usize {
 }
 
 #[test]
+fn a_pull_that_changes_another_open_project_is_refused() {
+    let Some((repo, entry)) = repo("sync-beside") else { return };
+    let dir = repo.folder();
+    commit_on(&repo, &entry, "other", 1, "Theirs");
+    let ready = prepared(&dir, &entry);
+    let e = ready.free_of(&dir, &[dir.join(&entry)]).unwrap_err();
+    assert!(e.contains(&entry), "{e}");
+    // One it does not change, and one outside the repository.
+    assert_eq!(ready.free_of(&dir, &[dir.join("second").join("P.oecproj"), std::env::temp_dir().join("P.oecproj")]), Ok(()));
+}
+
+#[test]
 fn a_branch_that_is_only_behind_moves_on() {
     let Some((repo, entry)) = repo("sync-behind") else { return };
     let dir = repo.folder();

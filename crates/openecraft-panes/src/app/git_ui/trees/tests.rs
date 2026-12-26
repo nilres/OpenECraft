@@ -28,6 +28,12 @@ fn a_work_tree_is_made_listed_and_removed() {
     p.click("Remove");
     assert!(folder.is_dir() && matches!(&p.st.trees.result, Some(Err(e)) if e.contains("not committed (notes.txt)")), "{:?}", p.st.trees.result);
     std::fs::remove_file(folder.join("notes.txt")).unwrap();
+    // A project this editor has open there: a split one has no lock.
+    p.st.beside = vec![folder.join("split.oecp")];
+    p.st.tree_act(Act::Remove(folder.clone()));
+    p.draw();
+    assert!(folder.is_dir() && matches!(&p.st.trees.result, Some(Err(e)) if e.contains("split.oecp")), "{:?}", p.st.trees.result);
+    p.st.beside.clear();
     p.click("Remove");
     assert!(!folder.exists() && matches!(&p.st.trees.result, Some(Ok(_))), "{:?}", p.st.trees.result);
 }
