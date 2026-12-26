@@ -331,8 +331,8 @@ openecraft-cli plugin uninstall my_plugin
   prend le suivant plus élevé, sans identifiant pour tous les plugins ; `--check true` demande seulement. Un dossier ou
   une archive est plus récent quand la `version` de son `plugin.json` diffère.
 - **Sécurité.** L'installation ne lance rien du plugin : ses fichiers sont copiés, sans hooks ni sous-modules, et son
-  `plugin.json` est lu. Dès que vous lui faites confiance ([Confiance](#confiance)), il s'exécute avec les droits
-  de l'utilisateur. Un identifiant qui n'est pas en snake_case, un chemin qui sort de la source, un lien
+  `plugin.json` est lu. Dès que vous lui faites confiance ([Confiance](#confiance)), il est chargé : un programme
+  s'exécute avec les droits de l'utilisateur, un [plugin WASM](#plugins-wasm) dans un bac à sable. Un identifiant qui n'est pas en snake_case, un chemin qui sort de la source, un lien
   symbolique et une adresse avec mot de passe sont refusés. Un agent IA (MCP) peut lister les plugins installés, pas les
   modifier.
 - **Fichiers.** Une mise à jour remplace tout le dossier du plugin : il ne doit pas y garder ses propres données. Le
@@ -345,8 +345,8 @@ Le volet Plugins de l'éditeur fait de même : saisissez la source et choisissez
 
 ### Confiance
 
-Un plugin externe est un programme avec tous vos droits : il peut lire, modifier et envoyer tous les fichiers auxquels vous
-avez accès. La ligne de commande n'en lance donc aucun avant que vous ayez dit que vous lui faites confiance. D'ici là, un
+Un plugin externe qui est un programme a tous vos droits : il peut lire, modifier et envoyer tous les fichiers auxquels vous
+avez accès. La ligne de commande ne charge donc aucun plugin externe avant que vous ayez dit que vous lui faites confiance. D'ici là, un
 message nomme le plugin, et tout le reste fonctionne comme d'habitude :
 
 ```bash
@@ -359,7 +359,8 @@ La première ligne montre le plugin sans le lancer : qui il nomme comme auteur, 
 lance, ce qu'il peut faire, la clé qui l'a signé et son condensat. La deuxième fait confiance à ces fichiers, la troisième les
 refuse ; un plugin refusé n'est plus demandé. La réponse se change de la même façon. Un
 [plugin WASM](#plugins-wasm) a aussi besoin d'une réponse, mais il ne lance aucun programme : il s'exécute dans un bac à sable
-et ne peut faire que ce qui est affiché.
+sans fichiers ni réseau, et la question montre quelles `capabilities` il déclare : lire le projet ouvert, le modifier aussi, ou
+ni l'un ni l'autre.
 
 - **La réponse vaut pour le condensat**, donc pour les noms et les contenus de tous les fichiers : après une mise à jour ou
   toute autre modification, la ligne de commande demande de nouveau.
@@ -416,6 +417,37 @@ La première entrée de `run`, aussi pour une passerelle d'automate, est le prog
 simple nom (`python3`) est cherché dans `PATH`, et un chemin absolu est pris tel quel : tous deux sont hors du plugin, sa
 signature n'en dit donc rien. `plugin sign` refuse une ligne de commande avec un chemin relatif qui contient `..`.
 
+### Plugins d'une entreprise
+
+Une entreprise choisit des plugins pour tous ses ordinateurs dans le fichier `plugins.json`, à côté du fichier de réglages que
+nomme `OPENECRAFT_COMPANY_SETTINGS`. Ils sont installés et démarrent sans question :
+
+```json
+{
+  "plugins": [
+    { "id": "house_rules", "source": "https://github.com/acme/openecraft-plugins", "folder": "house_rules", "version": "1.4" },
+    { "id": "sap_export", "source": "plugins/sap_export", "digest": "<digest>" }
+  ],
+  "keys": [{ "name": "ACME", "key": "<public key>" }]
+}
+```
+
+- **`digest`** désigne exactement ces fichiers ; `plugin trust <id>` montre le condensat d'un plugin installé. Sans lui, une entrée
+  a besoin de la `version` exacte de son `plugin.json` et de la signature d'une des `keys`. D'un dépôt, c'est l'étiquette de cette
+  version (`1.4` ou `v1.4`) qui est installée.
+- **`source`** est ce que prend `plugin install`, ou un chemin à partir du dossier du fichier. Sans elle, le plugin peut démarrer,
+  mais n'est pas installé de lui-même.
+- **L'entreprise décide :** une autre version d'un plugin nommé ici est refusée, même signée, et la réponse de l'utilisateur ne
+  compte pas pour lui. Un plugin signé avec une des `keys` démarre sur chaque ordinateur, même s'il n'est pas nommé.
+  Il en va de même pour un plugin WASM chargé depuis un fichier ZIP, même conservé d'une session précédente :
+  si sa clé est retirée ou si l'entreprise ne le nomme plus, une question est posée au démarrage suivant et il ne s'exécute pas avant votre accord.
+- **Quand il est installé :** l'éditeur le fait à côté de la fenêtre après son démarrage, la ligne de commande avant une commande
+  qui utilise des plugins. Un plugin impossible à obtenir en une minute donne un message ; ce qui est installé reste.
+- **Quand le fichier ne peut pas être lu** (le dossier est absent ou une entrée est fausse), rien n'en compte : un message le dit, et
+  une question est posée pour ses plugins comme pour les autres.
+- **Qui peut le modifier** dépend des droits sur le dossier : qui peut écrire ce fichier peut lancer des programmes sur chaque
+  ordinateur. Les agents IA (MCP) ne peuvent pas le nommer, et un projet ne peut pas contenir de telles entrées.
+
 ### Protocole
 
 Pour chaque requête, OpenECraft démarre le programme (`run`, dans le dossier du plugin),
@@ -425,7 +457,7 @@ pas installé, comme sous Windows, `python` est démarré à la place). Chaque r
 a `"api": 2`, une `method` et `lang`, le code de la langue dans laquelle l'hôte écrit ses textes (`en`, `de`, `fr`, …), pour les textes qu'un plugin écrit dans la langue de l'utilisateur. Une réponse `{"error": "message"}` (ou un code de sortie non
 nul, avec le message sur stderr) est une erreur. Une réponse d'erreur peut nommer le type de l'erreur par un `code` facultatif, l'un des codes de la [ligne de commande](command-line.md#codes-derreur-et-fichier-journal) (`{"error": "No pump P9", "code": "not_found"}`) ; l'hôte le transmet à la ligne de commande, au serveur MCP et à l'éditeur, et un code inconnu ou absent vaut `failed`. Un plugin Rust le nomme avec `openecraft_api::coded(ErrorKind::NotFound, message)`, une interface le lit avec `openecraft_api::kind_of` ; `API_VERSION` ne change pas. `project` est le projet tel qu'il est dans
 un fichier `.oec`. Un programme qui n'a pas répondu après 5 minutes est arrêté et la requête
-échoue. Les plugins s'exécutent avec les droits de l'utilisateur : ne chargez que des
+échoue. Un programme s'exécute avec les droits de l'utilisateur, un [plugin WASM](#plugins-wasm) dans un bac à sable : ne chargez que des
 dossiers de plugins auxquels vous faites confiance.
 
 Les requêtes comprennent aussi `project_features`, un tableau annonçant ce que le modèle de
@@ -1598,7 +1630,8 @@ La commande `field_edit_segment` (plugin `field` ; `segment` et, en option, `a`,
 
 `list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque
 du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
-types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `kind`, `key`,
+types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `standard`
+(`general`, ou la norme du projet qui le contient), `kind`, `key`,
 `id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme` ; un autre
 nom est une erreur qui les énumère.
 
@@ -1609,6 +1642,18 @@ récente, et un `take` de cet élément est refusé. Les épinglages sont gardé
 `standards.revision_pins` (par type, les ID des éléments, de sorte qu'un épinglage suit un
 renommage) ; `list_library_items` les donne comme `revision_pins`. `unpin` accepte aussi un tel ID
 comme `key` : l'épinglage d'un élément qui n'existe plus n'est trouvé par aucune clé.
+
+Une norme autre que General a sa propre bibliothèque maître : `set_library_master`, `set_library_follow`,
+`sync_library` et `pin_library_revision` acceptent `standard` (une norme que le projet nomme ; General s'il
+manque). Une synchronisation porte sur une norme : elle lit les fichiers de `library/<norme>/` de sa bibliothèque
+maître, connaît les mêmes cas que celle de General et ne change ni la liste, ni les épinglages, ni les éléments
+d'une autre norme. Ses lignes portent `standard` et s'appellent `<norme>:<type>:<clé>`
+(`acme:title_block:Client`), aussi dans `take` ; les noms de General restent tels quels. Un élément nouveau ou
+renommé après lequel le projet trouverait un élément utilisé dans une autre norme n'est pas repris par défaut : sa
+ligne a `moves` (`from`, `to` : les normes, null pour un élément intégré ; `used_by` : les pages et les blocs de
+rapport, vide quand le projet entier l'utilise), et `take` avec son nom le reprend. La réponse a `changed`, comme
+celle de `set_standards`, et une reprise après laquelle une page ne trouverait plus son élément est refusée en
+nommant les pages.
 
 L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
 une forme normale : l'`item` de son fichier en JSON sans blancs, les clés de chaque objet
@@ -1642,7 +1687,7 @@ l'empreinte qu'aurait leur propre fichier. L'ajout est rétrocompatible ; `API_V
 change pas.
 
 ```json
-{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+{"items": [{"standard": "general", "kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"standard": "general", "kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"standard": "general", "kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
 
 ### Scripts enregistrés
