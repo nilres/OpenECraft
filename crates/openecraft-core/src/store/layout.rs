@@ -235,6 +235,11 @@ pub struct Manifest {
     pub standards: Vec<String>,
 }
 
+/// The project ID in the content of a manifest; none when it holds none or cannot be read.
+pub fn id_in(manifest: &[u8]) -> Option<String> {
+    serde_json::from_slice::<Manifest>(manifest).ok().map(|m| m.id).filter(|id| !id.is_empty())
+}
+
 /// The path names the manifest of a project folder.
 pub fn is_manifest(path: &Path) -> bool {
     path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case(EXT))
@@ -253,6 +258,35 @@ pub fn project_key(path: &Path) -> Option<String> {
 pub fn project_key_in(fs: &Fs, path: &Path) -> Option<String> {
     let id = is_manifest(path).then(|| ProjectFolder::open_in(fs, path).ok().map(|f| f.manifest.id)).flatten().filter(|id| !id.is_empty());
     id.or_else(|| (is_manifest(path) || split_folder::is_index(path)).then(|| SHARED_KEY.to_string()))
+}
+
+/// What the computer's record counts the ids of the project at `path` under: its [`project_key`], and in a linked work tree
+/// of git one of its own ([`working_copy::Installed::tree_key`]).
+pub fn working_key(path: &Path) -> Option<String> {
+    working_key_in(&fsys::native(), path)
+}
+
+/// [`working_key`] of a folder on the file system `fs`.
+pub fn working_key_in(fs: &Fs, path: &Path) -> Option<String> {
+    let key = project_key_in(fs, path)?;
+    let Some(tree) = linked_tree(fs, path) else { return Some(key) };
+    let gone = |tree: &str| matches!(fs.stat(Path::new(tree)), Err(e) if e.kind() == std::io::ErrorKind::NotFound) && volume_there(Path::new(tree));
+    Some(working_copy::with_installed(|record| record.tree_key(&key, &tree, gone)).unwrap_or(key))
+}
+
+/// The git folder of the linked work tree the project at `path` lies in; none in a main work tree, a submodule or
+/// outside git. git is not run: the servers and the browser read projects too.
+fn linked_tree(fs: &Fs, path: &Path) -> Option<String> {
+    let at = fs.canonicalize(path).ok()?;
+    let link = folder_of(&at).ancestors().map(|dir| dir.join(".git")).find(|git| fs.exists(git))?;
+    if fs.is_dir(&link) {
+        return None;
+    }
+    let text = String::from_utf8_lossy(&fs.read(&link).ok()?).into_owned();
+    let named = link.parent()?.join(text.strip_prefix("gitdir:")?.trim());
+    // Only the git folder of a linked work tree names the one it shares.
+    let git = fs.canonicalize(&named).ok()?;
+    fs.exists(&git.join("commondir")).then(|| git.display().to_string())
 }
 
 /// What this computer knows of the place of the project folder of `manifest`
@@ -526,6 +560,26 @@ pub fn read_files(entry: &str, files: &BTreeMap<String, Vec<u8>>) -> Result<Proj
     } else {
         storage::folder::open_in(&*fs, &path).map(|(prj, _)| prj)
     }
+}
+
+/// What a save of `prj` changes in the files `files` of the project of `entry` ([`read_files`]): the content by path; none:
+/// the file goes.
+pub fn saved_over(entry: &str, files: &Files, prj: &Project) -> Result<BTreeMap<String, Option<Vec<u8>>>, String> {
+    let (fs, root) = (in_memory(files)?, Path::new(MEMORY));
+    let path = root.join(entry);
+    if is_manifest(&path) {
+        ProjectFolder::open_in(&fs, &path)?.detached().save(prj)?;
+    } else {
+        let mut tracked = Some(storage::folder::track_in(&*fs, &path)?);
+        storage::folder::save_tracked_in(&*fs, &path, prj, &mut tracked)?;
+    }
+    let mut now = Files::new();
+    for path in walk(&*fs, root) {
+        now.insert(rel_path(root, &path), fs.read(&path).map_err(|e| cannot_read(&path, &e))?);
+    }
+    let gone = files.keys().filter(|rel| !now.contains_key(*rel)).map(|rel| (rel.clone(), None)).collect::<Vec<_>>();
+    let changed = now.into_iter().filter(|(rel, content)| files.get(rel) != Some(content) && !volatile(rel)).map(|(rel, content)| (rel, Some(content)));
+    Ok(changed.chain(gone).collect())
 }
 
 /// The folder of [`in_memory`].
@@ -1154,11 +1208,7 @@ impl ProjectFolder {
     /// read to edit ([`ProjectFolder::load`]: a reader never writes the cache) and for one of
     /// an older layout. Whether a cache was written.
     pub fn refresh_cache(&self) -> Option<cache::Write> {
-        let context = self.cache.context()?;
-        let read = SEEN.lock().is_ok_and(|all| all.contains_key(&self.key()));
-        if !read || self.manifest.layout != FOLDER_LAYOUT {
-            return None;
-        }
+        let context = self.cache_context()?;
         let mut folder = self.clone();
         // The cache of the user of the commit, also on a thread that has no context given.
         folder.cache = CacheFor::Given(context);
@@ -1181,6 +1231,14 @@ impl ProjectFolder {
             read?;
             kept.run_kept(stop)
         }))
+    }
+
+    /// The context of the caches this process may write into the folder: none without a cache,
+    /// for a folder it did not read to edit and for one of an older layout.
+    fn cache_context(&self) -> Option<Context> {
+        let context = self.cache.context()?;
+        let read = SEEN.lock().is_ok_and(|all| all.contains_key(&self.key()));
+        (read && self.manifest.layout == FOLDER_LAYOUT).then_some(context)
     }
 
     /// The project of the files, the files seen and their sections for the open cache
@@ -2931,6 +2989,12 @@ impl ProjectFolderStore {
     /// manifest again: kept by a session for the close.
     pub fn cache_refresh(&self) -> CacheRefresh {
         CacheRefresh(self.folder.clone())
+    }
+
+    /// Where the results of the analysis of the project are kept in the folder
+    /// ([`super::results`]); none where [`ProjectFolderStore::cache_write`] has none.
+    pub fn results(&self) -> Option<super::results::Place> {
+        Some(super::results::Place::new(self.folder.fs.clone(), self.folder.dir(), self.folder.cache_context()?))
     }
 
     /// [`ProjectStore::commit_counted`] of a fold of the operation journal: the files and

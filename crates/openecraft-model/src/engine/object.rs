@@ -576,6 +576,16 @@ impl TypedOp {
         }
     }
 
+    /// Whether the op puts a value as it is, to bind it to what has its tag now (`op::rebinds`).
+    pub(crate) fn only_binds(&self) -> bool {
+        match self {
+            TypedOp::SetProp { before, after, .. } => before == after,
+            TypedOp::Update { before, after, .. } => before == after,
+            TypedOp::SetField { before, after } => before.same(after),
+            _ => false,
+        }
+    }
+
     /// Whether the op sets the pages, the device rows or the parts whole (what [`super::diff`]
     /// falls back to where ids repeat): a typed command never needs it.
     pub fn is_whole_objects(&self) -> bool {
@@ -589,6 +599,11 @@ impl TypedOp {
             o => p.pages.iter().find(|pg| pg.id == parent).map_or(0, |pg| count(pg, o.kind())),
         };
         TypedOp::Create { at: Place { parent, index }, object }
+    }
+
+    /// Whether the op only marks a value as given automatically: its counter, if it has one, stays where it is.
+    pub fn is_mark(&self) -> bool {
+        matches!(self, TypedOp::Allocate { before, after, .. } if before == after)
     }
 
     /// The op that deletes object `id`; `None` when there is none.
