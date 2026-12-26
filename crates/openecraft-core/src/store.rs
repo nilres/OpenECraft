@@ -33,6 +33,7 @@ pub mod parts_index;
 pub mod parts_zip;
 pub mod repair;
 pub mod replay;
+pub mod results;
 pub mod share;
 
 pub use crate::storage::folder::{Saved, Tracked};
@@ -59,6 +60,20 @@ pub fn is_split_index(path: &Path) -> bool {
 /// a save that was stopped: for tools that check the files themselves.
 pub fn split_files(index: &Path) -> Result<Files, String> {
     folder::files_of(index)
+}
+
+/// The file of git that says that a merge waits in the work tree the project file `path` lies in; none without one. Read
+/// without git, which is asked nothing before the user allowed what a repository names.
+pub fn merge_under_way(path: &Path) -> Option<PathBuf> {
+    let fs = fsys::native();
+    let path = std::path::absolute(path).ok()?;
+    let (top, git) = path.ancestors().skip(1).map(|dir| (dir, dir.join(".git"))).find(|(_, git)| fs.exists(git))?;
+    // A linked work tree and a submodule have a file that names their folder of git.
+    let folder = match fs.read(&git) {
+        Ok(content) => top.join(String::from_utf8(content).ok()?.strip_prefix("gitdir:")?.trim()),
+        Err(_) => git,
+    };
+    Some(folder.join("MERGE_HEAD")).filter(|head| fs.exists(head))
 }
 
 /// The journal of a save of the split project of `index` that was stopped (its name in the

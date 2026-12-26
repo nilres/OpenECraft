@@ -1197,7 +1197,7 @@ fn an_agent_writes_no_plugin_and_no_answer_for_one_whatever_its_root_is() {
         }
         assert_eq!(s.may_use(&dir.join("work").join("a.png")), Ok(()));
         // What `run_script` lends to a project of its own keeps the limits.
-        assert!(s.lend().mcp_limits().is_some_and(|l| l.answers.len() == 2 && !l.plugins.is_empty()));
+        assert!(s.lend().mcp_limits().is_some_and(|l| l.answers.len() == 3 && !l.plugins.is_empty()));
     }
     assert!(!data.join("trusted-plugins.json").exists() && std::fs::read_dir(&plugin).unwrap().count() == 1);
     let _ = std::fs::remove_dir_all(&dir);

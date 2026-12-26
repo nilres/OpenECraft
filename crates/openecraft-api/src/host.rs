@@ -236,6 +236,7 @@ impl<'a> DynamicBatch<'a> {
         };
         if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), self.prj, name)
             .or_else(|| openecraft_core::placements::refused(self.history.committed(), self.prj))
+            .or_else(|| openecraft_core::collab::held::refused(self.history.committed(), self.prj, name))
             .or_else(|| plugins.rights.refused(self.history.committed(), self.prj))
             .or_else(|| crate::removal::ask(plugins.removal_checks(), self.history.committed(), self.prj).refused)
         {
@@ -1091,7 +1092,7 @@ impl Plugins {
             asked.refused
         };
         let mut removal = |r: Option<String>| r.or_else(|| command.ctx.as_ref().and_then(|_| ask(prj, history)));
-        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(prevented))).map(|(v, r)| (v, removal(r))) {
+        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| openecraft_core::collab::held::refused(history.committed(), prj, &command.name)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(prevented))).map(|(v, r)| (v, removal(r))) {
             Ok((_, Some(reason))) => {
                 if before.is_none() {
                     let undo: Vec<_> = ops.iter().flatten().rev().map(openecraft_core::engine::Op::inverse).collect();
@@ -1142,7 +1143,7 @@ impl Plugins {
             }
         }
         // Asked only for a plain command: one with a context was asked above (the guard of prevent errors runs checks).
-        let refused = || openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(|| crate::prevent::prevented(self.checks(), history.committed(), prj));
+        let refused = || openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| openecraft_core::collab::held::refused(history.committed(), prj, &command.name)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(|| crate::prevent::prevented(self.checks(), history.committed(), prj));
         if let Some(reason) = command.ctx.is_none().then(|| refused().or_else(|| ask(prj, history))).flatten() {
             if let Some(before) = before {
                 *prj = before;
@@ -1427,10 +1428,11 @@ fn checks_until<'a>(queries: Option<&mut CheckQueries>, checks: impl IntoIterato
     if cancelled() {
         return None;
     }
-    let queries = queries.map(|q| {
+    let mut queries = queries;
+    if let Some(q) = &mut queries {
         q.prepare(checks.iter().copied(), prj, an);
-        &*q
-    });
+    }
+    let asked = queries.as_deref();
     // Once a check saw the cancel, the others do not ask again.
     let stopped = std::sync::atomic::AtomicBool::new(false);
     let found = openecraft_core::frame::with_column_offsets(prj, || openecraft_core::analysis::par_map(&checks, |c| {
@@ -1439,7 +1441,7 @@ fn checks_until<'a>(queries: Option<&mut CheckQueries>, checks: impl IntoIterato
             return None;
         }
         let (found, ended) = cancel::until(cancelled, || {
-            let kept = queries.and_then(|q| q.ask(c, prj, an));
+            let kept = asked.and_then(|q| q.ask(c, prj, an));
             // A check that was ended is not run again.
             if cancel::seen() {
                 return Vec::new();
@@ -1456,6 +1458,10 @@ fn checks_until<'a>(queries: Option<&mut CheckQueries>, checks: impl IntoIterato
         Some(found)
     }));
     let found: Vec<Vec<Issue>> = found.into_iter().collect::<Option<_>>()?;
+    if let Some(q) = queries {
+        // One that failed is asked again at the next open.
+        q.note(checks.iter().copied().zip(&found).filter(|(_, found)| !found.iter().any(is_failure)));
+    }
     let labelled = checks.iter().zip(found).flat_map(|(c, issues)| {
         issues.into_iter().map(|mut i| {
             i.check = c.name.clone();
