@@ -29,6 +29,20 @@ busbar to a circuit breaker – is protected against overload by that device
 
 ## Electrical calculations and verification
 
+Every calculation has one of three results: *OK*, *Not OK* or *Not verified*. *Not
+verified* names the device and what is missing (`-Q3: not verified, breaking capacity
+missing`). It is an error for functional safety and for short circuit (breaking and making
+capacity, let-through energy, busbar withstand data, length and cross-section of the
+cables) and a warning for the sizing of wires and cables. The making capacity is not asked
+of a fuse. Defaults a result rests on are listed as assumptions (a message of the level
+information): characteristic C, a rated residual current of 30 mA, the preset 10 kA at the
+supply point. Each wire counts with its own cross-section, a cable core with that of its
+core; a cross-section above 120 mm² counts with the current of 120 mm² and is not verified
+where that is too little. A redundant safety subsystem (category 3 or 4) names the devices
+of its second channel or states with *Identical* that its devices are installed twice; a
+new subsystem starts without a category, a DCavg and the measures against common cause
+failure.
+
 **Electrical calculations and verification** (*Tools › Electrical calculations…*):
 - *Supply*: voltage, earthing system (TN-S, TN-C, TN-C-S, TT, IT), highest and lowest
   short-circuit current at the supply point, rated current;

@@ -32,6 +32,21 @@ jeu de barres vers un disjoncteur – est protégé contre les surcharges par ce
 
 ## Calculs électriques et vérification
 
+Chaque calcul a l'un de trois résultats : *OK*, *Non conforme* ou *Non vérifié*. *Non
+vérifié* nomme l'appareil et ce qui manque (`-Q3 : non vérifié, pouvoir de coupure
+manquant`). C'est une erreur pour la sécurité fonctionnelle et pour le court-circuit
+(pouvoirs de coupure et de fermeture, énergie passante, tenue des jeux de barres, longueur
+et section des câbles) et un avertissement pour le dimensionnement des fils et des câbles.
+Le pouvoir de fermeture n'est pas demandé à un fusible. Les valeurs par défaut sur
+lesquelles repose un résultat sont indiquées comme hypothèses (message du niveau
+information) : caractéristique C, courant différentiel assigné de 30 mA, 10 kA prédéfinis au
+point d'alimentation. Chaque fil compte avec sa propre section, un conducteur de câble avec
+celle de son conducteur ; une section supérieure à 120 mm² compte avec le courant de 120 mm²
+et n'est pas vérifiée lorsque celui-ci ne suffit pas. Un sous-système redondant
+(catégorie 3 ou 4) nomme les appareils de son deuxième canal ou indique par *Identique* que
+ses appareils sont installés en double ; un nouveau sous-système commence sans catégorie,
+sans DCavg et sans mesures contre les défaillances de cause commune.
+
 **Calculs électriques et vérification** (*Outils › Calculs électriques…*) :
 - *Approvisionnement* : tension, schéma de liaison à la terre (TN-S, TN-C, TN-C-S, TT,
   IT), courants de court-circuit maximal et minimal au point d'alimentation, courant

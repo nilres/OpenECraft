@@ -31,6 +31,21 @@ einem Leitungsschutzschalter –, ist durch diese gegen Überlast geschützt
 
 ## Elektrische Berechnungen und Nachweise
 
+Jede Berechnung hat eines von drei Ergebnissen: *OK*, *Nicht OK* oder *Nicht
+nachgewiesen*. *Nicht nachgewiesen* nennt das Betriebsmittel und was fehlt (`-Q3: nicht
+nachgewiesen, Schaltvermögen fehlt`). Es ist ein Fehler bei der funktionalen Sicherheit und
+beim Kurzschluss (Aus- und Einschaltvermögen, Durchlassenergie, Kurzschlussfestigkeit der
+Sammelschienen, Länge und Querschnitt der Kabel) und eine Warnung bei der Dimensionierung
+der Drähte und Kabel. Das Einschaltvermögen wird von einer Sicherung nicht verlangt.
+Voreinstellungen, auf denen ein Ergebnis beruht, werden als Annahmen aufgeführt (Meldung der
+Stufe Information): Charakteristik C, ein Bemessungsdifferenzstrom von 30 mA, die
+voreingestellten 10 kA am Einspeisepunkt. Jeder Draht zählt mit seinem eigenen
+Querschnitt, eine Kabelader mit dem ihrer Ader; ein Querschnitt über 120 mm² zählt mit dem
+Strom von 120 mm² und ist nicht nachgewiesen, wo dieser nicht genügt. Ein redundantes
+Teilsystem (Kategorie 3 oder 4) nennt die Betriebsmittel seines zweiten Kanals oder gibt mit
+*Identisch* an, dass seine Betriebsmittel doppelt eingebaut sind; ein neues Teilsystem
+beginnt ohne Kategorie, ohne DCavg und ohne Maßnahmen gegen Ausfälle gemeinsamer Ursache.
+
 **Elektrische Berechnungen und Nachweise** (*Werkzeuge › Elektrische Berechnungen…*):
 - *Versorgung*: Spannung, Netzform (TN-S, TN-C, TN-C-S, TT, IT), größter und kleinster
   Kurzschlussstrom am Einspeisepunkt, Bemessungsstrom;

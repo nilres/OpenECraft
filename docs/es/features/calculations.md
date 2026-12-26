@@ -33,6 +33,20 @@ alimente también un contacto o un interruptor.
 
 ## Cálculos eléctricos y verificación
 
+Cada cálculo tiene uno de tres resultados: *OK*, *No conforme* o *No verificado*. *No
+verificado* nombra el dispositivo y lo que falta (`-Q3: no verificado, falta el poder de
+corte`). Es un error en la seguridad funcional y en el cortocircuito (poderes de corte y de
+cierre, energía pasante, resistencia de los embarrados, longitud y sección de los cables) y
+una advertencia en el dimensionado de hilos y cables. El poder de cierre no se pide a un
+fusible. Los valores predeterminados en los que se apoya un resultado se indican como
+supuestos (mensaje del nivel información): característica C, corriente diferencial asignada
+de 30 mA, los 10 kA predeterminados en el punto de alimentación. Cada hilo cuenta con su
+propia sección, un conductor de cable con la de su conductor; una sección superior a 120 mm²
+cuenta con la corriente de 120 mm² y no está verificada donde esta no basta. Un subsistema
+redundante (categoría 3 o 4) nombra los dispositivos de su segundo canal o indica con
+*Idéntico* que sus dispositivos están instalados dos veces; un subsistema nuevo empieza sin
+categoría, sin DCavg y sin medidas contra fallos de causa común.
+
 **Cálculos eléctricos y verificación** (*Herramientas › Cálculos eléctricos…*):
 - *Suministro*: tensión, esquema de conexión a tierra (TN-S, TN-C, TN-C-S, TT, IT),
   corriente de cortocircuito máxima y mínima en el punto de suministro, corriente
