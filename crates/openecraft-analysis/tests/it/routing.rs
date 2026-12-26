@@ -103,13 +103,15 @@ fn first_point(prj: &Project, id: u64) -> P {
 #[test]
 fn a_line_left_by_a_move_is_listed_by_its_connection_point_until_that_is_connected_again() {
     let (mut prj, a, _, w) = two_joined();
-    prj.pages[0].symbols.iter_mut().find(|s| s.id == a).unwrap().set_tag("-K1");
+    let k1 = prj.pages[0].symbols.iter_mut().find(|s| s.id == a).unwrap();
+    k1.set_tag("-K1");
+    k1.pins = vec!["13".into()];
     move_selection(&mut prj, 0, &BTreeSet::from([a]), p(0.0, 60.0));
     let line = prj.pages[0].moved_lines[0];
     assert_eq!((line.wire, line.symbol, line.point), (w, a, 1));
     let found = checks::check_moved_lines(&prj);
     assert_eq!(found.len(), 1);
-    assert!(found[0].message().contains("-K1:"), "{}", found[0].message());
+    assert!(found[0].message().contains("-K1:13"), "{}", found[0].message());
 
     // The open end goes elsewhere, and the device: the finding stays the same one, so one accepted stays accepted.
     let q = line.at;
@@ -152,8 +154,8 @@ fn a_line_that_leaves_a_point_with_another_line_is_listed_by_its_end() {
     let q = first_point(&prj, a);
     wire(&mut prj, q, p(q.x, q.y - 40.0));
     move_selection(&mut prj, 0, &BTreeSet::from([w]), p(0.0, 20.0));
-    let line = prj.pages[0].moved_lines[0];
-    assert_eq!((line.wire, line.symbol, line.point), (w, 0, 0));
+    let line = prj.pages[0].moved_lines.iter().find(|l| l.wire == w).unwrap();
+    assert_eq!((line.symbol, line.point), (0, 0));
     assert_eq!(checks::check_moved_lines(&prj).len(), 1);
 }
 
