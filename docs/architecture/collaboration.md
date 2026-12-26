@@ -305,7 +305,7 @@ Limits:
   the session stays as text in some places (session files, announcements). They may end up in a crash dump. The requests a
   host has not answered are counted by a name of the key.
 - **Quantum computers.** A large one could compute the exchanges of X25519. Traffic recorded today stays closed to it only
-  as long as the key of its session file is not known: whoever could read the share has that key.
+  as long as the key of its session file is not known: whoever could read the share has that key (roadmap [5.21](../roadmap/phase-5-co-authoring.md#5-21)).
 - A connection that proved the key is kept for a minute without a request; only holders of the key can keep one
   open, 32 of one address: the holders of two addresses can take all 64 and keep new guests out while they do.
 - The handshakes are not authenticated before they end: a machine with more than 8 addresses (or IPv6 networks of

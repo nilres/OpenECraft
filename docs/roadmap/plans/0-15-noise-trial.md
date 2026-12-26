@@ -33,7 +33,7 @@ project and the device key file as well, and today's overwriting is incomplete a
 | Licence | Apache-2.0 OR MIT | MIT | Unlicense |
 | Last release | 2026-12-01 | 2026-08-30 | 2026-03-11 and 2023-11-14 |
 | Outside audit | **Yes**, Trail of Bits, January 2024 | **None** | None mentioned |
-| Entries in RustSec | 2, both fixed in 0.10.3 | None | None |
+| Published flaws | 2 in RustSec, both fixed in 0.10.3 | None in RustSec; 1 at GitHub (GHSA-253q-9q78-63x4, serious, ML-KEM handshakes with a pre-shared key), fixed in 2.2.0 | None in RustSec |
 | Overwrites keys | No | Keys of the connection, not its copy of the session key | The same, by its source |
 | Tried here | Yes | Memory and builds only | Source read only |
 
