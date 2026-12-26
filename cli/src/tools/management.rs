@@ -10,12 +10,17 @@ use openecraft_core::storage::{merge, INDEX_EXT};
 use openecraft_core::store::{layout, is_split_index, ArchiveStore, FolderStore, ProjectFolder, ProjectFolderStore};
 use openecraft_core::{subproject, transfer};
 use openecraft_core::working_copy;
+use openecraft_git::setup::{register_post_merge, register_settings, Hook, HookState, Program, Settings};
+use openecraft_git::merge_check::{renumber_args, this_computer};
+use openecraft_git::{in_work_tree, repository_git};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Map, Value};
 use std::path::{Path, PathBuf};
 use openecraft_api::builtin::management::{page_list};
 
+mod check_merged;
 mod merge_check;
+mod merge_renumber;
 
 pub static TOOLS: &[Tool] = &[
     Tool {
@@ -138,7 +143,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "setup_git",
-        help: tr_const!("Sets up the git repository of a project folder for OpenECraft: registers the merge driver (merge_project_file), so that changes to different records of one file merge without a conflict, and long paths on Windows"),
+        help: tr_const!("Sets up the git repository of a project folder for OpenECraft: registers the merge driver (merge_project_file), so that changes to different records of one file merge without a conflict, long paths on Windows, and a git hook (post-merge) that runs check_merged after every merge; a hook already there is kept"),
         params: &[
             optional("path", Kind::Str, tr_const!("Folder in the git work tree (default: the folder of the open project, on the command line the current folder)")),
             optional("program", Kind::Str, tr_const!("The command line program git runs as the merge driver (default: this program)")),
@@ -155,6 +160,8 @@ pub static TOOLS: &[Tool] = &[
         run: resolve_client_clash,
     },
     merge_check::TOOL,
+    merge_renumber::TOOL,
+    check_merged::TOOL,
     Tool {
         name: "extract_subproject",
         help: tr_const!("Takes pages out as a subproject file; they stay locked here until the subproject is inserted again"),
@@ -730,55 +737,6 @@ fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {
     }
 }
 
-/// The program git runs as the merge driver when this one, `exe`, set it up, and the word it needs before the command.
-/// An AppImage (`appimage`, mounted at `appdir`) runs from a folder that is gone when it ends: there the image itself.
-fn driver_program(exe: &Path, appimage: Option<&Path>, appdir: Option<&Path>) -> (String, &'static str) {
-    match (appimage, appdir) {
-        (Some(image), Some(mounted)) if image.is_absolute() && mounted.is_absolute() && exe.starts_with(mounted) => (image.display().to_string(), "cli "),
-        _ => (openecraft_core::fsys::display_path(exe), ""),
-    }
-}
-
-/// The settings `setup_git` gives the repository: the merge driver run as `program` (with `word` before the command),
-/// and long paths. git hands the driver to a shell, so the program is quoted for it.
-fn git_settings(program: &str, word: &str) -> [(&'static str, String); 3] {
-    let program = if cfg!(windows) { program.replace('\\', "/") } else { program.to_string() };
-    // git replaces %-placeholders in the whole line, also in the path of the program.
-    let program = program.replace('%', "%%").replace('\'', r"'\''");
-    [
-        ("merge.openecraft.name", "OpenECraft split project".to_string()),
-        ("merge.openecraft.driver", format!("'{program}' {word}merge_project_file --base %O --ours %A --theirs %B --name %P")),
-        ("core.longpaths", "true".to_string()),
-    ]
-}
-
-/// git for the repository `dir` lies in, also when the environment names another one or its index (a call from a git
-/// hook).
-fn git_command(dir: &Path, args: &[&str]) -> std::process::Command {
-    let mut git = std::process::Command::new("git");
-    for name in ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE", "GIT_CONFIG"] {
-        git.env_remove(name);
-    }
-    git.arg("-C").arg(dir).args(args);
-    git
-}
-
-/// Runs git in `dir`: whether it succeeded, and its output or what it said.
-pub(super) fn repository_git(dir: &Path, args: &[&str]) -> Result<(bool, String), String> {
-    let (code, out, err) = git_status(dir, args)?;
-    Ok((code == 0, String::from_utf8_lossy(if code == 0 { &out } else { &err }).trim().to_string()))
-}
-
-/// An error when `dir` is in no git work tree.
-fn in_work_tree(dir: &Path) -> Result<(), String> {
-    match repository_git(dir, &["rev-parse", "--is-inside-work-tree"])? {
-        (true, inside) if inside == "true" => Ok(()),
-        // A repository of another user, which git refuses until this setting names it, or no folder at all.
-        (false, said) if said.contains("safe.directory") || !dir.is_dir() => Err(tr_fmt!("git {} failed: {}", "rev-parse", said)),
-        _ => Err(tr_fmt!("{} is not in a git work tree: run git init first", dir.display())),
-    }
-}
-
 fn setup_git(s: &mut Session, a: &Args) -> Result<Value, String> {
     let given = |name: &str| a.str(name).filter(|v| !v.trim().is_empty());
     let agent = s.origin == openecraft_core::engine::Origin::Mcp;
@@ -803,33 +761,17 @@ fn setup_git(s: &mut Session, a: &Args) -> Result<Value, String> {
         s.may_use(&crate::mcp::resolve(&crate::mcp::resolve(&dir).join(common).join("config")))?;
     }
     let workflow = a.flag("workflow").then(|| super::pull_request::write_workflow(&dir, s.mcp_root.as_deref())).transpose()?;
-    let (program, word) = match given("program") {
-        Some(p) => (p.to_string(), ""),
-        None => {
-            let env = |name: &str| std::env::var_os(name).map(PathBuf::from);
-            driver_program(&std::env::current_exe().map_err(|e| e.to_string())?, env("APPIMAGE").as_deref(), env("APPDIR").as_deref())
-        }
+    let program = match given("program") {
+        Some(path) => Program::named(path),
+        None => Program::installed(&std::env::current_exe().map_err(|e| e.to_string())?),
     };
-    let (mut set, mut replaced) = (Map::new(), Map::new());
-    for (key, value) in git_settings(&program, word) {
-        match repository_git(&dir, &["config", "--local", "--get", key])? {
-            (true, old) if old == value => {}
-            (known, old) => {
-                let (done, message) = repository_git(&dir, &["config", "--local", "--replace-all", key, &value])?;
-                if !done {
-                    return Err(tr_fmt!("git {} failed: {}", format!("config {key}"), message));
-                }
-                if known {
-                    replaced.insert(key.to_string(), old.into());
-                }
-            }
-        }
-        set.insert(key.to_string(), value.into());
-    }
-    let mut out = json!({ "folder": dir.display().to_string(), "set": set });
+    let Settings { set, replaced } = register_settings(&dir, &program)?;
+    let hook = hook_json(register_post_merge(&dir, &program)?);
+    let values = |settings: Vec<(&str, String)>| settings.into_iter().map(|(key, value)| (key.to_string(), value.into())).collect::<Map<String, Value>>();
+    let mut out = json!({ "folder": dir.display().to_string(), "set": values(set), "hook": hook });
     // What the user had set before, to put it back by hand.
     if !replaced.is_empty() {
-        out["replaced"] = replaced.into();
+        out["replaced"] = values(replaced).into();
     }
     if let Some(workflow) = workflow {
         out["workflow"] = workflow;
@@ -837,190 +779,32 @@ fn setup_git(s: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(out)
 }
 
+/// What became of the hook `post-merge`, as `setup_git` answers it.
+fn hook_json(hook: Hook) -> Value {
+    let note = match hook.state {
+        HookState::Written => return json!({ "file": hook.file, "written": true }),
+        HookState::Kept { calls: true } => None,
+        HookState::Kept { calls: false } => Some(tr("The repository has a hook post-merge of its own, which was kept: add the line in call to it, so that every merge is checked")),
+        HookState::Outside => Some(tr("git takes the hooks of this repository from a folder outside it (core.hooksPath), where nothing is written: add the line in call to the hook post-merge there, so that every merge is checked")),
+    };
+    let mut out = json!({ "file": hook.file, "written": false, "call": hook.call });
+    if let Some(note) = note {
+        out["note"] = note.into();
+    }
+    out
+}
+
 fn resolve_client_clash(s: &mut Session, a: &Args) -> Result<Value, String> {
-    // A record of this run alone names no number of the files: the clash cannot be told.
-    let computer = working_copy::with_installed(|record| record.keeps().then(|| record.computer().clone())).flatten().ok_or_else(|| tr("This computer keeps no record of its working copies"))?;
-    resolve_clash_with(s, a.str("theirs").unwrap_or("@{upstream}"), &computer)
+    resolve_clash_with(s, a.str("theirs").unwrap_or("@{upstream}"), &this_computer()?)
 }
 
 /// [`resolve_client_clash`] of the open project folder or split project with the revision
 /// `rev` of its git repository, as the working copy of `computer`.
 pub(crate) fn resolve_clash_with(s: &mut Session, rev: &str, computer: &working_copy::Computer) -> Result<Value, String> {
-    let entry = s.path.clone().filter(|p| layout::is_manifest(p) || is_split_index(p)).ok_or_else(|| tr("The project is not a project folder or split project"))?;
-    let key = layout::project_key(&entry).ok_or_else(|| tr("The project is not a project folder or split project"))?;
-    let dir = entry.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new("."));
-    let name = entry.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-    // The files of the work tree would hold what a merge under way already brought in.
-    if merging(dir)? {
-        return Err(tr("A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash").into());
-    }
-    if half_merged(dir)? {
-        return Err(tr("A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash").into());
-    }
-    if String::from_utf8_lossy(&git(dir, &["rev-parse", "--is-shallow-repository"], None)?).trim() == "true" {
-        return Err(tr("The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)").into());
-    }
-    let rev = commit_of(dir, rev)?;
-    let project_at = |rev: &str| project_at(dir, &name, rev, false);
-    let theirs = project_at(&rev)?.ok_or_else(|| tr_fmt!("{} is missing at this revision", name))?;
-    // No common ancestor: nothing was shared.
-    let base = merge_bases(dir, "HEAD", &rev)?.first().map(|base| project_at(base)).transpose()?.flatten();
-    let json = |prj: &openecraft_core::model::Project| serde_json::from_str::<Value>(&prj.checked_json()?).map_err(|e| e.to_string());
-    let args = json!({
-        "theirs": json(&theirs)?,
-        "base": base.as_ref().map(json).transpose()?,
-        "computer": computer.id_in(&key),
-        "counters": computer.counters.get(&key).cloned().unwrap_or_default(),
-        "project": key,
-    });
+    let entry = s.path.clone().ok_or_else(|| tr("The project is not a project folder or split project"))?;
+    let args = renumber_args(&entry, rev, computer)?;
     let command = s.plugins.command("renumber_working_copy").cloned().ok_or_else(|| tr("The plugin Project management is switched off").to_string())?;
     s.run_command(&command, args.as_object().unwrap_or(&serde_json::Map::new()))
-}
-
-/// Whether a merge, rebase or cherry-pick is under way in the work tree of `dir`.
-fn merging(dir: &Path) -> Result<bool, String> {
-    for head in ["MERGE_HEAD", "REBASE_HEAD", "CHERRY_PICK_HEAD"] {
-        if git_status(dir, &["rev-parse", "-q", "--verify", head])?.0 == 0 {
-            return Ok(true);
-        }
-    }
-    Ok(git_path(dir, "rebase-merge")?.exists() || git_path(dir, "rebase-apply")?.exists())
-}
-
-/// Whether a squash merge or a revert that stopped, or a stash popped with conflicts, is in the work tree of `dir`:
-/// they leave no MERGE_HEAD.
-fn half_merged(dir: &Path) -> Result<bool, String> {
-    let reverting = git_status(dir, &["rev-parse", "-q", "--verify", "REVERT_HEAD"])?.0 == 0;
-    Ok(reverting || git_path(dir, "SQUASH_MSG")?.exists() || !git(dir, &["ls-files", "-u", "--", "."], None)?.is_empty())
-}
-
-/// The file or folder `name` of the git folder of `dir`.
-fn git_path(dir: &Path, name: &str) -> Result<PathBuf, String> {
-    Ok(dir.join(String::from_utf8_lossy(&git(dir, &["rev-parse", "--git-path", name], None)?).trim()))
-}
-
-/// The commit the revision `rev` names; a revision is never read as an option of git.
-pub(super) fn commit_of(dir: &Path, rev: &str) -> Result<String, String> {
-    if !rev.starts_with('-') {
-        if let (0, out, _) = git_status(dir, &["rev-parse", "-q", "--verify", &format!("{rev}^{{commit}}")])? {
-            return Ok(String::from_utf8_lossy(&out).trim().to_string());
-        }
-    }
-    Err(tr_fmt!("Not a git revision: {}", rev))
-}
-
-/// The merge bases of two commits, several after merges in both directions; none when they share no ancestor.
-fn merge_bases(dir: &Path, ours: &str, theirs: &str) -> Result<Vec<String>, String> {
-    match git_status(dir, &["merge-base", "--all", ours, theirs])? {
-        (0, out, _) => Ok(String::from_utf8_lossy(&out).lines().map(str::to_string).collect()),
-        (1, out, err) if out.is_empty() && err.is_empty() => Ok(Vec::new()),
-        (_, _, err) => Err(tr_fmt!("git {} failed: {}", "merge-base", String::from_utf8_lossy(&err).trim())),
-    }
-}
-
-/// The files of the project of the manifest or index `name` in `dir` as the revision `rev` holds them, its own files
-/// only and those of the folders `more`, the entry under `name` however git keeps its case; none when it has no such project.
-/// `whole`: with the content of its documents and models, which are listed empty else.
-fn files_at(dir: &Path, rev: &str, name: &str, more: &[&str], whole: bool) -> Result<Option<std::collections::BTreeMap<String, Vec<u8>>>, String> {
-    let names = String::from_utf8_lossy(&git(dir, &["ls-tree", "-z", "--name-only", rev, "--", "."], None)?).split('\0').map(str::to_string).collect::<Vec<_>>();
-    let entry = entry_in(&names, name);
-    if !names.contains(&entry) {
-        return Ok(None);
-    }
-    let paths: Vec<String> = project_paths(&entry).into_iter().chain(more.iter().map(|m| m.to_string())).collect();
-    let mut files = git_files(dir, rev, &paths, &|path| whole || reads_content(&entry, path))?;
-    if let Some(content) = files.remove(&entry) {
-        files.insert(name.to_string(), content);
-    }
-    Ok(Some(files))
-}
-
-/// The project of the manifest or index `name` in `dir` as the revision `rev` holds it ([`files_at`]);
-/// `whole` with its snapshots and the content of its documents and models, to draw it.
-pub(super) fn project_at(dir: &Path, name: &str, rev: &str, whole: bool) -> Result<Option<openecraft_core::model::Project>, String> {
-    let more: &[&str] = if whole { &[openecraft_core::storage::snapshots::DIR] } else { &[] };
-    files_at(dir, rev, name, more, whole)?.map(|files| layout::read_files(name, &files)).transpose()
-}
-
-/// The name of the manifest or index `name` among the names of a revision's folder: as git
-/// keeps it, also when the project was opened under another case of it.
-fn entry_in(names: &[String], name: &str) -> String {
-    if names.iter().any(|n| n == name) {
-        return name.to_string();
-    }
-    names.iter().find(|n| n.eq_ignore_ascii_case(name)).cloned().unwrap_or_else(|| name.to_string())
-}
-
-/// Runs git in `dir`: its exit code, output and error output.
-fn git_status(dir: &Path, args: &[&str]) -> Result<(i32, Vec<u8>, Vec<u8>), String> {
-    let out = git_command(dir, args).stdin(std::process::Stdio::null()).output().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
-    Ok((out.status.code().unwrap_or(-1), out.stdout, out.stderr))
-}
-
-/// Runs git in `dir` with `input` on its standard input; its output, or what it said.
-pub(crate) fn git(dir: &Path, args: &[&str], input: Option<Vec<u8>>) -> Result<Vec<u8>, String> {
-    use std::io::Write;
-    use std::process::Stdio;
-    let mut child = git_command(dir, args).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
-    let stdin = child.stdin.take();
-    let feeder = std::thread::spawn(move || {
-        if let (Some(mut stdin), Some(input)) = (stdin, input) {
-            let _ = stdin.write_all(&input);
-        }
-    });
-    let out = child.wait_with_output().map_err(|e| tr_fmt!("Cannot run git: {}", openecraft_i18n::io_error(&e)))?;
-    let _ = feeder.join();
-    if out.status.success() {
-        Ok(out.stdout)
-    } else {
-        Err(tr_fmt!("git {} failed: {}", args.join(" "), String::from_utf8_lossy(&out.stderr).trim()))
-    }
-}
-
-/// The paths (git pathspecs, below the folder of the manifest or index `entry`, named as git
-/// keeps it) that the project reader needs of a revision: the entry and the folders of the
-/// project. Other files of the folder (other projects, exports) are not listed.
-fn project_paths(entry: &str) -> Vec<String> {
-    let folders: &[&str] = if layout::is_manifest(Path::new(entry)) { &["project.json", "pages", "data", "library", "documents", "models"] } else { &["pages", "data", "files"] };
-    std::iter::once(entry.to_string()).chain(folders.iter().map(|f| f.to_string())).collect()
-}
-
-/// Whether the content of `path` is read: the entry, the JSON files and the history; documents, models and
-/// embedded files are listed empty, so that their bytes are never loaded.
-fn reads_content(entry: &str, path: &str) -> bool {
-    path.eq_ignore_ascii_case(entry) || path.ends_with(".json") || path.ends_with(".jsonl")
-}
-
-/// The files below `dir` at the revision `rev` of its git repository, by their paths in `dir`:
-/// those of the pathspecs `paths`, empty unless `read` says their content is read.
-pub(crate) fn git_files(dir: &Path, rev: &str, paths: &[String], read: &dyn Fn(&str) -> bool) -> Result<std::collections::BTreeMap<String, Vec<u8>>, String> {
-    let mut args = vec!["ls-tree", "-r", "-z", rev, "--"];
-    args.extend(paths.iter().map(String::as_str));
-    let listing = git(dir, &args, None)?;
-    let (mut blobs, mut files) = (Vec::new(), std::collections::BTreeMap::new());
-    for entry in listing.split(|b| *b == 0).filter(|e| !e.is_empty()) {
-        let entry = String::from_utf8_lossy(entry);
-        let Some((meta, path)) = entry.split_once('\t') else { continue };
-        if let [_, "blob", oid] = meta.split(' ').collect::<Vec<_>>()[..] {
-            if read(path) {
-                blobs.push((path.to_string(), oid.to_string()));
-            } else {
-                files.insert(path.to_string(), Vec::new());
-            }
-        }
-    }
-    let input: String = blobs.iter().map(|(_, oid)| format!("{oid}\n")).collect();
-    let out = git(dir, &["cat-file", "--batch"], Some(input.into_bytes()))?;
-    let mut at = 0;
-    for (path, _) in blobs {
-        let end = out[at..].iter().position(|b| *b == b'\n').map(|n| at + n).ok_or_else(|| tr_fmt!("git {} failed: {}", "cat-file", path))?;
-        let header = String::from_utf8_lossy(&out[at..end]).to_string();
-        let size: usize = header.rsplit(' ').next().and_then(|n| n.parse().ok()).ok_or_else(|| tr_fmt!("git {} failed: {}", "cat-file", header))?;
-        let content = out.get(end + 1..end + 1 + size).ok_or_else(|| tr_fmt!("git {} failed: {}", "cat-file", header))?;
-        files.insert(path, content.to_vec());
-        at = end + 2 + size;
-    }
-    Ok(files)
 }
 
 fn extract_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {

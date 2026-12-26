@@ -378,7 +378,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   páginas de una revisión se queda y se lista (`kept_for_revisions`).
   `remove_resolved_state` elimina los mensajes de comprobación aceptados a los que ya no
   corresponde ningún hallazgo de las comprobaciones integradas (los de comprobaciones
-  desactivadas o de plugins se quedan). `reorganize_project` guarda una copia de la carpeta
+  desactivadas o de plugins se quedan).
+  `remove_unused_library_items` lista los elementos de biblioteca del proyecto a los que nada
+  en él hace referencia: símbolos, cajetines, marcos, esquemas de informe, definiciones de
+  funciones y de propiedades, tablas de sustitución, capas, conjuntos de reglas, tipos de
+  página, definiciones de segmento y esquemas de rotulación, de comprobación y de revisión;
+  `--dry_run false` los elimina en un solo paso de deshacer, y `--kinds layer,symbol` lo
+  limita a estos tipos. Cualquier texto del proyecto que menciona un elemento lo conserva, y
+  también una revisión (`kept_for_revisions`). Los elementos que se usan a mano, como las
+  plantillas de página, las macros 3D y los scripts, se quedan y se nombran (`not_judged`).
+  `reorganize_project` guarda una copia de la carpeta
   de proyecto a su lado (`<folder>.reorganized-<date>.bak`), reescribe cada archivo con la
   organización y el formato actuales, elimina los archivos de páginas y registros que el
   proyecto ya no tiene y ejecuta la comprobación de datos de `check_project_data`. En el
@@ -425,6 +434,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ```
 
   `openecraft-cli setup_git` (en la carpeta del proyecto, o `--path <folder>`) configura ambos, y `core.longpaths`, por usted.
+  También registra un hook de git, `post-merge`, que lista después de cada fusión lo que ambos lados tocaron
+  (`check_merged`, véase más abajo). Un hook `post-merge` ya presente se conserva, y si `core.hooksPath` indica una
+  carpeta fuera de `.git`, allí no se escribe nada: `hook` en la respuesta tiene entonces la línea que añadir a ese hook.
 
   **Pull requests en GitHub:** `openecraft-cli setup_git --workflow` en la carpeta del proyecto escribe también
   `.github/workflows/openecraft.yml` en el repositorio; confirme ese archivo. En cada pull request, el flujo de
@@ -498,6 +510,40 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   las ramas quedan como están. Mientras haya una fusión en curso en la carpeta, o tras un guardado interrumpido del
   proyecto, necesita `--ours`. Un archivo que no se puede leer en un lado aparece como `refused`, y entonces no se
   comparan números (`numbers_compared`).
+- **Comprobación después de una fusión**: `openecraft-cli check_merged` (`--path`: una carpeta de proyecto o una carpeta
+  con varias; también por MCP) lista lo mismo como texto para la fusión que es el último commit, entre sus padres, o
+  para una fusión squash aún sin confirmar; no muestra nada si el último commit no es una fusión. El hook de `setup_git`
+  lo ejecuta, también después de un avance rápido (`git pull`) a una fusión hecha en otro lugar, y el editor lo ejecuta
+  al abrir una carpeta de proyecto o un proyecto dividido y muestra la lista como mensaje en la barra de estado hasta el
+  siguiente commit (necesita `openecraft-cli` a su lado, como lo colocan los instaladores). git no ejecuta ningún hook
+  para el commit que termina una fusión con conflictos, ni después de un rebase: ejecute usted mismo el comando tras la
+  primera, o abra el proyecto. Para el editor git no descarga nada: en un clon parcial indica que el proyecto no se pudo
+  comprobar cuando faltan objetos, y el comando los descarga.
+  Cuando ambos lados de un commit de fusión dieron automáticamente una designación o un número de hilo, la última línea
+  nombra `merge_renumber` (más abajo).
+- **Volver a dar los valores automáticos tras una fusión**: `openecraft-cli merge_renumber --project plant/plant.oecproj`
+  (también por MCP) encuentra las designaciones y los números de hilo que ambos lados de la última fusión de git dieron a
+  objetos distintos, y da a los del lado entrante que se dieron automáticamente el siguiente valor libre: `-K5` de ambas
+  ramas pasa a ser `-K5` y `-K6`. `--dry_run true` lista primero los valores nuevos; el cambio es un solo paso de
+  deshacer. `changed` contiene los valores nuevos, `left` lo que se queda, con el motivo (`reason`): valores escritos en
+  el lado entrante, números de página (nada indica si uno se dio automáticamente) y lo que está liberado o protegido.
+  `--merge` nombra otro commit de fusión que el último de la rama que cambió el proyecto. Lo que nombra un objeto así por
+  su texto va con él donde lo escribió el lado entrante: los símbolos de un cable, el origen y el destino de un cable, el
+  propietario y el accionamiento de un dispositivo. Tras fusiones en ambos sentidos, `note` indica que los lados tienen
+  varias bases de fusión y cuál se usó. Ejecútelo antes de guardar otros cambios del proyecto
+  fusionado: dos dispositivos con una misma designación se leen como uno, y tras guardar ya nada los distingue. Un
+  servidor MCP que tiene el proyecto abierto lo abre de nuevo tras la fusión.
+- **Estado del repositorio**: `openecraft-cli git_status --path plant` (también por MCP) muestra la rama, cuántos commits va
+  por delante (`ahead`) y por detrás (`behind`) de su rama upstream (según el último `git fetch`), lo que está en curso
+  (`under_way`: `merge`, `squash_merge`, `rebase`, `cherry_pick` o `revert`) y los cambios sin confirmar (`changes`):
+  páginas, dispositivos y otros objetos por su nombre, con sus propiedades cambiadas, como los lista `compare_projects`.
+  Con más de 1.000 cambios solo se dan sus cantidades (`changes_limited`). `other_data` nombra los datos del
+  proyecto que difieren y no tienen esa lista, por sus nombres en los archivos (`review`, `revisions`, `clients`,
+  `check_settings`, ...). `files` lista lo que nada más nombra: otros archivos de la carpeta, archivos que git dejó sin
+  fusionar y, si el proyecto no se puede leer o solo difiere en la forma de sus archivos, cada archivo cambiado. `notes`
+  dice cuándo le falta algo a la comparación: cambios que esperan en el diario de operaciones, un proyecto que aún no
+  está en ningún commit, o uno renombrado o movido desde el último commit. El comando solo lee. Por
+  MCP se rechaza para un repositorio cuyos propios ajustes nombran filtros (`filter.<name>.clean`), que git ejecutaría.
 - **Herramientas de archivos** para archivos editados a mano o por un agente, en la línea
   de comandos y por MCP: `fmt` escribe cada archivo de una carpeta de proyecto o de un
   proyecto dividido (`--path`: el índice, `pages/`, `data/` y `library/`), o los archivos
@@ -590,8 +636,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   carpeta se une al primero de la misma manera y muestra sus cambios; cuando el primero se
   cierra, el segundo toma la carpeta y su diario. `fold_journal` es para el hook pre-commit de git: pide al editor que escriba su
   diario en los archivos y falla mientras haya cambios del diario que no estén en los
-  archivos, de modo que se rechaza el commit. El editor aún no instala el hook; guardado
-  como `.git/hooks/pre-commit`, es una línea:
+  archivos, de modo que se rechaza el commit. El de una fusión no se rechaza: los cambios quedan en el
+  diario para el siguiente commit. *Configurar el repositorio* en el panel Git del editor
+  instala el hook; guardado a mano como `.git/hooks/pre-commit`, es una línea:
 
   ```bash
   #!/bin/sh
@@ -656,9 +703,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
     de 1 entre 63 para dos copias) colisionan en una fusión: el controlador de fusión falla
     en `data/clients/<n>.json` y nombra `resolve_client_clash`, que renumera la copia local
     antes de la fusión (vea el controlador de fusión más arriba).
-  - Dos copias de un proyecto editadas a la vez en un mismo ordenador (dos clones o
-    worktrees abiertos en dos editores, o el editor y una sesión MCP) comparten su número y
-    pueden dar los mismos identificadores. Ejecute
+  - Dos copias de un proyecto editadas a la vez en un mismo ordenador (dos clones
+    abiertos en dos editores, o el editor y una sesión MCP) comparten su número y
+    pueden dar los mismos identificadores. Un worktree enlazado de git tiene un número propio,
+    que el siguiente nuevo retoma cuando se elimina. Ejecute
     `openecraft-cli -p plant/plant.oecp check_project_data` después de fusionarlas: informa
     de los identificadores usados más de una vez y `--repair` los renumera.
   - Solo la sesión que edita un proyecto toma un número; leerlo (la comparación, una
