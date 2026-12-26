@@ -29,7 +29,7 @@ fn a_scheme_switches_a_check_off_and_changes_a_severity_in_a_run() {
     assert_eq!(listed["scheme_id"], listed["schemes"][0]["id"], "the project names the scheme by its ID");
     assert!(run(&mut s, "use_check_scheme", json!({ "name": listed["scheme_id"] })).is_ok(), "an ID names it too");
     assert_eq!(listed["schemes"][0]["checks"]["devices"], json!({ "enabled": true, "severity": "error", "category": "Devices" }));
-    assert_eq!(s.project().unwrap().check_settings.category("devices"), "Devices");
+    assert_eq!(s.project().unwrap().checks().category("devices"), "Devices");
 
     run(&mut s, "set_check", json!({ "name": "devices", "enabled": false })).unwrap();
     assert!(!issues(&s).iter().any(|i| i.check == "devices"));
@@ -52,7 +52,7 @@ fn the_scheme_the_project_names_stays_after_a_save_and_reload() {
     run(&mut s, "set_check", json!({ "name": "devices", "enabled": false })).unwrap();
     let reloaded = Project::from_json(&s.project().unwrap().to_json()).unwrap();
     assert_eq!(reloaded.check_settings, s.project().unwrap().check_settings);
-    assert_eq!(reloaded.check_settings.active().map(|a| a.name.as_str()), Some("strict"));
+    assert_eq!(reloaded.checks().scheme.map(|a| a.name.as_str()), Some("strict"));
     assert!(!s.plugins.check(&reloaded, &Analysis::build(&reloaded)).iter().any(|i| i.check == "devices"));
 }
 

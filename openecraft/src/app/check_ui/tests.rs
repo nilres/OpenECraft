@@ -135,7 +135,7 @@ fn a_click_commits_the_typing_before_it_as_a_step_of_its_own() {
     assert_eq!(session.history.rev, rev + 2);
     session.undo();
     assert_eq!(session.prj.check_settings.accepted[0].note, "spare");
-    assert!(session.prj.check_settings.disabled_checks().is_empty());
+    assert!(session.prj.checks().disabled_checks().is_empty());
 }
 
 #[test]
@@ -170,8 +170,8 @@ fn importing_a_check_scheme_is_one_step_and_a_bad_file_changes_nothing() {
     let mut session = session();
     let scheme = r#"{ "disabled": ["wires"], "levels": { "devices.3f9a1c": "Off" } }"#;
     one_step(&mut session, |s| step(s, Step::ApplyScheme(scheme.into()))).unwrap();
-    assert_eq!(session.prj.check_settings.disabled_checks(), ["wires"]);
-    assert_eq!(session.prj.check_settings.level("devices.3f9a1c"), Some(Level::Off));
+    assert_eq!(session.prj.checks().disabled_checks(), ["wires"]);
+    assert_eq!(session.prj.checks().level("devices.3f9a1c"), Some(Level::Off));
     let (before, rev) = (project(&session), session.history.rev);
     assert!(step(&mut session, Step::ApplyScheme("[1]".into())).is_err());
     assert_eq!(project(&session), before);
@@ -190,7 +190,7 @@ fn entries_a_scheme_holds_with_codes_the_commands_refuse_are_removed_by_their_st
     for code in ["Wires.3F9A1C", " wires.3f9a1c", "my-check"] {
         one_step(&mut session, |s| step(s, Step::RemoveLevel(code.into()))).unwrap();
     }
-    assert!(session.prj.check_settings.message_levels().is_empty());
+    assert!(session.prj.checks().message_levels().is_empty());
     one_step(&mut session, |s| step(s, Step::Unaccept(" odd id".into()))).unwrap();
     assert!(session.prj.check_settings.accepted.is_empty());
 }
@@ -212,9 +212,9 @@ fn choosing_a_check_scheme_in_the_pane_is_one_step_that_undoes() {
     assert_eq!(schemes(&session.prj.check_settings), (vec!["strict".to_string(), "loose".to_string()], String::new()));
     one_step(&mut session, |s| step(s, Step::UseScheme("strict".into()))).unwrap();
     assert_eq!(schemes(&session.prj.check_settings).1, "strict");
-    assert!(!session.prj.check_settings.is_enabled("cables"));
+    assert!(!session.prj.checks().is_enabled("cables"));
     one_step(&mut session, |s| step(s, Step::UseScheme(String::new()))).unwrap();
-    assert!(session.prj.check_settings.is_enabled("cables"));
+    assert!(session.prj.checks().is_enabled("cables"));
     assert!(step(&mut session, Step::UseScheme("missing".into())).is_err());
     let mut off = plugins();
     off.set_enabled("check_settings", false);
@@ -302,7 +302,7 @@ fn former(session: &Session, st: &CheckUi, page: usize) -> Vec<(String, Vec<[Str
     });
     let mut groups: Vec<(String, Vec<[String; 4]>)> = Vec::new();
     for (i, pg, obj, check) in rows {
-        let category = prj.check_settings.category(&i.check).to_string();
+        let category = prj.checks().category(&i.check).to_string();
         let row = [i.message(), pg, obj, check];
         match groups.iter_mut().find(|(c, _)| *c == category) {
             Some((_, list)) => list.push(row),

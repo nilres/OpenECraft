@@ -320,6 +320,7 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         }
         Step::DropScheme(name) => {
             edit_copy(session, "remove_property_scheme", |prj| {
+                prj.refuse_shadowed(props::KIND, &name)?;
                 props::remove_scheme(prj, &name);
                 Ok(())
             })?;

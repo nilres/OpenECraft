@@ -390,10 +390,7 @@ pub fn marked_index(prj: &Project) -> Option<usize> {
 /// project does not have.
 pub fn set_marking(prj: &mut Project, style: Option<&str>, since: Option<&str>) -> Result<(), String> {
     if let Some(name) = style.map(str::trim) {
-        if !name.is_empty() && !prj.revision_marking.styles.iter().any(|s| s.name == name) {
-            return Err(tr_fmt!("No revision style {}", name));
-        }
-        let id = if name.is_empty() { String::new() } else { prj.library_id(crate::model::revision_style::KIND, name) };
+        let id = if name.is_empty() { String::new() } else { prj.id_of_key(crate::model::revision_style::KIND, name).ok_or_else(|| tr_fmt!("No revision style {}", name))? };
         prj.choose_revision_style(&id)?;
     }
     if let Some(name) = since.map(str::trim) {
@@ -530,11 +527,11 @@ pub fn set_index_scheme(prj: &mut Project, name: &str) -> Result<(), String> {
     if name.is_empty() {
         return prj.choose_revision_index_scheme("");
     }
-    let Some(scheme) = prj.revision_marking.index_schemes.iter().find(|s| s.name == name) else {
+    let Some(scheme) = prj.library_revision_index_scheme(name) else {
         return Err(tr_fmt!("No numbering scheme of the revision index {}", name));
     };
     scheme.check()?;
-    let id = prj.library_id(crate::model::revision_index::KIND, name);
+    let id = prj.id_of_key(crate::model::revision_index::KIND, name).unwrap_or_default();
     prj.choose_revision_index_scheme(&id)
 }
 

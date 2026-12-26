@@ -11,7 +11,7 @@ use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::released::Refusal;
 use openecraft_core::model::standards::{scheme_key, Library, Standards, GENERAL, GENERAL_ONLY, HELD, KINDS, SHIPPED};
 use openecraft_core::block_format::tables;
-use openecraft_core::{forms, frame, item_numbers, marking};
+use openecraft_core::{forms, frame, item_numbers, marking, props};
 use openecraft_core::model::{Page, PageKind, Project, ReportId};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -235,7 +235,8 @@ struct Before {
     /// Of each page, then of each report block ([`drawn`]).
     users: Vec<Vec<Drawn>>,
     /// Of the project as a whole: the global replacement tables its formats name, the labeling scheme chosen and the
-    /// numbering schemes of the kinds whose items keep a number.
+    /// numbering schemes of the kinds whose items keep a number, the property arrangements its symbols were placed by, the
+    /// check scheme, the revision style and the numbering scheme of the revision index chosen.
     project: Vec<Drawn>,
 }
 
@@ -245,7 +246,11 @@ impl Before {
         let labeling = marking::scheme(prj, None).map(|s| whole(prj, "labeling_scheme", s.name));
         let stored = item_numbers::stored(prj);
         let numbered = item_numbers::STORED.iter().filter(|k| stored.iter().any(|i| i.kind == **k)).map(|k| whole(prj, "numbering_scheme", k.to_string()));
-        Before { users: drawn(prj), project: tables.chain(labeling).chain(numbered).collect() }
+        let arrangements = prj.scheme_usage().into_keys().filter(|n| prj.resolve("property_scheme", n).is_some()).map(|n| whole(prj, "property_scheme", n));
+        let marking = &prj.revision_marking;
+        let chosen = [("check_scheme", &prj.check_settings.scheme_id), ("revision_style", &marking.style), ("revision_index_scheme", &marking.index_scheme)];
+        let chosen = chosen.into_iter().filter_map(|(kind, id)| prj.key_of_id(kind, id).map(|key| whole(prj, kind, key)));
+        Before { users: drawn(prj), project: tables.chain(labeling).chain(numbered).chain(arrangements).chain(chosen).collect() }
     }
 }
 
@@ -256,6 +261,7 @@ fn whole(prj: &Project, kind: &'static str, key: String) -> Drawn {
         "table" => (!tables::exists(prj, &key), serde_json::to_value(prj.library_table(&key))),
         // Without one in the standards the shipped scheme applies.
         "numbering_scheme" => (false, serde_json::to_value(item_numbers::applying(prj, &key))),
+        "property_scheme" | "check_scheme" | "revision_style" | "revision_index_scheme" => (standard.is_none(), Ok(standard.as_deref().and_then(|s| prj.shelf(s)).and_then(|s| s.item(kind, &key).ok().flatten()).unwrap_or_default())),
         _ => {
             let scheme = marking::scheme(prj, Some(&key));
             (scheme.is_none(), serde_json::to_value(scheme))
@@ -306,6 +312,10 @@ fn changes(prj: &Project, before: &Before) -> Result<Value, String> {
                 readers.dedup();
                 tr_fmt!("The replacement table {} is used by the format of {}: after this change no standard of the project would have it", b.key, shortened(&readers.iter().map(String::as_str).collect::<Vec<_>>()))
             }
+            "property_scheme" => tr_fmt!("The property arrangement {} is used by symbols of the project: after this change no standard of the project would have it", b.key),
+            "check_scheme" => tr_fmt!("The check scheme {} is the one the project uses: after this change no standard of the project would have it", b.key),
+            "revision_style" => tr_fmt!("The revision style {} is the one the project uses: after this change no standard of the project would have it", b.key),
+            "revision_index_scheme" => tr_fmt!("The numbering scheme of the revision index {} is the one the project uses: after this change no standard of the project would have it", b.key),
             _ => tr_fmt!("The labeling scheme {} is chosen for the export of the markers: after this change no standard of the project would have it", b.key),
         });
     }
@@ -327,8 +337,14 @@ fn changes(prj: &Project, before: &Before) -> Result<Value, String> {
 }
 
 /// `answer` with what the change of the standards does to the project ([`changes`]).
-fn with_changes(prj: &Project, before: &Before, mut answer: Value) -> Result<Value, String> {
+/// The symbols placed by an arrangement that comes from another standard now are placed by it again, on the pages that can
+/// change, as an edit of the arrangement does; their reference to it stays.
+fn with_changes(prj: &mut Project, before: &Before, mut answer: Value) -> Result<Value, String> {
     answer["changed"] = changes(prj, before)?;
+    let placed: Vec<String> = before.project.iter().filter(|b| b.kind == "property_scheme" && whole(prj, b.kind, b.key.clone()).item != b.item).map(|b| b.key.clone()).collect();
+    for name in placed {
+        props::reapply(prj, &name);
+    }
     Ok(answer)
 }
 
@@ -346,7 +362,8 @@ fn set_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         None => prj.standards.order = order.unwrap_or_default(),
     }
-    with_changes(prj, &before, show(prj))
+    let answer = show(prj);
+    with_changes(prj, &before, answer)
 }
 
 fn set_master(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -394,7 +411,8 @@ fn pin(prj: &mut Project, a: &Args) -> Result<Value, String> {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No {} {} is pinned", kind, key)));
         }
         unpin(prj, kind, &key);
-        return with_changes(prj, &before, show(prj));
+        let answer = show(prj);
+        return with_changes(prj, &before, answer);
     }
     let standard = standard_of(standard)?;
     let list = prj.standards.list(kind);
@@ -405,7 +423,8 @@ fn pin(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Err(tr_fmt!("The standard {} has no {} {}", standard, kind, key));
     }
     prj.standards.pins.entry(kind.to_string()).or_default().insert(key, standard);
-    with_changes(prj, &before, show(prj))
+    let answer = show(prj);
+    with_changes(prj, &before, answer)
 }
 
 fn other_standard(a: &Args) -> Result<String, String> {
@@ -432,7 +451,8 @@ fn copy(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let item = prj.shelf(&from).map(|s| s.item(kind, key)).transpose()?.flatten().ok_or_else(|| tr_fmt!("The standard {} has no {} {}", from, kind, key))?;
     let before = Before::of(prj);
     prj.standards.libraries.entry(standard).or_default().put(kind, key, Some(item))?;
-    with_changes(prj, &before, resolve_of(prj, kind, key)?)
+    let answer = resolve_of(prj, kind, key)?;
+    with_changes(prj, &before, answer)
 }
 
 fn remove(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -448,7 +468,8 @@ fn remove(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if prj.standards.pins.get(kind).and_then(|p| p.get(key)) == Some(&standard) {
         unpin(prj, kind, key);
     }
-    with_changes(prj, &before, resolve_of(prj, kind, key)?)
+    let answer = resolve_of(prj, kind, key)?;
+    with_changes(prj, &before, answer)
 }
 
 fn resolve(prj: &Project, a: &Args) -> Result<Value, String> {

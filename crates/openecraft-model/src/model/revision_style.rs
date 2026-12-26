@@ -235,10 +235,13 @@ impl RevisionMarking {
 impl Project {
     /// The stored revision style with the library ID `id`.
     pub fn revision_style_by_id(&self, id: &str) -> Option<&RevisionStyle> {
-        if id.is_empty() {
-            return None;
-        }
-        self.revision_marking.styles.iter().find(|s| !s.name.is_empty() && self.library_id(KIND, &s.name) == id)
+        let name = self.key_of_id(KIND, id)?;
+        self.library_revision_style(&name)
+    }
+
+    /// The item `name` of the kind, from the standard it resolves from.
+    pub fn library_revision_style(&self, name: &str) -> Option<&RevisionStyle> {
+        self.resolve_with(KIND, name, |s| s.revision_style.iter().find(|x| !x.name.is_empty() && x.name == name))
     }
 
     /// The revision style the project uses: the one it chooses, else (none chosen, or one it no

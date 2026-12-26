@@ -296,7 +296,7 @@ pub(crate) fn confine_files(session: &Session, limits: &Limits, name: &str, args
 /// The `scheme` of a call of `check` that names a check scheme of the open project `prj`, taken out of `args`.
 fn project_scheme(prj: Option<&openecraft_core::model::Project>, tool: &str, args: &mut Map<String, Value>) -> Option<(String, Value)> {
     let key = args.get("scheme").and_then(Value::as_str).map(str::trim).filter(|_| tool == "check")?;
-    prj?.check_settings.find(key)?;
+    prj?.find_check_scheme(key)?;
     args.remove_entry("scheme")
 }
 

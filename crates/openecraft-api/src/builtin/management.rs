@@ -337,7 +337,7 @@ fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     use openecraft_core::revision;
     use openecraft_core::model::revision_style::MarkerLook;
     let report = |prj: &Project| {
-        let styles: Vec<&str> = prj.revision_marking.styles.iter().map(|s| s.name.as_str()).collect();
+        let styles: Vec<&str> = prj.resolved_items("revision_style", |s| s.revision_style.as_slice()).into_iter().map(|s| s.name.as_str()).collect();
         let look = &prj.revision_marking.marker;
         let marker = json!({ "shown": !look.hidden, "color": look.color.map(|[r, g, b]| format!("#{r:02x}{g:02x}{b:02x}")), "size": (f64::from(look.height()) * 100.0).round() / 100.0 });
         json!({ "style": prj.revision_style().name, "since": revision::marked_index(prj).map(|i| prj.revisions[i].name.clone()), "styles": styles, "marker": marker })
@@ -399,7 +399,7 @@ fn delete_revision(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 /// The numbering of the revision index as `revision_index` and `set_revision_index_scheme` report it.
 fn index_report(prj: &Project, count: usize) -> Value {
     use openecraft_core::revision;
-    let schemes: Vec<&str> = prj.revision_marking.index_schemes.iter().map(|s| s.name.as_str()).collect();
+    let schemes: Vec<&str> = prj.resolved_items("revision_index_scheme", |s| s.revision_index_scheme.as_slice()).into_iter().map(|s| s.name.as_str()).collect();
     let scheme = prj.revision_index_scheme();
     json!({
         "scheme": scheme.map(|s| s.name.as_str()).unwrap_or_default(),
@@ -444,6 +444,7 @@ fn set_revision_index_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         Some(scheme)
     };
     ctx.beside_pages().edit(|prj| {
+        prj.refuse_shadowed(openecraft_core::model::revision_index::KIND, &name)?;
         let id = prj.library_id(openecraft_core::model::revision_index::KIND, &name);
         let marking = &mut prj.revision_marking;
         let at = marking.index_schemes.iter().position(|s| s.name == name);
@@ -463,6 +464,7 @@ fn set_revision_index_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             }
             (Some(scheme), None) => schemes.push(scheme),
         }
+        prj.drop_general_pin(openecraft_core::model::revision_index::KIND, &name);
         Ok(index_report(prj, 5))
     })
 }

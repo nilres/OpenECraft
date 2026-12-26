@@ -429,7 +429,7 @@ fn a_company_check_scheme_is_copied_with_its_id_and_a_later_change_shows_in_the_
     let mut w = writer(&Arc::default(), || 1_000);
     let (answer, taken) = sync_and_save(&fs, &ours_m, &prj, &lib_m, &[], &mut w);
     assert_eq!(row(&answer, "Strict").unwrap()["case"], "new", "{answer}");
-    let copy = taken.check_settings.find("Strict").unwrap();
+    let copy = taken.check_scheme("Strict").unwrap();
     assert_eq!((copy.id.as_str(), copy.origin.as_str()), (id.as_str(), "company"));
     let mut used = taken.clone();
     used.check_settings.scheme_id = id.clone();
@@ -440,8 +440,8 @@ fn a_company_check_scheme_is_copied_with_its_id_and_a_later_change_shows_in_the_
         fs.remove_file(&p).unwrap();
     }
     let alone = load(&fs, &ours_m);
-    assert_eq!(alone.check_settings.active().map(|s| s.name.as_str()), Some("Strict"));
-    assert!(!alone.check_settings.is_enabled("cables"));
+    assert_eq!(alone.checks().scheme.map(|s| s.name.as_str()), Some("Strict"));
+    assert!(!alone.checks().is_enabled("cables"));
 
     // The company renames the scheme and switches another check off: the sync shows it as changed, matched by its ID.
     let lib_m = PathBuf::from("/mem/schemes/company2/Company.oecproj");
@@ -458,9 +458,9 @@ fn a_company_check_scheme_is_copied_with_its_id_and_a_later_change_shows_in_the_
     assert_eq!((r["case"].as_str(), r["project_key"].as_str(), r["project_id"].as_str()), (Some("source_newer"), Some("Strict"), Some(id.as_str())), "{dry}");
     // Taken, the project still uses it: the reference is its ID, not its name.
     let (_, after) = sync_and_save(&fs, &ours_m, &alone, &lib_m, &[], &mut w);
-    let active = after.check_settings.active().unwrap();
+    let active = after.checks().scheme.unwrap();
     assert_eq!((active.id.as_str(), active.name.as_str()), (id.as_str(), "Strict 2"));
-    assert!(!after.check_settings.is_enabled("devices"));
+    assert!(!after.checks().is_enabled("devices"));
 }
 
 #[test]

@@ -298,7 +298,7 @@ fn wrap(kind: &Kind, key: &str, name: Option<String>, item: Box<RawValue>, ids: 
 /// [`wrap`] of an item of `standard`.
 fn wrap_of(standard: &str, kind: &Kind, key: &str, name: Option<String>, item: Box<RawValue>, ids: &Ids) -> Result<Vec<u8>, String> {
     let name = name.unwrap_or_else(|| key.to_string());
-    let held = (kind.name == "check_scheme").then(|| Head::of(&item).text("id")).flatten().filter(|id| !id.is_empty());
+    let held = (kind.name == "check_scheme" && standard == STANDARD).then(|| Head::of(&item).text("id")).flatten().filter(|id| !id.is_empty());
     let id = held.or_else(|| ids.get(kind.name).and_then(|ids| ids.get(key)).cloned()).unwrap_or_else(|| Project::derived_standard_library_id(standard, kind.name, key));
     let envelope = Envelope { format: VERSION, id, kind: kind.name.into(), standard: standard.into(), key: key.into(), name, item };
     canonical(&envelope)
@@ -1118,7 +1118,7 @@ fn list_held(standard: &str, kind: &Kind, held: &[(String, Value)], id_of: &dyn 
         match reason {
             Some(reason) => out.skipped.push(Skipped { standard: standard.into(), kind: kind.name.into(), key: key.clone(), reason }),
             None => {
-                let own = (kind.name == "check_scheme").then(|| item.get("id").and_then(Value::as_str)).flatten().filter(|id| !id.is_empty()).map(String::from);
+                let own = (kind.name == "check_scheme" && standard == STANDARD).then(|| item.get("id").and_then(Value::as_str)).flatten().filter(|id| !id.is_empty()).map(String::from);
                 let id = own.or_else(|| id_of(key)).unwrap_or_else(|| Project::derived_standard_library_id(standard, kind.name, key));
                 out.items.push(Item { standard: standard.into(), kind: kind.name.into(), key: key.clone(), id, hash: item_hash(item) });
             }

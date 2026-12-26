@@ -399,7 +399,10 @@ impl Check {
 
     /// The check runs on `prj`: switched on in its check scheme, and of a trade the scheme keeps.
     pub fn runs(&self, prj: &Project) -> bool {
-        prj.check_settings.is_enabled(&self.name) && prj.check_settings.keeps_trade(&self.trade)
+        {
+            let checks = prj.checks();
+            checks.is_enabled(&self.name) && checks.keeps_trade(&self.trade)
+        }
     }
 
     /// Marks the check as local.

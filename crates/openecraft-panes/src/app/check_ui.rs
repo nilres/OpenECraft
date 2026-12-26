@@ -250,7 +250,7 @@ pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Resul
             Ok(())
         }),
         Step::RemoveLevel(code) => edit_copy(session, "remove_message_level", |prj| {
-            prj.check_settings.set_level(&code, None);
+            prj.check_settings_mut()?.set_level(&code, None);
             Ok(())
         }),
         Step::Level(code, level) => {

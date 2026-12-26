@@ -1959,7 +1959,7 @@ fn marking_choices(prj: &openecraft_core::model::Project) -> [Vec<String>; 2] {
             revisions.push(r.name.clone());
         }
     }
-    [prj.revision_marking.styles.iter().map(|s| s.name.clone()).filter(|n| !n.is_empty()).collect(), revisions]
+    [prj.resolved_items("revision_style", |s| s.revision_style.as_slice()).into_iter().map(|s| s.name.clone()).filter(|n| !n.is_empty()).collect(), revisions]
 }
 
 /// The label and the choices of the parameter `name` of the export `e` when it is one of its revision marking
