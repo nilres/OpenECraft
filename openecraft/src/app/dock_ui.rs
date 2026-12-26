@@ -325,7 +325,8 @@ impl App {
                             self.insert_center_asked(ui.ctx(), out);
                         }
                         Pane::Properties => {
-                            egui::ScrollArea::vertical().id_salt("props").auto_shrink([false, false]).show(ui, |ui| self.properties(ui, idx));
+                            let out = egui::ScrollArea::vertical().id_salt("props").auto_shrink([false, false]).show(ui, |ui| properties_panel::properties_pane(self.properties_state(), idx, ui)).inner;
+                            self.properties_asked(ui.ctx(), out);
                         }
                         Pane::LayoutSpaces => super::layout_panes::layout_spaces_pane(&mut self.session, &self.plugins, &mut self.view_copy, &mut self.panel_ui, &self.parts_db, ui),
                         Pane::LayoutProperties => super::layout_panes::layout_properties_pane(&mut self.session, &self.plugins, &mut self.view_copy, &mut self.panel_ui, &self.parts_db, ui),
@@ -636,8 +637,11 @@ impl App {
                 if self.git_ui.runner.is_none() {
                     self.git_ui.runner = Some(crate::jobs::runner(ui.ctx()));
                     self.git_ui.program = crate::io::command_line().map(|exe| super::git_ui::Program::installed(&exe));
+                    self.git_ui.gh = Some(super::git_ui::Gh::on_path());
                 }
                 self.git_ui.beside = self.parked.iter().filter_map(|p| p.session.file_name.as_ref()).map(std::path::PathBuf::from).collect();
+                let selection = &self.editor.selection;
+                self.git_ui.shown = (self.session.page, selection.first().copied().filter(|_| selection.len() == 1));
                 let out = super::git_ui::git_pane(&mut self.session, &self.plugins, &mut self.git_ui, ui);
                 let ctx = ui.ctx().clone();
                 if let Some(e) = out.error {
