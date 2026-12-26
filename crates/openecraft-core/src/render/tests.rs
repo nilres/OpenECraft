@@ -276,7 +276,7 @@ fn live_reference_rows_flow_and_keep_page_links_under_every_symbol_transform() {
     for rot in 0..4 { for mirror in [false,true] {
         let mut s = SymbolInst {pos:p(40.,40.),rot,mirror,function_text:"Header".into(),..Default::default()};
         let mut draw = Rec::default();
-        draw_property_block(&mut draw,&block,&s,Ink::Line,&|_|String::new(),&|_|Some(refs.clone()),None);
+        draw_property_block(&mut draw,&block,&s,Ink::Line,&|_|String::new().into(),&|_|Some(refs.clone()),None);
         assert_eq!(draw.styled.iter().map(|(_,t,_)|t.as_str()).collect::<Vec<_>>(),["Header","/11.4","/12.2","Tail"]);
         assert_eq!(draw.page_links.iter().map(|(_,_,page)|*page).collect::<Vec<_>>(),[0,1]);
         assert_eq!(draw.link_symbols,[11,12]);
@@ -286,10 +286,37 @@ fn live_reference_rows_flow_and_keep_page_links_under_every_symbol_transform() {
         }
         s.function_text.clear();
         let mut short = Rec::default();
-        draw_property_block(&mut short,&block,&s,Ink::Line,&|_|String::new(),&|_|Some(refs.clone()),None);
+        draw_property_block(&mut short,&block,&s,Ink::Line,&|_|String::new().into(),&|_|Some(refs.clone()),None);
         assert_eq!(short.styled.len(),3);
         assert_eq!(short.styled[0].0,s.pos+block.row_pos(0,3).transform(rot,mirror));
     }}
+}
+
+#[test]
+fn the_rows_of_a_property_block_are_one_grid_with_links() {
+    use crate::format_lang::{Align, Rich, Tab};
+    use crate::symbols::{BlockAlign,PropertyBlock};
+    let block = PropertyBlock { rows: vec![BlockRow::Text("Head".into()), BlockRow::Property("a".into()), BlockRow::Property("b".into())],
+        pos: p(2., 3.), step: p(0., 3.), size: 2., anchor: Anchor::Left, angle: 0., align: BlockAlign::Start, color: None };
+    let row = |first: &str, element: &str| {
+        let link = Some(Link::Element(element.into()));
+        let column = Tab { gap: 5., at: None, align: Align::Left };
+        let parts = Rich { runs: vec![Run { text: first.into(), ..Run::default() }, Run { text: " ".into(), tab: Some(column), ..Run::default() }, Run { text: "x".into(), link, ..Run::default() }] };
+        Shown { text: parts.text(), parts: Some(parts), targets: vec![("function:7".into(), (3, 7))] }
+    };
+    let property = |key: &str| if key == "a" { row("I0.0", "function:7") } else { row("I0.10 long", "function:8") };
+    for rot in 0..4 {
+        let s = SymbolInst { pos: p(40., 40.), rot, ..Default::default() };
+        let mut draw = Rec::default();
+        draw_property_block(&mut draw, &block, &s, Ink::Line, &property, &|_| None, None);
+        let at = |t: &str| draw.styled.iter().filter(|(_, shown, _)| shown == t).map(|(q, _, _)| *q).collect::<Vec<_>>();
+        assert_eq!((at("Head").len(), at("I0.0").len(), at("I0.10 long").len()), (1, 1, 1));
+        // The second column of both rows is as far from their own starts.
+        let far = |first: &str| at("x").into_iter().map(|q| q.dist(at(first)[0])).fold(f32::MAX, f32::min);
+        assert!((far("I0.0") - far("I0.10 long")).abs() < 1e-3);
+        // An element without a place on a page has no link.
+        assert_eq!((draw.link_symbols.as_slice(), draw.page_links.len(), draw.page_links[0].2), ([7u64].as_slice(), 1, 3));
+    }
 }
 
 #[test]
@@ -2332,6 +2359,51 @@ fn only_the_device_cell_of_a_report_row_is_a_link() {
     assert_eq!(page, 3);
     assert!((b.x - a.x) < (whole.1.x - whole.0.x) / 2.0, "only the cell: {a:?} {b:?} {whole:?}");
     assert_eq!((ink(&d, "-F1"), ink(&d, "Light")), (Ink::CrossRef, Ink::Text));
+}
+
+#[test]
+fn the_parts_of_a_report_cell_have_their_own_links_and_looks() {
+    use crate::format_lang::{Link, Look, Rich, Run};
+    let run = |text: &str, look: Look, element: &str| Run { text: text.into(), look, link: (!element.is_empty()).then(|| Link::Element(element.into())), tab: None };
+    let rich = Rich {
+        runs: vec![
+            run("first", Look::default(), "function:7"),
+            run(" and ", Look::default(), ""),
+            run("second", Look { bold: Some(true), color: Some([192, 0, 0]), bigger: 0.4, ..Look::default() }, "function:9"),
+        ],
+    };
+    let targets = vec![("function:7".to_string(), (3, 7)), ("function:9".to_string(), (5, 9))];
+    let mut t = crate::report_blocks::PageTable {
+        headers: vec!["Device".into(), "Text".into()],
+        widths: vec![20.0, 80.0],
+        rows: vec![vec!["-F1".into(), rich.text()]],
+        targets: vec![Some((1, 0))],
+        parts: vec![vec![crate::table::CellParts { column: 1, rich, targets }]],
+        per_page: 10,
+        ..Default::default()
+    };
+    let prj = crate::sample::demo_project();
+    let frame = crate::frame::of_page(&prj, 0);
+    let mut d = Rec::default();
+    draw_report(&mut d, &t, &frame);
+    // The cell leads to both places, the row to none of its own.
+    assert_eq!(d.page_links.iter().map(|l| l.2).collect::<Vec<_>>(), [3, 5]);
+    assert_eq!(d.link_symbols, [7, 9]);
+    assert!(d.page_links[0].1.x < d.page_links[1].0.x, "beside each other");
+    let style = |s: &str| d.styled.iter().find(|(_, t, _)| t == s).map(|x| x.2).unwrap();
+    assert!(style("second").bold && !style("first").bold);
+    assert!((style("second").size - style("first").size - 0.4).abs() < 1e-3);
+    // Wrapped, every piece keeps its link.
+    t.widths = vec![95.0, 5.0];
+    let mut d = Rec::default();
+    draw_report(&mut d, &t, &frame);
+    assert!(d.page_links.iter().any(|l| l.2 == 3) && d.page_links.iter().any(|l| l.2 == 5));
+    assert!(d.page_links.last().unwrap().0.y > d.page_links[0].0.y, "on another line");
+    // A cell that shows another text (a kept or changed one) is plain, and the row leads on.
+    t.rows[0][1] = "other".into();
+    let mut d = Rec::default();
+    draw_report(&mut d, &t, &frame);
+    assert_eq!(d.page_links.iter().map(|l| l.2).collect::<Vec<_>>(), [1]);
 }
 
 /// Review R13 (N15): the devices a terminal is wired to link to their page and stand in blue.

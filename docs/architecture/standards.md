@@ -25,7 +25,8 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
   General's alone ([plan 3.6](../roadmap/plans/3-6-standards.md#which-kinds-belong-to-a-standard) gives the reasons).
 - **Built (3.6):** `Project::standards` holds the list (`order`), the lists of single kinds (`kinds`), the pins
   and the items of the standards other than General; General's items are the project's own fields. A standard
-  other than General holds plot frames, title blocks, report forms,
+  other than General (its items are the files `library/<standard>/<kind>/` of a project folder, each with a hidden ID in
+  `Standards::ids`) holds plot frames, title blocks, report forms,
   report schemes (key `<report>/<name>`), report definitions, 3D macros, page templates, the plot style table, global
   replacement tables, labeling schemes, import schemes, export profiles and numbering schemes so far
   (`standards::HELD`, made with `Library` and `Shelf` from the one table `held_kinds!`): every path reads them through `Project::resolve_with` and `Project::resolved_items`
@@ -47,6 +48,12 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
   The file format follows the content (`Project::file_format`): the project server, the requests of its client
   and the manifest of a project folder carry 9 while a standard holds items, 8 otherwise, and unknown fields and
   kinds of the standards are kept for a newer version (`extra`).
+- **A master library per standard.** `Standards::masters` and `followed` hold a folder and the follow mode for each
+  standard. A sync (`store::library_sync`) is of one standard: both of its sides hold the items of that standard only,
+  so the list, the pins and the items of the others stay as they are, and the editor shows one dialog after the
+  other. A row of a standard other than General that would change where the project finds an item it uses is left to
+  the user, with the pages (`library_sync::ask_for_used`). The uses are found above the store, in
+  `builtin::standards::moved`, and handed in, because the store does not know the forms and tables.
 - **Macros work like symbols.** A macro belongs to a standard and is found by its name, a path such as
   `motors/direct_on_line/3_kw`. Where a standard needs a different circuit, its library has a macro of the same name;
   a macro in General is drawn with whatever symbols the project's standards give it.
