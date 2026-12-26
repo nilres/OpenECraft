@@ -24,9 +24,12 @@ rmp-serde = { version = "1", optional = true }
 # The keys and challenges of a project hosted on a share (`store::share::wire`): the random
 # numbers of the operating system; `wasm_js` takes the browser's, so that core builds there.
 getrandom = { version = "0.4", features = ["wasm_js"] }
-# The connections of a share (`store::share::wire`, `store::share::peer`): a key pair of X25519
-# per connection for forward secrecy, and the Ed25519 key of each user on each computer.
-x25519-dalek = { version = "2", default-features = false, features = ["static_secrets", "zeroize"] }
+# The connections of a share (`store::share::wire`): the Noise Protocol Framework. `zeroize`, which
+# overwrites its keys, is only in the copy of `vendor/snow`: without that copy core does not build.
+snow = { version = "0.10.3", default-features = false, features = ["std", "use-chacha20poly1305", "use-blake2", "use-curve25519", "use-getrandom", "zeroize"] }
+# The key of each user on each computer (`store::share::peer`): kept as an Ed25519 key, as programs
+# before Noise wrote it, and used as the X25519 key it converts to; a check of the keys of others.
+x25519-dalek = { version = "2", default-features = false }
 ed25519-dalek = { version = "2", default-features = false, features = ["std", "zeroize"] }
 
 [features]

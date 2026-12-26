@@ -19,19 +19,49 @@ fn echo(secret: Secret) -> (u16, std::thread::JoinHandle<io::Result<usize>>) {
     (port, thread)
 }
 
+/// The two ends of a connection made with `secret` between the devices `guest` and `host`.
+fn pair(secret: &Secret, guest: &Device, host: Device) -> (Sealed, Sealed) {
+    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+    let at = listener.local_addr().unwrap();
+    let key = secret.clone();
+    let accepting = std::thread::spawn(move || accept(listener.accept().unwrap().0, &key, &host).unwrap());
+    let guest = connect(TcpStream::connect(at).unwrap(), secret, guest).unwrap();
+    (guest, accepting.join().unwrap())
+}
+
+fn ends() -> (Sealed, Sealed) {
+    pair(&Secret::random().unwrap(), &Device::generate("bob", "PC-2").unwrap(), Device::generate("ann", "PC-1").unwrap())
+}
+
+/// What `sealed` would send for `message`, which stays unsent.
+fn sealed_bytes(sealed: &mut Sealed, message: &[u8]) -> Vec<u8> {
+    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+    let aside = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+    let mut taken = listener.accept().unwrap().0;
+    let real = std::mem::replace(&mut sealed.stream, aside);
+    let reading = std::thread::spawn(move || {
+        let mut bytes = Vec::new();
+        taken.read_to_end(&mut bytes).unwrap();
+        bytes
+    });
+    sealed.send(message).unwrap();
+    drop(std::mem::replace(&mut sealed.stream, real));
+    reading.join().unwrap()
+}
+
 #[test]
 fn a_guest_with_the_key_talks_to_the_host_and_the_key_never_crosses_the_network() {
     let secret = Secret::random().unwrap();
-    assert_eq!(Secret::from_hex(&secret.to_hex()), Some(secret.clone()));
+    assert_eq!(Secret::from_text(&secret.to_text()), Some(secret.clone()));
     assert_ne!(Secret::random().unwrap(), secret, "a new key every time");
     let (port, host) = echo(secret.clone());
     let mut wire = connect(TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap(), &secret, &device().unwrap()).unwrap();
-    for message in [&b"{\"fold\":null}"[..], &[], &vec![7u8; 100_000]] {
+    for message in [&b"{\"fold\":null}"[..], &[], &vec![7u8; PART], &vec![7u8; PART + 1], &vec![7u8; PARTS_AT_ONCE * PART + 100_000]] {
         wire.send(message).unwrap();
         assert_eq!(wire.receive().unwrap().as_deref(), Some(message));
     }
     drop(wire);
-    assert_eq!(host.join().unwrap().unwrap(), 3);
+    assert_eq!(host.join().unwrap().unwrap(), 5);
 }
 
 #[test]
@@ -59,7 +89,7 @@ fn what_a_guest_sends_holds_neither_the_key_nor_the_message_in_plain() {
     let bytes = recorded.lock().unwrap().clone();
     assert!(!bytes.is_empty());
     let has = |needle: &[u8]| bytes.windows(needle.len()).any(|w| w == needle);
-    assert!(!has(b"Main circuit") && !has(&secret.0) && !has(secret.to_hex().as_bytes()));
+    assert!(!has(b"Main circuit") && !has(&secret.0) && !has(hex(&secret.0).as_bytes()));
 }
 
 #[test]
@@ -76,39 +106,121 @@ fn a_guest_without_the_key_is_refused_and_a_host_without_it_is_not_believed() {
 }
 
 #[test]
-fn a_message_changed_on_the_way_is_refused() {
+fn a_message_changed_replayed_reordered_or_cut_off_is_refused() {
+    let refused = |bytes: &dyn Fn(&mut Sealed) -> Vec<u8>, taken: usize, why: io::ErrorKind| {
+        let (mut guest, mut host) = ends();
+        let bytes = bytes(&mut guest);
+        guest.stream.write_all(&bytes).unwrap();
+        drop(guest);
+        for _ in 0..taken {
+            assert_eq!(host.receive().unwrap().as_deref(), Some(&b"apply"[..]));
+        }
+        assert_eq!(host.receive().map_err(|e| e.kind()), Err(why));
+    };
+    // Every byte counts: of the length, its tag, the message and its tag.
+    let whole = HEAD + 5 + TAG;
+    for at in 0..whole {
+        refused(&|guest| {
+            let mut bytes = sealed_bytes(guest, b"apply");
+            assert_eq!(bytes.len(), whole);
+            bytes[at] ^= 1;
+            bytes
+        }, 0, io::ErrorKind::InvalidData);
+    }
+    refused(&|guest| sealed_bytes(guest, b"apply").repeat(2), 1, io::ErrorKind::InvalidData);
+    refused(&|guest| {
+        let first = sealed_bytes(guest, b"first");
+        [sealed_bytes(guest, b"apply"), first].concat()
+    }, 0, io::ErrorKind::InvalidData);
+    refused(&|guest| {
+        _ = sealed_bytes(guest, b"left out");
+        sealed_bytes(guest, b"apply")
+    }, 0, io::ErrorKind::InvalidData);
+    refused(&|guest| sealed_bytes(guest, b"apply")[..whole - 1].to_vec(), 0, io::ErrorKind::UnexpectedEof);
+    // The parts of a long message in another order, and without the last one.
+    let long = vec![3u8; 2 * PART + 9];
+    refused(&|guest| {
+        let bytes = sealed_bytes(guest, &long);
+        let (head, parts) = bytes.split_at(HEAD);
+        let (one, rest) = parts.split_at(PART + TAG);
+        let (two, last) = rest.split_at(PART + TAG);
+        [head, two, one, last].concat()
+    }, 0, io::ErrorKind::InvalidData);
+    refused(&|guest| {
+        let bytes = sealed_bytes(guest, &long);
+        bytes[..bytes.len() - 9 - TAG].to_vec()
+    }, 0, io::ErrorKind::UnexpectedEof);
+    // What the host sent, sent back to it: each direction has its own key.
+    let (mut guest, mut host) = ends();
+    let own = sealed_bytes(&mut host, b"apply");
+    guest.stream.write_all(&own).unwrap();
+    assert_eq!(host.receive().map_err(|e| e.kind()), Err(io::ErrorKind::InvalidData));
+    // A message of another connection of the same key and devices.
     let secret = Secret::random().unwrap();
-    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
-    let port = listener.local_addr().unwrap().port();
-    let host_secret = secret.clone();
-    let host = std::thread::spawn(move || {
-        let (stream, _) = listener.accept().unwrap();
-        let mut wire = accept(stream, &host_secret, &device().unwrap()).unwrap();
-        wire.receive()
-    });
-    let mut wire = connect(TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap(), &secret, &device().unwrap()).unwrap();
-    // A frame sealed for another number (replayed): its hash does not hold.
-    wire.send.count = 5;
-    wire.send(b"apply").unwrap();
-    assert_eq!(host.join().unwrap().err().map(|e| e.kind()), Some(io::ErrorKind::InvalidData));
+    let bob = Device::generate("bob", "PC-2").unwrap();
+    let (mut before, _host) = pair(&secret, &bob, Device::generate("ann", "PC-1").unwrap());
+    let (mut guest, mut host) = pair(&secret, &bob, Device::generate("ann", "PC-1").unwrap());
+    guest.stream.write_all(&sealed_bytes(&mut before, b"apply")).unwrap();
+    assert_eq!(host.receive().map_err(|e| e.kind()), Err(io::ErrorKind::InvalidData));
 }
 
-/// What a peer that never proves the key reads from the host: the host proves nothing to it.
+/// What a peer that never proves the key reads from the host: nothing it can check a key against.
 #[test]
 fn a_peer_that_does_not_prove_the_key_gets_no_proof_of_the_host() {
     let secret = Secret::random().unwrap();
-    let (port, host) = echo(secret.clone());
-    let mut peer = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap();
-    peer.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
-    peer.write_all(MAGIC).unwrap();
-    // Its number, its public half and a proof it cannot make.
-    peer.write_all(&[9u8; 96]).unwrap();
-    let mut answer = Vec::new();
-    _ = peer.read_to_end(&mut answer);
-    assert_eq!(answer.len(), 96, "the host's number and public half and bytes in place of its proof");
-    let t = transcript(answer[..64].try_into().unwrap(), &[9u8; 64]);
-    assert_ne!(&answer[64..], secret.proof(HOST_PROOF, &[&t]).as_bytes(), "nothing keyed by the key");
-    assert!(host.join().unwrap().is_err());
+    let ask = |first: &dyn Fn(&[u8; 32]) -> Vec<u8>| {
+        let (port, host) = echo(secret.clone());
+        let mut peer = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap();
+        peer.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
+        peer.write_all(MAGIC).unwrap();
+        let mut number = [0; 32];
+        peer.read_exact(&mut number).unwrap();
+        peer.write_all(&first(&number)).unwrap();
+        let mut answer = Vec::new();
+        _ = peer.read_to_end(&mut answer);
+        assert!(host.join().unwrap().is_err());
+        answer
+    };
+    let bob = Device::generate("bob", "PC-2").unwrap();
+    let answer = ask(&|_| vec![9; FIRST]);
+    assert_eq!(answer.len(), SECOND, "bytes in place of its message");
+    assert_ne!(answer, ask(&|_| vec![9; FIRST]), "random ones");
+    // A first message recorded on another connection proves nothing: the host gave another number then.
+    let recorded = say::<FIRST>(&mut handshake(true, &secret, &bob, &[7; 32]).unwrap()).unwrap();
+    assert_eq!(ask(&|_| recorded.to_vec()).len(), SECOND);
+    // The answer to a message that holds is no other to look at, but the guest can read it.
+    let noise = std::cell::RefCell::new(None);
+    let answer = ask(&|number| {
+        let mut own = handshake(true, &secret, &bob, number).unwrap();
+        let first = say::<FIRST>(&mut own).unwrap();
+        *noise.borrow_mut() = Some(own);
+        first.to_vec()
+    });
+    assert_eq!(answer.len(), SECOND);
+    hear(noise.borrow_mut().as_mut().unwrap(), &answer).unwrap();
+}
+
+/// A handshake where one byte is changed on the way, whichever it is, connects nobody.
+#[test]
+fn a_changed_handshake_is_refused() {
+    let secret = Secret::random().unwrap();
+    let (ann, bob) = (Device::generate("ann", "PC-1").unwrap(), Device::generate("bob", "PC-2").unwrap());
+    let lengths = [32, FIRST, SECOND, THIRD];
+    for (step, at) in lengths.iter().enumerate().flat_map(|(step, len)| (0..*len).map(move |at| (step, at))) {
+        let through = |now: usize, mut message: Vec<u8>| {
+            if now == step {
+                message[at] ^= 0x10;
+            }
+            message
+        };
+        let number = fresh().unwrap();
+        let heard: [u8; 32] = through(0, number.to_vec()).try_into().unwrap();
+        let (mut guest, mut host) = (handshake(true, &secret, &bob, &heard).unwrap(), handshake(false, &secret, &ann, &number).unwrap());
+        let done = hear(&mut host, &through(1, say::<FIRST>(&mut guest).unwrap().to_vec()))
+            .and_then(|()| hear(&mut guest, &through(2, say::<SECOND>(&mut host).unwrap().to_vec())))
+            .and_then(|()| hear(&mut host, &through(3, say::<THIRD>(&mut guest).unwrap().to_vec())));
+        assert_eq!(done.map_err(|e| e.kind()), Err(io::ErrorKind::PermissionDenied), "byte {at} of step {step}");
+    }
 }
 
 /// A length changed on the way is refused before the host makes room for it or waits for it.
@@ -148,7 +260,7 @@ fn the_key_and_the_numbers_of_the_handshake_are_the_operating_systems_or_none() 
     assert_ne!(fresh().unwrap(), fresh().unwrap());
     assert_ne!(Secret::random().unwrap().name(), Secret::random().unwrap().name());
     let secret = Secret::random().unwrap();
-    assert!(!secret.to_hex().contains(&secret.name()), "the name tells nothing of the key");
+    assert!(!secret.to_text().contains(&secret.name()), "the name tells nothing of the key");
 }
 
 #[test]
@@ -175,11 +287,28 @@ fn a_peer_that_trickles_the_handshake_is_cut_off_at_its_deadline() {
 }
 
 #[test]
-fn a_guest_of_the_first_version_is_refused() {
-    let (port, host) = echo(Secret::random().unwrap());
-    let mut old = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap();
-    old.write_all(&[&b"OECSHARE/1\r\n"[..], &[1u8; 32]].concat()).unwrap();
-    assert_eq!(host.join().unwrap().err().map(|e| e.kind()), Some(io::ErrorKind::PermissionDenied));
+fn a_guest_of_another_version_is_refused_and_keys_tell_theirs() {
+    for magic in [b"OECSHARE/1\r\n", b"OECSHARE/4\r\n", b"OECSHARE/6\r\n"] {
+        let (port, host) = echo(Secret::random().unwrap());
+        let mut old = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap();
+        old.write_all(magic).unwrap();
+        let mut answer = Vec::new();
+        _ = old.read_to_end(&mut answer);
+        assert!(answer.is_empty(), "not even the number of the host");
+        assert_eq!(host.join().unwrap().err().map(|e| e.kind()), Some(io::ErrorKind::PermissionDenied));
+    }
+    assert_eq!(&MAGIC[9..10], &KEY_VERSION.as_bytes()[..1], "the keys name the version of the protocol");
+    let text = Secret::random().unwrap().to_text();
+    let digits = text.strip_prefix(KEY_VERSION).unwrap();
+    assert!(!of_another_version(&text));
+    // The key as the programs before wrote it, which read theirs as 64 digits and nothing else.
+    assert!(of_another_version(digits) && Secret::from_text(digits).is_none());
+    assert_ne!(text.len(), 64);
+    let next = format!("6:{digits}");
+    assert!(of_another_version(&next) && Secret::from_text(&next).is_none());
+    for none in ["", "5:", "x", "a:b"] {
+        assert!(!of_another_version(none) && Secret::from_text(none).is_none(), "{none}");
+    }
 }
 
 #[test]
@@ -192,7 +321,7 @@ fn a_host_that_cuts_the_handshake_off_is_no_refusal() {
         stream.set_read_timeout(Some(Duration::from_secs(10))).unwrap();
         let mut hello = [0u8; 12];
         stream.read_exact(&mut hello).unwrap();
-        stream.write_all(&[5u8; 64]).unwrap();
+        stream.write_all(&[5u8; 32]).unwrap();
         _ = stream.shutdown(std::net::Shutdown::Both);
     });
     let cut = connect(TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap(), &Secret::random().unwrap(), &device().unwrap());
@@ -220,9 +349,8 @@ fn a_message_longer_than_the_host_takes_is_refused_and_one_that_trickles_is_cut_
     let mut long = connect(TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap(), &secret, &device().unwrap()).unwrap();
     long.send(&[1u8; 17]).unwrap();
     // A message whose bytes come one at a time, each within a wait per read of old.
-    let trickle = connect(TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap(), &secret, &device().unwrap()).unwrap();
-    let len = 64u32;
-    let sealed = [&len.to_be_bytes()[..], &trickle.send.head(trickle.send.count, len)].concat();
+    let mut trickle = connect(TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap(), &secret, &device().unwrap()).unwrap();
+    let sealed = sealed_bytes(&mut trickle, &[0; 64])[..HEAD].to_vec();
     let mut raw = trickle.stream().try_clone().unwrap();
     raw.write_all(&sealed).unwrap();
     for _ in 0..10 {
@@ -238,92 +366,171 @@ fn a_message_longer_than_the_host_takes_is_refused_and_one_that_trickles_is_cut_
     drop((long, trickle));
 }
 
+/// The keys of the connection are the library's: `vendor/snow/tests/zeroize.rs` looks for them in
+/// the memory it gives back.
 #[test]
-fn the_keys_of_a_connection_are_overwritten_when_they_go() {
+fn the_key_of_a_session_is_overwritten_when_it_goes() {
     let mut bytes = [9u8; 40];
     wipe(&mut bytes);
     assert_eq!(bytes, [0u8; 40]);
-    let mut keys = std::mem::ManuallyDrop::new(Keys::new(&Secret::random().unwrap(), GUEST_CIPHER, GUEST_MAC, &[1u8; 32], &[2u8; 32]));
-    assert_ne!(keys.cipher, [0u8; 32]);
+    let mut secret = std::mem::ManuallyDrop::new(Secret::random().unwrap());
+    assert_ne!(secret.0, [0u8; 32]);
     // SAFETY: dropped once here; only its bytes, which stay in place, are read after.
-    unsafe { std::mem::ManuallyDrop::drop(&mut keys) };
-    assert_eq!((keys.cipher, keys.mac), ([0u8; 32], [0u8; 32]));
+    unsafe { std::mem::ManuallyDrop::drop(&mut secret) };
+    assert_eq!(secret.0, [0u8; 32]);
 }
 
 #[test]
 fn each_side_learns_the_device_key_the_other_proved_and_a_connection_is_keyed_by_its_own_exchange() {
     let secret = Secret::random().unwrap();
-    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
-    let port = listener.local_addr().unwrap().port();
-    let host_device = Device::generate("ann", "PC-1").unwrap();
-    let host_key = host_device.public();
-    let host_secret = secret.clone();
-    let host = std::thread::spawn(move || {
-        let (stream, _) = listener.accept().unwrap();
-        let wire = accept(stream, &host_secret, &host_device).unwrap();
-        wire.peer().clone()
-    });
-    let guest = Device::generate("bob", "PC-2").unwrap();
-    let wire = connect(TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap(), &secret, &guest).unwrap();
-    assert_eq!(*wire.peer(), Peer { key: host_key, user: "ann".into(), computer: "PC-1".into() }, "the guest knows the host");
-    assert_eq!(host.join().unwrap(), guest.peer(), "and the host the guest");
-    // Of the same key of the session and the same transcript, another exchange gives other keys:
-    // who recorded a connection and reads the key later cannot decrypt it.
-    let t = [7u8; 32];
-    let (a, b) = (Keys::new(&secret, GUEST_CIPHER, GUEST_MAC, &t, &[1u8; 32]), Keys::new(&secret, GUEST_CIPHER, GUEST_MAC, &t, &[2u8; 32]));
-    assert_ne!((a.cipher, a.mac), (b.cipher, b.mac));
-    // A public half that agrees on nothing (all zeros) is refused.
-    let (half, _) = exchange().unwrap();
-    assert_eq!(agreed(half, &[0u8; 64]).err().map(|e| e.kind()), Some(io::ErrorKind::PermissionDenied));
+    let (ann, bob) = (Device::generate("ann", "PC-1").unwrap(), Device::generate("bob", "PC-2").unwrap());
+    let (ann_peer, bob_peer) = (ann.peer(), bob.peer());
+    let (guest, host) = pair(&secret, &bob, ann);
+    assert_eq!(*guest.peer(), ann_peer, "the guest knows the host");
+    assert_eq!(*host.peer(), bob_peer, "and the host the guest");
+    // Of the same key, devices and number of the host, each handshake has keys of its own.
+    let start = || say::<FIRST>(&mut handshake(true, &secret, &bob, &[7; 32]).unwrap()).unwrap();
+    assert_ne!(start()[..KEY], start()[..KEY]);
+}
+
+/// Somebody who holds the key of the session and stands between the two is seen as itself by both: it
+/// has no other device key to prove, so the codes on the two screens are made of other keys.
+#[test]
+fn a_program_between_two_ends_shows_its_own_key_to_both() {
+    let secret = Secret::random().unwrap();
+    let (ann, bob) = (Device::generate("ann", "PC-1").unwrap(), Device::generate("bob", "PC-2").unwrap());
+    let seed = fresh().unwrap();
+    let eve = |user: &str, computer: &str| Device::of(Ok(seed), user, computer).unwrap();
+    let (ann_key, bob_key, eve_key) = (ann.public(), bob.public(), eve("", "").public());
+    let (guest, _between) = pair(&secret, &bob, eve("ann", "PC-1"));
+    let (_between, host) = pair(&secret, &eve("bob", "PC-2"), ann);
+    assert_eq!((&guest.peer().key, &host.peer().key), (&eve_key, &eve_key));
+    let code = |host: &str, guest: &str| super::super::peer::join_code(&super::super::peer::Joining { host, guest, admission: None }, &[1; 32], &[2; 32]);
+    assert_ne!(code(&guest.peer().key, &bob_key), code(&ann_key, &host.peer().key), "even with the same numbers");
 }
 
 #[test]
-fn a_proof_of_a_device_made_for_another_connection_is_refused() {
-    let secret = Secret::random().unwrap();
-    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
-    let port = listener.local_addr().unwrap().port();
-    let host_secret = secret.clone();
-    let host = std::thread::spawn(move || {
-        let (stream, _) = listener.accept().unwrap();
-        accept(stream, &host_secret, &device().unwrap()).err().map(|e| e.kind())
-    });
-    // A guest that holds the key of the session replays the proof of a device it saw elsewhere.
-    let mut stream = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap();
-    stream.set_read_timeout(Some(Duration::from_secs(10))).unwrap();
-    stream.write_all(MAGIC).unwrap();
-    let mut hello = [0u8; 64];
-    stream.read_exact(&mut hello).unwrap();
-    let (half, guest) = exchange().unwrap();
-    let t = transcript(&hello, &guest);
-    stream.write_all(&[&guest[..], secret.proof(GUEST_PROOF, &[&t]).as_bytes()].concat()).unwrap();
-    let mut proof = [0u8; 32];
-    stream.read_exact(&mut proof).unwrap();
-    let shared = agreed(half, &hello).unwrap();
-    let mut sealed = Sealed { stream, send: Keys::new(&secret, GUEST_CIPHER, GUEST_MAC, &t, &shared), receive: Keys::new(&secret, HOST_CIPHER, HOST_MAC, &t, &shared), peer: device().unwrap().peer() };
-    let stolen = Device::generate("bob", "PC-2").unwrap();
-    sealed.show(&stolen, GUEST_DEVICE, &[3u8; 32]).unwrap();
-    assert_eq!(host.join().unwrap(), Some(io::ErrorKind::PermissionDenied));
+fn a_device_key_that_agrees_with_everybody_or_has_a_second_form_is_refused() {
+    // The points of small order, which agree on zeros with every key: 0, 1, the two of order 8, -1.
+    let of = |text: &str| unhex::<32>(text).unwrap();
+    let mut one = [0; 32];
+    one[0] = 1;
+    let mut minus_one = [0xff; 32];
+    (minus_one[0], minus_one[31]) = (0xec, 0x7f);
+    for key in [[0; 32], one, of("e0eb7a7c3b41b8ae1656e3faf19fc46ada098deb9c32b1fd866205165f49b800"), of("5f9c95bca3508c24b1d0b1559c83ef5b04445cc4581c8e86d8224eddd09f1157"), minus_one] {
+        assert!(!agrees(&key), "{}", hex(&key));
+        assert!(!fresh_key_agrees(&[&key[..], &[0; TAG]].concat()));
+    }
+    assert!(!fresh_key_agrees(&[1; 31]), "no key");
+    // A key has one text: the same number with the unused bit, or with 2^255 - 19 added, is refused.
+    use super::super::peer::is_plain;
+    let bob = unhex::<32>(&Device::generate("bob", "PC-2").unwrap().public()).unwrap();
+    assert!(agrees(&bob) && is_plain(&bob));
+    let mut marked = bob;
+    marked[31] |= 0x80;
+    let mut above = [0xff; 32];
+    (above[0], above[31]) = (0xed + 9, 0x7f);
+    assert!(agrees(&marked) && !is_plain(&marked) && agrees(&above) && !is_plain(&above));
+    assert!(is_plain(&minus_one), "the largest number is a plain one");
 }
 
-/// What a guest shows for its device is taken as one text for one key, and its names without what misleads.
+/// The guest refuses a host whose key for the connection agrees with everybody, and the host such a guest.
 #[test]
-fn the_key_and_the_names_of_the_other_side_are_taken_in_one_plain_form() {
+fn a_connection_key_that_agrees_with_everybody_is_refused() {
     let secret = Secret::random().unwrap();
+    // The library makes the message of a peer that chose the key 0: its agreements are all zeros,
+    // so that `snow` alone takes it.
+    struct Zeros(Box<dyn snow::types::Dh>, bool);
+    impl snow::types::Dh for Zeros {
+        fn name(&self) -> &'static str { self.0.name() }
+        fn pub_len(&self) -> usize { self.0.pub_len() }
+        fn priv_len(&self) -> usize { self.0.priv_len() }
+        fn set(&mut self, key: &[u8]) { self.0.set(key) }
+        fn generate(&mut self, random: &mut dyn snow::types::Random) -> Result<(), snow::Error> {
+            self.1 = true;
+            self.0.generate(random)
+        }
+        fn pubkey(&self) -> &[u8] { if self.1 { &[0; 32] } else { self.0.pubkey() } }
+        fn privkey(&self) -> &[u8] { self.0.privkey() }
+        fn dh(&self, key: &[u8], out: &mut [u8]) -> Result<(), snow::Error> {
+            if self.1 {
+                out[..32].fill(0);
+                return Ok(());
+            }
+            self.0.dh(key, out)
+        }
+    }
+    struct Resolver;
+    use snow::resolvers::{CryptoResolver, DefaultResolver};
+    impl CryptoResolver for Resolver {
+        fn resolve_rng(&self) -> Option<Box<dyn snow::types::Random>> { DefaultResolver.resolve_rng() }
+        fn resolve_dh(&self, choice: &snow::params::DHChoice) -> Option<Box<dyn snow::types::Dh>> { Some(Box::new(Zeros(DefaultResolver.resolve_dh(choice)?, false))) }
+        fn resolve_hash(&self, choice: &snow::params::HashChoice) -> Option<Box<dyn snow::types::Hash>> { DefaultResolver.resolve_hash(choice) }
+        fn resolve_cipher(&self, choice: &snow::params::CipherChoice) -> Option<Box<dyn snow::types::Cipher>> { DefaultResolver.resolve_cipher(choice) }
+    }
+    let bad = |guest: bool, number: &[u8; 32]| {
+        let prologue = [&MAGIC[..], number].concat();
+        let own = [5; 32];
+        let builder = snow::Builder::with_resolver(PATTERN.parse().unwrap(), Box::new(Resolver)).prologue(&prologue).unwrap().psk(0, &secret.0).unwrap().local_private_key(&own).unwrap();
+        if guest { builder.build_initiator().unwrap() } else { builder.build_responder().unwrap() }
+    };
+    let ann = Device::generate("ann", "PC-1").unwrap();
+    // `snow` alone takes the first message of such a guest; the host does not.
+    let first = say::<FIRST>(&mut bad(true, &[7; 32])).unwrap();
+    assert!(hear(&mut handshake(false, &secret, &ann, &[7; 32]).unwrap(), &first).is_ok() && !fresh_key_agrees(&first));
+    let (port, host) = echo(secret.clone());
+    let mut peer = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap();
+    peer.write_all(MAGIC).unwrap();
+    let mut number = [0; 32];
+    peer.read_exact(&mut number).unwrap();
+    let mut noise = bad(true, &number);
+    peer.write_all(&say::<FIRST>(&mut noise).unwrap()).unwrap();
+    let mut answer = [0; SECOND];
+    peer.read_exact(&mut answer).unwrap();
+    assert!(hear(&mut noise, &answer).is_err(), "nothing keyed");
+    assert_eq!(host.join().unwrap().map_err(|e| e.kind()), Err(io::ErrorKind::PermissionDenied));
+    // Such a host is refused before the guest shows its device key.
     let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
-    let port = listener.local_addr().unwrap().port();
+    let at = listener.local_addr().unwrap();
+    std::thread::scope(|threads| {
+        let host = threads.spawn(|| {
+            let mut stream = listener.accept().unwrap().0;
+            stream.read_exact(&mut [0; 12]).unwrap();
+            stream.write_all(&[7; 32]).unwrap();
+            let mut first = [0; FIRST];
+            stream.read_exact(&mut first).unwrap();
+            let mut noise = bad(false, &[7; 32]);
+            hear(&mut noise, &first).unwrap();
+            stream.write_all(&say::<SECOND>(&mut noise).unwrap()).unwrap();
+            let mut rest = Vec::new();
+            _ = stream.read_to_end(&mut rest);
+            rest
+        });
+        let guest = connect(TcpStream::connect(at).unwrap(), &secret, &ann);
+        assert_eq!(guest.err().map(|e| e.kind()), Some(io::ErrorKind::PermissionDenied));
+        assert!(host.join().unwrap().is_empty());
+    });
+}
+
+/// The names the other side shows are taken without what misleads.
+#[test]
+fn the_names_of_the_other_side_are_taken_in_a_plain_form() {
     let guest = Device::generate(&format!("ann\u{202e}\n{}", "x".repeat(200)), "PC\u{200b}-1").unwrap();
-    let (key, t, shared) = (guest.public(), [7u8; 32], [1u8; 32]);
-    let showing = secret.clone();
-    let sending = std::thread::spawn(move || {
-        let stream = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap();
-        let mut sealed = Sealed { stream, send: Keys::new(&showing, GUEST_CIPHER, GUEST_MAC, &t, &shared), receive: Keys::new(&showing, HOST_CIPHER, HOST_MAC, &t, &shared), peer: device().unwrap().peer() };
-        let identity = Identity { key: guest.public().to_uppercase(), user: guest.user.clone(), computer: guest.computer.clone(), proof: guest.prove(GUEST_DEVICE, &t) };
-        sealed.send(&serde_json::to_vec(&identity).unwrap()).unwrap();
-        sealed
+    let (_guest, host) = pair(&Secret::random().unwrap(), &guest, Device::generate("ann", "PC-1").unwrap());
+    assert_eq!(*host.peer(), Peer { key: guest.public(), user: format!("ann{}", "x".repeat(61)), computer: "PC-1".into() });
+}
+
+/// A long message, of about a thousand parts, over a connection; the longest takes as much memory twice.
+#[test]
+fn a_long_message_arrives_and_one_over_the_limit_is_not_sent() {
+    let (mut guest, mut host) = ends();
+    let receiving = std::thread::spawn(move || {
+        let message = host.receive().unwrap().unwrap();
+        (message.len(), blake3::hash(&message), host)
     });
-    let (stream, _) = listener.accept().unwrap();
-    let mut sealed = Sealed { stream, send: Keys::new(&secret, HOST_CIPHER, HOST_MAC, &t, &shared), receive: Keys::new(&secret, GUEST_CIPHER, GUEST_MAC, &t, &shared), peer: device().unwrap().peer() };
-    let peer = sealed.proved(GUEST_DEVICE, &t, &|| Duration::from_secs(5)).unwrap();
-    assert_eq!(peer, Peer { key, user: format!("ann{}", "x".repeat(61)), computer: "PC-1".into() });
-    drop(sending.join().unwrap());
+    let message: Vec<u8> = (0..16u32 << 20).flat_map(u32::to_le_bytes).collect();
+    guest.send(&message).unwrap();
+    let (len, hash, _host) = receiving.join().unwrap();
+    assert_eq!((len, hash), (message.len(), blake3::hash(&message)));
+    assert_eq!(guest.send(&vec![0; MAX_MESSAGE + 1]).map_err(|e| e.kind()), Err(io::ErrorKind::InvalidInput));
 }

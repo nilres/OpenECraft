@@ -38,7 +38,8 @@ opt-level = 2
 [profile.test]
 opt-level = 1
 
-# Patched dependency without the future incompatibility of the released version,
-# see vendor/proc-macro-error2/PATCHED.md.
+# Patched dependencies: proc-macro-error2 without the future incompatibility of the released
+# version, snow with keys overwritten when they go (see PATCHED.md of each in vendor/).
 [patch.crates-io]
+snow = { path = "vendor/snow" }
 proc-macro-error2 = { path = "vendor/proc-macro-error2" }

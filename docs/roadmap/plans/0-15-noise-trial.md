@@ -3,7 +3,11 @@
 Roadmap item [0.15](../phase-0-decisions.md#0-15), [ADR 0008](../../adr/0008-network-share-collaboration.md),
 [the security of the connections](../../architecture/collaboration.md#security-of-the-connections). Trial of 2026-12-26 on
 `master` at `92eb6a2`. The owner decided to move the connection from the project's own construction (`store::share::wire`) to
-Noise, for reviewability; no hole was found in today's code. **No product code is changed.**
+Noise, for reviewability; no hole was found in today's code.
+
+**Decided 2026-12-26: A, with keys overwritten.** The maintainer of `snow` had written that change already, on a branch without a
+release; the project carries that commit in `vendor/snow` until a release has it. The connection is built
+([ADR 0008](../../adr/0008-network-share-collaboration.md#review-2026-12-26-noise)). "Today" below is the connection before it.
 
 ## Result
 
@@ -108,6 +112,7 @@ the same result in all of them (for `snow`'s main stack 1 or 3 keys). A control 
 | Today | 4 of 4 | 4 of 4 |
 | `snow` | 4 of 4 | 1 or 3 of 4 |
 | `clatter` | 0 of 2 | 2 of 2 |
+| `snow` as built in, with `vendor/snow` | 1 of 4 | 1 of 4 |
 
 The session key was found after each of the three, in part from the trial program's own copies.
 

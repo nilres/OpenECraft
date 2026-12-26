@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Accepted 2026-11-30; amended 2026-12-03 (see Review); the server-enforced lock replaced 2026-12-03 by a file lease ([below](#review-2026-12-03-file-lease), [D-R2](../roadmap/decisions.md#d-r2)) |
+| **Status** | Accepted 2026-11-30; amended 2026-12-03 (see Review); the server-enforced lock replaced 2026-12-03 by a file lease ([below](#review-2026-12-03-file-lease), [D-R2](../roadmap/decisions.md#d-r2)); the connection on Noise 2026-12-26 ([below](#review-2026-12-26-noise)) |
 | **Roadmap item** | [0.15](../roadmap/phase-0-decisions.md#0-15) |
 
 ## Context
@@ -32,7 +32,7 @@ On a shared folder, **the app of one user hosts the session and the others join 
 - A project can name a permanent owner machine that hosts whenever it runs.
 - The connection is encrypted and guests check the host's certificate against the session file. Only people who can read
   the share can read the key. *(Built instead with the key, which host and guest prove to each other, an X25519
-  exchange per connection mixed into its keys (forward secrecy) and an Ed25519 key of each user on each computer that
+  exchange per connection mixed into its keys (forward secrecy) and a key of each user on each computer that
   both sides prove, like the host keys of SSH. Trust model: share access lets a computer ask to join; the host
   approves every join to edit and each new reader; comparing the code is optional. Both sides keep the keys they met and warn of a changed
   one; a guest that changes the project also proves that it can write to the folder:
@@ -110,6 +110,24 @@ not honour. The session is a **lease** kept in files.
   and that exclusive create and rename are atomic, on Windows Server SMB, Samba and one common NAS (UNVERIFIED
   today). [5.11](../roadmap/phase-5-co-authoring.md#5-11) tests a host stalled in the middle of a save, a laptop that
   sleeps and wakes, and two guests taking over at once, on all three.
+
+<a id="review-2026-12-26-noise"></a>
+## Review 2026-12-26: Noise
+
+Decided by the maintainer: the connection uses the [Noise Protocol Framework](https://noiseprotocol.org/noise.html)
+instead of a handshake and a cipher construction of the project's own. The reason is that a published design can be reviewed; no hole
+was found in what it replaces. The [trial](../roadmap/plans/0-15-noise-trial.md) compares the libraries and checks each property.
+
+- **`Noise_XXpsk0_25519_ChaChaPoly_BLAKE2s`** with the library `snow`, the only one with an outside audit (Trail of Bits, 2024).
+  The key of the session file is the pre-shared key, the device keys are the static keys, and a random number of the
+  host is part of the prologue, against replays.
+- **`snow` is patched** (`vendor/snow`): the released 0.10.3 does not overwrite its keys in memory. The copy is its
+  maintainer's own unreleased commit that does; it is dropped once a release has it. That commit is newer than the audit.
+- **Device keys are converted** from Ed25519 to X25519, so nobody has to be approved again.
+- **Old and new programs refuse each other**: everyone who shares a folder updates together.
+- **Not safe against quantum computers**, as before. A hybrid exchange (X25519 with ML-KEM) is planned for a later `snow`
+  and would be the next version of the protocol.
+- A review by a person with experience in cryptography is asked for before the merge.
 
 ## Links
 

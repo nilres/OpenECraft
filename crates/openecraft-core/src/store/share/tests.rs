@@ -160,7 +160,7 @@ fn a_guest_on_a_share_follows_the_host_over_the_network() {
     let file = file.unwrap();
     assert_eq!((n, file.client, file.session.as_str(), file.app.as_str()), (1, 3, "a1b2", "editor"));
     assert_eq!(file.address, format!("127.0.0.1:{}", host.port()));
-    assert!(wire::Secret::from_hex(&file.key).is_some(), "a key of 32 bytes: {}", file.key);
+    assert!(wire::Secret::from_text(&file.key).is_some(), "a key of 32 bytes: {}", file.key);
     assert!(!fs.exists(&dir.join(LOCK_FILE)), "no lock of the operating system on a share");
     let program = Program::serve(host, Journal::open(fs.clone(), &dir, 3).unwrap());
     // The next program finds the host in its session file and joins it over the network.
@@ -188,7 +188,7 @@ fn a_guest_that_does_not_hold_the_key_is_refused_and_nothing_reaches_the_host() 
     let host = host_of(open_at(&fs, &dir, 3, "a1b2", &time));
     let mut file = lease::current(&*fs, &dir).unwrap().unwrap().1.unwrap();
     // An old copy of the session file, or a guess.
-    file.key = wire::Secret::random().unwrap().to_hex();
+    file.key = wire::Secret::random().unwrap().to_text();
     let stranger = Client::on_share(&*fs, &dir, &file).unwrap();
     let Err(Failed::OtherKey(why)) = stranger.apply(&txn("rename_page")) else { panic!("refused") };
     assert!(!why.is_empty());
@@ -478,12 +478,12 @@ fn a_guest_that_cannot_write_to_the_folder_follows_the_host_but_changes_nothing(
     let held = String::from_utf8(fs.read(&admissions[0].path).unwrap()).unwrap();
     assert_eq!(writer.apply(&txn("rename_page")), Ok(1));
     assert_eq!(writer.fold(), Ok(1));
-    assert_eq!(held, format!("ed25519 {}", peer::device().unwrap().public()));
+    assert_eq!(held, format!("x25519 {}", peer::device().unwrap().public()));
     // What another computer finds in the folder lets it in no more: it cannot prove that key.
     let copied = Admission { id: admissions[0].name.clone(), held };
     let forged = Client::on_share_at(&file, "", Some(copied)).unwrap().with_device(Arc::new(peer::Device::generate("eve", "PC-6").unwrap()));
     assert!(matches!(forged.apply(&txn("delete_page")), Err(Failed::NotAdmitted(_))));
-    let named = Admission { id: "../../plant".into(), held: format!("ed25519 {}", peer::device().unwrap().public()) };
+    let named = Admission { id: "../../plant".into(), held: format!("x25519 {}", peer::device().unwrap().public()) };
     assert!(matches!(Client::on_share_at(&file, "", Some(named)).unwrap().apply(&txn("delete_page")), Err(Failed::NotAdmitted(_))));
     let (host, _journal) = program.end();
     assert_eq!(lines(&fs, &dir), [(1, "rename_page".to_string())], "only the guest that could write changed the project");
@@ -733,7 +733,7 @@ fn a_file_that_is_no_admission_is_read_no_further_than_one_and_not_kept() {
     let admit = Admit { ttl: Duration::ZERO, ..Admit::new(fs.clone(), &dir, 1) };
     let file = guests_dir(&dir, 1).join(&admission.id);
     // Longer than an admission, though it starts like one: told by its length alone (its bytes cannot be read here).
-    memory.write(&file, format!("ed25519 {own}{}", " ".repeat(ADMISSION_MAX as usize)).as_bytes()).unwrap();
+    memory.write(&file, format!("x25519 {own}{}", " ".repeat(ADMISSION_MAX as usize)).as_bytes()).unwrap();
     hiccup.failing.store(true, Ordering::SeqCst);
     assert_eq!(admit.admits(&admission.token(), &own), Some(false));
     hiccup.failing.store(false, Ordering::SeqCst);
@@ -842,4 +842,22 @@ fn a_new_host_that_cannot_read_a_segment_records_no_cut_and_replays_its_lines_at
     assert_eq!(taken_over_lines(&*hiccup, &dir, &b).unwrap().max_seq(), 1);
     assert_eq!(journal::cut(&*fs, &dir, 3, &session), Some(1));
     drop((a, b));
+}
+
+/// The host of a program before Noise, whose key is the digits alone, is named and not connected to.
+#[test]
+fn a_host_of_another_version_is_told_and_nothing_is_sent_to_it() {
+    let fs: Fs = MemoryFs::shared();
+    let dir = plant(&fs);
+    let (_, time) = clock(0);
+    let listener = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
+    listener.set_nonblocking(true).unwrap();
+    let digits = wire::Secret::random().unwrap().to_text()[2..].to_string();
+    let old = SessionFile { computer: "PC-1".into(), version: "0.1.6".into(), key: digits, address: listener.local_addr().unwrap().to_string(), device: peer::device().unwrap().public(), client: 3, session: "a1b2".into(), ..SessionFile::default() };
+    let Claim::Host(_lease) = lease::claim(fs.clone(), &dir, old.clone(), time(), Times::default()).unwrap() else { panic!("hosts") };
+    let Err(Unopened::Failed(why)) = open(fs.clone(), &dir, &me(4, "c3d4"), &Options::loopback(), Arc::clone(&time), Arc::new(|| {})) else { panic!("does not join and does not take over") };
+    assert!(why.contains("PC-1") && why.contains("0.1.6") && why.contains(env!("CARGO_PKG_VERSION")), "{why}");
+    assert!(Client::on_share(&*fs, &dir, &old).is_none());
+    assert!(listener.accept().is_err(), "nothing was sent");
+    assert!(other_version(&SessionFile { released: true, ..old }).is_none(), "one that handed over holds nobody up");
 }

@@ -11,18 +11,12 @@ fn folder(tag: &str) -> PathBuf {
 }
 
 #[test]
-fn a_device_key_is_kept_by_its_user_and_proves_itself_over_a_transcript() {
+fn a_device_key_is_kept_by_its_user() {
     let dir = folder("device");
     let made = Device::load_or_create(&dir, "ann", "PC-1").unwrap();
     let read = Device::load_or_create(&dir, "ann", "PC-1").unwrap();
     assert_eq!(made.public(), read.public(), "the same key the next time");
     assert_ne!(Device::generate("ann", "PC-1").unwrap().public(), made.public());
-    let t = [3u8; 32];
-    let proof = made.prove("guest", &t);
-    assert!(proves(&made.public(), "guest", &t, &proof));
-    assert!(!proves(&made.public(), "host", &t, &proof), "not for the other side");
-    assert!(!proves(&made.public(), "guest", &[4u8; 32], &proof), "not for another connection");
-    assert!(!proves(&Device::generate("ann", "PC-1").unwrap().public(), "guest", &t, &proof));
     assert!(!format!("{made:?}").contains(&wire_hex_of(&made)), "the debug form hides the key");
     _ = std::fs::remove_dir_all(dir);
 }
@@ -448,5 +442,44 @@ fn a_reader_that_cannot_be_forgotten_is_an_error_and_stays_in_the_list() {
     std::fs::remove_dir(&file).unwrap();
     approvals.forget_reader(&bob.key).unwrap();
     assert!(approvals.remembered_readers().is_empty());
+    _ = std::fs::remove_dir_all(dir);
+}
+
+/// A folder a program before Noise wrote: its keys are the Ed25519 ones, and everybody stays known.
+#[test]
+fn the_computers_met_by_a_program_before_noise_stay_known_by_the_key_they_prove_now() {
+    let dir = folder("converts");
+    let project = Path::new("/share/plant");
+    let ed25519 = |device: &Device| super::super::wire::hex(device.key.verifying_key().as_bytes());
+    let own = Device::generate("ann", "PC-1").unwrap();
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join(DEVICE_FILE), wire_hex_of(&own)).unwrap();
+    assert_eq!(Device::load_or_create(&dir, "ann", "PC-1").unwrap().public(), own.public(), "the key file stays");
+    let (bob, carol) = (Device::generate("bob", "PC-2").unwrap(), Device::generate("carol", "PC-3").unwrap());
+    assert_ne!(ed25519(&bob), bob.public());
+    let key = |key: String, computer: &str| KnownKey { key, computer: computer.into(), first: 5, last: 6 };
+    let old = KnownPeers { users: vec![KnownUser { user: "bob".into(), keys: vec![key(ed25519(&bob), "PC-2"), key("no key".into(), "PC-9")] }, KnownUser { user: "carol".into(), keys: vec![key(ed25519(&carol), "PC-3")] }] };
+    let written = serde_json::to_vec(&old).unwrap();
+    std::fs::write(dir.join("share-known.json"), &written).unwrap();
+    let file = Approvals::new("own", project, Some(&dir)).keep.unwrap().1;
+    std::fs::create_dir_all(dir.join("share-readers")).unwrap();
+    std::fs::write(dir.join("share-readers").join(file), serde_json::to_vec(&[Peer { key: ed25519(&bob), ..bob.peer() }]).unwrap()).unwrap();
+    // Known without a question, a reader still let in, and a key that is not theirs is warned of.
+    assert_eq!(KnownPeers::load(&dir).unwrap().recognize(&bob.peer()), Recognition::Known { since: 5 });
+    assert_eq!(KnownPeers::load(&dir).unwrap().users[0].keys.len(), 1, "what is no key is left out");
+    assert!(matches!(KnownPeers::load(&dir).unwrap().recognize(&peer("bob", "PC-2")), Recognition::DoubleCheck { .. }));
+    let approvals = Approvals::new("own", project, Some(&dir));
+    assert_eq!(approvals.decide(&bob.peer(), None, at(2), None, 0), Decision::Admit);
+    assert_eq!(approvals.decide(&peer("bob", "PC-2"), None, at(3), None, 0), Decision::Open);
+    // Converted once: who is removed stays removed, and the list of the program before is left as it is.
+    KnownPeers::change(&dir, |known| known.remove_user("bob")).unwrap();
+    approvals.forget_reader(&bob.public()).unwrap();
+    assert_eq!(KnownPeers::load(&dir).unwrap().users.len(), 1);
+    assert!(Approvals::new("own", project, Some(&dir)).remembered_readers().is_empty());
+    assert_eq!(std::fs::read(dir.join("share-known.json")).unwrap(), written);
+    // One that cannot be read is no empty one.
+    _ = std::fs::remove_file(dir.join(KNOWN_FILE));
+    std::fs::write(dir.join("share-known.json"), b"{").unwrap();
+    assert!(KnownPeers::load(&dir).is_err());
     _ = std::fs::remove_dir_all(dir);
 }
