@@ -211,6 +211,8 @@ Downloading {}…	Download di {}…
 Drag to turn the model	Trascina per ruotare il modello
 Drawing	Disegno
 Drawings	Disegni
+Drive	Azionamento
+Drives	Azionamenti
 EMC clearance	Distanza EMC
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal e altri nomi sono marchi dei rispettivi proprietari. OpenECraft è un progetto indipendente.
 Earth electrode resistance RA (Ω)	Resistenza del dispersore RA (Ω)
@@ -334,6 +336,7 @@ Invalid segment name: {}	Nome del segmento non valido: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Non è affiliato, approvato o sponsorizzato dai proprietari di questi nomi.
 Italic	Corsivo
 Item ids (default: the whole page as a page macro)	ID elementi (predefinito: l'intera pagina come macro di pagina)
+Items	Elementi
 Its MPP tracker (input), from 1	Il suo inseguitore MPP (ingresso), da 1
 Job	Commessa
 Join the Discord server	Entra nel server Discord
@@ -393,6 +396,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Flusso luminoso
 MTTFd (years)	MTTFd (anni)
 Machine	Macchina
+Macro	Macro
 Macro name	Nome macro
 Macro of the library (default: its only macro)	Macro della libreria (predefinito: la sua unica macro)
 Main	Princ.
@@ -714,6 +718,7 @@ Report blocks	Blocchi di report
 Report data and visual inspection	Dati del rapporto ed esame a vista
 Report: {}	Report: {}
 Reports	Report
+Representation types	Tipi di rappresentazione
 Represented by	Rappresentato da
 Required	Richiesto
 Required illuminance	Illuminamento richiesto
@@ -785,6 +790,7 @@ Sign out	Esci
 Sign the report	Firma il rapporto
 Signal lamp	Lampada di segnalazione
 Signal type	Tipo di segnale
+Signature	Firma
 Signed	Firmato
 Signed by {} on {}	Firmato da {} il {}
 Signed in as {}	Accesso eseguito come {}
@@ -914,6 +920,7 @@ Unknown function definition: {}	Definizione di funzione sconosciuta: {}
 Unknown kind of library item: {}	Tipo di elemento di libreria sconosciuto: {}
 Unknown kind of library item: {} (kinds: {})	Tipo di elemento di libreria sconosciuto: {} (tipi: {})
 Unknown language: {}	Lingua sconosciuta: {}
+Unknown macro	Macro sconosciuta
 Unknown macro box	Riquadro macro sconosciuto
 Unknown name {} in the formula	Nome {} sconosciuto nella formula
 Unknown node: {}	Nodo sconosciuto: {}

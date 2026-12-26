@@ -591,11 +591,9 @@ Drawing number	Tekeningnummer
 Drill	Boor
 Drilling	Boren
 Drilling and milling centre	Boor- en freescentrum
-Drive	Aandrijving
 Drive type	Aandrijftype
 Driven by	Aangedreven door
 Driven machine	Aangedreven machine
-Drives	Aandrijvingen
 Drop-out time	Afvaltijd
 Duct and rail totals (stock bars)	Totalen kabelgoten en rails (staven)
 Duct fill levels	Vullingsgraad van kabelgoten
@@ -1022,7 +1020,6 @@ Item number {} of function definition {} names {} connection points, the definit
 Item number {} of symbol {} does not fit the numbering scheme of symbols	Itemnummer {} van symbool {} past niet in het nummeringsschema van symbolen
 Item number {} of symbol {} names {} connection points, the symbol has {}	Itemnummer {} van symbool {} noemt {} aansluitpunten, het symbool heeft er {}
 Item numbers of the project's symbols and function definitions	Itemnummers van de symbolen en functiedefinities van het project
-Items	Elementen
 Items from standards further down the list	Items uit normen verder omlaag in de lijst
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
@@ -1124,7 +1121,6 @@ MTTFd	MTTFd
 Machine (example identifiers)	Machine (voorbeeldaanduidingen)
 Machine frame	Machineframe
 Machine number	Machinenummer
-Macro	Macro
 Macro {} has no variant {}	Macro {} heeft geen variant {}
 Magnetic sensor	Magnetische sensor
 Magnetic trip current	Magnetische uitschakelstroom
@@ -1403,6 +1399,7 @@ Number of sheets	Aantal bladen
 Number of switch positions	Aantal schakelstanden
 Number of symbols	Aantal symbolen
 Number of undo steps	Aantal stappen ongedaan maken
+Numbering schemes of the library items	Nummeringsschema's van de bibliotheekitems
 Numbers (1, 2, 3)	Cijfers (1, 2, 3)
 OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objecten worden alleen op een schema-, overzichts- of grafiekpagina gekopieerd; pagina {} is geen van deze
@@ -1832,7 +1829,6 @@ Report kind	Rapportsoort
 Report pages	Rapportpagina's
 Report scheme {} comes from standard {}, further down the list than {}	Rapportschema {} komt uit norm {}, verder omlaag in de lijst dan {}
 Report {} is not available: the plugin that provides it is not loaded	Rapport {} is niet beschikbaar: de plug-in die het levert is niet geladen
-Representation types	Weergavetypen
 Residual current circuit breaker 1-pole + N (RCBO)	Aardlekautomaat 1-polig + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Aardlekautomaat 2-polig (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Aardlekautomaat 3-polig + N (RCBO)
@@ -2310,6 +2306,8 @@ The middle of the task area has to lie in the floor plan of {}	Het midden van he
 The netlist has no component {} with connected pins	De netlijst heeft geen component {} met aangesloten pennen
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	De netlijst heeft geen connectoren (referenties J, P, X, CN, TB): geef de componenten op waarvan de pennen de aansluitingen van de printplaat zijn
 The next free id is already in use	De volgende vrije ID is al in gebruik
+The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Het nummeringsschema van de soort {} komt uit norm {}, verder omlaag in de lijst dan {}
+The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het nummeringsschema van de soort {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The operation journal cannot be written ({}): {}	Het bewerkingsjournaal kan niet worden geschreven ({}): {}
 The operation journal stopped: its lines are not written	Het bewerkingsjournaal is gestopt: de regels ervan worden niet geschreven
 The option needs a name	De optie heeft een naam nodig
@@ -2510,7 +2508,6 @@ Unknown handle: {}	Onbekend grijppunt: {}
 Unknown job {}	Onbekende opdracht {}
 Unknown kind of furniture: {}	Onbekend soort meubel: {}
 Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
-Unknown macro	Onbekende macro
 Unknown mounting point: {}	Onbekend montagepunt: {}
 Unknown object: {}	Onbekend object: {}
 Unknown revision	Onbekende revisie
@@ -2828,6 +2825,7 @@ yellow	geel
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} is selectief ten opzichte van {} tot slechts {} A (kortsluitstroom {} A)
 {} is short-circuited	{} is kortgesloten
 {} is short-circuited through {}	{} is kortgesloten via {}
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} is het archief van een projectmap en wordt alleen gelezen: importeer het als projectmap om het project te wijzigen
 {} is used already	{} is al in gebruik
 {} is used before it is defined	{} wordt gebruikt voordat het is gedefinieerd
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} behoudt zijn structuur: zijn hoofdfuncties liggen in verschillende structuurkaders of gebieden ({})
@@ -2867,6 +2865,7 @@ yellow	geel
 {} takes {} values	{} heeft {} waarden nodig
 {} texts are not translated into {}	{} teksten zijn niet vertaald in {}
 {} unused device data records removed	{} ongebruikte apparaatgegevensrecords verwijderd
+{} was changed by another program since it was read: open it again and repeat the changes	{} is sinds het lezen door een ander programma gewijzigd: open het opnieuw en herhaal de wijzigingen
 {} was not applied: {}	{} is niet toegepast: {}
 {} wiring marks belong to wires that no longer exist	{} bedradingsmarkeringen horen bij draden die niet meer bestaan
 {} without device tag on page {}	{} zonder apparaataanduiding op pagina {}

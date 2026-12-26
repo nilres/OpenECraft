@@ -289,6 +289,11 @@ another standard the kinds that belong to a standard ([plan 3.6](../roadmap/plan
   in group files by the IDs of their devices (`data/devices/0.16-31.json`, "Tables by device" below). The first save or
   commit of an older folder writes them and removes the files of a row each. Older builds refuse a folder of layout 27
   by its layout and an archive of it by its index layout, so the archive version stays 18.
+- Eleventh slice (folder layout 28): the numbering schemes of the library items (`Project::numbering_schemes`, roadmap
+  3.7) are the kind `numbering_scheme`, keyed by the kind they number, taken out of the index (`numbering_schemes`). No
+  earlier version knew them: the first save or commit of a folder of layout 27 only raises its layout, and the mark of
+  the index stays `"library": 2`. Older builds refuse a folder of layout 28 by its layout and an archive of it by the
+  archive version 19.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General (title blocks and report forms, schemes and definitions among them) are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
@@ -743,6 +748,9 @@ set, so that two computers or branches that place it give it the same one, and t
 
 - A small `ProjectStore` interface over the files: the project folder, the single `.oec` file, the `.oecz` archive
   and memory (tests, the website). They hold the same project and convert both ways, keeping their IDs.
+  Built (3.2): memory, the split folder, the project folder and the archive (`store::ArchiveStore`: a commit writes the
+  file anew in one step and refuses one another program changed since; the archive of a project folder is only read, as
+  it holds more than the project). The `.oec` file is read and written whole, without a store.
 - Features that look like a database's (history, revisions and comparisons, branches, queries on large projects)
   are built on the files, the operation journal and in-memory indexes; the rest of the engine knows no backend.
 - One test suite runs on every backend. A database backend can be added behind the same interface if a measured need
@@ -1550,3 +1558,7 @@ below the table):
   with the builds, so those three are no measurement. An open from the files writes the cache without the index of
   normalising since master's merge (only a save writes it): the open from the cache after one normalises again
   (659 ms of the store's 3.3 s under that load) until a save writes the index.
+- On the `scale` projects of the speed benchmark since 2026-12-25 (`sample::scale_project`, Windows, 20 threads,
+  other builds running): the open from the cache took 172 to 175 ms at 2,000 pages and 330 to
+  412 ms at 5,000, with one page shown 265 to 311 ms and 400 to 499 ms, the open project 66.9 MB and 170.9 MB
+  (183.1 MB with one page shown); the limits of CI at 5,000 pages are 620 and 750 ms.

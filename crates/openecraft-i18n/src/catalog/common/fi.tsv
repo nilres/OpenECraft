@@ -232,6 +232,8 @@ Drawing	Piirustus
 Drawings	Piirustukset
 Drilling pattern	Porauskuvio
 Drilling pattern {}	Porauskuvio {}
+Drive	Käyttö
+Drives	Käytöt
 EMC clearance	EMC-etäisyys
 EPLAN macro	EPLAN-makro
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal ja muut nimet ovat omistajiensa tavaramerkkejä. OpenECraft on itsenäinen projekti.
@@ -371,6 +373,7 @@ Inverter	Invertteri
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
 Italic	Kursivointi
 Item ids (default: the whole page as a page macro)	Kohteiden tunnisteet (oletus: koko sivu sivumakrona)
+Items	Kohteet
 Its MPP tracker (input), from 1	Sen MPP-seurain (tulo), alkaen 1
 Job	Työ
 Join the Discord server	Liity Discord-palvelimelle
@@ -436,6 +439,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Valovirta
 MTTFd (years)	MTTFd (vuotta)
 Machine	Kone
+Macro	Makro
 Macro name	Makron nimi
 Macro of the library (default: its only macro)	Kirjaston makro (oletus: sen ainoa makro)
 Macro placeholder values by name	Makron paikkamerkkien arvot nimen mukaan
@@ -788,6 +792,7 @@ Report blocks	Raporttilohkot
 Report data and visual inspection	Pöytäkirjan tiedot ja silmämääräinen tarkastus
 Report: {}	Raportti: {}
 Reports	Raportit
+Representation types	Esitystyypit
 Represented by	Edustaja
 Required	Vaadittu
 Required illuminance	Vaadittu valaistusvoimakkuus
@@ -864,6 +869,7 @@ Sign out	Kirjaudu ulos
 Sign the report	Allekirjoita pöytäkirja
 Signal lamp	Merkkivalo
 Signal type	Signaalityyppi
+Signature	Allekirjoitus
 Signed	Allekirjoitettu
 Signed by {} on {}	Allekirjoittanut {} {}
 Signed in as {}	Kirjautunut käyttäjänä {}
@@ -1004,6 +1010,7 @@ Unknown function definition: {}	Tuntematon toimintomäärittely: {}
 Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown language: {}	Tuntematon kieli: {}
+Unknown macro	Tuntematon makro
 Unknown macro box	Tuntematon makrolaatikko
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown node: {}	Tuntematon solmu: {}
