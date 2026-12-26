@@ -4046,6 +4046,7 @@ dependencies = [
  "openecraft-step",
  "openecraft-ui",
  "openecraft-view",
+ "proc-macro2",
  "quote",
  "serde",
  "serde_json",

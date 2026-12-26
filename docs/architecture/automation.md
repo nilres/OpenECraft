@@ -49,7 +49,7 @@ the session or the machine (files, undo, branches), a tool of the command line a
 **The exception.** Releases and safety sign-offs stay with a named person: releasing or approving a revision, accepting
 a safety finding, and the signature and verdicts of an inspection report. An agent may prepare them, never complete
 them. The editor's steps `release_revision` and `decide_revision` have no command. These commands cross the line today,
-because nothing tells an agent from a person yet:
+because nothing tells an agent from a person yet; the table names the ones known, and may not be complete:
 
 | Command | What it can complete |
 | --- | --- |
@@ -59,6 +59,10 @@ because nothing tells an agent from a person yet:
 | `edit_revision` | Changes the date, author and description of a released revision |
 | `delete_revision` | Deletes a released revision with the pages it kept |
 | `set_protection` | Takes the protection off a page, function or device |
+
+A safety finding can also be switched off without a name or a reason: by `set_message_level`, `set_check`,
+`set_message_type`, `define_check_scheme`, `use_check_scheme`, `import_check_scheme` and `rule_sets` (disable, remove).
+Whether agents may do that is not decided yet.
 
 **The gaps.** Not every edit has its command yet. `openecraft/src/conventions/command_parity.txt` lists the edits whose
 command has another name, those reserved for a person, those that only follow from another edit, and the known gaps
@@ -70,12 +74,14 @@ removing items from the panel layout.
 editor, its crates and the website as syntax trees and follows the name of every undo step to where it is written, also
 through imports under another name. It fails for a step that is neither a command nor in the file, for a name or a call
 it cannot read and for a line no longer needed. The lines without a command (gaps, reserved for a person, no change of
-their own) each have a highest number, which only falls.
+their own) each have a highest number in the test. It is to be lowered whenever lines go: it is no exact count, so it can
+stay above the lines there are after merges, and what is left between them would let a new edit in.
 
 The test compares names, not what a command does. A reviewer has to watch what it cannot see:
 
 - a step that takes the name of a command, or of a line that maps to one, but changes something else;
 - a further change inside a step that is listed already, or in the same file under a listed name;
+- a change made by a method of the session that names no step, such as `Session::sync` or `Session::replace`;
 - a further change inside a view that writes its copy of the project while it is drawn (the page editor, the panel
   layout, the property panes): only the function that writes is listed.
 

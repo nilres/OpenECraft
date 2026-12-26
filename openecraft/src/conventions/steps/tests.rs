@@ -5,8 +5,9 @@ use openecraft_api::{builtin::effect, output, Effect};
 /// How each change of the editor is made by a script or an agent.
 const PARITY: &str = include_str!("../command_parity.txt");
 
-/// The most lines each state without a command may have. Lower a number when lines go; it never rises. It is no exact
-/// count, so that two pull requests that each remove a line do not fail together once both are merged.
+/// The most lines each state without a command may have. Lower a number when lines go; it is not to rise. It is no exact
+/// count, so that two pull requests that each remove a line do not fail together once both are merged. That can leave it
+/// above the lines there are: lower it to them with the next change, or the slack lets a new edit in.
 const MOST: [(State, usize); 3] = [(State::Gap, 136), (State::Person, 2), (State::Follows, 17)];
 
 /// The crates that change the open project of an application, each after those it uses. The command line and
@@ -121,7 +122,7 @@ fn parity_problems(found: &Found, text: &str, commands: &BTreeSet<String>) -> Ve
         problems.push(format!("{place} changes the project in an edit without a name, not on the list. {WHAT_TO_DO} (the step is `{place}`)"));
     }
     for unread in &found.unread {
-        problems.push(format!("{unread}. The name of a step has to be readable from the source: write it as a literal or a constant where the step is made, or in each arm of the `match` that chooses it"));
+        problems.push(format!("{unread}. The test has to read every step from the source: call what makes it directly, and write its name as a literal or a constant where the step is made, or in each arm of the `match` that chooses it"));
     }
     for (step, (state, files)) in &table {
         // A further edit under the name of one that is listed is a new edit.
@@ -236,6 +237,10 @@ fn a_name_that_cannot_be_read_is_reported() {
         "fn a(s: &mut S) { with(S::edit_typed); }",
         "fn step(s: &mut S, name: &str) { s.edit_typed(o, name, f) } fn a(s: &mut S) { step(s, \"y\"); assert!(matches!(step(s, \"x\"), Ok(_))); }",
         "fn given(s: &mut Session, next: &Project) { s.apply_ops(ops); }",
+        "fn edit_step<R>(s: &mut S, name: &str) { s.edit_typed(o, name, f) } fn a(s: &mut S) { edit_step(s, \"y\"); matches!(super::edit_step::<()>(s, \"x\"), Ok(_)); }",
+        "fn a(s: &mut S) { run!('\"', s.edit_typed(o, \"x\", f)); }",
+        "fn a(p: &mut CopyOnWrite<'_>) { run!(p.write().name = n); }",
+        "pub use session::edit_typed as change;",
         "macro_rules! step { ($n:expr) => { session.edit_typed(o, $n, f) } }",
         "fn a(s: &mut S) { let c = None; s.edit_typed(o, c, f); }",
     ] {
@@ -272,5 +277,5 @@ fn the_parity_check_finds_every_kind_of_mistake() {
     let with_release: BTreeSet<String> = commands.iter().cloned().chain(["release".to_string()]).collect();
     one(good, &with_release, "only a named person may complete it");
     found.unread.insert("crates/a/src/pane.rs::b: `name` comes from a loop".to_string());
-    assert!(parity_problems(&found, good, &commands)[0].contains("write it as a literal"));
+    assert!(parity_problems(&found, good, &commands)[0].contains("write its name as a literal"));
 }
