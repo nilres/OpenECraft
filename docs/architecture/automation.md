@@ -48,21 +48,8 @@ the session or the machine (files, undo, branches), a tool of the command line a
 
 **The exception.** Releases and safety sign-offs stay with a named person: releasing or approving a revision, accepting
 a safety finding, and the signature and verdicts of an inspection report. An agent may prepare them, never complete
-them. The editor's steps `release_revision` and `decide_revision` have no command. These commands cross the line today,
-because nothing tells an agent from a person yet; the table names the ones known, and may not be complete:
-
-| Command | What it can complete |
-| --- | --- |
-| `accept_message` | Accepts any message, a safety finding too, under any user name |
-| `inspection_report` | Sets the inspector, the tester, `signed_by`, `signed_on` and the results that give the verdicts |
-| `start_revision`, a parameter of every changing built-in command | Unlocks released pages; when nothing is released, it first releases a revision without approval (`revision::start_next`), also after `delete_revision` |
-| `edit_revision` | Changes the date, author and description of a released revision |
-| `delete_revision` | Deletes a released revision with the pages it kept |
-| `set_protection` | Takes the protection off a page, function or device |
-
-A safety finding can also be switched off without a name or a reason: by `set_message_level`, `set_check`,
-`set_message_type`, `define_check_scheme`, `use_check_scheme`, `import_check_scheme` and `rule_sets` (disable, remove).
-Whether agents may do that is not decided yet.
+them. The editor's steps `release_revision` and `decide_revision` have no command. What holds the exception is
+[below](#sign-offs-and-check-settings).
 
 **The gaps.** Not every edit has its command yet. `openecraft/src/conventions/command_parity.txt` lists the edits whose
 command has another name, those reserved for a person, those that only follow from another edit, and the known gaps
@@ -84,6 +71,57 @@ The test compares names, not what a command does. A reviewer has to watch what i
 - a change made by a method of the session that names no step, such as `Session::sync` or `Session::replace`;
 - a further change inside a view that writes its copy of the project while it is drawn (the page editor, the panel
   layout, the property panes): only the function that writes is listed.
+
+## Sign-offs and check settings
+
+What a program may not complete, and what it may change of the project check. One gate decides it,
+`openecraft_core::signoff`: it compares the project before and after a step, so it does not matter which command, plugin,
+script or program made the step.
+
+**Person or program.** A step carries where it came from (`engine::Origin`):
+
+| Way in | Taken as |
+| --- | --- |
+| The editor: a click, a typed value, a built-in command | A person |
+| The editor: a command of an external or WASM plugin, a stored script | A program |
+| An event handler of a plugin or script | A program |
+| The assistant of the editor, agents at its MCP endpoint, the MCP server of the command line, `run_code` there | A program |
+| The command line at a terminal (input and error output both) | A program that asks: the person answers `yes` for this one sign-off |
+| The command line without a terminal (a script, a pipe, a scheduled run) | A program |
+| Another editor on a shared folder or a project server | As it was taken where the step was made; the receiving side cannot check it |
+
+**What cannot be told apart.** An agent that runs the command line in a terminal of its own can answer the question
+like a person. An agent that controls the mouse and keyboard of the editor is the person for the program. Whoever may
+write the files of a project can change them without any command. The gate keeps an agent from completing a sign-off by
+the ordinary commands; it is no protection against somebody who controls the computer.
+
+**Always left to a person,** whatever the setting below says:
+
+- a revision released, a released one changed or deleted, an approval given or changed, the approvers, the pages of a
+  revision under review, the revision index of the project once something is released;
+- released pages unlocked without a revision that takes the changes, and a protection taken off;
+- a finding of a safety check accepted (`signoff::SAFETY_CHECKS`: functional safety, short circuit);
+- in the inspection report the inspector, the tester, the signature, the limits and every answer that is a verdict
+  (OK, Not OK, Not applicable), and any change of a signed report;
+- the setting below and the record of what programs changed.
+
+A program prepares: it starts the next revision as a draft when something is released, fills in the measured values of
+the inspection report, and suggests an acceptance or a check setting (`suggest_check_change`), which a person confirms
+in the check settings of the editor (`decide_check_suggestion`).
+
+**The setting,** `set_agent_check_policy`, says what programs may do to the check settings (checks switched on or off,
+levels, types, schemes, trades, rule sets) and to findings of other checks they accept:
+
+| Value | A program may |
+| --- | --- |
+| `all` (the default, also for a project without the setting) | Change all of them. Every change is recorded: what, when, by which program, the value before |
+| `suggest_safety` | Change those of other checks, recorded; for the safety checks and the rule sets only suggest |
+| `none` | Change none, only suggest |
+
+It is kept in the check settings of the project (`CheckSettings::agents`), so it travels with the project and its
+templates and is shown in the check settings of the editor. The file format version stays: the fields are optional, and
+a build that does not know them drops them when it saves, which gives the default again. The Revisions pane lists what
+programs changed since the last release beside the button that releases.
 
 ## Operation events
 
