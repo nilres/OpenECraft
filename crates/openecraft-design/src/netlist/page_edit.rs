@@ -4,6 +4,8 @@
 
 use super::*;
 use crate::model::{DeviceBoxRole, Wire};
+use std::cell::RefCell;
+use std::sync::Weak;
 
 /// A connection point: symbol ID and pin.
 type End = (u64, usize);
@@ -163,12 +165,18 @@ pub(crate) fn same_connections(prj: &Project, was: &Page, now: &Page) -> bool {
 
 /// Whether every connection a cable core can be on ([`cored`]) is there on the pages as before, after an edit that changed
 /// the pages `changed` only (as they were and are; `prj`: the project after it): what changed holds no wire of a cable and
-/// none of the connection points `ends` gives (those of the core rows and of the pre-planned points), and no potential,
-/// interruption point or pin view takes it to a core elsewhere ([`cores_on_names`]). No where that cannot be told. The
-/// other pages are read only for a change that may reach them, not for a move beside the potentials.
-pub(crate) fn same_cored(prj: &Project, changed: &[(&Page, &Page)], ends: &dyn Fn() -> HashSet<End>) -> bool {
+/// none of the connection points of the core rows (`rows`) and of the pre-planned points, and no potential, interruption
+/// point or pin view takes it to a core elsewhere ([`cores_on_names`]). No where that cannot be told. What it asks of the
+/// other pages is kept from edit to edit ([`Known`]).
+pub(crate) fn same_cored(prj: &Project, changed: &[(&Page, &Page)], rows: &dyn Fn() -> HashSet<End>) -> bool {
+    KNOWN.with_borrow_mut(|known| same_cored_with(known, prj, changed, rows))
+}
+
+fn same_cored_with(known: &mut Known, prj: &Project, changed: &[(&Page, &Page)], rows: &dyn Fn() -> HashSet<End>) -> bool {
+    known.follow(prj);
     let held = std::cell::OnceCell::new();
-    let ends = || held.get_or_init(ends);
+    // The pages changed have the pre-planned points they had, else it is no before one is asked for.
+    let ends = || held.get_or_init(|| rows().into_iter().chain(known.pages.iter().flat_map(|k| &k.planned).copied()).collect::<HashSet<End>>());
     // What changed may be on a net of more than its group.
     let mut reaches = false;
     // Something with a connection point a pin view can show changed.
@@ -200,18 +208,81 @@ pub(crate) fn same_cored(prj: &Project, changed: &[(&Page, &Page)], ends: &dyn F
             device |= groups.any(|g| g.device);
         }
     }
-    let pages = || prj.pages.iter().chain(changed.iter().map(|(was, _)| *was));
-    if (reaches || device) && pages().flat_map(|pg| &pg.symbols).any(|s| s.box_role == DeviceBoxRole::View && device_boxes::is_box(s)) {
+    if (reaches || device) && (known.pages.iter().any(|k| k.view) || changed.iter().any(|(was, _)| has_view(was))) {
         return false;
     }
-    let table = prj.symbol_table();
+    if !reaches {
+        return true;
+    }
+    let ends = ends().clone();
     // shortcut: a core on any potential sends every edit of one to the whole search; follow the names from page to page when that gets slow.
-    !reaches || !pages().any(|pg| cores_on_names(prj, &table, pg, ends()))
+    let table = prj.symbol_table();
+    !known.any_core_on_a_name(prj, &table, &ends) && !changed.iter().any(|(was, _)| cores_on_names(prj, &table, was, &ends))
+}
+
+fn has_view(page: &Page) -> bool {
+    page.symbols.iter().any(|s| s.box_role == DeviceBoxRole::View && device_boxes::is_box(s))
+}
+
+thread_local! {
+    /// Of the project asked about last on this thread.
+    static KNOWN: RefCell<Known> = RefCell::default();
+}
+
+/// What [`same_cored`] asks of every page, kept while the page is the same shared one, so that an edit reads the pages it
+/// changed and not the whole project.
+#[derive(Default)]
+struct Known {
+    pages: Vec<KnownPage>,
+    /// What the answers of [`cores_on_names`] were given for beside the page.
+    symbols: crate::model::symlib::SymbolList,
+    standards: crate::model::standards::Standards,
+    page_types: Vec<crate::model::page_types::PageType>,
+    ends: HashSet<End>,
+}
+
+struct KnownPage {
+    /// Weak: it keeps the address from being given to another page, and a page it knows from being changed in place.
+    page: Weak<Page>,
+    /// It has a box that shows the connection points of a device ([`has_view`]).
+    view: bool,
+    /// The ends of its pre-planned points.
+    planned: Vec<End>,
+    /// [`cores_on_names`], once asked for.
+    core_on_a_name: Option<bool>,
+}
+
+impl KnownPage {
+    fn new(page: &Arc<Page>) -> KnownPage {
+        let planned = page.conn_defs.iter().filter_map(|cd| cd.planned()).flat_map(|(a, b)| [(a.0, a.1), (b.0, b.1)]).collect();
+        KnownPage { page: Arc::downgrade(page), view: has_view(page), planned, core_on_a_name: None }
+    }
+}
+
+impl Known {
+    /// Reads the pages of `prj` that are others than at the last call.
+    fn follow(&mut self, prj: &Project) {
+        let pages = prj.pages.as_arcs();
+        self.pages.truncate(pages.len());
+        for (known, page) in self.pages.iter_mut().zip(pages).filter(|(k, page)| k.page.as_ptr() != Arc::as_ptr(page)) {
+            *known = KnownPage::new(page);
+        }
+        self.pages.extend(pages[self.pages.len()..].iter().map(KnownPage::new));
+    }
+
+    /// Whether [`cores_on_names`] holds for a page of `prj`, whose pages were just followed.
+    fn any_core_on_a_name(&mut self, prj: &Project, table: &crate::symlib::Symbols, ends: &HashSet<End>) -> bool {
+        if !self.symbols.same_snapshot(&prj.symbols) || self.standards != prj.standards || self.page_types != prj.page_types || self.ends != *ends {
+            self.pages.iter_mut().for_each(|k| k.core_on_a_name = None);
+            (self.symbols, self.standards, self.page_types, self.ends) = (prj.symbols.clone(), prj.standards.clone(), prj.page_types.clone(), ends.clone());
+        }
+        self.pages.iter_mut().zip(&prj.pages).any(|(k, page)| *k.core_on_a_name.get_or_insert_with(|| cores_on_names(prj, table, page, ends)))
+    }
 }
 
 /// Whether a wire of a cable or one of the connection points `ends` hangs together with a potential or an interruption
-/// point on `page`, so that a core may run on a net of more pages. Follows the wires from the cores alone, for a walk over
-/// all pages; more than what [`PageScan`] joins may be taken as joined, never less.
+/// point on `page`, so that a core may run on a net of more pages. Follows the wires from the cores alone; more than what
+/// [`PageScan`] joins may be taken as joined, never less.
 fn cores_on_names(prj: &Project, table: &crate::symlib::Symbols, page: &Page, ends: &HashSet<End>) -> bool {
     let cabled = page.wires.iter().any(|w| !w.cable.is_empty());
     if !cabled && (ends.is_empty() || !page.symbols.iter().any(|s| ends.iter().any(|e| e.0 == s.id))) {

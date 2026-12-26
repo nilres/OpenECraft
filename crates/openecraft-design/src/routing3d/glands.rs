@@ -18,6 +18,7 @@ use openecraft_i18n::tr;
 use crate::netlist::{self, Netlist};
 use crate::panel::{self, Face, SitePose, WallLink};
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 /// Side walls of enclosures shallower than this take no cable glands: the wires inside
 /// would find no way to them past the mounting plate, mm.
@@ -292,14 +293,11 @@ fn cores_kept(prj: &Project, before: &Project, pages: Option<&[u64]>) -> bool {
     if crate::engine::op::changed_beside_objects(before, prj).iter().any(|c| c.field() != "next_id") {
         return false;
     }
-    let changed: Vec<(&Page, &Page)> = before.pages.iter().zip(&prj.pages).filter(|(was, now)| ids.contains(&was.id) || ids.contains(&now.id)).collect();
-    // The ends of the connections the core rows carry and of the pre-planned points, wherever they are drawn.
-    let ends = || {
-        let rows = prj.cables.iter().flat_map(|c| &c.core_rows).filter_map(|r| r.connection).flat_map(|k| k.ends());
-        let planned = [prj, before].into_iter().flat_map(|p| &p.pages).flat_map(|pg| &pg.conn_defs).filter_map(|cd| cd.planned()).flat_map(|(a, b)| [(a.0, a.1), (b.0, b.1)]);
-        rows.chain(planned).collect()
-    };
-    netlist::same_cored(prj, &changed, &ends)
+    // A page still shared was not changed and is not looked at.
+    let changed: Vec<(&Page, &Page)> = before.pages.as_arcs().iter().zip(prj.pages.as_arcs()).filter(|(was, now)| !Arc::ptr_eq(was, now)).map(|(was, now)| (&**was, &**now)).filter(|(was, now)| ids.contains(&was.id) || ids.contains(&now.id)).collect();
+    // The ends of the connections the core rows carry, wherever they are drawn.
+    let rows = || prj.cables.iter().flat_map(|c| &c.core_rows).filter_map(|r| r.connection).flat_map(|k| k.ends()).collect();
+    netlist::same_cored(prj, &changed, &rows)
 }
 
 /// Adds a cable gland for every cable that needs a way into an enclosure and finds no
