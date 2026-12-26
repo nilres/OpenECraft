@@ -123,8 +123,10 @@ was found in what it replaces. The [trial](../roadmap/plans/0-15-noise-trial.md)
   host is part of the prologue, against replays.
 - **`snow` is patched** (`vendor/snow`): the released 0.10.3 does not overwrite its keys in memory. The copy is its
   maintainer's own unreleased commit that does; it is dropped once a release has it. That commit is newer than the audit.
-- **Device keys are converted** from Ed25519 to X25519, so nobody has to be approved again.
-- **Old and new programs refuse each other**: everyone who shares a folder updates together.
+- **Device keys are converted** from Ed25519 to X25519, so nobody met by a development build has to be approved again. The
+  one secret of a computer was used for Ed25519 before and is used for X25519 now.
+- **Development builds before Noise and programs after it refuse each other.** No release had the connections before: 0.1.7
+  and earlier take no part in sharing.
 - **Not safe against quantum computers**, as before. A hybrid exchange (X25519 with ML-KEM) is planned for a later `snow`
   and would be the next version of the protocol (roadmap [5.21](../roadmap/phase-5-co-authoring.md#5-21)).
 - A review by a person with experience in cryptography is asked for before the merge.

@@ -20,7 +20,11 @@ the release with that patch applied is the code of this folder.
 **The published audit of `snow` does not cover this change.** Trail of Bits reviewed the commit
 `009411d2` in January 2024; the change is of December 2026 and marked as work in progress by its author.
 
-The tests of this copy: `cargo test --manifest-path vendor/snow/Cargo.toml` (`tests/zeroize.rs`
+`README.md`, `Cargo.toml.orig` and `.gitignore` differ from the release too: the first two are those of the
+commit, the last is ours. The copy was compared with the published release and with a clone of the commit by
+the one who made it, not by a second person.
+
+The tests of this copy, to be run after every change here: `cargo test --manifest-path vendor/snow/Cargo.toml` (`tests/zeroize.rs`
 looks for the keys in memory that is given back).
 
 Remove this copy and the patch entry once a release of `snow` contains the feature, and run

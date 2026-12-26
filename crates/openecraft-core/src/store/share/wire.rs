@@ -73,6 +73,8 @@ const PARTS_AT_ONCE: usize = 16;
 const NAME: &str = "OpenECraft share 2026-12-13 name";
 /// What the text of a key starts with: the version of [`MAGIC`] ([`Secret::to_text`]).
 const KEY_VERSION: &str = "5:";
+/// The version of the connections of this program, as [`another_version`] gives that of others.
+pub(crate) const VERSION: &str = "5";
 /// The longest message with the names of a side ([`Names`]).
 const NAMES_MAX: usize = 4096;
 
@@ -113,7 +115,7 @@ impl Secret {
 
     /// The key as the session file holds it: the version of the connection, then the key
     /// (hexadecimal). Programs before [`MAGIC`] 5 wrote and read the digits alone: they find no key
-    /// here and do not connect, and this program tells their key ([`of_another_version`]).
+    /// here and do not connect, and this program tells their key ([`another_version`]).
     pub fn to_text(&self) -> String {
         format!("{KEY_VERSION}{}", hex(&self.0))
     }
@@ -125,10 +127,12 @@ impl Secret {
     }
 }
 
-/// Whether `text` is the key of a program whose connections are of another version than this one's.
-pub fn of_another_version(text: &str) -> bool {
-    let (version, key) = text.trim().split_once(':').unwrap_or(("", text.trim()));
-    format!("{version}:") != KEY_VERSION && version.bytes().all(|b| b.is_ascii_digit()) && unhex::<32>(key).is_some()
+/// The version of the connections of the program that wrote the key `text`, when it is another than
+/// this one's ([`VERSION`]): the keys before 5 did not name theirs.
+pub(crate) fn another_version(text: &str) -> Option<&str> {
+    let (version, key) = text.trim().split_once(':').unwrap_or(("1-4", text.trim()));
+    let named = version == "1-4" || !version.is_empty() && version.len() < 6 && version.bytes().all(|b| b.is_ascii_digit());
+    (named && version != VERSION && unhex::<32>(key).is_some()).then_some(version)
 }
 
 pub(crate) fn hex(bytes: &[u8]) -> String {
@@ -333,7 +337,7 @@ fn accept_within(mut stream: TcpStream, secret: &Secret, device: &super::peer::D
 
 impl Sealed {
     /// The connection after the handshake `noise`, whose other end proved its device key; one that
-    /// agrees with everybody ([`agrees`]) or is not in its one form is refused.
+    /// agrees with everybody ([`agrees`]) or is not the one encoding of its number is refused.
     fn of(stream: TcpStream, noise: HandshakeState) -> io::Result<Sealed> {
         let key: [u8; KEY] = noise.get_remote_static().and_then(|key| key.try_into().ok()).ok_or_else(refused)?;
         if !agrees(&key) || !super::peer::is_plain(&key) {
@@ -409,11 +413,14 @@ impl Sealed {
     /// [`Sealed::receive_within`] where the rest of a message of `len` bytes has `rest(len)`.
     fn receive_by(&mut self, max: usize, wait: Duration, rest: impl Fn(usize) -> Duration) -> io::Result<Option<Vec<u8>>> {
         let mut head = [0u8; HEAD];
-        match read_by(&mut self.stream, &mut head, &deadline(wait), None) {
+        let left = deadline(wait);
+        match read_by(&mut self.stream, &mut head[..1], &left, None) {
             Ok(()) => {}
+            // Closed between two messages; within one it is cut off.
             Err(e) if e.kind() == io::ErrorKind::UnexpectedEof => return Ok(None),
             Err(e) => return Err(e),
         }
+        read_by(&mut self.stream, &mut head[1..], &left, None)?;
         let changed = |_| io::Error::new(io::ErrorKind::InvalidData, "a message of the connection was changed");
         let mut len = [0u8; 4];
         self.noise.read_message(&head, &mut len).map_err(changed)?;

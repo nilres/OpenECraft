@@ -190,8 +190,8 @@ fn join(fs: &dyn FileSystem, project_dir: &Path, file: &SessionFile) -> Result<O
 /// Why this program does not join the host of `file`, whose connections are of another version
 /// ([`wire::MAGIC`]): neither side falls back to the version of the other.
 pub(crate) fn other_version(file: &SessionFile) -> Option<String> {
-    let other = !file.released && wire::of_another_version(&file.key);
-    other.then(|| tr_fmt!("{} has the project open with OpenECraft {}, which connects in another way than this version ({}): everyone who shares the folder has to use the same version", peer::clean_name(&file.computer), peer::clean_name(&file.version), env!("CARGO_PKG_VERSION")))
+    let other = wire::another_version(&file.key).filter(|_| !file.released)?;
+    Some(tr_fmt!("{} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version", peer::clean_name(&file.computer), peer::clean_name(&file.version), other, env!("CARGO_PKG_VERSION"), wire::VERSION))
 }
 
 /// The program of this computer that holds the lock of the operating system on `project_dir`.

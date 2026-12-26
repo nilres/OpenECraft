@@ -110,7 +110,7 @@ comparing the code is optional.**
   decrypts nothing that was recorded). The device keys are sent encrypted, so who does not hold the key of the session
   does not learn who connects. Then each side sends its names of user and computer, sealed. `snow` takes a public key that
   agrees on zeros with everybody, as Noise allows; the program refuses one (`wire::agrees`), and a device key that is not
-  in its one written form.
+  the one encoding of its number, since keys are compared by their text.
 - **The device key** is an X25519 key of a user on a computer, kept in the program's local data
   (`%LOCALAPPDATA%\OpenECraft\data\share-device.key`, elsewhere the data folder of the user), never on the share. The file
   holds an Ed25519 key, as programs before Noise wrote it, and the X25519 key is the one it converts to, so a computer stays
@@ -124,10 +124,11 @@ comparing the code is optional.**
   A wrong key means that the program at the host's address is not the host the guest joined (a new host at its
   port): the guest keeps its transactions, takes the host for gone after a few tries in a row and reads the session
   file again to join the one that is.
-- **Versions do not mix.** The key in the session file starts with the version of the protocol (`5:`). A program before
+- **Versions do not mix.** The key in the session file starts with the version of the protocol (`5:`). A development build before
   Noise finds no key it can read there and does not connect; this one tells the key of another version and says which
-  computer has the project open with which version of OpenECraft. Neither falls back to the protocol of the other: everyone who
-  shares a folder updates together.
+  computer has the project open with which version of OpenECraft and of the connection. Neither falls back to the protocol of
+  the other. No release had these connections before Noise: OpenECraft 0.1.7 and earlier know nothing of a host and write
+  their files beside it, so they must not have the folder open meanwhile.
 - **The messages**: Noise messages hold at most 65,535 bytes, so a message is one with its length, then its bytes in parts of
   at most 65,519. The library numbers them in each direction and adds a tag to each: one that is changed, left out, sent again
   or in another order ends the connection. The length is checked before anything of the message is read, and the message is
@@ -228,7 +229,7 @@ comparing the code is optional.**
   only what people compare or type: approving, denying and ending act on the exact request (device key, admission, role
   and *h*), and a request whose code is already on the screen is begun again with other numbers instead of being shown.
 - **Known computers, on both ends.** Each side keeps the device keys it met, by user, each with its computer and when
-  it was first and last met (`share-known-x25519.json` beside the device key; the list of a program before Noise, `share-known.json`, is converted once and left as it is). A key met before under the same names shows its user as known
+  it was first and last met (`share-known-x25519.json` beside the device key; the list of a development build before Noise, `share-known.json`, is converted once and moved aside). A key met before under the same names shows its user as known
   since then; one that shows another user or computer than before is a warning with the name it was met by (approving or confirming it records the new name); a known user on a computer of a new name is a mild note; another key under a user and computer met
   before, or under a name that only looks like one (`0` for `O`, `l` for `I`, case, spaces), is a warning to
   double-check the code: "This is not the computer you connected with before as *name*" at the host, "The host

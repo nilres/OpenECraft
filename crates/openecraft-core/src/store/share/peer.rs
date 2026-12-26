@@ -25,7 +25,7 @@ const KNOWN_FILE: &str = "share-known-x25519.json";
 /// The folder of the readers a host remembers, one file per project, in [`set_device_dir`].
 const READERS_DIR: &str = "share-readers-x25519";
 /// The same of the programs before Noise, with the Ed25519 key of each computer: read once, as the keys
-/// they convert to ([`converted`]), while this program has kept none of its own, and left as they are.
+/// they convert to ([`converted`]), and moved aside ([`list_or_converted`]).
 const ED25519_KNOWN_FILE: &str = "share-known.json";
 const ED25519_READERS_DIR: &str = "share-readers";
 /// Held locked in [`set_device_dir`] while a program changes one of these files.
@@ -105,6 +105,23 @@ fn kept_list<T: DeserializeOwned>(path: &Path) -> io::Result<Option<T>> {
         Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(None),
         Err(e) => Err(e),
     }
+}
+
+/// The list of the file `path`, or, while there is none, the one a program before Noise kept in `before`,
+/// changed by `convert`: written to `path` and moved aside, so that it is converted once and nobody
+/// removed since comes back with it. The caller holds the folder ([`hold`]). An error when either
+/// cannot be read: nothing is written then, and the old list waits for the next try.
+fn list_or_converted<T: Default + Serialize + DeserializeOwned>(path: &Path, before: &Path, convert: impl FnOnce(&mut T)) -> io::Result<T> {
+    if let Some(list) = kept_list(path)? {
+        return Ok(list);
+    }
+    let Some(mut list) = kept_list(before)? else { return Ok(T::default()) };
+    convert(&mut list);
+    // A folder that cannot be written keeps the old one, converted again the next time.
+    if write_list(path, &list).is_ok() {
+        _ = fsys::move_aside(&fsys::Native, before);
+    }
+    Ok(list)
 }
 
 /// [`kept_list`], empty when there is no file.
@@ -210,8 +227,10 @@ impl Device {
     }
 }
 
-/// Whether `key` is written in its one form: X25519 takes a few others for the same key (a number
-/// from 2^255 - 19 on, or the unused top bit set), but keys are compared and kept by their text.
+/// Whether `key` is the one encoding of its number: X25519 takes others for the same (a number
+/// from 2^255 - 19 on, or the unused top bit set), but keys are compared and kept by their text. Not that
+/// the key is the only one that agrees on the same secrets: a point of small order added to it gives more,
+/// which only its owner can use, who can make as many keys as they want anyway.
 pub(crate) fn is_plain(key: &[u8; 32]) -> bool {
     let above = key[0] >= 0xed && key[1..31].iter().all(|b| *b == 0xff) && key[31] == 0x7f;
     key[31] & 0x80 == 0 && !above
@@ -403,21 +422,31 @@ impl KnownPeers {
     /// The keys kept in the folder `dir` ([`set_device_dir`]); none when there are none, an
     /// error when they cannot be read. An entry that is no key is left out.
     pub fn load(dir: &Path) -> io::Result<KnownPeers> {
-        let mut known: KnownPeers = match kept_list(&dir.join(KNOWN_FILE))? {
-            Some(known) => known,
-            None => {
-                let mut before: KnownPeers = read_list(&dir.join(ED25519_KNOWN_FILE))?;
-                for key in before.users.iter_mut().flat_map(|u| &mut u.keys) {
-                    key.key = converted(&key.key).unwrap_or_default();
-                }
-                before
+        if let Some(known) = kept_list(&dir.join(KNOWN_FILE))? {
+            return Ok(KnownPeers::plain(known));
+        }
+        let _held = dir.join(ED25519_KNOWN_FILE).exists().then(|| hold(dir));
+        KnownPeers::load_held(dir)
+    }
+
+    /// [`KnownPeers::load`] of a caller that holds the folder ([`hold`]).
+    fn load_held(dir: &Path) -> io::Result<KnownPeers> {
+        list_or_converted(&dir.join(KNOWN_FILE), &dir.join(ED25519_KNOWN_FILE), |before: &mut KnownPeers| {
+            for key in before.users.iter_mut().flat_map(|u| &mut u.keys) {
+                key.key = converted(&key.key).unwrap_or_default();
             }
-        };
+            *before = KnownPeers::plain(std::mem::take(before));
+        })
+        .map(KnownPeers::plain)
+    }
+
+    /// `known` without the entries that are no key.
+    fn plain(mut known: KnownPeers) -> KnownPeers {
         for user in &mut known.users {
             user.keys.retain(|k| device_key(&k.key).as_ref() == Some(&k.key));
         }
         known.users.retain(|u| !u.keys.is_empty());
-        Ok(known)
+        known
     }
 
     fn holds(&self, key: &str) -> bool {
@@ -429,7 +458,7 @@ impl KnownPeers {
     pub fn change(dir: &Path, change: impl FnOnce(&mut KnownPeers)) -> io::Result<()> {
         fsys::Native.create_dir_all(dir)?;
         let _held = hold(dir);
-        let mut known = match KnownPeers::load(dir) {
+        let mut known = match KnownPeers::load_held(dir) {
             Err(e) if e.kind() == io::ErrorKind::InvalidData => KnownPeers::default(),
             known => known?,
         };
@@ -605,6 +634,27 @@ impl State {
     }
 }
 
+/// The readers kept in the file `file` of the folder `dir`, which the caller holds ([`hold`]).
+fn readers_of(dir: &Path, file: &str) -> io::Result<Vec<Peer>> {
+    list_or_converted(&dir.join(READERS_DIR).join(file), &dir.join(ED25519_READERS_DIR).join(file), |before: &mut Vec<Peer>| {
+        *before = std::mem::take(before).into_iter().filter_map(|p| Some(Peer { key: converted(&p.key)?, ..p })).collect();
+    })
+}
+
+/// Changes the readers kept in `file` of `dir`, one program at a time: what the file holds now, not what
+/// this program read when it started, so that a list it could not read then is not lost. One that holds
+/// no list is kept beside the new one; one that cannot be read now is an error and stays.
+fn change_readers(dir: &Path, file: &str, change: impl FnOnce(&mut Vec<Peer>)) -> io::Result<()> {
+    fsys::Native.create_dir_all(dir)?;
+    let _held = hold(dir);
+    let mut readers = match readers_of(dir, file) {
+        Err(e) if e.kind() == io::ErrorKind::InvalidData => Vec::new(),
+        readers => readers?,
+    };
+    change(&mut readers);
+    write_list(&dir.join(READERS_DIR).join(file), &readers)
+}
+
 /// The approvals of a host ([`Approvals::decide`]): see the module.
 pub struct Approvals {
     own: String,
@@ -626,14 +676,10 @@ impl Approvals {
     pub fn new(own: &str, project_dir: &Path, keep: Option<&Path>) -> Approvals {
         let name = blake3::hash(project_dir.to_string_lossy().as_bytes()).to_hex()[..16].to_string();
         let keep = keep.map(|dir| (dir.to_path_buf(), format!("{name}.json")));
-        let readers = keep.as_ref().map(|(dir, file)| match kept_list(&dir.join(READERS_DIR).join(file)) {
-            Ok(None) => {
-                let before: Vec<Peer> = read_list(&dir.join(ED25519_READERS_DIR).join(file)).unwrap_or_default();
-                before.into_iter().filter_map(|p| Some(Peer { key: converted(&p.key)?, ..p })).collect()
-            }
-            kept => kept.ok().flatten().unwrap_or_default(),
-        });
-        let readers: Vec<Peer> = readers.unwrap_or_default();
+        let readers: Vec<Peer> = keep.as_ref().and_then(|(dir, file)| {
+            let _held = dir.exists().then(|| hold(dir));
+            readers_of(dir, file).ok()
+        }).unwrap_or_default();
         let readers = readers.into_iter().map(|p| (p.key.clone(), p)).collect();
         Approvals { own: own.to_string(), keep, state: Mutex::new(State { readers, ..State::default() }) }
     }
@@ -732,24 +778,24 @@ impl Approvals {
         state.prune(now);
         let Some(i) = state.pending.iter().position(|r| r.is(shown)) else { return false };
         let JoinRequest { peer, admission, .. } = state.pending.remove(i);
-        let readers = match admission {
+        let reads = admission.is_none();
+        match admission {
             Some(id) => {
                 if state.editors.len() >= MAX_EDITORS {
                     let oldest = state.editors.iter().min_by_key(|(_, editor)| editor.asked).map(|(of, _)| of.clone());
                     oldest.and_then(|of| state.editors.remove(&of));
                 }
                 state.editors.insert((peer.key.clone(), id), Approved { peer: peer.clone(), asked: now, here: true });
-                None
             }
-            None => {
-                state.readers.insert(peer.key.clone(), peer.clone());
-                Some(state.readers.values().cloned().collect::<Vec<Peer>>())
-            }
-        };
+            None => _ = state.readers.insert(peer.key.clone(), peer.clone()),
+        }
         drop(state);
         if let Some((dir, file)) = &self.keep {
-            if let Some(readers) = readers {
-                _ = write_list(&dir.join(READERS_DIR).join(file), &readers);
+            if reads {
+                _ = change_readers(dir, file, |readers| {
+                    readers.retain(|r| r.key != peer.key);
+                    readers.push(peer.clone());
+                });
             }
             _ = KnownPeers::change(dir, |known| known.accept(&peer, now));
         }
@@ -805,11 +851,8 @@ impl Approvals {
     /// Forgets the reader of the key `key`: it asks again. An error when that cannot be kept: the
     /// next host of the project would let it in, so it stays remembered here too.
     pub fn forget_reader(&self, key: &str) -> io::Result<()> {
-        let mut state = self.state();
-        let gone = state.readers.remove(key);
-        let readers: Vec<Peer> = state.readers.values().cloned().collect();
-        drop(state);
-        let kept = self.keep.as_ref().map_or(Ok(()), |(dir, file)| write_list(&dir.join(READERS_DIR).join(file), &readers));
+        let gone = self.state().readers.remove(key);
+        let kept = self.keep.as_ref().map_or(Ok(()), |(dir, file)| change_readers(dir, file, |readers| readers.retain(|r| r.key != key)));
         if let (Err(_), Some(reader)) = (&kept, gone) {
             self.state().readers.insert(key.to_string(), reader);
         }
