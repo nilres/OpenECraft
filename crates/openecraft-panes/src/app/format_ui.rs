@@ -187,6 +187,10 @@ pub fn elements_tab(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClass], d
         ui.weak(tr("The format is empty: add its first part."));
         return add_row(ui, prj, classes, None).into_iter().collect();
     }
+    if openecraft_core::format_lang::is_list(&draft.text) {
+        ui.weak(tr("This format defines a list of values: edit it on the Text tab."));
+        return Vec::new();
+    }
     let Ok(els) = Elements::of(&draft.text) else {
         ui.weak(tr("The text has an error: correct it on the Text tab to edit its elements."));
         return Vec::new();
