@@ -36,9 +36,8 @@ fn shown(f: &Found) -> Value {
 fn collect_referenced_files(s: &mut Session, a: &Args) -> Result<Value, String> {
     let project = s.path.clone();
     let own = project.as_deref().is_some_and(|p| layout::is_manifest(p) || is_split_index(p));
-    let root = s.mcp_root.as_deref().map(crate::mcp::resolve);
-    let within = |path: &Path| root.as_ref().is_none_or(|root| crate::mcp::resolve(path).starts_with(root));
-    let found = files::scan(s.project()?, project.as_deref(), own, root.is_some().then_some(&within));
+    let within = |path: &Path| s.may_use(path).is_ok();
+    let found = files::scan(s.project()?, project.as_deref(), own, s.mcp_limits().is_some().then_some(&within));
     let named: Vec<&str> = a.str("files").unwrap_or_default().split(';').map(str::trim).filter(|n| !n.is_empty()).collect();
     let chosen = files::choose(&found, &named).map_err(|e| if found.iter().any(|f| f.state == State::Refused) { coded(ErrorKind::Refused, e) } else { e })?;
     let left: Vec<Value> = found

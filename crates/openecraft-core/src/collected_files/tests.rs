@@ -11,7 +11,7 @@ fn temp_dir(name: &str) -> PathBuf {
 }
 
 fn project(links: &[&str]) -> Project {
-    let mut prj = Project::default();
+    let mut prj = Project { pages: Default::default(), ..Default::default() };
     let mut page = Page::new(1, "1", "", PageKind::Schematic);
     page.texts.extend(links.iter().map(|link| TextItem { text: "See".into(), link: link.to_string(), ..Default::default() }));
     prj.pages.push(page);

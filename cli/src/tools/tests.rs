@@ -65,8 +65,12 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 153: `share_confirm_host` confirms a host of a share the keys met warn of (roadmap 3.26);
     // 154 to 157: the tools that install, list, update and remove external plugins in a folder of this computer (roadmap 2.51).
     // 158 and 159: the tools that make a key and sign a plugin with it, files of this computer too (roadmap 2.52);
-    // 160: `plugin_trust` keeps the answer of the user for a plugin on this computer (roadmap 2.52).
-    assert!(all().count() <= 160, "the project commands are plugin commands: {}", all().count());
+    // 160: `plugin_trust` keeps the answer of the user for a plugin on this computer (roadmap 2.52);
+    // 161: `repair_project` repairs the files of a project folder from its backup on disk (roadmap 3.17);
+    // 162: `merge_check` reads both sides of a merge from git and the project folder on disk (roadmap 3.31);
+    // 163: `changed_pages` reads another state of a project folder from git (roadmap 3.17);
+    // 164 and 165: `collect_referenced_files` reads the files links name from the disk, `export_collected_file` writes one (roadmap 3.23).
+    assert!(all().count() <= 165, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

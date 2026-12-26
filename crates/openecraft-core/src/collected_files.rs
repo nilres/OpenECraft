@@ -203,7 +203,7 @@ fn lexical(path: &Path) -> PathBuf {
 
 /// The files the links of `prj` name, looked up on the disk but not read. `project`: its file, whose folder the
 /// relative ones start from; only the folder of a project folder or split project (`own_folder`) is the project's own.
-/// `allowed`: the files the caller may use, none: any; what it refuses is not looked at.
+/// `allowed`: the files the caller may use, none: any; it is asked first and what it refuses is not looked at.
 pub fn scan(prj: &Project, project: Option<&Path>, own_folder: bool, allowed: Option<&dyn Fn(&Path) -> bool>) -> Vec<Found> {
     let folder = project.and_then(Path::parent).map(|f| std::path::absolute(f).unwrap_or_else(|_| f.to_path_buf()));
     let own = folder.as_deref().filter(|_| own_folder).and_then(|f| std::fs::canonicalize(f).ok());
@@ -215,13 +215,13 @@ pub fn scan(prj: &Project, project: Option<&Path>, own_folder: bool, allowed: Op
         let path = full.as_deref().map_or(text.clone(), fsys::display_path);
         let mut found = Found { link, places, path, state: State::Missing, size: None, real: full.clone().unwrap_or_default() };
         let Some(full) = full else { return found };
-        let beside = folder.as_ref().is_some_and(|f| full.starts_with(f));
-        if network(&text) && !beside {
-            found.state = if allowed.is_some() { State::Refused } else { State::Network };
-            return found;
-        }
         if allowed.is_some_and(|may| !may(&full)) {
             found.state = State::Refused;
+            return found;
+        }
+        let beside = folder.as_ref().is_some_and(|f| full.starts_with(f));
+        if network(&text) && !beside {
+            found.state = State::Network;
             return found;
         }
         let Ok(real) = std::fs::canonicalize(&full) else { return found };
