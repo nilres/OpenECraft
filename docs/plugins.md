@@ -336,7 +336,8 @@ openecraft-cli plugin uninstall my_plugin
   higher one, without an id for all plugins; `--check true` only asks. A folder or an archive counts as newer when the
   `version` in its `plugin.json` differs.
 - **Safety.** Installing starts nothing of the plugin: its files are copied, without hooks and submodules, and its
-  `plugin.json` is read. Once you trust it ([Trust](#trust)) it runs with the rights of the user.
+  `plugin.json` is read. Once you trust it ([Trust](#trust)) it is loaded: a program runs with the rights of
+  the user, a [WASM plugin](#wasm-plugins) in a sandbox.
   An id that is not snake_case, a path that leaves the source, a symbolic link and an address with a password are
   refused. An AI agent (MCP) can list the installed plugins, not change them.
 - **Files.** An update replaces the whole folder of the plugin: it must not keep data of its own there. The folder is
@@ -349,8 +350,8 @@ The Plugins pane of the editor does the same: type the source and choose Install
 
 ### Trust
 
-An external plugin is a program with all your rights: it can read, change and send all files you have access to. The command
-line therefore starts none before you said that you trust it. Until then a note names the plugin, and everything else works
+An external plugin that is a program has all your rights: it can read, change and send all files you have access to. The
+command line therefore loads no external plugin before you said that you trust it. Until then a note names the plugin, and everything else works
 as usual:
 
 ```bash
@@ -362,7 +363,8 @@ openecraft-cli plugin trust my_plugin --digest <digest> --decline
 The first line shows the plugin without starting it: who it says its author is, where it came from, the command line it
 starts, what it may do, the key that signed it and its digest. The second trusts these files, the third declines them; a
 plugin declined is not asked about again. The answer can be changed the same way. A [WASM plugin](#wasm-plugins) needs an
-answer too, but it starts no program: it runs in a sandbox and may only do what is shown.
+answer too, but it starts no program: it runs in a sandbox without files and network, and the question shows which of its
+`capabilities` it declares: to read the open project, to change it too, or neither.
 
 - **The answer is for the digest**, that is for the names and contents of all files: after an update or any other change the
   command line asks again.
@@ -416,6 +418,37 @@ the folder of the plugin, or the plugin is not loaded; `..` does not lead out of
 `PATH`, and an absolute path is taken as it is: both lie outside the plugin, so its signature says nothing about them.
 `plugin sign` refuses a command line with a relative path that contains `..`.
 
+### Plugins of a company
+
+A company chooses plugins for all its computers in the file `plugins.json` beside the settings file that
+`OPENECRAFT_COMPANY_SETTINGS` names. They are installed and start without a question:
+
+```json
+{
+  "plugins": [
+    { "id": "house_rules", "source": "https://github.com/acme/openecraft-plugins", "folder": "house_rules", "version": "1.4" },
+    { "id": "sap_export", "source": "plugins/sap_export", "digest": "<digest>" }
+  ],
+  "keys": [{ "name": "ACME", "key": "<public key>" }]
+}
+```
+
+- **`digest`** names exactly these files; `plugin trust <id>` shows the digest of an installed plugin. Without it an entry needs
+  the exact `version` of its `plugin.json` and the signature of one of the `keys`. Of a repository the tag of that version
+  (`1.4` or `v1.4`) is installed.
+- **`source`** is what `plugin install` takes, or a path from the folder of the file. Without it the plugin may start, but is
+  not installed by itself.
+- **The company decides:** another version of a plugin named here is refused, also a signed one, and the answer of the user does
+  not count for it. A plugin signed with one of the `keys` starts on every computer, also when it is not named.
+  The same holds for a WASM plugin loaded from a ZIP file, also for one kept from an earlier session: when its key
+  is withdrawn, or the company no longer names it, it asks at the next start and does not run before you said yes.
+- **When it is installed:** the editor does it beside the window after its start, the command line before a command that uses
+  plugins. A plugin that cannot be fetched within a minute gives a note; what is installed stays.
+- **When the file cannot be read** (the folder is away, or one entry is wrong), nothing of it counts: a note says so, and its
+  plugins ask like any other.
+- **Who may change it** is decided by the rights on the folder: whoever can write the file can start programs on every computer.
+  AI agents (MCP) cannot name it, and a project cannot hold such entries.
+
 ### Protocol
 
 For every request OpenECraft starts the program (`run`, in the plugin folder), writes
@@ -425,7 +458,7 @@ not installed, as on Windows, `python` is started instead). Every request
 has `"api": 2`, a `method` and `lang`, the code of the language the host writes its texts in (`en`, `de`, `fr`, …), for texts a plugin writes in the language of the user. An answer `{"error": "message"}` (or a non-zero exit
 code, with the message on stderr) is an error. An error answer may name its kind with an optional `code`, one of the codes of the [command line](command-line.md#error-codes-and-the-log-file) (`{"error": "No pump P9", "code": "not_found"}`); the host passes it on to the command line, the MCP server and the editor, and an unknown or missing code is `failed`. A Rust plugin names it with `openecraft_api::coded(ErrorKind::NotFound, message)`, a front end reads it with `openecraft_api::kind_of`; `API_VERSION` stays the same. `project` is the project as in a
 `.oec` file. A program that has not answered after 5 minutes is stopped and the request
-fails. Plugins run with the rights of the user: load only plugin folders you trust.
+fails. A program runs with the rights of the user, a [WASM plugin](#wasm-plugins) in a sandbox: load only plugin folders you trust.
 
 Requests also include `project_features`, an array advertising model support in the
 running host (`PROJECT_FEATURES` in `openecraft-api`); each is described with the data
@@ -1421,6 +1454,12 @@ representation type (one of each with `first_only`); a placement refers to its f
 The property is also available through `get_properties` and property pickers;
 `set_properties` rejects attempts to freeze its computed value.
 
+Hosts advertising `function_io_points` also resolve `function.io_address[n]`, `function.io_description[n]` and
+`function.io_location[n]` (`n` from 1 to 128) at the main function and the overviews of a device: the address, the
+function text and the cross reference of its n-th I/O point by address. They are read-only and empty without such a
+point; `function.io_location[n]` keeps its link to the point. A symbol with all channels of a card on it shows the
+address and the comment of its n-th channel instead, without a location.
+
 ### Property paths and queries
 
 A property path names a property of an object: `device.rated_power` (full name), `rated_power` (short name within the object's kind), `device.supplementary[2]` (index) or `device.part.manufacturer` (`.part.` and `.device.` hops to the related part or device). A missing relation has no value; a name no property has is an error.
@@ -1467,7 +1506,7 @@ Plug counterparts (roadmap 2.21): a row of `project.plugs` may have `mate`, the 
 
 Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (an object by the name of the report), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme`, `export_profile`, `numbering_scheme`, `property_scheme`, `check_scheme`, `revision_style` and `revision_index_scheme`). A plot frame, 3D macro, page template, title block, report form (key: the name of the report), report scheme (key: `<report>/<name>`), report definition, global replacement table (`table`), labeling scheme, import scheme, export profile, numbering scheme (key: the kind it numbers) or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards held items was written in file format 9, one without in format 8; since format 2026.12.22 every project is written in the newest format. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
 
-Property arrangements, check schemes, revision styles and the numbering schemes of the revision index are referred to by the library ID of an item: `scheme` of a symbol, `scheme_id` of `check_settings`, `style` and `index_scheme` of `revision_marking`. Such a reference stands for the key of the item that has the ID, in General or in any other standard, and the key is looked up in the list, so a change of the list changes the item and leaves the reference as it is. When an arrangement comes from another standard after `set_standards`, `pin_library_item`, `copy_library_item` or `remove_library_item`, its symbols are placed by it again on the pages that can change. A change after which no standard would have an arrangement symbols use, or the check scheme, the revision style or the numbering scheme of the revision index chosen, is refused. While a standard shadows them, the commands that change these items refuse it, also `set_check`, `set_message_level`, `set_message_type` and `import_check_scheme`, which change the check scheme in use. `list_property_schemes` and `list_check_schemes` give `standard`.
+Property arrangements, check schemes, revision styles and the numbering schemes of the revision index are referred to by the library ID of an item: `scheme` of a symbol, `scheme_id` of `check_settings`, `style` and `index_scheme` of `revision_marking`. Such a reference stands for the key of the item that has the ID, in General or in any other standard, and the key is looked up in the list, so a change of the list changes the item and leaves the reference as it is. When an arrangement comes from another standard after `set_standards`, `pin_library_item`, `copy_library_item`, `remove_library_item` or `sync_library`, its symbols are placed by it again on the pages that can change. A change after which no standard would have an arrangement symbols use, or the check scheme, the revision style or the numbering scheme of the revision index chosen, is refused. While a standard shadows them, the commands that change these items refuse it, also `set_check`, `set_message_level`, `set_message_type` and `import_check_scheme`, which change the check scheme in use. `list_property_schemes` and `list_check_schemes` give `standard`.
 
 `adopt_us_conventions` (plugin `standards`) takes up the US conventions in one step: the project property `project.units` becomes `in` (lengths, coordinates and new dimensions in inches), `nfpa` goes in front of the standards and `Tabloid ladder (NFPA)` becomes the default frame of the pages that choose none; it answers with `units`, `default_frame` and `standards`.
 
@@ -1500,6 +1539,16 @@ project's revision: `sync_library` and the *Synchronize library* dialog list it 
 refused. The pins are kept in `standards.revision_pins` (by kind, the IDs of the items, so that a
 pin follows a rename); `list_library_items` gives them as `revision_pins`. `unpin` also takes such an ID as `key`: the
 pin of an item that is gone is found by no key.
+
+A standard other than General has a master library of its own: `set_library_master`, `set_library_follow`,
+`sync_library` and `pin_library_revision` take `standard` (one the project names; General when left out). A sync
+is of one standard: it reads the files in `library/<standard>/` of its master, takes the same cases as General's,
+and changes neither the list, the pins nor the items of another standard. Its rows carry `standard` and are named
+`<standard>:<kind>:<key>` (`acme:title_block:Client`), also in `take`; General's names stay as they are. A new or
+renamed item after which the project would find an item it uses in another standard is not taken by default: its
+row has `moves` (`from`, `to`: the standards, null for a built-in item; `used_by`: the pages and report blocks,
+empty when the project as a whole uses it), and `take` with its name takes it. The answer has `changed`, as that
+of `set_standards`, and a take after which a page would no longer find its item is refused, naming the pages.
 
 The hash is the BLAKE3 hash, in 64 hex digits, of the item's content in a normal form: the
 `item` of its file as JSON without blanks, the keys of every object sorted by their UTF-8

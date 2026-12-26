@@ -330,8 +330,8 @@ openecraft-cli plugin uninstall my_plugin
   `plugin update` nimmt das nächsthöhere, ohne Id für alle Plugins; `--check true` fragt nur nach. Ein Ordner oder
   Archiv gilt als neuer, wenn die `version` in seiner `plugin.json` abweicht.
 - **Sicherheit.** Das Installieren startet nichts vom Plugin: Seine Dateien werden ohne Hooks und Submodule kopiert,
-  und seine `plugin.json` wird gelesen. Sobald Sie ihm vertrauen ([Vertrauen](#vertrauen)), läuft es mit den
-  Rechten des Benutzers. Eine Id, die nicht snake_case ist, ein Pfad, der die Quelle verlässt, ein
+  und seine `plugin.json` wird gelesen. Sobald Sie ihm vertrauen ([Vertrauen](#vertrauen)), wird es geladen:
+  Ein Programm läuft mit den Rechten des Benutzers, ein [WASM-Plugin](#wasm-plugins) in einer Sandbox. Eine Id, die nicht snake_case ist, ein Pfad, der die Quelle verlässt, ein
   symbolischer Link und eine Adresse mit Passwort werden abgelehnt. Ein KI-Agent (MCP) kann die installierten Plugins
   auflisten, aber nicht ändern.
 - **Dateien.** Eine Aktualisierung ersetzt den ganzen Ordner des Plugins: Es darf dort keine eigenen Daten ablegen. Der
@@ -344,8 +344,8 @@ Der Bereich Plugins des Editors tut dasselbe: Quelle eingeben und Installieren w
 
 ### Vertrauen
 
-Ein externes Plugin ist ein Programm mit allen Ihren Rechten: Es kann alle Dateien lesen, ändern und versenden, auf die Sie
-Zugriff haben. Die Befehlszeile startet deshalb keines, bevor Sie gesagt haben, dass Sie ihm vertrauen. Bis dahin nennt ein
+Ein externes Plugin, das ein Programm ist, hat alle Ihre Rechte: Es kann alle Dateien lesen, ändern und versenden, auf die Sie
+Zugriff haben. Die Befehlszeile lädt deshalb kein externes Plugin, bevor Sie gesagt haben, dass Sie ihm vertrauen. Bis dahin nennt ein
 Hinweis das Plugin, und alles andere funktioniert wie gewohnt:
 
 ```bash
@@ -357,8 +357,8 @@ openecraft-cli plugin trust my_plugin --digest <digest> --decline
 Die erste Zeile zeigt das Plugin, ohne es zu starten: wen es als Autor nennt, woher es kam, die Befehlszeile, die es startet,
 was es darf, den Schlüssel, der es signiert hat, und seinen Digest. Die zweite vertraut diesen Dateien, die dritte lehnt sie
 ab; nach einem abgelehnten Plugin wird nicht erneut gefragt. Die Antwort lässt sich auf demselben Weg ändern.
-Auch ein [WASM-Plugin](#wasm-plugins) braucht eine Antwort, startet aber kein Programm: Es läuft in einer Sandbox und darf nur,
-was angezeigt wird.
+Auch ein [WASM-Plugin](#wasm-plugins) braucht eine Antwort, startet aber kein Programm: Es läuft in einer Sandbox ohne Dateien und
+Netzwerk, und die Frage zeigt, welche `capabilities` es angibt: das offene Projekt lesen, es auch ändern oder keines von beidem.
 
 - **Die Antwort gilt für den Digest**, also für die Namen und Inhalte aller Dateien: Nach einer Aktualisierung oder jeder
   anderen Änderung fragt die Befehlszeile erneut.
@@ -415,6 +415,37 @@ Datei im Ordner des Plugins sein, sonst wird das Plugin nicht geladen; `..` füh
 (`python3`) wird in `PATH` gesucht, und ein absoluter Pfad gilt, wie er ist: Beide liegen außerhalb des Plugins, seine
 Signatur sagt also nichts über sie. `plugin sign` lehnt eine Befehlszeile mit einem relativen Pfad ab, der `..` enthält.
 
+### Plugins einer Firma
+
+Eine Firma wählt Plugins für alle ihre Rechner in der Datei `plugins.json` neben der Einstellungsdatei, die
+`OPENECRAFT_COMPANY_SETTINGS` nennt. Sie werden installiert und starten ohne Frage:
+
+```json
+{
+  "plugins": [
+    { "id": "house_rules", "source": "https://github.com/acme/openecraft-plugins", "folder": "house_rules", "version": "1.4" },
+    { "id": "sap_export", "source": "plugins/sap_export", "digest": "<digest>" }
+  ],
+  "keys": [{ "name": "ACME", "key": "<public key>" }]
+}
+```
+
+- **`digest`** nennt genau diese Dateien; `plugin trust <id>` zeigt den Digest eines installierten Plugins. Ohne ihn braucht ein
+  Eintrag die genaue `version` seiner `plugin.json` und die Signatur mit einem der `keys`. Aus einem Repository wird der Tag
+  dieser Version (`1.4` oder `v1.4`) installiert.
+- **`source`** ist, was `plugin install` annimmt, oder ein Pfad ab dem Ordner der Datei. Ohne sie darf das Plugin starten, wird
+  aber nicht von selbst installiert.
+- **Die Firma entscheidet:** Eine andere Version eines hier genannten Plugins wird abgelehnt, auch eine signierte, und die Antwort
+  des Benutzers zählt dafür nicht. Ein mit einem der `keys` signiertes Plugin startet auf jedem Rechner, auch ungenannt.
+  Dasselbe gilt für ein WASM-Plugin aus einer ZIP-Datei, auch für ein aus einer früheren Sitzung behaltenes:
+  Wird sein Schlüssel zurückgezogen oder nennt die Firma es nicht mehr, fragt es beim nächsten Start und läuft nicht, bevor Sie Ja sagen.
+- **Wann installiert wird:** der Editor tut es nach seinem Start neben dem Fenster, die Befehlszeile vor einem Befehl, der Plugins
+  verwendet. Ein Plugin, das nicht in einer Minute geholt werden kann, ergibt einen Hinweis; das Installierte bleibt.
+- **Wenn die Datei nicht lesbar ist** (der Ordner fehlt oder ein Eintrag ist falsch), zählt nichts daraus: Ein Hinweis sagt es, und
+  nach ihren Plugins wird wie nach anderen gefragt.
+- **Wer sie ändern darf,** entscheiden die Rechte am Ordner: Wer die Datei schreiben kann, kann auf jedem Rechner Programme
+  starten. KI-Agenten (MCP) können sie nicht nennen, und ein Projekt kann solche Einträge nicht enthalten.
+
 ### Protokoll
 
 Für jede Anfrage startet OpenECraft das Programm (`run`, im Plugin-Ordner), schreibt ein
@@ -424,8 +455,8 @@ nicht installiert ist, wie unter Windows, wird stattdessen `python` gestartet). 
 Anfrage hat `"api": 2`, eine `method` und `lang`, den Code der Sprache, in der der Host seine Texte schreibt (`en`, `de`, `fr`, …), für Texte, die ein Plugin in der Sprache des Benutzers schreibt. Eine Antwort `{"error": "message"}` (oder ein
 Exit-Code ungleich null, mit der Meldung auf stderr) ist ein Fehler. Eine Fehlerantwort kann die Art des Fehlers mit einem optionalen `code` nennen, einem der Codes der [Kommandozeile](command-line.md#fehlercodes-und-die-protokolldatei) (`{"error": "No pump P9", "code": "not_found"}`); der Host gibt ihn an die Kommandozeile, den MCP-Server und den Editor weiter, ein unbekannter oder fehlender Code ist `failed`. Ein Rust-Plugin nennt ihn mit `openecraft_api::coded(ErrorKind::NotFound, message)`, ein Frontend liest ihn mit `openecraft_api::kind_of`; `API_VERSION` bleibt gleich. `project` ist das
 Projekt wie in einer `.oec`-Datei. Ein Programm, das nach 5 Minuten nicht geantwortet
-hat, wird beendet und die Anfrage schlägt fehl. Plugins laufen mit den Rechten des
-Benutzers: Laden Sie nur Plugin-Ordner, denen Sie vertrauen.
+hat, wird beendet und die Anfrage schlägt fehl. Ein Programm läuft mit den Rechten des
+Benutzers, ein [WASM-Plugin](#wasm-plugins) in einer Sandbox: Laden Sie nur Plugin-Ordner, denen Sie vertrauen.
 
 Anfragen enthalten außerdem `project_features`, ein Array, das die Modellunterstützung
 des laufenden Hosts bekannt gibt (`PROJECT_FEATURES` in `openecraft-api`); jedes Merkmal
@@ -1525,6 +1556,12 @@ nach Darstellungsart (je eine mit `first_only`); eine Platzierung verweist auf i
 Seitennamen. Die Eigenschaft ist auch über `get_properties` und Eigenschaftsauswahlen
 verfügbar; `set_properties` weist Versuche zurück, ihren berechneten Wert einzufrieren.
 
+Hosts, die `function_io_points` bekannt geben, lösen auch `function.io_address[n]`, `function.io_description[n]` und
+`function.io_location[n]` (`n` von 1 bis 128) an der Hauptfunktion und den Übersichten eines Betriebsmittels auf: die
+Adresse, den Funktionstext und den Querverweis seines n-ten E/A-Punkts nach Adresse. Sie sind schreibgeschützt und
+ohne einen solchen Punkt leer; `function.io_location[n]` behält seinen Link zum Punkt. Ein Symbol mit allen Kanälen
+einer Karte zeigt stattdessen die Adresse und den Kommentar seines n-ten Kanals, ohne Position.
+
 ### Eigenschaftspfade und Abfragen
 
 Ein Eigenschaftspfad benennt eine Eigenschaft eines Objekts: `device.rated_power` (vollständiger Name), `rated_power` (Kurzname innerhalb der Objektart), `device.supplementary[2]` (Index) oder `device.part.manufacturer` (Sprünge `.part.` und `.device.` zum zugehörigen Artikel oder Gerät). Eine fehlende Beziehung hat keinen Wert; ein Name, den keine Eigenschaft hat, ist ein Fehler.
@@ -1571,7 +1608,7 @@ Gegenstecker (Roadmap 2.21): eine Zeile von `project.plugs` kann `mate` haben, d
 
 Hosts, die `library_standards` bekannt geben, halten `standards` im Projekt: `order` (die Normen vor General, die erste mit einem Schlüssel gewinnt), `kinds` (Listen einzelner Arten), `pins` (nach Art und Schlüssel die Norm, bei der ein Element bleibt) und `libraries` (nach Norm ihre `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (ein Objekt nach dem Namen der Auswertung), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme`, `export_profile`, `numbering_scheme`, `property_scheme`, `check_scheme`, `revision_style` und `revision_index_scheme`). Ein Plotrahmen, ein 3D-Makro, eine Seitenvorlage, ein Schriftfeld, ein Berichtsformular (Schlüssel: der Name der Auswertung), ein Auswertungsschema (Schlüssel: `<report>/<name>`), eine Auswertungsdefinition, eine globale Ersetzungstabelle (`table`), ein Beschriftungsschema, ein Importschema, ein Exportprofil, ein Nummerierungsschema (Schlüssel: die Art, die es nummeriert) oder die Plotstiltabelle wird über seinen Schlüssel in den Normen der Liste bis hinunter zu General, den eigenen Elementen des Projekts, gesucht. Ein Projekt, dessen Normen Elemente enthielten, wurde im Dateiformat 9 geschrieben, eines ohne im Format 8; seit dem Format 2026.12.22 wird jedes Projekt im neuesten Format geschrieben. Ein Plugin, das mit einem Projekt antwortet, behält `standards`, wie es sie bekommen hat; Felder und Arten, die der Host nicht kennt, bleiben ebenfalls erhalten.
 
-Eigenschaftsanordnungen, Prüfschemas, Revisionsstile und die Nummernschemas des Revisionsindex werden über die Bibliotheks-ID eines Elements genannt: `scheme` eines Symbols, `scheme_id` von `check_settings`, `style` und `index_scheme` von `revision_marking`. Ein solcher Verweis steht für den Schlüssel des Elements mit dieser ID, in General oder in einer anderen Norm, und der Schlüssel wird in der Liste gesucht: Eine Änderung der Liste ändert also das Element und lässt den Verweis, wie er ist. Kommt eine Anordnung nach `set_standards`, `pin_library_item`, `copy_library_item` oder `remove_library_item` aus einer anderen Norm, werden ihre Symbole auf den änderbaren Seiten wieder nach ihr platziert. Eine Änderung, nach der keine Norm mehr eine von Symbolen verwendete Anordnung oder das gewählte Prüfschema, den gewählten Revisionsstil oder das gewählte Nummernschema des Revisionsindex hätte, wird abgelehnt. Solange eine Norm sie verdeckt, lehnen die Befehle, die diese Elemente ändern, dies ab, auch `set_check`, `set_message_level`, `set_message_type` und `import_check_scheme`, die das verwendete Prüfschema ändern. `list_property_schemes` und `list_check_schemes` geben `standard` aus.
+Eigenschaftsanordnungen, Prüfschemas, Revisionsstile und die Nummernschemas des Revisionsindex werden über die Bibliotheks-ID eines Elements genannt: `scheme` eines Symbols, `scheme_id` von `check_settings`, `style` und `index_scheme` von `revision_marking`. Ein solcher Verweis steht für den Schlüssel des Elements mit dieser ID, in General oder in einer anderen Norm, und der Schlüssel wird in der Liste gesucht: Eine Änderung der Liste ändert also das Element und lässt den Verweis, wie er ist. Kommt eine Anordnung nach `set_standards`, `pin_library_item`, `copy_library_item`, `remove_library_item` oder `sync_library` aus einer anderen Norm, werden ihre Symbole auf den änderbaren Seiten wieder nach ihr platziert. Eine Änderung, nach der keine Norm mehr eine von Symbolen verwendete Anordnung oder das gewählte Prüfschema, den gewählten Revisionsstil oder das gewählte Nummernschema des Revisionsindex hätte, wird abgelehnt. Solange eine Norm sie verdeckt, lehnen die Befehle, die diese Elemente ändern, dies ab, auch `set_check`, `set_message_level`, `set_message_type` und `import_check_scheme`, die das verwendete Prüfschema ändern. `list_property_schemes` und `list_check_schemes` geben `standard` aus.
 
 Das eingebaute Plugin `standards` hat die Befehle `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (ein leeres `standard` nimmt das Anheften zurück; abgelehnt, wenn es keines gibt) und `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; leer nimmt sie zurück) legt die Stammbibliothek von General fest, einen Ordner des Unternehmens, den `sync_library` als `source` nimmt, wenn keine genannt ist, und mit dem der Editor beim Öffnen des Projekts vergleicht (`masters` von `list_standards`). `set_library_follow` (`mode`: `offer` oder `apply`; `followed` von `list_standards`) legt fest, wie das Projekt dieser Stammbibliothek folgt: Mit `apply` übernimmt der Editor die in der Stammbibliothek neueren Elemente ohne Rückfrage als ein Rückgängig-Schritt, wenn das Projekt geöffnet wird und bei *Bibliothek abgleichen…*, und bietet nur den Rest an (nie ein neues Element, ein auf beiden Seiten geändertes, eine neuere Kopie des Projekts oder ein angeheftetes Element); ohne Stammbibliothek abgelehnt, und das Zurücknehmen der Stammbibliothek nimmt den Modus mit. `list_standards` nennt die Arten, die eine Norm enthalten kann, in `can_hold` und die, die bei General bleiben, in `general_only` (`kinds` und `reason`). `set_standards`, `pin_library_item`, `copy_library_item` und `remove_library_item` antworten mit `changed`: den Plotrahmen, Schriftfeldern, Berichtsformularen, Auswertungsschemata und Auswertungsdefinitionen, den globalen Ersetzungstabellen, die die Formate nennen, dem gewählten Beschriftungsschema und den Nummerierungsschemata der Arten, deren Elemente eine Nummer haben, die sich nach der Änderung unterscheiden (`kind`, `key`, `from` und `to`: die Normen, null für ein eingebautes Element), ihren Seiten (`pages`), welche davon freigegeben sind (`released`) und ihren Berichtsblöcken (`report_blocks`); auch freigegebene Seiten ändern sich. `set_standards` und `remove_library_item` werden unter Nennung der Seiten abgelehnt, wenn ein Plotrahmen, ein Schriftfeld, ein Auswertungsschema oder eine Auswertungsdefinition, die die Seiten (oder Berichtsblöcke) verwenden, nicht mehr gefunden würde (ein Schriftfeld mit dem Namen eines eingebauten fällt auf dieses zurück; eine Auswertung ohne eigenes Formular zeigt alle ihre Spalten), und wenn ein Format seine Ersetzungstabelle oder die Beschriftung das gewählte Beschriftungsschema verlöre. Das Bearbeiten oder Löschen eines Elements, das eine Norm verdeckt, lehnen `set_frame`, `delete_frame`, `set_title_block`, `title_block_from_dxf`, `add_title_block_image`, `rename_title_block`, `delete_title_block`, `set_report_scheme`, `move_report_column`, `define_report`, `delete_report`, `save_page_template`, `delete_page_template`, `save_panel_macro`, `import_plot_styles`, `define_replacement_table` und `remove_replacement_table` (Ebene `global`), `set_marking_scheme` (die Auswahl wird nicht abgelehnt), `move_marking_column`, `set_import_scheme`, `remove_import_scheme`, `set_export_profile`, `remove_export_profile` und `set_numbering_scheme` ab; `list_page_templates` und `list_title_blocks` geben `standard` an (die Norm, aus der ein Element kommt, null für ein eingebautes) und zählen ein Element nur als `builtin`, solange keine Norm es hat; auch `list_report_schemes`, `list_report_definitions`, `marking_schemes`, `list_import_schemes`, `list_export_profiles` und `list_numbering_schemes` geben `standard` an; eine geladene Eigenschaftsbibliothek lässt die Ersetzungstabellen aus, die eine Norm verdeckt; `parts_company_forms` lässt die Plotrahmen, Schriftfelder, Auswertungsschemata und Auswertungsdefinitionen aus, die eine Norm verdeckt, und nennt sie in `shadowed`. Die Prüfung `standards` listet die Plotrahmen, Schriftfelder, Berichtsformulare, Auswertungsschemata und Auswertungsdefinitionen der Seiten, die Ersetzungstabellen der Formate, das gewählte Beschriftungsschema und die Nummerierungsschemata der Arten, deren Elemente eine Nummer haben, die aus einer Norm weiter unten in der Liste kommen als die erste, die ihre Art hat. Namen von Normen werden kleingeschrieben und enthalten nur Buchstaben, Ziffern, `_`, `-` und `.`; Namen in einer Projektdatei werden beim Lesen ebenso vereinheitlicht (`general` ist General: seine Elemente in `libraries` entfallen). `copy_library_item` kopiert nur in eine Norm der Liste der Art. Ein geteiltes Projekt geht auf dem Projektserver nur in das Format 9 über, solange keine andere Sitzung es geöffnet hat (das Speichern wird abgelehnt, bis sie schließen), da Sitzungen älterer Versionen die Änderung nicht bemerken würden. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
@@ -1603,6 +1640,18 @@ und ein `take` davon wird abgelehnt. Die Anheftungen stehen in `standards.revisi
 die IDs der Elemente, sodass eine Anheftung einer Umbenennung folgt); `list_library_items` gibt
 sie als `revision_pins` aus. `unpin` nimmt eine solche ID auch als `key`: die Anheftung eines
 Elements, das es nicht mehr gibt, findet kein Schlüssel.
+
+Eine andere Norm als General hat eine eigene Stammbibliothek: `set_library_master`, `set_library_follow`,
+`sync_library` und `pin_library_revision` nehmen `standard` (eine Norm, die das Projekt nennt; General, wenn es
+fehlt). Ein Abgleich gilt für eine Norm: Er liest die Dateien in `library/<Norm>/` ihrer Stammbibliothek, kennt
+dieselben Fälle wie der von General und ändert weder die Liste noch die Anheftungen noch die Elemente einer
+anderen Norm. Seine Zeilen tragen `standard` und heißen `<Norm>:<Art>:<Schlüssel>` (`acme:title_block:Client`),
+auch in `take`; die Namen von General bleiben, wie sie sind. Ein neues oder umbenanntes Element, nach dem das
+Projekt ein verwendetes Element in einer anderen Norm fände, wird nicht von selbst übernommen: Seine Zeile hat
+`moves` (`from`, `to`: die Normen, null für ein eingebautes Element; `used_by`: die Seiten und Berichtsblöcke,
+leer, wenn das Projekt als Ganzes es verwendet), und `take` mit seinem Namen übernimmt es. Die Antwort hat
+`changed` wie die von `set_standards`, und eine Übernahme, nach der eine Seite ihr Element nicht mehr fände, wird
+abgelehnt und nennt die Seiten.
 
 Der Hash ist der BLAKE3-Hash, in 64 Hexadezimalziffern, des Inhalts des Elements in einer
 Normalform: das `item` seiner Datei als JSON ohne Leerraum, die Schlüssel jedes Objekts nach

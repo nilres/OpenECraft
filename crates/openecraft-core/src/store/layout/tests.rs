@@ -4106,6 +4106,21 @@ fn a_commit_writes_the_items_of_a_standard_and_names_it_in_the_manifest() {
 }
 
 #[test]
+fn a_commit_that_writes_the_index_leaves_the_files_of_items_it_does_not_change() {
+    let fs: Fs = fsys::MemoryFs::shared();
+    let manifest = PathBuf::from("/mem/commit-foreign-item/plant.oecproj");
+    let mut store = ProjectFolderStore::create_in(&fs, &manifest, &library::with_standards(demo_project())).unwrap();
+    let prj = store.load().unwrap().project;
+    // Another program left a file of `acme` that is not taken.
+    let broken = manifest.with_file_name(format!("library/acme/title_block/{}.json", storage::file_stem("Client")));
+    fs.write(&broken, b"{").unwrap();
+    let mut next = prj.clone();
+    next.standards.libraries.get_mut("iec").unwrap().title_block[0].name = "Client 2".into();
+    let saved = store.commit_counted(&Changeset::between(Some(&prj), &next).unwrap()).unwrap();
+    assert_eq!((saved.foreign, fs.read(&broken).unwrap()), (0, b"{".to_vec()));
+}
+
+#[test]
 fn the_first_save_of_a_folder_of_layout_28_moves_the_items_of_the_standards_into_files() {
     let fs: Fs = fsys::MemoryFs::shared();
     let dir = PathBuf::from("/mem/layout-28");

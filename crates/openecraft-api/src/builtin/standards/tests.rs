@@ -66,7 +66,7 @@ fn the_list_pins_and_items_of_standards_are_commands() {
     // Refused: General anywhere but last, kinds a standard cannot hold yet, unknown kinds,
     // names that are no folder names, the items of General, items that are nowhere.
     assert!(run(&mut s, "set_standards", json!({ "order": "acme, general, nfpa" })).unwrap_err().contains("General"));
-    for kind in ["part", "dictionary", "property_scheme", "property"] {
+    for kind in ["part", "dictionary", "layer", "property"] {
         let refused = run(&mut s, "copy_library_item", json!({ "kind": kind, "key": "x", "standard": "iec" })).unwrap_err();
         assert!(refused.contains("plot_frame"), "{kind}: {refused}");
         assert!(run(&mut s, "set_standards", json!({ "order": "iec", "kind": kind })).is_err(), "{kind}");
@@ -457,7 +457,9 @@ fn the_kinds_a_standard_can_and_cannot_hold_are_listed_with_the_reason() {
     assert!(shown["general_only"]["reason"].as_str().unwrap().contains("plant"));
     let refused = run(&mut s, "set_standards", json!({ "order": "acme", "kind": "part" })).unwrap_err();
     assert!(refused.contains("belong to the plant") && !refused.contains("yet"), "{refused}");
-    assert!(run(&mut s, "set_standards", json!({ "order": "acme", "kind": "check_scheme" })).unwrap_err().contains("yet"));
+    for kind in ["property_scheme", "check_scheme", "revision_style", "revision_index_scheme"] {
+        assert!(can.contains(&json!(kind)), "{kind}");
+    }
 }
 
 fn changed_of(answer: &Value, kind: &str) -> Vec<Value> {
@@ -529,7 +531,9 @@ fn a_symbol_is_placed_by_the_arrangement_of_the_first_standard_and_back() {
     let place = json!({ "id": id, "key": "device.rated_power" });
     run(&mut s, "place_property", place).unwrap();
     run(&mut s, "save_property_scheme", json!({ "name": "Client", "id": id })).unwrap();
+    run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
     run(&mut s, "copy_library_item", json!({ "kind": "property_scheme", "key": "Client", "standard": "acme" })).unwrap();
+    run(&mut s, "set_standards", json!({ "order": "" })).unwrap();
     s.project_mut().unwrap().standards.libraries.get_mut("acme").unwrap().property_scheme[0].entries.iter_mut().for_each(|e| e.size = 9.0);
     let placed = |s: &Session| s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).find(|x| x.id == id).unwrap().clone();
     let before = placed(&s);
@@ -538,6 +542,13 @@ fn a_symbol_is_placed_by_the_arrangement_of_the_first_standard_and_back() {
     let theirs = placed(&s);
     assert_eq!(theirs.scheme, before.scheme, "the reference stays");
     assert!(theirs.props.iter().all(|p| p.size == 9.0));
+    // A sync that brings another arrangement of the standard places them again too.
+    let now = s.project().unwrap().clone();
+    let mut synced = now.clone();
+    synced.standards.libraries.get_mut("acme").unwrap().property_scheme[0].entries.iter_mut().for_each(|e| e.size = 7.0);
+    super::sync_changes(&now, &mut synced).unwrap();
+    let symbol = synced.pages.iter().flat_map(|p| &p.symbols).find(|x| x.id == id).unwrap();
+    assert!(!symbol.props.is_empty() && symbol.props.iter().all(|p| p.size == 7.0) && symbol.scheme == before.scheme);
     let e = run(&mut s, "rename_property_scheme", json!({ "name": "Client", "new_name": "Ours" })).unwrap_err();
     assert!(e.contains("acme"), "{e}");
     // Only the standard has it: it cannot be taken off the list while symbols use it.
@@ -566,4 +577,70 @@ fn a_chosen_revision_style_and_index_scheme_are_not_lost() {
     assert!(e.contains("Red"), "{e}");
     let e = run(&mut s, "set_revision_index_scheme", json!({ "name": "Two digits", "remove": true })).unwrap_err();
     assert!(e.contains("acme"), "{e}");
+}
+
+#[test]
+fn a_standard_of_the_project_has_a_master_and_a_follow_mode_of_its_own() {
+    let mut s = demo_session();
+    let acme = json!({ "folder": "//share/acme", "standard": "ACME" });
+    assert!(run(&mut s, "set_library_master", acme.clone()).unwrap_err().contains("acme"), "not one of the project");
+    run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
+    run(&mut s, "set_library_master", json!({ "folder": "//share/company" })).unwrap();
+    let shown = run(&mut s, "set_library_master", acme).unwrap();
+    assert_eq!(shown["masters"], json!({ "acme": "//share/acme", "general": "//share/company" }));
+    let shown = run(&mut s, "set_library_follow", json!({ "mode": "apply", "standard": "acme" })).unwrap();
+    assert_eq!(shown["followed"], json!(["acme"]));
+    // Taken off the list, the standard's master can still be taken away, with its follow mode.
+    run(&mut s, "set_standards", json!({ "order": "" })).unwrap();
+    let shown = run(&mut s, "set_library_master", json!({ "folder": "", "standard": "acme" })).unwrap();
+    assert_eq!((&shown["masters"], &shown["followed"]), (&json!({ "general": "//share/company" }), &json!([])));
+}
+
+#[test]
+fn a_sync_of_a_standard_names_the_pages_of_a_key_it_would_win_and_follows_its_master() {
+    use openecraft_core::fsys::{Fs, MemoryFs};
+    use openecraft_core::model::forms::Form;
+    use openecraft_core::store::layout::ProjectFolderStore;
+    let block = |name: &str, text: &str| Form { name: name.into(), ..serde_json::from_value(json!({ "items": [{ "type": "Text", "pos": { "x": 1, "y": 2 }, "text": text, "size": 2, "anchor": "Left" }] })).unwrap() };
+    let mut s = demo_session();
+    run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
+    let prj = s.project_mut().unwrap();
+    prj.forms.title_blocks.push(block("Used", "general"));
+    prj.pages[1].title_block = "Used".into();
+    let page = prj.pages[1].name.clone();
+    prj.standards.masters.insert("acme".into(), "/mem/acme-master".into());
+    let mut company = Project::default();
+    company.standards.order = vec!["acme".into()];
+    company.standards.libraries.entry("acme".into()).or_default().title_block.extend([block("Used", "acme"), block("Free", "acme")]);
+    let fs: Fs = MemoryFs::shared();
+    ProjectFolderStore::create_in(&fs, std::path::Path::new("/mem/acme-master/Company.oecproj"), &company).unwrap();
+    let prj = s.project().unwrap();
+    let args = |v: Value| v.as_object().unwrap().clone();
+    let sync = |v: Value| crate::builtin::library::sync(&*fs, prj, None, &Args(&args(v)));
+    let done = sync(json!({ "standard": "acme" })).unwrap();
+    let row = |key: &str| done.answer["items"].as_array().unwrap().iter().find(|r| r["key"] == key).unwrap().clone();
+    assert_eq!((&row("Free")["taken"], &row("Used")["taken"]), (&json!(true), &json!(false)), "{}", done.answer);
+    assert_eq!(row("Used")["moves"], json!({ "from": "general", "to": "acme", "used_by": [page] }));
+    assert_eq!((&done.answer["standard"], &done.answer["changed"]), (&json!("acme"), &json!([])));
+    // Named, it is taken, and the answer says what changed.
+    let named = sync(json!({ "standard": "acme", "take": "acme:title_block:Used" })).unwrap();
+    assert_eq!(named.answer["changed"][0]["pages"], json!([page]), "{}", named.answer);
+    let next = named.taken.unwrap().0;
+    assert_eq!(next.shadowed("title_block", "Used"), Some("acme"));
+    assert_eq!(next.forms, prj.forms, "General's items stay");
+    assert!(sync(json!({ "standard": "works" })).is_err_and(|e| e.contains("works")));
+}
+
+#[test]
+fn an_item_of_a_standard_is_pinned_at_its_revision() {
+    let mut s = demo_session();
+    run(&mut s, "set_frame", json!({ "name": "Client" })).unwrap();
+    run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
+    run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "acme" })).unwrap();
+    let args = json!({ "kind": "plot_frame", "key": "Client", "standard": "acme" });
+    let pinned = run(&mut s, "pin_library_revision", args.clone()).unwrap();
+    assert_eq!(pinned["revision_pins"]["plot_frame"], json!([s.project().unwrap().standard_library_id("acme", "plot_frame", "Client")]));
+    let mut unpin = args;
+    unpin["unpin"] = json!(true);
+    assert_eq!(run(&mut s, "pin_library_revision", unpin).unwrap()["revision_pins"], json!({}));
 }

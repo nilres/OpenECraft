@@ -16,7 +16,7 @@ use super::cache::{self, Context};
 use super::{fold, lease};
 use super::history::{Touched, Writer};
 use super::integrity::{self, Folded, BACKUP};
-use super::split_folder::{self, Saved};
+use crate::storage::folder::{self as split_folder, Saved};
 use super::parts_index::{self, PartsIndex};
 use super::{Changeset, Loaded, Meta, ProjectStore, Revision};
 use crate::archive::{self, ArchiveOptions, Conversion};
@@ -295,7 +295,7 @@ pub fn project_key(path: &Path) -> Option<String> {
 /// [`project_key`] of a folder on the file system `fs` (the browser's private one).
 pub fn project_key_in(fs: &Fs, path: &Path) -> Option<String> {
     let id = is_manifest(path).then(|| ProjectFolder::open_in(fs, path).ok().map(|f| f.manifest.id)).flatten().filter(|id| !id.is_empty());
-    id.or_else(|| (is_manifest(path) || super::split_folder::is_index(path)).then(|| SHARED_KEY.to_string()))
+    id.or_else(|| (is_manifest(path) || split_folder::is_index(path)).then(|| SHARED_KEY.to_string()))
 }
 
 /// What the computer's record counts the ids of the project at `path` under: its [`project_key`], and in a linked work tree
@@ -1868,7 +1868,10 @@ impl ProjectFolder {
         if records.contains_key("data/revisions.json") {
             removed.extend(seen.below("data/baselines/").cloned());
         }
-        removed.extend(library::stale(&records, &changes.records, &changes.removed, |start| seen.below(start).cloned().collect()));
+        // The files of a standard held back stay, also those the project took its items from: beside them is one it did not take.
+        let held_back = |rel: &String| library::standard_of(rel).is_some_and(|standard| naming.held.contains(standard));
+        let stale = library::stale(&records, &changes.records, &changes.removed, |start| seen.below(start).cloned().collect());
+        removed.extend(stale.into_iter().filter(|rel| !held_back(rel)));
         // The empty group files of a kind that has no records left go with its order.
         removed.extend(storage::groups_of_emptied_kinds(seen.below("data/"), &changes.removed, &records));
         // The files these names stand for on the disk, as above.
@@ -1878,6 +1881,9 @@ impl ProjectFolder {
         let grouped_held = |name: &str| held_kind(name).is_some_and(|kind| held.contains(kind));
         records.retain(|name, _| !grouped_held(name));
         removed.retain(|name| !grouped_held(name));
+        // The index brings the files of all other standards: one that is as it was seen is not written, so that a change of
+        // another program to it counts only when the project changed the item too.
+        records.retain(|name, content| library::standard_of(name).is_none_or(|standard| standard == library::STANDARD) || !seen.holds(name, content));
         let all = [&changes.pages, &records, &changes.files];
         // The record files of an older layout with items of the library: all written, or the index stays unmarked.
         let complete = library::record_files().into_iter().all(|name| records.contains_key(name) || removed.contains(name) || !fs.is_file(&dir.join(name)));

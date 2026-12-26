@@ -328,6 +328,7 @@ Columns of the pattern	Kuvion sarakkeet
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Sarakkeet sivuittain (page), jatkuen projektissa (project) tai saman rakenteen sivuilla (aspektin avain: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Sarakkeet pilkuilla erotettuina: Material, Category, Text, Count, Enclosure, Group, No
 Comma-separated up, right, down, left, all, or none	Pilkuin erotettuina: up, right, down, left, all tai none
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Vertailukaavio projektille, jolla ei ole yhteistä historiaa: kohteet yhdistetään sen kohdistusavaimilla, ei tunnisteella (standard: mukana toimitettu kaavio)
 Complete tag of the device (default: the planned tag)	Laitteen täydellinen laitetunnus (oletus: suunniteltu tunnus)
 Conductive frame that needs equipotential bonding	Johtava runko, joka on liitettävä potentiaalintasaukseen
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Kotelon konfiguraatio kotelovalmistajan konfiguraattoria varten: järjestelmä, koko, komponentit, tarvikkeet ja työstö
@@ -903,6 +904,10 @@ Invalid value for {}: {}	Virheellinen arvo kohteelle {}: {}
 Invalid view definition: {}	Virheellinen näkymämääritys: {}
 Invalid wire label layout	Virheellinen johdinmerkintöjen asettelu
 It goes back by itself while nothing moves it forward	Se palaa itsestään, kun mikään ei liikuta sitä eteenpäin
+It runs in a sandbox without files and network and does not see the project	Se toimii eristettynä ilman tiedostoja ja verkkoa eikä näe projektia
+It runs in a sandbox without files and network: it can read and change the open project	Se toimii eristettynä ilman tiedostoja ja verkkoa: se voi lukea ja muuttaa avointa projektia
+It runs in a sandbox without files and network: it can read the open project	Se toimii eristettynä ilman tiedostoja ja verkkoa: se voi lukea avointa projektia
+It runs with your rights: it can read, change and send all files you have access to	Se toimii sinun oikeuksillasi: se voi lukea, muuttaa ja lähettää kaikkia tiedostoja, joihin sinulla on pääsy
 Italic letters	Kursivoidut kirjaimet
 Item id	Kohteen tunniste
 Item id of the frame	Kehyksen kohteen tunnus
@@ -1380,6 +1385,7 @@ No bus system {}	Ei väyläjärjestelmää {}
 No cable definition {}	Kaapelimääritystä {} ei ole
 No check scheme is named {}	Tarkistuskaaviota nimeltä {} ei ole
 No checkpoint {}	Ei tarkistuspistettä {}
+No comparison scheme {}	Ei vertailukaaviota {}
 No connection class {}	Ei yhteysluokkaa {}
 No connection point {} on this page	Tällä sivulla ei ole liitäntäpistettä {}
 No connection symbol with id {}	Ei liitossymbolia tunnuksella {}
@@ -1735,6 +1741,7 @@ Plot frames, title blocks and page templates of the project	Projektin piirustusk
 Plug tag, e.g. -X10	Pistoliittimen tunnus, esim. -X10
 Plug {} has no counterpart	Pistoliittimellä {} ei ole vastaliitintä
 Plugin id '{}' is not snake_case	Laajennuksen ID '{}' ei ole snake_case-muotoinen
+Plugin {} is a program: only WASM plugins are loaded from a file	Laajennus {} on ohjelma: tiedostosta ladataan vain WASM-laajennuksia
 Plugin {} is loaded twice	Laajennus {} on ladattu kahdesti
 Plugin {} needs a newer OpenECraft (API {})	Laajennus {} vaatii uudemman OpenECraftin (API {})
 Plugin {}: command {} is listed in builtin::TYPED but has no context body	Laajennus {}: komento {} on luettelossa builtin::TYPED, mutta sillä ei ole kontekstirunkoa
@@ -2041,7 +2048,6 @@ Sets how a report page shows its rows: the groups (boards, strips …), hidden c
 Sets how cross references are shown (only the given settings) and shows the settings	Määrittää, miten ristiviittaukset näytetään (vain annetut asetukset), ja näyttää asetukset
 Sets how new devices get their tags (only the given settings) and shows it: by the format, which may name the page, column and row where the device is placed, or by identifying letters and a counter	Asettaa uusien laitteiden tunnusten muodostustavan (vain annetut asetukset) ja näyttää sen: muotoilulla, joka voi sisältää sijoitussivun, sarakkeen ja rivin, tai tunnuskirjaimilla ja laskurilla
 Sets how the connection point designations or the contact image of a symbol are drawn: text settings, height, angle and shift	Asettaa, miten symbolin liitäntäpistetunnukset tai kosketinpeili piirretään: tekstiasetukset, korkeus, kulma ja siirtymä
-Sets how the project follows the master library of General: offer lists its newer items in Synchronize library for the user to take; apply takes the items newer in the master without asking, as one undo step, when the project is opened and on Synchronize library (never a new item, one changed on both sides, a newer project copy or a pinned item)	Asettaa, miten projekti seuraa General-pääkirjastoa: offer luettelee sen uudemmat kohteet toiminnossa Synkronoi kirjasto käyttäjän valittaviksi; apply ottaa pääkirjastossa uudemmat kohteet käyttöön kysymättä yhtenä kumoamisvaiheena, kun projekti avataan ja toiminnossa Synkronoi kirjasto (ei koskaan uutta kohdetta, molemmin puolin muutettua, projektin uudempaa kopiota eikä kiinnitettyä kohdetta)
 Sets how the terminals of a jumper are bridged	Määrittää, miten sillan riviliittimet silloitetaan
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Määrittää, miten johtojen päät ilman valittua päätettä päätetään: pääteholkeilla tai kuorittuina, ja kaksoispääteholkeilla, kun kaksi johdinta jakaa liitäntäpisteen
 Sets physical target paths of a user junction symbol	Asettaa käyttäjän haaroitussymbolin fyysiset kohdepolut
@@ -2065,7 +2071,6 @@ Sets the level of detail of a segment or of a planning object in it	Asettaa segm
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Asettaa sivupuun tasot (navigaattori, PDF-kirjanmerkit, sisällysluettelo, lajittelu) ja sen, minkä sisällä sivunumerot lasketaan
 Sets the line type of a layer	Asettaa tason viivatyypin
 Sets the line type of a shape and the length of its pattern (only the given values)	Asettaa muodon viivatyypin ja sen kuvion pituuden (vain annetut arvot)
-Sets the master library of General: a project folder or library folder of the company whose newer items the editor offers to take in Synchronize library, when the project is opened and on request; empty takes it back	Asettaa General-pääkirjaston: yrityksen projektikansion tai kirjastokansion, jonka uudemmat kohteet editori tarjoaa otettaviksi käyttöön toiminnossa Synkronoi kirjasto projektia avattaessa ja pyynnöstä; tyhjä poistaa asetuksen
 Sets the numbering scheme of the wires (only the given settings) and shows it	Asettaa johtojen numerointiskeeman (vain annetut asetukset) ja näyttää sen
 Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Asettaa simulaation asetukset: värähtelevätkö koskettimet sulkeutuessaan. Palauttaa asetukset
 Sets the plot frame of all pages that do not choose one	Asettaa piirustuskehyksen kaikille sivuille, jotka eivät valitse omaa
@@ -2315,6 +2320,7 @@ The PLC gateway did not answer within {} s	PLC-yhdyskäytävä ei vastannut {} s
 The PLC gateway ended	PLC-yhdyskäytävä päättyi
 The PLC to run with (list_plc_backends): the built-in program of the project, or a PLC outside the simulation through a PLC gateway of a plugin	Ajettava PLC (list_plc_backends): projektin sisäänrakennettu ohjelma tai simulaation ulkopuolinen PLC laajennuksen PLC-yhdyskäytävän kautta
 The PLC {} is outside the simulation: it runs from the Simulation control of the editor or the command line, not from a command here	PLC {} on simulaation ulkopuolella: se käynnistetään editorin Simulaation ohjauksesta tai komentoriviltä, ei tästä komennosta
+The archive has no {}	Arkistossa ei ole tiedostoa {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Kulman haarat ovat yksi pysty- ja yksi vaakasuunta, esim. down left, ei {}
 The bars of a count need a pitch	Virtakiskoryhmä tarvitsee kiskovälin
 The cable definition line crosses no wire	Kaapelimäärittelyviiva ei leikkaa yhtään johdinta

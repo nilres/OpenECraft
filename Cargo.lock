@@ -4156,6 +4156,7 @@ dependencies = [
  "regex-syntax",
  "serde",
  "serde_json",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4392,6 +4393,7 @@ dependencies = [
  "openecraft-base",
  "openecraft-core",
  "openecraft-i18n",
+ "openecraft-parts",
  "serde_json",
 ]
 

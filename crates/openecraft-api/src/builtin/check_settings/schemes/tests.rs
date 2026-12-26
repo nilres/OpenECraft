@@ -162,7 +162,9 @@ fn the_chosen_scheme_follows_the_list_and_one_of_a_standard_is_not_edited() {
     run(&mut s, "define_check_scheme", json!({ "name": "strict" })).unwrap();
     run(&mut s, "use_check_scheme", json!({ "name": "strict" })).unwrap();
     let id = s.project().unwrap().check_settings.scheme_id.clone();
+    run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
     run(&mut s, "copy_library_item", json!({ "kind": "check_scheme", "key": "strict", "standard": "acme" })).unwrap();
+    run(&mut s, "set_standards", json!({ "order": "" })).unwrap();
     // The client's scheme leaves out the check of the devices.
     let acme = s.project_mut().unwrap().standards.libraries.get_mut("acme").unwrap();
     assert_eq!(acme.check_scheme[0].id, "", "the ID of a standard's item is kept beside it");
