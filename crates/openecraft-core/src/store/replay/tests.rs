@@ -61,6 +61,46 @@ fn the_lines_after_the_folded_number_are_replayed_in_their_order() {
 }
 
 #[test]
+fn a_page_number_given_before_a_kill_is_replayed_without_a_counter_also_from_two_sides() {
+    let (fs, manifest, prj) = folder();
+    let dir = manifest.parent().unwrap();
+    let id = prj.pages[0].id;
+    journal::write_seq(&*fs, dir, 4).unwrap();
+    // Two sessions number the page, one after the other, and are killed before their folds.
+    let number = |seq: u64, client: u16, session: &str, from: &Project, name: &str| {
+        let mut after = from.clone();
+        after.give_page_number(0, name.into());
+        let ops = crate::engine::diff(from, &after).into_iter().map(Op::Typed).collect();
+        after.numbering.given.clear();
+        let txn = Txn::new(ClientId(client), Origin::Editor, "renumber_pages", 0, ops);
+        (Line::at(seq, client, session, &txn, 0).to_json(), after)
+    };
+    let (first, after) = number(5, 1, "a1b2", &prj, "77");
+    let (second, _) = number(6, 2, "c3d4", &after, "78");
+    write_segment(&fs, dir, "1-2026-12-03-a1b2.jsonl", &first);
+    write_segment(&fs, dir, "2-2026-12-03-c3d4.jsonl", &second);
+    let mut done = prj.clone();
+    let replayed = pending(&*fs, dir).unwrap().replay(&mut done, false);
+    assert_eq!((done.pages[0].name.as_str(), &done.numbering), ("78", &prj.numbering));
+    assert!(replayed.report.conflicts.is_empty() && replayed.errors.is_empty(), "{:?}", replayed.report.conflicts);
+    // Both numbered it from the same state: the conflict is the name's, none is a counter's.
+    let (other, _) = number(6, 2, "c3d4", &prj, "79");
+    write_segment(&fs, dir, "2-2026-12-03-c3d4.jsonl", &other);
+    let mut both = prj.clone();
+    let replayed = pending(&*fs, dir).unwrap().replay(&mut both, false);
+    let conflicts: Vec<_> = replayed.report.conflicts.iter().map(|c| c.property.as_str()).collect();
+    assert_eq!((conflicts, &both.numbering), (vec!["PageName"], &prj.numbering));
+    // The marks are in the history, each with the id of its page.
+    drop_replayed(&*fs, dir, &replayed.segments, 6);
+    let marks: Vec<_> = crate::store::journal_history::read(&*fs, dir).iter().flat_map(|s| &s.lines).flat_map(|l| &l.ops).filter_map(|op| match op {
+        crate::store::journal::LineOp::Typed(TypedOp::Allocate { group, scope, value, before: None, after: None }) if group == crate::allocation::PAGE => Some((scope.clone(), value.clone())),
+        _ => None,
+    }).collect();
+    assert_eq!(marks.len(), 2, "{marks:?}");
+    assert!(marks.contains(&(id.to_string(), "77".into())) && marks.contains(&(id.to_string(), "79".into())));
+}
+
+#[test]
 fn discarded_segments_go_but_those_of_other_clients_and_folded_lines_stay() {
     let (fs, manifest, prj) = folder();
     let dir = manifest.parent().unwrap();
