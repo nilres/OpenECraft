@@ -21,6 +21,8 @@ pub enum Tab {
     Stations,
     Bus,
     Descriptions,
+    /// The functions by drive (E-10-008).
+    Drives,
 }
 
 #[derive(Default)]
@@ -196,6 +198,7 @@ pub fn plc_hw_pane(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, 
                 (Tab::Stations, tr("Stations and racks")),
                 (Tab::Bus, tr("Bus topology")),
                 (Tab::Descriptions, tr("Device descriptions")),
+                (Tab::Drives, tr("Drives")),
             ],
             &mut state.tab,
         );
@@ -224,6 +227,7 @@ pub fn plc_hw_pane(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, 
                 Tab::Stations => plc_stations(session, state, ui, &mut actions),
                 Tab::Bus => plc_bus(session, state, ui, &mut actions),
                 Tab::Descriptions => plc_descriptions(&session.prj, ui, &mut actions),
+                Tab::Drives => plc_drives(&session.prj, ui),
             });
         });
     });
@@ -548,6 +552,32 @@ fn plc_bus(session: &mut Session, state: &mut PlcUi, ui: &mut egui::Ui, actions:
     openecraft_ui::ui_kit::card(ui, |ui| {
         egui::ScrollArea::horizontal().id_salt("plctopo_scroll").auto_shrink([false, true]).show(ui, |ui| {
             plc_topology(&session.prj, ui);
+        });
+    });
+}
+
+/// The functions by drive, with their device types (E-10-008).
+fn plc_drives(prj: &Project, ui: &mut egui::Ui) {
+    let drives = plc_hw::drives(prj);
+    openecraft_ui::ui_kit::card(ui, |ui| {
+        if drives.is_empty() {
+            ui.weak(tr("No drives: a function joins one with a drive name in its properties."));
+            return;
+        }
+        egui::Grid::new("plcdrives").striped(true).num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
+            for h in [tr("Drive"), tr("Function"), tr("Drive: device type"), tr("Page")] {
+                ui.label(RichText::new(h).strong());
+            }
+            ui.end_row();
+            let mut last = "";
+            for f in &drives {
+                ui.label(if f.drive == last { "" } else { f.drive.as_str() });
+                last = &f.drive;
+                ui.label(&f.tag);
+                ui.label(&f.device_type);
+                ui.label(&prj.pages[f.page].name);
+                ui.end_row();
+            }
         });
     });
 }
