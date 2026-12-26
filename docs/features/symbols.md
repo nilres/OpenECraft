@@ -198,6 +198,10 @@ signal through terminals, plugs and interruption points, also to other pages, to
 input then shows the text of its sensor. `enter_automatic_function_texts` enters the texts where none is typed, so that
 they stay when the circuit changes.
 
+The symbol editor shows the entries of a list too: pick one for a row of an attribute block, and **Repeat** copies the
+selected texts, frames and lines for the following entries, as for the I/O points below. **Position as a cross
+reference** is the location of a function as short as a cross reference on the page that shows it (`/4.2`).
+
 The symbol of a PLC card or an overview of it can show the I/O points of the device: **I/O point address [n]**, **I/O
 point description [n]** and **I/O point location [n]** are the address, the function text and the cross reference of
 the n-th point, sorted by address. They follow the points, where the values are changed; a number the card has no

@@ -78,14 +78,14 @@ const ENTRIES: &[Entry] = &[
         tr_const!("PLC I/O table"),
         tr_const!("One text with a line for each I/O point of a card: address, function text and linked location in columns"),
         ObjectClass::Device,
-        "join(\"\\n\", map(sort(device_functions[plc.address <> \"\"], plc.address),\n  style(plc.address, bold: true) & tab(3) & function.automatic_text & tab(3) & link(function.position, function)))",
+        "join(\"\\n\", map(sort(device_functions[plc.address <> \"\"], plc.address),\n  style(plc.address, bold: true) & tab(3) & function.automatic_text & tab(3) & link(function.short_position, function)))",
     ),
     shipped(
         "plc_io_list",
         tr_const!("PLC I/O list"),
         tr_const!("The address, the function text and the linked location of each I/O point of a card as texts of their own"),
         ObjectClass::Device,
-        "each point in sort(device_functions[plc.address <> \"\"], plc.address)\naddress:      point.plc.address\ndescription:  point.function.automatic_text\nlocation:     link(point.function.position, point)",
+        "each point in sort(device_functions[plc.address <> \"\"], plc.address)\naddress:      point.plc.address\ndescription:  point.function.automatic_text\nlocation:     link(point.function.short_position, point)",
     ),
     shipped(
         "plc_channel_list",
@@ -99,14 +99,14 @@ const ENTRIES: &[Entry] = &[
         tr_const!("Functions of a device"),
         tr_const!("Each function of a device, such as the contacts of a relay, with its connection points and linked location"),
         ObjectClass::Device,
-        "each part in device_functions\npoints:    part.function.pins\nsymbol:    part.function.symbol\nlocation:  link(part.function.position, part)",
+        "each part in device_functions\npoints:    part.function.pins\nsymbol:    part.function.symbol\nlocation:  link(part.function.short_position, part)",
     ),
     shipped(
         "wiring_list",
         tr_const!("Wiring of a device"),
         tr_const!("Each connection point of a device by its designation, with everything it is wired to"),
         ObjectClass::Device,
-        "each point in connection_points[name <> \"\"]\neach end in point.target\nkey:       point.name\npoint:     point.name\ntarget:    link(end.device.tag, end)\nlocation:  link(end.function.position, end)",
+        "each point in connection_points[name <> \"\"]\neach end in point.target\nkey:       point.name\npoint:     point.name\ntarget:    link(end.device.tag, end)\nlocation:  link(end.function.short_position, end)",
     ),
     shipped(
         "connected_devices",

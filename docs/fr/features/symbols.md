@@ -228,6 +228,11 @@ aussi vers d'autres pages, jusqu'au premier appareil qui l'interrompt : une entr
 capteur. `enter_automatic_function_texts` saisit les textes là où il n'y en a pas, pour qu'ils restent quand le circuit
 change.
 
+L'éditeur de symboles montre aussi les entrées d'une liste : choisissez-en une pour une ligne d'un bloc d'attributs, et
+**Répéter** copie les textes, cadres et lignes sélectionnés pour les entrées suivantes, comme ci-dessous pour les points
+d'E/S. **Position comme renvoi** est l'emplacement d'une fonction aussi court qu'un renvoi sur la page qui le montre
+(`/4.2`).
+
 Le symbole d'une carte d'API ou sa vue d'ensemble peut montrer les points d'E/S de l'appareil : **Adresse du point
 d'E/S [n]**, **Description du point d'E/S [n]** et **Emplacement du point d'E/S [n]** sont l'adresse, le texte de
 fonction et le renvoi du n-ième point, triés par adresse. Ils suivent les points, où les valeurs se modifient ; un

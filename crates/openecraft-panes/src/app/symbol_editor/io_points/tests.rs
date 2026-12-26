@@ -44,3 +44,23 @@ fn a_selection_without_such_a_text_is_not_repeated() {
     assert!(repeat(&mut u, &[Hit::Prim(0)], Repeat::default()).is_empty());
     assert_eq!((sample("function.io_address[10]").as_deref(), sample("function.label")), (Some("I1.1"), None));
 }
+
+#[test]
+fn the_texts_of_an_entry_of_a_list_are_repeated_with_their_numbers() {
+    let text = |key: &str| Prim::PropertyBlock(PropertyBlock {
+        rows: vec![BlockRow::Property(key.into())], pos: P::default(), step: p(0.0, 3.0), size: 2.5, anchor: Anchor::Left, angle: 0.0, align: BlockAlign::Start, color: None,
+    });
+    let mut u = UserSymbol { prims: vec![text("user.io[1].address"), text("user.wiring[1, 2].device")], ..Default::default() };
+    let copies = repeat(&mut u, &[Hit::Prim(0), Hit::Prim(1)], Repeat { points: 3, distance: p(0.0, 5.0) });
+    assert_eq!(copies.len(), 4);
+    assert_eq!(keys(&u)[2..], ["user.io[2].address", "user.wiring[2, 2].device", "user.io[3].address", "user.wiring[3, 2].device"]);
+    assert_eq!(pos(&u, 4), p(0.0, 10.0));
+    // An entry with a name has no following one.
+    let mut u = UserSymbol { prims: vec![text("user.wiring[\"14\", 1].device")], ..Default::default() };
+    assert!(repeat(&mut u, &[Hit::Prim(0)], Repeat::default()).is_empty());
+    assert_eq!((sample("user.io[3].address").as_deref(), sample("user.wiring[\"14\", 2].device").as_deref()), (Some("address 3"), Some("device 14.2")));
+    // The I/O points added go on after those there are, whatever the lists show.
+    let (mut se, mut u) = (SymbolEditor::default(), UserSymbol { prims: vec![text("user.io[7].address")], ..Default::default() });
+    add(&mut se, &mut u, P::default());
+    assert_eq!(keys(&u)[1], "function.io_address[1]");
+}

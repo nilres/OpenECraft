@@ -2685,6 +2685,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "function.symbol" => sd.map(|d| tr(d.name).to_string()).unwrap_or_default(),
                 "function.symbol_key" => s.sym.clone(),
                 "function.position" => position(prj, pi, s),
+                "function.short_position" => short_position(prj, pi, s),
                 "function.page" => prj.pages[pi].name.clone(),
                 _ if key == CROSS_REFERENCES || io_point(key).is_some() => REFERENCE_TEXT.get().map(|f| f(prj, pi, s, key)).unwrap_or_default(),
                 "function.definition" => functions::of_symbol(prj, s).map(|f| f.title()).unwrap_or_default(),
@@ -2794,6 +2795,54 @@ fn listed_functions<'a>(prj: &Project, symbols: &[(usize, &'a SymbolInst)]) -> V
         a.0.cmp(&b.0).then_with(|| if a.0 == 2 { by_place(place(a), place(b)) } else { std::cmp::Ordering::Equal })
     });
     v
+}
+
+thread_local! {
+    /// The page a text is drawn on ([`seen_from`]).
+    static SEEN_FROM: std::cell::Cell<Option<(*const Project, usize)>> = const { std::cell::Cell::new(None) };
+}
+
+/// A page texts are drawn on while it lives ([`seen_from`]).
+#[must_use]
+pub struct SeenFrom(Option<(*const Project, usize)>);
+
+impl Drop for SeenFrom {
+    fn drop(&mut self) {
+        SEEN_FROM.with(|p| p.set(self.0));
+    }
+}
+
+/// Until the result is dropped, the values read of `prj` are shown on this page: `function.short_position` leaves out
+/// what the page has in common with the function.
+pub(crate) fn seen_from(prj: &Project, page: usize) -> SeenFrom {
+    SeenFrom(SEEN_FROM.with(|p| p.replace(Some((prj, page)))))
+}
+
+/// The place `pos` of the page `page` as a cross reference shows it on page `from` (without column outside the plot
+/// frame): the designation is left out if both pages have the same; with [`XrefPage::LocalInSection`] the page is named
+/// by its number within the section if both pages are in the same section and no page has that number as its full name
+/// (a top-level page `19` beside `1.4.19`).
+pub fn position_from(prj: &Project, page: usize, pos: P, from: usize) -> String {
+    use crate::model::{XrefPage, XrefStructure};
+    let (there, here) = (&prj.pages[page], &prj.pages[from]);
+    let full = match prj.xref.structure {
+        XrefStructure::Always => true,
+        XrefStructure::Never => false,
+        XrefStructure::Different => crate::structure::page_designation(there) != crate::structure::page_designation(here),
+    };
+    let local = (prj.xref.page == XrefPage::LocalInSection && crate::sections::of_page(prj, page) == crate::sections::of_page(prj, from))
+        .then(|| crate::sections::local_name(prj, page))
+        .filter(|n| !prj.pages.iter().any(|p| p.name == *n));
+    let reference = crate::frame::cross_reference_named(prj, page, local.unwrap_or(there.name.as_str()), pos);
+    if full { format!("{}{reference}", crate::structure::page_designation(there)) } else { reference }
+}
+
+/// The position of a function as a cross reference on the page it is shown on; in full where there is none, as in a report.
+fn short_position(prj: &Project, page: usize, s: &SymbolInst) -> String {
+    match SEEN_FROM.with(std::cell::Cell::get).filter(|(p, from)| std::ptr::eq(*p, prj) && *from < prj.pages.len()) {
+        Some((_, from)) => position_from(prj, page, s.pos, from),
+        None => position(prj, page, s),
+    }
 }
 
 fn position(prj: &Project, page_i: usize, s: &SymbolInst) -> String {

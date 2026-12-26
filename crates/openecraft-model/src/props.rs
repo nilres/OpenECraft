@@ -26,6 +26,7 @@ fn object_of<'a>(prj: &'a Project, page_i: usize, s: &SymbolInst, key: &str) -> 
 /// the languages the placement shows.
 pub fn text(prj: &Project, page_i: usize, s: &SymbolInst, pp: &PlacedProp) -> String {
     let Some((d, obj)) = object_of(prj, page_i, s, &pp.key) else { return String::new() };
+    let _page = properties::seen_from(prj, page_i);
     let raw = properties::get(prj, &obj, &pp.key);
     let v = format_value(d, &raw, &pp.value);
     if v.is_empty() {
@@ -108,6 +109,7 @@ pub fn function_property_text(prj: &Project, id: u64, key: &str) -> String {
 
 /// [`text`] with its parts.
 pub fn shown(prj: &Project, page_i: usize, s: &SymbolInst, pp: &PlacedProp) -> parts::Shown {
+    let _page = properties::seen_from(prj, page_i);
     let text = text(prj, page_i, s, pp);
     let parts = object_of(prj, page_i, s, &pp.key).and_then(|(_, obj)| parts::of(prj, &obj, &pp.key, &text));
     parts::Shown { text, parts, ..Default::default() }
@@ -121,7 +123,10 @@ pub fn symbol_property_text(prj: &Project, page_i: usize, symbol: &SymbolInst, k
 /// [`symbol_property_text`] with its parts and where their links lead.
 pub fn symbol_property_shown(prj: &Project, page_i: usize, symbol: &SymbolInst, key: &str) -> parts::Shown {
     use properties::ObjectClass::{Cable, Page, Project};
-    let object = match properties::valid_key(prj, key).filter(|d| matches!(d.class, Project | Page | Cable)) {
+    let _page = properties::seen_from(prj, page_i);
+    let object = match properties::valid_key(prj, key).filter(|d| d.is_list() || matches!(d.class, Project | Page | Cable)) {
+        // A list counts from the object it is defined for: the connection points of a device are not those of a symbol.
+        Some(d) if d.is_list() => object_of(prj, page_i, symbol, key).map(|(_, o)| o),
         Some(definition) => properties::object_at_symbol(prj, page_i, symbol, definition.class),
         None => Some(properties::Object::Function(symbol.id)),
     };

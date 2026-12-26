@@ -223,6 +223,11 @@ páginas, hasta el primer aparato que la interrumpe: una entrada de PLC muestra 
 `enter_automatic_function_texts` introduce los textos donde no hay ninguno, para que se mantengan cuando cambia el
 circuito.
 
+El editor de símbolos muestra también las entradas de una lista: elija una para una fila de un bloque de atributos, y
+**Repetir** copia los textos, marcos y líneas seleccionados para las entradas siguientes, como más abajo para los puntos
+de E/S. **Posición como referencia cruzada** es la ubicación de una función tan corta como una referencia cruzada en la
+página que la muestra (`/4.2`).
+
 El símbolo de una tarjeta de PLC o su vista general puede mostrar los puntos de E/S del dispositivo: **Dirección del
 punto de E/S [n]**, **Descripción del punto de E/S [n]** y **Ubicación del punto de E/S [n]** son la dirección, el
 texto de función y la referencia cruzada del punto n, ordenados por dirección. Siguen a los puntos, donde se cambian

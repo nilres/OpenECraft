@@ -246,3 +246,26 @@ fn all_entries_are_placed_at_once_and_again_only_what_is_missing() {
     assert!(props::place_list(&prj, pi, &mut s, "user.io", &["other".to_string()], 5.0).is_err());
     assert_eq!(props::lists_at(&prj, pi, &s).len(), 1);
 }
+
+#[test]
+fn a_position_is_as_short_as_a_cross_reference_on_the_page_that_shows_it() {
+    let (mut prj, a1) = with_io();
+    define(&mut prj, list("user.io", ObjectClass::Device, "each point in sort(device_functions[plc.address <> \"\"], plc.address)\nat: link(point.function.short_position, point)")).unwrap();
+    let point = prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.label == "I0.0")?.clone()))).unwrap();
+    let Object::Device(tag) = &a1 else { unreachable!() };
+    let (pi, s) = prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.tag == *tag)?.clone()))).unwrap();
+    let full = get(&prj, &Object::Function(point.1.id), "function.position");
+    // Without a page it is the whole designation.
+    assert_eq!(get(&prj, &a1, "user.io[1].at"), full);
+    let placed = PlacedProp { key: "user.io[1].at".into(), ..Default::default() };
+    for from in [pi, point.0] {
+        let expected = properties::position_from(&prj, point.0, point.1.pos, from);
+        assert_eq!(props::text(&prj, from, &s, &placed), expected);
+        // In the graphics of the symbol too, where the list is that of the device, with its link.
+        let shown = props::symbol_property_shown(&prj, from, &s, "user.io[1].at");
+        assert_eq!((shown.text.as_str(), shown.parts.is_some_and(|r| !r.is_empty())), (expected.as_str(), true));
+    }
+    let own = props::text(&prj, point.0, &s, &placed);
+    assert!(own.starts_with('/') && full.ends_with(&own), "{own} of {full}");
+    assert_eq!(get(&prj, &a1, "user.io[1].at"), full, "the page is forgotten afterwards");
+}

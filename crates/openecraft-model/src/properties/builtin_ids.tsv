@@ -534,3 +534,4 @@
 534	function.io_location
 535	function.automatic_text
 536	function.automatic_text_format
+537	function.short_position

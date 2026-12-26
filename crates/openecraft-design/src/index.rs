@@ -2,7 +2,7 @@
 
 use crate::geom::P;
 use crate::model::page_types::DeviceScope;
-use crate::model::{natural_cmp, InterruptionMode, Project, SymbolInst, XrefPage, XrefStructure};
+use crate::model::{natural_cmp, InterruptionMode, Project, SymbolInst};
 use crate::properties::{by_place, device_role, DeviceRole};
 use crate::structure;
 use crate::symbols::Func;
@@ -22,28 +22,9 @@ impl Loc {
         format!("{}{}", structure::page_designation(page), crate::frame::reference(prj, self.page, self.pos))
     }
 
-    /// Cross reference as shown on page `from` (without column outside the plot frame,
-    /// [`crate::frame::cross_reference_named`]): the designation is left out if both
-    /// pages have the same; with [`XrefPage::LocalInSection`] the page is named by its
-    /// number within the section if both pages are in the same section and no page
-    /// has that number as its full name (a top-level page `19` beside `1.4.19`).
+    /// Cross reference as shown on page `from` ([`crate::properties::position_from`]).
     pub fn reference_from(&self, prj: &Project, from: usize) -> String {
-        let (page, here) = (&prj.pages[self.page], &prj.pages[from]);
-        let full = match prj.xref.structure {
-            XrefStructure::Always => true,
-            XrefStructure::Never => false,
-            XrefStructure::Different => structure::page_designation(page) != structure::page_designation(here),
-        };
-        let local = (prj.xref.page == XrefPage::LocalInSection && crate::sections::of_page(prj, self.page) == crate::sections::of_page(prj, from))
-            .then(|| crate::sections::local_name(prj, self.page))
-            .filter(|n| !prj.pages.iter().any(|p| p.name == *n));
-        let name = local.unwrap_or(page.name.as_str());
-        let reference = crate::frame::cross_reference_named(prj, self.page, name, self.pos);
-        if full {
-            format!("{}{reference}", structure::page_designation(page))
-        } else {
-            reference
-        }
+        crate::properties::position_from(prj, self.page, self.pos, from)
     }
 
     /// Schematic order: page, column, top to bottom, left to right.

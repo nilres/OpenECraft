@@ -2161,6 +2161,7 @@ Port {} has more than {} cables	Port {} hat mehr als {} Kabel	Le port {} a plus 
 Port {} is connected more than once	Port {} ist mehrfach verbunden	Le port {} est relié plusieurs fois	El puerto {} está conectado más de una vez
 Pos	Pos	Pos	Pos
 Position (mm)	Position (mm)	Position (mm)	Posición (mm)
+Position as a cross reference	Position als Querverweis	Position comme renvoi	Posición como referencia cruzada
 Position of the main function	Position der Hauptfunktion	Position de la fonction principale	Posición de la función principal
 Position switch NC	Positionsschalter Öffner	Interrupteur de position NF	Interruptor de posición NC
 Position switch NC LS (JIS)	Positionsschalter Öffner LS (JIS)	Interrupteur de position NF LS (JIS)	Interruptor de posición NC LS (JIS)

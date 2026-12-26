@@ -1271,7 +1271,7 @@ pub fn key_picker_at(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClass], 
         let fl = f.to_lowercase();
         egui::ScrollArea::vertical().max_height(380.0).show(ui, |ui| {
             for c in classes {
-                let defs: Vec<&PropDef> = properties::all_defs(prj).filter(|d| d.class == *c && (!editable || (!d.read_only && !d.field)) && !openecraft_core::settings::machine_only(&d.key) && level.is_none_or(|l| d.allows(l)) && (fl.is_empty() || d.title().to_lowercase().contains(&fl) || d.key.contains(&fl))).collect();
+                let defs: Vec<&PropDef> = properties::all_defs(prj).filter(|d| offered(d, *c, classes) && (!editable || (!d.read_only && !d.field && !d.is_list())) && !openecraft_core::settings::machine_only(&d.key) && level.is_none_or(|l| d.allows(l)) && (fl.is_empty() || d.title().to_lowercase().contains(&fl) || d.key.contains(&fl))).collect();
                 if defs.is_empty() {
                     continue;
                 }
@@ -1307,6 +1307,12 @@ pub fn key_picker_at(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClass], 
         }
     });
     picked
+}
+
+/// Whether a picker of properties of `classes` offers `d` under the class `c`: its own, and the lists of the device at
+/// its functions, whose symbols show them.
+fn offered(d: &PropDef, c: ObjectClass, classes: &[ObjectClass]) -> bool {
+    d.class == c || (c == ObjectClass::Function && d.class == ObjectClass::Device && d.is_list() && !classes.contains(&ObjectClass::Device))
 }
 
 /// The lists a symbol can show with a button that places all entries of one; gives its key and the distance of the entries in mm.
