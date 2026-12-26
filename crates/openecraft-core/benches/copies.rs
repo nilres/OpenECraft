@@ -67,7 +67,7 @@ fn measure(name: &str, prj: &Project) {
         ($($group:ident),*) => { $(rows.push((stringify!($group), times(&prj.$group), 1));)* };
     }
     tables!(pages, sections, parts, import_sources, devices, cables, potentials, connection_classes, strips, plugs, plc_cards, revisions, harnesses, symbols, report_blocks, pct_loops, wiring_marks, mounting_marks, page_templates, page_types, scripts, record_kinds, records, layers, line_types);
-    groups!(info, foreign_keys, layout, plc, forms, configuration, marking, fluid, languages, preplanning, structures, review, inspection, electrical, grid);
+    groups!(info, foreign_keys, layout, plc, forms, configuration, marking, fluid, languages, preplanning, structures, review, inspection, electrical, grid, names, clients, property_rows, property_db, library_ids, standards, field, subprojects, model_options, check_settings, protection, integration, simulation, numbering, workflow, template, xref);
     let sum: f64 = rows.iter().map(|r| r.1[0]).sum();
     rows.sort_by(|a, b| b.1[0].total_cmp(&a.1[0]));
     for (name, times, records) in rows.iter().filter(|r| r.1.iter().any(|t| *t > 0.01)) {
