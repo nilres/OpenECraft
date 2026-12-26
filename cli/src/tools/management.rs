@@ -7,7 +7,7 @@ use openecraft_core::archive::{self, ArchiveOptions, ARCHIVE_EXT};
 use openecraft_core::project_copy;
 use openecraft_core::projects::{self, Batch, Database, Entry};
 use openecraft_core::storage::{merge, INDEX_EXT};
-use openecraft_core::store::{layout, is_split_index, FolderStore, ProjectFolder, ProjectFolderStore};
+use openecraft_core::store::{layout, is_split_index, ArchiveStore, FolderStore, ProjectFolder, ProjectFolderStore};
 use openecraft_core::{subproject, transfer};
 use openecraft_core::working_copy;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -586,14 +586,20 @@ fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let opts = ArchiveOptions { comment: a.str("comment").unwrap_or_default().into(), date: today(), pdf: a.flag("pdf").then_some(openecraft_pdf::pdf::document_with), compact: a.flag("compact"), no_history: a.flag("no_history") };
     let prj = s.project()?;
     let reports = s.plugins.reports_of(prj);
+    let path = Path::new(a.req("path"));
     // A project folder is archived as the files of the folder.
     let (bytes, left_out) = match s.path.as_deref().filter(|p| layout::is_manifest(p) && p.is_file()) {
-        Some(folder) => folder_archive(folder, prj, &opts, reports)?,
-        None => (archive::archive_with(prj, &opts, reports)?, Vec::new()),
+        Some(folder) => {
+            let (bytes, left_out) = folder_archive(folder, prj, &opts, reports)?;
+            s.may_replace(path)?;
+            write(path, &bytes)?;
+            (bytes, left_out)
+        }
+        None => {
+            s.may_replace(path)?;
+            (ArchiveStore::write(path, prj, &opts, reports)?, Vec::new())
+        }
     };
-    let path = Path::new(a.req("path"));
-    s.may_replace(path)?;
-    write(path, &bytes)?;
     let m = archive::manifest(&bytes)?;
     Ok(with_left_out(json!({ "path": path.display().to_string(), "bytes": bytes.len(), "files": m.files }), &left_out))
 }
@@ -667,9 +673,13 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         ARCHIVE_EXT => {
             let opts = ArchiveOptions { date: today(), ..Default::default() };
             let reports = openecraft_analysis::builtin_reports(&prj);
-            let bytes;
-            (bytes, left_out) = if layout::is_manifest(path) { folder_archive(path, &prj, &opts, reports)? } else { (archive::archive_with(&prj, &opts, reports)?, Vec::new()) };
-            write(&output, &bytes)?
+            if layout::is_manifest(path) {
+                let bytes;
+                (bytes, left_out) = folder_archive(path, &prj, &opts, reports)?;
+                write(&output, &bytes)?
+            } else {
+                ArchiveStore::write(&output, &prj, &opts, reports)?;
+            }
         }
         _ => write(&output, prj.checked_json()?.as_bytes())?,
     }
