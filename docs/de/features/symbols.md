@@ -204,6 +204,14 @@ eine Eigenschaftsauswahl für eine Eigenschaft und Knöpfe zum Verschieben und L
 Texte, Funktionen, Bedingungen, einen **Trenntext** (in einem Join) und Variablen. Fehler und
 die geschätzten Schritte erscheinen bei jeder Änderung; ein Speichern ist ein Rückgängig-Schritt.
 
+Ein Format kann auch eine **Liste** definieren, etwa die E/A-Punkte einer Karte oder die Anschlusspunkte eines
+Betriebsmittels: Es beginnt mit `each point in connection_points`, und jede weitere Zeile ist ein Teil eines Eintrags
+(`name: point.name`). Jeder Eintrag hat dann eigene Texte (`user.points[2].name`). Das Eigenschaftsraster zeigt die Liste
+in einer Zeile, die sich zu ihren Einträgen öffnet, und **Alle platzieren** unter **Eigenschaftsplatzierung** setzt alle Texte in Zeilen
+neben das Symbol. Die Registerkarte **Galerie** der **Eigenschaftsdatenbank** hat vorgefertigte Formate, etwa eine
+SPS-E/A-Tabelle, eine SPS-E/A-Liste oder die Verdrahtung eines Betriebsmittels, mit einer Vorschau; eines gehört erst
+nach **Zum Projekt hinzufügen** zum Projekt.
+
 Das Symbol einer SPS-Karte oder ihre Übersicht kann die E/A-Punkte des Betriebsmittels zeigen: **E/A-Punkt: Adresse
 [n]**, **E/A-Punkt: Beschreibung [n]** und **E/A-Punkt: Position [n]** sind die Adresse, der Funktionstext und der
 Querverweis des n-ten Punkts, nach Adresse sortiert. Sie folgen den Punkten, an denen die Werte geändert werden; eine

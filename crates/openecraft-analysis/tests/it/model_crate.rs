@@ -21,6 +21,7 @@ mod names;
 mod options;
 mod parts;
 mod properties;
+mod property_gallery;
 mod props;
 mod props_layout;
 mod sections;

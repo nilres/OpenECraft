@@ -123,6 +123,7 @@ Conductor	Conductor
 Conductor material	Materialul conductorului
 Configurator	Configurator
 Connect	Conectare
+Connected devices	Dispozitive conectate
 Connected to	Conectat la
 Connecting…	Se conectează…
 Connection class	Clasă de conexiune
@@ -936,6 +937,7 @@ Unknown macro	Macro necunoscut
 Unknown macro box	Casetă macro necunoscută
 Unknown name {} in the formula	Nume necunoscut {} în formulă
 Unknown node: {}	Nod necunoscut: {}
+Unknown object class: {}	Clasă de obiect necunoscută: {}
 Unknown option {}	Opțiune necunoscută {}
 Unknown parameter: {}	Parametru necunoscut: {}
 Unknown part: {}	Articol necunoscut: {}

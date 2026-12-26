@@ -124,6 +124,7 @@ Conductor	Vezető
 Conductor material	Vezetőanyag
 Configurator	Konfigurátor
 Connect	Csatlakozás
+Connected devices	Csatlakoztatott készülékek
 Connected to	Csatlakoztatva ehhez
 Connecting…	Csatlakozás…
 Connection class	Összeköttetési osztály
@@ -939,6 +940,7 @@ Unknown macro	Ismeretlen makró
 Unknown macro box	Ismeretlen makródoboz
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown node: {}	Ismeretlen csomópont: {}
+Unknown object class: {}	Ismeretlen objektumosztály: {}
 Unknown option {}	Ismeretlen opció: {}
 Unknown parameter: {}	Ismeretlen paraméter: {}
 Unknown part: {}	Ismeretlen alkatrész: {}

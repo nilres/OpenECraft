@@ -137,6 +137,7 @@ Conductor	Johdin
 Conductor material	Johdinmateriaali
 Configurator	Konfiguraattori
 Connect	Yhdistä
+Connected devices	Liitetyt laitteet
 Connected to	Yhdistetty kohteeseen
 Connecting…	Yhdistetään…
 Connection class	Yhteysluokka
@@ -1025,6 +1026,7 @@ Unknown macro	Tuntematon makro
 Unknown macro box	Tuntematon makrolaatikko
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown node: {}	Tuntematon solmu: {}
+Unknown object class: {}	Tuntematon objektiluokka: {}
 Unknown option {}	Tuntematon vaihtoehto {}
 Unknown page: {}	Tuntematon sivu: {}
 Unknown parameter: {}	Tuntematon parametri: {}

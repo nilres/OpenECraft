@@ -821,6 +821,8 @@ pub struct Registry {
     pub events: Vec<EventHandler>,
     /// Machine translations of the project texts.
     pub translators: Vec<Translator>,
+    /// Premade properties for the property gallery: part of a project only once the user adds one.
+    pub gallery: Vec<crate::property_gallery::Entry>,
     /// Kinds of records the plugin keeps in the project, by name (key in the project: `<plugin>.<name>`).
     pub record_kinds: Vec<(String, crate::model::records::RecordKind)>,
     /// Checks asked before objects are deleted.
@@ -1194,6 +1196,13 @@ impl Registry {
         self
     }
 
+    /// A premade property for the property gallery; refused when a project could not take it.
+    pub fn gallery_property(&mut self, entry: crate::property_gallery::Entry) -> Result<&mut Self, String> {
+        entry.check()?;
+        self.gallery.push(entry);
+        Ok(self)
+    }
+
     /// Names of everything registered, with the kind (for the uniqueness check).
     pub fn names(&self) -> impl Iterator<Item = (&'static str, &str)> {
         let c = self.commands.iter().map(|x| ("command", x.name.as_str()));
@@ -1209,9 +1218,10 @@ impl Registry {
         let h = self.events.iter().map(|x| ("event", x.name.as_str()));
         let s = self.report_steps.iter().map(|x| ("report_step", x.name.as_str()));
         let t = self.translators.iter().map(|x| ("translator", x.name.as_str()));
+        let g = self.gallery.iter().map(|x| ("gallery property", x.key.as_ref()));
         let b = self.plc_backends.iter().map(|x| ("plc_backend", x.name.as_str()));
         let d = self.removal_checks.iter().map(|x| ("removal_check", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t).chain(b).chain(d)
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t).chain(g).chain(b).chain(d)
     }
 }
 

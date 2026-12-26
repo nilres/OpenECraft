@@ -683,6 +683,7 @@ fn the_property_commands_make_typed_steps_that_undo() {
     c.step("remove_placed_property", json!({ "id": id, "key": "device.speed" }));
     c.prepare("define_property", json!({ "key": "user.points", "name": "Points", "class": "device", "format": "each point in connection_points\nname: point.name" }));
     c.step("place_list_property", json!({ "id": id, "key": "user.points" }));
+    c.step("add_gallery_property", json!({ "entry": "wiring_list" }));
     c.step("arrange_symbol_text", json!({ "id": id, "target": "pin_labels", "settings": { "bold": true, "dx": 1.5 } }));
     c.step("save_property_scheme", json!({ "name": "Plate", "id": id }));
     let m2 = c.prepare("place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 200, "y": 100 }))["id"].clone();

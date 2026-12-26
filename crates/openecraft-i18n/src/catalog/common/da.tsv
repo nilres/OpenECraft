@@ -123,6 +123,7 @@ Conductor	Leder
 Conductor material	Ledermateriale
 Configurator	Konfigurator
 Connect	Forbind
+Connected devices	Tilsluttede enheder
 Connected to	Forbundet med
 Connecting…	Opretter forbindelse…
 Connection class	Forbindelsesklasse
@@ -935,6 +936,7 @@ Unknown macro	Ukendt makro
 Unknown macro box	Ukendt makroboks
 Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown node: {}	Ukendt knude: {}
+Unknown object class: {}	Ukendt objektklasse: {}
 Unknown option {}	Ukendt indstilling {}
 Unknown parameter: {}	Ukendt parameter: {}
 Unknown part: {}	Ukendt artikel: {}

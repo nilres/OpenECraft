@@ -123,6 +123,7 @@ Conductor	Condutor
 Conductor material	Material do condutor
 Configurator	Configurador
 Connect	Conectar
+Connected devices	Dispositivos conectados
 Connected to	Conectado a
 Connecting…	Conectando…
 Connection class	Classe de conexão
@@ -936,6 +937,7 @@ Unknown macro	Macro desconhecida
 Unknown macro box	Caixa de macro desconhecida
 Unknown name {} in the formula	Nome desconhecido {} na fórmula
 Unknown node: {}	Nó desconhecido: {}
+Unknown object class: {}	Classe de objeto desconhecida: {}
 Unknown option {}	Opção desconhecida {}
 Unknown parameter: {}	Parâmetro desconhecido: {}
 Unknown part: {}	Peça desconhecida: {}

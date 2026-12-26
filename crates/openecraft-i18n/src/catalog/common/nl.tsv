@@ -123,6 +123,7 @@ Conductor	Geleider
 Conductor material	Geleidermateriaal
 Configurator	Configurator
 Connect	Verbinden
+Connected devices	Aangesloten apparaten
 Connected to	Verbonden met
 Connecting…	Verbinden…
 Connection class	Verbindingsklasse
@@ -935,6 +936,7 @@ Unknown macro	Onbekende macro
 Unknown macro box	Onbekend macrokader
 Unknown name {} in the formula	Onbekende naam {} in de formule
 Unknown node: {}	Onbekend knooppunt: {}
+Unknown object class: {}	Onbekende objectklasse: {}
 Unknown option {}	Onbekende optie {}
 Unknown parameter: {}	Onbekende parameter: {}
 Unknown part: {}	Onbekend artikel: {}

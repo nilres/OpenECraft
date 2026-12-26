@@ -123,6 +123,7 @@ Conductor	Провідник
 Conductor material	Матеріал провідника
 Configurator	Конфігуратор
 Connect	Підключитися
+Connected devices	Підключені пристрої
 Connected to	Підключено до
 Connecting…	Підключення…
 Connection class	Клас з’єднання
@@ -936,6 +937,7 @@ Unknown macro	Невідомий макрос
 Unknown macro box	Невідома рамка макросу
 Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown node: {}	Невідомий вузол: {}
+Unknown object class: {}	Невідомий клас об’єкта: {}
 Unknown option {}	Невідомий параметр {}
 Unknown parameter: {}	Невідомий параметр: {}
 Unknown part: {}	Невідомий виріб: {}

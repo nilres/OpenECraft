@@ -207,6 +207,14 @@ añade una propiedad como parte nueva, y **Añadir** ofrece textos, funciones,
 condiciones, un **Texto separador** (en un join) y variables. Los errores y los pasos
 estimados se muestran con cada cambio; un guardado es un solo paso de deshacer.
 
+Un formato también puede definir una **lista**, por ejemplo los puntos de E/S de una tarjeta o los puntos de conexión de
+un aparato: empieza por `each point in connection_points`, y cada línea siguiente es una parte de una entrada
+(`name: point.name`). Cada entrada tiene entonces sus propios textos (`user.points[2].name`). La cuadrícula de propiedades
+muestra la lista en una línea que se abre a sus entradas, y **Colocar todo** en **Colocación de propiedades** pone todos
+los textos en filas junto al símbolo. La pestaña **Galería** de la **Base de propiedades** tiene formatos prediseñados,
+como una tabla de E/S de PLC, una lista de E/S de PLC o el cableado de un aparato, con una vista previa; uno forma parte
+del proyecto solo después de **Añadir al proyecto**.
+
 El símbolo de una tarjeta de PLC o su vista general puede mostrar los puntos de E/S del dispositivo: **Dirección del
 punto de E/S [n]**, **Descripción del punto de E/S [n]** y **Ubicación del punto de E/S [n]** son la dirección, el
 texto de función y la referencia cruzada del punto n, ordenados por dirección. Siguen a los puntos, donde se cambian
