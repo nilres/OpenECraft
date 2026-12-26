@@ -13,8 +13,8 @@ fn session() -> (Session, Plugins) {
 fn the_buttons_of_the_reports_pane_come_back_as_what_the_window_is_to_do() {
     let (mut session, plugins) = session();
     let (ctx, rev) = (egui::Context::default(), session.history.rev);
-    let (mut filter, mut shown) = (String::new(), ReportId::from(ReportKind::DeviceList));
-    let mut ask = |text| click(&ctx, text, egui::Modifiers::NONE, &mut |ui| reports_pane(&mut session, &plugins, &mut filter, &mut shown, ui));
+    let (mut filter, mut shown, mut section) = (String::new(), ReportId::from(ReportKind::DeviceList), String::new());
+    let mut ask = |text| click(&ctx, text, egui::Modifiers::NONE, &mut |ui| reports_pane(&mut session, &plugins, &mut filter, &mut shown, &mut section, ui));
     let (name, csv) = ask("Export CSV").csv.expect("a file");
     assert!(name.ends_with(".csv") && csv.contains("K1"), "{name}: {csv}");
     assert_eq!(ask("Insert as report page").add_page, Some(ReportKind::DeviceList.into()));
@@ -30,7 +30,7 @@ fn a_text_typed_in_the_page_properties_is_an_edit_that_stays_open() {
     session.commit(true);
     session.page = 0;
     let rev = session.history.rev;
-    let mut draw = |ui: &mut egui::Ui| page_properties_pane(&mut session, None, true, ui);
+    let mut draw = |ui: &mut egui::Ui| page_properties_pane(&mut session, None, true, None, ui);
     // The first text is the title of the pane.
     let (_, texts) = frame(&ctx, Vec::new(), &mut draw);
     assert!(texts.iter().any(|(t, _)| t == "Sheet of the test"), "{texts:?}");

@@ -101,6 +101,8 @@ pub struct TabsEnv<'a> {
     pub own_windows: bool,
     /// The tabs can be closed: there are several.
     pub closable: bool,
+    /// What of the pages may not be edited.
+    pub limits: remote_ui::PageLimits<'a>,
 }
 
 /// What the page tabs ask of the window: pages by their index (`goto`, `properties`) or id.
@@ -154,9 +156,14 @@ pub fn page_tabs(session: &Session, env: &TabsEnv<'_>, ui: &mut egui::Ui) -> Tab
                             let name = structure::page_full_name(pg);
                             let full = if pg.description.is_empty() { name } else { format!("{name}  {}", pg.description) };
                             let label = dock::truncate_label(&full, 28);
-                            let mut r = ui.add(egui::Button::selectable(Some(id) == current, RichText::new(&label).small()).sense(sense));
+                            let read_only = env.limits.read_only(id);
+                            let shown = if read_only.is_some() { format!("{label} 🔒") } else { label.clone() };
+                            let mut r = ui.add(egui::Button::selectable(Some(id) == current, RichText::new(shown).small()).sense(sense));
                             if label != full {
                                 r = r.on_hover_text(&full);
+                            }
+                            if let Some(why) = read_only {
+                                r = r.on_hover_text(why);
                             }
                             if turned && Some(id) == current {
                                 r.scroll_to_me(None);

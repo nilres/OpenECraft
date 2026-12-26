@@ -173,8 +173,8 @@ pub struct PagesEnv<'a> {
     pub area: Option<structure::WorkArea>,
     /// The page shown is scrolled into view.
     pub scroll: bool,
-    /// The shared project, whose locks the pages show.
-    pub shared: Option<&'a openecraft_core::collab::Shared>,
+    /// The locks and the working sections the pages show.
+    pub limits: remote_ui::PageLimits<'a>,
     /// The other open projects a page can be copied into.
     pub copy_targets: Vec<(u32, String)>,
     /// Pages were copied, to be pasted.
@@ -343,7 +343,7 @@ impl PageTree<'_> {
             format!("{name}   {}", pg.description)
         };
         text.append(&title, 0.0, style.clone());
-        if let Some((mark, color)) = remote_ui::page_lock_mark(self.env.shared, pg.id) {
+        if let Some((mark, color)) = remote_ui::page_lock_mark(&self.env.limits, pg.id) {
             text.append(&mark, 8.0, egui::TextFormat { color, ..style });
         }
         let sectioned = !self.prj.sections.is_empty();
@@ -361,6 +361,9 @@ impl PageTree<'_> {
             r.scroll_to_me(None);
         }
         let mut action = PageAction::None;
+        if let Some(why) = r.hovered().then(|| self.env.limits.read_only(pg.id)).flatten() {
+            r = r.on_hover_text(why);
+        }
         if r.clicked() {
             let m = ui.input(|input| input.modifiers);
             action = if m.shift || m.command { PageAction::Mark(i, m.shift) } else { PageAction::Goto(i) };
@@ -387,7 +390,7 @@ impl PageTree<'_> {
                 (Cmd::DuplicatePage, copies),
                 (Cmd::CopyPages, copies),
                 (Cmd::PastePages, self.env.can_paste),
-                (Cmd::DeletePage, self.prj.pages.len() > 1 && !pg.locked),
+                (Cmd::DeletePage, self.prj.pages.len() > 1 && !pg.locked && !self.env.limits.keeps(pg.id)),
             ];
             for (cmd, enabled) in commands {
                 if ui.add_enabled(enabled, egui::Button::new(tr(def(cmd).title))).clicked() {
@@ -418,9 +421,9 @@ impl PageTree<'_> {
                     }
                 });
             }
-            if self.env.shared.is_some() {
+            if self.env.limits.shared.is_some() {
                 ui.separator();
-                if let Some((t, release)) = remote_ui::page_lock_menu(self.env.shared, ui, pg.id) {
+                if let Some((t, release)) = remote_ui::page_lock_menu(self.env.limits.shared, ui, pg.id) {
                     action = PageAction::Lock(t, release);
                 }
             }

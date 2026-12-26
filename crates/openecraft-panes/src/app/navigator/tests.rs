@@ -67,7 +67,7 @@ fn view(name: &str) -> openecraft_core::forms::ViewDef {
 }
 
 fn env() -> PagesEnv<'static> {
-    PagesEnv { area: None, scroll: false, shared: None, copy_targets: Vec::new(), can_paste: false, hide_switched_off: false, stamp: 1 }
+    PagesEnv { area: None, scroll: false, limits: Default::default(), copy_targets: Vec::new(), can_paste: false, hide_switched_off: false, stamp: 1 }
 }
 
 #[test]

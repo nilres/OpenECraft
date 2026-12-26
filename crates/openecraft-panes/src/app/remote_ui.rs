@@ -10,10 +10,11 @@ use crate::remote::{Link, Remote};
 use crate::server_save::{Settings, State};
 use crate::session::Session;
 use egui::RichText;
-use openecraft_core::collab::{restore, valid_name, CopySource, Grant, Kept, KeptReason, ProjectMeta, ProjectRight, Right, Shared, Subject, Target};
+use openecraft_core::collab::{restore, valid_name, CopySource, Grant, Kept, KeptReason, ProjectMeta, ProjectRight, ReadOnly, Right, Shared, Subject, Target};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_parts::date_time_from_unix;
 use openecraft_i18n::{tr, tr_fmt};
+use std::sync::Arc;
 
 /// What the dialog of a server project's properties asks for.
 #[derive(Clone, Copy)]
@@ -844,13 +845,46 @@ fn access_section(remote: &mut Remote, ui: &mut egui::Ui) {
     }
 }
 
-/// Text and colour of a page's lock in the page list.
-pub fn page_lock_mark(shared: Option<&Shared>, id: u64) -> Option<(String, egui::Color32)> {
-    let sh = shared?;
-    if let Some(l) = sh.holder(Target::Page(id)) {
-        return Some((format!("🔒 {}", l.user), crate::style::lock()));
+/// What of the pages may not be edited, by their ids: those another user has locked, and what working sections keep.
+#[derive(Default)]
+pub struct PageLimits<'a> {
+    /// The shared project, whose locks the pages show.
+    pub shared: Option<&'a Shared>,
+    /// What working sections keep off the project.
+    pub sections: Vec<Arc<ReadOnly>>,
+}
+
+impl PageLimits<'_> {
+    /// The other user holding the lock of the page.
+    fn holder(&self, id: u64) -> Option<&str> {
+        Some(self.shared?.holder(Target::Page(id))?.user.as_str())
     }
-    sh.owns(Target::Page(id)).then(|| ("✏".to_string(), crate::style::ok()))
+
+    /// Why nothing may be drawn on the page because of working sections.
+    fn outside(&self, id: u64) -> Option<String> {
+        self.sections.iter().find_map(|l| l.page(id).map(String::from))
+    }
+
+    /// Why the page is read only here: another user has locked it, or working sections keep it.
+    pub fn read_only(&self, id: u64) -> Option<String> {
+        self.holder(id).map(|user| tr_fmt!("Locked by {} – read only", user)).or_else(|| self.outside(id))
+    }
+
+    /// The page may not be deleted: another user has locked it, or working sections keep something on it.
+    pub fn keeps(&self, id: u64) -> bool {
+        self.holder(id).is_some() || self.sections.iter().any(|l| l.keeps(id))
+    }
+}
+
+/// Text and colour of a page's lock in the page list; a page working sections keep is marked as a locked one.
+pub fn page_lock_mark(limits: &PageLimits<'_>, id: u64) -> Option<(String, egui::Color32)> {
+    if let Some(user) = limits.holder(id) {
+        return Some((format!("🔒 {user}"), crate::style::lock()));
+    }
+    if limits.outside(id).is_some() {
+        return Some(("🔒".to_string(), crate::style::lock()));
+    }
+    limits.shared?.owns(Target::Page(id)).then(|| ("✏".to_string(), crate::style::ok()))
 }
 
 /// Context menu entries of a page in the page list: the target to lock, or to

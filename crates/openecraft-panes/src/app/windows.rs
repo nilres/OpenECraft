@@ -806,11 +806,23 @@ pub struct ReportsOut {
     /// File name and content.
     pub csv: Option<(String, String)>,
     pub xlsx: Option<(String, Vec<u8>)>,
+    /// Why a file could not be made.
+    pub failure: Option<String>,
 }
 
-/// The Reports pane: the reports of the registry on the left, the table on the right.
+/// The table of a report for a file, limited to the working section named `section` (empty: the entire project).
+pub fn report_to_export(session: &mut Session, plugins: &openecraft_api::Plugins, kind: ReportId, section: &str) -> Result<Option<std::sync::Arc<openecraft_core::table::Table>>, String> {
+    session.analysis_now(plugins);
+    let (prj, an) = (&session.prj, &session.analysis);
+    // A section deleted meanwhile is shown as the entire project.
+    let Ok(section) = openecraft_core::working_sections::find(prj, section) else { return Ok(an.report(prj, kind)) };
+    openecraft_core::working_sections::limited_report(prj, an, &plugins.reports_of(prj), kind, section).map(|t| Some(std::sync::Arc::new(t)))
+}
+
+/// The Reports pane: the reports of the registry on the left, the table on the right. `section`: the working section
+/// the files are limited to.
 #[allow(clippy::too_many_lines)]
-pub fn reports_pane(session: &mut Session, plugins: &openecraft_api::Plugins, filter: &mut String, shown: &mut ReportId, ui: &mut egui::Ui) -> ReportsOut {
+pub fn reports_pane(session: &mut Session, plugins: &openecraft_api::Plugins, filter: &mut String, shown: &mut ReportId, section: &mut String, ui: &mut egui::Ui) -> ReportsOut {
     let mut out = ReportsOut::default();
     let mut export = None;
     let mut export_xlsx = None;
@@ -837,6 +849,10 @@ pub fn reports_pane(session: &mut Session, plugins: &openecraft_api::Plugins, fi
                 }
                 if icons::text_button(ui, Icon::Download, tr("Export Excel")).clicked() {
                     export_xlsx = Some(kind);
+                }
+                if openecraft_core::working_sections::all(&session.prj).next().is_some() {
+                    ui.label(tr("Working section")).on_hover_text(tr("The CSV and Excel files hold only the rows of this working section"));
+                    files::section_combo(ui, &session.prj, section);
                 }
                 if icons::text_button(ui, Icon::FileNew, tr("Insert as report page")).clicked() {
                     out.add_page = Some(kind);
@@ -900,17 +916,21 @@ pub fn reports_pane(session: &mut Session, plugins: &openecraft_api::Plugins, fi
         });
     });
     if let Some(kind) = export_xlsx {
-        session.analysis_now(plugins);
-        if let Some(t) = session.analysis.report(&session.prj, kind) {
-            let title = report_title(session, plugins, kind);
-            let bytes = openecraft_core::xlsx::write(&[(title.clone(), t.sheet_rows())]);
-            out.xlsx = Some((format!("{}.xlsx", title.replace(' ', "_").to_lowercase()), bytes));
+        match report_to_export(session, plugins, kind, section) {
+            Ok(Some(t)) => {
+                let title = report_title(session, plugins, kind);
+                let bytes = openecraft_core::xlsx::write(&[(title.clone(), t.sheet_rows())]);
+                out.xlsx = Some((format!("{}.xlsx", title.replace(' ', "_").to_lowercase()), bytes));
+            }
+            Ok(None) => {}
+            Err(e) => out.failure = Some(e),
         }
     }
     if let Some(kind) = export {
-        session.analysis_now(plugins);
-        if let Some(t) = session.analysis.report(&session.prj, kind) {
-            out.csv = Some((format!("{}.csv", report_title(session, plugins, kind).replace(' ', "_").to_lowercase()), t.to_csv_bom()));
+        match report_to_export(session, plugins, kind, section) {
+            Ok(Some(t)) => out.csv = Some((format!("{}.csv", report_title(session, plugins, kind).replace(' ', "_").to_lowercase()), t.to_csv_bom())),
+            Ok(None) => {}
+            Err(e) => out.failure = Some(e),
         }
     }
     out
@@ -934,9 +954,9 @@ pub struct PagePropertiesOut {
 /// the user typed or dragged is an edit that stays open (`open_page`), a click or a choice
 /// one undo step (`page_step`), both refused when the row holds another page by then.
 /// `ref_folder`: where the files of reference drawings are looked for; `grid_editable`: by the rule of the Grid size menu
-/// and `set_page --grid`.
+/// and `set_page --grid`; `read_only`: why the page may not be edited.
 #[allow(clippy::too_many_lines)]
-pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path::Path>, grid_editable: bool, ui: &mut egui::Ui) -> PagePropertiesOut {
+pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path::Path>, grid_editable: bool, read_only: Option<&str>, ui: &mut egui::Ui) -> PagePropertiesOut {
     let pi = session.page;
     let mut out = PagePropertiesOut::default();
     let mut steps = Vec::new();
@@ -964,6 +984,9 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
         let page_title = structure::page_full_name(pg);
         egui::ScrollArea::vertical().id_salt("page_properties").auto_shrink([false, false]).show(ui, |ui| {
             openecraft_ui::ui_kit::identity_header(ui, Icon::PageProperties, &page_title, &pg.kind.label(), None, |_| {});
+            if let Some(why) = read_only {
+                properties_panel::lock_note(ui, why);
+            }
             ui.add_space(6.0);
             openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::Grid::new("pgprops").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {

@@ -15,7 +15,10 @@ impl App {
                 let env = PagesEnv {
                     area: self.session.prj.structures.work_area(&self.work_area).cloned(),
                     scroll: self.scroll_nav,
-                    shared: self.remote.shared.as_ref().filter(|_| self.current == crate::projects::MAIN),
+                    limits: openecraft_panes::app::remote_ui::PageLimits {
+                        shared: self.remote.shared.as_ref().filter(|_| self.current == crate::projects::MAIN),
+                        sections: self.limits().collect(),
+                    },
                     copy_targets: self.copy_targets(),
                     can_paste: self.page_clip.is_some(),
                     hide_switched_off: self.shell.hide_switched_off,

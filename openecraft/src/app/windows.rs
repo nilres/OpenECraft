@@ -56,6 +56,9 @@ impl App {
         if out.blocks {
             self.report_blocks_ui.open = true;
         }
+        if let Some(e) = out.failure {
+            self.notify_error(ctx, tr_fmt!("Export failed: {}", e));
+        }
         if let Some((name, bytes)) = out.xlsx {
             self.export_bytes(ctx, name, ("Excel", "xlsx"), &bytes);
         }
@@ -169,6 +172,7 @@ impl App {
         self.reconnect_window(ctx);
         self.server_project_window(ctx);
         self.delete_page_window(ctx);
+        self.drawing_insert_ask(ctx);
         self.pick_folder_window(ctx);
         self.remove_layout_window(ctx);
         self.export_form_window(ctx);
@@ -629,7 +633,7 @@ impl App {
         });
         if let Some(delete) = answer {
             self.confirm_delete_page = None;
-            if delete && self.session.may_delete_page(page, self.page_held_by_other(page)) {
+            if delete && self.session.may_delete_page(page, self.page_kept(page)) {
                 self.delete_page(ctx, page);
             }
         }

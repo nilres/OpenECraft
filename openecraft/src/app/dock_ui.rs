@@ -364,7 +364,7 @@ impl App {
                 }
             }
             T::Reports => {
-                let out = super::windows::reports_pane(&mut self.session, &self.plugins, &mut self.report_filter, &mut self.report_kind, ui);
+                let out = super::windows::reports_pane(&mut self.session, &self.plugins, &mut self.report_filter, &mut self.report_kind, &mut self.report_section, ui);
                 self.reports_asked(ui.ctx(), out);
             }
             T::Tables => {
@@ -400,7 +400,8 @@ impl App {
             }
             T::PageProperties => {
                 let (folder, editable) = (self.ref_folder(), self.page_editable());
-                let out = super::windows::page_properties_pane(&mut self.session, folder.as_deref(), editable, ui);
+                let read_only = self.page_read_only(self.session.page);
+                let out = super::windows::page_properties_pane(&mut self.session, folder.as_deref(), editable, read_only.as_deref(), ui);
                 self.page_properties_asked(ui.ctx(), out);
             }
             T::Cables => {
@@ -615,13 +616,13 @@ impl App {
                     self.notify_ok(&ctx, n);
                 }
                 if let Some(target) = out.switch {
-                    if let Err(e) = self.switch_branch(target.as_deref()) {
+                    if let Err(e) = self.switch_branch(&ctx, target.as_deref()) {
                         self.notify_error(&ctx, e);
                     }
                 }
                 // The review compares the branch shown with its start.
                 if let Some(name) = out.review {
-                    let shown = if self.session.branch_name() == Some(name.as_str()) { Ok(()) } else { self.switch_branch(Some(&name)) };
+                    let shown = if self.session.branch_name() == Some(name.as_str()) { Ok(()) } else { self.switch_branch(&ctx, Some(&name)) };
                     match shown.and_then(|()| self.session.read_branch(&name)) {
                         Ok(b) => {
                             self.compare_ui.set_kept(openecraft_i18n::tr_fmt!("Start of the branch {}", name), b.base);
@@ -807,15 +808,26 @@ impl App {
                     self.goto(page, id);
                 }
             }
+            T::WorkingSections => {
+                let view_only = self.view_only();
+                super::working_sections_ui::working_sections_pane(&mut self.session, &mut self.working_sections_ui, &self.plugins, self.current, view_only, ui);
+            }
             T::ReportBlocks => {
                 let reports = super::windows::report_list(&self.session, "");
-                let out = super::report_blocks_ui::report_blocks_pane(&mut self.session, &mut self.report_blocks_ui, &reports, ui);
+                let stale = self.session.outdated_blocks(&self.plugins);
+                let out = super::report_blocks_ui::report_blocks_pane(&mut self.session, &mut self.report_blocks_ui, &reports, &stale, ui);
                 let ctx = ui.ctx().clone();
                 let notice = out.notice.or_else(|| out.generate.map(|i| self.generate_report_block(i))).or_else(|| out.generate_level.as_ref().map(|l| self.generate_report_level(l)));
                 match notice {
                     Some(Ok(msg)) => self.notify(&ctx, msg),
                     Some(Err(e)) => self.notify_error(&ctx, e),
                     None => {}
+                }
+                if let Some(Err(e)) = out.freeze.map(|(i, frozen)| self.freeze_report_block(i, frozen)) {
+                    self.notify_error(&ctx, e);
+                }
+                if let Some(Err(e)) = out.follow.map(|(i, auto)| self.follow_report_block(i, auto)) {
+                    self.notify_error(&ctx, e);
                 }
                 if out.generate_all {
                     self.generate_report_blocks(&ctx);
@@ -848,7 +860,9 @@ impl App {
                 }
             }
             T::Plugins => {
-                super::plugins_ui::plugins_pane(&mut self.session, &mut self.plugins, &mut self.plugins_ui, ui);
+                if super::plugins_ui::plugins_pane(&mut self.session, &mut self.plugins, &mut self.plugins_ui, ui) {
+                    self.io.open(ui.ctx(), crate::io::Purpose::Plugin);
+                }
                 self.tell_trust_error(ui.ctx());
             }
             T::PluginCommands => {
@@ -945,23 +959,25 @@ impl App {
     /// The page being edited, with the page tabs above it.
     pub(super) fn page_pane(&mut self, ui: &mut egui::Ui, idx: &Index) {
         let ctx = ui.ctx().clone();
-        let env = TabsEnv { tabs: &self.ordered_page_tabs(), project: self.current, frozen: self.page_frozen(), own_windows: self.own_windows, closable: self.page_tabs.len() > 1 };
+        let env = TabsEnv { tabs: &self.ordered_page_tabs(), project: self.current, frozen: self.page_frozen(), own_windows: self.own_windows, closable: self.page_tabs.len() > 1, limits: self.page_limits() };
         let tabs = page_tabs(&self.session, &env, ui);
         self.page_tabs_asked(&ctx, tabs);
         let page = self.session.page;
         let locked_by = self.page_locked_by();
-        self.editor.read_only = locked_by.is_some() || self.view_only();
+        let outside = self.page_outside(page);
+        self.editor.read_only = locked_by.is_some() || self.view_only() || outside.is_some();
         self.editor.read_only_reason = match locked_by {
             Some(user) => tr_fmt!("Locked by {} on the project server – read only", user),
             None if self.remote.viewer() => tr("You may only view this project.").to_string(),
             None if self.edited_in_another_tab() => tr("Another tab of the browser edits this project – read only").to_string(),
-            None => String::new(),
+            None => outside.unwrap_or_default(),
         };
         self.editor.review_selected = self.review_ui.selected;
         self.editor.full_crosshair = self.shell.full_crosshair;
         self.editor.dynamic.on = self.shell.dynamic_input;
         self.editor.show_switched_off = !self.shell.hide_switched_off;
         self.simulation_on_page(page);
+        self.drag_objects_to_project(&ctx);
         let (out, failure) = page_pane(&mut self.session, &mut self.editor, &mut self.page_copy, idx, ui);
         if let Some(e) = failure {
             self.notify_failure(&ctx, tr("The change could not be made an undo step and was not made"), e);
@@ -1038,8 +1054,8 @@ impl App {
             ctx.request_repaint();
             return;
         }
-        // Not on a page another user has locked meanwhile.
-        let locked: BTreeSet<u64> = (0..self.session.prj.pages.len()).filter(|i| self.page_holder(*i).is_some()).flat_map(|i| self.session.prj.pages[i].symbols.iter().map(|s| s.id)).collect();
+        // Not on a page that is read only meanwhile.
+        let locked: BTreeSet<u64> = (0..self.session.prj.pages.len()).filter(|i| self.page_read_only(*i).is_some()).flat_map(|i| self.session.prj.pages[i].symbols.iter().map(|s| s.id)).collect();
         let owners = self.editor.texts_left() - &locked;
         if drop_given_texts(&mut self.session, &owners) {
             self.editor.end_texts_left();

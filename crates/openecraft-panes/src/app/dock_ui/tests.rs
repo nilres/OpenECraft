@@ -11,7 +11,7 @@ fn session() -> Session {
 fn a_page_tab_asks_the_window_to_turn_the_page() {
     let session = session();
     let ctx = egui::Context::default();
-    let env = TabsEnv { tabs: &[1, 3], project: crate::projects::MAIN, frozen: false, own_windows: false, closable: true };
+    let env = TabsEnv { tabs: &[1, 3], project: crate::projects::MAIN, frozen: false, own_windows: false, closable: true, limits: Default::default() };
     let out = click(&ctx, "Sheet 3", egui::Modifiers::NONE, &mut |ui| page_tabs(&session, &env, ui));
     assert_eq!((out.goto, out.close, out.new_page, out.freeze), (Some(2), None, false, false));
     let (_, texts) = frame(&ctx, Vec::new(), &mut |ui| page_tabs(&session, &env, ui));
