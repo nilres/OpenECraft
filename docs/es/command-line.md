@@ -110,7 +110,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   copia completa también `history/`. La copia de un archivo comprimido lleva la fecha de
   hoy y conserva el PDF del original; su comentario dice que es una copia (de qué
   alcance, del archivo comprimido de qué día), seguido del comentario del original. No se
-  sobrescribe nada.
+  sobrescribe nada. Un enlace (un enlace simbólico, una unión en Windows) en `models/`,
+  `library/` o `history/` solo se incluye cuando lleva a un archivo que la copia toma de
+  todos modos de estas carpetas: un enlace a una carpeta, fuera de la carpeta de proyecto
+  o a nada se omite, y la respuesta lo nombra en `left_out`. Lo mismo vale para un archivo
+  comprimido.
 - **Nombres de archivos a partir de un nombre de proyecto**: el nombre de un proyecto
   (`new_project`, `set_project_info`) puede contener cualquier carácter. Un archivo o una
   carpeta nombrados según un proyecto (Guardar como, exportaciones, el almacén, carpetas
@@ -317,7 +321,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   lugares con contenido distinto: un esquema de marcado en `project.json`, un conjunto de
   reglas en `data/electrical.json` o un formulario de informe o una definición de informe en `data/forms.json`, junto
   a su archivo en `library/general/<kind>/`. El mensaje nombra ambos archivos; elimine la
-  copia del registro o hágala igual al archivo y haga un commit. Si hay
+  copia del registro o hágala igual al archivo y haga un commit. Un proyecto tampoco
+  se abre ni se guarda cuando uno de sus archivos (el archivo `.oecproj`, `project.json`,
+  un archivo de `pages`, `data` o `library`) o una de estas carpetas es un enlace (un
+  enlace simbólico, una unión en Windows) que lleva fuera de la carpeta del proyecto: lo
+  que hay allí entraría en los archivos comprimidos, las copias y las exportaciones. El
+  mensaje nombra el enlace; ponga en su lugar el archivo o la carpeta. Para tener un
+  proyecto en otra unidad, mueva allí toda su carpeta y cree un enlace a ella. Un enlace a
+  un archivo de la carpeta del proyecto se sigue. Lo mismo vale para un proyecto dividido
+  (`.oecp`) y para el origen de `sync_library`. Si hay
   archivos cambiados desde que esta aplicación escribió la carpeta por última vez (una
   fusión, un pull), la respuesta de `open_project`, de `save_project` que los ha leído y de
   un comando ejecutado con `--project` los enumera (`changed_files`) y contiene la
@@ -329,6 +341,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   la copia hecha cuando otra versión (una actualización o una vuelta atrás) o la primera
   versión con copias cambia el proyecto se guarda siete días. Una carpeta de más de 1 GB no
   recibe copia. Se abre como cualquier archivo comprimido (`open_project`). Las versiones publicadas (compiladas con un ID de compilación, `OPENECRAFT_BUILD_ID`) guardan también el proyecto leído en `.cache/` (un archivo por usuario) al abrir una carpeta para editarla y al escribirla entera (`save_project` de la línea de comandos, una conversión en el sitio), para que la siguiente apertura de una carpeta sin cambios desde entonces sea más rápida. El editor lo guarda junto a su ventana, de modo que ni la apertura ni un cambio lo esperan: tras los cambios escritos en la carpeta como mucho una vez por minuto y al cerrarse, siempre el proyecto tal como lo contienen los archivos, nunca un cambio aún no escrito; también lee una carpeta junto a su ventana. La primera apertura tras un git checkout o pull, o tras cambios que el editor no guardó, solo lee los archivos cambiados desde entonces (todos los archivos salvo las páginas cuando cambió uno de los demás) y los guarda de nuevo. La apertura de un formato anterior y una herramienta que solo lee una carpeta (la gestión de proyectos, `show_file`, `find_device`, un proyecto leído de una carpeta para una comparación, una plantilla de proyecto o un subproyecto, una conversión a otro archivo) no guardan nada; una exportación trabaja sobre el proyecto abierto, cuya apertura guarda uno. Los archivos de caché de otros usuarios que no se han escrito en 30 días se eliminan. Esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad.
+- **Reparar una carpeta de proyecto:** `repair_project --path plant` muestra cómo reparar una
+  carpeta que no se abre: cada archivo dañado, ausente o con los dos lados de un conflicto de
+  fusión de git se toma de `backup.oecz`, y se vuelven a hacer los cambios posteriores a la
+  copia de seguridad que contiene `history/` (`source`: `backup`, `history` o `lost`).
+  `as_saved` indica si el archivo reparado es el último que escribió OpenECraft (`false`:
+  faltan cambios posteriores; `null`: no se sabe), y `notes` nombra lo que no se pudo
+  recuperar. `--apply` copia los archivos dañados junto a la carpeta
+  (`<folder>.damaged-<date>.bak`) y escribe los reparados; los demás archivos se quedan como
+  están, también si son más recientes que la copia. Solo el dibujo de una página perdida pasa a
+  las copias, y el índice ya no nombra esa página. Sin copia de seguridad, con una dañada o
+  con la de otro proyecto, el comando se niega.
 - **Historial de una carpeta de proyecto:** `project_history` lista las operaciones
   guardadas en `history/` en el orden en que se hicieron, cada cambio con su hora (UTC),
   cliente, sesión, interfaz, autor, comando y operaciones (una operación pequeña entera,
@@ -341,7 +364,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   coincidieron. `broken` nombra los segmentos que faltan, se cambiaron después de que
   otro los siguiera o no se pueden leer, y `check` avisa de ellos. El punto de acceso MCP
   del editor también lo ofrece. Un archivo comprimido (`archive_project`) contiene
-  `history/`; `--no_history` lo omite, por ejemplo para un cliente. `clean_history --before
+  `history/`; `--no_history` lo omite, por ejemplo para un cliente. Los enlaces omitidos se nombran en `left_out`, como en una copia. `clean_history --before
   2026-12-03` lista las operaciones de los días anteriores a ese, y `--dry_run false` las
   elimina: ya no se pueden consultar ni deshacer, `check` sigue aceptando el historial, y
   `project_history` indica el día en `cleaned_before`. Las revisiones de los elementos de
@@ -403,6 +426,25 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 
   `openecraft-cli setup_git` (en la carpeta del proyecto, o `--path <folder>`) configura ambos, y `core.longpaths`, por usted.
 
+  **Pull requests en GitHub:** `openecraft-cli setup_git --workflow` en la carpeta del proyecto escribe también
+  `.github/workflows/openecraft.yml` en el repositorio; confirme ese archivo. En cada pull request, el flujo de
+  trabajo comprueba los archivos fusionados (`check_files`: un archivo dañado o fusionado a medias lo hace fallar)
+  y el proyecto (`check --fail_on error`), y dibuja las páginas que se ven distintas. El resumen de la ejecución y
+  un comentario en la pull request enumeran esas páginas y enlazan a sus imágenes, una página para el navegador que se
+  conserva con la ejecución mientras existan sus artefactos. El comentario nombra el commit que muestra: una
+  ejecución que falla antes de dibujar las páginas (un archivo dañado) deja el comentario de la anterior. Una pull request de un fork o de Dependabot, cuyo
+  token solo lee, recibe el resumen sin el comentario. GitHub no inicia ninguna ejecución mientras la pull request
+  esté en conflicto con su base. El flujo de trabajo descarga la versión de OpenECraft que lo escribió (`VERSION`
+  en el archivo; auméntela cuando edite el proyecto con una más reciente, e indique una que exista si el archivo lo
+  escribió un programa compilado desde el código fuente). Comprueba un solo proyecto (`PROJECT`): para un segundo en el
+  repositorio, copie el archivo con otro nombre de archivo y otro `name`. Un flujo de trabajo ya existente nunca se
+  reemplaza.
+  Las páginas vienen de `openecraft-cli --project P.oecproj changed_pages --since origin/main`, que compara cada
+  página tal como se dibuja, de modo que también cuenta un dispositivo o un cajetín modificado, y el
+  archivo incrustado en una página de documento. Una página que no se puede dibujar aparece con el motivo en lugar de
+  su imagen;
+  `--output <folder>` escribe `pages.html` con las imágenes y `changes.md` con la lista.
+
   Donde ambos lados han cambiado el mismo valor, el archivo conserva el valor de la rama
   actual, el comando nombra los lugares y git marca el archivo como en conflicto: abra el
   proyecto, ponga lo que sea correcto y haga `git add` del archivo. Las primeras líneas
@@ -445,6 +487,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   los demás clones del proyecto en este ordenador toman un número propio la próxima vez
   que se abren (un número por sesión abierta llegará en una solicitud de cambios
   posterior de 3.28).
+- **Comprobación antes de una fusión**: `openecraft-cli merge_check --path plant --theirs origin/main` (también por MCP;
+  predeterminado: la rama upstream) lista lo que los archivos de la carpeta, o la revisión de `--ours`, y la otra
+  revisión tocaron ambos desde su base de fusión: propiedades y objetos editados en ambos lados, objetos que un lado
+  eliminó y el otro cambió, colisiones de números de cliente y formatos de archivo distintos, y las designaciones,
+  números de hilo y números de página que la fusión pone en objetos distintos, lo que el controlador de fusión no ve.
+  Cada resultado tiene su archivo, su lugar, el nombre del objeto y un texto; `conflict` dice que el controlador de
+  fusión falla ahí. Una designación cuenta como dada automáticamente cuando el historial de la carpeta de proyecto
+  (`history/`) lo dice desde la base de fusión, si no como escrita. El comando solo lee: la carpeta, el índice de git y
+  las ramas quedan como están. Mientras haya una fusión en curso en la carpeta, o tras un guardado interrumpido del
+  proyecto, necesita `--ours`. Un archivo que no se puede leer en un lado aparece como `refused`, y entonces no se
+  comparan números (`numbers_compared`).
 - **Herramientas de archivos** para archivos editados a mano o por un agente, en la línea
   de comandos y por MCP: `fmt` escribe cada archivo de una carpeta de proyecto o de un
   proyecto dividido (`--path`: el índice, `pages/`, `data/` y `library/`), o los archivos
