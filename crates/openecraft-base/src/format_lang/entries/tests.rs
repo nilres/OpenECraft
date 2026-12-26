@@ -48,6 +48,10 @@ fn what_is_wrong_with_a_list_is_said_where_it_is() {
     assert_eq!(e("each p in target\nkey: name\na: p").message, "The key reads nothing that is counted, such as p.name");
     assert_eq!(e("each p in target\na:\nb: p").message, "a has no expression");
     assert!(e("each p of target\na: p").message.contains("each"));
+    // `each` alone on its line: a list to `is_list`, but nothing is counted.
+    for text in ["each\nkey: 3", "each\nx: 3", "each\neach p in target\na: p"] {
+        assert!(is_list(text) && e(text).message.contains("each"), "{text}");
+    }
     let text = "each p in target\na: p +";
     assert!(e(text).span.start >= 17, "{:?}", e(text));
     assert!(parse_list("each a in x\neach b in x\neach c in x\neach d in x\neach f in x\nt: a").is_err());

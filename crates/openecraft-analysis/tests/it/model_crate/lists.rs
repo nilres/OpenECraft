@@ -231,6 +231,18 @@ fn all_entries_are_placed_at_once_and_again_only_what_is_missing() {
     assert!((b.y - a.y - 5.0).abs() < 1e-3 && a.x == b.x && c.y == a.y && c.x > a.x + 4.0);
     s.props.retain(|p| p.key != "user.io[2].address");
     assert_eq!(props::place_list(&prj, pi, &mut s, "user.io", &parts, 5.0), Ok(1));
+    let near = |a: openecraft_core::geom::P, b: openecraft_core::geom::P| (a.x - b.x).abs() < 1e-3 && (a.y - b.y).abs() < 1e-3;
+    assert!(near(at(&s, "user.io[2].address"), b), "back in its row and column");
+    // The last entry, as when a point was added: below the one before it.
+    let last = format!("user.io[{n}].");
+    let was = at(&s, &format!("{last}address"));
+    s.props.retain(|p| !p.key.starts_with(&last));
+    assert_eq!(props::place_list(&prj, pi, &mut s, "user.io", &parts, 5.0), Ok(2));
+    assert!(near(at(&s, &format!("{last}address")), was));
+    // A part more is a column beside the others, in their rows.
+    assert_eq!(props::place_list(&prj, pi, &mut s, "user.io", &[], 5.0), Ok(n));
+    let more = at(&s, "user.io[2].location");
+    assert!((more.y - b.y).abs() < 1e-3 && more.x > c.x + 4.0);
     assert!(props::place_list(&prj, pi, &mut s, "user.io", &["other".to_string()], 5.0).is_err());
     assert_eq!(props::lists_at(&prj, pi, &s).len(), 1);
 }

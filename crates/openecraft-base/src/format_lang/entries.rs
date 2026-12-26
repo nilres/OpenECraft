@@ -138,7 +138,9 @@ pub fn parse_list(source: &str) -> Result<ListFormat, FormatError> {
     let tokens = lex_with(source, Dialect::Format)?;
     let found = statements(source, &tokens);
     let whole = Span { start: 0, end: source.len() };
-    if let Some(t) = tokens.first().filter(|t| found.first().is_none_or(|s| s.name.start > tokens.get(1).map_or(t.span.start, |n| n.span.start))) {
+    // The first statement is an `each` at the very beginning: everything below counts on one.
+    let begins = matches!(found.first(), Some(Statement { head: Head::Each(_), body, .. }) if body.start == 3);
+    if let Some(t) = tokens.first().filter(|_| !begins) {
         return Err(error(t.span, tr_fmt!("Syntax error in the formula at {}", t.tok.describe())));
     }
     let mut list = ListFormat { levels: Vec::new(), parts: Vec::new() };
