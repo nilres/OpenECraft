@@ -209,9 +209,17 @@ sonst auf diesem Computer (Credential Helper, SSH-Agent); nichts fragt in einem 
 Server, der nicht antwortet.
 
 Ein Merge mit Konflikten bleibt im Gang: Das Fenster listet die Dateien, die vorerst die Seite Ihres Zweigs behalten, und Ihre
-Änderungen werden aufbewahrt, aber nicht in die Dateien geschrieben. *Merge zurücknehmen* setzt die Dateien und den Zweig auf
-den Stand davor zurück; oder schließen Sie den Merge mit git ab, und Ihre Änderungen kommen in den nächsten Commit. Ein Merge, der
-außerhalb des Fensters gestartet wurde, hält nichts zurück. Bei einem geteilten Projekt geht der Pull genauso; hat ein
+Änderungen werden aufbewahrt, aber nicht in die Dateien geschrieben. Für jeden Wert, den beide
+Seiten geändert haben, zeigt es das Objekt, die Eigenschaft, den Wert davor und die beider Zweige: Wählen Sie jeweils eine Seite,
+dann schreibt *Merge abschließen* die Dateien, prüft das Projekt und macht den Commit. Was nur eine Seite geändert hat, wird ohne
+Frage zusammengeführt. Bei einer Seite oder einem Objekt, das der eine Zweig gelöscht und der andere geändert hat, wählen Sie, ob es
+bleibt: Seine Eigenschaftswerte, die Daten seines Betriebsmittels und seine Struktur kommen mit ihm zurück. Haben beide Seiten ein Kennzeichen oder eine Nummer verschiedenen Objekten gegeben, zeigt das Fenster zuerst, was
+daraus wird oder warum es bleibt. Eine Datei, die nicht zum Projekt gehört, bleibt git überlassen (`git add`) und muss zuerst gelöst
+werden; die gewählten Seiten bleiben. Ein Hook, der den Commit ablehnt, ändert nichts, und Ihre Wahl bleibt. *Merge zurücknehmen* setzt die Dateien und den Zweig
+auf den Stand davor zurück, auch nach einer Wahl; oder schließen Sie den Merge mit git ab, und Ihre Änderungen kommen in den nächsten
+Commit. Auch ein Projekt, das Sie während eines Merge öffnen, hält Ihre Änderungen zurück; eines mit Konfliktmarken von git in den Dateien
+lässt sich aber nicht öffnen: Nehmen Sie diesen Merge mit `git merge --abort` zurück. Ein Merge, der außerhalb des Fensters gestartet
+wurde, während das Projekt offen ist, hält nichts zurück. Ein Rebase oder Cherry-Pick bleibt git überlassen. Bei einem geteilten Projekt geht der Pull genauso; hat ein
 anderes Programm den Projektordner geöffnet, machen Sie den Pull dort. Ein Pull, der Dateien eines anderen im Editor
 geöffneten Projekts ändert, wird abgelehnt: Schließen Sie zuerst dieses Projekt.
 
@@ -224,10 +232,21 @@ wiederholt. Der Wechsel wird auch abgelehnt, wenn der andere Zweig das Projekt n
 anderen im Editor geöffneten Projekts ändert oder solange ein anderes
 Programm am Projekt arbeitet. *Löschen* entfernt nur einen Zweig, dessen Commits zusammengeführt sind, und lässt den beim Remote.
 
+*Arbeitsverzeichnisse für Agenten* im Fenster gibt einem KI-Agenten einen Zweig in einem eigenen Ordner, während Ihr Projekt
+geöffnet bleibt, wie es ist. *Arbeitsverzeichnis erstellen* legt den Zweig vom ausgecheckten Commit in einem neuen Ordner neben dem
+Repository an; nicht committete Änderungen bleiben bei Ihnen. *Ordner kopieren* kopiert den Ordner des Projekts dort: Geben Sie ihn
+dem MCP-Server des Agenten als `OPENECRAFT_MCP_ROOT` ([Kommandozeile](../command-line.md)). Jedes Arbeitsverzeichnis legt seine
+Objekte unter einer eigenen Client-Nummer an, sodass beim Zusammenführen des Zweigs nichts doppelt nummeriert ist. *Entfernen*
+löscht den Ordner und behält den Zweig und wird abgelehnt, solange der Ordner nicht committete Änderungen, nicht in die Dateien
+geschriebene Bearbeitungen oder von git ignorierte Dateien hat oder ein Programm das Projekt dort geöffnet hat.
+Ein geteiltes Projekt hat keine Sperre: Ob ein anderes Programm dort eines geöffnet hat, lässt sich nicht feststellen; schließen
+Sie es dort zuerst.
+
 Das Fenster verwendet das auf dem Computer installierte git und sagt es, wenn keines da ist. Die Einstellungen und Hooks
 eines Repositorys können Programme nennen, und ein Ordner von jemand anderem kann sie mitbringen. Das Fenster startet
 keines davon, bevor Sie es erlauben: Es listet sie vor der Einrichtung und vor einem Commit auf, und statt des Zustands dort, wo git eines
 bräuchte, um die Änderungen zu lesen (einen Filter). Auch ein Remote in einem Ordner, etwa einem freigegebenen, wird
 aufgelistet: git führt dessen Hooks auf Ihrem Computer aus. *Diese Programme erlauben* wird auf diesem Computer für dieses
-Repository gespeichert, und Sie werden erneut gefragt, wenn sie sich ändern. Derselbe Zustand für
+Repository gespeichert, und Sie werden erneut gefragt, wenn sie sich ändern. Liegen die Hooks unter den Dateien des
+Repositorys und bringt ein Pull andere, fragt das Fenster, bevor einer davon läuft, und übernimmt nichts, bis Sie sie erlauben. Derselbe Zustand für
 Skripte und KI-Agenten: `git_status` ([Kommandozeile](../command-line.md)).

@@ -14,7 +14,7 @@ fn rust_files(dir: &Path) -> Vec<PathBuf> {
     out
 }
 
-/// The split project folder is reached through `store` (`ProjectStore`, `store::split_folder`):
+/// The split project folder is reached through `store` (`ProjectStore`, `FolderStore`):
 /// only `store` itself and `storage` name the folder module, so storage logic outside fails here.
 #[test]
 fn the_storage_folder_module_is_named_only_inside_store() {
@@ -28,42 +28,7 @@ fn the_storage_folder_module_is_named_only_inside_store() {
             found.push(file.display().to_string());
         }
     }
-    assert!(found.is_empty(), "use store::split_folder instead of the storage folder module in:\n{}", found.join("\n"));
-}
-
-/// Files that still call the folder functions through the `store::split_folder` facade:
-/// `is_index` and `place` (paths) and `Tracked` / `open_tracked`. Everything else goes through
-/// `FolderStore`, which counts the changes of other programs; the editor's session and window
-/// follow (roadmap 3.2). This list may only shrink.
-const SPLIT_FOLDER_CALLERS: &[&str] = &[
-    // split `.oecp` save and open with `Tracked` foreign tracking (the editor-neutral session)
-    "crates/openecraft-session/src/session.rs",
-    // tests of the split `.oecp` foreign tracking of the session
-    "crates/openecraft-session/src/session/tests.rs",
-    // split `.oecp` open through `open_tracked` (foreign tracking)
-    "openecraft/src/app.rs",
-    // opens a split `.oecp` through `open_tracked`; `place` for the manifest of a new project folder
-    "openecraft/src/app/files.rs",
-];
-
-#[test]
-fn the_split_folder_facade_is_used_only_by_the_pinned_callers() {
-    let needle = format!("{}{}", "split", "_folder");
-    let mut found = Vec::new();
-    for file in all_rust_files() {
-        let name = display(&file);
-        if name.starts_with("crates/openecraft-core/src/store") || name == "openecraft/src/conventions/tests.rs" || SPLIT_FOLDER_CALLERS.contains(&name.as_str()) {
-            continue;
-        }
-        let text = std::fs::read_to_string(&file).unwrap();
-        if text.lines().any(|l| !l.trim_start().starts_with("//") && l.contains(&needle)) {
-            found.push(name);
-        }
-    }
-    assert_pins_in_use(SPLIT_FOLDER_CALLERS, |text| text.lines().any(|l| !l.trim_start().starts_with("//") && l.contains(&needle)));
-    assert!(found.is_empty(), "load and save through ProjectStore (FolderStore) instead of store::split_folder in:
-{}", found.join("
-"));
+    assert!(found.is_empty(), "use store::FolderStore instead of the storage folder module in:\n{}", found.join("\n"));
 }
 
 /// Plan 3.6: the title blocks are read through the standards of the project (`forms::find`, `forms::names`,
@@ -74,6 +39,7 @@ const GENERAL_TITLE_BLOCKS: &[&str] = &[
     "crates/openecraft-core/src/forms.rs",
     "crates/openecraft-core/src/storage/library.rs",
     "crates/openecraft-core/src/transfer.rs",
+    "crates/openecraft-core/src/unused_items.rs",
     "crates/openecraft-epr/src/epr/convert.rs",
     "crates/openecraft-model/src/identity.rs",
     "crates/openecraft-model/src/model/standards.rs",
@@ -102,6 +68,7 @@ const GENERAL_REPORT_FORMS: &[&str] = &[
     "crates/openecraft-core/src/forms.rs",
     "crates/openecraft-core/src/storage/library.rs",
     "crates/openecraft-core/src/transfer.rs",
+    "crates/openecraft-core/src/unused_items.rs",
     "crates/openecraft-model/src/identity.rs",
     "crates/openecraft-model/src/model/standards.rs",
     "crates/openecraft-model/src/schema.rs",
@@ -130,6 +97,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
     "crates/openecraft-api/src/builtin/wiring.rs",
     "crates/openecraft-core/src/storage/library.rs",
     "crates/openecraft-core/src/storage/merge.rs",
+    "crates/openecraft-core/src/unused_items.rs",
     "crates/openecraft-design/src/interchange.rs",
     "crates/openecraft-model/src/identity.rs",
     "crates/openecraft-model/src/model/standards.rs",
@@ -598,6 +566,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("arrange", &["geom", "model", "ops", "routing", "symlib"]),
     ("search", &["model", "properties", "schema", "symbols"]),
     ("unplaced", &["model", "parts", "plc", "plc_hw", "symbols"]),
+    ("unused_items", &["block_format", "forms", "frame", "functions", "marking", "model", "preplanning", "properties"]),
     ("mounting", &["model"]),
     ("wirenum", &["frame", "model", "netlist"]),
     ("changes", &["engine", "model", "options"]),

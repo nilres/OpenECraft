@@ -15,6 +15,9 @@ the installers, the Docker images, CI and releases.
   (`Editor::ui` and egui's tessellation; pan, zoom, drag and two scales) on a page of the 1,000-page
   project and exits with an error over a limit (`-- 5000`, `-- big`: the page of 100,000 entities,
   `-- all`); CI's job `bench` runs the 1,000-page one, `bench.yml` all three nightly
+- 3D view budgets: `cargo bench -p openecraft-canvas --bench view3d` measures the 3D view of the panel
+  layout of 500 pages (scene build, orbit, picking, clicks) and exits with an error over a limit
+  (`-- 2000`: of another number of pages, only reported); CI's job `bench` runs the 500 pages
 - `cargo bench -p openecraft-analysis --bench reads` measures what the declared reads of the checks and reports
   cost and save on the 2,000-page project (first run, and again after an edit of what they do not read); no limits
 - `cargo bench -p openecraft-core --bench storage -- 500 2000 5000` measures the project files on disk

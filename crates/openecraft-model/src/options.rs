@@ -629,14 +629,17 @@ pub fn restore_lost(prj: &mut Project, page: u64, ids: &[u64]) -> Result<usize, 
     let mut next = at + 1;
     for p in back {
         match p.item {
-            Item::Page(mut pg) => {
+            Item::Page(pg) => {
                 // It is another state of a page that is there: a free name, also among other structures.
                 let taken: HashSet<&str> = prj.whole_pages().map(|x| x.name.as_str()).collect();
-                if taken.contains(pg.name.as_str()) {
-                    let free = (2..).map(|k| format!("{}.{k}", pg.name)).find(|n| !taken.contains(n.as_str()));
-                    pg.name = free.unwrap_or_default();
-                }
+                let free = match taken.contains(pg.name.as_str()) {
+                    true => (2..).map(|k| format!("{}.{k}", pg.name)).find(|n| !taken.contains(n.as_str())),
+                    false => None,
+                };
                 prj.pages.insert(next, *pg);
+                if let Some(name) = free {
+                    prj.give_page_number(next, name);
+                }
                 next += 1;
             }
             item => prj.pages[at].switched_off.push(SwitchedOff { index: p.index, item }),
@@ -1047,12 +1050,16 @@ fn renew(prj: &mut Project, item: &mut Item) {
             let off: Vec<u64> = pg.switched_off.iter().map(|s| s.item.id()).collect();
             pg.switch_all_on();
             let mut off_now = BTreeSet::new();
+            let mut new = HashMap::new();
             item_ids_mut(pg, |id| {
                 let old = std::mem::replace(id, prj.new_id());
+                new.insert(old, *id);
                 if off.contains(&old) {
                     off_now.insert(*id);
                 }
             });
+            let new = |id: u64| new.get(&id).copied().unwrap_or(id);
+            pg.moved_lines.iter_mut().for_each(|l| (l.wire, l.symbol) = (new(l.wire), new(l.symbol)));
             settle_page(pg, &off_now);
         }
         Item::Symbol(x) => x.id = prj.new_id(),

@@ -184,8 +184,15 @@ push of a branch sets its upstream branch, and with several remotes you choose o
 this computer (a credential helper, an SSH agent); nothing asks in a terminal, and *Cancel* ends a server that does not answer.
 
 A merge with conflicts stays under way: the pane lists the files, which keep the side of your branch for now, and your edits
-are kept but not written to the files. *Take the merge back* puts the files and the branch back as they were; or finish the
-merge with git, and your edits go with the next commit. A merge started outside the window holds nothing back. A split project is pulled the same way; when another program has the project folder open, pull there.
+are kept but not written to the files. For each value both sides changed it shows the object, the property, the value before
+and those of both branches: take a side for each, then *Finish the merge* writes the files, checks the project and commits. What
+only one side changed is merged without a question. For a page or an object that one side deleted and the other changed you
+choose whether it stays: its property values, the data of its device and its structure come back with it. When both sides gave one tag or number to different objects, the pane shows first what each becomes
+or why it stays. A file that is not of the project is left to git (`git add`) and has to be resolved first; the sides you took stay. A hook that refuses
+the commit changes nothing, and your choices stay. *Take the merge back* puts the files and the branch back as they were, also
+after choices; or finish the merge with git, and your edits go with the next commit. A project you open during a merge keeps your
+edits back too, but one with git's conflict marks in its files does not open: take that merge back with `git merge --abort`. A merge
+started outside the window while the project is open holds nothing back. A rebase or cherry-pick is left to git. A split project is pulled the same way; when another program has the project folder open, pull there.
 A pull that changes files of another project open in the editor is refused: close that project first.
 
 *Branches of the repository* in the pane (or *Git branches* next to *Git*) lists the git branches. *Create branch* makes one from
@@ -196,10 +203,20 @@ edit while git works is made again on the new branch. The switch is refused, too
 at the same place, when it changes files of another project open in the editor, or while another program works on the project. *Delete* removes only a branch whose commits are merged, and
 leaves the one at the remote.
 
+*Work trees for agents* in the pane gives an AI agent a branch in a folder of its own, while your project stays open as it is.
+*Create work tree* makes the branch from the commit checked out in a new folder beside the repository; changes not committed stay
+with you. *Copy folder* copies the folder of the project there: give it to the agent's MCP server as `OPENECRAFT_MCP_ROOT`
+([command line](../command-line.md)). Each work tree creates its objects under a client number of its own, so nothing is
+numbered twice when the branch is merged. *Remove* deletes the folder and keeps the branch, and is refused while the folder has
+changes not committed, edits not written to its files, files git ignores, or a program that has the project open. A split project has no
+lock: whether another program has one open there cannot be told, so close it there first.
+
 The pane uses the git installed on the computer and says so when there is none. The settings and hooks of a repository can
 name programs, and a folder from someone else can bring them along. The pane runs none of them before you allow it: it
 lists them before the set-up and a commit, and instead of the state where git would need one to read the changes (a filter).
 A remote in a folder, also a shared one, is listed too: git runs its hooks on your computer.
 *Allow these programs* is remembered on this computer for this repository, and you are asked again when they change.
+When the hooks lie among the files of the repository and a pull brings others, the pane asks before one of them runs, and pulls
+nothing until you allow them.
 The same state for scripts and AI agents: `git_status`
 ([command line](../command-line.md)).
