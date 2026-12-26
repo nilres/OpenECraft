@@ -491,7 +491,7 @@ fn result(done: &Done, ui: &mut egui::Ui) {
         let text = match hook.state {
             HookState::Written | HookState::Kept { calls: true } => continue,
             HookState::Kept { calls: false } => tr_fmt!("The hook {} of the repository was kept. Add this line to it:", hook.name),
-            HookState::Outside => tr_fmt!("Git takes the hooks from a folder outside the repository (core.hooksPath), where nothing is written. Add this line to the hook {} there:", hook.name),
+            HookState::Outside => tr_fmt!("Git takes the hooks from another folder than its own (core.hooksPath), where nothing is written. Add this line to the hook {} there:", hook.name),
         };
         ui.colored_label(crate::style::warning(), text);
         ui.monospace(&hook.call);

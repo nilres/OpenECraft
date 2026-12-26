@@ -82,7 +82,7 @@ const PRE_COMMIT: Kind = Kind {
     name: "pre-commit",
     command: "fold_journal",
     start: "#!/bin/sh\n# Written by the Git pane of OpenECraft: writes the operation journals of the projects of this repository into their files\n# before a commit, and refuses it while changes are missing in them.\ngit -c core.quotePath=false ls-files -- ':(icase)*.oecproj' | while IFS= read -r project; do\n  [ ! -f \"$project\" ] || ",
-    end: " --path \"./$project\" </dev/null >/dev/null || exit 1\ndone\n",
+    end: " --path \"./$project\" </dev/null >/dev/null || {\n    # 127: the shell found no such program.\n    [ $? -ne 127 ] || echo \"OpenECraft is not where this hook expects it: run the set-up in its Git pane again, or remove .git/hooks/pre-commit\" >&2\n    exit 1\n  }\ndone\n",
 };
 
 impl Kind {
