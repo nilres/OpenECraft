@@ -96,19 +96,6 @@ la página como macro con el mismo nombre para reemplazarlo en la variante que i
 En la línea de comandos `insert_library_macro` toma un `segment` en lugar de una `page`, y
 `list_macros` indica los tipos de representación de cada macro (`representations`).
 
-En el panel **Macros** la tarjeta de una macro muestra sus **Tipos de representación**.
-**Tomar multifilar de la página abierta** (en una página de vista general unifilar, en
-una distribución de montaje el diseño del armario) añade el tipo a partir de la
-selección, o de toda la página si no hay nada seleccionado; **Tomar la preplanificación
-del segmento seleccionado** toma los equipos planificados del segmento seleccionado en el
-panel **Preplanificación**. Insertada con una distribución de montaje abierta, la macro
-abre el **Espacio de montaje** de su armario y un clic coloca sus elementos. En el panel
-**Preplanificación**, **Insertar macro** añade los equipos planificados de una macro al
-segmento seleccionado. El dibujo propio de la macro no se toma así: guarde la selección o
-la página como macro con el mismo nombre para reemplazarlo en la variante que indique.
-En la línea de comandos `insert_library_macro` toma un `segment` en lugar de una `page`, y
-`list_macros` indica los tipos de representación de cada macro (`representations`).
-
 ## Configurador
 
 **Configurador** (*Datos de proyecto › Configurador…*): opciones con sus elecciones
