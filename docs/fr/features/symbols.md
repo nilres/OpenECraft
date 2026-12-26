@@ -220,6 +220,14 @@ du symbole. L'onglet **Galerie** de la **Base de propriétés** contient des for
 E/S d'automate, une liste des E/S d'automate ou le câblage d'un appareil, avec un aperçu ; un format ne fait partie du
 projet qu'après **Ajouter au projet**.
 
+Le texte de fonction ne contient que ce qui a été saisi. **Texte de fonction automatique** montre ce texte et, là où rien
+n'a été saisi, ce que donne un format ; sans format, c'est le texte de fonction de chemin de la colonne. **Format du texte
+de fonction automatique** se fixe pour le projet, dans une définition de fonction ou pour une seule fonction. Avec
+`connection_points.signal_target`, il suit le signal à travers les bornes, les connecteurs et les points d'interruption,
+aussi vers d'autres pages, jusqu'au premier appareil qui l'interrompt : une entrée d'automate montre alors le texte de son
+capteur. `enter_automatic_function_texts` saisit les textes là où il n'y en a pas, pour qu'ils restent quand le circuit
+change.
+
 Le symbole d'une carte d'API ou sa vue d'ensemble peut montrer les points d'E/S de l'appareil : **Adresse du point
 d'E/S [n]**, **Description du point d'E/S [n]** et **Emplacement du point d'E/S [n]** sont l'adresse, le texte de
 fonction et le renvoi du n-ième point, triés par adresse. Ils suivent les points, où les valeurs se modifient ; un

@@ -328,6 +328,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|prj| set_default_scheme(prj, a)),
     },
     CtxSpec {
+        name: "enter_automatic_function_texts",
+        help: tr_const!("Enters the automatic function text of the functions without a function text of their own as their function text, which then stays when the circuit changes"),
+        params: &[optional("ids", Kind::Ids, tr_const!("Symbol ids (default: every function of the project)"))],
+        run: |c, a| c.edit(|prj| {
+            let changed = properties::enter_automatic_texts(prj, &a.ids("ids"))?;
+            Ok(json!({ "changed": changed }))
+        }),
+    },
+    CtxSpec {
         name: "place_property",
         help: tr_const!("Shows a property as a text beside a symbol, or changes the settings of the text already placed: text, format, text box, alignment box, value and unit and position"),
         params: placement::PARAMS,

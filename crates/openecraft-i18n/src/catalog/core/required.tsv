@@ -246,6 +246,7 @@ Assigned part position {} does not exist on this device	Die Position {} des zuge
 Assumed	Angenommen	Supposé	Supuesto
 Attribute mapping needs NAME=target, got {}	Die Attributzuordnung braucht NAME=Ziel, gefunden: {}	La correspondance des attributs demande NAME=cible, trouvé : {}	La asignación de atributos necesita NAME=destino, encontrado: {}
 Author of the last revision	Autor der letzten Revision	Auteur de la dernière révision	Autor de la última revisión
+Automatic function text	Automatischer Funktionstext	Texte de fonction automatique	Texto de función automático
 Autotransformer 1-phase	Spartransformator 1-phasig	Autotransformateur monophasé	Autotransformador monofásico
 Autotransformer 1-phase, adjustable	Spartransformator 1-phasig, einstellbar	Autotransformateur monophasé, réglable	Autotransformador monofásico, regulable
 Autotransformer 3-phase	Spartransformator 3-phasig	Autotransformateur triphasé	Autotransformador trifásico
@@ -1020,6 +1021,7 @@ Fork terminal	Gabelkabelschuh	Cosse à fourche	Terminal de horquilla
 Form of separation	Form der inneren Unterteilung	Forme de séparation	Forma de separación
 Form {}	Form {}	Forme {}	Forma {}
 Format (placeholders)	Format (Platzhalter)	Format (espaces réservés)	Formato (marcadores)
+Format of the automatic function text	Format des automatischen Funktionstexts	Format du texte de fonction automatique	Formato del texto de función automático
 Format of {}: {}	Format von {}: {}	Format de {} : {}	Formato de {}: {}
 Foundation earth electrode	Fundamenterder	Prise de terre de fondation	Electrodo de cimentación
 Frame size	Baugröße	Taille de carcasse	Tamaño constructivo
@@ -3032,7 +3034,7 @@ The function definition needs a key and a name	Die Funktionsdefinition braucht e
 The function shown by {} is in an inactive option or outside this subproject	Die von {} gezeigte Funktion liegt in einer inaktiven Option oder außerhalb dieses Teilprojekts	La fonction représentée par {} se trouve dans une option inactive ou hors de ce sous-projet	La función mostrada por {} está en una opción inactiva o fuera de este subproyecto
 The function shown by {} is not in the project	Die von {} gezeigte Funktion ist nicht im Projekt	La fonction représentée par {} n'est pas dans le projet	La función mostrada por {} no está en el proyecto
 The function test is OK or Not OK, not {}	Die Funktionsprüfung ist OK oder Nicht OK, nicht {}	L'essai de fonctionnement est OK ou Non conforme, pas {}	La prueba de funcionamiento es OK o No conforme, no {}
-The function text of the first device a function is wired to, else its tag	Der Funktionstext des ersten Betriebsmittels, mit dem eine Funktion verdrahtet ist, sonst dessen Kennzeichen	Le texte de fonction du premier appareil auquel une fonction est câblée, sinon son repère	El texto de función del primer aparato al que está cableada una función; si no, su identificación
+The function text of the first device the signal of a function leads to, else its tag; also a format of the automatic function text	Der Funktionstext des ersten Betriebsmittels, zu dem das Signal einer Funktion führt, sonst dessen Kennzeichen; auch als Format des automatischen Funktionstexts	Le texte de fonction du premier appareil auquel mène le signal d'une fonction, sinon son repère ; aussi comme format du texte de fonction automatique	El texto de función del primer aparato al que lleva la señal de una función; si no, su identificación; también como formato del texto de función automático
 The gallery entry {} has no name	Der Galerieeintrag {} hat keinen Namen	L'entrée de galerie {} n'a pas de nom	La entrada de la galería {} no tiene nombre
 The gallery entry {} is for parts, which have no properties of the user	Der Galerieeintrag {} ist für Artikel, die keine Eigenschaften des Benutzers haben	L'entrée de galerie {} concerne les articles, qui n'ont pas de propriétés de l'utilisateur	La entrada de la galería {} es para artículos, que no tienen propiedades del usuario
 The glare from the windows at the seat with the most: DGP {}, {}	Die Blendung durch die Fenster am Sitzplatz mit der stärksten: DGP {}, {}	L'éblouissement par les fenêtres à la place où il est le plus fort : DGP {}, {}	El deslumbramiento de las ventanas en el puesto donde es mayor: DGP {}, {}
@@ -3239,7 +3241,7 @@ The symbol has no name.	Das Symbol hat keinen Namen.	Le symbole n'a pas de nom.	
 The symbol is gone	Das Symbol ist nicht mehr da	Le symbole n'existe plus	El símbolo ya no existe
 The table must be a list of pairs	Die Tabelle muss eine Liste von Paaren sein	La table doit être une liste de paires	La tabla debe ser una lista de pares
 The table must be the name of a table or a list of pairs	Die Tabelle muss der Name einer Tabelle oder eine Liste von Paaren sein	La table doit être le nom d'une table ou une liste de paires	La tabla debe ser el nombre de una tabla o una lista de pares
-The tags of the devices a function is wired to, such as the target of a terminal	Die Kennzeichen der Betriebsmittel, mit denen eine Funktion verdrahtet ist, etwa das Ziel einer Klemme	Les repères des appareils auxquels une fonction est câblée, par exemple la cible d'une borne	Las identificaciones de los aparatos a los que está cableada una función, por ejemplo el destino de un borne
+The tags of the devices the signal of a function leads to, through terminals, plugs and interruption points	Die Kennzeichen der Betriebsmittel, zu denen das Signal einer Funktion führt, durch Klemmen, Stecker und Abbruchstellen	Les repères des appareils auxquels mène le signal d'une fonction, à travers les bornes, les connecteurs et les points d'interruption	Las identificaciones de los aparatos a los que lleva la señal de una función, a través de bornes, conectores y puntos de interrupción
 The text is gone	Der Text ist nicht mehr da	Le texte n'existe plus	El texto ya no existe
 The time of day is 0 to 24 hours	Die Uhrzeit ist 0 bis 24 Stunden	L'heure du jour va de 0 à 24 heures	La hora del día va de 0 a 24 horas
 The time zone is -12 to 14 hours from UTC	Die Zeitzone ist -12 bis 14 Stunden von der UTC	Le fuseau horaire va de -12 à 14 heures par rapport à l'UTC	El huso horario va de -12 a 14 horas respecto al UTC

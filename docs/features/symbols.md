@@ -191,6 +191,13 @@ entries, and **Place all** under **Property placement** puts all texts beside th
 the **Property database** has premade formats, such as a PLC I/O table, a PLC I/O list or the wiring of a device, with a
 preview; one is part of the project only after **Add to project**.
 
+The function text holds only what was typed. **Automatic function text** shows that text and, where none was typed, what a
+format gives; without a format it is the path function text of the column. **Format of the automatic function text** is
+set for the project, in a function definition or for one function. With `connection_points.signal_target` it follows the
+signal through terminals, plugs and interruption points, also to other pages, to the first device that breaks it: a PLC
+input then shows the text of its sensor. `enter_automatic_function_texts` enters the texts where none is typed, so that
+they stay when the circuit changes.
+
 The symbol of a PLC card or an overview of it can show the I/O points of the device: **I/O point address [n]**, **I/O
 point description [n]** and **I/O point location [n]** are the address, the function text and the cross reference of
 the n-th point, sorted by address. They follow the points, where the values are changed; a number the card has no

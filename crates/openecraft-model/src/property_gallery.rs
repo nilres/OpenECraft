@@ -78,14 +78,14 @@ const ENTRIES: &[Entry] = &[
         tr_const!("PLC I/O table"),
         tr_const!("One text with a line for each I/O point of a card: address, function text and linked location in columns"),
         ObjectClass::Device,
-        "join(\"\\n\", map(sort(device_functions[plc.address <> \"\"], plc.address),\n  style(plc.address, bold: true) & tab(3) & function.function_text & tab(3) & link(function.position, function)))",
+        "join(\"\\n\", map(sort(device_functions[plc.address <> \"\"], plc.address),\n  style(plc.address, bold: true) & tab(3) & function.automatic_text & tab(3) & link(function.position, function)))",
     ),
     shipped(
         "plc_io_list",
         tr_const!("PLC I/O list"),
         tr_const!("The address, the function text and the linked location of each I/O point of a card as texts of their own"),
         ObjectClass::Device,
-        "each point in sort(device_functions[plc.address <> \"\"], plc.address)\naddress:      point.plc.address\ndescription:  point.function.function_text\nlocation:     link(point.function.position, point)",
+        "each point in sort(device_functions[plc.address <> \"\"], plc.address)\naddress:      point.plc.address\ndescription:  point.function.automatic_text\nlocation:     link(point.function.position, point)",
     ),
     shipped(
         "plc_channel_list",
@@ -111,16 +111,16 @@ const ENTRIES: &[Entry] = &[
     shipped(
         "connected_devices",
         tr_const!("Connected devices"),
-        tr_const!("The tags of the devices a function is wired to, such as the target of a terminal"),
+        tr_const!("The tags of the devices the signal of a function leads to, through terminals, plugs and interruption points"),
         ObjectClass::Function,
-        "join(\", \", distinct(map(connection_points.target, device.tag)))",
+        "join(\", \", distinct(map(connection_points.signal_target, device.tag)))",
     ),
     shipped(
         "connected_text",
         tr_const!("Text of the connected device"),
-        tr_const!("The function text of the first device a function is wired to, else its tag"),
+        tr_const!("The function text of the first device the signal of a function leads to, else its tag; also a format of the automatic function text"),
         ObjectClass::Function,
-        "first(map(connection_points.target, coalesce(function.function_text, device.shown_function_text, device.tag)))",
+        "first(map(connection_points.signal_target, coalesce(function.function_text, device.shown_function_text, device.tag)))",
     ),
 ];
 

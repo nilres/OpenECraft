@@ -215,6 +215,14 @@ los textos en filas junto al símbolo. La pestaña **Galería** de la **Base de 
 como una tabla de E/S de PLC, una lista de E/S de PLC o el cableado de un aparato, con una vista previa; uno forma parte
 del proyecto solo después de **Añadir al proyecto**.
 
+El texto de función contiene solo lo que se ha escrito. **Texto de función automático** muestra ese texto y, donde no se ha
+escrito ninguno, lo que da un formato; sin formato es el texto de función de ruta de la columna. **Formato del texto de
+función automático** se fija para el proyecto, en una definición de función o para una sola función. Con
+`connection_points.signal_target` sigue la señal a través de bornes, conectores y puntos de interrupción, también a otras
+páginas, hasta el primer aparato que la interrumpe: una entrada de PLC muestra entonces el texto de su sensor.
+`enter_automatic_function_texts` introduce los textos donde no hay ninguno, para que se mantengan cuando cambia el
+circuito.
+
 El símbolo de una tarjeta de PLC o su vista general puede mostrar los puntos de E/S del dispositivo: **Dirección del
 punto de E/S [n]**, **Descripción del punto de E/S [n]** y **Ubicación del punto de E/S [n]** son la dirección, el
 texto de función y la referencia cruzada del punto n, ordenados por dirección. Siguen a los puntos, donde se cambian

@@ -212,6 +212,14 @@ neben das Symbol. Die Registerkarte **Galerie** der **Eigenschaftsdatenbank** ha
 SPS-E/A-Tabelle, eine SPS-E/A-Liste oder die Verdrahtung eines Betriebsmittels, mit einer Vorschau; eines gehört erst
 nach **Zum Projekt hinzufügen** zum Projekt.
 
+Der Funktionstext enthält nur, was eingegeben wurde. **Automatischer Funktionstext** zeigt diesen Text und, wo keiner
+eingegeben wurde, was ein Format ergibt; ohne Format ist es der Pfadfunktionstext der Spalte. **Format des automatischen
+Funktionstexts** wird für das Projekt, in einer Funktionsdefinition oder für eine einzelne Funktion gesetzt. Mit
+`connection_points.signal_target` folgt es dem Signal durch Klemmen, Stecker und Abbruchstellen, auch auf andere Seiten,
+bis zum ersten Betriebsmittel, das es unterbricht: Ein SPS-Eingang zeigt dann den Text seines Sensors.
+`enter_automatic_function_texts` trägt die Texte ein, wo keiner eingegeben ist, damit sie bei Änderungen der Schaltung
+bleiben.
+
 Das Symbol einer SPS-Karte oder ihre Übersicht kann die E/A-Punkte des Betriebsmittels zeigen: **E/A-Punkt: Adresse
 [n]**, **E/A-Punkt: Beschreibung [n]** und **E/A-Punkt: Position [n]** sind die Adresse, der Funktionstext und der
 Querverweis des n-ten Punkts, nach Adresse sortiert. Sie folgen den Punkten, an denen die Werte geändert werden; eine

@@ -223,6 +223,13 @@ from:    point.name
   counts the entries, it does not compute them to find the empty ones.
 - Another format cannot read the entries of a list yet, and a list has no value of its own.
 
+**Automatic function text.** The function text holds only what the user entered. `function.automatic_text` is that text,
+else the result of the format `function.automatic_text_format`, which the project, a function definition or a single
+function sets and without which it is the path function text of the column. A format can follow the signal:
+`connection_points.signal_target` leads through terminals, plugs and interruption points, on every page, to the first
+functions that break it, while `target` stops at the first connection point of a device on the page. A potential
+connection point ends the way.
+
 **Gallery.** Texts that not every project needs are no built-in properties but entries of the gallery
 (`property_gallery`): premade formats, searched in the tab *Gallery* of the property database with a preview at an
 object of the project. An entry is not part of a project, in none of its lists and never computed, until the user

@@ -304,11 +304,12 @@ pub struct Hopped {
 /// The names of the relations a path follows, besides `part` and `device`: the functions of
 /// a device (`device_functions`), the connection points of a function or a device
 /// (`connection_points`), what a connection point is wired to (`target`: the functions at
-/// the other ends of its wires, through junctions), the parts of a device or of the device of
+/// the other ends of its wires, through junctions), what its signal leads to (`signal_target`: the same, but
+/// through terminals, plugs and interruption points, also on other pages), the parts of a device or of the device of
 /// a function, one per part reference (`device_parts`), the channels of a PLC module whose symbol
 /// has all of them (`channels`), the function of a connection point
 /// (`function`), the page of a function (`page`) and the project (`project`).
-pub const HOPS: &[&str] = &["part", "device", "device_functions", "connection_points", "target", "device_parts", "channels", "function", "page", "project"];
+pub const HOPS: &[&str] = &["part", "device", "device_functions", "connection_points", "target", "signal_target", "device_parts", "channels", "function", "page", "project"];
 
 /// The properties a connection point has: its designation, its number (the position of its
 /// pin), its kind (`PE`, `N` or `L` by its designation, empty for any other), its stable id
@@ -336,7 +337,7 @@ pub fn is_element_property(hop: &str, name: &str) -> bool {
 
 /// The relations that lead to a set. `device_functions` is not called `functions`: that is
 /// the built-in property `device.functions` (the number of functions), which stays what it is.
-pub const SET_HOPS: &[&str] = &["device_functions", "connection_points", "target", "device_parts", "channels"];
+pub const SET_HOPS: &[&str] = &["device_functions", "connection_points", "target", "signal_target", "device_parts", "channels"];
 
 /// The classes of the objects a hop leads to (none for a connection point).
 pub fn hop_classes(name: &str) -> Option<Vec<ObjectClass>> {
@@ -344,7 +345,7 @@ pub fn hop_classes(name: &str) -> Option<Vec<ObjectClass>> {
     Some(match name {
         "part" | "device_parts" => vec![Part],
         "device" => vec![Device, Part],
-        "device_functions" | "function" | "target" => vec![Function, Terminal, PlcPoint, Part],
+        "device_functions" | "function" | "target" | "signal_target" => vec![Function, Terminal, PlcPoint, Part],
         "page" => vec![Page],
         "project" => vec![Project],
         "connection_points" | "channels" => Vec::new(),
@@ -428,6 +429,114 @@ fn targets(prj: &Project, symbol: u64, pin: usize) -> Vec<Node> {
     found.into_iter().map(|id| Node::Object(Object::Function(id))).collect()
 }
 
+/// The connection points and wires of a page by their place.
+struct Joints {
+    pins: std::collections::HashMap<(i64, i64), Vec<(usize, usize)>>,
+    wires: std::collections::HashMap<(i64, i64), Vec<(i64, i64)>>,
+}
+
+impl Joints {
+    fn of(prj: &Project, page: &crate::model::Page) -> Joints {
+        let mut j = Joints { pins: Default::default(), wires: Default::default() };
+        for (si, s) in page.symbols.iter().enumerate() {
+            let Some(d) = prj.symbol(&s.sym) else { continue };
+            for pin in (0..d.pins.len()).filter(|i| !d.pins[*i].internal) {
+                j.pins.entry(d.pin_world(pin, s.pos, s.rot, s.mirror).key()).or_default().push((si, pin));
+            }
+        }
+        for w in &page.wires {
+            let (a, b) = (w.a.key(), w.b.key());
+            j.wires.entry(a).or_default().push(b);
+            j.wires.entry(b).or_default().push(a);
+        }
+        j
+    }
+}
+
+/// The functions the signal of a connection point leads to: through terminals, mated plug pins, junctions and
+/// interruption points, on every page, to the first function that breaks it. A potential connection point ends the way:
+/// what else hangs on the potential is no target of the signal. In the order of the pages, on each as [`targets`].
+fn signal_targets(prj: &Project, symbol: u64, pin: usize) -> Vec<Node> {
+    use crate::symbols::Func;
+    use std::collections::{HashMap, HashSet};
+    let start = prj.pages.iter().enumerate().find_map(|(pi, pg)| Some((pi, pg.symbols.iter().position(|s| s.id == symbol)?)));
+    let Some((pi, si)) = start else { return Vec::new() };
+    let mut joints: HashMap<usize, Joints> = HashMap::new();
+    let mut seen: HashSet<(usize, usize, usize)> = HashSet::from([(pi, si, pin)]);
+    let (mut queue, mut found) = (vec![(pi, si, pin)], Vec::<(usize, usize)>::new());
+    while let Some((pi, si, pin)) = queue.pop() {
+        let page = &prj.pages[pi];
+        let s = &page.symbols[si];
+        let Some(def) = prj.symbol(&s.sym).filter(|d| pin < d.pins.len()) else { continue };
+        let j = joints.entry(pi).or_insert_with(|| Joints::of(prj, page));
+        let from = def.pin_world(pin, s.pos, s.rot, s.mirror).key();
+        let (mut places, mut open) = (HashSet::from([from]), vec![from]);
+        let mut landed = Vec::new();
+        while let Some(at) = open.pop() {
+            let here = j.pins.get(&at).map(Vec::as_slice).unwrap_or_default();
+            landed.extend(here.iter().copied());
+            // A connection point of a device ends the way of a wire, as for `target`.
+            let ends = at != from && here.iter().any(|(i, _)| prj.symbol(&page.symbols[*i].sym).is_some_and(|d| page.symbols[*i].func(&d).has_tag()));
+            for next in j.wires.get(&at).into_iter().flatten().filter(|_| !ends) {
+                if places.insert(*next) {
+                    open.push(*next);
+                }
+            }
+        }
+        for (ti, tp) in landed {
+            if !seen.insert((pi, ti, tp)) {
+                continue;
+            }
+            let t = &page.symbols[ti];
+            let Some(d) = prj.symbol(&t.sym) else { continue };
+            let func = t.func(&d);
+            if func.is_feedthrough() || func == Func::Junction {
+                // To the other side of it, and to where the same terminal or the mated pin is drawn.
+                let mut sides = vec![(pi, ti, tp)];
+                if func.is_feedthrough() && !t.tag.is_empty() && !t.label.is_empty() {
+                    let same = |o: &crate::model::SymbolInst| o.label == t.label && prj.symbol(&o.sym).is_some_and(|d| std::mem::discriminant(&o.func(&d)) == std::mem::discriminant(&func));
+                    for o in properties::placed_symbols(prj, &t.tag).into_iter().filter(|o| o.id != t.id && o.block == t.block && same(o)) {
+                        if let Some((opi, _)) = properties::find_symbol(prj, o.id).filter(|(opi, _)| prj.analysed(&prj.pages[*opi])) {
+                            let oi = prj.pages[opi].symbols.iter().position(|x| x.id == o.id).unwrap_or_default();
+                            sides.push((opi, oi, 0));
+                        }
+                    }
+                }
+                for (qi, i, p) in sides {
+                    let Some(d) = prj.symbol(&prj.pages[qi].symbols[i].sym) else { continue };
+                    let mut joined = vec![p];
+                    let mut at = 0;
+                    while at < joined.len() {
+                        for &(x, y) in &d.bridges {
+                            let other = if x == joined[at] { y } else if y == joined[at] { x } else { continue };
+                            if !joined.contains(&other) {
+                                joined.push(other);
+                            }
+                        }
+                        at += 1;
+                    }
+                    for p in joined {
+                        // The point it came in at too: another wire may go on from there.
+                        if seen.insert((qi, i, p)) || (qi, i, p) == (pi, ti, tp) {
+                            queue.push((qi, i, p));
+                        }
+                    }
+                }
+            } else if func == Func::Interruption && !t.label.is_empty() {
+                for (qi, i) in properties::interruptions(prj, &t.interruption_key()) {
+                    if seen.insert((qi, i, 0)) {
+                        queue.push((qi, i, 0));
+                    }
+                }
+            } else if func.has_tag() && !t.tag.is_empty() && func != Func::Overview && t.id != symbol && !found.contains(&(pi, ti)) {
+                found.push((pi, ti));
+            }
+        }
+    }
+    found.sort_by_cached_key(|(pi, i)| (*pi, prj.pages[*pi].symbols[*i].pos.key(), *i));
+    found.into_iter().map(|(pi, i)| Node::Object(Object::Function(prj.pages[pi].symbols[i].id))).collect()
+}
+
 /// The part references of a device in their order.
 fn parts_of(prj: &Project, tag: &str) -> Vec<Node> {
     prj.devices.get(tag).map(|d| (0..d.parts.len()).map(|index| Node::PartReference { device: tag.to_string(), index }).collect()).unwrap_or_default()
@@ -500,6 +609,7 @@ pub fn hop(prj: &Project, node: &Node, name: &str) -> Option<Hopped> {
         (Node::Pin { symbol, .. } | Node::Channel { symbol, .. }, "device") => one(Node::Object(Hop::Device.apply(prj, &Object::Function(*symbol)))),
         (Node::Pin { symbol, .. } | Node::Channel { symbol, .. }, "page") => Some(Hopped { nodes: page_of(prj, *symbol), set: false }),
         (Node::Pin { symbol, pin }, "target") => many(targets(prj, *symbol, *pin)),
+        (Node::Pin { symbol, pin }, "signal_target") => many(signal_targets(prj, *symbol, *pin)),
         _ => None,
     }
 }

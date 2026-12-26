@@ -330,6 +330,9 @@ impl PropDef {
         if v.is_empty() {
             return Ok(());
         }
+        if self.key == AUTOMATIC_TEXT_FORMAT {
+            crate::block_format::parse(v).map_err(|e| crate::block_format::describe(v, &e))?;
+        }
         if let Some(b) = self.bounds {
             // A quantity is compared in SI, as it is stored and as its bounds are given.
             let number = match self.ty {
@@ -1539,6 +1542,8 @@ struct DeviceSymbols {
     by_id: HashMap<u64, (usize, usize)>,
     bound: HashMap<String, Vec<(usize, usize)>>,
     parts: HashMap<String, usize>,
+    /// The interruption points by what they are joined by ([`SymbolInst::interruption_key`]).
+    interruptions: HashMap<String, Vec<(usize, usize)>>,
 }
 
 thread_local! {
@@ -1598,6 +1603,10 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
             }
         }
     }
+    let mut interruptions: HashMap<String, Vec<(usize, usize)>> = HashMap::new();
+    for (pi, i, key) in all_interruptions(prj) {
+        interruptions.entry(key).or_default().push((pi, i));
+    }
     let mut parts: HashMap<String, usize> = HashMap::new();
     for (i, p) in prj.parts.iter().enumerate() {
         parts.entry(p.number.clone()).or_insert(i);
@@ -1608,7 +1617,7 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
             !matches!(table.get(&s.sym).map(|d| s.func(&d)), Some(Func::Main { .. }))
         });
     }
-    let kept = DeviceSymbols { project: prj, places, by_id, bound, parts };
+    let kept = DeviceSymbols { project: prj, places, by_id, bound, parts, interruptions };
     KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), again: false, _lists: crate::block_format::lists::keep(prj) }
 }
 
@@ -1620,6 +1629,20 @@ pub(crate) fn placed_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<&'a SymbolI
     }
     walked();
     prj.pages.iter().flat_map(|pg| pg.symbols.iter()).filter(|s| s.tag == tag && !s.is_placement()).collect()
+}
+
+fn all_interruptions(prj: &Project) -> impl Iterator<Item = (usize, usize, String)> + '_ {
+    let points = |pg: &crate::model::Page| pg.symbols.iter().enumerate().filter(|(_, s)| !s.label.is_empty() && prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Interruption)).map(|(i, s)| (i, s.interruption_key())).collect::<Vec<_>>();
+    prj.pages.iter().enumerate().filter(|(_, pg)| prj.analysed(pg)).flat_map(move |(pi, pg)| points(pg).into_iter().map(move |(i, key)| (pi, i, key)))
+}
+
+/// The interruption points with a key, the page and the position on it.
+pub(crate) fn interruptions(prj: &Project, key: &str) -> Vec<(usize, usize)> {
+    if let Some(places) = kept_symbols(prj, |k| k.interruptions.get(key).cloned().unwrap_or_default()) {
+        return places;
+    }
+    walked();
+    all_interruptions(prj).filter(|(_, _, k)| k == key).map(|(pi, i, _)| (pi, i)).collect()
 }
 
 /// The symbols of a device with linked PLC channels (page, position on it), further placements included.
@@ -2333,6 +2356,25 @@ pub fn undefined_values(prj: &Project, obj: &Object) -> Vec<(String, String)> {
     values(prj, obj).map(|v| v.entries().into_iter().filter(|(k, _)| valid_key(prj, k).is_none()).collect()).unwrap_or_default()
 }
 
+/// Enters the automatic function text of the functions `ids` (all of the project without any) that have none of their
+/// own as their function text, where it can be computed and their page can be changed. Returns those changed.
+pub fn enter_automatic_texts(prj: &mut Project, ids: &[u64]) -> Result<Vec<u64>, String> {
+    let texts: Vec<(u64, String)> = {
+        let _kept = keep_device_symbols(prj);
+        let functions = prj.pages.iter().filter(|pg| pg.is_editable()).flat_map(|pg| pg.symbols.iter()).filter(|s| !s.is_placement() && s.function_text.trim().is_empty() && (ids.is_empty() || ids.contains(&s.id)));
+        functions
+            .filter(|s| prj.symbol(&s.sym).is_some_and(|d| s.func(&d).has_tag()))
+            .filter(|s| automatic_text_error(prj, &Object::Function(s.id)).is_none())
+            .map(|s| (s.id, get(prj, &Object::Function(s.id), AUTOMATIC_TEXT)))
+            .filter(|(_, t)| !t.trim().is_empty())
+            .collect()
+    };
+    for (id, text) in &texts {
+        set(prj, &Object::Function(*id), "function.function_text", text)?;
+    }
+    Ok(texts.into_iter().map(|(id, _)| id).collect())
+}
+
 /// Copies all stored values of one object to others (of the same kind).
 pub fn copy_values(prj: &mut Project, from: &Object, to: &[Object]) -> usize {
     let from = &data_object(prj, from, "").into_owned();
@@ -2405,6 +2447,38 @@ type ReferenceText = fn(&Project, usize, &SymbolInst, &str) -> String;
 /// `device.shown_function_text` read.
 pub fn shown_function_text<'a>(prj: &'a Project, page: usize, s: &'a SymbolInst) -> &'a str {
     crate::text::function_text(prj, page, s)
+}
+
+/// The function text of a function that need not be entered: the one entered, else what its format gives.
+pub const AUTOMATIC_TEXT: &str = "function.automatic_text";
+/// The format of [`AUTOMATIC_TEXT`], set for the project, a function definition or one function; without one it is the
+/// path function text of the column.
+pub const AUTOMATIC_TEXT_FORMAT: &str = "function.automatic_text_format";
+
+fn automatic_text(prj: &Project, page: usize, s: &SymbolInst, id: u64) -> String {
+    let own = &prj.function_of(s).function_text;
+    if !own.trim().is_empty() {
+        return own.clone();
+    }
+    let obj = Object::Function(id);
+    let format = get(prj, &obj, AUTOMATIC_TEXT_FORMAT);
+    if format.trim().is_empty() {
+        return shown_function_text(prj, page, s).to_owned();
+    }
+    let d = PropDef { key: AUTOMATIC_TEXT.into(), format: FormatDef { text: format, ..Default::default() }, ..Default::default() };
+    crate::block_format::stored_text(&d, &crate::block_format::compute(prj, &obj, &d, AUTOMATIC_TEXT).value)
+}
+
+/// Why the automatic function text of a function cannot be computed.
+pub fn automatic_text_error(prj: &Project, obj: &Object) -> Option<String> {
+    let Object::Function(id) = obj else { return None };
+    let (_, s) = find_symbol(prj, *id)?;
+    let format = get(prj, obj, AUTOMATIC_TEXT_FORMAT);
+    if !prj.function_of(s).function_text.trim().is_empty() || format.trim().is_empty() {
+        return None;
+    }
+    let d = PropDef { key: AUTOMATIC_TEXT.into(), format: FormatDef { text: format, ..Default::default() }, ..Default::default() };
+    crate::block_format::text_of(&d, &crate::block_format::compute(prj, obj, &d, AUTOMATIC_TEXT).value).err()
 }
 
 /// The value of a property that needs the device index of the netlist layer above the model, which installs it
@@ -2600,6 +2674,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "terminal.number" => prj.terminal_key(f),
                 "function.label" | "plc.address" => f.label.clone(),
                 "function.function_text" => f.function_text.clone(),
+                AUTOMATIC_TEXT => automatic_text(prj, pi, s, *id),
                 "function.part_index" => match selected_part_number(prj, s) {
                     Some(number) => prj.devices.get(&s.tag).and_then(|d| d.parts.iter().position(|p| p.number == number)).map(|i| (i+1).to_string()).unwrap_or_else(|| "1".into()),
                     None if f.values.contains_key("function.part_number") => "0".into(),
