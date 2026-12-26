@@ -60,11 +60,13 @@ impl Asks {
         self.company.with(Trust { answers: answers::by_digest(&kept), ..Default::default() })
     }
 
-    /// Switches off the plugins `ids`, those held back once they load.
+    /// Switches off the plugins `ids`, those held back, or refused until the company's are installed, once they load.
     pub fn switch_off(&mut self, ids: &[String], plugins: &mut Plugins) {
         for id in ids {
             plugins.set_enabled(id, false);
-            if plugins.held_plugins.iter().any(|h| h.plugin.info.id == *id) && !self.off.contains(id) {
+            let held = plugins.held_plugins.iter().any(|h| h.plugin.info.id == *id);
+            let awaited = self.company.plugins.iter().any(|p| p.id == *id) && !plugins.list().iter().any(|l| l.info.id == *id);
+            if (held || awaited) && !self.off.contains(id) {
                 self.off.push(id.clone());
             }
         }

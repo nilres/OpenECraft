@@ -119,6 +119,11 @@ impl<'a> Installer<'a> {
         Installer { dir, reserved, download, patience: PATIENCE }
     }
 
+    /// Gives a source in [`Installer::put`] only the time `patience`.
+    pub fn within(self, patience: Duration) -> Installer<'a> {
+        Installer { patience, ..self }
+    }
+
     /// The folder of the plugin `id`.
     pub fn plugin_dir(&self, id: &str) -> PathBuf {
         self.dir.join(id)
@@ -234,8 +239,20 @@ impl<'a> Installer<'a> {
         let dir = self.dir.join(format!(".staging-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
         // One a program that was stopped left behind.
         let _ = std::fs::remove_dir_all(&dir);
+        self.clear_old_staging();
         std::fs::create_dir(&dir).map_err(failed(&dir))?;
         Ok(Staging(dir))
+    }
+
+    /// Removes what was left of attempts of other days: a copy that was given up can hold its files when its folder goes.
+    fn clear_old_staging(&self) {
+        const DAY: Duration = Duration::from_secs(24 * 60 * 60);
+        for entry in std::fs::read_dir(&self.dir).into_iter().flatten().flatten() {
+            let old = entry.metadata().is_ok_and(|m| m.is_dir() && m.modified().is_ok_and(|t| t.elapsed().is_ok_and(|age| age > DAY)));
+            if old && entry.file_name().to_string_lossy().starts_with(".staging-") {
+                let _ = std::fs::remove_dir_all(entry.path());
+            }
+        }
     }
 
     /// Copies the plugin in `folder` of `source` to `new` of `staging` and reads it there: its id and API range.
@@ -647,6 +664,10 @@ fn git_with(until: Option<Instant>, dir: Option<&Path>, settings: &[&str], args:
             const CREATE_NO_WINDOW: u32 = 0x0800_0000;
             git.creation_flags(CREATE_NO_WINDOW);
         }
+    }
+    if until.is_some() {
+        // Nobody asked for this call: the credential manager of Windows opens no window to sign in.
+        git.env("GCM_INTERACTIVE", "never");
     }
     git.args(args);
     let out = match until {

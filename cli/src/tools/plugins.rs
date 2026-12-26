@@ -13,6 +13,7 @@ use openecraft_plugin_trust::signature::{self, SecretKey};
 use openecraft_plugin_trust::{Company, Trust};
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 pub static TOOLS: &[Tool] = &[Tool {
     name: "plugins",
@@ -131,11 +132,15 @@ fn folders(s: &Session) -> Vec<PathBuf> {
 
 /// Installs what the company chose, then loads the external plugins it or the user trusts, and those of the folder `named` in
 /// the command itself, which is the answer for this run. What to tell the user: errors, and once for each plugin nobody
-/// answered for.
-pub fn load(s: &mut Session, named: Option<&Path>) -> Vec<String> {
+/// answered for. `patience`: how long to wait for a source of the company, none for as long as an installation may take.
+pub fn load(s: &mut Session, named: Option<&Path>, patience: Option<Duration>) -> Vec<String> {
     let (company, unread) = company_of(s);
     let mut notes: Vec<String> = unread.into_iter().collect();
     if let (false, Ok(installer)) = (company.plugins.is_empty(), installer(s)) {
+        let installer = match patience {
+            Some(patience) => installer.within(patience),
+            None => installer,
+        };
         notes.extend(company.install(&installer).notes);
     }
     let (trust, error) = trust_of(s);
@@ -197,7 +202,8 @@ fn plugin_trust(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(e) = error {
         return Err(e);
     }
-    let (mut found, mut errors) = (Vec::new(), Vec::new());
+    // Why a plugin of the company asks like others.
+    let (mut found, mut errors) = (Vec::new(), company_of(s).1.into_iter().collect::<Vec<String>>());
     for dir in folders(s) {
         let dirs = openecraft_api::plugin_dirs(&dir).unwrap_or_else(|e| {
             errors.push(e);

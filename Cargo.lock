@@ -4393,6 +4393,7 @@ dependencies = [
  "openecraft-base",
  "openecraft-core",
  "openecraft-i18n",
+ "openecraft-parts",
  "serde_json",
 ]
 
