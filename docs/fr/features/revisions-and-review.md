@@ -161,3 +161,43 @@ telle quelle jusqu'à la fusion de la branche ; les deux refusent toute autre mo
 - *Libérer la section* rend la section sans fusion. La branche reste et peut encore être fusionnée, avec des conflits là où les
   deux côtés ont modifié une valeur, tant qu'aucune autre branche ne retient la section. Supprimer la branche la libère aussi.
 - La fusion et la restitution de la section sont une seule étape d'annulation.
+
+## Git
+
+*Git* (à côté de *Branches du projet*, bureau uniquement) montre l'état du dépôt git où se trouve un dossier de projet ou
+un projet divisé : sa branche, de combien de commits elle est en avance et en retard sur sa branche amont (au dernier
+fetch), une fusion ou un rebase en cours, et les modifications depuis le dernier commit par page et par objet au lieu de
+fichiers. Un clic sur un objet y mène, un clic sur ses propriétés modifiées montre les anciennes et les nouvelles valeurs
+dans la comparaison, et *Comparer avec le dernier commit* les y montre toutes. Le volet relit l'état après chaque
+écriture du dossier, quand l'éditeur reçoit le focus et avec *Actualiser*. La lecture ne modifie rien. Faites
+pull et push avec git lui-même.
+
+*Images des pages* dans le volet compare deux commits ou branches : choisissez ou saisissez les deux révisions sous *Avant*
+et *Après* et cliquez sur *Comparer*. La liste nomme les pages dont l'aspect diffère, aussi par la modification d'un
+appareil ou d'un cartouche, ainsi que les nouvelles et les supprimées. Un clic sur l'une d'elles la montre avant et après,
+côte à côte : la molette zoome et le glissement déplace les deux images ensemble. Les deux états sont comparés tels qu'ils
+ont été validés, sans les modifications qui ne sont dans aucun commit. *Annuler* met fin à une longue comparaison.
+
+*Configurer le dépôt* dans le volet (ou *Configurer git* à côté de *Git*, qui l'affiche) crée un dépôt dans le dossier du
+projet là où il n'y en a pas et y enregistre ce dont OpenECraft a besoin : le pilote de fusion, les chemins longs sous
+Windows, un hook qui vérifie chaque fusion (`post-merge`) et un autre qui écrit les dernières modifications de l'éditeur
+dans les fichiers avant un commit (`pre-commit`). Un hook déjà présent est conservé, et le volet montre la ligne à lui
+ajouter. Avec la case du workflow GitHub, il écrit aussi `.github/workflows/openecraft.yml`, qui vérifie le projet à
+chaque pull request. Aucun commit n'est fait, et le relancer ne change rien.
+
+*Faire un commit* dans le volet (ou *Commit dans git* à côté de *Git*) fait un commit des modifications du projet avec un
+message proposé à partir d'elles, que vous pouvez changer. Les fichiers qui ne sont pas du projet ont une case dans la liste
+et n'entrent dans le commit que s'ils sont cochés ; `.gitattributes`, `.gitignore` et le workflow le sont dès le début. Ce
+qui a été indexé avec git et n'est pas coché reste indexé. Les dernières modifications de l'éditeur sont d'abord écrites dans
+les fichiers, et les fichiers sont vérifiés comme avec `check_files` : un fichier endommagé empêche le commit. Quand un hook
+le refuse, son message est affiché et rien n'est perdu. Vous pouvez continuer à travailler pendant ce temps ; ce que vous
+modifiez alors reste pour le commit suivant. *Annuler* arrête un hook qui ne finit pas. Quand git ne connaît encore ni nom ni
+adresse e-mail, le volet les demande et les conserve dans les réglages de ce dépôt. Pendant une fusion ou un rebase, et sans
+branche, le volet ne fait aucun commit et dit pourquoi. Rien n'est envoyé.
+
+Le volet utilise le git installé sur l'ordinateur et le dit quand il n'y en a pas. Les réglages et les hooks d'un dépôt
+peuvent nommer des programmes, et un dossier venu de quelqu'un d'autre peut les apporter. Le volet n'en lance aucun avant
+que vous ne l'autorisiez : il les liste avant la configuration et avant un commit, et au lieu de l'état là où git en aurait besoin pour lire
+les modifications (un filtre). *Autoriser ces programmes* est retenu sur cet ordinateur pour ce dépôt, et la question est
+posée de nouveau quand ils changent. Le même état pour les scripts et les agents
+IA : `git_status` ([ligne de commande](../command-line.md)).

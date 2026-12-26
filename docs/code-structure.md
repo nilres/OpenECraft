@@ -12,6 +12,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-edz` | EDZ import (EPLAN Data Portal archives): parts with connection points and mounting holes, pictures and macros (7-Zip with `sevenz-rust2`) |
 | `crates/openecraft-jt` | JT writer and reader for triangle meshes (JT 8.1 layout, own implementation) |
 | `crates/openecraft-xt` | Parasolid XT writer: triangle meshes as faceted solid and sheet bodies (transmit text, schema V13, own implementation) |
+| `crates/openecraft-git` | The git repository of a project folder, through the installed git: files and project at a revision, state of the repository, changes not committed (`status.rs`), pages that look different between two states (`pages.rs`), set-up (`setup.rs`), a commit of the project (`commit.rs`), programs a repository names itself (`foreign.rs`) |
 | `crates/openecraft-client` | Requests to the parts and project servers and to Autodesk Vault (Vault Data API, uploads and check-ins, item lookup) and decoding of their answers, shared by the applications and the command line; wrapper of the EPLAN Data Portal API (`eplan`) |
 | `crates/openecraft-ui` | Shared egui library: part editor and previews, parts server client, data portal browser, file dialogs |
 | `crates/openecraft-view` | Read-only views of a project shared by the editor's navigator and the project server's web page: pages by structure, devices and their places, page icons, `ProjectView`; view definitions evaluated to rows and trees, also for `openecraft-api` |
@@ -85,10 +86,10 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-parts/src/ifc.rs` | IFC import of part models (small STEP physical file reader) |
 | `crates/openecraft-parts/src/bmecat.rs` | BMEcat catalog import with ETIM / eCl@ss features (small XML reader in `xml.rs`) |
 | `crates/openecraft-parts/src/bundled.rs` | Manufacturer catalogs shipped with OpenECraft (parts folders `catalogs/<id>/`, their files included by `build.rs`): installed by the parts server, used by the example projects |
-| `openecraft/src/app/engineering.rs`, `crates/openecraft-panes/src/app/engineering.rs` | Windows for macros and marking; panes of the terminal strips and the PLC overview |
+| `openecraft/src/app/engineering.rs`, `crates/openecraft-panes/src/app/engineering.rs` | Dialogs for macros and the marking window; panes of the macros, the terminal strips and the PLC overview |
 | `openecraft/src/app/revisions_ui.rs` | Revisions window with the approval workflow |
 | `openecraft/src/app/compare_ui.rs`, `openecraft/src/app/review_ui.rs`, `openecraft/src/app/requests_ui.rs` | Compare and checkpoints, review tab and tools, change requests |
-| `openecraft/src/app/symbol_editor.rs` / `crates/openecraft-panes/src/app/forms_ui.rs` | Symbol editor and forms (title block / report form) windows |
+| `crates/openecraft-panes/src/app/symbol_editor.rs` / `crates/openecraft-panes/src/app/forms_ui.rs` | Symbol editor and forms (title block / report form) windows |
 | `openecraft/src/app/harness_ui.rs` | Harness window |
 | `openecraft/src/app/languages_ui.rs` | Project languages window: dictionary, export per language |
 | `openecraft/src/app/process_ui.rs` | Hose properties and the fluid and process window (hoses, fluid netlist, device groups, electro-fluid links, PCT loops) |

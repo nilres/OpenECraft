@@ -1,0 +1,248 @@
+# Plan 3.29: Git and GitHub in the editor
+
+Roadmap item [3.29](../phase-3-project-file.md#3-29) (desktop only). Needs 3.12 (branches), 3.17 (workflow template),
+3.19 (revision marking), 3.25a (readable files), 3.26 (operation journal) and 3.28 (client numbers). Builds on
+[plan 3.12](3-12-branches.md) (`setup_git`, the merge driver) and [plan 3.31](3-31-merge-analysis.md) (`merge_check`).
+Issue #1590.
+
+**State:** PR 1 to PR 4 and the pictures of PR 9 are built. PR 5 to PR 8 and the rest of PR 9 are open.
+
+## Goal and done-when
+
+A person who does not know git works on a project in a git repository from the editor and sees pages, devices and
+properties, never files. A project is set up, edited, committed, pushed, branched, merged with a conflict resolved per
+property and sent as a pull request from the editor against a test repository, in tests.
+
+## What exists today
+
+- **`setup_git`** (`cli/src/tools/management.rs`) registers the merge driver `merge_project_file` and `core.longpaths`
+  in the repository of a project folder; with `--workflow` it writes the GitHub workflow of 3.17.
+- **`changed_pages`** (`cli/src/tools/pull_request.rs`) draws the pages that look different since a revision. Its comparison
+  is in `openecraft_git::pages` since PR 9.
+- **`merge_check`** (`cli/src/tools/management/merge_check.rs`) lists what both sides of a merge touched, before it.
+- **`resolve_client_clash`** gives this copy a new client number before a merge when two copies took the same one.
+- **`fold_journal`** writes waiting changes into the files, for the pre-commit hook the Git pane installs (PR 3).
+- **`.gitattributes` and `.gitignore`** are written by every save of a project folder (`store/layout.rs`).
+- **`compare::changes`** lists the changes between two projects by object and property; the Compare pane shows them.
+- **The pane *Project branches*** holds the editor's own branches (3.12). They are local and no git branches.
+- The functions that run git were private to the command line until PR 1.
+
+## Decisions (made here, open to the maintainer)
+
+- **The installed git does the work**, no git library. Sign-in, signing, proxies, large file storage and hooks of the
+  user apply as they do in a terminal, and there is one behaviour to explain. Without git on the computer the pane says
+  so and links to its download. `--no-optional-locks` asks for git 2.15 or newer.
+- **One crate runs git: `openecraft-git`.** It depends on `openecraft-core` and `openecraft-i18n`, so the command line
+  and the editor share it without a window. It is not part of core, because the servers and the browser use core and
+  must not start programs, and not part of `openecraft-api`, whose commands see an open project and no folder.
+- **Changes are the difference of two projects.** The project at HEAD and the one in the folder are read and compared
+  with `compare::changes`, as the Compare pane does. A list made from the files alone would have to know the layout of
+  each file, and would show a change of form as a change of the project.
+- **No change goes unnamed.** `compare::changes` has no record for some data (the review, revisions, client numbers,
+  check settings and more). `compare::changes::unlisted` names these by their field, and a new field of the project does
+  not compile until it is in that list or left out of it on purpose.
+- **Files are shown only where nothing else names them:** files that are not of the project, files git left unmerged,
+  and all of them when the project cannot be read or no change of it is named.
+- **A renamed project is found by its project ID**, so a new name of the manifest or the folder is no new project. The
+  original must be gone from the work tree: a copy beside it is a project in no commit yet.
+- **Reading never writes.** `git_status` takes no lock and leaves the index alone. It never fetches, so ahead and behind
+  are as of the last fetch.
+- **Steps that write or send are the user's.** Commit, pull, push, switch and pull request are commands of the editor.
+  The command line and MCP get only `git_status`: a person in a terminal has git itself, and an agent gets no tool of
+  ours that changes the history or sends work away.
+- **Pull merges, never rebases.** A rebase replays commits from before a client number was given again, so a clash of
+  numbers comes back (`resolve_client_clash`).
+- **The journal is folded before git reads or changes the folder** in the editor. `git_status` of another program folds
+  nothing, and says so when changes wait in the journal. The editor writes no file while a git command that
+  changes the files of the folder runs (a commit does not). What git changed is then read as a change from outside, which is no undo step: the way
+  back is git's.
+- **Long commands are jobs** (`openecraft-jobs`) beside the window, with a cancel that ends the git process.
+- **Pull requests go through GitHub's own command line program `gh`** when it is installed and signed in. Without it the
+  editor pushes the branch and opens GitHub's page for a new pull request in the browser. Neither way needs a token in
+  the editor.
+
+## Security
+
+- **No secrets.** The editor asks for no password or token and stores none. git's credential helper signs in (the one of
+  Git for Windows opens the browser), and `gh` keeps its own sign-in. git runs with `GIT_TERMINAL_PROMPT=0`, so a missing
+  sign-in fails with git's message and does not wait for input nobody sees. An address with a user name and password in
+  it is not shown or logged with them.
+- **No shell, and no text read as an option.** git is started with a list of arguments. A revision that starts with `-`
+  is refused (`commit_of`), names of branches are checked with `git check-ref-format --branch`, paths come after `--`, and
+  messages go through standard input (`commit -F -`).
+- **Addresses.** Clone and remotes take `https://`, `ssh://` and `user@host:path` only. A clone does not fetch
+  submodules by itself.
+- **Settings and hooks of a repository someone else made.** A clone brings neither: `.gitattributes` can name a merge
+  driver or filter, but not the program behind it. A folder unpacked from an archive with its `.git` brings both. So:
+  - every git command runs with `core.fsmonitor=false`, and reading the state writes no index, so that no hook runs;
+  - reading the state fetches nothing (`GIT_NO_LAZY_FETCH`, and `GIT_ALLOW_PROTOCOL` for git before 2.45): in a partial
+    clone git would get a missing object with the programs the settings name;
+  - the Git pane asks git first for the filters the settings of the repository itself name (`status::programs`), which
+    comparing a changed file would run. Where there are any it asks before it reads more. Those of the user's own
+    settings are used;
+  - before the first command that changes such a repository, the editor lists the hooks and the local settings that name
+    programs (`foreign`: `core.hooksPath`, `core.sshCommand`, `credential.helper`, `filter.*`, `merge.*.driver`,
+    `gpg.program`, included files and more) that it did not write itself, and asks once per repository. The answer is in
+    the settings of the editor on this computer, as hashes of each setting with its value and of each hook with its
+    content: one that is new or changed is asked about again, one that is gone is not.
+- **Our own hook and driver name this program by its full path**, never one of the repository.
+- **git's check of the owner stays:** the message about `safe.directory` is shown, and the editor never sets it.
+- **Text of a repository** (messages, names of branches, comments of a pull request) is shown as plain text.
+
+## Steps (each pull request buildable and tested, texts in four languages)
+
+**PR 1 (M). The crate and the state (built).** `openecraft-git` with the git functions of the command line, moved as they
+were, and `status`: the branch, the upstream branch, ahead and behind, a merge, squash merge, rebase, cherry-pick or
+revert under way, the changed files and the two projects to compare. The tool `git_status` (command line and MCP). Tests on
+real repositories: a branch without a commit, a detached HEAD, a lost upstream branch, each operation under way, a file
+taken out of the index, a changed document, a renamed project, changes waiting in the journal, a stopped save, a repository whose settings name programs.
+
+**PR 2 (M). The Git pane, reading only (built).** A command and a pane with the state, the changes by page and object, a click
+that goes to the object, and the changes of a property in the Compare pane. The state is read in a job after a fold and
+when the window gets the focus. git starts without a console window on Windows. Test: an edit shows up as its object; a
+folder without a repository offers the set-up.
+As built:
+
+- The pane reads when it is shown, after the folder was written, when a window of the editor gets the focus, and with
+  *Refresh*. It reads nothing while it is hidden, and opening a project reads nothing.
+- The Compare pane gets the project of the commit read again with all its documents (`status::committed`): the two
+  projects behind the list have none of the content that did not change, and differences are taken over from there.
+  A file the commit has only in the form of a filter (a pointer of git LFS) is read from the work tree or the store of
+  git LFS, checked by its hash; no filter is run for it. Where neither has it, nothing is compared.
+- A window that follows another program that hosts the folder asks that program to fold, in the job, and looks at the
+  number of the last fold once a second. Changes the files lack are named by a note, also when a fold waits or failed.
+- On macOS without the developer tools git is not started: Apple's stand-in for it opens a dialog.
+- A project in no commit yet is named as such, without a list of all its objects.
+- A repository that names filters of its own shows no state before the answer of PR 3.
+
+**PR 3 (M). Set-up (built).** The settings of `setup_git` and the workflow move into the crate; the pane and the command make a
+repository, register the driver, install the pre-commit hook that calls `fold_journal` (an existing hook stays, and the
+pane says what to add), and offer the workflow. The question about foreign hooks and settings comes with it; a yes also lets the pane read a repository that names filters. Tests: set-up
+twice changes nothing; an existing hook is kept; a planted hook is not run before the answer.
+As built:
+
+- `setup` holds the set-up, `foreign` the question. PR 4 to PR 8 ask `foreign` before a command that changes the
+  repository, and go on when the answers allow it.
+- The command *Set up git* shows the set-up in the pane; only the button there writes, in a job. The pane also offers it
+  while the merge driver or a hook is missing.
+- The pane installs the hook `post-merge` of `setup_git` too. `setup_git` itself is as before and installs no
+  `pre-commit`.
+- The hook `pre-commit` looks up the project folders of each commit (`git ls-files`), as a repository can hold several, and
+  linked work trees with other projects share its hooks.
+- A merge driver or hook with our name that is not exactly what this program writes counts as foreign: anyone can write
+  the name. After a move of the program the question can come once more.
+- Without `openecraft-cli` beside the editor there is no set-up: git would have nothing to run.
+- A no is not remembered. It changes nothing, and the offer stays.
+- A yes is kept beside those before, a hook by its name and content: linked work trees and branches can bring different
+  hooks, and changing between them asks nothing again.
+- Hooks are left out of the question only when the user's own `core.hooksPath` names a folder outside the repository. A
+  folder of hooks that a link leads out of the repository is asked about.
+
+**PR 4 (M). Commit (built).** The project's files, with a tick for each other file, and a message proposed from the changes. The
+files are checked first (`check_files`), and a broken one refuses the commit. Files the user staged elsewhere and did not
+tick stay out. Tests: one commit of an edit; a refused hook shows its message and loses nothing.
+As built:
+
+- `commit` stages in an index of its own beside the one of the repository and checks the project as that index has it
+  (`file_check::check_project`, shared with `check_files`), so what is committed is what was checked. After the commit the
+  paths of it are brought up to date in the index of the repository; all else stays staged there.
+- Edits made while the commit runs are folded as always and left for the next one: the hook `pre-commit` needs the fold. Half
+  of a save is never staged: staging starts again while a save is under way or a file differs from what was staged.
+- `.gitattributes`, `.gitignore` and the workflow are ticked from the start, other files are not. What is left of a renamed
+  or moved project at its old place goes with it. Paths go to git as they are (`update-index --stdin`, literal pathspecs).
+- A file taken out of git that is in the folder still (`git rm --cached`, then ignored) is removed by the commit as listed.
+- The workflow lies at the top of the repository. The pane lists and commits it also when the project is in a folder below
+  (`status_with_workflow`); no other file outside the folder is listed.
+- Refused with the reason: a merge, squash merge, rebase, cherry-pick or revert under way, files left unmerged, and a
+  detached HEAD, where a commit would belong to no branch. The first commit of a repository is one like the others.
+- Without a name or email in the settings of git the pane asks for them and writes them into the settings of the repository,
+  not of the user. A name git makes up from the computer does not count.
+- A hook or signature has no time limit but a *Cancel*, which ends git with all it started. git writes into files and not
+  into pipes, so that a program a hook leaves behind holds nothing up, and it has no input and no console window.
+- An error after the commit was made (a stopped `post-commit`) is told as a note beside the commit.
+- A commit goes on when another project is opened in the window. The pane names it there with its *Cancel* and tells when it
+  failed; its message and the reason are back with its project. One that still waits for the host of the folder ends.
+- A split project with changes since the last Save is not committed before the Save. A window that follows another program
+  sends its edits first, then has that program fold, and commits nothing when it does not.
+- The command *Commit to git* shows the pane with the message in focus; only the button there commits.
+
+**PR 5 (M). Fetch, pull and push.** `merge_check` moves its analysis into the crate and runs before a pull that merges;
+its findings are shown and a clash of client numbers offers `resolve_client_clash`. A push that is refused offers the pull.
+Tests with a bare repository on disk as the remote: ahead, behind, both, no network.
+
+**PR 6 (M). Branches.** Create, switch and delete merged ones; a switch with changes not committed is refused with the
+choice to commit first. A task of an agent gets a branch in a linked work tree of its own, so that the open project stays.
+Tests: a switch shows the other project; two work trees take different client numbers.
+
+**PR 7 (L). Conflicts per object and property.** The three sides come from git's index and MERGE_HEAD, the records from
+`merge::analysis`, and the user takes a side per property. This needs choices per value in `merge_files`, which 3.12
+has per file only. Finishing writes the files, checks them and commits the merge; aborting is one click. Test: one page with
+a conflict in one property and an edit on each side keeps all three results.
+
+**PR 8 (M). Clone and pull requests.** Clone from an address into a new folder and open its project; a pull request with
+title, text and base branch, its checks and the page pictures of the workflow. Tests with a stand-in for `gh` that
+records its arguments, and with none installed.
+
+**PR 9 (M). Pictures and history.** `changed_pages` moves its comparison into the crate, and the pane shows the pages of
+two commits or branches side by side; the history of a page or device joins the lines of `history/` with the commits
+that brought them. Last, the test of the done-when: the whole way against a repository on disk and the stand-in for `gh`.
+As built, the pictures only:
+
+- `pages::compare` compares two projects page by page as drawn and gives pairs of page numbers. The pictures stay in the
+  programs (`openecraft_formats::page_image`): the crate depends on core only.
+- *Page pictures* in the pane takes the place of the changes. A revision is typed or chosen from the branches, those of the
+  remotes included, and the last 50 commits of HEAD. The pane suggests the last commit but one and the branch checked out.
+  Where a tag has the name of that branch it is suggested as `heads/<name>`: git takes the name alone for the tag.
+- The two states themselves are compared, as `changed_pages` does, not the later one with the common base of two branches.
+- `status::at_revision` reads a project, also from its old place when it was renamed since. No filter is run and nothing
+  is fetched. The list of commits is read with `--no-show-signature`: `log.showSignature` of a repository would start the
+  program its settings name for signatures.
+- The pane offers the pictures only where it shows the state, so a repository that names filters is asked about first.
+- The comparison is one job with its progress and *Cancel*. Only the page chosen is drawn as a picture, twice, in a job that
+  the next choice cancels. The two projects are kept while the pictures are shown, and given back when they are hidden.
+- The code is in `app/git_ui/pictures.rs` of `openecraft-panes`.
+
+Left of PR 9:
+
+- **The history of a page or device.** The queries exist: `journal_history::query` lists the lines of `history/` by object
+  (the tool `project_history`). Missing are the commit that brought each line (the first one that has it in its segment;
+  `git log` or `git blame` on `history/<client>/<segment>`, read offline, without textconv and signatures), the state *in no
+  commit yet*, and the list in the pane for the page or device chosen, with a click that opens *Page pictures* on that commit
+  and the one before it.
+- **The test of the done-when**, which needs PR 4 to PR 8.
+
+## Known limits
+
+- `git_status` lists the changes of the project folder, not those of the rest of the repository.
+- git runs the filters its settings name (`filter.*.clean`, for example of large file storage) when it compares a
+  changed file, also for `git_status`. They cannot be switched off without wrong results; the Git pane asks before it
+  reads a repository that names some itself.
+- The question covers what git starts. A script of the work tree that an allowed setting or hook calls can change with a
+  pull and is not asked about again.
+- The hook `pre-commit` writes waiting changes into the files but not into the commit under way: a commit from a terminal
+  has what was staged before, and the rest shows as not committed. The editor writes them before it stages (PR 4).
+- When the editor ends in the moment between a commit and the update of the index, git lists the files of that commit as
+  staged with their old content. The next commit of the pane puts it right, as does `git reset`.
+- A file a hook adds to the commit by itself is staged with its old content afterwards, as after `git commit --only`.
+- Files in the store of git LFS are found in the git folder only, not at a place `lfs.storage` names, and not when an
+  extension of git LFS changed them.
+- The page pictures compare committed states only, not the changes in the folder: `changed_pages` does that.
+- A picture on a page that a commit has only as a pointer of git LFS, and whose content is not on this computer, is missing
+  in its page picture.
+- Reading a project and building its analysis do not stop within a step: a comparison that was cancelled ends after it.
+- In a partial clone where an object of HEAD was never fetched, the changes are listed as files only.
+- The Git pane needs git 2.26 or newer, which tells whose a setting is; `git_status` needs 2.15.
+- Data that has no change record is named in the pane by its name in the files, in English.
+- A change of the settings is named by its section, not by its property, as in the Compare pane.
+- Files of the history and of the snapshots of revisions are counted and not named beside other changes: they follow from
+  them. The same holds for a new order of the parts or cables, and for a mere change of form.
+- A project renamed since HEAD is compared with its old place when its manifest has a project ID; a split project has
+  none and is found in its own folder only.
+- `git am` under way is named as a rebase: git keeps both in one folder.
+- Other hosts than GitHub get everything but the pull request.
+- The browser, phones and tablets start no programs: there a git project is worked on through the project server.
+
+## Order
+
+PR 1, PR 2 and PR 3 in this order; PR 4 needs PR 3, PR 5 needs PR 4. PR 6 and PR 8 need PR 5, PR 7 needs PR 5 and
+can be built beside them. The comparison of PR 9 needs PR 2 only; its last test needs all the others.

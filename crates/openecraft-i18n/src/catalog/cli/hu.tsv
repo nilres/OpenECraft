@@ -178,7 +178,6 @@ No project server chosen: name it with --project-server or OPENECRAFT_PROJECT_SE
 No role {} defined	Nincs definiálva {} szerepkör
 No simulation is running: simulation_step starts one	Nem fut szimuláció: a simulation_step indít egyet
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nincs sablonmappa: adja meg a --templates <mappa> kapcsolót, vagy állítsa be az OPENECRAFT_TEMPLATES változót
-Not a git revision: {}	Nem git-revízió: {}
 Not a valid catalog: {}	Nem érvényes katalógus: {}
 Not a valid part: {}	Nem érvényes alkatrész: {}
 Not connected to a vault: use vault_connect first	Nincs kapcsolat vaulttal: előbb használja a vault_connect parancsot
@@ -218,7 +217,6 @@ Password of the Vault user	A Vault-felhasználó jelszava
 Password of the user	A felhasználó jelszava
 Path of the file in the project (%P of git): its name says how it is merged	A fájl útvonala a projektben (git %P): a neve határozza meg az egyesítés módját
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Lépéseket játszik le a megnyitott projekt szimulációján, és visszaadja az eredményüket, valamint az utánuk fennálló állapotot. Az első hívás nyugalmi állapotból indítja a szimulációt, minden további ott folytatja, ahol az előző véget ért; a projekt módosításai akkor jelennek meg, amikor a szimuláció újraindul
-Problems in the files of the project ({}):\n{}	Hibák a projekt fájljaiban ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Termék-főcsoport: Electrical, Fluid, Mechanics vagy Process
 Profile whose column mapping is used	Profil, amelynek oszlop-hozzárendelése használatos
 Project database file (JSON)	Projektadatbázis-fájl (JSON)

@@ -2,7 +2,6 @@
 //! (ours also from the folder), the analysis lists what both sides touched, and each finding gets a text and the
 //! name of its object. Nothing is written.
 
-use super::{commit_of, files_at, half_merged, in_work_tree, merge_bases, merging, project_paths, reads_content};
 use crate::session::{same_file, Session};
 use crate::tools::files::{names, OnDisk};
 use crate::tools::{optional, Args, Kind, Tool};
@@ -13,11 +12,11 @@ use openecraft_core::storage::merge::{merge_files, Change, Side};
 use openecraft_core::storage::{file_check, parse_id_key, Files};
 use openecraft_core::store::journal_history::{self, Segment};
 use openecraft_core::store::{fold, layout, split_stopped_save};
+use openecraft_git::{commit_of, files_at, folder_files, half_merged, in_work_tree, merge_bases, merging};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
-use std::collections::HashMap;
-use std::io::ErrorKind;
-use std::path::{Path, PathBuf};
+use std::collections::{BTreeSet, HashMap};
+use std::path::Path;
 
 pub const TOOL: Tool = Tool {
     name: "merge_check",
@@ -31,16 +30,28 @@ pub const TOOL: Tool = Tool {
     run,
 };
 
-type Names = HashMap<u64, String>;
+pub(super) type Names = HashMap<u64, String>;
+
+/// The files of a merge without their history, and the tags each side gave automatically since the base.
+pub(super) struct Sides {
+    pub base: Files,
+    pub ours: Files,
+    pub theirs: Files,
+    pub marks: [BTreeSet<String>; 2],
+}
+
+impl Sides {
+    /// The sides of the files read with their history.
+    pub fn of(mut base: Files, mut ours: Files, mut theirs: Files) -> Result<Sides, String> {
+        let before = take_history(&mut base)?;
+        let marks = [merge_check::automatic_tags(&before, &take_history(&mut ours)?), merge_check::automatic_tags(&before, &take_history(&mut theirs)?)];
+        Ok(Sides { base, ours, theirs, marks })
+    }
+}
 
 fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     let given = |name: &str| a.str(name).map(str::trim).filter(|v| !v.is_empty());
-    let path = match given("path").map(PathBuf::from).or_else(|| s.path.clone()) {
-        Some(path) => path,
-        None if s.origin == openecraft_core::engine::Origin::Mcp => return Err(tr("Name the folder: no project folder is open").into()),
-        None => std::env::current_dir().map_err(|e| openecraft_i18n::io_error(&e))?,
-    };
-    let on = OnDisk::named(&path)?;
+    let on = OnDisk::asked(s, a)?;
     let dir = on.dir.as_path();
     let entry = on.opener.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     in_work_tree(dir)?;
@@ -63,16 +74,13 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     let bases = merge_bases(dir, head, &theirs_at)?;
     let base_at = bases.first().ok_or_else(|| tr("The two sides have no common commit in this repository: fetch the whole history if it is shallow (git fetch --unshallow)"))?;
     let missing = || tr_fmt!("{} is missing at this revision", entry);
-    let at = |rev: &str| files_at(dir, rev, &entry, &[journal_history::DIR], false);
-    // A project both sides added since: everything in it is new.
-    let mut base = at(base_at)?.unwrap_or_default();
-    let mut theirs = at(&theirs_at)?.ok_or_else(missing)?;
-    let mut ours = match &ours_at {
+    let at = |rev: &str| files_at(dir, rev, &entry, &[journal_history::DIR], &|_| false);
+    let ours = match &ours_at {
         Some(rev) => at(rev)?.ok_or_else(missing)?,
-        None => folder_files(dir, &entry)?,
+        None => folder_files(dir, &entry, &|_| false)?,
     };
-    let before = take_history(&mut base)?;
-    let marks = [merge_check::automatic_tags(&before, &take_history(&mut ours)?), merge_check::automatic_tags(&before, &take_history(&mut theirs)?)];
+    // A project both sides added since: everything in it is new.
+    let Sides { base, ours, theirs, marks } = Sides::of(at(base_at)?.unwrap_or_default(), ours, at(&theirs_at)?.ok_or_else(missing)?)?;
 
     let found = analyse(&base, &ours, &theirs);
     let refused: Vec<&str> = found.iter().filter(|f| matches!(f.kind, Found::Change(Change::Refused(_)))).map(|f| f.file.as_str()).collect();
@@ -83,8 +91,15 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     let maps = projects.each_ref().map(|prj| prj.as_ref().map(names).unwrap_or_default());
     let mut findings: Vec<Value> = found.iter().map(|f| finding(f, &maps, |tag| marks.each_ref().map(|side| side.contains(tag)))).collect();
     findings.extend(unread);
-    if bases.len() > 1 {
-        let text = tr_fmt!("The two sides have {} merge bases: git merges with all of them made into one, this check compares with {} only, so the merge can differ from what is listed", bases.len(), base_at);
+    // git takes over a file that only one side changed without the merge driver, which alone refuses it.
+    let both = |file: &str| {
+        let at = [&base, &ours, &theirs].map(|side| side.get(file));
+        at[0] != at[1] && at[0] != at[2] && at[1] != at[2]
+    };
+    for (f, out) in found.iter().zip(&mut findings).filter(|(f, _)| matches!(f.kind, Found::Change(Change::Refused(_)))) {
+        out["conflict"] = both(&f.file).into();
+    }
+    if let Some(text) = several_bases(&bases) {
         findings.push(json!({ "kind": "merge_bases", "bases": bases, "conflict": false, "text": text }));
     }
     let mut compared = false;
@@ -97,6 +112,12 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let conflicts = findings.iter().filter(|f| f["conflict"] == json!(true)).count();
     Ok(json!({ "base": base_at, "ours": ours_at, "theirs": theirs_at, "conflicts": conflicts, "numbers_compared": compared, "findings": findings }))
+}
+
+/// That git made one merge base of several, while the sides are compared with the first of `bases` only.
+pub(super) fn several_bases(bases: &[String]) -> Option<String> {
+    let first = bases.first().filter(|_| bases.len() > 1)?;
+    Some(tr_fmt!("The two sides have {} merge bases: git merges with all of them made into one, this check compares with {} only, so the merge can differ from what is listed", bases.len(), first))
 }
 
 /// The findings for the side `side` that cannot be read as a project (`error`): each file of it that does not parse, but
@@ -117,34 +138,8 @@ fn unreadable(side: Side, files: &Files, entry: &str, error: &str, refused: &[&s
     broken.into_iter().filter(|(file, _)| !refused.contains(&file.as_str())).map(finding).collect()
 }
 
-/// The files of the project of the manifest or index `entry` in the folder `dir`, those [`files_at`] gives of a
-/// revision with the history.
-fn folder_files(dir: &Path, entry: &str) -> Result<Files, String> {
-    let fs = fsys::Native;
-    let cannot = |path: &Path, e: &std::io::Error| tr_fmt!("Cannot read {}: {}", fsys::display_path(path), openecraft_i18n::io_error(e));
-    let mut files = Files::new();
-    let mut todo: Vec<String> = project_paths(entry).into_iter().chain([journal_history::DIR.to_string()]).collect();
-    while let Some(rel) = todo.pop() {
-        let path = dir.join(&rel);
-        match fs.stat(&path) {
-            Ok(stat) if stat.is_dir => {
-                // Not through a link: it may lead out of the project.
-                let listed = fs.list(&path).map_err(|e| cannot(&path, &e))?;
-                todo.extend(listed.into_iter().filter(|e| !e.stat.is_link && !e.name.starts_with('.')).map(|e| format!("{rel}/{}", e.name)));
-            }
-            Ok(_) => {
-                let content = if reads_content(entry, &rel) { fs.read(&path).map_err(|e| cannot(&path, &e))? } else { Vec::new() };
-                files.insert(rel, content);
-            }
-            Err(e) if e.kind() == ErrorKind::NotFound => {}
-            Err(e) => return Err(cannot(&path, &e)),
-        }
-    }
-    Ok(files)
-}
-
 /// Takes the files of the history out of `files` and reads their segments.
-fn take_history(files: &mut Files) -> Result<Vec<Segment>, String> {
+pub(super) fn take_history(files: &mut Files) -> Result<Vec<Segment>, String> {
     let memory = fsys::MemoryFs::shared();
     let root = Path::new("/folder");
     let in_history = |name: &str| name.strip_prefix(journal_history::DIR).is_some_and(|rest| rest.starts_with('/'));
@@ -157,7 +152,7 @@ fn take_history(files: &mut Files) -> Result<Vec<Segment>, String> {
 }
 
 /// A finding of the analysis as the answer gives it. `automatic`: whether each side gave a tag automatically.
-fn finding(f: &Finding, names: &[Names], automatic: impl Fn(&str) -> [bool; 2]) -> Value {
+pub(super) fn finding(f: &Finding, names: &[Names], automatic: impl Fn(&str) -> [bool; 2]) -> Value {
     let object = object_at(&f.file, &f.place, names);
     let place = match (&object, f.place.as_str()) {
         (Some(name), "/") => format!("{name} ({})", f.file),
@@ -206,7 +201,7 @@ fn finding(f: &Finding, names: &[Names], automatic: impl Fn(&str) -> [bool; 2]) 
 }
 
 /// A clash of wire numbers or page numbers as the answer gives it.
-fn number(kind: &str, clash: &Clash, automatic: Option<[bool; 2]>, names: &[Names]) -> Value {
+pub(super) fn number(kind: &str, clash: &Clash, automatic: Option<[bool; 2]>, names: &[Names]) -> Value {
     let number = &clash.number;
     let mut out = json!({ "kind": kind, "number": number, "conflict": false });
     sides(&mut out, [&clash.ours, &clash.theirs], automatic, names);
