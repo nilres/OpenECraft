@@ -593,11 +593,9 @@ Drawing number	Номер креслення
 Drill	Свердло
 Drilling	Свердління
 Drilling and milling centre	Свердлильно-фрезерний центр
-Drive	Привод
 Drive type	Тип приводу
 Driven by	Приводиться від
 Driven machine	Робочий механізм
-Drives	Приводи
 Drop-out time	Час відпускання
 Duct and rail totals (stock bars)	Підсумки каналів і рейок (хлисти)
 Duct fill levels	Ступінь заповнення кабельних каналів
@@ -1402,6 +1400,7 @@ Number of sheets	Кількість аркушів
 Number of switch positions	Кількість положень перемикача
 Number of symbols	Кількість символів
 Number of undo steps	Кількість кроків скасування
+Numbering schemes of the library items	Схеми нумерації елементів бібліотеки
 Numbers (1, 2, 3)	Цифри (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK або Не застосовується
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Об’єкти копіюються лише на сторінку схеми, огляду або графіки; сторінка {} не є жодною з них
@@ -2307,6 +2306,8 @@ The middle of the task area has to lie in the floor plan of {}	Середина 
 The netlist has no component {} with connected pins	Список з’єднань не містить компонента {} з підключеними контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Список з’єднань не містить роз’ємів (позначення J, P, X, CN, TB): укажіть компоненти, контакти яких є підключеннями плати
 The next free id is already in use	Наступний вільний ідентифікатор уже зайнято
+The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерації виду {} походить зі стандарту {}, нижче у списку, ніж {}
+The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема нумерації виду {} походить зі стандарту {}: щоб змінити схему проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The operation journal cannot be written ({}): {}	Не вдається записати журнал операцій ({}): {}
 The operation journal stopped: its lines are not written	Журнал операцій зупинено: його рядки не записуються
 The option needs a name	Опції потрібна назва
@@ -2829,6 +2830,7 @@ yellow	жовтий
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективний щодо {} лише до {} A (струм короткого замикання {} A)
 {} is short-circuited	{}: коротке замикання
 {} is short-circuited through {}	{}: коротке замикання через {}
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} — архів папки проєкту, він лише читається: щоб змінити проєкт, імпортуйте його як папку проєкту
 {} is used already	{} уже використовується
 {} is used before it is defined	{} використовується до визначення
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} зберігає свою структуру: його головні функції знаходяться в різних рамках структури або областях ({})
@@ -2868,6 +2870,7 @@ yellow	жовтий
 {} takes {} values	{} приймає значень: {}
 {} texts are not translated into {}	{} текстів не перекладено мовою {}
 {} unused device data records removed	Вилучено невикористаних записів даних пристроїв: {}
+{} was changed by another program since it was read: open it again and repeat the changes	{} змінено іншою програмою після читання: відкрийте його знову й повторіть зміни
 {} was not applied: {}	{} не застосовано: {}
 {} wiring marks belong to wires that no longer exist	Позначок монтажу проводів, що належать проводам, яких більше не існує: {}
 {} without device tag on page {}	{} без позначення пристрою на сторінці {}

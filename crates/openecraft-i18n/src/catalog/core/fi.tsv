@@ -761,11 +761,9 @@ Drawing number	Piirustusnumero
 Drill	Pora
 Drilling	Poraus
 Drilling and milling centre	Pora- ja jyrsinkeskus
-Drive	Käyttö
 Drive type	Käytön tyyppi
 Driven by	Käyttävä laite
 Driven machine	Käytettävä kone
-Drives	Käytöt
 Drop-out time	Päästöaika
 Duct and rail totals (stock bars)	Kourujen ja kiskojen summat (tangot)
 Duct fill levels	Johtokourujen täyttöasteet
@@ -1747,6 +1745,7 @@ Number of sheets	Arkkien määrä
 Number of switch positions	Kytkinasentojen määrä
 Number of symbols	Symbolien määrä
 Number of undo steps	Kumoamisvaiheiden määrä
+Numbering schemes of the library items	Kirjaston nimikkeiden numerointikaaviot
 Numbering units	Numerointiyksiköt
 Numbers (0, 1, 2)	Numerot (0, 1, 2)
 Numbers (1, 2, 3)	Numerot (1, 2, 3)
@@ -2872,6 +2871,8 @@ The name of a replacement table must not be empty or start or end with a blank	K
 The netlist has no component {} with connected pins	Netlistassa ei ole komponenttia {}, jolla on kytkettyjä nastoja
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlistassa ei ole liittimiä (viitteet J, P, X, CN, TB): nimeä komponentit, joiden nastat ovat piirilevyn liitännät
 The next free id is already in use	Seuraava vapaa tunnus on jo käytössä
+The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lajin {} numerointikaavio tulee standardista {}, listassa alempana kuin {}
+The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lajin {} numerointikaavio tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The object with the ID {} of {} was deleted; remove the foreign key when the other system should forget it	Järjestelmän {1} kohde, jonka ID on {0}, on poistettu; poista viiteavain, kun toisen järjestelmän tulee unohtaa se
 The office building of level 16 on installation plan pages: one page per level with the walls, doors and windows, the rooms with their identifier and description, the devices with their plan symbols from the symbol library turned towards their walls; the ground level fitted onto the page, the attic at 1:50 with larger room names, smaller symbols and the legend at the bottom.	Tason 16 toimistorakennus asennussuunnitelmasivuilla: yksi sivu kerrosta kohden seinineen, ovineen ja ikkunoineen, tilat tunnuksineen ja kuvauksineen, laitteet symbolikirjaston kaaviosymboleineen seinään päin käännettyinä; pohjakerros sovitettuna sivulle, ullakko mittakaavassa 1:50 suuremmilla tilanimillä, pienemmillä symboleilla ja selitteellä alareunassa.
 The operation journal cannot be written ({}): {}	Toimintolokia ei voi kirjoittaa ({}): {}
@@ -3599,6 +3600,7 @@ yellow	keltainen
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} on selektiivinen kohteeseen {} vain {} A:iin asti (oikosulkuvirta {} A)
 {} is short-circuited	{} on oikosulussa
 {} is short-circuited through {}	{} on oikosulussa ({} kautta)
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} on projektikansion arkisto ja se vain luetaan: tuo se projektikansiona, jos haluat muuttaa projektia
 {} is too large for an address	{} on liian suuri osoitteeksi
 {} is used already	{} on jo käytössä
 {} is used before it is defined	{} on käytössä ennen määrittelyään
@@ -3675,6 +3677,7 @@ yellow	keltainen
 {} terminals were imported; their order on the strip comes from their designations, as the strip data of the export was not read	{} riviliitintä tuotiin; niiden järjestys riviliitinrimalla määräytyy tunnusten perusteella, koska viennin rimatietoja ei luettu
 {} texts are not translated into {}	{} tekstiä ei ole käännetty kielelle {}
 {} unused device data records removed	{} käyttämätöntä laitetietuetta poistettiin
+{} was changed by another program since it was read: open it again and repeat the changes	Toinen ohjelma on muuttanut kohdetta {} lukemisen jälkeen: avaa se uudelleen ja toista muutokset
 {} was not applied: {}	Kohdetta {} ei otettu käyttöön: {}
 {} wires crossed, {} assigned, {} free cores, {} unassigned	{} johdinta risteää, {} määritetty, {} vapaata johdinta, {} määrittämättä
 {} wires were drawn between the connection points that meet; the wires and wire numbers of the export were not read	{} johdinta piirrettiin toisensa kohtaavien liitäntäpisteiden välille; viennin johtimia ja johdinnumeroita ei luettu
