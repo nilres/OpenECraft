@@ -298,8 +298,13 @@ impl App {
                 self.leave_page_view(back);
             }
             Pane::Project(_) => self.page_pane(ui, idx),
-            Pane::LayoutView => self.layout_view_pane(ui),
-            Pane::WiringWorkbench => self.wiring_workbench_pane(ui),
+            Pane::LayoutView => super::layout_panes::layout_view_pane(&mut self.session, &mut self.view_copy, &mut self.panel_ui, &self.parts_db, ui),
+            Pane::WiringWorkbench => {
+                let hidden = &mut self.shell.workbench_details_hidden;
+                for e in super::layout_panes::wiring_workbench_pane(&mut self.session, &self.plugins, &mut self.mounting_ui, &mut self.wiring_ui, &mut self.panel_ui, hidden, ui) {
+                    self.notify_error(ui.ctx(), e);
+                }
+            }
             Pane::LightingView => {
                 if let Some(e) = super::lighting_ui::lighting_view_pane(&mut self.session, &self.plugins, &mut self.lighting, ui) {
                     self.notify_error(ui.ctx(), e);
@@ -314,9 +319,13 @@ impl App {
                         Pane::Properties => {
                             egui::ScrollArea::vertical().id_salt("props").auto_shrink([false, false]).show(ui, |ui| self.properties(ui, idx));
                         }
-                        Pane::LayoutSpaces => self.layout_spaces_pane(ui),
-                        Pane::LayoutProperties => self.layout_properties_pane(ui),
-                        Pane::WiringChecklist => self.wiring_checklist_pane(ui),
+                        Pane::LayoutSpaces => super::layout_panes::layout_spaces_pane(&mut self.session, &self.plugins, &mut self.view_copy, &mut self.panel_ui, &self.parts_db, ui),
+                        Pane::LayoutProperties => super::layout_panes::layout_properties_pane(&mut self.session, &self.plugins, &mut self.view_copy, &mut self.panel_ui, &self.parts_db, ui),
+                        Pane::WiringChecklist => {
+                            for e in super::layout_panes::wiring_checklist_pane(&mut self.session, &self.plugins, &mut self.mounting_ui, &mut self.wiring_ui, &mut self.panel_ui, ui) {
+                                self.notify_error(ui.ctx(), e);
+                            }
+                        }
                         Pane::Tool(t) => self.tool_pane(ui, t),
                         Pane::Page | Pane::PageView(_) | Pane::Project(_) | Pane::LayoutView | Pane::WiringWorkbench | Pane::LightingView => {}
                     }
@@ -331,8 +340,21 @@ impl App {
         match t {
             // Only the main window's stand-in while the page is in a window of its own
             // (`PaneWindows::keep_document`); dropped from stored arrangements.
-            T::Start => self.start_page(ui),
-            T::Help => self.help_pane(ui),
+            T::Start => {
+                let project = (!self.closed).then_some(self.session.prj.info.name.as_str());
+                if let Some(ask) = super::start_page::start_page(project, &mut self.shell.welcome, &self.recent, ui) {
+                    self.start_asked(ui.ctx(), ask);
+                }
+            }
+            T::Help => {
+                let out = super::help_pane::help_pane(&self.editor, &mut self.help, ui);
+                if out.show {
+                    self.show_pane(Pane::Tool(T::Help));
+                }
+                if out.shortcuts {
+                    self.settings.open_at(settings_ui::Node::Shortcuts);
+                }
+            }
             T::Reports => self.reports_pane(ui),
             T::Tables => {
                 let out = super::tables_ui::tables_pane(&mut self.session, &mut self.tables_ui, ui);
@@ -390,7 +412,23 @@ impl App {
                     self.ask_next_revision("edit_connection_classes", asked.refusal, move |prj| classes::apply_step(prj, &step));
                 }
             }
-            T::TerminalStrips => self.strips_pane(ui),
+            T::TerminalStrips => {
+                let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
+                let out = super::engineering::strips_pane(&mut self.session, &self.plugins, &mut self.eng, can_add, ui);
+                let ctx = ui.ctx().clone();
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
+                }
+                for step in out.steps {
+                    self.engineering_step(&ctx, step);
+                }
+                if out.new_strip {
+                    self.run(&ctx, Cmd::NewTerminalStrip);
+                }
+                if let Some((page, id)) = out.jump {
+                    self.goto(page, id);
+                }
+            }
             T::Plugs => {
                 let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.plugs_ui, ui);
                 if out.diagram {
@@ -404,7 +442,31 @@ impl App {
                     self.notify_error(ui.ctx(), e);
                 }
             }
-            T::PlcOverview => self.plc_overview_pane(ui),
+            T::PlcOverview => {
+                let out = super::engineering::plc_overview_pane(&mut self.session, &self.plugins, &mut self.eng, ui);
+                let ctx = ui.ctx().clone();
+                if let Some(e) = out.error {
+                    self.notify_error(&ctx, e);
+                }
+                for n in out.notes {
+                    self.notify(&ctx, n);
+                }
+                if let Some(step) = out.step {
+                    self.engineering_step(&ctx, step);
+                }
+                if let Some(csv) = out.csv {
+                    self.export(&ctx, "plc_symbols.csv".into(), ("CSV", "csv"), csv);
+                }
+                if out.import {
+                    self.io.open(&ctx, Purpose::PlcTable);
+                }
+                if let Some((page, id)) = out.jump {
+                    self.goto(page, id);
+                }
+                if let Some(p) = out.probe {
+                    self.probe_plc_point(&p);
+                }
+            }
             T::PlcHardware => self.plc_hw_pane(ui),
             T::Macros => self.macros_pane(ui),
             T::Harnesses => {
@@ -428,8 +490,33 @@ impl App {
                     }
                 }
             }
-            T::FieldWiring => self.field_pane(ui),
-            T::Buildings => self.buildings_pane(ui),
+            T::FieldWiring => {
+                let out = super::field_ui::field_pane(&mut self.session, &self.plugins, &mut self.field_ui, ui);
+                let ctx = ui.ctx().clone();
+                if let Some(svg) = out.svg {
+                    self.export(&ctx, self.suggested_name("svg"), (tr("SVG drawing"), "svg"), svg);
+                }
+                if let Some(k) = out.report {
+                    self.report_kind = k;
+                    self.show_reports = true;
+                }
+                for n in out.notices {
+                    self.notify(&ctx, n);
+                }
+            }
+            T::Buildings => {
+                let folder = self.ref_folder();
+                let out = super::buildings_ui::buildings_pane(&mut self.session, &self.plugins, &mut self.buildings_ui, ui, folder.as_deref());
+                if let Some(a) = out.ref_action {
+                    self.ref_drawing_action(ui.ctx(), a);
+                }
+                if let Some(tool) = out.site_tool {
+                    self.panel_ui.choose_site_tool(tool);
+                }
+                if let Some(level) = out.open_plan {
+                    self.io.open(ui.ctx(), Purpose::FloorPlan(level));
+                }
+            }
             T::Revisions => {
                 let user = self.user_name();
                 let out = super::revisions_ui::revisions_pane(&mut self.session, &mut self.revisions_ui, &user, &mut self.editor.show_revision_marks, ui);
@@ -505,13 +592,13 @@ impl App {
                     self.notify_ok(&ctx, n);
                 }
                 if let Some(target) = out.switch {
-                    if let Err(e) = self.switch_branch(target.as_deref()) {
+                    if let Err(e) = self.switch_branch(&ctx, target.as_deref()) {
                         self.notify_error(&ctx, e);
                     }
                 }
                 // The review compares the branch shown with its start.
                 if let Some(name) = out.review {
-                    let shown = if self.session.branch_name() == Some(name.as_str()) { Ok(()) } else { self.switch_branch(Some(&name)) };
+                    let shown = if self.session.branch_name() == Some(name.as_str()) { Ok(()) } else { self.switch_branch(&ctx, Some(&name)) };
                     match shown.and_then(|()| self.session.read_branch(&name)) {
                         Ok(b) => {
                             self.compare_ui.set_kept(openecraft_i18n::tr_fmt!("Start of the branch {}", name), b.base);
@@ -567,7 +654,23 @@ impl App {
                     self.goto(page, id);
                 }
             }
-            T::Electrical => self.electrical_pane(ui),
+            T::Electrical => {
+                let out = super::electrical_ui::electrical_pane(&mut self.session, &mut self.electrical_ui, ui);
+                let ctx = ui.ctx().clone();
+                if out.import {
+                    self.io.open(&ctx, Purpose::RuleSets);
+                }
+                if let Some(json) = out.export {
+                    self.export(&ctx, "rule_sets.json".into(), (tr("OpenECraft rule sets"), "json"), json);
+                }
+                if let Some(k) = out.report {
+                    self.report_kind = k;
+                    self.show_reports = true;
+                }
+                if let Some((page, id)) = out.jump {
+                    self.goto(page, id);
+                }
+            }
             T::Inspection => {
                 let user = self.user_name();
                 let out = super::inspection_ui::inspection_pane(&mut self.session, &mut self.inspection_ui, &user, ui);
@@ -618,9 +721,31 @@ impl App {
                     self.save_as_template();
                 }
             }
-            T::Projects => self.projects_pane(ui),
-            T::Structure => self.structure_pane(ui),
-            T::PropertyDatabase => self.property_db_pane(ui),
+            T::Projects => {
+                let out = super::projects_ui::projects_pane(&mut self.session, &self.plugins, &mut self.projects_ui, &mut self.editor.selection, ui);
+                self.projects_asked(ui.ctx(), out);
+            }
+            T::Structure => {
+                let out = super::structure_ui::structure_pane(&mut self.session, &self.plugins, &mut self.structure_ui, ui);
+                let ctx = ui.ctx().clone();
+                if let Some(e) = out.error {
+                    self.notify_error(&ctx, e);
+                }
+                if let Some(a) = out.action {
+                    self.structure_action(&ctx, a);
+                }
+            }
+            T::PropertyDatabase => {
+                self.properties_ui.project = self.current;
+                let out = super::properties_ui::property_db_pane(&mut self.session, &self.plugins, &mut self.properties_ui, ui);
+                let ctx = ui.ctx().clone();
+                for n in out.notices {
+                    self.notify(&ctx, n);
+                }
+                if let Some(a) = out.action {
+                    self.property_db_action(&ctx, a);
+                }
+            }
             T::SymbolEditor => self.symbol_editor_pane(ui),
             T::BulkReplace => {
                 let can_replace = !self.view_only() && self.plugins.command("update_symbol").is_some();
@@ -637,22 +762,39 @@ impl App {
                     self.goto(page, id);
                 }
             }
-            T::Forms => self.forms_pane(ui),
+            T::Forms => {
+                let reports = self.report_list("");
+                let server_ok = !self.parts_ui.server.read_only() && !self.parts_ui.server.busy();
+                let env = super::forms_ui::FormsEnv { project: self.current, reports: &reports, server_ok };
+                let out = super::forms_ui::forms_pane(&mut self.session, &self.plugins, &mut self.forms_ui, &mut self.pages_ui, &env, ui);
+                self.forms_asked(ui.ctx(), out);
+            }
             T::ReportDesigner => {
                 let view_only = self.view_only();
                 if let Some((page, id)) = super::report_designer_ui::report_designer_pane(&mut self.session, &mut self.report_designer_ui, &self.plugins, self.current, view_only, ui) {
                     self.goto(page, id);
                 }
             }
+            T::WorkingSections => {
+                let view_only = self.view_only();
+                super::working_sections_ui::working_sections_pane(&mut self.session, &mut self.working_sections_ui, &self.plugins, self.current, view_only, ui);
+            }
             T::ReportBlocks => {
                 let reports = self.report_list("");
-                let out = super::report_blocks_ui::report_blocks_pane(&mut self.session, &mut self.report_blocks_ui, &reports, ui);
+                let stale = self.session.outdated_blocks(&self.plugins);
+                let out = super::report_blocks_ui::report_blocks_pane(&mut self.session, &mut self.report_blocks_ui, &reports, &stale, ui);
                 let ctx = ui.ctx().clone();
                 let notice = out.notice.or_else(|| out.generate.map(|i| self.generate_report_block(i))).or_else(|| out.generate_level.as_ref().map(|l| self.generate_report_level(l)));
                 match notice {
                     Some(Ok(msg)) => self.notify(&ctx, msg),
                     Some(Err(e)) => self.notify_error(&ctx, e),
                     None => {}
+                }
+                if let Some(Err(e)) = out.freeze.map(|(i, frozen)| self.freeze_report_block(i, frozen)) {
+                    self.notify_error(&ctx, e);
+                }
+                if let Some(Err(e)) = out.follow.map(|(i, auto)| self.follow_report_block(i, auto)) {
+                    self.notify_error(&ctx, e);
                 }
                 if out.generate_all {
                     self.generate_report_blocks(&ctx);
@@ -663,7 +805,11 @@ impl App {
             }
             T::Parts => self.parts_pane(ui),
             T::DataPortal => self.portal_pane(ui),
-            T::ProjectServer => self.remote_pane(ui),
+            T::ProjectServer => {
+                let backup = self.remote_backup();
+                let out = super::remote_ui::remote_pane(&mut self.session, &mut self.remote, &mut self.shell.server_autosave, backup.as_ref(), ui);
+                self.remote_asked(ui.ctx(), out);
+            }
             T::Vault => {
                 let ctx = ui.ctx().clone();
                 let offers = if self.vault.signed_in { self.vault_offers() } else { Vec::new() };
@@ -686,7 +832,11 @@ impl App {
                 }
             }
             T::Assistant => self.assistant_pane(ui),
-            T::Simulation => self.simulation_pane(ui),
+            T::Simulation => {
+                self.simulation_toolbar(ui);
+                let out = super::simulation_ui::simulation_pane(&mut self.session, &self.plugins, &mut self.simulation, ui);
+                self.simulation_asked(ui.ctx(), out);
+            }
             T::Timing => super::simulation_ui::simulation_timing_pane(&mut self.simulation, ui),
             T::PlcProgram => {
                 if super::simulation_ui::simulation_plc_pane(&self.session, &self.plugins, &mut self.simulation, ui) {
@@ -758,18 +908,20 @@ impl App {
         self.page_tabs_bar(ui);
         let page = self.session.page;
         let locked_by = self.page_locked_by();
-        self.editor.read_only = locked_by.is_some() || self.view_only();
+        let outside = self.page_outside(page);
+        self.editor.read_only = locked_by.is_some() || self.view_only() || outside.is_some();
         self.editor.read_only_reason = match locked_by {
             Some(user) => tr_fmt!("Locked by {} on the project server – read only", user),
             None if self.remote.viewer() => tr("You may only view this project.").to_string(),
             None if self.edited_in_another_tab() => tr("Another tab of the browser edits this project – read only").to_string(),
-            None => String::new(),
+            None => outside.unwrap_or_default(),
         };
         self.editor.review_selected = self.review_ui.selected;
         self.editor.full_crosshair = self.shell.full_crosshair;
         self.editor.dynamic.on = self.shell.dynamic_input;
         self.editor.show_switched_off = !self.shell.hide_switched_off;
         self.simulation_on_page(page);
+        self.drag_objects_to_project(&ctx);
         // The page is read where it lies; a frame that writes it gives its change as ops, an edit
         // that stays open until the gesture ends (the commit after it makes it one undo step).
         // A drag keeps the copy between its frames, so that a frame of it copies nothing.
@@ -854,8 +1006,8 @@ impl App {
             ctx.request_repaint();
             return;
         }
-        // Not on a page another user has locked meanwhile.
-        let locked: BTreeSet<u64> = (0..self.session.prj.pages.len()).filter(|i| self.page_holder(*i).is_some()).flat_map(|i| self.session.prj.pages[i].symbols.iter().map(|s| s.id)).collect();
+        // Not on a page that is read only meanwhile.
+        let locked: BTreeSet<u64> = (0..self.session.prj.pages.len()).filter(|i| self.page_read_only(*i).is_some()).flat_map(|i| self.session.prj.pages[i].symbols.iter().map(|s| s.id)).collect();
         let owners = self.editor.texts_left() - &locked;
         if drop_given_texts(&mut self.session, &owners) {
             self.editor.end_texts_left();
@@ -917,9 +1069,14 @@ impl App {
                                 let name = structure::page_full_name(pg);
                                 let full = if pg.description.is_empty() { name } else { format!("{name}  {}", pg.description) };
                                 let label = dock::truncate_label(&full, 28);
-                                let mut r = ui.add(egui::Button::selectable(Some(id) == current, RichText::new(&label).small()).sense(sense));
+                                let read_only = self.page_read_only(i);
+                                let shown = if read_only.is_some() { format!("{label} 🔒") } else { label.clone() };
+                                let mut r = ui.add(egui::Button::selectable(Some(id) == current, RichText::new(shown).small()).sense(sense));
                                 if label != full {
                                     r = r.on_hover_text(&full);
+                                }
+                                if let Some(why) = read_only {
+                                    r = r.on_hover_text(why);
                                 }
                                 if turned && Some(id) == current {
                                     r.scroll_to_me(None);
