@@ -298,11 +298,11 @@ fn drag_out(app: &mut App, n: u32, to: egui::Pos2) -> (Project, SymbolInst, open
 #[test]
 fn a_symbol_dragged_into_the_window_of_another_project_is_copied_under_the_pointer() {
     let (mut app, _ctx, n) = two_projects();
-    let rev = app.session.history.rev;
+    let steps = app.session.history.undo_steps();
     let to = egui::pos2(1100.0 + 500.0, 400.0);
     let (before, sym, held) = drag_out(&mut app, n, to);
     assert_eq!(app.session.prj, before, "the source is unchanged");
-    assert_eq!(app.session.history.rev, rev, "no step of the source");
+    assert_eq!(app.session.history.undo_steps(), steps, "no step of the source");
     let target = app.parked.iter().find(|p| p.project == n).unwrap();
     let page = &target.session.prj.pages[target.session.page];
     assert_eq!(page.symbols.len(), 1);
