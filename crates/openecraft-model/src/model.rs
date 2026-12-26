@@ -3330,7 +3330,7 @@ pub fn width_factor(f: f32) -> f32 {
     Some(f).filter(|f| WIDTH_FACTOR.contains(f)).unwrap_or(1.0)
 }
 
-pub(crate) fn is_unit(v: &f32) -> bool {
+fn is_unit(v: &f32) -> bool {
     *v == 1.0
 }
 
@@ -3411,7 +3411,7 @@ fn is_schematic(kind: &PageKind) -> bool {
     stored_default(&()) && *kind == PageKind::Schematic
 }
 
-pub(crate) fn unit() -> f32 {
+fn unit() -> f32 {
     1.0
 }
 
