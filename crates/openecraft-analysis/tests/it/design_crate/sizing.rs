@@ -1,16 +1,26 @@
 #![allow(unused_imports)]
 use openecraft_core::sizing::*;
 // uses of the module
-use openecraft_core::electrical::ConditionsExt;
-use openecraft_i18n::tr_fmt;
-use openecraft_core::model::*;
-use openecraft_core::units::{check_rating, parse_current, parse_voltage};
-use openecraft_core::netlist::{Connection, Netlist, PinRef};
-use openecraft_core::parts::{kind_of_symbol, FnKind, Part};
-use openecraft_core::potentials::props_of;
-use openecraft_core::issue::{Issue, Severity};
-use openecraft_core::symbols::{ContactKind, Func};
-use std::collections::{BTreeSet, HashSet, VecDeque};
+use openecraft_core::electrical::ConditionsExt;
+
+use openecraft_i18n::tr_fmt;
+
+use openecraft_core::model::*;
+
+use openecraft_core::units::{check_rating, parse_current, parse_voltage};
+
+use openecraft_core::netlist::{Connection, Netlist, PinRef};
+
+use openecraft_core::parts::{kind_of_symbol, FnKind, Part};
+
+use openecraft_core::potentials::props_of;
+
+use openecraft_core::issue::{Issue, Severity};
+
+use openecraft_core::symbols::{ContactKind, Func};
+
+use std::collections::{BTreeSet, HashSet, VecDeque};
+
 use openecraft_core::model::rules::VOLTAGE_DROP_LIMIT;
 use openecraft_core::geom::p;
 use openecraft_core::parts::{FunctionTemplate, PartRef};
@@ -327,4 +337,149 @@ fn the_characteristic_of_a_part_without_templates_is_read() {
     prj.parts[1].tech_data = "Characteristic: D".into();
     assert_eq!(openecraft_core::protection::stated_characteristic(&prj, "-F1"), Some(openecraft_core::protection::Characteristic::B));
     assert_eq!(openecraft_core::protection::of_device(&prj, "-F1").map(|p| p.characteristic), Some(openecraft_core::protection::Characteristic::B));
+}
+
+/// L1 → -F1 (63 A) → 16 mm² → -K1, with a tap of `cs` to `load` off the middle of it. `first`: the
+/// tap is drawn before the thick wires.
+fn branch(cs: &str, load: (&str, &str), first: bool) -> (Project, u64) {
+    let mut prj = Project::default();
+    sym(&mut prj, "pot_l1", 100.0, 76.0, "", "L1");
+    wire(&mut prj, 100.0, 80.0, 100.0, 96.0, "16 mm²");
+    sym(&mut prj, "cb1", 100.0, 100.0, "-F1", "");
+    let mut thin = 0;
+    for tap in [first, !first] {
+        if tap {
+            thin = wire(&mut prj, 100.0, 110.0, 140.0, 110.0, cs);
+            wire(&mut prj, 140.0, 110.0, 140.0, 116.0, cs);
+        } else {
+            wire(&mut prj, 100.0, 104.0, 100.0, 110.0, "16 mm²");
+            wire(&mut prj, 100.0, 110.0, 100.0, 116.0, "16 mm²");
+        }
+    }
+    sym(&mut prj, "main1", 100.0, 120.0, "-K1", "");
+    sym(&mut prj, load.0, 140.0, 120.0, load.1, "");
+    assign(&mut prj, "-F1", "ACME.MCB63", FnKind::Breaker1, "1 2", "63 A", "");
+    prj.electrical.conditions.ambient = 35.0;
+    (prj, thin)
+}
+
+fn thin_wires(prj: &Project) -> Vec<Overload> {
+    overloads(prj, &Netlist::build(prj, true), &Netlist::build(prj, false))
+}
+
+#[test]
+fn a_thin_tap_is_found_in_whatever_order_it_is_drawn() {
+    for first in [true, false] {
+        let (mut prj, thin) = branch("1.5 mm²", ("lamp", "-P1"), first);
+        let o = thin_wires(&prj);
+        assert_eq!(o.len(), 1, "{first}: {o:?}");
+        assert_eq!((o[0].cross_section.as_str(), o[0].target.1, o[0].wires.len()), ("1.5 mm²", thin, 2), "{first}");
+        // Only the wires that carry too little are changed: the thick ones stay.
+        prj.pages[0].wires[0].cross_section = "50 mm²".into();
+        let kept: Vec<(u64, String)> = prj.pages[0].wires.iter().filter(|w| w.cross_section != "1.5 mm²").map(|w| (w.id, w.cross_section.clone())).collect();
+        assert_eq!(size_wires(&mut prj), 2);
+        assert!(kept.iter().all(|(id, cs)| prj.pages[0].wires.iter().any(|w| w.id == *id && w.cross_section == *cs)));
+        assert!(thin_wires(&prj).is_empty());
+    }
+}
+
+#[test]
+fn a_tap_is_protected_by_the_device_it_leads_to_not_by_that_of_another_branch() {
+    for first in [true, false] {
+        // To a breaker of 10 A: protected at its end, beside the contactor on the thick wire.
+        let (mut prj, _) = branch("1.5 mm²", ("cb1", "-F2"), first);
+        assign(&mut prj, "-F2", "ACME.MCB", FnKind::Breaker1, "1 2", "10 A", "");
+        assert!(thin_wires(&prj).is_empty(), "{first}: {:?}", thin_wires(&prj));
+        // A lamp on the thin tap, the breaker of 10 A on the thick wire instead of the contactor.
+        let (mut prj, thin) = branch("1.5 mm²", ("lamp", "-P1"), first);
+        let k1 = prj.pages[0].symbols.iter_mut().find(|s| s.tag == "-K1").unwrap();
+        (k1.sym, k1.tag) = ("cb1".into(), "-F2".into());
+        assign(&mut prj, "-F2", "ACME.MCB", FnKind::Breaker1, "1 2", "10 A", "");
+        assert_eq!(thin_wires(&prj).iter().map(|o| o.target.1).collect::<Vec<_>>(), [thin], "{first}");
+    }
+}
+
+#[test]
+fn a_tap_to_a_surge_arrester_alone_carries_no_load_current() {
+    for first in [true, false] {
+        let (mut prj, thin) = branch("1.5 mm²", ("spd", "-F9"), first);
+        assert!(thin_wires(&prj).is_empty(), "{first}: {:?}", thin_wires(&prj));
+        assert_eq!(size_wires(&mut prj), 0);
+        // A lamp on the same tap draws one.
+        wire(&mut prj, 140.0, 110.0, 180.0, 110.0, "16 mm²");
+        wire(&mut prj, 180.0, 110.0, 180.0, 116.0, "16 mm²");
+        sym(&mut prj, "lamp", 180.0, 120.0, "-P1", "");
+        assert_eq!(thin_wires(&prj).iter().map(|o| (o.target.1, o.wires.len())).collect::<Vec<_>>(), [(thin, 1)], "{first}");
+    }
+}
+
+#[test]
+fn the_cores_of_a_cable_count_with_their_own_cross_section() {
+    // The feed is 16 mm²; the wire to the lamp is a core of 1.5 mm² in a cable of 16 mm².
+    let (mut prj, _, load) = circuit("16 mm²", "", "50 A");
+    prj.cables.push(Cable { id: 900, tag: "-W1".into(), cores: "1 2".into(), cross_section: "16 mm²".into(), ..Default::default() });
+    let w = prj.pages[0].wires.iter_mut().find(|w| w.id == load).unwrap();
+    (w.cable, w.core) = ("-W1".into(), "1".into());
+    assert!(thin_wires(&prj).is_empty());
+    prj.cables[0].core_row_mut("1", || 901).unwrap().cross_section = "1.5 mm²".into();
+    assert_eq!(thin_wires(&prj).iter().map(|o| (o.target.1, o.cross_section.as_str())).collect::<Vec<_>>(), [(load, "1.5 mm²")]);
+}
+
+#[test]
+fn a_cross_section_the_table_does_not_have_is_not_verified() {
+    let messages = |cs: &str, breaker: &str| -> Vec<(Severity, String)> {
+        let (prj, _, _) = circuit("300 mm²", cs, breaker);
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        problems(&prj, &nl, &open, &openecraft_core::netlist::connections(&prj, &nl, &open)).into_iter().map(|i| (i.severity, i.message())).collect()
+    };
+    let not = |text: &str| (Severity::Warning, format!("-F1: not verified, {text}"));
+    // 300 mm² carry more than the 208 A of the last cross-section of the table.
+    assert!(messages("300 mm²", "160 A").is_empty());
+    assert_eq!(messages("300 mm²", "400 A"), [not("no current-carrying capacity known for the cross-section 300 mm² behind it")]);
+    assert_eq!(messages("thick", "16 A"), [not("no current-carrying capacity known for the cross-section thick behind it")]);
+    assert_eq!(messages("", "16 A"), [not("cross-section of wires behind it missing")]);
+    assert_eq!(messages("1.5 mm²", ""), [not("rated current missing: the wires behind it are not checked")]);
+}
+
+#[test]
+fn a_cable_with_a_load_names_the_data_its_checks_need() {
+    let mut prj = Project::new_default();
+    for (i, x) in [100.0, 108.0, 116.0].into_iter().enumerate() {
+        wire(&mut prj, x, 104.0, x, 196.0, "");
+        let w = prj.pages[0].wires.last_mut().unwrap();
+        (w.cable, w.core) = ("-W1".into(), ["BN", "BK", "GY"][i].into());
+        sym(&mut prj, "term", x, 100.0, "-X1", &(i + 1).to_string());
+    }
+    sym(&mut prj, "motor3", 100.0, 200.0, "-M1", "");
+    assign(&mut prj, "-M1", "ACME.MOT", FnKind::Motor3, "U1 V1 W1 PE", "1.9 A", "");
+    prj.cables.push(Cable { id: 900, tag: "-W1".into(), cores: "BN BK GY GNYE".into(), ..Default::default() });
+    let drop = |prj: &Project| cable_drops(prj, &Analysis::build(prj).connections).remove(0);
+    let d = drop(&prj);
+    let missing: Vec<String> = d.missing().iter().map(|t| t.text()).collect();
+    assert_eq!(missing, ["-W1: not verified, cross-section missing or unreadable", "-W1: voltage drop not verified, length missing", "-W1: voltage drop not verified, voltage of the load -M1 missing"]);
+    assert_eq!(d.verdict(5.0), Some(openecraft_core::issue::Verdict::NotVerified));
+    prj.parts[0].voltage = "400 V".into();
+    (prj.cables[0].cross_section, prj.cables[0].length) = ("1.5 mm²".into(), 20.0);
+    assert_eq!(drop(&prj).verdict(5.0), Some(openecraft_core::issue::Verdict::Pass));
+    prj.cables[0].length = 5000.0;
+    assert_eq!(drop(&prj).verdict(5.0), Some(openecraft_core::issue::Verdict::Fail));
+    // Without a load of a known current there is nothing to compare.
+    prj.parts[0].current.clear();
+    assert_eq!(drop(&prj).verdict(5.0), None);
+}
+
+#[test]
+fn a_device_on_the_protective_conductor_alone_is_no_load_of_the_cable() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (f1, pot, x1) = (k.sym("cb1", 100.0, 40.0, "-F1", ""), k.sym("pot_pe", 140.0, 20.0, "", "PE"), k.sym("term_pe", 140.0, 40.0, "-X1", "PE"));
+    let (e1, p1) = (k.sym("heater", 100.0, 80.0, "-E1", ""), k.sym("lamp", 140.0, 80.0, "-P1", ""));
+    k.prj.pages[0].symbols.iter_mut().find(|s| s.id == x1).unwrap().pins = vec!["in".into(), "out".into()];
+    k.wire((pot, ""), (x1, "in"));
+    k.core((f1, "2"), (e1, "1"), "-W1", "1");
+    k.core((x1, "out"), (p1, "X1"), "-W1", "GNYE");
+    k.cable("-W1", "1 GNYE", "2.5 mm²", 10.0);
+    k.part("-E1", FnKind::Heater, "1 2", |p| p.current = "4 A".into());
+    k.part("-P1", FnKind::Signal, "X1 X2", |p| p.current = "40 A".into());
+    let d = cable_drops(&k.prj, &Analysis::build(&k.prj).connections).remove(0);
+    assert_eq!((d.load.as_str(), d.current), ("-E1", Some(4.0)));
 }

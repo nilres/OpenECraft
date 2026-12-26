@@ -292,8 +292,10 @@ fn electrical_sizing(prj: &Project, _: &Args) -> Result<Value, String> {
     let an = Analysis::build(prj);
     let overloads: Vec<Value> = sizing::overloads(prj, &nl, &open)
         .into_iter()
-        .map(|o| json!({ "device": o.device, "rated_a": o.rated, "cross_section": o.cross_section, "capacity_a": o.ampacity, "page": prj.pages[o.target.0].name, "wire": o.target.1 }))
+        .map(|o| json!({ "device": o.device, "rated_a": o.rated, "cross_section": o.cross_section, "capacity_a": o.ampacity, "page": prj.pages[o.target.0].name, "wire": o.target.1, "wires": o.wires.iter().map(|w| w.1).collect::<Vec<_>>() }))
         .collect();
+    let limit = openecraft_core::rules::limits(prj).voltage_drop;
+    let not_verified: Vec<Value> = sizing::unverified(prj, &nl, &open).into_iter().map(|(text, (page, wire))| json!({ "message": text.text(), "page": prj.pages[page].name, "wire": wire })).collect();
     let cables: Vec<Value> = sizing::cable_drops(prj, &an.connections)
         .into_iter()
         .map(|d| {
@@ -308,10 +310,12 @@ fn electrical_sizing(prj: &Project, _: &Args) -> Result<Value, String> {
                 "voltage_drop_v": d.drop.map(|x| x.0),
                 "voltage_drop_percent": d.drop.map(|x| x.1),
                 "capacity_a": d.ampacity,
+                "result": d.verdict(limit).map(|v| v.key()),
+                "missing": d.missing().iter().map(|t| t.text()).collect::<Vec<_>>(),
             })
         })
         .collect();
-    Ok(json!({ "too_thin": overloads, "cables": cables, "voltage_drop_limit_percent": openecraft_core::rules::limits(prj).voltage_drop }))
+    Ok(json!({ "too_thin": overloads, "not_verified": not_verified, "cables": cables, "voltage_drop_limit_percent": limit }))
 }
 
 #[cfg(test)]

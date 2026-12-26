@@ -791,6 +791,7 @@ Breaking capacity: 100 kA".into();
 
     let p = c.add("GEN.SOCKET-DIN-16A", "Socket outlet type F for mounting rail, 16 A 250 V", "Installation devices", "Socket outlet", "X", 14.0, (45.0, 90.0, 60.0, 0.1), &[(SocketOutlet, "L N PE")]);
     p.current = "16 A".into();
+    p.voltage = "250 V AC".into();
     // Service outlets of Swiss distribution boards: types 13 and 23 of SN 441011 for the
     // mounting rail, 3.5 modules wide.
     for (number, desc, current, price) in [
