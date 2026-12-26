@@ -359,7 +359,7 @@ fn load_calculation(prj: &Project, _: &Args) -> Result<Value, String> {
         .iter()
         .map(|l| json!({ "device": l.device, "kind": l.kind.title(), "feeder": l.feeder, "phases": l.phases, "power_kw": l.power, "apparent_kva": l.apparent, "current_a": l.current }))
         .collect();
-    let feeders: Vec<Value> = c.feeders.iter().map(|f| json!({ "device": f.device, "rated_a": f.rated, "loads": f.loads, "current_a": f.current })).collect();
+    let feeders: Vec<Value> = c.feeders.iter().map(|f| json!({ "device": f.device, "rated_a": f.rated, "loads": f.loads, "current_a": f.current, "diversity": f.diversity })).collect();
     let budgets: Vec<Value> = c
         .budgets
         .iter()

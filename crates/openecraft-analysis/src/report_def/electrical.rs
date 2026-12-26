@@ -109,7 +109,7 @@ pub(super) fn loads(prj: &Project, nl: &Netlist) -> DerivedRows {
     }
     for f in &c.feeders {
         // The rated current stands in the column of the apparent power.
-        let cells = [f.device.clone(), tr_fmt!("Loads behind it: {}", f.loads), none(), none(), none(), num(f.rated, 1), num(f.current, 2)];
+        let cells = [f.device.clone(), if f.diversity < 1.0 { tr_fmt!("Loads behind it: {} (diversity factor {})", f.loads, num(f.diversity, 2)) } else { tr_fmt!("Loads behind it: {}", f.loads) }, none(), none(), none(), num(f.rated, 1), num(f.current, 2)];
         rows.push((row(cells, "feeder", [None, None, Some(f.current), Some(f.rated)], Value::Num(f.loads as f64)), Some(f.target)));
     }
     let mut sum = |label: String, [kw, kva, a]: [String; 3], kind: &str, [power, apparent, current]: [Option<f32>; 3]| {

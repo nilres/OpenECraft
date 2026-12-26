@@ -759,7 +759,7 @@ fn load_table(prj: &Project, nl: &Netlist) -> Table {
         t.push(vec![l.device.clone(), l.kind.title().into(), l.feeder.clone(), phases, num(l.power, 2), num(l.apparent, 2), num(l.current, 2)], Some(l.target));
     }
     for f in &c.feeders {
-        t.push(vec![f.device.clone(), tr_fmt!("Loads behind it: {}", f.loads), String::new(), String::new(), String::new(), num(f.rated, 1), num(f.current, 2)], Some(f.target));
+        t.push(vec![f.device.clone(), if f.diversity < 1.0 { tr_fmt!("Loads behind it: {} (diversity factor {})", f.loads, num(f.diversity, 2)) } else { tr_fmt!("Loads behind it: {}", f.loads) }, String::new(), String::new(), String::new(), num(f.rated, 1), num(f.current, 2)], Some(f.target));
     }
     let mut row = |label: String, kw: String, kva: String, a: String| t.push(vec![label, String::new(), String::new(), String::new(), kw, kva, a], None);
     row(tr("Installed").into(), num(c.installed.0, 2), num(c.installed.1, 2), String::new());
