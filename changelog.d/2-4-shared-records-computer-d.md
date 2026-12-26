@@ -1,0 +1,1 @@
+- **Large projects copy faster:** the undo history, the checks and the reports share the data of the devices of a project instead of keeping copies of their own.
