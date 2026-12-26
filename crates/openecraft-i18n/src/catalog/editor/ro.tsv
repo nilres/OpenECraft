@@ -3963,3 +3963,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 Listă de tuburi / conducte
 🔎 Data portal	🔎 Portal de date
 🗄 Parts database	🗄 Bază de date de articole
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Un plugin WASM rulează fără acces la fișiere și la rețea. Se încarcă dintr-un fișier ZIP cu plugin.json și modulul său și este păstrat pentru sesiunile următoare.
+Kept plugins that do not load	Pluginuri păstrate care nu se încarcă
+Load WASM plugin…	Încarcă plugin WASM…
+Plugin {} loaded	Pluginul {} a fost încărcat
+Plugins of an earlier session	Pluginuri dintr-o sesiune anterioară
+Signed with a trusted key: {}	Semnat cu o cheie de încredere: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Pluginurile păstrate din sesiunile anterioare nu au putut fi citite. Rămân așa cum sunt; pluginurile încărcate acum dintr-un fișier sunt doar pentru această sesiune.
+The plugins of the last session are still being read. Try again in a moment.	Pluginurile ultimei sesiuni sunt încă în curs de citire. Încercați din nou peste un moment.
+They stay kept and are tried again at the next start.	Rămân păstrate și se încearcă din nou la următoarea pornire.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Acordați-i încredere doar dacă știți cine l-a creat. Este apoi păstrat pentru sesiunile următoare; pentru altă versiune se întreabă din nou.
+WASM plugin (ZIP)	Plugin WASM (ZIP)
+What it may do	Ce are voie să facă
+{} is no plugin that can be loaded.	{} nu este un plugin care poate fi încărcat.
+Trust this plugin?	Aveți încredere în acest plugin?
+This plugin is not started before you allow it. What it says about itself is not proven.	Acest plugin nu este pornit înainte să permiteți. Ceea ce spune despre sine nu este dovedit.
+Names as its author	Indică drept autor
+No signature	Fără semnătură
+Signed with a key that nobody here confirmed: {}	Semnat cu o cheie pe care nimeni de aici nu a confirmat-o: {}
+Trust and start	Acordă încredere și pornește
+Do not trust	Nu acorda încredere
+Plugin	Plugin

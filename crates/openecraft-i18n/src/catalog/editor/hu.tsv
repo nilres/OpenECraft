@@ -3971,3 +3971,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 Cső- / tömlőanyag-lista
 🔎 Data portal	🔎 Adatportál
 🗄 Parts database	🗄 Alkatrész-adatbázis
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	A WASM-bővítmény a fájlokhoz és a hálózathoz való hozzáférés nélkül fut. Egy ZIP-fájlból töltődik be, amelyben a plugin.json és a modulja van, és a következő munkamenetekre is megmarad.
+Kept plugins that do not load	Megőrzött bővítmények, amelyek nem tölthetők be
+Load WASM plugin…	WASM-bővítmény betöltése…
+Plugin {} loaded	{} bővítmény betöltve
+Plugins of an earlier session	Egy korábbi munkamenet bővítményei
+Signed with a trusted key: {}	Megbízható kulccsal aláírva: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	A korábbi munkamenetekből megőrzött bővítmények nem olvashatók. Változatlanul maradnak; a most fájlból betöltött bővítmények csak erre a munkamenetre szólnak.
+The plugins of the last session are still being read. Try again in a moment.	Az utolsó munkamenet bővítményeinek olvasása még tart. Próbálja újra egy pillanat múlva.
+They stay kept and are tried again at the next start.	Megmaradnak, és a következő indításkor a program újra megpróbálja betölteni őket.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Csak akkor bízzon meg benne, ha tudja, ki készítette. Ezután a következő munkamenetekre is megmarad; egy másik verziónál a program újra kérdez.
+WASM plugin (ZIP)	WASM-bővítmény (ZIP)
+What it may do	Mit tehet
+{} is no plugin that can be loaded.	{} nem betölthető bővítmény.
+Trust this plugin?	Megbízik ebben a bővítményben?
+This plugin is not started before you allow it. What it says about itself is not proven.	Ez a bővítmény nem indul el, amíg Ön nem engedélyezi. Amit magáról állít, nem bizonyított.
+Names as its author	Szerzőjeként megadva
+No signature	Nincs aláírás
+Signed with a key that nobody here confirmed: {}	Olyan kulccsal aláírva, amelyet itt senki sem erősített meg: {}
+Trust and start	Megbízom benne, indítás
+Do not trust	Nem bízom benne
+Plugin	Bővítmény

@@ -3964,3 +3964,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 Rör- / slanglista
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabas
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Ett WASM-plugin körs utan åtkomst till filer och nätverket. Det läses in från en ZIP-fil med sin plugin.json och sin modul och behålls till nästa sessioner.
+Kept plugins that do not load	Behållna plugins som inte kan läsas in
+Load WASM plugin…	Läs in WASM-plugin…
+Plugin {} loaded	Plugin {} har lästs in
+Plugins of an earlier session	Plugins från en tidigare session
+Signed with a trusted key: {}	Signerat med en betrodd nyckel: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	De plugins som behållits från tidigare sessioner kunde inte läsas. De lämnas som de är; plugins som läses in från en fil nu gäller bara för den här sessionen.
+The plugins of the last session are still being read. Try again in a moment.	Plugins från senaste sessionen läses fortfarande. Försök igen om en stund.
+They stay kept and are tried again at the next start.	De behålls och ett nytt försök görs vid nästa start.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Lita bara på det om du vet vem som har gjort det. Det behålls sedan till nästa sessioner; för en annan version ställs frågan igen.
+WASM plugin (ZIP)	WASM-plugin (ZIP)
+What it may do	Vad det får göra
+{} is no plugin that can be loaded.	{} är inget plugin som kan läsas in.
+Trust this plugin?	Lita på detta plugin?
+This plugin is not started before you allow it. What it says about itself is not proven.	Detta plugin startas inte förrän du tillåter det. Det som det säger om sig självt är inte bevisat.
+Names as its author	Anger som sin upphovsman
+No signature	Ingen signatur
+Signed with a key that nobody here confirmed: {}	Signerat med en nyckel som ingen här har bekräftat: {}
+Trust and start	Lita på och starta
+Do not trust	Lita inte på
+Plugin	Plugin

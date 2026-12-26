@@ -3964,3 +3964,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 Buis- / leidinglijst
 🔎 Data portal	🔎 Dataportaal
 🗄 Parts database	🗄 Artikeldatabase
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Een WASM-plugin werkt zonder toegang tot bestanden en het netwerk. De plugin wordt geladen uit een ZIP-bestand met plugin.json en de module en blijft bewaard voor de volgende sessies.
+Kept plugins that do not load	Bewaarde plugins die niet laden
+Load WASM plugin…	WASM-plugin laden…
+Plugin {} loaded	Plugin {} geladen
+Plugins of an earlier session	Plugins van een eerdere sessie
+Signed with a trusted key: {}	Ondertekend met een vertrouwde sleutel: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	De plugins die van eerdere sessies zijn bewaard, konden niet worden gelezen. Ze blijven zoals ze zijn; plugins die nu uit een bestand worden geladen, gelden alleen voor deze sessie.
+The plugins of the last session are still being read. Try again in a moment.	De plugins van de laatste sessie worden nog gelezen. Probeer het zo meteen opnieuw.
+They stay kept and are tried again at the next start.	Ze blijven bewaard en worden bij de volgende start opnieuw geprobeerd.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Vertrouw de plugin alleen als u weet wie hem heeft gemaakt. Hij blijft dan bewaard voor de volgende sessies; bij een andere versie wordt het opnieuw gevraagd.
+WASM plugin (ZIP)	WASM-plugin (ZIP)
+What it may do	Wat hij mag doen
+{} is no plugin that can be loaded.	{} is geen plugin die kan worden geladen.
+Trust this plugin?	Deze plugin vertrouwen?
+This plugin is not started before you allow it. What it says about itself is not proven.	Deze plugin wordt niet gestart voordat u het toestaat. Wat hij over zichzelf zegt, is niet bewezen.
+Names as its author	Noemt als auteur
+No signature	Geen handtekening
+Signed with a key that nobody here confirmed: {}	Ondertekend met een sleutel die niemand hier heeft bevestigd: {}
+Trust and start	Vertrouwen en starten
+Do not trust	Niet vertrouwen
+Plugin	Plugin

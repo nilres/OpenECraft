@@ -1799,3 +1799,9 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
 {}: {} is too large	{}: {} je příliš velké
+Plugin {} is a program: only WASM plugins are loaded from a file	Plugin {} je program: ze souboru se načítají jen pluginy WASM
+The archive has no {}	Archiv neobsahuje {}
+It runs with your rights: it can read, change and send all files you have access to	Běží s vašimi právy: může číst, měnit a odesílat všechny soubory, ke kterým máte přístup
+It runs in a sandbox without files and network: it can read and change the open project	Běží v izolovaném prostředí bez souborů a sítě: může číst a měnit otevřený projekt
+It runs in a sandbox without files and network: it can read the open project	Běží v izolovaném prostředí bez souborů a sítě: může číst otevřený projekt
+It runs in a sandbox without files and network and does not see the project	Běží v izolovaném prostředí bez souborů a sítě a projekt nevidí

@@ -3963,3 +3963,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 Перелік труб / шлангів
 🔎 Data portal	🔎 Портал даних
 🗄 Parts database	🗄 База даних виробів
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Плагін WASM працює без доступу до файлів і мережі. Він завантажується з ZIP-файлу зі своїм plugin.json і модулем та зберігається для наступних сеансів.
+Kept plugins that do not load	Збережені плагіни, які не завантажуються
+Load WASM plugin…	Завантажити плагін WASM…
+Plugin {} loaded	Плагін {} завантажено
+Plugins of an earlier session	Плагіни попереднього сеансу
+Signed with a trusted key: {}	Підписано довіреним ключем: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Не вдалося прочитати плагіни, збережені з попередніх сеансів. Вони залишаються як є; плагіни, завантажені зараз із файлу, діють лише в цьому сеансі.
+The plugins of the last session are still being read. Try again in a moment.	Плагіни останнього сеансу ще зчитуються. Спробуйте ще раз за мить.
+They stay kept and are tried again at the next start.	Вони залишаються збереженими, і під час наступного запуску спроба повториться.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Довіряйте йому, лише якщо знаєте, хто його створив. Тоді він зберігається для наступних сеансів; для іншої версії запитання з'явиться знову.
+WASM plugin (ZIP)	Плагін WASM (ZIP)
+What it may do	Що йому дозволено
+{} is no plugin that can be loaded.	{} не є плагіном, який можна завантажити.
+Trust this plugin?	Довіряти цьому плагіну?
+This plugin is not started before you allow it. What it says about itself is not proven.	Цей плагін не запускається, доки ви не дозволите. Те, що він повідомляє про себе, не підтверджено.
+Names as its author	Вказує автором
+No signature	Без підпису
+Signed with a key that nobody here confirmed: {}	Підписано ключем, який тут ніхто не підтвердив: {}
+Trust and start	Довіряти й запустити
+Do not trust	Не довіряти
+Plugin	Плагін

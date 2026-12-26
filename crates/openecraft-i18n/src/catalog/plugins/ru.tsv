@@ -1799,3 +1799,9 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {}: part {} is discontinued, successor {}	{}: изделие {} снято с производства, преемник {}
 {}: the program to run is missing	{}: отсутствует запускаемая программа
 {}: {} is too large	{}: {} слишком велико
+Plugin {} is a program: only WASM plugins are loaded from a file	Плагин {} – это программа: из файла загружаются только плагины WASM
+The archive has no {}	В архиве нет {}
+It runs with your rights: it can read, change and send all files you have access to	Он работает с вашими правами: может читать, изменять и отправлять все файлы, к которым у вас есть доступ
+It runs in a sandbox without files and network: it can read and change the open project	Он работает в изолированной среде без файлов и сети: может читать и изменять открытый проект
+It runs in a sandbox without files and network: it can read the open project	Он работает в изолированной среде без файлов и сети: может читать открытый проект
+It runs in a sandbox without files and network and does not see the project	Он работает в изолированной среде без файлов и сети и не видит проект

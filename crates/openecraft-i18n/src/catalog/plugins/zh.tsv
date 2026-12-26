@@ -1778,3 +1778,9 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
 {}: {} is too large	{}：{} 过大
+Plugin {} is a program: only WASM plugins are loaded from a file	插件 {} 是一个程序：只能从文件加载 WASM 插件
+The archive has no {}	存档中没有 {}
+It runs with your rights: it can read, change and send all files you have access to	它以您的权限运行：可以读取、更改和发送您有权访问的所有文件
+It runs in a sandbox without files and network: it can read and change the open project	它在没有文件和网络的隔离环境中运行：可以读取和更改打开的项目
+It runs in a sandbox without files and network: it can read the open project	它在没有文件和网络的隔离环境中运行：可以读取打开的项目
+It runs in a sandbox without files and network and does not see the project	它在没有文件和网络的隔离环境中运行，并且看不到项目

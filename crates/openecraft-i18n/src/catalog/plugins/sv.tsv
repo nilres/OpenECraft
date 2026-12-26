@@ -1799,3 +1799,9 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {}: part {} is discontinued, successor {}	{}: artikel {} har utgått, efterföljare {}
 {}: the program to run is missing	{}: programmet som ska köras saknas
 {}: {} is too large	{}: {} är för stort
+Plugin {} is a program: only WASM plugins are loaded from a file	Plugin {} är ett program: endast WASM-plugins läses in från en fil
+The archive has no {}	Arkivet har ingen {}
+It runs with your rights: it can read, change and send all files you have access to	Det körs med dina rättigheter: det kan läsa, ändra och skicka alla filer du har åtkomst till
+It runs in a sandbox without files and network: it can read and change the open project	Det körs i en isolerad miljö utan filer och nätverk: det kan läsa och ändra det öppna projektet
+It runs in a sandbox without files and network: it can read the open project	Det körs i en isolerad miljö utan filer och nätverk: det kan läsa det öppna projektet
+It runs in a sandbox without files and network and does not see the project	Det körs i en isolerad miljö utan filer och nätverk och ser inte projektet

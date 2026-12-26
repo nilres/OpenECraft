@@ -3843,3 +3843,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 チューブ / 配管リスト
 🔎 Data portal	🔎 データポータル
 🗄 Parts database	🗄 部品データベース
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM プラグインはファイルとネットワークにアクセスせずに動作します。plugin.json とモジュールを含む ZIP ファイルから読み込まれ、次回以降のセッションのために保存されます。
+Kept plugins that do not load	保存されているが読み込めないプラグイン
+Load WASM plugin…	WASM プラグインを読み込む…
+Plugin {} loaded	プラグイン {} を読み込みました
+Plugins of an earlier session	以前のセッションのプラグイン
+Signed with a trusted key: {}	信頼できるキーでサインされています: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	以前のセッションから保存されているプラグインを読み取れませんでした。そのまま残されます。今ファイルから読み込むプラグインはこのセッションでのみ有効です。
+The plugins of the last session are still being read. Try again in a moment.	前回のセッションのプラグインをまだ読み取っています。少し後でもう一度試してください。
+They stay kept and are tried again at the next start.	保存されたまま残り、次回の起動時にもう一度読み込みます。
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	作成者がわかっている場合にのみ信頼してください。その後は次回以降のセッションのために保存されます。別のバージョンの場合はもう一度確認します。
+WASM plugin (ZIP)	WASM プラグイン (ZIP)
+What it may do	許可される操作
+{} is no plugin that can be loaded.	{} は読み込めるプラグインではありません。
+Trust this plugin?	このプラグインを信頼しますか?
+This plugin is not started before you allow it. What it says about itself is not proven.	このプラグインは、許可するまで起動しません。プラグイン自身の説明は証明されていません。
+Names as its author	作成者として記載
+No signature	サインなし
+Signed with a key that nobody here confirmed: {}	ここで誰も確認していないキーでサインされています: {}
+Trust and start	信頼して起動
+Do not trust	信頼しない
+Plugin	プラグイン

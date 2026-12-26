@@ -3964,3 +3964,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 Seznam trubek / potrubí
 🔎 Data portal	🔎 Datový portál
 🗄 Parts database	🗄 Databáze artiklů
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Plugin WASM běží bez přístupu k souborům a síti. Načte se ze souboru ZIP se svým plugin.json a svým modulem a zůstane uložen pro další relace.
+Kept plugins that do not load	Uložené pluginy, které nelze načíst
+Load WASM plugin…	Načíst plugin WASM…
+Plugin {} loaded	Plugin {} načten
+Plugins of an earlier session	Pluginy z dřívější relace
+Signed with a trusted key: {}	Podepsáno důvěryhodným klíčem: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Pluginy uložené z dřívějších relací nelze přečíst. Zůstanou, jak jsou; pluginy načtené nyní ze souboru platí jen pro tuto relaci.
+The plugins of the last session are still being read. Try again in a moment.	Pluginy z poslední relace se ještě čtou. Zkuste to za okamžik znovu.
+They stay kept and are tried again at the next start.	Zůstanou uložené a při příštím spuštění se zkusí načíst znovu.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Důvěřujte mu, jen pokud víte, kdo ho vytvořil. Pak zůstane uložen pro další relace; u jiné verze se zeptá znovu.
+WASM plugin (ZIP)	Plugin WASM (ZIP)
+What it may do	Co smí dělat
+{} is no plugin that can be loaded.	{} není plugin, který lze načíst.
+Trust this plugin?	Důvěřovat tomuto pluginu?
+This plugin is not started before you allow it. What it says about itself is not proven.	Tento plugin se nespustí, dokud to nepovolíte. Co o sobě uvádí, není ověřeno.
+Names as its author	Jako autora uvádí
+No signature	Bez podpisu
+Signed with a key that nobody here confirmed: {}	Podepsáno klíčem, který zde nikdo nepotvrdil: {}
+Trust and start	Důvěřovat a spustit
+Do not trust	Nedůvěřovat
+Plugin	Plugin

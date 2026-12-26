@@ -3836,3 +3836,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 管材 / 管道列表
 🔎 Data portal	🔎 数据门户
 🗄 Parts database	🗄 部件数据库
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM 插件运行时无法访问文件和网络。它从包含其 plugin.json 和模块的 ZIP 文件加载，并为以后的会话保留。
+Kept plugins that do not load	已保留但无法加载的插件
+Load WASM plugin…	加载 WASM 插件…
+Plugin {} loaded	插件 {} 已加载
+Plugins of an earlier session	以前会话的插件
+Signed with a trusted key: {}	已用受信任的密钥签名：{}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	无法读取以前会话保留的插件。它们保持原样；现在从文件加载的插件仅用于本次会话。
+The plugins of the last session are still being read. Try again in a moment.	仍在读取上次会话的插件。请稍后重试。
+They stay kept and are tried again at the next start.	它们会继续保留，并在下次启动时重试。
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	仅当您知道是谁制作的时才信任它。之后它会为以后的会话保留；其他版本会再次询问。
+WASM plugin (ZIP)	WASM 插件 (ZIP)
+What it may do	它可以做什么
+{} is no plugin that can be loaded.	{} 不是可以加载的插件。
+Trust this plugin?	信任此插件？
+This plugin is not started before you allow it. What it says about itself is not proven.	在您允许之前，此插件不会启动。它对自身的说明未经证实。
+Names as its author	自称的作者
+No signature	无签名
+Signed with a key that nobody here confirmed: {}	使用此处无人确认的密钥签名：{}
+Trust and start	信任并启动
+Do not trust	不信任
+Plugin	插件

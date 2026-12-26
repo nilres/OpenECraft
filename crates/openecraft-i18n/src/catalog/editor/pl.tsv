@@ -3969,3 +3969,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 Lista rur / przewodów rurowych
 🔎 Data portal	🔎 Portal danych
 🗄 Parts database	🗄 Baza danych artykułów
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Wtyczka WASM działa bez dostępu do plików i sieci. Jest wczytywana z pliku ZIP z jej plikiem plugin.json i modułem i zostaje zachowana na następne sesje.
+Kept plugins that do not load	Zachowane wtyczki, których nie można wczytać
+Load WASM plugin…	Wczytaj wtyczkę WASM…
+Plugin {} loaded	Wczytano wtyczkę {}
+Plugins of an earlier session	Wtyczki z wcześniejszej sesji
+Signed with a trusted key: {}	Podpisano zaufanym kluczem: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Nie można odczytać wtyczek zachowanych z wcześniejszych sesji. Pozostają bez zmian; wtyczki wczytane teraz z pliku są tylko na tę sesję.
+The plugins of the last session are still being read. Try again in a moment.	Wtyczki z ostatniej sesji są jeszcze odczytywane. Spróbuj ponownie za chwilę.
+They stay kept and are tried again at the next start.	Pozostają zachowane, a przy następnym uruchomieniu program spróbuje wczytać je ponownie.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Zaufaj jej tylko wtedy, gdy wiesz, kto ją stworzył. Zostanie wtedy zachowana na następne sesje; przy innej wersji pytanie pojawi się ponownie.
+WASM plugin (ZIP)	Wtyczka WASM (ZIP)
+What it may do	Co może robić
+{} is no plugin that can be loaded.	{} nie jest wtyczką, którą można wczytać.
+Trust this plugin?	Zaufać tej wtyczce?
+This plugin is not started before you allow it. What it says about itself is not proven.	Ta wtyczka nie zostanie uruchomiona, dopóki na to nie zezwolisz. To, co podaje o sobie, nie jest potwierdzone.
+Names as its author	Podaje jako autora
+No signature	Brak podpisu
+Signed with a key that nobody here confirmed: {}	Podpisano kluczem, którego nikt tutaj nie potwierdził: {}
+Trust and start	Zaufaj i uruchom
+Do not trust	Nie ufaj
+Plugin	Wtyczka

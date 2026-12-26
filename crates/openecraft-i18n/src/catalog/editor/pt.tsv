@@ -3964,3 +3964,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 Lista de tubos / tubulações
 🔎 Data portal	🔎 Portal de dados
 🗄 Parts database	🗄 Banco de dados de peças
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Um plug-in WASM é executado sem acesso a arquivos nem à rede. Ele é carregado de um arquivo ZIP com seu plugin.json e seu módulo e é mantido para as próximas sessões.
+Kept plugins that do not load	Plug-ins mantidos que não carregam
+Load WASM plugin…	Carregar plug-in WASM…
+Plugin {} loaded	Plug-in {} carregado
+Plugins of an earlier session	Plug-ins de uma sessão anterior
+Signed with a trusted key: {}	Assinado com uma chave confiável: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Não foi possível ler os plug-ins mantidos de sessões anteriores. Eles ficam como estão; os plug-ins carregados agora de um arquivo valem só para esta sessão.
+The plugins of the last session are still being read. Try again in a moment.	Os plug-ins da última sessão ainda estão sendo lidos. Tente novamente em instantes.
+They stay kept and are tried again at the next start.	Eles continuam mantidos e uma nova tentativa é feita na próxima inicialização.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Confie nele somente se souber quem o criou. Ele é então mantido para as próximas sessões; em outra versão, a pergunta é feita de novo.
+WASM plugin (ZIP)	Plug-in WASM (ZIP)
+What it may do	O que ele pode fazer
+{} is no plugin that can be loaded.	{} não é um plug-in que possa ser carregado.
+Trust this plugin?	Confiar neste plug-in?
+This plugin is not started before you allow it. What it says about itself is not proven.	Este plug-in não é iniciado antes que você permita. O que ele diz sobre si mesmo não está comprovado.
+Names as its author	Indica como autor
+No signature	Sem assinatura
+Signed with a key that nobody here confirmed: {}	Assinado com uma chave que ninguém aqui confirmou: {}
+Trust and start	Confiar e iniciar
+Do not trust	Não confiar
+Plugin	Plug-in

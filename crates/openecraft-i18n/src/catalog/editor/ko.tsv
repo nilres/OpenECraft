@@ -3838,3 +3838,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 튜브 / 배관 목록
 🔎 Data portal	🔎 데이터 포털
 🗄 Parts database	🗄 부품 데이터베이스
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM 플러그인은 파일과 네트워크에 액세스하지 않고 실행됩니다. plugin.json과 모듈이 들어 있는 ZIP 파일에서 불러오며 다음 세션을 위해 보관됩니다.
+Kept plugins that do not load	보관되었지만 불러올 수 없는 플러그인
+Load WASM plugin…	WASM 플러그인 불러오기…
+Plugin {} loaded	플러그인 {}을(를) 불러왔습니다
+Plugins of an earlier session	이전 세션의 플러그인
+Signed with a trusted key: {}	신뢰할 수 있는 키로 서명됨: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	이전 세션에서 보관된 플러그인을 읽을 수 없습니다. 그대로 유지됩니다. 지금 파일에서 불러오는 플러그인은 이 세션에만 적용됩니다.
+The plugins of the last session are still being read. Try again in a moment.	마지막 세션의 플러그인을 아직 읽는 중입니다. 잠시 후 다시 시도하세요.
+They stay kept and are tried again at the next start.	보관된 상태로 유지되며 다음 시작 시 다시 시도합니다.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	누가 만들었는지 아는 경우에만 신뢰하세요. 그러면 다음 세션을 위해 보관됩니다. 다른 버전이면 다시 묻습니다.
+WASM plugin (ZIP)	WASM 플러그인 (ZIP)
+What it may do	허용되는 작업
+{} is no plugin that can be loaded.	{}은(는) 불러올 수 있는 플러그인이 아닙니다.
+Trust this plugin?	이 플러그인을 신뢰하시겠습니까?
+This plugin is not started before you allow it. What it says about itself is not proven.	이 플러그인은 허용하기 전에는 시작되지 않습니다. 플러그인이 자신에 대해 밝힌 내용은 증명되지 않았습니다.
+Names as its author	작성자로 표시된 이름
+No signature	서명 없음
+Signed with a key that nobody here confirmed: {}	여기서 아무도 확인하지 않은 키로 서명됨: {}
+Trust and start	신뢰하고 시작
+Do not trust	신뢰하지 않음
+Plugin	플러그인

@@ -1799,3 +1799,9 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
 {}: {} is too large	{}: a(z) {} túl nagy
+Plugin {} is a program: only WASM plugins are loaded from a file	A(z) {} bővítmény egy program: fájlból csak WASM-bővítmények tölthetők be
+The archive has no {}	Az archívumban nincs {}
+It runs with your rights: it can read, change and send all files you have access to	Az Ön jogaival fut: minden fájlt olvashat, módosíthat és elküldhet, amelyhez Önnek hozzáférése van
+It runs in a sandbox without files and network: it can read and change the open project	Elszigetelten fut, fájlok és hálózat nélkül: olvashatja és módosíthatja a megnyitott projektet
+It runs in a sandbox without files and network: it can read the open project	Elszigetelten fut, fájlok és hálózat nélkül: olvashatja a megnyitott projektet
+It runs in a sandbox without files and network and does not see the project	Elszigetelten fut, fájlok és hálózat nélkül, és nem látja a projektet

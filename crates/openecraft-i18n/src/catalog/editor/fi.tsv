@@ -5096,3 +5096,24 @@ x {} mm, z {} mm	x {} mm, z {} mm
 📊 Tubing / piping list	📊 Putki- / putkistoluettelo
 🔎 Data portal	🔎 Dataportaali
 🗄 Parts database	🗄 Osatietokanta
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	WASM-laajennus toimii ilman pääsyä tiedostoihin ja verkkoon. Se ladataan ZIP-tiedostosta, jossa ovat sen plugin.json ja moduuli, ja se säilytetään seuraavia istuntoja varten.
+Kept plugins that do not load	Säilytetyt laajennukset, joita ei voi ladata
+Load WASM plugin…	Lataa WASM-laajennus…
+Plugin {} loaded	Laajennus {} ladattu
+Plugins of an earlier session	Aiemman istunnon laajennukset
+Signed with a trusted key: {}	Allekirjoitettu luotetulla avaimella: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Aiemmista istunnoista säilytettyjä laajennuksia ei voitu lukea. Ne jätetään ennalleen; nyt tiedostosta ladatut laajennukset ovat vain tätä istuntoa varten.
+The plugins of the last session are still being read. Try again in a moment.	Viime istunnon laajennuksia luetaan vielä. Yritä hetken kuluttua uudelleen.
+They stay kept and are tried again at the next start.	Ne säilytetään, ja niitä yritetään ladata uudelleen seuraavassa käynnistyksessä.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Luota siihen vain, jos tiedät, kuka sen on tehnyt. Se säilytetään sitten seuraavia istuntoja varten; toisesta versiosta kysytään uudelleen.
+WASM plugin (ZIP)	WASM-laajennus (ZIP)
+What it may do	Mitä se saa tehdä
+{} is no plugin that can be loaded.	{} ei ole laajennus, jonka voi ladata.
+Trust this plugin?	Luotetaanko tähän laajennukseen?
+This plugin is not started before you allow it. What it says about itself is not proven.	Tätä laajennusta ei käynnistetä, ennen kuin sallit sen. Sen itsestään antamia tietoja ei ole todistettu.
+Names as its author	Ilmoittaa tekijäkseen
+No signature	Ei allekirjoitusta
+Signed with a key that nobody here confirmed: {}	Allekirjoitettu avaimella, jota kukaan täällä ei ole vahvistanut: {}
+Trust and start	Luota ja käynnistä
+Do not trust	Älä luota
+Plugin	Laajennus

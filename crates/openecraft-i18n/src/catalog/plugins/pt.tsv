@@ -1799,3 +1799,9 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {}: part {} is discontinued, successor {}	{}: a peça {} foi descontinuada, sucessora {}
 {}: the program to run is missing	{}: o programa a executar está ausente
 {}: {} is too large	{}: {} é grande demais
+Plugin {} is a program: only WASM plugins are loaded from a file	O plug-in {} é um programa: somente plug-ins WASM são carregados de um arquivo
+The archive has no {}	O arquivo compactado não contém {}
+It runs with your rights: it can read, change and send all files you have access to	Ele é executado com os seus direitos: pode ler, alterar e enviar todos os arquivos aos quais você tem acesso
+It runs in a sandbox without files and network: it can read and change the open project	Ele é executado em um ambiente isolado sem arquivos nem rede: pode ler e alterar o projeto aberto
+It runs in a sandbox without files and network: it can read the open project	Ele é executado em um ambiente isolado sem arquivos nem rede: pode ler o projeto aberto
+It runs in a sandbox without files and network and does not see the project	Ele é executado em um ambiente isolado sem arquivos nem rede e não vê o projeto

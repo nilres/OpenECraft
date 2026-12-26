@@ -1802,3 +1802,9 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
 {}: {} is too large	{}: {} çok büyük
+Plugin {} is a program: only WASM plugins are loaded from a file	{} eklentisi bir programdır: dosyadan yalnızca WASM eklentileri yüklenir
+The archive has no {}	Arşivde {} yok
+It runs with your rights: it can read, change and send all files you have access to	Sizin haklarınızla çalışır: erişiminiz olan tüm dosyaları okuyabilir, değiştirebilir ve gönderebilir
+It runs in a sandbox without files and network: it can read and change the open project	Dosyasız ve ağsız yalıtılmış bir ortamda çalışır: açık projeyi okuyabilir ve değiştirebilir
+It runs in a sandbox without files and network: it can read the open project	Dosyasız ve ağsız yalıtılmış bir ortamda çalışır: açık projeyi okuyabilir
+It runs in a sandbox without files and network and does not see the project	Dosyasız ve ağsız yalıtılmış bir ortamda çalışır ve projeyi görmez

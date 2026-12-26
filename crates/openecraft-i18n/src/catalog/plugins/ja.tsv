@@ -1778,3 +1778,9 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {}: part {} is discontinued, successor {}	{}: 部品 {} は生産終了です。後継品 {}
 {}: the program to run is missing	{}: 実行するプログラムがありません
 {}: {} is too large	{}: {} は大きすぎます
+Plugin {} is a program: only WASM plugins are loaded from a file	プラグイン {} はプログラムです。ファイルから読み込めるのは WASM プラグインのみです
+The archive has no {}	アーカイブに {} がありません
+It runs with your rights: it can read, change and send all files you have access to	あなたの権限で動作します。アクセスできるすべてのファイルを読み取り、変更、送信できます
+It runs in a sandbox without files and network: it can read and change the open project	ファイルとネットワークのない分離された環境で動作します。開いているプロジェクトを読み取り、変更できます
+It runs in a sandbox without files and network: it can read the open project	ファイルとネットワークのない分離された環境で動作します。開いているプロジェクトを読み取れます
+It runs in a sandbox without files and network and does not see the project	ファイルとネットワークのない分離された環境で動作し、プロジェクトは見えません

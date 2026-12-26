@@ -1799,3 +1799,9 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {}: part {} is discontinued, successor {}	{}: artikel {} is niet meer leverbaar, opvolger {}
 {}: the program to run is missing	{}: het uit te voeren programma ontbreekt
 {}: {} is too large	{}: {} is te groot
+Plugin {} is a program: only WASM plugins are loaded from a file	Plugin {} is een programma: uit een bestand worden alleen WASM-plugins geladen
+The archive has no {}	Het archief bevat geen {}
+It runs with your rights: it can read, change and send all files you have access to	Hij werkt met uw rechten: hij kan alle bestanden waartoe u toegang hebt lezen, wijzigen en verzenden
+It runs in a sandbox without files and network: it can read and change the open project	Hij werkt in een sandbox zonder bestanden en netwerk: hij kan het geopende project lezen en wijzigen
+It runs in a sandbox without files and network: it can read the open project	Hij werkt in een sandbox zonder bestanden en netwerk: hij kan het geopende project lezen
+It runs in a sandbox without files and network and does not see the project	Hij werkt in een sandbox zonder bestanden en netwerk en ziet het project niet

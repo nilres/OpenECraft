@@ -1802,3 +1802,9 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
 {}: {} is too large	{}: {} jest za duże
+Plugin {} is a program: only WASM plugins are loaded from a file	Wtyczka {} jest programem: z pliku wczytywane są tylko wtyczki WASM
+The archive has no {}	Archiwum nie zawiera {}
+It runs with your rights: it can read, change and send all files you have access to	Działa z Twoimi uprawnieniami: może odczytywać, zmieniać i wysyłać wszystkie pliki, do których masz dostęp
+It runs in a sandbox without files and network: it can read and change the open project	Działa w izolowanym środowisku bez plików i sieci: może odczytywać i zmieniać otwarty projekt
+It runs in a sandbox without files and network: it can read the open project	Działa w izolowanym środowisku bez plików i sieci: może odczytywać otwarty projekt
+It runs in a sandbox without files and network and does not see the project	Działa w izolowanym środowisku bez plików i sieci i nie widzi projektu

@@ -3964,3 +3964,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 Lista tubi / tubazioni
 🔎 Data portal	🔎 Data Portal
 🗄 Parts database	🗄 Database articoli
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Un plugin WASM funziona senza accesso ai file e alla rete. Viene caricato da un file ZIP con il suo plugin.json e il suo modulo e viene conservato per le prossime sessioni.
+Kept plugins that do not load	Plugin conservati che non si caricano
+Load WASM plugin…	Carica plugin WASM…
+Plugin {} loaded	Plugin {} caricato
+Plugins of an earlier session	Plugin di una sessione precedente
+Signed with a trusted key: {}	Firmato con una chiave attendibile: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Impossibile leggere i plugin conservati dalle sessioni precedenti. Restano come sono; i plugin caricati ora da un file valgono solo per questa sessione.
+The plugins of the last session are still being read. Try again in a moment.	I plugin dell'ultima sessione sono ancora in lettura. Riprova tra un momento.
+They stay kept and are tried again at the next start.	Restano conservati e si riprova a caricarli al prossimo avvio.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Consideralo attendibile solo se sai chi l'ha creato. Viene poi conservato per le prossime sessioni; per un'altra versione viene chiesto di nuovo.
+WASM plugin (ZIP)	Plugin WASM (ZIP)
+What it may do	Che cosa può fare
+{} is no plugin that can be loaded.	{} non è un plugin che si può caricare.
+Trust this plugin?	Considerare attendibile questo plugin?
+This plugin is not started before you allow it. What it says about itself is not proven.	Questo plugin non viene avviato prima che tu lo consenta. Ciò che dice di sé non è dimostrato.
+Names as its author	Indica come autore
+No signature	Nessuna firma
+Signed with a key that nobody here confirmed: {}	Firmato con una chiave che nessuno qui ha confermato: {}
+Trust and start	Considera attendibile e avvia
+Do not trust	Non considerare attendibile
+Plugin	Plugin

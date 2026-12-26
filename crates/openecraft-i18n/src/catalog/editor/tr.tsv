@@ -3977,3 +3977,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 Tüp / boru listesi
 🔎 Data portal	🔎 Veri portalı
 🗄 Parts database	🗄 Parça veritabanı
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Bir WASM eklentisi dosyalara ve ağa erişmeden çalışır. plugin.json dosyasını ve modülünü içeren bir ZIP dosyasından yüklenir ve sonraki oturumlar için saklanır.
+Kept plugins that do not load	Saklanan ama yüklenemeyen eklentiler
+Load WASM plugin…	WASM eklentisi yükle…
+Plugin {} loaded	{} eklentisi yüklendi
+Plugins of an earlier session	Önceki bir oturumun eklentileri
+Signed with a trusted key: {}	Güvenilen bir anahtarla imzalandı: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	Önceki oturumlardan saklanan eklentiler okunamadı. Oldukları gibi bırakılırlar; şimdi dosyadan yüklenen eklentiler yalnızca bu oturum içindir.
+The plugins of the last session are still being read. Try again in a moment.	Son oturumun eklentileri hâlâ okunuyor. Biraz sonra yeniden deneyin.
+They stay kept and are tried again at the next start.	Saklanmaya devam ederler ve sonraki başlatmada yeniden denenirler.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Yalnızca kimin yaptığını biliyorsanız güvenin. Ardından sonraki oturumlar için saklanır; başka bir sürümünde yeniden sorulur.
+WASM plugin (ZIP)	WASM eklentisi (ZIP)
+What it may do	Neler yapabilir
+{} is no plugin that can be loaded.	{} yüklenebilecek bir eklenti değil.
+Trust this plugin?	Bu eklentiye güvenilsin mi?
+This plugin is not started before you allow it. What it says about itself is not proven.	Bu eklenti siz izin vermeden başlatılmaz. Kendisi hakkında söyledikleri kanıtlanmış değildir.
+Names as its author	Yazarı olarak belirttiği
+No signature	İmza yok
+Signed with a key that nobody here confirmed: {}	Burada kimsenin onaylamadığı bir anahtarla imzalandı: {}
+Trust and start	Güven ve başlat
+Do not trust	Güvenme
+Plugin	Eklenti

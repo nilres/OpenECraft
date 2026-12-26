@@ -3964,3 +3964,24 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 📊 Tubing / piping list	📊 Rør- / slangeliste
 🔎 Data portal	🔎 Dataportal
 🗄 Parts database	🗄 Artikeldatabase
+A WASM plugin runs without access to files and the network. It is loaded from a ZIP file with its plugin.json and its module, and is kept for the next sessions.	Et WASM-plugin kører uden adgang til filer og netværk. Det indlæses fra en ZIP-fil med dets plugin.json og dets modul og beholdes til de næste sessioner.
+Kept plugins that do not load	Gemte plugins, der ikke kan indlæses
+Load WASM plugin…	Indlæs WASM-plugin…
+Plugin {} loaded	Plugin {} indlæst
+Plugins of an earlier session	Plugins fra en tidligere session
+Signed with a trusted key: {}	Signeret med en betroet nøgle: {}
+The plugins kept from earlier sessions could not be read. They are left as they are; plugins loaded from a file now are for this session only.	De plugins, der er gemt fra tidligere sessioner, kunne ikke læses. De forbliver, som de er; plugins, der indlæses fra en fil nu, gælder kun for denne session.
+The plugins of the last session are still being read. Try again in a moment.	Plugins fra sidste session læses stadig. Prøv igen om et øjeblik.
+They stay kept and are tried again at the next start.	De forbliver gemt og prøves igen ved næste start.
+Trust it only if you know who made it. It is then kept for the next sessions; another version of it asks again.	Stol kun på det, hvis du ved, hvem der har lavet det. Det beholdes derefter til de næste sessioner; ved en anden version spørges der igen.
+WASM plugin (ZIP)	WASM-plugin (ZIP)
+What it may do	Hvad det må
+{} is no plugin that can be loaded.	{} er ikke et plugin, der kan indlæses.
+Trust this plugin?	Stol på dette plugin?
+This plugin is not started before you allow it. What it says about itself is not proven.	Dette plugin startes ikke, før du tillader det. Det, det siger om sig selv, er ikke bevist.
+Names as its author	Angiver som sin forfatter
+No signature	Ingen signatur
+Signed with a key that nobody here confirmed: {}	Signeret med en nøgle, som ingen her har bekræftet: {}
+Trust and start	Stol på og start
+Do not trust	Stol ikke på det
+Plugin	Plugin
