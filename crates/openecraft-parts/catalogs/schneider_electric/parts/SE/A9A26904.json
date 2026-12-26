@@ -41,6 +41,8 @@
       }
     ],
     "accessories": [],
+    "accessory": true,
+    "accessory_mount": "Left",
     "licence": "Apache-2.0; compiled by elconfa (OpenWiring) from the public technical data of Schneider Electric (product pages on se.com)"
   }
 }
