@@ -815,6 +815,29 @@ fn a_link_in_a_library_folder_does_not_lead_out_of_the_root_folder() {
     let _ = std::fs::remove_dir_all(&base);
 }
 
+/// A tool that looks for the projects of a folder finds none through a link out of the root.
+#[test]
+fn the_projects_behind_a_link_out_of_the_root_folder_are_not_found() {
+    let base = crate::testing::temp_dir("mcp-linked-projects").canonicalize().unwrap();
+    let (root, elsewhere) = (base.join("root"), base.join("elsewhere"));
+    std::fs::create_dir_all(&root).unwrap();
+    std::fs::create_dir_all(&elsewhere).unwrap();
+    let json = openecraft_core::sample::demo_project().to_json();
+    std::fs::write(root.join("mine.oec"), &json).unwrap();
+    std::fs::write(elsewhere.join("theirs.oec"), &json).unwrap();
+    link_folder(&elsewhere, &root.join("linked"));
+    let folder = root.display().to_string();
+    let found = |s: &mut Session| crate::testing::run(s, "index_projects", json!({ "folder": folder })).unwrap()["total"].clone();
+    let mut s = session();
+    assert_eq!(found(&mut s), 2, "the command line follows it");
+    s.mcp_root = Some(root.clone());
+    assert_eq!(found(&mut s), 1);
+    let all = json!({ "folder": folder, "steps": [{ "command": "set_project_info", "args": { "company": "Changed" } }] });
+    let _ = crate::testing::run(&mut s, "run_script", all);
+    assert_eq!(std::fs::read_to_string(elsewhere.join("theirs.oec")).unwrap(), json, "nor is one changed");
+    let _ = std::fs::remove_dir_all(&base);
+}
+
 #[test]
 fn a_link_whose_target_is_missing_leads_out_of_the_root_folder_too() {
     let base = crate::testing::temp_dir("mcp-dangling-link").canonicalize().unwrap();
