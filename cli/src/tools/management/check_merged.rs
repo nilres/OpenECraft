@@ -39,6 +39,7 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let projects = if named { vec![path.clone()] } else { projects(dir)? };
     let mut out = Vec::new();
+    let mut again = Vec::new();
     // A merge of several branches at once has more than two sides: each is compared with each.
     for (i, ours) in sides.iter().enumerate() {
         for (j, theirs) in sides.iter().enumerate().skip(i + 1) {
@@ -53,14 +54,29 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
                 }
                 let args = json!({ "path": project.display().to_string(), "ours": ours, "theirs": theirs });
                 match (merge_check::TOOL.run)(s, &Args(args.as_object().unwrap_or(&serde_json::Map::new()))) {
-                    Ok(found) => out.extend(listed(&shown, &found, ours, theirs)),
+                    Ok(found) => {
+                        if gives_again(&found) {
+                            again.push(format!("openecraft-cli merge_renumber --project \"{}\"", fsys::display_path(project)));
+                        }
+                        out.extend(listed(&shown, &found, ours, theirs));
+                    }
                     // The others are checked all the same.
                     Err(e) => out.push(tr_fmt!("{} could not be checked after the merge: {}", shown, e)),
                 }
             }
         }
     }
+    // It reads the two parents of a merge commit: a squash merge, whose first side is the last commit, has none.
+    if !again.is_empty() && sides.len() == 2 && commit_of(dir, "HEAD")? != sides[0] {
+        out.push(tr_fmt!("New tags and wire numbers for the incoming side, where they were given automatically: {}", again.join("; ")));
+    }
     Ok(out.join("\n").into())
+}
+
+/// Whether the answer `found` of `merge_check` has a tag or wire number that `merge_renumber` can give again: the incoming
+/// side did not type it.
+fn gives_again(found: &Value) -> bool {
+    found["findings"].as_array().into_iter().flatten().any(|f| (f["kind"] == "tag" || f["kind"] == "wire_number") && f["theirs"]["automatic"] == true)
 }
 
 /// Whether both sides have the project of the manifest or index `project` and changed its folder since `base`: a project

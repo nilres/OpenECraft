@@ -97,8 +97,15 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     let maps = projects.each_ref().map(|prj| prj.as_ref().map(names).unwrap_or_default());
     let mut findings: Vec<Value> = found.iter().map(|f| finding(f, &maps, |tag| marks.each_ref().map(|side| side.contains(tag)))).collect();
     findings.extend(unread);
-    if bases.len() > 1 {
-        let text = tr_fmt!("The two sides have {} merge bases: git merges with all of them made into one, this check compares with {} only, so the merge can differ from what is listed", bases.len(), base_at);
+    // git takes over a file that only one side changed without the merge driver, which alone refuses it.
+    let both = |file: &str| {
+        let at = [&base, &ours, &theirs].map(|side| side.get(file));
+        at[0] != at[1] && at[0] != at[2] && at[1] != at[2]
+    };
+    for (f, out) in found.iter().zip(&mut findings).filter(|(f, _)| matches!(f.kind, Found::Change(Change::Refused(_)))) {
+        out["conflict"] = both(&f.file).into();
+    }
+    if let Some(text) = several_bases(&bases) {
         findings.push(json!({ "kind": "merge_bases", "bases": bases, "conflict": false, "text": text }));
     }
     let mut compared = false;
@@ -111,6 +118,12 @@ fn run(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let conflicts = findings.iter().filter(|f| f["conflict"] == json!(true)).count();
     Ok(json!({ "base": base_at, "ours": ours_at, "theirs": theirs_at, "conflicts": conflicts, "numbers_compared": compared, "findings": findings }))
+}
+
+/// That git made one merge base of several, while the sides are compared with the first of `bases` only.
+pub(super) fn several_bases(bases: &[String]) -> Option<String> {
+    let first = bases.first().filter(|_| bases.len() > 1)?;
+    Some(tr_fmt!("The two sides have {} merge bases: git merges with all of them made into one, this check compares with {} only, so the merge can differ from what is listed", bases.len(), first))
 }
 
 /// The findings for the side `side` that cannot be read as a project (`error`): each file of it that does not parse, but

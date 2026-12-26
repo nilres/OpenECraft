@@ -114,6 +114,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Die Kopie eines Archivs trägt das heutige Datum und behält das PDF des Originals; ihr
   Kommentar sagt, dass sie eine Kopie ist (welchen Umfangs, des Archivs von welchem
   Tag), gefolgt vom Kommentar des Originals. Nichts wird überschrieben.
+  Eine Verknüpfung (ein symbolischer Link, unter Windows eine Junction) in `models/`,
+  `library/` oder `history/` wird nur übernommen, wenn sie zu einer Datei führt, die die
+  Kopie ohnehin aus diesen Ordnern übernimmt: Eine Verknüpfung zu einem Ordner, aus dem
+  Projektordner hinaus oder ins Leere wird weggelassen, und die Antwort nennt sie in
+  `left_out`. Dasselbe gilt für ein Archiv.
 - **Namen von Dateien aus einem Projektnamen**: Der Name eines Projekts (`new_project`,
   `set_project_info`) darf jedes Zeichen enthalten. Eine Datei oder ein Ordner, die nach
   einem Projekt benannt werden (Speichern unter, Exporte, der Vault, neue Projektordner
@@ -323,7 +328,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Inhalt hinterlassen hat: ein Beschriftungsschema in `project.json`, ein Regelwerk in
   `data/electrical.json` oder ein Berichtsformular oder eine Auswertungsdefinition in `data/forms.json` neben seiner
   Datei in `library/general/<kind>/`. Die Meldung nennt beide Dateien; entfernen Sie die
-  Kopie im Datensatz oder gleichen Sie sie an die Datei an und committen Sie. Haben sich Dateien
+  Kopie im Datensatz oder gleichen Sie sie an die Datei an und committen Sie. Ein Projekt wird auch
+  nicht geöffnet oder gespeichert, wenn eine seiner Dateien (die `.oecproj`-Datei,
+  `project.json`, eine Datei in `pages`, `data` oder `library`) oder einer dieser Ordner
+  eine Verknüpfung ist (ein symbolischer Link, unter Windows eine Junction), die aus dem
+  Projektordner hinausführt: Was dort liegt, käme in die Archive, Kopien und Exporte. Die
+  Meldung nennt die Verknüpfung; legen Sie die Datei oder den Ordner selbst an ihre
+  Stelle. Um ein Projekt auf einem anderen Laufwerk zu halten, verschieben Sie seinen
+  ganzen Ordner dorthin und verknüpfen Sie diesen. Einer Verknüpfung zu einer Datei im
+  Projektordner wird gefolgt. Dasselbe gilt für ein geteiltes Projekt (`.oecp`) und für
+  die Quelle von `sync_library`. Haben sich Dateien
   geändert, seit diese App den Ordner zuletzt geschrieben hat (ein Merge, ein Pull), nennt
   die Antwort von `open_project`, von `save_project`, das sie eingelesen hat, und eines mit
   `--project` ausgeführten Befehls sie (`changed_files`) und enthält die Datenprüfung von
@@ -361,7 +375,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   dem Anschluss eines anderen geändert wurden oder nicht gelesen werden können, und
   `check` warnt vor ihnen. Der MCP-Endpunkt des Editors bietet es ebenfalls an.
   Ein Archiv (`archive_project`) enthält `history/`; `--no_history` lässt es weg, zum
-  Beispiel für einen Kunden. `clean_history --before 2026-12-03` listet die Operationen
+  Beispiel für einen Kunden. Weggelassene Verknüpfungen nennt `left_out`, wie bei einer Kopie. `clean_history --before 2026-12-03` listet die Operationen
   der Tage vor diesem, und `--dry_run false` entfernt sie: Sie können nicht mehr abgefragt
   oder rückgängig gemacht werden, `check` akzeptiert den Verlauf weiterhin, und
   `project_history` nennt den Tag in `cleaned_before`. Die Revisionen der Bibliothekselemente
@@ -513,6 +527,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   git keinen Hook aus: Rufen Sie den Befehl nach dem ersten selbst auf oder öffnen Sie das Projekt. Für den Editor holt
   git nichts nach: In einem Teilklon meldet er, dass das Projekt nicht geprüft werden konnte, wenn Objekte fehlen, und
   der Befehl holt sie.
+  Haben beide Seiten eines Merge-Commits ein Kennzeichen oder eine Drahtnummer automatisch vergeben, nennt die letzte
+  Zeile `merge_renumber` (unten).
 - **Automatische Werte nach einem Merge neu vergeben**: `openecraft-cli merge_renumber --project plant/plant.oecproj`
   (auch über MCP) findet die Betriebsmittelkennzeichen und Drahtnummern, die beide Seiten des letzten git-Merges
   verschiedenen Objekten gegeben haben, und gibt denen der hereinkommenden Seite, die automatisch vergeben wurden, den
@@ -520,7 +536,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   die Änderung ist ein Schritt zum Rückgängigmachen. `changed` enthält die neuen Werte, `left` das, was bleibt, mit dem
   Grund (`reason`): auf der hereinkommenden Seite eingegebene Werte, Seitennummern (nichts sagt, ob eine automatisch
   vergeben wurde) und was freigegeben oder geschützt ist. `--merge` nennt einen anderen Merge-Commit als den letzten des
-  Zweigs. Vor dem Speichern anderer Änderungen am zusammengeführten Projekt ausführen: Zwei Betriebsmittel mit einem
+  Zweigs, der das Projekt geändert hat. Was ein solches Objekt mit seinem Text nennt, geht mit, wo die hereinkommende
+  Seite ihn geschrieben hat: die Symbole eines Kabels, Quelle und Ziel eines Kabels, der Besitzer und der Antrieb eines
+  Betriebsmittels. Nach Merges in beide Richtungen sagt `note`, dass die Seiten mehrere Merge-Basen haben und welche
+  verwendet wurde. Vor dem Speichern anderer Änderungen am zusammengeführten Projekt ausführen: Zwei Betriebsmittel mit einem
   Kennzeichen werden als eines gelesen, und nach dem Speichern unterscheidet sie nichts mehr. Ein MCP-Server, der das
   Projekt geöffnet hat, öffnet es nach dem Merge zuerst erneut.
 - **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
@@ -765,7 +784,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   anderswo keine Dateien lesen oder überschreiben, etwa andere Projekte oder
   Plugin-Ordner. Relative Pfade liegen in `OPENECRAFT_MCP_ROOT`, auch wenn der Client
   den Server in einem eigenen Ordner startet (Claude Desktop); die Anweisungen des
-  Servers nennen dem Agenten den Ordner.
+  Servers nennen dem Agenten den Ordner. Das gilt auch für die Pfade, die ein Werkzeug
+  aus dem Projekt nimmt: `reload_reference_drawings` lehnt die verknüpften Dateien
+  außerhalb davon einzeln ab (`code` `refused`) und liest die anderen, `sync_library`,
+  `import_into` und `export` lesen keine Stammbibliothek (`set_library_master`) außerhalb
+  davon und keine mit einem Link, der nach außen führt. Auf diesem Computer eingestellte
+  Ordner (`OPENECRAFT_TEMPLATES`, die Plugins) dürfen anderswo liegen.
 - `OPENECRAFT_SCRIPT_TRIGGERS` nennt die gespeicherten Skripte eines Projekts, die nach den
   Änderungen in ihrem `on` von selbst laufen dürfen, durch Kommas getrennt, `*` für alle; ohne
   sie läuft keines von selbst ([Gespeicherte Skripte](plugins.md#gespeicherte-skripte)).
@@ -869,6 +893,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `--location CAB1` grenzt die Ebene ein, und die anderen Blöcke und festen Seiten
   bleiben, wie sie sind; `delete_report_level` löscht die Blöcke einer Ebene mit den
   Seiten, die sie erzeugt haben. Jeder Befehl ist ein Rückgängig-Schritt.
+  `list_report_blocks` und `list_report_tree` sagen, welche Blöcke veraltet sind
+  (`out_of_date`); `set_report_block --frozen true` hält die Seiten eines Blocks fest.
 
 Der MCP-Server ist `openecraft-cli` der Pakete: unter Windows die Setup-Komponente
 *Kommandozeile und MCP-Server* (Installationsart *Vollständige Installation*, nicht Teil
@@ -961,6 +987,13 @@ und andere), werden ihm verweigert, und `save_project`, `extract_subproject` und
 `archive_project` ersetzen keine vorhandene Datei. Die Dateien von Exporten und Berichten begrenzen nur
 `OPENECRAFT_MCP_ROOT` und `OPENECRAFT_MCP_TOOLS`, nicht der Zweig. Einen Zweig zu erzeugen oder zu verwerfen braucht das Recht, das Projekt zu
 bearbeiten, und ein Zweig, den ein anderes Programm geändert hat, wird nicht überschrieben.
+
+`branch_create --name <name> --section <section>` beschränkt den Zweig auf einen
+[Arbeitsabschnitt](features/reports-and-checks.md): Er darf die Objekte ändern, die der Abschnitt in diesem Moment enthält, und
+neue, die dessen Filter auswählt; alles andere ist nur zum Lesen da. Das Projekt hält den Abschnitt währenddessen
+(`branch_list` und `list_working_sections` nennen den Zweig): Eine Änderung seiner Objekte wird dort abgelehnt, bis der
+Zweig zusammengeführt ist oder `release_working_section --name <section>` ihn zurückgibt. Die Regeln beider Seiten stehen in
+[Projektzweige](features/revisions-and-review.md#projektzweige).
 
 ## Fehlercodes und die Protokolldatei
 
