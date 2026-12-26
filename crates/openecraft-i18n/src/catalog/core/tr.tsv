@@ -1388,6 +1388,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	Tel renk kodu değil: 
 Not actuated	Tahrik edilmemiş
 Not an Excel workbook (.xlsx)	Excel çalışma kitabı (.xlsx) değil
 Not connected	Bağlı değil
+Not found	Bulunamadı
 Not in the single-line diagram	Tek hat şemasında yok
 Not of the form the reader takes: {}	Okuyucunun kabul ettiği biçimde değil: {}
 Not reached	Ulaşılmadı
@@ -3133,4 +3134,3 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 … {} more rows – see Reports window / CSV export	… {} satır daha – bkz. Raporlar penceresi / CSV dışa aktarma
-Not found	Bulunamadı

@@ -1388,6 +1388,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	Не код цвета
 Not actuated	Не задействовано
 Not an Excel workbook (.xlsx)	Не книга Excel (.xlsx)
 Not connected	Не подключён
+Not found	Не найдено
 Not in the single-line diagram	Нет на однолинейной схеме
 Not of the form the reader takes: {}	Не той формы, которую принимает чтение: {}
 Not reached	Не достигнуто
@@ -3135,4 +3136,3 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 … {} more rows – see Reports window / CSV export	… ещё строк: {} – см. окно отчётов / экспорт CSV
-Not found	Не найдено

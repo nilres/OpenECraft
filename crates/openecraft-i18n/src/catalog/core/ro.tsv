@@ -1389,6 +1389,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	Nu este un cod de culo
 Not actuated	Neacționat
 Not an Excel workbook (.xlsx)	Nu este un registru de lucru Excel (.xlsx)
 Not connected	Neconectat
+Not found	Negăsit
 Not in the single-line diagram	Nu este în schema monofilară
 Not of the form the reader takes: {}	Nu are forma pe care o acceptă cititorul: {}
 Not reached	Neatins
@@ -3136,4 +3137,3 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 … {} more rows – see Reports window / CSV export	… încă {} rânduri – consultați fereastra Rapoarte / exportul CSV
-Not found	Negăsit

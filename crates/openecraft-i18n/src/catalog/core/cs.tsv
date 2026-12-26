@@ -1389,6 +1389,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	Není kód barvy vodi�
 Not actuated	Neaktivováno
 Not an Excel workbook (.xlsx)	Není sešit aplikace Excel (.xlsx)
 Not connected	Nepřipojeno
+Not found	Nenalezeno
 Not in the single-line diagram	Není v jednopólovém schématu
 Not of the form the reader takes: {}	Nemá tvar, který čtečka přijímá: {}
 Not reached	Nedosaženo
@@ -3136,4 +3137,3 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 … {} more rows – see Reports window / CSV export	… další řádky ({}) – viz okno výkazů / export CSV
-Not found	Nenalezeno

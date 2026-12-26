@@ -1390,6 +1390,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	Non è un codice color
 Not actuated	Non azionato
 Not an Excel workbook (.xlsx)	Non è una cartella di lavoro Excel (.xlsx)
 Not connected	Non collegato
+Not found	Non trovato
 Not in the single-line diagram	Non nello schema unifilare
 Not of the form the reader takes: {}	Non ha la forma che il lettore accetta: {}
 Not reached	Non raggiunto
@@ -3139,4 +3140,3 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 … {} more rows – see Reports window / CSV export	… altre {} righe – vedi la finestra Report / esportazione CSV
-Not found	Non trovato

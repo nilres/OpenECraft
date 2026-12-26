@@ -1314,6 +1314,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	전선 색상 코드�
 Not actuated	작동 안 됨
 Not an Excel workbook (.xlsx)	Excel 통합 문서(.xlsx)가 아닙니다
 Not connected	연결되지 않음
+Not found	찾을 수 없음
 Not in the single-line diagram	단선도에 없음
 Not of the form the reader takes: {}	읽기가 받아들이는 형식이 아닙니다: {}
 Not reached	도달하지 못함
@@ -2994,4 +2995,3 @@ yellow	노랑
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
 … {} more rows – see Reports window / CSV export	… {}개 행 더 있음 – 보고서 창 / CSV 내보내기 참조
-Not found	찾을 수 없음

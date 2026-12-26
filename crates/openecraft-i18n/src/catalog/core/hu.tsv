@@ -1388,6 +1388,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	Nem érszínkód: {} (
 Not actuated	Nincs működtetve
 Not an Excel workbook (.xlsx)	Nem Excel-munkafüzet (.xlsx)
 Not connected	Nincs bekötve
+Not found	Nem található
 Not in the single-line diagram	Nincs az egyvonalas rajzon
 Not of the form the reader takes: {}	Nem az olvasó által elfogadott formájú: {}
 Not reached	Nincs elérve
@@ -3134,4 +3135,3 @@ yellow	sárga
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
 … {} more rows – see Reports window / CSV export	… további {} sor – lásd a Kimutatások ablakot / CSV-exportot
-Not found	Nem található

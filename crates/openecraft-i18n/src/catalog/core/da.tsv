@@ -1390,6 +1390,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	Ikke en ledningsfarvek
 Not actuated	Ikke aktiveret
 Not an Excel workbook (.xlsx)	Ikke en Excel-projektmappe (.xlsx)
 Not connected	Ikke tilsluttet
+Not found	Ikke fundet
 Not in the single-line diagram	Ikke i enstregsdiagrammet
 Not of the form the reader takes: {}	Ikke i den form, som læseren tager imod: {}
 Not reached	Ikke nået
@@ -3137,4 +3138,3 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
 … {} more rows – see Reports window / CSV export	… {} rækker mere – se rapportvinduet / CSV-eksport
-Not found	Ikke fundet

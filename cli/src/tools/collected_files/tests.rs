@@ -46,6 +46,7 @@ fn a_file_outside_the_folder_is_named_first_and_taken_when_named() {
     assert_eq!(std::fs::read(&out).unwrap(), b"inside");
     assert!(run(&mut s, "export_collected_file", json!({ "name": "secret.txt", "path": out })).is_err());
     assert_eq!(std::fs::read(&out).unwrap(), b"inside");
+    let _ = std::fs::remove_dir_all(folder.parent().unwrap());
 }
 
 #[test]
@@ -60,4 +61,5 @@ fn an_agent_gets_no_file_outside_its_folder() {
     assert!(collected(&s).is_empty());
     run(&mut s, "collect_referenced_files", json!({ "dry_run": false })).unwrap();
     assert_eq!(collected(&s), ["manual.pdf"]);
+    let _ = std::fs::remove_dir_all(folder.parent().unwrap());
 }

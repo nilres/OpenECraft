@@ -1808,6 +1808,7 @@ Not an image	Kein Bild	Pas une image	No es una imagen
 Not bounds as min..max: {}	Keine Grenzen als min..max: {}	Pas des bornes de la forme min..max : {}	No son límites como min..max: {}
 Not connected	Nicht aufgelegt	Non raccordé	No conectado
 Not every conflict is decided	Nicht jeder Konflikt ist entschieden	Tous les conflits ne sont pas décidés	No están decididos todos los conflictos
+Not found	Nicht gefunden	Introuvable	No encontrado
 Not in the file; it is used on pages or in the layout, so it is not deleted	Nicht in der Datei; es wird auf Seiten oder im Aufbau verwendet und daher nicht gelöscht	Absent du fichier ; il est utilisé sur des pages ou dans l'implantation, il n'est donc pas supprimé	No está en el archivo; se usa en páginas o en la disposición, por lo que no se elimina
 Not in the single-line diagram	Nicht im Übersichtsschaltplan	Absent du schéma unifilaire	No está en el esquema unifilar
 Not of the form the reader takes: {}	Nicht in der Form, die der Leser annimmt: {}	Pas de la forme que le lecteur accepte : {}	No tiene la forma que acepta el lector: {}
@@ -4335,4 +4336,3 @@ yellow	gelb	jaune	amarillo
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} weitere Zeilen – siehe Berichtsfenster / CSV-Export	… {} lignes de plus – voir la fenêtre Rapports / export CSV	… {} filas más – ver la ventana de informes / exportación CSV
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
-Not found	Nicht gefunden	Introuvable	No encontrado

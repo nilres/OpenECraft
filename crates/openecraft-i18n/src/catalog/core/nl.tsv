@@ -1391,6 +1391,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	Geen draadkleurcode: {
 Not actuated	Niet bediend
 Not an Excel workbook (.xlsx)	Geen Excel-werkmap (.xlsx)
 Not connected	Niet aangesloten
+Not found	Niet gevonden
 Not in the single-line diagram	Niet in het eenlijnschema
 Not of the form the reader takes: {}	Niet in de vorm die de lezer aanneemt: {}
 Not reached	Niet gehaald
@@ -3140,4 +3141,3 @@ yellow	geel
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
 … {} more rows – see Reports window / CSV export	… nog {} rijen – zie venster Rapporten / CSV-export
-Not found	Niet gevonden

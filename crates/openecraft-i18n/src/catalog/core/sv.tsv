@@ -1390,6 +1390,7 @@ Not a wire colour code: {} (one to six letters, e.g. LBU)	Ingen ledarfärgskod: 
 Not actuated	Opåverkad
 Not an Excel workbook (.xlsx)	Inte en Excel-arbetsbok (.xlsx)
 Not connected	Inte ansluten
+Not found	Hittades inte
 Not in the single-line diagram	Inte i enlinjeschemat
 Not of the form the reader takes: {}	Inte i den form som läsaren tar emot: {}
 Not reached	Ej uppnådd
@@ -3138,4 +3139,3 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
 … {} more rows – see Reports window / CSV export	… {} rader till – se rapportfönstret / CSV-export
-Not found	Hittades inte
