@@ -41,6 +41,7 @@ A level, a sort and an input of a view need a format	En nivå, en sortering och 
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Ett gränsvärde för bländningsvärderingen ligger mellan 10 och 40; 0 tar det för användningen
 A list of devices outside the pages shows a tag other than the name of its device	En lista över apparater utanför sidorna visar en annan beteckning än namnet på sin apparat
 A luminaire turns in steps of 90°	En armatur vrids i steg om 90°
+A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En sammanslagning, rebase eller cherry-pick pågår: avbryt den först (git merge --abort, git rebase --abort eller git cherry-pick --abort) och kör sedan resolve_client_clash
 A name expected at the end of the program	Ett namn förväntas i slutet av programmet
 A name expected instead of {}	Ett namn förväntas i stället för {}
 A page named {} already exists	Det finns redan en sida med namnet {}
@@ -56,10 +57,12 @@ A region has at most {} corners	Ett område har högst {} hörn
 A region needs at least 3 corners	Ett område behöver minst 3 hörn
 A room goes before or after another room	Ett rum flyttas före eller efter ett annat rum
 A room needs at least four walls	Ett rum behöver minst fyra väggar
+A save of the project was stopped: open the project once, which finishes it	En lagring av projektet avbröts: öppna projektet en gång, det slutför den
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	En sparning av projektet avbröts innan den var klar. Öppna projektet en gång i skrivbordsprogrammet, som slutför sparningen, och öppna det sedan här igen.
 A section number consists of letters and digits and does not start with 0	Ett avsnittsnummer består av bokstäver och siffror och börjar inte med 0
 A section number must not be empty or contain a dot	Ett avsnittsnummer får inte vara tomt eller innehålla en punkt
 A segment of the operation journal cannot be read and stays: {}	Ett segment av operationsjournalen kan inte läsas och behålls: {}
+A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	En squash-sammanslagning, en revert eller ännu inte sammanslagna filer pågår: ångra det först (git reset --merge eller git revert --abort) och kör sedan resolve_client_clash
 A task area is at least 100 mm wide and deep	Ett synuppgiftsområde är minst 100 mm brett och djupt
 A task area lies between the floor and the ceiling at {} mm	Ett synuppgiftsområde ligger mellan golvet och taket på {} mm
 A text of {} is closer than {} mm to a text of {}	En text från {} är närmare än {} mm från en text från {}
@@ -671,7 +674,6 @@ Energy meter 3-phase, transformer-operated	Elmätare 3-fas, transformatormätnin
 Energy meter, transformer-operated	Elmätare, transformatormätning
 Engineered	Projekterad
 Engineering unit	Teknisk enhet
-Entire project	Hela projektet
 Entire project without reports	Hela projektet utan rapporter
 Entries in the list of recent projects	Poster i listan över senaste projekt
 Environment	Miljö
@@ -1072,6 +1074,7 @@ Leakage line	Läckledning
 Least height of the texts on the pages	Lägsta höjd på texterna på sidorna
 Left door leaf	Vänster dörrblad
 Left door leaf (front view)	Vänster dörrblad (frontvy)
+Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Utelämnade, eftersom de är länkar till en mapp, till ingenting eller till en fil som inte hör till projektet: {}
 Left side panel	Vänster sidovägg
 Legend plate text	Skylttext
 Length (m)	Längd (m)
@@ -1363,6 +1366,7 @@ Not a PDF file	Inte en PDF-fil
 Not a SolidCraft design (.sc)	Inte en SolidCraft-design (.sc)
 Not a change request file: the column \"Number\" is missing	Inte en fil med ändringsbegäranden: kolumnen \"Number\" saknas
 Not a change request file: {}	Inte en fil med ändringsbegäranden: {}
+Not a git revision: {}	Inte en git-revision: {}
 Not a number: {}	Inte ett tal: {}
 Not a packed project	Inte ett packat projekt
 Not a project database: {}	Ingen projektdatabas: {}
@@ -1381,7 +1385,9 @@ Not connected	Inte ansluten
 Not in the single-line diagram	Inte i enlinjeschemat
 Not of the form the reader takes: {}	Inte i den form som läsaren tar emot: {}
 Not reached	Ej uppnådd
+Not redone: another program or user changed {} since the undo	Inte gjort om: ett annat program eller en annan användare har ändrat {} sedan ångringen
 Not redone: {} changed {} since the undo	Inte gjort om: {} har ändrat {} sedan ångringen
+Not undone: another program or user changed {} since this step	Inte ångrat: ett annat program eller en annan användare har ändrat {} sedan detta steg
 Not undone: {} changed {} since this step	Inte ångrat: {} har ändrat {} sedan detta steg
 Nothing required	Inget krävs
 Number of NC contacts	Antal brytande kontakter
@@ -2365,6 +2371,7 @@ The report definition uses {}, which this version of OpenECraft does not know: i
 The report definition {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rapportdefinitionen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The report scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rapportschemat {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
 The report step {} gave a row with {} values for {} columns	Rapportsteget {} gav en rad med {} värden för {} kolumner
+The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Förrådet är grunt, så de pushade objekten kan inte avgöras: hämta först dess historik (git fetch --unshallow)
 The representation type {} is not active in this project	Representationstypen {} är inte aktiv i det här projektet
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Den krävda belysningsstyrkan kan inte vara negativ, jämnheten ligger mellan 0 och 1
 The result of a format needs at least one part	Resultatet av ett format behöver minst en del
@@ -2408,6 +2415,7 @@ Thermistor PTC	Termistor PTC
 Thermometer / pyrometer	Termometer / pyrometer
 This computer has no ID in the project	Den här datorn har inget ID i projektet
 This computer is registered in the client table of neither side	Den här datorn är inte registrerad i klienttabellen på någon av sidorna
+This computer keeps no record of its working copies	Den här datorn för inget register över sina arbetskopior
 This format needs a page	Det här formatet kräver en sida
 This is subproject {} of {}	Det här är delprojekt {} av {}
 This project is not a subproject	Det här projektet är inte ett delprojekt
@@ -2708,6 +2716,7 @@ not in the panel layout	inte i skåplayouten
 not in the same line-up or room	inte i samma skåprad eller rum
 not reached	inte uppnådd
 not routed: {}	inte dragen: {}
+on page {}	på sida {}
 on the door	på dörren
 on the left	till vänster
 on the right	till höger
@@ -2726,6 +2735,7 @@ rerouted (frozen route no longer possible)	omdragen (fryst dragning inte längre
 resolved	löst
 return	retur
 routed	dragen
+section {}	avsnitt {}
 shield clamp ({} mm away)	skärmklämma ({} mm bort)
 silver	silver
 starts with	börjar med
@@ -2739,6 +2749,7 @@ used: colour of the wire or core	använd: ledarens eller kabelledarens färg
 via cable ducts	via kabelkanaler
 violet	violett
 white	vit
+wire {} on page {}	ledning {} på sida {}
 working	arbete
 yellow	gul
 {} % on half of the working plane	{} % på hälften av arbetsplanet
@@ -2799,6 +2810,7 @@ yellow	gul
 {} is a further placement with data of its own that is not shown	{} är en ytterligare placering med egna data som inte visas
 {} is a further placement: its data is changed at its function	{} är en ytterligare placering: dess data ändras vid dess funktion
 {} is a further placement: its device tag is changed at its function	{} är en ytterligare placering: dess apparatbeteckning ändras vid dess funktion
+{} is a link that leads out of the project folder, to {}. It is not followed: what lies there would get into the archives, copies and exports of the project. Put the file or folder itself in the place of the link; to keep the project on another drive, move the whole project folder there and make a link to it.	{} är en länk som leder ut ur projektmappen, till {}. Den följs inte: det som ligger där skulle komma med i projektets arkiv, kopior och exporter. Lägg själva filen eller mappen på länkens plats; för att ha projektet på en annan enhet, flytta hela projektmappen dit och skapa en länk till den.
 {} is a name the file system keeps for a device	{} är ett namn som filsystemet reserverar för en enhet
 {} is a setting of the user: only the settings file of the user holds it	{} är en inställning för användaren: endast användarens inställningsfil innehåller den
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} är en inställning för den här datorn: ange den i inställningsdialogen eller med set_setting_level

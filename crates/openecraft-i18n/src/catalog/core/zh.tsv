@@ -642,7 +642,6 @@ Energy meter 3-phase, transformer-operated	三相电能表，经互感器接入
 Energy meter, transformer-operated	电能表，经互感器接入
 Engineered	已设计
 Engineering unit	工程单位
-Entire project	整个项目
 Entire project without reports	不含报表的整个项目
 Entries in the list of recent projects	最近项目列表中的条目数
 Environment	环境
@@ -1302,7 +1301,9 @@ Not connected	未连接
 Not in the single-line diagram	不在单线图中
 Not of the form the reader takes: {}	不是读取器接受的形式：{}
 Not reached	未达到
+Not redone: another program or user changed {} since the undo	未重做：其他程序或用户在撤销之后更改了 {}
 Not redone: {} changed {} since the undo	未重做：{} 在撤销之后更改了 {}
+Not undone: another program or user changed {} since this step	未撤销：其他程序或用户在此步骤之后更改了 {}
 Not undone: {} changed {} since this step	未撤销：{} 在此步骤之后更改了 {}
 Nothing required	无要求
 Number of NC contacts	常闭触点数
@@ -2584,6 +2585,7 @@ not in the panel layout	不在安装板布局中
 not in the same line-up or room	不在同一并柜排列或同一房间内
 not reached	未达到
 not routed: {}	未布线：{}
+on page {}	在页 {} 上
 on the door	在柜门上
 on the left	左侧
 on the right	右侧
@@ -2602,6 +2604,7 @@ rerouted (frozen route no longer possible)	已重新布线（冻结布线已不�
 resolved	已解决
 return	回流
 routed	已布线
+section {}	分节 {}
 shield clamp ({} mm away)	屏蔽夹（距离 {} mm）
 silver	银色
 starts with	开头为
@@ -2615,6 +2618,7 @@ used: colour of the wire or core	已用：导线或芯线颜色
 via cable ducts	经由线槽
 violet	紫色
 white	白色
+wire {} on page {}	页 {1} 上的导线 {0}
 working	工作
 yellow	黄色
 {} % on half of the working plane	工作面一半为 {} %

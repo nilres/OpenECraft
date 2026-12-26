@@ -223,6 +223,7 @@ Enclosure	エンクロージャー
 Enclosures	エンクロージャー
 Engineering	エンジニアリング
 Enterprise integration	エンタープライズ統合
+Entire project	プロジェクト全体
 Equipotential bonding	等電位ボンディング
 Error	エラー
 Errors	エラー
@@ -642,6 +643,7 @@ Printing failed: {}	印刷に失敗しました: {}
 Privacy	プライバシー
 Problem	問題
 Problems	問題
+Problems in the files of the project ({}):\n{}	プロジェクトのファイルの問題 ({}):\n{}
 Process engineering	プロセス工学
 Product	製品
 Product group	製品グループ

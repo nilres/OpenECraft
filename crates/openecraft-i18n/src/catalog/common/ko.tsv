@@ -222,6 +222,7 @@ Enclosure	외함
 Enclosures	외함
 Engineering	엔지니어링
 Enterprise integration	엔터프라이즈 통합
+Entire project	전체 프로젝트
 Equipotential bonding	등전위 본딩
 Error	오류
 Errors	오류
@@ -641,6 +642,7 @@ Printing failed: {}	인쇄 실패: {}
 Privacy	개인정보 보호
 Problem	문제
 Problems	문제
+Problems in the files of the project ({}):\n{}	프로젝트 파일의 문제 ({}):\n{}
 Process engineering	프로세스 엔지니어링
 Product	제품
 Product group	제품 그룹
