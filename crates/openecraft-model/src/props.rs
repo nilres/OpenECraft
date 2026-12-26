@@ -145,6 +145,47 @@ pub fn add(symbols: &Symbols, s: &mut SymbolInst, key: &str) {
     s.props.push(PlacedProp { key: key.into(), offset: p(below.x, y), ..Default::default() });
 }
 
+/// Between the columns of the parts of a list ([`place_list`]).
+const LIST_GAP: f32 = 4.0;
+
+/// The lists a symbol can show ([`properties::PropDef::is_list`]).
+pub fn lists_at<'a>(prj: &'a Project, page_i: usize, s: &SymbolInst) -> Vec<&'a properties::PropDef> {
+    let at = |d: &properties::PropDef| if d.kinds.is_empty() { vec![d.class] } else { d.kinds.clone() }.into_iter().any(|c| properties::object_at_symbol(prj, page_i, s, c).is_some());
+    prj.property_db.properties.iter().filter(|d| d.is_list() && at(d)).collect()
+}
+
+/// Places the texts of every entry a list has at the symbol: an entry `distance` below the
+/// one before, its `parts` (all without any) side by side, each column as wide as its widest
+/// text. A text that is placed already stays where it is. Returns the number of texts added.
+pub fn place_list(prj: &Project, page_i: usize, s: &mut SymbolInst, key: &str, parts: &[String], distance: f32) -> Result<usize, String> {
+    use crate::block_format::lists;
+    let d = properties::def(prj, key).filter(|d| d.key == key).ok_or_else(|| tr_fmt!("Unknown property: {}", key))?;
+    let list = lists::list_of(d).ok_or_else(|| tr_fmt!("{} is no list", key))?;
+    if let Some(bad) = parts.iter().find(|p| list.part(p).is_none()) {
+        return Err(tr_fmt!("The list {} has no part {}", key, bad));
+    }
+    let kinds = if d.kinds.is_empty() { std::slice::from_ref(&d.class) } else { &d.kinds[..] };
+    let obj = kinds.iter().find_map(|c| properties::object_at_symbol(prj, page_i, s, *c)).ok_or_else(|| tr_fmt!("{} is not a property of this symbol", d.title()))?;
+    let _kept = lists::keep(prj);
+    let entries = lists::entries(prj, &obj, d)?;
+    let start = s.props.iter().map(|p| p.offset.y + 2.8).fold(reference(&prj.symbol_table(), s).y, f32::max);
+    let mut x = reference(&prj.symbol_table(), s).x;
+    let mut added = 0;
+    for (part, _) in list.parts.iter().filter(|(p, _)| parts.is_empty() || parts.contains(p)) {
+        let mut width = 0.0f32;
+        for (i, at) in entries.iter().enumerate() {
+            let pp = PlacedProp { key: format!("{key}{}", crate::format_lang::entry_text(at, part)), offset: p(x, start + distance * i as f32), ..Default::default() };
+            width = text(prj, page_i, s, &pp).lines().map(|l| crate::text::drawn_width(l, pp.size, false)).fold(width, f32::max);
+            if !s.props.iter().any(|q| q.key == pp.key) {
+                s.props.push(pp);
+                added += 1;
+            }
+        }
+        x += width + LIST_GAP;
+    }
+    Ok(added)
+}
+
 // ------------------------------------------------------------------- schemes
 
 impl Scheme {
