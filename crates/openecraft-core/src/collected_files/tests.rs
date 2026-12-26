@@ -124,12 +124,12 @@ fn collected_files_are_stored_with_the_project() {
     embed(&mut prj, vec![("a.pdf".into(), Document::new("a.pdf", b"%PDF-1.7"))]).unwrap();
     let path = |dir: &Path| dir.join("documents").join(&crate::storage::embedded_path("pdf", b"%PDF-1.7").1["files/".len()..]);
     let folder = ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
-    assert_eq!(std::fs::read(path(folder.dir())).unwrap(), b"%PDF-1.7");
+    assert_eq!(std::fs::read(path(&dir.join("plant"))).unwrap(), b"%PDF-1.7");
     for _ in 0..2 {
         let loaded = folder.load().unwrap().project;
         assert_eq!(resolve(&loaded, "document:a.pdf").unwrap().bytes().unwrap(), b"%PDF-1.7");
         folder.save(&loaded).unwrap();
-        assert!(path(folder.dir()).is_file());
+        assert!(path(&dir.join("plant")).is_file());
     }
     let archived = folder.archive_with(&prj, &Default::default(), Vec::new()).unwrap();
     assert_eq!(crate::archive::restore(&archived).unwrap().0.collected_files, prj.collected_files);
@@ -143,6 +143,6 @@ fn collected_files_are_stored_with_the_project() {
     without.pages[0].texts.clear();
     remove(&mut without, "a.pdf").unwrap();
     folder.save(&without).unwrap();
-    assert!(!path(folder.dir()).exists());
+    assert!(!path(&dir.join("plant")).exists());
     let _ = std::fs::remove_dir_all(&dir);
 }

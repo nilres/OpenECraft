@@ -4193,4 +4193,3 @@ Files to take as well, separated by semicolons: the path or link as the list giv
 Writes a file collected into the project to the disk	Schreibt eine ins Projekt gesammelte Datei auf den Datenträger	Écrit sur le disque un fichier collecté dans le projet	Escribe en el disco un archivo recopilado en el proyecto
 Name of the collected file, or a link to it (document:…)	Name der gesammelten Datei oder ein Link auf sie (document:…)	Nom du fichier collecté, ou un lien vers lui (document:…)	Nombre del archivo recopilado, o un enlace a él (document:…)
 Output file, which must not exist yet	Ausgabedatei, die es noch nicht geben darf	Fichier de sortie, qui ne doit pas encore exister	Archivo de salida, que aún no debe existir
-The plugin Project management is switched off	Das Plugin Projektverwaltung ist ausgeschaltet	Le plugin Gestion de projet est désactivé	El plugin Gestión de proyectos está desactivado
