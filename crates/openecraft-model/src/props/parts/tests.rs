@@ -89,7 +89,9 @@ fn links_lead_to_the_page_and_the_symbol() {
         Some(Link::Element(e)) => target(&prj, e),
         _ => None,
     }).collect();
-    assert_eq!(places, [Some((0, 0)), Some((0, 50)), Some((0, 50)), Some((0, 50))]);
+    // Neighbours with the same target are one link.
+    assert_eq!(rich.runs.iter().map(|r| r.text.as_str()).collect::<Vec<_>>(), ["a", "b", "cd"]);
+    assert_eq!(places, [Some((0, 0)), Some((0, 50)), Some((0, 50))]);
     assert_eq!(targets(&prj, &rich).len(), 3);
     assert_eq!(target(&prj, "device:-K9"), None);
 }
