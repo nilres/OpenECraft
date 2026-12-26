@@ -155,6 +155,10 @@ pub struct Session {
     pub plugin_folders: Vec<PathBuf>,
     /// The file of the plugins the user trusts (`plugin_trust`).
     pub trusted_plugins: Option<PathBuf>,
+    /// The file of the plugins the company chose (`openecraft_plugin_trust::company`).
+    pub company_plugins: Option<PathBuf>,
+    /// The plugins the editor keeps, with the answers for them: no agent writes it.
+    pub editor_plugins: Option<PathBuf>,
     /// Where the changes of `edit` come from; the MCP server sets `Mcp`.
     pub origin: openecraft_core::engine::Origin,
     /// The running simulation of the open project (`simulation_step`).
@@ -260,6 +264,8 @@ impl Session {
             plugins_dir: None,
             plugin_folders: Vec::new(),
             trusted_plugins: None,
+            company_plugins: None,
+            editor_plugins: None,
             origin: openecraft_core::engine::Origin::Cli,
             simulation: None,
             parts_index: RefCell::new(None),
@@ -280,7 +286,12 @@ impl Session {
 
     /// [`Session::may_use`] for the company library, whose folder the project names, and the links in it.
     pub fn may_use_master(&self) -> Result<(), String> {
-        let master = self.project()?.standards.master(openecraft_core::model::standards::GENERAL);
+        self.may_use_master_of(openecraft_core::model::standards::GENERAL)
+    }
+
+    /// [`Session::may_use_master`] for the master library of `standard`.
+    pub fn may_use_master_of(&self, standard: &str) -> Result<(), String> {
+        let master = self.project()?.standards.master(standard);
         master.map_or(Ok(()), |m| self.may_use_library(Path::new(m)))
     }
 
@@ -1451,6 +1462,10 @@ impl Session {
     pub fn history_check(&self) -> Vec<String> {
         let (Some(history), Some(prj), Some(dir)) = (self.library_history(), self.project.as_ref(), self.folder()) else { return Vec::new() };
         let mut notes = openecraft_core::storage::library::items(prj).map(|items| history.check(&items.items)).unwrap_or_default();
+        // The library folders of standards the manifest does not name are not read: told, as the editor's watch does.
+        if let Some(manifest) = self.path.as_deref().filter(|p| layout::is_manifest(p)) {
+            notes.extend(layout::unnamed_folders(&openecraft_core::fsys::Native, manifest).iter().map(|folder| layout::unnamed_text(folder)));
+        }
         let broken = openecraft_core::store::journal_history::check(&openecraft_core::fsys::Native, &dir);
         notes.extend(broken.iter().map(|b| tr_fmt!("The history segment {} fails its hash chain or cannot be read; project_history lists the details", b.segment())));
         notes
