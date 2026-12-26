@@ -5,7 +5,7 @@
 //!     cargo bench -p openecraft-core --bench copies -- 500        # another size
 //!
 //! Prints for the whole project and for each table over 0.01 ms: the copy, the drop of the copy, the comparison with an
-//! equal copy, and one edit right after the copy. Once with the devices of the schematic only and once with all of them in
+//! equal copy, and one edit right after the copy with the comparison after it. Once with the devices of the schematic only and once with all of them in
 //! a panel layout. No benchmark crate: each time is the median of 15 runs.
 
 use openecraft_core::model::Project;
@@ -53,10 +53,21 @@ fn edit(name: &str, prj: &Project, mut change: impl FnMut(&mut Project)) {
         change(&mut copy);
         ms(at)
     });
-    println!("{name:<20} edit {:>7.3} ms", median(times.collect()));
+    let edited = median(times.collect());
+    let mut other = prj.clone();
+    change(&mut other);
+    let compared = (0..RUNS).map(|_| {
+        let at = Instant::now();
+        assert!(black_box(&other) != prj);
+        ms(at)
+    });
+    println!("{name:<20} edit {edited:>7.3} ms  compare {:>7.3} ms", median(compared.collect()));
 }
 
-fn measure(name: &str, prj: &Project) {
+/// `prj` as a session holds it: every device has its hidden id and a row in the table of names.
+fn measure(name: &str, mut prj: Project) {
+    prj.sync_device_ids();
+    let prj = &prj;
     println!("# {name}: {} pages, {} devices", prj.pages.len(), prj.devices.len());
     line("project", times(prj), 1);
     let mut rows: Vec<(&str, [f64; 3], usize)> = Vec::new();
@@ -66,8 +77,8 @@ fn measure(name: &str, prj: &Project) {
     macro_rules! groups {
         ($($group:ident),*) => { $(rows.push((stringify!($group), times(&prj.$group), 1));)* };
     }
-    tables!(pages, sections, parts, import_sources, devices, cables, potentials, connection_classes, strips, plugs, plc_cards, revisions, harnesses, symbols, report_blocks, pct_loops, wiring_marks, mounting_marks, page_templates, page_types, scripts, record_kinds, records, layers, line_types);
-    groups!(info, foreign_keys, layout, plc, forms, configuration, marking, fluid, languages, preplanning, structures, review, inspection, electrical, grid, names, clients, property_rows, property_db, library_ids, standards, field, subprojects, model_options, check_settings, protection, integration, simulation, numbering, workflow, template, xref);
+    tables!(pages, sections, names, parts, import_sources, devices, cables, potentials, connection_classes, strips, plugs, plc_cards, revisions, harnesses, symbols, report_blocks, pct_loops, wiring_marks, mounting_marks, page_templates, page_types, scripts, record_kinds, records, layers, line_types);
+    groups!(info, foreign_keys, layout, plc, forms, configuration, marking, fluid, languages, preplanning, structures, review, inspection, electrical, grid, clients, property_rows, property_db, library_ids, standards, field, subprojects, model_options, check_settings, protection, integration, simulation, numbering, workflow, template, xref);
     let sum: f64 = rows.iter().map(|r| r.1[0]).sum();
     rows.sort_by(|a, b| b.1[0].total_cmp(&a.1[0]));
     for (name, times, records) in rows.iter().filter(|r| r.1.iter().any(|t| *t > 0.01)) {
@@ -81,6 +92,6 @@ fn measure(name: &str, prj: &Project) {
 
 fn main() {
     let pages = std::env::args().skip(1).find_map(|a| a.parse().ok()).unwrap_or(2000);
-    measure("schematic", &bench_project(pages, BENCH_SEED));
-    measure("with a panel layout", &layout_bench_project(pages, BENCH_SEED));
+    measure("schematic", bench_project(pages, BENCH_SEED));
+    measure("with a panel layout", layout_bench_project(pages, BENCH_SEED));
 }
