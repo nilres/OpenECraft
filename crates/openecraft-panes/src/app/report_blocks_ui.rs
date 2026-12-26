@@ -326,7 +326,14 @@ pub fn follow_block(session: &mut Session, analysis: &openecraft_core::analysis:
     }
     edit_copy(session, "set_report_block_pages", |prj| {
         prj.report_blocks[i].auto = auto;
-        report_blocks::generate(prj, analysis, i).map(drop)
+        match report_blocks::generate(prj, analysis, i) {
+            // Switched off all the same (a locked page): the pages stay as they are, without a hash to compare them with.
+            Err(_) if !auto => prj.report_blocks[i].result.clear(),
+            done => {
+                done?;
+            }
+        }
+        Ok(())
     })
 }
 

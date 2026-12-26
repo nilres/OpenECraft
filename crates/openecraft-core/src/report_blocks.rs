@@ -613,7 +613,9 @@ fn out_of_date(prj: &Project, an: &Analysis, b: &ReportBlock) -> Option<bool> {
     }
     let table = an.report(prj, b.kind).filter(|t| !t.failed)?;
     let have = prj.pages.iter().filter(|p| p.report.as_ref().is_some_and(|r| r.is_of(&b.name))).count();
-    let changed = !b.auto && !b.result.is_empty() && result(prj, an, b).is_some_and(|now| now != b.result);
+    // Without the catalog of its language the texts of the report would be English: its hash tells nothing then.
+    let readable = b.result.split_once(':').and_then(|(code, _)| openecraft_i18n::Lang::from_code(code)).is_none_or(openecraft_i18n::loaded);
+    let changed = !b.auto && !b.result.is_empty() && readable && result(prj, an, b).is_some_and(|now| now != b.result);
     Some(changed || have != block_pages_of(prj, Some(&table), b).len())
 }
 
@@ -737,6 +739,10 @@ pub fn remove_block(prj: &mut Project, block: usize) {
     }
     for r in prj.whole_pages_mut().filter_map(|p| p.report.as_mut()).filter(|r| r.is_of(&name)) {
         r.block.clear();
+        // Nothing could unfreeze a page the block froze: it is live from now on.
+        if std::mem::take(&mut r.held) {
+            r.frozen = None;
+        }
     }
 }
 

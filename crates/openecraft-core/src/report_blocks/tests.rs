@@ -231,3 +231,21 @@ fn an_output_of_a_project_without_a_name_keeps_the_frozen_pages_of_the_target() 
     assert!(before.iter().all(|p| target.pages.iter().any(|q| q == p)));
     assert_eq!(target.pages.len(), before.len() + 1);
 }
+
+#[test]
+fn the_frozen_pages_of_a_removed_block_are_live_again() {
+    let mut prj = demo_project();
+    let frozen = |block: &str, held| ReportPart { block: block.into(), held, frozen: Some(PageTable::default()), ..Default::default() };
+    for part in [frozen("List", true), frozen("List", false)] {
+        let mut page = Page::new(prj.new_id(), "R", "", PageKind::Report(ReportKind::DeviceList.into()));
+        page.report = Some(part);
+        prj.pages.push(page);
+    }
+    prj.report_blocks.push(ReportBlock { name: "List".into(), frozen: true, ..Default::default() });
+    let block = prj.report_blocks.len() - 1;
+    remove_block(&mut prj, block);
+    let parts: Vec<ReportPart> = prj.pages.iter().rev().take(2).filter_map(|p| p.report.clone()).collect();
+    assert!(parts.iter().all(|r| r.block.is_empty() && !r.held));
+    // One the user froze alone stays as it is.
+    assert_eq!(parts.iter().map(|r| r.frozen.is_some()).collect::<Vec<_>>(), [true, false]);
+}
