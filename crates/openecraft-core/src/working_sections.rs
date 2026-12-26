@@ -188,6 +188,8 @@ pub fn limited_report(prj: &Project, an: &Analysis, reports: &[Report], id: Repo
     table.rows.retain(|_| kept.next() == Some(&true));
     let mut kept = keep.iter();
     table.targets.retain(|_| kept.next() == Some(&true));
+    let mut kept = keep.iter();
+    table.parts.retain(|_| kept.next() == Some(&true));
     table.sum_rows = 0;
     // The rows above may be gone.
     table.tree_column = None;

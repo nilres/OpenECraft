@@ -12,7 +12,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-edz` | EDZ import (EPLAN Data Portal archives): parts with connection points and mounting holes, pictures and macros (7-Zip with `sevenz-rust2`) |
 | `crates/openecraft-jt` | JT writer and reader for triangle meshes (JT 8.1 layout, own implementation) |
 | `crates/openecraft-xt` | Parasolid XT writer: triangle meshes as faceted solid and sheet bodies (transmit text, schema V13, own implementation) |
-| `crates/openecraft-git` | The git repository of a project folder, through the installed git: files and project at a revision, state of the repository, changes not committed (`status.rs`), pages that look different between two states (`pages.rs`), set-up (`setup.rs`), a commit of the project (`commit.rs`), its branches (`branches.rs`), fetch, pull and push (`sync.rs`), the check before a merge (`merge_check.rs`), programs a repository names itself (`foreign.rs`) |
+| `crates/openecraft-git` | The git repository of a project folder, through the installed git: files and project at a revision, state of the repository, changes not committed (`status.rs`), pages that look different between two states (`pages.rs`), the commits that brought the lines of the history (`history.rs`), set-up (`setup.rs`), a commit of the project (`commit.rs`), its branches (`branches.rs`), fetch, pull and push (`sync.rs`), the check before a merge (`merge_check.rs`), programs a repository names itself (`foreign.rs`) |
 | `crates/openecraft-client` | Requests to the parts and project servers and to Autodesk Vault (Vault Data API, uploads and check-ins, item lookup) and decoding of their answers, shared by the applications and the command line; wrapper of the EPLAN Data Portal API (`eplan`) |
 | `crates/openecraft-ui` | Shared egui library: part editor and previews, parts server client, data portal browser, file dialogs |
 | `crates/openecraft-view` | Read-only views of a project shared by the editor's navigator and the project server's web page: pages by structure, devices and their places, page icons, `ProjectView`; view definitions evaluated to rows and trees, also for `openecraft-api` |
@@ -92,7 +92,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-panes/src/app/symbol_editor.rs` / `crates/openecraft-panes/src/app/forms_ui.rs` | Symbol editor and forms (title block / report form) windows |
 | `openecraft/src/app/harness_ui.rs` | Harness window |
 | `openecraft/src/app/languages_ui.rs` | Project languages window: dictionary, export per language |
-| `openecraft/src/app/process_ui.rs` | Hose properties and the fluid and process window (hoses, fluid netlist, device groups, electro-fluid links, PCT loops) |
+| `crates/openecraft-panes/src/app/process_ui.rs` | Hose properties and the fluid and process window (hoses, fluid netlist, device groups, electro-fluid links, PCT loops) |
 | `openecraft/src/app/singleline_ui.rs` | Single-line / multi-line window: device status and the transformations |
 | `openecraft/src/app/integration_ui.rs` | Enterprise integration window: export, import preview, profiles, linked data, log |
 | `crates/openecraft-panes/src/wiring_ui.rs` | Wiring assistant workspace: checklist, current wire, 3D view, progress |

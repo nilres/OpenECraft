@@ -114,6 +114,11 @@ impl Rich {
         }
     }
 
+    /// The values with `, ` between them; `None` when none of them has parts.
+    pub fn list(values: Vec<Value>) -> Option<Rich> {
+        values.iter().any(is_rich).then(|| if values.len() == 1 { values.into_iter().map(Rich::of).next().unwrap_or_default() } else { Rich::of(Value::List(values)) })
+    }
+
     pub fn push(&mut self, other: Rich) {
         for run in other.runs {
             match self.runs.last_mut() {
@@ -138,7 +143,8 @@ impl Rich {
     }
 
     /// The parts of each of `lines`, the lines this text was broken into: each is a piece of
-    /// it, with a blank or a line break left out between two. `None` when they are something else.
+    /// it, with a blank or a line break left out between two, or with the `-` of a broken word or
+    /// the `…` of a cut text at its end. `None` when they are something else.
     pub fn split(&self, lines: &[&str]) -> Option<Vec<Vec<Run>>> {
         let whole = self.text();
         let mut at = 0;
@@ -146,11 +152,20 @@ impl Rich {
         for (i, line) in lines.iter().enumerate() {
             if i > 0 {
                 let rest = whole.get(at..)?;
-                at += rest.strip_prefix("\r\n").or_else(|| rest.strip_prefix(['\n', '\r', ' '])).map(|r| rest.len() - r.len())?;
+                at += rest.strip_prefix("\r\n").or_else(|| rest.strip_prefix(['\n', '\r', ' '])).map_or(0, |r| rest.len() - r.len());
             }
-            whole.get(at..)?.strip_prefix(line)?;
-            out.push(self.piece(at, at + line.len()));
-            at += line.len();
+            let rest = whole.get(at..)?;
+            let own = if rest.starts_with(line) { line } else { line.strip_suffix(['-', '…'])? };
+            rest.strip_prefix(own)?;
+            let mut piece = self.piece(at, at + own.len());
+            let sign = &line[own.len()..];
+            match piece.last_mut() {
+                Some(last) if last.tab.is_none() => last.text.push_str(sign),
+                _ if sign.is_empty() => {}
+                _ => piece.push(Run { text: sign.to_string(), ..Run::default() }),
+            }
+            out.push(piece);
+            at += own.len();
         }
         Some(out)
     }
