@@ -39,11 +39,6 @@ pub fn main_of<'a>(prj: &'a Project, idx: &Index, tag: &str) -> Option<(SymbolRe
     Some((prj.symbol(&s.sym)?, s, loc))
 }
 
-/// Device whose main function is a fluid power or process symbol.
-pub fn is_fluid_device(prj: &Project, idx: &Index, tag: &str) -> bool {
-    main_of(prj, idx, tag).is_some_and(|(d, _, _)| d.is_fluid())
-}
-
 /// Identifying letters of a tag: `=A1-MB3` → `MB`.
 pub fn letters(tag: &str) -> &str {
     let tail = tag.rsplit('-').next().unwrap_or("");

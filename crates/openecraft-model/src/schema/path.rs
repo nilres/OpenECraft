@@ -44,14 +44,6 @@ impl Path {
         Ok(Path { names, index })
     }
 
-    /// A path of names already split (the steps of a format); only the last name may have an index.
-    pub fn from_names(names: Vec<String>, index: Option<u16>) -> Result<Path, String> {
-        if names.is_empty() || names.iter().any(|n| n.is_empty()) {
-            return Err(tr_fmt!("Not a property path: {}", names.join(".")));
-        }
-        Ok(Path { names, index })
-    }
-
     /// The first name when it is an object kind (`device` of `device.rated_power`).
     pub fn kind(&self) -> Option<ObjectClass> {
         ObjectClass::from_key(self.names.first()?)

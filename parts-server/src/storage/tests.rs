@@ -728,14 +728,14 @@ pub(crate) fn dashboard_parts() -> Vec<Part> {
 fn the_dashboard_from_the_index_matches_the_whole_parts() {
     for mut store in stores() {
         let figures = |store: &Store| {
-            let d = store.dashboard(now()).unwrap();
+            let d = store.dashboard(unix_now()).unwrap();
             (d.coverage.model_2d, d.coverage.model_3d, d.coverage.datasheet, d.files, d.coverage.links)
         };
         let (m2, m3, ds, files, links) = figures(&store);
         store.put_parts("test", dashboard_parts()).unwrap();
         let check = |store: &Store| {
-            let whole = openecraft_parts::dashboard::dashboard(&store.all().unwrap(), now());
-            assert_eq!(store.dashboard(now()).unwrap(), whole);
+            let whole = openecraft_parts::dashboard::dashboard(&store.all().unwrap(), unix_now());
+            assert_eq!(store.dashboard(unix_now()).unwrap(), whole);
         };
         check(&store);
         assert_eq!(figures(&store), (m2 + 2, m3 + 2, ds + 3, files + 3, links + 1), "an empty front view is no model, a datasheet link is a datasheet");

@@ -107,24 +107,6 @@ impl Gray {
         Gray { w, h, px: sum.iter().zip(&n).map(|(s, n)| ((s + n / 2) / n.max(&1)) as u8).collect() }
     }
 
-    /// The image smoothed: every pixel the mean of the 3 × 3 pixels round it.
-    pub fn blurred(&self) -> Gray {
-        let mut out = self.clone();
-        for y in 0..self.h {
-            for x in 0..self.w {
-                let (mut s, mut n) = (0u32, 0u32);
-                for yy in y.saturating_sub(1)..(y + 2).min(self.h) {
-                    for xx in x.saturating_sub(1)..(x + 2).min(self.w) {
-                        s += u32::from(self.at(xx, yy));
-                        n += 1;
-                    }
-                }
-                out.set(x, y, ((s + n / 2) / n) as u8);
-            }
-        }
-        out
-    }
-
     /// The image without noise: every pixel the median of the 3 × 3 pixels round it
     /// (edges stay sharp, specks go).
     pub fn median(&self) -> Gray {

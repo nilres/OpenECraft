@@ -9,8 +9,8 @@
 //! for the floor plans and the 3D view.
 
 use crate::panel::EnclosureExt;
-use super::buildings::{building_pose, find_level};
-use super::{cabinets_in, item_box, outline, rooms, site_poses, Face, ItemKind, Layout, SitePose};
+use super::buildings::{building_of, building_pose};
+use super::{cabinets_in, item_box, outline, rooms, site_poses, Face, ItemKind, SitePose};
 use crate::issue::{Issue, Severity};
 use crate::model::panel::{Building, Roof, RoofShape, RoofWindow};
 use crate::model::Project;
@@ -348,17 +348,11 @@ pub fn wall_line(e: &super::Enclosure, c: &Ceiling, face: Face) -> Option<Vec<[f
     prof.iter().any(|&(_, h)| h < c.flat - 0.5).then(|| prof.into_iter().map(|(t, h)| [t * w, e.height - h]).collect())
 }
 
-/// The building room `ri` stands in, if it stands on a level.
-fn room_in_building(layout: &Layout, ri: usize) -> Option<usize> {
-    let e = layout.enclosures.get(ri).filter(|e| e.is_room())?;
-    find_level(layout, e.level).map(|(bi, _)| bi)
-}
-
 /// The ceiling of a room under the roofs of its building, `None` where no roof comes
 /// lower than its own ceiling (`poses`: [`site_poses`]).
 pub fn ceiling_with(prj: &Project, poses: &[SitePose], ri: usize) -> Option<Ceiling> {
     let layout = &prj.layout;
-    let bi = room_in_building(layout, ri)?;
+    let bi = building_of(layout, ri)?;
     let b = &layout.buildings[bi];
     if b.roofs.is_empty() {
         return None;
@@ -618,7 +612,7 @@ pub fn windows_in_room(prj: &Project, poses: &[SitePose], ri: usize) -> Vec<[V3;
 /// roof each one is (their indices).
 pub fn room_windows(prj: &Project, poses: &[SitePose], ri: usize) -> Vec<(usize, usize, [V3; 4])> {
     let layout = &prj.layout;
-    let Some(bi) = room_in_building(layout, ri) else { return Vec::new() };
+    let Some(bi) = building_of(layout, ri) else { return Vec::new() };
     let b = &layout.buildings[bi];
     let (rp, bp) = (poses[ri], building_pose(b));
     let mut out = Vec::new();

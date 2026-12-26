@@ -47,7 +47,7 @@ pub trait FileKind: Copy + Send + 'static {
     fn filter(self) -> (&'static str, &'static [&'static str]);
 
     /// A file of this kind can be saved back where it was opened: a browser that
-    /// allows it ([`can_write_back`]) hands over a [`Handle`] with it.
+    /// allows it hands over a [`Handle`] with it.
     fn writable(self) -> bool {
         false
     }
@@ -133,14 +133,6 @@ pub fn keep_handles(keep: &[Handle]) {
     web_files::keep_only(keep);
     #[cfg(not(target_arch = "wasm32"))]
     let _ = keep;
-}
-
-/// The browser lets the program write back to the files and folders it opens.
-pub fn can_write_back() -> bool {
-    #[cfg(target_arch = "wasm32")]
-    return web_files::can_pick();
-    #[cfg(not(target_arch = "wasm32"))]
-    false
 }
 
 pub struct Loaded<K> {
@@ -446,11 +438,6 @@ impl<K> FileIo<K> {
     /// Asks for a location and writes the file. Returns the chosen path / name.
     pub fn save_as(&self, suggested: &str, filter: (&str, &str), content: &str) -> Result<Option<String>, String> {
         self.save_bytes_as(suggested, filter, content.as_bytes())
-    }
-
-    /// [`FileIo::save_as`] whose dialog starts in `folder` (a default folder of the user).
-    pub fn save_as_in(&self, folder: Option<&str>, suggested: &str, filter: (&str, &str), content: &str) -> Result<Option<String>, String> {
-        self.save_bytes_as_in(folder, suggested, filter, content.as_bytes())
     }
 
     /// Like [`FileIo::save_as`] for binary content.

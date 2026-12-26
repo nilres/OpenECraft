@@ -10,7 +10,7 @@ use crate::geom::{p, P};
 use crate::model::Project;
 use crate::panel::{Face, Fastening, ItemKind, Sheet, PLATE_THICKNESS};
 use crate::production::{sheet_holes, sheet_openings};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::tr_fmt;
 pub use crate::model::manufacturing::{Method, OpKind, Operation, Strategy};
 
 /// Machining of one sheet (a face or a leaf of the door) on one machine.
@@ -355,18 +355,4 @@ pub fn estimate(plan: &mut Plan, m: &Machine) {
 pub fn duration(secs: f32) -> String {
     let s = secs.round().max(0.0) as u64;
     if s >= 60 { tr_fmt!("{} min {} s", s / 60, s % 60) } else { tr_fmt!("{} s", s) }
-}
-
-/// Title of an operation kind (reports).
-pub fn op_title(kind: &OpKind) -> &'static str {
-    match kind {
-        OpKind::Drill { .. } => tr("Drilling"),
-        OpKind::Tap { .. } => tr("Tapping"),
-        OpKind::Punch { .. } => tr("Punching"),
-        OpKind::Nibble { .. } => tr("Nibbling"),
-        OpKind::MillCircle { .. } => tr("Circular milling"),
-        OpKind::MillRect { .. } => tr("Contour milling"),
-        OpKind::Stud { .. } => tr("Weld stud"),
-        OpKind::Manual { .. } => tr("Manual work"),
-    }
 }
