@@ -14,6 +14,12 @@ cipher keys and the buffers they are made in when they go. No released version h
 test vectors (3 MB) with their test, the benchmarks and the files of its CI. `Cargo.toml` is the one
 `cargo package` writes, without the entries of these files and the lint settings of the project.
 
+**The exact difference to the released 0.10.3 is `zeroize.patch`** (`src/` and the new `tests/zeroize.rs`):
+the release with that patch applied is the code of this folder.
+
+**The published audit of `snow` does not cover this change.** Trail of Bits reviewed the commit
+`009411d2` in January 2024; the change is of December 2026 and marked as work in progress by its author.
+
 The tests of this copy: `cargo test --manifest-path vendor/snow/Cargo.toml` (`tests/zeroize.rs`
 looks for the keys in memory that is given back).
 
