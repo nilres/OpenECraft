@@ -169,6 +169,7 @@ fn scanned(text: &str) -> Found {
 /// The names found in `body`, with a helper that names its step by a parameter.
 fn names(body: &str) -> Vec<String> {
     let helper = "fn edit_copy(session: &mut Session, command: &str, f: impl FnOnce(&mut Project)) { session.edit_typed(Origin::Editor, command, |p| f(p)); }\n";
+    let helper = if body.contains("edit_copy(") { helper } else { "" };
     let found = scanned(&format!("{helper}{body}"));
     assert!(found.unread.is_empty(), "{body}: {:?}", found.unread);
     found.named.into_keys().collect()
@@ -194,7 +195,7 @@ fn a_name_is_followed_to_where_it_is_written() {
     // A closure that names its step.
     assert_eq!(names("fn a(s: &mut S) { let set = |s: &mut S, c: &str| edit_copy(s, c, f); set(s, \"x\"); }"), ["x"]);
     // Comments, strings and tests name nothing.
-    assert!(names("// edit_copy(s, \"x\", f)\nfn a() { let t = \"edit_copy(s, x, f)\"; }\n#[cfg(test)]\nfn b(s: &mut S) { edit_copy(s, \"x\", f) }").is_empty());
+    assert!(names("// s.edit_ops(o, \"x\", ops)\nfn a() { let t = \"s.edit_ops(o, x, ops)\"; }\n#[cfg(test)]\nfn b(s: &mut S) { s.edit_ops(o, \"x\", ops) }").is_empty());
 }
 
 /// A name that cannot be read is reported, never skipped.
