@@ -898,6 +898,9 @@ Hydraulic pump	油圧ポンプ
 Hysteresis	ヒステリシス
 I mpp (A)	I mpp (A)
 I sc max (A)	I sc 最大 (A)
+I/O point address	I/O点のアドレス
+I/O point description	I/O点の説明
+I/O point location	I/O点の位置
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (機械: 相導体 BK、DC 制御 BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (相導体 BN、BK、GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
@@ -3011,3 +3014,4 @@ yellow	黄
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
 … {} more rows – see Reports window / CSV export	… ほか {} 行 – レポートウィンドウ / CSV エクスポートを参照
+Not found	見つかりません

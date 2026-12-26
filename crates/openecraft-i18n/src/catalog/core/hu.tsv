@@ -934,6 +934,9 @@ Hydraulic pump	Hidraulikaszivattyú
 Hysteresis	Hiszterézis
 I mpp (A)	I mpp (A)
 I sc max (A)	I sc max. (A)
+I/O point address	I/O pont címe
+I/O point description	I/O pont leírása
+I/O point location	I/O pont helye
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (gépek: fázisvezetők BK, DC-vezérlés BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (fázisvezetők BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
@@ -3131,3 +3134,4 @@ yellow	sárga
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
 … {} more rows – see Reports window / CSV export	… további {} sor – lásd a Kimutatások ablakot / CSV-exportot
+Not found	Nem található

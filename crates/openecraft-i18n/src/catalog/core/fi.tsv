@@ -506,6 +506,7 @@ Connection definition point on page {} is not on a wire	Yhteyden määrityspiste
 Connection list	Yhteysluettelo
 Connection plan	Kytkentäsuunnitelma
 Connection point descriptions	Liitäntäpisteiden kuvaukset
+Connection point {} ({}) lost its line in a move	Liitäntäpiste {} ({}) menetti viivansa siirrossa
 Connection point {} is in more than one pair the current passes through	Liitäntäpiste {} on useammassa kuin yhdessä parissa, jonka läpi virta kulkee
 Connection point {} is not on the {} mm grid.	Liitäntäpiste {} ei ole {} mm:n ruudukossa.
 Connection point {} lies on another one.	Liitäntäpiste {} on toisen päällä.
@@ -1161,6 +1162,9 @@ Hydraulic pump	Hydraulipumppu
 Hysteresis	Hystereesi
 I mpp (A)	I mpp (A)
 I sc max (A)	I sc maks. (A)
+I/O point address	I/O-pisteen osoite
+I/O point description	I/O-pisteen kuvaus
+I/O point location	I/O-pisteen sijainti
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (koneet: vaiheet BK, DC-ohjaus BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (vaiheet BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
@@ -4028,3 +4032,4 @@ yellow	keltainen
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} riviä lisää – katso Raportit-ikkuna / CSV-vienti
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
+Not found	Ei löytynyt

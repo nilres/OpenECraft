@@ -935,6 +935,9 @@ Hydraulic pump	Hydraulikpumpe
 Hysteresis	Hysterese
 I mpp (A)	I mpp (A)
 I sc max (A)	I sc maks. (A)
+I/O point address	I/O-punktets adresse
+I/O point description	I/O-punktets beskrivelse
+I/O point location	I/O-punktets placering
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (maskiner: faseledere BK, DC-styring BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (faseledere BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
@@ -3134,3 +3137,4 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
 … {} more rows – see Reports window / CSV export	… {} rækker mere – se rapportvinduet / CSV-eksport
+Not found	Ikke fundet

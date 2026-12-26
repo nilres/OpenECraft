@@ -935,6 +935,9 @@ Hydraulic pump	Pompa idraulica
 Hysteresis	Isteresi
 I mpp (A)	I mpp (A)
 I sc max (A)	I cc max (A)
+I/O point address	Indirizzo del punto I/O
+I/O point description	Descrizione del punto I/O
+I/O point location	Posizione del punto I/O
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (macchine: fasi BK, comando DC BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (fasi BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
@@ -3136,3 +3139,4 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 … {} more rows – see Reports window / CSV export	… altre {} righe – vedi la finestra Report / esportazione CSV
+Not found	Non trovato
