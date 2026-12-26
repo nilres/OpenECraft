@@ -3,6 +3,8 @@
 Commands beyond the three checks of `AGENTS.md`: the programs, the web pages, the benchmarks,
 the installers, the Docker images, CI and releases.
 
+- **GitHub Actions CI is off** ([D-H3](../roadmap/decisions.md#d-h3)): the checks of `AGENTS.md` are run locally. What this
+  page says CI, its job `bench` or `bench.yml` runs describes the workflows as written; run the benchmarks by hand.
 - Test profile: `cargo test` builds the workspace crates with `opt-level = 1` (`[profile.test]`
   of the root `Cargo.toml`, debug assertions kept), `cargo build` / `cargo run` with 0: a
   test run after a debug build compiles the workspace crates once more
