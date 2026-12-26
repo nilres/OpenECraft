@@ -129,11 +129,21 @@ pub fn brief(text: &str) -> String {
 pub fn candidate(dir: &Path) -> Result<Candidate, String> {
     let m = crate::external::manifest(dir)?;
     // Before it is shown: the id is part of a command the user may copy.
-    if !crate::is_snake_case(&m.info.id) {
-        return Err(tr_fmt!("Plugin id '{}' is not snake_case", brief(&m.info.id)));
-    }
+    named(&m.info)?;
     let abilities = m.abilities();
     Ok(Candidate { dir: dir.to_path_buf(), info: m.info, author: m.author, run: m.run, abilities })
+}
+
+/// Reads the WASM plugin of the ZIP archive `name`, without its module: what the user has to know before it is loaded
+/// ([`crate::Plugins::load_archive`]). An error when it could not be loaded or `judge` refuses it.
+pub fn archived(name: &str, bytes: Vec<u8>, judge: Judge) -> Result<(Info, Archive), String> {
+    let (info, archive) = crate::external::External::describe_archive(name, bytes, judge)?;
+    named(&info)?;
+    Ok((info, archive))
+}
+
+fn named(info: &Info) -> Result<(), String> {
+    if crate::is_snake_case(&info.id) { Ok(()) } else { Err(tr_fmt!("Plugin id '{}' is not snake_case", brief(&info.id))) }
 }
 
 #[cfg(test)]

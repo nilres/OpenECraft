@@ -13,7 +13,7 @@
 //! the drawings of its pages, and a command's answer keeps those on disk (`answered_project`).
 
 use crate::params::{Param, Text};
-use crate::trust::{may_change, Abilities, Archive, ArchiveFiles, Judge, Unchanged};
+use crate::trust::{may_change, Abilities, Archive, ArchiveFiles, Judge, Signature, Unchanged};
 use crate::{Charset, Effect, Export, Exported, Imported, LetterScheme, Registry, Table};
 use crate::{Info, Plugin, API_VERSION};
 use openecraft_core::model::{graphics_apart, Project};
@@ -650,29 +650,46 @@ impl External {
         &self.info.id
     }
 
-    /// The WASM plugin of the ZIP archive `name`: `plugin.json` with its module beside it, in the archive or in a folder
-    /// of it. `judge` looks at the files of that folder before the module is read.
-    pub(crate) fn from_archive(name: &str, bytes: Vec<u8>, judge: Judge) -> Result<(External, Archive), String> {
-        let all = openecraft_core::zip::read_zip(&bytes)?;
+    /// What the ZIP archive `name` of a WASM plugin says about it: `plugin.json`, in the archive or in a folder of it, the
+    /// files of that folder and what `judge` says of them. Nothing of the module is read.
+    fn read_archive(name: &str, bytes: &[u8], judge: Judge) -> Result<(Manifest, ArchiveFiles, Signature), String> {
+        let all = openecraft_core::zip::read_zip(bytes)?;
         let folder = all.iter().filter_map(|(name, _)| name.strip_suffix(MANIFEST).filter(|f| f.is_empty() || f.ends_with('/'))).min_by_key(|f| f.len());
         let folder = folder.ok_or_else(|| tr_fmt!("The archive has no {}", MANIFEST))?.to_string();
         let below = |(name, data): (String, Vec<u8>)| Some((name.strip_prefix(&folder).filter(|n| !n.is_empty() && !n.ends_with('/'))?.to_string(), data));
         let archive = ArchiveFiles { name: name.into(), files: all.into_iter().filter_map(below).collect() };
-        let read = |file: &str| {
-            let found = archive.files.iter().find(|(name, _)| name == file);
-            found.map(|(_, data)| data.clone()).ok_or_else(|| tr_fmt!("The archive has no {}", file))
-        };
-        let m: Manifest = serde_json::from_slice(&read(MANIFEST)?).map_err(|e| format!("{MANIFEST}: {e}"))?;
+        let m: Manifest = serde_json::from_slice(&archived_file(&archive, MANIFEST)?).map_err(|e| format!("{MANIFEST}: {e}"))?;
         in_range(&m)?;
-        let Some(file) = &m.wasm else {
+        if m.wasm.is_none() {
             return Err(tr_fmt!("Plugin {} is a program: only WASM plugins are loaded from a file", m.info.id));
-        };
+        }
         let signature = judge(&archive)?;
-        let transport = wasm::transport(&read, file, &m.run, &m.capabilities)?;
+        Ok((m, archive, signature))
+    }
+
+    /// The plugin of the ZIP archive `name` as it describes itself, without its module: for the question whether to load it.
+    pub(crate) fn describe_archive(name: &str, bytes: Vec<u8>, judge: Judge) -> Result<(Info, Archive), String> {
+        let (m, _, signature) = Self::read_archive(name, &bytes, judge)?;
+        let abilities = m.abilities();
+        Ok((m.info, Archive { bytes, author: m.author, signature, abilities }))
+    }
+
+    /// The WASM plugin of the ZIP archive `name`: `plugin.json` with its module beside it, in the archive or in a folder
+    /// of it. `judge` looks at the files of that folder before the module is read.
+    pub(crate) fn from_archive(name: &str, bytes: Vec<u8>, judge: Judge) -> Result<(External, Archive), String> {
+        let (m, archive, signature) = Self::read_archive(name, &bytes, judge)?;
+        let file = m.wasm.clone().unwrap_or_default();
+        let transport = wasm::transport(&|file| archived_file(&archive, file), &file, &m.run, &m.capabilities)?;
         let abilities = m.abilities();
         let plugin = External { graphics: m.graphics, abilities, ..External::new(m.info, transport) };
         Ok((plugin, Archive { bytes, author: m.author, signature, abilities }))
     }
+}
+
+/// The file `file` of the plugin in an archive.
+fn archived_file(archive: &ArchiveFiles, file: &str) -> Result<Vec<u8>, String> {
+    let found = archive.files.iter().find(|(name, _)| name == file);
+    found.map(|(_, data)| data.clone()).ok_or_else(|| tr_fmt!("The archive has no {}", file))
 }
 
 impl External {

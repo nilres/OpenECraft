@@ -342,3 +342,28 @@ fn a_plugin_loaded_from_a_file_is_there_in_the_next_session_until_it_is_removed(
     assert!(!st.load_kept(&mut plugins), "removed for good");
     std::fs::remove_dir_all(&place).unwrap();
 }
+
+#[test]
+fn a_plugin_from_a_file_is_asked_about_before_it_loads_and_a_no_keeps_nothing() {
+    let place = Place::new("wasm-asked");
+    let (mut st, mut plugins) = place.session(&[]);
+    assert_eq!(st.choose_file(&mut plugins, "sample.zip", sample_archive()), Ok(None));
+    let asked = st.asked_file().unwrap();
+    assert_eq!((asked.file.as_str(), asked.info.id.as_str(), &asked.archive.signature), ("sample.zip", "wasm_sample", &Signature::None));
+    assert!(!is_loaded(&plugins));
+    assert!(st.answer_file(&mut plugins, false).is_none() && st.asked_file().is_none() && !is_loaded(&plugins));
+    assert!(!is_loaded(&place.session(&[]).1), "nothing is kept");
+
+    st.choose_file(&mut plugins, "sample.zip", sample_archive()).unwrap();
+    assert_eq!(st.answer_file(&mut plugins, true), Some(("sample.zip".to_string(), Ok("wasm_sample".to_string()))));
+    // The next session does not ask again, nor does the same file.
+    let (mut st, mut plugins) = place.session(&[]);
+    assert!(is_loaded(&plugins) && st.asked_file().is_none());
+    assert_eq!(st.choose_file(&mut plugins, "sample.zip", sample_archive()), Ok(Some("wasm_sample".to_string())));
+    // Another content asks, and a file that is no plugin is refused without a question.
+    let mut files = openecraft_core::zip::read_zip(&sample_archive()).unwrap();
+    files.push(("readme.txt".into(), b"new".to_vec()));
+    let other: Vec<(&str, &[u8])> = files.iter().map(|(n, d)| (n.as_str(), d.as_slice())).collect();
+    assert_eq!(st.choose_file(&mut plugins, "sample-2.zip", zip_of(&other)), Ok(None));
+    assert!(st.choose_file(&mut plugins, "broken.zip", b"broken".to_vec()).is_err() && st.asked_file().is_none());
+}

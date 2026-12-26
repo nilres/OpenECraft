@@ -42,8 +42,8 @@ impl Trust {
         Trust { unanswered: Unanswered::Load, ..Default::default() }
     }
 
-    /// The signature of a plugin in an archive the user chose, which is the answer for it; one that does not match its
-    /// files is refused as in a folder.
+    /// The signature of a plugin in an archive the user chose; one that does not match its files is refused as in a
+    /// folder. Whether it is asked about is up to the front end: anything but [`Signature::Trusted`] is.
     pub fn archive(&self, archive: &ArchiveFiles) -> Result<Signature, String> {
         Ok(match signer_in_archive(archive)? {
             None => Signature::None,

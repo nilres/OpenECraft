@@ -74,6 +74,15 @@ pub fn loaded_text(plugins: &openecraft_api::Plugins, id: &str) -> String {
     text
 }
 
+/// The plugin of a file the user chose, which waits for the answer whether it may load.
+pub struct AskedFile {
+    pub file: String,
+    pub info: openecraft_api::Info,
+    pub archive: Archive,
+    /// Which question of this session it is.
+    nr: u64,
+}
+
 #[derive(Default)]
 pub struct PluginsUi {
     /// Plugin manager window.
@@ -108,6 +117,9 @@ pub struct PluginsUi {
     unread: bool,
     /// The archives of the store that do not load now.
     not_loaded: Vec<NotLoaded>,
+    asked_file: Option<AskedFile>,
+    /// How many files were asked about.
+    file_questions: u64,
 }
 
 impl PluginsUi {
@@ -147,6 +159,7 @@ impl PluginsUi {
         let archives = kept_archives(kept);
         let any = !archives.is_empty();
         let trust = self.trust.gate();
+        // Without a question: only a plugin the user answered for is kept.
         for (name, bytes) in archives {
             // One loaded meanwhile is newer.
             if plugins.list().iter().any(|l| l.archive.is_some() && l.info.id == name) {
@@ -170,20 +183,53 @@ impl PluginsUi {
         ids
     }
 
-    /// Loads the WASM plugin of a file (a ZIP archive) and keeps it for the next sessions; its id. Choosing the file is
-    /// the user's answer for it, but a signature that does not match its files is refused.
-    pub fn load_file(&mut self, plugins: &mut openecraft_api::Plugins, file: &str, bytes: Vec<u8>) -> Result<String, String> {
-        // Those kept are read first: writing now would lose them.
-        self.load_kept(plugins);
-        if self.waiting.is_some() && !self.unread {
-            return Err(tr("The plugins of the last session are still being read. Try again in a moment.").to_string());
+    /// Loads the WASM plugin of a file (a ZIP archive) the user chose; its id. `None`: it is unsigned, or signed with a
+    /// key nobody here trusts, and waits for the answer ([`Self::asked_file`]). A signature that does not match its files
+    /// is refused, and the very file that is loaded already is not asked about again.
+    pub fn choose_file(&mut self, plugins: &mut openecraft_api::Plugins, file: &str, bytes: Vec<u8>) -> Result<Option<String>, String> {
+        self.asked_file = None;
+        self.kept_first(plugins)?;
+        let trust = self.trust.gate();
+        let (info, archive) = openecraft_api::trust::archived(file, bytes, &|a| trust.archive(a))?;
+        let answered = plugins.list().iter().any(|l| l.archive.as_ref().is_some_and(|a| a.bytes == archive.bytes));
+        if answered || matches!(archive.signature, Signature::Trusted(_)) {
+            return self.load_file(plugins, file, archive.bytes).map(Some);
         }
+        self.file_questions += 1;
+        self.asked_file = Some(AskedFile { file: file.to_string(), info, archive, nr: self.file_questions });
+        Ok(None)
+    }
+
+    /// The file to ask about now.
+    pub fn asked_file(&self) -> Option<&AskedFile> {
+        self.asked_file.as_ref()
+    }
+
+    /// The answer for [`Self::asked_file`]: the file and the id of its plugin, loaded after a yes. A no leaves everything as it was.
+    pub fn answer_file(&mut self, plugins: &mut openecraft_api::Plugins, trusted: bool) -> Option<(String, Result<String, String>)> {
+        let asked = self.asked_file.take().filter(|_| trusted)?;
+        let loaded = self.load_file(plugins, &asked.file, asked.archive.bytes);
+        Some((asked.file, loaded))
+    }
+
+    /// Loads the WASM plugin of a file the user trusts and keeps it for the next sessions; its id.
+    fn load_file(&mut self, plugins: &mut openecraft_api::Plugins, file: &str, bytes: Vec<u8>) -> Result<String, String> {
+        self.kept_first(plugins)?;
         let trust = self.trust.gate();
         let id = plugins.load_archive(file, bytes, &|a| trust.archive(a))?;
         // It takes the place of the one kept under its id.
         self.not_loaded.retain(|n| n.name != id);
         self.keep(plugins);
         Ok(id)
+    }
+
+    /// Loads those kept before another one is: writing without them would lose them.
+    fn kept_first(&mut self, plugins: &mut openecraft_api::Plugins) -> Result<(), String> {
+        self.load_kept(plugins);
+        if self.waiting.is_some() && !self.unread {
+            return Err(tr("The plugins of the last session are still being read. Try again in a moment.").to_string());
+        }
+        Ok(())
     }
 
     /// Takes out an archive of the store that does not load, by its name there.
