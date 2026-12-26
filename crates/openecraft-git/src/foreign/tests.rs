@@ -28,6 +28,32 @@ fn settings_and_hooks_of_the_repository_are_named() {
     assert_eq!(found.len(), 12, "{found:?}");
 }
 
+/// A push into a folder runs the hooks of the repository there: it is asked about, however the settings lead to it.
+#[test]
+fn a_remote_in_a_folder_is_named() {
+    let Some(repo) = Repo::new("folder-remote") else { return };
+    let named = || texts(&foreign(&repo.folder(), None).unwrap()).iter().filter(|text| text.contains("a repository in a folder")).count();
+    let asked = |key: &str, value: &str| {
+        repo.git(&["config", key, value]);
+        let count = named();
+        repo.git(&["config", "--unset", key]);
+        count == 1
+    };
+    for address in ["vendor/x.git", "../x.git", "/srv/x.git", "//server/share/x.git", "\\\\server\\share", "file:///srv/x.git", "./a:b", "x"] {
+        assert!(asked("remote.origin.url", address), "{address}");
+    }
+    for address in ["https://example.com/x.git", "ssh://git@example.com/x.git", "git@example.com:x/y.git"] {
+        assert!(!asked("remote.origin.url", address), "{address}");
+    }
+    assert_eq!(asked("remote.origin.url", "c:/x.git"), cfg!(windows));
+    // Without an address the name is one, and a server can be made a folder.
+    assert!(asked("branch.start.remote", "vendor/x.git") && asked("branch.start.pushRemote", "vendor") && asked("remote.pushDefault", "vendor") && !asked("branch.start.remote", "."));
+    assert!(asked("remote.vendor/x.git.fetch", "+refs/heads/*:refs/remotes/x/*") && asked("url.vendor/.insteadOf", "https://example.com/"));
+    repo.git(&["config", "remote.origin.url", "https://example.com/x.git"]);
+    assert!(!asked("branch.start.remote", "origin") && !asked("remote.origin.prune", "true"));
+    assert!(asked("remote.origin.pushurl", "vendor/x.git"));
+}
+
 /// A name that is no text is found too.
 #[test]
 fn a_filter_whose_name_is_no_text_is_named() {
@@ -111,6 +137,26 @@ fn hooks_behind_a_link_are_named() {
     assert_eq!(named(), 0);
     link_folder(&outside, &inner.join(".githooks"));
     assert_eq!(named(), 1);
+}
+
+/// A link among the hooks can lead to a file a pull brings, also where that is not there yet, and so can the folder of the
+/// hooks through a link of the work tree that leads out of it.
+#[test]
+fn a_link_to_the_hooks_can_change_them() {
+    let Some(repo) = Repo::new("hook-links") else { return };
+    let hooks = repo.own_hooks();
+    std::fs::create_dir_all(&hooks).unwrap();
+    std::fs::write(hooks.join("pre-commit"), "echo").unwrap();
+    let can_change = || hooks_can_change(&repo.0).unwrap();
+    assert!(!can_change());
+    link_folder(&repo.0.join("not-there"), &hooks.join("post-merge"));
+    assert!(!hooks.join("post-merge").exists() && can_change());
+    std::fs::remove_dir_all(&hooks).unwrap();
+    let (outside, through) = (repo.0.join(".git").join("outside"), repo.0.join("through"));
+    std::fs::create_dir_all(&outside).unwrap();
+    link_folder(&outside, &through);
+    link_folder(&through, &hooks);
+    assert!(hooks.exists() && can_change());
 }
 
 #[test]

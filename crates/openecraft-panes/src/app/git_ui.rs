@@ -1,12 +1,15 @@
 //! Git pane (roadmap 3.29): the state of the git repository of the open project folder or split project, and the
 //! changes not committed by page and object, read in a job beside the window: when the pane is shown, after the folder
 //! was written, when a window of the editor gets the focus, and on request. It sets the repository up too
-//! (`openecraft_git::setup`), commits the project ([`commit`]) and shows the pages of two commits or branches side by
-//! side ([`pictures`]). No program the repository itself names is run before the user allowed it
-//! (`openecraft_git::foreign`).
+//! (`openecraft_git::setup`), commits the project ([`commit`]), fetches, pulls and pushes ([`sync`]), changes the
+//! branch ([`branches`]), makes work trees for agents ([`trees`]) and shows the pages of two commits or branches side by side ([`pictures`]). No program the
+//! repository itself names is run before the user allowed it (`openecraft_git::foreign`).
 
+mod branches;
 mod commit;
 mod pictures;
+mod sync;
+mod trees;
 
 use super::compare_ui::{kind_color, record_kind, record_title, same_object};
 use crate::session::Session;
@@ -19,9 +22,12 @@ use openecraft_core::properties::device_place;
 use openecraft_core::fsys::Native;
 use openecraft_core::store::local::{Client, Join};
 use openecraft_core::store::{is_split_index, layout};
+use openecraft_git::branches::Branch;
 use openecraft_git::foreign::{foreign, Question};
 use openecraft_git::setup::{is_set_up, set_up, Done, HookState, SetUp, WorkflowState, WORKFLOW_FILE};
 use openecraft_git::status::{committed, of_project, programs, states, status_with_workflow, unnamed, FileChange, Status, UnderWay};
+use openecraft_git::sync::{can_take_back, remotes, Remotes};
+use openecraft_git::worktrees::Tree;
 use openecraft_i18n::{tr, tr_fmt, Lang};
 use openecraft_jobs::{Handle, Outcome, Runner};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -38,6 +44,9 @@ const HOST_ASKED: f64 = 1.0;
 
 /// Kind, id and name of an object, as the Compare pane looks it up.
 type Object = (&'static str, Option<u64>, String);
+
+/// The parts of a project whose git commands can go on when another one is opened.
+type Parts = (commit::CommitUi, sync::SyncUi, branches::BranchesUi, trees::TreesUi);
 
 #[derive(Default)]
 pub struct GitUi {
@@ -56,6 +65,8 @@ pub struct GitUi {
     question: Option<Question>,
     /// What became of the set-up.
     result: Option<Result<Done, String>>,
+    /// The manifests and indexes of the other open projects (given by the editor), which nothing holds while git changes files.
+    pub beside: Vec<PathBuf>,
     /// The manifest or index the rest is about.
     of: Option<PathBuf>,
     state: Option<State>,
@@ -69,8 +80,11 @@ pub struct GitUi {
     comparing: Option<Handle<Result<Comparison, String>>>,
     pictures: pictures::Pictures,
     commit: commit::CommitUi,
-    /// The commits of the projects that were open before, by their manifest or index: one can run on.
-    elsewhere: BTreeMap<PathBuf, commit::CommitUi>,
+    sync: sync::SyncUi,
+    branches: branches::BranchesUi,
+    trees: trees::TreesUi,
+    /// The same of the projects that were open before, by their manifest or index: one can run on.
+    elsewhere: BTreeMap<PathBuf, Parts>,
     /// Whether a window of the editor had the focus, and the pass the pane was last drawn in.
     focused: bool,
     pass: u64,
@@ -87,6 +101,8 @@ enum State {
 }
 
 struct Found {
+    /// The manifest or index, by its name.
+    entry: String,
     status: Status,
     /// The commit holds the project, so that it can be compared with it.
     in_commit: bool,
@@ -98,6 +114,13 @@ struct Found {
     /// Why the changes have no names.
     error: Option<String>,
     lines: Vec<Line>,
+    remotes: Remotes,
+    branches: Vec<Branch>,
+    trees: Vec<Tree>,
+    /// The merge under way can be taken back.
+    take_back: bool,
+    /// What the merge under way left to decide.
+    conflicts: Option<Result<openecraft_git::conflicts::Conflicts, String>>,
 }
 
 /// A line of the list.
@@ -151,6 +174,13 @@ fn read(file: &Path, program: Option<&Program>, answers: &Answers) -> State {
             }
         }
         let mut found = found(&dir, &entry, status_with_workflow(&dir)?);
+        found.remotes = remotes(&dir, found.status.branch.as_deref())?;
+        found.branches = openecraft_git::branches::branches(&dir, &found.remotes.names)?;
+        found.trees = openecraft_git::worktrees::trees(&dir)?;
+        found.take_back = found.status.under_way == Some(UnderWay::Merge) && can_take_back(&dir)?;
+        if found.status.under_way == Some(UnderWay::Merge) {
+            found.conflicts = openecraft_git::conflicts::read(&dir, &entry).transpose();
+        }
         found.set_up = program.map_or(Ok(false), |program| is_set_up(&dir, program))?;
         Ok(State::Found(Box::new(found)))
     });
@@ -158,7 +188,7 @@ fn read(file: &Path, program: Option<&Program>, answers: &Answers) -> State {
 }
 
 fn found(dir: &Path, entry: &str, status: Status) -> Found {
-    let mut found = Found { status, in_commit: false, others: BTreeSet::new(), set_up: false, notes: Vec::new(), error: None, lines: Vec::new() };
+    let mut found = Found { entry: entry.to_string(), status, in_commit: false, others: BTreeSet::new(), set_up: false, notes: Vec::new(), error: None, lines: Vec::new(), remotes: Remotes::default(), branches: Vec::new(), trees: Vec::new(), take_back: false, conflicts: None };
     let (mut named, mut moved_from) = (false, None);
     // Without a changed file of the project there is nothing to read.
     if found.status.files.keys().any(|path| of_project(entry, path)) {
@@ -258,21 +288,26 @@ impl GitUi {
             return;
         }
         let mut elsewhere = std::mem::take(&mut self.elsewhere);
-        let focus = self.commit.focus;
+        let (focus, show) = (self.commit.focus, self.branches.show);
         if let Some(old) = self.of.take() {
-            let mut commit = std::mem::take(&mut self.commit);
+            let (mut commit, mut sync, branches, trees) = (std::mem::take(&mut self.commit), std::mem::take(&mut self.sync), std::mem::take(&mut self.branches), std::mem::take(&mut self.trees));
             commit.leave(&old, out);
-            elsewhere.insert(old, commit);
+            sync.leave();
+            elsewhere.insert(old, (commit, sync, branches, trees));
         }
-        let mut commit = file.and_then(|file| elsewhere.remove(file)).unwrap_or_default();
-        commit.focus = focus;
+        let (mut commit, sync, mut branches, trees) = file.and_then(|file| elsewhere.remove(file)).unwrap_or_default();
+        (commit.focus, branches.show) = (focus, show);
         *self = GitUi {
             runner: self.runner.take(),
             program: self.program.take(),
             answers: std::mem::take(&mut self.answers),
             set_up_open: self.set_up_open,
+            beside: std::mem::take(&mut self.beside),
             of: file.map(Path::to_path_buf),
             commit,
+            sync,
+            branches,
+            trees,
             elsewhere,
             ..Default::default()
         };
@@ -406,6 +441,9 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
     st.follow_set_up();
     st.follow(session, &file, ui);
     st.follow_commit(session, ui);
+    st.follow_sync(session, plugins, ui);
+    st.follow_branch(ui);
+    st.follow_tree(ui);
     st.compared(&mut out);
     let mut compare = None;
     ui.horizontal(|ui| {
@@ -419,7 +457,7 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
         if matches!(&st.state, Some(State::Found(f)) if f.status.commit.is_some()) {
             st.pictures.toggle(ui);
         }
-        if st.job.is_some() || st.comparing.is_some() || st.setting_up.is_some() || st.commit.busy() {
+        if st.job.is_some() || st.comparing.is_some() || st.setting_up.is_some() || st.commit.busy() || st.sync.busy() || st.branches.busy() || st.trees.busy() {
             ui.spinner();
         }
     });
@@ -428,7 +466,8 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
     }
     ui.separator();
     set_up_part(st, &file, ui);
-    let (mut allowed, mut act, runner) = (None, None, st.runner());
+    let (mut allowed, mut act, mut sync_act, mut branch_act, mut tree_act, runner) = (None, None, None, None, None, st.runner());
+    let idle = !st.commit.busy() && st.setting_up.is_none();
     match &st.state {
         None => {}
         Some(State::NoGit) => {
@@ -448,6 +487,9 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
         Some(State::Found(found)) if st.pictures.open && found.status.commit.is_some() => st.pictures.show(&file, &found.status, &runner, || plugins.report_list(), ui),
         Some(State::Found(found)) => {
             head(found, ui);
+            branch_act = branches::part(found, &mut st.branches, idle && !st.sync.busy() && !st.trees.busy(), ui);
+            tree_act = trees::part(found, &mut st.trees, idle && !st.sync.busy() && !st.branches.busy(), ui);
+            sync_act = sync::part(found, &mut st.sync, session.files_held(), idle && !st.branches.busy() && !st.trees.busy(), ui);
             ui.separator();
             act = commit::part(found, &mut st.commit, ui);
             ui.separator();
@@ -464,6 +506,18 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
     }
     if let Some(act) = act {
         st.act(act, session);
+        ui.ctx().request_repaint();
+    }
+    if let Some(act) = sync_act {
+        st.sync_act(act, session);
+        ui.ctx().request_repaint();
+    }
+    if let Some(act) = branch_act {
+        st.branch_act(act, session);
+        ui.ctx().request_repaint();
+    }
+    if let Some(act) = tree_act {
+        st.tree_act(act);
         ui.ctx().request_repaint();
     }
     out
