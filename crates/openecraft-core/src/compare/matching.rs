@@ -141,8 +141,11 @@ struct Group {
     members: [Vec<usize>; 2],
 }
 
-/// The pairs of the objects of a kind, by their places in the lists, and the groups that stay ambiguous.
-fn pair(a: &Project, b: &Project, rule: &KindRule, sides: &[Vec<Item>; 2]) -> Result<(Vec<(usize, usize)>, Vec<Group>), String> {
+/// Paired objects, by their places in the lists of the two projects.
+type Pairs = Vec<(usize, usize)>;
+
+/// The pairs of the objects of a kind and the groups that stay ambiguous.
+fn pair(a: &Project, b: &Project, rule: &KindRule, sides: &[Vec<Item>; 2]) -> Result<(Pairs, Vec<Group>), String> {
     let mut pairs = Vec::new();
     let mut free = [vec![true; sides[0].len()], vec![true; sides[1].len()]];
     let mut take = |i: usize, j: usize, free: &mut [Vec<bool>; 2]| {
