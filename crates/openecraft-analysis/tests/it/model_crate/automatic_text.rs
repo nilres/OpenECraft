@@ -68,7 +68,7 @@ fn chained() -> (Project, u64, u64) {
     };
     let (terminal, stop) = (key(&prj, &|f| f == Func::Terminal, 2), key(&prj, &|f| f == Func::Plc, 1));
     let lamp = key(&prj, &|f| matches!(f, Func::Main { .. }), 2);
-    let mut add = |prj: &mut Project, page: usize, sym: &str, tag: &str, label: &str, x: f32| {
+    let add = |prj: &mut Project, page: usize, sym: &str, tag: &str, label: &str, x: f32| {
         let id = prj.new_id();
         prj.pages[page].symbols.push(SymbolInst { id, sym: sym.into(), tag: tag.into(), label: label.into(), pos: p(x, 1000.0), ..Default::default() });
         id
