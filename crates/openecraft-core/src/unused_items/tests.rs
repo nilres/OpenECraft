@@ -144,6 +144,18 @@ fn items_named_by_other_items_follow_them() {
     assert_eq!(plan(&prj, &all).unwrap().count(), 2);
 }
 
+/// A format writes a quote or a backslash in a name with an escape, and a line break before one.
+#[test]
+fn a_name_written_with_escapes_counts() {
+    for (name, text) in [("12\" table", r#"replace(voltage, "12\" table")"#), (r"A\B", r#"replace(voltage, "A\\B")"#), ("Plain", r#"voltage + "\nPlain""#)] {
+        let mut prj = Project::default();
+        prj.property_db.replacements.push(properties::ReplacementTable { name: name.into(), ..Default::default() });
+        assert_eq!(plan(&prj, &all).unwrap().count(), 1);
+        prj.pages.push(page_with(text));
+        assert_eq!(plan(&prj, &all).unwrap().count(), 0, "{text}");
+    }
+}
+
 #[test]
 fn what_an_item_used_by_hand_names_stays() {
     let mut prj = stocked();

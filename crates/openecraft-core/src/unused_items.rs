@@ -8,7 +8,6 @@
 //! items the mentions are followed to the items in use, and from their definitions to further ones.
 //! An item that is mentioned by chance stays; one that is used is never listed.
 
-use crate::block_format::tables;
 use crate::model::page_graphics::drawings_read;
 use crate::model::standards::{scheme_key, HELD};
 use crate::model::{page_types, Project};
@@ -238,6 +237,9 @@ impl Texts {
         if !s.is_empty() {
             self.0.insert(s.to_lowercase());
         }
+        if s.contains('\\') {
+            self.0.insert(unescaped(s).to_lowercase());
+        }
     }
 
     fn of(&mut self, item: &impl Serialize) -> Result<(), String> {
@@ -264,6 +266,24 @@ impl Texts {
         }
         found
     }
+}
+
+/// `text` with the escapes of the texts in a format or script read: a name with a quote is written `\"` there.
+fn unescaped(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut chars = text.chars();
+    while let Some(c) = chars.next() {
+        match (c, chars.clone().next()) {
+            ('\\', Some(e @ ('"' | '\'' | '\\'))) => out.push(e),
+            ('\\', Some('n' | 't' | 'r')) => out.push('\n'),
+            _ => {
+                out.push(c);
+                continue;
+            }
+        }
+        chars.next();
+    }
+    out
 }
 
 /// Whether `text` holds `name` as a word of its own. The keys of symbols have words joined by `-`
@@ -302,7 +322,6 @@ pub fn plan(prj: &Project, wanted: &dyn Fn(&str) -> bool) -> Result<Plan, String
     drawings_read(|| {
         let mut texts = Texts::default();
         texts.project(prj)?;
-        tables::used_global(prj).iter().for_each(|t| texts.text(t));
         items.iter().filter(|i| i.active).for_each(|i| {
             i.names.iter().for_each(|n| texts.text(n));
         });
