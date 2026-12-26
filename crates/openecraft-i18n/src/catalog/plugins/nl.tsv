@@ -1799,3 +1799,5 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {}: part {} is discontinued, successor {}	{}: artikel {} is niet meer leverbaar, opvolger {}
 {}: the program to run is missing	{}: het uit te voeren programma ontbreekt
 {}: {} is too large	{}: {} is te groot
+No comparison scheme {}	Geen vergelijkingsschema {}
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Vergelijkingsschema voor een project zonder gemeenschappelijke geschiedenis: objecten worden gekoppeld via zijn koppelsleutels, niet via ID (standard: het meegeleverde schema)

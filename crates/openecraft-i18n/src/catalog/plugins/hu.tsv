@@ -1799,3 +1799,5 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
 {}: {} is too large	{}: a(z) {} túl nagy
+No comparison scheme {}	Nincs ilyen összehasonlítási séma: {}
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Összehasonlítási séma közös előzmény nélküli projekthez: az objektumokat a párosítási kulcsai párosítják, nem az azonosító (standard: a szállított séma)

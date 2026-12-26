@@ -3102,3 +3102,6 @@ yellow	giallo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} si discosta di {} mm dalla sua posizione (tolleranza {} mm)
 ~ length assumed: no wire of the connector has a length	~ lunghezza ipotizzata: nessun conduttore del connettore ha una lunghezza
 … {} more rows – see Reports window / CSV export	… altre {} righe – vedi la finestra Report / esportazione CSV
+The comparison scheme {} has more than one rule for the kind {}	Lo schema di confronto {} ha più di una regola per il tipo {}
+The comparison scheme {} has no usable matching key for the kind {}	Lo schema di confronto {} non ha una chiave di abbinamento utilizzabile per il tipo {}
+The matching key {} cannot be computed for {}: {}	La chiave di abbinamento {} non può essere calcolata per {}: {}

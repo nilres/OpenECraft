@@ -1799,3 +1799,5 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {}: part {} is discontinued, successor {}	{}: l'articolo {} è fuori produzione, successore {}
 {}: the program to run is missing	{}: manca il programma da eseguire
 {}: {} is too large	{}: {} è troppo grande
+No comparison scheme {}	Nessuno schema di confronto {}
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Schema di confronto per un progetto senza storia comune: gli oggetti si abbinano tramite le sue chiavi di abbinamento, non per ID (standard: lo schema fornito)

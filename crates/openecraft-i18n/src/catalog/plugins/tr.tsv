@@ -1802,3 +1802,5 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {}: part {} is discontinued, successor {}	{}: {} parçasının üretimi durduruldu, halefi {}
 {}: the program to run is missing	{}: çalıştırılacak program eksik
 {}: {} is too large	{}: {} çok büyük
+No comparison scheme {}	{} adlı karşılaştırma şeması yok
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Ortak geçmişi olmayan bir proje için karşılaştırma şeması: nesneler kimliğe göre değil, şemanın eşleştirme anahtarlarına göre eşleşir (standard: birlikte gelen şema)

@@ -1799,3 +1799,5 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {}: part {} is discontinued, successor {}	{}: artikel {} har utgått, efterföljare {}
 {}: the program to run is missing	{}: programmet som ska köras saknas
 {}: {} is too large	{}: {} är för stort
+No comparison scheme {}	Inget jämförelseschema {}
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Jämförelseschema för ett projekt utan gemensam historik: objekt paras ihop efter dess matchningsnycklar, inte efter ID (standard: det medföljande schemat)

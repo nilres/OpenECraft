@@ -1799,3 +1799,5 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {}: part {} is discontinued, successor {}	{}: виріб {} знято з виробництва, наступник {}
 {}: the program to run is missing	{}: відсутня програма для запуску
 {}: {} is too large	{}: {} завелике
+No comparison scheme {}	Немає схеми порівняння {}
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Схема порівняння для проєкту без спільної історії: об'єкти зіставляються за її ключами зіставлення, а не за ID (standard: схема з постачання)

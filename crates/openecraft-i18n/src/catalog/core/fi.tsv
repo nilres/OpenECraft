@@ -3994,3 +3994,6 @@ yellow	keltainen
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} riviä lisää – katso Raportit-ikkuna / CSV-vienti
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
+The comparison scheme {} has more than one rule for the kind {}	Vertailukaaviossa {} on useampi kuin yksi sääntö lajille {}
+The comparison scheme {} has no usable matching key for the kind {}	Vertailukaaviossa {} ei ole käyttökelpoista kohdistusavainta lajille {}
+The matching key {} cannot be computed for {}: {}	Kohdistusavainta {} ei voi laskea kohteelle {}: {}

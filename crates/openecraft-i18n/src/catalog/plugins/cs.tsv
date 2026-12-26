@@ -1799,3 +1799,5 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {}: part {} is discontinued, successor {}	{}: výroba artiklu {} je ukončena, nástupce {}
 {}: the program to run is missing	{}: chybí program ke spuštění
 {}: {} is too large	{}: {} je příliš velké
+No comparison scheme {}	Žádné schéma porovnání {}
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Schéma porovnání pro projekt bez společné historie: objekty se párují podle jeho klíčů přiřazení, ne podle ID (standard: dodané schéma)

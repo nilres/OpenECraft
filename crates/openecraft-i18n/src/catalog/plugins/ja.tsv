@@ -1778,3 +1778,5 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {}: part {} is discontinued, successor {}	{}: 部品 {} は生産終了です。後継品 {}
 {}: the program to run is missing	{}: 実行するプログラムがありません
 {}: {} is too large	{}: {} は大きすぎます
+No comparison scheme {}	比較スキーム {} はありません
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	共通の履歴がないプロジェクト用の比較スキーム: オブジェクトは ID ではなくその照合キーで対応付けられます (standard: 付属のスキーム)

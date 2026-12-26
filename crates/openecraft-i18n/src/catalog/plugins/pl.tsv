@@ -1802,3 +1802,5 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {}: part {} is discontinued, successor {}	{}: artykuł {} jest wycofany, następca {}
 {}: the program to run is missing	{}: brak programu do uruchomienia
 {}: {} is too large	{}: {} jest za duże
+No comparison scheme {}	Brak schematu porównania {}
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Schemat porównania dla projektu bez wspólnej historii: obiekty są łączone według jego kluczy dopasowania, a nie według ID (standard: schemat dostarczony)

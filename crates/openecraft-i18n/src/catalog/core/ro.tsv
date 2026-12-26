@@ -3101,3 +3101,6 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 … {} more rows – see Reports window / CSV export	… încă {} rânduri – consultați fereastra Rapoarte / exportul CSV
+The comparison scheme {} has more than one rule for the kind {}	Schema de comparare {} are mai mult de o regulă pentru tipul {}
+The comparison scheme {} has no usable matching key for the kind {}	Schema de comparare {} nu are nicio cheie de potrivire utilizabilă pentru tipul {}
+The matching key {} cannot be computed for {}: {}	Cheia de potrivire {} nu poate fi calculată pentru {}: {}

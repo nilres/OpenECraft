@@ -3101,3 +3101,6 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} avviker {} mm från sin position (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ längd antagen: ingen ledning i kontaktdonet har en längd
 … {} more rows – see Reports window / CSV export	… {} rader till – se rapportfönstret / CSV-export
+The comparison scheme {} has more than one rule for the kind {}	Jämförelseschemat {} har mer än en regel för typen {}
+The comparison scheme {} has no usable matching key for the kind {}	Jämförelseschemat {} har ingen användbar matchningsnyckel för typen {}
+The matching key {} cannot be computed for {}: {}	Matchningsnyckeln {} kan inte beräknas för {}: {}

@@ -3101,3 +3101,6 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 … {} more rows – see Reports window / CSV export	… další řádky ({}) – viz okno výkazů / export CSV
+The comparison scheme {} has more than one rule for the kind {}	Schéma porovnání {} má více než jedno pravidlo pro druh {}
+The comparison scheme {} has no usable matching key for the kind {}	Schéma porovnání {} nemá použitelný klíč přiřazení pro druh {}
+The matching key {} cannot be computed for {}: {}	Klíč přiřazení {} nelze pro {} vypočítat: {}

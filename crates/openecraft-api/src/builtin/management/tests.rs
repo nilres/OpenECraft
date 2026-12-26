@@ -160,6 +160,14 @@ fn compare_projects_lists_the_changes_by_id_and_verify_incoming_changes_nothing(
     // The same with the other project given whole.
     let by_file = run("compare_projects", json!({ "other": serde_json::to_value(&prj).unwrap() })).unwrap();
     assert_eq!(by_file["changes"], by_baseline["changes"]);
+    // By a scheme, as for a project without common ids: the renamed device is another one there.
+    let by_scheme = run("compare_projects", json!({ "baseline": "B1", "scheme": "standard" })).unwrap();
+    assert_eq!(by_scheme["paired"]["Page"], json!(prj.pages.len()));
+    assert!(by_scheme["changes"].as_array().unwrap().iter().any(|c| c["object"] == "Device" && c["kind"] == "added" && c["name"] == "-Q99"));
+    assert!(by_scheme["ambiguous"].is_array() && by_baseline.get("ambiguous").is_none());
+    let unknown = run("compare_projects", json!({ "baseline": "B1", "scheme": "none" })).unwrap_err();
+    assert!(unknown.contains("none"), "{unknown}");
+    assert_eq!(run("verify_incoming", json!({ "baseline": "B1", "scheme": "standard" })).unwrap()["comparison"]["paired"], by_scheme["paired"]);
     assert!(run("compare_projects", json!({ "baseline": "none" })).is_err());
     assert!(run("compare_projects", json!({})).is_err());
 

@@ -3102,3 +3102,6 @@ yellow	amarelo
 {}{} is {} mm off its position (tolerance {} mm)	{}{} está deslocado {} mm de sua posição (tolerância {} mm)
 ~ length assumed: no wire of the connector has a length	~ comprimento presumido: nenhum fio do conector tem comprimento
 … {} more rows – see Reports window / CSV export	… mais {} linhas – consulte a janela Relatórios / exportação CSV
+The comparison scheme {} has more than one rule for the kind {}	O esquema de comparação {} tem mais de uma regra para o tipo {}
+The comparison scheme {} has no usable matching key for the kind {}	O esquema de comparação {} não tem nenhuma chave de correspondência utilizável para o tipo {}
+The matching key {} cannot be computed for {}: {}	A chave de correspondência {} não pode ser calculada para {}: {}
