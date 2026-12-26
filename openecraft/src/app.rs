@@ -370,6 +370,8 @@ pub struct App {
     revisions_ui: revisions_ui::RevisionsUi,
     compare_ui: compare_ui::CompareUi,
     import_preview: import_preview_ui::ImportPreviewUi,
+    /// The drawing whose size is asked before it is placed on the page.
+    drawing_insert: Option<drawing_ui::DrawingInsert>,
     /// The conflicts of the replay of the operation journal (plan 3.26).
     replay_ui: replay_ui::ReplayUi,
     library_items: library_items_ui::LibraryItemsUi,
@@ -822,6 +824,7 @@ impl App {
             revisions_ui: Default::default(),
             compare_ui: Default::default(),
             import_preview: Default::default(),
+            drawing_insert: None,
             replay_ui: Default::default(),
             library_items: Default::default(),
             standards_ui: Default::default(),
@@ -833,7 +836,7 @@ impl App {
             branches_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
-            plugins_ui: plugins_ui::PluginsUi::with_folders(plugin_folders).with_trusted(script_triggers).with_asks(asks),
+            plugins_ui: plugins_ui::PluginsUi::with_folders(plugin_folders).with_trusted(script_triggers).with_store(stored::app_store(), &cc.egui_ctx, disabled_plugins).with_asks(asks),
             autosave,
             browser,
             browser_read_only: false,
@@ -1731,6 +1734,9 @@ impl App {
     /// Builds what the edits changed: the routing and the checks go to the workers of the
     /// page where there are, the rest is built here.
     fn refresh_session(&mut self, ctx: &egui::Context, editing: bool) {
+        if self.plugins_ui.load_kept(&mut self.plugins) {
+            self.session.plugins_changed();
+        }
         self.route_elsewhere();
         self.check_elsewhere(ctx);
         // The second pages keep their drawings loaded like the page worked in.
@@ -2429,7 +2435,7 @@ impl eframe::App for App {
         stored::set(storage, parts_import_ui::MASTER_DATA_KEY, &self.master_data_dir().map(|d| d.display().to_string()).unwrap_or_default());
         stored::set(storage, "vault_name", &self.vault.vault_name);
         stored::set(storage, "vault_user", &self.vault.user);
-        stored::set(storage, plugins_ui::STORAGE_KEY, &self.plugins_ui.trust.disabled(&self.plugins));
+        stored::set(storage, plugins_ui::STORAGE_KEY, &self.plugins_ui.disabled(&self.plugins));
         stored::set(storage, library_sync_ui::TRUSTED_KEY, &self.library_masters.trusted);
         stored::set(storage, plugins_ui::FOLDERS_KEY, &self.plugins_ui.folders());
         stored::set(storage, plugins_ui::TRIGGERS_KEY, &self.plugins_ui.trusted);

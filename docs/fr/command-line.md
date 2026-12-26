@@ -335,6 +335,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   retour en arrière) ou la première version avec sauvegardes modifie le projet est gardée
   sept jours. Un dossier de plus de 1 Go n'a pas de sauvegarde. Elle s'ouvre comme toute
   archive (`open_project`). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` (un fichier par utilisateur) quand elles ouvrent un dossier pour le modifier et quand elles l'écrivent en entier (`save_project` de la ligne de commande, une conversion sur place), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide. L'éditeur le garde à côté de sa fenêtre, si bien que ni l'ouverture ni une modification ne l'attendent : après les modifications écrites dans le dossier au plus une fois par minute et à sa fermeture, toujours le projet tel que les fichiers le contiennent, jamais une modification pas encore écrite ; il lit aussi un dossier à côté de sa fenêtre. La première ouverture après un git checkout ou pull, ou après des modifications que l'éditeur n'a pas gardées, ne lit que les fichiers modifiés depuis (tous les fichiers sauf les pages quand l'un des autres fichiers a changé) et les garde de nouveau. L'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, `show_file`, `find_device`, un projet lu dans un dossier pour une comparaison, un modèle de projet ou un sous-projet, une conversion en un autre fichier) n'en gardent pas ; un export s'exécute sur le projet ouvert, dont l'ouverture en garde un. Les fichiers de cache d'autres utilisateurs non écrits depuis 30 jours sont supprimés. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde.
+- **Réparer un dossier de projet :** `repair_project --path plant` montre comment réparer un
+  dossier qui ne s'ouvre pas : chaque fichier endommagé, manquant ou contenant les deux côtés
+  d'un conflit de fusion de git est pris dans `backup.oecz`, et les modifications que
+  `history/` contient d'après la sauvegarde sont refaites (`source` : `backup`, `history` ou
+  `lost`). `as_saved` indique si le fichier réparé est le dernier qu'OpenECraft a écrit
+  (`false` : des modifications ultérieures manquent ; `null` : inconnu), et `notes` nomme ce
+  qui n'a pas pu être récupéré. `--apply` copie les fichiers endommagés à côté du dossier
+  (`<folder>.damaged-<date>.bak`) et écrit les fichiers réparés ; tous les autres fichiers
+  restent tels quels, même plus récents que la sauvegarde. Seul le dessin d'une page perdue
+  rejoint les copies, et l'index ne nomme plus cette page. Sans sauvegarde, avec une
+  sauvegarde endommagée ou celle d'un autre projet, la commande refuse.
 - **Historique d'un dossier de projet :** `project_history` liste les opérations
   conservées dans `history/` dans l'ordre où elles ont été faites, chaque modification
   avec son heure (UTC), son client, sa session, son interface, son auteur, sa commande et
@@ -412,6 +423,26 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 
   `openecraft-cli setup_git` (dans le dossier de projet, ou `--path <folder>`) règle les deux, ainsi que `core.longpaths`, pour vous.
 
+  **Pull requests sur GitHub :** `openecraft-cli setup_git --workflow` dans le dossier de projet écrit aussi
+  `.github/workflows/openecraft.yml` dans le dépôt ; validez ce fichier. À chaque pull request, le workflow
+  vérifie les fichiers fusionnés (`check_files` : un fichier endommagé ou à moitié fusionné le fait échouer) et
+  le projet (`check --fail_on error`), et dessine les pages dont l'aspect diffère. Le résumé de l'exécution et un
+  commentaire de la pull request listent ces pages et renvoient à leurs images, une page pour le navigateur
+  conservée avec l'exécution aussi longtemps que ses artefacts. Le commentaire nomme le commit qu'il montre :
+  une exécution qui échoue avant le dessin des pages (un fichier endommagé) laisse le commentaire de la
+  précédente. Une pull request d'un fork ou de Dependabot,
+  dont le jeton ne fait que lire, reçoit le résumé sans le commentaire. GitHub ne lance aucune exécution tant que
+  la pull request est en conflit avec sa base. Le workflow télécharge la version d'OpenECraft qui l'a écrit
+  (`VERSION` dans le fichier ; augmentez-la quand vous modifiez le projet avec une plus récente, et indiquez-en
+  une qui existe si un programme compilé depuis les sources a écrit le fichier). Il vérifie un seul projet
+  (`PROJECT`) : pour un second dans le dépôt, copiez le fichier sous un autre nom de fichier et un autre `name`. Un
+  workflow déjà présent n'est jamais remplacé.
+  Les pages viennent de `openecraft-cli --project P.oecproj changed_pages --since origin/main`, qui compare chaque
+  page telle qu'elle est dessinée, de sorte qu'un appareil ou un cartouche modifié compte aussi, de
+  même que le fichier incorporé dans une page de document. Une page impossible à dessiner est listée avec la raison
+  à la place de son image ;
+  `--output <folder>` écrit `pages.html` avec les images et `changes.md` avec la liste.
+
   Lorsque les deux côtés ont modifié la même valeur, le fichier garde la valeur de la
   branche courante, la commande nomme les endroits et git marque le fichier comme étant en
   conflit : ouvrez le projet, réglez ce qui est juste et faites `git add` sur le fichier.
@@ -454,6 +485,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   elle nomme les deux ordinateurs au lieu de résoudre ; les autres clones du projet sur
   cet ordinateur prennent leur propre numéro à leur prochaine ouverture (un numéro par
   session ouverte viendra dans une demande de fusion ultérieure de 3.28).
+- **Contrôle avant une fusion** : `openecraft-cli merge_check --path plant --theirs origin/main` (aussi par MCP ; par
+  défaut : la branche amont) liste ce que les fichiers du dossier, ou la révision de `--ours`, et l'autre révision ont
+  tous deux touché depuis leur base de fusion : propriétés et objets modifiés des deux côtés, objets supprimés d'un côté
+  et modifiés de l'autre, collisions de numéros de client et formats de fichier différents, ainsi que les repères,
+  numéros de fil et numéros de page que la fusion met sur des objets différents, ce que le pilote de fusion ne voit pas.
+  Chaque résultat a son fichier, son emplacement, le nom de l'objet et un texte ; `conflict` dit que le pilote de fusion
+  y échoue. Un repère compte comme donné automatiquement quand l'historique du dossier de projet (`history/`) le dit
+  depuis la base de fusion, sinon comme saisi. La commande ne fait que lire : le dossier, l'index de git et les branches
+  restent tels quels. Pendant une fusion en cours dans le dossier, ou après un enregistrement interrompu du projet, elle a
+  besoin de `--ours`. Un fichier illisible d'un côté est listé comme `refused`, et aucun numéro n'est alors comparé
+  (`numbers_compared`).
 - **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
   commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
   fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de
