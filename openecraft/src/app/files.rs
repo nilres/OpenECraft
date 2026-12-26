@@ -109,9 +109,9 @@ impl App {
 
     /// [`App::save`] on the window's thread: done when it returns, but for a server and the browser.
     fn save_here(&mut self, ctx: &egui::Context, save_as: bool) {
-        // A job rewrites the files of the folder: the journal keeps the changes, they follow after it.
+        // A job or a merge of git changes the files of the folder: the session keeps the changes, they follow after it.
         if !save_as && self.session.files_held() {
-            return self.notify(ctx, tr("The project folder is being reorganised: your changes are kept and written when that is done"));
+            return self.notify(ctx, self.session.held_text());
         }
         // The project folder gets what its journal holds at once (Save folds).
         self.session.fold_now();
@@ -875,10 +875,25 @@ impl App {
                 }
                 Ok(Done::FloorPlan { sheets: Err(e), .. }) => self.notify_error(ctx, tr_fmt!("Floor plan import failed: {}", e)),
                 Ok(Done::RefDrawings(read)) => self.ref_drawings_read(ctx, read),
+                Ok(Done::Merged(found)) => {
+                    if let Some((text, detail)) = found.split_once('\n') {
+                        self.post(ctx, Message { text: text.into(), detail: detail.into(), level: crate::style::Level::Warning });
+                    } else if !found.is_empty() {
+                        self.notify_warning(ctx, found);
+                    }
+                }
                 Ok(Done::Reorganized(done)) => self.reorganized(ctx, done),
                 Err(err) => self.notify_error(ctx, tr_fmt!("{} stopped with an error: {}", job.label, err)),
             }
         }
+    }
+
+    /// Looks beside the window at the last git merge of the project folder or split project `path`, which was opened:
+    /// what both sides touched is told in a message ([`Done::Merged`]) as long as the merge is the last commit.
+    pub(super) fn check_last_merge(&mut self, ctx: &egui::Context, path: &str) {
+        let Some(program) = io::command_line().filter(|_| io::is_split(path) || openecraft_core::store::layout::is_manifest(std::path::Path::new(path))) else { return };
+        let (path, lang) = (path.to_string(), openecraft_i18n::lang().code());
+        self.jobs.push(Job::start(tr("Checking the last merge").to_string(), ctx, move || Done::Merged(io::last_merge(&program, &path, lang))));
     }
 
     /// A model read for the part the parts pane asked it for: put into a part of the project as one undo step.
@@ -1686,6 +1701,9 @@ impl App {
                         app.bring_to_front(p);
                     }
                     app.opened = tracked;
+                    if let Some(file) = &file {
+                        app.check_last_merge(ctx, file);
+                    }
                     if new_window {
                         app.open_project_window(prj, file);
                     } else {
@@ -1959,18 +1977,6 @@ fn clear_page(e: &openecraft_api::Exporter, texts: &mut [String]) {
     for (_, t) in e.params.iter().zip(texts).filter(|(p, _)| p.name == "page") {
         t.clear();
     }
-}
-
-/// The choice of a working section by its name: empty for the whole project.
-pub(super) fn section_combo(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, name: &mut String) {
-    let title = |d: &openecraft_core::forms::ViewDef| if d.title.is_empty() { d.name.clone() } else { d.title.to_string() };
-    let shown = openecraft_core::working_sections::find(prj, name).map_or_else(|_| tr("Entire project").to_string(), title);
-    egui::ComboBox::from_id_salt("working_section").selected_text(shown).show_ui(ui, |ui| {
-        ui.selectable_value(name, String::new(), tr("Entire project"));
-        for d in openecraft_core::working_sections::all(prj) {
-            ui.selectable_value(name, d.name.clone(), title(d));
-        }
-    });
 }
 
 /// Whether the export `e` takes a revision marking of its own (`style` and `since`).
