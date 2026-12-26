@@ -809,15 +809,15 @@ fn a_structure_box_change_leaves_no_phantom_undo_step_behind() {
 
 #[test]
 fn files_of_another_program_are_taken_over_and_undo_keeps_them() {
-    use openecraft_core::store::split_folder as folder;
+    use openecraft_core::store::{FolderStore, Loaded, Tracked};
     let dir = std::env::temp_dir().join(format!("openecraft-session-foreign-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let index = dir.join("p.oecp");
-    folder::save(&index, &demo_project()).unwrap();
+    FolderStore::create(&index, &demo_project()).unwrap();
     let path = index.display().to_string();
-    let (prj, _, read) = folder::open_tracked(&index).unwrap();
+    let (loaded, read) = FolderStore::read(&index).unwrap();
     let mut s = Session::new(Project::default(), None);
-    s.replace(prj, Some(path.clone()), Some(read));
+    s.replace(loaded.project, Some(path.clone()), Some(read));
     assert!(s.tracked.as_ref().is_some_and(|t| t.is_for(&index)));
     // An edit of ours, committed as an undo step.
     s.prj.test_edit().pages[0].description = "Ours".into();
@@ -827,10 +827,10 @@ fn files_of_another_program_are_taken_over_and_undo_keeps_them() {
     theirs.pages[1].description = "Theirs".into();
     let name = format!("pages/{}.json", theirs.pages[1].id);
     std::fs::write(dir.join(&name), &openecraft_core::storage::split(&theirs).unwrap()[&name]).unwrap();
-    let saved = folder::save_tracked(&index, &s.prj, &mut s.tracked).unwrap();
+    let saved = FolderStore::save_to(&index, &s.prj, &mut s.tracked).unwrap();
     assert_eq!((saved.changed, saved.foreign), (1, 1));
     let names = s.tracked.as_ref().unwrap().foreign().clone();
-    let (disk, _, read) = folder::open_tracked(&index).unwrap();
+    let (Loaded { project: disk, .. }, read) = FolderStore::read(&index).unwrap();
     s.take_over(&disk, &names, read);
     assert!(s.prj == disk && !s.dirty());
     assert_eq!((s.prj.pages[0].description.as_str(), s.prj.pages[1].description.as_str()), ("Ours", "Theirs"));
@@ -841,11 +841,13 @@ fn files_of_another_program_are_taken_over_and_undo_keeps_them() {
     assert!(s.dirty());
 
     // A restored project takes the stamps of the last run, if they are of its file.
-    let stamps = folder::track(&index).unwrap();
+    let (_, stamps) = FolderStore::read(&index).unwrap();
+    let other = dir.join("other").join("other.oecp");
+    FolderStore::create(&other, &demo_project()).unwrap();
     let mut restored = Session::new(demo_project(), Some(path));
-    assert!(restored.tracked.as_ref() == Some(&folder::Tracked::unknown(&index)));
-    restored.restore_tracked(Some(folder::track(&dir.join("other.oecp")).unwrap_or_default()));
-    assert!(restored.tracked.as_ref() == Some(&folder::Tracked::unknown(&index)));
+    assert!(restored.tracked.as_ref() == Some(&Tracked::unknown(&index)));
+    restored.restore_tracked(Some(FolderStore::read(&other).unwrap().1));
+    assert!(restored.tracked.as_ref() == Some(&Tracked::unknown(&index)));
     restored.restore_tracked(Some(stamps.clone()));
     assert!(restored.tracked.as_ref() == Some(&stamps));
     let mut file = Session::new(demo_project(), Some("demo.oec".into()));
