@@ -1,13 +1,15 @@
 //! Automatic values of the incoming side given again after a git merge (roadmap 3.31 PR 3): the tags and the wire
 //! numbers that the merge brought onto objects of both sides. Reading the merged files joins two devices of one tag
 //! ([`Project::resolve_names`]), so the files are read a second time with a stand-in tag on the incoming object: what
-//! names it by its id follows it, and the difference of the two readings is what changes.
+//! names it by its id follows it, what names it by its text gets the stand-in too ([`mark_texts`]), and the difference of
+//! the two readings is what changes.
 
 use super::wires;
 use crate::engine::{self, Op};
 use crate::model::names::Kind;
+use crate::model::options::Item;
 use crate::model::released::Refusal;
-use crate::model::{protection, Project};
+use crate::model::{protection, Project, SymbolInst};
 use crate::netlist::Netlist;
 use crate::placements::main_candidates;
 use crate::storage::merge::analysis::{is_index, tags_of};
@@ -16,7 +18,7 @@ use crate::store::layout;
 use crate::structure::{letters_of, Dt};
 use crate::{ops, wirenum};
 use serde_json::Value;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 /// An object of the incoming side with a tag that the merge gave twice.
 #[derive(Clone, Debug, PartialEq)]
@@ -65,8 +67,14 @@ fn stand_in(i: usize) -> String {
     format!("\u{1}{i}")
 }
 
+/// The row among the devices that a cable symbol of `theirs` gives the tag of the incoming cable `object`.
+fn device_row(theirs: &Project, object: &Incoming) -> Option<u64> {
+    let own = object.kind == Kind::Cable && ops::sole_cable_id(theirs, &object.tag) == Some(object.id);
+    own.then(|| theirs.device_id(&object.tag)).flatten()
+}
+
 /// The merged `files` with the stand-in tag of each of `incoming` on its object.
-fn marked(files: &Files, incoming: &[&Incoming]) -> Result<Files, String> {
+fn marked(files: &Files, theirs: &Project, incoming: &[&Incoming]) -> Result<Files, String> {
     let mut files = files.clone();
     let error = |e: serde_json::Error| e.to_string();
     for (name, bytes) in &mut files {
@@ -77,9 +85,14 @@ fn marked(files: &Files, incoming: &[&Incoming]) -> Result<Files, String> {
         let mut value: Value = serde_json::from_slice(bytes).map_err(error)?;
         for (i, object) in incoming.iter().enumerate() {
             if index {
+                let device = device_row(theirs, object);
                 let rows = value.pointer_mut("/project/names").and_then(Value::as_array_mut).into_iter().flatten();
-                for row in rows.filter(|row| row["id"] == object.id && row.get("kind").map_or(Ok(Kind::Device), |k| serde_json::from_value(k.clone())).is_ok_and(|k| k == object.kind)) {
-                    row["verbatim"] = stand_in(i).into();
+                for row in rows {
+                    let kind = row.get("kind").map_or(Ok(Kind::Device), |k| serde_json::from_value(k.clone()));
+                    let is = |of: Kind, id: u64| row["id"] == id && kind.as_ref().is_ok_and(|k| *k == of);
+                    if is(object.kind, object.id) || device.is_some_and(|id| is(Kind::Device, id)) {
+                        row["verbatim"] = stand_in(i).into();
+                    }
                 }
             } else if object.kind == Kind::Cable {
                 mark_cable(&mut value, object.id, &stand_in(i));
@@ -100,6 +113,77 @@ fn mark_cable(value: &mut Value, id: u64, tag: &str) {
         Value::Array(list) => list.iter_mut().for_each(|v| mark_cable(v, id, tag)),
         _ => {}
     }
+}
+
+/// The cable each symbol of `prj` names by its text.
+fn cable_texts(prj: &Project) -> HashMap<u64, String> {
+    let symbols = prj.pages.iter().flat_map(|pg| &pg.symbols).chain(prj.switched_off().flat_map(|item| item.symbols()));
+    symbols.filter(|s| !s.values.cable().is_empty()).map(|s| (s.id, s.values.cable().to_string())).collect()
+}
+
+/// Puts the stand-in tags of `incoming` in the open `merged` project on what names the objects by their text: the symbols
+/// of a cable, the source and target of a cable, the owner and the drive of a device, a place of the field. Only where the
+/// incoming side wrote the tag: a text that our side has too names our object.
+fn mark_texts(merged: &mut Project, [ours, theirs]: [&Project; 2], incoming: &[&Incoming]) {
+    let moved = |kinds: &[Kind], now: &str, sides: [Option<&str>; 2]| {
+        let theirs_alone = sides[1] == Some(now) && sides[0] != Some(now);
+        theirs_alone.then(|| incoming.iter().position(|o| kinds.contains(&o.kind) && o.tag == now)).flatten().map(stand_in)
+    };
+    let mut values: Vec<(bool, String, &str, String)> = Vec::new();
+    for cable in &merged.cables {
+        for key in ["cable.source", "cable.target"] {
+            let Some(now) = cable.own(merged, key) else { continue };
+            let sides = [ours, theirs].map(|prj| prj.cables.iter().find(|c| c.id == cable.id).and_then(|c| c.own(prj, key)));
+            if let Some(to) = moved(&[Kind::Device], &now, [sides[0].as_deref(), sides[1].as_deref()]) {
+                values.push((true, cable.tag.clone(), key, to));
+            }
+        }
+    }
+    let owners: [(&str, &[Kind]); 2] = [("device.material_owner", &[Kind::Device, Kind::Cable]), ("device.driven_by", &[Kind::Device])];
+    for (tag, id) in merged.names.iter() {
+        for (key, kinds) in owners {
+            let Some(now) = merged.device_own(tag, key) else { continue };
+            let sides = [ours, theirs].map(|prj| prj.names.tag_of(*id).and_then(|tag| prj.device_own(tag, key)));
+            if let Some(to) = moved(kinds, &now, [sides[0].as_deref(), sides[1].as_deref()]) {
+                values.push((false, tag.clone(), key, to));
+            }
+        }
+    }
+    for (cable, tag, key, to) in values {
+        if cable {
+            merged.put_cable_value(&tag, key, &to);
+        } else {
+            merged.put_device_value(&tag, key, &to);
+        }
+    }
+    for place in &mut merged.field.places {
+        let has = |prj: &Project| prj.field.places.iter().any(|p| p.node == place.node && p.tag == place.tag);
+        let sides = [has(ours), has(theirs)].map(|has| has.then_some(place.tag.as_str()));
+        if let Some(to) = moved(&[Kind::Device], &place.tag, sides) {
+            place.tag = to;
+        }
+    }
+    let texts = [cable_texts(ours), cable_texts(theirs)];
+    let mark = |s: &mut SymbolInst| {
+        let sides = [texts[0].get(&s.id).map(String::as_str), texts[1].get(&s.id).map(String::as_str)];
+        let Some(to) = moved(&[Kind::Cable], s.values.cable(), sides) else { return };
+        if s.is_cable_symbol() {
+            s.set_tag(to.clone());
+        }
+        s.values.set_cable(&to);
+    };
+    merged.pages.update(|pg| pg.symbols.iter_mut().for_each(&mark));
+    merged.each_switched_off_mut(&mut |item| match item {
+        Item::Page(pg) => pg.symbols.iter_mut().for_each(&mark),
+        Item::Symbol(s) => mark(s),
+        _ => {}
+    });
+    for (i, object) in incoming.iter().enumerate() {
+        if let Some(id) = device_row(theirs, object).filter(|id| merged.names.tag_of(*id).is_none()) {
+            merged.names.insert(stand_in(i), id);
+        }
+    }
+    merged.bind_devices();
 }
 
 /// Gives values to `all` with `give` in `prj`; where a protection refuses the change, to those alone that it leaves free.
@@ -125,19 +209,23 @@ fn give_free<T: Clone>(prj: &mut Project, all: &[T], give: impl Fn(&mut Project,
 }
 
 /// Gives each of `incoming` the next free tag of its letters and structure in the open project `prj`, which was read
-/// from the merged `files` of the manifest or index `entry`. `theirs` is the incoming side: its counters count too.
+/// from the merged `files` of the manifest or index `entry`. `sides` are our and the incoming side, whose counters count too.
 /// Those on released pages and those a protection keeps as they are keep their tag and are not in the answer.
-pub fn tags_again(prj: &mut Project, entry: &str, files: &Files, theirs: &Project, incoming: &[Incoming]) -> Result<Vec<Again>, String> {
-    give_free(prj, incoming, |prj, some| give_tags(prj, entry, files, theirs, some))
+pub fn tags_again(prj: &mut Project, entry: &str, files: &Files, sides: [&Project; 2], incoming: &[Incoming]) -> Result<Vec<Again>, String> {
+    give_free(prj, incoming, |prj, some| give_tags(prj, entry, files, sides, some))
 }
 
-fn give_tags(prj: &mut Project, entry: &str, files: &Files, theirs: &Project, incoming: &[Incoming]) -> Result<Vec<Again>, String> {
-    let mut incoming: Vec<&Incoming> = incoming.iter().collect();
+fn give_tags(prj: &mut Project, entry: &str, files: &Files, sides: [&Project; 2], incoming: &[Incoming]) -> Result<Vec<Again>, String> {
+    let theirs = sides[1];
+    // The row a cable symbol gives the tag of its cable among the devices goes with the cable.
+    let cable_of = |o: &Incoming| (o.kind == Kind::Device).then(|| ops::sole_cable_id(theirs, &o.tag)).flatten();
+    let (carried, mut incoming): (Vec<&Incoming>, Vec<&Incoming>) = incoming.iter().partition(|o| cable_of(o).is_some());
     let merged = loop {
         if incoming.is_empty() {
             return Ok(Vec::new());
         }
-        let merged = layout::read_files(entry, &marked(files, &incoming)?)?;
+        let mut merged = layout::read_files(entry, &marked(files, theirs, &incoming)?)?;
+        mark_texts(&mut merged, sides, &incoming);
         let released = |i: usize, object: &Incoming| match object.kind {
             Kind::Cable => ops::cable_released(&merged, object.id),
             _ => ops::rename_released(&merged, &stand_in(i)),
@@ -170,6 +258,12 @@ fn give_tags(prj: &mut Project, entry: &str, files: &Files, theirs: &Project, in
             Kind::Harness => apart.harnesses.iter_mut().filter(|h| h.id == object.id).for_each(|h| h.tag.clone_from(&to)),
         }
         again.push(Again { id: object.id, from: object.tag.clone(), to });
+    }
+    for object in carried {
+        let cable = cable_of(object);
+        if let Some(to) = again.iter().find(|a| Some(a.id) == cable).map(|a| a.to.clone()) {
+            again.push(Again { id: object.id, from: object.tag.clone(), to });
+        }
     }
     let changes: Vec<Op> = engine::diff(&joined, &apart).into_iter().map(Op::Typed).collect();
     prj.apply_step(&changes).map_err(|e| e.to_string())?;
