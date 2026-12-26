@@ -429,12 +429,15 @@ impl Engine {
     }
 
     /// Drops the last undo step of `client` (`redo`: its next redo step) of which others left nothing
-    /// ([`Txn::overwritten`]); whether there was one.
+    /// ([`Txn::overwritten`]); whether there was one. What is left of a redo step can be redone from now on: others changed
+    /// nothing of that, and there is no choice of the rest as for an undo ([`Engine::undo_rest`]).
     pub fn drop_overwritten(&mut self, client: ClientId, redo: bool) -> bool {
         let stack = if redo { self.redo.get_mut(&client) } else { self.undo.get_mut(&client) };
         let gone = stack.and_then(|s| s.pop_if(|t| t.ops.is_empty())).is_some();
         if gone && redo {
             self.redo_since.get_mut(&client).and_then(Vec::pop);
+        } else if let Some(left) = self.redo.get_mut(&client).and_then(|s| s.last_mut()).filter(|_| redo) {
+            left.overwritten.clear();
         }
         gone
     }

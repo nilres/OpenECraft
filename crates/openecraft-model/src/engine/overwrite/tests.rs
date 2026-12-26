@@ -58,6 +58,24 @@ fn a_property_the_others_changed_keeps_its_step_from_the_undo_and_leaves_the_res
     assert!(!h.can_undo());
 }
 
+/// Told once, the next redo makes what of the step nobody else changed.
+#[test]
+fn a_redo_the_others_overwrote_a_part_of_is_not_refused_for_good() {
+    let mut prj = project();
+    let mut h = History::new(&prj);
+    step(&mut h, &mut prj, |p| {
+        name(p, 1, "a");
+        name(p, 2, "b");
+    });
+    assert_eq!(h.undo(&mut prj), None);
+    sync(&mut h, &mut prj, |p| name(p, 1, "theirs"));
+    assert!(h.redo(&mut prj).expect("refused").contains("Bob changed"));
+    assert_eq!(prj.pages[1].name, "2");
+    assert_eq!(h.redo(&mut prj), None);
+    assert_eq!((prj.pages[0].name.as_str(), prj.pages[1].name.as_str()), ("theirs", "b"));
+    assert!(!h.can_redo());
+}
+
 #[test]
 fn a_change_beside_the_step_and_the_next_id_of_others_refuse_nothing() {
     let mut prj = project();
