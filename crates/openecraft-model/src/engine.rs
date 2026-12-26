@@ -414,6 +414,10 @@ impl Engine {
                 conflicts.into_iter().for_each(|c| writes::note(&mut t.overwritten, c));
                 free
             });
+            // A mark alone is nothing to take back: the step is gone, so that it does not hold up those before it.
+            if !t.overwritten.is_empty() && t.ops.iter().all(is_mark) {
+                t.ops.clear();
+            }
         };
         let since = self.redo_since.get(&client).cloned().unwrap_or_default();
         for (i, t) in self.redo.get_mut(&client).into_iter().flatten().enumerate() {
