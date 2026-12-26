@@ -349,6 +349,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Sicherung, die eine andere Version (ein Upgrade oder ein Schritt zurück) oder die erste
   Version mit Sicherungen bei ihrer ersten Änderung anlegt, bleibt sieben Tage. Ein Ordner
   über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Der Editor legt es neben seinem Fenster ab, sodass weder das Öffnen noch eine Änderung darauf wartet: nach den in den Ordner geschriebenen Änderungen höchstens einmal pro Minute und beim Schließen, immer das Projekt, wie die Dateien es enthalten, nie eine noch nicht geschriebene Änderung; auch einen Ordner liest er neben seinem Fenster. Das erste Öffnen nach einem git checkout oder pull oder nach Änderungen, die der Editor nicht abgelegt hat, liest nur die seitdem geänderten Dateien (alle Dateien außer den Seiten, wenn sich eine der anderen Dateien geändert hat) und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung.
+- **Projektordner reparieren:** `repair_project --path plant` zeigt, wie sich ein Ordner, der
+  sich nicht öffnen lässt, reparieren lässt: Jede Datei, die beschädigt ist, fehlt oder beide
+  Seiten eines Merge-Konflikts von git enthält, wird aus `backup.oecz` genommen, und die
+  Änderungen, die `history/` aus der Zeit nach der Sicherung enthält, werden erneut ausgeführt
+  (`source`: `backup`, `history` oder `lost`). `as_saved` sagt, ob die reparierte Datei die
+  zuletzt von OpenECraft geschriebene ist (`false`: spätere Änderungen fehlen; `null`: nicht
+  bekannt), und `notes` nennt, was sich nicht wiederherstellen ließ. `--apply` kopiert die
+  beschädigten Dateien neben den Ordner (`<folder>.damaged-<date>.bak`) und schreibt die
+  reparierten; jede andere Datei bleibt, wie sie ist, auch wenn sie neuer als die Sicherung
+  ist. Nur die Zeichnung einer verlorenen Seite kommt zu den Kopien, und der Index nennt diese
+  Seite nicht mehr. Ohne Sicherung, mit einer beschädigten oder mit der eines anderen Projekts verweigert
+  der Befehl die Reparatur.
 - **Verlauf eines Projektordners:** `project_history` listet die in `history/`
   gespeicherten Operationen in der Reihenfolge, in der sie entstanden, jede Änderung mit
   Zeit (UTC), Client, Sitzung, Oberfläche, Autor, Befehl und Operationen (eine kleine
@@ -428,6 +440,25 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 
   `openecraft-cli setup_git` (im Projektordner oder `--path <folder>`) setzt beides und `core.longpaths` für Sie.
 
+  **Pull Requests auf GitHub:** `openecraft-cli setup_git --workflow` im Projektordner schreibt außerdem
+  `.github/workflows/openecraft.yml` in das Repository; checken Sie die Datei ein. Bei jedem Pull Request
+  prüft der Workflow die zusammengeführten Dateien (`check_files`: Eine beschädigte oder halb zusammengeführte
+  Datei lässt ihn fehlschlagen) und das Projekt (`check --fail_on error`) und zeichnet die Seiten, die anders
+  aussehen. Die Zusammenfassung des Laufs und ein Kommentar am Pull Request listen diese Seiten und verweisen
+  auf ihre Bilder, eine Seite für den Browser, die beim Lauf bleibt, solange es seine Artefakte gibt. Der Kommentar nennt den Commit,
+  den er zeigt: Ein Lauf, der vor dem Zeichnen der Seiten fehlschlägt (eine beschädigte Datei), lässt den
+  Kommentar des vorigen Laufs stehen. Ein Pull Request aus einem Fork oder
+  von Dependabot, dessen Token nur liest, erhält die Zusammenfassung ohne den Kommentar. GitHub startet keinen
+  Lauf, solange der Pull Request mit seiner Basis in Konflikt steht. Der Workflow lädt die Version von
+  OpenECraft, die ihn geschrieben hat (`VERSION` in der Datei; erhöhen Sie sie, wenn Sie das Projekt mit einer
+  neueren bearbeiten, und tragen Sie eine vorhandene ein, wenn ein aus dem Quellcode gebautes Programm die Datei
+  geschrieben hat). Er prüft ein Projekt (`PROJECT`): Für ein zweites im Repository kopieren Sie die Datei
+  unter einem anderen Dateinamen und `name`. Ein vorhandener Workflow wird nie ersetzt.
+  Die Seiten liefert `openecraft-cli --project P.oecproj changed_pages --since origin/main`; der Befehl
+  vergleicht jede Seite, wie sie gezeichnet wird, sodass auch ein geändertes Betriebsmittel oder Schriftfeld
+  zählt, und die Datei, die in eine Dokumentseite eingebettet ist. Eine Seite, die sich nicht zeichnen lässt,
+  wird mit dem Grund anstelle ihres Bildes aufgeführt; `--output <folder>` schreibt `pages.html` mit den Bildern und `changes.md` mit der Liste.
+
   Wo beide Seiten denselben Wert geändert haben, behält die Datei den Wert des aktuellen
   Zweigs, der Befehl nennt die Stellen und git markiert die Datei als konfliktbehaftet:
   Öffnen Sie das Projekt, stellen Sie ein, was richtig ist, und führen Sie `git add` für
@@ -471,6 +502,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Windows), sonst nennt er die beiden Computer, statt aufzulösen; andere Klone des
   Projekts auf diesem Computer nehmen beim nächsten Öffnen eine eigene Nummer (eine
   Nummer je offener Sitzung folgt in einem späteren Pull Request von 3.28).
+- **Prüfung vor einem Merge**: `openecraft-cli merge_check --path plant --theirs origin/main` (auch über MCP; Standard:
+  der Upstream-Branch) listet, was die Dateien im Ordner oder die Revision von `--ours` und die andere Revision seit
+  ihrer Merge-Basis beide berührt haben: auf beiden Seiten bearbeitete Eigenschaften und Objekte, Objekte, die eine
+  Seite gelöscht und die andere geändert hat, Kollisionen von Clientnummern und verschiedene Dateiformate sowie
+  Betriebsmittelkennzeichen, Drahtnummern und Seitennummern, die der Merge auf verschiedene Objekte bringt, was der
+  Merge-Treiber nicht sieht. Jeder Fund hat seine Datei, seine Stelle, den Namen des Objekts und einen Text; `conflict`
+  sagt, dass der Merge-Treiber dort scheitert. Ein Kennzeichen gilt als automatisch vergeben, wenn der Verlauf des
+  Projektordners (`history/`) es seit der Merge-Basis so angibt, sonst als eingegeben. Der Befehl liest nur: Der Ordner,
+  der Index von git und die Zweige bleiben, wie sie sind. Während im Ordner ein Merge im Gange ist
+  oder nach einem abgebrochenen Speichern des Projekts braucht er `--ours`. Eine Datei, die auf einer Seite nicht gelesen
+  werden kann, steht als `refused` in der Liste, und dann werden keine Nummern verglichen (`numbers_compared`).
 - **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
   auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
   geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die
