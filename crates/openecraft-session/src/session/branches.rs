@@ -115,6 +115,8 @@ impl Session {
     fn make_branch(&mut self, name: &str, section: Option<&str>) -> Result<(), String> {
         self.not_shown()?;
         self.may_edit()?;
+        // A Save as moves the project to another folder.
+        self.finish_fold();
         let branches = self.branches()?;
         self.folder_written()?;
         // Only the floor of the ids changes, which is never compared.
@@ -159,6 +161,7 @@ impl Session {
         if self.branch_name() == Some(name) {
             return Ok(());
         }
+        self.finish_fold();
         let branch = self.branches()?.open(name)?;
         // The branch shown before creates its objects as the same working copy.
         let head = branch.branch.head(&self.prj.project)?;
@@ -267,6 +270,7 @@ impl Session {
         self.not_shown().map_err(one)?;
         // What is still open is a step of its own, not lost.
         self.commit(true);
+        self.finish_fold();
         let branch = self.read_branch(name).map_err(one)?;
         if !again {
             branch.first_merge().map_err(one)?;
@@ -291,6 +295,7 @@ impl Session {
             return self.not_shown();
         }
         self.may_edit()?;
+        self.finish_fold();
         // A branch shown does not tell what the project holds.
         let left = self.on_branch.as_ref().map(OnBranch::left).transpose()?;
         let holds = left.as_ref().unwrap_or(&self.prj.project).held_sections().any(|h| h.branch == name);

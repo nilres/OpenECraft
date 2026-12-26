@@ -16,6 +16,8 @@
 //! - A fold that fails, or whose job panics, leaves the journal as it was and is tried again.
 //! - An explicit Save is such a job too ([`Session::save_beside`]): the fold, then a save of the whole
 //!   project it was of.
+//! - A Save as another project folder ([`Session::save_as_beside`]) takes the same place: no fold is
+//!   written while its job runs.
 
 use super::*;
 use openecraft_core::changes::ChangeSet;
@@ -61,14 +63,14 @@ struct Lines {
 }
 
 /// What came of a fold.
-struct Folded {
+pub(super) struct Folded {
     /// The folder as written, with the mark of its changes (`FileSystem::barrier`).
-    result: Result<(ProjectFolderStore, Saved, u64), fold::Stopped>,
+    pub(super) result: Result<(ProjectFolderStore, Saved, u64), fold::Stopped>,
     /// The folded number, if it was to be written.
-    seq: Option<u64>,
-    writer: Writer,
+    pub(super) seq: Option<u64>,
+    pub(super) writer: Writer,
     /// The save of the whole project after it wrote everything and kept no file of another program.
-    saved: bool,
+    pub(super) saved: bool,
 }
 
 /// A fold being written, with the state of the session it is of.
@@ -84,9 +86,20 @@ pub(super) struct Folding {
     /// [`Fold::due`] and [`Fold::save`].
     due: bool,
     save: bool,
+    /// No fold, but a Save as into this new folder.
+    place: Option<saving_as::Place>,
 }
 
 impl Folding {
+    /// The job of a Save as writes `committed`, the project of the revision `rev`, into `place`.
+    pub(super) fn of_place(job: Handle<Folded>, committed: Arc<Project>, rev: u64, place: saving_as::Place) -> Folding {
+        Folding { job, committed, rev, state: 0, line: 0, since: None, due: false, save: false, place: Some(place) }
+    }
+
+    pub(super) fn place(&self) -> Option<&saving_as::Place> {
+        self.place.as_ref()
+    }
+
     /// It writes changes the journal does not have.
     pub(super) fn without_lines(&self) -> bool {
         self.since == Some(0)
@@ -228,7 +241,7 @@ impl Session {
 
     /// A save asked for with [`Session::save_beside`] is not over, or the caller has yet to make it again.
     pub fn is_saving(&self) -> bool {
-        self.save_due || self.save_unmade() || self.folding.as_ref().is_some_and(Folding::is_save)
+        self.save_due || self.save_unmade() || self.saving_to().is_some() || self.folding.as_ref().is_some_and(Folding::is_save)
     }
 
     /// [`Session::take_saved`] has a false to give: the caller saves again itself, best with no edit open.
@@ -293,12 +306,12 @@ impl Session {
         let since = self.unfolded_since.take();
         let lang = openecraft_i18n::lang();
         let job = runner.start("", move |_| openecraft_i18n::with_lang(lang, || fold.write()));
-        self.folding = Some(Folding { job, committed, rev, state, line, since, due, save });
+        self.folding = Some(Folding { job, committed, rev, state, line, since, due, save, place: None });
     }
 
     /// A fold or a save is being written beside the window, or waits for its turn.
     pub fn is_folding(&self) -> bool {
-        self.save_due || self.folding.is_some()
+        self.save_due || self.save_as_due.is_some() || self.folding.is_some()
     }
 
     /// Waits until the files of the folder are those of the last fold: before they are read
@@ -310,15 +323,20 @@ impl Session {
     }
 
     /// Waits for the fold being written, if any, and for a save asked for, and takes what came of
-    /// them: before the folder is read, written by something else or left.
+    /// them: before the folder is read, written by something else or left. After a Save as the
+    /// folder is the new one, with an edit still open committed before.
     pub fn finish_fold(&mut self) {
         loop {
             self.wait_folded();
-            self.take_folded();
-            if !self.save_due {
+            if self.saving_to().is_some() && self.has_open_ops() {
+                self.commit(true);
+            }
+            self.take_outcome();
+            if !self.save_due && self.save_as_due.is_none() && self.folding.is_none() {
                 return;
             }
             self.start_save();
+            self.start_save_as();
         }
     }
 
@@ -329,10 +347,17 @@ impl Session {
         self.writer.note_sync(notes);
     }
 
-    /// Takes what came of the fold beside the window once it is over.
+    /// Takes what came of the fold beside the window once it is over; that of a Save as waits until
+    /// the project may move.
     pub(super) fn take_folded(&mut self) {
+        if self.folding.as_ref().is_none_or(|folding| folding.place.is_none()) || !self.stays_for_now() {
+            self.take_outcome();
+        }
+    }
+
+    fn take_outcome(&mut self) {
         let Some(outcome) = self.folding.as_ref().and_then(|f| f.job.take()) else { return };
-        let Some(Folding { committed, rev, state, line, since, due, save, .. }) = self.folding.take() else { return };
+        let Some(Folding { committed, rev, state, line, since, due, save, place, .. }) = self.folding.take() else { return };
         if let Some(drawings) = &self.drawings {
             drawings.set_folding(false);
         }
@@ -346,6 +371,9 @@ impl Session {
             }
         };
         self.writer.take_back(writer);
+        if let Some(place) = place {
+            return self.placed(place, committed, rev, result.map(|(_, _, mark)| mark).map_err(|stopped| stopped.error));
+        }
         if save {
             self.saved_beside = Some(written);
             if !due && !written {
@@ -401,6 +429,9 @@ impl Session {
         self.write_open_cache(&store);
     }
 }
+
+#[cfg(test)]
+pub(super) use tests::{gated, lines, manifest, names, open, rarely, rename_page, threads, Gated};
 
 #[cfg(test)]
 mod tests;

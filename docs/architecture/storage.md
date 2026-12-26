@@ -1457,12 +1457,22 @@ it runs at once on the calling thread; the command line and the servers do not u
   saves again on its own thread as before, which takes such files in or tells the error. With an edit in progress that
   waits for its end (`Session::save_unmade`), still shown as "Saving…". A Save that meets such files with an edit still
   open (`Session::fold_now`) ends the edit first: they are only read in with nothing open.
+- **Save as a project folder** (`Session::save_as_beside`, `session/saving_as.rs`) is a job in the same place, so no fold is
+  written while it runs. What the folder of before lacks is folded into it first. The job then writes the project as it is
+  into the new folder, under the new project ID; the manifest is the last file, so a folder that is not whole is no
+  project, and one that could not be written is removed again. The session stays in the folder of before until the job is
+  over: the edits made meanwhile have lines in its journal. Then it moves (`Session::move_to`): file name, project ID, client
+  number, journal, host and drawings are those of the new folder, whose journal gets the lines of these edits too, and a
+  fold beside the window writes them into its files. They stay in the folder of before as well: its next open replays
+  them. The project does not move while an edit is open, requests of other programs are answered or git changes the
+  folder of before. A failure is told and changes nothing. No other window opens the new folder meanwhile
+  (`Session::saving_to`), and Save waits for the move. A project without a folder gets its first one the same way.
 - **The state of the app** (eframe, every 30 seconds) waits for no fold where the journal has every change the files lack
   (`Session::keep_committed`): it asks for the flush of the journal and stores the project as one without unsaved changes,
   so that the next start reads the folder and replays the journal. Changes without a line (a restored project, a line the
   journal refused), folds that fail or wait for the user's answer about the file format, and a session without a runner
   are folded first, as before.
-- **Who waits** (`Session::finish_fold`, `Session::wait_folded`): closing or replacing the project, Save as, the
+- **Who waits** (`Session::finish_fold`, `Session::wait_folded`): closing or replacing the project, the start of a Save as, the
   switch to a branch, an archive, a copy, a new project ID, the project database, a project read to compare or insert,
   the library sync, the assistant's reads of the folder, a fold another program asks for
   and the merge with files another program changed. The watch of the library files looks again once the fold is over.
@@ -1474,11 +1484,13 @@ it runs at once on the calling thread; the command line and the servers do not u
 
 What still runs on the window's thread:
 
-- the copy of the project at the start of a fold (numbers below). It stays for now: the pages are a plain `Vec<Page>` that
-  code all over the workspace reads and writes, so sharing them between copies is a refactoring of its own, and one shared
-  copy of the committed project would only move the copy to the next edit;
-- Save as, and a Save the job cannot do: with an edit still open (a value being typed, a drag), while the session
-  follows a host as its guest, and after a job that failed or found files another program changed;
+- the copy of the project at the start of a fold, a Save or a Save as. Its pages are shared with the project since the
+  numbers below were taken, so it copies what is beside the pages (the devices and the libraries);
+- a Save the job cannot do: with an edit still open (a value being typed, a drag), while the session follows a host as
+  its guest, and after a job that failed or found files another program changed;
+- a Save as the job does not do: as a single file or a split project, over a project that is there already (its files are
+  compared and may need an answer), of a branch, as a guest, with an edit open, and while the files of the folder of
+  before wait for a merge or for another program's changes;
 - the copy of the project the autosave takes when the state of the app is stored;
 - the operations file of a branch, written whole after every step on the branch;
 - the flush of the journal for every transaction while other programs follow this window as its guests, who are told of

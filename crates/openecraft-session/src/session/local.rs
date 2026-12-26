@@ -399,11 +399,12 @@ impl Session {
     }
 
     /// Whether this session writes the project folder of the manifest `file`, as its host or
-    /// a guest, or shows a branch of it (it goes back to the folder then). A front end opens such a folder in this session's window instead of in a
+    /// a guest, saves the project to it ([`Session::saving_to`]), or shows a branch of it (it goes back to the folder then). A front end opens such a folder in this session's window instead of in a
     /// second session of the same program, which would follow this one as a guest.
     pub fn has_folder_of(&self, file: &Path) -> bool {
         let folder = |manifest: &Path| manifest.parent().map(|dir| std::fs::canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf()));
-        layout::is_manifest(file) && self.branches_manifest().is_some_and(|own| folder(&own) == folder(file))
+        let own = [self.branches_manifest(), self.saving_to().map(Path::to_path_buf)];
+        layout::is_manifest(file) && own.iter().flatten().any(|own| folder(own) == folder(file))
     }
 
     /// Whether this session follows another program that hosts its folder.
@@ -914,6 +915,7 @@ impl Session {
         }
         // Every edit of this program is committed (no op is open): this writes what the files lack before them.
         let mut changed = self.commit(true) | followed;
+        self.serving = true;
         for local::Incoming { request, author, reply } in std::mem::take(&mut self.requests) {
             if !reply.take() {
                 continue;
@@ -922,6 +924,8 @@ impl Session {
             let answer = match request {
                 // A host that lost the lease answers nothing: the guest asks the new host.
                 _ if self.host.as_ref().is_some_and(local::Host::lost) => None,
+                // Folded once the project has moved to its new folder.
+                local::Request::Fold if self.saving_to().is_some() => Some(local::Answer::Refused(tr("The project is being saved.").to_string())),
                 local::Request::Fold => Some(self.fold_for_client()),
                 local::Request::Apply(txn) => self.apply_for_client(txn, &author),
                 // Answered by the listener.
@@ -933,6 +937,7 @@ impl Session {
                 reply.answer(answer);
             }
         }
+        self.serving = false;
         if self.host.as_ref().is_some_and(local::Host::lost) {
             self.leave_lost_host(1);
             return true;

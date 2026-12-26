@@ -409,6 +409,12 @@ pub struct Session {
     save_due: bool,
     /// What came of the last one ([`Session::take_saved`]).
     saved_beside: Option<bool>,
+    /// A Save as another project folder was asked for and has yet to start ([`Session::save_as_beside`]).
+    save_as_due: Option<saving_as::Due>,
+    /// What came of the last one ([`Session::take_saved_as`]).
+    saved_as: Option<Result<String, String>>,
+    /// Requests of other programs are being answered ([`Session::serve_clients`]).
+    serving: bool,
     /// The lease of a share this session hosts its folder under ([`Session::host_under_lease`]).
     lease: Option<openecraft_core::store::lease::Held>,
     /// The last folded sequence number of the folder of `lease`, for its heartbeat.
@@ -873,6 +879,9 @@ impl Session {
             folding: None,
             save_due: false,
             saved_beside: None,
+            save_as_due: None,
+            saved_as: None,
+            serving: false,
             lease: None,
             lease_folded: 0,
             held: std::sync::Weak::new(),
@@ -984,7 +993,7 @@ impl Session {
         // Agreed for the project before.
         self.raise = Raise::default();
         // A new project: no drawings of a folder before.
-        self.attach(None);
+        self.attach(None, None);
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
         self.restart_history("replace_project");
@@ -1196,19 +1205,20 @@ impl Session {
         // A branch saved as a project of its own is that project from now on.
         self.on_branch = None;
         let from = self.drawings.take();
-        self.attach(from);
+        self.attach(from, None);
     }
 
     /// [`Session::attach_store`]; `from`: the folder the project was saved to before (none for a
-    /// new project), whose drawings its undo steps may hold.
-    fn attach(&mut self, from: Option<Arc<layout::FolderGraphics>>) {
+    /// new project), whose drawings its undo steps may hold; `written`: the project the folder holds,
+    /// if that is not the one of now.
+    fn attach(&mut self, from: Option<Arc<layout::FolderGraphics>>, written: Option<Project>) {
         self.finish_fold();
         let fs = self.file_system();
         let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && fs.is_file(f)).map(std::path::Path::to_path_buf);
         self.drawings = self.folder_drawings(folder.as_deref());
         // The folder holds the project as it is now, without the last steps of the guests
         // of the host before: the next fold writes them.
-        let mut base = folder.as_ref().map(|_| self.prj.clone());
+        let mut base = folder.as_ref().map(|_| written.unwrap_or_else(|| self.prj.project.clone()));
         let rev = self.history.rev;
         self.leave_host();
         if let (Some(base), Some((_, true))) = (&mut base, &self.working) {
@@ -1598,11 +1608,14 @@ impl Session {
     fn flush_store(&mut self) {
         self.flush_branch();
         if self.stored.is_none() {
-            return;
+            // A project without a folder may be saved to its first one.
+            self.take_folded();
+            return self.start_save_as();
         }
         self.feed_journal();
         self.take_folded();
         self.start_save();
+        self.start_save_as();
         // Files another program changed are read first, where the project may change ([`Session::serve_clients`]).
         if self.folding.is_none() && self.foreign.is_none() && self.unfolded() && self.fold_due((self.clock)()) {
             self.fold_beside();
@@ -1632,6 +1645,12 @@ impl Session {
         // have no line, so a fold keeps them at once.
         let dropped = fresh[0].0 > self.journaled + 1;
         self.journaled = last;
+        self.record_steps(fresh, dropped);
+    }
+
+    /// Writes the steps `fresh` of the log into the journal, or sends them to the host this session
+    /// follows; `dropped`: some before them have no line.
+    fn record_steps(&mut self, fresh: Vec<(u64, openecraft_core::engine::Txn)>, dropped: bool) {
         // An undo may have taken back what needs the newest file format.
         self.raise.held = false;
         // The user went on with the project after all.
@@ -1829,6 +1848,7 @@ impl Session {
     /// computer, a branch shown, another program that writes the folder, or changes that could not be saved.
     pub fn hold_files(&mut self) -> Result<FilesHold, String> {
         self.not_shown()?;
+        self.not_moving()?;
         let right = openecraft_core::collab::ProjectRight::EditProject;
         if !self.rights.may(right) {
             return Err(openecraft_core::collab::refusal(openecraft_core::collab::Right::title(right)));
@@ -1860,6 +1880,7 @@ impl Session {
     /// merge back.
     pub fn hold_for_merge(&mut self) -> Result<MergeHold, String> {
         self.not_shown()?;
+        self.not_moving()?;
         let right = openecraft_core::collab::ProjectRight::EditProject;
         if !self.rights.may(right) {
             return Err(openecraft_core::collab::refusal(openecraft_core::collab::Right::title(right)));
@@ -2178,6 +2199,10 @@ impl Session {
     /// where that is enough ([`Session::needs_copy`]; nothing waits then), else in its files.
     pub fn keep_committed(&mut self) {
         self.flush_store();
+        if self.stored.is_none() {
+            // Nothing to fold; its first folder may be being written.
+            return;
+        }
         if !self.in_journal() {
             self.fold_committed();
         } else if let Some(journal) = &mut self.journal {
@@ -3931,6 +3956,7 @@ fn first_schematic(prj: &Project) -> usize {
 }
 
 mod folding;
+mod saving_as;
 mod local;
 
 /// The author the revision lines of library items name: the identity the user set
