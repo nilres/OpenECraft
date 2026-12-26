@@ -2212,3 +2212,68 @@ address_next_even_byte("0.0") & " " & address_next_even_byte("1.5") & " " & addr
 ## a counter steps an address
 join(" ", address_add("0.6", 0), address_add("0.6", 1), address_add("0.6", 2), address_add("0.6", 3))
 => 0.6 0.7 1.0 1.1
+
+## a styled text is its plain text
+type: text
+"I0.0: " & style("Start", bold: true, bigger: 0.2, color: "#c00000")
+=> I0.0: Start
+
+## a styled text that is empty is nothing
+type: empty
+style("", bold: true)
+=>
+
+## styled texts compare and calculate as their plain text
+if(style("12", italic: true) + 1 = 13 and style("a", underline: true) = "a", upper(style("x", scale: 2)), "no")
+=> X
+
+## a join keeps to what is shown
+join(", ", style("a", bold: true), style("", bold: true), link("b", empty))
+=> a, b
+
+## a style without a text
+style(bold: true)
+=> error: Wrong number of values for style
+
+## a style with a value it does not know
+style("a", blinking: true)
+=> error: style takes no value named blinking
+
+## a color that is none
+style("a", color: "red-ish")
+=> error: red-ish is no color
+
+## a column is a blank in the plain text
+"I0.0" & tab(5) & "Start" & tab(at: 40 mm, align: "right") & "=A1"
+=> I0.0 Start =A1
+
+## columns without texts are nothing
+default("" & tab(5) & empty, "-")
+=> -
+
+## an alignment that is none
+tab(5, align: "up")
+=> error: up is no alignment
+
+## a link to a web address is its text
+link("manual", "https://example.com/m.pdf") & link("site", "www.example.com")
+=> manualsite
+
+## a link to nothing is the text alone
+type: text
+link("spare", empty)
+=> spare
+
+## a link to an element of a set
+elem: channels address = "I0.0"
+elem: channels address = "I0.1"
+join(" ", link(channels.address, channels), link("last", last(channels)), link("none", channels[address = "Q9"]))
+=> I0.0, I0.1 last none
+
+## a link to a text that is no address
+link("a", "javascript:alert(1)")
+=> error: is no target of a link
+
+## a link takes no named values
+link("a", target: "www.example.com")
+=> error: link takes no named values

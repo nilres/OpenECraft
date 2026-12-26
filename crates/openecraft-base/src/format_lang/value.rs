@@ -1,5 +1,6 @@
 //! Values of the format language and their text.
 
+use super::rich::Rich;
 use crate::units::{Unit, UnitGroup};
 use openecraft_i18n::tr_fmt;
 
@@ -11,6 +12,8 @@ pub enum Value {
     Bool(bool),
     Num(f64),
     Text(String),
+    /// A text with parts in a look, with a link or in a column of their own.
+    Rich(Rich),
     Quantity { si: f64, group: UnitGroup, unit: &'static Unit },
     /// Days since 1970-01-01 of the proleptic Gregorian calendar; never read from a clock.
     Date(i32),
@@ -39,7 +42,7 @@ impl Value {
             Value::Empty => "empty",
             Value::Bool(_) => "bool",
             Value::Num(_) => "number",
-            Value::Text(_) => "text",
+            Value::Text(_) | Value::Rich(_) => "text",
             Value::Quantity { .. } => "quantity",
             Value::Date(_) => "date",
             Value::List(_) => "list",
@@ -55,6 +58,7 @@ impl Value {
             Value::Bool(b) => b.to_string(),
             Value::Num(x) => number_text(*x),
             Value::Text(t) => t.clone(),
+            Value::Rich(r) => r.text(),
             Value::Quantity { si, unit, .. } => format!("{} {}", number_text(unit.from_si(*si)), unit.symbol),
             Value::Date(d) => date_text(*d),
             Value::List(_) => {
@@ -87,6 +91,7 @@ impl Value {
             Value::Bool(b) => *b,
             Value::Num(x) => *x != 0.0,
             Value::Text(t) => !t.is_empty(),
+            Value::Rich(r) => !r.is_empty(),
             Value::Quantity { si, .. } => *si != 0.0,
             Value::Date(_) => true,
             Value::List(v) => !v.is_empty(),
@@ -98,6 +103,7 @@ impl Value {
         match self {
             Value::Empty => true,
             Value::Text(t) => t.is_empty(),
+            Value::Rich(r) => r.is_empty(),
             Value::List(v) => v.is_empty(),
             _ => false,
         }
@@ -113,6 +119,7 @@ impl Value {
                 Value::Num(x) => Ok(x),
                 _ => Err(tr_fmt!("{} is not a number", t)),
             },
+            Value::Rich(r) => Value::Text(r.text()).num(),
             Value::Empty => Err(tr_fmt!("{} is not a number", "empty")),
             other => Err(tr_fmt!("{} is not a number", other.text())),
         }

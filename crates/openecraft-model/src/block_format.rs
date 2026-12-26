@@ -708,6 +708,19 @@ pub fn compute(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Computed 
     }
 }
 
+/// The text of a block property with its parts (a look, links, columns), when its format gives
+/// some and no value of its own wins over it. Every reader but a drawing takes the plain text.
+pub fn parts(prj: &Project, obj: &Object, key: &str) -> Option<format_lang::Rich> {
+    let d = properties::def(prj, key).filter(|d| !d.format.is_empty())?;
+    if !program(&d.format.text, &d.format.bindings).is_ok_and(|p| p.gives_parts()) || properties::block_own(prj, obj, d, key).is_some() {
+        return None;
+    }
+    match compute(prj, obj, d, key).value {
+        Value::Rich(r) => Some(r),
+        _ => None,
+    }
+}
+
 /// The values of the rows an analysis gives ([`Object::Derived`]); a report run passes them in.
 pub trait Derived {
     /// The value of the property `name`, one of [`DerivedKind::names`], of the row `row`; none when the run has no such row.
@@ -736,7 +749,7 @@ pub fn evaluate_at(prj: &Project, obj: &Object, element: &Node, text: &str) -> R
 pub fn elements(prj: &Project, obj: &Object, text: &str) -> Result<Vec<Node>, String> {
     let expr = parse(text).map_err(|e| describe(text, &e))?;
     let (_guard, budget) = enter(None, format_lang::depth(&expr))?;
-    let mut reader = Reader { prj, obj, at: None, derived: None, bindings: &[], reads: Vec::new(), deps: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new() };
+    let mut reader = Reader { prj, obj, at: None, derived: None, bindings: &[], reads: Vec::new(), deps: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new(), linking: false };
     let found = format_lang::members(&expr, &mut reader, budget)?.ok_or_else(|| tr_fmt!("{} does not lead to a set of objects", text))?;
     Ok(found.iter().filter_map(|e| reader.nodes.get(e.0 as usize).cloned()).collect())
 }
@@ -746,7 +759,7 @@ fn run(prj: &Project, derived: Option<&dyn Derived>, obj: &Object, at: Option<&N
         Ok(g) => g,
         Err(message) => return failed(message),
     };
-    let mut reader = Reader { prj, obj, at, derived, bindings, reads: Vec::new(), deps: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new() };
+    let mut reader = Reader { prj, obj, at, derived, bindings, reads: Vec::new(), deps: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new(), linking: false };
     let outcome = program.run(&mut reader, budget);
     let mut value = outcome.value;
     // A nested evaluation runs out of what is left of the whole budget: say so in its terms.
@@ -829,6 +842,8 @@ pub struct Reader<'a> {
     /// The places of sets the evaluator holds a handle of (its index), and the handle of each by its text.
     pub nodes: Vec<Node>,
     pub handles: HashMap<String, u32>,
+    /// The names asked for are the target of a link ([`Resolve::linking`]).
+    pub linking: bool,
 }
 
 impl<'a> Reader<'a> {
@@ -922,7 +937,7 @@ impl<'a> Reader<'a> {
         if set_hop {
             self.depend(Dep::Hop(node.clone(), first.name.clone()));
         }
-        let set_first = set_hop && path::hop(prj, node, &first.name).is_some();
+        let set_first = (set_hop || (relations && self.linking && steps.len() == 1)) && path::hop(prj, node, &first.name).is_some();
         if !set_first {
             // Also when it has none: one set later changes the value.
             if steps.len() == 1 && !matches!(node, Node::Object(_)) {
@@ -1078,6 +1093,14 @@ impl Resolve for Reader<'_> {
             Found::Value(v) => Ok(v),
             Found::Nodes(nodes) => Ok(self.names_of(&nodes)),
         }
+    }
+
+    fn linking(&mut self, on: bool) {
+        self.linking = on;
+    }
+
+    fn reference(&mut self, at: Elem) -> Option<String> {
+        self.nodes.get(at.0 as usize).and_then(crate::props::parts::element)
     }
 
     fn replacement(&mut self, table: &str, key: &str) -> Result<Option<String>, ResolveError> {

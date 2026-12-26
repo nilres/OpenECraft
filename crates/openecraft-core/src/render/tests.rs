@@ -276,7 +276,7 @@ fn live_reference_rows_flow_and_keep_page_links_under_every_symbol_transform() {
     for rot in 0..4 { for mirror in [false,true] {
         let mut s = SymbolInst {pos:p(40.,40.),rot,mirror,function_text:"Header".into(),..Default::default()};
         let mut draw = Rec::default();
-        draw_property_block(&mut draw,&block,&s,Ink::Line,&|_|String::new(),&refs,None);
+        draw_property_block(&mut draw,&block,&s,Ink::Line,&|_|String::new().into(),&refs,None);
         assert_eq!(draw.styled.iter().map(|(_,t,_)|t.as_str()).collect::<Vec<_>>(),["Header","/11.4","/12.2","Tail"]);
         assert_eq!(draw.page_links.iter().map(|(_,_,page)|*page).collect::<Vec<_>>(),[0,1]);
         assert_eq!(draw.link_symbols,[11,12]);
@@ -286,10 +286,37 @@ fn live_reference_rows_flow_and_keep_page_links_under_every_symbol_transform() {
         }
         s.function_text.clear();
         let mut short = Rec::default();
-        draw_property_block(&mut short,&block,&s,Ink::Line,&|_|String::new(),&refs,None);
+        draw_property_block(&mut short,&block,&s,Ink::Line,&|_|String::new().into(),&refs,None);
         assert_eq!(short.styled.len(),3);
         assert_eq!(short.styled[0].0,s.pos+block.row_pos(0,3).transform(rot,mirror));
     }}
+}
+
+#[test]
+fn the_rows_of_a_property_block_are_one_grid_with_links() {
+    use crate::format_lang::{Align, Rich, Tab};
+    use crate::symbols::{BlockAlign,PropertyBlock};
+    let block = PropertyBlock { rows: vec![BlockRow::Text("Head".into()), BlockRow::Property("a".into()), BlockRow::Property("b".into())],
+        pos: p(2., 3.), step: p(0., 3.), size: 2., anchor: Anchor::Left, angle: 0., align: BlockAlign::Start, color: None };
+    let row = |first: &str, element: &str| {
+        let link = Some(Link::Element(element.into()));
+        let column = Tab { gap: 5., at: None, align: Align::Left };
+        let parts = Rich { runs: vec![Run { text: first.into(), ..Run::default() }, Run { text: " ".into(), tab: Some(column), ..Run::default() }, Run { text: "x".into(), link, ..Run::default() }] };
+        Shown { text: parts.text(), parts: Some(parts), targets: vec![("function:7".into(), (3, 7))] }
+    };
+    let property = |key: &str| if key == "a" { row("I0.0", "function:7") } else { row("I0.10 long", "function:8") };
+    for rot in 0..4 {
+        let s = SymbolInst { pos: p(40., 40.), rot, ..Default::default() };
+        let mut draw = Rec::default();
+        draw_property_block(&mut draw, &block, &s, Ink::Line, &property, &[], None);
+        let at = |t: &str| draw.styled.iter().filter(|(_, shown, _)| shown == t).map(|(q, _, _)| *q).collect::<Vec<_>>();
+        assert_eq!((at("Head").len(), at("I0.0").len(), at("I0.10 long").len()), (1, 1, 1));
+        // The second column of both rows is as far from their own starts.
+        let far = |first: &str| at("x").into_iter().map(|q| q.dist(at(first)[0])).fold(f32::MAX, f32::min);
+        assert!((far("I0.0") - far("I0.10 long")).abs() < 1e-3);
+        // An element without a place on a page has no link.
+        assert_eq!((draw.link_symbols.as_slice(), draw.page_links.len(), draw.page_links[0].2), ([7u64].as_slice(), 1, 3));
+    }
 }
 
 #[test]

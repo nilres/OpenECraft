@@ -660,3 +660,53 @@ fn the_bounds_of_all_texts_come_from_one_layout() {
     }
     assert!(all[0].max.x - all[0].min.x > 5.0);
 }
+
+/// The symbol with a block property of this format, placed with these settings.
+fn with_parts(format: &str, f: impl FnOnce(&mut PlacedProp)) -> Project {
+    use openecraft_core::model::properties::{FormatDef, Group};
+    let mut prj = project(vec![placed(|pp| {
+        pp.key = "user.rich".into();
+        f(pp);
+    })]);
+    let format = FormatDef { text: format.into(), ..Default::default() };
+    properties::define(&mut prj, PropDef { key: "user.rich".into(), name: "Rich".into(), class: ObjectClass::Function, group: Group::User, format, ..Default::default() }).unwrap();
+    prj
+}
+
+#[test]
+fn the_parts_of_a_text_are_drawn_in_their_look() {
+    let prj = with_parts("\"zz1 \" & style(\"zz2\", bold: true, bigger: 0.5, color: \"#c00000\") & link(\"zz3\", \"https://example.com\")", |_| {});
+    let drawn = texts(&prj, "zz");
+    assert_eq!(drawn.len(), 3, "{drawn:?}");
+    assert!(drawn[0].contains("x=\"30.00\"") && !drawn[0].contains("bold"));
+    assert!(drawn[1].contains("font-weight=\"bold\"") && drawn[1].contains("fill=\"#c00000\""), "{drawn:?}");
+    let attribute = |t: &str, name: &str| -> f32 { t.split(&format!(" {name}=\"")).nth(1).unwrap().split('"').next().unwrap().parse().unwrap() };
+    // 0.5 mm on 2 mm, on the same base line.
+    assert!((attribute(&drawn[1], "font-size") / attribute(&drawn[0], "font-size") - 1.25).abs() < 0.01);
+    assert!((attribute(&drawn[1], "y") - attribute(&drawn[0], "y")).abs() < 0.02);
+    let svg = openecraft_core::svg::page_svg_with(&prj, &openecraft_core::analysis::Analysis::build(&prj), 0);
+    assert!(svg.contains("<a href=\"https://example.com\">"));
+}
+
+#[test]
+fn columns_are_one_grid_and_make_the_box() {
+    let prj = with_parts("join(\"\\n\", \"zz1\" & tab(5) & \"zz2\", \"zz1 longer\" & tab(5) & \"zz2 longer\")", |_| {});
+    let x: Vec<String> = texts(&prj, "zz2").iter().map(|t| t.split("x=\"").nth(1).unwrap().split('"').next().unwrap().to_string()).collect();
+    assert_eq!((x.len(), &x[0]), (2, &x[1]));
+    let placed = laid_out(&prj);
+    let widest = placed[0].bounds.max.x - placed[0].bounds.min.x;
+    let half = openecraft_core::text::drawn_width("zz1 longer", placed[0].style.size, false);
+    assert!(widest > 2.0 * half, "{widest} {half}");
+}
+
+#[test]
+fn a_text_with_parts_shrinks_and_wraps_with_them() {
+    let format = "\"zz1 \" & style(\"zz2 zz2\", bold: true, bigger: 1) & \" zz3\"";
+    let prj = with_parts(format, |pp| (pp.fit.width, pp.fit.shrink) = (6.0, true));
+    assert!(laid_out(&prj)[0].style.size < 1.9);
+    assert_eq!(texts(&prj, "zz").len(), 3);
+    let prj = with_parts(format, |pp| pp.fit.width = 8.0);
+    let drawn = texts(&prj, "zz");
+    assert!(laid_out(&prj)[0].lines.len() > 1);
+    assert!(drawn.iter().any(|t| t.contains("bold")) && drawn.iter().any(|t| !t.contains("bold")), "{drawn:?}");
+}

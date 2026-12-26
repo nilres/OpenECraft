@@ -4,7 +4,7 @@
 
 use super::functions::{find, free, function, Function};
 use super::parse::{Arg, Arm, Bin, Expr, Kind, Pattern, Seg, Un};
-use super::sets;
+use super::{rich, sets};
 use super::value::{number_text, Value};
 use openecraft_i18n::tr_fmt;
 use std::cmp::Ordering;
@@ -75,6 +75,16 @@ pub trait Resolve {
     /// the text that names it.
     fn value_at(&mut self, _at: Elem, _steps: &[Step]) -> Result<Value, ResolveError> {
         Err(ResolveError::Unknown)
+    }
+
+    /// Whether the names [`Resolve::members`] is asked for are the target of a link: a relation
+    /// then wins over a property of the same name (`page` is the page, not its name).
+    fn linking(&mut self, _on: bool) {}
+
+    /// The element as the model writes it down, for a link that leads to it; `None`: a link
+    /// cannot lead there.
+    fn reference(&mut self, _at: Elem) -> Option<String> {
+        None
     }
 
     /// The text a replacement table of the model gives a key (`replace(value, "table")`):
@@ -385,7 +395,7 @@ impl Eval<'_> {
     }
 
     pub(super) fn join_text(&mut self, l: &Value, r: &Value) -> Res {
-        self.take(Value::Text(l.text() + &r.text()))
+        self.take(rich::concat(vec![l.clone(), r.clone()]))
     }
 
     fn binary(&mut self, op: Bin, a: &Expr, b: &Expr) -> Res {
@@ -458,7 +468,7 @@ impl Eval<'_> {
     }
 
     fn call_unsized(&mut self, name: &str, args: &[Arg]) -> Res {
-        if name != "sep" && args.iter().any(|a| a.name.is_some()) {
+        if name != "sep" && !(rich::takes_names(name) && !self.options.numeric_bool) && args.iter().any(|a| a.name.is_some()) {
             return Err(Fail::Error(tr_fmt!("{} takes no named values", name)));
         }
         match name {
@@ -504,6 +514,10 @@ impl Eval<'_> {
                     grow(&mut held, weight_of(&v))?;
                     values.push(v);
                 }
+                if rich::takes_names(name) && !self.options.numeric_bool {
+                    let names: Vec<_> = args.iter().map(|a| a.name.clone()).collect();
+                    return rich::call(self, name, &names, values);
+                }
                 self.apply(name, &values)
             }
         }
@@ -515,8 +529,8 @@ impl Eval<'_> {
     /// 1 each) is shown; otherwise it does nothing and the plain separator stays.
     fn join(&mut self, args: &[Arg]) -> Res {
         arity("join", !args.is_empty())?;
-        let separator = self.eval(&args[0].value)?.text();
-        let mut held = separator.len();
+        let separator = rich::as_text(self.eval(&args[0].value)?);
+        let mut held = weight_of(&separator);
         let mut items = Vec::new();
         for a in &args[1..] {
             self.tick()?;
@@ -524,29 +538,29 @@ impl Eval<'_> {
                 Kind::Call(name, parts) if name == "sep" => {
                     let item = self.separator(parts)?;
                     if let Item::Separator { text, .. } = &item {
-                        grow(&mut held, text.len() + 1)?;
+                        grow(&mut held, weight_of(text) + 1)?;
                     }
                     items.push(item);
                 }
                 _ => match self.eval(&a.value)? {
                     Value::List(list) => {
                         for v in list {
-                            let text = v.text();
-                            grow(&mut held, text.len() + 1)?;
+                            let text = rich::as_text(v);
+                            grow(&mut held, weight_of(&text) + 1)?;
                             items.push(Item::Value(text));
                         }
                     }
                     v => {
-                        let text = v.text();
-                        grow(&mut held, text.len() + 1)?;
+                        let text = rich::as_text(v);
+                        grow(&mut held, weight_of(&text) + 1)?;
                         items.push(Item::Value(text));
                     }
                 },
             }
         }
         // The separator may stand between any two of the values.
-        grow(&mut held, separator.len().saturating_mul(items.len()))?;
-        Ok(Value::Text(assemble(&separator, &items)))
+        grow(&mut held, weight_of(&separator).saturating_mul(items.len()))?;
+        Ok(assemble(&separator, &items))
     }
 
     fn separator(&mut self, parts: &[Arg]) -> Result<Item, Fail> {
@@ -555,7 +569,7 @@ impl Eval<'_> {
         for p in parts {
             let v = self.eval(&p.value)?;
             match p.name.as_deref() {
-                None if text.is_none() => text = Some(v.text()),
+                None if text.is_none() => text = Some(rich::as_text(v)),
                 Some("before") => before = v.num()?.max(0.0) as usize,
                 Some("after") => after = v.num()?.max(0.0) as usize,
                 _ => return Err(Fail::Error(tr_fmt!("Wrong number of values for {}", "sep"))),
@@ -566,23 +580,28 @@ impl Eval<'_> {
     }
 }
 
+/// The texts of a `join` ([`rich::as_text`]).
 pub(super) enum Item {
-    Value(String),
-    Separator { text: String, before: usize, after: usize },
+    Value(Value),
+    Separator { text: Value, before: usize, after: usize },
 }
 
-pub(super) fn assemble(default: &str, items: &[Item]) -> String {
+pub(super) fn assemble(default: &Value, items: &[Item]) -> Value {
     let shown = |i: &Item| matches!(i, Item::Value(t) if !t.is_empty());
-    let mut out = String::new();
-    let (mut any, mut replaced, mut pending) = (false, false, String::new());
+    let mut out: Vec<Value> = Vec::new();
+    let (mut replaced, mut pending) = (false, Vec::new());
     for (at, item) in items.iter().enumerate() {
         match item {
             Item::Value(t) if !t.is_empty() => {
-                if any {
-                    out.push_str(if replaced { &pending } else { default });
+                if !out.is_empty() {
+                    if replaced {
+                        out.append(&mut pending);
+                    } else {
+                        out.push(default.clone());
+                    }
                 }
-                out.push_str(t);
-                (any, replaced) = (true, false);
+                out.push(t.clone());
+                replaced = false;
                 pending.clear();
             }
             Item::Value(_) => {}
@@ -594,12 +613,12 @@ pub(super) fn assemble(default: &str, items: &[Item]) -> String {
                 let after_shown = values(&mut items[at + 1..].iter(), *after);
                 if before_shown && after_shown {
                     replaced = true;
-                    pending.push_str(text);
+                    pending.push(text.clone());
                 }
             }
         }
     }
-    out
+    rich::concat(out)
 }
 
 /// The weight of a value (see [`MAX_SIZE`]); counting stops once it is over the limit.
@@ -609,6 +628,7 @@ fn weight(v: &Value, mut left: usize) -> Result<usize, ()> {
     while let Some(v) = stack.pop() {
         let w = match v {
             Value::Text(t) | Value::Error(t) => t.len(),
+            Value::Rich(r) => r.weight(),
             Value::List(items) => {
                 stack.extend(items);
                 1
@@ -624,6 +644,7 @@ fn weight(v: &Value, mut left: usize) -> Result<usize, ()> {
 pub(super) fn weight_of(v: &Value) -> usize {
     match v {
         Value::Text(t) | Value::Error(t) => t.len(),
+        Value::Rich(r) => r.weight(),
         Value::List(_) => weight(v, usize::MAX).map_or(usize::MAX, |left| usize::MAX - left),
         _ => 1,
     }
@@ -799,7 +820,7 @@ pub(super) const CORE: &[Function] = &[
 
 /// The functions that take their values as expressions and evaluate what they need.
 pub const LAZY_FUNCTIONS: &[&str] = &[
-    "coalesce", "default", "if", "join", "on_error", "sep", "filter", "map", "sort", "distinct", "first", "last", "nth", "any", "all", "none",
+    "coalesce", "default", "if", "join", "on_error", "sep", "filter", "map", "sort", "distinct", "first", "last", "nth", "any", "all", "none", "link", "style", "tab",
 ];
 
 /// `round(x, digits)`: half away from zero, in the unit of a quantity.

@@ -3835,9 +3835,11 @@ yellow	gelb	jaune	amarillo
 {} is no 19-inch part ({} mm wide)	{} ist kein 19-Zoll-Teil ({} mm breit)	{} n'est pas une pièce 19 pouces ({} mm de large)	{} no es una pieza de 19 pulgadas ({} mm de ancho)
 {} is no ID of this project	{} ist keine ID dieses Projekts	{} n'est pas un ID de ce projet	{} no es un ID de este proyecto
 {} is no ID: an ID is a whole number of a client and a counter	{} ist keine ID: Eine ID ist eine ganze Zahl aus Client und Zähler	{} n'est pas un ID : un ID est un nombre entier formé d'un client et d'un compteur	{} no es un ID: un ID es un número entero formado por un cliente y un contador
+{} is no alignment: left, center or right	{} ist keine Ausrichtung: left, center oder right	{} n'est pas un alignement : left, center ou right	{} no es una alineación: left, center o right
 {} is no cabinet: only cabinets have a form of internal separation	{} ist kein Schaltschrank: Nur Schaltschränke haben eine Form der inneren Unterteilung	{} n’est pas une armoire : seules les armoires ont une forme de séparation interne	{} no es un armario: solo los armarios tienen una forma de separación interna
 {} is no cabinet: only cabinets have mounting planes	{} ist kein Schaltschrank: Nur Schaltschränke haben Montageebenen	{} n'est pas une armoire : seules les armoires ont des plans de montage	{} no es un armario: solo los armarios tienen planos de montaje
 {} is no cable: only cables have a sheath	{} ist kein Kabel: Nur Kabel haben einen Mantel	{} n'est pas un câble : seuls les câbles ont une gaine	{} no es un cable: solo los cables tienen cubierta
+{} is no color, like #c00000	{} ist keine Farbe wie #c00000	{} n'est pas une couleur comme #c00000	{} no es un color como #c00000
 {} is no input of the symbol	{} ist keine Eingabe des Symbols	{} n'est pas une entrée du symbole	{} no es una entrada del símbolo
 {} is no key of a shipped symbol: lowercase letters, digits and _	{} ist kein Schlüssel eines mitgelieferten Symbols: Kleinbuchstaben, Ziffern und _	{} n'est pas une clé de symbole livré : lettres minuscules, chiffres et _	{} no es una clave de símbolo incluido: letras minúsculas, dígitos y _
 {} is no library item of the sync that can be taken (names are <kind>:<key>, as the dry run lists them)	{} ist kein Bibliothekselement des Abgleichs, das übernommen werden kann (Namen sind <kind>:<key>, wie der Probelauf sie auflistet)	{} n'est pas un élément de bibliothèque de la synchronisation pouvant être repris (les noms sont <kind>:<key>, tels que l'essai à blanc les liste)	{} no es un elemento de biblioteca de la sincronización que se pueda tomar (los nombres son <kind>:<key>, como los lista la prueba)
@@ -3848,6 +3850,7 @@ yellow	gelb	jaune	amarillo
 {} is no protective device of a final circuit in the schematic	{} ist kein Schutzorgan eines Endstromkreises im Schaltplan	{} n'est pas un appareil de protection d'un circuit terminal du schéma	{} no es un dispositivo de protección de un circuito final del esquema
 {} is no socket outlet, switch, light or heating element	{} ist weder Steckdose noch Schalter, Leuchte oder Heizelement	{} n'est ni une prise, ni un interrupteur, ni un luminaire, ni un élément chauffant	{} no es una toma de corriente, un interruptor, una luminaria ni un elemento calefactor
 {} is no socket outlet, switch, light or heating element of circuit {}	{} ist keine Steckdose, kein Schalter, keine Leuchte und kein Heizelement des Stromkreises {}	{} n'est ni une prise, ni un interrupteur, ni un luminaire, ni un élément chauffant du circuit {}	{} no es una toma de corriente, un interruptor, una luminaria ni un elemento calefactor del circuito {}
+{} is no target of a link: an object or a web address	{} ist kein Ziel eines Links: ein Objekt oder eine Webadresse	{} n'est pas la cible d'un lien : un objet ou une adresse web	{} no es el destino de un enlace: un objeto o una dirección web
 {} is no valid library item of the kind {}: it was not applied	{} ist kein gültiges Bibliothekselement der Art {}: Es wurde nicht übernommen	{} n'est pas un élément de bibliothèque valide du type {} : il n'a pas été appliqué	{} no es un elemento de biblioteca válido del tipo {}: no se aplicó
 {} is no valid name: letters, digits and _, not starting with a digit	{} ist kein gültiger Name: Buchstaben, Ziffern und _, nicht mit einer Ziffer am Anfang	{} n'est pas un nom valide : lettres, chiffres et _, sans chiffre au début	{} no es un nombre válido: letras, dígitos y _, sin empezar por un dígito
 {} is not a PNG, JPEG or SVG image	{} ist kein PNG-, JPEG- oder SVG-Bild	{} n'est pas une image PNG, JPEG ou SVG	{} no es una imagen PNG, JPEG o SVG
@@ -3964,6 +3967,7 @@ yellow	gelb	jaune	amarillo
 {} takes a whole number from {} to {}	{} nimmt eine ganze Zahl von {} bis {}	{} prend un nombre entier de {} à {}	{} admite un número entero de {} a {}
 {} takes a whole number of 0 or more	{} nimmt eine ganze Zahl ab 0	{} prend un nombre entier de 0 ou plus	{} admite un número entero de 0 o más
 {} takes no named values	{} nimmt keine benannten Werte	{} ne prend pas de valeurs nommées	{} no admite valores con nombre
+{} takes no value named {}	{} nimmt keinen Wert mit dem Namen {}	{} ne prend pas de valeur nommée {}	{} no admite ningún valor llamado {}
 {} takes one of: {}	{} nimmt einen dieser Werte: {}	{} prend l'une de ces valeurs : {}	{} admite uno de estos valores: {}
 {} takes true or false	{} nimmt true oder false	{} prend true ou false	{} admite true o false
 {} takes {} values	{} nimmt {} Werte an	{} prend {} valeurs	{} admite {} valores

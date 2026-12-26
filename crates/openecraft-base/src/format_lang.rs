@@ -33,6 +33,7 @@ mod parse;
 mod print;
 mod regex;
 mod replace;
+mod rich;
 mod sets;
 mod value;
 
@@ -47,6 +48,7 @@ pub use parse::{parse, parse_dialect, Arg, Arm, Bin, Expr, Kind, Pattern, Seg, U
 pub use print::print;
 pub use regex::{matches_whole, MAX_PATTERN};
 pub use replace::replacement_tables;
+pub use rich::{Align, Link, Look, Rich, Run, Tab};
 pub use value::{civil_from_days, date_text, days_from_civil, number_text, Value};
 
 /// The version of the language; stored formats say which one they were written for, so
@@ -78,35 +80,37 @@ pub fn renamed(source: &str, from: &str, to: &str) -> String {
     out
 }
 
+/// The expressions an expression is made of.
+fn children(e: &Expr) -> Vec<&Expr> {
+    match &e.kind {
+        Kind::Num(_) | Kind::Quantity(..) | Kind::Text(_) | Kind::Bool(_) | Kind::Empty => Vec::new(),
+        Kind::Path(segs) => segs.iter().filter_map(|s| s.index.as_deref()).collect(),
+        Kind::List(items) => items.iter().collect(),
+        Kind::Unary(_, x) => vec![x],
+        Kind::Binary(_, a, b) | Kind::In(a, b) | Kind::Let(_, a, b) => vec![a, b],
+        Kind::Between(a, b, c) => vec![a, b, c],
+        Kind::Call(_, args) => args.iter().map(|a| &a.value).collect(),
+        Kind::If(c, t, o) => [Some(&**c), Some(&**t), o.as_deref()].into_iter().flatten().collect(),
+        Kind::Match(v, arms) => {
+            let mut out = vec![&**v];
+            for arm in arms {
+                out.push(&arm.body);
+                for p in &arm.patterns {
+                    match p {
+                        Pattern::Any => {}
+                        Pattern::Value(x) | Pattern::Cmp(_, x) => out.push(x),
+                        Pattern::Range(a, b) => out.extend([a, b]),
+                    }
+                }
+            }
+            out
+        }
+    }
+}
+
 /// The depth of a tree, counted without recursion: the levels of the evaluator's own
 /// recursion one evaluation of it nests (at most [`MAX_DEPTH`] for a parsed format).
 pub fn depth(expr: &Expr) -> usize {
-    fn children(e: &Expr) -> Vec<&Expr> {
-        match &e.kind {
-            Kind::Num(_) | Kind::Quantity(..) | Kind::Text(_) | Kind::Bool(_) | Kind::Empty => Vec::new(),
-            Kind::Path(segs) => segs.iter().filter_map(|s| s.index.as_deref()).collect(),
-            Kind::List(items) => items.iter().collect(),
-            Kind::Unary(_, x) => vec![x],
-            Kind::Binary(_, a, b) | Kind::In(a, b) | Kind::Let(_, a, b) => vec![a, b],
-            Kind::Between(a, b, c) => vec![a, b, c],
-            Kind::Call(_, args) => args.iter().map(|a| &a.value).collect(),
-            Kind::If(c, t, o) => [Some(&**c), Some(&**t), o.as_deref()].into_iter().flatten().collect(),
-            Kind::Match(v, arms) => {
-                let mut out = vec![&**v];
-                for arm in arms {
-                    out.push(&arm.body);
-                    for p in &arm.patterns {
-                        match p {
-                            Pattern::Any => {}
-                            Pattern::Value(x) | Pattern::Cmp(_, x) => out.push(x),
-                            Pattern::Range(a, b) => out.extend([a, b]),
-                        }
-                    }
-                }
-                out
-            }
-        }
-    }
     let (mut deepest, mut stack) = (0, vec![(expr, 1)]);
     while let Some((e, d)) = stack.pop() {
         deepest = deepest.max(d);

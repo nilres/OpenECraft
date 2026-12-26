@@ -456,7 +456,7 @@ pub fn hop(prj: &Project, node: &Node, name: &str) -> Option<Hopped> {
             let first = function_symbols(prj, tag).into_iter().next();
             Some(Hopped { nodes: first.and_then(|n| if let Node::Object(Object::Function(id)) = n { page_of(prj, id).into_iter().next() } else { None }).into_iter().collect(), set: false })
         }
-        (Node::Object(Object::Page(_)), "page") => one(node.clone()),
+        (Node::Object(Object::Page(_)), "page") | (Node::Object(Object::Function(_)), "function") => one(node.clone()),
         (Node::Pin { symbol, .. }, "function") => one(Node::Object(Object::Function(*symbol))),
         (Node::Pin { symbol, .. }, "device") => one(Node::Object(Hop::Device.apply(prj, &Object::Function(*symbol)))),
         (Node::Pin { symbol, .. }, "page") => Some(Hopped { nodes: page_of(prj, *symbol), set: false }),

@@ -1,6 +1,7 @@
 //! Backend independent page rendering. The same code draws to the egui canvas and
 //! to SVG export, so what you see is what you print.
 
+use crate::format_lang::{Link, Run};
 use crate::panel::EnclosureExt;
 use crate::panel::PanelItemExt;
 use openecraft_i18n::{tr, tr_fmt};
@@ -13,6 +14,7 @@ use crate::panel::{self, Enclosure, Face, ItemKind, PanelItem};
 use crate::parts::{Model2d, Prim2d};
 use crate::parts::{self, FnKind};
 use crate::analysis::Analysis;
+use crate::props::parts::{self as text_parts, Shown};
 use crate::{graphics, references, structure, text, wirenum};
 use crate::symbols::{Anchor, BlockRow, ContactKind, FieldKind, Func, PictureSource, Prim, SymbolDef, SymbolRef};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
@@ -810,8 +812,8 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
         s.tag.clone()
     };
     let reference_lines = if xrefs && references::has_field(def, s) { references::shown(prj, idx, page_i, def, s) } else { Vec::new() };
-    let property = |key: &str| if key == references::PROPERTY { references::text(&reference_lines) }
-        else { crate::props::symbol_property_text(prj, page_i, s, key) };
+    let property = |key: &str| if key == references::PROPERTY { references::text(&reference_lines).into() }
+        else { crate::props::symbol_property_shown(prj, page_i, s, key) };
     let picture = |source| part_picture::of(prj, s, source);
     d.begin_symbol(def, s);
     if tag != s.tag || s.is_placement() {
@@ -856,7 +858,7 @@ pub fn symbol_targets(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef
 
 /// Draws only the symbol graphics (used for canvas, ghost and library previews).
 pub fn draw_symbol(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: Ink) {
-    draw_symbol_resolved(d, def, s, ink, (&|key| s.values.get(key).cloned().unwrap_or_default(), &[], None, None));
+    draw_symbol_resolved(d, def, s, ink, (&|key| s.values.get(key).cloned().unwrap_or_default().into(), &[], None, None));
 }
 
 /// The pictures of the parts of a placed symbol ([`Prim::PartPicture`]); none where no
@@ -866,7 +868,7 @@ type Pictures<'a> = Option<&'a dyn Fn(PictureSource) -> Option<crate::document::
 /// What the fields of a placed symbol show: its properties, its cross references, the
 /// pictures of its parts and the notation its tag fields are shown in (the tag of the
 /// instance stays in the default notation, which the fields parse).
-type Resolve<'a> = (&'a dyn Fn(&str) -> String, &'a [references::Reference], Pictures<'a>, Option<&'a crate::structure::notation::Notation>);
+type Resolve<'a> = (&'a dyn Fn(&str) -> Shown, &'a [references::Reference], Pictures<'a>, Option<&'a crate::structure::notation::Notation>);
 
 fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: Ink, resolve: Resolve) {
     // A device box drawn to its size.
@@ -898,7 +900,7 @@ fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: 
 
 /// Symbol graphics placed like the instance `s` (also used by the symbol editor).
 pub fn draw_prims(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: Ink) {
-    draw_prims_resolved(d, prims, s, ink, (&|key| s.values.get(key).cloned().unwrap_or_default(), &[], None, None), true);
+    draw_prims_resolved(d, prims, s, ink, (&|key| s.values.get(key).cloned().unwrap_or_default().into(), &[], None, None), true);
 }
 
 /// The text of a field; the tag fields parse the stored tag and show it in `notation`.
@@ -1054,16 +1056,26 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
     }
 }
 
-fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, s: &SymbolInst, ink: Ink, property: &dyn Fn(&str) -> String, refs: &[references::Reference], notation: Option<&crate::structure::notation::Notation>) {
+fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, s: &SymbolInst, ink: Ink, property: &dyn Fn(&str) -> Shown, refs: &[references::Reference], notation: Option<&crate::structure::notation::Notation>) {
     // Text, page and symbol of a cross reference, field.
     let mut lines: Vec<(String, Option<LinkTarget>, Option<String>)> = Vec::new();
+    // The parts of the lines that have some, common to all rows: their columns are one grid.
+    let mut parts: BTreeMap<usize, Vec<Run>> = BTreeMap::new();
+    let mut targets = Vec::new();
     for row in &block.rows {
         if matches!(row, BlockRow::Property(key) if key == references::PROPERTY) {
             lines.extend(refs.iter().map(|r| (r.text.clone(), r.page.map(|page| (page, r.sym_id)), None)));
             continue;
         }
         let (value, field) = match row {
-            BlockRow::Property(key) => (property(key), Some(key.clone())),
+            BlockRow::Property(key) => {
+                let shown = property(key);
+                if let Some(rich) = shown.parts.and_then(|r| r.split(&shown.text.split('\n').map(|l| l.trim_end_matches('\r')).collect::<Vec<_>>())) {
+                    parts.extend((lines.len()..).zip(rich));
+                    targets.extend(shown.targets);
+                }
+                (shown.text, Some(key.clone()))
+            }
             BlockRow::Field(kind) => (field_text(s, *kind, notation), Some(field_name(*kind))),
             BlockRow::Text(text) => (text.clone(), None),
         };
@@ -1072,7 +1084,18 @@ fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, 
     let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
     let pen = if matches!(ink, Ink::Line | Ink::Frame) { block.color.map(Ink::Color).unwrap_or(text_ink) } else { ink };
     let style = TextStyle::plain(block.size, block.anchor, VAnchor::Middle);
+    if !parts.is_empty() {
+        let actual = symbol_text_style(s, style, block.angle);
+        let at: Vec<P> = parts.keys().map(|i| s.pos + block.row_pos(*i, lines.len()).transform(s.rot, s.mirror)).collect();
+        let runs: Vec<Vec<Run>> = parts.values().cloned().collect();
+        let ink_of = |own: Option<[u8; 3]>| own.filter(|_| matches!(ink, Ink::Line | Ink::Frame)).map_or(pen, Ink::Color);
+        let fields: Vec<&str> = parts.keys().map(|i| lines[*i].2.as_deref().unwrap_or_default()).collect();
+        draw_text_parts(d, &at, &fields, &runs, &actual, &ink_of, &|e| targets.iter().find(|(known, _)| known == e).map(|(_, place)| *place));
+    }
     for (i, (line, target, field)) in lines.iter().enumerate() {
+        if parts.contains_key(&i) {
+            continue;
+        }
         let pos = block.row_pos(i, lines.len());
         d.field(field.as_deref());
         draw_symbol_text(d, s, pos, line, &style, Some(block.angle), pen, &R::nothing);
@@ -1974,7 +1997,8 @@ fn draw_placed_prop(d: &mut dyn Draw, prj: &Project, export: bool, def: &SymbolD
     }
     let layer = Some(pp.text.layer.as_str()).filter(|l| !l.is_empty());
     d.layer(layer);
-    let ink = text_ink_on(prj, &pp.text.layer, pp.text.color, ink, export);
+    let base = ink;
+    let ink = text_ink_on(prj, &pp.text.layer, pp.text.color, base, export);
     if pp.text_box.fill {
         d.poly(&pl.corners, true, 0.0, Ink::Paper, true);
     }
@@ -1986,10 +2010,53 @@ fn draw_placed_prop(d: &mut dyn Draw, prj: &Project, export: bool, def: &SymbolD
             d.line(a, b, SYMBOL_W * 0.5, Ink::Line, false);
         }
     }
-    for (q, line) in &pl.lines {
-        d.styled_text(*q, line, &pl.style, ink);
+    match &pl.parts {
+        Some(parts) => {
+            let ink_of = |own: Option<[u8; 3]>| own.map_or(ink, |c| text_ink_on(prj, &pp.text.layer, Some(c), base, export));
+            let at: Vec<P> = pl.lines.iter().map(|(q, _)| *q).collect();
+            draw_text_parts(d, &at, &[], parts, &pl.style, &ink_of, &|e| text_parts::target(prj, e));
+        }
+        None => {
+            for (q, line) in &pl.lines {
+                d.styled_text(*q, line, &pl.style, ink);
+            }
+        }
     }
     d.layer(None);
+}
+
+/// The lines of a text with parts, each at its anchor point (`at`): every part in its look
+/// at its place, with the area of a link over it. `fields` are the fields of the lines, if they
+/// have their own, and `target` finds the place of an element.
+#[allow(clippy::too_many_arguments)]
+fn draw_text_parts(d: &mut dyn Draw, at: &[P], fields: &[&str], lines: &[Vec<Run>], style: &TextStyle, ink: &dyn Fn(Option<[u8; 3]>) -> Ink, target: &dyn Fn(&str) -> Option<(usize, u64)>) {
+    let placed = text_parts::place(lines, style, &|t, st| text_parts::drawn(d, t, st));
+    for (i, (q, pieces)) in at.iter().zip(placed).enumerate() {
+        if let Some(name) = fields.get(i) {
+            d.field(Some(name));
+        }
+        for piece in pieces {
+            d.styled_text(*q + text::rotate(piece.at, style.angle), &piece.text, &piece.style, ink(piece.color));
+            let Some(link) = piece.link.as_ref().filter(|_| d.links()) else { continue };
+            let half = 0.7 * piece.style.size;
+            let mut area = R::nothing();
+            for c in [p(0.0, -half), p(piece.width, -half), p(piece.width, half), p(0.0, half)] {
+                area.extend(*q + text::rotate(piece.at + c, style.angle));
+            }
+            match link {
+                Link::Url(url) => d.link_url(area.min, area.max, url),
+                Link::Element(e) => {
+                    if let Some((page, id)) = target(e) {
+                        d.link_symbol(id);
+                        d.link(area.min, area.max, page);
+                    }
+                }
+            }
+        }
+        if !fields.is_empty() {
+            d.field(None);
+        }
+    }
 }
 
 /// How the connection point designations of `s` are drawn (as [`arranged_text`] does).
@@ -2309,7 +2376,7 @@ pub fn draw_plot_frame(d: &mut dyn Draw, prj: &Project, page_i: usize, f: &crate
     let offset = crate::frame::column_offset(prj, page_i, f.column_numbering);
     if !f.artwork.is_empty() {
         let instance = SymbolInst::default();
-        let property = |key: &str| crate::props::symbol_property_text(prj, page_i, &instance, key);
+        let property = |key: &str| crate::props::symbol_property_shown(prj, page_i, &instance, key);
         for prim in &f.artwork {
             // The special texts of the frame: placeholders, and the column and row at the text.
             let filled = match prim {
