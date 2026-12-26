@@ -272,6 +272,7 @@ Full page name	Tam sayfa adı
 Function	Fonksiyon
 Function (=)	Fonksiyon (=)
 Function definition	Fonksiyon tanımı
+Function definitions	Fonksiyon tanımları
 Function template	Fonksiyon şablonu
 Function test	Fonksiyon testi
 Function text	Fonksiyon metni
@@ -620,6 +621,7 @@ Plate standoff	Plaka mesafe parçası
 Plinth	Kaide
 Plot	Arsa
 Plot frame	Çizim çerçevesi
+Plot frames	Çizim çerçeveleri
 Plug	Fiş
 Plug diagram	Fiş şeması
 Plugins	Eklentiler
@@ -647,6 +649,7 @@ Printing failed: {}	Yazdırma başarısız oldu: {}
 Privacy	Gizlilik
 Problem	Sorun
 Problems	Sorunlar
+Problems in the files of the project ({}):\n{}	Projenin dosyalarındaki sorunlar ({}):\n{}
 Process engineering	Proses mühendisliği
 Product	Ürün
 Product group	Ürün grubu
@@ -717,6 +720,7 @@ Repair	Onarım
 Report	Rapor
 Report blocks	Rapor blokları
 Report data and visual inspection	Rapor verileri ve gözle muayene
+Report forms	Rapor formları
 Report: {}	Rapor: {}
 Reports	Raporlar
 Representation types	Gösterim türleri
@@ -864,6 +868,7 @@ Text to find	Aranacak metin
 Texts	Metinler
 The PLC plugin is switched off	PLC eklentisi kapalı
 The change could not be made an undo step and was not made	Değişiklik bir geri alma adımı yapılamadı ve uygulanmadı
+The changes are listed as files only: {}	Değişiklikler yalnızca dosya olarak listelenir: {}
 The doors shown closed (otherwise they are left out and the inside shows)	Kapılar kapalı gösterilir (aksi halde çıkarılır ve iç kısım görünür)
 The first {} of {} rows	İlk {} satır (toplam {})
 The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizisi {} arsa sınırının dışında duruyor
@@ -879,7 +884,10 @@ The plugin Sheets is switched off	Paftalar eklentisi kapalı
 The plugin of the lighting calculation is switched off	Aydınlatma hesaplamasının eklentisi kapalı
 The project changed: the simulation starts at rest again	Proje değişti: simülasyon yeniden durağan durumda başlıyor
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
+The project is in no commit yet	Proje henüz hiçbir commit içinde değil
+The project is not a project folder or split project	Proje bir proje klasörü veya bölünmüş proje değil
 The project name is empty	Proje adı boş
+The project was renamed or moved since the last commit, which has it as {}	Proje son commit'ten sonra yeniden adlandırıldı veya taşındı, orada {} olarak yer alıyor
 The reference drawing {} has no linked file	{} referans çiziminin ilişkilendirilmiş dosyası yok
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Arsanın referans noktasının enlemi ve boylamı yok: güneş konumlandırılamaz
 The required values are not reached	Gerekli değerlere ulaşılmadı
@@ -892,6 +900,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 Thyristor, triac, transistor	Tristör, triyak, transistör
 Time	Zaman
 Title block	Antet
+Title blocks	Antetler
 To	Hedef
 To check	Kontrol edilecek
 Tools	Takımlar

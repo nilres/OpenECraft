@@ -18,8 +18,22 @@ pub enum Done {
     FloorPlan { level: u64, name: String, sheets: Result<Vec<openecraft_scan::Sheet>, String> },
     /// Drawing files read for reference drawings.
     RefDrawings(Vec<super::ref_drawings_ui::Reading>),
+    /// What both sides of the last git merge of the folder opened touched, as `openecraft-cli check_merged` lists it.
+    Merged(String),
     /// The files of the open project folder were rewritten.
     Reorganized(Result<Reorganized, String>),
+}
+
+/// The choice of a working section by its name: empty for the whole project.
+pub fn section_combo(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, name: &mut String) {
+    let title = |d: &openecraft_core::forms::ViewDef| if d.title.is_empty() { d.name.clone() } else { d.title.to_string() };
+    let shown = openecraft_core::working_sections::find(prj, name).map_or_else(|_| tr("Entire project").to_string(), title);
+    egui::ComboBox::from_id_salt("working_section").selected_text(shown).show_ui(ui, |ui| {
+        ui.selectable_value(name, String::new(), tr("Entire project"));
+        for d in openecraft_core::working_sections::all(prj) {
+            ui.selectable_value(name, d.name.clone(), title(d));
+        }
+    });
 }
 
 /// What a reorganisation of the project folder did.
