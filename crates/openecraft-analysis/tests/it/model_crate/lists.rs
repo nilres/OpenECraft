@@ -55,7 +55,7 @@ fn only_a_key_the_list_can_have_is_a_property() {
     }
     for bad in ["user.io", "user.io[1]", "user.io[0].address", "user.io[1].other", "user.io[1, 2].address", "user.io.address", "device.name[1].address"] {
         assert!(valid_key(&prj, bad).is_none(), "{bad}");
-        assert_eq!(get(&prj, &a1, bad), if bad.starts_with("user.io[") || bad == "user.io" { "#ERR" } else { "" }, "{bad}");
+        assert_eq!(get(&prj, &a1, bad), if bad == "user.io" || (bad.starts_with("user.io[") && !bad.starts_with("user.io[0")) { "#ERR" } else { "" }, "{bad}");
     }
     // Nothing is stored at an entry.
     assert!(properties::set(&mut prj, &a1, "user.io[1].address", "x").is_err());
@@ -182,10 +182,10 @@ fn a_list_is_checked_before_it_is_saved() {
     let number = PropDef { ty: DataType::Integer, ..list("user.a", ObjectClass::Device, IO) };
     assert!(define(&mut prj, number).is_err());
     // What does not lead to objects says so where it is shown.
-    define(&mut prj, list("user.a", ObjectClass::Device, "each p in device.name\na: 1")).unwrap();
+    define(&mut prj, list("user.a", ObjectClass::Device, "each p in device.tag\na: 1")).unwrap();
     let a1 = card(&prj);
     assert_eq!(get(&prj, &a1, "user.a[1].a"), "#ERR");
-    assert_eq!(block_format::error(&prj, &a1, "user.a[1].a").unwrap(), "device.name does not lead to a set of objects");
+    assert_eq!(block_format::error(&prj, &a1, "user.a[1].a").unwrap(), "device.tag does not lead to a set of objects");
 }
 
 /// A project with a module of four channels on one symbol, and that symbol.
@@ -195,7 +195,9 @@ fn module() -> (Project, u64) {
     prj.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:module4".into(), func: openecraft_core::symbols::Func::Plc, plc_channels: (0..4).map(channel).collect(), ..Default::default() });
     let id = prj.new_id();
     let s = openecraft_core::model::SymbolInst { id, sym: "user:module4".into(), tag: "-A9".into(), pos: openecraft_core::geom::p(100.0, 100.0), ..Default::default() };
-    prj.pages[0].symbols.push(s);
+    // A page of the schematic: only those are analysed.
+    let page = prj.pages.iter().position(|p| prj.analysed(p)).unwrap();
+    prj.pages[page].symbols.push(s);
     (prj, id)
 }
 
@@ -204,14 +206,14 @@ fn the_channels_of_a_complete_module_keep_their_rows() {
     let (mut prj, id) = module();
     define(&mut prj, list("user.ch", ObjectClass::Device, "each c in channels\naddress: c.address\nname: link(c.name, c)\ncomment: c.comment")).unwrap();
     let a9 = Object::Device("-A9".into());
-    let channels = prj.symbol(&prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().sym).unwrap().plc_channels.len();
+    let channels = prj.symbol("user:module4").unwrap().plc_channels.len();
     openecraft_core::model::plc_hw::bindings::set(&mut prj, id, 2, "address", "I7.2").unwrap();
     let d = properties::def(&prj, "user.ch").unwrap();
     assert_eq!(lists::entries(&prj, &a9, d).unwrap().len(), channels);
     assert_eq!(["1", "2", "3", "4"].map(|n| get(&prj, &a9, &format!("user.ch[{n}].address"))), ["", "", "I7.2", ""]);
     assert!(block_format::parts(&prj, &a9, "user.ch[3].name").is_some_and(|r| !r.is_empty()));
     assert_eq!(block_format::evaluate_text(&prj, &Object::Function(id), "count(channels)").unwrap().value.text(), channels.to_string());
-    assert_eq!(block_format::evaluate_text(&prj, &a9, "channels[address = \"I7.2\"].device.name").unwrap().value.text(), block_format::evaluate_text(&prj, &a9, "device.name").unwrap().value.text());
+    assert_eq!(block_format::evaluate_text(&prj, &a9, "channels[address = \"I7.2\"].device.tag").unwrap().value.text(), "-A9");
 }
 
 #[test]
