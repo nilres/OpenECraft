@@ -227,7 +227,8 @@ pub fn put_into(prj: &mut Project, k: usize, part: &str, face: Face) -> Option<u
 /// adds none (a gland deleted by hand stays deleted), nor does an edit of pages that leaves
 /// every connection a cable core can be on as it was (a symbol moved beside the cables). Gives
 /// the glands added and the cables that found no place for one. `pages`: the change touched
-/// these pages among the pages.
+/// these pages among the pages. None in a branch limited to a working section: the layout is outside
+/// it, and the merge into the project adds them.
 pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Glands {
     // Called after every edit in the editor: without cables there is nothing to do.
     let same = |prj: &Project| match pages {
@@ -235,7 +236,7 @@ pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Gla
         Some(ids) => ids.iter().all(|id| prj.pages.iter().find(|p| p.id == *id) == before.pages.iter().find(|p| p.id == *id)),
         None => prj.pages == before.pages,
     };
-    if !prj.layout.auto_glands || prj.cables.is_empty() || (prj.cables == before.cables && (same(prj) || cores_kept(prj, before, pages))) {
+    if !prj.layout.auto_glands || prj.branch_limit().is_some() || prj.cables.is_empty() || (prj.cables == before.cables && (same(prj) || cores_kept(prj, before, pages))) {
         return Glands::default();
     }
     add_missing(prj)
