@@ -2256,10 +2256,11 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// of the segment definitions (roadmap 2.28 PR 3); 25 those of the stored scripts
 /// (roadmap 2.44 PR 5); 26 the maps keyed by device or route by the ids of the devices and cables
 /// (split layout 9, roadmap 2.2b PR 5d), and the records of plugins (roadmap 2.47); 27 the rows of the tables by device in group files by the
-/// ids of their devices (split layout 10, plan 3.25 PR 5). A save or
+/// ids of their devices (split layout 10, plan 3.25 PR 5); 28 the library files of the numbering schemes of the
+/// library items (roadmap 3.7). A save or
 /// commit of an older folder raises it and writes every file: the versions before do not take
 /// the files of this one.
-pub const FOLDER_LAYOUT: u32 = 27;
+pub const FOLDER_LAYOUT: u32 = 28;
 
 /// Makes the project folder of `manifest`, written by this version for `prj`, one of folder layout 25
 /// (split layout 8, [`storage::to_layout_8`]): the maps keyed by device or route by their texts.
@@ -2788,7 +2789,7 @@ impl ProjectFolderStore {
         self.last = Saved::default();
         let result = self.folder.save_with(prj, writer).and_then(|saved| {
             self.last = saved;
-            self.finished()
+            super::finished(self.last, &mut self.revision)
         });
         super::counted(result, self.saved())
     }
@@ -2844,7 +2845,7 @@ impl ProjectFolderStore {
         self.last = Saved::default();
         self.last = self.folder.commit_folded(changes, seq, retry, writer)?;
         self.folder.manifest.layout = self.folder.manifest.layout.max(FOLDER_LAYOUT);
-        let result = self.finished();
+        let result = super::finished(self.last, &mut self.revision);
         super::counted(result, self.last).map_err(fold::Stopped::from)
     }
 
@@ -2861,16 +2862,6 @@ impl ProjectFolderStore {
         set.snapshots = snapshots::fold(new, &mut set.records, &|| models_of(fs, dir), &|name| fs.is_file(&dir.join(name)))?;
         Ok(set)
     }
-
-    /// A save or commit that kept files of another program is refused as the trait says:
-    /// the other files are written, the caller reads the project again and saves what is left.
-    fn finished(&mut self) -> Result<Revision, String> {
-        if self.last.foreign > 0 {
-            return Err(tr_fmt!("{} files were changed by another program and kept as they are", self.last.foreign));
-        }
-        self.revision += 1;
-        Ok(self.revision)
-    }
 }
 
 impl ProjectStore for ProjectFolderStore {
@@ -2881,12 +2872,12 @@ impl ProjectStore for ProjectFolderStore {
         self.last = Saved::default();
         self.last = self.folder.commit(changes)?;
         self.folder.manifest.layout = self.folder.manifest.layout.max(FOLDER_LAYOUT);
-        self.finished()
+        super::finished(self.last, &mut self.revision)
     }
     fn save(&mut self, prj: &Project) -> Result<Revision, String> {
         self.last = Saved::default();
         self.last = self.folder.save(prj)?;
-        self.finished()
+        super::finished(self.last, &mut self.revision)
     }
     fn saved(&self) -> Saved {
         self.last
