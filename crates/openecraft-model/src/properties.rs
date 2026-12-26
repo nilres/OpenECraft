@@ -2822,7 +2822,7 @@ pub(crate) fn seen_from(prj: &Project, page: usize) -> SeenFrom {
 /// frame): the designation is left out if both pages have the same; with [`XrefPage::LocalInSection`] the page is named
 /// by its number within the section if both pages are in the same section and no page has that number as its full name
 /// (a top-level page `19` beside `1.4.19`).
-pub fn position_from(prj: &Project, page: usize, pos: P, from: usize) -> String {
+pub fn position_from(prj: &Project, page: usize, pos: crate::geom::P, from: usize) -> String {
     use crate::model::{XrefPage, XrefStructure};
     let (there, here) = (&prj.pages[page], &prj.pages[from]);
     let full = match prj.xref.structure {
