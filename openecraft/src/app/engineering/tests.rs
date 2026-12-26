@@ -89,8 +89,9 @@ fn strips(app: &mut App, ui: &mut egui::Ui) {
 }
 
 fn macros(app: &mut App, ui: &mut egui::Ui) {
-    let out = macros_pane(&app.session, &mut app.macro_lib, &mut app.eng, true, ui);
-    assert!(out.save.is_none() && out.action.is_none());
+    let source = app.representation_source();
+    let out = macros_pane(&app.session, &mut app.macro_lib, &mut app.eng, true, &source, ui);
+    assert!(out.save.is_none() && out.action.is_none() && out.take.is_none());
 }
 
 fn plc_overview(app: &mut App, ui: &mut egui::Ui) {
@@ -205,17 +206,21 @@ fn the_plc_overview_gives_back_its_clicks_and_writes_nothing_itself() {
 #[test]
 fn the_macros_pane_runs_without_the_app_and_gives_back_what_the_window_does() {
     use super::super::test_steps::click;
+    use openecraft_panes::app::engineering::representations;
     let ctx = egui::Context::default();
     let session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
     let mut lib = openecraft_core::macros::MacroLibrary::default();
     lib.upsert_variant(macros::from_page(&session.prj.pages[2], "Control"), "");
     let mut st = EngineeringUi { macro_sel: Some("Control".into()), ..Default::default() };
-    let out = click(&ctx, tr("Save page as macro…"), |ui| macros_pane(&session, &mut lib, &mut st, false, ui));
+    let source = representations::Source { page: macros::SINGLE_LINE, segment: false };
+    let out = click(&ctx, tr("Take single-line from the open page"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, ui));
+    assert_eq!(out.take, Some((0, macros::SINGLE_LINE)));
+    let out = click(&ctx, tr("Save page as macro…"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, ui));
     assert_eq!(out.save, Some(true));
-    let out = click(&ctx, tr("➕ Insert as new page"), |ui| macros_pane(&session, &mut lib, &mut st, false, ui));
+    let out = click(&ctx, tr("➕ Insert as new page"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, ui));
     assert!(matches!(out.action, Some(MacroAction::Insert(0))));
     // The library is the pane's own: it deletes a macro itself.
-    let out = click(&ctx, tr("Delete macro"), |ui| macros_pane(&session, &mut lib, &mut st, false, ui));
+    let out = click(&ctx, tr("Delete macro"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, ui));
     assert!(out.save.is_none() && out.action.is_none());
     assert!(lib.macros.is_empty() && st.macro_sel.is_none());
 }

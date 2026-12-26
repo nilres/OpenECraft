@@ -488,7 +488,8 @@ impl App {
             }
             T::Macros => {
                 let selection = !self.editor.selection.is_empty();
-                let out = super::engineering::macros_pane(&self.session, &mut self.macro_lib, &mut self.eng, selection, ui);
+                let source = self.representation_source();
+                let out = super::engineering::macros_pane(&self.session, &mut self.macro_lib, &mut self.eng, selection, &source, ui);
                 self.macros_asked(ui.ctx(), out);
             }
             T::Harnesses => {
@@ -577,6 +578,7 @@ impl App {
                 }
             }
             T::LibraryItems => super::library_items_ui::library_items_pane(&self.session, &mut self.library_items, ui),
+            T::Standards => super::standards_ui::standards_pane(&mut self.session, &self.plugins, &mut self.standards_ui, ui),
             T::ImportPreview => {
                 let out = super::import_preview_ui::import_preview_pane(&mut self.session, &mut self.import_preview, ui);
                 let ctx = ui.ctx().clone();
@@ -774,7 +776,7 @@ impl App {
                 }
             }
             T::SymbolEditor => {
-                let out = super::symbol_editor::symbol_editor_pane(&mut self.session, &mut self.symed, ui);
+                let out = super::symbol_editor::symbol_editor_pane(&mut self.session, &mut self.symed, &mut self.shell.symbol_pictures_inside, ui);
                 self.symbols_asked(ui.ctx(), out);
             }
             T::BulkReplace => {
@@ -845,7 +847,10 @@ impl App {
                     self.vault_action(&ctx, a);
                 }
             }
-            T::Plugins => super::plugins_ui::plugins_pane(&mut self.session, &mut self.plugins, &mut self.plugins_ui, ui),
+            T::Plugins => {
+                super::plugins_ui::plugins_pane(&mut self.session, &mut self.plugins, &mut self.plugins_ui, ui);
+                self.tell_trust_error(ui.ctx());
+            }
             T::PluginCommands => {
                 if let Some(c) = super::plugins_ui::plugin_commands_pane(&self.session.prj, &self.plugins, &mut self.plugin_cmds, self.closed, ui) {
                     self.start_plugin_command(c);

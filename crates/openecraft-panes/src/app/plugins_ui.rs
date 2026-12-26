@@ -16,6 +16,7 @@ use serde_json::{Map, Value};
 use std::collections::HashMap;
 
 pub mod installs;
+pub mod trust;
 
 /// Storage key of the disabled plugin ids.
 pub const STORAGE_KEY: &str = "disabled_plugins";
@@ -31,6 +32,8 @@ pub struct PluginsUi {
     pub folders: Vec<String>,
     /// The plugins installed on this computer.
     pub installs: installs::Installs,
+    /// Whether external plugins may start.
+    pub trust: trust::Asks,
     /// The stored scripts the user allowed to run by themselves, and those not allowed in this session, by their key.
     pub trusted: Vec<String>,
     pub declined: Vec<String>,
@@ -52,6 +55,11 @@ pub struct PluginsUi {
 impl PluginsUi {
     pub fn with_folders(folders: Vec<String>) -> Self {
         Self { folders, ..Default::default() }
+    }
+
+    /// With the answers of the user for external plugins.
+    pub fn with_asks(self, trust: trust::Asks) -> Self {
+        Self { trust, ..self }
     }
 
     /// With the stored scripts allowed to run by themselves in earlier sessions.
@@ -76,7 +84,7 @@ impl PluginsUi {
         }
         let errors = plugins.errors.len();
         let loaded = plugins.list().len();
-        plugins.load_dir(std::path::Path::new(folder), &openecraft_plugin_trust::Trust::signatures_only());
+        plugins.load_dir(std::path::Path::new(folder), &self.trust.gate());
         if plugins.errors.len() != errors && plugins.list().len() == loaded {
             return false;
         }
@@ -98,14 +106,11 @@ pub fn trigger_to_allow(plugins: &openecraft_api::Plugins, st: &PluginsUi, prj: 
 /// How long the buttons of [`trigger_ask_window`] take no click once it opened, in seconds.
 pub const TRIGGER_ASK_WAIT: f64 = 1.0;
 
-/// The window that asks the user to let a stored script run by itself; `changes`: the commands by which it changes the
-/// project. True when allowed, false when not. It opens by itself while the user draws: its buttons take a click only
-/// after [`TRIGGER_ASK_WAIT`], so that one meant for the drawing answers nothing.
-pub fn trigger_ask_window(script: &Script, changes: &[String], ctx: &egui::Context) -> Option<bool> {
-    let mut answer = None;
+/// Whether the question `id`, drawn in this frame, is open for [`TRIGGER_ASK_WAIT`]. After a frame without it (another
+/// project shown) it opens anew.
+fn wait_to_answer(ctx: &egui::Context, id: impl std::hash::Hash + std::fmt::Debug) -> bool {
     let now = ctx.input(|i| i.time);
-    // When it opened and the last frame it was in: after a frame without it (another project shown) it opens anew.
-    let (id, frame) = (egui::Id::unique(("trigger_ask", ctx.viewport_id(), openecraft_api::trigger_key(script))), ctx.cumulative_frame_nr());
+    let (id, frame) = (egui::Id::unique(id), ctx.cumulative_frame_nr());
     let opened = ctx.data_mut(|d| {
         let opened = d.get_temp::<(f64, u64)>(id).filter(|(_, seen)| seen + 1 >= frame).map_or(now, |(opened, _)| opened);
         d.insert_temp(id, (opened, frame));
@@ -115,6 +120,15 @@ pub fn trigger_ask_window(script: &Script, changes: &[String], ctx: &egui::Conte
     if wait > 0.0 {
         ctx.request_repaint_after(std::time::Duration::from_secs_f64(wait));
     }
+    wait <= 0.0
+}
+
+/// The window that asks the user to let a stored script run by itself; `changes`: the commands by which it changes the
+/// project. True when allowed, false when not. It opens by itself while the user draws: its buttons take a click only
+/// after [`TRIGGER_ASK_WAIT`], so that one meant for the drawing answers nothing.
+pub fn trigger_ask_window(script: &Script, changes: &[String], ctx: &egui::Context) -> Option<bool> {
+    let mut answer = None;
+    let ready = wait_to_answer(ctx, ("trigger_ask", ctx.viewport_id(), openecraft_api::trigger_key(script)));
     egui::Window::new(tr("Let a script run by itself?")).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).show(ctx, |ui| {
         ui.set_max_width(460.0);
         ui.label(tr("This project has a stored script that is to run by itself after changes of the project:"));
@@ -129,10 +143,10 @@ pub fn trigger_ask_window(script: &Script, changes: &[String], ctx: &egui::Conte
         }
         ui.label(tr("Allow it only if you trust who wrote it. It then runs from the next change on; this computer remembers it until the script is changed."));
         ui.horizontal(|ui| {
-            if ui.add_enabled(wait <= 0.0, egui::Button::new(tr("Let it run"))).clicked() {
+            if ui.add_enabled(ready, egui::Button::new(tr("Let it run"))).clicked() {
                 answer = Some(true);
             }
-            if ui.add_enabled(wait <= 0.0, egui::Button::new(tr("Do not allow"))).clicked() {
+            if ui.add_enabled(ready, egui::Button::new(tr("Do not allow"))).clicked() {
                 answer = Some(false);
             }
         });
@@ -336,11 +350,12 @@ pub fn command_refusal(plugins: &Plugins, closed: bool, c: &Command) -> String {
     }
 }
 
-/// Manage plugins: the plugins with what they add, switched on and off.
+/// Manage plugins: the plugins with what they add, switched on and off. Why the trust in one could not be taken back
+/// is left in `st.trust` for the window to tell.
 pub fn plugins_pane(session: &mut Session, plugins: &mut Plugins, st: &mut PluginsUi, ui: &mut egui::Ui) {
     let mut toggled = Vec::new();
     let mut loaded = false;
-    let mut step = None;
+    let (mut step, mut ask, mut withdraw) = (None, None, None);
     ui.scope(|ui| {
         card(ui, |ui| {
             ui.weak(tr_fmt!("Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).", PLUGIN_PATH_VAR));
@@ -359,6 +374,7 @@ pub fn plugins_pane(session: &mut Session, plugins: &mut Plugins, st: &mut Plugi
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             step = installs::installed_plugins(ui, &mut st.installs, plugins);
             ui.add_space(6.0);
+            ask = trust::held_plugins(ui, plugins);
             for l in plugins.list() {
                 card(ui, |ui| {
                     ui.horizontal_wrapped(|ui| {
@@ -374,6 +390,9 @@ pub fn plugins_pane(session: &mut Session, plugins: &mut Plugins, st: &mut Plugi
                                 chip(ui, tr("built-in"));
                             }
                             Origin::External(dir) => {
+                                if ui.button(tr("Do not trust any more")).clicked() {
+                                    withdraw = Some(dir.clone());
+                                }
                                 ui.weak(dir.display().to_string());
                             }
                         }
@@ -392,7 +411,13 @@ pub fn plugins_pane(session: &mut Session, plugins: &mut Plugins, st: &mut Plugi
         });
     });
     if let Some(step) = step {
-        loaded |= st.installs.start(step, plugins, ui.ctx());
+        loaded |= st.installs.start(step, plugins, &mut st.trust, ui.ctx());
+    }
+    if let Some(dir) = ask {
+        st.trust.open(&dir, plugins);
+    }
+    if let Some(dir) = withdraw {
+        loaded |= st.trust.withdraw(&dir, plugins);
     }
     if loaded || !toggled.is_empty() {
         for (id, on) in toggled {

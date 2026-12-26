@@ -16,6 +16,7 @@ use openecraft_core::{macro_boxes, plc, strips, symbols};
 use egui::{vec2, RichText};
 use std::collections::BTreeMap;
 
+pub mod representations;
 pub mod steps;
 use steps::{Open, Step};
 
@@ -64,6 +65,8 @@ pub struct MacrosOut {
     /// Asks for the name of a new macro: the whole page (`true`) or the selection.
     pub save: Option<bool>,
     pub action: Option<MacroAction>,
+    /// The macro of the library to take a further representation type into, and the type.
+    pub take: Option<(usize, &'static str)>,
 }
 
 /// A category of the macro list and the levels below it.
@@ -91,9 +94,9 @@ fn macro_row(ui: &mut egui::Ui, lib: &MacroLibrary, selected: Option<&str>, name
 }
 
 /// The Macros pane: the library with the macro selected in it, changed in place. `selection`: something is selected
-/// on the page.
+/// on the page. `source`: where a further representation type comes from.
 #[allow(clippy::too_many_lines)]
-pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut EngineeringUi, selection: bool, ui: &mut egui::Ui) -> MacrosOut {
+pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut EngineeringUi, selection: bool, source: &representations::Source, ui: &mut egui::Ui) -> MacrosOut {
     use openecraft_ui::ui_kit::{card, card_header, toolbar};
     let mut out = MacrosOut::default();
     let (mut delete, mut delete_variant) = (None, None);
@@ -243,6 +246,7 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                         }
                     });
                     ui.weak(shown.summary());
+                    out.take = representations::card(ui, m, source).map(|key| (i, key));
                 });
                 ui.add_space(6.0);
                 card(ui, |ui| {

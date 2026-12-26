@@ -10,7 +10,7 @@ const BOARD: &str = r#"<svg viewBox="0 0 20 10"><rect x="0" y="0" width="20" hei
 
 /// Draws the pane as the dock does.
 fn pane(app: &mut App, ui: &mut egui::Ui) {
-    let out = symbol_editor_pane(&mut app.session, &mut app.symed, ui);
+    let out = symbol_editor_pane(&mut app.session, &mut app.symed, &mut app.shell.symbol_pictures_inside, ui);
     app.symbols_asked(ui.ctx(), out);
 }
 
@@ -453,7 +453,7 @@ fn a_symbol_with_inputs_is_drawn_without_writing_and_fits_its_panel() {
                 for _ in 0..3 {
                     ctx.run_ui(screen(width, 900.0), |ui| pane(&mut app, ui)).drop_without_applying_deltas();
                 }
-                assert!(app.symed.props.max.x <= width + 0.5, "{width}: {:?}", app.symed.props);
+                assert!(app.symed.props.max.x <= width + 0.5, "{width}, {hit:?}: {:?}", app.symed.props);
             }
         }
         assert_eq!((app.session.prj.writes(), app.session.history.rev), (writes, rev));
@@ -513,20 +513,20 @@ fn a_dxf_drawing_is_a_new_symbol_or_appended_in_one_step_and_refused_without_a_c
     let shown = app.session.prj.symbols[0].clone();
     let dxf = openecraft_core::dxf::symbol_dxf(&shown);
     app.symed.show_symbol(None);
-    one_step(&mut app, "import_dxf_symbol", |app| app.import_dxf_symbol(&ctx, "file", &dxf));
+    one_step(&mut app, "import_dxf_symbol", |app| app.import_dxf_symbol(&ctx, "file", &dxf, |_| None));
     let new = app.session.prj.symbols.last().unwrap().clone();
     assert_eq!(app.symed.sel.as_ref(), Some(&new.key));
     assert_eq!((&new.inputs, new.pins.len(), new.prims.len()), (&shown.inputs, shown.pins.len(), shown.prims.len()));
     assert!(new.name != shown.name && new.number.is_empty() && new.sort_key.is_empty(), "beside the exported symbol");
     // With a symbol open that has objects, the pane asks first.
     let rev = app.session.history.rev;
-    app.import_dxf_symbol(&ctx, "file", &dxf);
+    app.import_dxf_symbol(&ctx, "file", &dxf, |_| None);
     assert_eq!(app.session.history.rev, rev);
     assert!(!app.symed.drawing_ask.as_ref().expect("asked").parts.scalable(), "connection points stay on their grid");
     one_step(&mut app, "import_dxf_symbol_append", |app| answer(app, &ctx, false));
     assert_eq!(app.session.prj.symbols.last().unwrap().pins.len(), 2 * shown.pins.len());
     let (before, rev) = (app.session.prj.clone(), app.session.history.rev);
-    app.import_dxf_symbol(&ctx, "file", "no drawing");
+    app.import_dxf_symbol(&ctx, "file", "no drawing", |_| None);
     assert!(app.symed.drawing_ask.is_none());
     assert_eq!((app.session.prj.clone(), app.session.history.rev), (before, rev));
 }
@@ -571,16 +571,39 @@ fn the_pane_runs_its_clicks_without_the_app_and_gives_back_the_rest() {
     let ctx = egui::Context::default();
     let mut session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
     let mut se = SymbolEditor::default();
-    let out = one_step(&mut session, "new_user_symbol", |s| click(&ctx, tr("New"), |ui| symbol_editor_pane(s, &mut se, ui)));
+    let out = one_step(&mut session, "new_user_symbol", |s| click(&ctx, tr("New"), |ui| symbol_editor_pane(s, &mut se, &mut false, ui)));
     assert!(out.told.is_empty() && out.open.is_none() && out.place.is_none());
     let key = session.prj.symbols.last().unwrap().key.clone();
     assert_eq!(se.sel.as_ref(), Some(&key));
     let (before, rev) = (project(&session), session.history.rev);
-    let out = click(&ctx, tr("Place in schematic"), |ui| symbol_editor_pane(&mut session, &mut se, ui));
+    let out = click(&ctx, tr("Place in schematic"), |ui| symbol_editor_pane(&mut session, &mut se, &mut false, ui));
     assert_eq!(out.place, Some(key.clone()));
-    let out = click(&ctx, tr("Import…"), |ui| symbol_editor_pane(&mut session, &mut se, ui));
+    let out = click(&ctx, tr("Import…"), |ui| symbol_editor_pane(&mut session, &mut se, &mut false, ui));
     assert_eq!(out.open, Some(Purpose::Symbols));
     assert_eq!((project(&session), session.history.rev), (before, rev), "the window places and imports");
-    one_step(&mut session, "remove_user_symbol", |s| click(&ctx, tr("Delete"), |ui| symbol_editor_pane(s, &mut se, ui)));
+    one_step(&mut session, "remove_user_symbol", |s| click(&ctx, tr("Delete"), |ui| symbol_editor_pane(s, &mut se, &mut false, ui)));
     assert!(session.prj.symbols.iter().all(|u| u.key != key));
+}
+
+#[test]
+fn the_dxf_of_a_symbol_holds_its_pictures_as_chosen() {
+    let mut bytes = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR\0\0\0\x03\0\0\0\x07".to_vec();
+    bytes.resize(600, 9);
+    let data = openecraft_core::document::Document::new("", &bytes).data;
+    let corners = [p(1.0, 1.0), p(7.0, 1.0), p(7.0, 5.0), p(1.0, 5.0)];
+    let u = symlib::UserSymbol { key: "png".into(), name: "Png".into(), prims: vec![symbols::Prim::Image { name: "logo.png".into(), data, corners }], ..Default::default() };
+    for (inside, images) in [(false, 1), (true, 0)] {
+        let set = super::symbol_dxf_files(&u, inside, "part", &|_, _| false).unwrap();
+        let dxf = String::from_utf8(set.content).unwrap();
+        // The objects only: the classes of the drawing name IMAGE too.
+        let objects = openecraft_core::dxf_geometry::pairs(&dxf).unwrap().iter().filter(|(code, value)| *code == 0 && value == "IMAGE").count();
+        assert_eq!((objects, set.beside.len()), (images, images), "inside: {inside}");
+        // Either way the drawing alone gives the picture back.
+        assert_eq!(openecraft_core::dxf_geometry::symbol_parts(&dxf).unwrap().prims, u.prims, "inside: {inside}");
+    }
+    // The dialog draws and waits for the answer.
+    let (ctx, mut app) = app_with_symbols();
+    app.symed.export_ask = Some("png".into());
+    frame(&mut app, &ctx);
+    assert!(app.symed.export_ask.is_some());
 }

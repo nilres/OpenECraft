@@ -13,6 +13,8 @@ use openecraft_core::parts;
 pub(crate) use openecraft_panes::app::engineering::*;
 use openecraft_panes::app::engineering::steps::{self, Open, Step};
 
+mod representations;
+
 impl App {
     /// Opens the save dialog for the selection (window macro) or the page (page macro).
     pub(super) fn save_as_macro(&mut self, whole_page: bool) {
@@ -39,11 +41,11 @@ impl App {
             }
         } else if accept {
             match insert_center_step(&mut self.session, InsertStep::TakeProperties(m.clone())) {
-                Ok(_) => self.window_macro_ready(m),
+                Ok(_) => self.window_macro_ready(ctx, m),
                 Err(e) => self.notify_warning(ctx, e),
             }
         } else {
-            self.window_macro_ready(m);
+            self.window_macro_ready(ctx, m);
         }
     }
 
@@ -55,7 +57,7 @@ impl App {
         match insert_center_step(&mut self.session, InsertStep::Macro(page, m.clone(), self.eng.macro_values.clone())) {
             Ok(Done::Missing(missing)) => self.eng.accepting = Some((m, missing)),
             Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
-            Ok(_) => self.window_macro_ready(m),
+            Ok(_) => self.window_macro_ready(ctx, m),
             Err(e) => self.notify_warning(ctx, e),
         }
     }
@@ -65,7 +67,14 @@ impl App {
         self.notify(ctx, tr_fmt!("Page macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
     }
 
-    fn window_macro_ready(&mut self, m: Macro) {
+    fn window_macro_ready(&mut self, ctx: &egui::Context, m: Macro) {
+        if self.place_on_mounting(ctx, &m, &self.eng.macro_values.clone()) {
+            return;
+        }
+        let m = match self.session.prj.pages.get(self.session.page) {
+            Some(page) => m.for_page(page),
+            None => m,
+        };
         self.editor.insert = Some(m.resolve(&self.eng.macro_values));
         self.editor.insert_macro = Some((m, self.eng.macro_values.clone()));
         self.editor.set_tool(Tool::Insert);
@@ -157,6 +166,9 @@ impl App {
     pub(super) fn macros_asked(&mut self, ctx: &egui::Context, out: MacrosOut) {
         if let Some(whole_page) = out.save {
             self.save_as_macro(whole_page);
+        }
+        if let Some((i, key)) = out.take {
+            self.add_macro_representation(ctx, i, key);
         }
         match out.action {
             Some(MacroAction::Insert(i)) => self.insert_listed_macro(ctx, i),

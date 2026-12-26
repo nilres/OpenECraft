@@ -698,7 +698,8 @@ impl App {
                 let current = if forms.default_title_block.is_empty() { openecraft_core::forms::STANDARD.to_string() } else { forms.default_title_block.clone() };
                 egui::ComboBox::from_id_salt("prjtb").selected_text(&current).show_ui(ui, |ui| {
                     for n in prj_tb_names.iter().cloned() {
-                        if ui.selectable_label(n == current, &n).clicked() && n != current {
+                        let title = openecraft_canvas::with_standard(&self.session.prj, "title_block", &n, n.clone());
+                        if ui.selectable_label(n == current, title).clicked() && n != current {
                             steps.push(ProjectStep::TitleBlock(n));
                         }
                     }

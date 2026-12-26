@@ -1012,7 +1012,7 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
                     egui::ComboBox::from_id_salt("pgtb").selected_text(shown).show_ui(ui, |ui| {
                         ui.selectable_value(&mut title_block, String::new(), tr("(project default)"));
                         for n in &tb_names {
-                            ui.selectable_value(&mut title_block, n.clone(), n);
+                            ui.selectable_value(&mut title_block, n.clone(), openecraft_canvas::with_standard(prj, "title_block", n, n.clone()));
                         }
                     });
                     if title_block != pg.title_block {
@@ -1025,7 +1025,7 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
                     egui::ComboBox::from_id_salt("pgframe").selected_text(shown).show_ui(ui, |ui| {
                         ui.selectable_value(&mut frame, String::new(), tr("(project default)"));
                         for n in &frame_names {
-                            ui.selectable_value(&mut frame, n.clone(), openecraft_core::frame::display_name(n));
+                            ui.selectable_value(&mut frame, n.clone(), openecraft_canvas::with_standard(prj, "plot_frame", n, openecraft_core::frame::display_name(n)));
                         }
                     });
                     if frame != pg.frame {

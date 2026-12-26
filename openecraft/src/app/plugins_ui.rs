@@ -83,12 +83,35 @@ impl App {
     }
 
     pub(super) fn plugins_windows(&mut self, ctx: &egui::Context) {
-        if self.plugins_ui.installs.finish(&mut self.plugins) {
+        if self.plugins_ui.installs.finish(&mut self.plugins, &mut self.plugins_ui.trust) {
             self.plugins_changed();
         }
         self.plugin_command_window(ctx);
         self.plugin_report_window(ctx);
-        self.script_trigger_window(ctx);
+        // One question at a time.
+        if !self.plugin_trust_window(ctx) {
+            self.script_trigger_window(ctx);
+        }
+    }
+
+    /// Asks for an external plugin that was not started; whether it is asked about one.
+    fn plugin_trust_window(&mut self, ctx: &egui::Context) -> bool {
+        let Some(held) = self.plugins_ui.trust.asked(&self.plugins).cloned() else { return false };
+        let source = self.plugins_ui.installs.source_of(&held.plugin.dir);
+        if let Some(trusted) = trust::plugin_ask_window(&held, source.as_deref(), ctx) {
+            if self.plugins_ui.trust.answer(&held, trusted, &mut self.plugins) {
+                self.plugins_changed();
+            }
+            self.tell_trust_error(ctx);
+        }
+        true
+    }
+
+    /// Tells why the last answer about a plugin could not be kept.
+    pub(super) fn tell_trust_error(&mut self, ctx: &egui::Context) {
+        if let Some(e) = self.plugins_ui.trust.take_error() {
+            self.notify_error(ctx, e);
+        }
     }
 
     /// Asks for a stored script that was to run by itself after a change.

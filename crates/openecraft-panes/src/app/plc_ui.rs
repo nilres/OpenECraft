@@ -50,7 +50,7 @@ pub enum Action {
     Rename(String, String),
     Scheme(usize, Scheme),
     AddCard(String),
-    Card(String, PlcCard),
+    Card(String, Box<PlcCard>),
     /// A rack with the next free number for the station.
     AddRack(String),
     /// The station and the number of a rack to remove.
@@ -403,6 +403,8 @@ fn plc_stations(session: &mut Session, state: &mut PlcUi, ui: &mut egui::Ui, act
                     rack_combo(ui, ("plcrack", &m.card), &mut data.rack, &st);
                     if data.rack != before.rack {
                         data.rack_number.clear();
+                        // Its place in the table of the rack it left.
+                        data.sort_key.clear();
                     }
                     ui.add(egui::DragValue::new(&mut slot).range(0..=999).clamp_existing_to_range(false));
                     data.slot = slot.to_string();
@@ -436,7 +438,7 @@ fn plc_stations(session: &mut Session, state: &mut PlcUi, ui: &mut egui::Ui, act
                         session.prj.plc.leave_station(&mut data);
                     }
                     if data != before {
-                        actions.push(Action::Card(m.card.clone(), data));
+                        actions.push(Action::Card(m.card.clone(), Box::new(data)));
                     }
                     ui.end_row();
                 }
@@ -788,7 +790,7 @@ pub fn plc_action(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, a
             _ = plc_run(session, plugins, out, "remove_rack", json!({ "station": station, "number": number }));
         }
         Action::Card(card, data) => {
-            if let Err(e) = open_card(session, &card, data) {
+            if let Err(e) = open_card(session, &card, *data) {
                 out.told.push(Err(e));
             }
         }

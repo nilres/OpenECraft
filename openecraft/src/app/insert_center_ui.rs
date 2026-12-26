@@ -49,7 +49,12 @@ impl App {
                     // The dialog asks, then inserts the macro like the macro list does.
                     Ok(Done::Missing(missing)) => self.ask_macro_properties(m, missing),
                     Ok(Done::Page(at)) => self.goto_page(at, 0),
+                    Ok(_) if self.place_on_mounting(ctx, &m, &values) => {}
                     Ok(_) => {
+                        let m = match self.session.prj.pages.get(page) {
+                            Some(page) => m.for_page(page),
+                            None => m,
+                        };
                         self.set_tool(Tool::Insert);
                         self.editor.insert = Some(m.resolve(&values));
                         self.editor.insert_macro = Some((m, values));
