@@ -6,9 +6,19 @@
 //! they are. Forms refer to columns by header; a stored name matches the key or any of
 //! its translations, so forms made in one language work in the others.
 
+use crate::format_lang::Rich;
 use crate::params::{text, Text};
 use openecraft_i18n::{translate, Lang};
 use std::borrow::Cow;
+
+/// The text of a cell with parts of its own look or link; the cell itself holds the plain text.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct CellParts {
+    pub column: usize,
+    pub rich: Rich,
+    /// The elements its links lead to, with their places (page index, item id).
+    pub targets: Vec<(String, (usize, u64))>,
+}
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Table {
@@ -18,6 +28,8 @@ pub struct Table {
     pub rows: Vec<Vec<String>>,
     /// Optional jump target (page index, item id) per row.
     pub targets: Vec<Option<(usize, u64)>>,
+    /// The cells of each row that have parts; rows at the end may be missing.
+    pub parts: Vec<Vec<CellParts>>,
     /// Columns holding device tags (report pages may show only some of their aspects).
     pub tag_columns: Vec<usize>,
     /// Columns listing device tags (separated by blanks or commas) whose every tag links
@@ -71,6 +83,21 @@ impl Table {
         self.push(row, target);
         if let Some(d) = self.depth.last_mut() {
             *d = depth;
+        }
+    }
+
+    /// The cells of a row that have parts.
+    pub fn parts_of(&self, row: usize) -> &[CellParts] {
+        self.parts.get(row).map(Vec::as_slice).unwrap_or_default()
+    }
+
+    /// Gives the last row its cells with parts.
+    pub fn set_parts(&mut self, parts: Vec<CellParts>) {
+        if !parts.is_empty() {
+            self.parts.resize(self.rows.len(), Vec::new());
+            if let Some(last) = self.parts.last_mut() {
+                *last = parts;
+            }
         }
     }
 

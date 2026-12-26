@@ -213,6 +213,8 @@ fn preview(prj: &Project, def: &ReportDef, steps: &ReportSteps, known: Option<Ar
         if rows > PREVIEW_ROWS {
             table.rows.drain(PREVIEW_ROWS..rows);
             table.targets.drain(PREVIEW_ROWS..rows);
+            // The preview shows the plain texts.
+            table.parts.clear();
         }
         Ok(Preview { table, rows })
     })

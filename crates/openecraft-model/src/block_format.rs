@@ -731,6 +731,11 @@ fn link_element(node: &Node) -> Option<String> {
     }
 }
 
+/// Whether a text as a format may give a text with parts.
+pub fn gives_parts(text: &str) -> bool {
+    !text.trim().is_empty() && program(text, &[]).is_ok_and(|p| p.gives_parts())
+}
+
 /// The values of the rows an analysis gives ([`Object::Derived`]); a report run passes them in.
 pub trait Derived {
     /// The value of the property `name`, one of [`DerivedKind::names`], of the row `row`; none when the run has no such row.

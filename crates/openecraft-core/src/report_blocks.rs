@@ -29,8 +29,8 @@ pub fn scheme_table(table: &Table, form: Option<&ReportForm>) -> Table {
     // The report's own total rows give way to those of the form (`totals`).
     let data = table.rows.len().saturating_sub(table.sum_rows);
     let filters: Vec<(usize, &forms::RowFilter)> = form.filters.iter().filter_map(|f| Some((column(table, &f.column)?, f))).collect();
-    // (cells, jump target, depth)
-    type Row = (Vec<String>, Option<(usize, u64)>, u8);
+    // (cells, jump target, depth, row in the table)
+    type Row = (Vec<String>, Option<(usize, u64)>, u8, usize);
     let mut rows: Vec<Row> = table
         .rows
         .iter()
@@ -38,7 +38,7 @@ pub fn scheme_table(table: &Table, form: Option<&ReportForm>) -> Table {
         .take(data)
         .enumerate()
         .filter(|(_, (r, _))| filters.iter().all(|(c, f)| f.passes(r.get(*c).map(String::as_str).unwrap_or(""))))
-        .map(|(i, (r, t))| (r.clone(), *t, table.depth.get(i).copied().unwrap_or(0)))
+        .map(|(i, (r, t))| (r.clone(), *t, table.depth.get(i).copied().unwrap_or(0), i))
         .collect();
     let keys: Vec<(usize, bool)> = form.sort.iter().filter_map(|k| Some((column(table, &k.column)?, k.descending))).collect();
     let mut out = table.clone_layout();
@@ -55,8 +55,9 @@ pub fn scheme_table(table: &Table, form: Option<&ReportForm>) -> Table {
         });
         out.tree_column = None;
     }
-    for (r, t, d) in rows {
+    for (r, t, d, i) in rows {
         out.rows.push(r);
+        out.set_parts(table.parts_of(i).to_vec());
         out.targets.push(t);
         if out.tree_column.is_some() {
             out.depth.push(d);
@@ -353,6 +354,7 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     } else {
         Vec::new()
     };
+    let layout_kept = layout.is_some();
     Some(PageTable {
         title,
         // A column the graphic leaves out has no header either.
@@ -361,6 +363,8 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         rows: out_rows,
         targets: shown.iter().map(|&i| table.targets[i]).collect(),
         links: Vec::new(),
+        // Graphics and drawn forms place the plain texts.
+        parts: if graphic || layout_kept { Vec::new() } else { cell_parts(&table, &shown, &cols) },
         per_page,
         text_size: form.map(|f| f.text_size).unwrap_or(0.0),
         more,
@@ -382,6 +386,15 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         mains: if device_links.is_empty() { Default::default() } else { an.index.devices.iter().filter_map(|(tag, d)| d.mains.first().map(|l| (tag.clone(), (l.page, l.pos)))).collect() },
         device_links,
     })
+}
+
+/// The cells with parts of the rows `shown`, at the shown columns `cols`.
+fn cell_parts(table: &Table, shown: &[usize], cols: &[usize]) -> Vec<Vec<crate::table::CellParts>> {
+    if table.parts.is_empty() {
+        return Vec::new();
+    }
+    let at = |c: &crate::table::CellParts| Some(crate::table::CellParts { column: cols.iter().position(|&k| k == c.column)?, ..c.clone() });
+    shown.iter().map(|&i| table.parts_of(i).iter().filter_map(at).collect()).collect()
 }
 
 /// The page of the first schematic symbol of every device tag; with `parts`, also of
@@ -723,6 +736,7 @@ fn fixed(prj: &Project, mut table: PageTable) -> PageTable {
         table.links.clear();
     }
     table.targets.clear();
+    table.parts.clear();
     table.link_column = None;
     table.device_links.clear();
     table.mains.clear();
@@ -1053,6 +1067,7 @@ pub fn output_to_project(src: &Project, an: &Analysis, pages: &[usize], target: 
         table.source = source.clone();
         // The rows of another project lead nowhere here.
         table.targets.clear();
+        table.parts.clear();
         table.links.clear();
         table.device_links.clear();
         table.mains.clear();

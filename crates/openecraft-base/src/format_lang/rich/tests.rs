@@ -109,7 +109,10 @@ fn a_broken_text_keeps_its_parts() {
     assert_eq!(lines.iter().map(Vec::len).collect::<Vec<_>>(), [1, 1, 2]);
     assert_eq!((lines[2][0].text.as_str(), lines[2][0].look.bold, lines[2][1].text.as_str()), ("three", Some(true), " four"));
     assert_eq!(r.split(&["another"]), None);
-    assert_eq!(r.split(&["one two", "thr-", "ee four"]), None);
+    // A broken word and a cut text end with a sign that is not in the text.
+    let broken = r.split(&["one two", "thr-", "ee f…"]).unwrap();
+    assert_eq!(broken.iter().map(|l| l.iter().map(|r| r.text.as_str()).collect::<String>()).collect::<Vec<_>>(), ["one two", "thr-", "ee f…"]);
+    assert_eq!(r.split(&["one two", "thr-", "four"]), None);
     let umlauts = Rich::plain("ä ö");
     assert_eq!(umlauts.split(&["ä", "ö"]).unwrap()[1][0].text, "ö");
 }

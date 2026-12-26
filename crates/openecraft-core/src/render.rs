@@ -2592,6 +2592,13 @@ fn device_tag_links(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, cell:
     linked
 }
 
+/// The parts of the lines a cell was wrapped to; a cell has no columns of its own, a tab is a blank in it.
+fn cell_runs(rich: &crate::format_lang::Rich, lines: &[String]) -> Option<Vec<Vec<Run>>> {
+    let mut out = rich.split(&lines.iter().map(String::as_str).collect::<Vec<_>>())?;
+    out.iter_mut().flatten().for_each(|r| r.tab = None);
+    Some(out)
+}
+
 fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &crate::frame::PlotFrame) {
     let area = frame.area();
     let (x0, x1) = (area.min.x + 7.0, area.max.x - 10.0);
@@ -2635,10 +2642,23 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     // Every cell wrapped at its words (at most three lines); rows as high as their
     // highest cell, all of them lower if the page would overflow.
     let depth_of = |ri: usize| t.depth.get(ri).copied().unwrap_or(0);
-    let wrapped: Vec<Vec<Vec<String>>> =
-        t.rows.iter().enumerate().map(|(ri, row)| (0..t.headers.len()).map(|i| wrap_cell(row.get(i).map(String::as_str).unwrap_or(""), chars(i, depth_of(ri)), 3)).collect()).collect();
+    // The parts of a cell, while it still shows their text, and how much larger than the
+    // text of the table the largest of them is.
+    let parts = |ri: usize, i: usize| -> Option<(&crate::table::CellParts, f32)> {
+        let cell = t.parts.get(ri)?.iter().find(|c| c.column == i)?;
+        let grown = cell.rich.runs.iter().map(|r| r.look.size(size) / size).fold(1.0, f32::max);
+        (cell.rich.text() == *t.rows.get(ri)?.get(i)?).then_some((cell, grown))
+    };
+    let grown = |ri: usize, i: usize| parts(ri, i).map_or(1.0, |c| c.1);
+    let wrapped: Vec<Vec<Vec<String>>> = t
+        .rows
+        .iter()
+        .enumerate()
+        .map(|(ri, row)| (0..t.headers.len()).map(|i| wrap_cell(row.get(i).map(String::as_str).unwrap_or(""), ((chars(i, depth_of(ri)) as f32 / grown(ri, i)) as usize).max(2), 3)).collect())
+        .collect();
     let line_h = size * text::LINE;
-    let heights: Vec<f32> = wrapped.iter().map(|cells| row_h + line_h * (cells.iter().map(Vec::len).max().unwrap_or(1).max(1) - 1) as f32).collect();
+    let heights: Vec<f32> =
+        wrapped.iter().enumerate().map(|(ri, cells)| row_h + line_h * (cells.iter().enumerate().map(|(i, c)| c.len().max(1) as f32 * grown(ri, i)).fold(1.0, f32::max) - 1.0)).collect();
     let room = area.max.y - y - 17.0 - if t.totals.is_empty() { 0.0 } else { row_h };
     let scale = (room / heights.iter().sum::<f32>().max(0.01)).min(1.0);
     // Where the texts of column `i` are anchored.
@@ -2651,10 +2671,20 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
         };
         (x, align)
     };
-    let cells = |d: &mut dyn Draw, lines: &[Vec<String>], y: f32, h: f32, depth: u8, linked: bool| {
+    let cells = |d: &mut dyn Draw, lines: &[Vec<String>], y: f32, h: f32, depth: u8, linked: bool, row: Option<usize>| {
         for (i, cell) in lines.iter().enumerate() {
             let ink = if linked && t.link_column == Some(i) { Ink::CrossRef } else { Ink::Text };
             let (x, align) = anchor(i, depth);
+            if let Some((own, grown, runs)) = row.and_then(|ri| parts(ri, i)).and_then(|(c, g)| Some((c, g, cell_runs(&c.rich, cell)?))) {
+                let line_h = line_h * grown * scale;
+                let first = y + h / 2.0 - (cell.len().max(1) - 1) as f32 * line_h / 2.0;
+                let at: Vec<P> = (0..cell.len()).map(|k| p(x, first + k as f32 * line_h)).collect();
+                let k = scale.max(0.6);
+                let runs: Vec<Vec<Run>> = runs.into_iter().map(|line| line.into_iter().map(|mut r| { r.look.bigger *= f64::from(k); r }).collect()).collect();
+                let ink_of = |own: Option<[u8; 3]>| own.map_or(ink, Ink::Color);
+                draw_text_parts(d, &at, &[], &runs, &TextStyle::plain(size * k, align, VAnchor::Middle), &ink_of, &|e| own.targets.iter().find(|(known, _)| known == e).map(|(_, place)| *place));
+                continue;
+            }
             let first = y + h / 2.0 - (cell.len().max(1) - 1) as f32 * line_h * scale / 2.0;
             for (k, txt) in cell.iter().enumerate() {
                 d.text(p(x, first + k as f32 * line_h * scale), txt, size * scale.max(0.6), align, VAnchor::Middle, ink);
@@ -2672,6 +2702,8 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
             let cell = t.rows.get(ri).and_then(|r| r.get(c)).map(String::as_str).unwrap_or("");
             tags_linked |= device_tag_links(d, t, cell, lines.get(c).map(Vec::as_slice).unwrap_or_default(), x, align, (y, h), size * scale.max(0.6), line_h * scale);
         }
+        // So does a row whose cells have links of their own.
+        tags_linked |= t.parts.get(ri).is_some_and(|row| row.iter().any(|c| parts(ri, c.column).is_some() && c.rich.runs.iter().any(|r| r.link.is_some())));
         // The device's cell links to it (blue as cross references), else the whole row.
         if let (false, Some(Some((page, _)))) = (tags_linked, t.targets.get(ri)) {
             match t.link_column {
@@ -2682,7 +2714,7 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
         if t.shade_rows && ri % 2 == 1 {
             d.rect(p(x0, y), p(x1, y + h), 0.0, Ink::Plate, true);
         }
-        cells(d, lines, y, h, depth_of(ri), matches!(t.targets.get(ri), Some(Some(_))));
+        cells(d, lines, y, h, depth_of(ri), matches!(t.targets.get(ri), Some(Some(_))), Some(ri));
         tops.push((y, h));
         y += h;
         d.line(p(x0, y), p(x1, y), 0.1, Ink::Frame, false);
@@ -2693,7 +2725,7 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     let totals: Vec<Vec<String>> = t.totals.iter().enumerate().map(|(i, c)| wrap_cell(c, chars(i, 0), 1)).collect();
     if !t.totals.is_empty() {
         d.line(p(x0, y), p(x1, y), 0.4, Ink::Frame, false);
-        cells(d, &totals, y, row_h, 0, false);
+        cells(d, &totals, y, row_h, 0, false, None);
         y += row_h;
     }
     for x in &xs {
