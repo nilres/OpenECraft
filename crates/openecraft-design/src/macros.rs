@@ -754,7 +754,19 @@ pub fn capture(prj: &Project, page_i: usize, items: Option<&BTreeSet<u64>>, name
 /// of the new page.
 pub fn insert_page(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>) -> usize {
     let after_overview = prj.pages.get(after).is_some_and(|p| p.kind == PageKind::Overview);
-    let single = (after_overview || m.representation_key() == SINGLE_LINE).then(|| m.as_representation(SINGLE_LINE)).flatten();
+    insert_drawing(prj, after, m, values, after_overview)
+}
+
+/// Adds a page macro as a new last page, for pages that are generated: whatever page is the last
+/// one now, the macro's own type decides the kind of the new one. Returns its index.
+pub fn append_page(prj: &mut Project, m: &Macro, values: &BTreeMap<String, String>) -> usize {
+    let last = prj.pages.len().saturating_sub(1);
+    insert_drawing(prj, last, m, values, false)
+}
+
+/// [`insert_page`] with the single-line drawing of the macro if it has one and `overview` asks for it.
+fn insert_drawing(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>, overview: bool) -> usize {
+    let single = (overview || m.representation_key() == SINGLE_LINE).then(|| m.as_representation(SINGLE_LINE)).flatten();
     let kind = if single.is_some() { PageKind::Overview } else { PageKind::Schematic };
     let m = single.as_ref().unwrap_or(m);
     let clip = m.resolve(values);

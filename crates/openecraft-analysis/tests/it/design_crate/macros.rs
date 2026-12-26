@@ -186,6 +186,11 @@ fn a_page_macro_with_a_single_line_drawing_becomes_an_overview_page_after_one() 
     let plain = from_page(&prj.pages[2], "Plain");
     let at = insert_page(&mut prj, 0, &plain, &BTreeMap::new());
     assert_eq!(prj.pages[at].kind, PageKind::Schematic);
+    // A generated page goes behind the last page and stays a schematic page, also after an overview page.
+    let last = prj.pages.len() - 1;
+    prj.pages[last].kind = PageKind::Overview;
+    let at = append_page(&mut prj, &m, &BTreeMap::new());
+    assert_eq!((at, prj.pages[at].kind, prj.pages[at].symbols.len()), (last + 1, PageKind::Schematic, m.clip.symbols.len()));
 }
 
 #[test]
