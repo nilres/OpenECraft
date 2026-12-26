@@ -73,6 +73,18 @@ fn scratches(repo: &Repo) -> usize {
 }
 
 #[test]
+fn a_pull_that_changes_another_open_project_is_refused() {
+    let Some((repo, entry)) = repo("sync-beside") else { return };
+    let dir = repo.folder();
+    commit_on(&repo, &entry, "other", 1, "Theirs");
+    let ready = prepared(&dir, &entry);
+    let e = ready.free_of(&dir, &[dir.join(&entry)]).unwrap_err();
+    assert!(e.contains(&entry), "{e}");
+    // One it does not change, and one outside the repository.
+    assert_eq!(ready.free_of(&dir, &[dir.join("second").join("P.oecproj"), std::env::temp_dir().join("P.oecproj")]), Ok(()));
+}
+
+#[test]
 fn a_branch_that_is_only_behind_moves_on() {
     let Some((repo, entry)) = repo("sync-behind") else { return };
     let dir = repo.folder();
@@ -436,7 +448,11 @@ fn a_remote_that_cannot_be_reached_changes_nothing() {
 /// Commits an executable hook in the folder `.githooks` of the work tree.
 fn commit_hook(repo: &Repo, name: &str, text: &str) -> String {
     std::fs::create_dir_all(repo.0.join(".githooks")).unwrap();
-    std::fs::write(repo.0.join(".githooks").join(name), text).unwrap();
+    let hook = repo.0.join(".githooks").join(name);
+    std::fs::write(&hook, text).unwrap();
+    // git on Unix runs only executable hooks, and the index alone does not change the file.
+    #[cfg(unix)]
+    std::fs::set_permissions(&hook, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
     repo.git(&["add", "-A"]);
     repo.git(&["add", "--chmod=+x", ".githooks"]);
     repo.commit(name)

@@ -4,7 +4,7 @@ use crate::sync::take_back;
 use crate::testing::Repo;
 use openecraft_core::sample::demo_project;
 use openecraft_core::storage::merge::Side;
-use openecraft_core::store::ProjectFolder;
+use openecraft_core::store::{FolderStore, ProjectFolder, ProjectStore};
 use std::time::{Duration, Instant};
 
 /// A repository with the project in its first commit on `start`, and its manifest.
@@ -162,6 +162,30 @@ fn a_deleted_page_and_a_deleted_object_stay_or_go() {
         assert_eq!([page, symbol.id].map(|id| prj.property_rows.get(id, prop, 0).is_some()), [side == Side::Theirs; 2]);
         assert_eq!(prj.pages.iter().position(|pg| pg.id == page), (side == Side::Theirs).then_some(2));
     }
+}
+
+#[test]
+fn a_split_project_is_finished_too() {
+    let Some(repo) = Repo::new("conflicts-split") else { return };
+    let index = repo.folder().join("p.oecp");
+    let first = demo_project();
+    FolderStore::create(&index, &first).unwrap();
+    repo.commit("first");
+    let commit = |text: &str| {
+        let mut prj = first.clone();
+        describe(&mut prj, 1, text);
+        FolderStore::open(&index).unwrap().save(&prj).unwrap();
+        repo.commit(text);
+    };
+    repo.git(&["checkout", "-q", "-b", "other"]);
+    commit("Theirs");
+    repo.git(&["checkout", "-q", "start"]);
+    commit("Ours");
+    assert!(git(&repo.0, &["merge", "-q", "other"], None).is_err(), "a conflict");
+    let seen = found(&repo, "p.oecp");
+    assert!(!seen.items.is_empty() && !seen.is_blocked(), "{seen:?}");
+    done(&repo, "p.oecp", &seen, &all(&seen, Side::Theirs));
+    assert_eq!(FolderStore::open(&index).unwrap().load().unwrap().project.pages[1].description, "Theirs");
 }
 
 #[test]

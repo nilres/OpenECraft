@@ -54,6 +54,17 @@ fn switched(repo: &Repo, entry: &str, branch: &Branch) -> Result<Switched, Strin
     with(repo, entry, |order| switch(order, branch, &|| false))
 }
 
+#[test]
+fn a_switch_that_changes_another_open_project_is_refused() {
+    let Some((repo, entry)) = repo("switch-beside") else { return };
+    branch_with(&repo, &entry, "other", "Other");
+    let dir = repo.folder();
+    let e = local("other").free_of(&dir, &[dir.join(&entry)]).unwrap_err();
+    assert!(e.contains(&entry), "{e}");
+    assert_eq!(local("other").free_of(&dir, &[dir.join("second").join("P.oecproj")]), Ok(()));
+    assert_eq!(local("start").free_of(&dir, &[dir.join(&entry)]), Ok(()), "nothing changes");
+}
+
 fn created(repo: &Repo, entry: &str, name: &str) -> Result<Switched, String> {
     with(repo, entry, |order| create(order, name, &|| false))
 }

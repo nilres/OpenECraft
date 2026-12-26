@@ -4,13 +4,13 @@
 use super::commit::said;
 use super::{ask, place, Found, GitUi};
 use egui::RichText;
-use openecraft_core::fsys::display_path;
+use openecraft_core::fsys::{display_path, resolved_path};
 use openecraft_git::foreign::Question;
 use openecraft_git::sync::{Asked, Order};
 use openecraft_git::worktrees::{create, remove, Made};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_jobs::{Handle, Outcome};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 
@@ -78,7 +78,7 @@ impl GitUi {
         let Some(file) = &self.of else { return };
         let ((dir, entry), program, answers) = (place(file), self.program.clone(), self.answers.clone());
         let (stop, wanted) = (Arc::new(AtomicBool::new(false)), act.clone());
-        let stopped = stop.clone();
+        let (stopped, beside) = (stop.clone(), self.beside.clone());
         let job = self.runner().start(label(&act), move |_: &openecraft_jobs::Ctx| {
             let order = Order { dir: &dir, entry: &entry, program: program.as_ref(), answers: &answers };
             let cancelled = || stopped.load(Ordering::Acquire);
@@ -87,10 +87,15 @@ impl GitUi {
                     Asked::Asks(question) => Step::Asks(question),
                     Asked::Done(made) => Step::Made(made),
                 },
-                Act::Remove(tree) => match remove(&order, tree, &cancelled)? {
-                    Asked::Asks(question) => Step::Asks(question),
-                    Asked::Done(()) => Step::Removed,
-                },
+                Act::Remove(tree) => {
+                    if let Some(open) = open_in(tree, &beside) {
+                        return Err(tr_fmt!("A program has {} open: close it there first", display_path(open)));
+                    }
+                    match remove(&order, tree, &cancelled)? {
+                        Asked::Asks(question) => Step::Asks(question),
+                        Asked::Done(()) => Step::Removed,
+                    }
+                }
                 Act::Allow | Act::Cancel => return Err(tr("Cancelled").into()),
             };
             Ok(step)
@@ -116,6 +121,13 @@ impl GitUi {
             Outcome::Cancelled => None,
         };
     }
+}
+
+/// The first of the projects `open` (manifests and indexes) that lies in the folder `tree`. A split project has no lock that
+/// tells it.
+fn open_in<'a>(tree: &Path, open: &'a [PathBuf]) -> Option<&'a PathBuf> {
+    let tree = resolved_path(tree);
+    open.iter().find(|file| resolved_path(file).starts_with(&tree))
 }
 
 fn label(act: &Act) -> &'static str {

@@ -539,6 +539,7 @@ impl App {
             Ok(copy) => copy,
             Err(e) => return self.notify_error(ctx, e),
         };
+        let mut left_out = Vec::new();
         // The files beside the project are copied from its folder.
         self.session.finish_fold();
         let result = match path {
@@ -549,7 +550,10 @@ impl App {
                 let reports = self.plugins.reports_of(&self.session.prj);
                 let file = self.session.file_name.clone();
                 let original = file.as_deref().map(|f| openecraft_core::project_copy::Original { path: std::path::Path::new(f), archive: None });
-                openecraft_core::project_copy::write_at(&copy, original.as_ref(), c.scope, std::path::Path::new(&path), &opts, &reports).map(|p| Some(p.display().to_string()))
+                openecraft_core::project_copy::write_at(&copy, original.as_ref(), c.scope, std::path::Path::new(&path), &opts, &reports).map(|written| {
+                    left_out = written.left_out;
+                    Some(written.path.display().to_string())
+                })
             }
             None => copy.checked_json().and_then(|json| self.io.save_as(&c.file_name(io::PROJECT_EXT), (tr("OpenECraft project"), io::PROJECT_EXT), &json)),
         };
@@ -558,6 +562,7 @@ impl App {
             Ok(None) => {}
             Err(e) => self.notify_error(ctx, tr_fmt!("Copying failed: {}", e)),
         }
+        self.notify_left_out(ctx, &left_out);
     }
 
     /// Asks, without stopping the work, whether a project folder copied by hand gets a
@@ -689,12 +694,21 @@ impl App {
         let mut open = !esc;
         let mut run = false;
         let mut cancel = false;
+        let mut section_chosen = false;
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             egui::Grid::new("export_params").num_columns(2).show(ui, |ui| {
                 for (p, t) in e.params.iter().zip(texts.iter_mut()).filter(|(p, _)| p.name != "file") {
                     if let Some((label, choices)) = marking_param(&e, &p.name, &marking) {
                         ui.label(label).on_hover_text(text(&p.help));
                         marking_combo(ui, &p.name, choices, t);
+                        ui.end_row();
+                        continue;
+                    }
+                    if p.name == "working_section" {
+                        ui.label(tr("Working section")).on_hover_text(text(&p.help));
+                        let before = t.clone();
+                        section_combo(ui, &self.session.prj, t);
+                        section_chosen |= *t != before && !t.is_empty();
                         ui.end_row();
                         continue;
                     }
@@ -717,6 +731,9 @@ impl App {
                 cancel = ui.button(tr("Cancel")).clicked();
             });
         });
+        if section_chosen {
+            clear_page(&e, &mut texts);
+        }
         if run {
             match self.export_form_args(&e, lang.as_deref(), &texts) {
                 Ok((name, args)) => {
@@ -768,20 +785,20 @@ impl App {
             let out = match lang.as_deref() {
                 Some(l) => {
                     if job.cancelled() {
-                        return Done::Export { name, title, extension, out: Err(String::new()) };
+                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new() };
                     }
                     export_in(&snapshot.prj, snapshot.reports.of(&snapshot.prj), &e, l, &args)
                 }
                 None => {
                     let an = snapshot.analyse();
                     if job.cancelled() {
-                        return Done::Export { name, title, extension, out: Err(String::new()) };
+                        return Done::Export { name, title, extension, out: Err(String::new()), left_out: Vec::new() };
                     }
                     job.progress(0.5, writing);
                     (e.run)(&snapshot.prj, &an, &Args(&args))
                 }
             };
-            Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)) }
+            Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)), left_out: Vec::new() }
         }));
     }
 
@@ -794,6 +811,15 @@ impl App {
         let detail = changed.iter().map(|c| format!("{} -> {}", c.from, c.to)).collect::<Vec<_>>().join("\n");
         let text = tr_fmt!("Names changed because the target does not accept them: {}", changed.len());
         self.post(ctx, Message { text, detail, level: crate::style::Level::Warning });
+    }
+
+    /// Says which links of the project folder an archive or a copy lacks, after the message of
+    /// the saved file; all of them are listed on hover.
+    fn notify_left_out(&mut self, ctx: &egui::Context, left_out: &[String]) {
+        if !left_out.is_empty() {
+            let text = openecraft_core::store::layout::left_out_text(left_out);
+            self.post(ctx, Message { text, detail: left_out.join("\n"), level: crate::style::Level::Warning });
+        }
     }
 
     /// File name and content of an export, made at once; exporters that take a page get
@@ -829,9 +855,10 @@ impl App {
                 Outcome::Failed(err) => Err(err),
             };
             match done {
-                Ok(Done::Export { name, title, extension, out: Ok((out, changed)) }) => {
+                Ok(Done::Export { name, title, extension, out: Ok((out, changed)), left_out }) => {
                     self.export_bytes(ctx, name, (&title, &extension), &out);
                     self.notify_changed_names(ctx, &changed);
+                    self.notify_left_out(ctx, &left_out);
                 }
                 Ok(Done::Export { out: Err(err), .. }) => self.notify_error(ctx, tr_fmt!("Export failed: {}", err)),
                 Ok(Done::Model { name, model }) => self.model_read(ctx, &name, model),
@@ -889,7 +916,8 @@ impl App {
     fn export_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, extra: Map<String, serde_json::Value>, current_page: bool) -> (String, Map<String, serde_json::Value>) {
         let takes = |n: &str| e.params.iter().any(|p| p.name == n);
         let mut args = extra;
-        if current_page && takes("page") && !args.contains_key("page") {
+        let section = args.get("working_section").and_then(|v| v.as_str()).is_some_and(|s| !s.trim().is_empty());
+        if current_page && takes("page") && !args.contains_key("page") && !section {
             args.insert("page".into(), self.session.prj.pages[self.session.page].name.clone().into());
         }
         let base = openecraft_core::projects::file_stem(&self.session.prj.info.name);
@@ -1236,6 +1264,7 @@ impl App {
             },
             Purpose::Document => self.load_document(ctx, &loaded),
             Purpose::Image => self.load_image(ctx, &loaded),
+            Purpose::InsertDrawing => self.load_drawing(ctx, &loaded),
             Purpose::FormImage | Purpose::Logo | Purpose::SymbolPicture => self.picture_loaded(ctx, &loaded),
             Purpose::SymbolImage => self.symbol_image_loaded(ctx, io::short_name(&loaded.name), &loaded.bytes),
             Purpose::PageTemplates => match openecraft_core::page_templates::Library::from_json(&loaded.text()) {
@@ -1291,6 +1320,7 @@ impl App {
             Purpose::Integration => self.integration_file_loaded(ctx, &loaded.name, &loaded.bytes),
             Purpose::Ribbon => self.import_ribbon(ctx, &loaded.text()),
             Purpose::Workspaces => self.import_layouts(ctx, &loaded.text()),
+            Purpose::Plugin => self.load_plugin_file(ctx, &loaded.name, loaded.bytes),
             Purpose::Favorites => match self.insert_center.import_favorites(&loaded.text()) {
                 Ok(n) => self.notify(ctx, tr_fmt!("{} favorites added", n)),
                 Err(e) => self.notify_error(ctx, tr_fmt!("Import failed: {}", e)),
@@ -1939,6 +1969,13 @@ fn marking_param<'a>(e: &openecraft_api::Exporter, name: &str, choices: &'a [Vec
         "style" if marks_revisions(e) => Some((tr("Revision style"), (tr("Built-in style"), &choices[0]))),
         "since" if marks_revisions(e) => Some((tr("Marks since"), (tr("Last released revision"), &choices[1]))),
         _ => None,
+    }
+}
+
+/// Empties the page the export form starts with: a working section chosen there gives the pages.
+fn clear_page(e: &openecraft_api::Exporter, texts: &mut [String]) {
+    for (_, t) in e.params.iter().zip(texts).filter(|(p, _)| p.name == "page") {
+        t.clear();
     }
 }
 

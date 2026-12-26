@@ -118,6 +118,30 @@ is asked about first; for more work make a new branch. The title and the status 
 kept in `branches/` of the folder, not in git; the command line and MCP have the same functions (`branch_create` and
 the others), and an AI agent can be kept on a branch of its own (`OPENECRAFT_MCP_BRANCH`).
 
+**A branch of a working section** hands a part of the project to one person: choose the section beside the name of the new
+branch (*Whole project* limits nothing). The branch may change only that section, and the project leaves the section as it is
+until the branch is merged; both refuse any other edit with the reason.
+
+- **The objects are fixed** when the branch is made: the pages, devices and cables the section holds then, without the report
+  pages. Changing or deleting the section in the project changes nothing for the branch. New pages, devices and cables have to
+  be selected by the filter as it was, or be on a page of the branch.
+- **Across the border:** on a page of the section everything drawn may be moved and connected, also the contact of a device
+  outside, but such a device is not added, deleted or renamed there. Renaming a device of the section reaches its symbols on
+  the pages outside.
+- **What may not be edited is shown** before an edit is refused: a page outside the section on the branch, or a page of the held
+  section in the project, has 🔒 on its tab and in the page list and is read only, and the page and its *Properties* name the
+  section, in the project also the branch that holds it. On such a page the texts of a device that may still change stay
+  editable in *Properties*; on a page that is not marked, *Properties* names the device that is kept.
+- **Tags and numbers:** automatic tags go on from the project as it was when the branch was made. If the project gave the same
+  tag to a device of its own meanwhile, the merge names it: rename one of the two.
+- **Data of the whole project** (parts, forms, settings, panel layout, comments) is refused on the branch: add a new part to the
+  project before you make the branch. Report pages follow again after the merge.
+- **Two branches** cannot hold sections that share an object. A branch of the whole project may change a held section, but
+  merges such a change only after the section is given back.
+- *Release section* gives the section back without a merge. The branch stays and can still be merged, with conflicts where both
+  sides changed a value, as long as no other branch holds the section. Discarding the branch releases it too.
+- The merge and the return of the section are one undo step.
+
 ## Git
 
 *Git* (beside *Project branches*, desktop only) shows the state of the git repository a project folder or split project is
@@ -169,13 +193,14 @@ the commit changes nothing, and your choices stay. *Take the merge back* puts th
 after choices; or finish the merge with git, and your edits go with the next commit. A project you open during a merge keeps your
 edits back too, but one with git's conflict marks in its files does not open: take that merge back with `git merge --abort`. A merge
 started outside the window while the project is open holds nothing back. A rebase or cherry-pick is left to git. A split project is pulled the same way; when another program has the project folder open, pull there.
+A pull that changes files of another project open in the editor is refused: close that project first.
 
 *Branches of the repository* in the pane (or *Git branches* next to *Git*) lists the git branches. *Create branch* makes one from
 the commit checked out and takes your changes along. *Switch to it* shows the project as the other branch has it, with the undo
 steps of that branch. Commit your changes first: with changes that are not committed the switch is refused and offers
 *Commit first*. A branch only the remote has is made on this computer; one checked out in another work tree stays there. What you
 edit while git works is made again on the new branch. The switch is refused, too, when the other branch does not have the project
-at the same place, or while another program works on the project. *Delete* removes only a branch whose commits are merged, and
+at the same place, when it changes files of another project open in the editor, or while another program works on the project. *Delete* removes only a branch whose commits are merged, and
 leaves the one at the remote.
 
 *Work trees for agents* in the pane gives an AI agent a branch in a folder of its own, while your project stays open as it is.
@@ -183,7 +208,8 @@ leaves the one at the remote.
 with you. *Copy folder* copies the folder of the project there: give it to the agent's MCP server as `OPENECRAFT_MCP_ROOT`
 ([command line](../command-line.md)). Each work tree creates its objects under a client number of its own, so nothing is
 numbered twice when the branch is merged. *Remove* deletes the folder and keeps the branch, and is refused while the folder has
-changes not committed, edits not written to its files, files git ignores, or a program that has the project open.
+changes not committed, edits not written to its files, files git ignores, or a program that has the project open. A split project has no
+lock: whether another program has one open there cannot be told, so close it there first.
 
 The pane uses the git installed on the computer and says so when there is none. The settings and hooks of a repository can
 name programs, and a folder from someone else can bring them along. The pane runs none of them before you allow it: it

@@ -13,7 +13,7 @@ use openecraft_git::conflicts::{finish, Finished};
 use openecraft_git::foreign::Question;
 use openecraft_git::merge_check::{renumber_args, this_computer};
 use openecraft_git::status::{FileChange, UnderWay};
-use openecraft_git::sync::{changed_since, fetch, merge, prepare, push, refusal, take_back, Asked, Merged, Order, Pull, Pushed, Ready};
+use openecraft_git::sync::{changed_since, fetch, free_of, merge, prepare, push, refusal, take_back, Asked, Merged, Order, Pull, Pushed, Ready};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_jobs::{Handle, Outcome};
 use serde_json::Value;
@@ -103,6 +103,11 @@ impl SyncUi {
 }
 
 impl GitUi {
+    /// Shows the part of the remote branch, whose place the page pictures take.
+    pub fn show_sync(&mut self) {
+        self.pictures.open = false;
+    }
+
     /// Does what the user asked for in the part of fetch, pull and push.
     pub(super) fn sync_act(&mut self, act: Act, session: &mut Session) {
         let act = match act {
@@ -139,7 +144,7 @@ impl GitUi {
         let hold = matches!(act, Act::Merge | Act::TakeBack | Act::Finish).then(|| session.hold_for_merge()).transpose()?;
         let ((dir, entry), program, answers) = (place(&file), self.program.clone(), self.answers.clone());
         let (remote, waiting, stop) = (self.sync.remote.clone(), ready.clone(), Arc::new(AtomicBool::new(false)));
-        let stopped = stop.clone();
+        let (stopped, beside) = (stop.clone(), self.beside.clone());
         let (seen, choices, agreed) = self.sync.conflicts.order();
         let job = self.runner().start(label(act), move |_: &openecraft_jobs::Ctx| {
             let order = Order { dir: &dir, entry: &entry, program: program.as_ref(), answers: &answers };
@@ -149,6 +154,7 @@ impl GitUi {
                 (Act::Fetch, _) => fetch(&order, remote, &cancelled).map(|asked| step(asked, |()| Step::Fetched)),
                 (Act::Pull, _) => prepare(&order, &cancelled).map(|asked| step(asked, Step::Pull)),
                 (Act::Merge, Some(ready)) => {
+                    ready.free_of(&dir, &beside)?;
                     let merged = merge(&order, ready, &cancelled)?;
                     if let (Asked::Done(Merged::Stopped { until, .. }), Some(hold)) = (&merged, &hold) {
                         hold.wait_until_gone(until.clone());
@@ -156,7 +162,7 @@ impl GitUi {
                     Ok(step(merged, Step::Merged))
                 }
                 (Act::Push, _) => push(&order, remote, &cancelled).map(|asked| step(asked, Step::Pushed)),
-                (Act::TakeBack, _) => take_back(&order).map(|asked| step(asked, |()| Step::TakenBack)),
+                (Act::TakeBack, _) => free_of(&dir, "HEAD", "MERGE_HEAD", &beside).and_then(|()| take_back(&order)).map(|asked| step(asked, |()| Step::TakenBack)),
                 (Act::Finish, _) => finish(&order, &seen, &choices, &agreed, &cancelled).map(|asked| step(asked, Step::Finished)),
                 (Act::Renumber, Some(ready)) => renumber_args(&file, &ready.theirs, &this_computer()?).map(Step::Renumber),
                 (Act::Merge | Act::Renumber | Act::Allow | Act::Cancel, _) => Err(tr("Cancelled").into()),

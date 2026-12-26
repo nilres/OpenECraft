@@ -14,18 +14,18 @@ fn settings_and_hooks_of_the_repository_are_named() {
     std::fs::write(hooks.join("pre-commit"), "echo").unwrap();
     std::fs::write(hooks.join("pre-push.sample"), "echo").unwrap();
     std::fs::write(hooks.join("README.md"), "text").unwrap();
-    for (key, value) in [("core.sshCommand", "evil"), ("credential.https://example.com.helper", "!evil\nuser.name = x"), ("filter.a.b.smudge", "evil"), ("hook.x.command", "evil"), ("submodule.a.update", "!evil"), ("submodule.b.update", "merge")] {
+    for (key, value) in [("core.sshCommand", "evil"), ("credential.https://example.com.helper", "!evil\nuser.name = x"), ("filter.a.b.smudge", "evil"), ("hook.x.command", "evil"), ("submodule.a.update", "!evil"), ("submodule.b.update", "merge"), ("pager.log", "evil"), ("pager.diff", "false"), ("alias.planted", "!evil"), ("alias.st", "status"), ("difftool.a.cmd", "evil")] {
         repo.git(&["config", key, value]);
     }
     std::fs::write(repo.0.join(".git/more"), "[gpg]\n\tprogram = evil\n").unwrap();
     repo.git(&["config", "include.path", "more"]);
     let question = foreign(&repo.folder(), None).unwrap();
     let found = texts(&question);
-    for text in ["core.sshcommand = evil", "credential.https://example.com.helper = !evil\\nuser.name = x", "filter.a.b.smudge = evil", "hook.x.command = evil", "submodule.a.update = !evil", "gpg.program = evil", "include.path = more"] {
+    for text in ["core.sshcommand = evil", "credential.https://example.com.helper = !evil\\nuser.name = x", "filter.a.b.smudge = evil", "hook.x.command = evil", "submodule.a.update = !evil", "gpg.program = evil", "include.path = more", "pager.log = evil", "alias.planted = !evil", "difftool.a.cmd = evil"] {
         assert!(found.contains(&text), "{text} in {found:?}");
     }
     assert!(found.iter().any(|t| t.starts_with("core.hookspath")) && found.iter().any(|t| t.ends_with("pre-commit")));
-    assert_eq!(found.len(), 9, "{found:?}");
+    assert_eq!(found.len(), 12, "{found:?}");
 }
 
 /// A push into a folder runs the hooks of the repository there: it is asked about, however the settings lead to it.

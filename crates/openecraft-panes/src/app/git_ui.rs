@@ -65,6 +65,8 @@ pub struct GitUi {
     question: Option<Question>,
     /// What became of the set-up.
     result: Option<Result<Done, String>>,
+    /// The manifests and indexes of the other open projects (given by the editor), which nothing holds while git changes files.
+    pub beside: Vec<PathBuf>,
     /// The manifest or index the rest is about.
     of: Option<PathBuf>,
     state: Option<State>,
@@ -300,6 +302,7 @@ impl GitUi {
             program: self.program.take(),
             answers: std::mem::take(&mut self.answers),
             set_up_open: self.set_up_open,
+            beside: std::mem::take(&mut self.beside),
             of: file.map(Path::to_path_buf),
             commit,
             sync,
@@ -593,7 +596,7 @@ fn result(done: &Done, ui: &mut egui::Ui) {
         let text = match hook.state {
             HookState::Written | HookState::Kept { calls: true } => continue,
             HookState::Kept { calls: false } => tr_fmt!("The hook {} of the repository was kept. Add this line to it:", hook.name),
-            HookState::Outside => tr_fmt!("Git takes the hooks from a folder outside the repository (core.hooksPath), where nothing is written. Add this line to the hook {} there:", hook.name),
+            HookState::Outside => tr_fmt!("Git takes the hooks from another folder than its own (core.hooksPath), where nothing is written. Add this line to the hook {} there:", hook.name),
         };
         ui.colored_label(crate::style::warning(), text);
         ui.monospace(&hook.call);

@@ -62,8 +62,15 @@ pub fn check(dir: &Path, entry: &str, ours_at: Option<&str>, theirs_at: &str) ->
     let maps = projects.each_ref().map(|prj| prj.as_ref().map(names).unwrap_or_default());
     let mut findings: Vec<Value> = found.iter().map(|f| finding(f, &maps, |tag| marks.each_ref().map(|side| side.contains(tag)))).collect();
     findings.extend(unread);
-    if bases.len() > 1 {
-        let text = tr_fmt!("The two sides have {} merge bases: git merges with all of them made into one, this check compares with {} only, so the merge can differ from what is listed", bases.len(), base_at);
+    // git takes over a file that only one side changed without the merge driver, which alone refuses it.
+    let both = |file: &str| {
+        let at = [&base, &ours, &theirs].map(|side| side.get(file));
+        at[0] != at[1] && at[0] != at[2] && at[1] != at[2]
+    };
+    for (f, out) in found.iter().zip(&mut findings).filter(|(f, _)| matches!(f.kind, Found::Change(Change::Refused(_)))) {
+        out["conflict"] = both(&f.file).into();
+    }
+    if let Some(text) = several_bases(&bases) {
         findings.push(json!({ "kind": "merge_bases", "bases": bases, "conflict": false, "text": text }));
     }
     let mut compared = false;
@@ -76,6 +83,12 @@ pub fn check(dir: &Path, entry: &str, ours_at: Option<&str>, theirs_at: &str) ->
     }
     let conflicts = findings.iter().filter(|f| f["conflict"] == json!(true)).count();
     Ok(json!({ "base": base_at, "ours": ours_at, "theirs": theirs_at, "conflicts": conflicts, "numbers_compared": compared, "findings": findings }))
+}
+
+/// That git made one merge base of several, while the sides are compared with the first of `bases` only.
+pub fn several_bases(bases: &[String]) -> Option<String> {
+    let first = bases.first().filter(|_| bases.len() > 1)?;
+    Some(tr_fmt!("The two sides have {} merge bases: git merges with all of them made into one, this check compares with {} only, so the merge can differ from what is listed", bases.len(), first))
 }
 
 /// The findings for the side `side` that cannot be read as a project (`error`): each file of it that does not parse, but
@@ -128,7 +141,7 @@ pub fn give_again(next: &mut Project, entry: &str, files: &Files, of: &Sides, pr
             }
         }
     }
-    let tags = values::tags_again(next, entry, files, theirs_project, &incoming)?;
+    let tags = values::tags_again(next, entry, files, projects, &incoming)?;
     let fixed = tr("It is on a released or protected page, or one of the two objects is protected");
     kept.extend(open.into_iter().filter(|(ids, _)| !ids.iter().all(|id| tags.iter().any(|t| t.id == *id))).map(|(_, listed)| left(listed, fixed)));
     let wires = values::wires_again(next, ours_project, theirs_project)?;
