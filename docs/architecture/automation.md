@@ -5,11 +5,11 @@ How AI agents and scripts create and change projects, with or without the editor
 OpenECraft is designed for AI agents as much as for people. Whatever an agent uses to reach it, now or later, it gets
 the same powers as the editor.
 
-- **One command registry for every front end.** Every function of the editor is a command of a plugin; the Rust API,
-  the command line, the MCP server and any future protocol take their commands from the same registry. It is a rule
-  ([D-H1](../roadmap/decisions.md#d-h1)) that nothing is available only in the editor, and it is not reached yet: see
-  [Parity with the editor](#parity-with-the-editor). Every command can also be reached without hover or a right-click
-  (from the ribbon, a pane or a selection's command list), so a touch interface (item
+- **One command registry for every front end.** The Rust API, the command line, the MCP server and any future protocol
+  take their commands from the same registry. The rule is that every change a user can make in the editor is a command
+  there ([D-H1](../roadmap/decisions.md#d-h1)). That is not reached yet: see
+  [Parity with the editor](#parity-with-the-editor). Every command is also to be reached without hover or a
+  right-click (from the ribbon, a pane or a selection's command list), so a touch interface (item
   [6.16](../roadmap/phase-6-beyond.md#6-16)) offers the same commands.
 - **Without the editor.** The engine runs headless: an agent creates, opens, changes, checks and exports projects
   through the command line, MCP or the API without the editor ever starting.
@@ -46,10 +46,19 @@ the same powers as the editor.
 **The rule.** Every change of the project a user can make in the editor is a command of the registry or, when it needs
 the session or the machine (files, undo, branches), a tool of the command line and MCP server.
 
-**The exception.** Releasing or approving a revision and accepting a safety finding stay with a named person. An agent
-may prepare them, never complete them. Today the editor's steps `release_revision` and `decide_revision` have no
-command. `accept_message` does not tell a safety finding from another one yet: it accepts any message, for whoever
-calls it.
+**The exception.** Releases and safety sign-offs stay with a named person: releasing or approving a revision, accepting
+a safety finding, and the signature and verdicts of an inspection report. An agent may prepare them, never complete
+them. The editor's steps `release_revision` and `decide_revision` have no command. These commands cross the line today,
+because nothing tells an agent from a person yet:
+
+| Command | What it can complete |
+| --- | --- |
+| `accept_message` | Accepts any message, a safety finding too, under any user name |
+| `inspection_report` | Sets the inspector, the tester, `signed_by`, `signed_on` and the results that give the verdicts |
+| `start_revision`, a parameter of every changing built-in command | Unlocks released pages; when nothing is released, it first releases a revision without approval (`revision::start_next`), also after `delete_revision` |
+| `edit_revision` | Changes the date, author and description of a released revision |
+| `delete_revision` | Deletes a released revision with the pages it kept |
+| `set_protection` | Takes the protection off a page, function or device |
 
 **The gaps.** Not every edit has its command yet. `openecraft/src/conventions/command_parity.txt` lists the edits whose
 command has another name, those reserved for a person, those that only follow from another edit, and the known gaps
@@ -58,12 +67,17 @@ deleting harnesses, the revision workflow (create, submit, withdraw), reviews an
 removing items from the panel layout.
 
 **The test.** `every_edit_of_the_editor_has_a_command` (`openecraft/src/conventions/steps.rs`) reads the source of the
-editor, its crates and the website as syntax trees, follows the name of every undo step to where it is written and fails
-for one that is neither a command nor in the file, for a name it cannot read and for a line no longer needed. The number
-of gaps is fixed in the test and only falls. The test compares names, not what a command does, and it has two blind
-spots a reviewer has to watch: a further change made inside a step that is listed already, and one inside a view that
-writes its copy of the project while it is drawn (the page editor, the panel layout, the property panes), where only the
-function that writes is listed.
+editor, its crates and the website as syntax trees and follows the name of every undo step to where it is written, also
+through imports under another name. It fails for a step that is neither a command nor in the file, for a name or a call
+it cannot read and for a line no longer needed. The lines without a command (gaps, reserved for a person, no change of
+their own) each have a highest number, which only falls.
+
+The test compares names, not what a command does. A reviewer has to watch what it cannot see:
+
+- a step that takes the name of a command, or of a line that maps to one, but changes something else;
+- a further change inside a step that is listed already, or in the same file under a listed name;
+- a further change inside a view that writes its copy of the project while it is drawn (the page editor, the panel
+  layout, the property panes): only the function that writes is listed.
 
 ## Operation events
 

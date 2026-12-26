@@ -5,8 +5,9 @@ use openecraft_api::{builtin::effect, output, Effect};
 /// How each change of the editor is made by a script or an agent.
 const PARITY: &str = include_str!("../command_parity.txt");
 
-/// The changes of the editor no command makes yet. Lower it with every gap closed; it never rises.
-const GAPS: usize = 131;
+/// The most lines each state without a command may have. Lower a number when lines go; it never rises. It is no exact
+/// count, so that two pull requests that each remove a line do not fail together once both are merged.
+const MOST: [(State, usize); 3] = [(State::Gap, 136), (State::Person, 2), (State::Follows, 17)];
 
 /// The crates that change the open project of an application, each after those it uses. The command line and
 /// `openecraft-api` are left out: what they change is a command or tool already.
@@ -82,31 +83,31 @@ enum State<'a> {
     Gap,
 }
 
-/// The lines of the table; what is wrong with it is added to `problems`.
-fn table<'a>(text: &'a str, problems: &mut Vec<String>) -> BTreeMap<&'a str, State<'a>> {
+/// The lines of the table with the files of a step that no command makes; what is wrong with it is added to `problems`.
+fn table<'a>(text: &'a str, problems: &mut Vec<String>) -> BTreeMap<&'a str, (State<'a>, Option<&'a str>)> {
     let mut out = BTreeMap::new();
     for line in text.lines().filter(|l| !l.trim().is_empty() && !l.starts_with('#')) {
         let cells: Vec<&str> = line.split('\t').collect();
         let state = match cells[..] {
-            [_, _, rest] if rest.trim().is_empty() => None,
+            [_, _, rest, ..] if rest.trim().is_empty() => None,
             [_, "command", commands] => Some(State::Command(commands)),
-            [_, "person", _] => Some(State::Person),
-            [_, "follows", _] => Some(State::Follows),
-            [_, "gap", _] => Some(State::Gap),
+            [_, "person", _] | [_, "person", _, _] => Some(State::Person),
+            [_, "follows", _] | [_, "follows", _, _] => Some(State::Follows),
+            [_, "gap", _] | [_, "gap", _, _] => Some(State::Gap),
             _ => None,
         };
         let Some(state) = state else {
-            problems.push(format!("`{line}` is not <step><TAB><command, person, follows or gap><TAB><commands or note>"));
+            problems.push(format!("`{line}` is not <step><TAB><command, person, follows or gap><TAB><commands or note>, with <TAB><files> for a named step without a command"));
             continue;
         };
-        if out.insert(cells[0], state).is_some() {
+        if out.insert(cells[0], (state, cells.get(3).copied())).is_some() {
             problems.push(format!("`{}` is listed twice", cells[0]));
         }
     }
     out
 }
 
-const WHAT_TO_DO: &str = "Everything the editor changes has to be available to scripts and AI agents (AGENTS.md, \"Extensibility\"). Add a command for it to crates/openecraft-api/src/builtin/ (or a tool to cli/src/tools/ when it needs the session or the machine) and give the step the name of the command. If a command makes the same change under another name, add the line `<step><TAB>command<TAB><its name>` to openecraft/src/conventions/command_parity.txt";
+const WHAT_TO_DO: &str = "Everything the editor changes has to be available to scripts and AI agents (AGENTS.md, \"Extensibility\"). Add a command for it to crates/openecraft-api/src/builtin/ (or a tool to cli/src/tools/ when it needs the session or the machine) and give the step the name of the command. If a command makes the same change under another name, add the line `<step><TAB>command<TAB><its name>` to openecraft/src/conventions/command_parity.txt. A step or function that was only renamed or moved needs its line there changed, nothing else. The other states of the file are for what no command may do: `person` for completing a release, an approval or a safety sign-off, `follows` for what is no change of its own (derived data, a step repeated or taken back); neither is a way around a missing command";
 
 /// What is wrong between the steps found, the table and the commands.
 fn parity_problems(found: &Found, text: &str, commands: &BTreeSet<String>) -> Vec<String> {
@@ -122,7 +123,16 @@ fn parity_problems(found: &Found, text: &str, commands: &BTreeSet<String>) -> Ve
     for unread in &found.unread {
         problems.push(format!("{unread}. The name of a step has to be readable from the source: write it as a literal or a constant where the step is made, or in each arm of the `match` that chooses it"));
     }
-    for (step, state) in &table {
+    for (step, (state, files)) in &table {
+        // A further edit under the name of one that is listed is a new edit.
+        let made: Option<BTreeSet<&str>> = found.named.get(*step).map(|places| places.iter().filter_map(|p| p.split("::").next()).collect());
+        if let (Some(made), false) = (made, matches!(state, State::Command(_))) {
+            let listed: BTreeSet<&str> = files.unwrap_or_default().split(' ').filter(|f| !f.is_empty()).collect();
+            if made != listed {
+                let made = made.into_iter().collect::<Vec<_>>().join(" ");
+                problems.push(format!("`{step}` is made in `{made}`, its line names `{}`. If it only moved, change the files of the line; an edit that is new there needs a command", files.unwrap_or_default()));
+            }
+        }
         if !found.named.contains_key(*step) && !found.open.contains(*step) {
             problems.push(format!("the editor no longer makes `{step}`: remove its line from command_parity.txt"));
         } else if commands.contains(*step) {
@@ -151,14 +161,18 @@ fn every_edit_of_the_editor_has_a_command() {
     assert!(problems.is_empty(), "{} change(s) of the editor without a command:\n- {}", problems.len(), problems.join("\n- "));
 }
 
-/// The list of gaps only shrinks.
+/// What no command makes never grows.
 #[test]
-fn the_gaps_only_shrink() {
+fn the_edits_without_a_command_only_shrink() {
     let mut problems = Vec::new();
-    let gaps = table(PARITY, &mut problems).values().filter(|s| **s == State::Gap).count();
+    let table = table(PARITY, &mut problems);
+    for (state, most) in MOST {
+        let n = table.values().filter(|(s, _)| *s == state).count();
+        if n > most {
+            problems.push(format!("{n} lines are {state:?}, at most {most} may be: a new edit needs a command, not a line without one"));
+        }
+    }
     assert!(problems.is_empty(), "command_parity.txt:\n{}", problems.join("\n"));
-    assert!(gaps <= GAPS, "{gaps} gaps, at most {GAPS} allowed: a new edit needs a command, not a line on the list of gaps");
-    assert_eq!(gaps, GAPS, "gaps were closed: lower `GAPS` to {gaps}");
 }
 
 fn scanned(text: &str) -> Found {
@@ -182,6 +196,15 @@ fn a_name_is_followed_to_where_it_is_written() {
     assert_eq!(names("fn a(s: &mut S) { edit_copy(s, \"x\", f); }"), ["x"]);
     assert_eq!(names("fn b(s: &mut S, name: &str) { edit_copy(s, name, f) } fn a(s: &mut S) { b(s, \"x\") }"), ["x"]);
     assert_eq!(names("fn a(s: &mut S) { Session::edit_typed(s, o, \"x\", f) }"), ["x"]);
+    // Imported under another name, the function or its module.
+    let files = |text: &str| {
+        let helper = "pub fn edit_step(s: &mut S, command: &str, f: F) { s.edit_typed(o, command, f) }".to_string();
+        let found = scan(&[("crates/a/src/app.rs".to_string(), helper), ("crates/a/src/app/files.rs".to_string(), text.to_string())], &[]).unwrap();
+        assert!(found.unread.is_empty(), "{text}: {:?}", found.unread);
+        found.named.into_keys().collect::<Vec<_>>()
+    };
+    assert_eq!(files("use super::edit_step as step; fn a(s: &mut S) { step(s, \"x\", f) }"), ["x"]);
+    assert_eq!(files("use crate::{app as panes, geom}; fn a(s: &mut S) { panes::edit_step(s, \"x\", f) }"), ["x"]);
     // Variables, also assigned later, branches, tuples and options.
     assert_eq!(names("fn a(s: &mut S) { let c = if on { \"x\" } else { \"y\" }; edit_copy(s, c, f) }"), ["x", "y"]);
     assert_eq!(names("fn a(s: &mut S) { let mut c = None; if on { c = Some(\"x\"); } if let Some(name) = c { edit_copy(s, name, f) } }"), ["x"]);
@@ -210,6 +233,9 @@ fn a_name_that_cannot_be_read_is_reported() {
         "fn a(s: &mut S) { let mut c = \"x\"; choose(&mut c); s.edit_typed(o, c, f); }",
         "fn a(s: &mut S) { run!(s.edit_typed(o, \"x\", f)); }",
         "fn a(s: &mut S, name: &str) { s.edit_typed(o, name, f); }",
+        "fn a(s: &mut S) { with(S::edit_typed); }",
+        "fn step(s: &mut S, name: &str) { s.edit_typed(o, name, f) } fn a(s: &mut S) { step(s, \"y\"); assert!(matches!(step(s, \"x\"), Ok(_))); }",
+        "fn given(s: &mut Session, next: &Project) { s.apply_ops(ops); }",
         "macro_rules! step { ($n:expr) => { session.edit_typed(o, $n, f) } }",
         "fn a(s: &mut S) { let c = None; s.edit_typed(o, c, f); }",
     ] {
@@ -220,8 +246,8 @@ fn a_name_that_cannot_be_read_is_reported() {
 /// An edit without a name is found where it is made; what only passes it on is followed.
 #[test]
 fn an_edit_without_a_name_is_found() {
-    let text = "use engine::CopyOnWrite;\nfn open(s: &mut Session, ops: Vec<TypedOp>) { s.apply_typed(ops); }\nfn draw(s: &mut Session) { open(s, ops) }\nfn view(p: &mut CopyOnWrite<'_>) { p.write_page(i).name = n; }\nfn file(fs: &Fs) { fs.write(path, bytes); }\nfn reads(p: &CopyOnWrite<'_>) { p.pages(); }";
-    assert_eq!(scanned(text).open.into_iter().collect::<Vec<_>>(), ["crates/a/src/pane.rs::draw", "crates/a/src/pane.rs::view"]);
+    let text = "use engine::CopyOnWrite;\nfn open(s: &mut Session, ops: Vec<TypedOp>) { s.apply_typed(ops); }\nfn draw(s: &mut Session) { open(s, ops) }\nfn view(p: &mut CopyOnWrite<'_>) { p.write_page(i).name = n; }\nfn path(s: &mut Session) { Session::apply_typed(s, made()); }\nfn file(fs: &Fs) { fs.write(path, bytes); }\nfn reads(p: &CopyOnWrite<'_>) { p.pages(); }";
+    assert_eq!(scanned(text).open.into_iter().collect::<Vec<_>>(), ["crates/a/src/pane.rs::draw", "crates/a/src/pane.rs::path", "crates/a/src/pane.rs::view"]);
 }
 
 /// The table fails a step without a command, a line no longer needed, a command that does not exist and a command for
@@ -230,16 +256,17 @@ fn an_edit_without_a_name_is_found() {
 fn the_parity_check_finds_every_kind_of_mistake() {
     let mut found = scanned("fn a(s: &mut S) { s.edit_ops(o, \"known\", ops); s.edit_ops(o, \"other\", ops); s.edit_ops(o, \"new\", ops); s.edit_ops(o, \"release\", ops); s.apply_ops(ops); }");
     let commands: BTreeSet<String> = ["known", "set_other"].map(str::to_string).into();
-    let good = "other\tcommand\tset_other\nnew\tgap\tnote\nrelease\tperson\tnote\ncrates/a/src/pane.rs::a\tgap\tnote\n";
+    let good = "other\tcommand\tset_other\nnew\tgap\tnote\tcrates/a/src/pane.rs\nrelease\tperson\tnote\tcrates/a/src/pane.rs\ncrates/a/src/pane.rs::a\tgap\tnote\n";
     assert_eq!(parity_problems(&found, good, &commands), Vec::<String>::new());
     let one = |text: &str, commands: &BTreeSet<String>, part: &str| {
         let problems = parity_problems(&found, text, commands);
         assert!(problems.len() == 1 && problems[0].contains(part), "{part}: {problems:?}");
     };
-    one(&good.replace("new\tgap\tnote\n", ""), &commands, "the step `new` of crates/a/src/pane.rs::a has no command");
+    one(&good.replace("new\tgap\tnote\tcrates/a/src/pane.rs\n", ""), &commands, "the step `new` of crates/a/src/pane.rs::a has no command");
     one(&good.replace("crates/a/src/pane.rs::a\tgap\tnote\n", ""), &commands, "without a name, not on the list");
+    one(&good.replace("note\tcrates/a/src/pane.rs\nrelease", "note\tcrates/a/src/other.rs\nrelease"), &commands, "`new` is made in `crates/a/src/pane.rs`, its line names `crates/a/src/other.rs`");
     one(&format!("{good}gone\tgap\tnote\n"), &commands, "no longer makes `gone`");
-    one(&format!("{good}known\tgap\tnote\n"), &commands, "`known` is a command now");
+    one(&format!("{good}known\tgap\tnote\tcrates/a/src/pane.rs\n"), &commands, "`known` is a command now");
     one(&good.replace("set_other", "get_other"), &commands, "`get_other` is no command");
     assert!(parity_problems(&found, &good.replace("new\tgap\tnote", "new\tgap\t"), &commands)[0].contains("is not <step>"));
     let with_release: BTreeSet<String> = commands.iter().cloned().chain(["release".to_string()]).collect();

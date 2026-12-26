@@ -54,6 +54,8 @@ struct Function<'a> {
     inside: Option<usize>,
     body: &'a Expr,
     calls: Vec<Call<'a>>,
+    /// Functions taken as a value, and calls inside macros the scan cannot read.
+    mentions: Vec<Call<'a>>,
     names: Names<'a>,
     /// Where a closure stands in the function it is in.
     stands: usize,
@@ -110,6 +112,8 @@ struct Sources<'a> {
     others: HashSet<&'a str>,
     /// The modules of the sources scanned.
     stems: HashSet<&'a str>,
+    /// The names a file gives to what it imports: `use super::edit_step as step` → `step`: `[super, edit_step]`.
+    aliases: HashMap<&'a str, HashMap<String, Vec<String>>>,
     /// The text of each file.
     texts: HashMap<&'a str, &'a str>,
     /// The crates, a crate after those it can call.
@@ -130,7 +134,7 @@ pub fn scan(sources: &[(String, String)], constants: &[(String, String)]) -> Res
         flatten(path, &file.items, &mut items);
     }
     let bodies: Vec<Expr> = items.iter().map(|i| Expr::Block(syn::ExprBlock { attrs: Vec::new(), label: None, block: i.block.clone() })).collect();
-    let mut all = Sources { functions: Vec::new(), named: HashMap::new(), callers: HashMap::new(), constants: HashMap::new(), stems: sources.iter().map(|(path, _)| stem(path)).collect(), others: constants.iter().map(|(path, _)| stem(path)).collect(), texts: HashMap::new(), crates: Vec::new(), made: Vec::new() };
+    let mut all = Sources { functions: Vec::new(), named: HashMap::new(), callers: HashMap::new(), constants: HashMap::new(), stems: sources.iter().map(|(path, _)| stem(path)).collect(), others: constants.iter().map(|(path, _)| stem(path)).collect(), aliases: HashMap::new(), texts: HashMap::new(), crates: Vec::new(), made: Vec::new() };
     for (path, text) in sources {
         all.texts.insert(path, text);
         if !all.crates.contains(&crate_of(path)) {
@@ -142,10 +146,16 @@ pub fn scan(sources: &[(String, String)], constants: &[(String, String)]) -> Res
             all.constants.entry(c.0).or_default().push((path, c.1));
         }
     }
+    for (path, file) in &files {
+        let mut aliases = Aliases::default();
+        aliases.visit_file(file);
+        all.aliases.insert(path, aliases.0);
+    }
     let mut unread = BTreeSet::new();
     for (path, file) in &files {
-        let macros = file.items.iter().filter_map(|i| if let Item::Macro(m) = i { Some(hidden(&m.mac)) } else { None });
-        unread.extend(macros.flatten().map(|h| format!("{path}: {h}")));
+        let macros = file.items.iter().filter_map(|i| if let Item::Macro(m) = i { Some(calls_in_macro(&m.mac)) } else { None });
+        let edits = |c: &Call| is_edit(c) || c.name == "edit_copy" || c.name == "edit_step";
+        unread.extend(macros.flatten().filter(edits).map(|c| format!("{path}: `{}` inside a macro: call it outside the macro", c.name)));
     }
     for (item, body) in items.iter().zip(&bodies) {
         let params = item.sig.inputs.iter().filter_map(|a| match a {
@@ -171,10 +181,11 @@ pub fn scan(sources: &[(String, String)], constants: &[(String, String)]) -> Res
             inside: None,
             body,
             calls: Vec::new(),
+            mentions: Vec::new(),
             names: Names::default(),
             stands: 0,
         };
-        all.add(function, &mut unread);
+        all.add(function);
     }
     for (i, f) in all.functions.iter().enumerate() {
         all.named.entry(f.name.clone()).or_default().push(i);
@@ -184,6 +195,12 @@ pub fn scan(sources: &[(String, String)], constants: &[(String, String)]) -> Res
     let mut found = all.follow();
     found.unread.extend(unread);
     Ok(found)
+}
+
+/// Whether a call without its arguments names a function of the session that changes the project (`write` has too common
+/// a name to say so).
+fn is_edit(c: &Call) -> bool {
+    NAMED.iter().any(|(n, _)| c.name == *n) || OPEN.iter().any(|(n, _)| c.name == *n && !n.starts_with("write"))
 }
 
 /// Whether a parameter of this type is the change itself: ops, or a function that writes the project.
@@ -267,12 +284,49 @@ fn segments(path: &syn::Path) -> Vec<String> {
     path.segments.iter().map(|s| s.ident.to_string()).collect()
 }
 
-/// The functions that change the project named inside a macro, which is no syntax the scan can read.
-fn hidden(m: &syn::Macro) -> Vec<String> {
-    let text = m.tokens.to_string();
-    let words: HashSet<&str> = text.split(|c: char| !c.is_alphanumeric() && c != '_').collect();
-    let names = NAMED.iter().map(|(n, _)| *n).chain(["edit_copy", "edit_step", "apply_ops", "apply_typed"]);
-    names.filter(|n| words.contains(n)).map(|n| format!("`{n}` inside the macro `{}!`: call it outside the macro", tokens(&m.path))).collect()
+/// The names a file imports under another one.
+#[derive(Default)]
+struct Aliases(HashMap<String, Vec<String>>);
+
+impl<'a> Visit<'a> for Aliases {
+    fn visit_item_use(&mut self, u: &'a syn::ItemUse) {
+        self.read(&u.tree, &mut Vec::new());
+    }
+}
+
+impl Aliases {
+    fn read(&mut self, tree: &syn::UseTree, path: &mut Vec<String>) {
+        match tree {
+            syn::UseTree::Path(p) => {
+                path.push(p.ident.to_string());
+                self.read(&p.tree, path);
+                path.pop();
+            }
+            syn::UseTree::Rename(r) => {
+                // `use pane::{self as p}` renames the module.
+                let own = (r.ident != "self").then(|| r.ident.to_string());
+                self.0.insert(r.rename.to_string(), path.iter().cloned().chain(own).collect());
+            }
+            syn::UseTree::Group(g) => g.items.iter().for_each(|t| self.read(t, path)),
+            _ => {}
+        }
+    }
+}
+
+/// The calls written in the text of a macro, which is no syntax the scan can read: their names, without the arguments.
+fn calls_in_macro<'a>(m: &syn::Macro) -> Vec<Call<'a>> {
+    // The parts between the quotes are texts.
+    let text: String = m.tokens.to_string().replace("\\\"", "").split('"').step_by(2).collect::<Vec<_>>().join(" ");
+    let ident = |t: &str| -> String { t.trim_end().chars().rev().take_while(|c| c.is_alphanumeric() || *c == '_').collect::<Vec<_>>().into_iter().rev().collect() };
+    let opens = text.char_indices().filter(|(_, c)| *c == '(').map(|(i, _)| i);
+    let called = opens.filter_map(|i| {
+        let before = text[..i].trim_end();
+        let name = ident(before);
+        let rest = before.strip_suffix(name.as_str())?.trim_end();
+        let module = rest.strip_suffix("::").map(ident).filter(|m| !m.is_empty());
+        (!name.is_empty()).then(|| Call { method: rest.ends_with('.'), name, module, args: Vec::new() })
+    });
+    called.collect()
 }
 
 /// Reads the calls, variables, constructors and named closures of a body.
@@ -282,8 +336,7 @@ struct Walk<'a> {
     names: Names<'a>,
     made: Vec<Made<'a>>,
     closures: Vec<(String, &'a syn::ExprClosure, usize)>,
-    /// Macros whose arguments name a function that changes the project.
-    hidden: Vec<String>,
+    mentions: Vec<Call<'a>>,
     place: usize,
 }
 
@@ -379,8 +432,16 @@ impl<'a> Visit<'a> for Walk<'a> {
             } else {
                 self.calls.push(Call { name, module: path.iter().rev().nth(1).cloned(), method: false, args: c.args.iter().collect() });
             }
+            // The function itself is no value taken (`visit_expr_path`).
+            c.args.iter().for_each(|a| self.visit_expr(a));
+            return;
         }
         syn::visit::visit_expr_call(self, c);
+    }
+    fn visit_expr_path(&mut self, p: &'a syn::ExprPath) {
+        let path = segments(&p.path);
+        let name = path.last().cloned().unwrap_or_default();
+        self.mentions.push(Call { name, module: path.iter().rev().nth(1).cloned(), method: false, args: Vec::new() });
     }
     fn visit_expr_method_call(&mut self, c: &'a syn::ExprMethodCall) {
         self.calls.push(Call { name: c.method.to_string(), module: None, method: true, args: c.args.iter().collect() });
@@ -391,33 +452,60 @@ impl<'a> Visit<'a> for Walk<'a> {
         syn::visit::visit_expr_struct(self, s);
     }
     fn visit_macro(&mut self, m: &'a syn::Macro) {
-        self.hidden.extend(hidden(m));
+        self.mentions.extend(calls_in_macro(m));
     }
     // Functions inside a body are rare and read as part of it.
 }
 
 impl<'a> Sources<'a> {
-    fn add(&mut self, mut function: Function<'a>, unread: &mut BTreeSet<String>) {
+    fn add(&mut self, mut function: Function<'a>) {
         let mut walk = Walk::default();
         walk.visit_expr(function.body);
         function.calls = walk.calls;
+        for c in &mut function.calls {
+            self.unalias(function.file, c);
+        }
+        function.mentions = walk.mentions;
+        for c in &mut function.mentions {
+            self.unalias(function.file, c);
+        }
         function.names = walk.names;
-        let (at, file, place) = (self.functions.len(), function.file, place(&function));
-        unread.extend(walk.hidden.into_iter().map(|h| format!("{place}: {h}")));
+        let (at, file) = (self.functions.len(), function.file);
         self.functions.push(function);
         self.made.extend(walk.made.into_iter().map(|m| (at, m)));
         for (name, c, stands) in walk.closures {
             let params = c.inputs.iter().map(pat_name).collect();
             let types: Vec<_> = c.inputs.iter().map(tokens).collect();
             let passes_change = types.iter().any(|t| takes_change(t));
-            self.add(Function { file, name, params, types, passes_change, public: false, of: None, method: false, inside: Some(at), body: &c.body, calls: Vec::new(), names: Names::default(), stands }, unread);
+            self.add(Function { file, name, params, types, passes_change, public: false, of: None, method: false, inside: Some(at), body: &c.body, calls: Vec::new(), mentions: Vec::new(), names: Names::default(), stands });
+        }
+    }
+
+    /// Gives a call the name its function or type is declared by.
+    fn unalias(&self, file: &str, c: &mut Call) {
+        let aliases = &self.aliases[file];
+        let meant = |n: &str| aliases.get(n);
+        if let Some(path) = c.module.as_deref().and_then(meant) {
+            c.module = path.last().cloned();
+        } else if let (None, false, Some(path)) = (&c.module, c.method, meant(&c.name)) {
+            c.module = path.iter().rev().nth(1).cloned();
+            c.name = path.last().cloned().unwrap_or_default();
         }
     }
 
     /// Whether `call` in the function `from` can be one of the function `to`.
     fn calls(&self, from: usize, call: &Call, to: usize) -> bool {
-        let (caller, called) = (&self.functions[from], &self.functions[to]);
+        let called = &self.functions[to];
         if call.name != called.name || call.args.len() != called.params.len() + usize::from(called.method && !call.method) {
+            return false;
+        }
+        self.reaches(from, call, to)
+    }
+
+    /// Whether the name of `call`, as written in the function `from`, can mean the function `to`, whatever its arguments.
+    fn reaches(&self, from: usize, call: &Call, to: usize) -> bool {
+        let (caller, called) = (&self.functions[from], &self.functions[to]);
+        if call.name != called.name {
             return false;
         }
         if let Some(inside) = called.inside {
@@ -436,7 +524,7 @@ impl<'a> Sources<'a> {
             // session is meant only when it is given one.
             let alike = |f: &Function| f.method && f.params.len() == called.params.len() && f.of != called.of;
             if let Some(i) = called.types.iter().position(|t| type_is(t, "Session")).filter(|_| self.of_name(&call.name).any(alike)) {
-                if !tokens(call.args[i]).ends_with("session") {
+                if call.args.get(i).is_some_and(|a| !tokens(a).ends_with("session")) {
                     return false;
                 }
             }
@@ -535,21 +623,36 @@ impl<'a> Sources<'a> {
         let mut open: Vec<usize> = Vec::new();
         for (i, f) in self.functions.iter().enumerate() {
             let draws = self.texts[f.file].lines().any(|l| l.contains("CopyOnWrite") && !l.trim_start().starts_with("//"));
-            let opens = |c: &Call| OPEN.iter().any(|(n, args)| c.name == *n && c.args.len() == *args && (draws || !n.starts_with("write")));
+            let opens = |c: &Call| OPEN.iter().any(|(n, args)| c.name == *n && c.args.len() == args + usize::from(!c.method) && (draws || !n.starts_with("write")));
             if f.calls.iter().any(opens) && !OPEN.iter().any(|(n, _)| defines(i, n)) && !NAMED.iter().any(|(n, _)| defines(i, n)) {
                 open.push(i);
             }
         }
         let mut done = HashSet::new();
+        let mut helpers: BTreeSet<usize> = seen.iter().map(|(f, _)| *f).collect();
         while let Some(i) = open.pop() {
             if !done.insert(i) {
                 continue;
             }
             if self.functions[i].passes_change {
+                let before = open.len();
                 open.extend(self.callers_of(i).map(|(caller, _)| caller));
+                if open.len() == before {
+                    found.unread.insert(format!("{}: makes a change it is given, and nothing found calls it", place(&self.functions[i])));
+                }
+                helpers.insert(i);
             } else {
                 found.open.insert(place(&self.functions[i]));
             }
+        }
+        // What makes an edit has to be called where its arguments can be read.
+        for (i, f) in self.functions.iter().enumerate() {
+            // A variable of the function, or of the one a closure is in.
+            let around: Vec<&Function> = std::iter::successors(Some(f), |f| f.inside.map(|o| &self.functions[o])).collect();
+            let binds = |f: &Function, name: &str| f.params.iter().any(|p| p == name) || f.names.binds.iter().any(|(p, ..)| way(p, name).is_some());
+            let local = |c: &Call| c.module.is_none() && !c.method && around.iter().any(|f| binds(f, &c.name));
+            let edits = |c: &&Call| !local(c) && (is_edit(c) || self.named.get(&c.name).into_iter().flatten().any(|h| helpers.contains(h) && self.reaches(i, c, *h)));
+            found.unread.extend(f.mentions.iter().filter(edits).map(|c| format!("{}: `{}` is taken as a value or stands in a macro: call it directly", place(f), c.name)));
         }
         found
     }

@@ -86,8 +86,9 @@ at once. New features must use and grow this system instead of bypassing it:
   offers.
 - **Everything in the editor also works for scripts and AI agents.** Every change of the project a user can make in the
   editor is a command of the registry or, when it needs the session or the machine, a tool of the command line and MCP
-  server. The exception: releasing or approving a revision and accepting a safety finding stay with a named person; an
-  agent may prepare them, never complete them. The conventions test `every_edit_of_the_editor_has_a_command` fails an
+  server. The exception: releases and safety sign-offs (releasing or approving a revision, accepting a safety finding,
+  signing an inspection report and its verdicts) stay with a named person; an agent may prepare them, never complete
+  them. The conventions test `every_edit_of_the_editor_has_a_command` fails an
   edit without a command. `openecraft/src/conventions/command_parity.txt` names the commands of edits called otherwise
   and the known gaps, a list that only shrinks. Name a step by a literal, best the name of its command.
 - When a feature needs something a plugin cannot do yet (a new kind of extension such as symbols,

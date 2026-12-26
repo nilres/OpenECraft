@@ -1,209 +1,216 @@
 # How scripts and AI agents make each change the editor makes (AGENTS.md, "Extensibility"; docs/architecture/automation.md).
 # Checked by conventions::steps. A step named like a command of the registry or a tool of the command line needs no line.
 #
-# <step, or <file>::<function> of an edit left open without a name><TAB><state><TAB><commands or note>
-#   command  these commands or tools make the same change (separated by spaces)
-#   person   only a named person may complete it: releasing or approving a revision, accepting a safety finding
+# <step, or <file>::<function> of an edit left open without a name><TAB><state><TAB><commands or note><TAB><files>
+#   command  these commands or tools make the same change (separated by spaces); no files
+#   person   only a named person may complete it: a release, an approval or a safety sign-off
 #   follows  no change of its own: it follows from another edit, or repeats or takes back a step already made
-#   gap      no command makes it yet, or it is not certain that one does; the list only shrinks (`GAPS` in steps/tests.rs)
+#   gap      no command makes it yet, or it is not certain that one does; the list only shrinks (`MOST` in steps/tests.rs)
+# <files>: where a named step without a command is made, separated by spaces. A step made in a further file is a new edit.
 #
 # Steps
 add_basement	command	add_level
 add_checkpoint	command	checkpoint
-add_comment	gap	reviews: no command writes comments; import_pdf_comments reads those of a PDF
+add_comment	gap	reviews: no command writes comments; import_pdf_comments reads those of a PDF	crates/openecraft-panes/src/app/requests_ui.rs crates/openecraft-panes/src/app/review_ui.rs
 add_config_option	command	set_option
 add_device_accessory	command	add_accessory
-add_form_element	gap	set_title_block for title blocks; the drawn standard form of a report has no command
-add_function_default	gap	define_function sets the defaults of the project's own definitions; not certain for built-in functions
-add_harness	gap	harnesses: no command makes one, the set_harness_ commands need one
+add_form_element	gap	set_title_block for title blocks; the drawn standard form of a report has no command	crates/openecraft-panes/src/app/form_layout_ui.rs crates/openecraft-panes/src/app/forms_ui.rs
+add_function_default	gap	define_function sets the defaults of the project's own definitions; not certain for built-in functions	crates/openecraft-panes/src/app/properties_ui.rs
+add_harness	gap	harnesses: no command makes one, the set_harness_ commands need one	crates/openecraft-panes/src/app/harness_ui.rs
 add_installation_page	command	add_installation_plan_pages
-add_layer	gap	layers: only made on the way by commands that name a new one
-add_markup	gap	reviews
+add_layer	gap	layers: only made on the way by commands that name a new one	crates/openecraft-panes/src/app/drawing_ui/steps.rs
+add_markup	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
 add_page_in_section	command	add_page
 add_placed_property	command	place_property
-add_placeholder	gap	set_title_block for title blocks; the drawn standard form of a report has no command
+add_placeholder	gap	set_title_block for title blocks; the drawn standard form of a report has no command	crates/openecraft-panes/src/app/form_layout_ui.rs crates/openecraft-panes/src/app/forms_ui.rs
 add_plan_pages	command	add_installation_plan_pages
-add_plugin_symbols	gap	symbols of a plugin
+add_plugin_symbols	gap	symbols of a plugin	crates/openecraft-panes/src/app/plugins_ui.rs
 add_project_property	command	set_project_info
 add_reference_point	command	set_reference_point
-add_report_filter	gap	set_report_scheme changes named schemes, not the standard form of a report
-add_request	gap	change requests
-add_scheme_property	gap	edit_property_schemes changes settings; not certain that it adds a property
-add_sort_key	gap	set_report_scheme changes named schemes, not the standard form of a report
-add_subpage	gap	add_page: not certain that it gives the name of a subpage
+add_report_filter	gap	set_report_scheme changes named schemes, not the standard form of a report	crates/openecraft-panes/src/app/forms_ui.rs
+add_request	gap	change requests	crates/openecraft-panes/src/app/requests_ui.rs
+add_scheme_property	gap	edit_property_schemes changes settings; not certain that it adds a property	crates/openecraft-panes/src/app/properties_ui.rs
+add_sort_key	gap	set_report_scheme changes named schemes, not the standard form of a report	crates/openecraft-panes/src/app/forms_ui.rs
+add_subpage	gap	add_page: not certain that it gives the name of a subpage	openecraft/src/app/commands_ui.rs
 add_subsection	command	add_section
 add_template_formula	command	set_template_formula
 add_template_parameter	command	set_template_parameter
 align_wire_core_labels	command	align_core_labels
-apply_connection_definitions	gap	applies every definition point again
-apply_part_designations	gap	select_part applies them with a part; not certain for the parts already chosen
+apply_connection_definitions	gap	applies every definition point again	openecraft/src/app/commands_ui.rs
+apply_part_designations	gap	select_part applies them with a part; not certain for the parts already chosen	crates/openecraft-panes/src/app/properties_panel/steps.rs
 apply_settings_to_schemes	command	edit_property_schemes
-assign_connections_to_harness	gap	harnesses: set_harness_line takes a whole cable, not single connections
-assign_model	gap	3D or 2D model of a part of the project; parts_attach is for the parts server
+assign_connections_to_harness	gap	harnesses: set_harness_line takes a whole cable, not single connections	crates/openecraft-panes/src/app/properties_panel/steps.rs
+assign_model	gap	3D or 2D model of a part of the project; parts_attach is for the parts server	crates/openecraft-panes/src/app/vault_ui.rs openecraft/src/app/files.rs
 assign_wires_to_cable	command	update_wire assign_core
-branch_update	gap	branches: no tool takes later changes of the project into a branch
-change_project_properties	gap	batch_project_properties changes project files, not the open project
+branch_update	gap	branches: no tool takes later changes of the project into a branch	crates/openecraft-session/src/session/branches.rs
+change_project_properties	gap	batch_project_properties changes project files, not the open project	crates/openecraft-panes/src/app/projects_ui.rs
 choose_default_title_block	command	set_default_title_block
-client	follows	the step of another editor or agent, applied by the host under the name it was made with
+client	follows	the step of another editor or agent, applied by the host under the name it was made with	crates/openecraft-session/src/session/local.rs
 collect_translations	command	collect_texts
 continue_report_on_pages	command	continue_report_page
 convert_letter_codes	command	letter_schemes
-copy_builtin_symbol	gap	symbol editor
+copy_builtin_symbol	gap	symbol editor	crates/openecraft-panes/src/app/symbol_editor.rs
 copy_frame	command	set_frame
-copy_marking_scheme	gap	set_marking_scheme: the byte order mark of the scheme has no parameter
-copy_objects_to_project	gap	copy_pages_from_project copies whole pages
+copy_marking_scheme	gap	set_marking_scheme: the byte order mark of the scheme has no parameter	crates/openecraft-panes/src/app/engineering/steps.rs
+copy_objects_to_project	gap	copy_pages_from_project copies whole pages	openecraft/src/app/transfer_ui.rs
 copy_title_block	command	set_title_block
-copy_user_symbol	gap	symbol editor
-create_revision	gap	revision workflow: an agent may prepare it
-cut	gap	delete_items on a page; no command removes items from the panel layout
-decide_revision	person	approving or rejecting a revision; its preparation is a gap (submit_revision)
+copy_user_symbol	gap	symbol editor	crates/openecraft-panes/src/app/symbol_editor.rs
+create_revision	gap	revision workflow: without approvers revision::create releases at once, so a command may only make a draft	crates/openecraft-panes/src/app/revisions_ui.rs
+cut	gap	delete_items on a page; no command removes items from the panel layout	openecraft/src/app/commands_ui.rs
+decide_revision	person	approving or rejecting a revision; its preparation is a gap (submit_revision)	crates/openecraft-panes/src/app/revisions_ui.rs
 default_title_block	command	set_default_title_block
-delete	gap	delete_items: not certain for every kind of item (dimensions, definition points, regions)
+delete	gap	delete_items: not certain for every kind of item (dimensions, definition points, regions)	openecraft/src/app/commands_ui.rs
 delete_checkpoint	command	checkpoint
-delete_comment	gap	reviews
-delete_form_element	gap	set_title_block for title blocks; the drawn standard form of a report has no command
-delete_layout_completely	gap	delete_device: not certain for several items and what is no device
-delete_markup	gap	reviews
-delete_page_items_completely	gap	delete_device: not certain for items that are no device
-delete_property_scheme	gap	property schemes: none removes a scheme
+delete_comment	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
+delete_form_element	gap	set_title_block for title blocks; the drawn standard form of a report has no command	crates/openecraft-panes/src/app/forms_ui.rs
+delete_layout_completely	gap	delete_device: not certain for several items and what is no device	crates/openecraft-panes/src/app/cross_select_ui.rs website/src/views.rs
+delete_markup	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
+delete_page_items_completely	gap	delete_device: not certain for items that are no device	crates/openecraft-panes/src/app/cross_select_ui.rs
+delete_property_scheme	gap	property schemes: none removes a scheme	crates/openecraft-panes/src/app/properties_ui.rs
 delete_report_block	command	remove_report_block
-delete_report_scheme	gap	set_report_scheme makes and replaces only
+delete_report_scheme	gap	set_report_scheme makes and replaces only	crates/openecraft-panes/src/app/forms_ui.rs
 delete_template_formula	command	remove_template_parameter
 delete_template_parameter	command	remove_template_parameter
 derive_function_definition	command	define_function
-discard_revision	gap	revision workflow: checkpoint discards checkpoints only
+discard_revision	gap	revision workflow: checkpoint discards checkpoints only	crates/openecraft-panes/src/app/revisions_ui.rs
 drop_enclosure	command	add_enclosure
-drop_given_texts	follows	the marks of values given automatically go with the edit that gave them
-duplicate_form_element	gap	set_title_block for title blocks; the drawn standard form of a report has no command
-duplicate_property_scheme	gap	property schemes
+drop_given_texts	follows	the marks of values given automatically go with the edit that gave them	openecraft/src/app/dock_ui.rs
+duplicate_form_element	gap	set_title_block for title blocks; the drawn standard form of a report has no command	crates/openecraft-panes/src/app/forms_ui.rs
+duplicate_property_scheme	gap	property schemes	crates/openecraft-panes/src/app/properties_ui.rs
 edit_builtin_symbol	command	copy_symbol_for_all
 edit_connection_classes	command	set_connection_class remove_connection_class
 edit_inspection	command	inspection_report
 edit_languages	command	set_project_languages
 edit_marking_scheme	command	set_marking_scheme
 edit_potentials	command	set_potential delete_potential
-edit_report_blocks	gap	set_report_block needs a report; the editor adds an empty block to fill in
-edit_request	gap	change requests
+edit_report_blocks	gap	set_report_block needs a report; the editor adds an empty block to fill in	crates/openecraft-panes/src/app/report_blocks_ui.rs
+edit_request	gap	change requests	crates/openecraft-panes/src/app/requests_ui.rs
 export_integration	command	integration_export
-form_picture	gap	add_title_block_image adds an image, it does not change the picture of one
+form_picture	gap	add_title_block_image adds an image, it does not change the picture of one	crates/openecraft-panes/src/app/forms_ui.rs
 freeze_property_value	command	freeze_property
 generate_report_block	command	generate_report_blocks
-import_dxf_symbol	gap	symbol editor
-import_dxf_symbol_append	gap	symbol editor
+import_change_requests	gap	change requests	openecraft/src/app/files.rs
+import_dxf_symbol	gap	symbol editor	openecraft/src/app/symbol_editor.rs
+import_dxf_symbol_append	gap	symbol editor	crates/openecraft-panes/src/app/symbol_editor.rs
+import_forms	gap	forms and report schemes of a file; title_block_from_file and set_report_scheme take one at a time	openecraft/src/app/files.rs
 import_integration	command	integration_import
+import_page_templates	gap	page templates of a file	openecraft/src/app/files.rs
+import_parts	gap	parts of a file into the project; parts_import is for the parts server	openecraft/src/app/files.rs
 import_plc_descriptions	command	import_device_descriptions
+import_plc_symbol_table	gap	set_plc_channel sets one channel; no command reads the table	openecraft/src/app/files.rs
+import_symbols	gap	symbol library of a file; import_kicad_symbols and import_eplan_symbols read other formats	openecraft/src/app/files.rs
 import_table	command	table_import
 insert_page_template	command	add_page
-install_part_symbols	gap	symbols that come with a part; place_part installs them only when it places one
-join_collinear	gap	joins wire pieces
-library_files	follows	library files changed on disk, read into the project
-link_unassigned_plc_parts	follows	old projects get the parts of their PLC cards when they are opened
-lock_page	gap	page locks of the revision workflow
-lock_pages	gap	page locks of the revision workflow
-mirror	gap	update_symbol for one symbol; not certain for a selection with wires and shapes
+install_part_symbols	gap	symbols that come with a part; place_part installs them only when it places one	crates/openecraft-panes/src/app/insert_center_ui.rs
+join_collinear	gap	joins wire pieces	openecraft/src/app/commands_ui.rs
+library_files	follows	library files changed on disk, read into the project	crates/openecraft-session/src/session/library_files.rs
+link_unassigned_plc_parts	follows	old projects get the parts of their PLC cards when they are opened	crates/openecraft-panes/src/autosave.rs openecraft/src/app.rs
+lock_page	gap	page locks of the revision workflow	crates/openecraft-panes/src/app/revisions_ui.rs
+lock_pages	gap	page locks of the revision workflow	crates/openecraft-panes/src/app/revisions_ui.rs
+mirror	gap	update_symbol for one symbol; not certain for a selection with wires and shapes	openecraft/src/app/commands_ui.rs
 move_function_to_device	command	update_symbol
 move_page	command	set_page
 move_page_to_section	command	set_page
 move_section	command	set_section
 move_selection	command	move_items
 multiple_copy	command	copy_items
-name_report_scheme	gap	set_report_scheme makes and replaces only
+name_report_scheme	gap	set_report_scheme makes and replaces only	crates/openecraft-panes/src/app/forms_ui.rs
 name_title_block	command	rename_title_block
-new_property_scheme	gap	save_property_scheme makes one from a placed symbol, not an empty one
+new_property_scheme	gap	save_property_scheme makes one from a placed symbol, not an empty one	crates/openecraft-panes/src/app/properties_ui.rs
 new_report_scheme	command	set_report_scheme
 new_section	command	add_section
 new_title_block	command	set_title_block
-new_user_symbol	gap	symbol editor
-number_cable_cores	gap	numbers the cores of the cable of a definition line
+new_user_symbol	gap	symbol editor	crates/openecraft-panes/src/app/symbol_editor.rs
+number_cable_cores	gap	numbers the cores of the cable of a definition line	crates/openecraft-panes/src/app/drawing_ui/steps.rs
 number_section	command	set_section
 page_type_title_block	command	set_default_title_block
-paste	gap	copy_items copies within a page, not the clipboard onto another page
+paste	gap	copy_items copies within a page, not the clipboard onto another page	openecraft/src/app/commands_ui.rs
 paste_pages	command	duplicate_pages
-pick_cable_of_definition	gap	apply_cable_definition assigns the cable a definition has, it does not choose one
+pick_cable_of_definition	gap	apply_cable_definition assigns the cable a definition has, it does not choose one	crates/openecraft-panes/src/app/drawing_ui/steps.rs
 place_cover_logo	command	set_cover_logo
-place_dropped_part	gap	place_part: not certain for a part of a function not placed yet
+place_dropped_part	gap	place_part: not certain for a part of a function not placed yet	openecraft/src/app/part_drop.rs
 place_installation_device	command	place_circuit_device
 put_floor_plan	command	import_floor_plan
 put_in_installation	command	place_installation
 readdress_plc_card	command	set_plc_card
-reapply_connection_definition	gap	applies a definition point again
-release_revision	person	releasing a revision; its preparation is a gap (create_revision, submit_revision)
+reapply_connection_definition	gap	applies a definition point again	crates/openecraft-panes/src/app/drawing_ui/steps.rs
+release_revision	person	releasing a revision; its preparation is a gap (create_revision, submit_revision)	crates/openecraft-panes/src/app/revisions_ui.rs
 remove_accepted_message	command	accept_message
 remove_air_rod	command	set_air_rod
 remove_building	command	set_building
-remove_cable	gap	cables: none removes one
+remove_cable	gap	cables: none removes one	crates/openecraft-panes/src/app/cables_ui.rs
 remove_config_option	command	delete_option
 remove_earth_electrode	command	set_earth_electrode
 remove_floor_plan	command	set_floor_plan
-remove_function_default	gap	as add_function_default
-remove_harness	gap	harnesses
+remove_function_default	gap	as add_function_default	crates/openecraft-panes/src/app/properties_ui.rs
+remove_harness	gap	harnesses	crates/openecraft-panes/src/app/harness_ui.rs
 remove_harness_fixing	command	set_harness_fixing
 remove_harness_protection	command	set_harness_protection
 remove_integration_profile	command	set_integration_profile
 remove_level	command	set_level
-remove_macro_box	gap	macro boxes
+remove_macro_box	gap	macro boxes	crates/openecraft-panes/src/app/engineering/steps.rs
 remove_message_level	command	set_message_level
-remove_panel_macro	gap	macros of the panel layout
+remove_panel_macro	gap	macros of the panel layout	openecraft/src/app/commands_ui.rs
 remove_plot_boundary	command	set_plot
 remove_project_logo	command	set_project_info
 remove_project_property	command	set_project_info
-remove_property_scheme	gap	property schemes: none removes a scheme
+remove_property_scheme	gap	property schemes: none removes a scheme	crates/openecraft-panes/src/app/drawing_ui/steps.rs
 remove_pv_array	command	set_pv_array
 remove_pv_string	command	set_pv_string
 remove_reference_point	command	set_reference_point
-remove_report_filter	gap	set_report_scheme changes named schemes, not the standard form of a report
+remove_report_filter	gap	set_report_scheme changes named schemes, not the standard form of a report	crates/openecraft-panes/src/app/forms_ui.rs
 remove_roof	command	set_roof
 remove_roof_window	command	set_roof_window
-remove_scheme_property	gap	edit_property_schemes removes pin labels and contact images only
+remove_scheme_property	gap	edit_property_schemes removes pin labels and contact images only	crates/openecraft-panes/src/app/properties_ui.rs
 remove_section	command	delete_section
 remove_shaft	command	set_shaft
 remove_site_link	command	set_site_link
-remove_sort_key	gap	set_report_scheme changes named schemes, not the standard form of a report
+remove_sort_key	gap	set_report_scheme changes named schemes, not the standard form of a report	crates/openecraft-panes/src/app/forms_ui.rs
 remove_stair	command	set_stair
-remove_stale_accepted	gap	accept_message takes back one by one
+remove_stale_accepted	gap	accept_message takes back one by one	crates/openecraft-panes/src/app/check_ui.rs
 remove_stale_wire_marks	command	remove_old_wiring_marks
 remove_title_block	command	delete_title_block
 remove_unused_translations	command	collect_texts
-remove_user_symbol	gap	symbol editor: remove_unused_library_items is no choice of one symbol
-remove_wire_numbers	gap	wire numbers
+remove_user_symbol	gap	symbol editor: remove_unused_library_items is no choice of one symbol	crates/openecraft-panes/src/app/symbol_editor.rs
+remove_wire_numbers	gap	wire numbers	crates/openecraft-panes/src/app/cables_ui.rs
 remove_wires_from_cable	command	update_wire assign_core
-rename_frame	gap	set_frame has no new name
+rename_frame	gap	set_frame has no new name	crates/openecraft-panes/src/app/pages_ui.rs
 rename_project_property	command	set_project_info
-rename_report_block	gap	set_report_block has no new name
-renumber_contact	gap	update_symbol sets the designations; the free ones have to be known
+rename_report_block	gap	set_report_block has no new name	crates/openecraft-panes/src/app/report_blocks_ui.rs
+renumber_contact	gap	update_symbol sets the designations; the free ones have to be known	crates/openecraft-panes/src/app/properties_panel/steps.rs
 renumber_terminals	command	renumber_strip
 replace_all	command	replace_text
-replace_document	gap	add_document_page makes a new page
+replace_document	gap	add_document_page makes a new page	crates/openecraft-panes/src/app/pages_ui.rs
 replace_in_table	command	table_replace
-reply_to_comment	gap	reviews
-reset_core_labels	gap	not certain that update_wire takes a moved label back
-reset_report_form	gap	set_report_scheme changes named schemes, not the standard form of a report
+reply_to_comment	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
+reset_core_labels	command	update_wire
+reset_report_form	gap	set_report_scheme changes named schemes, not the standard form of a report	crates/openecraft-panes/src/app/forms_ui.rs
 reset_tag_position	command	reset_text
-restore_checkpoint	follows	takes the changes of the assistant back to the point before them
-restore_kept_edits	follows	the user's own edits, kept when the project server took another version
-revert_shared_edit	follows	takes back an edit the project server refused
-rotate	gap	update_symbol for one symbol; not certain for a selection with wires and shapes
+restore_checkpoint	follows	takes the changes of the assistant back to the point before them	openecraft/src/app/assistant_ui.rs
+restore_kept_edits	follows	the user's own edits, kept when the project server took another version	crates/openecraft-panes/src/app/remote_ui.rs
+revert_shared_edit	follows	takes back an edit the project server refused	crates/openecraft-panes/src/app/remote_ui.rs
+rotate	gap	update_symbol for one symbol; not certain for a selection with wires and shapes	openecraft/src/app/commands_ui.rs
 rotate_symbol	command	update_symbol
-save_macro_box	gap	make_macro and save_macro: not certain for a box as it is
+save_macro_box	gap	make_macro and save_macro: not certain for a box as it is	crates/openecraft-panes/src/app/engineering/steps.rs
 save_user_property	command	define_property
-set_comment_request	gap	reviews
-set_comment_status	gap	reviews
+set_comment_request	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
+set_comment_status	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
 set_floor_plan_area	command	set_floor_plan
 set_grid_connection	command	grid_settings
 set_interruption_direction	command	set_properties
-set_junction_routing	gap	not certain that update_connection_symbol covers it
+set_junction_routing	gap	not certain that update_connection_symbol covers it	crates/openecraft-panes/src/app/drawing_ui/steps.rs
 set_letter_codes	command	letter_schemes
 set_logo	command	set_project_info
-set_marker_material	gap	marking
-set_markup_done	gap	reviews
+set_marker_material	gap	marking	crates/openecraft-panes/src/app/engineering/steps.rs
+set_markup_done	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
 set_page_aspect	command	set_page
 set_page_frame	command	set_page
-set_page_generated	gap	whether a page is generated
+set_page_generated	gap	whether a page is generated	crates/openecraft-panes/src/app/windows.rs
 set_page_grid	command	set_page
 set_page_scale	command	set_page
-set_page_structure	gap	set_page moves the devices along; the editor can leave them
+set_page_structure	gap	set_page moves the devices along; the editor can leave them	crates/openecraft-panes/src/app/windows.rs
 set_page_title_block	command	set_page
-set_part_picture	gap	symbol editor
+set_part_picture	gap	symbol editor	crates/openecraft-panes/src/app/symbol_editor.rs
 set_project_value	command	set_project_defaults
 set_property_value	command	set_properties
 set_report_block_groups	command	set_report_page
@@ -214,18 +221,18 @@ set_terminal_key	command	update_symbol
 set_terminal_level	command	set_terminal
 set_terminal_number	command	update_symbol
 set_wire_mark	command	mark_wire
-set_wire_marker_text	gap	marking
+set_wire_marker_text	gap	marking	crates/openecraft-panes/src/app/engineering/steps.rs
 singleline_synchronize	command	sync_single_line
 singleline_to_multiline	command	single_line_to_schematic
 singleline_to_singleline	command	schematic_to_single_line
-submit_revision	gap	revision workflow: an agent may prepare it
+submit_revision	gap	revision workflow: an agent may prepare it	crates/openecraft-panes/src/app/revisions_ui.rs
 suggest_stamp_texts	command	set_stamp
-take_over_differences	gap	project comparison
-take_room_off_level	gap	place_on_level puts a room on a level, it does not take it off
+take_over_differences	gap	project comparison	crates/openecraft-panes/src/app/compare_ui.rs
+take_room_off_level	gap	place_on_level puts a room on a level, it does not take it off	crates/openecraft-panes/src/app/buildings_ui.rs openecraft/src/app/commands_ui.rs
 take_translation_suggestion	command	set_translation
 turn_floor_plan	command	set_floor_plan
-unassign_harness_connection	gap	harnesses: as assign_connections_to_harness
-withdraw_revision	gap	revision workflow
+unassign_harness_connection	gap	harnesses: as assign_connections_to_harness	crates/openecraft-panes/src/app/harness_ui.rs
+withdraw_revision	gap	revision workflow	crates/openecraft-panes/src/app/revisions_ui.rs
 write_cable_lengths	command	write_circuit_cables
 
 # Edits left open without a name
