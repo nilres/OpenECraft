@@ -1093,7 +1093,6 @@ Generic digital output module 16 channels	Generische Digitalausgabebaugruppe 16 
 Generic digital output module 8 channels	Generische Digitalausgabebaugruppe 8 Kanäle	Module de sorties TOR générique 8 voies	Módulo de salidas digitales genérico 8 canales
 Generic function	Allgemeine Funktion	Fonction générique	Función genérica
 Generic parts where the chosen manufacturer has none: {}	Generische Artikel, wo der gewählte Hersteller keinen hat: {}	Articles génériques là où le fabricant choisi n'en a pas : {}	Artículos genéricos donde el fabricante elegido no tiene ninguno: {}
-Geometry	Geometrie	Géométrie	Geometría
 Git ignores {}: the commit would lack the project	Git ignoriert {}: Dem Commit würde das Projekt fehlen	Git ignore {} : le projet manquerait dans le commit	Git ignora {}: al commit le faltaría el proyecto
 Git left files unmerged: resolve them with git, then commit here	Git hat Dateien nicht zusammengeführt: Lösen Sie sie mit git auf, dann committen Sie hier	Git a laissé des fichiers non fusionnés : résolvez-les avec git, puis faites le commit ici	Git dejó archivos sin fusionar: resuélvalos con git y después haga el commit aquí
 Give the property to compare	Die zu vergleichende Eigenschaft angeben	Indiquez la propriété à comparer	Indique la propiedad que se va a comparar
