@@ -572,7 +572,10 @@ impl App {
                 self.git_ui.set_up_open = true;
                 self.show_pane(Pane::Tool(ToolPane::Git));
             }
-            Cmd::GitSync => self.show_pane(Pane::Tool(ToolPane::Git)),
+            Cmd::GitSync => {
+                self.git_ui.show_sync();
+                self.show_pane(Pane::Tool(ToolPane::Git));
+            }
             Cmd::GitCommit => {
                 self.git_ui.show_commit();
                 self.show_pane(Pane::Tool(ToolPane::Git));

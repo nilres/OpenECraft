@@ -2055,6 +2055,13 @@ impl Session {
         self.dirty() && !self.in_journal()
     }
 
+    /// Whether leaving the project loses changes unless they are saved or discarded first: not while a merge of git waits
+    /// for the user, when nothing can be saved and the journal keeps the changes for the next open.
+    pub fn leaves_unsaved(&self) -> bool {
+        let waits = self.merging.is_some() && self.held.strong_count() == 0 && self.files_held();
+        self.dirty() && !(waits && self.in_journal())
+    }
+
     /// Whether the journal has every change the files of the folder lack, while folds are written
     /// beside the window: not for changes without a line, nor where the folds wait or fail.
     fn in_journal(&self) -> bool {

@@ -95,6 +95,11 @@ impl SyncUi {
 }
 
 impl GitUi {
+    /// Shows the part of the remote branch, whose place the page pictures take.
+    pub fn show_sync(&mut self) {
+        self.pictures.open = false;
+    }
+
     /// Does what the user asked for in the part of fetch, pull and push.
     pub(super) fn sync_act(&mut self, act: Act, session: &mut Session) {
         let act = match act {

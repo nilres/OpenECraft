@@ -6051,6 +6051,10 @@ fn a_merge_that_waits_for_the_user_holds_the_files() {
     frame(&mut s, &clock, 60_000);
     assert!(s.files_held() && !s.fold_committed());
     assert_ne!(stored_page_name(&manifest, 0), "During");
+    // Closing asks nothing where the journal has the edits, as in the editor, which writes beside the window.
+    assert!(s.dirty() && s.leaves_unsaved());
+    s.set_runner(Some(Runner::inline()));
+    assert!(s.dirty() && !s.leaves_unsaved());
     // Held once more to take it back.
     drop(s.hold_for_merge().unwrap());
     assert!(s.files_held());
