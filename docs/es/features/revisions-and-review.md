@@ -128,6 +128,31 @@ trabajando, cree una rama nueva. El título y la barra de estado nombran la rama
 la línea de comandos y MCP tienen las mismas funciones (`branch_create` y las demás), y un agente de IA puede
 mantenerse en una rama propia (`OPENECRAFT_MCP_BRANCH`).
 
+**Una rama de una sección de trabajo** entrega una parte del proyecto a una persona: elija la sección junto al nombre de la rama
+nueva (*Todo el proyecto* no limita nada). La rama solo puede cambiar esa sección, y el proyecto deja la sección como está hasta
+que se fusione la rama; ambos rechazan cualquier otro cambio e indican el motivo.
+
+- **Los objetos quedan fijados** al crear la rama: las páginas, dispositivos y cables que la sección contiene entonces, sin las
+  páginas de informe. Cambiar o eliminar la sección en el proyecto no cambia nada para la rama. Las páginas, los dispositivos y
+  los cables nuevos tiene que seleccionarlos el filtro tal como era, o estar en una página de la rama.
+- **En el límite:** en una página de la sección se puede mover y conectar todo lo dibujado, también el contacto de un dispositivo
+  de fuera, pero allí no se añade, elimina ni renombra tal dispositivo. Renombrar un dispositivo de la sección llega a sus
+  símbolos en las páginas de fuera.
+- **Lo que no se puede cambiar se muestra** antes de que se rechace un cambio: una página de fuera de la sección en la rama, o una
+  página de la sección retenida en el proyecto, lleva 🔒 en su pestaña y en la lista de páginas y es de solo lectura; la página y
+  sus *Propiedades* nombran la sección, en el proyecto también la rama que la retiene. En una página así, los textos de un
+  dispositivo que aún puede cambiar siguen editables en *Propiedades*; en una página sin marca, *Propiedades* nombra el
+  dispositivo retenido.
+- **Identificadores y números:** los identificadores automáticos siguen a partir del proyecto tal como era al crear la rama. Si el
+  proyecto dio entretanto el mismo identificador a un dispositivo propio, la fusión lo nombra: renombre uno de los dos.
+- **Los datos de todo el proyecto** (artículos, formularios, ajustes, disposición del armario, comentarios) se rechazan en la rama:
+  añada un artículo nuevo al proyecto antes de crear la rama. Las páginas de informe siguen de nuevo tras la fusión.
+- **Dos ramas** no pueden retener secciones que compartan un objeto. Una rama de todo el proyecto puede cambiar una sección
+  retenida, pero ese cambio solo se fusiona cuando la sección se ha devuelto.
+- *Liberar la sección* devuelve la sección sin fusionar. La rama se queda y aún se puede fusionar, con conflictos donde ambos lados
+  cambiaron un valor, mientras ninguna otra rama retenga la sección. Descartar la rama también la libera.
+- La fusión y la devolución de la sección son un solo paso de deshacer.
+
 ## Git
 
 *Git* (junto a *Ramas del proyecto*, solo escritorio) muestra el estado del repositorio git en el que está una carpeta de
@@ -174,13 +199,14 @@ servidor que no responde.
 Una fusión con conflictos sigue en curso: el panel lista los archivos, que conservan por ahora el lado de su rama, y sus cambios
 se conservan sin escribirse en los archivos. *Deshacer la fusión* deja los archivos y la rama como antes; o termine la fusión con
 git, y sus cambios van en el siguiente commit. Una fusión iniciada fuera del panel no retiene nada. El pull de un proyecto dividido se hace igual; cuando otro programa tiene abierta la carpeta del proyecto, haga el pull allí.
+Un pull que cambia archivos de otro proyecto abierto en el editor se rechaza: cierre primero ese proyecto.
 
 *Ramas del repositorio* en el panel (o *Ramas de git* junto a *Git*) lista las ramas de git. *Crear rama* crea una a partir del
 commit actual y se lleva sus cambios. *Cambiar a ella* muestra el proyecto tal como lo tiene la otra rama, con los pasos de
 deshacer de esa rama. Haga primero el commit de sus cambios: con cambios sin commit, el cambio de rama se rechaza y ofrece
 *Primero hacer commit*. Una rama que solo tiene el remoto se crea en este equipo; una activa en otro árbol de trabajo se queda
 allí. Lo que edite mientras git trabaja se vuelve a hacer sobre la nueva rama. El cambio también se rechaza cuando la otra rama no
-tiene el proyecto en el mismo lugar, o mientras otro programa trabaja en el proyecto. *Eliminar* solo quita una rama cuyos commits
+tiene el proyecto en el mismo lugar, cuando cambia archivos de otro proyecto abierto en el editor, o mientras otro programa trabaja en el proyecto. *Eliminar* solo quita una rama cuyos commits
 están fusionados y deja la del remoto.
 
 El panel usa el git instalado en el equipo y lo dice cuando no hay ninguno. Los ajustes y hooks de un repositorio pueden

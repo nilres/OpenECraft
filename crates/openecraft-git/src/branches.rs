@@ -5,7 +5,7 @@
 use crate::foreign::{foreign, has_hook, hooks_can_change};
 use crate::repo::{commit_of, git, git_path, git_status, no_hooks, offline, repository_git, rev_parse};
 use crate::status::{at_head, of_project, read, save_under_way, status, FileChange, Status};
-use crate::sync::{asks, cancelled_text, restore, run, succeed, Asked, Order};
+use crate::sync::{asks, cancelled_text, free_of, restore, run, succeed, Asked, Order};
 use openecraft_core::fsys::display_path;
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeSet;
@@ -29,6 +29,11 @@ impl Branch {
             Some(remote) => format!("refs/remotes/{remote}/{}", self.name),
             None => format!("refs/heads/{}", self.name),
         }
+    }
+
+    /// [`free_of`] for a switch to this branch.
+    pub fn free_of(&self, dir: &Path, open: &[PathBuf]) -> Result<(), String> {
+        free_of(dir, "HEAD", &commit_of(dir, &self.full_name())?, open)
     }
 }
 

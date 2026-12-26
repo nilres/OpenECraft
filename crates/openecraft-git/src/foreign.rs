@@ -137,6 +137,10 @@ fn names_program(key: &str, value: &str) -> bool {
         ("remote", name) => matches!(name, "uploadpack" | "receivepack" | "vcs"),
         ("trailer", name) => matches!(name, "command" | "cmd"),
         ("lfs", name) => matches!(name, "clean" | "smudge" | "path" | "standalonetransferagent"),
+        ("mergetool" | "difftool" | "browser" | "man", name) => matches!(name, "cmd" | "path"),
+        // `pager.<command>` switches the pager on or off, or names one.
+        ("pager", _) => !matches!(value.to_ascii_lowercase().as_str(), "" | "true" | "false" | "yes" | "no" | "on" | "off" | "1" | "0"),
+        ("alias", _) => value.trim_start().starts_with('!'),
         ("submodule", "update") => value.starts_with('!'),
         ("credential", "helper") | ("merge", "driver") | ("hook", "command") | ("sequence", "editor") | ("protocol", "allow") => true,
         ("interactive", "difffilter") | ("gc", "recentobjectshook") | ("uploadpack", "packobjectshook") | ("include" | "includeif", "path") => true,

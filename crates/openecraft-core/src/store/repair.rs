@@ -225,6 +225,11 @@ pub(crate) fn plan_in(fs: &Fs, manifest: &Path) -> Result<Plan, String> {
     let writes: Vec<(String, Vec<u8>)> = repaired.iter().filter(|(rel, content)| files.get(*rel) != Some(*content)).map(|(rel, content)| (rel.clone(), content.clone())).collect();
     let removes: Vec<String> = files.keys().filter(|rel| !repaired.contains_key(*rel)).cloned().collect();
     let before = writes.iter().map(|(rel, _)| rel).chain(&removes).map(|rel| (rel.clone(), files.get(rel).map(|content| stamps::hash(content)))).collect();
+    // Told of files as they were saved too: the backup and the record of the hashes stay when git switches the branch.
+    let recovered_some = done.iter().any(|d| d.source != Source::Lost);
+    if recovered_some && holds_other_changes(&**fs, dir, &backup) {
+        notes.push(tr("The backup holds changes that the history of this folder does not have, for example of another git branch: check the repaired files for them").to_string());
+    }
     if done.iter().any(|d| d.as_saved != Some(true)) {
         let broken = journal_history::check(&**fs, dir).len();
         if broken > 0 {
@@ -336,7 +341,8 @@ impl Drop for Backup {
 /// A folder a running program has open is not repaired: that program would write over it.
 fn refuse_open_elsewhere(fs: &dyn FileSystem, dir: &Path) -> Result<(), String> {
     let running = fs.list(&dir.join(journal::DIR)).unwrap_or_default().iter().any(|e| e.name.ends_with(&format!(".{}", journal::LIVE_EXT)) && fs.is_held(&e.path));
-    if running || local::is_hosted(fs, dir) {
+    // The host on a share holds a lease, not the lock of the operating system.
+    if running || local::is_hosted(fs, dir) || local::is_leased(fs, dir) {
         return Err(coded(ErrorKind::Locked, tr("Another program has the project open: close it there, then repair the project").to_string()));
     }
     Ok(())
@@ -399,6 +405,22 @@ fn lines_after(fs: &dyn FileSystem, dir: &Path, backup: &Backup) -> Vec<Line> {
     }
     lines.retain(|l| l.command != open_replay::UNDECIDED);
     lines
+}
+
+/// Whether the history in `backup` has lines the folder `dir` has nowhere, as after git switched to a branch without
+/// them. Not told where lines are missing for another reason: a clean-up, or a damaged history.
+fn holds_other_changes(fs: &dyn FileSystem, dir: &Path, backup: &Backup) -> bool {
+    let mut clients = fs.list(&dir.join(journal_history::DIR)).unwrap_or_default().into_iter().filter_map(|e| e.name.parse().ok());
+    if clients.any(|client| journal_history::cleaned(fs, dir, client).is_some()) || !journal_history::check(fs, dir).is_empty() {
+        return false;
+    }
+    let key = |l: &Line| (l.client.clone(), l.session.clone(), l.seq);
+    let mut known: HashSet<_> = journal_history::read(fs, dir).iter().flat_map(|s| s.lines.iter().map(key)).collect();
+    if let Ok(read) = journal::segments(fs, dir) {
+        known.extend(read.segments.iter().flat_map(|s| s.lines.iter().map(key)));
+    }
+    let (memory, manifest) = backup.0.place();
+    journal_history::read(&**memory, folder_of(manifest)).iter().any(|s| s.lines.iter().any(|l| !known.contains(&key(l))))
 }
 
 /// The record of the hashes holds a hash of the file `rel`.

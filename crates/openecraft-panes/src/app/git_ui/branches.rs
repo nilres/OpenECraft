@@ -98,13 +98,16 @@ impl GitUi {
         let hold = matches!(act, Act::Switch(_)).then(|| session.hold_for_switch()).transpose()?;
         let ((dir, entry), program, answers) = (place(file), self.program.clone(), self.answers.clone());
         let (stop, wanted) = (Arc::new(AtomicBool::new(false)), act.clone());
-        let stopped = stop.clone();
+        let (stopped, beside) = (stop.clone(), self.beside.clone());
         let job = self.runner().start(label(&act), move |_: &openecraft_jobs::Ctx| {
             let order = Order { dir: &dir, entry: &entry, program: program.as_ref(), answers: &answers };
             let cancelled = || stopped.load(Ordering::Acquire) || hold.as_ref().is_some_and(|hold| hold.leaving());
             let asked = match &wanted {
                 Act::Create(name) => create(&order, name, &cancelled)?,
-                Act::Switch(branch) => switch(&order, branch, &cancelled)?,
+                Act::Switch(branch) => {
+                    branch.free_of(&dir, &beside)?;
+                    switch(&order, branch, &cancelled)?
+                }
                 Act::Delete(name) => {
                     return Ok(match delete(&order, name, &cancelled)? {
                         Asked::Asks(question) => Step::Asks(question),

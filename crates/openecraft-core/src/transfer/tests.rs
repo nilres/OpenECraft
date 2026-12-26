@@ -1017,6 +1017,28 @@ fn copied_cables_get_new_row_ids_and_carry_the_connections_of_the_copies() {
 }
 
 #[test]
+fn the_rows_of_a_frozen_report_page_lead_nowhere_in_another_project() {
+    use crate::model::report_blocks::{PageTable, ReportPart};
+    let mut src = demo_project();
+    let (first, id) = (src.pages[0].id, src.new_id());
+    let mut page = Page::new(id, "R", "", PageKind::Report(ReportKind::DeviceList.into()));
+    let table = PageTable { rows: vec![vec!["-K1".into()]], links: vec![Some([first, 0])], ..Default::default() };
+    page.report = Some(ReportPart { block: "List".into(), held: true, frozen: Some(table), ..Default::default() });
+    src.pages.push(page);
+    let copy = |prj: &Project, id: u64| prj.pages.iter().find(|p| p.id == id).unwrap().report.clone().unwrap();
+    // The other project has a page of the same id.
+    let mut to = demo_project();
+    assert!(to.pages.iter().any(|p| p.id == first));
+    let r = copy_pages(&src, &[id], &mut to, 1).unwrap();
+    let part = copy(&to, r.pages[0]);
+    assert!(!part.held && part.block.is_empty() && part.frozen.is_some_and(|f| f.links.is_empty() && f.rows.len() == 1));
+    // In the same project the rows lead where they did.
+    let at = src.pages.len() - 1;
+    let r = duplicate_pages(&mut src, &[at], None).unwrap();
+    assert_eq!(copy(&src, r.pages[0]).frozen.unwrap().links, [Some([first, 0])]);
+}
+
+#[test]
 fn a_report_page_takes_the_definition_and_scheme_its_standards_find() {
     use crate::model::forms::{ReportDef, ReportForm, ReportScheme};
     use crate::model::report_blocks::ReportPart;
@@ -1064,4 +1086,20 @@ fn a_title_block_is_copied_and_looked_for_through_the_standards() {
     to.standards.order = vec!["client".into()];
     let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
     assert!(r.title_blocks.is_empty() && to.forms.title_blocks.is_empty());
+}
+
+#[test]
+fn objects_dragged_into_another_project_are_moved_by_as_much_on_the_grid() {
+    let (src, page) = source();
+    let sel: BTreeSet<u64> = src.pages.iter().find(|x| x.id == page).unwrap().symbols.iter().map(|s| s.id).collect();
+    let pos = |prj: &Project, ids: &BTreeSet<u64>| -> Vec<crate::geom::P> { prj.pages.iter().flat_map(|x| &x.symbols).filter(|s| ids.contains(&s.id)).map(|s| s.pos).collect() };
+    let mut to = target();
+    let onto = to.pages[0].id;
+    let r = copy_objects_by(&src, page, &sel, &mut to, onto, p(20.0, -12.0)).unwrap();
+    let (from, moved) = (pos(&src, &sel), pos(&to, &r.objects));
+    assert!(!from.is_empty() && from.len() == moved.len());
+    assert!(from.iter().zip(&moved).all(|(a, b)| (*a + p(20.0, -12.0)).same(*b)), "{from:?} {moved:?}");
+    assert!(takes_objects(&to.pages[0]).is_ok());
+    to.pages[0].locked = true;
+    assert_eq!(copy_objects_by(&src, page, &sel, &mut to, onto, p(0.0, 0.0)).unwrap_err(), takes_objects(&to.pages[0]).unwrap_err());
 }

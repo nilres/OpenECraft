@@ -136,6 +136,32 @@ Les branches sont gardées dans `branches/` du dossier, pas dans git ; la ligne 
 fonctions (`branch_create` et les autres), et un agent IA peut être gardé sur sa propre branche
 (`OPENECRAFT_MCP_BRANCH`).
 
+**Une branche d'une section de travail** confie une partie du projet à une personne : choisissez la section à côté du nom de la
+nouvelle branche (*Projet entier* ne limite rien). La branche ne peut modifier que cette section, et le projet laisse la section
+telle quelle jusqu'à la fusion de la branche ; les deux refusent toute autre modification en indiquant la raison.
+
+- **Les objets sont fixés** à la création de la branche : les pages, appareils et câbles que la section contient alors, sans les
+  pages de rapport. Modifier ou supprimer la section dans le projet ne change rien pour la branche. Les nouvelles pages, les
+  nouveaux appareils et câbles doivent être sélectionnés par le filtre tel qu'il était, ou se trouver sur une page de la branche.
+- **À la limite :** sur une page de la section, tout ce qui est dessiné peut être déplacé et connecté, aussi le contact d'un
+  appareil extérieur, mais un tel appareil n'y est ni ajouté, ni supprimé, ni renommé. Renommer un appareil de la section
+  atteint ses symboles sur les pages extérieures.
+- **Ce qui ne peut pas être modifié est affiché** avant qu'une modification ne soit refusée : une page hors de la section sur la
+  branche, ou une page de la section retenue dans le projet, porte 🔒 sur son onglet et dans la liste des pages et est en lecture
+  seule ; la page et ses *Propriétés* nomment la section, dans le projet aussi la branche qui la retient. Sur une telle page, les
+  textes d'un appareil qui peut encore changer restent modifiables dans *Propriétés* ; sur une page sans marque, *Propriétés*
+  nomme l'appareil retenu.
+- **Repères et numéros :** les repères automatiques continuent à partir du projet tel qu'il était à la création de la branche. Si
+  le projet a donné entre-temps le même repère à un appareil à lui, la fusion le nomme : renommez l'un des deux.
+- **Les données du projet entier** (articles, formulaires, réglages, implantation d'armoire, commentaires) sont refusées sur la
+  branche : ajoutez un nouvel article au projet avant de créer la branche. Les pages de rapport suivent de nouveau après la
+  fusion.
+- **Deux branches** ne peuvent pas retenir des sections qui ont un objet en commun. Une branche du projet entier peut modifier
+  une section retenue, mais une telle modification n'est fusionnée qu'une fois la section rendue.
+- *Libérer la section* rend la section sans fusion. La branche reste et peut encore être fusionnée, avec des conflits là où les
+  deux côtés ont modifié une valeur, tant qu'aucune autre branche ne retient la section. Supprimer la branche la libère aussi.
+- La fusion et la restitution de la section sont une seule étape d'annulation.
+
 ## Git
 
 *Git* (à côté de *Branches du projet*, bureau uniquement) montre l'état du dépôt git où se trouve un dossier de projet ou
@@ -184,14 +210,16 @@ Une fusion avec des conflits reste en cours : le volet liste les fichiers, qui g
 et vos modifications sont gardées sans être écrites dans les fichiers. *Annuler la fusion* remet les fichiers et la branche
 comme avant ; ou terminez la fusion avec git, et vos modifications vont dans le prochain commit. Une fusion lancée hors
 du volet ne retient rien. Le pull d'un projet divisé se fait de même ; quand un autre programme a ouvert
-le dossier de projet, faites le pull là-bas.
+le dossier de projet, faites le pull là-bas. Un pull qui modifie des fichiers d'un autre projet ouvert dans l'éditeur est
+refusé : fermez d'abord ce projet.
 
 *Branches du dépôt* dans le volet (ou *Branches git* à côté de *Git*) liste les branches git. *Créer la branche* en crée une à
 partir du commit extrait et emporte vos modifications. *Y passer* montre le projet tel que l'autre branche l'a, avec les étapes
 d'annulation de cette branche. Faites d'abord le commit de vos modifications : avec des modifications sans commit, le changement
 est refusé et propose *D'abord faire le commit*. Une branche que seul le dépôt distant a est créée sur cet ordinateur ; une
 branche extraite dans un autre répertoire de travail y reste. Ce que vous modifiez pendant que git travaille est refait sur la
-nouvelle branche. Le changement est aussi refusé quand l'autre branche n'a pas le projet au même emplacement, ou tant qu'un autre
+nouvelle branche. Le changement est aussi refusé quand l'autre branche n'a pas le projet au même emplacement, quand il modifie
+des fichiers d'un autre projet ouvert dans l'éditeur, ou tant qu'un autre
 programme travaille sur le projet. *Supprimer* n'enlève qu'une branche dont les commits sont fusionnés et laisse celle du dépôt
 distant.
 

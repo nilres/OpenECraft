@@ -9,7 +9,7 @@ use crate::repo::{commit_of, git, git_command, git_path, git_status, no_hooks, o
 use crate::run::{Ended, Scratch};
 use crate::setup::{has_driver, Program};
 use crate::status::{of_project, save_under_way, status, FileChange, Status, UnderWay};
-use openecraft_core::fsys::display_path;
+use openecraft_core::fsys::{display_path, resolved_path};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -100,6 +100,37 @@ pub struct Ready {
     head: String,
     /// Both sides have commits: what the merge finds, or why the check could not tell. None: the branch only moves on.
     pub check: Option<Result<Vec<Finding>, String>>,
+}
+
+impl Ready {
+    /// [`free_of`] for the merge of this pull.
+    pub fn free_of(&self, dir: &Path, open: &[PathBuf]) -> Result<(), String> {
+        free_of(dir, &self.head, &self.theirs, open)
+    }
+}
+
+/// An error when the files of one of the projects `open` (manifests and indexes) in the repository of `dir` differ between
+/// the commits `from` and `to`: git changes them, or puts them back, while a session writes them that nothing holds.
+pub fn free_of(dir: &Path, from: &str, to: &str, open: &[PathBuf]) -> Result<(), String> {
+    let top = resolved_path(&PathBuf::from(rev_parse(dir, "--show-toplevel")?));
+    // The folder of each below the top as git writes it, and its manifest or index.
+    let mut inside: Vec<(String, String, &PathBuf)> = Vec::new();
+    for file in open {
+        let at = resolved_path(file);
+        let Some(folder) = at.parent().and_then(|folder| folder.strip_prefix(&top).ok()) else { continue };
+        let folder: String = folder.components().map(|c| format!("{}/", c.as_os_str().to_string_lossy())).collect();
+        inside.push((folder, at.file_name().unwrap_or_default().to_string_lossy().into_owned(), file));
+    }
+    if inside.is_empty() {
+        return Ok(());
+    }
+    let listed = git(&top, &["diff-tree", "-r", "-z", "--name-only", "--no-renames", from, to], None)?;
+    let listed = String::from_utf8_lossy(&listed);
+    let changed = |folder: &str, entry: &str| listed.split('\0').filter_map(|name| name.strip_prefix(folder)).any(|name| of_project(entry, name));
+    match inside.iter().find(|(folder, entry, _)| changed(folder, entry)) {
+        Some((_, _, file)) => Err(tr_fmt!("Git would change files of {}, which is open here too: close that project first", display_path(file))),
+        None => Ok(()),
+    }
 }
 
 /// A finding of the check before a merge, as text.
