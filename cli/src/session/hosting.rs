@@ -217,7 +217,7 @@ impl Session {
             // A line of whole fields holds their names only: the files take their values at once.
             refused |= txn.ops.iter().any(|op| !matches!(op, Op::Typed(t) if !t.is_whole_objects()));
             match hosting.journal.record(&txn) {
-                Ok(seq) => recorded.push((seq, txn)),
+                Ok(seq) => recorded.push((seq, hosting.journal.told(txn))),
                 // Kept by a fold at once.
                 Err(_) => refused = true,
             }
@@ -525,7 +525,7 @@ impl Session {
         if let Err(e) = next.apply_step(&txn.ops) {
             return local::Answer::Refused(e.to_string());
         }
-        if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command) {
+        if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command).or_else(|| openecraft_core::collab::held::refused(h.committed(), &next, command)) {
             return local::Answer::Refused(reason);
         }
         // The handlers of the program that made it answer it.
