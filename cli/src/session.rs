@@ -155,6 +155,8 @@ pub struct Session {
     pub trusted_plugins: Option<PathBuf>,
     /// The file of the plugins the company chose (`openecraft_plugin_trust::company`).
     pub company_plugins: Option<PathBuf>,
+    /// The plugins the editor keeps, with the answers for them: no agent writes it.
+    pub editor_plugins: Option<PathBuf>,
     /// Where the changes of `edit` come from; the MCP server sets `Mcp`.
     pub origin: openecraft_core::engine::Origin,
     /// The running simulation of the open project (`simulation_step`).
@@ -261,6 +263,7 @@ impl Session {
             plugin_folders: Vec::new(),
             trusted_plugins: None,
             company_plugins: None,
+            editor_plugins: None,
             origin: openecraft_core::engine::Origin::Cli,
             simulation: None,
             parts_index: RefCell::new(None),

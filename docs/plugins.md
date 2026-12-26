@@ -435,7 +435,8 @@ A company chooses plugins for all its computers in the file `plugins.json` besid
   not installed by itself.
 - **The company decides:** another version of a plugin named here is refused, also a signed one, and the answer of the user does
   not count for it. A plugin signed with one of the `keys` starts on every computer, also when it is not named.
-  The same holds for a WASM plugin loaded from a ZIP file, also for one kept from an earlier session.
+  The same holds for a WASM plugin loaded from a ZIP file, also for one kept from an earlier session: when its key
+  is withdrawn, or the company no longer names it, it asks at the next start and does not run before you said yes.
 - **When it is installed:** the editor does it beside the window after its start, the command line before a command that uses
   plugins. A plugin that cannot be fetched within a minute gives a note; what is installed stays.
 - **When the file cannot be read** (the folder is away, or one entry is wrong), nothing of it counts: a note says so, and its

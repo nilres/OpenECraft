@@ -434,7 +434,8 @@ Eine Firma wählt Plugins für alle ihre Rechner in der Datei `plugins.json` neb
   aber nicht von selbst installiert.
 - **Die Firma entscheidet:** Eine andere Version eines hier genannten Plugins wird abgelehnt, auch eine signierte, und die Antwort
   des Benutzers zählt dafür nicht. Ein mit einem der `keys` signiertes Plugin startet auf jedem Rechner, auch ungenannt.
-  Dasselbe gilt für ein WASM-Plugin aus einer ZIP-Datei, auch für ein aus einer früheren Sitzung behaltenes.
+  Dasselbe gilt für ein WASM-Plugin aus einer ZIP-Datei, auch für ein aus einer früheren Sitzung behaltenes:
+  Wird sein Schlüssel zurückgezogen oder nennt die Firma es nicht mehr, fragt es beim nächsten Start und läuft nicht, bevor Sie Ja sagen.
 - **Wann installiert wird:** der Editor tut es nach seinem Start neben dem Fenster, die Befehlszeile vor einem Befehl, der Plugins
   verwendet. Ein Plugin, das nicht in einer Minute geholt werden kann, ergibt einen Hinweis; das Installierte bleibt.
 - **Wenn die Datei nicht lesbar ist** (der Ordner fehlt oder ein Eintrag ist falsch), zählt nichts daraus: Ein Hinweis sagt es, und

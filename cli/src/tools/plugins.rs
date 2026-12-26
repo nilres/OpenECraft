@@ -153,12 +153,13 @@ pub fn load(s: &mut Session, named: Option<&Path>) -> Vec<String> {
     notes
 }
 
-/// What an agent must not write: a plugin of the folders loaded, the answers of the user and what the company chose.
+/// What an agent must not write: a plugin of the folders loaded, the answers of the user, what the company chose and
+/// the plugins the editor keeps.
 pub fn kept_from_agents(s: &Session, named: Option<&Path>) -> crate::mcp::Limits {
     let mut plugins: Vec<PathBuf> = s.plugins_dir.clone().into_iter().chain(s.plugin_folders.iter().cloned()).chain(named.map(Path::to_path_buf)).collect();
     // A plugin linked into one of the folders lies elsewhere.
     plugins.extend(plugins.clone().iter().filter_map(|d| openecraft_api::plugin_dirs(d).ok()).flatten());
-    crate::mcp::Limits { root: None, plugins, answers: s.trusted_plugins.iter().chain(&s.company_plugins).cloned().collect() }
+    crate::mcp::Limits { root: None, plugins, answers: s.trusted_plugins.iter().chain(&s.company_plugins).chain(&s.editor_plugins).cloned().collect() }
 }
 
 /// A plugin as `plugin_trust` shows it, without starting it.

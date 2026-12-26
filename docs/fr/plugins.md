@@ -435,7 +435,8 @@ nomme `OPENECRAFT_COMPANY_SETTINGS`. Ils sont installés et démarrent sans ques
   mais n'est pas installé de lui-même.
 - **L'entreprise décide :** une autre version d'un plugin nommé ici est refusée, même signée, et la réponse de l'utilisateur ne
   compte pas pour lui. Un plugin signé avec une des `keys` démarre sur chaque ordinateur, même s'il n'est pas nommé.
-  Il en va de même pour un plugin WASM chargé depuis un fichier ZIP, même conservé d'une session précédente.
+  Il en va de même pour un plugin WASM chargé depuis un fichier ZIP, même conservé d'une session précédente :
+  si sa clé est retirée ou si l'entreprise ne le nomme plus, une question est posée au démarrage suivant et il ne s'exécute pas avant votre accord.
 - **Quand il est installé :** l'éditeur le fait à côté de la fenêtre après son démarrage, la ligne de commande avant une commande
   qui utilise des plugins. Un plugin impossible à obtenir en une minute donne un message ; ce qui est installé reste.
 - **Quand le fichier ne peut pas être lu** (le dossier est absent ou une entrée est fausse), rien n'en compte : un message le dit, et

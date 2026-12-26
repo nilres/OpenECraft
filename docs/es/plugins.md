@@ -429,7 +429,8 @@ Una empresa elige plugins para todos sus equipos en el archivo `plugins.json`, j
   se instala por sí solo.
 - **La empresa decide:** otra versión de un plugin nombrado aquí se rechaza, también una firmada, y la respuesta del usuario no
   cuenta para él. Un plugin firmado con una de las `keys` se inicia en todos los equipos, aunque no esté nombrado.
-  Lo mismo vale para un plugin WASM cargado desde un archivo ZIP, también para uno conservado de una sesión anterior.
+  Lo mismo vale para un plugin WASM cargado desde un archivo ZIP, también para uno conservado de una sesión anterior:
+  si se retira su clave o la empresa ya no lo nombra, se pregunta en el siguiente inicio y no se ejecuta antes de que usted lo acepte.
 - **Cuándo se instala:** el editor lo hace junto a la ventana después de iniciarse, la línea de comandos antes de un comando que usa
   plugins. Un plugin que no se puede obtener en un minuto da un aviso; lo instalado se queda.
 - **Cuando el archivo no se puede leer** (falta la carpeta o una entrada es errónea), nada de él cuenta: un aviso lo dice, y por sus

@@ -914,10 +914,11 @@ fn an_agent_writes_no_plugin_and_no_answer_for_one_whatever_its_root_is() {
         s.plugins_dir = Some(data.join("plugins"));
         s.trusted_plugins = Some(data.join("trusted-plugins.json"));
         s.company_plugins = Some(dir.join("company").join("plugins.json"));
+        s.editor_plugins = Some(dir.join("roaming").join("store").join("wasm_plugins"));
         s.mcp_kept = crate::tools::plugins::kept_from_agents(&s, Some(&linked));
         s.mcp_root = root;
         call_tool(&mut s, "new_project", json!({ "template": "Machine" }));
-        let mut kept = vec![dir.join("company").join("plugins.json"), dir.join("company"), data.join("trusted-plugins.json"), data.join("x").join("..").join("Trusted-Plugins.JSON"), plugin.join("main.oec"), data.join("plugins").join("new").join("plugin.json"), linked.join("a.oec"), data.clone()];
+        let mut kept = vec![dir.join("roaming").join("store").join("wasm_plugins"), dir.join("roaming").join("store"), dir.join("company").join("plugins.json"), dir.join("company"), data.join("trusted-plugins.json"), data.join("x").join("..").join("Trusted-Plugins.JSON"), plugin.join("main.oec"), data.join("plugins").join("new").join("plugin.json"), linked.join("a.oec"), data.clone()];
         if cfg!(windows) {
             kept.extend([data.join("trusted-plugins.json."), data.join("trusted-plugins.json::$DATA")]);
         }

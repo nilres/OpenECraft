@@ -26,6 +26,16 @@ pub enum Unanswered {
     Load,
 }
 
+/// A plugin in an archive that is not refused.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Judged {
+    pub signature: Signature,
+    /// Of all its files; an answer is bound to it.
+    pub digest: String,
+    /// Without a question: the company chose it or trusts its key, or the user said yes to these files.
+    pub loads: bool,
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct Trust {
     /// The plugins the company chose.
@@ -49,37 +59,33 @@ impl Trust {
         self.set.iter().any(|e| e.id == id) || (!self.keys.is_empty() && signed())
     }
 
-    /// The signature of a plugin in an archive; an error when it does not match its files, as in a folder, and when the
-    /// company chose another one. The user's answer changes neither, so this also holds for an archive kept from before.
-    pub fn archive(&self, archive: &ArchiveFiles) -> Result<Signature, String> {
-        Ok(self.judge_archive(archive)?.0)
-    }
-
-    /// [`Self::archive`], and whether it loads without a question: the company chose it, or trusts its key.
-    pub fn judge_archive(&self, archive: &ArchiveFiles) -> Result<(Signature, bool), String> {
+    /// The verdict on a plugin in an archive, by the rules of [`Self::judge`] for a folder. An error refuses it, whatever the
+    /// user says: its signature does not match its files, or the company chose another one.
+    pub fn archive(&self, archive: &ArchiveFiles) -> Result<Judged, String> {
         let key = signer_in_archive(archive)?;
         let trusted = key.is_some_and(|k| self.keys.contains(&k));
+        let digest = digest_in_archive(&archive.files)?;
         let chosen = !self.set.is_empty() && {
             let file = archive.files.iter().find(|(name, _)| name == MANIFEST).ok_or_else(|| tr_fmt!("The archive has no {}", MANIFEST))?;
             let info: Info = serde_json::from_slice(&file.1).map_err(|e| format!("{MANIFEST}: {e}"))?;
-            self.chosen(&info, &archive.name, trusted, || digest_in_archive(&archive.files))?
+            self.chosen(&info, &archive.name, trusted, &digest)?
         };
         let signature = match key.map(|k| k.text()) {
             None => Signature::None,
             Some(key) if trusted => Signature::Trusted(key),
             Some(key) => Signature::Unknown(key),
         };
-        Ok((signature, chosen || trusted))
+        let loads = chosen || trusted || self.answers.get(&digest).copied().unwrap_or(self.unanswered == Unanswered::Load);
+        Ok(Judged { signature, digest, loads })
     }
 
     /// Whether the company chose this plugin; an error when it chose another one of its id.
-    fn chosen(&self, plugin: &Info, place: &str, trusted: bool, digest: impl FnOnce() -> Result<String, String>) -> Result<bool, String> {
-        let entries: Vec<&Entry> = self.set.iter().filter(|e| e.id == plugin.id).collect();
-        if entries.is_empty() {
+    fn chosen(&self, plugin: &Info, place: &str, trusted: bool, digest: &str) -> Result<bool, String> {
+        let mut entries = self.set.iter().filter(|e| e.id == plugin.id).peekable();
+        if entries.peek().is_none() {
             return Ok(false);
         }
-        let digest = digest()?;
-        if entries.iter().any(|e| e.digest.as_ref().map_or(trusted && e.version == plugin.version, |d| d.trim().eq_ignore_ascii_case(&digest))) {
+        if entries.any(|e| e.digest.as_ref().map_or(trusted && e.version == plugin.version, |d| d.trim().eq_ignore_ascii_case(digest))) {
             return Ok(true);
         }
         Err(coded(ErrorKind::Refused, tr_fmt!("Plugin {} {} in {} is not the one your company chose", plugin.id, plugin.version, place)))
@@ -97,7 +103,7 @@ impl Trust {
         let digest = files.digest().to_string();
         let load = move || Verdict::Load(Arc::new(move || files.unchanged()));
         // Before the signature: an older version the company once signed is not the one it chose.
-        if self.chosen(&plugin.info, &plugin.dir.display().to_string(), trusted, || Ok(digest.clone()))? {
+        if self.chosen(&plugin.info, &plugin.dir.display().to_string(), trusted, &digest)? {
             return Ok(load());
         }
         let answer = self.answers.get(&digest).copied();
