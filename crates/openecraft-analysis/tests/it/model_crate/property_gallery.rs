@@ -17,7 +17,7 @@ fn every_entry_is_a_format_without_errors_and_is_shown_somewhere() {
     let prj = station();
     let entries = builtin();
     for (i, e) in entries.iter().enumerate() {
-        let c = block_format::check(&prj, e.class, e.format);
+        let c = block_format::check(&prj, e.class, &e.format);
         assert_eq!(c.errors, Vec::<String>::new(), "{}", e.key);
         assert!(c.cost <= block_format::EXPENSIVE_STEPS, "{}: {}", e.key, c.cost);
         assert!(entries[..i].iter().all(|x| x.key != e.key), "{} is there twice", e.key);
