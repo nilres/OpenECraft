@@ -76,6 +76,16 @@ impl PageList {
         }
     }
 
+    /// Shares the pages of `other`, with what their holders are bound to: the pages `ids`, known to be equal to those here in
+    /// the same places, and others that are held apart but equal. Pages shared already cost nothing.
+    pub(crate) fn share(&mut self, other: &PageList, ids: &[u64]) {
+        for (mine, theirs) in self.0.iter_mut().zip(&other.0).filter(|(mine, theirs)| !Arc::ptr_eq(mine, theirs)) {
+            if mine.id == theirs.id && (ids.contains(&mine.id) || mine == theirs) {
+                *mine = theirs.clone();
+            }
+        }
+    }
+
     pub fn pop(&mut self) -> Option<Page> {
         self.0.pop().map(Arc::unwrap_or_clone)
     }

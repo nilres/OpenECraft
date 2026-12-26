@@ -8,7 +8,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 /// The fields of the project whose holders [`Project::each_ref_mut`] walks: the names its `only`
 /// and [`Project::bind_devices_of`] take.
-const REF_FIELDS: [&str; 13] = ["pages", "layout", "harnesses", "field", "model_options", "pct_loops", "electrical", "review", "inspection", "fluid", "plc", "simulation", "wiring_marks"];
+pub(crate) const REF_FIELDS: [&str; 13] = ["pages", "layout", "harnesses", "field", "model_options", "pct_loops", "electrical", "review", "inspection", "fluid", "plc", "simulation", "wiring_marks"];
 
 impl Project {
     /// Every hidden id stored in the project: pages and the objects on them, the
@@ -130,7 +130,7 @@ impl Project {
     }
 
     /// The ids of all objects, and 0 for the project itself.
-    fn live_ids(&self) -> BTreeSet<u64> {
+    pub(crate) fn live_ids(&self) -> BTreeSet<u64> {
         self.object_ids().into_iter().chain([0]).collect()
     }
 
@@ -321,7 +321,7 @@ impl Project {
     /// `only` names the one field of the project to walk ([`REF_FIELDS`]); `None` walks them all.
     /// `unsettled`: a page whose holders are bound as their texts say is left out ([`page_settled`]), as the
     /// walk would change nothing on it and copy it if it is shared.
-    fn each_ref_mut(
+    pub(crate) fn each_ref_mut(
         &mut self,
         only: Option<&str>,
         unsettled: bool,
@@ -475,38 +475,13 @@ impl Project {
         self.bind_devices_in(Some(field));
     }
 
+    /// [`Project::bind_devices`] for the holders of every field but the pages.
+    pub(crate) fn bind_devices_beside_pages(&mut self) {
+        REF_FIELDS.into_iter().filter(|f| *f != "pages").for_each(|f| self.bind_devices_in(Some(f)));
+    }
+
     fn bind_devices_in(&mut self, only: Option<&str>) {
-        self.each_ref_mut(
-            only,
-            true,
-            |names, cables, s| {
-                let cable_symbol = !s.tag.is_empty() && s.is_cable_symbol();
-                if s.tag.is_empty() || cable_symbol {
-                    s.device = Default::default();
-                } else if names.tag_of(s.device.0) != Some(s.tag.as_str()) {
-                    s.device = crate::model::device_ref::DeviceRef(names.get(s.tag.as_str()).copied().unwrap_or(0));
-                }
-                if !cable_symbol {
-                    s.cable_ref = Default::default();
-                } else if cables.id_of(&s.tag) != s.cable_ref.0 {
-                    s.cable_ref = crate::model::device_ref::CableRef(cables.id_of(&s.tag));
-                }
-            },
-            |cables, text, r| {
-                if text.is_empty() {
-                    *r = Default::default();
-                } else if cables.id_of(text) != r.0 {
-                    *r = crate::model::device_ref::CableRef(cables.id_of(text));
-                }
-            },
-            |names, text, r| {
-                if text.is_empty() {
-                    *r = Default::default();
-                } else if names.tag_of(r.0) != Some(text.as_str()) {
-                    *r = crate::model::device_ref::DeviceRef(names.get(text.as_str()).copied().unwrap_or(0));
-                }
-            },
-        );
+        self.each_ref_mut(only, true, bind_symbol, bind_cable, bind_device);
     }
 
     /// Binds the symbols, cable holders and layout, harness and accessory devices that are not bound to the device or cable of their
@@ -962,7 +937,7 @@ pub(crate) struct Cables<'a> {
 }
 
 impl<'a> Cables<'a> {
-    fn of(cables: &'a [crate::model::Cable]) -> Self {
+    pub(crate) fn of(cables: &'a [crate::model::Cable]) -> Self {
         Cables { cables, maps: std::cell::OnceCell::new() }
     }
 
@@ -1065,7 +1040,7 @@ fn rebuild<R: crate::model::device_ref::Reference + Eq, V>(map: &mut BTreeMap<cr
     }
 }
 
-fn page_refs(
+pub(crate) fn page_refs(
     pg: &mut crate::model::Page,
     names: &crate::model::name_table::NameTable,
     cables: &Cables,
@@ -1087,6 +1062,39 @@ fn page_refs(
     }
 }
 
+/// Binds a symbol to the device, a cable symbol to the cable, of its tag ([`Project::bind_devices`]).
+pub(crate) fn bind_symbol(names: &crate::model::name_table::NameTable, cables: &Cables, s: &mut crate::model::SymbolInst) {
+    let cable_symbol = !s.tag.is_empty() && s.is_cable_symbol();
+    if s.tag.is_empty() || cable_symbol {
+        s.device = Default::default();
+    } else if names.tag_of(s.device.0) != Some(s.tag.as_str()) {
+        s.device = crate::model::device_ref::DeviceRef(names.get(s.tag.as_str()).copied().unwrap_or(0));
+    }
+    if !cable_symbol {
+        s.cable_ref = Default::default();
+    } else if cables.id_of(&s.tag) != s.cable_ref.0 {
+        s.cable_ref = crate::model::device_ref::CableRef(cables.id_of(&s.tag));
+    }
+}
+
+#[allow(clippy::ptr_arg)] // passed to `each_ref_mut`, whose other callers set the text
+pub(crate) fn bind_cable(cables: &Cables, text: &mut String, r: &mut crate::model::device_ref::CableRef) {
+    if text.is_empty() {
+        *r = Default::default();
+    } else if cables.id_of(text) != r.0 {
+        *r = crate::model::device_ref::CableRef(cables.id_of(text));
+    }
+}
+
+#[allow(clippy::ptr_arg)] // passed to `each_ref_mut`, whose other callers set the text
+fn bind_device(names: &crate::model::name_table::NameTable, text: &mut String, r: &mut crate::model::device_ref::DeviceRef) {
+    if text.is_empty() {
+        *r = Default::default();
+    } else if names.tag_of(r.0) != Some(text.as_str()) {
+        *r = crate::model::device_ref::DeviceRef(names.get(text.as_str()).copied().unwrap_or(0));
+    }
+}
+
 impl crate::model::Page {
     /// The ids what is switched off on the page is bound to, in the order of the walk of [`Project::bind_devices`].
     fn switched_off_ids(&self) -> Vec<u64> {
@@ -1102,7 +1110,7 @@ impl crate::model::Page {
 
 /// Whether every holder of a device or a cable on the page has the text of what it is bound to and is bound to
 /// what has its text: [`Project::refresh_device_tags`] and the walks that bind change nothing on it.
-fn page_settled(pg: &crate::model::Page, names: &crate::model::name_table::NameTable, cables: &Cables) -> bool {
+pub(crate) fn page_settled(pg: &crate::model::Page, names: &crate::model::name_table::NameTable, cables: &Cables) -> bool {
     use crate::model::options::Item;
     let cable = |text: &str, r: crate::model::device_ref::CableRef| {
         let id = if text.is_empty() { 0 } else { cables.id_of(text) };

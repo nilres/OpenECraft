@@ -578,6 +578,23 @@ fn a_known_commit_keeps_the_ids_of_devices_its_ops_retag_or_add() {
 }
 
 #[test]
+fn a_known_commit_binds_the_committed_pages_it_does_not_name_as_the_working_copy_is() {
+    use openecraft_core::engine::{PropRef, TypedOp, Value};
+    let (mut prj, at) = large_with_ids();
+    // The history starts from a project equal to this one whose holders are not bound yet.
+    let mut loose = prj.clone();
+    loose.unbind_devices();
+    loose.adopt_device_ids();
+    assert!(loose == prj && loose.bound_ids() != prj.bound_ids());
+    let mut h = History::new(&loose);
+    let op = Op::Typed(TypedOp::set(&prj, prj.pages[at].symbols[0].id, PropRef::SymbolTag, Value::Text("-K9003".into())).unwrap());
+    op.apply(&mut prj).unwrap();
+    known_step(&mut h, &mut prj, vec![op]);
+    assert!(prj.names.contains_key("-K9003"));
+    assert_eq!(h.committed().clone().bound_ids(), prj.bound_ids());
+}
+
+#[test]
 fn a_known_commit_that_sets_a_field_naming_devices_compares_the_device_tables() {
     use openecraft_core::engine::{FieldValue, PropRef, TypedOp, Value};
     use std::sync::Arc;

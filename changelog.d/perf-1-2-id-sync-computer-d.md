@@ -1,0 +1,1 @@
+- **Less work per edit in large projects:** placing, deleting or renaming a symbol on a page no longer goes through the devices of the whole project to keep their ids.
