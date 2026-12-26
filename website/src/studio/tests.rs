@@ -25,6 +25,12 @@ fn studio() -> Studio {
     s
 }
 
+/// The errors and warnings the page shows beside the data the example's parts do not state (`testkit::known_gap`).
+fn problems(s: &mut Studio) -> usize {
+    let shown = ok(s, "state", "")["issues"].as_array().unwrap().iter().filter(|i| i["severity"] != "info").count();
+    shown - s.session.analysis.issues.iter().filter(|i| openecraft_core::testkit::known_gap(i)).count()
+}
+
 fn ok(s: &mut Studio, method: &str, arg: &str) -> Value {
     let answer = s.call(method, arg);
     assert!(answer.get("error").is_none(), "{method} {arg}: {answer}");
@@ -40,7 +46,7 @@ fn the_first_example_has_pages_devices_and_a_panel_layout() {
     assert!(state["pages"].as_array().unwrap().len() > 3);
     assert!(state["devices"].as_u64().unwrap() > 5);
     assert!(!state["places"].as_array().unwrap().is_empty(), "the 3D view needs an enclosure");
-    assert!(state["issues"].as_array().unwrap().iter().all(|i| i["severity"] == "info"), "the examples pass the checks");
+    assert_eq!(problems(&mut s), 0, "the examples pass the checks");
     assert_eq!(state["loading"], false);
 }
 
@@ -83,10 +89,9 @@ fn a_change_shows_in_the_checks() {
     let page = s.session.page;
     let wires = s.session.prj.pages[page].wires.len();
     assert!(wires > 0);
-    assert_eq!(ok(&mut s, "state", "")["issues"].as_array().unwrap().iter().filter(|i| i["severity"] != "info").count(), 0);
+    assert_eq!(problems(&mut s), 0);
     s.session.prj.test_edit().pages[page].wires.truncate(wires / 2);
     s.settle();
-    let problems = |s: &mut Studio| ok(s, "state", "")["issues"].as_array().unwrap().iter().filter(|i| i["severity"] != "info").count();
     assert!(problems(&mut s) > 0, "open connections are reported");
     ok(&mut s, "issue", "0");
     ok(&mut s, "undo", "");

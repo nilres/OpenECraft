@@ -2766,7 +2766,6 @@ yellow	жёлтый
 {} and {} are not selective	{} и {} не селективны
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} и {} имеют результаты в протоколе осмотра и испытаний; сначала удалите результаты одного из них
 {} and {} join more than one connection	{} и {} соединяют более одного соединения
-{} busbar systems have no short-circuit withstand data	{} систем сборных шин не имеют данных о стойкости к короткому замыканию
 {} cannot be changed	{} нельзя изменить
 {} cannot be removed	{} нельзя удалить
 {} cannot be renamed	{} нельзя переименовать
@@ -2872,7 +2871,6 @@ yellow	жёлтый
 {} placed properties converted to property keys	Размещенных свойств преобразовано в ключи свойств: {}
 {} planned devices are not in the schematic yet	Запланированных устройств, которых ещё нет на схеме: {}
 {} poles	Полюсов: {}
-{} protective devices of the mains have no breaking capacity data	Защитных устройств сети без данных об отключающей способности: {}
 {} regions were left out: a region cannot belong to a model option	Пропущено областей: {}; область не может принадлежать опции модели
 {} report references converted to report names	Ссылок на отчёты преобразовано в имена отчётов: {}
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} строк ревизий элементов библиотеки не удалось записать в историю папки проекта, и они были отброшены

@@ -2733,7 +2733,6 @@ yellow	黄色
 {} placed properties converted to property keys	已将 {} 个放置的属性转换为属性键
 {} planned devices are not in the schematic yet	{} 个已规划设备尚未在原理图中
 {} poles	{} 极
-{} protective devices of the mains have no breaking capacity data	{} 个电网保护设备没有分断能力数据
 {} regions were left out: a region cannot belong to a model option	已省略 {} 个区域：区域不能属于模型选项
 {} report references converted to report names	已将 {} 个报表引用转换为报表名称
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} 条库项目修订记录无法写入项目文件夹的历史，已放弃

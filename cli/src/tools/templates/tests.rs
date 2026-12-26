@@ -17,7 +17,7 @@ fn projects_start_from_a_parametric_template() {
     assert!(s.project().is_err(), "nothing started");
 
     let info = run(&mut s, "new_project", json!({ "template": "Motor starter direct on line", "values": { "POWER_KW": 7.5, "REPORTS": false }, "name": "Line 3" })).unwrap();
-    assert_eq!((info["name"].as_str(), info["pages"].as_u64(), info["errors"].as_u64(), info["warnings"].as_u64()), (Some("Line 3"), Some(3), Some(0), Some(0)));
+    assert_eq!((info["name"].as_str(), info["pages"].as_u64(), info["errors"].as_u64(), info["warnings"].as_u64()), (Some("Line 3"), Some(3), Some(known_gaps(s.project().unwrap()).0 as u64), Some(0)));
     assert_eq!(s.project().unwrap().devices["-K1"].parts[0].number, "GEN.CT-18A-24DC");
     let err = run(&mut s, "new_project", json!({ "template": "Motor starter direct on line", "values": { "SPEED": 3 }, "discard": true })).unwrap_err();
     assert!(err.contains("no parameter SPEED"), "{err}");

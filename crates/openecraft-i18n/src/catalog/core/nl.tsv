@@ -2770,7 +2770,6 @@ yellow	geel
 {} and {} are not selective	{} en {} zijn niet selectief
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} en {} hebben beide resultaten in het inspectie- en testrapport; wis eerst die van een van beide
 {} and {} join more than one connection	{} en {} verbinden meer dan één verbinding
-{} busbar systems have no short-circuit withstand data	{} railsystemen hebben geen gegevens over kortsluitvastheid
 {} cannot be changed	{} kan niet worden gewijzigd
 {} cannot be removed	{} kan niet worden verwijderd
 {} cannot be renamed	{} kan niet worden hernoemd
@@ -2877,7 +2876,6 @@ yellow	geel
 {} placed properties converted to property keys	{} geplaatste eigenschappen omgezet in eigenschapssleutels
 {} planned devices are not in the schematic yet	{} geplande apparaten staan nog niet in het schema
 {} poles	{} polen
-{} protective devices of the mains have no breaking capacity data	{} beveiligingsapparaten van het net hebben geen gegevens over het uitschakelvermogen
 {} regions were left out: a region cannot belong to a model option	{} gebieden zijn weggelaten: een gebied kan niet bij een modeloptie horen
 {} report references converted to report names	{} rapportverwijzingen omgezet in rapportnamen
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} revisieregels van bibliotheekitems konden niet naar de geschiedenis van de projectmap worden geschreven en zijn opgegeven

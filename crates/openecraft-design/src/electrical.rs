@@ -72,6 +72,8 @@ pub struct Circuit {
     /// A residual current device protects the circuit, with this rated residual
     /// current in mA.
     pub residual: Option<f32>,
+    /// Device tag of that residual current device.
+    pub rcd: Option<String>,
 }
 
 impl Circuit {
@@ -225,8 +227,26 @@ pub fn feeds(prj: &Project, nl: &Netlist) -> Vec<Feed> {
 
 /// The protective devices fed from the mains with their circuits, in schematic order.
 pub fn circuits(prj: &Project, nl: &Netlist) -> Vec<Circuit> {
+    circuits_of(prj, nl, gather(prj, nl))
+}
+
+/// [`feeds`] and [`circuits`] together: the devices without protection data are in the first only.
+pub fn network(prj: &Project, nl: &Netlist) -> (Vec<Feed>, Vec<Circuit>) {
+    let mut feeds = gather(prj, nl);
+    let circuits = circuits_of(prj, nl, feeds.clone());
+    if circuits.len() < feeds.len() {
+        link(prj, nl, &mut feeds);
+    } else {
+        for (f, c) in feeds.iter_mut().zip(&circuits) {
+            (f.parent, f.rcd) = (c.parent, c.rcd.clone());
+        }
+    }
+    (feeds, circuits)
+}
+
+fn circuits_of(prj: &Project, nl: &Netlist, feeds: Vec<Feed>) -> Vec<Circuit> {
     let (mut kept, mut protections) = (Vec::new(), Vec::new());
-    for f in gather(prj, nl) {
+    for f in feeds {
         if let Some(p) = crate::protection::of_device(prj, &f.device) {
             kept.push(f);
             protections.push(p);
@@ -237,6 +257,7 @@ pub fn circuits(prj: &Project, nl: &Netlist) -> Vec<Circuit> {
         .zip(protections)
         .map(|(f, protection)| Circuit {
             residual: f.rcd.as_deref().map(|tag| residual_current(prj, tag)),
+            rcd: f.rcd,
             device: f.device,
             page: f.page,
             symbol: f.symbol,

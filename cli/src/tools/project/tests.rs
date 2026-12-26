@@ -19,7 +19,7 @@ fn new_project_saves_and_refuses_to_drop_changes() {
 
     let demo = run(&mut s, "new_project", json!({ "demo": true })).unwrap();
     assert!(demo["pages"].as_u64().unwrap() > 1);
-    assert_eq!(demo["errors"], 0);
+    assert_eq!(demo["errors"], known_gaps(s.project().unwrap()).0);
 
     // An existing file is only replaced on request.
     let err = run(&mut s, "new_project", json!({ "name": "Other", "path": file.to_str().unwrap(), "discard": true })).unwrap_err();
@@ -58,7 +58,8 @@ fn examples_are_listed_and_opened() {
     assert_eq!(names.first(), Some(&"lamp_circuit"));
     for name in names {
         let info = run(&mut s, "new_project", json!({ "example": name, "discard": true })).unwrap();
-        assert_eq!((info["errors"].as_u64(), info["warnings"].as_u64()), (Some(0), Some(0)), "{name}");
+        let (errors, warnings) = known_gaps(s.project().unwrap());
+        assert_eq!((&info["errors"], &info["warnings"]), (&json!(errors), &json!(warnings)), "{name}");
     }
     let err = run(&mut s, "new_project", json!({ "example": "nothing", "discard": true })).unwrap_err();
     assert!(err.contains("list_examples"), "{err}");

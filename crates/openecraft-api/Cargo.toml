@@ -25,5 +25,7 @@ openecraft-wasm = { path = "../openecraft-wasm" }
 # The time limits of tests, skipped in release builds (timing).
 openecraft-base = { path = "../openecraft-base" }
 openecraft-pdf = { path = "../openecraft-pdf", features = ["test-support"] }
+# The findings the parts of the demo leave open (`testkit::known_gap`).
+openecraft-core = { path = "../openecraft-core", features = ["testkit"] }
 # WASM modules of the tests, written as text.
 wat = "1"

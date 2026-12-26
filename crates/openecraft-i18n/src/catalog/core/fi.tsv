@@ -3475,7 +3475,6 @@ yellow	keltainen
 {} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again	{} ja {} sisältävät eri arvot kohteelle {}: aiemman version sivutiedoston yhdistäminen. Poista se jommastakummasta tiedostosta ja avaa projekti uudelleen
 {} and {} join more than one connection	{} ja {} yhdistävät useamman kuin yhden liitännän
 {} belongs inside join	{} kuuluu join-funktion sisälle
-{} busbar systems have no short-circuit withstand data	{} kiskojärjestelmällä ei ole oikosulkukestoisuuden tietoja
 {} cables are defined by the cable definition lines; {} wires are their cores	{} kaapelia on määritetty kaapelimäärittelyviivoilla; {} johdinta ovat niiden johtimia
 {} cannot be changed	Kohdetta {} ei voi muuttaa
 {} cannot be changed for a single object	Kohdetta {} ei voi muuttaa yksittäiselle kohteelle
@@ -3668,7 +3667,6 @@ yellow	keltainen
 {} placements on the schematic pages were left out: the export holds no symbol definition OpenECraft can draw for them	{} sijoitusta piirikaaviosivuilla jätettiin pois: viennissä ei ole niille symbolimäärittelyä, jonka OpenECraft voi piirtää
 {} planned devices are not in the schematic yet	{} suunniteltua laitetta ei ole vielä piirikaaviossa
 {} poles	{} napaa
-{} protective devices of the mains have no breaking capacity data	{} verkon suojalaitteella ei ole katkaisukykytietoja
 {} ready	{} valmis
 {} regions were left out: a region cannot belong to a model option	Alueita jätettiin pois: {}; alue ei voi kuulua malliasetukseen
 {} report references converted to report names	{} raporttiviittausta muunnettiin raporttien nimiksi

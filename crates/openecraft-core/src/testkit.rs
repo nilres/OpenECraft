@@ -5,6 +5,22 @@ use crate::geom::p;
 use crate::model::*;
 use crate::parts::{FnKind, FunctionTemplate, PartRef};
 
+/// Data the parts of the demo, the examples, the templates and the project wizard do not state (or the table
+/// of the current-carrying capacity does not have), so that a check cannot verify them: nobody invents the
+/// values. Everything else a check finds there is a mistake in the project.
+const KNOWN_GAPS: [(&str, &str); 5] = [
+    ("short_circuit", "{}: not verified, making capacity missing"),
+    ("short_circuit", "{}: not verified, let-through energy for cable {} missing"),
+    ("short_circuit", "{}: not verified, breaking capacity missing"),
+    ("cable_sizing", "{}: not verified, no current-carrying capacity known for the cross-section {} behind it"),
+    ("cable_sizing", "{}: voltage drop not verified, voltage of the load {} missing"),
+];
+
+/// The finding is one of [`KNOWN_GAPS`].
+pub fn known_gap(i: &crate::issue::Issue) -> bool {
+    i.key().is_some_and(|k| KNOWN_GAPS.contains(&(i.check.as_str(), k)))
+}
+
 pub struct Kit {
     pub prj: Project,
 }

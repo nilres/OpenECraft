@@ -2767,7 +2767,6 @@ yellow	žlutá
 {} and {} are not selective	{} a {} nejsou selektivní
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} a {} mají výsledky v revizní zprávě; nejprve vymažte výsledky jednoho z nich
 {} and {} join more than one connection	{} a {} spojují více než jedno spojení
-{} busbar systems have no short-circuit withstand data	{} přípojnicových systémů nemá údaje o zkratové odolnosti
 {} cannot be changed	{} nelze změnit
 {} cannot be removed	{} nelze odebrat
 {} cannot be renamed	{} nelze přejmenovat
@@ -2873,7 +2872,6 @@ yellow	žlutá
 {} placed properties converted to property keys	{} umístěných vlastností převedeno na klíče vlastností
 {} planned devices are not in the schematic yet	{} plánovaných přístrojů ještě není ve schématu
 {} poles	Póly: {}
-{} protective devices of the mains have no breaking capacity data	Ochranné přístroje sítě bez údaje o vypínací schopnosti: {}
 {} regions were left out: a region cannot belong to a model option	Vynechané oblasti: {}: oblast nemůže patřit k možnosti modelu
 {} report references converted to report names	{} odkazů na výkazy převedeno na názvy výkazů
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} řádků revizí položek knihovny nebylo možné zapsat do historie složky projektu a byly zahozeny

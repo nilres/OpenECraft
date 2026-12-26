@@ -2,6 +2,7 @@ use openecraft_core::sample::*;
 use openecraft_core::index::Index;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::issue::Severity;
+pub(crate) use openecraft_core::testkit::known_gap;
 
 use openecraft_core::model::*;
 
@@ -9,6 +10,43 @@ fn checked(key: &str) -> (Project, Analysis) {
     let prj = example(key).unwrap_or_else(|| panic!("example {key}"));
     let an = openecraft_analysis::checked_analysis(&prj);
     (prj, an)
+}
+
+/// How many errors of the project are [`known_gap`]s.
+pub(crate) fn known_gaps(prj: &Project) -> usize {
+    openecraft_analysis::checked_analysis(prj).issues.iter().filter(|i| i.severity == Severity::Error && known_gap(i)).count()
+}
+
+/// Nothing but known gaps, and the rarer ones among them by name: a new one is looked at.
+#[test]
+fn the_demo_and_the_examples_lack_only_data_their_parts_do_not_state() {
+    let (mut found, mut rare) = (Vec::new(), Vec::new());
+    for (key, prj) in std::iter::once(("demo", demo_project())).chain(EXAMPLES.iter().map(|e| (e.key, (e.build)()))) {
+        let an = openecraft_analysis::checked_analysis(&prj);
+        let shown = |i: &openecraft_core::issue::Issue| format!("{key}: {}", i.message());
+        let open: Vec<_> = an.issues.iter().filter(|i| i.severity <= Severity::Warning && !i.accepted).collect();
+        found.extend(open.iter().filter(|i| !known_gap(i)).map(|i| shown(i)));
+        // Every part of a circuit breaker lacks the making capacity, most the let-through energy.
+        rare.extend(open.iter().filter(|i| known_gap(i)).map(|i| shown(i)).filter(|m| !m.contains("making capacity") && !m.contains("let-through energy")));
+    }
+    assert!(found.is_empty(), "{found:#?}");
+    assert_eq!(
+        rare,
+        [
+            "building_services: =MD+MD-F11: not verified, breaking capacity missing",
+            "building_services: =AIR+CC2-Q1: not verified, breaking capacity missing",
+            "building_services: =GRID+HAK-F1: not verified, no current-carrying capacity known for the cross-section 150 mm² behind it",
+            "building_services: =GRID+HAK-F1: not verified, no current-carrying capacity known for the cross-section 300 mm² behind it",
+            "building_services: =PV-W51: voltage drop not verified, voltage of the load =PV+ROOF-G1 missing",
+            "building_services: =PV-W52: voltage drop not verified, voltage of the load =PV+ROOF-G2 missing",
+            "industrial_main_distribution: =GRID+HAK1-F1: not verified, no current-carrying capacity known for the cross-section 240 mm² behind it",
+            "industrial_main_distribution: =GRID+HAK1-F1: not verified, no current-carrying capacity known for the cross-section 300 mm² behind it",
+            "industrial_main_distribution: =GRID+HAK1-F1: not verified, no current-carrying capacity known for the cross-section 150 mm² behind it",
+            "industrial_main_distribution: =GRID+HAK2-F1: not verified, no current-carrying capacity known for the cross-section 240 mm² behind it",
+            "industrial_main_distribution: =GRID+HAK2-F1: not verified, no current-carrying capacity known for the cross-section 300 mm² behind it",
+            "industrial_main_distribution: =GRID+HAK2-F1: not verified, no current-carrying capacity known for the cross-section 150 mm² behind it",
+        ]
+    );
 }
 
 #[test]
@@ -70,7 +108,7 @@ fn connectors_show_their_pin_outs_and_the_ribbon_cable() {
 fn demo_is_consistent() {
     let prj = demo_project();
     let an = openecraft_analysis::checked_analysis(&prj);
-    let errors: Vec<_> = an.issues.iter().filter(|i| i.severity == Severity::Error).collect();
+    let errors: Vec<_> = an.issues.iter().filter(|i| i.severity == Severity::Error && !known_gap(i)).collect();
     assert!(errors.is_empty(), "{errors:#?}");
     let idx = Index::build(&prj);
     assert_eq!(idx.devices["-K1"].mains.len(), 1);
@@ -79,7 +117,7 @@ fn demo_is_consistent() {
     let lamp = prj.pages[2].symbols.iter().find(|s| s.tag == "-P1").unwrap();
     let net = an.netlist.pin_net[&(lamp.id, 1)];
     assert_eq!(an.netlist.nets[net].name, "0V");
-    let warnings: Vec<_> = an.issues.iter().filter(|i| i.severity == Severity::Warning).map(|i| i.message()).collect();
+    let warnings: Vec<_> = an.issues.iter().filter(|i| i.severity == Severity::Warning && !known_gap(i)).map(|i| i.message()).collect();
     assert!(warnings.is_empty(), "{warnings:#?}");
     // Unused contacts of contactor + auxiliary block are reserves (2 NC of the block).
     let reserve = openecraft_core::parts::reserve_functions(&prj, None, "-K1");

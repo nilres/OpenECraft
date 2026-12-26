@@ -2743,7 +2743,6 @@ yellow	노랑
 {} placed properties converted to property keys	배치된 속성 {}개를 속성 키로 변환했습니다
 {} planned devices are not in the schematic yet	계획된 장치 {}개가 아직 회로도에 없습니다
 {} poles	{}극
-{} protective devices of the mains have no breaking capacity data	전원의 보호 장치 {}개에 차단 용량 데이터가 없습니다
 {} regions were left out: a region cannot belong to a model option	영역 {}개를 제외했습니다: 영역은 모델 옵션에 속할 수 없습니다
 {} report references converted to report names	보고서 참조 {}개를 보고서 이름으로 변환했습니다
 {} revision lines of library items could not be written to the history of the project folder and were given up	라이브러리 항목의 개정 줄 {}개를 프로젝트 폴더의 기록에 쓸 수 없어 버렸습니다

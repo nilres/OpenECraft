@@ -7,7 +7,8 @@ use openecraft_core::verify::*;
 #[test]
 fn demo_project_passes() {
     let v = verify(&demo_project());
-    assert!(v.passed(), "{:?}", v.findings);
+    // Its data is sound; the only errors of the checks are the data its parts do not state.
+    assert_eq!((v.count(Severity::Error), v.check_errors), (0, crate::sample::known_gaps(&demo_project())), "{:?}", v.findings);
     assert_eq!(v.count(Severity::Warning), 0, "{:?}", v.findings);
     assert_eq!(v.repairable(), 0);
 }
@@ -120,7 +121,7 @@ fn a_working_copy_without_objects_of_its_own_passes_and_repairs_above_its_floor(
     // No object of its client yet: its counter is 0 and nothing uses it.
     assert_eq!(prj.next_id, 0);
     let v = verify(&prj);
-    assert!(v.passed(), "{:?}", v.findings);
+    assert_eq!((v.count(Severity::Error), v.check_errors), (0, crate::sample::known_gaps(&prj)), "{:?}", v.findings);
     // Ids up to 99 were given on another branch: a repair does not give them again.
     prj.id_floor.0 = 100;
     let dup = prj.pages[1].symbols[0].id;

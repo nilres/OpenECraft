@@ -41,3 +41,5 @@ sevenz-rust2 = { version = "0.24", default-features = false, features = ["compre
 yaml-rust2 = { version = "0.13", default-features = false }
 # The edits of the editor in the tests of its local host (`Session::edit`).
 openecraft-session = { path = "../crates/openecraft-session", features = ["test-support"] }
+# The findings the parts of the demo and the examples leave open (`testkit::known_gap`).
+openecraft-core = { path = "../crates/openecraft-core", features = ["testkit"] }

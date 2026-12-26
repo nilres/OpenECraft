@@ -40,6 +40,8 @@ openecraft-pdf = { path = "../crates/openecraft-pdf" }
 openecraft-dwg = { path = "../crates/openecraft-dwg" }
 
 [dev-dependencies]
+# The findings the parts of the examples leave open (`testkit::known_gap`).
+openecraft-core = { path = "../crates/openecraft-core", features = ["testkit"] }
 openecraft-site = { path = "../crates/openecraft-site" }
 # The setup of the open project in the tests (`Prj::test_edit`).
 openecraft-session = { path = "../crates/openecraft-session", features = ["test-support"] }

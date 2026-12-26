@@ -1,5 +1,5 @@
 use super::*;
-use crate::testing::session;
+use crate::testing::{known_gaps, session};
 use serde_json::json;
 
 /// The parameters of a built-in tool or command.
@@ -72,7 +72,7 @@ fn tool_calls_return_text_and_tool_errors() {
     let r = call_tool(&mut s, "new_project", json!({ "demo": true }));
     assert_eq!(r["isError"], false);
     let info: Value = serde_json::from_str(r["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(info["errors"], 0);
+    assert_eq!(info["errors"], known_gaps(s.project().unwrap()).0);
 
     let svg = call_tool(&mut s, "export", json!({ "format": "svg", "page": "1" }));
     assert!(svg["content"][0]["text"].as_str().unwrap().starts_with("<"));

@@ -39,6 +39,13 @@ pub fn new_session() -> Session {
     with_project(prj)
 }
 
+/// How many errors and warnings of the project are data the shipped parts do not state (`testkit::known_gap`).
+pub fn known_gaps(prj: &openecraft_core::model::Project) -> (usize, usize) {
+    let issues = openecraft_analysis::checked_analysis(prj).issues;
+    let of = |s| issues.iter().filter(|i| i.severity == s && openecraft_core::testkit::known_gap(i)).count();
+    (of(openecraft_core::issue::Severity::Error), of(openecraft_core::issue::Severity::Warning))
+}
+
 /// Session with the demo project.
 pub fn demo_session() -> Session {
     with_project(demo_project())

@@ -18,10 +18,6 @@ pub(crate) fn num(v: f32, digits: usize) -> String {
     }
 }
 
-pub(crate) fn ok(good: bool) -> String {
-    if good { tr("OK") } else { tr("Not OK") }.to_string()
-}
-
 pub(super) fn short_circuit(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Device"), 0.8),
@@ -34,9 +30,12 @@ pub(super) fn short_circuit(prj: &Project, nl: &Netlist, conns: &[Connection]) -
         (tr_const!("Ik1 min (A)"), 0.7),
         (tr_const!("Disconnection (s)"), 0.8),
         (tr_const!("Permitted (s)"), 0.7),
-        (tr_const!("Result"), 0.6),
+        (tr_const!("Result"), 0.7),
+        (tr_const!("Missing data and assumptions"), 2.0),
     ]);
-    for f in openecraft_core::shortcircuit::faults(prj, nl, conns) {
+    let texts = |list: Vec<openecraft_core::issue::IssueText>| list.iter().map(|t| t.text()).collect::<Vec<_>>().join("; ");
+    let (faults, unknown) = openecraft_core::shortcircuit::calculate(prj, nl, conns);
+    for f in faults {
         let p = &f.protection;
         let disconnection = if f.residual.is_some() {
             tr_fmt!("RCD {} mA", f.residual.unwrap_or(0.0))
@@ -64,10 +63,18 @@ pub(super) fn short_circuit(prj: &Project, nl: &Netlist, conns: &[Connection]) -
                 num(f.ik_min_end, 0),
                 disconnection,
                 f.limit.map(|l| num(l, 2)).unwrap_or_else(|| "–".into()),
-                ok(f.is_ok()),
+                f.verdict().title().into(),
+                texts([f.missing(), f.assumptions()].concat()),
             ],
             Some(f.target),
         );
+    }
+    for f in unknown {
+        let mut row = vec!["–".to_string(); 12];
+        row[0] = f.device.clone();
+        row[10] = openecraft_core::issue::Verdict::NotVerified.title().into();
+        row[11] = tr_fmt!("{}: not verified, rated current missing", f.device);
+        t.push(row, Some((f.page, f.symbol)));
     }
     t
 }

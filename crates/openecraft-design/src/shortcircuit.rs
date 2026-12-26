@@ -9,15 +9,17 @@
 //! (second fault in IT systems), the energy let through against the short-circuit
 //! withstand of the cables (k²S²) and the selectivity of each device with the one
 //! upstream: from the manufacturer's tables, the pre-arcing energy of fuses or the
-//! time-current curves.
+//! time-current curves. A check that lacks data (a breaking or making capacity, the
+//! let-through energy, the length or cross-section of a cable) is not verified, which is an
+//! error; the defaults a result rests on are listed as assumptions.
 
-use openecraft_i18n::tr;
-use crate::electrical::{circuits, Circuit, Coordination, Earthing, Supply};
+use openecraft_i18n::{tr, tr_const};
+use crate::electrical::{circuits, Circuit, Coordination, Earthing, Feed, Supply};
 use crate::model::*;
 use crate::netlist::{Connection, Netlist};
 use crate::parts::FnKind;
 use crate::protection::{Protection, NO_TRIP};
-use crate::issue::{Issue, Severity};
+use crate::issue::{Issue, IssueText, Severity, Verdict};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Voltage factors of IEC 60909-0 for low voltage (tolerance ±10 %).
@@ -182,10 +184,30 @@ pub struct Fault {
     pub beyond_curve: bool,
     /// Rated residual current of a residual current device protecting the circuit, mA.
     pub residual: Option<f32>,
+    /// That residual current device, where its rated residual current is assumed.
+    pub assumed_rcd: Option<String>,
     /// TT system without a residual current device: the earth fault loop is unknown.
     pub needs_rcd: bool,
     /// Energy let through and what the end cable withstands (k²S²), A²s.
     pub energy: Option<(f32, f32)>,
+    /// `energy` covers the highest fault current too; without it only a failure is certain.
+    pub energy_complete: bool,
+    /// The part states no tripping characteristic: C is assumed.
+    pub assumed_characteristic: bool,
+    /// The devices upstream without protection data: the way from the supply is not known.
+    pub unknown_upstream: Vec<String>,
+    /// The cables of the circuit and of the way to it that lack data for the calculation.
+    pub cables_without_data: Vec<CableGap>,
+}
+
+/// A cable that lacks data for the short-circuit calculation.
+#[derive(Clone, Debug, PartialEq)]
+pub struct CableGap {
+    pub cable: String,
+    /// The length is missing.
+    pub length: bool,
+    /// The cross-section is missing or cannot be read.
+    pub cross_section: bool,
 }
 
 impl Fault {
@@ -206,18 +228,75 @@ impl Fault {
         self.protection.making.map(|m| m * 1000.0 + 0.5 >= self.ip)
     }
 
+    /// Disconnects in time with the data there is ([`Fault::disconnection`]).
     pub fn disconnects(&self) -> bool {
         !self.needs_rcd && (self.limit.is_none() || self.residual.is_some() || self.limit.is_some_and(|l| self.time <= l))
     }
 
-    pub fn withstands(&self) -> bool {
-        self.energy.is_none_or(|(e, k)| e <= k)
+    /// Disconnects in time (`None`: a cable lacks data; the impedance it adds only lowers the current).
+    pub fn disconnection(&self) -> Option<bool> {
+        let known = self.residual.is_some() || (self.cables_without_data.is_empty() && self.unknown_upstream.is_empty());
+        if self.disconnects() { known.then_some(true) } else { Some(false) }
     }
 
-    /// All checks pass.
-    pub fn is_ok(&self) -> bool {
-        self.breaks() != Some(false) && self.makes() != Some(false) && self.disconnects() && self.withstands()
+    /// The cable withstands the energy let through (`None`: no data, or no cable).
+    pub fn withstands(&self) -> Option<bool> {
+        match self.energy {
+            Some((e, k)) if e > k => Some(false),
+            Some(_) if self.energy_complete => Some(true),
+            _ => None,
+        }
     }
+
+    /// The data the checks need and nobody gave.
+    pub fn missing(&self) -> Vec<IssueText> {
+        let mut out = Vec::new();
+        if self.breaks().is_none() {
+            out.push(IssueText::new(tr_const!("{}: not verified, breaking capacity missing"), &[&self.device]));
+        }
+        // A fuse closes on no fault: the making capacity is that of a switch.
+        if self.makes().is_none() && !self.protection.characteristic.is_fuse() {
+            out.push(IssueText::new(tr_const!("{}: not verified, making capacity missing"), &[&self.device]));
+        }
+        if !self.cable.is_empty() && self.withstands().is_none() {
+            out.push(IssueText::new(tr_const!("{}: not verified, let-through energy for cable {} missing"), &[&self.device, &self.cable]));
+        }
+        for up in &self.unknown_upstream {
+            out.push(IssueText::new(tr_const!("{}: not verified, no protection data of {} upstream"), &[&self.device, up]));
+        }
+        for c in &self.cables_without_data {
+            if c.length {
+                out.push(IssueText::new(tr_const!("{}: not verified, length of cable {} missing"), &[&self.device, &c.cable]));
+            }
+            if c.cross_section {
+                out.push(IssueText::new(tr_const!("{}: not verified, cross-section of cable {} missing or unreadable"), &[&self.device, &c.cable]));
+            }
+        }
+        out
+    }
+
+    /// The defaults the result rests on.
+    pub fn assumptions(&self) -> Vec<IssueText> {
+        let mut out = Vec::new();
+        if self.assumed_characteristic {
+            out.push(IssueText::new(tr_const!("{}: characteristic C assumed, its part states none"), &[&self.device]));
+        }
+        if let Some(rcd) = &self.assumed_rcd {
+            out.push(IssueText::new(tr_const!("{}: rated residual current 30 mA assumed, its data states none"), &[rcd]));
+        }
+        out
+    }
+
+    pub fn verdict(&self) -> Verdict {
+        let checks = [self.breaks(), self.makes(), self.disconnection(), self.withstands()];
+        Verdict::of(checks.contains(&Some(false)), !self.missing().is_empty())
+    }
+}
+
+/// The supply is described by a short-circuit current that is still the one a new project has.
+pub fn supply_assumed(prj: &Project) -> bool {
+    let s = &prj.electrical.supply;
+    s.transformer.is_none() && s.ik_max == Supply::default().ik_max
 }
 
 /// Cable runs in series: Σ length / mm² and Σ length, m.
@@ -242,8 +321,8 @@ impl Run {
     }
 }
 
-/// Cables with a core on one of the nets, with their cross-section (mm²).
-fn cables_at<'a>(prj: &'a Project, nl: &Netlist, conns: &[Connection], nets: &BTreeSet<usize>) -> Vec<(&'a Cable, f32)> {
+/// Cables with a core on one of the nets, sorted by their tag.
+fn all_cables_at<'a>(prj: &'a Project, nl: &Netlist, conns: &[Connection], nets: &BTreeSet<usize>) -> Vec<&'a Cable> {
     let mut tags: Vec<&str> = conns
         .iter()
         .filter(|k| !k.cable.is_empty())
@@ -252,10 +331,23 @@ fn cables_at<'a>(prj: &'a Project, nl: &Netlist, conns: &[Connection], nets: &BT
         .collect();
     tags.sort();
     tags.dedup();
-    tags.into_iter()
-        .filter_map(|t| prj.cable(t))
-        .filter_map(|cb| crate::production::cross_section_mm2(&cb.cross_section).filter(|a| *a > 0.0 && cb.length > 0.0).map(|a| (cb, a)))
-        .collect()
+    tags.into_iter().filter_map(|t| prj.cable(t)).collect()
+}
+
+/// [`all_cables_at`] with a length and a cross-section (mm²).
+fn cables_at<'a>(prj: &'a Project, nl: &Netlist, conns: &[Connection], nets: &BTreeSet<usize>) -> Vec<(&'a Cable, f32)> {
+    with_data(&all_cables_at(prj, nl, conns, nets))
+}
+
+/// The cables with a length and a cross-section (mm²).
+fn with_data<'a>(cables: &[&'a Cable]) -> Vec<(&'a Cable, f32)> {
+    cables.iter().filter_map(|&cb| crate::production::cross_section_mm2(&cb.cross_section).filter(|a| *a > 0.0 && cb.length > 0.0).map(|a| (cb, a))).collect()
+}
+
+/// What a cable lacks for the calculation, `None`: nothing.
+fn gap(cb: &Cable) -> Option<CableGap> {
+    let g = CableGap { cable: cb.tag.clone(), length: cb.length <= 0.0, cross_section: crate::production::cross_section_mm2(&cb.cross_section).is_none() };
+    (g.length || g.cross_section).then_some(g)
 }
 
 /// The cable with the highest impedance.
@@ -286,34 +378,49 @@ fn way_up(prj: &Project, nl: &Netlist, line: &BTreeSet<usize>, within: &BTreeSet
     seen
 }
 
+/// The way from the supply to a protective device and the cables of its circuit.
+#[derive(Default)]
+struct Way<'a> {
+    run: Run,
+    /// The cables from the supply to the device.
+    feeders: Vec<&'a Cable>,
+    /// The cables of the circuit behind the device with their cross-section.
+    behind: Vec<(&'a Cable, f32)>,
+    /// The cables of both that lack data.
+    gaps: Vec<CableGap>,
+}
+
 /// Cables from the supply to each protective device: the cable of the circuit
 /// upstream that reaches its line side (also through pass-through devices, [`way_up`]),
 /// and so on up to the supply.
-fn feeders<'a>(prj: &'a Project, nl: &Netlist, conns: &[Connection], cs: &[Circuit]) -> Vec<(Run, Vec<&'a Cable>)> {
-    let behind: Vec<Vec<(&Cable, f32)>> = cs.iter().map(|c| cables_at(prj, nl, conns, &c.nets)).collect();
-    let own: Vec<Option<(&Cable, f32)>> = cs
+fn ways<'a>(prj: &'a Project, nl: &Netlist, conns: &[Connection], cs: &[Circuit]) -> Vec<Way<'a>> {
+    let all: Vec<Vec<&Cable>> = cs.iter().map(|c| all_cables_at(prj, nl, conns, &c.nets)).collect();
+    let own: Vec<Vec<&Cable>> = cs
         .iter()
         .map(|c| {
-            let parent = c.parent?;
-            let up = &behind[parent];
+            let Some(parent) = c.parent else { return Vec::new() };
             let nets = way_up(prj, nl, &c.line, &cs[parent].nets);
-            let line: Vec<(&Cable, f32)> = cables_at(prj, nl, conns, &nets).into_iter().filter(|x| up.iter().any(|u| u.0.tag == x.0.tag)).collect();
-            longest(&line)
+            all_cables_at(prj, nl, conns, &nets).into_iter().filter(|x| all[parent].iter().any(|u| u.tag == x.tag)).collect()
         })
         .collect();
     (0..cs.len())
         .map(|i| {
-            let (mut run, mut tags) = (Run::default(), Vec::new());
+            let mut way = Way { behind: with_data(&all[i]), gaps: all[i].iter().filter_map(|cb| gap(cb)).collect(), ..Default::default() };
             let (mut at, mut depth) = (i, 0);
             while let (Some(up), true) = (cs[at].parent, depth < cs.len()) {
-                if let Some((cb, mm2)) = own[at] {
-                    run = run.add(Run::of(cb, mm2));
-                    tags.insert(0, cb);
+                if let Some((cb, mm2)) = longest(&with_data(&own[at])) {
+                    way.run = way.run.add(Run::of(cb, mm2));
+                    way.feeders.insert(0, cb);
+                }
+                for g in own[at].iter().filter_map(|cb| gap(cb)) {
+                    if !way.gaps.contains(&g) {
+                        way.gaps.push(g);
+                    }
                 }
                 at = up;
                 depth += 1;
             }
-            (run, tags)
+            way
         })
         .collect()
 }
@@ -396,6 +503,12 @@ pub fn coordination<'a>(table: &'a [Coordination], up: &Protection, down: &Prote
 
 /// Short-circuit data of every circuit of the mains.
 pub fn faults(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Fault> {
+    calculate(prj, nl, conns).0
+}
+
+/// [`faults`] and the protective devices of the mains whose parts give no protection data, for
+/// which nothing can be calculated.
+pub fn calculate(prj: &Project, nl: &Netlist, conns: &[Connection]) -> (Vec<Fault>, Vec<Feed>) {
     let el = &prj.electrical;
     let s = &el.supply;
     let limits = crate::rules::limits(prj);
@@ -404,13 +517,31 @@ pub fn faults(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Fault> {
     let rho_hot = el.conditions.rho_hot();
     let k = el.conditions.k();
     let motors = motor_current(prj, nl, src.ik3);
-    let cs = circuits(prj, nl);
-    let feeds = feeders(prj, nl, conns, &cs);
+    let (feeds, cs) = crate::electrical::network(prj, nl);
+    let known: BTreeSet<&str> = cs.iter().map(|c| c.device.as_str()).collect();
+    let unknown = |f: &Feed| !known.contains(f.device.as_str()) && !crate::sizing::isolates_only(prj, &f.device);
+    // The devices without data upstream of a device, where a cable of the way is left out with them.
+    let unknown_upstream = |device: &str| {
+        let (mut out, mut cable, mut seen) = (Vec::new(), false, BTreeSet::new());
+        let mut at = feeds.iter().position(|f| f.device == device);
+        while let Some(f) = at.filter(|i| seen.insert(*i)).map(|i| &feeds[i]) {
+            let up = f.parent.map(|p| &feeds[p]);
+            if unknown(f) || up.is_some_and(unknown) {
+                cable |= !all_cables_at(prj, nl, conns, &f.line).is_empty();
+            }
+            out.extend(up.filter(|u| unknown(u)).map(|u| u.device.clone()));
+            at = f.parent;
+        }
+        if cable { out } else { Vec::new() }
+    };
+    let ways = ways(prj, nl, conns, &cs);
     let ik_at = |z: Z| src.ik3 * src.z.abs() / z.abs();
-    cs.iter()
-        .zip(&feeds)
-        .map(|(c, (feed, feed_cables))| {
-            let end = longest(&cables_at(prj, nl, conns, &c.nets));
+    let faults = cs
+        .iter()
+        .zip(&ways)
+        .map(|(c, way)| {
+            let feed = way.run;
+            let end = longest(&way.behind);
             let (cable, mm2) = end.map(|(cb, a)| (cb.tag.clone(), a)).unwrap_or_default();
             let end_run = end.map(|(cb, a)| Run::of(cb, a)).unwrap_or_default();
             let z_device = src.z.add(feed.z(rho20));
@@ -445,6 +576,9 @@ pub fn faults(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Fault> {
                 .then(|| [ik_min_end, ik_max_end].iter().filter_map(|&i| p.energy(i)).reduce(f32::max))
                 .flatten()
                 .map(|e| (e, (k * mm2).powi(2)));
+            // At the lowest current a device that does not trip leaves the fault to the residual
+            // current device, or it fails the disconnection.
+            let energy_complete = p.energy(ik_max_end).is_some() && (p.energy(ik_min_end).is_some() || time == NO_TRIP);
             let backup = c
                 .parent
                 .map(|u| &cs[u])
@@ -457,7 +591,7 @@ pub fn faults(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Fault> {
                 ik_max,
                 ip,
                 ik_motors: motors,
-                feeders: feed_cables.iter().map(|cb| cb.tag.clone()).collect(),
+                feeders: way.feeders.iter().map(|cb| cb.tag.clone()).collect(),
                 cable,
                 cross_section: mm2,
                 ik_max_end,
@@ -470,10 +604,17 @@ pub fn faults(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Fault> {
                 beyond_curve: p.beyond_curve(ik_min_end),
                 residual: c.residual,
                 needs_rcd: tt && c.residual.is_none(),
+                assumed_rcd: c.rcd.clone().filter(|tag| crate::electrical::stated_residual_current(prj, tag).is_none()),
                 energy,
+                energy_complete,
+                assumed_characteristic: crate::protection::stated_characteristic(prj, &c.device).is_none(),
+                unknown_upstream: unknown_upstream(&c.device),
+                cables_without_data: way.gaps.clone(),
             }
         })
-        .collect()
+        .collect();
+    let without = feeds.iter().filter(|f| unknown(f)).cloned().collect();
+    (faults, without)
 }
 
 /// What the selectivity of two devices is based on.
@@ -690,7 +831,6 @@ pub fn at_bars(prj: &Project, nl: &Netlist, conns: &[Connection], bars: &[Bars])
 /// feeding them).
 pub fn busbar_problems(prj: &Project, nl: &Netlist, conns: &[Connection], bars: &[Bars]) -> Vec<Issue> {
     let mut out = Vec::new();
-    let mut without = 0;
     let target = |b: &Bars| prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().find(|s| b.devices.contains(&s.tag)).map(|s| (pi, s.id)));
     for (b, at) in bars.iter().zip(at_bars(prj, nl, conns, bars)) {
         let Some(part) = crate::sizing::part(prj, &b.part) else { continue };
@@ -718,8 +858,11 @@ pub fn busbar_problems(prj: &Project, nl: &Netlist, conns: &[Connection], bars: 
             }
         }
         let Some(at) = at else { continue };
-        if r.icw.is_none() && r.ipk.is_none() {
-            without += 1;
+        if r.icw.is_none() {
+            out.push(crate::issue!(Severity::Error, target(b), "{}: not verified, rated short-time withstand current (Icw) of the busbar system {} missing", b.place, b.part));
+        }
+        if r.ipk.is_none() {
+            out.push(crate::issue!(Severity::Error, target(b), "{}: not verified, rated peak withstand current (Ipk) of the busbar system {} missing", b.place, b.part));
         }
         if let Some((icw, t)) = r.icw {
             let withstands = icw * icw * t;
@@ -759,9 +902,6 @@ pub fn busbar_problems(prj: &Project, nl: &Netlist, conns: &[Connection], bars: 
             ));
         }
     }
-    if without > 0 {
-        out.push(crate::issue!(Severity::Info, None, "{} busbar systems have no short-circuit withstand data", without));
-    }
     out
 }
 
@@ -769,8 +909,7 @@ pub fn busbar_problems(prj: &Project, nl: &Netlist, conns: &[Connection], bars: 
 pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue> {
     let limits = crate::rules::limits(prj);
     let mut out = Vec::new();
-    let faults = faults(prj, nl, conns);
-    let mut without = 0;
+    let (faults, unknown) = calculate(prj, nl, conns);
     // Pairs that do not fit the definition are not followed (`functions::fitting_pairs`).
     for (pi, page) in prj.pages.iter().enumerate() {
         for s in &page.symbols {
@@ -780,10 +919,8 @@ pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue>
         }
     }
     for f in &faults {
-        match f.breaks() {
-            Some(false) => out.push(crate::issue!(Severity::Error, Some(f.target), "{}: breaking capacity {} kA below the short-circuit current {} kA", f.device, format!("{}", f.protection.breaking.unwrap_or(0.0)), ka(f.ik_max))),
-            None => without += 1,
-            _ => {}
+        if f.breaks() == Some(false) {
+            out.push(crate::issue!(Severity::Error, Some(f.target), "{}: breaking capacity {} kA below the short-circuit current {} kA", f.device, format!("{}", f.protection.breaking.unwrap_or(0.0)), ka(f.ik_max)));
         }
         if f.makes() == Some(false) {
             out.push(crate::issue!(Severity::Error, Some(f.target), "{}: making capacity {} kA below the peak short-circuit current {} kA", f.device, format!("{}", f.protection.making.unwrap_or(0.0)), ka(f.ip)));
@@ -799,12 +936,24 @@ pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue>
                 crate::issue!(Severity::Error, Some(f.target), "{}: fault current {} A at {} does not disconnect within {} s (needs {} A)", f.device, amps(f.ik_min_end), at, limit, amps(f.trip_current))
             });
         }
-        if let Some((e, k)) = f.energy.filter(|_| !f.withstands()) {
+        if let Some((e, k)) = f.energy.filter(|_| f.withstands() == Some(false)) {
             out.push(crate::issue!(Severity::Error, Some(f.target), "{}: lets through {} A²s, cable {} withstands {} A²s", f.device, format!("{e:.0}"), f.cable, format!("{k:.0}")));
         }
+        out.extend(f.missing().into_iter().map(|t| t.issue(Severity::Error, Some(f.target))));
     }
-    if without > 0 {
-        out.push(crate::issue!(Severity::Info, None, "{} protective devices of the mains have no breaking capacity data", without));
+    for f in &unknown {
+        out.push(crate::issue!(Severity::Error, Some((f.page, f.symbol)), "{}: not verified, rated current missing", f.device));
+    }
+    // The defaults the results rest on, each once.
+    let mut assumed: Vec<Issue> = Vec::new();
+    for issue in faults.iter().flat_map(|f| f.assumptions().into_iter().map(|t| t.issue(Severity::Info, Some(f.target)))) {
+        if !assumed.iter().any(|x| x.text == issue.text) {
+            assumed.push(issue);
+        }
+    }
+    out.extend(assumed);
+    if !faults.is_empty() && supply_assumed(prj) {
+        out.push(crate::issue!(Severity::Info, None, "Short-circuit current at the supply point: the preset {} kA is assumed", prj.electrical.supply.ik_max));
     }
     let downs: BTreeMap<&str, &Protection> = faults.iter().map(|f| (f.device.as_str(), &f.protection)).collect();
     for s in selectivity(prj, nl, conns) {

@@ -6,7 +6,7 @@ use openecraft_core::testkit::Kit;
 use openecraft_core::electrical::{Coordination, Earthing, Supply};
 use openecraft_core::model::*;
 use openecraft_core::parts::FnKind;
-use openecraft_core::issue::Severity;
+use openecraft_core::issue::{Severity, Verdict};
 
 /// L1 → -F1 → cable -W1 (one core) → heater -E1.
 fn feeder(protection: (FnKind, &str, &str), cross_section: &str, length: f32) -> Kit {
@@ -64,7 +64,7 @@ fn breaking_capacity_below_the_short_circuit_current() {
     k.prj.electrical.supply.ik_max = 6.0;
     assert!(!messages(&k).iter().any(|m| m.contains("breaking capacity")));
     k.prj.parts[0].tech_data.clear();
-    assert!(messages(&k).iter().any(|m| m == "1 protective devices of the mains have no breaking capacity data"));
+    assert!(messages(&k).iter().any(|m| m == "-F1: not verified, breaking capacity missing"));
 }
 
 #[test]
@@ -73,10 +73,10 @@ fn cables_must_withstand_the_energy_let_through() {
     let f = &faults_of(&k)[0];
     let (e, allowed) = f.energy.unwrap();
     assert_eq!(allowed, (115.0f32 * 0.75).powi(2));
-    assert!(e > allowed && !f.withstands());
+    assert!(e > allowed && f.withstands() == Some(false));
     assert!(messages(&k).iter().any(|m| m.starts_with("-F1: lets through") && m.ends_with(&format!("cable -W1 withstands {allowed:.0} A²s"))));
     let k = feeder((FnKind::Fuse, "32 A", "Utilisation category: gG\nBreaking capacity: 100 kA"), "6 mm²", 18.0);
-    assert!(faults_of(&k)[0].withstands());
+    assert!(faults_of(&k)[0].withstands() == Some(true));
 }
 
 #[test]
@@ -222,7 +222,7 @@ fn fuses_beyond_their_curve_disconnect_faster_than_its_shortest_time() {
     assert!(f.ik_min_end > 2000.0, "{}", f.ik_min_end);
     assert_eq!((f.time, f.beyond_curve), (openecraft_core::protection::FUSE_MIN_TIME, true));
     // The checks compare the shortest time: within the limit, the energy at 4 ms.
-    assert!(f.disconnects() && f.withstands());
+    assert!(f.disconnects() && f.withstands() == Some(true));
     let (e, _) = f.energy.unwrap();
     assert!((e - f.ik_max_end * f.ik_max_end * openecraft_core::protection::FUSE_MIN_TIME).abs() < 1e-3 * e);
     let an = openecraft_analysis::checked_analysis(&k.prj);
@@ -284,4 +284,93 @@ fn the_pole_pairs_of_a_breaker_change_no_fault() {
     assert_eq!(openecraft_core::potentials::potential_partner(&k.prj, s, 0), Some(1));
     assert_eq!(openecraft_core::sizing::conductor_partner(&k.prj, s, 0), None);
     assert_eq!(format!("{:?}", faults_of(&k)), before);
+}
+
+/// What the short-circuit check says is not verified, all of it errors.
+fn not_verified(k: &Kit) -> Vec<String> {
+    let issues = openecraft_analysis::checked_analysis(&k.prj).issues;
+    let of: Vec<_> = issues.into_iter().filter(|i| i.check == "short_circuit" && i.message().contains("not verified")).collect();
+    assert!(of.iter().all(|i| i.severity == Severity::Error), "{of:?}");
+    of.into_iter().map(|i| i.message()).collect()
+}
+
+const FULL: &str = "Characteristic: C\nBreaking capacity: 10 kA\nMaking capacity: 30 kA\nLet-through energy: 0.1 kA: 500; 20 kA: 30000";
+
+fn result(k: &Kit) -> Verdict {
+    faults_of(k)[0].verdict()
+}
+
+#[test]
+fn a_device_passes_only_with_all_its_data() {
+    let k = feeder((FnKind::Breaker1, "16 A", FULL), "2.5 mm²", 30.0);
+    assert_eq!((result(&k), not_verified(&k)), (Verdict::Pass, Vec::new()));
+    for (line, missing) in [
+        ("Breaking capacity: 10 kA\n", "-F1: not verified, breaking capacity missing"),
+        ("Making capacity: 30 kA\n", "-F1: not verified, making capacity missing"),
+        ("Let-through energy: 0.1 kA: 500; 20 kA: 30000", "-F1: not verified, let-through energy for cable -W1 missing"),
+    ] {
+        let k = feeder((FnKind::Breaker1, "16 A", &FULL.replace(line, "")), "2.5 mm²", 30.0);
+        assert_eq!((result(&k), not_verified(&k)), (Verdict::NotVerified, vec![missing.to_string()]));
+        let row = openecraft_analysis::checked_analysis(&k.prj).report(&k.prj, ReportKind::ShortCircuit).unwrap().rows[0].clone();
+        assert_eq!(row[10..], ["Not verified", missing]);
+    }
+    // A fuse has no making capacity, and its energy follows from its curve.
+    let k = feeder((FnKind::Fuse, "16 A", "Utilisation category: gG\nBreaking capacity: 100 kA"), "2.5 mm²", 30.0);
+    assert_eq!((result(&k), not_verified(&k)), (Verdict::Pass, Vec::new()));
+}
+
+#[test]
+fn an_energy_known_only_at_the_lowest_current_is_no_pass() {
+    // 150 m: the lowest fault current trips the thermal release, whose energy is known; at the
+    // highest one the breaker trips at once and nobody says what it lets through.
+    let k = feeder((FnKind::Breaker1, "16 A", "Characteristic: D\nBreaking capacity: 10 kA\nMaking capacity: 30 kA"), "2.5 mm²", 60.0);
+    let f = &faults_of(&k)[0];
+    assert!(f.energy.is_some() && !f.energy_complete, "{f:?}");
+    assert_eq!(f.withstands(), None);
+}
+
+#[test]
+fn cables_without_length_or_cross_section_are_not_verified() {
+    let k = feeder((FnKind::Breaker1, "16 A", FULL), "2.5 mm²", 0.0);
+    assert_eq!((result(&k), not_verified(&k)), (Verdict::NotVerified, vec!["-F1: not verified, length of cable -W1 missing".to_string()]));
+    let k = feeder((FnKind::Breaker1, "16 A", FULL), "", 30.0);
+    assert_eq!((result(&k), not_verified(&k)), (Verdict::NotVerified, vec!["-F1: not verified, cross-section of cable -W1 missing or unreadable".to_string()]));
+    // The cable on the way to the device counts for it too.
+    let mut k = chain(0.0, 30.0);
+    for p in &mut k.prj.parts {
+        p.tech_data = FULL.into();
+    }
+    assert_eq!(not_verified(&k), ["-F0: not verified, length of cable -W0 missing", "-F1: not verified, length of cable -W0 missing"]);
+}
+
+#[test]
+fn a_device_without_a_rated_current_is_not_left_out() {
+    let mut k = chain(20.0, 30.0);
+    k.prj.parts[1].tech_data = FULL.into();
+    k.prj.parts[0].current.clear();
+    assert_eq!(not_verified(&k), ["-F1: not verified, no protection data of -F0 upstream", "-F0: not verified, rated current missing"]);
+    let rows = openecraft_analysis::checked_analysis(&k.prj).report(&k.prj, ReportKind::ShortCircuit).unwrap().rows.clone();
+    assert_eq!(rows.iter().map(|r| (r[0].as_str(), r[10].as_str())).collect::<Vec<_>>(), [("-F1", "Not verified"), ("-F0", "Not verified")]);
+}
+
+#[test]
+fn the_defaults_a_result_rests_on_are_listed() {
+    let infos = |k: &Kit| -> Vec<String> {
+        openecraft_analysis::checked_analysis(&k.prj).issues.into_iter().filter(|i| i.severity == Severity::Info && i.message().contains("assumed")).map(|i| i.message()).collect()
+    };
+    let mut k = feeder((FnKind::Breaker1, "16 A", &FULL.replace("Characteristic: C\n", "")), "2.5 mm²", 30.0);
+    let characteristic = "-F1: characteristic C assumed, its part states none";
+    assert_eq!(infos(&k), [characteristic, "Short-circuit current at the supply point: the preset 10 kA is assumed"]);
+    assert_eq!(faults_of(&k)[0].assumptions().iter().map(|t| t.text()).collect::<Vec<_>>(), [characteristic]);
+    k.prj.parts[0].tech_data = FULL.into();
+    k.prj.electrical.supply.ik_max = 6.0;
+    assert_eq!(infos(&k), Vec::<String>::new());
+    // A residual current device before it that states no rated residual current.
+    let (l1, f1) = (k.prj.pages[0].symbols[0].id, k.prj.pages[0].symbols[1].id);
+    let q1 = k.sym("rcd4", 60.0, 40.0, "-Q1", "");
+    k.prj.pages[0].wires.remove(0);
+    k.wire((l1, ""), (q1, "1"));
+    k.wire((q1, "2"), (f1, "1"));
+    k.part("-Q1", FnKind::ResidualCurrent, "1 3 5 N 2 4 6 N'", |p| p.current = "40 A".into());
+    assert_eq!(infos(&k), ["-Q1: rated residual current 30 mA assumed, its data states none"]);
 }

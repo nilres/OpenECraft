@@ -3753,7 +3753,6 @@ yellow	gelb	jaune	amarillo
 {} and {} join more than one connection	{} und {} verbinden mehr als eine Verbindung	{} et {} relient plus d'une liaison	{} y {} unen más de una conexión
 {} belongs inside join	{} gehört in join	{} doit se trouver dans join	{} debe estar dentro de join
 {} blocks of the drawing have this device tag	{} Blöcke der Zeichnung haben dieses Betriebsmittelkennzeichen	{} blocs du dessin ont ce repère d'appareil	{} bloques del dibujo tienen esta designación de dispositivo
-{} busbar systems have no short-circuit withstand data	{} Sammelschienensysteme haben keine Angaben zur Kurzschlussfestigkeit	{} jeux de barres n'ont pas de données de tenue aux courts-circuits	{} sistemas de embarrado no tienen datos de resistencia al cortocircuito
 {} cables are defined by the cable definition lines; {} wires are their cores	{} Kabel werden durch die Kabeldefinitionslinien definiert; {} Leitungen sind ihre Adern	{} câbles sont définis par les lignes de définition de câble ; {} fils sont leurs conducteurs	{} cables están definidos por las líneas de definición de cable; {} hilos son sus conductores
 {} cannot be changed	{} kann nicht geändert werden	{} ne peut pas être modifié	{} no se puede modificar
 {} cannot be changed for a single object	{} kann nicht für ein einzelnes Objekt geändert werden	{} ne peut pas être modifié pour un objet unique	{} no se puede cambiar para un objeto individual
@@ -3969,7 +3968,6 @@ yellow	gelb	jaune	amarillo
 {} placements on the schematic pages were left out: the export holds no symbol definition OpenECraft can draw for them	{} Platzierungen auf den Stromlaufplanseiten wurden ausgelassen: Der Export enthält keine Symboldefinition, die OpenECraft dafür zeichnen kann	{} placements sur les pages de schéma ont été omis : l'export ne contient aucune définition de symbole que OpenECraft puisse dessiner	Se omitieron {} colocaciones en las páginas de esquema: la exportación no contiene una definición de símbolo que OpenECraft pueda dibujar
 {} planned devices are not in the schematic yet	{} geplante Geräte sind noch nicht im Schaltplan	{} appareils planifiés ne sont pas encore dans le schéma	{} equipos planificados aún no están en el esquema
 {} poles	{} Pole	{} pôles	{} polos
-{} protective devices of the mains have no breaking capacity data	{} Schutzorgane des Netzes haben keine Angabe zum Schaltvermögen	{} appareils de protection du réseau n'ont pas de pouvoir de coupure	{} dispositivos de protección de la red no tienen datos de poder de corte
 {} ready	{} bereit	{} prêt	{} listo
 {} regions were left out: a region cannot belong to a model option	{} Regionen wurden ausgelassen: Eine Region kann nicht zu einer Modelloption gehören	{} régions ont été omises : une région ne peut pas appartenir à une option de modèle	Se omitieron {} regiones: una región no puede pertenecer a una opción de modelo
 {} report references converted to report names	{} Auswertungsverweise in Auswertungsnamen umgewandelt	{} références de rapport converties en noms de rapport	{} referencias de informe convertidas en nombres de informe

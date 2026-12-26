@@ -267,7 +267,8 @@ fn inspection_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn short_circuit(prj: &Project, _: &Args) -> Result<Value, String> {
     let an = Analysis::build(prj);
-    let faults: Vec<Value> = shortcircuit::faults(prj, &an.netlist, &an.connections)
+    let (faults, unknown) = shortcircuit::calculate(prj, &an.netlist, &an.connections);
+    let faults: Vec<Value> = faults
         .iter()
         .map(|f| {
             json!({
@@ -294,8 +295,11 @@ fn short_circuit(prj: &Project, _: &Args) -> Result<Value, String> {
                 "withstand_a2s": f.energy.map(|e| e.1),
                 "breaks": f.breaks(),
                 "makes": f.makes(),
-                "disconnects": f.disconnects(),
+                "disconnects": f.disconnection(),
                 "withstands": f.withstands(),
+                "result": f.verdict().key(),
+                "missing": texts(&mut f.missing().iter()),
+                "assumed": texts(&mut f.assumptions().iter()),
             })
         })
         .collect();
@@ -312,7 +316,14 @@ fn short_circuit(prj: &Project, _: &Args) -> Result<Value, String> {
         })
         .collect();
     let src = shortcircuit::Source::of(&prj.electrical.supply);
-    Ok(json!({ "supply_ik3_a": src.ik3, "supply_ik1_a": src.ik1, "devices": faults, "selectivity": selectivity }))
+    Ok(json!({
+        "supply_ik3_a": src.ik3,
+        "supply_ik1_a": src.ik1,
+        "supply_assumed": shortcircuit::supply_assumed(prj),
+        "devices": faults,
+        "without_rated_current": unknown.iter().map(|f| &f.device).collect::<Vec<_>>(),
+        "selectivity": selectivity,
+    }))
 }
 
 fn coordination_table(prj: &mut Project, a: &Args) -> Result<Value, String> {
