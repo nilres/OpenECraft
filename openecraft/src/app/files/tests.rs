@@ -1385,6 +1385,8 @@ fn storing_the_state_of_the_app_waits_for_no_fold() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+}
+
 /// A journal that cannot be written: one message, and the status bar as long as it lasts.
 #[test]
 fn a_journal_that_cannot_be_written_shows_in_the_status_bar() {
