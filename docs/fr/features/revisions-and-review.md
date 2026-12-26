@@ -142,3 +142,118 @@ la barre d'état nomment la branche affichée.
 Les branches sont gardées dans `branches/` du dossier, pas dans git ; la ligne de commande et MCP ont les mêmes
 fonctions (`branch_create` et les autres), et un agent IA peut être gardé sur sa propre branche
 (`OPENECRAFT_MCP_BRANCH`).
+
+**Une branche d'une section de travail** confie une partie du projet à une personne : choisissez la section à côté du nom de la
+nouvelle branche (*Projet entier* ne limite rien). La branche ne peut modifier que cette section, et le projet laisse la section
+telle quelle jusqu'à la fusion de la branche ; les deux refusent toute autre modification en indiquant la raison.
+
+- **Les objets sont fixés** à la création de la branche : les pages, appareils et câbles que la section contient alors, sans les
+  pages de rapport. Modifier ou supprimer la section dans le projet ne change rien pour la branche. Les nouvelles pages, les
+  nouveaux appareils et câbles doivent être sélectionnés par le filtre tel qu'il était, ou se trouver sur une page de la branche.
+- **À la limite :** sur une page de la section, tout ce qui est dessiné peut être déplacé et connecté, aussi le contact d'un
+  appareil extérieur, mais un tel appareil n'y est ni ajouté, ni supprimé, ni renommé. Renommer un appareil de la section
+  atteint ses symboles sur les pages extérieures.
+- **Ce qui ne peut pas être modifié est affiché** avant qu'une modification ne soit refusée : une page hors de la section sur la
+  branche, ou une page de la section retenue dans le projet, porte 🔒 sur son onglet et dans la liste des pages et est en lecture
+  seule ; la page et ses *Propriétés* nomment la section, dans le projet aussi la branche qui la retient. Sur une telle page, les
+  textes d'un appareil qui peut encore changer restent modifiables dans *Propriétés* ; sur une page sans marque, *Propriétés*
+  nomme l'appareil retenu.
+- **Repères et numéros :** les repères automatiques continuent à partir du projet tel qu'il était à la création de la branche. Si
+  le projet a donné entre-temps le même repère à un appareil à lui, la fusion le nomme : renommez l'un des deux.
+- **Les données du projet entier** (articles, formulaires, réglages, implantation d'armoire, commentaires) sont refusées sur la
+  branche : ajoutez un nouvel article au projet avant de créer la branche. Les pages de rapport suivent de nouveau après la
+  fusion.
+- **Deux branches** ne peuvent pas retenir des sections qui ont un objet en commun. Une branche du projet entier peut modifier
+  une section retenue, mais une telle modification n'est fusionnée qu'une fois la section rendue.
+- *Libérer la section* rend la section sans fusion. La branche reste et peut encore être fusionnée, avec des conflits là où les
+  deux côtés ont modifié une valeur, tant qu'aucune autre branche ne retient la section. Supprimer la branche la libère aussi.
+- La fusion et la restitution de la section sont une seule étape d'annulation.
+
+## Git
+
+*Git* (à côté de *Branches du projet*, bureau uniquement) montre l'état du dépôt git où se trouve un dossier de projet ou
+un projet divisé : sa branche, de combien de commits elle est en avance et en retard sur sa branche amont (au dernier
+fetch), une fusion ou un rebase en cours, et les modifications depuis le dernier commit par page et par objet au lieu de
+fichiers. Un clic sur un objet y mène, un clic sur ses propriétés modifiées montre les anciennes et les nouvelles valeurs
+dans la comparaison, et *Comparer avec le dernier commit* les y montre toutes. Le volet relit l'état après chaque
+écriture du dossier, quand l'éditeur reçoit le focus et avec *Actualiser*. La lecture ne modifie rien.
+
+*Images des pages* dans le volet compare deux commits ou branches : choisissez ou saisissez les deux révisions sous *Avant*
+et *Après* et cliquez sur *Comparer*. La liste nomme les pages dont l'aspect diffère, aussi par la modification d'un
+appareil ou d'un cartouche, ainsi que les nouvelles et les supprimées. Un clic sur l'une d'elles la montre avant et après,
+côte à côte : la molette zoome et le glissement déplace les deux images ensemble. Les deux états sont comparés tels qu'ils
+ont été validés, sans les modifications qui ne sont dans aucun commit. *Annuler* met fin à une longue comparaison.
+
+*Configurer le dépôt* dans le volet (ou *Configurer git* à côté de *Git*, qui l'affiche) crée un dépôt dans le dossier du
+projet là où il n'y en a pas et y enregistre ce dont OpenECraft a besoin : le pilote de fusion, les chemins longs sous
+Windows, un hook qui vérifie chaque fusion (`post-merge`) et un autre qui écrit les dernières modifications de l'éditeur
+dans les fichiers avant un commit (`pre-commit`). Un hook déjà présent est conservé, et le volet montre la ligne à lui
+ajouter. Avec la case du workflow GitHub, il écrit aussi `.github/workflows/openecraft.yml`, qui vérifie le projet à
+chaque pull request. Aucun commit n'est fait, et le relancer ne change rien.
+
+*Faire un commit* dans le volet (ou *Commit dans git* à côté de *Git*) fait un commit des modifications du projet avec un
+message proposé à partir d'elles, que vous pouvez changer. Les fichiers qui ne sont pas du projet ont une case dans la liste
+et n'entrent dans le commit que s'ils sont cochés ; `.gitattributes`, `.gitignore` et le workflow le sont dès le début. Ce
+qui a été indexé avec git et n'est pas coché reste indexé. Les dernières modifications de l'éditeur sont d'abord écrites dans
+les fichiers, et les fichiers sont vérifiés comme avec `check_files` : un fichier endommagé empêche le commit. Quand un hook
+le refuse, son message est affiché et rien n'est perdu. Vous pouvez continuer à travailler pendant ce temps ; ce que vous
+modifiez alors reste pour le commit suivant. *Annuler* arrête un hook qui ne finit pas. Quand git ne connaît encore ni nom ni
+adresse e-mail, le volet les demande et les conserve dans les réglages de ce dépôt. Pendant une fusion ou un rebase, et sans
+branche, le volet ne fait aucun commit et dit pourquoi. Rien n'est envoyé.
+
+*Fetch*, *Pull* et *Push* dans le volet (ou *Pull et push* à côté de *Git*) échangent les commits de la branche avec son dépôt
+distant. *Fetch* ne modifie aucun fichier : le volet indique ensuite le retard de la branche. *Pull* fusionne les commits de la
+branche amont et ne fait jamais de rebase ; faites d'abord le commit de vos modifications, car un pull avec des modifications
+sans commit est refusé. Quand les deux côtés ont des commits, le volet les vérifie d'abord comme `merge_check` et montre ce que
+les deux ont modifié : continuez avec *Fusionner quand même* ou laissez tout en l'état avec *Annuler*. Quand deux copies de
+travail utilisent un même numéro de client, *Donner un nouveau numéro à cette copie de travail* y remédie ; faites-en le commit,
+puis refaites le pull. Continuez à travailler pendant un pull : vos modifications sont refaites sur les fichiers reçus. *Push*
+ne remplace jamais les commits des autres : quand le dépôt distant en a qui vous manquent, le volet propose le pull. Le premier
+push d'une branche définit sa branche amont, et avec plusieurs dépôts distants vous en choisissez un. git se connecte comme
+ailleurs sur cet ordinateur (assistant d'identification, agent SSH) ; rien ne demande dans un terminal, et *Annuler* arrête un
+serveur qui ne répond pas.
+
+Une fusion avec des conflits reste en cours : le volet liste les fichiers, qui gardent pour l'instant le côté de votre branche,
+et vos modifications sont gardées sans être écrites dans les fichiers. Pour chaque valeur que les deux
+côtés ont modifiée, il montre l'objet, la propriété, la valeur d'avant et celles des deux branches : choisissez un côté pour chacune,
+puis *Terminer la fusion* écrit les fichiers, vérifie le projet et fait le commit. Ce qu'un seul côté a modifié est fusionné sans
+question. Pour une page ou un objet qu'un côté a supprimé et que l'autre a modifié, vous choisissez s'il reste : ses valeurs de propriétés, les données
+de son appareil et sa structure reviennent avec lui. Quand les deux côtés
+ont donné un repère ou un numéro à des objets différents, le volet montre d'abord ce que chacun devient ou pourquoi il reste. Un
+fichier qui n'est pas du projet est laissé à git (`git add`) et doit être résolu d'abord ; les côtés choisis restent. Un hook qui refuse le commit ne change rien,
+et vos choix restent. *Annuler la fusion* remet les fichiers et la branche comme avant, même après des choix ; ou terminez la
+fusion avec git, et vos modifications vont dans le prochain commit. Un projet que vous ouvrez pendant une fusion retient aussi vos
+modifications, mais celui dont les fichiers portent les marques de conflit de git ne s'ouvre pas : annulez cette fusion avec
+`git merge --abort`. Une fusion lancée hors du volet pendant que le projet est ouvert ne retient rien. Un rebase ou un cherry-pick
+est laissé à git. Le pull d'un projet divisé se fait de même ; quand un autre programme a ouvert
+le dossier de projet, faites le pull là-bas. Un pull qui modifie des fichiers d'un autre projet ouvert dans l'éditeur est
+refusé : fermez d'abord ce projet.
+
+*Branches du dépôt* dans le volet (ou *Branches git* à côté de *Git*) liste les branches git. *Créer la branche* en crée une à
+partir du commit extrait et emporte vos modifications. *Y passer* montre le projet tel que l'autre branche l'a, avec les étapes
+d'annulation de cette branche. Faites d'abord le commit de vos modifications : avec des modifications sans commit, le changement
+est refusé et propose *D'abord faire le commit*. Une branche que seul le dépôt distant a est créée sur cet ordinateur ; une
+branche extraite dans un autre répertoire de travail y reste. Ce que vous modifiez pendant que git travaille est refait sur la
+nouvelle branche. Le changement est aussi refusé quand l'autre branche n'a pas le projet au même emplacement, quand il modifie
+des fichiers d'un autre projet ouvert dans l'éditeur, ou tant qu'un autre
+programme travaille sur le projet. *Supprimer* n'enlève qu'une branche dont les commits sont fusionnés et laisse celle du dépôt
+distant.
+
+*Répertoires de travail pour les agents* dans le volet donne à un agent IA une branche dans un dossier à lui, pendant que votre
+projet reste ouvert tel quel. *Créer un répertoire de travail* crée la branche à partir du commit extrait dans un nouveau dossier à
+côté du dépôt ; les modifications sans commit restent chez vous. *Copier le dossier* copie le dossier du projet qui s'y trouve :
+donnez-le au serveur MCP de l'agent comme `OPENECRAFT_MCP_ROOT` ([ligne de commande](../command-line.md)). Chaque répertoire de
+travail crée ses objets sous un numéro de client à lui, si bien que rien n'est numéroté deux fois quand la branche est fusionnée.
+*Retirer* efface le dossier et garde la branche, et est refusé tant que le dossier a des modifications sans commit, des
+modifications non écrites dans ses fichiers, des fichiers que git ignore, ou un programme qui a ouvert le projet.
+Un projet divisé n'a pas de verrou : on ne peut pas savoir si un autre programme en a ouvert un dans ce dossier ; fermez-le
+d'abord là-bas.
+
+Le volet utilise le git installé sur l'ordinateur et le dit quand il n'y en a pas. Les réglages et les hooks d'un dépôt
+peuvent nommer des programmes, et un dossier venu de quelqu'un d'autre peut les apporter. Le volet n'en lance aucun avant
+que vous ne l'autorisiez : il les liste avant la configuration et avant un commit, et au lieu de l'état là où git en aurait besoin pour lire
+les modifications (un filtre). Un dépôt distant dans un dossier, même partagé, est listé aussi : git exécute ses hooks sur
+votre ordinateur. *Autoriser ces programmes* est retenu sur cet ordinateur pour ce dépôt, et la question est
+posée de nouveau quand ils changent. Quand les hooks sont parmi les fichiers du dépôt et qu'un pull en apporte d'autres, le
+volet demande avant que l'un d'eux ne s'exécute, et ne récupère rien tant que vous ne les autorisez pas. Le même état pour les scripts et les agents
+IA : `git_status` ([ligne de commande](../command-line.md)).
