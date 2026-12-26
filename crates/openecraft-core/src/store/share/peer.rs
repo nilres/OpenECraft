@@ -113,6 +113,10 @@ fn kept_list<T: DeserializeOwned>(path: &Path) -> io::Result<Option<T>> {
 /// cannot be read: nothing is written then, and the old list waits for the next try.
 fn list_or_converted<T: Default + Serialize + DeserializeOwned>(path: &Path, before: &Path, convert: impl FnOnce(&mut T)) -> io::Result<T> {
     if let Some(list) = kept_list(path)? {
+        // Converted before, but not moved then (the program ended in between).
+        if fsys::Native.exists(before) {
+            _ = fsys::move_aside(&fsys::Native, before);
+        }
         return Ok(list);
     }
     let Some(mut list) = kept_list(before)? else { return Ok(T::default()) };
@@ -422,10 +426,7 @@ impl KnownPeers {
     /// The keys kept in the folder `dir` ([`set_device_dir`]); none when there are none, an
     /// error when they cannot be read. An entry that is no key is left out.
     pub fn load(dir: &Path) -> io::Result<KnownPeers> {
-        if let Some(known) = kept_list(&dir.join(KNOWN_FILE))? {
-            return Ok(KnownPeers::plain(known));
-        }
-        let _held = dir.join(ED25519_KNOWN_FILE).exists().then(|| hold(dir));
+        let _held = fsys::Native.exists(&dir.join(ED25519_KNOWN_FILE)).then(|| hold(dir));
         KnownPeers::load_held(dir)
     }
 
@@ -677,7 +678,7 @@ impl Approvals {
         let name = blake3::hash(project_dir.to_string_lossy().as_bytes()).to_hex()[..16].to_string();
         let keep = keep.map(|dir| (dir.to_path_buf(), format!("{name}.json")));
         let readers: Vec<Peer> = keep.as_ref().and_then(|(dir, file)| {
-            let _held = dir.exists().then(|| hold(dir));
+            let _held = fsys::Native.exists(dir).then(|| hold(dir));
             readers_of(dir, file).ok()
         }).unwrap_or_default();
         let readers = readers.into_iter().map(|p| (p.key.clone(), p)).collect();

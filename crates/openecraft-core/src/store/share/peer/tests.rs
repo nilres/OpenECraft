@@ -489,6 +489,20 @@ fn the_computers_met_by_a_program_before_noise_stay_known_by_the_key_they_prove_
     std::fs::write(dir.join("share-known.json"), br#"{"users":[]}"#).unwrap();
     assert!(KnownPeers::load(&dir).unwrap().users.is_empty());
     assert!(dir.join(KNOWN_FILE).exists() && !dir.join("share-known.json").exists());
+    // One left beside the new list (the program ended before it was moved) is not read, and moved aside
+    // then: it brings nobody back when the new list is lost later.
+    let bobs = serde_json::to_vec(&[Peer { key: ed25519(&bob), ..bob.peer() }]).unwrap();
+    Approvals::new("own", project, Some(&dir)).forget_reader("").unwrap();
+    std::fs::write(dir.join("share-known.json"), &written).unwrap();
+    std::fs::write(dir.join("share-readers").join(&readers), &bobs).unwrap();
+    for _ in 0..2 {
+        assert!(KnownPeers::load(&dir).unwrap().users.is_empty());
+        assert!(Approvals::new("own", project, Some(&dir)).remembered_readers().is_empty());
+        assert!(!dir.join("share-known.json").exists() && !dir.join("share-readers").join(&readers).exists());
+        _ = std::fs::remove_file(dir.join(KNOWN_FILE));
+        _ = std::fs::remove_file(dir.join(READERS_DIR).join(&readers));
+    }
+    std::fs::write(dir.join(KNOWN_FILE), br#"{"users":[]}"#).unwrap();
     // One that cannot be read now (a folder in its place) is no empty one: nothing is written over it or
     // instead of it, and it is converted once it can be read.
     std::fs::remove_file(dir.join(KNOWN_FILE)).unwrap();
@@ -504,7 +518,7 @@ fn the_computers_met_by_a_program_before_noise_stay_known_by_the_key_they_prove_
         _ = std::fs::remove_file(dir.join(READERS_DIR).join(&readers));
     }
     assert!(KnownPeers::load(&dir).unwrap().users.iter().all(|u| u.user != "bob"));
-    std::fs::write(dir.join("share-readers").join(&readers), serde_json::to_vec(&[Peer { key: ed25519(&bob), ..bob.peer() }]).unwrap()).unwrap();
+    std::fs::write(dir.join("share-readers").join(&readers), bobs).unwrap();
     change_readers(&dir, &readers, |kept| kept.push(carol.peer())).unwrap();
     assert_eq!(Approvals::new("own", project, Some(&dir)).remembered_readers().len(), 2, "the old one is added to, not replaced");
     _ = std::fs::remove_dir_all(dir);

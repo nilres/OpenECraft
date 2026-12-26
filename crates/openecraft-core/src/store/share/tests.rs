@@ -849,13 +849,12 @@ fn a_new_host_that_cannot_read_a_segment_records_no_cut_and_replays_its_lines_at
 fn a_host_of_another_version_is_told_and_nothing_is_sent_to_it() {
     let fs: Fs = MemoryFs::shared();
     let dir = plant(&fs);
-    let (_, time) = clock(0);
     let listener = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
     listener.set_nonblocking(true).unwrap();
     let digits = wire::Secret::random().unwrap().to_text()[2..].to_string();
     let old = SessionFile { computer: "PC-1".into(), version: "0.1.6".into(), key: digits, address: listener.local_addr().unwrap().to_string(), device: peer::device().unwrap().public(), client: 3, session: "a1b2".into(), ..SessionFile::default() };
     let Claim::Host(_lease) = lease::claim(fs.clone(), &dir, old.clone(), lease::share_now(&*fs, &dir), Times::default()).unwrap() else { panic!("hosts") };
-    let (time, _) = (clock(lease::share_now(&*fs, &dir)).1, time);
+    let (_, time) = clock(lease::share_now(&*fs, &dir));
     let Err(Unopened::Failed(why)) = open(fs.clone(), &dir, &me(4, "c3d4"), &Options::loopback(), Arc::clone(&time), Arc::new(|| {})) else { panic!("does not join and does not take over") };
     assert!(why.contains("PC-1") && why.contains("0.1.6") && why.contains(env!("CARGO_PKG_VERSION")), "{why}");
     assert!(why.contains("1-4") && why.contains(&format!(" {})", wire::VERSION)), "versions of the program may be the same: {why}");
