@@ -7,8 +7,7 @@ use openecraft_core::model::Project;
 use openecraft_core::engine::Origin;
 use openecraft_core::store::history::Writer;
 use openecraft_core::store::layout::{self, ProjectFolderStore};
-use openecraft_core::store::ProjectStore as _;
-use openecraft_core::store::split_folder::{self as folder, Tracked};
+use openecraft_core::store::{self, picked, FolderStore, MemoryStore, ProjectStore as _, Tracked};
 use openecraft_core::verify;
 use openecraft_i18n::{tr, tr_fmt};
 use std::path::Path;
@@ -69,6 +68,8 @@ pub enum Purpose {
     Document,
     /// A bitmap to place on a page.
     Image,
+    /// A DXF or DWG drawing to place on a page.
+    InsertDrawing,
     /// A bitmap for the selected image element of a title block or report form.
     FormImage,
     /// The fallback image of the part picture selected in the symbol editor.
@@ -107,6 +108,8 @@ pub enum Purpose {
     Favorites,
     /// Saved workspaces (JSON) exported before, here or on another computer.
     Workspaces,
+    /// A WASM plugin (ZIP) to load and keep.
+    Plugin,
 }
 
 /// What a drawing file is read for as a reference drawing.
@@ -157,7 +160,7 @@ impl FileKind for Purpose {
             // The importers of plugins read further files.
             Purpose::ImportProject => (tr("Project of another program"), &["epr", "epj", "*"]),
             Purpose::ImportInto => (tr("File of another system (device list)"), &["csv", "json", "net", "FCStd", "fcstd", "*"]),
-            Purpose::Drawing | Purpose::RefDrawing(_) => (tr("Drawing (DXF, DWG)"), &["dxf", "dwg"]),
+            Purpose::Drawing | Purpose::InsertDrawing | Purpose::RefDrawing(_) => (tr("Drawing (DXF, DWG)"), &["dxf", "dwg"]),
             Purpose::KicadBoard => (tr("KiCad netlist"), &["net"]),
             Purpose::FloorPlan(_) => (tr("Floor plan (PDF, PNG, JPEG, TIFF)"), &["pdf", "png", "jpg", "jpeg", "tif", "tiff", "gif", "webp", "bmp"]),
             Purpose::Aml => ("AutomationML", &["aml", "xml"]),
@@ -167,6 +170,7 @@ impl FileKind for Purpose {
             Purpose::Ribbon => (tr("Ribbon (JSON)"), &["json"]),
             Purpose::Favorites => (tr("Favorites (JSON)"), &["json"]),
             Purpose::Workspaces => (tr("Workspaces (JSON)"), &["json"]),
+            Purpose::Plugin => (tr("WASM plugin (ZIP)"), &["zip"]),
         }
     }
 }
@@ -273,7 +277,7 @@ pub fn with_ext(path: &str, ext: &str) -> String {
 
 /// The path names the index file of a split project.
 pub fn is_split(path: &str) -> bool {
-    folder::is_index(Path::new(path))
+    store::is_split_index(Path::new(path))
 }
 
 /// The project of a file the user opened: a project file or an archive (`true`)
@@ -326,8 +330,9 @@ fn open_as(name: &str, bytes: &[u8], edit: bool) -> Result<Opened, String> {
     if !openecraft_ui::io::has_file_system() {
         return Err(tr("A split project is a folder of files: the browser cannot open it. Convert it to a project file (.oec) or an archive (.oecz) first.").into());
     }
-    let (project, conversion, tracked) = folder::open_tracked(Path::new(name))?;
-    Ok(Opened { project, conversion, archive: false, tracked: Some(tracked), changed: Vec::new() })
+    let store = FolderStore::open(Path::new(name))?;
+    let store::Loaded { project, conversion, .. } = store.load()?;
+    Ok(Opened { project, conversion, archive: false, tracked: store.into_seen(), changed: Vec::new() })
 }
 
 /// The note for a project folder whose files changed since this app last wrote them (a
@@ -342,16 +347,58 @@ pub fn changed_note(prj: &Project, changed: &[String]) -> Option<String> {
     (found > 0).then(|| tr_fmt!("{} files of the project changed since it was last saved here (a merge?) and the project data check found {} errors: verify the project to see and repair them", changed.len(), found))
 }
 
+/// The command line that is installed beside this program, which reads git for the editor; none in the browser.
+pub fn command_line() -> Option<std::path::PathBuf> {
+    let program = std::env::current_exe().ok()?.with_file_name(format!("openecraft-cli{}", std::env::consts::EXE_SUFFIX));
+    program.is_file().then_some(program)
+}
+
+/// What both sides of the last git merge touched in the project of the manifest or index `path`, as
+/// `check_merged` of the command line `program` lists it in the language `lang`; empty when there is nothing to tell, also for a
+/// folder outside git.
+pub fn last_merge(program: &std::path::Path, path: &str, lang: &str) -> String {
+    match last_merge_command(program, path, lang).output() {
+        Ok(out) if out.status.success() => String::from_utf8_lossy(&out.stdout).trim().to_string(),
+        Ok(out) => {
+            log::info!("the last merge of {path} was not checked: {}", String::from_utf8_lossy(&out.stderr).trim());
+            String::new()
+        }
+        Err(e) => {
+            log::info!("{} could not be run: {e}", program.display());
+            String::new()
+        }
+    }
+}
+
+fn last_merge_command(program: &std::path::Path, path: &str, lang: &str) -> std::process::Command {
+    let mut command = std::process::Command::new(program);
+    command.args(["--lang", lang, "check_merged", "--path", path]).stdin(std::process::Stdio::null());
+    // The folder may come from anyone, and git fetches a missing object of a partial clone with the program its
+    // configuration names: opening a project fetches nothing. The second is for git before 2.45.
+    command.env("GIT_NO_LAZY_FETCH", "1").env("GIT_ALLOW_PROTOCOL", "");
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        // No console window for the program.
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        command.creation_flags(CREATE_NO_WINDOW);
+    }
+    command
+}
+
 /// The project of a folder picked in the browser: the split project of the index
-/// `index` the user chose as a file (see [`folder::pick`]).
+/// `index` the user chose as a file (see [`picked::pick`]).
 pub fn open_folder(index: &str, files: Vec<(String, Vec<u8>)>) -> Result<(Project, Conversion), String> {
-    folder::open_picked(short_name(index), files)
+    let store::Loaded { project, conversion, .. } = MemoryStore::of_files(picked::read_picked(short_name(index), files)?.1).load()?;
+    Ok((project, conversion))
 }
 
 /// [`open_folder`] with the place to save it back to (`handle`: the picked folder).
 pub fn open_folder_target(index: &str, files: Vec<(String, Vec<u8>)>, handle: Handle) -> Result<(Project, Conversion, WebTarget), String> {
-    let (found, files) = folder::read_picked(short_name(index), files)?;
-    let (prj, conv) = openecraft_core::storage::join(&files)?;
+    let (found, files) = picked::read_picked(short_name(index), files)?;
+    let read = MemoryStore::of_files(files);
+    let store::Loaded { project: prj, conversion: conv, .. } = read.load()?;
+    let files = read.into_files();
     // Paths begin with the picked folder; writes go below it.
     let inside = found.split_once('/').map_or("", |(_, rest)| rest);
     let (dir, name) = inside.rsplit_once('/').map_or((String::new(), inside.to_string()), |(dir, name)| (format!("{dir}/"), name.to_string()));
@@ -416,19 +463,19 @@ impl WebTarget {
 /// the form of this version, they would refuse the save for any change another program made
 /// (not those of an older format, nor the pages and the index of a layout before the
 /// graphics files, nor the cables and harnesses of a layout before the group files, nor the
-/// parts of a layout before the part files by number: those are written whole, `folder::reformed`).
+/// parts of a layout before the part files by number: those are written whole, `picked::reformed`).
 fn folder_write(dir: &str, index: &str, old: &Files, mut new: Files) -> (Write, Files) {
     use openecraft_core::storage::{graphics, EMBEDDED, INDEX};
     let path = |name: &str| if name == INDEX { format!("{dir}{index}") } else { format!("{dir}{name}") };
     // The graphics file of a page that stays stays too.
     let stay = graphics::stay(old.keys(), &new);
     new.extend(stay);
-    let (writes, removes) = folder::changes(old, &new);
-    let reformed = folder::reformed(old);
+    let (writes, removes) = picked::changes(old, &new);
+    let reformed = picked::reformed(old);
     let (unchanged, mut writes): (Vec<String>, Vec<String>) = writes.into_iter().partition(|name| old.contains_key(name) && reformed.get(name) == new.get(name));
     writes.sort_by_key(|name| name == INDEX);
     let removes: Vec<String> = removes.into_iter().filter(|name| !name.starts_with(EMBEDDED)).collect();
-    let mut guards = vec![Guard { path: format!("{dir}{}", folder::JOURNAL), was: None }];
+    let mut guards = vec![Guard { path: format!("{dir}{}", picked::JOURNAL), was: None }];
     // An embedded file is named by its content: any file of its name is the same.
     guards.extend(writes.iter().chain(&removes).filter(|name| !name.starts_with(EMBEDDED)).map(|name| Guard { path: path(name), was: old.get(name).cloned() }));
     // The index names the format: nothing is written beside one another program rewrote
@@ -451,17 +498,17 @@ fn folder_write(dir: &str, index: &str, old: &Files, mut new: Files) -> (Write, 
 
 /// The message of a write back to a folder that another program changed.
 pub fn folder_changed(dir: &str, changed: &[String]) -> String {
-    if changed.iter().any(|path| path.strip_prefix(dir) == Some(folder::JOURNAL)) {
-        return folder::save_stopped();
+    if changed.iter().any(|path| path.strip_prefix(dir) == Some(picked::JOURNAL)) {
+        return picked::save_stopped();
     }
     let names: Vec<&str> = changed.iter().map(|path| path.strip_prefix(dir).unwrap_or(path)).collect();
-    folder::changed_by_both(&names)
+    picked::changed_by_both(&names)
 }
 
 /// The files of a picked folder to read for the split project of `index`; all index
 /// files when there is none to pick, so that opening says why.
 pub fn folder_files(index: &str, paths: &[String]) -> Vec<usize> {
-    match folder::pick(short_name(index), paths) {
+    match picked::pick(short_name(index), paths) {
         Ok(picked) => picked.into_iter().map(|(at, _)| at).collect(),
         Err(_) => (0..paths.len()).filter(|&at| is_split(&paths[at])).collect(),
     }
@@ -469,7 +516,7 @@ pub fn folder_files(index: &str, paths: &[String]) -> Vec<usize> {
 
 /// Writes the project to `path`: a project file, or for an index file the changes
 /// to the folder of a split project (`tracked`: its files as the project was read,
-/// see [`folder::save_tracked`]). Returns the number of files of the folder another
+/// see [`FolderStore::save_to`]). Returns the number of files of the folder another
 /// program changed meanwhile: they were kept and are not in `prj`. A project folder saved
 /// over gives its library revisions to `writer` (`store::history`), as a `save`.
 pub fn write_project(io: &FileIo, path: &str, prj: &Project, tracked: &mut Option<Tracked>, writer: Option<&mut Writer>) -> Result<usize, String> {
@@ -486,7 +533,7 @@ pub fn write_project(io: &FileIo, path: &str, prj: &Project, tracked: &mut Optio
         let saved = ProjectFolderStore::save_to(file, prj, writer)?;
         Ok(saved.foreign)
     } else if is_split(path) {
-        folder::save_tracked(Path::new(path), prj, tracked).map(|saved| saved.foreign)
+        FolderStore::save_to(Path::new(path), prj, tracked).map(|saved| saved.foreign)
     } else {
         // A file another program rewrote in a newer format is kept (D-R5).
         if let Ok(bytes) = std::fs::read(path) {

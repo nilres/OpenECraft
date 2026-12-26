@@ -214,6 +214,8 @@ Drawing	Rysunek
 Drawings	Rysunki
 Drilling pattern	Wzór wierceń
 Drilling pattern {}	Wzór wierceń {}
+Drive	Napęd
+Drives	Napędy
 EMC clearance	Odstęp EMC
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal i inne nazwy są znakami towarowymi ich właścicieli. OpenECraft jest niezależnym projektem.
 Earth electrode resistance RA (Ω)	Rezystancja uziemienia RA (Ω)
@@ -229,6 +231,7 @@ Enclosure	Obudowa
 Enclosures	Obudowy
 Engineering	Inżynieria
 Enterprise integration	Integracja przedsiębiorstwa
+Entire project	Cały projekt
 Equipotential bonding	Połączenia wyrównawcze
 Error	Błąd
 Errors	Błędy
@@ -273,6 +276,7 @@ Full page name	Pełna nazwa strony
 Function	Funkcja
 Function (=)	Funkcja (=)
 Function definition	Definicja funkcji
+Function definitions	Definicje funkcji
 Function template	Szablon funkcji
 Function test	Próba działania
 Function text	Tekst funkcji
@@ -398,6 +402,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Strumień świetlny
 MTTFd (years)	MTTFd (lata)
 Machine	Maszyna
+Macro	Makro
 Macro name	Nazwa makra
 Macro of the library (default: its only macro)	Makro z biblioteki (domyślnie: jej jedyne makro)
 Main	Główny
@@ -620,6 +625,7 @@ Plate standoff	Kołek dystansowy płyty
 Plinth	Cokół
 Plot	Działka
 Plot frame	Ramka rysunku
+Plot frames	Ramki rysunku
 Plug	Wtyk
 Plug diagram	Schemat wtyku
 Plugins	Wtyczki
@@ -647,6 +653,7 @@ Printing failed: {}	Drukowanie nie powiodło się: {}
 Privacy	Prywatność
 Problem	Problem
 Problems	Problemy
+Problems in the files of the project ({}):\n{}	Problemy w plikach projektu ({}):\n{}
 Process engineering	Inżynieria procesowa
 Product	Produkt
 Product group	Grupa produktów
@@ -717,8 +724,10 @@ Repair	Naprawa
 Report	Raport
 Report blocks	Bloki raportów
 Report data and visual inspection	Dane protokołu i oględziny
+Report forms	Formularze raportów
 Report: {}	Raport: {}
 Reports	Raporty
+Representation types	Typy reprezentacji
 Represented by	Reprezentowany przez
 Required	Wymagany
 Required illuminance	Wymagane natężenie oświetlenia
@@ -863,6 +872,7 @@ Text to find	Tekst do znalezienia
 Texts	Teksty
 The PLC plugin is switched off	Wtyczka PLC jest wyłączona
 The change could not be made an undo step and was not made	Zmiana nie mogła zostać krokiem cofania i nie została wykonana
+The changes are listed as files only: {}	Zmiany są wymienione tylko jako pliki: {}
 The doors shown closed (otherwise they are left out and the inside shows)	Drzwi pokazane jako zamknięte (w przeciwnym razie są pomijane i widać wnętrze)
 The first {} of {} rows	Pierwsze {} z {} wierszy
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
@@ -878,7 +888,10 @@ The plugin Sheets is switched off	Wtyczka Arkusze jest wyłączona
 The plugin of the lighting calculation is switched off	Wtyczka obliczeń oświetlenia jest wyłączona
 The project changed: the simulation starts at rest again	Projekt się zmienił: symulacja ponownie zaczyna od stanu spoczynku
 The project has no circuits fed from the mains	Projekt nie ma obwodów zasilanych z sieci
+The project is in no commit yet	Projekt nie jest jeszcze w żadnym commicie
+The project is not a project folder or split project	Projekt nie jest ani folderem projektu, ani projektem dzielonym
 The project name is empty	Nazwa projektu jest pusta
+The project was renamed or moved since the last commit, which has it as {}	Od ostatniego commita zmieniono nazwę lub położenie projektu, tam występuje jako {}
 The reference drawing {} has no linked file	Rysunek referencyjny {} nie ma powiązanego pliku
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Punkt odniesienia działki nie ma szerokości ani długości geograficznej: nie można umieścić słońca
 The required values are not reached	Wymagane wartości nie są osiągnięte
@@ -891,6 +904,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 Thyristor, triac, transistor	Tyrystor, triak, tranzystor
 Time	Czas
 Title block	Tabliczka rysunkowa
+Title blocks	Tabliczki rysunkowe
 To	Do
 To check	Do sprawdzenia
 Tools	Narzędzia
@@ -920,6 +934,7 @@ Unknown function definition: {}	Nieznana definicja funkcji: {}
 Unknown kind of library item: {}	Nieznany rodzaj elementu biblioteki: {}
 Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}
+Unknown macro	Nieznane makro
 Unknown macro box	Nieznana ramka makra
 Unknown name {} in the formula	Nieznana nazwa {} w formule
 Unknown node: {}	Nieznany węzeł: {}

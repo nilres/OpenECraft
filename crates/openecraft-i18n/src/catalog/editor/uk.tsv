@@ -62,6 +62,7 @@
 3D view in new window	3D-вигляд у новому вікні
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = ще немає на схемі
+A DXF or DWG drawing as graphics on the open page, at the scale you choose	Креслення DXF або DWG як графіка на відкритій сторінці, у вибраному масштабі
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Файл DXF або DWG іншого фаху під кресленням: пов’язаний зі своїм файлом, зберігається як вбудована копія, розміщується за своєю початковою точкою
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Плата, розроблена в KiCad, як блок пристрою з точкою підключення для кожного контакту її роз’ємів, за її списком з’єднань
 A box that shades the light and reflects it	Паралелепіпед, який затінює світло та відбиває його
@@ -183,6 +184,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Додає нові вироби та оновлює наявні в локальній базі даних виробів
 Adds parts that only exist in the project to the database	Додає до бази даних вироби, які є лише в проєкті
 Adds the identifiers used on pages and in device tags	Додає позначення, використані на сторінках і в позначеннях пристроїв
+Adds the planned devices of the macro to the segment; a tag the segment has is left out	Додає заплановані пристрої макросу до сегмента; позначення, яке вже є в сегменті, пропускається
 Adds the project files and archives of a folder and its subfolders	Додає файли й архіви проєктів із папки та її вкладених папок
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Додає робочі простори з файлу, експортованого на цьому чи іншому комп'ютері; зайнята назва отримує номер
 Adds up the prices per currency in the total row below the last row of the report	Підсумовує ціни за валютами в рядку підсумку під останнім рядком звіту
@@ -543,6 +545,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Клацніть на його місці на генплані
 Click where the air-termination rods go on the roofs in the site plan	Клацніть на ситуаційному плані, де стоять блискавкоприймальні стрижні на дахах
 Click where the earth rods go in the site plan	Клацніть на ситуаційному плані, де розташовано вертикальні заземлювачі
+Click where the macro {} goes	Клацніть, куди помістити макрос {}
 Click where the middle of a freestanding PV array goes in the site plan	Клацніть на генплані, де розташована середина наземного фотоелектричного поля
 Click where the middle of a freestanding PV array goes · Esc: stop	Клацніть, де розташована середина наземного фотоелектричного поля · Esc: стоп
 Click where the reference point is	Клацніть там, де розташована опорна точка
@@ -726,6 +729,7 @@ DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	
 DWG import failed: {}	Помилка імпорту DWG: {}
 DWG imported as page {}: {} drawing elements, {} texts	DWG імпортовано як сторінку {}: елементів креслення: {}, текстів: {}
 DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG імпортовано як сторінку {}: елементів креслення: {}, текстів: {} (не імпортовано: {})
+DXF / DWG…	DXF / DWG…
 DXF import failed: {}	Помилка імпорту DXF: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF імпортовано як сторінку {}: елементів креслення – {}, текстів – {}
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF імпортовано як сторінку {}: елементів креслення – {}, текстів – {} (не імпортовано: {})
@@ -1022,6 +1026,7 @@ Every change of the assistant is an undo step of its own	Кожна зміна �
 Every command of the editor and of the plugins by name	Будь-яка команда редактора та плагінів за назвою
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Кожне з’єднання отримує один номер для всіх своїх проводів; дві сторони клеми – окремі з’єднання.
 Every item of the scope that meets the conditions must meet the requirement.	Кожен елемент області, що відповідає умовам, має відповідати вимозі.
+Every library item that can be judged is used.	Усі елементи бібліотеки, які можна оцінити, використовуються.
 Every project without a value of its own takes this one	Кожен проєкт без власного значення бере це
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Кожен запуск починається без проєкту: останні проєкти, демонстраційний проєкт і приклади та навчальний посібник
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Кожен інструмент — це панель: перетягніть її вкладку поруч зі сторінкою, до навігаторів або назовні як вікно.
@@ -1099,6 +1104,7 @@ Find a command ({})	Знайти команду ({})
 Find a command…	Знайти команду…
 Find and replace in the whole project	Знайти й замінити в усьому проєкті
 Find results	Результати пошуку
+Find unused library items	Знайти невикористані елементи бібліотеки
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Знаходить елементи Vault для виробів проєкту за номером елемента або властивістю Part Number і показує зміни ідентифікатора позиції, ревізії та стану життєвого циклу для перегляду
 Find…	Знайти…
 Fine	Точне
@@ -1109,6 +1115,7 @@ First of the list	Перший зі списку
 First row	Перший рядок
 First value	Перше значення
 Fit all plastic covers	Встановити всі пластикові кришки
+Fit into the drawing area	Вписати в область креслення
 Fit level	Підігнати рівень
 Fit page	Умістити сторінку
 Fits {}	Підходить до {}
@@ -1174,7 +1181,6 @@ From – to	Від – до
 From: {}	З: {}
 Full screen	Повноекранний режим
 Fullest stretch	Найбільш заповнена ділянка
-Function definitions	Визначення функцій
 Function properties	Властивості функції
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Текст функції для функцій у цьому стовпці, які не мають власного (перелік пристроїв, схеми клем, штекерів і ПЛК)
 Function texts	Тексти функцій
@@ -1383,6 +1389,7 @@ Insert a group of items (anchored items go to their place, the others where you 
 Insert as report page	Вставити як сторінку звіту
 Insert center	Центр вставлення
 Insert edited subproject…	Вставити відредагований підпроєкт…
+Insert macro	Вставити макрос
 Insert mounting layout page	Вставити сторінку плану монтажу
 Insert page	Вставити сторінку
 Insert placeholder…	Вставити заповнювач…
@@ -1472,6 +1479,7 @@ Labeling scheme	Схема маркування
 Landscape	Альбомна
 Large dot	Велика крапка
 Larger texts and buttons for a touch screen at the workbench	Більші тексти й кнопки для сенсорного екрана на робочому місці
+Larger than the drawing area of the page ({} x {} mm)	Більше за область креслення сторінки ({} x {} мм)
 Largest	Найбільше
 Largest mesh	Найбільша комірка
 Last released revision	Остання випущена ревізія
@@ -1694,6 +1702,7 @@ Moves forward	Рухається вперед
 Moves to the top level as page {}	Переходить на верхній рівень як сторінка {}
 Moves to {} as page {}	Переходить до {} як сторінка {}
 Moving	Переміщення
+Multi-line	Багатолінійна
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Багатолінійні силові символи та провідники для однолінійних символів поточної сторінки на новій сторінці
 Multiple copy	Багаторазове копіювання
 Multiple copy…	Багаторазове копіювання…
@@ -1895,6 +1904,7 @@ Not this time	Не зараз
 Not working	Не працює
 Nothing exchanged yet.	Обміну ще не було.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Поки що нічого не змінилося. Приведіть пристрій у дію або клацніть з Alt по проводу чи символу на сторінці, щоб відстежувати його напругу або струм.
+Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Ніщо в проєкті не посилається на ці елементи, але вони використовуються вручну або замінюють вбудований елемент.
 Nothing is measured here	Тут нічого не вимірюється
 Nothing left in this list.	У цьому списку нічого не залишилося.
 Nothing to show	Нічого показати
@@ -2198,7 +2208,6 @@ Play	Відтворити
 Plot boundary	Межа ділянки
 Plot boundary drawn: {} m²	Межу ділянки намальовано: {} м²
 Plot boundary drawn: {} m²; outside it: {}	Межу ділянки намальовано: {} м²; за нею: {}
-Plot frames	Рамки аркушів
 Plot, {}	Ділянка, {}
 Plug in card	Встановити плату
 Plugin commands	Команди плагінів
@@ -2391,6 +2400,7 @@ Remove unused entries	Вилучити невикористані записи
 Remove unused project parts	Вилучити невикористані вироби проєкту
 Remove {}	Вилучити: {}
 Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Вилучити {} з браузера? Копію, що там зберігається, буде видалено разом зі змінами в ній; це не можна скасувати.
+Remove {} library items	Вилучити елементи бібліотеки: {}
 Remove {} old marks	Вилучити старі позначки ({})
 Removes the definitions no page or device uses	Вилучає визначення, які не використовує жодна сторінка чи пристрій
 Removes the list of this kind: its items are looked up in the project's list again	Видаляє список цього виду: його елементи знову шукаються у списку проєкту
@@ -2442,10 +2452,11 @@ Report blocks start new pages for every value of this column	Блоки звіт
 Report blocks updated: {} pages	Блоки звітів оновлено: сторінок – {}
 Report blocks…	Блоки звітів…
 Report designer	Конструктор звітів
-Report forms	Форми звітів
 Report name (page heading)	Назва звіту (заголовок сторінки)
 Report with all harness wires	Звіт з усіма проводами джгута
 Representation	Зображення
+Representation {} added to macro {}	Подання {} додано до макросу {}
+Representation {} of macro {} replaced	Подання {} макросу {} замінено
 Requester	Ініціатор
 Required in the surroundings	Потрібно в навколишній зоні
 Reservation	Резервування
@@ -2653,6 +2664,7 @@ Select a placement scheme. A scheme places properties beside symbols; symbols us
 Select a project in the list	Виберіть проєкт у списку
 Select a report block.	Виберіть блок звітів.
 Select a request.	Виберіть запит.
+Select a segment in the pre-planning pane	Виберіть сегмент на панелі попереднього планування
 Select a segment.	Виберіть сегмент.
 Select a wire in the list or in the 3D view.	Виберіть провід у списку або в 3D-вигляді.
 Select all	Вибрати все
@@ -2694,6 +2706,7 @@ Settings scheme	Схема параметрів
 Settings scheme (JSON)	Схема параметрів (JSON)
 Settings taken over: {}	Параметри перенесено: {}
 Settings…	Параметри…
+Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Під вказівником кілька вікон: клацніть те, у яке потрібно перенести об'єкти, і перетягніть їх знову.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Під вказівником кілька вікон: клацніть те, у яке потрібно перенести сторінку, і перетягніть сторінку знову.
 Shade every second row	Затіняти кожен другий рядок
 Shafts	Шахти
@@ -2940,6 +2953,7 @@ Table import failed: {}	Помилка імпорту таблиці: {}
 Tablet mode	Режим планшета
 Tag field	Поле позначення
 Tag placed by hand	Позначення розміщено вручну
+Take multi-line from the open page	Взяти багатолінійну з відкритої сторінки
 Take off all plastic covers	Зняти всі пластикові кришки
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Зняти пластикові кришки всіх полів сіток полів кожної шафи: видно рами, рейки та проводку за ними; повторно, щоб встановити всі
 Take out a subproject	Винести підпроєкт
@@ -2951,8 +2965,11 @@ Take over cut lengths	Перенести довжини відрізання
 Take over selected ({})	Перенести вибрані ({})
 Take over {} changes	Перенести зміни ({})
 Take page out of its option	Вилучити сторінку з її опції
+Take pre-planning from the selected segment	Взяти попереднє планування з вибраного сегмента
 Take selection out of its option	Вилучити вибране з його опції
+Take single-line from the open page	Взяти однолінійну з відкритої сторінки
 Take the acceptance back	Скасувати прийняття
+Take the panel layout from the open mounting layout	Взяти компонування шафи з відкритого монтажного плану
 Take the room out of the building; it stays where it stands	Вивести приміщення з будівлі; воно залишається на своєму місці
 Taken into the drawing: drawn faded	Перенесено в креслення: відображається блідо
 Takes over the layers of a settings scheme, e.g. exported from another project	Переймає шари зі схеми параметрів, напр. експортованої з іншого проєкту
@@ -3186,6 +3203,7 @@ The second fault is checked at the line-to-earth voltage	Подвійне зам
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Вибраний пристрій виділяється на всіх сторінках: котушка з усіма її контактами, інші функції пристрою
 The selected devices side by side on the selected rail, from its left end	Вибрані пристрої поруч один з одним на вибраній рейці, від її лівого кінця
 The selected symbol as DXF drawing	Вибраний символ як креслення DXF
+The selection, or the whole page when nothing is selected	Виділення або вся сторінка, якщо нічого не виділено
 The service answered with an error ({}): {}	Служба відповіла помилкою ({}): {}
 The service answered with an error: {}	Служба відповіла помилкою: {}
 The service cannot be reached: {}	Служба недоступна: {}
@@ -3270,7 +3288,6 @@ Timing diagram (SVG)	Часова діаграма (SVG)
 Title	Заголовок
 Title block by page type	Основний напис за типом сторінки
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Основний напис сторінок із цією рамкою, які не вибирають власний, наприклад вужчий для A4 книжкової
-Title blocks	Основні написи
 Title blocks, plot frames and page templates	Основні написи, рамки аркушів і шаблони сторінок
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Основні написи, схеми звітів і рамки, спільні для всіх проєктів на сервері виробів (Вироби › Сервер виробів)
 Title or standard, e.g. VDE 0100-600	Назва або стандарт, наприклад VDE 0100-600
@@ -3779,6 +3796,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} items deleted	Видалено елементів: {}
 {} items selected	Вибрано елементів: {}
 {} items, {} %	Елементів: {}, {} %
+{} library items removed	Вилучено елементів бібліотеки: {}
 {} links created, {} function texts copied	Створено зв’язків: {}, скопійовано текстів функцій: {}
 {} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm, аварійний світильник: темний, поки є мережа
@@ -3859,6 +3877,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} rows of tables of {} × {} = {}, {}	{} рядів столів по {} × {} = {}, {}
 {} segments created, {} devices added, {} updated	Створено сегментів: {}, додано пристроїв: {}, оновлено: {}
 {} stations, {} bus systems, {} cards assigned, {} addresses changed, {} connections, {} cables	Станцій: {}, шинних систем: {}, призначено плат: {}, змінено адрес: {}, з’єднань: {}, кабелів: {}
+{} stay because their use cannot be judged	{} залишаються, бо їх використання не можна оцінити
 {} stopped with an error: {}	{} зупинено з помилкою: {}
 {} structure identifiers added	Додано структурних позначень: {}
 {} symbols added, {} replaced	Символів додано: {}, замінено: {}

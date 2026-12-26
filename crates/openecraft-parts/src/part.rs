@@ -55,7 +55,7 @@ pub const PRODUCT_GROUPS: &[(&str, &[&str])] = &[
     ("Installation devices", &["Socket outlet", "Enclosure heater", "KNX actuator", "KNX sensor", "KNX system device"]),
     ("Terminals", &["Feed-through terminal", "PE terminal", "N terminal", "Disconnect terminal", "Fuse terminal", "End bracket", "Jumper", "Accessories"]),
     ("Connectors", &["Plug connector"]),
-    ("PLC", &["Digital input module", "Digital output module", "Analog input module", "Analog output module", "CPU", "Bus coupler"]),
+    ("PLC", &["Digital input module", "Digital output module", "Digital input/output module", "Analog input module", "Analog output module", "CPU", "Bus coupler"]),
     ("Valves", &["Solenoid valve", "Directional valve"]),
     ("Fluid power components", &["Cylinder", "Pump", "Service unit"]),
     ("Passive components", &["Resistor", "Capacitor", "Varistor"]),
@@ -552,6 +552,10 @@ pub struct Part {
     /// The licence or the source of the data, as whoever added the part states it.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub licence: String,
+    /// Device type of a drive part (E-10-008: synchronous motor, converter, encoder …), which a function of
+    /// the part shows while it has none of its own (`function.drive_device_type`).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub drive_device_type: String,
 }
 
 /// The symbols of installation plans (IEC 60617-11) of the built-in symbol library:
@@ -656,6 +660,7 @@ impl Default for Part {
             modified: 0,
             portal_id: String::new(),
             licence: String::new(),
+            drive_device_type: String::new(),
         }
     }
 }

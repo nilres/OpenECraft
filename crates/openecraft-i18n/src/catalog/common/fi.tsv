@@ -232,6 +232,8 @@ Drawing	Piirustus
 Drawings	Piirustukset
 Drilling pattern	Porauskuvio
 Drilling pattern {}	Porauskuvio {}
+Drive	Käyttö
+Drives	Käytöt
 EMC clearance	EMC-etäisyys
 EPLAN macro	EPLAN-makro
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal ja muut nimet ovat omistajiensa tavaramerkkejä. OpenECraft on itsenäinen projekti.
@@ -249,6 +251,7 @@ Enclosures	Kotelot
 Endpoint	Päätepiste
 Engineering	Suunnittelu
 Enterprise integration	Yritysintegraatio
+Entire project	Koko projekti
 Equipotential bonding	Potentiaalintasaus
 Error	Virhe
 Errors	Virheet
@@ -297,6 +300,7 @@ Full page name	Sivun koko nimi
 Function	Toiminto
 Function (=)	Toiminto (=)
 Function definition	Toimintomäärittely
+Function definitions	Toimintomäärittelyt
 Function template	Toimintomalli
 Function test	Toimintakoe
 Function text	Toimintoteksti
@@ -437,6 +441,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Valovirta
 MTTFd (years)	MTTFd (vuotta)
 Machine	Kone
+Macro	Makro
 Macro name	Makron nimi
 Macro of the library (default: its only macro)	Kirjaston makro (oletus: sen ainoa makro)
 Macro placeholder values by name	Makron paikkamerkkien arvot nimen mukaan
@@ -646,7 +651,6 @@ Page templates	Sivumallit
 Page to put it under	Sivu, jonka alle se sijoitetaan
 Page type	Sivutyyppi
 Page {}	Sivu {}
-Page {} is a fixed page output from another project	Sivu {} on toisen projektin kiinteä tulostesivu
 Page {} is no report page	Sivu {} ei ole raporttisivu
 Page {} of {}	Sivu {} / {}
 Page {}: {}	Sivu {}: {}
@@ -687,6 +691,7 @@ Plate standoff	Levyn välitappi
 Plinth	Sokkeli
 Plot	Tontti
 Plot frame	Piirustuskehys
+Plot frames	Piirustuskehykset
 Plug	Pistoliitin
 Plug diagram	Pistoliitinkaavio
 Plugins	Laajennukset
@@ -714,6 +719,7 @@ Printing failed: {}	Tulostus epäonnistui: {}
 Privacy	Tietosuoja
 Problem	Ongelma
 Problems	Ongelmat
+Problems in the files of the project ({}):\n{}	Ongelmia projektin tiedostoissa ({}):\n{}
 Process engineering	Prosessitekniikka
 Product	Tuote
 Product designation levels	Tuotetunnuksen tasot
@@ -787,8 +793,10 @@ Repair	Korjaus
 Report	Raportti
 Report blocks	Raporttilohkot
 Report data and visual inspection	Pöytäkirjan tiedot ja silmämääräinen tarkastus
+Report forms	Raporttilomakkeet
 Report: {}	Raportti: {}
 Reports	Raportit
+Representation types	Esitystyypit
 Represented by	Edustaja
 Required	Vaadittu
 Required illuminance	Vaadittu valaistusvoimakkuus
@@ -943,6 +951,7 @@ The PE terminals contact the mounting rail: connected with each other and with t
 The PLC plugin is switched off	PLC-laajennus on poistettu käytöstä
 The change could not be made an undo step and was not made	Muutoksesta ei voitu tehdä kumoamisvaihetta, eikä sitä tehty
 The change gives objects ids that repeat	Muutos antaa objekteille päällekkäisiä tunnisteita
+The changes are listed as files only: {}	Muutokset luetellaan vain tiedostoina: {}
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
 The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
@@ -959,7 +968,10 @@ The plugin Sheets is switched off	Liitännäinen Arkit on poistettu käytöstä
 The plugin of the lighting calculation is switched off	Valaistuslaskennan laajennus on poistettu käytöstä
 The project changed: the simulation starts at rest again	Projekti muuttui: simulaatio alkaa uudelleen lepotilasta
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
+The project is in no commit yet	Projekti ei ole vielä missään commitissa
+The project is not a project folder or split project	Projekti ei ole projektikansio eikä jaettu projekti
 The project name is empty	Projektin nimi on tyhjä
+The project was renamed or moved since the last commit, which has it as {}	Projekti on nimetty uudelleen tai siirretty edellisen commitin jälkeen, jossa se on nimellä {}
 The reference drawing {} has no linked file	Viitepiirustuksella {} ei ole linkitettyä tiedostoa
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Tontin vertailupisteellä ei ole leveys- ja pituusastetta: aurinkoa ei voi sijoittaa
 The required values are not reached	Vaadittuja arvoja ei saavuteta
@@ -975,6 +987,7 @@ This text cannot be typed into	Tähän tekstiin ei voi kirjoittaa
 Thyristor, triac, transistor	Tyristori, triac, transistori
 Time	Aika
 Title block	Nimiö
+Title blocks	Nimiöt
 To	Mihin
 To check	Tarkistettava
 Tools	Työkalut
@@ -1006,6 +1019,7 @@ Unknown function definition: {}	Tuntematon toimintomäärittely: {}
 Unknown kind of library item: {}	Tuntematon kirjaston nimikkeen laji: {}
 Unknown kind of library item: {} (kinds: {})	Tuntematon kirjaston kohteen laji: {} (lajit: {})
 Unknown language: {}	Tuntematon kieli: {}
+Unknown macro	Tuntematon makro
 Unknown macro box	Tuntematon makrolaatikko
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown node: {}	Tuntematon solmu: {}

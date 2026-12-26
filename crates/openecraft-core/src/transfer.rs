@@ -310,14 +310,14 @@ fn staged(from: &Project, pages: &[usize], to: &mut Project, copied: &mut Copied
 
 /// The name the page `page` copied to position `at` of `to` gets: its number within its
 /// section (`local`) in the section it comes into, or the next free one there (with page
-/// numbers per designation: among the pages of its designation).
-fn page_name(to: &Project, at: usize, local: &str, page: &Page) -> String {
+/// numbers per designation: among the pages of its designation), and whether that is a new number.
+fn page_name(to: &Project, at: usize, local: &str, page: &Page) -> (String, bool) {
     let section = crate::sections::section_at(to, at);
     let name = format!("{}{local}", crate::sections::prefix(to, section));
     if local.is_empty() || crate::sections::name_taken(to, &name, page) {
-        crate::sections::next_page_name_like(to, section, page)
+        (crate::sections::next_page_name_like(to, section, page), true)
     } else {
-        name
+        (name, false)
     }
 }
 
@@ -573,7 +573,8 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         };
         renew(&mut page.id);
         crate::options::item_ids_mut(&mut page, renew);
-        page.name = page_name(to, at, crate::sections::local_name(from, i), &page);
+        let (name, given) = page_name(to, at, crate::sections::local_name(from, i), &page);
+        page.name = name;
         // The boxes of window macros and the open line ends name the items by their ids.
         for b in &mut page.macro_boxes {
             b.id = to.new_id();
@@ -600,10 +601,18 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         // A report block of the source is no block of the target.
         if let Some(r) = &mut page.report {
             r.block.clear();
+            r.held = false;
+            // The page ids its rows lead to are those of the source.
+            if let Some(table) = r.frozen.as_mut().filter(|_| folders.is_some()) {
+                table.links.clear();
+            }
         }
         copied.pages.push(page.id);
         copied.objects.extend(crate::options::item_ids(&page));
         at = ops::insert_page(to, at, page) + 1;
+        if given {
+            to.page_number_given(at - 1);
+        }
         copy_options(from, to, &new, &mut copied);
         pages_new.push((copied.pages[copied.pages.len() - 1], new.clone()));
     }
@@ -647,14 +656,30 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
 /// definitions follow the rules of [`copy_pages_between`]. The target page must be a
 /// drawing page that is not released.
 pub fn copy_objects(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut Project, target: u64, at: Option<P>) -> Result<Copied, String> {
+    copy_objects_to(from, page, sel, to, target, |corner| at.unwrap_or(corner))
+}
+
+/// [`copy_objects`], moved by `by` from where they were (objects dragged onto a page of `to`).
+pub fn copy_objects_by(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut Project, target: u64, by: P) -> Result<Copied, String> {
+    copy_objects_to(from, page, sel, to, target, |corner| corner + by)
+}
+
+/// Why no objects can be copied onto the page: it is released, or no drawing page.
+pub fn takes_objects(page: &Page) -> Result<(), String> {
+    if page.locked {
+        return Err(tr_fmt!("Page {} is released: it cannot be changed", page.name));
+    }
+    if !page.kind.is_drawing() {
+        return Err(tr_fmt!("Objects are copied onto a schematic, overview or graphics page only; page {} is none of them", page.name));
+    }
+    Ok(())
+}
+
+/// Copies as [`copy_objects`]; `place` gives the top left corner of the copy from that of the objects.
+fn copy_objects_to(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut Project, target: u64, place: impl FnOnce(P) -> P) -> Result<Copied, String> {
     let i = from.pages.iter().position(|p| p.id == page).ok_or_else(|| tr_fmt!("No page with id {}", page))?;
     let k = to.pages.iter().position(|p| p.id == target).ok_or_else(|| tr_fmt!("No page with id {}", target))?;
-    if to.pages[k].locked {
-        return Err(tr_fmt!("Page {} is released: it cannot be changed", to.pages[k].name));
-    }
-    if !to.pages[k].kind.is_drawing() {
-        return Err(tr_fmt!("Objects are copied onto a schematic, overview or graphics page only; page {} is none of them", to.pages[k].name));
-    }
+    takes_objects(&to.pages[k])?;
     let mut clip = clip_for(from, i, sel, to);
     if clip.is_empty() {
         return Err(tr("Choose the objects to copy").into());
@@ -671,7 +696,7 @@ pub fn copy_objects(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut Pro
     copied.symbols.extend(clip.symbol_defs.iter().map(|d| d.key.clone()));
     // The stations of new cards come along as with pages, after the paste.
     clip.plc_stations.clear();
-    let at = at.unwrap_or_else(|| clip.bounds().min);
+    let at = place(clip.bounds().min);
     let pasted = ops::paste_mapped(to, k, &clip, at);
     copied.objects = pasted.items.clone();
     copied.renamed.extend(pasted.renamed.iter().cloned());

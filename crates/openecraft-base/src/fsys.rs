@@ -62,6 +62,49 @@ pub fn display_path(path: &Path) -> String {
     }
 }
 
+/// The absolute path without `.` and `..`, with symbolic links and junctions resolved, also one whose target does not
+/// exist.
+pub fn resolved_path(path: &Path) -> PathBuf {
+    follow(path, &mut 64)
+}
+
+/// [`resolved_path`], through at most `links` links without a target: links can name each other.
+fn follow(path: &Path, links: &mut u32) -> PathBuf {
+    let full = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
+    let mut out = PathBuf::new();
+    for c in full.components() {
+        match c {
+            Component::ParentDir => {
+                // Windows takes `..` out of the text of a path, the others go up from where a link leads.
+                if !cfg!(windows) {
+                    out = follow(&out, links);
+                }
+                out.pop();
+            }
+            Component::CurDir => {}
+            c => out.push(c),
+        }
+    }
+    let mut missing = Vec::new();
+    let mut existing = out.as_path();
+    while !existing.exists() {
+        let (Some(name), Some(parent)) = (existing.file_name(), existing.parent()) else {
+            break;
+        };
+        if let Some(target) = existing.read_link().ok().filter(|_| *links > 0) {
+            *links -= 1;
+            let mut next = parent.canonicalize().unwrap_or_else(|_| parent.to_path_buf()).join(target);
+            next.extend(missing.iter().rev());
+            return follow(&next, links);
+        }
+        missing.push(name.to_owned());
+        existing = parent;
+    }
+    let mut resolved = existing.canonicalize().unwrap_or_else(|_| existing.to_path_buf());
+    resolved.extend(missing.iter().rev());
+    resolved
+}
+
 /// What [`FileSystem::stat`] knows of a file or folder.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Stat {
@@ -314,6 +357,19 @@ pub fn written_path(fs: &dyn FileSystem, path: &Path) -> PathBuf {
         };
     }
     at
+}
+
+/// Whether the link `path` leads to a file or folder that is not in the folder `dir`, which may lie
+/// behind a link itself. A link to nothing does not.
+pub fn leads_out(fs: &dyn FileSystem, dir: &Path, path: &Path) -> bool {
+    // The folder of a file given by its name alone.
+    let dir = if dir.as_os_str().is_empty() { Path::new(".") } else { dir };
+    // The disk resolves every link of the path; in memory only `written_path` follows links.
+    match fs.canonicalize(path).and_then(|at| fs.canonicalize(&written_path(fs, &at))) {
+        Ok(target) => !fs.canonicalize(dir).is_ok_and(|root| target.starts_with(root)),
+        // A target that is there but whose path the system cannot resolve (some drives of Windows).
+        Err(_) => fs.exists(path),
+    }
 }
 
 /// Holds the lock file `path` until dropped: [`Lock::take`] fails with `AlreadyExists`

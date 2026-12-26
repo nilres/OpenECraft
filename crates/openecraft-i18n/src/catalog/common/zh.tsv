@@ -205,6 +205,8 @@ Downloading {}…	正在下载 {}…
 Drag to turn the model	拖动以旋转模型
 Drawing	图纸
 Drawings	图纸
+Drive	驱动器
+Drives	驱动
 EMC clearance	EMC 间距
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN、TIA Portal 和其他名称是其所有者的商标。OpenECraft 是一个独立项目。
 Earth electrode resistance RA (Ω)	接地电极电阻 RA (Ω)
@@ -220,6 +222,7 @@ Enclosure	机柜
 Enclosures	机柜
 Engineering	工程
 Enterprise integration	企业集成
+Entire project	整个项目
 Equipotential bonding	等电位联结
 Error	错误
 Errors	错误
@@ -263,6 +266,7 @@ Full page name	完整页名
 Function	功能
 Function (=)	功能 (=)
 Function definition	功能定义
+Function definitions	功能定义
 Function template	功能模板
 Function test	功能测试
 Function text	功能文本
@@ -387,6 +391,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	光通量
 MTTFd (years)	MTTFd（年）
 Machine	机器
+Macro	宏
 Macro name	宏名称
 Macro of the library (default: its only macro)	库中的宏（默认：库中仅有的宏）
 Main	主
@@ -609,6 +614,7 @@ Plate standoff	板支座
 Plinth	底座
 Plot	场地
 Plot frame	图框
+Plot frames	图框
 Plug	插头
 Plug diagram	插头图
 Plugins	插件
@@ -636,6 +642,7 @@ Printing failed: {}	打印失败：{}
 Privacy	隐私
 Problem	问题
 Problems	问题
+Problems in the files of the project ({}):\n{}	项目文件中的问题（{}）：\n{}
 Process engineering	过程工程
 Product	产品
 Product group	产品组
@@ -705,8 +712,10 @@ Repair	维修
 Report	报表
 Report blocks	报表块
 Report data and visual inspection	报告数据和目视检查
+Report forms	报表表单
 Report: {}	报表：{}
 Reports	报表
+Representation types	表示类型
 Represented by	代表人
 Required	要求
 Required illuminance	要求照度
@@ -879,6 +888,7 @@ This page sets no cookies, uses no tracking and loads nothing from other servers
 Thyristor, triac, transistor	晶闸管、双向晶闸管、晶体管
 Time	时间
 Title block	标题栏
+Title blocks	标题栏
 To	到
 To check	待检查
 Tools	刀具
@@ -908,6 +918,7 @@ Unknown function definition: {}	未知功能定义：{}
 Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown language: {}	未知语言：{}
+Unknown macro	未知宏
 Unknown macro box	未知宏边框
 Unknown name {} in the formula	公式中有未知名称 {}
 Unknown node: {}	未知节点：{}

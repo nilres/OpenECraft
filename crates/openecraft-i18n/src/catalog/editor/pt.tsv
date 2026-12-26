@@ -62,6 +62,7 @@
 3D view in new window	Vista 3D em nova janela
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = ainda não está no esquema elétrico
+A DXF or DWG drawing as graphics on the open page, at the scale you choose	Um desenho DXF ou DWG como gráficos na página aberta, na escala escolhida
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Um DXF ou DWG de outra disciplina sob o desenho: vinculado ao seu arquivo, mantido como cópia incorporada, posicionado pela sua origem
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Uma placa projetada no KiCad como caixa de dispositivo com um ponto de conexão para cada pino de seus conectores, a partir de sua netlist
 A box that shades the light and reflects it	Uma caixa que faz sombra à luz e a reflete
@@ -183,6 +184,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Adiciona novas peças e atualiza as existentes no banco de dados de peças local
 Adds parts that only exist in the project to the database	Adiciona ao banco de dados as peças que existem apenas no projeto
 Adds the identifiers used on pages and in device tags	Adiciona os identificadores usados nas páginas e nos identificadores de dispositivo
+Adds the planned devices of the macro to the segment; a tag the segment has is left out	Adiciona os dispositivos planejados da macro ao segmento; uma identificação que o segmento já tem é omitida
 Adds the project files and archives of a folder and its subfolders	Adiciona os arquivos de projeto e arquivos compactados de uma pasta e de suas subpastas
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Adiciona os espaços de trabalho de um arquivo exportado neste ou em outro computador; um nome em uso recebe um número
 Adds up the prices per currency in the total row below the last row of the report	Soma os preços por moeda na linha de total abaixo da última linha do relatório
@@ -543,6 +545,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Clique na sua posição na planta de situação
 Click where the air-termination rods go on the roofs in the site plan	Clique na planta de situação onde vão os captores tipo haste nos telhados
 Click where the earth rods go in the site plan	Clique na planta de situação onde vão as hastes de aterramento
+Click where the macro {} goes	Clique onde a macro {} deve ficar
 Click where the middle of a freestanding PV array goes in the site plan	Clique na planta de situação onde fica o centro de um arranjo FV no solo
 Click where the middle of a freestanding PV array goes · Esc: stop	Clique onde fica o centro de um arranjo FV no solo · Esc: parar
 Click where the reference point is	Clique onde está o ponto de referência
@@ -727,6 +730,7 @@ DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	
 DWG import failed: {}	Falha na importação DWG: {}
 DWG imported as page {}: {} drawing elements, {} texts	DWG importado como página {}: {} elementos de desenho, {} textos
 DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG importado como página {}: {} elementos de desenho, {} textos (não importado: {})
+DXF / DWG…	DXF / DWG…
 DXF import failed: {}	Falha na importação do DXF: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF importado como página {}: {} elementos de desenho, {} textos
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importado como página {}: {} elementos de desenho, {} textos (não importado: {})
@@ -1023,6 +1027,7 @@ Every change of the assistant is an undo step of its own	Cada alteração do ass
 Every command of the editor and of the plugins by name	Todos os comandos do editor e dos plug-ins pelo nome
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Cada conexão recebe um número para todos os seus fios; os dois lados de um borne são conexões separadas.
 Every item of the scope that meets the conditions must meet the requirement.	Todo item do escopo que atende às condições deve atender ao requisito.
+Every library item that can be judged is used.	Todos os itens de biblioteca que podem ser avaliados são usados.
 Every project without a value of its own takes this one	Todo projeto sem valor próprio usa este
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Cada início começa sem projeto: projetos recentes, os projetos de demonstração e de exemplo e o tutorial
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Cada ferramenta é um painel: arraste sua guia ao lado da página, para os navegadores ou para fora como janela.
@@ -1100,6 +1105,7 @@ Find a command ({})	Localizar um comando ({})
 Find a command…	Localizar um comando…
 Find and replace in the whole project	Localizar e substituir em todo o projeto
 Find results	Resultados da pesquisa
+Find unused library items	Localizar itens de biblioteca não usados
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Localiza os itens do Vault das peças do projeto pelo número do item ou pela propriedade Part Number e mostra as alterações de ID do item, revisão e estado do ciclo de vida para revisão
 Find…	Localizar…
 Fine	Fina
@@ -1110,6 +1116,7 @@ First of the list	Primeira da lista
 First row	Primeira linha
 First value	Primeiro valor
 Fit all plastic covers	Montar todas as tampas plásticas
+Fit into the drawing area	Ajustar à área de desenho
 Fit level	Ajustar nível
 Fit page	Ajustar página
 Fits {}	Compatível com {}
@@ -1175,7 +1182,6 @@ From – to	De – até
 From: {}	De: {}
 Full screen	Ecrã inteiro
 Fullest stretch	Trecho mais cheio
-Function definitions	Definições de função
 Function properties	Propriedades da função
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Texto de função das funções nesta coluna que não têm um próprio (lista de dispositivos, diagramas de bornes, plugues e CLP)
 Function texts	Textos de função
@@ -1384,6 +1390,7 @@ Insert a group of items (anchored items go to their place, the others where you 
 Insert as report page	Inserir como página de relatório
 Insert center	Central de inserção
 Insert edited subproject…	Inserir subprojeto editado…
+Insert macro	Inserir macro
 Insert mounting layout page	Inserir página de layout de montagem
 Insert page	Inserir página
 Insert placeholder…	Inserir espaço reservado…
@@ -1473,6 +1480,7 @@ Labeling scheme	Esquema de etiquetagem
 Landscape	Paisagem
 Large dot	Ponto grande
 Larger texts and buttons for a touch screen at the workbench	Textos e botões maiores para uma tela sensível ao toque na bancada
+Larger than the drawing area of the page ({} x {} mm)	Maior que a área de desenho da página ({} x {} mm)
 Largest	Maior
 Largest mesh	Maior malha
 Last released revision	Última revisão liberada
@@ -1695,6 +1703,7 @@ Moves forward	Avança
 Moves to the top level as page {}	Vai para o nível superior como página {}
 Moves to {} as page {}	Vai para {} como página {}
 Moving	Mover
+Multi-line	Multifilar
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Símbolos de potência multifilares e condutores para os símbolos unifilares da página atual, em uma nova página
 Multiple copy	Cópia múltipla
 Multiple copy…	Cópia múltipla…
@@ -1896,6 +1905,7 @@ Not this time	Agora não
 Not working	Sem funcionar
 Nothing exchanged yet.	Nada foi trocado ainda.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Nada mudou ainda. Acione um dispositivo ou use Alt+clique em um fio ou símbolo da página para acompanhar sua tensão ou corrente.
+Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Nada no projeto se refere a estes itens, mas eles são usados manualmente ou substituem um item integrado.
 Nothing is measured here	Nada é medido aqui
 Nothing left in this list.	Não resta nada nesta lista.
 Nothing to show	Nada a exibir
@@ -2199,7 +2209,6 @@ Play	Executar
 Plot boundary	Limite do terreno
 Plot boundary drawn: {} m²	Limite do terreno desenhado: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Limite do terreno desenhado: {} m²; fora dele: {}
-Plot frames	Molduras de plotagem
 Plot, {}	Terreno, {}
 Plug in card	Inserir cartão
 Plugin commands	Comandos de plug-in
@@ -2392,6 +2401,7 @@ Remove unused entries	Remover entradas não usadas
 Remove unused project parts	Remover peças do projeto não usadas
 Remove {}	Remover {}
 Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Remover {} do navegador? A cópia guardada ali é excluída com as alterações feitas nela; isso não pode ser desfeito.
+Remove {} library items	Remover {} itens de biblioteca
 Remove {} old marks	Remover {} marcas antigas
 Removes the definitions no page or device uses	Remove as definições que nenhuma página ou dispositivo usa
 Removes the list of this kind: its items are looked up in the project's list again	Remove a lista deste tipo: seus itens voltam a ser procurados na lista do projeto
@@ -2443,10 +2453,11 @@ Report blocks start new pages for every value of this column	Os blocos de relat�
 Report blocks updated: {} pages	Blocos de relatório atualizados: {} páginas
 Report blocks…	Blocos de relatório…
 Report designer	Designer de relatórios
-Report forms	Formulários de relatório
 Report name (page heading)	Nome do relatório (título da página)
 Report with all harness wires	Relatório com todos os fios do chicote
 Representation	Representação
+Representation {} added to macro {}	Representação {} adicionada à macro {}
+Representation {} of macro {} replaced	Representação {} da macro {} substituída
 Requester	Solicitante
 Required in the surroundings	Exigido no entorno
 Reservation	Reserva
@@ -2654,6 +2665,7 @@ Select a placement scheme. A scheme places properties beside symbols; symbols us
 Select a project in the list	Selecione um projeto na lista
 Select a report block.	Selecione um bloco de relatório.
 Select a request.	Selecione uma solicitação.
+Select a segment in the pre-planning pane	Selecione um segmento no painel de pré-planejamento
 Select a segment.	Selecione um segmento.
 Select a wire in the list or in the 3D view.	Selecione um fio na lista ou na vista 3D.
 Select all	Selecionar tudo
@@ -2695,6 +2707,7 @@ Settings scheme	Esquema de configurações
 Settings scheme (JSON)	Esquema de configurações (JSON)
 Settings taken over: {}	Configurações adotadas: {}
 Settings…	Configurações…
+Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Há várias janelas sob o ponteiro: clique naquela em que os objetos devem ser soltos e arraste-os novamente.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Há várias janelas sob o ponteiro: clique naquela em que a página deve ser solta e arraste a página novamente.
 Shade every second row	Sombrear uma linha a cada duas
 Shafts	Shafts
@@ -2941,6 +2954,7 @@ Table import failed: {}	Falha na importação da tabela: {}
 Tablet mode	Modo tablet
 Tag field	Campo de identificador
 Tag placed by hand	Identificador posicionado manualmente
+Take multi-line from the open page	Usar multifilar da página aberta
 Take off all plastic covers	Retirar todas as tampas plásticas
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Retirar as tampas plásticas de todos os campos das grades de campos de cada invólucro: os quadros, os trilhos e a fiação atrás deles ficam visíveis; de novo para colocar todas
 Take out a subproject	Retirar um subprojeto
@@ -2952,8 +2966,11 @@ Take over cut lengths	Adotar comprimentos de corte
 Take over selected ({})	Aplicar selecionados ({})
 Take over {} changes	Adotar {} alterações
 Take page out of its option	Retirar a página de sua opção
+Take pre-planning from the selected segment	Usar pré-planejamento do segmento selecionado
 Take selection out of its option	Retirar a seleção de sua opção
+Take single-line from the open page	Usar unifilar da página aberta
 Take the acceptance back	Desfazer a aceitação
+Take the panel layout from the open mounting layout	Usar o layout do painel do leiaute de montagem aberto
 Take the room out of the building; it stays where it stands	Retirar a sala do edifício; ela fica onde está
 Taken into the drawing: drawn faded	Aplicado no desenho: exibido esmaecido
 Takes over the layers of a settings scheme, e.g. exported from another project	Adota as camadas de um esquema de configurações, por exemplo, exportado de outro projeto
@@ -3187,6 +3204,7 @@ The second fault is checked at the line-to-earth voltage	A segunda falta é veri
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	O dispositivo selecionado é destacado em todas as páginas: uma bobina com todos os seus contatos, as demais funções do dispositivo
 The selected devices side by side on the selected rail, from its left end	Os dispositivos selecionados lado a lado no trilho selecionado, a partir de sua extremidade esquerda
 The selected symbol as DXF drawing	O símbolo selecionado como desenho DXF
+The selection, or the whole page when nothing is selected	A seleção, ou a página inteira quando nada está selecionado
 The service answered with an error ({}): {}	O serviço respondeu com um erro ({}): {}
 The service answered with an error: {}	O serviço respondeu com um erro: {}
 The service cannot be reached: {}	Não é possível acessar o serviço: {}
@@ -3271,7 +3289,6 @@ Timing diagram (SVG)	Diagrama de tempo (SVG)
 Title	Título
 Title block by page type	Selo por tipo de página
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Selo das páginas com esta moldura que não escolhem nenhum, p. ex. um mais estreito para A4 retrato
-Title blocks	Selos
 Title blocks, plot frames and page templates	Selos, molduras de plotagem e modelos de página
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Selos, esquemas de relatório e molduras compartilhados por todos os projetos no servidor de peças (Peças › Servidor de peças)
 Title or standard, e.g. VDE 0100-600	Título ou norma, p. ex. VDE 0100-600
@@ -3780,6 +3797,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} items deleted	{} itens excluídos
 {} items selected	{} itens selecionados
 {} items, {} %	{} itens, {} %
+{} library items removed	{} itens de biblioteca removidos
 {} links created, {} function texts copied	{} vínculos criados, {} textos de função copiados
 {} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm, uma luminária de emergência: apagada enquanto há rede elétrica
@@ -3860,6 +3878,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} rows of tables of {} × {} = {}, {}	{} fileiras de mesas de {} × {} = {}, {}
 {} segments created, {} devices added, {} updated	{} segmentos criados, {} dispositivos adicionados, {} atualizados
 {} stations, {} bus systems, {} cards assigned, {} addresses changed, {} connections, {} cables	{} estações, {} sistemas de barramento, {} cartões atribuídos, {} endereços alterados, {} conexões, {} cabos
+{} stay because their use cannot be judged	{} permanecem porque seu uso não pode ser avaliado
 {} stopped with an error: {}	{} parou com um erro: {}
 {} structure identifiers added	{} identificadores de estrutura adicionados
 {} symbols added, {} replaced	{} símbolos adicionados, {} substituídos

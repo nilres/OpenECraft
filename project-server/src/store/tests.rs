@@ -33,7 +33,7 @@ fn create_save_and_reload() {
     assert_eq!(entry.project.info.name, "Plant (changed)");
     // The folder of the project is a normal split project.
     let index = dir.join("Plant 1").join("Plant 1.oecp");
-    assert_eq!(folder::open(&index).unwrap().0.info.name, "Plant (changed)");
+    assert_eq!(FolderStore::open(&index).unwrap().load().unwrap().project.info.name, "Plant (changed)");
     assert!(dir.join("Plant 1").join("pages").is_dir());
     assert!(!dir.join("Plant 1.oec").exists());
 
@@ -301,5 +301,31 @@ fn the_folders_are_kept_and_a_deleted_project_leaves_them() {
     assert_eq!(reloaded.folders().list(), ["Customers", "Customers/Customer A"]);
     assert_eq!(reloaded.folders().of("Plant 1"), "Customers/Customer A");
     assert!(!reloaded.folders().projects.contains_key("Plant 2"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_last_saves_are_told_with_their_user_after_a_restart_too() {
+    use openecraft_core::collab::Target;
+    let dir = temp_dir("saves");
+    let mut store = Store::open(&dir).unwrap();
+    store.create("p", Project::default(), "anna", 100, None).unwrap();
+    assert!(store.get("p").unwrap().saves.is_empty());
+    let change = |store: &mut Store, user: &str, name: String| {
+        let mut prj = store.get("p").unwrap().project.clone();
+        prj.info.name = name;
+        store.save("p", prj, user, 200).unwrap()
+    };
+    let revision = change(&mut store, "ben", "changed".into());
+    // The same content is no save.
+    assert_eq!(change(&mut store, "eve", "changed".into()), revision);
+    let store = Store::open(&dir).unwrap();
+    assert_eq!(store.get("p").unwrap().saves, [Saved { revision, user: "ben".into(), at: 200, targets: vec![Target::Project] }]);
+    let mut store = store;
+    for i in 0..KEPT_SAVES {
+        change(&mut store, "ben", format!("v{i}"));
+    }
+    let entry = store.get("p").unwrap();
+    assert_eq!((entry.saves.len(), entry.saves.last().unwrap().revision), (KEPT_SAVES, entry.revision));
     let _ = std::fs::remove_dir_all(&dir);
 }

@@ -62,6 +62,7 @@
 3D view in new window	在新窗口中显示 3D 视图
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = 尚未在原理图中
+A DXF or DWG drawing as graphics on the open page, at the scale you choose	以图形形式放在打开页面上的 DXF 或 DWG 图纸，按所选比例
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	放在图纸下方的其他专业的 DXF 或 DWG：与其文件关联，保存为嵌入副本，按其原点放置
 A box that shades the light and reflects it	一个遮挡并反射光线的长方体
 A bug report takes along what the import knows about the file; the file itself is not sent.	错误报告会附上导入时获知的文件信息；文件本身不会发送。
@@ -181,6 +182,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	在本地部件数据库中添加新部件并更新现有部件
 Adds parts that only exist in the project to the database	将仅存在于项目中的部件添加到数据库
 Adds the identifiers used on pages and in device tags	添加页和设备标识符中使用的标识符
+Adds the planned devices of the macro to the segment; a tag the segment has is left out	将宏的计划设备添加到区段；区段已有的标识符将被省略
 Adds the project files and archives of a folder and its subfolders	添加文件夹及其子文件夹中的项目文件和归档
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	添加在本机或其他计算机上导出的文件中的工作区；已使用的名称会加上编号
 Adds up the prices per currency in the total row below the last row of the report	在报表最后一行下方的合计行中按币种汇总价格
@@ -529,6 +531,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	在总平面图中单击其位置
 Click where the air-termination rods go on the roofs in the site plan	在总平面图中单击接闪杆在屋顶上的位置
 Click where the earth rods go in the site plan	在总平面图中单击垂直接地极的位置
+Click where the macro {} goes	单击宏 {} 的放置位置
 Click where the middle of a freestanding PV array goes in the site plan	在总平面图中单击地面光伏阵列中心所在的位置
 Click where the middle of a freestanding PV array goes · Esc: stop	单击地面光伏阵列中心所在的位置 · Esc：结束
 Click where the reference point is	单击参考点所在位置
@@ -706,6 +709,7 @@ DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	
 DWG import failed: {}	DWG 导入失败：{}
 DWG imported as page {}: {} drawing elements, {} texts	已将 DWG 导入为页 {}：{} 个图形元素，{} 个文本
 DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	已将 DWG 导入为页 {}：{} 个图形元素，{} 个文本（未导入：{}）
+DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF 导入失败：{}
 DXF imported as page {}: {} drawing elements, {} texts	已将 DXF 导入为页 {}：{} 个图形元素，{} 个文本
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	已将 DXF 导入为页 {}：{} 个图形元素，{} 个文本（未导入：{}）
@@ -994,6 +998,7 @@ Every change of the assistant is an undo step of its own	助手的每次更改�
 Every command of the editor and of the plugins by name	按名称查找编辑器和插件的所有命令
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	每个连接的所有导线使用同一个编号；端子的两侧是独立的连接。
 Every item of the scope that meets the conditions must meet the requirement.	范围内满足条件的每个元素都必须满足要求。
+Every library item that can be judged is used.	所有可判断的库项目都在使用。
 Every project without a value of its own takes this one	每个没有自己值的项目都采用此值
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	每次启动时不打开项目：最近的项目、演示和示例项目以及教程
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	每个工具都是一个窗格：将其选项卡拖到页面旁、导航器中或作为窗口拖出。
@@ -1069,6 +1074,7 @@ Find a command ({})	查找命令 ({})
 Find a command…	查找命令…
 Find and replace in the whole project	在整个项目中查找和替换
 Find results	查找结果
+Find unused library items	查找未使用的库项目
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	按项编号或 Part Number 属性查找项目部件对应的 Vault 项，并显示物料 ID、修订和生命周期状态的更改以供审阅
 Find…	查找…
 Finish a wire, polyline, polygon or wall	完成导线、多段线、多边形或墙
@@ -1078,6 +1084,7 @@ First of the list	列表中的第一个
 First row	第一行
 First value	第一个值
 Fit all plastic covers	安装所有塑料盖板
+Fit into the drawing area	适合绘图区域
 Fit level	适应楼层
 Fit page	适合页面
 Fits {}	适配 {}
@@ -1141,7 +1148,6 @@ From – to	从 – 到
 From: {}	来自：{}
 Full screen	全屏
 Fullest stretch	最满段
-Function definitions	功能定义
 Function properties	功能属性
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	此列中没有自身功能文本的功能所使用的功能文本（设备列表、端子图、插头图和 PLC 图）
 Function texts	功能文本
@@ -1347,6 +1353,7 @@ Insert a group of items (anchored items go to their place, the others where you 
 Insert as report page	作为报表页插入
 Insert center	插入中心
 Insert edited subproject…	插入已编辑的子项目…
+Insert macro	插入宏
 Insert mounting layout page	插入安装布局页
 Insert page	插入页
 Insert placeholder…	插入占位符…
@@ -1430,6 +1437,7 @@ Labeling scheme	标记方案
 Landscape	横向
 Large dot	大圆点
 Larger texts and buttons for a touch screen at the workbench	为工作台触摸屏提供更大的文字和按钮
+Larger than the drawing area of the page ({} x {} mm)	大于页面的绘图区域（{} x {} mm）
 Largest	最大值
 Largest mesh	最大网格
 Last released revision	最后发布的修订
@@ -1648,6 +1656,7 @@ Moves forward	前进
 Moves to the top level as page {}	移到最上层，成为页 {}
 Moves to {} as page {}	移到 {}，成为页 {}
 Moving	移动
+Multi-line	多线
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	为当前页的单线符号生成多线动力符号和导线，放在新页上
 Multiple copy	多重复制
 Multiple copy…	多重复制…
@@ -1838,6 +1847,7 @@ Not this time	这次不安装
 Not working	未工作
 Nothing exchanged yet.	尚未进行任何交换。
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	尚无任何变化。操作一个设备，或在页上的导线或符号上按 Alt+单击，以跟踪其电压或电流。
+Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	项目中没有任何内容引用这些项目，但它们由人工使用或替换了内置项目。
 Nothing is measured here	此处没有测量内容
 Nothing left in this list.	此列表中没有剩余项。
 Nothing to show	无可显示内容
@@ -2133,7 +2143,6 @@ Play	运行
 Plot boundary	场地边界
 Plot boundary drawn: {} m²	已绘制场地边界：{} m²
 Plot boundary drawn: {} m²; outside it: {}	已绘制场地边界：{} m²；其外：{}
-Plot frames	图框
 Plot, {}	场地，{}
 Plug in card	插入卡件
 Plugin commands	插件命令
@@ -2315,6 +2324,7 @@ Remove unused	移除未使用的
 Remove unused entries	移除未使用的条目
 Remove unused project parts	移除未使用的项目部件
 Remove {}	删除 {}
+Remove {} library items	删除 {} 个库项目
 Remove {} old marks	移除 {} 个旧标记
 Removes the definitions no page or device uses	移除没有页或设备使用的定义
 Removes the list of this kind: its items are looked up in the project's list again	删除此类型的列表：其项重新在项目的列表中查找
@@ -2363,10 +2373,11 @@ Report blocks start new pages for every value of this column	报表块为此列�
 Report blocks updated: {} pages	已更新报表块：{} 页
 Report blocks…	报表块…
 Report designer	报表设计器
-Report forms	报表表单
 Report name (page heading)	报表名称（页标题）
 Report with all harness wires	包含所有线束导线的报表
 Representation	表示方式
+Representation {} added to macro {}	已将表示 {} 添加到宏 {}
+Representation {} of macro {} replaced	已替换宏 {1} 的表示 {0}
 Requester	请求人
 Required in the surroundings	周边要求
 Reservation	预留
@@ -2569,6 +2580,7 @@ Select a placement scheme. A scheme places properties beside symbols; symbols us
 Select a project in the list	请在列表中选择一个项目
 Select a report block.	选择一个报表块。
 Select a request.	选择一个请求。
+Select a segment in the pre-planning pane	在预规划窗格中选择一个区段
 Select a segment.	请选择规划段。
 Select a wire in the list or in the 3D view.	在列表或 3D 视图中选择一条导线。
 Select all	全选
@@ -2609,6 +2621,7 @@ Settings scheme	设置方案
 Settings scheme (JSON)	设置方案 (JSON)
 Settings taken over: {}	已采用设置：{}
 Settings…	设置…
+Several windows lie under the pointer: click the one to drop the objects into and drag them again.	指针下有多个窗口：请单击要放入对象的窗口，然后再次拖动对象。
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	指针下有多个窗口：请单击要放入该页的窗口，然后再次拖动该页。
 Shade every second row	隔行加底色
 Share of the capacity kept free for later additions	为日后扩展保留的容量比例
@@ -2846,6 +2859,7 @@ Table import failed: {}	表格导入失败：{}
 Tablet mode	平板模式
 Tag field	标识符字段
 Tag placed by hand	手动放置的标识符
+Take multi-line from the open page	从打开的页面获取多线
 Take off all plastic covers	拆下所有塑料盖板
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	拆下每个机柜区域网格中所有面板的塑料盖板：可以看到框架、导轨及其后面的接线；再次点击可全部装上
 Take out a subproject	移出子项目
@@ -2857,8 +2871,11 @@ Take over cut lengths	采用下料长度
 Take over selected ({})	采用所选项（{}）
 Take over {} changes	采用 {} 处更改
 Take page out of its option	将页从其选项中移出
+Take pre-planning from the selected segment	从所选区段获取预规划
 Take selection out of its option	将所选内容从其选项中移出
+Take single-line from the open page	从打开的页面获取单线
 Take the acceptance back	撤销接受
+Take the panel layout from the open mounting layout	从打开的安装布局获取柜体布局
 Take the room out of the building; it stays where it stands	将房间移出建筑物，位置不变
 Taken into the drawing: drawn faded	已采用到图纸中：淡化显示
 Takes over the layers of a settings scheme, e.g. exported from another project	采用设置方案中的图层，例如从其他项目导出的方案
@@ -3080,6 +3097,7 @@ The rooms with the illuminance and uniformity asked for and reached; a click sho
 The second fault is checked at the line-to-earth voltage	二次故障按相对地电压进行检查
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	所选设备在所有页面上突出显示：线圈及其所有触点，以及设备的其他功能
 The selected devices side by side on the selected rail, from its left end	将所选设备从所选导轨的左端开始并排放置
+The selection, or the whole page when nothing is selected	所选内容，未选择任何内容时为整个页面
 The service answered with an error ({}): {}	服务返回错误（{}）：{}
 The service answered with an error: {}	服务返回错误：{}
 The service cannot be reached: {}	无法访问服务：{}
@@ -3164,7 +3182,6 @@ Timing diagram (SVG)	时序图 (SVG)
 Title	标题
 Title block by page type	按页类型的标题栏
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	使用此图框且未选择标题栏的页的标题栏，例如 A4 纵向用较小的标题栏
-Title blocks	标题栏
 Title blocks, plot frames and page templates	标题栏、图框和页模板
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	零件服务器上所有项目共享的标题栏、报表方案和图框（零件 › 零件服务器）
 Title or standard, e.g. VDE 0100-600	标题或标准，例如 VDE 0100-600
@@ -3655,6 +3672,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} items deleted	已删除 {} 个项目
 {} items selected	已选择 {} 个元素
 {} items, {} %	{} 个元素，{} %
+{} library items removed	已删除 {} 个库项目
 {} links created, {} function texts copied	已创建 {} 个关联，已复制 {} 个功能文本
 {} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm，应急灯具：市电正常时不亮
@@ -3733,6 +3751,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} rows of tables of {} × {} = {}, {}	{} 排支架，{} × {} = {}，{}
 {} segments created, {} devices added, {} updated	已创建 {} 个规划段，添加 {} 个设备，更新 {} 个
 {} stations, {} bus systems, {} cards assigned, {} addresses changed, {} connections, {} cables	{} 个站，{} 个总线系统，已分配 {} 个卡件，已更改 {} 个地址，{} 个连接，{} 根电缆
+{} stay because their use cannot be judged	{} 个保留，因为无法判断其使用情况
 {} structure identifiers added	已添加 {} 个结构标识符
 {} symbols added, {} replaced	已添加 {} 个符号，已替换 {} 个
 {} symbols and {} wires generated on page {}	已在页 {2} 上生成 {0} 个符号和 {1} 条导线

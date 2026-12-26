@@ -62,6 +62,7 @@
 3D view in new window	3D pohled v novém okně
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = zatím není ve schématu
+A DXF or DWG drawing as graphics on the open page, at the scale you choose	Výkres DXF nebo DWG jako grafika na otevřené stránce, ve zvoleném měřítku
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Soubor DXF nebo DWG jiné profese pod výkresem: propojený se svým souborem, uložený jako vložená kopie, umístěný podle svého původu
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Deska navržená v KiCadu jako box zařízení s připojovacím bodem pro každý pin jejích konektorů, podle jejího seznamu sítí
 A box that shades the light and reflects it	Kvádr, který stíní světlo a odráží je
@@ -183,6 +184,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Přidá nové artikly a aktualizuje existující v místní databázi artiklů
 Adds parts that only exist in the project to the database	Přidá do databáze artikly, které existují jen v projektu
 Adds the identifiers used on pages and in device tags	Přidá identifikátory použité na stránkách a v označeních přístrojů
+Adds the planned devices of the macro to the segment; a tag the segment has is left out	Přidá do segmentu plánovaná zařízení makra; označení, které segment už má, se vynechá
 Adds the project files and archives of a folder and its subfolders	Přidá projektové soubory a archivy složky a jejích podsložek
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Přidá pracovní prostory ze souboru exportovaného na tomto nebo jiném počítači; použitý název dostane číslo
 Adds up the prices per currency in the total row below the last row of the report	Sečte ceny podle měny v řádku součtu pod posledním řádkem sestavy
@@ -543,6 +545,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Klikněte na jeho místo v situačním plánu
 Click where the air-termination rods go on the roofs in the site plan	Klikněte v situačním plánu, kde stojí jímací tyče na střechách
 Click where the earth rods go in the site plan	Klikněte v situačním plánu, kde jsou tyčové zemniče
+Click where the macro {} goes	Klikněte, kam patří makro {}
 Click where the middle of a freestanding PV array goes in the site plan	Klikněte v situačním plánu, kde je střed pozemního FV pole
 Click where the middle of a freestanding PV array goes · Esc: stop	Klikněte, kde je střed pozemního FV pole · Esc: konec
 Click where the reference point is	Klikněte tam, kde leží referenční bod
@@ -727,6 +730,7 @@ DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	
 DWG import failed: {}	Import DWG selhal: {}
 DWG imported as page {}: {} drawing elements, {} texts	DWG importován jako stránka {}: prvky výkresu {}, texty {}
 DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG importován jako stránka {}: prvky výkresu {}, texty {} (neimportováno: {})
+DXF / DWG…	DXF / DWG…
 DXF import failed: {}	Import DXF se nezdařil: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF importováno jako stránka {}: prvky výkresu: {}, texty: {}
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importováno jako stránka {}: prvky výkresu: {}, texty: {} (neimportováno: {})
@@ -1023,6 +1027,7 @@ Every change of the assistant is an undo step of its own	Každá změna asistent
 Every command of the editor and of the plugins by name	Každý příkaz editoru a pluginů podle názvu
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Každé spojení dostane jedno číslo pro všechny své vodiče; obě strany svorky jsou samostatná spojení.
 Every item of the scope that meets the conditions must meet the requirement.	Každý prvek rozsahu, který splňuje podmínky, musí splňovat požadavek.
+Every library item that can be judged is used.	Každá položka knihovny, kterou lze posoudit, se používá.
 Every project without a value of its own takes this one	Každý projekt bez vlastní hodnoty převezme tuto
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Každé spuštění začíná bez projektu: poslední projekty, demonstrační a ukázkové projekty a výukový kurz
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Každý nástroj je panel: přetáhněte jeho kartu vedle stránky, k navigátorům nebo ven jako okno.
@@ -1100,6 +1105,7 @@ Find a command ({})	Najít příkaz ({})
 Find a command…	Najít příkaz…
 Find and replace in the whole project	Najít a nahradit v celém projektu
 Find results	Výsledky hledání
+Find unused library items	Najít nepoužívané položky knihovny
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Najde položky Vault artiklů projektu podle čísla položky nebo vlastnosti Part Number a zobrazí změny ID položky, revize a stavu životního cyklu ke kontrole
 Find…	Najít…
 Fine	Jemná
@@ -1110,6 +1116,7 @@ First of the list	První ze seznamu
 First row	První řádek
 First value	První hodnota
 Fit all plastic covers	Nasadit všechny plastové kryty
+Fit into the drawing area	Přizpůsobit kreslicí ploše
 Fit level	Přizpůsobit podlaží
 Fit page	Přizpůsobit stránku
 Fits {}	Hodí se k {}
@@ -1175,7 +1182,6 @@ From – to	Od – do
 From: {}	Z: {}
 Full screen	Celá obrazovka
 Fullest stretch	Nejplnější úsek
-Function definitions	Definice funkcí
 Function properties	Vlastnosti funkce
 Function text of the functions in this column that have none of their own (device list, terminal, plug and PLC diagrams)	Text funkce pro funkce v tomto sloupci, které nemají vlastní (seznam přístrojů, schémata svorek, konektorů a PLC)
 Function texts	Texty funkcí
@@ -1384,6 +1390,7 @@ Insert a group of items (anchored items go to their place, the others where you 
 Insert as report page	Vložit jako stránku výkazu
 Insert center	Centrum vkládání
 Insert edited subproject…	Vložit upravený podprojekt…
+Insert macro	Vložit makro
 Insert mounting layout page	Vložit stránku montážního plánu
 Insert page	Vložit stránku
 Insert placeholder…	Vložit zástupný symbol…
@@ -1473,6 +1480,7 @@ Labeling scheme	Schéma popisování
 Landscape	Na šířku
 Large dot	Velká tečka
 Larger texts and buttons for a touch screen at the workbench	Větší texty a tlačítka pro dotykovou obrazovku u pracovního stolu
+Larger than the drawing area of the page ({} x {} mm)	Větší než kreslicí plocha stránky ({} x {} mm)
 Largest	Největší
 Largest mesh	Největší oko
 Last released revision	Poslední uvolněná revize
@@ -1695,6 +1703,7 @@ Moves forward	Pohybuje se vpřed
 Moves to the top level as page {}	Přejde na nejvyšší úroveň jako stránka {}
 Moves to {} as page {}	Přejde do {} jako stránka {}
 Moving	Přesouvání
+Multi-line	Vícepólové
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Vícepólové silové symboly a vodiče pro jednopólové symboly aktuální stránky na nové stránce
 Multiple copy	Vícenásobná kopie
 Multiple copy…	Vícenásobná kopie…
@@ -1896,6 +1905,7 @@ Not this time	Tentokrát ne
 Not working	Nepracuje
 Nothing exchanged yet.	Zatím nebylo nic vyměněno.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Zatím se nic nezměnilo. Ovládejte přístroj nebo klikněte s klávesou Alt na vodič či symbol na stránce a sledujte jeho napětí nebo proud.
+Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Nic v projektu na tyto položky neodkazuje, ale používají se ručně nebo nahrazují vestavěnou položku.
 Nothing is measured here	Zde se nic neměří
 Nothing left in this list.	V tomto seznamu nic nezbývá.
 Nothing to show	Nic k zobrazení
@@ -2199,7 +2209,6 @@ Play	Přehrát
 Plot boundary	Hranice pozemku
 Plot boundary drawn: {} m²	Hranice pozemku nakreslena: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Hranice pozemku nakreslena: {} m²; mimo ni: {}
-Plot frames	Rámečky výkresů
 Plot, {}	Pozemek, {}
 Plug in card	Zasunout kartu
 Plugin commands	Příkazy pluginů
@@ -2392,6 +2401,7 @@ Remove unused entries	Odebrat nepoužívané položky
 Remove unused project parts	Odebrat nepoužité artikly projektu
 Remove {}	Odebrat: {}
 Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Odebrat {} z prohlížeče? Kopie uložená v prohlížeči se odstraní i se změnami, které v ní byly provedeny; nelze to vrátit zpět.
+Remove {} library items	Odebrat položky knihovny: {}
 Remove {} old marks	Odebrat staré značky ({})
 Removes the definitions no page or device uses	Odebere definice, které nepoužívá žádná stránka ani přístroj
 Removes the list of this kind: its items are looked up in the project's list again	Odebere seznam tohoto druhu: jeho položky se znovu hledají v seznamu projektu
@@ -2443,10 +2453,11 @@ Report blocks start new pages for every value of this column	Bloky výkazů zač
 Report blocks updated: {} pages	Bloky výkazů aktualizovány: stránky: {}
 Report blocks…	Bloky výkazů…
 Report designer	Návrhář výkazů
-Report forms	Formuláře výkazů
 Report name (page heading)	Název výkazu (nadpis stránky)
 Report with all harness wires	Výkaz se všemi vodiči kabelového svazku
 Representation	Zobrazení
+Representation {} added to macro {}	Reprezentace {} přidána do makra {}
+Representation {} of macro {} replaced	Reprezentace {} makra {} nahrazena
 Requester	Žadatel
 Required in the surroundings	Požadováno v okolí
 Reservation	Rezervace
@@ -2654,6 +2665,7 @@ Select a placement scheme. A scheme places properties beside symbols; symbols us
 Select a project in the list	Vyberte projekt v seznamu
 Select a report block.	Vyberte blok výkazů.
 Select a request.	Vyberte požadavek.
+Select a segment in the pre-planning pane	Vyberte segment v panelu předběžného plánování
 Select a segment.	Vyberte segment.
 Select a wire in the list or in the 3D view.	Vyberte vodič v seznamu nebo ve 3D pohledu.
 Select all	Vybrat vše
@@ -2695,6 +2707,7 @@ Settings scheme	Schéma nastavení
 Settings scheme (JSON)	Schéma nastavení (JSON)
 Settings taken over: {}	Nastavení převzata: {}
 Settings…	Nastavení…
+Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Pod ukazatelem leží několik oken: klikněte na to, do kterého chcete objekty pustit, a přetáhněte je znovu.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Pod ukazatelem leží několik oken: klikněte na to, do kterého chcete stránku pustit, a přetáhněte stránku znovu.
 Shade every second row	Stínovat každý druhý řádek
 Shafts	Šachty
@@ -2941,6 +2954,7 @@ Table import failed: {}	Import tabulky se nezdařil: {}
 Tablet mode	Režim tabletu
 Tag field	Pole označení
 Tag placed by hand	Označení umístěno ručně
+Take multi-line from the open page	Převzít vícepólové z otevřené stránky
 Take off all plastic covers	Sejmout všechny plastové kryty
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Sejmout plastové kryty všech polí rastrů polí každé skříně: jsou vidět rámy, lišty a zapojení za nimi; znovu pro nasazení všech
 Take out a subproject	Vyčlenit podprojekt
@@ -2952,8 +2966,11 @@ Take over cut lengths	Převzít délky řezu
 Take over selected ({})	Převzít vybrané ({})
 Take over {} changes	Převzít změny ({})
 Take page out of its option	Vyjmout stránku z její volby
+Take pre-planning from the selected segment	Převzít předběžné plánování z vybraného segmentu
 Take selection out of its option	Vyjmout výběr z jeho volby
+Take single-line from the open page	Převzít jednopólové z otevřené stránky
 Take the acceptance back	Vrátit přijetí zpět
+Take the panel layout from the open mounting layout	Převzít rozvržení rozvaděče z otevřeného montážního plánu
 Take the room out of the building; it stays where it stands	Vyjmout místnost z budovy; zůstane, kde stojí
 Taken into the drawing: drawn faded	Převzato do výkresu: zobrazeno vybledle
 Takes over the layers of a settings scheme, e.g. exported from another project	Převezme vrstvy ze schématu nastavení, např. exportovaného z jiného projektu
@@ -3187,6 +3204,7 @@ The second fault is checked at the line-to-earth voltage	Druhá porucha se kontr
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Vybraný přístroj se zvýrazní na všech stránkách: cívka se všemi svými kontakty, ostatní funkce přístroje
 The selected devices side by side on the selected rail, from its left end	Vybrané přístroje vedle sebe na vybrané liště, od jejího levého konce
 The selected symbol as DXF drawing	Vybraný symbol jako výkres DXF
+The selection, or the whole page when nothing is selected	Výběr, nebo celá stránka, když není nic vybráno
 The service answered with an error ({}): {}	Služba odpověděla chybou ({}): {}
 The service answered with an error: {}	Služba odpověděla chybou: {}
 The service cannot be reached: {}	Služba není dostupná: {}
@@ -3271,7 +3289,6 @@ Timing diagram (SVG)	Časový diagram (SVG)
 Title	Název
 Title block by page type	Razítko podle typu stránky
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Razítko stránek s tímto rámečkem, které žádné nevybírají, např. užší pro A4 na výšku
-Title blocks	Rohová razítka
 Title blocks, plot frames and page templates	Rohová razítka, rámečky výkresů a šablony stránek
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Razítka, schémata sestav a rámečky sdílené všemi projekty na serveru dílů (Díly › Server dílů)
 Title or standard, e.g. VDE 0100-600	Název nebo norma, např. VDE 0100-600
@@ -3780,6 +3797,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} items deleted	Odstraněno položek: {}
 {} items selected	Vybráno prvků: {}
 {} items, {} %	Prvky: {}, {} %
+{} library items removed	Odebrané položky knihovny: {}
 {} links created, {} function texts copied	Vytvořeno propojení: {}, zkopírováno textů funkcí: {}
 {} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm, nouzové svítidlo: tmavé, dokud je přítomna síť
@@ -3860,6 +3878,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} rows of tables of {} × {} = {}, {}	{} řad stolů po {} × {} = {}, {}
 {} segments created, {} devices added, {} updated	Vytvořeno segmentů: {}, přidáno přístrojů: {}, aktualizováno: {}
 {} stations, {} bus systems, {} cards assigned, {} addresses changed, {} connections, {} cables	Stanice: {}, sběrnicové systémy: {}, přiřazené karty: {}, změněné adresy: {}, spojení: {}, kabely: {}
+{} stay because their use cannot be judged	{} zůstává, protože jejich použití nelze posoudit
 {} stopped with an error: {}	{} skončilo chybou: {}
 {} structure identifiers added	Přidáno identifikátorů struktury: {}
 {} symbols added, {} replaced	Přidáno symbolů: {}, nahrazeno: {}
