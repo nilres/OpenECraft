@@ -9,7 +9,8 @@ Needs 3.4 (merged). Beside [3.5](3-5-library-watcher.md), [3.7](3-7-item-numbers
 and [3.32](3-32-symbol-sets-as-files.md). Cited code is `master` at `8f94aca5c`.
 
 State: the mechanism, four kinds and the shipped symbols are merged; PR 1 (title blocks, the one table of kinds),
-PR 2 (report forms, schemes and definitions), PR 3 (items of standards as files with IDs, folder layout 29), PR 5 (the pane *Standards*) and PR 6 (kinds chosen by name) are built;
+PR 2 (report forms, schemes and definitions), PR 3 (items of standards as files with IDs, folder layout 29), PR 5 (the pane *Standards*), PR 6 (kinds chosen by name)
+and PR 7 (kinds chosen by ID) are built;
 the master library of a standard other than General joins the pane with PR 4.
 The other pull requests below are open.
 
@@ -67,7 +68,7 @@ None of them asks the list. "First" says who wins when a built-in item has the s
 | `labeling_scheme` | `marking::schemes` and `scheme` (`openecraft-core/src/marking.rs`) | Project |
 | `import_scheme`, `export_profile` | `interchange::scheme` and `profile`; `import_into` and `export` then ask General's master library (`builtin::integration::import_scheme`, `export_profile`) | No built-in ones |
 | `property_scheme` | `props::scheme` (`openecraft-model/src/props.rs`), by library ID, then by name | Built-in |
-| `check_scheme` | `CheckSettings::active` and `find` (`openecraft-model/src/model/checks.rs`), by the ID the scheme holds | No built-in ones |
+| `check_scheme` | `Project::checks` and `find_check_scheme` (`openecraft-model/src/model/checks.rs`), by the ID the scheme holds | No built-in ones |
 | `revision_style`, `revision_index_scheme` | `revision_style_by_id` and `revision_index_scheme_by_id`, by library ID; else the built-in one | Chosen one |
 | `function_definition` | `functions::get` (`openecraft-model/src/functions.rs`), by key | Project |
 | `property` | `properties::def` through `schema::Schema`; values refer to it by `PropId` | Built-in |

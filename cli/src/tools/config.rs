@@ -192,8 +192,8 @@ fn import_check_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
             Some(name) => openecraft_core::checks::import_scheme(prj, name, &text)?,
             None => openecraft_core::checks::apply_scheme(prj, &text)?,
         }
-        let cs = &prj.check_settings;
-        Ok(json!({ "scheme": cs.active().map(|x| x.name.as_str()).unwrap_or_default(), "scheme_id": cs.scheme_id, "disabled": cs.disabled_checks(), "levels": cs.message_levels().len() }))
+        let cs = prj.checks();
+        Ok(json!({ "scheme": cs.scheme.map(|x| x.name.as_str()).unwrap_or_default(), "scheme_id": cs.settings.scheme_id, "disabled": cs.disabled_checks(), "levels": cs.message_levels().len() }))
     })
 }
 

@@ -204,9 +204,10 @@ pub fn acceptance_text(settings: &CheckSettings, issue: &Issue) -> Option<String
     Some(text)
 }
 
-/// The names of the check schemes of the project, in their order, and the one in use (empty: none).
-pub fn schemes(settings: &CheckSettings) -> (Vec<String>, String) {
-    (settings.schemes.iter().map(|s| s.name.clone()).collect(), settings.active().map(|s| s.name.clone()).unwrap_or_default())
+/// The names of the check schemes the project finds, in their order, and the one in use (empty: none).
+pub fn schemes(prj: &openecraft_core::model::Project) -> (Vec<String>, String) {
+    let schemes = prj.resolved_items(openecraft_core::model::checks::KIND, |s| s.check_scheme.as_slice());
+    (schemes.into_iter().map(|s| s.name.clone()).collect(), prj.checks().scheme.map(|s| s.name.clone()).unwrap_or_default())
 }
 
 /// The settings `after` (the project's, with a note typed) instead of the project's, as an edit that stays open while the
@@ -313,7 +314,7 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
     let page_idx = session.page;
     let can_scoped = session.can_check_scoped();
     let outdated = session.issues_outdated();
-    let (scheme_names, in_use) = schemes(&session.prj.check_settings);
+    let (scheme_names, in_use) = schemes(&session.prj);
     let commands = commands_on(plugins);
     let mut use_scheme = None;
     openecraft_ui::ui_kit::toolbar(ui, |ui| {
