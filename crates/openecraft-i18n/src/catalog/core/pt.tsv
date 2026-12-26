@@ -591,11 +591,9 @@ Drawing number	Número do desenho
 Drill	Broca
 Drilling	Furação
 Drilling and milling centre	Centro de furação e fresamento
-Drive	Acionamento
 Drive type	Tipo de acionamento
 Driven by	Acionado por
 Driven machine	Máquina acionada
-Drives	Acionamentos
 Drop-out time	Tempo de desligamento
 Duct and rail totals (stock bars)	Totais de canaletas e trilhos (barras)
 Duct fill levels	Graus de ocupação das canaletas
@@ -1401,6 +1399,7 @@ Number of sheets	Número de folhas
 Number of switch positions	Número de posições de comutação
 Number of symbols	Número de símbolos
 Number of undo steps	Número de passos de desfazer
+Numbering schemes of the library items	Esquemas de numeração dos itens de biblioteca
 Numbers (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Os objetos só são copiados para uma página de esquema elétrico, visão geral ou gráficos; a página {} não é nenhuma delas
@@ -2307,6 +2306,8 @@ The middle of the task area has to lie in the floor plan of {}	O centro da área
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
 The next free id is already in use	O próximo ID livre já está em uso
+The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
+The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração do tipo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The operation journal cannot be written ({}): {}	Não é possível gravar o diário de operações ({}): {}
 The operation journal stopped: its lines are not written	O diário de operações parou: as suas linhas não são gravadas
 The option needs a name	A opção precisa de um nome
@@ -2824,6 +2825,7 @@ yellow	amarelo
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} é seletivo em relação a {} apenas até {} A (corrente de curto-circuito {} A)
 {} is short-circuited	{} está em curto-circuito
 {} is short-circuited through {}	{} está em curto-circuito através de {}
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} é o arquivo compactado de uma pasta do projeto e só é lido: importe-o como pasta do projeto para alterar o projeto
 {} is used already	{} já está em uso
 {} is used before it is defined	{} é usado antes de ser definido
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} mantém sua estrutura: suas funções principais estão em caixas de estrutura ou regiões diferentes ({})
@@ -2863,6 +2865,7 @@ yellow	amarelo
 {} takes {} values	{} aceita {} valores
 {} texts are not translated into {}	{} textos não estão traduzidos para {}
 {} unused device data records removed	{} registros de dados de dispositivo não usados removidos
+{} was changed by another program since it was read: open it again and repeat the changes	{} foi alterado por outro programa desde a leitura: abra-o novamente e repita as alterações
 {} was not applied: {}	{} não foi aplicado: {}
 {} wiring marks belong to wires that no longer exist	{} marcas de fiação pertencem a fios que não existem mais
 {} without device tag on page {}	{} sem identificador de dispositivo na página {}
