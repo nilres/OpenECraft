@@ -4,8 +4,9 @@ use crate::repo::git_path;
 use openecraft_core::fsys::display_path;
 use openecraft_i18n::{io_error, tr_fmt};
 use std::fs::File;
+use std::io::Read;
 use std::path::{Path, PathBuf};
-use std::process::{Child, Command};
+use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
@@ -77,6 +78,36 @@ impl Scratch {
         };
         let read = |file: &Path| std::fs::read(file).map(|content| String::from_utf8_lossy(&content).into_owned()).unwrap_or_default();
         Ok(Some(Ended { ok: status.success(), out: read(&out), err: read(&err), status: status.to_string() }))
+    }
+}
+
+/// The output of `git`, the command `name`, which starts no other program and so leaves no pipe open; none: `cancelled`
+/// said so, and it was stopped.
+pub(crate) fn piped(mut git: Command, name: &str, cancelled: &dyn Fn() -> bool) -> Result<Option<Vec<u8>>, String> {
+    let cannot = |e: std::io::Error| tr_fmt!("Cannot run git: {}", io_error(&e));
+    let mut child = git.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().map_err(cannot)?;
+    let read = |pipe: Option<Box<dyn Read + Send>>| {
+        std::thread::spawn(move || {
+            let mut said = Vec::new();
+            pipe.map_or(Ok(0), |mut pipe| pipe.read_to_end(&mut said)).map(|_| said)
+        })
+    };
+    let out = read(child.stdout.take().map(|pipe| Box::new(pipe) as _));
+    let err = read(child.stderr.take().map(|pipe| Box::new(pipe) as _));
+    let status = loop {
+        if let Some(status) = child.try_wait().map_err(cannot)? {
+            break status;
+        }
+        if cancelled() {
+            stop(&mut child);
+            return Ok(None);
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    };
+    let [out, err] = [out, err].map(|said| said.join().unwrap_or_else(|_| Err(std::io::ErrorKind::BrokenPipe.into())));
+    match status.success() {
+        true => out.map(Some).map_err(cannot),
+        false => Err(tr_fmt!("git {} failed: {}", name, shown(&String::from_utf8_lossy(&err.unwrap_or_default())))),
     }
 }
 

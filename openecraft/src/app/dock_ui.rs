@@ -638,6 +638,8 @@ impl App {
                     self.git_ui.program = crate::io::command_line().map(|exe| super::git_ui::Program::installed(&exe));
                 }
                 self.git_ui.beside = self.parked.iter().filter_map(|p| p.session.file_name.as_ref()).map(std::path::PathBuf::from).collect();
+                let selection = &self.editor.selection;
+                self.git_ui.shown = (self.session.page, selection.first().copied().filter(|_| selection.len() == 1));
                 let out = super::git_ui::git_pane(&mut self.session, &self.plugins, &mut self.git_ui, ui);
                 let ctx = ui.ctx().clone();
                 if let Some(e) = out.error {
