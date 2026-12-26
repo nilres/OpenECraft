@@ -41,7 +41,8 @@ fn marks(p: &crate::Plugins, prj: &Project, name: &str, args: serde_json::Value)
         _ => None,
     });
     let marks = marks.collect();
-    assert_eq!(work.numbering, prj.numbering, "{name}: pages have no counter");
+    // The tags of copied devices move theirs.
+    assert!(!work.numbering.counters.contains_key(openecraft_core::allocation::PAGE), "{name}: pages have no counter");
     (work, marks)
 }
 
