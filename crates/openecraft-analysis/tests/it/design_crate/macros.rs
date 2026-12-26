@@ -163,7 +163,8 @@ fn a_page_macro_with_a_single_line_drawing_becomes_an_overview_page_after_one() 
     let mut prj = demo_project();
     let m = {
         let mut m = from_page(&prj.pages[2], "Motor");
-        let single = from_page(&prj.pages[3], "single").clip;
+        let mut single = from_page(&prj.pages[3], "single").clip;
+        single.symbols.truncate(1);
         assert!(!m.set_representation(MacroRepresentation { kind: SINGLE_LINE.into(), clip: single, ..Default::default() }).unwrap());
         m
     };
@@ -171,12 +172,12 @@ fn a_page_macro_with_a_single_line_drawing_becomes_an_overview_page_after_one() 
     assert_ne!(single, m.clip.symbols.len());
     prj.pages[0].kind = PageKind::Overview;
     let at = insert_page(&mut prj, 0, &m, &BTreeMap::new());
-    assert_eq!((prj.pages[at].kind.clone(), prj.pages[at].symbols.len()), (PageKind::Overview, single));
+    assert_eq!((prj.pages[at].kind, prj.pages[at].symbols.len()), (PageKind::Overview, single));
     // After a schematic page the macro's own multi-line drawing makes a schematic page.
     let last = prj.pages.len() - 1;
     prj.pages[last].kind = PageKind::Schematic;
     let at = insert_page(&mut prj, last, &m, &BTreeMap::new());
-    assert_eq!((prj.pages[at].kind.clone(), prj.pages[at].symbols.len()), (PageKind::Schematic, m.clip.symbols.len()));
+    assert_eq!((prj.pages[at].kind, prj.pages[at].symbols.len()), (PageKind::Schematic, m.clip.symbols.len()));
     // A macro whose own drawing is single-line makes an overview page after any page.
     let own = Macro { representation: SINGLE_LINE.into(), representations: Vec::new(), ..m.clone() };
     let at = insert_page(&mut prj, at, &own, &BTreeMap::new());
