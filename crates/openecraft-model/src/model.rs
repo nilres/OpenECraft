@@ -172,6 +172,7 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// before would refuse the steps or drop them. Opening an older file converts its points
 /// ([`Project::upgrade_route_points`]). It also names the representation type of a macro box placed from a further
 /// type of its macro ([`macro_box::MacroBox::representation`], roadmap 4.2), which the builds before would drop.
+/// A text of a symbol can have a width factor ([`crate::symbols::Prim::Text`], roadmap 1.22), left out when it is 1.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
@@ -3329,7 +3330,7 @@ pub fn width_factor(f: f32) -> f32 {
     Some(f).filter(|f| WIDTH_FACTOR.contains(f)).unwrap_or(1.0)
 }
 
-fn is_unit(v: &f32) -> bool {
+pub(crate) fn is_unit(v: &f32) -> bool {
     *v == 1.0
 }
 
@@ -3410,7 +3411,7 @@ fn is_schematic(kind: &PageKind) -> bool {
     stored_default(&()) && *kind == PageKind::Schematic
 }
 
-fn unit() -> f32 {
+pub(crate) fn unit() -> f32 {
     1.0
 }
 
