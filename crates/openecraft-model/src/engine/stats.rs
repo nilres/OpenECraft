@@ -5,7 +5,7 @@
 use std::cell::Cell;
 
 thread_local! {
-    static COUNTS: Cell<Counts> = const { Cell::new(Counts { pages_compared: 0, projects_cloned: 0, pages_cloned: 0, fields_cloned: 0, rows_compared: 0, ids_synced: 0, netlists_built: 0 }) };
+    static COUNTS: Cell<Counts> = const { Cell::new(Counts { pages_compared: 0, projects_cloned: 0, pages_cloned: 0, fields_cloned: 0, rows_compared: 0, ids_synced: 0 }) };
 }
 
 /// What was done since [`reset`] on this thread.
@@ -24,8 +24,6 @@ pub struct Counts {
     /// Walks of the whole project that sync the ids of the devices and structure levels (`Project::sync_device_ids`), as a
     /// commit counts them.
     pub ids_synced: usize,
-    /// Netlists of the whole project built (`Netlist::build`).
-    pub netlists_built: usize,
 }
 
 fn update(f: impl FnOnce(&mut Counts)) {
@@ -67,8 +65,4 @@ pub fn rows_compared(rows: usize) {
 
 pub fn synced_ids() {
     update(|c| c.ids_synced += 1);
-}
-
-pub fn built_netlist() {
-    update(|c| c.netlists_built += 1);
 }

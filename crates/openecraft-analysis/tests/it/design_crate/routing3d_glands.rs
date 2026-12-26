@@ -199,7 +199,6 @@ fn glands_needed(prj: &Project) -> (Vec<(usize, String, Face)>, Vec<Unplaced>) {
 /// glands they needed, else the same glands are added. Gives how many edits the pages alone decided, and how many changed
 /// what the cables need.
 fn compare_edits(mut prj: Project, rounds: usize, seed: u64) -> (usize, usize) {
-    use openecraft_core::engine::stats;
     let mut state = seed;
     let mut below = |n: usize| {
         state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
@@ -293,9 +292,9 @@ fn compare_edits(mut prj: Project, rounds: usize, seed: u64) -> (usize, usize) {
         let named = (prj.devices == before.devices && prj.parts == before.parts).then_some(ids.as_slice());
         let mut whole = prj.clone();
         let all = add_missing(&mut whole);
-        stats::reset();
+        let built = netlist::built();
         let quick = follow(&mut prj, &before, named);
-        let searched = stats::counts().netlists_built > 0;
+        let searched = netlist::built() > built;
         let (need, needed) = (glands_needed(&prj), glands_needed(&before));
         changed += usize::from(need != needed);
         if searched {
@@ -365,16 +364,15 @@ fn random_edits_of_a_scale_project_give_the_glands_of_the_whole_search() {
 /// enclosure; a device of the cable renamed does.
 #[test]
 fn an_edit_beside_the_cables_builds_no_netlist() {
-    use openecraft_core::engine::stats;
     let mut prj = openecraft_core::sample::scale_project(100);
     prj.sync_device_ids();
     let built = |prj: &Project, page: usize, edit: &dyn Fn(&mut Project)| {
         let mut now = prj.clone();
         edit(&mut now);
         now.sync_device_ids();
-        stats::reset();
+        let before = netlist::built();
         follow(&mut now, prj, Some(&[prj.pages[page].id]));
-        stats::counts().netlists_built
+        netlist::built() - before
     };
     // The first symbol of every kind of page: a potential on some, a device on others.
     for page in prj.pages.len() - 8..prj.pages.len() {
