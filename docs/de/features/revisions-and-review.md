@@ -142,6 +142,8 @@ eigenen Änderungen, und was entschieden ist, fragt weder die nächste Übernahm
 wird übernommen, wie sein Ordner es enthält, ohne das, was ein anderes Programm dort noch nicht gespeichert hat. Ein Zweig, der
 schon zusammengeführt wurde, übernimmt keine Projektänderungen, weil seine Arbeit sonst verloren ginge, wenn das Zusammenführen
 rückgängig gemacht wird: Erzeugen Sie einen neuen Zweig, oder machen Sie zuerst das Zusammenführen rückgängig.
+Das reicht nicht, wenn das Projekt selbst einen Wert geändert hat, den auch der Zweig geändert hat: Erzeugen Sie dann einen neuen
+Zweig.
 
 **Ein Zweig eines Arbeitsabschnitts** gibt einen Teil des Projekts an eine Person: Wählen Sie den Abschnitt neben dem Namen des
 neuen Zweigs (*Ganzes Projekt* beschränkt nichts). Der Zweig darf nur diesen Abschnitt ändern, und das Projekt lässt den
@@ -190,6 +192,17 @@ und *Nachher* und klicken Sie auf *Vergleichen*. Die Liste nennt die Seiten, die
 eines Geräts oder eines Schriftfelds, und die neuen und die entfernten. Ein Klick auf eine zeigt sie vorher und nachher
 nebeneinander: Das Mausrad zoomt, und Ziehen verschiebt beide Bilder gemeinsam. Verglichen werden die beiden Zustände, wie
 sie committet wurden; nicht committete Änderungen sind nicht dabei. *Abbrechen* beendet einen langen Vergleich.
+
+*Verlauf* im Fenster listet die Änderungen einer Seite oder eines Betriebsmittels auf, die neueste zuerst, mit Zeit und Autor,
+unter dem Commit, der sie gebracht hat: die des im Editor gewählten Betriebsmittels, sonst der dort gezeigten Seite. *Auswahl
+übernehmen* wechselt zu dem, was jetzt gewählt ist, und *Wählen* bietet jede Seite und jedes Betriebsmittel an, auch die
+seither entfernten. Zu einem Betriebsmittel gehören die Änderungen an seinen Daten, seinem Namen und allen seinen Funktionen,
+auf welcher Seite und unter welchem Kennzeichen auch immer. Ein Klick auf einen Commit öffnet *Seitenbilder* mit ihm und dem
+Commit davor. Eine nicht committete Änderung steht unter *Noch in keinem Commit*. Die Liste kommt aus dem Ordner `history/` des
+Projekts: Was gezeichnet wurde, bevor der Ordner einen hatte, oder was eine Bereinigung entfernt hat, fehlt darin, und eine
+Änderung an einer Tabelle des Projekts (Kabel, Klemmenleisten, SPS-Karten, Schaltschrankaufbau) steht nicht beim Betriebsmittel.
+In einem Klon ohne alle Commits sagt das Fenster, wo es den Commit nicht bestimmen kann; geholt wird nichts. Ohne
+git-Repository werden die Änderungen ohne Commits aufgelistet.
 
 *Repository einrichten* im Fenster (oder *Git einrichten* neben *Git*, das es anzeigt) legt im Ordner des Projekts ein
 Repository an, wo keines ist, und registriert darin, was OpenECraft braucht: den Merge-Treiber, lange Pfade unter Windows,
@@ -253,6 +266,24 @@ löscht den Ordner und behält den Zweig und wird abgelehnt, solange der Ordner 
 geschriebene Bearbeitungen oder von git ignorierte Dateien hat oder ein Programm das Projekt dort geöffnet hat.
 Ein geteiltes Projekt hat keine Sperre: Ob ein anderes Programm dort eines geöffnet hat, lässt sich nicht feststellen; schließen
 Sie es dort zuerst.
+
+*Git-Repository klonen…* unter *Datei › Projekt öffnen* (nur Desktop) holt das Projekt eines Repositorys auf diesen Computer: Geben
+Sie seine Adresse an, den Ordner, in den es kommt, und, wenn Sie möchten, einen anderen Namen für den neuen Ordner. Die Adresse
+beginnt mit `https://` oder `ssh://` oder lautet `user@server:path`; eine mit Passwort wird abgelehnt, denn git meldet sich an wie
+sonst auch. In einen schon vorhandenen Ordner wird nie geschrieben, und ein Klon, der fehlschlägt oder den Sie mit *Abbrechen*
+beenden, hinterlässt nichts. Das Projekt im Klon wird geöffnet, auch eines in einem Unterordner; bei mehreren wählen Sie, und ohne
+Projekt bleibt der Ordner, wie er ist. Nichts, was das Repository mitbringt, wird ausgeführt, und Submodule werden nicht geholt.
+Das Fenster Git bietet danach *Repository einrichten* an, denn Merge-Treiber und Hooks gehören zu jedem Computer.
+
+*Pull Request bei GitHub* im Fenster (oder *Pull Request* neben *Git*) zeigt den offenen Pull Request des Zweigs mit seinen
+Prüfungen und der Liste der geänderten Seiten, die der GitHub-Workflow des Projekts schreibt, mit Links zu GitHub. Gibt es keinen,
+geben Sie einen Titel, einen Text und den Zweig an, in den zusammengeführt wird, und *Pull Request erstellen* erstellt ihn. Ein
+Zweig, der noch nicht bei GitHub ist oder dem dort Commits fehlen, braucht zuerst *Zweig pushen*: Von selbst wird nichts gesendet.
+Commits, die nur GitHub hat, brauchen zuerst einen Pull.
+Auf dem Standardzweig verlangt das Fenster einen eigenen Zweig, und aus einem Fork geht der Pull Request an das Repository, aus dem
+der Fork entstand. Dafür dient `gh`, das Kommandozeilenprogramm von GitHub, mit seiner eigenen Anmeldung (`gh auth login`). Ohne es
+pusht das Fenster den Zweig und öffnet die Seite von GitHub für den Pull Request. Bei einem anderen Server als github.com geht alles
+außer dem Pull Request.
 
 Das Fenster verwendet das auf dem Computer installierte git und sagt es, wenn keines da ist. Die Einstellungen und Hooks
 eines Repositorys können Programme nennen, und ein Ordner von jemand anderem kann sie mitbringen. Das Fenster startet

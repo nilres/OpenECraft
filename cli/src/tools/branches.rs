@@ -214,7 +214,7 @@ fn branch_update(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn update(s: &mut Session, name: &str, a: &Args) -> Result<Value, String> {
     let take = sides(a.str("take").unwrap_or_default())?;
     let above = branches(s)?.ids_end()?;
-    let head = match s.updated_branch(above, &take) {
+    let head = match s.updated_branch(above, &take, a.flag("dry_run")) {
         Err(list) if a.flag("dry_run") && list.iter().all(|c| !c.file.is_empty()) => return Ok(json!({ "branch": name, "conflicts": listed(&list), "updated": false })),
         head => head.map_err(|list| stopped(name, list))?,
     };

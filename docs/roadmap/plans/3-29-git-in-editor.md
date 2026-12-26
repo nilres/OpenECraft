@@ -5,7 +5,7 @@ Roadmap item [3.29](../phase-3-project-file.md#3-29) (desktop only). Needs 3.12 
 [plan 3.12](3-12-branches.md) (`setup_git`, the merge driver) and [plan 3.31](3-31-merge-analysis.md) (`merge_check`).
 Issue #1590.
 
-**State:** PR 1 to PR 7 and the pictures of PR 9 are built. PR 8 and the rest of PR 9 are open.
+**State:** PR 1 to PR 9 are built without the last test. The test of the done-when is open.
 
 ## Goal and done-when
 
@@ -298,14 +298,51 @@ As built:
 - A rebase, cherry-pick or revert and a merge of more than two commits are not offered.
 - The part of the pane is in `app/git_ui/sync/conflicts.rs`.
 
-**PR 8 (M). Clone and pull requests.** Clone from an address into a new folder and open its project; a pull request with
+**PR 8 (M). Clone and pull requests (built).** Clone from an address into a new folder and open its project; a pull request with
 title, text and base branch, its checks and the page pictures of the workflow. Tests with a stand-in for `gh` that
 records its arguments, and with none installed.
+As built, the clone:
+
+- `clone` takes an address, a folder and the name of the new folder in it. The dialog is `app/git_ui/clone.rs`, shown by *Clone git
+  repository…* in File › Open project, which needs no open project. git runs in a job with a *Cancel*.
+- An address is `https://`, `ssh://` or `user@host:path`. A name before the `@` is refused for `https://`, not only a password: a
+  token can stand there. The dialog takes it out of its field, and no message has it. git may use the transports `https` and `ssh`
+  only, also where a setting of the user rewrites the address.
+- The new folder is made before git starts, and refused when it is there, also when it is empty. So all in it is of the clone and is
+  removed when that fails or is cancelled.
+- git runs no hook while it clones: a setting of the user (`core.hooksPath=.githooks`) can lead to the files of the repository. Filters
+  of the user's own settings run, as elsewhere. Submodules are not fetched, and a note says so.
+- The projects are the manifests and indexes git lists, no links and none in a folder that git would take for a repository of its own.
+  One is opened, in a subfolder too, after the question about unsaved changes; several are listed; without one the folder stays.
+- The Git pane is shown with the project and offers the set-up (PR 3), which registers the merge driver.
+- The project of a clone takes its client number when it is opened: the one of this computer, a new one where the project does not
+  know the computer. A second clone goes on after the ids the first one gave.
+
+As built, the pull request:
+
+- `pull_requests` calls the interface of GitHub with `gh api`, not `gh pr create`: all texts are JSON on standard input, the answers
+  are JSON, and `gh` runs beside the repository, whose settings it so never reads. The part of the pane is
+  `app/git_ui/pull_request.rs`, the command is *Pull request*.
+- GitHub is asked when the part is opened, when the branch, its commit or its upstream branch changed, after a fetch or push of the
+  pane, and by *Ask GitHub again*. A push to `pushRemote` or `remote.pushDefault` sets no upstream branch, so that alone tells nothing.
+- The repository is the one the branch is pushed to. Of a fork the pull request goes to the repository it was made of, which the pane
+  names before.
+- A new one needs the branch at GitHub at the commit checked out; else the pane offers the push, which is the one of PR 5 with its
+  questions. Where GitHub has commits that this copy lacks, the pane offers the pull, as the push would be refused; when git pulls the
+  branch from another place than it pushes it to, that is left to git. On the branch to merge into it offers the branches instead.
+- An open pull request of the branch is shown, and looked for again right before one is made and after an answer that was no success:
+  it can have been made all the same.
+- The checks are those of programs and the states others set. The page pictures are the comment of the workflow, by its first line and
+  its author `github-actions[bot]`, as plain text with the link to the pictures.
+- Only pages below `https://github.com/` become links.
+- Without `gh` or its sign-in the pane says what to do, pushes the branch and links to GitHub's page for a new pull request. The link is
+  always there, as git does not note every push. A remote elsewhere has all but the pull request.
+- The tests use `stand_in` (feature `test-support`), a script in the place of `gh`, and a script in the place of ssh for the push.
 
 **PR 9 (M). Pictures and history.** `changed_pages` moves its comparison into the crate, and the pane shows the pages of
 two commits or branches side by side; the history of a page or device joins the lines of `history/` with the commits
 that brought them. Last, the test of the done-when: the whole way against a repository on disk and the stand-in for `gh`.
-As built, the pictures only:
+As built, the pictures:
 
 - `pages::compare` compares two projects page by page as drawn and gives pairs of page numbers. The pictures stay in the
   programs (`openecraft_formats::page_image`): the crate depends on core only.
@@ -321,14 +358,45 @@ As built, the pictures only:
   the next choice cancels. The two projects are kept while the pictures are shown, and given back when they are hidden.
 - The code is in `app/git_ui/pictures.rs` of `openecraft-panes`.
 
+As built, the history:
+
+- `object_history::about` in core gives the lines about a page or device. `query` finds a device by its row and id only; a
+  symbol names its device by the tag, so `about` reads the lines from the newest to the oldest with the tags as they were at
+  each line, starting from the open project. A renamed device keeps the changes under its old tag, on every page, and another
+  device that has the old tag now does not get them. Changed property values are found by comparing their rows.
+- A line that sets a field of the project whole (`pages`, `devices`) does not say what it changed: it is listed for every
+  page or device, as project data.
+- Pages and devices the history saw deleted are offered to choose from, by their last names.
+- `openecraft_git::history` finds the commit of each line: the first one that has the line in its segment, compared by the
+  text of the line and not by its number. So a line that came through a merge has the commit of the other branch, one that only
+  the merge brought has the merge, and a line rewritten since has the commit that rewrote it. A line that was removed and came
+  back has its first commit. Lines a clean-up dropped are not looked for; the pane names the day.
+- One `git log --raw` lists the commits that changed a segment, one `git cat-file --batch` reads the versions, from the oldest
+  to the newest and only as far as lines are looked for. `git blame` would follow no moved folder and names the last change.
+- A folder that was moved or renamed is followed by the commit that removes a segment in one folder and adds it in another. A
+  copy beside the original is a project of its own, whose lines came with the commit of the copy. A move that is in no commit
+  yet is found by the project ID, as for the list of changes (`status::old_folder`).
+- The rename of a structure level names the level only. `about` keeps the structure of the pages and of the structure boxes
+  and areas on them as it was at each line, and lists the rename for the pages at that level or below it.
+- During a merge the commits of `MERGE_HEAD` count too. *In no commit yet* is told only when every version could be read.
+- In a shallow clone a line of the commit it ends at is shown with "or an earlier commit", and that commit has no pictures, as
+  the one before it is missing. In a partial clone the same holds where a version is not on the computer. A segment that is
+  only a pointer of git LFS counts as not there. Nothing is fetched.
+- A first commit has none before it: its pictures show every page as new. Of a merge the parent it was made on is compared.
+- The settings of a repository change nothing: no textconv, external diff, signature program or filter runs, and `log.follow`,
+  `log.showRoot` and `diff.relative` are set for the call. The pane offers the history only where it shows the state, so a
+  repository that names filters is asked about first.
+- The lines come at once and the commits a segment at a time, the newest first, in one job with its progress and *Cancel*. It
+  runs again when the files were written or the commit checked out changed. The commits of 6,000 lines in a
+  history of 3,000 commits took 2.7 to 4.2 s on a busy computer (test build), the first part of them 2.0 to 3.3 s.
+- Without git or a repository the lines are listed without commits. A split project has no history, and the pane says so.
+- The code is in `app/git_ui/history.rs` of `openecraft-panes`. The pane takes the page shown and the object selected from the
+  editor when *History* is opened, and follows them only with *Take the selection*. Over the page pictures the button
+  *History* closes these: a history opened before is there as it was.
+
 Left of PR 9:
 
-- **The history of a page or device.** The queries exist: `journal_history::query` lists the lines of `history/` by object
-  (the tool `project_history`). Missing are the commit that brought each line (the first one that has it in its segment;
-  `git log` or `git blame` on `history/<client>/<segment>`, read offline, without textconv and signatures), the state *in no
-  commit yet*, and the list in the pane for the page or device chosen, with a click that opens *Page pictures* on that commit
-  and the one before it.
-- **The test of the done-when**, which needs PR 4 to PR 8.
+- **The test of the done-when**, which has all it needs since PR 8.
 
 ## Known limits
 
@@ -374,6 +442,12 @@ Left of PR 9:
 - The page pictures compare committed states only, not the changes in the folder: `changed_pages` does that.
 - A picture on a page that a commit has only as a pointer of git LFS, and whose content is not on this computer, is missing
   in its page picture.
+- The history of a device lacks the changes of tables that are set whole (cables, terminal strips, PLC cards, the cabinet
+  layout) and names no object for a change of a whole field. Where branches changed one tag, the tags before the merge are those
+  of the order of the lines.
+- Switching an option on or off is not listed for the pages it changes: the line names the option only.
+- The history of a page or device starts with the first line of `history/`; the commits before it are not searched.
+- The names of the changed fields of a device are those of the files, in English.
 - Reading a project and building its analysis do not stop within a step: a comparison that was cancelled ends after it.
 - In a partial clone where an object of HEAD was never fetched, the changes are listed as files only.
 - The Git pane needs git 2.26 or newer, which tells whose a setting is; `git_status` needs 2.15.
@@ -384,7 +458,13 @@ Left of PR 9:
 - A project renamed since HEAD is compared with its old place when its manifest has a project ID; a split project has
   none and is found in its own folder only.
 - `git am` under way is named as a rebase: git keeps both in one folder.
-- Other hosts than GitHub get everything but the pull request.
+- Other hosts than GitHub get everything but the pull request. A GitHub server of a company and a name for github.com in the settings
+  of ssh count as other hosts.
+- A pull request of a fork goes to the repository it was made of, not into the fork itself.
+- The first 100 checks, states and comments of a pull request are read. The workflow writes no comment for a fork, so its pictures are
+  found at GitHub only.
+- The user's own hook `post-checkout` is not run for a clone. git LFS as a filter is.
+- A clone shows no progress, and one that runs when the editor closes can go on or leave its folder.
 - The browser, phones and tablets start no programs: there a git project is worked on through the project server.
 
 ## Order

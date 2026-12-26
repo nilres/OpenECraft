@@ -819,8 +819,9 @@ impl Session {
 
     /// The project of the branch the session works on with what the project changed since the start of the branch, for the
     /// step [`openecraft_core::collab::held::BRANCH_UPDATE`] (`Branch::update`); `None` when there is nothing new. The project is
-    /// read from its folder: another program may have changed it since the branch left it.
-    pub fn updated_branch(&mut self, above: u64, take: &BTreeMap<String, Side>) -> Result<Option<Project>, Vec<BranchConflict>> {
+    /// read from its folder: another program may have changed it since the branch left it. `preview`: the project will not be
+    /// used, and no ids are left free for it.
+    pub fn updated_branch(&mut self, above: u64, take: &BTreeMap<String, Side>, preview: bool) -> Result<Option<Project>, Vec<BranchConflict>> {
         let fail = |place: String| vec![BranchConflict { file: String::new(), place }];
         let (Some(on), Some(prj)) = (&mut self.branch, &self.project) else { return Err(fail(no_project())) };
         let mut main = ProjectFolderStore::open(&on.manifest).and_then(|store| store.peek()).map_err(fail)?.project;
@@ -828,6 +829,9 @@ impl Session {
         openecraft_core::line::migrate(&mut main);
         main.go_on_as(&on.main.project.working_copy());
         let head = on.branch.update(prj, &mut main, take, above)?;
+        if preview {
+            return Ok(head);
+        }
         // The project gives its ids after those of the branch, also in the next run.
         on.main.project.go_on_as(&main.working_copy());
         if let Some((key, _)) = on.main.working.as_ref().filter(|_| head.is_some() && !self.dry_run) {

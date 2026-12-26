@@ -418,6 +418,25 @@ fn an_update_is_one_undo_step_of_the_branch() {
     assert_eq!(descriptions(&s), ["Branch", "Main"]);
 }
 
+#[test]
+fn an_update_with_what_the_project_protected_is_undone_and_redone() {
+    let mut s = folder("update-protected");
+    s.create_branch("b").unwrap();
+    let (id, before) = (s.prj.pages[1].id, s.prj.pages[1].description.clone());
+    s.prj.test_edit().pages[1].description = "Main".into();
+    s.commit(true);
+    s.edit(openecraft_core::engine::Origin::Editor, openecraft_core::model::protection::SET_PROTECTION, |p| p.protection.objects.insert(id, Default::default()));
+    s.enter_branch("b").unwrap();
+    assert!(s.update_branch(&BTreeMap::new()).unwrap());
+    assert!(s.prj.protection.objects.contains_key(&id));
+    s.undo();
+    assert!(s.refused.is_empty(), "{:?}", s.refused);
+    assert_eq!((s.prj.pages[1].description.as_str(), s.prj.protection.objects.len()), (before.as_str(), 0));
+    s.redo();
+    assert!(s.refused.is_empty(), "{:?}", s.refused);
+    assert_eq!((s.prj.pages[1].description.as_str(), s.prj.protection.objects.len()), ("Main", 1));
+}
+
 /// An edit still open goes into the update as a step of its own, and a page the project deleted is not shown any more.
 #[test]
 fn an_update_keeps_an_edit_not_committed_yet() {

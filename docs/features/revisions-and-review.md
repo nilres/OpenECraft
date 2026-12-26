@@ -123,7 +123,8 @@ branch. Where both changed the same value it lists the files as the merge does; 
 sides*. The branch then goes on from the project as it is: *Review changes* shows its own changes alone, and what was decided
 is not asked again by the next update or the merge. The project is taken as its folder holds it,
 without what another program has not saved there yet. A branch that was merged takes no project changes, since an undo of the
-merge would then lose its work: make a new branch, or undo the merge first.
+merge would then lose its work: make a new branch, or undo the merge first. The undo is not enough where the project itself
+changed a value the branch changed too: make a new branch then.
 
 **A branch of a working section** hands a part of the project to one person: choose the section beside the name of the new
 branch (*Whole project* limits nothing). The branch may change only that section, and the project leaves the section as it is
@@ -166,6 +167,16 @@ and click *Compare*. The list names the pages that look different, also through 
 the new and the removed ones. A click on one shows it before and after, side by side: the mouse wheel zooms and dragging
 moves both pictures together. The two states are compared as they were committed, and changes not committed are not among
 them. *Cancel* ends a long comparison.
+
+*History* in the pane lists the changes of one page or device, the newest first, with their time and author, under the commit that
+brought them: of the device selected in the editor, else of the page shown there. *Take the selection* changes to what is
+selected now, and *Choose* offers every page and device, also those removed since. The changes of a device are those of its
+data, its name and all its functions, on whatever page and under whatever tag they were. A click on a commit opens *Page
+pictures* on it and the commit before it. A change that is not committed is listed under *In no commit yet*. The list comes from
+the `history/` folder of the project, so what was drawn before the folder had one, or was dropped by a clean-up, is not in it,
+and a change of a table of the project (cables, terminal strips, PLC cards, the cabinet layout) is not listed under a device. In
+a clone without all commits the pane says where it cannot tell the commit; nothing is fetched. Without a git repository the
+changes are listed without commits.
 
 *Set up the repository* in the pane (or *Set up git* beside *Git*, which shows it) makes a repository in the folder of the
 project where there is none, and registers in it what OpenECraft needs: the merge driver, long paths on Windows, a hook
@@ -220,6 +231,22 @@ with you. *Copy folder* copies the folder of the project there: give it to the a
 numbered twice when the branch is merged. *Remove* deletes the folder and keeps the branch, and is refused while the folder has
 changes not committed, edits not written to its files, files git ignores, or a program that has the project open. A split project has no
 lock: whether another program has one open there cannot be told, so close it there first.
+
+*Clone git repository…* under *File › Open project* (desktop only) gets the project of a repository onto this computer: give its
+address, the folder it goes into and, if you like, another name for the new folder. The address starts with `https://` or
+`ssh://`, or reads `user@server:path`; one with a password is refused, as git signs in as it does elsewhere. A folder that is
+there already is never written into, and a clone that fails or that you end with *Cancel* leaves nothing behind. The project in
+the clone is opened, also one in a subfolder; with several you choose, and without one the folder stays as it is. Nothing the
+repository brings is run, and submodules are not fetched. The Git pane then offers *Set up the repository*, as the merge driver
+and the hooks belong to each computer.
+
+*Pull request at GitHub* in the pane (or *Pull request* beside *Git*) shows the open pull request of the branch with its checks
+and the list of the changed pages, which the GitHub workflow of the project writes, with links to GitHub. Without one you give a
+title, a text and the branch to merge into, and *Make the pull request* makes it. A branch that is not at GitHub yet, or lacks
+commits there, needs *Push the branch* first: nothing is pushed by itself. Commits that only GitHub has need a pull first. On the default branch the pane asks for a branch of its
+own, and from a fork the pull request goes to the repository the fork was made of. This uses `gh`, GitHub's command line program,
+with its own sign-in (`gh auth login`). Without it the pane pushes the branch and opens the page of GitHub for the pull request.
+With another server than github.com all but the pull request works.
 
 The pane uses the git installed on the computer and says so when there is none. The settings and hooks of a repository can
 name programs, and a folder from someone else can bring them along. The pane runs none of them before you allow it: it
