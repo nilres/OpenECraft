@@ -673,7 +673,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("report_queries", &["analysis", "ext", "field", "index", "issue", "model", "netlist", "panel", "parts", "production", "routing3d", "table"]),
     ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "revision", "svg", "table", "translation", "working_sections", "xlsx"]),
     // 7 output and exchange formats
-    ("render", &["analysis", "cabledef", "conndef", "cover", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "settings", "structure", "structure_boxes", "symbols", "symlib", "text", "text_height", "wirenum"]),
+    ("render", &["analysis", "cabledef", "conndef", "cover", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "properties", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "settings", "structure", "structure_boxes", "symbols", "symlib", "text", "text_height", "wirenum"]),
     ("plotstyle", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
     ("svg", &["analysis", "frame", "geom", "model", "ops", "plotstyle", "render", "symbols", "text", "text_height"]),
     ("pdf_comments", &["geom", "model", "pdf", "review"]),
@@ -708,6 +708,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("archive", &["analysis", "document", "error_kind", "ext", "fsys", "model", "pdf", "storage", "zip"]),
     ("storage", &["archive", "document", "error_kind", "format_lang", "fsys", "model", "objectid", "options", "parallel", "phases", "properties", "schema"]),
     ("store", &["archive", "changes", "engine", "error_kind", "fsys", "model", "parallel", "phases", "storage", "uuid", "working_copy", "zip"]),
+    ("object_history", &["compare", "engine", "fsys", "model", "revision", "store"]),
     ("merge_check", &["allocation", "engine", "model", "netlist", "ops", "placements", "storage", "store", "structure", "wirenum"]),
     ("projects", &["archive", "fsys", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
@@ -1639,9 +1640,6 @@ const PANE_DISPATCHERS: [(&str, &str); 4] = [
 /// Rows of buttons that run commands of the window, drawn by a dispatcher beside its pane.
 const COMMAND_ROWS: [&str; 3] = ["page_context_menu", "pages_toolbar", "simulation_toolbar"];
 
-/// The panes that still take `&mut App`: only the Properties pane. Take a pane off when it no longer does, add none.
-const PANES_ON_APP: [&str; 1] = ["properties"];
-
 /// The words of a piece of source text.
 fn code_words(code: &str) -> impl Iterator<Item = &str> {
     code.split(|c: char| !c.is_alphanumeric() && c != '_').filter(|w| !w.is_empty())
@@ -1703,12 +1701,8 @@ fn no_pane_takes_the_app() {
     for (path, name) in PANE_DISPATCHERS {
         assert!(files.iter().any(|(p, text)| p == path && text.contains(&format!("fn {name}(&mut self"))), "{path}: {name} is gone: take it off PANE_DISPATCHERS");
     }
-    let found = panes_on_app(&files);
-    let new: Vec<String> = found.iter().filter(|(_, name)| !PANES_ON_APP.contains(&name.as_str())).map(|(path, name)| format!("{path}: {name}")).collect();
-    assert!(new.is_empty(), "a pane takes the `Session` and its own state, not `&mut App`; what it needs done by the window it returns:\n{}", new.join("\n"));
-    for name in PANES_ON_APP {
-        assert!(found.iter().any(|(_, n)| n == name), "{name} takes the `App` no more: take it off PANES_ON_APP");
-    }
+    let found: Vec<String> = panes_on_app(&files).into_iter().map(|(path, name)| format!("{path}: {name}")).collect();
+    assert!(found.is_empty(), "a pane takes the `Session` and its own state, not `&mut App`; what it needs done by the window it returns:\n{}", found.join("\n"));
 }
 
 #[test]

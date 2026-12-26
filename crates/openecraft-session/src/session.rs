@@ -2402,10 +2402,14 @@ impl Session {
             return Ok(false);
         }
         let boxed = self.has_boxes();
-        let mut used = if boxed { None } else { self.take_id_use() };
+        // An update of a branch brings the project with what followed there: what followed again here would be a change of
+        // the branch, also of what it may not change.
+        let update = command == openecraft_core::collab::held::BRANCH_UPDATE;
+        // It leaves the ids as they came: none are counted for it, and none kept after it.
+        let mut used = if boxed || update { None } else { self.take_id_use() };
         // Further placements follow their function: its new device tag, or its data when it was deleted. Their changes
         // are ops of this step too, on pages it may not have named.
-        let touched = openecraft_core::placements::touched(&self.prj.open) && used.as_ref().is_none_or(|u| u.used.placements_concerned(&self.prj));
+        let touched = !update && openecraft_core::placements::touched(&self.prj.open) && used.as_ref().is_none_or(|u| u.used.placements_concerned(&self.prj));
         if touched {
             let committed = self.history.committed();
             let follow = openecraft_core::placements::changes(&self.prj, committed);
@@ -2422,7 +2426,7 @@ impl Session {
         // Placed symbols follow a library symbol whose pins changed: their designations and connection points (roadmap
         // 2.43), as ops of this step on the pages, so a pin added again later gets a new point.
         let symbols = |op: &Op| matches!(op, Op::Typed(TypedOp::SetField { after, .. }) if after.name() == "symbols");
-        if self.prj.open.iter().any(symbols) {
+        if !update && self.prj.open.iter().any(symbols) {
             let mut next = self.prj.project.clone();
             next.fit_symbol_points();
             if let Err(e) = self.apply_typed(openecraft_core::engine::diff(&self.prj, &next)) {
@@ -2446,7 +2450,9 @@ impl Session {
         let ids_kept = named.is_some() && self.ids_synced_rev == Some(self.history.rev) && self.prj.open.iter().all(moves_symbols);
         // What else changes the pages only syncs the ids of what it changed.
         used = used.filter(|_| named.is_some() && !beside);
-        let kept = {
+        let kept = if update {
+            Vec::new()
+        } else {
             // Devices placed in any way get their hidden id now, so it stays the same in every save.
             let committed = self.history.committed();
             self.prj.writes += 1;
@@ -2487,7 +2493,8 @@ impl Session {
             let function = openecraft_api::builtin::right(command).and_then(|r| self.rights.function(r).err());
             function.or_else(|| self.rights.refused(self.history.committed(), &self.prj))
         };
-        let prevented = || openecraft_api::prevent::prevented(&self.prevent_checks, self.history.committed(), &self.prj);
+        // An error an update brings is one of the project already; one of both together is refused by the merge.
+        let prevented = || if update { None } else { openecraft_api::prevent::prevented(&self.prevent_checks, self.history.committed(), &self.prj) };
         if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed).or_else(held).or_else(rights).or_else(prevented) {
             self.drop_open();
             return Err(reason);
@@ -2506,10 +2513,10 @@ impl Session {
             self.drop_open();
             return Err(openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string());
         };
-        self.ids_synced_rev = Some(self.history.rev);
+        self.ids_synced_rev = (!update).then_some(self.history.rev);
         self.boxless_rev = (!boxed).then_some(self.history.rev);
         let counted = used.or_else(|| self.id_use.take().filter(|u| ids_kept && u.rev == rev));
-        self.id_use = counted.map(|u| CountedIds { rev: self.history.rev, ..u });
+        self.id_use = counted.filter(|_| !update).map(|u| CountedIds { rev: self.history.rev, ..u });
         // A check that failed refuses nothing and is named (`Session::take_notes`).
         self.refused.extend(asked.failed);
         // Devices kept out of their structure box are shown for a step that stands only.
