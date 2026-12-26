@@ -49,6 +49,13 @@ fn element(n: u32) -> Option<Link> {
 }
 
 #[test]
+fn sizes_and_positions_stay_within_bounds() {
+    let nested = (0..25).fold("\"a\"".to_string(), |inner, _| format!("style({inner}, scale: 100)"));
+    assert_eq!(rich(&nested).runs[0].look.size(2.5), 1000.0);
+    assert_eq!(rich("\"a\" & tab(at: 1000000000) & \"b\"").runs[1].tab.unwrap().at, Some(10_000.0));
+}
+
+#[test]
 fn the_parts_of_a_text_keep_their_look() {
     let r = rich("\"a \" & style(\"b\", bold: true, color: \"#0f8\", bigger: 0.2) & \" c\"");
     assert_eq!(r.runs.iter().map(|r| r.text.as_str()).collect::<Vec<_>>(), ["a ", "b", " c"]);
