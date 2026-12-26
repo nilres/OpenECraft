@@ -207,9 +207,18 @@ ailleurs sur cet ordinateur (assistant d'identification, agent SSH) ; rien ne de
 serveur qui ne répond pas.
 
 Une fusion avec des conflits reste en cours : le volet liste les fichiers, qui gardent pour l'instant le côté de votre branche,
-et vos modifications sont gardées sans être écrites dans les fichiers. *Annuler la fusion* remet les fichiers et la branche
-comme avant ; ou terminez la fusion avec git, et vos modifications vont dans le prochain commit. Une fusion lancée hors
-du volet ne retient rien. Le pull d'un projet divisé se fait de même ; quand un autre programme a ouvert
+et vos modifications sont gardées sans être écrites dans les fichiers. Pour chaque valeur que les deux
+côtés ont modifiée, il montre l'objet, la propriété, la valeur d'avant et celles des deux branches : choisissez un côté pour chacune,
+puis *Terminer la fusion* écrit les fichiers, vérifie le projet et fait le commit. Ce qu'un seul côté a modifié est fusionné sans
+question. Pour une page ou un objet qu'un côté a supprimé et que l'autre a modifié, vous choisissez s'il reste : ses valeurs de propriétés, les données
+de son appareil et sa structure reviennent avec lui. Quand les deux côtés
+ont donné un repère ou un numéro à des objets différents, le volet montre d'abord ce que chacun devient ou pourquoi il reste. Un
+fichier qui n'est pas du projet est laissé à git (`git add`) et doit être résolu d'abord ; les côtés choisis restent. Un hook qui refuse le commit ne change rien,
+et vos choix restent. *Annuler la fusion* remet les fichiers et la branche comme avant, même après des choix ; ou terminez la
+fusion avec git, et vos modifications vont dans le prochain commit. Un projet que vous ouvrez pendant une fusion retient aussi vos
+modifications, mais celui dont les fichiers portent les marques de conflit de git ne s'ouvre pas : annulez cette fusion avec
+`git merge --abort`. Une fusion lancée hors du volet pendant que le projet est ouvert ne retient rien. Un rebase ou un cherry-pick
+est laissé à git. Le pull d'un projet divisé se fait de même ; quand un autre programme a ouvert
 le dossier de projet, faites le pull là-bas. Un pull qui modifie des fichiers d'un autre projet ouvert dans l'éditeur est
 refusé : fermez d'abord ce projet.
 
@@ -223,10 +232,21 @@ des fichiers d'un autre projet ouvert dans l'éditeur, ou tant qu'un autre
 programme travaille sur le projet. *Supprimer* n'enlève qu'une branche dont les commits sont fusionnés et laisse celle du dépôt
 distant.
 
+*Répertoires de travail pour les agents* dans le volet donne à un agent IA une branche dans un dossier à lui, pendant que votre
+projet reste ouvert tel quel. *Créer un répertoire de travail* crée la branche à partir du commit extrait dans un nouveau dossier à
+côté du dépôt ; les modifications sans commit restent chez vous. *Copier le dossier* copie le dossier du projet qui s'y trouve :
+donnez-le au serveur MCP de l'agent comme `OPENECRAFT_MCP_ROOT` ([ligne de commande](../command-line.md)). Chaque répertoire de
+travail crée ses objets sous un numéro de client à lui, si bien que rien n'est numéroté deux fois quand la branche est fusionnée.
+*Retirer* efface le dossier et garde la branche, et est refusé tant que le dossier a des modifications sans commit, des
+modifications non écrites dans ses fichiers, des fichiers que git ignore, ou un programme qui a ouvert le projet.
+Un projet divisé n'a pas de verrou : on ne peut pas savoir si un autre programme en a ouvert un dans ce dossier ; fermez-le
+d'abord là-bas.
+
 Le volet utilise le git installé sur l'ordinateur et le dit quand il n'y en a pas. Les réglages et les hooks d'un dépôt
 peuvent nommer des programmes, et un dossier venu de quelqu'un d'autre peut les apporter. Le volet n'en lance aucun avant
 que vous ne l'autorisiez : il les liste avant la configuration et avant un commit, et au lieu de l'état là où git en aurait besoin pour lire
 les modifications (un filtre). Un dépôt distant dans un dossier, même partagé, est listé aussi : git exécute ses hooks sur
 votre ordinateur. *Autoriser ces programmes* est retenu sur cet ordinateur pour ce dépôt, et la question est
-posée de nouveau quand ils changent. Le même état pour les scripts et les agents
+posée de nouveau quand ils changent. Quand les hooks sont parmi les fichiers du dépôt et qu'un pull en apporte d'autres, le
+volet demande avant que l'un d'eux ne s'exécute, et ne récupère rien tant que vous ne les autorisez pas. Le même état pour les scripts et les agents
 IA : `git_status` ([ligne de commande](../command-line.md)).

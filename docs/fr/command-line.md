@@ -384,7 +384,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   montrent les pages d'une révision reste et est listé (`kept_for_revisions`).
   `remove_resolved_state` supprime les messages de contrôle acceptés auxquels plus aucun
   résultat des contrôles intégrés ne correspond (ceux des contrôles désactivés ou des
-  plugins restent). `reorganize_project` garde une copie du dossier de projet à côté
+  plugins restent).
+  `remove_unused_library_items` liste les éléments de bibliothèque du projet auxquels rien n'y
+  fait référence : symboles, cartouches, cadres, schémas de rapport, définitions de fonctions
+  et de propriétés, tables de remplacement, calques, jeux de règles, types de page,
+  définitions de segment et schémas de repérage, de contrôle et de révision ; `--dry_run
+  false` les supprime en une seule étape d'annulation, et `--kinds layer,symbol` se limite à
+  ces types. Tout texte du projet qui mentionne un élément le conserve, de même qu'une
+  révision (`kept_for_revisions`). Les éléments utilisés à la main, comme les modèles de page,
+  les macros 3D et les scripts, restent et sont nommés (`not_judged`).
+  `reorganize_project` garde une copie du dossier de projet à côté
   (`<folder>.reorganized-<date>.bak`), réécrit chaque fichier dans l'organisation et le
   format actuels, supprime les fichiers des pages et enregistrements que le projet n'a plus
   et exécute la vérification des données de `check_project_data`. Dans l'éditeur : Données
@@ -711,9 +720,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
     1 sur 63 pour deux copies) entrent en collision lors d'une fusion : le pilote de
     fusion échoue sur `data/clients/<n>.json` et nomme `resolve_client_clash`, qui
     renumérote la copie locale avant la fusion (voir le pilote de fusion plus haut).
-  - Deux copies d'un projet modifiées en même temps sur un même ordinateur (deux clones ou
-    worktrees ouverts dans deux éditeurs, ou l'éditeur et une session MCP) partagent son
-    numéro et peuvent donner les mêmes identifiants. Lancez
+  - Deux copies d'un projet modifiées en même temps sur un même ordinateur (deux clones
+    ouverts dans deux éditeurs, ou l'éditeur et une session MCP) partagent son
+    numéro et peuvent donner les mêmes identifiants. Un worktree lié de git a un numéro à lui,
+    que le prochain nouveau reprend quand il est supprimé. Lancez
     `openecraft-cli -p plant/plant.oecp check_project_data` après les avoir fusionnées : il
     signale les identifiants utilisés plus d'une fois et `--repair` les renumérote.
   - Seule la session qui modifie un projet prend un numéro ; le lire (la comparaison, un
