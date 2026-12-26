@@ -1211,6 +1211,7 @@ fn with_data(out: &mut Project, src: &Project) {
         page_templates,
         page_types,
         scripts,
+        numbering_schemes,
         record_kinds,
         records,
         layers,
@@ -1287,6 +1288,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.page_templates = page_templates.clone();
     out.page_types = page_types.clone();
     out.scripts = scripts.clone();
+    out.numbering_schemes = numbering_schemes.clone();
     out.record_kinds = record_kinds.clone();
     out.records = records.clone();
     out.layers = layers.clone();
@@ -1361,6 +1363,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         page_templates,
         page_types,
         scripts,
+        numbering_schemes,
         record_kinds,
         records,
         layers,
@@ -1436,6 +1439,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *page_templates == b.page_templates
         && *page_types == b.page_types
         && *scripts == b.scripts
+        && *numbering_schemes == b.numbering_schemes
         && *record_kinds == b.record_kinds
         && *records == b.records
         && *layers == b.layers
