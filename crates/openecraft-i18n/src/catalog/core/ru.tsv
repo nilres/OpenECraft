@@ -1402,8 +1402,8 @@ Number of sheets	Количество листов
 Number of switch positions	Число положений переключателя
 Number of symbols	Число символов
 Number of undo steps	Число шагов отмены
-Numbering schemes of the revision index	Схемы нумерации индекса ревизии
 Numbering schemes of the library items	Схемы нумерации элементов библиотеки
+Numbering schemes of the revision index	Схемы нумерации индекса ревизии
 Numbers (1, 2, 3)	Цифры (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK или Не применимо
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Объекты копируются только на лист схемы, обзора или графики; лист {} не относится ни к одному из них

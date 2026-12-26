@@ -1345,8 +1345,8 @@ Number of sheets	シート数
 Number of switch positions	切替位置の数
 Number of symbols	シンボル数
 Number of undo steps	元に戻す手順の数
-Numbering schemes of the revision index	リビジョン番号の番号体系
 Numbering schemes of the library items	ライブラリ項目の番号体系
+Numbering schemes of the revision index	リビジョン番号の番号体系
 Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません

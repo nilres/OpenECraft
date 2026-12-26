@@ -1323,8 +1323,8 @@ Number of sheets	图纸张数
 Number of switch positions	开关挡位数
 Number of symbols	符号数
 Number of undo steps	撤销步数
-Numbering schemes of the revision index	修订索引的编号方案
 Numbering schemes of the library items	库条目的编号方案
+Numbering schemes of the revision index	修订索引的编号方案
 Numbers (1, 2, 3)	数字（1、2、3）
 OK, Not OK or Not applicable	OK、不合格或不适用
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	对象只能复制到原理图页、概览页或图形页；页 {} 不属于其中任何一种
