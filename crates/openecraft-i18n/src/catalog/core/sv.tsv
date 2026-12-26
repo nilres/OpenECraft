@@ -1067,6 +1067,7 @@ Leakage line	Läckledning
 Least height of the texts on the pages	Lägsta höjd på texterna på sidorna
 Left door leaf	Vänster dörrblad
 Left door leaf (front view)	Vänster dörrblad (frontvy)
+Left out, as they are links to a folder, to nothing or to a file that is not the project's: {}	Utelämnade, eftersom de är länkar till en mapp, till ingenting eller till en fil som inte hör till projektet: {}
 Left side panel	Vänster sidovägg
 Legend plate text	Skylttext
 Length (m)	Längd (m)
@@ -1376,7 +1377,9 @@ Not connected	Inte ansluten
 Not in the single-line diagram	Inte i enlinjeschemat
 Not of the form the reader takes: {}	Inte i den form som läsaren tar emot: {}
 Not reached	Ej uppnådd
+Not redone: another program or user changed {} since the undo	Inte gjort om: ett annat program eller en annan användare har ändrat {} sedan ångringen
 Not redone: {} changed {} since the undo	Inte gjort om: {} har ändrat {} sedan ångringen
+Not undone: another program or user changed {} since this step	Inte ångrat: ett annat program eller en annan användare har ändrat {} sedan detta steg
 Not undone: {} changed {} since this step	Inte ångrat: {} har ändrat {} sedan detta steg
 Nothing required	Inget krävs
 Number of NC contacts	Antal brytande kontakter
@@ -1397,6 +1400,7 @@ Number of sheets	Antal blad
 Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
 Number of undo steps	Antal ångra-steg
+Numbering schemes of the library items	Numreringsscheman för biblioteksobjekten
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
@@ -2303,6 +2307,8 @@ The middle of the task area has to lie in the floor plan of {}	Synuppgiftsområd
 The netlist has no component {} with connected pins	Nätlistan har ingen komponent {} med anslutna stift
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Nätlistan har inga kontaktdon (referenser J, P, X, CN, TB): ange de komponenter vars stift är kretskortets anslutningar
 The next free id is already in use	Nästa lediga ID används redan
+The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Numreringsschemat för typen {} kommer från standarden {}, längre ner i listan än {}
+The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Numreringsschemat för typen {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
 The operation journal cannot be written ({}): {}	Operationsjournalen kan inte skrivas ({}): {}
 The operation journal stopped: its lines are not written	Operationsjournalen har stoppats: dess rader skrivs inte
 The option needs a name	Alternativet behöver ett namn
@@ -2783,6 +2789,7 @@ yellow	gul
 {} is a further placement with data of its own that is not shown	{} är en ytterligare placering med egna data som inte visas
 {} is a further placement: its data is changed at its function	{} är en ytterligare placering: dess data ändras vid dess funktion
 {} is a further placement: its device tag is changed at its function	{} är en ytterligare placering: dess apparatbeteckning ändras vid dess funktion
+{} is a link that leads out of the project folder, to {}. It is not followed: what lies there would get into the archives, copies and exports of the project. Put the file or folder itself in the place of the link; to keep the project on another drive, move the whole project folder there and make a link to it.	{} är en länk som leder ut ur projektmappen, till {}. Den följs inte: det som ligger där skulle komma med i projektets arkiv, kopior och exporter. Lägg själva filen eller mappen på länkens plats; för att ha projektet på en annan enhet, flytta hela projektmappen dit och skapa en länk till den.
 {} is a name the file system keeps for a device	{} är ett namn som filsystemet reserverar för en enhet
 {} is a setting of the user: only the settings file of the user holds it	{} är en inställning för användaren: endast användarens inställningsfil innehåller den
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} är en inställning för den här datorn: ange den i inställningsdialogen eller med set_setting_level

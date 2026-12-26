@@ -336,6 +336,22 @@ pub struct Snapshot {
     /// may not change them.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub ignored: Vec<Target>,
+    /// The last saves up to `revision`, oldest first; nothing from older servers.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub saves: Vec<Saved>,
+}
+
+/// A save that changed a shared project, as the server saw it.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Saved {
+    /// The revision it made.
+    pub revision: u64,
+    pub user: String,
+    /// Seconds since 1970 (UTC).
+    pub at: u64,
+    /// What it changed ([`changes`]).
+    pub targets: Vec<Target>,
 }
 
 /// Answer to opening a project: a new session with its id range.
@@ -1205,6 +1221,7 @@ fn with_data(out: &mut Project, src: &Project) {
         page_templates,
         page_types,
         scripts,
+        numbering_schemes,
         record_kinds,
         records,
         layers,
@@ -1281,6 +1298,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.page_templates = page_templates.clone();
     out.page_types = page_types.clone();
     out.scripts = scripts.clone();
+    out.numbering_schemes = numbering_schemes.clone();
     out.record_kinds = record_kinds.clone();
     out.records = records.clone();
     out.layers = layers.clone();
@@ -1355,6 +1373,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         page_templates,
         page_types,
         scripts,
+        numbering_schemes,
         record_kinds,
         records,
         layers,
@@ -1430,6 +1449,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *page_templates == b.page_templates
         && *page_types == b.page_types
         && *scripts == b.scripts
+        && *numbering_schemes == b.numbering_schemes
         && *record_kinds == b.record_kinds
         && *records == b.records
         && *layers == b.layers

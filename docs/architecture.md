@@ -317,7 +317,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    journal whose files cannot all be read is not opened), and keeps the lines it cannot
    write in memory; one writer per folder; the session of a project folder feeds it and
    folds it into the files of the pages the transactions touched, `Changeset::touched_in`,
-   writing `journal/seq.json` with them, roadmap 3.26 PR 2; `store/replay` replays the lines
+   writing `journal/seq.json` with them, roadmap 3.26 PR 2, as a job beside the window
+   (`openecraft-session` `session/folding`, roadmap 3.14); `store/replay` replays the lines
    the files lack on opening, through `engine::replay`, roadmap 3.26 PR 3; `store/journal_history` keeps
    the folded lines in `history/<client>/<date>-<session>.jsonl` before their segments go, each
    segment headed by the hashes of the segments it follows, roadmap 3.26 PR 4; `store/local`
@@ -325,7 +326,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    (`.lock`, `.session/local.json`, requests to fold and to apply a transaction over
    127.0.0.1) and refuses a commit of git while journal lines wait, roadmap 3.26 PR 5, and
    `store/local/guest` lets a second editor follow the host until it takes over; `store/lease`
-   holds the lease of a host on a network share, `.session/<n>.json`, roadmap 3.26 PR 5b);
+   holds the lease of a host on a network share, `.session/<n>.json`, roadmap 3.26 PR 5b; `store/repair` repairs the damaged
+   files of a folder that does not open from its backup and that history, roadmap 3.17b);
    `store/history` writes the
    revision lines of the library items, roadmap 3.13: a save or commit with a `Writer` (one per open
    project, kept by the editor's and the command line's sessions) appends the entries of the item files
@@ -339,7 +341,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    through the library files (`storage::library::with_files`) and leaves its notes on the writer; `library_sync::older` keeps the by-name imports of the front ends (company forms, property libraries, PR 6) from taking an earlier revision of an item over the project's),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects` (also the project name rules, the
-   project of a file dropped onto the window), `project_copy` (copies of a project by scope:
+   project of a file dropped onto the window), `merge_check` (roadmap 3.31: the wire and page numbers a git merge
+   brings onto different objects, and the tags the history of a side marks as given automatically, beside the
+   analysis of the files in `storage::merge::analysis`; run by the tool `merge_check`), `project_copy` (copies of a project by scope:
    whole, without reports, header data only, header data and interactive pages), `verify`, `sample`,
    `project_templates` (bundled and user templates, their parameters, formulas and page
    conditions, the templates folder, read through `archive::convert`; the bundled motor starters are drawn with the
