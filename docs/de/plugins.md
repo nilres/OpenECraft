@@ -330,8 +330,8 @@ openecraft-cli plugin uninstall my_plugin
   `plugin update` nimmt das nächsthöhere, ohne Id für alle Plugins; `--check true` fragt nur nach. Ein Ordner oder
   Archiv gilt als neuer, wenn die `version` in seiner `plugin.json` abweicht.
 - **Sicherheit.** Das Installieren startet nichts vom Plugin: Seine Dateien werden ohne Hooks und Submodule kopiert,
-  und seine `plugin.json` wird gelesen. Sobald Sie ihm vertrauen ([Vertrauen](#vertrauen)), läuft es mit den
-  Rechten des Benutzers. Eine Id, die nicht snake_case ist, ein Pfad, der die Quelle verlässt, ein
+  und seine `plugin.json` wird gelesen. Sobald Sie ihm vertrauen ([Vertrauen](#vertrauen)), wird es geladen:
+  Ein Programm läuft mit den Rechten des Benutzers, ein [WASM-Plugin](#wasm-plugins) in einer Sandbox. Eine Id, die nicht snake_case ist, ein Pfad, der die Quelle verlässt, ein
   symbolischer Link und eine Adresse mit Passwort werden abgelehnt. Ein KI-Agent (MCP) kann die installierten Plugins
   auflisten, aber nicht ändern.
 - **Dateien.** Eine Aktualisierung ersetzt den ganzen Ordner des Plugins: Es darf dort keine eigenen Daten ablegen. Der
@@ -344,8 +344,8 @@ Der Bereich Plugins des Editors tut dasselbe: Quelle eingeben und Installieren w
 
 ### Vertrauen
 
-Ein externes Plugin ist ein Programm mit allen Ihren Rechten: Es kann alle Dateien lesen, ändern und versenden, auf die Sie
-Zugriff haben. Die Befehlszeile startet deshalb keines, bevor Sie gesagt haben, dass Sie ihm vertrauen. Bis dahin nennt ein
+Ein externes Plugin, das ein Programm ist, hat alle Ihre Rechte: Es kann alle Dateien lesen, ändern und versenden, auf die Sie
+Zugriff haben. Die Befehlszeile lädt deshalb kein externes Plugin, bevor Sie gesagt haben, dass Sie ihm vertrauen. Bis dahin nennt ein
 Hinweis das Plugin, und alles andere funktioniert wie gewohnt:
 
 ```bash
@@ -357,8 +357,8 @@ openecraft-cli plugin trust my_plugin --digest <digest> --decline
 Die erste Zeile zeigt das Plugin, ohne es zu starten: wen es als Autor nennt, woher es kam, die Befehlszeile, die es startet,
 was es darf, den Schlüssel, der es signiert hat, und seinen Digest. Die zweite vertraut diesen Dateien, die dritte lehnt sie
 ab; nach einem abgelehnten Plugin wird nicht erneut gefragt. Die Antwort lässt sich auf demselben Weg ändern.
-Auch ein [WASM-Plugin](#wasm-plugins) braucht eine Antwort, startet aber kein Programm: Es läuft in einer Sandbox und darf nur,
-was angezeigt wird.
+Auch ein [WASM-Plugin](#wasm-plugins) braucht eine Antwort, startet aber kein Programm: Es läuft in einer Sandbox ohne Dateien und
+Netzwerk, und die Frage zeigt, welche `capabilities` es angibt: das offene Projekt lesen, es auch ändern oder keines von beidem.
 
 - **Die Antwort gilt für den Digest**, also für die Namen und Inhalte aller Dateien: Nach einer Aktualisierung oder jeder
   anderen Änderung fragt die Befehlszeile erneut.
@@ -415,6 +415,37 @@ Datei im Ordner des Plugins sein, sonst wird das Plugin nicht geladen; `..` füh
 (`python3`) wird in `PATH` gesucht, und ein absoluter Pfad gilt, wie er ist: Beide liegen außerhalb des Plugins, seine
 Signatur sagt also nichts über sie. `plugin sign` lehnt eine Befehlszeile mit einem relativen Pfad ab, der `..` enthält.
 
+### Plugins einer Firma
+
+Eine Firma wählt Plugins für alle ihre Rechner in der Datei `plugins.json` neben der Einstellungsdatei, die
+`OPENECRAFT_COMPANY_SETTINGS` nennt. Sie werden installiert und starten ohne Frage:
+
+```json
+{
+  "plugins": [
+    { "id": "house_rules", "source": "https://github.com/acme/openecraft-plugins", "folder": "house_rules", "version": "1.4" },
+    { "id": "sap_export", "source": "plugins/sap_export", "digest": "<digest>" }
+  ],
+  "keys": [{ "name": "ACME", "key": "<public key>" }]
+}
+```
+
+- **`digest`** nennt genau diese Dateien; `plugin trust <id>` zeigt den Digest eines installierten Plugins. Ohne ihn braucht ein
+  Eintrag die genaue `version` seiner `plugin.json` und die Signatur mit einem der `keys`. Aus einem Repository wird der Tag
+  dieser Version (`1.4` oder `v1.4`) installiert.
+- **`source`** ist, was `plugin install` annimmt, oder ein Pfad ab dem Ordner der Datei. Ohne sie darf das Plugin starten, wird
+  aber nicht von selbst installiert.
+- **Die Firma entscheidet:** Eine andere Version eines hier genannten Plugins wird abgelehnt, auch eine signierte, und die Antwort
+  des Benutzers zählt dafür nicht. Ein mit einem der `keys` signiertes Plugin startet auf jedem Rechner, auch ungenannt.
+  Dasselbe gilt für ein WASM-Plugin aus einer ZIP-Datei, auch für ein aus einer früheren Sitzung behaltenes:
+  Wird sein Schlüssel zurückgezogen oder nennt die Firma es nicht mehr, fragt es beim nächsten Start und läuft nicht, bevor Sie Ja sagen.
+- **Wann installiert wird:** der Editor tut es nach seinem Start neben dem Fenster, die Befehlszeile vor einem Befehl, der Plugins
+  verwendet. Ein Plugin, das nicht in einer Minute geholt werden kann, ergibt einen Hinweis; das Installierte bleibt.
+- **Wenn die Datei nicht lesbar ist** (der Ordner fehlt oder ein Eintrag ist falsch), zählt nichts daraus: Ein Hinweis sagt es, und
+  nach ihren Plugins wird wie nach anderen gefragt.
+- **Wer sie ändern darf,** entscheiden die Rechte am Ordner: Wer die Datei schreiben kann, kann auf jedem Rechner Programme
+  starten. KI-Agenten (MCP) können sie nicht nennen, und ein Projekt kann solche Einträge nicht enthalten.
+
 ### Protokoll
 
 Für jede Anfrage startet OpenECraft das Programm (`run`, im Plugin-Ordner), schreibt ein
@@ -424,8 +455,8 @@ nicht installiert ist, wie unter Windows, wird stattdessen `python` gestartet). 
 Anfrage hat `"api": 2`, eine `method` und `lang`, den Code der Sprache, in der der Host seine Texte schreibt (`en`, `de`, `fr`, …), für Texte, die ein Plugin in der Sprache des Benutzers schreibt. Eine Antwort `{"error": "message"}` (oder ein
 Exit-Code ungleich null, mit der Meldung auf stderr) ist ein Fehler. Eine Fehlerantwort kann die Art des Fehlers mit einem optionalen `code` nennen, einem der Codes der [Kommandozeile](command-line.md#fehlercodes-und-die-protokolldatei) (`{"error": "No pump P9", "code": "not_found"}`); der Host gibt ihn an die Kommandozeile, den MCP-Server und den Editor weiter, ein unbekannter oder fehlender Code ist `failed`. Ein Rust-Plugin nennt ihn mit `openecraft_api::coded(ErrorKind::NotFound, message)`, ein Frontend liest ihn mit `openecraft_api::kind_of`; `API_VERSION` bleibt gleich. `project` ist das
 Projekt wie in einer `.oec`-Datei. Ein Programm, das nach 5 Minuten nicht geantwortet
-hat, wird beendet und die Anfrage schlägt fehl. Plugins laufen mit den Rechten des
-Benutzers: Laden Sie nur Plugin-Ordner, denen Sie vertrauen.
+hat, wird beendet und die Anfrage schlägt fehl. Ein Programm läuft mit den Rechten des
+Benutzers, ein [WASM-Plugin](#wasm-plugins) in einer Sandbox: Laden Sie nur Plugin-Ordner, denen Sie vertrauen.
 
 Anfragen enthalten außerdem `project_features`, ein Array, das die Modellunterstützung
 des laufenden Hosts bekannt gibt (`PROJECT_FEATURES` in `openecraft-api`); jedes Merkmal
@@ -1524,6 +1555,12 @@ mehrfach gezeichnete Funktion listet ihre weiteren Platzierungen nach den andere
 nach Darstellungsart (je eine mit `first_only`); eine Platzierung verweist auf ihre Funktion. Die optionalen Filter `id` und `page` verwenden native Symbol-IDs und
 Seitennamen. Die Eigenschaft ist auch über `get_properties` und Eigenschaftsauswahlen
 verfügbar; `set_properties` weist Versuche zurück, ihren berechneten Wert einzufrieren.
+
+Hosts, die `function_io_points` bekannt geben, lösen auch `function.io_address[n]`, `function.io_description[n]` und
+`function.io_location[n]` (`n` von 1 bis 128) an der Hauptfunktion und den Übersichten eines Betriebsmittels auf: die
+Adresse, den Funktionstext und den Querverweis seines n-ten E/A-Punkts nach Adresse. Sie sind schreibgeschützt und
+ohne einen solchen Punkt leer; `function.io_location[n]` behält seinen Link zum Punkt. Ein Symbol mit allen Kanälen
+einer Karte zeigt stattdessen die Adresse und den Kommentar seines n-ten Kanals, ohne Position.
 
 ### Eigenschaftspfade und Abfragen
 
