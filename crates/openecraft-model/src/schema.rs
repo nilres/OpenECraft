@@ -164,7 +164,7 @@ pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, Str
     values(&mut prj.info.properties);
     prj.whole_pages_mut().for_each(|pg| pg.values.edit(&mut values));
     prj.each_symbol_mut(&mut |s| s.values.edit(&mut values));
-    prj.devices.values_mut().for_each(|d| values(&mut d.values));
+    prj.devices.update(|_, d| values(&mut d.values));
     prj.cables.iter_mut().for_each(|c| values(&mut c.values));
     prj.property_db.functions.iter_mut().for_each(|f| values(&mut f.defaults));
     values(&mut prj.property_db.project_defaults);

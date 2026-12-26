@@ -371,7 +371,7 @@ pub fn replace(prj: &mut Project, q: &Query, with: &str) -> usize {
         }
     });
     if q.wants(Kind::Description) {
-        prj.devices.values_mut().for_each(|d| swap(&mut d.description));
+        prj.devices.update(|_, d| swap(&mut d.description));
         prj.cables.iter_mut().for_each(|c| swap(&mut c.description));
     }
     n

@@ -55,3 +55,17 @@ fn a_swap_of_two_ids_goes_through_the_state_with_one_id_twice() {
     assert_eq!((t.tag_of(11), t.tag_of(12)), (Some("-K2"), Some("-K1")));
     assert_eq!(t.rows().len(), 2);
 }
+
+#[test]
+fn a_clone_shares_the_names_until_one_changes() {
+    let first = table(&[("-K1", 10), ("-K2", 20), ("-K3", 30)]);
+    let mut now = first.clone();
+    now.retain(|_, _| true);
+    assert_eq!((now.remove("-K9"), now.rename("-K9", "-K8")), (None, None));
+    assert!(Arc::ptr_eq(&first.tags, &now.tags) && Arc::ptr_eq(&first.rows, &now.rows), "nothing changed, nothing copied");
+    now.rename("-K2", "-F2");
+    now.retain(|tag, _| tag != "-K3");
+    assert_eq!((first.tag_of(20), first.tag_of(30), first.len()), (Some("-K2"), Some("-K3"), 3));
+    assert_eq!((now.tag_of(20), now.tag_of(30), now.get("-K2"), now.len()), (Some("-F2"), None, None, 2));
+    assert!(Arc::ptr_eq(&first.rows[&10], &now.rows[&10]), "the other rows stay shared");
+}

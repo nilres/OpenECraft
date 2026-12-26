@@ -210,15 +210,15 @@ fn visit(prj: &mut Project, f: &mut dyn FnMut(&mut String, Place)) {
         }
         pg.texts.iter_mut().for_each(|t| f(&mut t.text, place("text", page, t.id, "text")));
     });
-    for (tag, d) in prj.devices.iter_mut() {
+    prj.devices.update(|tag, d| {
         f(&mut d.description, place("device", None, tag, "description"));
         values(&mut d.values, "device", None, tag, f);
-    }
+    });
     for c in &mut prj.cables {
         f(&mut c.description, place("cable", None, c.id, "description"));
         values(&mut c.values, "cable", None, &c.id.to_string(), f);
     }
-    prj.plc_cards.iter_mut().for_each(|(tag, c)| f(&mut c.description, place("plc_card", None, tag, "description")));
+    prj.plc_cards.update(|tag, c| f(&mut c.description, place("plc_card", None, tag, "description")));
     prj.harnesses.iter_mut().for_each(|h| f(&mut h.description, place("harness", None, h.id, "description")));
     prj.potentials.iter_mut().for_each(|p| f(&mut p.description, place("potential", None, &p.name, "description")));
     prj.pct_loops.iter_mut().for_each(|l| f(&mut l.description, place("pct_loop", None, &l.name, "description")));

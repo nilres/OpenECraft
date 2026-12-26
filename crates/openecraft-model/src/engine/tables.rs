@@ -174,7 +174,7 @@ pub(super) fn table_ops_of(before: &Project, after: &Project, tags: &BTreeSet<St
         tags.iter().filter_map(|t| table.get_key_value(t)).map(|(t, v)| (t.clone(), *v)).collect()
     }
     fn device_rows(table: &ByDevice<DeviceData>, tags: &BTreeSet<String>) -> ByDevice<DeviceData> {
-        tags.iter().filter_map(|t| table.get_key_value(t)).map(|(t, v)| (t.clone(), v.clone())).collect()
+        table.only(tags)
     }
     let mut ops = device_ops(&device_rows(&before.devices, tags), &rows(&before.names, tags), &device_rows(&after.devices, tags), &rows(&after.names, tags));
     ops.extend(part_ops(before, after));
@@ -189,7 +189,8 @@ fn changed_rows<'a, T: PartialEq + 'a>(a: impl ExactSizeIterator<Item = (&'a Str
         match (x.peek().copied(), y.peek().copied()) {
             (None, None) => break,
             (Some((ta, va)), Some((tb, vb))) if ta == tb => {
-                if va != vb {
+                // A row both tables share is not read.
+                if !std::ptr::eq(va, vb) && va != vb {
                     f(ta, Some(va), Some(vb));
                 }
                 x.next();

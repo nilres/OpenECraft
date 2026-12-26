@@ -125,19 +125,15 @@ fn project(db: &Db, pages: &BTreeSet<usize>, real: Option<&dyn Fn(usize) -> bool
 }
 
 fn add_rows(prj: &mut Project, rows: &Rows) {
-    prj.devices.extend(rows.0.iter().map(|(tag, row)| (tag.clone(), row.clone())));
-    prj.strips.extend(rows.1.iter().map(|(tag, row)| (tag.clone(), row.clone())));
+    prj.devices.put_all(&rows.0);
+    prj.strips.put_all(&rows.1);
 }
 
 /// The rows of the devices `tags`.
 fn rows_of<'a>(db: &Db, tags: impl Iterator<Item = &'a str>) -> Result<Rows, Error> {
     let (devices, strips) = (db.input::<(), ByDevice<DeviceData>>("devices", &())?, db.input::<(), ByDevice<StripData>>("strips", &())?);
-    let mut out = Rows::default();
-    for tag in tags {
-        out.0.extend(devices.get_key_value(tag).map(|(tag, row)| (tag.clone(), row.clone())));
-        out.1.extend(strips.get_key_value(tag).map(|(tag, row)| (tag.clone(), row.clone())));
-    }
-    Ok(out)
+    let tags: Vec<&str> = tags.collect();
+    Ok((devices.only(tags.iter().copied()), strips.only(tags)))
 }
 
 fn rows_at(db: &Db, ei: u64) -> Result<Rows, Error> {

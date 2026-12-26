@@ -15,23 +15,26 @@
 //! its own row. Two rows with equal names that a file or a merge brings are joined to
 //! the lower id by [`crate::Project::resolve_names`], to theirs by `collab::merge`
 //! (decision 10).
+//!
+//! A clone shares the rows and the tags; the first change after it copies both lists, not the rows (roadmap 2.4, PR E5).
 
 use crate::model::names::{Kind, ObjectName};
 use serde::de::{Deserialize, Deserializer};
 use serde::ser::{Serialize, Serializer};
 use std::borrow::Borrow;
 use std::collections::{BTreeMap, HashMap};
+use std::sync::Arc;
 
 /// The names of the devices by id, with their tags in order.
 #[derive(Clone, Debug, Default)]
 pub struct NameTable {
-    rows: HashMap<u64, ObjectName>,
-    tags: BTreeMap<String, u64>,
+    rows: Arc<HashMap<u64, Arc<ObjectName>>>,
+    tags: Arc<BTreeMap<String, u64>>,
 }
 
 impl PartialEq for NameTable {
     fn eq(&self, other: &Self) -> bool {
-        self.tags == other.tags
+        Arc::ptr_eq(&self.tags, &other.tags) || self.tags == other.tags
     }
 }
 
@@ -74,7 +77,7 @@ impl NameTable {
 
     /// The row of the device `id`.
     pub fn row(&self, id: u64) -> Option<&ObjectName> {
-        self.rows.get(&id)
+        self.rows.get(&id).map(|r| &**r)
     }
 
     /// The tag of the device `id`: the text of its row.
@@ -84,18 +87,18 @@ impl NameTable {
 
     /// Gives the device `tag` the id `id`: the id the tag had is gone. Returns the id the tag had.
     pub fn insert(&mut self, tag: String, id: u64) -> Option<u64> {
-        let old = self.tags.insert(tag.clone(), id);
+        let old = Arc::make_mut(&mut self.tags).insert(tag.clone(), id);
         if let Some(old) = old.filter(|o| *o != id) {
             self.drop_row(old, &tag);
         }
-        self.rows.insert(id, ObjectName { id, kind: Kind::Device, verbatim: tag, ..Default::default() });
+        Arc::make_mut(&mut self.rows).insert(id, Arc::new(ObjectName { id, kind: Kind::Device, verbatim: tag, ..Default::default() }));
         old
     }
 
     /// Takes the row of `id` out when it is the row of `tag`.
     fn drop_row(&mut self, id: u64, tag: &str) {
         if self.rows.get(&id).is_some_and(|r| r.verbatim == tag) {
-            self.rows.remove(&id);
+            Arc::make_mut(&mut self.rows).remove(&id);
         }
     }
 
@@ -103,7 +106,10 @@ impl NameTable {
     where
         String: Borrow<Q>,
     {
-        let (tag, id) = self.tags.remove_entry(tag)?;
+        if !self.tags.contains_key(tag) {
+            return None;
+        }
+        let (tag, id) = Arc::make_mut(&mut self.tags).remove_entry(tag)?;
         self.drop_row(id, &tag);
         Some(id)
     }
@@ -116,16 +122,9 @@ impl NameTable {
     }
 
     pub fn retain(&mut self, mut keep: impl FnMut(&String, &u64) -> bool) {
-        let mut gone = Vec::new();
-        self.tags.retain(|tag, id| {
-            let keep = keep(tag, id);
-            if !keep {
-                gone.push((*id, tag.clone()));
-            }
-            keep
-        });
-        for (id, tag) in gone {
-            self.drop_row(id, &tag);
+        let gone: Vec<String> = self.tags.iter().filter(|(tag, id)| !keep(tag, id)).map(|(tag, _)| tag.clone()).collect();
+        for tag in gone {
+            self.remove(&tag);
         }
     }
 
@@ -144,7 +143,7 @@ impl NameTable {
 
     /// The rows by id, in the order of the ids.
     pub fn rows(&self) -> Vec<&ObjectName> {
-        let mut rows: Vec<&ObjectName> = self.rows.values().collect();
+        let mut rows: Vec<&ObjectName> = self.rows.values().map(|r| &**r).collect();
         rows.sort_by_key(|r| r.id);
         rows
     }

@@ -118,7 +118,7 @@ pub struct Updated {
 }
 
 /// Files the row of the tag `from` under `to`, unless `to` has one.
-fn give_back<T>(rows: &mut crate::model::by_device::ByDevice<T>, from: &str, to: &str) {
+fn give_back<T: Clone>(rows: &mut crate::model::by_device::ByDevice<T>, from: &str, to: &str) {
     if let Some(row) = rows.remove(from) {
         rows.entry(to.to_string()).or_insert(row);
     }
@@ -197,7 +197,7 @@ pub fn update_except(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>, 
                 give_back(&mut prj.plugs, from, to);
                 give_back(&mut prj.plc_cards, from, to);
             }
-            for owner in prj.devices.values_mut().filter_map(|d| d.values.get_mut("device.material_owner")) {
+            for owner in prj.devices.values_mut().filter(|d| d.values.contains_key("device.material_owner")).filter_map(|d| d.values.get_mut("device.material_owner")) {
                 if let Some(to) = back.get(owner.as_str()) {
                     *owner = to.clone();
                 }
