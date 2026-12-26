@@ -390,9 +390,11 @@ die Rechte, die sie hatten.
 ```json
 "grants": [
   { "subject": { "group": "corp:Contractors" }, "role": "viewer", "scope": "Plant 1" },
-  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/Cabinet A" }
+  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/cabinet_a" }
 ]
 ```
+
+Der Name des Abschnitts ist der von `define_working_section` (`cabinet_a`), nicht der Titel, den der Editor zeigt.
 
 Der Server vergleicht jedes Speichern mit dem abgelegten Projekt und beurteilt jede Änderung nach den Objekten, die sie
 berührt. Alle müssen vor und nach der Änderung in einem Abschnitt der Zuweisungen des Benutzers liegen; sonst wird das

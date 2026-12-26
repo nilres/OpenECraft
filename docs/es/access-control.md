@@ -388,9 +388,11 @@ tenían.
 ```json
 "grants": [
   { "subject": { "group": "corp:Contractors" }, "role": "viewer", "scope": "Plant 1" },
-  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/Cabinet A" }
+  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/cabinet_a" }
 ]
 ```
+
+El nombre de la sección es el de `define_working_section` (`cabinet_a`), no el título que muestra el editor.
 
 El servidor compara cada guardado con el proyecto almacenado y juzga cada cambio por los objetos que toca. Todos tienen
 que estar en una sección de las asignaciones del usuario antes y después del cambio; si no, se rechaza el guardado entero

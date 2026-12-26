@@ -390,9 +390,11 @@ droits qu'ils avaient.
 ```json
 "grants": [
   { "subject": { "group": "corp:Contractors" }, "role": "viewer", "scope": "Plant 1" },
-  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/Cabinet A" }
+  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/cabinet_a" }
 ]
 ```
+
+Le nom de la section est celui de `define_working_section` (`cabinet_a`), pas le titre que montre l'éditeur.
 
 Le serveur compare chaque enregistrement au projet stocké et juge chaque modification d'après les objets qu'elle touche.
 Tous doivent être dans une section des attributions de l'utilisateur avant et après la modification ; sinon

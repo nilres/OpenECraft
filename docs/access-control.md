@@ -354,9 +354,11 @@ the project, `view` too. Users without a grant on a section keep the rights they
 ```json
 "grants": [
   { "subject": { "group": "corp:Contractors" }, "role": "viewer", "scope": "Plant 1" },
-  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/Cabinet A" }
+  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/cabinet_a" }
 ]
 ```
+
+The name of the section is the one of `define_working_section` (`cabinet_a`), not the title the editor shows.
 
 The server compares every save with the stored project and judges each change by the objects it touches. All of them
 have to be in a section of the user's grants before and after the change; otherwise the whole save is refused with the
