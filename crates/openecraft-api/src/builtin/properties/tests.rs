@@ -1053,7 +1053,7 @@ fn a_list_property_is_defined_read_and_placed_as_a_whole() {
     assert_eq!(d["overrides"], json!([]));
     let values = run(&mut s, "get_properties", json!({ "object": "device:-M1", "filter": "user.points" })).unwrap();
     let list = values["properties"].as_array().unwrap().clone();
-    assert!(list.len() >= 4 && list.len() % 2 == 0, "{list:?}");
+    assert!(list.len() >= 4 && list.len().is_multiple_of(2), "{list:?}");
     let first = list[0]["value"].as_str().unwrap();
     assert_eq!(list[0]["key"], format!("user.points[\"{first}\"].name"));
     assert_eq!(list[0]["editable"], false);
