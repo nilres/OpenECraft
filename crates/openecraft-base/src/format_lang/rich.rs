@@ -43,9 +43,9 @@ impl Look {
         }
     }
 
-    /// The height of the part in a text of the height `size`, in millimetres.
+    /// The height of the part in a text of the height `size`, in millimetres; within bounds, however deep looks are nested.
     pub fn size(&self, size: f32) -> f32 {
-        ((f64::from(size) * self.scale + self.bigger) as f32).max(0.1)
+        ((f64::from(size) * self.scale + self.bigger) as f32).clamp(0.1, 1000.0)
     }
 }
 
@@ -245,7 +245,7 @@ pub(super) fn call(ev: &mut Eval, name: &str, names: &[Option<String>], values: 
         let mut tab = Tab { gap: 1.0, at: None, align: Align::Left };
         for (n, v) in named {
             match n.as_str() {
-                "at" => tab.at = Some(millimetres(&v)?),
+                "at" => tab.at = Some(millimetres(&v)?.clamp(-10_000.0, 10_000.0)),
                 "align" => {
                     tab.align = match v.text().trim().to_lowercase().as_str() {
                         "left" => Align::Left,

@@ -327,7 +327,8 @@ openecraft-cli plugin uninstall my_plugin
   `plugin update` toma la siguiente más alta, sin id para todos los plugins; `--check true` solo pregunta. Una carpeta o
   un archivo es más reciente cuando la `version` de su `plugin.json` es distinta.
 - **Seguridad.** La instalación no inicia nada del plugin: sus archivos se copian, sin hooks ni submódulos, y se lee su
-  `plugin.json`. Cuando usted confía en él ([Confianza](#confianza)), se ejecuta con los derechos del usuario.
+  `plugin.json`. Cuando usted confía en él ([Confianza](#confianza)), se carga: un programa se ejecuta con los derechos
+  del usuario, un [plugin WASM](#plugins-wasm) en un entorno aislado.
   Se rechazan un id que no está en snake_case, una ruta que sale del origen, un enlace simbólico y una dirección con
   contraseña. Un agente de IA (MCP) puede enumerar los plugins instalados, no cambiarlos.
 - **Archivos.** Una actualización sustituye toda la carpeta del plugin: no debe guardar allí datos propios. La carpeta es
@@ -340,8 +341,8 @@ El panel Plugins del editor hace lo mismo: escriba el origen y elija Instalar, B
 
 ### Confianza
 
-Un plugin externo es un programa con todos sus derechos: puede leer, modificar y enviar todos los archivos a los que usted
-tiene acceso. Por eso la línea de comandos no inicia ninguno antes de que usted diga que confía en él. Hasta entonces un
+Un plugin externo que es un programa tiene todos sus derechos: puede leer, modificar y enviar todos los archivos a los que usted
+tiene acceso. Por eso la línea de comandos no carga ningún plugin externo antes de que usted diga que confía en él. Hasta entonces un
 aviso nombra el plugin, y todo lo demás funciona como siempre:
 
 ```bash
@@ -354,7 +355,8 @@ La primera línea muestra el plugin sin iniciarlo: a quién nombra como autor, d
 lo que puede hacer, la clave que lo firmó y su resumen. La segunda confía en estos archivos, la tercera los rechaza; por un
 plugin rechazado no se pregunta de nuevo. La respuesta se cambia de la misma manera. Un
 [plugin WASM](#plugins-wasm) también necesita una respuesta, pero no inicia ningún programa: se ejecuta en un entorno aislado
-y solo puede hacer lo que se muestra.
+sin archivos ni red, y la pregunta muestra qué `capabilities` declara: leer el proyecto abierto, también modificarlo, o ninguna
+de las dos cosas.
 
 - **La respuesta vale para el resumen**, es decir, para los nombres y contenidos de todos los archivos: tras una actualización
   o cualquier otro cambio la línea de comandos pregunta de nuevo.
@@ -410,6 +412,37 @@ un archivo de la carpeta del plugin, o el plugin no se carga; `..` no lleva fuer
 en `PATH`, y una ruta absoluta se toma como está: ambos quedan fuera del plugin, así que su firma no dice nada de ellos.
 `plugin sign` rechaza una línea de comandos con una ruta relativa que contenga `..`.
 
+### Plugins de una empresa
+
+Una empresa elige plugins para todos sus equipos en el archivo `plugins.json`, junto al archivo de ajustes que nombra
+`OPENECRAFT_COMPANY_SETTINGS`. Se instalan y se inician sin pregunta:
+
+```json
+{
+  "plugins": [
+    { "id": "house_rules", "source": "https://github.com/acme/openecraft-plugins", "folder": "house_rules", "version": "1.4" },
+    { "id": "sap_export", "source": "plugins/sap_export", "digest": "<digest>" }
+  ],
+  "keys": [{ "name": "ACME", "key": "<public key>" }]
+}
+```
+
+- **`digest`** designa exactamente estos archivos; `plugin trust <id>` muestra el resumen de un plugin instalado. Sin él una
+  entrada necesita la `version` exacta de su `plugin.json` y la firma con una de las `keys`. De un repositorio se instala la
+  etiqueta de esa versión (`1.4` o `v1.4`).
+- **`source`** es lo que acepta `plugin install`, o una ruta desde la carpeta del archivo. Sin él el plugin puede iniciarse, pero no
+  se instala por sí solo.
+- **La empresa decide:** otra versión de un plugin nombrado aquí se rechaza, también una firmada, y la respuesta del usuario no
+  cuenta para él. Un plugin firmado con una de las `keys` se inicia en todos los equipos, aunque no esté nombrado.
+  Lo mismo vale para un plugin WASM cargado desde un archivo ZIP, también para uno conservado de una sesión anterior:
+  si se retira su clave o la empresa ya no lo nombra, se pregunta en el siguiente inicio y no se ejecuta antes de que usted lo acepte.
+- **Cuándo se instala:** el editor lo hace junto a la ventana después de iniciarse, la línea de comandos antes de un comando que usa
+  plugins. Un plugin que no se puede obtener en un minuto da un aviso; lo instalado se queda.
+- **Cuando el archivo no se puede leer** (falta la carpeta o una entrada es errónea), nada de él cuenta: un aviso lo dice, y por sus
+  plugins se pregunta como por los demás.
+- **Quién puede cambiarlo** lo deciden los derechos sobre la carpeta: quien puede escribir el archivo puede iniciar programas en
+  todos los equipos. Los agentes de IA (MCP) no pueden nombrarlo, y un proyecto no puede contener tales entradas.
+
 ### Protocolo
 
 Para cada petición OpenECraft inicia el programa (`run`, en la carpeta del plugin), escribe
@@ -419,7 +452,7 @@ instalado, como en Windows, se inicia `python` en su lugar). Cada petición
 tiene `"api": 2`, un `method` y `lang`, el código del idioma en el que el host escribe sus textos (`en`, `de`, `fr`, …), para los textos que un plugin escribe en el idioma del usuario. Una respuesta `{"error": "message"}` (o un código de salida
 distinto de cero, con el mensaje en stderr) es un error. Una respuesta de error puede nombrar el tipo del error con un `code` opcional, uno de los códigos de la [línea de comandos](command-line.md#códigos-de-error-y-archivo-de-registro) (`{"error": "No pump P9", "code": "not_found"}`); el host lo pasa a la línea de comandos, al servidor MCP y al editor, y un código desconocido o ausente es `failed`. Un plugin en Rust lo nombra con `openecraft_api::coded(ErrorKind::NotFound, message)`, una interfaz lo lee con `openecraft_api::kind_of`; `API_VERSION` no cambia. `project` es el proyecto como en
 un archivo `.oec`. Un programa que no ha respondido al cabo de 5 minutos se detiene y la
-petición falla. Los plugins se ejecutan con los derechos del usuario: cargue solo carpetas
+petición falla. Un programa se ejecuta con los derechos del usuario, un [plugin WASM](#plugins-wasm) en un entorno aislado: cargue solo carpetas
 de plugins en las que confíe.
 
 Las peticiones incluyen además `project_features`, una matriz que anuncia lo que admite el
@@ -1604,7 +1637,8 @@ El comando `field_edit_segment` (plugin `field`; `segment` y, opcionalmente, `a`
 
 `list_library_items` (plugin `library`, solo lectura) lista los elementos de biblioteca del
 proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes y los demás
-tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con `kind`,
+tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con
+`standard` (`general`, o la norma del proyecto que lo contiene), `kind`,
 `key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`, `revision_index_scheme`, `segment_definition`, `script`, `numbering_scheme`; otro
 nombre es un error que los enumera.
 
@@ -1615,6 +1649,17 @@ se rechaza. Las fijaciones se guardan en `standards.revision_pins` (por tipo, lo
 elementos, de modo que una fijación sigue a un cambio de nombre); `list_library_items` las da como
 `revision_pins`. `unpin` también acepta un ID así como `key`: la fijación de un elemento que ya no
 existe no la encuentra ninguna clave.
+
+Una norma distinta de General tiene su propia biblioteca maestra: `set_library_master`, `set_library_follow`,
+`sync_library` y `pin_library_revision` aceptan `standard` (una norma que el proyecto nombra; General si falta).
+Una sincronización es de una sola norma: lee los archivos de `library/<norma>/` de su biblioteca maestra, conoce
+los mismos casos que la de General y no cambia ni la lista, ni las fijaciones, ni los elementos de otra norma. Sus
+filas llevan `standard` y se llaman `<norma>:<tipo>:<clave>` (`acme:title_block:Client`), también en `take`; los
+nombres de General quedan como están. Un elemento nuevo o renombrado tras el cual el proyecto encontraría un
+elemento que usa en otra norma no se toma por defecto: su fila tiene `moves` (`from`, `to`: las normas, null para
+un elemento integrado; `used_by`: las páginas y los bloques de informe, vacío cuando lo usa el proyecto entero), y
+`take` con su nombre lo toma. La respuesta tiene `changed`, como la de `set_standards`, y una toma tras la cual
+una página ya no encontraría su elemento se rechaza nombrando las páginas.
 
 El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en una
 forma normal: el `item` de su archivo como JSON sin espacios, las claves de cada objeto
@@ -1648,7 +1693,7 @@ igualmente, con el hash que tendría su propio archivo. La ampliación es compat
 versiones anteriores; `API_VERSION` no cambia.
 
 ```json
-{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+{"items": [{"standard": "general", "kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"standard": "general", "kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"standard": "general", "kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
 
 ### Scripts guardados
