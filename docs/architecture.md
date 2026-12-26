@@ -249,7 +249,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    (the registry kinds), `cross_select` (what a selection on a page is in the panel layout
    and back: cross-select mode, Show in schematic; `cross_select::probe`: the function
    selected in any view, found in the others by its hidden ID and its placements;
-   `cross_select::placements`: the placements of a device, roadmap 2.19).
+   `cross_select::placements`: the placements of a device, roadmap 2.19),
+   `working_sections` (parts of the project as saved filters, which exports and reports are
+   limited to, roadmap 2.39).
 7. Output and exchange formats: `render`, `svg`, `dxf`, `dxf_import`,
    `ref_drawing` (reference drawings: a DXF of another trade under a page or a level,
    its embedded copy, its decoded geometry cached per copy, its placement; drawn by
@@ -293,7 +295,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    with the cache format, program version, build ID (`OPENECRAFT_BUILD_ID`), layouts, codec and folder, a hash keyed
    by a secret of the user, the stamps of the files and the sections, read when every file holds its stamp, with
    the changed files read alone into their sections when they can be (`ProjectFolder::patched`), and written anew
-   otherwise, never an error; `store/parts_index` is the search index of the part files of a project folder in
+   otherwise, never an error; `store/results` is the results cache beside it, `.cache/results/results-<key>.bin`
+   (roadmap 2.11): page scans and check findings named by the hash of what they were made of, taken by the
+   session's module `results` when it opens a project, kept then and at the close; `store/parts_index` is the search index of the part files of a project folder in
    `.cache/parts-index.json`, a cache rebuilt from them, opened by
    `ProjectFolderStore::parts_index` and read by `parts_search` and the parts pane's text filter of the project's
    parts ([storage.md](architecture/storage.md)); `store/parts_folder` is a parts folder (the part files of a
@@ -318,7 +322,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    journal whose files cannot all be read is not opened), and keeps the lines it cannot
    write in memory; one writer per folder; the session of a project folder feeds it and
    folds it into the files of the pages the transactions touched, `Changeset::touched_in`,
-   writing `journal/seq.json` with them, roadmap 3.26 PR 2; `store/replay` replays the lines
+   writing `journal/seq.json` with them, roadmap 3.26 PR 2, as a job beside the window
+   (`openecraft-session` `session/folding`, roadmap 3.14); `store/replay` replays the lines
    the files lack on opening, through `engine::replay`, roadmap 3.26 PR 3; `store/journal_history` keeps
    the folded lines in `history/<client>/<date>-<session>.jsonl` before their segments go, each
    segment headed by the hashes of the segments it follows, roadmap 3.26 PR 4; `store/local`
@@ -366,7 +371,9 @@ refer to each other (the registry kinds take an `&Analysis`).
   `app::<pane>` (beside the editor's `app/<pane>.rs`, which imports them), the file io
   (`io`) and the windows and tools that need no `App`; `openecraft-remote` keeps the
   link to a project server. A new pane is written in `openecraft-panes` against the
-  session and its own state (roadmap 2.46); only the joint to the window is `impl App`.
+  session and its own state and returns what it asks of the window (roadmap 2.46; the
+  conventions test `no_pane_takes_the_app`): `App` calls it in `pane_content`, `tool_pane`
+  or `page_pane` of `app/dock_ui.rs` or in `navigator` of `app/navigator.rs` and does what it asks.
 - `crates/openecraft-session/src/session.rs` holds the document state: the open project, its undo
   history, the analysis (rebuilt after committed changes and language changes, with the
   reports and checks of the registry), the device index, the saved revision and the
@@ -511,9 +518,8 @@ refer to each other (the registry kinds take an `&Analysis`).
   loop and the handful of helpers every pane needs (`notify`, `goto`, `show_pane`,
   `set_workspace`, `replace_project`, `add_page`). The ribbon and quick access row
   (`app/ribbon_ui.rs`), the backstage (`app/backstage.rs`), the status bar, the command
-  search, the settings dialog, the welcome page, the help pane, the Insert center and
-  the running of commands (`app/commands_ui.rs`) are `impl App` blocks in modules of
-  their own; `app/dock_ui.rs` draws the panes, the page tabs and the panes floating
+  search, the settings dialog and the running of commands (`app/commands_ui.rs`) are `impl App` blocks in modules of
+  their own; `app/dock_ui.rs` hands every pane its state and keeps the dock and the panes floating
   as windows (tools open floating unless the user docked them: `dock::Placement`);
   `app/pane_windows_ui.rs` draws the windows of their own with panes, for another
   monitor, as egui viewports (`openecraft_shell::pane_windows`: a tile tree per window,
@@ -523,8 +529,8 @@ refer to each other (the registry kinds take an `&Analysis`).
   are swapped in while drawn, and `goto` sends reference jumps of a frozen page to
   another one (`goto_page` moves the page worked in); `app/window_frame_ui.rs` makes
   the quick access row the title bar of the main window, which has no frame of the
-  system on Windows and Linux. Each tool is a pane function (`fn …_pane(&mut self, ui)`) in its module
-  under `app/` with a state struct; its `open` flag asks for the pane to be shown.
+  system on Windows and Linux. Each tool is a pane function (`fn …_pane(session, …, ui)`) in its module
+  of `openecraft-panes` with a state struct; its `open` flag asks for the pane to be shown.
   Small one-shot dialogs (rename, move by, save as macro, part selection, export
   parameters) stay windows (`app/windows.rs`).
 - Rules that change the project (page order, deleting pages, renaming devices) live
