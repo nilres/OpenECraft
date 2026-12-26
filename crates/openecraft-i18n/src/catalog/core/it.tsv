@@ -593,11 +593,9 @@ Drawing number	Numero disegno
 Drill	Punta
 Drilling	Foratura
 Drilling and milling centre	Centro di foratura e fresatura
-Drive	Azionamento
 Drive type	Tipo di trasmissione
 Driven by	Azionato da
 Driven machine	Macchina azionata
-Drives	Azionamenti
 Drop-out time	Tempo di rilascio
 Duct and rail totals (stock bars)	Totali canaline e guide (barre)
 Duct fill levels	Livelli di riempimento delle canaline
@@ -1128,7 +1126,6 @@ MTTFd	MTTFd
 Machine (example identifiers)	Macchina (identificatori di esempio)
 Machine frame	Telaio della macchina
 Machine number	Numero macchina
-Macro	Macro
 Macro {} has no variant {}	La macro {} non ha la variante {}
 Magnetic sensor	Sensore magnetico
 Magnetic trip current	Corrente di intervento magnetico
@@ -1407,6 +1404,7 @@ Number of switch positions	Numero di posizioni di commutazione
 Number of symbols	Numero di simboli
 Number of undo steps	Numero di passi di annullamento
 Numbering schemes of the revision index	Schemi di numerazione dell'indice di revisione
+Numbering schemes of the library items	Schemi di numerazione degli elementi di libreria
 Numbers (1, 2, 3)	Numeri (1, 2, 3)
 OK, Not OK or Not applicable	OK, Non conforme o Non applicabile
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Gli oggetti vengono copiati solo su una pagina di schema, panoramica o grafica; la pagina {} non è nessuna di queste
@@ -1839,7 +1837,6 @@ Report pages	Pagine di report
 Report scheme {} comes from standard {}, further down the list than {}	Lo schema di report {} viene dalla norma {}, più in basso nell'elenco di {}
 Report schemes	Schemi di report
 Report {} is not available: the plugin that provides it is not loaded	Il report {} non è disponibile: il plugin che lo fornisce non è caricato
-Representation types	Tipi di rappresentazione
 Residual current circuit breaker 1-pole + N (RCBO)	Interruttore magnetotermico differenziale unipolare + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Interruttore magnetotermico differenziale bipolare (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Interruttore magnetotermico differenziale tripolare + N (RCBO)
@@ -2320,6 +2317,8 @@ The middle of the task area has to lie in the floor plan of {}	Il centro dell'ar
 The netlist has no component {} with connected pins	La netlist non ha alcun componente {} con pin collegati
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	La netlist non ha connettori (riferimenti J, P, X, CN, TB): indicare i componenti i cui pin sono le connessioni della scheda
 The next free id is already in use	Il prossimo ID libero è già in uso
+The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lo schema di numerazione del tipo {} viene dalla norma {}, più in basso nell'elenco di {}
+The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lo schema di numerazione del tipo {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
 The operation journal cannot be written ({}): {}	Impossibile scrivere il giornale delle operazioni ({}): {}
 The operation journal stopped: its lines are not written	Il giornale delle operazioni si è fermato: le sue righe non vengono scritte
 The option needs a name	L'opzione richiede un nome
@@ -2520,7 +2519,6 @@ Unknown handle: {}	Punto di presa sconosciuto: {}
 Unknown job {}	Commessa sconosciuta {}
 Unknown kind of furniture: {}	Tipo di arredo sconosciuto: {}
 Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
-Unknown macro	Macro sconosciuta
 Unknown mounting point: {}	Punto di montaggio sconosciuto: {}
 Unknown object: {}	Oggetto sconosciuto: {}
 Unknown revision	Revisione sconosciuta
@@ -2839,6 +2837,7 @@ yellow	giallo
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} è selettivo rispetto a {} solo fino a {} A (corrente di cortocircuito {} A)
 {} is short-circuited	{} è in cortocircuito
 {} is short-circuited through {}	{} è in cortocircuito tramite {}
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} è l'archivio di una cartella di progetto e viene solo letto: importarlo come cartella di progetto per modificare il progetto
 {} is used already	{} è già in uso
 {} is used before it is defined	{} è usato prima di essere definito
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} mantiene la sua struttura: le sue funzioni principali si trovano in riquadri di struttura o regioni diversi ({})
@@ -2878,6 +2877,7 @@ yellow	giallo
 {} takes {} values	{} accetta {} valori
 {} texts are not translated into {}	{} testi non sono tradotti in {}
 {} unused device data records removed	{} record di dati dei dispositivi inutilizzati rimossi
+{} was changed by another program since it was read: open it again and repeat the changes	{} è stato modificato da un altro programma dopo la lettura: aprirlo di nuovo e ripetere le modifiche
 {} was not applied: {}	{} non è stato applicato: {}
 {} wiring marks belong to wires that no longer exist	{} contrassegni di cablatura appartengono a conduttori che non esistono più
 {} without device tag on page {}	{} senza sigla dispositivo a pagina {}

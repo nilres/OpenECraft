@@ -42,8 +42,9 @@ pub const BY_HAND: [&str; 8] =
     ["macro", "page_template", "report_form", "report_definition", "view_definition", "import_scheme", "export_profile", "script"];
 
 /// The kinds this module leaves alone: [`crate::maintenance::compress`] judges the parts, the property
-/// arrangements and the dictionary; the plot style table is in effect for every page.
-pub const ELSEWHERE: [&str; 4] = ["part", "property_scheme", "dictionary", "plot_style_table"];
+/// arrangements and the dictionary; the plot style table is in effect for every page, a numbering scheme for
+/// every item of the kind it numbers.
+pub const ELSEWHERE: [&str; 5] = ["part", "property_scheme", "dictionary", "plot_style_table", "numbering_scheme"];
 
 /// Why an item nothing refers to stays.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
