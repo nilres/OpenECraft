@@ -89,8 +89,8 @@ fn every_click_is_one_step() {
         one_step(&mut session, |s| step(s, click)).unwrap();
     }
     let s = &session.prj.check_settings;
-    assert_eq!(s.disabled_checks(), ["wires"]);
-    assert!(s.message_levels().is_empty() && s.accepted.is_empty());
+    assert_eq!(session.prj.checks().disabled_checks(), ["wires"]);
+    assert!(session.prj.checks().message_levels().is_empty() && s.accepted.is_empty());
 }
 
 #[test]
@@ -209,9 +209,9 @@ fn with_schemes() -> Session {
 #[test]
 fn choosing_a_check_scheme_in_the_pane_is_one_step_that_undoes() {
     let mut session = with_schemes();
-    assert_eq!(schemes(&session.prj.check_settings), (vec!["strict".to_string(), "loose".to_string()], String::new()));
+    assert_eq!(schemes(&session.prj), (vec!["strict".to_string(), "loose".to_string()], String::new()));
     one_step(&mut session, |s| step(s, Step::UseScheme("strict".into()))).unwrap();
-    assert_eq!(schemes(&session.prj.check_settings).1, "strict");
+    assert_eq!(schemes(&session.prj).1, "strict");
     assert!(!session.prj.checks().is_enabled("cables"));
     one_step(&mut session, |s| step(s, Step::UseScheme(String::new()))).unwrap();
     assert!(session.prj.checks().is_enabled("cables"));
