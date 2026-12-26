@@ -195,6 +195,7 @@ Column {} is listed twice	Kolumnen {} anges två gånger
 Columns of the pattern	Mönstrets kolumner
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Kolumner per sida (page), fortsatta över projektet (project) eller över sidorna i samma struktur (nyckeln för en aspekt: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Kolumner, kommaavgränsade: Material, Category, Text, Count, Enclosure, Group, No
+Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Jämförelseschema för ett projekt utan gemensam historik: objekt paras ihop efter dess matchningsnycklar, inte efter ID (standard: det medföljande schemat)
 Conductive frame that needs equipotential bonding	Ledande stativ som måste ingå i potentialutjämningen
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Konfiguration av en kapsling för kapslingstillverkarens konfigurator: system, storlek, komponenter, tillbehör och bearbetning
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	Konfiguratorvillkor, t.ex. HEATER=yes (tomt: kopplas manuellt)
@@ -557,6 +558,10 @@ Invalid title block elements: {}	Ogiltiga element i namnrutan: {}
 Invalid value for {}: {}	Ogiltigt värde för {}: {}
 Invalid view definition: {}	Ogiltig vydefinition: {}
 It goes back by itself while nothing moves it forward	Den går tillbaka av sig själv så länge ingenting flyttar den framåt
+It runs in a sandbox without files and network and does not see the project	Det körs i en isolerad miljö utan filer och nätverk och ser inte projektet
+It runs in a sandbox without files and network: it can read and change the open project	Det körs i en isolerad miljö utan filer och nätverk: det kan läsa och ändra det öppna projektet
+It runs in a sandbox without files and network: it can read the open project	Det körs i en isolerad miljö utan filer och nätverk: det kan läsa det öppna projektet
+It runs with your rights: it can read, change and send all files you have access to	Det körs med dina rättigheter: det kan läsa, ändra och skicka alla filer du har åtkomst till
 Item id	Objekt-ID
 Item id of the frame	Elementets id för ramen
 Item id of the function it shows; 0: a function of its own	Objekt-id för funktionen den visar; 0: en egen funktion
@@ -848,6 +853,7 @@ No built-in check is named {}: it applies to a check of a plugin of that name (l
 No built-in page type {}	Ingen inbyggd sidtyp {}
 No bus system {}	Inget bussystem {}
 No checkpoint {}	Ingen kontrollpunkt {}
+No comparison scheme {}	Inget jämförelseschema {}
 No connection class {}	Ingen förbindelseklass {}
 No connection point {} on this page	Ingen anslutningspunkt {} på den här sidan
 No connection symbol with id {}	Ingen förbindelsesymbol med id {}
@@ -1067,6 +1073,7 @@ Plot frame (list_frames); empty = the project default	Ritningsram (list_frames);
 Plot frames, title blocks and page templates of the project	Ritningsramar, namnrutor och sidmallar i projektet
 Plug tag, e.g. -X10	Kontaktdonsbeteckning, t.ex. -X10
 Plugin id '{}' is not snake_case	Plugin-ID '{}' är inte snake_case
+Plugin {} is a program: only WASM plugins are loaded from a file	Plugin {} är ett program: endast WASM-plugins läses in från en fil
 Plugin {} is loaded twice	Plugin {} är inläst två gånger
 Plugin {} needs a newer OpenECraft (API {})	Plugin {} kräver en nyare OpenECraft (API {})
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Insticksprogram {}: kommandot {} behöver inget projekt men kan ändra det; bara ett kommando med effekten read kan köras utan projekt
@@ -1434,6 +1441,7 @@ Text while a revision is a draft or nothing is released yet (placeholders allowe
 Text while a revision is in review or was rejected	Text medan en revision granskas eller har avvisats
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; platshållare som {page} eller {prop:Name} fylls i när den ritas
 The ID this computer has in the project, as its entry in the client table holds it	Det ID den här datorn har i projektet, så som dess post i klienttabellen anger det
+The archive has no {}	Arkivet har ingen {}
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Ett hörns armar är en lodrät och en vågrät riktning, t.ex. down left, inte {}
 The cable definition line crosses no wire	Kabeldefinitionslinjen korsar ingen ledning
 The cable definition line has no length	Kabeldefinitionslinjen har ingen längd

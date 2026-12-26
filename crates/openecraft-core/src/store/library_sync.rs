@@ -296,7 +296,8 @@ fn settle(rows: &mut [Row]) {
 /// or rename one, so that the project finds an item it uses (`uses`) in another standard: each names the item's
 /// pages ([`Row::moves`]).
 pub fn ask_for_used(prj: &Project, ours: &Side, theirs: &Side, plan: &mut SyncPlan, uses: Uses) {
-    let new_key = |r: &Row| r.by_default && (r.case == Case::New || r.project_key.is_some());
+    // Those a dialog proposes as the newer side are asked for too.
+    let new_key = |r: &Row| (r.by_default || r.case.decided() && r.proposed == Some("source") && r.held_by.is_none()) && (r.case == Case::New || r.project_key.is_some());
     if is_general(ours.standard()) || !plan.rows.iter().any(new_key) {
         return;
     }
@@ -477,8 +478,9 @@ fn items_in(standard: &str, items: Vec<Item>) -> Vec<Item> {
 pub fn side_of(fs: &dyn FileSystem, dir: &Path, standard: &str) -> Result<Side, String> {
     let mut files = Files::new();
     let mut times = BTreeMap::new();
-    storage::refuse_links(fs, dir, [library::DIR])?;
-    let mut stack = vec![dir.join(library::DIR)];
+    storage::refuse_links(fs, dir, [format!("{}/{standard}", library::DIR).as_str()])?;
+    // Only its own folder: a master is read once for each standard.
+    let mut stack = vec![dir.join(library::DIR).join(standard)];
     while let Some(at) = stack.pop() {
         for entry in fs.list(&at).unwrap_or_default() {
             if entry.stat.is_dir {

@@ -53,7 +53,7 @@ impl App {
     /// this user trusted is read; another one is asked for ([`MasterTrust`]).
     fn look_at_library_masters(&mut self, ctx: &egui::Context) {
         self.library_masters.asking.clear();
-        self.library_sync = LibrarySyncUi::default();
+        self.library_sync = LibrarySyncUi { project: self.current, ..Default::default() };
         let standards = &self.session.prj.standards;
         let mut named: Vec<String> = standards.named().into_iter().filter(|s| standards.master(s).is_some()).map(String::from).collect();
         named.push(GENERAL.to_string());
@@ -84,6 +84,11 @@ impl App {
     /// else from a folder the user picks (also with Other folder… of the dialog: `pick`).
     /// A master this user has not trusted yet is asked for first.
     pub(super) fn start_library_sync(&mut self, ctx: &egui::Context, standard: &str, pick: bool) {
+        if self.library_sync.project != self.current {
+            // The dialogs and questions of another open project end.
+            self.library_masters.asking.clear();
+            self.library_sync = LibrarySyncUi { project: self.current, ..Default::default() };
+        }
         let named = self.session.prj.standards.master(standard).filter(|_| !pick);
         let master = self.library_masters.may_read(standard, named);
         if master.is_none() && named.is_some() {
@@ -154,6 +159,10 @@ impl App {
 
     /// The dialog of the sync while it has a plan.
     pub(super) fn library_sync_window(&mut self, ctx: &egui::Context) {
+        // A plan of one project is not taken into another that came to the front.
+        if self.library_sync.project != self.current {
+            return;
+        }
         self.library_master_window(ctx);
         if self.library_sync.dialog.is_none() {
             return;

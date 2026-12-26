@@ -715,6 +715,31 @@ fn a_new_item_that_wins_a_used_key_is_taken_only_when_named() {
 }
 
 #[test]
+fn an_item_changed_on_both_sides_and_renamed_in_the_source_names_the_pages_it_moves() {
+    let (p, prj) = pair_with_standards("standard-renamed");
+    let changed = block(&prj, "acme", "Client", "Project");
+    commit(&p.fs, &p.original, &prj, &changed, &mut writer(&p.rec, || 1_000_000));
+    // The master changes the block later and renames it.
+    let mut master = block(&prj, "acme", "Client", "Master");
+    master.standards.libraries.get_mut("acme").unwrap().title_block.iter_mut().find(|b| b.name == "Client").unwrap().name = "Customer".into();
+    let ids = master.standards.ids.get_mut("acme").unwrap().get_mut("title_block").unwrap();
+    let id = ids.remove("Client").unwrap();
+    ids.insert("Customer".into(), id);
+    commit(&p.fs, &p.copy, &prj, &master, &mut writer(&p.rec, || 2_000_000));
+    let (_, ours, theirs) = sides(&*p.fs, &changed, p.original.parent(), p.copy.parent().unwrap(), "acme").unwrap();
+    let mut plan = plan(&ours, &theirs);
+    let uses = |_: &Project, after: &Project| {
+        let gone = !after.standards.libraries["acme"].title_block.iter().any(|b| b.name == "Client");
+        let moved = Moved { kind: "title_block".into(), key: "Client".into(), from: Some("acme".into()), to: Some("iec".into()), used_by: vec!["2".into()] };
+        if gone { vec![moved] } else { Vec::new() }
+    };
+    ask_for_used(&changed, &ours, &theirs, &mut plan, &uses);
+    let row = plan.rows.iter().find(|r| r.key == "Customer").unwrap();
+    assert_eq!((row.case, row.proposed, row.by_default), (Case::BothChanged, Some("source"), false));
+    assert_eq!(row.moves.as_ref().map(|m| m.used_by.clone()), Some(vec!["2".to_string()]));
+}
+
+#[test]
 fn a_source_without_items_of_the_standard_is_named() {
     let (p, prj) = pair("standard-none");
     let e = sides(&*p.fs, &prj, p.original.parent(), p.copy.parent().unwrap(), "acme").unwrap_err();

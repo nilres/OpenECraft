@@ -1,7 +1,6 @@
 use openecraft_core::production::SheetExt;
 use super::*;
 use crate::commands::{self, Kind};
-use openecraft_core::arrange::Align;
 use openecraft_core::lighting::SceneKind;
 use openecraft_core::review::{MarkupKind, Pen};
 use openecraft_core::{conndef, graphics, routing};
@@ -106,7 +105,7 @@ impl App {
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some_and(|id| !self.cable_outside(id)) && self.page_unlocked() && !self.view_only() && self.can_rename_cable(),
             Cmd::NewTerminalStrip => !self.view_only(),
-            Cmd::Git | Cmd::GitSetUp | Cmd::GitCommit | Cmd::GitSync | Cmd::GitBranches => openecraft_ui::io::has_file_system(),
+            Cmd::Git | Cmd::GitSetUp | Cmd::GitCommit | Cmd::GitSync | Cmd::GitBranches | Cmd::GitPullRequest | Cmd::GitClone => openecraft_ui::io::has_file_system(),
             Cmd::SyncLibrary => openecraft_ui::io::has_file_system() && !self.view_only(),
             Cmd::CheckLibraryFiles => !self.view_only() && self.session.saves_per_operation() && !self.session.on_own_file_system(),
             Cmd::EditFormat => !self.view_only() && format_ui::formattable(&self.session.prj).next().is_some(),
@@ -586,6 +585,11 @@ impl App {
                 self.git_ui.show_branches();
                 self.show_pane(Pane::Tool(ToolPane::Git));
             }
+            Cmd::GitPullRequest => {
+                self.git_ui.show_pull_request();
+                self.show_pane(Pane::Tool(ToolPane::Git));
+            }
+            Cmd::GitClone => self.git_clone.show(io::projects_folder()),
             Cmd::GitCommit => {
                 self.git_ui.show_commit();
                 self.show_pane(Pane::Tool(ToolPane::Git));
@@ -1345,28 +1349,9 @@ impl App {
                     }
                 });
             }
-            Cmd::Align => {
-                let runs = self.plugins.command("align_items").is_some();
-                for a in Align::ALL {
-                    let button = ui.add_enabled(runs, egui::Button::new(super::arrange_ui::align_title(a)));
-                    if (if runs { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Drawing"))) }).clicked() {
-                        if let Err(e) = openecraft_panes::app::command_search::align_selection(&mut self.session, &self.plugins, page, &self.editor.selection, a) {
-                            self.notify_error(&ctx, e);
-                        }
-                        ui.close();
-                    }
-                }
-            }
-            Cmd::Distribute => {
-                let runs = self.plugins.command("distribute_items").is_some();
-                for (label, horizontal) in [(tr("Horizontally"), true), (tr("Vertically"), false)] {
-                    let button = ui.add_enabled(runs, egui::Button::new(label));
-                    if (if runs { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Drawing"))) }).clicked() {
-                        if let Err(e) = openecraft_panes::app::command_search::distribute_selection(&mut self.session, &self.plugins, page, &self.editor.selection, horizontal) {
-                            self.notify_error(&ctx, e);
-                        }
-                        ui.close();
-                    }
+            Cmd::Align | Cmd::Distribute => {
+                if let Some(e) = super::arrange_ui::arrange_menu(&mut self.session, &self.plugins, &self.editor.selection, cmd, ui) {
+                    self.notify_error(&ctx, e);
                 }
             }
             Cmd::SpecialText => {

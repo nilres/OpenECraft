@@ -281,3 +281,24 @@ fn a_folder_the_manifest_does_not_name_is_told_once_and_taken_on_request() {
     let read = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap().project;
     assert_eq!(read.standards.libraries["acme"].title_block[0].name, "Client");
 }
+
+#[test]
+fn files_taken_from_a_folder_that_stays_unnamed_are_not_removed_by_the_commit() {
+    let (fs, manifest, prj) = folder("held-back");
+    let (taken, broken) = (acme_block(&manifest, "Client"), acme_block(&manifest, "Broken"));
+    fs.create_dir_all(taken.parent().unwrap()).unwrap();
+    fs.write(&taken, &acme_file("Client", "Placed")).unwrap();
+    fs.write(&broken, b"{").unwrap();
+    let mut made = None;
+    let looked = take_changes(&fs, &manifest, &prj, &Watch::default().scan_all(&fs, &manifest), |next| {
+        made = Some(next);
+        Ok(true)
+    });
+    assert_eq!((looked.applied, looked.invalid.len()), (vec!["acme:title_block:Client".to_string()], 1));
+    let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+    store.commit(&Changeset::between(Some(&prj), &made.unwrap()).unwrap()).unwrap();
+    assert_eq!(fs.read(&taken).unwrap(), acme_file("Client", "Placed"), "the file stays as it was placed");
+    assert_eq!(fs.read(&broken).unwrap(), b"{");
+    let read = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap().project;
+    assert_eq!(read.standards.libraries["acme"].title_block[0].name, "Client");
+}

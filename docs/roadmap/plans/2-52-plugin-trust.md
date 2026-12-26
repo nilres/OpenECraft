@@ -28,8 +28,8 @@ what it may do; a signature that does not match is refused; covered by tests.
 - **No loading without a gate.** `load_dir` takes a gate as an argument, so a front end that forgets it does not compile.
   The gate gets the folder, id, author and what the plugin may do, and answers *load*, *ask* or *refuse*. Only *load* starts
   the program. A plugin held back is kept in a list for the front end to show.
-- **What it may do** is a type of its own (`Abilities`), today only *everything the user may* for a process plugin. The
-  capabilities of a WASM plugin (#1604) become its second case in the last pull request.
+- **What it may do** is a type of its own (`Abilities`), *everything the user may* for a program and
+  *a sandbox*, with the declared rights to read and to change the open project, for a WASM plugin (#1604).
 - **Order.** The first rule that fits decides:
   1. The signature does not match the files: refuse.
   2. The id is in the company set: load when it is what the entry names, otherwise refuse. An entry with `digest` needs
@@ -99,6 +99,9 @@ what it may do; a signature that does not match is refused; covered by tests.
 - **Installed like any other plugin** (2.51) into the plugins folder of the computer when missing or when it is not what the entry names,
   as a background job in the editor and before the first command on the command line. Without a network the plugins already
   there load; an entry that cannot be installed gives a note and stops nothing.
+- **A file that cannot be read trusts nothing.** The folder is away, or one entry is wrong: neither entries nor keys count, a note
+  says why, and the plugins ask. Reading only the good entries could turn a refusal into a question.
+- **What is fetched is checked before it replaces anything**, and a folder no installation made is never replaced.
 - **Who may write it** is decided by the rights on the company's folder. A workstation that can be made to read another
   `OPENECRAFT_COMPANY_SETTINGS` is already under someone else's control.
 
@@ -107,7 +110,8 @@ what it may do; a signature that does not match is refused; covered by tests.
 - **A project.** Company set and keys are read only from the company's file, the answers only from the user's file.
   Neither is a setting, so no project, settings scheme, library or project server can carry one.
 - **An AI agent (MCP).** Trusting, signing and making keys are refused for it, as installing is. Tools that write files must
-  also refuse the plugins folder, `trusted-plugins.json` and the company's folder, or an agent could write its own answer.
+  also refuse the plugins folder, `trusted-plugins.json` and the company's `plugins.json`, or an agent could write its own answer. The rest of the company's
+  folder stays open: templates and dictionaries lie there, and a changed plugin in it fails its digest or signature.
 - **A plugin**, by its texts: id, author and description are shown shortened and on one line, so that they cannot imitate the
   question.
 

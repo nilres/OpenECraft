@@ -197,9 +197,10 @@ pub fn follow(fs: Fs, session: &mut Session, source: &Path, standard: &str) -> R
     Ok((n, d.replan(session)?))
 }
 
-/// A row is first chosen when the rule takes it by default or, changed on both sides, when the source's date is newer.
+/// A row is first chosen when the rule takes it by default or, changed on both sides, when the source's date is newer; one
+/// that would give a page another item (`Row::moves`) only by the user.
 fn proposed(r: &Row) -> bool {
-    r.by_default || (r.case.decided() && r.proposed == Some("source") && r.held_by.is_none())
+    r.moves.is_none() && (r.by_default || (r.case.decided() && r.proposed == Some("source") && r.held_by.is_none()))
 }
 
 fn writes(session: &Session) -> (u64, u64) {
@@ -241,10 +242,13 @@ pub fn choice_text(row: &Row) -> String {
 
 /// The side the dialog proposes for a row changed on both sides, as shown.
 pub fn proposal_text(row: &Row) -> String {
+    if let Some(moved) = &row.moves {
+        return moves_text(moved);
+    }
     match row.proposed {
         Some("source") => tr("Source (newer)").to_string(),
         Some(_) => tr("Project (newer)").to_string(),
-        None => row.moves.as_ref().map(moves_text).unwrap_or_default(),
+        None => String::new(),
     }
 }
 
@@ -265,6 +269,8 @@ pub fn moves_text(moved: &Moved) -> String {
 /// The dialog's state in the editor.
 #[derive(Default)]
 pub struct LibrarySyncUi {
+    /// The open project the dialogs are of: with another one in front they are not shown.
+    pub project: u32,
     pub dialog: Option<SyncDialog>,
     /// The dialogs of further standards, shown one after the other.
     pub waiting: VecDeque<SyncDialog>,
