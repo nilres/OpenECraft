@@ -57,7 +57,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 mod standards;
 
 pub(crate) use standards::{keys_held, kind_of, named_in};
-pub use standards::{kind_in, standard_of, Named};
+pub use standards::{kind_in, standard_of, Named, STANDARDS_LAYOUT};
 #[cfg(test)]
 pub(crate) use standards::with_standards;
 

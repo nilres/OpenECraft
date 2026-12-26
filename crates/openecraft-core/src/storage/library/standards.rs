@@ -22,7 +22,28 @@ const FIELD: &str = "standards";
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Named(BTreeSet<String>);
 
+/// The first folder layout whose manifest names the standards whose library folders are the project's.
+pub const STANDARDS_LAYOUT: u32 = 29;
+
 impl Named {
+    /// Of the `standards` a manifest of the folder layout `layout` names. A folder of an older layout has General's alone:
+    /// what else is in `library/` was put there by somebody else.
+    pub fn by(layout: u32, standards: &[String]) -> Named {
+        if layout < STANDARDS_LAYOUT { Named::default() } else { Named::of(standards) }
+    }
+
+    /// [`Named::by`] of the content of a manifest; one that cannot be read names none.
+    pub fn of_manifest(content: &[u8]) -> Named {
+        #[derive(Default, Deserialize)]
+        #[serde(default)]
+        struct Manifest {
+            layout: u32,
+            standards: Vec<String>,
+        }
+        let Manifest { layout, standards } = serde_json::from_slice(content).unwrap_or_default();
+        Named::by(layout, &standards)
+    }
+
     /// Of the names `standards`, those a folder can have.
     pub fn of<S: AsRef<str>>(standards: impl IntoIterator<Item = S>) -> Named {
         Named(standards.into_iter().map(|s| s.as_ref().to_string()).filter(|s| has_folder(s)).collect())
@@ -178,7 +199,7 @@ fn ids_in(node: &[(String, Node)]) -> Result<BTreeMap<String, Ids>, String> {
 fn put_ids(node: &mut Vec<(String, Node)>, ids: &BTreeMap<String, Ids>) -> Result<(), String> {
     node.retain(|(key, _)| key != "ids");
     if !ids.is_empty() {
-        node.push(("ids".into(), node_of(&*to_raw(ids)?)?));
+        node.push(("ids".into(), node_of(&to_raw(ids)?)?));
     }
     Ok(())
 }

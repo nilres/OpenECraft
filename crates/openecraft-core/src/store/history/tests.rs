@@ -1096,6 +1096,7 @@ fn a_long_history_of_one_item_is_ordered_in_no_time() {
     // Two working copies that take turns, the clock of one a year behind.
     let revisions: Vec<Revision> = (0..6_000_u64)
         .map(|n| Revision {
+            standard: "general".into(),
             copy: if n % 2 == 0 { "aaaa0000" } else { "bbbb0000" }.into(),
             seq: n,
             client: String::new(),

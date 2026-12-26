@@ -655,8 +655,11 @@ fn lost_schemes(base: Option<&Node>, ours: &Node, theirs: &Node, found: &mut Vec
     }
 }
 
+/// Items of standards: `<standard>/<kind>` and key.
+type Keys = BTreeSet<(String, String)>;
+
 /// The items of the standards the index holds (`project.standards.libraries`), as `<standard>/<kind>` and key.
-fn held_standards(index: &Node) -> BTreeSet<(String, String)> {
+fn held_standards(index: &Node) -> Keys {
     let libraries = field_named(index, "project").and_then(|project| field_named(project, "standards")).and_then(|standards| field_named(standards, "libraries"));
     let mut out = BTreeSet::new();
     let Some(Node::Map(libraries)) = libraries else { return out };
@@ -670,7 +673,7 @@ fn held_standards(index: &Node) -> BTreeSet<(String, String)> {
 }
 
 /// The items of the standards the index of a project folder names as library files (`filed`), as [`held_standards`].
-fn filed_standards(index: &Node) -> BTreeSet<(String, String)> {
+fn filed_standards(index: &Node) -> Keys {
     let Some(Node::Map(filed)) = field_named(index, "filed") else { return BTreeSet::new() };
     let keys = |keys: &Node| match keys {
         Node::List(keys) => keys.iter().filter_map(|key| match key {
@@ -689,10 +692,10 @@ fn lost_standard_items(base: Option<&Node>, ours: &Node, theirs: &Node, found: &
     let base_filed = filed_standards(base);
     let sides = [ours, theirs].map(|side| (held_standards(side), filed_standards(side)));
     for item in held_standards(base).difference(&base_filed) {
-        let gone = |(held, filed): &(BTreeSet<(String, String)>, BTreeSet<(String, String)>)| !held.contains(item) && !filed.contains(item);
-        let moved = |(_, filed): &(BTreeSet<(String, String)>, BTreeSet<(String, String)>)| filed.contains(item);
+        let gone = |(held, filed): &(Keys, Keys)| !held.contains(item) && !filed.contains(item);
+        let moved = |(_, filed): &(Keys, Keys)| filed.contains(item);
         if let Some(by) = side_of(gone(&sides[0]) && moved(&sides[1]), gone(&sides[1]) && moved(&sides[0])) {
-            found.push(Found { place: format!("project.standards.libraries/{}[{}]", item.0, item.1), change: Change::Deleted(by) });
+            found.push(Found::new(format!("project.standards.libraries/{}[{}]", item.0, item.1), Change::Deleted(by)));
         }
     }
 }

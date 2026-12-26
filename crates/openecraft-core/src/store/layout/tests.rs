@@ -1060,7 +1060,7 @@ fn an_older_gitignore_gets_the_lines_of_the_backup_and_the_record() {
 fn an_unchanged_record_is_not_written_again() {
     let dir = temp_dir("record-same").join("plant");
     let folder = ProjectFolder::create(&dir, &demo_project()).unwrap();
-    let mut seen = Step::new(Arc::new(hash_disk(&crate::fsys::Native, &dir)));
+    let mut seen = Step::new(Arc::new(hash_disk(&crate::fsys::Native, &dir, &folder.named())));
     folder.record(&seen).unwrap();
     let path = dir.join(integrity::HASHES);
     std::fs::write(&path, "kept").unwrap();
@@ -1110,7 +1110,7 @@ fn a_half_merged_manifest_is_not_written_over() {
     edited.info.name.push_str(" (edited)");
     assert!(folder.save(&edited).unwrap().foreign >= 1);
     assert_eq!(std::fs::read_to_string(&manifest).unwrap(), merged);
-    assert!(folder.stamp(FOLDER_LAYOUT + 1).is_err());
+    assert!(folder.stamp(FOLDER_LAYOUT + 1, &[]).is_err());
     assert_eq!(std::fs::read_to_string(&manifest).unwrap(), merged);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
@@ -2123,7 +2123,7 @@ fn reading_a_project_folder_writes_nothing_into_it() {
     let writes = memory.writes();
     store.peek().unwrap();
     store.load().unwrap();
-    hash_disk(&*fs, manifest.parent().unwrap());
+    hash_disk(&*fs, manifest.parent().unwrap(), &named_by(&*fs, &manifest));
     assert_eq!(memory.writes(), writes);
 }
 
@@ -3863,7 +3863,7 @@ fn folders_of_files_named_by_their_hash_are_read_behind_a_link() {
 fn folder_to_link(fs: &Fs, dir: &Path) -> (ProjectFolder, Project, Vec<String>) {
     let folder = ProjectFolder::create_in(fs, dir, &with_document()).unwrap();
     let project = folder.load().unwrap().project;
-    let files: Vec<String> = listed_project_files(&**fs, dir).unwrap().into_iter().map(|file| file.name).collect();
+    let files: Vec<String> = listed_project_files(&**fs, dir, &folder.named()).unwrap().into_iter().map(|file| file.name).collect();
     let one = |wanted: &dyn Fn(&str) -> bool| files.iter().find(|name| wanted(name)).unwrap().clone();
     let page = format!("pages/{}.json", project.pages[0].id);
     let mut sorts = vec![INDEX_FILE.to_string(), page, one(&|n| n.ends_with(storage::graphics::EXT)), one(&|n| n.starts_with("data/")), one(&|n| n.starts_with("library/"))];

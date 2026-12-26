@@ -36,7 +36,7 @@ fn the_items_of_two_standards_go_into_files_and_come_back() {
     let (files, read) = folder_files(&prj, &[]);
     assert_eq!(read.standards, prj.standards);
     let mut again = storage::split(&read).unwrap();
-    extract(&mut again).unwrap();
+    super::super::extract(&mut again).unwrap();
     assert_eq!(again, files, "the same bytes");
     // The list stays in the index, the items and their IDs are in their files.
     let index = String::from_utf8(files[INDEX].clone()).unwrap();

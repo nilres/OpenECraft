@@ -231,7 +231,7 @@ pub struct Manifest {
     pub layout: u32,
     /// Identifies the project through copies and renames.
     pub id: String,
-    /// The standards of the project in the order of their precedence, General last: from [`STANDARDS_LAYOUT`] on
+    /// The standards of the project in the order of their precedence, General last: from [`library::STANDARDS_LAYOUT`] on
     /// those whose folders in `library/` are the project's.
     pub standards: Vec<String>,
 }
@@ -240,18 +240,13 @@ impl Manifest {
     /// The standards whose library folders an open reads. A folder of an older layout has General's alone: what else
     /// is in `library/` was put there by somebody else.
     pub(crate) fn named(&self) -> library::Named {
-        if self.layout < STANDARDS_LAYOUT { library::Named::default() } else { library::Named::of(&self.standards) }
+        library::Named::by(self.layout, &self.standards)
     }
 }
 
-/// [`Manifest::named`] of the content of a manifest; one that cannot be read names none.
-pub(crate) fn named_in(manifest: &[u8]) -> library::Named {
-    serde_json::from_slice::<Manifest>(manifest).map(|m| m.named()).unwrap_or_default()
-}
-
-/// [`named_in`] of the manifest on disk.
+/// The standards the manifest on disk names; one that cannot be read names none.
 pub(super) fn named_by(fs: &dyn FileSystem, manifest: &Path) -> library::Named {
-    fs.read(manifest).map(|content| named_in(&content)).unwrap_or_default()
+    fs.read(manifest).map(|content| library::Named::of_manifest(&content)).unwrap_or_default()
 }
 
 /// The folders in `library/` of the folder of `manifest` with library files of a standard the manifest does not name
@@ -874,6 +869,14 @@ impl ProjectFolder {
         self.disk_manifest().ok().flatten().as_ref().unwrap_or(&self.manifest).named()
     }
 
+    /// [`ProjectFolder::named`] for a list of the files: General alone where `library/` holds nothing else, without
+    /// a read of the manifest.
+    fn named_for_list(&self) -> library::Named {
+        let general = Some(std::ffi::OsStr::new(library::STANDARD));
+        let others = self.fs.list(&self.dir().join(LIBRARY)).unwrap_or_default().iter().any(|entry| entry.path.file_name() != general);
+        if others { self.named() } else { library::Named::default() }
+    }
+
     /// The standards the manifest names after a write of the index `index` (none: it is not written, they stay): those
     /// of the project (`Standards::named`), then General. One the manifest did not name whose folder holds library files this
     /// process does not know (`seen`) is held back, so that no file placed by hand is taken for the project's; one it
@@ -1084,7 +1087,7 @@ impl ProjectFolder {
         let (dir, fs) = (self.dir(), &*self.fs);
         let cached = phases::time("cache", || cache::read(fs, dir, ctx, FOLDER_LAYOUT)).map_err(|e| (e, None))?;
         let taken = if write { cache::clock(fs, dir).map(|(taken, _)| taken) } else { None };
-        let listed = phases::time("list", || listed_files(fs, dir, &self.named())).map_err(|e| (e, None))?;
+        let listed = phases::time("list", || listed_files(fs, dir, &self.named_for_list())).map_err(|e| (e, None))?;
         let now = phases::time("check", || stamps::check(fs, &listed, &cached.files.stamps, taken, &|_| true)).map_err(|e| (e, None))?;
         let documents = format!("{DOCUMENTS}/");
         let before: Vec<(&String, &Stamp)> = cached.files.stamps.iter().filter(|(rel, _)| !rel.starts_with(&documents)).collect();
@@ -1337,7 +1340,7 @@ impl ProjectFolder {
         let mut items = Files::new();
         let listed = match listed {
             Some(listed) => listed,
-            None => phases::time("list", || listed_files(fs, dir, &self.named()))?,
+            None => phases::time("list", || listed_files(fs, dir, &self.named_for_list()))?,
         };
         phases::time("read", || -> Result<(), String> {
             for file in listed {
@@ -2104,7 +2107,7 @@ impl ProjectFolder {
     fn archive_copy(prj: &Project, entries: &[(String, Vec<u8>)], history: bool, opts: &ArchiveOptions, reports: archive::Reports) -> Result<Vec<u8>, String> {
         let fs: Fs = std::sync::Arc::new(fsys::MemoryFs::new());
         let folder = ProjectFolder::create_in(&fs, Path::new("/copy"), prj)?;
-        let named = entries.iter().find(|(name, _)| !name.contains('/') && is_manifest(Path::new(name))).map(|(_, content)| named_in(content)).unwrap_or_default();
+        let named = entries.iter().find(|(name, _)| !name.contains('/') && is_manifest(Path::new(name))).map(|(_, content)| library::Named::of_manifest(content)).unwrap_or_default();
         let own = folder.named();
         for (rel, content) in entries.iter().filter(|(rel, _)| is_beside_project(rel, history, &named) && !own.is_file(rel)) {
             write_atomic(&*fs, &folder.dir().join(rel), content)?;
@@ -2500,8 +2503,6 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// commit of an older folder raises it and writes every file: the versions before do not take
 /// the files of this one.
 pub const FOLDER_LAYOUT: u32 = 29;
-/// The first layout whose manifest names the standards whose library folders are the project's.
-const STANDARDS_LAYOUT: u32 = 29;
 
 /// Makes the project folder of `manifest`, written by this version for `prj`, one of folder layout 25
 /// (split layout 8, [`storage::to_layout_8`]): the maps keyed by device or route by their texts.

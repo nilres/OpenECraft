@@ -472,7 +472,7 @@ pub(crate) fn folder_files(entries: &[(String, Vec<u8>)]) -> Result<Option<(Stri
         }
     }
     let Some((manifest, content)) = entries.iter().find(|(n, _)| !n.contains('/') && n.to_ascii_lowercase().ends_with(".oecproj")) else { return Ok(None) };
-    let named = crate::store::layout::named_in(content);
+    let named = storage::library::Named::of_manifest(content);
     let mut files = storage::Files::new();
     let mut items = storage::Files::new();
     for (name, content) in entries {
