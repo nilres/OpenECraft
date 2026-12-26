@@ -77,7 +77,7 @@ pub struct PropertiesUi {
     pub values_grid: GridState,
     pub gallery_filter: String,
     /// The entry of the gallery selected, with the object it is shown at and what it gives there.
-    pub gallery: Option<(&'static str, Option<(String, String)>)>,
+    pub gallery: Option<(String, Option<(String, String)>)>,
 }
 
 impl PropertiesUi {
@@ -177,7 +177,7 @@ pub enum Step {
     /// Adds what a property library holds.
     Import(Box<Library>),
     /// Adds the entry of the property gallery to the project.
-    FromGallery(&'static str),
+    FromGallery(String),
 }
 
 /// An edit of the function definition or placement scheme being typed into: it stays open while the user types or
@@ -506,18 +506,18 @@ pub fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) -> bool
 }
 
 /// The premade properties: a list to search, and the selected one with a preview and the button that adds it.
-pub fn gallery_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out: &mut Out, commands: bool) {
-    use openecraft_core::property_gallery::{entry, preview, ENTRIES};
+pub fn gallery_tab(ui: &mut egui::Ui, prj: &Project, entries: &[&openecraft_core::property_gallery::Entry], st: &mut PropertiesUi, out: &mut Out, commands: bool) {
+    use openecraft_core::property_gallery::preview;
     egui::Panel::left("gallery_list_panel").resizable(true).default_size(260.0).size_range(160.0..=440.0).show(ui, |ui| {
         card(ui, |ui| {
             ui.add(egui::TextEdit::singleline(&mut st.gallery_filter).hint_text(tr("Filter")).desired_width(f32::INFINITY));
             ui.add_space(4.0);
             egui::ScrollArea::vertical().id_salt("gallery_list").auto_shrink([false, false]).show(ui, |ui| {
-                for e in ENTRIES.iter().filter(|e| e.matches(&st.gallery_filter)) {
+                for e in entries.iter().filter(|e| e.matches(&st.gallery_filter)) {
                     let selected = st.gallery.as_ref().is_some_and(|(k, _)| *k == e.key);
                     if ui.selectable_label(selected, e.title()).on_hover_text(e.description()).clicked() {
                         // Looked for once, when it is selected: it may read the whole project.
-                        st.gallery = Some((e.key, preview(prj, e).map(|(o, text)| (o.title(prj), text))));
+                        st.gallery = Some((e.key.to_string(), preview(prj, e).map(|(o, text)| (o.title(prj), text))));
                     }
                 }
             });
@@ -525,17 +525,17 @@ pub fn gallery_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out:
     });
     egui::CentralPanel::default().show(ui, |ui| {
         card(ui, |ui| {
-            let Some((e, shown)) = st.gallery.as_ref().and_then(|(k, shown)| Some((entry(k)?, shown))) else {
+            let Some((e, shown)) = st.gallery.as_ref().and_then(|(k, shown)| Some((entries.iter().find(|e| e.key == *k)?, shown))) else {
                 ui.weak(tr("Select a premade property. It is not part of the project until you add it; then its format can be changed like that of any other."));
                 return;
             };
             egui::ScrollArea::vertical().id_salt("gallery_details").auto_shrink([false, false]).show(ui, |ui| {
-                card_header(ui, e.title());
+                card_header(ui, &e.title());
                 ui.label(e.description());
                 ui.weak(format!("{}: {}", tr("Object"), e.class.title()));
                 ui.add_space(4.0);
                 if ui.add_enabled(commands, egui::Button::new(tr("Add to project"))).on_disabled_hover_text(tr("The plugin of properties is switched off")).clicked() {
-                    out.steps.push(Step::FromGallery(e.key));
+                    out.steps.push(Step::FromGallery(e.key.to_string()));
                 }
                 ui.add_space(6.0);
                 match shown {
@@ -549,7 +549,7 @@ pub fn gallery_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out:
                 }
                 ui.add_space(6.0);
                 ui.label(RichText::new(tr("Format")).strong());
-                ui.label(RichText::new(e.format).monospace());
+                ui.label(RichText::new(e.format.as_ref()).monospace());
             });
         });
     });
@@ -1648,7 +1648,7 @@ pub fn property_db_pane(session: &mut Session, plugins: &Plugins, st: &mut Prope
             Tab::Functions => functions_tab(ui, prj, st, &mut out, commands),
             Tab::Schemes => schemes_tab(ui, prj, st, &mut out, commands),
             Tab::Values => values_tab(ui, session.values(), st, &mut out),
-            Tab::Gallery => gallery_tab(ui, prj, st, &mut out, commands),
+            Tab::Gallery => gallery_tab(ui, prj, &plugins.gallery().collect::<Vec<_>>(), st, &mut out, commands),
         }
     });
     action = action.or(out.action.take());

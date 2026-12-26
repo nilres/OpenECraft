@@ -705,7 +705,6 @@ fn the_property_commands_make_typed_steps_that_undo() {
         ("list_function_definitions", json!({ "filter": "motor" })),
         ("list_property_schemes", json!({})),
         ("list_unused_property_schemes", json!({})),
-        ("list_property_gallery", json!({ "filter": "wiring" })),
     ];
     let read: Vec<&str> = CTX_COMMANDS.iter().map(|s| s.name).filter(|n| crate::builtin::effect(n) == crate::Effect::Read).collect();
     assert_eq!(read, reads.iter().map(|(n, _)| *n).collect::<Vec<_>>());

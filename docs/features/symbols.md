@@ -184,6 +184,13 @@ buttons to move or delete it; **Add property** adds a property as a new part, an
 variables. Errors and the estimated steps show as it changes; one save is one undo
 step.
 
+A format can also define a **list**, such as the I/O points of a card or the connection points of a device: it begins
+with `each point in connection_points`, and every further line is a part of an entry (`name: point.name`). Every entry
+then has texts of its own (`user.points[2].name`). The property grid shows the list in one line that opens to its
+entries, and **Place all** under **Property placement** puts all texts beside the symbol in rows. The tab **Gallery** of
+the **Property database** has premade formats, such as a PLC I/O table, a PLC I/O list or the wiring of a device, with a
+preview; one is part of the project only after **Add to project**.
+
 The symbol of a PLC card or an overview of it can show the I/O points of the device: **I/O point address [n]**, **I/O
 point description [n]** and **I/O point location [n]** are the address, the function text and the cross reference of
 the n-th point, sorted by address. They follow the points, where the values are changed; a number the card has no
