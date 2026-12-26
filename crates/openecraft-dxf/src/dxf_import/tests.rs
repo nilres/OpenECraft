@@ -720,3 +720,11 @@ fn a_drawing_is_placed_on_an_open_page_at_the_scale_chosen_with_its_layers() {
     assert_eq!(prj.layers.iter().filter(|l| l.name == "PLAN").count(), 1);
     assert!(DrawingClip::read(&prj, "no drawing").is_err());
 }
+
+#[test]
+fn a_small_text_of_a_drawing_that_is_enlarged_keeps_its_height_to_the_rest() {
+    let text = dxf("9 $INSUNITS\n70 4", "", "0 LINE\n8 0\n10 0\n20 0\n11 10\n21 5\n0 TEXT\n8 0\n10 0\n20 0\n40 0.2\n1 Pump");
+    let clip = DrawingClip::read(&Project::default(), &text).unwrap().into_clip(20.0, ("", ""));
+    assert!((clip.texts[0].size - 4.0).abs() < 0.01, "{}", clip.texts[0].size);
+    assert!(near(clip.shapes[0].b - clip.shapes[0].a, p(200.0, -100.0)), "{:?}", clip.shapes[0]);
+}

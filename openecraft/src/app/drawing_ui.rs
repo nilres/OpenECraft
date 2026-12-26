@@ -255,6 +255,8 @@ fn region_kind_title(kind: &str) -> String {
 
 /// A drawing file picked to be placed on the page and the scale chosen for it.
 pub(super) struct DrawingInsert {
+    /// The project it was read for, whose missing layers it brings.
+    project: u32,
     name: String,
     drawing: DrawingClip,
     scale: f32,
@@ -294,7 +296,7 @@ impl App {
                 if !drawing.skipped.is_empty() {
                     self.notify(ctx, tr_fmt!("Not imported: {}", drawing.skipped.join(", ")));
                 }
-                self.drawing_insert = Some(DrawingInsert { name, drawing, scale: 1.0 });
+                self.drawing_insert = Some(DrawingInsert { project: self.current, name, drawing, scale: 1.0 });
             }
             Err(e) => self.notify_error(ctx, tr_fmt!("Cannot read {}: {}", name, e)),
         }
@@ -302,7 +304,8 @@ impl App {
 
     /// Asks for the size of the drawing picked.
     pub(super) fn drawing_insert_ask(&mut self, ctx: &egui::Context) {
-        let Some(ask) = &mut self.drawing_insert else { return };
+        // With the window of another project in front it waits.
+        let Some(ask) = self.drawing_insert.as_mut().filter(|a| a.project == self.current) else { return };
         let area = openecraft_core::frame::of_page(&self.session.prj, self.session.page).area();
         let (mut insert, mut cancel) = (false, false);
         egui::Modal::new(egui::Id::unique("insert_drawing")).show(ctx, |ui| {

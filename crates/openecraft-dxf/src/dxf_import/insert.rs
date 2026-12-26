@@ -17,7 +17,8 @@ impl DrawingClip {
     /// Reads a DXF drawing for `prj`, which stays as it is: the import runs on a copy.
     pub fn read(prj: &Project, text: &str) -> Result<Self, String> {
         let mut then = prj.clone();
-        let r = import_page(&mut then, text, "", 0, DxfOptions { fit: false, symbols: None })?;
+        // Small texts keep their height: the drawing may be enlarged.
+        let r = import_with(&mut then, text, "", 0, DxfOptions { fit: false, symbols: None }, 0.01)?;
         let page = &then.pages[r.page];
         let mut clip = Clip::new();
         clip.shapes = page.graphics().shapes().to_vec();
