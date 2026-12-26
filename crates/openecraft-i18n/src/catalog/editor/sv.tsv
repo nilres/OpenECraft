@@ -62,6 +62,7 @@
 3D view in new window	3D-vy i nytt fönster
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = inte i schemat ännu
+A DXF or DWG drawing as graphics on the open page, at the scale you choose	En DXF- eller DWG-ritning som grafik på den öppna sidan, i vald skala
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	En DXF eller DWG från en annan disciplin under ritningen: länkad till sin fil, sparad som en inbäddad kopia, placerad efter sitt ursprung
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Ett kretskort konstruerat i KiCad som apparatbox med en anslutningspunkt för varje stift i dess kontaktdon, utifrån dess nätlista
 A box that shades the light and reflects it	En låda som skuggar ljuset och reflekterar det
@@ -183,6 +184,7 @@ Adds an escape route to the level of the room picked in the lighting view, from 
 Adds new parts and updates existing ones in the local parts database	Lägger till nya artiklar och uppdaterar befintliga i den lokala artikeldatabasen
 Adds parts that only exist in the project to the database	Lägger till artiklar som bara finns i projektet i databasen
 Adds the identifiers used on pages and in device tags	Lägger till de beteckningar som används på sidor och i apparatbeteckningar
+Adds the planned devices of the macro to the segment; a tag the segment has is left out	Lägger till makrots planerade enheter i segmentet; en beteckning som segmentet redan har utelämnas
 Adds the project files and archives of a folder and its subfolders	Lägger till projektfilerna och arkiven i en mapp och dess undermappar
 Adds the workspaces of a file exported on this or another computer; a name in use gets a number	Lägger till arbetsytorna i en fil som exporterats på den här eller en annan dator; ett upptaget namn får ett nummer
 Adds up the prices per currency in the total row below the last row of the report	Summerar priserna per valuta i summaraden under rapportens sista rad
@@ -543,6 +545,7 @@ Click where four wires meet: the bridge leads the connection from one side to th
 Click where it is in the site plan	Klicka där den ligger i situationsplanen
 Click where the air-termination rods go on the roofs in the site plan	Klicka i situationsplanen där spetsledarna ska stå på taken
 Click where the earth rods go in the site plan	Klicka i situationsplanen där jordspetten ska sitta
+Click where the macro {} goes	Klicka där makrot {} ska placeras
 Click where the middle of a freestanding PV array goes in the site plan	Klicka i situationsplanen där mitten av ett markmonterat solcellsfält ska ligga
 Click where the middle of a freestanding PV array goes · Esc: stop	Klicka där mitten av ett markmonterat solcellsfält ska ligga · Esc: avsluta
 Click where the reference point is	Klicka där referenspunkten ligger
@@ -727,6 +730,7 @@ DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	
 DWG import failed: {}	DWG-importen misslyckades: {}
 DWG imported as page {}: {} drawing elements, {} texts	DWG importerad som sida {}: {} ritelement, {} texter
 DWG imported as page {}: {} drawing elements, {} texts (not imported: {})	DWG importerad som sida {}: {} ritelement, {} texter (inte importerat: {})
+DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF-importen misslyckades: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF importerad som sida {}: {} ritelement, {} texter
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importerad som sida {}: {} ritelement, {} texter (inte importerat: {})
@@ -1110,6 +1114,7 @@ First of the list	Första i listan
 First row	Första raden
 First value	Första värde
 Fit all plastic covers	Montera alla plastkåpor
+Fit into the drawing area	Anpassa till ritområdet
 Fit level	Anpassa nivå
 Fit page	Anpassa sida
 Fits {}	Passar till {}
@@ -1384,6 +1389,7 @@ Insert a group of items (anchored items go to their place, the others where you 
 Insert as report page	Infoga som rapportsida
 Insert center	Infogningscenter
 Insert edited subproject…	Infoga redigerat delprojekt…
+Insert macro	Infoga makro
 Insert mounting layout page	Infoga monteringslayoutsida
 Insert page	Infoga sida
 Insert placeholder…	Infoga platshållare…
@@ -1473,6 +1479,7 @@ Labeling scheme	Märkningsschema
 Landscape	Liggande
 Large dot	Stor punkt
 Larger texts and buttons for a touch screen at the workbench	Större texter och knappar för en pekskärm vid arbetsbänken
+Larger than the drawing area of the page ({} x {} mm)	Större än sidans ritområde ({} x {} mm)
 Largest	Störst
 Largest mesh	Största maska
 Last released revision	Senast frisläppta revision
@@ -1695,6 +1702,7 @@ Moves forward	Går framåt
 Moves to the top level as page {}	Flyttas till översta nivån som sida {}
 Moves to {} as page {}	Flyttas till {} som sida {}
 Moving	Flytta
+Multi-line	Flerpolig
 Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page	Kraftsymboler och ledare i flerlinjeutförande för enlinjesymbolerna på den aktuella sidan, på en ny sida
 Multiple copy	Multipelkopiera
 Multiple copy…	Multipelkopiera…
@@ -2447,6 +2455,8 @@ Report forms	Rapportformulären
 Report name (page heading)	Rapportnamn (sidrubrik)
 Report with all harness wires	Rapport med alla kabelstamsledningar
 Representation	Framställning
+Representation {} added to macro {}	Representation {} tillagd i makro {}
+Representation {} of macro {} replaced	Representation {} av makro {} ersatt
 Requester	Beställare
 Required in the surroundings	Krävs i omgivningen
 Reservation	Reservation
@@ -2654,6 +2664,7 @@ Select a placement scheme. A scheme places properties beside symbols; symbols us
 Select a project in the list	Välj ett projekt i listan
 Select a report block.	Välj ett rapportblock.
 Select a request.	Välj en begäran.
+Select a segment in the pre-planning pane	Välj ett segment i förplaneringspanelen
 Select a segment.	Välj ett segment.
 Select a wire in the list or in the 3D view.	Välj en ledning i listan eller i 3D-vyn.
 Select all	Markera alla
@@ -2695,6 +2706,7 @@ Settings scheme	Inställningsschema
 Settings scheme (JSON)	Inställningsschema (JSON)
 Settings taken over: {}	Inställningar överförda: {}
 Settings…	Inställningar…
+Several windows lie under the pointer: click the one to drop the objects into and drag them again.	Flera fönster ligger under pekaren: klicka på det som objekten ska släppas i och dra dem igen.
 Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Flera fönster ligger under pekaren: klicka på det som sidan ska släppas i och dra sidan igen.
 Shade every second row	Skugga varannan rad
 Shafts	Schakt
@@ -2941,6 +2953,7 @@ Table import failed: {}	Tabellimporten misslyckades: {}
 Tablet mode	Surfplatteläge
 Tag field	Beteckningsfält
 Tag placed by hand	Beteckning placerad manuellt
+Take multi-line from the open page	Ta flerpolig från den öppna sidan
 Take off all plastic covers	Ta av alla plastkåpor
 Take off the plastic covers of all panels of the field grids of every enclosure: the frames, the rails and the wiring behind them are seen; again to fit them all	Ta av plastkåporna på alla fält i fältrastren i varje kapsling: ramarna, skenorna och ledningsdragningen bakom dem syns; igen för att sätta på alla
 Take out a subproject	Lyft ut ett delprojekt
@@ -2952,8 +2965,11 @@ Take over cut lengths	Överför kaplängder
 Take over selected ({})	Överför markerade ({})
 Take over {} changes	Överför {} ändringar
 Take page out of its option	Ta ut sidan ur dess alternativ
+Take pre-planning from the selected segment	Ta förplanering från det valda segmentet
 Take selection out of its option	Ta ut markeringen ur dess alternativ
+Take single-line from the open page	Ta enpolig från den öppna sidan
 Take the acceptance back	Ta tillbaka godkännandet
+Take the panel layout from the open mounting layout	Ta skåplayouten från den öppna monteringsplanen
 Take the room out of the building; it stays where it stands	Ta ut rummet ur byggnaden; det står kvar där det står
 Taken into the drawing: drawn faded	Överförd till ritningen: ritas blekt
 Takes over the layers of a settings scheme, e.g. exported from another project	Tar över lagren från ett inställningsschema, t.ex. exporterat från ett annat projekt
@@ -3187,6 +3203,7 @@ The second fault is checked at the line-to-earth voltage	Dubbelfelet kontrollera
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valda apparaten markeras på alla sidor: en spole med alla dess kontakter, apparatens övriga funktioner
 The selected devices side by side on the selected rail, from its left end	De markerade apparaterna sida vid sida på den markerade skenan, från dess vänstra ände
 The selected symbol as DXF drawing	Den valda symbolen som DXF-ritning
+The selection, or the whole page when nothing is selected	Markeringen, eller hela sidan när inget är markerat
 The service answered with an error ({}): {}	Tjänsten svarade med ett fel ({}): {}
 The service answered with an error: {}	Tjänsten svarade med ett fel: {}
 The service cannot be reached: {}	Tjänsten kan inte nås: {}

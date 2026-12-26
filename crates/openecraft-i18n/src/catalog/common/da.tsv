@@ -211,6 +211,8 @@ Downloading {}…	Downloader {}…
 Drag to turn the model	Træk for at dreje modellen
 Drawing	Tegning
 Drawings	Tegninger
+Drive	Drev
+Drives	Drev
 EMC clearance	EMC-afstand
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal og andre navne er varemærker tilhørende deres ejere. OpenECraft er et uafhængigt projekt.
 Earth electrode resistance RA (Ω)	Jordelektrodemodstand RA (Ω)
@@ -394,6 +396,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Lysstrøm
 MTTFd (years)	MTTFd (år)
 Machine	Maskine
+Macro	Makro
 Macro name	Makronavn
 Macro of the library (default: its only macro)	Bibliotekets makro (standard: dets eneste makro)
 Main	Hoved
@@ -715,6 +718,7 @@ Report blocks	Rapportblokke
 Report data and visual inspection	Rapportdata og visuel kontrol
 Report: {}	Rapport: {}
 Reports	Rapporter
+Representation types	Repræsentationstyper
 Represented by	Repræsenteret ved
 Required	Påkrævet
 Required illuminance	Krævet belysningsstyrke
@@ -915,6 +919,7 @@ Unknown function definition: {}	Ukendt funktionsdefinition: {}
 Unknown kind of library item: {}	Ukendt type bibliotekselement: {}
 Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
 Unknown language: {}	Ukendt sprog: {}
+Unknown macro	Ukendt makro
 Unknown macro box	Ukendt makroboks
 Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown node: {}	Ukendt knude: {}
