@@ -134,3 +134,119 @@ entfernt hat, deshalb wird vorher gefragt; für weitere Arbeit erzeugen Sie eine
 nennen den angezeigten Zweig. Zweige liegen in `branches/`
 des Ordners, nicht in git; die Kommandozeile und MCP haben dieselben Funktionen (`branch_create` und die anderen), und
 ein KI-Agent kann auf einem eigenen Zweig gehalten werden (`OPENECRAFT_MCP_BRANCH`).
+
+**Ein Zweig eines Arbeitsabschnitts** gibt einen Teil des Projekts an eine Person: Wählen Sie den Abschnitt neben dem Namen des
+neuen Zweigs (*Ganzes Projekt* beschränkt nichts). Der Zweig darf nur diesen Abschnitt ändern, und das Projekt lässt den
+Abschnitt, wie er ist, bis der Zweig zusammengeführt ist; beide lehnen jede andere Änderung mit dem Grund ab.
+
+- **Die Objekte stehen fest**, sobald der Zweig erzeugt ist: die Seiten, Betriebsmittel und Kabel, die der Abschnitt dann
+  enthält, ohne die Auswertungsseiten. Den Abschnitt im Projekt zu ändern oder zu löschen ändert für den Zweig nichts. Neue
+  Seiten, Betriebsmittel und Kabel muss der Filter, wie er war, auswählen, oder sie liegen auf einer Seite des Zweigs.
+- **Über die Grenze:** Auf einer Seite des Abschnitts darf alles Gezeichnete verschoben und verbunden werden, auch der Kontakt
+  eines Betriebsmittels außerhalb; ein solches wird dort aber nicht hinzugefügt, gelöscht oder umbenannt. Das Umbenennen
+  eines Betriebsmittels des Abschnitts erreicht seine Symbole auf den Seiten außerhalb.
+- **Was nicht geändert werden darf, ist gezeigt,** bevor eine Änderung abgelehnt wird: Eine Seite außerhalb des Abschnitts auf dem
+  Zweig oder eine Seite des gehaltenen Abschnitts im Projekt hat 🔒 auf ihrer Registerkarte und in der Seitenliste und ist
+  schreibgeschützt, und die Seite und ihre *Eigenschaften* nennen den Abschnitt, im Projekt auch den Zweig, der ihn hält. Auf
+  einer solchen Seite bleiben die Texte eines Betriebsmittels, das sich noch ändern darf, in *Eigenschaften* bearbeitbar; auf
+  einer Seite ohne Markierung nennen *Eigenschaften* das Betriebsmittel, das bleiben muss.
+- **Kennzeichen und Nummern:** Automatische Kennzeichen zählen vom Projekt weiter, wie es beim Erzeugen des Zweigs war. Hat das
+  Projekt inzwischen einem eigenen Betriebsmittel dasselbe Kennzeichen gegeben, nennt es das Zusammenführen: Benennen Sie eines
+  der beiden um.
+- **Daten des ganzen Projekts** (Artikel, Formulare, Einstellungen, Schaltschrankaufbau, Kommentare) werden auf dem Zweig
+  abgelehnt: Nehmen Sie einen neuen Artikel ins Projekt auf, bevor Sie den Zweig erzeugen. Auswertungsseiten folgen nach dem
+  Zusammenführen wieder.
+- **Zwei Zweige** können keine Abschnitte halten, die ein Objekt gemeinsam haben. Ein Zweig des ganzen Projekts darf einen
+  gehaltenen Abschnitt ändern, führt eine solche Änderung aber erst zusammen, wenn der Abschnitt zurückgegeben ist.
+- *Abschnitt freigeben* gibt den Abschnitt ohne Zusammenführen zurück. Der Zweig bleibt und lässt sich weiter zusammenführen, mit
+  Konflikten, wo beide Seiten einen Wert geändert haben, solange kein anderer Zweig den Abschnitt hält. Auch das Verwerfen des
+  Zweigs gibt ihn frei.
+- Das Zusammenführen und die Rückgabe des Abschnitts sind ein Rückgängig-Schritt.
+
+## Git
+
+*Git* (neben *Projektzweige*, nur Desktop) zeigt den Zustand des git-Repositorys, in dem ein Projektordner oder
+aufgeteiltes Projekt liegt: seinen Zweig, wie viele Commits er vor und hinter seinem Upstream-Branch liegt (Stand des
+letzten Fetch), einen laufenden Merge oder Rebase und die Änderungen seit dem letzten Commit nach Seite und Objekt statt
+nach Dateien. Ein Klick auf ein Objekt führt zu ihm, ein Klick auf seine geänderten Eigenschaften zeigt die alten und die
+neuen Werte im Vergleich, und *Mit dem letzten Commit vergleichen* zeigt dort alle. Das Fenster liest den Zustand nach
+jedem Schreiben des Ordners neu, wenn der Editor den Fokus erhält und mit *Aktualisieren*. Das Lesen
+ändert nichts.
+
+*Seitenbilder* im Fenster vergleicht zwei Commits oder Zweige: Wählen oder tippen Sie die beiden Revisionen unter *Vorher*
+und *Nachher* und klicken Sie auf *Vergleichen*. Die Liste nennt die Seiten, die anders aussehen, auch durch die Änderung
+eines Geräts oder eines Schriftfelds, und die neuen und die entfernten. Ein Klick auf eine zeigt sie vorher und nachher
+nebeneinander: Das Mausrad zoomt, und Ziehen verschiebt beide Bilder gemeinsam. Verglichen werden die beiden Zustände, wie
+sie committet wurden; nicht committete Änderungen sind nicht dabei. *Abbrechen* beendet einen langen Vergleich.
+
+*Repository einrichten* im Fenster (oder *Git einrichten* neben *Git*, das es anzeigt) legt im Ordner des Projekts ein
+Repository an, wo keines ist, und registriert darin, was OpenECraft braucht: den Merge-Treiber, lange Pfade unter Windows,
+einen Hook, der jeden Merge prüft (`post-merge`), und einen, der vor einem Commit die letzten Änderungen des Editors in die
+Dateien schreibt (`pre-commit`). Ein schon vorhandener Hook bleibt erhalten, und das Fenster zeigt die Zeile, die in ihn
+gehört. Mit dem Haken für den GitHub-Workflow schreibt es auch `.github/workflows/openecraft.yml`, der das Projekt bei
+jedem Pull Request prüft. Es wird nichts committet, und ein erneuter Lauf ändert nichts.
+
+*Committen* im Fenster (oder *In git committen* neben *Git*) committet die Änderungen des Projekts mit einer Nachricht, die
+aus ihnen vorgeschlagen wird und die Sie ändern können. Dateien, die nicht zum Projekt gehören, haben in der Liste einen
+Haken und kommen nur mit ihm in den Commit; `.gitattributes`, `.gitignore` und der Workflow sind von Anfang an angehakt. Was
+mit git vorgemerkt wurde und nicht angehakt ist, bleibt vorgemerkt. Zuerst werden die letzten Änderungen des Editors in die
+Dateien geschrieben und die Dateien geprüft wie mit `check_files`: Eine fehlerhafte verhindert den Commit. Lehnt ein Hook ihn
+ab, wird seine Meldung angezeigt, und nichts geht verloren. Sie können währenddessen weiterarbeiten; was Sie dann ändern,
+bleibt für den nächsten Commit. *Abbrechen* beendet einen Hook, der nicht endet. Kennt git noch keinen Namen und keine
+E-Mail-Adresse, fragt das Fenster danach und speichert sie in den Einstellungen dieses Repositorys. Während eines Merges oder
+Rebase und ohne Zweig committet das Fenster nichts und sagt, warum. Es wird nichts gesendet.
+
+*Fetch*, *Pull* und *Push* im Fenster (oder *Pull und Push* neben *Git*) tauschen die Commits des Zweigs mit seinem Remote aus.
+*Fetch* ändert keine Datei: Danach zeigt das Fenster, wie weit der Zweig zurückliegt. *Pull* führt die Commits des
+Upstream-Branches zusammen und macht nie einen Rebase; committen Sie zuerst Ihre eigenen Änderungen, denn ein Pull mit nicht
+committeten Änderungen wird abgelehnt. Haben beide Seiten Commits, prüft das Fenster sie zuerst wie `merge_check` und zeigt,
+was beide geändert haben: Machen Sie mit *Trotzdem zusammenführen* weiter, oder lassen Sie mit *Abbrechen* alles, wie es ist.
+Verwenden zwei Arbeitskopien eine Clientnummer, behebt das *Dieser Arbeitskopie eine neue Nummer geben*; committen Sie das,
+dann machen Sie den Pull noch einmal. Arbeiten Sie während eines Pulls weiter: Ihre Änderungen werden auf den neuen Dateien
+wiederholt. *Push* ersetzt nie Commits anderer: Hat das Remote welche, die Ihnen fehlen, bietet das Fenster den Pull an. Der
+erste Push eines Zweigs legt seinen Upstream-Branch fest, und bei mehreren Remotes wählen Sie eines. git meldet sich an wie
+sonst auf diesem Computer (Credential Helper, SSH-Agent); nichts fragt in einem Terminal, und *Abbrechen* beendet einen
+Server, der nicht antwortet.
+
+Ein Merge mit Konflikten bleibt im Gang: Das Fenster listet die Dateien, die vorerst die Seite Ihres Zweigs behalten, und Ihre
+Änderungen werden aufbewahrt, aber nicht in die Dateien geschrieben. Für jeden Wert, den beide
+Seiten geändert haben, zeigt es das Objekt, die Eigenschaft, den Wert davor und die beider Zweige: Wählen Sie jeweils eine Seite,
+dann schreibt *Merge abschließen* die Dateien, prüft das Projekt und macht den Commit. Was nur eine Seite geändert hat, wird ohne
+Frage zusammengeführt. Bei einer Seite oder einem Objekt, das der eine Zweig gelöscht und der andere geändert hat, wählen Sie, ob es
+bleibt: Seine Eigenschaftswerte, die Daten seines Betriebsmittels und seine Struktur kommen mit ihm zurück. Haben beide Seiten ein Kennzeichen oder eine Nummer verschiedenen Objekten gegeben, zeigt das Fenster zuerst, was
+daraus wird oder warum es bleibt. Eine Datei, die nicht zum Projekt gehört, bleibt git überlassen (`git add`) und muss zuerst gelöst
+werden; die gewählten Seiten bleiben. Ein Hook, der den Commit ablehnt, ändert nichts, und Ihre Wahl bleibt. *Merge zurücknehmen* setzt die Dateien und den Zweig
+auf den Stand davor zurück, auch nach einer Wahl; oder schließen Sie den Merge mit git ab, und Ihre Änderungen kommen in den nächsten
+Commit. Auch ein Projekt, das Sie während eines Merge öffnen, hält Ihre Änderungen zurück; eines mit Konfliktmarken von git in den Dateien
+lässt sich aber nicht öffnen: Nehmen Sie diesen Merge mit `git merge --abort` zurück. Ein Merge, der außerhalb des Fensters gestartet
+wurde, während das Projekt offen ist, hält nichts zurück. Ein Rebase oder Cherry-Pick bleibt git überlassen. Bei einem geteilten Projekt geht der Pull genauso; hat ein
+anderes Programm den Projektordner geöffnet, machen Sie den Pull dort. Ein Pull, der Dateien eines anderen im Editor
+geöffneten Projekts ändert, wird abgelehnt: Schließen Sie zuerst dieses Projekt.
+
+*Zweige des Repositorys* im Fenster (oder *Git-Zweige* neben *Git*) listet die git-Zweige. *Zweig erzeugen* legt einen vom
+ausgecheckten Commit an und nimmt Ihre Änderungen mit. *Dorthin wechseln* zeigt das Projekt, wie der andere Zweig es hat, mit den
+Rückgängig-Schritten jenes Zweigs. Committen Sie Ihre Änderungen zuerst: Mit nicht committeten Änderungen wird der Wechsel
+abgelehnt und bietet *Zuerst committen* an. Ein Zweig, den nur das Remote hat, wird auf diesem Computer angelegt; einer, der in
+einem anderen Arbeitsverzeichnis ausgecheckt ist, bleibt dort. Was Sie bearbeiten, während git arbeitet, wird auf dem neuen Zweig
+wiederholt. Der Wechsel wird auch abgelehnt, wenn der andere Zweig das Projekt nicht am selben Ort hat, wenn er Dateien eines
+anderen im Editor geöffneten Projekts ändert oder solange ein anderes
+Programm am Projekt arbeitet. *Löschen* entfernt nur einen Zweig, dessen Commits zusammengeführt sind, und lässt den beim Remote.
+
+*Arbeitsverzeichnisse für Agenten* im Fenster gibt einem KI-Agenten einen Zweig in einem eigenen Ordner, während Ihr Projekt
+geöffnet bleibt, wie es ist. *Arbeitsverzeichnis erstellen* legt den Zweig vom ausgecheckten Commit in einem neuen Ordner neben dem
+Repository an; nicht committete Änderungen bleiben bei Ihnen. *Ordner kopieren* kopiert den Ordner des Projekts dort: Geben Sie ihn
+dem MCP-Server des Agenten als `OPENECRAFT_MCP_ROOT` ([Kommandozeile](../command-line.md)). Jedes Arbeitsverzeichnis legt seine
+Objekte unter einer eigenen Client-Nummer an, sodass beim Zusammenführen des Zweigs nichts doppelt nummeriert ist. *Entfernen*
+löscht den Ordner und behält den Zweig und wird abgelehnt, solange der Ordner nicht committete Änderungen, nicht in die Dateien
+geschriebene Bearbeitungen oder von git ignorierte Dateien hat oder ein Programm das Projekt dort geöffnet hat.
+Ein geteiltes Projekt hat keine Sperre: Ob ein anderes Programm dort eines geöffnet hat, lässt sich nicht feststellen; schließen
+Sie es dort zuerst.
+
+Das Fenster verwendet das auf dem Computer installierte git und sagt es, wenn keines da ist. Die Einstellungen und Hooks
+eines Repositorys können Programme nennen, und ein Ordner von jemand anderem kann sie mitbringen. Das Fenster startet
+keines davon, bevor Sie es erlauben: Es listet sie vor der Einrichtung und vor einem Commit auf, und statt des Zustands dort, wo git eines
+bräuchte, um die Änderungen zu lesen (einen Filter). Auch ein Remote in einem Ordner, etwa einem freigegebenen, wird
+aufgelistet: git führt dessen Hooks auf Ihrem Computer aus. *Diese Programme erlauben* wird auf diesem Computer für dieses
+Repository gespeichert, und Sie werden erneut gefragt, wenn sie sich ändern. Liegen die Hooks unter den Dateien des
+Repositorys und bringt ein Pull andere, fragt das Fenster, bevor einer davon läuft, und übernimmt nichts, bis Sie sie erlauben. Derselbe Zustand für
+Skripte und KI-Agenten: `git_status` ([Kommandozeile](../command-line.md)).

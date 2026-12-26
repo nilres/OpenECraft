@@ -222,3 +222,81 @@ fn a_core_on_a_name_is_found_on_every_page() {
     }
     assert!(joined > 500 && apart > 500, "{joined} joined, {apart} apart");
 }
+
+/// What is kept of the pages gives what reading all of them anew gives, whatever changed since, and an edit of a page has
+/// that page alone read again.
+#[test]
+fn what_is_kept_of_the_pages_is_what_they_hold() {
+    let mut seed = 11_u64;
+    let mut below = |n: usize| {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        ((seed >> 33) % n as u64) as usize
+    };
+    // Every page: -K1 and -K2 on the cable -W1, -K3 on a potential.
+    let mut first = project();
+    let pot = symbol(&mut first, "pot_24", p(220.0, 30.0), 3, "");
+    first.pages[0].symbols[pot].label = "+24V".into();
+    let (a, b) = (first_pin(&first, pot), first_pin(&first, 2));
+    wire(&mut first, a, b, "");
+    let page = first.pages[0].clone();
+    for _ in 1..6 {
+        first.pages.push(page.clone());
+    }
+    let k3 = (page.symbols[2].id, 0);
+    // Whether a core is on a name, with what is kept and anew, and how many pages were read for it.
+    let ask = |known: &mut Known, prj: &Project, ends: &HashSet<End>| {
+        let table = prj.symbol_table();
+        known.follow(prj);
+        let kept = known.any_core_on_a_name(prj, &table, ends);
+        let anew = prj.pages.iter().any(|pg| cores_on_names(prj, &table, pg, ends));
+        assert_eq!(known.pages.iter().any(|k| k.view), prj.pages.iter().any(has_view));
+        assert_eq!(known.pages.iter().map(|k| k.planned.len()).sum::<usize>(), 2 * prj.pages.iter().flat_map(|pg| &pg.conn_defs).filter(|cd| cd.planned().is_some()).count());
+        assert_eq!(kept, anew);
+        kept
+    };
+    let mut known = Known::default();
+    let none = HashSet::new();
+    assert!(!ask(&mut known, &first, &none), "no cable is on the potential");
+    let mut one = first.clone();
+    one.pages[3].symbols[0].pos.y += 4.0;
+    known.follow(&one);
+    assert_eq!(known.pages.iter().filter(|k| k.core_on_a_name.is_none()).count(), 1, "the page edited alone is read");
+    assert!(!ask(&mut known, &one, &none));
+
+    let (mut prj, mut ends) = (first.clone(), none.clone());
+    let mut undo = Vec::new();
+    let (mut yes, mut no) = (0, 0);
+    for _ in 0..400 {
+        let before = prj.clone();
+        let at = below(prj.pages.len());
+        match below(12) {
+            0 => prj.pages[at].wires.iter_mut().for_each(|w| w.set_cable("-W1")),
+            1..=3 => prj.pages[at].wires.last_mut().unwrap().set_cable(""),
+            4 => ends = if ends.is_empty() { HashSet::from([k3]) } else { none.clone() },
+            5 => {
+                // The schematics of the project not analysed, or analysed again.
+                if prj.page_types.is_empty() {
+                    let own = crate::model::page_types::builtin("schematic").unwrap();
+                    prj.page_types.push(crate::model::page_types::PageType { analysed: false, ..own });
+                } else {
+                    prj.page_types.clear();
+                }
+            }
+            6 if prj.pages.len() < 8 => prj.pages.push(page.clone()),
+            7 if prj.pages.len() > 3 => _ = prj.pages.remove(at),
+            8 => {
+                let end = |at: usize| Some(crate::model::connection::PinKey(page.symbols[at].id, 0));
+                let (from, to) = (end(0), end(1));
+                prj.pages[at].conn_defs.push(crate::model::ConnDef { id: 9_000, from, to, ..Default::default() });
+            }
+            9 => {
+                let role = if prj.pages[at].symbols[2].box_role == DeviceBoxRole::View { Default::default() } else { DeviceBoxRole::View };
+                prj.pages[at].symbols[2].box_role = role;
+            }
+            _ => prj = undo.pop().unwrap_or(prj),
+        }
+        undo.push(before);
+        *if ask(&mut known, &prj, &ends) { &mut yes } else { &mut no } += 1;
+    }
+    assert!(yes > 50 && no > 50, "{yes} on a name, {no} not");
+}
