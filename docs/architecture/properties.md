@@ -198,6 +198,34 @@ the format; a text or a pattern that is blank gives a blank.
 - The date of printing is not a block property; it is a placeholder filled when a page is output, so it never makes
   cached results stale.
 
+**List properties.** A format that begins with `each` gives no single value but a list of entries, each with the
+same named parts. The definition is the text of the format, so it is stored, bound to the properties it reads,
+renamed with them, exported and checked like any other:
+
+```text
+each point in connection_points
+each t in point.target
+key:     point.name
+device:  link(t.device.tag, t)
+from:    point.name
+```
+
+- Every `each name in set` is a step that is counted; the ones after it and the parts read what it stands at by its
+  name. A step that is not to be counted takes one element by position (`target[1]`) or joins all of them in a part.
+  A list has at most four such steps, and the parts come after them.
+- The value of a part has the key `user.wiring[4, 2].device`: a place for each step, then the part. `key` names the
+  entries of the innermost step it reads, `user.wiring["14", 2].device`; an entry without a name, or with one an
+  entry before it has, keeps its number. The position is always understood too. An entry that does not exist is
+  empty, not an error.
+- The values are texts and nothing of them is stored: a list allows no value at an object or for the project.
+- Only the entries that are shown are computed. What a list counts is found once for all entries read together: for
+  the texts of a symbol that is drawn, a property list and a table (`block_format::lists::keep`). A property list only
+  counts the entries, it does not compute them to find the empty ones.
+- Another format cannot read the entries of a list yet, and a list has no value of its own.
+
+The channels of a PLC module whose symbol has all of them are the set `channels`, with `name`, `number`, `kind`
+(`input`, `output`), `address`, `symbol`, `comment` and `data_type`; a free channel keeps its place in it.
+
 **Where a format is defined.** In a library, in the project, per function category, on the symbol or on the object
 itself; the most specific one wins, at the levels the property's override field allows. Defining a format once and
 changing it for one object is therefore a normal edit, not a copy of the property. An object can carry several indexed block properties, each with its own
