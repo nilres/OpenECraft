@@ -16,7 +16,7 @@ pub(crate) use openecraft_core::fsys::resolved_path as resolve;
 use same_file::Handle;
 use serde_json::{Map, Value};
 use std::io::{BufRead, Write};
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 #[cfg(test)]
 pub use mcp::PROTOCOL_VERSION;
