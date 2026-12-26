@@ -2,7 +2,7 @@ use super::App;
 use egui::RichText;
 use openecraft_api::params::{text, Kind};
 use openecraft_api::Command;
-use openecraft_i18n::tr;
+use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use serde_json::Value;
 pub(crate) use openecraft_panes::app::plugins_ui::*;
@@ -82,6 +82,34 @@ impl App {
         self.session.plugins_changed();
     }
 
+    /// Loads the WASM plugin of a file the user chose, or asks about it first.
+    pub(super) fn load_plugin_file(&mut self, ctx: &egui::Context, file: &str, bytes: Vec<u8>) {
+        let result = self.plugins_ui.choose_file(&mut self.plugins, file, bytes);
+        // Those kept may have been loaded before it.
+        self.plugins_changed();
+        if let Some(loaded) = result.transpose() {
+            self.tell_plugin_file(ctx, file, loaded);
+        }
+    }
+
+    /// Asks about the WASM plugin of a file; whether it is asked about one.
+    fn plugin_file_window(&mut self, ctx: &egui::Context) -> bool {
+        let Some(asked) = self.plugins_ui.asked_file() else { return false };
+        let Some(trusted) = trust::file_ask_window(asked, ctx) else { return true };
+        if let Some((file, loaded)) = self.plugins_ui.answer_file(&mut self.plugins, trusted) {
+            self.plugins_changed();
+            self.tell_plugin_file(ctx, &file, loaded);
+        }
+        true
+    }
+
+    fn tell_plugin_file(&mut self, ctx: &egui::Context, file: &str, loaded: Result<String, String>) {
+        match loaded {
+            Ok(id) => self.notify(ctx, loaded_text(&self.plugins, &id)),
+            Err(e) => self.notify_failure(ctx, tr_fmt!("{} is no plugin that can be loaded.", crate::io::short_name(file)), e),
+        }
+    }
+
     pub(super) fn plugins_windows(&mut self, ctx: &egui::Context) {
         if self.plugins_ui.installs.finish(&mut self.plugins, &mut self.plugins_ui.trust) {
             self.plugins_changed();
@@ -89,7 +117,7 @@ impl App {
         self.plugin_command_window(ctx);
         self.plugin_report_window(ctx);
         // One question at a time.
-        if !self.plugin_trust_window(ctx) {
+        if !self.plugin_file_window(ctx) && !self.plugin_trust_window(ctx) {
             self.script_trigger_window(ctx);
         }
     }

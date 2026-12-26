@@ -87,6 +87,8 @@ pub enum Action {
     OpenArchive,
     Archive,
     Batch(Vec<String>),
+    /// Reads the projects of the folders into the database.
+    Scan(Vec<String>),
     /// Copies the selected projects into a folder.
     Copy(Vec<String>),
 }
@@ -314,15 +316,11 @@ fn database_tab(st: &mut ProjectsUi, open_file: Option<&str>, ui: &mut egui::Ui)
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::FolderOpen, tr("Add folder…")).on_hover_text(tr("Adds the project files and archives of a folder and its subfolders")).clicked() {
                 if let Some(folder) = fs::pick_folder() {
-                    let found = scan(&folder, st.verify_scan);
-                    st.db.update_folder(&folder, found);
+                    action = Some(Action::Scan(vec![folder]));
                 }
             }
             if icons::text_button(ui, Icon::Rotate, tr("Update all")).clicked() {
-                for folder in st.db.folders.clone() {
-                    let found = scan(&folder, st.verify_scan);
-                    st.db.update_folder(&folder, found);
-                }
+                action = Some(Action::Scan(st.db.folders.clone()));
             }
             ui.checkbox(&mut st.verify_scan, tr("Verify while reading"));
         });

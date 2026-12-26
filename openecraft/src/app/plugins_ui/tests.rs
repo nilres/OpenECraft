@@ -214,7 +214,7 @@ fn the_plugin_panes_run_without_the_app_and_give_back_the_command_to_start() {
     assert!(click(&ctx, &title, |ui| plugin_commands_pane(&session.prj, &plugins, &mut cmds, true, ui)).is_none());
     let first = plugins.list()[0].info.clone();
     let (mut st, on) = (PluginsUi::default(), plugins.list()[0].enabled);
-    click(&ctx, text(&first.name), |ui| plugins_pane(&mut session, &mut plugins, &mut st, ui));
+    assert!(!click(&ctx, text(&first.name), |ui| plugins_pane(&mut session, &mut plugins, &mut st, ui)), "no file is asked for");
     assert_eq!(plugins.list()[0].enabled, !on);
 }
 
