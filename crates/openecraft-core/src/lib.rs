@@ -35,6 +35,7 @@ pub mod dxf_geometry;
 pub mod ref_drawing;
 pub mod design_spec;
 pub mod marking;
+pub mod merge_check;
 pub mod modelview;
 pub mod numbering;
 pub mod page_templates;
@@ -73,4 +74,6 @@ pub mod verify;
 #[cfg(any(test, feature = "testkit"))]
 pub mod testkit;
 pub mod unplaced;
+pub mod unused_items;
 pub mod wiring;
+pub mod working_sections;

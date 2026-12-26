@@ -14,19 +14,24 @@ impl Session {
     /// change wins: a file changed after an edit of its item in the editor replaces it, and an
     /// undo brings the edit back.
     pub fn poll_library(&mut self) -> Option<LibraryFiles> {
+        // The files of a fold are not another program's: looked at once it is over.
+        if self.is_folding() {
+            return None;
+        }
         self.look_at_library(Origin::Editor, false)
     }
 
     /// [`Session::poll_library`] on request (roadmap 3.5 PR 3): every library file is read and
     /// hashed, also one whose size and times did not change; the step is made with `origin`.
     pub fn check_library(&mut self, origin: Origin) -> Option<LibraryFiles> {
+        self.finish_fold();
         self.look_at_library(origin, true)
     }
 
     fn look_at_library(&mut self, origin: Origin, all: bool) -> Option<LibraryFiles> {
         let manifest = self.stored_at.clone()?;
-        // A session that follows a host gets the changes of the files from it.
-        if self.stored.is_none() || self.lost || self.follows_host() || self.has_open_ops() {
+        // A session that follows a host gets the changes of the files from it; those of a merge or switch of git are read whole.
+        if self.stored.is_none() || self.lost || self.follows_host() || self.has_open_ops() || self.files_held() {
             return None;
         }
         let fs = self.file_system();
