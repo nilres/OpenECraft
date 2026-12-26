@@ -324,7 +324,6 @@ Circuit breaker 4-pole, thermal-magnetic	Întrerupător automat tetrapolar, term
 Circuit breakers, fuses, disconnectors and overload relays	Întrerupătoare automate, siguranțe, separatoare și relee de suprasarcină
 Circuit diagrams	Scheme electrice
 Circuits, protective devices, switches and terminals labelled	Circuite, dispozitive de protecție, întrerupătoare și borne marcate
-Circular milling	Frezare circulară
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Clasele ediției din 2019 după funcția inerentă: -KF1 releu, -QA1 contactor, -SJ1 buton
 Classroom	Sală de clasă
 Clear sky	Cer senin
@@ -392,7 +391,6 @@ Contacts	Contacte
 Contacts of relays, contactors and timers	Contacte de relee, contactoare și relee de timp
 Contents	Conținut
 Continued on the next page	Continuare pe pagina următoare
-Contour milling	Frezare de contur
 Contractor	Contractant
 Control cabinet	Tablou de comandă
 Control circuit {}	Circuit de comandă {}
@@ -441,7 +439,6 @@ Counter switch NO	Comutator de numărare ND
 Country of origin	Țara de origine
 Cover	Copertă
 Cover and front matter	Copertă și pagini introductive
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Pagină de copertă, prezentare monofilară, pagini de schemă, listă de materiale, rapoarte privind climatul carcasei, încălzirea și scurtcircuitul
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Pagină de copertă, cuprins, pagini de schemă cu funcție și loc de montare, listă de dispozitive, listă de materiale, scheme de borne și de cabluri
 Create projects	Creare proiecte
 Creation date	Data creării
@@ -1169,7 +1166,6 @@ Manual switch NC	Comutator manual NÎ
 Manual switch NC, latching	Comutator manual NÎ, cu reținere
 Manual switch NO	Comutator manual ND
 Manual switch NO, latching	Comutator manual ND, cu reținere
-Manual work	Lucru manual
 Manufacturer's table	Tabelul producătorului
 Manufacturing line (stations as levels)	Linie de fabricație (stații ca niveluri)
 Marker {}	Marcajul {}
@@ -1321,7 +1317,6 @@ Neutral (N)	Neutru (N)
 Neutral and protective conductors identified	Conductoare de nul și de protecție marcate
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Conductoarele neutre trebuie să fie albastru deschis (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Punct propriu nou al examinării vizuale
-Nibbling	Nibelare
 No blind is \"{}\": {}	Nicio jaluzea nu este \"{}\": {}
 No client number is left for this working copy	Nu a mai rămas niciun număr de client pentru această copie de lucru
 No connection between {} and {}	Nicio conexiune între {} și {}
@@ -1546,7 +1541,6 @@ Page {} is locked	Pagina {} este blocată
 Page {} is no schematic, overview or graphics page: it takes no objects	Pagina {} nu este o pagină de schemă, de prezentare generală sau de grafică: nu acceptă obiecte
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} este scoasă în subproiectul {}: mai întâi reinserați subproiectul sau renunțați la el
 Page {} is released: it cannot be changed	Pagina {} este aprobată: nu poate fi modificată
-Page {} is released: unlock it to rename its devices	Pagina {} este aprobată: deblocați-o pentru a-i redenumi dispozitivele
 Page {} shows an enclosure that no longer exists	Pagina {} afișează o carcasă care nu mai există
 Page {} takes no placements of functions: its symbols are graphics	Pagina {} nu acceptă plasări de funcții: simbolurile ei sunt grafică
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Pagina {}: un identificator de structură al paginii, al unei casete de structură sau al unei regiuni indică rândul {}, care lipsește din fișier: setați-l din nou
@@ -1750,7 +1744,6 @@ Pulse counter, electrical reset	Contor de impulsuri, resetare electrică
 Pulse counter, manual reset	Contor de impulsuri, resetare manuală
 Pulse frequency	Frecvența impulsurilor
 Pumps	Pompe
-Punching	Poansonare
 Punching machine	Mașină de poansonat
 Push button (installation)	Buton (instalații)
 Push button NC	Buton NÎ
@@ -2199,7 +2192,6 @@ Tank	Rezervor
 Tanks	Rezervoare
 Tap	Tarod
 Tapped hole	Gaură filetată
-Tapping	Filetare
 Task area {}	Zonă de lucru {}
 Task areas	Zone de lucru
 Task areas that do not reach their values: {}	Zone de lucru care nu ating valorile lor: {}
@@ -2385,7 +2377,6 @@ The revision is already released	Revizia este deja aprobată
 The revision is not approved	Revizia nu este avizată
 The revision is not in review	Revizia nu este în examinare
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Încăperea rândului de carcase cu pompele sale: motoare de pompă alimentate prin presetupe în acoperișurile dulapurilor, o pompă și un rezervor pe pardoseală, robinete cu bilă și un manometru pe perete și conductele DN25 ale circuitului de apă pozate 3D de-a lungul unui traseu de conducte pe perete.
-The row lies on a released page	Rândul se află pe o pagină aprobată
 The scheme needs a name	Schema necesită un nume
 The separator of join stays its first argument	Separatorul lui join rămâne primul său argument
 The slanted walls of {} rooms: they got corners at right angles	Pereții oblici ai {} încăperi: au primit colțuri în unghi drept
@@ -2846,7 +2837,6 @@ yellow	galben
 {} is not in the library {} of {}	{} nu este în biblioteca {} a lui {}
 {} is not on the same level as {}	{} nu este pe același nivel cu {}
 {} is not placed in the plant layout	{} nu este plasat în planul de amplasare a instalației
-{} is on page {}, which is released: renaming it would change the page	{} se află pe pagina {}, care este aprobată: redenumirea ar modifica pagina
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} este fixat la revizia proiectului: anulați mai întâi fixarea (pin_library_revision cu unpin)
 {} is placed at the missing node {}	{} este plasat la nodul lipsă {}
 {} is planned twice ({} and {})	{} este planificat de două ori ({} și {})
@@ -3031,10 +3021,6 @@ yellow	galben
 {}: terminal {} does not stand next to its block {}	{}: borna {} nu stă lângă blocul său {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: borna {} există deja; un al doilea simbol pe acel nivel ar fi aceeași bornă
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: borna {} are în fișierul proiectului un nivel care nu este de la 1 la 9; contează ca niciun nivel
-{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: borna {} are nivelul de la șir; schimbați-l acolo (set_terminal fără id) sau setați-l întâi la 1
-{}: terminal {} has its levels on its symbols; change them there	{}: borna {} are nivelurile pe simbolurile ei; schimbați-le acolo
-{}: terminal {} has levels both from the strip and on its symbols	{}: borna {} are niveluri atât de la șir, cât și pe simbolurile ei
-{}: terminal {} is on level {}, but no terminal block is before it	{}: borna {} se află pe nivelul {}, dar înaintea ei nu există niciun bloc de borne
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: borna {} stă pe blocul unei borne care nu este pe șir
 {}: terminal {} uses {} levels, its part {} has {}	{}: borna {} folosește {} niveluri, articolul său {} are {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: bornele {} sunt la {} mm deasupra podelei, sunt necesari cel puțin {} mm
@@ -3130,4 +3116,3 @@ yellow	galben
 {}{} has to be reworked: {}	{}{} trebuie remaniat: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
-… {} more rows – see Reports window / CSV export	… încă {} rânduri – consultați fereastra Rapoarte / exportul CSV

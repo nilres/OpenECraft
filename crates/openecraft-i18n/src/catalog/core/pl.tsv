@@ -327,7 +327,6 @@ Circuit breaker 4-pole, thermal-magnetic	Wyłącznik nadprądowy 4-biegunowy, te
 Circuit breakers, fuses, disconnectors and overload relays	Wyłączniki nadprądowe, bezpieczniki, odłączniki i przekaźniki przeciążeniowe
 Circuit diagrams	Schematy obwodów
 Circuits, protective devices, switches and terminals labelled	Obwody, zabezpieczenia, łączniki i zaciski oznaczone
-Circular milling	Frezowanie po okręgu
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klasy wydania z 2019 roku według funkcji właściwej: -KF1 przekaźnik, -QA1 stycznik, -SJ1 przycisk
 Classroom	Sala lekcyjna
 Clear sky	Niebo pogodne
@@ -395,7 +394,6 @@ Contacts	Styki
 Contacts of relays, contactors and timers	Styki przekaźników, styczników i przekaźników czasowych
 Contents	Zawartość
 Continued on the next page	Ciąg dalszy na następnej stronie
-Contour milling	Frezowanie konturowe
 Contractor	Wykonawca
 Control cabinet	Szafa sterownicza
 Control circuit {}	Obwód sterowania {}
@@ -447,7 +445,6 @@ Counter switch NO	Łącznik licznikowy, zwierny
 Country of origin	Kraj pochodzenia
 Cover	Strona tytułowa
 Cover and front matter	Strona tytułowa i część wstępna
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Strona tytułowa, przegląd jednokreskowy, strony schematu, zestawienie materiałów, raporty klimatyzacji obudowy, przyrostu temperatury i zwarć
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Strona tytułowa, spis treści, strony schematu z funkcją i miejscem montażu, lista urządzeń, zestawienie materiałów, schematy zacisków i kabli
 Create projects	Tworzenie projektów
 Creation date	Data utworzenia
@@ -1179,7 +1176,6 @@ Manual switch NC	Łącznik ręczny, rozwierny
 Manual switch NC, latching	Łącznik ręczny, rozwierny, z zatrzaskiem
 Manual switch NO	Łącznik ręczny, zwierny
 Manual switch NO, latching	Łącznik ręczny, zwierny, z zatrzaskiem
-Manual work	Praca ręczna
 Manufacturer's table	Tabela producenta
 Manufacturing line (stations as levels)	Linia produkcyjna (stacje jako poziomy)
 Marker {}	Oznacznik {}
@@ -1331,7 +1327,6 @@ Neutral (N)	Przewód neutralny (N)
 Neutral and protective conductors identified	Przewody neutralne i ochronne oznaczone
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Przewody neutralne muszą być jasnoniebieskie (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nowy własny punkt oględzin
-Nibbling	Nadkrawanie
 No blind is \"{}\": {}	Żadna osłona nie jest \"{}\": {}
 No client number is left for this working copy	Nie pozostał żaden numer klienta dla tej kopii roboczej
 No connection between {} and {}	Brak połączenia między {} a {}
@@ -1559,7 +1554,6 @@ Page {} is locked	Strona {} jest zablokowana
 Page {} is no schematic, overview or graphics page: it takes no objects	Strona {} nie jest stroną schematu, przeglądu ani grafiki: nie przyjmuje obiektów
 Page {} is out in subproject {}: insert or discard the subproject first	Strona {} jest wydzielona do podprojektu {}: najpierw wstaw podprojekt z powrotem lub go odrzuć
 Page {} is released: it cannot be changed	Strona {} jest wydana: nie można jej zmienić
-Page {} is released: unlock it to rename its devices	Strona {} jest wydana: odblokuj ją, aby zmienić nazwy jej urządzeń
 Page {} shows an enclosure that no longer exists	Strona {} pokazuje obudowę, która już nie istnieje
 Page {} takes no placements of functions: its symbols are graphics	Strona {} nie przyjmuje umieszczeń funkcji: jej symbole są grafiką
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Strona {}: identyfikator struktury strony, ramki struktury lub obszaru wskazuje wiersz {}, którego brak w pliku: ustaw go ponownie
@@ -1763,7 +1757,6 @@ Pulse counter, electrical reset	Licznik impulsów, kasowanie elektryczne
 Pulse counter, manual reset	Licznik impulsów, kasowanie ręczne
 Pulse frequency	Częstotliwość impulsów
 Pumps	Pompy
-Punching	Wykrawanie
 Punching machine	Wykrawarka
 Push button (installation)	Przycisk (instalacyjny)
 Push button NC	Przycisk NC
@@ -2215,7 +2208,6 @@ Tank	Zbiornik
 Tanks	Zbiorniki
 Tap	Gwintownik
 Tapped hole	Otwór gwintowany
-Tapping	Gwintowanie
 Task area {}	Obszar zadania wzrokowego {}
 Task areas	Obszary zadania wzrokowego
 Task areas that do not reach their values: {}	Obszary zadania wzrokowego, które nie osiągają swoich wartości: {}
@@ -2403,7 +2395,6 @@ The revision is already released	Rewizja jest już wydana
 The revision is not approved	Rewizja nie jest zatwierdzona
 The revision is not in review	Rewizja nie jest w przeglądzie
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pomieszczenie szeregu szaf z pompami: silniki pomp zasilane przez dławiki kablowe w dachach szaf, pompa i zbiornik stojące na podłodze, zawory kulowe i manometr na ścianie oraz rury DN25 obiegu wody prowadzone w 3D wzdłuż trasy rurociągu na ścianie.
-The row lies on a released page	Wiersz znajduje się na wydanej stronie
 The scheme needs a name	Schemat wymaga nazwy
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The slanted walls of {} rooms: they got corners at right angles	Ukośne ściany pomieszczeń (liczba: {}): otrzymały narożniki pod kątem prostym
@@ -2865,7 +2856,6 @@ yellow	żółty
 {} is not in the library {} of {}	{} nie jest w bibliotece {} symbolu {}
 {} is not on the same level as {}	{} nie jest na tym samym poziomie co {}
 {} is not placed in the plant layout	{} nie jest umieszczone na planie instalacji
-{} is on page {}, which is released: renaming it would change the page	{} znajduje się na stronie {}, która jest wydana: zmiana nazwy zmieniłaby stronę
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} jest przypięty do rewizji projektu: najpierw go odepnij (pin_library_revision z unpin)
 {} is placed at the missing node {}	{} jest umieszczone w brakującym węźle {}
 {} is planned twice ({} and {})	{} jest zaplanowane dwukrotnie ({} i {})
@@ -3056,10 +3046,6 @@ yellow	żółty
 {}: terminal {} does not stand next to its block {}	{}: zacisk {} nie stoi obok swojego bloku {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: zacisk {} już istnieje; drugi symbol na tym piętrze byłby tym samym zaciskiem
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: zacisk {} ma w pliku projektu piętro spoza 1 do 9; liczy się jako brak piętra
-{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: zacisk {} ma piętro z listwy; zmień je tam (set_terminal bez id) albo najpierw ustaw 1
-{}: terminal {} has its levels on its symbols; change them there	{}: zacisk {} ma piętra na swoich symbolach; zmień je tam
-{}: terminal {} has levels both from the strip and on its symbols	{}: zacisk {} ma piętra zarówno z listwy, jak i na swoich symbolach
-{}: terminal {} is on level {}, but no terminal block is before it	{}: zacisk {} znajduje się na piętrze {}, ale przed nim nie ma bloku zacisków
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: zacisk {} stoi na bloku zacisku, którego nie ma na listwie
 {}: terminal {} uses {} levels, its part {} has {}	{}: zacisk {} wykorzystuje {} pięter, jego artykuł {} ma {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: zaciski {} znajdują się {} mm nad podłogą, wymagane co najmniej {} mm
@@ -3157,4 +3143,3 @@ yellow	żółty
 {}{} has to be reworked: {}	{}{} wymaga poprawki: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} odbiega o {} mm od swojej pozycji (tolerancja {} mm)
 ~ length assumed: no wire of the connector has a length	~ długość przyjęta: żaden przewód złącza nie ma długości
-… {} more rows – see Reports window / CSV export	… kolejne wiersze: {} – zobacz okno Raporty / eksport CSV

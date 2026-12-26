@@ -27,7 +27,6 @@ Built-in workspace: schematic, panel, wiring, mounting, review, preplanning, sim
 CSV content instead of a file	파일 대신 CSV 내용
 CSV file	CSV 파일
 CSV or Excel file	CSV 또는 Excel 파일
-CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV, JSON, BMEcat, EPLAN XML 또는 EDZ 파일
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV, JSON, BMEcat, EPLAN XML, EDZ 또는 ZIP 파일
 Catalog data; without id it is derived from the name	카탈로그 데이터. ID가 없으면 이름에서 생성됩니다
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	여러 프로젝트 파일의 프로젝트 속성을 한 번에 변경합니다(필드 name, description, company, creator, date, revision 또는 프로젝트 속성)
@@ -267,7 +266,6 @@ Sign in in the web browser: {}	웹 브라우저에서 로그인하세요: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	웹 브라우저에서 Cloudflare Access 뒤의 부품 서버에 로그인하고(관리형 OAuth) 이 Windows 사용자의 로그인을 저장합니다. OpenECraft, 명령줄, MCP가 이를 사용합니다
 Start anew at rest before the steps	단계 전에 초기 상태에서 새로 시작
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	프로젝트 템플릿(list_project_templates: 기계, 모터 기동기(직입 기동) 등 기본 제공 템플릿과 템플릿 폴더의 템플릿) 또는 템플릿 파일에서 시작
-Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	프로젝트 템플릿으로 시작: 기본 제공 템플릿(Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) 또는 프로젝트 파일
 Start from an example project (names: list_examples)	예제 프로젝트에서 시작 (이름: list_examples)
 Start from the demo project	데모 프로젝트에서 시작
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	부품 서버의 부품에 파일(데이터시트, 이미지, 모델, 매크로 …)을 저장합니다
@@ -300,7 +298,6 @@ This project is from before text sizes were heights of the capitals (ISO 3098): 
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	부품 서버의 모든 부품 기록을 줄이고, 더 이상 사용하지 않는 파일을 제거하고, 데이터베이스를 압축합니다(관리자만)
 Unknown command: {}. Run openecraft-cli help for a list.	알 수 없는 명령: {}. 목록을 보려면 openecraft-cli help를 실행하세요.
 Unknown example {}: see list_examples	알 수 없는 예제 {}: list_examples 참조
-Unknown format {}: give oec, oecp or oecz	알 수 없는 형식 {}: oec, oecp 또는 oecz를 지정하세요
 Unknown letter code scheme: {}	알 수 없는 문자 코드 스키마: {}
 Unknown pane: {}	알 수 없는 창: {}
 Unknown plugin: {}	알 수 없는 플러그인: {}
@@ -318,7 +315,6 @@ Values to set (name: value; an empty value removes a property)	설정할 값(이
 Variant (default A): another variant of a macro of this name	변형(기본값 A): 이 이름을 가진 매크로의 다른 변형
 Vault user name (signs in)	Vault 사용자 이름(로그인)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	사본에 포함되는 내용: full(기본값), without_reports, header(헤더 데이터만) 또는 interactive(헤더 데이터와 대화형 페이지)
-What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	기록할 형식: oec(프로젝트 파일), oecp(전용 폴더의 분할 프로젝트) 또는 oecz(아카이브). 기본값: 출력의 확장자에 따름
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	기록할 형식: oec(프로젝트 파일), oecproj(전용 폴더의 프로젝트 폴더), oecp(전용 폴더의 분할 프로젝트) 또는 oecz(아카이브). 기본값: 출력의 확장자에 따름
 Who creates the project (Created by)	프로젝트를 만드는 사람(작성자)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	프로젝트를 시작하지 않고 주어진 매개 변수에 대한 프로젝트 템플릿의 값(정격 전류, 설정 범위, 부품)을 계산합니다

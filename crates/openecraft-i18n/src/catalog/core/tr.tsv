@@ -323,7 +323,6 @@ Circuit breaker 4-pole, thermal-magnetic	Devre kesici 4 kutuplu, termik-manyetik
 Circuit breakers, fuses, disconnectors and overload relays	Devre kesiciler, sigortalar, ayırıcılar ve aşırı yük röleleri
 Circuit diagrams	Devre şemaları
 Circuits, protective devices, switches and terminals labelled	Devreler, koruma cihazları, anahtarlar ve klemensler etiketli
-Circular milling	Dairesel frezeleme
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	2019 baskısının doğal fonksiyona göre sınıfları: -KF1 röle, -QA1 kontaktör, -SJ1 buton
 Classroom	Sınıf
 Clear sky	Açık gökyüzü
@@ -391,7 +390,6 @@ Contacts	Kontaklar
 Contacts of relays, contactors and timers	Rölelerin, kontaktörlerin ve zaman rölelerinin kontakları
 Contents	İçerik
 Continued on the next page	Sonraki sayfada devam ediyor
-Contour milling	Kontur frezeleme
 Contractor	Yüklenici
 Control cabinet	Kumanda panosu
 Control circuit {}	Kumanda devresi {}
@@ -440,7 +438,6 @@ Counter switch NO	Sayma şalteri NA
 Country of origin	Menşe ülke
 Cover	Kapak
 Cover and front matter	Kapak ve ön sayfalar
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Kapak sayfası, tek hatlı genel bakış, şema sayfaları, malzeme listesi, pano iklimlendirme, sıcaklık artışı ve kısa devre raporları
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kapak sayfası, içindekiler, fonksiyon ve konumlu şema sayfaları, cihaz listesi, malzeme listesi, klemens ve kablo şemaları
 Create projects	Proje oluştur
 Creation date	Oluşturma tarihi
@@ -1168,7 +1165,6 @@ Manual switch NC	El şalteri NK
 Manual switch NC, latching	El şalteri NK, kalıcı
 Manual switch NO	El şalteri NA
 Manual switch NO, latching	El şalteri NA, kalıcı
-Manual work	El işçiliği
 Manufacturer's table	Üretici tablosu
 Manufacturing line (stations as levels)	Üretim hattı (seviye olarak istasyonlar)
 Marker {}	İşaretleyici {}
@@ -1320,7 +1316,6 @@ Neutral (N)	Nötr (N)
 Neutral and protective conductors identified	Nötr ve koruma iletkenleri işaretli
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nötr iletkenler açık mavi olmalıdır (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Gözle muayenenin yeni kendi maddesi
-Nibbling	Nibbling
 No blind is \"{}\": {}	Hiçbir güneşlik \"{}\" değildir: {}
 No client number is left for this working copy	Bu çalışma kopyası için istemci numarası kalmadı
 No connection between {} and {}	{} ile {} arasında bağlantı yok
@@ -1545,7 +1540,6 @@ Page {} is locked	Sayfa {} kilitli
 Page {} is no schematic, overview or graphics page: it takes no objects	{} sayfası bir şema, genel bakış veya grafik sayfası değil: nesne alamaz
 Page {} is out in subproject {}: insert or discard the subproject first	Sayfa {}, {} alt projesine çıkarıldı: önce alt projeyi geri ekleyin veya vazgeçin
 Page {} is released: it cannot be changed	{} sayfası yayımlanmış: değiştirilemez
-Page {} is released: unlock it to rename its devices	{} sayfası yayımlanmış: cihazlarını yeniden adlandırmak için kilidini açın
 Page {} shows an enclosure that no longer exists	{} sayfası artık mevcut olmayan bir pano gösteriyor
 Page {} takes no placements of functions: its symbols are graphics	{} sayfasına fonksiyon yerleştirilemez: sembolleri grafiktir
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Sayfa {}: sayfanın, bir yapı kutusunun veya bir bölgenin yapı tanımlayıcısı dosyada bulunmayan {} satırını gösteriyor: yeniden ayarlayın
@@ -1748,7 +1742,6 @@ Pulse counter, electrical reset	Darbe sayacı, elektrikli sıfırlamalı
 Pulse counter, manual reset	Darbe sayacı, elle sıfırlamalı
 Pulse frequency	Darbe frekansı
 Pumps	Pompalar
-Punching	Zımbalama
 Punching machine	Zımbalama makinesi
 Push button (installation)	Buton (tesisat)
 Push button NC	Buton NK
@@ -2196,7 +2189,6 @@ Tank	Tank
 Tanks	Tanklar
 Tap	Kılavuz
 Tapped hole	Dişli delik
-Tapping	Kılavuz çekme
 Task area {}	Görev alanı {}
 Task areas	Görev alanları
 Task areas that do not reach their values: {}	Değerlerine ulaşmayan görev alanları: {}
@@ -2382,7 +2374,6 @@ The revision is already released	Revizyon zaten yayımlandı
 The revision is not approved	Revizyon onaylanmadı
 The revision is not in review	Revizyon incelemede değil
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Pano dizilimi ve pompalarıyla oda: panoların tavanlarındaki kablo rakorlarından beslenen pompa motorları, zeminde duran bir pompa ve tank, duvarda küresel vanalar ve bir manometre, ve duvardaki boru güzergâhı boyunca 3D olarak döşenen su devresinin DN25 boruları.
-The row lies on a released page	Satır yayımlanmış bir sayfada
 The scheme needs a name	Şema için bir ad gerekli
 The separator of join stays its first argument	join ayırıcısı ilk bağımsız değişkeni olarak kalır
 The slanted walls of {} rooms: they got corners at right angles	{} odanın eğik duvarları: dik açılı köşeler aldılar
@@ -2843,7 +2834,6 @@ yellow	sarı
 {} is not in the library {} of {}	{0} öğesi, {2} sembolünün {1} kütüphanesinde değil
 {} is not on the same level as {}	{0}, {1} ile aynı seviyede değil
 {} is not placed in the plant layout	{} tesis yerleşiminde yerleştirilmemiş
-{} is on page {}, which is released: renaming it would change the page	{}, yayımlanmış {} sayfasında: yeniden adlandırmak sayfayı değiştirir
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} projenin revizyonuna sabitlendi: önce sabitlemeyi kaldırın (unpin ile pin_library_revision)
 {} is placed at the missing node {}	{}, mevcut olmayan {} düğümüne yerleştirilmiş
 {} is planned twice ({} and {})	{} iki kez planlanmış ({} ve {})
@@ -3028,10 +3018,6 @@ yellow	sarı
 {}: terminal {} does not stand next to its block {}	{}: {} klemensi {} bloğunun yanında değil
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: {} klemensi zaten var; o kattaki ikinci bir sembol aynı klemens olurdu
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: {} klemensinin proje dosyasındaki katı 1 ile 9 arasında değil; kat yok sayılır
-{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: {} klemensinin katı klemens dizisinden gelir; orada değiştirin (id olmadan set_terminal) ya da önce 1 yapın
-{}: terminal {} has its levels on its symbols; change them there	{}: {} klemensinin katları sembollerinde; orada değiştirin
-{}: terminal {} has levels both from the strip and on its symbols	{}: {} klemensinin hem diziden hem de sembollerinden gelen katları var
-{}: terminal {} is on level {}, but no terminal block is before it	{}: {} klemensi {} katında, ancak önünde klemens bloğu yok
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: {} klemensi, şeritte olmayan bir klemensin bloğunda duruyor
 {}: terminal {} uses {} levels, its part {} has {}	{}: {} klemensi {} kat kullanıyor, {} parçasında {} var
 {}: terminals {} are {} mm above the floor, at least {} mm required	{0}: {1} klemensleri zeminden {2} mm yukarıda, en az {3} mm gerekli
@@ -3127,4 +3113,3 @@ yellow	sarı
 {}{} has to be reworked: {}	{}{} yeniden işlenmeli: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
-… {} more rows – see Reports window / CSV export	… {} satır daha – bkz. Raporlar penceresi / CSV dışa aktarma

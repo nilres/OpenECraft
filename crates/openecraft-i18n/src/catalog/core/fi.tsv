@@ -451,7 +451,6 @@ Circuit {}: voltage drop {} % over the limit of {} % ({} m)	Piiri {}: jännittee
 Circuit {}: {} mm² carry {} A, less than the {} A of its protective device	Piiri {}: {} mm² kestää {} A, vähemmän kuin sen suojalaitteen {} A
 Circuit {}: {} of its devices are placed in no room	Piiri {}: {} sen laitteista ei ole sijoitettu mihinkään tilaan
 Circuits, protective devices, switches and terminals labelled	Virtapiirit, suojalaitteet, kytkimet ja liittimet merkitty
-Circular milling	Ympyräjyrsintä
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Vuoden 2019 painoksen luokat luontaisen toiminnon mukaan: -KF1 rele, -QA1 kontaktori, -SJ1 painike
 Classroom	Luokkahuone
 Clear sky	Kirkas taivas
@@ -531,7 +530,6 @@ Contacts	Koskettimet
 Contacts of relays, contactors and timers	Releiden, kontaktorien ja aikareleiden koskettimet
 Contents	Sisältö
 Continued on the next page	Jatkuu seuraavalla sivulla
-Contour milling	Muotojyrsintä
 Contractor	Urakoitsija
 Control cabinet	Ohjauskaappi
 Control circuit {}	Ohjauspiiri {}
@@ -587,7 +585,6 @@ Country of origin	Alkuperämaa
 Cover	Kansilehti
 Cover and front matter	Kansilehti ja alkusivut
 Cover sheet layout	Kansilehden asettelu
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Kansilehti, yksinapainen yleiskuva, piirikaaviosivut, osaluettelo, kaapin ilmasto-, lämpenemä- ja oikosulkuraportit
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kansilehti, sisällysluettelo, piirikaaviosivut toiminnolla ja sijainnilla, laiteluettelo, osaluettelo, riviliitin- ja kaapelikaaviot
 Create projects	Luo projekteja
 Creation date	Luontipäivä
@@ -949,7 +946,6 @@ Fluid power and process	Fluidi- ja prosessitekniikka
 Fluid power settings	Fluidivoimatekniikan asetukset
 Flush-mounted in the floor	Uppoasennus lattiaan
 Flush-mounted in the wall	Uppoasennus seinään
-Foot (length)	Jalka (pituus)
 Foot switch NC	Jalkakytkin, avautuva
 Foot switch NC (NFPA)	Jalkakytkin, avautuva (NFPA)
 Foot switch NO	Jalkakytkin, sulkeutuva
@@ -1454,7 +1450,6 @@ Manual switch NC	Käsikytkin, avautuva
 Manual switch NC, latching	Käsikytkin, avautuva, lukittuva
 Manual switch NO	Käsikytkin, sulkeutuva
 Manual switch NO, latching	Käsikytkin, sulkeutuva, lukittuva
-Manual work	Käsityö
 Manufacturer's table	Valmistajan taulukko
 Manufacturing line (stations as levels)	Tuotantolinja (asemat tasoina)
 Marker {}	Merkintä {}
@@ -1622,7 +1617,6 @@ Neutral and protective conductors identified	Nolla- ja suojajohtimet merkitty
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nollajohtimien on oltava vaaleansinisiä (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Uusi oma silmämääräisen tarkastuksen kohta
 Next page number in section	Osion seuraava sivunumero
-Nibbling	Nakerrus
 No blind is \"{}\": {}	Ei ole kaihdinta \"{}\": {}
 No client number is left for this working copy	Tälle työkopiolle ei ole jäljellä asiakasnumeroa
 No connection between {} and {}	Ei liitäntää välillä {} ja {}
@@ -1924,7 +1918,6 @@ Page {} is no schematic, overview or graphics page: it takes no objects	Sivu {} 
 Page {} is out in subproject {}: insert or discard the subproject first	Sivu {} on irrotettu aliprojektiin {}: lisää aliprojekti ensin takaisin tai hylkää se
 Page {} is protected: remove its protection to change or delete it	Sivu {} on suojattu: poista suojaus muokataksesi tai poistaaksesi sen
 Page {} is released: it cannot be changed	Sivu {} on vapautettu: sitä ei voi muuttaa
-Page {} is released: unlock it to rename its devices	Sivu {} on vapautettu: avaa sen lukitus nimetäksesi sen laitteet uudelleen
 Page {} shows an enclosure that no longer exists	Sivu {} näyttää kotelon, jota ei enää ole
 Page {} takes no placements of functions: its symbols are graphics	Sivulle {} ei voi sijoittaa toimintoja: sen symbolit ovat grafiikkaa
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Sivu {}: sivun, rakennelaatikon tai alueen rakennetunnus viittaa riviin {}, joka puuttuu tiedostosta: aseta se uudelleen
@@ -2170,7 +2163,6 @@ Pulse counter, electrical reset	Pulssilaskuri, sähköinen nollaus
 Pulse counter, manual reset	Pulssilaskuri, käsinollaus
 Pulse frequency	Pulssitaajuus
 Pumps	Pumput
-Punching	Lävistys
 Punching machine	Lävistyskone
 Push button (installation)	Painike (asennus)
 Push button NC	Painike avautuva
@@ -2687,7 +2679,6 @@ Tanks	Säiliöt
 Tap	Kierretappi
 Tape	Teippi
 Tapped hole	Kierrereikä
-Tapping	Kierteitys
 Task area {}	Tehtäväalue {}
 Task areas	Tehtäväalueet
 Task areas that do not reach their values: {}	Tehtäväalueet, jotka eivät saavuta arvojaan: {}
@@ -2857,7 +2848,6 @@ The inner wall leaves the room	Väliseinä ulottuu tilan ulkopuolelle
 The input {} has no value	Syötteellä {} ei ole arvoa
 The input {} is there twice	Syöte {} on kahdesti
 The inputs of a view need names of their own	Näkymän syötteet tarvitsevat omat nimet
-The installation page of {} is full	Kohteen {} asennussivu on täynnä
 The item is no frame in an opening of a side wall	Kohde ei ole kehys sivuseinän aukossa
 The key of a library item needs its kind	Kirjastokohteen avain tarvitsee lajinsa
 The key {} is no ID of the form client.counter	Avain {} ei ole muotoa client.counter oleva tunnus
@@ -2974,7 +2964,6 @@ The revision is already released	Revisio on jo vapautettu
 The revision is not approved	Revisiota ei ole hyväksytty
 The revision is not in review	Revisio ei ole katselmoinnissa
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rivityksen huone pumppuineen: pumppumoottorit syötetään kaappien kattojen kaapeliläpivientien kautta, pumppu ja säiliö lattialla, palloventtiilit ja painemittari seinällä sekä vesipiirin DN25-putket reititettynä 3D:nä seinän putkireittiä pitkin.
-The row lies on a released page	Rivi on vapautetulla sivulla
 The rules ask for a surge arrester in the main supply: one is planned	Säännöt edellyttävät ylijännitesuojaa pääsyöttöön: sellainen on suunniteltu
 The rules of {} have not been compared with their documents: check them there	Kohteen {} sääntöjä ei ole verrattu niiden asiakirjoihin: tarkista ne sieltä
 The scale of the floor plan must be greater than 0	Pohjapiirroksen mittakaavan on oltava suurempi kuin 0
@@ -3616,7 +3605,6 @@ yellow	keltainen
 {} is not part of a date pattern	{} ei kuulu päivämäärämalliin
 {} is not placed in the plant layout	{} ei ole sijoitettu laitoksen sijoituskuvaan
 {} is not written: it holds variants or a newer format that cannot be read ({})	tiedostoa {} ei kirjoiteta: siinä on variantteja tai uudempi muoto, jota ei voi lukea ({})
-{} is on page {}, which is released: renaming it would change the page	{} on vapautetulla sivulla {}: uudelleennimeäminen muuttaisi sivua
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} on kiinnitetty projektin revisioon: irrota se ensin (pin_library_revision ja unpin)
 {} is placed at the missing node {}	{} on sijoitettu puuttuvaan solmuun {}
 {} is planned twice ({} and {})	{} on suunniteltu kahdesti ({} ja {})
@@ -3887,13 +3875,9 @@ yellow	keltainen
 {}: terminal {} does not take jumpers of kind {}	{}: riviliitin {} ei hyväksy tyypin {} siltoja
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: riviliitin {} on jo olemassa; toinen symboli tässä kerroksessa olisi sama riviliitin
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: riviliittimellä {} on projektitiedostossa kerros, joka ei ole 1–9; sitä pidetään kerroksettomana
-{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: riviliitin {} saa kerroksensa riviltä; muuta se siellä (set_terminal ilman id:tä) tai aseta ensin 1
-{}: terminal {} has its levels on its symbols; change them there	{}: riviliittimen {} kerrokset ovat sen symboleissa; muuta ne siellä
-{}: terminal {} has levels both from the strip and on its symbols	{}: riviliittimellä {} on kerroksia sekä riviltä että symboleissaan
 {}: terminal {} is in compartment {} with a busbar system: form {} separates them	{}: liitin {} on samassa osastossa {} virtakiskojärjestelmän kanssa: muoto {} erottaa ne
 {}: terminal {} is in compartment {} with the functional unit of {}: form {} separates them	{}: liitin {} on samassa osastossa {} kohteen {} toimintayksikön kanssa: muoto {} erottaa ne
 {}: terminal {} is not in the compartment of its functional unit {}: form {} keeps them together	{}: liitin {} ei ole toimintayksikkönsä {} osastossa: muoto {} pitää ne yhdessä
-{}: terminal {} is on level {}, but no terminal block is before it	{}: riviliitin {} on kerroksessa {}, mutta sitä ennen ei ole riviliitinlohkoa
 {}: terminal {} joins the functional units {} in compartment {}: form {} separates their terminals	{}: liitin {} yhdistää toimintayksiköt {} osastossa {}: muoto {} erottaa niiden liittimet
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: riviliitin {} on sellaisen riviliittimen lohkossa, joka ei ole rimassa
 {}: terminal {} uses {} levels, its part {} has {}	{}: riviliitin {} käyttää {} kerrosta, sen osassa {} on {}
@@ -4025,5 +4009,4 @@ yellow	keltainen
 ~ length assumed: no wire of the connector has a length	~ pituus oletettu: millään liittimen johtimella ei ole pituutta
 Δt0.5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)
-… {} more rows – see Reports window / CSV export	… {} riviä lisää – katso Raportit-ikkuna / CSV-vienti
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille

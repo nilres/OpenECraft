@@ -29,7 +29,6 @@ CSV content instead of a file	CSV-indhold i stedet for en fil
 CSV file	CSV-fil
 CSV or Excel file	CSV- eller Excel-fil
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV- eller JSON-fil, KiCad-netliste (.net) eller FreeCAD-dokument (.FCStd)
-CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- eller EDZ-fil
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- eller ZIP-fil
 Catalog data; without id it is derived from the name	Katalogdata; uden id dannes det ud fra navnet
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Ændrer projektegenskaber i mange projektfiler på én gang (felterne name, description, company, creator, date, revision eller projektegenskaber)
@@ -278,7 +277,6 @@ Sign in in the web browser: {}	Log ind i webbrowseren: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Logger ind på artikelserveren bag Cloudflare Access i webbrowseren (administreret OAuth) og gemmer login for denne Windows-bruger; OpenECraft, kommandolinjen og MCP bruger det
 Start anew at rest before the steps	Start forfra i hvile før trinnene
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Start fra en projektskabelon (list_project_templates: de medfølgende som Maskine eller Motorstarter direkte start og dem i skabelonmappen) eller en skabelonfil
-Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Start fra en projektskabelon: en indbygget (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) eller en projektfil
 Start from an example project (names: list_examples)	Start fra et eksempelprojekt (navne: list_examples)
 Start from the demo project	Start fra demoprojektet
 Step {}: unknown command {}	Trin {}: ukendt kommando {}
@@ -313,7 +311,6 @@ This project is from before text sizes were heights of the capitals (ISO 3098): 
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Afkorter historikken for alle artikler på artikelserveren, fjerner filer, som ikke længere bruges, og komprimerer databasen (kun administratorer)
 Unknown command: {}. Run openecraft-cli help for a list.	Ukendt kommando: {}. Kør openecraft-cli help for at få en liste.
 Unknown example {}: see list_examples	Ukendt eksempel {}: se list_examples
-Unknown format {}: give oec, oecp or oecz	Ukendt format {}: angiv oec, oecp eller oecz
 Unknown letter code scheme: {}	Ukendt skema for bogstavkoder: {}
 Unknown pane: {}	Ukendt panel: {}
 Unknown plugin: {}	Ukendt plugin: {}
@@ -331,7 +328,6 @@ Values to set (name: value; an empty value removes a property)	Værdier, der ska
 Variant (default A): another variant of a macro of this name	Variant (standard A): en anden variant af en makro med dette navn
 Vault user name (signs in)	Vault-brugernavn (logger på)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Hvad kopien indeholder: full (standard), without_reports, header (kun hoveddata) eller interactive (hoveddata og interaktive sider)
-What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Hvad der skrives: oec (projektfil), oecp (opdelt projekt i sin egen mappe) eller oecz (arkiv); standard: efter outputfilens filendelse
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Hvad der skrives: oec (projektfil), oecproj (projektmappe i sin egen mappe), oecp (opdelt projekt i sin egen mappe) eller oecz (arkiv); standard: efter outputfilens filendelse
 Who creates the project (Created by)	Hvem der opretter projektet (Oprettet af)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Beregner værdierne i en projektskabelon for de angivne parametre (mærkestrøm, indstillingsområder, artikler) uden at starte et projekt

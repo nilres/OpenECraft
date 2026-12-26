@@ -487,7 +487,6 @@ Circuit {}: voltage drop {} % over the limit of {} % ({} m)	Stromkreis {}: Spann
 Circuit {}: {} mm² carry {} A, less than the {} A of its protective device	Stromkreis {}: {} mm² tragen {} A, weniger als die {} A seines Schutzorgans	Circuit {} : {} mm² supportent {} A, moins que les {} A de son dispositif de protection	Circuito {}: {} mm² soportan {} A, menos que los {} A de su dispositivo de protección
 Circuit {}: {} of its devices are placed in no room	Stromkreis {}: {} seiner Betriebsmittel sind in keinem Raum platziert	Circuit {} : {} de ses appareils ne sont placés dans aucune pièce	Circuito {}: {} de sus dispositivos no están colocados en ninguna sala
 Circuits, protective devices, switches and terminals labelled	Stromkreise, Schutzeinrichtungen, Schalter und Klemmen gekennzeichnet	Circuits, appareils de protection, interrupteurs et bornes repérés	Circuitos, dispositivos de protección, interruptores y bornes identificados
-Circular milling	Zirkularfräsen	Fraisage circulaire	Fresado circular
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klassen der Ausgabe von 2019 nach der inhärenten Funktion: -KF1 Relais, -QA1 Schütz, -SJ1 Taster	Classes de l'édition de 2019 selon la fonction inhérente : -KF1 relais, -QA1 contacteur, -SJ1 bouton-poussoir	Clases de la edición de 2019 según la función inherente: -KF1 relé, -QA1 contactor, -SJ1 pulsador
 Classroom	Klassenzimmer	Salle de classe	Aula
 Clear sky	Klarer Himmel	Ciel dégagé	Cielo despejado
@@ -573,7 +572,6 @@ Contacts	Kontakte	Contacts	Contactos
 Contacts of relays, contactors and timers	Kontakte von Relais, Schützen und Zeitrelais	Contacts de relais, contacteurs et relais temporisés	Contactos de relés, contactores y temporizadores
 Contents	Inhalt	Contenu	Contenido
 Continued on the next page	Fortsetzung auf der nächsten Seite	Suite à la page suivante	Continúa en la página siguiente
-Contour milling	Konturfräsen	Fraisage de contour	Fresado de contorno
 Contractor	Auftragnehmer	Entrepreneur	Contratista
 Control cabinet	Schaltschrank	Armoire de commande	Armario de control
 Control circuit {}	Steuerstromkreis {}	Circuit de commande {}	Circuito de mando {}
@@ -631,7 +629,6 @@ Country of origin	Ursprungsland	Pays d'origine	País de origen
 Cover	Deckblatt	Page de garde	Portada
 Cover and front matter	Deckblatt und Vorspann	Page de garde et pages liminaires	Portada y páginas preliminares
 Cover sheet layout	Layout des Deckblatts	Mise en page de la page de garde	Diseño de la portada
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Deckblatt, Übersicht einpolig, Schaltplanseiten, Stückliste, Auswertungen Gehäuseklima, Erwärmungsnachweis und Kurzschluss	Page de garde, vue unifilaire, pages de schéma, nomenclature, rapports climat d'armoire, vérification de l'échauffement et court-circuit	Portada, vista unifilar, páginas de esquema, lista de materiales, informes de clima del armario, verificación del calentamiento y cortocircuito
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Deckblatt, Inhaltsverzeichnis, Schaltplanseiten mit Funktion und Ort, Betriebsmittelliste, Stückliste, Klemmen- und Kabelpläne	Page de garde, sommaire, pages de schéma avec fonction et emplacement, liste des appareils, nomenclature, plans de bornes et de câbles	Portada, índice, páginas de esquema con función y ubicación, lista de dispositivos, lista de materiales, diagramas de bornes y cables
 Create projects	Projekte anlegen	Créer des projets	Crear proyectos
 Creation date	Erstellungsdatum	Date de création	Fecha de creación
@@ -1006,7 +1003,6 @@ Fluid power and process	Fluidtechnik und Verfahrenstechnik	Fluidique et procéd�
 Fluid power settings	Fluidtechnik-Einstellungen	Paramètres de fluidique	Ajustes de fluídica
 Flush-mounted in the floor	Unterputz im Fußboden	Encastré dans le sol	Empotrado en el suelo
 Flush-mounted in the wall	Unterputz in der Wand	Encastré dans le mur	Empotrado en la pared
-Foot (length)	Fuß	Pied	Pie
 Foot switch NC	Fußschalter Öffner	Interrupteur à pédale NF	Interruptor de pedal NC
 Foot switch NC (NFPA)	Fußschalter Öffner (NFPA)	Interrupteur à pied NF (NFPA)	Interruptor de pie NC (NFPA)
 Foot switch NO	Fußschalter Schließer	Interrupteur à pédale NO	Interruptor de pedal NA
@@ -1526,7 +1522,6 @@ Manual switch NC	Handschalter Öffner	Commutateur manuel NF	Interruptor manual N
 Manual switch NC, latching	Handschalter Öffner, rastend	Commutateur manuel NF, à accrochage	Interruptor manual NC, con enclavamiento
 Manual switch NO	Handschalter Schließer	Commutateur manuel NO	Interruptor manual NA
 Manual switch NO, latching	Handschalter Schließer, rastend	Commutateur manuel NO, à accrochage	Interruptor manual NA, con enclavamiento
-Manual work	Handarbeit	Travail manuel	Trabajo manual
 Manufacturer's table	Herstellertabelle	Tableau du fabricant	Tabla del fabricante
 Manufacturing line (stations as levels)	Fertigungslinie (Stationen als Ebenen)	Ligne de fabrication (postes comme niveaux)	Línea de fabricación (estaciones como niveles)
 Margin around the page in mm, with paper (default: 10)	Rand um die Seite in mm, mit paper (Standard: 10)	Marge autour de la page en mm, avec paper (par défaut : 10)	Margen alrededor de la página en mm, con paper (por defecto: 10)
@@ -1697,7 +1692,6 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Neutralleiter müsse
 New layers: {}	Neue Ebenen: {}	Nouveaux calques : {}	Capas nuevas: {}
 New own item of the visual inspection	Neuer eigener Punkt der Besichtigung	Nouveau point propre de l'examen visuel	Nuevo punto propio de la inspección visual
 Next page number in section	Nächste Seitennummer im Abschnitt	Numéro de page suivant dans la section	Número de página siguiente en la sección
-Nibbling	Nibbeln	Grignotage	Roedura
 No blind is \"{}\": {}	Kein Sonnenschutz ist \"{}\": {}	Aucun store n'est \"{}\" : {}	Ninguna persiana es \"{}\": {}
 No client number is left for this working copy	Für diese Arbeitskopie ist keine Clientnummer mehr frei	Aucun numéro de client ne reste libre pour cette copie de travail	No queda ningún número de cliente para esta copia de trabajo
 No connection between {} and {}	Keine Verbindung zwischen {} und {}	Aucune liaison entre {} et {}	Ninguna conexión entre {} y {}
@@ -2024,7 +2018,6 @@ Page {} is no schematic, overview or graphics page: it takes no objects	Seite {}
 Page {} is out in subproject {}: insert or discard the subproject first	Seite {} ist in das Teilprojekt {} ausgelagert: fügen Sie das Teilprojekt zuerst wieder ein oder verwerfen Sie es	La page {} est sortie dans le sous-projet {} : réinsérez ou abandonnez d'abord le sous-projet	La página {} está fuera en el subproyecto {}: inserte o descarte primero el subproyecto
 Page {} is protected: remove its protection to change or delete it	Seite {} ist geschützt: Heben Sie den Schutz auf, um sie zu ändern oder zu löschen	La page {} est protégée : retirez sa protection pour la modifier ou la supprimer	La página {} está protegida: quite su protección para cambiarla o borrarla
 Page {} is released: it cannot be changed	Seite {} ist freigegeben: sie kann nicht geändert werden	La page {} est validée : elle ne peut pas être modifiée	La página {} está liberada: no se puede modificar
-Page {} is released: unlock it to rename its devices	Seite {} ist freigegeben: Entsperren Sie sie, um ihre Betriebsmittel umzubenennen	La page {} est validée : déverrouillez-la pour renommer ses appareils	La página {} está liberada: desbloquéela para renombrar sus dispositivos
 Page {} shows an enclosure that no longer exists	Seite {} zeigt ein Gehäuse, das nicht mehr existiert	La page {} montre une armoire qui n'existe plus	La página {} muestra un armario que ya no existe
 Page {} takes no placements of functions: its symbols are graphics	Seite {} nimmt keine Platzierungen von Funktionen auf: ihre Symbole sind Grafiken	La page {} n'accepte aucun placement de fonction : ses symboles sont des graphiques	La página {} no admite colocaciones de funciones: sus símbolos son gráficos
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Seite {}: Ein Strukturkennzeichen der Seite, eines Strukturkastens oder einer Region nennt die Zeile {}, die in der Datei fehlt: Bitte erneut setzen	Page {} : un identifiant de structure de la page, d'un cadre de structure ou d'une région désigne la ligne {}, absente du fichier : à redéfinir	Página {}: un identificador de estructura de la página, de un recuadro de estructura o de una región nombra la fila {}, que falta en el archivo: vuelva a definirlo
@@ -2273,7 +2266,6 @@ Pulse counter, electrical reset	Impulszähler, elektrische Rückstellung	Compteu
 Pulse counter, manual reset	Impulszähler, Rückstellung von Hand	Compteur d'impulsions, remise à zéro manuelle	Contador de impulsos, puesta a cero manual
 Pulse frequency	Pulsfrequenz	Fréquence de découpage	Frecuencia de pulsos
 Pumps	Pumpen	Pompes	Bombas
-Punching	Stanzen	Poinçonnage	Punzonado
 Punching machine	Stanzmaschine	Poinçonneuse	Punzonadora
 Push button (installation)	Taster (Installation)	Bouton-poussoir (installation)	Pulsador (instalación)
 Push button NC	Taster Öffner	Bouton-poussoir NF	Pulsador NC
@@ -2819,7 +2811,6 @@ Tanks	Behälter	Réservoirs	Depósitos
 Tap	Gewindebohrer	Taraud	Macho de roscar
 Tape	Band	Ruban	Cinta
 Tapped hole	Gewindebohrung	Trou taraudé	Agujero roscado
-Tapping	Gewindeschneiden	Taraudage	Roscado
 Task area {}	Sehaufgabe {}	Zone de travail {}	Área de tarea {}
 Task areas	Sehaufgaben	Zones de travail	Áreas de tarea
 Task areas that do not reach their values: {}	Bereiche der Sehaufgabe, die ihre Werte nicht erreichen: {}	Zones de travail qui n'atteignent pas leurs valeurs : {}	Áreas de tarea que no alcanzan sus valores: {}
@@ -3037,7 +3028,6 @@ The inner wall leaves the room	Die Innenwand verlässt den Raum	Le mur intérieu
 The input {} has no value	Die Eingabe {} hat keinen Wert	L'entrée {} n'a pas de valeur	La entrada {} no tiene valor
 The input {} is there twice	Die Eingabe {} ist doppelt vorhanden	L'entrée {} existe deux fois	La entrada {} existe dos veces
 The inputs of a view need names of their own	Die Eingaben einer Ansicht brauchen eigene Namen	Les entrées d'une vue ont besoin de noms distincts	Las entradas de una vista necesitan nombres propios
-The installation page of {} is full	Die Installationsseite von {} ist voll	La page d'installation de {} est pleine	La página de instalación de {} está llena
 The item is no frame in an opening of a side wall	Das Element ist kein Rahmen in einer Öffnung einer Seitenwand	L'élément n'est pas un cadre dans une ouverture d'une paroi latérale	El elemento no es un marco en una abertura de una pared lateral
 The key of a library item needs its kind	Der Schlüssel eines Bibliothekselements braucht seine Art	La clé d'un élément de bibliothèque a besoin de son type	La clave de un elemento de biblioteca necesita su tipo
 The key {} at {} does not match the pattern {}	Der Schlüssel {} bei {} passt nicht zum Muster {}	La clé {} à {} ne correspond pas au motif {}	La clave {} en {} no coincide con el patrón {}
@@ -3193,7 +3183,6 @@ The revision is already released	Die Revision ist bereits freigegeben	La révisi
 The revision is not approved	Die Revision ist nicht genehmigt	La révision n'est pas approuvée	La revisión no está aprobada
 The revision is not in review	Die Revision ist nicht in Prüfung	La révision n'est pas en vérification	La revisión no está en revisión
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Der Raum der Anreihung mit seinen Pumpen: Pumpenmotoren, durch Kabelverschraubungen in den Schrankdächern versorgt, eine Pumpe und ein Behälter auf dem Boden, Kugelhähne und ein Manometer an der Wand und die DN25-Rohrleitungen des Wasserkreislaufs, in 3D entlang einer Rohrtrasse an der Wand verlegt.	La salle de la juxtaposition avec ses pompes : moteurs de pompe alimentés par des presse-étoupes dans les toits des armoires, une pompe et un réservoir posés au sol, des vannes à boisseau sphérique et un manomètre au mur, et les tuyaux DN25 du circuit d'eau posés en 3D le long d'un chemin de tuyauterie au mur.	La sala de la alineación con sus bombas: motores de bomba alimentados a través de prensaestopas en los techos de los armarios, una bomba y un depósito de pie sobre el suelo, válvulas de bola y un manómetro en la pared, y las tuberías DN25 del circuito de agua tendidas en 3D a lo largo de un recorrido de tuberías en la pared.
-The row lies on a released page	Die Zeile liegt auf einer freigegebenen Seite	La ligne se trouve sur une page validée	La fila está en una página liberada
 The rules ask for a surge arrester in the main supply: one is planned	Die Regeln verlangen einen Überspannungsableiter in der Hauptstromversorgung: einer ist eingeplant	Les règles exigent un parafoudre dans l'alimentation principale : un est prévu	Las reglas exigen un descargador de sobretensiones en la alimentación principal: se prevé uno
 The rules of {} have not been compared with their documents: check them there	Die Regeln von {} wurden nicht mit ihren Dokumenten abgeglichen: dort prüfen	Les règles de {} n'ont pas été comparées à leurs documents : vérifiez-les dans ceux-ci	Las reglas de {} no se han comparado con sus documentos: compruébelas en ellos
 The scale of the floor plan must be greater than 0	Der Maßstab des Grundrisses muss größer als 0 sein	L'échelle du plan doit être supérieure à 0	La escala del plano debe ser mayor que 0
@@ -3911,7 +3900,6 @@ yellow	gelb	jaune	amarillo
 {} is not placed in the plant layout	{} ist nicht im Anlagenlayout platziert	{} n'est pas placé dans le plan d'installation	{} no está colocado en el plano de la instalación
 {} is not written: it holds variants or a newer format that cannot be read ({})	{} wird nicht geschrieben: Die Datei enthält Varianten oder ein neueres Format, das nicht gelesen werden kann ({})	{} n'est pas écrit : le fichier contient des variantes ou un format plus récent qui ne peut pas être lu ({})	{} no se escribe: el archivo contiene variantes o un formato más nuevo que no se puede leer ({})
 {} is now taken from the standard {}, before from {}	{} kommt jetzt aus der Norm {}, vorher aus {}	{} provient maintenant de la norme {}, auparavant de {}	{} se toma ahora de la norma {}, antes de {}
-{} is on page {}, which is released: renaming it would change the page	{} liegt auf Seite {}, die freigegeben ist: Umbenennen würde die Seite ändern	{} se trouve sur la page {}, qui est validée : le renommer modifierait la page	{} está en la página {}, que está liberada: renombrarlo cambiaría la página
 {} is outside the repository	{} liegt außerhalb des Repositorys	{} est hors du dépôt	{} está fuera del repositorio
 {} is outside the working section {}, which this branch is limited to	{} liegt außerhalb des Arbeitsabschnitts {}, auf den dieser Zweig beschränkt ist	{} est hors de la section de travail {}, à laquelle cette branche est limitée	{} está fuera de la sección de trabajo {}, a la que se limita esta rama
 {} is outside the working sections you may change ({})	{} liegt außerhalb der Arbeitsabschnitte, die Sie ändern dürfen ({})	{} est hors des sections de travail que vous pouvez modifier ({})	{} está fuera de las secciones de trabajo que puede cambiar ({})
@@ -4210,13 +4198,9 @@ yellow	gelb	jaune	amarillo
 {}: terminal {} does not take jumpers of kind {}	{}: Klemme {} nimmt keine Brücken der Art {} auf	{} : la borne {} n'accepte pas les ponts de type {}	{}: el borne {} no admite puentes del tipo {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: Klemme {} gibt es schon; ein zweites Symbol auf dieser Etage wäre dieselbe Klemme	{} : la borne {} existe déjà ; un deuxième symbole à cet étage serait la même borne	{}: el borne {} ya existe; un segundo símbolo en ese nivel sería el mismo borne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: Klemme {} hat in der Projektdatei eine Etage, die nicht 1 bis 9 ist; sie gilt als keine Etage	{} : la borne {} a dans le fichier du projet un étage qui n'est pas de 1 à 9 ; il compte comme aucun étage	{}: el borne {} tiene en el archivo del proyecto un nivel que no es de 1 a 9; cuenta como ningún nivel
-{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: Klemme {} hat ihre Etage von der Leiste; dort ändern (set_terminal ohne id) oder zuerst auf 1 setzen	{} : la borne {} tient son étage du bornier ; changez-le là (set_terminal sans id) ou mettez-le d'abord à 1	{}: el borne {} tiene su nivel de la regleta; cámbielo allí (set_terminal sin id) o póngalo antes en 1
-{}: terminal {} has its levels on its symbols; change them there	{}: Klemme {} hat ihre Etagen an ihren Symbolen; dort ändern	{} : la borne {} a ses étages sur ses symboles ; changez-les là	{}: el borne {} tiene sus niveles en sus símbolos; cámbielos allí
-{}: terminal {} has levels both from the strip and on its symbols	{}: Klemme {} hat Etagen sowohl von der Leiste als auch an ihren Symbolen	{} : la borne {} a des étages à la fois du bornier et sur ses symboles	{}: el borne {} tiene niveles tanto de la regleta como en sus símbolos
 {}: terminal {} is in compartment {} with a busbar system: form {} separates them	{}: Anschluss {} ist mit einem Sammelschienensystem in Abteil {}: Form {} trennt sie	{} : la borne {} est dans le compartiment {} avec un jeu de barres : la forme {} les sépare	{}: el borne {} está en el compartimento {} con un embarrado: la forma {} los separa
 {}: terminal {} is in compartment {} with the functional unit of {}: form {} separates them	{}: Anschluss {} ist mit der Funktionseinheit von {} in Abteil {}: Form {} trennt sie	{} : la borne {} est dans le compartiment {} avec l’unité fonctionnelle de {} : la forme {} les sépare	{}: el borne {} está en el compartimento {} con la unidad funcional de {}: la forma {} los separa
 {}: terminal {} is not in the compartment of its functional unit {}: form {} keeps them together	{}: Anschluss {} ist nicht im Abteil seiner Funktionseinheit {}: Form {} hält sie zusammen	{} : la borne {} n’est pas dans le compartiment de son unité fonctionnelle {} : la forme {} les garde ensemble	{}: el borne {} no está en el compartimento de su unidad funcional {}: la forma {} los mantiene juntos
-{}: terminal {} is on level {}, but no terminal block is before it	{}: Klemme {} liegt auf Etage {}, aber davor ist kein Klemmenblock	{} : la borne {} est à l'étage {}, mais aucun bloc ne la précède	{}: el borne {} está en el piso {}, pero no hay bloque delante
 {}: terminal {} joins the functional units {} in compartment {}: form {} separates their terminals	{}: Anschluss {} vereint die Funktionseinheiten {} in Abteil {}: Form {} trennt ihre Anschlüsse	{} : la borne {} réunit les unités fonctionnelles {} dans le compartiment {} : la forme {} sépare leurs bornes	{}: el borne {} reúne las unidades funcionales {} en el compartimento {}: la forma {} separa sus bornes
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: Klemme {} steht auf dem Block einer Klemme, die nicht auf der Leiste ist	{} : la borne {} est sur le bloc d'une borne qui n'est pas dans le bornier	{}: el borne {} está en el bloque de un borne que no está en la regleta
 {}: terminal {} uses {} levels, its part {} has {}	{}: Klemme {} nutzt {} Etagen, ihr Artikel {} hat {}	{} : la borne {} utilise {} étages, son article {} en a {}	{}: el borne {} usa {} pisos, su artículo {} tiene {}
@@ -4355,5 +4339,4 @@ yellow	gelb	jaune	amarillo
 ~ length assumed: no wire of the connector has a length	~ Länge angenommen: keine Ader des Steckers hat eine Länge	~ longueur supposée : aucun fil du connecteur n'a de longueur	~ longitud supuesta: ningún cable del conector tiene longitud
 Δt0.5 (K)	Δt0,5 (K)	Δt0,5 (K)	Δt0,5 (K)
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
-… {} more rows – see Reports window / CSV export	… {} weitere Zeilen – siehe Berichtsfenster / CSV-Export	… {} lignes de plus – voir la fenêtre Rapports / export CSV	… {} filas más – ver la ventana de informes / exportación CSV
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes

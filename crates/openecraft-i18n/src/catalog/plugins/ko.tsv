@@ -362,7 +362,6 @@ Elements (Line, Rect, Text, Image) in mm from the top left corner of the title b
 Emergency lighting: escape routes, open areas and high-risk task areas	비상 조명: 피난 경로, 개방 영역, 고위험 작업 영역
 Enclosure (location, e.g. +CAB1)	외함(위치, 예: +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	설정을 변경할 외함(위치, 예: +CAB1)
-Enclosure climate and electrical sizing	외함 공조 및 전기 사이징
 Enclosure it stands right of; empty to take it out of its line-up	이 외함이 오른쪽에 위치할 기준 외함. 비우면 열 배치에서 제외
 Enclosure name (all if missing)	외함 이름(없으면 모두)
 Enclosure or room it goes before or after	앞이나 뒤로 이동할 기준 외함 또는 방
@@ -414,7 +413,6 @@ Forgets the manual order of the pins of a plug: they follow their designations	�
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	양식: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic(단자 및 케이블 다이어그램을 도면으로), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	장치 이름의 형식, 형식 언어의 식: letter, n(카운터, 단독 또는 pad(n, width)), page, column 및 row를 &로 연결; 기본값은 프로젝트의 태그 형식(device_tags), 없으면 letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	장치 이름의 형식, 형식 언어의 식: letter, n(카운터, 단독 또는 pad(n, width)), page, column 및 row를 &로 연결; 예: letter & pad_digits(page, 2) & \".\" & column & row는 -Q09.2B
-Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	장치 이름 형식: {letter}, {n}(카운터), {page}, {column}, {row}. 기본값 {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	format 체계의 형식: {n}(카운터), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	수식: 숫자, \"텍스트\", 이름, + - * / ^, 비교, & 및 sqrt, abs, round, ceil, floor, min, max, if, step
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	기초 접지극: 외벽 안쪽 거리 (기본값 100), 환상: 바깥쪽 거리 (기본값 1000), mm
@@ -532,7 +530,6 @@ Illuminance on the working plane the field is to reach, in lx; without: what the
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	한 해 주광 시간의 절반이 도달하는 바깥 조도(lx); 0: 알 수 없음
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	탁 트인 흐린 하늘 아래의 조도(lx), 0 초과 (기본값 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	탁 트인 흐린 하늘 아래의 조도(lx); 없으면: 부지의 값
-Imported EPLAN symbol key	가져온 EPLAN 기호 키
 In front of the page name (default /)	페이지 이름 앞(기본값 /)
 Inner height in mm (0 = no limit)	내부 높이(mm, 0 = 제한 없음)
 Inner radius as a multiple of the thickness	두께의 배수로 나타낸 내측 반경
@@ -919,7 +916,6 @@ Numbers the wires by the numbering scheme of the project	프로젝트의 번호 
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=값, OPTION!=값, OPTION=a|b를 &로 결합(비우면 항상)
 Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	열린 프로젝트의 개체 ID가 중복됩니다: 먼저 복구하십시오 (프로젝트 검증, check_project_data와 repair)
 Observer: its id as list_lighting shows it	관찰자: list_lighting이 표시하는 ID
-Offset from the symbol position in mm (default: below the symbol)	심볼 위치로부터의 오프셋(mm, 기본값: 심볼 아래)
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	전선에 표시되는 케이블 태그의 자동 위치로부터의 오프셋, 점 하나 [dx, dy] (mm) (점 없음 = 자동)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	심선 표시의 자동 위치로부터의 오프셋, 점 하나 [dx, dy] (mm) (점 없음 = 자동)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	프로젝트 템플릿의 페이지에서: OPTION=값, OPTION!=값, OPTION=a|b를 &로 연결(get_template의 매개 변수와 수식). 템플릿에서 시작한 프로젝트는 조건이 맞지 않으면 해당 페이지를 제외합니다. 비어 있음: 항상
@@ -1031,7 +1027,6 @@ Place of the handle on the line in mm from the start of the rail; the place near
 Placed by hand: X offset of its first contact from the insertion point in mm	수동 배치: 삽입점에서 첫 접점까지의 X 오프셋(mm)
 Placed by hand: Y offset of its first contact from the insertion point in mm	수동 배치: 삽입점에서 첫 접점까지의 Y 오프셋(mm)
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	자리 표시자 값 KEY=값; KEY2=값({OPTION} 사용 가능)
-Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	스테이션에 PLC 카드(I/O 모듈)를 장착합니다: 랙, 슬롯, 시작 주소 및 장치 설명. 해당 점의 주소를 다시 지정합니다
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	네 연결선이 만나는 지점에 브리지를 배치합니다. 연결은 한쪽에서 들어와 다른 세 쪽으로, 먼저 반대쪽, 다음 왼쪽 / 위쪽, 다음 오른쪽 / 아래쪽으로 갑니다
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	전선 ID와 시작점부터의 길이 비율로 전선에 연결 정의점을 배치합니다. 연결이 해당 번호, 색상, 단면적 및 연결 클래스를 받습니다
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	전선에 연결 정의점을 배치합니다. 연결이 해당 번호, 색상, 단면적 및 연결 클래스를 받습니다
@@ -1439,11 +1434,8 @@ The copies would leave the page	복사본이 페이지 밖으로 나갑니다
 The counting step must be at least 1	번호 증가 단계는 1 이상이어야 합니다
 The cross references (default: shown)	상호 참조(기본값: 표시)
 The cycle time has to be between 1 and 10000 ms	사이클 타임은 1에서 10000 ms 사이여야 합니다
-The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	이름 (snake_case)과 제목이 있는 JSON 정의: root (device, page, cable, wire_unit, issue, comment), filter, levels (by: structure, type, page_tree, section, panel_layout 또는 {\"format\": \"…\"}), leaf (객체 제목의 형식), sorts (format, descending), columns (header, format, width) 및 inputs (name, label, of: 검색할 형식)
 The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, unplaced), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	이름 (snake_case)과 제목이 있는 JSON 정의: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, unplaced), filter, levels (by: structure, type, page_tree, section, panel_layout 또는 {\"format\": \"…\"}), leaf (객체 제목의 형식), sorts (format, descending), columns (header, format, width) 및 inputs (name, label, of: 검색할 형식)
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety or rule_check), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	이름(snake_case)과 제목을 가진 JSON 형식의 정의: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety 또는 rule_check), filter, each, sorts (format, descending) 및 columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps의 단계)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	이름(snake_case)과 제목을 가진 JSON 형식의 정의: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load 또는 assembly), filter, each, sorts (format, descending) 및 columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps의 단계)
-The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety or rule_check), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON 형식의 정의: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety 또는 rule_check), filter, each, sorts (format, descending) 및 columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON 형식의 정의: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load 또는 assembly), filter, each, sorts (format, descending) 및 columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	장치가 레일 {}에 맞지 않습니다
 The drawing as DXF text	DXF 텍스트로서의 도면
@@ -1594,7 +1586,6 @@ Unknown object class: {}	알 수 없는 개체 클래스: {}
 Unknown order: {}	알 수 없는 순서: {}
 Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	알 수 없는 페이지 유형 플래그 {} (analysed, autoconnect, report, graphic, planning, topology 사용)
 Unknown page type: {}	알 수 없는 페이지 유형: {}
-Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	알 수 없는 페이지 유형: {}(schematic, overview, graphic, cover, mounting, drilling, installation_plan 또는 list_reports의 보고서)
 Unknown paper format: {}	알 수 없는 용지 형식: {}
 Unknown part {} (parts server: {})	알 수 없는 부품 {}(부품 서버: {})
 Unknown path kind: {}	알 수 없는 경로 종류: {}
@@ -1700,7 +1691,6 @@ error, warning, info, off, or default to take the change back	error, warning, in
 false takes the acceptance back (default true)	false이면 승인을 취소합니다(기본값 true)
 foundation, ring or rod	foundation, ring 또는 rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted 또는 middle_wall_mounted_covered
-function (=), installation (++), location (+), product (-) or document (&)	function(=), installation(++), location(+), product(-) 또는 document(&)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker 또는 other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (지붕 위 피뢰침 지지대) 또는 concrete_base (평지붕)
 hose, tube or pipe	hose, tube 또는 pipe
@@ -1709,7 +1699,6 @@ json (default), csv or xlsx (Excel, needs path)	json(기본값), csv 또는 xlsx
 keepout (default), power, control, signal or fluid	keepout(기본값), power, control, signal 또는 fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal 또는 other
 left, center, right, top, middle or bottom	left, center, right, top, middle 또는 bottom
-left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rail 또는 pattern
 left, right, above or below in the symbol's own orientation, or auto	심볼 자체 방향 기준 left, right, above 또는 below, 또는 auto
 left, right, above or below on the page, or auto (default)	페이지 기준 left, right, above 또는 below, 또는 auto (기본값)
 limit must be at least 1 and offset at least 0	limit은 1 이상, offset은 0 이상이어야 합니다
@@ -1722,7 +1711,6 @@ per_section (default: a number once per section) or per_designation (&EFS/1 and 
 plate (on stand-offs), partition, barrier or swing_frame	plate(스페이서 위), partition, barrier 또는 swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof 또는 bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom 또는 장착면의 한쪽(plane1a, plane1b)
-plug_in, saddle or wire	plug_in, saddle 또는 wire
 plug_in, saddle, wire or busbar	plug_in, saddle, busbar 또는 wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp 또는 canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc 또는 cable

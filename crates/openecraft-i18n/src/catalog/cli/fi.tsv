@@ -32,7 +32,6 @@ CSV content instead of a file	CSV-sisältö tiedoston sijaan
 CSV file	CSV-tiedosto
 CSV or Excel file	CSV- tai Excel-tiedosto
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV- tai JSON-tiedosto, KiCad-netlista (.net) tai FreeCAD-dokumentti (.FCStd)
-CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- tai EDZ-tiedosto
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- tai ZIP-tiedosto
 Catalog data; without id it is derived from the name	Luettelon tiedot; ilman ID:tä se muodostetaan nimestä
 Category of the Insert center, e.g. coils, contacts, loads or fluid (default: that of the symbol)	Lisäyskeskuksen luokka, esim. coils, contacts, loads tai fluid (oletus: symbolin oma)
@@ -341,7 +340,6 @@ Signs in to the parts server behind Cloudflare Access in the web browser (manage
 Standard of the drawing: iec, nfpa, ch or general (default: general)	Piirustuksen standardi: iec, nfpa, ch tai general (oletus: general)
 Start anew at rest before the steps	Aloita uudelleen lepotilasta ennen askelia
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Aloita projektimallista (list_project_templates: mukana tulevat, kuten Kone tai Moottorin suorakäynnistys, ja mallikansion mallit) tai mallitiedostosta
-Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Aloita projektimallista: sisäisestä (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) tai projektitiedostosta
 Start from an example project (names: list_examples)	Aloita esimerkkiprojektista (nimet: list_examples)
 Start from the demo project	Aloita esittelyprojektista
 Start from the project wizard for meter cabinets with these answers (see plan_meter_cabinet)	Aloita mittauskeskusten ohjatusta projektinluonnista näillä vastauksilla (katso plan_meter_cabinet)
@@ -400,7 +398,6 @@ Turn blocks into symbols and their attributes into device tag and properties (de
 Unknown category {} (categories: {})	Tuntematon luokka {} (luokat: {})
 Unknown command: {}. Run openecraft-cli help for a list.	Tuntematon komento: {}. Saat luettelon komennolla openecraft-cli help.
 Unknown example {}: see list_examples	Tuntematon esimerkki {}: katso list_examples
-Unknown format {}: give oec, oecp or oecz	Tuntematon muoto {}: anna oec, oecp tai oecz
 Unknown format {}: give oec, oecproj, oecp or oecz	Tuntematon muoto {}: anna oec, oecproj, oecp tai oecz
 Unknown function kind {} (kinds: {})	Tuntematon toimintolaji {} (lajit: {})
 Unknown letter code scheme: {}	Tuntematon kirjaintunnusskeema: {}
@@ -422,7 +419,6 @@ Variant (default A): another variant of a macro of this name	Muunnelma (oletus A
 Vault user name (signs in)	Vault-käyttäjänimi (kirjautuu sisään)
 What a failed project does to the run: stop (default; the projects after it are skipped) or continue	Miten epäonnistunut projekti vaikuttaa ajoon: stop (oletus; sitä seuraavat projektit ohitetaan) tai continue
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Mitä kopio sisältää: full (oletus), without_reports, header (vain otsikkotiedot) tai interactive (otsikkotiedot ja interaktiiviset sivut)
-What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mitä kirjoitetaan: oec (projektitiedosto), oecp (jaettu projekti omassa kansiossaan) tai oecz (arkisto); oletus: tulosteen tiedostopäätteen mukaan
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mitä kirjoitetaan: oec (projektitiedosto), oecproj (projektikansio omassa kansiossaan), oecp (jaettu projekti omassa kansiossaan) tai oecz (arkisto); oletus: tulosteen tiedostopäätteen mukaan
 Who creates the project (Created by)	Kuka luo projektin (Luonut)
 With --project, --upgrade agrees to write a project of an older file format in the newer one it needs; the original is kept beside it	Valitsimen --project kanssa --upgrade hyväksyy vanhemman tiedostomuodon projektin kirjoittamisen sen tarvitsemaan uudempaan muotoon; alkuperäinen säilyy sen vieressä

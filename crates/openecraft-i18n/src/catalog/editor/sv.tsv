@@ -326,7 +326,6 @@ Avoid:	Undvik:
 Back	Tillbaka
 Back to its automatic place	Tillbaka till den automatiska platsen
 Back to main window	Tillbaka till huvudfönstret
-Back to the project (Esc)	Tillbaka till projektet (Esc)
 Back to what the part of the window says, or to the usual values	Tillbaka till vad fönstrets artikel anger, eller till de vanliga värdena
 Back-up up to (kA)	Back-up upp till (kA)
 Background	Bakgrund
@@ -404,7 +403,6 @@ Cable ends	Kabeländar
 Cable from	Kabel från
 Cable markers	Kabelmärkningar
 Cable passage to {}	Kabelgenomföring till {}
-Cable {}: {} cores assigned	Kabel {}: {} ledare tilldelade
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kablar och rör dras om i bakgrunden; tills dess visar 3D-vyn deras tidigare dragningar.
 Cables and tubes	Kablar och slangar
 Cables…	Kablar…
@@ -914,7 +912,6 @@ Drag an end of a selected wire to move only that end. Alt-drag reverses Keep con
 Drag an entry into the page, or click it and then click into the page.	Dra en post till sidan, eller klicka på den och klicka sedan på sidan.
 Drag the contact image of a selected symbol to place it by hand.	Dra kontaktavbildningen för en markerad symbol för att placera den manuellt.
 Drag the contact image of the selected symbol to place it.	Dra kontaktavbildningen för den markerade symbolen för att placera den.
-Drag the core designation or the cable tag of the selected wire to place it.	Dra ledarbeteckningen eller kabelbeteckningen för den markerade ledningen för att placera den.
 Drag the name or the cross reference of the selected point to place it.	Dra namnet eller korsreferensen för den markerade punkten för att placera den.
 Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	Dra i kvadraten: flytta monteringsplanet · greppet framför: avståndet · greppen på kanterna: storleken · Del: ta bort · klick bredvid: avmarkera
 Drag the tag of the selected symbol to place it.	Dra beteckningen för den markerade symbolen för att placera den.
@@ -956,7 +953,6 @@ Drop between the rows or onto a section	Släpp mellan raderna eller på ett avsn
 Drop between two buildings to move it there	Släpp mellan två byggnader för att flytta den dit
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Släpp mellan två rader för att flytta kapslingen dit; en sammanbyggd flyttas inom sin skåprad eller med den
 Drop between two rows to move the room there, onto a level to put it on that level	Släpp mellan två rader för att flytta rummet dit, på en våning för att placera det på den våningen
-Drop onto a level to put the room on it	Släpp på en våning för att placera rummet där
 Drop {} here	Släpp {} här
 Drop {} onto one of the highlighted places	Släpp {} på en av de markerade platserna
 Drop {} onto {} to add it to the device	Släpp {} på {} för att lägga till den i enheten
@@ -1359,7 +1355,6 @@ Imported {} macros	{} makron importerade
 Imported {} page templates	{} sidmallar importerade
 Imported {} parts into the database	{} artiklar importerade till databasen
 Imported {} rule sets	{} regelverk importerade
-Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} stationer, {} moduler, {} bussystem, {} anslutningar importerade; {} adresser och {} texter ändrade
 Imported {} title blocks, {} report schemes and {} report definitions	{} namnrutor, {} rapportscheman och {} rapportdefinitioner importerade
 Imported {}. Not imported: {}	{} importerad. Inte importerat: {}
 Importing {} from the parts server…	Importerar {} från artikelservern…
@@ -1817,7 +1812,6 @@ No cables defined.	Inga kablar definierade.
 No cables yet. Draw a cable definition across wires or add a cable.	Inga kablar ännu. Rita en kabeldefinition tvärs över ledningar eller lägg till en kabel.
 No change requests yet.	Inga ändringsbegäranden ännu.
 No changes since revision {}.	Inga ändringar sedan revision {}.
-No changes since the last revision.	Inga ändringar sedan den senaste revisionen.
 No data of other systems imported yet.	Inga data från andra system har importerats ännu.
 No device has its main function in the box.	Ingen apparat har sin huvudfunktion i rutan.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Ingen apparat har monteringsdata ännu: tilldela apparaterna artiklar med mått (Egenskaper › Artiklar).
@@ -1857,7 +1851,6 @@ No plugin adds a pane.	Inget plugin lägger till en panel.
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Inga kontaktdon: placera först kontaktdonsstift (symbolgruppen Kontaktdon) i ett schema.
 No problems found	Inga problem hittades
 No program: the outputs are what is set by hand.	Inget program: utgångarna är det som sätts manuellt.
-No project is open: open or create one	Inget projekt är öppet: öppna eller skapa ett
 No projects. Add a folder with project files.	Inga projekt. Lägg till en mapp med projektfiler.
 No report pages to output	Inga rapportsidor att mata ut
 No revision yet. Changes are tracked from the first revision on.	Ingen revision ännu. Ändringar spåras från och med den första revisionen.
@@ -2102,7 +2095,6 @@ Page {} cannot be told apart by its name, rename it first	Sida {} går inte att 
 Page {} is locked by {}: nothing can be copied onto it.	Sida {} är låst av {}: inget kan kopieras till den.
 Page {} is now page {}	Sida {} är nu sida {}
 Page {} locked	Sida {} låst
-Page {} – {}	Sida {} – {}
 Pages and templates using the frame follow	Sidor och mallar som använder ramen följer med
 Pages of revision {}	Sidor i revision {}
 Pages of the panel layout and of buildings stay in their project	Sidor för skåplayout och byggnader stannar i sitt projekt
@@ -2427,7 +2419,6 @@ Rename property	Byt namn på egenskap
 Renames the code on all pages	Byter namn på koden på alla sidor
 Renames the devices (all their functions, also on other pages)	Byter namn på apparaterna (alla deras funktioner, även på andra sidor)
 Renames the identifier and the levels below it on all pages and in all device tags	Byter namn på beteckningen och nivåerna under den på alla sidor och i alla apparatbeteckningar
-Renames the identifier on all pages and in all device tags	Byter namn på beteckningen på alla sidor och i alla apparatbeteckningar
 Rename…	Byt namn…
 Renumber 1 … n	Numrera om 1 … n
 Renumber contact	Numrera om kontakt
@@ -2615,7 +2606,6 @@ Saves a copy of the project under another name: the whole project, without repor
 Saves the layers with their settings as a settings scheme for other projects	Sparar lagren med deras inställningar som ett inställningsschema för andra projekt
 Saves the pages in the simulated state, the timing diagram or the recorded values	Sparar sidorna i simulerat tillstånd, tidsdiagrammet eller de registrerade värdena
 Saves the placed properties as a placement scheme of the project	Sparar de placerade egenskaperna som ett placeringsschema i projektet
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Sparar projektet utan revisioner, baslinjer, granskning och inkopplingsmarkeringar som en mall för nya projekt
 Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Sparar projektet utan revisioner, kontrollpunkter, granskning och inkopplingsmarkeringar som en mall för nya projekt, i mallmappen bredvid de medföljande
 Saves the project's own properties, function definitions and schemes for other projects	Sparar projektets egna egenskaper, funktionsdefinitioner och scheman för andra projekt
 Saves the workspace, the arrangement of the panels and the open windows	Sparar arbetsytan, panelernas placering och de öppna fönstren
@@ -3922,7 +3912,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was taken there and is now {}.	{} var redan upptaget där och är nu {}.
 {} windows	{} fönster
 {} wire pieces joined	{} ledningsdelar sammanslagna
-{} wires are cores of the cable	{} ledningar är ledare i kabeln
 {} wires changed	{} ledningar ändrade
 {} wires numbered	{} ledningar numrerade
 {} wires, {} cables and {} tubes routed	{} ledningar, {} kablar och {} slangar dragna
@@ -3940,7 +3929,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} – {} ({} pages)	{} – {} ({} sidor)
 {} – {} ({} pages, {} frozen)	{} – {} ({} sidor, {} frysta)
 {} – {} here (Esc cancels)	{} – {} här (Esc avbryter)
-{} – {} of {} placed	{} – {} av {} placerade
 {}, freestanding	{}, markmonterat
 {}, {} (copy of {}, revision {})	{}, {} (kopia av {}, revision {})
 {}: a year made up of typical days	{}: ett år sammansatt av typiska dagar

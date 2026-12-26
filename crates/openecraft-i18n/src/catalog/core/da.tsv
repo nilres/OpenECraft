@@ -324,7 +324,6 @@ Circuit breaker 4-pole, thermal-magnetic	Maksimalafbryder 4-polet, termisk-magne
 Circuit breakers, fuses, disconnectors and overload relays	Automatsikringer, sikringer, adskillere og overbelastningsrelæer
 Circuit diagrams	Strømskemaer
 Circuits, protective devices, switches and terminals labelled	Kredse, beskyttelsesudstyr, afbrydere og klemmer mærket
-Circular milling	Cirkulær fræsning
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klasser i udgaven fra 2019 efter den iboende funktion: -KF1 relæ, -QA1 kontaktor, -SJ1 trykknap
 Classroom	Klasseværelse
 Clear sky	Klar himmel
@@ -392,7 +391,6 @@ Contacts	Kontakter
 Contacts of relays, contactors and timers	Kontakter på relæer, kontaktorer og tidsrelæer
 Contents	Indhold
 Continued on the next page	Fortsættes på næste side
-Contour milling	Konturfræsning
 Contractor	Entreprenør
 Control cabinet	Styretavle
 Control circuit {}	Styrekreds {}
@@ -441,7 +439,6 @@ Counter switch NO	Tællerafbryder, slutte
 Country of origin	Oprindelsesland
 Cover	Forside
 Cover and front matter	Forside og indledende sider
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Forside, enstreget oversigt, diagramsider, stykliste, rapporter over kapslingsklima, temperaturstigning og kortslutning
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Forside, indholdsfortegnelse, diagramsider med funktion og placering, enhedsliste, stykliste, klemme- og kabeldiagrammer
 Create projects	Opret projekter
 Creation date	Oprettelsesdato
@@ -1170,7 +1167,6 @@ Manual switch NC	Manuel afbryder, bryde
 Manual switch NC, latching	Manuel afbryder, bryde, låsende
 Manual switch NO	Manuel afbryder, slutte
 Manual switch NO, latching	Manuel afbryder, slutte, låsende
-Manual work	Manuelt arbejde
 Manufacturer's table	Producenttabel
 Manufacturing line (stations as levels)	Produktionslinje (stationer som niveauer)
 Marker {}	Mærkat {}
@@ -1322,7 +1318,6 @@ Neutral (N)	Nulleder (N)
 Neutral and protective conductors identified	Nul- og beskyttelsesledere mærket
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nulledere skal være lyseblå (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nyt eget punkt i den visuelle kontrol
-Nibbling	Nibling
 No blind is \"{}\": {}	Ingen solafskærmning er \"{}\": {}
 No client number is left for this working copy	Der er intet klientnummer tilbage til denne arbejdskopi
 No connection between {} and {}	Ingen forbindelse mellem {} og {}
@@ -1547,7 +1542,6 @@ Page {} is locked	Side {} er låst
 Page {} is no schematic, overview or graphics page: it takes no objects	Side {} er ikke en diagram-, oversigts- eller grafikside: den kan ikke modtage objekter
 Page {} is out in subproject {}: insert or discard the subproject first	Side {} er udtaget i delprojektet {}: indsæt eller kassér delprojektet først
 Page {} is released: it cannot be changed	Side {} er frigivet: den kan ikke ændres
-Page {} is released: unlock it to rename its devices	Siden {} er frigivet: lås den op for at omdøbe dens enheder
 Page {} shows an enclosure that no longer exists	Side {} viser en kapsling, der ikke længere findes
 Page {} takes no placements of functions: its symbols are graphics	Side {} accepterer ingen placeringer af funktioner: dens symboler er grafik
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Side {}: en strukturbetegnelse på siden, i en strukturboks eller i et område henviser til række {}, som filen mangler: angiv den igen
@@ -1751,7 +1745,6 @@ Pulse counter, electrical reset	Impulstæller, elektrisk nulstilling
 Pulse counter, manual reset	Impulstæller, manuel nulstilling
 Pulse frequency	Pulsfrekvens
 Pumps	Pumper
-Punching	Stansning
 Punching machine	Stansemaskine
 Push button (installation)	Trykknap (installation)
 Push button NC	Trykknap brydekontakt
@@ -2200,7 +2193,6 @@ Tank	Tank
 Tanks	Tanke
 Tap	Gevindtap
 Tapped hole	Gevindhul
-Tapping	Gevindskæring
 Task area {}	Synsopgaveområde {}
 Task areas	Synsopgaveområder
 Task areas that do not reach their values: {}	Synsopgaveområder, der ikke når deres værdier: {}
@@ -2386,7 +2378,6 @@ The revision is already released	Revisionen er allerede frigivet
 The revision is not approved	Revisionen er ikke godkendt
 The revision is not in review	Revisionen er ikke under gennemsyn
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rummet med sammenbygningen og dens pumper: pumpemotorer forsynet gennem kabelforskruninger i skabenes tage, en pumpe og en tank på gulvet, kugleventiler og et manometer på væggen og vandkredsløbets DN25-rør ført i 3D langs et rørtracé på væggen.
-The row lies on a released page	Rækken ligger på en frigivet side
 The scheme needs a name	Skemaet skal have et navn
 The separator of join stays its first argument	Separatoren for join forbliver dens første argument
 The slanted walls of {} rooms: they got corners at right angles	De skrå vægge i {} rum: de har fået retvinklede hjørner
@@ -2847,7 +2838,6 @@ yellow	gul
 {} is not in the library {} of {}	{} er ikke i biblioteket {} for {}
 {} is not on the same level as {}	{} er ikke på samme niveau som {}
 {} is not placed in the plant layout	{} er ikke placeret i anlægslayoutet
-{} is on page {}, which is released: renaming it would change the page	{} står på side {}, som er frigivet: omdøbning ville ændre siden
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} er fastgjort til projektets revision: frigør det først (pin_library_revision med unpin)
 {} is placed at the missing node {}	{} er placeret ved den manglende knude {}
 {} is planned twice ({} and {})	{} er planlagt to gange ({} og {})
@@ -3032,10 +3022,6 @@ yellow	gul
 {}: terminal {} does not stand next to its block {}	{}: klemme {} står ikke ved siden af sin blok {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klemme {} findes allerede; et andet symbol på den etage ville være den samme klemme
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klemme {} har i projektfilen en etage, der ikke er 1 til 9; den regnes som ingen etage
-{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: klemme {} har sin etage fra rækken; ændr den der (set_terminal uden id) eller sæt den først til 1
-{}: terminal {} has its levels on its symbols; change them there	{}: klemme {} har sine etager på sine symboler; ændr dem der
-{}: terminal {} has levels both from the strip and on its symbols	{}: klemme {} har etager både fra rækken og på sine symboler
-{}: terminal {} is on level {}, but no terminal block is before it	{}: klemme {} er på etage {}, men der er ingen klemmeblok foran den
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: klemme {} står på blokken af en klemme, der ikke er i klemrækken
 {}: terminal {} uses {} levels, its part {} has {}	{}: klemme {} bruger {} etager, dens artikel {} har {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: klemmer {} er {} mm over gulvet, mindst {} mm påkrævet
@@ -3131,4 +3117,3 @@ yellow	gul
 {}{} has to be reworked: {}	{}{} skal efterbearbejdes: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
-… {} more rows – see Reports window / CSV export	… {} rækker mere – se rapportvinduet / CSV-eksport

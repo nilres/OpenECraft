@@ -303,7 +303,6 @@ Circuit breaker 4-pole, thermal-magnetic	遮断器 4 極 (熱動電磁式)
 Circuit breakers, fuses, disconnectors and overload relays	遮断器、ヒューズ、断路器、過負荷リレー
 Circuit diagrams	回路図
 Circuits, protective devices, switches and terminals labelled	回路、保護装置、スイッチ、端子に表示あり
-Circular milling	円弧フライス加工
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	固有機能による 2019 年版のクラス: -KF1 リレー、-QA1 電磁接触器、-SJ1 押しボタン
 Classroom	教室
 Clear sky	晴天
@@ -368,7 +367,6 @@ Contacts	接点
 Contacts of relays, contactors and timers	リレー、電磁接触器、タイマーの接点
 Contents	内容
 Continued on the next page	次のページに続く
-Contour milling	輪郭フライス加工
 Contractor	請負業者
 Control cabinet	制御盤
 Control circuit {}	制御回路 {}
@@ -417,7 +415,6 @@ Counter switch NO	カウンタースイッチ a接点
 Country of origin	原産国
 Cover	表紙
 Cover and front matter	表紙と前付け
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	表紙、単線概要、回路図ページ、部品表、盤内温度、温度上昇の検証と短絡のレポート
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	表紙、目次、機能と取付場所付きの回路図ページ、デバイスリスト、部品表、端子図、ケーブル図
 Create projects	プロジェクトの作成
 Creation date	作成日
@@ -1119,7 +1116,6 @@ Manual switch NC	手動スイッチ b接点
 Manual switch NC, latching	手動スイッチ b接点 (保持形)
 Manual switch NO	手動スイッチ a接点
 Manual switch NO, latching	手動スイッチ a接点 (保持形)
-Manual work	手作業
 Manufacturer's table	メーカーの表
 Manufacturing line (stations as levels)	製造ライン (ステーションを階層として)
 Marker {}	マーカー {}
@@ -1268,7 +1264,6 @@ Neutral (N)	中性線 (N)
 Neutral and protective conductors identified	中性線と保護導体に表示あり
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	中性線は水色である必要があります (IEC 60204-1、13.2.3)
 New own item of the visual inspection	目視点検の新しい独自項目
-Nibbling	ニブリング
 No blind is \"{}\": {}	ブラインド \"{}\" はありません: {}
 No connection between {} and {}	{} と {} の間に接続がありません
 No devices to add to the single-line diagram	単線結線図に追加するデバイスはありません
@@ -1482,7 +1477,6 @@ Page {} is locked	ページ {} はロックされています
 Page {} is no schematic, overview or graphics page: it takes no objects	ページ {} は回路図、概要、グラフィックのいずれのページでもないため、オブジェクトを配置できません
 Page {} is out in subproject {}: insert or discard the subproject first	ページ {} はサブプロジェクト {} に取り出されています: 先にサブプロジェクトを戻すか破棄してください
 Page {} is released: it cannot be changed	ページ {} はリリース済みです。変更できません
-Page {} is released: unlock it to rename its devices	ページ {} はリリース済みです。デバイスの名前を変更するにはロックを解除してください
 Page {} shows an enclosure that no longer exists	ページ {} に存在しないエンクロージャーが表示されています
 Page {} takes no placements of functions: its symbols are graphics	ページ {} には機能を配置できません: このページのシンボルは図形です
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	ページ {}: ページ、構造ボックスまたは領域の構造識別子が行 {} を指していますが、ファイルにありません: もう一度設定してください
@@ -1683,7 +1677,6 @@ Pulse counter, electrical reset	パルスカウンター (電気リセット)
 Pulse counter, manual reset	パルスカウンター (手動リセット)
 Pulse frequency	パルス周波数
 Pumps	ポンプ
-Punching	パンチング
 Punching machine	パンチングマシン
 Push button (installation)	押しボタン (屋内配線)
 Push button NC	押しボタン b接点
@@ -2128,7 +2121,6 @@ Tank	タンク
 Tanks	タンク
 Tap	タップ
 Tapped hole	タップ穴
-Tapping	タップ加工
 Task area {}	作業領域 {}
 Task areas	作業領域
 Task areas that do not reach their values: {}	値に達していない作業領域: {}
@@ -2290,7 +2282,6 @@ The revision is already released	このリビジョンは既にリリースさ�
 The revision is not approved	このリビジョンは承認されていません
 The revision is not in review	このリビジョンはレビュー中ではありません
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	列盤とポンプのある部屋: 盤の天板のケーブルグランドから給電されるポンプモーター、床置きのポンプとタンク、壁のボールバルブと圧力計、壁の配管ルートに沿って 3D で配線された水回路の DN25 配管。
-The row lies on a released page	この行はリリース済みのページ上にあります
 The scheme needs a name	スキームには名前が必要です
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The slanted walls of {} rooms: they got corners at right angles	{} 部屋の斜めの壁: 直角の角になりました
@@ -2735,7 +2726,6 @@ yellow	黄
 {} is not in the library {} of {}	{0} は {2} のライブラリ {1} にありません
 {} is not on the same level as {}	{} は {} と同じレベルにありません
 {} is not placed in the plant layout	{} はプラントレイアウトに配置されていません
-{} is on page {}, which is released: renaming it would change the page	{} はリリース済みのページ {} にあります: 名前を変更するとページが変わります
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} はプロジェクトのリビジョンに固定されています：先に固定を解除してください（pin_library_revision に unpin）
 {} is placed at the missing node {}	{} は存在しないノード {} に配置されています
 {} is planned twice ({} and {})	{} が二重に計画されています ({} と {})
@@ -2915,10 +2905,6 @@ yellow	黄
 {}: terminal {} does not stand next to its block {}	{}: 端子 {} はブロック {} の隣にありません
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 端子 {} はすでにあります。その段の2つ目の記号は同じ端子になります
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 端子 {} のプロジェクトファイルの段は 1 から 9 ではありません。段なしになります
-{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: 端子 {} の段は端子台から来ます。そこで変更する（id なしの set_terminal）か、先に 1 にしてください
-{}: terminal {} has its levels on its symbols; change them there	{}: 端子 {} の段は記号にあります。そこで変更してください
-{}: terminal {} has levels both from the strip and on its symbols	{}: 端子 {} には端子台からの段と記号の段の両方があります
-{}: terminal {} is on level {}, but no terminal block is before it	{}: 端子 {} は {} 段目にありますが、その前に端子ブロックがありません
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: 端子 {} は端子台にない端子のブロックにあります
 {}: terminal {} uses {} levels, its part {} has {}	{}: 端子 {} は {} 段を使用していますが、その部品 {} は {} 段です
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 端子 {} は床面から {} mm です。{} mm 以上必要です
@@ -3008,4 +2994,3 @@ yellow	黄
 {}{} has to be reworked: {}	{}{} は手直しが必要です: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} は位置から {} mm ずれています (許容差 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 長さは推定値: コネクターのどの電線にも長さがありません
-… {} more rows – see Reports window / CSV export	… ほか {} 行 – レポートウィンドウ / CSV エクスポートを参照

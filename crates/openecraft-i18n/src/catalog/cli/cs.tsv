@@ -29,7 +29,6 @@ CSV content instead of a file	Obsah CSV místo souboru
 CSV file	Soubor CSV
 CSV or Excel file	Soubor CSV nebo Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Soubor CSV nebo JSON, seznam sítí KiCad (.net) nebo dokument FreeCAD (.FCStd)
-CSV, JSON, BMEcat, EPLAN XML or EDZ file	Soubor CSV, JSON, BMEcat, EPLAN XML nebo EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Soubor CSV, JSON, BMEcat, EPLAN XML, EDZ nebo ZIP
 Catalog data; without id it is derived from the name	Data katalogu; bez ID se odvodí z názvu
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Změní vlastnosti projektu v mnoha projektových souborech najednou (pole name, description, company, creator, date, revision nebo vlastnosti projektu)
@@ -278,7 +277,6 @@ Sign in in the web browser: {}	Přihlaste se ve webovém prohlížeči: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Přihlásí se k serveru dílů za Cloudflare Access ve webovém prohlížeči (spravovaný OAuth) a uloží přihlášení pro tohoto uživatele Windows; OpenECraft, příkazový řádek a MCP ho používají
 Start anew at rest before the steps	Před kroky spustit znovu v klidu
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Začít ze šablony projektu (list_project_templates: dodávané jako Machine nebo Motor starter direct on line a ty ze složky šablon) nebo ze souboru šablony
-Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Začít ze šablony projektu: vestavěné (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) nebo projektového souboru
 Start from an example project (names: list_examples)	Začít z ukázkového projektu (názvy: list_examples)
 Start from the demo project	Začít z ukázkového projektu
 Step {}: unknown command {}	Krok {}: neznámý příkaz {}
@@ -313,7 +311,6 @@ This project is from before text sizes were heights of the capitals (ISO 3098): 
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Zkrátí historii všech artiklů na serveru artiklů, odstraní již nepoužívané soubory a zkomprimuje databázi (jen správci)
 Unknown command: {}. Run openecraft-cli help for a list.	Neznámý příkaz: {}. Seznam zobrazí openecraft-cli help.
 Unknown example {}: see list_examples	Neznámý příklad {}: viz list_examples
-Unknown format {}: give oec, oecp or oecz	Neznámý formát {}: zadejte oec, oecp nebo oecz
 Unknown letter code scheme: {}	Neznámý systém písmenných kódů: {}
 Unknown pane: {}	Neznámý panel: {}
 Unknown plugin: {}	Neznámý plugin: {}
@@ -331,7 +328,6 @@ Values to set (name: value; an empty value removes a property)	Hodnoty k nastave
 Variant (default A): another variant of a macro of this name	Varianta (výchozí A): další varianta makra s tímto názvem
 Vault user name (signs in)	Uživatelské jméno Vault (přihlásí se)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Co kopie obsahuje: full (výchozí), without_reports, header (pouze data záhlaví) nebo interactive (data záhlaví a interaktivní stránky)
-What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co se zapisuje: oec (soubor projektu), oecp (rozdělený projekt ve vlastní složce) nebo oecz (archiv); výchozí: podle přípony výstupu
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co se zapisuje: oec (soubor projektu), oecproj (složka projektu ve vlastní složce), oecp (rozdělený projekt ve vlastní složce) nebo oecz (archiv); výchozí: podle přípony výstupu
 Who creates the project (Created by)	Kdo projekt vytváří (Vytvořil)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Vypočítá hodnoty šablony projektu pro zadané parametry (jmenovitý proud, rozsahy nastavení, artikly), aniž by založil projekt

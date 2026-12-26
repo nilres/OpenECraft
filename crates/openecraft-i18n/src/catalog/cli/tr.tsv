@@ -29,7 +29,6 @@ CSV content instead of a file	Dosya yerine CSV içeriği
 CSV file	CSV dosyası
 CSV or Excel file	CSV veya Excel dosyası
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV veya JSON dosyası, KiCad net listesi (.net) veya FreeCAD belgesi (.FCStd)
-CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV, JSON, BMEcat, EPLAN XML veya EDZ dosyası
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV, JSON, BMEcat, EPLAN XML, EDZ veya ZIP dosyası
 Catalog data; without id it is derived from the name	Katalog verileri; kimlik verilmezse addan türetilir
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Birçok proje dosyasındaki proje özelliklerini tek seferde değiştirir (name, description, company, creator, date, revision alanları veya proje özellikleri)
@@ -278,7 +277,6 @@ Sign in in the web browser: {}	Web tarayıcısında oturum açın: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Web tarayıcısında Cloudflare Access arkasındaki parça sunucusunda oturum açar (yönetilen OAuth) ve oturumu bu Windows kullanıcısı için kaydeder; OpenECraft, komut satırı ve MCP bunu kullanır
 Start anew at rest before the steps	Adımlardan önce durağan durumda yeniden başlat
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Bir proje şablonuyla (list_project_templates: Machine veya Motor starter direct on line gibi birlikte gelenler ve şablon klasöründekiler) veya bir şablon dosyasıyla başlayın
-Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Bir proje şablonuyla başlayın: yerleşik bir şablon (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) veya bir proje dosyası
 Start from an example project (names: list_examples)	Bir örnek projeden başla (adlar: list_examples)
 Start from the demo project	Demo projeyle başla
 Step {}: unknown command {}	Adım {}: bilinmeyen komut {}
@@ -313,7 +311,6 @@ This project is from before text sizes were heights of the capitals (ISO 3098): 
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Parça sunucusundaki tüm parçaların geçmişini kısaltır, artık kullanılmayan dosyaları kaldırır ve veritabanını sıkıştırır (yalnızca yöneticiler)
 Unknown command: {}. Run openecraft-cli help for a list.	Bilinmeyen komut: {}. Liste için openecraft-cli help komutunu çalıştırın.
 Unknown example {}: see list_examples	Bilinmeyen örnek {}: bkz. list_examples
-Unknown format {}: give oec, oecp or oecz	Bilinmeyen biçim {}: oec, oecp veya oecz verin
 Unknown letter code scheme: {}	Bilinmeyen harf kodu düzeni: {}
 Unknown pane: {}	Bilinmeyen panel: {}
 Unknown plugin: {}	Bilinmeyen eklenti: {}
@@ -331,7 +328,6 @@ Values to set (name: value; an empty value removes a property)	Ayarlanacak değe
 Variant (default A): another variant of a macro of this name	Varyant (varsayılan A): bu ada sahip bir makronun başka bir varyantı
 Vault user name (signs in)	Vault kullanıcı adı (oturum açar)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Kopyanın içeriği: full (varsayılan), without_reports, header (yalnızca başlık verileri) veya interactive (başlık verileri ve etkileşimli sayfalar)
-What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ne yazılacağı: oec (proje dosyası), oecp (kendi klasöründe bölünmüş proje) veya oecz (arşiv); varsayılan: çıktının uzantısına göre
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ne yazılacağı: oec (proje dosyası), oecproj (kendi klasöründe proje klasörü), oecp (kendi klasöründe bölünmüş proje) veya oecz (arşiv); varsayılan: çıktının uzantısına göre
 Who creates the project (Created by)	Projeyi kimin oluşturduğu (Oluşturan)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Bir proje başlatmadan, verilen parametreler için bir proje şablonunun değerlerini (anma akımı, ayar aralıkları, parçalar) hesaplar

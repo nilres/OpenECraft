@@ -323,7 +323,6 @@ Circuit breaker 4-pole, thermal-magnetic	Автоматический выклю
 Circuit breakers, fuses, disconnectors and overload relays	Автоматические выключатели, предохранители, разъединители и реле перегрузки
 Circuit diagrams	Принципиальные схемы
 Circuits, protective devices, switches and terminals labelled	Цепи, защитные устройства, выключатели и клеммы промаркированы
-Circular milling	Круговое фрезерование
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Классы редакции 2019 года по присущей функции: -KF1 реле, -QA1 контактор, -SJ1 кнопка
 Classroom	Учебный класс
 Clear sky	Ясное небо
@@ -391,7 +390,6 @@ Contacts	Контакты
 Contacts of relays, contactors and timers	Контакты реле, контакторов и реле времени
 Contents	Содержимое
 Continued on the next page	Продолжение на следующем листе
-Contour milling	Контурное фрезерование
 Contractor	Подрядчик
 Control cabinet	Шкаф управления
 Control circuit {}	Цепь управления {}
@@ -440,7 +438,6 @@ Counter switch NO	Выключатель счётчика, замыкающий 
 Country of origin	Страна происхождения
 Cover	Титульный лист
 Cover and front matter	Титульный лист и вводная часть
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Титульный лист, однолинейный обзор, листы схем, спецификация, отчёты по климату шкафа, превышению температуры и короткому замыканию
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Титульный лист, содержание, листы схем с функциональным назначением и местом установки, список устройств, спецификация, схемы клемм и кабелей
 Create projects	Создание проектов
 Creation date	Дата создания
@@ -1168,7 +1165,6 @@ Manual switch NC	Ручной выключатель, размыкающий к�
 Manual switch NC, latching	Ручной выключатель, размыкающий контакт, с фиксацией
 Manual switch NO	Ручной выключатель, замыкающий контакт
 Manual switch NO, latching	Ручной выключатель, замыкающий контакт, с фиксацией
-Manual work	Ручная работа
 Manufacturer's table	Таблица производителя
 Manufacturing line (stations as levels)	Производственная линия (станции как уровни)
 Marker {}	Маркер {}
@@ -1320,7 +1316,6 @@ Neutral (N)	Нейтральный проводник (N)
 Neutral and protective conductors identified	Нулевые и защитные проводники обозначены
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Нейтральные проводники должны быть голубыми (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Новый собственный пункт осмотра
-Nibbling	Высечка
 No blind is \"{}\": {}	Жалюзи не бывает \"{}\": {}
 No client number is left for this working copy	Для этой рабочей копии не осталось свободного номера клиента
 No connection between {} and {}	Нет соединения между {} и {}
@@ -1546,7 +1541,6 @@ Page {} is locked	Лист {} заблокирован
 Page {} is no schematic, overview or graphics page: it takes no objects	Лист {} не является листом схемы, обзора или графики: на нём нельзя размещать объекты
 Page {} is out in subproject {}: insert or discard the subproject first	Лист {} вынесен в подпроект {}: сначала вставьте подпроект обратно или отмените его
 Page {} is released: it cannot be changed	Лист {} выпущен: его нельзя изменить
-Page {} is released: unlock it to rename its devices	Лист {} выпущен: разблокируйте его, чтобы переименовать его устройства
 Page {} shows an enclosure that no longer exists	На листе {} показан корпус, которого больше нет
 Page {} takes no placements of functions: its symbols are graphics	Лист {} не принимает размещения функций: его символы являются графикой
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Лист {}: идентификатор структуры листа, рамки структуры или области ссылается на строку {}, которой нет в файле: задайте его заново
@@ -1749,7 +1743,6 @@ Pulse counter, electrical reset	Счётчик импульсов, электр�
 Pulse counter, manual reset	Счётчик импульсов, ручной сброс
 Pulse frequency	Частота импульсов
 Pumps	Насосы
-Punching	Пробивка
 Punching machine	Координатно-пробивной пресс
 Push button (installation)	Кнопочный выключатель (электроустановочный)
 Push button NC	Кнопка, размыкающая
@@ -2198,7 +2191,6 @@ Tank	Бак
 Tanks	Ёмкости
 Tap	Метчик
 Tapped hole	Резьбовое отверстие
-Tapping	Нарезание резьбы
 Task area {}	Рабочая зона {}
 Task areas	Рабочие зоны
 Task areas that do not reach their values: {}	Рабочие зоны, не достигающие своих значений: {}
@@ -2384,7 +2376,6 @@ The revision is already released	Ревизия уже выпущена
 The revision is not approved	Ревизия не утверждена
 The revision is not in review	Ревизия не находится на рецензировании
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Помещение с рядом шкафов и насосами: двигатели насосов, питаемые через кабельные вводы в крышах шкафов, насос и бак на полу, шаровые краны и манометр на стене, а также трубы DN25 водяного контура, проложенные в 3D вдоль трассы трубопровода на стене.
-The row lies on a released page	Строка находится на выпущенном листе
 The scheme needs a name	Для схемы требуется имя
 The separator of join stays its first argument	Разделитель join остаётся его первым аргументом
 The slanted walls of {} rooms: they got corners at right angles	Наклонные стены помещений (количество: {}): они получили прямые углы
@@ -2845,7 +2836,6 @@ yellow	жёлтый
 {} is not in the library {} of {}	{} не входит в библиотеку {} символа {}
 {} is not on the same level as {}	{} находится не на том же уровне, что {}
 {} is not placed in the plant layout	{} не размещён на плане установки
-{} is on page {}, which is released: renaming it would change the page	{} находится на листе {}, который выпущен: переименование изменило бы лист
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} закреплён на ревизии проекта: сначала открепите его (pin_library_revision с unpin)
 {} is placed at the missing node {}	{} размещён в отсутствующем узле {}
 {} is planned twice ({} and {})	{} запланировано дважды ({} и {})
@@ -3030,10 +3020,6 @@ yellow	жёлтый
 {}: terminal {} does not stand next to its block {}	{}: клемма {} стоит не рядом со своим блоком {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клемма {} уже есть; второй символ на этом ярусе был бы той же клеммой
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеммы {} в файле проекта ярус не от 1 до 9; он считается отсутствующим
-{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: ярус клеммы {} задан колодкой; измените его там (set_terminal без id) или сначала поставьте 1
-{}: terminal {} has its levels on its symbols; change them there	{}: ярусы клеммы {} заданы на её символах; измените их там
-{}: terminal {} has levels both from the strip and on its symbols	{}: у клеммы {} ярусы заданы и колодкой, и на её символах
-{}: terminal {} is on level {}, but no terminal block is before it	{}: клемма {} находится на ярусе {}, но перед ней нет клеммного блока
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: клемма {} стоит на блоке клеммы, которой нет на колодке
 {}: terminal {} uses {} levels, its part {} has {}	{}: клемма {} занимает ярусов: {}, а у её изделия {}: {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: клеммы {} находятся на высоте {} мм над полом, требуется не менее {} мм
@@ -3129,4 +3115,3 @@ yellow	жёлтый
 {}{} has to be reworked: {}	{}{} требует доработки: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
-… {} more rows – see Reports window / CSV export	… ещё строк: {} – см. окно отчётов / экспорт CSV

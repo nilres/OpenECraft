@@ -317,7 +317,6 @@ Avoid:	避开：
 Back	返回
 Back to its automatic place	恢复到自动位置
 Back to main window	返回主窗口
-Back to the project (Esc)	返回项目 (Esc)
 Back to what the part of the window says, or to the usual values	恢复窗部件所规定的值，或常用值
 Back-up up to (kA)	后备保护至 (kA)
 Background	背景
@@ -393,7 +392,6 @@ Cable ends	电缆端头
 Cable from	电缆来自
 Cable markers	电缆标记
 Cable passage to {}	到 {} 的电缆过孔
-Cable {}: {} cores assigned	电缆 {}：已分配 {} 根芯线
 Cables and tubes	电缆和管子
 Cables…	电缆…
 Calculate in the Lighting tab starts the calculation again	在“照明”选项卡中点击“计算”可重新开始计算
@@ -889,7 +887,6 @@ Drag an end of a selected wire to move only that end. Alt-drag reverses Keep con
 Drag an entry into the page, or click it and then click into the page.	将条目拖到页中，或单击条目后在页中单击。
 Drag the contact image of a selected symbol to place it by hand.	拖动所选符号的触点映像以手动放置它。
 Drag the contact image of the selected symbol to place it.	拖动所选符号的触点映像以放置它。
-Drag the core designation or the cable tag of the selected wire to place it.	拖动所选导线的芯线标识或电缆标识符以放置它。
 Drag the name or the cross reference of the selected point to place it.	拖动所选点的名称或交叉引用以放置它。
 Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	拖动方块：移动安装平面 · 前方的夹点：距离 · 边上的夹点：大小 · Del：删除 · 单击别处：取消选择
 Drag the tag of the selected symbol to place it.	拖动所选符号的标识符以放置它。
@@ -930,7 +927,6 @@ Drop between the rows or onto a section	放到行之间或分节上
 Drop between two buildings to move it there	拖放到两个建筑之间可将其移到那里
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	拖放到两行之间可将机柜移到那里；并柜的机柜在其并柜排列内移动，或随排列一起移动
 Drop between two rows to move the room there, onto a level to put it on that level	拖放到两行之间可将房间移到那里，拖放到楼层上可将其放在该楼层
-Drop onto a level to put the room on it	拖放到楼层上以将房间放在该楼层
 Drop {} here	将 {} 放到此处
 Drop {} onto one of the highlighted places	将 {} 放到某个突出显示的位置上
 Drop {} onto {} to add it to the device	将 {0} 放到 {1} 上以添加到该设备
@@ -1322,7 +1318,6 @@ Imported {} macros	已导入 {} 个宏
 Imported {} page templates	已导入 {} 个页模板
 Imported {} parts into the database	已将 {} 个部件导入数据库
 Imported {} rule sets	已导入 {} 个规则集
-Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	已导入 {} 个站、{} 个模块、{} 个总线系统、{} 个连接；已更改 {} 个地址和 {} 个文本
 Imported {} title blocks, {} report schemes and {} report definitions	已导入 {} 个标题栏、{} 个报表方案和 {} 个报表定义
 Imported {}. Not imported: {}	已导入 {}。未导入：{}
 Importing {} from the parts server…	正在从部件服务器导入 {}…
@@ -1765,7 +1760,6 @@ No cables defined.	未定义电缆。
 No cables yet. Draw a cable definition across wires or add a cable.	尚无电缆。在导线上绘制电缆定义或添加电缆。
 No change requests yet.	尚无变更请求。
 No changes since revision {}.	自修订 {} 以来没有更改。
-No changes since the last revision.	自上次修订以来无更改。
 No data of other systems imported yet.	尚未导入其他系统的数据。
 No device has its main function in the box.	没有设备的主功能位于框内。
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	尚无设备具有安装数据：请为设备分配带尺寸的部件（属性 › 部件）。
@@ -1803,7 +1797,6 @@ No plugin adds a pane.	没有插件添加窗格。
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	无插头：请先在原理图中放置插头插针（符号组“插头”）。
 No problems found	未发现问题
 No program: the outputs are what is set by hand.	没有程序：输出为手动设置的值。
-No project is open: open or create one	没有打开的项目：打开或新建一个项目
 No projects. Add a folder with project files.	没有项目。请添加包含项目文件的文件夹。
 No report pages to output	没有要输出的报表页
 No revision yet. Changes are tracked from the first revision on.	尚无修订。从第一个修订开始跟踪更改。
@@ -2039,7 +2032,6 @@ Page {} cannot be told apart by its name, rename it first	无法按名称区分�
 Page {} is locked by {}: nothing can be copied onto it.	页 {} 已被 {} 锁定：无法向其复制任何内容。
 Page {} is now page {}	页 {} 现在是页 {}
 Page {} locked	页 {} 已锁定
-Page {} – {}	页 {} – {}
 Pages and templates using the frame follow	使用该图框的页和模板随之更新
 Pages of revision {}	修订 {} 的页
 Pages of the panel layout and of buildings stay in their project	安装板布局页和建筑页保留在其项目中
@@ -2349,7 +2341,6 @@ Rename property	重命名属性
 Renames the code on all pages	在所有页上重命名该代码
 Renames the devices (all their functions, also on other pages)	重命名设备（其所有功能，包括其他页上的功能）
 Renames the identifier and the levels below it on all pages and in all device tags	在所有页和所有设备标识符中重命名该标识符及其下级层级
-Renames the identifier on all pages and in all device tags	在所有页和所有设备标识符中重命名该标识符
 Rename…	重命名…
 Renumber 1 … n	重新编号 1 … n
 Renumber contact	重新为触点编号
@@ -2533,7 +2524,6 @@ Saves a copy of the project under another name: the whole project, without repor
 Saves the layers with their settings as a settings scheme for other projects	将图层及其设置保存为设置方案，供其他项目使用
 Saves the pages in the simulated state, the timing diagram or the recorded values	保存仿真状态下的页、时序图或记录的值
 Saves the placed properties as a placement scheme of the project	将已放置的属性保存为项目的放置方案
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects	将项目另存为新项目的模板，不含修订、基线、审阅和接线标记
 Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	将项目（不含修订、检查点、审阅和接线标记）作为新项目的模板保存到模板文件夹中，与内置模板并列
 Saves the project's own properties, function definitions and schemes for other projects	保存项目自有的属性、功能定义和方案，供其他项目使用
 Saves the workspace, the arrangement of the panels and the open windows	保存工作区、窗口排列和打开的对话框
@@ -3794,7 +3784,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was taken there and is now {}.	{} 在目标中已被占用，现在为 {}。
 {} windows	{} 个窗口
 {} wire pieces joined	已合并 {} 段导线
-{} wires are cores of the cable	{} 条导线是电缆的芯线
 {} wires changed	已更改 {} 条导线
 {} wires numbered	已为 {} 根导线编号
 {} wires, {} cables and {} tubes routed	已布线 {} 条导线、{} 根电缆和 {} 根管子
@@ -3812,7 +3801,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} – {} ({} pages)	{} – {}（{} 页）
 {} – {} ({} pages, {} frozen)	{} – {}（{} 页，{} 页冻结）
 {} – {} here (Esc cancels)	{} – 在此{}（Esc 取消）
-{} – {} of {} placed	{} – 已放置 {}/{}
 {}, freestanding	{}，地面安装
 {}, {} (copy of {}, revision {})	{}，{}（{} 的副本，修订 {}）
 {}: a year made up of typical days	{}：由典型日合成的一年

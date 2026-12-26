@@ -304,7 +304,6 @@ Circuit breaker 4-pole, thermal-magnetic	차단기 4극, 열동-전자식
 Circuit breakers, fuses, disconnectors and overload relays	차단기, 퓨즈, 단로기 및 과부하 계전기
 Circuit diagrams	회로도
 Circuits, protective devices, switches and terminals labelled	회로, 보호 장치, 스위치 및 단자 표시됨
-Circular milling	원형 밀링
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	고유 기능에 따른 2019년판 클래스: -KF1 릴레이, -QA1 접촉기, -SJ1 푸시 버튼
 Classroom	교실
 Clear sky	맑은 하늘
@@ -369,7 +368,6 @@ Contacts	접점
 Contacts of relays, contactors and timers	릴레이, 접촉기 및 타이머의 접점
 Contents	내용
 Continued on the next page	다음 페이지에 계속
-Contour milling	윤곽 밀링
 Contractor	계약자
 Control cabinet	제어반
 Control circuit {}	제어 회로 {}
@@ -418,7 +416,6 @@ Counter switch NO	카운터 스위치 a접점
 Country of origin	원산지
 Cover	표지
 Cover and front matter	표지 및 앞부분
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	표지, 단선 개요, 회로도 페이지, 부품 목록, 외함 공조, 온도 상승 검증 및 단락 보고서
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	표지, 목차, 기능 및 위치가 있는 회로도 페이지, 장치 목록, 부품 목록, 단자 및 케이블 다이어그램
 Create projects	프로젝트 만들기
 Creation date	작성 날짜
@@ -1105,7 +1102,6 @@ Manual switch NC	수동 스위치 b접점
 Manual switch NC, latching	수동 스위치 b접점, 래칭
 Manual switch NO	수동 스위치 a접점
 Manual switch NO, latching	수동 스위치 a접점, 래칭
-Manual work	수작업
 Manufacturer's table	제조업체 표
 Manufacturing line (stations as levels)	제조 라인(스테이션을 레벨로)
 Marker {}	마커 {}
@@ -1254,7 +1250,6 @@ Neutral (N)	중성선(N)
 Neutral and protective conductors identified	중성선과 보호 도체 표시됨
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	중성선은 하늘색이어야 합니다(IEC 60204-1, 13.2.3)
 New own item of the visual inspection	외관 검사의 새 자체 항목
-Nibbling	니블링
 No blind is \"{}\": {}	\"{}\"은(는) 블라인드가 아닙니다: {}
 No connection between {} and {}	{}와 {} 사이에 연결이 없습니다
 No devices to add to the single-line diagram	단선도에 추가할 장치가 없습니다
@@ -1468,7 +1463,6 @@ Page {} is locked	페이지 {}이(가) 잠겨 있습니다
 Page {} is no schematic, overview or graphics page: it takes no objects	페이지 {}은(는) 회로도, 개요 또는 그래픽 페이지가 아니므로 개체를 배치할 수 없습니다
 Page {} is out in subproject {}: insert or discard the subproject first	페이지 {}이(가) 하위 프로젝트 {}(으)로 분리되어 있습니다: 먼저 하위 프로젝트를 다시 삽입하거나 취소하십시오
 Page {} is released: it cannot be changed	페이지 {}이(가) 릴리스되었습니다. 변경할 수 없습니다
-Page {} is released: unlock it to rename its devices	페이지 {}이(가) 릴리스되었습니다. 장치 이름을 바꾸려면 잠금을 해제하십시오
 Page {} shows an enclosure that no longer exists	{} 페이지에 더 이상 존재하지 않는 외함이 표시됩니다
 Page {} takes no placements of functions: its symbols are graphics	{} 페이지에는 기능을 배치할 수 없습니다: 이 페이지의 심볼은 그래픽입니다
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	페이지 {}: 페이지, 구조 박스 또는 영역의 구조 식별자가 행 {}을(를) 가리키지만 파일에 없습니다: 다시 설정하십시오
@@ -1667,7 +1661,6 @@ Pulse counter, electrical reset	펄스 카운터, 전기 리셋
 Pulse counter, manual reset	펄스 카운터, 수동 리셋
 Pulse frequency	펄스 주파수
 Pumps	펌프
-Punching	펀칭
 Punching machine	펀칭기
 Push button (installation)	푸시버튼(옥내 배선)
 Push button NC	푸시 버튼 b접점
@@ -2109,7 +2102,6 @@ Tank	탱크
 Tanks	탱크
 Tap	탭
 Tapped hole	탭 구멍
-Tapping	탭핑
 Task area {}	작업 영역 {}
 Task areas	작업 영역
 Task areas that do not reach their values: {}	값에 도달하지 못한 작업 영역: {}
@@ -2271,7 +2263,6 @@ The revision is already released	개정이 이미 릴리스되었습니다
 The revision is not approved	개정이 승인되지 않았습니다
 The revision is not in review	개정이 검토 중이 아닙니다
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	열 배치와 펌프가 있는 방: 외함 지붕의 케이블 글랜드를 통해 전원을 받는 펌프 모터, 바닥에 놓인 펌프와 탱크, 벽의 볼 밸브와 압력계, 벽의 배관 경로를 따라 3D로 배선된 물 회로의 DN25 배관.
-The row lies on a released page	행이 릴리스된 페이지에 있습니다
 The scheme needs a name	스키마에는 이름이 필요합니다
 The separator of join stays its first argument	join의 구분 기호는 첫 번째 인수로 유지됩니다
 The slanted walls of {} rooms: they got corners at right angles	방 {}개의 경사진 벽: 직각 모서리가 되었습니다
@@ -2716,7 +2707,6 @@ yellow	노랑
 {} is not in the library {} of {}	{0}은(는) {2}의 라이브러리 {1}에 없습니다
 {} is not on the same level as {}	{}은(는) {}와(과) 같은 레벨에 있지 않습니다
 {} is not placed in the plant layout	{}이(가) 플랜트 레이아웃에 배치되지 않았습니다
-{} is on page {}, which is released: renaming it would change the page	{}은(는) 릴리스된 페이지 {}에 있습니다: 이름을 바꾸면 페이지가 변경됩니다
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{}은(는) 프로젝트의 리비전에 고정되어 있습니다: 먼저 고정을 해제하십시오(pin_library_revision에 unpin)
 {} is placed at the missing node {}	{}이(가) 누락된 노드 {}에 배치되어 있습니다
 {} is planned twice ({} and {})	{}이(가) 두 번 계획되었습니다({} 및 {})
@@ -2896,10 +2886,6 @@ yellow	노랑
 {}: terminal {} does not stand next to its block {}	{}: 단자 {}이(가) 블록 {} 옆에 있지 않습니다
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 단자 {}이(가) 이미 있습니다. 그 단의 두 번째 기호는 같은 단자가 됩니다
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 단자 {}의 프로젝트 파일 단이 1에서 9가 아닙니다. 단이 없는 것으로 봅니다
-{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: 단자 {}의 단은 단자대에서 옵니다. 그곳에서 바꾸거나(id 없는 set_terminal) 먼저 1로 하십시오
-{}: terminal {} has its levels on its symbols; change them there	{}: 단자 {}의 단은 기호에 있습니다. 그곳에서 바꾸십시오
-{}: terminal {} has levels both from the strip and on its symbols	{}: 단자 {}에 단자대의 단과 기호의 단이 모두 있습니다
-{}: terminal {} is on level {}, but no terminal block is before it	{}: 단자 {}이(가) {}단에 있지만 그 앞에 단자 블록이 없습니다
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: 단자 {}이(가) 단자대에 없는 단자의 블록에 있습니다
 {}: terminal {} uses {} levels, its part {} has {}	{}: 단자 {}은(는) {}단을 사용하지만 해당 부품 {}은(는) {}단입니다
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 단자 {}이(가) 바닥에서 {} mm 높이에 있습니다. 최소 {} mm가 필요합니다
@@ -2988,4 +2974,3 @@ yellow	노랑
 {}{} has to be reworked: {}	{}{}을(를) 재작업해야 합니다: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
-… {} more rows – see Reports window / CSV export	… {}개 행 더 있음 – 보고서 창 / CSV 내보내기 참조

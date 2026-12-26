@@ -29,7 +29,6 @@ CSV content instead of a file	Conteúdo CSV em vez de um arquivo
 CSV file	Arquivo CSV
 CSV or Excel file	Arquivo CSV ou Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Arquivo CSV ou JSON, netlist do KiCad (.net) ou documento do FreeCAD (.FCStd)
-CSV, JSON, BMEcat, EPLAN XML or EDZ file	Arquivo CSV, JSON, BMEcat, EPLAN XML ou EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Arquivo CSV, JSON, BMEcat, EPLAN XML, EDZ ou ZIP
 Catalog data; without id it is derived from the name	Dados do catálogo; sem ID, ele é derivado do nome
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Altera propriedades de projeto em vários arquivos de projeto de uma vez (campos name, description, company, creator, date, revision ou propriedades de projeto)
@@ -278,7 +277,6 @@ Sign in in the web browser: {}	Faça login no navegador: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Faz login no servidor de peças por trás do Cloudflare Access no navegador (OAuth gerenciado) e salva o login para este usuário do Windows; o OpenECraft, a linha de comando e o MCP o usam
 Start anew at rest before the steps	Reiniciar em repouso antes dos passos
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Começar a partir de um modelo de projeto (list_project_templates: os incluídos, como Machine ou Motor starter direct on line, e os da pasta de modelos) ou um arquivo de modelo
-Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Começar a partir de um modelo de projeto: um integrado (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) ou um arquivo de projeto
 Start from an example project (names: list_examples)	Começar a partir de um projeto de exemplo (nomes: list_examples)
 Start from the demo project	Começar a partir do projeto de demonstração
 Step {}: unknown command {}	Passo {}: comando desconhecido {}
@@ -313,7 +311,6 @@ This project is from before text sizes were heights of the capitals (ISO 3098): 
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Reduz o histórico de todas as peças no servidor de peças, remove os arquivos que não são mais usados e compacta o banco de dados (somente administradores)
 Unknown command: {}. Run openecraft-cli help for a list.	Comando desconhecido: {}. Execute openecraft-cli help para obter uma lista.
 Unknown example {}: see list_examples	Exemplo desconhecido {}: veja list_examples
-Unknown format {}: give oec, oecp or oecz	Formato {} desconhecido: informe oec, oecp ou oecz
 Unknown letter code scheme: {}	Esquema de códigos de letras desconhecido: {}
 Unknown pane: {}	Painel desconhecido: {}
 Unknown plugin: {}	Plug-in desconhecido: {}
@@ -331,7 +328,6 @@ Values to set (name: value; an empty value removes a property)	Valores a definir
 Variant (default A): another variant of a macro of this name	Variante (padrão A): outra variante de uma macro com este nome
 Vault user name (signs in)	Nome de usuário do Vault (entra)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	O que a cópia contém: full (padrão), without_reports, header (somente dados de cabeçalho) ou interactive (dados de cabeçalho e páginas interativas)
-What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	O que é gravado: oec (arquivo de projeto), oecp (projeto dividido em uma pasta própria) ou oecz (arquivo compactado); padrão: pela extensão da saída
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	O que é gravado: oec (arquivo de projeto), oecproj (pasta de projeto em uma pasta própria), oecp (projeto dividido em uma pasta própria) ou oecz (arquivo compactado); padrão: pela extensão da saída
 Who creates the project (Created by)	Quem cria o projeto (Criado por)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calcula os valores de um modelo de projeto para os parâmetros informados (corrente nominal, faixas de ajuste, peças) sem iniciar um projeto
