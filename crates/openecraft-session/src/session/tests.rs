@@ -6269,18 +6269,18 @@ fn a_single_file_in_a_repository_with_a_merge_is_not_held() {
 
 #[test]
 fn a_split_project_is_read_again_after_a_merge_and_keeps_its_edits() {
-    use openecraft_core::store::split_folder as folder;
+    use openecraft_core::store::FolderStore;
     let dir = std::env::temp_dir().join(format!("openecraft-session-merge-split-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let index = dir.join("p.oecp");
-    folder::save(&index, &demo_project()).unwrap();
-    let (prj, _, read) = folder::open_tracked(&index).unwrap();
+    FolderStore::create(&index, &demo_project()).unwrap();
+    let (loaded, read) = FolderStore::read(&index).unwrap();
     let mut s = Session::new(Project::default(), None);
-    s.replace(prj, Some(index.display().to_string()), Some(read));
+    s.replace(loaded.project, Some(index.display().to_string()), Some(read));
     let theirs = |text: &str| {
-        let mut theirs = folder::open_tracked(&index).unwrap().0;
+        let mut theirs = FolderStore::read(&index).unwrap().0.project;
         theirs.pages[1].description = text.into();
-        folder::save(&index, &theirs).unwrap();
+        FolderStore::save_to(&index, &theirs, &mut None).unwrap();
     };
     let hold = s.hold_for_merge().unwrap();
     theirs("Theirs");
@@ -6296,7 +6296,7 @@ fn a_split_project_is_read_again_after_a_merge_and_keeps_its_edits() {
     assert!(s.dirty());
     assert!(s.hold_for_merge().is_err(), "not saved");
     assert_eq!((s.prj.pages[0].name.as_str(), s.prj.pages[1].description.as_str()), ("During", "Theirs too"));
-    let saved = folder::save_tracked(&index, &s.prj, &mut s.tracked).unwrap();
+    let saved = FolderStore::save_to(&index, &s.prj, &mut s.tracked).unwrap();
     assert_eq!(saved.foreign, 0);
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -6320,21 +6320,22 @@ fn closing_ends_a_merge_that_takes_long() {
 
 #[test]
 fn a_split_project_shows_the_other_git_branch_and_keeps_the_edits_for_the_next_save() {
+    use openecraft_core::store::FolderStore;
     let top = std::env::temp_dir().join(format!("openecraft-session-switch-split-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&top);
     let index = top.join("p.oecp");
-    openecraft_core::store::split_folder::save(&index, &demo_project()).unwrap();
-    let (prj, _, read) = openecraft_core::store::split_folder::open_tracked(&index).unwrap();
+    FolderStore::create(&index, &demo_project()).unwrap();
+    let (loaded, read) = FolderStore::read(&index).unwrap();
     let mut s = Session::new(Project::default(), None);
-    s.replace(prj, Some(index.display().to_string()), Some(read));
+    s.replace(loaded.project, Some(index.display().to_string()), Some(read));
     let mut switch = |during: Option<&str>, theirs: &str| {
         let hold = s.hold_for_switch().unwrap();
         if let Some(name) = during {
             rename_page(&mut s, 0, name);
         }
-        let mut other = openecraft_core::store::split_folder::open_tracked(&index).unwrap().0;
+        let mut other = FolderStore::read(&index).unwrap().0.project;
         other.pages[1].name = theirs.into();
-        openecraft_core::store::split_folder::save(&index, &other).unwrap();
+        FolderStore::save_to(&index, &other, &mut None).unwrap();
         hold.switched();
         drop(hold);
         s.serve_clients(true);
@@ -6345,7 +6346,7 @@ fn a_split_project_shows_the_other_git_branch_and_keeps_the_edits_for_the_next_s
     switch(Some("Mine"), "Two");
     assert_eq!(s.prj.pages[0].name, "Mine");
     assert!(s.hold_for_switch().is_err(), "not saved");
-    assert_eq!(openecraft_core::store::split_folder::save_tracked(&index, &s.prj, &mut s.tracked).unwrap().foreign, 0);
+    assert_eq!(FolderStore::save_to(&index, &s.prj, &mut s.tracked).unwrap().foreign, 0);
     let _ = std::fs::remove_dir_all(&top);
 }
 

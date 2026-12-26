@@ -735,7 +735,7 @@ struct Built {
 
 /// The split project of `index` as its files hold it now, with what they are.
 fn open_split(index: &std::path::Path) -> Result<(Project, Tracked), String> {
-    openecraft_core::store::split_folder::open_tracked(index).map(|(files, _, tracked)| (files, tracked))
+    openecraft_core::store::FolderStore::read(index).map(|(files, tracked)| (files.project, tracked))
 }
 
 /// For a split project: its files as they are now. (A project folder keeps what it
