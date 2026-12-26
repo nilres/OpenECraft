@@ -3,6 +3,7 @@
 //! Drawing ([`crate::render`]) and picking ([`crate::render::prop_bounds`]) share it.
 
 use super::*;
+use crate::format_lang::Run;
 use crate::frame;
 use crate::geom::R;
 use crate::graphics::Look;
@@ -26,6 +27,8 @@ pub struct Placed {
     pub visible: bool,
     /// Anchor point of every line with its text (page millimetres).
     pub lines: Vec<(P, String)>,
+    /// The parts of every line, for a text that has some; [`parts::place`] places them.
+    pub parts: Option<Vec<Vec<Run>>>,
     /// Style of every line; the size is the one after shrinking.
     pub style: TextStyle,
     /// Anchor point of the text.
@@ -39,6 +42,7 @@ pub struct Placed {
 /// A text laid out relative to its anchor point.
 struct Local {
     lines: Vec<(P, String)>,
+    parts: Option<Vec<Vec<Run>>>,
     size: f32,
     corners: [P; 4],
     rel: R,
@@ -95,16 +99,29 @@ pub fn wrap(text: &str, size: f32, factor: f32, width: f32, hyphen: bool) -> Vec
 }
 
 /// A text laid out around its anchor point (before it is moved there).
-fn local(pp: &PlacedProp, own_size: f32, shown: &str) -> Local {
+fn local(pp: &PlacedProp, own_size: f32, shown: parts::Shown, style: impl Fn(f32) -> TextStyle) -> Local {
+    let parts::Shown { text: shown, parts: mut rich, .. } = shown;
+    if let (true, Some(rich)) = (pp.fit.join_lines, &mut rich) {
+        rich.runs.iter_mut().for_each(|r| r.text = r.text.replace(['\r', '\n'], " "));
+    }
+    // The parts of the lines and the widest line with them.
+    let split = |lines: &[String], shrunk: f32, size: f32| -> Option<(Vec<Vec<Run>>, f32)> {
+        let mut parts = rich.as_ref()?.split(&lines.iter().map(String::as_str).collect::<Vec<_>>())?;
+        parts.iter_mut().flatten().for_each(|r| r.look.bigger *= f64::from(shrunk));
+        let left = TextStyle { h: Anchor::Left, ..style(size) };
+        let width = parts::place(&parts, &left, &parts::exported).iter().flatten().map(|q| q.at.x + q.width).fold(0.0, f32::max);
+        Some((parts, width))
+    };
     let factor = pp.text.factor();
     let spacing = line_spacing(pp);
     let fit = &pp.fit;
-    let text = if fit.join_lines { shown.replace(['\r', '\n'], " ") } else { shown.to_string() };
+    let text = if fit.join_lines { shown.replace(['\r', '\n'], " ") } else { shown.clone() };
     let mut size = own_size;
+    let mut shrunk = 1.0f32;
     let mut lines;
     if fit.shrink && (fit.width > 0.0 || fit.height > 0.0) {
         lines = wrap(&text, size, factor, 0.0, false);
-        let width = lines.iter().map(|l| est_width(l, size) * factor).fold(0.0, f32::max);
+        let width = split(&lines, 1.0, size).map_or_else(|| lines.iter().map(|l| est_width(l, size) * factor).fold(0.0, f32::max), |s| s.1);
         let height = block_height(lines.len(), size, spacing);
         let mut k = 1.0f32;
         if fit.width > 0.0 && width > fit.width {
@@ -114,6 +131,7 @@ fn local(pp: &PlacedProp, own_size: f32, shown: &str) -> Local {
             k = k.min(fit.height / height);
         }
         size *= k;
+        shrunk = k;
     } else {
         lines = wrap(&text, size, factor, fit.width.max(0.0), !fit.no_hyphen);
         if fit.height > 0.0 {
@@ -124,7 +142,10 @@ fn local(pp: &PlacedProp, own_size: f32, shown: &str) -> Local {
     let empty = shown.is_empty();
     let n = lines.len();
     let pitch = spacing * size;
-    let text_w = lines.iter().map(|l| est_width(l, size) * factor).fold(0.0, f32::max);
+    let (parts, text_w) = match split(&lines, shrunk, size) {
+        Some((parts, width)) => (Some(parts), width),
+        None => (None, lines.iter().map(|l| est_width(l, size) * factor).fold(0.0, f32::max)),
+    };
     let text_w = if empty { size * crate::text::LETTER * EMPTY_LETTERS } else { text_w };
     let w = if fit.width > 0.0 { fit.width } else { text_w };
     let h = if fit.height > 0.0 { fit.height } else { block_height(n, size, spacing) };
@@ -148,7 +169,24 @@ fn local(pp: &PlacedProp, own_size: f32, shown: &str) -> Local {
         rel.extend(c);
     }
     let lines = lines.into_iter().enumerate().map(|(i, l)| (rotate(p(0.0, y0 + i as f32 * pitch), angle), l)).collect();
-    Local { lines, size, corners, rel, visible: !pp.text.hidden && !empty }
+    Local { lines, parts, size, corners, rel, visible: !pp.text.hidden && !empty }
+}
+
+/// The style of a placed text of the height `size`.
+fn style_of(prj: &Project, pp: &PlacedProp, size: f32) -> TextStyle {
+    let style = TextStyle {
+        size,
+        h: pp.anchor,
+        v: VAnchor::Middle,
+        angle: pp.format.angle,
+        bold: pp.text.bold,
+        italic: pp.text.italic,
+        underline: pp.text.underline,
+        width: pp.text.factor(),
+        font: pp.text.font,
+    };
+    // The size is that of the layer already, shrunk to fit.
+    TextStyle { size, ..Look::of(prj, &pp.text.layer).text_style(style) }
 }
 
 fn shifted(r: R, by: P) -> R {
@@ -264,7 +302,7 @@ impl Ctx<'_> {
 /// none). `def` is the symbol's drawing (for base points and the leader line).
 pub fn layout(prj: &Project, page_i: usize, s: &SymbolInst, def: Option<&SymbolDef>) -> Vec<Option<Placed>> {
     let locals: Vec<Option<Local>> =
-        s.props.iter().map(|pp| (pp.key != crate::properties::CROSS_REFERENCES).then(|| local(pp, Look::of(prj, &pp.text.layer).text_size(pp.size), &text(prj, page_i, s, pp)))).collect();
+        s.props.iter().map(|pp| (pp.key != crate::properties::CROSS_REFERENCES).then(|| local(pp, Look::of(prj, &pp.text.layer).text_size(pp.size), shown(prj, page_i, s, pp), |size| style_of(prj, pp, size)))).collect();
     let frame = s.props.iter().any(|pp| pp.position.x_from_column || pp.position.y_from_row).then(|| frame::of_page(prj, page_i));
     let column = frame.as_ref().map(|f| f.column_centre(f.column_index(s.pos)));
     let row = frame.as_ref().map(|f| f.row_centre(f.row_index(s.pos)));
@@ -287,22 +325,11 @@ pub fn layout(prj: &Project, page_i: usize, s: &SymbolInst, def: Option<&SymbolD
             let l = ctx.locals[i].take()?;
             let q = ctx.at[i]?;
             let pp = &s.props[i];
-            let style = TextStyle {
-                size: l.size,
-                h: pp.anchor,
-                v: VAnchor::Middle,
-                angle: pp.format.angle,
-                bold: pp.text.bold,
-                italic: pp.text.italic,
-                underline: pp.text.underline,
-                width: pp.text.factor(),
-                font: pp.text.font,
-            };
-            // The size is that of the layer already, shrunk to fit.
-            let style = TextStyle { size: l.size, ..Look::of(prj, &pp.text.layer).text_style(style) };
+            let style = style_of(prj, pp, l.size);
             Some(Placed {
                 index: i,
                 visible: l.visible,
+                parts: l.parts,
                 lines: l.lines.into_iter().map(|(o, t)| (q + o, t)).collect(),
                 style,
                 anchor: q,
