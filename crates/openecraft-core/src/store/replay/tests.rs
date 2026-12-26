@@ -72,7 +72,7 @@ fn a_page_number_given_before_a_kill_is_replayed_without_a_counter_also_from_two
         after.give_page_number(0, name.into());
         let ops = crate::engine::diff(from, &after).into_iter().map(Op::Typed).collect();
         after.numbering.given.clear();
-        let txn = Txn::new(ClientId(client), Origin::Editor, "renumber_pages", 0, ops);
+        let txn = Txn::new(ClientId(client.into()), Origin::Editor, "renumber_pages", 0, ops);
         (Line::at(seq, client, session, &txn, 0).to_json(), after)
     };
     let (first, after) = number(5, 1, "a1b2", &prj, "77");
@@ -93,11 +93,39 @@ fn a_page_number_given_before_a_kill_is_replayed_without_a_counter_also_from_two
     // The marks are in the history, each with the id of its page.
     drop_replayed(&*fs, dir, &replayed.segments, 6);
     let marks: Vec<_> = crate::store::journal_history::read(&*fs, dir).iter().flat_map(|s| &s.lines).flat_map(|l| &l.ops).filter_map(|op| match op {
-        crate::store::journal::LineOp::Typed(TypedOp::Allocate { group, scope, value, before: None, after: None }) if group == crate::allocation::PAGE => Some((scope.clone(), value.clone())),
+        crate::engine::journal::LineOp::Typed(TypedOp::Allocate { group, scope, value, before: None, after: None }) if group == crate::allocation::PAGE => Some((scope.clone(), value.clone())),
         _ => None,
     }).collect();
     assert_eq!(marks.len(), 2, "{marks:?}");
     assert!(marks.contains(&(id.to_string(), "77".into())) && marks.contains(&(id.to_string(), "79".into())));
+}
+
+#[test]
+fn pages_two_sides_add_with_one_number_are_each_marked_under_their_own_id() {
+    let (fs, manifest, prj) = folder();
+    let dir = manifest.parent().unwrap();
+    journal::write_seq(&*fs, dir, 4).unwrap();
+    let mut added = Vec::new();
+    for (seq, client, session) in [(5, 1, "a1b2"), (6, 2, "c3d4")] {
+        let from = Project { client, ..prj.clone() };
+        let mut after = from.clone();
+        let at = after.pages.len();
+        let at = crate::ops::add_page(&mut after, crate::model::PageKind::Schematic, at);
+        let mark = after.numbering.given.last().unwrap();
+        assert_eq!((&mark.scope, &mark.value), (&after.pages[at].id.to_string(), &after.pages[at].name));
+        added.push((after.pages[at].id, after.pages[at].name.clone()));
+        let ops = crate::engine::diff(&from, &after).into_iter().map(Op::Typed).collect();
+        let txn = Txn::new(ClientId(client.into()), Origin::Editor, "add_page", 0, ops);
+        write_segment(&fs, dir, &format!("{client}-2026-12-03-{session}.jsonl"), &Line::at(seq, client, session, &txn, 0).to_json());
+    }
+    assert!(added[0].0 != added[1].0 && added[0].1 == added[1].1, "one number, two pages: {added:?}");
+    let mut both = prj.clone();
+    let replayed = pending(&*fs, dir).unwrap().replay(&mut both, false);
+    assert!(replayed.report.conflicts.iter().all(|c| !c.target.starts_with("counter:")), "{:?}", replayed.report.conflicts);
+    assert_eq!(both.numbering, prj.numbering);
+    for (id, name) in &added {
+        assert!(both.pages.iter().any(|p| p.id == *id && p.name == *name), "the page the mark names is there");
+    }
 }
 
 #[test]

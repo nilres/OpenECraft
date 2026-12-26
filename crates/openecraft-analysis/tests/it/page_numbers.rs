@@ -3,7 +3,7 @@
 use openecraft_core::allocation::PAGE;
 use openecraft_core::model::*;
 use openecraft_core::ops;
-use openecraft_core::report_blocks::{generate, output_to_project, report_pages};
+use openecraft_core::report_blocks::{generate, output_to_project, report_pages, ReportBlock};
 use openecraft_core::sample::demo_project;
 use openecraft_core::sections;
 
@@ -80,9 +80,11 @@ fn the_pages_of_plans_macros_and_kept_option_content_are_marked() {
     assert_eq!(marked(&prj), named(&prj, &[at]));
 
     // A kept page comes back beside another state of itself: it gets a free name.
-    use openecraft_core::options::{restore_lost, settle, Item, Parked};
+    use openecraft_core::model::options::{Item, Parked};
+    use openecraft_core::options::{restore_lost, settle};
     let mut prj = demo_project();
-    let other = Page { description: "Another state".into(), ..prj.pages[1].clone() };
+    let mut other = prj.pages[1].clone();
+    other.description = "Another state".into();
     prj.model_options.hold(vec![Parked { page: 0, index: 0, item: Item::Page(Box::new(other)), order: Vec::new() }]);
     settle(&mut prj);
     let first = prj.pages[0].id;
