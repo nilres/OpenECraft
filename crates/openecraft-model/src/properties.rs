@@ -270,26 +270,38 @@ impl PropDef {
         }
     }
 
-    /// Value keys of the property: the key itself or `key[1]` … `key[n]`.
+    /// Value keys of the property: the key itself or `key[1]` … `key[n]`; none for a list,
+    /// whose entries depend on the object ([`keys_at`]).
     pub fn value_keys(&self) -> Vec<String> {
-        if self.indices == 0 {
+        if self.is_list() {
+            Vec::new()
+        } else if self.indices == 0 {
             vec![self.key.clone()]
         } else {
             (1..=self.indices).map(|i| format!("{}[{i}]", self.key)).collect()
         }
     }
 
+    /// Whether its format counts something and gives a value for every part of every entry
+    /// (`crate::block_format::lists`).
+    pub fn is_list(&self) -> bool {
+        !self.format.text.is_empty() && crate::format_lang::is_list(&self.format.text)
+    }
+
     /// Name of a value key, e.g. "Supplementary field [3]".
     pub fn title_of(&self, value_key: &str) -> String {
+        if let Some(entry) = value_key.strip_prefix(self.key.as_str()).filter(|_| self.is_list()) {
+            return format!("{} {entry}", self.title()).trim_end().to_string();
+        }
         match split_key(value_key).1 {
             Some(i) => format!("{} [{i}]", self.title()),
             None => self.title(),
         }
     }
 
-    /// The value may be set at `level` (a definition without levels allows all).
+    /// The value may be set at `level` (a definition without levels allows all, a list none).
     pub fn allows(&self, level: OverrideLevel) -> bool {
-        self.override_levels.is_empty() || self.override_levels.iter().any(|l| l == level.key())
+        !self.is_list() && (self.override_levels.is_empty() || self.override_levels.iter().any(|l| l == level.key()))
     }
 
     /// The value can be changed in the editor (stored or written to its model field): not
@@ -675,11 +687,15 @@ pub fn check_user_key(key: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Splits `key[3]` into `("key", Some(3))`.
+/// Splits `key[3]` into `("key", Some(3))`; the entry of a list (`key[3].part`) has no index.
 pub fn split_key(key: &str) -> (&str, Option<u16>) {
     if let Some(open) = key.strip_suffix(']').and_then(|k| k.rfind('[')) {
         if let Ok(i) = key[open + 1..key.len() - 1].parse::<u16>() {
             return (&key[..open], Some(i));
+        }
+    } else if let Some(open) = key.find('[') {
+        if crate::format_lang::split_entry(&key[open..]).is_some() {
+            return (&key[..open], None);
         }
     }
     (key, None)
@@ -695,8 +711,12 @@ pub fn def<'a>(prj: &'a Project, key: &str) -> Option<&'a PropDef> {
 /// A key with an index that the definition does not have is not a property.
 pub fn valid_key<'a>(prj: &'a Project, key: &str) -> Option<&'a PropDef> {
     let d = def(prj, key)?;
+    if d.is_list() {
+        let list = crate::block_format::lists::list_of(d)?;
+        return crate::block_format::lists::entry_of(d, &list, key).map(|_| d);
+    }
     match split_key(key).1 {
-        None if d.indices == 0 => Some(d),
+        None if d.indices == 0 && key == d.key => Some(d),
         Some(i) if i >= 1 && i <= d.indices => Some(d),
         _ => None,
     }
@@ -731,7 +751,14 @@ pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
         if d.indices > 0 {
             return Err(tr_fmt!("{} has several values: a format computes one", d.key));
         }
-        crate::block_format::parse(&format_text).map_err(|e| crate::block_format::describe(&format_text, &e))?;
+        if d.is_list() {
+            crate::block_format::lists::parsed(&format_text).map_err(|e| crate::block_format::describe(&format_text, &e))?;
+            if !matches!(d.ty, DataType::Text | DataType::MultiLine) {
+                return Err(tr_fmt!("{} is a list: its values are texts", d.key));
+            }
+        } else {
+            crate::block_format::parse(&format_text).map_err(|e| crate::block_format::describe(&format_text, &e))?;
+        }
     }
     // The same text keeps the bindings it had; only the names without one are bound.
     // A text that differs (a draft opened before a rename) brings its own bindings: only those
@@ -1525,7 +1552,8 @@ pub struct KeptDeviceSymbols<'a> {
     before: Option<DeviceSymbols>,
     /// Kept already when it was made: its drop leaves them.
     again: bool,
-    _project: std::marker::PhantomData<&'a Project>,
+    /// What the lists count is found once too.
+    _lists: crate::block_format::lists::KeptLists<'a>,
 }
 
 impl Drop for KeptDeviceSymbols<'_> {
@@ -1552,7 +1580,7 @@ fn kept_symbols<T>(prj: &Project, read: impl FnOnce(&DeviceSymbols) -> T) -> Opt
 /// Already kept for `prj`, it keeps them as they are.
 pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
     if kept_symbols(prj, |_| ()).is_some() {
-        return KeptDeviceSymbols { before: None, again: true, _project: std::marker::PhantomData };
+        return KeptDeviceSymbols { before: None, again: true, _lists: crate::block_format::lists::keep(prj) };
     }
     let table = prj.symbol_table();
     let mut places: HashMap<String, Vec<(usize, usize)>> = HashMap::new();
@@ -1581,7 +1609,7 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
         });
     }
     let kept = DeviceSymbols { project: prj, places, by_id, bound, parts };
-    KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), again: false, _project: std::marker::PhantomData }
+    KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), again: false, _lists: crate::block_format::lists::keep(prj) }
 }
 
 /// The symbols of a device in the order of the project, without further placements of its functions.
@@ -2264,14 +2292,21 @@ fn set_part(prj: &mut Project, obj: &Object, d: &PropDef, value: &str) -> Result
     Ok(())
 }
 
+/// The value keys a definition has at an object: [`PropDef::value_keys`], those of its entries for a list.
+pub fn keys_at(prj: &Project, obj: &Object, d: &PropDef) -> Vec<String> {
+    if d.is_list() { crate::block_format::lists::keys(prj, obj, d) } else { d.value_keys() }
+}
+
 /// Property keys of an object with their definitions: all value keys of the
 /// definitions of its classes (`relevant`: only groups that fit its function
-/// definition; `filled`: only keys with a value).
+/// definition; `filled`: only keys with a value). The entries of a list are only counted:
+/// all parts of those it has are given, also an empty one.
 pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool) -> Vec<(String, &'a PropDef)> {
     let classes = obj.classes(prj);
     let groups = function_def(prj, obj).map(|f| f.category.groups());
     let channels=if let Object::Function(id)=obj {function_at(prj,*id).and_then(|(_,s)|prj.symbol(&s.sym)).map(|d|d.plc_channels.len()).unwrap_or(0)} else {0};
     let mut out = Vec::new();
+    let _kept = crate::block_format::lists::keep(prj);
     // A setting of this computer is no property of the project to show or pick.
     for d in all_defs(prj).filter(|d| classes.iter().any(|c| crate::schema::applies(d, *c)) && !(d.setting && crate::settings::machine_only(&d.key))) {
         if relevant && !d.group.is_common() && !(channels>0 && d.group==Group::Plc) && groups.is_some_and(|g| !g.contains(&d.group)) {
@@ -2281,9 +2316,9 @@ pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool)
         if matches!(d.key.as_str(), IO_ADDRESS | IO_DESCRIPTION | IO_LOCATION) {
             continue;
         }
-        let keys=if d.key.starts_with("function.plc_") {(1..=channels.min(usize::from(d.indices))).map(|i|format!("{}[{i}]",d.key)).collect()} else {d.value_keys()};
+        let keys=if d.key.starts_with("function.plc_") {(1..=channels.min(usize::from(d.indices))).map(|i|format!("{}[{i}]",d.key)).collect()} else {keys_at(prj,obj,d)};
         for k in keys {
-            if !filled || !get(prj, obj, &k).is_empty() {
+            if !filled || d.is_list() || !get(prj, obj, &k).is_empty() {
                 out.push((k, d));
             }
         }

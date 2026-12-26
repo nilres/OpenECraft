@@ -1041,3 +1041,30 @@ fn a_format_reads_the_io_points_of_a_card_before_an_index_is_built() {
     let e = run(&mut s, "eval_format", json!({"object":"function:9010","text":"function.io_address[1] & \" - \" & function.io_address[2]"})).unwrap();
     assert_eq!((e["text"].as_str(), e["errors"].as_array().unwrap().len()), (Some("I0.2 - I0.10"), 0), "{e}");
 }
+
+#[test]
+fn a_list_property_is_defined_read_and_placed_as_a_whole() {
+    let (mut s, id) = motor_session();
+    let text = "each point in connection_points\nkey: point.name\nname: point.name\nnumber: point.number";
+    let d = run(&mut s, "define_property", json!({ "key": "user.points", "name": "Points", "class": "device", "format": text })).unwrap();
+    assert_eq!(d["parts"], json!(["name", "number"]));
+    assert_eq!(d["overrides"], json!([]));
+    let values = run(&mut s, "get_properties", json!({ "object": "device:-M1", "filter": "user.points" })).unwrap();
+    let list = values["properties"].as_array().unwrap().clone();
+    assert!(list.len() >= 4 && list.len() % 2 == 0, "{list:?}");
+    let first = list[0]["value"].as_str().unwrap();
+    assert_eq!(list[0]["key"], format!("user.points[\"{first}\"].name"));
+    assert_eq!(list[0]["editable"], false);
+    // All of them, 4 mm apart, then nothing more to add.
+    let placed = run(&mut s, "place_list_property", json!({ "id": id, "key": "user.points", "parts": "name", "distance": 4 })).unwrap();
+    assert_eq!(placed["added"].as_array().unwrap().len(), list.len() / 2);
+    assert_eq!(run(&mut s, "place_list_property", json!({ "id": id, "key": "user.points", "parts": "name" })).unwrap()["added"], json!([]));
+    let one = run(&mut s, "place_property", json!({ "id": id, "key": "user.points[2].number" })).unwrap();
+    assert_eq!(one["text"], list[3]["value"]);
+    for bad in [json!({ "id": id, "key": "user.points", "parts": "other" }), json!({ "id": id, "key": "device.name" }), json!({ "id": id, "key": "user.points", "distance": 0 })] {
+        assert!(run(&mut s, "place_list_property", bad).is_err());
+    }
+    let shown = run(&mut s, "eval_format", json!({ "object": "device:-M1", "text": text })).unwrap();
+    assert_eq!(shown["text"].as_str().unwrap().lines().count(), list.len());
+    assert_eq!(run(&mut s, "check_format", json!({ "text": text })).unwrap()["ok"], true);
+}

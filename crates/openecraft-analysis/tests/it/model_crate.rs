@@ -10,6 +10,7 @@ mod engine_tables;
 mod graphics;
 mod history;
 mod identity;
+mod lists;
 mod model;
 mod model_device_ref;
 mod model_prop_rows;

@@ -26,6 +26,7 @@ use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::rc::Rc;
 
+pub mod lists;
 pub mod queries;
 pub mod tables;
 
@@ -98,6 +99,55 @@ pub fn describe(text: &str, e: &FormatError) -> String {
 /// Parses the text of a format; an empty text is no format.
 pub fn parse(text: &str) -> Result<Expr, FormatError> {
     format_lang::parse_dialect(text, Dialect::Format)
+}
+
+/// The text of a format, parsed: one expression, or a list with one for everything it says.
+enum Parsed {
+    One(Expr),
+    List(Rc<format_lang::ListFormat>),
+}
+
+/// A path of a format: the relation whose elements read it (`""` for the object of the
+/// format) and its names. A path that begins with what a list counts has the names after it
+/// and is read there alone (`counted`).
+struct Place<'e> {
+    scope: &'e str,
+    segs: &'e [Seg],
+    counted: bool,
+}
+
+impl Parsed {
+    fn new(text: &str) -> Result<Parsed, FormatError> {
+        if format_lang::is_list(text) {
+            lists::parsed(text).map(Parsed::List)
+        } else {
+            parse(text).map(Parsed::One)
+        }
+    }
+
+    fn exprs(&self) -> Vec<&Expr> {
+        match self {
+            Parsed::One(e) => vec![e],
+            Parsed::List(l) => l.clauses().map(|(_, c)| &c.expr).collect(),
+        }
+    }
+
+    /// The paths of a format with the name of the set whose elements read them. A scope that
+    /// no relation names is left out: what a name stands for is not known there.
+    fn places(&self) -> Vec<Place<'_>> {
+        match self {
+            Parsed::One(e) => places(e),
+            Parsed::List(l) => l
+                .clauses()
+                .flat_map(|(_, c)| places(&c.expr).into_iter().map(move |p| (c, p)))
+                .filter_map(|(c, p)| {
+                    let Some((_, level)) = c.counted.iter().find(|(at, _)| *at == p.segs[0].span.start) else { return Some(p) };
+                    let scope = format_lang::set_name(&l.levels[*level].set.expr);
+                    (p.segs.len() > 1 && path::hop_classes(scope).is_some()).then_some(Place { scope, segs: &p.segs[1..], counted: true })
+                })
+                .collect(),
+        }
+    }
 }
 
 // -------------------------------------------------------------------------- programs
@@ -175,13 +225,14 @@ pub struct SetSizes {
     pub connection_points: u64,
     pub target: u64,
     pub device_parts: u64,
+    pub channels: u64,
 }
 
 impl Default for SetSizes {
     /// What a definition alone is estimated with: a device of some functions with a few
     /// connection points each, each wired to a few others.
     fn default() -> SetSizes {
-        SetSizes { functions: 8, connection_points: 16, target: 4, device_parts: 4 }
+        SetSizes { functions: 8, connection_points: 16, target: 4, device_parts: 4, channels: 16 }
     }
 }
 
@@ -225,10 +276,12 @@ impl SetSizes {
     /// a function or a device, the wires that meet at one point of a page.
     pub fn of(prj: &Project) -> SetSizes {
         let mut by_device: HashMap<&str, (u64, u64)> = HashMap::new();
+        let mut channels_of: HashMap<&str, u64> = HashMap::new();
         let (mut most_pins, mut most_wires) = (1u64, 1u64);
         for pg in &prj.pages {
             for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
                 let pins = prj.symbol(&s.sym).map_or(0, |d| d.pins.iter().filter(|p| !p.internal).count() as u64);
+                *channels_of.entry(&s.tag).or_default() += prj.symbol(&s.sym).map_or(0, |d| d.plc_channels.len() as u64);
                 let e = by_device.entry(&s.tag).or_default();
                 (e.0, e.1) = (e.0 + 1, e.1 + pins);
                 most_pins = most_pins.max(pins);
@@ -237,8 +290,9 @@ impl SetSizes {
         }
         let functions = by_device.values().map(|e| e.0).max().unwrap_or(1).max(1);
         let device_pins = by_device.values().map(|e| e.1).max().unwrap_or(1).max(most_pins);
+        let channels = channels_of.into_values().max().unwrap_or(1).max(1);
         let device_parts = prj.devices.values().map(|d| d.parts.len() as u64).max().unwrap_or(1).max(1);
-        SetSizes { functions, connection_points: device_pins, target: most_wires, device_parts }
+        SetSizes { functions, connection_points: device_pins, target: most_wires, device_parts, channels }
     }
 
     /// The most elements the set of a name may have, 1 for a name that is no set.
@@ -248,6 +302,7 @@ impl SetSizes {
             "connection_points" => self.connection_points,
             "target" => self.target,
             "device_parts" => self.device_parts,
+            "channels" => self.channels,
             _ => 1,
         }
     }
@@ -280,7 +335,15 @@ fn cost_of(d: &PropDef, sizes: &SetSizes) -> Option<u64> {
     if d.format.is_empty() {
         return None;
     }
-    program(&d.format.text, &d.format.bindings).ok().map(|p| estimate_sets(&p, sizes))
+    match lists::list_of(d) {
+        // A value of a list: everything counted, then its dearest part.
+        Some(l) => {
+            let of = |c: &format_lang::Clause| program(&c.text, &d.format.bindings).map_or(0, |p| estimate_sets(&p, sizes));
+            let sets: u64 = l.levels.iter().map(|x| of(&x.set)).sum();
+            Some(sets + l.parts.iter().map(|(_, c)| of(c)).max().unwrap_or(0))
+        }
+        None => program(&d.format.text, &d.format.bindings).ok().map(|p| estimate_sets(&p, sizes)),
+    }
 }
 
 /// The definitions whose format is estimated above [`EXPENSIVE_STEPS`]: key and estimate.
@@ -334,12 +397,12 @@ pub fn check_report_format(prj: &Project, root: &ReportRoot, text: &str) -> Chec
 }
 
 fn check_names(prj: &Project, classes: &[ObjectClass], derived: Option<DerivedKind>, text: &str, sizes: &SetSizes) -> Checked {
-    let expr = match parse(text) {
-        Ok(e) => e,
+    let parsed = match Parsed::new(text) {
+        Ok(p) => p,
         Err(e) => return Checked { errors: vec![describe(text, &e)], cost: 0, reads: Vec::new() },
     };
     let (mut errors, mut reads) = (Vec::new(), Vec::new());
-    for (scope, segs) in places(&expr) {
+    for Place { scope, segs, counted } in parsed.places() {
         let names: Vec<String> = segs.iter().map(|s| s.name.clone()).collect();
         // Read at the elements of a set: their properties first, then as everywhere.
         if !scope.is_empty() {
@@ -349,6 +412,15 @@ fn check_names(prj: &Project, classes: &[ObjectClass], derived: Option<DerivedKi
             if let Ok(Some((_, def))) = path::naming(prj, &scope_classes(scope, classes).unwrap_or_default(), &names) {
                 if !reads.contains(&def.key) {
                     reads.push(def.key.clone());
+                }
+                continue;
+            }
+            if counted {
+                if !path::navigates(&names) {
+                    let m = tr_fmt!("Unknown property {} in the format", names.join("."));
+                    if !errors.contains(&m) {
+                        errors.push(m);
+                    }
                 }
                 continue;
             }
@@ -384,21 +456,21 @@ fn check_names(prj: &Project, classes: &[ObjectClass], derived: Option<DerivedKi
         }
     }
     // A table the format names must exist, at some level: it is checked when the format is saved.
-    for table in format_lang::replacement_tables(&expr) {
+    for table in parsed.exprs().into_iter().flat_map(format_lang::replacement_tables) {
         if !tables::exists(prj, &table) {
             errors.push(tr_fmt!("Unknown replacement table {} in the format", table));
         }
     }
-    let cost = estimate_sets(&format_lang::compile(&expr, &Options::default()), sizes);
+    let cost = cost_of(&PropDef { format: FormatDef { text: text.into(), ..Default::default() }, ..Default::default() }, sizes).unwrap_or(0);
     Checked { errors, cost, reads }
 }
 
 /// The paths of a format with the name of the set whose elements read them (empty for the
 /// object of the format). A scope that no relation names is left out: what a name stands
 /// for is not known there.
-fn places(expr: &Expr) -> Vec<(&str, &[Seg])> {
+fn places(expr: &Expr) -> Vec<Place<'_>> {
     let scoped = format_lang::scoped_paths(expr).into_iter().filter(|(scope, _)| path::hop_classes(scope).is_some());
-    format_lang::paths(expr).into_iter().map(|s| ("", s)).chain(scoped).collect()
+    format_lang::paths(expr).into_iter().map(|s| ("", s)).chain(scoped).map(|(scope, segs)| Place { scope, segs, counted: false }).collect()
 }
 
 /// The classes the names read at the elements of a set are looked up in: those the relation
@@ -464,14 +536,14 @@ pub(crate) fn bind_in(prj: &Project, classes: &[ObjectClass], text: &str, keep: 
     if text.trim().is_empty() {
         return Ok(FormatDef::default());
     }
-    let expr = parse(text).map_err(|e| describe(text, &e))?;
+    let parsed = Parsed::new(text).map_err(|e| describe(text, &e))?;
     let mut bindings: Vec<Binding> = Vec::new();
     let mut add = |b: Binding| {
         if !bindings.contains(&b) {
             bindings.push(b);
         }
     };
-    for (scope, segs) in places(&expr) {
+    for Place { scope, segs, .. } in parsed.places() {
         let last_end = segs[segs.len() - 1].span.end;
         if let Some(b) = keep.iter().find(|b| b.end == last_end && segs.iter().any(|s| s.span.start == b.start)) {
             add(*b);
@@ -547,10 +619,10 @@ fn names_key(text: &str, key: &str) -> bool {
 /// where the format reads it: the text parses, the place is a whole path (or the tail of one
 /// after its hops), and the names, looked up the way a read finds them, give the id.
 fn fits(prj: &Project, classes: &[ObjectClass], f: &FormatDef, id: PropId) -> bool {
-    let Ok(expr) = parse(&f.text) else { return false };
-    let paths = places(&expr);
+    let Ok(parsed) = Parsed::new(&f.text) else { return false };
+    let paths = parsed.places();
     f.bindings.iter().filter(|b| b.id == id).all(|b| {
-        paths.iter().any(|(scope, segs)| {
+        paths.iter().any(|Place { scope, segs, .. }| {
             let Some(classes) = scope_classes(scope, classes) else { return false };
             let Some(k) = segs.iter().position(|s| s.span.start == b.start) else { return false };
             if segs[segs.len() - 1].span.end != b.end {
@@ -702,6 +774,9 @@ fn failed(message: String) -> Computed {
 /// Evaluates the format of a definition for an object: `key` is the value key of the
 /// property at `obj` (the one the format belongs to).
 pub fn compute(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Computed {
+    if d.is_list() {
+        return lists::compute(prj, obj, d, key);
+    }
     match program(&d.format.text, &d.format.bindings) {
         Ok(p) => run(prj, None, obj, None, Some(key), &p, &d.format.bindings),
         Err(e) => failed(describe(&d.format.text, &e)),
@@ -712,7 +787,12 @@ pub fn compute(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Computed 
 /// some and no value of its own wins over it. Every reader but a drawing takes the plain text.
 pub fn parts(prj: &Project, obj: &Object, key: &str) -> Option<format_lang::Rich> {
     let d = properties::def(prj, key).filter(|d| !d.format.is_empty())?;
-    if !program(&d.format.text, &d.format.bindings).is_ok_and(|p| p.gives_parts()) || properties::block_own(prj, obj, d, key).is_some() {
+    let list = lists::list_of(d);
+    let text = match &list {
+        Some(l) => &l.part(lists::entry_of(d, l, key)?.1)?.text,
+        None => &d.format.text,
+    };
+    if !program(text, &d.format.bindings).is_ok_and(|p| p.gives_parts()) || properties::block_own(prj, obj, d, key).is_some() {
         return None;
     }
     match compute(prj, obj, d, key).value {
@@ -734,6 +814,9 @@ pub fn evaluate_text(prj: &Project, obj: &Object, text: &str) -> Result<Computed
 
 /// [`evaluate_text`] with the properties of derived objects.
 pub fn evaluate_text_in(prj: &Project, derived: Option<&dyn Derived>, obj: &Object, text: &str) -> Result<Computed, FormatError> {
+    if format_lang::is_list(text) {
+        return lists::listing(prj, obj, text);
+    }
     let program = program(text, &[])?;
     Ok(run(prj, derived, obj, None, None, &program, &[]))
 }
@@ -749,17 +832,31 @@ pub fn evaluate_at(prj: &Project, obj: &Object, element: &Node, text: &str) -> R
 pub fn elements(prj: &Project, obj: &Object, text: &str) -> Result<Vec<Node>, String> {
     let expr = parse(text).map_err(|e| describe(text, &e))?;
     let (_guard, budget) = enter(None, format_lang::depth(&expr))?;
-    let mut reader = Reader { prj, obj, at: None, derived: None, bindings: &[], reads: Vec::new(), deps: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new(), linking: false };
+    let mut reader = Reader::new(prj, obj, &[]);
     let found = format_lang::members(&expr, &mut reader, budget)?.ok_or_else(|| tr_fmt!("{} does not lead to a set of objects", text))?;
     Ok(found.iter().filter_map(|e| reader.nodes.get(e.0 as usize).cloned()).collect())
 }
 
 fn run(prj: &Project, derived: Option<&dyn Derived>, obj: &Object, at: Option<&Node>, key: Option<&str>, program: &Program, bindings: &[Binding]) -> Computed {
+    run_with(key, program, Reader { at, derived, ..Reader::new(prj, obj, bindings) })
+}
+
+/// [`run`] for an expression of a list, with what its `each` stand at.
+fn run_counted(prj: &Project, obj: &Object, key: Option<&str>, program: &Program, bindings: &[Binding], counted: &[(usize, Node)]) -> Computed {
+    run_with(key, program, Reader { counted, ..Reader::new(prj, obj, bindings) })
+}
+
+/// The places of an expression of a list that name an `each`, with what that stands at.
+fn at_counted(clause: &format_lang::Clause, nodes: &[Node]) -> Vec<(usize, Node)> {
+    clause.counted.iter().filter_map(|(at, level)| Some((*at, nodes.get(*level)?.clone()))).collect()
+}
+
+fn run_with(key: Option<&str>, program: &Program, mut reader: Reader<'_>) -> Computed {
+    let obj = reader.obj;
     let (_guard, budget) = match enter(key.map(|k| (obj, k)), program.depth()) {
         Ok(g) => g,
         Err(message) => return failed(message),
     };
-    let mut reader = Reader { prj, obj, at, derived, bindings, reads: Vec::new(), deps: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new(), linking: false };
     let outcome = program.run(&mut reader, budget);
     let mut value = outcome.value;
     // A nested evaluation runs out of what is left of the whole budget: say so in its terms.
@@ -844,9 +941,15 @@ pub struct Reader<'a> {
     pub handles: HashMap<String, u32>,
     /// The names asked for are the target of a link ([`Resolve::linking`]).
     pub linking: bool,
+    /// Where a path begins with the name of what a list counts (the byte), and what that is.
+    pub counted: &'a [(usize, Node)],
 }
 
 impl<'a> Reader<'a> {
+    pub fn new(prj: &'a Project, obj: &'a Object, bindings: &'a [Binding]) -> Reader<'a> {
+        Reader { prj, obj, at: None, derived: None, bindings, reads: Vec::new(), deps: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new(), linking: false, counted: &[] }
+    }
+
     fn note(&mut self, read: Read) {
         if !self.reads.contains(&read) {
             self.reads.push(read);
@@ -1063,6 +1166,16 @@ impl<'a> Reader<'a> {
             Some(b) => Some(b?),
             None => None,
         };
+        if let Some((_, at)) = steps.first().and_then(|s| self.counted.iter().find(|(start, _)| *start == s.start)) {
+            if let Some(index) = &steps[0].index {
+                return Err(ResolveError::Message(tr_fmt!("{} is not a position in {}", index.text(), steps[0].name)));
+            }
+            return match &steps[1..] {
+                [] if relations => Ok(Found::Nodes(vec![at.clone()])),
+                [] => Ok(Found::Value(self.label(at))),
+                rest => self.walk(at, rest, 1, bound, relations),
+            };
+        }
         if let Some(at) = self.at.filter(|_| from.is_none()) {
             match self.walk(at, steps, 0, bound, relations) {
                 Err(ResolveError::Unknown) => {}
@@ -1149,6 +1262,11 @@ fn label(prj: &Project, node: &Node) -> Value {
             let name = path::pin_value(prj, *symbol, *pin, "name").map(|v| v.to_text()).unwrap_or_default();
             let name = if name.is_empty() { (pin + 1).to_string() } else { name };
             Value::Text(if tag.is_empty() { name } else { format!("{tag}:{name}") })
+        }
+        Node::Channel { symbol, channel } => {
+            let tag = properties::find_symbol(prj, *symbol).map(|(_, s)| s.tag.clone()).unwrap_or_default();
+            let name = path::element_value(prj, node, "name").map(|v| v.to_text()).filter(|n| !n.is_empty()).unwrap_or_else(|| (channel + 1).to_string());
+            Value::Text(format!("{tag}:{name}"))
         }
     }
 }

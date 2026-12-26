@@ -231,7 +231,7 @@ fn find_properties(prj: &Project, q: &Query, out: &mut Vec<Hit>) {
         }
         for obj in path::objects(prj, class) {
             for d in &class_defs {
-                for key in d.value_keys() {
+                for key in properties::keys_at(prj, &obj, d) {
                     let text = properties::display(prj, &obj, &key);
                     let hit = match &compare {
                         Some(c) => Path::parse(&key).and_then(|p| path::resolve_with_unit(prj, &obj, &p)).and_then(|(v, u)| c.matches(&v, u)).unwrap_or(false),

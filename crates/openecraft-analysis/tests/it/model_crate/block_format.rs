@@ -931,7 +931,7 @@ fn a_format_with_sets_is_checked_and_its_cost_grows_with_the_project() {
     let unknown = check(&prj, ObjectClass::Device, "count(connection_pointz)");
     assert_eq!(unknown.errors.len(), 1, "{:?}", unknown.errors);
     // A set weighs by the largest one of the project.
-    let (small, big) = (SetSizes { functions: 1, connection_points: 1, target: 1, device_parts: 1 }, SetSizes::of(&prj));
+    let (small, big) = (SetSizes { functions: 1, connection_points: 1, target: 1, device_parts: 1, channels: 1 }, SetSizes::of(&prj));
     assert!(big.connection_points >= 6 && big.functions >= 1, "{big:?}");
     let program = program("sum(connection_points.target.cross_section)", &[]).unwrap();
     assert!(estimate_sets(&program, &big) > estimate_sets(&program, &small));
@@ -1035,7 +1035,7 @@ fn pin_symbol(node: &path::Node) -> u64 {
 }
 
 fn reader<'a>(prj: &'a Project, obj: &'a Object) -> Reader<'a> {
-    Reader { prj, obj, at: None, derived: None, bindings: &[], reads: Vec::new(), deps: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new(), linking: false }
+    Reader::new(prj, obj, &[])
 }
 
 #[test]

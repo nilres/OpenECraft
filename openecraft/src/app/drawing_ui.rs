@@ -903,9 +903,10 @@ impl App {
         let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some() || s.own(&self.session.prj, openecraft_core::references::DISPLAY_PROPERTY).is_some();
         let before = s.clone();
         let mut drawn = before.clone();
-        let (mut steps, mut click) = (Vec::new(), None);
+        let (mut steps, mut click, mut list_error) = (Vec::new(), None, None);
         egui::CollapsingHeader::new(tr("Property placement")).id_salt("placement").default_open(open).show(ui, |ui| {
             let added = super::properties_ui::key_picker(ui, &self.session.prj, &classes, false, tr("➕ Place property"));
+            let whole_list = super::properties_ui::whole_list_row(ui, &props::lists_at(&self.session.prj, pi, &before));
             let s = &mut drawn;
             ui.horizontal(|ui| {
                 if s.tag_offset.is_some() {
@@ -977,6 +978,12 @@ impl App {
                 props::add(&symbols, s, &k);
                 click = Some("add_placed_property");
             }
+            if let Some((key, distance)) = &whole_list {
+                match props::place_list(&self.session.prj, pi, s, key, &[], *distance) {
+                    Ok(_) => click = Some("place_list_property"),
+                    Err(e) => list_error = Some(e),
+                }
+            }
             let (apply_scheme, save_scheme) = scheme_row(ui, &self.plugins, s, &current, &schemes);
             let make_default = default_button(ui, &self.plugins, s);
             let mut drop_scheme = None;
@@ -1018,6 +1025,9 @@ impl App {
             });
         }
         self.drawing_steps(&ctx, steps);
+        if let Some(e) = list_error {
+            self.notify_error(&ctx, e);
+        }
     }
 
     // ------------------------------------------------------------------ navigators

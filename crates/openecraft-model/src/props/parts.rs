@@ -200,7 +200,7 @@ pub fn element(node: &path::Node) -> Option<String> {
     use properties::Object;
     match node {
         path::Node::Object(Object::Page(id)) => Some(format!("page:{id}")),
-        path::Node::Object(Object::Function(id)) | path::Node::Pin { symbol: id, .. } => Some(format!("function:{id}")),
+        path::Node::Object(Object::Function(id)) | path::Node::Pin { symbol: id, .. } | path::Node::Channel { symbol: id, .. } => Some(format!("function:{id}")),
         path::Node::Object(Object::Device(tag)) | path::Node::PartReference { device: tag, .. } => Some(format!("device:{tag}")),
         path::Node::Object(_) => None,
     }
