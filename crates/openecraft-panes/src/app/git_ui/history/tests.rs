@@ -199,6 +199,10 @@ fn the_history_comes_in_parts_and_is_cancelled() {
     // Nothing is read again while nothing changed.
     follow(&mut h);
     assert!(queue.lock().unwrap().is_empty());
+    // A merge under way brings lines without another commit checked out.
+    let merging = Status { under_way: Some(UnderWay::Merge), ..status.clone() };
+    h.follow(&file, Some(&merging), None, &runner, &prj);
+    assert_eq!(queue.lock().unwrap().drain(..).count(), 1);
 
     h.choose(Subject::Page(prj.pages[1].id));
     follow(&mut h);

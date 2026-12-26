@@ -2,7 +2,7 @@
 //! store::journal_history`): the first one that has the line, on whatever branch it was made and wherever the project
 //! folder was then. Only reads what is on this computer: nothing is fetched, and git runs no other program for it.
 
-use crate::repo::{commit_of, filtered, git_command, git_path, offline, rev_parse};
+use crate::repo::{commit_of, filtered, git, git_command, git_path, offline};
 use crate::run::piped;
 use crate::status::old_folder;
 use openecraft_core::object_history::line_key;
@@ -72,7 +72,10 @@ pub fn origins(dir: &Path, entry: &str, wanted: &[Wanted], found: &mut dyn FnMut
         }
         let Some((commits, mut versions)) = versions(dir, &heads, cancelled)? else { return Ok(()) };
         // Also the folder it was in until a move that is not committed yet.
-        let now = old_folder(dir, &heads[0], entry)?.into_iter().chain([rev_parse(dir, "--show-prefix")?]);
+        let prefix = git(dir, &["rev-parse", "--show-prefix"], None)?;
+        // Its name can start with a space.
+        let prefix = String::from_utf8_lossy(&prefix).trim_end_matches(['\r', '\n']).to_string();
+        let now = old_folder(dir, &heads[0], entry)?.into_iter().chain([prefix]);
         let places = places(&versions, &commits, now.collect());
         versions.retain(|v| places.contains(&v.place));
         let mut by_segment: HashMap<&str, Vec<&Version>> = HashMap::new();

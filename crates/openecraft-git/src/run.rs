@@ -121,6 +121,9 @@ fn name() -> String {
 /// said so, and it was stopped.
 pub(crate) fn piped(mut git: Command, name: &str, cancelled: &dyn Fn() -> bool) -> Result<Option<Vec<u8>>, String> {
     let cannot = |e: std::io::Error| tr_fmt!("Cannot run git: {}", io_error(&e));
+    // A group of its own, which `stop` ends.
+    #[cfg(unix)]
+    std::os::unix::process::CommandExt::process_group(&mut git, 0);
     let mut child = git.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().map_err(cannot)?;
     let read = |pipe: Option<Box<dyn Read + Send>>| {
         std::thread::spawn(move || {

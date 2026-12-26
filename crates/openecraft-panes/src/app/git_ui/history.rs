@@ -13,7 +13,7 @@ use openecraft_core::object_history::{about, About, Change, Entry, Names, Subjec
 use openecraft_core::store::journal_history::check;
 use openecraft_core::store::layout;
 use openecraft_git::history::{origins, Commit, Origin, Wanted};
-use openecraft_git::status::Status;
+use openecraft_git::status::{Status, UnderWay};
 use openecraft_i18n::{lang, tr, tr_fmt, translation};
 use openecraft_jobs::{Ctx, Handle, Outcome, Runner};
 use openecraft_session::conflicts::kind_title;
@@ -29,8 +29,9 @@ enum Part {
     Origins(Vec<(usize, Origin)>),
 }
 
-/// The commit checked out and the state of the files ([`super::GitUi::written`]) the lines were read for.
-type ReadFor = (Option<String>, Option<u64>);
+/// The commit checked out, what is under way (a merge brings the lines of the other branch) and the state of the files
+/// ([`super::GitUi::written`]) the lines were read for.
+type ReadFor = (Option<String>, Option<UnderWay>, Option<u64>);
 
 #[derive(Default)]
 pub(super) struct HistoryUi {
@@ -140,7 +141,7 @@ impl HistoryUi {
 
     /// Takes what the job gave, and reads the lines again when the files or the commit are others.
     fn follow(&mut self, file: &Path, status: Option<&Status>, written: Option<u64>, runner: &Runner, prj: &Project) {
-        let now = (status.and_then(|status| status.commit.clone()), written);
+        let now = (status.and_then(|status| status.commit.clone()), status.and_then(|status| status.under_way), written);
         if let Some(subject) = self.subject.filter(|_| self.read_for.as_ref() != Some(&now)) {
             self.cancel();
             (self.read_for, self.in_git, self.error) = (Some(now), status.is_some(), None);

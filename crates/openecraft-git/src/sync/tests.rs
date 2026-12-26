@@ -215,7 +215,7 @@ fn a_hook_of_the_repository_is_asked_about_first() {
 /// A file the user had changed before the merge is not of it: it is no reason to keep the merge, and it stays.
 #[test]
 fn a_merge_is_taken_back_beside_a_file_of_the_user() {
-    let Some((repo, entry)) = repo("sync-beside") else { return };
+    let Some((repo, entry)) = repo("sync-beside-file") else { return };
     let dir = repo.folder();
     repo.write("notes.txt", "1");
     repo.commit("notes");
@@ -326,7 +326,7 @@ impl Shared {
     fn new(name: &str) -> Option<Shared> {
         let (repo, entry) = repo(name)?;
         for (from, to) in [(".", "shared.git"), ("shared.git", "mine"), ("shared.git", "colleague")] {
-            let mut args = vec!["clone", "-q", "--branch", "start"];
+            let mut args = vec!["clone", "-q", "-c", "core.autocrlf=false", "--branch", "start"];
             if to == "shared.git" {
                 args.push("--bare");
             }
@@ -600,4 +600,11 @@ fn an_ignored_file_is_kept_from_a_merge_too() {
     let ready = prepared(&dir, &entry);
     assert!(merged(&dir, &entry, &ready, &|| false).unwrap_err().contains("Notes.txt"));
     assert_eq!(std::fs::read_to_string(dir.join("Notes.txt")).unwrap(), "mine");
+}
+
+#[test]
+fn two_repositories_of_one_name_have_a_folder_each() {
+    let (Some(one), Some(two)) = (Repo::new("same"), Repo::new("same")) else { return };
+    drop(two);
+    assert!(one.folder().is_dir());
 }

@@ -108,6 +108,14 @@ fn a_copy_of_a_project_starts_with_its_own_commit() {
 }
 
 #[test]
+fn a_folder_whose_name_starts_with_a_space_has_its_commits() {
+    let Some(repo) = Repo::new("origins-space") else { return };
+    repo.append(" plant", SEGMENT, &["one"]);
+    repo.commit("first");
+    assert_eq!(titles(&repo.0.join(" plant"), SEGMENT, &["one"]), ["first"]);
+}
+
+#[test]
 fn a_segment_rewritten_or_removed_is_read_as_each_commit_has_it() {
     let Some(repo) = Repo::new("origins-rewritten") else { return };
     let file = repo.folder().join(DIR).join(SEGMENT);
