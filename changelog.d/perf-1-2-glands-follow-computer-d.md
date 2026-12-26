@@ -1,0 +1,1 @@
+- **Faster edits in large projects with cabinets and cables:** placing, deleting, moving or renaming a symbol beside the cables no longer searches the cable glands of the whole project.

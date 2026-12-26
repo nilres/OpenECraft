@@ -176,3 +176,221 @@ fn a_device_on_the_roof_of_the_room_is_above_a_hanging_cabinet() {
     prj.layout.enclosures[ri].items.push(it);
     assert_eq!(height_of(&prj, "-X99"), Some(prj.layout.enclosures[ri].height));
 }
+
+/// The pages of `now` that are others than in `before`.
+fn edited(before: &Project, now: &Project) -> Vec<u64> {
+    before.pages.iter().zip(&now.pages).filter(|(a, b)| a != b).map(|(a, _)| a.id).collect()
+}
+
+/// The glands the cables of `prj` need, whatever glands it has: number, size and faces of all of them, placed anew.
+fn glands_needed(prj: &Project) -> (Vec<(usize, String, Face)>, Vec<Unplaced>) {
+    let mut bare = prj.clone();
+    let numbers: Vec<Vec<u64>> = (0..bare.layout.enclosures.len()).map(|k| accessories(&bare, k, "Cable gland").iter().map(|g| g.id).collect()).collect();
+    for (e, ids) in bare.layout.enclosures.iter_mut().zip(numbers) {
+        e.items.retain(|i| !ids.contains(&i.id));
+    }
+    let out = add_missing(&mut bare);
+    let mut placed: Vec<_> = bare.layout.enclosures.iter().enumerate().flat_map(|(k, e)| e.items.iter().filter(|i| out.added.contains(&i.id)).map(move |i| (k, i.part.to_string(), i.face))).collect();
+    placed.sort_by_key(|g| format!("{g:?}"));
+    (placed, out.unplaced)
+}
+
+/// Random edits, each compared with the whole search: where the pages tell that no core is concerned the cables need the
+/// glands they needed, else the same glands are added. Gives how many edits the pages alone decided, and how many changed
+/// what the cables need.
+fn compare_edits(mut prj: Project, rounds: usize, seed: u64) -> (usize, usize) {
+    let mut state = seed;
+    let mut below = |n: usize| {
+        state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        ((state >> 33) % n.max(1) as u64) as usize
+    };
+    prj.sync_device_ids();
+    add_missing(&mut prj);
+    assert!(!glands_needed(&prj).0.is_empty(), "no cable needs a gland");
+    let (mut decided, mut changed) = (0, 0);
+    let mut undo: Vec<Project> = Vec::new();
+    let start = prj.clone();
+    for round in 0..rounds {
+        // First a whole cable cut, one page after the other, each in the whole project; from it again before the edits have
+        // cut all its cables.
+        let first = round < 10;
+        if first || round % 25 == 0 {
+            prj = start.clone();
+            undo.clear();
+        }
+        let before = prj.clone();
+        let pages: Vec<usize> = (0..prj.pages.len()).filter(|&i| !prj.pages[i].symbols.is_empty() && !prj.pages[i].wires.is_empty()).collect();
+        // Every other edit on a page with a cable, on one of its devices or wires where there is one.
+        let cabled: Vec<usize> = pages.iter().copied().filter(|&i| prj.pages[i].wires.iter().any(|w| !w.cable.is_empty())).collect();
+        let near = round % 2 == 0 && !cabled.is_empty();
+        let page = if first && !cabled.is_empty() { cabled[round / 2 % cabled.len()] } else if near { cabled[below(cabled.len())] } else { pages[below(pages.len())] };
+        let tags: Vec<String> = prj.names.keys().cloned().collect();
+        let cables: Vec<String> = prj.cables.iter().map(|c| c.tag.clone()).chain([String::new()]).collect();
+        let (sym, wire) = (below(prj.pages[page].symbols.len()), below(prj.pages[page].wires.len()));
+        let (tag, cable) = (tags[below(tags.len())].clone(), cables[below(cables.len())].clone());
+        let edit = if first { 11 + round % 2 } else { below(13) };
+        match edit {
+            0 => prj.pages[page].symbols[sym].set_tag(format!("-Z{round}")),
+            1 => prj.pages[page].symbols[sym].set_tag(tag),
+            2 | 3 => {
+                let mut s = prj.pages[page].symbols[sym].clone();
+                s.id = prj.new_id();
+                s.set_tag(if edit == 2 { format!("-Y{round}") } else { tag });
+                s.pos.x += 4.0 * below(3) as f32;
+                prj.pages[page].symbols.push(s);
+            }
+            4 => _ = prj.pages[page].symbols.remove(sym),
+            5 | 6 => {
+                let by = p(4.0 * below(30) as f32 - 60.0, 0.0);
+                let pg = &mut prj.pages[page];
+                let from = pg.symbols[sym].pos;
+                pg.symbols[sym].pos = from + by;
+                // With the wires at it, as the editor drags it, or without.
+                if edit == 6 {
+                    for w in &mut pg.wires {
+                        for q in [&mut w.a, &mut w.b] {
+                            if (q.x - from.x).abs() < 12.0 && (q.y - from.y).abs() < 12.0 {
+                                *q = *q + by;
+                            }
+                        }
+                    }
+                }
+            }
+            7 => _ = prj.pages[page].wires.remove(wire),
+            8 => prj.pages[page].wires[wire].set_cable(cable),
+            // The whole cable off its wires, or its wires deleted.
+            11 | 12 => {
+                let from = prj.pages[page].wires.iter().find(|w| !w.cable.is_empty()).map(|w| w.cable.to_string());
+                let of_it = |w: &openecraft_core::model::Wire| Some(w.cable.as_str()) == from.as_deref();
+                if edit == 11 {
+                    prj.pages[page].wires.iter_mut().filter(|w| of_it(w)).for_each(|w| w.set_cable(""));
+                } else {
+                    prj.pages[page].wires.retain(|w| !of_it(w));
+                }
+            }
+            9 => {
+                // A device into another enclosure, or out of all of them.
+                let from = below(prj.layout.enclosures.len());
+                let devices: Vec<usize> = prj.layout.enclosures[from].items.iter().enumerate().filter(|(_, i)| i.kind == panel::ItemKind::Device).map(|(i, _)| i).collect();
+                if let Some(&i) = devices.get(below(devices.len())) {
+                    let item = prj.layout.enclosures[from].items.remove(i);
+                    let to = below(prj.layout.enclosures.len() + 1);
+                    if let Some(e) = prj.layout.enclosures.get_mut(to) {
+                        e.items.push(item);
+                    }
+                }
+            }
+            _ => {
+                if let Some(back) = undo.pop() {
+                    prj = back;
+                }
+            }
+        }
+        let ids = edited(&before, &prj);
+        prj.sync_device_ids();
+        // What the callers name pages for: no device row changed.
+        let named = (prj.devices == before.devices && prj.parts == before.parts).then_some(ids.as_slice());
+        let mut whole = prj.clone();
+        let all = add_missing(&mut whole);
+        let built = netlist::built();
+        let quick = follow(&mut prj, &before, named);
+        let searched = netlist::built() > built;
+        let (need, needed) = (glands_needed(&prj), glands_needed(&before));
+        changed += usize::from(need != needed);
+        if searched {
+            assert_eq!((&quick, &prj.layout), (&all, &whole.layout), "round {round}, edit {edit}");
+        } else if before.layout == prj.layout {
+            decided += usize::from(!ids.is_empty());
+            assert_eq!(need, needed, "round {round}, edit {edit} on page {}: the pages did not tell", before.pages[page].name);
+            assert_eq!(whole.layout, prj.layout, "round {round}, edit {edit}: a gland is missing");
+        }
+        // The next edit starts from what the cables need.
+        prj = whole;
+        if edit != 10 {
+            undo.push(before);
+        }
+    }
+    (decided, changed)
+}
+
+/// The demo with a cable on the potential of its control circuit: a core that runs over pages.
+fn with_a_core_on_a_potential() -> Project {
+    let mut prj = openecraft_core::sample::demo_project();
+    split(&mut prj);
+    let page = prj.pages.iter().position(|p| p.name == "3").unwrap();
+    prj.pages[page].wires.iter_mut().take(3).for_each(|w| w.set_cable("-W2"));
+    openecraft_core::line::sync(&mut prj);
+    prj
+}
+
+#[test]
+fn random_edits_of_the_demo_give_the_glands_of_the_whole_search() {
+    let mut demo = openecraft_core::sample::demo_project();
+    split(&mut demo);
+    let (decided, changed) = compare_edits(demo, 250, 1);
+    assert!(decided > 10 && changed > 0, "{decided} decided, {changed} changed");
+}
+
+#[test]
+fn random_edits_beside_a_core_on_a_potential_give_the_glands_of_the_whole_search() {
+    let (decided, changed) = compare_edits(with_a_core_on_a_potential(), 250, 2);
+    assert!(decided > 10 && changed > 0, "{decided} decided, {changed} changed");
+}
+
+/// An example project by its key.
+fn example(key: &str) -> Project {
+    (openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == key).unwrap().build)()
+}
+
+#[test]
+fn random_edits_of_a_cabinet_line_up_give_the_glands_of_the_whole_search() {
+    let (decided, changed) = compare_edits(example("cabinet_lineup"), 150, 3);
+    assert!(decided > 10 && changed > 0, "{decided} decided, {changed} changed");
+}
+
+#[test]
+fn random_edits_of_an_electrical_room_give_the_glands_of_the_whole_search() {
+    let (decided, changed) = compare_edits(example("electrical_room"), 150, 4);
+    assert!(decided > 10 && changed > 0, "{decided} decided, {changed} changed");
+}
+
+#[test]
+fn random_edits_of_a_scale_project_give_the_glands_of_the_whole_search() {
+    let (decided, changed) = compare_edits(openecraft_core::sample::scale_project(100), 150, 5);
+    assert!(decided > 10 && changed > 0, "{decided} decided, {changed} changed");
+}
+
+/// A device beside the cables renamed, placed, moved and deleted builds no netlist, and neither does anything without an
+/// enclosure; a device of the cable renamed does.
+#[test]
+fn an_edit_beside_the_cables_builds_no_netlist() {
+    let mut prj = openecraft_core::sample::scale_project(100);
+    prj.sync_device_ids();
+    let built = |prj: &Project, page: usize, edit: &dyn Fn(&mut Project)| {
+        let mut now = prj.clone();
+        edit(&mut now);
+        now.sync_device_ids();
+        let before = netlist::built();
+        follow(&mut now, prj, Some(&[prj.pages[page].id]));
+        netlist::built() - before
+    };
+    // The first symbol of every kind of page: a potential on some, a device on others.
+    for page in prj.pages.len() - 8..prj.pages.len() {
+        assert_eq!(built(&prj, page, &|now| now.pages[page].symbols[0].set_tag("-Z1")), 0, "renamed on page {}", prj.pages[page].name);
+        assert_eq!(built(&prj, page, &|now| now.pages[page].symbols[0].pos.x += 2.0), 0, "moved");
+        assert_eq!(built(&prj, page, &|now| _ = now.pages[page].symbols.remove(0)), 0, "deleted");
+        assert_eq!(built(&prj, page, &|now| {
+            let id = now.new_id();
+            let mut s = now.pages[page].symbols[0].clone();
+            (s.id, s.pos.x) = (id, s.pos.x + 2.0);
+            s.set_tag("-Z2");
+            now.pages[page].symbols.push(s);
+        }), 0, "placed");
+    }
+    let page = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == "-M1") && pg.wires.iter().any(|w| !w.cable.is_empty())).unwrap();
+    let motor = prj.pages[page].symbols.iter().position(|s| s.tag == "-M1").unwrap();
+    let renamed = |now: &mut Project| now.pages[page].symbols[motor].set_tag("-M9");
+    assert!(built(&prj, page, &renamed) > 0, "the motor of the cable");
+    prj.layout.enclosures.clear();
+    assert_eq!(built(&prj, page, &renamed), 0, "no enclosure to leave");
+}

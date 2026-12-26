@@ -212,6 +212,8 @@ Downloading {}…	{} letöltése…
 Drag to turn the model	Húzással forgathatja a modellt
 Drawing	Rajz
 Drawings	Rajzok
+Drive	Hajtás
+Drives	Hajtások
 EMC clearance	EMC-távolság
 EPLAN macro	EPLAN makró
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	Az EPLAN, a TIA Portal és más nevek a tulajdonosaik védjegyei. Az OpenECraft független projekt.
@@ -396,6 +398,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	Fényáram
 MTTFd (years)	MTTFd (év)
 Machine	Gép
+Macro	Makró
 Macro name	Makrónév
 Macro of the library (default: its only macro)	A könyvtár makrója (alapértelmezés: egyetlen makrója)
 Main	Fő
@@ -717,6 +720,7 @@ Report blocks	Kimutatásblokkok
 Report data and visual inspection	Jegyzőkönyvadatok és szemrevételezés
 Report: {}	Kimutatás: {}
 Reports	Kimutatások
+Representation types	Ábrázolástípusok
 Represented by	Képviseli
 Required	Előírt
 Required illuminance	Előírt megvilágítás
@@ -919,6 +923,7 @@ Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
 Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown language: {}	Ismeretlen nyelv: {}
+Unknown macro	Ismeretlen makró
 Unknown macro box	Ismeretlen makródoboz
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown node: {}	Ismeretlen csomópont: {}
