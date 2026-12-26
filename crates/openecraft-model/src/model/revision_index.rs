@@ -198,10 +198,13 @@ impl IndexScheme {
 impl Project {
     /// The stored numbering scheme of the revision index with the library ID `id`.
     pub fn revision_index_scheme_by_id(&self, id: &str) -> Option<&IndexScheme> {
-        if id.is_empty() {
-            return None;
-        }
-        self.revision_marking.index_schemes.iter().find(|s| !s.name.is_empty() && self.library_id(KIND, &s.name) == id)
+        let name = self.key_of_id(KIND, id)?;
+        self.library_revision_index_scheme(&name)
+    }
+
+    /// The item `name` of the kind, from the standard it resolves from.
+    pub fn library_revision_index_scheme(&self, name: &str) -> Option<&IndexScheme> {
+        self.resolve_with(KIND, name, |s| s.revision_index_scheme.iter().find(|x| !x.name.is_empty() && x.name == name))
     }
 
     /// The numbering scheme of the revision index the project uses; none (none chosen, one it no

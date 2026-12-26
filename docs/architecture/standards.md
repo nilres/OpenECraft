@@ -28,7 +28,8 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
   other than General (its items are the files `library/<standard>/<kind>/` of a project folder, each with a hidden ID in
   `Standards::ids`) holds plot frames, title blocks, report forms,
   report schemes (key `<report>/<name>`), report definitions, 3D macros, page templates, the plot style table, global
-  replacement tables, labeling schemes, import schemes, export profiles and numbering schemes so far
+  replacement tables, labeling schemes, import schemes, export profiles, numbering schemes, property arrangements, check
+  schemes, revision styles and the numbering schemes of the revision index
   (`standards::HELD`, made with `Library` and `Shelf` from the one table `held_kinds!`): every path reads them through `Project::resolve_with` and `Project::resolved_items`
   (`openecraft_model::model::standards`), the pinned standard while it is in the kind's list and has the key,
   else the first of the kind's list that has it, General last, and an edit of General's item a standard
@@ -39,6 +40,11 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
   them. The check `standards` lists only items the project uses (the plot frames and title blocks of its pages, the forms, schemes and definitions of its report pages and report blocks; the plot
   style table has one key and always comes from the first standard holding it) that come from further down: in the ACME-over-NFPA setup above the NFPA items nobody places, and the
   pinned ones, give no warning; macros and page templates are copied where they are used and are not listed.
+  The last four kinds are referred to by library ID: `Project::key_of_id` turns the ID of an item of any standard into its
+  key, which is resolved, and `Project::id_of_key` gives a reference General's ID while General has the item, so that it
+  outlives a standard taken off the list. The check settings are read with the scheme that applies (`Project::checks`) and
+  changed through `Project::check_settings_mut`, which refuses a scheme of another standard. The texts an arrangement
+  places are kept at the symbols, so the commands of the standards place them again (`props::reapply`).
   A pin holds for every use of its key, not yet per placed object. A change of the list or a removal from a
   standard that would leave a page without the plot frame, title block, report scheme or report definition it
   uses is refused, naming the pages; the commands answer with the items that change, their pages, which of these are

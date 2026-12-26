@@ -111,10 +111,10 @@ fn none_is_the_level_off_and_unknown_types_are_refused() {
     let mut h = History::new(&prj);
     let shown = go(&p, &mut h, &mut prj, "set_message_type", json!({ "code": "devices.3f9a1c", "type": "none" })).unwrap();
     assert_eq!(shown["types"], json!({}));
-    assert_eq!(prj.check_settings.level("devices.3f9a1c"), Some(Level::Off));
+    assert_eq!(prj.checks().level("devices.3f9a1c"), Some(Level::Off));
     let e = go(&p, &mut h, &mut prj, "set_message_type", json!({ "code": "devices.3f9a1c", "type": "sometimes" })).unwrap_err();
     assert_eq!(crate::kind_of(&e), crate::ErrorKind::NotFound);
     assert!(go(&p, &mut h, &mut prj, "set_message_type", json!({ "code": "Not a code", "type": "online" })).is_err());
     h.undo(&mut prj);
-    assert_eq!(prj.check_settings.level("devices.3f9a1c"), None, "one undo step");
+    assert_eq!(prj.checks().level("devices.3f9a1c"), None, "one undo step");
 }

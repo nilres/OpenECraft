@@ -494,7 +494,7 @@ fn marking_choice(prj: &openecraft_core::model::Project, ui: &mut egui::Ui) -> O
             if ui.selectable_label(style.is_empty(), tr("Built-in style")).clicked() && !style.is_empty() {
                 step = Some(Step::Style(String::new()));
             }
-            for s in prj.revision_marking.styles.iter().filter(|s| !s.name.is_empty()) {
+            for s in prj.resolved_items("revision_style", |s| s.revision_style.as_slice()).into_iter().filter(|s| !s.name.is_empty()) {
                 if ui.selectable_label(s.name == style, &s.name).clicked() && s.name != style {
                     step = Some(Step::Style(s.name.clone()));
                 }
@@ -531,7 +531,7 @@ fn marking_choice(prj: &openecraft_core::model::Project, ui: &mut egui::Ui) -> O
             if ui.selectable_label(chosen.is_empty(), tr("Built-in counting")).on_hover_text(tr("A, B, ... Z, AA or 01, 02, ...")).clicked() && !chosen.is_empty() {
                 step = Some(Step::IndexScheme(String::new()));
             }
-            for s in prj.revision_marking.index_schemes.iter().filter(|s| !s.name.is_empty() && s.check().is_ok()) {
+            for s in prj.resolved_items("revision_index_scheme", |s| s.revision_index_scheme.as_slice()).into_iter().filter(|s| !s.name.is_empty() && s.check().is_ok()) {
                 if ui.selectable_label(s.name == chosen, &s.name).clicked() && s.name != chosen {
                     step = Some(Step::IndexScheme(s.name.clone()));
                 }

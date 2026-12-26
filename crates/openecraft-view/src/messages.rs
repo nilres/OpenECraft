@@ -48,6 +48,7 @@ impl IssueRow {
 
 /// The rows of `issues` of `prj` in their order; `checks` gives the titles of the checks by name.
 pub fn issue_rows(prj: &Project, issues: &[Issue], checks: &HashMap<String, String>) -> Vec<IssueRow> {
+    let settings = prj.checks();
     issues
         .iter()
         .map(|i| {
@@ -60,7 +61,7 @@ pub fn issue_rows(prj: &Project, issues: &[Issue], checks: &HashMap<String, Stri
             };
             let check = checks.get(&i.check).cloned().unwrap_or_else(|| i.check.clone());
             let check = if check.is_empty() { i.code() } else { check };
-            IssueRow { issue: i.clone(), page, object, check, category: prj.check_settings.category(&i.check).to_string() }
+            IssueRow { issue: i.clone(), page, object, check, category: settings.category(&i.check).to_string() }
         })
         .collect()
 }

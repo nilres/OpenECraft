@@ -15,7 +15,7 @@ use std::collections::BTreeSet;
 
 /// The checks of `checks` with a kind of message set to prevent errors in the scheme `prj` uses; none when it sets none.
 pub fn guarding<'a>(checks: impl IntoIterator<Item = &'a Check>, prj: &Project) -> Vec<&'a Check> {
-    match prj.check_settings.active() {
+    match prj.checks().scheme {
         Some(scheme) if scheme.types.values().any(|t| *t == CheckType::Prevent) => checks.into_iter().filter(|c| scheme.prevents(&c.name)).collect(),
         _ => Vec::new(),
     }
@@ -26,15 +26,16 @@ pub fn guarding<'a>(checks: impl IntoIterator<Item = &'a Check>, prj: &Project) 
 /// accepted ones block nothing, nor does a step that changes the check settings themselves.
 pub fn prevented<'a>(checks: impl IntoIterator<Item = &'a Check>, before: &Project, after: &Project) -> Option<String> {
     let checks = guarding(checks, after);
-    if checks.is_empty() || before.check_settings != after.check_settings {
+    if checks.is_empty() || before.check_settings != after.check_settings || before.checks().scheme != after.checks().scheme {
         return None;
     }
     // shortcut: both projects run the guarding checks whole; ask the queries of 2.4 for what changed when an edit gets slow.
     // The 3D routing is not searched (the slowest part of an analysis): both sides take the same empty one, so it makes no new message.
     let found = |prj: &Project| -> Vec<Issue> {
         let an = QueryDb::default().analyse_kept(prj, &openecraft_core::routing3d::Routing::default());
+        let settings = prj.checks();
         let issues = run_checks(checks.iter().copied(), prj, &an);
-        issues.into_iter().filter(|i| !i.accepted && !is_failure(i) && prj.check_settings.check_type(&i.code()) == CheckType::Prevent).collect()
+        issues.into_iter().filter(|i| !i.accepted && !is_failure(i) && settings.check_type(&i.code()) == CheckType::Prevent).collect()
     };
     let new = found(after);
     if new.is_empty() {

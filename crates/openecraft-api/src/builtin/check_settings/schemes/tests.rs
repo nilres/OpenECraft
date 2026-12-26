@@ -29,7 +29,7 @@ fn a_scheme_switches_a_check_off_and_changes_a_severity_in_a_run() {
     assert_eq!(listed["scheme_id"], listed["schemes"][0]["id"], "the project names the scheme by its ID");
     assert!(run(&mut s, "use_check_scheme", json!({ "name": listed["scheme_id"] })).is_ok(), "an ID names it too");
     assert_eq!(listed["schemes"][0]["checks"]["devices"], json!({ "enabled": true, "severity": "error", "category": "Devices" }));
-    assert_eq!(s.project().unwrap().check_settings.category("devices"), "Devices");
+    assert_eq!(s.project().unwrap().checks().category("devices"), "Devices");
 
     run(&mut s, "set_check", json!({ "name": "devices", "enabled": false })).unwrap();
     assert!(!issues(&s).iter().any(|i| i.check == "devices"));
@@ -52,7 +52,7 @@ fn the_scheme_the_project_names_stays_after_a_save_and_reload() {
     run(&mut s, "set_check", json!({ "name": "devices", "enabled": false })).unwrap();
     let reloaded = Project::from_json(&s.project().unwrap().to_json()).unwrap();
     assert_eq!(reloaded.check_settings, s.project().unwrap().check_settings);
-    assert_eq!(reloaded.check_settings.active().map(|a| a.name.as_str()), Some("strict"));
+    assert_eq!(reloaded.checks().scheme.map(|a| a.name.as_str()), Some("strict"));
     assert!(!s.plugins.check(&reloaded, &Analysis::build(&reloaded)).iter().any(|i| i.check == "devices"));
 }
 
@@ -62,8 +62,7 @@ fn a_scheme_file_of_an_earlier_version_imports_into_a_scheme() {
     let code = issues(&s).into_iter().find(|i| i.check == "devices").unwrap().code();
     let old = json!({ "disabled": ["cables"], "levels": { code.clone(): "Info" } }).to_string();
     openecraft_core::checks::import_scheme(s.project_mut().unwrap(), "from file", &old).unwrap();
-    let cs = &s.project().unwrap().check_settings;
-    let scheme = cs.active().unwrap();
+    let scheme = s.project().unwrap().checks().scheme.unwrap();
     assert_eq!(scheme.name, "from file");
     assert_eq!(scheme.disabled(), ["cables"]);
     assert_eq!(scheme.levels.get(&code), Some(&openecraft_core::model::checks::Level::Info));
@@ -155,4 +154,39 @@ fn a_scheme_with_trades_is_written_in_the_newest_format() {
     let id = prj.check_settings.add(CheckScheme { name: "electrical".into(), ..CheckScheme::default() });
     prj.check_settings.schemes.iter_mut().find(|s| s.id == id).unwrap().trades = vec!["electrical".into()];
     assert_eq!(prj.file_format(), openecraft_core::model::NEWEST_FORMAT, "0.1.7 would drop the trades on a save");
+}
+
+#[test]
+fn the_chosen_scheme_follows_the_list_and_one_of_a_standard_is_not_edited() {
+    let mut s = with_findings();
+    run(&mut s, "define_check_scheme", json!({ "name": "strict" })).unwrap();
+    run(&mut s, "use_check_scheme", json!({ "name": "strict" })).unwrap();
+    let id = s.project().unwrap().check_settings.scheme_id.clone();
+    run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
+    run(&mut s, "copy_library_item", json!({ "kind": "check_scheme", "key": "strict", "standard": "acme" })).unwrap();
+    run(&mut s, "set_standards", json!({ "order": "" })).unwrap();
+    // The client's scheme leaves out the check of the devices.
+    let acme = s.project_mut().unwrap().standards.libraries.get_mut("acme").unwrap();
+    assert_eq!(acme.check_scheme[0].id, "", "the ID of a standard's item is kept beside it");
+    acme.check_scheme[0].change("devices", |e| e.enabled = false);
+    let devices = |s: &Session| issues(s).iter().any(|i| i.check == "devices");
+    assert!(devices(&s));
+    run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
+    assert!(!devices(&s), "the scheme of the first standard applies");
+    let listed = run(&mut s, "list_check_schemes", json!({})).unwrap();
+    assert_eq!((&listed["scheme"], &listed["scheme_id"], &listed["schemes"][0]["standard"]), (&json!("strict"), &json!(id), &json!("acme")));
+    // Every edit of it, that of the active scheme included, is refused and changes nothing.
+    let before = s.project().unwrap().clone();
+    for (command, args) in [
+        ("set_check", json!({ "name": "wires", "enabled": false })),
+        ("set_check_scheme_trades", json!({ "name": "strict", "trades": "fluid" })),
+        ("define_check_scheme", json!({ "name": "strict", "description": "x" })),
+        ("delete_check_scheme", json!({ "name": "strict" })),
+    ] {
+        let e = run(&mut s, command, args).unwrap_err();
+        assert!(e.contains("acme"), "{command}: {e}");
+    }
+    assert!(*s.project().unwrap() == before);
+    run(&mut s, "set_standards", json!({ "order": "" })).unwrap();
+    assert!(devices(&s) && s.project().unwrap().check_settings.scheme_id == id, "and back");
 }

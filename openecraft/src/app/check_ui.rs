@@ -43,7 +43,7 @@ impl App {
         let mut settings = self.session.prj.check_settings.clone();
         let s = &mut settings;
         // The checks switched off and the levels of the check scheme the project uses.
-        let (disabled, levels) = (s.disabled_checks(), s.message_levels());
+        let (disabled, levels) = (self.session.prj.checks().disabled_checks(), self.session.prj.checks().message_levels());
         let mut step = None;
         ui.scope(|ui| {
             openecraft_ui::ui_kit::toolbar(ui, |ui| {

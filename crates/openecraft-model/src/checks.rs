@@ -10,11 +10,11 @@ use crate::model::*;
 /// checks before running them ([`is_enabled`]).
 pub fn apply_settings(prj: &Project, issues: Vec<Issue>) -> Vec<Issue> {
     use crate::model::checks::Level;
-    let s = &prj.check_settings;
+    let (s, checks) = (&prj.check_settings, prj.checks());
     issues
         .into_iter()
         .filter_map(|mut i| {
-            match s.level(&i.code()) {
+            match checks.level(&i.code()) {
                 Some(Level::Off) => return None,
                 Some(Level::Error) => i.severity = Severity::Error,
                 Some(Level::Warning) => i.severity = Severity::Warning,
@@ -40,7 +40,7 @@ pub fn acceptance<'a>(settings: &'a crate::model::checks::CheckSettings, issue: 
 
 /// The check runs (not switched off in the project's check settings).
 pub fn is_enabled(prj: &Project, check: &str) -> bool {
-    prj.check_settings.is_enabled(check)
+    prj.checks().is_enabled(check)
 }
 
 /// Accepts a message as checked (or takes the acceptance back with `accept` false).
@@ -58,7 +58,7 @@ pub fn accept(prj: &mut Project, issue: &Issue, accept: bool, note: &str, user: 
 /// levels (the accepted messages belong to the project and stay out), the form every
 /// version reads.
 pub fn scheme_json(prj: &Project) -> String {
-    let s = &prj.check_settings;
+    let s = prj.checks();
     let scheme = crate::model::checks::CheckSettings { disabled: s.disabled_checks(), levels: s.message_levels(), ..Default::default() };
     serde_json::to_string_pretty(&scheme).unwrap_or_default()
 }
@@ -67,8 +67,9 @@ pub fn scheme_json(prj: &Project) -> String {
 /// project uses (made when it has none); the accepted messages of the project stay.
 pub fn apply_scheme(prj: &mut Project, json: &str) -> Result<(), String> {
     let scheme = scheme_file(json)?;
-    prj.check_settings.active_mut();
-    take_scheme(&mut prj.check_settings, scheme);
+    let s = prj.check_settings_mut()?;
+    s.active_mut();
+    take_scheme(s, scheme);
     Ok(())
 }
 
@@ -77,6 +78,7 @@ pub fn apply_scheme(prj: &mut Project, json: &str) -> Result<(), String> {
 /// lets the project use it.
 pub fn import_scheme(prj: &mut Project, name: &str, json: &str) -> Result<(), String> {
     let scheme = scheme_file(json)?;
+    prj.refuse_shadowed(crate::model::checks::KIND, name)?;
     let s = &mut prj.check_settings;
     s.upgrade();
     s.scheme_id = match s.schemes.iter().find(|x| x.name == name) {

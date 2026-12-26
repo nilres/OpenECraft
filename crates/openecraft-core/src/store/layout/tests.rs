@@ -2581,9 +2581,9 @@ fn the_check_settings_of_a_folder_of_layout_13_become_a_check_scheme_in_its_file
     let folder = ProjectFolder::open(&manifest).unwrap();
     let read = folder.load().unwrap().project;
     let cs = &read.check_settings;
-    assert_eq!((cs.active().unwrap().name.as_str(), cs.disabled_checks(), cs.level("devices.3f9a1c")), (crate::model::checks::OWN, vec!["cables".to_string()], Some(crate::model::checks::Level::Info)));
+    assert_eq!((read.checks().scheme.unwrap().name.as_str(), read.checks().disabled_checks(), read.checks().level("devices.3f9a1c")), (crate::model::checks::OWN, vec!["cables".to_string()], Some(crate::model::checks::Level::Info)));
     assert!(cs.disabled.is_empty() && cs.levels.is_empty());
-    assert!(!cs.is_enabled("cables"));
+    assert!(!read.checks().is_enabled("cables"));
     // Its next save writes the scheme as a library file and raises the layout.
     folder.save(&read).unwrap();
     let folder = ProjectFolder::open(&manifest).unwrap();
@@ -2618,9 +2618,9 @@ fn a_folder_that_named_its_check_scheme_by_its_name_opens_with_the_ids() {
     std::fs::write(dir.join(&file), serde_json::to_vec_pretty(&envelope).unwrap()).unwrap();
     let read = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
     let cs = &read.check_settings;
-    let active = cs.active().unwrap();
+    let active = read.checks().scheme.unwrap();
     assert_eq!((active.name.as_str(), active.id.as_str(), cs.scheme_id.as_str()), ("strict", envelope["id"].as_str().unwrap(), envelope["id"].as_str().unwrap()));
-    assert!(cs.scheme_name.is_empty() && !cs.is_enabled("cables"), "nothing is lost");
+    assert!(cs.scheme_name.is_empty() && !read.checks().is_enabled("cables"), "nothing is lost");
     let _ = std::fs::remove_dir_all(&base);
 }
 

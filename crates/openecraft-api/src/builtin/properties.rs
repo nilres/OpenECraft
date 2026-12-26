@@ -830,7 +830,7 @@ fn assign_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn scheme_json(prj: &Project, sc: &Scheme, used: usize) -> Value {
     let entries: Vec<Value> = sc.entries.iter().map(|e| json!({ "key": e.key, "dx": e.offset.x, "dy": e.offset.y, "size": e.size, "name": e.name, "settings": placement::settings_json(e) })).collect();
-    json!({ "id": props::scheme_id(prj, sc), "name": sc.name, "title": sc.title(), "builtin": sc.builtin, "entries": entries, "used": used, "pin_labels": sc.pin_labels, "contact_image": sc.contact_image })
+    json!({ "id": props::scheme_id(prj, sc), "name": sc.name, "title": sc.title(), "builtin": sc.builtin, "standard": if sc.builtin { None } else { prj.resolve(props::KIND, &sc.name).map(|r| r.standard) }, "entries": entries, "used": used, "pin_labels": sc.pin_labels, "contact_image": sc.contact_image })
 }
 
 fn list_unused_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
@@ -963,7 +963,7 @@ fn save_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let scheme = props::capture(&symbols, sym, a.req("name"));
     let name = scheme.name.clone();
     props::define_scheme(prj, scheme)?;
-    let sid = prj.library_id(props::KIND, &name);
+    let sid = props::id_of(prj, &name).unwrap_or_default();
     if let Some(sym) = prj.pages.iter_mut().filter(|p| p.symbols.iter().any(|x| x.id == id)).flat_map(|p| p.symbols.iter_mut()).find(|x| x.id == id) {
         sym.scheme = sid;
         props::forget_changes(sym);

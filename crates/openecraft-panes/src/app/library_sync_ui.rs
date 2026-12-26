@@ -129,8 +129,8 @@ impl SyncDialog {
     /// nothing chosen.
     pub fn take(&self, prj: &Project) -> Result<Option<(Project, Vec<Synced>)>, String> {
         let mut taken = library_sync::apply(prj, &self.ours, &self.theirs, &self.plan, |r| self.is_chosen(r))?;
-        if let Some((next, _)) = taken.as_ref().filter(|_| self.standard() != GENERAL) {
-            // Refused when an item a page uses would be gone, as the commands of the standards do.
+        if let Some((next, _)) = taken.as_mut().filter(|_| self.standard() != GENERAL) {
+            // Refused when an item a page uses would be gone, and symbols placed again, as the commands of the standards do.
             standards::sync_changes(prj, next)?;
         }
         if let (Some((next, _)), true) = (&mut taken, self.update_placements) {

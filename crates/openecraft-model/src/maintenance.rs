@@ -152,7 +152,8 @@ pub fn compress(prj: &mut Project, opts: &Opts) -> Plan {
 /// (`issues`: what those checks found). Messages of other checks (switched off, of a
 /// plugin that did not run) and of message levels switched off stay: they cannot be told.
 pub fn resolved_state(prj: &Project, issues: &[Issue], ran: &[String]) -> Vec<String> {
-    let off = |code: &str| prj.check_settings.level(code) == Some(crate::model::checks::Level::Off);
+    let checks = prj.checks();
+    let off = |code: &str| checks.level(code) == Some(crate::model::checks::Level::Off);
     crate::checks::stale_accepted(prj, issues)
         .into_iter()
         .filter(|a| {
