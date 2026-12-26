@@ -598,11 +598,9 @@ Drawing number	Numer rysunku
 Drill	Wiertło
 Drilling	Wiercenie
 Drilling and milling centre	Centrum wiertarsko-frezarskie
-Drive	Napęd
 Drive type	Rodzaj napędu
 Driven by	Napędzany przez
 Driven machine	Maszyna napędzana
-Drives	Napędy
 Drop-out time	Czas odpadania
 Duct and rail totals (stock bars)	Sumy kanałów i szyn (sztangi)
 Duct fill levels	Stopnie wypełnienia kanałów kablowych
@@ -1032,7 +1030,6 @@ Item number {} of function definition {} names {} connection points, the definit
 Item number {} of symbol {} does not fit the numbering scheme of symbols	Numer elementu {} symbolu {} nie pasuje do schematu numeracji symboli
 Item number {} of symbol {} names {} connection points, the symbol has {}	Numer elementu {} symbolu {} podaje {} punktów przyłączeniowych, symbol ma {}
 Item numbers of the project's symbols and function definitions	Numery elementów symboli i definicji funkcji projektu
-Items	Elementy
 Items from standards further down the list	Elementy z norm niżej na liście
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Dżul
@@ -1134,7 +1131,6 @@ MTTFd	MTTFd
 Machine (example identifiers)	Maszyna (przykładowe identyfikatory)
 Machine frame	Rama maszyny
 Machine number	Numer maszyny
-Macro	Makro
 Macro {} has no variant {}	Makro {} nie ma wariantu {}
 Magnetic sensor	Czujnik magnetyczny
 Magnetic trip current	Prąd wyzwalania elektromagnetycznego
@@ -1413,6 +1409,7 @@ Number of sheets	Liczba arkuszy
 Number of switch positions	Liczba położeń łącznika
 Number of symbols	Liczba symboli
 Number of undo steps	Liczba kroków cofania
+Numbering schemes of the library items	Schematy numeracji elementów biblioteki
 Numbers (1, 2, 3)	Liczby (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nie OK lub Nie dotyczy
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiekty są kopiowane tylko na stronę schematu, przeglądu lub grafiki; strona {} nie jest żadną z nich
@@ -1843,7 +1840,6 @@ Report kind	Rodzaj raportu
 Report pages	Strony raportów
 Report scheme {} comes from standard {}, further down the list than {}	Wzorzec raportu {} pochodzi z normy {}, niżej na liście niż {}
 Report {} is not available: the plugin that provides it is not loaded	Raport {} jest niedostępny: wtyczka, która go dostarcza, nie jest załadowana
-Representation types	Typy reprezentacji
 Residual current circuit breaker 1-pole + N (RCBO)	Wyłącznik różnicowonadprądowy 1-biegunowy + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Wyłącznik różnicowonadprądowy 2-biegunowy (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Wyłącznik różnicowonadprądowy 3-biegunowy + N (RCBO)
@@ -2326,6 +2322,8 @@ The middle of the task area has to lie in the floor plan of {}	Środek obszaru z
 The netlist has no component {} with connected pins	Lista połączeń nie zawiera komponentu {} z podłączonymi pinami
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista połączeń nie zawiera złączy (oznaczenia J, P, X, CN, TB): podaj komponenty, których piny są przyłączami płytki
 The next free id is already in use	Następny wolny identyfikator jest już zajęty
+The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schemat numeracji rodzaju {} pochodzi z normy {}, niżej na liście niż {}
+The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schemat numeracji rodzaju {} pochodzi z normy {}: aby zmienić schemat projektu, usuń go z normy lub usuń normę z listy
 The operation journal cannot be written ({}): {}	Nie można zapisać dziennika operacji ({}): {}
 The operation journal stopped: its lines are not written	Dziennik operacji zatrzymał się: jego wiersze nie są zapisywane
 The option needs a name	Opcja wymaga nazwy
@@ -2527,7 +2525,6 @@ Unknown handle: {}	Nieznany punkt chwytu: {}
 Unknown job {}	Nieznane zlecenie {}
 Unknown kind of furniture: {}	Nieznany rodzaj mebla: {}
 Unknown letter-code class: {}	Nieznana klasa kodu literowego: {}
-Unknown macro	Nieznane makro
 Unknown mounting point: {}	Nieznany punkt montażowy: {}
 Unknown object: {}	Nieznany obiekt: {}
 Unknown revision	Nieznana rewizja
@@ -2845,6 +2842,7 @@ yellow	żółty
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} jest selektywny względem {} tylko do {} A (prąd zwarciowy {} A)
 {} is short-circuited	{}: zwarcie
 {} is short-circuited through {}	{}: zwarcie przez {}
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} to archiwum folderu projektu i jest tylko odczytywane: zaimportuj je jako folder projektu, aby zmienić projekt
 {} is used already	{} jest już używane
 {} is used before it is defined	{} jest używane przed zdefiniowaniem
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} zachowuje swoją strukturę: jego funkcje główne leżą w różnych ramkach struktury lub obszarach ({})
@@ -2884,6 +2882,7 @@ yellow	żółty
 {} takes {} values	Liczba wartości przyjmowanych przez {}: {}
 {} texts are not translated into {}	Teksty nieprzetłumaczone na {1}: {0}
 {} unused device data records removed	Usunięto nieużywane rekordy danych urządzeń: {}
+{} was changed by another program since it was read: open it again and repeat the changes	{} zmienił inny program od czasu odczytu: otwórz ponownie i powtórz zmiany
 {} was not applied: {}	{} nie został zastosowany: {}
 {} wiring marks belong to wires that no longer exist	Znaczniki okablowania należące do przewodów, które już nie istnieją: {}
 {} without device tag on page {}	{} bez oznaczenia urządzenia na stronie {}

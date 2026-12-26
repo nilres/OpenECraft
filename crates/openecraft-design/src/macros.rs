@@ -128,7 +128,7 @@ fn native_items(prims: &mut Vec<crate::symbols::Prim>) -> (Vec<Shape>, Vec<TextI
             Prim::Circle { c, r, fill, color, width, dashed, .. } => {
                 shapes.push(Shape { id: next(), kind: ShapeKind::Circle, a: *c, b: *c + crate::geom::p(*r, 0.0), fill: *fill, color: *color, width: *width, dashed: *dashed, ..Default::default() })
             }
-            Prim::Text { pos, text, size, anchor, angle, color } => {
+            Prim::Text { pos, text, size, anchor, angle, color, width_factor } => {
                 // Upside-down text is turned half a turn and anchored on the other side,
                 // as a symbol draws its texts.
                 let mut angle = ((angle.unwrap_or_default() + 180.0).rem_euclid(360.0)) - 180.0;
@@ -143,7 +143,7 @@ fn native_items(prims: &mut Vec<crate::symbols::Prim>) -> (Vec<Shape>, Vec<TextI
                     };
                     valign = VAnchor::Bottom;
                 }
-                texts.push(TextItem { id: next(), pos: *pos, text: text.clone(), size: *size, align, valign, angle, color: *color, ..Default::default() })
+                texts.push(TextItem { id: next(), pos: *pos, text: text.clone(), size: *size, align, valign, angle, color: *color, width_factor: *width_factor, ..Default::default() })
             }
             _ => return true,
         }
@@ -749,12 +749,30 @@ pub fn capture(prj: &Project, page_i: usize, items: Option<&BTreeSet<u64>>, name
 }
 
 /// Inserts a page macro as a new schematic page after page `after`, in the structure
-/// of the macro's page. Returns the index of the new page.
+/// of the macro's page. Its single-line drawing, inserted after an overview page or
+/// as the macro's own type, becomes an overview page (roadmap 4.2). Returns the index
+/// of the new page.
 pub fn insert_page(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>) -> usize {
+    let after_overview = prj.pages.get(after).is_some_and(|p| p.kind == PageKind::Overview);
+    insert_drawing(prj, after, m, values, after_overview)
+}
+
+/// Adds a page macro as a new last page, for pages that are generated: whatever page is the last
+/// one now, the macro's own type decides the kind of the new one. Returns its index.
+pub fn append_page(prj: &mut Project, m: &Macro, values: &BTreeMap<String, String>) -> usize {
+    let last = prj.pages.len().saturating_sub(1);
+    insert_drawing(prj, last, m, values, false)
+}
+
+/// [`insert_page`] with the single-line drawing of the macro if it has one and `overview` asks for it.
+fn insert_drawing(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>, overview: bool) -> usize {
+    let single = (overview || m.representation_key() == SINGLE_LINE).then(|| m.as_representation(SINGLE_LINE)).flatten();
+    let kind = if single.is_some() { PageKind::Overview } else { PageKind::Schematic };
+    let m = single.as_ref().unwrap_or(m);
     let clip = m.resolve(values);
     let at = (after + 1).min(prj.pages.len());
     let id = prj.new_id();
-    let mut page = Page::new(id, &ops::next_page_name(prj, at), &fill(&m.page_description, values), PageKind::Schematic);
+    let mut page = Page::new(id, &ops::next_page_name(prj, at), &fill(&m.page_description, values), kind);
     clip.structure().apply_to(&mut page);
     ops::insert_page(prj, at, page);
     // Items keep their position on the page.

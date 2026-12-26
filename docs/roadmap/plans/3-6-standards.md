@@ -9,7 +9,8 @@ Needs 3.4 (merged). Beside [3.5](3-5-library-watcher.md), [3.7](3-7-item-numbers
 and [3.32](3-32-symbol-sets-as-files.md). Cited code is `master` at `8f94aca5c`.
 
 State: the mechanism, four kinds and the shipped symbols are merged; PR 1 (title blocks, the one table of kinds),
-PR 2 (report forms, schemes and definitions) and PR 6 (kinds chosen by name) are built.
+PR 2 (report forms, schemes and definitions), PR 5 (the pane *Standards*) and PR 6 (kinds chosen by name) are built;
+the master library of a standard other than General joins the pane with PR 4.
 The other pull requests below are open.
 
 ## Done-when
@@ -111,6 +112,7 @@ The test: a standard is a library of items "drawn or written one way" (ADR 0006)
 | `table` | Yes | Texts a client writes differently (colour codes, names of functions). The project's own level still comes first |
 | `labeling_scheme` | Yes | Columns of the marking files, a rule of the workshop or client |
 | `import_scheme`, `export_profile` | Yes | The columns a client's system expects. They already fall back to the company library, in two places only |
+| `numbering_scheme` | Yes, built with 3.7 | A company numbers its own symbols its own way. Without one the shipped scheme applies |
 | `property_scheme` | Yes | Where texts stand at a symbol: goes with the symbols of the standard; named by ADR 0006 |
 | `check_scheme` | Yes | What a client wants checked. `CheckScheme::origin` was made to name a standard |
 | `revision_style`, `revision_index_scheme` | Yes | How changes are marked and revisions counted |

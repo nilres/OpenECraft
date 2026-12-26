@@ -206,6 +206,8 @@ Downloading {}…	{} をダウンロードしています…
 Drag to turn the model	ドラッグしてモデルを回転
 Drawing	図面
 Drawings	図面
+Drive	ドライブ
+Drives	駆動
 EMC clearance	EMC クリアランス
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN、TIA Portal、その他の名称は各所有者の商標です。OpenECraft は独立したプロジェクトです。
 Earth electrode resistance RA (Ω)	接地極抵抗 RA (Ω)
@@ -328,6 +330,7 @@ Invalid segment name: {}	無効なセグメント名: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	これらの名称の所有者と提携しておらず、承認や後援も受けていません。
 Italic	斜体
 Item ids (default: the whole page as a page macro)	アイテム ID (既定: ページ全体をページマクロとして)
+Items	アイテム
 Its MPP tracker (input), from 1	そのMPPトラッカー（入力）、1から
 Job	ジョブ
 Join the Discord server	Discord サーバーに参加
@@ -387,6 +390,7 @@ Luminaires without a light distribution and without a luminous flux stay dark: {
 Luminous flux	光束
 MTTFd (years)	MTTFd (年)
 Machine	機械
+Macro	マクロ
 Macro name	マクロ名
 Macro of the library (default: its only macro)	ライブラリのマクロ (既定: ライブラリ内の 1 つだけのマクロ)
 Main	メイン
@@ -707,6 +711,7 @@ Report blocks	レポートブロック
 Report data and visual inspection	報告書データと目視点検
 Report: {}	レポート: {}
 Reports	レポート
+Representation types	表現タイプ
 Represented by	代表者
 Required	必要
 Required illuminance	必要照度
@@ -778,6 +783,7 @@ Sign out	サインアウト
 Sign the report	報告書にサイン
 Signal lamp	表示灯
 Signal type	信号の種類
+Signature	サイン
 Signed	サイン済み
 Signed by {} on {}	{} が {} にサイン
 Signed in as {}	{} としてサインイン中
@@ -907,6 +913,7 @@ Unknown function definition: {}	不明な機能定義: {}
 Unknown kind of library item: {}	不明なライブラリ項目の種類: {}
 Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown language: {}	不明な言語: {}
+Unknown macro	不明なマクロ
 Unknown macro box	不明なマクロボックス
 Unknown name {} in the formula	数式に不明な名前 {} があります
 Unknown node: {}	不明なノード: {}

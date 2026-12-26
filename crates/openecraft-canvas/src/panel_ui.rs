@@ -75,6 +75,8 @@ pub enum Tool {
     Accessory(String),
     /// 3D macro of this name.
     Macro(String),
+    /// The panel layout of a native macro, its placeholders filled in (roadmap 4.2): placed once.
+    PlaceMacro(Box<panel::PanelMacro>),
     /// Routing path over the mounting plate: click the corners.
     RoutingPath,
     /// Routing reservation over the mounting plate: click two corners.
@@ -953,7 +955,7 @@ fn drop_highlight(ui: &egui::Ui, rect: Rect) {
 
 /// Where a row dragged over `rect` goes: after it when the pointer is in its lower
 /// half; the line it goes to is drawn.
-fn drop_line(ui: &egui::Ui, rect: Rect) -> bool {
+pub fn drop_line(ui: &egui::Ui, rect: Rect) -> bool {
     let after = ui.ctx().pointer_latest_pos().is_some_and(|q| q.y > rect.center().y);
     let y = if after { rect.bottom() } else { rect.top() };
     ui.painter().hline(rect.x_range(), y, Stroke::new(2.0, ui.visuals().selection.stroke.color));
@@ -3762,6 +3764,15 @@ impl PanelUi {
         }
     }
 
+    /// Shows enclosure `i` with the tool that places the panel layout `m` of a native macro at the next click.
+    pub fn place_macro(&mut self, prj: &Project, i: usize, m: panel::PanelMacro) {
+        self.show_enclosure(prj, i);
+        self.view = View::Front;
+        self.face = m.face;
+        self.status = tr_fmt!("Click where the macro {} goes", m.name);
+        self.set_tool(Tool::PlaceMacro(Box::new(m)));
+    }
+
     /// Shows the site: its site plan, or all of the plant when the 3D view is shown.
     pub fn show_site(&mut self) {
         self.show_site_plan(None);
@@ -4530,7 +4541,7 @@ impl PanelUi {
         for m in &macros {
             ui.horizontal(|ui| {
                 let active = self.tool == Tool::Macro(m.name.clone());
-                let text = if m.is_builtin() { m.title().to_string() } else { format!("★ {}", m.name) };
+                let text = if m.is_builtin() { m.title().to_string() } else { crate::with_standard(prj, "macro", &m.name, format!("★ {}", m.name)) };
                 if ui.selectable_label(active, text).on_hover_text(&m.description).clicked() {
                     self.view = View::Front;
                     self.set_tool(Tool::Macro(m.name.clone()));
@@ -4830,10 +4841,16 @@ impl PanelUi {
                     }
                 }
             }
-            Tool::Macro(name) => {
+            tool @ (Tool::Macro(_) | Tool::PlaceMacro(_)) => {
                 if let (true, Some(sn)) = (resp.clicked_by(PointerButton::Primary), snapped) {
                     let prj = prj.write();
-                    if let Some(m) = panel::all_macros(prj).into_iter().find(|m| m.name == name) {
+                    let once = matches!(tool, Tool::PlaceMacro(_));
+                    let m = match tool {
+                        Tool::PlaceMacro(m) => Some(*m),
+                        Tool::Macro(name) => panel::all_macros(prj).into_iter().find(|m| m.name == name),
+                        _ => None,
+                    };
+                    if let Some(m) = m {
                         for it in m.items.iter().filter(|i| !i.part.is_empty()) {
                             if db.get(&it.part).is_some() {
                                 parts::ensure_in_project(prj, db, &it.part);
@@ -4842,6 +4859,9 @@ impl PanelUi {
                         let ids = panel::insert_macro(prj, ei, &m, self.face, sn);
                         self.selection = ids.into_iter().collect();
                         self.status = tr_fmt!("3D macro {} inserted", m.title());
+                        if once {
+                            self.set_tool(Tool::Select);
+                        }
                     }
                 }
             }
