@@ -576,7 +576,6 @@ impl TypedOp {
         }
     }
 
-
     /// Whether the op sets the pages, the device rows or the parts whole (what [`super::diff`]
     /// falls back to where ids repeat): a typed command never needs it.
     pub fn is_whole_objects(&self) -> bool {
