@@ -702,14 +702,6 @@ impl Rights {
         Rights { project: Some(role.rights().iter().copied().collect()), functions: Some(role.function_rights().iter().copied().collect()) }
     }
 
-    /// The rights `access` gives on the project `scope`.
-    pub fn of_access(project: &Access<ProjectRight>, functions: &Access<FunctionRight>, scope: &str) -> Rights {
-        Rights {
-            project: Some(ProjectRight::ALL.iter().copied().filter(|r| project.allows(scope, *r)).collect()),
-            functions: Some(FunctionRight::ALL.iter().copied().filter(|r| functions.allows(scope, *r)).collect()),
-        }
-    }
-
     pub fn may(&self, right: ProjectRight) -> bool {
         self.project.as_ref().is_none_or(|set| set.contains(&right))
     }

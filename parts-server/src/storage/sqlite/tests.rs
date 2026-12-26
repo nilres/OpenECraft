@@ -359,11 +359,11 @@ fn model_flags_of_earlier_databases_are_noted_once() {
     }
     SqliteBackend::open(&path).unwrap().conn.execute("DELETE FROM part_models", []).unwrap();
     let mut store = Store::with_backend(Box::new(SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
-    assert_eq!(store.dashboard(crate::storage::now()).unwrap().coverage.model_3d, 0, "not noted yet");
+    assert_eq!(store.dashboard(openecraft_auth::unix_now()).unwrap().coverage.model_3d, 0, "not noted yet");
     assert_eq!(store.fill_model_flags().unwrap(), 5);
     assert_eq!(store.fill_model_flags().unwrap(), 0, "once");
-    let whole = openecraft_parts::dashboard::dashboard(&store.all().unwrap(), crate::storage::now());
-    assert_eq!(store.dashboard(crate::storage::now()).unwrap(), whole);
+    let whole = openecraft_parts::dashboard::dashboard(&store.all().unwrap(), openecraft_auth::unix_now());
+    assert_eq!(store.dashboard(openecraft_auth::unix_now()).unwrap(), whole);
     assert_eq!((whole.coverage.model_2d, whole.coverage.model_3d), (2, 2));
     drop(store);
     std::fs::remove_dir_all(path.parent().unwrap()).ok();

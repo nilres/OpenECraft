@@ -326,7 +326,6 @@ Avoid:	Vermijden:
 Back	Terug
 Back to its automatic place	Terug naar de automatische plaats
 Back to main window	Terug naar het hoofdvenster
-Back to the project (Esc)	Terug naar het project (Esc)
 Back to what the part of the window says, or to the usual values	Terug naar wat het artikel van het raam zegt, of naar de gebruikelijke waarden
 Back-up up to (kA)	Back-up tot (kA)
 Background	Achtergrond
@@ -404,7 +403,6 @@ Cable ends	Kabeleinden
 Cable from	Kabel van
 Cable markers	Kabelmarkeringen
 Cable passage to {}	Kabeldoorvoer naar {}
-Cable {}: {} cores assigned	Kabel {}: {} aders toegewezen
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kabels en leidingen worden op de achtergrond opnieuw gerouteerd; tot dan toont de 3D-weergave hun eerdere routes.
 Cables and tubes	Kabels en slangen
 Cables…	Kabels…
@@ -914,7 +912,6 @@ Drag an end of a selected wire to move only that end. Alt-drag reverses Keep con
 Drag an entry into the page, or click it and then click into the page.	Sleep een item naar de pagina, of klik erop en klik daarna in de pagina.
 Drag the contact image of a selected symbol to place it by hand.	Sleep de contactspiegel van een geselecteerd symbool om deze handmatig te plaatsen.
 Drag the contact image of the selected symbol to place it.	Sleep de contactspiegel van het geselecteerde symbool om deze te plaatsen.
-Drag the core designation or the cable tag of the selected wire to place it.	Sleep de aderaanduiding of de kabelaanduiding van de geselecteerde draad om deze te plaatsen.
 Drag the name or the cross reference of the selected point to place it.	Sleep de naam of de kruisverwijzing van het geselecteerde punt om deze te plaatsen.
 Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	Het vierkant slepen: het montagevlak verplaatsen · de greep ervoor: de afstand · de grepen op de randen: de grootte · Del: verwijderen · klik ernaast: deselecteren
 Drag the tag of the selected symbol to place it.	Sleep de aanduiding van het geselecteerde symbool om deze te plaatsen.
@@ -956,7 +953,6 @@ Drop between the rows or onto a section	Neerzetten tussen de rijen of op een sec
 Drop between two buildings to move it there	Neerzetten tussen twee gebouwen om het daarheen te verplaatsen
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Neerzetten tussen twee rijen om de behuizing daarheen te verplaatsen; een gekoppelde verplaatst binnen haar koppeling of met de koppeling
 Drop between two rows to move the room there, onto a level to put it on that level	Neerzetten tussen twee rijen om de ruimte daarheen te verplaatsen, op een verdieping om haar op die verdieping te plaatsen
-Drop onto a level to put the room on it	Neerzetten op een verdieping om de ruimte erop te plaatsen
 Drop {} here	{} hier neerzetten
 Drop {} onto one of the highlighted places	Zet {} neer op een van de gemarkeerde plaatsen
 Drop {} onto {} to add it to the device	Zet {} neer op {} om het aan het apparaat toe te voegen
@@ -1359,7 +1355,6 @@ Imported {} macros	{} macro's geïmporteerd
 Imported {} page templates	{} paginasjablonen geïmporteerd
 Imported {} parts into the database	{} artikelen in de database geïmporteerd
 Imported {} rule sets	{} regelsets geïmporteerd
-Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} stations, {} modules, {} bussystemen, {} verbindingen geïmporteerd; {} adressen en {} teksten gewijzigd
 Imported {} title blocks, {} report schemes and {} report definitions	{} titelblokken, {} rapportschema's en {} rapportdefinities geïmporteerd
 Imported {}. Not imported: {}	{} geïmporteerd. Niet geïmporteerd: {}
 Importing {} from the parts server…	{} wordt van de artikelserver geïmporteerd…
@@ -1817,7 +1812,6 @@ No cables defined.	Geen kabels gedefinieerd.
 No cables yet. Draw a cable definition across wires or add a cable.	Nog geen kabels. Teken een kabeldefinitie over draden of voeg een kabel toe.
 No change requests yet.	Nog geen wijzigingsverzoeken.
 No changes since revision {}.	Geen wijzigingen sinds revisie {}.
-No changes since the last revision.	Geen wijzigingen sinds de laatste revisie.
 No data of other systems imported yet.	Nog geen gegevens van andere systemen geïmporteerd.
 No device has its main function in the box.	Geen apparaat heeft zijn hoofdfunctie in het kader.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Nog geen apparaat heeft montagegegevens: wijs de apparaten artikelen met afmetingen toe (Eigenschappen › Artikelen).
@@ -1857,7 +1851,6 @@ No plugin adds a pane.	Geen plug-in voegt een paneel toe.
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Geen stekkers: plaats eerst stekkerpennen (symboolgroep Stekkers) in een schema.
 No problems found	Geen problemen gevonden
 No program: the outputs are what is set by hand.	Geen programma: de uitgangen zijn wat handmatig is ingesteld.
-No project is open: open or create one	Er is geen project geopend: open of maak er een
 No projects. Add a folder with project files.	Geen projecten. Voeg een map met projectbestanden toe.
 No report pages to output	Geen rapportpagina's om uit te voeren
 No revision yet. Changes are tracked from the first revision on.	Nog geen revisie. Wijzigingen worden vanaf de eerste revisie bijgehouden.
@@ -2102,7 +2095,6 @@ Page {} cannot be told apart by its name, rename it first	Pagina {} is niet aan 
 Page {} is locked by {}: nothing can be copied onto it.	Pagina {} is vergrendeld door {}: er kan niets op worden gekopieerd.
 Page {} is now page {}	Pagina {} is nu pagina {}
 Page {} locked	Pagina {} vergrendeld
-Page {} – {}	Pagina {} – {}
 Pages and templates using the frame follow	Pagina's en sjablonen die het kader gebruiken, volgen
 Pages of revision {}	Pagina's van revisie {}
 Pages of the panel layout and of buildings stay in their project	Pagina's van de kastlay-out en van gebouwen blijven in hun project
@@ -2427,7 +2419,6 @@ Rename property	Eigenschap hernoemen
 Renames the code on all pages	Hernoemt de code op alle pagina's
 Renames the devices (all their functions, also on other pages)	Hernoemt de apparaten (al hun functies, ook op andere pagina's)
 Renames the identifier and the levels below it on all pages and in all device tags	Hernoemt de aanduiding en de onderliggende niveaus op alle pagina's en in alle apparaataanduidingen
-Renames the identifier on all pages and in all device tags	Hernoemt de aanduiding op alle pagina's en in alle apparaataanduidingen
 Rename…	Naam wijzigen…
 Renumber 1 … n	Opnieuw nummeren 1 … n
 Renumber contact	Contact opnieuw nummeren
@@ -2615,7 +2606,6 @@ Saves a copy of the project under another name: the whole project, without repor
 Saves the layers with their settings as a settings scheme for other projects	Slaat de lagen met hun instellingen op als instellingenschema voor andere projecten
 Saves the pages in the simulated state, the timing diagram or the recorded values	Slaat de pagina's in de gesimuleerde toestand, het tijddiagram of de geregistreerde waarden op
 Saves the placed properties as a placement scheme of the project	Slaat de geplaatste eigenschappen op als plaatsingsschema van het project
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Slaat het project zonder revisies, basisversies, review en bedradingsmarkeringen op als sjabloon voor nieuwe projecten
 Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Slaat het project zonder revisies, controlepunten, review en bedradingsmarkeringen op als sjabloon voor nieuwe projecten, in de sjablonenmap naast de meegeleverde
 Saves the project's own properties, function definitions and schemes for other projects	Slaat de eigen eigenschappen, functiedefinities en schema's van het project op voor andere projecten
 Saves the workspace, the arrangement of the panels and the open windows	Slaat de werkruimte, de indeling van de deelvensters en de geopende vensters op
@@ -3922,7 +3912,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was taken there and is now {}.	{} was daar al in gebruik en is nu {}.
 {} windows	{} vensters
 {} wire pieces joined	{} draadstukken samengevoegd
-{} wires are cores of the cable	{} draden zijn aders van de kabel
 {} wires changed	{} draden gewijzigd
 {} wires numbered	{} draden genummerd
 {} wires, {} cables and {} tubes routed	{} draden, {} kabels en {} slangen gerouteerd
@@ -3940,7 +3929,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} – {} ({} pages)	{} – {} ({} pagina's)
 {} – {} ({} pages, {} frozen)	{} – {} ({} pagina's, {} bevroren)
 {} – {} here (Esc cancels)	{} – hier {} (Esc annuleert)
-{} – {} of {} placed	{} – {} van {} geplaatst
 {}, freestanding	{}, vrijstaand
 {}, {} (copy of {}, revision {})	{}, {} (kopie van {}, revisie {})
 {}: a year made up of typical days	{}: een jaar samengesteld uit typische dagen

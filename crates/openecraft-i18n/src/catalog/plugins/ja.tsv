@@ -362,7 +362,6 @@ Elements (Line, Rect, Text, Image) in mm from the top left corner of the title b
 Emergency lighting: escape routes, open areas and high-risk task areas	非常用照明: 避難経路、開放領域、高リスクの作業領域
 Enclosure (location, e.g. +CAB1)	エンクロージャー (取付場所、例: +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	設定を変更するエンクロージャー (取付場所、例: +CAB1)
-Enclosure climate and electrical sizing	盤内温度と電気的サイジング
 Enclosure it stands right of; empty to take it out of its line-up	右側に設置する基準のエンクロージャー。空の場合は列盤から外します
 Enclosure name (all if missing)	エンクロージャー名 (省略時はすべて)
 Enclosure or room it goes before or after	前または後ろに移動する先のエンクロージャーまたは部屋
@@ -414,7 +413,6 @@ Forgets the manual order of the pins of a plug: they follow their designations	�
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。既定はプロジェクトのタグ形式（device_tags）、なければ letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。例：letter & pad_digits(page, 2) & \".\" & column & row は -Q09.2B
-Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	デバイス名の書式: {letter}、{n} (カウンター)、{page}、{column}、{row}。既定は {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	スキーム format の書式: {n} (カウンター)、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	数式: 数値、\"テキスト\"、名前、+ - * / ^、比較、& と sqrt、abs、round、ceil、floor、min、max、if、step
 Foundation earth electrode: how far inside the outer walls (default 100), ring: how far outside them (default 1000), mm	基礎接地極：外壁の内側への距離 (既定 100)、環状：外側への距離 (既定 1000)、mm
@@ -532,7 +530,6 @@ Illuminance on the working plane the field is to reach, in lx; without: what the
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	1年の昼光時間の半分が達する屋外照度(lx)。0: 不明
 Illuminance under the open, overcast sky in lx, above 0 (default 10000)	開けた曇天下の照度(lx)、0より大きい値(初期値 10000)
 Illuminance under the open, overcast sky in lx; without: that of the plot	開けた曇天下の照度(lx)。省略時: 敷地の値
-Imported EPLAN symbol key	読み込んだ EPLAN シンボルキー
 In front of the page name (default /)	ページ名の前 (既定 /)
 Inner height in mm (0 = no limit)	内高 (mm) (0 = 制限なし)
 Inner radius as a multiple of the thickness	板厚に対する内側半径の倍率
@@ -919,7 +916,6 @@ Numbers the wires by the numbering scheme of the project	プロジェクトの�
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=値、OPTION!=値、OPTION=a|b を & で連結 (空: 常に)
 Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	開いているプロジェクトのオブジェクトの ID が重複しています: 先に修復してください (プロジェクトを検証、check_project_data と repair)
 Observer: its id as list_lighting shows it	観測者: list_lighting が示す ID
-Offset from the symbol position in mm (default: below the symbol)	シンボル位置からのオフセット (mm) (既定: シンボルの下)
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	電線に表示するケーブルタグの自動位置からのオフセット、1 点 [dx, dy]（mm）（点なし = 自動）
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	心線記号の自動位置からのオフセット、1 点 [dx, dy]（mm）（点なし = 自動）
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	プロジェクトテンプレートのページの条件: OPTION=値、OPTION!=値、OPTION=a|b を & で連結 (get_template のパラメーターと数式)。テンプレートから開始したプロジェクトでは、条件が成り立たないページは除外されます。空: 常に
@@ -1031,7 +1027,6 @@ Place of the handle on the line in mm from the start of the rail; the place near
 Placed by hand: X offset of its first contact from the insertion point in mm	手動配置: 挿入点から最初の接点までの X オフセット (mm)
 Placed by hand: Y offset of its first contact from the insertion point in mm	手動配置: 挿入点から最初の接点までの Y オフセット (mm)
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	プレースホルダーの値 KEY=値; KEY2=値 ({OPTION} を使用可能)
-Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	PLC カード (I/O モジュール) をステーションに装着します: ラック、スロット、開始アドレス、デバイス記述。ポイントのアドレスを再設定します
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	4本の接続線が交わる点にブリッジを置きます。接続は一方の側から入り、他の3方向へ、まず反対側、次に左 / 上、次に右 / 下へ向かいます
 Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	電線の ID と始点からの長さの割合で電線に接続定義ポイントを配置します。接続はその番号、色、断面積、接続クラスを引き継ぎます
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	電線に接続定義ポイントを配置します。接続はその番号、色、断面積、接続クラスを引き継ぎます
@@ -1439,11 +1434,8 @@ The copies would leave the page	コピーがページの外に出てしまいま
 The counting step must be at least 1	カウントの増分は 1 以上である必要があります
 The cross references (default: shown)	相互参照（既定：表示）
 The cycle time has to be between 1 and 10000 ms	サイクルタイムは 1 から 10000 ms の範囲である必要があります
-The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	名前 (snake_case) とタイトルを含む JSON の定義: root (device)、filter、levels (by: structure、type または {\"format\": \"…\"})、leaf (オブジェクトのタイトルの書式)、sorts (format, descending)、columns (header, format, width)、inputs (name, label, of: 検索する書式)
 The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, unplaced), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	名前 (snake_case) とタイトルを含む JSON の定義: root (device, page, cable, wire_unit, issue, comment, plc_point, strip_terminal, plug_contact, unplaced)、filter、levels (by: structure, type, page_tree, section, panel_layout または {\"format\": \"…\"})、leaf (オブジェクトのタイトルの書式)、sorts (format, descending)、columns (header, format, width)、inputs (name, label, of: 検索する書式)
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety or rule_check), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	名前 (snake_case) とタイトルを持つ JSON での定義: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety または rule_check), filter, each, sorts (format, descending) と columns (header, format, width, optional, aggregate, tags, device_links), groups, total、code (list_report_steps のステップ)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	名前 (snake_case) とタイトルを持つ JSON での定義: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load または assembly), filter, each, sorts (format, descending) と columns (header, format, width, optional, aggregate, tags, device_links), groups, total、code (list_report_steps のステップ)
-The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety or rule_check), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON での定義: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety または rule_check), filter, each, sorts (format, descending) と columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load or assembly), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON での定義: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip, strip_element, safety, rule_check, inspection_circuit, inspection_source, inspection_item, load, power_supply_load または assembly), filter, each, sorts (format, descending) と columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	デバイスがレール {} に収まりません
 The drawing as DXF text	DXF テキストとしての図面
@@ -1594,7 +1586,6 @@ Unknown object class: {}	不明なオブジェクトクラス: {}
 Unknown order: {}	不明な順序: {}
 Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	不明なページタイプフラグ {}（analysed, autoconnect, report, graphic, planning, topology を使用）
 Unknown page type: {}	不明なページの種類: {}
-Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	不明なページの種類: {} (schematic、overview、graphic、cover、installation_plan、または list_reports のレポート)
 Unknown paper format: {}	不明な用紙サイズ: {}
 Unknown part {} (parts server: {})	不明な部品 {} (部品サーバー: {})
 Unknown path kind: {}	不明な経路の種類: {}
@@ -1700,7 +1691,6 @@ error, warning, info, off, or default to take the change back	error、warning、
 false takes the acceptance back (default true)	false で承認を取り消します (既定 true)
 foundation, ring or rod	foundation、ring または rod
 free_standing, wall_mounted, end_free_standing, end_wall_mounted, middle_free_standing, middle_wall_mounted or middle_wall_mounted_covered	free_standing、wall_mounted、end_free_standing、end_wall_mounted、middle_free_standing、middle_wall_mounted、または middle_wall_mounted_covered
-function (=), installation (++), location (+), product (-) or document (&)	function (=)、installation (++)、location (+)、product (-)、または document (&)
 gland, emc_gland, connector, strain_relief, shield_clamp, protective_hose, end_sleeve, marker or other	gland、emc_gland、connector、strain_relief、shield_clamp、protective_hose、end_sleeve、marker または other
 holder (a rod holder on the roof) or concrete_base (on flat roofs)	holder (屋根の突針支持金具) または concrete_base (陸屋根)
 hose, tube or pipe	hose、tube、または pipe
@@ -1709,7 +1699,6 @@ json (default), csv or xlsx (Excel, needs path)	json (既定)、csv または xl
 keepout (default), power, control, signal or fluid	keepout (既定)、power、control、signal、または fluid
 l, n, pe, dc_plus, dc_minus, signal or other	l、n、pe、dc_plus、dc_minus、signal、または other
 left, center, right, top, middle or bottom	left、center、right、top、middle または bottom
-left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rail or pattern	left、center_x、right、top、center_y、bottom、distribute_x、distribute_y、rail、または pattern
 left, right, above or below in the symbol's own orientation, or auto	シンボル自身の向きでの left, right, above または below, または auto
 left, right, above or below on the page, or auto (default)	ページ上の left, right, above または below, または auto (既定)
 limit must be at least 1 and offset at least 0	limit は 1 以上、offset は 0 以上である必要があります
@@ -1722,7 +1711,6 @@ per_section (default: a number once per section) or per_designation (&EFS/1 and 
 plate (on stand-offs), partition, barrier or swing_frame	plate (スペーサー上)、partition、barrier または swing_frame
 plate, door, left, right, rear, roof or bottom	plate、door、left、right、rear、roof、または bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate、door、left、right、rear、roof、bottom または取付面の片側 (plane1a、plane1b)
-plug_in, saddle or wire	plug_in、saddle または wire
 plug_in, saddle, wire or busbar	plug_in、saddle, busbar または wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet、ethercat、ethernet_ip、profibus_dp、modbus_tcp、または canopen
 project, page, device, function, terminal, plc or cable	project、page、device、function、terminal、plc または cable

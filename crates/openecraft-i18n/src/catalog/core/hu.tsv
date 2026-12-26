@@ -323,7 +323,6 @@ Circuit breaker 4-pole, thermal-magnetic	Megszakító, 4 pólusú, termikus-mág
 Circuit breakers, fuses, disconnectors and overload relays	Kismegszakítók, biztosítók, szakaszolók és túlterhelésrelék
 Circuit diagrams	Áramútrajzok
 Circuits, protective devices, switches and terminals labelled	Áramkörök, védőkészülékek, kapcsolók és sorkapcsok jelölve
-Circular milling	Körkörös marás
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	A 2019-es kiadás osztályai az eredendő funkció szerint: -KF1 relé, -QA1 mágneskapcsoló, -SJ1 nyomógomb
 Classroom	Tanterem
 Clear sky	Derült ég
@@ -391,7 +390,6 @@ Contacts	Érintkezők
 Contacts of relays, contactors and timers	Relék, mágneskapcsolók és időrelék érintkezői
 Contents	Tartalom
 Continued on the next page	Folytatás a következő oldalon
-Contour milling	Kontúrmarás
 Contractor	Vállalkozó
 Control cabinet	Kapcsolószekrény
 Control circuit {}	Vezérlőáramkör {}
@@ -440,7 +438,6 @@ Counter switch NO	Számlálókapcsoló, záróérintkező
 Country of origin	Származási ország
 Cover	Fedlap
 Cover and front matter	Fedlap és bevezető oldalak
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Fedlap, egyvonalas áttekintés, kapcsolásirajz-oldalak, anyagjegyzék, szekrényklíma-, melegedés- és zárlati kimutatások
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Fedlap, tartalomjegyzék, kapcsolásirajz-oldalak funkcióval és szerelési hellyel, készüléklista, anyagjegyzék, sorkapocs- és kábeltervek
 Create projects	Projektek létrehozása
 Creation date	Létrehozás dátuma
@@ -1168,7 +1165,6 @@ Manual switch NC	Kézi kapcsoló, nyitóérintkező
 Manual switch NC, latching	Kézi kapcsoló, nyitóérintkező, reteszelő
 Manual switch NO	Kézi kapcsoló, záróérintkező
 Manual switch NO, latching	Kézi kapcsoló, záróérintkező, reteszelő
-Manual work	Kézi munka
 Manufacturer's table	Gyártói táblázat
 Manufacturing line (stations as levels)	Gyártósor (állomások mint szintek)
 Marker {}	{}. felirat
@@ -1320,7 +1316,6 @@ Neutral (N)	Nullavezető (N)
 Neutral and protective conductors identified	Nulla- és védővezetők jelölve
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	A nullavezetőknek világoskéknek kell lenniük (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	A szemrevételezés új saját pontja
-Nibbling	Nibbelés
 No blind is \"{}\": {}	Nincs ilyen árnyékoló: \"{}\": {}
 No client number is left for this working copy	Ennek a munkapéldánynak nem maradt szabad kliensszám
 No connection between {} and {}	Nincs kapcsolat {} és {} között
@@ -1545,7 +1540,6 @@ Page {} is locked	A(z) {} oldal zárolva van
 Page {} is no schematic, overview or graphics page: it takes no objects	A(z) {} oldal nem kapcsolási rajz, áttekintő vagy grafikai oldal: nem fogad objektumokat
 Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
 Page {} is released: it cannot be changed	A(z) {} oldal ki van adva: nem módosítható
-Page {} is released: unlock it to rename its devices	A(z) {} oldal ki van adva: oldja fel a zárolását a készülékei átnevezéséhez
 Page {} shows an enclosure that no longer exists	A(z) {} oldal már nem létező szekrényt jelenít meg
 Page {} takes no placements of functions: its symbols are graphics	A(z) {} oldalon nem helyezhetők el funkciók: a szimbólumai grafikák
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	{}. oldal: az oldal, egy struktúrakeret vagy egy tartomány struktúraazonosítója a(z) {}. sorra hivatkozik, amely hiányzik a fájlból: állítsa be újra
@@ -1748,7 +1742,6 @@ Pulse counter, electrical reset	Impulzusszámláló, villamos nullázás
 Pulse counter, manual reset	Impulzusszámláló, kézi nullázás
 Pulse frequency	Impulzusfrekvencia
 Pumps	Szivattyúk
-Punching	Lyukasztás
 Punching machine	Lyukasztógép
 Push button (installation)	Nyomógomb (installációs)
 Push button NC	Nyomógomb, nyitóérintkező
@@ -2197,7 +2190,6 @@ Tank	Tartály
 Tanks	Tartályok
 Tap	Menetfúró
 Tapped hole	Menetes furat
-Tapping	Menetfúrás
 Task area {}	Látási feladat területe {}
 Task areas	Látási feladatok területei
 Task areas that do not reach their values: {}	Látási feladatok területei, amelyek nem érik el az értékeiket: {}
@@ -2383,7 +2375,6 @@ The revision is already released	A revízió már ki van adva
 The revision is not approved	A revízió nincs jóváhagyva
 The revision is not in review	A revízió nincs véleményezés alatt
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A szekrénysor helyisége a szivattyúival: a szivattyúmotorok a szekrénytetők kábeltömszelencéin át kapnak tápot, egy szivattyú és egy tartály a padlón, golyóscsapok és egy nyomásmérő a falon, a vízkör DN25-ös csövei pedig 3D-ben egy fali csővezeték-nyomvonal mentén haladnak.
-The row lies on a released page	A sor kiadott oldalon van
 The scheme needs a name	A sémához név szükséges
 The separator of join stays its first argument	A join elválasztója az első argumentuma marad
 The slanted walls of {} rooms: they got corners at right angles	{} helyiség ferde falai: derékszögű sarkokat kaptak
@@ -2844,7 +2835,6 @@ yellow	sárga
 {} is not in the library {} of {}	{0} nincs benne a(z) {2} szimbólum {1} könyvtárában
 {} is not on the same level as {}	{} nem ugyanazon a szinten van, mint {}
 {} is not placed in the plant layout	{} nincs elhelyezve a létesítmény-elrendezésben
-{} is on page {}, which is released: renaming it would change the page	A(z) {} a kiadott {} oldalon van: az átnevezés megváltoztatná az oldalt
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} a projekt revíziójához van rögzítve: előbb oldja fel (pin_library_revision az unpin kapcsolóval)
 {} is placed at the missing node {}	{} a hiányzó {} csomóponton van elhelyezve
 {} is planned twice ({} and {})	{} kétszer van tervezve ({} és {})
@@ -3029,10 +3019,6 @@ yellow	sárga
 {}: terminal {} does not stand next to its block {}	{}: a(z) {} sorkapocs nem a(z) {} blokkja mellett áll
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: a(z) {} sorkapocs már létezik; egy második szimbólum ezen a szinten ugyanaz a sorkapocs lenne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: a(z) {} sorkapocs szintje a projektfájlban nem 1 és 9 közötti; szint nélkülinek számít
-{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: a(z) {} sorkapocs szintje a sorkapocslécről jön; ott módosítsa (set_terminal id nélkül), vagy előbb állítsa 1-re
-{}: terminal {} has its levels on its symbols; change them there	{}: a(z) {} sorkapocs szintjei a szimbólumain vannak; ott módosítsa
-{}: terminal {} has levels both from the strip and on its symbols	{}: a(z) {} sorkapocsnak a léctől és a szimbólumain is vannak szintjei
-{}: terminal {} is on level {}, but no terminal block is before it	{}: a(z) {} sorkapocs a(z) {}. szinten van, de nincs előtte sorkapocsblokk
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: a(z) {} sorkapocs olyan sorkapocs blokkján áll, amely nincs a lécen
 {}: terminal {} uses {} levels, its part {} has {}	{}: a(z) {} sorkapocs {} szintet használ, a(z) {} alkatrésze {} szintes
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: a(z) {} sorkapcsok {} mm-rel vannak a padló felett, legalább {} mm szükséges
@@ -3128,4 +3114,3 @@ yellow	sárga
 {}{} has to be reworked: {}	{}{} utómunkát igényel: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
-… {} more rows – see Reports window / CSV export	… további {} sor – lásd a Kimutatások ablakot / CSV-exportot

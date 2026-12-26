@@ -916,9 +916,9 @@ the luminous efficacies of the sun and of the sky; its tables are typed from the
 programs `gendaymtx` and `gendaylit`, with the limits those keep. `lighting::dome` cuts the
 sky into the 145 patches of Tregenza. `lighting::year` calculates a room once for each patch (`Sky::Patch`:
 that patch alone shines, the ground with what it gets of it) and keeps two sets of coefficients per point:
-the sky seen straight through the windows, from one traversal with fine cells (`daylight::sky_seen`), and the
+the sky seen straight through the windows, from one traversal with fine cells (`daylight::sky_seen_at`), and the
 rest – ground, what stands outside, what the blinds scatter and what the room reflects
-(`daylight::beside_the_sky_in`, `first_light_in`, the radiosity of the room with its rows worked out once:
+(`daylight::beside_the_sky_at`, `first_light_in`, the radiosity of the room with its rows worked out once:
 `Radiosity::connect`, `relight`, `gather`). An hour is the sum over the patches with the radiance of the
 Perez sky in them (four directions a patch, scaled so that the sky gives the diffuse illuminance of the hour),
 the sun exact at the points (`daylight::sun_share`) and spread over its patch for what the room sends on,

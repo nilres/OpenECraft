@@ -71,11 +71,6 @@ pub fn group_column(table: &Table, form: Option<&ReportForm>) -> usize {
     form.and_then(|f| column(table, &f.group)).unwrap_or(0)
 }
 
-pub fn rows_per_page(kind: impl Into<ReportId>, form: Option<&ReportForm>) -> usize {
-    let kind = kind.into();
-    page_rows(kind, form, is_graphic(kind, form))
-}
-
 /// Rows per page of a report page drawn graphically or as a table.
 pub fn page_rows(kind: ReportId, form: Option<&ReportForm>, graphic: bool) -> usize {
     if let Some(rows) = fixed_rows(kind, graphic) {

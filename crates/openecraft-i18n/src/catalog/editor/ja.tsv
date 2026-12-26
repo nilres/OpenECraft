@@ -319,7 +319,6 @@ Avoid:	回避:
 Back	戻る
 Back to its automatic place	自動の位置に戻す
 Back to main window	メインウィンドウに戻す
-Back to the project (Esc)	プロジェクトに戻る (Esc)
 Back to what the part of the window says, or to the usual values	窓の部品の値、または通常の値に戻す
 Back-up up to (kA)	バックアップの上限 (kA)
 Background	背景
@@ -395,7 +394,6 @@ Cable ends	ケーブル端末
 Cable from	ケーブルの接続元
 Cable markers	ケーブルマーカー
 Cable passage to {}	{} へのケーブル貫通口
-Cable {}: {} cores assigned	ケーブル {}: {} 本の心線を割り当てました
 Cables and tubes	ケーブルとチューブ
 Cables…	ケーブル…
 Calculate in the Lighting tab starts the calculation again	照明タブの「計算」で計算をやり直します
@@ -891,7 +889,6 @@ Drag an end of a selected wire to move only that end. Alt-drag reverses Keep con
 Drag an entry into the page, or click it and then click into the page.	エントリをページにドラッグするか、クリックしてからページ内をクリックします。
 Drag the contact image of a selected symbol to place it by hand.	選択したシンボルの接点イメージをドラッグして手動で配置します。
 Drag the contact image of the selected symbol to place it.	選択したシンボルの接点イメージをドラッグして配置します。
-Drag the core designation or the cable tag of the selected wire to place it.	選択した電線の心線記号またはケーブルタグをドラッグして配置します。
 Drag the name or the cross reference of the selected point to place it.	選択したポイントの名前または相互参照をドラッグして配置します。
 Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	四角をドラッグ: 取付面を移動 · 手前のグリップ: 距離 · 辺のグリップ: サイズ · Del: 削除 · ほかをクリック: 選択解除
 Drag the tag of the selected symbol to place it.	選択したシンボルのタグをドラッグして配置します。
@@ -932,7 +929,6 @@ Drop between the rows or onto a section	行の間またはセクションの上�
 Drop between two buildings to move it there	2 つの建物の間にドロップするとそこへ移動します
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	2 つの行の間にドロップするとエンクロージャーをそこへ移動します。連結されたものは列盤内で、または列盤ごと移動します
 Drop between two rows to move the room there, onto a level to put it on that level	2 つの行の間にドロップすると部屋をそこへ移動し、フロアにドロップするとそのフロアに置きます
-Drop onto a level to put the room on it	フロアにドロップすると部屋をそのフロアに置きます
 Drop {} here	{} をここにドロップ
 Drop {} onto one of the highlighted places	{} を強調表示された場所のいずれかにドロップ
 Drop {} onto {} to add it to the device	{0} を {1} にドロップしてデバイスに追加
@@ -1325,7 +1321,6 @@ Imported {} macros	{} 個のマクロをインポートしました
 Imported {} page templates	{} 個のページテンプレートをインポートしました
 Imported {} parts into the database	{} 個の部品をデータベースにインポートしました
 Imported {} rule sets	{} 個のルールセットをインポートしました
-Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	ステーション {} 個、モジュール {} 個、バスシステム {} 個、接続 {} 件をインポートしました。アドレス {} 個とテキスト {} 個を変更しました
 Imported {} title blocks, {} report schemes and {} report definitions	{} 個の表題欄、{} 個のレポートスキーム、{} 個のレポート定義をインポートしました
 Imported {}. Not imported: {}	{} をインポートしました。インポートされなかったもの: {}
 Importing {} from the parts server…	部品サーバーから {} をインポートしています…
@@ -1769,7 +1764,6 @@ No cables defined.	ケーブルが定義されていません。
 No cables yet. Draw a cable definition across wires or add a cable.	ケーブルはまだありません。電線を横切るケーブル定義を描画するか、ケーブルを追加してください。
 No change requests yet.	変更依頼はまだありません。
 No changes since revision {}.	リビジョン {} 以降の変更はありません。
-No changes since the last revision.	最終リビジョン以降の変更はありません。
 No data of other systems imported yet.	他のシステムのデータはまだインポートされていません。
 No device has its main function in the box.	主機能がボックス内にあるデバイスはありません。
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	取付データを持つデバイスはまだありません: 寸法のある部品をデバイスに割り当ててください (プロパティ › 部品)。
@@ -1807,7 +1801,6 @@ No plugin adds a pane.	ペインを追加するプラグインはありません
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	プラグがありません: 最初に回路図にプラグピン (シンボルグループ「プラグ」) を配置してください。
 No problems found	問題は見つかりませんでした
 No program: the outputs are what is set by hand.	プログラムなし: 出力は手動で設定した値になります。
-No project is open: open or create one	開いているプロジェクトはありません：プロジェクトを開くか作成してください
 No projects. Add a folder with project files.	プロジェクトがありません。プロジェクトファイルのあるフォルダーを追加してください。
 No report pages to output	出力するレポートページがありません
 No revision yet. Changes are tracked from the first revision on.	リビジョンはまだありません。変更は最初のリビジョンから追跡されます。
@@ -2044,7 +2037,6 @@ Page {} cannot be told apart by its name, rename it first	ページ {} は名前
 Page {} is locked by {}: nothing can be copied onto it.	ページ {} は {} によってロックされています。ここには何もコピーできません。
 Page {} is now page {}	ページ {} はページ {} になりました
 Page {} locked	ページ {} はロックされています
-Page {} – {}	ページ {} – {}
 Pages and templates using the frame follow	この図枠を使用しているページとテンプレートも変更されます
 Pages of revision {}	リビジョン {} のページ
 Pages of the panel layout and of buildings stay in their project	盤レイアウトと建物のページはそのプロジェクトに残ります
@@ -2354,7 +2346,6 @@ Rename property	プロパティの名前を変更
 Renames the code on all pages	すべてのページでコードの名前を変更します
 Renames the devices (all their functions, also on other pages)	デバイス名を変更します (すべての機能、他のページも含む)
 Renames the identifier and the levels below it on all pages and in all device tags	すべてのページとすべてのデバイスタグで、識別子とその下位の階層の名前を変更します
-Renames the identifier on all pages and in all device tags	すべてのページとすべてのデバイスタグで識別子の名前を変更します
 Rename…	名前の変更…
 Renumber 1 … n	番号を振り直す 1 … n
 Renumber contact	接点番号を振り直す
@@ -2538,7 +2529,6 @@ Saves a copy of the project under another name: the whole project, without repor
 Saves the layers with their settings as a settings scheme for other projects	レイヤーとその設定を他のプロジェクト用の設定スキームとして保存します
 Saves the pages in the simulated state, the timing diagram or the recorded values	シミュレーション状態のページ、タイムチャート、または記録した値を保存します
 Saves the placed properties as a placement scheme of the project	配置されたプロパティをプロジェクトの配置スキームとして保存します
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects	リビジョン、ベースライン、レビュー、配線マークを除いてプロジェクトを新規プロジェクト用のテンプレートとして保存します
 Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	リビジョン、チェックポイント、レビュー、配線マークを除いたプロジェクトを、新しいプロジェクト用のテンプレートとして、組み込みテンプレートと並べてテンプレートフォルダーに保存します
 Saves the project's own properties, function definitions and schemes for other projects	プロジェクト独自のプロパティ、機能定義、スキームを他のプロジェクト用に保存します
 Saves the workspace, the arrangement of the panels and the open windows	ワークスペース、パネルの配置、開いているウィンドウを保存します
@@ -3801,7 +3791,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was taken there and is now {}.	{} はコピー先で使われていたため {} になりました。
 {} windows	ウィンドウ {} 個
 {} wire pieces joined	{} 個の電線部分を結合しました
-{} wires are cores of the cable	{} 本の電線がケーブルの心線です
 {} wires changed	{} 本の電線を変更しました
 {} wires numbered	{} 本の電線に番号を付けました
 {} wires, {} cables and {} tubes routed	電線 {} 本、ケーブル {} 本、チューブ {} 本を配線しました
@@ -3819,7 +3808,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} – {} ({} pages)	{} – {} ({} ページ)
 {} – {} ({} pages, {} frozen)	{} – {}（{} ページ、固定 {}）
 {} – {} here (Esc cancels)	{} – ここで{}（Esc でキャンセル）
-{} – {} of {} placed	{} – {}/{} 配置済み
 {}, freestanding	{}、野立て
 {}, {} (copy of {}, revision {})	{}、{} ({} のコピー、リビジョン {})
 {}: a year made up of typical days	{}: 典型的な日で作った年

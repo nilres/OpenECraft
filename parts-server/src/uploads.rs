@@ -112,7 +112,7 @@ impl Uploads {
             of: 0,
             result: Value::Null,
             error: String::new(),
-            started: crate::storage::now(),
+            started: openecraft_auth::unix_now(),
             finished: 0,
         };
         let mut jobs = self.jobs();
@@ -146,7 +146,7 @@ impl Uploads {
         self.update(id, |j| {
             j.state = JobState::Failed;
             j.error = error.into();
-            j.finished = crate::storage::now();
+            j.finished = openecraft_auth::unix_now();
         });
     }
 
@@ -194,7 +194,7 @@ impl Uploads {
                 j.state = JobState::Done;
                 j.result = result;
                 j.done = j.of;
-                j.finished = crate::storage::now();
+                j.finished = openecraft_auth::unix_now();
             }),
             Err(error) => {
                 log::warn!("import of upload {} failed: {error}", task.id);

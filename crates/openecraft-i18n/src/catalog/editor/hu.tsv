@@ -327,7 +327,6 @@ Avoid:	Kerülendő:
 Back	Vissza
 Back to its automatic place	Vissza az automatikus helyére
 Back to main window	Vissza a főablakba
-Back to the project (Esc)	Vissza a projekthez (Esc)
 Back to what the part of the window says, or to the usual values	Vissza arra, amit az ablak alkatrésze megad, vagy a szokásos értékekre
 Back-up up to (kA)	Tartalékvédelem eddig (kA)
 Background	Háttér
@@ -405,7 +404,6 @@ Cable ends	Kábelvégek
 Cable from	Kábel innen
 Cable markers	Kábeljelölők
 Cable passage to {}	Kábelátvezetés ehhez: {}
-Cable {}: {} cores assigned	{} kábel: {} ér hozzárendelve
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	A kábelek és csövek nyomvonala a háttérben újra készül; addig a 3D nézet a korábbi nyomvonalakat mutatja.
 Cables and tubes	Kábelek és csövek
 Cables…	Kábelek…
@@ -915,7 +913,6 @@ Drag an end of a selected wire to move only that end. Alt-drag reverses Keep con
 Drag an entry into the page, or click it and then click into the page.	Húzzon egy bejegyzést az oldalra, vagy kattintson rá, majd az oldalra.
 Drag the contact image of a selected symbol to place it by hand.	Húzza egy kijelölt szimbólum érintkezőtükrét a kézi elhelyezéshez.
 Drag the contact image of the selected symbol to place it.	Húzza a kijelölt szimbólum érintkezőtükrét az elhelyezéséhez.
-Drag the core designation or the cable tag of the selected wire to place it.	Húzza a kijelölt vezeték érjelölését vagy kábelazonosítóját az elhelyezéséhez.
 Drag the name or the cross reference of the selected point to place it.	Húzza a kijelölt pont nevét vagy kereszthivatkozását az elhelyezéséhez.
 Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	A négyzet húzása: a szerelősík mozgatása · az előtte lévő fogantyú: a távolsága · a széleken lévő fogantyúk: a mérete · Del: eltávolítás · kattintás máshová: kijelölés megszüntetése
 Drag the tag of the selected symbol to place it.	Húzza a kijelölt szimbólum azonosítóját az elhelyezéséhez.
@@ -957,7 +954,6 @@ Drop between the rows or onto a section	Ejtse a sorok közé vagy egy szakaszra
 Drop between two buildings to move it there	Ejtse két épület közé az áthelyezéshez
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Ejtse két sor közé a szekrény áthelyezéséhez; a sorolt szekrény a szekrénysorán belül vagy azzal együtt mozog
 Drop between two rows to move the room there, onto a level to put it on that level	Ejtse két sor közé a helyiség áthelyezéséhez, egy szintre, hogy arra a szintre kerüljön
-Drop onto a level to put the room on it	Ejtse egy szintre, hogy a helyiség arra kerüljön
 Drop {} here	{} ejtése ide
 Drop {} onto one of the highlighted places	Ejtse a(z) {} elemet az egyik kiemelt helyre
 Drop {} onto {} to add it to the device	Ejtse a(z) {} elemet a(z) {} eszközre a hozzáadáshoz
@@ -1362,7 +1358,6 @@ Imported {} macros	{} makró importálva
 Imported {} page templates	{} oldalsablon importálva
 Imported {} parts into the database	{} alkatrész importálva az adatbázisba
 Imported {} rule sets	{} szabálykészlet importálva
-Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Importálva: {} állomás, {} modul, {} buszrendszer, {} kapcsolat; {} cím és {} szöveg módosítva
 Imported {} title blocks, {} report schemes and {} report definitions	{} szövegmező, {} kimutatásséma és {} kimutatásdefiníció importálva
 Imported {}. Not imported: {}	{} importálva. Nem importálva: {}
 Importing {} from the parts server…	{} importálása az alkatrészkiszolgálóról…
@@ -1821,7 +1816,6 @@ No cables defined.	Nincsenek definiált kábelek.
 No cables yet. Draw a cable definition across wires or add a cable.	Még nincsenek kábelek. Rajzoljon kábeldefiníciót vezetékeken keresztül, vagy adjon hozzá egy kábelt.
 No change requests yet.	Még nincsenek módosítási kérelmek.
 No changes since revision {}.	Nincs változás a(z) {} revízió óta.
-No changes since the last revision.	Nincs változás az utolsó revízió óta.
 No data of other systems imported yet.	Még nincsenek más rendszerekből importált adatok.
 No device has its main function in the box.	Egyetlen készülék főfunkciója sincs a keretben.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Még egyik készüléknek sincsenek szerelési adatai: rendeljen a készülékekhez méretekkel rendelkező alkatrészeket (Tulajdonságok › Alkatrészek).
@@ -1861,7 +1855,6 @@ No plugin adds a pane.	Egyetlen bővítmény sem ad hozzá panelt.
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Nincsenek csatlakozódugók: először helyezzen el csatlakozódugó-tűket (Csatlakozódugók szimbólumcsoport) egy kapcsolási rajzon.
 No problems found	Nem található probléma
 No program: the outputs are what is set by hand.	Nincs program: a kimenetek értéke az, amit kézzel beállítanak.
-No project is open: open or create one	Nincs megnyitott projekt: nyisson meg vagy hozzon létre egyet
 No projects. Add a folder with project files.	Nincsenek projektek. Adjon hozzá egy projektfájlokat tartalmazó mappát.
 No report pages to output	Nincsenek kiadható kimutatásoldalak
 No revision yet. Changes are tracked from the first revision on.	Még nincs revízió. A változások követése az első revíziótól kezdődik.
@@ -2107,7 +2100,6 @@ Page {} cannot be told apart by its name, rename it first	A(z) {} oldal nem kül
 Page {} is locked by {}: nothing can be copied onto it.	A(z) {} oldalt {} zárolta: semmi sem másolható rá.
 Page {} is now page {}	A(z) {} oldal most a(z) {} oldal
 Page {} locked	{}. oldal zárolva
-Page {} – {}	{}. oldal – {}
 Pages and templates using the frame follow	Az ezt a keretet használó oldalak és sablonok követik a változást
 Pages of revision {}	A(z) {} revízió oldalai
 Pages of the panel layout and of buildings stay in their project	A szekrényelrendezés és az épületek oldalai a saját projektjükben maradnak
@@ -2432,7 +2424,6 @@ Rename property	Tulajdonság átnevezése
 Renames the code on all pages	Átnevezi a kódot az összes oldalon
 Renames the devices (all their functions, also on other pages)	Átnevezi a készülékeket (az összes funkciójukat, más oldalakon is)
 Renames the identifier and the levels below it on all pages and in all device tags	Átnevezi az azonosítót és az alatta lévő szinteket az összes oldalon és az összes készülékazonosítóban
-Renames the identifier on all pages and in all device tags	Átnevezi az azonosítót az összes oldalon és az összes készülékazonosítóban
 Rename…	Átnevezés…
 Renumber 1 … n	Újraszámozás 1 … n
 Renumber contact	Érintkező újraszámozása
@@ -2620,7 +2611,6 @@ Saves a copy of the project under another name: the whole project, without repor
 Saves the layers with their settings as a settings scheme for other projects	Elmenti a rétegeket a beállításaikkal együtt beállítássémaként más projektekhez
 Saves the pages in the simulated state, the timing diagram or the recorded values	Menti az oldalakat szimulált állapotban, az idődiagramot vagy a rögzített értékeket
 Saves the placed properties as a placement scheme of the project	Elmenti az elhelyezett tulajdonságokat a projekt elhelyezési sémájaként
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Revíziók, alapállapotok, véleményezés és huzalozási jelölések nélkül menti a projektet sablonként új projektekhez
 Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Revíziók, ellenőrzőpontok, véleményezés és huzalozási jelölések nélkül menti a projektet sablonként új projektekhez, a sablonmappába a mellékeltek mellé
 Saves the project's own properties, function definitions and schemes for other projects	Elmenti a projekt saját tulajdonságait, funkciódefinícióit és sémáit más projektek számára
 Saves the workspace, the arrangement of the panels and the open windows	Menti a munkaterületet, a panelek elrendezését és a megnyitott ablakokat
@@ -3929,7 +3919,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was taken there and is now {}.	{} ott már foglalt volt, most {}.
 {} windows	{} ablak
 {} wire pieces joined	{} vezetékdarab egyesítve
-{} wires are cores of the cable	{} vezeték a kábel ere
 {} wires changed	{} vezeték módosítva
 {} wires numbered	{} vezeték számozva
 {} wires, {} cables and {} tubes routed	{} vezeték, {} kábel és {} cső fektetve
@@ -3947,7 +3936,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} – {} ({} pages)	{} – {} ({} oldal)
 {} – {} ({} pages, {} frozen)	{} – {} ({} oldal, {} befagyasztva)
 {} – {} here (Esc cancels)	{} – {} itt (Esc megszakítja)
-{} – {} of {} placed	{} – {}/{} elhelyezve
 {}, freestanding	{}, szabadföldi
 {}, {} (copy of {}, revision {})	{}, {} ({} másolata, {}. revízió)
 {}: a year made up of typical days	{}: a jellemző napokból összeállított év

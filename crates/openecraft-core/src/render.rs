@@ -674,14 +674,8 @@ fn draw_dimension_on_layer(d: &mut dyn Draw, dm: &Dimension, ink: Ink, look: gra
 /// target (the first target lies straight on); a dot when it is drawn as one. A
 /// corner that fits its wires is the bend of the wires and draws nothing. One that
 /// does not fit its wires is drawn in the error colour with its arms. The selected one
-/// gets a ring.
-pub fn draw_junction(d: &mut dyn Draw, prj: &Project, page: &Page, j: &Junction, ink: Ink) {
-    draw_junction_with(d, prj, page, j, ink, &[]);
-}
-
-/// [`draw_junction`] with the diagonals the wires left (link index into
-/// [`Junction::links`]): left out where the wire drew it (`None`), else in the given
-/// ink.
+/// gets a ring. `links`: the diagonals the wires left (link index into
+/// [`Junction::links`]), left out where the wire drew it (`None`), else in the given ink.
 fn draw_junction_with(d: &mut dyn Draw, prj: &Project, page: &Page, j: &Junction, ink: Ink, links: &[(usize, Option<Ink>)]) {
     let fits = netlist::junctions::fits(prj, page, j);
     let mark = if fits { ink } else { Ink::Error };
@@ -2520,8 +2514,6 @@ fn draw_cover(d: &mut dyn Draw, prj: &Project, frame: &crate::frame::PlotFrame, 
     d.rect(p(cx - half, top), p(cx + half, top + rows.len() as f32 * row + 2.0 * pad), 0.25, Ink::Frame, false);
 }
 
-pub const REPORT_ROWS_PER_PAGE: usize = crate::report_blocks::ROWS_PER_PAGE;
-
 /// Height of the terminal line-up drawing above the table.
 const LINEUP_H: f32 = 58.0;
 
@@ -3622,10 +3614,6 @@ fn draw_strip_2d(d: &mut dyn Draw, prj: &Project, it: &PanelItem, cells: &[panel
             }
         }
     }
-}
-
-pub fn draw_prims_2d(d: &mut dyn Draw, prims: &[Prim2d], map: &dyn Fn([f32; 2]) -> P, s: f32, w: f32, ink: Ink) {
-    draw_prims_2d_at_angle(d,prims,map,s,w,ink,0.);
 }
 
 fn draw_prims_2d_at_angle(d: &mut dyn Draw, prims: &[Prim2d], map: &dyn Fn([f32; 2]) -> P, s: f32, w: f32, ink: Ink,angle:f32) {

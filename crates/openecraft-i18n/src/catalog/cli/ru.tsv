@@ -29,7 +29,6 @@ CSV content instead of a file	Содержимое CSV вместо файла
 CSV file	Файл CSV
 CSV or Excel file	Файл CSV или Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Файл CSV или JSON, список цепей KiCad (.net) или документ FreeCAD (.FCStd)
-CSV, JSON, BMEcat, EPLAN XML or EDZ file	Файл CSV, JSON, BMEcat, EPLAN XML или EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Файл CSV, JSON, BMEcat, EPLAN XML, EDZ или ZIP
 Catalog data; without id it is derived from the name	Данные каталога; без ID он формируется из имени
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Изменяет свойства проекта сразу во многих файлах проектов (поля name, description, company, creator, date, revision или свойства проекта)
@@ -278,7 +277,6 @@ Sign in in the web browser: {}	Войдите в веб-браузере: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Выполняет вход на сервер деталей за Cloudflare Access в веб-браузере (управляемый OAuth) и сохраняет вход для этого пользователя Windows; его используют OpenECraft, командная строка и MCP
 Start anew at rest before the steps	Перед шагами начать заново из состояния покоя
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Начать с шаблона проекта (list_project_templates: поставляемые, например Machine или Motor starter direct on line, и шаблоны из папки шаблонов) или файла шаблона
-Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Начать с шаблона проекта: встроенного (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) или файла проекта
 Start from an example project (names: list_examples)	Начать с примера проекта (имена: list_examples)
 Start from the demo project	Начать с демонстрационного проекта
 Step {}: unknown command {}	Шаг {}: неизвестная команда {}
@@ -313,7 +311,6 @@ This project is from before text sizes were heights of the capitals (ISO 3098): 
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Сокращает историю всех изделий на сервере изделий, удаляет больше не используемые файлы и сжимает базу данных (только администраторы)
 Unknown command: {}. Run openecraft-cli help for a list.	Неизвестная команда: {}. Список команд: openecraft-cli help.
 Unknown example {}: see list_examples	Неизвестный пример {}: см. list_examples
-Unknown format {}: give oec, oecp or oecz	Неизвестный формат {}: укажите oec, oecp или oecz
 Unknown letter code scheme: {}	Неизвестная система буквенных кодов: {}
 Unknown pane: {}	Неизвестная панель: {}
 Unknown plugin: {}	Неизвестный плагин: {}
@@ -331,7 +328,6 @@ Values to set (name: value; an empty value removes a property)	Задаваем�
 Variant (default A): another variant of a macro of this name	Вариант (по умолчанию A): ещё один вариант макроса с этим именем
 Vault user name (signs in)	Имя пользователя Vault (выполняет вход)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Что содержит копия: full (по умолчанию), without_reports, header (только данные заголовка) или interactive (данные заголовка и интерактивные листы)
-What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Что записывается: oec (файл проекта), oecp (разделённый проект в собственной папке) или oecz (архив); по умолчанию: по расширению выходного файла
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Что записывается: oec (файл проекта), oecproj (папка проекта в собственной папке), oecp (разделённый проект в собственной папке) или oecz (архив); по умолчанию: по расширению выходного файла
 Who creates the project (Created by)	Кто создаёт проект (Создал)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Вычисляет значения шаблона проекта для заданных параметров (номинальный ток, диапазоны уставок, изделия), не создавая проект

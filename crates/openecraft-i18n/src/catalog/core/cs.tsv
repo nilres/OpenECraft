@@ -324,7 +324,6 @@ Circuit breaker 4-pole, thermal-magnetic	Jistič 4pólový, tepelně-magnetický
 Circuit breakers, fuses, disconnectors and overload relays	Jističe, pojistky, odpojovače a nadproudová relé
 Circuit diagrams	Schémata zapojení
 Circuits, protective devices, switches and terminals labelled	Obvody, jisticí přístroje, spínače a svorky označeny
-Circular milling	Kruhové frézování
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Třídy vydání z roku 2019 podle vlastní funkce: -KF1 relé, -QA1 stykač, -SJ1 tlačítko
 Classroom	Učebna
 Clear sky	Jasná obloha
@@ -392,7 +391,6 @@ Contacts	Kontakty
 Contacts of relays, contactors and timers	Kontakty relé, stykačů a časových relé
 Contents	Obsah
 Continued on the next page	Pokračování na další stránce
-Contour milling	Obrysové frézování
 Contractor	Zhotovitel
 Control cabinet	Rozváděč
 Control circuit {}	Řídicí obvod {}
@@ -441,7 +439,6 @@ Counter switch NO	Čítací spínač, spínací
 Country of origin	Země původu
 Cover	Titulní list
 Cover and front matter	Titulní list a úvodní část
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Titulní list, jednopólový přehled, stránky schématu, kusovník, výkazy klimatu skříně, ověření oteplení a zkratu
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Titulní list, obsah, stránky schématu s funkcí a umístěním, seznam přístrojů, kusovník, schémata svorek a kabelů
 Create projects	Vytvářet projekty
 Creation date	Datum vytvoření
@@ -1169,7 +1166,6 @@ Manual switch NC	Ruční spínač, rozpínací
 Manual switch NC, latching	Ruční spínač, rozpínací, s aretací
 Manual switch NO	Ruční spínač, spínací
 Manual switch NO, latching	Ruční spínač, spínací, s aretací
-Manual work	Ruční práce
 Manufacturer's table	Tabulka výrobce
 Manufacturing line (stations as levels)	Výrobní linka (stanice jako úrovně)
 Marker {}	Popis {}
@@ -1321,7 +1317,6 @@ Neutral (N)	Střední vodič (N)
 Neutral and protective conductors identified	Nulové a ochranné vodiče označeny
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Střední vodiče musí být světle modré (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nový vlastní bod prohlídky
-Nibbling	Prostřihování
 No blind is \"{}\": {}	Žádné stínění není \"{}\": {}
 No client number is left for this working copy	Pro tuto pracovní kopii nezbývá žádné číslo klienta
 No connection between {} and {}	Žádné spojení mezi {} a {}
@@ -1546,7 +1541,6 @@ Page {} is locked	Stránka {} je uzamčena
 Page {} is no schematic, overview or graphics page: it takes no objects	Stránka {} není stránkou schématu, přehledu ani grafiky: nepřijímá žádné objekty
 Page {} is out in subproject {}: insert or discard the subproject first	Stránka {} je vyjmuta do podprojektu {}: nejprve podprojekt vložte zpět nebo jej zahoďte
 Page {} is released: it cannot be changed	Stránka {} je uvolněna: nelze ji změnit
-Page {} is released: unlock it to rename its devices	Stránka {} je uvolněna: odemkněte ji, abyste mohli přejmenovat její přístroje
 Page {} shows an enclosure that no longer exists	Stránka {} zobrazuje skříň, která již neexistuje
 Page {} takes no placements of functions: its symbols are graphics	Stránka {} nepřijímá umístění funkcí: její symboly jsou grafika
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Stránka {}: identifikátor struktury stránky, rámečku struktury nebo oblasti odkazuje na řádek {}, který v souboru chybí: nastavte jej znovu
@@ -1750,7 +1744,6 @@ Pulse counter, electrical reset	Čítač impulzů, elektrické nulování
 Pulse counter, manual reset	Čítač impulzů, ruční nulování
 Pulse frequency	Pulzní frekvence
 Pumps	Čerpadla
-Punching	Děrování
 Punching machine	Děrovací lis
 Push button (installation)	Tlačítko (instalace)
 Push button NC	Tlačítko rozpínací
@@ -2199,7 +2192,6 @@ Tank	Nádrž
 Tanks	Nádrže
 Tap	Závitník
 Tapped hole	Závitový otvor
-Tapping	Řezání závitů
 Task area {}	Oblast zrakového úkolu {}
 Task areas	Oblasti zrakového úkolu
 Task areas that do not reach their values: {}	Oblasti zrakového úkolu, které nedosahují svých hodnot: {}
@@ -2385,7 +2377,6 @@ The revision is already released	Revize je již uvolněna
 The revision is not approved	Revize není schválena
 The revision is not in review	Revize není v kontrole
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Místnost s řadou skříní a jejími čerpadly: motory čerpadel napájené kabelovými vývodkami ve střechách skříní, čerpadlo a nádrž stojící na podlaze, kulové kohouty a manometr na stěně a potrubí DN25 vodního okruhu vedené ve 3D podél potrubní trasy na stěně.
-The row lies on a released page	Řádek leží na uvolněné stránce
 The scheme needs a name	Schéma potřebuje název
 The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
 The slanted walls of {} rooms: they got corners at right angles	Šikmé stěny místností (počet: {}): dostaly pravoúhlé rohy
@@ -2846,7 +2837,6 @@ yellow	žlutá
 {} is not in the library {} of {}	{} není v knihovně {} symbolu {}
 {} is not on the same level as {}	{} není na stejné úrovni jako {}
 {} is not placed in the plant layout	{} není umístěno v dispozici zařízení
-{} is on page {}, which is released: renaming it would change the page	{} je na stránce {}, která je uvolněná: přejmenování by stránku změnilo
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} je připnuto k revizi projektu: nejprve jej odepněte (pin_library_revision s unpin)
 {} is placed at the missing node {}	{} je umístěno v chybějícím uzlu {}
 {} is planned twice ({} and {})	{} je plánováno dvakrát ({} a {})
@@ -3031,10 +3021,6 @@ yellow	žlutá
 {}: terminal {} does not stand next to its block {}	{}: svorka {} nestojí vedle svého bloku {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: svorka {} už existuje; druhý symbol na tomto patře by byl tatáž svorka
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: svorka {} má v souboru projektu patro mimo 1 až 9; platí jako žádné patro
-{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: svorka {} má patro z lišty; změňte ho tam (set_terminal bez id) nebo ho nejdřív nastavte na 1
-{}: terminal {} has its levels on its symbols; change them there	{}: svorka {} má patra na svých symbolech; změňte je tam
-{}: terminal {} has levels both from the strip and on its symbols	{}: svorka {} má patra z lišty i na svých symbolech
-{}: terminal {} is on level {}, but no terminal block is before it	{}: svorka {} je na patře {}, ale před ní není žádný svorkový blok
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: svorka {} stojí na bloku svorky, která není na svorkovnici
 {}: terminal {} uses {} levels, its part {} has {}	{}: svorka {} používá {} pater, její artikl {} má {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: svorky {} jsou {} mm nad podlahou, vyžaduje se alespoň {} mm
@@ -3130,4 +3116,3 @@ yellow	žlutá
 {}{} has to be reworked: {}	{}{} je nutné přepracovat: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
-… {} more rows – see Reports window / CSV export	… další řádky ({}) – viz okno výkazů / export CSV

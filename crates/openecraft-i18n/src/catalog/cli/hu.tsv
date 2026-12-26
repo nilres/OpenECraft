@@ -29,7 +29,6 @@ CSV content instead of a file	CSV-tartalom fájl helyett
 CSV file	CSV-fájl
 CSV or Excel file	CSV- vagy Excel-fájl
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV- vagy JSON-fájl, KiCad hálózati lista (.net) vagy FreeCAD-dokumentum (.FCStd)
-CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- vagy EDZ-fájl
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- vagy ZIP-fájl
 Catalog data; without id it is derived from the name	Katalógusadatok; azonosító nélkül a névből képződik
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Egyszerre sok projektfájlban módosítja a projekttulajdonságokat (name, description, company, creator, date, revision mezők vagy projekttulajdonságok)
@@ -279,7 +278,6 @@ Sign in in the web browser: {}	Jelentkezzen be a webböngészőben: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Bejelentkezik a Cloudflare Access mögötti alkatrészkiszolgálóra a webböngészőben (felügyelt OAuth), és menti a bejelentkezést ehhez a Windows-felhasználóhoz; az OpenECraft, a parancssor és az MCP ezt használja
 Start anew at rest before the steps	A lépések előtt újraindítás nyugalmi állapotból
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Indítás projektsablonból (list_project_templates: a mellékeltek, például Gép vagy Közvetlen motorindító, és a sablonmappában lévők) vagy sablonfájlból
-Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Indítás projektsablonból: beépítettből (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) vagy projektfájlból
 Start from an example project (names: list_examples)	Indulás egy mintaprojektből (nevek: list_examples)
 Start from the demo project	Kezdés a bemutatóprojektből
 Step {}: unknown command {}	{}. lépés: ismeretlen parancs: {}
@@ -314,7 +312,6 @@ This project is from before text sizes were heights of the capitals (ISO 3098): 
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Lerövidíti az alkatrészszerver összes alkatrészének előzményeit, eltávolítja a már nem használt fájlokat, és tömöríti az adatbázist (csak rendszergazdák)
 Unknown command: {}. Run openecraft-cli help for a list.	Ismeretlen parancs: {}. A listát az openecraft-cli help parancs jeleníti meg.
 Unknown example {}: see list_examples	Ismeretlen példa: {}; lásd list_examples
-Unknown format {}: give oec, oecp or oecz	Ismeretlen formátum: {}; adjon meg oec, oecp vagy oecz értéket
 Unknown letter code scheme: {}	Ismeretlen betűkódséma: {}
 Unknown pane: {}	Ismeretlen panel: {}
 Unknown plugin: {}	Ismeretlen bővítmény: {}
@@ -332,7 +329,6 @@ Values to set (name: value; an empty value removes a property)	Beállítandó é
 Variant (default A): another variant of a macro of this name	Változat (alapértelmezés A): egy ilyen nevű makró további változata
 Vault user name (signs in)	Vault-felhasználónév (bejelentkezik)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Mit tartalmaz a másolat: full (alapértelmezett), without_reports, header (csak fejlécadatok) vagy interactive (fejlécadatok és interaktív oldalak)
-What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mi kerül kiírásra: oec (projektfájl), oecp (felosztott projekt saját mappában) vagy oecz (archívum); alapértelmezés: a kimenet kiterjesztése szerint
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mi kerül kiírásra: oec (projektfájl), oecproj (projektmappa saját mappában), oecp (felosztott projekt saját mappában) vagy oecz (archívum); alapértelmezés: a kimenet kiterjesztése szerint
 Who creates the project (Created by)	Ki hozza létre a projektet (Létrehozta)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Kiszámítja egy projektsablon értékeit a megadott paraméterekhez (névleges áram, beállítási tartományok, cikkek) projekt indítása nélkül

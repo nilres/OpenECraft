@@ -29,7 +29,6 @@ CSV content instead of a file	CSV-innehåll i stället för en fil
 CSV file	CSV-fil
 CSV or Excel file	CSV- eller Excel-fil
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV- eller JSON-fil, KiCad-nätlista (.net) eller FreeCAD-dokument (.FCStd)
-CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- eller EDZ-fil
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- eller ZIP-fil
 Catalog data; without id it is derived from the name	Katalogdata; utan ID härleds det från namnet
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Ändrar projektegenskaper i många projektfiler samtidigt (fälten name, description, company, creator, date, revision eller projektegenskaper)
@@ -278,7 +277,6 @@ Sign in in the web browser: {}	Logga in i webbläsaren: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Loggar in på artikelservern bakom Cloudflare Access i webbläsaren (hanterad OAuth) och sparar inloggningen för den här Windows-användaren; OpenECraft, kommandoraden och MCP använder den
 Start anew at rest before the steps	Starta om i vila före stegen
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Börja från en projektmall (list_project_templates: de medföljande som Maskin eller Motorstartare direktstart, och de i mallmappen) eller en mallfil
-Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Börja från en projektmall: en inbyggd (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) eller en projektfil
 Start from an example project (names: list_examples)	Utgå från ett exempelprojekt (namn: list_examples)
 Start from the demo project	Börja från demoprojektet
 Step {}: unknown command {}	Steg {}: okänt kommando {}
@@ -313,7 +311,6 @@ This project is from before text sizes were heights of the capitals (ISO 3098): 
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Kortar historiken för alla artiklar på artikelservern, tar bort filer som inte längre används och komprimerar databasen (endast administratörer)
 Unknown command: {}. Run openecraft-cli help for a list.	Okänt kommando: {}. Kör openecraft-cli help för att få en lista.
 Unknown example {}: see list_examples	Okänt exempel {}: se list_examples
-Unknown format {}: give oec, oecp or oecz	Okänt format {}: ange oec, oecp eller oecz
 Unknown letter code scheme: {}	Okänt schema för bokstavskoder: {}
 Unknown pane: {}	Okänd panel: {}
 Unknown plugin: {}	Okänt plugin: {}
@@ -331,7 +328,6 @@ Values to set (name: value; an empty value removes a property)	Värden som ska a
 Variant (default A): another variant of a macro of this name	Variant (standard A): ytterligare en variant av ett makro med detta namn
 Vault user name (signs in)	Vault-användarnamn (loggar in)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Vad kopian innehåller: full (standard), without_reports, header (endast huvuddata) eller interactive (huvuddata och interaktiva sidor)
-What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Vad som skrivs: oec (projektfil), oecp (delat projekt i en egen mapp) eller oecz (arkiv); standard: enligt utdatafilens filändelse
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Vad som skrivs: oec (projektfil), oecproj (projektmapp i en egen mapp), oecp (delat projekt i en egen mapp) eller oecz (arkiv); standard: enligt utdatafilens filändelse
 Who creates the project (Created by)	Vem som skapar projektet (Skapad av)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Beräknar värdena i en projektmall för de angivna parametrarna (märkström, inställningsområden, artiklar) utan att starta ett projekt

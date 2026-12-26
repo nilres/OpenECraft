@@ -69,15 +69,6 @@ impl Default for Limits {
     }
 }
 
-/// Whether `run_code` previews changes or commits them as one undo step.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum RunMode {
-    DryRun,
-    #[default]
-    Apply,
-}
-
 /// Which resource limit stopped a program.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

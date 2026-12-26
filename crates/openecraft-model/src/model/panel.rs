@@ -9,7 +9,6 @@ use serde::{Deserialize, Serialize};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::{p, P, R};
 use openecraft_i18n::tr_const;
-use std::collections::HashSet;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -2225,11 +2224,6 @@ impl Fastening {
         Fastening::ALL.into_iter().filter(|f| kind != ItemKind::Rail || f.is_auto() || f.fixes()).collect()
     }
 
-    /// Riveted: no screw, the head of a blind rivet.
-    pub fn is_rivet(self) -> bool {
-        self == Fastening::Rivet
-    }
-
     /// Operation of a fixing point in the NC lists (machine data, not translated).
     pub fn operation(self) -> &'static str {
         match self {
@@ -2761,15 +2755,6 @@ impl Layout {
                 (Some(a), Some(b)) => a.hours == b.hours && one(&(&a.place, a.latitude, a.longitude, a.zone), &(&b.place, b.latitude, b.longitude, b.zone)),
                 (a, b) => a.is_none() && b.is_none(),
             }
-    }
-
-    pub fn placed_tags(&self) -> HashSet<&str> {
-        self.enclosures
-            .iter()
-            .flat_map(|e| e.items.iter())
-            .filter(|i| i.kind == ItemKind::Device)
-            .map(|i| i.tag.as_str())
-            .collect()
     }
 
     /// Enclosure index and item of a placed device.

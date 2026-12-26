@@ -447,7 +447,6 @@ Back to its automatic place	Takaisin automaattiseen paikkaan
 Back to main window	Takaisin pääikkunaan
 Back to the automatic place and settings	Takaisin automaattiseen paikkaan ja asetuksiin
 Back to the even columns and rows	Takaisin tasavälisiin sarakkeisiin ja riveihin
-Back to the project (Esc)	Takaisin projektiin (Esc)
 Back to the workspace (Esc)	Takaisin työtilaan (Esc)
 Back to what the part of the window says, or to the usual values	Takaisin ikkunan osan mukaiseksi tai tavallisiin arvoihin
 Back-up up to (kA)	Varasuojaus asti (kA)
@@ -541,7 +540,6 @@ Cable ends	Kaapelin päät
 Cable from	Kaapeli kohteesta
 Cable markers	Kaapelimerkit
 Cable passage to {}	Kaapelin läpivientiaukko kohteeseen {}
-Cable {}: {} cores assigned	Kaapeli {}: {} johdinta määritetty
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kaapelit ja putket reititetään uudelleen taustalla; siihen asti 3D-näkymä näyttää niiden aiemmat reitit.
 Cables and tubes	Kaapelit ja putket
 Cables, tubes and pipes are routed through it from one building to the other	Kaapelit, letkut ja putket reititetään sen kautta rakennuksesta toiseen
@@ -639,7 +637,6 @@ Choose a 19-inch rack first: 19-inch parts go on its rails.	Valitse ensin 19 tuu
 Choose a cabinet first: mounting planes divide its inside.	Valitse ensin kaappi: asennustasot jakavat sen sisätilan.
 Choose a file of another system, e.g. a device list, to see what importing it into the open project would change.	Valitse toisen järjestelmän tiedosto, esim. laiteluettelo, nähdäksesi mitä sen tuonti muuttaisi avoimessa projektissa.
 Choose a fill first: a shape without a fill needs its outline	Valitse ensin täyttö: täytötön muoto tarvitsee ääriviivansa
-Choose a level to put a floor plan on paper (a scan or drawing) under it.	Valitse kerros, jonka alle paperinen pohjapiirros (skannaus tai piirustus) asetetaan.
 Choose a model of the service	Valitse palvelun malli
 Choose a revision, a checkpoint or a project file to compare the project with.	Valitse revisio, tarkistuspiste tai projektitiedosto, johon projektia verrataan.
 Choose a room first: floor-standing parts go on its floor.	Valitse ensin huone: lattialle sijoitettavat osat tulevat sen lattialle.
@@ -868,7 +865,6 @@ Connectors	Liittimet
 Connects free connection points of the selected symbols with facing ones	Yhdistää valittujen symbolien vapaat liitäntäpisteet vastakkaisiin
 Connects to the project server and shows its projects, without the project of the last session	Yhdistää projektipalvelimeen ja näyttää sen projektit ilman viime istunnon projektia
 Consecutive addresses from the start byte, in schematic order	Peräkkäiset osoitteet aloitustavusta alkaen piirikaavion järjestyksessä
-Contact image below coils	Kosketinkuvio kelojen alla
 Contact image of coils and overload relays	Kelojen ja lämpöreleiden kosketinkuvio
 Contact image placed by hand	Kosketinkuvio sijoitettu käsin
 Contacts with connection points	Koskettimet liitäntäpisteineen
@@ -1221,7 +1217,6 @@ Drag an end of a selected wire to move only that end. Alt-drag reverses Keep con
 Drag an entry into the page, or click it and then click into the page.	Vedä merkintä sivulle tai napsauta sitä ja sitten sivua.
 Drag the contact image of a selected symbol to place it by hand.	Vedä valitun symbolin kosketinkuviota sijoittaaksesi sen käsin.
 Drag the contact image of the selected symbol to place it.	Vedä valitun symbolin kosketinkuviota sijoittaaksesi sen.
-Drag the core designation or the cable tag of the selected wire to place it.	Vedä valitun johtimen johdinmerkintää tai kaapelin tunnusta sijoittaaksesi sen.
 Drag the designation of the selected point to place it	Sijoita valitun pisteen tunnus vetämällä sitä
 Drag the name or the cross reference of the selected point to place it.	Vedä valitun pisteen nimeä tai ristiviittausta sijoittaaksesi sen.
 Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	Vedä neliöstä: siirrä asennustasoa · kahva sen edessä: etäisyys · kahvat reunoilla: koko · Del: poista · napsautus muualle: poista valinta
@@ -1274,7 +1269,6 @@ Drop between two buildings to move it there	Pudota kahden rakennuksen väliin si
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Pudota kahden rivin väliin siirtääksesi kotelon sinne; rivitetty kotelo siirtyy rivityksensä sisällä tai sen mukana
 Drop between two rows to move the room there, onto a level to put it on that level	Pudota kahden rivin väliin siirtääksesi tilan sinne, kerrokseen sijoittaaksesi sen siihen kerrokseen
 Drop here to move to the top level	Pudota tähän siirtääksesi ylimmälle tasolle
-Drop onto a level to put the room on it	Pudota kerrokseen sijoittaaksesi tilan siihen
 Drop {} here	Pudota {} tähän
 Drop {} onto one of the highlighted places	Pudota {} johonkin korostetuista kohdista
 Drop {} onto {} to add it to the device	Pudota {} kohteeseen {} lisätäksesi sen laitteeseen
@@ -1796,7 +1790,6 @@ Imported {} macros	Tuotu {} makroa
 Imported {} page templates	Tuotu {} sivumallia
 Imported {} parts into the database	Tuotu {} osaa tietokantaan
 Imported {} rule sets	Tuotu {} sääntökokoelmaa
-Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Tuotu {} asemaa, {} moduulia, {} väyläjärjestelmää, {} yhteyttä; {} osoitetta ja {} tekstiä muutettu
 Imported {} title blocks, {} report schemes and {} report definitions	Tuotu {} nimiötä, {} raporttimallia ja {} raporttimääritystä
 Imported {}. Not imported: {}	{} tuotu. Ei tuotu: {}
 Importing {} from the parts server…	Tuodaan {} osapalvelimelta…
@@ -1970,7 +1963,6 @@ Leader line	Viiteviiva
 Leave empty to join column and row without a separator (/3.4B)	Jätä tyhjäksi yhdistääksesi sarakkeen ja rivin ilman erotinta (/3.4B)
 Leave it	Jätä ennalleen
 Leave out the ceilings of the rooms and the roofs in the 3D view	Jätä tilojen katot ja yläpohjat pois 3D-näkymästä
-Leave out the ceilings of the rooms in the 3D view	Jätä tilojen katot pois 3D-näkymästä
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Jätä kaikkien johtokanavien kannet pois 3D-näkymästä: niissä olevat johtimet näkyvät
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Jätä aurinkopaneelikenttien moduulit pois 3D-näkymästä: kiskot, kattokoukut, telineet, maadoitus ja kaapelointi näkyvät
 Leave out the walls between the eye and the inside of the room or enclosure in the 3D view	Jätä katsojan ja tilan tai kotelon sisäosan väliset seinät pois 3D-näkymästä
@@ -2356,7 +2348,6 @@ No cables yet. Draw a cable definition across wires or add a cable.	Ei vielä ka
 No category	Ei luokkaa
 No change requests yet.	Ei vielä muutospyyntöjä.
 No changes since revision {}.	Ei muutoksia revision {} jälkeen.
-No changes since the last revision.	Ei muutoksia viimeisimmän revision jälkeen.
 No check scheme	Ei tarkistusmallia
 No clear placement found. Change the side or clearance, or move the labels individually.	Vapaata sijoituspaikkaa ei löytynyt. Vaihda puolta tai etäisyyttä tai siirrä merkintöjä yksitellen.
 No data of other systems imported yet.	Muiden järjestelmien tietoja ei ole vielä tuotu.
@@ -2410,7 +2401,6 @@ No plugs: place plug pins (symbol group Plugs) in a schematic first.	Ei pistolii
 No problems found	Ongelmia ei löytynyt
 No program: the outputs are what is set by hand.	Ei ohjelmaa: lähdöt ovat sitä, mitä käsin asetetaan.
 No project is open	Yhtään projektia ei ole auki
-No project is open: open or create one	Yhtään projektia ei ole auki: avaa tai luo projekti
 No projects. Add a folder with project files.	Ei projekteja. Lisää projektitiedostoja sisältävä kansio.
 No protective devices of final circuits in the schematic yet: draw them in the schematic of the distribution board first.	Kytkentäkaaviossa ei ole vielä loppuvirtapiirien suojalaitteita: piirrä ne ensin jakokeskuksen kytkentäkaavioon.
 No report pages to output	Ei tulostettavia raporttisivuja
@@ -2715,7 +2705,6 @@ Page {} cannot be told apart by its name, rename it first	Sivua {} ei voi erotta
 Page {} is locked by {}: nothing can be copied onto it.	Sivu {} on käyttäjän {} lukitsema: sille ei voi kopioida mitään.
 Page {} is now page {}	Sivu {} on nyt sivu {}
 Page {} locked	Sivu {} lukittu
-Page {} – {}	Sivu {} – {}
 Page, Insert center and properties	Sivu, Lisäyskeskus ja ominaisuudet
 Pages and structure	Sivut ja rakenne
 Pages and templates using the frame follow	Kehystä käyttävät sivut ja mallit seuraavat
@@ -3144,7 +3133,6 @@ Rename the folder {} to	Nimeä kansio {} uudelleen nimelle
 Renames the code on all pages	Nimeää koodin uudelleen kaikilla sivuilla
 Renames the devices (all their functions, also on other pages)	Nimeää laitteet uudelleen (kaikki niiden toiminnot, myös muilla sivuilla)
 Renames the identifier and the levels below it on all pages and in all device tags	Nimeää tunnuksen ja sen alemmat tasot uudelleen kaikilla sivuilla ja kaikissa laitetunnuksissa
-Renames the identifier on all pages and in all device tags	Nimeää tunnuksen uudelleen kaikilla sivuilla ja kaikissa laitetunnuksissa
 Rename…	Nimeä uudelleen…
 Renaming the folder {}…	Nimetään kansiota {} uudelleen…
 Renaming this cable requires permission to edit the project data and all affected pages.	Tämän kaapelin uudelleennimeäminen vaatii muokkausoikeuden projektitietoihin ja kaikkiin asianomaisiin sivuihin.
@@ -3372,7 +3360,6 @@ Saves a copy of the project under another name: the whole project, without repor
 Saves the layers with their settings as a settings scheme for other projects	Tallentaa tasot asetuksineen asetusskeemaksi muita projekteja varten
 Saves the pages in the simulated state, the timing diagram or the recorded values	Tallentaa sivut simuloidussa tilassa, ajoituskaavion tai tallennetut arvot
 Saves the placed properties as a placement scheme of the project	Tallentaa sijoitetut ominaisuudet projektin sijoitteluskeemaksi
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Tallentaa projektin ilman revisioita, vertailutiloja, tarkastusta ja johdotusmerkintöjä mallina uusia projekteja varten
 Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Tallentaa projektin ilman revisioita, tarkistuspisteitä, tarkastusta ja johdotusmerkintöjä mallina uusia projekteja varten mallikansioon mukana tulevien mallien rinnalle
 Saves the project's own properties, function definitions and schemes for other projects	Tallentaa projektin omat ominaisuudet, toimintomäärittelyt ja skeemat muita projekteja varten
 Saves the workspace, the arrangement of the panels and the open windows	Tallentaa työtilan, paneelien järjestyksen ja avoimet ikkunat
@@ -3994,7 +3981,6 @@ The items are selected and moved together	Kohteet valitaan ja siirretään yhdes
 The items selected on the page go along with the request	Sivulla valitut kohteet lähetetään pyynnön mukana
 The key {} cannot be written in a format.	Avainta {} ei voi kirjoittaa muotoon.
 The labeling scheme comes from the standard {}: copy it to change it	Merkintäskeema tulee standardista {}: kopioi se muuttaaksesi sitä
-The last save failed: the changes are not saved on the project server	Viimeisin tallennus epäonnistui: muutoksia ei ole tallennettu projektipalvelimelle
 The last save failed: {}. Your changes are not saved on the project server.	Viimeisin tallennus epäonnistui: {}. Muutoksiasi ei ole tallennettu projektipalvelimelle.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Viimeisin tallennus epäonnistui: {}. Muutoksiasi ei ole tallennettu projektipalvelimelle; automaattinen tallennus yrittää uudelleen.
 The level of a building the room is on (Layout space › Buildings); it moves with the building and its level	Rakennuksen kerros, jossa tila sijaitsee (Asennustila › Rakennukset); se siirtyy rakennuksen ja kerroksen mukana
@@ -4194,7 +4180,6 @@ The share of the light the slats reflect	Lamellien heijastaman valon osuus
 The share of the opening its frame and bars take	Karmin ja ristikkojen viemän aukon osuus
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Työtason osuus, jolla pelkkä päivänvalo riittää vähintään puolella käyttötunneista
 The side of {} is open	Kohteen {} puoli on avoin
-The sign-in preference was changed in another window.	Kirjautumisasetus muutettiin toisessa ikkunassa.
 The simulation is to start this program to reach a PLC outside it:	Simulaation tulee käynnistää tämä ohjelma tavoittaakseen ulkopuolisen PLC:n:
 The simulation is {} ms behind the clock	Simulaatio on {} ms jäljessä kelloa
 The source language changed meanwhile	Lähdekieli on muuttunut sillä välin
@@ -4327,7 +4312,6 @@ Twin ferrules where two wires share a connection point	Kaksoispääteholkit, kun
 Two fingers	Kaksi sormea
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Kaksi lehteä, kumpikin saranoitu ulkoreunastaan; oven laitteet kulkevat keskikohtansa alla olevan lehden mukana
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Tässä on kohdattava kaksi johdinta suorassa kulmassa. Automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen.
-Type a command by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Kirjoita komento nimellä tai lyhenteellä (l viiva, rec suorakulmio, sa tallenna) tilariville ja paina Enter
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Kirjoita editorin tai lisäosan komento tilariville sen nimellä tai lyhyellä aliaksella (l viiva, rec suorakulmio, sa tallenna) ja paina Enter
 Type a point	Kirjoita piste
 Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Kirjoita piste ja paina Enter: x y millimetreinä peruspisteestä, @dx dy suhteessa viimeiseen pisteeseen, @pituus<kulma (astetta) tai !x y sivulla; toimii kuin nykyisen työkalun napsautus
@@ -5039,7 +5023,6 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} was taken there and is now {}.	{} oli siellä jo käytössä ja on nyt {}.
 {} windows	{} ikkunaa
 {} wire pieces joined	{} johdonpalaa yhdistetty
-{} wires are cores of the cable	{} johtoa on kaapelin johtimia
 {} wires changed	{} johtoa muutettu
 {} wires numbered	{} johtoa numeroitu
 {} wires, {} cables and {} tubes routed	{} johtoa, {} kaapelia ja {} putkea reititetty
@@ -5060,7 +5043,6 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} – {} ({} pages)	{} – {} ({} sivua)
 {} – {} ({} pages, {} frozen)	{} – {} ({} sivua, {} jäädytetty)
 {} – {} here (Esc cancels)	{} – {} tässä (Esc peruuttaa)
-{} – {} of {} placed	{} – {}/{} sijoitettu
 {}, freestanding	{}, maa-asennus
 {}, {} (copy of {}, revision {})	{}, {} (kopio projektista {}, revisio {})
 {}. The message has changed since; it said: {}	{}. Viesti on muuttunut sen jälkeen; aiempi teksti oli: {}

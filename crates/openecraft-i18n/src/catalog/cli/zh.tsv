@@ -27,7 +27,6 @@ Built-in workspace: schematic, panel, wiring, mounting, review, preplanning, sim
 CSV content instead of a file	CSV 内容（代替文件）
 CSV file	CSV 文件
 CSV or Excel file	CSV 或 Excel 文件
-CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV、JSON、BMEcat、EPLAN XML 或 EDZ 文件
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV、JSON、BMEcat、EPLAN XML、EDZ 或 ZIP 文件
 Catalog data; without id it is derived from the name	目录数据；未指定 ID 时根据名称生成
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	一次更改多个项目文件中的项目属性（字段 name、description、company、creator、date、revision 或项目属性）
@@ -267,7 +266,6 @@ Sign in in the web browser: {}	在网页浏览器中登录：{}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	在网页浏览器中登录 Cloudflare Access 后面的部件服务器（托管 OAuth），并为此 Windows 用户保存登录；OpenECraft、命令行和 MCP 会使用它
 Start anew at rest before the steps	在步骤之前从初始状态重新开始
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	从项目模板（list_project_templates：内置模板，如“机器”或“电机启动器（直接启动）”，以及模板文件夹中的模板）或模板文件开始
-Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	从项目模板开始：内置模板（Machine、Distribution board (IEC 61439)、Empty (IEC 60204-1)）或项目文件
 Start from an example project (names: list_examples)	从示例项目开始（名称：list_examples）
 Start from the demo project	从演示项目开始
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	在部件服务器上为部件存储文件（数据手册、图像、模型、宏 …）
@@ -300,7 +298,6 @@ This project is from before text sizes were heights of the capitals (ISO 3098): 
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	精简部件服务器上所有部件的历史记录，删除不再使用的文件并压缩数据库（仅限管理员）
 Unknown command: {}. Run openecraft-cli help for a list.	未知命令：{}。运行 openecraft-cli help 查看列表。
 Unknown example {}: see list_examples	未知示例 {}：请参阅 list_examples
-Unknown format {}: give oec, oecp or oecz	未知格式 {}：请指定 oec、oecp 或 oecz
 Unknown letter code scheme: {}	未知字母代码方案：{}
 Unknown pane: {}	未知窗格：{}
 Unknown plugin: {}	未知插件：{}
@@ -318,7 +315,6 @@ Values to set (name: value; an empty value removes a property)	要设置的值�
 Variant (default A): another variant of a macro of this name	变体（默认 A）：同名宏的另一个变体
 Vault user name (signs in)	Vault 用户名（用于登录）
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	副本包含的内容：full（默认）、without_reports、header（仅表头数据）或 interactive（表头数据和交互式页）
-What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	写入的内容：oec（项目文件）、oecp（单独文件夹中的拆分项目）或 oecz（归档）；默认：按输出的扩展名
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	写入的内容：oec（项目文件）、oecproj（单独文件夹中的项目文件夹）、oecp（单独文件夹中的拆分项目）或 oecz（归档）；默认：按输出的扩展名
 Who creates the project (Created by)	项目的创建者 (创建者)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	计算项目模板在给定参数下的值（额定电流、设定范围、部件），无需新建项目

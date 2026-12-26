@@ -1796,11 +1796,6 @@ pub fn no_values() -> &'static Values {
     NONE.get_or_init(Values::new)
 }
 
-/// Whether the own value of a yes / no property ([`own`]) is yes.
-pub fn own_flag<V: ValueMap + ?Sized>(prj: &Project, object: rows::ObjectId, values: &V, key: &str) -> bool {
-    own(prj, object, values, key).is_some_and(|v| v == "true")
-}
-
 /// Writes the own value of a property without the checks of [`set`], for the bookkeeping of
 /// renames and links; "" removes it. A property kept in the maps is written there.
 pub fn put(prj: &mut Project, obj: &Object, key: &str, value: &str) {

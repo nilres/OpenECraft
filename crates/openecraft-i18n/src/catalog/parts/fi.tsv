@@ -110,14 +110,8 @@ Control cable	Ohjauskaapeli
 Converters	Muuttajat
 Cooling units	Jäähdytyskoneikot
 Could not read the saved credential (system error {})	Tallennettuja kirjautumistietoja ei voitu lukea (järjestelmävirhe {})
-Could not read the saved project-server sign-in (system error {})	Tallennettua projektipalvelimen kirjautumista ei voitu lukea (järjestelmävirhe {})
-Could not read the shared Data Portal token (Windows error {})	Yhteisen Data Portal -tunnisteen lukeminen epäonnistui (Windows-virhe {})
 Could not remove the saved credential (system error {})	Tallennettuja kirjautumistietoja ei voitu poistaa (järjestelmävirhe {})
-Could not remove the saved project-server sign-in (system error {})	Tallennettua projektipalvelimen kirjautumista ei voitu poistaa (järjestelmävirhe {})
-Could not remove the shared Data Portal token (Windows error {})	Yhteisen Data Portal -tunnisteen poistaminen epäonnistui (Windows-virhe {})
 Could not save the credential (system error {})	Kirjautumistietoja ei voitu tallentaa (järjestelmävirhe {})
-Could not save the project-server sign-in (system error {})	Projektipalvelimen kirjautumista ei voitu tallentaa (järjestelmävirhe {})
-Could not save the shared Data Portal token (Windows error {})	Yhteisen Data Portal -tunnisteen tallentaminen epäonnistui (Windows-virhe {})
 Coupling motor pumps	Kytkinmoottoripumput
 Couplings	Pikaliittimet
 Cover plates	Peitelevyt

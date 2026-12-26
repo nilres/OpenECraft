@@ -29,7 +29,6 @@ CSV content instead of a file	CSV-inhoud in plaats van een bestand
 CSV file	CSV-bestand
 CSV or Excel file	CSV- of Excel-bestand
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV- of JSON-bestand, KiCad-netlijst (.net) of FreeCAD-document (.FCStd)
-CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- of EDZ-bestand
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- of ZIP-bestand
 Catalog data; without id it is derived from the name	Catalogusgegevens; zonder ID wordt deze afgeleid van de naam
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Wijzigt projecteigenschappen in veel projectbestanden tegelijk (velden name, description, company, creator, date, revision of projecteigenschappen)
@@ -278,7 +277,6 @@ Sign in in the web browser: {}	Meld u aan in de webbrowser: {}
 Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Meldt aan bij de artikelserver achter Cloudflare Access in de webbrowser (managed OAuth) en slaat de aanmelding op voor deze Windows-gebruiker; OpenECraft, de opdrachtregel en MCP gebruiken haar
 Start anew at rest before the steps	Vóór de stappen opnieuw in rust starten
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Beginnen met een projectsjabloon (list_project_templates: de meegeleverde zoals Machine of Motor starter direct on line, en die van de sjablonenmap) of een sjabloonbestand
-Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Beginnen met een projectsjabloon: een ingebouwde (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) of een projectbestand
 Start from an example project (names: list_examples)	Beginnen met een voorbeeldproject (namen: list_examples)
 Start from the demo project	Beginnen met het demoproject
 Step {}: unknown command {}	Stap {}: onbekende opdracht {}
@@ -313,7 +311,6 @@ This project is from before text sizes were heights of the capitals (ISO 3098): 
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Kort de geschiedenis van alle artikelen op de artikelserver in, verwijdert bestanden die niet meer worden gebruikt en comprimeert de database (alleen beheerders)
 Unknown command: {}. Run openecraft-cli help for a list.	Onbekende opdracht: {}. Voer openecraft-cli help uit voor een lijst.
 Unknown example {}: see list_examples	Onbekend voorbeeld {}: zie list_examples
-Unknown format {}: give oec, oecp or oecz	Onbekende indeling {}: geef oec, oecp of oecz op
 Unknown letter code scheme: {}	Onbekend lettercodeschema: {}
 Unknown pane: {}	Onbekend paneel: {}
 Unknown plugin: {}	Onbekende plugin: {}
@@ -331,7 +328,6 @@ Values to set (name: value; an empty value removes a property)	In te stellen waa
 Variant (default A): another variant of a macro of this name	Variant (standaard A): een andere variant van een macro met deze naam
 Vault user name (signs in)	Vault-gebruikersnaam (meldt aan)
 What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Wat de kopie bevat: full (standaard), without_reports, header (alleen kopgegevens) of interactive (kopgegevens en interactieve pagina's)
-What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Wat er wordt geschreven: oec (projectbestand), oecp (gesplitst project in een eigen map) of oecz (archief); standaard: volgens de extensie van de uitvoer
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Wat er wordt geschreven: oec (projectbestand), oecproj (projectmap in een eigen map), oecp (gesplitst project in een eigen map) of oecz (archief); standaard: volgens de extensie van de uitvoer
 Who creates the project (Created by)	Wie het project maakt (Gemaakt door)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Berekent de waarden van een projectsjabloon voor de opgegeven parameters (nominale stroom, instelbereiken, artikelen) zonder een project te starten

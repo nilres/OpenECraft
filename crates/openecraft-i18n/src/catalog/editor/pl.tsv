@@ -326,7 +326,6 @@ Avoid:	Omijaj:
 Back	Wstecz
 Back to its automatic place	Powrót do automatycznego miejsca
 Back to main window	Wróć do okna głównego
-Back to the project (Esc)	Powrót do projektu (Esc)
 Back to what the part of the window says, or to the usual values	Z powrotem do tego, co podaje artykuł okna, lub do wartości zwykle przyjmowanych
 Back-up up to (kA)	Ochrona wsteczna do (kA)
 Background	Tło
@@ -404,7 +403,6 @@ Cable ends	Końce kabla
 Cable from	Kabel od
 Cable markers	Oznaczniki kabli
 Cable passage to {}	Przepust kablowy do {}
-Cable {}: {} cores assigned	Kabel {}: przypisane żyły: {}
 Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes.	Kable i rury są prowadzone ponownie w tle; do tego czasu widok 3D pokazuje ich wcześniejsze trasy.
 Cables and tubes	Kable i węże
 Cables…	Kable…
@@ -914,7 +912,6 @@ Drag an end of a selected wire to move only that end. Alt-drag reverses Keep con
 Drag an entry into the page, or click it and then click into the page.	Przeciągnij pozycję na stronę albo kliknij ją, a następnie kliknij na stronie.
 Drag the contact image of a selected symbol to place it by hand.	Przeciągnij obraz styków zaznaczonego symbolu, aby umieścić go ręcznie.
 Drag the contact image of the selected symbol to place it.	Przeciągnij obraz styków zaznaczonego symbolu, aby go umieścić.
-Drag the core designation or the cable tag of the selected wire to place it.	Przeciągnij oznaczenie żyły lub oznaczenie kabla zaznaczonego przewodu, aby je umieścić.
 Drag the name or the cross reference of the selected point to place it.	Przeciągnij nazwę lub odsyłacz zaznaczonego punktu, aby go umieścić.
 Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	Przeciągnij kwadrat: przesuń płaszczyznę montażową · uchwyt przed nią: odległość · uchwyty na krawędziach: rozmiar · Del: usuń · klik obok: odznacz
 Drag the tag of the selected symbol to place it.	Przeciągnij oznaczenie zaznaczonego symbolu, aby je umieścić.
@@ -956,7 +953,6 @@ Drop between the rows or onto a section	Upuść między wierszami lub na sekcji
 Drop between two buildings to move it there	Upuść między dwa budynki, aby go tam przenieść
 Drop between two rows to move the enclosure there; a bayed one moves within its line-up, or with it	Upuść między dwa wiersze, aby przenieść tam obudowę; obudowa w szeregu przesuwa się w obrębie szeregu lub razem z nim
 Drop between two rows to move the room there, onto a level to put it on that level	Upuść między dwa wiersze, aby przenieść tam pomieszczenie, na kondygnację, aby umieścić je na tej kondygnacji
-Drop onto a level to put the room on it	Upuść na kondygnację, aby umieścić na niej pomieszczenie
 Drop {} here	Upuść {} tutaj
 Drop {} onto one of the highlighted places	Upuść {} na jedno z wyróżnionych miejsc
 Drop {} onto {} to add it to the device	Upuść {} na {}, aby dodać go do urządzenia
@@ -1360,7 +1356,6 @@ Imported {} macros	Zaimportowano makra: {}
 Imported {} page templates	Zaimportowano szablony stron: {}
 Imported {} parts into the database	Zaimportowano artykuły do bazy danych: {}
 Imported {} rule sets	Zaimportowano zestawy reguł: {}
-Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Zaimportowano stacje: {}, moduły: {}, systemy magistral: {}, połączenia: {}; zmienione adresy: {}, teksty: {}
 Imported {} title blocks, {} report schemes and {} report definitions	Zaimportowano tabliczki rysunkowe: {}, wzorce raportów: {} i definicje raportów: {}
 Imported {}. Not imported: {}	Zaimportowano {}. Nie zaimportowano: {}
 Importing {} from the parts server…	Importowanie {} z serwera artykułów…
@@ -1818,7 +1813,6 @@ No cables defined.	Nie zdefiniowano kabli.
 No cables yet. Draw a cable definition across wires or add a cable.	Brak kabli. Narysuj definicję kabla przez przewody lub dodaj kabel.
 No change requests yet.	Brak wniosków o zmianę.
 No changes since revision {}.	Brak zmian od rewizji {}.
-No changes since the last revision.	Brak zmian od ostatniej rewizji.
 No data of other systems imported yet.	Nie zaimportowano jeszcze danych innych systemów.
 No device has its main function in the box.	Żadne urządzenie nie ma funkcji głównej w ramce.
 No device has mounting data yet: assign parts with dimensions to the devices (Properties › Parts).	Żadne urządzenie nie ma jeszcze danych montażowych: przypisz urządzeniom artykuły z wymiarami (Właściwości › Artykuły).
@@ -1858,7 +1852,6 @@ No plugin adds a pane.	Żadna wtyczka nie dodaje panelu.
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Brak wtyków: najpierw umieść piny wtyku (grupa symboli Wtyki) na schemacie.
 No problems found	Nie znaleziono problemów
 No program: the outputs are what is set by hand.	Brak programu: wyjścia mają stan ustawiony ręcznie.
-No project is open: open or create one	Żaden projekt nie jest otwarty: otwórz lub utwórz projekt
 No projects. Add a folder with project files.	Brak projektów. Dodaj folder z plikami projektów.
 No report pages to output	Brak stron raportów do wyprowadzenia
 No revision yet. Changes are tracked from the first revision on.	Brak rewizji. Zmiany są śledzone od pierwszej rewizji.
@@ -2103,7 +2096,6 @@ Page {} cannot be told apart by its name, rename it first	Strony {} nie można o
 Page {} is locked by {}: nothing can be copied onto it.	Strona {} jest zablokowana przez {}: nie można na nią nic skopiować.
 Page {} is now page {}	Strona {} jest teraz stroną {}
 Page {} locked	Strona {} zablokowana
-Page {} – {}	Strona {} – {}
 Pages and templates using the frame follow	Strony i szablony używające tej ramki podążają za zmianą
 Pages of revision {}	Strony rewizji {}
 Pages of the panel layout and of buildings stay in their project	Strony zabudowy szafy i budynków pozostają w swoim projekcie
@@ -2428,7 +2420,6 @@ Rename property	Zmień nazwę właściwości
 Renames the code on all pages	Zmienia nazwę kodu na wszystkich stronach
 Renames the devices (all their functions, also on other pages)	Zmienia nazwy urządzeń (wszystkich ich funkcji, także na innych stronach)
 Renames the identifier and the levels below it on all pages and in all device tags	Zmienia nazwę identyfikatora i poziomów poniżej niego na wszystkich stronach i we wszystkich oznaczeniach urządzeń
-Renames the identifier on all pages and in all device tags	Zmienia nazwę identyfikatora na wszystkich stronach i we wszystkich oznaczeniach urządzeń
 Rename…	Zmień nazwę…
 Renumber 1 … n	Przenumeruj 1 … n
 Renumber contact	Przenumeruj styk
@@ -2616,7 +2607,6 @@ Saves a copy of the project under another name: the whole project, without repor
 Saves the layers with their settings as a settings scheme for other projects	Zapisuje warstwy z ich ustawieniami jako schemat ustawień dla innych projektów
 Saves the pages in the simulated state, the timing diagram or the recorded values	Zapisuje strony w stanie symulowanym, wykres czasowy lub zarejestrowane wartości
 Saves the placed properties as a placement scheme of the project	Zapisuje umieszczone właściwości jako schemat rozmieszczenia projektu
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Zapisuje projekt bez rewizji, wersji bazowych, przeglądu i znaczników okablowania jako szablon dla nowych projektów
 Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Zapisuje projekt bez rewizji, punktów kontrolnych, komentarzy i znaczników okablowania jako szablon dla nowych projektów, w folderze szablonów obok dołączonych
 Saves the project's own properties, function definitions and schemes for other projects	Zapisuje własne właściwości, definicje funkcji i schematy projektu dla innych projektów
 Saves the workspace, the arrangement of the panels and the open windows	Zapisuje obszar roboczy, układ paneli i otwarte okna
@@ -3927,7 +3917,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was taken there and is now {}.	{} było tam już zajęte i teraz to {}.
 {} windows	Okna: {}
 {} wire pieces joined	Scalone odcinki przewodów: {}
-{} wires are cores of the cable	Przewody będące żyłami kabla: {}
 {} wires changed	Zmienione przewody: {}
 {} wires numbered	Ponumerowano przewody: {}
 {} wires, {} cables and {} tubes routed	Poprowadzone przewody: {}, kable: {}, węże: {}
@@ -3945,7 +3934,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} – {} ({} pages)	{} – {} (strony: {})
 {} – {} ({} pages, {} frozen)	{} – {} (stron: {}, zamrożonych: {})
 {} – {} here (Esc cancels)	{} – {} tutaj (Esc anuluje)
-{} – {} of {} placed	{} – umieszczono {} z {}
 {}, freestanding	{}, naziemne
 {}, {} (copy of {}, revision {})	{}, {} (kopia {}, rewizja {})
 {}: a year made up of typical days	{}: rok złożony z typowych dni

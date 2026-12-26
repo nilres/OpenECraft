@@ -323,7 +323,6 @@ Circuit breaker 4-pole, thermal-magnetic	Автоматичний вимикач
 Circuit breakers, fuses, disconnectors and overload relays	Автоматичні вимикачі, запобіжники, роз’єднувачі та реле перевантаження
 Circuit diagrams	Принципові схеми
 Circuits, protective devices, switches and terminals labelled	Кола, захисні пристрої, вимикачі та клеми марковані
-Circular milling	Кругове фрезерування
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Класи редакції 2019 року за властивою функцією: -KF1 реле, -QA1 контактор, -SJ1 кнопка
 Classroom	Класна кімната
 Clear sky	Ясне небо
@@ -391,7 +390,6 @@ Contacts	Контакти
 Contacts of relays, contactors and timers	Контакти реле, контакторів і реле часу
 Contents	Вміст
 Continued on the next page	Продовження на наступній сторінці
-Contour milling	Контурне фрезерування
 Contractor	Підрядник
 Control cabinet	Шафа керування
 Control circuit {}	Коло керування {}
@@ -440,7 +438,6 @@ Counter switch NO	Лічильний вимикач, замикальний
 Country of origin	Країна походження
 Cover	Титульний аркуш
 Cover and front matter	Титульний аркуш і вступна частина
-Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate, temperature-rise verification and short circuit reports	Титульний аркуш, однолінійний огляд, сторінки схем, специфікація, звіти про клімат корпусу, перевищення температури та коротке замикання
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Титульний аркуш, зміст, сторінки схем із функцією та місцем, перелік пристроїв, специфікація, схеми клем і кабелів
 Create projects	Створювати проєкти
 Creation date	Дата створення
@@ -1168,7 +1165,6 @@ Manual switch NC	Ручний вимикач, розмикальний
 Manual switch NC, latching	Ручний вимикач, розмикальний, з фіксацією
 Manual switch NO	Ручний вимикач, замикальний
 Manual switch NO, latching	Ручний вимикач, замикальний, з фіксацією
-Manual work	Ручна робота
 Manufacturer's table	Таблиця виробника
 Manufacturing line (stations as levels)	Виробнича лінія (станції як рівні)
 Marker {}	Маркер {}
@@ -1320,7 +1316,6 @@ Neutral (N)	Нейтральний провідник (N)
 Neutral and protective conductors identified	Нульові та захисні провідники позначені
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Нейтральні провідники мають бути блакитними (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Новий власний пункт огляду
-Nibbling	Висічка
 No blind is \"{}\": {}	Немає сонцезахисту \"{}\": {}
 No client number is left for this working copy	Для цієї робочої копії не залишилося вільного номера клієнта
 No connection between {} and {}	Немає з'єднання між {} і {}
@@ -1545,7 +1540,6 @@ Page {} is locked	Сторінку {} заблоковано
 Page {} is no schematic, overview or graphics page: it takes no objects	Сторінка {} не є сторінкою схеми, огляду чи графіки: на ній не можна розміщувати об'єкти
 Page {} is out in subproject {}: insert or discard the subproject first	Сторінку {} винесено в підпроєкт {}: спочатку вставте підпроєкт назад або відкиньте його
 Page {} is released: it cannot be changed	Сторінку {} затверджено: її не можна змінити
-Page {} is released: unlock it to rename its devices	Сторінку {} затверджено: розблокуйте її, щоб перейменувати її пристрої
 Page {} shows an enclosure that no longer exists	Сторінка {} показує корпус, якого більше не існує
 Page {} takes no placements of functions: its symbols are graphics	Сторінка {} не приймає розміщень функцій: її символи є графікою
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Сторінка {}: ідентифікатор структури сторінки, рамки структури або області посилається на рядок {}, якого немає у файлі: задайте його знову
@@ -1748,7 +1742,6 @@ Pulse counter, electrical reset	Лічильник імпульсів, елек�
 Pulse counter, manual reset	Лічильник імпульсів, ручне скидання
 Pulse frequency	Частота імпульсів
 Pumps	Насоси
-Punching	Пробивання
 Punching machine	Координатно-пробивний прес
 Push button (installation)	Кнопка (електроустановка)
 Push button NC	Кнопка, розмикальна
@@ -2197,7 +2190,6 @@ Tank	Бак
 Tanks	Ємності
 Tap	Мітчик
 Tapped hole	Різьбовий отвір
-Tapping	Нарізання різьби
 Task area {}	Зона зорової задачі {}
 Task areas	Зони зорової задачі
 Task areas that do not reach their values: {}	Зони зорової задачі, які не досягають своїх значень: {}
@@ -2383,7 +2375,6 @@ The revision is already released	Ревізію вже затверджено
 The revision is not approved	Ревізію не погоджено
 The revision is not in review	Ревізія не на рецензуванні
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Приміщення з рядом шаф і насосами: двигуни насосів, живлені через кабельні вводи в дахах шаф, насос і бак на підлозі, кульові крани та манометр на стіні, а також труби DN25 водяного контуру, прокладені в 3D уздовж траси трубопроводу на стіні.
-The row lies on a released page	Рядок лежить на затвердженій сторінці
 The scheme needs a name	Схемі потрібна назва
 The separator of join stays its first argument	Роздільник join залишається його першим аргументом
 The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути
@@ -2844,7 +2835,6 @@ yellow	жовтий
 {} is not in the library {} of {}	{} не входить до бібліотеки {} символу {}
 {} is not on the same level as {}	{} не на тому самому рівні, що {}
 {} is not placed in the plant layout	{} не розміщено на плані установки
-{} is on page {}, which is released: renaming it would change the page	{} розташовано на сторінці {}, яку затверджено: перейменування змінило б сторінку
 {} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} закріплено на ревізії проєкту: спочатку відкріпіть його (pin_library_revision з unpin)
 {} is placed at the missing node {}	{} розміщено у відсутньому вузлі {}
 {} is planned twice ({} and {})	{} заплановано двічі ({} і {})
@@ -3029,10 +3019,6 @@ yellow	жовтий
 {}: terminal {} does not stand next to its block {}	{}: клема {} стоїть не поруч зі своїм блоком {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клема {} уже є; другий символ на цьому ярусі був би тією самою клемою
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеми {} у файлі проєкту ярус не від 1 до 9; він вважається відсутнім
-{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: ярус клеми {} задано колодкою; змініть його там (set_terminal без id) або спершу поставте 1
-{}: terminal {} has its levels on its symbols; change them there	{}: яруси клеми {} задано на її символах; змініть їх там
-{}: terminal {} has levels both from the strip and on its symbols	{}: у клеми {} яруси задано і колодкою, і на її символах
-{}: terminal {} is on level {}, but no terminal block is before it	{}: клема {} розташована на ярусі {}, але перед нею немає клемного блока
 {}: terminal {} stands on the block of a terminal that is not in the strip	{}: клема {} стоїть на блоці клеми, якої немає на колодці
 {}: terminal {} uses {} levels, its part {} has {}	{}: клема {} використовує ярусів: {}, її виріб {} має {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: клеми {} розташовано на {} мм над підлогою, потрібно щонайменше {} мм
@@ -3128,4 +3114,3 @@ yellow	жовтий
 {}{} has to be reworked: {}	{}{} потрібно доопрацювати: {}
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
-… {} more rows – see Reports window / CSV export	… ще рядків: {} – див. вікно звітів / експорт CSV

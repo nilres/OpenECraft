@@ -136,11 +136,6 @@ impl PropRows {
         out
     }
 
-    /// Whether a row has a property `pick` takes.
-    pub fn any_prop(&self, pick: impl Fn(PropId) -> bool) -> bool {
-        self.rows.keys().any(|k| pick(k.1))
-    }
-
     /// The first counter of a custom property of `client` after those of rows.
     pub fn next_prop_of(&self, client: u16) -> u64 {
         self.rows.keys().map(|k| k.1).filter(|p| !p.is_builtin() && !p.is_none() && p.client() == client).map(|p| p.counter() + 1).max().unwrap_or(0)

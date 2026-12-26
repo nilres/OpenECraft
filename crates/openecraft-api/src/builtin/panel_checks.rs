@@ -3,7 +3,7 @@
 //! manufacturability ([`openecraft_core::panel::validate`]), with commands for their
 //! rules.
 
-use crate::builtin::common::{num_in, NO_MAX};
+use crate::builtin::common::{enclosure_index, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Registry};
 use crate::{Info, Plugin, Text};
@@ -122,10 +122,6 @@ impl Plugin for PanelChecks {
         );
         Ok(())
     }
-}
-
-fn enclosure_index(prj: &Project, name: &str) -> Result<usize, String> {
-    prj.layout.enclosures.iter().position(|e| e.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))
 }
 
 fn rules_json(r: &PanelRules) -> Value {

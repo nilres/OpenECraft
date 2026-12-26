@@ -12,6 +12,7 @@ pub mod sqlite;
 
 use crate::auth::{sha256_hex, Account};
 use crate::bundled::{self, Bundle};
+use openecraft_auth::unix_now;
 use openecraft_parts::accessory::{accessories_of, mains_of};
 use openecraft_parts::api::{Accessories, ExportInfo, HistoryRetention, Installed, PartQuery};
 use openecraft_parts::portal::{brief, content, Attachment, AttachmentKind, Has, Catalog, ChangeKind, HistoryEntry, SearchResult, Submission};
@@ -234,10 +235,6 @@ pub fn open_backend(kind: StorageKind, path: &Path) -> io::Result<Box<dyn Backen
 
 pub(crate) fn now_nanos() -> u128 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0)
-}
-
-pub fn now() -> u64 {
-    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
 }
 
 /// The numbers of the parts a text search for `number` finds: the candidates of
@@ -486,7 +483,7 @@ impl Store {
         let mut store = Store { revision: backend.revision(), accounts: backend.accounts()?, backend, retention: HistoryRetention::default(), slim: Default::default(), keep_index: true };
         // A new database beside parts folders that hold parts (a checkout) takes them as they are.
         if store.revision == 0 && store.backend.count()? == 0 {
-            let time = now();
+            let time = unix_now();
             let parts = seed.into_iter().map(|p| Part { revision: 1, modified: time, ..p }).collect();
             store.backend.commit(Change { revision: 1, parts, ..Default::default() })?;
             store.revision = 1;
@@ -534,7 +531,7 @@ impl Store {
     pub fn trim_history(&mut self, retention: HistoryRetention) -> io::Result<(usize, usize)> {
         // Removing history entries keeps the revision: the next clean-up must not be
         // skipped if the files they used are not removed here (an error, a stop).
-        let trimmed = match self.backend.trim_history(HistoryLimit::new(retention, now())) {
+        let trimmed = match self.backend.trim_history(HistoryLimit::new(retention, unix_now())) {
             Ok(t) => t,
             Err(e) => {
                 let _ = self.backend.set_note(GARBAGE_NOTE, "");
@@ -672,7 +669,7 @@ impl Store {
             return Ok(0);
         }
         let revision = self.revision + 1;
-        let time = now();
+        let time = unix_now();
         let mut change = Change::default();
         for o in &outside {
             let (kind, part) = match &o.part {
@@ -797,7 +794,7 @@ impl Store {
     /// removes the files the changed parts no longer use (see [`Store::remove_unused`]).
     fn commit(&mut self, mut change: Change, new_revision: bool) -> io::Result<()> {
         change.revision = if new_revision { self.revision + 1 } else { self.revision };
-        change.history_limit = HistoryLimit::new(self.retention, now());
+        change.history_limit = HistoryLimit::new(self.retention, unix_now());
         let mut files = Vec::new();
         for number in change.parts.iter().map(|p| &p.number).chain(&change.deleted) {
             files.extend(self.file_refs(number)?);
@@ -911,7 +908,7 @@ impl Store {
     /// revision (an import of a parts folder).
     pub fn put_parts_with_files(&mut self, user: &str, parts: Vec<Part>, files: Vec<StoredFile>) -> io::Result<Vec<(Part, bool)>> {
         let revision = self.revision + 1;
-        let time = now();
+        let time = unix_now();
         let mut change = Change::default();
         let mut out = Vec::new();
         let mut seen: HashMap<String, usize> = HashMap::new();
@@ -1002,7 +999,7 @@ impl Store {
     /// Removes a part. Returns false if it did not exist.
     pub fn delete(&mut self, user: &str, number: &str) -> io::Result<bool> {
         let Some(old) = self.backend.part(number)? else { return Ok(false) };
-        let entry = HistoryEntry { revision: self.revision + 1, time: now(), user: user.into(), change: ChangeKind::Deleted, ..Default::default() };
+        let entry = HistoryEntry { revision: self.revision + 1, time: unix_now(), user: user.into(), change: ChangeKind::Deleted, ..Default::default() };
         let change = Change { deleted: vec![number.into()], history: vec![Snapshot { number: number.into(), entry, part: Some(old) }], ..Default::default() };
         self.commit(change, true)?;
         Ok(true)
@@ -1014,7 +1011,7 @@ impl Store {
         if self.backend.part(number)?.is_none() {
             return Ok(false);
         }
-        let entry = HistoryEntry { revision: self.revision + 1, time: now(), user: user.into(), change: ChangeKind::Removed, reason: reason.into() };
+        let entry = HistoryEntry { revision: self.revision + 1, time: unix_now(), user: user.into(), change: ChangeKind::Removed, reason: reason.into() };
         let history = vec![Snapshot { number: number.into(), entry, part: None }];
         self.commit(Change { deleted: vec![number.into()], purged: vec![number.into()], history, ..Default::default() }, true)?;
         Ok(true)
@@ -1060,7 +1057,7 @@ impl Store {
     /// Stores a catalog; its logo stays as it is ([`Store::set_logo`] changes it).
     pub fn put_catalog(&mut self, catalog: Catalog) -> io::Result<Catalog> {
         let logo = self.catalog(&catalog.id)?.and_then(|c| c.logo);
-        let stored = Catalog { modified: now(), parts: 0, logo, ..catalog };
+        let stored = Catalog { modified: unix_now(), parts: 0, logo, ..catalog };
         self.commit(Change { catalogs: vec![stored.clone()], ..Default::default() }, true)?;
         Ok(self.catalog(&stored.id)?.unwrap_or(stored))
     }
@@ -1083,7 +1080,7 @@ impl Store {
             catalog.logo = Some(Attachment { id: file_id.clone(), name: name.into(), kind: AttachmentKind::Image, size: data.len() as u64 });
             files.push(StoredFile { id: file_id, name: name.into(), data });
         }
-        let stored = Catalog { modified: now(), parts: 0, ..catalog };
+        let stored = Catalog { modified: unix_now(), parts: 0, ..catalog };
         self.commit(Change { catalogs: vec![stored.clone()], files, ..Default::default() }, true)?;
         self.remove_unused(old.into_iter().map(|l| l.id).collect())?;
         self.catalog(&stored.id)
@@ -1236,7 +1233,7 @@ impl Store {
 
     fn put_with_files(&mut self, user: &str, part: Part, files: Vec<StoredFile>) -> io::Result<Option<Part>> {
         let revision = self.revision + 1;
-        let time = now();
+        let time = unix_now();
         let stored = Part { revision, modified: time, ..part };
         let entry = HistoryEntry { revision, time, user: user.into(), change: ChangeKind::Changed, ..Default::default() };
         let change = Change {

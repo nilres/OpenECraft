@@ -165,8 +165,8 @@ pub fn demand(p: &Part, kind: FnKind, u: f32, three_phase: bool) -> Option<(f32,
     }
 }
 
-/// The part of a device with a function of this kind.
-fn part_with<'a>(prj: &'a Project, tag: &str, kind: FnKind) -> Option<std::borrow::Cow<'a, Part>> {
+/// The part of a device with a function of this kind, otherwise its first part.
+pub fn part_with<'a>(prj: &'a Project, tag: &str, kind: FnKind) -> Option<std::borrow::Cow<'a, Part>> {
     let mut parts = device_parts(prj, tag);
     let i = parts.iter().position(|p| p.functions.iter().any(|f| f.kind == kind)).unwrap_or(0);
     (i < parts.len()).then(|| parts.swap_remove(i))

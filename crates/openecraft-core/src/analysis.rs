@@ -381,14 +381,6 @@ impl Analysis {
         self.report_db.undeclared()
     }
 
-    /// Forgets the findings of the layout checks. The report tables follow the language
-    /// and the project as queries and need no clearing.
-    pub fn clear_reports(&self) {
-        if let Ok(mut m) = self.layout.lock() {
-            m.clear();
-        }
-    }
-
     /// The findings of the layout checks of enclosure `ei` ([`panel::validate`]),
     /// made on the first call (from the project the analysis was built from) and kept.
     pub fn layout_findings(&self, prj: &Project, ei: usize) -> Arc<Vec<panel::Finding>> {

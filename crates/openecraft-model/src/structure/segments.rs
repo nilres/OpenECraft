@@ -12,6 +12,7 @@
 
 use super::{is_designation, Aspect, Dt, FURTHER_DESIGNATIONS};
 use crate::model::structure::{split_level, StructureSegment, Structures};
+use crate::model::structure_refs::page_text;
 use crate::model::{natural_cmp, Page, Project};
 use std::collections::{HashMap, HashSet};
 
@@ -45,20 +46,9 @@ fn add(needed: &mut Needed, aspect: Aspect, id: &str) {
     }
 }
 
-fn page_field(pg: &Page, aspect: Aspect) -> &str {
-    match aspect {
-        Aspect::Assignment => &pg.assignment,
-        Aspect::Function => &pg.function,
-        Aspect::Installation => &pg.installation,
-        Aspect::Location => &pg.location,
-        Aspect::Other => &pg.other,
-        Aspect::Product => &pg.product,
-    }
-}
-
 fn add_page(needed: &mut Needed, pg: &Page) {
     for a in Aspect::ALL {
-        let id = page_field(pg, a);
+        let id = page_text(pg, a);
         if !id.is_empty() {
             add(needed, a, id);
         }

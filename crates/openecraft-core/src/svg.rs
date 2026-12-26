@@ -269,11 +269,6 @@ fn page_svg_in(prj: &Project, an: &Analysis, page_i: usize, mode: OutputMode, op
     d.out
 }
 
-/// All pages as HTML, drawn with the host's analysis.
-pub fn print_document_with(prj: &Project, an: &Analysis) -> String {
-    print_document_pages(prj, an, &(0..prj.pages.len()).collect::<Vec<_>>(), OutputMode::Colour)
-}
-
 /// The print document of the pages `sel` (indices in project order) in the output mode.
 pub fn print_document_pages(prj: &Project, an: &Analysis, sel: &[usize], mode: OutputMode) -> String {
     let mut out = String::new();

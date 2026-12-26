@@ -498,14 +498,9 @@ pub fn bulged(e: &Entity) -> Vec<(P, f32)> {
     v
 }
 
-/// A polyline through vertices with the bulges of their segments (the tangent of a
-/// quarter of the arc's angle, counter-clockwise when positive): the straight runs
-/// as polylines, the bulged segments as arcs.
-pub fn bulge_polyline(out: &mut Vec<Geo>, v: &[(P, f32)], closed: bool, dash: bool) {
-    bulge_polyline_wide(out, v, closed, 0.0, dash);
-}
-
-/// [`bulge_polyline`] of a polyline `width` wide: a donut (two half circles, closed, with a
+/// A polyline `width` wide through vertices with the bulges of their segments (the tangent of a
+/// quarter of the arc's angle, counter-clockwise when positive): the straight runs as
+/// polylines, the bulged segments as arcs. A donut (two half circles, closed, with a
 /// width; a filled dot such as a junction) is its outer circle.
 fn bulge_polyline_wide(out: &mut Vec<Geo>, v: &[(P, f32)], closed: bool, width: f32, dash: bool) {
     if let ([(a, ba), (b, bb)], true, true) = (v, closed, width > 0.0) {

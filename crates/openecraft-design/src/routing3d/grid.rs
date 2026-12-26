@@ -58,8 +58,6 @@ const OPEN: f32 = 10.0;
 /// (see [`Space::measure`]): farther from everything a cell has room for anything.
 const ROOM_CAP: f32 = 300.0;
 const ROOM_CELLS: f32 = 8.0;
-/// How far a bend of radius r rounding a right-angled corner lies inside it: (√2 − 1) r.
-pub const CORNER_CUT: f32 = std::f32::consts::SQRT_2 - 1.0;
 /// Most cells whose costs to the goal a search keeps for searching again.
 const KEEP_COSTS: usize = 400_000;
 /// Cells looked at along the way out of an end for the cell the route leaves it in.

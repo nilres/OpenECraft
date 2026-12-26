@@ -359,17 +359,11 @@ fn patches_seen(around: &Outside, w: &Window, at: (V3, V3), quad: [V3; 4], cover
     }
 }
 
-/// For each point of the working plane (in the order of [`Grid::points`]), what it gets
-/// straight from each patch of the sky ([`super::dome`]) through the windows of the
-/// scene when that patch is as bright as [`Sky::Patch`]: the sky cut finer than the
-/// patches are, so the edge of a window or of a house outside falls where it is.
-pub fn sky_seen(scene: &Scene, grid: &Grid) -> Vec<Vec<f32>> {
-    let places: Vec<(V3, V3)> = grid.points().into_iter().map(|i| grid.point(i)).map(|q| ([q[0], q[1], scene.plane], [0.0, 0.0, 1.0])).collect();
-    sky_seen_at(scene, &places)
-}
-
-/// [`sky_seen`] for small areas at `places` that face their normals (length 1): the
-/// eyes of someone who looks one way.
+/// For small areas at `places` that face their normals (length 1; the working plane, or the
+/// eyes of someone who looks one way), what each gets straight from each patch of the sky
+/// ([`super::dome`]) through the windows of the scene when that patch is as bright as
+/// [`Sky::Patch`]: the sky cut finer than the patches are, so the edge of a window or of a
+/// house outside falls where it is.
 pub fn sky_seen_at(scene: &Scene, places: &[(V3, V3)]) -> Vec<Vec<f32>> {
     let around = Outside::new(scene, Sky::Even);
     crate::parallel::par_map(places, |&at| {
@@ -381,21 +375,9 @@ pub fn sky_seen_at(scene: &Scene, places: &[(V3, V3)]) -> Vec<Vec<f32>> {
     })
 }
 
-/// What the points of the working plane (in the order of [`Grid::points`]) get under
-/// `sky` from all but the sky they see: from the ground, from what stands outside and
+/// What small areas at `places` that face their normals (length 1) get under the sky of
+/// `around` from all but the sky they see: from the ground, from what stands outside and
 /// from the blinds, which scatter what lands on them.
-pub fn beside_the_sky(scene: &Scene, sky: Sky, grid: &Grid) -> Vec<f64> {
-    beside_the_sky_in(&mut Outside::new(scene, sky), grid)
-}
-
-/// [`beside_the_sky`] with the outside of the scene under its sky at hand.
-pub fn beside_the_sky_in(around: &mut Outside, grid: &Grid) -> Vec<f64> {
-    let plane = around.scene.plane;
-    let places: Vec<(V3, V3)> = grid.points().into_iter().map(|i| grid.point(i)).map(|q| ([q[0], q[1], plane], [0.0, 0.0, 1.0])).collect();
-    beside_the_sky_at(around, &places)
-}
-
-/// [`beside_the_sky_in`] for small areas at `places` that face their normals (length 1).
 pub fn beside_the_sky_at(around: &mut Outside, places: &[(V3, V3)]) -> Vec<f64> {
     let scene = around.scene;
     let glows: Vec<[f64; 2]> = scene.windows.iter().map(|w| glow(around, w)).collect();

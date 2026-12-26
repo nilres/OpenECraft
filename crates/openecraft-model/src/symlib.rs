@@ -887,7 +887,8 @@ fn text_distance(pos: P, text: &str, size: f32, factor: f32, anchor: Anchor, q: 
     (dx * dx + dy * dy).sqrt()
 }
 
-fn inside(pts: &[P], q: P) -> bool {
+/// Whether `q` lies inside the closed polygon `pts`.
+pub fn inside(pts: &[P], q: P) -> bool {
     let mut c = false;
     let mut j = pts.len() - 1;
     for i in 0..pts.len() {
