@@ -826,3 +826,45 @@ fn a_step_is_not_finished_through_a_link_that_leads_out_of_the_folder() {
     assert!(recover(&*fs, &dir, &quick()).is_err_and(|e| e.contains("leads out")));
     assert!(fs.read(outside).unwrap() == b"theirs" && fs.exists(&dir.join("pages/2.json")));
 }
+
+/// A journal may name any file, not only those of the project.
+#[test]
+fn a_step_leaves_what_lies_behind_other_links_out_of_the_folder() {
+    let outside = Path::new("/outside/notes.txt");
+    let stopped = |rel: &str, there: bool| {
+        let (fs, dir) = folder();
+        fs.create_dir_all(&dir.join(DIR)).unwrap();
+        fs.create_dir_all(Path::new("/outside")).unwrap();
+        fs.create_dir_all(dir.join(rel).parent().unwrap()).unwrap();
+        if there {
+            fs.write(outside, b"theirs").unwrap();
+        }
+        fs.write(Path::new("/outside/notes.txt.tmp"), b"planted").unwrap();
+        fs.link(&dir.join(rel), outside).unwrap();
+        fs.write(&dir.join(JOURNAL), format!("{{\"write\":[\"{rel}\"],\"remove\":[\"pages/2.json\"]}}").as_bytes()).unwrap();
+        let refused = recover(&*fs, &dir, &quick()).is_err_and(|e| e.contains("leads out"));
+        (refused, fs.read(outside).ok(), fs.exists(&dir.join("pages/2.json")))
+    };
+    assert_eq!(stopped("stuff/notes.txt", true), (true, Some(b"theirs".to_vec()), true));
+    assert_eq!(stopped("documents/notes.txt", true), (true, Some(b"theirs".to_vec()), true));
+    // Nor is a file made that was not there.
+    assert_eq!(stopped("pages/9.json", false), (true, None, true));
+}
+
+#[test]
+fn a_file_behind_a_linked_folder_is_not_removed_by_a_step() {
+    let dir = std::env::temp_dir().join(format!("openecraft-fold-linked-{}", std::process::id()));
+    let (project, outside) = (dir.join("project"), dir.join("outside"));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(project.join(DIR)).unwrap();
+    std::fs::create_dir_all(&outside).unwrap();
+    std::fs::write(outside.join("thesis.txt"), "theirs").unwrap();
+    #[cfg(windows)]
+    assert!(std::process::Command::new("cmd").args(["/c", "mklink", "/J"]).args([project.join("stuff"), outside.clone()]).output().unwrap().status.success());
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(&outside, project.join("stuff")).unwrap();
+    std::fs::write(project.join(JOURNAL), r#"{"write":[],"remove":["stuff/thesis.txt"]}"#).unwrap();
+    assert!(recover(&*fsys::native(), &project, &quick()).is_err_and(|e| e.contains("leads out")));
+    assert!(outside.join("thesis.txt").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}

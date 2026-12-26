@@ -2219,10 +2219,15 @@ pub(crate) fn refuse_link(fs: &dyn FileSystem, dir: &Path, path: &Path) -> Resul
     if !fsys::leads_out(fs, dir, path) {
         return Ok(());
     }
+    Err(link_refused(fs, path))
+}
+
+/// Why the link `path` out of the project folder is refused ([`refuse_link`]).
+pub(crate) fn link_refused(fs: &dyn FileSystem, path: &Path) -> String {
     // With the separators of the platform.
     let shown = |path: &Path| fsys::display_path(&path.components().collect::<std::path::PathBuf>());
     let (link, target) = (shown(path), shown(&fsys::written_path(fs, path)));
-    Err(tr_fmt!("{} is a link that leads out of the project folder, to {}. It is not followed: what lies there would get into the archives, copies and exports of the project. Put the file or folder itself in the place of the link; to keep the project on another drive, move the whole project folder there and make a link to it.", link, target))
+    tr_fmt!("{} is a link that leads out of the project folder, to {}. It is not followed: what lies there would get into the archives, copies and exports of the project. Put the file or folder itself in the place of the link; to keep the project on another drive, move the whole project folder there and make a link to it.", link, target)
 }
 
 /// [`refuse_link`] for every link on the way from the project folder `dir` to its files or folders
