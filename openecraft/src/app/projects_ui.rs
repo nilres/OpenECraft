@@ -26,6 +26,7 @@ impl App {
                 let opts = ArchiveOptions { comment: st.comment.clone(), date: fs::today(), pdf: st.pdf.then_some(openecraft_pdf::pdf::document_with), compact: st.compact, no_history: st.no_history };
                 self.start_archive(ctx, opts);
             }
+            Some(Action::Scan(folders)) => self.scan_folders(&folders),
             Some(Action::Batch(paths)) => self.run_batch(ctx, paths),
             Some(Action::Copy(paths)) => {
                 if let Some(folder) = fs::pick_folder() {
@@ -43,9 +44,20 @@ impl App {
         }
     }
 
+    /// Reads the projects of `folders` into the database.
+    pub(super) fn scan_folders(&mut self, folders: &[String]) {
+        self.finish_folds();
+        let st = &mut self.projects_ui;
+        for folder in folders {
+            let found = scan(folder, st.verify_scan);
+            st.db.update_folder(folder, found);
+        }
+    }
+
     /// Copies the projects of `paths` with the scope chosen into `folder`; the log says
     /// where each went or why it was not copied.
     pub(super) fn copy_projects(&mut self, paths: &[String], folder: &str) {
+        self.finish_folds();
         let scope = self.projects_ui.copy_scope;
         // The copy of an archive with a PDF gets a PDF again.
         let opts = ArchiveOptions { date: fs::today(), pdf: Some(openecraft_pdf::pdf::document_with), ..Default::default() };
@@ -53,7 +65,12 @@ impl App {
         for path in paths {
             // The whole path: projects of the same name in different folders are told apart.
             match openecraft_core::project_copy::copy_into(std::path::Path::new(path), std::path::Path::new(folder), scope, None, &opts, &|p| self.plugins.reports_of(p)) {
-                Ok(to) => log.push(tr_fmt!("{}: copied to {}", path, to.display())),
+                Ok(to) => {
+                    log.push(tr_fmt!("{}: copied to {}", path, to.path.display()));
+                    if !to.left_out.is_empty() {
+                        log.push(format!("{path}: {}", openecraft_core::store::layout::left_out_text(&to.left_out)));
+                    }
+                }
                 Err(e) => log.push(format!("{path}: {e}")),
             }
         }
@@ -148,6 +165,7 @@ impl App {
     fn start_archive(&mut self, ctx: &egui::Context, opts: ArchiveOptions) {
         // Those of the project too (its report definitions); asked for by the job, as an export does.
         let reports = self.plugins.report_list();
+        self.session.finish_fold();
         let folder = self.session.file_name.as_deref().map(std::path::Path::new).filter(|p| openecraft_core::store::layout::is_manifest(p));
         let folder = folder.and_then(|p| openecraft_core::store::ProjectFolder::open(p).ok());
         // The files beside the project are read now: the window's saves go on while the job runs.
@@ -155,6 +173,7 @@ impl App {
             Ok(folder) => folder,
             Err(e) => return self.notify(ctx, e),
         };
+        let left_out = folder.as_ref().map(|(_, beside)| beside.left_out.clone()).unwrap_or_default();
         let prj: Project = (*self.session.prj).clone();
         let name = self.suggested_name(archive::ARCHIVE_EXT);
         let (title, extension) = (tr("OpenECraft project archive").to_string(), archive::ARCHIVE_EXT.to_string());
@@ -165,7 +184,7 @@ impl App {
                 Some((f, beside)) => f.archive_beside(&prj, &opts, reports, beside),
                 None => archive::archive_with(&prj, &opts, reports),
             };
-            openecraft_panes::app::files::Done::Export { name, title, extension, out: out.map(|bytes| (bytes, Vec::new())) }
+            openecraft_panes::app::files::Done::Export { name, title, extension, out: out.map(|bytes| (bytes, Vec::new())), left_out }
         }));
     }
 }
