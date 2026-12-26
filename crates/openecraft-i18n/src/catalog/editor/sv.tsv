@@ -831,7 +831,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Apparaterna går tillbaka till apparater att placera
 Devices in the box: {}	Apparater i rutan: {}
 Devices of a channel	Apparater i en kanal
-Devices of the second channel; empty = like the first	Apparater i den andra kanalen; tomt = som den första
 Devices of {}	Enheter för {}
 Devices placed on the page get its structure; their tags are shown without it.	Apparater som placeras på sidan får dess struktur; deras beteckningar visas utan den.
 Devices to place	Apparater att placera

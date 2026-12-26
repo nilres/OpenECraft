@@ -830,7 +830,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Устройства возвращаются в устройства для размещения
 Devices in the box: {}	Устройства в рамке: {}
 Devices of a channel	Устройства канала
-Devices of the second channel; empty = like the first	Устройства второго канала; пусто = как у первого
 Devices of {}	Устройства {}
 Devices placed on the page get its structure; their tags are shown without it.	Устройства, размещённые на листе, получают его структуру; их обозначения показываются без неё.
 Devices to place	Устройства для размещения

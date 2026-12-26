@@ -9,6 +9,7 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::electrical::{Coordination, Earthing, Insulation, Material, Transformer};
+use openecraft_core::issue::IssueText;
 use openecraft_core::shortcircuit::Basis;
 use openecraft_core::model::Project;
 use openecraft_core::rules::{self, RuleSet};
@@ -110,7 +111,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "safety_functions",
         help: tr_const!("Safety functions (ISO 13849-1) with the performance level reached; adds, replaces or removes one"),
         params: &[
-            optional("set", Kind::Object, tr_const!("Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}")),
+            optional("set", Kind::Object, tr_const!("Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, identical, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}")),
             optional("remove", Kind::Str, tr_const!("Name of the safety function to remove")),
         ],
         run: safety_functions,
@@ -377,6 +378,10 @@ fn emc_check(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(json!({ "cables": cables, "problems": problems }))
 }
 
+fn texts(of: &mut dyn Iterator<Item = &IssueText>) -> Vec<String> {
+    of.map(IssueText::text).collect()
+}
+
 fn safety_functions(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         if let Some(v) = a.value("set") {
@@ -404,7 +409,7 @@ fn safety_functions(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 let subs: Vec<Value> = e
                     .subsystems
                     .iter()
-                    .map(|r| json!({ "name": r.name, "mttfd_years": r.mttfd, "dc_avg": r.dc, "pfh": r.pfh, "pl": r.pl.map(|p| p.title()), "problems": r.problems, "notes": r.notes }))
+                    .map(|r| json!({ "name": r.name, "mttfd_years": r.mttfd, "dc_avg": r.dc, "pfh": r.pfh, "pl": r.pl.map(|p| p.title()), "result": r.verdict().key(), "problems": texts(&mut r.problems.iter().chain(&r.missing)), "missing": texts(&mut r.missing.iter()), "notes": texts(&mut r.notes.iter()) }))
                     .collect();
                 json!({
                     "name": f.name,
@@ -413,6 +418,7 @@ fn safety_functions(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                     "pfh": e.pfh,
                     "sil": e.achieved.and_then(|p| p.sil()),
                     "met": e.is_met(),
+                    "result": e.verdict().key(),
                     "subsystems": subs,
                     "definition": f,
                 })

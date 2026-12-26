@@ -808,7 +808,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	장치는 배치할 장치로 돌아갑니다
 Devices in the box: {}	박스 내 장치: {}
 Devices of a channel	채널의 장치
-Devices of the second channel; empty = like the first	두 번째 채널의 장치. 비워 두면 첫 번째 채널과 같음
 Devices placed on the page get its structure; their tags are shown without it.	페이지에 배치된 장치는 페이지의 구조를 상속하며, 태그는 구조 없이 표시됩니다.
 Devices to place	배치할 장치
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	주 기능이 박스 안에 있는 장치는 여기에서 설정한 식별자를 가집니다. 비어 있는 측면은 페이지 또는 바깥 박스에서 상속됩니다.

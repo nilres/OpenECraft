@@ -204,3 +204,17 @@ fn the_pane_runs_its_clicks_without_the_app_and_gives_back_the_rest() {
     let out = click(&ctx, tr("Export…"), |ui| electrical_pane(&mut session, &mut st, ui));
     assert_eq!(rules::import(&out.export.expect("the rule sets")).unwrap(), session.prj.electrical.rule_sets);
 }
+
+#[test]
+fn a_new_safety_function_presets_nothing_that_counts_for_its_level() {
+    let (_, mut app) = app();
+    act(&mut app, Action::AddSafety);
+    act(&mut app, Action::AddSubsystem(0));
+    let f = &app.session.prj.electrical.safety[0];
+    assert_eq!(f.subsystems.len(), 4);
+    for s in &f.subsystems {
+        assert_eq!((s.category, s.dc, s.operations, s.mttfd, s.ccf, s.identical), (None, 0.0, 0.0, 0.0, false, false), "{}", s.name);
+    }
+    let e = openecraft_core::safety::evaluate(&app.session.prj, f);
+    assert_eq!(e.verdict(), openecraft_core::issue::Verdict::NotVerified);
+}

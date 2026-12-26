@@ -831,7 +831,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Os dispositivos voltam para os dispositivos a posicionar
 Devices in the box: {}	Dispositivos na caixa: {}
 Devices of a channel	Dispositivos de um canal
-Devices of the second channel; empty = like the first	Dispositivos do segundo canal; vazio = como o primeiro
 Devices of {}	Dispositivos de {}
 Devices placed on the page get its structure; their tags are shown without it.	Os dispositivos posicionados na página recebem sua estrutura; seus identificadores são exibidos sem ela.
 Devices to place	Dispositivos a posicionar

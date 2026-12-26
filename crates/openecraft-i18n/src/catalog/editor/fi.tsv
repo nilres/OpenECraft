@@ -1123,7 +1123,6 @@ Devices go back to the devices to place	Laitteet palaavat sijoitettaviin laittei
 Devices in the box: {}	Laitteet laatikossa: {}
 Devices in the region: {}	Laitteet alueella: {}
 Devices of a channel	Kanavan laitteet
-Devices of the second channel; empty = like the first	Toisen kanavan laitteet; tyhjä = kuten ensimmäinen
 Devices of {}	Laitteet: {}
 Devices on a wall sit on a mounting rail; parts marked for wall mounting go directly on the wall (Layout space › Insert › Wall-mounted part).	Seinällä olevat laitteet sijaitsevat asennuskiskolla; seinäasennukseen merkityt osat asennetaan suoraan seinälle (Asennustila › Lisää › Seinäasenteinen osa).
 Devices placed on the page get its structure; their tags are shown without it.	Sivulle sijoitetut laitteet saavat sen rakenteen; niiden tunnukset näytetään ilman sitä.
@@ -2484,7 +2483,6 @@ Not set	Ei asetettu
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Ei otettu: pelkkä vasen painike valitsee, piirtää ja siirtää; pidä muokkausnäppäin painettuna tai käytä toista painiketta.
 Not the shared project: changes are saved locally until it is opened on the project server again	Ei jaettu projekti: muutokset tallennetaan paikallisesti, kunnes se avataan uudelleen projektipalvelimella
 Not this time	Ei tällä kertaa
-Not verified	Ei todennettu
 Not working	Ei toiminnassa
 Nothing exchanged yet.	Mitään ei ole vielä siirretty.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Mikään ei ole vielä muuttunut. Käytä laitetta tai Alt+napsauta sivulla johtoa tai symbolia seurataksesi sen jännitettä tai virtaa.

@@ -8,11 +8,13 @@
 //! (cycles) and the operations per year of the subsystem. Two channels of different
 //! devices are symmetrised (annex D, D.2); the DCavg comes from the `DC` (%) of the
 //! devices when the subsystem has none (annex E); devices that reach their T10d
-//! within the mission time must be replaced in time.
+//! within the mission time must be replaced in time. A result that lacks data (a category,
+//! the second channel of a redundant subsystem, reliability data, the diagnostic coverage,
+//! the measures against common cause failure) is not verified, which is an error.
 
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::{tr, tr_const};
 use crate::model::*;
-use crate::issue::{Issue, Severity};
+use crate::issue::{Issue, IssueText, Severity, Verdict};
 pub use crate::model::safety::{Category, Pl, SafetyFunction, Subsystem};
 
 /// Band of a value: 0 none / too low, 1 low, 2 medium, 3 high.
@@ -20,7 +22,7 @@ fn band(v: f32, limits: [f32; 3]) -> usize {
     limits.iter().filter(|l| v >= **l - 1e-6).count()
 }
 
-/// Number of a reliability value ("150 a", "2.5E-9", "1 000 000").
+/// Number of a reliability value ("150 a", "2.5E-9", "2,5E-9", "1 000 000", "1.300.000").
 fn parse_number(text: &str) -> Option<f32> {
     // Blanks between groups of thousands go.
     let chars: Vec<char> = text.chars().collect();
@@ -32,8 +34,18 @@ fn parse_number(text: &str) -> Option<f32> {
         .map(|(_, c)| *c)
         .collect();
     let start = t.find(|c: char| c.is_ascii_digit())?;
-    let num: String = t[start..].chars().take_while(|c| c.is_ascii_digit() || matches!(c, '.' | 'e' | 'E' | '-' | '+')).collect();
-    num.trim_end_matches(['e', 'E', '-', '+']).parse().ok()
+    let num: String = t[start..].chars().take_while(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | 'e' | 'E' | '-' | '+')).collect();
+    let num = num.trim_end_matches(['e', 'E', '-', '+', '.', ',']);
+    // One separator is the decimal one; the same one again and again groups thousands.
+    let num = if num.matches(',').count() > 1 { num.replace(',', "") } else { num.replace(',', ".") };
+    if num.matches('.').count() > 1 { thousands(&num) } else { Some(num) }?.parse().ok()
+}
+
+/// "1.300.000" without its separators; `None` unless every group after the first has three digits.
+fn thousands(num: &str) -> Option<String> {
+    let mut groups = num.split('.');
+    let first = groups.next().is_some_and(|g| (1..=3).contains(&g.len()));
+    (first && groups.all(|g| g.len() == 3 && g.chars().all(|c| c.is_ascii_digit()))).then(|| num.replace('.', ""))
 }
 
 /// Mission time of ISO 13849-1, years.
@@ -72,9 +84,27 @@ pub struct SubsystemResult {
     /// PFHd of the subsystem: the sum of its devices' when all have one.
     pub pfh: Option<f32>,
     pub pl: Option<Pl>,
-    pub problems: Vec<String>,
-    /// Hints that do not lower the PL (replacement before the T10d).
-    pub notes: Vec<String>,
+    /// Requirements of the category that are not met.
+    pub problems: Vec<IssueText>,
+    /// The data the PL needs and nobody gave.
+    pub missing: Vec<IssueText>,
+    /// Hints that do not lower the PL (replacement before the T10d, a missing DC counted as 0 %).
+    pub notes: Vec<IssueText>,
+}
+
+impl SubsystemResult {
+    pub fn verdict(&self) -> Verdict {
+        Verdict::of(!self.problems.is_empty(), !self.missing.is_empty() || self.pl.is_none())
+    }
+
+    /// The PL as shown: "Not verified" where data for it is missing.
+    pub fn pl_text(&self) -> String {
+        shown_pl(self.pl, self.verdict())
+    }
+}
+
+fn shown_pl(pl: Option<Pl>, verdict: Verdict) -> String {
+    if pl.is_none() && verdict == Verdict::NotVerified { verdict.title().into() } else { pl_text(pl) }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -88,8 +118,34 @@ pub struct Evaluation {
 }
 
 impl Evaluation {
+    /// The highest PL the function can still reach: `achieved`, else the lowest PL of the subsystems known.
+    fn at_most(&self) -> Option<Pl> {
+        self.achieved.or_else(|| self.subsystems.iter().filter_map(|s| s.pl).min())
+    }
+
+    /// Every subsystem has a PL, but their combination is below PL a.
+    fn below_every_pl(&self) -> bool {
+        self.achieved.is_none() && !self.subsystems.is_empty() && self.subsystems.iter().all(|s| s.pl.is_some())
+    }
+
+    pub fn verdict(&self) -> Verdict {
+        let any = |v: Verdict| self.subsystems.iter().any(|s| s.verdict() == v);
+        let failed = any(Verdict::Fail) || self.below_every_pl() || self.at_most().is_some_and(|a| a < self.required);
+        Verdict::of(failed, any(Verdict::NotVerified) || self.achieved.is_none())
+    }
+
     pub fn is_met(&self) -> bool {
-        self.achieved.is_some_and(|a| a >= self.required)
+        self.verdict() == Verdict::Pass
+    }
+
+    /// The PL reached as shown: "Not verified" where data for it is missing.
+    pub fn pl_text(&self) -> String {
+        shown_pl(self.achieved, self.verdict())
+    }
+
+    /// The missing data of every subsystem.
+    pub fn missing(&self) -> Vec<&IssueText> {
+        self.subsystems.iter().flat_map(|s| &s.missing).collect()
     }
 }
 
@@ -115,6 +171,8 @@ struct Channel {
     inv: f32,
     /// Σ DC / MTTFd.
     dc: f32,
+    /// A device states its DC.
+    has_dc: bool,
     computed: bool,
 }
 
@@ -124,22 +182,21 @@ pub fn symmetrise(c1: f32, c2: f32) -> f32 {
 }
 
 fn evaluate_subsystem(prj: &Project, s: &Subsystem) -> SubsystemResult {
-    let mut r = SubsystemResult { name: s.name.clone(), mttfd: None, dc: s.dc, pfh: None, pl: None, problems: Vec::new(), notes: Vec::new() };
+    let mut r = SubsystemResult { name: s.name.clone(), mttfd: None, dc: s.dc, pfh: None, pl: None, problems: Vec::new(), missing: Vec::new(), notes: Vec::new() };
     if s.devices.is_empty() {
-        r.problems.push(tr_fmt!("Subsystem {} has no devices", s.name));
+        r.missing.push(IssueText::new(tr_const!("Subsystem {} has no devices"), &[&s.name]));
         return r;
     }
     let mut certified: Option<Pl> = None;
     let mut pfh = Some(0.0);
-    let mut missing = false;
     let mut channels = Vec::new();
+    let mut without_dc = Vec::new();
     for devices in [&s.devices, &s.channel2].into_iter().filter(|d| !d.is_empty()) {
         let mut ch = Channel::default();
         for tag in devices {
             let tag = tag.as_str();
             if !prj.devices.contains_key(tag) && !prj.pages.iter().any(|p| p.symbols.iter().any(|x| x.tag == tag)) {
-                r.problems.push(tr_fmt!("Device {} does not exist", tag));
-                missing = true;
+                r.missing.push(IssueText::new(tr_const!("Device {} does not exist"), &[&tag]));
                 continue;
             }
             let d = device_data(prj, tag);
@@ -154,36 +211,58 @@ fn evaluate_subsystem(prj: &Project, s: &Subsystem) -> SubsystemResult {
                 (_, Some(b)) if s.operations > 0.0 => {
                     let t10d = b / s.operations;
                     if t10d < MISSION_TIME {
-                        r.notes.push(tr_fmt!("{}: replace {} after {} years (T10d)", s.name, tag, format!("{t10d:.1}")));
+                        r.notes.push(IssueText::new(tr_const!("{}: replace {} after {} years (T10d)"), &[&s.name, &tag, &format!("{t10d:.1}")]));
                     }
                     Some(b / (0.1 * s.operations))
                 }
                 (_, Some(_)) => {
-                    r.problems.push(tr_fmt!("{}: operations per year needed for the B10d of {}", s.name, tag));
-                    missing = true;
+                    r.missing.push(IssueText::new(tr_const!("{}: operations per year needed for the B10d of {}"), &[&s.name, &tag]));
                     None
                 }
                 _ if s.mttfd > 0.0 => None,
                 _ => {
-                    r.problems.push(tr_fmt!("{} has no MTTFd, B10d, PL or PFHd", tag));
-                    missing = true;
+                    r.missing.push(IssueText::new(tr_const!("{} has no MTTFd, B10d, PL or PFHd"), &[&tag]));
                     None
                 }
             };
             if let Some(m) = mttfd {
                 ch.inv += 1.0 / m;
                 ch.dc += d.dc.unwrap_or(0.0) / m;
+                match d.dc {
+                    Some(_) => ch.has_dc = true,
+                    None => without_dc.push(tag),
+                }
             }
         }
         channels.push(ch);
     }
-    if missing {
+    let computed = channels.iter().any(|c| c.computed);
+    // The devices lack data already: nothing to calculate with.
+    let no_devices = !r.missing.is_empty();
+    let has_dc = s.dc > 0.0 || channels.iter().any(|c| c.has_dc);
+    if computed {
+        match s.category {
+            None => r.missing.push(IssueText::new(tr_const!("{}: category missing"), &[&s.name])),
+            Some(category) => {
+                if category >= Category::Three && s.channel2.is_empty() && !s.identical {
+                    r.missing.push(IssueText::new(tr_const!("{}: second channel missing: name its devices or state that it is identical (devices installed twice)"), &[&s.name]));
+                }
+                if category >= Category::Two && !has_dc {
+                    r.missing.push(IssueText::new(tr_const!("{}: diagnostic coverage (DC) missing"), &[&s.name]));
+                }
+                if category >= Category::Two && !s.ccf {
+                    r.missing.push(IssueText::new(tr_const!("{}: category {} needs measures against common cause failure"), &[&s.name, &category.title()]));
+                }
+            }
+        }
+    }
+    if no_devices {
         return r;
     }
     r.pfh = pfh;
     let mut pl = certified;
-    if channels.iter().any(|c| c.computed) {
-        let cap = if s.category == Category::Four { 2500.0 } else { 100.0 };
+    if let (true, Some(category)) = (computed, s.category) {
+        let cap = if category == Category::Four { 2500.0 } else { 100.0 };
         let channel = |c: &Channel| match (s.mttfd > 0.0 && c.computed, c.inv > 0.0) {
             (true, _) => s.mttfd.min(cap),
             (_, true) => (1.0 / c.inv).min(cap),
@@ -200,23 +279,26 @@ fn evaluate_subsystem(prj: &Project, s: &Subsystem) -> SubsystemResult {
         }
         let m = band(mttfd, [3.0, 10.0, 30.0]);
         let dc = band(r.dc, [60.0, 90.0, 99.0]);
-        let before = r.problems.len();
-        if m == 0 {
-            r.problems.push(tr_fmt!("{}: MTTFd {} years is below 3 years", s.name, format!("{mttfd:.1}")));
+        if category >= Category::Two && s.dc <= 0.0 && has_dc {
+            for tag in without_dc {
+                r.notes.push(IssueText::new(tr_const!("{}: {} states no DC, 0 % assumed"), &[&s.name, &tag]));
+            }
         }
-        match s.category {
-            Category::One if m < 3 => r.problems.push(tr_fmt!("{}: category 1 needs a high MTTFd", s.name)),
-            Category::Two | Category::Three if dc == 0 => r.problems.push(tr_fmt!("{}: category {} needs a DCavg of at least 60 %", s.name, s.category.title())),
-            Category::Four if dc < 3 || m < 3 => r.problems.push(tr_fmt!("{}: category 4 needs a high DCavg and MTTFd", s.name)),
+        if m == 0 {
+            r.problems.push(IssueText::new(tr_const!("{}: MTTFd {} years is below 3 years"), &[&s.name, &format!("{mttfd:.1}")]));
+        }
+        match category {
+            Category::One if m < 3 => r.problems.push(IssueText::new(tr_const!("{}: category 1 needs a high MTTFd"), &[&s.name])),
+            Category::Two | Category::Three if has_dc && dc == 0 => r.problems.push(IssueText::new(tr_const!("{}: category {} needs a DCavg of at least 60 %"), &[&s.name, &category.title()])),
+            Category::Four if (has_dc && dc < 3) || m < 3 => r.problems.push(IssueText::new(tr_const!("{}: category 4 needs a high DCavg and MTTFd"), &[&s.name])),
             _ => {}
         }
-        if s.category >= Category::Two && !s.ccf {
-            r.problems.push(tr_fmt!("{}: category {} needs measures against common cause failure", s.name, s.category.title()));
-        }
-        let figure = if r.problems.len() == before { figure5(s.category, dc, m) } else { None };
+        let figure = if r.problems.is_empty() && r.missing.is_empty() { figure5(category, dc, m) } else { None };
         pl = figure.map(|f| pl.map_or(f, |c| c.min(f)));
     }
-    r.pl = pl;
+    if r.problems.is_empty() && r.missing.is_empty() {
+        r.pl = pl;
+    }
     r
 }
 
@@ -249,24 +331,30 @@ pub fn evaluate(prj: &Project, f: &SafetyFunction) -> Evaluation {
     Evaluation { function: f.name.clone(), required: f.required, achieved, pfh, subsystems }
 }
 
-/// Check messages of the safety functions.
+/// Check messages of the safety functions: a requirement missed and a result that cannot be verified are errors.
 pub fn problems(prj: &Project) -> Vec<Issue> {
     let mut out = Vec::new();
     for f in &prj.electrical.safety {
         let e = evaluate(prj, f);
         for s in &e.subsystems {
+            // Told apart by the text in every language alike, so that an acceptance survives a change of it.
+            let by = |p: &IssueText| format!("{}|{}", f.name, p.stable());
             for p in &s.problems {
-                out.push(crate::issue!(Severity::Warning, None, "Safety function {}: {}", f.name, p));
+                out.push(crate::issue!(Severity::Error, None, "Safety function {}: {}", f.name, p.text()).discriminated(by(p)));
+            }
+            for p in &s.missing {
+                out.push(crate::issue!(Severity::Error, None, "Safety function {} not verified: {}", f.name, p.text()).discriminated(by(p)));
             }
             for p in &s.notes {
-                out.push(crate::issue!(Severity::Info, None, "Safety function {}: {}", f.name, p));
+                out.push(crate::issue!(Severity::Info, None, "Safety function {}: {}", f.name, p.text()).discriminated(by(p)));
             }
         }
-        match e.achieved {
-            Some(a) if a < f.required => out.push(crate::issue!(Severity::Error, None, "Safety function {} reaches PL {}, PL {} is required", f.name, a.title(), f.required.title())),
-            None if f.subsystems.is_empty() => {
-                out.push(crate::issue!(Severity::Warning, None, "Safety function {} has no subsystems", f.name))
-            }
+        let required = f.required.title();
+        match (e.achieved, e.at_most()) {
+            (Some(a), _) if a < f.required => out.push(crate::issue!(Severity::Error, None, "Safety function {} reaches PL {}, PL {} is required", f.name, a.title(), required)),
+            (None, _) if e.below_every_pl() => out.push(crate::issue!(Severity::Error, None, "Safety function {} reaches no performance level, PL {} is required", f.name, required)),
+            (None, Some(a)) if a < f.required => out.push(crate::issue!(Severity::Error, None, "Safety function {} reaches PL {} at most, PL {} is required", f.name, a.title(), required)),
+            (None, None) if f.subsystems.is_empty() => out.push(crate::issue!(Severity::Error, None, "Safety function {} has no subsystems", f.name)),
             _ => {}
         }
     }

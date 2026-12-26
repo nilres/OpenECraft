@@ -2,7 +2,8 @@
 //! the loads, the load budget of the power supplies and the assembly ratings.
 
 use super::{text_value, DerivedRows};
-use crate::reports::electrical_reports::{num, ok};
+use crate::reports::electrical_reports::num;
+use openecraft_core::issue::IssueText;
 use openecraft_core::format_lang::Value;
 use openecraft_core::model::Project;
 use openecraft_core::netlist::{Connection, Netlist};
@@ -18,9 +19,11 @@ pub(super) fn number(x: Option<f32>) -> Value {
 /// The subsystems of each safety function, then a row of the function: its name, the subsystem (`Safety function` on
 /// the row of the function) and what it is as `kind` (`subsystem` or `function`, the same in every language), category,
 /// DCavg, MTTFd and PFHd as numbers and as the safety functions show them (`dc_text`, `mttfd_text`, `pfh_text`), the PL,
-/// then on the row of the function the required PL, the result and whether it is `met`.
+/// then on the row of the function the required PL, the result and whether it is `met`; on every row the data that is
+/// `missing` and the `verdict` (`pass`, `fail` or `not_verified`).
 pub(super) fn safety(prj: &Project) -> DerivedRows {
     let pfh = |p: Option<f32>| p.map(|p| format!("{p:.2e}")).unwrap_or_else(|| "–".into());
+    let missing = |list: &[&IssueText]| text_value(&list.iter().map(|t| t.text()).collect::<Vec<_>>().join("; "));
     let mut rows = Vec::new();
     for f in &prj.electrical.safety {
         let e = evaluate(prj, f);
@@ -29,17 +32,19 @@ pub(super) fn safety(prj: &Project) -> DerivedRows {
                 text_value(&f.name),
                 text_value(&s.name),
                 text_value("subsystem"),
-                text_value(s.category.title()),
+                text_value(s.category.map_or("–", |c| c.title())),
                 number(Some(r.dc)),
                 text_value(&num(r.dc, 0)),
                 number(r.mttfd),
                 text_value(&r.mttfd.map(|m| num(m, 1)).unwrap_or_else(|| "–".into())),
                 number(r.pfh),
                 text_value(&pfh(r.pfh)),
-                text_value(&pl_text(r.pl)),
+                text_value(&r.pl_text()),
                 Value::Empty,
                 Value::Empty,
                 Value::Empty,
+                missing(&r.missing.iter().collect::<Vec<_>>()),
+                text_value(r.verdict().key()),
             ];
             rows.push((values, None));
         }
@@ -54,10 +59,12 @@ pub(super) fn safety(prj: &Project) -> DerivedRows {
             Value::Empty,
             number(e.pfh),
             text_value(&pfh(e.pfh)),
-            text_value(&pl_text(e.achieved)),
+            text_value(&e.pl_text()),
             text_value(&pl_text(Some(f.required))),
-            text_value(&ok(e.is_met())),
+            text_value(e.verdict().title()),
             Value::Bool(e.is_met()),
+            Value::Empty,
+            text_value(e.verdict().key()),
         ];
         rows.push((values, None));
     }

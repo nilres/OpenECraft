@@ -838,7 +838,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Cihazlar yerleştirilecek cihazlara geri döner
 Devices in the box: {}	Kutudaki cihazlar: {}
 Devices of a channel	Bir kanalın cihazları
-Devices of the second channel; empty = like the first	İkinci kanalın cihazları; boş = birinci gibi
 Devices of {}	{} cihazları
 Devices placed on the page get its structure; their tags are shown without it.	Sayfaya yerleştirilen cihazlar sayfanın yapısını alır; etiketleri bu yapı olmadan gösterilir.
 Devices to place	Yerleştirilecek cihazlar

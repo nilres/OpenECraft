@@ -831,7 +831,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Urządzenia wracają do urządzeń do umieszczenia
 Devices in the box: {}	Urządzenia w ramce: {}
 Devices of a channel	Urządzenia kanału
-Devices of the second channel; empty = like the first	Urządzenia drugiego kanału; puste = jak w pierwszym
 Devices of {}	Urządzenia {}
 Devices placed on the page get its structure; their tags are shown without it.	Urządzenia umieszczone na stronie otrzymują jej strukturę; ich oznaczenia są wyświetlane bez niej.
 Devices to place	Urządzenia do umieszczenia

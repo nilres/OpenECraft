@@ -831,7 +831,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Enhederne går tilbage til enheder, der skal placeres
 Devices in the box: {}	Enheder i boksen: {}
 Devices of a channel	Enheder i en kanal
-Devices of the second channel; empty = like the first	Enheder i den anden kanal; tom = som den første
 Devices of {}	Enheder for {}
 Devices placed on the page get its structure; their tags are shown without it.	Enheder, der placeres på siden, får dens struktur; deres mærkninger vises uden den.
 Devices to place	Enheder, der skal placeres

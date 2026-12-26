@@ -831,7 +831,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Dispozitivele revin la dispozitivele de plasat
 Devices in the box: {}	Dispozitive în casetă: {}
 Devices of a channel	Dispozitivele unui canal
-Devices of the second channel; empty = like the first	Dispozitivele celui de-al doilea canal; gol = ca primul
 Devices of {}	Dispozitivele {}
 Devices placed on the page get its structure; their tags are shown without it.	Dispozitivele plasate pe pagină preiau structura acesteia; identificatorii lor se afișează fără ea.
 Devices to place	Dispozitive de plasat

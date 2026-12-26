@@ -185,7 +185,8 @@ pub fn shipped(k: ReportKind) -> ReportDef {
                 col(tr_const!("PFHd (1/h)"), "pfh_text", 0.6),
                 col(tr_const!("PL"), "pl", 0.6),
                 col(tr_const!("Required"), "required", 0.6),
-                col(tr_const!("Result"), "result", 0.5),
+                col(tr_const!("Result"), "result", 0.7),
+                col(tr_const!("Missing data"), "missing", 1.8),
             ],
         ),
         ReportKind::Verification => (

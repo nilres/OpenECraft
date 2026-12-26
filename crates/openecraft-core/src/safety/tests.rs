@@ -36,6 +36,10 @@ fn simplified_procedure() {
     assert_eq!(band(2.0, [3.0, 10.0, 30.0]), 0);
 }
 
+fn texts(list: &[IssueText]) -> Vec<String> {
+    list.iter().map(IssueText::text).collect()
+}
+
 /// Emergency stop -S1 → safety relay -A1 → contactors -K1, -K2.
 fn machine() -> Kit {
     let mut k = Kit::new();
@@ -52,7 +56,8 @@ fn machine() -> Kit {
         name: name.into(),
         devices: devices.iter().map(|d| (*d).into()).collect(),
         channel2: Vec::new(),
-        category: Category::Three,
+        identical: true,
+        category: Some(Category::Three),
         dc: 90.0,
         operations,
         mttfd: 0.0,
@@ -87,7 +92,7 @@ fn performance_level_of_a_safety_function() {
     assert_eq!(e.subsystems[2].pl, Some(Pl::C));
     assert_eq!(e.achieved, Some(Pl::C));
     // The contactors reach their T10d (1.3 years) long before the mission time.
-    assert_eq!(e.subsystems[2].notes, ["Output: replace -K1 after 1.3 years (T10d)", "Output: replace -K2 after 1.3 years (T10d)"]);
+    assert_eq!(texts(&e.subsystems[2].notes), ["Output: replace -K1 after 1.3 years (T10d)", "Output: replace -K2 after 1.3 years (T10d)"]);
     let (p, notes): (Vec<Issue>, Vec<Issue>) = problems(&k.prj).into_iter().partition(|i| i.severity != Severity::Info);
     assert_eq!(p.len(), 1);
     assert_eq!((p[0].severity, p[0].message().as_str()), (Severity::Error, "Safety function SF1 Emergency stop reaches PL c, PL d is required"));
@@ -142,13 +147,97 @@ fn missing_data_and_category_requirements() {
     f.subsystems[2].devices.push("-K9".into());
     let e = evaluate(&k.prj, &k.prj.electrical.safety[0]);
     assert_eq!(e.achieved, None);
-    assert_eq!(e.subsystems[0].problems, ["Input: operations per year needed for the B10d of -S1"]);
-    assert_eq!(e.subsystems[2].problems, ["Device -K9 does not exist"]);
+    assert_eq!(texts(&e.subsystems[0].missing), ["Input: operations per year needed for the B10d of -S1"]);
+    assert_eq!(texts(&e.subsystems[2].missing), ["Device -K9 does not exist", "Output: category 3 needs measures against common cause failure"]);
     k.prj.electrical.safety[0].subsystems[2].devices.pop();
     let e = evaluate(&k.prj, &k.prj.electrical.safety[0]);
-    assert_eq!(e.subsystems[2].problems, ["Output: category 3 needs measures against common cause failure"]);
+    assert_eq!(texts(&e.subsystems[2].missing), ["Output: category 3 needs measures against common cause failure"]);
     let messages: Vec<String> = problems(&k.prj).into_iter().map(|i| i.message()).collect();
-    assert!(messages.contains(&"Safety function SF1 Emergency stop: Output: category 3 needs measures against common cause failure".to_string()));
+    assert!(messages.contains(&"Safety function SF1 Emergency stop not verified: Output: category 3 needs measures against common cause failure".to_string()));
     assert_eq!(pl_text(Some(Pl::D)), "d (SIL 2)");
     assert_eq!(pl_text(None), "not reached");
+}
+
+#[test]
+fn a_decimal_comma_and_grouped_thousands_are_read() {
+    // Read as 2.0 before: no longer a PFHd at all, and "2,5E-9 1/h" fell back to it.
+    assert_eq!(parse_number("2,5E-9"), Some(2.5e-9));
+    assert_eq!(parse_number("2,5E-9 1/h"), Some(2.5e-9));
+    assert_eq!(parse_number("1.300.000"), Some(1.3e6));
+    assert_eq!(parse_number("1,300,000 cycles"), Some(1.3e6));
+    assert_eq!(parse_number("1.2.3"), None);
+    let mut k = machine();
+    k.prj.parts[1].tech_data = "PFHd: 2,5E-9".into();
+    let e = evaluate(&k.prj, &k.prj.electrical.safety[0]);
+    assert_eq!((e.subsystems[1].pfh, e.subsystems[1].pl), (Some(2.5e-9), Some(Pl::E)));
+}
+
+#[test]
+fn a_second_channel_nobody_named_is_not_verified() {
+    let mut k = machine();
+    k.prj.electrical.safety[0].subsystems[2].identical = false;
+    let e = evaluate(&k.prj, &k.prj.electrical.safety[0]);
+    assert_eq!((e.achieved, e.verdict(), e.is_met()), (None, Verdict::NotVerified, false));
+    assert_eq!((e.subsystems[2].pl, e.pl_text().as_str()), (None, "Not verified"));
+    let p = problems(&k.prj);
+    assert_eq!(p.len(), 1);
+    assert_eq!(p[0].severity, Severity::Error);
+    assert_eq!(p[0].message(), "Safety function SF1 Emergency stop not verified: Output: second channel missing: name its devices or state that it is identical (devices installed twice)");
+    // A second channel of its own, or a category of one channel, needs no statement.
+    let output = &mut k.prj.electrical.safety[0].subsystems[2];
+    (output.devices, output.channel2) = (vec!["-K1".into()], vec!["-K2".into()]);
+    assert!(evaluate(&k.prj, &k.prj.electrical.safety[0]).is_met());
+    let output = &mut k.prj.electrical.safety[0].subsystems[2];
+    (output.channel2, output.category) = (Vec::new(), Some(Category::Two));
+    assert!(evaluate(&k.prj, &k.prj.electrical.safety[0]).subsystems[2].missing.is_empty());
+}
+
+#[test]
+fn a_blank_subsystem_is_not_verified_and_names_what_is_missing() {
+    let mut k = machine();
+    let devices = k.prj.electrical.safety[0].subsystems[2].devices.clone();
+    k.prj.electrical.safety[0].subsystems[2] = Subsystem { name: "Output".into(), devices, operations: 50000.0, ..Default::default() };
+    let missing = |k: &Kit| texts(&evaluate(&k.prj, &k.prj.electrical.safety[0]).subsystems[2].missing);
+    assert_eq!(missing(&k), ["Output: category missing"]);
+    k.prj.electrical.safety[0].subsystems[2].category = Some(Category::Three);
+    let expected = [
+        "Output: second channel missing: name its devices or state that it is identical (devices installed twice)",
+        "Output: diagnostic coverage (DC) missing",
+        "Output: category 3 needs measures against common cause failure",
+    ];
+    assert_eq!(missing(&k), expected);
+    assert!(problems(&k.prj).iter().filter(|i| i.message().contains("not verified")).all(|i| i.severity == Severity::Error));
+    // A file from before the statement: read as blank, the category kept.
+    let old: Subsystem = serde_json::from_str(r#"{"name":"Output","devices":["-K1"],"category":"Three","dc":90.0,"ccf":true}"#).unwrap();
+    assert_eq!((old.category, old.identical), (Some(Category::Three), false));
+}
+
+#[test]
+fn a_function_without_a_level_is_reported_though_no_subsystem_has_a_problem() {
+    let mut k = machine();
+    k.prj.parts[1].tech_data = "PL: a".into();
+    let logic = k.prj.electrical.safety[0].subsystems[1].clone();
+    k.prj.electrical.safety[0].subsystems = vec![logic; 4];
+    let e = evaluate(&k.prj, &k.prj.electrical.safety[0]);
+    assert!(e.achieved.is_none() && e.subsystems.iter().all(|s| s.verdict() == Verdict::Pass));
+    assert_eq!(e.verdict(), Verdict::Fail);
+    let p = problems(&k.prj);
+    assert_eq!(p.iter().map(|i| (i.severity, i.message())).collect::<Vec<_>>(), [(Severity::Error, "Safety function SF1 Emergency stop reaches no performance level, PL d is required".to_string())]);
+}
+
+#[test]
+fn a_level_too_low_fails_whatever_else_is_missing() {
+    let mut k = machine();
+    k.prj.parts[1].tech_data = "PL: b".into();
+    k.prj.electrical.safety[0].subsystems[0].category = None;
+    assert_eq!(evaluate(&k.prj, &k.prj.electrical.safety[0]).verdict(), Verdict::Fail);
+    assert!(problems(&k.prj).iter().any(|i| i.message() == "Safety function SF1 Emergency stop reaches PL b at most, PL d is required"));
+}
+
+#[test]
+fn an_accepted_safety_finding_keeps_its_key_in_every_language() {
+    let mut k = machine();
+    k.prj.electrical.safety[0].subsystems[2].identical = false;
+    let key = |lang| openecraft_i18n::with_lang(lang, || problems(&k.prj)[0].finding_key());
+    assert_eq!(key(openecraft_i18n::Lang::En), key(openecraft_i18n::Lang::De));
 }

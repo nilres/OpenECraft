@@ -7,6 +7,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use super::typed_text::{parse_tags, typed_text};
 use crate::session::Session;
 use openecraft_core::electrical::{ConditionsExt, Coordination, Earthing, Electrical, Insulation, Material, Transformer};
+use openecraft_core::issue::Verdict;
 use openecraft_core::engine::{FieldValue, Op as EngineOp, Origin, TypedOp};
 use openecraft_core::model::{ReportId, ReportKind};
 use openecraft_core::table::Table;
@@ -117,11 +118,11 @@ pub fn condition_edit(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::De
     }
 }
 
-pub fn result_color(ok: bool) -> Color32 {
-    if ok {
-        crate::style::ok()
-    } else {
-        crate::style::error()
+pub fn result_color(v: Verdict) -> Color32 {
+    match v {
+        Verdict::Pass => crate::style::ok(),
+        Verdict::Fail => crate::style::error(),
+        Verdict::NotVerified => crate::style::warning(),
     }
 }
 
@@ -311,7 +312,7 @@ pub fn electrical_action(session: &mut Session, st: &mut ElectricalUi, a: Action
         }),
         Action::AddSafety => electrical_step(session, "safety_functions", |el| {
             let n = el.safety.len() + 1;
-            let sub = |name: &str| Subsystem { name: name.into(), category: Category::Three, dc: 90.0, operations: 10000.0, ccf: true, ..Default::default() };
+            let sub = |name: &str| Subsystem { name: name.into(), ..Default::default() };
             el.safety.push(SafetyFunction {
                 name: format!("SF{n}"),
                 required: Pl::D,
@@ -326,7 +327,7 @@ pub fn electrical_action(session: &mut Session, st: &mut ElectricalUi, a: Action
         }),
         Action::AddSubsystem(fi) => electrical_step(session, "safety_functions", |el| {
             if let Some(f) = el.safety.get_mut(fi) {
-                f.subsystems.push(Subsystem { name: tr_fmt!("Subsystem {}", f.subsystems.len() + 1), category: Category::Three, dc: 90.0, ccf: true, ..Default::default() });
+                f.subsystems.push(Subsystem { name: tr_fmt!("Subsystem {}", f.subsystems.len() + 1), ..Default::default() });
             }
         }),
         Action::RemoveSubsystem(fi, si) => electrical_step(session, "safety_functions", |el| {
@@ -585,20 +586,20 @@ fn safety_tab(session: &Session, ui: &mut egui::Ui, el: &mut Electrical, out: &m
                 ui.add(egui::TextEdit::singleline(&mut f.description).hint_text(tr("Description")).desired_width(240.0));
                 ui.label(tr("Required"));
                 combo(ui, ("sf_req", fi), &mut f.required, &Pl::ALL, |p| safety::pl_text(Some(p)));
-                ui.label(RichText::new(tr_fmt!("reached: PL {}", safety::pl_text(e.achieved))).color(result_color(e.is_met())));
+                ui.label(RichText::new(tr_fmt!("reached: PL {}", e.pl_text())).color(result_color(e.verdict())));
                 if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
                     actions.push(Action::RemoveSafety(fi));
                 }
             });
             egui::ScrollArea::horizontal().id_salt(("sf_subs_scroll", fi)).auto_shrink([false, true]).show(ui, |ui| {
                 egui::Grid::new(("sf_subs", fi)).striped(true).spacing([8.0, 3.0]).show(ui, |ui| {
-                    for h in [tr("Subsystem"), tr("Devices"), tr("Second channel"), tr("Category"), tr("DCavg (%)"), tr("Operations / year"), tr("MTTFd (years)"), tr("CCF"), tr("PL"), ""] {
+                    for h in [tr("Subsystem"), tr("Devices"), tr("Second channel"), tr("Identical"), tr("Category"), tr("DCavg (%)"), tr("Operations / year"), tr("MTTFd (years)"), tr("CCF"), tr("PL"), ""] {
                         ui.label(RichText::new(h).strong());
                     }
                     ui.end_row();
                     for (si, (s, r)) in f.subsystems.iter_mut().zip(&e.subsystems).enumerate() {
                         ui.add(egui::TextEdit::singleline(&mut s.name).desired_width(90.0));
-                        for (k, list, hint, tip) in [(0, &mut s.devices, "-S1 -K1", tr("Devices of a channel")), (1, &mut s.channel2, "-K2", tr("Devices of the second channel; empty = like the first"))] {
+                        for (k, list, hint, tip) in [(0, &mut s.devices, "-S1 -K1", tr("Devices of a channel")), (1, &mut s.channel2, "-K2", tr("Devices of the second channel"))] {
                             let shown = list.iter().map(|t| t.as_str()).collect::<Vec<_>>().join(" ");
                             let (resp, typed) = typed_text(ui, ("sf_devices", fi, si, k), &shown, |t| parse_tags(t).join(" "), hint, 120.0);
                             resp.on_hover_text(tip);
@@ -606,14 +607,16 @@ fn safety_tab(session: &Session, ui: &mut egui::Ui, el: &mut Electrical, out: &m
                                 openecraft_core::model::device_ref::set_texts(list, parse_tags(&text));
                             }
                         }
-                        combo(ui, ("sf_cat", fi, si), &mut s.category, &Category::ALL, |c| c.title().into());
+                        // Said of a channel of its own there is nothing to state.
+                        ui.add_enabled(s.channel2.is_empty() || s.identical, egui::Checkbox::without_text(&mut s.identical)).on_hover_text(tr("The second channel is identical to the first: its devices are installed twice"));
+                        combo(ui, ("sf_cat", fi, si), &mut s.category, &[None, Some(Category::B), Some(Category::One), Some(Category::Two), Some(Category::Three), Some(Category::Four)], |c| c.map_or("–", Category::title).into());
                         ui.add(egui::DragValue::new(&mut s.dc).speed(1.0).range(0.0..=100.0).clamp_existing_to_range(false)).on_hover_text(tr_fmt!("0 = from the DC of the devices ({} %)", format!("{:.0}", r.dc)));
                         ui.add(egui::DragValue::new(&mut s.operations).speed(100.0).range(0.0..=1e8).clamp_existing_to_range(false));
                         ui.add(egui::DragValue::new(&mut s.mttfd).speed(1.0).range(0.0..=2500.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = from the devices"));
                         ui.checkbox(&mut s.ccf, "").on_hover_text(tr("Measures against common cause failure (at least 65 points)"));
-                        let text = r.mttfd.map(|m| format!("{} · MTTFd {m:.0}", safety::pl_text(r.pl))).unwrap_or_else(|| safety::pl_text(r.pl));
-                        let label = ui.label(RichText::new(text).color(result_color(r.problems.is_empty() && r.pl.is_some())));
-                        let hints: Vec<&str> = r.problems.iter().chain(&r.notes).map(String::as_str).collect();
+                        let text = r.mttfd.map(|m| format!("{} · MTTFd {m:.0}", r.pl_text())).unwrap_or_else(|| r.pl_text());
+                        let label = ui.label(RichText::new(text).color(result_color(r.verdict())));
+                        let hints: Vec<String> = r.problems.iter().chain(&r.missing).chain(&r.notes).map(|t| t.text()).collect();
                         if !hints.is_empty() {
                             label.on_hover_text(hints.join("\n"));
                         }

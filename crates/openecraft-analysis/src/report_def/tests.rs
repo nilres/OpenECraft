@@ -684,7 +684,7 @@ fn expected(prj: &Project, an: &Analysis, k: ReportKind) -> Table {
 // The old functions of the safety functions and the verification, as they were.
 
 fn safety_table(prj: &Project) -> Table {
-    use crate::reports::electrical_reports::{num, ok};
+    use crate::reports::electrical_reports::num;
     let mut t = Table::with_widths(&[
         ("Safety function", 1.0),
         ("Subsystem", 0.9),
@@ -694,8 +694,10 @@ fn safety_table(prj: &Project) -> Table {
         ("PFHd (1/h)", 0.6),
         ("PL", 0.6),
         ("Required", 0.6),
-        ("Result", 0.5),
+        ("Result", 0.7),
+        ("Missing data", 1.8),
     ]);
+    let missing = |r: &openecraft_core::safety::SubsystemResult| r.missing.iter().map(|t| t.text()).collect::<Vec<_>>().join("; ");
     let pfh = |p: Option<f32>| p.map(|p| format!("{p:.2e}")).unwrap_or_else(|| "–".into());
     for f in &prj.electrical.safety {
         let e = openecraft_core::safety::evaluate(prj, f);
@@ -704,19 +706,20 @@ fn safety_table(prj: &Project) -> Table {
                 vec![
                     f.name.clone(),
                     s.name.clone(),
-                    s.category.title().into(),
+                    s.category.map_or("–", |c| c.title()).into(),
                     num(r.dc, 0),
                     r.mttfd.map(|m| num(m, 1)).unwrap_or_else(|| "–".into()),
                     pfh(r.pfh),
-                    openecraft_core::safety::pl_text(r.pl),
+                    r.pl_text(),
                     String::new(),
                     String::new(),
+                    missing(r),
                 ],
                 None,
             );
         }
         t.push(
-            vec![f.name.clone(), tr("Safety function").into(), String::new(), String::new(), String::new(), pfh(e.pfh), openecraft_core::safety::pl_text(e.achieved), openecraft_core::safety::pl_text(Some(f.required)), ok(e.is_met())],
+            vec![f.name.clone(), tr("Safety function").into(), String::new(), String::new(), String::new(), pfh(e.pfh), e.pl_text(), openecraft_core::safety::pl_text(Some(f.required)), e.verdict().title().into(), String::new()],
             None,
         );
     }
@@ -1436,7 +1439,8 @@ fn safety_values() -> Project {
     let sub = |name: &str, devices: &[&str], category: Category, dc: f32, mttfd: f32| Subsystem {
         name: name.into(),
         devices: devices.iter().map(|d| (*d).into()).collect(),
-        category,
+        category: Some(category),
+        identical: true,
         dc,
         mttfd,
         ccf: true,
@@ -1490,7 +1494,7 @@ fn the_values_of_a_subsystem_filter_and_sort_as_numbers() {
         let number = format!("SAFE{tag}");
         prj.parts.push(openecraft_core::parts::Part { number: number.clone(), tech_data: data.into(), ..Default::default() });
         prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number, count: 1, ..Default::default() }], ..Default::default() });
-        subsystems.push(Subsystem { name: tag.into(), devices: vec![tag.into()], category: Category::Three, dc: 90.0, ccf: true, ..Default::default() });
+        subsystems.push(Subsystem { name: tag.into(), devices: vec![tag.into()], category: Some(Category::Three), identical: true, dc: 90.0, ccf: true, ..Default::default() });
     }
     prj.electrical.safety = vec![SafetyFunction { name: "SF1".into(), subsystems, ..Default::default() }];
     let an = Analysis::build(&prj);

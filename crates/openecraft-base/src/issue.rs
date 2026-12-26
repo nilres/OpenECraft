@@ -5,7 +5,7 @@
 //! survives a language change and clients can tell issues apart by their key; plain
 //! texts (plugins, generated texts) are kept as they are.
 
-use openecraft_i18n::tr_args;
+use openecraft_i18n::{tr, tr_args};
 use std::fmt::Display;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -36,6 +36,43 @@ impl Severity {
     }
 }
 
+/// The result of a calculation: missing data is never a pass.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Verdict {
+    Pass,
+    Fail,
+    /// Data the result needs is missing.
+    NotVerified,
+}
+
+impl Verdict {
+    /// `failed` first: a requirement missed with the data there is stays missed, whatever else is missing.
+    pub fn of(failed: bool, missing: bool) -> Verdict {
+        match (failed, missing) {
+            (true, _) => Verdict::Fail,
+            (_, true) => Verdict::NotVerified,
+            _ => Verdict::Pass,
+        }
+    }
+
+    /// Machine readable name ("pass", "fail", "not_verified").
+    pub fn key(self) -> &'static str {
+        match self {
+            Verdict::Pass => "pass",
+            Verdict::Fail => "fail",
+            Verdict::NotVerified => "not_verified",
+        }
+    }
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Verdict::Pass => tr("OK"),
+            Verdict::Fail => tr("Not OK"),
+            Verdict::NotVerified => tr("Not verified"),
+        }
+    }
+}
+
 /// The text of an issue.
 #[derive(Clone, Debug, PartialEq)]
 pub enum IssueText {
@@ -46,6 +83,24 @@ pub enum IssueText {
 }
 
 impl IssueText {
+    /// A catalog entry (`tr_const!`) with its arguments.
+    pub fn new(key: &'static str, args: &[&dyn Display]) -> IssueText {
+        IssueText::Template { key, args: args.iter().map(|a| a.to_string()).collect() }
+    }
+
+    /// An issue with this text.
+    pub fn issue(self, severity: Severity, target: Option<(usize, u64)>) -> Issue {
+        Issue { text: self, ..Issue::plain(severity, "", target) }
+    }
+
+    /// The text as an identity, the same in every language.
+    pub fn stable(&self) -> String {
+        match self {
+            IssueText::Template { key, args } => format!("{key}|{}", args.join("|")),
+            IssueText::Plain(text) => text.clone(),
+        }
+    }
+
     /// The text in the current language.
     pub fn text(&self) -> String {
         match self {

@@ -18,11 +18,15 @@ pub struct Subsystem {
     pub name: String,
     /// Device tags of a channel.
     pub devices: Vec<super::device_ref::DeviceText>,
-    /// Device tags of the second channel of a redundant subsystem; empty: like the
-    /// first.
+    /// Device tags of the second channel of a redundant subsystem.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub channel2: Vec<super::device_ref::DeviceText>,
-    pub category: Category,
+    /// The second channel is identical to the first: its devices are installed twice.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub identical: bool,
+    /// `None`: not chosen yet.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub category: Option<Category>,
     /// Average diagnostic coverage, %; 0: from the `DC` of the devices.
     pub dc: f32,
     /// Operations per year (MTTFd from B10d).
@@ -33,12 +37,11 @@ pub struct Subsystem {
     pub ccf: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Default)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Category {
     B,
     One,
     Two,
-    #[default]
     Three,
     Four,
 }
