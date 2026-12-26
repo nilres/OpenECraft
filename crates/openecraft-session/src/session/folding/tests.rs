@@ -9,35 +9,37 @@ use std::thread::ThreadId;
 
 /// A folder in memory whose changes by other threads than the window's (the folds) stop at the gate.
 #[derive(Debug)]
-struct Gated {
-    fs: Fs,
+pub(in crate::session) struct Gated {
+    pub(in crate::session) fs: Fs,
     window: ThreadId,
     gate: Mutex<Gate>,
     moved: Condvar,
 }
 
 #[derive(Debug, Default)]
-struct Gate {
+pub(in crate::session) struct Gate {
     /// So many changes of the folds pass; none: all.
-    pass: Option<usize>,
+    pub(in crate::session) pass: Option<usize>,
     /// A change waits at the gate.
     waiting: bool,
     /// Every change fails: of the folds (a full disk), or of everybody (the program was killed).
-    full: bool,
-    killed: bool,
+    pub(in crate::session) full: bool,
+    pub(in crate::session) killed: bool,
+    /// The next change of the folds fails.
+    pub(in crate::session) fail_once: bool,
 }
 
 impl Gated {
-    fn new(fs: Fs) -> Arc<Gated> {
+    pub(in crate::session) fn new(fs: Fs) -> Arc<Gated> {
         Arc::new(Gated { fs, window: std::thread::current().id(), gate: Mutex::default(), moved: Condvar::new() })
     }
 
-    fn set(&self, f: impl FnOnce(&mut Gate)) {
+    pub(in crate::session) fn set(&self, f: impl FnOnce(&mut Gate)) {
         f(&mut self.gate.lock().unwrap());
         self.moved.notify_all();
     }
 
-    fn open(&self) {
+    pub(in crate::session) fn open(&self) {
         self.set(|g| g.pass = None);
     }
 
@@ -53,7 +55,7 @@ impl Gated {
             if let Some(n) = &mut g.pass {
                 *n -= 1;
             }
-            if g.full {
+            if g.full || std::mem::take(&mut g.fail_once) {
                 return Err(io::Error::new(io::ErrorKind::StorageFull, "disk full"));
             }
         }
@@ -61,7 +63,7 @@ impl Gated {
     }
 
     /// Waits until the fold of `s` stops at the gate; whether it did, or was over before.
-    fn stopped(&self, s: &Session) -> bool {
+    pub(in crate::session) fn stopped(&self, s: &Session) -> bool {
         while !self.gate.lock().unwrap().waiting {
             if s.folding.as_ref().is_none_or(|f| f.job.is_over()) {
                 return false;
@@ -120,11 +122,11 @@ impl FileSystem for Gated {
     }
 }
 
-fn threads() -> Runner {
+pub(in crate::session) fn threads() -> Runner {
     Runner::new(|work| drop(std::thread::spawn(work)), || {})
 }
 
-fn manifest() -> PathBuf {
+pub(in crate::session) fn manifest() -> PathBuf {
     PathBuf::from("/projects/plant/plant.oecproj")
 }
 
@@ -133,7 +135,7 @@ fn read(fs: &Fs) -> Project {
 }
 
 /// The folder opened with threads, folded at every commit.
-fn open(fs: Fs) -> Session {
+pub(in crate::session) fn open(fs: Fs) -> Session {
     let mut s = Session::new(Project::default(), None);
     s.replace_in(Some(fs.clone()), read(&fs), Some(manifest().display().to_string()), None);
     s.set_runner(Some(threads()));
@@ -141,23 +143,23 @@ fn open(fs: Fs) -> Session {
     s
 }
 
-fn gated() -> (Arc<Gated>, Session) {
+pub(in crate::session) fn gated() -> (Arc<Gated>, Session) {
     let gated = Gated::new(MemoryFs::shared());
     let fs: Fs = gated.clone();
     ProjectFolderStore::create_in(&fs, &manifest(), &demo_project()).unwrap();
     (gated, open(fs))
 }
 
-fn rename_page(s: &mut Session, index: usize, name: &str) {
+pub(in crate::session) fn rename_page(s: &mut Session, index: usize, name: &str) {
     let op = TypedOp::set(&s.prj, s.prj.pages[index].id, PropRef::PageName, Value::Text(name.into())).unwrap();
     s.edit_ops(Origin::Editor, "rename_page", vec![Op::Typed(op)]).unwrap();
 }
 
-fn names(prj: &Project) -> [&str; 2] {
+pub(in crate::session) fn names(prj: &Project) -> [&str; 2] {
     [&prj.pages[0].name, &prj.pages[1].name]
 }
 
-fn lines(fs: &dyn FileSystem) -> usize {
+pub(in crate::session) fn lines(fs: &dyn FileSystem) -> usize {
     journal::segments(fs, manifest().parent().unwrap()).unwrap().segments.iter().map(|s| s.lines.len()).sum()
 }
 
@@ -355,7 +357,7 @@ fn edits_that_keep_coming_beside_the_folds_all_reach_the_files() {
 }
 
 /// Folds only when asked: a save writes what waits.
-fn rarely(s: &mut Session) {
+pub(in crate::session) fn rarely(s: &mut Session) {
     s.set_fold_times(FoldTimes { idle: std::time::Duration::from_secs(3600), longest: std::time::Duration::from_secs(3600) });
 }
 

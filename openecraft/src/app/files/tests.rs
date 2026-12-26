@@ -1364,6 +1364,31 @@ fn rename_theirs(app: &App, file: &std::path::Path, page: usize) {
     std::fs::write(&path, old.replace(&format!("\"{}\"", p.name), "\"Theirs\"")).unwrap();
 }
 
+/// Save as a new project folder: written beside the window, told once the project is there; no other window takes the
+/// folder meanwhile, and another Save waits its turn.
+#[test]
+fn save_as_a_project_folder_runs_beside_the_window_and_moves_the_project_there() {
+    let (mut app, ctx, dir, file) = app_with_folder("save-as-beside");
+    let copy = dir.join("copy").join("copy.oecproj");
+    let name = copy.display().to_string();
+    rename_page(&mut app, "Beside");
+    assert!(app.session.save_as_beside(&name));
+    rename_page(&mut app, "Meanwhile");
+    let told = app.messages.len();
+    app.tell_saves(&ctx, true);
+    assert!(app.session.is_saving() && app.saves_under_way() && app.messages.len() == told, "not told as saved yet");
+    assert_eq!(app.project_with_folder(&name, None), Some(app.current));
+    app.save(&ctx, false);
+    assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Warning), "it is being saved");
+    app.finish_saves(&ctx);
+    assert!(app.messages.iter().any(|m| m.level == crate::style::Level::Ok && m.text.contains("copy.oecproj")), "{:?}", app.messages.iter().map(|m| &m.text).collect::<Vec<_>>());
+    assert_eq!((app.session.file_name.as_deref(), app.session.dirty(), app.recent.len()), (Some(name.as_str()), false, 1));
+    assert_eq!((page_on_disk(&copy).as_str(), page_on_disk(&file).as_str()), ("Meanwhile", "Beside"));
+    assert_eq!(app.project_with_folder(&file.display().to_string(), None), None, "the folder before is free");
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Such a Save is not made again over an edit in progress: that would write the half-made edit and
 /// count the committed one, which the files lack, as saved.
 #[test]
