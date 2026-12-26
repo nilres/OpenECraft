@@ -387,6 +387,9 @@ struct HeldEnd {
     with: Vec<(u64, bool)>,
 }
 
+/// An end left behind by a move: wire id, is end `a`, and the connection point it was at (symbol id, number of the point).
+type LeftEnd = (u64, bool, Option<(u64, u32)>);
+
 /// A selection moving step by step (a drag). Each step squares the wires again from
 /// their stretched state, so the result depends on where the selection is, not on
 /// the way it took.
@@ -397,9 +400,8 @@ pub struct Moving {
     /// moved rail.
     branches: Vec<(u64, bool, u64)>,
     keep: bool,
-    /// Ends left behind, to list as warnings ([`WireSettings::warn_moved`]): wire id, is end `a`, and the
-    /// connection point it was at (symbol id, number of the point).
-    warn: Vec<(u64, bool, Option<(u64, u32)>)>,
+    /// Ends left behind, to list as warnings ([`WireSettings::warn_moved`]).
+    warn: Vec<LeftEnd>,
     before: Before,
     stretched: Vec<Wire>,
     /// Where the connection symbols are with the stretched wires.
