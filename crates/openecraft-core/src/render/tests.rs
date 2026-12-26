@@ -2361,6 +2361,51 @@ fn only_the_device_cell_of_a_report_row_is_a_link() {
     assert_eq!((ink(&d, "-F1"), ink(&d, "Light")), (Ink::CrossRef, Ink::Text));
 }
 
+#[test]
+fn the_parts_of_a_report_cell_have_their_own_links_and_looks() {
+    use crate::format_lang::{Link, Look, Rich, Run};
+    let run = |text: &str, look: Look, element: &str| Run { text: text.into(), look, link: (!element.is_empty()).then(|| Link::Element(element.into())), tab: None };
+    let rich = Rich {
+        runs: vec![
+            run("first", Look::default(), "function:7"),
+            run(" and ", Look::default(), ""),
+            run("second", Look { bold: Some(true), color: Some([192, 0, 0]), bigger: 0.4, ..Look::default() }, "function:9"),
+        ],
+    };
+    let targets = vec![("function:7".to_string(), (3, 7)), ("function:9".to_string(), (5, 9))];
+    let mut t = crate::report_blocks::PageTable {
+        headers: vec!["Device".into(), "Text".into()],
+        widths: vec![20.0, 80.0],
+        rows: vec![vec!["-F1".into(), rich.text()]],
+        targets: vec![Some((1, 0))],
+        parts: vec![vec![crate::table::CellParts { column: 1, rich, targets }]],
+        per_page: 10,
+        ..Default::default()
+    };
+    let prj = crate::sample::demo_project();
+    let frame = crate::frame::of_page(&prj, 0);
+    let mut d = Rec::default();
+    draw_report(&mut d, &t, &frame);
+    // The cell leads to both places, the row to none of its own.
+    assert_eq!(d.page_links.iter().map(|l| l.2).collect::<Vec<_>>(), [3, 5]);
+    assert_eq!(d.link_symbols, [7, 9]);
+    assert!(d.page_links[0].1.x < d.page_links[1].0.x, "beside each other");
+    let style = |s: &str| d.styled.iter().find(|(_, t, _)| t == s).map(|x| x.2).unwrap();
+    assert!(style("second").bold && !style("first").bold);
+    assert!((style("second").size - style("first").size - 0.4).abs() < 1e-3);
+    // Wrapped, every piece keeps its link.
+    t.widths = vec![95.0, 5.0];
+    let mut d = Rec::default();
+    draw_report(&mut d, &t, &frame);
+    assert!(d.page_links.iter().any(|l| l.2 == 3) && d.page_links.iter().any(|l| l.2 == 5));
+    assert!(d.page_links.last().unwrap().0.y > d.page_links[0].0.y, "on another line");
+    // A cell that shows another text (a kept or changed one) is plain, and the row leads on.
+    t.rows[0][1] = "other".into();
+    let mut d = Rec::default();
+    draw_report(&mut d, &t, &frame);
+    assert_eq!(d.page_links.iter().map(|l| l.2).collect::<Vec<_>>(), [1]);
+}
+
 /// Review R13 (N15): the devices a terminal is wired to link to their page and stand in blue.
 #[test]
 fn terminal_targets_link_to_their_devices() {
