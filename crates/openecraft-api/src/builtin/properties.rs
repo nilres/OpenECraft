@@ -1045,7 +1045,7 @@ fn place_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn place_list_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = symbol_id(a)?;
     let key = a.req("key").trim();
-    let distance = a.num("distance").unwrap_or(5.0) as f32;
+    let distance = a.num("distance").unwrap_or(5.0);
     if !(0.1..=1000.0).contains(&distance) {
         return Err(tr_fmt!("{} is no distance in mm", distance));
     }

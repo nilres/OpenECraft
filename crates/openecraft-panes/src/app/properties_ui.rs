@@ -1284,7 +1284,7 @@ fn entry_picker(ui: &mut egui::Ui, d: &PropDef, id: egui::Id) -> Option<String> 
         let mut at: Vec<usize> = ui.data_mut(|x| x.get_temp(iid)).unwrap_or_default();
         at.resize(list.levels.len(), 1);
         for (n, level) in at.iter_mut().zip(&list.levels) {
-            ui.add(egui::DragValue::new(n).range(1..=block_format::lists::MAX_ENTRIES)).on_hover_text(&level.name);
+            ui.add(egui::DragValue::new(n).range(1..=block_format::lists::MAX_ENTRIES).clamp_existing_to_range(false)).on_hover_text(&level.name);
         }
         ui.label(d.title()).on_hover_text(&d.key);
         for (part, _) in &list.parts {
