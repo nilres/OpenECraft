@@ -430,7 +430,7 @@ Una empresa elige plugins para todos sus equipos en el archivo `plugins.json`, j
 - **La empresa decide:** otra versión de un plugin nombrado aquí se rechaza, también una firmada, y la respuesta del usuario no
   cuenta para él. Un plugin firmado con una de las `keys` se inicia en todos los equipos, aunque no esté nombrado.
 - **Cuándo se instala:** el editor lo hace junto a la ventana después de iniciarse, la línea de comandos antes de un comando que usa
-  plugins. Un plugin que no se puede obtener da un aviso; lo instalado se queda.
+  plugins. Un plugin que no se puede obtener en un minuto da un aviso; lo instalado se queda.
 - **Cuando el archivo no se puede leer** (falta la carpeta o una entrada es errónea), nada de él cuenta: un aviso lo dice, y por sus
   plugins se pregunta como por los demás.
 - **Quién puede cambiarlo** lo deciden los derechos sobre la carpeta: quien puede escribir el archivo puede iniciar programas en

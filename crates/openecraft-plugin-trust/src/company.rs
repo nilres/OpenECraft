@@ -108,7 +108,7 @@ impl Company {
 
     /// Installs the plugins chosen that are missing or not the ones chosen. One that cannot be installed stops nothing and
     /// leaves what was there.
-    pub fn install(&self, installer: &Installer) -> Outcome {
+    pub fn install(&self, installer: &Installer<'static>) -> Outcome {
         let (trust, mut out) = (self.with(Trust::default()), Outcome::default());
         for p in self.plugins.iter().filter(|p| !p.source.is_empty()) {
             let dir = installer.plugin_dir(&p.id);

@@ -435,7 +435,7 @@ Eine Firma wählt Plugins für alle ihre Rechner in der Datei `plugins.json` neb
 - **Die Firma entscheidet:** Eine andere Version eines hier genannten Plugins wird abgelehnt, auch eine signierte, und die Antwort
   des Benutzers zählt dafür nicht. Ein mit einem der `keys` signiertes Plugin startet auf jedem Rechner, auch ungenannt.
 - **Wann installiert wird:** der Editor tut es nach seinem Start neben dem Fenster, die Befehlszeile vor einem Befehl, der Plugins
-  verwendet. Ein Plugin, das nicht geholt werden kann, ergibt einen Hinweis; das Installierte bleibt.
+  verwendet. Ein Plugin, das nicht in einer Minute geholt werden kann, ergibt einen Hinweis; das Installierte bleibt.
 - **Wenn die Datei nicht lesbar ist** (der Ordner fehlt oder ein Eintrag ist falsch), zählt nichts daraus: Ein Hinweis sagt es, und
   nach ihren Plugins wird wie nach anderen gefragt.
 - **Wer sie ändern darf,** entscheiden die Rechte am Ordner: Wer die Datei schreiben kann, kann auf jedem Rechner Programme

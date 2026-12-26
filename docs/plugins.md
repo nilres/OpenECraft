@@ -436,7 +436,7 @@ A company chooses plugins for all its computers in the file `plugins.json` besid
 - **The company decides:** another version of a plugin named here is refused, also a signed one, and the answer of the user does
   not count for it. A plugin signed with one of the `keys` starts on every computer, also when it is not named.
 - **When it is installed:** the editor does it beside the window after its start, the command line before a command that uses
-  plugins. A plugin that cannot be fetched gives a note; what is installed stays.
+  plugins. A plugin that cannot be fetched within a minute gives a note; what is installed stays.
 - **When the file cannot be read** (the folder is away, or one entry is wrong), nothing of it counts: a note says so, and its
   plugins ask like any other.
 - **Who may change it** is decided by the rights on the folder: whoever can write the file can start programs on every computer.

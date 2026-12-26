@@ -436,7 +436,7 @@ nomme `OPENECRAFT_COMPANY_SETTINGS`. Ils sont installés et démarrent sans ques
 - **L'entreprise décide :** une autre version d'un plugin nommé ici est refusée, même signée, et la réponse de l'utilisateur ne
   compte pas pour lui. Un plugin signé avec une des `keys` démarre sur chaque ordinateur, même s'il n'est pas nommé.
 - **Quand il est installé :** l'éditeur le fait à côté de la fenêtre après son démarrage, la ligne de commande avant une commande
-  qui utilise des plugins. Un plugin impossible à obtenir donne un message ; ce qui est installé reste.
+  qui utilise des plugins. Un plugin impossible à obtenir en une minute donne un message ; ce qui est installé reste.
 - **Quand le fichier ne peut pas être lu** (le dossier est absent ou une entrée est fausse), rien n'en compte : un message le dit, et
   une question est posée pour ses plugins comme pour les autres.
 - **Qui peut le modifier** dépend des droits sur le dossier : qui peut écrire ce fichier peut lancer des programmes sur chaque

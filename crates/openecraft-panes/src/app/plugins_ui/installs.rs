@@ -84,7 +84,7 @@ fn download(url: &str) -> Result<Vec<u8>, String> {
     Ok(answer.bytes)
 }
 
-fn run(installer: &Installer, step: Step, source: &str) -> Result<Done, String> {
+fn run(installer: &Installer<'static>, step: Step, source: &str) -> Result<Done, String> {
     Ok(match step {
         Step::Install => Done::Installed(installer.install(source, "", None)?),
         Step::Check => Done::Checked(installer.installed()?.into_iter().map(|p| (p.id.clone(), installer.newer(&p.id))).collect()),
