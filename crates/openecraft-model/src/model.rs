@@ -174,6 +174,7 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`Project::upgrade_route_points`]). It also names the representation type of a macro box placed from a further
 /// type of its macro ([`macro_box::MacroBox::representation`], roadmap 4.2), which the builds before would drop,
 /// as they would the connection point a line was left from ([`MovedLine::symbol`], roadmap 1.25).
+/// A text of a symbol can have a width factor ([`crate::symbols::Prim::Text`], roadmap 1.22), left out when it is 1.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
