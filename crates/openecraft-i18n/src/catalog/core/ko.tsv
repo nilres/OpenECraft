@@ -2965,3 +2965,12 @@ yellow	노랑
 {}{} is {} mm off its position (tolerance {} mm)	{}{}이(가) 위치에서 {} mm 벗어났습니다(허용 오차 {} mm)
 ~ length assumed: no wire of the connector has a length	~ 길이 가정됨: 커넥터의 어떤 전선에도 길이가 없습니다
 … {} more rows – see Reports window / CSV export	… {}개 행 더 있음 – 보고서 창 / CSV 내보내기 참조
+Collected files	수집된 파일
+No link of the project names the file {}	파일 {}을(를) 가리키는 프로젝트 링크가 없습니다
+The file {} is outside the folder that may be used	파일 {}은(는) 사용할 수 있는 폴더 밖에 있습니다
+The project has no collected file {}	프로젝트에 수집된 파일 {}이(가) 없습니다
+A link of the project names the collected file {}	프로젝트의 링크가 수집된 파일 {}을(를) 가리킵니다
+Larger than 20 MB	20 MB보다 큼
+Outside the project folder	프로젝트 폴더 밖
+On another computer, not looked at	다른 컴퓨터에 있음, 확인하지 않음
+Outside the folder that may be used	사용할 수 있는 폴더 밖

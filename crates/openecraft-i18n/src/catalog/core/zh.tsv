@@ -2955,3 +2955,12 @@ yellow	黄色
 {}{} is {} mm off its position (tolerance {} mm)	{}{} 偏离其位置 {} mm（公差 {} mm）
 ~ length assumed: no wire of the connector has a length	~ 假定长度：该连接器的导线均无长度
 … {} more rows – see Reports window / CSV export	… 还有 {} 行 – 请参阅报表窗口 / CSV 导出
+Collected files	已收集的文件
+No link of the project names the file {}	项目中没有链接指向文件 {}
+The file {} is outside the folder that may be used	文件 {} 位于允许使用的文件夹之外
+The project has no collected file {}	项目中没有已收集的文件 {}
+A link of the project names the collected file {}	项目中的链接指向已收集的文件 {}
+Larger than 20 MB	大于 20 MB
+Outside the project folder	在项目文件夹之外
+On another computer, not looked at	在另一台计算机上，未查看
+Outside the folder that may be used	在允许使用的文件夹之外

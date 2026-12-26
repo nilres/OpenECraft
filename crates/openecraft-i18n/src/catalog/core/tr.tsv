@@ -3098,3 +3098,12 @@ yellow	sarı
 {}{} is {} mm off its position (tolerance {} mm)	{}{} konumundan {} mm sapıyor (tolerans {} mm)
 ~ length assumed: no wire of the connector has a length	~ uzunluk varsayıldı: konnektörün hiçbir telinin uzunluğu yok
 … {} more rows – see Reports window / CSV export	… {} satır daha – bkz. Raporlar penceresi / CSV dışa aktarma
+Collected files	Toplanan dosyalar
+No link of the project names the file {}	Projenin hiçbir bağlantısı {} dosyasını göstermiyor
+The file {} is outside the folder that may be used	{} dosyası izin verilen klasörün dışında
+The project has no collected file {}	Projede toplanan {} dosyası yok
+A link of the project names the collected file {}	Projenin bir bağlantısı toplanan {} dosyasını gösteriyor
+Larger than 20 MB	20 MB'tan büyük
+Outside the project folder	Proje klasörünün dışında
+On another computer, not looked at	Başka bir bilgisayarda, bakılmadı
+Outside the folder that may be used	İzin verilen klasörün dışında

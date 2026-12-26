@@ -3101,3 +3101,12 @@ yellow	galben
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se abate cu {} mm de la poziția sa (toleranță {} mm)
 ~ length assumed: no wire of the connector has a length	~ lungime presupusă: niciun conductor al conectorului nu are lungime
 … {} more rows – see Reports window / CSV export	… încă {} rânduri – consultați fereastra Rapoarte / exportul CSV
+Collected files	Fișiere colectate
+No link of the project names the file {}	Niciun link al proiectului nu indică fișierul {}
+The file {} is outside the folder that may be used	Fișierul {} este în afara dosarului permis
+The project has no collected file {}	Proiectul nu are niciun fișier colectat {}
+A link of the project names the collected file {}	Un link al proiectului indică fișierul colectat {}
+Larger than 20 MB	Mai mare de 20 MB
+Outside the project folder	În afara dosarului proiectului
+On another computer, not looked at	Pe alt computer, neverificat
+Outside the folder that may be used	În afara dosarului permis

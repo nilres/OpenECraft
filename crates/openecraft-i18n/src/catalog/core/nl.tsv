@@ -3103,3 +3103,12 @@ yellow	geel
 {}{} is {} mm off its position (tolerance {} mm)	{}{} wijkt {} mm af van zijn positie (tolerantie {} mm)
 ~ length assumed: no wire of the connector has a length	~ lengte aangenomen: geen draad van de connector heeft een lengte
 … {} more rows – see Reports window / CSV export	… nog {} rijen – zie venster Rapporten / CSV-export
+Collected files	Verzamelde bestanden
+No link of the project names the file {}	Geen koppeling van het project noemt het bestand {}
+The file {} is outside the folder that may be used	Het bestand {} ligt buiten de map die gebruikt mag worden
+The project has no collected file {}	Het project heeft geen verzameld bestand {}
+A link of the project names the collected file {}	Een koppeling van het project noemt het verzamelde bestand {}
+Larger than 20 MB	Groter dan 20 MB
+Outside the project folder	Buiten de projectmap
+On another computer, not looked at	Op een andere computer, niet bekeken
+Outside the folder that may be used	Buiten de map die gebruikt mag worden

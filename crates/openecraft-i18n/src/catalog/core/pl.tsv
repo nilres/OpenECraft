@@ -3128,3 +3128,12 @@ yellow	żółty
 {}{} is {} mm off its position (tolerance {} mm)	{}{} odbiega o {} mm od swojej pozycji (tolerancja {} mm)
 ~ length assumed: no wire of the connector has a length	~ długość przyjęta: żaden przewód złącza nie ma długości
 … {} more rows – see Reports window / CSV export	… kolejne wiersze: {} – zobacz okno Raporty / eksport CSV
+Collected files	Zebrane pliki
+No link of the project names the file {}	Żaden link projektu nie wskazuje pliku {}
+The file {} is outside the folder that may be used	Plik {} znajduje się poza dozwolonym folderem
+The project has no collected file {}	Projekt nie ma zebranego pliku {}
+A link of the project names the collected file {}	Link projektu wskazuje zebrany plik {}
+Larger than 20 MB	Większy niż 20 MB
+Outside the project folder	Poza folderem projektu
+On another computer, not looked at	Na innym komputerze, nie sprawdzono
+Outside the folder that may be used	Poza dozwolonym folderem

@@ -3099,3 +3099,12 @@ yellow	жовтий
 {}{} is {} mm off its position (tolerance {} mm)	{}{} відхиляється від своєї позиції на {} мм (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ довжину прийнято: жоден провід роз’єму не має довжини
 … {} more rows – see Reports window / CSV export	… ще рядків: {} – див. вікно звітів / експорт CSV
+Collected files	Зібрані файли
+No link of the project names the file {}	Жодне посилання проєкту не вказує на файл {}
+The file {} is outside the folder that may be used	Файл {} розташований поза дозволеною папкою
+The project has no collected file {}	У проєкті немає зібраного файлу {}
+A link of the project names the collected file {}	Посилання проєкту вказує на зібраний файл {}
+Larger than 20 MB	Більше 20 МБ
+Outside the project folder	Поза папкою проєкту
+On another computer, not looked at	На іншому комп'ютері, не перевірено
+Outside the folder that may be used	Поза дозволеною папкою

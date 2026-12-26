@@ -3100,3 +3100,12 @@ yellow	gul
 {}{} is {} mm off its position (tolerance {} mm)	{}{} afviger {} mm fra sin position (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ længde antaget: ingen ledning i stikket har en længde
 … {} more rows – see Reports window / CSV export	… {} rækker mere – se rapportvinduet / CSV-eksport
+Collected files	Indsamlede filer
+No link of the project names the file {}	Intet link i projektet nævner filen {}
+The file {} is outside the folder that may be used	Filen {} ligger uden for den mappe, der må bruges
+The project has no collected file {}	Projektet har ingen indsamlet fil {}
+A link of the project names the collected file {}	Et link i projektet nævner den indsamlede fil {}
+Larger than 20 MB	Større end 20 MB
+Outside the project folder	Uden for projektmappen
+On another computer, not looked at	På en anden computer, ikke undersøgt
+Outside the folder that may be used	Uden for den mappe, der må bruges

@@ -3101,3 +3101,12 @@ yellow	žlutá
 {}{} is {} mm off its position (tolerance {} mm)	{}{} se odchyluje o {} mm od své polohy (tolerance {} mm)
 ~ length assumed: no wire of the connector has a length	~ předpokládaná délka: žádný vodič konektoru nemá délku
 … {} more rows – see Reports window / CSV export	… další řádky ({}) – viz okno výkazů / export CSV
+Collected files	Shromážděné soubory
+No link of the project names the file {}	Žádný odkaz projektu neuvádí soubor {}
+The file {} is outside the folder that may be used	Soubor {} je mimo složku, která se smí používat
+The project has no collected file {}	Projekt nemá shromážděný soubor {}
+A link of the project names the collected file {}	Odkaz projektu uvádí shromážděný soubor {}
+Larger than 20 MB	Větší než 20 MB
+Outside the project folder	Mimo složku projektu
+On another computer, not looked at	Na jiném počítači, nezkoumáno
+Outside the folder that may be used	Mimo složku, která se smí používat

@@ -3100,3 +3100,12 @@ yellow	жёлтый
 {}{} is {} mm off its position (tolerance {} mm)	{}{} смещён на {} мм от своего положения (допуск {} мм)
 ~ length assumed: no wire of the connector has a length	~ длина принята условно: ни у одного провода разъёма нет длины
 … {} more rows – see Reports window / CSV export	… ещё строк: {} – см. окно отчётов / экспорт CSV
+Collected files	Собранные файлы
+No link of the project names the file {}	Ни одна ссылка проекта не указывает на файл {}
+The file {} is outside the folder that may be used	Файл {} находится вне разрешённой папки
+The project has no collected file {}	В проекте нет собранного файла {}
+A link of the project names the collected file {}	Ссылка проекта указывает на собранный файл {}
+Larger than 20 MB	Больше 20 МБ
+Outside the project folder	Вне папки проекта
+On another computer, not looked at	На другом компьютере, не проверялся
+Outside the folder that may be used	Вне разрешённой папки

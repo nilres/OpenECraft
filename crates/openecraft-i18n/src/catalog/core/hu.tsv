@@ -3099,3 +3099,12 @@ yellow	sárga
 {}{} is {} mm off its position (tolerance {} mm)	{}{} {} mm-rel eltér a pozíciójától (tűrés {} mm)
 ~ length assumed: no wire of the connector has a length	~ feltételezett hossz: a csatlakozó egyik erének sincs hossza
 … {} more rows – see Reports window / CSV export	… további {} sor – lásd a Kimutatások ablakot / CSV-exportot
+Collected files	Összegyűjtött fájlok
+No link of the project names the file {}	A projekt egyik hivatkozása sem nevezi meg ezt a fájlt: {}
+The file {} is outside the folder that may be used	A fájl a használható mappán kívül van: {}
+The project has no collected file {}	A projektben nincs ilyen összegyűjtött fájl: {}
+A link of the project names the collected file {}	A projekt egyik hivatkozása megnevezi ezt az összegyűjtött fájlt: {}
+Larger than 20 MB	Nagyobb, mint 20 MB
+Outside the project folder	A projektmappán kívül
+On another computer, not looked at	Másik számítógépen, nem vizsgálva
+Outside the folder that may be used	A használható mappán kívül

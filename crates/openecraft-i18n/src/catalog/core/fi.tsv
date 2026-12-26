@@ -3994,3 +3994,12 @@ yellow	keltainen
 Δt1.0 (K)	Δt1,0 (K)
 … {} more rows – see Reports window / CSV export	… {} riviä lisää – katso Raportit-ikkuna / CSV-vienti
 … {} more rows: Page properties › Continue on following pages	… {} riviä lisää: Sivun ominaisuudet › Jatka seuraaville sivuille
+Collected files	Kootut tiedostot
+No link of the project names the file {}	Mikään projektin linkki ei nimeä tiedostoa {}
+The file {} is outside the folder that may be used	Tiedosto {} on sallitun kansion ulkopuolella
+The project has no collected file {}	Projektissa ei ole koottua tiedostoa {}
+A link of the project names the collected file {}	Projektin linkki nimeää kootun tiedoston {}
+Larger than 20 MB	Suurempi kuin 20 Mt
+Outside the project folder	Projektikansion ulkopuolella
+On another computer, not looked at	Toisella tietokoneella, ei tarkastettu
+Outside the folder that may be used	Sallitun kansion ulkopuolella
