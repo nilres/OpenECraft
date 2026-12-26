@@ -54,6 +54,8 @@ fn the_macros_pane_takes_three_further_types_and_places_the_macro_on_four() {
     let m = &app.macro_lib.macros[0];
     assert_eq!(m.representation_keys(), [macros::MULTI_LINE, macros::SINGLE_LINE, macros::PANEL_2D, macros::PREPLANNING]);
     assert_eq!(m.panel(&BTreeMap::new()).unwrap().items.len(), 1);
+    // Its own drawing is not offered: that would replace the items of its first variant, whichever is shown.
+    assert!(!takes(m, macros::MULTI_LINE) && takes(m, macros::SINGLE_LINE) && takes(m, macros::PANEL_2D));
     assert_eq!(app.session.history.rev, rev, "taking a type changes no project");
 
     // Shown in the pane without writing.

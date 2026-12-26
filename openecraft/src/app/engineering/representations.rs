@@ -36,6 +36,12 @@ pub(super) struct Source {
     segment: bool,
 }
 
+/// Whether the card offers to take the type `key` into macro `m`: not its own type, whose items are those of its first
+/// variant; saving a macro of the same name replaces them in the variant named there.
+fn takes(m: &Macro, key: &str) -> bool {
+    key != m.representation_key()
+}
+
 /// The representation types of macro `m` and the buttons that take a further one; gives the type clicked.
 pub(super) fn card(ui: &mut egui::Ui, m: &Macro, source: &Source) -> Option<&'static str> {
     let mut take = None;
@@ -46,7 +52,9 @@ pub(super) fn card(ui: &mut egui::Ui, m: &Macro, source: &Source) -> Option<&'st
         }
     });
     ui.horizontal_wrapped(|ui| {
-        if ui.button(take_text(source.page)).on_hover_text(tr("The selection, or the whole page when nothing is selected")).clicked() {
+        let page = ui.add_enabled(takes(m, source.page), egui::Button::new(take_text(source.page)));
+        let page = page.on_hover_text(tr("The selection, or the whole page when nothing is selected"));
+        if page.on_disabled_hover_text(tr("The macro's own drawing: save the selection or the page as a macro of the same name to replace it")).clicked() {
             take = Some(source.page);
         }
         if ui.add_enabled(source.segment, egui::Button::new(take_text(macros::PREPLANNING))).on_disabled_hover_text(tr("Select a segment in the pre-planning pane")).clicked() {
