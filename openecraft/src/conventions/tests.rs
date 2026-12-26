@@ -32,13 +32,10 @@ fn the_storage_folder_module_is_named_only_inside_store() {
 }
 
 /// Files that still call the folder functions through the `store::split_folder` facade:
-/// `is_index` and `place` (paths) and `Tracked` / `save_tracked` / `open_tracked` (a save that
-/// compares with the files read). A project folder (`.oecproj`) goes through `ProjectFolderStore`;
-/// only the split `.oecp` format keeps these callers until it is retired (roadmap 3.2 PR 5), because
-/// `FolderStore` counts no foreign changes yet. This list may only shrink.
+/// `is_index` and `place` (paths) and `Tracked` / `open_tracked`. Everything else goes through
+/// `FolderStore`, which counts the changes of other programs; the editor's session and window
+/// follow (roadmap 3.2). This list may only shrink.
 const SPLIT_FOLDER_CALLERS: &[&str] = &[
-    // split `.oecp` save and open with `Tracked` foreign tracking; also `place` for a new manifest
-    "cli/src/session.rs",
     // split `.oecp` save and open with `Tracked` foreign tracking (the editor-neutral session)
     "crates/openecraft-session/src/session.rs",
     // tests of the split `.oecp` foreign tracking of the session
@@ -47,10 +44,6 @@ const SPLIT_FOLDER_CALLERS: &[&str] = &[
     "openecraft/src/app.rs",
     // opens a split `.oecp` through `open_tracked`; `place` for the manifest of a new project folder
     "openecraft/src/app/files.rs",
-    // split `.oecp` save through `save_tracked`
-    "crates/openecraft-panes/src/io.rs",
-    // the project server stores shared projects in the split format
-    "project-server/src/store.rs",
 ];
 
 #[test]
@@ -135,6 +128,7 @@ fn report_forms_are_read_through_the_standards() {
 /// through the standards of the project too (`tables::lookup`, `marking::schemes`, `interchange::schemes`,
 /// `interchange::profiles`, `Project::library_*`). Only these files name the fields that hold General's own.
 const GENERAL_NAMED_KINDS: &[&str] = &[
+    "crates/openecraft-api/src/builtin/numbering.rs",
     "crates/openecraft-api/src/builtin/wiring.rs",
     "crates/openecraft-core/src/storage/library.rs",
     "crates/openecraft-core/src/storage/merge.rs",
@@ -146,7 +140,7 @@ const GENERAL_NAMED_KINDS: &[&str] = &[
 
 #[test]
 fn kinds_chosen_by_name_are_read_through_the_standards() {
-    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles"];
+    let fields = ["property_db.replacements", "marking.schemes", "integration.import_schemes", "integration.export_profiles", "prj.numbering_schemes"];
     let names = |text: &str| text.lines().any(|l| !l.trim_start().starts_with("//") && fields.iter().any(|f| l.contains(f)));
     let found: Vec<String> = all_rust_files()
         .iter()
@@ -155,7 +149,7 @@ fn kinds_chosen_by_name_are_read_through_the_standards() {
         .filter(|n| !GENERAL_NAMED_KINDS.contains(&n.as_str()))
         .collect();
     assert_pins_in_use(GENERAL_NAMED_KINDS, names);
-    assert!(found.is_empty(), "read these kinds with tables::lookup, marking::schemes, interchange::schemes, interchange::profiles or Project::library_* in: {found:?}");
+    assert!(found.is_empty(), "read these kinds with tables::lookup, marking::schemes, interchange::schemes, interchange::profiles, item_numbers::schemes or Project::library_* in: {found:?}");
 }
 
 /// Plan 2.20 PR 4: the number of a connection is on its definition points. `Wire::number` and
@@ -193,7 +187,8 @@ fn wire_numbers_are_written_only_by_the_load_migration() {
 /// Files that still read and write a project folder through `ProjectFolder` itself (load,
 /// save, commit, archive, import) instead of the `ProjectStore` trait (`ProjectFolderStore`,
 /// roadmap 3.2). New code goes through the trait; this list may only shrink.
-/// What is left is the archive (`.oecz`) of a folder: it packs the `models/` and `library/`
+/// What is left is the archive (`.oecz`) of a folder (one of a project without a folder is
+/// `ArchiveStore`): it packs the `models/` and `library/`
 /// files of the folder itself, which are no part of a store's project.
 const PROJECT_FOLDER_CALLERS: &[&str] = &["cli/src/tools/management.rs", "openecraft/src/app/projects_ui.rs"];
 
@@ -583,7 +578,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("symbols", &["geom", "symlib"]),
     ("symlib", &["geom", "model", "symbols", "text"]),
     // 3 the project file format (data only)
-    ("model", &["geom", "graphics", "objectid", "options", "phases", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "units", "uuid"]),
+    ("model", &["geom", "graphics", "item_number", "objectid", "options", "phases", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "units", "uuid"]),
     // 4 evaluation of the model
     ("index", &["changes", "frame", "geom", "model", "properties", "references", "sections", "structure", "symbols", "symlib"]),
     ("netlist", &["changes", "device_boxes", "geom", "harness", "issue", "model", "panel", "potentials", "strips", "symbols", "symlib", "wirenum"]),
@@ -653,7 +648,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("electrofluid", &["fluid", "index", "issue", "model", "references", "structure", "symbols"]),
     ("process", &["index", "model", "symbols"]),
     ("plc", &["charset", "frame", "model", "netlist", "plc_hw", "symbols", "symlib", "text"]),
-    ("plc_hw", &["devdesc", "issue", "model", "ops", "parts", "plc"]),
+    ("plc_hw", &["devdesc", "issue", "model", "ops", "parts", "plc", "properties"]),
     ("devdesc", &["model", "parts", "xml"]),
     ("lighting", &["installation", "issue", "loads", "model", "panel", "parallel", "parts", "table"]),
     ("installation", &["electrical", "frame", "functions", "geom", "issue", "letter_codes", "loads", "model", "netlist", "ops", "panel", "parts", "protection", "rules", "shortcircuit", "sizing", "symbols"]),
@@ -744,7 +739,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("storage", &["archive", "document", "error_kind", "format_lang", "fsys", "model", "objectid", "options", "parallel", "phases", "properties", "schema"]),
     ("store", &["archive", "changes", "engine", "error_kind", "fsys", "model", "parallel", "phases", "storage", "uuid", "working_copy", "zip"]),
     ("merge_check", &["allocation", "engine", "model", "netlist", "ops", "placements", "storage", "store", "structure", "wirenum"]),
-    ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
+    ("projects", &["archive", "fsys", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
