@@ -200,8 +200,8 @@ pub struct ShellState {
     pub hide_switched_off: bool,
     /// The dark theme draws the sheets white, as on paper (`openecraft_canvas::env::dark_sheets`).
     pub white_sheets: bool,
-    /// The DXF drawing of a symbol keeps its pictures to itself, without files beside it.
-    pub symbol_pictures_inside: bool,
+    /// The choices of the last export of a symbol or title block as a drawing.
+    pub drawing_export: symbol_editor::DrawingExport,
     /// Cross-select mode: the schematic and the panel layout select the same.
     pub cross_select: bool,
     /// The functions of the selected device are drawn highlighted on every page (View ›
@@ -282,7 +282,7 @@ impl Default for ShellState {
             dynamic_input: true,
             hide_switched_off: false,
             white_sheets: true,
-            symbol_pictures_inside: false,
+            drawing_export: Default::default(),
             cross_select: false,
             highlight_device: true,
             double_click_other: false,

@@ -10,7 +10,7 @@ const BOARD: &str = r#"<svg viewBox="0 0 20 10"><rect x="0" y="0" width="20" hei
 
 /// Draws the pane as the dock does.
 fn pane(app: &mut App, ui: &mut egui::Ui) {
-    let out = symbol_editor_pane(&mut app.session, &mut app.symed, &mut app.shell.symbol_pictures_inside, ui);
+    let out = symbol_editor_pane(&mut app.session, &mut app.symed, &mut app.shell.drawing_export, ui);
     app.symbols_asked(ui.ctx(), out);
 }
 
@@ -571,17 +571,17 @@ fn the_pane_runs_its_clicks_without_the_app_and_gives_back_the_rest() {
     let ctx = egui::Context::default();
     let mut session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
     let mut se = SymbolEditor::default();
-    let out = one_step(&mut session, "new_user_symbol", |s| click(&ctx, tr("New"), |ui| symbol_editor_pane(s, &mut se, &mut false, ui)));
+    let out = one_step(&mut session, "new_user_symbol", |s| click(&ctx, tr("New"), |ui| symbol_editor_pane(s, &mut se, &mut Default::default(), ui)));
     assert!(out.told.is_empty() && out.open.is_none() && out.place.is_none());
     let key = session.prj.symbols.last().unwrap().key.clone();
     assert_eq!(se.sel.as_ref(), Some(&key));
     let (before, rev) = (project(&session), session.history.rev);
-    let out = click(&ctx, tr("Place in schematic"), |ui| symbol_editor_pane(&mut session, &mut se, &mut false, ui));
+    let out = click(&ctx, tr("Place in schematic"), |ui| symbol_editor_pane(&mut session, &mut se, &mut Default::default(), ui));
     assert_eq!(out.place, Some(key.clone()));
-    let out = click(&ctx, tr("Import…"), |ui| symbol_editor_pane(&mut session, &mut se, &mut false, ui));
+    let out = click(&ctx, tr("Import…"), |ui| symbol_editor_pane(&mut session, &mut se, &mut Default::default(), ui));
     assert_eq!(out.open, Some(Purpose::Symbols));
     assert_eq!((project(&session), session.history.rev), (before, rev), "the window places and imports");
-    one_step(&mut session, "remove_user_symbol", |s| click(&ctx, tr("Delete"), |ui| symbol_editor_pane(s, &mut se, &mut false, ui)));
+    one_step(&mut session, "remove_user_symbol", |s| click(&ctx, tr("Delete"), |ui| symbol_editor_pane(s, &mut se, &mut Default::default(), ui)));
     assert!(session.prj.symbols.iter().all(|u| u.key != key));
 }
 
@@ -593,7 +593,7 @@ fn the_dxf_of_a_symbol_holds_its_pictures_as_chosen() {
     let corners = [p(1.0, 1.0), p(7.0, 1.0), p(7.0, 5.0), p(1.0, 5.0)];
     let u = symlib::UserSymbol { key: "png".into(), name: "Png".into(), prims: vec![symbols::Prim::Image { name: "logo.png".into(), data, corners }], ..Default::default() };
     for (inside, images) in [(false, 1), (true, 0)] {
-        let set = super::symbol_dxf_files(&u, inside, "part", &|_, _| false).unwrap();
+        let set = super::symbol_dxf_files(&u, inside, false, "part", &|_, _| false).unwrap();
         let dxf = String::from_utf8(set.content).unwrap();
         // The objects only: the classes of the drawing name IMAGE too.
         let objects = openecraft_core::dxf_geometry::pairs(&dxf).unwrap().iter().filter(|(code, value)| *code == 0 && value == "IMAGE").count();

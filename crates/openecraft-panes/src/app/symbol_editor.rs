@@ -1907,10 +1907,59 @@ pub fn add_pin(se: &mut SymbolEditor, u: &mut UserSymbol, pos: P) {
     }
 }
 
-/// The DXF drawing of a symbol with the files of its pictures, none when the drawing holds them `inside`.
-pub fn symbol_dxf_files(u: &UserSymbol, inside: bool, stem: &str, taken: &dyn Fn(&str, &[u8]) -> bool) -> Result<FileSet, String> {
+/// How a symbol or title block is exported as a drawing, kept for the next export.
+#[derive(Clone, Copy, Debug, serde::Serialize, serde::Deserialize)]
+#[serde(default)]
+pub struct DrawingExport {
+    /// The drawing keeps its pictures to itself, without files beside it.
+    pub pictures_inside: bool,
+    /// The drawing of a title block has the page frame and the list of placeholders on a locked layer.
+    pub frame: bool,
+    /// The drawing has the points of the grid on a locked layer.
+    pub grid: bool,
+}
+
+impl Default for DrawingExport {
+    fn default() -> Self {
+        Self { pictures_inside: false, frame: true, grid: false }
+    }
+}
+
+/// Asks before a drawing is exported how it holds its `pictures`, when it has some, and with which guides it comes, the
+/// page `frame` only for a title block; gives true for Export and false for Cancel.
+pub fn drawing_ask(ctx: &egui::Context, title: &str, pictures: bool, frame: bool, choice: &mut DrawingExport) -> Option<bool> {
+    let mut export = None;
+    egui::Modal::new(egui::Id::unique("drawing_pictures")).show(ctx, |ui| {
+        ui.set_width(380.0);
+        ui.label(RichText::new(title).strong());
+        if pictures {
+            let inside = &mut choice.pictures_inside;
+            ui.radio_value(inside, false, tr("As files beside the drawing")).on_hover_text(tr("CAD programs show the pictures and can move them"));
+            ui.radio_value(inside, true, tr("In one file with placeholders")).on_hover_text(tr("CAD programs show a box in place of a picture, OpenECraft reads the picture back"));
+        }
+        ui.add_space(4.0);
+        ui.label(tr("Guides (not imported)"));
+        if frame {
+            ui.checkbox(&mut choice.frame, tr("Page frame and placeholders")).on_hover_text(tr("On a locked layer that is not plotted and not imported"));
+        }
+        ui.checkbox(&mut choice.grid, tr("Grid points")).on_hover_text(tr("On a locked layer that is not plotted and not imported"));
+        ui.add_space(8.0);
+        ui.horizontal(|ui| {
+            if ui.button(tr("Export…")).clicked() {
+                export = Some(true);
+            }
+            if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                export = Some(false);
+            }
+        });
+    });
+    export
+}
+
+/// The DXF drawing of a symbol with the files of its pictures, none when the drawing holds them `inside`, and with the points of the `grid`.
+pub fn symbol_dxf_files(u: &UserSymbol, inside: bool, grid: bool, stem: &str, taken: &dyn Fn(&str, &[u8]) -> bool) -> Result<FileSet, String> {
     let pictures = if inside { Vec::new() } else { openecraft_core::dxf::symbol_pictures(u, stem, taken) };
-    let content = openecraft_dwg::dwg::symbol_dxf_2004(u, &pictures)?.into_bytes();
+    let content = openecraft_dwg::dwg::symbol_dxf_2004(u, &pictures, grid)?.into_bytes();
     Ok(FileSet { content, beside: pictures.into_iter().map(|f| (f.name, f.bytes)).collect() })
 }
 
@@ -1933,15 +1982,15 @@ pub struct SymbolsOut {
     pub edit_builtin: Option<(String, String)>,
 }
 
-/// The Symbol editor pane. `pictures_inside`: the DXF drawing of a symbol keeps its pictures to itself.
+/// The Symbol editor pane. `drawing`: the choices of the last export as a drawing.
 #[allow(clippy::too_many_lines)]
-pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, pictures_inside: &mut bool, ui: &mut egui::Ui) -> SymbolsOut {
+pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing: &mut DrawingExport, ui: &mut egui::Ui) -> SymbolsOut {
     let mut out = SymbolsOut::default();
     if se.drawing_ask.is_some() {
         out.told.extend(drawing_import_ask(session, se, ui.ctx()));
     }
     if se.export_ask.is_some() {
-        out.export_dxf = symbol_export_ask(se, pictures_inside, ui.ctx());
+        out.export_dxf = symbol_export_ask(&session.prj, se, drawing, ui.ctx());
     }
     let mut action = None;
     let prj: &Project = &session.prj;
@@ -2173,14 +2222,7 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, pictures
             let json = serde_json::to_string_pretty(&lib).unwrap_or_default();
             out.export = Some(("symbols.json".into(), (tr("OpenECraft symbol library"), "json"), json.into_bytes()));
         }
-        Some(Action::ExportDxf(key)) => {
-            let has_pictures = |u: &UserSymbol| !openecraft_core::dxf::symbol_pictures(u, "symbol", |_, _| false).is_empty();
-            if session.prj.symbols.iter().any(|u| u.key == key && has_pictures(u)) {
-                se.export_ask = Some(key);
-            } else {
-                out.export_dxf = Some(key);
-            }
-        }
+        Some(Action::ExportDxf(key)) => se.export_ask = Some(key),
         Some(Action::Place(key)) => out.place = Some(key),
         Some(Action::SaveShipped(key)) => {
             let form = &se.ship;
@@ -2213,23 +2255,14 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, pictures
     out
 }
 
-/// Asks how the DXF drawing of a symbol holds its pictures; the choice `inside` is kept for the next export. Gives the
-/// symbol (key) to export once it is answered.
-fn symbol_export_ask(se: &mut SymbolEditor, inside: &mut bool, ctx: &egui::Context) -> Option<String> {
-    let (mut export, mut cancel) = (false, false);
-    egui::Modal::new(egui::Id::unique("symbol_dxf_export")).show(ctx, |ui| {
-        ui.set_width(380.0);
-        ui.label(RichText::new(tr("Pictures of the symbol")).strong());
-        ui.radio_value(inside, false, tr("As files beside the drawing")).on_hover_text(tr("CAD programs show the pictures and can move them"));
-        ui.radio_value(inside, true, tr("In one file with placeholders")).on_hover_text(tr("CAD programs show a box in place of a picture, OpenECraft reads the picture back"));
-        ui.add_space(8.0);
-        ui.horizontal(|ui| {
-            export = ui.button(tr("Export…")).clicked();
-            cancel = ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape));
-        });
-    });
-    let key = if export || cancel { se.export_ask.take() } else { None };
-    key.filter(|_| export)
+/// Asks how the DXF drawing of a symbol holds its pictures and whether it has the grid. Gives the symbol (key) to
+/// export once it is answered.
+fn symbol_export_ask(prj: &Project, se: &mut SymbolEditor, choice: &mut DrawingExport, ctx: &egui::Context) -> Option<String> {
+    let shown = se.export_ask.as_ref().and_then(|key| prj.symbols.iter().find(|u| &u.key == key));
+    let pictures = shown.is_some_and(|u| !openecraft_core::dxf::symbol_pictures(u, "symbol", |_, _| false).is_empty());
+    let title = if pictures { tr("Pictures of the symbol") } else { tr("Symbol") };
+    let export = drawing_ask(ctx, title, pictures, false, choice)?;
+    se.export_ask.take().filter(|_| export)
 }
 
 /// Runs a step of the symbol library as one undo step and selects what it shows; a refused step changes nothing. Gives

@@ -43,8 +43,8 @@ impl App {
         // A name such as "Motor 3/4" is no file name.
         let stem: String = u.name.trim().chars().map(|c| if c.is_control() || "<>:\"/\\|?*".contains(c) { '_' } else { c }).collect();
         let name = format!("{}.dxf", if stem.is_empty() { "symbol" } else { stem.as_str() });
-        let inside = self.shell.symbol_pictures_inside;
-        self.export_with_files(ctx, name, (tr("DXF drawing"), "dxf"), |stem, taken| symbol_dxf_files(&u, inside, stem, taken));
+        let choice = self.shell.drawing_export;
+        self.export_with_files(ctx, name, (tr("DXF drawing"), "dxf"), |stem, taken| symbol_dxf_files(&u, choice.pictures_inside, choice.grid, stem, taken));
     }
 
     /// Imports the DXF or DWG drawing of the path `file`, told apart by its content, with the pictures beside it ([`Self::import_dxf_symbol`]).

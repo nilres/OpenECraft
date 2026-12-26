@@ -1,6 +1,8 @@
-use openecraft_i18n::tr;
+use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::forms::FormLibrary;
+use openecraft_core::dxf::Guides;
+use openecraft_core::forms::{self, FormLibrary};
+use openecraft_core::model::Project;
 use crate::io::Purpose;
 pub(crate) use openecraft_panes::app::forms_ui::*;
 
@@ -23,6 +25,12 @@ impl App {
         if std::mem::take(&mut self.forms_ui.choose_picture) {
             self.io.open(ctx, Purpose::FormImage);
         }
+        if let Some(dwg) = out.export_drawing {
+            self.export_title_block_drawing(ctx, dwg);
+        }
+        if let Some((drawn, replace)) = out.drawn {
+            self.add_drawn_title_block(ctx, drawn, replace);
+        }
         match out.action {
             Some(Action::LoadCompany) => self.parts_ui.server.library(ctx, openecraft_parts::api::FORMS_LIBRARY),
             Some(Action::PublishCompany) if self.may_export(ctx) => {
@@ -30,12 +38,83 @@ impl App {
                 self.parts_ui.server.save_library(ctx, openecraft_parts::api::FORMS_LIBRARY, &json);
             }
             Some(Action::PublishCompany) | None => {}
+            // The pane asks for the pictures and guides first (`FormsOut::export_drawing`).
+            Some(Action::ExportDrawing { dwg }) => self.forms_ui.export_ask = Some(dwg),
             Some(Action::Import) => self.io.open(ctx, Purpose::Forms),
             Some(Action::Export) => {
                 let lib = FormLibrary::of(&self.session.prj);
                 let json = serde_json::to_string_pretty(&lib).unwrap_or_default();
                 self.export(ctx, "title_blocks.json".into(), (tr("OpenECraft title blocks"), "json"), json);
             }
+        }
+    }
+
+    /// Exports the title block shown as a drawing, its pictures as chosen in the dialog of the symbols.
+    fn export_title_block_drawing(&mut self, ctx: &egui::Context, dwg: bool) {
+        let form = forms::find(&self.session.prj, &self.forms_ui.form).into_owned();
+        // The guides are those of the open page.
+        let prj = Project::clone(&self.session.prj);
+        let guides = Some(Guides { prj: &prj, page: self.session.page, frame: self.shell.drawing_export.frame, grid: self.shell.drawing_export.grid });
+        // A name such as "Motor 3/4" is no file name.
+        let stem: String = form.name.trim().chars().map(|c| if c.is_control() || "<>:\"/\\|?*".contains(c) { '_' } else { c }).collect();
+        let inside = self.shell.drawing_export.pictures_inside;
+        let (filter, ext) = if dwg { (tr("DWG drawing"), "dwg") } else { (tr("DXF drawing"), "dxf") };
+        self.export_with_files(ctx, format!("{stem}.{ext}"), (filter, ext), |stem, taken| {
+            let pictures = if inside { Vec::new() } else { openecraft_core::dxf::title_block_pictures(&form.items, stem, taken) };
+            let content = if dwg {
+                openecraft_dwg::dwg::title_block_dwg(&form.items, &pictures, guides)?
+            } else {
+                openecraft_dwg::dwg::title_block_dxf_2004(&form.items, &pictures, guides)?.into_bytes()
+            };
+            Ok(crate::io::FileSet { content, beside: pictures.into_iter().map(|f| (f.name, f.bytes)).collect() })
+        });
+    }
+
+    /// Imports the DXF or DWG drawing `bytes` of the file `file`, an export changed in a CAD program, as a new title block
+    /// and shows it.
+    pub(super) fn import_title_block_drawing(&mut self, ctx: &egui::Context, file: &str, bytes: &[u8]) {
+        use openecraft_dwg::dwg;
+        use openecraft_dxf::dxf_import::title_block;
+        let text = if dwg::is_dwg(bytes) { dwg::to_dxf(bytes) } else { Ok(dwg::dxf_text(bytes).into_owned()) };
+        let beside = |picture: &str| openecraft_ui::io::read_beside(file, picture, openecraft_core::symbol_image::MAX_BYTES);
+        let read = text.and_then(|text| {
+            if !title_block::exported(&text)? {
+                return Err(tr("This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.").into());
+            }
+            title_block::read_beside(&text, None, &Default::default(), None, 1.0, &beside)
+        });
+        match read {
+            Ok(tb) => {
+                let short = crate::io::short_name(file);
+                let name = short.rsplit_once('.').map_or(short.as_ref(), |(stem, _)| stem).trim().to_string();
+                let drawn = DrawnTitleBlock { name, items: tb.items, skipped: tb.skipped };
+                // The built-in ones cannot be replaced.
+                if is_own_title_block(&self.session.prj, &self.forms_ui.form) {
+                    self.forms_ui.import_ask = Some(drawn);
+                } else {
+                    self.add_drawn_title_block(ctx, drawn, false);
+                }
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// Adds a title block read from a drawing, or gives its elements to the one shown, and shows it.
+    fn add_drawn_title_block(&mut self, ctx: &egui::Context, drawn: DrawnTitleBlock, replace: bool) {
+        let name = if replace { self.forms_ui.form.clone() } else { unused(&self.session.prj, drawn.name) };
+        let done = super::edit_copy(&mut self.session, "title_block_from_dxf", |prj| {
+            put_title_block(prj, &name, drawn.items);
+            Ok::<_, String>(())
+        });
+        match done {
+            Ok(_) => {
+                self.notify_ok(ctx, tr_fmt!("Imported the title block {}", name));
+                (self.forms_ui.form, self.forms_ui.item) = (name, None);
+                if !drawn.skipped.is_empty() {
+                    self.notify(ctx, tr_fmt!("Not imported: {}", drawn.skipped.join(", ")));
+                }
+            }
+            Err(e) => self.notify_error(ctx, e),
         }
     }
 

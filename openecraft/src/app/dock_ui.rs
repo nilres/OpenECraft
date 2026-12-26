@@ -800,7 +800,7 @@ impl App {
                 }
             }
             T::SymbolEditor => {
-                let out = super::symbol_editor::symbol_editor_pane(&mut self.session, &mut self.symed, &mut self.shell.symbol_pictures_inside, ui);
+                let out = super::symbol_editor::symbol_editor_pane(&mut self.session, &mut self.symed, &mut self.shell.drawing_export, ui);
                 self.symbols_asked(ui.ctx(), out);
             }
             T::BulkReplace => {
@@ -822,7 +822,7 @@ impl App {
                 let reports = super::windows::report_list(&self.session, "");
                 let server_ok = !self.parts_ui.server.read_only() && !self.parts_ui.server.busy();
                 let env = super::forms_ui::FormsEnv { project: self.current, reports: &reports, server_ok };
-                let out = super::forms_ui::forms_pane(&mut self.session, &self.plugins, &mut self.forms_ui, &mut self.pages_ui, &env, ui);
+                let out = super::forms_ui::forms_pane(&mut self.session, &self.plugins, &mut self.forms_ui, &mut self.pages_ui, &env, &mut self.shell.drawing_export, ui);
                 self.forms_asked(ui.ctx(), out);
             }
             T::ReportDesigner => {
