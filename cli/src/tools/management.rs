@@ -229,13 +229,13 @@ fn project_files(folder: &Path) -> Result<Vec<PathBuf>, String> {
     Ok(out)
 }
 
-fn scan(folder: &str, verify: Option<openecraft_core::verify::Analyse>) -> Result<Vec<Entry>, String> {
-    Ok(project_files(Path::new(folder))?.iter().map(|p| Entry::load(&p.display().to_string(), verify)).collect())
+fn scan(s: &Session, folder: &str, verify: Option<openecraft_core::verify::Analyse>) -> Result<Vec<Entry>, String> {
+    Ok(project_files(Path::new(folder))?.iter().filter(|p| open_to(s, p)).map(|p| Entry::load(&p.display().to_string(), verify)).collect())
 }
 
-fn index_projects(_: &mut Session, a: &Args) -> Result<Value, String> {
+fn index_projects(s: &mut Session, a: &Args) -> Result<Value, String> {
     let folder = a.req("folder");
-    let found = scan(folder, a.flag("verify").then_some(openecraft_analysis::checked_analysis as openecraft_core::verify::Analyse))?;
+    let found = scan(s, folder, a.flag("verify").then_some(openecraft_analysis::checked_analysis as openecraft_core::verify::Analyse))?;
     let mut db = match a.str("database") {
         Some(path) if Path::new(path).exists() => Database::from_json(&String::from_utf8_lossy(&read(Path::new(path))?))?,
         _ => Database::default(),
@@ -247,12 +247,12 @@ fn index_projects(_: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(json!({ "projects": found, "total": db.entries.len() }))
 }
 
-fn search_projects(_: &mut Session, a: &Args) -> Result<Value, String> {
+fn search_projects(s: &mut Session, a: &Args) -> Result<Value, String> {
     let db = match (a.str("database"), a.str("folder")) {
         (Some(path), _) => Database::from_json(&String::from_utf8_lossy(&read(Path::new(path))?))?,
         (None, folder) => {
             let folder = folder.unwrap_or(".");
-            Database { folders: vec![folder.into()], entries: scan(folder, None)? }
+            Database { folders: vec![folder.into()], entries: scan(s, folder, None)? }
         }
     };
     Ok(json!(db.search(a.str("query").unwrap_or_default())))
@@ -435,10 +435,10 @@ fn run_script(s: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(out)
 }
 
-/// Whether the file found in a folder may be changed: an agent names no file in the folders of the plugins, so one
-/// that names a folder around them does not reach those files either.
+/// Whether the file found in a folder may be read and changed: an agent names no file outside its root or in the folders
+/// of the plugins, so one that names a folder with a link out of the root, or around them, does not reach those either.
 fn open_to(s: &Session, file: &Path) -> bool {
-    s.mcp_limits().is_none_or(|limits| !limits.keeps(file))
+    s.may_use(file).is_ok()
 }
 
 /// The projects of `folder` and its subfolders for `run_script`, with their paths in it; not the kept originals of
@@ -553,8 +553,8 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         let copy = project_copy::copy(prj, scope);
         let pages = copy.pages.len();
         let original = project_copy::Original { path: &src, archive: bytes.as_deref() };
-        let path = project_copy::write_copy(copy, &original, scope, to, name, &opts, &reports)?;
-        return Ok(json!([{ "file": path.display().to_string(), "scope": scope.key(), "pages": pages }]));
+        let copied = project_copy::write_copy(copy, &original, scope, to, name, &opts, &reports)?;
+        return Ok(json!([with_left_out(json!({ "file": copied.path.display().to_string(), "scope": scope.key(), "pages": pages }), &copied.left_out)]));
     }
     let mut out = Vec::new();
     for file in files {
@@ -566,12 +566,29 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
             continue;
         }
         let item = match project_copy::copy_into(&file, to, scope, name, &opts, &|p| s.plugins.reports_of(p)) {
-            Ok(path) => json!({ "from": file.display().to_string(), "file": path.display().to_string(), "scope": scope.key() }),
+            Ok(copied) => with_left_out(json!({ "from": file.display().to_string(), "file": copied.path.display().to_string(), "scope": scope.key() }), &copied.left_out),
             Err(e) => json!({ "from": file.display().to_string(), "error": e }),
         };
         out.push(item);
     }
     Ok(json!(out))
+}
+
+/// `answer` with the links of a project folder that did not come along (`left_out`), if any.
+fn with_left_out(mut answer: Value, left_out: &[String]) -> Value {
+    if !left_out.is_empty() {
+        answer["left_out"] = json!(left_out);
+    }
+    answer
+}
+
+/// The archive of the project folder of the manifest `folder` with `prj` as its project, and the
+/// links left out of it.
+fn folder_archive(folder: &Path, prj: &openecraft_core::model::Project, opts: &ArchiveOptions, reports: archive::Reports) -> Result<(Vec<u8>, Vec<String>), String> {
+    let folder = ProjectFolder::open(folder)?;
+    let mut beside = folder.beside_project(opts)?;
+    let left_out = std::mem::take(&mut beside.left_out);
+    Ok((folder.archive_beside(prj, opts, reports, beside)?, left_out))
 }
 
 fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -580,20 +597,20 @@ fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let reports = s.plugins.reports_of(prj);
     let path = Path::new(a.req("path"));
     // A project folder is archived as the files of the folder.
-    let bytes = match s.path.as_deref().filter(|p| layout::is_manifest(p) && p.is_file()) {
+    let (bytes, left_out) = match s.path.as_deref().filter(|p| layout::is_manifest(p) && p.is_file()) {
         Some(folder) => {
-            let bytes = ProjectFolder::open(folder)?.archive_with(prj, &opts, reports)?;
+            let (bytes, left_out) = folder_archive(folder, prj, &opts, reports)?;
             s.may_replace(path)?;
             write(path, &bytes)?;
-            bytes
+            (bytes, left_out)
         }
         None => {
             s.may_replace(path)?;
-            ArchiveStore::write(path, prj, &opts, reports)?
+            (ArchiveStore::write(path, prj, &opts, reports)?, Vec::new())
         }
     };
     let m = archive::manifest(&bytes)?;
-    Ok(json!({ "path": path.display().to_string(), "bytes": bytes.len(), "files": m.files }))
+    Ok(with_left_out(json!({ "path": path.display().to_string(), "bytes": bytes.len(), "files": m.files }), &left_out))
 }
 
 fn archive_info(_: &mut Session, a: &Args) -> Result<Value, String> {
@@ -640,6 +657,7 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
             openecraft_core::store::keep_original(path, conv.from)?;
         }
     }
+    let mut left_out = Vec::new();
     let by_extension = || output.extension().and_then(|e| e.to_str()).map(str::to_lowercase).unwrap_or_default();
     match format.map(String::from).unwrap_or_else(by_extension).as_str() {
         INDEX_EXT => {
@@ -665,7 +683,9 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
             let opts = ArchiveOptions { date: today(), ..Default::default() };
             let reports = openecraft_analysis::builtin_reports(&prj);
             if layout::is_manifest(path) {
-                write(&output, &ProjectFolder::open(path)?.archive_with(&prj, &opts, reports)?)?
+                let bytes;
+                (bytes, left_out) = folder_archive(path, &prj, &opts, reports)?;
+                write(&output, &bytes)?
             } else {
                 ArchiveStore::write(&output, &prj, &opts, reports)?;
             }
@@ -674,7 +694,7 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     // The open project read from that file no longer writes over an older format.
     s.converted_on_disk(&output);
-    Ok(json!({ "from": conv.from.shown(), "to": prj.format.shown(), "steps": conv.steps, "output": output.display().to_string() }))
+    Ok(with_left_out(json!({ "from": conv.from.shown(), "to": prj.format.shown(), "steps": conv.steps, "output": output.display().to_string() }), &left_out))
 }
 
 fn reorganize_project(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -683,12 +703,7 @@ fn reorganize_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         return Err(tr_fmt!("{} is no project folder (.oecproj)", path.display()));
     }
     // The copy goes beside the folder: an MCP server confined to a folder keeps it inside.
-    if let Some(root) = s.mcp_root.as_deref() {
-        let beside = crate::mcp::resolve(&path).parent().and_then(Path::parent).map(Path::to_path_buf).unwrap_or_default();
-        if !beside.starts_with(crate::mcp::resolve(root)) {
-            return Err(format!("{} is outside {}, the folder this MCP server may use (OPENECRAFT_MCP_ROOT)", beside.display(), root.display()));
-        }
-    }
+    s.may_use(crate::mcp::resolve(&path).parent().and_then(Path::parent).unwrap_or(Path::new("")))?;
     let open = s.path.as_deref().is_some_and(|p| crate::session::same_file(p, &path));
     // The folder this MCP server hosts gets the steps of its journal first: they are read and kept in the copy.
     s.files_current(&path)?;
@@ -763,16 +778,12 @@ fn setup_git(s: &mut Session, a: &Args) -> Result<Value, String> {
     in_work_tree(&dir)?;
     // The repository can lie around the folder or elsewhere (a linked worktree, a submodule): an MCP server confined to
     // a folder writes no settings outside it.
-    if let Some(root) = s.mcp_root.as_deref() {
+    if s.mcp_root.is_some() {
         let (found, common) = repository_git(&dir, &["rev-parse", "--git-common-dir"])?;
         if !found {
             return Err(tr_fmt!("git {} failed: {}", "rev-parse", common));
         }
-        let config = crate::mcp::resolve(&crate::mcp::resolve(&dir).join(common).join("config"));
-        if !config.starts_with(crate::mcp::resolve(root)) {
-            let config = openecraft_core::fsys::display_path(&config);
-            return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, format!("{config} is outside {}, the folder this MCP server may use (OPENECRAFT_MCP_ROOT)", root.display())));
-        }
+        s.may_use(&crate::mcp::resolve(&crate::mcp::resolve(&dir).join(common).join("config")))?;
     }
     let workflow = a.flag("workflow").then(|| super::pull_request::write_workflow(&dir, s.mcp_root.as_deref())).transpose()?;
     let (program, word) = match given("program") {

@@ -101,6 +101,13 @@ fn a_long_list_is_cut_and_names_the_command_for_the_rest() {
 }
 
 #[test]
+fn only_what_was_given_automatically_on_the_incoming_side_is_given_again() {
+    let found = |kind: &str, automatic: bool| json!({ "findings": [{ "kind": "value" }, { "kind": kind, "theirs": { "automatic": automatic } }] });
+    assert!(gives_again(&found("tag", true)) && gives_again(&found("wire_number", true)));
+    assert!(!gives_again(&found("tag", false)) && !gives_again(&found("page_number", true)) && !gives_again(&json!({})));
+}
+
+#[test]
 fn a_folder_outside_git_is_refused_and_an_agent_names_one() {
     let dir = temp_dir("merged-alone");
     let e = run(&mut session(), "check_merged", json!({ "path": dir.display().to_string() })).unwrap_err();

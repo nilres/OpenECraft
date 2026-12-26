@@ -669,7 +669,6 @@ Energy meter 3-phase, transformer-operated	Enerji sayacı, 3 fazlı, akım trafo
 Energy meter, transformer-operated	Enerji sayacı, akım trafolu
 Engineered	Projelendirildi
 Engineering unit	Fiziksel birim
-Entire project	Projenin tamamı
 Entire project without reports	Raporlar olmadan projenin tamamı
 Entries in the list of recent projects	Son projeler listesindeki girdiler
 Environment	Ortam
@@ -1377,7 +1376,9 @@ Not connected	Bağlı değil
 Not in the single-line diagram	Tek hat şemasında yok
 Not of the form the reader takes: {}	Okuyucunun kabul ettiği biçimde değil: {}
 Not reached	Ulaşılmadı
+Not redone: another program or user changed {} since the undo	Yinelenmedi: başka bir program veya kullanıcı geri almadan sonra {} öğesini değiştirdi
 Not redone: {} changed {} since the undo	Yinelenmedi: {} geri almadan sonra {} öğesini değiştirdi
+Not undone: another program or user changed {} since this step	Geri alınmadı: başka bir program veya kullanıcı bu adımdan sonra {} öğesini değiştirdi
 Not undone: {} changed {} since this step	Geri alınmadı: {} bu adımdan sonra {} öğesini değiştirdi
 Nothing required	Gerekli bir şey yok
 Number of NC contacts	NK kontak sayısı
