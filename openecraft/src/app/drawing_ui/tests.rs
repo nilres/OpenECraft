@@ -306,3 +306,146 @@ fn a_drawing_is_asked_for_its_size_and_placed_at_the_next_click_as_one_step() {
     app.file_loaded(&ctx, loaded("plan.dxf", b"no drawing"));
     assert!(app.drawing_insert.is_none());
 }
+
+// The dialog that renames a device, and merges it with the device that has the tag already.
+
+/// A frame of the rename dialog with `events`; gives the texts it drew.
+fn rename_dialog(ctx: &egui::Context, app: &mut App, events: Vec<egui::Event>) -> Vec<String> {
+    fn texts(shape: &egui::Shape, all: &mut Vec<String>) {
+        match shape {
+            egui::Shape::Text(t) => all.push(t.galley.text().to_string()),
+            egui::Shape::Vec(v) => v.iter().for_each(|s| texts(s, all)),
+            _ => {}
+        }
+    }
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1600., 3000.))), events, ..Default::default() };
+    let egui::FullOutput { shapes, mut textures_delta, .. } = ctx.run_ui(input, |ui| app.rename_device_window(&ui.ctx().clone()));
+    textures_delta.clear();
+    let mut all = Vec::new();
+    shapes.iter().for_each(|c| texts(&c.shape, &mut all));
+    all
+}
+
+/// Opens the dialog with `new` typed for the device `old`; gives the texts it shows.
+fn open_rename(ctx: &egui::Context, app: &mut App, old: &str, new: &str) -> Vec<String> {
+    app.rename_device = Some((old.to_string(), new.to_string()));
+    // The first frame only measures the window.
+    for _ in 0..2 {
+        rename_dialog(ctx, app, Vec::new());
+    }
+    rename_dialog(ctx, app, Vec::new())
+}
+
+fn click_in_rename(ctx: &egui::Context, app: &mut App, text: &str) {
+    super::super::test_steps::click(ctx, text, |ui| app.rename_device_window(&ui.ctx().clone()));
+}
+
+/// Enter in the field of the dialog, which shows `text`.
+fn enter_in_rename(ctx: &egui::Context, app: &mut App, text: &str) {
+    click_in_rename(ctx, app, text);
+    let key = |pressed| egui::Event::Key { key: egui::Key::Enter, physical_key: None, pressed, repeat: false, modifiers: Default::default() };
+    rename_dialog(ctx, app, vec![key(true)]);
+    rename_dialog(ctx, app, vec![key(false)]);
+}
+
+fn placed(prj: &Project, tag: &str) -> usize {
+    prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == tag).count()
+}
+
+/// Two placed devices the dialog offers to merge, or with `refused` two it does not.
+fn two_devices(prj: &Project, refused: bool) -> (String, String) {
+    let tags: Vec<String> = prj.all_tags().iter().filter(|t| placed(prj, t) > 0).cloned().collect();
+    let pair = |a: &String, b: &String| {
+        placement_ops::meets_device(prj, a, b) && ops::rename_problem_split(prj, a, b).0.is_some() && placement_ops::merge_problem(prj, a, b).is_some() == refused
+    };
+    tags.iter().find_map(|a| tags.iter().find(|b| pair(a, b)).map(|b| (a.clone(), b.clone()))).expect("two devices")
+}
+
+#[test]
+fn a_rename_onto_a_tag_that_exists_asks_and_merges_by_a_click_in_one_undo_step() {
+    use super::super::test_steps::one_step;
+    let (ctx, mut app) = app();
+    let (old, new) = two_devices(&app.session.prj, false);
+    let functions = placed(&app.session.prj, &old) + placed(&app.session.prj, &new);
+    let before = Project::clone(&app.session.prj);
+    let (rev, writes) = (app.session.history.rev, app.session.prj.writes());
+
+    let shown = open_rename(&ctx, &mut app, &old, &new);
+    let has = |text: &str| shown.iter().any(|t| t == text);
+    assert!(has(&tr_fmt!("Device {} exists: {} joins it with its functions, parts and places.", new, old)), "{shown:?}");
+    assert!(has(tr("Merge devices")) && !has(tr("Rename")), "{shown:?}");
+    unchanged(&app, &before, rev, writes);
+
+    // Enter does not merge: it could be meant for a rename.
+    enter_in_rename(&ctx, &mut app, &new);
+    unchanged(&app, &before, rev, writes);
+    assert_eq!(app.rename_device, Some((old.clone(), new.clone())), "the dialog stays open");
+
+    // The click merges as one undo step.
+    let mut session = std::mem::replace(&mut app.session, crate::session::Session::new(Project::default(), None));
+    one_step(&mut session, "rename_device", |s| {
+        std::mem::swap(&mut app.session, s);
+        click_in_rename(&ctx, &mut app, tr("Merge devices"));
+        std::mem::swap(&mut app.session, s);
+    });
+    app.session = session;
+    assert_eq!((placed(&app.session.prj, &old), placed(&app.session.prj, &new)), (0, functions));
+    assert!(app.rename_device.is_none(), "the dialog is closed");
+}
+
+#[test]
+fn enter_renames_a_device_to_a_free_tag_and_cancel_leaves_a_merge() {
+    let (ctx, mut app) = app();
+    let (old, new) = two_devices(&app.session.prj, false);
+    let before = Project::clone(&app.session.prj);
+    let (rev, writes) = (app.session.history.rev, app.session.prj.writes());
+    open_rename(&ctx, &mut app, &old, &new);
+    click_in_rename(&ctx, &mut app, tr("Cancel"));
+    assert!(app.rename_device.is_none());
+    unchanged(&app, &before, rev, writes);
+
+    let functions = placed(&app.session.prj, &old);
+    let shown = open_rename(&ctx, &mut app, &old, "-Q99");
+    assert!(shown.iter().any(|t| t == tr("Rename")) && !shown.iter().any(|t| t == tr("Merge devices")), "{shown:?}");
+    enter_in_rename(&ctx, &mut app, "-Q99");
+    assert_eq!((placed(&app.session.prj, &old), placed(&app.session.prj, "-Q99")), (0, functions));
+    assert_eq!(app.session.history.rev, rev + 1);
+    assert!(app.rename_device.is_none());
+}
+
+#[test]
+fn two_devices_that_cannot_be_merged_show_why_and_the_button_does_nothing() {
+    let (ctx, mut app) = app();
+    let (old, new) = two_devices(&app.session.prj, true);
+    let problem = placement_ops::merge_problem(&app.session.prj, &old, &new).unwrap();
+    let before = Project::clone(&app.session.prj);
+    let (rev, writes) = (app.session.history.rev, app.session.prj.writes());
+    let shown = open_rename(&ctx, &mut app, &old, &new);
+    assert!(shown.contains(&problem), "{shown:?}");
+    click_in_rename(&ctx, &mut app, tr("Merge devices"));
+    unchanged(&app, &before, rev, writes);
+    assert_eq!(app.rename_device, Some((old, new)), "the dialog stays open");
+}
+
+#[test]
+fn a_merge_on_released_pages_asks_for_the_next_revision_first() {
+    let (ctx, mut app) = app();
+    let mut prj = openecraft_core::sample::demo_project();
+    openecraft_core::revision::create(&mut prj, "A", "2026-10-01", "T. Tester", "First release", true);
+    app.replace_project(prj, None);
+    let (old, new) = two_devices(&app.session.prj, false);
+    let functions = placed(&app.session.prj, &old) + placed(&app.session.prj, &new);
+    let before = Project::clone(&app.session.prj);
+    let (rev, writes) = (app.session.history.rev, app.session.prj.writes());
+    open_rename(&ctx, &mut app, &old, &new);
+    click_in_rename(&ctx, &mut app, tr("Merge devices"));
+    unchanged(&app, &before, rev, writes);
+    assert!(app.rename_device.is_none());
+    // Yes: the revision and the merge are one undo step.
+    let prompt = app.released.take().expect("the question about the released pages");
+    app.start_revision(&prompt).unwrap();
+    assert_eq!((app.session.history.rev, app.session.prj.revisions.len()), (rev + 1, 2));
+    assert_eq!((placed(&app.session.prj, &old), placed(&app.session.prj, &new)), (0, functions));
+    app.session.undo();
+    assert_eq!(&*app.session.prj, &before);
+}

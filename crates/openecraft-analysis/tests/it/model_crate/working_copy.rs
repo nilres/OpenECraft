@@ -185,6 +185,45 @@ fn a_second_session_goes_on_where_the_first_stopped() {
 }
 
 #[test]
+fn a_second_session_continues_the_open_group_files() {
+    // The group files of the cables of the working copy, with the ids in each.
+    let groups = |files: &Files, client: u16| -> BTreeMap<String, Vec<String>> {
+        let own = format!("data/cables/{client}.");
+        let ids = |bytes: &[u8]| serde_json::from_slice::<serde_json::Map<String, serde_json::Value>>(bytes).unwrap().keys().cloned().collect();
+        files.iter().filter(|(path, _)| path.starts_with(&own)).map(|(path, bytes)| (path.clone(), ids(bytes))).collect()
+    };
+    let cables = |prj: &mut Project, n: usize| (0..n).for_each(|_| _ = openecraft_core::ops::add_cable(prj, ""));
+    let mut record = computer(1);
+    let mut first = checkout(&split(&demo_project()).unwrap(), &record, 100);
+    let client = first.client;
+    cables(&mut first, 3);
+    first.keep_counter(&mut record, KEY);
+    let written = split(&first).unwrap();
+    let open = format!("data/cables/{client}.0-15.json");
+    let key = |n: u64| format!("{client}.{n}");
+    assert_eq!(groups(&written, client), BTreeMap::from([(open.clone(), (0..3).map(key).collect())]));
+
+    // The next run, with the record from the settings folder: its cables go into the same file.
+    let record = Computer::parse(Some(&record.to_json())).unwrap();
+    let mut second = checkout(&written, &record, 7);
+    assert_eq!(second.client, client);
+    cables(&mut second, 2);
+    let continued = split(&second).unwrap();
+    let ids = |bytes: &[u8]| serde_json::from_slice::<BTreeMap<String, serde_json::Value>>(bytes).unwrap();
+    assert_eq!(groups(&continued, client).keys().collect::<Vec<_>>(), [&open], "no new group file");
+    let (before, after) = (ids(&written[&open]), ids(&continued[&open]));
+    assert_eq!(after.len(), 5);
+    assert!(before.iter().all(|(id, cable)| after.get(id) == Some(cable)), "the cables of the first session stay as they were");
+    assert!((3..5).all(|n| after.contains_key(&key(n))));
+
+    // Only a full file is followed by the next one.
+    cables(&mut second, 12);
+    let full = groups(&split(&second).unwrap(), client);
+    let next = format!("data/cables/{client}.16-31.json");
+    assert_eq!(full.iter().map(|(path, ids)| (path.as_str(), ids.len())).collect::<BTreeMap<_, _>>(), BTreeMap::from([(open.as_str(), 16), (next.as_str(), 1)]));
+}
+
+#[test]
 fn ids_of_working_copies_stay_exact_json_numbers() {
     let mut clients = Clients::default();
     for random in 0..1000 {

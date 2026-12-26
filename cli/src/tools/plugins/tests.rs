@@ -265,7 +265,7 @@ fn asking(name: &str) -> (crate::session::Session, std::path::PathBuf) {
 /// Loads the plugins as a new command would: the notes, whether `notes` is loaded and whether its program ran.
 fn next_command(s: &mut crate::session::Session, dir: &std::path::Path, named: Option<&std::path::Path>) -> (Vec<String>, bool, bool) {
     s.plugins = openecraft_api::Plugins::default();
-    let notes = super::load(s, named);
+    let notes = super::load(s, named, None);
     let started = dir.join("started").exists();
     let _ = std::fs::remove_file(dir.join("started"));
     (notes, s.plugins.list().iter().any(|l| l.info.id == "notes"), started)
