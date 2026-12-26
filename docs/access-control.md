@@ -354,9 +354,11 @@ the project, `view` too. Users without a grant on a section keep the rights they
 ```json
 "grants": [
   { "subject": { "group": "corp:Contractors" }, "role": "viewer", "scope": "Plant 1" },
-  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/Cabinet A" }
+  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/cabinet_a" }
 ]
 ```
+
+The name of the section is the one of `define_working_section` (`cabinet_a`), not the title the editor shows.
 
 The server compares every save with the stored project and judges each change by the objects it touches. All of them
 have to be in a section of the user's grants before and after the change; otherwise the whole save is refused with the
@@ -371,7 +373,8 @@ reason, and nothing of it is stored.
 - **New objects** have to be in the section once they are there.
 - **Moves:** nothing that exists may come into the sections or leave them, whatever change does it.
 - **Data of the whole project** (parts, settings, forms, panel layout, the order of the pages) is refused. Only the
-  tag of a device of the section follows there when a user with both edit rights renames it.
+  tag of a device of the section follows there when a user with both edit rights renames it, and the cable glands the
+  editor adds by itself for the cables of the section are taken. Taking such a gland away again is refused.
 - **The working sections themselves** cannot be changed by a user with a grant on one, not even with the right to edit
   the whole project data: a wider filter would widen the grant.
 - A section that does not exist holds nothing, and one whose filter fails refuses the save.

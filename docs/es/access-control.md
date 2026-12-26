@@ -388,9 +388,11 @@ tenían.
 ```json
 "grants": [
   { "subject": { "group": "corp:Contractors" }, "role": "viewer", "scope": "Plant 1" },
-  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/Cabinet A" }
+  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/cabinet_a" }
 ]
 ```
+
+El nombre de la sección es el de `define_working_section` (`cabinet_a`), no el título que muestra el editor.
 
 El servidor compara cada guardado con el proyecto almacenado y juzga cada cambio por los objetos que toca. Todos tienen
 que estar en una sección de las asignaciones del usuario antes y después del cambio; si no, se rechaza el guardado entero
@@ -408,7 +410,8 @@ con el motivo y no se almacena nada de él.
 - **Movimientos:** nada de lo existente puede entrar en las secciones ni salir de ellas, sea cual sea el cambio.
 - **Los datos de todo el proyecto** (artículos, ajustes, formularios, disposición del armario, el orden de las páginas) se
   rechazan. Solo la designación de un dispositivo de la sección cambia también allí cuando lo renombra un usuario con los
-  dos derechos de edición.
+  dos derechos de edición, y se aceptan los
+  prensaestopas que el propio editor añade para los cables de la sección. Volver a quitar uno de ellos se rechaza.
 - **Las propias secciones de trabajo** no las puede cambiar un usuario con una asignación sobre una de ellas, ni siquiera
   con el derecho a editar los datos de todo el proyecto: un filtro más amplio ampliaría la asignación.
 - Una sección que no existe no contiene nada, y una cuyo filtro falla rechaza el guardado.

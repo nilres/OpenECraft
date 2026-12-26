@@ -390,9 +390,11 @@ die Rechte, die sie hatten.
 ```json
 "grants": [
   { "subject": { "group": "corp:Contractors" }, "role": "viewer", "scope": "Plant 1" },
-  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/Cabinet A" }
+  { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Plant 1/cabinet_a" }
 ]
 ```
+
+Der Name des Abschnitts ist der von `define_working_section` (`cabinet_a`), nicht der Titel, den der Editor zeigt.
 
 Der Server vergleicht jedes Speichern mit dem abgelegten Projekt und beurteilt jede Änderung nach den Objekten, die sie
 berührt. Alle müssen vor und nach der Änderung in einem Abschnitt der Zuweisungen des Benutzers liegen; sonst wird das
@@ -411,7 +413,8 @@ ganze Speichern mit dem Grund abgelehnt, und nichts davon wird abgelegt.
 - **Verschieben:** Nichts Vorhandenes darf in die Abschnitte kommen oder sie verlassen, gleich durch welche Änderung.
 - **Daten des ganzen Projekts** (Artikel, Einstellungen, Formulare, Schaltschrankaufbau, die Reihenfolge der Seiten)
   werden abgelehnt. Nur das Kennzeichen eines Betriebsmittels des Abschnitts zieht dort mit, wenn ein Benutzer mit beiden
-  Bearbeitungsrechten es umbenennt.
+  Bearbeitungsrechten es umbenennt, und die Kabelverschraubungen, die der Editor für die Kabel des Abschnitts selbst
+  hinzufügt, werden angenommen. Eine solche Verschraubung wieder zu entfernen wird abgelehnt.
 - **Die Arbeitsabschnitte selbst** kann ein Benutzer mit einer Zuweisung auf einen davon nicht ändern, auch nicht mit dem
   Recht, die Daten des ganzen Projekts zu bearbeiten: Ein weiterer Filter würde die Zuweisung erweitern.
 - Ein Abschnitt, den es nicht gibt, enthält nichts, und einer, dessen Filter fehlschlägt, lehnt das Speichern ab.

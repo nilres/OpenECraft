@@ -7,11 +7,13 @@
 
 use super::{needs, Access, Policy, ProjectRight, Right, Target};
 use crate::engine::{diff, FieldValue, Object, PropRef, TypedOp, PROJECT};
+use crate::model::panel::Layout;
 use crate::model::prop_rows::PropRows;
 use crate::model::structure::Structures;
 use crate::model::{ByDevice, Cable, Page, Project, SymbolInst};
 use crate::ops::rename_device;
 use crate::properties::keep_device_symbols;
+use crate::routing3d::glands;
 use crate::structure::page_full_name;
 use crate::working_sections::{all, cables_of, members, Members};
 use openecraft_i18n::{tr, tr_fmt};
@@ -544,6 +546,7 @@ impl<'a> Judge<'a> {
             (F::plugs(a), F::plugs(b)) => self.by_device("plugs", a, b),
             (F::plc_cards(a), F::plc_cards(b)) => self.by_device("plc_cards", a, b),
             (F::structures(a), F::structures(b)) => self.structures(a, b),
+            (F::layout(a), F::layout(b)) if !self.on_branch() && !self.guards() && self.glands_of_cables(a, b) => Ok(()),
             _ => self.project(after.name()),
         }
     }
@@ -554,6 +557,16 @@ impl<'a> Judge<'a> {
         now.check_settings = self.was.prj.check_settings.clone();
         crate::checks::follow(&mut now, self.was.prj, None);
         now.check_settings == self.now.prj.check_settings
+    }
+
+    /// Whether the layout got nothing but the cable glands the program adds by itself for the cables of the sections
+    /// ([`glands::follow`]): new ones, at most one for each end of such a cable.
+    fn glands_of_cables(&self, a: &Layout, b: &Layout) -> bool {
+        let Some(added) = glands::only_added(self.now.prj, a, b).filter(|_| a.auto_glands) else { return false };
+        let limits = [&self.pages, &self.data];
+        let cables = if self.pages.is_none() { self.now.cables.len() } else { limits.into_iter().flatten().map(|l| l.held[1].cables.len()).max().unwrap_or(0) };
+        let ids: HashSet<u64> = added.iter().copied().collect();
+        ids.len() == added.len() && ids.is_disjoint(&self.ids) && added.len() <= 2 * cables
     }
 
     fn cables(&self, a: &[Cable], b: &[Cable]) -> Result<(), String> {

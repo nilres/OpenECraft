@@ -230,6 +230,33 @@ fn data_of_the_whole_project_and_the_sections_are_refused() {
     judge(&reviewer, &prj, |p| p.inspection.header.rev = 1).unwrap();
 }
 
+/// The editor adds a cable gland with a new cable, in the layout of the whole project.
+#[test]
+fn the_glands_added_for_the_cables_of_the_section_are_allowed() {
+    use crate::model::panel::Face;
+    let (mut prj, me) = (plant(), on("Cabinet A"));
+    prj.layout.enclosures.push(Enclosure { id: 500, ..Default::default() });
+    let part = glands::gland_for(&prj, 10.0).unwrap();
+    let add = |p: &mut Project, count: usize| (0..count).for_each(|_| _ = glands::put_into(p, 0, &part, Face::Bottom).unwrap());
+    let after = allowed(&prj, |p| add(p, 1));
+    assert_eq!(after.layout.enclosures[0].items.len(), 1);
+    allowed(&prj, |p| add(p, 2));
+    refused(&me, &prj, "layout", |p| add(p, 3));
+    // Nothing else of the layout, not even beside them.
+    refused(&me, &after, "layout", |p| p.layout.enclosures[0].items.clear());
+    refused(&me, &after, "layout", |p| p.layout.enclosures[0].items[0].x += 5.0);
+    refused(&me, &prj, "layout", |p| {
+        add(p, 1);
+        p.layout.enclosures[0].width += 100.0;
+    });
+    refused(&me, &prj, "layout", |p| {
+        add(p, 1);
+        p.layout.enclosures[0].items[0].w = 1.0;
+    });
+    prj.layout.auto_glands = false;
+    refused(&me, &prj, "layout", |p| add(p, 1));
+}
+
 #[test]
 fn a_section_that_is_gone_or_fails_allows_nothing() {
     let prj = plant();
