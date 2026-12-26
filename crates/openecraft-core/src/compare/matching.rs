@@ -116,6 +116,7 @@ fn check(a: &Project, b: &Project, scheme: &ComparisonScheme) -> Result<(), Stri
 
 /// The objects of a kind in one project (`side`: 0 for `a`, 1 for `b`).
 fn items(prj: &Project, kind: Compared, parents: &Parents, side: usize) -> Vec<Item> {
+    let _kept = properties::keep_device_symbols(prj);
     match kind {
         Compared::Page => prj.pages.iter().map(|p| Item { object: Object::Page(p.id), id: Some(p.id), name: super::page_name(p), page: None, parent: None }).collect(),
         Compared::Device => {
@@ -166,8 +167,7 @@ fn pair(a: &Project, b: &Project, rule: &KindRule, sides: &[Vec<Item>; 2]) -> Re
     for key in &rule.keys {
         let mut by_value: BTreeMap<(Option<usize>, String), [Vec<usize>; 2]> = BTreeMap::new();
         for (side, prj) in [a, b].into_iter().enumerate() {
-            // shortcut: a property of a function looks its symbol up through the pages; an index of the symbols by id
-            // would make this linear in the functions.
+            let _kept = properties::keep_device_symbols(prj);
             for (i, item) in sides[side].iter().enumerate().filter(|(i, item)| free[side][*i] && (!key.within || item.parent.is_some())) {
                 let value = block_format::evaluate_text(prj, &item.object, &key.format).map_err(|e| block_format::describe(&key.format, &e))?.value;
                 if let Value::Error(e) = value {
@@ -187,18 +187,29 @@ fn pair(a: &Project, b: &Project, rule: &KindRule, sides: &[Vec<Item>; 2]) -> Re
             }
         }
     }
-    // An object is reported once, with the last key that found it ambiguous, unless a later key paired it.
+    // An object is reported once, with the last key that found it ambiguous, unless a later key paired it. With nothing
+    // unpaired on one side the rest is alone, not ambiguous; one side can be empty when its objects are of a later group.
+    let left = free.clone();
     for group in groups.iter_mut().rev() {
+        if (0..2).any(|side| !group.members[side].iter().any(|i| left[side][*i])) {
+            group.members = Default::default();
+            continue;
+        }
         for side in 0..2 {
             group.members[side].retain(|i| std::mem::take(&mut free[side][*i]));
         }
         let names = |side: usize| group.members[side].iter().map(|i| sides[side][*i].name.clone()).collect();
         (group.shown.a, group.shown.b) = (names(0), names(1));
     }
-    // With nothing left on one side the rest is alone, not ambiguous.
-    groups.retain(|g| g.members.iter().all(|m| !m.is_empty()));
+    groups.retain(|g| g.members.iter().any(|m| !m.is_empty()));
     pairs.sort_by_key(|(_, j)| *j);
     Ok((pairs, groups))
+}
+
+/// The values of `keys` of each of `items`, objects of `prj`: of one project at a time, whose symbols are kept meanwhile.
+fn values<'a>(prj: &Project, items: impl Iterator<Item = &'a Item>, keys: &[String]) -> Vec<Vec<String>> {
+    let _kept = properties::keep_device_symbols(prj);
+    items.map(|item| keys.iter().map(|key| properties::get(prj, &item.object, key)).collect()).collect()
 }
 
 /// The records of a kind: of each pair the page it went to and the properties that differ, then what one side has alone.
@@ -207,7 +218,9 @@ fn report(a: &Project, b: &Project, rule: &KindRule, sides: &[Vec<Item>; 2], pai
     let object = title(rule.kind);
     let page_name = |prj: &Project, id: Option<u64>| prj.pages.iter().find(|p| Some(p.id) == id).map(super::page_name).unwrap_or_default();
     let mut seen = [vec![false; sides[0].len()], vec![false; sides[1].len()]];
-    for (i, j) in pairs {
+    let olds = values(a, pairs.iter().map(|(i, _)| &sides[0][*i]), &rule.properties);
+    let news = values(b, pairs.iter().map(|(_, j)| &sides[1][*j]), &rule.properties);
+    for ((i, j), (olds, news)) in pairs.iter().zip(olds.into_iter().zip(news)) {
         (seen[0][*i], seen[1][*j]) = (true, true);
         let (old, new) = (&sides[0][*i], &sides[1][*j]);
         let whole = |kind| ObjectChange { old_id: old.id, ..ObjectChange::whole(kind, object, new.id, new.name.clone(), new.page) };
@@ -220,8 +233,7 @@ fn report(a: &Project, b: &Project, rule: &KindRule, sides: &[Vec<Item>; 2], pai
                 }
             }
         }
-        for key in &rule.properties {
-            let (was, is) = (properties::get(a, &old.object, key), properties::get(b, &new.object, key));
+        for (key, (was, is)) in rule.properties.iter().zip(olds.into_iter().zip(news)) {
             if was != is {
                 let name = properties::def(b, key).or_else(|| properties::def(a, key)).map_or(key.as_str(), |d| d.name.as_str());
                 out.changes.push(ObjectChange { property: name.into(), old: was, new: is, ..whole(Kind::Changed) });

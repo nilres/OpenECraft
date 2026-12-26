@@ -302,11 +302,20 @@ fn other_state(prj: &Project, a: &Args, param: &str) -> Result<(String, Arc<Proj
 }
 
 pub(crate) fn changes_json(prj: &Project, other: &Project, changes: &[ObjectChange]) -> Value {
-    let page = |id: Option<u64>| id.and_then(|id| prj.pages.iter().chain(&other.pages).find(|p| p.id == id)).map(|p| p.name.clone());
+    list_json(prj, other, changes, true)
+}
+
+/// [`changes_json`]; `common_ids`: an id is the same object in both projects. Without them the page of a removed object is
+/// looked up in the project that has it.
+fn list_json(prj: &Project, other: &Project, changes: &[ObjectChange], common_ids: bool) -> Value {
+    let page = |c: &ObjectChange| {
+        let (first, second) = if common_ids || c.kind != ChangeKind::Removed { (prj, other) } else { (other, prj) };
+        c.page.and_then(|id| first.pages.iter().chain(&second.pages).find(|p| p.id == id)).map(|p| p.name.clone())
+    };
     let list: Vec<Value> = changes
         .iter()
         .map(|c| {
-            let mut change = json!({ "kind": c.kind.key(), "object": c.object, "id": c.id, "name": c.name, "page": page(c.page), "property": c.property, "old": c.old, "new": c.new });
+            let mut change = json!({ "kind": c.kind.key(), "object": c.object, "id": c.id, "name": c.name, "page": page(c), "property": c.property, "old": c.old, "new": c.new });
             if let Some(id) = c.old_id {
                 change["old_id"] = json!(id);
             }
@@ -336,7 +345,7 @@ fn compare_projects(prj: &Project, a: &Args) -> Result<Value, String> {
     let (revision, other) = other_state(prj, a, "other")?;
     let mut out = match by_scheme(prj, &other, a)? {
         Some(m) => {
-            let mut out = changes_json(prj, &other, &m.changes);
+            let mut out = list_json(prj, &other, &m.changes, false);
             matched_json(&mut out, &m);
             out
         }
@@ -529,7 +538,7 @@ fn verify_incoming(prj: &Project, a: &Args) -> Result<Value, String> {
     out["passed"] = json!(v.passed());
     out["revision"] = json!(Some(revision).filter(|b| !b.is_empty()));
     out["baseline"] = out["revision"].clone();
-    out["comparison"] = changes_json(prj, &reference, &v.changes);
+    out["comparison"] = list_json(prj, &reference, &v.changes, by_scheme.is_none());
     if let Some(m) = &by_scheme {
         matched_json(&mut out["comparison"], m);
     }

@@ -96,6 +96,15 @@ fn a_key_that_is_not_unique_pairs_nothing_and_is_reported_until_a_later_key_tell
     assert_eq!((m.ambiguous.len(), m.changes.iter().map(|c| c.kind).collect::<Vec<_>>()), (0, vec![Kind::Removed]));
 }
 
+/// The one page of the other side is a candidate of all four, by two keys.
+#[test]
+fn an_object_whose_candidate_a_later_key_lists_is_ambiguous_too() {
+    let (a, b) = pages(&[("1", "Motor"), ("2", "Motor"), ("3", ""), ("3", "")], &[("3", "Motor")]);
+    let m = matched(&a, &b, &by(&["page.description", "page.name"])).unwrap();
+    assert_eq!(m.changes, []);
+    assert_eq!(m.ambiguous.iter().map(|g| (g.key.as_str(), g.a.len(), g.b.len())).collect::<Vec<_>>(), [("Motor", 2, 0), ("3", 2, 1)]);
+}
+
 #[test]
 fn foreign_keys_pair_first_and_whether_objects_of_one_side_count_is_the_schemes() {
     let (mut a, mut b) = pages(&[("1", "x"), ("2", "y")], &[("1", "x"), ("2", "y")]);

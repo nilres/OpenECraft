@@ -201,6 +201,23 @@ fn compare_projects_lists_the_changes_by_id_and_verify_incoming_changes_nothing(
     assert_eq!(run("verify_incoming", json!({ "reference": serde_json::to_value(&cur).unwrap() })).unwrap()["comparison"]["changes"], json!([]));
 }
 
+/// Two projects without a common history can have the same id for different pages.
+#[test]
+fn a_removed_object_is_on_the_page_of_the_project_that_has_it() {
+    use crate::builtin::step_testing::setup;
+    let (p, prj) = setup();
+    let (tag, page) = prj.devices.keys().find_map(|t| openecraft_core::properties::device_place(&prj, t).map(|(page, _)| (t.clone(), page))).unwrap();
+    let mut other = prj.clone();
+    let next = (page + 1) % other.pages.len();
+    (other.pages[page].id, other.pages[next].id) = (prj.pages[next].id, prj.pages[page].id);
+    let mut cur = prj.clone();
+    openecraft_core::ops::rename_device(&mut cur, &tag, "-Q99");
+    let args = json!({ "other": serde_json::to_value(&other).unwrap(), "scheme": "standard" });
+    let out = p.run(p.command("compare_projects").unwrap(), &mut cur, args.as_object().unwrap()).unwrap();
+    let removed = out["changes"].as_array().unwrap().iter().find(|c| c["object"] == "Device" && c["kind"] == "removed" && c["name"] == tag).unwrap();
+    assert_eq!(removed["page"], json!(prj.pages[page].name));
+}
+
 #[test]
 fn revision_changes_lists_the_pages_and_the_objects_changed_since_a_revision() {
     use crate::builtin::step_testing::setup;
