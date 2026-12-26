@@ -11,15 +11,21 @@ use std::sync::OnceLock;
 pub use crate::model::{default_anchor, is_left, migrate};
 pub use crate::model::props::Scheme;
 pub mod layout;
+pub mod parts;
+
+/// The definition of a property placed at a symbol and the object it is read from.
+fn object_of<'a>(prj: &'a Project, page_i: usize, s: &SymbolInst, key: &str) -> Option<(&'a properties::PropDef, properties::Object)> {
+    let d = properties::valid_key(prj, key)?;
+    // A property of several kinds is read from the first object the symbol has.
+    let kinds = if d.kinds.is_empty() { std::slice::from_ref(&d.class) } else { &d.kinds[..] };
+    Some((d, kinds.iter().find_map(|c| properties::object_at_symbol(prj, page_i, s, *c))?))
+}
 
 /// Text of a placed property ("" if it has no value): the value in the unit, decimal
 /// places and date format of the placement, with the property name in front and in
 /// the languages the placement shows.
 pub fn text(prj: &Project, page_i: usize, s: &SymbolInst, pp: &PlacedProp) -> String {
-    let Some(d) = properties::valid_key(prj, &pp.key) else { return String::new() };
-    // A property of several kinds is read from the first object the symbol has.
-    let kinds = if d.kinds.is_empty() { std::slice::from_ref(&d.class) } else { &d.kinds[..] };
-    let Some(obj) = kinds.iter().find_map(|c| properties::object_at_symbol(prj, page_i, s, *c)) else { return String::new() };
+    let Some((d, obj)) = object_of(prj, page_i, s, &pp.key) else { return String::new() };
     let raw = properties::get(prj, &obj, &pp.key);
     let v = format_value(d, &raw, &pp.value);
     if v.is_empty() {
@@ -100,14 +106,30 @@ pub fn function_property_text(prj: &Project, id: u64, key: &str) -> String {
     properties::display(prj, &properties::Object::Function(id), key)
 }
 
+/// [`text`] with its parts.
+pub fn shown(prj: &Project, page_i: usize, s: &SymbolInst, pp: &PlacedProp) -> parts::Shown {
+    let text = text(prj, page_i, s, pp);
+    let parts = object_of(prj, page_i, s, &pp.key).and_then(|(_, obj)| parts::of(prj, &obj, &pp.key, &text));
+    parts::Shown { text, parts, ..Default::default() }
+}
+
 /// Drawing and cable fields use their context; part fields retain function selection.
-pub fn symbol_property_text(prj:&Project,page_i:usize,symbol:&SymbolInst,key:&str)->String {
-    if let Some(definition)=properties::valid_key(prj,key)
-        .filter(|d|matches!(d.class,properties::ObjectClass::Project|properties::ObjectClass::Page|properties::ObjectClass::Cable)) {
-        return properties::object_at_symbol(prj,page_i,symbol,definition.class)
-            .map(|object|properties::display(prj,&object,key)).unwrap_or_default();
-    }
-    function_property_text(prj,symbol.id,key)
+pub fn symbol_property_text(prj: &Project, page_i: usize, symbol: &SymbolInst, key: &str) -> String {
+    symbol_property_shown(prj, page_i, symbol, key).text
+}
+
+/// [`symbol_property_text`] with its parts and where their links lead.
+pub fn symbol_property_shown(prj: &Project, page_i: usize, symbol: &SymbolInst, key: &str) -> parts::Shown {
+    use properties::ObjectClass::{Cable, Page, Project};
+    let object = match properties::valid_key(prj, key).filter(|d| matches!(d.class, Project | Page | Cable)) {
+        Some(definition) => properties::object_at_symbol(prj, page_i, symbol, definition.class),
+        None => Some(properties::Object::Function(symbol.id)),
+    };
+    let Some(object) = object else { return parts::Shown::default() };
+    let text = properties::display(prj, &object, key);
+    let parts = parts::of(prj, &object, key, &text);
+    let targets = parts.as_ref().map(|r| parts::targets(prj, r)).unwrap_or_default();
+    parts::Shown { text, parts, targets }
 }
 
 /// Reference point of placed properties and schemes: right of and below the

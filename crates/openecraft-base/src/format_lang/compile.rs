@@ -16,6 +16,7 @@ use super::eval::{
 };
 use super::functions::find;
 use super::parse::{Arg, Arm, Bin, Expr, Kind, Pattern, Seg, Un};
+use super::rich;
 use super::sets::{self, Node, Run};
 use super::value::Value;
 use openecraft_i18n::tr_fmt;
@@ -64,6 +65,8 @@ pub(super) enum Op {
     Grow,
     List(usize),
     Call(Box<str>, usize),
+    /// `style` or `tab` with the names of its values.
+    Parts(Box<str>, Box<[Option<String>]>),
     /// Pays for the value on the stack as a value the evaluator made.
     Take,
     Neg,
@@ -104,6 +107,7 @@ pub(super) enum Op {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Program {
     pub(super) ops: Vec<Op>,
+    parts: bool,
     locals: usize,
     depth: usize,
     numeric_bool: bool,
@@ -114,6 +118,11 @@ impl Program {
     /// The levels of the syntax tree it was made from (what one run nests in the evaluator).
     pub fn depth(&self) -> usize {
         self.depth
+    }
+
+    /// Whether its value may be a text with parts ([`Value::Rich`]).
+    pub fn gives_parts(&self) -> bool {
+        self.parts
     }
 
     /// The number of instructions.
@@ -147,7 +156,7 @@ pub fn compile(expr: &Expr, options: &Options) -> Program {
 pub(super) fn compile_with(expr: &Expr, options: &Options, fold: bool) -> Program {
     let mut c = Compiler { options, fold, env: Vec::new(), used: 0, most: 0 };
     let ops = c.expr(expr);
-    Program { ops, locals: c.most, depth: super::depth(expr), numeric_bool: options.numeric_bool, constants: options.constants }
+    Program { ops, parts: rich::gives_parts(expr), locals: c.most, depth: super::depth(expr), numeric_bool: options.numeric_bool, constants: options.constants }
 }
 
 enum Bound {
@@ -352,7 +361,8 @@ impl Compiler<'_> {
 
     fn call(&mut self, name: &str, args: &[Arg]) -> Vec<Op> {
         let mut code = Vec::new();
-        if name != "sep" && args.iter().any(|a| a.name.is_some()) {
+        let parts = rich::takes_names(name) && !self.options.numeric_bool;
+        if name != "sep" && !parts && args.iter().any(|a| a.name.is_some()) {
             raise(&mut code, Raise::NamedValues(name.to_string()));
             return code;
         }
@@ -465,6 +475,11 @@ impl Compiler<'_> {
                     code.extend(self.expr(&a.value));
                     code.push(Op::Grow);
                 }
+                if parts {
+                    code.push(Op::Parts(name.into(), args.iter().map(|a| a.name.clone()).collect()));
+                    code.push(Op::Take);
+                    return code;
+                }
                 code.push(Op::Call(name.into(), args.len()));
                 code.push(Op::Take);
                 // Only a call of a function of the table that takes plain values can be folded.
@@ -549,11 +564,11 @@ impl Resolve for NoNames {
 }
 
 struct JoinFrame {
-    separator: String,
+    separator: Value,
     held: usize,
     items: Vec<Item>,
     /// The `sep(…)` being read: text, before, after.
-    sep: (Option<String>, usize, usize),
+    sep: (Option<Value>, usize, usize),
 }
 
 struct Vm<'a> {
@@ -603,6 +618,18 @@ impl<'a> Vm<'a> {
         Ok(())
     }
 
+    /// Calls a function with its `n` values from the stack (`style` and `tab` with their names).
+    fn function(&mut self, name: &str, n: usize, names: Option<&[Option<String>]>) -> Result<(), Fail> {
+        let values = self.stack.split_off(self.stack.len() - n);
+        self.held.pop();
+        let v = match names {
+            Some(names) => rich::call(&mut self.ev, name, names, values)?,
+            None => self.ev.apply(name, &values)?,
+        };
+        self.stack.push(v);
+        Ok(())
+    }
+
     fn exec(&mut self, ops: &[Op]) -> Result<(), Fail> {
         let mut ip = 0;
         while let Some(op) = ops.get(ip) {
@@ -638,12 +665,8 @@ impl<'a> Vm<'a> {
                     let v = self.ev.take(Value::List(items))?;
                     self.stack.push(v);
                 }
-                Op::Call(name, n) => {
-                    let values = self.stack.split_off(self.stack.len() - n);
-                    self.held.pop();
-                    let v = self.ev.apply(name, &values)?;
-                    self.stack.push(v);
-                }
+                Op::Call(name, n) => self.function(name, *n, None)?,
+                Op::Parts(name, names) => self.function(name, names.len(), Some(names))?,
                 Op::Take => {
                     let v = self.pop();
                     let v = self.ev.take(v)?;
@@ -778,15 +801,15 @@ impl<'a> Vm<'a> {
     fn join_op(&mut self, op: &Op) -> Result<(), Fail> {
         match op {
             Op::JoinBegin => {
-                let separator = self.pop().text();
-                let held = separator.len();
+                let separator = rich::as_text(self.pop());
+                let held = weight_of(&separator);
                 self.joins.push(JoinFrame { separator, held, items: Vec::new(), sep: (None, 1, 1) });
             }
             Op::SepStart => self.top().sep = (None, 1, 1),
             Op::SepPart(part) => {
                 let v = self.pop();
                 match part {
-                    Part::Text => self.top().sep.0 = Some(v.text()),
+                    Part::Text => self.top().sep.0 = Some(rich::as_text(v)),
                     Part::Before => self.top().sep.1 = v.num()?.max(0.0) as usize,
                     Part::After => self.top().sep.2 = v.num()?.max(0.0) as usize,
                     Part::Bad => return Err(wrong_count("sep")),
@@ -796,25 +819,26 @@ impl<'a> Vm<'a> {
                 let (text, before, after) = std::mem::take(&mut self.top().sep);
                 let text = text.ok_or_else(|| wrong_count("sep"))?;
                 let frame = self.top();
-                grow(&mut frame.held, text.len() + 1)?;
+                grow(&mut frame.held, weight_of(&text) + 1)?;
                 frame.items.push(Item::Separator { text, before, after });
             }
             Op::JoinValue => {
                 let v = self.pop();
                 let frame = self.top();
                 let texts = match v {
-                    Value::List(list) => list.iter().map(Value::text).collect(),
-                    v => vec![v.text()],
+                    Value::List(list) => list,
+                    v => vec![v],
                 };
-                for text in texts {
-                    grow(&mut frame.held, text.len() + 1)?;
+                for v in texts {
+                    let text = rich::as_text(v);
+                    grow(&mut frame.held, weight_of(&text) + 1)?;
                     frame.items.push(Item::Value(text));
                 }
             }
             _ => {
                 let mut frame = self.joins.pop().expect("a join frame");
-                grow(&mut frame.held, frame.separator.len().saturating_mul(frame.items.len()))?;
-                self.stack.push(Value::Text(assemble(&frame.separator, &frame.items)));
+                grow(&mut frame.held, weight_of(&frame.separator).saturating_mul(frame.items.len()))?;
+                self.stack.push(assemble(&frame.separator, &frame.items));
             }
         }
         Ok(())

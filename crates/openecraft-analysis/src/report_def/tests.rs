@@ -2371,3 +2371,53 @@ fn a_further_placement_adds_no_function_and_no_connection_points() {
     assert!(alone.iter().all(|rows| !rows.is_empty()));
     assert_eq!(tables(&prj), alone);
 }
+
+#[test]
+fn the_cells_of_a_report_keep_their_links_through_a_scheme_and_a_page() {
+    let prj = demo_project();
+    let def = ReportDef {
+        root: ReportRoot::Device,
+        columns: vec![
+            col("Device", "device.tag", 1.0),
+            ReportColumn { optional: true, ..col("Nothing", "\"\"", 1.0) },
+            col("Place", "link(device.tag, device) & \" on \" & style(device.tag, bold: true)", 1.0),
+        ],
+        ..ReportDef::default()
+    };
+    let t = run_alone(&prj, &def).unwrap();
+    assert!(t.rows.len() > 2);
+    let check = |t: &Table| {
+        for (i, row) in t.rows.iter().enumerate() {
+            assert_eq!(row[1], format!("{0} on {0}", row[0]), "the cell is the plain text");
+            let [cell] = t.parts_of(i) else { panic!("one cell of {row:?} has parts") };
+            assert_eq!((cell.column, cell.rich.text()), (1, row[1].clone()));
+            let (_, (page, id)) = cell.targets[0];
+            assert_eq!(prj.pages[page].symbols.iter().find(|s| s.id == id).unwrap().tag, row[0]);
+        }
+    };
+    check(&t);
+    // The rows of a form in another order take their parts along.
+    let form = openecraft_core::forms::ReportForm { sort: vec![openecraft_core::forms::SortKey { column: "Device".into(), descending: true }], ..Default::default() };
+    let sorted = openecraft_core::report_blocks::scheme_table(&t, Some(&form));
+    assert_ne!(sorted.rows, t.rows);
+    check(&sorted);
+    // A report whose formats have no parts keeps nothing.
+    let plain = run_alone(&prj, &ReportDef { root: ReportRoot::Device, columns: vec![col("Device", "device.tag", 1.0)], ..ReportDef::default() }).unwrap();
+    assert!(plain.parts.is_empty());
+}
+
+#[test]
+fn a_grouped_row_lists_its_values_with_their_links() {
+    let prj = demo_project();
+    let def = ReportDef {
+        root: ReportRoot::Function,
+        groups: vec!["page.name".into()],
+        columns: vec![col("Page", "page.name", 1.0), ReportColumn { aggregate: Some(Aggregate::List), ..col("Functions", "link(function.position, function)", 1.0) }],
+        ..ReportDef::default()
+    };
+    let t = run_alone(&prj, &def).unwrap();
+    let (i, _) = t.rows.iter().enumerate().find(|(_, r)| r[1].contains(", ")).expect("a page with several functions");
+    let cell = &t.parts_of(i)[0];
+    assert_eq!(cell.rich.text(), t.rows[i][1]);
+    assert!(cell.targets.len() > 1);
+}

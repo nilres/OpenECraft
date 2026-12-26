@@ -25,6 +25,7 @@
 
 use super::eval::{arity, equals, failure, grow, order, weight_of, Elem, Eval, Fail, Options, Res, Resolve, Step, WEIGHT_PER_STEP};
 use super::functions::{free, function, whole, Function};
+use super::rich;
 use super::parse::{Arg, Bin, Expr, Kind, Seg, Un};
 use super::value::Value;
 use openecraft_i18n::tr_fmt;
@@ -32,7 +33,7 @@ use std::cmp::Ordering;
 use std::collections::HashSet;
 
 /// The functions that evaluate a set: names in `LAZY_FUNCTIONS`.
-const SET_FUNCTIONS: &[&str] = &["filter", "map", "sort", "distinct", "first", "last", "nth", "any", "all", "none"];
+const SET_FUNCTIONS: &[&str] = &["filter", "map", "sort", "distinct", "first", "last", "nth", "any", "all", "none", "link"];
 
 pub(super) fn is_set_function(name: &str) -> bool {
     SET_FUNCTIONS.contains(&name)
@@ -112,7 +113,9 @@ pub(super) fn build<'e, B>(e: &'e Expr, variable: &dyn Fn(&str) -> bool, body: &
             Node::Path { parts, whole }
         }
         Kind::Call(name, args) if is_set_call(name, args) => {
-            let args = args.iter().enumerate().map(|(i, a)| if i == 0 { build(&a.value, variable, body) } else { Node::Body(body(&a.value)) }).collect();
+            // `link(text, target)` has its set second.
+            let set = usize::from(name == "link");
+            let args = args.iter().enumerate().map(|(i, a)| if i == set { build(&a.value, variable, body) } else { Node::Body(body(&a.value)) }).collect();
             Node::Call { name: name.clone(), args }
         }
         _ => Node::Body(body(e)),
@@ -371,6 +374,54 @@ fn sort_values(items: &mut [(Value, usize)], desc: bool) -> Result<(), Fail> {
     failed.map_or(Ok(()), |m| Err(Fail::Error(m)))
 }
 
+/// What `first`, `last` and `nth` choose from, and the position of the one they take.
+fn picked<'a, B, H: Run<'a, B>>(h: &mut H, name: &str, args: &[Node<B>]) -> Result<(Out, Option<usize>), Fail> {
+    arity(name, args.len() == if name == "nth" { 2 } else { 1 })?;
+    let position = if name == "nth" {
+        let n = whole(&value(h, &args[1])?)?;
+        if n < 1 {
+            return Err(Fail::Error(tr_fmt!("{} is not a position", n)));
+        }
+        Some(n as usize)
+    } else {
+        None
+    };
+    let found = out(h, &args[0], true)?;
+    let len = match &found {
+        Out::Elems(elems) => elems.len(),
+        Out::Value(Value::List(items)) => items.len(),
+        Out::Value(_) => 1,
+    };
+    let at = match (name, position) {
+        ("first", _) => len.checked_sub(1).map(|_| 0),
+        ("last", _) => len.checked_sub(1),
+        (_, Some(n)) => (n <= len).then(|| n - 1),
+        _ => None,
+    };
+    Ok((found, at))
+}
+
+/// Where a link leads: elements stay elements, also the one `first`, `last` or `nth` takes.
+fn target<'a, B, H: Run<'a, B>>(h: &mut H, node: &Node<B>) -> Result<Out, Fail> {
+    match node {
+        Node::Call { name, args } if matches!(name.as_str(), "first" | "last" | "nth") => {
+            h.ev().tick()?;
+            Ok(match picked(h, name, args)? {
+                (Out::Elems(elems), at) => Out::Elems(at.map(|i| elems[i]).into_iter().collect()),
+                (Out::Value(Value::List(items)), at) => Out::Value(at.map_or(Value::Empty, |i| items[i].clone())),
+                (found, _) => found,
+            })
+        }
+        Node::Path { .. } => {
+            h.ev().resolve.linking(true);
+            let found = out(h, node, true);
+            h.ev().resolve.linking(false);
+            found
+        }
+        _ => out(h, node, true),
+    }
+}
+
 fn call<'a, B, H: Run<'a, B>>(h: &mut H, name: &str, args: &[Node<B>]) -> Result<Out, Fail> {
     match name {
         "filter" => {
@@ -435,30 +486,23 @@ fn call<'a, B, H: Run<'a, B>>(h: &mut H, name: &str, args: &[Node<B>]) -> Result
             }
         }
         "first" | "last" | "nth" => {
-            arity(name, args.len() == if name == "nth" { 2 } else { 1 })?;
-            let position = if name == "nth" {
-                let n = whole(&value(h, &args[1])?)?;
-                if n < 1 {
-                    return Err(Fail::Error(tr_fmt!("{} is not a position", n)));
-                }
-                Some(n as usize)
-            } else {
-                None
-            };
-            let pick = |len: usize| match (name, position) {
-                ("first", _) => len.checked_sub(1).map(|_| 0),
-                ("last", _) => len.checked_sub(1),
-                (_, Some(n)) => (n <= len).then(|| n - 1),
-                _ => None,
-            };
-            match out(h, &args[0], true)? {
-                Out::Elems(elems) => match pick(elems.len()) {
-                    Some(i) => Ok(Out::Value(h.ev().value_at(elems[i], &[])?)),
-                    None => Ok(Out::Value(Value::Empty)),
-                },
-                Out::Value(Value::List(items)) => Ok(Out::Value(pick(items.len()).map_or(Value::Empty, |i| items[i].clone()))),
-                Out::Value(v) => Ok(Out::Value(if pick(1).is_some() { v } else { Value::Empty })),
+            let (found, at) = picked(h, name, args)?;
+            match (found, at) {
+                (Out::Elems(elems), Some(i)) => Ok(Out::Value(h.ev().value_at(elems[i], &[])?)),
+                (Out::Value(Value::List(items)), Some(i)) => Ok(Out::Value(items[i].clone())),
+                (Out::Value(v), Some(_)) => Ok(Out::Value(v)),
+                (_, None) => Ok(Out::Value(Value::Empty)),
             }
+        }
+        "link" => {
+            arity(name, args.len() == 2)?;
+            let text = value(h, &args[0])?;
+            let target = match target(h, &args[1])? {
+                Out::Elems(elems) => elems.first().and_then(|e| h.ev().resolve.reference(*e)).map(rich::Link::Element),
+                Out::Value(v) if v.is_empty() => None,
+                Out::Value(v) => Some(rich::url(&v.text()).ok_or_else(|| Fail::Error(tr_fmt!("{} is no target of a link: an object or a web address", v.text())))?),
+            };
+            Ok(Out::Value(h.ev().take(rich::linked(text, target))?))
         }
         "any" | "all" | "none" => {
             arity(name, (1..=2).contains(&args.len()))?;

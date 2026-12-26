@@ -578,7 +578,10 @@ same by the tree and by a program and counted in the estimate of `cost.rs`) and 
 constant numbers, dates or quantities is folded by the compiler; the template dialect only has the
 functions of the core. The functions that evaluate what they need (`if`, `coalesce`, `default`, `join`,
 `sep`, `on_error`) are the evaluators' own (`on_error` has an instruction that catches a failed value but
-not the step budget). Dates are whole days of the proleptic Gregorian calendar and no function reads a
+not the step budget). `style`, `tab` and `link` (`rich.rs`; `link` runs in `sets.rs`, since its target may be a set) give a
+`Value::Rich`: a text in parts with a look, a link or the end of a column, which `&` and `join` keep and
+every other function reads as its plain text. A property stores and shows the plain text; only a drawing asks for
+the parts (`block_format::parts`) and places them (`props/parts.rs`). Dates are whole days of the proleptic Gregorian calendar and no function reads a
 clock. The regular expressions (`regex.rs`, on `fancy-regex` without its default features and with
 only the Unicode tables `\w`, case folding and the general categories need) and `replace` (`replace.rs`)
 are rows of the table for their arity and cost, but `Eval::apply` runs them, since they need what a pure
