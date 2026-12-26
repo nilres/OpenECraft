@@ -698,6 +698,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("analysis", &["changes", "ext", "field", "frame", "harness", "index", "issue", "model", "netlist", "panel", "parallel", "production", "report_queries", "revision", "routing3d", "table"]),
     ("cross_select", &["analysis", "integration", "model", "netlist", "panel", "placements", "plc", "representation", "symbols"]),
     ("checks", &["issue", "model", "options"]),
+    ("collected_files", &["document", "fsys", "model", "properties"]),
     ("maintenance", &["checks", "issue", "model", "parts", "properties", "props", "structure", "translation"]),
     ("ext", &["analysis", "charset", "engine", "interchange", "issue", "model", "options", "params", "report_queries", "simulation", "table"]),
     // the issues of an analysis are an area a report can declare (`Area::Issues`, roadmap 2.4 E3)

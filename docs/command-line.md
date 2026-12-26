@@ -331,6 +331,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   the pages of a revision show stays and is listed (`kept_for_revisions`).
   `remove_resolved_state` drops the accepted check messages that no finding of the
   built-in checks matches any more (those of checks switched off or of plugins stay).
+  `collect_referenced_files` lists the files that links of texts, properties and parts name by a path, with their
+  size; `--dry_run false` takes those of the project folder into the project, so that archives, backups and copies
+  hold them, and changes the links to `document:<name>` in one undo step. A file outside the project folder, on
+  another computer or larger than 20 MB is only taken when `--files "<path>;<path>"` names it. The originals stay.
+  `list_referenced_files` lists what the project holds, `export_collected_file --name manual.pdf --path out.pdf`
+  writes a file out again, and `remove_collected_file` drops one no link names any more.
   `reorganize_project` keeps a copy of a project folder beside it
   (`<folder>.reorganized-<date>.bak`), writes every file again in the current layout and
   format, removes the files of pages and records the project no longer has and runs the

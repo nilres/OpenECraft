@@ -14,6 +14,7 @@ use serde_json::Value;
 pub mod buildings;
 pub mod installation;
 pub mod check_settings;
+pub mod collected_files;
 pub mod common;
 pub mod config;
 pub mod device_boxes;
@@ -133,7 +134,7 @@ pub fn right(name: &str) -> Option<FunctionRight> {
         "import_parts" | "import_photometry" => EditParts,
         "generate_pages" | "generate_preplanning_pages" | "generate_from_specification_file" => Generate,
         "export_enclosure_configuration" | "export_grid_profiles" | "share_link" | "cnc_program" | "copper_bar_program" => Export,
-        "export_settings" | "export_check_scheme" | "export_symbol_file" | "export_property_library" | "export_structure_template" | "export_document" | "output_reports" | "integration_export" => Export,
+        "export_settings" | "export_check_scheme" | "export_symbol_file" | "export_property_library" | "export_structure_template" | "export_document" | "export_collected_file" | "output_reports" | "integration_export" => Export,
         "save_macro" | "copy_project" | "archive_project" | "extract_subproject" | "save_project_template" | "vault_upload" => Export,
         _ => return None,
     })
@@ -393,7 +394,7 @@ pub const TYPED: &[&str] = &[
     "add_installation_plan_pages", "place_circuit_device", "write_circuit_cables", "set_plan_symbol", "list_knx_devices", "number_knx_addresses",
     // management, manufacturing, pages, panel checks
     "share_link", "list_subprojects", "list_model_options", "check_project_data", "compare_projects", "revision_changes", "set_revision_marking", "edit_revision", "delete_revision", "revision_index", "set_revision_index_scheme", "checkpoint", "verify_incoming", "discard_subproject", "define_model_option", "remove_model_option", "assign_model_option", "unassign_model_option", "restore_lost_content", "set_model_option",
-    "set_accept_properties_from_macros", "apply_model_options", "compress_project", "remove_resolved_state", "set_cnc_machine", "machining_strategy", "add_copper_bar", "remove_copper_bar", "copper_bar_rules",
+    "set_accept_properties_from_macros", "apply_model_options", "compress_project", "remove_resolved_state", "list_referenced_files", "embed_referenced_files", "remove_collected_file", "set_cnc_machine", "machining_strategy", "add_copper_bar", "remove_copper_bar", "copper_bar_rules",
     "import_enclosure_configuration", "configure_enclosure", "manufacturing_handoff", "production_feedback", "calibrate_machines", "set_page", "set_model_view",
     "cnc_machines", "machining_plan", "cnc_program", "copper_bars", "copper_bar_program", "export_enclosure_configuration", "production_status", "place_copper_bar",
     "check_panel", "panel_thermal", "panel_rules", "set_collision_rule", "set_item_class", "set_enclosure_elevation", "set_enclosure_site",

@@ -15,6 +15,7 @@ pub mod assembly;
 pub mod branch;
 pub mod arrange;
 pub mod collab;
+pub mod collected_files;
 pub mod compare;
 pub mod config;
 pub mod cover;

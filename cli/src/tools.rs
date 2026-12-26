@@ -8,6 +8,7 @@
 //! editor's AI assistant (`openecraft_api::output`).
 
 pub mod branches;
+mod collected_files;
 mod config;
 mod devices;
 mod files;
@@ -56,7 +57,7 @@ pub struct Tool {
 }
 
 pub fn all() -> impl Iterator<Item = &'static Tool> {
-    [project::TOOLS, branches::TOOLS, management::TOOLS, pages::TOOLS, sheets::TOOLS, devices::TOOLS, plc::TOOLS, tables::TOOLS, panel::TOOLS, lighting::TOOLS, integration::TOOLS, languages::TOOLS, library::TOOLS, structure::TOOLS, templates::TOOLS, properties::TOOLS, files::TOOLS, config::TOOLS, reports::TOOLS, simulation::TOOLS, parts::TOOLS, vault::TOOLS, plugins::TOOLS, workspaces::TOOLS].into_iter().flatten()
+    [project::TOOLS, branches::TOOLS, management::TOOLS, collected_files::TOOLS, pages::TOOLS, sheets::TOOLS, devices::TOOLS, plc::TOOLS, tables::TOOLS, panel::TOOLS, lighting::TOOLS, integration::TOOLS, languages::TOOLS, library::TOOLS, structure::TOOLS, templates::TOOLS, properties::TOOLS, files::TOOLS, config::TOOLS, reports::TOOLS, simulation::TOOLS, parts::TOOLS, vault::TOOLS, plugins::TOOLS, workspaces::TOOLS].into_iter().flatten()
 }
 
 /// Names of the tools of the command line, which plugins must not take.

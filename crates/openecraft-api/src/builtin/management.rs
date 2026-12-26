@@ -21,7 +21,8 @@ impl Plugin for Management {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_ctx_commands(reg, CTX_COMMANDS)
+        add_ctx_commands(reg, CTX_COMMANDS)?;
+        add_ctx_commands(reg, super::collected_files::CTX_COMMANDS)
     }
 }
 

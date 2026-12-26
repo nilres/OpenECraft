@@ -362,7 +362,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   montrent les pages d'une révision reste et est listé (`kept_for_revisions`).
   `remove_resolved_state` supprime les messages de contrôle acceptés auxquels plus aucun
   résultat des contrôles intégrés ne correspond (ceux des contrôles désactivés ou des
-  plugins restent). `reorganize_project` garde une copie du dossier de projet à côté
+  plugins restent). `collect_referenced_files` liste les fichiers que des liens de textes, de propriétés
+  et d'articles nomment par un chemin, avec leur taille ; `--dry_run false` reprend ceux du dossier de projet dans le
+  projet, afin que les archives, sauvegardes et copies les contiennent, et change les liens en `document:<name>` en une
+  seule étape d'annulation. Un fichier hors du dossier de projet, sur un autre ordinateur ou de plus de 20 Mo n'est
+  repris que si `--files "<path>;<path>"` le nomme. Les originaux restent. `list_referenced_files` liste ce que contient
+  le projet, `export_collected_file --name manual.pdf --path out.pdf` réécrit un fichier sur le disque, et
+  `remove_collected_file` supprime un fichier qu'aucun lien ne nomme plus.
+  `reorganize_project` garde une copie du dossier de projet à côté
   (`<folder>.reorganized-<date>.bak`), réécrit chaque fichier dans l'organisation et le
   format actuels, supprime les fichiers des pages et enregistrements que le projet n'a plus
   et exécute la vérification des données de `check_project_data`. Dans l'éditeur : Données

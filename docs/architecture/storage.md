@@ -880,7 +880,12 @@ of Project maintenance: a job beside the window, during which the session writes
 (`Session::hold_files`) and edits wait in the journal. It changes no value, so it is no undo step and the steps before
 stay; the way back is the copy. Not built yet: the
 filter by structure and the planning data of compress, removing unused library items and synchronising (3.4),
-collecting referenced files, the journal fold and the history entry (3.26); the editor's window offers all three.
+the journal fold and the history entry (3.26); the editor's window offers these three.
+Collected files (#1799): a plain file put into `documents/` would be in no archive or copy, and a save may remove it. So
+the project holds them, `Project::collected_files` (`openecraft_core::collected_files`), written to `documents/` by
+their hash like every embedded document, and a link names one: `document:<name>`, read through that list, also where
+there is no folder. The tool `collect_referenced_files` reads the disk, the command `embed_referenced_files` changes the
+project. The editor does not offer it yet.
 
 ## Backups and integrity
 
