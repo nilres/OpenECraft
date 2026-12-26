@@ -3,7 +3,7 @@
 Every decision the roadmap needs, decided or open, in one list. Decided ones record the choice and the date; open ones
 state the question, the options and the recommendation. IDs are stable: `D-AGnn` for the architecture gaps of
 [coverage.md](../architecture/coverage.md), `0.n` for the items of [phase 0](phase-0-decisions.md), `D-Sn` for the decisions on storage and sharing of
-2026-12-03, `D-OQn` for the
+2026-12-03, `D-Hn` for the hardening decisions of 2026-12-26, `D-OQn` for the
 [open questions](../architecture/open-questions.md) of the architecture.
 
 ## Architecture gaps
@@ -132,6 +132,21 @@ Decided by the maintainer for [plan 6.1, PLC link](plans/6-1-plc-link.md) (#847)
 | <a id="d-plc3"></a>D-PLC3 | **No ADS library in the editor.** The editor, the command line and the MCP server get no dependency on a vendor's protocol (no `ads` crate); ADS is in the TwinCAT adapter. |
 | <a id="d-plc4"></a>D-PLC4 | **The project check never uses a gateway.** The check `simulation_scenarios` plays the scenarios with the built-in program, so it gives the same result on every machine and in CI. Playing them against a gateway is `simulate --plc` (command line, MCP) and *Play scenario* in the editor. |
 | <a id="d-plc5"></a>D-PLC5 | **Built now.** The PLC link is built before the Needs of [6.1](phase-6-beyond.md#6-1) (2.4, 3.12) are done, an exception to [D-C1](#d-c1): it stores nothing in the project, reads no query and uses no branch. Its steps go into one pull request, a commit per step. The rest of 6.1 keeps its Needs. |
+
+<a id="d-h"></a>
+## Hardening (2026-12-26)
+
+Decided by the owner on 2026-12-26.
+
+| ID | Decision |
+| --- | --- |
+| <a id="d-h1"></a>D-H1 | **Everything in the editor also works for scripts and AI agents.** A hard rule: every change of the project a user can make in the editor is available as a command of the registry or, for what needs the session or the machine, as a tool of the command line and MCP server. Exception: releasing or approving a revision and accepting a safety finding stay with a named person; an agent may prepare them, never complete them. A conventions test holds the rule, with a list of known gaps that only shrinks ([automation.md](../architecture/automation.md#parity-with-the-editor)). |
+| <a id="d-h2"></a>D-H2 | **Hardening runs alongside phase 4.** The hardening work on phases 1 to 3 is done at the same time as phase 4. |
+| <a id="d-h3"></a>D-H3 | **GitHub Actions CI stays off.** The local checks of [AGENTS.md](../../AGENTS.md) are the gate. |
+| <a id="d-h4"></a>D-H4 | **North America is supported properly now.** The wire sizing tables become data chosen by the standard. SCCR (short-circuit current rating) becomes a roadmap item of its own. Values are not shipped as confirmed before a person has checked them against the standard and its terms allow it. |
+| <a id="d-h5"></a>D-H5 | **Calculations have three results:** Pass, Fail and Not verified. Not verified is an error for functional safety, short circuit and SCCR, and a warning elsewhere. A release with such an error needs a named person to accept it with a reason. |
+| <a id="d-h6"></a>D-H6 | **The harness foundation comes first.** Permanent IDs for harness parts, wires bound to connection point IDs, saving per item and commands for harnesses come before harness design in the editor ([2.42](phase-2-object-model.md#2-42)). The changes of its file format are made in one step. |
+| <a id="d-h7"></a>D-H7 | **One shared engine for an open project,** used by the editor, the command line and the project server. The server moves onto the project folder. |
 
 ## Provisional defaults
 

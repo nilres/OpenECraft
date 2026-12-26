@@ -64,6 +64,9 @@ openecraft-panes = { path = "../crates/openecraft-panes", features = ["test-supp
 openecraft-jobs = { path = "../crates/openecraft-jobs" }
 # The time limits of the tests of a PLC outside the simulation.
 openecraft-base = { path = "../crates/openecraft-base" }
+# The conventions test of the editor's steps reads the source as a syntax tree (`conventions/steps.rs`).
+quote = "1"
+syn = { version = "2.0.119", features = ["full", "visit"] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 env_logger = "0.11"

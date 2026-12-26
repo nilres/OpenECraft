@@ -6,10 +6,11 @@ OpenECraft is designed for AI agents as much as for people. Whatever an agent us
 the same powers as the editor.
 
 - **One command registry for every front end.** Every function of the editor is a command of a plugin; the Rust API,
-  the command line, the MCP server and any future protocol take their commands from the same registry, so nothing is
-  available only in the editor. Every command can also be reached without hover or a right-click (from the ribbon,
-  a pane or a selection's command list), so a touch interface (item [6.16](../roadmap/phase-6-beyond.md#6-16)) offers
-  the same commands.
+  the command line, the MCP server and any future protocol take their commands from the same registry. It is a rule
+  ([D-H1](../roadmap/decisions.md#d-h1)) that nothing is available only in the editor, and it is not reached yet: see
+  [Parity with the editor](#parity-with-the-editor). Every command can also be reached without hover or a right-click
+  (from the ribbon, a pane or a selection's command list), so a touch interface (item
+  [6.16](../roadmap/phase-6-beyond.md#6-16)) offers the same commands.
 - **Without the editor.** The engine runs headless: an agent creates, opens, changes, checks and exports projects
   through the command line, MCP or the API without the editor ever starting.
 - **Through the files.** The project folder is readable: library items are JSON files with a published schema per
@@ -39,6 +40,30 @@ the same powers as the editor.
 - **Safe ways to work:** a dry run that previews an agent's operations as a diff, branches that people review and
   merge, and batches that change much at once and recompute once (section
   [Operations and history](operations.md#operations-and-history)).
+
+## Parity with the editor
+
+**The rule.** Every change of the project a user can make in the editor is a command of the registry or, when it needs
+the session or the machine (files, undo, branches), a tool of the command line and MCP server.
+
+**The exception.** Releasing or approving a revision and accepting a safety finding stay with a named person. An agent
+may prepare them, never complete them. Today the editor's steps `release_revision` and `decide_revision` have no
+command. `accept_message` does not tell a safety finding from another one yet: it accepts any message, for whoever
+calls it.
+
+**The gaps.** Not every edit has its command yet. `openecraft/src/conventions/command_parity.txt` lists the edits whose
+command has another name, those reserved for a person, those that only follow from another edit, and the known gaps
+with a note each. An edit whose equivalent is not certain is on the list of gaps too. The largest gaps are creating and
+deleting harnesses, the revision workflow (create, submit, withdraw), reviews and change requests, the symbol editor and
+removing items from the panel layout.
+
+**The test.** `every_edit_of_the_editor_has_a_command` (`openecraft/src/conventions/steps.rs`) reads the source of the
+editor, its crates and the website as syntax trees, follows the name of every undo step to where it is written and fails
+for one that is neither a command nor in the file, for a name it cannot read and for a line no longer needed. The number
+of gaps is fixed in the test and only falls. The test compares names, not what a command does, and it has two blind
+spots a reviewer has to watch: a further change made inside a step that is listed already, and one inside a view that
+writes its copy of the project while it is drawn (the page editor, the panel layout, the property panes), where only the
+function that writes is listed.
 
 ## Operation events
 
