@@ -6,11 +6,13 @@ use std::path::PathBuf;
 fn plant(name: &str, links: &[&str]) -> (Session, PathBuf) {
     let dir = temp_dir(name);
     let mut s = new_session();
-    let made = run(&mut s, "new_project", json!({ "name": "Plant", "path": dir.join("plant").display().to_string(), "discard": true })).unwrap();
-    let folder = Path::new(made["file"].as_str().unwrap()).parent().unwrap().to_path_buf();
+    let folder = dir.join("plant");
+    std::fs::create_dir_all(&folder).unwrap();
+    run(&mut s, "new_project", json!({ "name": "Plant", "path": folder.join("plant.oecproj").display().to_string(), "discard": true })).unwrap();
+    assert_eq!(s.path.as_deref().and_then(Path::parent), Some(&*folder), "what the test writes beside the project stays in its own folder");
     std::fs::create_dir_all(folder.join("docs")).unwrap();
     std::fs::write(folder.join("docs/manual.pdf"), "inside").unwrap();
-    std::fs::write(folder.parent().unwrap().join("secret.txt"), "outside").unwrap();
+    std::fs::write(dir.join("secret.txt"), "outside").unwrap();
     for (i, link) in links.iter().enumerate() {
         run(&mut s, "add_text", json!({ "page": "1", "x": 40.0, "y": 40.0 + 10.0 * i as f32, "text": "Link", "link": link })).unwrap();
     }
