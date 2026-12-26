@@ -113,7 +113,8 @@ fn a_line_left_by_a_move_is_listed_by_its_connection_point_until_that_is_connect
 
     // The open end goes elsewhere, and the device: the finding stays the same one, so one accepted stays accepted.
     let q = line.at;
-    assert!(move_wire_end(&mut prj, 0, w, prj.pages[0].wires[0].a.same(q), p(q.x, q.y - 20.0)));
+    let is_a = prj.pages[0].wires[0].a.same(q);
+    assert!(move_wire_end(&mut prj, 0, w, is_a, p(q.x, q.y - 20.0)));
     move_selection(&mut prj, 0, &BTreeSet::from([a]), p(0.0, 8.0));
     let again = checks::check_moved_lines(&prj);
     assert_eq!(again.iter().map(|i| i.finding_key()).collect::<Vec<_>>(), [found[0].finding_key()]);
@@ -140,7 +141,8 @@ fn an_entry_of_an_older_file_is_found_by_its_position() {
     let found = checks::check_moved_lines(&prj);
     assert_eq!(found.len(), 1);
     assert!(found[0].message().starts_with("Line left open at"), "{}", found[0].message());
-    move_wire_end(&mut prj, 0, w, prj.pages[0].wires[0].a.same(at), p(at.x, at.y - 20.0));
+    let is_a = prj.pages[0].wires[0].a.same(at);
+    move_wire_end(&mut prj, 0, w, is_a, p(at.x, at.y - 20.0));
     assert!(checks::check_moved_lines(&prj).is_empty());
 }
 
@@ -173,7 +175,7 @@ fn undo_takes_a_line_left_by_a_move_back_and_redo_lists_it_with_its_point() {
     let (mut prj, a, _, _) = two_joined();
     let mut h = openecraft_core::history::History::new(&prj);
     move_selection(&mut prj, 0, &BTreeSet::from([a]), p(0.0, 60.0));
-    h.record(&prj);
+    crate::model_crate::commit(&mut h, &prj);
     let lines = prj.pages[0].moved_lines.clone();
     h.undo(&mut prj);
     assert!(prj.pages[0].moved_lines.is_empty());
