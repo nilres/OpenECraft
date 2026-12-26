@@ -8,11 +8,8 @@ license = "MIT OR Apache-2.0"
 [dependencies]
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = { version = "1", features = ["raw_value"] }
-serde_path_to_error = "0.1"
 openecraft-parts = { path = "../openecraft-parts" }
 openecraft-base = { path = "../openecraft-base" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-query = { path = "../openecraft-query" }
 openecraft-model = { path = "../openecraft-model" }
-miniz_oxide = "0.9"
-sha2 = "0.10"

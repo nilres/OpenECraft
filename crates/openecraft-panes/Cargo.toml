@@ -21,10 +21,8 @@ egui_tiles = { version = "0.19", features = ["serde"] }
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = "1"
 log = "0.4"
-image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 openecraft-edz = { path = "../openecraft-edz" }
 openecraft-scan = { path = "../openecraft-scan" }
-openecraft-step = { path = "../openecraft-step" }
 openecraft-parts = { path = "../openecraft-parts" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-ui = { path = "../openecraft-ui" }
@@ -41,10 +39,8 @@ openecraft-session = { path = "../openecraft-session" }
 openecraft-canvas = { path = "../openecraft-canvas" }
 openecraft-jobs = { path = "../openecraft-jobs" }
 openecraft-git = { path = "../openecraft-git" }
-openecraft-kicad = { path = "../openecraft-kicad" }
 openecraft-aml = { path = "../openecraft-aml" }
 openecraft-integration = { path = "../openecraft-integration" }
-openecraft-pdf = { path = "../openecraft-pdf" }
 openecraft-dwg = { path = "../openecraft-dwg" }
 openecraft-dxf = { path = "../openecraft-dxf" }
 openecraft-remote = { path = "../openecraft-remote" }
