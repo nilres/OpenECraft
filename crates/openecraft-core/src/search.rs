@@ -229,6 +229,8 @@ fn find_properties(prj: &Project, q: &Query, out: &mut Vec<Hit>) {
         if class_defs.is_empty() {
             continue;
         }
+        // What a list counts at an object is found once for all its entries.
+        let _kept = class_defs.iter().any(|d| d.is_list()).then(|| properties::keep_device_symbols(prj));
         for obj in path::objects(prj, class) {
             for d in &class_defs {
                 for key in properties::keys_at(prj, &obj, d) {
