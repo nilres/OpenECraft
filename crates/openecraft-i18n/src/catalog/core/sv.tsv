@@ -594,11 +594,9 @@ Drawing number	Ritningsnummer
 Drill	Borr
 Drilling	Borrning
 Drilling and milling centre	Borr- och fräscenter
-Drive	Drivenhet
 Drive type	Drivtyp
 Driven by	Drivs av
 Driven machine	Driven maskin
-Drives	Drivsystem
 Drop-out time	Frånslagstid
 Duct and rail totals (stock bars)	Summor för kabelkanaler och skenor (stänger)
 Duct fill levels	Fyllnadsgrad för kabelkanaler
@@ -1403,6 +1401,7 @@ Number of sheets	Antal blad
 Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
 Number of undo steps	Antal ångra-steg
+Numbering schemes of the library items	Numreringsscheman för biblioteksobjekten
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
@@ -2309,6 +2308,8 @@ The middle of the task area has to lie in the floor plan of {}	Synuppgiftsområd
 The netlist has no component {} with connected pins	Nätlistan har ingen komponent {} med anslutna stift
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Nätlistan har inga kontaktdon (referenser J, P, X, CN, TB): ange de komponenter vars stift är kretskortets anslutningar
 The next free id is already in use	Nästa lediga ID används redan
+The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Numreringsschemat för typen {} kommer från standarden {}, längre ner i listan än {}
+The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Numreringsschemat för typen {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
 The operation journal cannot be written ({}): {}	Operationsjournalen kan inte skrivas ({}): {}
 The operation journal stopped: its lines are not written	Operationsjournalen har stoppats: dess rader skrivs inte
 The option needs a name	Alternativet behöver ett namn
@@ -2831,6 +2832,7 @@ yellow	gul
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} är selektiv mot {} endast upp till {} A (kortslutningsström {} A)
 {} is short-circuited	{} är kortsluten
 {} is short-circuited through {}	{} är kortsluten via {}
+{} is the archive of a project folder and is only read: import it as a project folder to change the project	{} är arkivet av en projektmapp och läses bara: importera det som projektmapp för att ändra projektet
 {} is used already	{} används redan
 {} is used before it is defined	{} används innan det definieras
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} behåller sin struktur: dess huvudfunktioner ligger i olika strukturrutor eller områden ({})
@@ -2870,6 +2872,7 @@ yellow	gul
 {} takes {} values	{} tar {} värden
 {} texts are not translated into {}	{} texter är inte översatta till {}
 {} unused device data records removed	{} oanvända apparatdataposter borttagna
+{} was changed by another program since it was read: open it again and repeat the changes	{} har ändrats av ett annat program sedan det lästes: öppna det igen och upprepa ändringarna
 {} was not applied: {}	{} tillämpades inte: {}
 {} wiring marks belong to wires that no longer exist	{} inkopplingsmarkeringar hör till ledningar som inte längre finns
 {} without device tag on page {}	{} utan apparatbeteckning på sida {}
