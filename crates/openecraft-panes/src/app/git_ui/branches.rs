@@ -67,6 +67,8 @@ impl GitUi {
     /// Shows the branches.
     pub fn show_branches(&mut self) {
         self.branches.show = true;
+        // The page pictures take the place of the branches.
+        self.pictures.open = false;
     }
 
     /// Does what the user asked for in the part of the branches.
