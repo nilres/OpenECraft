@@ -925,7 +925,26 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   new backup is taken before the new version writes anything and its `manifest.json` names the date it is kept
   until (`keep_until`).
 - **Repair:** a damaged file is restored from the backup and the operations made since are replayed from the
-  operation journal and `history/`, so at most the last moment of work is lost.
+  operation journal and `history/`, so at most the last moment of work is lost. Built (3.17b, first half,
+  `store::repair`, the command line tool `repair_project`): a plan that writes nothing, then a step that applies it. The
+  plan unpacks the backup in memory, replays over the whole project of the backup the lines of `history/` the backup
+  lacks (those the operation journal has folded but not handed over included), and takes from the result only the files
+  that do not parse, hold conflict markers or are missing though the index or a repaired file names them; the other files of the folder
+  are never replaced. Only the index is written without the pages neither the backup nor the history holds, and the sound drawings of those
+  pages go to the copies beside the folder, as the next save would delete them. Each repaired
+  file is compared with its hash in `journal/folded.json`, which tells whether changes are missing. Applying copies the
+  files it changes to `<folder>.damaged-<date>.bak` beside the folder, then writes the repaired ones and the record as one
+  step of the save journal `store::fold`, and opens the project. Refused: no backup, a damaged one, one of another project
+  ID or of another file layout that cannot be converted, a folder a running program has open. Limits: a folder still in an
+  older file layout gets the state of the backup without the later changes; the editor does not offer the repair yet.
+- **Pull requests of a project repository:** built (3.17b, second half; not yet tried in a run on GitHub):
+  `setup_git --workflow` writes the template
+  `cli/templates/project-check.yml` as a GitHub workflow, which runs `check_files`, `check` and `changed_pages` on the
+  merge of a pull request. `changed_pages` compares each page as drawn (SVG), and the file
+  embedded in a document page, with the project at a git revision. The job
+  that reads the files of the pull request has a token that only reads; a second one, which runs nothing of it, writes the
+  comment. Limits: the comment links to the pictures, since GitHub shows none in a comment that are not published
+  somewhere; one project per workflow file.
 - **Copying safely:** copying or archiving a project from the app first folds the journal; the `.lock` file warns
   when a project is copied while it is open.
 - **Write errors:** when the journal cannot be written (disk full, a lost share or USB drive), the editor keeps the
