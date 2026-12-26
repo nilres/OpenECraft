@@ -13,7 +13,7 @@
 use crate::panel::EnclosureExt;
 use super::{accessories, cable_diameter, cable_end_tags};
 use crate::geom::p;
-use crate::model::Project;
+use crate::model::{Page, Project};
 use openecraft_i18n::tr;
 use crate::netlist::{self, Netlist};
 use crate::panel::{self, Face, SitePose, WallLink};
@@ -225,17 +225,21 @@ pub fn put_into(prj: &mut Project, k: usize, part: &str, face: Face) -> Option<u
 /// [`crate::panel::Layout::auto_glands`]): a cable gland for every cable that needs a
 /// way into an enclosure and finds none ([`add_missing`]). A change of the layout alone
 /// adds none (a gland deleted by hand stays deleted), nor does an edit of pages that leaves
-/// every connection a cable core can be on as it was (a symbol moved beside the cables). Gives
-/// the glands added and the cables that found no place for one. `pages`: the change touched
-/// these pages among the pages.
+/// every connection a cable core can be on as it was (a symbol moved, placed, renamed or deleted
+/// beside the cables). Gives the glands added and the cables that found no place for one. `pages`:
+/// the change touched these pages among the pages, no list of the pages, no device row and no part
+/// ([`crate::changes::ChangeSet::only_pages`]); the ids of the devices may have followed it.
 pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Glands {
-    // Called after every edit in the editor: without cables there is nothing to do.
+    // Called after every edit in the editor: without cables or without an enclosure they leave there is nothing to do.
+    if !prj.layout.auto_glands || prj.cables.is_empty() || !prj.layout.enclosures.iter().any(|e| !e.is_room()) {
+        return Glands::default();
+    }
     let same = |prj: &Project| match pages {
         // A change known to touch these pages only: only they are compared.
         Some(ids) => ids.iter().all(|id| prj.pages.iter().find(|p| p.id == *id) == before.pages.iter().find(|p| p.id == *id)),
         None => prj.pages == before.pages,
     };
-    if !prj.layout.auto_glands || prj.cables.is_empty() || (prj.cables == before.cables && (same(prj) || cores_kept(prj, before, pages))) {
+    if prj.cables == before.cables && (same(prj) || cores_kept(prj, before, pages)) {
         return Glands::default();
     }
     add_missing(prj)
@@ -246,16 +250,23 @@ pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Gla
 /// ([`netlist::same_cored`]); no where they do not tell.
 fn cores_kept(prj: &Project, before: &Project, pages: Option<&[u64]>) -> bool {
     let Some(ids) = pages else { return false };
-    // Nothing beside the pages that the ends of a cable or the layout read changed with them (the counter of ids reads none).
-    let beside = crate::engine::op::changed_beside_objects(before, prj);
-    if prj.pages.len() != before.pages.len() || beside.iter().any(|c| c.field() != "next_id") || prj.devices != before.devices || prj.names != before.names || prj.parts != before.parts {
+    debug_assert!(prj.devices == before.devices && prj.parts == before.parts, "an edit of named pages changed a device row or a part");
+    if prj.pages.len() != before.pages.len() {
         return false;
     }
+    // The ids of the devices tell nothing: a tag that came or went with the edit is on its pages alone, else its id had stayed.
+    // Nothing else beside the pages that the ends of a cable or the layout read changed (the counter of ids reads none).
+    if crate::engine::op::changed_beside_objects(before, prj).iter().any(|c| c.field() != "next_id") {
+        return false;
+    }
+    let changed: Vec<(&Page, &Page)> = before.pages.iter().zip(&prj.pages).filter(|(was, now)| ids.contains(&was.id) || ids.contains(&now.id)).collect();
     // The ends of the connections the core rows carry and of the pre-planned points, wherever they are drawn.
-    let rows = prj.cables.iter().flat_map(|c| &c.core_rows).filter_map(|r| r.connection).flat_map(|k| k.ends());
-    let planned = [prj, before].into_iter().flat_map(|p| &p.pages).flat_map(|pg| &pg.conn_defs).filter_map(|cd| cd.planned()).flat_map(|(a, b)| [(a.0, a.1), (b.0, b.1)]);
-    let ends = rows.chain(planned).collect();
-    before.pages.iter().zip(&prj.pages).filter(|(was, _)| ids.contains(&was.id)).all(|(was, now)| was.id == now.id && (was == now || netlist::same_cored(prj, was, now, &ends)))
+    let ends = || {
+        let rows = prj.cables.iter().flat_map(|c| &c.core_rows).filter_map(|r| r.connection).flat_map(|k| k.ends());
+        let planned = [prj, before].into_iter().flat_map(|p| &p.pages).flat_map(|pg| &pg.conn_defs).filter_map(|cd| cd.planned()).flat_map(|(a, b)| [(a.0, a.1), (b.0, b.1)]);
+        rows.chain(planned).collect()
+    };
+    netlist::same_cored(prj, &changed, &ends)
 }
 
 /// Adds a cable gland for every cable that needs a way into an enclosure and finds no
