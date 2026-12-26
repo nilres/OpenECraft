@@ -9,7 +9,7 @@ use openecraft_api::Plugins;
 use openecraft_git::foreign::Question;
 use openecraft_git::merge_check::{renumber_args, this_computer};
 use openecraft_git::status::{FileChange, UnderWay};
-use openecraft_git::sync::{changed_since, fetch, merge, prepare, push, refusal, take_back, Asked, Merged, Order, Pull, Pushed, Ready};
+use openecraft_git::sync::{changed_since, fetch, free_of, merge, prepare, push, refusal, take_back, Asked, Merged, Order, Pull, Pushed, Ready};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_jobs::{Handle, Outcome};
 use serde_json::Value;
@@ -136,7 +136,7 @@ impl GitUi {
         let hold = matches!(act, Act::Merge | Act::TakeBack).then(|| session.hold_for_merge()).transpose()?;
         let ((dir, entry), program, answers) = (place(&file), self.program.clone(), self.answers.clone());
         let (remote, waiting, stop) = (self.sync.remote.clone(), ready.clone(), Arc::new(AtomicBool::new(false)));
-        let stopped = stop.clone();
+        let (stopped, beside) = (stop.clone(), self.beside.clone());
         let job = self.runner().start(label(act), move |_: &openecraft_jobs::Ctx| {
             let order = Order { dir: &dir, entry: &entry, program: program.as_ref(), answers: &answers };
             let cancelled = || stopped.load(Ordering::Acquire) || hold.as_ref().is_some_and(|hold| hold.leaving());
@@ -145,6 +145,7 @@ impl GitUi {
                 (Act::Fetch, _) => fetch(&order, remote, &cancelled).map(|asked| step(asked, |()| Step::Fetched)),
                 (Act::Pull, _) => prepare(&order, &cancelled).map(|asked| step(asked, Step::Pull)),
                 (Act::Merge, Some(ready)) => {
+                    ready.free_of(&dir, &beside)?;
                     let merged = merge(&order, ready, &cancelled)?;
                     if let (Asked::Done(Merged::Stopped { until, .. }), Some(hold)) = (&merged, &hold) {
                         hold.wait_until_gone(until.clone());
@@ -152,7 +153,7 @@ impl GitUi {
                     Ok(step(merged, Step::Merged))
                 }
                 (Act::Push, _) => push(&order, remote, &cancelled).map(|asked| step(asked, Step::Pushed)),
-                (Act::TakeBack, _) => take_back(&order).map(|asked| step(asked, |()| Step::TakenBack)),
+                (Act::TakeBack, _) => free_of(&dir, "HEAD", "MERGE_HEAD", &beside).and_then(|()| take_back(&order)).map(|asked| step(asked, |()| Step::TakenBack)),
                 (Act::Renumber, Some(ready)) => renumber_args(&file, &ready.theirs, &this_computer()?).map(Step::Renumber),
                 (Act::Merge | Act::Renumber | Act::Allow | Act::Cancel, _) => Err(tr("Cancelled").into()),
             }

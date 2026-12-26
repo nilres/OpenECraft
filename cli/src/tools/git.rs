@@ -9,7 +9,7 @@ use openecraft_core::compare::changes::unlisted;
 use openecraft_core::fsys;
 use openecraft_core::model::Project;
 use openecraft_core::store::replay;
-use openecraft_git::status::{of_project, states, status, unnamed, States};
+use openecraft_git::status::{of_project, programs, states, status, unnamed, States};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -29,6 +29,12 @@ fn git_status(s: &mut Session, a: &Args) -> Result<Value, String> {
         return Err(tr("Save the open project first").into());
     }
     let entry = on.opener.file_name().unwrap_or_default().to_string_lossy();
+    // A folder from someone else can bring filters git runs to compare its files: an agent starts none of them unasked.
+    if s.origin == openecraft_core::engine::Origin::Mcp {
+        if let Some(name) = programs(&on.dir)?.first() {
+            return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, tr_fmt!("Git would run a program this repository names itself ({}) to read the changes: look at the state in a terminal or in the Git pane of the editor, which asks first", name)));
+        }
+    }
     let found = status(&on.dir)?;
     // Without a changed file of the project there is nothing to read.
     let compared = if found.files.keys().any(|path| of_project(&entry, path)) { states(&on.dir, &entry, &found) } else { Ok(States { before: Some(Project::default()), after: Project::default(), moved_from: None }) };

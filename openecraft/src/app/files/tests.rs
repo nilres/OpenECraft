@@ -51,6 +51,38 @@ fn sheets_of_all_pages_from_the_export_form() {
 }
 
 #[test]
+fn a_working_section_chosen_for_a_drawing_gives_its_pages_and_not_the_open_one() {
+    use openecraft_core::forms::{ReportRoot, ViewDef};
+    let (mut app, _ctx) = app();
+    // The section holds the third page, the second one is open.
+    let filter = format!("page.name = \"{}\"", app.session.prj.pages[2].name);
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.forms.view_defs.push(ViewDef { name: "third".into(), root: ReportRoot::Page, filter, working_section: true, ..Default::default() });
+    app.session = crate::session::Session::new(prj, None);
+    app.session.analysis = openecraft_analysis::builtin_analysis(&app.session.prj);
+    app.session.page = 1;
+    let e = app.plugins.exporter("dxf").cloned().unwrap();
+    let write = |args: Map<String, serde_json::Value>| match (e.run)(&app.session.prj, &app.session.analysis, &Args(&args)).unwrap().content {
+        openecraft_api::Export::Text(t) => t,
+        openecraft_api::Export::Binary(_) => panic!("DXF is text"),
+    };
+    let third = write([("page".to_string(), app.session.prj.pages[2].name.clone().into())].into_iter().collect());
+    // An export profile and the export form.
+    let section: Map<String, serde_json::Value> = [("working_section".to_string(), "third".into())].into_iter().collect();
+    let (name, args) = app.export_args(&e, None, section, true);
+    assert!(!name.contains("_page_"), "{name}");
+    assert_eq!(write(args), third);
+    let mut texts: Vec<String> = e.params.iter().map(|p| match p.name.as_ref() {
+        "page" => app.session.prj.pages[1].name.clone(),
+        "working_section" => "third".into(),
+        _ => String::new(),
+    }).collect();
+    clear_page(&e, &mut texts);
+    let (_, args) = app.export_form_args(&e, None, &texts).unwrap();
+    assert_eq!(write(args), third);
+}
+
+#[test]
 fn opening_a_newer_project_keeps_the_open_one() {
     use openecraft_core::model::NEWEST_FORMAT;
     let (mut app, ctx) = app();
@@ -1211,6 +1243,34 @@ fn the_findings_of_the_last_merge_are_a_message() {
     // Nothing is started for a project in one file.
     app.check_last_merge(&ctx, "plant.oec");
     assert!(app.jobs.is_empty());
+}
+
+/// Links the folder `link` to `target` on the disk, as anybody may: a junction on Windows.
+fn link_folder(target: &std::path::Path, link: &std::path::Path) {
+    #[cfg(windows)]
+    assert!(std::process::Command::new("cmd").args(["/C", "mklink", "/J"]).arg(link).arg(target).output().unwrap().status.success());
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(target, link).unwrap();
+}
+
+/// #1714: nobody takes a copy or an archive for complete that lacks what a link leads to.
+#[test]
+fn copies_and_archives_of_a_project_folder_tell_the_links_left_out() {
+    let (mut app, ctx) = app();
+    let dir = std::env::temp_dir().join(format!("openecraft-left-out-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let manifest = dir.join("plant").join("Plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&manifest, &app.session.prj).unwrap();
+    std::fs::create_dir_all(dir.join("outside")).unwrap();
+    link_folder(&dir.join("outside"), &dir.join("plant").join("models").join("shared"));
+    app.session.file_name = Some(manifest.display().to_string());
+    let told = |app: &App| app.messages.last().is_some_and(|m| m.level == crate::style::Level::Warning && m.text.contains("models/shared") && m.detail == "models/shared");
+    let c = CopyProject { name: "Copy".into(), scope: openecraft_core::project_copy::Scope::Full };
+    app.write_copy(&ctx, &c, Some(dir.join("Copy.oecproj").display().to_string()));
+    assert!(told(&app), "{:?}", app.messages.last().map(|m| &m.text));
+    app.copy_projects(&[manifest.display().to_string()], &dir.join("copies").display().to_string());
+    assert!(app.projects_ui.log.iter().any(|l| l.contains("models/shared")), "{:?}", app.projects_ui.log);
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 /// Jobs on threads that start late.

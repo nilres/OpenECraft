@@ -1,6 +1,6 @@
 use openecraft_i18n::{tr, tr_fmt};
 use crate::commands::Cmd;
-use crate::editor::{symbol_icon, Editor, Tool};
+use crate::editor::{Editor, Tool};
 use crate::session::Session;
 use crate::stored;
 use crate::workspaces::Workspace;
@@ -106,13 +106,14 @@ mod simulation_ui;
 mod lighting_ui;
 mod singleline_ui;
 mod remote_ui;
+mod read_only;
 mod branches_ui;
 mod git_ui;
 mod requests_ui;
 mod review_ui;
 mod revisions_ui;
 mod report_blocks_ui;
-use openecraft_panes::app::report_designer_ui;
+use openecraft_panes::app::{report_designer_ui, working_sections_ui};
 mod report_page_ui;
 mod symbol_editor;
 mod update_ui;
@@ -175,7 +176,6 @@ pub struct App {
     page_tabs: Vec<u64>,
     /// The second pages and the page panes that wait (`page_views_ui`).
     views: page_views_ui::Views,
-    lib_filter: String,
     /// The Devices pane (roadmap 2.41 PR 3).
     devices_pane: openecraft_panes::app::devices_pane::DevicesPane,
     /// The Connections pane (roadmap 2.41 PR 5).
@@ -221,6 +221,8 @@ pub struct App {
     pages_ui: pages_ui::PagesUi,
     show_reports: bool,
     report_kind: ReportId,
+    /// The working section the exported reports are limited to; empty: the entire project.
+    report_section: String,
     show_project: bool,
     parts_db: PartsDb,
     parts_ui: PartsUi,
@@ -320,6 +322,7 @@ pub struct App {
     forms_ui: forms_ui::FormsUi,
     report_blocks_ui: report_blocks_ui::ReportBlocksUi,
     report_designer_ui: report_designer_ui::ReportDesignerUi,
+    working_sections_ui: working_sections_ui::WorkingSectionsUi,
     harness_ui: harness_ui::HarnessUi,
     buildings_ui: buildings_ui::BuildingsUi,
     field_ui: field_ui::FieldUi,
@@ -341,8 +344,6 @@ pub struct App {
     page_props: Option<usize>,
     /// The pages marked in the page list with the current one.
     page_marks: navigator::PageMarks,
-    /// The pages of the page list in the order of its rows, as last drawn (Shift+click).
-    page_rows_shown: std::cell::RefCell<Vec<usize>>,
     /// The pages copied in the page list (Ctrl+C there).
     page_clip: Option<transfer_ui::PageClip>,
     /// Section whose properties are shown.
@@ -371,6 +372,8 @@ pub struct App {
     revisions_ui: revisions_ui::RevisionsUi,
     compare_ui: compare_ui::CompareUi,
     import_preview: import_preview_ui::ImportPreviewUi,
+    /// The drawing whose size is asked before it is placed on the page.
+    drawing_insert: Option<drawing_ui::DrawingInsert>,
     /// The conflicts of the replay of the operation journal (plan 3.26).
     replay_ui: replay_ui::ReplayUi,
     library_items: library_items_ui::LibraryItemsUi,
@@ -706,7 +709,6 @@ impl App {
             active_pane: None,
             page_tabs: Vec::new(),
             views: Default::default(),
-            lib_filter: String::new(),
             devices_pane: Default::default(),
             connections_pane: Default::default(),
             cables_pane: Default::default(),
@@ -733,6 +735,7 @@ impl App {
             pages_ui: Default::default(),
             show_reports: false,
             report_kind: ReportKind::DeviceList.into(),
+            report_section: String::new(),
             show_project: false,
             parts_db,
             parts_ui,
@@ -791,6 +794,7 @@ impl App {
             forms_ui: Default::default(),
             report_blocks_ui: Default::default(),
             report_designer_ui: Default::default(),
+            working_sections_ui: Default::default(),
             harness_ui: Default::default(),
             buildings_ui: Default::default(),
             field_ui: Default::default(),
@@ -810,7 +814,6 @@ impl App {
             numbering_overwrite: false,
             page_props: None,
             page_marks: Default::default(),
-            page_rows_shown: Default::default(),
             page_clip: None,
             section_props: None,
             message: None,
@@ -827,6 +830,7 @@ impl App {
             revisions_ui: Default::default(),
             compare_ui: Default::default(),
             import_preview: Default::default(),
+            drawing_insert: None,
             replay_ui: Default::default(),
             library_items: Default::default(),
             standards_ui: Default::default(),
@@ -839,7 +843,7 @@ impl App {
             git_ui: git_ui::GitUi::with_answers(git_answers),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
-            plugins_ui: plugins_ui::PluginsUi::with_folders(plugin_folders).with_trusted(script_triggers).with_asks(asks),
+            plugins_ui: plugins_ui::PluginsUi::with_folders(plugin_folders).with_trusted(script_triggers).with_store(stored::app_store(), &cc.egui_ctx, disabled_plugins).with_asks(asks),
             autosave,
             browser,
             browser_read_only: false,
@@ -1240,18 +1244,6 @@ impl App {
         }
     }
 
-    /// The reports of the registry (built-in and of plugins) and of the project: id and title.
-    /// The reports a search finds (all for an empty one), with their titles. They are those of
-    /// the analysis, which took them from `Plugins::reports_of` once: this is called every frame.
-    fn report_list(&self, query: &str) -> Vec<(ReportId, String)> {
-        self.session.analysis.reports().iter().map(|r| (r, text(&r.title).to_string())).filter(|(r, t)| r.matches(t, query)).map(|(r, t)| (ReportId::new(&r.name), t)).collect()
-    }
-
-    /// Title of a report: from the registry, otherwise of the built-in kind or the name.
-    pub(super) fn report_title(&self, id: ReportId) -> String {
-        self.session.analysis.reports().iter().find(|r| r.name == id.as_str()).or_else(|| self.plugins.report(id.as_str())).map(|r| text(&r.title).to_string()).unwrap_or_else(|| id.title())
-    }
-
     /// The project folder of the last run read again at the start; `unsaved`: the project
     /// restored has changes the folder lacks, which the next commit writes. A folder that
     /// fails to open (a damaged or half-merged file) is named and the project is detached
@@ -1317,6 +1309,16 @@ impl App {
     /// A message of something done only in part.
     fn notify_warning(&mut self, ctx: &egui::Context, msg: impl Into<String>) {
         self.post(ctx, Message { text: msg.into(), detail: String::new(), level: crate::style::Level::Warning });
+    }
+
+    /// What a pane gives back: the messages of what was done, the errors of what was refused.
+    fn tell(&mut self, ctx: &egui::Context, told: impl IntoIterator<Item = Result<String, String>>) {
+        for t in told {
+            match t {
+                Ok(msg) => self.notify(ctx, msg),
+                Err(e) => self.notify_error(ctx, e),
+            }
+        }
     }
 
     /// A message of something that failed.
@@ -1511,6 +1513,7 @@ impl App {
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
         self.assistant.programs.forget_project(self.current);
+        self.working_sections_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
@@ -1544,6 +1547,7 @@ impl App {
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
         self.assistant.programs.forget_project(self.current);
+        self.working_sections_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
@@ -1746,6 +1750,9 @@ impl App {
     /// Builds what the edits changed: the routing and the checks go to the workers of the
     /// page where there are, the rest is built here.
     fn refresh_session(&mut self, ctx: &egui::Context, editing: bool) {
+        if self.plugins_ui.load_kept(&mut self.plugins) {
+            self.session.plugins_changed();
+        }
         self.route_elsewhere();
         self.check_elsewhere(ctx);
         // The second pages keep their drawings loaded like the page worked in.
@@ -2444,7 +2451,7 @@ impl eframe::App for App {
         stored::set(storage, parts_import_ui::MASTER_DATA_KEY, &self.master_data_dir().map(|d| d.display().to_string()).unwrap_or_default());
         stored::set(storage, "vault_name", &self.vault.vault_name);
         stored::set(storage, "vault_user", &self.vault.user);
-        stored::set(storage, plugins_ui::STORAGE_KEY, &self.plugins_ui.trust.disabled(&self.plugins));
+        stored::set(storage, plugins_ui::STORAGE_KEY, &self.plugins_ui.disabled(&self.plugins));
         stored::set(storage, library_sync_ui::TRUSTED_KEY, &self.library_masters.trusted);
         stored::set(storage, plugins_ui::FOLDERS_KEY, &self.plugins_ui.folders());
         stored::set(storage, plugins_ui::TRIGGERS_KEY, &self.plugins_ui.trusted);

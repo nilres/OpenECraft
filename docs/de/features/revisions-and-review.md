@@ -135,6 +135,34 @@ nennen den angezeigten Zweig. Zweige liegen in `branches/`
 des Ordners, nicht in git; die Kommandozeile und MCP haben dieselben Funktionen (`branch_create` und die anderen), und
 ein KI-Agent kann auf einem eigenen Zweig gehalten werden (`OPENECRAFT_MCP_BRANCH`).
 
+**Ein Zweig eines Arbeitsabschnitts** gibt einen Teil des Projekts an eine Person: Wählen Sie den Abschnitt neben dem Namen des
+neuen Zweigs (*Ganzes Projekt* beschränkt nichts). Der Zweig darf nur diesen Abschnitt ändern, und das Projekt lässt den
+Abschnitt, wie er ist, bis der Zweig zusammengeführt ist; beide lehnen jede andere Änderung mit dem Grund ab.
+
+- **Die Objekte stehen fest**, sobald der Zweig erzeugt ist: die Seiten, Betriebsmittel und Kabel, die der Abschnitt dann
+  enthält, ohne die Auswertungsseiten. Den Abschnitt im Projekt zu ändern oder zu löschen ändert für den Zweig nichts. Neue
+  Seiten, Betriebsmittel und Kabel muss der Filter, wie er war, auswählen, oder sie liegen auf einer Seite des Zweigs.
+- **Über die Grenze:** Auf einer Seite des Abschnitts darf alles Gezeichnete verschoben und verbunden werden, auch der Kontakt
+  eines Betriebsmittels außerhalb; ein solches wird dort aber nicht hinzugefügt, gelöscht oder umbenannt. Das Umbenennen
+  eines Betriebsmittels des Abschnitts erreicht seine Symbole auf den Seiten außerhalb.
+- **Was nicht geändert werden darf, ist gezeigt,** bevor eine Änderung abgelehnt wird: Eine Seite außerhalb des Abschnitts auf dem
+  Zweig oder eine Seite des gehaltenen Abschnitts im Projekt hat 🔒 auf ihrer Registerkarte und in der Seitenliste und ist
+  schreibgeschützt, und die Seite und ihre *Eigenschaften* nennen den Abschnitt, im Projekt auch den Zweig, der ihn hält. Auf
+  einer solchen Seite bleiben die Texte eines Betriebsmittels, das sich noch ändern darf, in *Eigenschaften* bearbeitbar; auf
+  einer Seite ohne Markierung nennen *Eigenschaften* das Betriebsmittel, das bleiben muss.
+- **Kennzeichen und Nummern:** Automatische Kennzeichen zählen vom Projekt weiter, wie es beim Erzeugen des Zweigs war. Hat das
+  Projekt inzwischen einem eigenen Betriebsmittel dasselbe Kennzeichen gegeben, nennt es das Zusammenführen: Benennen Sie eines
+  der beiden um.
+- **Daten des ganzen Projekts** (Artikel, Formulare, Einstellungen, Schaltschrankaufbau, Kommentare) werden auf dem Zweig
+  abgelehnt: Nehmen Sie einen neuen Artikel ins Projekt auf, bevor Sie den Zweig erzeugen. Auswertungsseiten folgen nach dem
+  Zusammenführen wieder.
+- **Zwei Zweige** können keine Abschnitte halten, die ein Objekt gemeinsam haben. Ein Zweig des ganzen Projekts darf einen
+  gehaltenen Abschnitt ändern, führt eine solche Änderung aber erst zusammen, wenn der Abschnitt zurückgegeben ist.
+- *Abschnitt freigeben* gibt den Abschnitt ohne Zusammenführen zurück. Der Zweig bleibt und lässt sich weiter zusammenführen, mit
+  Konflikten, wo beide Seiten einen Wert geändert haben, solange kein anderer Zweig den Abschnitt hält. Auch das Verwerfen des
+  Zweigs gibt ihn frei.
+- Das Zusammenführen und die Rückgabe des Abschnitts sind ein Rückgängig-Schritt.
+
 ## Git
 
 *Git* (neben *Projektzweige*, nur Desktop) zeigt den Zustand des git-Repositorys, in dem ein Projektordner oder
@@ -184,7 +212,8 @@ Ein Merge mit Konflikten bleibt im Gang: Das Fenster listet die Dateien, die vor
 Änderungen werden aufbewahrt, aber nicht in die Dateien geschrieben. *Merge zurücknehmen* setzt die Dateien und den Zweig auf
 den Stand davor zurück; oder schließen Sie den Merge mit git ab, und Ihre Änderungen kommen in den nächsten Commit. Ein Merge, der
 außerhalb des Fensters gestartet wurde, hält nichts zurück. Bei einem geteilten Projekt geht der Pull genauso; hat ein
-anderes Programm den Projektordner geöffnet, machen Sie den Pull dort.
+anderes Programm den Projektordner geöffnet, machen Sie den Pull dort. Ein Pull, der Dateien eines anderen im Editor
+geöffneten Projekts ändert, wird abgelehnt: Schließen Sie zuerst dieses Projekt.
 
 Das Fenster verwendet das auf dem Computer installierte git und sagt es, wenn keines da ist. Die Einstellungen und Hooks
 eines Repositorys können Programme nennen, und ein Ordner von jemand anderem kann sie mitbringen. Das Fenster startet
