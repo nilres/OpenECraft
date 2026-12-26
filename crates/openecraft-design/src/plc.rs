@@ -61,6 +61,25 @@ pub fn point_subdevice(prj: &Project, s: &SymbolInst) -> u8 {
     s.own(prj, "plc.subdevice").and_then(|v| v.trim().parse().ok()).unwrap_or(0)
 }
 
+/// The subdevice whose own start byte a single PLC point counts from; 0: it counts with the points of its card,
+/// as one of a subdevice without a start byte and one whose address names the slot (Rockwell) do.
+pub(crate) fn counted_subdevice(prj: &Project, s: &SymbolInst, input: bool) -> u8 {
+    let sub = point_subdevice(prj, s);
+    let own = prj.plc_cards.get(&s.tag).and_then(|c| c.subdevices.iter().find(|d| d.index == sub)).and_then(|d| if input { d.input_start } else { d.output_start });
+    if own.is_some() && crate::plc_hw::scheme_of(prj, &s.tag) != crate::plc_hw::Scheme::Rockwell { sub } else { 0 }
+}
+
+/// Takes the address of a supply point away, which has none; tells whether it had one.
+pub fn clear_supply_address(prj: &mut Project, page: usize, sym: usize) -> bool {
+    let s = &prj.pages[page].symbols[sym];
+    let addressed = crate::plc_hw::parse_address(&s.label).is_some() || word_address(&s.label);
+    if !addressed || !point_group(prj, s).is_supply() {
+        return false;
+    }
+    prj.pages[page].symbols[sym].label = String::new();
+    true
+}
+
 /// A PLC point or module symbol (not an overview or graphic of one).
 pub fn is_plc(symbols: &crate::symlib::Symbols, s: &SymbolInst) -> bool {
     symbols.get(&s.sym).is_some_and(|d|s.func(&d)==Func::Plc || !d.plc_channels.is_empty() && !matches!(s.func(&d),Func::Overview|Func::Graphic))
@@ -289,6 +308,19 @@ pub fn set_card(prj: &mut Project, card: &str, data: PlcCard) -> usize {
 pub fn readdress(prj: &mut Project, card: &str) -> usize {
     let symbols = prj.symbol_table();
     let mut changed = channels::readdress(prj,card);
+    let mut own = Vec::new();
+    for (pi, pg) in prj.pages.iter().enumerate() {
+        for (si, s) in pg.symbols.iter().enumerate() {
+            if s.tag == card && is_plc(&symbols, s) {
+                own.push((pi, si));
+            }
+        }
+    }
+    for (pi, si) in own {
+        if clear_supply_address(prj, pi, si) {
+            changed += 1;
+        }
+    }
     for (input, analog) in [(true, false), (false, false), (true, true), (false, true)] {
         let mut list = single_points(prj, &symbols, card, input, analog);
         if analog {
@@ -307,7 +339,7 @@ pub fn readdress(prj: &mut Project, card: &str) -> usize {
         });
         let prefix = list.iter().find_map(|&(pi, si)| crate::plc_hw::parse_word_address(&prj.pages[pi].symbols[si].label)).map(|(p, _)| p).filter(|p| own_prefix(p));
         // The points of a subdevice count from its own start byte (E-10-157).
-        let points: Vec<((usize, usize), u8)> = list.into_iter().map(|(pi, si)| ((pi, si), point_subdevice(prj, &prj.pages[pi].symbols[si]))).collect();
+        let points: Vec<((usize, usize), u8)> = list.into_iter().map(|(pi, si)| ((pi, si), counted_subdevice(prj, &prj.pages[pi].symbols[si], input))).collect();
         let mut subs: Vec<u8> = points.iter().map(|p| p.1).collect();
         subs.sort_unstable();
         subs.dedup();

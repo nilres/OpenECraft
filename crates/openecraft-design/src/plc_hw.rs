@@ -245,10 +245,11 @@ pub fn convert_addresses(prj: &mut Project) -> usize {
         for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| !s.is_placement() && prj.symbol(&s.sym).is_some_and(|d|d.plc_channels.is_empty() && d.digital_input().is_some())) {
             let Some(a) = parse_address(&s.label) else { continue };
             let data = prj.plc_cards.get(&s.tag).cloned().unwrap_or_default();
-            let start = if a.input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
-            // Channel of the card: Rockwell addresses count from the module already.
+            // Rockwell addresses count from the module already, others from the start byte of the card or subdevice.
+            let sub = if a.slot.is_some() { 0 } else { crate::plc::counted_subdevice(prj, s, a.input) };
+            let start = data.sub_start(sub, a.input);
             let n = if a.slot.is_some() { a.byte * 8 + a.bit } else { a.byte.saturating_sub(start) * 8 + a.bit };
-            let new = card_address(prj, &s.tag, a.input, n);
+            let new = sub_address(prj, &s.tag, sub, a.input, n);
             if new != s.label {
                 changes.push((pi, si, new));
             }

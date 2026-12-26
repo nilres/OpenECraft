@@ -465,6 +465,21 @@ fn card_supply_points_are_told_apart_and_a_point_of_a_subdevice_is_addressed_fro
 }
 
 #[test]
+fn a_supply_point_loses_its_address_and_a_subdevice_without_a_start_byte_counts_with_its_card() {
+    let mut s = with_supply_and_drives();
+    run(&mut s, "set_plc_subdevice", json!({ "card": "-A1", "index": 1, "name": "Inputs", "position": "1" })).unwrap();
+    run(&mut s, "set_plc_point", json!({ "symbol": 21, "subdevice": 1, "readdress": true })).unwrap();
+    let addresses = |s: &mut Session| {
+        let points = run(s, "get_plc_points", json!({})).unwrap();
+        [20, 21, 22, 23, 24].map(|id| point(&points, id)["address"].as_str().unwrap().to_string())
+    };
+    assert_eq!(addresses(&mut s), ["I0.0", "I0.1", "I0.2", "I0.3", "I0.4"], "no address twice");
+    assert_eq!(run(&mut s, "set_plc_point", json!({ "symbol": 22, "group": "card_supply" })).unwrap()["address"], "");
+    run(&mut s, "set_plc_point", json!({ "symbol": 20, "readdress": true })).unwrap();
+    assert_eq!(addresses(&mut s), ["I0.0", "I0.1", "", "I0.2", "I0.3"]);
+}
+
+#[test]
 fn functions_are_listed_by_drive_with_the_device_type_of_their_part() {
     let mut s = with_supply_and_drives();
     assert_eq!(run(&mut s, "set_drive", json!({ "symbol": 10, "drive": "Axis 1" })).unwrap()["device_type"], "Synchronous motor");
@@ -483,6 +498,8 @@ fn functions_are_listed_by_drive_with_the_device_type_of_their_part() {
     assert_eq!(tags(&drives[0]), ["-M2 Encoder"]);
     assert!(run(&mut s, "set_drive", json!({ "symbol": 10, "index": 65, "drive": "x" })).is_err());
     assert!(run(&mut s, "set_drive", json!({ "symbol": 999, "drive": "x" })).is_err());
+    assert!(run(&mut s, "set_drive", json!({ "symbol": 10, "drive": "" })).is_err(), "taken out of which drive?");
+    assert!(run(&mut s, "set_drive", json!({ "symbol": 10, "index": 2 })).is_err(), "an index without a drive");
 }
 
 #[test]

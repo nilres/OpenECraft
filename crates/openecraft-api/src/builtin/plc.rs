@@ -654,6 +654,7 @@ fn set_plc_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(n) = subdevice {
             prj.put_function_value(id, "plc.subdevice", &if n == 0 { String::new() } else { n.to_string() });
         }
+        openecraft_core::plc::clear_supply_address(prj, pi, si);
         let changed = if a.flag("readdress") { openecraft_core::plc::readdress(prj, &card) } else { 0 };
         let s = &prj.pages[pi].symbols[si];
         Ok(json!({"symbol": id, "card": card, "group": openecraft_core::plc::point_group(prj, s).code(),
@@ -674,8 +675,12 @@ fn set_drive(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 let i = (1..=plc_hw::MAX_DRIVES).find(|&i| own(prj, i) == d).or_else(|| (1..=plc_hw::MAX_DRIVES).find(|&i| own(prj, i).is_empty()));
                 Some(i.ok_or_else(|| crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("Function {} is in {} drives already", id, plc_hw::MAX_DRIVES)))?)
             }
-            _ => None,
+            (None, Some(_)) => return Err(tr_fmt!("Missing parameter: {}", "index")),
+            (None, None) => None,
         };
+        if index.is_some() && drive.is_none() {
+            return Err(tr_fmt!("Missing parameter: {}", "drive"));
+        }
         if let (Some(i), Some(d)) = (index, drive) {
             prj.put_function_value(id, &format!("function.drive[{i}]"), d);
         }
