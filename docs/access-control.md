@@ -373,7 +373,8 @@ reason, and nothing of it is stored.
 - **New objects** have to be in the section once they are there.
 - **Moves:** nothing that exists may come into the sections or leave them, whatever change does it.
 - **Data of the whole project** (parts, settings, forms, panel layout, the order of the pages) is refused. Only the
-  tag of a device of the section follows there when a user with both edit rights renames it.
+  tag of a device of the section follows there when a user with both edit rights renames it, and the cable glands the
+  editor adds by itself for the cables of the section are taken. Taking such a gland away again is refused.
 - **The working sections themselves** cannot be changed by a user with a grant on one, not even with the right to edit
   the whole project data: a wider filter would widen the grant.
 - A section that does not exist holds nothing, and one whose filter fails refuses the save.

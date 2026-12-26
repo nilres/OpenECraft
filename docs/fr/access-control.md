@@ -412,7 +412,8 @@ l'enregistrement entier est refusé avec la raison, et rien n'en est stocké.
 - **Déplacements :** rien d'existant ne peut entrer dans les sections ni en sortir, quelle que soit la modification.
 - **Les données du projet entier** (articles, paramètres, formulaires, implantation de l'armoire, ordre des pages) sont
   refusées. Seul le repère d'un appareil de la section y suit quand un utilisateur qui a les deux droits de modification le
-  renomme.
+  renomme, et les presse-étoupes que l'éditeur ajoute lui-même pour les câbles de la section sont acceptés. Retirer un tel
+  presse-étoupe est refusé.
 - **Les sections de travail elles-mêmes** ne peuvent pas être modifiées par un utilisateur qui a une attribution sur l'une
   d'elles, même avec le droit de modifier les données du projet entier : un filtre plus large élargirait l'attribution.
 - Une section qui n'existe pas ne contient rien, et une section dont le filtre échoue refuse l'enregistrement.

@@ -186,28 +186,33 @@ impl DrawingAsk {
 
     /// The scale, and the width and height it gives; each follows the others.
     pub fn size_rows(&mut self, ui: &mut egui::Ui) {
-        egui::Grid::new("drawing_ask_size").num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
-            // A picture has no size of its own the scale could be to.
-            if self.command == "import_dxf_symbol" {
-                ui.label(tr("Scale"));
-                ui.add(egui::DragValue::new(&mut self.scale).range(Self::SCALES).clamp_existing_to_range(false).speed(0.01).max_decimals(4));
-                ui.end_row();
-            }
-            for (label, size) in [(tr("Width"), self.size.x), (tr("Height"), self.size.y)] {
-                if size < 1e-3 {
-                    continue;
-                }
-                ui.label(label);
-                let mut now = size * self.scale;
-                if ui.add(egui::DragValue::new(&mut now).range(0.01..=10_000.0).clamp_existing_to_range(false).speed(0.5).max_decimals(2).suffix(" mm")).changed() {
-                    self.scale = (now / size).clamp(*Self::SCALES.start(), *Self::SCALES.end());
-                }
-                ui.end_row();
-            }
-        });
+        // A picture has no size of its own the scale could be to.
+        drawing_size_rows(ui, self.size, &mut self.scale, self.command == "import_dxf_symbol");
     }
+}
 
-    const SCALES: std::ops::RangeInclusive<f32> = 0.0001..=10_000.0;
+const SCALES: std::ops::RangeInclusive<f32> = 0.0001..=10_000.0;
+
+/// The scale (if `scaled`) of a drawing of `size` mm and the width and height it gives; each follows the others.
+pub fn drawing_size_rows(ui: &mut egui::Ui, size: P, scale: &mut f32, scaled: bool) {
+    egui::Grid::new("drawing_ask_size").num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
+        if scaled {
+            ui.label(tr("Scale"));
+            ui.add(egui::DragValue::new(scale).range(SCALES).clamp_existing_to_range(false).speed(0.01).max_decimals(4));
+            ui.end_row();
+        }
+        for (label, size) in [(tr("Width"), size.x), (tr("Height"), size.y)] {
+            if size < 1e-3 {
+                continue;
+            }
+            ui.label(label);
+            let mut now = size * *scale;
+            if ui.add(egui::DragValue::new(&mut now).range(0.01..=10_000.0).clamp_existing_to_range(false).speed(0.5).max_decimals(2).suffix(" mm")).changed() {
+                *scale = (now / size).clamp(*SCALES.start(), *SCALES.end());
+            }
+            ui.end_row();
+        }
+    });
 }
 
 /// How *Export as shipped symbol…* saves a symbol of the project as a shipped symbol file (roadmap 3.32):
@@ -1652,7 +1657,7 @@ pub fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol, size
         }
         (SymTool::Text, Some(q)) if clicked => {
             let text = if se.text.trim().is_empty() { "Text".to_string() } else { se.text.clone() };
-            u.prims.push(Prim::Text { pos: q, text, size: 2.0, anchor: Anchor::Left, angle: None, color:None });
+            u.prims.push(Prim::Text { pos: q, text, size: 2.0, anchor: Anchor::Left, angle: None, color:None, width_factor: 1.0 });
             se.hit = Some(Hit::Prim(u.prims.len() - 1));
         }
         (SymTool::AttributeBlock, Some(q)) if clicked => add_block(se, u, q),
