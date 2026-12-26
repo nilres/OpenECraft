@@ -136,6 +136,15 @@ Les branches sont gardées dans `branches/` du dossier, pas dans git ; la ligne 
 fonctions (`branch_create` et les autres), et un agent IA peut être gardé sur sa propre branche
 (`OPENECRAFT_MCP_BRANCH`).
 
+*Reprendre les modifications du projet*, sur la branche affichée, y apporte en une seule étape d'annulation de la branche ce que le
+projet a modifié depuis. Là où les deux ont modifié la même valeur, les fichiers sont listés comme pour la fusion ; choisissez un
+côté pour chacun, puis *Reprendre avec ces côtés*. La branche repart alors du projet tel qu'il est : *Revoir les modifications* ne
+montre que ses propres modifications, et ce qui est décidé n'est demandé de nouveau ni par la reprise suivante ni par la fusion.
+Le projet est repris tel que son dossier le contient, sans ce qu'un autre programme n'y a pas encore enregistré. Une branche déjà
+fusionnée ne reprend pas les modifications du projet, car une annulation de la fusion perdrait alors son travail : créez une
+nouvelle branche, ou annulez d'abord la fusion. L'annulation ne suffit pas si le projet a lui-même modifié une valeur que la
+branche a modifiée aussi : créez alors une nouvelle branche.
+
 **Une branche d'une section de travail** confie une partie du projet à une personne : choisissez la section à côté du nom de la
 nouvelle branche (*Projet entier* ne limite rien). La branche ne peut modifier que cette section, et le projet laisse la section
 telle quelle jusqu'à la fusion de la branche ; les deux refusent toute autre modification en indiquant la raison.
@@ -151,10 +160,14 @@ telle quelle jusqu'à la fusion de la branche ; les deux refusent toute autre mo
   seule ; la page et ses *Propriétés* nomment la section, dans le projet aussi la branche qui la retient. Sur une telle page, les
   textes d'un appareil qui peut encore changer restent modifiables dans *Propriétés* ; sur une page sans marque, *Propriétés*
   nomme l'appareil retenu.
+- **Les modifications du projet depuis** atteignent la branche avec *Reprendre les modifications du projet* : ce qui est hors de la
+  section est repris tel quel, ce qui est dedans est fusionné. La branche garde ses objets et ceux qu'elle a créés. Ce que le projet
+  a ajouté entre-temps à la section reste en lecture seule sur la branche, car le projet ne le retient pas, et les nouveaux objets
+  suivent le filtre tel que le projet l'a maintenant.
 - **Repères et numéros :** les repères automatiques continuent à partir du projet tel qu'il était à la création de la branche. Si
-  le projet a donné entre-temps le même repère à un appareil à lui, la fusion le nomme : renommez l'un des deux.
+  le projet a donné entre-temps le même repère à un appareil à lui, la fusion et *Reprendre les modifications du projet* le nomment : renommez l'un des deux.
 - **Les données du projet entier** (articles, formulaires, réglages, implantation d'armoire, commentaires) sont refusées sur la
-  branche : ajoutez un nouvel article au projet avant de créer la branche. Les pages de rapport suivent de nouveau après la
+  branche : ajoutez un nouvel article au projet, puis reprenez les modifications du projet. Les pages de rapport suivent de nouveau après la
   fusion.
 - **Deux branches** ne peuvent pas retenir des sections qui ont un objet en commun. Une branche du projet entier peut modifier
   une section retenue, mais une telle modification n'est fusionnée qu'une fois la section rendue.
@@ -176,6 +189,17 @@ et *Après* et cliquez sur *Comparer*. La liste nomme les pages dont l'aspect di
 appareil ou d'un cartouche, ainsi que les nouvelles et les supprimées. Un clic sur l'une d'elles la montre avant et après,
 côte à côte : la molette zoome et le glissement déplace les deux images ensemble. Les deux états sont comparés tels qu'ils
 ont été validés, sans les modifications qui ne sont dans aucun commit. *Annuler* met fin à une longue comparaison.
+
+*Historique* dans le volet liste les modifications d'une page ou d'un appareil, la plus récente d'abord, avec leur date et leur
+auteur, sous le commit qui les a apportées : celles de l'appareil sélectionné dans l'éditeur, sinon de la page qui y est
+affichée. *Prendre la sélection* passe à ce qui est sélectionné maintenant, et *Choisir* propose chaque page et chaque appareil,
+y compris ceux supprimés depuis. Les modifications d'un appareil sont celles de ses données, de son nom et de toutes ses
+fonctions, quels que soient leur page et leur repère d'alors. Un clic sur un commit ouvre *Images des pages* sur lui et le commit
+précédent. Une modification non validée figure sous *Dans aucun commit pour le moment*. La liste vient du dossier `history/` du
+projet : ce qui a été dessiné avant qu'il existe, ou supprimé par un nettoyage, n'y est pas, et une modification d'une table du
+projet (câbles, borniers, cartes API, implantation d'armoire) n'est pas listée sous un appareil. Dans un clone sans tous les
+commits, le volet dit où il ne peut pas déterminer le commit ; rien n'est récupéré. Sans dépôt git, les modifications sont
+listées sans commits.
 
 *Configurer le dépôt* dans le volet (ou *Configurer git* à côté de *Git*, qui l'affiche) crée un dépôt dans le dossier du
 projet là où il n'y en a pas et y enregistre ce dont OpenECraft a besoin : le pilote de fusion, les chemins longs sous
@@ -241,6 +265,23 @@ travail crée ses objets sous un numéro de client à lui, si bien que rien n'es
 modifications non écrites dans ses fichiers, des fichiers que git ignore, ou un programme qui a ouvert le projet.
 Un projet divisé n'a pas de verrou : on ne peut pas savoir si un autre programme en a ouvert un dans ce dossier ; fermez-le
 d'abord là-bas.
+
+*Cloner un dépôt git…* sous *Fichier › Ouvrir le projet* (bureau uniquement) apporte le projet d'un dépôt sur cet ordinateur : indiquez
+son adresse, le dossier où il va et, si vous le souhaitez, un autre nom pour le nouveau dossier. L'adresse commence par `https://`
+ou `ssh://`, ou est de la forme `user@server:path` ; une adresse avec un mot de passe est refusée, car git se connecte comme
+ailleurs. Rien n'est jamais écrit dans un dossier déjà présent, et un clonage qui échoue ou que vous arrêtez avec *Annuler* ne
+laisse rien. Le projet du clone est ouvert, même dans un sous-dossier ; s'il y en a plusieurs, vous choisissez, et sans projet le
+dossier reste tel quel. Rien de ce que le dépôt apporte n'est exécuté, et les sous-modules ne sont pas récupérés. Le volet Git
+propose ensuite *Configurer le dépôt*, car le pilote de fusion et les hooks sont propres à chaque ordinateur.
+
+*Pull request chez GitHub* dans le volet (ou *Pull request* à côté de *Git*) montre la pull request ouverte de la branche avec ses
+vérifications et la liste des pages modifiées, que le workflow GitHub du projet écrit, avec des liens vers GitHub. S'il n'y en a pas,
+vous indiquez un titre, un texte et la branche dans laquelle fusionner, et *Créer la pull request* la crée. Une branche qui n'est pas
+encore chez GitHub, ou à laquelle il y manque des commits, demande d'abord *Faire un push de la branche* : rien n'est envoyé tout
+seul. Des commits que seul GitHub possède demandent d'abord un pull. Sur la branche par défaut, le volet demande une branche à part, et depuis un fork la pull request va au dépôt d'origine du
+fork. Cela passe par `gh`, le programme en ligne de commande de GitHub, avec sa propre connexion (`gh auth login`). Sans lui, le
+volet fait le push de la branche et ouvre la page de GitHub pour la pull request. Avec un autre serveur que github.com, tout
+fonctionne sauf la pull request.
 
 Le volet utilise le git installé sur l'ordinateur et le dit quand il n'y en a pas. Les réglages et les hooks d'un dépôt
 peuvent nommer des programmes, et un dossier venu de quelqu'un d'autre peut les apporter. Le volet n'en lance aucun avant

@@ -135,6 +135,16 @@ nennen den angezeigten Zweig. Zweige liegen in `branches/`
 des Ordners, nicht in git; die Kommandozeile und MCP haben dieselben Funktionen (`branch_create` und die anderen), und
 ein KI-Agent kann auf einem eigenen Zweig gehalten werden (`OPENECRAFT_MCP_BRANCH`).
 
+*Projektänderungen übernehmen* bringt am angezeigten Zweig als ein Rückgängig-Schritt des Zweigs hinein, was das Projekt seitdem
+geändert hat. Wo beide denselben Wert geändert haben, listet es die Dateien wie das Zusammenführen; wählen Sie je Datei eine Seite,
+dann *Mit diesen Seiten übernehmen*. Der Zweig geht danach vom Projekt aus, wie es jetzt ist: *Änderungen prüfen* zeigt nur seine
+eigenen Änderungen, und was entschieden ist, fragt weder die nächste Übernahme noch das Zusammenführen erneut. Das Projekt
+wird übernommen, wie sein Ordner es enthält, ohne das, was ein anderes Programm dort noch nicht gespeichert hat. Ein Zweig, der
+schon zusammengeführt wurde, übernimmt keine Projektänderungen, weil seine Arbeit sonst verloren ginge, wenn das Zusammenführen
+rückgängig gemacht wird: Erzeugen Sie einen neuen Zweig, oder machen Sie zuerst das Zusammenführen rückgängig.
+Das reicht nicht, wenn das Projekt selbst einen Wert geändert hat, den auch der Zweig geändert hat: Erzeugen Sie dann einen neuen
+Zweig.
+
 **Ein Zweig eines Arbeitsabschnitts** gibt einen Teil des Projekts an eine Person: Wählen Sie den Abschnitt neben dem Namen des
 neuen Zweigs (*Ganzes Projekt* beschränkt nichts). Der Zweig darf nur diesen Abschnitt ändern, und das Projekt lässt den
 Abschnitt, wie er ist, bis der Zweig zusammengeführt ist; beide lehnen jede andere Änderung mit dem Grund ab.
@@ -150,11 +160,15 @@ Abschnitt, wie er ist, bis der Zweig zusammengeführt ist; beide lehnen jede and
   schreibgeschützt, und die Seite und ihre *Eigenschaften* nennen den Abschnitt, im Projekt auch den Zweig, der ihn hält. Auf
   einer solchen Seite bleiben die Texte eines Betriebsmittels, das sich noch ändern darf, in *Eigenschaften* bearbeitbar; auf
   einer Seite ohne Markierung nennen *Eigenschaften* das Betriebsmittel, das bleiben muss.
+- **Änderungen des Projekts seitdem** erreichen den Zweig mit *Projektänderungen übernehmen*: Was außerhalb des Abschnitts liegt,
+  wird übernommen, wie es ist, was darin liegt, wird zusammengeführt. Der Zweig behält seine Objekte und die, die er erzeugt hat.
+  Was das Projekt dem Abschnitt inzwischen hinzugefügt hat, bleibt auf dem Zweig schreibgeschützt, weil das Projekt es nicht
+  hält, und neue Objekte folgen dem Filter, wie das Projekt ihn jetzt hat.
 - **Kennzeichen und Nummern:** Automatische Kennzeichen zählen vom Projekt weiter, wie es beim Erzeugen des Zweigs war. Hat das
-  Projekt inzwischen einem eigenen Betriebsmittel dasselbe Kennzeichen gegeben, nennt es das Zusammenführen: Benennen Sie eines
+  Projekt inzwischen einem eigenen Betriebsmittel dasselbe Kennzeichen gegeben, nennen es das Zusammenführen und *Projektänderungen übernehmen*: Benennen Sie eines
   der beiden um.
 - **Daten des ganzen Projekts** (Artikel, Formulare, Einstellungen, Schaltschrankaufbau, Kommentare) werden auf dem Zweig
-  abgelehnt: Nehmen Sie einen neuen Artikel ins Projekt auf, bevor Sie den Zweig erzeugen. Auswertungsseiten folgen nach dem
+  abgelehnt: Nehmen Sie einen neuen Artikel ins Projekt auf und übernehmen Sie dann die Projektänderungen. Auswertungsseiten folgen nach dem
   Zusammenführen wieder.
 - **Zwei Zweige** können keine Abschnitte halten, die ein Objekt gemeinsam haben. Ein Zweig des ganzen Projekts darf einen
   gehaltenen Abschnitt ändern, führt eine solche Änderung aber erst zusammen, wenn der Abschnitt zurückgegeben ist.
@@ -178,6 +192,17 @@ und *Nachher* und klicken Sie auf *Vergleichen*. Die Liste nennt die Seiten, die
 eines Geräts oder eines Schriftfelds, und die neuen und die entfernten. Ein Klick auf eine zeigt sie vorher und nachher
 nebeneinander: Das Mausrad zoomt, und Ziehen verschiebt beide Bilder gemeinsam. Verglichen werden die beiden Zustände, wie
 sie committet wurden; nicht committete Änderungen sind nicht dabei. *Abbrechen* beendet einen langen Vergleich.
+
+*Verlauf* im Fenster listet die Änderungen einer Seite oder eines Betriebsmittels auf, die neueste zuerst, mit Zeit und Autor,
+unter dem Commit, der sie gebracht hat: die des im Editor gewählten Betriebsmittels, sonst der dort gezeigten Seite. *Auswahl
+übernehmen* wechselt zu dem, was jetzt gewählt ist, und *Wählen* bietet jede Seite und jedes Betriebsmittel an, auch die
+seither entfernten. Zu einem Betriebsmittel gehören die Änderungen an seinen Daten, seinem Namen und allen seinen Funktionen,
+auf welcher Seite und unter welchem Kennzeichen auch immer. Ein Klick auf einen Commit öffnet *Seitenbilder* mit ihm und dem
+Commit davor. Eine nicht committete Änderung steht unter *Noch in keinem Commit*. Die Liste kommt aus dem Ordner `history/` des
+Projekts: Was gezeichnet wurde, bevor der Ordner einen hatte, oder was eine Bereinigung entfernt hat, fehlt darin, und eine
+Änderung an einer Tabelle des Projekts (Kabel, Klemmenleisten, SPS-Karten, Schaltschrankaufbau) steht nicht beim Betriebsmittel.
+In einem Klon ohne alle Commits sagt das Fenster, wo es den Commit nicht bestimmen kann; geholt wird nichts. Ohne
+git-Repository werden die Änderungen ohne Commits aufgelistet.
 
 *Repository einrichten* im Fenster (oder *Git einrichten* neben *Git*, das es anzeigt) legt im Ordner des Projekts ein
 Repository an, wo keines ist, und registriert darin, was OpenECraft braucht: den Merge-Treiber, lange Pfade unter Windows,
@@ -241,6 +266,24 @@ löscht den Ordner und behält den Zweig und wird abgelehnt, solange der Ordner 
 geschriebene Bearbeitungen oder von git ignorierte Dateien hat oder ein Programm das Projekt dort geöffnet hat.
 Ein geteiltes Projekt hat keine Sperre: Ob ein anderes Programm dort eines geöffnet hat, lässt sich nicht feststellen; schließen
 Sie es dort zuerst.
+
+*Git-Repository klonen…* unter *Datei › Projekt öffnen* (nur Desktop) holt das Projekt eines Repositorys auf diesen Computer: Geben
+Sie seine Adresse an, den Ordner, in den es kommt, und, wenn Sie möchten, einen anderen Namen für den neuen Ordner. Die Adresse
+beginnt mit `https://` oder `ssh://` oder lautet `user@server:path`; eine mit Passwort wird abgelehnt, denn git meldet sich an wie
+sonst auch. In einen schon vorhandenen Ordner wird nie geschrieben, und ein Klon, der fehlschlägt oder den Sie mit *Abbrechen*
+beenden, hinterlässt nichts. Das Projekt im Klon wird geöffnet, auch eines in einem Unterordner; bei mehreren wählen Sie, und ohne
+Projekt bleibt der Ordner, wie er ist. Nichts, was das Repository mitbringt, wird ausgeführt, und Submodule werden nicht geholt.
+Das Fenster Git bietet danach *Repository einrichten* an, denn Merge-Treiber und Hooks gehören zu jedem Computer.
+
+*Pull Request bei GitHub* im Fenster (oder *Pull Request* neben *Git*) zeigt den offenen Pull Request des Zweigs mit seinen
+Prüfungen und der Liste der geänderten Seiten, die der GitHub-Workflow des Projekts schreibt, mit Links zu GitHub. Gibt es keinen,
+geben Sie einen Titel, einen Text und den Zweig an, in den zusammengeführt wird, und *Pull Request erstellen* erstellt ihn. Ein
+Zweig, der noch nicht bei GitHub ist oder dem dort Commits fehlen, braucht zuerst *Zweig pushen*: Von selbst wird nichts gesendet.
+Commits, die nur GitHub hat, brauchen zuerst einen Pull.
+Auf dem Standardzweig verlangt das Fenster einen eigenen Zweig, und aus einem Fork geht der Pull Request an das Repository, aus dem
+der Fork entstand. Dafür dient `gh`, das Kommandozeilenprogramm von GitHub, mit seiner eigenen Anmeldung (`gh auth login`). Ohne es
+pusht das Fenster den Zweig und öffnet die Seite von GitHub für den Pull Request. Bei einem anderen Server als github.com geht alles
+außer dem Pull Request.
 
 Das Fenster verwendet das auf dem Computer installierte git und sagt es, wenn keines da ist. Die Einstellungen und Hooks
 eines Repositorys können Programme nennen, und ein Ordner von jemand anderem kann sie mitbringen. Das Fenster startet
