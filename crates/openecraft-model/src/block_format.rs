@@ -721,6 +721,16 @@ pub fn parts(prj: &Project, obj: &Object, key: &str) -> Option<format_lang::Rich
     }
 }
 
+/// An element a link leads to, as `props::parts::target` finds it again; `None`: it has no place on a page.
+fn link_element(node: &Node) -> Option<String> {
+    match node {
+        Node::Object(Object::Page(id)) => Some(format!("page:{id}")),
+        Node::Object(Object::Function(id)) | Node::Pin { symbol: id, .. } => Some(format!("function:{id}")),
+        Node::Object(Object::Device(tag)) | Node::PartReference { device: tag, .. } => Some(format!("device:{tag}")),
+        Node::Object(_) => None,
+    }
+}
+
 /// The values of the rows an analysis gives ([`Object::Derived`]); a report run passes them in.
 pub trait Derived {
     /// The value of the property `name`, one of [`DerivedKind::names`], of the row `row`; none when the run has no such row.
@@ -1100,7 +1110,7 @@ impl Resolve for Reader<'_> {
     }
 
     fn reference(&mut self, at: Elem) -> Option<String> {
-        self.nodes.get(at.0 as usize).and_then(crate::props::parts::element)
+        self.nodes.get(at.0 as usize).and_then(link_element)
     }
 
     fn replacement(&mut self, table: &str, key: &str) -> Result<Option<String>, ResolveError> {

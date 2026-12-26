@@ -5,7 +5,6 @@
 use super::*;
 use crate::draw::Draw;
 use crate::format_lang::{Align, Link, Rich, Run};
-use crate::schema::path;
 use crate::symbols::Anchor;
 use crate::text::{drawn_width, TextStyle};
 use crate::text_height::{em, COURIER_NEW_CAP};
@@ -180,7 +179,7 @@ pub fn targets(prj: &Project, rich: &Rich) -> Vec<(String, (usize, u64))> {
     out
 }
 
-/// The page a link to an element leads to, with the symbol there (0: only the page is known).
+/// The page a link to an element ([`crate::block_format`] writes it down) leads to, with the symbol there (0: only the page is known).
 pub fn target(prj: &Project, element: &str) -> Option<(usize, u64)> {
     let (kind, key) = element.split_once(':')?;
     let symbol = |id: u64| properties::find_symbol(prj, id).map(|(page, _)| (page, id));
@@ -192,17 +191,6 @@ pub fn target(prj: &Project, element: &str) -> Option<(usize, u64)> {
             placed.iter().find(|s| crate::placements::draws_main(prj, s)).or(placed.first()).and_then(|s| symbol(s.id))
         }
         _ => None,
-    }
-}
-
-/// An element of a format as [`target`] reads it; `None`: it has no place on a page.
-pub fn element(node: &path::Node) -> Option<String> {
-    use properties::Object;
-    match node {
-        path::Node::Object(Object::Page(id)) => Some(format!("page:{id}")),
-        path::Node::Object(Object::Function(id)) | path::Node::Pin { symbol: id, .. } => Some(format!("function:{id}")),
-        path::Node::Object(Object::Device(tag)) | path::Node::PartReference { device: tag, .. } => Some(format!("device:{tag}")),
-        path::Node::Object(_) => None,
     }
 }
 
