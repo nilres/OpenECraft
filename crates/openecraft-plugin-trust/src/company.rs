@@ -74,7 +74,10 @@ impl Company {
     }
 
     fn parse(text: &str, folder: &Path) -> Result<Company, String> {
-        let kept: Kept = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|e| e.to_string())?;
+        let text = text.trim_start_matches('\u{feff}');
+        // A list would be taken for the fields in their order.
+        serde_json::from_str::<serde_json::Map<String, serde_json::Value>>(text).map_err(|e| e.to_string())?;
+        let kept: Kept = serde_json::from_str(text).map_err(|e| e.to_string())?;
         let mut plugins: Vec<Chosen> = Vec::new();
         for mut p in kept.plugins {
             if !is_snake_case(&p.id) {
