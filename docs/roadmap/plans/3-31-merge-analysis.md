@@ -99,6 +99,9 @@ belongs to [3.29](../phase-3-project-file.md#3-29).
   before it, and then lists such a clash as left. A typed clash is joined by that save too. PR 4 runs the check earlier.
 - A protected device of either side whose joined id it has keeps the clash: taking the other device away from it counts as
   removing a function. The protection has to go on its branch before the merge.
+- What names a device or cable by its text (the symbols of a cable, the source and target of a cable, the owner and the
+  drive of a device, a place of the field) follows an incoming object where the incoming side alone wrote the text.
+  Further designations and patterns of tags are free text and stay.
 - Two objects that both sides made under one id (a project without working copies) are not told apart by `merge_renumber`.
 - An object is compared within one file: a symbol that one side moved and whose property values the other side changed
   is not listed.

@@ -73,6 +73,30 @@ fn a_contactor_of_both_branches_becomes_two_in_one_undo_step() {
 }
 
 #[test]
+fn a_later_merge_beside_the_project_and_several_bases_are_told_apart() {
+    let Some(repo) = Repo::new("merge-renumber-later") else { return };
+    repo.branch("a", 1, |s| place(s, 0, 300.0, None));
+    repo.branch("b", 2, |s| place(s, 1, 300.0, None));
+    merge(&repo, "a", "b");
+    repo.git(&["commit", "-q", "-m", "merge"]);
+    let sides = [repo.git(&["rev-parse", "a~1"]), repo.git(&["rev-parse", "b"])];
+    // A merge that brought a file beside the project alone.
+    repo.git(&["checkout", "-q", "-b", "notes"]);
+    std::fs::write(repo.dir.join("notes.txt"), "notes").unwrap();
+    repo.git(&["add", "-A"]);
+    repo.git(&["commit", "-q", "-m", "notes"]);
+    repo.git(&["checkout", "-q", "a"]);
+    repo.git(&["merge", "-q", "--no-ff", "-m", "notes", "notes"]);
+    repo.work(|s| {
+        let out = run(s, "merge_renumber", json!({ "dry_run": true })).unwrap();
+        assert_eq!([&out["ours"], &out["theirs"]], [&json!(sides[0]), &json!(sides[1])], "{out}");
+        assert_eq!((out["changed"].as_array().unwrap().len(), &out["note"]), (1, &Value::Null), "{out}");
+    });
+    assert_eq!(several_bases(&["1".to_string()]), None);
+    assert!(several_bases(&["1".to_string(), "2".to_string()]).unwrap().contains('1'));
+}
+
+#[test]
 fn a_typed_tag_page_numbers_and_joined_devices_are_left_with_the_reason() {
     let Some(repo) = Repo::new("merge-renumber-typed") else { return };
     let add_page = |s: &mut Session| _ = run(s, "add_page", json!({ "name": "9" })).unwrap();
