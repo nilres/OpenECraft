@@ -435,3 +435,23 @@ fn changes_a_clean_up_of_the_history_dropped_are_named() {
     assert_eq!(sources(&plan), [(page.as_str(), Source::Backup, Some(false))]);
     assert!(named(&plan), "{:?}", plan.notes);
 }
+
+/// `backup.oecz` is in no commit: it stays when git switches to a branch without its last changes.
+#[test]
+fn a_backup_with_changes_the_history_of_the_folder_lacks_is_told() {
+    let mut plant = Plant::new();
+    // The history has a change before the first save, which takes the backup.
+    let (object, before) = (plant.prj.pages[1].id, plant.prj.pages[1].name.clone());
+    let op = TypedOp::SetProp { object, page: PROJECT, prop: PropRef::PageName, before: Value::Text(before), after: Value::Text("Theirs".into()) };
+    let txn = Txn::new(ClientId(1), Origin::Editor, "edit", 0, vec![Op::Typed(op)]);
+    journal_history::keep(&*plant.fs, plant.dir(), &[Line::at(9, 1, "a1b2", &txn, 1_796_256_000_009)]).unwrap();
+    plant.rename(0, "First", false);
+    plant.write(&plant.page_file(0), DAMAGED);
+    let told = |plan: &Plan| plan.notes.iter().any(|n| n.contains("another git branch"));
+    assert!(!told(&plant.plan().unwrap()));
+    let history = plant.dir().join(journal_history::DIR);
+    for file in plant.fs.files().into_iter().filter(|file| file.starts_with(&history)) {
+        plant.fs.remove_file(&file).unwrap();
+    }
+    assert!(told(&plant.plan().unwrap()));
+}
