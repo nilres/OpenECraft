@@ -338,10 +338,10 @@ pub fn sync_changes(before: &Project, after: &Project) -> Result<Value, String> 
 pub fn moved(before: &Project, after: &Project) -> Vec<Moved> {
     let (was, is) = (Before::of(before), drawn(after));
     let user = |i: usize| after.pages.get(i).map_or_else(|| after.report_blocks[i - after.pages.len()].name.clone(), |p| p.name.clone());
-    let mut out: BTreeMap<(&str, &str, &Option<String>, &Option<String>), Vec<String>> = BTreeMap::new();
+    let mut out = BTreeMap::<_, Vec<String>>::new();
     for (i, (was, is)) in was.users.iter().zip(&is).enumerate() {
         for (b, a) in was.iter().zip(is).filter(|(b, a)| b.key == a.key && b.standard != a.standard) {
-            out.entry((a.kind, &a.key, &b.standard, &a.standard)).or_default().push(user(i));
+            out.entry((a.kind, a.key.as_str(), &b.standard, &a.standard)).or_default().push(user(i));
         }
     }
     let mut out: Vec<Moved> = out.into_iter().map(|((kind, key, from, to), used_by)| Moved { kind: kind.into(), key: key.into(), from: from.clone(), to: to.clone(), used_by }).collect();
