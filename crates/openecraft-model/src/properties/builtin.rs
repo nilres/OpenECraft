@@ -631,7 +631,6 @@ pub(super) const ROWS: &[Row] = &[
     r("function.drive", tr_const!("Drive"), Function, Plc, Text, "").idx(crate::model::plc_hw::MAX_DRIVES),
     r("function.drive_device_type", tr_const!("Drive: device type"), Function, Plc, Text, "").or("part.drive_device_type"),
     r("part.drive_device_type", tr_const!("Drive: device type"), Part, Plc, Text, "").ro(),
-    // The I/O points of a PLC card (#1813).
     r("function.io_address", tr_const!("I/O point address"), Function, General, Text, "").idx(128).ro(),
     r("function.io_description", tr_const!("I/O point description"), Function, General, MultiLine, "").idx(128).ro(),
     r("function.io_location", tr_const!("I/O point location"), Function, General, Text, "").idx(128).ro(),
