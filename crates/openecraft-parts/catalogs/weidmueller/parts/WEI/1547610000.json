@@ -25,7 +25,7 @@
     "voltage": "800 V",
     "current": "24 A",
     "power": "",
-    "tech_data": "Terminal type: Feed-through\nCross-section: 2.5 mm²\nLevels: 2\nClamping points per level: 2\nEnd bracket: WEI.1061200000",
+    "tech_data": "Terminal type: Feed-through\nCross-section: 2.5 mm²\nLevels: 2\nClamping points per level: 2\nJumper: WEI.1527690000\nEnd bracket: WEI.1061200000",
     "certificates": "",
     "datasheet": "https://eshop.weidmueller.com/en/p/1547610000",
     "width": 5.1,
