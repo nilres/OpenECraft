@@ -1213,8 +1213,6 @@ fn the_findings_of_the_last_merge_are_a_message() {
     assert!(app.jobs.is_empty());
 }
 
-}
-
 /// Jobs on threads that start late.
 fn late() -> openecraft_jobs::Runner {
     let start = |work: Box<dyn FnOnce() + Send>| {
@@ -1385,10 +1383,6 @@ fn storing_the_state_of_the_app_waits_for_no_fold() {
     assert_eq!(page_on_disk(&file), "Beside");
     drop(app);
     let _ = std::fs::remove_dir_all(&dir);
-}
-
-}
-
 }
 
 /// A journal that cannot be written: one message, and the status bar as long as it lasts.
