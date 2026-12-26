@@ -159,15 +159,15 @@ fn an_archive_is_refused_only_when_its_signature_does_not_match_its_files() {
     assert_eq!(trust.archive(&zipped(&tmp.0)), Ok(Signature::Trusted(test_key(1).public().text())));
     assert_eq!(Trust::default().archive(&zipped(&tmp.0)), Ok(Signature::Unknown(test_key(1).public().text())));
 
-    let refused = |change: &dyn Fn(&mut Vec<(String, Vec<u8>)>)| {
+    let refused = |change: &dyn Fn(&mut ArchiveFiles)| {
         let mut archive = zipped(&tmp.0);
-        change(&mut archive.files);
+        change(&mut archive);
         trust.archive(&archive).is_err()
     };
     assert!(!refused(&|_| {}));
-    assert!(refused(&|f| f[2].1 = b"two".to_vec()), "changed");
-    assert!(refused(&|f| f.push(("new.txt".into(), Vec::new()))), "added");
-    assert!(refused(&|f| drop(f.pop())), "removed");
-    assert!(refused(&|f| f.push(f[2].clone())), "a name twice: another reader may take the other file");
-    assert!(refused(&|f| f[0].1 = b"{}".to_vec()), "a broken signature is no missing one");
+    assert!(refused(&|a| a.files[2].1 = b"two".to_vec()), "changed");
+    assert!(refused(&|a| a.files.push(("new.txt".into(), Vec::new()))), "added");
+    assert!(refused(&|a| drop(a.files.pop())), "removed");
+    assert!(refused(&|a| a.files.push(a.files[2].clone())), "a name twice: another reader may take the other file");
+    assert!(refused(&|a| a.files[0].1 = b"{}".to_vec()), "a broken signature is no missing one");
 }

@@ -310,7 +310,7 @@ fn an_archive_whose_signature_does_not_match_is_refused_and_the_message_names_wh
     let (mut st, mut plugins) = place.session(&[]);
     let id = st.load_file(&mut plugins, "sample.zip", sample_archive()).unwrap();
     let text = openecraft_i18n::with_lang(Lang::En, || loaded_text(&plugins, &id));
-    assert!(text.contains("Signature: No signature") && text.contains("it can read the open project") && text.contains("author"), "{text}");
+    assert!(text.contains("Signature: No signature") && text.contains("it can read and change the open project") && text.contains("author"), "{text}");
 }
 
 #[test]

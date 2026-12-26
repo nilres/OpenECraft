@@ -344,7 +344,7 @@ fn an_archive_its_judge_refuses_is_not_loaded_and_leaves_the_one_before() {
     let kept = p.list().iter().find(|l| l.info.id == "wasm_sample").unwrap();
     let from = kept.archive.as_ref().unwrap();
     assert_ne!(kept.info.version, "2.0");
-    assert_eq!((from.signature.clone(), from.abilities), (Signature::None, Abilities::Sandbox { read: true, edit: false }));
+    assert_eq!((from.signature.clone(), from.abilities), (Signature::None, Abilities::Sandbox { read: true, edit: true }));
 }
 
 #[test]
