@@ -13,7 +13,7 @@ use super::{check_versions, client_clash, format_of, merge_files_recorded, Chang
 use crate::model::names::{Kind as Named, ObjectName, Texts};
 use crate::model::structure::Structures;
 use crate::model::FileFormat;
-use crate::storage::{index_fields, Files, INDEX_EXT};
+use crate::storage::{Files, Index, INDEX_EXT};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -97,7 +97,7 @@ pub(crate) type Tags = BTreeMap<(Named, u64), String>;
 /// written before the index held them. `removed`: also the names only one side of an earlier merge had, or the
 /// merge of these sides keeps for what refers to them ([`ObjectName::removed`]).
 pub(crate) fn tags_of(index: &str, files: &Files, removed: bool) -> Tags {
-    let names = files.get(index).and_then(|bytes| index_fields(bytes).ok()).and_then(|fields| serde_json::from_str::<Vec<ObjectName>>(fields.get("names")?.get()).ok()).unwrap_or_default();
+    let names = files.get(index).and_then(|bytes| serde_json::from_slice::<Index>(bytes).ok()).map(|index| index.project).and_then(|fields| serde_json::from_str::<Vec<ObjectName>>(fields.get("names")?.get()).ok()).unwrap_or_default();
     let structures: Structures = files.get(STRUCTURES).and_then(|bytes| serde_json::from_slice(bytes).ok()).unwrap_or_default();
     let texts = Texts::of(&structures);
     names.into_iter().filter(|name| removed || !name.removed).map(|name| ((name.kind, name.id), name.tag(&texts))).collect()
