@@ -135,11 +135,15 @@ fn the_history_of_a_solo_session_never_refuses_an_undo() {
 }
 
 #[test]
-fn a_rebase_or_replace_forgets_the_writers() {
+fn a_rebase_moves_the_writers_into_the_steps_and_a_replace_forgets_them() {
     let mut e = Engine::new(project());
     e.apply(rename(&e, A, 1, "A")).unwrap();
     e.apply(rename(&e, B, 1, "B")).unwrap();
+    let conflicts = e.undo_conflicts(A);
     e.rebase(A, Origin::Editor, 0, Clone::clone);
+    assert!(!e.writers.shared());
+    assert_eq!(e.undo_conflicts(A), conflicts);
+    e.replace(A, Origin::Editor, "replace_project", 0, project());
     assert!(e.undo_conflicts(A).is_empty());
 }
 
@@ -242,6 +246,29 @@ fn undo_the_rest_takes_back_what_the_others_left_and_redo_does_it_again() {
     assert_eq!((e.undo_steps(A), e.redo_steps(A)), (0, 1));
     assert!(e.redo(A, 0).unwrap().is_some());
     assert_eq!((name(&e, 1), name(&e, 2)), ("A1", "B"));
+}
+
+/// A step of `client` that gives page `page` the number `name` automatically.
+fn number(e: &Engine, client: ClientId, page: usize, name: &str) -> Txn {
+    let mut after = e.project().clone();
+    after.give_page_number(page, name.into());
+    let ops = crate::engine::diff(e.project(), &after);
+    assert!(ops.iter().any(TypedOp::is_mark));
+    Txn::new(client, Origin::Editor, "number", 0, ops.into_iter().map(Op::Typed).collect())
+}
+
+#[test]
+fn two_clients_that_number_a_page_meet_in_its_name_and_never_in_a_counter() {
+    let mut e = Engine::new(project());
+    e.apply(number(&e, A, 0, "7")).unwrap();
+    e.apply(number(&e, B, 0, "8")).unwrap();
+    assert_eq!(e.undo_conflicts(A), vec![Conflict { target: Target::Object(1), prop: Some(PropRef::PageName), by: B, who: None }]);
+    // Only the mark is left of the step: nothing to take back.
+    assert!(!e.can_undo_rest(A) && e.undo_rest(A, 0).is_err());
+    assert!(e.undo(B, 0).unwrap().is_some());
+    assert!(e.undo(A, 0).unwrap().is_some());
+    assert_eq!(name(&e, 1), "1");
+    assert!(e.project().numbering.is_empty());
 }
 
 #[test]
