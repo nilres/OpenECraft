@@ -585,7 +585,7 @@ impl App {
         });
         if let Some(delete) = answer {
             self.confirm_delete_page = None;
-            if delete && self.session.may_delete_page(page, self.page_held_by_other(page)) {
+            if delete && self.session.may_delete_page(page, self.page_kept(page)) {
                 self.delete_page(ctx, page);
             }
         }
@@ -623,6 +623,10 @@ impl App {
                     }
                     if icons::text_button(ui, Icon::Download, tr("Export Excel")).clicked() {
                         export_xlsx = Some(kind);
+                    }
+                    if openecraft_core::working_sections::all(&self.session.prj).next().is_some() {
+                        ui.label(tr("Working section")).on_hover_text(tr("The CSV and Excel files hold only the rows of this working section"));
+                        super::files::section_combo(ui, &self.session.prj, &mut self.report_section);
                     }
                     if icons::text_button(ui, Icon::FileNew, tr("Insert as report page")).clicked() {
                         add_page = Some(kind);
@@ -692,8 +696,7 @@ impl App {
             self.probe_bom_line(index);
         }
         if let Some(kind) = export_xlsx {
-            self.session.analysis_now(&self.plugins);
-            if let Some(t) = self.session.analysis.report(&self.session.prj, kind) {
+            if let Some(t) = self.report_to_export(ctx, kind) {
                 let title = self.report_title(kind);
                 let bytes = openecraft_core::xlsx::write(&[(title.clone(), t.sheet_rows())]);
                 let name = format!("{}.xlsx", title.replace(' ', "_").to_lowercase());
@@ -701,8 +704,7 @@ impl App {
             }
         }
         if let Some(kind) = export {
-            self.session.analysis_now(&self.plugins);
-            if let Some(t) = self.session.analysis.report(&self.session.prj, kind) {
+            if let Some(t) = self.report_to_export(ctx, kind) {
                 let csv = t.to_csv_bom();
                 let name = format!("{}.csv", self.report_title(kind).replace(' ', "_").to_lowercase());
                 self.export(ctx, name, ("CSV", "csv"), csv);
@@ -710,6 +712,21 @@ impl App {
         }
         if let Some(kind) = add_page {
             self.add_page(PageKind::Report(kind));
+        }
+    }
+
+    /// The table of a report for a file, limited to the working section chosen.
+    pub(super) fn report_to_export(&mut self, ctx: &egui::Context, kind: ReportId) -> Option<std::sync::Arc<openecraft_core::table::Table>> {
+        self.session.analysis_now(&self.plugins);
+        let (prj, an) = (&self.session.prj, &self.session.analysis);
+        // A section deleted meanwhile is shown as the entire project.
+        let Ok(section) = openecraft_core::working_sections::find(prj, &self.report_section) else { return an.report(prj, kind) };
+        match openecraft_core::working_sections::limited_report(prj, an, &self.plugins.reports_of(prj), kind, section) {
+            Ok(t) => Some(std::sync::Arc::new(t)),
+            Err(e) => {
+                self.notify_error(ctx, tr_fmt!("Export failed: {}", e));
+                None
+            }
         }
     }
 
@@ -916,6 +933,7 @@ impl App {
             let sections = (!self.session.prj.sections.is_empty()).then(|| (self.section_choices(), openecraft_core::sections::of_page(&self.session.prj, pi)));
             // The same rule as the Grid size menu and `set_page --grid`.
             let grid_editable = self.page_editable();
+            let read_only = self.page_read_only(pi);
             let prj = &self.session.prj;
             let page = PageAt::of(prj, pi);
             let real = &prj.pages[pi];
@@ -928,6 +946,9 @@ impl App {
             let page_title = structure::page_full_name(pg);
             egui::ScrollArea::vertical().id_salt("page_properties").auto_shrink([false, false]).show(ui, |ui| {
                 openecraft_ui::ui_kit::identity_header(ui, Icon::PageProperties, &page_title, &pg.kind.label(), None, |_| {});
+                if let Some(why) = &read_only {
+                    super::properties_panel::lock_note(ui, why);
+                }
                 ui.add_space(6.0);
                 openecraft_ui::ui_kit::card(ui, |ui| {
                     egui::Grid::new("pgprops").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
