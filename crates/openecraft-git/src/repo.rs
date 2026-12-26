@@ -215,7 +215,7 @@ pub fn git(dir: &Path, args: &[&str], input: Option<Vec<u8>>) -> Result<Vec<u8>,
 /// The paths (git pathspecs, below the folder of the manifest or index `entry`, named as git
 /// keeps it) that the project reader needs of a revision: the entry and the folders of the
 /// project. Other files of the folder (other projects, exports) are not listed.
-pub(crate) fn project_paths(entry: &str) -> Vec<String> {
+pub fn project_paths(entry: &str) -> Vec<String> {
     let folders: &[&str] = if layout::is_manifest(Path::new(entry)) { &["project.json", "pages", "data", "library", "documents", "models"] } else { &["pages", "data", "files"] };
     std::iter::once(entry.to_string()).chain(folders.iter().map(|f| f.to_string())).collect()
 }
