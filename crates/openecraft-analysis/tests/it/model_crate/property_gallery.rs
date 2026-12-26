@@ -1,7 +1,7 @@
 //! The premade properties of the gallery.
 use openecraft_core::block_format;
 use openecraft_core::model::Project;
-use openecraft_core::properties::{self, get, Object};
+use openecraft_core::properties::{self, get};
 use openecraft_core::property_gallery::{add, entry, preview, ENTRIES};
 
 fn station() -> Project {
@@ -50,5 +50,5 @@ fn a_filter_finds_an_entry_by_its_name_and_description() {
     assert_eq!(found("").len(), ENTRIES.len());
     assert_eq!(found("Channel list"), ["plc_channel_list"]);
     assert_eq!(found("contacts"), ["device_function_list"]);
-    assert!(matches!(preview(&Project::default(), entry("plc_io_list").unwrap()), None::<(Object, String)>));
+    assert!(preview(&Project::default(), entry("plc_io_list").unwrap()).is_none());
 }
