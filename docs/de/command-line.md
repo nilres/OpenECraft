@@ -272,7 +272,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Nummer, die nicht zum Schema ihrer Art passt, die ein anderes Element der Art (bei einer
   Funktionsdefinition auch ein mitgeliefertes) hat oder deren Segment der Anschlusspunkte
   von den Anschlusspunkten des Elements abweicht, wird abgelehnt, und die Prüfung
-    `item_numbers` meldet eine solche Nummer, die von Hand in die Dateien geschrieben wurde.
+  `item_numbers` meldet eine solche Nummer, die von Hand in die Dateien geschrieben wurde.
   Ein Projekt kann für die Nummern seiner Symbole oder Funktionsdefinitionen ein eigenes
   Schema haben, ebenso eine seiner Normen:
   `set_numbering_scheme --kind symbol --segments '[{"key":"plant","name":"Plant"},{"key":"points"},{"key":"symbol"}]'`

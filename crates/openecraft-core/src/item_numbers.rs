@@ -255,7 +255,5 @@ pub fn problems(schemes: &[ItemScheme], items: &[Stored]) -> Vec<Issue> {
     out
 }
 
-
-
 #[cfg(test)]
 mod tests;

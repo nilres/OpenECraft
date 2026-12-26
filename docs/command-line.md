@@ -250,7 +250,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (an empty `--number` takes it back), `list_item_numbers` lists them. A number that does
   not fit the scheme of its kind, that another item of the kind (or, for a function
   definition, a shipped one) has, or whose connection points segment differs from the
-    item's connection points is refused, and the check `item_numbers` reports such a number
+  item's connection points is refused, and the check `item_numbers` reports such a number
   written into the files by hand. A project can have a scheme of its own for the numbers of
   its symbols or function definitions, as can a standard of it:
   `set_numbering_scheme --kind symbol --segments '[{"key":"plant","name":"Plant"},{"key":"points"},{"key":"symbol"}]'`

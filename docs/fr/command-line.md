@@ -272,7 +272,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   correspond pas au schéma de son type, qu'un autre élément du type (ou, pour une
   définition de fonction, un élément livré) possède, ou dont le segment des points de
   connexion diffère des points de connexion de l'élément est refusé, et la vérification
-    `item_numbers` signale un tel numéro écrit à la main dans les fichiers. Un projet peut
+  `item_numbers` signale un tel numéro écrit à la main dans les fichiers. Un projet peut
   avoir son propre schéma pour les numéros de ses symboles ou définitions de fonction, de
   même qu'une de ses normes :
   `set_numbering_scheme --kind symbol --segments '[{"key":"plant","name":"Plant"},{"key":"points"},{"key":"symbol"}]'`
