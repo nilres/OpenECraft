@@ -516,12 +516,6 @@ const HELD_RETRY: Duration = Duration::from_millis(50);
 /// The segments one write skips at most because they exist (a safety net).
 const MAX_SKIPS: u32 = 100;
 
-/// An error of a file another program holds for a moment (a virus scanner, a sync client):
-/// the file was not opened, so nothing was written. Windows: a sharing or lock violation.
-pub fn held(e: &io::Error) -> bool {
-    matches!(e.kind(), io::ErrorKind::PermissionDenied | io::ErrorKind::ResourceBusy) || (cfg!(windows) && matches!(e.raw_os_error(), Some(32 | 33)))
-}
-
 impl Writer {
     fn push(&mut self, seq: u64, date: &str, json: String) {
         if date > self.day.as_str() {
@@ -579,7 +573,7 @@ impl Writer {
                     self.shift();
                 }
                 Err(e) => {
-                    let held = held(&e);
+                    let held = fsys::held(&e);
                     if self.started.contains(&segment) && !held {
                         self.shift();
                     }

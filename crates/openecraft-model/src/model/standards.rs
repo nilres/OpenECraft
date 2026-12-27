@@ -11,10 +11,9 @@
 //!
 //! Only the kinds of [`HELD`] can be held by a standard yet: each is read through the
 //! standards on every path (lists, lookups, checks), and an edit of General's item refuses
-//! one a standard shadows ([`Project::refuse_shadowed`]). Symbols ([`SHIPPED`]) are resolved
-//! through the list as well, but the standards other than General that draw them are the
-//! ones shipped with the program (`iec`, `nfpa`, `ch`, roadmap 3.32), not libraries of the
-//! project ([`Project::symbol_standard`]). Of the other library kinds
+//! one a standard shadows ([`Project::refuse_shadowed`]). The symbols of a standard are
+//! those the project holds for it, then the ones shipped with the program (`iec`, `nfpa`, `ch`, roadmap 3.32;
+//! [`Project::symbol_standard`]). Of the other library kinds
 //! ([`KINDS`]) those of [`GENERAL_ONLY`] stay General's alone; the rest is not read through the list yet.
 
 use super::forms::{Form, ReportDef, ReportForm, ReportScheme};
@@ -30,6 +29,7 @@ use super::checks::CheckScheme;
 use super::panel::PanelMacro;
 use super::props::Scheme as PropertyScheme;
 use super::revision_index::IndexScheme;
+use super::symlib::{SymbolList, UserSymbol};
 use super::revision_style::RevisionStyle;
 use super::extra::Extra;
 use super::{Page, Project, ReportId, SymbolInst};
@@ -83,10 +83,6 @@ pub const KINDS: [&str; 29] = [
 /// its data, what a person set in this project, and logic; a list of standards must not change them.
 pub const GENERAL_ONLY: [&str; 10] =
     ["part", "function_definition", "property", "rule_set", "dictionary", "page_type", "layer", "view_definition", "segment_definition", "script"];
-
-/// The kinds a project's list resolves whose standards other than General are shipped with
-/// the program, read only: the symbols (`symbols::drawing`).
-pub const SHIPPED: [&str; 1] = ["symbol"];
 
 /// The standards of a project and the items of those other than General.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -151,10 +147,13 @@ impl Standards {
         HELD.contains(&kind)
     }
 
-    /// Whether the keys of `kind` resolve through a list of standards: the kinds of [`HELD`]
-    /// and of [`SHIPPED`].
-    pub fn lists_kind(kind: &str) -> bool {
-        HELD.contains(&kind) || SHIPPED.contains(&kind)
+    /// What decides how the project's symbols are drawn, and nothing else: the list and the pins of the symbols and the
+    /// symbols of the standards.
+    pub fn of_symbols(&self) -> Standards {
+        let libraries = self.libraries.iter().filter(|(_, l)| !l.symbol.is_empty()).map(|(s, l)| (s.clone(), Library { symbol: l.symbol.clone(), ..Default::default() }));
+        let list: Vec<String> = self.list("symbol").into_iter().filter(|s| *s != GENERAL).map(str::to_string).collect();
+        let pins = self.pins.get("symbol").filter(|p| !p.is_empty()).map(|p| ("symbol".to_string(), p.clone()));
+        Standards { order: list, pins: pins.into_iter().collect(), libraries: libraries.collect(), ..Default::default() }
     }
 
     /// The name of a standard as lists and folders hold it: trimmed and in lower case;
@@ -378,6 +377,13 @@ impl Item for ItemScheme {
     }
 }
 
+/// Under a `user:` key, or under the key of a shipped symbol it is drawn in place of.
+impl Item for UserSymbol {
+    fn key(&self) -> Cow<'_, str> {
+        Cow::Borrowed(&self.key)
+    }
+}
+
 impl Item for ComparisonScheme {
     fn key(&self) -> Cow<'_, str> {
         Cow::Borrowed(&self.name)
@@ -449,6 +455,35 @@ impl<T: Item> Items for Vec<T> {
             (None, None) => {}
         }
         Ok(())
+    }
+}
+
+/// The symbols, whose list is shared until it is changed ([`SymbolList::same_snapshot`]).
+impl Items for SymbolList {
+    fn keys(&self) -> Vec<Cow<'_, str>> {
+        Items::keys(&**self)
+    }
+
+    fn has(&self, key: &str) -> bool {
+        Items::has(&**self, key)
+    }
+
+    fn none(&self) -> bool {
+        self.is_empty()
+    }
+
+    fn absorb(&mut self, other: Self) {
+        if !other.is_empty() {
+            Items::absorb(&mut **self, other.to_vec());
+        }
+    }
+
+    fn item(&self, key: &str) -> Result<Option<Value>, String> {
+        Items::item(&**self, key)
+    }
+
+    fn put(&mut self, key: &str, item: Option<Value>) -> Result<(), String> {
+        Items::put(&mut **self, key, item)
     }
 }
 
@@ -654,6 +689,7 @@ held_kinds! {
     "check_scheme" check_scheme: Vec<CheckScheme> = |p| &p.check_settings.schemes;
     "revision_style" revision_style: Vec<RevisionStyle> = |p| &p.revision_marking.styles;
     "revision_index_scheme" revision_index_scheme: Vec<IndexScheme> = |p| &p.revision_marking.index_schemes;
+    "symbol" symbol: SymbolList = |p| &p.symbols;
 }
 
 /// Where a key resolved from.
@@ -728,7 +764,11 @@ impl Project {
     /// is pinned to while that has it, else the first of the kind's list that has it
     /// ([`Standards::list`]). `None` for a key no standard has, and for every kind outside
     /// [`HELD`]: those are General's own fields, which the shelves do not show.
+    /// A key of a shipped symbol resolves as it is drawn ([`Project::symbol_standard`]).
     pub fn resolve(&self, kind: &str, key: &str) -> Option<Resolved<'_>> {
+        if kind == "symbol" && !key.starts_with(crate::symlib::PREFIX) {
+            return self.symbol_standard(key);
+        }
         if self.general_only(kind) {
             return self.general_shelf().has(kind, key).then_some(Resolved { standard: GENERAL, pinned: false });
         }
@@ -768,6 +808,7 @@ impl Project {
             "comparison_scheme" => tr_fmt!("The comparison scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "property_scheme" => tr_fmt!("The property arrangement {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "check_scheme" => tr_fmt!("The check scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
+            "symbol" => tr_fmt!("The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "revision_style" => tr_fmt!("The revision style {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "revision_index_scheme" => tr_fmt!("The numbering scheme of the revision index {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             _ => tr_fmt!("The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
@@ -910,10 +951,19 @@ impl Project {
     /// The standard the shipped symbol `key` resolves from: the one of the list for symbols it
     /// is pinned to, else the first of the list that draws it, else the first shipped standard
     /// that draws it (`symbols::STANDARDS`, as without a list); an alias (`ch_term`) from its
-    /// own standard, as if pinned. `None` for a user symbol and a key no standard draws.
-    pub fn symbol_standard(&self, key: &str) -> Option<Resolved<'static>> {
-        let list = (!SymbolStandards::is_default(&self.standards)).then(|| SymbolStandards::of(&self.standards));
-        crate::symlib::resolve(list.as_ref(), key).map(|(standard, _, pinned)| Resolved { standard, pinned })
+    /// own standard, as if pinned. A symbol the project holds for a standard is drawn before the shipped one of that
+    /// standard. A user symbol resolves as every item ([`Project::resolve`]); `None` for a key no standard draws.
+    pub fn symbol_standard(&self, key: &str) -> Option<Resolved<'_>> {
+        let key = crate::symlib::library_key(key);
+        if key.starts_with(crate::symlib::PREFIX) {
+            return self.resolve("symbol", key);
+        }
+        let table = self.symbol_table();
+        let own = table.standards.as_deref().and_then(|s| s.own_standard(key, false));
+        if let Some((standard, pinned)) = own.and_then(|(s, pinned)| self.standards.libraries.get_key_value(s).map(|(s, _)| (s.as_str(), pinned))) {
+            return Some(Resolved { standard, pinned });
+        }
+        crate::symlib::resolve(table.standards.as_deref(), key).map(|(standard, _, pinned)| Resolved { standard, pinned })
     }
 
     /// The symbols of `used` that resolve from a shipped standard further down the list for
@@ -921,7 +971,8 @@ impl Project {
     /// symbol in a project of NFPA). Pinned symbols, aliases and General's are not listed.
     fn lower_standard_symbols(&self, used: &BTreeSet<(&'static str, String)>) -> Vec<Lower<'_>> {
         let list = self.standards.list("symbol");
-        let Some(first) = list.iter().position(|s| *s != GENERAL && crate::symbols::holds(s)) else { return Vec::new() };
+        let holds = |s: &str| crate::symbols::holds(s) || self.shelf(s).is_some_and(|shelf| shelf.holds("symbol"));
+        let Some(first) = list.iter().position(|s| *s != GENERAL && holds(s)) else { return Vec::new() };
         let mut out = Vec::new();
         for (_, key) in used.iter().filter(|(kind, _)| *kind == "symbol") {
             let Some(at) = self.symbol_standard(key) else { continue };
@@ -963,14 +1014,14 @@ impl Project {
             list.insert(0, standard.to_string());
             after.kinds.insert("symbol".into(), list);
         }
-        let before_list = (!SymbolStandards::is_default(&self.standards)).then(|| SymbolStandards::of(&self.standards));
-        let after_list = (!SymbolStandards::is_default(&after)).then(|| SymbolStandards::of(&after));
-        let drawn = |list: Option<&SymbolStandards>, key: &str| crate::symlib::resolve(list, key).map(|(_, def, _)| (&def.prims, def.pins.iter().map(|p| (p.pos, p.label)).collect::<Vec<_>>()));
+        let table = |s: &Standards| crate::symlib::Symbols { standards: (!SymbolStandards::is_default(s)).then(|| SymbolStandards::of(s).into()), ..Default::default() };
+        let (before_list, after_list) = (table(&self.standards), table(&after));
+        let drawn = |list: &crate::symlib::Symbols, key: &str| list.get(crate::symlib::library_key(key)).map(|def| (def.prims.clone(), def.pins.iter().map(|p| (p.pos, p.label)).collect::<Vec<_>>()));
         let mut changed: Vec<String> = Vec::new();
         for page in &self.pages {
             for s in page.symbols.iter().filter(|s| !s.sym.starts_with(crate::symlib::PREFIX)) {
                 let key = crate::symbols::alias(s.library_key()).map_or(s.sym.as_str(), |(_, key)| key);
-                if drawn(before_list.as_ref(), &s.sym) != drawn(after_list.as_ref(), key) {
+                if drawn(&before_list, &s.sym) != drawn(&after_list, key) {
                     changed.push(placement_name(page, s));
                 }
             }
@@ -987,6 +1038,14 @@ impl Project {
         }
         self.standards = after;
         Ok(done)
+    }
+
+    /// The symbols the project holds as its standards draw them: General's and those of the other standards that are
+    /// found first, among them those drawn in place of a shipped symbol.
+    pub fn own_symbols(&self) -> Vec<&UserSymbol> {
+        let drawn = |u: &&UserSymbol| u.key.starts_with(crate::symlib::PREFIX) || crate::symlib::project_symbol(self, &u.key).is_some_and(|x| std::ptr::eq(x, *u));
+        let found = self.resolved_items("symbol", |s| &s.symbol[..]);
+        if self.general_only("symbol") { found } else { found.into_iter().filter(drawn).collect() }
     }
 
     /// The plot frame `name` of the project's standards.

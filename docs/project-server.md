@@ -66,6 +66,16 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   (revision, id counter, who created and last changed the project, the last 50 saves: who, when and what they changed) in the data
   directory. A save writes only the files that changed. Project files of earlier versions (`<name>.oec`) are converted at the
   first start and kept as `<name>.oec.bak`.
+- **Projects the server cannot open:** a project whose files are damaged, or of a newer file format, is
+  skipped at the start: the server leaves its files as they are, keeps its name taken, writes
+  the reason to its log and serves the other projects. Administrators see the names and the reasons in the
+  *Overview* of the web page. Restore the project from a backup: copy it to another folder of
+  the same drive first, then move the complete folder and its `<name>.state.json` into place. The server tries a skipped
+  project again after 10 seconds, then in growing steps of up to 10 minutes, once its files stay as they are, and at every start.
+  If it served a project before a slow restore was complete, restart the server when the restore is done.
+  When `folders.json` cannot be read, all projects are at the top level and the server refuses
+  changes of the folders until the file is restored or removed and the server started again;
+  the access rights stay as they are.
 - **Projects of an older file format:** the server reads such a project as it is and writes
   it in the current format at the first save that changes it. From then on older versions of
   OpenECraft, on the server and on every computer, cannot open the project. Right before
@@ -315,7 +325,7 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   `SessionList`) (see
   `openecraft_core::collab`). `GET /info` also tells the signed-in `user` (the server
   token signs in as `admin`), what the caller may do (`access`) and whether the web
-  page is on (`web`). With `--web` also `GET /texts?lang=de` (the page's texts),
+  page is on (`web`), and administrators the projects that could not be opened (`skipped`) and notes on their saves (`notes`). With `--web` also `GET /texts?lang=de` (the page's texts),
   `GET /projects/{name}/view?lang=de` (pages, sections, structures, devices, locks and
   the caller's rights, from `openecraft_view`) and `GET /projects/{name}/pages/{id}/svg`
   (a page as SVG); both need the right to view the project and are drawn from one

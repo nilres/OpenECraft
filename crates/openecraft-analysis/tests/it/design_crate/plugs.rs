@@ -1,12 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::plugs::*;
 // uses of the module
-use openecraft_i18n::tr_fmt;
 use openecraft_core::model::*;
 use openecraft_core::netlist::{pin_designation, Netlist};
 use openecraft_core::parts::FnKind;
-use openecraft_core::symbols::{Func, PinKind};
-use openecraft_core::model::plugs::{Pin, PlugData};
 use openecraft_core::geom::p;
 use openecraft_core::ops::{self, PlaceCtx};
 use openecraft_core::parts::{FunctionTemplate, Part, PartRef};

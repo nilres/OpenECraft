@@ -539,6 +539,36 @@ fn a_device_with_a_plc_part_is_a_card_before_it_is_drawn() {
     assert!(s.project().unwrap().plc_cards["-A9"].cpu);
 }
 
+/// A part with functions of PLC points makes a PLC device, drawn or not: the commands and the PLC tab ask the same.
+#[test]
+fn a_device_with_plc_functions_is_a_plc_device() {
+    let mut prj = templates_card();
+    assert!(openecraft_core::plc_hw::is_plc_device(&prj, "-A3"));
+    prj.pages[0].symbols.clear();
+    assert!(openecraft_core::plc_hw::is_plc_device(&prj, "-A3"));
+    prj.parts.clear();
+    assert!(!openecraft_core::plc_hw::is_plc_device(&prj, "-A3") && !openecraft_core::plc_hw::is_plc_device(&prj, ""));
+}
+
+/// The report of the racks lists the cards of every rack in the order of its table with their card name and roles.
+#[test]
+fn the_rack_report_lists_the_cards_in_table_order() {
+    let mut s = with_boxes();
+    run(&mut s, "set_station", json!({ "name": "PLC1" })).unwrap();
+    run(&mut s, "set_plc_card", json!({ "card": "-A1", "station": "PLC1", "rack": 0, "slot": 1, "cpu": true, "cpu_name": "CPU1", "description": " Head " })).unwrap();
+    run(&mut s, "set_plc_card", json!({ "card": "-A2", "station": "PLC1", "rack": 0, "slot": 2, "power_supply": true, "on_head": true })).unwrap();
+    run(&mut s, "set_plc_card", json!({ "card": "-A3", "station": "PLC1", "rack": 0, "slot": 3 })).unwrap();
+    run(&mut s, "move_plc_card", json!({ "card": "-A3", "before": "-A1" })).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!(prj.plc_cards["-A1"].description, "Head");
+    let table = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || (s.plugins.report("plc_racks").unwrap().run)(prj, &openecraft_core::analysis::Analysis::build(prj)).unwrap());
+    assert_eq!(table.rows, [
+        ["PLC1", "0", "3", "-A3", "", "", ""],
+        ["PLC1", "0", "1", "-A1", "", "Head", "CPU"],
+        ["PLC1", "0", "2", "-A2", "", "", "Power supply, On the head station"],
+    ]);
+}
+
 /// A card -A3 whose part has function templates with channels and signal ranges, two of its points placed:
 /// analog input 1 (symbol 30) and the multi-function point 3 (symbol 31).
 fn card_with_templates() -> Session {
@@ -631,7 +661,7 @@ fn a_direction_without_templates_keeps_its_free_addresses() {
     use openecraft_core::model::devdesc::{DeviceDescription, ModuleKind};
     let mut prj = templates_card();
     prj.pages[0].symbols.clear();
-    prj.parts[0].functions.retain(|t| t.kind == FnKind::PlcInput);
+    prj.parts[0].functions.retain(|t| t.kind == openecraft_core::parts::FnKind::PlcInput);
     prj.parts[0].functions[0].signal_type = "DI".into();
     prj.plc.descriptions.push(DeviceDescription { id: "MIX".into(), kind: ModuleKind::DigitalMixed, inputs: 2, outputs: 2, ..Default::default() });
     prj.plc_cards.entry("-A3".into()).or_default().device = "MIX".into();

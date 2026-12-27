@@ -1,13 +1,10 @@
-#![allow(unused_imports)]
 use openecraft_core::props::*;
 // uses of the module
-use openecraft_i18n::{tr, tr_const, tr_fmt};
-use openecraft_core::geom::{p, P};
+use openecraft_core::geom::p;
 use openecraft_core::model::*;
 use openecraft_core::properties;
 use openecraft_core::symlib::Symbols;
-use std::sync::OnceLock;
-use openecraft_core::model::{default_anchor, is_left, migrate};
+use openecraft_core::model::migrate;
 use openecraft_core::model::props::Scheme;
 
 #[test]

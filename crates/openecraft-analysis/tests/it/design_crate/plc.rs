@@ -1,11 +1,10 @@
-#![allow(unused_imports)]
 use openecraft_core::plc::*;
 use openecraft_core::charset::Changed;
 // uses of the module
 use openecraft_core::model::*;
-use openecraft_core::netlist::{pin_designation, Netlist};
+use openecraft_core::netlist::Netlist;
 use openecraft_core::symbols::Func;
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::HashSet;
 use openecraft_core::sample::demo_project;
 
 pub(crate) fn nl(prj: &Project) -> Netlist {

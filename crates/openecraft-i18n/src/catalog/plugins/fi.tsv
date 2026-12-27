@@ -95,7 +95,6 @@ Adds a user symbol showing a picture (PNG, JPEG) or an SVG / DXF drawing, sized 
 Adds a wall inside a room from x1 / z1 to x2 / z2 (its centre line, along x or z); both sides (inner1a, inner1b) carry rails, ducts, devices, doors and windows	Lisää väliseinän huoneen sisälle pisteestä x1 / z1 pisteeseen x2 / z2 (keskilinja, x- tai z-akselin suuntainen); molemmat puolet (inner1a, inner1b) kantavat kiskoja, johtokouruja, laitteita, ovia ja ikkunoita
 Adds all lines of the project texts to the dictionary, optionally removing entries no longer used	Lisää kaikki projektin tekstien rivit sanakirjaan ja poistaa valinnaisesti merkinnät, joita ei enää käytetä
 Adds an accessory to a cable end: gland, EMC gland, connector, strain relief, shield clamp, protective hose, end sleeve, marker	Lisää tarvikkeen kaapelin päähän: läpivienti, EMC-läpivienti, liitin, vedonpoisto, suojavaippapuristin, suojaletku, pääteholkki, merkki
-Adds an accessory to a device; it must fit one of the device's parts	Lisää laitteeseen lisävarusteen; sen on sovittava johonkin laitteen osaan
 Adds an air-termination rod on the roofs of a building, joined to its air-termination conductors; the building gets a lightning protection system of class III if it has none	Lisää rakennuksen katoille ukkosenjohdatintangon, joka on yhdistetty sen sieppausjohtimiin; rakennus saa luokan III ukkossuojauksen, jos sillä ei ole sellaista
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Lisää rakennukseen maadoituselektrodin: perustusmaadoituksen alimman kerroksen pohjalaattaan ulkoseinien viereen silmukoina, rengasmaadoituksen maahan seinien ympärille tai maadoitussauvan; sen materiaali menee materiaaliluetteloon
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Lisää kotelon: järjestelmästä jossakin sen koossa (tai mukautetussa koossa) tai kotelo-osasta
@@ -239,7 +238,6 @@ Category the message list groups its messages by (empty: none)	Luokka, jonka muk
 Category, e.g. coils, contacts, terminals, plc	Luokka, esim. coils, contacts, terminals, plc
 Centre from the rear wall in mm	Keskikohta takaseinästä millimetreinä
 Centre from the top of the enclosure in mm	Keskikohta kotelon yläreunasta millimetreinä
-Change nothing: run the commands on a copy and answer with the changes they would make to each object	Älä muuta mitään: suorita komennot kopiolla ja vastaa muutoksilla, jotka ne tekisivät kullekin kohteelle
 Changes a T-junction (direction, variant, representation), a corner (arms), a crossing (line, variant, representation) or a bridge (direction, representation)	Muuttaa T-haaraa (suunta, variantti, esitystapa), kulmaa (haarat), risteystä (linja, variantti, esitystapa) tai siltaa (suunta, esitystapa)
 Changes a cell of a table: device tag, function text, description, part; wire number, colour, cross-section, cable, core; strip, terminal	Muuttaa taulukon solua: laitetunnus, toimintoteksti, kuvaus, osa; johtonumero, väri, poikkipinta-ala, kaapeli, johdin; rima, riviliitin
 Changes a device box: its outline (points on a moved edge and their wires go with it), its device tag (its connection points go with it) or its function text	Muuttaa laitelaatikkoa: sen ääriviivaa (siirretyn reunan pisteet ja niiden johtimet seuraavat mukana), sen laitetunnusta (sen liitäntäpisteet seuraavat mukana) tai sen toimintotekstiä
@@ -651,6 +649,7 @@ Fixes the errors of the project check one after the other	Korjaa projektin tarki
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Pilkuilla erotetut liput: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Tasakatot ja maa-asennus: suunta, johon moduulit osoittavat, asteina, vastapäivään ylhäältä katsottuna (0: kohti +z)
 Font: default or mono	Fontti: default tai mono
+For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Symbolille: sen ohjelman mukana tulevan symbolin avain, jonka tilalle se piirretään, esim. coil; molemmilla on oltava samat liitäntäpisteet
 Forgets the manual order of the pins of a plug: they follow their designations	Unohtaa pistoliittimen nastojen käsin annetun järjestyksen: ne seuraavat nimityksiään
 Form of internal separation (IEC 61439-2): 1, 2a, 2b, 3a, 3b, 4a or 4b; empty: not declared	Sisäisen osastoinnin muoto (IEC 61439-2): 1, 2a, 2b, 3a, 3b, 4a tai 4b; tyhjä: ei ilmoitettu
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Lomake: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (riviliitin- ja kaapelikaaviot piirroksina), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
@@ -1519,6 +1518,7 @@ One pattern in mm, separated by spaces: above 0 a stroke, below 0 a gap, 0 a dot
 One row per printed label instead of a count	Yksi rivi tulostettua merkintäkilpeä kohden määrän sijaan
 Only a cable duct can be closed or preferred	Vain johtokouru voidaan sulkea tai asettaa suosituksi
 Only a point of a polyline, polygon or spline can be removed, and two points of an open one and three of a closed one stay	Vain murtoviivan, monikulmion tai splinin piste voidaan poistaa; avoimeen jää vähintään kaksi ja suljettuun kolme pistettä
+Only a symbol can be copied under another key, that of a shipped symbol: {}	Vain symbolin voi kopioida toisella avaimella, ohjelman mukana tulevan symbolin avaimella: {}
 Only arcs and sectors have a start and an end angle	Vain kaarilla ja sektoreilla on alku- ja loppukulma
 Only circuit breakers have a residual current release of their own	Vain johdonsuojakatkaisijoilla voi olla oma vikavirtalaukaisin
 Only closed shapes can be filled	Vain suljetut muodot voidaan täyttää
@@ -1645,7 +1645,6 @@ Part lifecycle	Osan elinkaari
 Part number assigned now	Tällä hetkellä määritetty osanumero
 Part number of a cable part, which gives type, cores and cross-section	Kaapeliosan osanumero, joka määrittää tyypin, johtimet ja poikkipinta-alan
 Part number of a luminaire for the ceiling	Katon valaisimen osanumero
-Part number of the accessory	Lisävarusteen osanumero
 Part number of the base	Pohjalevyn osanumero
 Part number of the cable	Kaapelin osanumero
 Part number of the carrier (per metre)	Kannattimen osanumero (metriä kohden)
@@ -1699,7 +1698,6 @@ Places a device or an individual terminal with explicit physical dimensions	Sijo
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Sijoittaa suunnatun T-haaran kohtaan, jossa kolme johdinta kohtaa: se määrää laitteen, josta liitoksen kaksi johdinta lähtevät (lähde), ja kohteiden järjestyksen kaavion järjestyksen sijaan
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Sijoittaa suunnatun risteyksen kohtaan, jossa kaksi johdinta risteää: se yhdistää ne, ja linjan kumpikin pää johdotetaan ensin suoraan ja sitten yhteen poikittaiseen haaraan
 Places a function of a device from a function template no placed function fills yet, with the template's connection point designations; the function keeps the template	Sijoittaa laitteen toiminnon toimintomallista, jota mikään sijoitettu toiminto ei vielä täytä, mallin liitäntäpistetunnuksilla; toiminto säilyttää mallin
-Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Sijoittaa osan sivulle: sen päätoiminnon symbolin liitäntäpisteiden tunnuksineen uutena laitteena, johon osa liitetään (projektin osat ja esimerkkiluettelo)
 Places a socket outlet, switch, light or heating element of a circuit of the schematic in a room at a point of the plant like place_installation (one placed before moves), or makes an item placed without a device tag that device	Sijoittaa piirikaavion virtapiirin pistorasian, kytkimen, valaisimen tai lämmityselementin huoneeseen laitoksen pisteeseen kuten place_installation (aiemmin sijoitettu siirtyy), tai tekee ilman laitetunnusta sijoitetusta kohteesta kyseisen laitteen
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Sijoittaa symbolin sivulle omana toimintonaan; place_function piirtää olemassa olevan toiminnon vielä kerran. Ilman tunnusta käytetään seuraavaa vapaata; apukoskettimet saavat laitteensa seuraavat vapaat kosketinnumerot
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Sijoittaa kotelon (+CAB1), laitteen (-M1) tai koneen sijainnin (+M1) reittiverkon solmuun
@@ -1996,7 +1994,7 @@ Rule libraries of standards and customer rule sets with the limits in effect; en
 Rule number, from 1	Säännön numero, alkaen 1:stä
 Run the check	Suorita tarkistus
 Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Suorittaa raporttimäärityksen tallentamatta sitä: yhden lajin objektit, jotka suodatin säilyttää, lajiteltuina, sarake kutakin muotoa kohden
-Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Suorittaa komennot peräkkäin yhtenä muutoksena: yksi kumoamisvaihe, ja tarkistukset, raportit ja piirustus päivitetään kerran lopussa. Jos komento epäonnistuu, koko erä perutaan ja virhe nimeää vaiheen (laskettu 0:sta). Vaiheina voivat olla vain laajennusten komennot, eivät istunnon työkalut kuten undo, save_project tai add_page
+Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Steps are commands of the plugins, add_page and set_project_info (without a logo file), not tools of the session such as undo or save_project	Suorittaa komennot peräkkäin yhtenä muutoksena: yksi kumoamisvaihe, ja tarkistukset, raportit ja piirustus päivitetään kerran lopussa. Jos komento epäonnistuu, koko erä perutaan ja virhe nimeää vaiheen (laskettu 0:sta). Vaiheita ovat laajennusten komennot, add_page ja set_project_info (ilman logotiedostoa), eivät istunnon työkalut kuten undo tai save_project
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	Sivujen SVG, HTML, PDF, DXF ja DWG, tuotanto- ja PLC-luettelot, johtosarjojen ja PLC:n siirtotiedostot, kaappiasennus 3D-muodossa ja käännössanasto
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Lisättävä tai korvattava turvatoiminto (nimen mukaan): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
 Safety functions (ISO 13849-1) with the performance level reached; adds, replaces or removes one	Turvatoiminnot (ISO 13849-1) saavutettuine suorituskykytasoineen; lisää, korvaa tai poistaa turvatoiminnon
@@ -2319,7 +2317,6 @@ The check found {} errors and {} warnings	Tarkistus löysi {} virhettä ja {} va
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Virtapiirit simuloituina: painikkeet, releet, merkkivalot ja moottorit jännitteineen ja virtoineen, skenaariot odotuksineen
 The classes may overlap (no collision)	Luokat saavat olla päällekkäin (ei törmäystä)
 The clocks run in the time zone of the longitude of the plot again	Kellot käyvät taas tontin pituusasteen aikavyöhykkeellä
-The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Komennot järjestyksessään: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The configuration (JSON)	Konfiguraatio (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Symbolin {} liitäntäpisteet ({}) eivät ole osan {} minkään toiminnon liitäntäpisteet ({})
 The contact image cannot be turned	Kosketinpeiliä ei voi kääntää
@@ -2435,8 +2432,9 @@ The standard to remove it from	Standardi, josta se poistetaan
 The standard {} has no {} {}	Standardissa {} ei ole kohdetta {} {}
 The standard {} is not in the list of {}: {}	Standardi {} ei ole lajin {} listassa: {}
 The standard; empty takes the pin back	Standardi; tyhjä poistaa kiinnityksen
-The standards draw the symbols shipped with the program, which cannot be copied into a standard or removed from it: pin a symbol to a standard or change the list instead	Standardit piirtävät ohjelman mukana toimitettuja symboleja, joita ei voi kopioida standardiin eikä poistaa siitä: kiinnitä sen sijaan symboli standardiin tai muuta luetteloa
 The straight line of a crossing: vertical or horizontal (default vertical)	Risteyksen suora linja: vertical tai horizontal (oletus vertical)
+The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbolia {} käyttävät sivut {}: tämän muutoksen jälkeen millään projektin standardilla ei olisi sitä
+The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symboli {} standardissa {} tulee ohjelman mukana: kopioi se projektiin (copy_symbol_to_project), muuta kopiota ja kopioi se standardiin arvolla as = {}
 The temperatures must rise from t_min over t_mean to t_max	Lämpötilojen on noustava arvosta t_min arvon t_mean kautta arvoon t_max
 The text height must be at least 0.5 mm	Tekstin korkeuden on oltava vähintään 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Näkymän kuhunkin syötteeseen kirjoitettu teksti syötteen nimen mukaan, esim. {\"text\": \"K1\"}

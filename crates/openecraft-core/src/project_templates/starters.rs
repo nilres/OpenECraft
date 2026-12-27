@@ -159,6 +159,15 @@ const COMMON: [(&str, &[&str]); 9] = [
     ("-P2", &["GEN.LMP-GN-24"]),
 ];
 
+const START: &str = "press -S2; wait 0.2; release -S2; wait 0.3";
+const STOP: &str = "press -S1; wait 0.2; release -S1; wait 0.3";
+
+/// A simulation scenario the project check plays: it finds a missing self-holding contact and swapped phases.
+fn scenario(prj: &mut Project, name: &str, description: &str, steps: &[&str]) {
+    let steps = crate::simulation::scenario::parse(&steps.join("; ")).unwrap_or_default();
+    prj.simulation.scenarios.push(crate::model::simulation::Scenario { name: name.into(), description: description.into(), steps });
+}
+
 /// Direct on line: -Q1 → -K1 → -X1 → -M1; E-stop, stop, start with self-holding.
 pub(super) fn direct_on_line(own_supply: bool) -> Project {
     let mut prj = project(tr("Motor starter direct on line"));
@@ -196,6 +205,10 @@ pub(super) fn direct_on_line(own_supply: bool) -> Project {
     parts.push(("-K1", &["{CONTACTOR_PART}"]));
     devices(&mut prj, &parts, own_supply);
     number_wires(&mut prj);
+    if own_supply {
+        scenario(&mut prj, tr("Start and stop"), tr("The start button holds the contactor, the stop button lets it go"), &[START, "expect -K1 on; expect -M1 forward; expect -P1 works", STOP, "expect -K1 off; expect -M1 idle"]);
+        scenario(&mut prj, tr("Emergency stop"), tr("The emergency stop ends the run, and its release does not start the motor again"), &[START, "expect -M1 forward; set -S0 on; wait 0.3; expect -M1 idle; set -S0 off; wait 0.3; expect -K1 off"]);
+    }
     prj
 }
 
@@ -278,6 +291,11 @@ pub(super) fn reversing(own_supply: bool) -> Project {
     parts.push(("-K2", &["{CONTACTOR_PART}", "GEN.AUX-1NO1NC"]));
     devices(&mut prj, &parts, own_supply);
     number_wires(&mut prj);
+    if own_supply {
+        let left = "press -S3; wait 0.2; release -S3; wait 0.3";
+        scenario(&mut prj, tr("Start and stop"), tr("Each start button holds its contactor, the stop button lets it go"), &[START, "expect -M1 forward", STOP, "expect -M1 idle", left, "expect -M1 reverse", STOP, "expect -M1 idle"]);
+        scenario(&mut prj, tr("Interlock"), tr("While the motor turns one way, the button of the other way does nothing"), &[START, left, "expect -K1 on; expect -K2 off; expect -M1 forward"]);
+    }
     prj
 }
 
@@ -371,5 +389,8 @@ pub(super) fn star_delta(own_supply: bool) -> Project {
     parts.push(("-K4", &["GEN.TMR-24DC-OND-2"]));
     devices(&mut prj, &parts, own_supply);
     number_wires(&mut prj);
+    if own_supply {
+        scenario(&mut prj, tr("Start and stop"), tr("The start button starts the motor in star, the timer switches it to delta, the stop button ends the run"), &[START, "expect -K1 on; expect -K2 on; expect -K3 off", "wait 30; expect -K2 off; expect -K3 on; expect -M1 forward", STOP, "expect -K1 off; expect -K3 off; expect -M1 idle"]);
+    }
     prj
 }

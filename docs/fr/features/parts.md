@@ -75,10 +75,20 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   profond. Un accessoire sans lequel l'article ne fonctionne pas est marqué *Requis* :
   choisir l'article pour un appareil l'ajoute, sauf si le réglage
   `project.skip_required_accessories` est activé, et la vérification
-  `required_accessories` signale un appareil qui en manque. Ligne de commande / MCP :
-  `list_accessories`, `add_accessory`, `add_accessories` ; serveur d'articles :
+  `required_accessories` signale un appareil qui en manque. Placer l'article comme
+  nouvel appareil l'ajoute aussi, dans la même étape d'annulation, et indique combien d'accessoires
+  facultatifs peuvent être choisis ; la sélection d'article montre les deux à côté de l'article. Une
+  **liste d'accessoires** (*Nouvelle liste d'accessoires*) est un enregistrement nommé de
+  l'arborescence des articles qui contient des accessoires avec leurs quantités et auquel plusieurs
+  articles renvoient : elle est modifiée une seule fois. Une liste requise avec *Insérer la liste
+  complète* apporte tous ses accessoires, toute autre liste requise en demande un, et choisir la liste
+  les ajoute tous. Les accessoires obligatoires sont ajoutés pour la quantité de l'article au moment où
+  il est placé ou choisi ; une modification ultérieure de la quantité les laisse inchangés. Un accessoire et une liste d'accessoires ne peuvent pas avoir leurs propres
+  accessoires. Ligne de commande / MCP :
+  `list_accessories`, `add_accessory`, `add_accessories`, `list_accessory_lists`,
+  `set_accessory_list`, `set_part_accessory`, `remove_part_accessory` ; serveur d'articles :
   `GET /parts/{number}/accessories` ;
-  colonnes CSV `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`
+  colonnes CSV `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`, `Accessory list`
   (numéros d'article séparés par `,`, par ` | ` quand l'un contient une virgule) ;
   références BMEcat des types `accessories` et `base_product` ; XML EPLAN et EDZ
   `P_ARTICLE_ISACCESSORY` et `<accessoryposition>` (`necessary` : obligatoire ; une liste

@@ -64,12 +64,53 @@ pub fn existing_folder(folder: Option<&str>) -> Option<&str> {
     folder.map(str::trim).filter(|f| !f.is_empty() && std::path::Path::new(f).is_dir())
 }
 
-/// A file dialog of the system that starts in `folder` when it is there.
+/// The window of the program, which the file dialogs belong to.
+#[cfg(not(target_arch = "wasm32"))]
+#[derive(Clone, Copy)]
+struct Owner(raw_window_handle::RawWindowHandle, raw_window_handle::RawDisplayHandle);
+
+#[cfg(not(target_arch = "wasm32"))]
+impl raw_window_handle::HasWindowHandle for Owner {
+    fn window_handle(&self) -> Result<raw_window_handle::WindowHandle<'_>, raw_window_handle::HandleError> {
+        // Safety: `dialogs_over` is given the main window, which is there until the program ends.
+        Ok(unsafe { raw_window_handle::WindowHandle::borrow_raw(self.0) })
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+impl raw_window_handle::HasDisplayHandle for Owner {
+    fn display_handle(&self) -> Result<raw_window_handle::DisplayHandle<'_>, raw_window_handle::HandleError> {
+        // Safety: as for the window.
+        Ok(unsafe { raw_window_handle::DisplayHandle::borrow_raw(self.1) })
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+thread_local! {
+    /// Of the thread of the window alone: the handles are used on no other.
+    static OWNER: std::cell::Cell<Option<Owner>> = const { std::cell::Cell::new(None) };
+}
+
+/// Keeps the file dialogs in front of `window`, the main window of the program: the program waits
+/// for a dialog, and one behind the window looks like a program that hangs (#2101). Called once
+/// at the start, with a window that is there until the program ends.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn dialogs_over(window: &(impl raw_window_handle::HasWindowHandle + raw_window_handle::HasDisplayHandle)) {
+    if let (Ok(handle), Ok(display)) = (window.window_handle(), window.display_handle()) {
+        OWNER.set(Some(Owner(handle.as_raw(), display.as_raw())));
+    }
+}
+
+/// A file dialog of the system over the window of the program that starts in `folder` when it is there.
 #[cfg(not(target_arch = "wasm32"))]
 fn dialog(folder: Option<&str>) -> rfd::FileDialog {
-    match existing_folder(folder) {
-        Some(f) => rfd::FileDialog::new().set_directory(f),
+    let dialog = match OWNER.get() {
+        Some(owner) => rfd::FileDialog::new().set_parent(&owner),
         None => rfd::FileDialog::new(),
+    };
+    match existing_folder(folder) {
+        Some(f) => dialog.set_directory(f),
+        None => dialog,
     }
 }
 
@@ -451,7 +492,7 @@ impl<K> FileIo<K> {
         else {
             return Ok(None);
         };
-        std::fs::write(&path, content).map_err(|e| e.to_string())?;
+        openecraft_base::fsys::save_file(&path, content).map_err(|e| e.to_string())?;
         Ok(Some(path.display().to_string()))
     }
 
@@ -506,7 +547,7 @@ impl<K> FileIo<K> {
     pub fn save_to(&self, path: &str, content: &str) -> Result<(), String> {
         #[cfg(not(target_arch = "wasm32"))]
         {
-            std::fs::write(path, content).map_err(|e| e.to_string())
+            openecraft_base::fsys::save_file(path.as_ref(), content.as_bytes()).map_err(|e| e.to_string())
         }
         #[cfg(target_arch = "wasm32")]
         {
@@ -692,6 +733,10 @@ fn open_in_tab(html: &str) -> Result<(), wasm_bindgen::JsValue> {
 /// keeps its own, since it resizes a window without a frame only by its frame; the
 /// browser has none.
 pub const OWN_TITLE_BAR: bool = cfg!(any(target_os = "windows", target_os = "linux"));
+
+/// The bytes of drawn pages a page editor keeps beside the page it shows (`openecraft_canvas::editor`):
+/// 64 MB, in the browser, also of phones and tablets, 16 MB.
+pub const KEPT_PAGES_BYTES: usize = if cfg!(target_arch = "wasm32") { 16 << 20 } else { 64 << 20 };
 
 /// Sets the title of the window (the browser tab on the web, where eframe does not).
 pub fn set_title(ctx: &egui::Context, title: &str) {
@@ -1022,7 +1067,7 @@ pub fn write_setting(name: &str, value: &[u8]) -> Result<(), String> {
 pub fn pick_folder() -> Option<String> {
     #[cfg(not(target_arch = "wasm32"))]
     {
-        rfd::FileDialog::new().pick_folder().map(|p| p.display().to_string())
+        dialog(None).pick_folder().map(|p| p.display().to_string())
     }
     #[cfg(target_arch = "wasm32")]
     {

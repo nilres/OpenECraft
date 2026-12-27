@@ -28,7 +28,7 @@ getrandom = { workspace = true, features = ["wasm_js"] }
 snow = { version = "0.10.3", default-features = false, features = ["std", "use-chacha20poly1305", "use-blake2", "use-curve25519", "use-getrandom", "zeroize"] }
 # The key of each user on each computer (`store::share::peer`): kept as an Ed25519 key, as programs
 # before Noise wrote it, and used as the X25519 key it converts to; a check of the keys of others.
-x25519-dalek = { version = "2", default-features = false }
+x25519-dalek = { version = "3", default-features = false }
 ed25519-dalek = { workspace = true }
 
 [features]

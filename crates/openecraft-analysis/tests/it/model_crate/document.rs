@@ -1,13 +1,6 @@
-#![allow(unused_imports)]
 use openecraft_core::document::*;
 // uses of the module
-use openecraft_i18n::{tr, tr_fmt};
-use openecraft_core::frame::PlotFrame;
-use openecraft_core::geom::{p, P};
 use openecraft_core::model::{PageKind, Project};
-use openecraft_core::draw::{Draw, Ink};
-use openecraft_core::model::VAnchor;
-use openecraft_core::symbols::Anchor;
 use openecraft_core::model::document::Document;
 use openecraft_parts::base64::{decode as base64_decode, encode as base64_encode};
 

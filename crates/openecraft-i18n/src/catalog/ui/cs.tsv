@@ -9,6 +9,8 @@ A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD
 A short title for the problem (optional)	Krátký název problému (volitelné)
 Accessories of this part	Příslušenství tohoto dílu
 Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	Příslušenství funguje jen s díly, ke kterým se hodí. Díl uvádí své příslušenství, příslušenství díly, ke kterým se hodí; stačí jedna strana.
+Accessory list: {}	Seznam příslušenství: {}
+Accessory lists	Seznamy příslušenství
 Accessory, mounted: {}	Příslušenství, montáž: {}
 Add connection point	Přidat přípojný bod
 Add cutout	Přidat výřez
@@ -19,6 +21,7 @@ Add to the parts database	Přidat do databáze artiklů
 Adds the macros of the file to the macro library	Přidá makra ze souboru do knihovny maker
 All parts are up to date	Všechny artikly jsou aktuální
 Already in the parts database	Již v databázi artiklů
+An accessory cannot have accessories of its own.	Příslušenství nemůže mít vlastní příslušenství.
 Apply {} updates	Použít aktualizace ({})
 Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Oblasti skříně bez přístrojů (umístění) nebo bez výřezů a otvorů (výřez); poloha a velikost v souřadnicích plochy, stejně jako její prvky.
 Check the parts database for updates	Zkontrolovat aktualizace databáze artiklů
@@ -71,6 +74,7 @@ Import SVG…	Importovat SVG…
 Import its model…	Importovat její model…
 In the door in front of the part when it is mounted on the mounting plate	Ve dveřích před dílem, když je namontován na montážní desce
 In the door, when they differ from the cutouts	Ve dveřích, pokud se liší od výřezů
+Insert the list complete	Vložit celý seznam
 Internal values of the EPLAN part exchange (0: undefined)	Interní hodnoty výměny artiklů EPLAN (0: nedefinováno)
 Isometric view, everything shown	Izometrický pohled, vše viditelné
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Připojuje se pouze k serveru artiklů, který zadáte; ten obdrží vaše požadavky, vaše přihlášení a artikly, které uložíte. Jeho provozovatel má vlastní zásady ochrany osobních údajů.

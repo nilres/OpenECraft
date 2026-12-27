@@ -1,15 +1,10 @@
-#![allow(unused_imports)]
 use openecraft_core::electrical::*;
 // uses of the module
 use openecraft_core::model::*;
 use openecraft_core::netlist::Netlist;
-use openecraft_core::parts::{kind_of_symbol, FnKind};
+use openecraft_core::parts::FnKind;
 use openecraft_core::potentials::PotentialKind;
-use openecraft_core::protection::Protection;
-use openecraft_core::sizing::{fed_at_even, is_protective, on_line_side, passes_current, primary_partner, protected_nets};
-use std::collections::{BTreeMap, BTreeSet};
-use openecraft_core::model::electrical::{Conditions, Coordination, Earthing, Electrical, Insulation, Material, Supply, Transformer};
-use openecraft_core::sizing::partner_pin;
+use openecraft_core::model::electrical::{Conditions, Material};
 use openecraft_core::testkit::Kit;
 
 #[test]

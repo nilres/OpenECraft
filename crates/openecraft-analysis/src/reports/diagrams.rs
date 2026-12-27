@@ -82,7 +82,8 @@ pub(super) fn terminal_extras(prj: &Project, conns: &[Connection], strip: &str, 
     };
     let named = conductor(prj, sym, &r.potential);
     let conductor = if named.is_empty() { phase.unwrap_or("").to_string() } else { named.to_string() };
-    [kind, conductor, side(false), side(true)]
+    let below = prj.strips.get(strip).is_some_and(|d| d.external_below);
+    [kind, conductor, side(below), side(!below)]
 }
 
 /// Legend of the panel layout: the devices of every enclosure numbered top to bottom,

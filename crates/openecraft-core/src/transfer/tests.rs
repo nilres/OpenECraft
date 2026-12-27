@@ -169,6 +169,19 @@ fn a_frame_a_standard_of_the_source_holds_comes_with_the_page() {
 }
 
 #[test]
+fn a_symbol_only_a_standard_of_the_source_holds_comes_with_the_page() {
+    let (mut src, page) = source();
+    let at = src.symbols.iter().position(|s| s.key == "user:only_source").unwrap();
+    let own = src.symbols.remove(at);
+    src.standards.libraries.entry("acme".into()).or_default().symbol.push(own.clone());
+    src.standards.order = vec!["acme".into()];
+    let mut to = target();
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert!(r.symbols.contains(&own.key), "{:?}", r.symbols);
+    assert_eq!(to.symbol(&own.key).unwrap().name, own.name);
+}
+
+#[test]
 fn a_part_of_the_target_stays_the_targets() {
     let (src, page) = source();
     let mut to = target();

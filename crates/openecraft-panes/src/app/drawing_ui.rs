@@ -1742,6 +1742,7 @@ impl PropertiesState<'_> {
             }
         });
         if !same(&before, &drawn) {
+            props::mark_changes(&before, &mut drawn);
             let (before, after) = (Object::Symbol(Box::new(before)), Object::Symbol(Box::new(drawn)));
             steps.insert(0, match click {
                 Some(name) => Step::Replace { page: pi, name, before, after },

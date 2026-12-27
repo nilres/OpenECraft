@@ -207,7 +207,8 @@ pub fn resolve<'a>(part: &'a Part, find: &dyn Fn(&str) -> Option<&'a Part>) -> C
 /// Puts part `number` into `parts` as it is stored, one that takes fields from a base
 /// ([`Part::inherits`]) with its bases along the chain, each
 /// from `find` where `parts` lacks it (a project's parts, a clipboard's). A chain that comes back to
-/// a part met before ends there. Gives the numbers added.
+/// a part met before ends there. A part added brings the shared accessory lists it refers to: without them
+/// what it requires is not known (roadmap F13.4). Gives the numbers added.
 pub fn push_with_bases(parts: &mut Vec<Part>, number: &str, find: &dyn Fn(&str) -> Option<Part>) -> Vec<String> {
     let (mut seen, mut added): (Vec<String>, Vec<String>) = (Vec::new(), Vec::new());
     let mut next = number.to_string();
@@ -218,7 +219,16 @@ pub fn push_with_bases(parts: &mut Vec<Part>, number: &str, find: &dyn Fn(&str) 
                 let Some(p) = find(&next) else { break };
                 let base = base_of(&p);
                 added.push(p.number.clone());
+                let named: Vec<String> = p.accessories.iter().chain(&p.required_accessories).cloned().collect();
                 parts.push(p);
+                for n in named {
+                    if !parts.iter().any(|q| q.number == n) {
+                        if let Some(list) = find(&n).filter(Part::is_accessory_list) {
+                            added.push(n);
+                            parts.push(list);
+                        }
+                    }
+                }
                 base
             }
         };
@@ -297,6 +307,7 @@ pub fn merge(base: &Part, own_part: &Part) -> Part {
         picture,
         accessories,
         required_accessories,
+        accessory_list,
         accessory,
         accessory_mount,
         fits,
@@ -356,6 +367,7 @@ pub fn merge(base: &Part, own_part: &Part) -> Part {
         picture: pick(picture, &base.picture, &d.picture),
         accessories: pick(accessories, &base.accessories, &d.accessories),
         required_accessories: pick(required_accessories, &base.required_accessories, &d.required_accessories),
+        accessory_list: pick(accessory_list, &base.accessory_list, &d.accessory_list),
         accessory: pick(accessory, &base.accessory, &d.accessory),
         accessory_mount: pick(accessory_mount, &base.accessory_mount, &d.accessory_mount),
         fits: pick(fits, &base.fits, &d.fits),

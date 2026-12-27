@@ -45,7 +45,7 @@ fn main() -> eframe::Result {
 
     impl eframe::App for Window {
         fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
-            let gl = frame.gl().is_some();
+            let gl = frame.gl();
             let studio = &mut self.0.borrow_mut();
             if let Some(kind) = self.1 {
                 views::show(ui, kind, studio, gl);
@@ -146,7 +146,7 @@ mod web {
 
     impl eframe::App for DemoApp {
         fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
-            let gl = frame.gl().is_some();
+            let gl = frame.gl();
             views::show(ui, self.kind, &mut self.studio.borrow_mut(), gl);
         }
     }

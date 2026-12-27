@@ -9,6 +9,8 @@ A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD
 A short title for the problem (optional)	Un titlu scurt pentru problemă (opțional)
 Accessories of this part	Accesoriile acestui articol
 Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	Accesoriile funcționează doar împreună cu articolele cu care se potrivesc. Un articol își enumeră accesoriile, un accesoriu articolele cu care se potrivește; este suficientă o parte.
+Accessory list: {}	Listă de accesorii: {}
+Accessory lists	Liste de accesorii
 Accessory, mounted: {}	Accesoriu, montat: {}
 Add connection point	Adăugare punct de conexiune
 Add cutout	Adăugare decupaj
@@ -19,6 +21,7 @@ Add to the parts database	Adăugare în baza de date de articole
 Adds the macros of the file to the macro library	Adaugă macro-urile din fișier în biblioteca de macro-uri
 All parts are up to date	Toate articolele sunt actualizate
 Already in the parts database	Deja în baza de date de articole
+An accessory cannot have accessories of its own.	Un accesoriu nu poate avea accesorii proprii.
 Apply {} updates	Aplicare {} actualizări
 Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Zone ale carcasei fără aparate (amplasare) sau fără decupaje și găuri (decupaj); poziție și dimensiune în coordonatele feței, ca la elementele ei.
 Check the parts database for updates	Verificare actualizări în baza de date de articole
@@ -71,6 +74,7 @@ Import SVG…	Import SVG…
 Import its model…	Importă modelul ei…
 In the door in front of the part when it is mounted on the mounting plate	În ușă, în fața articolului, când este montat pe placa de montaj
 In the door, when they differ from the cutouts	În ușă, când diferă de decupaje
+Insert the list complete	Inserează lista completă
 Internal values of the EPLAN part exchange (0: undefined)	Valori interne ale schimbului de articole EPLAN (0: nedefinit)
 Isometric view, everything shown	Vedere izometrică, totul vizibil
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Se conectează numai la serverul de articole pe care îl indicați, care primește cererile dumneavoastră, datele de conectare și articolele pe care le salvați. Operatorul acestuia are propria notificare de confidențialitate.

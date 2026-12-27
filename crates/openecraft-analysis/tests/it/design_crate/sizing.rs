@@ -1,27 +1,10 @@
-#![allow(unused_imports)]
 use openecraft_core::sizing::*;
 // uses of the module
-use openecraft_core::electrical::ConditionsExt;
-
-use openecraft_i18n::tr_fmt;
-
 use openecraft_core::model::*;
-
 use openecraft_core::units::{check_rating, parse_current, parse_voltage};
-
-use openecraft_core::netlist::{Connection, Netlist, PinRef};
-
-use openecraft_core::parts::{kind_of_symbol, FnKind, Part};
-
-use openecraft_core::potentials::props_of;
-
-use openecraft_core::issue::{Issue, Severity};
-
-use openecraft_core::symbols::{ContactKind, Func};
-
-use std::collections::{BTreeSet, HashSet, VecDeque};
-
-use openecraft_core::model::rules::VOLTAGE_DROP_LIMIT;
+use openecraft_core::netlist::Netlist;
+use openecraft_core::parts::{FnKind, Part};
+use std::collections::BTreeSet;
 use openecraft_core::geom::p;
 use openecraft_core::parts::{FunctionTemplate, PartRef};
 use openecraft_core::analysis::Analysis;

@@ -1,19 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::routing3d::room::*;
 // uses of the module
-use openecraft_core::routing3d::grid::Space;
-
-use openecraft_core::routing3d::{entries, End, Glands, RoutingRules};
-
 use openecraft_core::model::Project;
-
-use openecraft_core::panel::{self, Face, PanelItem, SitePose};
-
-use openecraft_core::parts::vec3::{add, manhattan, norm, sub, V3};
-
-use openecraft_i18n::tr;
-
-use std::collections::{HashMap, VecDeque};
+use openecraft_core::panel::{self, Face};
+use openecraft_core::parts::vec3::{add, manhattan, sub, V3};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::geom::p;
 use openecraft_core::model::routing3d::RouteKind;

@@ -446,6 +446,9 @@ fn slim(p: &Part) -> Part {
         // For finding accessories (`Store::accessories`).
         accessories: p.accessories.clone(),
         fits: p.fits.clone(),
+        accessory: p.accessory,
+        accessory_list: p.accessory_list,
+        components: if p.is_accessory_list() { p.components.clone() } else { Vec::new() },
         // For the dashboard (`Store::dashboard`).
         width: p.width,
         height: p.height,

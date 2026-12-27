@@ -260,6 +260,14 @@ fn read_by(stream: &mut TcpStream, buf: &mut [u8], left: &dyn Fn() -> Duration, 
     Ok(())
 }
 
+/// Sends every message of the connection at once. Otherwise the system keeps a small one back until the
+/// other side acknowledged the one before, which waits for more to come (some 40 ms on Linux, 200 on
+/// Windows): two messages of one side after each other would hold up every handshake, and with it a
+/// place of the host's ([`super::super::local::HANDSHAKES_PER_ADDRESS`]). Whole messages are written, so nothing is lost by it.
+fn at_once(stream: &TcpStream) -> io::Result<()> {
+    stream.set_nodelay(true)
+}
+
 /// The guest's side of the handshake on `stream`: [`io::ErrorKind::PermissionDenied`] when the
 /// host does not prove that it knows `secret` (another program, an old session file) or
 /// refuses the guest's proof (it answers that with bytes that are no proof); a connection the
@@ -271,6 +279,7 @@ pub fn connect(stream: TcpStream, secret: &Secret, device: &super::peer::Device)
 
 fn connect_within(mut stream: TcpStream, secret: &Secret, device: &super::peer::Device, limit: Duration) -> io::Result<Sealed> {
     let left = deadline(limit);
+    at_once(&stream)?;
     stream.set_write_timeout(Some(limit))?;
     stream.write_all(MAGIC)?;
     stream.flush()?;
@@ -305,6 +314,7 @@ pub(crate) fn accept_unless(stream: TcpStream, secret: &Secret, device: &super::
 
 fn accept_within(mut stream: TcpStream, secret: &Secret, device: &super::peer::Device, limit: Duration, cut: &AtomicBool) -> io::Result<Sealed> {
     let left = deadline(limit);
+    at_once(&stream)?;
     stream.set_write_timeout(Some(limit))?;
     let mut hello = [0u8; 12];
     read_by(&mut stream, &mut hello, &left, Some(cut))?;

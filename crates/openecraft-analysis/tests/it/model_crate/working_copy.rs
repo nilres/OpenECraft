@@ -1,13 +1,9 @@
-#![allow(unused_imports)]
 use std::sync::Mutex;
 use openecraft_core::working_copy::*;
 // uses of the module
-use openecraft_core::fsys::{FileSystem, Native};
 use openecraft_core::model::Project;
 use openecraft_core::objectid::{Client, Clients};
-use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-use std::path::Path;
 use openecraft_core::history::History;
 use openecraft_core::model::{ConnDef, Page, PageKind, SymbolInst, TextItem};
 use openecraft_core::objectid::{counter_of, make};

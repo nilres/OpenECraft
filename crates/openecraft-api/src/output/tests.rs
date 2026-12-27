@@ -475,6 +475,36 @@ fn what_leaves_the_project_needs_the_right_to_export() {
 }
 
 #[test]
+fn a_batch_adds_a_page_and_sets_the_project_info_in_one_step() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let before = prj.clone();
+    let mut history = openecraft_core::history::History::new(&prj);
+    let steps = json!({ "steps": [
+        { "command": "set_project_info", "args": { "company": "ACME" } },
+        { "command": "add_page", "args": { "name": "900", "description": "Spare" } },
+        { "command": "set_page", "args": { "page": "900", "description": "Reserve" } },
+    ] });
+    let batch = batch_steps(&plugins, Some(&prj), steps.as_object().unwrap()).unwrap();
+    let run = |batch: &crate::Batch, history: &mut openecraft_core::history::History, prj: &mut Project| plugins.run_batch(batch, history, prj, openecraft_core::engine::Origin::Mcp, false, false);
+    run(&batch, &mut history, &mut prj).unwrap();
+    assert_eq!((prj.info.company.as_str(), prj.pages.len()), ("ACME", before.pages.len() + 1));
+    assert_eq!(prj.pages.last().unwrap().description, "Reserve", "a later step finds the page");
+    assert_eq!(history.undo_steps(), 1);
+
+    // A step that fails takes the page back, and a logo file is not read.
+    let steps = json!({ "steps": [{ "command": "add_page" }, { "command": "set_project_info", "args": { "logo": "logo.png" } }] });
+    let batch = batch_steps(&plugins, Some(&prj), steps.as_object().unwrap()).unwrap();
+    let kept = prj.clone();
+    let e = run(&batch, &mut history, &mut prj).unwrap_err();
+    assert!(e.contains("Step 1") && e.contains("logo"), "{e}");
+    assert!(prj == kept);
+    // Tools of the session are no steps, and an event handler has none of the two.
+    assert!(batch_steps(&plugins, Some(&prj), json!({ "steps": [{ "command": "undo" }] }).as_object().unwrap()).is_err());
+    assert!(plugins.batch(&[json!({ "command": "add_page" })]).is_err());
+}
+
+#[test]
 fn the_page_of_an_export_of_several_pages_counts() {
     let mut prj = demo_project();
     let mut export = |page: &str| run("export", Some(&mut prj), json!({ "format": "pdf", "page": page }), &mut NoFiles).map(|v| v.as_str().unwrap().matches("/Type /Page ").count());

@@ -67,7 +67,7 @@ fn every_kind() -> Project {
         contact_image: Some(ArrangedText::default()),
         ..Default::default()
     });
-    let lib = crate::model::standards::Library { plot_frame: vec![crate::frame::PlotFrame { artwork: vec![text.clone()], ..Default::default() }], page_template: vec![template], title_block: vec![Form { name: "TB".into(), items: vec![form_text()] }], report_form: of_standard.0, report_scheme: vec![of_standard.1], ..Default::default() };
+    let lib = crate::model::standards::Library { plot_frame: vec![crate::frame::PlotFrame { artwork: vec![text.clone()], ..Default::default() }], page_template: vec![template], title_block: vec![Form { name: "TB".into(), items: vec![form_text()] }], report_form: of_standard.0, report_scheme: vec![of_standard.1], property_scheme: prj.property_db.schemes.clone(), ..Default::default() };
     prj.standards.libraries.insert("acme".into(), lib);
     each(&mut prj, &mut |s| *s = 2.0);
     if let Item::Text(t) = &mut prj.model_options.lost[0].item {
@@ -89,10 +89,10 @@ fn every_kind_of_text_size_is_visited() {
     // text, property, wire label; own symbol: text, field, property block; title block; report
     // form: size, header, row; scheme; frame; stamp; layer; page template: text, property, wire
     // label, symbol definition; placement scheme: entry, pin labels, contact image; standard:
-    // frame, page template (4), title block, report form (3), scheme; tag block of the page symbol; label of a panel item; text of the
+    // frame, page template (4), title block, report form (3), scheme, placement scheme (3); tag block of the page symbol; label of a panel item; text of the
     // floor plan of a room; name of a segment of the plant layout (the tag of a place left as
     // drawn is none); user defined text of the page symbol.
-    assert_eq!(sizes(&mut every_kind()).len(), 43);
+    assert_eq!(sizes(&mut every_kind()).len(), 46);
 }
 
 #[test]

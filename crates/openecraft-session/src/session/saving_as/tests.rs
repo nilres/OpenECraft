@@ -81,6 +81,26 @@ fn the_window_goes_on_while_the_new_folder_is_written_and_the_edits_go_there_too
 }
 
 #[test]
+fn the_files_of_a_save_as_are_on_the_disk_before_the_manifest_gets_its_name() {
+    use openecraft_core::fsys::{unflushed, Call};
+    let memory = Arc::new(MemoryFs::logged());
+    let fs: Fs = memory.clone();
+    ProjectFolderStore::create_in(&fs, &manifest(), &demo_project()).unwrap();
+    let mut s = opened(&fs, &manifest());
+    s.set_runner(Some(threads()));
+    memory.calls();
+    assert!(save_as(&mut s) && s.finish_save_as());
+    let calls = memory.calls();
+    let copy = |calls: &[Call]| -> Vec<PathBuf> { unflushed(calls).into_iter().filter(|path| path.starts_with(target().parent().unwrap())).collect() };
+    let placed = calls.iter().position(|call| matches!(call, Call::Rename(_, to) if *to == target())).expect("its name comes last");
+    assert_eq!(copy(&calls[..placed]), Vec::<PathBuf>::new(), "every file and folder before the name");
+    let written = calls[..placed].iter().filter(|call| matches!(call, Call::Create(path) if path.starts_with(target().parent().unwrap().join("pages")))).count();
+    assert!(written >= demo_project().pages.len());
+    let flushed = calls[placed..].iter().any(|call| *call == Call::Flush(target().parent().unwrap().to_path_buf()));
+    assert!(flushed, "then the name");
+}
+
+#[test]
 fn a_project_without_a_folder_gets_its_first_one_beside_the_window() {
     let gated = Gated::new(MemoryFs::shared());
     let mut project = demo_project();

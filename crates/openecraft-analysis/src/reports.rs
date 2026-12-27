@@ -63,7 +63,7 @@ pub(crate) fn step_table(prj: &Project, an: &Analysis, kind: ReportKind) -> Tabl
         ReportKind::BillOfMaterials => bom(prj, idx, &an.wiring, conns),
         ReportKind::TerminalDiagram => terminal_diagram(prj, netlist, open, conns),
         ReportKind::PlugDiagram => plug_diagram(prj, netlist, open),
-        ReportKind::ConnectionList => connection_list(prj, conns),
+        ReportKind::ConnectionList => connection_list(prj, netlist, open, conns),
         ReportKind::RevisionOverview => revision_overview(prj),
         ReportKind::PotentialList => potential_list(prj, netlist),
         ReportKind::PanelWiring => panel_wiring(prj, &an.wiring, &an.open_wires),
@@ -168,10 +168,10 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         // The scope of the caller is that of the project: the view needs its own, or every row adds up the columns of the
         // pages before it.
         ReportKind::ConnectionList => Some((
-            vec![Pages, Rest, Connections],
+            vec![Pages, Rest, Netlist, Open, Connections],
             Arc::new(move |rd: &Reader| {
                 let prj = rd.view(&project);
-                Ok(openecraft_core::frame::with_column_offsets(&prj, || connection_list(&prj, rd.connections())))
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || connection_list(&prj, rd.netlist(), rd.open(), rd.connections())))
             }),
         )),
         // The property columns read the project information when a format shows it (`project.name`).
@@ -1116,7 +1116,9 @@ fn plug_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
     t
 }
 
-fn connection_list(prj: &Project, conns: &[Connection]) -> Table {
+/// The connections, then the supply connections ([`openecraft_core::netlist::supply_connections`]) with their
+/// potential as the source.
+fn connection_list(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Wire no."), 0.8),
         (tr_const!("Potential"), 1.0),
@@ -1131,6 +1133,12 @@ fn connection_list(prj: &Project, conns: &[Connection]) -> Table {
     ]);
     for c in conns {
         t.push(connection_cells(prj, c).into(), connection_target(prj, c));
+    }
+    for c in openecraft_core::netlist::supply_connections(prj, nl, open, conns) {
+        let mut cells = connection_cells(prj, &c);
+        cells[2] = c.net.clone();
+        cells[4] = pin_place(prj, c.b);
+        t.push(cells.into(), Some((c.b.page, prj.pages[c.b.page].symbols[c.b.sym].id)));
     }
     t
 }

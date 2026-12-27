@@ -498,6 +498,9 @@ pub fn column_offsets(prj: &Project) -> Vec<usize> {
 /// [`column_offsets`] with the numbering of each page's frame.
 fn offsets_and_numberings(prj: &Project) -> Vec<(usize, ColumnNumbering)> {
     let mut frames = FrameColumns(Vec::new());
+    let own: Vec<(usize, ColumnNumbering)> = (0..prj.pages.len()).map(|i| frames.of(prj, i)).collect();
+    // Drawing a page asks for this in every frame: the groups are counted only when a frame numbers by them.
+    let grouped = own.iter().any(|(_, numbering)| matches!(numbering, ColumnNumbering::Structure(_)));
     let mut project = 0;
     // Columns so far per aspect and identifiers of it and the aspects above.
     let mut groups: std::collections::HashMap<(Aspect, Vec<&str>), usize> = std::collections::HashMap::new();
@@ -505,8 +508,7 @@ fn offsets_and_numberings(prj: &Project) -> Vec<(usize, ColumnNumbering)> {
         Aspect::ALL.into_iter().take_while(|x| *x <= a).map(|x| crate::model::structure_levels::page_aspect(page, x)).collect()
     }
     let mut out = Vec::with_capacity(prj.pages.len());
-    for (i, page) in prj.pages.iter().enumerate() {
-        let (columns, numbering) = frames.of(prj, i);
+    for (page, (columns, numbering)) in prj.pages.iter().zip(own) {
         let offset = match numbering {
             ColumnNumbering::Page => 0,
             ColumnNumbering::Project => project,
@@ -515,7 +517,7 @@ fn offsets_and_numberings(prj: &Project) -> Vec<(usize, ColumnNumbering)> {
         out.push((offset, numbering));
         if has_strips(page.kind) {
             project += columns;
-            for a in Aspect::ALL {
+            for a in Aspect::ALL.into_iter().filter(|_| grouped) {
                 *groups.entry((a, key(page, a))).or_insert(0) += columns;
             }
         }

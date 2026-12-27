@@ -399,6 +399,7 @@ Progressive feeders	Progresivní rozdělovače
 Project {} not found	Projekt {} nebyl nalezen
 Projects	Projekty
 Projects in use	Používané projekty
+Projects not opened	Neotevřené projekty
 Protection devices	Ochranná zařízení
 Proximity switches	Přibližovací spínače
 Pump brackets	Konzoly čerpadel
@@ -434,7 +435,6 @@ Restore from a file	Obnovit ze souboru
 Return flushing filters, all-autom.	Samočisticí filtry se zpětným proplachem, plně automatické
 Revision {} on the server	Revize {} na serveru
 Ribbon cables	Plochý kabel
-Roles	Role
 Roof hook	Střešní hák
 Routing accessories	Příslušenství pro uložení
 Routing path (topology)	Úsek trasy (topologie)
@@ -562,6 +562,7 @@ The roles given here apply to this catalog and its parts, whatever their manufac
 The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Zde přidělené role platí pro tento projekt; odepřít odebírá práva role. Odepření ruší jen správci.
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Role, přidělení, skupiny a přístup bez přihlášení, s verzí serveru. Obnovení nahradí role a přidělení a přidá skupiny; adresářové služby zůstanou, jak jsou nastaveny na serveru.
 The server cannot be reached	Server není dostupný
+The server could not read these projects and left their files as they are.	Server nemohl tyto projekty přečíst a ponechal jejich soubory beze změny.
 The server keeps the last {} ended sessions.	Server uchovává poslední ukončené relace, nejvýše {}.
 The server offers no sign-in with Cloudflare Access ({})	Server nenabízí přihlášení přes Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Server zaznamenává, kdo a kdy artikl změnil (historie artiklu).

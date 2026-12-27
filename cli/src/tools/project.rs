@@ -113,7 +113,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool { name: UNDO.name, help: UNDO.help, params: UNDO.params, needs_project: true, run: undo },
     Tool { name: REDO.name, help: REDO.help, params: REDO.params, needs_project: true, run: redo },
-    Tool { name: BATCH.name, help: BATCH.help, params: BATCH.params, needs_project: true, run: batch },
+    Tool { name: BATCH.name, help: BATCH.help, params: BATCH_PARAMS, needs_project: true, run: batch },
     Tool { name: RUN_CODE.name, help: RUN_CODE.help, params: RUN_CODE.params, needs_project: true, run: run_code },
 ];
 
@@ -467,8 +467,24 @@ fn redo(s: &mut Session, _: &Args) -> Result<Value, String> {
     Ok(json!({ "redone": done, "can_undo": s.can_undo(), "can_redo": s.can_redo() }))
 }
 
+/// Those of [`BATCH`], and the file a front end with files can take the steps from.
+const BATCH_PARAMS: &[Param] = &[
+    optional("steps", Kind::List, tr_const!("The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]")),
+    optional("script", Kind::Str, tr_const!("Script file with the steps as JSON: a list of steps or an object with steps")),
+    optional("dry_run", Kind::Bool, tr_const!("Change nothing: run the commands on a copy and answer with the changes they would make to each object")),
+];
+
 fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let batch = openecraft_api::output::batch_steps(&s.plugins, s.project().ok(), a.0)?;
+    let mut args = a.0.clone();
+    args.insert("steps".into(), Value::Array(super::management::listed_steps(a)?));
+    // The steps of a file are looked at like those of the call.
+    if a.str("script").is_some_and(|f| !f.trim().is_empty()) {
+        if let Some(limits) = s.mcp_limits() {
+            crate::mcp::confine_files(s, &limits, BATCH.name, &mut args)?;
+        }
+        crate::mcp::check_step(s, BATCH.name, &args)?;
+    }
+    let batch = openecraft_api::output::batch_steps(&s.plugins, s.project().ok(), &args)?;
     if a.flag("dry_run") {
         return openecraft_api::output::preview_batch(&s.plugins, s.project()?, &batch, s.origin, s.is_folder());
     }
