@@ -3,11 +3,11 @@
 //! selection or a drawing tool.
 
 use super::{anchor_edit, field_kind_edit, picture_source_edit, point_edit, symbol_grips};
-use crate::app::drawing_ui::{paint_button, side_title};
+use crate::app::drawing_ui::{line_type_title, paint_button, side_title};
 use openecraft_core::fluid::PortKind;
 use openecraft_core::geom::P;
 use openecraft_core::render;
-use openecraft_core::symbols::{Anchor, BlockAlign, FieldKind, LabelSide, Paint, PictureSource, Prim, SymbolDomain};
+use openecraft_core::symbols::{Anchor, BlockAlign, Dash, FieldKind, LabelSide, Paint, PictureSource, Prim, SymbolDomain};
 use openecraft_core::symlib::{Hit, UserSymbol};
 use openecraft_i18n::tr;
 use openecraft_ui::ui_kit::{card, card_header};
@@ -34,7 +34,7 @@ pub enum Attr {
     Color(Option<[u8; 3]>),
     /// 0 is the normal line width of a symbol.
     LineWidth(f32),
-    Dashed(bool),
+    LineType(Dash),
     Fill(bool),
     FillColor(Option<[u8; 3]>),
     Internal(bool),
@@ -159,13 +159,13 @@ fn visit_prim(prim: &mut Prim, f: &mut dyn FnMut(&mut Attr)) {
     }
 }
 
-fn visit_line(color: &mut Option<[u8; 3]>, width: &mut f32, dashed: &mut bool, f: &mut dyn FnMut(&mut Attr)) {
+fn visit_line(color: &mut Option<[u8; 3]>, width: &mut f32, dashed: &mut Dash, f: &mut dyn FnMut(&mut Attr)) {
     field!(f, Color, *color);
     field!(f, LineWidth, *width);
-    field!(f, Dashed, *dashed);
+    field!(f, LineType, *dashed);
 }
 
-fn visit_shape((color, width, dashed): (&mut Option<[u8; 3]>, &mut f32, &mut bool), fill: &mut bool, paint: &mut Paint, f: &mut dyn FnMut(&mut Attr)) {
+fn visit_shape((color, width, dashed): (&mut Option<[u8; 3]>, &mut f32, &mut Dash), fill: &mut bool, paint: &mut Paint, f: &mut dyn FnMut(&mut Attr)) {
     let mut stroke = !paint.no_stroke;
     field!(f, Stroke, stroke);
     visit_line(color, width, dashed, f);
@@ -225,7 +225,7 @@ pub struct Pen(Vec<Attr>);
 
 impl Default for Pen {
     fn default() -> Pen {
-        Pen(vec![Attr::Stroke(true), Attr::Color(None), Attr::LineWidth(0.0), Attr::Dashed(false), Attr::Fill(false), Attr::FillColor(None)])
+        Pen(vec![Attr::Stroke(true), Attr::Color(None), Attr::LineWidth(0.0), Attr::LineType(Dash::Solid), Attr::Fill(false), Attr::FillColor(None)])
     }
 }
 
@@ -288,7 +288,7 @@ impl Section {
             Attr::Length(_) | Attr::Width(_) | Attr::Height(_) | Attr::Radius(_) | Attr::Closed(_) | Attr::Picture(_) => Section::Geometry,
             Attr::Text(_) | Attr::Field(_) | Attr::TextSize(_) | Attr::TextWidth(_) | Attr::Align(_) | Attr::Angle(_) | Attr::RowStep(_) | Attr::Flow(_) => Section::Text,
             Attr::Color(_) if texts => Section::Text,
-            Attr::Stroke(_) | Attr::Color(_) | Attr::LineWidth(_) | Attr::Dashed(_) | Attr::Fill(_) | Attr::FillColor(_) => Section::Paint,
+            Attr::Stroke(_) | Attr::Color(_) | Attr::LineWidth(_) | Attr::LineType(_) | Attr::Fill(_) | Attr::FillColor(_) => Section::Paint,
             Attr::Internal(_) | Attr::Directions(_) | Attr::Side(_) | Attr::Port(_) => Section::Connection,
         }
     }
@@ -348,7 +348,7 @@ fn cards(ui: &mut egui::Ui, attrs: &mut [Attr], mut place: Option<PlaceRows<'_>>
                         }
                         // The menus of the colours switch these.
                         Attr::Stroke(_) | Attr::Fill(_) => {}
-                        Attr::LineWidth(_) | Attr::Dashed(_) if !drawn => {}
+                        Attr::LineWidth(_) | Attr::LineType(_) if !drawn => {}
                         _ => row(ui, attr),
                     }
                 }
@@ -399,7 +399,7 @@ fn row(ui: &mut egui::Ui, attr: &mut Attr) {
         Attr::Angle(_) => tr("Angle"),
         Attr::Flow(_) => tr("Flow alignment"),
         Attr::LineWidth(_) => tr("Line width"),
-        Attr::Dashed(_) => tr("Dashed"),
+        Attr::LineType(_) => tr("Line type"),
         Attr::Internal(_) => tr("Internal bridge attachment"),
         Attr::Directions(_) => tr("Side contact directions"),
         Attr::Side(_) => tr("Designation side"),
@@ -438,8 +438,16 @@ fn row(ui: &mut egui::Ui, attr: &mut Attr) {
                 }
             });
         }
-        Attr::Closed(on) | Attr::Dashed(on) | Attr::Internal(on) => {
+        Attr::Closed(on) | Attr::Internal(on) => {
             ui.checkbox(on, "");
+        }
+        Attr::LineType(dash) => {
+            let table = openecraft_core::graphics::builtin_line_types();
+            let types = Dash::ALL.map(|t| (line_type_title(t.name()), table[t as usize].pattern.as_slice()));
+            let mut chosen = *dash as usize;
+            if openecraft_ui::ui_kit::line_type_button(ui, &mut chosen, &types) {
+                *dash = Dash::ALL[chosen];
+            }
         }
         Attr::LineWidth(width) => {
             openecraft_ui::ui_kit::width_button(ui, width, render::SYMBOL_W);

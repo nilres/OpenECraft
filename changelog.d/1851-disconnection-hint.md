@@ -1,0 +1,1 @@
+- **Short circuit check:** when a protective device does not disconnect a fault in time, the check also names what would: a more sensitive characteristic at the same rated current, else the highest rated current of its characteristic (#1851).

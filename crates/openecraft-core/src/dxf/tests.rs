@@ -543,9 +543,9 @@ fn a_symbol_drawing_reads_back_as_the_same_graphics_pins_and_bridges() {
         key: "dxf_round".into(),
         name: "Round".into(),
         prims: vec![
-            crate::symbols::Prim::Line { a: p(2.0, 3.0), b: p(8.0, 3.0), dashed: false, color: None, width: 0.0 },
-            crate::symbols::Prim::Circle { c: p(5.0, 9.0), r: 2.0, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() },
-            crate::symbols::Prim::Poly { pts: vec![p(2.0, 12.0), p(8.0, 12.0), p(5.0, 15.0)], closed: true, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() },
+            crate::symbols::Prim::Line { a: p(2.0, 3.0), b: p(8.0, 3.0), dashed: Default::default(), color: None, width: 0.0 },
+            crate::symbols::Prim::Circle { c: p(5.0, 9.0), r: 2.0, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() },
+            crate::symbols::Prim::Poly { pts: vec![p(2.0, 12.0), p(8.0, 12.0), p(5.0, 15.0)], closed: true, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() },
         ],
         pins: vec![
             crate::symlib::UserPin { pos: p(2.0, 3.0), label: "1".into(), ..Default::default() },
@@ -610,7 +610,7 @@ fn a_symbol_imports_at_the_position_it_was_exported_from() {
     let u = crate::model::symlib::UserSymbol {
         key: "dxf_place".into(),
         name: "Place".into(),
-        prims: vec![crate::symbols::Prim::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), dashed: false, color: None, width: 0.0 }],
+        prims: vec![crate::symbols::Prim::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), dashed: Default::default(), color: None, width: 0.0 }],
         pins: vec![crate::symlib::UserPin { pos: p(0.0, 0.0), label: "1".into(), ..Default::default() }],
         ..Default::default()
     };
@@ -637,7 +637,7 @@ fn an_appended_drawing_keeps_the_symbol_and_shifts_its_pins() {
         key: "dxf_open".into(),
         name: "Open".into(),
         letter: "K".into(),
-        prims: vec![crate::symbols::Prim::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), dashed: false, color: None, width: 0.0 }],
+        prims: vec![crate::symbols::Prim::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), dashed: Default::default(), color: None, width: 0.0 }],
         pins: vec![crate::symlib::UserPin { pos: p(0.0, 0.0), label: "1".into(), ..Default::default() }],
         ..Default::default()
     };
@@ -645,7 +645,7 @@ fn an_appended_drawing_keeps_the_symbol_and_shifts_its_pins() {
         key: "dxf_part".into(),
         name: "Part".into(),
         letter: "X".into(),
-        prims: vec![crate::symbols::Prim::Line { a: p(0.0, 0.0), b: p(4.0, 0.0), dashed: false, color: None, width: 0.0 }],
+        prims: vec![crate::symbols::Prim::Line { a: p(0.0, 0.0), b: p(4.0, 0.0), dashed: Default::default(), color: None, width: 0.0 }],
         pins: vec![crate::symlib::UserPin { pos: p(0.0, 0.0), label: "A".into(), ..Default::default() }, crate::symlib::UserPin { pos: p(4.0, 0.0), label: "B".into(), ..Default::default() }],
         bridges: vec![(0, 1)],
         ..Default::default()
@@ -703,7 +703,7 @@ fn symbol_and_pin_fields_have_height_one() {
     let u = crate::model::symlib::UserSymbol {
         key: "dxf_height".into(),
         name: "Height".into(),
-        prims: vec![crate::symbols::Prim::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), dashed: false, color: None, width: 0.0 }],
+        prims: vec![crate::symbols::Prim::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), dashed: Default::default(), color: None, width: 0.0 }],
         pins: vec![crate::symlib::UserPin { pos: p(0.0, 0.0), label: "1".into(), ..Default::default() }],
         ..Default::default()
     };
@@ -719,7 +719,7 @@ fn the_symbol_block_sits_above_the_objects_and_is_inserted_at_its_centre() {
     let u = crate::model::symlib::UserSymbol {
         key: "dxf_block".into(),
         name: "Block".into(),
-        prims: vec![crate::symbols::Prim::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), dashed: false, color: None, width: 0.0 }],
+        prims: vec![crate::symbols::Prim::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), dashed: Default::default(), color: None, width: 0.0 }],
         ..Default::default()
     };
     let dxf = symbol_dxf(&u);
@@ -891,7 +891,7 @@ fn inputs_and_conditions_come_back_whether_they_show_or_not() {
     use crate::symbols::FieldKind;
     use crate::symlib::{InputKind, SymbolInput};
     let when = |when: &str, draw: Prim| Prim::When { when: when.into(), draw: Box::new(draw) };
-    let line = Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: false, color: None, width: 0.0 };
+    let line = Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: Default::default(), color: None, width: 0.0 };
     let corners = [p(0.0, 0.0), p(4.0, 0.0), p(4.0, 4.0), p(0.0, 4.0)];
     let u = UserSymbol {
         key: "dxf_inputs".into(),
@@ -902,7 +902,7 @@ fn inputs_and_conditions_come_back_whether_they_show_or_not() {
         ],
         prims: vec![
             when("usb", line.clone()),
-            when("outlets >= 2", when("usb", Prim::Circle { c: p(4.0, 4.0), r: 2.0, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() })),
+            when("outlets >= 2", when("usb", Prim::Circle { c: p(4.0, 4.0), r: 2.0, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() })),
             when("usb", Prim::Field { kind: FieldKind::Pin(1), pos: p(1.0, 1.0), size: 2.0, anchor: Anchor::Left, angle: None }),
             when("usb", Prim::PartPicture { source: crate::symbols::PictureSource::Part(1), corners, name: String::new(), data: Default::default() }),
             line,
@@ -926,15 +926,15 @@ fn fills_colours_and_widths_come_back_in_the_order_of_the_graphics() {
         key: "dxf_fill".into(),
         name: "Fill".into(),
         prims: vec![
-            Prim::Poly { pts: square.clone(), closed: true, fill: true, color: None, width: 0.0, dashed: false, paint: Default::default() },
-            Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: true, color: None, width: 0.0 },
-            Prim::Circle { c: p(4.0, 4.0), r: 1.0, fill: true, color: None, width: 0.0, dashed: false, paint: Default::default() },
-            Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: false, color: red, width: 0.0 },
-            Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: true, color: None, width: 0.5 },
-            Prim::Poly { pts: square.clone(), closed: true, fill: false, color: red, width: 0.5, dashed: false, paint: Default::default() },
-            Prim::Circle { c: p(4.0, 4.0), r: 2.0, fill: false, color: red, width: 0.0, dashed: false, paint: Default::default() },
-            Prim::Poly { pts: square.clone(), closed: true, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() },
-            Prim::Path { pts: square, closed: false, fill: false, color: red, width: 0.7, dashed: true, paint: Default::default() },
+            Prim::Poly { pts: square.clone(), closed: true, fill: true, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() },
+            Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: true.into(), color: None, width: 0.0 },
+            Prim::Circle { c: p(4.0, 4.0), r: 1.0, fill: true, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() },
+            Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: Default::default(), color: red, width: 0.0 },
+            Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: true.into(), color: None, width: 0.5 },
+            Prim::Poly { pts: square.clone(), closed: true, fill: false, color: red, width: 0.5, dashed: Default::default(), paint: Default::default() },
+            Prim::Circle { c: p(4.0, 4.0), r: 2.0, fill: false, color: red, width: 0.0, dashed: Default::default(), paint: Default::default() },
+            Prim::Poly { pts: square.clone(), closed: true, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() },
+            Prim::Path { pts: square, closed: false, fill: false, color: red, width: 0.7, dashed: true.into(), paint: Default::default() },
             Prim::Text { pos: p(1.0, 1.0), text: "Red".into(), size: 2.0, anchor: Anchor::Center, angle: None, color: red, width_factor: 1.0 },
         ],
         ..Default::default()
@@ -1023,7 +1023,7 @@ fn blocks_that_multiply_or_measures_that_are_not_finite_are_refused() {
     blocks.push_str("0\nBLOCK\n2\nB7\n10\n0\n20\n0\n0\nENDBLK\n");
     let bomb = format!("0\nSECTION\n2\nBLOCKS\n{blocks}0\nENDSEC\n0\nSECTION\n2\nENTITIES\n{}0\nENDSEC\n0\nEOF\n", "0\nINSERT\n2\nB0\n10\n0\n20\n0\n".repeat(10));
     assert!(crate::dxf_geometry::symbol_parts(&bomb).is_err());
-    let filled = Prim::Circle { c: p(4.0, 4.0), r: 2.5, fill: true, color: None, width: 0.0, dashed: false, paint: crate::symbols::Paint { fill_color: None, no_stroke: true } };
+    let filled = Prim::Circle { c: p(4.0, 4.0), r: 2.5, fill: true, color: None, width: 0.0, dashed: Default::default(), paint: crate::symbols::Paint { fill_color: None, no_stroke: true } };
     let dxf = symbol_dxf(&UserSymbol { key: "dxf_inf".into(), prims: vec![filled], ..Default::default() });
     let at = dxf.find("\n72\n2\n10\n").expect("the arc centre") + "\n72\n2\n10\n".len();
     let end = at + dxf[at..].find('\n').unwrap();
@@ -1064,9 +1064,9 @@ fn a_dxf_drawing_is_scaled_to_the_width_and_keeps_its_proportions() {
 #[test]
 fn outlines_keep_their_colour_width_and_fill() {
     let prims = vec![
-        Prim::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), dashed: false, color: Some([255, 0, 0]), width: 0.25 },
-        Prim::Poly { pts: vec![p(0.0, 0.0), p(5.0, 0.0), p(0.0, 5.0)], closed: true, fill: true, color: Some([0, 0, 255]), width: 0.0, dashed: false, paint: Default::default() },
-        Prim::Circle { c: p(20.0, 0.0), r: 2.0, fill: false, color: Some([0, 128, 0]), width: 0.0, dashed: false, paint: Default::default() },
+        Prim::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), dashed: Default::default(), color: Some([255, 0, 0]), width: 0.25 },
+        Prim::Poly { pts: vec![p(0.0, 0.0), p(5.0, 0.0), p(0.0, 5.0)], closed: true, fill: true, color: Some([0, 0, 255]), width: 0.0, dashed: Default::default(), paint: Default::default() },
+        Prim::Circle { c: p(20.0, 0.0), r: 2.0, fill: false, color: Some([0, 128, 0]), width: 0.0, dashed: Default::default(), paint: Default::default() },
     ];
     let u = UserSymbol { key: "dxf_outline".into(), name: "Outline".into(), prims: prims.clone(), pins: vec![pin(0.0, 0.0, "1", "")], ..Default::default() };
     // Drawn as objects the CAD program shows (a SOLID for the fill), not kept only in the JSON of the symbol.
@@ -1080,7 +1080,7 @@ fn a_filled_circle_is_a_solid_hatch_and_comes_back_filled() {
     let u = UserSymbol {
         key: "dxf_dot".into(),
         name: "Dot".into(),
-        prims: vec![Prim::Circle { c: p(20.0, 5.0), r: 2.0, fill: true, color: Some([255, 0, 0]), width: 0.0, dashed: false, paint: Default::default() }],
+        prims: vec![Prim::Circle { c: p(20.0, 5.0), r: 2.0, fill: true, color: Some([255, 0, 0]), width: 0.0, dashed: Default::default(), paint: Default::default() }],
         pins: vec![pin(0.0, 0.0, "1", "")],
         ..Default::default()
     };
@@ -1095,7 +1095,7 @@ fn a_filled_polygon_of_five_corners_is_a_solid_hatch_and_comes_back_filled() {
     let u = UserSymbol {
         key: "dxf_pent".into(),
         name: "Pentagon".into(),
-        prims: vec![Prim::Poly { pts: pts.clone(), closed: true, fill: true, color: Some([0, 0, 255]), width: 0.0, dashed: false, paint: Default::default() }],
+        prims: vec![Prim::Poly { pts: pts.clone(), closed: true, fill: true, color: Some([0, 0, 255]), width: 0.0, dashed: Default::default(), paint: Default::default() }],
         pins: vec![pin(0.0, 0.0, "1", "")],
         ..Default::default()
     };
@@ -1111,8 +1111,8 @@ fn shapes_with_an_outline_and_a_fill_of_their_own_come_back() {
     let (red, blue) = (Some([255, 0, 0]), Some([0, 0, 255]));
     let square = vec![p(0.0, 0.0), p(4.0, 0.0), p(4.0, 4.0), p(0.0, 4.0)];
     let five = vec![p(0.0, 0.0), p(6.0, 0.0), p(7.0, 4.0), p(3.0, 7.0), p(-1.0, 4.0)];
-    let poly = |pts: &Vec<P>, fill, color, width, dashed, paint| Prim::Poly { pts: pts.clone(), closed: true, fill, color, width, dashed, paint };
-    let circle = |fill, color, width, dashed, paint| Prim::Circle { c: p(4.0, 4.0), r: 3.0, fill, color, width, dashed, paint };
+    let poly = |pts: &Vec<P>, fill, color, width, dashed: bool, paint| Prim::Poly { pts: pts.clone(), closed: true, fill, color, width, dashed: dashed.into(), paint };
+    let circle = |fill, color, width, dashed: bool, paint| Prim::Circle { c: p(4.0, 4.0), r: 3.0, fill, color, width, dashed: dashed.into(), paint };
     let two = Paint { fill_color: blue, no_stroke: false };
     let only_fill = Paint { fill_color: None, no_stroke: true };
     for prim in [
@@ -1206,7 +1206,7 @@ fn the_symbol_block_sits_above_the_texts_too() {
     let field = Prim::Field { kind: FieldKind::Label, pos: p(0.0, -30.0), size: 3.0, anchor: Anchor::Left, angle: None };
     // The height each text reaches at least, in the drawing (y up).
     for (prim, highest) in [(Prim::PropertyBlock(block), 36.0), (turned, 20.0 + half), (field, 30.0)] {
-        let line = Prim::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), dashed: false, color: None, width: 0.0 };
+        let line = Prim::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), dashed: Default::default(), color: None, width: 0.0 };
         let dxf = symbol_dxf(&crate::model::symlib::UserSymbol { key: "dxf_above".into(), name: "Above".into(), prims: vec![line, prim.clone()], ..Default::default() });
         let y: f32 = dxf.split("0\nINSERT\n8\nOEC_LOGIC\n2\nOEC_SYMBOL\n10\n").nth(1).unwrap().lines().nth(2).unwrap().parse().unwrap();
         // The insertion point is 33.75 mm above the last field, that 10 mm above the highest object.
@@ -1223,7 +1223,7 @@ fn black_and_white_graphics_of_a_symbol_keep_their_colour() {
         .into_iter()
         .flat_map(|c| {
             let text = Prim::Text { pos: p(1.0, 9.0), text: "x".into(), size: 2.0, anchor: crate::symbols::Anchor::Left, angle: None, color: Some(c), width_factor: 1.0 };
-            [Prim::Poly { pts: square.clone(), closed: true, fill: true, color: Some(c), width: 0.0, dashed: false, paint: Default::default() }, text]
+            [Prim::Poly { pts: square.clone(), closed: true, fill: true, color: Some(c), width: 0.0, dashed: Default::default(), paint: Default::default() }, text]
         })
         .collect();
     let u = crate::model::symlib::UserSymbol { key: "dxf_black".into(), name: "Black".into(), prims, ..Default::default() };
@@ -1240,7 +1240,7 @@ fn a_png_of_a_symbol_is_an_image_object_a_cad_program_can_move() {
     let data = crate::document::Document::new("", &bytes).data;
     // Turned by 90 degrees, between two lines: the order of the graphics is kept.
     let corners = [p(10.0, 1.0), p(10.0, 7.0), p(4.0, 7.0), p(4.0, 1.0)];
-    let line = |y| Prim::Line { a: p(0.0, y), b: p(9.0, y), dashed: false, color: None, width: 0.0 };
+    let line = |y| Prim::Line { a: p(0.0, y), b: p(9.0, y), dashed: Default::default(), color: None, width: 0.0 };
     let prims = vec![line(1.0), Prim::Image { name: "logo ü.png".into(), data: data.clone(), corners }, line(2.0)];
     let u = crate::model::symlib::UserSymbol { key: "dxf_png".into(), name: "Png".into(), prims: prims.clone(), pins: vec![pin(0.0, 0.0, "1", "")], ..Default::default() };
     // A name another file has is left out.
@@ -1357,7 +1357,7 @@ fn the_picture_a_part_picture_shows_without_a_part_is_an_image_object() {
 #[test]
 fn a_graphic_in_a_block_of_an_older_drawing_is_read() {
     use crate::geom::p;
-    let line = |a, b, dashed| Prim::Line { a, b, dashed, color: Some([255, 0, 0]), width: 0.5 };
+    let line = |a, b, dashed: bool| Prim::Line { a, b, dashed: dashed.into(), color: Some([255, 0, 0]), width: 0.5 };
     let (first, graphic) = (line(p(0.0, 0.0), p(9.0, 0.0), false), line(p(1.0, 2.0), p(4.0, 2.0), true));
     let u = crate::model::symlib::UserSymbol { key: "dxf_old".into(), name: "Old".into(), prims: vec![first.clone()], pins: vec![pin(0.0, 0.0, "1", "")], ..Default::default() };
     let block = "0\nBLOCK\n8\n0\n2\nOEC_$GRAPHIC_1\n70\n2\n10\n0.0\n20\n0.0\n0\nLINE\n8\n0\n10\n1.0\n20\n-2.0\n11\n4.0\n21\n-2.0\n0\nENDBLK\n8\n0\n";
@@ -1375,7 +1375,7 @@ fn a_graphic_in_a_block_of_an_older_drawing_is_read() {
     // Turned: as it is drawn.
     let turned = read("90.0").prims;
     assert!(turned.len() == 2 && turned.contains(&first), "{turned:?}");
-    assert!(turned.iter().any(|q| matches!(q, Prim::Line { a, b, dashed: false, .. } if (a.x - b.x).abs() < 0.01 && ((a.y - b.y).abs() - 3.0).abs() < 0.01)), "{turned:?}");
+    assert!(turned.iter().any(|q| matches!(q, Prim::Line { a, b, dashed: crate::symbols::Dash::Solid, .. } if (a.x - b.x).abs() < 0.01 && ((a.y - b.y).abs() - 3.0).abs() < 0.01)), "{turned:?}");
 }
 
 #[test]
@@ -1391,10 +1391,10 @@ fn a_hatch_with_a_hole_or_a_pattern_covers_nothing() {
 #[test]
 fn a_kept_graphic_comes_back_to_its_place_after_an_attribute_block() {
     use crate::symbols::{BlockAlign, BlockRow, PropertyBlock};
-    let line = |y: f32| Prim::Line { a: p(0.0, y), b: p(9.0, y), dashed: false, color: None, width: 0.0 };
+    let line = |y: f32| Prim::Line { a: p(0.0, y), b: p(9.0, y), dashed: Default::default(), color: None, width: 0.0 };
     let rows = ["A", "", "C"].map(|t| BlockRow::Text(t.into())).to_vec();
     let block = PropertyBlock { rows, pos: p(0.0, 20.0), step: p(0.0, 4.0), size: 2.0, anchor: crate::symbols::Anchor::Left, angle: 0.0, align: BlockAlign::Start, color: None };
-    let kept = Prim::Path { pts: vec![p(0.0, 5.0), p(9.0, 5.0), p(9.0, 8.0)], closed: false, fill: false, color: None, width: 0.5, dashed: true, paint: Default::default() };
+    let kept = Prim::Path { pts: vec![p(0.0, 5.0), p(9.0, 5.0), p(9.0, 8.0)], closed: false, fill: false, color: None, width: 0.5, dashed: true.into(), paint: Default::default() };
     let prims = vec![Prim::PropertyBlock(block), line(1.0), kept.clone(), line(2.0)];
     let u = UserSymbol { key: "dxf_order".into(), name: "Order".into(), prims, pins: vec![pin(0.0, 0.0, "1", "")], ..Default::default() };
     let back = round_trip(&u).prims;
@@ -1427,7 +1427,7 @@ fn the_width_factor_of_a_text_comes_back() {
 
 #[test]
 fn the_grid_of_a_symbol_is_not_read_back() {
-    let line = Prim::Line { a: p(0.0, 0.0), b: p(8.0, 4.0), dashed: false, color: None, width: 0.0 };
+    let line = Prim::Line { a: p(0.0, 0.0), b: p(8.0, 4.0), dashed: Default::default(), color: None, width: 0.0 };
     let pin = crate::model::symlib::UserPin { pos: p(0.0, -4.0), ..Default::default() };
     let u = UserSymbol { key: "dxf_grid".into(), name: "Grid".into(), prims: vec![line], pins: vec![pin], ..Default::default() };
     let (plain, with) = (symbol_dxf_with(&u, &[], false), symbol_dxf_with(&u, &[], true));
@@ -1441,4 +1441,52 @@ fn the_grid_of_a_symbol_is_not_read_back() {
         back
     };
     assert_eq!(read(&with), read(&plain));
+}
+
+/// A line, an open and a closed polygon and a circle of each line type.
+fn graphics_of_every_line_type() -> Vec<Prim> {
+    use crate::symbols::Dash;
+    let mut prims = Vec::new();
+    for (i, dashed) in Dash::ALL.into_iter().enumerate() {
+        let y = 20.0 * i as f32;
+        prims.push(Prim::Line { a: p(0.0, y), b: p(30.0, y), dashed, color: None, width: 0.0 });
+        for closed in [false, true] {
+            let x = if closed { 80.0 } else { 40.0 };
+            prims.push(Prim::Poly { pts: vec![p(x, y), p(x + 30.0, y), p(x + 30.0, y + 8.0)], closed, fill: false, color: None, width: 0.5, dashed, paint: Default::default() });
+        }
+        prims.push(Prim::Circle { c: p(130.0, y), r: 6.0, fill: false, color: None, width: 0.0, dashed, paint: Default::default() });
+    }
+    prims
+}
+
+#[test]
+fn the_line_types_of_symbol_graphics_are_those_of_cad_programs() {
+    let u = UserSymbol { key: "user:types".into(), name: "Types".into(), prims: graphics_of_every_line_type(), ..Default::default() };
+    let dxf = symbol_dxf(&u);
+    for name in ["DASHED", "DASHDOT", "DOT", "DIVIDE"] {
+        assert!(dxf.contains(&format!("0\nLTYPE\n2\n{name}\n")), "{name}");
+        assert_eq!(dxf.matches(&format!("\n6\n{name}\n")).count(), 4, "{name}");
+    }
+    assert_eq!(round_trip(&u).prims, u.prims);
+}
+
+#[test]
+fn line_types_of_other_programs_become_the_nearest() {
+    use crate::symbols::Dash;
+    for (name, dash) in [
+        ("Continuous", Dash::Solid),
+        ("HIDDEN2", Dash::Dashed),
+        ("DASHEDX2", Dash::Dashed),
+        ("CENTER", Dash::DashDot),
+        ("DashDot2", Dash::DashDot),
+        ("DOTX2", Dash::Dotted),
+        ("PHANTOM", Dash::DashDotDot),
+        ("ACAD_ISO05W100", Dash::DashDot),
+    ] {
+        let table = "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLTYPE\n0\nLTYPE\n2\nACAD_ISO05W100\n49\n24.0\n49\n-3.0\n49\n0.0\n49\n-3.0\n0\nENDTAB\n0\nENDSEC\n";
+        let dxf = format!("{table}0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n6\n{name}\n10\n0.0\n20\n0.0\n11\n20.0\n21\n0.0\n0\nENDSEC\n0\nEOF\n");
+        let mut u = UserSymbol::default();
+        crate::dxf_geometry::symbol_parts(&dxf).unwrap().apply_to(&mut u);
+        assert!(matches!(u.prims[..], [Prim::Line { dashed, .. }] if dashed == dash), "{name}: {:?}", u.prims);
+    }
 }

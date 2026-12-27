@@ -128,6 +128,8 @@ pub struct DxfDraw {
     /// DXF layers with a dashing line type: the lines drawn solid on them are written
     /// CONTINUOUS, since the page draws its dashes itself.
     dashed_layers: HashSet<String>,
+    /// The line type of the graphic of a symbol that is written.
+    line_type: Option<&'static str>,
     /// Placed symbols as block references; otherwise exploded.
     blocks: bool,
     /// Block definitions in the order of their first use: name and entities.
@@ -306,7 +308,7 @@ impl DxfDraw {
     }
 
     fn new(user_layers: HashMap<String, String>, h: f32, blocks: bool) -> DxfDraw {
-        DxfDraw { out: String::new(), dx: 0.0, h, user_layer: None, user_layers, dashed_layers: HashSet::new(), blocks, defs: Vec::new(), symbol: None, sink: Sink::Out, field: None, place: None, exact_colours: false, objects: String::new() }
+        DxfDraw { out: String::new(), dx: 0.0, h, user_layer: None, user_layers, dashed_layers: HashSet::new(), line_type: None, blocks, defs: Vec::new(), symbol: None, sink: Sink::Out, field: None, place: None, exact_colours: false, objects: String::new() }
     }
 
     fn target(&mut self) -> &mut String {
@@ -359,10 +361,11 @@ impl DxfDraw {
         let name = self.layer_name(ink);
         let solid_on_dashed = !dashed && matches!(kind, "LINE" | "POLYLINE" | "CIRCLE") && self.dashed_layers.contains(&name);
         let colour = colour_codes(ink, self.exact_colours);
+        let line_type = self.line_type.unwrap_or("DASHED");
         let out = self.target();
         let _ = write!(out, "0\n{kind}\n8\n{name}\n{colour}");
         if dashed {
-            out.push_str("6\nDASHED\n");
+            let _ = write!(out, "6\n{line_type}\n");
         } else if solid_on_dashed {
             out.push_str("6\nCONTINUOUS\n");
         }
@@ -771,11 +774,15 @@ fn symbol_graphic(d: &mut DxfDraw, prim: &Prim, inst: &SymbolInst) {
         let flipped = corners.map(|q| p(q.x, -q.y));
         logic_block(d, "OEC_IMAGE", corners[0], &["NAME", "CORNERS", "SOURCE", "DATA"], &[name.to_string(), setting_text(&flipped), source, data.to_string()]);
     };
+    d.line_type = match prim {
+        Prim::Line { dashed, .. } | Prim::Poly { dashed, .. } | Prim::Circle { dashed, .. } => Some(dashed.dxf()),
+        _ => None,
+    };
     match prim {
         Prim::Text { .. } | Prim::Field { .. } | Prim::PropertyBlock(_) => texts_of(prim).iter().for_each(|t| text_object(d, t)),
         Prim::Image { name, data, corners } => image(d, name, data, corners, String::new()),
         Prim::PartPicture { source, name, data, corners } => image(d, name, data, corners, setting_text(source)),
-        Prim::Line { a, b, dashed, color, width } => d.line(*a, *b, *width, look(*color), *dashed),
+        Prim::Line { a, b, dashed, color, width } => d.line(*a, *b, *width, look(*color), !dashed.is_solid()),
         // A fill and the outline drawn over it are two objects, read back as one graphic (`dxf_geometry::merge_fills`).
         Prim::Poly { pts, closed, fill, color, width, dashed, paint } => {
             if *fill {
@@ -783,7 +790,7 @@ fn symbol_graphic(d: &mut DxfDraw, prim: &Prim, inst: &SymbolInst) {
                 if pts.len() > 4 { d.filled_polygon(pts, &[], ink) } else { d.poly(pts, true, 0.0, ink, true) }
             }
             if !(*fill && paint.no_stroke) {
-                d.polyline(pts, *closed || *fill, *width, look(*color), *dashed);
+                d.polyline(pts, *closed || *fill, *width, look(*color), !dashed.is_solid());
             }
         }
         Prim::Circle { c, r, fill, color, width, dashed, paint } => {
@@ -791,11 +798,12 @@ fn symbol_graphic(d: &mut DxfDraw, prim: &Prim, inst: &SymbolInst) {
                 d.filled_circle(*c, *r, look(paint.fill_color.or(*color)));
             }
             if !(*fill && paint.no_stroke) {
-                d.ring(*c, *r, *width, look(*color), *dashed);
+                d.ring(*c, *r, *width, look(*color), !dashed.is_solid());
             }
         }
         prim => crate::render::draw_prims(d, std::slice::from_ref(prim), inst, Ink::Line),
     }
+    d.line_type = None;
 }
 
 /// The ink of an object of a symbol: its own colour, else the line colour.

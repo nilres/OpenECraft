@@ -81,7 +81,7 @@ fn electrical_items_remain_selectable_inside_page_graphics() {
     let mut prj = Project::default();
     prj.symbols.push(UserSymbol {
         key: "user:frame".into(), func: Func::Graphic,
-        prims: vec![Prim::Line { a: p(0., 0.), b: p(300., 200.), dashed: false, color: None, width: 0.0 }],
+        prims: vec![Prim::Line { a: p(0., 0.), b: p(300., 200.), dashed: Default::default(), color: None, width: 0.0 }],
         ..Default::default()
     });
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:frame".into(), ..Default::default() });
@@ -695,7 +695,7 @@ fn designation_of_poles_on_one_point_is_dragged_together() {
     let (top, bottom) = (p(0.0, -4.0), p(0.0, 4.0));
     prj.symbols.push(UserSymbol {
         key: "user:poles".into(),
-        prims: vec![openecraft_core::symbols::Prim::Line { a: top, b: bottom, dashed: false, color: None, width: 0.0 }],
+        prims: vec![openecraft_core::symbols::Prim::Line { a: top, b: bottom, dashed: Default::default(), color: None, width: 0.0 }],
         pins: [top, bottom, top, bottom, top, bottom].iter().enumerate().map(|(i, q)| UserPin { pos: *q, label: (i + 1).to_string(), internal: false, ..Default::default() }).collect(),
         ..Default::default()
     });
@@ -3455,7 +3455,7 @@ fn kept_page() -> Project {
     use openecraft_core::{symbols::Prim, symlib::UserSymbol};
     let mut prj = Project::default();
     prj.layers.push(openecraft_core::model::graphics::Layer { name: "Notes".into(), ..Default::default() });
-    prj.symbols.push(UserSymbol { key: "user:box".into(), prims: vec![Prim::Line { a: p(0., 0.), b: p(20., 0.), dashed: false, color: None, width: 0.0 }], ..Default::default() });
+    prj.symbols.push(UserSymbol { key: "user:box".into(), prims: vec![Prim::Line { a: p(0., 0.), b: p(20., 0.), dashed: Default::default(), color: None, width: 0.0 }], ..Default::default() });
     prj.cables.push(Cable { id: 90, tag: "-W1".into(), cores: "BN BU".into(), ..Default::default() });
     let top = |x: f32| prj.symbol("coil").unwrap().pin_world(0, p(x, 100.), 0, false);
     let (a, b) = (top(60.), top(140.));
@@ -3494,7 +3494,7 @@ fn a_kept_scene_draws_every_change_of_the_project() {
     assert!(k.shows("the core of a cable", |k| k.edit(define_cable)));
     assert_eq!(cores(&k), [20, 21]);
     assert!(k.shows("a symbol moved", |k| k.edit(|prj| prj.pages[0].symbols[1].pos = p(150., 110.))));
-    let diagonal = openecraft_core::symbols::Prim::Line { a: p(0., 0.), b: p(20., 20.), dashed: false, color: None, width: 0.0 };
+    let diagonal = openecraft_core::symbols::Prim::Line { a: p(0., 0.), b: p(20., 20.), dashed: Default::default(), color: None, width: 0.0 };
     assert!(k.shows("a symbol of the library", |k| k.edit(|prj| prj.symbols[0].prims = vec![diagonal])));
     assert!(k.shows("the colour of a layer", |k| k.edit(|prj| prj.layers[0].color = Some([200, 40, 40]))));
     assert!(k.shows("a hidden layer", |k| k.edit(|prj| prj.layers[0].visible = false)));

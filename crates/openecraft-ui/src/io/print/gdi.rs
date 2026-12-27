@@ -310,7 +310,7 @@ impl Canvas<'_> {
                 }
                 let run = runs.last_mut()?;
                 run.chars.push(char);
-                run.glyphs.push(glyph.id.0);
+                run.glyphs.push(u16::try_from(glyph.id.0).ok()?);
                 run.starts.push(start.unwrap_or(0));
             }
         }
@@ -410,8 +410,8 @@ impl Canvas<'_> {
     fn picture(&self, node: &Node, ts: Transform) -> Result<(), String> {
         // Not the absolute bounds: `usvg` places those of pictures wrongly.
         let bounds = match node {
-            Node::Group(g) => g.layer_bounding_box().to_rect().transform(ts.pre_concat(g.transform())),
-            _ => node.stroke_bounding_box().transform(ts),
+            Node::Group(g) => g.layer_bounding_box().and_then(|b| b.to_rect().transform(ts.pre_concat(g.transform()))),
+            _ => node.stroke_bounding_box().and_then(|b| b.transform(ts)),
         };
         let Some(b) = bounds else { return Ok(()) };
         let p = self.placed;

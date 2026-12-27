@@ -197,8 +197,9 @@ pub fn gland_for(prj: &Project, diameter: f32) -> Option<String> {
 }
 
 /// Puts a cable gland `part` into `face` of enclosure `k`, in the first free place of
-/// rows across its depth from the middle, clear of what is on that face; `None` where it
-/// is full.
+/// rows across its depth from the middle, clear of what is on that face and within its
+/// flanges ([`panel::mounting_area`]), on them only where it does not fit otherwise; `None`
+/// where it is full.
 pub fn put_into(prj: &mut Project, k: usize, part: &str, face: Face) -> Option<u64> {
     let size = panel::part_by_number(prj, part).and_then(|p| p.size()).map_or(30.0, |s| s[0].max(s[1]));
     let e = &prj.layout.enclosures[k];
@@ -208,16 +209,19 @@ pub fn put_into(prj: &mut Project, k: usize, part: &str, face: Face) -> Option<u
     let clear = |x: f32, y: f32| taken.iter().all(|t| x + size + gap <= t.0 || x >= t.2 + gap || y + size + gap <= t.1 || y >= t.3 + gap);
     let margin = 2.0 * e.wall() + gap;
     let middle = ((d - size) / 2.0).max(0.0);
-    let rows = (0..).map(|k: i32| middle + (if k % 2 == 0 { 1.0 } else { -1.0 }) * ((k + 1) / 2) as f32 * (size + gap)).take_while(|y| *y >= 0.0 && *y + size <= d.max(size));
+    let inside = panel::mounting_area(e, face);
+    let rows = || (0..).map(|k: i32| middle + (if k % 2 == 0 { 1.0 } else { -1.0 }) * ((k + 1) / 2) as f32 * (size + gap)).take_while(|y| *y >= 0.0 && *y + size <= d.max(size));
     let mut spot = None;
-    'rows: for y in rows {
-        let mut x = margin;
-        while x + size + margin <= w {
-            if clear(x, y) {
-                spot = Some((x, y));
-                break 'rows;
+    'rows: for within in [true, false] {
+        for y in rows().filter(|y| !within || (*y >= inside.min.y && *y + size <= inside.max.y)) {
+            let (mut x, end) = if within { (margin.max(inside.min.x), (w - margin).min(inside.max.x)) } else { (margin, w - margin) };
+            while x + size <= end {
+                if clear(x, y) {
+                    spot = Some((x, y));
+                    break 'rows;
+                }
+                x += 5.0;
             }
-            x += 5.0;
         }
     }
     let (x, y) = spot?;

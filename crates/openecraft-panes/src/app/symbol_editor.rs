@@ -55,8 +55,8 @@ impl SymTool {
     /// A graphic with the attributes of those the tool draws with the pen.
     fn draws(self) -> Option<Prim> {
         match self {
-            SymTool::Line | SymTool::Arc | SymTool::HalfCircle => Some(Prim::Line { a: P::default(), b: P::default(), dashed: false, color: None, width: 0.0 }),
-            SymTool::Polyline | SymTool::Polygon | SymTool::Rect | SymTool::Circle => Some(Prim::Circle { c: P::default(), r: 1.0, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() }),
+            SymTool::Line | SymTool::Arc | SymTool::HalfCircle => Some(Prim::Line { a: P::default(), b: P::default(), dashed: Default::default(), color: None, width: 0.0 }),
+            SymTool::Polyline | SymTool::Polygon | SymTool::Rect | SymTool::Circle => Some(Prim::Circle { c: P::default(), r: 1.0, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() }),
             _ => None,
         }
     }
@@ -570,8 +570,8 @@ impl SymbolEditor {
 
     fn add_line(&mut self, u: &mut UserSymbol, pts: Vec<P>, closed: bool) {
         u.prims.push(self.pen.draw(match pts[..] {
-            [a, b] => Prim::Line { a, b, dashed: false, color: None, width: 0.0 },
-            _ => Prim::Poly { pts, closed, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() },
+            [a, b] => Prim::Line { a, b, dashed: Default::default(), color: None, width: 0.0 },
+            _ => Prim::Poly { pts, closed, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() },
         }));
         self.hit = Some(Hit::Prim(u.prims.len() - 1));
     }
@@ -1689,14 +1689,14 @@ pub fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol, size
             None => se.start = Some(q),
             Some(a) if !a.same(q) => {
                 let prim = match se.tool {
-                    SymTool::Line => Prim::Line { a, b: q, dashed: false, color: None, width: 0.0 },
-                    SymTool::Rect => Prim::Poly { pts: vec![a, p(q.x, a.y), q, p(a.x, q.y)], closed: true, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() },
+                    SymTool::Line => Prim::Line { a, b: q, dashed: Default::default(), color: None, width: 0.0 },
+                    SymTool::Rect => Prim::Poly { pts: vec![a, p(q.x, a.y), q, p(a.x, q.y)], closed: true, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() },
                     SymTool::PartPicture => {
                         let r = openecraft_core::geom::R::from_points(a, q);
                         let corners = [r.min, p(r.max.x, r.min.y), r.max, p(r.min.x, r.max.y)];
                         Prim::PartPicture { source: PictureSource::default(), corners, name: String::new(), data: Default::default() }
                     }
-                    _ => Prim::Circle { c: a, r: a.dist(q), fill: false, color:None, width: 0.0, dashed: false, paint: Default::default() },
+                    _ => Prim::Circle { c: a, r: a.dist(q), fill: false, color:None, width: 0.0, dashed: Default::default(), paint: Default::default() },
                 };
                 u.prims.push(se.pen.draw(prim));
                 se.hit = Some(Hit::Prim(u.prims.len() - 1));
@@ -2098,10 +2098,10 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
                     if icons::text_button(ui, Icon::Plus, tr("New")).clicked() {
                         let mut u = UserSymbol::default();
                         u.key = symlib::new_key(&prj.symbols, &u.name);
-                        u.prims.push(Prim::Poly { pts: vec![p(-4.0, -4.0), p(4.0, -4.0), p(4.0, 4.0), p(-4.0, 4.0)], closed: true, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() });
+                        u.prims.push(Prim::Poly { pts: vec![p(-4.0, -4.0), p(4.0, -4.0), p(4.0, 4.0), p(-4.0, 4.0)], closed: true, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() });
                         u.pins = vec![UserPin { pos: p(0.0, -8.0), label: "1".into(), internal: false, ..Default::default() }, UserPin { pos: p(0.0, 8.0), label: "2".into(), internal: false, ..Default::default() }];
-                        u.prims.push(Prim::Line { a: p(0.0, -8.0), b: p(0.0, -4.0), dashed: false, color: None, width: 0.0 });
-                        u.prims.push(Prim::Line { a: p(0.0, 4.0), b: p(0.0, 8.0), dashed: false, color: None, width: 0.0 });
+                        u.prims.push(Prim::Line { a: p(0.0, -8.0), b: p(0.0, -4.0), dashed: Default::default(), color: None, width: 0.0 });
+                        u.prims.push(Prim::Line { a: p(0.0, 4.0), b: p(0.0, 8.0), dashed: Default::default(), color: None, width: 0.0 });
                         action = Some(Action::Add("new_user_symbol", Box::new(u)));
                     }
                     // Stays open while the search is used; the search has the focus when it opens.

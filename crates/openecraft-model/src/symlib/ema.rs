@@ -302,8 +302,8 @@ impl Reader<'_> {
         }
         let width = width.unwrap_or(0.25);
         match primitive {
-            Prim::Line { a, b, .. } => Prim::Path { pts: vec![a, b], closed: false, fill: false, width, color, dashed, paint: Default::default() },
-            Prim::Poly { pts, closed, fill, .. } => Prim::Path { pts, closed, fill, width, color, dashed, paint: Default::default() },
+            Prim::Line { a, b, .. } => Prim::Path { pts: vec![a, b], closed: false, fill: false, width, color, dashed: dashed.into(), paint: Default::default() },
+            Prim::Poly { pts, closed, fill, .. } => Prim::Path { pts, closed, fill, width, color, dashed: dashed.into(), paint: Default::default() },
             Prim::Text { pos, text, size, anchor, angle, width_factor, .. } => Prim::Text { pos, text, size, anchor, angle, color, width_factor },
             other => other,
         }
@@ -318,12 +318,12 @@ impl Reader<'_> {
         };
         match el.name.as_str() {
             "S31x5" | "O31" if el.attribute("A531").is_some() || el.attribute("A532").is_some() => {
-                Some(Prim::Line { a: f.at(local_point("A531")?), b: f.at(local_point("A532")?), dashed: false, color: None, width: 0.0 })
+                Some(Prim::Line { a: f.at(local_point("A531")?), b: f.at(local_point("A532")?), dashed: Default::default(), color: None, width: 0.0 })
             }
             "S89x5" | "O89" => {
                 let a = local_point("A1651")?;
                 let b = local_point("A1652")?;
-                Some(Prim::Poly { pts: [a, p(b.x, a.y), b, p(a.x, b.y)].map(|q| f.at(q)).to_vec(), closed: true, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() })
+                Some(Prim::Poly { pts: [a, p(b.x, a.y), b, p(a.x, b.y)].map(|q| f.at(q)).to_vec(), closed: true, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() })
             }
             "S34x5" | "O34" => {
                 let pts = el
@@ -333,7 +333,7 @@ impl Reader<'_> {
                     .map(|s| Some(f.at(if s.is_empty() { P::default() } else { xy(s)? })))
                     .collect::<Option<Vec<_>>>()?;
                 // A623 = 0: an open polyline (rounded corners, edges of vendor drawings).
-                Some(Prim::Poly { pts, closed: el.attribute("A623") != Some("0"), fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() })
+                Some(Prim::Poly { pts, closed: el.attribute("A623") != Some("0"), fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() })
             }
             "S90x5" | "O90" => {
                 let a = local_point("A1661")?;
@@ -349,7 +349,7 @@ impl Reader<'_> {
                         f.at(center + p(c * radius.x, s * radius.y))
                     })
                     .collect();
-                Some(Prim::Poly { pts, closed: true, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() })
+                Some(Prim::Poly { pts, closed: true, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() })
             }
             "S30x5" | "O30" | "O83" => {
                 let style = el.child("S54x505");
@@ -398,7 +398,7 @@ impl Reader<'_> {
                         f.at(center + radius * c + minor * s)
                     })
                     .collect();
-                Some(Prim::Poly { pts, closed: false, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() })
+                Some(Prim::Poly { pts, closed: false, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() })
             }
             _ => None,
         }

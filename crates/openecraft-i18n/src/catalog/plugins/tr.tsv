@@ -19,6 +19,7 @@ A segment cannot be moved below itself	Bir segment kendi altına taşınamaz
 A segment needs two different nodes	Bir segment için iki farklı düğüm gerekli
 A standard cannot hold {} yet: only {}	Bir standart henüz {} içeremez: yalnızca {}
 A standard cannot hold {}: items of this kind belong to the plant or to this project, whatever the standard. Only {} can belong to one	Bir standart {} içeremez: bu türdeki öğeler, standart ne olursa olsun tesise veya bu projeye aittir. Bir standarda yalnızca {} ait olabilir
+A symbol needs a name	Sembolün bir adı olmalı
 A view definition as JSON instead of view, as define_view takes it; it is not stored	view yerine JSON olarak bir görünüm tanımı, define_view komutunun aldığı gibi; saklanmaz
 A wire needs at least two points	Bir tel en az iki nokta gerektirir
 A year without a file, made up of clear, partly cloudy and overcast days	Dosyasız bir yıl; açık, parçalı bulutlu ve kapalı günlerden oluşur
@@ -90,6 +91,7 @@ Aspects separated by commas, e.g. function,location,document (document: the docu
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Virgülle ayrılmış yönler, ör. function,location,document; boş: sayfa tanımı başına bir seviye
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Yerleştirilmiş bir sembole fonksiyon tanımı atar (tanımlar ve şema alınır)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Bir cihaza parça atar (projeden, yerleşik katalogdan veya parça sunucusundan)
+Assigns a part with a per-terminal or total quantity to a device; unused_parts names the terminal parts of a strip no terminal uses, which the bill of materials leaves out	Bir cihaza klemens başına veya toplam miktarla parça atar; unused_parts, hiçbir klemensin kullanmadığı ve malzeme listesinde yer almayan klemens parçalarını adlandırır
 Asynchronous motors add to the short-circuit current	Asenkron motorlar kısa devre akımına katkıda bulunur
 Author (default: the signer of the project)	Yazar (varsayılan: projenin imzalayanı)
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Otomatik donanım yapılandırması: CPU'lar ve bus kuplörleri için istasyonlar, bus sistemleri, kartların istasyonlara atanması, slotlar, başlangıç adresleri, nokta adresleri, IP adresleri ve hat topolojisi
@@ -162,6 +164,7 @@ Changes project properties	Proje özelliklerini değiştirir
 Changes the device, connection and terminal tables	Cihaz, bağlantı ve klemens tablolarını değiştirir
 Changes the level of a kind of message (code as shown by check)	Bir mesaj türünün seviyesini değiştirir (kod check tarafından gösterildiği gibi)
 Changes the name and description of the open project as a template (save_project_template saves it)	Açık projenin şablon olarak adını ve açıklamasını değiştirir (save_project_template onu kaydeder)
+Changes the name of a symbol of the project; its key and its placements stay	Projedeki bir sembolün adını değiştirir; anahtarı ve yerleşimleri kalır
 Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Bir montaj düzleminin adını, yerini, boyutunu, türünü veya parçalarını değiştirir; üzerine monte edilenler onunla birlikte taşınır
 Changes the properties of a wire	Bir telin özelliklerini değiştirir
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Bir panonun sistemini, boyutunu ve bileşenlerini (kaide, yan yana bağlı taraflar, rakor plakası) değiştirir; ankrajlı öğeler izler
@@ -242,6 +245,7 @@ Creates or changes a simulation scenario: steps that operate devices, let time p
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Projenin bir antedini oluşturur veya değiştirir (yerleşik olanlar yeni bir adla kopyalanır)
 Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	IEC 60757 kodlarının yanında projeye ait bir tel renk kodu oluşturur veya değiştirir, ör. LBU açık mavi; tel renginin girildiği her yerde kabul edilir
 Creates or changes a work area: only the pages and devices of its structure are shown	Bir çalışma alanı oluşturur veya değiştirir: yalnızca yapısına ait sayfalar ve cihazlar gösterilir
+Creates or replaces a part in the project itself (same JSON as parts_get; missing fields are empty); parts_save writes to the parts server	Projenin kendisinde bir parça oluşturur veya değiştirir (parts_get ile aynı JSON; eksik alanlar boştur); parts_save parça sunucusuna yazar
 Creates or replaces a report scheme	Bir rapor düzeni oluşturur veya değiştirir
 Creator	Oluşturan
 Cross reference placed by hand: X offset from the insertion point in mm	Elle yerleştirilen çapraz referans: ekleme noktasından mm cinsinden X uzaklığı
@@ -291,6 +295,7 @@ Deletes a potential definition	Bir potansiyel tanımını siler
 Deletes a region; the devices in it take the structure of the place around	Bir bölgeyi siler; içindeki cihazlar çevresindeki yerin yapısını alır
 Deletes a report definition of the project	Projenin bir rapor tanımını siler
 Deletes a simulation scenario	Bir simülasyon senaryosunu siler
+Deletes a symbol from the symbols of the project; refused while it is placed	Projenin sembollerinden bir sembolü siler; yerleştirilmişse reddedilir
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Projenin bir antedini siler; onu seçen sayfalar, sayfa şablonları, çizim çerçeveleri ve sayfa türleri varsayılanı alır
 Deletes a view definition of the project	Projenin bir görünüm tanımını siler
 Deletes a wire colour code of the project that no wire or potential uses	Hiçbir telin veya potansiyelin kullanmadığı bir proje tel renk kodunu siler
@@ -847,6 +852,7 @@ New device tag	Yeni cihaz etiketi
 New identifier	Yeni tanımlayıcı
 New name (the wires of the class keep it)	Yeni ad (sınıfın telleri onu korur)
 New name of the enclosure (location, e.g. +CAB2)	Panonun yeni adı (konum, örn. +CAB2)
+New name of the symbol	Sembolün yeni adı
 New name of the title block	Antedin yeni adı
 New page name	Yeni sayfa adı
 New pages for every value of the group column (default true)	Gruplama sütununun her değeri için yeni sayfalar (varsayılan true)
@@ -958,6 +964,8 @@ Only shows what would change	Yalnızca nelerin değişeceğini gösterir
 Only the area around the items, in the middle	Yalnızca öğelerin çevresindeki alan, ortada
 Only the items of this kind, e.g. part, symbol or title_block	Yalnızca bu türdeki öğeler, ör. part, symbol veya title_block
 Only the items whose number starts with these segments, e.g. 1.10	Yalnızca numarası bu segmentlerle başlayan öğeler, ör. 1.10
+Only the nets of this potential, e.g. L1	Yalnızca bu potansiyelin ağları, örn. L1
+Only the nets with a connection point on this page	Yalnızca bu sayfada bağlantı noktası olan ağlar
 Only the objects of this work area	Yalnızca bu çalışma alanının nesneleri
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Yalnızca bu yapı düğümünün sayfaları, ör. =A1, +L1 veya =A1+L1
 Only the pages of this work area (list_structure)	Yalnızca bu çalışma alanının sayfaları (list_structure)
@@ -1788,6 +1796,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} is ambiguous: use #id:pin	{} belirsiz: #id:pin kullanın
 {} is an enclosure already	{} zaten bir pano
 {} is no EPLAN variant of part {} and no symbol of the project	{} ne {} parçasının bir EPLAN varyantı ne de projenin bir sembolü
+{} is no symbol of the project	{} projenin bir sembolü değil
 {} is not a connection point (TAG:PIN)	{} bir bağlantı noktası değil (ETİKET:PIN)
 {} is not a language of the project	{} projenin bir dili değil
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{}, check tarafından gösterilen bir mesaj kodu değil (ör. wires.3f9a1c)

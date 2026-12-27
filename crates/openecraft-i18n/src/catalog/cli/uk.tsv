@@ -178,7 +178,6 @@ No role {} defined	Роль {} не визначено
 No simulation is running: simulation_step starts one	Симуляцію не запущено: simulation_step запускає її
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Немає папки шаблонів: вкажіть --templates <папка> або задайте OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Недійсний каталог: {}
-Not a valid part: {}	Недійсний виріб: {}
 Not connected to a vault: use vault_connect first	Немає підключення до сховища Vault: спочатку скористайтеся vault_connect
 Not in the canonical form ({}): {}	Не в канонічній формі ({}): {}
 Nothing to change: pass set, remove, replace or rename	Нічого змінювати: укажіть set, remove, replace або rename
@@ -302,7 +301,6 @@ Text to replace	Текст для заміни
 Text to search for	Текст для пошуку
 The catalog needs a name	Каталогу потрібна назва
 The open project has unsaved changes: save it first or pass discard	Відкритий проєкт має незбережені зміни: спочатку збережіть його або передайте discard
-The part number must not be empty	Номер виробу не може бути порожнім
 The parts are meant for the shared parts of OpenECraft: each needs its licence, its order number and its type number	Вироби призначені для спільних виробів OpenECraft: кожному потрібні ліцензія, номер для замовлення і номер типу
 The parts server has no form library yet	На сервері виробів ще немає бібліотеки форм
 The project has no file yet: pass a path	Проєкт ще не має файлу: передайте шлях

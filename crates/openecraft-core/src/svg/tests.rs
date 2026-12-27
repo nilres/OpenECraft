@@ -3,6 +3,22 @@ use crate::geom::p;
 use crate::model::*;
 
 #[test]
+fn symbol_graphics_are_drawn_in_their_line_type() {
+    use crate::symbols::{Dash, Prim};
+    // The strokes of a line of 30 mm.
+    let strokes = |dashed| {
+        let svg = drawing_svg(40.0, 10.0, |d| {
+            let prims = [Prim::Line { a: p(0.0, 5.0), b: p(30.0, 5.0), dashed, color: None, width: 0.0 }];
+            crate::render::draw_prims(d, &prims, &Default::default(), Ink::Line);
+        });
+        (svg.matches("<line").count() + svg.matches("<poly").count() + svg.matches("<path").count(), svg.contains("stroke-dasharray"))
+    };
+    assert_eq!((strokes(Dash::Solid), strokes(Dash::Dashed)), ((1, false), (1, true)));
+    let [dash_dot, dotted, dash_dot_dot] = [Dash::DashDot, Dash::Dotted, Dash::DashDotDot].map(|t| strokes(t).0);
+    assert!(dash_dot > 4 && dash_dot_dot > dash_dot && dotted > 20, "{dash_dot} {dash_dot_dot} {dotted}");
+}
+
+#[test]
 fn symbol_bitmap_preserves_affine_corners_in_svg() {
     let image = ImageItem {
         file: crate::document::Document { name: "sample.png".into(), data: "AA==".to_string().into() },
@@ -131,7 +147,7 @@ fn designations_on_the_preferred_side_are_written_where_the_editor_draws_them() 
     let x = [0.0, 5.0, 10.0, 15.0];
     prj.symbols.push(UserSymbol {
         key: "user:four_pole".into(),
-        prims: x.iter().map(|x| Prim::Line { a: p(*x, 0.0), b: p(*x, 5.0), dashed: false, color: None, width: 0.0 }).collect(),
+        prims: x.iter().map(|x| Prim::Line { a: p(*x, 0.0), b: p(*x, 5.0), dashed: Default::default(), color: None, width: 0.0 }).collect(),
         pins: x.iter().enumerate().map(|(k, x)| UserPin { pos: p(*x, 0.0), label: (2 * k + 1).to_string(), internal: false, ..Default::default() }).collect(),
         pin_label_sides: (0..4).map(|i| (i, LabelSide::Right)).collect(),
         ..Default::default()
@@ -182,4 +198,29 @@ fn the_builtin_revision_style_draws_the_marks_as_before_byte_for_byte() {
     prj.choose_revision_style("").unwrap();
     assert_eq!(*prj.revision_style(), RevisionStyle::builtin());
     assert_eq!(svg(&prj), before);
+}
+
+#[test]
+fn a_front_view_that_repeats_is_drawn_once_and_placed_at_every_device() {
+    use openecraft_parts::{Model2d, Prim2d};
+    let mut prj = crate::sample::demo_project();
+    let mounting = prj.pages.iter().position(|p| matches!(p.kind, crate::model::PageKind::Mounting(_))).unwrap();
+    let e = &mut prj.layout.enclosures[0];
+    let mut it = e.items.iter().find(|i| i.kind == crate::panel::ItemKind::Device && i.face == crate::panel::Face::Plate).unwrap().clone();
+    e.items.retain(|i| i.kind != crate::panel::ItemKind::Device);
+    (it.part, it.w, it.h, it.rotation) = ("REPEATED".into(), 18.0, 90.0, None);
+    for n in 0..4 {
+        // The last one is wider and has a drawing of its own.
+        let w = if n == 3 { 20.0 } else { 18.0 };
+        e.items.push(crate::panel::PanelItem { id: 990_000 + n, tag: format!("-F9{n}"), x: 41.3 + 23.7 * n as f32, y: 77.1, w, ..it.clone() });
+    }
+    let mut prims: Vec<Prim2d> = (0..12).map(|i| Prim2d::Line { a: [1.0, i as f32], b: [17.0, i as f32 * 2.0] }).collect();
+    prims.push(Prim2d::Text { pos: [2.0, 40.0], text: "FRONT".into(), size: 3.0 });
+    prj.parts.push(crate::model::Part { number: "REPEATED".into(), model_2d: Some(Model2d { width: 18.0, height: 90.0, prims }.into()), ..Default::default() });
+    let svg = page_svg_with(&prj, &Analysis::build(&prj), mounting);
+    assert_eq!((svg.matches("<g id=\"shapes-").count(), svg.matches("<use href=\"#shapes-").count()), (2, 2));
+    let id = svg.split("<use href=\"#").nth(1).unwrap().split('"').next().unwrap();
+    assert_eq!(svg.matches(&format!("<g id=\"{id}\">")).count(), 1);
+    // Texts stay with every device.
+    assert_eq!(svg.matches(">FRONT<").count(), 4);
 }

@@ -1271,7 +1271,7 @@ fn imported_symbols_are_scaled_with_their_wires_and_keep_their_texts() {
     let mut s = new_session();
     s.project_mut().unwrap().symbols.push(UserSymbol {
         key: "user:big".into(),
-        prims: vec![Prim::Line { a: p(0., -16.), b: p(0., 16.), dashed: false, color: None, width: 0.0 }, Prim::Text { pos: p(4., 0.), text: "BIG".into(), size: 2.5, anchor: Anchor::Left, angle: None, color: None, width_factor: 1.0 }],
+        prims: vec![Prim::Line { a: p(0., -16.), b: p(0., 16.), dashed: Default::default(), color: None, width: 0.0 }, Prim::Text { pos: p(4., 0.), text: "BIG".into(), size: 2.5, anchor: Anchor::Left, angle: None, color: None, width_factor: 1.0 }],
         pins: vec![UserPin { pos: p(0., -16.), label: "1".into(), internal: false, ..Default::default() }, UserPin { pos: p(0., 16.), label: "2".into(), internal: false, ..Default::default() }],
         ..Default::default()
     });
@@ -3304,7 +3304,7 @@ fn inputs_of_symbols_are_defined_and_set_by_commands() {
     let mut prj = Project::new_default();
     let page = prj.pages[0].id;
     let pin = |x: f32, label: &str| UserPin { pos: openecraft_core::geom::p(x, -8.0), label: label.into(), ..Default::default() };
-    let line = symbols::Prim::Line { a: openecraft_core::geom::p(0.0, -8.0), b: openecraft_core::geom::p(0.0, 0.0), dashed: false, color: None, width: 0.0 };
+    let line = symbols::Prim::Line { a: openecraft_core::geom::p(0.0, -8.0), b: openecraft_core::geom::p(0.0, 0.0), dashed: Default::default(), color: None, width: 0.0 };
     prj.symbols.push(UserSymbol { key: "user:socket".into(), name: "Socket".into(), letter: "X".into(), func: Func::Main { mirror: false }, prims: vec![line], pins: vec![pin(0.0, "L"), pin(4.0, "D")], ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 20, sym: "user:socket".into(), tag: "-X1".into(), pos: openecraft_core::geom::p(60.0, 100.0), pins: vec!["L".into(), "D".into()], ..Default::default() });
     prj.fix_next_id();
@@ -3468,4 +3468,27 @@ fn added_symbols_of_a_name_in_use_are_named() {
     assert!(first.get("same_name").is_none(), "{first}");
     let second = run(&mut s, "merge_symbol_definitions", items("user:b")).unwrap();
     assert_eq!((second["added"].as_u64(), &second["same_name"][0]["name"], &second["same_name"][0]["others"][0]), (Some(1), &json!("Pump"), &json!("user:a")), "{second}");
+}
+
+#[test]
+fn new_wires_take_a_colour() {
+    let mut s = new_session();
+    run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 40], [80, 40]], "color": "BU" })).unwrap();
+    run(&mut s, "add_wire", json!({ "page": "1", "points": [[40, 60], [80, 60]] })).unwrap();
+    let colors: Vec<_> = s.project().unwrap().pages[0].wires.iter().map(|w| w.color.clone()).collect();
+    assert_eq!(colors, ["BU", ""]);
+}
+
+#[test]
+fn own_symbols_are_renamed_and_deleted_while_not_placed() {
+    let mut s = new_session();
+    run(&mut s, "merge_symbol_definitions", json!({ "definitions": { "items": [{ "key": "user:a", "name": "Pump", "pins": [{ "label": "1" }] }] } })).unwrap();
+    run(&mut s, "rename_symbol_definition", json!({ "symbol": "user:a", "name": "Pump 2" })).unwrap();
+    assert_eq!(s.project().unwrap().symbols[0].name, "Pump 2");
+    let placed = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "user:a", "x": 100, "y": 100 })).unwrap();
+    assert!(run(&mut s, "delete_symbol_definition", json!({ "symbol": "user:a" })).is_err());
+    run(&mut s, "delete_items", json!({ "page": "1", "ids": [placed["id"]] })).unwrap();
+    run(&mut s, "delete_symbol_definition", json!({ "symbol": "user:a" })).unwrap();
+    assert!(s.project().unwrap().symbols.is_empty());
+    assert!(run(&mut s, "delete_symbol_definition", json!({ "symbol": "coil" })).is_err(), "a built-in symbol stays");
 }

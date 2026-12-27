@@ -6,15 +6,15 @@ const RED: Option<[u8; 3]> = Some([255, 0, 0]);
 const BLUE: Option<[u8; 3]> = Some([0, 0, 255]);
 
 fn line(x: f32, dashed: bool) -> Prim {
-    Prim::Line { a: p(x, 0.0), b: p(x + 3.0, 0.0), dashed, color: None, width: 0.0 }
+    Prim::Line { a: p(x, 0.0), b: p(x + 3.0, 0.0), dashed: dashed.into(), color: None, width: 0.0 }
 }
 
 fn circle(fill: bool, paint: Paint) -> Prim {
-    Prim::Circle { c: p(0.0, 0.0), r: 1.0, fill, color: RED, width: 0.0, dashed: false, paint }
+    Prim::Circle { c: p(0.0, 0.0), r: 1.0, fill, color: RED, width: 0.0, dashed: Default::default(), paint }
 }
 
 fn rect() -> Prim {
-    Prim::Poly { pts: vec![p(0.0, 0.0), p(4.0, 0.0), p(4.0, 2.0), p(0.0, 2.0)], closed: true, fill: false, color: None, width: 0.0, dashed: false, paint: Paint::default() }
+    Prim::Poly { pts: vec![p(0.0, 0.0), p(4.0, 0.0), p(4.0, 2.0), p(0.0, 2.0)], closed: true, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Paint::default() }
 }
 
 fn text(text: &str, size: f32) -> Prim {
@@ -36,11 +36,11 @@ fn a_selection_has_the_attributes_all_its_elements_have() {
         let group = all(&u);
         shared(&mut u, &group)
     };
-    let outline = [Attr::Color(None), Attr::LineWidth(0.0), Attr::Dashed(true)];
+    let outline = [Attr::Color(None), Attr::LineWidth(0.0), Attr::LineType(Dash::Dashed)];
     assert_eq!(of(vec![line(0.0, true), rect()]), outline, "a line has no fill");
     assert_eq!(of(vec![line(0.0, true), line(9.0, false)]), [&[Attr::Length(3.0)], &outline[..]].concat(), "with the values of the first");
     let shapes = of(vec![rect(), circle(true, Paint::default())]);
-    assert_eq!(shapes, [Attr::Stroke(true), Attr::Color(None), Attr::LineWidth(0.0), Attr::Dashed(false), Attr::Fill(false), Attr::FillColor(None)]);
+    assert_eq!(shapes, [Attr::Stroke(true), Attr::Color(None), Attr::LineWidth(0.0), Attr::LineType(Dash::Solid), Attr::Fill(false), Attr::FillColor(None)]);
     assert_eq!(of(vec![text("A", 2.0), text("B", 3.0)]), [Attr::Text("A".into()), Attr::TextSize(2.0), Attr::TextWidth(1.0), Attr::Align(Anchor::Left), Attr::Angle(0.0), Attr::Color(None)]);
     let field = Prim::Field { kind: FieldKind::Tag, pos: p(0.0, 0.0), size: 2.2, anchor: Anchor::Left, angle: None };
     assert_eq!(of(vec![text("A", 2.0), field]), [Attr::TextSize(2.0), Attr::Align(Anchor::Left), Attr::Angle(0.0)]);
@@ -60,7 +60,7 @@ fn a_change_goes_to_the_whole_selection_and_leaves_the_rest() {
     for (i, (name, height)) in [("A", 2.0), ("B", 3.0)].into_iter().enumerate() {
         assert_eq!(u.prims[i], Prim::Text { pos: p(0.0, 0.0), text: name.into(), size: height, anchor: Anchor::Left, angle: Some(90.0), color: BLUE, width_factor: 0.8 });
     }
-    assert_eq!(u.prims[2], Prim::Line { a: p(0.0, 0.0), b: p(3.0, 0.0), dashed: true, color: BLUE, width: 0.0 });
+    assert_eq!(u.prims[2], Prim::Line { a: p(0.0, 0.0), b: p(3.0, 0.0), dashed: true.into(), color: BLUE, width: 0.0 });
 
     set(&mut u, &[Hit::Pin(0), Hit::Pin(1)], &[Attr::Directions(1), Attr::Side(Some(LabelSide::ALL[0]))]);
     assert_eq!((u.pin_directions.len(), u.pin_label_sides.len()), (2, 2));
@@ -93,23 +93,23 @@ fn the_size_of_a_selection_is_set_on_each() {
     set(&mut u, &[Hit::Prim(2), Hit::Prim(3)], &[Attr::Length(5.0)]);
     let shapes = shared(&mut u, &[Hit::Prim(1)]);
     assert!(shapes.contains(&Attr::Width(8.0)) && shapes.contains(&Attr::Height(2.0)), "{shapes:?}");
-    assert_eq!(u.prims[3], Prim::Line { a: p(10.0, 0.0), b: p(15.0, 0.0), dashed: false, color: None, width: 0.0 });
+    assert_eq!(u.prims[3], Prim::Line { a: p(10.0, 0.0), b: p(15.0, 0.0), dashed: Default::default(), color: None, width: 0.0 });
 }
 
 #[test]
 fn the_pen_gives_a_graphic_the_attributes_it_has() {
-    let pen = Pen(vec![Attr::Stroke(false), Attr::Color(RED), Attr::LineWidth(0.5), Attr::Dashed(true), Attr::Fill(true), Attr::FillColor(BLUE)]);
-    let drawn = Prim::Circle { c: p(0.0, 0.0), r: 1.0, fill: true, color: RED, width: 0.5, dashed: true, paint: Paint { fill_color: BLUE, no_stroke: true } };
+    let pen = Pen(vec![Attr::Stroke(false), Attr::Color(RED), Attr::LineWidth(0.5), Attr::LineType(Dash::Dashed), Attr::Fill(true), Attr::FillColor(BLUE)]);
+    let drawn = Prim::Circle { c: p(0.0, 0.0), r: 1.0, fill: true, color: RED, width: 0.5, dashed: true.into(), paint: Paint { fill_color: BLUE, no_stroke: true } };
     assert_eq!(pen.draw(circle(false, Paint::default())), drawn);
-    assert_eq!(pen.draw(line(0.0, false)), Prim::Line { a: p(0.0, 0.0), b: p(3.0, 0.0), dashed: true, color: RED, width: 0.5 });
+    assert_eq!(pen.draw(line(0.0, false)), Prim::Line { a: p(0.0, 0.0), b: p(3.0, 0.0), dashed: true.into(), color: RED, width: 0.5 });
     let pts = vec![p(0.0, 0.0), p(4.0, 0.0), p(4.0, 4.0)];
-    let open = |color, width, dashed| Prim::Poly { pts: pts.clone(), closed: false, fill: false, color, width, dashed, paint: Paint::default() };
-    assert_eq!(pen.draw(open(None, 0.0, false)), open(RED, 0.5, true), "an open line is not filled");
+    let open = |color, width, dashed: Dash| Prim::Poly { pts: pts.clone(), closed: false, fill: false, color, width, dashed, paint: Paint::default() };
+    assert_eq!(pen.draw(open(None, 0.0, Dash::Solid)), open(RED, 0.5, Dash::Dashed), "an open line is not filled");
 }
 
 #[test]
 fn the_default_width_of_a_path_is_written_out() {
-    let path = |width| Prim::Path { pts: vec![p(0.0, 0.0), p(1.0, 1.0)], closed: false, fill: false, color: None, width, dashed: false, paint: Paint::default() };
+    let path = |width| Prim::Path { pts: vec![p(0.0, 0.0), p(1.0, 1.0)], closed: false, fill: false, color: None, width, dashed: Default::default(), paint: Paint::default() };
     let mut u = symbol(vec![path(0.7), line(0.0, false)]);
     set(&mut u, &[Hit::Prim(0), Hit::Prim(1)], &[Attr::LineWidth(0.0)]);
     assert_eq!(u.prims, [path(render::SYMBOL_W), line(0.0, false)]);
@@ -123,7 +123,7 @@ fn the_panel_draws_every_kind_of_element_and_changes_nothing() {
         line(0.0, true),
         rect(),
         circle(true, Paint { fill_color: BLUE, no_stroke: true }),
-        Prim::Path { pts, closed: false, fill: false, color: RED, width: 0.7, dashed: true, paint: Paint::default() },
+        Prim::Path { pts, closed: false, fill: false, color: RED, width: 0.7, dashed: true.into(), paint: Paint::default() },
         Prim::Field { kind: FieldKind::Tag, pos: p(0.0, 0.0), size: 2.2, anchor: Anchor::Left, angle: None },
         Prim::PropertyBlock(openecraft_core::symbols::PropertyBlock {
             rows: vec![openecraft_core::symbols::BlockRow::Text("B".into())],

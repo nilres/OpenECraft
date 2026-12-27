@@ -853,3 +853,32 @@ fn a_title_block_of_a_standard_is_printed() {
     let acme = document(&prj);
     assert!(acme.contains("(of ACME) Tj") && !acme.contains("(of General) Tj"));
 }
+
+#[test]
+fn a_front_view_that_repeats_is_drawn_once_and_placed_at_every_device() {
+    use openecraft_core::parts::{Model2d, Prim2d};
+    let mut prj = demo_project();
+    let mounting = prj.pages.iter().position(|p| matches!(p.kind, openecraft_core::model::PageKind::Mounting(_))).unwrap();
+    let e = &mut prj.layout.enclosures[0];
+    let mut it = e.items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Device && i.face == openecraft_core::panel::Face::Plate).unwrap().clone();
+    e.items.retain(|i| i.kind != openecraft_core::panel::ItemKind::Device);
+    (it.part, it.w, it.h, it.rotation) = ("REPEATED".into(), 18.0, 90.0, None);
+    for n in 0..4 {
+        // The last one is wider and has a drawing of its own.
+        let w = if n == 3 { 20.0 } else { 18.0 };
+        e.items.push(openecraft_core::panel::PanelItem { id: 990_000 + n, tag: format!("-F9{n}"), x: 41.3 + 23.7 * n as f32, y: 77.1, w, ..it.clone() });
+    }
+    let mut prims: Vec<Prim2d> = (0..12).map(|i| Prim2d::Line { a: [1.0, i as f32], b: [17.0, i as f32 * 2.0] }).collect();
+    prims.push(Prim2d::Text { pos: [2.0, 40.0], text: "FRONT".into(), size: 3.0 });
+    prj.parts.push(openecraft_core::model::Part { number: "REPEATED".into(), model_2d: Some(Model2d { width: 18.0, height: 90.0, prims }.into()), ..Default::default() });
+    // On a second page too: the document holds one drawing of each size.
+    let mut copy = prj.pages[mounting].clone();
+    copy.id = 990_100;
+    prj.pages.push(copy);
+    for layers in [false, true] {
+        let pdf = plain(&export(&prj, Options { layers, ..Default::default() }));
+        assert_eq!(pdf.matches("/Subtype /Form").count(), 2, "{layers}");
+        assert_eq!((pdf.matches(" cm /V0 Do Q").count(), pdf.matches(" cm /V1 Do Q").count()), (6, 2), "{layers}");
+        assert_eq!(pdf.matches("(FRONT) Tj").count(), 8, "{layers}");
+    }
+}

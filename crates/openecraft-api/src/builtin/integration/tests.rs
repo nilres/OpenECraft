@@ -96,10 +96,10 @@ fn kicad_symbols_name_their_scale_and_the_line_styles_they_do_not_keep() {
     let mut s = new_session();
     let r = run(&mut s, "import_kicad_symbols", json!({ "symbols": SYMBOLS })).unwrap();
     assert_eq!((r["scale"].as_f64(), r["problems"].as_array().map(Vec::len)), (Some(3.1496), Some(0)), "{r}");
-    let dotted = SYMBOLS.replace("(type default)", "(type dash_dot_dot)");
+    let dotted = SYMBOLS.replace("(type default)", "(type wavy)");
     let r = run(&mut s, "import_kicad_symbols", json!({ "symbols": dotted })).unwrap();
     let problems = r["problems"][0]["problems"].to_string();
-    assert!(problems.contains("dash_dot_dot"), "{r}");
+    assert!(problems.contains("wavy"), "{r}");
 }
 
 #[test]

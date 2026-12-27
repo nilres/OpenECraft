@@ -1,0 +1,1 @@
+- **Terminal parts no terminal uses:** the check names a second terminal part of a strip that no terminal uses and that is therefore missing from the bill of materials, and `add_device_part` lists it in `unused_parts` (#2034)

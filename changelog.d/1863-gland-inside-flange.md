@@ -1,0 +1,1 @@
+- Cable glands added for cables lie within the flanges of the enclosure, where the check of the panel layout accepts them (#1863)

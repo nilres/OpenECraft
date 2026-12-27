@@ -28,7 +28,7 @@ fn the_properties_widen_only_as_far_as_the_list_and_the_canvas_leave() {
 fn a_measure_that_is_not_a_number_is_the_same_but_not_an_infinite_one() {
     let line = |x: f32| {
         let mut u = UserSymbol::default();
-        u.prims.push(Prim::Line { a: openecraft_core::geom::p(x, 0.0), b: openecraft_core::geom::p(1.0, 1.0), dashed: false, color: None, width: 0.0 });
+        u.prims.push(Prim::Line { a: openecraft_core::geom::p(x, 0.0), b: openecraft_core::geom::p(1.0, 1.0), dashed: Default::default(), color: None, width: 0.0 });
         u
     };
     assert!(same_symbol(&line(f32::NAN), &line(f32::NAN)));
@@ -171,7 +171,7 @@ fn what_stays_drawn_with_the_built_in_symbol_is_told() {
 
 #[test]
 fn delete_removes_the_whole_group_and_else_the_element_under_the_pointer() {
-    let line = |x: f32| Prim::Line { a: openecraft_core::geom::p(x, 0.0), b: openecraft_core::geom::p(x + 1.0, 0.0), dashed: false, color: None, width: 0.0 };
+    let line = |x: f32| Prim::Line { a: openecraft_core::geom::p(x, 0.0), b: openecraft_core::geom::p(x + 1.0, 0.0), dashed: Default::default(), color: None, width: 0.0 };
     let symbol = || UserSymbol {
         prims: vec![line(0.0), line(2.0), line(4.0)],
         pins: vec![UserPin { pos: openecraft_core::geom::p(9.0, 9.0), ..Default::default() }, UserPin { pos: openecraft_core::geom::p(8.0, 8.0), ..Default::default() }],
@@ -194,7 +194,7 @@ fn delete_removes_the_whole_group_and_else_the_element_under_the_pointer() {
 
 #[test]
 fn paste_adds_the_copied_elements_centred_on_the_pointer_and_selects_them() {
-    let line = Prim::Line { a: openecraft_core::geom::p(0.0, 0.0), b: openecraft_core::geom::p(2.0, 0.0), dashed: false, color: None, width: 0.0 };
+    let line = Prim::Line { a: openecraft_core::geom::p(0.0, 0.0), b: openecraft_core::geom::p(2.0, 0.0), dashed: Default::default(), color: None, width: 0.0 };
     let mut u = UserSymbol { prims: vec![line.clone()], ..Default::default() };
     let mut se = SymbolEditor { clip: Some(UserSymbol { prims: vec![line.clone()], ..Default::default() }), ..Default::default() };
     paste(&mut se, &mut u, Some(openecraft_core::geom::p(50.0, 50.0)));
@@ -207,7 +207,7 @@ fn paste_adds_the_copied_elements_centred_on_the_pointer_and_selects_them() {
 
 #[test]
 fn copy_takes_the_selection_and_nothing_when_it_is_empty() {
-    let line = Prim::Line { a: openecraft_core::geom::p(0.0, 0.0), b: openecraft_core::geom::p(2.0, 0.0), dashed: false, color: None, width: 0.0 };
+    let line = Prim::Line { a: openecraft_core::geom::p(0.0, 0.0), b: openecraft_core::geom::p(2.0, 0.0), dashed: Default::default(), color: None, width: 0.0 };
     let u = UserSymbol { prims: vec![line.clone(), line], ..Default::default() };
     let mut se = SymbolEditor::default();
     copy_selection(&mut se, &u);
@@ -228,7 +228,7 @@ fn the_snap_check_box_turns_snapping_off_for_the_editor() {
 
 #[test]
 fn a_group_moves_as_one() {
-    let line = |x: f32| Prim::Line { a: openecraft_core::geom::p(x, 0.0), b: openecraft_core::geom::p(x + 1.0, 0.0), dashed: false, color: None, width: 0.0 };
+    let line = |x: f32| Prim::Line { a: openecraft_core::geom::p(x, 0.0), b: openecraft_core::geom::p(x + 1.0, 0.0), dashed: Default::default(), color: None, width: 0.0 };
     let mut u = UserSymbol { prims: vec![line(0.0), line(10.0), line(20.0)], pins: vec![UserPin { pos: openecraft_core::geom::p(5.0, 5.0), ..Default::default() }], ..Default::default() };
     let group = [Hit::Prim(0), Hit::Prim(1), Hit::Pin(0)];
     translate_group(&mut u, &group, openecraft_core::geom::p(2.0, -1.0));
@@ -240,7 +240,7 @@ fn a_group_moves_as_one() {
 
 #[test]
 fn length_of_several_lines_is_set_on_each_and_keeps_its_start() {
-    let line = |x: f32, len: f32| Prim::Line { a: openecraft_core::geom::p(x, 0.0), b: openecraft_core::geom::p(x + len, 0.0), dashed: false, color: None, width: 0.0 };
+    let line = |x: f32, len: f32| Prim::Line { a: openecraft_core::geom::p(x, 0.0), b: openecraft_core::geom::p(x + len, 0.0), dashed: Default::default(), color: None, width: 0.0 };
     let mut u = UserSymbol { prims: vec![line(0.0, 2.0), line(10.0, 5.0)], ..Default::default() };
     for prim in &mut u.prims {
         symbol_grips::set_length(prim, 4.0);
@@ -275,7 +275,7 @@ fn pasted_connection_points_get_free_designations_keep_their_settings_and_stay_o
 fn a_copy_goes_through_the_clipboard_text_and_other_texts_paste_nothing() {
     let p = openecraft_core::geom::p;
     let clip = UserSymbol {
-        prims: vec![Prim::Line { a: p(0.0, 0.0), b: p(2.0, 0.0), dashed: true, color: None, width: 0.0 }],
+        prims: vec![Prim::Line { a: p(0.0, 0.0), b: p(2.0, 0.0), dashed: true.into(), color: None, width: 0.0 }],
         pins: vec![UserPin { pos: p(4.0, 4.0), label: "7".into(), internal: false, ..Default::default() }],
         ..Default::default()
     };
@@ -290,7 +290,7 @@ fn another_symbol_starts_without_a_selection_and_lost_elements_leave_it() {
     let mut se = SymbolEditor { sel: Some("A".into()), group: vec![Hit::Prim(0), Hit::Prim(3), Hit::Pin(0)], hit: Some(Hit::Prim(3)), ..Default::default() };
     se.show_symbol(Some("A".into()));
     assert_eq!(se.group.len(), 3, "the same symbol keeps its selection");
-    let line = Prim::Line { a: openecraft_core::geom::p(0.0, 0.0), b: openecraft_core::geom::p(1.0, 0.0), dashed: false, color: None, width: 0.0 };
+    let line = Prim::Line { a: openecraft_core::geom::p(0.0, 0.0), b: openecraft_core::geom::p(1.0, 0.0), dashed: Default::default(), color: None, width: 0.0 };
     se.keep_valid(&UserSymbol { prims: vec![line], ..Default::default() });
     assert_eq!((se.group.clone(), se.hit), (vec![Hit::Prim(0)], None), "an undo took the others away");
     se.show_symbol(Some("B".into()));
@@ -386,7 +386,7 @@ fn every_tool_has_an_icon_and_a_name_of_its_own() {
 
 #[test]
 fn a_reordered_selection_stays_selected() {
-    let circle = |r: f32| Prim::Circle { c: P::default(), r, fill: true, color: None, width: 0.0, dashed: false, paint: Default::default() };
+    let circle = |r: f32| Prim::Circle { c: P::default(), r, fill: true, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() };
     let mut u = UserSymbol { prims: vec![circle(1.0), circle(2.0), circle(3.0)], ..Default::default() };
     let mut se = SymbolEditor { group: vec![Hit::Prim(1), Hit::Prim(0), Hit::Pin(0)], hit: Some(Hit::Prim(0)), ..Default::default() };
     reorder_selection(&mut se, &mut u, symlib::Order::Front);
@@ -404,7 +404,7 @@ fn a_selected_graphic_keeps_its_colour_and_its_place_in_the_order() {
             _ => {}
         }
     }
-    let circle = |x: f32, color| Prim::Circle { c: P { x, y: 0.0 }, r: 4.0, fill: true, color: Some(color), width: 0.0, dashed: false, paint: Default::default() };
+    let circle = |x: f32, color| Prim::Circle { c: P { x, y: 0.0 }, r: 4.0, fill: true, color: Some(color), width: 0.0, dashed: Default::default(), paint: Default::default() };
     let drawn = |hit: Option<Hit>| {
         let mut u = UserSymbol { prims: vec![circle(0.0, [200, 30, 30]), circle(2.0, [0, 80, 200])], ..Default::default() };
         let mut se = SymbolEditor { hit, group: hit.into_iter().collect(), ..Default::default() };
