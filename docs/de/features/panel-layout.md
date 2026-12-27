@@ -1733,9 +1733,14 @@ Platz. Das gilt für Leitungen, Kabel, Pneumatikschläuche und Hydraulikrohre, i
 Schränken und in Räumen. *Layoutbereich › Verlegung › Von Hand verlegen* setzt die
 Stützpunkte nacheinander, in der Vorderansicht und in der 3D-Ansicht: Leitung, Kabel
 oder Schlauch auswählen (oder zuerst anklicken), dann die Flächen anklicken, über die der
-Weg geht. Der automatische Weg vor dem ersten und nach dem letzten dieser Punkte bleibt,
-gehalten von Punkten an seinen Ecken; die, an denen die neuen Punkte vorbeiführen, fallen
-weg. *Automatisch verlegen* entfernt sie alle.
+Weg geht. Verlegt wird von dem Gerät aus, das den kürzeren Weg zum ersten Punkt
+hat, durch die Punkte in ihrer Reihenfolge und weiter zum anderen Gerät; die Zeile unten in
+der Ansicht nennt beide (*Start*, *Ziel*), und die Punkte zählen von diesem Gerät an. Zwischen den
+Punkten und vom letzten an verlegt die automatische Verlegung den Weg neu, durch die
+Kabelkanäle, wo sie diese nimmt, und aus jedem Punkt geradeaus weiter, nicht auf dem alten Weg
+zurück. Wird das Werkzeug erneut gewählt, bleiben die vorher gesetzten Punkte, wo sie sind: Der
+nächste kommt in das Teilstück, dem er am nächsten liegt, und Start und Ziel sind die Punkte
+oder Geräte an dessen beiden Enden. *Automatisch verlegen* entfernt sie alle.
 
 - **Auf einer Fläche:** Ein Stützpunkt liegt auf einer Fläche des Gehäuses, auf einer
   Montageebene, auf dem Boden eines Kabelkanals oder in einem Schlitz seiner Wand und geht
@@ -1745,7 +1750,9 @@ weg. *Automatisch verlegen* entfernt sie alle.
   im nächsten Schlitz ein. Die 3D-Ansicht zeichnet den Weg dort, wo seine Stützpunkte
   liegen; die vom Programm verlegten Wege weichen ihm aus. Seitlich aus einem Kanal heraus
   steigt er über den geschlossenen Rand der Wand.
-- **Zwischen zwei Stützpunkten** läuft der Weg rechtwinklig mit höchstens zwei Bögen,
+- **Zwischen zwei Stützpunkten**, die nacheinander gesetzt sind, verlegt die automatische
+  Verlegung den Weg. Bei Punkten, die ein Befehl angibt oder die auf dem Weg hinzugefügt sind
+  (*Stützpunkt hinzufügen*), läuft er rechtwinklig mit höchstens zwei Bögen,
   hält seinen Biegeradius ein und bleibt frei von den Geräten. Mit *Layoutbereich ›
   Verlegung › Schräg* (oder *Schräges Teilstück* im Kontextmenü) läuft ein Teilstück
   stattdessen gerade in beliebigem Winkel. Findet ein Teilstück keinen solchen Weg,

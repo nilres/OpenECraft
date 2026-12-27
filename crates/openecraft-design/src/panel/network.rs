@@ -678,7 +678,7 @@ impl<'a> Network<'a> {
         if !path.iter().any(|s| matches!(s.1, Way::Path(..))) {
             space.clear();
         }
-        Route { points, plate_length, via_ducts: true, runs, space, looped: false }
+        Route { points, plate_length, via_ducts: true, runs, space, looped: false, lift: 0.0 }
     }
 }
 
@@ -702,6 +702,11 @@ impl<'a> Networks<'a> {
     /// The network on the door of an enclosure.
     pub fn door(&self, enclosure: usize) -> &Network<'a> {
         self.doors[enclosure].get_or_init(|| Network::of_face(&self.layout.enclosures[enclosure], Face::Door))
+    }
+
+    /// The way of what is `carried` between two points on the door of the enclosure: over the network there.
+    pub fn along_door(&self, enclosure: usize, from: P, to: P, carried: Option<Carried>) -> Route {
+        self.door(enclosure).route(WireEnd::at(from), WireEnd::at(to), carried, &|_, _, _| 1.0)
     }
 }
 

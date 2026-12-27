@@ -1535,9 +1535,14 @@ automatic routing; what is laid by hand goes before it, and the other routes mak
 This holds for wires, cables, pneumatic hoses and hydraulic pipes, in cabinets and in
 rooms. *Layout space › Routing › Route by hand* sets the control points one after the
 other, in the front view and in the 3D view: select the wire, cable or tube (or click it
-first), then click the surfaces it passes. The automatic way before the first and after the
-last of these points stays, held by points at its corners; those the new points lead the
-route past go. *Route automatically* removes them all.
+first), then click the surfaces it passes. The route is laid from the device
+whose way to the first point is the shorter one, through the points in their order and on to
+the other device; the line at the bottom of the view names both (*Start*, *target*), and the points are
+numbered from that device. Between the points and on from the last one the automatic routing
+lays the route anew, through the cable ducts where it takes them and straight on out of each
+point, not back along the way it had. Chosen again, the tool leaves the points set before where
+they are: the next one goes into the stretch it is nearest to, and start and target are the
+points or devices at both ends of that stretch. *Route automatically* removes them all.
 
 - **On a surface:** a control point lies on a face of the enclosure, on a mounting plane,
   on the floor of a cable duct or in a slot of its wall, and goes along when the plane or
@@ -1545,7 +1550,8 @@ route past go. *Route automatically* removes them all.
   when the device is moved along the duct. Over the wall of a duct it snaps into the slot nearest. The 3D view
   draws the route where its control points lie; the routes laid by the program make way
   for it. Out through the side of a duct it rises over the closed rim of the wall.
-- **Between two control points** the route runs in right angles with two bends at most,
+- **Between two control points** set one after the other the automatic routing lays the route.
+  Where points are given by a command or added on the route (*Add control point*), it runs in right angles with two bends at most,
   keeps its bend radius and stays clear of the devices. With *Layout space › Routing ›
   Slanted* (or *Slanted stretch* in the context menu) a stretch runs straight at any
   angle instead. Where a stretch finds no way like that, the automatic routing lays this

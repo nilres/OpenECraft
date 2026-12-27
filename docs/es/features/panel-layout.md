@@ -1734,8 +1734,13 @@ sitio. Esto vale para hilos, cables, mangueras neumáticas y tuberías hidráuli
 armarios y en salas. *Espacio de montaje › Tendido › Enrutar a mano* pone los puntos de
 paso uno tras otro, en la vista frontal y en la vista 3D: seleccione el hilo, cable o
 tubo (o haga clic primero en él) y luego haga clic en las superficies por las que pasa. El
-trazado automático antes del primero y después del último de estos puntos se queda, sujeto
-por puntos en sus esquinas; los que los puntos nuevos dejan a un lado desaparecen. *Enrutar
+recorrido se tiende desde el aparato cuyo camino hasta el primer punto es el más corto, por los
+puntos en su orden y hasta el otro aparato; la línea al pie de la vista nombra los dos (*Inicio*,
+*destino*), y los puntos se numeran desde ese aparato. Entre los puntos y a partir del último,
+el enrutado automático tiende el recorrido de nuevo, por las canaletas donde las toma y recto al
+salir de cada punto, sin volver por el trazado que tenía. Elegida de nuevo, la herramienta deja
+los puntos puestos antes donde están: el siguiente entra en el tramo que le queda más cerca, y
+el inicio y el destino son los puntos o aparatos en los dos extremos de ese tramo. *Enrutar
 automáticamente* los quita todos.
 
 - **Sobre una superficie:** un punto de paso está sobre una cara de la envolvente, sobre
@@ -1746,7 +1751,9 @@ automáticamente* los quita todos.
   la ranura más cercana. La vista 3D dibuja el recorrido donde están sus puntos de paso; los
   recorridos tendidos por el programa le dejan sitio. Al salir por el lado de una canaleta
   sube por encima del borde cerrado de la pared.
-- **Entre dos puntos de paso** el recorrido va en ángulos rectos con dos curvas como
+- **Entre dos puntos de paso** puestos uno tras otro, el enrutado automático tiende el
+  recorrido. Entre puntos dados por un comando o añadidos sobre el recorrido (*Añadir punto de
+  paso*), va en ángulos rectos con dos curvas como
   máximo, mantiene su radio de curvatura y queda libre de los aparatos. Con *Espacio de
   montaje › Tendido › Inclinado* (o *Tramo inclinado* en el menú contextual) un tramo va
   recto en cualquier ángulo. Donde un tramo no encuentra un camino así, el enrutado

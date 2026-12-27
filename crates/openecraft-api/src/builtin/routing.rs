@@ -1364,7 +1364,7 @@ fn point_of(prj: &Project, v: &Value, home: &str, ends: &[[f32; 3]], exact: bool
         Some(point) => point,
         None => {
             let at = [coordinate(&args, "x")?, coordinate(&args, "y")?, coordinate(&args, "z")?];
-            ControlPoint { enclosure: e.id, at, on: None, slant: args.flag("slant"), joint: None }
+            ControlPoint { enclosure: e.id, at, on: None, slant: args.flag("slant"), ..Default::default() }
         }
     };
     if exact {
@@ -1459,11 +1459,11 @@ fn control_on(prj: &Project, a: &Args) -> Result<Option<ControlPoint>, String> {
                 return Ok(Some(ControlPoint { slant: a.flag("slant"), ..routing3d::manual::in_door_duct(e, duct, side, x) }));
             }
             let along = routing3d::manual::slot_near(length, x);
-            return Ok(Some(ControlPoint { enclosure: e.id, at: [along, y, 0.0], on: Some(Surface::Duct(duct.id, side)), slant: a.flag("slant"), joint: None }));
+            return Ok(Some(ControlPoint { enclosure: e.id, at: [along, y, 0.0], on: Some(Surface::Duct(duct.id, side)), slant: a.flag("slant"), ..Default::default() }));
         }
         (None, None) => return Ok(None),
     };
-    Ok(Some(ControlPoint { enclosure: e.id, at: [x, y, z], on: Some(on), slant: a.flag("slant"), joint: None }))
+    Ok(Some(ControlPoint { enclosure: e.id, at: [x, y, z], on: Some(on), slant: a.flag("slant"), ..Default::default() }))
 }
 
 /// The number (from 1) of `index`.

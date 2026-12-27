@@ -1776,10 +1776,15 @@ parcours font de la place. Cela vaut pour les fils, les câbles, les flexibles
 pneumatiques et les tuyaux hydrauliques, dans les armoires et dans les salles. *Espace de
 montage › Cheminement › Router à la main* pose les points de passage l'un après l'autre,
 dans la vue de face et dans la vue 3D : sélectionnez le fil, câble ou tube (ou cliquez
-d'abord dessus), puis cliquez sur les surfaces où il passe. Le tracé automatique avant le
-premier et après le dernier de ces points reste, maintenu par des points à ses angles ;
-ceux que les nouveaux points font contourner disparaissent. *Router automatiquement* les
-retire tous.
+d'abord dessus), puis cliquez sur les surfaces où il passe. Le parcours est posé à partir de
+l'appareil dont le chemin jusqu'au premier point est le plus court, par les points dans leur
+ordre, puis jusqu'à l'autre appareil ; la ligne en bas de la vue nomme les deux (*Départ*,
+*arrivée*), et les points sont numérotés à partir de cet appareil. Entre les points et à partir
+du dernier, le routage automatique pose le parcours à nouveau, par les goulottes là où il les
+prend et tout droit à la sortie de chaque point, sans revenir sur l'ancien tracé. Choisi de
+nouveau, l'outil laisse en place les points posés avant : le suivant va dans le tronçon dont il
+est le plus proche, et le départ et l'arrivée sont les points ou les appareils aux deux
+extrémités de ce tronçon. *Router automatiquement* les retire tous.
 
 - **Sur une surface :** un point de passage est sur une face de l'enveloppe, sur un plan
   de montage, sur le fond d'une goulotte ou dans une fente de sa paroi, et suit quand le
@@ -1789,7 +1794,9 @@ retire tous.
   fente la plus proche. La vue 3D dessine le parcours là où sont ses points de passage ; les
   parcours posés par le programme lui font place. En sortant par le côté d'une goulotte, il
   passe au-dessus du bord fermé de la paroi.
-- **Entre deux points de passage**, le parcours va à angle droit avec deux courbures au
+- **Entre deux points de passage** posés l'un après l'autre, le routage automatique pose le
+  parcours. Entre des points donnés par une commande ou ajoutés sur le parcours (*Ajouter un
+  point de passage*), il va à angle droit avec deux courbures au
   plus, garde son rayon de courbure et reste à l'écart des appareils. Avec *Espace de
   montage › Cheminement › En biais* (ou *Tronçon en biais* dans le menu contextuel), un
   tronçon va droit sous un angle quelconque. Si un tronçon ne trouve pas un tel chemin,
