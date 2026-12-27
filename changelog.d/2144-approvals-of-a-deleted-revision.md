@@ -1,0 +1,1 @@
+- **Approvals of a deleted revision** no longer count for a new revision of the same name: it needs a review of its own.

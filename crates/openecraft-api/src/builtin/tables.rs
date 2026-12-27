@@ -140,14 +140,17 @@ fn trace_wire_routes(prj:&Project,a:&Args)->Result<Value,String> {
 
 fn list_nets(prj: &Project, a: &Args) -> Result<Value, String> {
     let netlist = Netlist::build(prj, a.value("bridge_terminals").and_then(Value::as_bool).unwrap_or(true));
-    let on_page: Option<BTreeSet<u64>> = match a.str("page") {
-        Some(name) => Some(prj.pages[page_index(prj, name)?].symbols.iter().map(|s| s.id).collect()),
+    let on_page: Option<BTreeSet<usize>> = match a.str("page") {
+        Some(name) => {
+            let ids: BTreeSet<u64> = prj.pages[page_index(prj, name)?].symbols.iter().map(|s| s.id).collect();
+            Some(netlist.pin_net.iter().chain(&netlist.connection_point_net).filter(|((symbol, _), _)| ids.contains(symbol)).map(|(_, net)| *net).collect())
+        }
         None => None,
     };
     let wanted: Option<BTreeSet<usize>> = (on_page.is_some() || a.str("potential").is_some()).then(|| {
-        let touches = |net: usize| on_page.as_ref().is_none_or(|ids| netlist.pin_net.iter().chain(&netlist.connection_point_net).any(|((symbol, _), n)| *n == net && ids.contains(symbol)));
+        let touches = |net: usize| on_page.as_ref().is_none_or(|nets| nets.contains(&net));
         let carries = |net: usize| a.str("potential").is_none_or(|p| openecraft_core::potentials::potential_at(prj, &netlist, net).as_deref() == Some(p));
-        (0..netlist.nets.len()).filter(|&net| carries(net) && touches(net)).collect()
+        (0..netlist.nets.len()).filter(|&net| touches(net) && carries(net)).collect()
     });
     let shown = |net: usize| wanted.as_ref().is_none_or(|w| w.contains(&net));
     let mut pins: Vec<_> = netlist.pin_net.iter().filter(|(_, net)| shown(**net)).map(|(&(symbol, pin), &net)| (symbol, pin, net)).collect();

@@ -1,0 +1,1 @@
+- **Arrows of one name on several pages:** interruption arrows of one name on three or more pages with T-junctions gave more connections than the devices need and a warning about a loop. Each device now gets one connection (#2032)

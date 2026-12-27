@@ -783,12 +783,13 @@ sizes are only reported). The `bench` job of CI (`.github/workflows/ci.yml`) run
 measures the files of the same project on disk: today's split format, a prototype of the line format and kind blocks
 of 1, 16, 64 and 256 records, each saved, opened, saved after a macro and, with git on the path, committed, packed
 (`git gc`), cloned and its `git status` taken. It writes up to 70,000 files per form into the temporary folder, or into
-`OEC_STORAGE_DIR` (a network share), removes them afterwards and takes over an hour at all three sizes; it only
-prints and has no limits, and CI does not run it. Results and what follows from them:
+`OEC_STORAGE_DIR` (a network share), removes them afterwards and takes over an hour at all three sizes; this part
+only prints and has no limits, and CI does not run the benchmark. Results and what follows from them:
 [storage.md](architecture/storage.md#the-line-format-and-kind-blocks-plan-325-pr-6). It also saves a project folder
 one edit at a time, as before the operation journal (the whole project compared) and with it (a line per transaction,
-its flush and the fold): [storage.md](architecture/storage.md#the-operation-journal-plan-326-pr-6). The word `journal`
-runs only that part (about a minute at 500 pages on an idle machine), `forms` only the forms.
+its flush and the fold): [storage.md](architecture/storage.md#the-operation-journal-plan-326-pr-6). That part ends
+with an error when the fold, the save or the copy on the window's thread is over its limit. The word `journal`
+runs only that part (a few minutes at all three sizes), `forms` only the forms.
 
 ## Decisions
 

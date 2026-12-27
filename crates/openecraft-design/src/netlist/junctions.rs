@@ -359,8 +359,9 @@ pub fn trace(prj: &Project, net: &Net, tees: &[(usize, &Junction)]) -> Traced {
             push(&mut found, pair[0], pair[1], false);
         }
     }
-    // A pair over a symbol without a source is only a wire when nothing else joins
-    // its devices: two groups of devices need one wire between them.
+    // A pair over a symbol without a source, or between the targets of two symbols
+    // with a common source, is only a wire when nothing else joins its devices: two
+    // groups of devices need one wire between them.
     let mut joined = Uf { parent: Vec::new() };
     let mut group: HashMap<PinRef, usize> = HashMap::new();
     let mut join = |[a, b]: [PinRef; 2]| {
@@ -405,8 +406,20 @@ impl Ctx<'_> {
     /// Whether the arm several links of symbol `k` meet at leads to no device.
     fn sourceless(&self, k: usize) -> bool {
         let j = self.tees[k].1;
-        let links = j.links();
-        j.arms().into_iter().any(|arm| links.iter().filter(|&&(a, b)| a == arm || b == arm).count() > 1 && !self.reaches_device(k, arm))
+        j.arms().into_iter().any(|arm| self.is_source(k, arm) && !self.reaches_device(k, arm))
+    }
+
+    /// Whether several links of symbol `k` meet at arm `arm`.
+    fn is_source(&self, k: usize, arm: TeeDir) -> bool {
+        self.tees[k].1.links().iter().filter(|&&(a, b)| a == arm || b == arm).count() > 1
+    }
+
+    /// Whether a symbol leads a device to the wires `c` through a target arm: the
+    /// source of every symbol whose source arm lies on them.
+    fn fed(&self, c: usize) -> bool {
+        self.ports_of.get(&c).into_iter().flatten().any(|&(k, arm)| {
+            !self.is_source(k, arm) && self.links(k).into_iter().any(|(a, b)| (a == arm && self.reaches_device(k, b)) || (b == arm && self.reaches_device(k, a)))
+        })
     }
 
     /// Whether a device lies on the wires beyond arm `arm` of symbol `k`, over any
@@ -431,7 +444,8 @@ impl Ctx<'_> {
     /// The devices the wire of arm `arm` of symbol `k` leads to: the first connection
     /// point on it, or what the symbols it reaches hand on: the devices of the arms
     /// linked with the arm the wire comes in at. The flag tells that the way there
-    /// leads over a symbol without a source.
+    /// leads over a symbol without a source, or from one source arm into another one
+    /// beside the source both have.
     fn beyond(&self, k: usize, arm: TeeDir, path: &mut Vec<usize>) -> Vec<(PinRef, bool)> {
         let Some(&c) = self.port_comp.get(&(k, arm)) else { return Vec::new() };
         if let Some(pins) = self.pins_of.get(&c).filter(|p| !p.is_empty()) {
@@ -443,7 +457,7 @@ impl Ctx<'_> {
                 continue;
             }
             path.push(k2);
-            let handed = self.sourceless(k2);
+            let handed = self.sourceless(k2) || (self.is_source(k, arm) && self.is_source(k2, arm2) && self.fed(c));
             for (a, b) in self.links(k2) {
                 let on = if a == arm2 { b } else if b == arm2 { a } else { continue };
                 out.extend(self.beyond(k2, on, path).into_iter().map(|(pin, over)| (pin, over || handed)));

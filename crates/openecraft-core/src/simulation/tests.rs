@@ -972,3 +972,27 @@ fn a_motor_turns_in_reverse_with_two_phases_changed() {
         assert_eq!(run.device_rotation(m), None, "it stands");
     }
 }
+
+#[test]
+fn a_normally_open_trip_contact_reports_the_trip_and_not_the_operation() {
+    let mut k = protected_lamp("2.4 W");
+    let plus = k.sym("pot_24", 100.0, 20.0, "", "");
+    let minus = k.sym("pot_0v", 100.0, 160.0, "", "");
+    for (contact, pins, x, lamp) in [("no", ["13", "14"], 120.0, "-P2"), ("ol_no", ["97", "98"], 160.0, "-P3"), ("ol_nc", ["95", "96"], 200.0, "-P4")] {
+        let c = k.sym(contact, x, 60.0, "-F1", "");
+        let p = k.sym("lamp", x, 110.0, lamp, "");
+        k.wire((plus, ""), (c, pins[0]));
+        k.wire((c, pins[1]), (p, "X1"));
+        k.wire((p, "X2"), (minus, ""));
+    }
+    let mut run = run_of(&k.prj);
+    let lit = |run: &Run| ["-P2", "-P3", "-P4"].map(|tag| run.works(element(run, tag)));
+    let (f1, s1, p1) = (dev(&run, "-F1"), dev(&run, "-S1"), dev(&run, "-P1"));
+    assert!(run.is_on(f1));
+    assert_eq!(lit(&run), [true, false, true], "in operation");
+    run.operate(s1, true);
+    run.set_fault(p1, Some(Fault::Short));
+    run.advance(1.0);
+    assert_eq!(run.trips().len(), 1);
+    assert_eq!(lit(&run), [false, true, false], "after the trip");
+}
