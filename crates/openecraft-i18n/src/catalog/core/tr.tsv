@@ -2957,6 +2957,8 @@ yellow	sarı
 {}: category 4 needs a high DCavg and MTTFd	{}: kategori 4 yüksek DCavg ve MTTFd gerektirir
 {}: category {} needs a DCavg of at least 60 %	{}: kategori {} en az %60 DCavg gerektirir
 {}: category {} needs measures against common cause failure	{}: kategori {} ortak nedenli arızalara karşı önlemler gerektirir
+{}: characteristic {} disconnects within {} s at the same rated current	{}: {} karakteristiği aynı anma akımında {} s içinde açar
+{}: characteristic {} disconnects within {} s up to a rated current of {} A	{}: {} karakteristiği {} s içinde en fazla {} A anma akımına kadar açar
 {}: column {} holds a formula without a value: {}	{}: {} sütununda değeri olmayan bir formül var: {}
 {}: compression method not supported	{}: sıkıştırma yöntemi desteklenmiyor
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: sembolün {} bağlantı noktaları kablolu; yalnızca kablosuz bir çizim çift çapraz referans olabilir

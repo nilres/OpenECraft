@@ -786,6 +786,20 @@ fn left_out(prj: &Project) -> Vec<Issue> {
     out
 }
 
+/// What would let the device disconnect the fault in time: a more sensitive characteristic at its rated current, else
+/// a lower rated current. The load and its inrush current are not looked at.
+fn disconnects_with(f: &Fault) -> Option<Issue> {
+    let limit = f.limit?;
+    let p = &f.protection;
+    let seconds = format!("{limit}");
+    if let Some(c) = p.more_sensitive(f.ik_min_end, limit) {
+        return Some(crate::issue!(Severity::Info, Some(f.target), "{}: characteristic {} disconnects within {} s at the same rated current", f.device, c.title(), seconds));
+    }
+    // The curves are multiples of the rated current.
+    let rated = (p.rated * f.ik_min_end / f.trip_current * 10.0).floor() / 10.0;
+    (rated > 0.0).then(|| crate::issue!(Severity::Info, Some(f.target), "{}: characteristic {} disconnects within {} s up to a rated current of {} A", f.device, p.characteristic.title(), seconds, format!("{rated}")))
+}
+
 /// Check messages: breaking capacity, disconnection, withstand, selectivity, devices
 /// that take no part in the calculation.
 pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue> {
@@ -820,6 +834,7 @@ pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue>
             } else {
                 crate::issue!(Severity::Error, Some(f.target), "{}: fault current {} A at {} does not disconnect within {} s (needs {} A)", f.device, amps(f.ik_min_end), at, limit, amps(f.trip_current))
             });
+            out.extend(disconnects_with(f));
         }
         if let Some((e, k)) = f.energy.filter(|_| !f.withstands()) {
             out.push(crate::issue!(Severity::Error, Some(f.target), "{}: lets through {} A²s, cable {} withstands {} A²s", f.device, format!("{e:.0}"), f.cable, format!("{k:.0}")));
