@@ -709,6 +709,16 @@ pub fn replacements_for(prj: &Project, placed: &[(usize, u64)]) -> Vec<Replaceme
         .collect()
 }
 
+/// The one of the built-in symbols `keys` the placed symbol `s` is drawn with a copy of, by the
+/// function definition it kept ([`copy_symbol_to_project`]); `None` for a symbol that says nothing about it.
+pub fn copied_from(prj: &Project, s: &SymbolInst, keys: impl IntoIterator<Item = &'static str>) -> Option<&'static str> {
+    let def = prj.function_of(s).function_def.as_str();
+    if def.is_empty() || def == "fn.generic" || !prj.symbols.iter().any(|u| u.key == s.sym) {
+        return None;
+    }
+    keys.into_iter().find(|key| crate::functions::default_for_symbol(prj, key).key == def)
+}
+
 /// Copies the symbol the placed symbols `ids` of page `page` are drawn with into the user symbols of the project and
 /// draws them with the copy, at their scale ([`replace_symbol`]); gives the key of the copy. They must share one symbol.
 /// A built-in symbol is copied as the symbol editor's Copy built-in copies it, a user symbol as a copy of its own; the
