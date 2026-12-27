@@ -4,6 +4,9 @@
 //! verified against. Also the circuits of the mains: the protective devices fed
 //! from the supply, the nets behind them and the device upstream of each.
 
+mod rotation;
+pub use rotation::{reversed_motors, Reversed};
+
 use crate::model::*;
 use crate::netlist::Netlist;
 use crate::functions::residual_release;

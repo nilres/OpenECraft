@@ -121,6 +121,7 @@ Ammeter, reactive current	Amperímetro, corrente reativa
 Ampere	Ampère
 Ampere-hour meter	Medidor de ampère-hora
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	Um ID do cliente {}, que não tem o arquivo {} ({} IDs deste cliente nos arquivos)
+An accessory list needs a name	Uma lista de acessórios precisa de um nome
 An address expected instead of {}	Um endereço é esperado em vez de {}
 An enclosure or panel item shows a tag other than the name of its device	Um gabinete ou item do painel mostra um identificador diferente do nome do seu dispositivo
 An escape route has at least two points	Uma rota de fuga tem pelo menos dois pontos
@@ -222,7 +223,6 @@ Buried	Enterrado
 Bus address	Endereço de barramento
 Bus connection to {}: the station does not exist	Conexão de barramento para {}: a estação não existe
 Bus connection {} - {}: cable {} does not exist	Conexão de barramento {} - {}: o cabo {} não existe
-Bus coupler	Acoplador de barramento
 Busbar machine	Máquina de processamento de barramentos
 Busbar ratings	Valores nominais dos barramentos
 Busbar system	Sistema de barramentos
@@ -234,7 +234,6 @@ By device	Por dispositivo
 By position (top left first)	Por posição (superior esquerdo primeiro)
 By wire number	Por número do fio
 CH (Switzerland)	CH (Suíça)
-CPU	CPU
 Cable bridge	Ponte de cabos
 Cable connection diagram	Diagrama de conexões de cabos
 Cable definition on page {} refers to the unknown cable {}	A definição de cabo na página {} se refere ao cabo desconhecido {}
@@ -1688,7 +1687,6 @@ Power module	Módulo de alimentação
 Power per area (W/m²)	Potência por área (W/m²)
 Power supplies, transformers	Fontes de alimentação, transformadores
 Power supplies, transformers and batteries	Fontes de alimentação, transformadores e baterias
-Power supply	Alimentação
 Power supply AC/DC	Fonte de alimentação CA/CC
 Power supply and transformers	Alimentação e transformadores
 Power supply load budget	Balanço de carga das fontes de alimentação
@@ -2034,7 +2032,6 @@ Signal	Sinal
 Signal and operating devices	Dispositivos de sinalização e comando
 Signal devices	Dispositivos de sinalização
 Signal name	Nome do sinal
-Signal range	Faixa do sinal
 Signed by	Assinado por
 Signed on	Assinado em
 Silencer	Silenciador
@@ -2196,6 +2193,9 @@ Switchgear assembly {}	Conjunto de manobra {}
 Switching frequency	Frequência de manobras
 Switching output	Saída de comutação
 Symbol {} belongs to no device: it is no placement of a function	O símbolo {} não pertence a nenhum dispositivo: não é um posicionamento de uma função
+Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	O símbolo {} da norma {} tem outra função que o fornecido que substitui: as redes das suas páginas podem ser diferentes
+Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	O símbolo {} da norma {} tem outros pontos de conexão que o fornecido que substitui: pode haver fios que já não chegam a ele
+Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	O símbolo {} da norma {} une os seus pontos de conexão de outro modo que o fornecido que substitui: as redes das suas páginas podem ser diferentes
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Símbolos como linhas e textos soltos em vez de blocos com as identificações dos dispositivos e os pontos de conexão como atributos
 Symbols {} and {} have the same item number {}	Os símbolos {} e {} têm o mesmo número de item {}
 Syntax error in the formula at {}	Erro de sintaxe na fórmula em {}
@@ -2252,6 +2252,7 @@ The PLC has no input or output {}	O CLP não tem nenhuma entrada ou saída {}
 The SolidCraft design has no bodies	O projeto do SolidCraft não tem corpos
 The SolidCraft design is damaged	O projeto do SolidCraft está danificado
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	O projeto do SolidCraft foi salvo sem o seu modelo: salve-o no SolidCraft com o cache do modelo
+The accessory list {} is empty	A lista de acessórios {} está vazia
 The answer is OK, Not OK or Not applicable, not {}	A resposta é OK, Não OK ou Não aplicável, não {}
 The archive contains no project	O arquivo compactado não contém nenhum projeto
 The archive has no manifest	O arquivo compactado não tem manifesto
@@ -2263,6 +2264,7 @@ The board has no outline on the layer Edge.Cuts	A placa não tem contorno na cam
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Os painéis em linha em sua sala: planta em L, parede interna, porta e janela, a linha de painéis em seu lugar, um trilho com uma tomada em uma parede, uma luminária de emergência montada na parede e uma eletrocalha sob o teto.
 The cable of {} needs at least {} cores	O cabo de {} precisa de pelo menos {} veias
 The change would change what {} stands for in another element	A alteração mudaria o que {} representa em outro elemento
+The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de verificação escolhido já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The codes set class by class for this project; a project template passes them on	Os códigos definidos classe a classe para este projeto; um modelo de projeto os transmite
 The comment does not end	O comentário não termina
 The comparison scheme {} has more than one rule for the kind {}	O esquema de comparação {} tem mais de uma regra para o tipo {}
@@ -2338,6 +2340,7 @@ The middle of the task area has to lie in the floor plan of {}	O centro da área
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
 The next free id is already in use	O próximo ID livre já está em uso
+The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de numeração escolhido para o índice de revisão já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração do tipo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The operation journal cannot be written ({}): {}	Não é possível gravar o diário de operações ({}): {}
@@ -2394,6 +2397,7 @@ The result of a format needs at least one part	O resultado de um formato precisa
 The revision is already released	A revisão já está liberada
 The revision is not approved	A revisão não está aprovada
 The revision is not in review	A revisão não está em análise
+The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	O estilo de revisão escolhido já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A sala da fileira com suas bombas: motores de bomba alimentados por prensa-cabos nos tetos dos gabinetes, uma bomba e um tanque apoiados no piso, válvulas de esfera e um manômetro na parede e a tubulação DN25 do circuito de água roteada em 3D ao longo de um percurso de tubulação na parede.
 The scale must be greater than 0	A escala deve ser maior que 0
 The scheme needs a name	O esquema precisa de um nome
@@ -2403,6 +2407,8 @@ The subproject needs a name	O subprojeto precisa de um nome
 The symbol has no connection points.	O símbolo não tem pontos de conexão.
 The symbol has no inputs	O símbolo não tem entradas
 The symbol has no name.	O símbolo não tem nome.
+The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O símbolo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
+The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	O símbolo {} teria pontos de conexão diferentes daquele que substitui: em falta {}; novos {}. Dê a ambos as mesmas designações e posições
 The time of day is 0 to 24 hours	A hora do dia é de 0 a 24 horas
 The time zone is -12 to 14 hours from UTC	O fuso horário é de -12 a 14 horas em relação ao UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O selo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
@@ -2774,6 +2780,7 @@ yellow	amarelo
 {} (rear)	{} (atrás)
 {} (routed)	{} (roteado)
 {} (set on another wire of this connection)	{} (definido em outro fio desta conexão)
+{} (the files as they were: {})	{} (os arquivos como estavam: {})
 {} (unused)	{} (não usado)
 {} ({}) is not connected to the equipotential bonding	{} ({}) não está conectado à equipotencialização
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} e {} são ambos uma régua de bornes, um conector ou um cartão de CLP e não podem ser unidos
@@ -2811,6 +2818,7 @@ yellow	amarelo
 {} has no input {}	{} não tem nenhuma entrada {}
 {} has no part {}	{} não tem a peça {}
 {} has nothing to manufacture	{} não tem nada a fabricar
+{} has the project open with OpenECraft {} (connection version {}), this program is OpenECraft {} (connection version {}): everyone who shares the folder has to use the same version	{} está com o projeto aberto no OpenECraft {} (versão de conexão {}), este programa é o OpenECraft {} (versão de conexão {}): todos os que compartilham a pasta precisam usar a mesma versão
 {} has three phases: it needs a three-phase protective device	{} tem três fases: precisa de um dispositivo de proteção trifásico
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} contém um conflito de mesclagem do git: duas cópias de trabalho pegaram o mesmo número de cliente. Cancele a mesclagem (git merge --abort), execute resolve_client_clash numa cópia de um dos dois ramos, faça commit e mescle novamente (uma mesclagem, não um rebase: git pull --no-rebase); configure o driver de mesclagem; ficar com uma versão manteria IDs usados duas vezes
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} contém um conflito de mesclagem do git não resolvido: o arquivo foi mesclado como texto. Use uma versão do arquivo (git checkout --ours ou --theirs) e depois configure o driver de mesclagem para projetos divididos (merge_project_file) antes de mesclar novamente
@@ -2895,6 +2903,8 @@ yellow	amarelo
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} folhas são plantas baixas com {} salas, {} portas e {} aparelhos
 {} single part assignments converted to part lists	{} atribuições de peça individuais convertidas em listas de peças
 {} stands outside the plot boundary	{} está fora do limite do terreno
+{} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	{} símbolos ou predefinições de símbolos indicam uma disposição de propriedades que já não está em nenhuma norma do projeto: atribua outra ou restaure o seu ficheiro
+{} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	{} símbolos mostram textos diferentes dos que a sua disposição de propriedades {} coloca: posicione-a novamente em todos os símbolos que a utilizam; os textos alterados num símbolo mantêm-se
 {} symbols, {} wires, {} texts / graphics	{} símbolos, {} fios, {} textos / gráficos
 {} takes a colour written #rrggbb, not {}	{} aceita uma cor escrita #rrggbb, não {}
 {} takes a number	{} aceita um número

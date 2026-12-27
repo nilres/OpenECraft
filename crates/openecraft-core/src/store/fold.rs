@@ -1,5 +1,5 @@
-//! The save journal of a project folder (plan 3.26 PR 2): the files of one fold, or of one
-//! commit, take their places as one step. Each new file is written beside its place
+//! The save journal of a project folder (plan 3.26 PR 2): the files of one fold, of one
+//! commit or of one whole save take their places as one step. Each new file is written beside its place
 //! (`<file>.tmp`) and flushed to the disk; then a journal, [`JOURNAL`], names them and is
 //! flushed; then they are renamed into place, the files to remove are removed, the folders
 //! are flushed and the journal goes. A crash before the journal leaves the folder as it was
@@ -68,7 +68,7 @@ impl Retry {
         let mut wait = self.first;
         for _ in 1..self.tries.max(1) {
             match f() {
-                Err(e) if super::journal::held(&e) => {
+                Err(e) if fsys::held(&e) => {
                     std::thread::sleep(wait);
                     wait = wait.saturating_mul(2);
                 }
@@ -114,6 +114,16 @@ pub struct Stopped {
     pub journaled: bool,
 }
 
+impl Stopped {
+    /// The error for the user of a folder no lease guards: with a journal the step ends later all the same.
+    pub(crate) fn message(self) -> String {
+        if !self.journaled {
+            return self.error;
+        }
+        crate::storage::folder::recorded(&self.error)
+    }
+}
+
 impl From<String> for Stopped {
     fn from(error: String) -> Stopped {
         Stopped { error, journaled: false }
@@ -151,6 +161,8 @@ pub fn apply(fs: &dyn FileSystem, dir: &Path, writes: &[(String, Vec<u8>)], remo
     if writes.len() + removes.len() == 1 {
         return place(fs, dir, writes.iter().map(|(rel, _)| rel.as_str()), removes, retry).map_err(unstage);
     }
+    // The names of the new files too: the journal counts on them.
+    fsys::flush_folders(fs, dir, paths.iter().filter_map(|p| p.parent().map(Path::to_path_buf)));
     let path = dir.join(JOURNAL);
     let journal = || -> Result<(), String> {
         let hashes = |paths: &[PathBuf]| par_map(paths, |path| hash_of(fs, path)).into_iter().collect::<Result<Vec<_>, _>>();
@@ -208,6 +220,7 @@ pub fn apply_staged(fs: &dyn FileSystem, dir: &Path, n: u64, writes: &[(String, 
     let journal = writes.len() + removes.len() > 1;
     let (path, kept) = (dir.join(STAGED), fence.join(JOURNAL_NAME));
     if journal {
+        flush_folder(fs, &fence);
         let hashes = |paths: &[PathBuf]| par_map(paths, |path| hash_of(fs, path)).into_iter().collect::<Result<Vec<_>, _>>();
         let gone: Vec<PathBuf> = removes.iter().map(|rel| dir.join(rel)).collect();
         entry.blake3 = writes.iter().map(|(_, content)| stamps::hash(content)).collect();
@@ -249,8 +262,8 @@ pub struct Repaired {
 
 /// Finishes a step a crash stopped after its journal was written: none when there was none,
 /// otherwise the files left as they are because another program changed them since the step
-/// was made. A journal that cannot be read was not finished: its step never began, the journal
-/// goes. Only paths inside the folder are touched, whatever it names ([`confined`]). A step
+/// was made. A journal that cannot be read is refused: it was whole before the step took its first file into place, so
+/// nothing tells what is missing. Only paths inside the folder are touched, whatever it names ([`confined`]). A step
 /// staged under the lease of a share is left to the host ([`recover_as`]): a program that only
 /// reads (a guest, a tool, a host that lost the lease) changes no file of it, also when its
 /// fence was moved aside.
@@ -304,7 +317,14 @@ fn repair_one(fs: &dyn FileSystem, dir: &Path, journal: &str, writer: Option<Opt
         return Err(fenced(String::new()));
     }
     let mut repaired = Repaired::default();
-    if let Ok(entry) = serde_json::from_slice::<Entry>(&bytes) {
+    let Ok(entry) = serde_json::from_slice::<Entry>(&bytes) else {
+        // A staged step is the host's, which refuses it.
+        if journal == STAGED && writer.is_none() {
+            return Ok(None);
+        }
+        return Err(tr_fmt!("The record of a stopped save of this project ({}) cannot be read: its files may be of two states. Restore the project from a backup, or delete the record when the project is complete", path.display()));
+    };
+    {
         if entry.write.iter().chain(&entry.remove).all(|rel| confined(rel)) {
             // The journal may come with a folder from somebody else, and so may a link that leads out of it.
             super::layout::refuse_links(fs, dir, entry.write.iter().chain(&entry.remove))?;
@@ -515,9 +535,7 @@ fn place<'a>(fs: &dyn FileSystem, dir: &Path, writes: impl Iterator<Item = &'a s
         }
         folders.extend(path.parent().map(Path::to_path_buf));
     }
-    for folder in folders {
-        flush_folder(fs, &folder);
-    }
+    fsys::flush_folders(fs, dir, folders);
     Ok(())
 }
 
@@ -554,9 +572,7 @@ fn place_staged(fs: &dyn FileSystem, dir: &Path, from: &Path, entry: &Entry, tod
         }
         folders.extend(path.parent().map(Path::to_path_buf));
     }
-    for folder in folders {
-        flush_folder(fs, &folder);
-    }
+    fsys::flush_folders(fs, dir, folders);
     Ok(())
 }
 

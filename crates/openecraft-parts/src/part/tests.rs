@@ -134,3 +134,11 @@ fn the_text_fields_are_those_their_names_give_in_order() {
     p = serde_json::from_value(serde_json::Value::Object(v)).unwrap();
     assert_eq!(p.text_fields().map(String::from), TEXT_FIELDS.map(|n| format!("<{n}>")));
 }
+
+#[test]
+fn a_plc_template_keeps_its_channel_data_and_one_without_writes_none() {
+    let t = FunctionTemplate { channel: "CH0".into(), signal_type: "AI".into(), signal_range: "4-20 mA".into(), data_type: "INT".into(), ..FunctionTemplate::new(FnKind::PlcAnalogInput, "1 2") };
+    assert_eq!(serde_json::from_str::<FunctionTemplate>(&serde_json::to_string(&t).unwrap()).unwrap(), t);
+    let plain = serde_json::to_string(&FunctionTemplate::new(FnKind::PlcInput, "1")).unwrap();
+    assert!(!plain.contains("signal") && !plain.contains("channel"), "{plain}");
+}

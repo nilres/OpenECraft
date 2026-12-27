@@ -121,6 +121,7 @@ Ammeter, reactive current	Амперметр реактивного тока
 Ampere	Ампер
 Ampere-hour meter	Счётчик ампер-часов
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	ID клиента {}, у которого нет файла {} (число ID этого клиента в файлах: {})
+An accessory list needs a name	Списку принадлежностей нужно имя
 An address expected instead of {}	Вместо {} ожидается адрес
 An enclosure or panel item shows a tag other than the name of its device	Корпус или элемент компоновки показывает обозначение, отличное от имени своего устройства
 An escape route has at least two points	У эвакуационного пути должно быть не менее двух точек
@@ -221,7 +222,6 @@ Buried	В земле
 Bus address	Адрес на шине
 Bus connection to {}: the station does not exist	Шинное соединение с {}: станция не существует
 Bus connection {} - {}: cable {} does not exist	Шинное соединение {} - {}: кабель {} не существует
-Bus coupler	Шинный соединитель
 Busbar machine	Станок для обработки шин
 Busbar ratings	Номинальные параметры сборных шин
 Busbar system	Система сборных шин
@@ -233,7 +233,6 @@ By device	По устройству
 By position (top left first)	По положению (сначала левый верхний)
 By wire number	По номеру провода
 CH (Switzerland)	CH (Швейцария)
-CPU	CPU
 Cable bridge	Кабельная эстакада
 Cable connection diagram	Схема подключения кабелей
 Cable definition on page {} refers to the unknown cable {}	Определение кабеля на листе {} ссылается на неизвестный кабель {}
@@ -1685,7 +1684,6 @@ Power module	Модуль питания
 Power per area (W/m²)	Мощность на площадь (W/m²)
 Power supplies, transformers	Блоки питания, трансформаторы
 Power supplies, transformers and batteries	Блоки питания, трансформаторы и батареи
-Power supply	Электропитание
 Power supply AC/DC	Блок питания AC/DC
 Power supply and transformers	Электропитание и трансформаторы
 Power supply load budget	Баланс нагрузки блоков питания
@@ -2031,7 +2029,6 @@ Signal	Сигнал
 Signal and operating devices	Сигнальные устройства и органы управления
 Signal devices	Сигнальные устройства
 Signal name	Имя сигнала
-Signal range	Диапазон сигнала
 Signed by	Подписал
 Signed on	Дата подписи
 Silencer	Глушитель
@@ -2193,6 +2190,9 @@ Switchgear assembly {}	НКУ {}
 Switching frequency	Частота коммутаций
 Switching output	Коммутационный выход
 Symbol {} belongs to no device: it is no placement of a function	Символ {} не принадлежит ни одному устройству: он не является размещением функции
+Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	У символа {} стандарта {} другая функция, чем у поставляемого, который он заменяет: цепи его страниц могут отличаться
+Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	У символа {} стандарта {} другие точки подключения, чем у поставляемого, который он заменяет: провода могут больше не доходить до него
+Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	Символ {} стандарта {} соединяет свои точки подключения иначе, чем поставляемый, который он заменяет: цепи его страниц могут отличаться
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Символы как отдельные линии и тексты вместо блоков с обозначениями устройств и точками подключения в виде атрибутов
 Symbols {} and {} have the same item number {}	Символы {} и {} имеют одинаковый номер элемента {}
 Syntax error in the formula at {}	Синтаксическая ошибка в формуле в месте {}
@@ -2249,6 +2249,7 @@ The PLC has no input or output {}	У ПЛК нет входа или выход�
 The SolidCraft design has no bodies	В проекте SolidCraft нет тел
 The SolidCraft design is damaged	Проект SolidCraft повреждён
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Проект SolidCraft сохранён без модели: сохраните его в SolidCraft с кэшем модели
+The accessory list {} is empty	Список принадлежностей {} пуст
 The answer is OK, Not OK or Not applicable, not {}	Ответ: OK, Не OK или Не применимо, а не {}
 The archive contains no project	Архив не содержит проекта
 The archive has no manifest	В архиве нет манифеста
@@ -2260,6 +2261,7 @@ The board has no outline on the layer Edge.Cuts	У платы нет конту�
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Ряд шкафов в своём помещении: Г-образный план, внутренняя стена, дверь и окно, ряд шкафов на своём месте, рейка с розеткой на стене, настенный аварийный светильник и кабельный лоток под потолком.
 The cable of {} needs at least {} cores	Кабелю {} нужно не менее {} жил
 The change would change what {} stands for in another element	Изменение изменило бы значение {} в другом элементе
+The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Выбранной схемы проверки больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The codes set class by class for this project; a project template passes them on	Коды, заданные по классам для этого проекта; шаблон проекта передаёт их дальше
 The comment does not end	Комментарий не закрыт
 The comparison scheme {} has more than one rule for the kind {}	В схеме сравнения {} больше одного правила для вида {}
@@ -2335,6 +2337,7 @@ The middle of the task area has to lie in the floor plan of {}	Середина 
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят
+The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схемы нумерации, выбранной для индекса ревизии, больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерации вида {} взята из стандарта {}, ниже по списку, чем {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема нумерации вида {} взята из стандарта {}: чтобы изменить схему проекта, удалите её из стандарта или уберите стандарт из списка
 The operation journal cannot be written ({}): {}	Не удаётся записать журнал операций ({}): {}
@@ -2391,6 +2394,7 @@ The result of a format needs at least one part	Результату формат
 The revision is already released	Ревизия уже выпущена
 The revision is not approved	Ревизия не утверждена
 The revision is not in review	Ревизия не находится на рецензировании
+The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Выбранного стиля ревизий больше нет ни в одном стандарте проекта, и он не действует: выберите другой или восстановите его файл
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Помещение с рядом шкафов и насосами: двигатели насосов, питаемые через кабельные вводы в крышах шкафов, насос и бак на полу, шаровые краны и манометр на стене, а также трубы DN25 водяного контура, проложенные в 3D вдоль трассы трубопровода на стене.
 The scale must be greater than 0	Масштаб должен быть больше 0
 The scheme needs a name	Для схемы требуется имя
@@ -2400,6 +2404,8 @@ The subproject needs a name	Для подпроекта требуется им�
 The symbol has no connection points.	У символа нет точек подключения.
 The symbol has no inputs	У символа нет входов
 The symbol has no name.	У символа нет имени.
+The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Символ {} взят из стандарта {}: чтобы изменить символ проекта, удалите его из стандарта или уберите стандарт из списка
+The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	У символа {} были бы другие точки подключения, чем у заменяемого: отсутствуют {}; новые {}. Задайте обоим одинаковые обозначения и положения
 The time of day is 0 to 24 hours	Время суток от 0 до 24 часов
 The time zone is -12 to 14 hours from UTC	Часовой пояс от -12 до 14 часов относительно UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Основная надпись {} взята из стандарта {}: чтобы изменить надпись проекта, удалите её из стандарта или уберите стандарт из списка
@@ -2771,6 +2777,7 @@ yellow	жёлтый
 {} (rear)	{} (сзади)
 {} (routed)	{} (проложено)
 {} (set on another wire of this connection)	{} (задано на другом проводе этого соединения)
+{} (the files as they were: {})	{} (файлы в прежнем виде: {})
 {} (unused)	{} (не используется)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не подключён к системе уравнивания потенциалов
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} и {} — клеммники, разъёмы или карты ПЛК, их нельзя объединить
@@ -2891,6 +2898,8 @@ yellow	жёлтый
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	Листов с планами помещений: {}; помещений: {}, дверей: {}, устройств: {}
 {} single part assignments converted to part lists	Отдельных назначений изделий преобразовано в списки изделий: {}
 {} stands outside the plot boundary	{} находится за границей участка
+{} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	Символы или значения символов по умолчанию ({}) указывают расположение свойств, которого больше нет ни в одном стандарте проекта: назначьте другое или восстановите его файл
+{} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	Символы ({}) показывают не те тексты, которые размещает их расположение свойств {}: разместите его заново у всех символов, которые его используют; тексты, изменённые у символа, сохраняются
 {} symbols, {} wires, {} texts / graphics	Символов: {}, проводов: {}, текстов / графики: {}
 {} takes a colour written #rrggbb, not {}	{} принимает цвет в виде #rrggbb, а не {}
 {} takes a number	{} принимает число

@@ -454,7 +454,7 @@ impl Editor {
             computed = text_fields::fields(prj, idx, (&an.netlist, &an.open), page_i, &owners, &self.core_labels);
             &computed
         };
-        let cores = openecraft_core::netlist::wire_cores_on_page(&an.connections, page_i);
+        let cores = an.wire_cores(page_i);
         let mut out = Vec::new();
         for (h, _) in moving {
             let Some(f) = fields.iter().find(|f| f.owner == h.0 && f.key == h.1) else { continue };

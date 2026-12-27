@@ -1,7 +1,9 @@
 - **Project folders on a network share:** the first editor that opens a project folder on a
   network share (a `\\server\share` path, a mapped drive or a network mount on Linux) hosts it,
   and the editors that open it next join it over the network instead of writing its files beside
-  it. Each connection is encrypted with keys of its own (forward secrecy), and each computer
+  it. OpenECraft 0.1.7 and earlier take no part in this: they neither join nor notice the host and
+  write their own files beside it, so nobody may have the folder open with them meanwhile. The
+  connections use the Noise Protocol Framework, a published design. Each connection is encrypted with keys of its own (forward secrecy), and each computer
   proves a key of its user kept on that computer, never on the share. Whoever may read the share
   may ask to join; the hosting editor asks its user "A computer asks to join … as editor" with a code
   shown on both screens (comparing it is optional): an editor each time it joins, a

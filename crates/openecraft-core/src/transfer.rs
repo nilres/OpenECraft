@@ -211,7 +211,8 @@ fn copy_library(from: &Project, to: &mut Project, pages: &crate::model::PageList
         if to.symbol(key).is_some() {
             continue;
         }
-        if let Some(def) = from.symbols.iter().find(|s| s.key == key) {
+        // Also one that only a standard of the source holds; a shipped key is drawn by the standards of the target.
+        if let Some(def) = crate::symlib::project_symbol(from, key).filter(|s| s.key.starts_with(crate::symlib::PREFIX)) {
             // Its place in the order of the source says nothing here.
             to.symbols.push(crate::symlib::UserSymbol { sort_key: String::new(), ..def.clone() });
             copied.symbols.push(key.to_string());

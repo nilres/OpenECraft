@@ -9,6 +9,8 @@ A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD
 A short title for the problem (optional)	Krótki tytuł problemu (opcjonalnie)
 Accessories of this part	Akcesoria tej części
 Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	Akcesoria działają tylko razem z częściami, do których pasują. Część wymienia swoje akcesoria, akcesorium części, do których pasuje; wystarczy jedna strona.
+Accessory list: {}	Lista akcesoriów: {}
+Accessory lists	Listy akcesoriów
 Accessory, mounted: {}	Akcesorium, montaż: {}
 Add connection point	Dodaj punkt połączenia
 Add cutout	Dodaj wycięcie
@@ -19,6 +21,7 @@ Add to the parts database	Dodaj do bazy danych artykułów
 Adds the macros of the file to the macro library	Dodaje makra z pliku do biblioteki makr
 All parts are up to date	Wszystkie artykuły są aktualne
 Already in the parts database	Już w bazie danych artykułów
+An accessory cannot have accessories of its own.	Akcesorium nie może mieć własnych akcesoriów.
 Apply {} updates	Zastosuj aktualizacje ({})
 Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Obszary obudowy wolne od urządzeń (montaż) lub od wycięć i otworów (wycięcie); położenie i rozmiar we współrzędnych powierzchni, jak jej elementy.
 Check the parts database for updates	Sprawdź aktualizacje bazy danych artykułów
@@ -71,6 +74,7 @@ Import SVG…	Importuj SVG…
 Import its model…	Importuj jej model…
 In the door in front of the part when it is mounted on the mounting plate	W drzwiach przed artykułem, gdy jest zamontowany na płycie montażowej
 In the door, when they differ from the cutouts	W drzwiach, gdy różnią się od wycięć
+Insert the list complete	Wstaw całą listę
 Internal values of the EPLAN part exchange (0: undefined)	Wartości wewnętrzne wymiany artykułów EPLAN (0: niezdefiniowane)
 Isometric view, everything shown	Widok izometryczny, wszystko widoczne
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Łączy się tylko z serwerem artykułów, który Państwo wskażą; serwer ten otrzymuje Państwa żądania, dane logowania i artykuły, które Państwo zapisują. Jego operator ma własną informację o ochronie prywatności.

@@ -1,0 +1,1 @@
+- **Smoother dragging in large projects:** dragging symbols and wires on a page no longer reads the wires, points and cable cores of all other pages in every step, so that it stays fluent with thousands of pages.

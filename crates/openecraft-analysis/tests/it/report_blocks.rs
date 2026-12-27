@@ -41,6 +41,7 @@ fn group_filter_and_whole_report_blocks() {
 fn a_block_keeps_an_empty_page_while_no_group_has_rows() {
     let mut prj = demo_project();
     prj.report_blocks.push(ReportBlock { groups: "-Y*".into(), ..block("Strips", ReportKind::TerminalDiagram) });
+    prj.settle_report_blocks();
     let an = openecraft_analysis::checked_analysis(&prj);
     assert_eq!(generate(&mut prj, &an, 0), Ok(0), "no page without the option");
     prj.report_blocks[0].empty_page = true;

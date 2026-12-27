@@ -168,7 +168,7 @@ fn a_guest_whose_host_on_a_share_went_without_a_word_hears_it_soon_and_closes_at
             held.extend(wire::accept(stream, &key, &crate::store::share::peer::device().unwrap()).ok());
         }
     });
-    let file = SessionFile { key: secret.to_hex(), address: format!("127.0.0.1:{port}"), device: crate::store::share::peer::device().unwrap().public(), ..SessionFile::default() };
+    let file = SessionFile { key: secret.to_text(), address: format!("127.0.0.1:{port}"), device: crate::store::share::peer::device().unwrap().public(), ..SessionFile::default() };
     let client = Client::on_share_at(&file, "", None).unwrap();
     let start = Instant::now();
     let guest = Guest::start(client, &manifest, vec![(1, txn("sent before the sleep"))], Arc::new(|| {})).unwrap();
@@ -239,7 +239,7 @@ fn a_guest_whose_hosts_address_answers_with_another_key_hears_that_the_host_is_g
     // The session file the guest read names a key the program at its address does not hold
     // (a new host at the port of the one before): no try ever gets through.
     let file = lease::current(&crate::fsys::Native, &folder).unwrap().unwrap().1.unwrap();
-    let stale = lease::SessionFile { key: share::wire::Secret::random().unwrap().to_hex(), ..file };
+    let stale = lease::SessionFile { key: share::wire::Secret::random().unwrap().to_text(), ..file };
     let client = Client::on_share_at(&stale, "", None).unwrap();
     let guest = Guest::start(client, &manifest, Vec::new(), Arc::new(|| {})).unwrap();
     guest.send(1, txn("rename_page"));

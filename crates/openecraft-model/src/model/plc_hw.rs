@@ -148,6 +148,43 @@ impl Subdevice {
     pub const FILE_PREFIXES: [&'static str; 4] = ["D/", "R/", "DAP/", "M/"];
 }
 
+/// A PLC point of a card kept without a placed symbol (F10.2, E-10-146, E-10-155): listed with the unplaced
+/// functions of the card until a point of the card with its designation is placed, which then reads the
+/// channel data it lacks from here.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CardPoint {
+    /// Connection point designation, unique on the card.
+    pub designation: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub channel: String,
+    /// DI, DO, AI, AO or two of them (DI/DO): empty is a digital input.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub signal_type: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub signal_range: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub data_type: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub address: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub symbolic: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub comment: String,
+}
+
+/// The functions of a signal type (E-10-013): input and analog of each, in the order written (`DI/DO`: a digital
+/// input and a digital output). F-DI and F-DO are the digital ones of a safety card; anything else has none.
+pub fn signal_functions(signal_type: &str) -> Vec<(bool, bool)> {
+    signal_type.split('/').filter_map(|t| match t.trim().to_ascii_uppercase().trim_start_matches("F-") {
+        "DI" => Some((true, false)),
+        "DO" => Some((false, false)),
+        "AI" => Some((true, true)),
+        "AO" => Some((false, true)),
+        _ => None,
+    }).collect()
+}
+
 /// A PLC, remote I/O station or other device on a bus. Its modules are the PLC cards
 /// whose `station` is the station's ID.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

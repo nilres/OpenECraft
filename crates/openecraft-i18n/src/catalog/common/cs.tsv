@@ -60,8 +60,10 @@ Building	Budova
 Buildings	Budovy
 Built-in scheme: copy it to change it.	Vestavěné schéma: chcete-li jej změnit, zkopírujte jej.
 Bundles	Svazky
+Bus coupler	Sběrnicový modul
 Busbar	Přípojnice
 Busbar holder	Držák přípojnic
+CPU	CPU
 Cable	Kabel
 Cable clamp rail	Kotevní lišta kabelů
 Cable core	Žíla kabelu
@@ -77,6 +79,7 @@ Cannot read {}: {}	Nelze číst {}: {}
 Cannot run git: {}	Nelze spustit git: {}
 Cannot start {}: {}	Nelze spustit {}: {}
 Cannot write {}: {}	Nelze zapsat {}: {}
+Card	Karta
 Catalog	Katalog
 Catalog id	ID katalogu
 Category	Kategorie
@@ -453,6 +456,7 @@ Name of the template	Název šablony
 Name of the title block	Název rohového razítka
 Net	Síť
 Never	Nikdy
+New accessory list	Nový seznam příslušenství
 New group	Nová skupina
 New installation	Nová instalace
 New name	Nový název
@@ -644,6 +648,7 @@ Potentials	Potenciály
 Power	Výkon
 Power (kW)	Výkon (kW)
 Power loss	Ztrátový výkon
+Power supply	Napájení
 Power supply unit	Napájecí zdroj
 Pre-planning	Předběžné plánování
 Preferred: the routing takes a longer way along it	Upřednostněno: vedení kvůli tomu volí i delší cestu
@@ -721,6 +726,7 @@ Remove the level	Odebrat úroveň
 Remove the lightning protection system	Odstranit ochranu před bleskem
 Remove the reference point	Odstranit referenční bod
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	Odstraněno {} záznamů historie a {} souborů; databáze má {} MB místo {} MB
+Removes the point	Odebere bod
 Rename the devices whose letters do not fit the scheme	Přejmenovat přístroje, jejichž písmena neodpovídají systému
 Repair	Oprava
 Report	Výkaz
@@ -747,6 +753,7 @@ Rework	Přepracování
 Right	Vpravo
 Right side	Pravá strana
 Role	Role
+Roles	Role
 Roof	Střecha
 Room	Místnost
 Room (location, e.g. +ROOM1); without: every room	Místnost (umístění, např. +ROOM1); bez zadání: každá místnost
@@ -801,6 +808,7 @@ Sign in with Cloudflare Access in the web browser…	Přihlášení přes Cloudf
 Sign out	Odhlásit se
 Sign the report	Podepsat zprávu
 Signal lamp	Signálka
+Signal range	Rozsah signálu
 Signal type	Druh signálu
 Signature	Podpis
 Signed	Podepsáno
@@ -816,6 +824,7 @@ Single-line diagram	Jednopólové schéma
 Site	Pozemek
 Site plan	Situační plán
 Size	Velikost
+Slot	Drážka
 Smallest illuminance	Nejmenší osvětlenost
 Socket side	Strana zdířek
 Solenoid not linked	Cívka není propojena
@@ -829,6 +838,7 @@ Standards	Normy
 Start	Začátek
 Started	Zahájeno
 State	Stav
+Station	Stanice
 Status	Stav
 Step {} of the batch ({}) failed, the batch was taken back: {}	Krok {} dávky ({}) selhal, dávka byla vrácena zpět: {}
 Stop	Stop
@@ -876,6 +886,7 @@ Texts	Texty
 The PLC plugin is switched off	Plugin PLC je vypnutý
 The change could not be made an undo step and was not made	Změna se nemohla stát krokem zpět a nebyla provedena
 The changes are listed as files only: {}	Změny jsou uvedeny jen jako soubory: {}
+The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Příkazy v jejich pořadí: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
 The first {} of {} rows	Prvních {} z {} řádků
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku

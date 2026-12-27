@@ -334,6 +334,7 @@ None (only grants)	Keine (nur Zuweisungen)	Aucun (attributions seulement)	Ningun
 Not a workspace file: {}	Keine Arbeitsbereichsdatei: {}	Pas un fichier d'espaces de travail : {}	No es un archivo de espacios de trabajo: {}
 Not mounted	Nicht montiert	Non monté	No montado
 Not saved	Nicht gespeichert	Non enregistré	No guardado
+Notes on saves	Hinweise zu Speicherungen	Remarques sur les enregistrements	Notas sobre los guardados
 Nothing to save	Nichts zu speichern	Rien à enregistrer	Nada que guardar
 Nut	Mutter	Écrou	Tuerca
 On the front	Vorne	Sur la face avant	En el frente
@@ -419,6 +420,7 @@ Progressive feeders	Progressivverteiler	Distributeurs progressifs	Distribuidor p
 Project {} not found	Projekt {} nicht gefunden	Projet {} introuvable	Proyecto {} no encontrado
 Projects	Projekte	Projets	Proyectos
 Projects in use	Projekte in Bearbeitung	Projets utilisés	Proyectos en uso
+Projects not opened	Nicht geöffnete Projekte	Projets non ouverts	Proyectos no abiertos
 Protection devices	Schutzeinrichtungen	Dispositifs de protection	Dispositivos de protección
 Proximity switches	Näherungsschalter	Détecteur de proximité	Interruptor de proximidad
 Pump brackets	Pumpenträger	Supports pour pompes	Porta bombas
@@ -458,7 +460,6 @@ Restore from a file	Aus einer Datei wiederherstellen	Restaurer depuis un fichier
 Return flushing filters, all-autom.	Rückspülfilter vollautomatisch	Filtres à lavage à contre-courant automatiques	Filtros de relavado totalmente automático
 Revision {} on the server	Revision {} auf dem Server	Révision {} sur le serveur	Revisión {} en el servidor
 Ribbon cables	Flachbandkabel	Câbles plats	Cables planos
-Roles	Rollen	Rôles	Roles
 Roof hook	Dachhaken	Crochet de toit	Gancho de tejado
 Routing accessories	Verlegezubehör	Accessoires de circuit	Accesorios de enrutamiento
 Routing path (topology)	Strecke (Topologie)	Tracé du circuit (topologie)	Ruta (topología)
@@ -602,6 +603,7 @@ The roles given here apply to this catalog and its parts, whatever their manufac
 The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Die hier vergebenen Rollen gelten für dieses Projekt; Verweigern entzieht die Rechte der Rolle. Nur Administratoren heben eine Verweigerung auf.	Les rôles donnés ici s'appliquent à ce projet ; refuser retire les droits du rôle. Seuls les administrateurs lèvent un refus.	Los roles dados aquí se aplican a este proyecto; denegar quita los derechos del rol. Solo los administradores levantan una denegación.
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Die Rollen, die Zuweisungen, die Gruppen und der Zugriff ohne Anmeldung, mit der Version des Servers. Wiederherstellen ersetzt die Rollen und Zuweisungen und fügt die Gruppen hinzu; die Verzeichnisdienste bleiben, wie sie auf dem Server eingerichtet sind.	Les rôles, les attributions, les groupes et l'accès sans connexion, avec la version du serveur. La restauration remplace les rôles et les attributions et ajoute les groupes ; les annuaires restent tels que configurés sur le serveur.	Los roles, las asignaciones, los grupos y el acceso sin inicio de sesión, con la versión del servidor. Restaurar sustituye los roles y asignaciones y añade los grupos; los directorios quedan como están configurados en el servidor.
 The server cannot be reached	Der Server ist nicht erreichbar	Le serveur est injoignable	No se puede acceder al servidor
+The server could not read these projects and left their files as they are.	Der Server konnte diese Projekte nicht lesen und hat ihre Dateien unverändert gelassen.	Le serveur n'a pas pu lire ces projets et a laissé leurs fichiers tels quels.	El servidor no pudo leer estos proyectos y dejó sus archivos como están.
 The server keeps the last {} ended sessions.	Der Server behält die letzten {} beendeten Sitzungen.	Le serveur conserve les {} dernières sessions terminées.	El servidor conserva las últimas {} sesiones finalizadas.
 The server offers no sign-in with Cloudflare Access ({})	Der Server bietet keine Anmeldung mit Cloudflare Access an ({})	Le serveur ne propose pas de connexion avec Cloudflare Access ({})	El servidor no ofrece inicio de sesión con Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Der Server hält fest, wer einen Artikel wann geändert hat (die Historie des Artikels).	Le serveur enregistre qui a modifié un article et quand (l'historique de l'article).	El servidor registra quién modificó un artículo y cuándo (el historial del artículo).

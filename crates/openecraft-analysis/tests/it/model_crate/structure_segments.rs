@@ -1,11 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::structure::segments::*;
 // uses of the module
-use openecraft_core::structure::{is_designation, Aspect, Dt, FURTHER_DESIGNATIONS};
-use openecraft_core::model::options::Item;
+use openecraft_core::structure::{Aspect, Dt};
 use openecraft_core::model::structure::{split_level, StructureSegment, Structures};
-use openecraft_core::model::{natural_cmp, Page, Project};
-use std::collections::{HashMap, HashSet};
+use openecraft_core::model::{Page, Project};
 use openecraft_core::collab::{changes, merge, Owned, Target};
 use openecraft_core::model::structure::Aspect::{Function as F, Location as L, Product as P};
 use openecraft_core::model::PageKind;

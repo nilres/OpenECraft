@@ -72,6 +72,9 @@ Comparing two projects lists added, changed and removed objects by ID, and an in
 4. **(M) The Compare pane on the change records**: one row per object with its changed properties, moved objects,
    devices by ID (a renamed device is taken over as a rename), a verification of an incoming project from a file;
    the comparison as a job with partial results (one kind after the other), cancellable ([2.5](../phase-2-object-model.md#2-5)).
+   The comparison schemes in the pane (issue #1796): a choice beside pairing by ID, compared as the same kind of job, with
+   the ambiguous objects listed and without taking over. Still open: who deleted an object, and when, in the pane, and
+   the verification of an incoming project from a file.
 
 PR 1 meets the done-when and closes the item; PRs 2 to 4 go beyond it and become follow-ups of their own once
 2.6, 2.7 and 3.26 allow them.

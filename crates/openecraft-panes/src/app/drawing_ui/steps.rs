@@ -327,7 +327,11 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             Ok(Done::Nothing)
         }
         Step::TakeSettings(from) => {
-            edit_copy(session, "apply_settings_to_schemes", |prj| props::edit_many(prj, &[], |sc| Ok(props::take_settings(sc, &from))).map(|_| ()))?;
+            edit_copy(session, "apply_settings_to_schemes", |prj| {
+                props::edit_many(prj, &[], |sc| Ok(props::take_settings(sc, &from)))?;
+                props::unmark_as_placed(prj, &from.key);
+                Ok(())
+            })?;
             Ok(Done::Nothing)
         }
         Step::NewCable(structure) => {

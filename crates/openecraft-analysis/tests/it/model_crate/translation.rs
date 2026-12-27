@@ -1,9 +1,7 @@
-#![allow(unused_imports)]
 use openecraft_core::translation::*;
 // uses of the module
-use openecraft_i18n::{tr, Lang};
+use openecraft_i18n::Lang;
 use openecraft_core::model::Project;
-use std::collections::{BTreeMap, BTreeSet};
 use openecraft_core::model::translation::Languages;
 use openecraft_core::model::ReportKind;
 use openecraft_core::sample::demo_project;

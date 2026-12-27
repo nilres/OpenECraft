@@ -399,6 +399,7 @@ Progressive feeders	Distribuidores progressivos
 Project {} not found	Projeto {} não encontrado
 Projects	Projetos
 Projects in use	Projetos em uso
+Projects not opened	Projetos não abertos
 Protection devices	Dispositivos de proteção
 Proximity switches	Sensores de proximidade
 Pump brackets	Suportes de bomba
@@ -434,7 +435,6 @@ Restore from a file	Restaurar de um arquivo
 Return flushing filters, all-autom.	Filtros de retrolavagem totalmente automáticos
 Revision {} on the server	Revisão {} no servidor
 Ribbon cables	Cabos planos
-Roles	Funções
 Roof hook	Gancho de telhado
 Routing accessories	Acessórios de roteamento
 Routing path (topology)	Percurso de roteamento (topologia)
@@ -562,6 +562,7 @@ The roles given here apply to this catalog and its parts, whatever their manufac
 The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	As funções dadas aqui valem para este projeto; negar retira os direitos da função. Somente administradores revogam uma negação.
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	As funções, as concessões, os grupos e o acesso sem entrada, com a versão do servidor. Restaurar substitui as funções e concessões e adiciona os grupos; os serviços de diretório ficam como configurados no servidor.
 The server cannot be reached	Não é possível acessar o servidor
+The server could not read these projects and left their files as they are.	O servidor não conseguiu ler estes projetos e deixou seus arquivos como estão.
 The server keeps the last {} ended sessions.	O servidor mantém as últimas {} sessões encerradas.
 The server offers no sign-in with Cloudflare Access ({})	O servidor não oferece login com Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	O servidor registra quem alterou uma peça e quando (o histórico da peça).

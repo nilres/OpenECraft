@@ -43,5 +43,5 @@ fn the_texts_of_a_page_have_a_font() {
     let svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40mm\" height=\"10mm\" viewBox=\"0 0 40 10\" font-family=\"Arial, Helvetica, sans-serif\">\
                <text x=\"1\" y=\"8\" font-size=\"8\">-X1</text></svg>";
     let tree = tree(svg, fonts).unwrap();
-    assert!(tree.root().abs_bounding_box().width() > 10.0, "the text is laid out");
+    assert!(tree.root().abs_bounding_box().unwrap().width() > 10.0, "the text is laid out");
 }

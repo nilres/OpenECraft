@@ -487,7 +487,7 @@ pub(super) const ROWS: &[Row] = &[
     r("plc.address", tr_const!("Address"), PlcPoint, Plc, Text, "").field(),
     r("plc.symbolic", tr_const!("Symbolic address"), PlcPoint, Plc, Text, ""),
     r("plc.data_type", tr_const!("Data type"), PlcPoint, Plc, Choice, "").of(&["BOOL", "BYTE", "WORD", "DWORD", "INT", "DINT", "REAL"]),
-    r("plc.signal_type", tr_const!("Signal type"), PlcPoint, Plc, Choice, "").of(&["DI", "DO", "AI", "AO", "F-DI", "F-DO"]),
+    r("plc.signal_type", tr_const!("Signal type"), PlcPoint, Plc, Choice, "").of(&["DI", "DO", "AI", "AO", "DI/DO", "AI/AO", "F-DI", "F-DO"]),
     r("plc.signal_range", tr_const!("Signal range"), PlcPoint, Plc, Choice, "").of(&["24 V DC", "0-10 V", "-10..10 V", "4-20 mA", "0-20 mA", "PT100", "Thermocouple"]),
     r("plc.channel", tr_const!("Channel"), PlcPoint, Plc, Integer, ""),
     r("plc.comment", tr_const!("Comment"), PlcPoint, Plc, Text, ""),
@@ -640,4 +640,6 @@ pub(super) const ROWS: &[Row] = &[
     // The location as a cross reference shows it on the page it is drawn on (#1813).
     r("function.short_position", tr_const!("Position as a cross reference"), Function, General, Text, "").ro(),
     r("project.regenerate_report_blocks", tr_const!("Generate report blocks that are out of date again after a batch"), Project, General, Bool, "").setting(),
+    // The channel designation of a PLC point (F10.2, E-10-011); without one the point shows that of its template.
+    r("plc.channel_designation", tr_const!("Channel designation"), PlcPoint, Plc, Text, ""),
 ];

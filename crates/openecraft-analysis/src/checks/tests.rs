@@ -557,6 +557,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "temperature_rise" => openecraft_core::climate::rise::problems(prj),
         "separation" => openecraft_core::panel::separation::problems(prj, &an.netlist),
         "loads" => openecraft_core::loads::problems(prj, &an.netlist),
+        "motor_rotation" => check_motor_rotation(prj, &an.netlist),
         "cable_sizing" => openecraft_core::sizing::problems(prj, &an.netlist, &an.open, &an.connections),
         "short_circuit" => openecraft_core::shortcircuit::problems(prj, &an.netlist, &an.connections),
         "terminal_clamps" => check_terminal_clamps(prj, &an.connections, &an.ends),
@@ -680,6 +681,8 @@ fn odd_demo() -> Project {
     odd.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:odd".into(), name: "Odd".into(), inputs: vec![input], ..Default::default() });
     let id = odd.new_id();
     odd.pages[page].symbols.push(openecraft_core::model::SymbolInst { id, sym: "user:odd".into(), pos: openecraft_core::geom::P { x: 180.0, y: 200.0 }, ..Default::default() });
+    // Two phases exchanged at a motor.
+    odd.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.tag == "-M1").expect("the motor -M1").pins.swap(0, 1);
     with_a_missing_required_accessory(&mut odd);
     with_a_strict_rule_set(&mut odd);
     with_a_clamp_for_thick_wires(&mut odd);
@@ -1664,6 +1667,14 @@ fn a_part_without_its_required_accessory_is_reported() {
     let aux = openecraft_core::model::PartRef { number: "ZZ.AUX".into(), id: prj.new_id(), role: PartRole::Accessory, accessory_of: id, ..Default::default() };
     prj.devices.entry("-ZZ-K1".into()).or_default().parts.push(aux);
     assert!(report(&prj).is_empty());
+    // Of a list to choose from any one, reported by the name of the list (roadmap F13.4).
+    let mut list = openecraft_core::parts::accessory::new_list("LIST.1".into(), "Contacts");
+    list.components.push(openecraft_core::parts::Component { number: "ZZ.OTHER".into(), quantity: 1.0 });
+    prj.parts.push(list);
+    prj.parts.iter_mut().find(|p| p.number == "ZZ.K").unwrap().required_accessories = vec!["LIST.1".into()];
+    assert_eq!(report(&prj), ["-ZZ-K1: part ZZ.K lacks an accessory of the list Contacts"]);
+    prj.parts.last_mut().unwrap().components.push(openecraft_core::parts::Component { number: "ZZ.AUX".into(), quantity: 1.0 });
+    assert!(report(&prj).is_empty());
 }
 
 /// Roadmap 2.22 PR 4: every part on the way of an assembly that contains itself is reported; a
@@ -1924,4 +1935,21 @@ fn the_colour_of_a_common_net_is_checked_where_its_potentials_tell_it() {
     for (a, b, color) in [("0V", "PE", "BU"), ("0V", "PE", "GNYE"), ("N", "PE", "BU"), ("N", "PE", "GNYE")] {
         assert!(errors(a, b, color).is_empty(), "{a} {b} {color}");
     }
+}
+
+#[test]
+fn a_terminal_part_no_terminal_uses_is_reported() {
+    let mut prj = Project::default();
+    for i in 0..3 {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "term".into(), tag: "-X1".into(), label: (i + 1).to_string(), pos: openecraft_core::geom::p(40.0 + 10.0 * i as f32, 100.0), ..Default::default() });
+    }
+    let found = |prj: &Project| -> Vec<String> { check_strips_and_plc(prj, &Netlist::build(prj, true)).into_iter().map(|i| i.message()).filter(|m| m.contains("bill of materials")).collect() };
+    for number in ["GEN.TB-2.5", "GEN.TB-35"] {
+        assert!(found(&prj).is_empty());
+        prj.devices.entry("-X1".into()).or_default().parts.push(openecraft_core::parts::PartRef { number: number.into(), count: 1, ..Default::default() });
+    }
+    assert_eq!(found(&prj), ["-X1: no terminal uses part GEN.TB-35, it is missing from the bill of materials"]);
+    prj.devices.get_mut("-X1").unwrap().parts[1].total = true;
+    assert!(found(&prj).is_empty());
 }

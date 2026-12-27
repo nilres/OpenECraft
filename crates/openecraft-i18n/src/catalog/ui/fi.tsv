@@ -10,6 +10,8 @@ A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD
 A short title for the problem (optional)	Lyhyt otsikko ongelmalle (valinnainen)
 Accessories of this part	Tämän osan lisävarusteet
 Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	Lisävarusteet toimivat vain niiden osien kanssa, joihin ne sopivat. Osa luettelee lisävarusteensa, lisävaruste osat, joihin se sopii; toinen puoli riittää.
+Accessory list: {}	Lisävarusteluettelo: {}
+Accessory lists	Lisävarusteluettelot
 Accessory, mounted: {}	Lisävaruste, asennus: {}
 Add connection point	Lisää liitäntäpiste
 Add cutout	Lisää aukko
@@ -21,6 +23,7 @@ Adds the macros of the file to the macro library	Lisää tiedoston makrot makrok
 After a successful connection test, save the token securely for OpenECraft and MCP under this Windows user.	Tallenna tunniste onnistuneen yhteystestin jälkeen turvallisesti OpenECraftille ja MCP:lle tämän Windows-käyttäjän tietoihin.
 All parts are up to date	Kaikki osat ovat ajan tasalla
 Already in the parts database	On jo osatietokannassa
+An accessory cannot have accessories of its own.	Lisävarusteella ei voi olla omia lisävarusteita.
 Apply {} updates	Ota käyttöön {} päivitystä
 Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Kotelon alueet, joilla ei saa olla laitteita (sijoittelu) tai aukkoja ja reikiä (aukko); sijainti ja koko pinnan koordinaateissa kuten sen kohteilla.
 Assume Windows trackpad	Oleta Windows-kosketuslevy
@@ -79,6 +82,7 @@ Import SVG…	Tuo SVG…
 Import its model…	Tuo sen malli…
 In the door in front of the part when it is mounted on the mounting plate	Ovessa osan edessä, kun se on asennettu asennuslevylle
 In the door, when they differ from the cutouts	Ovessa, kun ne poikkeavat aukoista
+Insert the list complete	Lisää luettelo kokonaan
 Internal values of the EPLAN part exchange (0: undefined)	EPLAN-osasiirron sisäiset arvot (0: määrittelemätön)
 Isometric view, everything shown	Isometrinen näkymä, kaikki näkyvissä
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Se muodostaa yhteyden vain nimeämääsi osapalvelimeen, joka saa pyyntösi, kirjautumisesi ja tallentamasi osat. Sen ylläpitäjällä on oma tietosuojaselosteensa.

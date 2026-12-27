@@ -618,3 +618,17 @@ fn part_variants_are_written_as_the_variants_of_one_part() {
     }
     assert!(!find("ACME.LOST").is_variant(), "its part is not in the export");
 }
+
+#[test]
+fn an_accessory_list_is_exported_as_the_accessories_of_its_parts() {
+    let list = |key: &str, member: &str, how| Part { accessory_list: how, components: vec![crate::Component { number: member.into(), quantity: 1.0 }], ..crate::accessory::new_list(key.into(), "Contacts") };
+    let acc = |n: &str| Part { number: n.into(), accessory: true, ..Default::default() };
+    let refs = vec!["LIST.1".to_string(), "LIST.2".to_string()];
+    let main = Part { number: "M".into(), accessories: refs.clone(), required_accessories: refs, ..Default::default() };
+    let parts = [main, list("LIST.1", "A", crate::AccessoryList::Complete), list("LIST.2", "B", crate::AccessoryList::Choice), acc("A"), acc("B")];
+    let xml = to_eplan_xml(&parts);
+    assert!(!xml.contains("LIST."), "{xml}");
+    let flat = without_lists(&parts);
+    // One of the list to choose from is not required by itself.
+    assert_eq!((flat.len(), flat[0].accessories.join(" "), flat[0].required_accessories.join(" ")), (3, "A B".into(), "A".into()));
+}

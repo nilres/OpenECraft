@@ -538,3 +538,155 @@ fn a_device_with_a_plc_part_is_a_card_before_it_is_drawn() {
     run(&mut s, "set_plc_card", json!({ "card": "-A9", "cpu": true, "cpu_name": "CPU1" })).unwrap();
     assert!(s.project().unwrap().plc_cards["-A9"].cpu);
 }
+
+/// A part with functions of PLC points makes a PLC device, drawn or not: the commands and the PLC tab ask the same.
+#[test]
+fn a_device_with_plc_functions_is_a_plc_device() {
+    let mut prj = templates_card();
+    assert!(openecraft_core::plc_hw::is_plc_device(&prj, "-A3"));
+    prj.pages[0].symbols.clear();
+    assert!(openecraft_core::plc_hw::is_plc_device(&prj, "-A3"));
+    prj.parts.clear();
+    assert!(!openecraft_core::plc_hw::is_plc_device(&prj, "-A3") && !openecraft_core::plc_hw::is_plc_device(&prj, ""));
+}
+
+/// The report of the racks lists the cards of every rack in the order of its table with their card name and roles.
+#[test]
+fn the_rack_report_lists_the_cards_in_table_order() {
+    let mut s = with_boxes();
+    run(&mut s, "set_station", json!({ "name": "PLC1" })).unwrap();
+    run(&mut s, "set_plc_card", json!({ "card": "-A1", "station": "PLC1", "rack": 0, "slot": 1, "cpu": true, "cpu_name": "CPU1", "description": " Head " })).unwrap();
+    run(&mut s, "set_plc_card", json!({ "card": "-A2", "station": "PLC1", "rack": 0, "slot": 2, "power_supply": true, "on_head": true })).unwrap();
+    run(&mut s, "set_plc_card", json!({ "card": "-A3", "station": "PLC1", "rack": 0, "slot": 3 })).unwrap();
+    run(&mut s, "move_plc_card", json!({ "card": "-A3", "before": "-A1" })).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!(prj.plc_cards["-A1"].description, "Head");
+    let table = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || (s.plugins.report("plc_racks").unwrap().run)(prj, &openecraft_core::analysis::Analysis::build(prj)).unwrap());
+    assert_eq!(table.rows, [
+        ["PLC1", "0", "3", "-A3", "", "", ""],
+        ["PLC1", "0", "1", "-A1", "", "Head", "CPU"],
+        ["PLC1", "0", "2", "-A2", "", "", "Power supply, On the head station"],
+    ]);
+}
+
+/// A card -A3 whose part has function templates with channels and signal ranges, two of its points placed:
+/// analog input 1 (symbol 30) and the multi-function point 3 (symbol 31).
+fn card_with_templates() -> Session {
+    with_project(templates_card())
+}
+
+fn templates_card() -> Project {
+    use openecraft_core::model::{DeviceData, PartRef, SymbolInst};
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    let t = |kind, pins: &str, channel: &str, signal_type: &str, range: &str| FunctionTemplate {
+        channel: channel.into(), signal_type: signal_type.into(), signal_range: range.into(), ..FunctionTemplate::new(kind, pins)
+    };
+    let mut prj = Project::default();
+    let functions = vec![t(FnKind::PlcAnalogInput, "1", "CH0", "AI", "4-20 mA"), t(FnKind::PlcAnalogInput, "2", "CH1", "AI", "0-10 V"), t(FnKind::PlcInput, "3", "CH2", "DI/DO", "24 V DC")];
+    prj.parts.push(Part { number: "AI2DIQ1".into(), functions, ..Default::default() });
+    prj.devices.insert("-A3".into(), DeviceData { parts: vec![PartRef { number: "AI2DIQ1".into(), count: 1, ..Default::default() }], ..Default::default() });
+    for (id, sym, pin, x) in [(30, "plc_ai", "1", 0.0), (31, "plc_in", "3", 20.0)] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), tag: "-A3".into(), pins: vec![pin.into()], pos: openecraft_core::geom::p(x, 0.0), ..Default::default() });
+    }
+    prj
+}
+
+#[test]
+fn a_card_from_a_part_with_templates_offers_channels_with_signal_ranges() {
+    let mut s = card_with_templates();
+    let points = run(&mut s, "get_plc_points", json!({})).unwrap();
+    let ai = point(&points, 30);
+    assert_eq!((ai["designation"].as_str(), ai["signal_type"].as_str(), ai["signal_range"].as_str(), ai["placed"].as_bool()), (Some("CH0"), Some("AI"), Some("4-20 mA"), Some(true)));
+    // The point's own values win over the template's.
+    let set = run(&mut s, "set_plc_point", json!({ "symbol": 30, "signal_range": "0-20 mA", "channel": "AI0", "data_type": "INT" })).unwrap();
+    assert_eq!((set["channel"].as_str(), set["signal_range"].as_str(), set["signal_type"].as_str(), set["data_type"].as_str()), (Some("AI0"), Some("0-20 mA"), Some("AI"), Some("INT")));
+    let ai = point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 30);
+    assert_eq!((ai["designation"].as_str(), ai["signal_range"].as_str(), ai["data_type"].as_str()), (Some("AI0"), Some("0-20 mA"), Some("INT")));
+    // The template of the second analog input is offered as an unplaced point of the card, with its signal range.
+    let unplaced = openecraft_core::unplaced::plc_channels(s.project().unwrap());
+    assert_eq!(unplaced.len(), 1, "{unplaced:?}");
+    assert_eq!((unplaced[0].symbol, unplaced[0].pins.clone()), ("plc_ai", vec!["2".to_string()]));
+    assert!(unplaced[0].title.contains("CH1") && unplaced[0].title.contains("0-10 V"), "{}", unplaced[0].title);
+    assert!(run(&mut s, "set_plc_point", json!({ "symbol": 30, "signal_type": "XX" })).unwrap_err().contains("Unknown signal type"));
+    assert!(run(&mut s, "set_plc_point", json!({ "symbol": 30, "signal_type": "DI/XX" })).is_err());
+}
+
+#[test]
+fn a_point_with_two_functions_shows_both() {
+    let mut s = card_with_templates();
+    let points = run(&mut s, "get_plc_points", json!({})).unwrap();
+    assert_eq!((point(&points, 31)["kind"].as_str(), point(&points, 31)["signal_type"].as_str()), (Some("DI/DO"), Some("DI/DO")));
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "signal_type": "DO" })).unwrap();
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["kind"], "DI", "a single signal type keeps the symbol's direction");
+    let set = run(&mut s, "set_plc_point", json!({ "symbol": 31, "signal_type": "do / di" })).unwrap();
+    assert_eq!(set["signal_type"], "DI/DO", "as the property lists it");
+    assert!(run(&mut s, "set_plc_point", json!({ "symbol": 31, "signal_type": "DI/DI" })).is_err());
+    run(&mut s, "set_plc_point", json!({ "symbol": 30, "signal_type": "AI/AO" })).unwrap();
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 30)["kind"], "AI/AO");
+}
+
+#[test]
+fn a_point_without_a_placed_symbol_stays_in_the_project_and_is_listed() {
+    let mut s = card_with_templates();
+    let set = run(&mut s, "set_plc_card_point", json!({ "card": "-A3", "designation": "4", "channel": "CH3", "signal_type": "DO", "signal_range": "24 V DC", "address": "Q8.0", "comment": "Horn" })).unwrap();
+    assert_eq!((set["placed"].as_bool(), set["channel"].as_str()), (Some(false), Some("CH3")));
+    let kept = |s: &mut Session| run(s, "get_plc_points", json!({})).unwrap().as_array().unwrap().iter().filter(|p| p["placed"] == false).cloned().collect::<Vec<_>>();
+    assert_eq!(kept(&mut s).len(), 1);
+    assert_eq!(kept(&mut s)[0]["address"], "Q8.0");
+    let unplaced = openecraft_core::unplaced::plc_channels(s.project().unwrap());
+    let horn = unplaced.iter().find(|u| u.pins == ["4"]).expect("listed as unplaced");
+    assert_eq!((horn.symbol, horn.label.as_str()), ("plc_out", "Q8.0"));
+
+    // Saved and read again, it stays.
+    let text = serde_json::to_string(s.project().unwrap()).unwrap();
+    let mut again = with_project(serde_json::from_str(&text).unwrap());
+    assert_eq!(kept(&mut again), kept(&mut s));
+
+    // Placed, the point takes the channel data it lacks from the kept one and leaves the list.
+    let mut prj = s.project().unwrap().clone();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id: 32, sym: "plc_out".into(), tag: "-A3".into(), pins: vec!["4".into()], label: "Q8.0".into(), ..Default::default() });
+    let mut s = with_project(prj);
+    assert!(kept(&mut s).is_empty());
+    let p = point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 32);
+    assert_eq!((p["designation"].as_str(), p["signal_range"].as_str()), (Some("CH3"), Some("24 V DC")));
+
+    assert!(run(&mut s, "set_plc_card_point", json!({ "card": "-A3", "designation": "4", "remove": true })).unwrap()["removed"].as_bool().unwrap());
+    assert!(run(&mut s, "set_plc_card_point", json!({ "card": "-A3", "designation": "4", "remove": true })).is_err());
+    assert!(run(&mut s, "set_plc_card_point", json!({ "card": "-M7", "designation": "1" })).unwrap_err().contains("is not a PLC device"));
+    assert!(run(&mut s, "set_plc_card_point", json!({ "card": "-A3", "designation": " " })).is_err());
+}
+
+#[test]
+fn a_direction_without_templates_keeps_its_free_addresses() {
+    use openecraft_core::model::devdesc::{DeviceDescription, ModuleKind};
+    let mut prj = templates_card();
+    prj.pages[0].symbols.clear();
+    prj.parts[0].functions.retain(|t| t.kind == openecraft_core::parts::FnKind::PlcInput);
+    prj.parts[0].functions[0].signal_type = "DI".into();
+    prj.plc.descriptions.push(DeviceDescription { id: "MIX".into(), kind: ModuleKind::DigitalMixed, inputs: 2, outputs: 2, ..Default::default() });
+    prj.plc_cards.entry("-A3".into()).or_default().device = "MIX".into();
+    let offered = |prj: &Project| openecraft_core::unplaced::plc_channels(prj).into_iter().map(|u| (u.symbol, u.pins)).collect::<Vec<_>>();
+    let output = ("plc_out", Vec::<String>::new());
+    assert_eq!(offered(&prj), [("plc_in", vec!["3".to_string()]), output.clone(), output]);
+    // A point of two functions serves the outputs too.
+    prj.parts[0].functions[0].signal_type = "DI/DO".into();
+    assert_eq!(offered(&prj), [("plc_in", vec!["3".to_string()])]);
+}
+
+#[test]
+fn an_analog_point_is_exported_with_the_data_type_chosen_for_it() {
+    let mut prj = templates_card();
+    prj.pages[0].symbols[0].label = "IW64".into();
+    prj.put_function_value(30, "plc.data_type", "WORD");
+    let nl = openecraft_core::netlist::Netlist::build(&prj, true);
+    let table = openecraft_core::plc::symbol_table(&prj, &nl);
+    assert!(table.contains(";WORD;%IW64;"), "{table}");
+}
+
+#[test]
+fn the_card_point_command_makes_a_typed_step_that_undoes() {
+    use crate::builtin::step_testing::step;
+    let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), templates_card());
+    let prj = step(&p, &prj, "set_plc_card_point", json!({ "card": "-A3", "designation": "4", "signal_range": "24 V DC" }), true, &[]);
+    step(&p, &prj, "set_plc_point", json!({ "symbol": 30, "signal_range": "0-20 mA" }), true, &[]);
+}

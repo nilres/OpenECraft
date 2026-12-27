@@ -1,14 +1,9 @@
-#![allow(unused_imports)]
 use openecraft_core::panel::busbars::*;
 // uses of the module
 use openecraft_core::panel::{ItemKind, PanelItem};
-use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::model::*;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::vec3::Tri;
-use openecraft_core::parts::FnKind;
-use openecraft_core::symbols::Func;
-use std::collections::{BTreeMap, BTreeSet};
 use openecraft_core::sample::example;
 
 fn bar_with(prj: &Project, tag: &str) -> u64 {

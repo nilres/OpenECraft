@@ -1,10 +1,6 @@
-#![allow(unused_imports)]
 use openecraft_core::sections::*;
 // uses of the module
-use openecraft_core::model::structure::PageNumbers;
-use openecraft_core::model::{Page, Project, Section};
-use openecraft_i18n::tr_const;
-use std::collections::{HashMap, HashSet};
+use openecraft_core::model::{Page, Project};
 use openecraft_core::model::PageKind;
 
 fn names(prj: &Project) -> Vec<&str> {

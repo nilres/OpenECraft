@@ -1,13 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::names::*;
 // uses of the module
-use openecraft_core::issue::{Issue, Severity};
 use openecraft_core::model::names::{lost_rows, Kind, ObjectName, Stored, Texts};
-use openecraft_core::model::structure::{Aspect, Dt, Structures};
-use openecraft_core::model::structure_refs::Rows;
+use openecraft_core::model::structure::{Aspect, Dt};
 use openecraft_core::model::Project;
-use openecraft_core::structure::segments::structure_prefix;
-use std::collections::HashMap;
 use openecraft_core::sample;
 
 const FIXTURES: [&str; 8] = [

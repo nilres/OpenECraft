@@ -1,7 +1,5 @@
-#![allow(unused_imports)]
 use openecraft_core::model::device_ref::*;
 // uses of the module
-
 use openecraft_core::history::History;
 use openecraft_core::model::{Project, SymbolInst};
 use openecraft_core::sample;

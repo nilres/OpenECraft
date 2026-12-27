@@ -121,6 +121,7 @@ Ammeter, reactive current	Ampermetru, curent reactiv
 Ampere	Amper
 Ampere-hour meter	Contor de amperi-oră
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	Un ID al clientului {}, care nu are fișierul {} ({} ID-uri ale acestui client în fișiere)
+An accessory list needs a name	O listă de accesorii are nevoie de un nume
 An address expected instead of {}	Se așteaptă o adresă în loc de {}
 An enclosure or panel item shows a tag other than the name of its device	O carcasă sau un element de tablou afișează un identificator diferit de numele dispozitivului său
 An escape route has at least two points	O cale de evacuare are cel puțin două puncte
@@ -222,7 +223,6 @@ Buried	Îngropat
 Bus address	Adresă de magistrală
 Bus connection to {}: the station does not exist	Conexiune de magistrală la {}: stația nu există
 Bus connection {} - {}: cable {} does not exist	Conexiunea de magistrală {} - {}: cablul {} nu există
-Bus coupler	Cuplor de magistrală
 Busbar machine	Mașină de prelucrare a barelor
 Busbar ratings	Valori nominale ale barelor colectoare
 Busbar system	Sistem de bare colectoare
@@ -234,7 +234,6 @@ By device	După dispozitiv
 By position (top left first)	După poziție (întâi stânga sus)
 By wire number	După numărul conductorului
 CH (Switzerland)	CH (Elveția)
-CPU	CPU
 Cable bridge	Pod de cabluri
 Cable connection diagram	Schemă de conectare a cablurilor
 Cable definition on page {} refers to the unknown cable {}	Definirea de cablu de pe pagina {} face referire la cablul necunoscut {}
@@ -1686,7 +1685,6 @@ Power module	Modul de alimentare
 Power per area (W/m²)	Putere pe suprafață (W/m²)
 Power supplies, transformers	Surse de alimentare, transformatoare
 Power supplies, transformers and batteries	Surse de alimentare, transformatoare și baterii
-Power supply	Alimentare
 Power supply AC/DC	Sursă de alimentare c.a./c.c.
 Power supply and transformers	Alimentare cu energie și transformatoare
 Power supply load budget	Bilanțul de sarcină al surselor de alimentare
@@ -2032,7 +2030,6 @@ Signal	Semnal
 Signal and operating devices	Dispozitive de semnalizare și comandă
 Signal devices	Dispozitive de semnalizare
 Signal name	Nume semnal
-Signal range	Domeniu de semnal
 Signed by	Semnat de
 Signed on	Semnat la
 Silencer	Amortizor de zgomot
@@ -2194,6 +2191,9 @@ Switchgear assembly {}	Tablou electric {}
 Switching frequency	Frecvență de comutare
 Switching output	Ieșire de comutare
 Symbol {} belongs to no device: it is no placement of a function	Simbolul {} nu aparține niciunui dispozitiv: nu este o plasare a unei funcții
+Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Simbolul {} al standardului {} are altă funcție decât cel livrat pe care îl înlocuiește: rețelele paginilor sale pot fi diferite
+Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	Simbolul {} al standardului {} are alte puncte de conexiune decât cel livrat pe care îl înlocuiește: este posibil ca unele fire să nu mai ajungă la el
+Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	Simbolul {} al standardului {} își unește punctele de conexiune altfel decât cel livrat pe care îl înlocuiește: rețelele paginilor sale pot fi diferite
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Simboluri ca linii și texte separate în loc de blocuri cu identificatorii echipamentelor și punctele de conexiune ca atribute
 Symbols {} and {} have the same item number {}	Simbolurile {} și {} au același număr de element {}
 Syntax error in the formula at {}	Eroare de sintaxă în formulă la {}
@@ -2250,6 +2250,7 @@ The PLC has no input or output {}	PLC-ul nu are nicio intrare sau ieșire {}
 The SolidCraft design has no bodies	Proiectul SolidCraft nu are corpuri
 The SolidCraft design is damaged	Proiectul SolidCraft este deteriorat
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Proiectul SolidCraft a fost salvat fără modelul său: salvați-l în SolidCraft cu memoria cache a modelului
+The accessory list {} is empty	Lista de accesorii {} este goală
 The answer is OK, Not OK or Not applicable, not {}	Răspunsul este OK, Neconform sau Nu se aplică, nu {}
 The archive contains no project	Arhiva nu conține niciun proiect
 The archive has no manifest	Arhiva nu are manifest
@@ -2261,6 +2262,7 @@ The board has no outline on the layer Edge.Cuts	Placa nu are contur pe stratul E
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Șirul de dulapuri în camera sa: plan în formă de L, perete interior, ușă și fereastră, șirul de dulapuri la locul său, o șină cu o priză pe un perete, un corp de iluminat de siguranță montat pe perete și un jgheab de cabluri sub tavan.
 The cable of {} needs at least {} cores	Cablul lui {} are nevoie de cel puțin {} fire
 The change would change what {} stands for in another element	Modificarea ar schimba ce reprezintă {} în alt element
+The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Schema de verificare aleasă nu mai există în niciun standard al proiectului și nu se aplică: alegeți alta sau restaurați fișierul ei
 The codes set class by class for this project; a project template passes them on	Codurile stabilite clasă cu clasă pentru acest proiect; un șablon de proiect le transmite mai departe
 The comment does not end	Comentariul nu se încheie
 The comparison scheme {} has more than one rule for the kind {}	Schema de comparare {} are mai mult de o regulă pentru tipul {}
@@ -2336,6 +2338,7 @@ The middle of the task area has to lie in the floor plan of {}	Mijlocul zonei de
 The netlist has no component {} with connected pins	Lista de conexiuni nu are nicio componentă {} cu pini conectați
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista de conexiuni nu are conectori (referințe J, P, X, CN, TB): indicați componentele ai căror pini sunt conexiunile plăcii
 The next free id is already in use	Următorul ID liber este deja utilizat
+The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schema de numerotare aleasă pentru indicele de revizie nu mai există în niciun standard al proiectului și nu se aplică: alegeți alta sau restaurați fișierul ei
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schema de numerotare a tipului {} provine din standardul {}, mai jos în listă decât {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schema de numerotare a tipului {} provine din standardul {}: pentru a o modifica pe cea a proiectului, eliminați-o din standard sau scoateți standardul din listă
 The operation journal cannot be written ({}): {}	Jurnalul operațiilor nu poate fi scris ({}): {}
@@ -2392,6 +2395,7 @@ The result of a format needs at least one part	Rezultatul unui format are nevoie
 The revision is already released	Revizia este deja aprobată
 The revision is not approved	Revizia nu este avizată
 The revision is not in review	Revizia nu este în examinare
+The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Stilul de revizie ales nu mai există în niciun standard al proiectului și nu se aplică: alegeți altul sau restaurați fișierul lui
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Încăperea rândului de carcase cu pompele sale: motoare de pompă alimentate prin presetupe în acoperișurile dulapurilor, o pompă și un rezervor pe pardoseală, robinete cu bilă și un manometru pe perete și conductele DN25 ale circuitului de apă pozate 3D de-a lungul unui traseu de conducte pe perete.
 The scale must be greater than 0	Scara trebuie să fie mai mare decât 0
 The scheme needs a name	Schema necesită un nume
@@ -2401,6 +2405,8 @@ The subproject needs a name	Subproiectul necesită un nume
 The symbol has no connection points.	Simbolul nu are puncte de conexiune.
 The symbol has no inputs	Simbolul nu are intrări
 The symbol has no name.	Simbolul nu are nume.
+The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Simbolul {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
+The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Simbolul {} ar avea alte puncte de conexiune decât cel pe care îl înlocuiește: lipsesc {}; noi {}. Dați-le ambelor aceleași denumiri și poziții
 The time of day is 0 to 24 hours	Ora zilei este între 0 și 24 de ore
 The time zone is -12 to 14 hours from UTC	Fusul orar este de la -12 la 14 ore față de UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Cartușul {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
@@ -2772,6 +2778,7 @@ yellow	galben
 {} (rear)	{} (spate)
 {} (routed)	{} (pozat)
 {} (set on another wire of this connection)	{} (setat pe alt conductor al acestei conexiuni)
+{} (the files as they were: {})	{} (fișierele așa cum erau: {})
 {} (unused)	{} (neutilizat)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nu este conectat la legătura echipotențială
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} și {} sunt ambele un șir de cleme, un conector sau o placă PLC și nu pot fi unite
@@ -2892,6 +2899,8 @@ yellow	galben
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} foi sunt planuri cu {} încăperi, {} uși și {} aparate
 {} single part assignments converted to part lists	{} atribuiri de articole individuale convertite în liste de articole
 {} stands outside the plot boundary	{} se află în afara limitei terenului
+{} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	{} simboluri sau valori implicite ale simbolurilor indică o dispunere a proprietăților care nu mai există în niciun standard al proiectului: atribuiți alta sau restaurați fișierul ei
+{} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	{} simboluri afișează alte texte decât cele plasate de dispunerea proprietăților {}: replasați-o la toate simbolurile care o folosesc; textele modificate la un simbol se păstrează
 {} symbols, {} wires, {} texts / graphics	{} simboluri, {} conductoare, {} texte / grafice
 {} takes a colour written #rrggbb, not {}	{} acceptă o culoare scrisă #rrggbb, nu {}
 {} takes a number	{} acceptă un număr

@@ -6948,6 +6948,8 @@
                     "DO",
                     "AI",
                     "AO",
+                    "DI/DO",
+                    "AI/AO",
                     "F-DI",
                     "F-DO"
                   ]
@@ -8437,6 +8439,27 @@
           ],
           "description": "Format of the automatic function text",
           "title": "function.automatic_text_format"
+        },
+        "0.539": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Channel designation",
+          "title": "plc.channel_designation"
         },
         "0.54": {
           "anyOf": [

@@ -38,13 +38,17 @@ panel layout. Most steps below can be tried on it.
 - The first *File › Save* of a new project on the desktop writes a **project folder** `Name.oecproj` (the folder holds the file `Name.oecproj` with the name, file format, project ID and
   standards, `project.json`, the folders `pages`, `data`, `documents` for embedded
   files, `models` and, once the project uses them, `library` with one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template, layer, report form, rule set, labeling scheme and report definition, and one each for the plot style table and the dictionary, in `library/general/<kind>/`). From then on a project folder is saved on every change, also undo and redo: there is nothing more to save, and *File › Save as…* writes a new folder. That folder is a project of its own with a new project ID. A folder copied by hand (in the file manager) keeps the ID of its original: opened while the original is still where this computer last opened it, the editor asks whether the copy gets a new project ID (*Give new ID*) or keeps it (*Keep*, for a copy that is to go on as the same project); *File › Project information › New project ID* gives one later. A moved folder is not asked about, nor is any folder inside a git work tree, where a copy cannot be told from a clone. The folder this computer opened first counts as the original. *Archive project…* (`.oecz`) packs the folder, with its
-  `library` files, into one file to send. Limits: a save writes several files one after
-  the other and is not journaled across them yet, so a crash in the middle of a save can
-  leave a mix of old and new files; keep a copy or use git. Before the first change of a
+  `library` files, into one file to send. A save over an existing folder is one step: after a
+  crash or a power cut in the middle of it the folder is as it was before, or the next open
+  finishes the save. Keep a copy or use git all the same. Before the first change of a
   day the folder keeps one backup of its project files, `backup.oecz` (opened like any
   archive; one taken by another version is kept for seven days). The published builds (built with a build ID, `OPENECRAFT_BUILD_ID`) also keep the project as read in `.cache/` (a file per user) when they open a folder to edit it and when they write it whole (`save_project` of the command line, a conversion in place), so that the next open of a folder left unchanged since is faster. The editor keeps it beside its window, so that neither the open nor a change waits for it: after the changes written to the folder at most once a minute and when it closes, always the project as the files hold it, never a change not written yet; it also reads a folder beside its window. The first open after a git checkout or pull, or after changes the editor did not keep, reads only the files changed since (all files but the pages when one of the other files changed) and keeps them again. The open of an older format and a tool that only reads a folder (the project management, `show_file`, `find_device`, a project read from a folder for a comparison, a project template or a subproject, a conversion into another file) keep none; an export runs on the open project, whose open keeps one. The cache files of other users not written for 30 days are removed. That folder may be deleted at any time and never goes into an archive or backup. A folder in which a git
   merge left a file with both versions, or a file that is no valid JSON, is not opened:
-  the message names the file and the date of the backup. When files changed since the app
+  the message names the file and the date of the backup. When that backup and the
+  history can repair the folder, the editor then lists each damaged file and what becomes
+  of it; *Repair project folder* copies the files it changes beside the folder, repairs
+  them and opens the project, *Cancel* changes nothing. A folder another program has
+  open is not repaired until it is closed there. When files changed since the app
   last wrote them (a merge, a pull) and the project data has errors, opening warns;
   *Projects › Verification › Verify project* shows and repairs them. The
   web version keeps its single file.

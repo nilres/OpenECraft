@@ -389,6 +389,15 @@ fn placement_schemes_are_one_step_each() {
     placed.size += 1.5;
     one_step(&mut session, "apply_settings_to_schemes", |s| run(s, Step::TakeSettings(Box::new(placed.clone()))));
     assert!(props::scheme(&session.prj, "Mine").unwrap().entries.iter().any(|p| p.size == placed.size));
+    // A size set at the symbol is its own until every scheme takes it: then the text follows the scheme again.
+    edit(&mut session, |prj| {
+        let pp = &mut prj.pages[page].symbols[row].props[0];
+        (pp.size, pp.local) = (6.5, true);
+    });
+    let own = session.prj.pages[page].symbols[row].props[0].clone();
+    one_step(&mut session, "apply_settings_to_schemes", |s| run(s, Step::TakeSettings(Box::new(own))));
+    let after = &session.prj.pages[page].symbols[row].props[0];
+    assert_eq!((after.size, after.local), (6.5, false));
     let key = symbol.library_key().to_string();
     one_step(&mut session, "set_default_property_scheme", |s| run(s, Step::DefaultScheme(key.clone(), "Mine".into())));
     refused(&mut session, Step::DefaultScheme(key.clone(), "Not a scheme".into()));

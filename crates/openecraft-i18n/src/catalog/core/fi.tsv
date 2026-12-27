@@ -185,6 +185,7 @@ Ammeter, reactive current	Virtamittari, loisvirta
 Ampere	Ampeeri
 Ampere-hour meter	Ampeerituntimittari
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	Asiakkaan {} tunnus, jolla ei ole tiedostoa {} (tämän asiakkaan tunnuksia tiedostoissa: {} kpl)
+An accessory list needs a name	Lisävarusteluettelo tarvitsee nimen
 An address expected instead of {}	Odotetaan osoitetta eikä {}
 An enclosure or panel item shows a tag other than the name of its device	Kotelo tai asennusosa näyttää muun tunnuksen kuin laitteensa nimen
 An escape route has at least two points	Poistumisreitillä on vähintään kaksi pistettä
@@ -317,7 +318,6 @@ Buried	Maahan asennettu
 Bus address	Väyläosoite
 Bus connection to {}: the station does not exist	Väyläyhteys kohteeseen {}: asemaa ei ole olemassa
 Bus connection {} - {}: cable {} does not exist	Väyläyhteys {} - {}: kaapelia {} ei ole olemassa
-Bus coupler	Väyläliitin
 Bus current (mA)	Väylävirta (mA)
 Busbar bridge	Virtakiskosilta
 Busbar machine	Kiskontyöstökone
@@ -342,7 +342,6 @@ B{}: {}° edgewise to the upper edge, R {} mm, at {} mm	B{}: {}° syrjällään 
 B{}: {}° up, R {} mm, at {} mm	B{}: {}° ylös, R {} mm, kohdassa {} mm
 CEE socket outlet, three-phase	Voimavirtapistorasia (CEE, 3-vaiheinen)
 CH (Switzerland)	CH (Sveitsi)
-CPU	CPU
 Cable bridge	Kaapelisilta
 Cable connection diagram	Kaapelin liitäntäkaavio
 Cable cores and shields	Kaapelin johtimet ja suojavaipat
@@ -2095,7 +2094,6 @@ Power module	Tehomoduuli
 Power per area (W/m²)	Teho pinta-alaa kohti (W/m²)
 Power supplies, transformers	Virtalähteet, muuntajat
 Power supplies, transformers and batteries	Virtalähteet, muuntajat ja akut
-Power supply	Sähkönsyöttö
 Power supply (mA)	Teholähde (mA)
 Power supply AC/DC	Virtalähde AC/DC
 Power supply and transformers	Virransyöttö ja muuntajat
@@ -2488,7 +2486,6 @@ Signal	Signaali
 Signal and operating devices	Merkinanto- ja ohjauslaitteet
 Signal devices	Merkinantolaitteet
 Signal name	Signaalin nimi
-Signal range	Signaalialue
 Signed by	Allekirjoittaja
 Signed on	Allekirjoituspäivä
 Silencer	Äänenvaimennin
@@ -2672,6 +2669,9 @@ Switching frequency	Kytkentätaajuus
 Switching output	Kytkentälähtö
 Symbol {} belongs to no device: it is no placement of a function	Symboli {} ei kuulu mihinkään laitteeseen: se ei ole toiminnon sijoitus
 Symbol {} is drawn as in standard {}, which comes after {} in the list of symbols or is not in it	Symboli {} piirretään standardin {} mukaisesti, joka on symboliluettelossa standardin {} jälkeen tai ei ole siinä lainkaan
+Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Symbolilla {} standardissa {} on eri toiminto kuin mukana toimitetulla symbolilla, jonka se korvaa: sen sivujen verkot voivat poiketa
+Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	Symbolilla {} standardissa {} on eri liitäntäpisteet kuin mukana toimitetulla symbolilla, jonka se korvaa: johtimet eivät ehkä enää ulotu siihen
+Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	Symboli {} standardissa {} yhdistää liitäntäpisteensä eri tavalla kuin mukana toimitettu symboli, jonka se korvaa: sen sivujen verkot voivat poiketa
 Symbolic address {} used by {} points: {}	Symbolista osoitetta {} käyttää {} pistettä: {}
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symbolit erillisinä viivoina ja teksteinä lohkojen sijaan, joissa laitetunnukset ja liitäntäpisteet ovat attribuutteja
 Symbols bound to the device of their tag	Symbolit sidottu tunnuksensa mukaiseen laitteeseen
@@ -2749,6 +2749,7 @@ The SolidCraft design has no bodies	SolidCraft-mallissa ei ole kappaleita
 The SolidCraft design is damaged	SolidCraft-malli on vaurioitunut
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft-malli on tallennettu ilman laskettua mallia: tallenna se SolidCraftissa mallivälimuistin kanssa
 The Visio file contains no pages	Visio-tiedosto ei sisällä sivuja
+The accessory list {} is empty	Lisävarusteluettelo {} on tyhjä
 The address {} is out of range	Osoite {} on sallitun alueen ulkopuolella
 The answer is OK, Not OK or Not applicable, not {}	Vastaus on OK, Ei OK tai Ei sovellu, ei {}
 The archive contains no project	Arkisto ei sisällä projektia
@@ -2774,6 +2775,7 @@ The cable tag {} cannot be built from its structure and name; it is kept as writ
 The calculation has no finite result	Laskennalla ei ole äärellistä tulosta
 The change would change what {} stands for in another element	Muutos muuttaisi sitä, mitä {} tarkoittaa toisessa elementissä
 The characters of a counter can only be letters and digits, each once	Laskurin merkkeinä voi olla vain kirjaimia ja numeroita, kutakin kerran
+The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Valittua tarkistuskaaviota ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
 The client table is full	Asiakastaulukko on täynnä
 The codes set class by class for this project; a project template passes them on	Tälle projektille luokka kerrallaan asetetut tunnukset; projektimalli välittää ne eteenpäin
 The comment does not end	Kommentti ei pääty
@@ -2899,6 +2901,7 @@ The name of a replacement table must not be empty or start or end with a blank	K
 The netlist has no component {} with connected pins	Netlistassa ei ole komponenttia {}, jolla on kytkettyjä nastoja
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlistassa ei ole liittimiä (viitteet J, P, X, CN, TB): nimeä komponentit, joiden nastat ovat piirilevyn liitännät
 The next free id is already in use	Seuraava vapaa tunnus on jo käytössä
+The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revisioindeksille valittua numerointikaaviota ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lajin {} numerointikaavio tulee standardista {}, listassa alempana kuin {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lajin {} numerointikaavio tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The object with the ID {} of {} was deleted; remove the foreign key when the other system should forget it	Järjestelmän {1} kohde, jonka ID on {0}, on poistettu; poista viiteavain, kun toisen järjestelmän tulee unohtaa se
@@ -2979,6 +2982,7 @@ The result of a format needs at least one part	Muodon tulos tarvitsee vähintä�
 The revision is already released	Revisio on jo vapautettu
 The revision is not approved	Revisiota ei ole hyväksytty
 The revision is not in review	Revisio ei ole katselmoinnissa
+The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Valittua revisiotyyliä ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rivityksen huone pumppuineen: pumppumoottorit syötetään kaappien kattojen kaapeliläpivientien kautta, pumppu ja säiliö lattialla, palloventtiilit ja painemittari seinällä sekä vesipiirin DN25-putket reititettynä 3D:nä seinän putkireittiä pitkin.
 The rules ask for a surge arrester in the main supply: one is planned	Säännöt edellyttävät ylijännitesuojaa pääsyöttöön: sellainen on suunniteltu
 The rules of {} have not been compared with their documents: check them there	Kohteen {} sääntöjä ei ole verrattu niiden asiakirjoihin: tarkista ne sieltä
@@ -3001,6 +3005,8 @@ The symbol has no connection points.	Symbolilla ei ole liitäntäpisteitä.
 The symbol has no inputs	Symbolilla ei ole syötteitä
 The symbol has no name.	Symbolilla ei ole nimeä.
 The symbol is gone	Symbolia ei enää ole
+The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Symboli {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
+The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Symbolilla {} olisi eri liitäntäpisteet kuin sillä, jonka se korvaa: puuttuvat {}; uudet {}. Anna molemmille samat tunnukset ja sijainnit
 The table must be a list of pairs	Taulukon on oltava luettelo pareista
 The table must be the name of a table or a list of pairs	Taulukon on oltava taulukon nimi tai luettelo pareista
 The text is gone	Tekstiä ei enää ole
@@ -3469,6 +3475,7 @@ yellow	keltainen
 {} (rear)	{} (takana)
 {} (routed)	{} (reititetty)
 {} (set on another wire of this connection)	{} (asetettu tämän yhteyden toiseen johtoon)
+{} (the files as they were: {})	{} (tiedostot sellaisina kuin ne olivat: {})
 {} (unused)	{} (käyttämätön)
 {} ({}) is not connected to the equipotential bonding	{} ({}) ei ole liitetty potentiaalintasaukseen
 {} ({}): Cu {} x {} mm, {} pieces, developed length {} mm	{} ({}): Cu {} x {} mm, {} kpl, oikaistu pituus {} mm
@@ -3692,6 +3699,8 @@ yellow	keltainen
 {} stands outside the plot boundary	{} on tontin rajan ulkopuolella
 {} structure identifiers of pages and structure boxes saved as row ids	{} sivujen ja rakennelaatikoiden rakennetunnusta tallennettu rivi-ID:inä
 {} structure identifiers of report blocks and pre-planning saved as row ids	{} raporttilohkojen ja esisuunnittelun rakennetunnusta tallennettu rivi-ID:inä
+{} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	{} symbolia tai symbolien oletusta viittaa ominaisuusasetteluun, jota ei ole enää missään projektin standardissa: määritä toinen tai palauta sen tiedosto
+{} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	{} symbolia näyttää muita tekstejä kuin niiden ominaisuusasettelu {} sijoittaa: sijoita se uudelleen kaikkiin sitä käyttäviin symboleihin; symbolissa muutetut tekstit säilyvät
 {} symbols, {} wires, {} texts / graphics	{} symbolia, {} johtoa, {} tekstiä / grafiikkaa
 {} takes a colour written #rrggbb, not {}	{} hyväksyy värin muodossa #rrggbb, ei {}
 {} takes a number	{} ottaa luvun

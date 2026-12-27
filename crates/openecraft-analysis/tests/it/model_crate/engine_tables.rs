@@ -1,13 +1,9 @@
-#![allow(unused_imports)]
 use openecraft_core::engine::tables::*;
 // uses of the module
-use std::collections::BTreeSet;
-use openecraft_core::model::name_table::NameTable;
-use openecraft_core::model::{ByDevice, DeviceData, Project};
+use openecraft_core::model::{DeviceData, Project};
 use openecraft_parts::Part;
 use openecraft_core::engine::object::TypedOp;
 use openecraft_core::engine::op::EngineError;
-use openecraft_core::engine::stats;
 use openecraft_core::engine::diff;
 
 fn part(n: &str) -> Part {

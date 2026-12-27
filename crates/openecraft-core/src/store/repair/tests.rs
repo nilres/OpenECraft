@@ -147,6 +147,7 @@ fn a_page_and_the_index_with_both_sides_of_a_merge_are_repaired() {
     plant.write(INDEX_FILE, &marked(&good[INDEX_FILE]));
     let plan = plant.plan().unwrap();
     assert_eq!(sources(&plan), [(added.as_str(), Source::History, Some(true)), (INDEX_FILE, Source::History, Some(true))], "{:?}", plan.notes);
+    assert!(plan.files.iter().all(|f| f.half_merged), "the changes of the other side are in the copies alone");
     plan.apply().unwrap();
     assert!(plant.files() == good);
     assert!(plant.load().unwrap().project == plant.prj);
@@ -381,7 +382,9 @@ fn a_kill_between_the_steps_leaves_the_folder_damaged_or_repaired() {
         }
         let mut plan = plant.plan().unwrap();
         plan.fs = Arc::new(Killed { fs: plant.fs.clone(), left: Mutex::new(renames) });
-        assert!(plan.apply().is_err(), "killed after {renames} renames");
+        let error = plan.apply().unwrap_err();
+        // The two copies made: the error names their folder.
+        assert_eq!(error.contains("(the files as they were: "), renames >= 2, "{error}");
         // The next open finishes a step that has its journal; otherwise both pages are still damaged.
         if plant.load().is_err() {
             assert!(pages.iter().all(|page| plant.read(page) == DAMAGED), "after {renames} renames");

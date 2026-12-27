@@ -60,8 +60,10 @@ Building	Gebouw
 Buildings	Gebouwen
 Built-in scheme: copy it to change it.	Ingebouwd schema: kopieer het om het te wijzigen.
 Bundles	Bundels
+Bus coupler	Buskoppelaar
 Busbar	Stroomrail
 Busbar holder	Stroomrailhouder
+CPU	CPU
 Cable	Kabel
 Cable clamp rail	Kabelopvangrail
 Cable core	Kabelader
@@ -77,6 +79,7 @@ Cannot read {}: {}	Kan {} niet lezen: {}
 Cannot run git: {}	Kan git niet uitvoeren: {}
 Cannot start {}: {}	Kan {} niet starten: {}
 Cannot write {}: {}	Kan {} niet schrijven: {}
+Card	Kaart
 Catalog	Catalogus
 Catalog id	Catalogus-ID
 Category	Categorie
@@ -453,6 +456,7 @@ Name of the template	Naam van de sjabloon
 Name of the title block	Naam van het titelblok
 Net	Net
 Never	Nooit
+New accessory list	Nieuwe accessoirelijst
 New group	Nieuwe groep
 New installation	Nieuwe installatie
 New name	Nieuwe naam
@@ -644,6 +648,7 @@ Potentials	Potentialen
 Power	Vermogen
 Power (kW)	Vermogen (kW)
 Power loss	Vermogensverlies
+Power supply	Voeding
 Power supply unit	Voeding
 Pre-planning	Voorplanning
 Preferred: the routing takes a longer way along it	Voorkeur: de routering neemt er een langere weg voor
@@ -721,6 +726,7 @@ Remove the level	Niveau verwijderen
 Remove the lightning protection system	De bliksembeveiliging verwijderen
 Remove the reference point	Referentiepunt verwijderen
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	{} geschiedenisitems en {} bestanden verwijderd; de database is {} MB in plaats van {} MB
+Removes the point	Verwijdert het punt
 Rename the devices whose letters do not fit the scheme	De apparaten hernoemen waarvan de letters niet bij het schema passen
 Repair	Reparatie
 Report	Rapport
@@ -747,6 +753,7 @@ Rework	Nabewerking
 Right	Rechts
 Right side	Rechterzijde
 Role	Rol
+Roles	Rollen
 Roof	Dak
 Room	Ruimte
 Room (location, e.g. +ROOM1); without: every room	Ruimte (locatie, bijv. +ROOM1); zonder: elke ruimte
@@ -801,6 +808,7 @@ Sign in with Cloudflare Access in the web browser…	Aanmelden met Cloudflare Ac
 Sign out	Afmelden
 Sign the report	Rapport ondertekenen
 Signal lamp	Signaallamp
+Signal range	Signaalbereik
 Signal type	Signaaltype
 Signature	Handtekening
 Signed	Ondertekend
@@ -816,6 +824,7 @@ Single-line diagram	Eenlijnschema
 Site	Terrein
 Site plan	Situatietekening
 Size	Grootte
+Slot	Sleuf
 Smallest illuminance	Kleinste verlichtingssterkte
 Socket side	Buszijde
 Solenoid not linked	Magneetspoel niet gekoppeld
@@ -829,6 +838,7 @@ Standards	Normen
 Start	Begin
 Started	Gestart
 State	Status
+Station	Station
 Status	Status
 Step {} of the batch ({}) failed, the batch was taken back: {}	Stap {} van de batch ({}) is mislukt, de batch is teruggedraaid: {}
 Stop	Stop
@@ -876,6 +886,7 @@ Texts	Teksten
 The PLC plugin is switched off	De PLC-plugin is uitgeschakeld
 The change could not be made an undo step and was not made	De wijziging kon geen stap voor ongedaan maken worden en is niet uitgevoerd
 The changes are listed as files only: {}	De wijzigingen worden alleen als bestanden vermeld: {}
+The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	De opdrachten in hun volgorde: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	De deuren gesloten getoond (anders worden ze weggelaten en is de binnenkant te zien)
 The first {} of {} rows	De eerste {} van {} rijen
 The freestanding PV array {} stands outside the plot boundary	Het vrijstaande PV-veld {} staat buiten de perceelgrens

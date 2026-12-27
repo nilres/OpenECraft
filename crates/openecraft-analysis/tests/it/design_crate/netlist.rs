@@ -1,16 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::netlist::*;
 // uses of the module
-use openecraft_core::netlist::paths::LocalRoutes;
-use openecraft_core::netlist::queries::NetQueries;
-use openecraft_core::netlist::landing::landings;
 use openecraft_core::geom::P;
-use openecraft_core::device_boxes;
 use openecraft_core::model::{Page, PageKind, Project, SymbolInst};
-use openecraft_core::symbols::{Func, SymbolDef};
-use std::collections::{HashMap, HashSet};
-use std::hash::Hash;
-use std::sync::Arc;
+use openecraft_core::symbols::Func;
 use openecraft_core::geom::on_segment_interior;
 
 #[test]
@@ -328,4 +320,35 @@ fn a_wire_passing_through_a_pin_on_an_implicit_page_does_not_join_it() {
     let net=Netlist::build(&project,true);
     assert_ne!(net.pin_net.get(&(2,0)),net.pin_net.get(&(1,0)));
     assert_ne!(net.wire_net[&10],net.wire_net[&11],"the pin does not short the crossing wires");
+}
+
+#[test]
+fn a_core_beside_a_terminal_with_one_point_stays_on_its_own_connection() {
+    use openecraft_core::geom::p;
+    let mut prj = Project::default();
+    let mut def = openecraft_core::symbols::builtin("term").unwrap().clone();
+    def.pins.truncate(1);
+    def.pins[0].pos = p(0.0, 0.0);
+    def.bridges.clear();
+    let mut one = openecraft_core::symlib::from_def(&def, &[]);
+    one.key = "user:onepin".into();
+    prj.symbols.push(one);
+    for (sym, tag, y) in [("lamp", "-P1", 60.0), ("user:onepin", "-X1", 100.0), ("lamp", "-P2", 160.0)] {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: sym.into(), tag: tag.into(), pos: p(100.0, y), ..Default::default() });
+    }
+    let [upper, lower] = [(64.0, 100.0, ""), (100.0, 156.0, "-W1")].map(|(a, b, cable)| {
+        let id = prj.new_id();
+        let core = if cable.is_empty() { "" } else { "1" };
+        prj.pages[0].wires.push(openecraft_core::model::Wire { id, a: p(100.0, a), b: p(100.0, b), cable: cable.into(), core: core.into(), ..Default::default() });
+        id
+    });
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let all = connections(&prj, &nl, &open);
+    assert_eq!(all.len(), 2);
+    for c in &all {
+        let below = [c.a, c.b].iter().any(|q| prj.pages[0].symbols[q.sym].tag == "-P2");
+        let want = if below { ("-W1", "1", lower) } else { ("", "", upper) };
+        assert_eq!((c.cable.as_str(), c.core.as_str(), &c.wires[..]), (want.0, want.1, &[(0, want.2)][..]));
+    }
 }

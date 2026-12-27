@@ -464,7 +464,7 @@ fn objects(prj: &Project, root: &ReportRoot, derived: Option<&DerivedRows>) -> V
             }
             prj.cables.iter().map(|c| (Object::Cable(c.tag.clone()), lines.get(c.tag.as_str()).copied())).collect()
         }
-        ReportRoot::Part => prj.parts.iter().map(|p| (Object::Part(p.number.clone()), None)).collect(),
+        ReportRoot::Part => prj.parts.iter().filter(|p| !p.is_accessory_list()).map(|p| (Object::Part(p.number.clone()), None)).collect(),
         // The rows of an analysis; nothing for a root of a newer version.
         _ => derived.map(DerivedRows::objects).unwrap_or_default(),
     }

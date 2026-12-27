@@ -1,14 +1,10 @@
-#![allow(unused_imports)]
 use openecraft_core::routing3d::glands::*;
 // uses of the module
-use openecraft_core::panel::EnclosureExt;
-use openecraft_core::routing3d::{accessories, cable_diameter, cable_end_tags};
+use openecraft_core::routing3d::{accessories, cable_diameter};
 use openecraft_core::geom::p;
 use openecraft_core::model::Project;
-use openecraft_i18n::tr;
-use openecraft_core::netlist::{self, Netlist};
-use openecraft_core::panel::{self, Face, SitePose, WallLink};
-use std::collections::BTreeMap;
+use openecraft_core::netlist;
+use openecraft_core::panel::{self, Face};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::Cable;
 

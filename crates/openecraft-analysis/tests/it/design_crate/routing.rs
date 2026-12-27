@@ -1,23 +1,10 @@
-#![allow(unused_imports)]
 use openecraft_core::routing::*;
 // uses of the module
-use openecraft_core::cabledef;
-
 use openecraft_core::conndef;
-
-use openecraft_core::geom::{dist_to_segment, on_segment_interior, p, P, R, GRID};
-
-use openecraft_core::ops;
-
+use openecraft_core::geom::{p, P, R};
 use openecraft_core::symlib::Symbols;
-
-use openecraft_core::symbols::Func;
-
 use openecraft_core::model::*;
-
-use std::cmp::Reverse;
-
-use std::collections::{BTreeSet, BinaryHeap, HashMap};
+use std::collections::{BTreeSet, HashMap};
 
 /// A three pole main contact with a wire up from each upper and down from each lower
 /// connection point.

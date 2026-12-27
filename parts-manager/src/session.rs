@@ -163,11 +163,16 @@ impl Session {
         self.draft = Some(Draft { original: None, part: Part { number, manufacturer: "NEW".into(), ..Default::default() } });
     }
 
+    /// Starts a new shared accessory list (roadmap F13.4).
+    pub fn new_accessory_list(&mut self) {
+        self.draft = Some(Draft { original: None, part: openecraft_ui::part_editor::new_accessory_list(openecraft_core::parts::new_list_key()) });
+    }
+
     /// Starts a new part as a copy of the draft.
     pub fn copy_part(&mut self) {
         if let Some(d) = &self.draft {
             let mut part = d.part.clone();
-            part.number = unique_number(&self.parts, &format!("{}_COPY", part.number));
+            part.number = if part.is_accessory_list() { openecraft_core::parts::new_list_key() } else { unique_number(&self.parts, &format!("{}_COPY", part.number)) };
             self.draft = Some(Draft { original: None, part });
         }
     }

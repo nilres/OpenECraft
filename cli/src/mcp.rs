@@ -157,7 +157,7 @@ const PATH_PARAMS: [&str; 14] = ["path", "output", "folder", "database", "target
 
 /// Parameters of one tool that name a file unless they hold its content (JSON, starting with `{`), where the
 /// same name is no file in other tools (the check scheme of `check`, the report scheme of `report`).
-const TOOL_PATH_PARAMS: [(&str, &str); 2] = [("check", "scheme"), ("run_script", "script")];
+const TOOL_PATH_PARAMS: [(&str, &str); 3] = [("batch", "script"), ("check", "scheme"), ("run_script", "script")];
 
 /// Parameters that name a file or folder in one tool only, where the name means something else in others
 /// (tool, parameter).

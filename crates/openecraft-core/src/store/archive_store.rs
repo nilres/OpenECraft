@@ -68,7 +68,7 @@ impl ArchiveStore {
 
     fn write_in(fs: &Fs, path: &Path, prj: &Project, opts: &ArchiveOptions, reports: archive::Reports) -> Result<Vec<u8>, String> {
         let bytes = archive::archive_with(prj, opts, reports)?;
-        fs.write(path, &bytes).map_err(|e| cannot_write(path, &e))?;
+        fs.save(path, &bytes).map_err(|e| cannot_write(path, &e))?;
         Ok(bytes)
     }
 
@@ -108,7 +108,7 @@ impl ProjectStore for ArchiveStore {
         let mut next = Core { files, revision: self.core.revision, last: Saved::default() };
         let revision = next.apply(changes);
         let (bytes, manifest) = archive::packed(&next.files, &self.manifest)?;
-        self.fs.write_atomic(&path, &bytes).map_err(|e| cannot_write(&path, &e))?;
+        self.fs.save(&path, &bytes).map_err(|e| cannot_write(&path, &e))?;
         (self.core, self.held, self.manifest, self.seen) = (next, Held::Split, manifest, stamps::hash(&bytes));
         Ok(revision)
     }

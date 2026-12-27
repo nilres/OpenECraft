@@ -254,6 +254,7 @@ fn set_fluid_port_role(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let def = prj.symbol(key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown symbol: {}", key)))?;
         if !def.is_fluid() { return Err(tr_fmt!("Symbol {} has no fluid ports", key)); }
         if pin >= def.pins.len() { return Err(tr_fmt!("Connection point index {} is out of range", pin)); }
+        prj.refuse_shadowed("symbol", key)?;
         let symbol = prj.symbols.iter_mut().find(|s| s.key == key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown user symbol: {}", key)))?;
         if let Some(role) = role { symbol.fluid_ports.insert(pin, role); } else { symbol.fluid_ports.remove(&pin); }
         Ok(json!({ "symbol": key, "pin": pin, "role": code }))

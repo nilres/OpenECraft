@@ -73,6 +73,7 @@ A cable of the bus type for every connection without cable	Een kabel van het bus
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Een kabel die een kast verlaat en geen vrije wartel vindt, krijgt er een van zijn maat: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Een gewijzigde code maakt het schema tot het eigen schema van het project; een projectsjabloon geeft het door. Apparaten behouden hun aanduiding tot ze worden hernoemd.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Een controlepunt bewaart het hele project (pagina's, apparaten, artikelen, instellingen) zonder een revisie vrij te geven. Bij het vrijgeven van een revisie wordt het ook bewaard.
+A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Een vergelijkingsschema koppelt de objecten van projecten zonder gemeenschappelijke geschiedenis op naam en eigenschappen. Er kan dan niets worden overgenomen.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Een aansluitpunt dat als bron of doel is ingesteld, is dat uiteinde van elk van zijn verbindingen, wat de projectoptie ook zegt
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Een aansluitpunt dat als bron of doel is ingesteld wint; Bron en doel verwisselen op een draad keert één verbinding om.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Een transportband: directe start van een motor met stuurstroomkring en PLC-in- en -uitgangen.
@@ -174,6 +175,7 @@ Add user	Gebruiker toevoegen
 Add view	Aanzicht toevoegen
 Added to both ends of the length for the cut length (insertion depth)	Wordt voor de snijlengte aan beide uiteinden bij de lengte opgeteld (insteekdiepte)
 Added to each cable end in the enclosure	Wordt aan elk kabeleinde in de behuizing toegevoegd
+Added to the device with the part	Wordt met het artikel aan het apparaat toegevoegd
 Added {} to Vault	{} toegevoegd aan Vault
 Additional power loss	Extra vermogensverlies
 Address scheme	Adresschema
@@ -419,7 +421,7 @@ Calculation	Berekening
 Calculations	Berekeningen
 Calling {}…	{} wordt aangeroepen…
 Cancel / select tool / clear selection	Annuleren / gereedschap kiezen / selectie opheffen
-Card	Kaart
+Cannot be recovered	Kan niet worden hersteld
 Cards without station: {}	Kaarten zonder station: {}
 Cell temperatures of the strings	Celtemperaturen van de strings
 Centre	Midden
@@ -614,6 +616,7 @@ Compare	Vergelijken
 Compare and checkpoints	Vergelijken en controlepunten
 Compare with	Vergelijken met
 Compare with a revision, a checkpoint or another project file and take differences over	Vergelijken met een revisie, een controlepunt of een ander projectbestand en verschillen overnemen
+Comparison scheme {}	Vergelijkingsschema {}
 Compartments: {}	Compartimenten: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Volledige aanduiding: {}\nAspecten die hier ontbreken, worden overgenomen van de pagina (=functie +locatie) of van het structuurkader waarin het symbool ligt.
 Concrete base	Betonvoet
@@ -946,6 +949,7 @@ Drawn as a connection dot; the routing stays	Getekend als verbindingspunt; de ro
 Drawn form	Getekend formulier
 Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Tekent gekozen plaatsingen van een symbool in het hele project met een ander symbool in één ongedaanmaakstap, zonder ze op de pagina's te selecteren
 Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	Tekent de functie van het geselecteerde symbool nog een keer, bijv. op een eenlijnige of overzichtspagina: het nieuwe symbool toont de gegevens ervan
+Draws the pages and the 3D views with OpenGL 3 / WebGL 2, much faster for large pages and rooms; off: drawn by the processor	Tekent de pagina's en de 3D-weergaven met OpenGL 3 / WebGL 2, veel sneller bij grote pagina's en ruimtes; uit: getekend door de processor
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	Tekent de geselecteerde symbolen, teksten, afbeeldingen en vormen boven de andere van hun soort
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Tekent de geselecteerde symbolen, teksten, afbeeldingen en vormen onder de andere van hun soort
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Tekent de strook met de klemmen en bruggen, de kabels met hun aders, of de koperrails voor de werkplaats, in plaats van een tabel; de kolommen van het formulier worden niet gebruikt
@@ -1034,6 +1038,7 @@ Evenness	Gelijkmatigheid
 Every change of the assistant is an undo step of its own	Elke wijziging van de assistent is een eigen stap ongedaan maken
 Every command of the editor and of the plugins by name	Elke opdracht van de editor en van de plugins op naam
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Elke verbinding krijgt één nummer voor al haar draden; de twee zijden van een klem zijn afzonderlijke verbindingen.
+Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Elk bestand dat de reparatie wijzigt, wordt eerst naast de projectmap gekopieerd. Alle andere bestanden blijven zoals ze zijn.
 Every item of the scope that meets the conditions must meet the requirement.	Elk element van het bereik dat aan de voorwaarden voldoet, moet aan de vereiste voldoen.
 Every library item that can be judged is used.	Elk bibliotheekitem dat beoordeeld kan worden, wordt gebruikt.
 Every project without a value of its own takes this one	Elk project zonder eigen waarde neemt deze over
@@ -1238,6 +1243,7 @@ Goes to the next of all open panes: tabs behind others, floating panes, panes in
 Graphic line	Grafische lijn
 Graphic rectangle	Grafische rechthoek
 Graphical form	Grafisch formulier
+Graphics card	Grafische kaart
 Greatest distance of the conductor holders on the roof and on the walls	Grootste afstand van de geleiderhouders op het dak en aan de muren
 Greatest distance of the posts along a table	Grootste afstand van de palen langs een tafel
 Greatest distance of the roof hooks along a rail	Grootste afstand van de dakhaken langs een rail
@@ -1323,6 +1329,7 @@ How the wire is terminated at this end; by default as chosen for the connection 
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Hoe dik de buitenwanden van de ruimte zijn: de openingen van de ramen zijn even diep en verbergen een deel van de hemel
 How wires jump over the wires they cross, how T-connections are marked, which end of a connection is its source and whether moved items route their connections anew	Hoe draden over de gekruiste draden springen, hoe T-verbindingen gemarkeerd worden, welk einde van een verbinding de bron is en of verplaatste elementen hun verbindingen opnieuw leggen
 I/O points	I/O-punten
+ID (states of one project)	ID (standen van één project)
 IP / bus address	IP- / busadres
 ISO 639-1 language code	Taalcode volgens ISO 639-1
 Identifiers	Aanduidingen
@@ -1917,6 +1924,7 @@ Not in the project parts – synchronize in parts management	Niet in de projecta
 Not known until the project is checked again	Onbekend tot het project opnieuw wordt gecontroleerd
 Not led through its control points: see the messages	Niet via zijn steunpunten gelegd: zie de meldingen
 Not on a wire	Niet op een draad
+Not paired, the matching key is not unique ({})	Niet gekoppeld, de sleutel is niet uniek ({})
 Not placed	Niet geplaatst
 Not saved yet	Nog niet opgeslagen
 Not saved, locked or changed by another user	Niet opgeslagen, vergrendeld of gewijzigd door een andere gebruiker
@@ -2126,6 +2134,8 @@ Pages of the panel layout and of buildings stay in their project	Pagina's van de
 Pages of the selected block	Pagina's van het geselecteerde blok
 Pages sorted by designation	Pagina's gesorteerd op aanduiding
 Pages, panel layout and plans	Pagina's, kastlay-out en plattegronden
+Pair objects by	Objecten koppelen op
+Paired objects: {}	Gekoppelde objecten: {}
 Pairs in schematic order (1-2, 3-4 …)	Paren in schemavolgorde (1-2, 3-4 …)
 Pan the 3D view	De 3D-weergave verschuiven
 Pan the page, the panel layout and the plans	Pagina, kastlay-out en plattegronden verschuiven
@@ -2438,7 +2448,6 @@ Removes the definitions no page or device uses	Verwijdert de definities die door
 Removes the list of this kind: its items are looked up in the project's list again	Verwijdert de lijst van deze soort: de items worden weer in de lijst van het project gezocht
 Removes the mounting plane with everything mounted on it	Verwijdert het montagevlak met alles wat erop gemonteerd is
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
-Removes the point	Verwijdert het punt
 Rename	Naam wijzigen
 Rename device	Apparaat hernoemen
 Rename devices	Apparaten hernoemen
@@ -2454,7 +2463,9 @@ Renumber contact	Contact opnieuw nummeren
 Renumber pages	Pagina's opnieuw nummeren
 Renumber pages…	Pagina's opnieuw nummeren…
 Reopen last project	Laatste project opnieuw openen
+Repair project folder	Projectmap repareren
 Repair {} findings	{} bevindingen herstellen
+Repairing the project folder	Projectmap wordt gerepareerd
 Repeat	Herhalen
 Replace	Vervangen
 Replace all	Alles vervangen
@@ -2491,6 +2502,7 @@ Representation {} added to macro {}	Weergave {} toegevoegd aan macro {}
 Representation {} of macro {} replaced	Weergave {} van macro {} vervangen
 Requester	Aanvrager
 Required in the surroundings	Vereist in de omgeving
+Required: it comes with the part	Verplicht: komt met het artikel mee
 Reservation	Reservering
 Reservations	Reserveringen
 Reserve per cable end	Toeslag per kabeleinde
@@ -2505,6 +2517,10 @@ Reset to standard	Standaard herstellen
 Restart and update	Opnieuw starten en bijwerken
 Restore	Herstellen
 Restore down	Vorig formaat
+Restored as it was last saved	Hersteld zoals het laatst is opgeslagen
+Restored without the changes of the other side of the merge: the copy has both sides	Hersteld zonder de wijzigingen van de andere kant van de samenvoeging: de kopie bevat beide kanten
+Restored, but later changes are missing	Hersteld, maar latere wijzigingen ontbreken
+Restored; whether later changes are missing is not known	Hersteld; het is niet bekend of latere wijzigingen ontbreken
 Resulting: {} · {} · {} · {} m	Resultaat: {} · {} · {} · {} m
 Results of an earlier state: the project changed since it was last checked	Resultaten van een eerdere toestand: het project is gewijzigd sinds de laatste controle
 Results of the project check	Resultaten van de projectcontrole
@@ -2851,7 +2867,6 @@ Skip this version	Deze versie overslaan
 Sky	Hemel
 Slat distance	Lamelafstand
 Slat width	Lamelbreedte
-Slot	Sleuf
 Slot depth	Sleufdiepte
 Slots	Slots
 Smallest	Kleinste
@@ -2903,7 +2918,6 @@ Start of a move: Keep connections the other way round	Begin van een verplaatsing
 Start of the arc	Begin van de boog
 Start point	Beginpunt
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Start de simulatie van het project in rust, nogmaals beëindigt deze; zolang de simulatie loopt, kunnen de pagina's niet worden bewerkt
-Station	Station
 Stations and racks	Stations en racks
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stations voor CPU's en buskoppelaars, bussystemen, slots, startadressen, adressen van de punten, IP-adressen en een lijntopologie
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stations, modules, adressen, subnetten en variabelecommentaren uit een PLC-tool
@@ -3059,9 +3073,11 @@ The checks keep the distances between classes and let classes overlap as set in 
 The column holds device tags	De kolom bevat apparaataanduidingen
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	De opdrachten van alle plugins per plugin, met zoeken; de ster zet een opdracht vast op het tabblad Plugins
 The comment or markup is no longer in the project	De opmerking of markering staat niet meer in het project
+The comparison scheme {} is not there any more	Het vergelijkingsschema {} bestaat niet meer
 The connection runs from {} to {} now	De verbinding loopt nu van {} naar {}
 The coordinates start from the page origin again	De coördinaten beginnen weer bij de oorsprong van de pagina
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	De kopie wordt gemaakt van de toestand die op de projectserver is opgeslagen. Wijzigingen die andere gebruikers nog niet hebben opgeslagen, horen er niet bij. Sessies, vergrendelingen en toegangsrechten worden niet gekopieerd; het origineel blijft zoals het is.
+The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	De kopie van de laatste sessie kan wijzigingen bevatten die in de gerepareerde map ontbreken: ze blijft open en het gerepareerde project wordt in een eigen venster geopend.
 The crossed wires get free cores of the cable in order	De gekruiste draden krijgen op volgorde vrije aders van de kabel
 The current page belongs to option {}.	De huidige pagina hoort bij optie {}.
 The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for	Het donkerste punt op de randen van de band half zo breed als de route: de helft van wat de hartlijn vraagt
@@ -3126,6 +3142,7 @@ The linked file is not found; the embedded copy is drawn	Het gekoppelde bestand 
 The list changed since it was shown	De lijst is gewijzigd sinds hij werd getoond
 The list changed since it was shown. Try again.	De lijst is gewijzigd sinds hij werd getoond. Probeer het opnieuw.
 The list changed since it was shown; nothing was changed.	De lijst is gewijzigd sinds hij werd getoond; er is niets gewijzigd.
+The list is not complete.	De lijst is niet volledig.
 The local recovery copy is of {}: your latest changes are not in it yet	De lokale herstelkopie is van {}: uw laatste wijzigingen staan er nog niet in
 The lock was refused	De vergrendeling is geweigerd
 The logo is fitted into this area keeping its aspect ratio	Het logo wordt met behoud van de beeldverhouding in dit gebied ingepast
@@ -3228,6 +3245,7 @@ The properties were changed on the project server meanwhile. Reload shows them; 
 The rail or mounting base; its accessories are the hooks, clamps and ballast	De rail of montagevoet; zijn toebehoren zijn de haken, klemmen en ballast
 The recalculation keeps frozen routes as long as they are still possible	De herberekening behoudt bevroren routes zolang deze nog mogelijk zijn
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	De herstelkopie van de laatste sessie kon niet worden geopend; deze blijft bewaard totdat het geopende project verandert.
+The repair takes the damaged files from the backup of {} and makes the changes kept in the history after it again:	De reparatie haalt de beschadigde bestanden uit de back-up van {} en voert de latere wijzigingen uit de geschiedenis opnieuw uit:
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Het rapport Totalen kabelgoten en rails (staven) vermeldt ook de rails van de stroomrailsystemen
 The report as tables and report pages	Het rapport als tabellen en rapportpagina's
 The report block has changed	Het rapportblok is gewijzigd
@@ -3306,6 +3324,7 @@ They stay kept and are tried again at the next start.	Ze blijven bewaard en word
 Thickness	Dikte
 Thinner air needs more air flow	IJlere lucht vereist een grotere luchtstroom
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Deze tekening is geen geëxporteerd titelblok. Exporteer er eerst een als DXF of DWG, plaats uw eigen titelblok erin met een CAD-programma en importeer dat bestand.
+This editor has the project open: close it, then try again	Deze editor heeft het project open: sluit het en probeer het opnieuw
 This format is saved when the property is saved in the property database.	Deze indeling wordt opgeslagen wanneer de eigenschap in de eigenschappendatabase wordt opgeslagen.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Dit grafische stuurprogramma tekent een venster zonder de titelbalk van het systeem verschoven ten opzichte van de muisaanwijzer: OpenECraft houdt die
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Deze installatie wordt bijgewerkt door haar pakketbeheerder of met de hand: OpenECraft meldt alleen een nieuwe versie.
@@ -3476,6 +3495,7 @@ Web at cutouts	Brug bij uitsparingen
 Web between holes	Brug tussen boringen
 Welcome page	Startpagina
 Welcome to OpenECraft	Welkom bij OpenECraft
+What cannot be recovered is missing from the project afterwards; what is left of it stays in the copies.	Wat niet kan worden hersteld, ontbreekt daarna in het project; wat ervan over is, blijft in de kopieën.
 What is new	Nieuw
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Wat in de kastlay-out of de 3D-weergave geselecteerd is, op zijn pagina van het schema: de hoofdfunctie van een apparaat, de draden van een verbinding, de aders van een kabel
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Wat in het schema geselecteerd is, wordt ook in de kastlay-out en de 3D-weergave geselecteerd, en omgekeerd: apparaten, klemmen, draden en kabels
@@ -3501,6 +3521,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Of de kolommen op elke pagina opnieuw beginnen of doorlopen over de pagina's van het project of van dezelfde structuur
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Terwijl een gereedschap op een punt wacht: typ het in mm als x y vanaf het basispunt, @dx dy of @lengte<hoek vanaf het laatste punt, of !x y op de pagina; werkt als een klik
 Who created the project on the project server and when; not the drawing author below	Wie het project op de projectserver heeft aangemaakt en wanneer; niet de auteur van de tekening hieronder
+Whole accessory list: {}	Hele accessoirelijst: {}
 Whole building	Heel gebouw
 Whole line-up	Hele rij
 Whole words	Hele woorden
@@ -3767,6 +3788,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cable passages to {}	{} kabeldoorvoeren naar {}
 {} cables	{} kabels
 {} cables, {} %	{} kabels, {} %
+{} cannot be repaired from its backup.	{} kan niet worden gerepareerd vanuit de back-up.
 {} catalog parts added	{} catalogusartikelen toegevoegd
 {} cells changed	{} cellen gewijzigd
 {} cells changed, {} problems: {}	{} cellen gewijzigd, {} problemen: {}
@@ -3791,6 +3813,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} could not be imported as parts.	{} kon niet als artikelen worden geïmporteerd.
 {} could not be imported.	{} kon niet worden geïmporteerd.
 {} could not be removed from the browser: {}	{} kon niet uit de browser worden verwijderd: {}
+{} could not be repaired.	{} kon niet worden gerepareerd.
 {} details	{} details
 {} device descriptions imported	{} apparaatbeschrijvingen geïmporteerd
 {} devices	{} apparaten
@@ -3951,6 +3974,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} is intussen op de projectserver gewijzigd. Je invoer blijft behouden; maak de kopie opnieuw aan om de nu opgeslagen toestand te kopiëren.
 {} was imported into the parts database; its page no longer exists	{} is in de artikeldatabase geïmporteerd; de pagina bestaat niet meer
 {} was not opened: the original could not be kept.	{} is niet geopend: het origineel kon niet worden bewaard.
+{} was repaired. The files as they were: {}	{} is gerepareerd. De bestanden zoals ze waren: {}
 {} was taken there and is now {}.	{} was daar al in gebruik en is nu {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} is geschreven zonder wat een ander programma heeft gewijzigd, en het project blijft waar het was: {}
 {} windows	{} vensters
@@ -3961,6 +3985,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} wires, {} – {} mm	{} draden, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} loopt via zijn steunpunten: {} mm
 {} {} of building {}	{} {} van gebouw {}
+{} {}: here {}; there {}	{} {}: hier {}; daar {}
 {} {}: {} instead of {}	{} {}: {} in plaats van {}
 {} {}: {} instead of {}, in the report blocks {}	{} {}: {} in plaats van {}, in de rapportblokken {}
 {} {}: {} instead of {}, on the pages {}	{} {}: {} in plaats van {}, op de pagina's {}

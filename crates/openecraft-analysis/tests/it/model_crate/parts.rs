@@ -1,11 +1,7 @@
-#![allow(unused_imports)]
 use openecraft_core::parts::*;
 // uses of the module
 use openecraft_core::model::Project;
 use openecraft_core::symbols::{self, Func};
-use openecraft_parts::*;
-use std::collections::BTreeMap;
-use std::sync::OnceLock;
 
 #[test]
 fn group_choices_include_project_parts_and_respect_local_overrides() {

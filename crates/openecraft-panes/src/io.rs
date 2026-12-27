@@ -298,6 +298,8 @@ pub struct Opened {
     pub tracked: Option<Tracked>,
     /// Files of a project folder changed since this app last wrote it (a merge, a pull).
     pub changed: Vec<String>,
+    /// What the user has to know of the files: a stopped save, copies of unsaved content.
+    pub notes: Vec<String>,
 }
 
 /// Like [`read_project`], for the project to edit: with the files of a split
@@ -321,18 +323,20 @@ fn open_as(name: &str, bytes: &[u8], edit: bool) -> Result<Opened, String> {
         }
         let store = ProjectFolderStore::open(Path::new(name))?;
         let loaded = if edit { store.load()? } else { store.peek()? };
-        return Ok(Opened { project: loaded.project, conversion: loaded.conversion, archive: false, tracked: None, changed: loaded.changed });
+        return Ok(Opened { project: loaded.project, conversion: loaded.conversion, archive: false, tracked: None, changed: loaded.changed, notes: Vec::new() });
     }
     if !is_split(name) {
-        let (project, conversion) = archive::read_project(bytes)?;
-        return Ok(Opened { project, conversion, archive: archive::is_archive(bytes), tracked: None, changed: Vec::new() });
+        let (project, conversion) = archive::read_project(bytes).map_err(|e| archive::with_copies(Path::new(name), e))?;
+        return Ok(Opened { project, conversion, archive: archive::is_archive(bytes), tracked: None, changed: Vec::new(), notes: archive::copies_note(Path::new(name)).into_iter().collect() });
     }
     if !openecraft_ui::io::has_file_system() {
         return Err(tr("A split project is a folder of files: the browser cannot open it. Convert it to a project file (.oec) or an archive (.oecz) first.").into());
     }
     let store = FolderStore::open(Path::new(name))?;
     let store::Loaded { project, conversion, .. } = store.load()?;
-    Ok(Opened { project, conversion, archive: false, tracked: store.into_seen(), changed: Vec::new() })
+    let tracked = store.into_seen();
+    let notes = tracked.as_ref().map(|seen| seen.notes().to_vec()).unwrap_or_default();
+    Ok(Opened { project, conversion, archive: false, tracked, changed: Vec::new(), notes })
 }
 
 /// The note for a project folder whose files changed since this app last wrote them (a

@@ -1,8 +1,7 @@
-#![allow(unused_imports)]
 use openecraft_core::history::*;
 // uses of the module
 use openecraft_core::changes::ChangeSet;
-use openecraft_core::engine::{ClientId, Engine, Log, Op, Origin, Txn};
+use openecraft_core::engine::{ClientId, Op, Origin};
 use openecraft_core::model::Project;
 
 #[test]

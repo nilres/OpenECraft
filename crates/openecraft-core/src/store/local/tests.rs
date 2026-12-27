@@ -168,7 +168,7 @@ fn a_host_counts_the_requests_of_guests_of_this_program_it_has_not_answered() {
 #[test]
 fn a_host_of_a_computer_with_no_name_is_never_taken_for_one_of_this_program() {
     let secret = share::wire::Secret::random().unwrap();
-    let file = SessionFile { key: secret.to_hex(), address: "10.0.0.7:40123".into(), device: own_key(), pid: std::process::id(), ..SessionFile::default() };
+    let file = SessionFile { key: secret.to_text(), address: "10.0.0.7:40123".into(), device: own_key(), pid: std::process::id(), ..SessionFile::default() };
     // Neither computer knows its name: the same process number says nothing.
     assert_eq!(Client::on_share_at(&file, "", None).unwrap().host.pid, 0);
     let named = SessionFile { computer: "PC-1".into(), ..file };
@@ -208,10 +208,10 @@ fn the_listener_serves_a_bounded_number_of_connections_at_once() {
 #[test]
 fn the_debug_form_of_a_client_on_a_share_hides_the_key_of_its_host() {
     let secret = share::wire::Secret::random().unwrap();
-    let file = SessionFile { key: secret.to_hex(), address: "10.0.0.7:40123".into(), device: own_key(), computer: "PC-1".into(), ..SessionFile::default() };
+    let file = SessionFile { key: secret.to_text(), address: "10.0.0.7:40123".into(), device: own_key(), computer: "PC-1".into(), ..SessionFile::default() };
     let client = Client::on_share_at(&file, "pc-2", None).unwrap();
     let shown = format!("{:?}", client.host);
-    assert!(!shown.contains(&secret.to_hex()) && shown.contains("40123"), "{shown}");
+    assert!(!shown.contains(&secret.to_text()) && shown.contains("40123"), "{shown}");
 }
 
 #[test]
@@ -243,7 +243,7 @@ fn a_program_that_listens_at_the_port_of_the_host_without_its_key_gets_nothing_a
 #[test]
 fn the_session_file_of_another_computer_is_not_joined_on_this_one() {
     let secret = share::wire::Secret::random().unwrap();
-    let file = |computer: &str| Announcement { v: VERSION, port: 40123, key: secret.to_hex(), device: own_key(), client: 3, session: "a1b2".into(), app: "editor".into(), pid: 7, computer: computer.into() };
+    let file = |computer: &str| Announcement { v: VERSION, port: 40123, key: secret.to_text(), device: own_key(), client: 3, session: "a1b2".into(), app: "editor".into(), pid: 7, computer: computer.into() };
     assert!(Client::local(file("PC-1"), "pc-1").is_ok());
     assert!(Client::local(file("PC-2"), "pc-1").is_err(), "its port is on that computer: this one would ask whoever listens at it here");
     assert!(Client::local(file(""), "pc-1").is_err());
@@ -392,7 +392,7 @@ fn a_program_waits_for_the_session_file_of_a_host_that_starts_just_now() {
     let late = dir.clone();
     let writing = std::thread::spawn(move || {
         std::thread::sleep(Duration::from_millis(60));
-        let host = Announcement { v: VERSION, port: 1, key: wire::Secret::random().unwrap().to_hex(), device: own_key(), client: 3, session: "a1b2".into(), app: "editor".into(), pid: 1, computer: share::computer() };
+        let host = Announcement { v: VERSION, port: 1, key: wire::Secret::random().unwrap().to_text(), device: own_key(), client: 3, session: "a1b2".into(), app: "editor".into(), pid: 1, computer: share::computer() };
         Native.create_dir_all(&late.join(SESSION_DIR)).unwrap();
         Native.write_atomic(&late.join(SESSION_DIR).join(LOCAL_FILE), &serde_json::to_vec(&host).unwrap()).unwrap();
     });
@@ -596,7 +596,7 @@ fn a_guest_is_bound_to_its_number_before_it_learns_the_hosts() {
 /// A program that answers at the address of a host as `device`, each connection by `answer`, until it says false.
 fn fake_host(device: Arc<share::peer::Device>, secret: wire::Secret, answer: impl Fn(&mut wire::Sealed) -> bool + Send + 'static) -> (SessionFile, JoinHandle<()>) {
     let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
-    let file = SessionFile { key: secret.to_hex(), device: device.public(), address: format!("127.0.0.1:{}", listener.local_addr().unwrap().port()), ..SessionFile::default() };
+    let file = SessionFile { key: secret.to_text(), device: device.public(), address: format!("127.0.0.1:{}", listener.local_addr().unwrap().port()), ..SessionFile::default() };
     let thread = std::thread::spawn(move || {
         for stream in listener.incoming().flatten() {
             let Ok(mut sealed) = wire::accept(stream, &secret, &device) else { continue };
@@ -639,7 +639,7 @@ fn each_connection_is_to_the_device_of_the_session_file() {
     let (ann, eve) = (device_of("ann"), device_of("eve"));
     let secret = wire::Secret::random().unwrap();
     let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
-    let file = SessionFile { key: secret.to_hex(), device: ann.public(), address: format!("127.0.0.1:{}", listener.local_addr().unwrap().port()), ..SessionFile::default() };
+    let file = SessionFile { key: secret.to_text(), device: ann.public(), address: format!("127.0.0.1:{}", listener.local_addr().unwrap().port()), ..SessionFile::default() };
     let hosting = std::thread::spawn(move || {
         let (stream, _) = listener.accept().unwrap();
         let mut sealed = wire::accept(stream, &secret, &ann).unwrap();

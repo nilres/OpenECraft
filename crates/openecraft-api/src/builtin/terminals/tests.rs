@@ -65,6 +65,10 @@ fn strips_levels_jumpers_and_order() {
     assert_eq!(&order[..4], ["3", "1", "2", "PE"]);
     assert_eq!(strip["terminals"].as_array().unwrap().len(), 6);
     assert!(run(&mut s, "set_strip", json!({ "strip": "-X1", "order": "9" })).is_err());
+    assert_eq!(strip["external_side"], "top");
+    let strip = run(&mut s, "set_strip", json!({ "strip": "-X1", "external_side": "bottom" })).unwrap();
+    assert_eq!(strip["external_side"], "bottom");
+    assert!(run(&mut s, "set_strip", json!({ "strip": "-X1", "external_side": "left" })).is_err());
     let strip = run(&mut s, "renumber_strip", json!({ "strip": "-X1" })).unwrap();
     assert_eq!(strip["renumbered"], 3);
 }

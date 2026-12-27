@@ -399,6 +399,7 @@ Progressive feeders	Distribuitoare progresive
 Project {} not found	Proiectul {} nu a fost găsit
 Projects	Proiecte
 Projects in use	Proiecte în uz
+Projects not opened	Proiecte nedeschise
 Protection devices	Dispozitive de protecție
 Proximity switches	Comutatoare de proximitate
 Pump brackets	Suporturi de pompă
@@ -434,7 +435,6 @@ Restore from a file	Restaurare dintr-un fișier
 Return flushing filters, all-autom.	Filtre cu spălare inversă, complet automate
 Revision {} on the server	Revizia {} pe server
 Ribbon cables	Cabluri panglică
-Roles	Roluri
 Roof hook	Cârlig de acoperiș
 Routing accessories	Accesorii de pozare
 Routing path (topology)	Traseu (topologie)
@@ -562,6 +562,7 @@ The roles given here apply to this catalog and its parts, whatever their manufac
 The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Rolurile date aici se aplică acestui proiect; refuzarea retrage drepturile rolului. Doar administratorii ridică un refuz.
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Rolurile, atribuirile, grupele și accesul fără autentificare, cu versiunea serverului. Restaurarea înlocuiește rolurile și atribuirile și adaugă grupele; serviciile de director rămân cum sunt configurate pe server.
 The server cannot be reached	Serverul nu poate fi accesat
+The server could not read these projects and left their files as they are.	Serverul nu a putut citi aceste proiecte și le-a lăsat fișierele neschimbate.
 The server keeps the last {} ended sessions.	Serverul păstrează ultimele {} sesiuni încheiate.
 The server offers no sign-in with Cloudflare Access ({})	Serverul nu oferă autentificare cu Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Serverul înregistrează cine a modificat un articol și când (istoricul articolului).

@@ -1,13 +1,7 @@
-#![allow(unused_imports)]
 use openecraft_core::settings_scheme::*;
 // uses of the module
-use openecraft_core::model::checks::Level;
-use openecraft_core::model::graphics::{DefaultLayers, Layer};
-use openecraft_core::model::potentials::{PotentialDef, WireDefaults};
-use openecraft_core::model::{CrossRefs, Project, WireNumbering, WireSettings};
-use openecraft_i18n::{tr_const, tr_fmt};
-use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use openecraft_core::model::graphics::Layer;
+use openecraft_core::model::Project;
 use openecraft_core::sample::demo_project;
 
 #[test]

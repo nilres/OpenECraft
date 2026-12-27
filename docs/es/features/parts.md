@@ -75,10 +75,20 @@ rápido.
   accesorio sin el que el artículo no funciona se marca como *Requerido*: elegir el
   artículo para un dispositivo lo añade, salvo que el ajuste
   `project.skip_required_accessories` esté activado, y la comprobación
-  `required_accessories` informa de un dispositivo al que le falta. Línea
-  de comandos / MCP: `list_accessories`, `add_accessory`, `add_accessories`; servidor de artículos:
+  `required_accessories` informa de un dispositivo al que le falta. Colocar el
+  artículo como dispositivo nuevo también lo añade, en el mismo paso de deshacer, e indica cuántos
+  accesorios opcionales se pueden elegir; la selección de artículo muestra ambos junto al artículo. Una
+  **lista de accesorios** (*Nueva lista de accesorios*) es un registro con nombre en el árbol de
+  artículos que contiene accesorios con sus cantidades y al que remiten varios artículos, de modo que
+  se edita una sola vez. Una lista requerida con *Insertar la lista completa* trae todos sus
+  accesorios, cualquier otra lista requerida pide uno de ellos, y elegir la lista los añade todos. Los
+  accesorios obligatorios se añaden para la cantidad que tiene el artículo al colocarlo o elegirlo; un
+  cambio posterior de la cantidad no los modifica. Un
+  accesorio y una lista de accesorios no pueden tener accesorios propios. Línea
+  de comandos / MCP: `list_accessories`, `add_accessory`, `add_accessories`, `list_accessory_lists`,
+  `set_accessory_list`, `set_part_accessory`, `remove_part_accessory`; servidor de artículos:
   `GET /parts/{number}/accessories`; columnas CSV `Accessory`, `Accessory mounting`,
-  `Fits`, `Required accessories` (números de artículo separados por `,`, por ` | ` cuando
+  `Fits`, `Required accessories`, `Accessory list` (números de artículo separados por `,`, por ` | ` cuando
   uno contiene una coma); referencias BMEcat de los tipos `accessories` y
   `base_product`; XML de EPLAN y EDZ `P_ARTICLE_ISACCESSORY` y `<accessoryposition>`
   (`necessary`: obligatorio; una lista de accesorios da sus artículos, obligatorios cuando
