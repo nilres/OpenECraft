@@ -20,7 +20,7 @@ use crate::symbols::{Anchor, BlockRow, ContactKind, FieldKind, Func, PictureSour
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 
-pub use crate::draw::{baseline, image_placeholder, Draw, Ink, CAP_HEIGHT};
+pub use crate::draw::{baseline, image_placeholder, Draw, Ink, Shapes, CAP_HEIGHT};
 pub use crate::model::VAnchor;
 pub use crate::text::TextStyle;
 
@@ -3592,7 +3592,63 @@ fn draw_model_2d_in(d: &mut dyn Draw, m: &Model2d, it: &PanelItem, tf: &dyn Fn(f
         let point=panel::front_point(it,rotation,at,len,[q[0]/m.width,q[1]/m.height]);tf(point.x,point.y)
     };
     let angle=if it.rotation.is_some() {-(rotation.degrees() as f32)} else {0.};
-    draw_prims_2d_at_angle(d, &m.prims, &map, s * k, 0.15, ink,angle);
+    // What comes after the first text stays above it.
+    let leading = m.prims.iter().position(|q| matches!(q, Prim2d::Text { .. })).unwrap_or(m.prims.len());
+    let (shapes, rest) = m.prims.split_at(leading);
+    let origin = map([0.0, 0.0]);
+    let local = |q: [f32; 2]| map(q) - origin;
+    let outline = || shapes_outline(shapes, [m.width, m.height], &local, s * k, ink);
+    let shared = shapes.len() >= SHARED_SHAPES
+        && d.shapes(&Shapes { at: origin, ink, outline: &outline }, &|d| draw_prims_2d_at_angle(d, shapes, &local, s * k, 0.15, ink, angle));
+    draw_prims_2d_at_angle(d, if shared { rest } else { &m.prims }, &map, s * k, 0.15, ink,angle);
+}
+
+/// Front views with fewer shapes are shorter drawn in place.
+const SHARED_SHAPES: usize = 8;
+
+/// What tells the shapes of a front view of `size` placed by `map` from others, and their bounds.
+fn shapes_outline(prims: &[Prim2d], size: [f32; 2], map: &dyn Fn([f32; 2]) -> P, s: f32, ink: Ink) -> (u64, R) {
+    use std::hash::{Hash, Hasher};
+    let mut hash = std::hash::DefaultHasher::new();
+    let mut bounds = R::from_points(map([0.0, 0.0]), map([0.0, 0.0]));
+    // The size on paper to a hundredth of a millimetre: equal parts differ by the rounding of their positions.
+    let (u, v) = (map([size[0], 0.0]), map([0.0, size[1]]));
+    [u.x, u.y, v.x, v.y, s * size[0]].map(|v| (v * 100.0).round() as i64).hash(&mut hash);
+    size.map(f32::to_bits).hash(&mut hash);
+    format!("{ink:?}").hash(&mut hash);
+    let mut add = |q: &[f32; 2], r: f32| {
+        q.map(f32::to_bits).hash(&mut hash);
+        r.to_bits().hash(&mut hash);
+        let c = map(*q);
+        bounds.extend(c - p(r * s, r * s));
+        bounds.extend(c + p(r * s, r * s));
+    };
+    let mut kinds = Vec::with_capacity(prims.len());
+    for prim in prims {
+        match prim {
+            Prim2d::Line { a, b } => {
+                add(a, 0.0);
+                add(b, 0.0);
+                kinds.push((0, 2, false, false));
+            }
+            Prim2d::Rect { min, max, fill } => {
+                add(min, 0.0);
+                add(max, 0.0);
+                kinds.push((1, 2, true, *fill));
+            }
+            Prim2d::Circle { c, r, fill } => {
+                add(c, *r);
+                kinds.push((2, 1, true, *fill));
+            }
+            Prim2d::Polyline { pts, closed, fill } => {
+                pts.iter().for_each(|q| add(q, 0.0));
+                kinds.push((3, pts.len(), *closed, *fill));
+            }
+            Prim2d::Text { .. } => {}
+        }
+    }
+    kinds.hash(&mut hash);
+    (hash.finish(), bounds.expand(0.15))
 }
 
 /// The elements of a terminal strip: each part's front view in its cell, a plain

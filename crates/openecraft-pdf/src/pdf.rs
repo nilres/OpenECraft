@@ -375,6 +375,8 @@ pub struct PdfDraw {
     urls: Vec<([f32; 4], String)>,
     /// Bitmaps used by the page (`/Im0`, `/Im1` …).
     images: Vec<PdfImage>,
+    /// Shapes the page repeats (`/V0`, `/V1` …): what tells them apart, their bounds in PDF units and their drawing.
+    shapes: Vec<(u64, [f32; 4], String)>,
     /// Glyphs of the embedded font used on the page, with their characters.
     glyphs: BTreeMap<u16, char>,
     /// Glyphs of the fallback fonts (F6 …) used on the page, by font number.
@@ -472,6 +474,20 @@ impl PdfDraw {
 }
 
 impl Draw for PdfDraw {
+    fn shapes(&mut self, shapes: &openecraft_core::render::Shapes, draw: &dyn Fn(&mut dyn Draw)) -> bool {
+        self.enter(Some(shapes.ink));
+        let (key, b) = (shapes.outline)();
+        let k = self.shapes.iter().position(|s| s.0 == key).unwrap_or_else(|| {
+            let mut d = PdfDraw::default();
+            draw(&mut d);
+            self.shapes.push((key, [x(b.min.x), d.y(b.max.y), x(b.max.x), d.y(b.min.y)], d.ops));
+            self.shapes.len() - 1
+        });
+        let (px, py) = (x(shapes.at.x), self.y(shapes.at.y));
+        let _ = writeln!(self.ops, "q 1 0 0 1 {px:.2} {py:.2} cm /V{k} Do Q");
+        true
+    }
+
     fn group(&mut self, ink: Ink) {
         self.group = Some(ink);
     }
@@ -1132,6 +1148,7 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
     let flags = if pdfa { " /F 4" } else { "" };
     // The image objects already written, so that a logo of the title block is written once.
     let mut images: std::collections::HashMap<&PdfImage, usize> = std::collections::HashMap::new();
+    let mut forms: std::collections::HashMap<u64, usize> = std::collections::HashMap::new();
     for (k, d) in pages.iter().enumerate() {
         let fit = &fits[k];
         let (width, height) = fit.size;
@@ -1192,6 +1209,16 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
                 next - 1
             });
             xobjects.push(format!("/Im{k} {obj} 0 R"));
+        }
+        for (k, (key, b, ops)) in d.shapes.iter().enumerate() {
+            let obj = *forms.entry(*key).or_insert_with(|| {
+                let ops = ascii85(&miniz_oxide::deflate::compress_to_vec_zlib(ops.as_bytes(), 6));
+                let bounds = format!("{:.2} {:.2} {:.2} {:.2}", b[0], b[1], b[2], b[3]);
+                w.obj(next, &format!("<< /Type /XObject /Subtype /Form /BBox [{bounds}] /Resources << >> /Length {} /Filter [/ASCII85Decode /FlateDecode] >>\nstream\n{ops}\nendstream", ops.len()));
+                next += 1;
+                next - 1
+            });
+            xobjects.push(format!("/V{k} {obj} 0 R"));
         }
         let xobject = if xobjects.is_empty() { String::new() } else { format!(" /XObject << {} >>", xobjects.join(" ")) };
         let po = page_obj(k);

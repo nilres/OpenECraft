@@ -183,3 +183,28 @@ fn the_builtin_revision_style_draws_the_marks_as_before_byte_for_byte() {
     assert_eq!(*prj.revision_style(), RevisionStyle::builtin());
     assert_eq!(svg(&prj), before);
 }
+
+#[test]
+fn a_front_view_that_repeats_is_drawn_once_and_placed_at_every_device() {
+    use openecraft_parts::{Model2d, Prim2d};
+    let mut prj = crate::sample::demo_project();
+    let mounting = prj.pages.iter().position(|p| matches!(p.kind, crate::model::PageKind::Mounting(_))).unwrap();
+    let e = &mut prj.layout.enclosures[0];
+    let mut it = e.items.iter().find(|i| i.kind == crate::panel::ItemKind::Device && i.face == crate::panel::Face::Plate).unwrap().clone();
+    e.items.retain(|i| i.kind != crate::panel::ItemKind::Device);
+    (it.part, it.w, it.h, it.rotation) = ("REPEATED".into(), 18.0, 90.0, None);
+    for n in 0..4 {
+        // The last one is wider and has a drawing of its own.
+        let w = if n == 3 { 20.0 } else { 18.0 };
+        e.items.push(crate::panel::PanelItem { id: 990_000 + n, tag: format!("-F9{n}"), x: 41.3 + 23.7 * n as f32, y: 77.1, w, ..it.clone() });
+    }
+    let mut prims: Vec<Prim2d> = (0..12).map(|i| Prim2d::Line { a: [1.0, i as f32], b: [17.0, i as f32 * 2.0] }).collect();
+    prims.push(Prim2d::Text { pos: [2.0, 40.0], text: "FRONT".into(), size: 3.0 });
+    prj.parts.push(crate::model::Part { number: "REPEATED".into(), model_2d: Some(Model2d { width: 18.0, height: 90.0, prims }.into()), ..Default::default() });
+    let svg = page_svg_with(&prj, &Analysis::build(&prj), mounting);
+    assert_eq!((svg.matches("<g id=\"shapes-").count(), svg.matches("<use href=\"#shapes-").count()), (2, 2));
+    let id = svg.split("<use href=\"#").nth(1).unwrap().split('"').next().unwrap();
+    assert_eq!(svg.matches(&format!("<g id=\"{id}\">")).count(), 1);
+    // Texts stay with every device.
+    assert_eq!(svg.matches(">FRONT<").count(), 4);
+}
