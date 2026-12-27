@@ -63,9 +63,18 @@ used, so a large database opens quickly.
   its own terminals, and the device gets wider or deeper. An accessory the part does
   not work without is marked *Required*: selecting the part for a device adds it, unless
   the setting `project.skip_required_accessories` is on, and the check
-  `required_accessories` reports a device that lacks it. Command line / MCP:
-  `list_accessories`, `add_accessory`, `add_accessories`; parts server: `GET /parts/{number}/accessories`;
-  CSV columns `Accessory`, `Accessory mounting`, `Fits`, `Required accessories` (part
+  `required_accessories` reports a device that lacks it. Placing the part as a new device
+  adds it too, in the same undo step, and tells how many optional ones can be chosen; the part
+  selection lists both beside the part. An **accessory list** (*New accessory list*) is a named record
+  in the parts tree that holds accessories with their quantities and that many parts refer to, so it is
+  edited once. A required list with *Insert the list complete* brings all its accessories, any other
+  required list asks for one of them, and choosing the list adds all of them. Required accessories
+  are added for the quantity the part has when it is placed or chosen; a later change of the quantity
+  leaves them. An accessory and an
+  accessory list cannot have accessories of their own. Command line / MCP:
+  `list_accessories`, `add_accessory`, `add_accessories`, `list_accessory_lists`,
+  `set_accessory_list`, `set_part_accessory`, `remove_part_accessory`; parts server: `GET /parts/{number}/accessories`;
+  CSV columns `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`, `Accessory list` (part
   numbers separated by `,`, by ` | ` when one has a comma); BMEcat
   references of the kinds `accessories` and `base_product`; EPLAN XML and EDZ
   `P_ARTICLE_ISACCESSORY` and `<accessoryposition>` (`necessary`: required; an accessory

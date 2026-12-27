@@ -73,6 +73,7 @@ A cable of the bus type for every connection without cable	Kabel typu magistrali
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel wychodzący z obudowy, który nie znajduje wolnej dławnicy, dostaje dławnicę swojego rozmiaru: w dachu dla urządzenia w pomieszczeniu, w dnie dla pola lub obudowy wiszącej na ścianie
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Zmieniony kod czyni system własnym systemem projektu; szablon projektu przekazuje go dalej. Urządzenia zachowują oznaczenia, dopóki nie zostaną przemianowane.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Punkt kontrolny zachowuje cały projekt (strony, urządzenia, artykuły, ustawienia) bez wydawania rewizji. Wydanie rewizji również go zachowuje.
+A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Schemat porównania łączy obiekty projektów bez wspólnej historii według nazw i właściwości. Niczego nie można wtedy przejąć.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Punkt przyłączenia ustawiony jako źródło lub cel jest tym końcem każdego ze swoich połączeń, niezależnie od opcji projektu
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Punkt przyłączenia ustawiony jako źródło lub cel ma pierwszeństwo; Zamień źródło i cel na przewodzie odwraca jedno połączenie.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Przenośnik taśmowy: rozruch bezpośredni silnika z obwodem sterowania oraz wejściami i wyjściami PLC.
@@ -174,6 +175,7 @@ Add user	Dodaj użytkownika
 Add view	Dodaj widok
 Added to both ends of the length for the cut length (insertion depth)	Dodawany do długości na obu końcach w celu uzyskania długości cięcia (głębokość wsunięcia)
 Added to each cable end in the enclosure	Dodawany do każdego końca kabla w obudowie
+Added to the device with the part	Dodawane do urządzenia razem z artykułem
 Added {} to Vault	Dodano {} do Vault
 Additional power loss	Dodatkowe straty mocy
 Address scheme	Schemat adresowania
@@ -419,7 +421,7 @@ Calculation	Obliczenia
 Calculations	Obliczenia
 Calling {}…	Wywoływanie {}…
 Cancel / select tool / clear selection	Anuluj / wybierz narzędzie / wyczyść zaznaczenie
-Card	Karta
+Cannot be recovered	Nie można odzyskać
 Cards without station: {}	Karty bez stacji: {}
 Cell temperatures of the strings	Temperatury ogniw łańcuchów
 Centre	Środek
@@ -614,6 +616,7 @@ Compare	Porównaj
 Compare and checkpoints	Porównanie i punkty kontrolne
 Compare with	Porównaj z
 Compare with a revision, a checkpoint or another project file and take differences over	Porównaj z rewizją, punktem kontrolnym lub innym plikiem projektu i przejmij różnice
+Comparison scheme {}	Schemat porównania {}
 Compartments: {}	Przedziały: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Pełne oznaczenie: {}\nBrakujące tu aspekty są przejmowane ze strony (=funkcja +miejsce montażu) lub z ramki struktury, w której leży symbol.
 Concrete base	Podstawa betonowa
@@ -946,6 +949,7 @@ Drawn as a connection dot; the routing stays	Rysowany jako punkt połączenia; p
 Drawn form	Formularz rysowany
 Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Rysuje wybrane umieszczenia symbolu w całym projekcie innym symbolem w jednym kroku cofania, bez zaznaczania ich na stronach
 Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	Rysuje funkcję zaznaczonego symbolu jeszcze raz, np. na stronie jednokreskowej lub przeglądowej: nowy symbol pokazuje jej dane
+Draws the pages and the 3D views with OpenGL 3 / WebGL 2, much faster for large pages and rooms; off: drawn by the processor	Rysuje strony i widoki 3D za pomocą OpenGL 3 / WebGL 2, znacznie szybciej przy dużych stronach i pomieszczeniach; wył.: rysuje procesor
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	Rysuje zaznaczone symbole, teksty, obrazy i kształty nad innymi tego samego rodzaju
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Rysuje zaznaczone symbole, teksty, obrazy i kształty pod innymi tego samego rodzaju
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Rysuje listwę z zaciskami i mostkami, kable z ich żyłami lub szyny miedziane dla warsztatu zamiast tabeli; kolumny formularza nie są używane
@@ -1034,6 +1038,7 @@ Evenness	Stosunek największej do najmniejszej
 Every change of the assistant is an undo step of its own	Każda zmiana asystenta to osobny krok cofania
 Every command of the editor and of the plugins by name	Każde polecenie edytora i wtyczek według nazwy
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Każde połączenie otrzymuje jeden numer dla wszystkich swoich przewodów; dwie strony zacisku są oddzielnymi połączeniami.
+Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Każdy plik zmieniany przez naprawę jest najpierw kopiowany obok folderu projektu. Wszystkie inne pliki pozostają bez zmian.
 Every item of the scope that meets the conditions must meet the requirement.	Każdy element zakresu, który spełnia warunki, musi spełniać wymaganie.
 Every library item that can be judged is used.	Każdy element biblioteki, który można ocenić, jest używany.
 Every project without a value of its own takes this one	Każdy projekt bez własnej wartości przyjmuje tę
@@ -1238,6 +1243,7 @@ Goes to the next of all open panes: tabs behind others, floating panes, panes in
 Graphic line	Linia graficzna
 Graphic rectangle	Prostokąt graficzny
 Graphical form	Formularz graficzny
+Graphics card	Karta graficzna
 Greatest distance of the conductor holders on the roof and on the walls	Największy odstęp uchwytów przewodu na dachu i na ścianach
 Greatest distance of the posts along a table	Największy odstęp słupów wzdłuż stołu
 Greatest distance of the roof hooks along a rail	Największy odstęp haków dachowych wzdłuż szyny
@@ -1324,6 +1330,7 @@ How the wire is terminated at this end; by default as chosen for the connection 
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Jak grube są ściany zewnętrzne pomieszczenia: tak głębokie są otwory jego okien i zasłaniają część nieba
 How wires jump over the wires they cross, how T-connections are marked, which end of a connection is its source and whether moved items route their connections anew	Jak przewody przeskakują nad krzyżowanymi przewodami, jak oznaczane są połączenia T, który koniec połączenia jest jego źródłem i czy przesunięte elementy prowadzą swoje połączenia na nowo
 I/O points	Punkty we/wy
+ID (states of one project)	ID (stany jednego projektu)
 IP / bus address	Adres IP / magistrali
 ISO 639-1 language code	Kod języka wg ISO 639-1
 Identifiers	Identyfikatory
@@ -1918,6 +1925,7 @@ Not in the project parts – synchronize in parts management	Brak wśród artyku
 Not known until the project is checked again	Nieznane, dopóki projekt nie zostanie ponownie sprawdzony
 Not led through its control points: see the messages	Nie przechodzi przez swoje punkty pośrednie: zobacz komunikaty
 Not on a wire	Nie na przewodzie
+Not paired, the matching key is not unique ({})	Niepołączone, klucz nie jest jednoznaczny ({})
 Not placed	Nie umieszczono
 Not saved yet	Jeszcze nie zapisano
 Not saved, locked or changed by another user	Nie zapisano, zablokowane lub zmienione przez innego użytkownika
@@ -2127,6 +2135,8 @@ Pages of the panel layout and of buildings stay in their project	Strony zabudowy
 Pages of the selected block	Strony wybranego bloku
 Pages sorted by designation	Strony posortowane według oznaczenia
 Pages, panel layout and plans	Strony, zabudowa szafy i rzuty
+Pair objects by	Łącz obiekty według
+Paired objects: {}	Połączone obiekty: {}
 Pairs in schematic order (1-2, 3-4 …)	Par w kolejności schematu (1-2, 3-4 …)
 Pan the 3D view	Przesuwanie widoku 3D
 Pan the page, the panel layout and the plans	Przesuwanie strony, zabudowy szafy i rzutów
@@ -2454,7 +2464,9 @@ Renumber contact	Przenumeruj styk
 Renumber pages	Przenumeruj strony
 Renumber pages…	Przenumeruj strony…
 Reopen last project	Otwórz ponownie ostatni projekt
+Repair project folder	Napraw folder projektu
 Repair {} findings	Napraw usterki ({})
+Repairing the project folder	Naprawianie folderu projektu
 Repeat	Powtórz
 Replace	Zastąp
 Replace all	Zamień wszystko
@@ -2491,6 +2503,7 @@ Representation {} added to macro {}	Dodano reprezentację {} do makra {}
 Representation {} of macro {} replaced	Zastąpiono reprezentację {} makra {}
 Requester	Wnioskodawca
 Required in the surroundings	Wymagane w otoczeniu
+Required: it comes with the part	Wymagane: dodawane razem z artykułem
 Reservation	Rezerwacja
 Reservations	Rezerwacje
 Reserve per cable end	Naddatek na koniec kabla
@@ -2505,6 +2518,10 @@ Reset to standard	Przywróć standard
 Restart and update	Uruchom ponownie i zaktualizuj
 Restore	Przywróć
 Restore down	Przywróć
+Restored as it was last saved	Przywrócono w ostatnio zapisanym stanie
+Restored without the changes of the other side of the merge: the copy has both sides	Przywrócono bez zmian drugiej strony scalania: kopia zawiera obie strony
+Restored, but later changes are missing	Przywrócono, ale brakuje późniejszych zmian
+Restored; whether later changes are missing is not known	Przywrócono; nie wiadomo, czy brakuje późniejszych zmian
 Resulting: {} · {} · {} · {} m	Wynik: {} · {} · {} · {} m
 Results of an earlier state: the project changed since it was last checked	Wyniki wcześniejszego stanu: projekt zmienił się od ostatniego sprawdzenia
 Results of the project check	Wyniki kontroli projektu
@@ -2851,7 +2868,6 @@ Skip this version	Pomiń tę wersję
 Sky	Niebo
 Slat distance	Odstęp lamel
 Slat width	Szerokość lamel
-Slot	Szczelina
 Slot depth	Głębokość bruzdy
 Slots	Gniazda
 Smallest	Najmniejsza
@@ -2903,7 +2919,6 @@ Start of a move: Keep connections the other way round	Początek przesuwania: Zac
 Start of the arc	Początek łuku
 Start point	Punkt początkowy
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Uruchamia symulację projektu w stanie spoczynku, a użyte ponownie kończy ją; dopóki działa, nie można edytować stron
-Station	Stacja
 Stations and racks	Stacje i kasety
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stacje dla CPU i sprzęgieł magistrali, systemy magistral, gniazda, adresy początkowe, adresy punktów, adresy IP i topologia liniowa
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stacje, moduły, adresy, podsieci i komentarze zmiennych z narzędzia PLC
@@ -3059,9 +3074,11 @@ The checks keep the distances between classes and let classes overlap as set in 
 The column holds device tags	Kolumna zawiera oznaczenia urządzeń
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Polecenia wszystkich wtyczek według wtyczki, z wyszukiwaniem; gwiazdka przypina polecenie do karty Wtyczki
 The comment or markup is no longer in the project	Komentarza lub oznaczenia nie ma już w projekcie
+The comparison scheme {} is not there any more	Schemat porównania {} już nie istnieje
 The connection runs from {} to {} now	Połączenie biegnie teraz od {} do {}
 The coordinates start from the page origin again	Współrzędne znów zaczynają się od początku strony
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopia powstaje ze stanu zapisanego na serwerze projektów. Zmiany, których inni użytkownicy jeszcze nie zapisali, nie są jej częścią. Sesje, blokady i prawa dostępu nie są kopiowane; oryginał pozostaje bez zmian.
+The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Kopia z ostatniej sesji może zawierać zmiany, których brakuje w naprawionym folderze: pozostaje otwarta, a naprawiony projekt otwiera się we własnym oknie.
 The crossed wires get free cores of the cable in order	Przecięte przewody otrzymują kolejno wolne żyły kabla
 The current page belongs to option {}.	Bieżąca strona należy do opcji {}.
 The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for	Najciemniejszy punkt na krawędziach pasa o połowę węższego niż droga: połowa tego, czego wymaga oś
@@ -3126,6 +3143,7 @@ The linked file is not found; the embedded copy is drawn	Nie znaleziono powiąza
 The list changed since it was shown	Lista zmieniła się od czasu jej wyświetlenia
 The list changed since it was shown. Try again.	Lista zmieniła się od czasu jej wyświetlenia. Spróbuj ponownie.
 The list changed since it was shown; nothing was changed.	Lista zmieniła się od czasu wyświetlenia; nic nie zostało zmienione.
+The list is not complete.	Lista nie jest kompletna.
 The local recovery copy is of {}: your latest changes are not in it yet	Lokalna kopia odzyskiwania pochodzi z {}: nie ma w niej jeszcze ostatnich zmian
 The lock was refused	Blokada została odrzucona
 The logo is fitted into this area keeping its aspect ratio	Logo jest dopasowywane do tego obszaru z zachowaniem proporcji
@@ -3228,6 +3246,7 @@ The properties were changed on the project server meanwhile. Reload shows them; 
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Szyna lub podstawa montażowa; jej akcesoria to haki, zaciski i balast
 The recalculation keeps frozen routes as long as they are still possible	Ponowne obliczanie zachowuje zamrożone trasy, dopóki są one możliwe
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Nie można otworzyć kopii odzyskiwania z ostatniej sesji; jest zachowana, dopóki otwarty projekt się nie zmieni.
+The repair takes the damaged files from the backup of {} and makes the changes kept in the history after it again:	Naprawa pobiera uszkodzone pliki z kopii zapasowej z {} i ponownie wykonuje późniejsze zmiany zachowane w historii:
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Raport Sumy kanałów i szyn (sztangi) wymienia też szyny systemów szyn zbiorczych
 The report as tables and report pages	Protokół jako tabele i strony raportów
 The report block has changed	Blok raportu uległ zmianie
@@ -3306,6 +3325,7 @@ They stay kept and are tried again at the next start.	Pozostają zachowane, a pr
 Thickness	Grubość
 Thinner air needs more air flow	Rozrzedzone powietrze wymaga większego przepływu powietrza
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Ten rysunek nie jest wyeksportowaną tabliczką rysunkową. Najpierw wyeksportuj tabliczkę jako DXF lub DWG, wstaw do niej własną w programie CAD i zaimportuj ten plik.
+This editor has the project open: close it, then try again	Ten edytor ma otwarty projekt: zamknij go, a następnie spróbuj ponownie
 This format is saved when the property is saved in the property database.	Ten format jest zapisywany, gdy właściwość zostanie zapisana w bazie danych właściwości.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Ten sterownik graficzny rysuje okno bez paska tytułu systemu przesunięte względem wskaźnika myszy: OpenECraft go zachowuje
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Ta instalacja jest aktualizowana przez menedżer pakietów lub ręcznie: OpenECraft tylko informuje o nowej wersji.
@@ -3477,6 +3497,7 @@ Web at cutouts	Mostek przy wycięciach
 Web between holes	Mostek między otworami
 Welcome page	Strona startowa
 Welcome to OpenECraft	Witamy w OpenECraft
+What cannot be recovered is missing from the project afterwards; what is left of it stays in the copies.	Tego, czego nie można odzyskać, będzie potem brakować w projekcie; to, co z tego zostało, pozostaje w kopiach.
 What is new	Co nowego
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	To, co jest zaznaczone w zabudowie szafy lub w widoku 3D, na jego stronie schematu: funkcja główna urządzenia, przewody połączenia, żyły kabla
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	To, co jest zaznaczone na schemacie, jest zaznaczane także w zabudowie szafy i w widoku 3D, i odwrotnie: urządzenia, zaciski, przewody i kable
@@ -3502,6 +3523,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Czy kolumny zaczynają się od nowa na każdej stronie, czy są kontynuowane na stronach projektu lub tej samej struktury
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Gdy narzędzie czeka na punkt: wpisz go w mm jako x y od punktu bazowego, @dx dy lub @długość<kąt od ostatniego punktu albo !x y na stronie; działa jak kliknięcie
 Who created the project on the project server and when; not the drawing author below	Kto i kiedy utworzył projekt na serwerze projektów; nie jest to autor rysunku poniżej
+Whole accessory list: {}	Cała lista akcesoriów: {}
 Whole building	Cały budynek
 Whole line-up	Cały szereg
 Whole words	Całe wyrazy
@@ -3771,6 +3793,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cable passages to {}	Przepusty kablowe do {1}: {0}
 {} cables	Kable: {}
 {} cables, {} %	Kable: {}, {} %
+{} cannot be repaired from its backup.	Nie można naprawić {} z kopii zapasowej.
 {} catalog parts added	Dodano artykuły katalogowe: {}
 {} cells changed	Zmienione komórki: {}
 {} cells changed, {} problems: {}	Zmienione komórki: {}, problemy: {}: {}
@@ -3795,6 +3818,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} could not be imported as parts.	{} nie udało się zaimportować jako artykułów.
 {} could not be imported.	Nie udało się zaimportować {}.
 {} could not be removed from the browser: {}	Nie udało się usunąć {} z przeglądarki: {}
+{} could not be repaired.	Nie udało się naprawić {}.
 {} details	Szczegóły: {}
 {} device descriptions imported	Zaimportowano opisy urządzeń: {}
 {} devices	Urządzenia: {}
@@ -3955,6 +3979,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	W międzyczasie {} zmieniono na serwerze projektów. Twoje wpisy zostały zachowane; utwórz kopię ponownie, aby skopiować aktualnie zapisany stan.
 {} was imported into the parts database; its page no longer exists	{} zaimportowano do bazy danych artykułów; jego strona już nie istnieje
 {} was not opened: the original could not be kept.	Nie otwarto {}: nie udało się zachować oryginału.
+{} was repaired. The files as they were: {}	Naprawiono {}. Pliki w poprzednim stanie: {}
 {} was taken there and is now {}.	{} było tam już zajęte i teraz to {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} zapisano bez zmian wprowadzonych przez inny program, a projekt pozostaje tam, gdzie był: {}
 {} windows	Okna: {}
@@ -3965,6 +3990,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} wires, {} – {} mm	Przewody: {}, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} przechodzi przez swoje punkty pośrednie: {} mm
 {} {} of building {}	{} {} budynku {}
+{} {}: here {}; there {}	{} {}: tutaj {}; tam {}
 {} {}: {} instead of {}	{} {}: {} zamiast {}
 {} {}: {} instead of {}, in the report blocks {}	{} {}: {} zamiast {}, w blokach raportów {}
 {} {}: {} instead of {}, on the pages {}	{} {}: {} zamiast {}, na stronach {}

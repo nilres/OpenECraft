@@ -98,6 +98,12 @@ enthalten kann: `set_comparison_scheme` legt je Objektart die Zuordnungsschlüss
 Reihe nach versucht) und die verglichenen Eigenschaften fest oder entfernt ein Schema;
 `list_comparison_schemes` listet die, die `scheme` nennen kann.
 
+Im Vergleich wählt *Objekte zuordnen nach* zwischen der ID und einem Vergleichsschema. Mit einem Schema sagt das
+Fenster auch, wie viele Objekte jeder Art zugeordnet sind, und listet die, deren Schlüssel nicht eindeutig ist.
+Übernehmen lässt sich dann nichts, denn das geht nach den IDs. Das Schema kommt aus dem geöffneten Projekt.
+Eine Revision oder ein Zwischenstand wird bei der Auswahl nach der ID verglichen. Endet ein Vergleich vorzeitig, sagt das
+Fenster, dass die Liste nicht vollständig ist.
+
 Bei einem Projekt in einem Projektordner nennt `list_deletions` (Befehlszeile, MCP) aus dem
 Verlauf des Ordners, wer die Objekte gelöscht hat, die eine Revision oder ein Zwischenstand noch
 hat, und wann.

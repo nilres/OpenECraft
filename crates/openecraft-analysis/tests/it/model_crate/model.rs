@@ -1,19 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::model::*;
 // uses of the module
-use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_core::geom::{p, P};
-use openecraft_core::symbols::{Anchor, SymbolRef};
-use openecraft_core::model::panel::Layout;
-use openecraft_parts::natural_cmp;
-use openecraft_parts::{Part, PartRef};
-use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashSet};
-use std::fmt;
-use std::sync::{Mutex, OnceLock};
-use openecraft_core::model::by_device::ByDevice;
-use openecraft_core::model::arrangement::*;
-use openecraft_core::geom::R;
+use openecraft_parts::PartRef;
+use std::collections::BTreeMap;
 
 #[test]
 fn explicitly_bound_markers_follow_current_cable_material_without_cached_part_selection() {

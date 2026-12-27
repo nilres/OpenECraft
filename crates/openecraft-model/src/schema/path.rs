@@ -546,7 +546,7 @@ fn channels_of(prj: &Project, tag: &str, only: Option<u64>) -> Vec<Node> {
     if tag.is_empty() {
         return Vec::new();
     }
-    let mut placed = crate::model::plc_hw::bindings::placed_for(prj, Some(tag));
+    let mut placed = crate::model::plc_hw::bindings::placed_for(prj, Some(tag), None);
     placed.sort_unstable();
     placed.into_iter().map(|(pi, si, channel)| (prj.pages[pi].symbols[si].id, channel)).filter(|(id, _)| only.is_none_or(|o| o == *id)).map(|(symbol, channel)| Node::Channel { symbol, channel }).collect()
 }

@@ -47,6 +47,7 @@ impl Plugin for PanelManufacturing {
         reg.check("panel_manufacturing", tr_const!("Panel manufacturing"), |prj, _| Ok(issues(prj)))
             .check_reads(PROGRAM_READS, |rd| Ok(issues(&rd.view(PROGRAM_READS))))
             .check_trade("mechanical")
+            .explain(tr_const!("The machines cannot make a part of the enclosure as planned: a cutout, hole or copper bar does not fit the machine, its tools or the material, a program changed since it was handed off, or the workshop reported a problem. Fix: change the cutout or bar, choose another machine or tool, or hand off the changed program again."))
             .report("cnc_operations", tr_const!("CNC operations"), |prj, _| operations_report(prj))
             .reads(PROGRAM_READS, None, |rd| operations_report(&rd.view(PROGRAM_READS)))
             .report("copper_bar_cutting", tr_const!("Copper bar cutting list"), |prj, _| Ok(cutting_report(prj)))

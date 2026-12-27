@@ -695,6 +695,15 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                 {
                     out.steps.push(Step::SameNumber { strip: strip.clone(), on: same });
                 }
+                let mut below = data.external_below;
+                if ui
+                    .add_enabled(commands, egui::Checkbox::new(&mut below, tr("External side at the bottom")))
+                    .on_hover_text(tr("The lower side of the terminals is the external one in the terminal diagram and the terminal connections, e.g. for a strip between the devices above and the field below"))
+                    .on_disabled_hover_text(&off)
+                    .changed()
+                {
+                    out.steps.push(Step::ExternalBelow { strip: strip.clone(), on: below });
+                }
             });
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
@@ -960,7 +969,7 @@ pub fn plc_overview_pane(session: &mut Session, plugins: &Plugins, st: &mut Engi
         out.error = super::plc_ui::open_card(session, &card, data).err();
     }
     for (point, address, symbolic, comment) in edits {
-        out.notes.extend(steps::open_edit(session, Open::PlcPoint { point, address, symbolic, comment }).err());
+        out.notes.extend(steps::open_edit(session, Open::PlcPoint { point: Box::new(point), address, symbolic, comment }).err());
     }
     if readdress {
         out.step = Some(Step::Readdress(card));

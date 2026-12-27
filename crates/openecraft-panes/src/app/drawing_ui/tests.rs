@@ -2,7 +2,7 @@ use super::*;
 use openecraft_core::geom::p;
 use openecraft_core::graphics::Layer;
 use super::super::properties_panel::PropertiesOut;
-use super::super::testkit::{click, click_nth, PropertiesKit};
+use super::super::testkit::{click, click_nth, frame, PropertiesKit};
 
 /// Shows the segment table and the arc angles of `s` in two frames.
 fn shown(s: &mut Shape, origin: openecraft_core::geom::P) {
@@ -193,4 +193,31 @@ fn a_planned_point_names_the_two_ends_of_its_connection() {
     let ends = planned_ends(&prj, &cd).unwrap();
     assert!(ends.contains("-H1") && ends.ends_with("– 77:1"), "{ends}");
     assert_eq!(planned_ends(&prj, &ConnDef { line: 5, ..cd }), None);
+}
+
+/// A size typed in the panel is a text changed at the symbol: placing the arrangement again keeps it.
+#[test]
+fn a_size_changed_in_the_panel_stays_when_the_arrangement_is_placed_again() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let entry = |key: &str, size: f32| PlacedProp { key: key.into(), size, ..Default::default() };
+    let scheme = openecraft_core::model::props::Scheme { name: "Mine".into(), entries: vec![entry("device.description", 3.3), entry("device.parts", 5.5)], ..Default::default() };
+    props::define_scheme(&mut prj, scheme).unwrap();
+    let pi = prj.pages.iter().position(|pg| pg.is_editable() && pg.symbols.iter().any(|s| !s.tag.is_empty())).unwrap();
+    let si = prj.pages[pi].symbols.iter().position(|s| !s.tag.is_empty()).unwrap();
+    let id = prj.pages[pi].symbols[si].id;
+    props::apply_to(&mut prj, "Mine", &[id]).unwrap();
+    let mut kit = PropertiesKit::new(prj, pi);
+    let ctx = egui::Context::default();
+    let mut draw = |ui: &mut egui::Ui| kit.state().placement_properties(ui, pi, si);
+    // The unit is a text of its own.
+    click(&ctx, "3.3", egui::Modifiers::NONE, &mut draw);
+    frame(&ctx, Vec::new(), &mut draw);
+    frame(&ctx, vec![egui::Event::Text("4.4".into())], &mut draw);
+    let enter = egui::Event::Key { key: egui::Key::Enter, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
+    frame(&ctx, vec![enter], &mut draw);
+    let texts = |prj: &Project| prj.pages[pi].symbols[si].props.iter().map(|pp| (pp.size, pp.local)).collect::<Vec<_>>();
+    assert_eq!(texts(&kit.session.prj), [(4.4, true), (5.5, false)]);
+    let mut prj = Project::clone(&kit.session.prj);
+    assert_eq!(props::reapply(&mut prj, "Mine"), 1);
+    assert_eq!(texts(&prj), [(4.4, true), (5.5, false)]);
 }

@@ -724,6 +724,7 @@ fn targets(prj: &Project, nl: &Netlist, net: Option<usize>, exclude: (usize, usi
 /// `open`: terminal sides apart.
 pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row> {
     let data = prj.strips.get(strip).cloned().unwrap_or_default();
+    let external_below = data.external_below;
     let numbers = jumper_numbers(prj, strip);
     let mut out = Vec::new();
     let mut max = 0u32;
@@ -743,8 +744,8 @@ pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row
             level: t.level,
             label: t.label.clone(),
             jumper: numbers.get(&t.key).copied().unwrap_or(0),
-            external: side(false),
-            internal: side(true),
+            external: side(external_below),
+            internal: side(!external_below),
             potential: nl.pin_net.get(&(s.id, 0)).map(|&n| crate::potentials::name_at(prj, nl, n)).unwrap_or_default(),
             location: crate::frame::reference(prj, t.page, s.pos),
             function_text: crate::text::function_text(prj, t.page, s).replace('\n', " "),
@@ -1518,6 +1519,18 @@ pub fn device_part_rows(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn
         }
     }
     out
+}
+
+/// The part references of terminal strip `tag` (id, part number) that count per terminal but
+/// that no terminal uses: [`device_part_rows`] leaves them out.
+pub fn unused_terminal_parts(prj: &Project, tag: &str) -> Vec<(u64, String)> {
+    let Some(data) = prj.devices.get(tag) else { return Vec::new() };
+    let counted = |r: &&crate::parts::PartRef| !r.total && r.quantity() > 0 && part_by_number(prj, &r.number).is_some_and(|p| is_terminal_part(&p));
+    if !data.parts.iter().any(|r| counted(&r)) || !is_strip(prj, tag) || strip_layout(prj, tag).is_empty() {
+        return Vec::new();
+    }
+    let rows = device_part_rows(prj, tag, true, &|_| false);
+    data.parts.iter().filter(counted).filter(|r| !rows.iter().any(|(_, part, _)| *part == r.number)).map(|r| (r.id, r.number.clone())).collect()
 }
 
 /// Whether an item stands for device `tag` as a whole, not for one terminal or one of its parts.

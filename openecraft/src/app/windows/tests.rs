@@ -473,12 +473,29 @@ fn a_part_chosen_in_the_part_selection_is_the_step_assign_part() {
     let tag = session.prj.all_tags().into_iter().next().unwrap();
     let number = db.summaries()[0].number.clone();
     let had = session.prj.devices.get(&tag).map_or(0, |d| d.parts.len());
-    one_step(&mut session, "assign_part", |s| assign_part(s, &db, &tag, &number));
+    one_step(&mut session, "assign_part", |s| assign_part(s, &db, &tag, &number, &[]));
     assert_eq!(session.prj.devices[&tag].parts.len(), had + 1);
     assert!(session.prj.devices[&tag].parts.iter().any(|r| r.number == number));
     // The device is gone by the time of the choice: nothing changes.
-    let e = refused(&mut session, |s| assign_part(s, &db, "-GONE", &number));
+    let e = refused(&mut session, |s| assign_part(s, &db, "-GONE", &number, &[]));
     assert!(e.contains("-GONE"), "{e}");
+}
+
+/// Roadmap F13.4: the accessories chosen beside the part, a whole list among them, come in its step, each once.
+#[test]
+fn the_accessories_chosen_with_a_part_come_in_its_step() {
+    use openecraft_core::parts::{accessory, Component, Part, PartsDb};
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let mut db = PartsDb::default();
+    let numbers = |n: &[&str]| n.iter().map(|n| n.to_string()).collect::<Vec<_>>();
+    db.upsert(Part { number: "T.M".into(), accessories: numbers(&["LIST.1", "T.C"]), ..Default::default() });
+    db.upsert(Part { components: ["T.A", "T.B"].map(|n| Component { number: n.into(), quantity: 1.0 }).to_vec(), ..accessory::new_list("LIST.1".into(), "Contacts") });
+    ["T.A", "T.B", "T.C"].into_iter().for_each(|n| db.upsert(Part { number: n.into(), accessory: true, ..Default::default() }));
+    let tag = session.prj.all_tags().into_iter().next().unwrap();
+    let had = session.prj.devices.get(&tag).map_or(0, |d| d.parts.len());
+    one_step(&mut session, "assign_part", |s| assign_part(s, &db, &tag, "T.M", &numbers(&["LIST.1", "T.A", "T.C"])));
+    let added: Vec<&str> = session.prj.devices[&tag].parts[had..].iter().map(|r| r.number.as_str()).collect();
+    assert_eq!(added, ["T.M", "T.A", "T.B", "T.C"]);
 }
 
 #[test]

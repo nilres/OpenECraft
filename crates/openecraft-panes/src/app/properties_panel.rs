@@ -190,6 +190,8 @@ pub enum PropTab {
     Parts,
     Properties,
     Connections,
+    /// The PLC box, its structure data and its subdevices (F10.1).
+    Plc,
 }
 
 impl PropTab {
@@ -200,6 +202,7 @@ impl PropTab {
             PropTab::Parts => tr("Parts"),
             PropTab::Properties => tr("Properties"),
             PropTab::Connections => tr("Connections"),
+            PropTab::Plc => tr("PLC"),
         }
     }
 }
@@ -455,13 +458,14 @@ impl PropertiesState<'_> {
     }
 
     /// The tab bar of a symbol's properties; returns the tab shown.
-    fn props_tab_bar(&mut self, ui: &mut egui::Ui, device: bool, pins: bool, display: bool) -> PropTab {
+    fn props_tab_bar(&mut self, ui: &mut egui::Ui, device: bool, pins: bool, display: bool, plc: bool) -> PropTab {
         let tabs: Vec<PropTab> = [
             (PropTab::Device, true),
             (PropTab::Display, display),
             (PropTab::Parts, device),
             (PropTab::Properties, true),
             (PropTab::Connections, pins || device),
+            (PropTab::Plc, plc),
         ]
         .into_iter()
         .filter(|(_, on)| *on)
@@ -686,7 +690,8 @@ impl PropertiesState<'_> {
         ui.add_space(6.0);
         let device = def.func.has_tag() && !s.tag.is_empty();
         let intr = def.func == Func::Interruption;
-        let tab = self.props_tab_bar(ui, device, !def.pins.is_empty(), def.show_tag || intr);
+        let plc = device && openecraft_core::plc_hw::is_plc_device(&self.session.prj, &s.tag);
+        let tab = self.props_tab_bar(ui, device, !def.pins.is_empty(), def.show_tag || intr, plc);
         let page_id = PageRef::of(&self.session.prj, pi);
         let mut edited = s.clone();
         // The label and the text of a further placement are those of its function.
@@ -1043,6 +1048,9 @@ impl PropertiesState<'_> {
                     self.asked.focus_device = Some(edited.tag.clone());
                 }
             }
+            if tab == PropTab::Plc {
+                super::plc_ui::plc_properties(&self.session.prj, ui, &edited.tag, out);
+            }
             // Part assignment (several parts per device, e.g. contactor + auxiliary block)
             if tab == PropTab::Parts {
                 let mut remove = None;
@@ -1095,7 +1103,7 @@ impl PropertiesState<'_> {
                         if !choices.is_empty() {
                             egui::ComboBox::from_id_salt("devacc").selected_text(tr("➕ Add accessory")).width(200.0).show_ui(ui, |ui| {
                                 for (acc, main) in &choices {
-                                    let text = format!("{}  ({})", acc.number, acc.description);
+                                    let text = if acc.is_accessory_list() { tr_fmt!("Whole accessory list: {}", acc.description) } else { format!("{}  ({})", acc.number, acc.description) };
                                     if ui.selectable_label(false, text).on_hover_text(tr_fmt!("Fits {}", main)).clicked() {
                                         add_accessory = Some(acc.number.clone());
                                     }

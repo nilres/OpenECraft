@@ -1200,12 +1200,17 @@ impl Plugins {
 
     /// Like [`Plugins::batch`]; the stored scripts of `prj` can be steps too.
     pub fn batch_of(&self, prj: Option<&Project>, steps: &[Value]) -> Result<Batch, String> {
+        self.steps_of(prj, steps, |_, _| None)
+    }
+
+    /// Like [`Plugins::batch_of`]; `tool` gives the tools that can be steps besides the commands.
+    pub(crate) fn steps_of(&self, prj: Option<&Project>, steps: &[Value], tool: fn(&Plugins, &str) -> Option<Command>) -> Result<Batch, String> {
         steps
             .iter()
             .enumerate()
             .map(|(i, step)| {
                 let name = step.get("command").and_then(Value::as_str).ok_or_else(|| tr_fmt!("Step {} of the batch names no command", i))?;
-                let command = prj.map_or_else(|| self.command(name).cloned(), |prj| self.command_of(prj, name)).ok_or_else(|| error_kind::coded(ErrorKind::NotFound, tr_fmt!("Step {} of the batch: unknown command {}", i, name)))?;
+                let command = prj.map_or_else(|| self.command(name).cloned(), |prj| self.command_of(prj, name)).or_else(|| tool(self, name)).ok_or_else(|| error_kind::coded(ErrorKind::NotFound, tr_fmt!("Step {} of the batch: unknown command {}", i, name)))?;
                 let args = match step.get("args") {
                     None | Some(Value::Null) => Map::new(),
                     Some(Value::Object(args)) => crate::builtin::current_names(name, args),

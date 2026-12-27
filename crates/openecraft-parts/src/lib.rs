@@ -62,7 +62,7 @@ pub mod variant;
 pub mod vec3;
 pub mod xml;
 
-pub use accessory::AccessoryMount;
+pub use accessory::{AccessoryList, AccessoryMount};
 pub use bmecat::{from_bmecat, is_bmecat};
 pub use catalog::{add_generated_models, default_catalog, nozzles, shaft, Nozzle, Shaft, GLAND_GAP};
 pub use connection::{default_connection_points, ferrule_lengths, opening_depth, points_from_text, points_to_text, upper_side, ConnectionPoint, Exit, DEFAULT_OPENING_DEPTH};

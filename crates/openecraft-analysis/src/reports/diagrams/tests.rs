@@ -21,6 +21,27 @@ fn terminal_connections_list_both_sides() {
     assert!(t.targets.iter().all(|t| t.is_some()), "every row jumps to its terminal");
 }
 
+/// Issue #1826: the external side of a strip is the lower one by its setting, in every report of its terminals.
+#[test]
+fn a_strip_can_have_its_external_side_below() {
+    let mut prj = demo_project();
+    let sides = |prj: &Project| {
+        let an = crate::checked_analysis(prj);
+        let connections = an.report(prj, ReportKind::TerminalConnections).unwrap();
+        let motor = rows(&connections, "-X1").into_iter().find(|r| r[1] == "1" && r[3] == "-M1:U1").unwrap()[2].clone();
+        let diagram = an.report(prj, ReportKind::TerminalDiagram).unwrap();
+        let one = rows(&diagram, "-X1").into_iter().find(|r| r[1] == "1").unwrap().clone();
+        (motor, [one[4].clone(), one[5].clone()], [one[11].clone(), one[12].clone()])
+    };
+    let (motor, [external, internal], [wired_external, wired_internal]) = sides(&prj);
+    prj.strips.entry("-X1".into()).or_default().external_below = true;
+    let (turned, texts, wired) = sides(&prj);
+    assert_ne!(motor, turned);
+    assert_ne!(external, internal);
+    assert_eq!(texts, [internal, external]);
+    assert_eq!(wired, [wired_internal, wired_external], "the columns of the graphic");
+}
+
 #[test]
 fn cable_connections_show_every_core() {
     let prj = demo_project();

@@ -1,11 +1,7 @@
-#![allow(unused_imports)]
 use openecraft_core::structure::tag_fields::*;
 // uses of the module
 use openecraft_core::structure::{Aspect, FURTHER_DESIGNATIONS};
-use openecraft_core::model::options::Item;
-use openecraft_core::model::structure_levels::Held;
-use openecraft_core::model::{Page, Project, SymbolInst};
-use std::collections::BTreeMap;
+use openecraft_core::model::Project;
 use openecraft_core::history::History;
 use openecraft_core::model::harness::{End, Harness, Node};
 use openecraft_core::model::inspection::{SourceResult, TestResult};

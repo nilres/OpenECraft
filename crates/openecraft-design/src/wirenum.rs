@@ -181,16 +181,16 @@ pub fn split(prj: &Project, net: &Net) -> Vec<Net> {
 
 /// The wire segments of a net, by ID.
 pub fn wires_of<'a>(prj: &'a Project, net: &Net) -> Vec<&'a Wire> {
-    let mut v: Vec<&Wire> = found(prj, net).collect();
+    let mut v: Vec<&Wire> = found(prj, &net.wires).collect();
     v.sort_by_key(|w| w.id);
     v
 }
 
-/// The wire segments of a net in its order. That is mostly the order on the pages, so that each is
+/// The wire segments `wires` of a net in its order. That is mostly the order on the pages, so that each is
 /// looked for after the one before: a potential has wires on every page and is read in every frame.
-fn found<'a, 'n>(prj: &'a Project, net: &'n Net) -> impl Iterator<Item = &'a Wire> + use<'a, 'n> {
+pub(crate) fn found<'a, 'n>(prj: &'a Project, wires: &'n [(usize, u64)]) -> impl Iterator<Item = &'a Wire> + use<'a, 'n> {
     let (mut page, mut next) = (usize::MAX, 0);
-    net.wires.iter().filter_map(move |&(pi, id): &(usize, u64)| {
+    wires.iter().filter_map(move |&(pi, id): &(usize, u64)| {
         if pi != page {
             (page, next) = (pi, 0);
         }
@@ -215,7 +215,7 @@ pub fn number_in(prj: &Project, index: &crate::model::connection::Index, net: &N
 pub fn number_value_in(prj: &Project, index: &crate::model::connection::Index, net: &Net) -> crate::model::connection::Value {
     let point = point_number(prj, index, net);
     // The wires of a potential are on every page: read only when no point gives the number.
-    let wire = if point.text.is_empty() { wire_number(prj, net) } else { String::new() };
+    let wire = if point.text.is_empty() && !index.unnumbered { wire_number(prj, net) } else { String::new() };
     crate::model::connection::effective(&point, wire)
 }
 
@@ -286,7 +286,7 @@ pub fn fixed_in(prj: &Project, index: &crate::model::connection::Index, net: &Ne
 /// carry none, their numbers are on definition points ([`Project::normalize`]).
 #[allow(deprecated)]
 pub(crate) fn wire_number(prj: &Project, net: &Net) -> String {
-    found(prj, net).filter(|w| !w.number.is_empty()).min_by_key(|w| w.id).map(|w| w.number.clone()).unwrap_or_default()
+    found(prj, &net.wires).filter(|w| !w.number.is_empty()).min_by_key(|w| w.id).map(|w| w.number.clone()).unwrap_or_default()
 }
 
 /// Different numbers of one connection (e.g. after joining two): those of its points
@@ -305,8 +305,10 @@ pub fn numbers_in(prj: &Project, index: &crate::model::connection::Index, net: &
 /// The number of every wire (by its ID) of the connections in `open`, of the page `page`
 /// only when given; for what reads a wire alone (names in messages, search, lists).
 pub fn wire_numbers(prj: &Project, open: &Netlist, page: Option<usize>) -> HashMap<u64, String> {
-    let nets: Vec<&Net> = open.nets.iter().filter(|n| page.is_none_or(|p| n.wires.iter().any(|w| w.0 == p))).collect();
-    let index = crate::model::connection::Index::new(prj, nets.iter().flat_map(|n| n.wires.iter().map(|w| w.0)));
+    let (nets, index): (Vec<&Net>, _) = match page {
+        Some(p) => (open.nets_on(p).collect(), open.points_on(prj, p)),
+        None => (open.nets.iter().collect(), crate::model::connection::Index::new(prj, open.nets.iter().flat_map(|n| n.wires.iter().map(|w| w.0)))),
+    };
     let mut out = HashMap::new();
     for unit in nets.into_iter().flat_map(|n| units_of(prj, n)) {
         let number = number_in(prj, &index, &unit);
@@ -339,10 +341,9 @@ pub type NumbersDrawn = Vec<(u64, String)>;
 /// The number of each connection on the page `page` (empty: it has none) in the order they are drawn,
 /// with the wire it stands on ([`label_wire`]).
 pub fn numbers_drawn(prj: &Project, open: &Netlist, page: usize) -> NumbersDrawn {
-    let nets: Vec<&Net> = open.nets.iter().filter(|n| n.wires.iter().any(|w| w.0 == page)).collect();
-    let index = crate::model::connection::Index::new(prj, nets.iter().flat_map(|n| n.wires.iter().map(|w| w.0)));
+    let index = open.points_on(prj, page);
     let drawn = |unit: Cow<Net>| Some((label_wire(&prj.pages[page], page, &unit)?.id, number_in(prj, &index, &unit)));
-    nets.into_iter().flat_map(|n| units_of(prj, n)).filter_map(drawn).collect()
+    open.nets_on(page).flat_map(|n| units_of(prj, n)).filter_map(drawn).collect()
 }
 
 /// [`numbers_drawn`] of every page (by page index) with each connection numbered once, not once

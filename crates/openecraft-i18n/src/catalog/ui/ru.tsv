@@ -9,6 +9,8 @@ A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD
 A short title for the problem (optional)	Короткий заголовок проблемы (необязательно)
 Accessories of this part	Принадлежности этого изделия
 Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	Принадлежности работают только вместе с изделиями, к которым они подходят. Изделие перечисляет свои принадлежности, принадлежность — изделия, к которым подходит; достаточно одной стороны.
+Accessory list: {}	Список принадлежностей: {}
+Accessory lists	Списки принадлежностей
 Accessory, mounted: {}	Принадлежность, монтаж: {}
 Add connection point	Добавить точку подключения
 Add cutout	Добавить вырез
@@ -19,6 +21,7 @@ Add to the parts database	Добавить в базу данных издели
 Adds the macros of the file to the macro library	Добавляет макросы файла в библиотеку макросов
 All parts are up to date	Все изделия актуальны
 Already in the parts database	Уже есть в базе данных изделий
+An accessory cannot have accessories of its own.	Принадлежность не может иметь собственных принадлежностей.
 Apply {} updates	Применить обновления ({})
 Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Зоны корпуса без устройств (размещение) или без вырезов и отверстий (вырез); положение и размер в координатах грани, как у её элементов.
 Check the parts database for updates	Проверить базу данных изделий на наличие обновлений
@@ -71,6 +74,7 @@ Import SVG…	Импортировать SVG…
 Import its model…	Импортировать её модель…
 In the door in front of the part when it is mounted on the mounting plate	В двери перед изделием, когда оно установлено на монтажной панели
 In the door, when they differ from the cutouts	В двери, если они отличаются от вырезов
+Insert the list complete	Вставлять список целиком
 Internal values of the EPLAN part exchange (0: undefined)	Внутренние значения обмена изделиями EPLAN (0: не определено)
 Isometric view, everything shown	Изометрический вид, всё видно
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Подключение выполняется только к серверу изделий, который вы указываете; он получает ваши запросы, ваши данные для входа и изделия, которые вы сохраняете. У его оператора есть собственное уведомление о конфиденциальности.

@@ -2198,10 +2198,21 @@ fn connection_list() -> ReportDef {
     }
 }
 
+/// The connection list without its supply connections, whose source is their potential.
+fn without_supply(mut t: Table) -> Table {
+    let keep: Vec<bool> = t.rows.iter().map(|r| r[1] != r[2]).collect();
+    let mut kept = keep.iter();
+    t.rows.retain(|_| *kept.next().unwrap());
+    let mut kept = keep.iter();
+    t.targets.retain(|_| *kept.next().unwrap());
+    t
+}
+
 #[test]
 fn the_connection_list_runs_from_a_definition_equal_to_its_function() {
     assert!(shipped(ReportKind::ConnectionList).is_step(), "the connection list keeps its function");
-    assert!(assert_same(&connection_list(), ReportKind::ConnectionList) > 0, "some project has connections");
+    // The function lists the supply connections too: they are no rows of the root.
+    assert!(assert_same_with(&connection_list(), ReportKind::ConnectionList, without_supply) > 0, "some project has connections");
 }
 
 #[test]
@@ -2212,7 +2223,7 @@ fn a_connection_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names()
     let alone = run_alone(&prj, &def).unwrap();
     assert!(!alone.rows.is_empty());
     assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
-    assert_eq!(alone.targets, table(&prj, &an, ReportKind::ConnectionList).targets, "a row leads to the symbol at its source end");
+    assert_eq!(alone.targets, without_supply(table(&prj, &an, ReportKind::ConnectionList)).targets, "a row leads to the symbol at its source end");
     let rows = DerivedRows::of(&prj, &an, &ReportRoot::Connection).unwrap();
     let read = |obj: &Object, text: &str| evaluate_text_in(&prj, Some(&rows), obj, text).unwrap().value;
     let tag = |p: openecraft_core::netlist::PinRef| prj.pages[p.page].symbols[p.sym].tag.clone();
@@ -2282,7 +2293,7 @@ fn the_data_of_a_connection_is_shown_as_typed_and_says_whether_it_is_drawn() {
         (c.number, c.cross_section, c.core, c.wire_type, c.color, c.route_traced) = (v(0), v(1), v(2), v(3), v(4), i % 2 == 0);
     }
     assert!(an.connections.len() > values.len());
-    let (new, old) = (run(&prj, &an, &connection_list()).unwrap(), table(&prj, &an, ReportKind::ConnectionList));
+    let (new, old) = (run(&prj, &an, &connection_list()).unwrap(), without_supply(table(&prj, &an, ReportKind::ConnectionList)));
     assert_eq!((new.rows, new.targets), (old.rows, old.targets));
     let drawn = ReportDef { filter: "route_traced".into(), columns: vec![col("Key", "key", 1.0)], ..connection_list() };
     let keys: Vec<String> = an.connections.iter().step_by(2).map(|c| c.key.to_string()).collect();
@@ -2420,4 +2431,15 @@ fn a_grouped_row_lists_its_values_with_their_links() {
     let cell = &t.parts_of(i)[0];
     assert_eq!(cell.rich.text(), t.rows[i][1]);
     assert!(cell.targets.len() > 1);
+}
+
+/// Roadmap F13.4: an accessory list is stored among the parts, but a report about the parts does not list it.
+#[test]
+fn a_report_of_the_parts_leaves_out_the_accessory_lists() {
+    let mut prj = demo_project();
+    let def = ReportDef { root: ReportRoot::Part, columns: vec![col("Part", "part.number", 1.0)], ..ReportDef::default() };
+    let before = run(&prj, &Analysis::build(&prj), &def).unwrap().rows;
+    assert_eq!(before.len(), prj.parts.len());
+    prj.parts.push(openecraft_core::parts::accessory::new_list("LIST.1".into(), "Contacts"));
+    assert_eq!(run(&prj, &Analysis::build(&prj), &def).unwrap().rows, before);
 }

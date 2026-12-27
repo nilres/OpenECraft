@@ -121,6 +121,7 @@ Ammeter, reactive current	Amperometro, corrente reattiva
 Ampere	Ampere
 Ampere-hour meter	Contatore di amperora
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	Un ID del client {}, che non ha un file {} ({} ID di questo client nei file)
+An accessory list needs a name	Un elenco accessori deve avere un nome
 An address expected instead of {}	È atteso un indirizzo al posto di {}
 An enclosure or panel item shows a tag other than the name of its device	Un armadio o elemento del layout mostra una sigla diversa dal nome del suo dispositivo
 An escape route has at least two points	Una via di fuga ha almeno due punti
@@ -222,7 +223,6 @@ Buried	Interrato
 Bus address	Indirizzo bus
 Bus connection to {}: the station does not exist	Collegamento bus a {}: la stazione non esiste
 Bus connection {} - {}: cable {} does not exist	Collegamento bus {} - {}: il cavo {} non esiste
-Bus coupler	Accoppiatore bus
 Busbar machine	Macchina per la lavorazione delle barre
 Busbar ratings	Valori nominali delle sbarre
 Busbar system	Sistema di sbarre
@@ -234,7 +234,6 @@ By device	Per dispositivo
 By position (top left first)	Per posizione (prima in alto a sinistra)
 By wire number	Per numero conduttore
 CH (Switzerland)	CH (Svizzera)
-CPU	CPU
 Cable bridge	Ponte portacavi
 Cable connection diagram	Schema di collegamento cavi
 Cable definition on page {} refers to the unknown cable {}	La definizione cavo a pagina {} fa riferimento al cavo sconosciuto {}
@@ -1688,7 +1687,6 @@ Power module	Modulo di alimentazione
 Power per area (W/m²)	Potenza per superficie (W/m²)
 Power supplies, transformers	Alimentatori, trasformatori
 Power supplies, transformers and batteries	Alimentatori, trasformatori e batterie
-Power supply	Alimentazione
 Power supply AC/DC	Alimentatore AC/DC
 Power supply and transformers	Alimentazione e trasformatori
 Power supply load budget	Bilancio dei carichi degli alimentatori
@@ -2195,6 +2193,9 @@ Switchgear assembly {}	Quadro {}
 Switching frequency	Frequenza di manovra
 Switching output	Uscita di commutazione
 Symbol {} belongs to no device: it is no placement of a function	Il simbolo {} non appartiene a nessun dispositivo: non è un posizionamento di una funzione
+Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	Il simbolo {} della norma {} ha una funzione diversa da quello fornito che sostituisce: le reti delle sue pagine possono essere diverse
+Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	Il simbolo {} della norma {} ha punti di connessione diversi da quello fornito che sostituisce: alcuni fili potrebbero non raggiungerlo più
+Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	Il simbolo {} della norma {} unisce i suoi punti di connessione in modo diverso da quello fornito che sostituisce: le reti delle sue pagine possono essere diverse
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Simboli come linee e testi singoli invece di blocchi con le sigle dei dispositivi e i punti di connessione come attributi
 Symbols {} and {} have the same item number {}	I simboli {} e {} hanno lo stesso numero di elemento {}
 Syntax error in the formula at {}	Errore di sintassi nella formula in corrispondenza di {}
@@ -2251,6 +2252,7 @@ The PLC has no input or output {}	Il PLC non ha alcun ingresso o uscita {}
 The SolidCraft design has no bodies	Il progetto SolidCraft non contiene corpi
 The SolidCraft design is damaged	Il progetto SolidCraft è danneggiato
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Il progetto SolidCraft è stato salvato senza il suo modello: salvarlo in SolidCraft con la cache del modello
+The accessory list {} is empty	L'elenco accessori {} è vuoto
 The answer is OK, Not OK or Not applicable, not {}	La risposta è OK, Non conforme o Non applicabile, non {}
 The archive contains no project	L'archivio non contiene alcun progetto
 The archive has no manifest	L'archivio non ha un manifest
@@ -2262,6 +2264,7 @@ The board has no outline on the layer Edge.Cuts	La scheda non ha un contorno sul
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Gli armadi affiancati nel loro locale: pianta a L, parete interna, porta e finestra, gli armadi al loro posto, una guida con una presa su una parete, una lampada di emergenza a parete e una passerella portacavi sotto il soffitto.
 The cable of {} needs at least {} cores	Il cavo di {} richiede almeno {} anime
 The change would change what {} stands for in another element	La modifica cambierebbe ciò che {} rappresenta in un altro elemento
+The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Lo schema di controllo scelto non è più in nessuna norma del progetto e non si applica: scegline un altro o ripristina il suo file
 The codes set class by class for this project; a project template passes them on	I codici impostati classe per classe per questo progetto; un modello di progetto li trasmette
 The comment does not end	Il commento non termina
 The comparison scheme {} has more than one rule for the kind {}	Lo schema di confronto {} ha più di una regola per il tipo {}
@@ -2337,6 +2340,7 @@ The middle of the task area has to lie in the floor plan of {}	Il centro dell'ar
 The netlist has no component {} with connected pins	La netlist non ha alcun componente {} con pin collegati
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	La netlist non ha connettori (riferimenti J, P, X, CN, TB): indicare i componenti i cui pin sono le connessioni della scheda
 The next free id is already in use	Il prossimo ID libero è già in uso
+The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Lo schema di numerazione scelto per l'indice di revisione non è più in nessuna norma del progetto e non si applica: scegline un altro o ripristina il suo file
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lo schema di numerazione del tipo {} viene dalla norma {}, più in basso nell'elenco di {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lo schema di numerazione del tipo {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
 The operation journal cannot be written ({}): {}	Impossibile scrivere il giornale delle operazioni ({}): {}
@@ -2393,6 +2397,7 @@ The result of a format needs at least one part	Il risultato di un formato richie
 The revision is already released	La revisione è già rilasciata
 The revision is not approved	La revisione non è approvata
 The revision is not in review	La revisione non è in riesame
+The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Lo stile di revisione scelto non è più in nessuna norma del progetto e non si applica: scegline un altro o ripristina il suo file
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Il locale dell'affiancamento con le sue pompe: motori delle pompe alimentati tramite pressacavi nei tetti degli armadi, una pompa e un serbatoio a pavimento, valvole a sfera e un manometro a parete e le tubazioni DN25 del circuito dell'acqua instradate in 3D lungo un percorso tubazioni a parete.
 The scale must be greater than 0	La scala deve essere maggiore di 0
 The scheme needs a name	Lo schema richiede un nome
@@ -2402,6 +2407,8 @@ The subproject needs a name	Il sottoprogetto richiede un nome
 The symbol has no connection points.	Il simbolo non ha punti di connessione.
 The symbol has no inputs	Il simbolo non ha ingressi
 The symbol has no name.	Il simbolo non ha un nome.
+The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il simbolo {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
+The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	Il simbolo {} avrebbe punti di connessione diversi da quello che sostituisce: mancanti {}; nuovi {}. Assegna a entrambi le stesse designazioni e posizioni
 The time of day is 0 to 24 hours	L'ora del giorno va da 0 a 24 ore
 The time zone is -12 to 14 hours from UTC	Il fuso orario va da -12 a 14 ore rispetto a UTC
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il cartiglio {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
@@ -2773,6 +2780,7 @@ yellow	giallo
 {} (rear)	{} (retro)
 {} (routed)	{} (instradato)
 {} (set on another wire of this connection)	{} (impostato su un altro conduttore di questo collegamento)
+{} (the files as they were: {})	{} (i file com'erano: {})
 {} (unused)	{} (inutilizzato)
 {} ({}) is not connected to the equipotential bonding	{} ({}) non è collegato al collegamento equipotenziale
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} e {} sono entrambi una morsettiera, un connettore o una scheda PLC e non possono essere uniti
@@ -2895,6 +2903,8 @@ yellow	giallo
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} fogli sono piante con {} locali, {} porte e {} apparecchi
 {} single part assignments converted to part lists	{} assegnazioni di singoli articoli convertite in elenchi di articoli
 {} stands outside the plot boundary	{} si trova fuori dal confine del lotto
+{} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	{} simboli o impostazioni predefinite di simboli indicano una disposizione delle proprietà che non è più in nessuna norma del progetto: assegnane un'altra o ripristina il suo file
+{} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	{} simboli mostrano testi diversi da quelli collocati dalla loro disposizione delle proprietà {}: posizionala di nuovo su tutti i simboli che la utilizzano; i testi modificati su un simbolo restano
 {} symbols, {} wires, {} texts / graphics	{} simboli, {} conduttori, {} testi / grafiche
 {} takes a colour written #rrggbb, not {}	{} accetta un colore scritto #rrggbb, non {}
 {} takes a number	{} accetta un numero

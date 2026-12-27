@@ -138,8 +138,9 @@ impl OffPage {
         &self.prj.pages[0]
     }
 
-    /// Draws the page; what the view would write is dropped.
-    pub fn ui(&mut self, ui: &mut egui::Ui, faint: bool) {
+    /// Draws the page, with the graphics card as `settings` does; what the view would write is dropped.
+    pub fn ui(&mut self, ui: &mut egui::Ui, faint: bool, settings: &Editor) {
+        self.editor.share_graphics_card(settings);
         self.editor.show_switched_off = faint;
         self.editor.read_only_reason = tr("The page belongs to a switched-off option – read only").to_string();
         self.editor.ui(ui, &mut CopyOnWrite::with_copy(&self.prj, None), 0, &self.analysis.index, &self.analysis);

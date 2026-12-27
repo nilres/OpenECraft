@@ -399,6 +399,7 @@ Progressive feeders	Progressive fordelere
 Project {} not found	Projektet {} blev ikke fundet
 Projects	Projekter
 Projects in use	Projekter i brug
+Projects not opened	Projekter, der ikke er åbnet
 Protection devices	Beskyttelsesudstyr
 Proximity switches	Nærhedsafbrydere
 Pump brackets	Pumpebeslag
@@ -434,7 +435,6 @@ Restore from a file	Gendan fra en fil
 Return flushing filters, all-autom.	Returskyllefiltre, fuldautomatiske
 Revision {} on the server	Revision {} på serveren
 Ribbon cables	Fladkabler
-Roles	Roller
 Roof hook	Tagkrog
 Routing accessories	Føringstilbehør
 Routing path (topology)	Føringsstrækning (topologi)
@@ -562,6 +562,7 @@ The roles given here apply to this catalog and its parts, whatever their manufac
 The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Rollerne, der gives her, gælder dette projekt; afvis fjerner rollens rettigheder. Kun administratorer ophæver en afvisning.
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Rollerne, tildelingerne, grupperne og adgangen uden login, med serverens version. Gendannelse erstatter rollerne og tildelingerne og tilføjer grupperne; katalogtjenesterne forbliver som opsat på serveren.
 The server cannot be reached	Serveren kan ikke nås
+The server could not read these projects and left their files as they are.	Serveren kunne ikke læse disse projekter og lod deres filer være uændrede.
 The server keeps the last {} ended sessions.	Serveren gemmer de seneste {} afsluttede sessioner.
 The server offers no sign-in with Cloudflare Access ({})	Serveren tilbyder ikke login med Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Serveren registrerer, hvem der har ændret en artikel og hvornår (artiklens historik).

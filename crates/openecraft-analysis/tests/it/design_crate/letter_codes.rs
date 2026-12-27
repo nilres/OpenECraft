@@ -1,20 +1,9 @@
-#![allow(unused_imports)]
 use openecraft_core::letter_codes::*;
 // uses of the module
-use openecraft_core::issue::{Issue, Severity};
-
+use openecraft_core::issue::Issue;
 use openecraft_core::model::{Project, SymbolInst};
-
-use openecraft_core::parts::FnKind;
-
-use openecraft_core::structure::{letters_of, Dt};
-
-use openecraft_core::symbols::{Category, ContactKind, Func, SymbolDef};
-
-use openecraft_i18n::{tr, tr_const, tr_fmt};
-
-use std::collections::{BTreeMap, BTreeSet};
-
+use openecraft_core::symbols::Category;
+use std::collections::BTreeSet;
 use openecraft_core::model::structure::LetterScheme;
 use openecraft_core::geom::p;
 use openecraft_core::model::{Cable, Page, PageKind};

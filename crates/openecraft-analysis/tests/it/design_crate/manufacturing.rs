@@ -1,13 +1,6 @@
-#![allow(unused_imports)]
 use openecraft_core::manufacturing::*;
 // uses of the module
-use openecraft_core::manufacturing::bars::{BarPlace, BarRules, Bend, CopperBar};
-use openecraft_core::manufacturing::feedback::Feedback;
-use openecraft_core::manufacturing::handoff::Job;
-use openecraft_core::manufacturing::machines::{Dialect, Machine, MachineKind, Tool, ToolKind};
-use openecraft_core::manufacturing::strategy::{Method, OpKind, Operation, Plan, Strategy};
 use openecraft_core::model::Project;
-use openecraft_core::model::manufacturing::Manufacturing;
 use openecraft_core::panel::Face;
 use openecraft_core::sample::demo_project;
 

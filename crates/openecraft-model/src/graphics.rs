@@ -455,7 +455,8 @@ fn for_each_layer_field(prj: &mut Project, mut f: impl FnMut(&mut String)) {
         Item::Image(i) => f(&mut i.layer),
         Item::ConnDef(_) | Item::CableDef(_) | Item::Junction(_) | Item::StructureBox(_) | Item::MacroBox(_) | Item::RefDrawing(_) => {}
     });
-    for clip in prj.page_templates.iter_mut().map(|t| &mut t.content) {
+    let libraries = &mut prj.standards.libraries;
+    for clip in prj.page_templates.iter_mut().chain(libraries.values_mut().flat_map(|l| l.page_template.iter_mut())).map(|t| &mut t.content) {
         clip.texts.iter_mut().for_each(|t| f(&mut t.layer));
         clip.shapes.iter_mut().for_each(|s| f(&mut s.layer));
         clip.dimensions.iter_mut().for_each(|d| f(&mut d.layer));
@@ -463,7 +464,7 @@ fn for_each_layer_field(prj: &mut Project, mut f: impl FnMut(&mut String)) {
         clip.symbols.iter_mut().for_each(|s| symbol_layer_fields(s, &mut f));
         clip.wires.iter_mut().for_each(|w| wire_layer_fields(w, &mut f));
     }
-    for s in &mut prj.property_db.schemes {
+    for s in prj.property_db.schemes.iter_mut().chain(libraries.values_mut().flat_map(|l| l.property_scheme.iter_mut())) {
         s.entries.iter_mut().for_each(|p| f(&mut p.text.layer));
         s.pin_labels.iter_mut().chain(&mut s.contact_image).for_each(|t| f(&mut t.text.layer));
     }

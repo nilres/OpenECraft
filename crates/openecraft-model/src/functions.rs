@@ -172,6 +172,7 @@ const ROWS: &[Row] = {
         ("fn.main4", tr_const!("Main contacts 4-pole"), C::Contacts, K::MainContacts4, "K", &["main4"], "1.10.20.90.8.0"),
         ("fn.main1", tr_const!("Main contact 1-pole"), C::Contacts, K::MainContact, "K", &["main1"], "1.10.20.100.2.0"),
         ("fn.overload_aux", tr_const!("Overload auxiliary contact"), C::Contacts, K::Nc, "F", &["ol_nc"], "1.10.20.20.2.10"),
+        ("fn.overload_aux_no", tr_const!("Overload auxiliary contact (normally open)"), C::Contacts, K::No, "F", &["ol_no"], "1.10.20.10.2.10"),
         ("fn.pb_no", tr_const!("Pushbutton NO"), C::Switches, K::PushbuttonNo, "S", &["pb_no", "nfpa_pb_no"], "1.20.10.10.2.0"),
         ("fn.pb_nc", tr_const!("Pushbutton NC"), C::Switches, K::PushbuttonNc, "S", &["pb_nc", "nfpa_pb_nc"], "1.20.10.20.2.0"),
         ("fn.estop", tr_const!("Emergency stop"), C::Switches, K::PushbuttonNc, "S", &["estop"], "1.20.10.20.2.10"),

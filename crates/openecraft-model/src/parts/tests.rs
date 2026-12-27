@@ -295,7 +295,7 @@ fn selecting_a_part_adds_its_required_accessories_unless_told_not_to() {
     // Without: the device lacks it, and adding the missing ones fills the gap.
     select_part(&mut prj, &db, "-K2", "T.K", false).unwrap();
     let main = prj.devices["-K2"].parts[0].id;
-    assert_eq!(missing_required_accessories(&prj, Some(&db), "-K2"), [(main, "T.AUX".to_string())]);
+    assert_eq!(missing_required_accessories(&prj, Some(&db), "-K2"), [MissingAccessory { of: main, number: "T.AUX".into(), count: 1, choose: false }]);
     assert_eq!(add_required_accessories(&mut prj, &db, "-K2", None), ["T.AUX"]);
     assert!(add_required_accessories(&mut prj, &db, "-K2", None).is_empty());
 }

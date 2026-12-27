@@ -253,6 +253,8 @@ pub struct Session {
     /// The pages shown beside the page worked in ([`Session::show_also`]).
     shown_also: Vec<u64>,
     pub history: History,
+    /// The ids on the pages of `prj`, for the steps that change few pages ([`Session::apply_ops`]).
+    page_ids: openecraft_core::engine::PageIds,
     pub analysis: Analysis,
     /// Page scans of the last analysis: only changed pages are scanned again.
     cache: QueryDb,
@@ -841,6 +843,7 @@ impl Session {
             prj: Prj::new(prj, 0),
             page,
             history,
+            page_ids: Default::default(),
             analysis: Analysis::default(),
             cache: QueryDb::default(),
             analysis_rev: 0,
@@ -989,7 +992,7 @@ impl Session {
     /// lack ([`replay`]): the next fold writes them.
     pub fn replace_in(&mut self, fs: Option<Fs>, mut prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
         // Another project opened over a branch: the branch keeps its last steps, the project waited in its folder.
-        self.flush_branch();
+        self.close_branch();
         self.on_branch = None;
         // What the folder of the project before lacks goes there first, with the last steps of its
         // guests. The same folder opened again is read once more: it was read beside the window,
@@ -1241,7 +1244,9 @@ impl Session {
     /// The journal of the folder starts a new editing session; what the folder before lacked
     /// is not written to it (fold first, as Save and [`Session::replace`] do).
     pub fn attach_store(&mut self) {
-        // A branch saved as a project of its own is that project from now on.
+        // A branch saved as a project of its own is that project from now on; the branch keeps its steps too.
+        self.keep_discarded();
+        self.close_branch();
         self.on_branch = None;
         let from = self.drawings.take();
         self.attach(from, None, Vec::new());
@@ -1817,9 +1822,12 @@ impl Session {
     /// The user discards the changes the folder lacks (they wait for the newest file format, or
     /// a fold failed): nothing folds them, and closing or replacing the project takes their lines
     /// out of the journal, so that the next open does not replay them. Another edit or Save keeps them after all.
-    /// Nothing for a session that follows a host: the host has its steps and writes them.
+    /// Nothing for a session that follows a host: the host has its steps and writes them. On a branch: what could not
+    /// be written is not tried again when it is left for what the user was asked about ([`Session::keep_discarded`]);
+    /// an edit still open that is committed before that is another edit.
     pub fn discard_unfolded(&mut self) {
         self.finish_fold();
+        self.discard_shown();
         if self.stored.is_some() && self.guest.is_none() {
             self.feed_journal();
             self.discarded = true;
@@ -1830,6 +1838,7 @@ impl Session {
     /// or drops it once discarded.
     fn leave_folder(&mut self) {
         self.wait_for_files();
+        self.close_branch();
         if !self.finish_save_as() {
             self.leave_naming();
         }
@@ -2212,9 +2221,10 @@ impl Session {
     /// Changes since the last save (undo back to the saved state leaves none), or a write that is
     /// not over ([`Session::is_folding`]) or its file system has not confirmed yet ([`Session::awaiting_disk`]).
     pub fn dirty(&self) -> bool {
-        // A branch shown writes its operations after every step: only what could not be written is unsaved.
+        // A branch shown writes its operations after every step: only what is not written yet, or could not be, is
+        // unsaved. After an undo to the state written before, the file is about to get the step undone.
         if let Some(on) = &self.on_branch {
-            return on.written != self.history.state();
+            return on.written != Some(self.history.state()) || on.writing.is_some();
         }
         self.saved != Some(self.history.state()) || self.unconfirmed.is_some() || self.is_folding()
     }
@@ -2222,7 +2232,7 @@ impl Session {
     /// Whether a copy of the project kept elsewhere has changes the next open of its file lacks: unsaved
     /// changes, unless the journal of the project folder has all of them (that open replays it).
     pub fn needs_copy(&self) -> bool {
-        self.dirty() && !self.in_journal()
+        self.dirty() && !self.in_journal() && !self.is_writing_branch()
     }
 
     /// Whether leaving the project loses changes unless they are saved or discarded first: not while a merge of git waits
@@ -2291,7 +2301,7 @@ impl Session {
     pub fn apply_ops(&mut self, ops: Vec<Op>) -> Result<(), EngineError> {
         self.prj.writes += ops.len() as u64;
         self.prj.changed();
-        self.prj.project.apply_step(&ops)?;
+        self.prj.project.apply_step_on(&ops, &mut self.page_ids)?;
         ops.into_iter().for_each(|op| self.prj.open_op(op));
         Ok(())
     }

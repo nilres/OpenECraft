@@ -58,8 +58,10 @@ Bridge	桥接
 Buildings	建筑
 Built-in scheme: copy it to change it.	内置方案：复制后才能更改。
 Bundles	线缆束
+Bus coupler	总线耦合器
 Busbar	母线
 Busbar holder	母线支架
+CPU	CPU
 Cable	电缆
 Cable clamp rail	电缆夹紧导轨
 Cable core	电缆芯线
@@ -74,6 +76,7 @@ Cancel	取消
 Cannot read {}: {}	无法读取 {}：{}
 Cannot start {}: {}	无法启动 {}：{}
 Cannot write {}: {}	无法写入 {}：{}
+Card	卡件
 Catalog	目录
 Catalog id	目录 ID
 Category	类别
@@ -637,6 +640,7 @@ Potentials	电位
 Power	功率
 Power (kW)	功率 (kW)
 Power loss	功率损耗
+Power supply	供电
 Power supply unit	电源
 Pre-planning	预规划
 Preferred: the routing takes a longer way along it	优先：即使路线更长也沿此路径布线
@@ -739,6 +743,7 @@ Rework	返工
 Right	右
 Right side	右侧
 Role	角色
+Roles	角色
 Roof	顶板
 Room	房间
 Room (location, e.g. +ROOM1); without: every room	房间（位置，如 +ROOM1）；不给出：每个房间
@@ -809,6 +814,7 @@ Single-line diagram	单线图
 Site	场地
 Site plan	场地平面图
 Size	大小
+Slot	槽
 Smallest illuminance	最小照度
 Socket side	插孔侧
 Solenoid not linked	电磁线圈未关联
@@ -822,6 +828,7 @@ Standards	标准
 Start	开始
 Started	已开始
 State	状态
+Station	站
 Status	状态
 Step {} of the batch ({}) failed, the batch was taken back: {}	批处理的第 {} 步（{}）失败，整个批处理已撤回：{}
 Stop	停止
@@ -868,6 +875,7 @@ Text to find	要查找的文本
 Texts	文本
 The PLC plugin is switched off	PLC 插件已关闭
 The change could not be made an undo step and was not made	无法将此更改记录为撤销步骤，因此未执行
+The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	按顺序排列的命令：[{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	显示关闭的门（否则省略门，可看到内部）
 The first {} of {} rows	前 {} 行，共 {} 行
 The freestanding PV array {} stands outside the plot boundary	地面光伏阵列 {} 位于场地边界之外

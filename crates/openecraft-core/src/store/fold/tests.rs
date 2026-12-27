@@ -187,12 +187,19 @@ fn a_rename_refused_twice_succeeds_on_retry() {
 }
 
 #[test]
-fn a_journal_that_cannot_be_read_or_leads_outside_is_dropped() {
+fn a_journal_that_cannot_be_read_is_refused_and_one_that_leads_outside_dropped() {
     let (fs, dir) = folder();
     fs.create_dir_all(&dir.join(DIR)).unwrap();
-    fs.write(&dir.join(JOURNAL), b"{\"write\":[\"pages/1.js").unwrap();
-    assert!(recover(&*fs, &dir, &quick()).unwrap().is_some());
-    assert!(!fs.exists(&dir.join(JOURNAL)));
+    for damaged in [&b"{\"write\":[\"pages/1.js"[..], b"", b"\0\0\0"] {
+        for journal in [JOURNAL, STAGED] {
+            fs.write(&dir.join(journal), damaged).unwrap();
+            let e = recover_as(&*fs, &dir, None, &quick()).unwrap_err();
+            assert!(e.contains(&dir.join(journal).display().to_string()) && fs.exists(&dir.join(journal)), "{e}");
+            // A staged step is the host's: a program that only reads leaves it.
+            assert_eq!(recover(&*fs, &dir, &quick()).is_ok(), journal == STAGED);
+            fs.remove_file(&dir.join(journal)).unwrap();
+        }
+    }
     assert_eq!(read(&*fs, &dir, "pages/1.json").as_deref(), Some("old 1"));
     fs.write(&dir.join(JOURNAL), br#"{"write":[],"remove":["../outside.json","pages/2.json"]}"#).unwrap();
     fs.write(Path::new("/outside.json"), b"theirs").unwrap();

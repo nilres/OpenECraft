@@ -1,14 +1,10 @@
-#![allow(unused_imports)]
 use std::collections::BTreeSet;
 use openecraft_core::symlib::ema::connections::*;
 // uses of the module
-use openecraft_core::symlib::ema::{xy, Frame, Variant};
+use openecraft_core::symlib::ema::Frame;
 use openecraft_core::geom::{p, P};
-use openecraft_core::model::structure::{Dt, StructureBox};
-use openecraft_core::model::{ConnDef, Junction, JunctionKind, SymbolInst, TeeDir};
+use openecraft_core::model::{Junction, JunctionKind, TeeDir};
 use openecraft_core::symlib::UserSymbol;
-use openecraft_parts::xml::Element;
-use serde::{Deserialize, Serialize};
 use openecraft_core::symlib::UserPin;
 
 /// A device, two T-nodes (one turned), an angle, an interruption point, a connection

@@ -9,6 +9,8 @@ A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD
 A short title for the problem (optional)	Un titolo breve per il problema (facoltativo)
 Accessories of this part	Accessori di questo articolo
 Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	Gli accessori funzionano solo insieme agli articoli con cui sono compatibili. Un articolo elenca i suoi accessori, un accessorio gli articoli con cui è compatibile; basta un lato.
+Accessory list: {}	Elenco accessori: {}
+Accessory lists	Elenchi accessori
 Accessory, mounted: {}	Accessorio, montato: {}
 Add connection point	Aggiungi punto di connessione
 Add cutout	Aggiungi apertura
@@ -19,6 +21,7 @@ Add to the parts database	Aggiungi al database articoli
 Adds the macros of the file to the macro library	Aggiunge le macro del file alla libreria delle macro
 All parts are up to date	Tutti gli articoli sono aggiornati
 Already in the parts database	Già nel database articoli
+An accessory cannot have accessories of its own.	Un accessorio non può avere accessori propri.
 Apply {} updates	Applica {} aggiornamenti
 Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Aree dell'armadio libere da apparecchi (posizionamento) o da forature e fori (foratura); posizione e dimensioni nelle coordinate della faccia, come i suoi elementi.
 Check the parts database for updates	Verifica aggiornamenti del database articoli
@@ -71,6 +74,7 @@ Import SVG…	Importa SVG…
 Import its model…	Importa il suo modello…
 In the door in front of the part when it is mounted on the mounting plate	Nella porta davanti all'articolo quando è montato sulla piastra di montaggio
 In the door, when they differ from the cutouts	Nella porta, quando differiscono dalle aperture
+Insert the list complete	Inserisci l'elenco completo
 Internal values of the EPLAN part exchange (0: undefined)	Valori interni dello scambio articoli EPLAN (0: non definito)
 Isometric view, everything shown	Vista isometrica, tutto visibile
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Si collega solo al server articoli che Lei indica, il quale riceve le Sue richieste, il Suo accesso e gli articoli che Lei salva. Il suo gestore ha una propria informativa sulla privacy.

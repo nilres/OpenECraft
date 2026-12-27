@@ -1,11 +1,7 @@
-#![allow(unused_imports)]
 use openecraft_core::macros::*;
 // uses of the module
-use openecraft_core::ops::ClipExt;
-use openecraft_i18n::tr_fmt;
 use openecraft_core::model::*;
-use openecraft_core::ops::{self, Clip};
-use serde::{Deserialize, Serialize};
+use openecraft_core::ops;
 use std::collections::{BTreeMap, BTreeSet};
 use openecraft_core::geom::p;
 use openecraft_core::sample::demo_project;
