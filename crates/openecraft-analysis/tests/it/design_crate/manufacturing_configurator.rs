@@ -1,13 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::manufacturing::configurator::*;
 // uses of the module
-use openecraft_core::production::SheetExt;
-use openecraft_core::panel::EnclosureExt;
 use openecraft_core::model::Project;
-use openecraft_core::panel::{self, doors, Enclosure, Face, Fastening, ItemKind, PanelItem, Sheet, PLATE_MARGIN, PLATE_THICKNESS, PLATE_Z, SYSTEMS};
-use openecraft_core::production::{sheet_from_key, sheet_holes, sheet_openings, sheets};
-use openecraft_i18n::{tr, tr_fmt};
-use serde_json::{json, Map, Value};
+use openecraft_core::panel::{doors, Face, ItemKind, PanelItem, SYSTEMS};
+use serde_json::{json, Value};
 use openecraft_core::production::{holes_on, openings};
 use openecraft_core::sample::demo_project;
 

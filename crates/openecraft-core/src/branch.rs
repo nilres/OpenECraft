@@ -16,6 +16,7 @@ use crate::engine::{diff, FieldValue, TypedOp};
 use crate::fsys::{self, Fs};
 use crate::model::device_ref::point_tag;
 use crate::model::Project;
+use crate::props;
 use crate::storage::{self, Files};
 use crate::structure::tag_fields::{visit, Kind};
 use openecraft_i18n::{io_error, tr, tr_fmt};
@@ -217,6 +218,7 @@ impl Branch {
         merged.go_on_as(&main.working_copy());
         self.leave_ids(&mut merged);
         check(&self.base, main, &head, &merged).map_err(fail)?;
+        props::settle_choices(&mut merged, [main, &head]);
         if self.limit().is_some() {
             held::release(&mut merged.subprojects, &self.name);
         }
@@ -335,7 +337,7 @@ impl Branch {
         let head = match self.project() {
             // Pages the branch made: they fit, but only name their block.
             Ok(head) => {
-                let named = |r: &crate::report_blocks::ReportPart| r.block_id == 0 && !r.is_output() && head.report_blocks.iter().any(|b| b.name == r.block);
+                let named = |r: &crate::model::report_blocks::ReportPart| r.block_id == 0 && !r.is_output() && head.report_blocks.iter().any(|b| b.name == r.block);
                 if !head.pages.iter().filter_map(|pg| pg.report.as_ref()).any(named) {
                     return;
                 }

@@ -1,11 +1,6 @@
-#![allow(unused_imports)]
 use openecraft_core::manufacturing::handoff::*;
 // uses of the module
-use openecraft_core::manufacturing::{bars, checksum, machines, post, strategy};
 use openecraft_core::model::Project;
-use openecraft_i18n::tr_fmt;
-use serde_json::{json, Value};
-use openecraft_core::model::manufacturing::{Job, Program, ProgramRef};
 use openecraft_core::panel::Face;
 use openecraft_core::sample::demo_project;
 

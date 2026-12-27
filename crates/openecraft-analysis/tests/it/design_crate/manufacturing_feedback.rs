@@ -1,10 +1,7 @@
-#![allow(unused_imports)]
 use openecraft_core::manufacturing::feedback::*;
 // uses of the module
-use openecraft_core::manufacturing::handoff::Job;
 use openecraft_core::model::Project;
-use openecraft_i18n::{tr, tr_fmt};
-use openecraft_core::model::manufacturing::{Feedback, Status};
+use openecraft_core::model::manufacturing::Status;
 use openecraft_core::manufacturing::handoff::release;
 use openecraft_core::sample::demo_project;
 

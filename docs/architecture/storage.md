@@ -307,6 +307,10 @@ another standard the kinds that belong to a standard ([plan 3.6](../roadmap/plan
   `comparison_scheme`, keyed by their names, taken out of the index (`comparison_schemes`). No earlier version knew
   them: the first save or commit of an older folder only raises its layout, and the mark of the index stays
   `"library": 2`. Older builds refuse a folder of layout 30 by its layout and an archive of it by the archive version 21.
+- Symbols of the other standards (folder layout 30, plan 3.6 PR 8): files `library/<standard>/symbol/<stem>.json`. A build
+  before leaves such files alone but does not read them, so it would draw the shipped symbols and save an archive without
+  the company's: it refuses a folder of layout 30 by its layout and an archive of it by the archive version 21. The first
+  save or commit of an older folder only raises its layout.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds and the pinned items are the field
   `Project::standards`, kept in the index
   (`project.json`; none while General is alone); General's items stay the project's own
@@ -907,14 +911,42 @@ project. The editor does not offer it yet.
 
 ## Backups and integrity
 
-**Can a project be damaged?** A half-finished write cannot damage it. Every operation is appended to the operation
+**Can a project be damaged?** A half-finished write to a project folder cannot damage the project in it. Every operation is appended to the operation
 journal at once; the files are written through the save journal (changed files beside the old ones, a journal that
 names them, then the renames), so after a crash or power cut the project is as it was before the save or after it,
 and the operation journal replays what was not folded yet. For a power cut this needs the order of a durable fold:
 the new files and the save journal are flushed to the disk before the renames, and the folder after them, before
 any journal line is dropped (plan [3.26](../roadmap/plans/3-26-operation-journal.md#folding); built with 3.26 PR 2
-for the commits of a project folder; the replay of lines not folded comes with PR 3). Library files are written to a temporary file and
-renamed. What can still damage a project is outside the software: a failing disk, a share that reports a write as
+for the commits of a project folder; the replay of lines not folded comes with PR 3).
+The other ways to write a project:
+
+- **A whole save over a project folder** (a command of the command line on a folder no program hosts, Save as over a
+  folder, reorganize) takes the same step as a commit, under the lease of a share in its fence. A step whose journal
+  cannot be read is refused, not dropped: the folder may hold files of two states.
+- **A new project folder** (also one unpacked from an archive) gets its files one by one; they and their folders are
+  flushed before the manifest is written, which makes it a project: a crash leaves a folder that is no project yet. A Save as
+  beside the window writes the same way; its manifest gets its name at the end.
+- **A split project** (`.oecp`, also each project of the project server) has a save journal of its own, `.oecp-save`,
+  with the same order of flushes and the hashes of the files (`storage/folder`). Once the journal is on the disk the save
+  counts: when another program holds a file, the next save or open finishes it, and the project server confirms it. When
+  new files of a recorded save are lost, the save is given up while no file took its place, and the project is refused
+  otherwise, as is one whose journal cannot be read: it never opens as a mix. A file another program changed before the
+  save took its place is kept. Both are told: by the command line and the editor, on the server in its log and to the administrators.
+- **The revision of a project on the server** is in a state file beside it, written after the project. It names a
+  fingerprint of the files (`Tracked::fingerprint`): files that are not those of the revision, because the state file was
+  not written or another program changed them, get a revision of their own at the next start.
+- **A project file** (`.oec`) and an archive (`.oecz`) are written beside their place, flushed and renamed
+  (`fsys::save_file`). A file whose owner or group cannot be given to a new file, or that cannot be renamed over, is
+  written in place, one program at a time and read back, while a copy of the new content lies beside it
+  (`<file>.unsaved-copy-<n>`) until it is on the disk. A crash then can leave the project file damaged; the message of an
+  open that fails names the copy. In a folder that lets the user make no file, it is written in place without a copy.
+
+Not flushed: the daily backup of a folder on a local disk, the copies made before an upgrade or a reorganize, the
+revision lines of library items in `history/` and `.cache/`; a power cut can cost the last of them, not the project.
+A file system that offers no flush (some network shares) gets the files written without one. An access list set on a
+project file itself is not kept (Windows, untested); that of its folder counts. The order of the flushes is tested, a
+real power cut is not. Windows cannot flush a folder: there the last save may be missing after a power cut, still as a
+whole. What can still damage a project is outside the software: a failing disk, a share that reports a write as
 done before it is, a bad text merge, or a project copied while it is open. Against these:
 
 - **Integrity check on open:** the hashes of the files against the index, a parse of every file read, and the
@@ -968,7 +1000,12 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   files it changes to `<folder>.damaged-<date>.bak` beside the folder, then writes the repaired ones and the record as one
   step of the save journal `store::fold`, and opens the project. Refused: no backup, a damaged one, one of another project
   ID or of another file layout that cannot be converted, a folder a running program has open. Limits: a folder still in an
-  older file layout gets the state of the backup without the later changes; the editor does not offer the repair yet.
+  older file layout gets the state of the backup without the later changes. The editor offers the repair when a folder
+  does not open (`app/repair_ui.rs`): it plans in a job, lists the files with what becomes of each, the notes and where the
+  copies go, and applies only when agreed; a folder another program has open is named as such and planned again on demand.
+  The copy of the last session, detached from the folder that did not open, is written into the folder again after a repair
+  that brought everything back, as at every start; otherwise, or when it had no unsaved changes and was edited since (it may be
+  older than the folder), it stays open and the repaired project opens in a window of its own.
 - **Pull requests of a project repository:** built (3.17b, second half; not yet tried in a run on GitHub):
   `setup_git --workflow` writes the template
   `crates/openecraft-git/templates/project-check.yml` as a GitHub workflow, which runs `check_files`, `check` and `changed_pages` on the

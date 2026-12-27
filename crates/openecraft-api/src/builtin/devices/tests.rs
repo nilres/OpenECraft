@@ -886,6 +886,58 @@ fn a_24_channel_knx_actuator_spans_pages_as_one_device_and_is_counted_once() {
     assert_eq!(run(&mut s, "unpaired_functions", json!({ "tag": "-K5" })).unwrap(), json!([{ "id": extra }]));
 }
 
+/// Roadmap F13.4: a placed part brings its required accessories in the same undo step and names the optional ones;
+/// a shared list is made and edited by commands.
+#[test]
+fn a_placed_part_brings_its_required_accessories_and_offers_the_others() {
+    use parts::{FnKind, FunctionTemplate, Part};
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    prj.parts.push(Part { number: "T.K1".into(), functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2")], ..Default::default() });
+    prj.parts.extend(["T.A", "T.B", "T.C"].map(|n| Part { number: n.into(), accessory: true, ..Default::default() }));
+    let page = prj.pages[0].name.clone();
+    let list = run(&mut s, "set_accessory_list", json!({ "name": "Contacts", "parts": ["T.A", { "part": "T.B", "count": 2 }], "complete": true })).unwrap()["list"].clone();
+    run(&mut s, "set_part_accessory", json!({ "part": "T.K1", "accessory": list, "required": true })).unwrap();
+    run(&mut s, "set_part_accessory", json!({ "part": "T.K1", "accessory": "T.C" })).unwrap();
+    assert!(run(&mut s, "set_part_accessory", json!({ "part": "T.A", "accessory": "T.C" })).is_err());
+    assert!(run(&mut s, "set_accessory_list", json!({ "list": list, "parts": [{ "count": 2 }] })).is_err());
+    let lists = run(&mut s, "list_accessory_lists", json!({})).unwrap();
+    assert_eq!(lists, json!([{ "list": list, "name": "Contacts", "complete": true, "parts": [{ "part": "T.A", "count": 1 }, { "part": "T.B", "count": 2 }], "used_by": ["T.K1"] }]));
+
+    let r = run(&mut s, "place_part", json!({ "page": page, "part": "T.K1", "x": 60, "y": 60 })).unwrap();
+    assert_eq!(r["accessories"], json!(["T.A", "T.B"]));
+    let offered = r["offered_accessories"].as_array().unwrap();
+    assert_eq!((offered.len(), &offered[0]["accessory"]["number"], &offered[0]["required"]), (1, &json!("T.C"), &json!(false)));
+    let tag = r["tag"].as_str().unwrap().to_string();
+    assert_eq!(s.project().unwrap().devices[&tag].parts.iter().map(|r| r.count).collect::<Vec<_>>(), [1, 1, 2]);
+
+    run(&mut s, "remove_part_accessory", json!({ "part": "T.K1", "accessory": list })).unwrap();
+    assert_eq!(s.project().unwrap().devices[&tag].parts.len(), 3, "the device keeps its accessories");
+}
+
+/// Roadmap F13.4: each command is one step of typed ops, and undo takes the placed device with its accessories back.
+#[test]
+fn the_accessory_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::Chain;
+    use parts::{FnKind, FunctionTemplate, Part};
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.parts.push(Part { number: "T.K1".into(), functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2")], ..Default::default() });
+    prj.parts.extend(["T.A", "T.B"].map(|n| Part { number: n.into(), accessory: true, ..Default::default() }));
+    let mut c = Chain::new(prj);
+    c.step("set_accessory_list", json!({ "name": "Contacts", "parts": ["T.A"] }));
+    let list = c.prj.parts.iter().find(|p| p.is_accessory_list()).unwrap().number.clone();
+    c.step("set_accessory_list", json!({ "list": list, "complete": true }));
+    c.step("set_part_accessory", json!({ "part": "T.K1", "accessory": list, "required": true }));
+    let had: Vec<String> = c.prj.devices.keys().cloned().collect();
+    c.step("place_part", json!({ "page": "2", "part": "T.K1", "x": 60, "y": 60 }));
+    let tag = c.prj.devices.keys().find(|t| !had.contains(t)).unwrap().clone();
+    assert_eq!(c.prj.devices[&tag].parts.iter().map(|r| r.number.as_str()).collect::<Vec<_>>(), ["T.K1", "T.A"]);
+    c.step("set_accessory_list", json!({ "list": list, "parts": ["T.A", "T.B"] }));
+    c.step("add_accessory", json!({ "tag": tag, "part": list }));
+    assert_eq!(c.prj.devices[&tag].parts.last().unwrap().number, "T.B");
+    c.step("remove_part_accessory", json!({ "part": "T.K1", "accessory": list }));
+}
+
 #[test]
 fn devices_only_their_data_is_left_of_are_listed_until_deleted() {
     use openecraft_core::model::DeviceData;

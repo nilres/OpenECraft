@@ -1,8 +1,7 @@
-#![allow(unused_imports)]
 use openecraft_core::text::*;
 // uses of the module
-use openecraft_core::geom::{p, P, R};
-use openecraft_core::model::{Project, SymbolInst, TextItem, VAnchor};
+use openecraft_core::geom::{p, P};
+use openecraft_core::model::{Project, TextItem, VAnchor};
 use openecraft_core::symbols::Anchor;
 
 #[test]

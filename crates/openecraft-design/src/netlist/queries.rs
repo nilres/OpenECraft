@@ -49,12 +49,12 @@ use std::collections::{BTreeMap, BTreeSet};
 use openecraft_query::{Db, Durability, Error, Key, Query};
 use std::collections::HashMap;
 
-/// The project of a page scan: the symbol library is all it reads besides the page.
+/// The project of a page scan: the symbols, General's and those of the standards, are all it reads besides the page.
 struct Host(Project);
 
 impl PartialEq for Host {
     fn eq(&self, other: &Self) -> bool {
-        self.0.symbols == other.0.symbols
+        self.0.symbols == other.0.symbols && self.0.standards == other.0.standards
     }
 }
 
@@ -117,6 +117,9 @@ pub fn rest(prj: &Project) -> Project {
     r
 }
 
+/// What the symbols of the pages are drawn by: General's and the standards (`Standards::of_symbols`).
+type Drawn = (crate::model::symlib::SymbolList, crate::model::standards::Standards);
+
 /// The pages in project order: (key, schematic).
 type Pages = Vec<(u64, bool)>;
 type Jumpers = Vec<(String, Vec<String>)>;
@@ -124,8 +127,9 @@ type Rails = Vec<Vec<(String, String)>>;
 type Mates = Vec<(String, String)>;
 
 fn host(db: &Db, (): ()) -> Result<Host, Error> {
-    let symbols = db.input::<(), crate::model::symlib::SymbolList>("symbols", &())?;
-    Ok(Host(Project { symbols: (*symbols).clone(), ..Project::default() }))
+    let input = db.input::<(), Drawn>("symbols", &())?;
+    let (symbols, standards) = &*input;
+    Ok(Host(Project { symbols: symbols.clone(), standards: standards.clone(), ..Project::default() }))
 }
 
 #[allow(clippy::redundant_allocation)] // the input is an Arc kept beside the database too
@@ -440,7 +444,7 @@ struct StoredScan {
 pub struct NetQueries {
     db: Db,
     pages: HashMap<u64, Arc<Page>>,
-    symbols: Option<crate::model::symlib::SymbolList>,
+    symbols: Option<Drawn>,
     /// Scans run when the last sync began.
     mark: usize,
     /// Pages the last sync compared with the ones held.
@@ -487,16 +491,19 @@ impl NetQueries {
     pub fn sync_changed(&mut self, prj: &Project, changes: Option<&ChangeSet>) {
         self.mark = self.db.recomputed(SCAN.name);
         self.compared = 0;
-        if self.symbols.as_ref().is_none_or(|s| !s.same_snapshot(&prj.symbols)) {
-            self.symbols = Some(prj.symbols.clone());
-            self.db.set_input("symbols", &(), prj.symbols.clone(), Durability::High);
+        let standards = prj.standards.of_symbols();
+        if self.symbols.as_ref().is_none_or(|(symbols, by)| !symbols.same_snapshot(&prj.symbols) || *by != standards) {
+            let drawn = (prj.symbols.clone(), standards);
+            self.symbols = Some(drawn.clone());
+            self.db.set_input("symbols", &(), drawn, Durability::High);
         }
         self.sync_devices(prj, changes);
         // The device table is an input of its own (`sync_devices`): an edit of it alone leaves the rest alone.
         if changes.is_none_or(ChangeSet::beyond_devices) {
             let mut rest = rest(prj);
-            // The spare terminals and end brackets of a strip and the thickness of a cable take room in the panel only.
-            rest.strips.values_mut().for_each(|d| (d.spares, d.manual_accessories) = (0, false));
+            // The spare terminals and end brackets of a strip and the thickness of a cable take room in the panel only,
+            // and which side of a terminal is external is a matter of the reports.
+            rest.strips.values_mut().for_each(|d| (d.spares, d.manual_accessories, d.external_below) = (0, false, false));
             rest.cables.iter_mut().for_each(|c| c.diameter = 0.0);
             self.db.set_input("rest", &(), rest, Durability::High);
         }

@@ -9,6 +9,8 @@ A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD
 A short title for the problem (optional)	En kort rubrik för problemet (valfritt)
 Accessories of this part	Tillbehör till den här artikeln
 Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	Tillbehör fungerar bara tillsammans med de artiklar de passar till. En artikel listar sina tillbehör, ett tillbehör de artiklar det passar till; en sida räcker.
+Accessory list: {}	Tillbehörslista: {}
+Accessory lists	Tillbehörslistor
 Accessory, mounted: {}	Tillbehör, monterat: {}
 Add connection point	Lägg till anslutningspunkt
 Add cutout	Lägg till urtag
@@ -19,6 +21,7 @@ Add to the parts database	Lägg till i artikeldatabasen
 Adds the macros of the file to the macro library	Lägger till filens makron i makrobiblioteket
 All parts are up to date	Alla artiklar är aktuella
 Already in the parts database	Finns redan i artikeldatabasen
+An accessory cannot have accessories of its own.	Ett tillbehör kan inte ha egna tillbehör.
 Apply {} updates	Tillämpa {} uppdateringar
 Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Områden i kapslingen fria från apparater (placering) eller från urtag och hål (urtag); läge och storlek i ytans koordinater, som dess objekt har dem.
 Check the parts database for updates	Sök efter uppdateringar i artikeldatabasen
@@ -71,6 +74,7 @@ Import SVG…	Importera SVG…
 Import its model…	Importera dess modell…
 In the door in front of the part when it is mounted on the mounting plate	I dörren framför artikeln när den är monterad på monteringsplåten
 In the door, when they differ from the cutouts	I dörren, när de skiljer sig från urtagen
+Insert the list complete	Infoga hela listan
 Internal values of the EPLAN part exchange (0: undefined)	Interna värden för EPLAN-artikelutbytet (0: odefinierat)
 Isometric view, everything shown	Isometrisk vy, allt visas
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Den ansluter endast till den artikelserver du anger, som tar emot dina förfrågningar, din inloggning och de artiklar du sparar. Dess operatör har ett eget integritetsmeddelande.

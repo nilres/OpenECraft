@@ -72,6 +72,7 @@ A cable of the bus type for every connection without cable	케이블이 없는 �
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 케이블은 크기에 맞는 글랜드를 받습니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	코드를 변경하면 스키마가 프로젝트 고유의 스키마가 됩니다. 프로젝트 템플릿이 이를 전달합니다. 장치는 이름을 바꿀 때까지 태그를 유지합니다.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	체크포인트는 개정을 릴리스하지 않고 전체 프로젝트(페이지, 장치, 부품, 설정)를 보관합니다. 개정을 릴리스해도 보관됩니다.
+A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	비교 스키마는 공통 이력이 없는 프로젝트의 개체를 이름과 속성으로 연결합니다. 이때는 아무것도 가져올 수 없습니다.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	원본 또는 대상으로 설정한 연결점은 프로젝트 옵션과 관계없이 각 연결의 해당 끝이 됩니다
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	원본 또는 대상으로 설정한 연결점이 우선합니다. 와이어에서 원본과 대상 바꾸기를 하면 연결 하나가 반대로 됩니다.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	컨베이어: 제어 회로와 PLC 입출력이 있는 모터 직입 기동.
@@ -408,7 +409,7 @@ Calculation	계산
 Calculations	계산
 Calling {}…	{} 호출 중…
 Cancel / select tool / clear selection	취소 / 도구 선택 / 선택 해제
-Card	카드
+Cannot be recovered	복원할 수 없음
 Cards without station: {}	스테이션 없는 카드: {}
 Cell temperatures of the strings	스트링의 셀 온도
 Centre	중앙
@@ -598,6 +599,7 @@ Compare	비교
 Compare and checkpoints	비교 및 체크포인트
 Compare with	비교 대상
 Compare with a revision, a checkpoint or another project file and take differences over	개정, 체크포인트 또는 다른 프로젝트 파일과 비교하고 차이점 가져오기
+Comparison scheme {}	비교 스키마 {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	전체 태그: {}\n여기에 없는 측면은 페이지(=기능 +위치) 또는 기호가 있는 구조 박스에서 가져옵니다.
 Concrete base	콘크리트 받침
 Condition (OPTION=value & …)	조건(OPTION=값 & …)
@@ -920,6 +922,7 @@ Drawings and images (DXF, DWG, SVG, PNG, JPEG)	도면 및 이미지(DXF, DWG, SV
 Drawn as a connection dot; the routing stays	연결점으로 그려집니다. 경로는 유지됩니다
 Drawn form	그린 양식
 Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	선택한 심볼의 기능을 한 번 더 그립니다(예: 단선 또는 개요 페이지). 새 심볼은 해당 기능의 데이터를 표시합니다
+Draws the pages and the 3D views with OpenGL 3 / WebGL 2, much faster for large pages and rooms; off: drawn by the processor	페이지와 3D 보기를 OpenGL 3 / WebGL 2로 그립니다. 큰 페이지와 방에서 더 빠릅니다. 끄기: 프로세서가 그립니다
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	선택한 기호, 텍스트, 그림, 도형을 같은 종류의 다른 항목 위에 그립니다
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	선택한 기호, 텍스트, 그림, 도형을 같은 종류의 다른 항목 아래에 그립니다
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	표 대신 단자와 점퍼가 있는 단자대, 심선이 있는 케이블 또는 작업장용 동바를 그립니다. 양식의 열은 사용되지 않습니다
@@ -1005,6 +1008,7 @@ Evenness	균일도
 Every change of the assistant is an undo step of its own	어시스턴트의 각 변경은 별도의 실행 취소 단계입니다
 Every command of the editor and of the plugins by name	편집기와 플러그인의 모든 명령을 이름으로
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	각 연결은 모든 전선에 대해 하나의 번호를 받습니다. 단자의 양쪽은 별개의 연결입니다.
+Every file the repair changes is copied beside the project folder first. All other files stay as they are.	복구로 변경되는 모든 파일은 먼저 프로젝트 폴더 옆에 복사됩니다. 다른 파일은 모두 그대로 유지됩니다.
 Every item of the scope that meets the conditions must meet the requirement.	범위 내에서 조건을 충족하는 모든 항목은 요구 사항을 충족해야 합니다.
 Every library item that can be judged is used.	판단할 수 있는 모든 라이브러리 항목이 사용 중입니다.
 Every project without a value of its own takes this one	자체 값이 없는 모든 프로젝트가 이 값을 사용합니다
@@ -1205,6 +1209,7 @@ Goes to the next of all open panes: tabs behind others, floating panes, panes in
 Graphic line	그래픽 선
 Graphic rectangle	그래픽 사각형
 Graphical form	그래픽 양식
+Graphics card	그래픽 카드
 Greatest distance of the conductor holders on the roof and on the walls	지붕과 벽의 도체 지지대 최대 간격
 Greatest distance of the posts along a table	가대를 따라 말뚝의 최대 간격
 Greatest distance of the roof hooks along a rail	레일을 따른 지붕 후크의 최대 간격
@@ -1290,6 +1295,7 @@ How the wire is terminated at this end; by default as chosen for the connection 
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	방의 외벽 두께: 창문의 개구부도 그만큼 깊으며 하늘의 일부를 가립니다
 How wires jump over the wires they cross, how T-connections are marked, which end of a connection is its source and whether moved items route their connections anew	전선이 교차하는 전선을 넘는 방식, T 연결을 표시하는 방식, 연결의 어느 끝이 원본인지, 이동한 항목의 연결을 다시 배선할지 여부
 I/O points	I/O 포인트
+ID (states of one project)	ID (한 프로젝트의 상태)
 IP / bus address	IP / 버스 주소
 ISO 639-1 language code	ISO 639-1 언어 코드
 Identifiers	식별자
@@ -1861,6 +1867,7 @@ Not in the project parts – synchronize in parts management	프로젝트 부품
 Not known until the project is checked again	프로젝트를 다시 검사할 때까지 알 수 없음
 Not led through its control points: see the messages	경유점을 지나지 않음: 메시지를 확인하십시오
 Not on a wire	전선 위에 없음
+Not paired, the matching key is not unique ({})	연결되지 않음, 키가 고유하지 않음 ({})
 Not placed	배치 안 됨
 Not saved yet	아직 저장되지 않음
 Not saved, locked or changed by another user	다른 사용자가 잠그거나 변경하여 저장되지 않음
@@ -2066,6 +2073,8 @@ Pages of the panel layout and of buildings stay in their project	패널 레이�
 Pages of the selected block	선택한 블록의 페이지
 Pages sorted by designation	식별자순으로 정렬된 페이지
 Pages, panel layout and plans	페이지, 패널 레이아웃 및 도면
+Pair objects by	개체 연결 기준
+Paired objects: {}	연결된 개체: {}
 Pairs in schematic order (1-2, 3-4 …)	회로도 순서대로 쌍으로(1-2, 3-4 …)
 Pan the 3D view	3D 보기 이동
 Pan the page, the panel layout and the plans	페이지, 패널 레이아웃, 도면 이동
@@ -2378,7 +2387,9 @@ Renumber contact	접점 번호 다시 지정
 Renumber pages	페이지 번호 다시 매기기
 Renumber pages…	페이지 번호 다시 매기기…
 Reopen last project	마지막 프로젝트 다시 열기
+Repair project folder	프로젝트 폴더 복구
 Repair {} findings	결과 {}개 복구
+Repairing the project folder	프로젝트 폴더를 복구하는 중
 Repeat	반복
 Replace	바꾸기
 Replace all	모두 바꾸기
@@ -2427,6 +2438,10 @@ Reset to standard	표준으로 재설정
 Restart and update	다시 시작하여 업데이트
 Restore	복원
 Restore down	이전 크기로 복원
+Restored as it was last saved	마지막으로 저장된 상태로 복원
+Restored without the changes of the other side of the merge: the copy has both sides	병합의 다른 쪽 변경 사항 없이 복원됨: 사본에 양쪽 내용이 모두 있음
+Restored, but later changes are missing	복원되지만 이후 변경 사항이 누락됨
+Restored; whether later changes are missing is not known	복원됨; 이후 변경 사항이 누락되었는지는 알 수 없음
 Resulting: {} · {} · {} · {} m	결과: {} · {} · {} · {} m
 Results of an earlier state: the project changed since it was last checked	이전 상태의 결과입니다. 마지막 검사 이후 프로젝트가 변경되었습니다
 Results of the project check	프로젝트 검사 결과
@@ -2764,7 +2779,6 @@ Skip this version	이 버전 생략
 Sky	하늘
 Slat distance	슬랫 간격
 Slat width	슬랫 너비
-Slot	슬롯
 Slot depth	홈 깊이
 Slots	슬롯
 Smallest	최소
@@ -2813,7 +2827,6 @@ Start at	시작 값
 Start byte	시작 바이트
 Start of a move: Keep connections the other way round	이동 시작 시: 연결 유지를 반대로
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	프로젝트의 시뮬레이션을 초기 상태에서 시작합니다. 다시 실행하면 종료합니다. 실행 중에는 페이지를 편집할 수 없습니다
-Station	스테이션
 Stations and racks	스테이션 및 랙
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	CPU와 버스 커플러용 스테이션, 버스 시스템, 슬롯, 시작 주소, 점 주소, IP 주소 및 라인 토폴로지
 Stations, modules, addresses, subnets and tag comments from a PLC tool	PLC 도구의 스테이션, 모듈, 주소, 서브넷 및 태그 주석
@@ -2966,9 +2979,11 @@ The checks keep the distances between classes and let classes overlap as set in 
 The column holds device tags	이 열에는 장치 태그가 들어 있습니다
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	모든 플러그인의 명령을 플러그인별로 검색과 함께 표시합니다. 별표를 누르면 명령이 플러그인 탭에 고정됩니다
 The comment or markup is no longer in the project	주석 또는 마크업이 더 이상 프로젝트에 없습니다
+The comparison scheme {} is not there any more	비교 스키마 {}이(가) 더 이상 없습니다
 The connection runs from {} to {} now	이제 연결이 {}에서 {}(으)로 갑니다
 The coordinates start from the page origin again	좌표가 다시 페이지 원점에서 시작합니다
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	사본은 프로젝트 서버에 저장된 상태로 만들어집니다. 다른 사용자가 아직 저장하지 않은 변경 내용은 포함되지 않습니다. 세션, 잠금 및 액세스 권한은 복사되지 않으며 원본은 그대로 유지됩니다.
+The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	마지막 세션의 사본에는 복구된 폴더에 없는 변경 사항이 있을 수 있습니다. 사본은 열린 상태로 유지되고 복구된 프로젝트는 별도의 창에서 열립니다.
 The crossed wires get free cores of the cable in order	교차된 전선이 케이블의 빈 심선을 순서대로 받습니다
 The current page belongs to option {}.	현재 페이지는 옵션 {}에 속합니다.
 The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for	경로 너비의 절반인 띠의 가장자리에서 가장 어두운 점: 중심선에 요구되는 값의 절반
@@ -3030,6 +3045,7 @@ The linked file is not found; the embedded copy is drawn	연결된 파일을 찾
 The list changed since it was shown	목록이 표시된 이후 변경되었습니다
 The list changed since it was shown. Try again.	표시된 이후 목록이 변경되었습니다. 다시 시도하세요.
 The list changed since it was shown; nothing was changed.	표시된 이후 목록이 변경되었습니다. 변경된 내용이 없습니다.
+The list is not complete.	목록이 완전하지 않습니다.
 The local recovery copy is of {}: your latest changes are not in it yet	로컬 복구 사본은 {} 시점의 것입니다: 최신 변경 내용이 아직 들어 있지 않습니다
 The lock was refused	잠금이 거부됨
 The logo is fitted into this area keeping its aspect ratio	로고는 가로세로 비율을 유지하며 이 영역에 맞춰집니다
@@ -3125,6 +3141,7 @@ The properties were changed on the project server meanwhile. Reload shows them; 
 The rail or mounting base; its accessories are the hooks, clamps and ballast	레일 또는 설치 받침대; 부속품은 후크, 클램프, 밸러스트
 The recalculation keeps frozen routes as long as they are still possible	다시 계산할 때 가능한 한 고정된 경로가 유지됩니다
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	마지막 세션의 복구 사본을 열 수 없습니다. 열린 프로젝트가 변경될 때까지 보관됩니다.
+The repair takes the damaged files from the backup of {} and makes the changes kept in the history after it again:	복구는 손상된 파일을 {} 백업에서 가져오고 그 이후 기록에 남은 변경 사항을 다시 적용합니다:
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	보고서 덕트 및 레일 합계 (바 수량)에 부스바 시스템의 바도 나열합니다
 The report as tables and report pages	표와 보고서 페이지로 보는 보고서
 The report block has changed	보고서 블록이 변경되었습니다
@@ -3201,6 +3218,7 @@ They stay kept and are tried again at the next start.	보관된 상태로 유지
 Thickness	두께
 Thinner air needs more air flow	공기가 희박하면 더 많은 풍량이 필요합니다
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	이 도면은 내보낸 표제란이 아닙니다. 먼저 표제란을 DXF 또는 DWG로 내보내고, CAD 프로그램에서 자신의 표제란을 배치한 후 그 파일을 가져오십시오.
+This editor has the project open: close it, then try again	이 편집기에 프로젝트가 열려 있습니다. 닫은 후 다시 시도하십시오
 This format is saved when the property is saved in the property database.	이 형식은 속성 데이터베이스에서 속성을 저장할 때 저장됩니다.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	이 그래픽 드라이버는 시스템 제목 표시줄이 없는 창을 마우스 포인터와 다른 위치에 그립니다. OpenECraft는 시스템 제목 표시줄을 유지합니다
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	이 설치는 패키지 관리자나 수동으로 업데이트됩니다. OpenECraft는 새 릴리스를 알리기만 합니다.
@@ -3369,6 +3387,7 @@ Web at cutouts	컷아웃의 웹
 Web between holes	구멍 사이 웹
 Welcome page	시작 페이지
 Welcome to OpenECraft	OpenECraft에 오신 것을 환영합니다
+What cannot be recovered is missing from the project afterwards; what is left of it stays in the copies.	복원할 수 없는 내용은 이후 프로젝트에서 누락되며, 남아 있는 부분은 사본에 보관됩니다.
 What is new	새로운 기능
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	패널 레이아웃 또는 3D 뷰에서 선택한 것을 회로도의 해당 페이지에서: 장치의 주 기능, 연결의 전선, 케이블의 심선
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	회로도에서 선택한 것이 패널 레이아웃과 3D 뷰에서도 선택되며 그 반대도 마찬가지입니다: 장치, 단자, 전선 및 케이블
@@ -3650,6 +3669,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cable passages to {}	{1}(으)로의 케이블 통로 {0}개
 {} cables	케이블 {}개
 {} cables, {} %	케이블 {}개, {} %
+{} cannot be repaired from its backup.	{}은(는) 백업에서 복구할 수 없습니다.
 {} catalog parts added	카탈로그 부품 {}개 추가됨
 {} cells changed	셀 {}개 변경됨
 {} cells changed, {} problems: {}	셀 {}개 변경됨, 문제 {}개: {}
@@ -3673,6 +3693,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	꼭짓점 {}개, {} m², 둘레 {} m
 {} could not be imported as parts.	{}을(를) 부품으로 가져올 수 없습니다.
 {} could not be imported.	{}을(를) 가져올 수 없습니다.
+{} could not be repaired.	{}을(를) 복구하지 못했습니다.
 {} details	세부 정보 {}개
 {} device descriptions imported	장치 설명 {}개 가져옴
 {} devices	장치 {}개
@@ -3825,6 +3846,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	그동안 {}이(가) 프로젝트 서버에서 변경되었습니다. 입력한 내용은 유지됩니다. 현재 저장된 상태를 복사하려면 사본을 다시 만드세요.
 {} was imported into the parts database; its page no longer exists	{}을(를) 부품 데이터베이스로 가져왔습니다. 해당 페이지는 더 이상 없습니다
 {} was not opened: the original could not be kept.	{}을(를) 열지 못했습니다: 원본을 보관할 수 없습니다.
+{} was repaired. The files as they were: {}	{}을(를) 복구했습니다. 원래 파일: {}
 {} was taken there and is now {}.	{}은(는) 대상에서 이미 사용 중이어서 {}(으)로 바뀌었습니다.
 {} was written without what another program changed, and the project stays where it was: {}	{}은(는) 다른 프로그램이 변경한 내용 없이 기록되었으며 프로젝트는 원래 위치에 그대로 있습니다: {}
 {} windows	창 {}개
@@ -3835,6 +3857,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} wires, {} – {} mm	전선 {}개, {} – {} mm
 {} {} is led through its control points: {} mm	{} {}이(가) 경유점을 지남: {} mm
 {} {} of building {}	건물 {2}의 {0} {1}
+{} {}: here {}; there {}	{} {}: 여기 {}; 비교 대상 {}
 {} {}: {} instead of {}	{} {}: {} ({} 대신)
 {} {}: {} instead of {}, in the report blocks {}	{} {}: {} ({} 대신), 보고서 블록 {}
 {} {}: {} instead of {}, on the pages {}	{} {}: {} ({} 대신), 페이지 {}

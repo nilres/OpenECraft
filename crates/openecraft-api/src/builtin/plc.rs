@@ -6,9 +6,10 @@ use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
-use openecraft_core::parts::FnKind;
 use openecraft_core::plc_hw::{self, BusKind, BusPort, BusSystem, DeviceDescription, PortRef, Scheme, Station, StationKind};
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_core::report_queries::Area;
+use openecraft_core::table::Table;
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub struct Plc;
@@ -19,8 +20,26 @@ impl Plugin for Plc {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_ctx_commands(reg, CTX_COMMANDS)
+        add_ctx_commands(reg, CTX_COMMANDS)?;
+        // The descriptions of the cards come from the parts.
+        reg.report("plc_racks", tr_const!("PLC racks"), |prj, _| Ok(rack_report(prj)))
+            .reads(&[Area::Rest, Area::Parts], None, |rd| Ok(rack_report(&rd.view(&[Area::Rest, Area::Parts]))));
+        Ok(())
     }
+}
+
+/// The cards of every rack in the order of its table (E-10-083).
+fn rack_report(prj: &Project) -> Table {
+    let mut table = Table::new([tr_const!("Station"), tr_const!("Rack"), tr_const!("Slot"), tr_const!("Card"), tr_const!("Type designation"), tr_const!("Card name"), tr_const!("Roles")]);
+    for st in &prj.plc.stations {
+        for r in &st.racks {
+            for row in plc_hw::rack_rows(prj, r.id) {
+                let roles: Vec<&str> = row.roles.iter().map(|t| tr(t)).collect();
+                table.push(vec![st.name.clone(), r.number.clone(), row.slot, row.card, row.type_designation, row.name, roles.join(", ")], None);
+            }
+        }
+    }
+    table
 }
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
@@ -98,6 +117,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("output_byte", Kind::Int, tr_const!("First byte of the outputs if it differs; -1 removes it")),
             optional("areas", Kind::Str, tr_const!("Address areas as I0:16, Q4:8 (inputs or outputs, start byte, size in bits); they set the start bytes; empty: from the start bytes and the description")),
             optional("device", Kind::Str, tr_const!("Device description id (empty: from the parts)")),
+            optional("description", Kind::Str, tr_const!("Card name")),
             optional("readdress", Kind::Bool, tr_const!("Rebuild channel addresses from the card configuration")),
             optional("cpu", Kind::Bool, tr_const!("The card holds the CPU of its station")),
             optional("cpu_name", Kind::Str, tr_const!("CPU identifier of a CPU card, without a period")),
@@ -634,6 +654,9 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(n) = cpu_name {
             c.cpu_name = n.to_string();
         }
+        if let Some(d) = a.str("description") {
+            c.description = d.trim().to_string();
+        }
         for (key, field) in [("cpu", &mut c.cpu), ("bus_coupler", &mut c.bus_coupler), ("power_supply", &mut c.power_supply), ("bus_distributor", &mut c.bus_distributor), ("on_head", &mut c.on_head)] {
             if let Some(v) = a.value(key).and_then(Value::as_bool) {
                 *field = v;
@@ -657,9 +680,7 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 /// `card` is a PLC device (E-10-004): a PLC box of the schematic, a card already configured or a
 /// device with a PLC part, placed or not.
 fn plc_device(prj: &Project, card: &str) -> Result<(), String> {
-    let plc_templates = || openecraft_core::parts::available_functions(prj, None, card).iter().any(|t| matches!(t.kind, FnKind::PlcInput | FnKind::PlcOutput | FnKind::PlcAnalogInput | FnKind::PlcAnalogOutput));
-    let known = prj.plc_cards.get(card).is_some() || openecraft_core::plc::cards(prj).iter().any(|c| c == card) || plc_hw::description_of(prj, card).is_some() || plc_templates();
-    if known { Ok(()) } else { Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("{} is not a PLC device", card))) }
+    if plc_hw::is_plc_device(prj, card) { Ok(()) } else { Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("{} is not a PLC device", card))) }
 }
 
 /// The card `card` of `a`, which has to be a PLC device.

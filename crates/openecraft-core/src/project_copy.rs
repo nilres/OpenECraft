@@ -300,7 +300,7 @@ pub fn write_at(copy: &Project, original: Option<&Original>, scope: Scope, path:
     let folder_archive = from_archive.filter(|_| is_archive_file(&path)).and_then(|bytes| layout::archive_copy(copy, bytes, history, &opts, reports.clone()));
     if let Some(bytes) = folder_archive {
         let bytes = bytes?;
-        std::fs::write(&path, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
+        archive::write_file(&path, &bytes)?;
         return Ok(Written { path, left_out: Vec::new() });
     }
     projects::write_new(&path, copy, &opts, &reports)?;

@@ -157,3 +157,53 @@ fn a_refused_enclosure_drop_leaves_the_panel_as_it_was() {
     no_step(&mut app, |app| drop_enclosure_step(&mut app.session, &mut app.panel_ui, &PartsDb::default(), &number, None).unwrap_err());
     assert_eq!((app.panel_ui.enclosure, app.panel_ui.status.clone()), (enclosure, status));
 }
+
+/// Roadmap F13.4: the editor and the command `place_part` give a device the same rows, the required accessories
+/// among them, in one undo step.
+#[test]
+fn a_placed_part_brings_the_accessories_the_command_line_brings() {
+    let (mut app, number) = app();
+    let mut main = app.parts_db.get(&number).unwrap().clone();
+    main.number = "T.MAIN".into();
+    main.accessories = vec!["T.A".into(), "T.B".into()];
+    main.required_accessories = vec!["T.A".into()];
+    let accessory = |n: &str| parts::Part { number: n.into(), accessory: true, ..Default::default() };
+    app.session.prj.test_edit().parts.extend([main, accessory("T.A"), accessory("T.B")]);
+    app.session.commit(true);
+    let pi = app.session.prj.pages.iter().position(|p| p.is_editable()).expect("a page to draw on");
+    let at = (pi, app.session.prj.pages[pi].id);
+    let name = openecraft_core::structure::page_full_name(&app.session.prj.pages[pi]);
+    let rows = |app: &App, id: u64| {
+        let tag = &app.session.prj.pages[pi].symbols.iter().find(|s| s.id == id).unwrap().tag;
+        let rows = &app.session.prj.devices[tag].parts;
+        rows.iter().map(|r| (r.number.clone(), r.count, r.role, rows.iter().position(|o| o.id == r.accessory_of))).collect::<Vec<_>>()
+    };
+    let id = one_step(&mut app, |app| place(app, at, "T.MAIN").unwrap());
+    let edited = rows(&app, id);
+    assert_eq!(edited.iter().map(|r| r.0.as_str()).collect::<Vec<_>>(), ["T.MAIN", "T.A"]);
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let args = serde_json::json!({ "page": name, "part": "T.MAIN", "x": 200.0, "y": 80.0 });
+    let mut commanded = project(&app);
+    let r = plugins.run(plugins.command("place_part").unwrap(), &mut commanded, args.as_object().unwrap()).unwrap();
+    let tag = r["tag"].as_str().unwrap();
+    let other = &commanded.devices[tag].parts;
+    assert_eq!(other.iter().map(|r| (r.number.clone(), r.count, r.role, other.iter().position(|o| o.id == r.accessory_of))).collect::<Vec<_>>(), edited);
+}
+
+/// Roadmap F13.4: a part from the parts server waits for the accessories it requires, which are asked for once.
+#[test]
+fn a_downloaded_part_is_placed_once_its_accessories_were_asked_for() {
+    let (mut app, number) = app();
+    let mut main = app.parts_db.get(&number).unwrap().clone();
+    (main.number, main.required_accessories) = ("T.MAIN".into(), vec!["T.GONE".into()]);
+    app.parts_db.upsert(main);
+    let pending = PendingDrop { number: "T.MAIN".into(), page: page(&app).1, at: p(120.0, 80.0), asked: Vec::new() };
+    let ctx = egui::Context::default();
+    // The server answered and has no such accessory: the part is placed, the check reports what it lacks.
+    app.pending_drop = Some(PendingDrop { asked: vec!["T.GONE".into()], ..pending.clone() });
+    one_step(&mut app, |app| app.finish_part_drop(&ctx));
+    assert_eq!(app.pending_drop, None);
+    app.pending_drop = Some(pending.clone());
+    no_step(&mut app, |app| app.finish_part_drop(&ctx));
+    assert_eq!(app.pending_drop, Some(PendingDrop { asked: vec!["T.GONE".into()], ..pending }));
+}

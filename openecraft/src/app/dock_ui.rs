@@ -1105,6 +1105,17 @@ impl App {
     pub(super) fn placed(&mut self, ctx: &egui::Context, page_i: usize, id: u64, number: &str) {
         let assigned = assign_placed_part(&mut self.session, &self.parts_db, page_i, id, number);
         self.follow_up_of_placing(ctx, assigned);
+        self.offer_accessories(ctx, page_i, id);
+    }
+
+    /// Tells that accessories fit the parts of the device just placed as symbol `id`, which has its required
+    /// ones; they are chosen in its properties (roadmap F13.4).
+    pub(super) fn offer_accessories(&mut self, ctx: &egui::Context, page_i: usize, id: u64) {
+        let Some(tag) = self.session.prj.pages.get(page_i).and_then(|p| p.symbols.iter().find(|s| s.id == id)).map(|s| s.tag.clone()) else { return };
+        let n = parts::accessory_choices(&self.session.prj, Some(&self.parts_db), &tag).iter().filter(|(p, _)| !p.is_accessory_list()).count();
+        if n > 0 {
+            self.notify(ctx, tr_fmt!("{} placed; {} more accessories fit its parts: choose them in the properties, tab Parts", tag, n));
+        }
     }
 
     /// The part or card link of a placed symbol that could not be written: the symbol stays placed.

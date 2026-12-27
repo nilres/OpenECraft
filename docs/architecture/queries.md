@@ -144,6 +144,7 @@ a, key in b, property ID, old value, new value). Kinds of change are added, dele
   A project or a standard of it keeps schemes of its own (`Project::comparison_schemes`, library kind
   `comparison_scheme`, keyed by the name), set with `set_comparison_scheme`; one named `standard` goes before the
   shipped one.
+  The Compare pane offers these schemes beside pairing by ID; it takes nothing over then, as `compare::take` goes by ID.
 - **What is compared.** The same scheme lists per kind the properties compared and whether added and deleted
   objects of that kind count as changes ([E-19-043](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/19-revisions.md)). It may list project
   settings too: project settings are properties of the project record ([storage.md](storage.md#settings-and-maintenance)),

@@ -39,6 +39,10 @@ async function adminOverview() {
   html += card("Users", [["Users", String(users.length)]].concat(Object.entries(byRole).map(([r, n]) => [r, String(n)])).concat([["Directories", String((s.providers || []).length)]]));
   html += card("Access rights", [["Without sign-in", esc(s.policy.anonymous ? roleTitle(s.policy.anonymous) : t("Sign-in needed to view"))], ["Defined roles", String((s.policy.roles || []).length)], ["Grants", String((s.policy.grants || []).length)]]);
   html += "</div>";
+  const skipped = Object.entries(info.skipped || {});
+  if (skipped.length) html += '<h3 class="section">' + esc(t("Projects not opened")) + '</h3><p class="muted">' + esc(t("The server could not read these projects and left their files as they are.")) + "</p><dl>" + skipped.map(([name, why]) => "<dt>" + esc(name) + "</dt><dd>" + esc(why) + "</dd>").join("") + "</dl>";
+  const notes = Object.entries(info.notes || {});
+  if (notes.length) html += '<h3 class="section">' + esc(t("Notes on saves")) + "</h3><dl>" + notes.map(([name, texts]) => "<dt>" + esc(name) + "</dt>" + texts.map(text => "<dd>" + esc(text) + "</dd>").join("")).join("") + "</dl>";
   html += '<h3 class="section">' + esc(t("Projects in use")) + "</h3>";
   html += open.length ? '<div class="table-wrap"><table class="plain"><thead><tr><th>' + esc(t("Project")) + "</th><th>" + esc(t("In use by")) + "</th></tr></thead><tbody>" +
     open.map(p => '<tr><td><a href="#' + esc(new URLSearchParams({ project: p.name }).toString()) + '">' + esc(p.name) + "</a></td><td>" + esc(p.users.join(", ")) + "</td></tr>").join("") + "</tbody></table></div>"

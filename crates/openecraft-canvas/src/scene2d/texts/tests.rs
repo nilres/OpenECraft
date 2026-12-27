@@ -141,11 +141,11 @@ fn a_pan_lays_out_only_the_texts_that_come_near() {
 #[test]
 fn texts_laid_out_for_a_kept_scene_are_sent() {
     let mut w = Screen::new();
-    let (mut t, gpu) = (Texts::default(), crate::scene2d::gpu::PageGpu::default());
+    let (mut t, gpu, mut card) = (Texts::default(), crate::scene2d::gpu::PageGpu::default(), crate::scene2d::gpu::CardPage::default());
     let mut s = scene(&[(10.0, 5.0, Ink::Text), (3000.0, 5.0, Ink::Text)], None);
     let mut sent = |x: f32| {
         w.frame(|p| show(p, &mut s, &mut t, x, 2.0));
-        gpu.prepare(&mut s).1.bytes
+        gpu.prepare(&mut card, &mut s).unwrap().bytes
     };
     assert!(sent(0.0) > 0);
     assert_eq!(sent(40.0), 0);

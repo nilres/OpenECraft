@@ -47,7 +47,6 @@ Adds a task area to a room: a rectangle at a height where the light is calculate
 Adds a text to a page	Szöveget ad hozzá egy oldalhoz
 Adds all lines of the project texts to the dictionary, optionally removing entries no longer used	A projektszövegek összes sorát hozzáadja a szótárhoz, igény szerint eltávolítva a már nem használt bejegyzéseket
 Adds an accessory to a cable end: gland, EMC gland, connector, strain relief, shield clamp, protective hose, end sleeve, marker	Tartozékot ad egy kábelvéghez: tömszelence, EMC-tömszelence, csatlakozó, húzásmentesítő, árnyékolásbilincs, védőtömlő, kábelvéghüvely, jelölő
-Adds an accessory to a device; it must fit one of the device's parts	Tartozékot ad egy készülékhez; illeszkednie kell a készülék valamelyik cikkéhez
 Adds an air-termination rod on the roofs of a building, joined to its air-termination conductors; the building gets a lightning protection system of class III if it has none	Felfogórudat ad egy épület tetőire, a felfogó vezetőihez kötve; az épület III. osztályú villámvédelmet kap, ha nincs neki
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Földelőt ad egy épülethez: alapföldelőt a legalsó szint alaplemezében a külső falak mentén hálósan, körföldelőt a talajban a falak körül vagy rúdföldelőt; anyaga az anyagjegyzékbe kerül
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Szekrényt ad hozzá: egy rendszerből annak egyik méretében (vagy egyéni méretben), vagy egy szekrényalkatrészből
@@ -412,6 +411,7 @@ Fix the errors	Hibák javítása
 Fixes the errors of the project check one after the other	Egymás után kijavítja a projektellenőrzés hibáit
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Vesszővel elválasztott jelzők: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Lapostetők és szabadföldi mezők: az irány, amerre a modulok néznek, fokban, felülről nézve az óramutató járásával ellentétesen (0: +z felé)
+For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Szimbólumnál: annak a programmal szállított szimbólumnak a kulcsa, amely helyett rajzolódik, pl. coil; mindkettőnek azonos csatlakozási pontok kellenek
 Forgets the manual order of the pins of a plug: they follow their designations	Elfelejti a csatlakozódugó lábainak kézi sorrendjét: a megnevezésük szerint következnek
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Űrlap: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (sorkapocs- és kábeltervek rajzként), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Az eszköznév formátuma, a formátumnyelv kifejezése: letter, n (számláló, önmagában vagy pad(n, width) alakban), page, column és row & jellel összefűzve; alapértelmezés a projekt jelölésformátuma (device_tags), különben letter & n
@@ -934,6 +934,7 @@ One end of the connection, e.g. -K1:13	A kapcsolat egyik vége, pl. -K1:13
 One end, e.g. -K1:A1	Az egyik vég, pl. -K1:A1
 One row per printed label instead of a count	Nyomtatott címkénként egy sor darabszám helyett
 Only a cable duct can be closed or preferred	Csak kábelcsatorna zárható le vagy részesíthető előnyben
+Only a symbol can be copied under another key, that of a shipped symbol: {}	Más kulccsal, egy a programmal szállított szimbóluméval, csak szimbólum másolható: {}
 Only devices on these pages (names separated by commas)	Csak az ezeken az oldalakon lévő készülékek (nevek vesszővel elválasztva)
 Only doors and windows open	Csak ajtók és ablakok nyílnak
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Csak ilyen típusú oldalakhoz: schematic, cover, report, mounting, overview, graphic vagy document
@@ -1010,7 +1011,6 @@ Parameter {} does not go with {}	A(z) {} paraméter nem használható ezzel: {}
 Parameters of the prompt	A prompt paraméterei
 Part lifecycle	Alkatrész életciklusa
 Part number of a luminaire for the ceiling	Mennyezeti lámpatest cikkszáma
-Part number of the accessory	A tartozék cikkszáma
 Part number of the base	Az alaplap cikkszáma
 Part number of the cable	A kábel cikkszáma
 Part number of the carrier (per metre)	A kábeltartó cikkszáma (méterenként)
@@ -1046,7 +1046,6 @@ Places a connection definition point on a wire; the connection takes its number,
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Sarkot helyez el: ott két vezeték derékszögben találkozik, és a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Irányított T-elemet helyez el, ahol három vezeték találkozik: megadja, melyik készülékből indul a kapcsolat két vezetéke (a forrás), és a céljaik sorrendjét a kapcsolási rajz sorrendje helyett
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Irányított kereszteződést helyez el, ahol két vezeték keresztezi egymást: összeköti őket, és vonalának mindkét vége először egyenesen, majd egy keresztágba vezetékeződik
-Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Elhelyez egy alkatrészt egy oldalon: fő funkciójának szimbólumát a csatlakozási pontok jelöléseivel, új készülékként, amelyhez az alkatrész hozzá van rendelve (projektalkatrészek és mintakatalógus)
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Szimbólumot helyez el egy oldalon önálló funkcióként; a place_function egy meglévőt rajzol meg még egyszer. Azonosító nélkül a következő szabad kerül felhasználásra; a segédérintkezők a készülékük következő szabad érintkezőszámait kapják
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Szekrényt (+CAB1), készüléket (-M1) vagy géphelyet (+M1) helyez el a terepi nyomvonalhálózat egy csomópontján
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Szekrénytartozékot (ventilátor, szűrő, kábeltömszelence, lámpa, fogantyú, PE-sín) helyez el egy felületen
@@ -1230,7 +1229,7 @@ Rule libraries of standards and customer rule sets with the limits in effect; en
 Rule number, from 1	Szabály száma, 1-től
 Run the check	Az ellenőrzés futtatása
 Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Lefuttat egy jelentésdefiníciót mentés nélkül: egy fajta objektumai, amelyeket egy szűrő megtart, rendezve, formátumonként egy oszloppal
-Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	A parancsokat egymás után, egyetlen változtatásként futtatja: egy visszavonási lépés, az ellenőrzések, a jelentések és a rajz egyszer, a végén frissülnek. Ha egy parancs sikertelen, a teljes köteg visszavonásra kerül, és a hiba megnevezi a lépést (0-tól számozva). Lépés csak a bővítmények parancsa lehet, a munkamenet eszközei, például az undo, a save_project vagy az add_page nem
+Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Steps are commands of the plugins, add_page and set_project_info (without a logo file), not tools of the session such as undo or save_project	A parancsokat egymás után, egyetlen változtatásként futtatja: egy visszavonási lépés, az ellenőrzések, a jelentések és a rajz egyszer, a végén frissülnek. Ha egy parancs sikertelen, a teljes köteg visszavonásra kerül, és a hiba megnevezi a lépést (0-tól számozva). Lépés a bővítmények parancsai, az add_page és a set_project_info (logófájl nélkül) lehet, a munkamenet eszközei, például az undo vagy a save_project nem
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	Az oldalak SVG, HTML, PDF, DXF és DWG formátumban, gyártási és PLC-listák, kábelköteg- és PLC-cserefájlok, a szekrényelrendezés 3D-ben és a fordítási szótár
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Hozzáadandó vagy lecserélendő biztonsági funkció (név szerint): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
 Safety functions (ISO 13849-1) with the performance level reached; adds, replaces or removes one	Biztonsági funkciók (ISO 13849-1) az elért teljesítményszinttel; hozzáad, lecserél vagy eltávolít egyet
@@ -1445,7 +1444,6 @@ The cable has an overall shield	A kábel teljes árnyékolással rendelkezik
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Az áramkörök szimulálva: nyomógombok, relék, jelzőlámpák és motorok feszültségeikkel és áramaikkal, forgatókönyvek elvárásokkal
 The classes may overlap (no collision)	Az osztályok átfedhetik egymást (nincs ütközés)
 The clocks run in the time zone of the longitude of the plot again	Az órák ismét a telek hosszúságának időzónájában járnak
-The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	A parancsok sorrendben: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The configuration (JSON)	A konfiguráció (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	A(z) {} szimbólum csatlakozási pontjai ({}) nem egyeznek a(z) {} alkatrész egyik funkciójáéval sem ({})
 The copies would leave the page	A másolatok kikerülnének az oldalról
@@ -1517,6 +1515,8 @@ The standard {} has no {} {}	A(z) {} szabványban nincs {} {}
 The standard {} is not in the list of {}: {}	A(z) {} szabvány nincs a(z) {} listájában: {}
 The standard; empty takes the pin back	A szabvány; üres esetén megszűnik a rögzítés
 The straight line of a crossing: vertical or horizontal (default vertical)	A kereszteződés egyenes vonala: vertical vagy horizontal (alapértelmezés vertical)
+The symbol {} is used by the pages {}: after this change no standard of the project would have it	A(z) {} szimbólumot a(z) {} oldalak használják: e módosítás után a projekt egyik szabványában sem lenne meg
+The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	A(z) {} szimbólum a(z) {} szabványban a programmal érkezik: másolja a projektbe (copy_symbol_to_project), módosítsa a másolatot, és másolja azt a szabványba ezzel: as = {}
 The text height must be at least 0.5 mm	A szövegmagasságnak legalább 0,5 mm-nek kell lennie
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	A nézet egyes beviteleibe írt szöveg a bevitel neve szerint, pl. {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	A mozgás ideje 0,01 és 3600 s között legyen

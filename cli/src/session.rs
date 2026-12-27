@@ -605,7 +605,10 @@ impl Session {
         let (conv, is_archive) = if is_split_index(&file) {
             let store = FolderStore::open(&file)?;
             let Loaded { project, conversion: conv, .. } = store.load()?;
-            self.replace_tracked(project, Some(file.clone()), store.into_seen());
+            let seen = store.into_seen();
+            let notes = seen.as_ref().map(|seen| seen.notes().to_vec()).unwrap_or_default();
+            self.replace_tracked(project, Some(file.clone()), seen);
+            self.warnings.extend(notes);
             self.own_project();
             (conv, false)
         } else if layout::is_manifest(&file) {
@@ -634,6 +637,7 @@ impl Session {
             (conv, false)
         } else {
             let (prj, conv, is_archive) = read_project(&file)?;
+            self.warnings.extend(openecraft_core::archive::copies_note(&file));
             // Saving writes a project file, not the archive.
             self.replace(prj, (!is_archive).then(|| file.clone()));
             if is_archive {
@@ -1019,7 +1023,7 @@ impl Session {
             if let Ok(bytes) = std::fs::read(&path) {
                 archive::refuse_newer_file(&bytes)?;
             }
-            std::fs::write(&path, prj.checked_json()?).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
+            openecraft_core::fsys::save_file(&path, prj.checked_json()?.as_bytes()).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
             self.written(synced);
             self.take_drawings(None);
             self.path = Some(path.clone());
@@ -1028,6 +1032,7 @@ impl Session {
             return Ok(path);
         }
         let saved = FolderStore::save_to(&path, prj, &mut self.tracked)?;
+        self.warnings.extend(self.tracked.iter().flat_map(|seen| seen.notes().to_vec()));
         // Another program changed files of the folder meanwhile (git): they were
         // kept and are taken over into the project and its undo steps, which
         // must not take back the changes of others. Read before the ids are a step: a failure records none.

@@ -436,11 +436,26 @@ fn shipped_variant(standards: Option<&SymbolStandards>, key: &str) -> Option<Sym
     Some(SymbolRef::User(drawn))
 }
 
-/// The symbol a placed key names as its library has it, with its inputs and conditions: a user
-/// symbol of `prj`, or a shipped one with inputs as the project's standards draw it.
+/// The symbol of the project `prj` that the placed key `key` draws as: one of General or one the project holds for a
+/// standard, also in place of a shipped symbol; `None` for a shipped one.
+pub fn project_symbol<'a>(prj: &'a Project, key: &str) -> Option<&'a UserSymbol> {
+    let key = library_key(key);
+    if key.starts_with(PREFIX) {
+        return prj.resolve_with("symbol", key, |s| s.symbol.iter().find(|u| u.key == key));
+    }
+    if prj.standards.libraries.values().all(|l| l.symbol.is_empty()) {
+        return None;
+    }
+    let table = prj.symbol_table();
+    let (standard, _) = table.standards.as_deref()?.own_standard(key, false)?;
+    prj.standards.libraries.get(standard)?.symbol.iter().find(|u| u.key == key)
+}
+
+/// The symbol a placed key names as its library has it, with its inputs and conditions: one of
+/// the project ([`project_symbol`]), or a shipped one with inputs as the project's standards draw it.
 pub fn library_symbol<'a>(prj: &'a Project, key: &str) -> Option<&'a UserSymbol> {
     let key = library_key(key);
-    prj.symbols.iter().find(|u| u.key == key).or_else(|| {
+    project_symbol(prj, key).or_else(|| {
         if !symbols::has_inputs(symbols::alias(key).map_or(key, |(_, key)| key)) {
             return None;
         }
@@ -485,15 +500,32 @@ impl SymbolCache {
 
 /// A project's list of standards for symbols and its pins of symbols (roadmap 3.32): a key
 /// resolves from the standard it is pinned to, else from the first standard of the list
-/// with a drawing of it, else as without a list ([`symbols::builtin`]). The standards other
-/// than General are the shipped ones ([`symbols::drawing`]); an alias draws as its
-/// standard, whatever the list ([`symbols::alias`]).
-#[derive(Clone, Debug, Default, PartialEq)]
+/// with a drawing of it, else as without a list ([`symbols::builtin`]). A standard draws with
+/// the symbols the project holds for it, then with the shipped ones of its name
+/// ([`symbols::drawing`]); an alias draws as its standard, whatever the list ([`symbols::alias`]).
+#[derive(Clone, Default)]
 pub struct SymbolStandards {
     /// The list of symbols, General last ([`Standards::list`]).
     pub list: Vec<String>,
     /// The pins of symbols to a standard of the list, by key.
     pub pins: std::collections::BTreeMap<String, String>,
+    /// The standards of the list the project holds symbols for, with their definitions.
+    own: Vec<Own>,
+}
+
+/// The symbols the project holds for one standard other than General.
+#[derive(Clone)]
+struct Own {
+    standard: String,
+    defs: Defs,
+    made: Arc<Made>,
+}
+
+impl Own {
+    fn of(standard: &str, list: &crate::model::symlib::SymbolList) -> Own {
+        let defs = list.iter().rev().map(|u| (u.key.clone(), Arc::new(to_def(u)))).collect();
+        Own { standard: standard.into(), defs: Arc::new(defs), made: Arc::new(Made { list: list.clone(), ..Made::default() }) }
+    }
 }
 
 impl SymbolStandards {
@@ -516,15 +548,62 @@ impl SymbolStandards {
     pub fn of(standards: &Standards) -> SymbolStandards {
         let list: Vec<String> = Self::listed(standards).map(str::to_string).collect();
         let pins = Self::pins_of(standards, &list).map(|(k, s)| (k.clone(), s.clone())).collect();
-        SymbolStandards { list, pins }
+        let own = Self::held(standards, &list).map(|(s, symbols)| Own::of(s, symbols)).collect();
+        SymbolStandards { list, pins, own }
+    }
+
+    /// The symbols `standards` hold for the standards of `list`, in its order.
+    fn held<'a>(standards: &'a Standards, list: &'a [String]) -> impl Iterator<Item = (&'a str, &'a crate::model::symlib::SymbolList)> {
+        let of = |s: &'a String| standards.libraries.get(s).map(|l| (s.as_str(), &l.symbol));
+        list.iter().filter(|s| *s != GENERAL).filter_map(of).filter(|(_, symbols)| !symbols.is_empty())
+    }
+
+    /// The standard whose symbol of the project the key `key` (without scale and values) draws as and whether it is
+    /// pinned there; `None` when a shipped symbol or General's own is drawn. `in_general`: General has the key.
+    fn own(&self, key: &str, in_general: bool) -> Option<(&Own, bool)> {
+        if self.own.is_empty() || symbols::alias(key).is_some() {
+            return None;
+        }
+        let has = |s: &str| self.own.iter().find(|o| o.standard == s && o.defs.contains_key(key));
+        if let Some(pin) = self.pins.get(key) {
+            if let Some(own) = has(pin) {
+                return Some((own, true));
+            }
+            if symbols::drawing(pin, key).is_some() || (pin == GENERAL && in_general) {
+                return None;
+            }
+        }
+        for s in &self.list {
+            if let Some(own) = has(s) {
+                return Some((own, false));
+            }
+            if symbols::drawing(s, key).is_some() {
+                return None;
+            }
+        }
+        None
+    }
+
+    /// The standard whose symbol of the project the shipped or user key `key` draws as ([`SymbolStandards::own`]).
+    pub fn own_standard(&self, key: &str, in_general: bool) -> Option<(&str, bool)> {
+        self.own(library_key(key), in_general).map(|(own, pinned)| (own.standard.as_str(), pinned))
+    }
+
+    /// Whether both resolve every symbol alike: the same list, pins and symbols of the project.
+    pub fn same(&self, other: &Self) -> bool {
+        let own = |s: &Own, o: &Own| s.standard == o.standard && s.made.list.same_snapshot(&o.made.list);
+        self.list == other.list && self.pins == other.pins && self.own.len() == other.own.len() && self.own.iter().zip(&other.own).all(|(s, o)| own(s, o))
     }
 
     fn is_of(&self, standards: &Standards) -> bool {
         self.list.iter().map(String::as_str).eq(Self::listed(standards)) && self.pins.iter().eq(Self::pins_of(standards, &self.list))
+            && self.own.iter().map(|o| o.standard.as_str()).eq(Self::held(standards, &self.list).map(|(s, _)| s))
+            && self.own.iter().zip(Self::held(standards, &self.list)).all(|(o, (_, symbols))| o.made.list.same_snapshot(symbols))
     }
 
     /// The standard the shipped symbol `key` resolves from, its drawing and whether it is
-    /// pinned there; `None` for a key no standard of the list draws (and for a user symbol).
+    /// pinned there; `None` for a key no standard of the list draws (and for a user symbol). A symbol the project holds
+    /// for a standard is asked for before ([`SymbolStandards::own_standard`]).
     pub fn resolve(&self, key: &str) -> Option<(&'static str, &'static SymbolDef, bool)> {
         if let Some((standard, _)) = symbols::alias(key) {
             return symbols::builtin(key).map(|d| (standard, d, true));
@@ -537,7 +616,8 @@ impl SymbolStandards {
 }
 
 /// The standard the shipped symbol `key` resolves from with the list `standards` (`None`:
-/// without a list), whether it is pinned there and its drawing.
+/// without a list), whether it is pinned there and its drawing. A symbol the project holds for a standard is asked for
+/// before ([`SymbolStandards::own_standard`]).
 pub fn resolve(standards: Option<&SymbolStandards>, key: &str) -> Option<(&'static str, &'static SymbolDef, bool)> {
     if key.starts_with(PREFIX) {
         return None;
@@ -581,6 +661,12 @@ impl Symbols {
     }
 
     pub fn get(&self, key: &str) -> Option<SymbolRef> {
+        if let Some(standards) = self.standards.as_deref().filter(|s| !s.own.is_empty()) {
+            let library = library_key(key);
+            if let Some((own, _)) = standards.own(library, self.user.as_ref().is_some_and(|u| u.contains_key(library))) {
+                return made_of(&own.defs, &own.made, key);
+            }
+        }
         if let Some(d) = self.standards.as_deref().and_then(|s| s.resolve(key)) {
             return Some(SymbolRef::Builtin(d.1));
         }
@@ -590,25 +676,108 @@ impl Symbols {
         if !key.starts_with(PREFIX) {
             return shipped_variant(self.standards.as_deref(), key);
         }
-        let user = self.user.as_ref()?;
-        if let Some(d) = user.get(key) {
-            return Some(SymbolRef::User(d.clone()));
-        }
-        let (base, factor) = scale_of(key);
-        let def = match user.get(base) {
-            Some(d) => d.clone(),
-            None => self.made.variant(base)?,
-        };
-        if base == key {
-            return Some(SymbolRef::User(def));
-        }
-        let mut scaled = self.made.scaled.lock().unwrap_or_else(|e| e.into_inner());
-        if scaled.len() >= MAX_SCALED && !scaled.contains_key(key) {
-            scaled.clear();
-        }
-        let d = scaled.entry(key.to_string()).or_insert_with(|| Arc::new(scale_def(&def, factor, key)));
-        Some(SymbolRef::User(d.clone()))
+        made_of(self.user.as_ref()?, &self.made, key)
     }
+}
+
+/// The symbol `key` of the definitions `defs`, with its values and at its scale (kept in `made`).
+fn made_of(defs: &Defs, made: &Made, key: &str) -> Option<SymbolRef> {
+    if let Some(d) = defs.get(key) {
+        return Some(SymbolRef::User(d.clone()));
+    }
+    let (base, factor) = scale_of(key);
+    let def = match defs.get(base) {
+        Some(d) => d.clone(),
+        None => made.variant(base)?,
+    };
+    if base == key {
+        return Some(SymbolRef::User(def));
+    }
+    let mut scaled = made.scaled.lock().unwrap_or_else(|e| e.into_inner());
+    if scaled.len() >= MAX_SCALED && !scaled.contains_key(key) {
+        scaled.clear();
+    }
+    let d = scaled.entry(key.to_string()).or_insert_with(|| Arc::new(scale_def(&def, factor, key)));
+    Some(SymbolRef::User(d.clone()))
+}
+
+/// What of a symbol the project holds for a standard in place of a shipped one differs beside its drawing: the nets of the
+/// pages that place it depend on it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct OtherThanShipped {
+    pub key: String,
+    pub standard: String,
+    /// Other connection points, by designation, position or order: a placed symbol keeps its designations by their order.
+    pub points: bool,
+    /// Another function ([`Func`]).
+    pub function: bool,
+    /// Other bridges, internal points, fluid ports or directions at the same points.
+    pub connections: bool,
+}
+
+/// The symbols of the standards that are drawn in place of a shipped one and differ from it in more than the drawing.
+pub fn other_than_shipped(prj: &Project) -> Vec<OtherThanShipped> {
+    let keys: BTreeSet<&str> = prj.standards.libraries.values().flat_map(|l| l.symbol.iter()).map(|u| u.key.as_str()).filter(|k| !k.is_empty() && !k.starts_with(PREFIX)).collect();
+    if keys.is_empty() {
+        return Vec::new();
+    }
+    let mut standards = prj.standards.of_symbols();
+    standards.libraries.clear();
+    let plain = Project { standards, ..Default::default() };
+    let (table, shipped) = (prj.symbol_table(), plain.symbol_table());
+    let point = |d: &SymbolDef, i: usize| d.pins.get(i).map(|p| (p.label.to_string(), (p.pos.x * 100.0).round() as i64, (p.pos.y * 100.0).round() as i64));
+    let points = |d: &SymbolDef| -> Vec<_> { (0..d.pins.len()).filter_map(|i| point(d, i)).collect() };
+    let joined = |d: &SymbolDef| {
+        let bridges: BTreeSet<_> = d.bridges.iter().map(|&(a, b)| (point(d, a), point(d, b))).map(|(a, b)| if a <= b { (a, b) } else { (b, a) }).collect();
+        let internal: BTreeSet<_> = (0..d.pins.len()).filter(|&i| d.pins[i].internal).map(|i| point(d, i)).collect();
+        let ports: BTreeSet<_> = d.fluid_ports.iter().map(|(&i, kind)| (point(d, i), *kind)).collect();
+        // The directions a junction joins and the sides a wire may come from decide which ends meet.
+        let directions: BTreeSet<_> = d.pin_directions.iter().filter(|(_, mask)| **mask != 15).map(|(&i, mask)| (point(d, i), *mask)).collect();
+        (bridges, internal, ports, d.directed_junction, directions)
+    };
+    keys.into_iter()
+        .filter_map(|key| {
+            let (standard, _) = table.standards.as_deref()?.own_standard(key, false)?;
+            let (own, of) = (table.get(key)?, shipped.get(key)?);
+            let other_points = own.pins.len() != of.pins.len() || points(&own) != points(&of);
+            let connections = !other_points && joined(&own) != joined(&of);
+            Some(OtherThanShipped { key: key.to_string(), standard: standard.to_string(), points: other_points, function: own.func != of.func, connections })
+        })
+        .filter(|d| d.points || d.function || d.connections)
+        .collect()
+}
+
+/// Refuses a change of the standards from `before` to `after` in which a symbol the project holds for a standard takes
+/// the place of one with other connection points, or gives it back: wires end at the points of a placed symbol, which
+/// have to stay. The points are compared by designation and position, and by their order, by which a placed symbol keeps
+/// its designations; the first symbol is named with those that differ.
+pub fn refuse_other_points(before: &Project, after: &Project) -> Result<(), String> {
+    let held = |prj: &Project| -> BTreeSet<String> { prj.standards.libraries.values().flat_map(|l| l.symbol.iter()).map(|u| u.key.clone()).collect() };
+    let mut keys = held(before);
+    keys.append(&mut held(after));
+    if keys.is_empty() {
+        return Ok(());
+    }
+    let (was, is) = (before.symbol_table(), after.symbol_table());
+    for key in keys.iter().filter(|k| !k.is_empty()) {
+        let (Some(old), Some(new)) = (was.get(key), is.get(key)) else { continue };
+        let points = |d: &SymbolDef| -> Vec<(String, P)> { d.pins.iter().map(|p| (p.label.to_string(), p.pos)).collect() };
+        let (old, new) = (points(&old), points(&new));
+        let missing = |from: &[(String, P)], of: &[(String, P)]| -> Vec<String> {
+            from.iter().filter(|(label, at)| !of.iter().any(|(l, p)| l == label && (p.x - at.x).abs() < 0.01 && (p.y - at.y).abs() < 0.01)).map(|(label, at)| format!("{label} ({}, {})", at.x, at.y)).collect()
+        };
+        let (gone, added) = (missing(&old, &new), missing(&new, &old));
+        if !gone.is_empty() || !added.is_empty() || old.len() != new.len() {
+            let list = |points: Vec<String>| if points.is_empty() { "-".to_string() } else { points.join(", ") };
+            return Err(tr_fmt!("The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions", key, list(gone), list(added)));
+        }
+        let moved = old.iter().zip(&new).any(|((l, p), (label, at))| l != label || (p.x - at.x).abs() >= 0.01 || (p.y - at.y).abs() >= 0.01);
+        if moved {
+            let order = |points: &[(String, P)]| points.iter().map(|(label, at)| format!("{label} ({}, {})", at.x, at.y)).collect::<Vec<_>>().join(", ");
+            return Err(tr_fmt!("The symbol {} would have its connection points in another order than the one it replaces: {} instead of {}. Give both the same order", key, order(&new), order(&old)));
+        }
+    }
+    Ok(())
 }
 
 impl PartialEq for SymbolCache {

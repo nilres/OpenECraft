@@ -724,6 +724,7 @@ fn targets(prj: &Project, nl: &Netlist, net: Option<usize>, exclude: (usize, usi
 /// `open`: terminal sides apart.
 pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row> {
     let data = prj.strips.get(strip).cloned().unwrap_or_default();
+    let external_below = data.external_below;
     let numbers = jumper_numbers(prj, strip);
     let mut out = Vec::new();
     let mut max = 0u32;
@@ -743,8 +744,8 @@ pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row
             level: t.level,
             label: t.label.clone(),
             jumper: numbers.get(&t.key).copied().unwrap_or(0),
-            external: side(false),
-            internal: side(true),
+            external: side(external_below),
+            internal: side(!external_below),
             potential: nl.pin_net.get(&(s.id, 0)).map(|&n| crate::potentials::name_at(prj, nl, n)).unwrap_or_default(),
             location: crate::frame::reference(prj, t.page, s.pos),
             function_text: crate::text::function_text(prj, t.page, s).replace('\n', " "),

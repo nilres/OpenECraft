@@ -153,3 +153,34 @@ fn a_scheme_that_cannot_hold_is_refused() {
     unknown.kinds[0].properties.push("page.nothing_like_it".into());
     assert!(refused(unknown).contains("page.nothing_like_it"));
 }
+
+#[test]
+fn a_comparison_by_steps_gives_the_same_and_can_be_ended() {
+    let (a, b) = (copy(3), copy(7));
+    let whole = matched(&a, &b, &ComparisonScheme::standard()).unwrap();
+    let (mut kinds, mut found) = (Vec::new(), Vec::new());
+    let rest = matched_by_steps(&a, &b, &ComparisonScheme::standard(), |kind, changes| {
+        kinds.push(kind);
+        found.append(changes);
+        true
+    })
+    .unwrap();
+    found.extend(rest.changes);
+    assert_eq!((found, rest.ambiguous, rest.paired), (whole.changes, whole.ambiguous, whole.paired));
+    assert_eq!(kinds, ["Page", "Device", "Symbol", "Cable", "Part", "Settings"]);
+    let ended = matched_by_steps(&a, &b, &ComparisonScheme::standard(), |kind, _| kind == "Page").unwrap();
+    assert_eq!(ended.paired, [("Page", a.pages.len())]);
+}
+
+#[test]
+fn the_schemes_are_those_a_name_finds() {
+    let mut prj = Project::default();
+    let names = |prj: &Project| schemes(prj).into_iter().map(|s| s.name).collect::<Vec<_>>();
+    assert_eq!(names(&prj), [STANDARD]);
+    prj.comparison_schemes.push(ComparisonScheme { name: "Pages".into(), ..scheme() });
+    assert_eq!(names(&prj), [STANDARD, "Pages"]);
+    // One of the project takes the place of the shipped one.
+    prj.comparison_schemes.push(scheme());
+    assert_eq!(names(&prj), ["Pages", STANDARD]);
+    assert!(schemes(&prj).iter().all(|s| super::scheme(&prj, &s.name).as_ref() == Some(s)));
+}

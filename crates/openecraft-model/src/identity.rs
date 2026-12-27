@@ -614,6 +614,12 @@ impl Project {
         self.bind_devices();
     }
 
+    /// Whether [`Project::settle_device_refs`] changes nothing on the pages with an id in `ids`.
+    pub(crate) fn pages_settled(&self, ids: &std::collections::HashSet<u64>) -> bool {
+        let cables = Cables::of(&self.cables);
+        self.pages.iter().filter(|pg| ids.contains(&pg.id)).all(|pg| page_settled(pg, &self.names, &cables))
+    }
+
     /// Names what a file named by id (the store form of roadmap 2.2b PR 5) by the tags of the ids:
     /// the rows of the four device tables and every holder ([`Project::refresh_device_tags`]). An id
     /// of `rowless` stands for the device or cable of its tag; a device without a row gets its id back.

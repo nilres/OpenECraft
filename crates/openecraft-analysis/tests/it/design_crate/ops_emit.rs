@@ -1,24 +1,10 @@
-#![allow(unused_imports)]
 use std::collections::BTreeSet;
-use openecraft_core::ops::emit::*;
 // uses of the parents
 use openecraft_core::ops::*;
-use openecraft_i18n::{tr, tr_const, tr_fmt};
-use openecraft_core::geom::{on_segment_interior, P, R, GRID};
 use openecraft_core::model::*;
-use openecraft_core::model::released::Refusal;
-use openecraft_core::model::structure::Aspect;
-use openecraft_core::sections;
-use openecraft_core::symlib::Symbols;
-use openecraft_core::symbols::{ContactKind, Func, PinKind, SymbolDef};
-use std::collections::BTreeMap;
-use std::collections::HashMap;
-use openecraft_core::model::ops::Clip;
-use openecraft_core::ops::emit::{delete_ops, emit, move_ops, paste_ops, place_symbol_ops, rotate_ops};
+use openecraft_core::ops::emit::{delete_ops, move_ops, paste_ops, place_symbol_ops, rotate_ops};
 // uses of the module
-use openecraft_core::ops::*;
-
-use openecraft_core::engine::{copy_objects, diff, page_ops, Op};
+use openecraft_core::engine::Op;
 use openecraft_core::engine::TypedOp;
 use openecraft_core::geom::p;
 use openecraft_core::testkit::Kit;

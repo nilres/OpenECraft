@@ -9,6 +9,8 @@ A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD
 A short title for the problem (optional)	Rövid cím a problémához (nem kötelező)
 Accessories of this part	A cikk tartozékai
 Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	A tartozékok csak azokkal a cikkekkel működnek, amelyekhez illeszkednek. A cikk felsorolja a tartozékait, a tartozék azokat a cikkeket, amelyekhez illeszkedik; elég az egyik oldal.
+Accessory list: {}	Tartozéklista: {}
+Accessory lists	Tartozéklisták
 Accessory, mounted: {}	Tartozék, szerelés: {}
 Add connection point	Csatlakozási pont hozzáadása
 Add cutout	Kivágás hozzáadása
@@ -19,6 +21,7 @@ Add to the parts database	Felvétel az alkatrész-adatbázisba
 Adds the macros of the file to the macro library	Hozzáadja a fájl makróit a makrókönyvtárhoz
 All parts are up to date	Minden alkatrész naprakész
 Already in the parts database	Már szerepel az alkatrész-adatbázisban
+An accessory cannot have accessories of its own.	Egy tartozéknak nem lehet saját tartozéka.
 Apply {} updates	{} frissítés alkalmazása
 Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	A szekrény eszközöktől (elhelyezés) vagy kivágásoktól és furatoktól (kivágás) mentes területei; hely és méret a felület koordinátáiban, ahogy elemeinél.
 Check the parts database for updates	Az alkatrész-adatbázis frissítéseinek keresése
@@ -71,6 +74,7 @@ Import SVG…	SVG importálása…
 Import its model…	Modelljének importálása…
 In the door in front of the part when it is mounted on the mounting plate	Az ajtóban a cikk előtt, ha a szerelőlapra van szerelve
 In the door, when they differ from the cutouts	Az ajtóban, ha eltérnek a kivágásoktól
+Insert the list complete	A teljes lista beszúrása
 Internal values of the EPLAN part exchange (0: undefined)	Az EPLAN-alkatrészcsere belső értékei (0: nem definiált)
 Isometric view, everything shown	Izometrikus nézet, minden látható
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Csak az Ön által megadott alkatrészszerverhez csatlakozik, amely megkapja az Ön kéréseit, bejelentkezését és az Ön által mentett alkatrészeket. Üzemeltetőjének saját adatvédelmi tájékoztatója van.

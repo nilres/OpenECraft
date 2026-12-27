@@ -48,14 +48,18 @@ pasos siguientes se pueden probar en él.
   usa, `library` con un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página, capa, formulario de informe, conjunto de reglas, esquema de marcado y definición de informe, y uno para la tabla de estilos de trazado y otro para el diccionario, en
   `library/general/<kind>/`). Después, una carpeta de proyecto se guarda con cada cambio, también al deshacer y rehacer: ya no hay nada que guardar, y *Archivo › Guardar como…* escribe una
   carpeta nueva. Esa carpeta es un proyecto propio con un nuevo ID de proyecto. Una carpeta copiada a mano (en el gestor de archivos) conserva el ID de su original: si se abre mientras el original sigue donde este ordenador lo abrió por última vez, el editor pregunta si la copia recibe un nuevo ID de proyecto (*Dar nuevo ID*) o lo conserva (*Conservar*, para una copia que ha de continuar como el mismo proyecto); *Archivo › Información del proyecto › Nuevo ID de proyecto* da uno más tarde. Por una carpeta movida no se pregunta, ni por ninguna carpeta dentro de un árbol de trabajo de git, donde una copia no se distingue de un clon. La carpeta que este ordenador abrió primero cuenta como el original. *Archivar proyecto…* (`.oecz`) empaqueta la carpeta, con sus archivos
-  `library`, en un solo archivo para enviar. Límites: un guardado escribe varios archivos
-  uno tras otro y aún no está registrado en un diario entre ellos, de modo que un fallo
-  en mitad del guardado puede dejar una mezcla de archivos antiguos y nuevos; conserve
+  `library`, en un solo archivo para enviar. Un guardado sobre una carpeta existente es un
+  solo paso: tras un fallo o un corte de corriente a mitad, la carpeta está como antes, o la
+  siguiente apertura termina el guardado. Aun así, conserve
   una copia o use git. Antes del primer cambio de un día la carpeta guarda una copia de
   seguridad de sus archivos de proyecto, `backup.oecz` (se abre como cualquier archivo
   comprimido; la hecha por otra versión se guarda siete días). Las versiones publicadas (compiladas con un ID de compilación, `OPENECRAFT_BUILD_ID`) guardan también el proyecto leído en `.cache/` (un archivo por usuario) al abrir una carpeta para editarla y al escribirla entera (`save_project` de la línea de comandos, una conversión en el sitio), para que la siguiente apertura de una carpeta sin cambios desde entonces sea más rápida. El editor lo guarda junto a su ventana, de modo que ni la apertura ni un cambio lo esperan: tras los cambios escritos en la carpeta como mucho una vez por minuto y al cerrarse, siempre el proyecto tal como lo contienen los archivos, nunca un cambio aún no escrito; también lee una carpeta junto a su ventana. La primera apertura tras un git checkout o pull, o tras cambios que el editor no guardó, solo lee los archivos cambiados desde entonces (todos los archivos salvo las páginas cuando cambió uno de los demás) y los guarda de nuevo. La apertura de un formato anterior y una herramienta que solo lee una carpeta (la gestión de proyectos, `show_file`, `find_device`, un proyecto leído de una carpeta para una comparación, una plantilla de proyecto o un subproyecto, una conversión a otro archivo) no guardan nada; una exportación trabaja sobre el proyecto abierto, cuya apertura guarda uno. Los archivos de caché de otros usuarios que no se han escrito en 30 días se eliminan. Esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad. Una carpeta en la que una
   fusión de git dejó un archivo con las dos versiones, o un archivo que no es JSON
-  válido, no se abre: el mensaje nombra el archivo y la fecha de la copia. Si hay
+  válido, no se abre: el mensaje nombra el archivo y la fecha de la copia. Si esa copia y el
+  historial permiten reparar la carpeta, el editor muestra después cada archivo dañado y
+  qué será de él; *Reparar la carpeta del proyecto* copia junto a la carpeta los archivos
+  que cambia, los repara y abre el proyecto, *Cancelar* no cambia nada. Una carpeta que
+  otro programa tiene abierta no se repara hasta que se cierre allí. Si hay
   archivos cambiados desde la última escritura de la aplicación (una fusión, un pull) y
   los datos del proyecto tienen errores, la apertura avisa; *Proyectos › Verificación ›
   Verificar proyecto* los muestra y los repara. La versión web conserva su archivo único.

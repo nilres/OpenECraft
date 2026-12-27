@@ -131,3 +131,29 @@ fn a_driver_that_draws_the_window_shifted_gets_the_frame_of_the_system() {
     assert_eq!(app.graphics.as_deref(), Some("none"));
     assert!(!app.driver_frame);
 }
+
+#[test]
+fn the_setting_stored_for_the_3d_view_governs_the_pages_of_every_editor() {
+    use std::ffi::{c_char, c_void};
+    extern "system" fn get_string(_: u32) -> *const c_char {
+        c"3.3.0".as_ptr()
+    }
+    extern "system" fn nothing() -> usize {
+        0
+    }
+    // SAFETY: a context nothing is drawn with: only its version is read, all else does nothing.
+    let gl = std::sync::Arc::new(unsafe { glow::Context::from_loader_function(|name| if name == "glGetString" { get_string as *const c_void } else { nothing as *const c_void }) });
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+    app.open_project_window(Project::new_default(), None);
+    let mut drawn = |stored: &str, gl| {
+        app.shell = serde_json::from_str(stored).unwrap();
+        app.follow_graphics_card(gl);
+        let on = app.editor.gpu_pages;
+        assert_eq!((app.panel_ui.gpu_3d, app.lighting.view.gpu_3d, app.parked[0].editor.gpu_pages), (on, on, on));
+        on
+    };
+    assert!(drawn("{}", Some(&gl)), "on without a choice");
+    assert!(!drawn(r#"{"gpu_3d":false}"#, Some(&gl)), "switched off for the 3D view before");
+    assert!(drawn(r#"{"gpu_3d":true}"#, Some(&gl)));
+    assert!(!drawn("{}", None), "no OpenGL");
+}

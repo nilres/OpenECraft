@@ -29,7 +29,7 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
   `Standards::ids`) holds plot frames, title blocks, report forms,
   report schemes (key `<report>/<name>`), report definitions, 3D macros, page templates, the plot style table, global
   replacement tables, labeling schemes, import schemes, export profiles, numbering schemes, property arrangements, check
-  schemes, revision styles and the numbering schemes of the revision index
+  schemes, revision styles, the numbering schemes of the revision index and symbols
   (`standards::HELD`, made with `Library` and `Shelf` from the one table `held_kinds!`): every path reads them through `Project::resolve_with` and `Project::resolved_items`
   (`openecraft_model::model::standards`), the pinned standard while it is in the kind's list and has the key,
   else the first of the kind's list that has it, General last, and an edit of General's item a standard
@@ -43,9 +43,14 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
   The last four kinds are referred to by library ID: `Project::key_of_id` turns the ID of an item of any standard into its
   key, which is resolved, and `Project::id_of_key` gives a reference General's ID while General has the item, so that it
   outlives a standard taken off the list. When a command of the standards or a sync takes the item away, a reference to it
-  gets the ID of the item its key is found as then (`follow` in the plugin `standards`), and a rename keeps the ID. The check settings are read with the scheme that applies (`Project::checks`) and
+  gets the ID of the item its key is found as then (`follow` in the plugin `standards`), and a rename keeps the ID. One that no
+  standard finds any more, as after a file deleted by hand, is reported by the check `standards` (`lost_choices` in `checks.rs`). The check settings are read with the scheme that applies (`Project::checks`) and
   changed through `Project::check_settings_mut`, which refuses a scheme of another standard. The texts an arrangement
-  places are kept at the symbols, so the commands of the standards place them again (`props::reapply`).
+  places are kept at the symbols, so the commands of the standards place them again (`props::reapply`). The merge of a branch does both, too
+  (`props::settle_choices`); released pages and a merge of the files by git keep what they have, and the check
+  names the arrangements that place other texts than their symbols show on pages that can change (`props::placed_otherwise`). Deleting General's item
+  with its own command also takes the choice of it and its pin to General away, even when another standard has an item of
+  that name; `remove_library_item` moves the choice to that item instead.
   A pin holds for every use of its key, not yet per placed object. A change of the list or a removal from a
   standard that would leave a page without the plot frame, title block, report scheme or report definition it
   uses is refused, naming the pages; the commands answer with the items that change, their pages, which of these are
@@ -212,9 +217,16 @@ Public descriptions only; the exact content of each is **not confirmed**.
   described above, is built for plot frames, 3D macros, page templates and the plot style table
   (`crates/openecraft-model/src/model/standards.rs`) and for symbols: a placed key resolves through the project's
   list for symbols, the pinned standard first, and without a drawing in the list as without a list (`iec`, `nfpa`,
-  `ch`, `general`), so a list of `nfpa` alone still finds every IEC symbol and the check `standards` names it. The
-  standards other than General that draw symbols are those shipped with the program; a project's standard holds no
-  symbols of its own yet. GB, GOST and JIS draw like IEC; their device letters are the letter-code schemes
+  `ch`, `general`), so a list of `nfpa` alone still finds every IEC symbol and the check `standards` names it. A
+  project's standard holds symbols of its own under `user:` keys or in place of shipped ones, and is asked before the
+  shipped standard of its name (`SymbolStandards::own_standard`); their definitions are kept with the list until it
+  or a symbol changes. One with other connection points than the symbol it replaces, or the same ones in another order
+  (a placed symbol keeps its designations by their order), is refused
+  (`symlib::refuse_other_points`). Only the drawing and what the nets read of it (points, function, bridges) are the
+  company's: what the symbol is in calculations and the simulation, its function kind and whether it latches, stays that
+  of the shipped key (`parts::kind_of_symbol`). What differs beside the drawing is named by the commands
+  (`symbol_differences`) and the check `standards` (`symlib::other_than_shipped`), so also after a comparison, a merge
+  or a file changed by hand. GB, GOST and JIS draw like IEC; their device letters are the letter-code schemes
   `gb_7159`, `gost_2_710` and `jis_c_0401`. The old keys (`gb_coil_km`, `ch_term`, `nfpa_no`) stay readable as
   aliases that draw as if pinned to their standard; the command `adopt_standard_keys` rewrites them for a project of
   one set.

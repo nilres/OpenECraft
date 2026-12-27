@@ -25,7 +25,7 @@ impl Plugin for PartLifecycle {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        reg.checks.push(Check::declared("part_lifecycle", tr_const!("Part lifecycle"), affected, |found| issues(found)));
+        reg.checks.push(Check::declared("part_lifecycle", tr_const!("Part lifecycle"), affected, |found| issues(found)).explained(tr_const!("The maker phases out or no longer makes a part of the project, so it may not be available when the panel is built or repaired. Fix: replace the part by the successor the message names or by another one that is still made.")));
         reg.report("part_lifecycle", tr_const!("Parts phased out or discontinued"), |prj, _| Ok(report(prj)))
             .reads(&[Area::Rest], None, |rd| Ok(report(&rd.view(&[Area::Rest]))))
             .command_ctx(

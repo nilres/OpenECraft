@@ -47,7 +47,6 @@ Adds a task area to a room: a rectangle at a height where the light is calculate
 Adds a text to a page	Adaugă un text pe o pagină
 Adds all lines of the project texts to the dictionary, optionally removing entries no longer used	Adaugă în dicționar toate rândurile textelor proiectului, opțional eliminând intrările care nu mai sunt folosite
 Adds an accessory to a cable end: gland, EMC gland, connector, strain relief, shield clamp, protective hose, end sleeve, marker	Adaugă un accesoriu la un capăt de cablu: presetupă, presetupă CEM, conector, detensionare, clemă de ecran, tub flexibil de protecție, manșon de capăt, marcaj
-Adds an accessory to a device; it must fit one of the device's parts	Adaugă un accesoriu la un aparat; trebuie să se potrivească cu unul dintre articolele aparatului
 Adds an air-termination rod on the roofs of a building, joined to its air-termination conductors; the building gets a lightning protection system of class III if it has none	Adaugă o tijă de captare pe acoperișurile unei clădiri, legată de conductoarele ei de captare; clădirea primește o protecție contra trăsnetului de clasa III dacă nu are
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Adaugă o priză de pământ unei clădiri: o priză de pământ de fundație în placa celui mai de jos nivel de-a lungul pereților exteriori în ochiuri, o priză de pământ inelară în sol în jurul pereților sau un electrod vertical; materialul ei intră în lista de materiale
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Adaugă o carcasă: dintr-un sistem, într-una dintre dimensiunile sale (sau o dimensiune personalizată), sau dintr-un articol de carcasă
@@ -412,6 +411,7 @@ Fix the errors	Remediază erorile
 Fixes the errors of the project check one after the other	Remediază erorile verificării proiectului una după alta
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Indicatori separați prin virgule: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Acoperișuri plate și la sol: direcția în care sunt orientate modulele în grade, în sens antiorar văzut de sus (0: spre +z)
+For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Pentru un simbol: cheia simbolului livrat în locul căruia este desenat, de ex. coil; ambele au nevoie de aceleași puncte de conexiune
 Forgets the manual order of the pins of a plug: they follow their designations	Uită ordinea manuală a pinilor unui conector: aceștia urmează denumirile lor
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (scheme de borne și de cabluri ca desene), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Formatul numelui dispozitivului, o expresie a limbajului de format: letter, n (contor, singur sau ca pad(n, width)), page, column și row unite cu &; implicit formatul de marcare al proiectului (device_tags), altfel letter & n
@@ -934,6 +934,7 @@ One end of the connection, e.g. -K1:13	Un capăt al conexiunii, de ex. -K1:13
 One end, e.g. -K1:A1	Un capăt, de ex. -K1:A1
 One row per printed label instead of a count	Un rând per etichetă tipărită în locul unui număr
 Only a cable duct can be closed or preferred	Numai un canal de cablu poate fi închis sau preferat
+Only a symbol can be copied under another key, that of a shipped symbol: {}	Numai un simbol poate fi copiat sub altă cheie, cea a unui simbol livrat: {}
 Only devices on these pages (names separated by commas)	Numai dispozitivele de pe aceste pagini (nume separate prin virgule)
 Only doors and windows open	Doar ușile și ferestrele se deschid
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Doar pentru paginile de acest tip: schematic, cover, report, mounting, overview, graphic sau document
@@ -1010,7 +1011,6 @@ Parameter {} does not go with {}	Parametrul {} nu se folosește împreună cu {}
 Parameters of the prompt	Parametrii promptului
 Part lifecycle	Ciclul de viață al articolului
 Part number of a luminaire for the ceiling	Numărul articolului unui corp de iluminat de tavan
-Part number of the accessory	Numărul de articol al accesoriului
 Part number of the base	Numărul de articol al bazei
 Part number of the cable	Numărul de articol al cablului
 Part number of the carrier (per metre)	Numărul de articol al suportului de cabluri (pe metru)
@@ -1046,7 +1046,6 @@ Places a connection definition point on a wire; the connection takes its number,
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Plasează un colț: acolo două fire se întâlnesc în unghi drept, iar punctele de conexiune aflate în fața brațelor sale sunt cablate la el
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Plasează o piesă T direcționată unde se întâlnesc trei fire: indică aparatul de la care pornesc cele două fire ale conexiunii (sursa) și ordinea țintelor lor, în locul ordinii din schemă
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Plasează o încrucișare direcționată unde două fire se încrucișează: le leagă, iar fiecare capăt al liniei sale este cablat întâi drept înainte, apoi spre un braț transversal
-Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Plasează un articol pe o pagină: simbolul funcției sale principale cu denumirile punctelor de conexiune, ca dispozitiv nou căruia i se atribuie articolul (articolele proiectului și catalogul exemplu)
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Plasează un simbol pe o pagină ca funcție de sine stătătoare; place_function desenează încă o dată una existentă. Fără identificator se folosește următorul liber; contactele auxiliare primesc următoarele numere de contact libere ale dispozitivului lor
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Plasează o carcasă (+CAB1), un dispozitiv (-M1) sau un loc al mașinii (+M1) la un nod al rețelei de trasee
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Plasează un accesoriu de carcasă (ventilator, filtru, presetupă, lampă, mâner, bară PE) pe o față
@@ -1230,7 +1229,7 @@ Rule libraries of standards and customer rule sets with the limits in effect; en
 Rule number, from 1	Număr regulă, de la 1
 Run the check	Rulează verificarea
 Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Rulează o definiție de raport fără a o salva: obiectele unui tip păstrate de un filtru, sortate, cu o coloană pentru fiecare format
-Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Rulează comenzile una după alta ca o singură modificare: un singur pas de anulare, iar verificările, rapoartele și desenul se actualizează o dată la final. Dacă o comandă eșuează, întregul lot este anulat, iar eroarea indică pasul (numărat de la 0). Pași pot fi doar comenzile pluginurilor, nu instrumentele sesiunii precum undo, save_project sau add_page
+Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Steps are commands of the plugins, add_page and set_project_info (without a logo file), not tools of the session such as undo or save_project	Rulează comenzile una după alta ca o singură modificare: un singur pas de anulare, iar verificările, rapoartele și desenul se actualizează o dată la final. Dacă o comandă eșuează, întregul lot este anulat, iar eroarea indică pasul (numărat de la 0). Pașii sunt comenzile pluginurilor, add_page și set_project_info (fără fișier de siglă), nu instrumentele sesiunii precum undo sau save_project
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	SVG, HTML, PDF, DXF și DWG ale paginilor, liste de producție și PLC, fișiere de schimb pentru cablaje și PLC, amplasarea în tablou în 3D și dicționarul de traduceri
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Funcția de securitate de adăugat sau înlocuit (după nume): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
 Safety functions (ISO 13849-1) with the performance level reached; adds, replaces or removes one	Funcții de securitate (ISO 13849-1) cu nivelul de performanță atins; adaugă, înlocuiește sau elimină una
@@ -1445,7 +1444,6 @@ The cable has an overall shield	Cablul are un ecran general
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Circuitele simulate: butoane, relee, lămpi și motoare cu tensiunile și curenții lor, scenarii cu așteptări
 The classes may overlap (no collision)	Clasele se pot suprapune (fără coliziune)
 The clocks run in the time zone of the longitude of the plot again	Ceasurile merg din nou în fusul orar al longitudinii terenului
-The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Comenzile în ordinea lor: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The configuration (JSON)	Configurația (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punctele de conexiune ale simbolului {} ({}) nu sunt cele ale unei funcții a articolului {} ({})
 The copies would leave the page	Copiile ar ieși din pagină
@@ -1517,6 +1515,8 @@ The standard {} has no {} {}	Standardul {} nu are {} {}
 The standard {} is not in the list of {}: {}	Standardul {} nu este în lista pentru {}: {}
 The standard; empty takes the pin back	Standardul; gol anulează fixarea
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia dreaptă a unei încrucișări: vertical sau horizontal (implicit vertical)
+The symbol {} is used by the pages {}: after this change no standard of the project would have it	Simbolul {} este folosit de paginile {}: după această modificare niciun standard al proiectului nu l-ar avea
+The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Simbolul {} al standardului {} este livrat cu programul: copiați-l în proiect (copy_symbol_to_project), modificați copia și copiați-o în standard cu as = {}
 The text height must be at least 0.5 mm	Înălțimea textului trebuie să fie de cel puțin 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Textul introdus în fiecare intrare a vizualizării, după numele ei, de ex. {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	Timpul unei mișcări trebuie să fie între 0,01 și 3600 s

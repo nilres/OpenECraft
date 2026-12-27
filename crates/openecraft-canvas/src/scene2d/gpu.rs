@@ -1,12 +1,13 @@
 //! The graphics card renderer of a page scene (roadmap 1.4, plan step 3): the vertices of every
-//! chunk in one buffer of the page ([`PageBuffer`]) that stays on the card between frames, a
+//! chunk in one buffer of the page ([`CardPage`]) that stays on the card between frames, a
 //! range per chunk; a changed chunk is rewritten in place when it fits, otherwise appended, and
 //! the buffer is compacted when a quarter of it is unused. [`PageBuffer::plan`] turns the scene
 //! into draw calls, contiguous ranges joined, with the pictures between them left to the painter.
 //! One shader program, the twin of [`super::View::vertex`], places the vertices by the view and the
 //! palette (uniforms) and takes the glyphs from egui's font texture: a pan or zoom sends no geometry
 //! but texts laid out ([`super::texts`]). Drawn through an
-//! `egui_glow::CallbackFn` as `panel_ui/gpu3d.rs`; off unless `OEC_GPU_PAGES=1` ([`from_env`]).
+//! `egui_glow::CallbackFn` as `panel_ui/gpu3d.rs`. The program and the buffers are made and filled
+//! before the frame is drawn ([`PageGpu::prepare`]): when that fails the painter draws the same frame.
 
 use super::texts::LaidOut;
 use super::{flag, role, Geometry, Key, Piece, Scene, Vertex};
@@ -15,12 +16,22 @@ use egui::Rect;
 use glow::HasContext;
 use std::collections::HashMap;
 use std::ops::Range;
-use std::sync::{Arc, Mutex, OnceLock};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
-/// Whether the editor draws its pages with the graphics card: `OEC_GPU_PAGES=1` when it starts.
-pub fn from_env() -> bool {
-    static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| std::env::var("OEC_GPU_PAGES").is_ok_and(|v| v == "1"))
+/// Whether the pages are drawn with the graphics card: as `setting` says (Settings › Appearance ›
+/// Graphics card), unless `OEC_GPU_PAGES` (1 or 0 when the program starts) says otherwise, for tests.
+pub fn wanted(setting: bool) -> bool {
+    static VAR: OnceLock<Option<String>> = OnceLock::new();
+    overridden(VAR.get_or_init(|| std::env::var("OEC_GPU_PAGES").ok()).as_deref(), setting)
+}
+
+fn overridden(var: Option<&str>, setting: bool) -> bool {
+    match var {
+        Some("1") => true,
+        Some("0") => false,
+        _ => setting,
+    }
 }
 
 /// Where a chunk lies in the buffer: its geometry, first vertex and index, and the room it has.
@@ -67,6 +78,10 @@ pub struct SceneStats {
     pub texts: LaidOut,
     /// The page was recorded: something it depends on changed ([`super::state::State`]).
     pub recorded: bool,
+    /// The bytes the page takes, in memory and on the card, and those of the pages kept beside it.
+    pub page_bytes: usize,
+    pub kept_bytes: usize,
+    pub kept_pages: usize,
 }
 
 fn join(dirty: &mut Option<Range<usize>>, r: Range<usize>) {
@@ -229,76 +244,205 @@ pub struct Uniforms {
     pub dark: bool,
 }
 
-/// The buffer and the renderer shared with the paint callbacks; `failed` once it could not draw.
+/// What the editors of a window and the paint callbacks share: the program, whether the graphics card
+/// could not draw, and the buffers of pages no longer kept, deleted when the context is current.
 #[derive(Default)]
 struct Shared {
-    buffer: PageBuffer,
-    /// What draws the scene taken last, and its cost.
-    steps: Vec<Step>,
-    calls: SceneStats,
-    renderer: Option<Renderer>,
-    failed: bool,
+    program: Mutex<Option<glow::Program>>,
+    failed: AtomicBool,
+    dropped: Mutex<Vec<Names>>,
+    /// The next page sent is refused, as a card without memory left does.
+    #[cfg(test)]
+    refuse: AtomicBool,
 }
 
-/// The graphics card renderer of the pages of an editor.
+fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+impl Shared {
+    /// The painter draws the pages from now on; logged once.
+    fn give_up(&self, why: &str) {
+        if !self.failed.swap(true, Ordering::Relaxed) {
+            log::warn!("pages on the processor: {why}");
+        }
+    }
+}
+
+/// The vertex array of a page and its vertex and index buffers.
+#[derive(Clone, Copy)]
+struct Names {
+    vao: glow::VertexArray,
+    vbo: glow::Buffer,
+    ibo: glow::Buffer,
+}
+
+/// The buffers of a page on the card, held by the page and by the callbacks that still draw it.
+struct Card {
+    names: Names,
+    shared: Arc<Shared>,
+}
+
+impl Drop for Card {
+    fn drop(&mut self) {
+        lock(&self.shared.dropped).push(self.names);
+    }
+}
+
+fn size_of_buffers(vertices: usize, indices: usize) -> usize {
+    vertices * size_of::<Vertex>() + indices * 4
+}
+
+/// A page on the graphics card: its buffer, what draws it, and the buffers on the card with the
+/// vertices and indices they have room for.
+#[derive(Default)]
+pub struct CardPage {
+    buffer: PageBuffer,
+    pub steps: Vec<Step>,
+    calls: SceneStats,
+    card: Option<Arc<Card>>,
+    room: (usize, usize),
+}
+
+impl CardPage {
+    /// The bytes of the vertices and indices of the page.
+    pub fn geometry_bytes(&self) -> usize {
+        size_of_buffers(self.buffer.vertices.len(), self.buffer.indices.len())
+    }
+
+    /// The bytes it takes, in memory and on the card.
+    pub fn bytes(&self) -> usize {
+        size_of_buffers(self.buffer.vertices.capacity(), self.buffer.indices.capacity()) + size_of_buffers(self.room.0, self.room.1)
+    }
+}
+
+/// The graphics card renderer of the pages, shared by the editors of a window (cloned).
 #[derive(Clone, Default)]
 pub struct PageGpu {
-    shared: Arc<Mutex<Shared>>,
+    /// The context egui paints with; without one (tests) nothing is sent.
+    gl: Option<Arc<glow::Context>>,
+    shared: Arc<Shared>,
 }
 
 impl PageGpu {
+    pub fn new(gl: &Arc<glow::Context>) -> PageGpu {
+        PageGpu { gl: Some(Arc::clone(gl)), shared: Arc::default() }
+    }
+
+    /// Whether it draws with this context.
+    pub fn draws_with(&self, gl: &Arc<glow::Context>) -> bool {
+        self.gl.as_ref().is_some_and(|own| Arc::ptr_eq(own, gl))
+    }
+
+    /// Whether both are clones of one: pages sent by the one are drawn by the other.
+    pub fn same(&self, other: &PageGpu) -> bool {
+        Arc::ptr_eq(&self.shared, &other.shared)
+    }
+
     /// The graphics card cannot draw the pages (no OpenGL 3 / WebGL 2, or an error).
     pub fn failed(&self) -> bool {
-        self.shared.lock().map(|s| s.failed).unwrap_or(true)
+        self.shared.failed.load(Ordering::Relaxed)
     }
 
     /// Marks the renderer as failed, as a GL error does.
+    #[cfg(test)]
     pub fn fail(&self) {
-        if let Ok(mut s) = self.shared.lock() {
-            s.failed = true;
+        self.shared.give_up("a test");
+    }
+
+    #[cfg(test)]
+    pub fn refuse_next(&self) {
+        self.shared.refuse.store(true, Ordering::Relaxed);
+    }
+
+    /// Deletes the buffers of the pages dropped since; called while no frame is being drawn.
+    pub fn free_dropped(&self) {
+        let Some(gl) = &self.gl else { return };
+        for n in std::mem::take(&mut *lock(&self.shared.dropped)) {
+            // SAFETY: the context egui paints with, current while the UI runs, on its thread.
+            unsafe {
+                gl.delete_vertex_array(n.vao);
+                gl.delete_buffer(n.vbo);
+                gl.delete_buffer(n.ibo);
+            }
         }
     }
 
-    /// Takes `scene` into the page buffer if it changed; the steps that draw it and what the frame costs.
-    pub fn prepare(&self, scene: &mut Scene) -> (Vec<Step>, SceneStats) {
-        let Ok(mut s) = self.shared.lock() else { return (Vec::new(), SceneStats::default()) };
+    /// Takes `scene` into `page` if it changed and sends it to the card: what the frame costs. None:
+    /// the card cannot draw it, the painter has to.
+    pub fn prepare(&self, page: &mut CardPage, scene: &mut Scene) -> Option<SceneStats> {
+        if self.failed() {
+            return None;
+        }
         let mut bytes = 0;
         if std::mem::take(&mut scene.changed) {
-            bytes = s.buffer.update(scene);
-            s.steps = s.buffer.plan(scene);
-            let draw_calls = s.steps.iter().map(|st| if let Step::Draw(r) = st { r.len() } else { 0 }).sum();
-            let painter_calls = s.steps.iter().filter(|st| matches!(st, Step::Painter(..))).count();
-            s.calls = SceneStats { draw_calls, painter_calls, ..Default::default() };
+            bytes = page.buffer.update(scene);
+            page.steps = page.buffer.plan(scene);
+            let draw_calls = page.steps.iter().map(|st| if let Step::Draw(r) = st { r.len() } else { 0 }).sum();
+            let painter_calls = page.steps.iter().filter(|st| matches!(st, Step::Painter(..))).count();
+            page.calls = SceneStats { draw_calls, painter_calls, ..Default::default() };
         }
-        (s.steps.clone(), SceneStats { bytes, ..s.calls })
+        let sent = self.gl.as_ref().map_or(Ok(()), |gl| self.send(gl, page));
+        #[cfg(test)]
+        let sent = sent.and_then(|()| if self.shared.refuse.swap(false, Ordering::Relaxed) { Err("a test".into()) } else { Ok(()) });
+        if let Err(why) = sent {
+            self.shared.give_up(&why);
+            return None;
+        }
+        Some(SceneStats { bytes, ..page.calls })
     }
 
-    /// A shape that draws the index `ranges` of the page buffer into `rect`.
-    pub fn shape(&self, ctx: &egui::Context, rect: Rect, ranges: Vec<Range<u32>>, u: Uniforms) -> egui::Shape {
-        let shared = self.shared.clone();
-        let ctx = ctx.clone();
+    /// Sends what changed of the page, with its buffers and the program made when missing; buffers
+    /// that became too small grow by half and take all of it.
+    fn send(&self, gl: &glow::Context, page: &mut CardPage) -> Result<(), String> {
+        if page.card.is_some() && page.buffer.pending_bytes() == 0 {
+            return Ok(());
+        }
+        clear_errors(gl);
+        {
+            let mut program = lock(&self.shared.program);
+            if program.is_none() {
+                *program = Some(new_program(gl)?);
+            }
+        }
+        if page.card.is_none() {
+            page.card = Some(Arc::new(Card { names: new_buffers(gl)?, shared: Arc::clone(&self.shared) }));
+        }
+        let Some(card) = &page.card else { return Ok(()) };
+        let (full, v, i) = page.buffer.take_pending();
+        let (nv, ni) = (page.buffer.vertices.len(), page.buffer.indices.len());
+        let grow = nv > page.room.0 || ni > page.room.1;
+        // SAFETY: plain OpenGL calls on the context egui paints with, current while the UI runs, on
+        // its thread; the bound vertex array holds the index buffer.
+        unsafe {
+            gl.bind_vertex_array(Some(card.names.vao));
+            gl.bind_buffer(glow::ARRAY_BUFFER, Some(card.names.vbo));
+            if grow {
+                page.room = if page.room == (0, 0) { (nv, ni) } else { (nv + nv / 2, ni + ni / 2) };
+                gl.buffer_data_size(glow::ARRAY_BUFFER, gl_size(page.room.0 * size_of::<Vertex>())?, glow::DYNAMIC_DRAW);
+                gl.buffer_data_size(glow::ELEMENT_ARRAY_BUFFER, gl_size(page.room.1 * 4)?, glow::DYNAMIC_DRAW);
+            }
+            let (v, i) = if full || grow { (Some(0..nv), Some(0..ni)) } else { (v, i) };
+            if let Some(r) = v.filter(|r| !r.is_empty()) {
+                gl.buffer_sub_data_u8_slice(glow::ARRAY_BUFFER, (r.start * size_of::<Vertex>()) as i32, &vertex_bytes(&page.buffer.vertices[r]));
+            }
+            if let Some(r) = i.filter(|r| !r.is_empty()) {
+                gl.buffer_sub_data_u8_slice(glow::ELEMENT_ARRAY_BUFFER, (r.start * 4) as i32, &index_bytes(&page.buffer.indices[r]));
+            }
+            gl.bind_vertex_array(None);
+            gl.bind_buffer(glow::ARRAY_BUFFER, None);
+            error_of(gl)
+        }
+    }
+
+    /// A shape that draws the index `ranges` of `page` ([`PageGpu::prepare`]) into `rect`.
+    pub fn shape(&self, ctx: &egui::Context, page: &CardPage, rect: Rect, ranges: Vec<Range<u32>>, u: Uniforms) -> egui::Shape {
+        let (shared, card, program, ctx) = (Arc::clone(&self.shared), page.card.clone(), *lock(&self.shared.program), ctx.clone());
         let callback = egui_glow::CallbackFn::new(move |info, painter| {
-            let Ok(mut s) = shared.lock() else { return };
-            if s.failed {
-                return;
-            }
-            if s.renderer.is_none() {
-                match Renderer::new(painter.gl()) {
-                    Ok(r) => s.renderer = Some(r),
-                    Err(e) => {
-                        log::warn!("pages on the processor: {e}");
-                        s.failed = true;
-                        ctx.request_repaint();
-                        return;
-                    }
-                }
-            }
-            let Shared { buffer, renderer, .. } = &mut *s;
+            let (Some(card), Some(program), false) = (&card, program, shared.failed.load(Ordering::Relaxed)) else { return };
             let font = painter.texture(egui::TextureId::default());
-            let painted = renderer.as_mut().map(|r| r.paint(painter.gl(), &info, buffer, &ranges, &u, font));
-            if let Some(Err(e)) = painted {
-                log::warn!("pages on the processor: {e}");
-                s.failed = true;
+            if let Err(why) = paint(painter.gl(), program, card.names.vao, &info, &ranges, &u, font) {
+                shared.give_up(&why);
                 ctx.request_repaint();
             }
         });
@@ -459,126 +603,112 @@ void main() {
 
 const UNIFORMS: [&str; 7] = ["u_origin", "u_zoom", "u_ppp", "u_viewport", "u_pal", "u_dark", "u_font"];
 
-/// The program, the vertex array and the buffers of the page on the card, and their sizes.
-struct Renderer {
-    program: glow::Program,
-    vao: glow::VertexArray,
-    vbo: glow::Buffer,
-    /// Vertices and indices the buffers on the card have room for.
-    room: (usize, usize),
+/// A size as OpenGL takes it.
+fn gl_size(bytes: usize) -> Result<i32, String> {
+    i32::try_from(bytes).map_err(|_| format!("a page of {bytes} bytes"))
 }
 
-impl Renderer {
-    fn new(gl: &glow::Context) -> Result<Renderer, String> {
-        let version = egui_glow::ShaderVersion::get(gl);
-        if !version.is_new_shader_interface() {
-            return Err(format!("needs OpenGL 3 or WebGL 2, has {version:?}"));
-        }
-        let prefix = format!("{}{}", version.version_declaration(), if version.is_embedded() { "precision highp float;\nprecision highp int;\n" } else { "" });
-        // SAFETY: plain OpenGL calls on the context egui paints with, on its thread.
-        unsafe {
-            let program = gl.create_program()?;
-            for (kind, src) in [(glow::VERTEX_SHADER, VERTEX), (glow::FRAGMENT_SHADER, FRAGMENT)] {
-                let shader = gl.create_shader(kind)?;
-                gl.shader_source(shader, &format!("{prefix}{src}"));
-                gl.compile_shader(shader);
-                if !gl.get_shader_compile_status(shader) {
-                    return Err(gl.get_shader_info_log(shader));
-                }
-                gl.attach_shader(program, shader);
-                gl.delete_shader(shader);
-            }
-            for (i, name) in ["a_pos", "a_normal", "a_size", "a_ink", "a_kind", "a_uv"].iter().enumerate() {
-                gl.bind_attrib_location(program, i as u32, name);
-            }
-            gl.link_program(program);
-            if !gl.get_program_link_status(program) {
-                return Err(gl.get_program_info_log(program));
-            }
-            let (vao, vbo) = (gl.create_vertex_array()?, gl.create_buffer()?);
-            gl.bind_vertex_array(Some(vao));
-            gl.bind_buffer(glow::ARRAY_BUFFER, Some(vbo));
-            let stride = size_of::<Vertex>() as i32;
-            for (i, size, offset) in [(0, 2, 0), (1, 2, 8), (2, 3, 16)] {
-                gl.enable_vertex_attrib_array(i);
-                gl.vertex_attrib_pointer_f32(i, size, glow::FLOAT, false, stride, offset);
-            }
-            for (i, offset) in [(3, 28), (4, 32)] {
-                gl.enable_vertex_attrib_array(i);
-                gl.vertex_attrib_pointer_i32(i, 1, glow::UNSIGNED_INT, stride, offset);
-            }
-            gl.enable_vertex_attrib_array(5);
-            gl.vertex_attrib_pointer_i32(5, 2, glow::UNSIGNED_SHORT, stride, 36);
-            // The vertex array keeps the index buffer.
-            gl.bind_buffer(glow::ELEMENT_ARRAY_BUFFER, Some(gl.create_buffer()?));
-            gl.bind_vertex_array(None);
-            gl.bind_buffer(glow::ARRAY_BUFFER, None);
-            Ok(Renderer { program, vao, vbo, room: (0, 0) })
+/// Forgets the errors left by other drawing (egui looks for them in debug builds only); a lost
+/// context reports errors without end.
+fn clear_errors(gl: &glow::Context) {
+    for _ in 0..8 {
+        // SAFETY: a plain OpenGL call on the context egui paints with, on its thread.
+        if unsafe { gl.get_error() } == glow::NO_ERROR {
+            break;
         }
     }
+}
 
-    /// Sends what changed of the page buffer; buffers that became too small grow by half and
-    /// take all of it.
-    fn send(&mut self, gl: &glow::Context, buffer: &mut PageBuffer) {
-        let (full, v, i) = buffer.take_pending();
-        let (nv, ni) = (buffer.vertices.len(), buffer.indices.len());
-        let grow = nv > self.room.0 || ni > self.room.1;
-        // SAFETY: plain OpenGL calls on the context egui paints with; the bound vertex array
-        // holds the index buffer.
-        unsafe {
-            gl.bind_buffer(glow::ARRAY_BUFFER, Some(self.vbo));
-            if grow {
-                self.room = (nv + nv / 2, ni + ni / 2);
-                gl.buffer_data_size(glow::ARRAY_BUFFER, (self.room.0 * size_of::<Vertex>()) as i32, glow::DYNAMIC_DRAW);
-                gl.buffer_data_size(glow::ELEMENT_ARRAY_BUFFER, (self.room.1 * 4) as i32, glow::DYNAMIC_DRAW);
-            }
-            let (v, i) = if full || grow { (Some(0..nv), Some(0..ni)) } else { (v, i) };
-            if let Some(r) = v.filter(|r| !r.is_empty()) {
-                gl.buffer_sub_data_u8_slice(glow::ARRAY_BUFFER, (r.start * size_of::<Vertex>()) as i32, &vertex_bytes(&buffer.vertices[r]));
-            }
-            if let Some(r) = i.filter(|r| !r.is_empty()) {
-                gl.buffer_sub_data_u8_slice(glow::ELEMENT_ARRAY_BUFFER, (r.start * 4) as i32, &index_bytes(&buffer.indices[r]));
-            }
-            gl.bind_buffer(glow::ARRAY_BUFFER, None);
-        }
+fn error_of(gl: &glow::Context) -> Result<(), String> {
+    // SAFETY: as in `clear_errors`.
+    match unsafe { gl.get_error() } {
+        glow::NO_ERROR => Ok(()),
+        e => Err(format!("GL error {e:#x}")),
     }
+}
 
-    fn paint(&mut self, gl: &glow::Context, info: &egui::PaintCallbackInfo, buffer: &mut PageBuffer, ranges: &[Range<u32>], u: &Uniforms, font: Option<glow::Texture>) -> Result<(), String> {
-        let font = font.ok_or("no font texture")?;
-        let vp = info.viewport_in_pixels();
-        // SAFETY: plain OpenGL calls on the context egui paints with, on its thread; egui sets its
-        // state again after the callback (viewport, scissor and premultiplied blending stay its own).
-        unsafe {
-            // An error left by other drawing (egui looks for them in debug builds only) is not the
-            // page's; a lost context reports errors without end.
-            for _ in 0..8 {
-                if gl.get_error() == glow::NO_ERROR {
-                    break;
-                }
-            }
-            gl.bind_vertex_array(Some(self.vao));
-            self.send(gl, buffer);
-            gl.use_program(Some(self.program));
-            let at = |i: usize| gl.get_uniform_location(self.program, UNIFORMS[i]);
-            gl.uniform_2_f32(at(0).as_ref(), u.origin.x, u.origin.y);
-            gl.uniform_1_f32(at(1).as_ref(), u.zoom);
-            gl.uniform_1_f32(at(2).as_ref(), info.pixels_per_point);
-            gl.uniform_4_f32(at(3).as_ref(), vp.left_px as f32, vp.top_px as f32, vp.width_px.max(1) as f32, vp.height_px.max(1) as f32);
-            gl.uniform_4_f32_slice(at(4).as_ref(), u.palette.as_flattened());
-            gl.uniform_1_f32(at(5).as_ref(), if u.dark { 1.0 } else { 0.0 });
-            gl.uniform_1_i32(at(6).as_ref(), 0);
-            gl.active_texture(glow::TEXTURE0);
-            gl.bind_texture(glow::TEXTURE_2D, Some(font));
-            for r in ranges {
-                gl.draw_elements(glow::TRIANGLES, (r.end - r.start) as i32, glow::UNSIGNED_INT, (r.start * 4) as i32);
-            }
-            gl.bind_vertex_array(None);
-            match gl.get_error() {
-                glow::NO_ERROR => Ok(()),
-                e => Err(format!("GL error {e:#x}")),
-            }
-        }
+fn new_program(gl: &glow::Context) -> Result<glow::Program, String> {
+    let version = egui_glow::ShaderVersion::get(gl);
+    if !version.is_new_shader_interface() {
+        return Err(format!("needs OpenGL 3 or WebGL 2, has {version:?}"));
     }
+    let prefix = format!("{}{}", version.version_declaration(), if version.is_embedded() { "precision highp float;\nprecision highp int;\n" } else { "" });
+    // SAFETY: plain OpenGL calls on the context egui paints with, on its thread.
+    unsafe {
+        let program = gl.create_program()?;
+        for (kind, src) in [(glow::VERTEX_SHADER, VERTEX), (glow::FRAGMENT_SHADER, FRAGMENT)] {
+            let shader = gl.create_shader(kind)?;
+            gl.shader_source(shader, &format!("{prefix}{src}"));
+            gl.compile_shader(shader);
+            if !gl.get_shader_compile_status(shader) {
+                return Err(format!("shader: {}", gl.get_shader_info_log(shader)));
+            }
+            gl.attach_shader(program, shader);
+            gl.delete_shader(shader);
+        }
+        for (i, name) in ["a_pos", "a_normal", "a_size", "a_ink", "a_kind", "a_uv"].iter().enumerate() {
+            gl.bind_attrib_location(program, i as u32, name);
+        }
+        gl.link_program(program);
+        if !gl.get_program_link_status(program) {
+            return Err(format!("program: {}", gl.get_program_info_log(program)));
+        }
+        Ok(program)
+    }
+}
+
+/// The vertex array of a page with its buffers, still empty.
+fn new_buffers(gl: &glow::Context) -> Result<Names, String> {
+    // SAFETY: plain OpenGL calls on the context egui paints with, on its thread.
+    unsafe {
+        let names = Names { vao: gl.create_vertex_array()?, vbo: gl.create_buffer()?, ibo: gl.create_buffer()? };
+        gl.bind_vertex_array(Some(names.vao));
+        gl.bind_buffer(glow::ARRAY_BUFFER, Some(names.vbo));
+        let stride = size_of::<Vertex>() as i32;
+        for (i, size, offset) in [(0, 2, 0), (1, 2, 8), (2, 3, 16)] {
+            gl.enable_vertex_attrib_array(i);
+            gl.vertex_attrib_pointer_f32(i, size, glow::FLOAT, false, stride, offset);
+        }
+        for (i, offset) in [(3, 28), (4, 32)] {
+            gl.enable_vertex_attrib_array(i);
+            gl.vertex_attrib_pointer_i32(i, 1, glow::UNSIGNED_INT, stride, offset);
+        }
+        gl.enable_vertex_attrib_array(5);
+        gl.vertex_attrib_pointer_i32(5, 2, glow::UNSIGNED_SHORT, stride, 36);
+        // The vertex array keeps the index buffer.
+        gl.bind_buffer(glow::ELEMENT_ARRAY_BUFFER, Some(names.ibo));
+        gl.bind_vertex_array(None);
+        gl.bind_buffer(glow::ARRAY_BUFFER, None);
+        Ok(names)
+    }
+}
+
+/// Draws the index `ranges` of a page.
+fn paint(gl: &glow::Context, program: glow::Program, vao: glow::VertexArray, info: &egui::PaintCallbackInfo, ranges: &[Range<u32>], u: &Uniforms, font: Option<glow::Texture>) -> Result<(), String> {
+    let font = font.ok_or("no font texture")?;
+    let vp = info.viewport_in_pixels();
+    clear_errors(gl);
+    // SAFETY: plain OpenGL calls on the context egui paints with, on its thread; egui sets its
+    // state again after the callback (viewport, scissor and premultiplied blending stay its own).
+    unsafe {
+        gl.bind_vertex_array(Some(vao));
+        gl.use_program(Some(program));
+        let at = |i: usize| gl.get_uniform_location(program, UNIFORMS[i]);
+        gl.uniform_2_f32(at(0).as_ref(), u.origin.x, u.origin.y);
+        gl.uniform_1_f32(at(1).as_ref(), u.zoom);
+        gl.uniform_1_f32(at(2).as_ref(), info.pixels_per_point);
+        gl.uniform_4_f32(at(3).as_ref(), vp.left_px as f32, vp.top_px as f32, vp.width_px.max(1) as f32, vp.height_px.max(1) as f32);
+        gl.uniform_4_f32_slice(at(4).as_ref(), u.palette.as_flattened());
+        gl.uniform_1_f32(at(5).as_ref(), if u.dark { 1.0 } else { 0.0 });
+        gl.uniform_1_i32(at(6).as_ref(), 0);
+        gl.active_texture(glow::TEXTURE0);
+        gl.bind_texture(glow::TEXTURE_2D, Some(font));
+        for r in ranges {
+            gl.draw_elements(glow::TRIANGLES, (r.end - r.start) as i32, glow::UNSIGNED_INT, (r.start * 4) as i32);
+        }
+        gl.bind_vertex_array(None);
+    }
+    error_of(gl)
 }
 
 /// Keeps the roles and flags the shader reads by number in step with the scene's.

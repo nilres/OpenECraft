@@ -68,7 +68,7 @@ pub fn to_csv(parts: &[Part]) -> String {
         out.push(';');
         out.push_str(key);
     }
-    out.push_str(";Components;Accessory;Accessory mounting;Fits;Links;Required accessories;Variant of;Variant;Archive links");
+    out.push_str(";Components;Accessory;Accessory mounting;Fits;Links;Required accessories;Variant of;Variant;Archive links;Accessory list");
     out.push('\n');
     for p in parts {
         let functions = p
@@ -123,7 +123,7 @@ pub fn to_csv(parts: &[Part]) -> String {
             p.successor.clone(),
         ];
         let typed = crate::MOUNTING_KEYS.iter().map(|k| p.mounting_data.get(k).unwrap_or_default());
-        let components = [crate::components_to_text(&p.components), if p.accessory { "yes".into() } else { String::new() }, if p.accessory_mount.is_auto() { String::new() } else { p.accessory_mount.key().into() }, numbers_to_text(&p.fits), crate::links_to_text(&p.links, " | "), numbers_to_text(&p.required_accessories), p.variant_of.clone(), p.variant.clone(), crate::archive_links_to_text(&p.links, " | ")];
+        let components = [crate::components_to_text(&p.components), if p.accessory { "yes".into() } else { String::new() }, if p.accessory_mount.is_auto() { String::new() } else { p.accessory_mount.key().into() }, numbers_to_text(&p.fits), crate::links_to_text(&p.links, " | "), numbers_to_text(&p.required_accessories), p.variant_of.clone(), p.variant.clone(), crate::archive_links_to_text(&p.links, " | "), p.accessory_list.key().into()];
         out.push_str(&row.into_iter().chain(typed).chain(components).map(|c| csv_escape(&c)).collect::<Vec<_>>().join(";"));
         out.push('\n');
     }
@@ -185,6 +185,7 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
     let accessory_cols = [col("Accessory"), col("Accessory mounting"), col("Fits")];
     let links_col = col("Links");
     let archive_links_col = col("Archive links");
+    let list_col = col("Accessory list");
     let variant_cols = [col("Required accessories"), col("Variant of"), col("Variant")];
     let mut parts = Vec::new();
     for r in data {
@@ -254,6 +255,7 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
             if let Some(c) = components_col {
                 part.components = crate::components_from_text(r.get(c).map(|s| s.as_str()).unwrap_or_default());
             }
+            part.accessory_list = crate::AccessoryList::from_key(list_col.and_then(|c| r.get(c)).map_or("", |s| s.as_str()));
             let [flag, mount, fits] = accessory_cols.map(|c| c.and_then(|c| r.get(c)).map(|s| s.trim()).unwrap_or_default());
             part.accessory = matches!(flag.to_ascii_lowercase().as_str(), "yes" | "true" | "1" | "x");
             part.accessory_mount = crate::AccessoryMount::from_key(mount).unwrap_or_default();

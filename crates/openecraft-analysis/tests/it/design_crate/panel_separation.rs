@@ -1,15 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::panel::separation::*;
 // uses of the module
-use openecraft_core::panel::EnclosureExt;
-use openecraft_core::panel::{busbars, item_box, Enclosure, ItemKind, PanelItem};
-use openecraft_core::issue::{Issue, Severity};
-use openecraft_core::model::{PageKind, Project};
+use openecraft_core::panel::{Enclosure, ItemKind, PanelItem};
+use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
-use openecraft_core::parts::vec3::V3;
-use openecraft_core::symbols::Func;
-use openecraft_i18n::tr_fmt;
-use std::collections::{BTreeMap, BTreeSet};
 use openecraft_core::model::panel::Separation;
 use openecraft_core::panel::{add_plane, default_plane, Face, MountingPlane, PlaneKind};
 use openecraft_core::sample::example;

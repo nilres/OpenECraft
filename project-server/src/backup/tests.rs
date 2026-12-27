@@ -11,6 +11,11 @@ fn temp_dir(name: &str) -> PathBuf {
 
 /// The index of `name` names the older file format before [`FORMAT`]'s.
 fn make_older(dir: &Path, name: &str) {
+    // The state file of an older server does not tell the files.
+    let state = state_file(dir, name);
+    let mut kept: serde_json::Value = serde_json::from_slice(&std::fs::read(&state).unwrap()).unwrap();
+    kept.as_object_mut().unwrap().remove("files");
+    std::fs::write(&state, serde_json::to_string_pretty(&kept).unwrap()).unwrap();
     let path = index(dir, name);
     let text = std::fs::read_to_string(&path).unwrap();
     let written = format!("\"format\": {}", FORMAT.number());

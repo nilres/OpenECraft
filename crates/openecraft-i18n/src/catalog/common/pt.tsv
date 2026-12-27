@@ -60,8 +60,10 @@ Building	Edifício
 Buildings	Edifícios
 Built-in scheme: copy it to change it.	Esquema integrado: copie-o para alterá-lo.
 Bundles	Feixes
+Bus coupler	Acoplador de barramento
 Busbar	Barramento
 Busbar holder	Suporte de barramento
+CPU	CPU
 Cable	Cabo
 Cable clamp rail	Trilho de fixação de cabos
 Cable core	Veia do cabo
@@ -77,6 +79,7 @@ Cannot read {}: {}	Não é possível ler {}: {}
 Cannot run git: {}	Não é possível executar o git: {}
 Cannot start {}: {}	Não é possível iniciar {}: {}
 Cannot write {}: {}	Não é possível gravar {}: {}
+Card	Cartão
 Catalog	Catálogo
 Catalog id	ID do catálogo
 Category	Categoria
@@ -453,6 +456,7 @@ Name of the template	Nome do modelo
 Name of the title block	Nome do selo
 Net	Rede
 Never	Nunca
+New accessory list	Nova lista de acessórios
 New group	Novo grupo
 New installation	Instalação nova
 New name	Novo nome
@@ -644,6 +648,7 @@ Potentials	Potenciais
 Power	Potência
 Power (kW)	Potência (kW)
 Power loss	Perda de potência
+Power supply	Alimentação
 Power supply unit	Fonte de alimentação
 Pre-planning	Pré-planejamento
 Preferred: the routing takes a longer way along it	Preferido: o roteamento aceita um trajeto mais longo por ele
@@ -748,6 +753,7 @@ Rework	Retrabalho
 Right	Direita
 Right side	Lado direito
 Role	Função
+Roles	Funções
 Roof	Teto
 Room	Sala
 Room (location, e.g. +ROOM1); without: every room	Sala (localização, p. ex. +ROOM1); sem: todas as salas
@@ -818,6 +824,7 @@ Single-line diagram	Diagrama unifilar
 Site	Terreno
 Site plan	Planta de situação
 Size	Tamanho
+Slot	Ranhura
 Smallest illuminance	Menor iluminância
 Socket side	Lado do soquete
 Solenoid not linked	Solenoide não vinculado
@@ -831,6 +838,7 @@ Standards	Normas
 Start	Início
 Started	Iniciado
 State	Estado
+Station	Estação
 Status	Status
 Step {} of the batch ({}) failed, the batch was taken back: {}	A etapa {} do lote ({}) falhou, o lote foi desfeito: {}
 Stop	Desligar
@@ -878,6 +886,7 @@ Texts	Textos
 The PLC plugin is switched off	O plug-in CLP está desativado
 The change could not be made an undo step and was not made	A alteração não pôde virar uma etapa de desfazer e não foi feita
 The changes are listed as files only: {}	As alterações são listadas apenas como arquivos: {}
+The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Os comandos na sua ordem: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	As portas mostradas fechadas (caso contrário, são omitidas e o interior aparece)
 The first {} of {} rows	As primeiras {} de {} linhas
 The freestanding PV array {} stands outside the plot boundary	O arranjo FV no solo {} fica fora do limite do terreno

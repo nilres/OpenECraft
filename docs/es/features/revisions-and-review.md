@@ -94,6 +94,12 @@ puede contener una norma: `set_comparison_scheme` fija para cada tipo de objeto 
 emparejamiento (formatos, probados en orden) y las propiedades comparadas, o elimina un esquema;
 `list_comparison_schemes` lista los que puede nombrar `scheme`.
 
+En la ventana de comparación, *Emparejar objetos por* elige entre el ID y un esquema de comparación. Con un esquema,
+la ventana indica también cuántos objetos de cada tipo se emparejaron y lista aquellos cuya clave no es única. Entonces
+no se puede adoptar nada, porque eso va por los ID. El esquema se lee del proyecto abierto.
+Una revisión o un punto de control se compara por el ID al elegirlo. Si una comparación termina antes de tiempo, la
+ventana indica que la lista no está completa.
+
 En un proyecto de una carpeta de proyecto, `list_deletions` (línea de comandos, MCP) nombra, según
 el historial de la carpeta, quién eliminó los objetos que una revisión o un punto de control aún
 tiene, y cuándo.

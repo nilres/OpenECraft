@@ -70,6 +70,17 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   `<name>.state.json` (révision, compteur d'identifiants, qui a créé et modifié en dernier
   le projet, les 50 derniers enregistrements : qui, quand et ce qu'ils ont modifié) dans le répertoire de données. Un enregistrement n'écrit que les fichiers qui ont changé. Les fichiers de projet de versions antérieures (`<name>.oec`) sont convertis au
   premier démarrage et conservés comme `<name>.oec.bak`.
+- **Projets que le serveur ne peut pas ouvrir :** un projet dont les fichiers sont endommagés, ou d'un
+  format de fichier plus récent, est ignoré au démarrage : le serveur laisse ses fichiers tels
+  quels, garde son nom occupé, écrit la raison dans son journal et sert les autres projets.
+  Les administrateurs voient les noms et les raisons dans la *Vue d'ensemble* de la page web. Restaurez le
+  projet depuis une sauvegarde : copiez-le d'abord dans un autre dossier du même lecteur, puis déplacez le dossier
+  complet et son `<name>.state.json` à leur place. Le serveur réessaie un projet ignoré après 10 secondes, puis à
+  intervalles croissants jusqu'à 10 minutes, dès que ses fichiers ne changent plus, et à chaque démarrage.
+  S'il a servi un projet avant la fin d'une restauration lente, redémarrez le serveur une fois celle-ci terminée. Si `folders.json` ne peut pas
+  être lu, tous les projets sont au niveau supérieur et le serveur refuse les modifications des
+  dossiers jusqu'à ce que le fichier soit restauré ou supprimé et le serveur redémarré ; les
+  droits d'accès restent tels quels.
 - **Projets d'un ancien format de fichier :** le serveur lit un tel projet tel quel et
   l'écrit dans le format actuel au premier enregistrement qui le modifie. Dès lors, les
   versions antérieures d'OpenECraft, sur le serveur comme sur chaque ordinateur, ne peuvent
@@ -354,7 +365,7 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   terminées, `SessionList`) (voir
   `openecraft_core::collab`). `GET /info` indique aussi le `user` connecté (le jeton du
   serveur se connecte comme `admin`), ce que l'appelant peut faire (`access`) et si la page
-  web est activée (`web`). Avec `--web` aussi `GET /texts?lang=de` (les textes de la page),
+  web est activée (`web`), et aux administrateurs les projets qui n'ont pas pu être ouverts (`skipped`) et des remarques sur les enregistrements (`notes`). Avec `--web` aussi `GET /texts?lang=de` (les textes de la page),
   `GET /projects/{name}/view?lang=de` (pages, sections, structures, appareils, verrous et
   droits de l'appelant, de `openecraft_view`) et `GET /projects/{name}/pages/{id}/svg`
   (une page en SVG) ; les deux ont besoin du droit de voir le projet et sont dessinés à

@@ -183,6 +183,43 @@ fn rename_follows_into_the_items_of_the_project_and_its_standards() {
 }
 
 #[test]
+fn rename_follows_into_the_symbols_of_the_project_and_its_standards() {
+    let mut prj = project();
+    define(&mut prj, user("user.site", ObjectClass::Device)).unwrap();
+    let id = Schema::of(&prj).by_name("user.site").unwrap().id;
+    let symbol = |key: &str| {
+        let block = || Prim::PropertyBlock(crate::symbols::PropertyBlock {
+            rows: vec![BlockRow::Property(key.into()), BlockRow::Text("user.site".into())],
+            pos: crate::geom::p(1.0, 2.0),
+            step: crate::geom::p(0.0, 3.0),
+            size: 2.0,
+            anchor: crate::symbols::Anchor::Left,
+            angle: 0.0,
+            align: crate::symbols::BlockAlign::Start,
+            color: None,
+        });
+        let hidden = Prim::When { when: "true".into(), draw: Box::new(block()) };
+        let shipped = crate::symlib::from_def(crate::symbols::builtin("coil").unwrap(), &[]);
+        crate::symlib::UserSymbol { key: "user:site".into(), prims: vec![block(), hidden], default_values: [(key.to_string(), "x".to_string())].into(), ..shipped }
+    };
+    prj.symbols.push(symbol("user.site"));
+    for standard in ["acme", "other"] {
+        prj.standards.libraries.entry(standard.into()).or_default().symbol.push(symbol("user.site"));
+    }
+    rename(&mut prj, id, "user.plant").unwrap();
+    assert_eq!(prj.symbols[0], symbol("user.plant"));
+    for standard in ["acme", "other"] {
+        assert_eq!(prj.standards.libraries[standard].symbol[0], symbol("user.plant"), "{standard}");
+    }
+    // Named by none of them, the list stays the same snapshot.
+    let before = prj.symbols.clone();
+    define(&mut prj, user("user.other", ObjectClass::Device)).unwrap();
+    let id = Schema::of(&prj).by_name("user.other").unwrap().id;
+    rename(&mut prj, id, "user.more").unwrap();
+    assert!(prj.symbols.same_snapshot(&before));
+}
+
+#[test]
 fn rename_follows_into_the_texts_of_pages_and_report_forms_and_the_conditions_of_rules() {
     use crate::model::forms::{FormLayout, ReportForm, ReportScheme};
     use crate::model::rules::{Check, Condition, Level, Op, RuleSet, Scope};

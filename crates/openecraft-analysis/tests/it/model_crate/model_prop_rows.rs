@@ -1,11 +1,9 @@
-#![allow(unused_imports)]
 use openecraft_core::model::prop_rows::*;
 // uses of the module
-use openecraft_core::model::prop_value::{self, PropValue};
+use openecraft_core::model::prop_value::PropValue;
 use openecraft_core::model::properties::PropId;
 use openecraft_core::units::UnitGroup;
-use serde::{Deserialize, Deserializer, Serialize, Serializer};
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use openecraft_core::history::History;
 use openecraft_core::model::{DeviceData, Project, SymbolInst};

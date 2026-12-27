@@ -420,6 +420,11 @@ fn finished(saved: Saved, revision: &mut Revision) -> Result<Revision, String> {
     Ok(*revision)
 }
 
+/// An error for a save that is recorded but not finished.
+fn pending(seen: Option<&Tracked>) -> Result<(), String> {
+    seen.and_then(Tracked::pending).map_or(Ok(()), |error| Err(folder::recorded(error)))
+}
+
 fn counted(result: Result<Revision, String>, saved: Saved) -> Result<Saved, String> {
     match result {
         Ok(_) => Ok(saved),
@@ -516,6 +521,8 @@ pub struct FolderStore {
     index: PathBuf,
     /// The files as [`ProjectStore::load`] read them or the last save left them.
     seen: Mutex<Option<Tracked>>,
+    /// What opening the folder noted ([`Tracked::notes`]).
+    notes: Vec<String>,
     revision: Revision,
     last: Saved,
 }
@@ -528,12 +535,12 @@ impl FolderStore {
 
     /// [`FolderStore::open`] on the file system `fs`.
     pub fn open_in(fs: &Fs, index: &Path) -> Result<FolderStore, String> {
-        folder::ready(&**fs, index)?;
-        Ok(FolderStore::with(fs, index, None))
+        let notes = folder::ready(&**fs, index)?;
+        Ok(FolderStore { notes, ..FolderStore::with(fs, index, None) })
     }
 
     fn with(fs: &Fs, index: &Path, seen: Option<Tracked>) -> FolderStore {
-        FolderStore { fs: fs.clone(), index: index.to_path_buf(), seen: Mutex::new(seen), revision: 0, last: Saved::default() }
+        FolderStore { fs: fs.clone(), index: index.to_path_buf(), seen: Mutex::new(seen), notes: Vec::new(), revision: 0, last: Saved::default() }
     }
 
     /// Writes the project into the folder of the index file and opens it.
@@ -551,11 +558,17 @@ impl FolderStore {
     /// (`seen`, [`FolderStore::into_seen`]) between its saves: files another program changed since
     /// are kept and counted, a file changed by both is an error and nothing is written. What was
     /// seen of another project, or nothing, makes the folder hold `prj`.
+    /// A save that is recorded but not finished ([`Tracked::pending`]) is an error that says so.
     pub fn save_to(index: &Path, prj: &Project, seen: &mut Option<Tracked>) -> Result<Saved, String> {
-        let mut store = FolderStore::with(&fsys::native(), index, seen.take());
-        let result = store.save_counted(prj);
-        *seen = store.into_seen();
-        result
+        let saved = FolderStore::save_recorded(index, prj, seen)?;
+        pending(seen.as_ref())?;
+        Ok(saved)
+    }
+
+    /// [`FolderStore::save_to`] that counts a save as done once it is recorded: `seen` then tells why it is not
+    /// finished ([`Tracked::pending`]).
+    pub fn save_recorded(index: &Path, prj: &Project, seen: &mut Option<Tracked>) -> Result<Saved, String> {
+        folder::save_tracked_in(&fsys::Native, index, prj, seen)
     }
 
     /// The project as [`ProjectStore::load`] reads it, without remembering its files for a save:
@@ -617,7 +630,8 @@ impl ProjectStore for MemoryStore {
 
 impl ProjectStore for FolderStore {
     fn load(&self) -> Result<Loaded, String> {
-        let (project, conversion, seen) = folder::open_tracked_in(&*self.fs, &self.index)?;
+        let (project, conversion, mut seen) = folder::open_tracked_in(&*self.fs, &self.index)?;
+        seen.note_first(self.notes.clone());
         *self.seen.lock().unwrap_or_else(|e| e.into_inner()) = Some(seen);
         Ok(Loaded { project, conversion, changed: Vec::new() })
     }
@@ -629,12 +643,14 @@ impl ProjectStore for FolderStore {
         let seen = self.seen.get_mut().unwrap_or_else(|e| e.into_inner());
         let writes = [&changes.pages, &changes.records, &changes.files];
         self.last = folder::commit_tracked_in(&*self.fs, &self.index, &writes, &removed, seen).map_err(|e| tr_fmt!("The commit failed: {}", e))?;
+        pending(seen.as_ref())?;
         finished(self.last, &mut self.revision)
     }
     fn save(&mut self, prj: &Project) -> Result<Revision, String> {
         self.last = Saved::default();
         let seen = self.seen.get_mut().unwrap_or_else(|e| e.into_inner());
         self.last = folder::save_tracked_in(&*self.fs, &self.index, prj, seen)?;
+        pending(seen.as_ref())?;
         finished(self.last, &mut self.revision)
     }
     fn changes(&self, old: Option<&Project>, new: &Project, upgrade: bool) -> Result<Changeset, String> {

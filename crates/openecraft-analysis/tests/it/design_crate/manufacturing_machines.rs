@@ -1,9 +1,6 @@
-#![allow(unused_imports)]
 use openecraft_core::manufacturing::machines::*;
 // uses of the module
-use openecraft_core::model::Project;
-use openecraft_i18n::tr_fmt;
-use openecraft_core::model::manufacturing::{Dialect, Machine, MachineKind, Tool, ToolKind};
+use openecraft_core::model::manufacturing::{Dialect, Machine, MachineKind, ToolKind};
 use openecraft_core::model::manufacturing::{DEFAULT_BAR, DEFAULT_SHEET};
 use openecraft_core::sample::demo_project;
 
