@@ -348,7 +348,17 @@ pub fn of_device(prj: &Project, tag: &str) -> Option<Protection> {
     crate::sizing::protective_parts(prj, tag, None).into_iter().find_map(|(p, kind)| {
         // A fuse base or fuse switch disconnector protects with its fuse links.
         let link = crate::sizing::fuse_link(prj, tag);
-        Protection::of_part(&link.unwrap_or(p), kind)
+        let mut found = Protection::of_part(&link.unwrap_or(p), kind)?;
+        // The magnetic release of a motor protection switch is fixed: a lower setting of the device does not lower its
+        // current.
+        if found.characteristic == Characteristic::Motor {
+            let full = crate::sizing::part(prj, &found.part).and_then(|p| crate::sizing::parse_current(&p.current));
+            if let Some(full) = full {
+                let (lo, hi) = found.instantaneous;
+                found.instantaneous = (lo * full / found.rated, hi * full / found.rated);
+            }
+        }
+        Some(found)
     })
 }
 

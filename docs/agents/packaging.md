@@ -3,9 +3,14 @@
 Commands beyond the three checks of `AGENTS.md`: the programs, the web pages, the benchmarks,
 the installers, the Docker images, CI and releases.
 
+- **GitHub Actions CI is off** ([D-H3](../roadmap/decisions.md#d-h3)): the checks of `AGENTS.md` are run locally. What this
+  page says CI, its job `bench` or `bench.yml` runs describes the workflows as written; run the benchmarks by hand.
 - Test profile: `cargo test` builds the workspace crates with `opt-level = 1` (`[profile.test]`
   of the root `Cargo.toml`, debug assertions kept), `cargo build` / `cargo run` with 0: a
   test run after a debug build compiles the workspace crates once more
+- Patched crates (`vendor/`, each with its `PATCHED.md`) are no members of the workspace, so the three checks
+  do not run their tests. **After every change under `vendor/snow`** (the encryption of shared folders) run
+  `cargo test --manifest-path vendor/snow/Cargo.toml` too: only its `tests/zeroize.rs` checks that keys are overwritten
 - Dependencies in debug and test builds: `opt-level = 2`, except `cadmpeg-ir`, `cadmpeg-codec-iges`,
   `cadmpeg-codec-step`, `monstertruck-io` and `acadrust` (STEP, IGES and DWG) with 0
   (`[profile.dev.package.…]` of the root `Cargo.toml`); reading such a file is slower in a debug

@@ -76,3 +76,13 @@ fn a_port_that_joins_a_bus_system_takes_its_kind() {
     hw.connect(PortRef::new(2, "X1 P1"), PortRef::of_device(3), "").unwrap();
     assert_eq!((hw.ports[0].bus, hw.ports[0].kind), (4, BusKind::EtherCat));
 }
+
+#[test]
+fn a_signal_type_names_one_or_two_functions() {
+    assert_eq!(signal_functions("DI"), [(true, false)]);
+    assert_eq!(signal_functions("di/do"), [(true, false), (false, false)]);
+    assert_eq!(signal_functions("F-DO"), [(false, false)]);
+    assert_eq!(signal_functions("f-di"), [(true, false)]);
+    assert_eq!(signal_functions("AI / AO"), [(true, true), (false, true)]);
+    assert!(signal_functions("24 V DC").is_empty() && signal_functions("").is_empty());
+}

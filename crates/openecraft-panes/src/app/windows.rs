@@ -470,13 +470,22 @@ fn fits(session: &Session) -> Result<(), String> {
 }
 
 /// Adds the part `number` chosen in the part selection to the device `tag` as the step `assign_part` of the command
-/// line; a device no longer in the project is refused.
-pub fn assign_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, tag: &str, number: &str) -> Result<(), String> {
+/// line, with its required accessories and the `accessories` (also lists) chosen with it; a device no longer in the
+/// project is refused.
+pub fn assign_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, tag: &str, number: &str, accessories: &[String]) -> Result<(), String> {
     if !session.prj.all_tags().iter().any(|t| t == tag) {
         return Err(tr_fmt!("No device {}", tag));
     }
     edit_copy(session, "assign_part", |prj| {
-        parts::add_to_device(prj, db, tag, number, 1);
+        let had: Vec<u64> = prj.devices.get(tag).map(|d| d.parts.iter().map(|r| r.id).collect()).unwrap_or_default();
+        parts::assign_part(prj, db, tag, number, 1)?;
+        // Lists first: an accessory chosen that came with one is there already.
+        let (lists, single): (Vec<&String>, Vec<&String>) = accessories.iter().partition(|a| parts::find_part(prj, Some(db), a).is_some_and(|p| p.is_accessory_list()));
+        for a in lists.into_iter().chain(single) {
+            if !prj.devices[tag].parts.iter().any(|r| r.number == *a && !had.contains(&r.id)) {
+                parts::add_accessory(prj, db, tag, a, 1)?;
+            }
+        }
         Ok(())
     })
 }
@@ -485,7 +494,7 @@ pub fn assign_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, 
 /// `replace_part` of the command line.
 pub fn replace_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, tag: &str, old: &str, number: &str) -> Result<(), String> {
     edit_copy(session, "replace_part", |prj| {
-        let required = !openecraft_core::settings::get_bool(prj, openecraft_core::settings::SKIP_REQUIRED_ACCESSORIES);
+        let required = parts::adds_required_accessories(prj);
         parts::replace_part(prj, db, tag, old, number, required)
     })
 }

@@ -60,8 +60,10 @@ Building	Clădire
 Buildings	Clădiri
 Built-in scheme: copy it to change it.	Schemă integrată: copiați-o pentru a o modifica.
 Bundles	Mănunchiuri
+Bus coupler	Cuplor de magistrală
 Busbar	Bară colectoare
 Busbar holder	Suport pentru bare colectoare
+CPU	CPU
 Cable	Cablu
 Cable clamp rail	Șină de fixare a cablurilor
 Cable core	Fir de cablu
@@ -77,6 +79,7 @@ Cannot read {}: {}	{} nu poate fi citit: {}
 Cannot run git: {}	Nu se poate rula git: {}
 Cannot start {}: {}	{} nu poate fi pornit: {}
 Cannot write {}: {}	{} nu poate fi scris: {}
+Card	Card
 Catalog	Catalog
 Catalog id	ID catalog
 Category	Categorie
@@ -453,6 +456,7 @@ Name of the template	Numele șablonului
 Name of the title block	Numele cartușului
 Net	Rețea
 Never	Niciodată
+New accessory list	Listă nouă de accesorii
 New group	Grup nou
 New installation	Instalație nouă
 New name	Nume nou
@@ -645,6 +649,7 @@ Potentials	Potențiale
 Power	Putere
 Power (kW)	Putere (kW)
 Power loss	Putere disipată
+Power supply	Alimentare
 Power supply unit	Sursă de alimentare
 Pre-planning	Preplanificare
 Preferred: the routing takes a longer way along it	Preferată: pozarea acceptă un traseu mai lung pe ea
@@ -722,6 +727,7 @@ Remove the level	Elimină nivelul
 Remove the lightning protection system	Elimină protecția contra trăsnetului
 Remove the reference point	Eliminați punctul de referință
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	Au fost eliminate {} intrări de istoric și {} fișiere; baza de date are {} MB în loc de {} MB
+Removes the point	Elimină punctul
 Rename the devices whose letters do not fit the scheme	Redenumirea dispozitivelor ale căror litere nu corespund schemei
 Repair	Reparație
 Report	Raport
@@ -748,6 +754,7 @@ Rework	Remaniere
 Right	Dreapta
 Right side	Partea dreaptă
 Role	Rol
+Roles	Roluri
 Roof	Plafon
 Room	Încăpere
 Room (location, e.g. +ROOM1); without: every room	Încăpere (loc, de ex. +ROOM1); fără: fiecare încăpere
@@ -802,6 +809,7 @@ Sign in with Cloudflare Access in the web browser…	Autentificare cu Cloudflare
 Sign out	Deconectare
 Sign the report	Semnează raportul
 Signal lamp	Lampă de semnalizare
+Signal range	Domeniu de semnal
 Signal type	Tip de semnal
 Signature	Semnătură
 Signed	Semnat
@@ -817,6 +825,7 @@ Single-line diagram	Schemă monofilară
 Site	Teren
 Site plan	Plan de situație
 Size	Dimensiune
+Slot	Fantă
 Smallest illuminance	Cea mai mică iluminare
 Socket side	Partea mufei
 Solenoid not linked	Bobină nelegată
@@ -830,6 +839,7 @@ Standards	Standarde
 Start	Start
 Started	Început
 State	Stare
+Station	Stație
 Status	Stare
 Step {} of the batch ({}) failed, the batch was taken back: {}	Pasul {} al lotului ({}) a eșuat, lotul a fost anulat: {}
 Stop	Oprire
@@ -877,6 +887,7 @@ Texts	Texte
 The PLC plugin is switched off	Pluginul PLC este dezactivat
 The change could not be made an undo step and was not made	Modificarea nu a putut deveni un pas de anulare și nu a fost făcută
 The changes are listed as files only: {}	Modificările sunt listate doar ca fișiere: {}
+The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Comenzile în ordinea lor: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
 The first {} of {} rows	Primele {} din {} rânduri
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului

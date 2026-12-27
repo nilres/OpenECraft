@@ -30,6 +30,19 @@ conducteur qui aboutit à un appareil de protection plus petit – une dérivati
 jeu de barres vers un disjoncteur – est protégé contre les surcharges par cet appareil
 (IEC 60364-4-43, 433.2.2), sauf s'il alimente aussi un contact ou un interrupteur.
 
+**Valeurs assignées définies pour un appareil** : *Courant assigné* et *Puissance
+assignée* dans les propriétés d'un appareil passent avant les données de son article –
+dans le dimensionnement électrique, le bilan de puissance, le calcul de court-circuit,
+l'échauffement, le bus KNX et la simulation. Si une seule des deux est définie pour un
+moteur, un variateur, un chauffage, une vanne, un frein, un appareil de signalisation ou
+une alimentation, l'autre suit en proportion de celle de l'article. Ce sont les valeurs
+de la fonction principale de l'appareil (le disjoncteur, pas sa commande motorisée ; le
+bouton-poussoir, pas son voyant). Le contrôle signale une valeur qui n'est pas un nombre
+supérieur à 0 ; les calculs prennent alors celle de l'article. Quand les articles d'un
+appareil n'ont pas de modèles de fonction, c'est son article principal qui protège ; le
+contrôle signale un appareil dessiné comme appareil de protection dont aucun article
+n'en est un avec un courant assigné.
+
 ## Calculs électriques et vérification
 
 **Calculs électriques et vérification** (*Outils › Calculs électriques…*) :

@@ -1,11 +1,6 @@
-#![allow(unused_imports)]
 use openecraft_core::symbols::*;
 // uses of the module
-use openecraft_i18n::tr;
-use openecraft_core::geom::{p, P, R};
-use serde::{Deserialize, Serialize};
-use std::sync::{Arc, OnceLock};
-use openecraft_core::symbols::iec_kind;
+use openecraft_core::geom::p;
 
 #[test]
 fn pins_on_grid_and_keys_unique() {

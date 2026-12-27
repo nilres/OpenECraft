@@ -27,6 +27,17 @@ from a
 busbar to a circuit breaker – is protected against overload by that device
 (IEC 60364-4-43, 433.2.2), unless it feeds a contact or a switch too.
 
+**Ratings set for a device**: *Rated current* and *Rated power* in the properties of a
+device come before the data of its part – in the electrical sizing, the load
+calculation, the short circuit calculation, the temperature rise, the KNX bus and the
+simulation. With only one of them set for a motor, a drive, a heater, a valve, a brake,
+a signal device or a power supply, the other one follows in proportion to that of the
+part. They are the ratings of the leading function of the device (the circuit breaker,
+not its motor operator; the push button, not the lamp in it). The check reports a value
+that is no number above 0; the calculations then take that of the part. Of a device
+whose parts have no function templates its main part protects; the check reports a
+device drawn as a protective device none of whose parts is one with a rated current.
+
 ## Electrical calculations and verification
 
 **Electrical calculations and verification** (*Tools › Electrical calculations…*):

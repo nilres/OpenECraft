@@ -261,3 +261,214 @@ fn a_page_output_from_another_project_keeps_the_name_of_its_block() {
     remove_block(&mut prj, block);
     assert_eq!(prj.pages.last().unwrap().report, page.report);
 }
+
+/// A project with a report block "Names" and the reports that give it the rows `groups` (one of each group named).
+fn with_rows(groups: &[&str], block: ReportBlock) -> (Project, Vec<crate::ext::Report>) {
+    let rows: Vec<String> = groups.iter().map(|g| (*g).to_string()).collect();
+    let mut reg = crate::ext::Registry::default();
+    reg.report("of_plugin", "Of a plugin", move |_: &Project, _: &Analysis| {
+        let mut t = Table::new(["Group", "Row"]);
+        t.tag_columns = vec![0];
+        rows.iter().enumerate().for_each(|(i, g)| t.push(vec![g.clone(), i.to_string()], None));
+        Ok(t)
+    });
+    let mut prj = demo_project();
+    let kind = ReportId::new("of_plugin");
+    prj.forms.reports.insert(kind, ReportForm { rows: 5, ..Default::default() });
+    let id = prj.new_id();
+    prj.report_blocks.push(ReportBlock { id, name: "Names".into(), kind, ..block });
+    (prj, reg.reports)
+}
+
+fn analysis_of(prj: &Project, reports: &[crate::ext::Report]) -> Analysis {
+    let mut an = Analysis::build(prj);
+    an.set_reports(reports.to_vec());
+    an
+}
+
+/// The second column of the rows on every page of the block.
+fn shown(prj: &Project, reports: &[crate::ext::Report], block: &str) -> Vec<Vec<String>> {
+    let an = analysis_of(prj, reports);
+    report_pages(prj, Some(block)).into_iter().map(|i| page_table(prj, &an, i).unwrap().rows.into_iter().map(|r| r[1].clone()).collect()).collect()
+}
+
+#[test]
+fn a_group_starts_on_a_page_only_where_enough_of_its_rows_fit() {
+    let groups = ["a", "a", "a", "b", "b", "b", "b", "b", "b", "b", "b", "c"];
+    let pages = |keep| {
+        let (mut prj, reports) = with_rows(&groups, ReportBlock { per_group: false, group_rows: keep, ..Default::default() });
+        generate_all_with(&mut prj, reports.clone()).unwrap();
+        let rows = shown(&prj, &reports, "Names");
+        assert_eq!(rows.concat(), (0..groups.len()).map(|i| i.to_string()).collect::<Vec<_>>(), "every row once, in order");
+        assert_eq!(stale_blocks(&prj, || analysis_of(&prj, &reports)), (vec![], vec![]));
+        rows.iter().map(Vec::len).collect::<Vec<_>>()
+    };
+    assert_eq!(pages(0), [5, 5, 2]);
+    assert_eq!(pages(2), [5, 5, 2], "two rows of b fit on the first page");
+    // b starts on the second page; it does not fit on one and goes on on the third.
+    assert_eq!(pages(3), [3, 5, 4]);
+    assert_eq!(pages(100), [3, 5, 4]);
+}
+
+#[test]
+fn changing_the_least_rows_of_a_group_changes_the_pages_that_are_there() {
+    let (mut prj, reports) = with_rows(&["a", "a", "a", "b", "b", "b"], ReportBlock { per_group: false, auto: true, ..Default::default() });
+    generate_all_with(&mut prj, reports.clone()).unwrap();
+    let first = prj.pages[report_pages(&prj, Some("Names"))[0]].id;
+    prj.report_blocks[0].group_rows = 3;
+    let an = analysis_of(&prj, &reports);
+    assert!(outdated(&prj, &an));
+    assert_eq!(follow(&mut prj, &an), 1);
+    assert_eq!(shown(&prj, &reports, "Names"), [["0", "1", "2"], ["3", "4", "5"]]);
+    assert_eq!(prj.pages[report_pages(&prj, Some("Names"))[0]].id, first);
+    assert!(!outdated(&prj, &analysis_of(&prj, &reports)));
+}
+
+#[test]
+fn every_row_stays_on_one_page_until_a_block_with_least_rows_is_generated_again() {
+    let groups = |a: usize| [vec!["a"; a], vec!["b"; 8]].concat();
+    for auto in [false, true] {
+        let (mut prj, reports) = with_rows(&groups(4), ReportBlock { per_group: false, group_rows: 3, auto, ..Default::default() });
+        generate_all_with(&mut prj, reports.clone()).unwrap();
+        assert_eq!(shown(&prj, &reports, "Names").iter().map(Vec::len).collect::<Vec<_>>(), [4, 5, 3]);
+        // A row less: the page breaks wait for the next generation, and until then no row is lost or shown twice.
+        let (_, fewer) = with_rows(&groups(3), ReportBlock::default());
+        assert_eq!(shown(&prj, &fewer, "Names").concat(), (0..11).map(|i| i.to_string()).collect::<Vec<_>>());
+        // As many pages are needed, with other breaks: told also where a locked page keeps the block from following.
+        let page = report_pages(&prj, Some("Names"))[1];
+        prj.pages[page].locked = true;
+        let an = analysis_of(&prj, &fewer);
+        assert_eq!(follow(&mut prj, &an), 0);
+        assert_eq!(stale_blocks(&prj, || analysis_of(&prj, &fewer)), (vec![], vec!["Names".to_string()]));
+        prj.pages[page].locked = false;
+        generate_all_with(&mut prj, fewer.clone()).unwrap();
+        assert_eq!(shown(&prj, &fewer, "Names").iter().map(Vec::len).collect::<Vec<_>>(), [3, 5, 3]);
+        assert_eq!(stale_blocks(&prj, || analysis_of(&prj, &fewer)), (vec![], vec![]));
+    }
+}
+
+#[test]
+fn shortened_tags_do_not_change_the_rows_of_the_pages() {
+    let groups = ["-X0", "=A1-X1", "=A1-X1", "=A2-X1", "=A2-X1", "=A2-X1", "=A2-X1", "=A2-X1"];
+    let product = crate::model::TagParts { product: true, ..crate::model::TagParts::NONE };
+    let pages = |per_group, block_groups: &str| {
+        let view = crate::model::report_blocks::ReportView { tag_parts: Some(product), ..Default::default() };
+        let (mut prj, reports) = with_rows(&groups, ReportBlock { per_group, group_rows: 10, groups: block_groups.into(), view, ..Default::default() });
+        generate_all_with(&mut prj, reports.clone()).unwrap();
+        let first = page_table(&prj, &analysis_of(&prj, &reports), report_pages(&prj, Some("Names"))[0]).unwrap();
+        assert!(first.rows.iter().all(|r| !r[0].contains('=')), "{:?}", first.rows);
+        shown(&prj, &reports, "Names")
+    };
+    assert_eq!(pages(false, ""), [vec!["0", "1", "2"], vec!["3", "4", "5", "6", "7"]]);
+    // The groups are those of the full tags on the pages too.
+    assert_eq!(pages(true, ""), [vec!["0"], vec!["1", "2"], vec!["3", "4", "5", "6", "7"]]);
+    assert_eq!(pages(false, "=A1*"), [["1", "2"]]);
+}
+
+#[test]
+fn a_block_without_rows_has_a_page_when_it_says_so() {
+    let count = |per_group, empty_page| {
+        let (mut prj, reports) = with_rows(&["a"], ReportBlock { per_group, empty_page, groups: "-X9".into(), ..Default::default() });
+        generate_all_with(&mut prj, reports.clone()).unwrap();
+        let rows = shown(&prj, &reports, "Names");
+        assert!(rows.concat().is_empty(), "no rows of other groups: {rows:?}");
+        assert_eq!(stale_blocks(&prj, || analysis_of(&prj, &reports)), (vec![], vec![]));
+        rows.len()
+    };
+    assert_eq!([count(true, false), count(true, true)], [0, 1]);
+    assert_eq!([count(false, false), count(false, true)], [1, 1]);
+}
+
+#[test]
+fn an_empty_result_leaves_frozen_pages_and_the_last_page_of_the_project() {
+    let (mut prj, reports) = with_rows(&["a"], ReportBlock { per_group: true, ..Default::default() });
+    generate_all_with(&mut prj, reports.clone()).unwrap();
+    let (_, none) = with_rows(&[], ReportBlock::default());
+    // The page fixed for itself stays, that of the block goes.
+    let mut alone = prj.pages[report_pages(&prj, Some("Names"))[0]].clone();
+    alone.id = prj.new_id();
+    alone.report.as_mut().unwrap().frozen = Some(PageTable::default());
+    prj.pages.push(alone.clone());
+    let mut emptied = prj.clone();
+    generate_all_with(&mut emptied, none.clone()).unwrap();
+    assert_eq!(report_pages(&emptied, Some("Names")).into_iter().map(|i| emptied.pages[i].id).collect::<Vec<_>>(), [alone.id]);
+    // A frozen block keeps its pages.
+    let an = analysis_of(&prj, &reports);
+    set_frozen(&mut prj, &an, 0, true).unwrap();
+    let frozen = prj.clone();
+    generate_all_with(&mut prj, none.clone()).unwrap();
+    assert_eq!(prj, frozen);
+    // A project never loses its only page.
+    let an = analysis_of(&prj, &none);
+    set_frozen(&mut prj, &an, 0, false).unwrap();
+    let of_block = prj.pages[report_pages(&prj, Some("Names"))[0]].id;
+    prj.pages.retain(|p| p.id == of_block);
+    assert!(generate_all_with(&mut prj, none).is_err());
+    assert_eq!(prj.pages.len(), 1);
+}
+
+#[test]
+fn a_block_keeps_its_pages_through_a_rename_and_a_new_block_of_the_old_name() {
+    let (mut prj, reports) = with_rows(&["a", "b"], ReportBlock::default());
+    generate_all_with(&mut prj, reports.clone()).unwrap();
+    let ids = |prj: &Project, name: &str| report_pages(prj, Some(name)).into_iter().map(|i| prj.pages[i].id).collect::<Vec<_>>();
+    let pages = ids(&prj, "Names");
+    assert!(rename_block(&mut prj, "Names", "Renamed"));
+    let id = prj.new_id();
+    let copy = ReportBlock { id, name: "Names".into(), result: String::new(), ..prj.report_blocks[0].clone() };
+    prj.report_blocks.push(copy);
+    generate_all_with(&mut prj, reports.clone()).unwrap();
+    assert_eq!(ids(&prj, "Renamed"), pages);
+    let own = ids(&prj, "Names");
+    assert!(own.len() == 2 && own.iter().all(|p| !pages.contains(p)), "a copy of a block makes its own pages");
+    // Pages copied within the project are the user's.
+    let of_block = report_pages(&prj, Some("Names"));
+    let copied = crate::transfer::duplicate_pages(&mut prj, &of_block, None).unwrap().pages;
+    assert_eq!(ids(&prj, "Names"), own);
+    assert!(prj.pages.iter().filter(|p| copied.contains(&p.id)).all(|p| p.report.as_ref().unwrap().block_id == 0));
+}
+
+#[test]
+fn detached_pages_keep_their_content_and_the_block_makes_new_ones() {
+    let (mut prj, reports) = with_rows(&["a", "b"], ReportBlock::default());
+    generate_all_with(&mut prj, reports.clone()).unwrap();
+    assert!(detach_pages(&mut prj, 0).is_err(), "the pages of a live block are not detached");
+    let an = analysis_of(&prj, &reports);
+    set_frozen(&mut prj, &an, 0, true).unwrap();
+    let pages = report_pages(&prj, Some("Names"));
+    let mut locked = prj.clone();
+    locked.pages[pages[1]].locked = true;
+    let before = locked.clone();
+    assert!(detach_pages(&mut locked, 0).unwrap_err().contains("locked"));
+    assert_eq!(locked, before);
+    let tables: Vec<_> = pages.iter().map(|&i| page_table(&prj, &an, i)).collect();
+    assert_eq!(detach_pages(&mut prj, 0).unwrap().len(), 2);
+    assert!(report_pages(&prj, Some("Names")).is_empty() && prj.report_blocks[0].frozen);
+    // Neither a new block of the name, a removal nor another generation touches them.
+    set_frozen(&mut prj, &an, 0, false).unwrap();
+    generate_all_with(&mut prj, reports.clone()).unwrap();
+    assert_eq!(report_pages(&prj, Some("Names")).len(), 2);
+    remove_block(&mut prj, 0);
+    let read = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(pages.iter().map(|&i| page_table(&read, &an, i)).collect::<Vec<_>>(), tables);
+    assert_eq!(refuse_fixed(&read.pages[pages[0]]).unwrap_err(), format!("Page {} has fixed content", read.pages[pages[0]].name));
+}
+
+#[test]
+fn a_page_output_from_another_project_is_none_of_a_block_of_the_same_name() {
+    let (mut src, reports) = with_rows(&["a"], ReportBlock::default());
+    src.info.name = "Source".into();
+    generate_all_with(&mut src, reports.clone()).unwrap();
+    let an = analysis_of(&src, &reports);
+    let pages = report_pages(&src, Some("Names"));
+    let (mut target, _) = with_rows(&["a"], ReportBlock::default());
+    assert_eq!(output_to_project(&src, &an, &pages, &mut target), Ok(1));
+    let read = Project::from_json(&target.to_json()).unwrap();
+    assert!(report_pages(&read, Some("Names")).is_empty());
+    assert_eq!(block_tree(&read, &BlockLevel::default()).fixed.len(), 1);
+    // Nothing tells the block of a project without a name from one of the target.
+    src.info.name.clear();
+    let (mut target, _) = with_rows(&["a"], ReportBlock::default());
+    output_to_project(&src, &an, &pages, &mut target).unwrap();
+    assert!(report_pages(&Project::from_json(&target.to_json()).unwrap(), Some("Names")).is_empty());
+}

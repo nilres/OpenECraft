@@ -39,6 +39,16 @@ fn the_devices_of_a_line_draw_their_bus_current_from_its_supplies() {
 }
 
 #[test]
+fn a_supply_gives_the_rated_current_set_for_it() {
+    let mut prj = project(&[("-T1", "GEN.KNX-PS-320", "1.1"), ("-K1", "GEN.KNX-SA-24-16A", "1.1.1")]);
+    for tag in ["-T1", "-K1"] {
+        crate::properties::set(&mut prj, &Object::Device(tag.into()), "device.rated_current", "640 mA").unwrap();
+    }
+    // An actuator is no supply, whatever its rated current.
+    assert_eq!(devices(&prj).iter().map(|d| d.supply.round()).collect::<Vec<_>>(), [0.0, 640.0]);
+}
+
+#[test]
 fn addresses_given_twice_or_no_address_and_lines_without_enough_supply_are_reported() {
     let prj = project(&[("-K1", "GEN.KNX-SA-8-16A", "1.1.1"), ("-K2", "GEN.KNX-SA-8-16A", "1.1.1"), ("-K3", "GEN.KNX-SA-4-16A", "1.1.300"), ("-K4", "GEN.KNX-HA-6", "1.2.1"), ("-T2", "GEN.KNX-PS-320", "1.2")]);
     let m = messages(&prj);

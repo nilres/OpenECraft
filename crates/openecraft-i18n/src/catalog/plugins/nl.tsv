@@ -47,7 +47,6 @@ Adds a task area to a room: a rectangle at a height where the light is calculate
 Adds a text to a page	Voegt een tekst toe aan een pagina
 Adds all lines of the project texts to the dictionary, optionally removing entries no longer used	Voegt alle regels van de projectteksten toe aan het woordenboek en verwijdert optioneel items die niet meer worden gebruikt
 Adds an accessory to a cable end: gland, EMC gland, connector, strain relief, shield clamp, protective hose, end sleeve, marker	Voegt toebehoren toe aan een kabeleinde: wartel, EMC-wartel, connector, trekontlasting, afschermklem, beschermslang, adereindhuls, markering
-Adds an accessory to a device; it must fit one of the device's parts	Voegt toebehoren toe aan een apparaat; het moet op een van de artikelen van het apparaat passen
 Adds an air-termination rod on the roofs of a building, joined to its air-termination conductors; the building gets a lightning protection system of class III if it has none	Voegt een opvangstaaf op de daken van een gebouw toe, verbonden met de opvanggeleiders; het gebouw krijgt een bliksembeveiliging van klasse III als het er geen heeft
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Voegt een aardelektrode aan een gebouw toe: een funderingsaarde in de vloerplaat van het laagste niveau langs de buitenmuren in mazen, een ringaarde in de grond rond de muren of een aardpen; het materiaal gaat naar de stuklijst
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Voegt een behuizing toe: van een systeem in een van de formaten (of een aangepast formaat), of uit een behuizingsartikel
@@ -413,6 +412,7 @@ Fix the errors	Fouten verhelpen
 Fixes the errors of the project check one after the other	Verhelpt de fouten van de projectcontrole een voor een
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Kenmerken gescheiden door komma's: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Platte daken en vrijstaand: richting waarin de modules wijzen in graden, tegen de klok in van bovenaf gezien (0: naar +z)
+For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Voor een symbool: de sleutel van het meegeleverde symbool in plaats waarvan het wordt getekend, bijv. coil; beide moeten dezelfde aansluitpunten hebben
 Forgets the manual order of the pins of a plug: they follow their designations	Vergeet de handmatige volgorde van de pinnen van een stekker: ze volgen hun aanduidingen
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulier: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klem- en kabelschema's als tekening), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Formaat van de apparaatnaam, een expressie van de formaattaal: letter, n (teller, alleen of als pad(n, width)), page, column en row verbonden met &; standaard het aanduidingsformaat van het project (device_tags), anders letter & n
@@ -935,6 +935,7 @@ One end of the connection, e.g. -K1:13	Eén uiteinde van de verbinding, bijv. -K
 One end, e.g. -K1:A1	Eén uiteinde, bijv. -K1:A1
 One row per printed label instead of a count	Eén rij per afgedrukt label in plaats van een aantal
 Only a cable duct can be closed or preferred	Alleen een kabelgoot kan worden afgesloten of de voorkeur krijgen
+Only a symbol can be copied under another key, that of a shipped symbol: {}	Alleen een symbool kan onder een andere sleutel worden gekopieerd, die van een meegeleverd symbool: {}
 Only devices on these pages (names separated by commas)	Alleen apparaten op deze pagina's (namen gescheiden door komma's)
 Only doors and windows open	Alleen deuren en ramen gaan open
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Alleen voor pagina's van dit type: schematic, cover, report, mounting, overview, graphic of document
@@ -1011,7 +1012,6 @@ Parameter {} does not go with {}	Parameter {} gaat niet samen met {}
 Parameters of the prompt	Parameters van de prompt
 Part lifecycle	Levenscyclus van artikelen
 Part number of a luminaire for the ceiling	Artikelnummer van een armatuur voor het plafond
-Part number of the accessory	Artikelnummer van het toebehoren
 Part number of the base	Artikelnummer van de basis
 Part number of the cable	Artikelnummer van de kabel
 Part number of the carrier (per metre)	Artikelnummer van de kabeldrager (per meter)
@@ -1047,7 +1047,6 @@ Places a connection definition point on a wire; the connection takes its number,
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Plaatst een hoek: daar komen twee draden in een rechte hoek samen, en aansluitpunten tegenover zijn armen worden ermee verbonden
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Plaatst een gericht T-stuk waar drie draden samenkomen: het benoemt het apparaat waar de twee draden van de verbinding beginnen (de bron) en de volgorde van hun doelen, in plaats van de schemavolgorde
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Plaatst een gerichte kruising waar twee draden kruisen: hij verbindt ze, en elk uiteinde van zijn lijn wordt eerst rechtdoor en dan naar een dwarse arm bedraad
-Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Plaatst een artikel op een pagina: het symbool van de hoofdfunctie met de aansluitaanduidingen, als nieuw apparaat waaraan het artikel wordt toegewezen (projectartikelen en voorbeeldcatalogus)
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Plaatst een symbool op een pagina als eigen functie; place_function tekent een bestaande functie nog een keer. Zonder aanduiding wordt de volgende vrije gebruikt; hulpcontacten krijgen de volgende vrije contactnummers van hun apparaat
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Plaatst een behuizing (+CAB1), een apparaat (-M1) of een machineplaats (+M1) bij een knooppunt van het tracénetwerk
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Plaatst een behuizingstoebehoren (ventilator, filter, kabelwartel, lamp, handgreep, PE-rail) op een vlak
@@ -1231,7 +1230,7 @@ Rule libraries of standards and customer rule sets with the limits in effect; en
 Rule number, from 1	Regelnummer, vanaf 1
 Run the check	De controle uitvoeren
 Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Voert een rapportdefinitie uit zonder haar op te slaan: de objecten van één soort die een filter behoudt, gesorteerd, met een kolom per formaat
-Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Voert opdrachten na elkaar uit als één wijziging: één stap voor ongedaan maken, met controles, rapporten en tekening één keer aan het einde bijgewerkt. Als een opdracht mislukt, wordt de hele batch teruggedraaid en noemt de fout de stap (geteld vanaf 0). Alleen opdrachten van de plug-ins kunnen stappen zijn, geen hulpmiddelen van de sessie zoals undo, save_project of add_page
+Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Steps are commands of the plugins, add_page and set_project_info (without a logo file), not tools of the session such as undo or save_project	Voert opdrachten na elkaar uit als één wijziging: één stap voor ongedaan maken, met controles, rapporten en tekening één keer aan het einde bijgewerkt. Als een opdracht mislukt, wordt de hele batch teruggedraaid en noemt de fout de stap (geteld vanaf 0). Stappen zijn opdrachten van de plug-ins, add_page en set_project_info (zonder logobestand), geen hulpmiddelen van de sessie zoals undo of save_project
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	SVG, HTML, PDF, DXF en DWG van de pagina's, productie- en PLC-lijsten, uitwisselingsbestanden voor kabelbomen en PLC, de kastlay-out in 3D en het vertaalwoordenboek
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Toe te voegen of te vervangen veiligheidsfunctie (op naam): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
 Safety functions (ISO 13849-1) with the performance level reached; adds, replaces or removes one	Veiligheidsfuncties (ISO 13849-1) met het bereikte performance level; voegt er een toe, vervangt of verwijdert er een
@@ -1446,7 +1445,6 @@ The cable has an overall shield	De kabel heeft een totale afscherming
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	De schakelingen gesimuleerd: drukknoppen, relais, lampen en motoren met hun spanningen en stromen, scenario's met verwachtingen
 The classes may overlap (no collision)	De klassen mogen overlappen (geen botsing)
 The clocks run in the time zone of the longitude of the plot again	De klokken lopen weer in de tijdzone van de lengtegraad van het perceel
-The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	De opdrachten in hun volgorde: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The configuration (JSON)	De configuratie (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	De aansluitpunten van symbool {} ({}) zijn niet die van een functie van artikel {} ({})
 The copies would leave the page	De kopieën zouden buiten de pagina komen
@@ -1518,6 +1516,8 @@ The standard {} has no {} {}	Norm {} heeft geen {} {}
 The standard {} is not in the list of {}: {}	Norm {} staat niet in de lijst van {}: {}
 The standard; empty takes the pin back	De norm; leeg haalt het vastzetten terug
 The straight line of a crossing: vertical or horizontal (default vertical)	De rechte lijn van een kruising: vertical of horizontal (standaard vertical)
+The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbool {} wordt gebruikt door de pagina's {}: na deze wijziging zou geen norm van het project het hebben
+The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbool {} van norm {} wordt met het programma meegeleverd: kopieer het naar het project (copy_symbol_to_project), wijzig de kopie en kopieer die naar de norm met as = {}
 The text height must be at least 0.5 mm	De teksthoogte moet minstens 0,5 mm zijn
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	De tekst die in elke invoer van de weergave is getypt, op naam, bijv. {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	De tijd van een beweging moet tussen 0,01 en 3600 s liggen

@@ -52,14 +52,17 @@ fn a_pan_sends_nothing_and_an_edit_only_the_changed_chunk() {
 
 #[test]
 fn a_kept_scene_is_taken_once() {
-    let (gpu, mut prj) = (PageGpu::default(), sample());
+    let (gpu, mut card, mut prj) = (PageGpu::default(), CardPage::default(), sample());
     let mut s = record(&prj, None);
-    let (steps, first) = gpu.prepare(&mut s);
+    let first = gpu.prepare(&mut card, &mut s).unwrap();
+    let steps = card.steps.clone();
     assert!(first.bytes > 0 && !steps.is_empty());
-    assert_eq!(gpu.prepare(&mut s), (steps, SceneStats { bytes: 0, ..first }), "drawn the same, nothing sent");
+    assert_eq!(card.geometry_bytes(), total(&s));
+    assert_eq!(gpu.prepare(&mut card, &mut s), Some(SceneStats { bytes: 0, ..first }), "nothing sent");
+    assert_eq!(card.steps, steps, "drawn the same");
     prj.pages[0].symbols[1].pos.x += 10.0;
     let mut moved = record(&prj, Some(&s));
-    assert!(gpu.prepare(&mut moved).1.bytes > 0);
+    assert!(gpu.prepare(&mut card, &mut moved).unwrap().bytes > 0);
 }
 
 #[test]
@@ -195,8 +198,233 @@ fn the_palette_uniform_follows_the_ink_codes() {
 }
 
 #[test]
-fn from_env_is_off_without_the_variable() {
-    if std::env::var("OEC_GPU_PAGES").is_err() {
-        assert!(!from_env());
+fn the_setting_decides_unless_the_variable_says_otherwise() {
+    for setting in [false, true] {
+        assert_eq!(overridden(None, setting), setting);
+        assert_eq!(overridden(Some(""), setting), setting);
+        assert!(overridden(Some("1"), setting));
+        assert!(!overridden(Some("0"), setting));
     }
+}
+
+#[test]
+fn a_renderer_that_failed_draws_nothing_in_any_editor() {
+    let (gpu, mut card, mut s) = (PageGpu::default(), CardPage::default(), record(&sample(), None));
+    let clone = gpu.clone();
+    clone.fail();
+    assert!(gpu.failed() && gpu.same(&clone) && !gpu.same(&PageGpu::default()));
+    assert_eq!(gpu.prepare(&mut card, &mut s), None);
+}
+
+/// A graphics card in memory: the buffers alive with what was sent to them, and what it refuses.
+#[derive(Default)]
+struct FakeCard {
+    names: u32,
+    arrays: std::collections::HashSet<u32>,
+    buffers: HashMap<u32, Vec<u8>>,
+    vertex_buffer: u32,
+    array: u32,
+    /// The index buffer of each vertex array.
+    index_buffers: HashMap<u32, u32>,
+    programs: usize,
+    /// The bytes sent, and how often buffers were made at a new size.
+    sent: usize,
+    sized: usize,
+    bad_shader: bool,
+    no_memory: bool,
+    error: u32,
+}
+
+impl FakeCard {
+    fn bound(&mut self, target: u32) -> &mut Vec<u8> {
+        let name = if target == glow::ARRAY_BUFFER { self.vertex_buffer } else { self.index_buffers[&self.array] };
+        self.buffers.get_mut(&name).expect("a buffer alive")
+    }
+
+    /// The vertices and indices of `page` as the card has them.
+    fn holds(page: &CardPage) -> (Vec<u8>, Vec<u8>) {
+        let n = page.card.as_ref().expect("sent").names;
+        let (vao, vbo) = (n.vao.0.get(), n.vbo.0.get());
+        card(|c| {
+            assert!(c.arrays.contains(&vao) && c.index_buffers[&vao] == n.ibo.0.get());
+            (c.buffers[&vbo].clone(), c.buffers[&n.ibo.0.get()].clone())
+        })
+    }
+}
+
+thread_local!(static CARD: std::cell::RefCell<FakeCard> = Default::default());
+
+fn card<T>(f: impl FnOnce(&mut FakeCard) -> T) -> T {
+    CARD.with(|c| f(&mut c.borrow_mut()))
+}
+
+/// OpenGL 3.3 on the [`FakeCard`] of the test's thread.
+fn fake_gl() -> Arc<glow::Context> {
+    use std::ffi::{c_char, c_void};
+    extern "system" fn nothing() -> usize {
+        0
+    }
+    extern "system" fn get_string(_: u32) -> *const c_char {
+        c"3.3.0".as_ptr()
+    }
+    extern "system" fn get_integer(_: u32, out: *mut i32) {
+        // SAFETY: glow passes a place for one number, as do the calls below.
+        unsafe { *out = 0 }
+    }
+    extern "system" fn get_error() -> u32 {
+        card(|c| std::mem::take(&mut c.error))
+    }
+    extern "system" fn status(_: u32, what: u32, out: *mut i32) {
+        let ok = what == glow::LINK_STATUS || (what == glow::COMPILE_STATUS && !card(|c| c.bad_shader));
+        unsafe { *out = i32::from(ok) }
+    }
+    extern "system" fn create_program() -> u32 {
+        card(|c| {
+            c.programs += 1;
+            1
+        })
+    }
+    extern "system" fn create_shader(_: u32) -> u32 {
+        1
+    }
+    extern "system" fn new_arrays(_: i32, out: *mut u32) {
+        card(|c| {
+            c.names += 1;
+            c.arrays.insert(c.names);
+            unsafe { *out = c.names }
+        });
+    }
+    extern "system" fn new_buffers(_: i32, out: *mut u32) {
+        card(|c| {
+            c.names += 1;
+            c.buffers.insert(c.names, Vec::new());
+            unsafe { *out = c.names }
+        });
+    }
+    extern "system" fn delete_arrays(_: i32, name: *const u32) {
+        assert!(card(|c| c.arrays.remove(&unsafe { *name })), "deleted once");
+    }
+    extern "system" fn delete_buffers(_: i32, name: *const u32) {
+        assert!(card(|c| c.buffers.remove(&unsafe { *name })).is_some(), "deleted once");
+    }
+    extern "system" fn bind_array(name: u32) {
+        card(|c| c.array = name);
+    }
+    extern "system" fn bind_buffer(target: u32, name: u32) {
+        card(|c| {
+            if target == glow::ARRAY_BUFFER {
+                c.vertex_buffer = name;
+            } else {
+                c.index_buffers.insert(c.array, name);
+            }
+        });
+    }
+    extern "system" fn buffer_data(target: u32, size: isize, _: *const c_void, _: u32) {
+        card(|c| {
+            c.sized += 1;
+            if c.no_memory {
+                c.error = glow::OUT_OF_MEMORY;
+            } else {
+                *c.bound(target) = vec![0; size as usize];
+            }
+        });
+    }
+    extern "system" fn buffer_sub_data(target: u32, at: isize, size: isize, data: *const c_void) {
+        // SAFETY: glow passes a slice of `size` bytes.
+        let data = unsafe { std::slice::from_raw_parts(data.cast::<u8>(), size as usize) };
+        card(|c| {
+            c.sent += data.len();
+            if !c.no_memory {
+                c.bound(target)[at as usize..at as usize + data.len()].copy_from_slice(data);
+            }
+        });
+    }
+    let load = |name: &str| match name {
+        "glGetString" => get_string as *const c_void,
+        "glGetIntegerv" => get_integer as *const c_void,
+        "glGetError" => get_error as *const c_void,
+        "glGetShaderiv" | "glGetProgramiv" => status as *const c_void,
+        "glCreateProgram" => create_program as *const c_void,
+        "glCreateShader" => create_shader as *const c_void,
+        "glGenVertexArrays" => new_arrays as *const c_void,
+        "glGenBuffers" => new_buffers as *const c_void,
+        "glDeleteVertexArrays" => delete_arrays as *const c_void,
+        "glDeleteBuffers" => delete_buffers as *const c_void,
+        "glBindVertexArray" => bind_array as *const c_void,
+        "glBindBuffer" => bind_buffer as *const c_void,
+        "glBufferData" => buffer_data as *const c_void,
+        "glBufferSubData" => buffer_sub_data as *const c_void,
+        _ => nothing as *const c_void,
+    };
+    // SAFETY: every function has the arguments OpenGL gives it; the others are called for nothing.
+    Arc::new(unsafe { glow::Context::from_loader_function(load) })
+}
+
+#[test]
+fn the_card_holds_the_page_after_every_edit_and_is_sent_only_what_changed() {
+    let (gpu, mut page, mut prj) = (PageGpu::new(&fake_gl()), CardPage::default(), sample());
+    let mut s = record(&prj, None);
+    let holds_all = |page: &CardPage| {
+        let (v, i) = FakeCard::holds(page);
+        assert!(v.starts_with(&vertex_bytes(&page.buffer.vertices)) && i.starts_with(&index_bytes(&page.buffer.indices)));
+        assert_eq!(v.len() + i.len(), size_of_buffers(page.room.0, page.room.1));
+    };
+    gpu.prepare(&mut page, &mut s).unwrap();
+    assert_eq!(card(|c| (c.sent, c.sized)), (total(&s), 2), "at its size");
+    holds_all(&page);
+    gpu.prepare(&mut page, &mut s).unwrap();
+    assert_eq!(card(|c| c.sent), total(&s), "a pan sends nothing");
+    prj.pages[0].symbols[1].pos.x += 10.0;
+    s = record(&prj, Some(&s));
+    let moved = gpu.prepare(&mut page, &mut s).unwrap().bytes;
+    assert_eq!(card(|c| (c.sent, c.sized)), (total(&s) + moved, 2), "in place");
+    holds_all(&page);
+    // More than there is room for, then a few in the room it grew to.
+    for id in 30..33 {
+        prj.pages[0].wires.push(Wire { id, a: p(20.0, id as f32), b: p(300.0, id as f32), ..Default::default() });
+        s = record(&prj, Some(&s));
+        gpu.prepare(&mut page, &mut s).unwrap();
+        holds_all(&page);
+    }
+    assert_eq!(card(|c| (c.sized, c.programs)), (4, 1), "grown once");
+}
+
+#[test]
+fn the_buffers_of_a_page_are_deleted_once_nothing_draws_it() {
+    let gl = fake_gl();
+    let (gpu, mut page, mut s) = (PageGpu::new(&gl), CardPage::default(), record(&sample(), None));
+    let mut other = CardPage::default();
+    gpu.prepare(&mut page, &mut s).unwrap();
+    s.changed = true;
+    gpu.clone().prepare(&mut other, &mut s).unwrap();
+    let u = Uniforms { origin: egui::Pos2::ZERO, zoom: 1.0, palette: [[0.0; 4]; 14], dark: true };
+    let shape = gpu.shape(&egui::Context::default(), &page, Rect::EVERYTHING, vec![0..3, 6..9], u);
+    let alive = || card(|c| (c.arrays.len(), c.buffers.len()));
+    drop(page);
+    gpu.free_dropped();
+    assert_eq!(alive(), (2, 4), "a frame still draws it");
+    drop(shape);
+    assert_eq!(alive(), (2, 4), "not where the context may not be current");
+    gpu.free_dropped();
+    assert_eq!(alive(), (1, 2), "the other page stays");
+    drop(other);
+    gpu.free_dropped();
+    assert_eq!(alive(), (0, 0));
+}
+
+#[test]
+fn a_shader_or_a_buffer_the_card_refuses_leaves_the_page_to_the_painter() {
+    for (bad_shader, no_memory) in [(true, false), (false, true)] {
+        card(|c| *c = FakeCard { bad_shader, no_memory, ..Default::default() });
+        let (gpu, mut page, mut s) = (PageGpu::new(&fake_gl()), CardPage::default(), record(&sample(), None));
+        assert!(gpu.prepare(&mut page, &mut s).is_none() && gpu.failed());
+        let tried = card(|c| (c.programs, c.sized));
+        s.changed = true;
+        assert!(gpu.prepare(&mut page, &mut s).is_none());
+        assert_eq!(card(|c| (c.programs, c.sized)), tried, "not tried again");
+    }
+    // An error other drawing left is not the page's.
+    card(|c| *c = FakeCard { error: glow::INVALID_ENUM, ..Default::default() });
+    let (gpu, mut page, mut s) = (PageGpu::new(&fake_gl()), CardPage::default(), record(&sample(), None));
+    assert!(gpu.prepare(&mut page, &mut s).is_some());
 }

@@ -377,7 +377,7 @@ fn the_scene_draws_the_fixture_as_the_painter() {
 }
 
 /// The sweep of the scene: the fixture at every scale, pixels per point, origin and theme of the
-/// plan, and every page of the demo and the example projects; slow as the painter's sweep.
+/// plan, and every page of the demo and the example projects in both themes; slow as the painter's sweep.
 #[test]
 #[ignore = "slow: cargo test -p openecraft-canvas --release -- --ignored"]
 fn the_scene_draws_every_page_as_the_painter() {
@@ -396,9 +396,9 @@ fn the_scene_draws_every_page_as_the_painter() {
     let projects = std::iter::once(("demo".to_string(), demo_project())).chain(EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())));
     for (key, prj) in projects {
         let prj = Shown::new(prj);
-        for page in 0..prj.prj.pages.len() {
-            let view = View { zoom: 2.0, ppp: 1.0, origin: vec2(40.0, 20.0), dark: true };
-            failed.extend(scene_as_painter(&format!("{key}-{page}"), &prj, page, view).err());
+        for (page, dark) in (0..prj.prj.pages.len()).flat_map(|page| [(page, false), (page, true)]) {
+            let view = View { zoom: 2.0, ppp: 1.0, origin: vec2(40.0, 20.0), dark };
+            failed.extend(scene_as_painter(&format!("{key}-{page}-{}", if dark { "dark" } else { "light" }), &prj, page, view).err());
         }
     }
     assert!(failed.is_empty(), "{failed:#?}");

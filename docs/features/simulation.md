@@ -182,7 +182,8 @@ magenta, and the editor tells which protective device tripped at which current.
 
 A path without resistance between two potentials of different voltage, or across a
 power supply or a transformer, is a short circuit: a push button between two phases,
-a contact that bridges +24V and 0V, a device with a fault. The editor tells it with
+a contact that bridges +24V and 0V, a device with a fault, or wires alone, which are one
+from the start. The editor tells it with
 the potentials it joins and the devices that make it, and the page shows these
 devices in magenta while it lasts. A protective device on the path trips; without
 one the short circuit lasts until the path opens.

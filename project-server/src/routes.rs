@@ -387,6 +387,7 @@ fn lock_server(state: &AppState) -> MutexGuard<'_, Server> {
 fn server<'a>(state: &'a AppState, headers: &HeaderMap) -> Result<(MutexGuard<'a, Server>, Caller)> {
     let mut server = lock_server(state);
     server.sessions.expire(Instant::now());
+    server.store.retry_skipped(Instant::now());
     let token = presented(headers);
     let caller = if token.is_some_and(|p| state.token.as_ref().is_some_and(|t| token_matches(p, t))) {
         Caller { user: None, access: Access::full(), kind: CallerKind::Token }
@@ -509,6 +510,10 @@ async fn info(State(state): State<AppState>, headers: HeaderMap) -> Json<ServerI
             (None, CallerKind::Token) => Some(ProjectUser { name: TOKEN_USER.into(), role: Some(ProjectRole::Admin), ..Default::default() }),
             _ => None,
         };
+        if caller.may(SERVER, ProjectRight::Administer) {
+            info.skipped = server.store.skipped();
+            info.notes = server.store.notes().clone();
+        }
         info.access = caller.access;
     }
     Json(info)

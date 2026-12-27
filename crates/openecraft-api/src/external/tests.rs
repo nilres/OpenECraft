@@ -1730,6 +1730,51 @@ fn every_kind_of_extension_is_open_to_external_plugins() {
     }
 }
 
+/// Plugins read and write the report block of a page by its name, as before the IDs (roadmap 2.33).
+#[test]
+fn a_plugin_names_the_report_block_of_a_page() {
+    use openecraft_core::model::report_blocks::{ReportBlock, ReportPart};
+    let mut sent = demo_project();
+    for (id, name) in [(501, "A"), (502, "B")] {
+        sent.report_blocks.push(ReportBlock { id, name: name.into(), ..Default::default() });
+    }
+    let kind = openecraft_core::model::PageKind::Report(sent.report_blocks[0].kind);
+    let mut page = openecraft_core::model::Page::new(sent.new_id(), "R", "", kind);
+    page.report = Some(ReportPart { block: "A".into(), block_id: 501, ..Default::default() });
+    sent.pages.push(page);
+    // The block the page belongs to after the plugin changed the project it was sent.
+    let answer = |change: &dyn Fn(&mut Value)| {
+        let mut json: Value = serde_json::from_str(&sent.to_json()).unwrap();
+        change(&mut json);
+        let prj = answered_project(&sent, json, true).unwrap();
+        let ids: Vec<u64> = prj.report_blocks.iter().map(|b| b.id).collect();
+        let part = prj.pages.last().unwrap().report.clone().unwrap();
+        (ids, part.block_id, part.block)
+    };
+    let part = |json: &mut Value, name: &str| json["pages"].as_array_mut().unwrap().last_mut().unwrap()["report"]["block"] = name.into();
+    let both = vec![501, 502];
+    assert_eq!(answer(&|_| {}), (both.clone(), 501, "A".into()));
+    assert_eq!(answer(&|j| part(j, "B")), (both.clone(), 502, "B".into()), "the page given to another block");
+    assert_eq!(answer(&|j| part(j, "")), (both.clone(), 0, String::new()), "taken from its block");
+    // The block renamed, with and without its page.
+    assert_eq!(answer(&|j| j["report_blocks"][0]["name"] = "C".into()), (both.clone(), 501, "C".into()));
+    assert_eq!(
+        answer(&|j| {
+            j["report_blocks"][0]["name"] = "C".into();
+            part(j, "C");
+        }),
+        (both.clone(), 501, "C".into())
+    );
+    // A plugin that writes the blocks from its own type, without the ID it does not know.
+    let without = |j: &mut Value| {
+        j["report_blocks"].as_array_mut().unwrap().iter_mut().for_each(|b| {
+            b.as_object_mut().unwrap().remove("id");
+        });
+        j["pages"].as_array_mut().unwrap().last_mut().unwrap()["report"].as_object_mut().unwrap().remove("block_id");
+    };
+    assert_eq!(answer(&without), (both, 501, "A".into()));
+}
+
 /// A plugin with a check, a report and a step that read `reads`. The check points at the first page and at one the
 /// project does not have. Records the requests.
 fn analyst(reads: &'static [&'static str], log: Arc<Mutex<Vec<Value>>>) -> Plugins {

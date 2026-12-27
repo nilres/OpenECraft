@@ -24,6 +24,7 @@ fn group_filter_and_whole_report_blocks() {
     let mut prj = demo_project();
     prj.report_blocks.push(ReportBlock { groups: "-Y*".into(), ..block("None", ReportKind::TerminalDiagram) });
     prj.report_blocks.push(ReportBlock { per_group: false, ..block("All", ReportKind::DeviceList) });
+    prj.settle_report_blocks();
     let pages = generate_all(&mut prj).unwrap();
     assert_eq!(pages, 1, "no strip matches -Y*, the device list fits one page");
     let all = block_pages_of(&prj, "All");
@@ -40,6 +41,7 @@ fn group_filter_and_whole_report_blocks() {
 fn a_block_keeps_an_empty_page_while_no_group_has_rows() {
     let mut prj = demo_project();
     prj.report_blocks.push(ReportBlock { groups: "-Y*".into(), ..block("Strips", ReportKind::TerminalDiagram) });
+    prj.settle_report_blocks();
     let an = openecraft_analysis::checked_analysis(&prj);
     assert_eq!(generate(&mut prj, &an, 0), Ok(0), "no page without the option");
     prj.report_blocks[0].empty_page = true;
@@ -534,7 +536,8 @@ fn the_pages_of_a_block_stay_together_in_one_section() {
     let devices = block_pages_of(&prj, "Devices");
     assert_eq!(sections::of_page(&prj, devices[0]), r);
     assert_eq!(prj.pages[devices[0]].name, "2.1");
-    // Saved with the project.
+    // Saved with the project, with the IDs its blocks have once it is opened.
+    prj.settle_report_blocks();
     let back = Project::from_json(&prj.to_json()).unwrap();
     assert_eq!(back.report_blocks, prj.report_blocks);
 }

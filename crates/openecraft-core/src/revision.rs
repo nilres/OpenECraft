@@ -12,6 +12,7 @@ use crate::geom::{p, P};
 use crate::model::region::Region;
 use crate::model::{natural_cmp, Cable, CableDef, ConnDef, Dimension, ImageItem, Junction, Page, PageList, Project, Shape, SymbolInst, TextItem, Wire};
 use crate::model::page_graphics::DiskCell;
+use crate::model::report_blocks::ReportPart;
 use crate::model::PageGraphics;
 use crate::model::compare::Stored;
 use crate::model::symlib::SymbolList;
@@ -227,6 +228,13 @@ fn mid(a: P, b: P) -> P {
     p((a.x + b.x) / 2.0, (a.y + b.y) / 2.0)
 }
 
+/// The page shows another report or belongs to another block. The hidden ID of the block alone is no change: the same
+/// block may have another one in another project.
+fn report_changed(old: &Page, new: &Page) -> bool {
+    let unlinked = |pg: &Page| pg.report.clone().map(|r| ReportPart { block_id: 0, ..r });
+    old.report != new.report && unlinked(old) != unlinked(new)
+}
+
 /// Item level differences between two page lists (matched by page and item ids).
 pub fn compare<'a>(old: impl IntoIterator<Item = &'a Page>, new: impl IntoIterator<Item = &'a Page>) -> Vec<PageChanges> {
     compare_drawn(old, new, &mut Drawn::default())
@@ -327,7 +335,7 @@ pub fn compare_drawn<'a>(old: impl IntoIterator<Item = &'a Page>, new: impl Into
                     (tr_const!("Reference drawings"), dd.refs_changed),
                     (tr_const!("Page properties"), o.values != n.values),
                     (tr_const!("Macro"), o.macro_boxes != n.macro_boxes),
-                    (tr_const!("Report"), o.report != n.report),
+                    (tr_const!("Report"), report_changed(o, n)),
                 ] {
                     if differs {
                         details.push(Detail { field, old: String::new(), new: String::new() });
@@ -426,9 +434,9 @@ pub fn pending_with(prj: &Project, i: usize, connections: Option<&[Connection]>)
     let held = &mut cache[at];
     // The cores each wire shows (plan 2.29 PR 3b-2): a revision of a file before keeps them on its wires.
     let kept: &Project = if r.project.is_default() { prj } else { &r.project.0 };
-    let current = held.cored.as_ref().is_some_and(|c| c.cables == kept.cables && (c.symbols.same_snapshot(&kept.symbols) || c.symbols == kept.symbols));
+    let current = held.cored.as_ref().is_some_and(|c| c.cables == kept.cables && (c.symbols.same_snapshot(&kept.symbols) || c.symbols == kept.symbols) && c.standards == kept.standards.of_symbols());
     if !current {
-        held.cored = Some(Cored { pages: crate::line::with_shown_cores(kept, &r.pages.0).into_owned(), cables: kept.cables.clone(), symbols: kept.symbols.clone() });
+        held.cored = Some(Cored { pages: crate::line::with_shown_cores(kept, &r.pages.0).into_owned(), cables: kept.cables.clone(), symbols: kept.symbols.clone(), standards: kept.standards.of_symbols() });
     }
     let old: &PageList = held.cored.as_ref().map_or(&*r.pages.0, |c| &c.pages);
     let rows = crate::properties::pages_with_rows(prj);
@@ -453,6 +461,7 @@ struct Cored {
     pages: PageList,
     cables: Vec<Cable>,
     symbols: SymbolList,
+    standards: crate::model::standards::Standards,
 }
 
 /// [`Released`] of each revision compared with, while the revision lives.

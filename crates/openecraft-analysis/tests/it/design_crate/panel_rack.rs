@@ -1,21 +1,9 @@
-#![allow(unused_imports)]
 use openecraft_core::panel::rack::*;
 // uses of the module
-use openecraft_core::panel::EnclosureExt;
-
-use openecraft_core::panel::FaceExt;
-
-use openecraft_core::panel::{item_name, part_by_number, place_device_on, CheckKind, Enclosure, Face, Fastening, ItemKind, PanelItem, PLATE_MARGIN, PLATE_Z};
-
+use openecraft_core::panel::{CheckKind, Face, Fastening, PLATE_MARGIN, PLATE_Z};
 use openecraft_core::issue::Severity;
-
 use openecraft_core::model::Project;
-
-use openecraft_core::parts::vec3::V3;
-
-use openecraft_core::parts::mechanics::{rack_rail_number, RACK_FRONT, RACK_OPENING, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
-
-use openecraft_i18n::tr_fmt;
+use openecraft_core::parts::mechanics::{RACK_FRONT, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
 use openecraft_core::panel::{apply_system, components, new_enclosure, validate, Role, ENCLOSURE_PART};
 use openecraft_core::parts::FnKind;
 use openecraft_core::testkit::Kit;

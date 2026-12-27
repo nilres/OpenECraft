@@ -45,7 +45,6 @@ Adds a task area to a room: a rectangle at a height where the light is calculate
 Adds a text to a page	向页添加文本
 Adds all lines of the project texts to the dictionary, optionally removing entries no longer used	将项目文本的所有行添加到词典，并可选择移除不再使用的条目
 Adds an accessory to a cable end: gland, EMC gland, connector, strain relief, shield clamp, protective hose, end sleeve, marker	向电缆端添加附件：密封接头、EMC 密封接头、连接器、拉力释放、屏蔽夹、保护软管、冷压端子、标记
-Adds an accessory to a device; it must fit one of the device's parts	向设备添加附件；它必须适配设备的某个部件
 Adds an air-termination rod on the roofs of a building, joined to its air-termination conductors; the building gets a lightning protection system of class III if it has none	在建筑物屋顶上添加接闪杆，连接到其接闪导体；若建筑物尚无防雷系统，则获得 III 类防雷系统
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	为建筑物添加接地极：在最低楼层基础底板内沿外墙成网格敷设的基础接地极、在墙体周围土壤中的环形接地极或垂直接地极；其材料计入材料清单
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	添加机柜：某一系统的某个尺寸（或自定义尺寸），或来自机柜部件
@@ -408,6 +407,7 @@ Fix the errors	修复错误
 Fixes the errors of the project check one after the other	逐个修复项目检查的错误
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	以逗号分隔的标志：analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	平屋顶和地面安装：组件朝向的方向，单位为度，从上方看逆时针（0：朝向 +z）
+For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	用于符号：被其替代绘制的内置符号的键，例如 coil；两者需要相同的连接点
 Forgets the manual order of the pins of a plug: they follow their designations	清除插头引脚的手动顺序：引脚按其标识排列
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	表格：title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic（以图形方式绘制的端子图和电缆图）, totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	设备名称的格式，格式语言的表达式：letter、n（计数器，单独或写为 pad(n, width)）、page、column 和 row 用 & 连接；默认为项目的标识格式（device_tags），否则为 letter & n
@@ -922,6 +922,7 @@ One end of the connection, e.g. -K1:13	连接的一端，例如 -K1:13
 One end, e.g. -K1:A1	一端，例如 -K1:A1
 One row per printed label instead of a count	每个打印的标签一行，而不是数量
 Only a cable duct can be closed or preferred	只有线槽可以关闭或设为优先
+Only a symbol can be copied under another key, that of a shipped symbol: {}	只有符号可以用另一个键（内置符号的键）复制：{}
 Only devices on these pages (names separated by commas)	仅限这些页上的设备（名称以逗号分隔）
 Only doors and windows open	只有门和窗可以开启
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	仅用于此类型的页：schematic、cover、report、mounting、overview、graphic 或 document
@@ -997,7 +998,6 @@ Parameter {} does not go with {}	参数 {} 不能与 {} 一起使用
 Parameters of the prompt	提示词参数
 Part lifecycle	部件生命周期
 Part number of a luminaire for the ceiling	天花板灯具的部件号
-Part number of the accessory	附件的部件号
 Part number of the base	底板的部件编号
 Part number of the cable	电缆的部件编号
 Part number of the carrier (per metre)	电缆桥架的部件编号（每米）
@@ -1033,7 +1033,6 @@ Places a connection definition point on a wire; the connection takes its number,
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	放置拐角：两条连接线在此直角相交，正对其分支的连接点会接到它上
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	在三条连接线相交处放置有向T型节点：它指定连接的两条导线从哪个设备出发（源）以及目标的顺序，而不是按原理图顺序
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	在两条连接线交叉处放置有向交叉：它连接二者，其直线的每一端先直通再横向接到一个分支
-Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	在页面上放置部件：以其主功能的符号及连接点标识作为新设备放置，并为其分配该部件（项目部件和示例目录）
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	在页上放置符号，作为独立的功能；place_function 则再次绘制已有的功能。不指定标识符时使用下一个空闲标识符；辅助触点获得其设备的下一个空闲触点编号
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	将机柜 (+CAB1)、设备 (-M1) 或机器位置 (+M1) 放置在布线网络的节点上
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	在某个面上放置机柜附件（风扇、过滤器、电缆密封接头、照明灯、把手、PE 排）
@@ -1214,7 +1213,7 @@ Rule libraries of standards and customer rule sets with the limits in effect; en
 Rule number, from 1	规则编号，从 1 开始
 Run the check	运行检查
 Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	运行报表定义而不保存：过滤器保留的同一类对象，已排序，每个格式一列
-Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	将多个命令依次作为一项更改运行：只有一个撤消步骤，检查、报表和绘图在结束时只更新一次。如果某个命令失败，整个批处理都会被撤回，错误会指出该步骤（从 0 开始计数）。只有插件的命令可以作为步骤，undo、save_project 或 add_page 等会话工具不可以
+Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Steps are commands of the plugins, add_page and set_project_info (without a logo file), not tools of the session such as undo or save_project	将多个命令依次作为一项更改运行：只有一个撤消步骤，检查、报表和绘图在结束时只更新一次。如果某个命令失败，整个批处理都会被撤回，错误会指出该步骤（从 0 开始计数）。步骤可以是插件的命令、add_page 和 set_project_info（不含徽标文件），undo 或 save_project 等会话工具不可以
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	页的 SVG、HTML、PDF、DXF 和 DWG，生产和 PLC 列表，线束和 PLC 交换文件，3D 安装板布局和翻译词典
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	要添加或替换的安全功能（按名称）：{name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
 Safety functions (ISO 13849-1) with the performance level reached; adds, replaces or removes one	安全功能 (ISO 13849-1) 及其达到的性能等级；添加、替换或移除安全功能
@@ -1428,7 +1427,6 @@ The cable has an overall shield	电缆有总屏蔽
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	电路仿真：按钮、继电器、指示灯和电机及其电压和电流，带预期的场景
 The classes may overlap (no collision)	这些类别允许重叠（无碰撞）
 The clocks run in the time zone of the longitude of the plot again	时钟再次按场地经度所在的时区运行
-The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	按顺序排列的命令：[{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The configuration (JSON)	配置 (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	符号 {} 的连接点（{}）与部件 {} 的任何功能的连接点都不相同（{}）
 The copies would leave the page	副本将移出页面
@@ -1496,6 +1494,8 @@ The standard {} has no {} {}	标准 {} 没有 {} {}
 The standard {} is not in the list of {}: {}	标准 {} 不在 {} 的列表中：{}
 The standard; empty takes the pin back	标准；留空则取消固定
 The straight line of a crossing: vertical or horizontal (default vertical)	交叉的直线：vertical 或 horizontal（默认 vertical）
+The symbol {} is used by the pages {}: after this change no standard of the project would have it	符号 {} 被页 {} 使用：此更改后项目的标准中将不再有它
+The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	符号 {}（标准 {}）随程序提供：请将其复制到项目中 (copy_symbol_to_project)，更改副本，然后用 as = {} 将其复制到标准中
 The text height must be at least 0.5 mm	文字高度必须至少为 0.5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	在视图的每个输入中输入的文本，按输入名称，例如 {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	运动的时间必须在 0.01 到 3600 s 之间

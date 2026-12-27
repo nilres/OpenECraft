@@ -1,7 +1,6 @@
-#![allow(unused_imports)]
 use openecraft_core::panel::assembly::*;
 // uses of the module
-use openecraft_core::panel::{Face, ItemKind, PanelItem};
+use openecraft_core::panel::PanelItem;
 use openecraft_core::model::Project;
 use openecraft_core::parts::{AccessoryMount, Part};
 use openecraft_core::parts::{bundled, PartsDb};

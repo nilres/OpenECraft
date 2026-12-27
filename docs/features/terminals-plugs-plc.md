@@ -115,6 +115,10 @@ per wire (between two connection points)* a side looped on to another wire keeps
 numbers. The check *Cables and wire numbers* warns when the sides carry different numbers,
 e.g. after the option was switched on and before the connections are numbered again.
 
+**External side at the bottom** (strip window, `set_strip external_side=bottom`): the upper side
+of a terminal is its external one in the terminal diagram and the terminal connections. For a
+strip drawn between the devices of the cabinet above and the field below it is the lower one.
+
 **Connection point designations** of a terminal (e.g. `a` / `b`, `a` … `d` on the
 terminal with four connection points) are entered in *Properties › Connection points*
 and drawn at the ends of its leads, placed like those of other symbols; the reports and

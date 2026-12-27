@@ -124,8 +124,8 @@ eines Verteilers in den Abschnitt seiner Etage); neue Seiten kommen nach der Sei
 Berichtsblock seinen Seiten gibt, stellen ihn in die Struktur. `list_report_tree` listet
 die Blöcke als Baum nach diesen Ebenen (zuerst die Funktionsebenen, `=A1` über `=A1.P2`,
 dann die Orte, in der Reihenfolge der Strukturverwaltung) mit ihren Seiten; feste Seiten
-aus einem anderen Projekt sind als `frozen` markiert, die eines Blocks, den dieses
-Projekt nicht hat, stehen auf der Ebene ihrer eigenen Struktur. `update_report_level`
+sind als `frozen` markiert, die aus einem anderen Projekt und gelöste stehen auf der Ebene
+ihrer eigenen Struktur. `update_report_level`
 erzeugt die Seiten der Blöcke auf einer Ebene und darunter neu (`--function A1`: `=A1`
 und `=A1.P2`, nicht `=A10`; `--location` grenzt sie ein, keins von beiden: das ganze
 Projekt); die anderen Blöcke behalten ihre Seiten, und feste Seiten bleiben, wie sie
@@ -135,6 +135,13 @@ gesperrte oder geschützte Seite verhindert es. Jeder Befehl ist ein Rückgängi
 Der Bereich *Auswertungsblöcke* zeigt denselben Baum, einen Block mit der Zahl seiner
 Seiten und seiner eingefrorenen, und jede Ebene hat Schaltflächen, um ihre Blöcke neu zu
 erzeugen und um sie zu löschen.
+
+**Seiten eines Auswertungsblocks**: Ein Block und seine Seiten sind über eine verborgene ID
+verbunden, daher kann ein Block umbenannt werden und ein anderer seinen alten Namen bekommen,
+ohne dass eine Seite den Block wechselt. Eingefrorene Seiten bleiben auch ohne Zeilen, und ein Projekt behält
+seine letzte Seite. *Mindestzeilen einer Gruppe* (`group_rows=`) ist für mehrere Gruppen auf
+einer Seite: Eine Gruppe, die unten auf einer Seite mit weniger Zeilen begänne, beginnt auf der
+nächsten; eine Gruppe, die länger als eine Seite ist, läuft auf den folgenden Seiten weiter.
 
 **Veraltet und eingefroren**: Ein Auswertungsblock merkt sich einen Hash der Auswertung, aus
 der seine Seiten erzeugt wurden. Hat sich die Auswertung seitdem geändert, zeigt der
@@ -148,6 +155,11 @@ veraltet ist; nur die Seitenumbrüche sind die alten. *Eingefroren*
 Sie ändern sich nicht mehr mit dem Projekt, und kein Befehl erzeugt sie neu, bis der Block
 wieder freigegeben wird. Ein Block, der dem Projekt folgt, ist nur veraltet, wenn seine
 Seiten nicht folgen können.
+`generate_report_blocks out_of_date=true` erzeugt nur die veralteten Blöcke und nennt die, die
+es auslässt, weil eine ihrer Seiten gesperrt oder geschützt ist; als letzter Schritt eines Stapels
+bringt es die Auswertungen im Rückgängig-Schritt des Stapels auf den neuesten Stand. *Seiten lösen*
+(`detach_report_pages name=`) macht die Seiten eines eingefrorenen Blocks zu eigenständigen
+Seiten, die ihren Inhalt behalten: Der Block hat keine, bis er aufgetaut und erzeugt wird.
 Die Einstellung *Veraltete Auswertungsblöcke nach einem Stapel neu erzeugen*
 (`project.regenerate_report_blocks`, anfangs aus) tut das am Ende jedes Stapels von Befehlen:
 `batch`, `run_code`, ein gespeichertes Skript und jedes Projekt von `run_script`, im
@@ -338,6 +350,15 @@ an einem Anschlusspunkt, als dessen Klemmstelle aufnimmt, oder Leiter, die dafü
 oder zu dick sind (Prüfung
 *Leiter an Anschlüssen*, nach den Anschlusspunktdaten der Artikel, z. B. aus
 EDZ-Dateien).
+Ein **Kurzschluss** ist ein Netz, dessen Potenzialsymbole und Unterbrechungspunkte nach
+ihren Definitionen Potenziale verschiedener Spannung sind: zwei Phasen, eine Phase oder
+DC + und N, PE oder DC -, zwei Gleichspannungen. N, PE und DC - dürfen ein Netz teilen
+(ein PEN-Leiter, 0V an PE), ebenso zwei Namen derselben Phase oder Gleichspannung. Auch
+zwei Potenzialsymbole mit anderen Namen sind ein Kurzschluss, wenn die Definitionen nicht
+sagen, ob sie dasselbe sind, Unterbrechungspunkte nicht. Potenzialsymbole in einem Netz,
+die oft versehentlich verbunden werden, ergeben eine **Warnung**: N mit PE oder mit DC -,
+zwei Neutralleiter, zwei Gleichstromversorgungen. Keine gibt es für N und PE, wenn ein
+PEN-Leiter im Netz ist, und für DC - mehrerer Versorgungen an PE.
 **Meldungsverwaltung** (im Sinne der Prüfschemata von EPLAN): Jede Meldung hat
 einen Code je Art (`wires.3f9a1c`, in jeder Sprache derselbe) und einen Fingerabdruck je
 Vorkommen. Ein Rechtsklick auf eine Meldung im Fenster Meldungen akzeptiert sie als

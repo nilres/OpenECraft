@@ -59,6 +59,8 @@ impl Project {
         ids.extend(self.plc.ports.iter().map(|p| p.id).filter(|id| *id != 0));
         ids.extend(self.plc.stations.iter().flat_map(|s| &s.racks).map(|r| r.id).filter(|id| *id != 0));
         ids.extend(self.plc.configurations.iter().map(|c| c.id).filter(|id| *id != 0));
+        // Report blocks (roadmap 2.33).
+        ids.extend(self.report_blocks.iter().map(|b| b.id).filter(|id| *id != 0));
         ids
     }
 
@@ -610,6 +612,12 @@ impl Project {
     pub fn settle_device_refs(&mut self) {
         self.refresh_device_tags();
         self.bind_devices();
+    }
+
+    /// Whether [`Project::settle_device_refs`] changes nothing on the pages with an id in `ids`.
+    pub(crate) fn pages_settled(&self, ids: &std::collections::HashSet<u64>) -> bool {
+        let cables = Cables::of(&self.cables);
+        self.pages.iter().filter(|pg| ids.contains(&pg.id)).all(|pg| page_settled(pg, &self.names, &cables))
     }
 
     /// Names what a file named by id (the store form of roadmap 2.2b PR 5) by the tags of the ids:

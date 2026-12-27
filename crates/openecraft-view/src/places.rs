@@ -89,6 +89,8 @@ impl PlcPoint {
     pub fn title(&self) -> String {
         let p = match self {
             PlcPoint::Placed(p) => p,
+            // A point kept without an address (F10.2) shows its designation and channel data.
+            PlcPoint::Free(u) if u.label.is_empty() => return format!("{}  –", u.title),
             PlcPoint::Free(u) => return format!("{}  –", u.label),
         };
         let kind = p.io_kind();

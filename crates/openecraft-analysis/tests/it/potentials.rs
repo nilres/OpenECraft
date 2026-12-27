@@ -151,6 +151,31 @@ fn the_connection_list_shows_the_potential_passed_on() {
     assert!(table.rows.iter().any(|r| r[1] == "L1" && r[5] == "BK" && (r[2] == "-F3:2" || r[3] == "-F3:2")), "{:?}", table.rows);
 }
 
+/// Issue #1825: the wire from a potential symbol to the only device on it.
+#[test]
+fn the_connection_list_shows_the_supply_of_a_device_alone_on_its_potential() {
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_l2", 100.0, 96.0, "", "L2");
+    let feed = wire(&mut prj, 100.0, 100.0, 100.0, 116.0);
+    wire_mut(&mut prj, feed).cross_section = "2.5".into();
+    sym(&mut prj, "cb1", 100.0, 120.0, "-F3", "");
+    // L1 joins two devices: their connection is listed, no supply beside it.
+    sym(&mut prj, "pot_l1", 200.0, 96.0, "", "L1");
+    wire(&mut prj, 200.0, 100.0, 200.0, 116.0);
+    sym(&mut prj, "cb1", 200.0, 120.0, "-F4", "");
+    wire(&mut prj, 200.0, 108.0, 240.0, 108.0);
+    wire(&mut prj, 240.0, 108.0, 240.0, 116.0);
+    sym(&mut prj, "cb1", 240.0, 120.0, "-F5", "");
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let table = an.report(&prj, ReportKind::ConnectionList).unwrap();
+    let ends: Vec<[&str; 3]> = table.rows.iter().map(|r| [r[1].as_str(), r[2].as_str(), r[3].as_str()]).collect();
+    assert_eq!(ends, [["L1", "-F4:1", "-F5:1"], ["L2", "L2", "-F3:1"]]);
+    assert_eq!(table.rows[1][6], "2.5");
+    let breaker = prj.pages[0].symbols.iter().find(|s| s.tag == "-F3").unwrap().id;
+    assert_eq!(table.targets[1], Some((0, breaker)), "the row leads to the device");
+    assert_eq!(an.connections.len(), 1, "a potential is no end of a wire of the panel");
+}
+
 /// Issue #1141: the columns of the potential show the one passed on through the poles of a
 /// breaker labelled L1 / T1, not the generated name of the net behind it.
 #[test]

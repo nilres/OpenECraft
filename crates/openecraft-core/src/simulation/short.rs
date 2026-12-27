@@ -1,4 +1,4 @@
-//! Short circuits of a running simulation: a path without resistance (closed contacts,
+//! Short circuits of a running simulation: a path without resistance (wires, closed contacts,
 //! links, cable cores, a device with a short-circuit or earth fault) that joins two
 //! potentials of different voltage, or the two connections of a source, a power
 //! supply or a transformer.
@@ -23,7 +23,7 @@ pub struct Short {
     /// When it began, s.
     pub time: f64,
     /// The two nodes the path joins: two potentials of different voltage, or the
-    /// connections of the source.
+    /// connections of the source. One node twice where wires alone join them.
     pub nodes: (usize, usize),
     /// The element whose source or secondary winding is shorted.
     pub source: Option<usize>,
@@ -43,11 +43,20 @@ impl Short {
         self.devices.iter().map(|&d| c.devices[d].tag.clone()).filter(|t| !t.is_empty()).collect()
     }
 
+    /// The names of the two potentials or nodes it joins.
+    pub fn between<'a>(&self, c: &'a Circuit) -> (&'a str, &'a str) {
+        let (a, b) = (&c.nodes[self.nodes.0], &c.nodes[self.nodes.1]);
+        match &a.short {
+            Some((x, y)) if self.nodes.0 == self.nodes.1 => (x, y),
+            _ => (&a.name, &b.name),
+        }
+    }
+
     /// The short circuit in words: what it joins and through which devices.
     pub fn message(&self, c: &Circuit) -> String {
         let through = self.through(c).join(", ");
         let source = self.source.map(|e| c.elements[e].tag.as_str()).filter(|t| !t.is_empty());
-        let (a, b) = (&c.nodes[self.nodes.0].name, &c.nodes[self.nodes.1].name);
+        let (a, b) = self.between(c);
         match (source, through.is_empty()) {
             (Some(tag), false) => tr_fmt!("{} is short-circuited through {}", tag, through),
             (Some(tag), true) => tr_fmt!("{} is short-circuited", tag),
@@ -174,6 +183,13 @@ pub fn find(run: &Run) -> Vec<Short> {
             if !grouped(&first, root) {
                 short(&paths, (a, b), Some(t.element));
             }
+        }
+    }
+    // Potentials that the wires of one net join, unless a source across them is told already.
+    for (i, _) in c.nodes.iter().enumerate().filter(|(_, n)| n.short.is_some()) {
+        let root = paths.uf.find(i);
+        if !grouped(&first, root) && !found.iter().any(|s| paths.uf.find(s.nodes.0) == root) {
+            found.push(Short { time: run.time(), nodes: (i, i), source: None, devices: Vec::new() });
         }
     }
     found

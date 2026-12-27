@@ -18,6 +18,7 @@ use crate::model::potentials::PotentialKind;
 use crate::model::{Project, SymbolInst};
 use crate::netlist::Netlist;
 use crate::parts::FnKind;
+use crate::potentials::{common_name, short_between};
 use crate::properties::{stored, Object};
 use crate::sizing::parse_voltage;
 use crate::symbols;
@@ -33,6 +34,9 @@ pub struct Node {
     pub named: bool,
     /// Index into the nets of the netlist.
     pub net: Option<usize>,
+    /// Two potentials of different voltage that wires join in this net: a short circuit
+    /// before anything is switched.
+    pub short: Option<(String, String)>,
     /// The voltage is given: earth, a potential fed from outside, the reference of a
     /// circuit without connection to earth.
     pub fixed: Option<Phasor>,
@@ -335,7 +339,8 @@ impl Builder<'_> {
     fn nodes(&mut self) {
         self.c.nodes.push(Node { name: "PE".into(), fixed: Some(Phasor::ZERO), ..Default::default() });
         for (i, net) in self.nl.nets.iter().enumerate() {
-            self.c.nodes.push(Node { name: net.name.clone(), named: net.named && !net.fluid, net: Some(i), ..Default::default() });
+            let short = (!net.fluid).then(|| short_between(self.prj, net)).flatten().map(|(a, b)| (a.to_string(), b.to_string()));
+            self.c.nodes.push(Node { name: net.name.clone(), named: net.named && !net.fluid, net: Some(i), short, ..Default::default() });
         }
         let split = leads::split(self.prj, self.nl, &mut self.c.nodes);
         (self.c.leads, self.c.wire_node, self.c.wire_lead, self.pins) = (split.leads, split.wire_node, split.wire_lead, split.pins);
@@ -559,7 +564,11 @@ impl Builder<'_> {
         for (device, d) in self.c.devices.iter().enumerate() {
             let protection = match d.drive {
                 Drive::Protection => crate::protection::of_device(self.prj, &d.tag),
-                Drive::Overload => crate::sizing::device_parts(self.prj, &d.tag).into_iter().find_map(|p| crate::protection::Protection::of_part(&p, FnKind::MotorProtection)),
+                Drive::Overload => {
+                    let own = crate::ratings::OwnRatings::of(self.prj, &d.tag, FnKind::Overload);
+                    let parts = crate::sizing::device_parts(self.prj, &d.tag).into_iter().map(Some).chain([None]);
+                    parts.filter_map(|p| own.on(p)).find_map(|p| crate::protection::Protection::of_part(&p, FnKind::MotorProtection))
+                }
                 _ => None,
             };
             if let Some(protection) = protection {
@@ -605,11 +614,12 @@ impl Builder<'_> {
             fed[uf.find(t.secondary.1)] = true;
         }
         for (i, net) in self.nl.nets.iter().enumerate().filter(|(_, n)| n.named && !n.fluid) {
-            let kind = net_kind(self.prj, &net.name);
+            let name = common_name(self.prj, net).unwrap_or(&net.name);
+            let kind = net_kind(self.prj, name);
             if kind != PotentialKind::Pe && fed[uf.find(i + 1)] {
                 continue;
             }
-            if let Some((v, ac)) = potential(self.prj, &net.name, kind) {
+            if let Some((v, ac)) = potential(self.prj, name, kind) {
                 let r = self.supply_resistance(v, ac);
                 let node = &mut self.c.nodes[i + 1];
                 (node.fixed, node.ac, node.r) = (Some(v), ac, r);

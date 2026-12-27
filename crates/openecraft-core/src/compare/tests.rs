@@ -536,3 +536,82 @@ fn a_harness_taken_from_another_project_keeps_its_members_and_an_older_ones_conn
     assert!(wh8.connections.is_empty(), "{:?}", wh8.connections);
     assert_eq!(wh8.wires, wh1.wires);
 }
+
+/// A project with report blocks named `blocks` (`id`, name), each with a page of the same name.
+fn with_blocks(blocks: &[(u64, &str)]) -> Project {
+    use crate::model::report_blocks::ReportPart;
+    let mut prj = Project { next_id: 200, ..Default::default() };
+    for &(id, name) in blocks {
+        prj.report_blocks.push(ReportBlock { id, name: name.into(), ..Default::default() });
+        let mut page = Page::new(prj.new_id(), name, "", crate::model::PageKind::Report(crate::model::ReportKind::TerminalDiagram.into()));
+        page.report = Some(ReportPart { block: name.into(), block_id: id, ..Default::default() });
+        prj.pages.push(page);
+    }
+    prj
+}
+
+/// The names of the pages of every report block, by the name of the block.
+fn pages_of_blocks(prj: &Project) -> Vec<(String, Vec<String>)> {
+    let pages = |b: &ReportBlock| prj.pages.iter().filter(|p| p.report.as_ref().is_some_and(|r| r.names(b))).map(|p| p.name.clone()).collect();
+    prj.report_blocks.iter().map(|b| (b.name.clone(), pages(b))).collect()
+}
+
+fn owned(list: &[(&str, &[&str])]) -> Vec<(String, Vec<String>)> {
+    list.iter().map(|(b, pages)| ((*b).to_string(), pages.iter().map(|p| (*p).to_string()).collect())).collect()
+}
+
+#[test]
+fn report_blocks_taken_from_another_project_keep_the_pages_of_this_one() {
+    let mut from = with_blocks(&[(87, "Strips"), (120, "Cables")]);
+    let mut to = with_blocks(&[(120, "Strips")]);
+    from.pages.truncate(1);
+    from.report_blocks[0].groups = "-X1".into();
+    Section::ReportBlocks.take(&mut to, &from);
+    assert_eq!(pages_of_blocks(&to), owned(&[("Strips", &["Strips"]), ("Cables", &[])]));
+    assert_eq!((to.report_blocks[0].id, to.report_blocks[0].groups.as_str()), (120, "-X1"));
+    assert!(![0, 87, 120].contains(&to.report_blocks[1].id), "the ID of another block here");
+    assert!(Section::ReportBlocks.same(&to, &from), "only the IDs differ");
+}
+
+#[test]
+fn a_report_block_renamed_since_is_taken_back_with_its_pages() {
+    let mut from = with_blocks(&[(120, "Strips")]);
+    from.info.id = "the same project".into();
+    let mut to = from.clone();
+    assert!(crate::report_blocks::rename_block(&mut to, "Strips", "Terminals"));
+    Section::ReportBlocks.take(&mut to, &from);
+    assert_eq!((pages_of_blocks(&to), to.report_blocks[0].id), (owned(&[("Strips", &["Strips"])]), 120));
+    assert_eq!(to.pages.last().unwrap().report, from.pages.last().unwrap().report, "its name is on the page again");
+    // Another block took the old name since: each of the project's blocks is told by its ID.
+    assert!(crate::report_blocks::rename_block(&mut to, "Strips", "Terminals"));
+    to.report_blocks.push(ReportBlock { id: 121, name: "Strips".into(), ..Default::default() });
+    let page = Item::Page(from.pages.last().unwrap().id);
+    take(&mut to, &from, &page);
+    assert_eq!(to.pages.last().unwrap().report.as_ref().unwrap().block_id, 120);
+    Section::ReportBlocks.take(&mut to, &from);
+    assert_eq!((pages_of_blocks(&to), to.report_blocks[0].id), (owned(&[("Strips", &["Strips"])]), 120));
+}
+
+#[test]
+fn a_page_taken_from_another_project_joins_its_block_and_no_other() {
+    // The ID of the block of `from` is another block's here, or free.
+    for (id, other) in [(120, 120), (87, 120)] {
+        let from = with_blocks(&[(id, "Cables")]);
+        let page = Item::Page(from.pages.last().unwrap().id);
+        let section = Item::Section(Section::ReportBlocks);
+        let to = with_blocks(&[(other, "Strips")]);
+        let mut here = to.clone();
+        // Not the page of the same ID here, but one more.
+        here.pages.pop();
+        take(&mut here, &from, &page);
+        assert_eq!(pages_of_blocks(&here), owned(&[("Strips", &[])]));
+        // With the blocks, whichever comes first.
+        for items in [[page.clone(), section.clone()], [section.clone(), page.clone()]] {
+            let mut here = to.clone();
+            here.pages.pop();
+            take_all(&mut here, &from, &items);
+            assert_eq!(pages_of_blocks(&here), owned(&[("Cables", &["Cables"])]));
+            assert!(diff(&here, &from).iter().all(|d| !matches!(d.item, Item::Page(_) | Item::Section(Section::ReportBlocks))), "{:?}", diff(&here, &from));
+        }
+    }
+}

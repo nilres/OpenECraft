@@ -76,6 +76,9 @@ pub fn devices(prj: &Project) -> Vec<Device> {
         let address_text = prj.device_own(tag, ADDRESS).map(|v| v.trim().to_string()).unwrap_or_default();
         let currents: Vec<Option<f32>> = knx.iter().map(|p| data::bus_current(p)).collect();
         let pairing = parts::pair_templates(prj, None, tag);
+        // The rated current set for a power supply comes before those of its parts, in mA.
+        let of_parts: f32 = knx.iter().filter_map(|p| data::supply_current(p)).sum();
+        let supply = crate::ratings::own_current(prj, tag).filter(|_| of_parts > 0.0).map_or(of_parts, |i| i * 1000.0);
         out.push(Device {
             tag: tag.clone(),
             address: Address::parse(&address_text),
@@ -84,7 +87,7 @@ pub fn devices(prj: &Project) -> Vec<Device> {
             description: knx.first().map(|p| p.description.clone()).unwrap_or_default(),
             bus_current: if knx.is_empty() { data::DEFAULT_BUS_CURRENT_MA } else { currents.iter().map(|c| c.unwrap_or(data::DEFAULT_BUS_CURRENT_MA)).sum() },
             current_known: !knx.is_empty() && currents.iter().all(Option::is_some),
-            supply: knx.iter().filter_map(|p| data::supply_current(p)).sum(),
+            supply,
             functions: (pairing.pairs.len(), pairing.pairs.len() + pairing.open.len()),
             at: first.get(tag.as_str()).copied(),
         });

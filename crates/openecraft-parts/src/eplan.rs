@@ -176,7 +176,7 @@ fn function_template(el: &Element) -> Option<FunctionTemplate> {
     // Several connection points are one designation per line, all of the same plug.
     let plug = attr(el, "terminalNr");
     let pins: Vec<String> = designation.split_whitespace().map(|name| pin_name(plug, name)).collect();
-    Some(FunctionTemplate { kind, pins: pins.join(" "), description })
+    Some(FunctionTemplate { kind, pins: pins.join(" "), description, ..Default::default() })
 }
 
 /// Cross-section in mm² of an AWG size (0 for 1/0, -1 for 2/0, …), rounded to 0.01 mm².
@@ -929,6 +929,24 @@ fn write_accessories(out: &mut String, p: &Part, names: &Names) {
     }
 }
 
+/// The parts without the accessory lists among them, the accessories of a list in its place on each part.
+fn without_lists(parts: &[Part]) -> Vec<Part> {
+    let lists: HashMap<&str, &Part> = parts.iter().filter(|p| p.is_accessory_list()).map(|p| (p.number.as_str(), p)).collect();
+    let flat = |numbers: &[String], all: bool| {
+        let mut out: Vec<String> = Vec::new();
+        for n in numbers {
+            let of_list = lists.get(n.as_str()).map(|l| if all || l.accessory_list == crate::AccessoryList::Complete { l.components.iter().map(|c| c.number.clone()).collect() } else { Vec::new() });
+            for n in of_list.unwrap_or_else(|| vec![n.clone()]) {
+                if !out.contains(&n) {
+                    out.push(n);
+                }
+            }
+        }
+        out
+    };
+    parts.iter().filter(|p| !p.is_accessory_list()).map(|p| Part { accessories: flat(&p.accessories, true), required_accessories: flat(&p.required_accessories, false), ..p.clone() }).collect()
+}
+
 /// The assembly positions of a part.
 fn write_components(out: &mut String, p: &Part, names: &Names) {
     for (i, c) in p.components.iter().enumerate() {
@@ -999,7 +1017,12 @@ fn write_group(out: &mut String, group: &[&Part], names: &Names) {
 /// assembly positions. The variants of a part ([`Part::variant`]) of the export are the `<variant>`s of its `<part>`, as
 /// [`from_eplan_documents`] reads them; a variant without its part in the export is a part of its own. One of the older
 /// form (without an ID) is written whole, with what it takes from its base.
+///
+/// A shared accessory list is not written: its accessories are positions of the parts that refer to it, as the import
+/// reads a list.
 pub fn to_eplan_xml(parts: &[Part]) -> String {
+    let flat = parts.iter().any(Part::is_accessory_list).then(|| without_lists(parts));
+    let parts = flat.as_deref().unwrap_or(parts);
     let by_number: HashMap<&str, &Part> = parts.iter().map(|p| (p.number.as_str(), p)).collect();
     let base_of = |p: &Part| p.is_variant().then(|| by_number.get(p.variant_of.as_str()).copied()).flatten().filter(|b| b.variant_of.is_empty() && b.number != p.number);
     let mut groups: HashMap<&str, Vec<&Part>> = HashMap::new();

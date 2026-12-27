@@ -16,6 +16,7 @@ use crate::engine::{diff, FieldValue, TypedOp};
 use crate::fsys::{self, Fs};
 use crate::model::device_ref::point_tag;
 use crate::model::Project;
+use crate::props;
 use crate::storage::{self, Files};
 use crate::structure::tag_fields::{visit, Kind};
 use openecraft_i18n::{io_error, tr, tr_fmt};
@@ -217,6 +218,7 @@ impl Branch {
         merged.go_on_as(&main.working_copy());
         self.leave_ids(&mut merged);
         check(&self.base, main, &head, &merged).map_err(fail)?;
+        props::settle_choices(&mut merged, [main, &head]);
         if self.limit().is_some() {
             held::release(&mut merged.subprojects, &self.name);
         }
@@ -321,7 +323,36 @@ impl Branch {
         let file = |file: &str| files.get(file).map(|b| String::from_utf8_lossy(b)).ok_or_else(|| tr_fmt!("The branch {} cannot be read: {}", name, file));
         let base = archive::unpack(&file(BASE_FILE)?)?;
         let ids: Ids = serde_json::from_str(&file(IDS_FILE)?).map_err(|e| tr_fmt!("The branch {} cannot be read: {}", name, e))?;
-        Ok(Branch { name: name.to_string(), base, ops: read_ops(name, &file(OPS_FILE)?)?, merged: ids.merged, first_id: ids.first, id: ids.id })
+        let mut branch = Branch { name: name.to_string(), base, ops: read_ops(name, &file(OPS_FILE)?)?, merged: ids.merged, first_id: ids.first, id: ids.id };
+        branch.link_older_ops();
+        Ok(branch)
+    }
+
+    /// The operations of a branch stored before the report blocks had IDs hold their pages and blocks without them, and
+    /// do not fit the start, which got them when it was read: they are made again from the project they lead to.
+    fn link_older_ops(&mut self) {
+        if self.base.report_blocks.is_empty() {
+            return;
+        }
+        let head = match self.project() {
+            // Pages the branch made: they fit, but only name their block.
+            Ok(head) => {
+                let named = |r: &crate::model::report_blocks::ReportPart| r.block_id == 0 && !r.is_output() && head.report_blocks.iter().any(|b| b.name == r.block);
+                if !head.pages.iter().filter_map(|pg| pg.report.as_ref()).any(named) {
+                    return;
+                }
+                Ok(head)
+            }
+            Err(_) => {
+                let mut older = self.clone();
+                older.base.unlink_report_blocks();
+                older.project()
+            }
+        };
+        if let Ok(mut head) = head {
+            head.settle_report_blocks();
+            self.record(&head);
+        }
     }
 }
 

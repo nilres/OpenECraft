@@ -9,7 +9,7 @@ use crate::session::Session;
 use egui::{RichText, Sense};
 use openecraft_api::Plugins;
 use openecraft_canvas::{dropped, panel_ui::drop_line};
-use openecraft_core::model::standards::{GENERAL, HELD, SHIPPED};
+use openecraft_core::model::standards::{GENERAL, HELD};
 use openecraft_core::model::Project;
 use openecraft_core::symbols;
 use openecraft_i18n::{tr, tr_fmt};
@@ -112,7 +112,7 @@ impl Listing {
     pub fn of(prj: &Project) -> Listing {
         let s = &prj.standards;
         let owned = |list: Vec<&str>| list.into_iter().map(str::to_string).collect::<Vec<_>>();
-        let kinds: Vec<KindRow> = HELD.iter().chain(&SHIPPED).map(|kind| KindRow { kind, own: s.kinds.contains_key(*kind), list: owned(s.list(kind)) }).collect();
+        let kinds: Vec<KindRow> = HELD.iter().map(|kind| KindRow { kind, own: s.kinds.contains_key(*kind), list: owned(s.list(kind)) }).collect();
         let order = owned(s.list(""));
         let mut names: BTreeSet<String> = kinds.iter().flat_map(|k| k.list.iter().cloned()).chain(order.iter().cloned()).collect();
         names.extend(s.libraries.keys().chain(s.masters.keys()).cloned());
@@ -147,13 +147,13 @@ impl Listing {
     }
 }
 
-/// Every item the standards hold, then the symbols: the project's own, those its pages place and the pinned ones.
+/// Every item the standards hold, then the symbols: those the project holds, those its pages place and the pinned ones.
 fn items(prj: &Project) -> Vec<ItemRow> {
     let s = &prj.standards;
     let pin = |kind: &str, key: &str| s.pins.get(kind).and_then(|pins| pins.get(key)).cloned();
     let pinned = |kind: &str| s.pins.get(kind).into_iter().flat_map(|pins| pins.keys().cloned());
     let mut out = Vec::new();
-    for (kind, found) in prj.resolved_keys() {
+    for (kind, found) in prj.resolved_keys().into_iter().filter(|(kind, _)| *kind != "symbol") {
         let list = s.list(kind);
         let mut keys: BTreeMap<String, Option<String>> = pinned(kind).map(|key| (key, None)).collect();
         keys.extend(found.into_iter().map(|(key, at)| (key, Some(at.standard.to_string()))));
@@ -163,18 +163,17 @@ fn items(prj: &Project) -> Vec<ItemRow> {
         }));
     }
     let list = s.list("symbol");
-    let own: BTreeSet<&str> = prj.symbols.iter().map(|d| d.key.as_str()).collect();
     let mut keys: BTreeSet<String> = prj.pages.iter().flat_map(|p| &p.symbols).map(|s| s.library_key().to_string()).collect();
-    keys.extend(own.iter().map(|k| k.to_string()));
+    keys.extend(prj.shelves().flat_map(|s| s.keys_of("symbol")).map(|k| k.into_owned()));
     keys.extend(pinned("symbol"));
     for key in keys {
         let drawn = symbols::standards_of(&key);
-        let at = prj.symbol_standard(&key).map(|r| r.standard).or(own.contains(key.as_str()).then_some(GENERAL));
+        let at = prj.symbol_standard(&key).map(|r| r.standard);
         let pin = pin("symbol", &key);
         if at.is_none() && pin.is_none() {
             continue;
         }
-        let found_in = list.iter().filter(|n| drawn.contains(n)).map(|n| n.to_string()).collect();
+        let found_in = list.iter().filter(|n| drawn.contains(n) || prj.shelf(n).is_some_and(|s| s.has("symbol", &key))).map(|n| n.to_string()).collect();
         out.push(ItemRow { kind: "symbol", standard: at.map(str::to_string), pin, found_in, key });
     }
     out

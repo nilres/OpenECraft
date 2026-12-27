@@ -405,6 +405,19 @@ fn the_worker_of_the_private_file_system_is_asked_for_by_the_build() {
     assert_eq!(opfs_script(None), "opfs.js");
 }
 
+/// The file is replaced, never written over: a save stopped half way leaves the old one whole.
+#[test]
+fn a_save_to_a_known_file_replaces_it_whole() {
+    let dir = std::env::temp_dir().join(format!("openecraft-save-to-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let (file, witness) = (dir.join("a.oec"), dir.join("witness"));
+    std::fs::write(&file, "old").unwrap();
+    std::fs::hard_link(&file, &witness).unwrap();
+    FileIo::<()>::default().save_to(file.to_str().unwrap(), "new").unwrap();
+    assert_eq!((std::fs::read_to_string(&file).unwrap(), std::fs::read_to_string(&witness).unwrap()), ("new".into(), "old".into()));
+    let _ = std::fs::remove_dir_all(dir);
+}
+
 #[test]
 fn files_beside_a_saved_one_replace_no_other_file() {
     let dir = std::env::temp_dir().join(format!("openecraft-ui-beside-{}", std::process::id()));

@@ -124,6 +124,10 @@ ellos; un número puesto a mano en un lado lo toman los demás. Con *Un número 
 números. La verificación *Cables y números de hilo* avisa cuando los lados llevan números
 distintos, p. ej. tras activar la opción y antes de volver a numerar las conexiones.
 
+**Lado externo abajo** (ventana de la regleta, `set_strip external_side=bottom`): el lado superior
+de un borne es el externo en el plano de bornes y en las conexiones de bornes. En una regleta
+dibujada entre los aparatos del armario arriba y el campo abajo es el lado inferior.
+
 Las **designaciones de los puntos de conexión** de una borna (p. ej. `a` / `b`, `a` … `d` en
 la borna con cuatro puntos de conexión) se introducen en *Propiedades › Puntos de conexión*
 y se dibujan en los extremos de sus conductores, colocadas como las de otros símbolos; los

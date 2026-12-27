@@ -1,12 +1,7 @@
-#![allow(unused_imports)]
 use openecraft_core::panel::placement::*;
 // uses of the module
 use openecraft_core::panel::EnclosureExt;
-use openecraft_core::panel::{snap_to_rail, Enclosure, ItemKind, PanelItem, SNAP};
-use openecraft_core::geom::R;
-use openecraft_core::model::Project;
-use openecraft_i18n::tr;
-use std::collections::HashMap;
+use openecraft_core::panel::{Enclosure, ItemKind, PanelItem};
 use openecraft_core::model::panel::{Align, Anchor};
 use openecraft_core::panel::Face;
 use openecraft_core::sample::demo_project;

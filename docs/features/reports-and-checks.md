@@ -108,9 +108,9 @@ new pages come after the page before them.
 **Report blocks by structure level**: the function (`=`) and location (`+`) a report
 block gives its pages place it in the structure. `list_report_tree` lists the blocks as
 a tree by these levels (function levels first, `=A1` above `=A1.P2`, then locations, in
-the order of the structure management) with their pages; fixed pages output from
-another project are marked `frozen`, those of a block this project does not have stand at
-the level of their own structure. `update_report_level` generates the pages of the
+the order of the structure management) with their pages; fixed pages are
+marked `frozen`, those output from another project and detached ones stand at the level of
+their own structure. `update_report_level` generates the pages of the
 blocks at a level and below it again (`--function A1`: `=A1` and `=A1.P2`, not `=A10`;
 `--location` narrows it, neither: the whole project); the other blocks keep their pages
 and fixed pages stay as they are. `delete_report_level` deletes the blocks of a level
@@ -118,6 +118,12 @@ with the pages they generated (`remove_report_block` removes one block and keeps
 pages); a locked or protected page refuses it. Each is one undo step. The *Report
 blocks* pane shows the same tree, a block with the number of its pages and of its frozen
 ones, and each level has buttons to generate its blocks again and to delete them.
+
+**Pages of a report block**: a block and its pages are linked by a hidden ID, so a block can
+be renamed, and another one take its old name, without a page changing hands. Frozen pages stay when a report has no rows, and a project keeps its
+last page. *Least rows of a group* (`group_rows=`) is for several groups on one page: a group
+that would start at the bottom of a page with fewer rows starts on the next one; a group
+longer than a page goes on on the pages after it.
 
 **Out of date and frozen**: a report block keeps a hash of the report its pages were
 generated from. When the report has changed since, the block is shown as *Out of date* in
@@ -129,6 +135,11 @@ while the block is out of date; the page breaks are the old ones. *Frozen*
 (`set_report_block name= frozen=true`) keeps the pages of a block as they are now: they no
 longer change with the project and no command generates them again, until the block is
 unfrozen. A block that follows the project is only out of date when its pages cannot follow.
+`generate_report_blocks out_of_date=true` generates only the blocks that are out of date and
+names those it leaves because a page of theirs is locked or protected; as the last step of a
+batch it brings the reports up to date in the undo step of the batch. *Detach pages*
+(`detach_report_pages name=`) makes the pages of a frozen block pages of their own that keep
+their content: the block has none until it is unfrozen and generated.
 The setting *Generate report blocks that are out of date again after a batch*
 (`project.regenerate_report_blocks`, off by default) does so at the end of each batch of
 commands: `batch`, `run_code`, a stored script and each project of `run_script`, in the undo
@@ -287,6 +298,15 @@ potentials, duplicate terminal numbers / PLC addresses, devices without part, mo
 at a connection point than its clamp takes or wires too thin or too thick for it (check
 *Wires at connection points*, by the connection point data of the parts, e.g. from EDZ
 files).
+A **short circuit** is a net whose potential symbols and interruption points are
+potentials of different voltage by their definitions: two phases, a phase or DC + and N,
+PE or DC -, two DC voltages. N, PE and DC - may share a net (a PEN conductor, 0V on PE),
+and so may two names of the same phase or direct voltage. Two potential symbols of other
+names are a short circuit too where the definitions do not tell whether they are the
+same, interruption points are not. Potential symbols on one net that are often joined by
+mistake give a **warning**: N with PE or with DC -, two neutral conductors, two DC
+supplies. There is none for N and PE where a PEN conductor is on the net, nor for the
+DC - of several supplies on PE.
 **Message management** (in the spirit of EPLAN's check schemes): every message has
 a code per kind (`wires.3f9a1c`, the same in every language) and a fingerprint per
 occurrence. Right click a message in the Messages pane to accept it as checked (hidden

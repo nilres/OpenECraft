@@ -60,8 +60,10 @@ Building	Byggnad
 Buildings	Byggnader
 Built-in scheme: copy it to change it.	Inbyggt schema: kopiera det för att ändra det.
 Bundles	Knippen
+Bus coupler	Busskopplare
 Busbar	Samlingsskena
 Busbar holder	Samlingsskenhållare
+CPU	CPU
 Cable	Kabel
 Cable clamp rail	Kabelfästskena
 Cable core	Kabelledare
@@ -77,6 +79,7 @@ Cannot read {}: {}	Det går inte att läsa {}: {}
 Cannot run git: {}	Kan inte köra git: {}
 Cannot start {}: {}	Det går inte att starta {}: {}
 Cannot write {}: {}	Det går inte att skriva {}: {}
+Card	Kort
 Catalog	Katalog
 Catalog id	Katalog-ID
 Category	Kategori
@@ -453,6 +456,7 @@ Name of the template	Mallens namn
 Name of the title block	Namnrutans namn
 Net	Nät
 Never	Aldrig
+New accessory list	Ny tillbehörslista
 New group	Ny grupp
 New installation	Ny installation
 New name	Nytt namn
@@ -645,6 +649,7 @@ Potentials	Potentialer
 Power	Effekt
 Power (kW)	Effekt (kW)
 Power loss	Effektförlust
+Power supply	Matning
 Power supply unit	Nätaggregat
 Pre-planning	Förplanering
 Preferred: the routing takes a longer way along it	Föredragen: dragningen tar en längre väg längs den
@@ -722,6 +727,7 @@ Remove the level	Ta bort nivån
 Remove the lightning protection system	Ta bort åskskyddet
 Remove the reference point	Ta bort referenspunkten
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	Tog bort {} historikposter och {} filer; databasen är {} MB i stället för {} MB
+Removes the point	Tar bort punkten
 Rename the devices whose letters do not fit the scheme	Döp om apparaterna vars bokstäver inte passar schemat
 Repair	Reparation
 Report	Rapport
@@ -748,6 +754,7 @@ Rework	Omarbetning
 Right	Höger
 Right side	Höger sida
 Role	Roll
+Roles	Roller
 Roof	Tak
 Room	Rum
 Room (location, e.g. +ROOM1); without: every room	Rum (plats, t.ex. +ROOM1); utan: alla rum
@@ -802,6 +809,7 @@ Sign in with Cloudflare Access in the web browser…	Inloggning med Cloudflare A
 Sign out	Logga ut
 Sign the report	Signera protokollet
 Signal lamp	Signallampa
+Signal range	Signalområde
 Signal type	Signaltyp
 Signature	Signatur
 Signed	Signerad
@@ -817,6 +825,7 @@ Single-line diagram	Enlinjeschema
 Site	Tomt
 Site plan	Situationsplan
 Size	Storlek
+Slot	Kortplats
 Smallest illuminance	Minsta belysningsstyrka
 Socket side	Hylssida
 Solenoid not linked	Magnetspole inte länkad
@@ -830,6 +839,7 @@ Standards	Standarder
 Start	Start
 Started	Påbörjad
 State	Tillstånd
+Station	Station
 Status	Status
 Step {} of the batch ({}) failed, the batch was taken back: {}	Steg {} i batchen ({}) misslyckades, batchen togs tillbaka: {}
 Stop	Stopp
@@ -877,6 +887,7 @@ Texts	Texter
 The PLC plugin is switched off	PLC-pluginet är avstängt
 The change could not be made an undo step and was not made	Ändringen kunde inte bli ett ångra-steg och gjordes inte
 The changes are listed as files only: {}	Ändringarna listas bara som filer: {}
+The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Kommandona i sin ordning: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Dörrarna visas stängda (annars utelämnas de och insidan syns)
 The first {} of {} rows	De första {} av {} rader
 The freestanding PV array {} stands outside the plot boundary	Det markmonterade solcellsfältet {} står utanför tomtgränsen

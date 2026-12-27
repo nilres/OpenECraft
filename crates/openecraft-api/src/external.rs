@@ -986,6 +986,7 @@ fn answered_project(sent: &Project, mut answer: Value, graphics: bool) -> Result
     let mut prj = Project::read_json(&answer.to_string()).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
     prj.keep_drawings_of(sent, !graphics).map_err(|page| tr_fmt!("The plugin answered with a drawing of page {}, which it was sent without (graphics: false)", page))?;
     prj.structures.carry_ids(&sent.structures);
+    follow_block_names(&mut prj, sent);
     prj.fix_next_id();
     prj.go_on_as(&sent.working_copy());
     prj.normalize();
@@ -998,6 +999,23 @@ fn answered_project(sent: &Project, mut answer: Value, graphics: bool) -> Result
         }
     }
     Ok(prj)
+}
+
+/// A plugin names the report block of a page by `report.block`, as before the IDs (roadmap 2.33): a name it changed
+/// decides over the ID it handed back, and a block it wrote without its ID is the one of its name in `sent`.
+/// Opening the answer links the rest.
+fn follow_block_names(prj: &mut Project, sent: &Project) {
+    let had: std::collections::HashSet<u64> = prj.report_blocks.iter().map(|b| b.id).collect();
+    for b in prj.report_blocks.iter_mut().filter(|b| b.id == 0) {
+        b.id = sent.report_blocks.iter().find(|o| o.name == b.name && !had.contains(&o.id)).map_or(0, |o| o.id);
+    }
+    let blocks = prj.report_blocks.clone();
+    let renamed = |pg: &openecraft_core::model::Page| {
+        pg.report.as_ref().is_some_and(|r| r.block_id != 0 && (r.block.is_empty() || blocks.iter().any(|b| b.name == r.block) && !blocks.iter().any(|b| b.id == r.block_id && b.name == r.block)))
+    };
+    for r in prj.whole_pages_mut_if(renamed).filter_map(|pg| pg.report.as_mut()) {
+        r.block_id = 0;
+    }
 }
 
 fn decode<T: for<'a> Deserialize<'a>>(v: Value) -> Result<T, String> {

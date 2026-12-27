@@ -8,9 +8,14 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ReportPart {
-    /// Report block that generated the page (output pages: source project and block).
+    /// Name of the report block that generated the page (output pages: the block of the source project). It follows
+    /// `block_id`, which says whose page it is.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub block: String,
+    /// Hidden ID of that block ([`ReportBlock::id`]); 0: none of this project, or a file of an older version, which
+    /// [`Project::settle_report_blocks`] links by the name.
+    #[serde(skip_serializing_if = "is_zero_u64")]
+    pub block_id: u64,
     /// Report scheme; empty: the form of the report.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub scheme: String,
@@ -29,15 +34,30 @@ pub struct ReportPart {
     /// all (a page of a report block shows the groups of the block).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub groups: String,
+    /// Most rows shown, where the next page of the block starts before this one is full ([`ReportBlock::group_rows`]);
+    /// 0: as many as fit. Like `first` it stays until the block is generated again.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub rows: usize,
     /// How the page shows the rows.
     #[serde(skip_serializing_if = "ReportView::is_default")]
     pub view: ReportView,
 }
 
 impl ReportPart {
-    /// The page belongs to the report block `name`: not a page the user made nor one output from another project.
-    pub fn is_of(&self, name: &str) -> bool {
-        !name.is_empty() && self.block == name && (self.held || self.frozen.is_none())
+    /// The page belongs to the report block `b`: not a page the user made nor one output from another project.
+    pub fn is_of(&self, b: &ReportBlock) -> bool {
+        self.names(b) && (self.held || self.frozen.is_none())
+    }
+
+    /// [`Self::is_of`], or a page of `b` whose content was fixed for itself. A block without ID (a project not
+    /// settled yet) is named by its name.
+    pub fn names(&self, b: &ReportBlock) -> bool {
+        self.block_id == b.id && (b.id != 0 || !b.name.is_empty() && self.block == b.name && !self.is_output())
+    }
+
+    /// The page was output from another project: `block` names a block of that one.
+    pub fn is_output(&self) -> bool {
+        self.frozen.as_ref().is_some_and(|f| !f.source.is_empty())
     }
 }
 
@@ -174,6 +194,9 @@ pub struct LineupBox {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ReportBlock {
+    /// Hidden ID, which its pages refer to; 0: not settled yet ([`Project::settle_report_blocks`]).
+    #[serde(skip_serializing_if = "is_zero_u64")]
+    pub id: u64,
     pub name: String,
     pub kind: ReportId,
     /// Report scheme; empty: the form of the report.
@@ -186,6 +209,10 @@ pub struct ReportBlock {
     pub empty_page: bool,
     /// Groups to generate (`-X*`, several separated by `,`); empty: all.
     pub groups: String,
+    /// Several groups on one page (without [`Self::per_group`]): a group starts on a page only where this many of its
+    /// rows, or all it has, fit below the rows before it; 0: the rows run on whatever their group.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub group_rows: usize,
     /// Structure of the generated pages: full identifiers, so each has a row (`structure_refs`).
     #[serde(with = "super::structure_refs::function")]
     pub function: String,
@@ -214,12 +241,14 @@ pub struct ReportBlock {
 impl Default for ReportBlock {
     fn default() -> Self {
         ReportBlock {
+            id: 0,
             name: String::new(),
             kind: ReportKind::TerminalDiagram.into(),
             scheme: String::new(),
             per_group: true,
             empty_page: false,
             groups: String::new(),
+            group_rows: 0,
             function: String::new(),
             location: String::new(),
             section: 0,
@@ -231,6 +260,127 @@ impl Default for ReportBlock {
     }
 }
 
+impl ReportBlock {
+    /// The groups its page of `group` shows ([`ReportPart::groups`]): a page of one group needs none.
+    pub fn page_groups(&self, group: Option<&str>) -> &str {
+        if group.is_some() { "" } else { &self.groups }
+    }
+}
+
+fn is_zero(v: &usize) -> bool {
+    *v == 0
+}
+
 fn is_zero_u64(v: &u64) -> bool {
     *v == 0
 }
+
+/// The ID a block of an older file gets: from its name, so that two copies of the project opened apart agree.
+/// `taken`: the ID is another block's (a name used twice).
+pub fn id_by_name(name: &str, taken: impl Fn(u64) -> bool) -> u64 {
+    (0..).map(|n| crate::objectid::named(&format!("report block {n} {name}"))).find(|id| !taken(*id)).unwrap_or_default()
+}
+
+/// A block as the pages find it.
+struct Link {
+    id: u64,
+    kind: ReportId,
+    /// Its name before it got one of its own.
+    old: String,
+    name: String,
+}
+
+/// Gives every block an ID and a name of its own.
+fn settle(blocks: &mut [ReportBlock]) -> Vec<Link> {
+    let mut links: Vec<Link> = Vec::new();
+    for i in 0..blocks.len() {
+        let old = blocks[i].name.clone();
+        let taken = |id: u64| links.iter().any(|l| l.id == id) || blocks[i + 1..].iter().any(|b| b.id == id);
+        let id = if blocks[i].id == 0 || links.iter().any(|l| l.id == blocks[i].id) { id_by_name(&old, taken) } else { blocks[i].id };
+        let used = |name: &str| links.iter().any(|l| l.name == name);
+        let name = if used(&old) { (2..).map(|n| format!("{old} ({n})")).find(|n| !used(n) && !blocks.iter().any(|b| b.name == *n)).unwrap_or_default() } else { old.clone() };
+        (blocks[i].id, blocks[i].name) = (id, name.clone());
+        links.push(Link { id, kind: blocks[i].kind, old, name });
+    }
+    links
+}
+
+/// The block a page without ID names; of several of the name the one whose report it shows, else the first.
+fn unlinked<'a>(pg: &Page, links: &'a [Link]) -> Option<&'a Link> {
+    let r = pg.report.as_ref().filter(|r| r.block_id == 0 && !r.block.is_empty() && !r.is_output())?;
+    let of_name = || links.iter().filter(|l| l.old == r.block);
+    of_name().find(|l| pg.kind == PageKind::Report(l.kind)).or_else(|| of_name().next())
+}
+
+fn link(pg: &mut Page, l: &Link, rename: bool) {
+    let Some(r) = pg.report.as_mut() else { return };
+    r.block_id = l.id;
+    if rename {
+        r.block = l.name.clone();
+    }
+}
+
+impl Project {
+    /// Gives a block that lost its ID, saved by a version that does not know it, the one its pages still have.
+    fn recover_block_ids(&mut self) {
+        for i in 0..self.report_blocks.len() {
+            let block = &self.report_blocks[i];
+            if block.id != 0 || block.name.is_empty() {
+                continue;
+            }
+            let free = |id: u64| id != 0 && !self.report_blocks.iter().any(|b| b.id == id);
+            let of_block = |r: &&ReportPart| r.block == block.name && !r.is_output() && free(r.block_id);
+            let id = self.pages.iter().filter_map(|pg| pg.report.as_ref()).find(of_block).map(|r| r.block_id);
+            if let Some(id) = id {
+                self.report_blocks[i].id = id;
+            }
+        }
+    }
+
+    /// Takes the IDs of the report blocks away, as a file of an older version has them.
+    pub fn unlink_report_blocks(&mut self) {
+        self.report_blocks.iter_mut().for_each(|b| b.id = 0);
+        for pg in self.whole_pages_mut_if(|pg| pg.report.as_ref().is_some_and(|r| r.block_id != 0)) {
+            if let Some(r) = pg.report.as_mut() {
+                r.block_id = 0;
+            }
+        }
+    }
+
+    /// Links the pages of the report blocks by ID (roadmap 2.33): blocks of older files get an ID from their name, a
+    /// name two blocks have (a merge of two branches) goes to the first of them, and the pages that only name their
+    /// block get its ID; a page with an ID takes the name its block has now. An ID without a block stays: the pages
+    /// of a subproject come back to it. The pages of the revisions are linked too, so that they still equal these.
+    pub fn settle_report_blocks(&mut self) {
+        self.recover_block_ids();
+        let links = settle(&mut self.report_blocks);
+        let find = |pg: &Page| unlinked(pg, &links).or_else(|| pg.report.as_ref().and_then(|r| links.iter().find(|l| l.id == r.block_id && l.name != r.block)));
+        for pg in self.whole_pages_mut_if(|pg| find(pg).is_some()) {
+            if let Some(l) = find(pg) {
+                link(pg, l, true);
+            }
+        }
+        for r in &mut self.revisions {
+            let old = |b: &ReportBlock| b.id == 0;
+            if r.project.0.report_blocks.iter().any(old) {
+                std::sync::Arc::make_mut(&mut r.project.0).settle_report_blocks();
+            }
+            if !r.pages.0.iter().any(|pg| pg.report.as_ref().is_some_and(|r| r.block_id == 0 && !r.block.is_empty())) {
+                continue;
+            }
+            // By the blocks the project had then, where the revision keeps it.
+            let own = (!r.project.is_default()).then(|| settle(&mut r.project.0.report_blocks.clone()));
+            let links = own.as_ref().unwrap_or(&links);
+            if r.pages.0.iter().any(|pg| unlinked(pg, links).is_some()) {
+                for pg in std::sync::Arc::make_mut(&mut r.pages.0).iter_mut().filter(|pg| unlinked(pg, links).is_some()) {
+                    if let Some(l) = unlinked(pg, links) {
+                        link(pg, l, false);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

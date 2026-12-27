@@ -211,7 +211,8 @@ fn copy_library(from: &Project, to: &mut Project, pages: &crate::model::PageList
         if to.symbol(key).is_some() {
             continue;
         }
-        if let Some(def) = from.symbols.iter().find(|s| s.key == key) {
+        // Also one that only a standard of the source holds; a shipped key is drawn by the standards of the target.
+        if let Some(def) = crate::symlib::project_symbol(from, key).filter(|s| s.key.starts_with(crate::symlib::PREFIX)) {
             // Its place in the order of the source says nothing here.
             to.symbols.push(crate::symlib::UserSymbol { sort_key: String::new(), ..def.clone() });
             copied.symbols.push(key.to_string());
@@ -605,6 +606,7 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         // A report block of the source is no block of the target.
         if let Some(r) = &mut page.report {
             r.block.clear();
+            r.block_id = 0;
             r.held = false;
             // The page ids its rows lead to are those of the source.
             if let Some(table) = r.frozen.as_mut().filter(|_| folders.is_some()) {

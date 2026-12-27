@@ -253,6 +253,8 @@ pub struct Session {
     /// The pages shown beside the page worked in ([`Session::show_also`]).
     shown_also: Vec<u64>,
     pub history: History,
+    /// The ids on the pages of `prj`, for the steps that change few pages ([`Session::apply_ops`]).
+    page_ids: openecraft_core::engine::PageIds,
     pub analysis: Analysis,
     /// Page scans of the last analysis: only changed pages are scanned again.
     cache: QueryDb,
@@ -841,6 +843,7 @@ impl Session {
             prj: Prj::new(prj, 0),
             page,
             history,
+            page_ids: Default::default(),
             analysis: Analysis::default(),
             cache: QueryDb::default(),
             analysis_rev: 0,
@@ -2291,7 +2294,7 @@ impl Session {
     pub fn apply_ops(&mut self, ops: Vec<Op>) -> Result<(), EngineError> {
         self.prj.writes += ops.len() as u64;
         self.prj.changed();
-        self.prj.project.apply_step(&ops)?;
+        self.prj.project.apply_step_on(&ops, &mut self.page_ids)?;
         ops.into_iter().for_each(|op| self.prj.open_op(op));
         Ok(())
     }
@@ -3374,7 +3377,7 @@ impl Session {
         // Asked before they are written: taken back afterwards they would come again with the next analysis, and with an edit
         // still open its commit would take the edit back with them.
         if let Some(why) = self.following_refused(&next, COMMAND) {
-            let pages = |p: &Project, block: &str| report_pages(p, Some(block)).into_iter().map(|i| (p.pages[i].id, p.pages[i].report.as_ref().map(|r| r.groups.clone()))).collect::<Vec<_>>();
+            let pages = |p: &Project, block: &str| report_pages(p, Some(block)).into_iter().map(|i| (p.pages[i].id, p.pages[i].report.as_ref().map(|r| (r.group.clone(), r.first, r.rows, r.groups.clone())))).collect::<Vec<_>>();
             let reasons = next.report_blocks.iter().filter(|b| b.auto && pages(&self.prj, &b.name) != pages(&next, &b.name)).map(|b| stays_out_of_date(&b.name, &why)).collect();
             self.tell_pages_refused(COMMAND, reasons);
             return;

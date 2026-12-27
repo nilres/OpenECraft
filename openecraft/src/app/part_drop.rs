@@ -18,7 +18,7 @@ impl App {
                 let Some(page) = self.session.prj.pages.get(page_i).map(|p| p.id) else { return };
                 self.parts_ui.server.fetch(ctx, std::slice::from_ref(&number));
                 self.notify(ctx, tr_fmt!("Importing {} from the parts server…", number));
-                self.pending_drop = Some(PendingDrop { number, page, at });
+                self.pending_drop = Some(PendingDrop { number, page, at, asked: Vec::new() });
             }
         }
     }
@@ -45,6 +45,16 @@ impl App {
         self.finish_enclosure_drop(ctx);
         let Some(pending) = self.pending_drop.clone() else { return };
         if self.parts_db.get(&pending.number).is_some() {
+            // The accessories it requires and its accessory lists are downloaded too, as the command line does.
+            if self.parts_ui.server.busy() {
+                return;
+            }
+            let unknown = parts::unknown_accessories(&self.session.prj, &self.parts_db, &pending.number);
+            if !unknown.is_empty() && unknown != pending.asked && !self.parts_ui.server.read_only() {
+                self.parts_ui.server.fetch(ctx, &unknown);
+                self.pending_drop = Some(PendingDrop { asked: unknown, ..pending });
+                return;
+            }
             self.pending_drop = None;
             match self.session.prj.pages.iter().position(|p| p.id == pending.page) {
                 Some(page_i) => self.place_dropped(ctx, page_i, &pending.number, pending.at, true),
@@ -86,6 +96,7 @@ impl App {
         let tag = self.session.prj.pages[page_i].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone()).unwrap_or_default();
         let msg = if imported { tr_fmt!("{} imported into the parts database and placed as {}", number, tag) } else { tr_fmt!("{} placed as {}", number, tag) };
         self.notify_ok(ctx, msg);
+        self.offer_accessories(ctx, page_i, id);
     }
 }
 

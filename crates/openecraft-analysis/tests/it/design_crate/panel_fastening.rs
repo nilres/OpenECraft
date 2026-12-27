@@ -1,10 +1,6 @@
-#![allow(unused_imports)]
 use openecraft_core::panel::fastening::*;
 // uses of the module
 use openecraft_core::panel::{Face, ItemKind, PanelItem};
-use openecraft_core::model::Project;
-use openecraft_core::parts::mechanics::{nut_number, rivet_nut_number, rivet_number, rivet_size, screw_number, thread, washer_number};
-use openecraft_core::parts::Part;
 use openecraft_core::model::panel::Fastening;
 use openecraft_core::panel::Enclosure;
 use openecraft_core::production::{holes_on, item_holes, nc_csv, nc_dxf};

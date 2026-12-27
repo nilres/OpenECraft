@@ -2,7 +2,7 @@
 //! devices (IEC 60204-1, table 6, installation method B2, copper, PVC, 40 °C,
 //! corrected for the installation conditions of the project) and the voltage drop of
 //! cables to their loads. Rated currents come from the parts (`Current` field, e.g.
-//! "16 A" or the setting range "2.5 - 4 A"); fuse bases and fuse switch disconnectors
+//! "16 A" or the setting range "2.5 - 4 A") unless one is set for the device ([`crate::ratings`]); fuse bases and fuse switch disconnectors
 //! protect at the rated current of the fuse links put into them ([`FUSE_LINK`]).
 
 use std::borrow::Cow;
@@ -13,7 +13,8 @@ pub use crate::units::{check_rating, parse_current, parse_voltage};
 use crate::netlist::{Connection, Netlist, PinRef};
 use crate::functions::kind_of;
 use crate::parts::{FnKind, Part};
-use crate::potentials::props_of;
+use crate::potentials::{joined_net, props_of, short_between, Source};
+use crate::ratings::{keep_symbols, main_part, OwnRatings};
 pub use crate::functions::{declared_partner, primary_partner};
 use crate::issue::{Issue, Severity};
 use crate::symbols::{ContactKind, Func};
@@ -105,10 +106,12 @@ pub fn isolates_only(prj: &Project, tag: &str) -> bool {
     !tag.is_empty() && device_parts(prj, tag).iter().any(|p| p.subgroup == SOLID_LINK)
 }
 
-/// The fuse link of a device (the one with the highest rated current), if it has one.
+/// The fuse link of a device (the one with the highest rated current), if it has one, with the ratings set for the
+/// device.
 pub fn fuse_link<'a>(prj: &'a Project, tag: &str) -> Option<Cow<'a, Part>> {
     let current = |p: &Part| parse_current(&p.current).unwrap_or(0.0);
-    device_parts(prj, tag).into_iter().filter(|p| p.subgroup == FUSE_LINK && parse_current(&p.current).is_some()).max_by(|a, b| current(a).total_cmp(&current(b)))
+    let link = device_parts(prj, tag).into_iter().filter(|p| p.subgroup == FUSE_LINK).max_by(|a, b| current(a).total_cmp(&current(b)))?;
+    OwnRatings::of(prj, tag, FnKind::Fuse).on(Some(link)).filter(|p| parse_current(&p.current).is_some())
 }
 
 /// Rated current of a protective device: that of its fuse links, otherwise the largest
@@ -128,14 +131,6 @@ fn rated_current(prj: &Project, tag: &str, symbol: Option<&SymbolInst>) -> Optio
     protective_parts(prj, tag, symbol).into_iter().filter_map(|(p, _)| parse_current(&p.current)).reduce(f32::max)
 }
 
-/// The main part of the device `tag`: the one with the role, whatever its place in the
-/// list, else the first that is not an accessory.
-fn main_part<'a>(prj: &'a Project, tag: &str) -> Option<Cow<'a, Part>> {
-    let rows = &prj.devices.get(tag)?.parts;
-    let find = |main: bool| rows.iter().filter(|r| !main || r.role.is_main()).filter_map(|r| part(prj, &r.number)).find(|p| !p.accessory);
-    find(true).or_else(|| find(false))
-}
-
 /// The parts of the device `tag` that protect, with their protective function, chosen
 /// for the device as a whole: the parts whose function templates name a protective
 /// function. Only when none does, the main part of the device ([`main_part`]) if it has
@@ -143,20 +138,30 @@ fn main_part<'a>(prj: &'a Project, tag: &str) -> Option<Cow<'a, Part>> {
 /// Portal come, with the function of the protective symbol the device is drawn with
 /// (`symbol`, else looked up by the tag). Accessories never protect this way, and fuse
 /// bases are left out of it: without templates their links cannot be told from the base.
+/// A rated current set for the device is that of these parts, and enough for a device
+/// that has none.
 pub(crate) fn protective_parts<'a>(prj: &'a Project, tag: &str, symbol: Option<&SymbolInst>) -> Vec<(Cow<'a, Part>, FnKind)> {
-    let parts = device_parts(prj, tag);
-    let templated: Vec<(Cow<Part>, FnKind)> =
-        parts.iter().filter_map(|p| p.functions.iter().find(|f| PROTECTIVE.contains(&f.kind)).map(|f| (p.clone(), f.kind))).collect();
-    if !templated.is_empty() || tag.is_empty() {
-        return templated;
+    if tag.is_empty() {
+        return Vec::new();
     }
-    let Some(main) = main_part(prj, tag).filter(|p| p.functions.is_empty()) else { return Vec::new() };
-    let protective = |s: &SymbolInst| kind_of(prj, s).filter(|k| PROTECTIVE.contains(k) && !matches!(k, FnKind::Fuse | FnKind::Fuse3));
-    let kind = match symbol {
-        Some(s) => protective(s),
-        None => prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag).find_map(protective),
+    let own = OwnRatings::of(prj, tag, FnKind::Breaker1);
+    let templated: Vec<(Cow<Part>, FnKind)> =
+        device_parts(prj, tag).into_iter().filter_map(|p| p.functions.iter().find(|f| PROTECTIVE.contains(&f.kind)).map(|f| f.kind).map(|k| (p, k))).collect();
+    if !templated.is_empty() {
+        return templated.into_iter().filter_map(|(p, k)| Some((own.on(Some(p))?, k))).collect();
+    }
+    let main = main_part(prj, tag).filter(|p| p.functions.is_empty());
+    if main.is_none() && own.current.is_none() {
+        return Vec::new();
+    }
+    let fuse = |k: &FnKind| matches!(k, FnKind::Fuse | FnKind::Fuse3);
+    let kinds: Vec<FnKind> = match symbol {
+        Some(s) => kind_of(prj, s).into_iter().collect(),
+        None => prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag).filter_map(|s| kind_of(prj, s)).collect(),
     };
-    kind.map(|k| vec![(main, k)]).unwrap_or_default()
+    let protective = || kinds.iter().copied().filter(|k| PROTECTIVE.contains(k));
+    let kind = protective().find(|k| !fuse(k) && main.is_some()).or_else(|| protective().next().filter(|_| own.current.is_some()));
+    kind.and_then(|k| Some((own.on(main)?, k))).into_iter().collect()
 }
 
 /// Smallest cross-section of the table that carries `current` under the installation
@@ -238,7 +243,7 @@ pub fn partner_pin(s: &SymbolInst, pin: usize) -> Option<usize> {
 /// at the side that faces the supply.
 pub fn fed_at_even(prj: &Project, nl: &Netlist) -> BTreeSet<u64> {
     let phase = |name: &str| crate::potentials::net_kind(prj, name) == crate::model::potentials::PotentialKind::L;
-    let mut queue: VecDeque<usize> = nl.nets.iter().enumerate().filter(|(_, n)| n.named && phase(&n.name)).map(|(i, _)| i).collect();
+    let mut queue: VecDeque<usize> = nl.nets.iter().enumerate().filter(|(_, n)| n.named && phase(crate::potentials::common_name(prj, n).unwrap_or(&n.name))).map(|(i, _)| i).collect();
     let mut seen: BTreeSet<usize> = queue.iter().copied().collect();
     let (mut entered, mut out) = (BTreeSet::new(), BTreeSet::new());
     while let Some(n) = queue.pop_front() {
@@ -315,6 +320,10 @@ pub struct Overload {
 /// from their cable.
 fn cross_section_of(prj: &Project, nl: &Netlist, net: &crate::netlist::Net) -> String {
     let props = props_of(prj, nl, net);
+    // A short circuit has no definition; the default is not what its wires are made with.
+    if props.cross_section_source == Source::Default && joined_net(nl, &props.potential).is_some_and(|n| short_between(prj, n).is_some()) {
+        return String::new();
+    }
     if !props.cross_section.is_empty() {
         return props.cross_section;
     }
@@ -348,6 +357,7 @@ fn protected_at_end(prj: &Project, net: &crate::netlist::Net, tag: &str, turned:
 /// rated current of the device; not those protected at their end by a smaller device
 /// ([`protected_at_end`]).
 pub fn overloads(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Overload> {
+    let _kept = keep_symbols(prj);
     let mut out = Vec::new();
     let turned = fed_at_even(prj, nl);
     // The cross-section of each net and what it carries: many devices protect the same nets.
@@ -400,6 +410,7 @@ pub struct CableDrop {
 
 /// Voltage drop and current-carrying capacity of every cable.
 pub fn cable_drops(prj: &Project, conns: &[Connection]) -> Vec<CableDrop> {
+    let _kept = keep_symbols(prj);
     let mut out = Vec::new();
     for cable in &prj.cables {
         let on: Vec<&Connection> = conns.iter().filter(|c| c.cable == cable.tag).collect();
@@ -446,10 +457,15 @@ pub fn cable_drops(prj: &Project, conns: &[Connection]) -> Vec<CableDrop> {
             // circuit breaker, not the breaker), all parts if none does.
             let parts = device_parts(prj, &s.tag);
             let kind = kind_of(prj, s);
-            let providing: Vec<&Part> = parts.iter().map(|p| &**p).filter(|p| kind.is_some_and(|k| p.functions.iter().any(|f| f.kind == k))).collect();
-            let all: Vec<&Part> = parts.iter().map(|p| &**p).collect();
-            for part in if providing.is_empty() { all } else { providing } {
-                if let Some(i) = parse_current(&part.current) {
+            let provides = |p: &Part| kind.is_some_and(|k| p.functions.iter().any(|f| f.kind == k));
+            let any = parts.iter().any(|p| provides(p));
+            let own = OwnRatings::of(prj, &s.tag, kind.unwrap_or(FnKind::Generic));
+            // A device without parts by the ratings set for it.
+            let bare = own.on(None).filter(|_| parts.is_empty());
+            let potential = || on.iter().find_map(|c| prj.potential(&c.net).and_then(|d| parse_voltage(&d.voltage)));
+            for part in parts.into_iter().filter(|p| !any || provides(p)).filter_map(|p| own.on(Some(p))).chain(bare) {
+                let by_power = || kind.filter(|_| own.power.is_some()).and_then(|k| crate::ratings::current_of(prj, &part, k, potential()));
+                if let Some(i) = parse_current(&part.current).or_else(by_power) {
                     if load.as_ref().is_none_or(|l| i > l.1) {
                         load = Some((s.tag.clone(), i, parse_voltage(&part.voltage), by));
                     }

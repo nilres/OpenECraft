@@ -5,7 +5,7 @@
 use std::cell::Cell;
 
 thread_local! {
-    static COUNTS: Cell<Counts> = const { Cell::new(Counts { pages_compared: 0, projects_cloned: 0, pages_cloned: 0, fields_cloned: 0, rows_compared: 0, ids_synced: 0, ids_counted: 0 }) };
+    static COUNTS: Cell<Counts> = const { Cell::new(Counts { pages_compared: 0, projects_cloned: 0, pages_cloned: 0, fields_cloned: 0, rows_compared: 0, ids_synced: 0, ids_counted: 0, refs_settled: 0 }) };
 }
 
 /// What was done since [`reset`] on this thread.
@@ -26,6 +26,9 @@ pub struct Counts {
     pub ids_synced: usize,
     /// Walks of the whole project that count what uses the ids (`id_use::IdUse::of`): one, then the edits of pages keep it.
     pub ids_counted: usize,
+    /// Walks of the whole project that settle the references to devices and cables (`Project::settle_device_refs`), as a
+    /// step counts them.
+    pub refs_settled: usize,
 }
 
 fn update(f: impl FnOnce(&mut Counts)) {
@@ -71,4 +74,8 @@ pub fn synced_ids() {
 
 pub fn counted_ids() {
     update(|c| c.ids_counted += 1);
+}
+
+pub fn settled_refs() {
+    update(|c| c.refs_settled += 1);
 }

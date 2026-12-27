@@ -3,7 +3,7 @@
 //! terminals and the order.
 
 use crate::builtin::common::{int_in};
-use crate::params::{optional, param, param_values, Args, Kind};
+use crate::params::{optional, optional_values, param, param_values, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
@@ -82,6 +82,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("order", Kind::Str, tr_const!("Terminal designations in strip order, separated by commas")),
             optional("pe_rail", Kind::Bool, tr_const!("The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board")),
             optional("same_number", Kind::Bool, tr_const!("Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered")),
+            optional_values("external_side", tr_const!("Side of the terminals that is external in the terminal diagram and the terminal connections: top (as without a setting) or bottom"), &["top", "bottom"]),
         ],
         run: set_strip,
     },
@@ -196,7 +197,8 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
     let problems = strips::level_problems(prj, strip);
     let pe_rail = prj.strips.get(strip).is_some_and(|d| d.pe_rail);
     let same_number = prj.strips.get(strip).is_some_and(|d| d.same_number);
-    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "blocks": blocks, "jumpers": jumpers, "jumper_links": links, "level_problems": problems, "pe_rail": pe_rail, "same_number": same_number }))
+    let external_below = prj.strips.get(strip).is_some_and(|d| d.external_below);
+    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "blocks": blocks, "jumpers": jumpers, "jumper_links": links, "level_problems": problems, "pe_rail": pe_rail, "same_number": same_number, "external_side": if external_below { "bottom" } else { "top" } }))
 }
 
 fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -277,6 +279,9 @@ fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(same) = a.value("same_number").and_then(Value::as_bool) {
             data.same_number = same;
+        }
+        if let Some(side) = a.str("external_side") {
+            data.external_below = side == "bottom";
         }
         if let Some(order) = order {
             panel::refitting(prj, &strip, |prj| strips::set_order(prj, &strip, &order));

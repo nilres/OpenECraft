@@ -190,7 +190,8 @@ Editor meldet, welches Schutzgerät bei welchem Strom ausgelöst hat.
 
 Ein Weg ohne Widerstand zwischen zwei Potentialen verschiedener Spannung oder über ein
 Netzteil oder einen Transformator ist ein Kurzschluss: ein Taster zwischen zwei
-Phasen, ein Kontakt, der +24V und 0V verbindet, ein Betriebsmittel mit einem Fehler.
+Phasen, ein Kontakt, der +24V und 0V verbindet, ein Betriebsmittel mit einem Fehler
+oder Drähte allein, die es von Beginn an sind.
 Der Editor meldet ihn mit den Potentialen, die er verbindet, und den Betriebsmitteln,
 die ihn bilden, und die Seite zeigt diese Betriebsmittel in Magenta, solange er
 besteht. Ein Schutzgerät auf dem Weg löst aus; ohne eines besteht der Kurzschluss,

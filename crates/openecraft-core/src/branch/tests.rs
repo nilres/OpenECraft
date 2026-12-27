@@ -1,6 +1,6 @@
 use super::*;
 use crate::fsys::{FileSystem, MemoryFs};
-use crate::model::{Shape, SymbolInst};
+use crate::model::{Page, PageKind, Shape, SymbolInst};
 use crate::sample::{demo_project, EXAMPLES};
 use std::sync::Arc;
 
@@ -231,6 +231,28 @@ fn a_stored_branch_reads_back_the_same() {
         let rest = files.iter().filter(|(f, _)| *f != missing).map(|(f, c)| (f.clone(), c.clone())).collect();
         assert!(Branch::from_files("b", &rest).is_err(), "a branch without {missing} is not read as one without changes");
     }
+}
+
+/// The start gets the IDs of the report blocks when it is read; the operations were stored without them.
+#[test]
+fn a_branch_stored_before_the_report_blocks_had_ids_opens() {
+    use crate::report_blocks::{ReportBlock, ReportPart};
+    let mut main = demo_project();
+    let mut page = Page::new(main.new_id(), "R", "", PageKind::Report(crate::model::ReportKind::TerminalDiagram.into()));
+    page.report = Some(ReportPart { block: "Strips".into(), ..Default::default() });
+    main.pages.push(page);
+    main.report_blocks.push(ReportBlock { name: "Strips".into(), ..Default::default() });
+    let mut b = Branch::fork("b", &main, 0);
+    b.leave_ids(&mut main);
+    let mut head = b.head(&main).unwrap();
+    head.report_blocks[0].groups = "-X1".into();
+    head.pages.last_mut().unwrap().report.as_mut().unwrap().groups = "-X1".into();
+    b.record(&head);
+    let read = Branch::from_files("b", &b.to_files().unwrap()).unwrap();
+    let head = read.project().unwrap();
+    let part = head.pages.last().unwrap().report.as_ref().unwrap();
+    assert_eq!((head.report_blocks[0].groups.as_str(), part.groups.as_str()), ("-X1", "-X1"));
+    assert!(head.report_blocks[0].id != 0 && part.block_id == head.report_blocks[0].id);
 }
 
 #[test]

@@ -88,6 +88,11 @@ A project can keep comparison schemes of its own, as library items that a standa
 and the properties compared, or removes a scheme; `list_comparison_schemes` lists those that can
 be named in `scheme`.
 
+In the Compare window *Pair objects by* chooses between the id and a comparison scheme. By a scheme the window
+also says how many objects of each kind it paired and lists those whose key is not unique. Nothing can be taken over
+then, since taking over goes by the ids. The scheme is read from the open project. A revision or a checkpoint is compared by the id when it is
+chosen. If a comparison ends early, the window says that its list is not complete.
+
 For a project in a project folder, `list_deletions` (command line, MCP) names who deleted the
 objects a revision or checkpoint still has, and when, from the history of the folder.
 

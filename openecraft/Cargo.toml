@@ -54,6 +54,10 @@ openecraft-git = { path = "../crates/openecraft-git", features = ["test-support"
 openecraft-jobs = { path = "../crates/openecraft-jobs" }
 # The time limits of the tests of a PLC outside the simulation.
 openecraft-base = { path = "../crates/openecraft-base" }
+# The conventions test of the editor's steps reads the source as a syntax tree (`conventions/steps.rs`).
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2.0.119", features = ["full", "visit"] }
 
 # Not used either, there is no build script: the feature for the build scripts of
 # blake3, ring and wayland-backend, see the comment below.

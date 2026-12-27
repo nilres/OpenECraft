@@ -482,3 +482,13 @@ fn the_rights_of_a_shared_project_are_those_of_its_window_only() {
     assert_eq!(app.jobs.len(), jobs);
     assert!(!app.cmd_enabled(Cmd::PrintAll) && !app.cmd_enabled(Cmd::SaveAs));
 }
+
+#[test]
+fn a_project_opened_beside_draws_with_the_graphics_card_from_its_first_frame() {
+    let (mut app, _ctx) = app();
+    app.editor.gpu_pages = true;
+    // In front before the next frame hands the renderer round.
+    let n = second(&mut app, "Second");
+    app.bring_to_front(n);
+    assert!(app.editor.gpu_pages);
+}

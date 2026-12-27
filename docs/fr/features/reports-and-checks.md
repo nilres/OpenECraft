@@ -122,8 +122,8 @@ pages restent là où on les a déplacées (p. ex. la page d'un tableau dans la 
 qu'un bloc de rapports donne à ses pages le placent dans la structure. `list_report_tree`
 liste les blocs en arbre par ces niveaux (d'abord les niveaux de fonction, `=A1` au-dessus
 de `=A1.P2`, puis les emplacements, dans l'ordre de la gestion de structure) avec leurs
-pages ; les pages fixes issues d'un autre projet sont marquées `frozen`, celles d'un bloc
-que ce projet n'a pas se placent au niveau de leur propre structure.
+pages ; les pages fixes sont marquées `frozen`, celles issues d'un autre projet et celles
+détachées se placent au niveau de leur propre structure.
 `update_report_level` génère à nouveau les pages des blocs d'un niveau et des niveaux
 inférieurs (`--function A1` : `=A1` et `=A1.P2`, pas `=A10` ; `--location` le
 restreint, aucun des deux : tout le projet) ; les autres blocs gardent leurs pages et
@@ -133,6 +133,13 @@ ses pages) ; une page verrouillée ou protégée l'empêche. Chacune est une ét
 d'annulation. Le volet *Blocs de rapports* montre le même arbre, un bloc avec le nombre
 de ses pages et de ses pages figées, et chaque niveau a des boutons pour générer à
 nouveau ses blocs et pour les supprimer.
+
+**Pages d'un bloc de rapports** : un bloc et ses pages sont liés par un identifiant caché ; un
+bloc peut donc être renommé, et un autre prendre son ancien nom, sans qu'une page change de bloc.
+Les pages figées restent même sans lignes, et un projet garde
+sa dernière page. *Lignes minimales d'un groupe* (`group_rows=`) sert à plusieurs groupes sur une
+page : un groupe qui commencerait au bas d'une page avec moins de lignes commence sur la
+suivante ; un groupe plus long qu'une page continue sur les pages qui suivent.
 
 **Périmé et figé** : un bloc de rapports garde une empreinte du rapport dont ses pages ont
 été générées. Quand le rapport a changé depuis, le volet montre le bloc comme *Périmé*, et
@@ -145,6 +152,11 @@ sauts de page sont les anciens. *Figé* (`set_report_block name= frozen=true`) g
 d'un bloc telles qu'elles sont maintenant : elles ne changent plus avec le projet et aucune
 commande ne les génère à nouveau, jusqu'à ce que le bloc soit libéré. Un bloc qui suit le
 projet n'est périmé que si ses pages ne peuvent pas suivre.
+`generate_report_blocks out_of_date=true` ne génère que les blocs périmés et nomme ceux qu'il
+laisse parce qu'une de leurs pages est verrouillée ou protégée ; en dernière étape d'un lot, il met
+les rapports à jour dans l'étape d'annulation du lot. *Détacher les pages*
+(`detach_report_pages name=`) fait des pages d'un bloc figé des pages indépendantes qui gardent
+leur contenu : le bloc n'en a plus jusqu'à ce qu'il soit libéré et généré.
 Le réglage *Générer à nouveau les blocs de rapports périmés après un lot*
 (`project.regenerate_report_blocks`, désactivé par défaut) le fait à la fin de chaque lot de
 commandes : `batch`, `run_code`, un script enregistré et chaque projet de `run_script`, dans
@@ -319,6 +331,16 @@ potentiels, numéros de borne / adresses API en double, appareils sans article, 
 fils à un point de connexion que sa borne n'en accepte ou fils trop fins ou trop gros
 pour lui (vérification *Fils aux points de connexion*, d'après les données de points de
 connexion des articles, par exemple issues de fichiers EDZ).
+Un **court-circuit** est un réseau dont les symboles de potentiel et les points
+d'interruption sont, d'après leurs définitions, des potentiels de tension différente :
+deux phases, une phase ou DC + et N, PE ou DC -, deux tensions continues. N, PE et DC -
+peuvent partager un réseau (un conducteur PEN, 0V relié à PE), de même que deux noms de
+la même phase ou tension continue. Deux symboles de potentiel d'autres noms sont aussi un
+court-circuit si les définitions ne disent pas s'ils sont le même, des points
+d'interruption n'en sont pas un. Des symboles de potentiel d'un réseau souvent reliés par
+erreur donnent un **avertissement** : N avec PE ou avec DC -, deux conducteurs neutres,
+deux alimentations continues. Il n'y en a pas pour N et PE si un conducteur PEN est sur le
+réseau, ni pour les DC - de plusieurs alimentations reliés à PE.
 **Gestion des messages** (dans l'esprit des schémas de vérification d'EPLAN) : chaque
 message a un code par type (`wires.3f9a1c`, le même dans chaque langue) et une empreinte
 par occurrence. Cliquez avec le bouton droit sur un message dans le panneau Messages pour

@@ -4,6 +4,7 @@
 
 use crate::io::Purpose;
 use crate::session::Session;
+use super::properties_panel::steps::{Edits, Step};
 use openecraft_api::Plugins;
 use openecraft_aml::aml;
 use openecraft_core::engine::{self, FieldValue, Op, Origin, TypedOp};
@@ -13,7 +14,7 @@ use openecraft_core::plc_hw::{self, BusKind, BusSystem, Hardware, HardwareExt, P
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use egui::{pos2, vec2, Align2, Color32, RichText, Stroke};
-use serde_json::json;
+use serde_json::{json, Value};
 
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
 pub enum Tab {
@@ -23,6 +24,8 @@ pub enum Tab {
     Descriptions,
     /// The functions by drive (E-10-008).
     Drives,
+    /// The points the cards keep without a placed symbol (F10.2).
+    Points,
 }
 
 #[derive(Default)]
@@ -39,6 +42,11 @@ pub struct PlcUi {
     pub port_name: String,
     /// The automatic configuration creates no bus cables.
     pub no_cables: bool,
+    /// The number of the rack of the station whose table is shown.
+    pub rack: String,
+    /// Start and step of the numbering of the slots of the rack table.
+    pub number_start: u32,
+    pub number_step: u32,
 }
 
 pub enum Action {
@@ -66,6 +74,10 @@ pub enum Action {
     Connect,
     Disconnect(usize),
     CreateCables,
+    /// The arguments of `move_plc_card` ([`move_args`]).
+    MoveCard(Value),
+    /// The station, the rack number, the first slot and the step of `number_rack`.
+    NumberRack(String, String, u32, u32),
 }
 
 /// A choice of the racks of the station `st` for a card: its rack's ID in `rack` (0: none).
@@ -86,6 +98,15 @@ pub fn combo(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, valu
             ui.selectable_value(value, o.clone(), o);
         }
     });
+}
+
+/// The arguments of `move_plc_card` that move `card` one row up (`up`) or down in the table of its rack; None when
+/// it is the first (last) row or on no rack.
+pub fn move_args(prj: &Project, card: &str, up: bool) -> Option<Value> {
+    let order = plc_hw::rack_cards(prj, prj.plc_cards.get(card)?.rack);
+    let i = order.iter().position(|c| c == card)?;
+    let before = if up { Some(order.get(i.checked_sub(1)?)?.clone()) } else { (i + 1 < order.len()).then(|| order.get(i + 2).cloned())? };
+    Some(super::plugins_ui::move_args(json!({ "card": card }), before))
 }
 
 /// The op that sets the PLC hardware of the project, now `before`, to `after`.
@@ -199,6 +220,7 @@ pub fn plc_hw_pane(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, 
                 (Tab::Bus, tr("Bus topology")),
                 (Tab::Descriptions, tr("Device descriptions")),
                 (Tab::Drives, tr("Drives")),
+                (Tab::Points, tr("Points without symbol")),
             ],
             &mut state.tab,
         );
@@ -228,6 +250,7 @@ pub fn plc_hw_pane(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, 
                 Tab::Bus => plc_bus(session, state, ui, &mut actions),
                 Tab::Descriptions => plc_descriptions(&session.prj, ui, &mut actions),
                 Tab::Drives => plc_drives(&session.prj, ui),
+                Tab::Points => plc_kept_points(&session.prj, ui),
             });
         });
     });
@@ -387,6 +410,10 @@ fn plc_stations(session: &mut Session, state: &mut PlcUi, ui: &mut egui::Ui, act
     let station = st.id;
     let descs = plc_hw::descriptions(&session.prj);
     let modules_desc: Vec<String> = descs.iter().filter(|d| !d.kind.head()).map(|d| d.id.clone()).collect();
+    if !st.racks.is_empty() {
+        ui.add_space(6.0);
+        plc_rack_table(session, state, ui, &st, actions);
+    }
     ui.add_space(6.0);
     openecraft_ui::ui_kit::card(ui, |ui| {
         let modules = plc_hw::modules(&session.prj, station);
@@ -447,6 +474,72 @@ fn plc_stations(session: &mut Session, state: &mut PlcUi, ui: &mut egui::Ui, act
                     ui.end_row();
                 }
             });
+        });
+    });
+}
+
+/// The rack table (E-10-083, E-10-095): the cards of a rack of `st` in their manual order, moved up and down and
+/// numbered from a start by a step.
+fn plc_rack_table(session: &Session, state: &mut PlcUi, ui: &mut egui::Ui, st: &Station, actions: &mut Vec<Action>) {
+    if !st.racks.iter().any(|r| r.number == state.rack) {
+        state.rack = st.racks[0].number.clone();
+    }
+    let Some(rack) = st.racks.iter().find(|r| r.number == state.rack) else { return };
+    let rows = plc_hw::rack_rows(&session.prj, rack.id);
+    openecraft_ui::ui_kit::card(ui, |ui| {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(RichText::new(tr("Rack table")).strong());
+            for r in &st.racks {
+                if ui.selectable_label(r.number == state.rack, &r.number).clicked() {
+                    state.rack = r.number.clone();
+                }
+            }
+        });
+        if rows.is_empty() {
+            ui.weak(tr("No cards on this rack."));
+            return;
+        }
+        egui::ScrollArea::horizontal().id_salt("plcracktable_scroll").auto_shrink([false, true]).show(ui, |ui| {
+            egui::Grid::new("plcracktable").striped(true).num_columns(6).spacing([10.0, 4.0]).show(ui, |ui| {
+                for h in [tr("Slot"), tr("Card"), tr("Type designation"), tr("Card name"), tr("Roles"), ""] {
+                    ui.label(RichText::new(h).strong());
+                }
+                ui.end_row();
+                for row in &rows {
+                    let mut data = session.prj.plc_cards.get(&row.card).cloned().unwrap_or_default();
+                    let mut slot: u32 = row.slot.trim().parse().unwrap_or(0);
+                    // By the card: a drag that changes the order of the rows stays with its card.
+                    let changed = ui.push_id(&row.card, |ui| ui.add(egui::DragValue::new(&mut slot).range(0..=999).clamp_existing_to_range(false)).changed()).inner;
+                    if changed {
+                        data.slot = slot.to_string();
+                        actions.push(Action::Card(row.card.clone(), Box::new(data)));
+                    }
+                    ui.label(RichText::new(&row.card).monospace());
+                    ui.label(&row.type_designation);
+                    ui.label(&row.name);
+                    ui.label(row.roles.iter().map(|r| tr(r)).collect::<Vec<_>>().join(", "));
+                    ui.horizontal(|ui| {
+                        for (up, icon, tip) in [(true, Icon::ChevronUp, tr("Move up")), (false, Icon::ChevronDown, tr("Move down"))] {
+                            let args = move_args(&session.prj, &row.card, up);
+                            if ui.add_enabled_ui(args.is_some(), |ui| icons::button(ui, icon, tip)).inner.clicked() {
+                                actions.extend(args.map(Action::MoveCard));
+                            }
+                        }
+                    });
+                    ui.end_row();
+                }
+            });
+        });
+        openecraft_ui::ui_kit::hairline(ui);
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr("First slot"));
+            ui.add(egui::DragValue::new(&mut state.number_start).range(0..=999).clamp_existing_to_range(false));
+            ui.label(tr("Increment"));
+            state.number_step = state.number_step.max(1);
+            ui.add(egui::DragValue::new(&mut state.number_step).range(1..=99).clamp_existing_to_range(true));
+            if ui.button(tr("Number the slots")).on_hover_text(tr("Numbers the slots of the cards of a rack in the order of its table")).clicked() {
+                actions.push(Action::NumberRack(st.name.clone(), rack.number.clone(), state.number_start, state.number_step));
+            }
         });
     });
 }
@@ -576,6 +669,29 @@ fn plc_drives(prj: &Project, ui: &mut egui::Ui) {
                 ui.label(&f.tag);
                 ui.label(&f.device_type);
                 ui.label(&prj.pages[f.page].name);
+                ui.end_row();
+            }
+        });
+    });
+}
+
+/// The points the cards keep without a placed symbol (F10.2), with their channel data.
+fn plc_kept_points(prj: &Project, ui: &mut egui::Ui) {
+    let points = plc::unplaced_points(prj);
+    openecraft_ui::ui_kit::card(ui, |ui| {
+        if points.is_empty() {
+            ui.weak(tr("No points without symbol: a card keeps one made with the command set_plc_card_point."));
+            return;
+        }
+        egui::Grid::new("plckeptpoints").striped(true).num_columns(8).spacing([10.0, 4.0]).show(ui, |ui| {
+            for h in [tr("Card"), tr("Designation"), tr("Channel designation"), tr("Signal type"), tr("Signal range"), tr("Data type"), tr("Address"), tr("Function text")] {
+                ui.label(RichText::new(h).strong());
+            }
+            ui.end_row();
+            for (card, p) in &points {
+                for text in [*card, &p.designation, &p.channel, &p.signal_type, &p.signal_range, &p.data_type, &p.address, &p.comment] {
+                    ui.label(text);
+                }
                 ui.end_row();
             }
         });
@@ -768,6 +884,12 @@ pub fn plc_action(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, a
             out.export = Some(("plc_variables.st".into(), ("IEC 61131-3", "st"), text));
         }
         Action::ImportDescriptions => out.open = Some(Purpose::DeviceDescription),
+        Action::MoveCard(args) => {
+            plc_run(session, plugins, out, "move_plc_card", args);
+        }
+        Action::NumberRack(station, number, start, step) => {
+            plc_run(session, plugins, out, "number_rack", json!({ "station": station, "number": number, "start": start, "step": step }));
+        }
         Action::AddStation => {
             let name = (1..).map(|i| format!("PLC{i}")).find(|n| session.prj.plc.station(n).is_none()).unwrap();
             // The ID is taken in the same step, so that undo gives it back.
@@ -884,3 +1006,141 @@ pub fn plc_step(session: &mut Session, command: &str, f: impl FnOnce(&mut Hardwa
         Ok(ops)
     });
 }
+
+/// The PLC tab of the device properties (E-10-108, E-10-109, E-10-175): the PLC box, its structure data and its
+/// subdevices, edited through the commands of the plugin `plc`, one step per change (a text when it loses the focus).
+pub fn plc_properties(prj: &Project, ui: &mut egui::Ui, tag: &str, out: &mut Edits) {
+    let card = prj.plc_cards.get(tag).cloned().unwrap_or_default();
+    let mut set = |key: &str, value: serde_json::Value| out.steps.push(Step::Command { name: "set_plc_card", args: json!({ "card": tag, key: value }) });
+    let station = prj.plc.station_by_id(card.station);
+    let stations: Vec<String> = prj.plc.stations.iter().map(|s| s.name.clone()).collect();
+    openecraft_ui::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card_header(ui, tr("PLC box"));
+        egui::Grid::new("plcboxprops").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
+            ui.label(tr("Station"));
+            let (now, mut name) = (prj.plc.card_station(&card).to_string(), prj.plc.card_station(&card).to_string());
+            combo(ui, "plcpropstation", &mut name, &stations, 140.0);
+            if name != now {
+                set("station", name.into());
+            }
+            ui.end_row();
+            ui.label(tr("Rack"));
+            let racks: Vec<String> = station.map(|s| s.racks.iter().map(|r| r.number.clone()).filter(|n| n.parse::<u32>().is_ok()).collect()).unwrap_or_default();
+            let (now, mut rack) = (prj.plc.card_rack(&card).to_string(), prj.plc.card_rack(&card).to_string());
+            combo(ui, "plcproprack", &mut rack, &racks, 60.0);
+            if rack != now {
+                if let Ok(n) = rack.parse::<u32>() {
+                    set("rack", n.into());
+                }
+            }
+            ui.end_row();
+            ui.label(tr("Slot"));
+            if let Some(n) = committed(ui, ("plcpropslot", tag), &card.slot, 60.0).and_then(|t| t.parse::<u32>().ok()) {
+                set("slot", n.into());
+            }
+            ui.end_row();
+            ui.label(tr("Card name"));
+            if let Some(t) = committed(ui, ("plcpropname", tag), &card.description, 160.0) {
+                set("description", t.into());
+            }
+            ui.end_row();
+            ui.label(tr("Type designation"));
+            let desc = plc_hw::description_of(prj, tag);
+            ui.label(desc.map(|d| if d.order_number.is_empty() { d.name } else { d.order_number }).unwrap_or_default());
+            ui.end_row();
+        });
+    });
+    ui.add_space(6.0);
+    openecraft_ui::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card_header(ui, tr("Structure data"));
+        egui::Grid::new("plcstructprops").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
+            for (key, on, title) in [
+                ("cpu", card.cpu, tr("CPU")),
+                ("bus_coupler", card.bus_coupler, tr("Bus coupler")),
+                ("power_supply", card.power_supply, tr("Power supply")),
+                ("bus_distributor", card.bus_distributor, tr("Bus distributor")),
+                ("on_head", card.on_head, tr("On the head station")),
+            ] {
+                ui.label(title);
+                let mut v = on;
+                if ui.checkbox(&mut v, "").changed() {
+                    set(key, v.into());
+                }
+                ui.end_row();
+            }
+            ui.label(tr("CPU name"));
+            if let Some(t) = ui.add_enabled_ui(card.cpu, |ui| committed(ui, ("plcpropcpu", tag), &card.cpu_name, 120.0)).inner {
+                set("cpu_name", t.into());
+            }
+            ui.end_row();
+        });
+    });
+    ui.add_space(6.0);
+    openecraft_ui::ui_kit::card(ui, |ui| {
+        let free = (1..=plc_hw::MAX_SUBDEVICES).find(|i| card.subdevices.iter().all(|s| s.index != *i));
+        let sub = |key: &str, index: u8, value: serde_json::Value| Step::Command { name: "set_plc_subdevice", args: json!({ "card": tag, "index": index, key: value }) };
+        openecraft_ui::ui_kit::card_header_with(ui, tr("Subdevices"), |ui| {
+            if ui.add_enabled_ui(free.is_some(), |ui| icons::text_button(ui, Icon::Plus, tr("Subdevice"))).inner.clicked() {
+                out.steps.push(sub("name", free.unwrap_or(1), "".into()));
+            }
+        });
+        for s in &card.subdevices {
+            openecraft_ui::ui_kit::hairline(ui);
+            ui.horizontal(|ui| {
+                ui.label(RichText::new(tr_fmt!("Subdevice {}", s.index)).strong());
+                if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                    out.steps.push(sub("remove", s.index, true.into()));
+                }
+            });
+            let opt = |v: Option<u32>| v.map(|n| n.to_string()).unwrap_or_default();
+            egui::Grid::new(("plcsubprops", s.index)).num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+                let fields = [
+                    ("name", tr("Name"), s.name.clone(), false),
+                    ("position", tr("Position"), s.position.clone(), false),
+                    ("input_start", tr("Input bytes"), opt(s.input_start), true),
+                    ("output_start", tr("Output bytes"), opt(s.output_start), true),
+                    ("input_bits", tr("Input bits"), s.input_bits.to_string(), true),
+                    ("output_bits", tr("Output bits"), s.output_bits.to_string(), true),
+                    ("safety_source", tr("Safety source address"), s.safety_source.clone(), false),
+                    ("safety_target", tr("Safety target address"), s.safety_target.clone(), false),
+                    ("type_designation", tr("Type designation"), s.type_designation.clone(), false),
+                    ("file_index", tr("Index in file"), s.file_index.clone(), false),
+                ];
+                for (key, title, now, number) in fields {
+                    ui.label(title);
+                    if let Some(t) = committed(ui, ("plcsub", tag, s.index, key), &now, 120.0) {
+                        // An empty start byte removes it, an empty data length is 0.
+                        let value = match (number, t.parse::<i64>()) {
+                            (false, _) => Some(t.into()),
+                            (true, Ok(n)) => Some(n.into()),
+                            (true, Err(_)) if t.is_empty() => Some(if key.ends_with("_start") { (-1).into() } else { 0.into() }),
+                            (true, Err(_)) => None,
+                        };
+                        out.steps.extend(value.map(|v| sub(key, s.index, v)));
+                    }
+                    ui.end_row();
+                }
+            });
+        }
+    });
+}
+
+/// A text field applied when it loses the focus: the trimmed text then, if it differs from `now` (Escape
+/// leaves it). `id` names the
+/// device too: a text typed for one is not taken for the device selected next, whose field is at the same place.
+fn committed(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, now: &str, width: f32) -> Option<String> {
+    let key = ui.scope_id().with(id);
+    let mut text: String = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| now.to_string());
+    let r = ui.add(openecraft_ui::ui_kit::text_field(ui, &mut text, width).id(key.with("edit")));
+    let discarded = ui.input(|i| i.key_pressed(egui::Key::Escape));
+    let done = (r.lost_focus() && !discarded && text.trim() != now).then(|| text.trim().to_string());
+    if r.has_focus() {
+        ui.data_mut(|d| d.insert_temp(key, text));
+    } else {
+        ui.data_mut(|d| d.remove::<String>(key));
+    }
+    done
+}
+
+#[cfg(test)]
+mod tests;

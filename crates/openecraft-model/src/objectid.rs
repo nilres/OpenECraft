@@ -42,6 +42,14 @@ pub fn derived(id: u64) -> Option<u64> {
     (id != 0 && given_counter(id).is_some()).then_some(id | DERIVED)
 }
 
+/// An id that follows from `text` alone, for an object older files named by a text: two computers or
+/// branches that open such a file give it the same one. Marked as [`derived`], so not counted.
+pub fn named(text: &str) -> u64 {
+    use sha2::{Digest, Sha256};
+    let hash = Sha256::digest(text.as_bytes()).iter().take(8).fold(0u64, |h, b| (h << 8) | u64::from(*b));
+    (hash & (DERIVED - 1)) | DERIVED
+}
+
 /// The counter of an id a client counted; `None` for a [`derived`] one, which the next free id
 /// is not to follow.
 pub fn given_counter(id: u64) -> Option<u64> {

@@ -194,7 +194,7 @@ impl Clip {
         for instance in &self.symbols {
             let key = crate::symlib::library_key(&instance.sym);
             if !self.symbol_defs.iter().any(|s| s.key == key) {
-                if let Some(definition) = project.symbols.iter().find(|s| s.key == key) {
+                if let Some(definition) = crate::symlib::project_symbol(project, key).filter(|s| s.key.starts_with(crate::symlib::PREFIX)) {
                     self.symbol_defs.push(definition.clone());
                 }
             }

@@ -67,6 +67,7 @@ impl Plugin for ReportBlocks {
                 optional("per_group", Kind::Bool, tr_const!("New pages for every value of the group column (default true)")),
                 optional("empty_page", Kind::Bool, tr_const!("With pages for every group: one page without rows while no group has any (default false)")),
                 optional("groups", Kind::Str, tr_const!("Groups to generate, wildcards allowed (-X*, -W1); empty: all")),
+                optional("group_rows", Kind::Int, tr_const!("Several groups on one page (per_group false): a group starts on a page only where at least this many of its rows, or all of them, fit; 0: the rows run on whatever their group")),
                 optional("function", Kind::Str, tr_const!("Function (=) of the generated pages")),
                 optional("location", Kind::Str, tr_const!("Location (+) of the generated pages")),
                 optional("section", Kind::Str, tr_const!("Section of the generated pages (list_sections); empty: the section of the block's first page")),
@@ -78,7 +79,10 @@ impl Plugin for ReportBlocks {
         reg.command_ctx(
             "generate_report_blocks",
             tr_const!("Generates the pages of the report blocks again: pages that still fit stay as they are, others are added or removed; frozen blocks are left alone"),
-            vec![optional("name", Kind::Str, tr_const!("Only this block"))],
+            vec![
+                optional("name", Kind::Str, tr_const!("Only this block")),
+                optional("out_of_date", Kind::Bool, tr_const!("Only the blocks that are out of date, without those that have a locked or protected page (named in the answer); as the last step of a batch it brings the reports up to date with it")),
+            ],
             move |c, a| generate_report_blocks(c, a, &current(&r)),
         );
         let r = self.reports.clone();
@@ -137,6 +141,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Removes a report block; the pages it generated stay"),
         params: &[param("name", Kind::Str, tr_const!("Name of the block"))],
         run: remove_report_block,
+    },
+    CtxSpec {
+        name: "detach_report_pages",
+        help: tr_const!("Detaches the pages of a frozen report block: they become pages of their own that keep their content, and the block has none until it is unfrozen and generated"),
+        params: &[param("name", Kind::Str, tr_const!("Name of the block"))],
+        run: detach_report_pages,
     },
     CtxSpec {
         name: "update_report_level",
@@ -279,7 +289,7 @@ fn is_fixed(name: &str) -> bool {
 fn users_of_report(prj: &Project, name: &str) -> Vec<String> {
     let blocks = prj.report_blocks.iter().filter(|b| b.kind.as_str() == name).map(|b| b.name.clone());
     let pages = prj.pages.iter().filter(|p| matches!(p.kind, PageKind::Report(id) if id.as_str() == name));
-    let own = |p: &&Page| p.report.as_ref().is_none_or(|r| r.frozen.is_none() && !prj.report_blocks.iter().any(|b| b.name == r.block));
+    let own = |p: &&Page| p.report.as_ref().is_none_or(|r| r.frozen.is_none() && !prj.report_blocks.iter().any(|b| r.names(b)));
     blocks.chain(pages.filter(own).map(|p| p.name.clone())).collect()
 }
 
@@ -329,6 +339,7 @@ pub fn block_json(prj: &openecraft_core::model::Project, b: &ReportBlock) -> Val
         "per_group": b.per_group,
         "empty_page": b.empty_page,
         "groups": b.groups,
+        "group_rows": b.group_rows,
         "function": b.function,
         "location": b.location,
         "section": openecraft_core::sections::get(prj, b.section).map(|s| openecraft_core::sections::full_number(prj, s.id)).unwrap_or_default(),
@@ -369,7 +380,8 @@ fn set_report_block(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value,
             Some(i) => i,
             None => {
                 let kind = kind.ok_or_else(|| tr_fmt!("New report block {} needs a kind", name))?;
-                prj.report_blocks.push(ReportBlock { name: name.clone(), kind, ..Default::default() });
+                let id = prj.new_id();
+                prj.report_blocks.push(ReportBlock { id, name: name.clone(), kind, ..Default::default() });
                 prj.report_blocks.len() - 1
             }
         };
@@ -392,6 +404,9 @@ fn set_report_block(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value,
                 *value = v.trim_start_matches(['=', '+']).to_string();
             }
         }
+        if let Some(rows) = a.value("group_rows").and_then(Value::as_i64) {
+            b.group_rows = usize::try_from(rows).map_err(|_| tr_fmt!("{} is no number of rows", rows))?;
+        }
         if let Some(id) = section {
             b.section = id;
         }
@@ -409,6 +424,22 @@ fn set_report_block(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value,
 
 fn generate_report_blocks(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value, String> {
     let reports = list.of(ctx.project());
+    if a.flag("out_of_date") {
+        let (mut names, mut locked) = report_blocks::stale_blocks(ctx.project(), || analysis_with(ctx.project(), reports.clone()));
+        if let Some(name) = a.str("name") {
+            if !ctx.project().report_blocks.iter().any(|b| b.name == name) {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No report block named {}", name)));
+            }
+            [&mut names, &mut locked].into_iter().for_each(|list| list.retain(|n| n == name));
+        }
+        if names.is_empty() {
+            return Ok(json!({ "pages": 0, "blocks": names, "locked": locked }));
+        }
+        return ctx.edit(|prj| {
+            let done = report_blocks::generate_blocks(prj, &analysis_with(prj, reports), &names)?;
+            Ok(json!({ "pages": done.blocks.iter().map(|(_, n)| n).sum::<usize>(), "blocks": names, "locked": locked }))
+        });
+    }
     ctx.edit(|prj| {
         let pages = match a.str("name") {
             Some(name) => {
@@ -452,6 +483,14 @@ fn remove_report_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let i = prj.report_blocks.iter().position(|b| b.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No report block named {}", name)))?;
         report_blocks::remove_block(prj, i);
         Ok(json!({ "removed": name }))
+    })
+}
+
+fn detach_report_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name");
+        let i = prj.report_blocks.iter().position(|b| b.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No report block named {}", name)))?;
+        Ok(json!({ "detached": report_blocks::detach_pages(prj, i)? }))
     })
 }
 
@@ -548,6 +587,7 @@ fn report_page(prj: &Project, a: &Args) -> Result<(usize, openecraft_core::model
 fn view_json(prj: &Project, i: usize) -> Value {
     let part = prj.pages[i].report.clone().unwrap_or_default();
     let v = &part.view;
+    let block = report_blocks::block_of(prj, i).map(|b| &prj.report_blocks[b]);
     let parts: Option<Vec<&str>> = v.tag_parts.map(|t| openecraft_core::structure::Aspect::ALL.into_iter().filter(|a| t.get(*a)).map(|a| a.key()).collect());
     json!({
         "page": prj.pages[i].name,
@@ -561,8 +601,8 @@ fn view_json(prj: &Project, i: usize) -> Value {
         "colors": v.colors,
         "direct": !v.potential,
         "jumper_numbers": !v.hide_jumper_numbers,
-        "per_group": prj.report_blocks.iter().find(|b| !part.block.is_empty() && b.name == part.block).map(|b| b.per_group),
-        "follow": prj.report_blocks.iter().find(|b| !part.block.is_empty() && b.name == part.block).map(|b| b.auto),
+        "per_group": block.map(|b| b.per_group),
+        "follow": block.map(|b| b.auto),
     })
 }
 
@@ -628,7 +668,7 @@ fn set_report_page(prj: &mut Project, a: &Args) -> Result<Value, String> {
         };
     }
     // A page of a report block: every group on pages of its own, following the project.
-    let block = prj.report_blocks.iter().position(|b| !part.block.is_empty() && b.name == part.block);
+    let block = report_blocks::block_of(prj, i);
     let per_group = a.value("per_group").and_then(Value::as_bool);
     let follow = a.value("follow").and_then(Value::as_bool);
     if block.is_none() && (per_group.is_some() || follow.is_some()) {

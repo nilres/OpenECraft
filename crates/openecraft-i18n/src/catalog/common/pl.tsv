@@ -60,8 +60,10 @@ Building	Budynek
 Buildings	Budynki
 Built-in scheme: copy it to change it.	Schemat wbudowany: skopiuj go, aby go zmienić.
 Bundles	Wiązki
+Bus coupler	Sprzęgło magistrali
 Busbar	Szyna zbiorcza
 Busbar holder	Uchwyt szyn zbiorczych
+CPU	CPU
 Cable	Kabel
 Cable clamp rail	Szyna mocująca kable
 Cable core	Żyła kabla
@@ -77,6 +79,7 @@ Cannot read {}: {}	Nie można odczytać {}: {}
 Cannot run git: {}	Nie można uruchomić git: {}
 Cannot start {}: {}	Nie można uruchomić {}: {}
 Cannot write {}: {}	Nie można zapisać {}: {}
+Card	Karta
 Catalog	Katalog
 Catalog id	Identyfikator katalogu
 Category	Kategoria
@@ -457,6 +460,7 @@ Name of the template	Nazwa szablonu
 Name of the title block	Nazwa tabliczki rysunkowej
 Net	Sieć
 Never	Nigdy
+New accessory list	Nowa lista akcesoriów
 New group	Nowa grupa
 New installation	Nowa instalacja
 New name	Nowa nazwa
@@ -649,6 +653,7 @@ Potentials	Potencjały
 Power	Moc
 Power (kW)	Moc (kW)
 Power loss	Straty mocy
+Power supply	Zasilanie
 Power supply unit	Zasilacz
 Pre-planning	Planowanie wstępne
 Preferred: the routing takes a longer way along it	Preferowana: prowadzenie wybiera nią nawet dłuższą drogę
@@ -726,6 +731,7 @@ Remove the level	Usuń poziom
 Remove the lightning protection system	Usuń ochronę odgromową
 Remove the reference point	Usuń punkt odniesienia
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	Usunięto {} wpisów historii i {} plików; baza danych ma {} MB zamiast {} MB
+Removes the point	Usuwa punkt
 Rename the devices whose letters do not fit the scheme	Zmień nazwy urządzeń, których litery nie pasują do systemu
 Repair	Naprawa
 Report	Raport
@@ -752,6 +758,7 @@ Rework	Poprawka
 Right	Prawo
 Right side	Prawa strona
 Role	Rola
+Roles	Role
 Roof	Dach
 Room	Pomieszczenie
 Room (location, e.g. +ROOM1); without: every room	Pomieszczenie (lokalizacja, np. +ROOM1); bez: każde pomieszczenie
@@ -806,6 +813,7 @@ Sign in with Cloudflare Access in the web browser…	Logowanie przez Cloudflare 
 Sign out	Wyloguj się
 Sign the report	Podpisz protokół
 Signal lamp	Lampka sygnalizacyjna
+Signal range	Zakres sygnału
 Signal type	Rodzaj sygnału
 Signature	Podpis
 Signed	Podpisany
@@ -821,6 +829,7 @@ Single-line diagram	Schemat jednokreskowy
 Site	Działka
 Site plan	Plan sytuacyjny
 Size	Rozmiar
+Slot	Szczelina
 Smallest illuminance	Najmniejsze natężenie oświetlenia
 Socket side	Strona gniazda
 Solenoid not linked	Cewka niepowiązana
@@ -834,6 +843,7 @@ Standards	Normy
 Start	Początek
 Started	Rozpoczęto
 State	Stan
+Station	Stacja
 Status	Stan
 Step {} of the batch ({}) failed, the batch was taken back: {}	Krok {} partii ({}) nie powiódł się, partia została cofnięta: {}
 Stop	Stop
@@ -881,6 +891,7 @@ Texts	Teksty
 The PLC plugin is switched off	Wtyczka PLC jest wyłączona
 The change could not be made an undo step and was not made	Zmiana nie mogła zostać krokiem cofania i nie została wykonana
 The changes are listed as files only: {}	Zmiany są wymienione tylko jako pliki: {}
+The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Polecenia w kolejności: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Drzwi pokazane jako zamknięte (w przeciwnym razie są pomijane i widać wnętrze)
 The first {} of {} rows	Pierwsze {} z {} wierszy
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki

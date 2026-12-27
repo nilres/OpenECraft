@@ -16,6 +16,17 @@ impl App {
         self.title_bar_choice() && !self.shell.system_title_bar && !self.ribbon_window && !self.driver_frame
     }
 
+    /// The setting "Graphics card" for the pages (every editor: the page worked in, second pages, the
+    /// projects in windows of their own) and the 3D views; `gl`: the context egui paints with.
+    pub(super) fn follow_graphics_card(&mut self, gl: Option<&std::sync::Arc<glow::Context>>) {
+        self.panel_ui.gpu_3d = self.shell.gpu_3d && gl.is_some();
+        self.lighting.view.gpu_3d = self.panel_ui.gpu_3d;
+        self.editor.use_graphics_card(gl.filter(|_| openecraft_canvas::scene2d::gpu::wanted(self.shell.gpu_3d)));
+        for editor in self.views.slots.iter_mut().map(|s| &mut s.editor).chain(self.parked.iter_mut().map(|p| &mut p.editor)) {
+            editor.share_graphics_card(&self.editor);
+        }
+    }
+
     /// Reads the graphics card and driver once, on the first frame: for bug reports and
     /// to keep the frame of the system for a driver that draws the window shifted
     /// without it.

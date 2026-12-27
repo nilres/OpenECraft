@@ -354,13 +354,15 @@ pub fn feeder_cables(prj: &Project, nl: &Netlist, conns: &[Connection]) -> std::
     out
 }
 
-/// Locked-rotor current of a motor (`Locked rotor current: 7.2 x In` or in A).
+/// Locked-rotor current of a motor (`Locked rotor current: 7.2 x In`, or in A: in proportion
+/// to the rated current of its part, which the device may have another one than).
 fn locked_rotor(prj: &Project, tag: &str, rated: f32) -> f32 {
     crate::sizing::device_parts(prj, tag)
         .iter()
         .find_map(|p| {
             let v = p.tech_value("Locked rotor current")?;
-            crate::electrical::value_with_unit(v, "A").filter(|a| *a > rated).or_else(|| first_value(v).map(|m| m * rated))
+            let of_part = crate::sizing::parse_current(&p.current).filter(|i| *i > 0.0).unwrap_or(rated);
+            crate::electrical::value_with_unit(v, "A").filter(|a| *a > of_part).map(|a| a * rated / of_part).or_else(|| first_value(v).map(|m| m * rated))
         })
         .unwrap_or(MOTOR_ILR * rated)
 }
@@ -765,10 +767,30 @@ pub fn busbar_problems(prj: &Project, nl: &Netlist, conns: &[Connection], bars: 
     out
 }
 
-/// Check messages: breaking capacity, disconnection, withstand, selectivity.
+/// Devices drawn as a protective device that have parts, but no protection data: the
+/// calculations leave them out.
+fn left_out(prj: &Project) -> Vec<Issue> {
+    let _kept = crate::ratings::keep_symbols(prj);
+    let mut seen = BTreeSet::new();
+    let mut out = Vec::new();
+    for (pi, page) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+        for s in page.symbols.iter().filter(|s| !s.tag.is_empty() && crate::sizing::is_protective(prj, s)) {
+            if !seen.insert(s.tag.as_str()) || crate::sizing::device_parts(prj, &s.tag).is_empty() || crate::sizing::isolates_only(prj, &s.tag) {
+                continue;
+            }
+            if crate::protection::of_device(prj, &s.tag).is_none() {
+                out.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{}: drawn as a protective device, but none of its parts is one with a rated current, the protection calculations leave it out", s.tag));
+            }
+        }
+    }
+    out
+}
+
+/// Check messages: breaking capacity, disconnection, withstand, selectivity, devices
+/// that take no part in the calculation.
 pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue> {
     let limits = crate::rules::limits(prj);
-    let mut out = Vec::new();
+    let mut out = left_out(prj);
     let faults = faults(prj, nl, conns);
     let mut without = 0;
     // Pairs that do not fit the definition are not followed (`functions::fitting_pairs`).

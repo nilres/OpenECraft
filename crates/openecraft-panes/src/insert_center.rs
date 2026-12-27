@@ -394,8 +394,10 @@ pub fn listed_user_symbols(prj: &Project, db: &PartsDb) -> Vec<SymbolRef> {
         .flat_map(|p| &p.eplan_variants)
         .filter_map(|v| v["symbol"]["key"].as_str())
         .collect();
+    // One in place of a shipped symbol is listed at that one's key.
+    let symbols: Vec<_> = prj.own_symbols().into_iter().filter(|s| s.key.starts_with(openecraft_core::symlib::PREFIX)).collect();
     let mut families = std::collections::BTreeMap::new();
-    for sym in prj.symbols.iter().filter(|s| !represented.contains(s.key.as_str())) {
+    for sym in symbols.iter().filter(|s| !represented.contains(s.key.as_str())) {
         if let Some(c) = &sym.plc_channel {
             let first = families.entry(c.family.as_str()).or_insert((c.index, &sym.key));
             if c.index < first.0 {
@@ -403,8 +405,7 @@ pub fn listed_user_symbols(prj: &Project, db: &PartsDb) -> Vec<SymbolRef> {
             }
         }
     }
-    let mut v: Vec<SymbolRef> = prj
-        .symbols
+    let mut v: Vec<SymbolRef> = symbols
         .iter()
         .filter(|s| {
             if represented.contains(s.key.as_str()) {
@@ -416,7 +417,7 @@ pub fn listed_user_symbols(prj: &Project, db: &PartsDb) -> Vec<SymbolRef> {
         .filter_map(|u| prj.symbol(&u.key))
         .collect();
     // In a library the manual order of the symbols (2.15), else by name.
-    let own: std::collections::HashMap<&str, &openecraft_core::symlib::UserSymbol> = prj.symbols.iter().map(|s| (s.key.as_str(), s)).collect();
+    let own: std::collections::HashMap<&str, &openecraft_core::symlib::UserSymbol> = symbols.iter().map(|s| (s.key.as_str(), *s)).collect();
     v.sort_by(|a, b| {
         let order = match (own.get(a.key), own.get(b.key)) {
             (Some(x), Some(y)) => openecraft_core::symlib::order_cmp(x, y),

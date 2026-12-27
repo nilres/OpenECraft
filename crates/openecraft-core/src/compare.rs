@@ -6,6 +6,7 @@
 //! section.
 
 use crate::model::structure::StructureSegment;
+use crate::model::report_blocks::ReportBlock;
 use crate::model::{natural_cmp, ByDevice, Page, Project};
 use crate::revision::{ChangeKind, Snapshot};
 use openecraft_i18n::{tr, tr_fmt};
@@ -156,7 +157,7 @@ impl Section {
             Section::PlcHardware => a.plc.by_name() == b.plc.by_name(),
             Section::Symbols => a.symbols == b.symbols,
             Section::Forms => a.forms == b.forms,
-            Section::ReportBlocks => a.report_blocks == b.report_blocks,
+            Section::ReportBlocks => same_blocks(a, b),
             Section::Configuration => a.configuration == b.configuration,
             Section::Marking => a.marking == b.marking,
             Section::Fluid => a.fluid == b.fluid,
@@ -243,7 +244,20 @@ impl Section {
             }
             Section::Symbols => to.symbols = from.symbols.clone(),
             Section::Forms => to.forms = from.forms.clone(),
-            Section::ReportBlocks => to.report_blocks = from.report_blocks.clone(),
+            Section::ReportBlocks => {
+                // The pages of `to` belong to its blocks by their IDs, which are others in another project.
+                let used = used_ids(to);
+                let mut blocks = from.report_blocks.clone();
+                for b in &mut blocks {
+                    b.id = match block_here(to, from, b.id, &b.name) {
+                        Some(id) => id,
+                        None if b.id != 0 && !used.contains(&b.id) && given(to, b.id) => b.id,
+                        None => to.new_id(),
+                    };
+                }
+                to.report_blocks = blocks;
+                to.settle_report_blocks();
+            }
             Section::Configuration => to.configuration = from.configuration.clone(),
             Section::Marking => to.marking = from.marking.clone(),
             Section::Fluid => {
@@ -301,6 +315,29 @@ impl Section {
             Section::Standards => to.standards = from.standards.clone(),
         }
     }
+}
+
+/// The report blocks but for their hidden IDs, which are each project's own.
+fn same_blocks(a: &Project, b: &Project) -> bool {
+    let unlinked = |prj: &Project| -> Vec<ReportBlock> { prj.report_blocks.iter().map(|b| ReportBlock { id: 0, ..b.clone() }).collect() };
+    a.report_blocks == b.report_blocks || unlinked(a) == unlinked(b)
+}
+
+/// The ID of the report block of `to` that the block `id` named `name` of `from` is: in another state of the same
+/// project the one of its ID, which may have been renamed since; in another project, whose IDs name others here, the
+/// one of its name.
+fn block_here(to: &Project, from: &Project, id: u64, name: &str) -> Option<u64> {
+    let has = |prj: &Project, id: u64| prj.report_blocks.iter().any(|b| b.id == id);
+    let same = !to.info.id.is_empty() && to.info.id == from.info.id;
+    if same && has(to, id) {
+        return Some(id);
+    }
+    to.report_blocks.iter().find(|b| b.name == name && !(same && has(from, b.id))).map(|b| b.id)
+}
+
+/// `to` will not give `id` later: it is of another client, or below the counter of its own.
+fn given(to: &Project, id: u64) -> bool {
+    crate::objectid::client_of(id) != to.client || crate::objectid::given_counter(id).is_none_or(|n| n < to.next_id.max(to.id_floor.0))
 }
 
 fn is_setting(key: &str) -> bool {
@@ -632,14 +669,18 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
                     // and that `to` will not give later: of another client, or below the
                     // counter of its own (an item restored from a baseline keeps its id).
                     let used = used_ids(to);
-                    let given = |id: u64| crate::objectid::client_of(id) != to.client || crate::objectid::given_counter(id).is_none_or(|n| n < to.next_id.max(to.id_floor.0));
-                    let mut keep: BTreeSet<u64> = page_ids(&page).into_iter().filter(|id| !used.contains(id) && given(*id)).collect();
+                    let mut keep: BTreeSet<u64> = page_ids(&page).into_iter().filter(|id| !used.contains(id) && given(to, *id)).collect();
                     if let Some(i) = at {
                         keep.extend(page_ids(&to.pages[i]));
                     }
+                    // Its report block as `to` has it; one only `from` has by its ID where that is free, else by its name.
+                    if let Some(r) = page.report.as_mut().filter(|r| r.block_id != 0) {
+                        let free = !used.contains(&r.block_id) && given(to, r.block_id);
+                        r.block_id = block_here(to, from, r.block_id, &r.block).unwrap_or(if free { r.block_id } else { 0 });
+                    }
                     // The options of `to` say what is in effect. What they switch off stays as `to` has it; a
                     // page that comes back brings it along.
-                    page.fit_switched_off(&to.model_options, |item| at.is_none() && !used.contains(&item.id()) && given(item.id()));
+                    page.fit_switched_off(&to.model_options, |item| at.is_none() && !used.contains(&item.id()) && given(to, item.id()));
                     if let Some(i) = at {
                         page.take_switched_off_items(&to.pages[i]);
                     }

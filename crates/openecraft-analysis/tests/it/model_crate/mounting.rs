@@ -1,12 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::mounting::*;
 // uses of the module
-use openecraft_core::model::panel::{Enclosure, Face, ItemKind, PanelItem};
-use openecraft_core::model::Project;
+use openecraft_core::model::panel::{ItemKind, PanelItem};
 use openecraft_core::model::mounting::MountingMark;
 use openecraft_core::model::wiring::Mark;
-use openecraft_i18n::tr;
-use std::fmt::Write;
 use openecraft_core::sample::demo_project;
 
 #[test]

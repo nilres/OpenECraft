@@ -56,6 +56,7 @@ Where the code of each feature lives. [architecture.md](architecture.md) describ
 | `crates/openecraft-design/src/potentials.rs` | Potential definitions, presets, automatic wire colour and cross-section |
 | `crates/openecraft-design/src/climate.rs` | Enclosure climate (IEC/TR 60890): power loss, surface, cooling and heating |
 | `crates/openecraft-design/src/climate/rise.rs` | Temperature-rise verification (IEC 61439-1, 10.10.4): permissible power loss, IEC/TR 60890 air temperature rise |
+| `crates/openecraft-design/src/ratings.rs` | Rated current and power of a device for the calculations: those set for the device before those of its part; the main part of a device |
 | `crates/openecraft-design/src/sizing.rs` | Electrical sizing: current-carrying capacity behind protective devices (fuse links set the rating of fuse switches), sizing of the wires behind them, voltage drop |
 | `crates/openecraft-design/src/electrical.rs` | Supply, installation conditions, circuits of the mains |
 | `crates/openecraft-design/src/protection.rs` | Protective devices: characteristics, time-current bands, let-through energy |

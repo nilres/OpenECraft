@@ -237,6 +237,18 @@ fn power_loss_set_at_a_device() {
     assert_eq!(verify(&prj, &prj.layout.enclosures[0]).without_data, ["-T1"]);
 }
 
+#[test]
+fn the_rated_current_set_for_a_device_comes_before_that_of_its_part() {
+    use crate::properties::{set, Object};
+    let mut prj = board("");
+    set(&mut prj, &Object::Device("-Q1".into()), "device.rated_current", "40 A").unwrap();
+    set(&mut prj, &Object::Device("-T1".into()), "device.rated_current", "5 A").unwrap();
+    let v = verify(&prj, &prj.layout.enclosures[0]);
+    assert_eq!(v.current, Some(40.0));
+    // The power supply has a rated current now: 0.64 of its loss too.
+    assert!(close(v.loss, 0.64 * 29.0, 1e-4), "{v:?}");
+}
+
 /// A strip and some of its terminals placed separately give off the heat of the strip once.
 #[test]
 fn device_placed_twice_counts_once() {

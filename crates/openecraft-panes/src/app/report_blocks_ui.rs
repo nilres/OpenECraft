@@ -31,6 +31,7 @@ pub enum Action {
     Generate(usize),
     GenerateAll,
     Delete(usize),
+    Detach(usize),
     GenerateLevel(LevelBlocks),
     DeleteLevel(LevelBlocks),
     Freeze(usize, bool),
@@ -46,6 +47,8 @@ pub enum Step {
     Rename(usize, String, String),
     /// Removes the block of the row and the name (the pages it generated stay).
     Delete(usize, String),
+    /// Detaches the pages of the frozen block of the row and the name.
+    Detach(usize, String),
     /// Deletes the blocks at and below the level with the pages they generated.
     DeleteLevel(LevelBlocks),
 }
@@ -181,6 +184,10 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                             ui.label("");
                             ui.add_enabled(b.per_group, egui::Checkbox::new(&mut b.empty_page, tr("A page without rows while no group has any"))).on_hover_text(tr("Without it, a report with no rows has no page. A block without groups always has one."));
                             ui.end_row();
+                            ui.label(tr("Least rows of a group"));
+                            ui.add_enabled(!b.per_group, egui::DragValue::new(&mut b.group_rows).range(0..=100).clamp_existing_to_range(false))
+                                .on_hover_text(tr("Several groups on one page: a group starts on a page only where this many of its rows, or all of them, fit; 0: the rows run on whatever their group"));
+                            ui.end_row();
                             ui.label("");
                             let mut auto = b.auto;
                             if ui.add_enabled(!b.frozen, egui::Checkbox::new(&mut auto, tr("Follows the project: pages added and removed with the rows"))).changed() {
@@ -233,6 +240,9 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                             if ui.checkbox(&mut now, tr("Frozen")).on_hover_text(tr("The block is not generated again and its pages keep the content they show now")).changed() {
                                 action = Some(Action::Freeze(i, now));
                             }
+                            if ui.add_enabled(frozen, egui::Button::new(tr("Detach pages"))).on_hover_text(tr("The pages become pages of their own that keep their content; the block has none until it is unfrozen and generated")).clicked() {
+                                action = Some(Action::Detach(i));
+                            }
                             if icons::text_button(ui, Icon::Delete, tr("Delete")).on_hover_text(tr("The pages it generated stay")).clicked() {
                                 action = Some(Action::Delete(i));
                             }
@@ -257,6 +267,7 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
             Some(Action::Generate(i)) => out.generate = Some(i),
             Some(Action::GenerateAll) => out.generate_all = true,
             Some(Action::Delete(i)) => steps.push(Step::Delete(i, blocks[i].name.clone())),
+            Some(Action::Detach(i)) => steps.push(Step::Detach(i, blocks[i].name.clone())),
             Some(Action::Freeze(i, frozen)) => out.freeze = Some((i, frozen)),
             Some(Action::Follow(i, auto)) => out.follow = Some((i, auto)),
             Some(Action::GenerateLevel(level)) => out.generate_level = Some(level),
@@ -368,7 +379,11 @@ fn level_rows(ui: &mut egui::Ui, prj: &Project, node: &BlockNode, stale: &[bool]
     }
     for &p in &node.fixed {
         let page = &prj.pages[p];
-        ui.weak(if page.report.as_ref().is_some_and(|r| r.held) { tr_fmt!("{} (frozen page)", page.name) } else { tr_fmt!("{} (fixed page from another project)", page.name) });
+        ui.weak(match &page.report {
+            Some(r) if r.held => tr_fmt!("{} (frozen page)", page.name),
+            Some(r) if r.is_output() => tr_fmt!("{} (fixed page from another project)", page.name),
+            _ => tr_fmt!("{} (fixed page)", page.name),
+        });
     }
     for child in &node.children {
         let designation = child.level.designation();
@@ -453,7 +468,8 @@ pub fn report_blocks_step(session: &mut Session, step: Step) -> Result<(), Strin
             if name.trim().is_empty() || prj.report_blocks.iter().any(|b| b.name == name) {
                 return Err(tr("The name is empty or used by another report block").to_string());
             }
-            prj.report_blocks.push(ReportBlock { name, ..Default::default() });
+            let id = prj.new_id();
+            prj.report_blocks.push(ReportBlock { id, name, ..Default::default() });
             Ok(())
         }),
         Step::Rename(row, old, new) => edit_copy(session, "rename_report_block", |prj| {
@@ -467,11 +483,7 @@ pub fn report_blocks_step(session: &mut Session, step: Step) -> Result<(), Strin
             if new.is_empty() || prj.report_blocks.iter().any(|b| b.name == new) {
                 return Err(tr("The name is empty or used by another report block").to_string());
             }
-            // The block of the row, not the first one of the name; the pages generated by blocks of that name follow.
-            prj.report_blocks[row].name = new.to_string();
-            for r in prj.pages.iter_mut().filter(|p| p.report.as_ref().is_some_and(|r| r.is_of(&old))).filter_map(|p| p.report.as_mut()) {
-                r.block = new.to_string();
-            }
+            report_blocks::rename_block_at(prj, row, new);
             Ok(())
         }),
         Step::Delete(row, name) => edit_copy(session, "delete_report_block", |prj| {
@@ -480,6 +492,12 @@ pub fn report_blocks_step(session: &mut Session, step: Step) -> Result<(), Strin
             }
             report_blocks::remove_block(prj, row);
             Ok(())
+        }),
+        Step::Detach(row, name) => edit_copy(session, "detach_report_pages", |prj| {
+            if prj.report_blocks.get(row).is_none_or(|b| b.name != name) {
+                return Err(gone());
+            }
+            report_blocks::detach_pages(prj, row).map(drop)
         }),
         Step::DeleteLevel(level) => edit_copy(session, "delete_report_level", |prj| report_blocks::delete_blocks(prj, &level.names).map(drop)),
     }

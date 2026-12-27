@@ -48,8 +48,7 @@ pub fn report_info(prj: &Project, an: &Analysis, pi: usize) -> Option<ReportInfo
     let cols = table.header_keys().into_iter().map(String::from).zip(table.header_texts().into_iter().map(String::from)).filter(|(k, _)| !helpers.contains(&k.as_str())).collect();
     let groups = openecraft_core::report_blocks::groups(&table, 0);
     let example = table.tag_columns.iter().find_map(|&c| table.rows.iter().map(|r| r.get(c).map(String::as_str).unwrap_or("")).find(|t| t.starts_with(['=', '+', '-'])).map(String::from));
-    let part = prj.pages[pi].report.as_ref();
-    let block = part.and_then(|r| prj.report_blocks.iter().find(|b| !r.block.is_empty() && b.name == r.block)).map(|b| (b.per_group, b.auto));
+    let block = openecraft_core::report_blocks::block_of(prj, pi).map(|i| &prj.report_blocks[i]).map(|b| (b.per_group, b.auto));
     let graphic_cols = openecraft_core::report_blocks::graphic_columns(kind).iter().map(|c| c.to_string()).collect();
     Some(ReportInfo {
         cols,
@@ -247,20 +246,21 @@ pub fn board_overview_field(ui: &mut egui::Ui, prj: &Project, tag: &str) -> Opti
 /// block following the project. The settings of the page stay its own.
 /// Fails (with the message to show) e.g. for a locked page of the block.
 pub fn follow_page(prj: &mut Project, an: &Analysis, pi: usize, action: ReportAction) -> Result<(), String> {
-    let block = prj.pages.get(pi).and_then(|p| p.report.as_ref()).map(|r| r.block.clone()).unwrap_or_default();
+    let block = openecraft_core::report_blocks::block_of(prj, pi);
     match action {
         ReportAction::Continue(per_group) => {
             openecraft_core::report_blocks::continue_page(prj, an, pi, per_group)?;
         }
         ReportAction::Block { per_group, auto } => {
-            if let Some(i) = prj.report_blocks.iter().position(|b| b.name == block) {
+            if let Some(i) = block {
                 prj.report_blocks[i].per_group = per_group;
                 prj.report_blocks[i].auto = auto;
                 openecraft_core::report_blocks::generate(prj, an, i)?;
             }
         }
         ReportAction::Groups(groups) => {
-            openecraft_core::report_blocks::set_groups(prj, an, &block, &groups)?;
+            let name = block.map(|i| prj.report_blocks[i].name.clone()).unwrap_or_default();
+            openecraft_core::report_blocks::set_groups(prj, an, &name, &groups)?;
         }
     }
     Ok(())

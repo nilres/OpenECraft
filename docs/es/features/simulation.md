@@ -190,7 +190,8 @@ aparato de protección disparó con qué corriente.
 
 Un camino sin resistencia entre dos potenciales de distinta tensión, o entre los
 bornes de una fuente de alimentación o de un transformador, es un cortocircuito: un
-pulsador entre dos fases, un contacto que une +24V y 0V, un aparato con un defecto.
+pulsador entre dos fases, un contacto que une +24V y 0V, un aparato con un defecto,
+o solo hilos, que lo son desde el inicio.
 El editor lo indica con los potenciales que une y los aparatos que lo forman, y la
 página muestra esos aparatos en magenta mientras dura. Un aparato de protección en el
 camino dispara; sin él el cortocircuito dura hasta que el camino se abre.

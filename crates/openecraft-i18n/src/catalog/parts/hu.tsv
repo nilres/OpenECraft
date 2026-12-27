@@ -402,6 +402,7 @@ Progressive feeders	Progresszív elosztók
 Project {} not found	A(z) {} projekt nem található
 Projects	Projektek
 Projects in use	Használatban lévő projektek
+Projects not opened	Meg nem nyitott projektek
 Protection devices	Védőkészülékek
 Proximity switches	Közelítéskapcsolók
 Pump brackets	Szivattyútartók
@@ -437,7 +438,6 @@ Restore from a file	Visszaállítás fájlból
 Return flushing filters, all-autom.	Visszaöblítő szűrők, teljesen automatikus
 Revision {} on the server	Revízió a szerveren: {}
 Ribbon cables	Szalagkábelek
-Roles	Szerepkörök
 Roof hook	Tetőkampó
 Routing accessories	Fektetési tartozékok
 Routing path (topology)	Nyomvonalszakasz (topológia)
@@ -566,6 +566,7 @@ The roles given here apply to this catalog and its parts, whatever their manufac
 The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Az itt adott szerepkörök erre a projektre vonatkoznak; a megtagadás elveszi a szerepkör jogait. Megtagadást csak rendszergazdák oldhatnak fel.
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	A szerepkörök, a hozzárendelések, a csoportok és a bejelentkezés nélküli hozzáférés, a kiszolgáló verziójával. A visszaállítás lecseréli a szerepköröket és hozzárendeléseket, és hozzáadja a csoportokat; a címtárak úgy maradnak, ahogy a kiszolgálón be vannak állítva.
 The server cannot be reached	A szerver nem érhető el
+The server could not read these projects and left their files as they are.	A kiszolgáló nem tudta beolvasni ezeket a projekteket, és a fájljaikat változatlanul hagyta.
 The server keeps the last {} ended sessions.	A szerver az utolsó {} befejezett munkamenetet őrzi meg.
 The server offers no sign-in with Cloudflare Access ({})	A kiszolgáló nem kínál Cloudflare Access-bejelentkezést ({})
 The server records who changed a part and when (the history of the part).	A szerver rögzíti, hogy ki és mikor módosított egy alkatrészt (az alkatrész előzményei).

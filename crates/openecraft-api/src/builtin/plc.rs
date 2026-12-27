@@ -7,7 +7,9 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::plc_hw::{self, BusKind, BusPort, BusSystem, DeviceDescription, PortRef, Scheme, Station, StationKind};
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_core::report_queries::Area;
+use openecraft_core::table::Table;
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub struct Plc;
@@ -18,8 +20,26 @@ impl Plugin for Plc {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_ctx_commands(reg, CTX_COMMANDS)
+        add_ctx_commands(reg, CTX_COMMANDS)?;
+        // The descriptions of the cards come from the parts.
+        reg.report("plc_racks", tr_const!("PLC racks"), |prj, _| Ok(rack_report(prj)))
+            .reads(&[Area::Rest, Area::Parts], None, |rd| Ok(rack_report(&rd.view(&[Area::Rest, Area::Parts]))));
+        Ok(())
     }
+}
+
+/// The cards of every rack in the order of its table (E-10-083).
+fn rack_report(prj: &Project) -> Table {
+    let mut table = Table::new([tr_const!("Station"), tr_const!("Rack"), tr_const!("Slot"), tr_const!("Card"), tr_const!("Type designation"), tr_const!("Card name"), tr_const!("Roles")]);
+    for st in &prj.plc.stations {
+        for r in &st.racks {
+            for row in plc_hw::rack_rows(prj, r.id) {
+                let roles: Vec<&str> = row.roles.iter().map(|t| tr(t)).collect();
+                table.push(vec![st.name.clone(), r.number.clone(), row.slot, row.card, row.type_designation, row.name, roles.join(", ")], None);
+            }
+        }
+    }
+    table
 }
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
@@ -97,6 +117,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("output_byte", Kind::Int, tr_const!("First byte of the outputs if it differs; -1 removes it")),
             optional("areas", Kind::Str, tr_const!("Address areas as I0:16, Q4:8 (inputs or outputs, start byte, size in bits); they set the start bytes; empty: from the start bytes and the description")),
             optional("device", Kind::Str, tr_const!("Device description id (empty: from the parts)")),
+            optional("description", Kind::Str, tr_const!("Card name")),
             optional("readdress", Kind::Bool, tr_const!("Rebuild channel addresses from the card configuration")),
             optional("cpu", Kind::Bool, tr_const!("The card holds the CPU of its station")),
             optional("cpu_name", Kind::Str, tr_const!("CPU identifier of a CPU card, without a period")),
@@ -134,9 +155,30 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("symbol", Kind::Int, tr_const!("Symbol ID")),
             optional("group", Kind::Str, tr_const!("Function definition group: io, power_supply, card_supply or variable")),
             optional("subdevice", Kind::Int, tr_const!("Index of the subdevice of the card, 1 to 12; 0: the card itself")),
+            optional("channel", Kind::Str, tr_const!("Channel designation (empty: that of the function template of the card's part)")),
+            optional("signal_type", Kind::Str, tr_const!("Signal type: DI, DO, AI, AO, F-DI, F-DO, or two of them for a multi-function point, e.g. DI/DO")),
+            optional("signal_range", Kind::Str, tr_const!("Signal range, e.g. 0-10 V or 4-20 mA")),
+            optional("data_type", Kind::Str, tr_const!("Data type, which sets the data length: BOOL, BYTE, WORD, DWORD, INT, DINT, REAL")),
             optional("readdress", Kind::Bool, tr_const!("Rebuild channel addresses from the card configuration")),
         ],
         run: set_plc_point,
+    },
+    CtxSpec {
+        name: "set_plc_card_point",
+        help: tr_const!("Creates, changes or removes a point a PLC card keeps without a placed symbol; it is listed as unplaced until a point of the card with its designation is placed, which takes the channel data it lacks from it"),
+        params: &[
+            param("card", Kind::Str, tr_const!("Card tag, e.g. -A1")),
+            param("designation", Kind::Str, tr_const!("Connection point designation, unique on the card")),
+            optional("channel", Kind::Str, tr_const!("Channel designation")),
+            optional("signal_type", Kind::Str, tr_const!("Signal type: DI, DO, AI, AO, F-DI, F-DO, or two of them for a multi-function point, e.g. DI/DO")),
+            optional("signal_range", Kind::Str, tr_const!("Signal range, e.g. 0-10 V or 4-20 mA")),
+            optional("data_type", Kind::Str, tr_const!("Data type, which sets the data length: BOOL, BYTE, WORD, DWORD, INT, DINT, REAL")),
+            optional("address", Kind::Str, tr_const!("PLC address, e.g. I0.3")),
+            optional("symbolic", Kind::Str, tr_const!("Symbolic address")),
+            optional("comment", Kind::Str, tr_const!("Function text")),
+            optional("remove", Kind::Bool, tr_const!("Removes the point")),
+        ],
+        run: set_plc_card_point,
     },
     CtxSpec {
         name: "set_drive",
@@ -376,10 +418,71 @@ fn get_plc_points(prj:&Project,a:&Args)->Result<Value,String> {
         let pins=p.channel_index.and_then(|i|channels.get(i)).map(|c|c.pins.clone()).unwrap_or_default();
         json!({"symbol":p.id,"channel":p.channel_index,"card":p.card,"address":p.address,"input":p.direction,
                "kind":p.io_kind(),"designation":p.channel,"terminal":p.terminal,"pins":pins,"comment":p.function_text,
-               "symbolic":p.symbolic,"data_type":p.data_type,"group":p.group.code(),"subdevice":p.subdevice,"connected":p.connected,"page":prj.pages[p.page].name,
+               "symbolic":p.symbolic,"data_type":p.data_type,"signal_type":p.signal_type,"signal_range":p.signal_range,"placed":true,"group":p.group.code(),"subdevice":p.subdevice,"connected":p.connected,"page":prj.pages[p.page].name,
                "binding":p.channel_index.and_then(|index|prj.pages[p.page].symbols[p.sym].plc_bindings.get(&index)),
                "hardware_index":p.channel_index.and_then(|index|openecraft_core::model::plc_hw::bindings::index(prj,p.id,index))})
-    }).collect::<Vec<_>>()))
+    }).chain(openecraft_core::plc::unplaced_points(prj).into_iter().map(|(card,p)| card_point_json(card,p))).collect::<Vec<_>>()))
+}
+
+/// A point a card keeps without a placed symbol (F10.2).
+fn card_point_json(card: &str, p: &plc_hw::CardPoint) -> Value {
+    json!({"card": card, "designation": p.designation, "placed": false, "channel": p.channel, "signal_type": p.signal_type,
+           "signal_range": p.signal_range, "data_type": p.data_type, "address": p.address, "symbolic": p.symbolic, "comment": p.comment})
+}
+
+/// A signal type of one or two functions (E-10-013) as the property lists it (`di / do`: `DI/DO`), or none.
+fn signal_type(a: &Args) -> Result<Option<String>, String> {
+    let Some(t) = a.str("signal_type").map(str::trim) else { return Ok(None) };
+    let functions = plc_hw::signal_functions(t);
+    let known = match functions[..] {
+        [] => t.is_empty(),
+        [_] => true,
+        [a, b] => a != b,
+        _ => false,
+    };
+    if !known || !t.is_empty() && functions.len() != t.split('/').count() {
+        return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("Unknown signal type: {}", t)));
+    }
+    let mut names: Vec<String> = t.split('/').map(|n| n.trim().to_ascii_uppercase()).collect();
+    // The input first.
+    names.sort_by_key(|n| n.ends_with('O'));
+    Ok(Some(names.join("/")))
+}
+
+fn set_plc_card_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let card = card_of(prj, a)?.to_string();
+        let designation = a.req("designation").trim().to_string();
+        if designation.is_empty() {
+            return Err(tr_fmt!("Missing parameter: {}", "designation"));
+        }
+        let kind = signal_type(a)?;
+        let points = &mut prj.plc_cards.entry(card.clone()).or_default().points;
+        let at = points.iter().position(|p| p.designation.trim() == designation);
+        if a.flag("remove") {
+            let at = at.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No connection point {}", format!("{card}:{designation}"))))?;
+            points.remove(at);
+            return Ok(json!({"card": card, "designation": designation, "removed": true}));
+        }
+        let at = at.unwrap_or_else(|| {
+            points.push(plc_hw::CardPoint { designation: designation.clone(), ..Default::default() });
+            points.len() - 1
+        });
+        let p = &mut points[at];
+        if let Some(t) = kind {
+            p.signal_type = t;
+        }
+        for (key, field) in [("channel", &mut p.channel), ("signal_range", &mut p.signal_range), ("data_type", &mut p.data_type), ("address", &mut p.address), ("symbolic", &mut p.symbolic), ("comment", &mut p.comment)] {
+            if let Some(v) = a.str(key) {
+                *field = v.trim().to_string();
+            }
+        }
+        let p = p.clone();
+        let placed = !openecraft_core::plc::unplaced_points(prj).iter().any(|(c, q)| *c == card && q.designation == p.designation);
+        let mut v = card_point_json(&card, &p);
+        v["placed"] = placed.into();
+        Ok(v)
+    })
 }
 
 fn set_plc_channel(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -551,6 +654,9 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(n) = cpu_name {
             c.cpu_name = n.to_string();
         }
+        if let Some(d) = a.str("description") {
+            c.description = d.trim().to_string();
+        }
         for (key, field) in [("cpu", &mut c.cpu), ("bus_coupler", &mut c.bus_coupler), ("power_supply", &mut c.power_supply), ("bus_distributor", &mut c.bus_distributor), ("on_head", &mut c.on_head)] {
             if let Some(v) = a.value(key).and_then(Value::as_bool) {
                 *field = v;
@@ -574,8 +680,7 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 /// `card` is a PLC device (E-10-004): a PLC box of the schematic, a card already configured or a
 /// device with a PLC part, placed or not.
 fn plc_device(prj: &Project, card: &str) -> Result<(), String> {
-    let known = prj.plc_cards.get(card).is_some() || openecraft_core::plc::cards(prj).iter().any(|c| c == card) || plc_hw::description_of(prj, card).is_some();
-    if known { Ok(()) } else { Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("{} is not a PLC device", card))) }
+    if plc_hw::is_plc_device(prj, card) { Ok(()) } else { Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("{} is not a PLC device", card))) }
 }
 
 /// The card `card` of `a`, which has to be a PLC device.
@@ -654,11 +759,23 @@ fn set_plc_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(n) = subdevice {
             prj.put_function_value(id, "plc.subdevice", &if n == 0 { String::new() } else { n.to_string() });
         }
+        if let Some(t) = signal_type(a)? {
+            prj.put_function_value(id, "plc.signal_type", &t);
+        }
+        for (param, key) in [("channel", "plc.channel_designation"), ("signal_range", "plc.signal_range"), ("data_type", "plc.data_type")] {
+            if let Some(v) = a.str(param) {
+                prj.put_function_value(id, key, v.trim());
+            }
+        }
         openecraft_core::plc::clear_supply_address(prj, pi, si);
         let changed = if a.flag("readdress") { openecraft_core::plc::readdress(prj, &card) } else { 0 };
         let s = &prj.pages[pi].symbols[si];
+        let pin = prj.symbol(&s.sym).and_then(|d| d.plc_channel.as_ref().and_then(|c| c.signal_terminal()).and_then(|t| d.pins.iter().position(|p| p.label == t))).unwrap_or(0);
+        let template = openecraft_core::parts::pair_templates(prj, None, &card).pairs.into_iter().find(|(f, _)| f.id == id && f.channel.is_none()).map(|(_, t)| t);
+        let data = openecraft_core::plc::channel_data(prj, s, s.pins.get(pin).map_or("", String::as_str), template.as_ref());
         Ok(json!({"symbol": id, "card": card, "group": openecraft_core::plc::point_group(prj, s).code(),
-                  "subdevice": openecraft_core::plc::point_subdevice(prj, s), "address": s.label, "addresses_changed": changed}))
+                  "subdevice": openecraft_core::plc::point_subdevice(prj, s), "address": s.label, "addresses_changed": changed,
+                  "channel": data.channel, "signal_type": data.signal_type, "signal_range": data.signal_range, "data_type": data.data_type}))
     })
 }
 

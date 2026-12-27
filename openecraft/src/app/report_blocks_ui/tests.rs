@@ -145,7 +145,7 @@ fn drawing_the_pane_twice_writes_nothing() {
 #[test]
 fn a_rename_takes_the_pages_along_in_one_named_step_and_a_refused_one_changes_nothing() {
     let mut session = with_blocks(&["Strips", "Plugs"]);
-    session.edit(Origin::Editor, "test", |prj| prj.pages[0].report = Some(report_blocks::ReportPart { block: "Strips".into(), ..Default::default() }));
+    session.edit(Origin::Editor, "test", |prj| prj.pages[0].report = Some(report_blocks::ReportPart { block: "Strips".into(), block_id: prj.report_blocks[0].id, ..Default::default() }));
     one_step(&mut session, "rename_report_block", |s| report_blocks_step(s, Step::Rename(0, "Strips".into(), "Terminals".into()))).unwrap();
     assert_eq!(names(&session), ["Terminals", "Plugs"]);
     assert_eq!(session.prj.pages[0].report.as_ref().unwrap().block, "Terminals");
@@ -228,7 +228,8 @@ fn frame(session: &mut Session, st: &mut ReportBlocksUi) {
 
 #[test]
 fn a_rename_acts_on_the_row_chosen_also_where_blocks_share_a_name() {
-    let mut session = with_blocks(&["Terminals", "Terminals"]);
+    let mut session = with_blocks(&["Terminals", "Strips"]);
+    session.edit(Origin::Editor, "test", |prj| prj.report_blocks[1].name = "Terminals".into());
     one_step(&mut session, "rename_report_block", |s| report_blocks_step(s, Step::Rename(1, "Terminals".into(), "Plugs".into()))).unwrap();
     assert_eq!(names(&session), ["Terminals", "Plugs"]);
 }
@@ -441,6 +442,8 @@ fn a_block_that_stops_following_the_project_is_told_out_of_date() {
     let rename = |session: &mut Session, from: &str, to: &str| {
         session.edit(Origin::Editor, "rename", |prj| prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| s.tag == from).for_each(|s| s.tag = to.into()));
     };
+    // Opened and shown, as in the editor: from then on a block that follows gets its pages after each edit.
+    assert!(!outdated(&mut session, &plugins)[0]);
     // The rows change, not their number: a block that follows is up to date, also when it stops.
     rename(&mut session, "-K1", "-K91");
     assert!(!outdated(&mut session, &plugins)[0]);
@@ -449,4 +452,19 @@ fn a_block_that_stops_following_the_project_is_told_out_of_date() {
     assert!(!outdated(&mut session, &plugins)[0]);
     rename(&mut session, "-K91", "-K92");
     assert!(outdated(&mut session, &plugins)[0]);
+}
+
+#[test]
+fn detaching_the_pages_of_a_frozen_block_is_one_step_and_the_pane_names_them_fixed() {
+    let mut session = with_two_blocks();
+    generate_all(&mut session).unwrap();
+    assert!(report_blocks_step(&mut session, Step::Detach(0, "Devices".into())).is_err(), "not frozen");
+    let analysis = openecraft_analysis::checked_analysis(&session.prj);
+    freeze_block(&mut session, &analysis, 0, "Devices", true).unwrap();
+    assert!(report_blocks_step(&mut session, Step::Detach(1, "Devices".into())).is_err(), "another block at the row");
+    let pages = report_blocks::report_pages(&session.prj, Some("Devices"));
+    one_step(&mut session, "detach_report_pages", |s| report_blocks_step(s, Step::Detach(0, "Devices".into()))).unwrap();
+    assert!(report_blocks::report_pages(&session.prj, Some("Devices")).is_empty());
+    assert!(pages.iter().all(|&i| !session.prj.pages[i].report.as_ref().unwrap().is_output()));
+    frame(&mut session, &mut ReportBlocksUi { selected: Some(0), ..Default::default() });
 }

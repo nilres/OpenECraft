@@ -4,6 +4,9 @@
 //! verified against. Also the circuits of the mains: the protective devices fed
 //! from the supply, the nets behind them and the device upstream of each.
 
+mod rotation;
+pub use rotation::{reversed_motors, Reversed};
+
 use crate::model::*;
 use crate::netlist::Netlist;
 use crate::functions::residual_release;
@@ -33,8 +36,10 @@ pub fn net_kind(prj: &Project, name: &str) -> PotentialKind {
 /// devices, with the phase potential each comes from.
 pub fn mains(prj: &Project, nl: &Netlist) -> BTreeMap<usize, String> {
     let mut out: BTreeMap<usize, String> = BTreeMap::new();
+    // A net of two names of one phase (`2L1 / L1`) has no definition under its joined name.
+    let name = |n: &crate::netlist::Net| crate::potentials::common_name(prj, n).unwrap_or(&n.name).to_string();
     let mut todo: Vec<(usize, String)> =
-        nl.nets.iter().enumerate().filter(|(_, n)| n.named && net_kind(prj, &n.name) == PotentialKind::L).map(|(i, n)| (i, n.name.clone())).collect();
+        nl.nets.iter().enumerate().filter(|(_, n)| n.named).map(|(i, n)| (i, name(n))).filter(|(_, n)| net_kind(prj, n) == PotentialKind::L).collect();
     while let Some((n, phase)) = todo.pop() {
         if out.contains_key(&n) {
             continue;
@@ -225,6 +230,7 @@ pub fn feeds(prj: &Project, nl: &Netlist) -> Vec<Feed> {
 
 /// The protective devices fed from the mains with their circuits, in schematic order.
 pub fn circuits(prj: &Project, nl: &Netlist) -> Vec<Circuit> {
+    let _symbols = crate::ratings::keep_symbols(prj);
     let (mut kept, mut protections) = (Vec::new(), Vec::new());
     for f in gather(prj, nl) {
         if let Some(p) = crate::protection::of_device(prj, &f.device) {

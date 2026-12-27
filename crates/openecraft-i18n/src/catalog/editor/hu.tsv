@@ -73,6 +73,7 @@ A cable of the bus type for every connection without cable	Bustípusú kábel mi
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	A szekrényből kilépő kábel, amely nem talál szabad tömszelencét, a méretének megfelelőt kap: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	A módosított kód a sémát a projekt saját sémájává teszi; a projektsablon továbbadja. Az eszközök megtartják a jelölésüket, amíg át nem nevezik őket.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Az ellenőrzőpont a teljes projektet megőrzi (oldalak, készülékek, alkatrészek, beállítások) revízió kiadása nélkül. Egy revízió kiadása is megőrzi.
+A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Az összehasonlítási séma a közös előzmény nélküli projektek objektumait név és tulajdonságok szerint párosítja. Ilyenkor semmi sem vehető át.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	A forrásként vagy célként beállított csatlakozási pont minden kapcsolatának az a vége, bármit mond a projekt beállítása
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	A forrásként vagy célként beállított csatlakozási pont élvez elsőbbséget; a Forrás és cél felcserélése egy vezetéken megfordít egy kapcsolatot.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Szállítószalag: motor közvetlen indítása vezérlőáramkörrel és PLC-be- és kimenetekkel.
@@ -175,6 +176,7 @@ Add user	Felhasználó hozzáadása
 Add view	Nézet hozzáadása
 Added to both ends of the length for the cut length (insertion depth)	A vágási hosszhoz a hossz mindkét végén hozzáadódik (bedugási mélység)
 Added to each cable end in the enclosure	A szekrényben minden kábelvéghez hozzáadódik
+Added to the device with the part	A cikkel együtt kerül a készülékhez
 Added {} to Vault	{} hozzáadva a Vaulthoz
 Additional power loss	További veszteségi teljesítmény
 Address scheme	Címséma
@@ -420,7 +422,7 @@ Calculation	Számítás
 Calculations	Számítások
 Calling {}…	{} hívása…
 Cancel / select tool / clear selection	Mégse / eszköz kiválasztása / kijelölés megszüntetése
-Card	Kártya
+Cannot be recovered	Nem állítható helyre
 Cards without station: {}	Állomás nélküli kártyák: {}
 Cell temperatures of the strings	A stringek cellahőmérsékletei
 Centre	Közép
@@ -615,6 +617,7 @@ Compare	Összehasonlítás
 Compare and checkpoints	Összehasonlítás és ellenőrzőpontok
 Compare with	Összehasonlítás ezzel
 Compare with a revision, a checkpoint or another project file and take differences over	Összehasonlítás egy revízióval, ellenőrzőponttal vagy másik projektfájllal, és a különbségek átvétele
+Comparison scheme {}	Összehasonlítási séma: {}
 Compartments: {}	Rekeszek: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Teljes azonosító: {}\nAz itt hiányzó aspektusok az oldalról (=funkció +szerelési hely) vagy abból a struktúrakeretből származnak, amelyben a szimbólum van.
 Concrete base	Betontalp
@@ -947,6 +950,7 @@ Drawn as a connection dot; the routing stays	Csatlakozási pontként rajzolva; a
 Drawn form	Rajzolt űrlap
 Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Egy szimbólum kiválasztott elhelyezéseit a teljes projektben egy másik szimbólummal rajzolja meg egyetlen visszavonási lépésben, anélkül hogy kijelölné őket az oldalakon
 Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	Még egyszer megrajzolja a kijelölt szimbólum funkcióját, pl. egyvonalas vagy áttekintő oldalon: az új szimbólum a funkció adatait mutatja
+Draws the pages and the 3D views with OpenGL 3 / WebGL 2, much faster for large pages and rooms; off: drawn by the processor	Az oldalakat és a 3D nézeteket OpenGL 3 / WebGL 2 segítségével rajzolja, nagy oldalaknál és helyiségeknél sokkal gyorsabban; ki: a processzor rajzol
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	A kijelölt szimbólumokat, szövegeket, képeket és alakzatokat a többi azonos fajtájú fölé rajzolja
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	A kijelölt szimbólumokat, szövegeket, képeket és alakzatokat a többi azonos fajtájú alá rajzolja
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Táblázat helyett megrajzolja a lécet a sorkapcsokkal és áthidalásokkal, a kábeleket az ereikkel, illetve a rézsíneket a műhely számára; az űrlap oszlopai nem használatosak
@@ -1037,6 +1041,7 @@ Evenness	Legnagyobb a legkisebbhez
 Every change of the assistant is an undo step of its own	Az asszisztens minden módosítása külön visszavonási lépés
 Every command of the editor and of the plugins by name	A szerkesztő és a bővítmények minden parancsa név szerint
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Minden összeköttetés egyetlen számot kap az összes vezetékére; egy sorkapocs két oldala külön összeköttetés.
+Every file the repair changes is copied beside the project folder first. All other files stay as they are.	A javítás minden fájlt, amelyet módosít, először a projektmappa mellé másol. Az összes többi fájl változatlan marad.
 Every item of the scope that meets the conditions must meet the requirement.	A hatókör minden olyan elemének, amely megfelel a feltételeknek, teljesítenie kell a követelményt.
 Every library item that can be judged is used.	Minden megítélhető könyvtári elem használatban van.
 Every project without a value of its own takes this one	Minden saját érték nélküli projekt ezt veszi át
@@ -1241,6 +1246,7 @@ Goes to the next of all open panes: tabs behind others, floating panes, panes in
 Graphic line	Grafikus vonal
 Graphic rectangle	Grafikus téglalap
 Graphical form	Grafikus űrlap
+Graphics card	Grafikus kártya
 Greatest distance of the conductor holders on the roof and on the walls	A vezetőtartók legnagyobb távolsága a tetőn és a falakon
 Greatest distance of the posts along a table	Az oszlopok legnagyobb távolsága egy asztal mentén
 Greatest distance of the roof hooks along a rail	A tetőkampók legnagyobb távolsága egy sín mentén
@@ -1326,6 +1332,7 @@ How the wire is terminated at this end; by default as chosen for the connection 
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Milyen vastagok a helyiség külső falai: ablakainak nyílásai ilyen mélyek, és eltakarják az ég egy részét
 How wires jump over the wires they cross, how T-connections are marked, which end of a connection is its source and whether moved items route their connections anew	Hogyan ugorják át a vezetékek az általuk keresztezett vezetékeket, hogyan jelölik a T-csatlakozásokat, a kapcsolat melyik vége a forrása, és újravezetik-e az áthelyezett elemek a kapcsolataikat
 I/O points	I/O pontok
+ID (states of one project)	Azonosító (egy projekt állapotai)
 IP / bus address	IP- / buszcím
 ISO 639-1 language code	ISO 639-1 szerinti nyelvkód
 Identifiers	Azonosítók
@@ -1922,6 +1929,7 @@ Not in the project parts – synchronize in parts management	Nincs a projekt alk
 Not known until the project is checked again	Nem ismert, amíg a projektet újra nem ellenőrzik
 Not led through its control points: see the messages	Nem halad át a támpontjain: lásd az üzeneteket
 Not on a wire	Nincs vezetéken
+Not paired, the matching key is not unique ({})	Nincs párosítva, a kulcs nem egyértelmű ({})
 Not placed	Nincs elhelyezve
 Not saved yet	Még nincs mentve
 Not saved, locked or changed by another user	Nincs mentve, egy másik felhasználó zárolta vagy módosította
@@ -2131,6 +2139,8 @@ Pages of the panel layout and of buildings stay in their project	A szekrényelre
 Pages of the selected block	A kijelölt blokk oldalai
 Pages sorted by designation	Oldalak jelölés szerint rendezve
 Pages, panel layout and plans	Oldalak, szekrényelrendezés és tervek
+Pair objects by	Objektumok párosítása
+Paired objects: {}	Párosított objektumok: {}
 Pairs in schematic order (1-2, 3-4 …)	Párok a kapcsolási rajz sorrendjében (1-2, 3-4 …)
 Pan the 3D view	A 3D nézet mozgatása
 Pan the page, the panel layout and the plans	Az oldal, a szekrényelrendezés és a tervek mozgatása
@@ -2443,7 +2453,6 @@ Removes the definitions no page or device uses	Eltávolítja azokat a definíci�
 Removes the list of this kind: its items are looked up in the project's list again	Eltávolítja ennek a fajtának a listáját: elemeit újra a projekt listájában keresik
 Removes the mounting plane with everything mounted on it	Eltávolítja a szerelősíkot mindennel, ami rá van szerelve
 Removes the option; its content stays in the project	Eltávolítja az opciót; a tartalma a projektben marad
-Removes the point	Eltávolítja a pontot
 Rename	Átnevezés
 Rename device	Készülék átnevezése
 Rename devices	Készülékek átnevezése
@@ -2459,7 +2468,9 @@ Renumber contact	Érintkező újraszámozása
 Renumber pages	Oldalak újraszámozása
 Renumber pages…	Oldalak újraszámozása…
 Reopen last project	Utolsó projekt újbóli megnyitása
+Repair project folder	Projektmappa javítása
 Repair {} findings	{} eltérés javítása
+Repairing the project folder	A projektmappa javítása folyamatban
 Repeat	Ismétlés
 Replace	Csere
 Replace all	Az összes cseréje
@@ -2496,6 +2507,7 @@ Representation {} added to macro {}	A(z) {} ábrázolás hozzáadva a(z) {} makr
 Representation {} of macro {} replaced	A(z) {1} makró {0} ábrázolása lecserélve
 Requester	Kérelmező
 Required in the surroundings	Előírt a környezetben
+Required: it comes with the part	Kötelező: a cikkel együtt kerül be
 Reservation	Foglalás
 Reservations	Foglalások
 Reserve per cable end	Ráhagyás kábelvégenként
@@ -2510,6 +2522,10 @@ Reset to standard	Visszaállítás alapértékre
 Restart and update	Újraindítás és frissítés
 Restore	Visszaállítás
 Restore down	Előző méret
+Restored as it was last saved	Helyreállítva az utolsó mentés szerint
+Restored without the changes of the other side of the merge: the copy has both sides	Helyreállítva az egyesítés másik oldalának módosításai nélkül: a másolat mindkét oldalt tartalmazza
+Restored, but later changes are missing	Helyreállítva, de későbbi módosítások hiányoznak
+Restored; whether later changes are missing is not known	Helyreállítva; nem ismert, hogy hiányoznak-e későbbi módosítások
 Resulting: {} · {} · {} · {} m	Eredmény: {} · {} · {} · {} m
 Results of an earlier state: the project changed since it was last checked	Egy korábbi állapot eredményei: a projekt az utolsó ellenőrzés óta megváltozott
 Results of the project check	A projekt ellenőrzésének eredményei
@@ -2856,7 +2872,6 @@ Skip this version	Verzió kihagyása
 Sky	Ég
 Slat distance	Lamellatávolság
 Slat width	Lamellaszélesség
-Slot	Hasíték
 Slot depth	Horonymélység
 Slots	Slotok
 Smallest	Legkisebb
@@ -2908,7 +2923,6 @@ Start of a move: Keep connections the other way round	Mozgatás kezdete: Kapcsol
 Start of the arc	Az ív kezdete
 Start point	Kezdőpont
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Nyugalmi állapotból elindítja a projekt szimulációját, ismételten pedig befejezi; amíg fut, az oldalak nem szerkeszthetők
-Station	Állomás
 Stations and racks	Állomások és modultartók
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Állomások a CPU-khoz és buszcsatolókhoz, buszrendszerek, slotok, kezdőcímek, pontcímek, IP-címek és vonali topológia
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Állomások, modulok, címek, alhálózatok és változómegjegyzések egy PLC-eszközből
@@ -3065,9 +3079,11 @@ The checks keep the distances between classes and let classes overlap as set in 
 The column holds device tags	Az oszlop készülékazonosítókat tartalmaz
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Az összes bővítmény parancsai bővítményenként, kereséssel; a csillag a Bővítmények lapra tűzi a parancsot
 The comment or markup is no longer in the project	A megjegyzés vagy a jelölés már nincs a projektben
+The comparison scheme {} is not there any more	A(z) {} összehasonlítási séma már nem létezik
 The connection runs from {} to {} now	A kapcsolat most innen: {}, ide: {}
 The coordinates start from the page origin again	A koordináták ismét a lap origójától indulnak
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A másolat a projektszerveren mentett állapotból készül. Azok a módosítások, amelyeket más felhasználók még nem mentettek, nem részei. A munkamenetek, zárolások és hozzáférési jogok nem másolódnak; az eredeti változatlan marad.
+The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Az utolsó munkamenet másolata olyan módosításokat tartalmazhat, amelyek a javított mappából hiányoznak: nyitva marad, a javított projekt pedig saját ablakban nyílik meg.
 The crossed wires get free cores of the cable in order	A keresztezett vezetékek sorban megkapják a kábel szabad ereit
 The current page belongs to option {}.	Az aktuális oldal a(z) {} opcióhoz tartozik.
 The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for	A legsötétebb pont az útvonal felényi széles sávjának szélein: a fele annak, amit a középvonal kér
@@ -3132,6 +3148,7 @@ The linked file is not found; the embedded copy is drawn	A kapcsolt fájl nem ta
 The list changed since it was shown	A lista megváltozott a megjelenítése óta
 The list changed since it was shown. Try again.	A lista megváltozott a megjelenítés óta. Próbálja újra.
 The list changed since it was shown; nothing was changed.	A lista megváltozott a megjelenítés óta; semmi sem változott.
+The list is not complete.	A lista nem teljes.
 The local recovery copy is of {}: your latest changes are not in it yet	A helyi helyreállítási másolat {} időpontú: a legutóbbi módosításai még nincsenek benne
 The lock was refused	A zárolást elutasították
 The logo is fitted into this area keeping its aspect ratio	A logó a méretarány megtartásával illeszkedik erre a területre
@@ -3233,6 +3250,7 @@ The properties were changed on the project server meanwhile. Reload shows them; 
 The rail or mounting base; its accessories are the hooks, clamps and ballast	A sín vagy szerelőtalp; tartozékai a kampók, szorítók és ballaszt
 The recalculation keeps frozen routes as long as they are still possible	Az újraszámítás megtartja a rögzített nyomvonalakat, amíg lehetséges
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Az előző munkamenet helyreállítási másolata nem nyitható meg; megmarad, amíg a megnyitott projekt meg nem változik.
+The repair takes the damaged files from the backup of {} and makes the changes kept in the history after it again:	A javítás a sérült fájlokat a biztonsági mentésből ({}) veszi, és újra végrehajtja az előzményekben azóta megőrzött módosításokat:
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	A(z) Csatornák és sínek összesítője (szálak) jelentés a gyűjtősínrendszerek sínjeit is felsorolja
 The report as tables and report pages	A jegyzőkönyv táblázatként és kimutatásoldalakként
 The report block has changed	A kimutatásblokk megváltozott
@@ -3310,6 +3328,7 @@ They stay kept and are tried again at the next start.	Megmaradnak, és a követk
 Thickness	Vastagság
 Thinner air needs more air flow	A ritkább levegőhöz nagyobb légáram szükséges
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Ez a rajz nem exportált szövegmező. Először exportáljon egyet DXF vagy DWG formátumban, helyezze el benne a sajátját egy CAD-programban, majd importálja azt a fájlt.
+This editor has the project open: close it, then try again	A projekt ebben a szerkesztőben meg van nyitva: zárja be, majd próbálja újra
 This format is saved when the property is saved in the property database.	Ez a formátum akkor kerül mentésre, amikor a tulajdonságot a tulajdonság-adatbázisban menti.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Ez a grafikus illesztőprogram a rendszer címsora nélküli ablakot az egérmutatóhoz képest eltolva rajzolja: az OpenECraft megtartja
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Ezt a telepítést a csomagkezelője vagy kézzel lehet frissíteni: az OpenECraft csak jelzi az új verziót.
@@ -3480,6 +3499,7 @@ Web at cutouts	Anyaghíd a kivágásoknál
 Web between holes	Anyaghíd a furatok között
 Welcome page	Kezdőlap
 Welcome to OpenECraft	Üdvözli az OpenECraft
+What cannot be recovered is missing from the project afterwards; what is left of it stays in the copies.	Ami nem állítható helyre, az ezután hiányzik a projektből; ami megmaradt belőle, az a másolatokban marad.
 What is new	Újdonságok
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Ami a szekrényelrendezésben vagy a 3D nézetben ki van jelölve, a kapcsolási rajz saját lapján: egy készülék fő funkciója, egy összeköttetés vezetékei, egy kábel erei
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Ami a kapcsolási rajzon ki van jelölve, az a szekrényelrendezésben és a 3D nézetben is ki lesz jelölve, és fordítva: készülékek, sorkapcsok, vezetékek és kábelek
@@ -3505,6 +3525,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Az oszlopok minden oldalon újrakezdődnek-e, vagy folytatódnak a projekt vagy ugyanazon struktúra oldalain
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Amíg egy eszköz pontra vár: írja be mm-ben x y-ként a bázisponttól, @dx dy vagy @hossz<szög alakban az utolsó ponttól, vagy !x y-ként a lapon; kattintásként hat
 Who created the project on the project server and when; not the drawing author below	Ki és mikor hozta létre a projektet a projektszerveren; nem a lenti rajz szerzője
+Whole accessory list: {}	Teljes tartozéklista: {}
 Whole building	Egész épület
 Whole line-up	Teljes sor
 Whole words	Csak teljes szavak
@@ -3772,6 +3793,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cable passages to {}	{0} kábelátvezetés ehhez: {1}
 {} cables	{} kábel
 {} cables, {} %	{} kábel, {} %
+{} cannot be repaired from its backup.	{} nem javítható a biztonsági mentéséből.
 {} catalog parts added	{} katalógusalkatrész hozzáadva
 {} cells changed	{} cella módosítva
 {} cells changed, {} problems: {}	{} cella módosítva, {} probléma: {}
@@ -3796,6 +3818,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} could not be imported as parts.	A(z) {} fájlt nem sikerült alkatrészként importálni.
 {} could not be imported.	{} importálása nem sikerült.
 {} could not be removed from the browser: {}	{} eltávolítása a böngészőből nem sikerült: {}
+{} could not be repaired.	{} javítása nem sikerült.
 {} details	{} részlet
 {} device descriptions imported	{} eszközleírás importálva
 {} devices	{} készülék
@@ -3957,6 +3980,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} időközben módosult a projektszerveren. A beírt adatok megmaradnak; hozza létre újra a másolatot a jelenleg mentett állapot másolásához.
 {} was imported into the parts database; its page no longer exists	{} bekerült az alkatrész-adatbázisba; az oldala már nem létezik
 {} was not opened: the original could not be kept.	{} nem nyílt meg: az eredetit nem sikerült megőrizni.
+{} was repaired. The files as they were: {}	{} kijavítva. Az eredeti fájlok: {}
 {} was taken there and is now {}.	{} ott már foglalt volt, most {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} egy másik program módosításai nélkül lett kiírva, és a projekt a helyén marad: {}
 {} windows	{} ablak
@@ -3967,6 +3991,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} wires, {} – {} mm	{} vezeték, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} áthalad a támpontjain: {} mm
 {} {} of building {}	{} {}, {} épület
+{} {}: here {}; there {}	{} {}: itt {}; ott {}
 {} {}: {} instead of {}	{} {}: {} ehelyett: {}
 {} {}: {} instead of {}, in the report blocks {}	{} {}: {} ehelyett: {}, ezekben a jelentésblokkokban: {}
 {} {}: {} instead of {}, on the pages {}	{} {}: {} ehelyett: {}, ezeken az oldalakon: {}

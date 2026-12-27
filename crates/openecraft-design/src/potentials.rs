@@ -9,6 +9,7 @@
 use openecraft_i18n::{tr_const, tr_fmt};
 use crate::model::*;
 use crate::netlist::{Net, Netlist};
+use crate::units::parse_voltage;
 use std::collections::{HashMap, HashSet};
 pub use crate::model::potentials::{ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, WireDefaults};
 
@@ -134,8 +135,11 @@ pub fn color_code_uses(prj: &Project, code: &str) -> usize {
 /// `page` only when given.
 pub fn wire_colors(prj: &Project, nl: &Netlist, open: &Netlist, page: Option<usize>) -> HashMap<u64, String> {
     let mut passed = HashMap::new();
-    let shown = |n: &&Net| page.map_or(!n.wires.is_empty(), |page| n.wires.iter().any(|w| w.0 == page));
-    open.nets.iter().filter(shown).flat_map(|net| values_on(prj, nl, net, page, &mut passed)).filter(|(_, p)| !p.color.is_empty()).map(|(id, p)| (id, p.color)).collect()
+    let values: Vec<_> = match page {
+        Some(page) => open.runs_on(page).flat_map(|(net, runs)| values_on(prj, nl, open, (net, runs), page, &mut passed)).collect(),
+        None => open.nets.iter().filter(|n| !n.wires.is_empty()).flat_map(|net| net_values(prj, nl, net, &mut passed)).collect(),
+    };
+    values.into_iter().filter(|(_, p)| !p.color.is_empty()).map(|(id, p)| (id, p.color)).collect()
 }
 
 /// The colour and cross-section of every wire of the connection `net` (an `open` net), the one
@@ -145,11 +149,22 @@ pub fn wire_colors(prj: &Project, nl: &Netlist, open: &Netlist, page: Option<usi
 /// what is set on another wire of its run ([`runs`]), else the class of one; the potential;
 /// the project default. `passed` keeps the passed potentials looked up.
 pub fn net_values(prj: &Project, nl: &Netlist, net: &Net, passed: &mut HashMap<usize, Option<String>>) -> Vec<(u64, WireProps)> {
-    values_on(prj, nl, net, None, passed)
+    values_of(prj, nl, net, None, passed)
 }
 
-/// [`net_values`] of the wires on the page `page` only when given: a potential has wires on every page.
-fn values_on(prj: &Project, nl: &Netlist, net: &Net, page: Option<usize>, passed: &mut HashMap<usize, Option<String>>) -> Vec<(u64, WireProps)> {
+/// [`net_values`] of the wires on the page `page` only: a potential has wires on every page. While no wire of its
+/// pages (`runs`, [`Netlist::runs_on`]) sets a value, its colour comes from the potential and the project, and only the
+/// wires shown are read.
+fn values_on(prj: &Project, nl: &Netlist, open: &Netlist, (net, runs): (&Net, &[(usize, std::ops::Range<usize>)]), page: usize, passed: &mut HashMap<usize, Option<String>>) -> Vec<(u64, WireProps)> {
+    if runs.iter().any(|(page, _)| open.may_set_values(prj, *page)) {
+        return values_of(prj, nl, net, Some(page), passed);
+    }
+    let shown: Vec<(usize, u64)> = runs.iter().filter(|(on, _)| *on == page).flat_map(|(_, at)| net.wires[at.clone()].iter().copied()).collect();
+    let base = connection_props(prj, nl, net, &[], passed);
+    crate::wirenum::found(prj, &shown).map(|w| (w.id, own_props(prj, w, &row_core(prj, net, w), base.clone()))).collect()
+}
+
+fn values_of(prj: &Project, nl: &Netlist, net: &Net, page: Option<usize>, passed: &mut HashMap<usize, Option<String>>) -> Vec<(u64, WireProps)> {
     let all = crate::wirenum::wires_of(prj, net);
     let runs = all.iter().any(|w| sets_values(w)).then(|| runs(prj, net));
     let mut out = Vec::new();
@@ -313,7 +328,7 @@ pub fn potential_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<us
 /// that ask about the net: set on one of its wires, else from the connection class of one of
 /// its wires, else from the definition of its potential, else the project default. A
 /// connection with cable cores takes only what is set on its wires (the cables define the
-/// rest); short circuits (`A / B`) take no potential. What a wire shows: [`net_values`].
+/// rest); potentials joined in one net (`A / B`) give no values. What a wire shows: [`net_values`].
 pub fn props_of(prj: &Project, nl: &Netlist, net: &Net) -> WireProps {
     props_with(prj, nl, net, &mut HashMap::new())
 }
@@ -450,7 +465,7 @@ pub fn props_of_wire(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64) -> 
 /// The wire gives its run values: a colour, a cross-section or a connection class. A
 /// connection with such a wire is split into its runs ([`runs`]).
 pub fn sets_values(w: &Wire) -> bool {
-    !w.color.is_empty() || !w.cross_section.is_empty() || !w.class.is_empty()
+    w.sets_values()
 }
 
 /// The wires of a connection (`open` net) split into runs, the wires a colour or a
@@ -540,3 +555,147 @@ pub fn is_protective(prj: &Project, name: &str) -> bool {
         None => is_pe_name(name),
     }
 }
+
+/// Two given direct voltages that differ by less are the same potential, V.
+const SAME: f32 = 1.0;
+
+/// What a potential is at against earth, as its definition tells it.
+#[derive(Clone, Copy, PartialEq)]
+enum Level {
+    /// PE, N and the minus of a direct voltage: a common net of them is no short circuit.
+    Zero,
+    /// A direct voltage called or given as minus some volts: `-15V` is a supply beside its 0V,
+    /// `-24V` may be the 0V of `+24V`.
+    Minus,
+    /// The plus of a direct voltage, V when given.
+    Dc(Option<f32>),
+    /// A phase: which one when its name tells it (`L1`, `2L1`, `L1.1`), V when given.
+    Phase(Option<char>, Option<f32>),
+}
+
+/// The level of the potential `name`; none for a signal and a name without a definition or a
+/// kind of its own.
+fn level(prj: &Project, name: &str) -> Option<Level> {
+    let voltage = prj.potential(name).map_or("", |d| d.voltage.as_str());
+    let volts = parse_voltage(voltage);
+    let kind = net_kind(prj, name);
+    let direct = matches!(kind, PotentialKind::DcPlus | PotentialKind::DcMinus) || (kind == PotentialKind::L && voltage.contains("DC"));
+    let below = |t: &str| t.trim_start().strip_prefix(['-', '\u{2212}']).is_some_and(|t| t.trim_start().starts_with(|c: char| c.is_ascii_digit()));
+    match kind {
+        _ if direct && (below(name) || below(voltage)) => Some(Level::Minus),
+        PotentialKind::Pe | PotentialKind::N | PotentialKind::DcMinus => Some(Level::Zero),
+        _ if direct => Some(Level::Dc(volts)),
+        PotentialKind::L => Some(Level::Phase(phase_of(name), volts)),
+        _ => None,
+    }
+}
+
+/// The phase a name tells: `1` for `L1`, `2L1` and `L1.2`, none for `L` and `L12`.
+fn phase_of(name: &str) -> Option<char> {
+    name.split('L').skip(1).find_map(|rest| {
+        let mut chars = rest.chars();
+        let phase = chars.next().filter(|c| ('1'..='3').contains(c))?;
+        (!chars.next().is_some_and(|c| c.is_ascii_digit())).then_some(phase)
+    })
+}
+
+/// Joining the two levels is a short circuit; none where what is not given could tell.
+fn levels_differ(a: Level, b: Level) -> Option<bool> {
+    match (a, b) {
+        (Level::Zero, Level::Zero) => Some(false),
+        (Level::Minus, Level::Minus | Level::Zero) | (Level::Zero, Level::Minus) => None,
+        (Level::Dc(a), Level::Dc(b)) => a.zip(b).map(|(a, b)| (a - b).abs() > SAME),
+        (Level::Phase(p, a), Level::Phase(q, b)) => {
+            let phase = p.zip(q).map(|(p, q)| p != q);
+            let volts = a.zip(b).map(|(a, b)| !same_phase_voltage(a, b));
+            if phase == Some(true) || volts == Some(true) { Some(true) } else { phase.and(volts) }
+        }
+        _ => Some(true),
+    }
+}
+
+/// The two voltages of a phase are the same within a tenth (380 V, 400 V), also where one is given
+/// between two phases and the other to earth (400 V, 230 V; not 690 V, 400 V).
+fn same_phase_voltage(a: f32, b: f32) -> bool {
+    let (low, high) = (a.min(b), a.max(b));
+    let near = |u: f32| (high - u).abs() <= 0.1 * u;
+    near(low) || (low <= 300.0 && near(low * 3f32.sqrt()))
+}
+
+/// The pairs of names of the net (indices into [`Net::labels`]) that are a short circuit: their
+/// definitions put them at different levels, or both are potential symbols and the definitions do
+/// not tell. Names of interruption points alone may be those of one signal.
+fn conflicts(prj: &Project, net: &Net) -> Vec<(usize, usize)> {
+    if net.labels.len() < 2 {
+        return Vec::new();
+    }
+    let labels: Vec<(Option<Level>, bool)> = net.labels.iter().map(|(name, symbol)| (level(prj, name), *symbol)).collect();
+    let short = |a: (Option<Level>, bool), b: (Option<Level>, bool)| a.0.zip(b.0).and_then(|(a, b)| levels_differ(a, b)).unwrap_or(a.1 && b.1);
+    (0..labels.len()).flat_map(|i| (i + 1..labels.len()).map(move |j| (i, j))).filter(|&(i, j)| short(labels[i], labels[j])).collect()
+}
+
+/// Two potentials of different voltage that the wires of the net join: a short circuit.
+pub fn short_between<'a>(prj: &Project, net: &'a Net) -> Option<(&'a str, &'a str)> {
+    conflicts(prj, net).first().map(|&(a, b)| (net.labels[a].0.as_str(), net.labels[b].0.as_str()))
+}
+
+/// The potentials a net with a short circuit joins, `+24V / 0V`: its potential symbols and the
+/// interruption points at another voltage. None without a short circuit.
+pub fn short_name(prj: &Project, net: &Net) -> Option<String> {
+    let names = short_names(prj, net);
+    (!names.is_empty()).then(|| names.join(" / "))
+}
+
+/// The names of [`short_name`] one by one; empty without a short circuit.
+pub fn short_names<'a>(prj: &Project, net: &'a Net) -> Vec<&'a str> {
+    let pairs = conflicts(prj, net);
+    if pairs.is_empty() {
+        return Vec::new();
+    }
+    net.labels.iter().enumerate().filter(|(i, l)| l.1 || pairs.iter().any(|(a, b)| a == i || b == i)).map(|(_, l)| l.0.as_str()).collect()
+}
+
+/// Two potential symbols on a common net without a short circuit that are often joined by mistake: N with PE or with the
+/// minus of a direct voltage, two neutral conductors, two direct voltage supplies. A PEN conductor on the net joins N and
+/// PE on purpose, PE the minus of several supplies.
+pub fn doubtful_between<'a>(prj: &Project, net: &'a Net) -> Option<(&'a str, &'a str)> {
+    let symbols: Vec<&str> = net.labels.iter().filter(|l| l.1).map(|l| l.0.as_str()).collect();
+    if symbols.len() < 2 || short_between(prj, net).is_some() {
+        return None;
+    }
+    let pe = net.labels.iter().any(|l| is_protective(prj, &l.0));
+    let pen = net.labels.iter().any(|l| l.0.contains("PEN") && is_protective(prj, &l.0));
+    let plus = |name: &str| matches!(level(prj, name), Some(Level::Dc(_)));
+    let doubtful = |a: &str, b: &str| {
+        use PotentialKind::{DcMinus, Pe, N};
+        match (net_kind(prj, a), net_kind(prj, b)) {
+            (N, N | Pe | DcMinus) | (Pe | DcMinus, N) => !pen,
+            (DcMinus, DcMinus) => !pe,
+            _ => plus(a) && plus(b),
+        }
+    };
+    symbols.iter().enumerate().find_map(|(i, a)| symbols[i + 1..].iter().find(|b| doubtful(a, b)).map(|b| (*a, *b)))
+}
+
+/// The net of several potential symbols whose joined name is `potential` (`0V / PE`), a common
+/// net or a short circuit ([`short_between`]).
+pub fn joined_net<'a>(nl: &'a Netlist, potential: &str) -> Option<&'a Net> {
+    if !potential.contains(" / ") {
+        return None;
+    }
+    nl.nets.iter().find(|n| n.labels.len() > 1 && n.name == potential)
+}
+
+/// The name that stands for a common net of several potential symbols (`0V / PE`), whose joined
+/// name has no definition: a protective conductor first. None for a net with one name or with a
+/// short circuit.
+pub fn common_name<'a>(prj: &Project, net: &'a Net) -> Option<&'a str> {
+    if net.labels.iter().filter(|l| l.1).count() < 2 || short_between(prj, net).is_some() {
+        return None;
+    }
+    let symbols = || net.labels.iter().filter(|l| l.1).map(|l| l.0.as_str());
+    symbols().find(|n| is_protective(prj, n)).or_else(|| symbols().next())
+}
+
+#[cfg(test)]
+mod tests;

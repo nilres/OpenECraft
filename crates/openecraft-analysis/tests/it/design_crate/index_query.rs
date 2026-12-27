@@ -1,21 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::index::query::*;
 // uses of the module
 use openecraft_core::changes::ChangeSet;
-
-use openecraft_core::index::{DeviceEntry, Index, Loc};
-
-use openecraft_core::model::{DeviceBoxRole, Page, PageKind, Project};
-
-use openecraft_core::symbols::Func;
-
-use openecraft_core::symlib::Symbols;
-
-use openecraft_query::{Db, Durability, Error, Query};
-
-use std::collections::BTreeMap;
-
-use std::sync::Arc;
+use openecraft_core::index::Index;
+use openecraft_core::model::{PageKind, Project};
 use openecraft_core::sample;
 
 fn assert_same(prj: &Project, idx: &Index, what: &str) {

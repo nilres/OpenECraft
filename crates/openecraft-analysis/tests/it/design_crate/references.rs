@@ -1,4 +1,3 @@
-#![allow(unused_imports)]
 use openecraft_core::references::*;
 // uses of the module
 use openecraft_core::geom::p;

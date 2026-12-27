@@ -5,6 +5,7 @@
 
 use crate::model::forms::FormItem;
 use crate::model::properties::{ObjectClass, PropDef, PropId, Values};
+use crate::model::symlib::SymbolList;
 use crate::model::Project;
 use crate::properties::{self, check_user_key, split_key};
 use crate::symbols::{BlockRow, Prim};
@@ -102,7 +103,7 @@ pub fn applies(d: &PropDef, kind: ObjectClass) -> bool {
 /// the property texts placed on pages; the formats of block properties and report
 /// and view definitions that read it name it anew, as do the free texts of the pages with their translations, the
 /// stamp, the conditions of the project's rules and the property arrangements, title blocks, plot frames, report forms,
-/// page templates and comparison schemes of the project and of all its standards. Returns the number of values moved.
+/// page templates, comparison schemes and symbols of the project and of all its standards. Returns the number of values moved.
 pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, String> {
     let Some(old) = Schema::of(prj).by_id(id).filter(|d| !d.builtin).map(|d| d.key.clone()) else {
         return Err(tr_fmt!("No user defined property {}", id.0));
@@ -314,16 +315,22 @@ fn rename_in_items(prj: &mut Project, names: NewKey) {
     for prim in frames.flat_map(|f| f.artwork.iter_mut()) {
         match prim {
             Prim::Text { text, .. } => refilled(text),
-            Prim::PropertyBlock(block) => block.rows.iter_mut().for_each(|row| {
-                if let BlockRow::Property(key) = row {
-                    if let Some(k) = moved(key) {
-                        *key = k;
-                    }
-                }
-            }),
-            _ => {}
+            _ => rename_in_block(prim, &moved),
         }
     }
+    // A list whose symbols do not name the property stays shared with the snapshots.
+    let symbols = |list: &mut SymbolList| {
+        let mut next = list.clone();
+        for u in next.iter_mut() {
+            rekeyed(&mut u.default_values);
+            u.prims.iter_mut().for_each(|p| rename_in_block(p, &moved));
+        }
+        if next != *list {
+            *list = next;
+        }
+    };
+    symbols(&mut prj.symbols);
+    libraries.values_mut().for_each(|l| symbols(&mut l.symbol));
     for t in prj.page_templates.iter_mut().chain(libraries.values_mut().flat_map(|l| l.page_template.iter_mut())) {
         rekeyed(&mut t.values);
         let content = &mut t.content;
@@ -335,12 +342,31 @@ fn rename_in_items(prj: &mut Project, names: NewKey) {
         content.cables.iter_mut().for_each(|c| _ = rekeyed(&mut c.values));
         content.regions.iter_mut().for_each(|r| _ = rekeyed(&mut r.values));
         content.texts.iter_mut().for_each(|x| refilled(&mut x.text));
+        symbols(&mut content.symbol_defs);
     }
     let comparisons = prj.comparison_schemes.iter_mut().chain(libraries.values_mut().flat_map(|l| l.comparison_scheme.iter_mut()));
     for p in comparisons.flat_map(|s| s.kinds.iter_mut()).flat_map(|r| r.properties.iter_mut()) {
         if let Some(k) = moved(p) {
             *p = k;
         }
+    }
+}
+
+/// Gives the rows of a property block that name a property the name `moved` has for it, also in a graphic drawn on a
+/// condition.
+fn rename_in_block(prim: &mut Prim, moved: &dyn Fn(&str) -> Option<String>) {
+    match prim {
+        Prim::PropertyBlock(block) => {
+            for row in &mut block.rows {
+                if let BlockRow::Property(key) = row {
+                    if let Some(k) = moved(key) {
+                        *key = k;
+                    }
+                }
+            }
+        }
+        Prim::When { draw, .. } => rename_in_block(draw, moved),
+        _ => {}
     }
 }
 

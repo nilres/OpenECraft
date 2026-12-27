@@ -1,7 +1,7 @@
 //! The folder a Save as writes, as a file system for its job ([`NewFolder`]).
 
-use openecraft_core::fsys::{Entry, FileSystem, Fs, Stat};
-use openecraft_core::store::{journal, layout};
+use openecraft_core::fsys::{self, Entry, FileSystem, Fs, Stat};
+use openecraft_core::store::layout;
 use openecraft_i18n::{io_error, tr_fmt};
 use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
@@ -123,7 +123,7 @@ impl NewFolder {
             }
             if let Err(e) = self.fs.rename(&self.aside, &self.manifest) {
                 if !self.is_named().map_err(unknown)? {
-                    return Err(if journal::held(&e) || is_out_of_reach(&e) { Unnamed::ForNow(why(&e)) } else { Unnamed::Failed(why(&e)) });
+                    return Err(if fsys::held(&e) || is_out_of_reach(&e) { Unnamed::ForNow(why(&e)) } else { Unnamed::Failed(why(&e)) });
                 }
             }
         }

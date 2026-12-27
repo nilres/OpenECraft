@@ -31,6 +31,19 @@ más pequeño – una derivación de un embarrado a un interruptor automático �
 protegido contra sobrecargas por ese dispositivo (IEC 60364-4-43, 433.2.2), salvo que
 alimente también un contacto o un interruptor.
 
+**Valores asignados definidos para un dispositivo**: *Corriente nominal* y *Potencia
+nominal* en las propiedades de un dispositivo tienen prioridad sobre los datos de su
+artículo: en el dimensionado eléctrico, el cálculo de cargas, el cálculo de
+cortocircuito, el calentamiento, el bus KNX y la simulación. Si solo se define uno de
+los dos para un motor, un accionamiento, un calefactor, una válvula, un freno, un
+dispositivo de señalización o una fuente de alimentación, el otro lo sigue en proporción
+al del artículo. Son los valores de la función principal del dispositivo (el interruptor
+automático, no su mando motorizado; el pulsador, no su piloto). La comprobación notifica
+un valor que no es un número mayor que 0; los cálculos toman entonces el del artículo.
+Si los artículos de un dispositivo no tienen plantillas de función, protege su artículo
+principal; la comprobación notifica un dispositivo dibujado como dispositivo de
+protección del que ningún artículo lo es con una corriente nominal.
+
 ## Cálculos eléctricos y verificación
 
 **Cálculos eléctricos y verificación** (*Herramientas › Cálculos eléctricos…*):

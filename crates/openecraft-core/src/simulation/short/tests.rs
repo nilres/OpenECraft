@@ -175,3 +175,60 @@ fn a_contact_that_bounces_makes_one_short_circuit() {
     assert_eq!(run.shorts().len(), 1, "{:?}", run.shorts());
     assert_eq!(run.shorted().len(), 1);
 }
+
+#[test]
+fn a_wire_between_two_potentials_is_a_short_circuit_at_rest() {
+    for (a, b, names) in [(("pot_l1", ""), ("pot_l2", ""), ("L1", "L2")), (("pot_24", ""), ("pot_0v", ""), ("+24V", "0V")), (("intr", "+24V"), ("intr", "0V"), ("+24V", "0V"))] {
+        let mut k = Kit::new();
+        let (a, b) = (k.sym(a.0, 20.0, 20.0, "", a.1), k.sym(b.0, 60.0, 20.0, "", b.1));
+        k.wire((a, ""), (b, ""));
+        let mut run = run_of(&k);
+        run.advance(1.0);
+        assert_eq!((run.shorts().len(), run.shorted().len()), (1, 1), "{names:?}: {:?}", run.shorts());
+        let short = &run.shorts()[0];
+        assert_eq!((short.time, short.between(run.circuit()), short.source), (0.0, names, None));
+        assert_eq!(short.message(run.circuit()), format!("Short circuit between {} and {}", names.0, names.1));
+    }
+}
+
+#[test]
+fn a_wire_across_the_output_of_a_power_supply_names_both_potentials() {
+    let mut k = Kit::new();
+    let l1 = k.sym("pot_l1", 20.0, 20.0, "", "");
+    let n = k.sym("pot_n", 20.0, 28.0, "", "");
+    let t1 = k.sym("psu", 60.0, 80.0, "-T1", "");
+    let plus = k.sym("intr", 120.0, 140.0, "", "+24V");
+    let minus = k.sym("intr", 160.0, 140.0, "", "0V");
+    k.wire((l1, ""), (t1, "L"));
+    k.wire((n, ""), (t1, "N"));
+    k.wire((t1, "L+"), (plus, ""));
+    k.wire((minus, ""), (t1, "M"));
+    k.part("-T1", FnKind::PowerSupply, "L N PE L+ M", |p| {
+        p.voltage = "230 V AC / 24 V DC".into();
+        p.current = "5 A".into();
+    });
+    assert!(run_of(&k).shorts().is_empty());
+    k.wire((plus, ""), (minus, ""));
+    let run = run_of(&k);
+    let present = run.shorted();
+    assert_eq!(present.len(), 1, "{present:?}");
+    assert_eq!(present[0].between(run.circuit()), ("+24V", "0V"));
+    assert_eq!(present[0].message(run.circuit()), "-T1 is short-circuited");
+}
+
+#[test]
+fn a_common_net_of_two_potential_symbols_is_the_reference() {
+    let mut k = Kit::new();
+    let plus = k.sym("pot_24", 20.0, 20.0, "", "");
+    let minus = k.sym("pot_0v", 20.0, 160.0, "", "");
+    let pe = k.sym("pot_pe", 60.0, 160.0, "", "");
+    let p1 = k.sym("lamp", 60.0, 80.0, "-P1", "");
+    k.wire((plus, ""), (p1, "X1"));
+    k.wire((p1, "X2"), (minus, ""));
+    k.wire((minus, ""), (pe, ""));
+    let run = run_of(&k);
+    assert!(run.shorts().is_empty(), "{:?}", run.shorts());
+    // Less what the supply point itself loses.
+    let volts = run.device_voltage(dev(&run, "-P1"));
+    assert!((volts - 24.0).abs() < 0.1, "{volts}");
+}

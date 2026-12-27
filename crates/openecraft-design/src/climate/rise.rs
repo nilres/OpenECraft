@@ -190,8 +190,11 @@ fn number(v: &str) -> Option<f32> {
 fn device_losses(prj: &Project, e: &Enclosure) -> (f32, f32, Option<f32>, Vec<String>) {
     let (mut rated, mut loaded, mut current, mut without) = (0.0, 0.0, None::<f32>, Vec::new());
     for super::PlacedLoss { tag, loss, parts } in super::placed_losses(prj, e) {
-        // Every device counts with its rated current, also one without power loss data.
-        for i in parts.iter().filter_map(|(p, _)| rated_current(p)) {
+        // Every device counts with its rated current, also one without power loss data: the one set for it, else
+        // those of its parts.
+        let own = crate::ratings::own_current(prj, tag);
+        let rated_current = |p: &crate::parts::Part| own.or_else(|| rated_current(p));
+        for i in parts.iter().filter_map(|(p, _)| rated_current(p)).chain(own.filter(|_| parts.is_empty())) {
             current = Some(current.map_or(i, |c| c.max(i)));
         }
         match loss {

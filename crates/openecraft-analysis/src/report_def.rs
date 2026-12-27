@@ -464,7 +464,7 @@ fn objects(prj: &Project, root: &ReportRoot, derived: Option<&DerivedRows>) -> V
             }
             prj.cables.iter().map(|c| (Object::Cable(c.tag.clone()), lines.get(c.tag.as_str()).copied())).collect()
         }
-        ReportRoot::Part => prj.parts.iter().map(|p| (Object::Part(p.number.clone()), None)).collect(),
+        ReportRoot::Part => prj.parts.iter().filter(|p| !p.is_accessory_list()).map(|p| (Object::Part(p.number.clone()), None)).collect(),
         // The rows of an analysis; nothing for a root of a newer version.
         _ => derived.map(DerivedRows::objects).unwrap_or_default(),
     }
@@ -540,10 +540,11 @@ impl DerivedRows {
             .into_iter()
             .map(|net| {
                 let (pins, pages) = crate::reports::potential_cells(prj, net);
-                let defined = prj.potential(&net.name);
+                let name = crate::reports::potential_name(prj, net);
+                let defined = prj.potential(&name);
                 let def = defined.cloned().unwrap_or_default();
                 let values = vec![
-                    text_value(&net.name),
+                    text_value(&name),
                     Value::Bool(net.named),
                     text_value(defined.map(|d| d.kind.title()).unwrap_or_default()),
                     // The names of the variants are what the file has.

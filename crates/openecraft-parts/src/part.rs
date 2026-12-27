@@ -2,7 +2,7 @@
 //! data and the parts database container.
 
 use crate::portal::{Attachment, Lifecycle};
-use crate::{AccessoryMount, ConnectionPoint, Mesh3d, Model2d, MountingData, Shared};
+use crate::{AccessoryList, AccessoryMount, ConnectionPoint, Mesh3d, Model2d, MountingData, Shared};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -357,11 +357,23 @@ pub struct FunctionTemplate {
     /// Connection point designations in symbol order, separated by blanks ("13 14").
     pub pins: String,
     pub description: String,
+    /// The channel of a PLC point (F10.2, E-10-011), offered to the point the template fills.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub channel: String,
+    /// Signal type of a PLC point: DI, DO, AI, AO, or two of them for a multi-function point (DI/DO).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub signal_type: String,
+    /// Signal range of a PLC point, e.g. 4-20 mA (E-10-012).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub signal_range: String,
+    /// Data type of a PLC point, which sets its data length (BOOL, WORD, ...).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub data_type: String,
 }
 
 impl FunctionTemplate {
     pub fn new(kind: FnKind, pins: &str) -> FunctionTemplate {
-        FunctionTemplate { kind: kind.for_points(pins.split_whitespace()), pins: pins.into(), description: String::new() }
+        FunctionTemplate { kind: kind.for_points(pins.split_whitespace()), pins: pins.into(), ..Default::default() }
     }
 
     pub fn pin_list(&self) -> Vec<String> {
@@ -376,11 +388,16 @@ struct StoredTemplate {
     kind: FnKind,
     pins: String,
     description: String,
+    channel: String,
+    signal_type: String,
+    signal_range: String,
+    data_type: String,
 }
 
 impl From<StoredTemplate> for FunctionTemplate {
     fn from(t: StoredTemplate) -> FunctionTemplate {
-        FunctionTemplate { description: t.description, ..FunctionTemplate::new(t.kind, &t.pins) }
+        let StoredTemplate { kind, pins, description, channel, signal_type, signal_range, data_type } = t;
+        FunctionTemplate { description, channel, signal_type, signal_range, data_type, ..FunctionTemplate::new(kind, &pins) }
     }
 }
 
@@ -487,6 +504,10 @@ pub struct Part {
     /// device adds them, and a check reports a device that lacks one.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub required_accessories: Vec<String>,
+    /// The record is a shared accessory list, not a part: its components are the accessories in it
+    /// ([`crate::accessory::AccessoryList`]).
+    #[serde(skip_serializing_if = "AccessoryList::is_no")]
+    pub accessory_list: AccessoryList,
     /// The part is an accessory: it only works attached to one of the parts it fits
     /// (see [`crate::accessory`]).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -642,6 +663,7 @@ impl Default for Part {
             picture: String::new(),
             accessories: Vec::new(),
             required_accessories: Vec::new(),
+            accessory_list: AccessoryList::No,
             accessory: false,
             accessory_mount: AccessoryMount::Auto,
             fits: Vec::new(),
@@ -666,6 +688,11 @@ impl Default for Part {
 }
 
 impl Part {
+    /// Whether the record is a shared accessory list (`accessory_list`), not a part.
+    pub fn is_accessory_list(&self) -> bool {
+        !self.accessory_list.is_no()
+    }
+
     /// Whether the part takes the fields it leaves at their default from a base
     /// ([`crate::variant::resolve`]); a variant with an ID is whole.
     pub fn inherits(&self) -> bool {

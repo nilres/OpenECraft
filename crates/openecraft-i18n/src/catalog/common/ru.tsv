@@ -60,8 +60,10 @@ Building	Здание
 Buildings	Здания
 Built-in scheme: copy it to change it.	Встроенная схема: чтобы изменить, скопируйте её.
 Bundles	Пучки
+Bus coupler	Шинный соединитель
 Busbar	Шина
 Busbar holder	Держатель сборных шин
+CPU	CPU
 Cable	Кабель
 Cable clamp rail	Шина крепления кабелей
 Cable core	Жила кабеля
@@ -77,6 +79,7 @@ Cannot read {}: {}	Не удаётся прочитать {}: {}
 Cannot run git: {}	Не удаётся запустить git: {}
 Cannot start {}: {}	Не удаётся запустить {}: {}
 Cannot write {}: {}	Не удаётся записать {}: {}
+Card	Плата
 Catalog	Каталог
 Catalog id	ID каталога
 Category	Категория
@@ -453,6 +456,7 @@ Name of the template	Имя шаблона
 Name of the title block	Имя основной надписи
 Net	Цепь
 Never	Никогда
+New accessory list	Новый список принадлежностей
 New group	Новая группа
 New installation	Новая установка
 New name	Новое имя
@@ -645,6 +649,7 @@ Potentials	Потенциалы
 Power	Мощность
 Power (kW)	Мощность (kW)
 Power loss	Потери мощности
+Power supply	Электропитание
 Power supply unit	Блок питания
 Pre-planning	Предварительное планирование
 Preferred: the routing takes a longer way along it	Предпочтительный: прокладка идёт по нему и более длинным путём
@@ -722,6 +727,7 @@ Remove the level	Удалить уровень
 Remove the lightning protection system	Удалить молниезащиту
 Remove the reference point	Удалить опорную точку
 Removed {} history entries and {} files; the database has {} MB instead of {} MB	Удалено записей истории: {}, файлов: {}; база данных занимает {} МБ вместо {} МБ
+Removes the point	Удаляет точку
 Rename the devices whose letters do not fit the scheme	Переименовать устройства, буквы которых не соответствуют системе
 Repair	Ремонт
 Report	Отчёт
@@ -748,6 +754,7 @@ Rework	Доработка
 Right	Справа
 Right side	Правая сторона
 Role	Роль
+Roles	Роли
 Roof	Крыша
 Room	Помещение
 Room (location, e.g. +ROOM1); without: every room	Помещение (место установки, напр. +ROOM1); без указания: каждое помещение
@@ -802,6 +809,7 @@ Sign in with Cloudflare Access in the web browser…	Вход через Cloudfl
 Sign out	Выйти
 Sign the report	Подписать протокол
 Signal lamp	Сигнальная лампа
+Signal range	Диапазон сигнала
 Signal type	Тип сигнала
 Signature	Подпись
 Signed	Подписано
@@ -817,6 +825,7 @@ Single-line diagram	Однолинейная схема
 Site	Участок
 Site plan	Генплан
 Size	Размер
+Slot	Паз
 Smallest illuminance	Наименьшая освещённость
 Socket side	Сторона гнёзд
 Solenoid not linked	Катушка не связана
@@ -830,6 +839,7 @@ Standards	Стандарты
 Start	Начало
 Started	Начато
 State	Состояние
+Station	Станция
 Status	Состояние
 Step {} of the batch ({}) failed, the batch was taken back: {}	Шаг {} пакета ({}) не выполнен, пакет отменён: {}
 Stop	Стоп
@@ -877,6 +887,7 @@ Texts	Тексты
 The PLC plugin is switched off	Плагин ПЛК отключён
 The change could not be made an undo step and was not made	Изменение не удалось сделать шагом отмены, и оно не выполнено
 The changes are listed as files only: {}	Изменения показаны только как файлы: {}
+The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Команды по порядку: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Двери показаны закрытыми (иначе они не показываются и видно внутреннее пространство)
 The first {} of {} rows	Первые {} из {} строк
 The freestanding PV array {} stands outside the plot boundary	Наземное фотоэлектрическое поле {} стоит за границей участка

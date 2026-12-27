@@ -300,6 +300,11 @@ fn the_report_tree_nests_the_levels_and_marks_frozen_pages() {
     let (p, mut prj) = blocks_at_levels();
     frozen_page(&mut prj, "B1", "B1");
     frozen_page(&mut prj, "Elsewhere", "A10");
+    // A page of the block B1 fixed for itself.
+    let mut alone = pages_of(&prj, "B1")[0].clone();
+    alone.id = prj.new_id();
+    alone.report.as_mut().unwrap().frozen = Some(Default::default());
+    prj.pages.push(alone);
     let tree = read(&p, &prj, "list_report_tree", json!({})).unwrap();
     let designations = |v: &Value| v["children"].as_array().unwrap().iter().map(|c| c["designation"].as_str().unwrap().to_string()).collect::<Vec<_>>();
     assert_eq!(designations(&tree), vec!["=A1", "=A10", "=B1"]);
@@ -310,7 +315,8 @@ fn the_report_tree_nests_the_levels_and_marks_frozen_pages() {
     assert_eq!(designations(b1), vec!["=B1+CAB1"]);
     let pages = b1["children"][0]["blocks"][0]["pages"].as_array().unwrap();
     assert!(pages.iter().any(|pg| pg["frozen"] == json!(true)) && pages.iter().any(|pg| pg["frozen"] == json!(false)));
-    // A frozen page of a block this project does not have stands at the level of its page.
+    // A page output from another project stands at the level of its page, also when a block here has the name of its.
+    assert_eq!(b1["frozen_pages"][0]["frozen"], json!(true));
     assert_eq!(tree["children"][1]["frozen_pages"][0]["frozen"], json!(true));
     // A level shows its part of the tree only.
     let a = read(&p, &prj, "list_report_tree", json!({ "function": "A1" })).unwrap();
@@ -637,7 +643,8 @@ fn short_list() -> (crate::Plugins, Project) {
     let (p, mut prj) = setup();
     let form = ReportForm { rows: 3, ..Default::default() };
     prj.forms.schemes.push(ReportScheme { name: "Short".into(), kind: ReportKind::ConnectionList.into(), form });
-    prj.report_blocks.push(ReportBlock { name: "List".into(), kind: ReportKind::ConnectionList.into(), scheme: "Short".into(), per_group: false, ..Default::default() });
+    let id = prj.new_id();
+    prj.report_blocks.push(ReportBlock { id, name: "List".into(), kind: ReportKind::ConnectionList.into(), scheme: "Short".into(), per_group: false, ..Default::default() });
     openecraft_core::ops::add_page(&mut prj, PageKind::Report(ReportKind::ConnectionList.into()), 0);
     (p, prj)
 }
@@ -785,4 +792,82 @@ fn a_block_of_another_report_changes_its_pages() {
     let pages = pages_of(&made, "List");
     assert_eq!(pages[0].id, pages_of(&done, "List")[0].id);
     assert!(pages.iter().all(|p| p.kind == PageKind::Report(ReportKind::DeviceList.into())));
+}
+
+/// [`short_list`] with its pages generated, and the pages before the change that made them out of date.
+fn stale_list() -> (crate::Plugins, Project) {
+    let (p, prj) = short_list();
+    let mut done = step(&p, &prj, "generate_report_blocks", json!({}), true, &[]);
+    let id = done.new_id();
+    done.report_blocks.push(ReportBlock { id, name: "Frozen".into(), frozen: true, per_group: false, ..Default::default() });
+    fewer_rows(&mut done);
+    (p, done)
+}
+
+/// Runs `steps` as one batch; the answers or the error, the project after it and the undo steps it made. Undo takes
+/// all of it back.
+fn batch(p: &crate::Plugins, prj: &Project, steps: &[Value]) -> (Result<Vec<Value>, String>, Project, usize) {
+    use openecraft_core::engine::Origin;
+    use openecraft_core::history::History;
+    let mut work = prj.clone();
+    let mut h = History::new(&work);
+    let done = p.run_batch(&p.batch(steps).unwrap(), &mut h, &mut work, Origin::Mcp, false, false).map(|(values, _)| values).map_err(|e| e.to_string());
+    let (after, steps) = (work.clone(), h.undo_steps());
+    if steps > 0 {
+        h.undo(&mut work);
+    }
+    assert_eq!(&work, prj);
+    (done, after, steps)
+}
+
+#[test]
+fn a_batch_brings_the_stale_blocks_up_to_date_as_its_last_step() {
+    let (p, prj) = stale_list();
+    let last = json!({ "command": "generate_report_blocks", "args": { "out_of_date": true } });
+    let text = |page: &str| json!({ "command": "add_text", "args": { "page": page, "x": 10, "y": 10, "text": "x" } });
+    let (done, after, steps) = batch(&p, &prj, &[text("2"), last.clone()]);
+    let answer = done.unwrap().pop().unwrap();
+    assert_eq!((&answer["blocks"], &answer["locked"], steps), (&json!(["List"]), &json!([]), 1), "one undo step");
+    assert_eq!(stale(&p, &after), [json!(false), json!(false)]);
+    // One that fails halfway generates nothing.
+    let (failed, after, steps) = batch(&p, &prj, &[text("2"), text("no such page"), last.clone()]);
+    assert!(failed.is_err() && steps == 0 && after == prj);
+    // A block with a locked page is named and left; the others are generated and the batch succeeds.
+    let mut locked = prj.clone();
+    let page = pages_of(&locked, "List").pop().unwrap().id;
+    locked.pages.iter_mut().filter(|pg| pg.id == page).for_each(|pg| pg.locked = true);
+    let (done, after, _) = batch(&p, &locked, &[text("2"), last]);
+    assert_eq!(done.unwrap()[1], json!({ "pages": 0, "blocks": [], "locked": ["List"] }));
+    assert_eq!(after.pages.len(), locked.pages.len());
+    assert_eq!(crate::builtin::step_testing::refused(&p, &prj, "generate_report_blocks", json!({ "name": "None", "out_of_date": true })), "No report block named None");
+    // Nothing out of date is no step.
+    let (p, prj) = short_list();
+    let fresh = step(&p, &prj, "generate_report_blocks", json!({}), true, &[]);
+    let (r, work, steps) = crate::builtin::step_testing::attempt(&p, &fresh, "generate_report_blocks", json!({ "out_of_date": true }));
+    assert!(r.is_ok() && steps == 0 && work == fresh);
+}
+
+#[test]
+fn the_page_options_of_a_block_are_set_and_listed() {
+    use crate::builtin::step_testing::{read, refused};
+    let (p, prj) = short_list();
+    let listed = |prj: &Project| read(&p, prj, "list_report_blocks", json!({})).unwrap()[0].clone();
+    assert_eq!(listed(&prj)["group_rows"], 0);
+    let set = step(&p, &prj, "set_report_block", json!({ "name": "List", "group_rows": 2 }), true, &[]);
+    assert_eq!(listed(&set)["group_rows"], 2);
+    assert!(refused(&p, &prj, "set_report_block", json!({ "name": "List", "group_rows": -1 })).contains("-1"));
+    let new = step(&p, &prj, "set_report_block", json!({ "name": "New", "kind": "device_list" }), true, &[]);
+    assert_ne!(new.report_blocks[1].id, 0);
+}
+
+#[test]
+fn detaching_the_pages_of_a_frozen_block_is_one_step() {
+    use crate::builtin::step_testing::refused;
+    let (p, prj) = short_list();
+    let done = step(&p, &prj, "generate_report_blocks", json!({}), true, &[]);
+    assert_eq!(refused(&p, &done, "detach_report_pages", json!({ "name": "List" })), "Report block List is not frozen");
+    let frozen = step(&p, &done, "set_report_block", json!({ "name": "List", "frozen": true }), true, &[]);
+    let free = step(&p, &frozen, "detach_report_pages", json!({ "name": "List" }), true, &[]);
+    assert!(pages_of(&free, "List").is_empty());
+    assert_eq!(free.pages.len(), frozen.pages.len());
 }

@@ -1,19 +1,13 @@
-#![allow(unused_imports)]
 use openecraft_core::routing3d::*;
 // uses of the module
 use openecraft_core::panel::EnclosureExt;
-use openecraft_core::model::{Cable, Project};
-use openecraft_core::netlist::{Connection, Netlist, PinRef};
-use openecraft_core::panel::{self, Face, ItemKind, Layout, PanelItem, RoutedWire, DUCT_PROFILE};
-use openecraft_core::parts::vec3::{add, dist, dot, manhattan, norm, scale, sub, V3};
-use openecraft_i18n::{tr, tr_fmt};
-use std::collections::{BTreeMap, HashMap};
-use openecraft_core::routing3d::bundles::{Branch, Bundle};
-use openecraft_core::routing3d::controls::{add_control, control_points, move_control, remove_control};
-use openecraft_core::routing3d::shield::{is_shielded, ShieldEnd, ShieldInfo, Termination};
+use openecraft_core::model::Project;
+use openecraft_core::netlist::PinRef;
+use openecraft_core::panel::{self, Face, ItemKind, PanelItem};
+use openecraft_core::parts::vec3::{add, dist, dot, scale, sub, V3};
+use openecraft_core::routing3d::bundles::Bundle;
 use openecraft_core::model::routing3d::ShieldEnds;
-use openecraft_core::model::routing3d::{Class, ControlPoint, FrozenLeg, FrozenRoute, InstallationZone, Laying, PathKind, Reservation, ReserveMode, RouteControl, RouteKind, RoutingPath, RoutingRules, ZoneKind};
-use openecraft_core::model::routing3d::german_zones;
+use openecraft_core::model::routing3d::{Class, PathKind, Reservation, ReserveMode, RouteKind, RoutingPath, RoutingRules};
 
 #[test]
 fn impossible_route_caching_is_explicit_and_round_trips() {

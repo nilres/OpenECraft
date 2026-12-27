@@ -61,6 +61,7 @@ fn same(dir: &Path, backup: &Path, name: &str, bytes: &[u8]) -> io::Result<bool>
             Ok(text) => {
                 let mut state: State = serde_json::from_slice(&text).map_err(io::Error::other)?;
                 state.next_id = 0;
+                state.files.clear();
                 Ok(state)
             }
             Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(State::default()),
