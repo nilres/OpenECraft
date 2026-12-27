@@ -335,7 +335,7 @@ impl Branch {
         let head = match self.project() {
             // Pages the branch made: they fit, but only name their block.
             Ok(head) => {
-                let named = |r: &crate::report_blocks::ReportPart| r.block_id == 0 && !r.is_output() && head.report_blocks.iter().any(|b| b.name == r.block);
+                let named = |r: &crate::model::report_blocks::ReportPart| r.block_id == 0 && !r.is_output() && head.report_blocks.iter().any(|b| b.name == r.block);
                 if !head.pages.iter().filter_map(|pg| pg.report.as_ref()).any(named) {
                     return;
                 }
