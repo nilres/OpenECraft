@@ -481,6 +481,9 @@ DC/DC converter	DC/DC dönüştürücü
 DGP {}	DGP {}
 DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (eski şemalar)
 DWG export failed: {}	DWG dışa aktarımı başarısız oldu: {}
+DXF: texts in UTF-8 (AutoCAD 2007) instead of character codes	DXF: karakter kodları yerine UTF-8 metinler (AutoCAD 2007)
+DXF: the nearest colour of the colour index instead of true colours	DXF: gerçek renkler yerine renk indeksinin en yakın rengi
+DXF: without line weights	DXF: çizgi kalınlıkları olmadan
 Data or antenna outlet	Veri veya anten prizi
 Data outlet	Veri prizi
 Data sheet	Veri sayfası

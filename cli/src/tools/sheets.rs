@@ -5,6 +5,7 @@ use super::common::*;
 use super::{edit_copy, optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_dwg::dwg;
+use openecraft_formats::exporters;
 use openecraft_api::output::ADD_TITLE_BLOCK_IMAGE;
 use openecraft_core::dxf::{title_block_pictures, Guides};
 use openecraft_core::forms::{self, Picture};
@@ -55,6 +56,9 @@ pub static TOOLS: &[Tool] = &[
             optional("frame", Kind::Bool, tr_const!("Draw the page frame and the placeholders as guides, which are not read back (default true)")),
             optional("grid", Kind::Bool, tr_const!("Draw the grid points as guides, which are not read back (default false)")),
             optional("single_file", Kind::Bool, tr_const!("Keep the pictures in the drawing with a box in place of each instead of writing them as files beside it (default false)")),
+            exporters::INDEX_COLORS,
+            exporters::NO_LINE_WEIGHTS,
+            exporters::UTF8,
         ],
         needs_project: true,
         run: title_block_to_file,
@@ -116,7 +120,7 @@ fn title_block_to_file(s: &mut Session, a: &Args) -> Result<Value, String> {
     let content = if path.extension().is_some_and(|e| e.eq_ignore_ascii_case("dwg")) {
         dwg::title_block_dwg(&form.items, &pictures, guides)?
     } else {
-        dwg::title_block_dxf_2004(&form.items, &pictures, guides)?.into_bytes()
+        dwg::title_block_dxf_2004(&form.items, &pictures, guides, exporters::dxf_style(a))?.into_bytes()
     };
     let write = |file: &std::path::Path, bytes: &[u8]| std::fs::write(file, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", file.display(), openecraft_i18n::io_error(&e)));
     for picture in &pictures {

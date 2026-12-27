@@ -57,14 +57,14 @@ impl App {
         let guides = Some(Guides { prj: &prj, page: self.session.page, frame: self.shell.drawing_export.frame, grid: self.shell.drawing_export.grid });
         // A name such as "Motor 3/4" is no file name.
         let stem: String = form.name.trim().chars().map(|c| if c.is_control() || "<>:\"/\\|?*".contains(c) { '_' } else { c }).collect();
-        let inside = self.shell.drawing_export.pictures_inside;
+        let (inside, style) = (self.shell.drawing_export.pictures_inside, self.shell.drawing_export.style());
         let (filter, ext) = if dwg { (tr("DWG drawing"), "dwg") } else { (tr("DXF drawing"), "dxf") };
         self.export_with_files(ctx, format!("{stem}.{ext}"), (filter, ext), |stem, taken| {
             let pictures = if inside { Vec::new() } else { openecraft_core::dxf::title_block_pictures(&form.items, stem, taken) };
             let content = if dwg {
                 openecraft_dwg::dwg::title_block_dwg(&form.items, &pictures, guides)?
             } else {
-                openecraft_dwg::dwg::title_block_dxf_2004(&form.items, &pictures, guides)?.into_bytes()
+                openecraft_dwg::dwg::title_block_dxf_2004(&form.items, &pictures, guides, style)?.into_bytes()
             };
             Ok(crate::io::FileSet { content, beside: pictures.into_iter().map(|f| (f.name, f.bytes)).collect() })
         });

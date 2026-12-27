@@ -2,6 +2,7 @@
 //! and the harnesses in 3D, SolidCraft among them) as registry entries ([`Exporter`]). [`builtin`] is the whole list of
 //! `openecraft_core::exporters::builtin` with them at their places in File › Export.
 
+use openecraft_core::dxf::DxfStyle;
 use crate::page_files;
 use crate::page_image::{self, Format, Style, DEFAULT_WIDTH, QUALITIES, WIDTHS};
 use openecraft_core::exporters::{marked, output, page_index, pages, selected_pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGE, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM, WORKING_SECTION};
@@ -76,10 +77,25 @@ fn picture(format: Format) -> impl Fn(&openecraft_core::model::Project, &openecr
     }
 }
 
+/// The options of an export or a tool that writes a DXF file ([`dxf_style`]).
+pub const INDEX_COLORS: Param = optional("index_colors", Kind::Bool, tr_const!("DXF: the nearest colour of the colour index instead of true colours"));
+pub const NO_LINE_WEIGHTS: Param = optional("no_line_weights", Kind::Bool, tr_const!("DXF: without line weights"));
+pub const UTF8: Param = optional("utf8", Kind::Bool, tr_const!("DXF: texts in UTF-8 (AutoCAD 2007) instead of character codes"));
+
+/// The style the arguments ask for.
+pub fn dxf_style(a: &Args) -> DxfStyle {
+    DxfStyle { index_colors: a.flag("index_colors"), no_line_weights: a.flag("no_line_weights"), utf8: a.flag("utf8") }
+}
+
+fn with_dxf_style(mut params: Vec<Param>) -> Vec<Param> {
+    params.extend([INDEX_COLORS, NO_LINE_WEIGHTS, UTF8]);
+    params
+}
+
 /// The pages in a DXF file as the arguments `sheets` and `explode` say.
 fn dxf(prj: &openecraft_core::model::Project, an: &openecraft_core::analysis::Analysis, pages: &[usize], a: &Args) -> Result<String, String> {
     let blocks = !a.flag("explode");
-    if a.flag("sheets") { crate::dwg::sheets_dxf(prj, an, pages, blocks) } else { crate::dwg::pages_dxf_2004(prj, an, pages, blocks) }
+    if a.flag("sheets") { crate::dwg::sheets_dxf(prj, an, pages, blocks, dxf_style(a)) } else { crate::dwg::pages_dxf_2004(prj, an, pages, blocks, dxf_style(a)) }
 }
 
 /// The pages in a DWG file as the arguments `sheets` and `explode` say.
@@ -181,17 +197,17 @@ fn entries() -> Vec<Exporter> {
         let pages = selected_pages(prj, a)?;
         marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)))
     }))
-    .exporter_with("dxf", tr_const!("DXF drawing"), "dxf", false, vec![PAGE_OPT, WORKING_SECTION, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
+    .exporter_with("dxf", tr_const!("DXF drawing"), "dxf", false, with_dxf_style(vec![PAGE_OPT, WORKING_SECTION, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE, REVISION_STYLE, REVISION_SINCE]), text(|prj, an, a| {
         let (pages, blocks) = (pages(prj, a)?, !a.flag("explode"));
         let reference = in_reference(prj, a)?;
         marked(prj, an, a, |prj, an| {
             if let Some((page, id)) = reference {
-                return crate::dwg::ascii_dxf(&crate::dwg::reference_drawing(prj, an, page, id, a.flag("with_reference"), blocks)?);
+                return crate::dwg::dxf_in(crate::dwg::reference_drawing(prj, an, page, id, a.flag("with_reference"), blocks)?, dxf_style(a));
             }
             dxf(prj, an, &pages, a)
         })
     }))
-    .exporter_with("dxf_zip", tr_const!("Pages as DXF drawings (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, SHEETS, EXPLODE, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
+    .exporter_with("dxf_zip", tr_const!("Pages as DXF drawings (ZIP)"), "zip", true, with_dxf_style(vec![PAGES, WORKING_SECTION, FOLDERS, SHEETS, EXPLODE, REVISION_STYLE, REVISION_SINCE]), |prj, an, a| {
         let pages = selected_pages(prj, a)?;
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "dxf", a.flag("folders"), |page| dxf(prj, an, &[page], a).map(String::into_bytes)).map(Export::Binary))
     })

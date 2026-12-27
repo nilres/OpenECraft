@@ -1060,5 +1060,51 @@ pub fn page_dxf_in_reference(prj: &Project, an: &Analysis, page: usize, id: u64,
     Ok(d.finish(&layers, &attrs))
 }
 
+/// How a DXF file is written, for programs that do not read all of today's: the default is AutoCAD 2004 with true
+/// colours, line weights and ASCII texts. A DWG file has no such choice.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct DxfStyle {
+    /// Every colour is the nearest of the 255 of the colour index.
+    pub index_colors: bool,
+    /// Objects and layers have no line weight of their own.
+    pub no_line_weights: bool,
+    /// Texts are UTF-8, which programs read from AutoCAD 2007 on.
+    pub utf8: bool,
+}
+
+/// A DXF file without the true colours (group code 420) or line weights (370) of its layers and objects.
+pub fn plainer(dxf: &str, style: DxfStyle) -> String {
+    let mut out = String::with_capacity(dxf.len());
+    let mut section = "";
+    let mut object: Vec<(&str, &str)> = Vec::new();
+    let mut lines = dxf.lines();
+    loop {
+        let pair = lines.next().zip(lines.next());
+        if pair.is_none_or(|(code, _)| code.trim() == "0") {
+            if let Some(("2", name)) = object.get(1).filter(|_| object[0].1 == "SECTION").map(|(code, name)| (code.trim(), *name)) {
+                section = name;
+            }
+            let true_color = object.iter().find(|(code, _)| style.index_colors && code.trim() == "420").and_then(|(_, v)| v.trim().parse::<u32>().ok());
+            let index = true_color.map(|c| crate::graphics::aci_of([(c >> 16) as u8, (c >> 8) as u8, c as u8]));
+            // A layer that is off has its colour negated.
+            let off = object.iter().any(|(code, v)| code.trim() == "62" && v.trim().starts_with('-'));
+            let of_drawing = matches!(section, "TABLES" | "BLOCKS" | "ENTITIES");
+            for (code, value) in object.drain(..) {
+                let index = index.filter(|_| of_drawing);
+                match (code.trim(), index) {
+                    ("62", Some(_)) => {}
+                    ("420", Some(index)) => out.push_str(&format!(" 62\n{}{index}\n", if off { "-" } else { "" })),
+                    ("370", _) if of_drawing && style.no_line_weights => {}
+                    _ => out.extend([code, "\n", value, "\n"]),
+                }
+            }
+        }
+        match pair {
+            Some(pair) => object.push(pair),
+            None => return out,
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests;

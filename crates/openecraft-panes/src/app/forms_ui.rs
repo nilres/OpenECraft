@@ -1180,10 +1180,10 @@ pub fn put_title_block(prj: &mut Project, name: &str, items: Vec<FormItem>) {
 /// Asks how the drawing of the title block shown holds its pictures and with which guides it comes. Gives the kind
 /// of drawing (true: DWG) once it is answered.
 fn title_block_export_ask(prj: &Project, fu: &mut FormsUi, choice: &mut DrawingExport, ctx: &egui::Context) -> Option<bool> {
-    fu.export_ask?;
+    let dwg = fu.export_ask?;
     let pictures = forms::find(prj, &fu.form).items.iter().any(|i| matches!(i, FormItem::Image { picture: Some(_), .. }));
     let title = if pictures { tr("Pictures of the title block") } else { tr("Title block") };
-    let export = drawing_ask(ctx, title, pictures, true, choice)?;
+    let export = drawing_ask(ctx, title, pictures, true, !dwg, choice)?;
     fu.export_ask.take().filter(|_| export)
 }
 

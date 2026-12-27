@@ -8,7 +8,7 @@
 
 use openecraft_core::model::forms::FormItem;
 use openecraft_dxf::dxf_import::{self, DxfImport, DxfOptions};
-use openecraft_core::dxf::{Guides, PictureFile};
+use openecraft_core::dxf::{DxfStyle, Guides, PictureFile};
 use openecraft_core::interchange::Proposal;
 use openecraft_core::model::symlib::UserSymbol;
 use openecraft_core::model::Project;
@@ -160,10 +160,10 @@ fn drawing_2004(dxf: String) -> Result<CadDocument, String> {
 /// colours and line weights are no part of older versions.
 /// `pictures`: the files its IMAGE objects name ([`openecraft_core::dxf::symbol_pictures`]), to be written beside it.
 /// `grid`: with the points of the grid ([`openecraft_core::dxf::symbol_dxf_with`]).
-pub fn symbol_dxf_2004(u: &UserSymbol, pictures: &[PictureFile], grid: bool) -> Result<String, String> {
+pub fn symbol_dxf_2004(u: &UserSymbol, pictures: &[PictureFile], grid: bool, style: DxfStyle) -> Result<String, String> {
     let mut doc = drawing_2004(openecraft_core::dxf::symbol_dxf_with(u, pictures, grid))?;
     link_pictures(&mut doc);
-    ascii_dxf(&doc)
+    dxf_in(doc, style)
 }
 
 /// The elements of a title block as a drawing of AutoCAD 2004 ([`openecraft_core::dxf::title_block_dxf`]): DXF text, or
@@ -174,8 +174,8 @@ fn title_block_2004(items: &[FormItem], pictures: &[PictureFile], guides: Option
     Ok(doc)
 }
 
-pub fn title_block_dxf_2004(items: &[FormItem], pictures: &[PictureFile], guides: Option<Guides>) -> Result<String, String> {
-    ascii_dxf(&title_block_2004(items, pictures, guides)?)
+pub fn title_block_dxf_2004(items: &[FormItem], pictures: &[PictureFile], guides: Option<Guides>, style: DxfStyle) -> Result<String, String> {
+    dxf_in(title_block_2004(items, pictures, guides)?, style)
 }
 
 pub fn title_block_dwg(items: &[FormItem], pictures: &[PictureFile], guides: Option<Guides>) -> Result<Vec<u8>, String> {
@@ -234,8 +234,8 @@ pub fn reference_dwg(prj: &Project, an: &openecraft_core::analysis::Analysis, pa
 }
 
 /// [`pages_drawing`] as an ASCII DXF drawing of AutoCAD 2004.
-pub fn pages_dxf_2004(prj: &Project, an: &openecraft_core::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<String, String> {
-    ascii_dxf(&pages_drawing(prj, an, pages, blocks)?)
+pub fn pages_dxf_2004(prj: &Project, an: &openecraft_core::analysis::Analysis, pages: &[usize], blocks: bool, style: DxfStyle) -> Result<String, String> {
+    dxf_in(pages_drawing(prj, an, pages, blocks)?, style)
 }
 
 /// [`pages_drawing`] as a DWG drawing.
@@ -366,8 +366,19 @@ fn rename_layout(doc: &mut CadDocument, old: &str, new: &str) {
 }
 
 /// [`sheets`] as an ASCII DXF drawing.
-pub fn sheets_dxf(prj: &Project, an: &openecraft_core::analysis::Analysis, pages: &[usize], blocks: bool) -> Result<String, String> {
-    ascii_dxf(&sheets(prj, an, pages, blocks)?)
+pub fn sheets_dxf(prj: &Project, an: &openecraft_core::analysis::Analysis, pages: &[usize], blocks: bool, style: DxfStyle) -> Result<String, String> {
+    dxf_in(sheets(prj, an, pages, blocks)?, style)
+}
+
+/// `doc` as a DXF file in the style `style`.
+pub fn dxf_in(mut doc: CadDocument, style: DxfStyle) -> Result<String, String> {
+    let dxf = if style.utf8 {
+        doc.version = DxfVersion::AC1021;
+        written_dxf(&doc).map_err(|e| tr_fmt!("DXF export failed: {}", e))?
+    } else {
+        ascii_dxf(&doc)?
+    };
+    Ok(if style.index_colors || style.no_line_weights { openecraft_core::dxf::plainer(&dxf, style) } else { dxf })
 }
 
 /// A drawing as an ASCII DXF file: characters beyond ASCII as `\U+XXXX`, so the text

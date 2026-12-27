@@ -38,7 +38,7 @@ fn sheets_of_all_pages_from_the_export_form() {
     };
     let all = run(&args);
     let pages: Vec<usize> = (0..app.session.prj.pages.len()).collect();
-    assert_eq!(layouts(&all), layouts(&openecraft_dwg::dwg::sheets_dxf(&app.session.prj, &app.session.analysis, &pages, true).unwrap()));
+    assert_eq!(layouts(&all), layouts(&openecraft_dwg::dwg::sheets_dxf(&app.session.prj, &app.session.analysis, &pages, true, Default::default()).unwrap()));
     // With the page kept, that page alone, named in the file name.
     texts[field("page")] = current.clone();
     let (name, args) = app.export_form_args(&e, lang.as_deref(), &texts).unwrap();
@@ -648,7 +648,7 @@ fn every_file_import_is_one_named_step_with_exact_undo_and_redo() {
     let settings = openecraft_core::settings_scheme::export(&other);
     let point = openecraft_core::plc::points(&prj, &app.session.analysis.netlist).into_iter().find(|p| !p.address.is_empty()).expect("the demo has PLC points");
     let plc = format!("Address;Comment\n{};Imported comment\n", point.address);
-    let dxf = openecraft_dwg::dwg::sheets_dxf(&prj, &app.session.analysis, &[1], false).unwrap();
+    let dxf = openecraft_dwg::dwg::sheets_dxf(&prj, &app.session.analysis, &[1], false, Default::default()).unwrap();
     let styles = "PIAFILEVERSION_2.0,STBVER1\nlineweight_table{\n 0=0.0\n}\nplot_style{\n 0{\n  name=\"Normal\"\n  color=-1006632961\n  screen=100\n  lineweight=0\n }\n}\n";
     let imports = [
         (file(Purpose::Forms, "forms.json", forms), "import_forms"),
