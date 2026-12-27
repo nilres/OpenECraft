@@ -73,6 +73,7 @@ A cable of the bus type for every connection without cable	Kabel typu sběrnice 
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Změněný kód udělá ze systému vlastní systém projektu; šablona projektu jej předává dál. Přístroje si ponechají označení, dokud se nepřejmenují.
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Kontrolní bod uchovává celý projekt (stránky, přístroje, artikly, nastavení) bez uvolnění revize. Uvolnění revize ho uchovává také.
+A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	Schéma porovnání páruje objekty projektů bez společné historie podle názvů a vlastností. Nic pak nelze převzít.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Připojovací bod nastavený jako zdroj nebo cíl je tímto koncem každého ze svých spojení bez ohledu na volbu projektu
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Připojovací bod nastavený jako zdroj nebo cíl má přednost; Prohodit zdroj a cíl na vodiči obrátí jedno spojení.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Dopravník: přímé spouštění motoru s řídicím obvodem a vstupy a výstupy PLC.
@@ -174,6 +175,7 @@ Add user	Přidat uživatele
 Add view	Přidat pohled
 Added to both ends of the length for the cut length (insertion depth)	Přičte se k délce na obou koncích pro délku řezu (hloubka zasunutí)
 Added to each cable end in the enclosure	Přičte se ke každému konci kabelu ve skříni
+Added to the device with the part	Přidá se k přístroji s artiklem
 Added {} to Vault	{} přidáno do Vault
 Additional power loss	Dodatečný ztrátový výkon
 Address scheme	Schéma adresování
@@ -419,7 +421,7 @@ Calculation	Výpočet
 Calculations	Výpočty
 Calling {}…	Volání {}…
 Cancel / select tool / clear selection	Zrušit / vybrat nástroj / zrušit výběr
-Card	Karta
+Cannot be recovered	Nelze obnovit
 Cards without station: {}	Karty bez stanice: {}
 Cell temperatures of the strings	Teploty článků stringů
 Centre	Střed
@@ -614,6 +616,7 @@ Compare	Porovnat
 Compare and checkpoints	Porovnání a kontrolní body
 Compare with	Porovnat s
 Compare with a revision, a checkpoint or another project file and take differences over	Porovnat s revizí, kontrolním bodem nebo jiným souborem projektu a převzít rozdíly
+Comparison scheme {}	Schéma porovnání {}
 Compartments: {}	Oddíly: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Úplné označení: {}\nChybějící aspekty se převezmou ze stránky (=funkce +umístění) nebo z rámečku struktury, ve kterém symbol leží.
 Concrete base	Betonový podstavec
@@ -946,6 +949,7 @@ Drawn as a connection dot; the routing stays	Kreslen jako spojovací bod; veden�
 Drawn form	Kreslený formulář
 Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Vykreslí vybraná umístění symbolu v celém projektu jiným symbolem v jednom kroku zpět, aniž by se musela vybírat na stránkách
 Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	Nakreslí funkci vybraného symbolu ještě jednou, např. na jednopólové nebo přehledové stránce: nový symbol zobrazuje její data
+Draws the pages and the 3D views with OpenGL 3 / WebGL 2, much faster for large pages and rooms; off: drawn by the processor	Kreslí stránky a 3D pohledy pomocí OpenGL 3 / WebGL 2, u velkých stránek a místností mnohem rychleji; vypnuto: kreslí procesor
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	Nakreslí vybrané symboly, texty, obrázky a tvary nad ostatní stejného druhu
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Nakreslí vybrané symboly, texty, obrázky a tvary pod ostatní stejného druhu
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Místo tabulky nakreslí svorkovnici se svorkami a propojkami, kabely s jejich žílami nebo měděné přípojnice pro dílnu; sloupce formuláře se nepoužijí
@@ -1034,6 +1038,7 @@ Evenness	Největší ku nejmenší
 Every change of the assistant is an undo step of its own	Každá změna asistenta je samostatný krok zpět
 Every command of the editor and of the plugins by name	Každý příkaz editoru a pluginů podle názvu
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Každé spojení dostane jedno číslo pro všechny své vodiče; obě strany svorky jsou samostatná spojení.
+Every file the repair changes is copied beside the project folder first. All other files stay as they are.	Každý soubor, který oprava mění, se nejprve zkopíruje vedle složky projektu. Všechny ostatní soubory zůstanou beze změny.
 Every item of the scope that meets the conditions must meet the requirement.	Každý prvek rozsahu, který splňuje podmínky, musí splňovat požadavek.
 Every library item that can be judged is used.	Každá položka knihovny, kterou lze posoudit, se používá.
 Every project without a value of its own takes this one	Každý projekt bez vlastní hodnoty převezme tuto
@@ -1238,6 +1243,7 @@ Goes to the next of all open panes: tabs behind others, floating panes, panes in
 Graphic line	Grafická čára
 Graphic rectangle	Grafický obdélník
 Graphical form	Grafický formulář
+Graphics card	Grafická karta
 Greatest distance of the conductor holders on the roof and on the walls	Největší vzdálenost podpěr vedení na střeše a na stěnách
 Greatest distance of the posts along a table	Největší vzdálenost sloupků podél stolu
 Greatest distance of the roof hooks along a rail	Největší vzdálenost střešních háků podél lišty
@@ -1323,6 +1329,7 @@ How the wire is terminated at this end; by default as chosen for the connection 
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	Jak tlusté jsou vnější stěny místnosti: otvory jejích oken jsou stejně hluboké a zakrývají část oblohy
 How wires jump over the wires they cross, how T-connections are marked, which end of a connection is its source and whether moved items route their connections anew	Jak vodiče přeskakují křížené vodiče, jak se značí spojení T, který konec spojení je jeho zdrojem a zda přesunuté prvky vedou svá spojení znovu
 I/O points	Body V/V
+ID (states of one project)	ID (stavy jednoho projektu)
 IP / bus address	Adresa IP / sběrnice
 ISO 639-1 language code	Kód jazyka podle ISO 639-1
 Identifiers	Identifikátory
@@ -1917,6 +1924,7 @@ Not in the project parts – synchronize in parts management	Není mezi artikly 
 Not known until the project is checked again	Není známo, dokud nebude projekt znovu zkontrolován
 Not led through its control points: see the messages	Nevede přes své průchozí body: viz zprávy
 Not on a wire	Neleží na vodiči
+Not paired, the matching key is not unique ({})	Nespárováno, párovací klíč není jednoznačný ({})
 Not placed	Neumístěno
 Not saved yet	Ještě neuloženo
 Not saved, locked or changed by another user	Neuloženo, uzamčeno nebo změněno jiným uživatelem
@@ -2126,6 +2134,8 @@ Pages of the panel layout and of buildings stay in their project	Stránky rozvr�
 Pages of the selected block	Stránky vybraného bloku
 Pages sorted by designation	Stránky seřazené podle označení
 Pages, panel layout and plans	Stránky, rozvržení rozváděče a plány
+Pair objects by	Párovat objekty podle
+Paired objects: {}	Spárované objekty: {}
 Pairs in schematic order (1-2, 3-4 …)	Dvojice v pořadí schématu (1-2, 3-4 …)
 Pan the 3D view	Posouvat 3D pohled
 Pan the page, the panel layout and the plans	Posouvat stránku, rozvržení rozváděče a plány
@@ -2453,7 +2463,9 @@ Renumber contact	Přečíslovat kontakt
 Renumber pages	Přečíslovat stránky
 Renumber pages…	Přečíslovat stránky…
 Reopen last project	Znovu otevřít poslední projekt
+Repair project folder	Opravit složku projektu
 Repair {} findings	Opravit nálezy ({})
+Repairing the project folder	Oprava složky projektu
 Repeat	Opakovat
 Replace	Nahradit
 Replace all	Nahradit vše
@@ -2490,6 +2502,7 @@ Representation {} added to macro {}	Reprezentace {} přidána do makra {}
 Representation {} of macro {} replaced	Reprezentace {} makra {} nahrazena
 Requester	Žadatel
 Required in the surroundings	Požadováno v okolí
+Required: it comes with the part	Povinné: přidá se s artiklem
 Reservation	Rezervace
 Reservations	Rezervace
 Reserve per cable end	Rezerva na konec kabelu
@@ -2504,6 +2517,10 @@ Reset to standard	Obnovit standardní nastavení
 Restart and update	Restartovat a aktualizovat
 Restore	Obnovit
 Restore down	Obnovit
+Restored as it was last saved	Obnoveno v naposledy uloženém stavu
+Restored without the changes of the other side of the merge: the copy has both sides	Obnoveno bez změn druhé strany sloučení: kopie obsahuje obě strany
+Restored, but later changes are missing	Obnoveno, ale pozdější změny chybí
+Restored; whether later changes are missing is not known	Obnoveno; není známo, zda chybí pozdější změny
 Resulting: {} · {} · {} · {} m	Výsledek: {} · {} · {} · {} m
 Results of an earlier state: the project changed since it was last checked	Výsledky dřívějšího stavu: projekt se od poslední kontroly změnil
 Results of the project check	Výsledky kontroly projektu
@@ -2850,7 +2867,6 @@ Skip this version	Přeskočit tuto verzi
 Sky	Obloha
 Slat distance	Vzdálenost lamel
 Slat width	Šířka lamel
-Slot	Drážka
 Slot depth	Hloubka drážky
 Slots	Sloty
 Smallest	Nejmenší
@@ -2902,7 +2918,6 @@ Start of a move: Keep connections the other way round	Začátek přesunu: Zachov
 Start of the arc	Začátek oblouku
 Start point	Počáteční bod
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Spustí simulaci projektu v klidu, opětovným použitím ji ukončí; dokud běží, nelze stránky upravovat
-Station	Stanice
 Stations and racks	Stanice a nosné rámy
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Stanice pro CPU a sběrnicové moduly, sběrnicové systémy, sloty, počáteční adresy, adresy bodů, adresy IP a liniová topologie
 Stations, modules, addresses, subnets and tag comments from a PLC tool	Stanice, moduly, adresy, podsítě a komentáře proměnných z nástroje PLC
@@ -3058,9 +3073,11 @@ The checks keep the distances between classes and let classes overlap as set in 
 The column holds device tags	Sloupec obsahuje označení přístrojů
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Příkazy všech pluginů podle pluginu, s vyhledáváním; hvězdička připne příkaz na kartu Pluginy
 The comment or markup is no longer in the project	Komentář nebo značka už v projektu není
+The comparison scheme {} is not there any more	Schéma porovnání {} už neexistuje
 The connection runs from {} to {} now	Spojení nyní vede z {} do {}
 The coordinates start from the page origin again	Souřadnice opět začínají od počátku stránky
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopie vzniká ze stavu uloženého na projektovém serveru. Změny, které ostatní uživatelé ještě neuložili, do ní nepatří. Relace, zámky a přístupová práva se nekopírují; originál zůstává, jak je.
+The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	Kopie z poslední relace může obsahovat změny, které v opravené složce chybí: zůstane otevřená a opravený projekt se otevře ve vlastním okně.
 The crossed wires get free cores of the cable in order	Překřížené vodiče dostanou postupně volné žíly kabelu
 The current page belongs to option {}.	Aktuální stránka patří k volbě {}.
 The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for	Nejtmavší bod na okrajích pásu poloviční šířky než cesta: polovina toho, co požaduje osa
@@ -3125,6 +3142,7 @@ The linked file is not found; the embedded copy is drawn	Propojený soubor nebyl
 The list changed since it was shown	Seznam se změnil od jeho zobrazení
 The list changed since it was shown. Try again.	Seznam se od zobrazení změnil. Zkuste to znovu.
 The list changed since it was shown; nothing was changed.	Seznam se od zobrazení změnil; nic nebylo změněno.
+The list is not complete.	Seznam není úplný.
 The local recovery copy is of {}: your latest changes are not in it yet	Místní obnovovací kopie je z {}: vaše poslední změny v ní ještě nejsou
 The lock was refused	Zámek byl odmítnut
 The logo is fitted into this area keeping its aspect ratio	Logo se vepíše do této oblasti se zachováním poměru stran
@@ -3227,6 +3245,7 @@ The properties were changed on the project server meanwhile. Reload shows them; 
 The rail or mounting base; its accessories are the hooks, clamps and ballast	Lišta nebo montážní podstavec; jeho příslušenstvím jsou háky, svorky a zátěž
 The recalculation keeps frozen routes as long as they are still possible	Přepočet zachová zmrazené trasy, dokud jsou možné
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Obnovovací kopii poslední relace nelze otevřít; zůstane zachována, dokud se otevřený projekt nezmění.
+The repair takes the damaged files from the backup of {} and makes the changes kept in the history after it again:	Oprava vezme poškozené soubory ze zálohy z {} a znovu provede pozdější změny zachované v historii:
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Výkaz Součty kanálů a lišt (tyče) uvádí i lišty přípojnicových systémů
 The report as tables and report pages	Zpráva jako tabulky a stránky výkazů
 The report block has changed	Blok výkazů se změnil
@@ -3305,6 +3324,7 @@ They stay kept and are tried again at the next start.	Zůstanou uložené a při
 Thickness	Tloušťka
 Thinner air needs more air flow	Řidší vzduch vyžaduje větší průtok vzduchu
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Tento výkres není exportované razítko. Nejprve některé exportujte jako DXF nebo DWG, vložte do něj v programu CAD své vlastní a tento soubor importujte.
+This editor has the project open: close it, then try again	Tento editor má projekt otevřený: zavřete jej a zkuste to znovu
 This format is saved when the property is saved in the property database.	Tento formát se uloží, až se vlastnost uloží v databázi vlastností.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Tento grafický ovladač vykresluje okno bez záhlaví systému posunuté vůči ukazateli myši: OpenECraft si ho ponechá
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Tato instalace se aktualizuje správcem balíčků nebo ručně: OpenECraft jen oznámí novou verzi.
@@ -3475,6 +3495,7 @@ Web at cutouts	Můstek u výřezů
 Web between holes	Můstek mezi otvory
 Welcome page	Úvodní stránka
 Welcome to OpenECraft	Vítejte v OpenECraft
+What cannot be recovered is missing from the project afterwards; what is left of it stays in the copies.	Co nelze obnovit, bude potom v projektu chybět; co z toho zbylo, zůstane v kopiích.
 What is new	Co je nového
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Co je vybráno v rozvržení rozváděče nebo ve 3D zobrazení, na jeho stránce schématu: hlavní funkce přístroje, vodiče spojení, žíly kabelu
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Co je vybráno ve schématu, je vybráno i v rozvržení rozváděče a ve 3D zobrazení, a naopak: přístroje, svorky, vodiče a kabely
@@ -3500,6 +3521,7 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Zda sloupce začínají znovu na každé stránce, nebo pokračují přes stránky projektu nebo stejné struktury
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Když nástroj čeká na bod: zadejte jej v mm jako x y od základního bodu, @dx dy nebo @délka<úhel od posledního bodu, nebo !x y na stránce; působí jako kliknutí
 Who created the project on the project server and when; not the drawing author below	Kdo a kdy vytvořil projekt na projektovém serveru; nejde o autora výkresu níže
+Whole accessory list: {}	Celý seznam příslušenství: {}
 Whole building	Celá budova
 Whole line-up	Celá řada
 Whole words	Celá slova
@@ -3766,6 +3788,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cable passages to {}	Kabelové průchodky do {1}: {0}
 {} cables	{} kabelů
 {} cables, {} %	{} kabelů, {} %
+{} cannot be repaired from its backup.	{} nelze opravit ze zálohy.
 {} catalog parts added	Přidáno artiklů katalogu: {}
 {} cells changed	Změněno buněk: {}
 {} cells changed, {} problems: {}	Změněno buněk: {}, problémy ({}): {}
@@ -3790,6 +3813,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} could not be imported as parts.	{} se nepodařilo importovat jako artikly.
 {} could not be imported.	{} se nepodařilo importovat.
 {} could not be removed from the browser: {}	{} se nepodařilo odebrat z prohlížeče: {}
+{} could not be repaired.	{} se nepodařilo opravit.
 {} details	Podrobnosti: {}
 {} device descriptions imported	Importováno popisů zařízení: {}
 {} devices	Přístroje: {}
@@ -3950,6 +3974,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} byl mezitím na projektovém serveru změněn. Vaše zadání zůstávají; vytvořte kopii znovu, aby se zkopíroval aktuálně uložený stav.
 {} was imported into the parts database; its page no longer exists	{} byl importován do databáze artiklů; jeho stránka už neexistuje
 {} was not opened: the original could not be kept.	{} nebyl otevřen: originál nebylo možné uchovat.
+{} was repaired. The files as they were: {}	{}: opraveno. Původní soubory: {}
 {} was taken there and is now {}.	{} tam již bylo použito a nyní je {}.
 {} was written without what another program changed, and the project stays where it was: {}	{} bylo zapsáno bez změn jiného programu a projekt zůstává tam, kde byl: {}
 {} windows	Okna: {}
@@ -3960,6 +3985,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} wires, {} – {} mm	Vodiče: {}, {} – {} mm
 {} {} is led through its control points: {} mm	{} {} vede přes své průchozí body: {} mm
 {} {} of building {}	{} {} budovy {}
+{} {}: here {}; there {}	{} {}: zde {}; tam {}
 {} {}: {} instead of {}	{} {}: {} místo {}
 {} {}: {} instead of {}, in the report blocks {}	{} {}: {} místo {}, v blocích sestav {}
 {} {}: {} instead of {}, on the pages {}	{} {}: {} místo {}, na stránkách {}

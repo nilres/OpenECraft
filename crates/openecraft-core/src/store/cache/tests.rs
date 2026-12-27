@@ -778,7 +778,7 @@ fn a_file_another_program_wrote_in_the_time_step_of_a_save_is_hashed_again() {
 }
 
 #[test]
-fn a_save_that_could_not_remove_a_file_writes_no_cache() {
+fn a_save_that_could_not_remove_a_file_says_so_writes_no_cache_and_is_finished_by_the_next_open() {
     let watched = Arc::new(Watched::default());
     let fs: Fs = watched.clone();
     let folder = folder_at(&fs, MANIFEST, &demo_project());
@@ -786,9 +786,12 @@ fn a_save_that_could_not_remove_a_file_writes_no_cache() {
     let before = fs.read(&cache_path()).unwrap();
     let gone = prj.pages.remove(0);
     *watched.refused.lock().unwrap() = Some(format!("{}.json", gone.id));
-    folder.save(&prj).unwrap();
+    assert!(folder.save(&prj).unwrap_err().contains(&format!("{}.json", gone.id)));
     assert!(fs.exists(&dir().join(sections::page_section(gone.id))), "the file stayed");
     assert_eq!(fs.read(&cache_path()).unwrap(), before, "no cache of a folder the save did not leave as the project");
+    *watched.refused.lock().unwrap() = None;
+    assert_eq!(folder.load().unwrap().project.pages.len(), prj.pages.len());
+    assert!(!fs.exists(&dir().join(sections::page_section(gone.id))), "the step of the save is finished");
 }
 
 #[test]

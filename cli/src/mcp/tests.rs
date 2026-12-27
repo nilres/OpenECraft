@@ -1315,3 +1315,38 @@ fn a_project_folder_with_pages_behind_a_link_is_not_opened() {
     }
     let _ = std::fs::remove_dir_all(&root);
 }
+
+#[test]
+fn the_steps_of_a_batch_in_a_file_are_looked_at_like_those_of_the_call() {
+    let dir = std::env::temp_dir().join(format!("openecraft-batch-script-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = |name: &str, steps: Value| {
+        let path = dir.join(name);
+        std::fs::write(&path, steps.to_string()).unwrap();
+        path.display().to_string()
+    };
+    let good = file("good.json", json!({ "steps": [{ "command": "add_page", "args": { "name": "900" } }] }));
+    let bad = file("bad.json", json!([{ "command": "routing_rules" }]));
+    let mut s = session();
+    call_tool(&mut s, "new_project", json!({ "demo": true }));
+    let r = call_tool(&mut s, "batch", json!({ "script": good }));
+    assert_eq!((&r["isError"], text(&r)["steps"].as_u64()), (&json!(false), Some(1)), "{r}");
+    assert_eq!(call_tool(&mut s, "batch", json!({ "script": good, "steps": [{ "command": "list_pages" }] }))["isError"], true);
+    assert_eq!(call_tool(&mut s, "batch", json!({}))["isError"], true);
+    let none = file("none.json", json!({ "commands": [{ "command": "add_page" }] }));
+    assert_eq!(call_tool(&mut s, "batch", json!({ "script": none }))["isError"], true, "a file without a list of steps");
+    // With a root folder, a script outside it and a file a step names outside it are refused.
+    let root = dir.join("root");
+    std::fs::create_dir_all(&root).unwrap();
+    std::fs::write(root.join("steps.json"), json!([{ "command": "batch_project_properties", "args": { "files": "../plan.oec" } }]).to_string()).unwrap();
+    s.mcp_root = Some(root);
+    for script in ["../good.json", "steps.json"] {
+        let r = call_tool(&mut s, "batch", json!({ "script": script }));
+        assert!(r["content"][0]["text"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"), "{script}: {r}");
+    }
+    s.mcp_root = None;
+    s.mcp_tools = vec!["batch".into(), "add_page".into()];
+    s.mcp_tools_restricted = true;
+    assert_eq!(call_tool(&mut s, "batch", json!({ "script": bad }))["structuredContent"]["code"], "refused");
+    std::fs::remove_dir_all(&dir).unwrap();
+}

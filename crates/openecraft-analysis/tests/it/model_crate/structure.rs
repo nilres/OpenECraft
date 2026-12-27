@@ -1,17 +1,7 @@
-#![allow(unused_imports)]
-use std::fs::rename;
 use openecraft_core::structure::*;
 // uses of the module
-use openecraft_i18n::{tr, tr_const, tr_fmt};
-use openecraft_core::geom::{P as Pt, R};
-use openecraft_core::model::structure::{in_places, split_level};
-use openecraft_core::model::{natural_cmp, Page, PageKind, Project};
-use openecraft_core::sort_key;
-use std::collections::{BTreeMap, BTreeSet};
-use openecraft_core::model::structure_levels::page_aspect_mut;
-use openecraft_core::structure::Aspect::{Assignment as FA, Function as F, Installation as I, Location as L, Other as O, Product as P};
-use openecraft_core::model::structure_levels::renamed;
-use openecraft_core::model::structure::{Aspect, BoxCorner, BoxLine, Code, Dt, IdentifierOrder, PageAspect, Rank, PageNumbers, StructureBox, StructureSegment, Structures, WorkArea};
+use openecraft_core::model::{Page, PageKind, Project};
+use openecraft_core::model::structure::{Aspect, Dt, PageAspect, PageNumbers, Structures, WorkArea};
 
 fn page(function: &str, location: &str) -> Page {
     let mut p = Page::new(1, "3", "", PageKind::Schematic);

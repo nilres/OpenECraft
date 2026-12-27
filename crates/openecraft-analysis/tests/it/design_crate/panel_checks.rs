@@ -1,15 +1,10 @@
-#![allow(unused_imports)]
 use openecraft_core::panel::checks::*;
 // uses of the module
-use openecraft_core::panel::EnclosureExt;
-use openecraft_core::panel::{collisions, item_box, outside, part_by_number, Enclosure, Face, ItemKind, PanelItem};
-use openecraft_core::geom::R;
+use openecraft_core::panel::{Enclosure, Face, ItemKind, PanelItem};
 use openecraft_core::model::Project;
-use openecraft_core::parts::{kind_of_symbol, FnKind, Part};
+use openecraft_core::parts::Part;
 use openecraft_core::issue::Severity;
-use openecraft_i18n::{tr, tr_const, tr_fmt};
-use std::collections::{BTreeSet, HashMap};
-use openecraft_core::model::panel::{ClassRule, PanelRules};
+use openecraft_core::model::panel::ClassRule;
 use openecraft_core::sample::demo_project;
 
 fn item(id: u64, kind: ItemKind, x: f32, y: f32, w: f32, h: f32) -> PanelItem {

@@ -197,7 +197,7 @@ fn items(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn download(s: &mut Session, a: &Args) -> Result<Value, String> {
     let bytes = s.vault.download(a.req("version"))?;
     let path = a.req("path");
-    std::fs::write(path, &bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
+    openecraft_core::fsys::save_file(std::path::Path::new(path), &bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
     Ok(json!({ "path": path, "bytes": bytes.len() }))
 }
 

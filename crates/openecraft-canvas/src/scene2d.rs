@@ -8,7 +8,7 @@
 //! (plan step 4) and turns them into the triangles the painter ([`EguiDraw`]) would draw at a
 //! view: the same widths, feathering, miters, dashes and pixel snapping. Texts near the view join
 //! them as squares with egui's glyphs ([`texts`]); pictures are drawn by the painter. [`gpu`] draws
-//! a scene with the graphics card; the editor uses it when `OEC_GPU_PAGES=1` ([`gpu::from_env`]).
+//! a scene with the graphics card, as the editor does while the setting "Graphics card" is on and it can.
 
 use crate::editor::{fill_mesh, fingerprint, stroke_runs, unfit_for_egui, EguiDraw, Palette, Runs, Textures, SMALLEST_TEXT};
 use egui::emath::GuiRounding;
@@ -51,6 +51,18 @@ enum Call {
     ImageQuad(ImageItem, [P; 4]),
     /// The size of the following reference drawing item, mm on the page (0: every size).
     Detail(f32),
+}
+
+impl Call {
+    /// The bytes it takes, but those of a picture's file, which the project holds.
+    fn bytes(&self) -> usize {
+        size_of::<Call>()
+            + match self {
+                Call::Poly(pts, ..) => size_of_val(pts.as_slice()),
+                Call::Text(_, text, ..) => text.len(),
+                _ => 0,
+            }
+    }
 }
 
 /// How a vertex is placed around its point by the view ([`Scene::expand`]): a fill, its
@@ -189,6 +201,8 @@ pub struct Scene {
     pub tessellated: usize,
     /// Recorded or laid out since the graphics card took it ([`gpu::PageGpu::prepare`]).
     changed: bool,
+    /// The bytes of the recorded calls.
+    call_bytes: usize,
 }
 
 /// What changed from one scene of a page to the next.
@@ -219,6 +233,12 @@ impl Scene {
     /// The bytes of the vertices and indices.
     pub fn bytes(&self) -> usize {
         self.chunks.iter().map(|c| c.geometry.vertices.len() * size_of::<Vertex>() + c.geometry.indices.len() * 4).sum()
+    }
+
+    /// The bytes it takes in memory, given those of its geometry (as the graphics card's buffer knows
+    /// them, without a look at every chunk).
+    pub fn held_bytes(&self, geometry: usize) -> usize {
+        self.call_bytes + geometry
     }
 
     /// The triangles of the scene at `view` in screen points, without pictures.
@@ -312,6 +332,7 @@ impl SceneBuilder {
     pub fn finish(self, prev: Option<&Scene>) -> Scene {
         let old: HashMap<(Key, u64), &Chunk> = prev.map(|s| s.chunks.iter().map(|c| ((c.key, c.hash), c)).collect()).unwrap_or_default();
         let mut tessellated = 0;
+        let call_bytes = self.chunks.iter().map(|(_, calls)| size_of::<Chunk>() + calls.iter().map(Call::bytes).sum::<usize>()).sum();
         let chunks = self
             .chunks
             .into_iter()
@@ -325,7 +346,7 @@ impl SceneBuilder {
                 Chunk { key, hash, geometry: Arc::new(tessellate(&calls, None)), texts: texts::extent(&calls), laid: None, calls }
             })
             .collect();
-        Scene { chunks, links: self.links, tessellated, changed: true }
+        Scene { chunks, links: self.links, tessellated, changed: true, call_bytes }
     }
 }
 

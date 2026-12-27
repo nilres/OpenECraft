@@ -99,6 +99,12 @@ norme peut contenir aussi : `set_comparison_scheme` fixe pour chaque type d'obje
 d'association (des formats, essayés dans l'ordre) et les propriétés comparées, ou supprime un
 schéma ; `list_comparison_schemes` liste ceux que `scheme` peut nommer.
 
+Dans la fenêtre de comparaison, *Associer les objets par* choisit entre l'ID et un schéma de comparaison. Avec un
+schéma, la fenêtre indique aussi combien d'objets de chaque type sont associés et liste ceux dont la clé n'est pas
+unique. Rien ne peut alors être repris, car la reprise se fait par les ID. Le schéma vient du projet ouvert.
+Une révision ou un point de contrôle est comparé par l'ID lorsqu'on le choisit. Si une comparaison s'arrête avant la fin,
+la fenêtre indique que la liste n'est pas complète.
+
 Pour un projet dans un dossier de projet, `list_deletions` (ligne de commande, MCP) nomme, d'après
 l'historique du dossier, qui a supprimé les objets qu'une révision ou un point de contrôle possède
 encore, et quand.

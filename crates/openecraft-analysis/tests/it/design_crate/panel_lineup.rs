@@ -1,12 +1,9 @@
-#![allow(unused_imports)]
 use openecraft_core::panel::lineup::*;
 // uses of the module
 use openecraft_core::panel::EnclosureExt;
-use openecraft_core::panel::{item_box, route_ends, Enclosure, Face, ItemKind, Layout, PanelItem, Route, WireEnd, DUCT_PROFILE, PLATE_MARGIN, PLATE_Z};
-use openecraft_core::geom::{p, P};
+use openecraft_core::panel::{Face, ItemKind, PanelItem};
 use openecraft_core::model::Project;
 use openecraft_core::parts::vec3::V3;
-use std::collections::HashMap;
 use openecraft_core::model::panel::SitePlace;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::panel::{new_enclosure, virtual_wiring, OpenWire, RoutedWire, ENCLOSURE_PART};

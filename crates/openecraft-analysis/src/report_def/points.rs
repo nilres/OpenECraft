@@ -75,13 +75,14 @@ impl<'a> Points<'a> {
 pub(super) fn terminals(prj: &Project, conns: &[Connection]) -> DerivedRows {
     let mut points = Points::new(DerivedKind::Terminal, prj, conns);
     for strip in openecraft_core::strips::strip_tags(prj) {
+        let below = prj.strips.get(&strip).is_some_and(|d| d.external_below);
         for term in openecraft_core::strips::terminals(prj, &strip) {
             let def = prj.symbol(&prj.pages[term.page].symbols[term.sym].sym);
             let side = |bottom: bool, side: Side| {
                 let pins = def.as_ref().map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
                 pins.into_iter().map(move |pin| (PinRef { page: term.page, sym: term.sym, pin }, Some(side)))
             };
-            let sides: Vec<_> = side(false, (tr("External"), "external")).chain(side(true, (tr("Internal"), "internal"))).collect();
+            let sides: Vec<_> = side(below, (tr("External"), "external")).chain(side(!below, (tr("Internal"), "internal"))).collect();
             points.push(&[text_value(&strip), text_value(&term.key)], &sides);
         }
     }

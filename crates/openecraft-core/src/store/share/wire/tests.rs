@@ -586,3 +586,23 @@ fn a_long_message_arrives_and_one_over_the_limit_is_not_sent() {
     assert_eq!((len, hash), (message.len(), blake3::hash(&message)));
     assert_eq!(guest.send(&vec![0; MAX_MESSAGE + 1]).map_err(|e| e.kind()), Err(io::ErrorKind::InvalidInput));
 }
+
+/// Each request is a connection of its own: its handshake waits for the other side only, never for the
+/// network to acknowledge one small message before it sends the next (some 40 ms on Linux, 200 on Windows),
+/// in which it would hold one of the few places of the host's handshakes.
+#[test]
+fn a_handshake_does_not_wait_between_two_messages_of_one_side() {
+    let secret = Secret::random().unwrap();
+    let bob = Device::generate("bob", "PC-2").unwrap();
+    let mut took = Vec::new();
+    for _ in 0..10 {
+        let ann = Device::generate("ann", "PC-1").unwrap();
+        let start = std::time::Instant::now();
+        let (guest, host) = pair(&secret, &bob, ann);
+        took.push(start.elapsed());
+        assert!(guest.stream().nodelay().unwrap() && host.stream().nodelay().unwrap());
+    }
+    // The quickest: a busy computer makes some slow, the wait made every one.
+    let quickest = took.iter().min().unwrap();
+    assert!(*quickest < openecraft_base::timing::limit(Duration::from_millis(30)), "{took:?}");
+}

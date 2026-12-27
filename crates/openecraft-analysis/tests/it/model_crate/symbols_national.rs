@@ -1,4 +1,3 @@
-#![allow(unused_imports)]
 // uses of the module
 use openecraft_core::symbols::{aliases, iec_equivalent, Alias, Category, SymbolDef};
 use openecraft_core::symbols::{builtin, library};

@@ -1,4 +1,5 @@
 use super::*;
+use crate::session::folding::{gated, manifest, names, rename_page, Gated};
 use openecraft_core::sample::demo_project;
 use openecraft_core::store::{layout, ProjectFolder};
 
@@ -471,4 +472,280 @@ fn an_update_asks_for_a_side_and_changes_nothing_until_then() {
     s.leave_branch().unwrap();
     s.merge_branch("b", &BTreeMap::new(), false).unwrap();
     assert_eq!(s.prj.pages[0].description, "Branch");
+}
+
+/// The branch "b" of a folder behind a gate, shown, with threads for its writes.
+fn beside() -> (Arc<Gated>, Session) {
+    let (gated, mut s) = gated();
+    s.create_branch("b").unwrap();
+    s.enter_branch("b").unwrap();
+    (gated, s)
+}
+
+/// The names of the pages of "b" in the folder, as another program reads them.
+fn stored(gated: &Gated) -> [String; 2] {
+    let files: Fs = gated.fs.clone();
+    let branch = Branches::new(files, manifest().parent().unwrap()).open("b").unwrap().branch;
+    names(&branch.project().unwrap()).map(str::to_string)
+}
+
+#[test]
+fn the_window_goes_on_while_a_branch_is_written_and_the_newest_state_is_next() {
+    let (gated, mut s) = beside();
+    let before = stored(&gated);
+    gated.set(|g| g.pass = Some(0));
+    rename_page(&mut s, 0, "First");
+    s.commit(true);
+    assert!(gated.stopped(&s) && s.is_folding() && s.dirty() && !s.needs_copy());
+    rename_page(&mut s, 1, "Second");
+    rename_page(&mut s, 1, "Third");
+    s.commit(true);
+    assert_eq!(stored(&gated), before, "the file before is whole until the new one is");
+    let state = s.on_branch.as_ref().unwrap().writing.as_ref().unwrap().state;
+    assert_ne!(state, s.history.state(), "one write at a time");
+    gated.open();
+    s.on_branch.as_ref().unwrap().writing.as_ref().unwrap().job.wait();
+    assert_eq!(stored(&gated), ["First".to_string(), before[1].clone()]);
+    s.commit(true);
+    assert_eq!(s.on_branch.as_ref().unwrap().writing.as_ref().unwrap().state, s.history.state(), "the steps between are not written alone");
+    s.finish_fold();
+    assert_eq!(stored(&gated), ["First", "Third"]);
+    assert!(!s.dirty() && !s.is_folding() && s.take_notes().is_empty());
+}
+
+#[test]
+fn a_branch_that_fails_beside_the_window_is_told_once_and_written_with_the_next_step() {
+    let (gated, mut s) = beside();
+    let before = stored(&gated);
+    gated.set(|g| g.full = true);
+    rename_page(&mut s, 0, "First");
+    for _ in 0..3 {
+        s.finish_fold();
+        s.commit(true);
+    }
+    assert_eq!(s.take_notes().len(), 1, "told once");
+    assert!(s.dirty() && s.needs_copy() && !s.is_folding());
+    assert_eq!(stored(&gated), before);
+    gated.set(|g| g.full = false);
+    rename_page(&mut s, 1, "Second");
+    s.finish_fold();
+    assert!(!s.dirty() && s.take_notes().is_empty());
+    assert_eq!(stored(&gated), ["First", "Second"]);
+}
+
+/// The file is about to get the step undone: a crash would leave it in the branch.
+#[test]
+fn an_undo_during_the_write_of_a_branch_is_unsaved_until_it_is_written_again() {
+    let (gated, mut s) = beside();
+    let before = stored(&gated);
+    gated.set(|g| g.pass = Some(0));
+    rename_page(&mut s, 0, "First");
+    s.commit(true);
+    assert!(gated.stopped(&s));
+    s.undo();
+    assert_eq!(s.on_branch.as_ref().unwrap().written, Some(s.history.state()));
+    assert!(s.dirty());
+    gated.open();
+    s.finish_fold();
+    assert!(!s.dirty());
+    assert_eq!(stored(&gated), before);
+}
+
+#[test]
+fn a_branch_that_could_not_be_written_is_tried_once_more_when_it_is_left() {
+    let ways: [fn(Session); 2] = [|mut s| s.replace(Project::default(), None, None), drop];
+    for way in ways {
+        let (gated, mut s) = beside();
+        gated.set(|g| g.full = true);
+        rename_page(&mut s, 0, "First");
+        s.commit(true);
+        s.finish_fold();
+        assert!(s.dirty() && stored(&gated)[0] != "First");
+        gated.set(|g| g.full = false);
+        way(s);
+        assert_eq!(stored(&gated)[0], "First");
+    }
+}
+
+#[test]
+fn what_the_user_discards_of_a_branch_is_not_written_when_it_is_left() {
+    let ways: [fn(Session); 3] = [|mut s| s.replace(Project::default(), None, None), drop, |mut s| _ = s.leave_branch().unwrap()];
+    for way in ways {
+        let (gated, mut s) = beside();
+        let before = stored(&gated);
+        gated.set(|g| g.full = true);
+        rename_page(&mut s, 0, "First");
+        s.commit(true);
+        s.discard_unfolded();
+        gated.set(|g| g.full = false);
+        way(s);
+        assert_eq!(stored(&gated), before);
+    }
+}
+
+/// The project the changes were discarded for did not open, and the user goes on.
+#[test]
+fn a_discard_holds_only_for_what_the_user_was_asked_about() {
+    let discarded = || {
+        let (gated, mut s) = beside();
+        gated.set(|g| g.full = true);
+        rename_page(&mut s, 0, "First");
+        s.commit(true);
+        s.discard_unfolded();
+        assert!(s.dirty());
+        gated.set(|g| g.full = false);
+        (gated, s)
+    };
+    // Back to the project from the pane.
+    let (gated, mut s) = discarded();
+    s.keep_discarded();
+    s.leave_branch().unwrap();
+    assert_eq!(stored(&gated)[0], "First");
+    // Saved as a project of its own.
+    let (gated, mut s) = discarded();
+    s.attach_store();
+    assert!(s.branch_name().is_none());
+    assert_eq!(stored(&gated)[0], "First");
+    // The same state again, written on this thread.
+    let (gated, mut s) = discarded();
+    s.set_runner(None);
+    s.undo();
+    s.commit(true);
+    assert_ne!(stored(&gated)[0], "First");
+    s.redo();
+    s.commit(true);
+    assert!(!s.dirty());
+    assert_eq!(stored(&gated)[0], "First");
+}
+
+/// With an edit still open: it goes too, and does not take the discarded steps along.
+#[test]
+fn an_edit_open_when_the_user_discards_is_not_written_either() {
+    use openecraft_core::engine::{PropRef, TypedOp, Value};
+    let (gated, mut s) = beside();
+    let before = stored(&gated);
+    gated.set(|g| g.full = true);
+    rename_page(&mut s, 0, "First");
+    s.commit(true);
+    s.finish_fold();
+    let op = TypedOp::set(&s.prj, s.prj.pages[1].id, PropRef::PageName, Value::Text("Typed".into())).unwrap();
+    s.apply_typed(vec![op]).unwrap();
+    s.discard_unfolded();
+    gated.set(|g| g.full = false);
+    s.leave_branch().unwrap();
+    assert_eq!(stored(&gated), before);
+}
+
+#[test]
+fn a_branch_that_cannot_be_written_is_told_once_when_another_one_is_entered() {
+    let (gated, mut s) = gated();
+    s.create_branch("b").unwrap();
+    s.create_branch("c").unwrap();
+    s.enter_branch("b").unwrap();
+    rename_page(&mut s, 0, "First");
+    gated.set(|g| g.killed = true);
+    s.commit(true);
+    assert!(s.enter_branch("c").is_err() && s.branch_name() == Some("b"));
+    assert!(s.take_notes().is_empty(), "the caller tells it");
+}
+
+/// The share renames the file and loses the answer: no other program changed the branch.
+#[test]
+fn a_branch_written_without_an_answer_of_the_share_goes_on() {
+    let (gated, mut s) = beside();
+    gated.set(|g| g.unanswered = true);
+    rename_page(&mut s, 0, "First");
+    s.commit(true);
+    s.finish_fold();
+    assert!(s.dirty() && s.take_notes().len() == 1);
+    assert_eq!(stored(&gated)[0], "First");
+    rename_page(&mut s, 1, "Second");
+    s.commit(true);
+    s.finish_fold();
+    assert!(!s.dirty() && s.take_notes().is_empty());
+    assert_eq!(stored(&gated), ["First", "Second"]);
+    // Undone after such a write: the file has the step.
+    gated.set(|g| g.unanswered = true);
+    rename_page(&mut s, 0, "Third");
+    s.commit(true);
+    s.finish_fold();
+    assert_eq!(stored(&gated)[0], "Third");
+    s.undo();
+    s.finish_fold();
+    assert!(!s.dirty());
+    assert_eq!(stored(&gated), ["First", "Second"]);
+}
+
+#[test]
+fn leaving_replacing_merging_and_closing_wait_for_the_branch() {
+    let ways: [fn(Session); 4] = [
+        |mut s| assert_eq!(s.leave_branch().unwrap().as_deref(), Some("b")),
+        |mut s| s.replace(Project::default(), None, None),
+        |mut s| {
+            s.leave_branch().unwrap();
+            s.merge_branch("b", &BTreeMap::new(), false).unwrap();
+            assert_eq!(names(&s.prj), ["First", "Second"]);
+        },
+        drop,
+    ];
+    for way in ways {
+        let (gated, mut s) = beside();
+        gated.set(|g| g.pass = Some(0));
+        rename_page(&mut s, 0, "First");
+        s.commit(true);
+        assert!(gated.stopped(&s));
+        rename_page(&mut s, 1, "Second");
+        let opener = std::thread::spawn({
+            let gated = gated.clone();
+            move || {
+                std::thread::sleep(std::time::Duration::from_millis(20));
+                gated.open();
+            }
+        });
+        way(s);
+        opener.join().unwrap();
+        assert_eq!(stored(&gated), ["First", "Second"]);
+    }
+}
+
+/// The program ends at every change of the write of a step, and of an update, which gives the branch another start.
+#[test]
+fn a_kill_at_any_change_of_a_branch_write_leaves_the_old_or_the_new_branch() {
+    for update in [false, true] {
+        for changes in 0.. {
+            let (gated, mut s) = beside();
+            rename_page(&mut s, 0, "First");
+            s.leave_branch().unwrap();
+            let old = [String::from("First"), s.prj.pages[1].name.clone()];
+            if update {
+                rename_page(&mut s, 1, "Main");
+                s.commit(true);
+                s.finish_fold();
+            }
+            s.enter_branch("b").unwrap();
+            assert_eq!(stored(&gated), old);
+            gated.set(|g| g.pass = Some(changes));
+            let new = if update {
+                assert!(s.update_branch(&BTreeMap::new()).unwrap());
+                ["First", "Main"]
+            } else {
+                rename_page(&mut s, 1, "Second");
+                ["First", "Second"]
+            };
+            s.commit(true);
+            let stopped = gated.stopped(&s);
+            gated.set(|g| (g.killed, g.pass) = (true, None));
+            if let Some(Writing { job, .. }) = &s.on_branch.as_ref().unwrap().writing {
+                job.wait();
+            }
+            std::mem::forget(s);
+            let found = stored(&gated);
+            assert!(found == old || found == new, "killed after {changes} changes, update {update}: {found:?}");
+            if !stopped {
+                assert_eq!(found, new);
+                assert!(changes > if update { 4 } else { 1 }, "the job made changes");
+                break;
+            }
+        }
+    }
 }

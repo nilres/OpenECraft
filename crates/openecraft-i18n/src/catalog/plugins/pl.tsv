@@ -47,7 +47,6 @@ Adds a task area to a room: a rectangle at a height where the light is calculate
 Adds a text to a page	Dodaje tekst do strony
 Adds all lines of the project texts to the dictionary, optionally removing entries no longer used	Dodaje wszystkie wiersze tekstów projektu do słownika, opcjonalnie usuwając wpisy, które nie są już używane
 Adds an accessory to a cable end: gland, EMC gland, connector, strain relief, shield clamp, protective hose, end sleeve, marker	Dodaje akcesorium do końca kabla: dławik, dławik EMC, złącze, odciążenie, zacisk ekranu, wąż ochronny, tulejkę zakończeniową, oznacznik
-Adds an accessory to a device; it must fit one of the device's parts	Dodaje akcesorium do urządzenia; musi pasować do jednej z części urządzenia
 Adds an air-termination rod on the roofs of a building, joined to its air-termination conductors; the building gets a lightning protection system of class III if it has none	Dodaje iglicę odgromową na dachach budynku, połączoną z jego zwodami; budynek otrzymuje ochronę odgromową klasy III, jeśli jej nie ma
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Dodaje uziom do budynku: uziom fundamentowy w płycie najniższego poziomu wzdłuż ścian zewnętrznych w oczkach, uziom otokowy w gruncie wokół ścian lub uziom pionowy; jego materiał trafia do zestawienia materiałów
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Dodaje obudowę: z systemu w jednym z jego rozmiarów (lub w rozmiarze niestandardowym) albo z artykułu obudowy
@@ -413,6 +412,7 @@ Fix the errors	Napraw błędy
 Fixes the errors of the project check one after the other	Naprawia błędy kontroli projektu jeden po drugim
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Flagi oddzielone przecinkami: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Dachy płaskie i pola naziemne: kierunek, w którym zwrócone są moduły, w stopniach, przeciwnie do ruchu wskazówek zegara patrząc z góry (0: w stronę +z)
+For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points	Dla symbolu: klucz dostarczonego symbolu, zamiast którego jest rysowany, np. coil; oba muszą mieć te same punkty przyłączeniowe
 Forgets the manual order of the pins of a plug: they follow their designations	Zapomina ręczną kolejność pinów wtyku: są ułożone według oznaczeń
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formularz: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schematy zacisków i kabli jako rysunki), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Format nazwy urządzenia, wyrażenie języka formatów: letter, n (licznik, sam lub jako pad(n, width)), page, column i row połączone znakiem &; domyślnie format oznaczeń projektu (device_tags), w przeciwnym razie letter & n
@@ -936,6 +936,7 @@ One end of the connection, e.g. -K1:13	Jeden koniec połączenia, np. -K1:13
 One end, e.g. -K1:A1	Jeden koniec, np. -K1:A1
 One row per printed label instead of a count	Jeden wiersz na drukowaną etykietę zamiast liczby
 Only a cable duct can be closed or preferred	Tylko kanał kablowy można zamknąć lub oznaczyć jako preferowane
+Only a symbol can be copied under another key, that of a shipped symbol: {}	Pod innym kluczem, kluczem dostarczonego symbolu, można skopiować tylko symbol: {}
 Only devices on these pages (names separated by commas)	Tylko urządzenia na tych stronach (nazwy rozdzielone przecinkami)
 Only doors and windows open	Otwierają się tylko drzwi i okna
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Tylko dla stron tego typu: schematic, cover, report, mounting, overview, graphic lub document
@@ -1012,7 +1013,6 @@ Parameter {} does not go with {}	Parametru {} nie można użyć razem z {}
 Parameters of the prompt	Parametry promptu
 Part lifecycle	Cykl życia artykułu
 Part number of a luminaire for the ceiling	Numer artykułu oprawy sufitowej
-Part number of the accessory	Numer części akcesorium
 Part number of the base	Numer artykułu płyty bazowej
 Part number of the cable	Numer artykułu kabla
 Part number of the carrier (per metre)	Numer artykułu nośnika kabli (na metr)
@@ -1048,7 +1048,6 @@ Places a connection definition point on a wire; the connection takes its number,
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Umieszcza narożnik: spotykają się tam dwa przewody pod kątem prostym, a punkty przyłączenia naprzeciw jego ramion są z nim łączone
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Umieszcza trójnik kierunkowy tam, gdzie spotykają się trzy przewody: wskazuje urządzenie, od którego wychodzą dwa przewody połączenia (źródło), i kolejność ich celów zamiast kolejności na schemacie
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Umieszcza skrzyżowanie kierunkowe tam, gdzie krzyżują się dwa przewody: łączy je, a każdy koniec jego linii jest łączony najpierw na wprost, a potem z jednym poprzecznym ramieniem
-Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Umieszcza artykuł na stronie: symbol jego funkcji głównej z oznaczeniami punktów przyłączeniowych, jako nowe urządzenie z przypisanym artykułem (artykuły projektu i katalog przykładowy)
 Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Umieszcza symbol na stronie jako samodzielną funkcję; place_function rysuje istniejącą jeszcze raz. Bez oznaczenia używane jest następne wolne; styki pomocnicze otrzymują następne wolne numery styków swojego urządzenia
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Umieszcza obudowę (+CAB1), urządzenie (-M1) lub lokalizację maszyny (+M1) w węźle sieci tras
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Umieszcza akcesorium obudowy (wentylator, filtr, dławik kablowy, oświetlenie, uchwyt, szynę PE) na ścianie
@@ -1232,7 +1231,7 @@ Rule libraries of standards and customer rule sets with the limits in effect; en
 Rule number, from 1	Numer reguły, od 1
 Run the check	Uruchom kontrolę
 Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Uruchamia definicję raportu bez zapisywania jej: obiekty jednego rodzaju zachowane przez filtr, posortowane, z kolumną dla każdego formatu
-Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Wykonuje polecenia jedno po drugim jako jedną zmianę: jeden krok cofania, a kontrole, raporty i rysunek są aktualizowane raz na końcu. Gdy polecenie się nie powiedzie, cała partia zostaje cofnięta, a błąd podaje krok (liczony od 0). Krokami mogą być tylko polecenia wtyczek, a nie narzędzia sesji, takie jak undo, save_project czy add_page
+Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Steps are commands of the plugins, add_page and set_project_info (without a logo file), not tools of the session such as undo or save_project	Wykonuje polecenia jedno po drugim jako jedną zmianę: jeden krok cofania, a kontrole, raporty i rysunek są aktualizowane raz na końcu. Gdy polecenie się nie powiedzie, cała partia zostaje cofnięta, a błąd podaje krok (liczony od 0). Krokami są polecenia wtyczek, add_page i set_project_info (bez pliku logo), a nie narzędzia sesji, takie jak undo czy save_project
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	SVG, HTML, PDF, DXF i DWG stron, listy produkcyjne i PLC, pliki wymiany wiązek przewodów i PLC, zabudowa szafy w 3D i słownik tłumaczeń
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Funkcja bezpieczeństwa do dodania lub zastąpienia (według nazwy): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
 Safety functions (ISO 13849-1) with the performance level reached; adds, replaces or removes one	Funkcje bezpieczeństwa (ISO 13849-1) z osiągniętym poziomem zapewnienia bezpieczeństwa; dodaje, zastępuje lub usuwa funkcję
@@ -1447,7 +1446,6 @@ The cable has an overall shield	Kabel ma ekran ogólny
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Symulowane obwody: przyciski, przekaźniki, lampki i silniki z ich napięciami i prądami, scenariusze z oczekiwaniami
 The classes may overlap (no collision)	Klasy mogą się nakładać (brak kolizji)
 The clocks run in the time zone of the longitude of the plot again	Zegary znów chodzą w strefie czasowej długości geograficznej działki
-The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Polecenia w kolejności: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The configuration (JSON)	Konfiguracja (JSON)
 The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punkty przyłączeniowe symbolu {} ({}) nie są punktami żadnej funkcji artykułu {} ({})
 The copies would leave the page	Kopie wyszłyby poza stronę
@@ -1519,6 +1517,8 @@ The standard {} has no {} {}	Norma {} nie ma {} {}
 The standard {} is not in the list of {}: {}	Normy {} nie ma na liście {}: {}
 The standard; empty takes the pin back	Norma; puste cofa przypięcie
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia prosta skrzyżowania: vertical lub horizontal (domyślnie vertical)
+The symbol {} is used by the pages {}: after this change no standard of the project would have it	Symbol {} jest używany przez strony {}: po tej zmianie żadna norma projektu by go nie miała
+The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}	Symbol {} normy {} jest dostarczany z programem: skopiuj go do projektu (copy_symbol_to_project), zmień kopię i skopiuj ją do normy z as = {}
 The text height must be at least 0.5 mm	Wysokość tekstu musi wynosić co najmniej 0,5 mm
 The text typed into each input of the view, by its name, e.g. {\"text\": \"K1\"}	Tekst wpisany w każde pole widoku, według nazwy pola, np. {\"text\": \"K1\"}
 The time of a motion has to be between 0.01 and 3600 s	Czas ruchu musi mieścić się w zakresie od 0,01 do 3600 s

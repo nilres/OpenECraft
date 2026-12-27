@@ -46,14 +46,19 @@ sich daran ausprobieren.
   `project.json`, die Ordner `pages`, `data`, `documents` für eingebettete Dateien,
   `models` und, sobald das Projekt sie nutzt, `library` mit einer Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage, Ebene, Berichtsformular, Regelwerk, Beschriftungsschema und Auswertungsdefinition sowie je eine für die Plotstiltabelle und das Wörterbuch in `library/general/<kind>/`). Danach wird ein Projektordner bei jeder Änderung gespeichert, auch bei Rückgängig und Wiederholen: Es gibt nichts mehr zu speichern, und *Datei › Speichern unter…* schreibt einen neuen Ordner. Dieser Ordner ist ein eigenes Projekt mit neuer Projekt-ID. Ein von Hand (im Dateimanager) kopierter Ordner behält die ID seines Originals: Wird er geöffnet, solange das Original noch dort liegt, wo dieser Rechner es zuletzt geöffnet hat, fragt der Editor, ob die Kopie eine neue Projekt-ID bekommt (*Neue ID vergeben*) oder sie behält (*Behalten*, für eine Kopie, die als dasselbe Projekt weitergeführt werden soll); *Datei › Projektinformationen › Neue Projekt-ID* vergibt später eine. Bei einem verschobenen Ordner wird nicht gefragt, ebenso bei keinem Ordner in einem git-Arbeitsverzeichnis, wo sich eine Kopie nicht von einem Klon unterscheiden lässt. Als Original gilt der Ordner, den dieser Rechner zuerst geöffnet hat. *Projekt
   archivieren…* (`.oecz`) packt den Ordner mit seinen `library`-Dateien in eine Datei zum
-  Versenden. Grenzen: Ein Speichern schreibt mehrere Dateien nacheinander und ist über
-  sie hinweg noch nicht journalisiert, sodass ein Absturz mitten im Speichern eine
-  Mischung aus alten und neuen Dateien hinterlassen kann; halten Sie eine Kopie bereit
+  Versenden. Ein Speichern über einen vorhandenen Ordner ist ein Schritt: Nach einem
+  Absturz oder Stromausfall mittendrin ist der Ordner wie zuvor, oder das nächste Öffnen
+  schließt das Speichern ab. Halten Sie trotzdem eine Kopie bereit
   oder nutzen Sie git. Vor der ersten Änderung eines Tages behält der Ordner eine
   Sicherung seiner Projektdateien, `backup.oecz` (öffnet sich wie jedes Archiv; eine von
   einer anderen Version angelegte bleibt sieben Tage). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Der Editor legt es neben seinem Fenster ab, sodass weder das Öffnen noch eine Änderung darauf wartet: nach den in den Ordner geschriebenen Änderungen höchstens einmal pro Minute und beim Schließen, immer das Projekt, wie die Dateien es enthalten, nie eine noch nicht geschriebene Änderung; auch einen Ordner liest er neben seinem Fenster. Das erste Öffnen nach einem git checkout oder pull oder nach Änderungen, die der Editor nicht abgelegt hat, liest nur die seitdem geänderten Dateien (alle Dateien außer den Seiten, wenn sich eine der anderen Dateien geändert hat) und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung. Ein Ordner, in dem ein git-Merge
   eine Datei mit beiden Fassungen hinterlassen hat, oder eine Datei ohne gültiges JSON wird
-  nicht geöffnet: Die Meldung nennt die Datei und das Datum der Sicherung. Haben sich seit
+  nicht geöffnet: Die Meldung nennt die Datei und das Datum der Sicherung. Lässt sich der
+  Ordner aus dieser Sicherung und dem Verlauf reparieren, listet der Editor danach jede
+  beschädigte Datei und was aus ihr wird; *Projektordner reparieren* kopiert die Dateien,
+  die es ändert, neben den Ordner, repariert sie und öffnet das Projekt, *Abbrechen* ändert
+  nichts. Ein Ordner, den ein anderes Programm geöffnet hat, wird erst repariert, wenn er
+  dort geschlossen ist. Haben sich seit
   dem letzten Schreiben der App Dateien geändert (ein Merge, ein Pull) und haben die
   Projektdaten Fehler, warnt das Öffnen; *Projekte › Prüfung › Projekt prüfen* zeigt und
   repariert sie. Die Web-Version behält ihre einzelne Datei.

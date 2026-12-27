@@ -6,7 +6,7 @@
 use super::{optional, param, Args, Kind, Tool};
 use crate::mcp::resolve;
 use crate::session::Session;
-use openecraft_core::fsys::{self, FileSystem};
+use openecraft_core::fsys;
 use openecraft_core::model::device_ref::key_id;
 use openecraft_core::model::names::{Kind as NameKind, Texts};
 use openecraft_core::model::Project;
@@ -377,7 +377,7 @@ fn fmt(s: &mut Session, a: &Args) -> Result<Value, String> {
         return Ok(json!({ "files": files.len(), "not_canonical": [] }));
     }
     for (_, file, content) in &changed {
-        fsys::Native.write_atomic(file, content).map_err(|e| tr_fmt!("Cannot write {}: {}", fsys::display_path(file), openecraft_i18n::io_error(&e)))?;
+        fsys::write_durable(&fsys::Native, file, content).map_err(|e| tr_fmt!("Cannot write {}: {}", fsys::display_path(file), openecraft_i18n::io_error(&e)))?;
     }
     Ok(json!({ "files": files.len(), "changed": names, "not_typed": untyped }))
 }

@@ -1,15 +1,10 @@
-#![allow(unused_imports)]
 use openecraft_core::symlib::ema::*;
 // uses of the module
 use openecraft_core::symlib::{UserPin, UserSymbol};
 use openecraft_core::geom::{p, P};
 use openecraft_core::symbols::{Anchor, Prim};
-use openecraft_parts::xml::{self, Element};
-use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, BTreeSet};
-use openecraft_core::symlib::ema::connections::Connections;
-use openecraft_core::symlib::ema::placeholder::Placeholder;
-use openecraft_core::symlib::ema::transfer::Transfer;
+use openecraft_parts::xml;
+use std::collections::BTreeMap;
 
 #[test]
 fn vendor_neutral_part_assignment_uses_the_project_symbol() {

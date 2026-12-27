@@ -1,17 +1,12 @@
-#![allow(unused_imports)]
-use std::collections::HashMap;
 use std::rc::Rc;
 use openecraft_core::block_format::*;
 // uses of the module
-use openecraft_core::format_lang::{self, Dialect, Elem, Expr, FormatError, Options, Program, Resolve, ResolveError, Seg, Step, Value};
+use openecraft_core::format_lang::{self, Options, Value};
 use openecraft_core::model::properties::{Binding, FormatDef, ObjectClass, PropDef, PropId};
 use openecraft_core::model::Project;
 use openecraft_core::properties::{self, Object, PropValue};
-use openecraft_core::schema::path::{self, Located, Node};
-use openecraft_core::schema::{self, Schema};
-use openecraft_i18n::tr_fmt;
-use openecraft_query::Fnv;
-use std::cell::{Cell, RefCell};
+use openecraft_core::schema::path;
+use openecraft_core::schema;
 use openecraft_core::model::properties::{DataType, Group, Library};
 use openecraft_core::model::DeviceData;
 use openecraft_core::properties::{define, get, origin, set, Origin};

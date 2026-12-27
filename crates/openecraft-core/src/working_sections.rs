@@ -175,8 +175,10 @@ pub fn limited_report(prj: &Project, an: &Analysis, reports: &[Report], id: Repo
         return Ok(table);
     }
     let rows = table.rows.len().saturating_sub(table.sum_rows);
+    // The connection list has the supply connections behind the others.
+    let supply = if kind == Some(ReportKind::ConnectionList) { crate::netlist::supply_connections(prj, &an.netlist, &an.open, &an.connections) } else { Vec::new() };
     let keep = match kind {
-        Some(ReportKind::ConnectionList) if rows == an.connections.len() => an.connections.iter().map(|c| Some(members.has_connection(prj, c))).collect(),
+        Some(ReportKind::ConnectionList) if rows == an.connections.len() + supply.len() => an.connections.iter().chain(&supply).map(|c| Some(members.has_connection(prj, c))).collect(),
         // Their rows lead to an end of the cable, or nowhere: the cable is in the first column.
         Some(ReportKind::CableOverview | ReportKind::CableDiagram | ReportKind::CableConnections | ReportKind::CableSizing) => {
             table.rows[..rows].iter().map(|r| (!matches!(members, Members::Devices(_))).then(|| members.has_cable(prj, &r[0]))).collect()

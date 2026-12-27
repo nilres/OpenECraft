@@ -1,21 +1,9 @@
-#![allow(unused_imports)]
 use openecraft_core::routing3d::controls::*;
 // uses of the module
-use openecraft_core::routing3d::grid::{self, Request, Space, Way, PASSED};
-
-use openecraft_core::routing3d::{Routing, RouteKind, RoutingRules};
-
-use openecraft_core::model::routing3d::{ControlPoint, RouteControl};
-
+use openecraft_core::routing3d::grid;
+use openecraft_core::routing3d::RouteKind;
 use openecraft_core::model::Project;
-
-use openecraft_core::panel;
-
-use openecraft_core::parts::vec3::{add, dist, scale, sub, V3};
-
-use openecraft_i18n::tr_fmt;
-
-use std::collections::HashMap;
+use openecraft_core::parts::vec3::{dist, V3};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::issue::Severity;
 use openecraft_core::sample::demo_project;

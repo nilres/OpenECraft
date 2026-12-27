@@ -1,9 +1,6 @@
-#![allow(unused_imports)]
 use openecraft_core::model::released::*;
 // uses of the module
 use openecraft_core::model::Project;
-use openecraft_i18n::tr_fmt;
-use std::cell::RefCell;
 use openecraft_core::model::subproject::Child;
 use openecraft_core::sample::demo_project;
 

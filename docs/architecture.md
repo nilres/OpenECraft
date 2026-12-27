@@ -313,8 +313,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    files; it saves every committed change, only the files that changed, and packs the
    folder as an `.oecz` archive of version 16, versions 1 to 15 still read; the files of
    a commit take their places as one step of the save journal `store/fold`
-   (`.save/fold.json`, flushed before the renames, finished by the next open; a full save
-   is not journaled across files yet, unlike the split project's `.oecp-save`);
+   (`.save/fold.json`, flushed before the renames, finished by the next open), as do those of a
+   full save over a folder; only a new folder gets its files one by one, the manifest last;
    there is no database store: the files are the project, ADR 0015; `store/journal` is the
    writer of the operation journal, roadmap 3.26: a thread appends every transaction as a
    line of `engine::journal` to `journal/<client>-<date>-<session>.jsonl`, with its own
@@ -711,12 +711,12 @@ there each scenario runs a twelfth of these frames and its times are checked by 
 of ten frames. The drag zooms in until a grid step is 16 points (as a user would on a page fitted to the window), and
 its session part is the commit of finished edits and the refresh, the release included. Per frame it takes the
 processor time of the canvas (median and 95th percentile), the bytes the glow painter would upload (vertices, indices, texture updates), its draw calls (the
-tessellated meshes) and the rebuilds of the font atlas; with `OEC_GPU_PAGES=1` it measures the retained scene (below)
-instead, whose bytes, draw calls and texts laid out it takes from `SceneStats`. The target is 16 ms per frame (60 fps) and no geometry
-uploaded while panning; the limits are the first measurements on a desktop about × 2 for the 1,000 pages, which CI enforces on every push on
-slower runners, and × 1.5 for the big page (seconds per frame: a thousand times the target until the retained scene
-lands); the 5,000 pages take the canvas limits of the 1,000 until the nightly run measures them. They are lowered as
-the retained scene lands. The time of the graphics card is not measured: runners have none; the frame statistics of
+tessellated meshes) and the rebuilds of the font atlas. It draws the page from the retained scene (below), as the
+editor does, whose bytes, draw calls and texts laid out it takes from `SceneStats`; `OEC_GPU_PAGES=0` measures the
+painter. A fifth scenario turns through 120 pages and back and prints the memory of the pages kept. The target is 16 ms per frame (60 fps) and no geometry
+uploaded while panning; the limits are a few times what a desktop measured with the retained scene, for the slower
+runners of CI, except those of the drag, which records the page in every frame and keeps the limits of the painter.
+The time of the graphics card is not measured: runners have none; the frame statistics of
 the editor (`frame_stats`) are to show it, from timer queries, for a run by hand (a later step of 1.4). The `bench`
 job of CI runs the 1,000-page page, `bench.yml` all three nightly. The picture tests of the same plan draw pages
 through `Editor::ui` and egui's tessellation into a processor rasteriser (`crates/openecraft-canvas/src/raster.rs`,
@@ -727,7 +727,7 @@ cargo's target folder (`CARGO_TARGET_DIR` when set). The sweep over every scale,
 examples takes many minutes in a debug build: it is `#[ignore]`d and runs nightly in release in `bench.yml`
 (`cargo test -p openecraft-canvas --release -- --ignored every_page_draws_the_same_twice`), which keeps its pictures
 as an artifact when it fails. The retained scene (`crates/openecraft-canvas/src/scene2d.rs`, drawn by the editor
-only with `OEC_GPU_PAGES=1`) records a page through `Draw` into chunks, one per item (`Draw::item`, `Draw::begin_symbol`) and one per run of
+while *Settings › Appearance › Graphics card* is on and the card can) records a page through `Draw` into chunks, one per item (`Draw::item`, `Draw::begin_symbol`) and one per run of
 the page between them, each with the hash of its calls and its geometry in page millimetres; recording the page again
 tessellates only the chunks whose hash changed. Reference drawings tell the size of each item (`Draw::detail`), which
 the scene drops under half a pixel as `Draw::view` does for the painter. `Scene::expand` is the twin of the vertex
@@ -741,7 +741,15 @@ Pictures still go to the painter. `scene2d/gpu.rs` draws a scene with OpenGL 3 o
 buffer of the page (a changed chunk rewritten in place when it fits, otherwise appended, compacted when a quarter is
 unused), contiguous ranges as one draw call, the view and the palette as uniforms, so a pan sends no geometry
 but texts seen for the first time (`SceneStats`). The editor (`Editor::gpu_pages`) draws the pictures between the ranges with the painter,
-and the whole page with the painter again once the renderer failed. It records the page only when something the
+and the whole page with the painter when the setting (`shell.gpu_3d`, which governs the 3D views too) is off or the
+renderer failed. The program is built and the buffers are filled while the UI runs (`PageGpu::prepare`), before
+anything of the page is drawn, so that a shader or a buffer the card refuses leaves the same frame to the painter (an error of
+the draw call itself comes too late for that: the page is the painter's from the next frame on); the
+renderer then stays off until the next start, for every editor of the window (they share one `PageGpu`), with one line
+in the log. `OEC_GPU_PAGES` (1 or 0) overrides the setting for the pages, for tests. The scenes of the pages shown
+before are kept with their buffers, those shown last first, up to 64 MB per editor beside the page shown (16 MB in the
+browser, `openecraft_ui::io::KEPT_PAGES_BYTES`; memory and card together), so that turning back to a page records and
+sends nothing. The editor records the page only when something the
 drawing reads changed (`scene2d/state.rs`): the project or the device index, by the numbers the front end gives before
 every frame (`Editor::shown_state` from `Session::shown_state`; without them, and in a frame that writes the project,
 the page is recorded), the analysis, the page, whether its drawing is loaded, the table of a report page, the
@@ -775,12 +783,13 @@ sizes are only reported). The `bench` job of CI (`.github/workflows/ci.yml`) run
 measures the files of the same project on disk: today's split format, a prototype of the line format and kind blocks
 of 1, 16, 64 and 256 records, each saved, opened, saved after a macro and, with git on the path, committed, packed
 (`git gc`), cloned and its `git status` taken. It writes up to 70,000 files per form into the temporary folder, or into
-`OEC_STORAGE_DIR` (a network share), removes them afterwards and takes over an hour at all three sizes; it only
-prints and has no limits, and CI does not run it. Results and what follows from them:
+`OEC_STORAGE_DIR` (a network share), removes them afterwards and takes over an hour at all three sizes; this part
+only prints and has no limits, and CI does not run the benchmark. Results and what follows from them:
 [storage.md](architecture/storage.md#the-line-format-and-kind-blocks-plan-325-pr-6). It also saves a project folder
 one edit at a time, as before the operation journal (the whole project compared) and with it (a line per transaction,
-its flush and the fold): [storage.md](architecture/storage.md#the-operation-journal-plan-326-pr-6). The word `journal`
-runs only that part (about a minute at 500 pages on an idle machine), `forms` only the forms.
+its flush and the fold): [storage.md](architecture/storage.md#the-operation-journal-plan-326-pr-6). That part ends
+with an error when the fold, the save or the copy on the window's thread is over its limit. The word `journal`
+runs only that part (a few minutes at all three sizes), `forms` only the forms.
 
 ## Decisions
 

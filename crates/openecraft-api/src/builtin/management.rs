@@ -370,11 +370,7 @@ fn scheme_json(prj: &Project, scheme: &ComparisonScheme) -> Value {
 }
 
 fn comparison_schemes(prj: &Project) -> Value {
-    let mut schemes: Vec<Value> = prj.resolved_items(comparison::KIND, |s| s.comparison_scheme).into_iter().map(|s| scheme_json(prj, s)).collect();
-    if prj.library_comparison_scheme(comparison::STANDARD).is_none() {
-        schemes.insert(0, scheme_json(prj, &ComparisonScheme::standard()));
-    }
-    json!({ "schemes": schemes })
+    json!({ "schemes": matching::schemes(prj).iter().map(|s| scheme_json(prj, s)).collect::<Vec<_>>() })
 }
 
 fn set_comparison_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {

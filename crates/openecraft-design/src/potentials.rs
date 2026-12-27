@@ -135,8 +135,11 @@ pub fn color_code_uses(prj: &Project, code: &str) -> usize {
 /// `page` only when given.
 pub fn wire_colors(prj: &Project, nl: &Netlist, open: &Netlist, page: Option<usize>) -> HashMap<u64, String> {
     let mut passed = HashMap::new();
-    let shown = |n: &&Net| page.map_or(!n.wires.is_empty(), |page| n.wires.iter().any(|w| w.0 == page));
-    open.nets.iter().filter(shown).flat_map(|net| values_on(prj, nl, net, page, &mut passed)).filter(|(_, p)| !p.color.is_empty()).map(|(id, p)| (id, p.color)).collect()
+    let values: Vec<_> = match page {
+        Some(page) => open.runs_on(page).flat_map(|(net, runs)| values_on(prj, nl, open, (net, runs), page, &mut passed)).collect(),
+        None => open.nets.iter().filter(|n| !n.wires.is_empty()).flat_map(|net| net_values(prj, nl, net, &mut passed)).collect(),
+    };
+    values.into_iter().filter(|(_, p)| !p.color.is_empty()).map(|(id, p)| (id, p.color)).collect()
 }
 
 /// The colour and cross-section of every wire of the connection `net` (an `open` net), the one
@@ -146,11 +149,22 @@ pub fn wire_colors(prj: &Project, nl: &Netlist, open: &Netlist, page: Option<usi
 /// what is set on another wire of its run ([`runs`]), else the class of one; the potential;
 /// the project default. `passed` keeps the passed potentials looked up.
 pub fn net_values(prj: &Project, nl: &Netlist, net: &Net, passed: &mut HashMap<usize, Option<String>>) -> Vec<(u64, WireProps)> {
-    values_on(prj, nl, net, None, passed)
+    values_of(prj, nl, net, None, passed)
 }
 
-/// [`net_values`] of the wires on the page `page` only when given: a potential has wires on every page.
-fn values_on(prj: &Project, nl: &Netlist, net: &Net, page: Option<usize>, passed: &mut HashMap<usize, Option<String>>) -> Vec<(u64, WireProps)> {
+/// [`net_values`] of the wires on the page `page` only: a potential has wires on every page. While no wire of its
+/// pages (`runs`, [`Netlist::runs_on`]) sets a value, its colour comes from the potential and the project, and only the
+/// wires shown are read.
+fn values_on(prj: &Project, nl: &Netlist, open: &Netlist, (net, runs): (&Net, &[(usize, std::ops::Range<usize>)]), page: usize, passed: &mut HashMap<usize, Option<String>>) -> Vec<(u64, WireProps)> {
+    if runs.iter().any(|(page, _)| open.may_set_values(prj, *page)) {
+        return values_of(prj, nl, net, Some(page), passed);
+    }
+    let shown: Vec<(usize, u64)> = runs.iter().filter(|(on, _)| *on == page).flat_map(|(_, at)| net.wires[at.clone()].iter().copied()).collect();
+    let base = connection_props(prj, nl, net, &[], passed);
+    crate::wirenum::found(prj, &shown).map(|w| (w.id, own_props(prj, w, &row_core(prj, net, w), base.clone()))).collect()
+}
+
+fn values_of(prj: &Project, nl: &Netlist, net: &Net, page: Option<usize>, passed: &mut HashMap<usize, Option<String>>) -> Vec<(u64, WireProps)> {
     let all = crate::wirenum::wires_of(prj, net);
     let runs = all.iter().any(|w| sets_values(w)).then(|| runs(prj, net));
     let mut out = Vec::new();
@@ -451,7 +465,7 @@ pub fn props_of_wire(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64) -> 
 /// The wire gives its run values: a colour, a cross-section or a connection class. A
 /// connection with such a wire is split into its runs ([`runs`]).
 pub fn sets_values(w: &Wire) -> bool {
-    !w.color.is_empty() || !w.cross_section.is_empty() || !w.class.is_empty()
+    w.sets_values()
 }
 
 /// The wires of a connection (`open` net) split into runs, the wires a colour or a
@@ -628,9 +642,17 @@ pub fn short_between<'a>(prj: &Project, net: &'a Net) -> Option<(&'a str, &'a st
 /// The potentials a net with a short circuit joins, `+24V / 0V`: its potential symbols and the
 /// interruption points at another voltage. None without a short circuit.
 pub fn short_name(prj: &Project, net: &Net) -> Option<String> {
+    let names = short_names(prj, net);
+    (!names.is_empty()).then(|| names.join(" / "))
+}
+
+/// The names of [`short_name`] one by one; empty without a short circuit.
+pub fn short_names<'a>(prj: &Project, net: &'a Net) -> Vec<&'a str> {
     let pairs = conflicts(prj, net);
-    let shown = |(i, l): (usize, &'_ (String, bool))| (l.1 || pairs.iter().any(|&(a, b)| a == i || b == i)).then(|| l.0.clone());
-    (!pairs.is_empty()).then(|| net.labels.iter().enumerate().filter_map(shown).collect::<Vec<_>>().join(" / "))
+    if pairs.is_empty() {
+        return Vec::new();
+    }
+    net.labels.iter().enumerate().filter(|(i, l)| l.1 || pairs.iter().any(|(a, b)| a == i || b == i)).map(|(_, l)| l.0.as_str()).collect()
 }
 
 /// Two potential symbols on a common net without a short circuit that are often joined by mistake: N with PE or with the

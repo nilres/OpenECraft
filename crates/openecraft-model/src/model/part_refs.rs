@@ -109,7 +109,8 @@ fn attach<'a>(rows: &mut [PartRef], parts: &dyn Fn(&str) -> Option<&'a Part>) {
     for i in loose {
         let r = &mut rows[i];
         let fits = |number: &str| {
-            parts(&r.number).is_some_and(|a| a.fits.iter().any(|f| f == number)) || parts(number).is_some_and(|p| p.accessories.contains(&r.number))
+            let listed = |p: &Part| p.accessories.iter().any(|n| *n == r.number || parts(n).is_some_and(|l| l.is_accessory_list() && l.components.iter().any(|c| c.number == r.number)));
+            parts(&r.number).is_some_and(|a| a.fits.iter().any(|f| f == number)) || parts(number).is_some_and(listed)
         };
         match holders.iter().find(|(_, n)| fits(n)).or(holders.first()) {
             Some((id, _)) => r.accessory_of = *id,

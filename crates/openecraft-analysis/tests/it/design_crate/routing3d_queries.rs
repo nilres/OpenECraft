@@ -1,12 +1,10 @@
-#![allow(unused_imports)]
 use openecraft_core::routing3d::queries::*;
 // uses of the module
-use openecraft_core::routing3d::{Job, Routing, RoutedItem, RouteKind, ROUTING_THREADS};
+use openecraft_core::routing3d::{Job, Routing, ROUTING_THREADS};
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, RoutedWire};
-use openecraft_query::{Db, Durability, Error, Query};
-use std::cell::Cell;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use openecraft_query::{Db, Error, Query};
+use std::collections::{BTreeMap, BTreeSet};
 use openecraft_core::netlist::{Connection, NetQueries, Netlist};
 use openecraft_core::sample::EXAMPLES;
 

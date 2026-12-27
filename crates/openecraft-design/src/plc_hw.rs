@@ -6,7 +6,7 @@
 pub use crate::devdesc::{BusKind, DescPort, DeviceDescription, ModuleKind};
 use crate::model::*;
 use crate::issue::{Issue, Severity};
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr_const, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 pub use crate::model::plc_hw::{Address, AddressArea, AreaSpace, BusConnection, CardPoint, BusPort, BusSystem, Configuration, Hardware, PointGroup, PortRef, Rack, Scheme, Station, StationKind, Subdevice, signal_functions, MAX_DRIVES, MAX_SUBDEVICES};
 
@@ -819,6 +819,66 @@ pub fn rack_cards(prj: &Project, rack: u64) -> Vec<String> {
         (a.sort_key.is_empty(), &a.sort_key, slot(a)).cmp(&(b.sort_key.is_empty(), &b.sort_key, slot(b))).then_with(|| natural_cmp(ta, tb))
     });
     v.into_iter().map(|(t, _)| t.clone()).collect()
+}
+
+/// A PLC device (E-10-004): a PLC box of the schematic, a card configured already or a device with a PLC
+/// part (one with a device description or with functions of PLC points), placed or not. Asked for the selected
+/// device in every frame: only the symbols with its tag are looked up.
+pub fn is_plc_device(prj: &Project, tag: &str) -> bool {
+    use crate::parts::FnKind;
+    if tag.is_empty() {
+        return false;
+    }
+    if prj.plc_cards.get(tag).is_some() || description_of(prj, tag).is_some() {
+        return true;
+    }
+    let symbols = prj.symbol_table();
+    if prj.pages.iter().flat_map(|p| p.symbols.iter()).any(|s| s.tag == tag && crate::plc::is_plc(&symbols, s)) {
+        return true;
+    }
+    let functions = crate::parts::available_functions(prj, None, tag);
+    functions.iter().any(|t| matches!(t.kind, FnKind::PlcInput | FnKind::PlcOutput | FnKind::PlcAnalogInput | FnKind::PlcAnalogOutput))
+}
+
+/// A row of the rack table (E-10-083): a card of a rack, in the order of [`rack_cards`].
+#[derive(Clone, Debug, PartialEq)]
+pub struct RackRow {
+    pub card: String,
+    /// The slot: its position in the rack.
+    pub slot: String,
+    /// The order number of its device description, else the name of the description.
+    pub type_designation: String,
+    /// The card name (`PlcCard::description`).
+    pub name: String,
+    /// The roles of its structure data, untranslated: `tr` where they are shown.
+    pub roles: Vec<&'static str>,
+}
+
+/// The rows of the table of the rack of ID `rack`.
+pub fn rack_rows(prj: &Project, rack: u64) -> Vec<RackRow> {
+    rack_cards(prj, rack)
+        .into_iter()
+        .map(|card| {
+            let c = &prj.plc_cards[card.as_str()];
+            let type_designation = description_of(prj, &card).map(|d| if d.order_number.is_empty() { d.name } else { d.order_number }).unwrap_or_default();
+            RackRow { slot: c.slot.clone(), type_designation, name: c.description.clone(), roles: roles(c), card }
+        })
+        .collect()
+}
+
+/// The roles of the structure data of a card (E-10-109), untranslated.
+pub fn roles(c: &PlcCard) -> Vec<&'static str> {
+    [
+        (c.cpu, tr_const!("CPU")),
+        (c.bus_coupler, tr_const!("Bus coupler")),
+        (c.power_supply, tr_const!("Power supply")),
+        (c.bus_distributor, tr_const!("Bus distributor")),
+        (c.on_head, tr_const!("On the head station")),
+    ]
+    .into_iter()
+    .filter(|(on, _)| *on)
+    .map(|(_, t)| t)
+    .collect()
 }
 
 /// Puts `card` before `before` in the table of its rack (None: at the end); only sort keys change.

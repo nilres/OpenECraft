@@ -2702,6 +2702,9 @@ pub struct StripData {
     /// of the strip carry one number (`wirenum::units`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub same_number: bool,
+    /// The lower side of the terminals is the external one in the reports instead of the upper side.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub external_below: bool,
 }
 
 /// Rank of designation `label` in the manual order `order` of a strip or a plug: a listed
@@ -4230,9 +4233,9 @@ impl Project {
     }
 
     /// The pages to look at for the symbols of the device `only`, of every device without one
-    /// ([`crate::properties::device_pages`]).
-    pub(crate) fn device_pages(&self, only: Option<&str>) -> Vec<usize> {
-        crate::properties::device_pages(self, only)
+    /// ([`crate::properties::device_pages`]); the pages `on`, when given.
+    pub(crate) fn device_pages(&self, only: Option<&str>, on: Option<&[usize]>) -> Vec<usize> {
+        on.map_or_else(|| crate::properties::device_pages(self, only), <[usize]>::to_vec)
     }
 
     /// A new id of this working copy's client. The counter of client 0 starts at 1 (id 0

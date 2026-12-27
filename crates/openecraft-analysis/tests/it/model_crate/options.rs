@@ -1,10 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::options::*;
 // uses of the module
-use openecraft_i18n::{tr, tr_fmt};
 use openecraft_core::model::*;
 use std::collections::BTreeSet;
-use openecraft_core::model::options::{Item, ModelOption, ModelOptions, Parked};
+use openecraft_core::model::options::{Item, ModelOptions, Parked};
 use openecraft_core::config::ConfigOption;
 use openecraft_core::index::Index;
 use openecraft_core::sample::demo_project;

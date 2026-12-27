@@ -43,7 +43,8 @@ impl Plugin for PanelChecks {
         reg.check("panel_layout", tr_const!("Panel layout checks"), |prj, _| Ok(layout_issues(prj)))
             .check_reads(LAYOUT_READS, |rd| Ok(layout_issues(&rd.view(LAYOUT_READS))))
             .check_trade("mechanical")
-            .check_stored();
+            .check_stored()
+            .explain(tr_const!("The layout of an enclosure cannot be built or operated as drawn: items collide or lie outside the mounting area, a clearance for mounting, ventilation or EMC is too small, or a height or temperature is out of its limits. Fix: move the items named apart or into the mounting area, choose a larger enclosure, or correct the size and clearances of the part."));
         reg.check("layout_constraints", tr_const!("Constraints of the panel layout"), |prj, _| Ok(panel::constraints::problems(prj)))
             .check_reads(CONSTRAINT_READS, |rd| Ok(panel::constraints::problems(&rd.view(CONSTRAINT_READS))))
             .check_trade("mechanical")

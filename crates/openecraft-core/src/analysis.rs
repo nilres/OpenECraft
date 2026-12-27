@@ -15,7 +15,10 @@ use crate::table::Table;
 pub use queries::PanelQueries;
 use openecraft_i18n::tr;
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, OnceLock};
+
+/// A wire, its cable and its core.
+type OwnCore = (u64, String, String);
 
 /// Everything derived from the project that is expensive enough to cache. The report
 /// tables are generated when they are first asked for ([`Analysis::report`]).
@@ -40,6 +43,9 @@ pub struct Analysis {
     /// Point-to-point connections: the same `Arc` from analysis to analysis of one [`QueryDb`] while they stay
     /// equal.
     pub connections: Arc<Vec<Connection>>,
+    /// The cable and core of the wires of each page as the connections read them, read out of them at the first
+    /// page drawn ([`Analysis::wire_cores`]); it goes with the analysis.
+    cores: OnceLock<HashMap<usize, Vec<OwnCore>>>,
     /// The wires at each connection point, for the termination of their ends (twin
     /// ferrules).
     pub ends: crate::production::Ends,
@@ -286,6 +292,7 @@ impl Analysis {
             wiring,
             open_wires,
             changes,
+            cores: OnceLock::new(),
             ends: panels.ends(prj, &conns),
             connections: conns,
             duct_fill: fill,
@@ -316,6 +323,7 @@ impl Analysis {
             open_wires: self.open_wires.clone(),
             changes,
             connections: self.connections.clone(),
+            cores: OnceLock::new(),
             ends: self.ends.clone(),
             duct_fill: self.duct_fill.clone(),
             weights: self.weights.clone(),
@@ -329,6 +337,19 @@ impl Analysis {
             layout: Mutex::default(),
             sent: Default::default(),
         }
+    }
+
+    /// The cable and core of the wires of the page of index `page` ([`crate::netlist::wire_cores_on_page`]); the
+    /// connections are walked once for all pages.
+    pub fn wire_cores(&self, page: usize) -> crate::netlist::WireCores<'_> {
+        let cores = self.cores.get_or_init(|| {
+            let mut on: HashMap<usize, Vec<OwnCore>> = HashMap::new();
+            for ((page, wire), (cable, core)) in crate::netlist::wire_cores(&self.connections) {
+                on.entry(page).or_default().push((wire, cable.into(), core.into()));
+            }
+            on
+        });
+        cores.get(&page).into_iter().flatten().map(|(wire, cable, core)| ((page, *wire), (cable.as_str(), core.as_str()))).collect()
     }
 
     /// The reports the tables come from.

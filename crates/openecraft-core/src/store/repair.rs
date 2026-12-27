@@ -49,6 +49,9 @@ pub struct Repaired {
     /// Whether the repaired file is the one this app wrote last, by the record of the hashes:
     /// `false` when changes after the backup are missing; none when that is not recorded.
     pub as_saved: Option<bool>,
+    /// The file holds both sides of a merge conflict: the repaired one has the changes of this
+    /// side alone, those of the other are only in the copy of the file as it was.
+    pub half_merged: bool,
 }
 
 /// What a repair of a folder will do ([`plan`]).
@@ -187,7 +190,8 @@ pub(crate) fn plan_in(fs: &Fs, manifest: &Path) -> Result<Plan, String> {
             None => repaired.remove(&rel),
         };
         let as_saved = content.map_or(Some(false), |content| as_recorded(recorded.as_ref(), &rel, content));
-        done.push(Repaired { file: rel, damage, source, as_saved });
+        let half_merged = files.get(&rel).is_some_and(|content| storage::conflict_line(content).is_some());
+        done.push(Repaired { file: rel, damage, source, as_saved, half_merged });
     }
     // What the repaired files bring with them: records too large for their group file and the snapshots of the revisions.
     let beside = |rel: &String| storage::group_of_alone(rel).is_some_and(|group| done.iter().any(|d| d.file == group)) || rel.starts_with(snapshots::DIR) && done.iter().any(|d| d.file == "data/revisions.json");
@@ -205,14 +209,14 @@ pub(crate) fn plan_in(fs: &Fs, manifest: &Path) -> Result<Plan, String> {
     for (rel, page) in drawings {
         repaired.remove(&rel);
         done.retain(|d| d.file != rel);
-        done.push(Repaired { file: rel, damage: tr_fmt!("The page {} of this drawing is lost: the drawing is kept beside the folder", page), source: Source::Lost, as_saved: Some(false) });
+        done.push(Repaired { file: rel, damage: tr_fmt!("The page {} of this drawing is lost: the drawing is kept beside the folder", page), source: Source::Lost, as_saved: Some(false), half_merged: false });
     }
     // The embedded files the project names, by their content. The snapshots of the revisions keep their own.
     let named: BTreeSet<String> = repaired.iter().filter(|(rel, _)| rel.ends_with(".json") && !rel.starts_with(snapshots::DIR)).flat_map(|(_, content)| storage::named_embedded(content)).map(|path| disk_name(&path)).collect();
     for rel in named.into_iter().filter(|rel| !repaired.contains_key(rel)).collect::<Vec<_>>() {
         let content = recovered(&rel);
         let source = if content.is_some() { Source::Backup } else { Source::Lost };
-        done.push(Repaired { damage: storage::missing_file(&rel), source, as_saved: Some(content.is_some()), file: rel.clone() });
+        done.push(Repaired { damage: storage::missing_file(&rel), source, as_saved: Some(content.is_some()), half_merged: false, file: rel.clone() });
         if let Some(content) = content {
             repaired.insert(rel, content.clone());
         }
@@ -290,9 +294,9 @@ impl Plan {
             let [hashes, blake3] = [&recorded.hashes, &recorded.blake3].map(|by_path| by_path.iter().map(|(rel, hash)| (rel.as_str(), hash.as_str())).collect());
             writes.push((integrity::HASHES.to_string(), integrity::hashes_json(hashes, blake3).into_bytes()));
         }
-        fold::apply(fs, dir, &writes, &self.removes, &fold::Retry::default()).map_err(|stopped| stopped.error)?;
+        fold::apply(fs, dir, &writes, &self.removes, &fold::Retry::default()).map_err(|stopped| with_copies(stopped.error, &kept))?;
         layout::forget_record(&self.fs, &self.manifest);
-        ProjectFolder::open_in(&self.fs, &self.manifest)?.peek()?;
+        ProjectFolder::open_in(&self.fs, &self.manifest).and_then(|folder| folder.peek()).map_err(|e| with_copies(e, &kept))?;
         Ok(kept)
     }
 
@@ -321,6 +325,11 @@ impl Plan {
         }
         Ok(kept)
     }
+}
+
+/// The error `e` of a repair that had kept the files as they were in `kept`: files of the folder may have changed.
+fn with_copies(e: String, kept: &Path) -> String {
+    coded(kind_of(&e), tr_fmt!("{} (the files as they were: {})", e, fsys::display_path(kept)))
 }
 
 /// The folder of the backup in memory; what the process knows of it goes with it.

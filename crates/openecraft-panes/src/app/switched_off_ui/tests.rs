@@ -56,7 +56,7 @@ fn the_view_of_a_switched_off_page_holds_it_alone_and_goes_with_it() {
     assert_eq!((view.page().id, view.prj.pages.len()), (3, 1));
     assert!(view.analysis.routes_pending, "the 3D routing is not searched for it");
     let ctx = egui::Context::default();
-    ctx.run_ui(egui::RawInput::default(), |ui| view.ui(ui, true)).drop_without_applying_deltas();
+    ctx.run_ui(egui::RawInput::default(), |ui| view.ui(ui, true, &Editor::default())).drop_without_applying_deltas();
     assert!(prj == before);
     options::set_active(&mut prj, "Heating", true).unwrap();
     assert!(view.follow(&prj, 2, false), "not while an edit is open");

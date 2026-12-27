@@ -211,7 +211,7 @@ fn read(path: &Path) -> Result<Vec<u8>, String> {
 }
 
 pub(super) fn write(path: &Path, bytes: &[u8]) -> Result<(), String> {
-    std::fs::write(path, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))
+    openecraft_core::fsys::save_file(path, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))
 }
 
 /// Project files of a folder and its subfolders.
@@ -321,8 +321,8 @@ fn batch_project_properties(s: &mut Session, a: &Args) -> Result<Value, String> 
 /// A step of `run_script`: the tool or command and its parameters.
 type Step = (String, Map<String, Value>);
 
-/// The steps of `run_script` from `steps` or the file `script`, checked before any project is opened.
-fn script_steps(s: &Session, a: &Args) -> Result<Vec<Step>, String> {
+/// The steps given as `steps` or in the file `script`; exactly one of them.
+pub(super) fn listed_steps(a: &Args) -> Result<Vec<Value>, String> {
     // Empty values, as MCP clients send for those not given, are none.
     let steps = a.value("steps").filter(|v| !v.is_null() && v.as_array().is_none_or(|l| !l.is_empty()));
     let script = a.str("script").map(str::trim).filter(|p| !p.is_empty());
@@ -340,6 +340,12 @@ fn script_steps(s: &Session, a: &Args) -> Result<Vec<Step>, String> {
         _ => return Err(tr("Pass either steps or a script").into()),
     };
     let Value::Array(list) = listed else { return Err(tr("The steps are a list: [{\"command\": …, \"args\": {…}}, …]").into()) };
+    Ok(list)
+}
+
+/// The steps of `run_script` from `steps` or the file `script`, checked before any project is opened.
+fn script_steps(s: &Session, a: &Args) -> Result<Vec<Step>, String> {
+    let list = listed_steps(a)?;
     let mut out = Vec::new();
     for (i, step) in list.iter().enumerate() {
         let name = step.get("command").and_then(Value::as_str).unwrap_or_default();
@@ -471,6 +477,8 @@ fn run_on_project(run: &mut Session, file: &Path, steps: &[Step], upgrade: bool)
     let (mut step, mut opened) = (Value::Null, None);
     let mut ran = || -> Result<(), String> {
         run.open_as(&file.display().to_string(), if upgrade { Upgrade::Agreed } else { Upgrade::Convert })?;
+        // What opening found, before the first step clears it.
+        log.extend(run.take_warnings());
         // A dry run tells what the steps would change.
         if run.dry_run {
             opened = Some(run.project()?.clone());

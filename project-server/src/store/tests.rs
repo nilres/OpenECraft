@@ -284,6 +284,272 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The files below `dir` with their content.
+fn all_files(dir: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
+    let mut found = BTreeMap::new();
+    for entry in std::fs::read_dir(dir).unwrap() {
+        let path = entry.unwrap().path();
+        if path.is_dir() {
+            found.extend(all_files(&path));
+        } else {
+            found.insert(path.clone(), std::fs::read(&path).unwrap());
+        }
+    }
+    found
+}
+
+#[test]
+fn a_damaged_project_is_skipped_with_its_files_as_they_are_and_the_others_are_served() {
+    let dir = temp_dir("damaged");
+    let mut store = Store::open(&dir).unwrap();
+    for name in ["Good", "Index", "Page", "State", "Lost"] {
+        let mut prj = Project::default();
+        let id = prj.new_id();
+        prj.pages.push(openecraft_core::model::Page::new(id, "1", "One", openecraft_core::model::PageKind::Schematic));
+        store.create(name, prj, "anna", 100, None).unwrap();
+    }
+    let mut folders = store.folders().clone();
+    folders.create("Secret").unwrap();
+    folders.place("State", "Secret").unwrap();
+    store.set_folders(folders).unwrap();
+    std::fs::write(index(&dir, "Index"), "{\"project\"").unwrap();
+    let page = std::fs::read_dir(dir.join("Page/pages")).unwrap().next().unwrap().unwrap().path();
+    std::fs::write(page, "half").unwrap();
+    std::fs::write(state_file(&dir, "State"), "").unwrap();
+    std::fs::remove_file(index(&dir, "Lost")).unwrap();
+    std::fs::write(dir.join("Legacy.oec"), "{\"pages\": [").unwrap();
+    let before = all_files(&dir);
+
+    let mut store = Store::open(&dir).unwrap();
+    assert_eq!(store.projects.keys().collect::<Vec<_>>(), ["Good"]);
+    assert_eq!(store.skipped().keys().collect::<Vec<_>>(), ["Index", "Legacy", "Lost", "Page", "State"]);
+    assert!(store.skipped().values().all(|why| !why.is_empty()));
+    // A skipped project keeps its folder, its name and its files, also from a new project of its name.
+    assert_eq!(store.folders().of("State"), "Secret");
+    for name in store.skipped().keys().cloned().collect::<Vec<_>>() {
+        assert_eq!(store.taken(&name.to_lowercase()), Some(name.as_str()));
+        assert_eq!(store.create(&name, Project::default(), "ben", 200, None).unwrap_err().kind(), io::ErrorKind::AlreadyExists);
+    }
+    assert!(all_files(&dir) == before, "the files are as they were");
+    // The others go on as before.
+    let changed = Project { info: openecraft_core::model::ProjectInfo { name: "New".into(), ..Default::default() }, ..Default::default() };
+    assert_eq!(store.save("Good", changed, "anna", 300).unwrap(), 2);
+    // Repaired, it is served again.
+    std::fs::remove_file(state_file(&dir, "State")).unwrap();
+    assert!(Store::open(&dir).unwrap().get("State").is_some());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn damaged_folders_are_not_written_over_and_the_projects_are_served() {
+    let dir = temp_dir("damaged-folders");
+    Store::open(&dir).unwrap().create("Plant", Project::default(), "anna", 100, None).unwrap();
+    let damaged = "{\"projects\": {\"Plant\": \"Customers\"";
+    std::fs::write(dir.join(tree::FILE), damaged).unwrap();
+    let mut store = Store::open(&dir).unwrap();
+    assert!(store.get("Plant").is_some() && store.folders().list().is_empty());
+    let mut folders = Folders::default();
+    folders.create("New").unwrap();
+    let err = store.set_folders(folders).unwrap_err().to_string();
+    // Told to every user who may sort the projects: without the paths of the server.
+    assert!(err.contains("could not read them") && !err.contains(dir.to_str().unwrap()), "{err}");
+    assert!(store.folders().list().is_empty());
+    store.create("Other", Project::default(), "anna", 100, None).unwrap();
+    store.delete("Plant").unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join(tree::FILE)).unwrap(), damaged);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A folder in the place of the state file of `Plant` keeps it from being written.
+fn block_state(dir: &Path) -> impl FnOnce() {
+    let (state, kept) = (state_file(dir, "Plant"), dir.join("kept"));
+    std::fs::rename(&state, &kept).unwrap();
+    std::fs::create_dir_all(state.join("x")).unwrap();
+    move || {
+        std::fs::remove_dir_all(&state).unwrap();
+        std::fs::rename(&kept, &state).unwrap();
+    }
+}
+
+#[test]
+fn a_save_whose_state_is_not_written_keeps_revision_and_content_together() {
+    for again in [false, true] {
+        let dir = temp_dir(if again { "state-again" } else { "state-restart" });
+        let mut store = Store::open(&dir).unwrap();
+        store.create("Plant", Project::default(), "anna", 100, None).unwrap();
+        let free = block_state(&dir);
+        let changed = Project { info: openecraft_core::model::ProjectInfo { name: "Changed".into(), ..Default::default() }, ..Default::default() };
+        let err = store.save("Plant", changed.clone(), "anna", 200).unwrap_err().to_string();
+        assert!(err.contains("the project is saved") && err.contains("revision 2"), "{err}");
+        assert_eq!((store.get("Plant").unwrap().revision, store.get("Plant").unwrap().project.info.name.as_str()), (2, "Changed"));
+        assert!(store.save("Plant", changed.clone(), "anna", 250).is_err(), "still not recorded");
+        free();
+        if again {
+            // The same project saved again writes the record.
+            assert_eq!(store.save("Plant", changed, "anna", 300).unwrap(), 2);
+            assert_eq!(Store::open(&dir).unwrap().get("Plant").unwrap().meta.changed_by, "anna");
+        }
+        // After a restart the content has its revision, not that of the project before; and it stays.
+        for _ in 0..2 {
+            let store = Store::open(&dir).unwrap();
+            assert_eq!((store.get("Plant").unwrap().revision, store.get("Plant").unwrap().project.info.name.as_str()), (2, "Changed"), "saved again: {again}");
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[test]
+fn a_second_save_waits_until_the_first_is_recorded() {
+    let dir = temp_dir("state-second");
+    let named = |name: &str| Project { info: openecraft_core::model::ProjectInfo { name: name.into(), ..Default::default() }, ..Default::default() };
+    let mut store = Store::open(&dir).unwrap();
+    store.create("Plant", Project::default(), "anna", 100, None).unwrap();
+    let free = block_state(&dir);
+    assert!(store.save("Plant", named("First"), "anna", 200).unwrap_err().to_string().contains("is saved"));
+    assert!(store.save("Plant", named("Second"), "ben", 210).unwrap_err().to_string().starts_with("not saved"));
+    free();
+    // Revision 2 is the first one, before and after a restart.
+    for store in [&store, &Store::open(&dir).unwrap()] {
+        assert_eq!((store.get("Plant").unwrap().revision, store.get("Plant").unwrap().project.info.name.as_str()), (2, "First"));
+    }
+    assert_eq!(store.save("Plant", named("Second"), "ben", 220).unwrap(), 3);
+    assert_eq!(Store::open(&dir).unwrap().get("Plant").unwrap().revision, 3);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_raised_revision_that_is_not_recorded_at_the_start_holds_the_next_save_up() {
+    for retried in [false, true] {
+        let dir = temp_dir(if retried { "state-start-retry" } else { "state-start" });
+        let named = |name: &str| Project { info: openecraft_core::model::ProjectInfo { name: name.into(), ..Default::default() }, ..Default::default() };
+        let mut store = Store::open(&dir).unwrap();
+        store.create("Plant", named("First"), "anna", 100, None).unwrap();
+        // The state file can be read but not written: a folder in the place of its temporary file.
+        let mut tmp = state_file(&dir, "Plant").into_os_string();
+        tmp.push(".tmp");
+        std::fs::create_dir_all(Path::new(&tmp).join("x")).unwrap();
+        assert!(store.save("Plant", named("Second"), "anna", 200).unwrap_err().to_string().contains("is saved"));
+        let whole = std::fs::read(index(&dir, "Plant")).unwrap();
+        if retried {
+            std::fs::write(index(&dir, "Plant"), "{").unwrap();
+        }
+        let mut store = Store::open(&dir).unwrap();
+        if retried {
+            std::fs::write(index(&dir, "Plant"), whole).unwrap();
+            for i in 1..3 {
+                store.retry_skipped(Instant::now() + RETRY.0 * i * 2);
+            }
+        }
+        let is = |store: &Store| (store.get("Plant").unwrap().revision, store.get("Plant").unwrap().project.info.name.clone());
+        assert_eq!(is(&store), (2, "Second".to_string()));
+        let e = store.save("Plant", named("Third"), "ben", 210).unwrap_err().to_string();
+        assert!(e.starts_with("not saved") && e.contains("administrator"), "{e}");
+        assert_eq!(is(&Store::open(&dir).unwrap()), (2, "Second".to_string()), "no revision has two contents");
+        std::fs::remove_dir_all(&tmp).unwrap();
+        assert_eq!(store.save("Plant", named("Third"), "ben", 220).unwrap(), 3);
+        assert_eq!(is(&Store::open(&dir).unwrap()), (3, "Third".to_string()));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[test]
+fn a_note_told_again_and_again_pushes_no_other_out() {
+    let dir = temp_dir("notes");
+    let mut store = Store::open(&dir).unwrap();
+    store.create("Plant", Project::default(), "anna", 100, None).unwrap();
+    store.notes.insert("Plant".into(), vec!["a save was lost".into()]);
+    for name in [".gitattributes", ".gitignore"] {
+        std::fs::remove_file(dir.join("Plant").join(name)).unwrap();
+        std::fs::create_dir_all(dir.join("Plant").join(format!("{name}.tmp/x"))).unwrap();
+    }
+    for i in 0..30 {
+        let changed = Project { info: openecraft_core::model::ProjectInfo { name: i.to_string(), ..Default::default() }, ..Default::default() };
+        store.save("Plant", changed, "anna", 200 + i).unwrap();
+    }
+    assert_eq!((store.notes()["Plant"].len(), store.notes()["Plant"][0].as_str()), (3, "a save was lost"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_save_is_made_although_a_file_beside_the_project_cannot_be_written() {
+    let dir = temp_dir("beside");
+    let mut store = Store::open(&dir).unwrap();
+    store.create("Plant", Project::default(), "anna", 100, None).unwrap();
+    std::fs::remove_file(dir.join("Plant/.gitattributes")).unwrap();
+    std::fs::create_dir_all(dir.join("Plant/.gitattributes.tmp/x")).unwrap();
+    let changed = Project { info: openecraft_core::model::ProjectInfo { name: "Changed".into(), ..Default::default() }, ..Default::default() };
+    assert_eq!(store.save("Plant", changed, "anna", 200).unwrap(), 2);
+    assert!(store.notes()["Plant"][0].contains(".gitattributes"), "told to the administrators");
+    let again = Store::open(&dir).unwrap();
+    assert_eq!((again.get("Plant").unwrap().revision, again.get("Plant").unwrap().project.info.name.as_str()), (2, "Changed"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_restart_keeps_the_revision_of_a_project_nobody_else_changed() {
+    let dir = temp_dir("fingerprint");
+    let mut store = Store::open(&dir).unwrap();
+    let mut prj = openecraft_core::sample::demo_project();
+    store.create("Plant", prj.clone(), "anna", 100, None).unwrap();
+    for i in 0..3 {
+        prj.pages[0].description = format!("{i}");
+        prj.pages.remove(1);
+        prj.devices.values_mut().next().unwrap().description = format!("{i}");
+        let revision = store.save("Plant", prj.clone(), "anna", 200).unwrap();
+        store.reserve_ids("Plant").unwrap();
+        assert_eq!(Store::open(&dir).unwrap().get("Plant").unwrap().revision, revision);
+    }
+    // Files another program changed are a revision of their own.
+    let revision = store.get("Plant").unwrap().revision;
+    let page = dir.join(format!("Plant/pages/{}.json", prj.pages[0].id));
+    let text = std::fs::read_to_string(&page).unwrap();
+    std::fs::write(&page, text.replacen("\"2\"", "\"theirs\"", 1)).unwrap();
+    assert_eq!(Store::open(&dir).unwrap().get("Plant").unwrap().revision, revision + 1);
+    assert_eq!(Store::open(&dir).unwrap().get("Plant").unwrap().revision, revision + 1);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_skipped_project_is_tried_again_and_served_once_it_can_be_read() {
+    let dir = temp_dir("retry");
+    let mut store = Store::open(&dir).unwrap();
+    store.create("Plant", Project::default(), "anna", 100, None).unwrap();
+    let mut folders = store.folders().clone();
+    folders.create("A").unwrap();
+    folders.place("Plant", "A").unwrap();
+    store.set_folders(folders).unwrap();
+    let whole = std::fs::read(index(&dir, "Plant")).unwrap();
+    std::fs::write(index(&dir, "Plant"), "{").unwrap();
+    let mut store = Store::open(&dir).unwrap();
+    let start = Instant::now();
+    store.retry_skipped(start + RETRY.0 * 2);
+    assert!(store.skipped().contains_key("Plant"), "still damaged");
+    std::fs::write(index(&dir, "Plant"), whole).unwrap();
+    store.retry_skipped(start + RETRY.0 * 3);
+    assert!(store.get("Plant").is_none(), "not due yet: the wait doubles");
+    // A backup is being copied over it: read only once the files stay as they are.
+    for i in 5..8 {
+        std::fs::write(dir.join("Plant/README"), "x".repeat(i as usize)).unwrap();
+        store.retry_skipped(start + RETRY.0 * i);
+        assert!(store.get("Plant").is_none(), "its files change");
+    }
+    store.retry_skipped(start + RETRY.0 * 8);
+    assert!(store.get("Plant").is_some() && store.skipped().is_empty());
+    assert_eq!(store.folders().of("Plant"), "A");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// No test cuts the power: the order of the calls is what makes a confirmed save outlast it.
+#[test]
+fn a_state_file_is_flushed_before_it_takes_its_place() {
+    let fs = fsys::MemoryFs::logged();
+    write(&fs, Path::new("/data/Plant.state.json"), "{}").unwrap();
+    let calls = fs.calls();
+    let placed = calls.iter().position(|call| matches!(call, fsys::Call::Rename(..))).unwrap();
+    // Its content; the name it was written under is about to go.
+    assert!(fsys::unflushed(&calls[..placed]).iter().all(|open| open == Path::new("/data")) && fsys::unflushed(&calls).is_empty(), "{calls:?}");
+}
+
 #[test]
 fn the_folders_are_kept_and_a_deleted_project_leaves_them() {
     let dir = temp_dir("folders");

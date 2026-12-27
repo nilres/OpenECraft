@@ -399,6 +399,7 @@ Progressive feeders	Progresif dağıtıcılar
 Project {} not found	{} projesi bulunamadı
 Projects	Projeler
 Projects in use	Kullanımdaki projeler
+Projects not opened	Açılmayan projeler
 Protection devices	Koruma cihazları
 Proximity switches	Yaklaşım şalterleri
 Pump brackets	Pompa braketleri
@@ -434,7 +435,6 @@ Restore from a file	Bir dosyadan geri yükle
 Return flushing filters, all-autom.	Geri yıkamalı filtreler, tam otomatik
 Revision {} on the server	Sunucudaki revizyon: {}
 Ribbon cables	Yassı kablolar
-Roles	Roller
 Roof hook	Çatı kancası
 Routing accessories	Döşeme aksesuarları
 Routing path (topology)	Güzergâh yolu (topoloji)
@@ -562,6 +562,7 @@ The roles given here apply to this catalog and its parts, whatever their manufac
 The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Burada verilen roller bu proje için geçerlidir; reddet rolün haklarını alır. Bir reddi yalnızca yöneticiler kaldırabilir.
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Roller, yetki atamaları, gruplar ve oturum açmadan erişim, sunucunun sürümüyle. Geri yükleme rolleri ve yetki atamalarını değiştirir ve grupları ekler; dizin hizmetleri sunucuda ayarlandığı gibi kalır.
 The server cannot be reached	Sunucuya ulaşılamıyor
+The server could not read these projects and left their files as they are.	Sunucu bu projeleri okuyamadı ve dosyalarını olduğu gibi bıraktı.
 The server keeps the last {} ended sessions.	Sunucu sona eren son {} oturumu saklar.
 The server offers no sign-in with Cloudflare Access ({})	Sunucu Cloudflare Access ile oturum açma sunmuyor ({})
 The server records who changed a part and when (the history of the part).	Sunucu bir parçayı kimin ne zaman değiştirdiğini kaydeder (parçanın geçmişi).

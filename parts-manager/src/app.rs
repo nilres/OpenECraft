@@ -369,6 +369,12 @@ impl ManagerApp {
             if ui.add_enabled(connected && writable, egui::Button::new(tr("➕ New"))).on_disabled_hover_text(no_right).clicked() {
                 self.open(None);
             }
+            // Unsaved changes are saved or discarded first.
+            let new_list = ui.add_enabled(connected && writable && !dirty, egui::Button::new(tr("New accessory list")));
+            if new_list.on_hover_text(tr("Accessories several parts share: the parts refer to the list, it is edited once")).clicked() {
+                self.session.new_accessory_list();
+                self.editor.tab = pe::PartTab::Accessories;
+            }
             if ui
                 .add_enabled(has_draft && writable, egui::Button::new(tr("⎘ Copy")))
                 .on_hover_text(tr("New part based on the open one"))
@@ -447,7 +453,7 @@ impl ManagerApp {
             });
             return;
         }
-        let numbers: Vec<String> = self.session.parts.iter().map(|p| p.number.clone()).collect();
+        let numbers = pe::KnownParts::of(&self.session.parts);
         let problem = self.session.save_problem();
         let dirty = self.session.dirty();
         let may_change = self.session.may_change(self.client.info.as_ref());

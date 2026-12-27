@@ -1,17 +1,11 @@
-#![allow(unused_imports)]
 use openecraft_core::production::*;
 // uses of the module
 use openecraft_core::panel::EnclosureExt;
-use openecraft_core::panel::fastening::FasteningExt;
-use openecraft_core::geom::{p, P, R};
-use openecraft_core::model::{natural_cmp, Project};
-use openecraft_core::panel::{doors, DoorLeaf, Enclosure, Face, Fastening, ItemKind, PanelItem, PanelRotation, Sheet};
-use openecraft_core::parts::vec3::{add, cross, dot, norm, scale, sub, Tri, V3};
+use openecraft_core::geom::p;
+use openecraft_core::model::Project;
+use openecraft_core::panel::{Enclosure, Face, ItemKind, PanelItem, PanelRotation, Sheet};
 use openecraft_core::parts::{Cutout, Part, PlacedCutout};
-use openecraft_core::model::panel::{FerruleCode, Termination, WireTermination};
-use openecraft_i18n::{tr, tr_const, tr_fmt};
-use std::collections::{HashMap, HashSet};
-use std::fmt::Write;
+use openecraft_core::model::panel::{FerruleCode, Termination};
 use openecraft_core::panel::collisions;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::sample::demo_project;

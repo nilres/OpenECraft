@@ -1,0 +1,1 @@
+- **File dialogs:** the dialogs that open or save a file or choose a folder belong to the window of the program and stay in front of it. Before, a click beside such a dialog could send it behind the window, and OpenECraft looked frozen (#2101).
