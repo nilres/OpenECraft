@@ -4218,6 +4218,7 @@ yellow	gelb	jaune	amarillo
 {}: no light	{}: kein Licht	{} : pas de lumière	{}: sin luz
 {}: no part assigned	{}: kein Artikel zugewiesen	{} : aucun article affecté	{}: ningún artículo asignado
 {}: no service space of {} mm in front of {} (the door is too close)	{}: kein Serviceraum von {} mm vor {} (die Tür ist zu nah)	{} : pas d'espace de service de {} mm devant {} (la porte est trop proche)	{}: no hay espacio de servicio de {} mm delante de {} (la puerta está demasiado cerca)
+{}: no terminal uses part {}, it is missing from the bill of materials	{}: Keine Klemme verwendet den Artikel {}, er fehlt in der Stückliste	{} : aucune borne n'utilise l'article {}, il manque dans la nomenclature	{}: ningún borne usa el artículo {}, falta en la lista de materiales
 {}: none for this cross-section	{}: keine für diesen Querschnitt	{} : aucun pour cette section	{}: ninguno para esta sección
 {}: not in the single-line diagram	{}: nicht im Übersichtsschaltplan	{} : absent du schéma unifilaire	{}: no está en el esquema unifilar
 {}: not placed in the panel layout	{}: nicht im Schaltschrank-Layout platziert	{} : non placé dans l'implantation de l'armoire	{}: no colocado en la distribución del armario

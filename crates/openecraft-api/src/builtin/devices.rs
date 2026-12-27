@@ -67,7 +67,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name:"add_device_part",
-        help:tr_const!("Assigns a part with a per-terminal or total quantity to a device"),
+        help:tr_const!("Assigns a part with a per-terminal or total quantity to a device; unused_parts names the terminal parts of a strip no terminal uses, which the bill of materials leaves out"),
         params:&[param("tag",Kind::Str,tr_const!("Device tag")),param("part",Kind::Str,tr_const!("Part number")),
             optional("count",Kind::Int,tr_const!("Quantity (default 1)")),optional("total",Kind::Bool,tr_const!("Count once for the whole device or terminal strip"))],
         run:add_device_part,
@@ -304,7 +304,10 @@ fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     } else {data.parts.push(parts::PartRef {number:number.into(),count,total, ..Default::default()});data.parts.len()-1};
     // The new row gets its id and role now, so that the answer names them.
     prj.settle_part_refs();
-    Ok(json!({"tag":tag,"index":index+1,"part":prj.devices[tag].parts[index]}))
+    let mut answer=json!({"tag":tag,"index":index+1,"part":prj.devices[tag].parts[index]});
+    let unused:Vec<String>=openecraft_core::strips::unused_terminal_parts(prj,tag).into_iter().map(|(_,part)|part).collect();
+    if !unused.is_empty() {answer["unused_parts"]=json!(unused);}
+    Ok(answer)
     })
 }
 
