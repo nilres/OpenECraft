@@ -300,6 +300,16 @@ impl Protection {
         self.shortest_time().is_some_and(|t| self.trip_time(i).1 <= t)
     }
 
+    /// The characteristic of a circuit breaker (C, else B) that trips at `i` A within `t` s where this one of the same
+    /// rated current does not; none with curves of the manufacturer, which hold for its own characteristic.
+    pub fn more_sensitive(&self, i: f32, t: f32) -> Option<Characteristic> {
+        let own = matches!(self.characteristic, Characteristic::C | Characteristic::D | Characteristic::K) && self.curve_min.is_empty() && self.curve_max.is_empty();
+        [Characteristic::C, Characteristic::B].into_iter().filter(|c| own && c.instantaneous().1 < self.instantaneous.1).find(|&characteristic| {
+            let other = Protection { characteristic, instantaneous: characteristic.instantaneous(), ..self.clone() };
+            other.trip_time(i).1 <= t
+        })
+    }
+
     /// Smallest current that trips the device within `t` seconds at the latest.
     pub fn current_for(&self, t: f32) -> f32 {
         let (mut a, mut b) = (self.rated, self.rated * 1000.0);

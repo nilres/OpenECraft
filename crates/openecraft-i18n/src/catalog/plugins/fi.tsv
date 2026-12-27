@@ -169,7 +169,6 @@ Assigned part index (1-based)	Määritetyn osan indeksi (alkaa luvusta 1)
 Assigns a core of a cable to a connection, or frees it; a connection is carried by one core only	Liittää kaapelin johtimen yhteyteen tai vapauttaa sen; yhteys kulkee vain yhdessä johtimessa
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Määrittää toimintomäärittelyn sijoitetulle symbolille (nimitykset ja skeema otetaan käyttöön)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Määrittää osan laitteelle (projektista, sisäisestä luettelosta tai osapalvelimelta)
-Assigns a part with a per-terminal or total quantity to a device	Määrittää laitteelle osan liitinkohtaisella tai kokonaismäärällä
 Assigns crossed wires only when enough cores are free and no existing assignment conflicts	Liittää risteävät johtimet vain, kun vapaita johtimia on riittävästi eikä olemassa olevien määritysten kanssa ole ristiriitoja
 Asynchronous motors add to the short-circuit current	Epätahtimoottorit lisäävät oikosulkuvirtaa
 Attribute name, see list_points	Attribuutin nimi, katso list_points

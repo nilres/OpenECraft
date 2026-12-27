@@ -1521,6 +1521,18 @@ pub fn device_part_rows(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn
     out
 }
 
+/// The part references of terminal strip `tag` (id, part number) that count per terminal but
+/// that no terminal uses: [`device_part_rows`] leaves them out.
+pub fn unused_terminal_parts(prj: &Project, tag: &str) -> Vec<(u64, String)> {
+    let Some(data) = prj.devices.get(tag) else { return Vec::new() };
+    let counted = |r: &&crate::parts::PartRef| !r.total && r.quantity() > 0 && part_by_number(prj, &r.number).is_some_and(|p| is_terminal_part(&p));
+    if !data.parts.iter().any(|r| counted(&r)) || !is_strip(prj, tag) || strip_layout(prj, tag).is_empty() {
+        return Vec::new();
+    }
+    let rows = device_part_rows(prj, tag, true, &|_| false);
+    data.parts.iter().filter(counted).filter(|r| !rows.iter().any(|(_, part, _)| *part == r.number)).map(|r| (r.id, r.number.clone())).collect()
+}
+
 /// Whether an item stands for device `tag` as a whole, not for one terminal or one of its parts.
 fn is_whole(i: &crate::model::panel::PanelItem) -> bool {
     i.terminal.is_empty() && !i.single_part

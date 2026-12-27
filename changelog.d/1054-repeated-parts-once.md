@@ -1,0 +1,1 @@
+- **Smaller PDF and SVG exports of mounting pages:** the lines and areas of a front view that several devices share are written once and placed at each of them, instead of in full for every device; in a PDF also across its pages (#1054).

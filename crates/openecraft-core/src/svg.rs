@@ -12,6 +12,8 @@ pub struct SvgDraw {
     out: String,
     /// No line is thinner, in mm.
     min_line: f32,
+    /// The ids of the shapes drawn so far, by what tells them apart.
+    shapes: std::collections::HashMap<u64, String>,
 }
 
 /// Lines of no width, too.
@@ -44,6 +46,24 @@ impl SvgDraw {
 }
 
 impl Draw for SvgDraw {
+    fn shapes(&mut self, shapes: &crate::render::Shapes, draw: &dyn Fn(&mut dyn Draw)) -> bool {
+        let (key, _) = (shapes.outline)();
+        let P { x, y } = shapes.at;
+        if let Some(id) = self.shapes.get(&key) {
+            let _ = writeln!(self.out, "<use href=\"#{id}\" transform=\"translate({x:.2} {y:.2})\"/>");
+            return true;
+        }
+        let mut d = SvgDraw { out: String::new(), min_line: self.min_line, shapes: Default::default() };
+        draw(&mut d);
+        // Named by its content: several drawings may stand in one HTML page.
+        let mut hash = std::hash::DefaultHasher::new();
+        std::hash::Hash::hash(&d.out, &mut hash);
+        let id = format!("shapes-{:016x}", std::hash::Hasher::finish(&hash));
+        let _ = writeln!(self.out, "<g transform=\"translate({x:.2} {y:.2})\"><g id=\"{id}\">\n{}</g></g>", d.out);
+        self.shapes.insert(key, id);
+        true
+    }
+
     fn line(&mut self, a: P, b: P, width: f32, ink: Ink, dashed: bool) {
         let s = self.stroke(width, ink, dashed);
         let _ = writeln!(self.out, "<line x1=\"{:.2}\" y1=\"{:.2}\" x2=\"{:.2}\" y2=\"{:.2}\" {s}/>", a.x, a.y, b.x, b.y);
@@ -174,7 +194,7 @@ impl Draw for SvgDraw {
 
 /// A free drawing of `w` × `h` mm on white.
 pub fn drawing_svg(w: f32, h: f32, f: impl FnOnce(&mut SvgDraw)) -> String {
-    let mut d = SvgDraw { out: String::new(), min_line: MIN_LINE };
+    let mut d = SvgDraw { out: String::new(), min_line: MIN_LINE, shapes: Default::default() };
     let _ = writeln!(
         d.out,
         "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w:.0}mm\" height=\"{h:.0}mm\" viewBox=\"0 0 {w:.2} {h:.2}\" font-family=\"Arial, Helvetica, sans-serif\">"
@@ -249,7 +269,7 @@ pub fn page_preview(prj: &Project, an: &Analysis, page_i: usize, preview: &Previ
 
 fn page_svg_in(prj: &Project, an: &Analysis, page_i: usize, mode: OutputMode, opts: &Opts, over: &dyn Fn(&mut dyn Draw), view: Option<R>) -> String {
     let idx = &an.index;
-    let mut d = SvgDraw { out: String::new(), min_line: MIN_LINE.max(opts.min_line) };
+    let mut d = SvgDraw { out: String::new(), min_line: MIN_LINE.max(opts.min_line), shapes: Default::default() };
     let (w, h) = crate::frame::of_page(prj, page_i).size();
     let (x, y, vw, vh) = view.map_or((0.0, 0.0, w, h), |r| (r.min.x, r.min.y, r.width(), r.height()));
     let _ = writeln!(

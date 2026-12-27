@@ -856,3 +856,19 @@ fn a_set_length_counts_along_the_path_only() {
     assert!((more - 600.0).abs() < 1.0, "{more}");
     assert_eq!(corners, vec![1]);
 }
+
+#[test]
+fn a_route_without_a_way_names_what_is_in_it() {
+    let mut e = single();
+    let (width, depth) = (e.width, e.depth);
+    // Across the whole width, with a narrow gap in front of it.
+    e.items.push(PanelItem { id: 7, kind: ItemKind::Device, tag: "-K1".into(), x: -25.0, y: 300.0, w: width, h: 100.0, d: depth - 80.0, ..Default::default() });
+    let s = space(&project(e));
+    let (a, b) = ([300.0, 150.0, 60.0], [300.0, 600.0, 60.0]);
+    let rules = RoutingRules::default();
+    let thick = Request { at: [a, b], half: 45.0, ..req(&[]) };
+    assert!(s.route(a, b, &thick, &rules).is_none());
+    let why = s.why_none(a, b, &thick, &rules);
+    assert_eq!((why.radius, why.item), (None, Some(7)), "{why:?}");
+    assert!((300.0..=450.0).contains(&why.at.unwrap()[1]), "{why:?}");
+}
