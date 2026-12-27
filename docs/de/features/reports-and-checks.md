@@ -31,6 +31,9 @@ Strukturkennzeichenverwaltung und jeden Code der Seitenaspekte (`=POWER`, `+CAB1
 tragen, die Ebenen des Seitenbaums zuerst: die Legende vorne in der Dokumentation.
 *Kabelsummen je Typ* summiert die Kabellängen je Artikel (Kabel ohne Artikel je Typ,
 Adern und Querschnitt) mit einer Summenzeile; Kabel ohne Länge ergänzen `+ ?`.
+Er nennt das längste Kabel und, für einen Artikel mit `Stock length: 70 m` in seinen Daten,
+die zu bestellenden Trommeln: Kein Kabel besteht aus zwei Stücken, drei Kabel von 40 m brauchen
+also drei Trommeln von 70 m.
 *Summen Kabelkanäle und Tragschienen (Stangen)* summiert die Zuschnittlängen der
 Kabelkanäle und Tragschienen aller Gehäuse je Artikel und nennt die zu bestellenden
 Stangen: von der Länge in den Daten des Artikels `Stock length: 2000 mm`, sonst von der

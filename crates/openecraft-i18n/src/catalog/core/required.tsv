@@ -947,6 +947,8 @@ Drive type	Antriebsart	Type d'entraînement	Tipo de transmisión
 Driven by	Angetrieben von	Entraîné par	Accionado por
 Driven machine	Angetriebene Maschine	Machine entraînée	Máquina accionada
 Drop-out time	Abfallzeit	Temps de retombée	Tiempo de desconexión
+Drum length (m)	Trommellänge (m)	Longueur du touret (m)	Longitud de la bobina (m)
+Drums needed	Benötigte Trommeln	Tourets nécessaires	Bobinas necesarias
 Duct and rail totals (stock bars)	Summen Kabelkanäle und Tragschienen (Stangen)	Totaux des goulottes et rails (barres)	Totales de canaletas y carriles (barras)
 Duct fill levels	Füllgrade der Kabelkanäle	Taux de remplissage des goulottes	Grados de llenado de las canaletas
 Duct frame with rails	Kanalrahmen mit Schienen	Cadre de goulottes avec rails	Marco de canaletas con carriles
@@ -1639,6 +1641,7 @@ Location designation	Ortskennzeichen	Désignation de localisation	Designación d
 Location of the page	Ort der Seite	Emplacement de la page	Ubicación de la página
 Longest RCD trip time at 5 × IΔn (ms)	Längste RCD-Auslösezeit bei 5 × IΔn (ms)	Temps de déclenchement DDR maximal à 5 × IΔn (ms)	Tiempo máximo de disparo del diferencial a 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Längste RCD-Auslösezeit bei IΔn (ms)	Temps de déclenchement DDR maximal à IΔn (ms)	Tiempo máximo de disparo del diferencial a IΔn (ms)
+Longest cable (m)	Längstes Kabel (m)	Câble le plus long (m)	Cable más largo (m)
 Longest trip time of selective RCDs at 5 × IΔn (ms)	Längste Auslösezeit selektiver RCDs bei 5 × IΔn (ms)	Temps de déclenchement maximal des DDR sélectifs à 5 × IΔn (ms)	Tiempo máximo de disparo de diferenciales selectivos a 5 × IΔn (ms)
 Longest trip time of selective RCDs at IΔn (ms)	Längste Auslösezeit selektiver RCDs bei IΔn (ms)	Temps de déclenchement maximal des DDR sélectifs à IΔn (ms)	Tiempo máximo de disparo de diferenciales selectivos a IΔn (ms)
 Louvre blind, 80 mm slats	Raffstore, 80-mm-Lamellen	Brise-soleil orientable, lames de 80 mm	Persiana graduable, lamas de 80 mm
@@ -4432,6 +4435,7 @@ yellow	gelb	jaune	amarillo
 {} % of the module spaces of the distribution are free, {} % are to be kept free	{} % der Teilungseinheiten der Verteilung sind frei, {} % sollen frei bleiben	{} % des modules de la distribution sont libres, {} % doivent rester libres	El {} % de los módulos de la distribución están libres, el {} % debe quedar libre
 {} % on half of the working plane	{} % auf der Hälfte der Nutzebene	{} % sur la moitié du plan utile	{} % en la mitad del plano de trabajo
 {} % on half of the working plane: {} lx at {} lx outside	{} % auf der Hälfte der Nutzebene: {} lx bei {} lx im Freien	{} % sur la moitié du plan utile : {} lx pour {} lx à l'extérieur	{} % en la mitad del plano de trabajo: {} lx con {} lx en el exterior
+{} (a cable is longer than the drum)	{} (ein Kabel ist länger als die Trommel)	{} (un câble est plus long que le touret)	{} (un cable es más largo que la bobina)
 {} (a repository in a folder: git runs its hooks on this computer)	{} (ein Repository in einem Ordner: git führt dessen Hooks auf diesem Computer aus)	{} (un dépôt dans un dossier : git exécute ses hooks sur cet ordinateur)	{} (un repositorio en una carpeta: git ejecuta sus hooks en este equipo)
 {} (as the pull brings it: read it in the commit {})	{} (so, wie der Pull es bringt: im Commit {} nachzulesen)	{} (tel que le pull l'apporte : à lire dans le commit {})	{} (tal como lo trae el pull: se puede leer en el commit {})
 {} (at character {})	{} (bei Zeichen {})	{} (au caractère {})	{} (en el carácter {})
