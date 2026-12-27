@@ -102,7 +102,7 @@ impl Keys {
         let revisions: Vec<_> = rest.revisions.iter_mut().map(|r| std::mem::take(&mut r.pages)).collect();
         let revisions: Vec<Vec<blake3::Hash>> = revisions.iter().map(|r| pages(&r.0)).collect::<Option<_>>()?;
         let pages = pages(&prj.pages)?;
-        let symbols = hash(&(around, &prj.symbols))?;
+        let symbols = hash(&(around, &prj.symbols, prj.standards.of_symbols()))?;
         let mut whole = blake3::Hasher::new();
         whole.update(symbols.as_bytes());
         whole.update(hash(&rest)?.as_bytes());

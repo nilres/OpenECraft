@@ -1,7 +1,6 @@
-#![allow(unused_imports)]
 use openecraft_core::graphics::*;
 // uses of the module
-use openecraft_core::geom::{dist_to_segment, p, P, R};
+use openecraft_core::geom::{dist_to_segment, p};
 use openecraft_core::model::*;
 use openecraft_core::model::graphics::{DefaultLayers, Layer, LineType};
 

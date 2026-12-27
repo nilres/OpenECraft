@@ -1,14 +1,9 @@
-#![allow(unused_imports)]
 use openecraft_core::symlib::*;
 // uses of the module
-use openecraft_i18n::{tr, tr_fmt};
-use openecraft_core::geom::{dist_to_segment, p, P, GRID};
+use openecraft_core::geom::p;
 use openecraft_core::model::Project;
-use openecraft_core::symbols::{self, Anchor, Category, FieldKind, Func, PinDef, Prim, SymbolDef, SymbolRef, SymbolDomain};
-use serde::{Deserialize, Serialize};
-use std::collections::{HashMap, HashSet};
-use std::hash::{Hash, Hasher};
-use std::sync::{Arc, Mutex, OnceLock};
+use openecraft_core::symbols::{self, Anchor, Category, Func, Prim, SymbolDomain};
+use std::sync::Arc;
 use openecraft_core::model::symlib::{UserPin, UserSymbol};
 
 #[test]

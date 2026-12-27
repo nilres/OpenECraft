@@ -55,7 +55,7 @@ impl App {
                 ui.label(tr_fmt!("Page {} belongs to option {}, which is switched off.", name, option));
                 on = self.switch_on_button(ui, by_hand);
             });
-            view.ui(ui, !self.shell.hide_switched_off);
+            view.ui(ui, !self.shell.hide_switched_off, &self.editor);
         });
         if on {
             self.run_projects_step(ctx, Step::SetActive(option, true));

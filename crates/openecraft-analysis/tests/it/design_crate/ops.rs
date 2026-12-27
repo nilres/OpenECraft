@@ -1,17 +1,15 @@
-#![allow(unused_imports)]
 use openecraft_core::ops::*;
 // uses of the module
-use openecraft_i18n::{tr, tr_const, tr_fmt};
-use openecraft_core::geom::{on_segment_interior, P, R, GRID};
+use openecraft_i18n::tr;
+use openecraft_core::geom::{P, R};
 use openecraft_core::model::*;
-use openecraft_core::model::released::Refusal;
 use openecraft_core::model::structure::Aspect;
 use openecraft_core::sections;
 use openecraft_core::symlib::Symbols;
-use openecraft_core::symbols::{ContactKind, Func, PinKind, SymbolDef};
+use openecraft_core::symbols::Func;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use openecraft_core::model::ops::Clip;
-use openecraft_core::ops::emit::{delete_ops, emit, move_ops, paste_ops, place_symbol_ops, rotate_ops};
+use openecraft_core::ops::emit::place_symbol_ops;
 
 #[test]
 fn explicit_macro_accessories_do_not_replace_local_articles_or_add_automatic_parts() {

@@ -126,6 +126,11 @@ vers un autre fil garde ses propres numéros. La vérification *Câbles et numé
 avertit lorsque les côtés portent des numéros différents, p. ex. après l'activation de
 l'option et avant une nouvelle numérotation des liaisons.
 
+**Côté externe en bas** (fenêtre du bornier, `set_strip external_side=bottom`) : le côté supérieur
+d'une borne est son côté externe dans le plan de bornes et les liaisons des bornes. Pour un
+bornier dessiné entre les appareils de l'armoire au-dessus et le terrain en dessous, c'est le
+côté inférieur.
+
 Les **désignations des points de connexion** d'une borne (p. ex. `a` / `b`, `a` … `d` sur la
 borne à quatre points de connexion) se saisissent dans *Propriétés › Points de connexion*
 et sont dessinées aux extrémités de ses conducteurs, placées comme celles des autres

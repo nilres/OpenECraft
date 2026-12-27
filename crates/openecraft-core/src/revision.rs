@@ -434,9 +434,9 @@ pub fn pending_with(prj: &Project, i: usize, connections: Option<&[Connection]>)
     let held = &mut cache[at];
     // The cores each wire shows (plan 2.29 PR 3b-2): a revision of a file before keeps them on its wires.
     let kept: &Project = if r.project.is_default() { prj } else { &r.project.0 };
-    let current = held.cored.as_ref().is_some_and(|c| c.cables == kept.cables && (c.symbols.same_snapshot(&kept.symbols) || c.symbols == kept.symbols));
+    let current = held.cored.as_ref().is_some_and(|c| c.cables == kept.cables && (c.symbols.same_snapshot(&kept.symbols) || c.symbols == kept.symbols) && c.standards == kept.standards.of_symbols());
     if !current {
-        held.cored = Some(Cored { pages: crate::line::with_shown_cores(kept, &r.pages.0).into_owned(), cables: kept.cables.clone(), symbols: kept.symbols.clone() });
+        held.cored = Some(Cored { pages: crate::line::with_shown_cores(kept, &r.pages.0).into_owned(), cables: kept.cables.clone(), symbols: kept.symbols.clone(), standards: kept.standards.of_symbols() });
     }
     let old: &PageList = held.cored.as_ref().map_or(&*r.pages.0, |c| &c.pages);
     let rows = crate::properties::pages_with_rows(prj);
@@ -461,6 +461,7 @@ struct Cored {
     pages: PageList,
     cables: Vec<Cable>,
     symbols: SymbolList,
+    standards: crate::model::standards::Standards,
 }
 
 /// [`Released`] of each revision compared with, while the revision lives.

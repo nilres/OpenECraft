@@ -1,10 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::climate::*;
 // uses of the module
-use openecraft_i18n::tr_fmt;
 use openecraft_core::model::Project;
-use openecraft_core::panel::{Enclosure, ItemKind};
-use openecraft_core::model::climate::{Climate, Installation, Material};
+use openecraft_core::panel::Enclosure;
+use openecraft_core::model::climate::Installation;
 use openecraft_core::sample::demo_project;
 
 fn enclosure() -> Enclosure {

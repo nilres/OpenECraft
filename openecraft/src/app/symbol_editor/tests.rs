@@ -279,6 +279,23 @@ fn an_edit_in_the_symbol_stays_open_and_is_one_step_when_the_gesture_ends() {
 }
 
 #[test]
+fn an_edit_of_a_symbol_a_standard_shadows_is_refused_and_changes_nothing() {
+    let (_, mut app) = app_with_symbols();
+    let mut prj = openecraft_panes::test_steps::project(&app.session);
+    let own = prj.symbols[0].clone();
+    prj.standards.libraries.entry("acme".into()).or_default().symbol.push(own.clone());
+    prj.standards.order = vec!["acme".into()];
+    app.replace_project(prj, None);
+    app.session.commit(true);
+    let before = app.session.prj.clone();
+    let edited = UserSymbol { name: "Motor".into(), ..own };
+    let e = open_symbol(&mut app.session, 0, edited).unwrap_err();
+    assert!(e.contains("acme"), "{e}");
+    assert!(!app.session.has_open_ops());
+    assert_eq!(app.session.prj, before);
+}
+
+#[test]
 fn an_edit_of_a_symbol_no_longer_there_is_refused_and_changes_nothing() {
     let (_, mut app) = app_with_symbols();
     let before = app.session.prj.clone();

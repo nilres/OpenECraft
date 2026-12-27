@@ -127,6 +127,11 @@ weiteren Leitung weitergeführt wird, ihre eigenen Nummern. Die Prüfung *Kabel 
 Leitungsnummern* warnt, wenn die Seiten verschiedene Nummern tragen, etwa nachdem die
 Option eingeschaltet und bevor die Verbindungen neu nummeriert wurden.
 
+**Externe Seite unten** (Leistenfenster, `set_strip external_side=bottom`): die obere Seite einer
+Klemme ist im Klemmenplan und in den Klemmenverbindungen die externe. Bei einer Leiste, die
+zwischen den Geräten des Schaltschranks darüber und dem Feld darunter gezeichnet ist, ist es die
+untere.
+
 **Anschlussbezeichnungen** einer Klemme (z. B. `a` / `b`, `a` … `d` an der Klemme mit
 vier Anschlusspunkten) werden in *Eigenschaften › Anschlusspunkte* eingetragen und an den
 Enden ihrer Zuleitungen gezeichnet, platziert wie die anderer Symbole; Berichte und

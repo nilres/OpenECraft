@@ -1,13 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::panel::system::*;
 // uses of the module
 use openecraft_core::panel::EnclosureExt;
-use openecraft_core::panel::{Enclosure, Face, ItemKind, PLATE_THICKNESS};
+use openecraft_core::panel::{Enclosure, Face};
 use openecraft_core::climate::Material;
-use openecraft_core::parts::mechanics::{self, SystemData};
-use openecraft_core::parts::vec3::V3;
-use openecraft_i18n::tr;
-use openecraft_core::model::panel::Build;
 use openecraft_core::panel::{layout_material, new_enclosure};
 use openecraft_core::sample::demo_project;
 

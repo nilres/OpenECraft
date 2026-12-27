@@ -139,3 +139,21 @@ fn a_point_with_ends_on_a_line_is_bound_like_any_other() {
     crate::model::bind_points(&mut points, &wires);
     assert_eq!(points.iter().map(|c| (c.line, c.t)).collect::<Vec<_>>(), [(9, 0.5), (0, 0.0)]);
 }
+
+#[test]
+fn the_wires_of_a_page_are_read_again_only_when_it_changed() {
+    let mut prj = two_connections();
+    let kept = KeptPages::default();
+    let first = kept.of(&prj, 0).unwrap();
+    assert!(!first.sets_values);
+    let copy = prj.clone();
+    assert!(Arc::ptr_eq(&first, &kept.of(&copy, 0).unwrap()), "a copy of the project shares the page");
+    // A write moves the page, also when no other project holds it.
+    drop(copy);
+    prj.pages[0].wires[0].color = "BU".into();
+    let second = kept.of(&prj, 0).unwrap();
+    assert!(!Arc::ptr_eq(&first, &second) && second.sets_values);
+    prj.pages[0].wires[0].color.clear();
+    assert!(!kept.of(&prj, 0).unwrap().sets_values);
+    assert!(kept.of(&prj, prj.pages.len()).is_none());
+}

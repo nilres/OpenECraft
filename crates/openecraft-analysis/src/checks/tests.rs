@@ -557,6 +557,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "temperature_rise" => openecraft_core::climate::rise::problems(prj),
         "separation" => openecraft_core::panel::separation::problems(prj, &an.netlist),
         "loads" => openecraft_core::loads::problems(prj, &an.netlist),
+        "motor_rotation" => check_motor_rotation(prj, &an.netlist),
         "cable_sizing" => openecraft_core::sizing::problems(prj, &an.netlist, &an.open, &an.connections),
         "short_circuit" => openecraft_core::shortcircuit::problems(prj, &an.netlist, &an.connections),
         "terminal_clamps" => check_terminal_clamps(prj, &an.connections, &an.ends),
@@ -680,6 +681,8 @@ fn odd_demo() -> Project {
     odd.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:odd".into(), name: "Odd".into(), inputs: vec![input], ..Default::default() });
     let id = odd.new_id();
     odd.pages[page].symbols.push(openecraft_core::model::SymbolInst { id, sym: "user:odd".into(), pos: openecraft_core::geom::P { x: 180.0, y: 200.0 }, ..Default::default() });
+    // Two phases exchanged at a motor.
+    odd.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.tag == "-M1").expect("the motor -M1").pins.swap(0, 1);
     with_a_missing_required_accessory(&mut odd);
     with_a_strict_rule_set(&mut odd);
     with_a_clamp_for_thick_wires(&mut odd);
@@ -1663,6 +1666,14 @@ fn a_part_without_its_required_accessory_is_reported() {
     let id = prj.devices["-ZZ-K1"].parts[0].id;
     let aux = openecraft_core::model::PartRef { number: "ZZ.AUX".into(), id: prj.new_id(), role: PartRole::Accessory, accessory_of: id, ..Default::default() };
     prj.devices.entry("-ZZ-K1".into()).or_default().parts.push(aux);
+    assert!(report(&prj).is_empty());
+    // Of a list to choose from any one, reported by the name of the list (roadmap F13.4).
+    let mut list = openecraft_core::parts::accessory::new_list("LIST.1".into(), "Contacts");
+    list.components.push(openecraft_core::parts::Component { number: "ZZ.OTHER".into(), quantity: 1.0 });
+    prj.parts.push(list);
+    prj.parts.iter_mut().find(|p| p.number == "ZZ.K").unwrap().required_accessories = vec!["LIST.1".into()];
+    assert_eq!(report(&prj), ["-ZZ-K1: part ZZ.K lacks an accessory of the list Contacts"]);
+    prj.parts.last_mut().unwrap().components.push(openecraft_core::parts::Component { number: "ZZ.AUX".into(), quantity: 1.0 });
     assert!(report(&prj).is_empty());
 }
 

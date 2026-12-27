@@ -1,13 +1,10 @@
-#![allow(unused_imports)]
 use openecraft_core::engine::*;
 // uses of the module
-use std::collections::BTreeMap;
 use openecraft_core::model::Project;
-use openecraft_core::engine::ctx::{diff, diff_pages, project_ops, Ctx};
-use openecraft_core::engine::tables::table_ops;
-use openecraft_core::engine::object::{copy_objects, find, page_ops, page_props, ObjectKind, Object, Place, PropRef, TypedOp, Value, PROJECT};
-use openecraft_core::engine::log::{Entry, Kind, Log};
-use openecraft_core::engine::op::{Change, EngineError, FieldValue, Op, Patch};
+use openecraft_core::engine::ctx::diff;
+use openecraft_core::engine::object::TypedOp;
+use openecraft_core::engine::log::Kind;
+use openecraft_core::engine::op::{EngineError, FieldValue, Op};
 use openecraft_core::engine::txn::{ClientId, Origin, Txn};
 
 const A: ClientId = ClientId(1);

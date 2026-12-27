@@ -22,8 +22,10 @@
 //! `hit` (also run by `all` and without a size): 2,000 hit tests of the pointer (`Editor::hit`) and 2,000 object snaps of all
 //! kinds on a page of 50,000 objects, each timed on its own (roadmap 1.5: under 1 ms).
 //!
-//! `OEC_GPU_PAGES=1` measures the retained scene (`scene2d`) instead of the painter: the bytes and
-//! draw calls of its `SceneStats` are added to those of the painter's meshes.
+//! The page is drawn from the retained scene (`scene2d`), as the editor does by default: the bytes and
+//! draw calls of its `SceneStats` are added to those of the painter's meshes. `OEC_GPU_PAGES=0` measures
+//! the painter, for which the limits are too low. `pages` turns through 120 pages (of the big project: its
+//! one) and back, with the memory of the pages kept.
 
 use egui::epaint::{Primitive, Vertex};
 use egui::{pos2, vec2, Event, Pos2, RawInput, Rect, Vec2, ViewportId, ViewportInfo};
@@ -37,13 +39,13 @@ use std::time::Instant;
 
 const SCREEN: Vec2 = vec2(1920.0, 1080.0);
 /// The scenarios a second word on the command line may name.
-const SCENARIOS: [&str; 4] = ["pan", "zoom", "scale", "drag"];
+const SCENARIOS: [&str; 5] = ["pan", "zoom", "scale", "drag", "pages"];
 
 /// `target`: the budget (60 fps: 16 ms per frame), only reported. `limit`: what CI enforces per
-/// size (1,000 pages, 5,000 pages, the big page): the first measurement on a desktop × 1.5 for
-/// the big page and about × 2 for the 1,000 pages, whose limits CI enforces on every push on slower
-/// runners; the 5,000 pages take the canvas limits of the 1,000 until measured nightly. Lowered as
-/// the retained scene of roadmap 1.4 lands.
+/// size (1,000 pages, 5,000 pages, the big page), with the retained scene: a few times what a
+/// desktop measured, as CI runs on slower machines, and in milliseconds a page that is recorded in
+/// a pan or a zoom again still exceeds. The drag records the page in every frame, and its limits are
+/// still those of the painter.
 struct Budget {
     name: &'static str,
     unit: &'static str,
@@ -52,15 +54,15 @@ struct Budget {
 }
 
 /// The 95th percentile of the processor time of a frame of the canvas.
-const PAN: Budget = Budget { name: "pan, canvas", unit: "ms", target: Some(16.0), limit: [30.0, 30.0, 35_000.0] };
-const ZOOM: Budget = Budget { name: "zoom, canvas", unit: "ms", target: Some(16.0), limit: [50.0, 50.0, 35_000.0] };
+const PAN: Budget = Budget { name: "pan, canvas", unit: "ms", target: Some(16.0), limit: [5.0, 5.0, 16.0] };
+const ZOOM: Budget = Budget { name: "zoom, canvas", unit: "ms", target: Some(16.0), limit: [5.0, 5.0, 30.0] };
 const DRAG: Budget = Budget { name: "drag, canvas", unit: "ms", target: Some(16.0), limit: [35.0, 35.0, 35_000.0] };
 /// The session's commit and refresh of a drag frame; on 5,000 pages its history and analysis
 /// grow with the project (plan question 1), so that limit stays wide until measured nightly.
 const DRAG_SESSION: Budget = Budget { name: "drag, session", unit: "ms", target: None, limit: [60.0, 10_000.0, 100.0] };
-const SCALE: Budget = Budget { name: "scale 1/1.5, canvas", unit: "ms", target: Some(16.0), limit: [35.0, 35.0, 30_000.0] };
+const SCALE: Budget = Budget { name: "scale 1/1.5, canvas", unit: "ms", target: Some(16.0), limit: [10.0, 10.0, 1_500.0] };
 /// The median of the bytes a pan frame uploads: the target of the retained scene is none of geometry.
-const PAN_BYTES: Budget = Budget { name: "pan, upload per frame,", unit: "KB", target: Some(0.0), limit: [2_000.0, 2_000.0, 90_000.0] };
+const PAN_BYTES: Budget = Budget { name: "pan, upload per frame,", unit: "KB", target: Some(0.0), limit: [2_000.0, 2_000.0, 100.0] };
 const PAN_CALLS: Budget = Budget { name: "pan, draw calls,", unit: "", target: None, limit: [10.0, 10.0, 10.0] };
 
 /// The 95th percentile of one hit test and of one object snap: the promise of roadmap 1.5 is the limit too.
@@ -113,7 +115,7 @@ struct Harness {
 
 impl Harness {
     fn new(prj: openecraft_core::model::Project, page: usize) -> Harness {
-        Harness::drawn(prj, page, openecraft_canvas::scene2d::gpu::from_env())
+        Harness::drawn(prj, page, openecraft_canvas::scene2d::gpu::wanted(true))
     }
 
     /// [`Harness::new`] with the retained scene (`gpu_pages`) or the painter.
@@ -271,6 +273,28 @@ fn drag(h: &mut Harness, n: usize) -> Frames {
     f
 }
 
+/// The pages from the middle of the project on, 120 at most, turned through and back to the first; prints
+/// the bytes of a page and of all that are kept (none without the retained scene).
+fn pages(h: &mut Harness, what: &str) {
+    let first = h.page;
+    let shown: Vec<usize> = (first..h.session.prj.pages.len()).take(120).collect();
+    let mut f = Frames::default();
+    let mut bytes = Vec::new();
+    for page in shown.iter().chain(shown.iter().rev()) {
+        h.page = *page;
+        h.frame(Vec::new(), 1.0, None, Some(&mut f));
+        bytes.push(h.ed.scene_stats.unwrap_or_default().page_bytes as f64 / 1024.0);
+    }
+    h.page = first;
+    let kept = h.ed.scene_stats.unwrap_or_default();
+    let there = &f.canvas[..shown.len()];
+    let back = &f.canvas[shown.len()..];
+    println!(
+        "{what:<10} {} pages turned through: median {:.1} ms, back {:.1} ms; {} of {} frames recorded; {:.0} KB per page (largest {:.0}), {} pages kept with {:.1} MB",
+        shown.len(), median(there), median(back), f.recorded, f.canvas.len(), median(&bytes), percentile(&bytes, 1.0), kept.kept_pages, kept.kept_bytes as f64 / f64::from(1 << 20)
+    );
+}
+
 /// The page of 50,000 objects of the hit tests: 10,000 symbols, 30,000 wires and 10,000 texts of the big page.
 fn page_of_50_000() -> openecraft_core::model::Project {
     let mut prj = big_page_project(BENCH_SEED);
@@ -372,6 +396,9 @@ fn main() {
         if run("scale") {
             let f = scale(&mut h, n(60));
             ok &= report(&what, size, &SCALE, stat(&f.canvas), &times(&f));
+        }
+        if run("pages") {
+            pages(&mut h, &what);
         }
         if run("drag") {
             let f = drag(&mut h, n(120));

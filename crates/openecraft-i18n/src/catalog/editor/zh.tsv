@@ -72,6 +72,7 @@ A cable of the bus type for every connection without cable	为每个没有电缆
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	离开机柜且找不到空闲密封接头的电缆会获得一个与其尺寸相符的密封接头：房间内的设备装在顶部，现场设备或挂墙机柜装在底部
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	更改代码后，方案成为项目自己的方案；项目模板会将其传递下去。设备在重命名之前保留其标签。
 A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	检查点保存整个项目（页、设备、部件、设置），而不发布修订。发布修订时也会保存。
+A comparison scheme pairs the objects of projects without a common history by their names and properties. Nothing can be taken over then.	比较方案按名称和属性为没有共同历史的项目配对对象。此时无法采用任何内容。
 A connection point set as source or target is that end of each of its connections, whatever the project option says	设为来源或目标的连接点在其每个连接中都是该端，与项目选项无关
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	设为来源或目标的连接点优先；在导线上交换来源和目标会将一个连接反转。
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	一条输送带：带控制电路和 PLC 输入输出的电机直接启动。
@@ -407,7 +408,7 @@ Calculation	计算
 Calculations	计算
 Calling {}…	正在调用 {}…
 Cancel / select tool / clear selection	取消 / 选择工具 / 清除所选内容
-Card	卡件
+Cannot be recovered	无法恢复
 Cards without station: {}	没有站的卡件：{}
 Cell temperatures of the strings	组串的电池温度
 Centre	中心
@@ -597,6 +598,7 @@ Compare	比较
 Compare and checkpoints	比较和检查点
 Compare with	比较对象
 Compare with a revision, a checkpoint or another project file and take differences over	与修订、检查点或其他项目文件进行比较，并采用差异
+Comparison scheme {}	比较方案 {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	完整标识符：{}\n此处缺少的结构部分取自页 (=功能 +位置) 或符号所在的结构框。
 Concrete base	混凝土底座
 Condition (OPTION=value & …)	条件（OPTION=值 & …）
@@ -920,6 +922,7 @@ Drawings and images (DXF, DWG, SVG, PNG, JPEG)	图纸和图像（DXF、DWG、SVG
 Drawn as a connection dot; the routing stays	绘制为连接点；走向保持不变
 Drawn form	绘制的表格
 Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	再次绘制所选符号的功能，例如在单线页或概览页上：新符号显示该功能的数据
+Draws the pages and the 3D views with OpenGL 3 / WebGL 2, much faster for large pages and rooms; off: drawn by the processor	使用 OpenGL 3 / WebGL 2 绘制页面和 3D 视图，对大型页面和房间快得多；关闭：由处理器绘制
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	将选中的符号、文本、图片和形状绘制在同类其他对象之上
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	将选中的符号、文本、图片和形状绘制在同类其他对象之下
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	以图形方式绘制端子排及其端子和跳线、电缆及其芯线，或供车间使用的铜排，而不是绘制成表；不使用表格的列
@@ -1005,6 +1008,7 @@ Evenness	均匀度
 Every change of the assistant is an undo step of its own	助手的每次更改都是一个单独的撤销步骤
 Every command of the editor and of the plugins by name	按名称查找编辑器和插件的所有命令
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	每个连接的所有导线使用同一个编号；端子的两侧是独立的连接。
+Every file the repair changes is copied beside the project folder first. All other files stay as they are.	修复所更改的每个文件都会先复制到项目文件夹旁边。所有其他文件保持不变。
 Every item of the scope that meets the conditions must meet the requirement.	范围内满足条件的每个元素都必须满足要求。
 Every library item that can be judged is used.	所有可判断的库项目都在使用。
 Every project without a value of its own takes this one	每个没有自己值的项目都采用此值
@@ -1204,6 +1208,7 @@ Goes to the next of all open panes: tabs behind others, floating panes, panes in
 Graphic line	图形线
 Graphic rectangle	图形矩形
 Graphical form	图形表格
+Graphics card	显卡
 Greatest distance of the conductor holders on the roof and on the walls	屋顶和墙上导体支架的最大间距
 Greatest distance of the posts along a table	立柱沿支架的最大间距
 Greatest distance of the roof hooks along a rail	沿导轨的屋面挂钩最大间距
@@ -1289,6 +1294,7 @@ How the wire is terminated at this end; by default as chosen for the connection 
 How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky	房间外墙的厚度：其窗的洞口同样深，并遮挡一部分天空
 How wires jump over the wires they cross, how T-connections are marked, which end of a connection is its source and whether moved items route their connections anew	导线如何跳过所交叉的导线、T 形连接如何标记、连接的哪一端为来源，以及移动的项目是否重新布线其连接
 I/O points	I/O 点
+ID (states of one project)	ID（同一项目的状态）
 IP / bus address	IP / 总线地址
 ISO 639-1 language code	ISO 639-1 语言代码
 Identifiers	标识符
@@ -1859,6 +1865,7 @@ Not in the project parts – synchronize in parts management	不在项目部件�
 Not known until the project is checked again	在再次检查项目之前未知
 Not led through its control points: see the messages	未经过其控制点：请查看消息
 Not on a wire	不在导线上
+Not paired, the matching key is not unique ({})	未配对，键有重复（{}）
 Not placed	未放置
 Not saved yet	尚未保存
 Not saved, locked or changed by another user	未保存，已被其他用户锁定或更改
@@ -2063,6 +2070,8 @@ Pages of the panel layout and of buildings stay in their project	安装板布局
 Pages of the selected block	所选块的页
 Pages sorted by designation	已按标识排序的页
 Pages, panel layout and plans	页面、安装板布局和平面图
+Pair objects by	对象配对方式
+Paired objects: {}	已配对的对象：{}
 Pairs in schematic order (1-2, 3-4 …)	按原理图顺序成对（1-2、3-4 …）
 Pan the 3D view	平移 3D 视图
 Pan the page, the panel layout and the plans	平移页面、安装板布局和平面图
@@ -2376,7 +2385,9 @@ Renumber contact	重新为触点编号
 Renumber pages	页重新编号
 Renumber pages…	页重新编号…
 Reopen last project	重新打开上一个项目
+Repair project folder	修复项目文件夹
 Repair {} findings	修复 {} 个问题
+Repairing the project folder	正在修复项目文件夹
 Repeat	重复
 Replace	替换
 Replace all	全部替换
@@ -2425,6 +2436,10 @@ Reset to standard	重置为标准
 Restart and update	重新启动并更新
 Restore	恢复
 Restore down	向下还原
+Restored as it was last saved	已恢复到上次保存的状态
+Restored without the changes of the other side of the merge: the copy has both sides	已恢复,但不含合并另一方的更改:副本中保留了双方内容
+Restored, but later changes are missing	已恢复,但缺少之后的更改
+Restored; whether later changes are missing is not known	已恢复;不确定是否缺少之后的更改
 Resulting: {} · {} · {} · {} m	结果：{} · {} · {} · {} m
 Results of an earlier state: the project changed since it was last checked	较早状态的结果：自上次检查以来项目已更改
 Results of the project check	项目检查的结果
@@ -2761,7 +2776,6 @@ Skip this version	跳过此版本
 Sky	天空
 Slat distance	叶片间距
 Slat width	叶片宽度
-Slot	槽
 Slot depth	开槽深度
 Slots	插槽
 Smallest	最小值
@@ -2810,7 +2824,6 @@ Start at	起始值
 Start byte	起始字节
 Start of a move: Keep connections the other way round	开始移动时：保持连接反向
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	从初始状态启动项目的仿真，再次单击则结束仿真；仿真运行期间无法编辑页
-Station	站
 Stations and racks	站和机架
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	CPU 和总线耦合器的站、总线系统、插槽、起始地址、点地址、IP 地址和线形拓扑
 Stations, modules, addresses, subnets and tag comments from a PLC tool	来自 PLC 工具的站、模块、地址、子网和变量注释
@@ -2963,9 +2976,11 @@ The checks keep the distances between classes and let classes overlap as set in 
 The column holds device tags	该列包含设备标识符
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	按插件列出所有插件的命令并可搜索；点击星标可将命令固定到插件选项卡
 The comment or markup is no longer in the project	批注或标记已不在项目中
+The comparison scheme {} is not there any more	比较方案 {} 已不存在
 The connection runs from {} to {} now	连接现在从 {} 到 {}
 The coordinates start from the page origin again	坐标重新从页面原点开始
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	副本根据项目服务器上保存的状态创建。其他用户尚未保存的更改不包含在内。会话、锁定和访问权限不会被复制；原项目保持不变。
+The copy of the last session may hold changes the repaired folder lacks: it stays open, and the repaired project opens in a window of its own.	上次会话的副本可能包含修复后的文件夹所缺少的更改:它会保持打开,修复后的项目将在单独的窗口中打开。
 The crossed wires get free cores of the cable in order	穿过的导线按顺序获得电缆的空闲芯线
 The current page belongs to option {}.	当前页属于选项 {}。
 The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for	宽度为路线一半的带，其边缘上的最暗点：中心线要求值的一半
@@ -3027,6 +3042,7 @@ The linked file is not found; the embedded copy is drawn	找不到关联文件�
 The list changed since it was shown	列表在显示后已更改
 The list changed since it was shown. Try again.	列表在显示后已更改。请重试。
 The list changed since it was shown; nothing was changed.	列表自显示以来已更改；未做任何更改。
+The list is not complete.	列表不完整。
 The local recovery copy is of {}: your latest changes are not in it yet	本地恢复副本的时间为 {}：尚不包含您最新的更改
 The lock was refused	锁定被拒绝
 The logo is fitted into this area keeping its aspect ratio	标志按原比例缩放到此区域中
@@ -3122,6 +3138,7 @@ The properties were changed on the project server meanwhile. Reload shows them; 
 The rail or mounting base; its accessories are the hooks, clamps and ballast	导轨或安装底座；其附件为挂钩、压块和压载
 The recalculation keeps frozen routes as long as they are still possible	只要仍然可行，重新计算会保留冻结的布线
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	无法打开上次会话的恢复副本；在打开的项目更改之前会保留它。
+The repair takes the damaged files from the backup of {} and makes the changes kept in the history after it again:	修复会从 {} 的备份中取出损坏的文件,并重新执行历史记录中保留的后续更改:
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	报表 线槽和导轨汇总 (定尺根数) 也列出母线系统的母线
 The report as tables and report pages	以表格和报表页显示报告
 The report block has changed	报表块已更改
@@ -3199,6 +3216,7 @@ They stay kept and are tried again at the next start.	它们会继续保留，�
 Thickness	厚度
 Thinner air needs more air flow	空气越稀薄，所需风量越大
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	此图纸不是导出的标题栏。请先将标题栏导出为 DXF 或 DWG，在 CAD 程序中放入您自己的标题栏，然后导入该文件。
+This editor has the project open: close it, then try again	此编辑器已打开该项目:请先关闭,然后重试
 This format is saved when the property is saved in the property database.	在属性数据库中保存该属性时，此格式才会保存。
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	此显卡驱动会将没有系统标题栏的窗口绘制在偏离鼠标指针的位置：OpenECraft 会保留系统标题栏
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	此安装由其软件包管理器或手动更新：OpenECraft 只会提示新版本。
@@ -3366,6 +3384,7 @@ Web at cutouts	开孔处筋宽
 Web between holes	孔间筋宽
 Welcome page	开始页
 Welcome to OpenECraft	欢迎使用 OpenECraft
+What cannot be recovered is missing from the project afterwards; what is left of it stays in the copies.	无法恢复的内容之后将在项目中缺失;其残留部分保留在副本中。
 What is new	新功能
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	安装板布局或三维视图中选中的内容在原理图中所在的页面：设备的主功能、连接的导线、电缆的芯线
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	在原理图中选中的内容也会在安装板布局和三维视图中选中，反过来也一样：设备、端子、导线和电缆
@@ -3647,6 +3666,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} cable passages to {}	{} 个到 {} 的电缆过孔
 {} cables	{} 根电缆
 {} cables, {} %	{} 根电缆，{} %
+{} cannot be repaired from its backup.	无法从备份修复 {}。
 {} catalog parts added	已添加 {} 个目录部件
 {} cells changed	已更改 {} 个单元格
 {} cells changed, {} problems: {}	已更改 {} 个单元格，{} 个问题：{}
@@ -3670,6 +3690,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} 个角点，{} m²，周长 {} m
 {} could not be imported as parts.	无法将 {} 作为部件导入。
 {} could not be imported.	无法导入 {}。
+{} could not be repaired.	无法修复 {}。
 {} details	{} 详细信息
 {} device descriptions imported	已导入 {} 个设备描述
 {} devices	{} 个设备
@@ -3823,6 +3844,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} 已在项目服务器上被更改。您输入的内容已保留；请再次创建副本以复制当前保存的状态。
 {} was imported into the parts database; its page no longer exists	{} 已导入部件数据库；其页面已不存在
 {} was not opened: the original could not be kept.	未打开 {}：无法保留原文件。
+{} was repaired. The files as they were: {}	{} 已修复。原来的文件:{}
 {} was taken there and is now {}.	{} 在目标中已被占用，现在为 {}。
 {} was written without what another program changed, and the project stays where it was: {}	{} 已写入，但不含其他程序所做的更改，项目仍保留在原位置：{}
 {} windows	{} 个窗口
@@ -3833,6 +3855,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} wires, {} – {} mm	{} 条导线，{} – {} mm
 {} {} is led through its control points: {} mm	{} {} 经过其控制点：{} mm
 {} {} of building {}	建筑物 {2} 的{0} {1}
+{} {}: here {}; there {}	{} {}：此处 {}；对方 {}
 {} {}: {} instead of {}	{} {}：{} 代替 {}
 {} {}: {} instead of {}, in the report blocks {}	{} {}：{} 代替 {}，报表块 {}
 {} {}: {} instead of {}, on the pages {}	{} {}：{} 代替 {}，页面 {}

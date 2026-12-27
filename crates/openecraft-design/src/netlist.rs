@@ -10,19 +10,23 @@ pub use paths::LocalRoutes;
 mod contacts;
 pub mod queries;
 pub use queries::NetQueries;
+pub mod shorts;
 pub mod landing;
 pub use landing::landings;
 mod page_edit;
+mod supply;
+pub use supply::supply_connections;
 pub(crate) use page_edit::{same_connections, same_cored};
 
 use crate::geom::P;
 use crate::device_boxes;
 use crate::model::{MovedLine, Page, Project, SymbolInst};
 pub use crate::model::connection::ConnectionKey;
+use crate::model::connection::KeptPages;
 use crate::symbols::{Func, SymbolDef};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::hash::Hash;
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 /// The function property naming the connection points of a symbol left free on purpose
 /// (designations separated by spaces): they are not reported as open.
@@ -80,6 +84,36 @@ pub struct Netlist {
     pub connection_point_net: HashMap<(u64, usize), usize>,
     /// (symbol id, pin index) of pins that touch nothing else.
     pub unconnected: Vec<(usize, u64, usize)>,
+    kept: Kept,
+}
+
+/// What drawing a page looks up in a netlist in every frame, made at the first use and dropped with the netlist. A
+/// copy of the netlist starts without it, and it takes no part in `==`.
+#[derive(Default)]
+struct Kept {
+    nets: OnceLock<NetPages>,
+    pages: KeptPages,
+}
+
+/// Which nets are on which pages.
+#[derive(Default)]
+struct NetPages {
+    /// The indices of the nets with wires on each page ([`Netlist::nets_on`]).
+    on: HashMap<usize, Vec<usize>>,
+    /// The wires of each net that follow each other on one page: the page and where they are in `Net::wires`.
+    runs: Vec<Vec<(usize, std::ops::Range<usize>)>>,
+}
+
+impl Clone for Kept {
+    fn clone(&self) -> Kept {
+        Kept::default()
+    }
+}
+
+impl PartialEq for Kept {
+    fn eq(&self, _: &Kept) -> bool {
+        true
+    }
 }
 
 struct Uf {
@@ -639,6 +673,43 @@ impl Netlist {
         nl
     }
 
+    /// The nets with a wire on the page of index `page`, in their order.
+    pub fn nets_on(&self, page: usize) -> impl Iterator<Item = &Net> {
+        self.runs_on(page).map(|(net, _)| net)
+    }
+
+    /// [`Netlist::nets_on`], each with its wires in runs of one page ([`NetPages::runs`]).
+    pub(crate) fn runs_on(&self, page: usize) -> impl Iterator<Item = (&Net, &[(usize, std::ops::Range<usize>)])> {
+        let nets = self.kept.nets.get_or_init(|| {
+            let mut out = NetPages::default();
+            for (i, net) in self.nets.iter().enumerate() {
+                let (mut runs, mut at) = (Vec::new(), 0);
+                for wires in net.wires.chunk_by(|a, b| a.0 == b.0) {
+                    runs.push((wires[0].0, at..at + wires.len()));
+                    at += wires.len();
+                    let nets = out.on.entry(wires[0].0).or_default();
+                    if nets.last() != Some(&i) {
+                        nets.push(i);
+                    }
+                }
+                out.runs.push(runs);
+            }
+            out
+        });
+        nets.on.get(&page).into_iter().flatten().map(|&i| (&self.nets[i], nets.runs[i].as_slice()))
+    }
+
+    /// The definition points on the wires of the nets on the page of index `page`, to read the numbers of
+    /// these nets with ([`crate::wirenum::number_in`]).
+    pub fn points_on<'a>(&self, prj: &'a Project, page: usize) -> crate::model::connection::Index<'a> {
+        crate::model::connection::Index::of_wires(prj, &self.kept.pages, self.runs_on(page).flat_map(|(net, runs)| runs.iter().map(|(page, at)| (*page, &net.wires[at.clone()]))))
+    }
+
+    /// Whether the page of index `page` holds a wire that sets a colour, a cross-section or a connection class.
+    pub(crate) fn may_set_values(&self, prj: &Project, page: usize) -> bool {
+        self.kept.pages.of(prj, page).is_none_or(|p| p.sets_values)
+    }
+
     pub fn net_of_wire(&self, id: u64) -> Option<&Net> {
         self.wire_net.get(&id).map(|&i| &self.nets[i])
     }
@@ -819,8 +890,8 @@ pub fn wire_cores(connections: &[Connection]) -> WireCores<'_> {
     wire_cores_where(connections, |_| true)
 }
 
-/// [`wire_cores`] of the wires of page `pi` alone, for what draws one page: the wires of the
-/// other pages are not looked up.
+/// [`wire_cores`] of the wires of page `pi` alone: the wires of the other pages are not looked up. What draws a
+/// page asks its analysis, which keeps them.
 pub fn wire_cores_on_page(connections: &[Connection], pi: usize) -> WireCores<'_> {
     wire_cores_where(connections, |page| page == pi)
 }

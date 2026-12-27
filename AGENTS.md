@@ -201,6 +201,8 @@ Several contributors run AI agents on several computers at once. These rules kee
 - The description says what changed, what is left, the choices a reviewer should look at, and
   where the checks passed. Keep it short, and post no progress comments on issues: the assignee
   and the draft say it.
+- When you are finished with a pull request, take it out of draft (`gh pr ready <n>`) and assign it to `nilres`
+  (`gh pr edit <n> --add-assignee nilres`), without being asked. One you still work on stays a draft.
 - Request the review of another contributor, a different one in turn. Approved pull requests
   labelled `ready` are merged in batches. Never force-push `master`.
 - Each worktree's `target/` grows to 5 to 40 GB: delete it once the branch is pushed.

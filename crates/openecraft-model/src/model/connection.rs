@@ -2,11 +2,12 @@
 //! drawing, never stored with the connection itself; and the values its definition
 //! points give, read through one funnel ([`effective`]).
 
-use super::{ConnDef, Project, Wire, P};
+use super::{ConnDef, Page, Project, Wire, P};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::fmt;
 use std::str::FromStr;
+use std::sync::{Arc, Mutex, PoisonError, Weak};
 
 /// Names a connection by its two connection points, sorted, so that exchanging the
 /// source and target ends keeps the key. A connection point is `(symbol id, pin index)`
@@ -109,7 +110,11 @@ pub fn locate(prj: &Project, end: PinKey) -> Option<(usize, usize)> {
 /// The points bound to their line, by (page, line), built once per query run. A point
 /// whose `line` names a wire it does not lie on is left out (an orphan).
 #[derive(Default)]
-pub struct Index<'a>(HashMap<(usize, u64), Vec<&'a ConnDef>>);
+pub struct Index<'a> {
+    points: HashMap<(usize, u64), Vec<&'a ConnDef>>,
+    /// Known to have no wire with a number of its own among those it was built for ([`Index::of_wires`]).
+    pub unnumbered: bool,
+}
 
 impl<'a> Index<'a> {
     /// The points of the pages `pages`.
@@ -117,16 +122,29 @@ impl<'a> Index<'a> {
         let mut map: HashMap<(usize, u64), Vec<&'a ConnDef>> = HashMap::new();
         for pi in pages.into_iter().collect::<BTreeSet<_>>() {
             let Some(pg) = prj.pages.get(pi).filter(|pg| !pg.conn_defs.is_empty()) else { continue };
-            let mut points: Vec<&ConnDef> = pg.conn_defs.iter().filter(|c| c.line != 0).collect();
-            points.sort_by_key(|c| c.line);
-            for w in &pg.wires {
-                let on = &points[points.partition_point(|c| c.line < w.id)..];
-                for cd in on.iter().take_while(|c| c.line == w.id).filter(|c| c.lies_on(w)) {
-                    map.entry((pi, w.id)).or_default().push(cd);
+            for (line, i) in points_on(pg) {
+                map.entry((pi, line)).or_default().push(&pg.conn_defs[i]);
+            }
+        }
+        Index { points: map, unnumbered: false }
+    }
+
+    /// The points of the wires `runs` (page index, wires of that page as in a net) alone, for the connections that
+    /// hold them, from what `kept` keeps of their pages.
+    pub fn of_wires<'n>(prj: &'a Project, kept: &KeptPages, runs: impl IntoIterator<Item = (usize, &'n [(usize, u64)])>) -> Self {
+        let mut out = Index { points: HashMap::new(), unnumbered: true };
+        for (pi, wires) in runs {
+            let Some(page) = kept.of(prj, pi) else { continue };
+            out.unnumbered &= !page.numbered;
+            for (_, id) in wires.iter().filter(|_| !page.points.is_empty()) {
+                let on = page.points[page.points.partition_point(|(line, _)| line < id)..].iter().take_while(|(line, _)| line == id);
+                let found: Vec<&ConnDef> = on.map(|(_, i)| &prj.pages[pi].conn_defs[*i]).collect();
+                if !found.is_empty() {
+                    out.points.insert((pi, *id), found);
                 }
             }
         }
-        Index(map)
+        out
     }
 
     /// The points of the whole project.
@@ -135,10 +153,72 @@ impl<'a> Index<'a> {
     }
 }
 
+/// The points of a page that lie on their line: the ID of the wire and the index in `Page::conn_defs`.
+fn points_on(pg: &Page) -> Vec<(u64, usize)> {
+    let mut points: Vec<(usize, &ConnDef)> = pg.conn_defs.iter().enumerate().filter(|(_, c)| c.line != 0).collect();
+    if points.is_empty() {
+        return Vec::new();
+    }
+    points.sort_by_key(|(_, c)| c.line);
+    let mut out = Vec::new();
+    for w in &pg.wires {
+        let on = &points[points.partition_point(|(_, c)| c.line < w.id)..];
+        out.extend(on.iter().take_while(|(_, c)| c.line == w.id).filter(|(_, c)| c.lies_on(w)).map(|(i, _)| (w.id, *i)));
+    }
+    out
+}
+
+/// What the wires of a page give the connections they belong to.
+pub struct PageWires {
+    /// [`points_on`], by the ID of the wire.
+    points: Vec<(u64, usize)>,
+    /// A wire has a colour, a cross-section or a connection class ([`Wire::sets_values`]).
+    pub sets_values: bool,
+    /// A wire has a number of its own (a project not read since, [`Project::normalize`]).
+    numbered: bool,
+}
+
+/// [`PageWires`] of the pages of a project, read again only for a page that changed: a potential has wires on every
+/// page, and the page a drag changes is one of them. A page is told by its address: the weak reference held here
+/// keeps the address taken and makes a write to the page move it ([`Arc::make_mut`]).
+#[derive(Default)]
+pub struct KeptPages(Mutex<Vec<KeptPage>>);
+
+type KeptPage = Option<(Weak<Page>, Arc<PageWires>)>;
+
+impl KeptPages {
+    /// What the wires of the page of index `page` give; none without such a page.
+    pub fn of(&self, prj: &Project, page: usize) -> Option<Arc<PageWires>> {
+        let now = prj.pages.as_arcs().get(page)?;
+        let mut kept = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        if kept.len() <= page {
+            kept.resize_with(page + 1, || None);
+        }
+        if let Some((of, wires)) = &kept[page] {
+            if std::ptr::eq(of.as_ptr(), Arc::as_ptr(now)) {
+                return Some(wires.clone());
+            }
+        }
+        let mut points = points_on(now);
+        points.sort_by_key(|(line, _)| *line);
+        let numbered = now.wires.iter().any(Wire::has_legacy_number);
+        let wires = Arc::new(PageWires { points, sets_values: now.wires.iter().any(Wire::sets_values), numbered });
+        kept[page] = Some((Arc::downgrade(now), wires.clone()));
+        Some(wires)
+    }
+}
+
+impl Wire {
+    /// Whether the wire sets a colour, a cross-section or a connection class.
+    pub fn sets_values(&self) -> bool {
+        !self.color.is_empty() || !self.cross_section.is_empty() || !self.class.is_empty()
+    }
+}
+
 /// The points on the wires `wires` of a connection (page index, wire ID): those placed by
 /// hand first, then those placed for a number ([`ConnDef::hidden`]), each lowest ID first.
 pub fn definition_points_of<'a>(index: &Index<'a>, wires: &[(usize, u64)]) -> Vec<&'a ConnDef> {
-    let mut v: Vec<&ConnDef> = wires.iter().filter_map(|w| index.0.get(w)).flatten().copied().collect();
+    let mut v: Vec<&ConnDef> = wires.iter().filter_map(|w| index.points.get(w)).flatten().copied().collect();
     v.sort_by_key(|c| (c.hidden, c.id));
     v.dedup_by_key(|c| c.id);
     v

@@ -108,7 +108,7 @@ impl CommandBridge for CheckedBatchBridge<'_, '_> {
                     let (prj, number) = (self.batch.project(), a.req("number"));
                     devices::check_tag(prj, a.req("tag"))?;
                     let part = devices::find_part(prj, number).ok_or_else(|| devices::unknown_part(Some(prj), number, None))?;
-                    self.batch.step_change(self.plugins, t.name, |prj| devices::assign_part(prj, part.clone(), &a))
+                    self.batch.step_change(self.plugins, t.name, |prj| devices::assign_part(prj, vec![part.clone()], &a))
                 }
                 _ => Err(coded(ErrorKind::Refused, format!("{name} cannot be called inside run_code"))),
             };

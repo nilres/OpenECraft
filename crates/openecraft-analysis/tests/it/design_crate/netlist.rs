@@ -1,16 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::netlist::*;
 // uses of the module
-use openecraft_core::netlist::paths::LocalRoutes;
-use openecraft_core::netlist::queries::NetQueries;
-use openecraft_core::netlist::landing::landings;
 use openecraft_core::geom::P;
-use openecraft_core::device_boxes;
 use openecraft_core::model::{Page, PageKind, Project, SymbolInst};
-use openecraft_core::symbols::{Func, SymbolDef};
-use std::collections::{HashMap, HashSet};
-use std::hash::Hash;
-use std::sync::Arc;
+use openecraft_core::symbols::Func;
 use openecraft_core::geom::on_segment_interior;
 
 #[test]

@@ -3205,7 +3205,7 @@ fn pages_are_drawn_by_the_graphics_card_only_when_asked_and_while_it_works() {
     let mut prj = demo_project();
     let ctx = egui::Context::default();
     let mut ed = Editor { zoom: 2.0, offset: Vec2::ZERO, fit_pending: false, ..Default::default() };
-    assert_eq!(gpu_frame(&ctx, &mut ed, &mut prj, 0), 0, "the painter without OEC_GPU_PAGES");
+    assert_eq!(gpu_frame(&ctx, &mut ed, &mut prj, 0), 0, "the painter without the graphics card");
     assert!(ed.scene_stats.is_none());
     ed.gpu_pages = true;
     assert!(gpu_frame(&ctx, &mut ed, &mut prj, 0) > 0);
@@ -3221,6 +3221,87 @@ fn pages_are_drawn_by_the_graphics_card_only_when_asked_and_while_it_works() {
     ed.page_gpu.fail();
     assert_eq!(gpu_frame(&ctx, &mut ed, &mut prj, 0), 0);
     assert!(ed.scene_stats.is_none());
+}
+
+#[test]
+fn the_frame_the_card_cannot_draw_is_the_painters() {
+    let mut k = Kept::new(kept_page());
+    let painter = k.frame(false);
+    // A page that has to be sent, and the card has no room for it.
+    k.scene.ed.selection.insert(20);
+    k.scene.ed.page_gpu.refuse_next();
+    k.frame(true);
+    assert!(k.scene.ed.gpu_failed() && k.scene.ed.scene_stats.is_none() && k.scene.ed.scenes.is_empty());
+    k.scene.ed.page_gpu = Default::default();
+    k.scene.ed.selection.clear();
+    k.scene.ed.page_gpu.refuse_next();
+    assert!(k.frame(true) == painter, "the same frame has the page");
+    // It stays the painter's, without a frame asked for again and again.
+    assert!(k.frame(true) == painter && k.scene.ed.gpu_failed());
+}
+
+#[test]
+fn a_page_shown_before_is_kept_and_drawn_as_the_project_is_now() {
+    let mut k = Kept::new(kept_page());
+    assert!(k.shows("another page", |k| k.page = 1));
+    assert!(!k.shows("back to the page", |k| k.page = 0));
+    // An edit of the page while another is shown.
+    k.page = 1;
+    k.frame(true);
+    k.edit(|prj| prj.pages[0].symbols[1].pos = p(150., 110.));
+    k.frame(true);
+    assert!(k.shows("the page edited meanwhile", |k| k.page = 0));
+    // Its light picture, and another size of its texts.
+    k.page = 1;
+    k.frame(true);
+    k.page = 0;
+    assert!(!k.shows("the light canvas at another zoom", |k| {
+        k.page = 0;
+        k.dark = false;
+        k.each(|ed| ed.zoom = 3.0);
+    }));
+}
+
+#[test]
+fn the_pages_kept_are_limited_by_their_bytes() {
+    let prj = demo_project();
+    let pages = prj.pages.len();
+    let mut k = Kept::new(prj);
+    let show = |k: &mut Kept, page| {
+        k.page = page;
+        k.frame(true);
+        k.scene.ed.scene_stats.expect("drawn from the scene")
+    };
+    let all: Vec<_> = (0..pages).map(|i| show(&mut k, i)).collect();
+    assert!(all.iter().all(|s| s.page_bytes > 0));
+    assert_eq!(all.last().unwrap().kept_pages, pages - 1, "the demo fits");
+    assert!(!show(&mut k, 0).recorded, "the first page again");
+    // Room for the two shown last, not for a third.
+    let (a, b, c) = (show(&mut k, 1).page_bytes, show(&mut k, 2).page_bytes, show(&mut k, 3).page_bytes);
+    assert!(a > 1 && c > 0);
+    k.scene.ed.kept_bytes = b + c + a / 2;
+    let now = show(&mut k, 4);
+    assert_eq!((now.kept_pages, now.kept_bytes), (2, b + c));
+    assert!(!show(&mut k, 3).recorded && show(&mut k, 1).recorded, "the oldest went first");
+    // The page shown stays, however large.
+    k.scene.ed.kept_bytes = 0;
+    assert_eq!(show(&mut k, 1).kept_pages, 0);
+    assert!(!show(&mut k, 1).recorded);
+}
+
+#[test]
+fn every_editor_draws_with_the_graphics_card_or_none_does() {
+    let mut k = Kept::new(kept_page());
+    let ed = &mut k.scene.ed;
+    let mut second = ed.for_second_page();
+    assert!(second.gpu_pages && second.page_gpu.same(&ed.page_gpu));
+    second.page_gpu.fail();
+    assert!(ed.gpu_failed());
+    // The setting turned off: nothing is kept.
+    ed.use_graphics_card(None);
+    assert!(!ed.gpu_pages && ed.scenes.is_empty());
+    second.share_graphics_card(ed);
+    assert!(!second.gpu_pages);
 }
 
 #[test]
@@ -3263,7 +3344,7 @@ impl Window {
             draw(ed, ui);
             let pal = Palette::new(dark);
             let view = crate::scene2d::View::of(ui.painter(), ed.screen.min + ed.offset, ed.zoom, &pal);
-            twin = ed.scene.as_ref().map(|k| k.scene.expand(&view));
+            twin = ed.scenes.last().map(|k| k.scene.expand(&view));
         });
         for s in out.shapes.iter_mut().filter(|s| matches!(s.shape, EShape::Callback(_))) {
             s.shape = twin.take().map_or(EShape::Noop, EShape::mesh);

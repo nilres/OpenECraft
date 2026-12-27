@@ -9,6 +9,8 @@ A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD
 A short title for the problem (optional)	Короткий заголовок проблеми (необов'язково)
 Accessories of this part	Приладдя цього виробу
 Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	Приладдя працює лише разом із виробами, до яких воно підходить. Виріб перелічує своє приладдя, приладдя — вироби, до яких підходить; достатньо одного боку.
+Accessory list: {}	Список приладдя: {}
+Accessory lists	Списки приладдя
 Accessory, mounted: {}	Приладдя, монтаж: {}
 Add connection point	Додати точку підключення
 Add cutout	Додати виріз
@@ -19,6 +21,7 @@ Add to the parts database	Додати до бази даних виробів
 Adds the macros of the file to the macro library	Додає макроси з файлу до бібліотеки макросів
 All parts are up to date	Усі вироби актуальні
 Already in the parts database	Уже є в базі даних виробів
+An accessory cannot have accessories of its own.	Приладдя не може мати власного приладдя.
 Apply {} updates	Застосувати оновлення ({})
 Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Зони корпусу без пристроїв (розміщення) або без вирізів і отворів (виріз); положення й розмір у координатах грані, як у її елементів.
 Check the parts database for updates	Перевірити базу даних виробів на оновлення
@@ -71,6 +74,7 @@ Import SVG…	Імпортувати SVG…
 Import its model…	Імпортувати її модель…
 In the door in front of the part when it is mounted on the mounting plate	У дверцятах перед виробом, коли його встановлено на монтажній панелі
 In the door, when they differ from the cutouts	У дверцятах, якщо вони відрізняються від вирізів
+Insert the list complete	Вставляти список повністю
 Internal values of the EPLAN part exchange (0: undefined)	Внутрішні значення обміну виробами EPLAN (0: не визначено)
 Isometric view, everything shown	Ізометричний вигляд, усе видно
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Підключення виконується лише до сервера виробів, який ви вказуєте; він отримує ваші запити, ваші дані для входу та вироби, які ви зберігаєте. Його оператор має власне повідомлення про конфіденційність.

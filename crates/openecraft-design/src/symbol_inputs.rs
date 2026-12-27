@@ -83,6 +83,7 @@ pub struct Definition {
 /// Refused for inputs and conditions with problems, and when a connection point with a wire or
 /// a connection of a placed symbol would disappear.
 pub fn define_symbol_inputs(prj: &mut Project, key: &str, change: &Definition) -> Result<(), String> {
+    prj.refuse_shadowed("symbol", key)?;
     let old = prj.symbols.iter().find(|u| u.key == key).ok_or_else(|| tr_fmt!("Unknown user symbol: {}", key))?.clone();
     let mut new = old.clone();
     if let Some(inputs) = &change.inputs {
@@ -254,9 +255,10 @@ fn refuse_wired(prj: &Project, lost: &[PinRef]) -> Result<(), String> {
 /// it does not take, and library symbols with conditions that do not work.
 pub fn problems(prj: &Project) -> Vec<Issue> {
     let mut out = Vec::new();
-    let symbols: BTreeMap<&str, &UserSymbol> = prj.symbols.iter().map(|u| (u.key.as_str(), u)).collect();
+    let own = prj.own_symbols();
+    let symbols: BTreeMap<&str, &UserSymbol> = own.iter().map(|u| (u.key.as_str(), *u)).collect();
     let name = |u: &UserSymbol| if u.name.is_empty() { u.key.clone() } else { u.name.clone() };
-    for u in prj.symbols.iter() {
+    for u in own.iter().copied() {
         out.extend(inputs::problems(u).into_iter().map(|e| issue!(Severity::Error, None, "Symbol {}: {}", name(u), e)));
     }
     for (page, s) in prj.pages.iter().enumerate().flat_map(|(page, pg)| pg.symbols.iter().map(move |s| (page, s))) {

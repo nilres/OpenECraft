@@ -633,6 +633,7 @@ pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<(Op
             Ok(())
         })?,
         Step::PartPicture { key, prim, file } => super::edit_copy(session, "set_part_picture", |prj| {
+            prj.refuse_shadowed("symbol", &key)?;
             let u = prj.symbols.iter_mut().find(|u| u.key == key).ok_or_else(gone)?;
             let Some(Prim::PartPicture { name, data, .. }) = u.prims.get_mut(prim).map(Prim::plain_mut) else {
                 return Err(tr("The part picture is no longer in the symbol").to_string());
@@ -648,6 +649,7 @@ pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<(Op
             Ok(())
         })?,
         Step::Append { key, parts } => super::edit_copy(session, "import_dxf_symbol_append", |prj| {
+            prj.refuse_shadowed("symbol", &key)?;
             let u = prj.symbols.iter_mut().find(|u| u.key == key).ok_or_else(gone)?;
             parts.append_to(u);
             shown = Some(key.clone());
@@ -717,6 +719,7 @@ pub fn open_symbol(session: &mut crate::session::Session, index: usize, mut afte
     if same_symbol(now, &after) {
         return Ok(());
     }
+    prj.refuse_shadowed("symbol", &after.key)?;
     if (now.name.trim(), now.library.trim()) != (after.name.trim(), after.library.trim()) && name_taken(prj, &after) {
         return Err(tr_fmt!("Another symbol of the library {} is named {}", after.library.trim(), after.name.trim()));
     }

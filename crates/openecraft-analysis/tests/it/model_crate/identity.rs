@@ -1,5 +1,3 @@
-#![allow(unused_imports)]
-use openecraft_core::identity::*;
 // uses of the module
 use openecraft_core::model::Project;
 use std::collections::BTreeSet;

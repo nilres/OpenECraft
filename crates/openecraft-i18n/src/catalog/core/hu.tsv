@@ -121,6 +121,7 @@ Ammeter, reactive current	Árammérő, meddő áram
 Ampere	Amper
 Ampere-hour meter	Amperóra-számláló
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	A(z) {} kliens azonosítója, amelynek nincs {} fájlja (a kliens {} azonosítója a fájlokban)
+An accessory list needs a name	A tartozéklistának név kell
 An address expected instead of {}	{} helyett cím várható
 An enclosure or panel item shows a tag other than the name of its device	Egy szekrény vagy elrendezési elem a készüléke nevétől eltérő azonosítót mutat
 An escape route has at least two points	A menekülési útvonalnak legalább két pontja van
@@ -221,7 +222,6 @@ Buried	Földbe fektetett
 Bus address	Buszcím
 Bus connection to {}: the station does not exist	Buszkapcsolat ehhez: {}: az állomás nem létezik
 Bus connection {} - {}: cable {} does not exist	{} - {} buszkapcsolat: a(z) {} kábel nem létezik
-Bus coupler	Buszcsatoló
 Busbar machine	Sínmegmunkáló gép
 Busbar ratings	Gyűjtősínek névleges értékei
 Busbar system	Gyűjtősínrendszer
@@ -233,7 +233,6 @@ By device	Készülék szerint
 By position (top left first)	Pozíció szerint (először bal felül)
 By wire number	Vezetékszám szerint
 CH (Switzerland)	CH (Svájc)
-CPU	CPU
 Cable bridge	Kábelhíd
 Cable connection diagram	Kábelbekötési terv
 Cable definition on page {} refers to the unknown cable {}	A(z) {}. oldalon lévő kábeldefiníció az ismeretlen {} kábelre hivatkozik
@@ -1684,7 +1683,6 @@ Power module	Tápmodul
 Power per area (W/m²)	Teljesítmény területenként (W/m²)
 Power supplies, transformers	Tápegységek, transzformátorok
 Power supplies, transformers and batteries	Tápegységek, transzformátorok és akkumulátorok
-Power supply	Betáplálás
 Power supply AC/DC	Tápegység AC/DC
 Power supply and transformers	Tápellátás és transzformátorok
 Power supply load budget	Tápegységek terhelési mérlege
@@ -2191,6 +2189,9 @@ Switchgear assembly {}	{}. kapcsolóberendezés
 Switching frequency	Kapcsolási gyakoriság
 Switching output	Kapcsolókimenet
 Symbol {} belongs to no device: it is no placement of a function	A(z) {} szimbólum nem tartozik készülékhez: nem egy funkció elhelyezése
+Symbol {} of the standard {} has another function than the shipped one it replaces: the nets of its pages may differ	A(z) {} szimbólumnak a(z) {} szabványban más a funkciója, mint a programmal szállítottnak, amelyet helyettesít: oldalainak hálózatai eltérhetnek
+Symbol {} of the standard {} has other connection points than the shipped one it replaces: wires may no longer reach it	A(z) {} szimbólumnak a(z) {} szabványban más csatlakozási pontjai vannak, mint a programmal szállítottnak, amelyet helyettesít: a vezetékek talán már nem érik el
+Symbol {} of the standard {} joins its connection points in another way than the shipped one it replaces: the nets of its pages may differ	A(z) {} szimbólum a(z) {} szabványban másképp köti össze a csatlakozási pontjait, mint a programmal szállított, amelyet helyettesít: oldalainak hálózatai eltérhetnek
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Szimbólumok különálló vonalakként és szövegekként blokkok helyett, amelyekben az eszközjelölések és a csatlakozási pontok attribútumok
 Symbols {} and {} have the same item number {}	A(z) {} és {} szimbólumnak azonos a tételszáma: {}
 Syntax error in the formula at {}	Szintaktikai hiba a képletben itt: {}
@@ -2247,6 +2248,7 @@ The PLC has no input or output {}	A PLC-nek nincs {} bemenete vagy kimenete
 The SolidCraft design has no bodies	A SolidCraft-tervben nincsenek testek
 The SolidCraft design is damaged	A SolidCraft-terv sérült
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	A SolidCraft-tervet a modellje nélkül mentették: mentse a SolidCraftban a modell gyorsítótárával
+The accessory list {} is empty	A(z) {} tartozéklista üres
 The answer is OK, Not OK or Not applicable, not {}	A válasz OK, Nem OK vagy Nem alkalmazható, nem {}
 The archive contains no project	Az archívum nem tartalmaz projektet
 The archive has no manifest	Az archívumnak nincs manifestje
@@ -2258,6 +2260,7 @@ The board has no outline on the layer Edge.Cuts	A NYÁK-nak nincs körvonala az 
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	A szekrénysor a helyiségében: L alakú alaprajz, belső fal, ajtó és ablak, a szekrénysor a helyén, egy sín dugaszolóaljzattal a falon, falra szerelt vészvilágító lámpa és kábeltálca a mennyezet alatt.
 The cable of {} needs at least {} cores	A(z) {} kábelének legalább {} érre van szüksége
 The change would change what {} stands for in another element	A módosítás megváltoztatná, mit jelent {} egy másik elemben
+The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	A választott ellenőrzési séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The codes set class by class for this project; a project template passes them on	Az ehhez a projekthez osztályonként megadott kódok; a projektsablon továbbadja őket
 The comment does not end	A megjegyzés nincs lezárva
 The comparison scheme {} has more than one rule for the kind {}	A(z) {} összehasonlítási sémának egynél több szabálya van ehhez a fajtához: {}
@@ -2333,6 +2336,7 @@ The middle of the task area has to lie in the floor plan of {}	A látási felada
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A hálózati listában nincsenek csatlakozók (J, P, X, CN, TB referenciák): adja meg azokat az alkatrészeket, amelyek érintkezői a NYÁK csatlakozásai
 The next free id is already in use	A következő szabad azonosító már foglalt
+The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	A revízióindexhez választott számozási séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	A(z) {} fajta számozási sémája a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} fajta számozási sémája a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The operation journal cannot be written ({}): {}	A műveletnapló nem írható ({}): {}
@@ -2389,6 +2393,7 @@ The result of a format needs at least one part	Egy formátum eredményéhez lega
 The revision is already released	A revízió már ki van adva
 The revision is not approved	A revízió nincs jóváhagyva
 The revision is not in review	A revízió nincs véleményezés alatt
+The revision style chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	A választott revízióstílus már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A szekrénysor helyisége a szivattyúival: a szivattyúmotorok a szekrénytetők kábeltömszelencéin át kapnak tápot, egy szivattyú és egy tartály a padlón, golyóscsapok és egy nyomásmérő a falon, a vízkör DN25-ös csövei pedig 3D-ben egy fali csővezeték-nyomvonal mentén haladnak.
 The scale must be greater than 0	A méretaránynak 0-nál nagyobbnak kell lennie
 The scheme needs a name	A sémához név szükséges
@@ -2398,6 +2403,8 @@ The subproject needs a name	Az alprojekthez név szükséges
 The symbol has no connection points.	A szimbólumnak nincsenek csatlakozási pontjai.
 The symbol has no inputs	A szimbólumnak nincsenek bemenetei
 The symbol has no name.	A szimbólumnak nincs neve.
+The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} szimbólum a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The symbol {} would have other connection points than the one it replaces: missing {}; new {}. Give both the same designations and positions	A(z) {} szimbólumnak más csatlakozási pontjai lennének, mint annak, amelyet helyettesít: hiányzik {}; új {}. Adjon mindkettőnek azonos jelöléseket és pozíciókat
 The time of day is 0 to 24 hours	A napszak 0–24 óra
 The time zone is -12 to 14 hours from UTC	Az időzóna -12–14 órával tér el az UTC-től
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} szövegmező a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
@@ -2769,6 +2776,7 @@ yellow	sárga
 {} (rear)	{} (hátul)
 {} (routed)	{} (fektetve)
 {} (set on another wire of this connection)	{} (az összeköttetés egy másik vezetékén beállítva)
+{} (the files as they were: {})	{} (az eredeti fájlok: {})
 {} (unused)	{} (nem használt)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nincs bekötve a potenciálkiegyenlítésbe
 {} and {} are both a terminal strip, plug or PLC card and cannot be merged	{} és {} egyaránt sorkapocsléc, csatlakozó vagy PLC-kártya, ezért nem vonhatók össze
@@ -2889,6 +2897,8 @@ yellow	sárga
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} lap alaprajz: {} helyiség, {} ajtó és {} készülék van rajtuk
 {} single part assignments converted to part lists	{} egyedi alkatrész-hozzárendelés alkatrészlistává alakítva
 {} stands outside the plot boundary	{} a telekhatáron kívül áll
+{} symbols or defaults of symbols name a property arrangement that is in no standard of the project any more: assign another one, or restore its file	{} szimbólum vagy szimbólum-alapérték olyan tulajdonságelrendezést nevez meg, amely már a projekt egyik szabványában sincs meg: rendeljen hozzá másikat, vagy állítsa vissza a fájlját
+{} symbols show other texts than their property arrangement {} places: place it again at all symbols using it, which keeps texts changed at a symbol	{} szimbólum más szövegeket mutat, mint amelyeket a tulajdonságelrendezése ({}) elhelyez: helyezze el újra minden azt használó szimbólumon; a szimbólumon módosított szövegek megmaradnak
 {} symbols, {} wires, {} texts / graphics	{} szimbólum, {} vezeték, {} szöveg / grafika
 {} takes a colour written #rrggbb, not {}	{} #rrggbb formában írt színt fogad el, nem {}
 {} takes a number	{} számot fogad

@@ -563,7 +563,7 @@ impl<'a> ProjectHost<'a> {
                 let (prj, number) = (self.work.project(), a.req("number"));
                 devices::check_tag(prj, a.req("tag"))?;
                 let part = devices::find_part(prj, number).ok_or_else(|| devices::unknown_part(Some(prj), number, None))?;
-                self.work.change(tool.name, &mut |prj| devices::assign_part(prj, part.clone(), &a))
+                self.work.change(tool.name, &mut |prj| devices::assign_part(prj, vec![part.clone()], &a))
             }
             "add_title_block_image" => {
                 self.work.change(tool.name, &mut |prj| openecraft_api::builtin::sheets::add_title_block_image(prj, &a, None))
