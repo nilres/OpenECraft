@@ -1,4 +1,5 @@
-use serde_json::json;
+use crate::builtin::testing::{demo_session, run};
+use serde_json::{json, Value};
 
 #[test]
 fn the_table_commands_make_typed_steps_that_undo() {
@@ -29,4 +30,16 @@ fn find_shorts_names_the_wire_between_two_potentials() {
     assert_eq!(found["shorts"][0]["joints"], serde_json::json!([{ "kind": "wire", "page": prj.pages[0].name, "id": 3, "ends": [[20.0, 24.0], [60.0, 24.0]] }]));
     prj.pages[0].wires.clear();
     assert_eq!(run(&prj)["shorts"], serde_json::json!([]));
+}
+
+#[test]
+fn nets_are_listed_by_page_and_potential() {
+    let mut s = demo_session();
+    let mut nets = |args: Value| run(&mut s, "list_nets", args).unwrap()["pins"].as_array().unwrap().iter().map(|p| p["net"].as_u64().unwrap()).collect::<std::collections::BTreeSet<_>>();
+    let all = nets(json!({}));
+    let page = nets(json!({ "page": "2" }));
+    let l1 = nets(json!({ "potential": "L1" }));
+    assert!(!page.is_empty() && page.len() < all.len() && page.is_subset(&all));
+    assert!(!l1.is_empty() && l1.len() < all.len() && l1.is_subset(&all));
+    assert!(nets(json!({ "potential": "no such potential" })).is_empty());
 }

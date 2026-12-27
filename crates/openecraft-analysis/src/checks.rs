@@ -55,7 +55,7 @@ pub fn builtin() -> Vec<Check> {
         reading("potentials", tr_const!("Potential definitions"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open], |prj, rd| check_potentials(prj, rd.netlist(), rd.open())).explained(tr_const!("A potential is not defined or defined twice, a wire differs in colour or cross-section from the definition of its potential, or green-yellow is not used for the protective conductor alone. Fix: define the potential once in the Potentials pane, and set the colour or cross-section of the wire back to that of the potential, or change the definition.")),
         reading("plugs", tr_const!("Plugs"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::plugs::problems(prj).into_iter().map(|(message, target)| Issue::plain(Severity::Warning, message, target)).collect()).explained(tr_const!("A pin of a plug is placed more than once, the plug has more pins than its parts, or its counterpart is no plug, does not exist or is not coupled back to it. Fix: give the pin another designation, choose a part with enough pins, or couple the two plugs with each other.")),
         reading("connectors", tr_const!("Connector pin-outs and flat cables"), &[Area::Pages, Area::Rest, Area::Connections], |prj, rd| openecraft_core::pinout::problems(prj, rd.connections())).explained(tr_const!("A connector uses a pin its part does not have, or a flat cable does not fit its connector: another number of cores, or a core on another pin than its own. Fix: correct the pin designation, choose a fitting part, or connect the cores in the order of the pins.")),
-        reading("terminal_strips_and_plc", tr_const!("Terminal strips and PLC addresses"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| check_strips_and_plc(prj, rd.netlist())).explained(tr_const!("A jumper of a terminal strip joins no terminals, ends at one that is not on the strip or does not fit the terminal, or a PLC address or symbolic address is used more than once. Fix: set the jumper again in the strip window, and give each PLC point an address of its own.")),
+        reading("terminal_strips_and_plc", tr_const!("Terminal strips and PLC addresses"), &[Area::Pages, Area::Rest, Area::Layout, Area::Netlist], |prj, rd| check_strips_and_plc(prj, rd.netlist())).explained(tr_const!("A jumper of a terminal strip joins no terminals, ends at one that is not on the strip or does not fit the terminal, or a PLC address or symbolic address is used more than once. Fix: set the jumper again in the strip window, and give each PLC point an address of its own.")),
         reading("plc_hardware", tr_const!("PLC hardware"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::plc_hw::problems(prj)).explained(tr_const!("The hardware of the PLC does not add up: a card, station, rack, port or bus connection names something that does not exist, a slot or address is taken twice, or a card has more points than its module. Fix: correct the station, rack, slot, address or bus connection of the card or station named.")),
         reading("duct_fill", tr_const!("Duct fill levels"), &[Area::Layout, Area::DuctFill], |prj, rd| check_duct_fill(prj, rd.duct_fill())).explained(tr_const!("The wires laid through a cable duct take more of its cross-section than its limit allows. Fix: choose a larger duct, lead wires through another duct, or change the limit of the duct.")),
         reading("climate", tr_const!("Enclosure climate"), &[Area::Pages, Area::Rest], |prj, _| check_climate(prj)).explained(tr_const!("The power loss of the devices heats the enclosure above the highest temperature set for it. Fix: add the ventilation or cooling the message names, choose a larger enclosure, or correct the power loss of the parts and the ambient temperature.")).local(),
@@ -1345,7 +1345,7 @@ fn check_pole_pairs(prj: &Project) -> Vec<Issue> {
 }
 
 /// Jumper links that are loose, run in a circle or have a kind their terminal does not take,
-/// PLC addresses and symbolic addresses used more than once.
+/// terminal parts of a strip no terminal uses, PLC addresses and symbolic addresses used more than once.
 fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     use openecraft_core::strips::LinkProblem;
     let mut v = Vec::new();
@@ -1364,6 +1364,11 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
             v.push(Issue::plain(severity, message, None));
         }
         v.extend(openecraft_core::strips::level_problems(prj, strip).into_iter().map(|m| Issue::plain(Severity::Warning, m, None)));
+    }
+    for tag in prj.devices.keys() {
+        for (id, part) in openecraft_core::strips::unused_terminal_parts(prj, tag) {
+            v.push(openecraft_core::issue!(Severity::Info, None, "{}: no terminal uses part {}, it is missing from the bill of materials", tag, part).about([id]).discriminated(part));
+        }
     }
     for (addr, points) in openecraft_core::plc::duplicate_addresses(prj, nl) {
         let mut cards: Vec<&str> = points.iter().map(|p| p.card.as_str()).collect();

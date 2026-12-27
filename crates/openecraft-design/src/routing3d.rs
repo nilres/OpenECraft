@@ -100,6 +100,41 @@ pub enum Status {
     Unrouted(String),
 }
 
+/// What keeps a route from finding a way.
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct Obstacle {
+    /// The bend radius a way exists with, mm: the radius is the problem, not an item.
+    pub radius: Option<f32>,
+    /// The item that leaves too little room (tag, else part number) and its id.
+    pub item: Option<(String, u64)>,
+    /// The enclosure and the narrowest place in it (from its corner), mm.
+    pub at: Option<(String, V3)>,
+}
+
+impl Obstacle {
+    fn of(prj: &Project, found: grid::NoWay, enclosure: usize, origin: V3) -> Obstacle {
+        let named = |id: u64| {
+            let it = prj.layout.enclosures.iter().flat_map(|e| &e.items).find(|i| i.id == id)?;
+            Some((if it.tag.is_empty() { it.part.clone() } else { it.tag.clone() }, id))
+        };
+        let name = prj.layout.enclosures.get(enclosure).map(|e| e.name.clone()).unwrap_or_default();
+        Obstacle { radius: found.radius, item: found.item.and_then(named), at: found.at.map(|q| (name, sub(q, origin))) }
+    }
+
+    /// What it says to the user, a sentence of its own.
+    fn text(&self) -> Option<String> {
+        if let Some(r) = self.radius {
+            return Some(tr_fmt!("With a bend radius of {} mm there is a way.", format!("{r:.0}")));
+        }
+        let (enclosure, q) = self.at.as_ref()?;
+        let at = format!("{:.0} / {:.0} / {:.0}", q[0], q[1], q[2]);
+        Some(match &self.item {
+            Some((item, _)) => tr_fmt!("{} leaves too little room at {} mm in {}.", item, at, enclosure),
+            None => tr_fmt!("The way is narrowest at {} mm in {}.", at, enclosure),
+        })
+    }
+}
+
 /// A routed wire, cable or tube.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RoutedItem {
@@ -145,6 +180,9 @@ pub struct RoutedItem {
     /// the views to show where the points are edited.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub control_error: Option<String>,
+    /// What keeps a route without a way from one, where known.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub obstacle: Option<Obstacle>,
     /// The stretches of a route laid by hand ([`manual`]) that the automatic routing had to
     /// lay: by the control point each leads to (from 0), the number of control points for
     /// the one to its end.
@@ -1807,6 +1845,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             laying: job.laying,
             controls: Vec::new(),
             control_error: None,
+            obstacle: None,
             automatic: Vec::new(),
             missed: Vec::new(),
             follows: by_hand.get(job.key.as_str()).and_then(|h| h.leader.clone()),
@@ -2077,6 +2116,8 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                 }
             };
             let Some((points, cells, free)) = way else {
+                let first = lineups[leg.lineup][0];
+                item.obstacle = Some(Obstacle::of(prj, space.why_none(leg.a, leg.b, &req, rules), first, pos[first]));
                 ways.clear();
                 break;
             };
@@ -2163,7 +2204,11 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         }
         if ways.is_empty() {
             item.status = Status::Unrouted(tr("no way through the enclosure").to_string());
-            problems.push(Problem { level: Level::Error, message: tr_fmt!("{} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.", job.kind.title(), job.label, format!("{radius:.0}")), target: job.target });
+            let mut message = tr_fmt!("{} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.", job.kind.title(), job.label, format!("{radius:.0}"));
+            if let Some(why) = item.obstacle.as_ref().and_then(Obstacle::text) {
+                message = format!("{message} {why}");
+            }
+            problems.push(Problem { level: Level::Error, message, target: job.target });
             items.push(item);
             continue;
         }

@@ -267,3 +267,22 @@ fn single_line_symbols_of_an_analysed_page_type_are_linked() {
     assert_eq!(single_line_links(&prj).len(), 2);
     assert_eq!(Index::build(&prj).devices.len(), 3);
 }
+
+#[test]
+fn devices_with_symbols_of_the_project_are_taken_over_or_named() {
+    let mut prj = Project { pages: vec![Page::new(1, "1", "Power", PageKind::Schematic)].into(), next_id: 100, ..Default::default() };
+    for (id, x, tag) in [(2, 40.0, "-Q1"), (3, 100.0, "-Q2"), (4, 160.0, "-Q3")] {
+        prj.pages[0].symbols.push(inst(id, "cb3", x, 80.0, tag));
+    }
+    let copy = crate::ops::copy_symbol_to_project(&mut prj, 0, &[3]).unwrap();
+    // A symbol drawn from nothing: what it is, nobody said.
+    let mut own = prj.symbols[0].clone();
+    own.key = "user:own".into();
+    prj.symbols.push(own);
+    prj.pages[0].symbols[2].sym = "user:own".into();
+    assert_ne!(prj.pages[0].symbols[1].sym, "cb3", "{copy:?}");
+    let made = to_singleline(&mut prj, 0).unwrap();
+    let drawn: Vec<_> = prj.pages[1].symbols.iter().map(|s| (s.tag.as_str(), s.sym.as_str())).collect();
+    assert_eq!(drawn, [("-Q1", "sl_cb"), ("-Q2", "sl_cb")]);
+    assert_eq!(made.skipped, ["-Q3"]);
+}

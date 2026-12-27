@@ -42,8 +42,9 @@ the installers, the Docker images, CI and releases.
 - `cargo bench -p openecraft-analysis --bench reads` measures what the declared reads of the checks and reports
   cost and save on the 2,000-page project (first run, and again after an edit of what they do not read); no limits
 - `cargo bench -p openecraft-core --bench storage -- 500 2000 5000` measures the project files on disk
-  (today's split format, the line format, kind blocks) saved, opened and committed to git; no limits,
-  not run by CI, over an hour at all three sizes (`docs/architecture/storage.md`)
+  (today's split format, the line format, kind blocks) saved, opened and committed to git, without limits,
+  over an hour at all three sizes; `-- journal 500 2000 5000` only the fold and the save of a project folder (a few minutes),
+  with an error over a limit; not run by CI (`docs/architecture/storage.md`)
 - Desktop: `cargo run --release -p openecraft`
 - Parts server: `cargo run -p openecraft-parts-server -- --token <secret>` (http://127.0.0.1:8090)
 - Project server: `cargo run -p openecraft-project-server -- --token <secret>` (http://127.0.0.1:8091;

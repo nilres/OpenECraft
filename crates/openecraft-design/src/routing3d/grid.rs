@@ -266,6 +266,17 @@ pub struct Request<'a> {
 /// The room of a route taken for now ([`Space::hold`]): the cells and what they held.
 pub struct Held(Vec<(usize, f32, bool, u8, u64)>);
 
+/// Why a route finds no way ([`Space::why_none`]).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct NoWay {
+    /// The bend radius a way exists with, mm.
+    pub radius: Option<f32>,
+    /// The item that leaves too little room.
+    pub item: Option<u64>,
+    /// Where the way is narrowest, in layout coordinates.
+    pub at: Option<V3>,
+}
+
 /// A way through the grid.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Way {
@@ -1873,6 +1884,23 @@ impl Space {
         }
         let (way, full) = best?;
         Some((way, dir, full))
+    }
+
+    /// Why there is no way from `a` to `b`: whether one with tighter bends exists, else where a
+    /// thin line would pass and what stands nearest to its narrowest place.
+    pub fn why_none(&self, a: V3, b: V3, req: &Request, rules: &RoutingRules) -> NoWay {
+        let least = self.cell * 0.5;
+        for turn in [(req.turn * 0.5).max(least), least] {
+            if turn < req.turn && self.route(a, b, &Request { turn, ..*req }, rules).is_some() {
+                return NoWay { radius: Some(turn), ..Default::default() };
+            }
+        }
+        let thin = Request { turn: least, half: 0.0, straight: [0.0; 2], ..*req };
+        let Some(way) = self.route(a, b, &thin, rules) else { return NoWay::default() };
+        let Some(cell) = way.cells.iter().copied().min_by(|x, y| self.room_for(*x, req.ignore).total_cmp(&self.room_for(*y, req.ignore))) else { return NoWay::default() };
+        let near = self.room_owner.get(cell).filter(|&&k| k > 0).map(|&k| self.owners[k as usize - 1]);
+        let item = near.filter(|id| self.room_for(cell, req.ignore) < req.half && !req.ignore.contains(id));
+        NoWay { radius: None, item, at: Some(self.centre(cell)) }
     }
 
     /// The cheapest way from `a` to `b`, or `None` if there is none.

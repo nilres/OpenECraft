@@ -532,6 +532,7 @@ Not a macro file: {}	Non è un file di macro: {}
 Not a settings file: {}	Non è un file di impostazioni: {}
 Not a symbol id: {}	Non è un ID di simbolo: {}
 Not a title block file: {}	Non è un file di cartigli: {}
+Not a valid part: {}	Articolo non valido: {}
 Not a valid rule set file: {}	Non è un file di set di regole valido: {}
 Not applicable	Non applicabile
 Not in the schematic	Non nello schema
@@ -897,6 +898,7 @@ The long side of the modules along the rows	Il lato lungo dei moduli lungo le fi
 The macro needs a name	La macro necessita di un nome
 The month is 1 to 12 and the day one of that month	Il mese va da 1 a 12 e il giorno è uno di quel mese
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Larghezza e altezza d'ingombro quotate (la profondità in una vista dall'alto; non in una vista isometrica)
+The part number must not be empty	Il codice articolo non può essere vuoto
 The plugin Project management is switched off	Il plugin Gestione progetti è disattivato
 The plugin Sheets is switched off	Il plugin Fogli è disattivato
 The plugin of the lighting calculation is switched off	Il plugin del calcolo dell'illuminazione è disattivato
@@ -912,6 +914,7 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	I valori richiesti non sono raggiunti
 The required values are reached	I valori richiesti sono raggiunti
 The sign-in was cancelled	L'accesso è stato annullato
+The symbol is placed in the project	Il simbolo è utilizzato nel progetto
 The template has no parameter {}	Il modello non ha il parametro {}
 There is a connection symbol at this point already	C'è già un simbolo di collegamento in questo punto
 Thermal	Termica

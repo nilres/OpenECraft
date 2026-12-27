@@ -67,7 +67,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name:"add_device_part",
-        help:tr_const!("Assigns a part with a per-terminal or total quantity to a device"),
+        help:tr_const!("Assigns a part with a per-terminal or total quantity to a device; unused_parts names the terminal parts of a strip no terminal uses, which the bill of materials leaves out"),
         params:&[param("tag",Kind::Str,tr_const!("Device tag")),param("part",Kind::Str,tr_const!("Part number")),
             optional("count",Kind::Int,tr_const!("Quantity (default 1)")),optional("total",Kind::Bool,tr_const!("Count once for the whole device or terminal strip"))],
         run:add_device_part,
@@ -206,6 +206,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| place_open_template(p, a)),
     },
     CtxSpec {
+        name: "save_project_part",
+        help: tr_const!("Creates or replaces a part in the project itself (same JSON as parts_get; missing fields are empty); parts_save writes to the parts server"),
+        params: &[param("part", Kind::Object, tr_const!("Part data"))],
+        run: |c, a| c.edit(|p| save_project_part(p, a)),
+    },
+    CtxSpec {
         name: "replace_part",
         help: tr_const!("Replaces a part assigned to a device by another part: it keeps the place, the quantity and the functions bound to the part it replaces; the connection point designations stay"),
         params: &[
@@ -341,7 +347,10 @@ fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     } else {data.parts.push(parts::PartRef {number:number.into(),count,total, ..Default::default()});data.parts.len()-1};
     // The new row gets its id and role now, so that the answer names them.
     prj.settle_part_refs();
-    Ok(json!({"tag":tag,"index":index+1,"part":prj.devices[tag].parts[index]}))
+    let mut answer=json!({"tag":tag,"index":index+1,"part":prj.devices[tag].parts[index]});
+    let unused:Vec<String>=openecraft_core::strips::unused_terminal_parts(prj,tag).into_iter().map(|(_,part)|part).collect();
+    if !unused.is_empty() {answer["unused_parts"]=json!(unused);}
+    Ok(answer)
     })
 }
 
@@ -603,6 +612,26 @@ fn place_open_template(prj: &mut Project, a: &Args) -> Result<Value, String> {
     out["template"] = json!(n);
     out["open"] = open_json(&parts::open_templates(prj, Some(&db), tag));
     Ok(out)
+}
+
+fn save_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let mut part: parts::Part = serde_json::from_value(a.value("part").cloned().unwrap_or_default()).map_err(|e| tr_fmt!("Not a valid part: {}", e))?;
+    part.number = part.number.trim().to_string();
+    if part.number.is_empty() {
+        return Err(tr("The part number must not be empty").to_string());
+    }
+    let number = part.number.clone();
+    let replaced = match prj.parts.iter_mut().find(|p| p.number == number) {
+        Some(own) => {
+            *own = part;
+            true
+        }
+        None => {
+            prj.parts.push(part);
+            false
+        }
+    };
+    Ok(json!({ "saved": number, "replaced": replaced }))
 }
 
 fn replace_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

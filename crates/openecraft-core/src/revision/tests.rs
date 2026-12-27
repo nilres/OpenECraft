@@ -697,3 +697,19 @@ fn the_changes_read_the_cores_from_the_connections_given() {
     crate::line::assign(&mut prj, &freed);
     assert!(read(&prj) > 0);
 }
+
+/// #2144: a revision created again under a name used before does not take over the approvals of the earlier one.
+#[test]
+fn a_new_revision_of_an_earlier_name_needs_new_approvals() {
+    let mut prj = demo_project();
+    prj.workflow = Workflow { approvers: vec!["Bob".into()], required: 0 };
+    create(&mut prj, "A", "", "", "", false);
+    submit(&mut prj, 0).unwrap();
+    decide(&mut prj, 0, "Bob", "", true, "").unwrap();
+    assert_eq!(status(&prj, 0), Status::Approved);
+    delete(&mut prj, 0).unwrap();
+    create(&mut prj, "A", "", "", "", false);
+    submit(&mut prj, 0).unwrap();
+    assert_eq!(status(&prj, 0), Status::InReview);
+    assert!(release(&mut prj, 0, false).is_err());
+}

@@ -3,6 +3,24 @@ use crate::builtin::testing::*;
 use openecraft_core::model::{Cable,SymbolInst};
 
 #[test]
+fn a_second_terminal_part_no_terminal_uses_is_named() {
+    let mut s = demo_session();
+    let prj = s.project_mut().unwrap();
+    for i in 0..3 {
+        let id = prj.new_id();
+        prj.pages[1].symbols.push(openecraft_core::model::SymbolInst { id, sym: "term".into(), tag: "-X77".into(), label: (i + 1).to_string(), pos: openecraft_core::geom::p(300.0 + 10.0 * i as f32, 250.0), ..Default::default() });
+    }
+    let first = run(&mut s, "add_device_part", json!({ "tag": "-X77", "part": "GEN.TB-2.5" })).unwrap();
+    assert!(first["unused_parts"].is_null(), "{first}");
+    let second = run(&mut s, "add_device_part", json!({ "tag": "-X77", "part": "GEN.TB-35" })).unwrap();
+    assert_eq!(second["unused_parts"], json!(["GEN.TB-35"]));
+    // Counted for the whole strip, it is in the bill of materials.
+    let index = second["index"].clone();
+    run(&mut s, "set_device_part_quantity", json!({ "tag": "-X77", "index": index, "count": 1, "total": true })).unwrap();
+    assert!(openecraft_core::strips::unused_terminal_parts(s.project().unwrap(), "-X77").is_empty());
+}
+
+#[test]
 fn renaming_a_selected_cable_marker_does_not_rename_a_device_sharing_its_tag() {
     let mut s=new_session();let prj=s.project_mut().unwrap();
     prj.cables.push(Cable {id:10,tag:"-W1".into(),..Default::default()});
@@ -957,4 +975,15 @@ fn devices_only_their_data_is_left_of_are_listed_until_deleted() {
     prj.devices.insert("-Q96".into(), DeviceData { description: "Fan".into(), ..Default::default() });
     prj.field.places.push(openecraft_core::model::field::Place { tag: "-Q96".into(), ..Default::default() });
     assert_eq!(tags(&mut s), before);
+}
+
+#[test]
+fn a_part_is_saved_in_the_project() {
+    let mut s = demo_session();
+    let made = run(&mut s, "save_project_part", json!({ "part": { "number": "OWN.1", "description": "First" } })).unwrap();
+    assert_eq!(made, json!({ "saved": "OWN.1", "replaced": false }));
+    assert_eq!(run(&mut s, "save_project_part", json!({ "part": { "number": " OWN.1 ", "description": "Second" } })).unwrap()["replaced"], true);
+    let own: Vec<_> = s.project().unwrap().parts.iter().filter(|p| p.number == "OWN.1").map(|p| p.description.clone()).collect();
+    assert_eq!(own, ["Second"]);
+    assert!(run(&mut s, "save_project_part", json!({ "part": { "number": " " } })).is_err());
 }

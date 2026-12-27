@@ -3648,7 +3648,8 @@ fn shapes_outline(prims: &[Prim2d], size: [f32; 2], map: &dyn Fn([f32; 2]) -> P,
         }
     }
     kinds.hash(&mut hash);
-    (hash.finish(), bounds.expand(0.15))
+    // Room for the lines of a plot style (up to 2.11 mm) and the tips of sharp corners: a PDF clips at the bounds.
+    (hash.finish(), bounds.expand(1.5))
 }
 
 /// The elements of a terminal strip: each part's front view in its cell, a plain

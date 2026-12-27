@@ -1,0 +1,1 @@
+- **Normally open trip contact:** the symbol *Overload aux contact NO* (97-98) with its function definition closes in the simulation when the protective device trips, not when it is switched on (#2035)

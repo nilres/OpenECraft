@@ -170,7 +170,6 @@ No role {} defined	ロール {} は定義されていません
 No simulation is running: simulation_step starts one	実行中のシミュレーションがありません: simulation_step で開始します
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	テンプレートフォルダーがありません: --templates <フォルダー> を指定するか OPENECRAFT_TEMPLATES を設定してください
 Not a valid catalog: {}	有効なカタログではありません: {}
-Not a valid part: {}	有効な部品ではありません: {}
 Not connected to a vault: use vault_connect first	Vault に接続されていません: 先に vault_connect を使用してください
 Not in the canonical form ({}): {}	正規の形式ではありません ({}): {}
 Nothing to change: pass set, remove, replace or rename	変更する内容がありません。set、remove、replace または rename を指定してください
@@ -290,7 +289,6 @@ Text to replace	置換するテキスト
 Text to search for	検索するテキスト
 The catalog needs a name	カタログには名前が必要です
 The open project has unsaved changes: save it first or pass discard	開いているプロジェクトに未保存の変更があります: 先に保存するか、discard を指定してください
-The part number must not be empty	部品番号は空にできません
 The parts server has no form library yet	部品サーバーにはまだフォームライブラリがありません
 The project has no file yet: pass a path	プロジェクトにはまだファイルがありません: パスを指定してください
 The project has no title blocks, report schemes or plot frames of its own	プロジェクトに独自の表題欄、レポートスキーム、図枠はありません
