@@ -882,6 +882,23 @@ pub fn merge_library_bound(prj: &mut Project, mut lib: Library, bound: Vec<Bound
     }
     // The table of a standard is the one the formats read: one of its name would change nothing.
     lib.replacements.retain(|t| prj.shadowed("table", &t.name).is_none());
+    // So is the arrangement of a standard the one the symbols are placed by.
+    lib.schemes.retain(|s| prj.shadowed(crate::props::KIND, &s.name).is_none());
+    // What the library places by an arrangement only a standard of the project has refers to that one: by its ID, for the
+    // library holds the name or the ID derived from it.
+    let of_standard: BTreeMap<String, String> = crate::props::all_schemes(prj)
+        .filter(|s| !s.builtin && !prj.property_db.schemes.iter().chain(&lib.schemes).any(|x| x.name == s.name))
+        .flat_map(|s| {
+            let id = crate::props::scheme_id(prj, s);
+            [(s.name.clone(), id.clone()), (Project::derived_library_id(crate::props::KIND, &s.name), id)]
+        })
+        .collect();
+    for f in &mut lib.functions {
+        if let Some(id) = of_standard.get(&f.scheme) {
+            f.scheme = id.clone();
+        }
+    }
+    let defaults: Vec<(String, String)> = lib.symbol_schemes.iter().filter_map(|(symbol, r)| Some((symbol.clone(), of_standard.get(r)?.clone()))).collect();
     // An id with rows but no definition is a removed property's: its rows stay hidden.
     for d in &mut lib.properties {
         if !d.id.is_none() && prj.property_rows.has_prop(d.id) && !prj.property_db.properties.iter().any(|x| x.id == d.id) {
@@ -890,7 +907,13 @@ pub fn merge_library_bound(prj: &mut Project, mut lib: Library, bound: Vec<Bound
     }
     let floor = prj.property_rows.next_prop_of(prj.client);
     let client = prj.client;
-    let n = prj.property_db.merge_above(lib, client, floor);
+    let mut n = prj.property_db.merge_above(lib, client, floor);
+    for (symbol, id) in defaults {
+        if let std::collections::btree_map::Entry::Vacant(e) = prj.property_db.symbol_schemes.entry(symbol) {
+            e.insert(id);
+            n += 1;
+        }
+    }
     crate::props::claim_ids(prj);
     prj.property_db.rebind_formats(bound, false);
     for (i, f) in crate::block_format::refreshed(prj) {
@@ -2538,7 +2561,9 @@ pub fn part_value(prj: &Project, obj: &Object, key: &str) -> String {
         Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s)).and_then(|number| project_part(prj, number)).into_iter().collect(),
         _ => Vec::new(),
     };
-    let values: Vec<String> = parts.iter().map(|p| part_field(p, key)).collect();
+    // An accessory list is shown by its name, not by its key (roadmap F13.4).
+    let shown = |n: &String| find_part(prj, n).filter(|l| l.is_accessory_list()).map_or_else(|| n.clone(), |l| l.description.clone());
+    let values: Vec<String> = parts.iter().map(|p| if key == "part.accessories" { p.accessories.iter().map(shown).collect::<Vec<_>>().join(", ") } else { part_field(p, key) }).collect();
     join(values.iter().map(String::as_str).collect())
 }
 

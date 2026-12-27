@@ -416,6 +416,7 @@ Progressive feeders	Progressiiviset jakajat
 Project {} not found	Projektia {} ei löytynyt
 Projects	Projektit
 Projects in use	Käytössä olevat projektit
+Projects not opened	Avaamattomat projektit
 Protection devices	Suojalaitteet
 Proximity switches	Läheisyyskytkimet
 Pump brackets	Pumppukannattimet
@@ -455,7 +456,6 @@ Restore from a file	Palauta tiedostosta
 Return flushing filters, all-autom.	Huuhtelusuodattimet, täysautomaattiset
 Revision {} on the server	Revisio {} palvelimella
 Ribbon cables	Lattakaapelit
-Roles	Roolit
 Roof hook	Kattokoukku
 Routing accessories	Reititystarvikkeet
 Routing path (topology)	Reittiosuus (topologia)
@@ -594,6 +594,7 @@ The roles given here apply to this catalog and its parts, whatever their manufac
 The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Tässä annetut roolit koskevat tätä projektia; estä poistaa roolin oikeudet. Vain järjestelmänvalvojat voivat kumota eston.
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Roolit, myönnöt, ryhmät ja käyttö ilman kirjautumista palvelimen versiolla. Palautus korvaa roolit ja myönnöt ja lisää ryhmät; hakemistopalvelut pysyvät palvelimelle määritettyinä.
 The server cannot be reached	Palvelimeen ei saada yhteyttä
+The server could not read these projects and left their files as they are.	Palvelin ei voinut lukea näitä projekteja ja jätti niiden tiedostot ennalleen.
 The server keeps the last {} ended sessions.	Palvelin säilyttää {} viimeisintä päättynyttä istuntoa.
 The server offers no sign-in with Cloudflare Access ({})	Palvelin ei tarjoa Cloudflare Access-kirjautumista ({})
 The server records who changed a part and when (the history of the part).	Palvelin kirjaa, kuka muutti osaa ja milloin (osan historia).

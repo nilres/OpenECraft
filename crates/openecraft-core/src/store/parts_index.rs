@@ -25,7 +25,7 @@ use crate::storage::{library, part_file};
 use crate::storage::stamps::{self, Listed, Stamp};
 use openecraft_parts::api::{PartQuery, SearchResult};
 use openecraft_parts::variant::PartRecord;
-use openecraft_parts::{FunctionTemplate, Part, Shared, TopGroup, TEXT_FIELDS};
+use openecraft_parts::{AccessoryList, FunctionTemplate, Part, Shared, TopGroup, TEXT_FIELDS};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
@@ -36,7 +36,7 @@ pub const FILE: &str = "parts-index.json";
 /// The format named by the header of the index.
 pub const FORMAT: &str = "openecraft.parts-index";
 /// The version of the index: another version is rebuilt.
-pub const VERSION: u32 = 4;
+pub const VERSION: u32 = 5;
 /// The `.gitignore` the cache folder gets, the one of the open cache: nothing of it goes into git.
 const IGNORE: &[u8] = cache::IGNORE_ALL;
 
@@ -133,6 +133,8 @@ pub struct Summary {
     pub variant_of: String,
     pub variant: String,
     pub accessory: bool,
+    /// A shared accessory list ([`Part::accessory_list`]).
+    pub accessory_list: AccessoryList,
     /// [`Part::wall_mountable`].
     pub wall: bool,
     /// [`Part::floor_standing`].
@@ -165,6 +167,7 @@ impl Summary {
             variant_of: p.variant_of.clone(),
             variant: p.variant.clone(),
             accessory: p.accessory,
+            accessory_list: p.accessory_list,
             wall: part.wall_mountable(),
             floor: part.floor_standing(),
             revision: p.revision,
@@ -198,6 +201,7 @@ impl Summary {
             variant_of: s.variant_of,
             variant: s.variant,
             accessory: s.accessory,
+            accessory_list: s.accessory_list,
             revision: s.revision,
             portal_id: s.portal_id,
             fits: s.fits,

@@ -60,8 +60,10 @@ Building	Bina
 Buildings	Binalar
 Built-in scheme: copy it to change it.	Yerleşik şema: değiştirmek için kopyalayın.
 Bundles	Demetler
+Bus coupler	Bus kuplörü
 Busbar	Bara
 Busbar holder	Bara tutucu
+CPU	CPU
 Cable	Kablo
 Cable clamp rail	Kablo sabitleme rayı
 Cable core	Kablo damarı
@@ -77,6 +79,7 @@ Cannot read {}: {}	{} okunamıyor: {}
 Cannot run git: {}	git çalıştırılamıyor: {}
 Cannot start {}: {}	{} başlatılamıyor: {}
 Cannot write {}: {}	{} yazılamıyor: {}
+Card	Kart
 Catalog	Katalog
 Catalog id	Katalog kimliği
 Category	Kategori
@@ -453,6 +456,7 @@ Name of the template	Şablonun adı
 Name of the title block	Antedin adı
 Net	Ağ
 Never	Hiçbir zaman
+New accessory list	Yeni aksesuar listesi
 New group	Yeni grup
 New installation	Yeni tesisat
 New name	Yeni ad
@@ -644,6 +648,7 @@ Potentials	Potansiyeller
 Power	Güç
 Power (kW)	Güç (kW)
 Power loss	Güç kaybı
+Power supply	Enerji beslemesi
 Power supply unit	Güç kaynağı
 Pre-planning	Ön planlama
 Preferred: the routing takes a longer way along it	Tercihli: döşeme buradan geçmek için daha uzun yolu seçer
@@ -748,6 +753,7 @@ Rework	Yeniden işleme
 Right	Sağ
 Right side	Sağ taraf
 Role	Rol
+Roles	Roller
 Roof	Üst
 Room	Oda
 Room (location, e.g. +ROOM1); without: every room	Oda (konum, örn. +ROOM1); verilmezse: her oda
@@ -818,6 +824,7 @@ Single-line diagram	Tek hat şeması
 Site	Arsa
 Site plan	Vaziyet planı
 Size	Boyut
+Slot	Yuva
 Smallest illuminance	En küçük aydınlık şiddeti
 Socket side	Soket tarafı
 Solenoid not linked	Solenoid ilişkilendirilmemiş
@@ -831,6 +838,7 @@ Standards	Standartlar
 Start	Başlat
 Started	Başladı
 State	Durum
+Station	İstasyon
 Status	Durum
 Step {} of the batch ({}) failed, the batch was taken back: {}	Toplu işin {}. adımı ({}) başarısız oldu, toplu iş geri alındı: {}
 Stop	Dur
@@ -878,6 +886,7 @@ Texts	Metinler
 The PLC plugin is switched off	PLC eklentisi kapalı
 The change could not be made an undo step and was not made	Değişiklik bir geri alma adımı yapılamadı ve uygulanmadı
 The changes are listed as files only: {}	Değişiklikler yalnızca dosya olarak listelenir: {}
+The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Sırasıyla komutlar: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Kapılar kapalı gösterilir (aksi halde çıkarılır ve iç kısım görünür)
 The first {} of {} rows	İlk {} satır (toplam {})
 The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizisi {} arsa sınırının dışında duruyor

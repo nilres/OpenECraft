@@ -63,7 +63,7 @@ pub fn field_grid(prj: &Project, e: &Enclosure) -> Option<(u32, u32, f32, f32)> 
 /// True if `acc` is an accessory of the part of enclosure `ei` (whether a place is left
 /// for it or not).
 pub fn fits_enclosure(prj: &Project, ei: usize, acc: &Part) -> bool {
-    prj.layout.enclosures.get(ei).and_then(|e| part_by_number(prj, &e.part)).is_some_and(|main| parts::accessory::fits(acc, &main))
+    prj.layout.enclosures.get(ei).and_then(|e| part_by_number(prj, &e.part)).is_some_and(|main| parts::accessory_fits(prj, None, acc, &main))
 }
 
 /// The places accessory `acc` fits in enclosure `ei`: free slots of the field grid,
@@ -72,7 +72,7 @@ pub fn fits_enclosure(prj: &Project, ei: usize, acc: &Part) -> bool {
 pub fn places(prj: &Project, ei: usize, acc: &Part) -> Vec<Place> {
     let Some(e) = prj.layout.enclosures.get(ei) else { return Vec::new() };
     let mut out = Vec::new();
-    if let Some(main) = part_by_number(prj, &e.part).filter(|main| parts::accessory::fits(acc, main)) {
+    if let Some(main) = part_by_number(prj, &e.part).filter(|main| parts::accessory_fits(prj, None, acc, main)) {
         match (field_grid(prj, e), parts::count_value(acc, "Fields"), parts::count_value(acc, "Rows")) {
             (Some((fields, rows, cw, ch)), Some(af), Some(ar)) if af >= 1 && ar >= 1 && af <= fields && ar <= rows => {
                 // Slots taken by accessories already in the grid.
@@ -94,7 +94,7 @@ pub fn places(prj: &Project, ei: usize, acc: &Part) -> Vec<Place> {
         }
     }
     for it in e.items.iter().filter(|i| i.kind == ItemKind::Device && !i.tag.is_empty()) {
-        let fits = device_parts(prj, &it.tag, &it.part).any(|main| parts::accessory::fits(acc, &main));
+        let fits = device_parts(prj, &it.tag, &it.part).any(|main| parts::accessory_fits(prj, None, acc, &main));
         if fits && !out.iter().any(|pl| matches!(pl, Place::Device(_, t) if *t == it.tag)) {
             out.push(Place::Device(it.id, it.tag.clone()));
         }

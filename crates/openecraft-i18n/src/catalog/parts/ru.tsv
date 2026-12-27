@@ -399,6 +399,7 @@ Progressive feeders	Прогрессивные распределители
 Project {} not found	Проект {} не найден
 Projects	Проекты
 Projects in use	Используемые проекты
+Projects not opened	Неоткрытые проекты
 Protection devices	Защитные устройства
 Proximity switches	Бесконтактные выключатели
 Pump brackets	Кронштейны насосов
@@ -434,7 +435,6 @@ Restore from a file	Восстановить из файла
 Return flushing filters, all-autom.	Фильтры с обратной промывкой, полностью автом.
 Revision {} on the server	Ревизия {} на сервере
 Ribbon cables	Плоские ленточные кабели
-Roles	Роли
 Roof hook	Кровельный крюк
 Routing accessories	Принадлежности для прокладки
 Routing path (topology)	Участок трассы (топология)
@@ -562,6 +562,7 @@ The roles given here apply to this catalog and its parts, whatever their manufac
 The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Заданные здесь роли действуют для этого проекта; запрет отнимает права роли. Снять запрет могут только администраторы.
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Роли, назначения, группы и доступ без входа, с версией сервера. Восстановление заменяет роли и назначения и добавляет группы; службы каталогов остаются такими, как настроены на сервере.
 The server cannot be reached	Сервер недоступен
+The server could not read these projects and left their files as they are.	Сервер не смог прочитать эти проекты и оставил их файлы без изменений.
 The server keeps the last {} ended sessions.	Сервер хранит последние завершённые сеансы, не более {}.
 The server offers no sign-in with Cloudflare Access ({})	Сервер не предлагает вход через Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Сервер записывает, кто и когда изменил изделие (история изделия).

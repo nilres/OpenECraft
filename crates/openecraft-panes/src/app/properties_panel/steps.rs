@@ -254,6 +254,8 @@ pub enum Step {
     RenameDevice { symbol: u64, tag: String },
     /// Runs the command `assign_function_definition` of the properties plugin.
     FunctionDefinition { symbol: u64, key: String },
+    /// Runs the command `name` of a plugin with `args`, as the PLC tab does with those of the plugin `plc`.
+    Command { name: &'static str, args: serde_json::Value },
     /// A suggestion of the dictionaries chosen under a text field: `text` sets the field, the translations of
     /// `chosen` the project dictionary has not yet go into it.
     Suggestion { text: Open, chosen: openecraft_core::translation::Suggestion },
@@ -524,6 +526,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
         Step::SymbolInput { symbol, name, value } => run_named(session, plugins, "set_symbol_inputs", serde_json::json!({ "id": symbol, "values": { name: value } })).map(|_| None),
         Step::RenameDevice { symbol, tag } => run_named(session, plugins, "rename_symbol_device", serde_json::json!({ "id": symbol, "new_tag": tag })).map(|_| None),
         Step::FunctionDefinition { symbol, key } => run_named(session, plugins, "assign_function_definition", serde_json::json!({ "id": symbol, "function": key })).map(|_| None),
+        Step::Command { name, args } => run_named(session, plugins, name, args).map(|_| None),
         Step::Suggestion { text, chosen } => edit_copy(session, "take_translation_suggestion", |prj| {
             text.write(prj)?;
             openecraft_core::translation::take(&mut prj.languages, &chosen);

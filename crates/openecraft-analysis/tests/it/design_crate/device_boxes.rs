@@ -1,16 +1,9 @@
-#![allow(unused_imports)]
 use openecraft_core::device_boxes::*;
 // uses of the module
-use openecraft_i18n::{tr, tr_fmt};
-
-use openecraft_core::geom::{dist_to_segment, p, P, R, GRID};
-
-use openecraft_core::model::{DeviceBoxRole, Page, PageKind, Project, SymbolInst};
-
+use openecraft_core::geom::{p, R};
+use openecraft_core::model::{DeviceBoxRole, Page, Project, SymbolInst};
 use openecraft_core::ops;
-
-use openecraft_core::symbols::{Func, DEVICE_BOX, DEVICE_POINT};
-
+use openecraft_core::symbols::{DEVICE_BOX, DEVICE_POINT};
 use std::collections::BTreeSet;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::{PinLabel, Wire};

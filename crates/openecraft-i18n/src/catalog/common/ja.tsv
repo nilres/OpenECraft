@@ -58,8 +58,10 @@ Bridge	ブリッジ
 Buildings	建物
 Built-in scheme: copy it to change it.	組み込みのスキーム: 変更するにはコピーしてください。
 Bundles	束
+Bus coupler	バスカプラー
 Busbar	ブスバー
 Busbar holder	ブスバーホルダー
+CPU	CPU
 Cable	ケーブル
 Cable clamp rail	ケーブルクランプレール
 Cable core	ケーブル心線
@@ -74,6 +76,7 @@ Cancel	キャンセル
 Cannot read {}: {}	{} を読み取れません: {}
 Cannot start {}: {}	{} を起動できません: {}
 Cannot write {}: {}	{} に書き込めません: {}
+Card	カード
 Catalog	カタログ
 Catalog id	カタログ ID
 Category	カテゴリ
@@ -638,6 +641,7 @@ Potentials	電位
 Power	電力
 Power (kW)	電力 (kW)
 Power loss	損失電力
+Power supply	電源供給
 Power supply unit	電源装置
 Pre-planning	事前計画
 Preferred: the routing takes a longer way along it	優先: 遠回りになってもここを通って配線します
@@ -740,6 +744,7 @@ Rework	手直し
 Right	右
 Right side	右側
 Role	ロール
+Roles	ロール
 Roof	天板
 Room	部屋
 Room (location, e.g. +ROOM1); without: every room	部屋(ロケーション、例: +ROOM1)。省略時: すべての部屋
@@ -810,6 +815,7 @@ Single-line diagram	単線結線図
 Site	敷地
 Site plan	敷地図
 Size	サイズ
+Slot	長穴
 Smallest illuminance	最小照度
 Socket side	ソケット側
 Solenoid not linked	ソレノイド未リンク
@@ -823,6 +829,7 @@ Standards	規格
 Start	開始
 Started	開始済み
 State	状態
+Station	ステーション
 Status	ステータス
 Step {} of the batch ({}) failed, the batch was taken back: {}	バッチの手順 {} ({}) が失敗したため、バッチ全体を取り消しました: {}
 Stop	停止
@@ -869,6 +876,7 @@ Text to find	検索するテキスト
 Texts	テキスト
 The PLC plugin is switched off	PLCのプラグインがオフになっています
 The change could not be made an undo step and was not made	この変更は元に戻すステップにできなかったため、実行されませんでした
+The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	順番に並べたコマンド: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	扉を閉じた状態で表示（そうでない場合は省略され内部が見えます）
 The first {} of {} rows	最初の {} 行（全 {} 行）
 The freestanding PV array {} stands outside the plot boundary	野立てPVアレイ {} は敷地境界の外にあります

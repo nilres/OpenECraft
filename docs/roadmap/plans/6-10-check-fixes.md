@@ -18,7 +18,7 @@ whose repair is a choice of the engineer (which of two devices keeps a tag) says
   as `fix` of an issue (`external.rs`, `docs/plugins.md`); the web worker carries it (`openecraft-session/src/worker.rs`).
 - Only the `devices` check offers fixes: a function drawn twice becomes a further placement (`link_fix`,
   `link_placement`), `crates/openecraft-analysis/src/checks.rs`.
-- No explanation anywhere. A check has a name and a title (`openecraft_core::ext::Check`); a message has a code
+- Explanations: PR 1 (#1285) added the extension point, PR 2 a text for every built-in check. A check has a name and a title (`openecraft_core::ext::Check`); a message has a code
   (`Issue::code`: the check and a hash of its English template).
 - 69 built-in checks: 59 in `openecraft_analysis::checks::builtin()`, the rest registered by the built-in plugins
   (`lighting`, `lifecycle`, `manufacturing`, `panel_checks`, `sheets`, `simulation`).
@@ -27,8 +27,8 @@ whose repair is a choice of the engineer (which of two devices keeps a tag) says
 
 | PR | What | Done when |
 | --- | --- | --- |
-| 1 | **Explanation extension point.** `Check::explanation` (`Check::explained`, `Registry::explain`), `Plugins::explanation(&Issue)`; external plugins' `explanation` of a check in `describe`; shown with each message (hover) and in the check settings; given by the tools `check` (`explanation` of an issue) and `list_checks`; seven built-in checks explained; the test `every_built_in_check_explains_its_messages` lists the unexplained ones and only lets the list shrink | A message of an explained check shows and returns its explanation in the editor, the tool `check` and from an external plugin, in tests |
-| 2 | **Every built-in check explained** (four languages), `UNEXPLAINED` empty and removed | The test requires an explanation, with a "Fix:" sentence, of every built-in check |
+| 1 (done) | **Explanation extension point.** `Check::explanation` (`Check::explained`, `Registry::explain`), `Plugins::explanation(&Issue)`; external plugins' `explanation` of a check in `describe`; shown with each message (hover) and in the check settings; given by the tools `check` (`explanation` of an issue) and `list_checks`; seven built-in checks explained; the test `every_built_in_check_explains_its_messages` lists the unexplained ones and only lets the list shrink | A message of an explained check shows and returns its explanation in the editor, the tool `check` and from an external plugin, in tests |
+| 2 (done) | **Every built-in check explained** (four languages), `UNEXPLAINED` empty and removed | The test requires an explanation, with a "Fix:" sentence, of every built-in check |
 | 3 | **Explanations per message kind**: `Check` gains explanations keyed by message template (so by code), the check's explanation is the fallback; the checks with several kinds of messages (`devices`, `wires`, `potentials`, `readability`, …) explain each | Every message code of the built-in checks found on the examples and test projects resolves to an explanation of its own or of its check, in a test |
 | 4 | **Proposed fixes, first batch**: quick fixes for messages with one unambiguous repair (open wire ends, orphan definition points, unused property arrangements, interruption point directions, duplicate page names, part numbers that differ in case), each a command with a context body | A test runs every quick fix of the built-in checks through `Plugins`: the message is gone after it, one undo brings it back |
 | 5 | **Fix coverage**: every message kind has a fix or a reason in its explanation why it has none; the Messages pane offers "Fix all of this kind" for one code (one undo step) | The coverage test lists no message kind without fix or reason, and fixing all of a kind is one undo step |

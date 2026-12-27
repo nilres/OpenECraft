@@ -1,12 +1,7 @@
-#![allow(unused_imports)]
 use openecraft_core::manufacturing::post::*;
 // uses of the module
-use openecraft_core::manufacturing::machines::ToolExt;
-use openecraft_core::manufacturing::machines::{Dialect, Machine};
 use openecraft_core::manufacturing::num;
 use openecraft_core::manufacturing::strategy::{OpKind, Plan};
-use openecraft_core::geom::P;
-use std::fmt::Write;
 use openecraft_core::manufacturing::machines::builtin;
 use openecraft_core::manufacturing::strategy::{plan, Strategy};
 use openecraft_core::panel::Face;

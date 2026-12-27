@@ -9,6 +9,8 @@ A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD
 A short title for the problem (optional)	Sorun için kısa bir başlık (isteğe bağlı)
 Accessories of this part	Bu parçanın aksesuarları
 Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough.	Aksesuarlar yalnızca uydukları parçalarla birlikte çalışır. Bir parça aksesuarlarını, bir aksesuar uyduğu parçaları listeler; tek taraf yeterlidir.
+Accessory list: {}	Aksesuar listesi: {}
+Accessory lists	Aksesuar listeleri
 Accessory, mounted: {}	Aksesuar, montaj: {}
 Add connection point	Bağlantı noktası ekle
 Add cutout	Kesim ekle
@@ -19,6 +21,7 @@ Add to the parts database	Parça veritabanına ekle
 Adds the macros of the file to the macro library	Dosyadaki makroları makro kütüphanesine ekler
 All parts are up to date	Tüm parçalar güncel
 Already in the parts database	Zaten parça veritabanında
+An accessory cannot have accessories of its own.	Bir aksesuarın kendi aksesuarları olamaz.
 Apply {} updates	{} güncellemeyi uygula
 Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them.	Panoda cihaz (yerleştirme) ya da kesim ve delik (kesim) bulunmayan alanlar; konum ve boyut, öğelerindeki gibi yüzeyin koordinatlarında.
 Check the parts database for updates	Parça veritabanında güncellemeleri kontrol et
@@ -71,6 +74,7 @@ Import SVG…	SVG içe aktar…
 Import its model…	Modelini içe aktar…
 In the door in front of the part when it is mounted on the mounting plate	Montaj plakasına monte edildiğinde parçanın önündeki kapıda
 In the door, when they differ from the cutouts	Kapıda, kesimlerden farklı olduklarında
+Insert the list complete	Listeyi tümüyle ekle
 Internal values of the EPLAN part exchange (0: undefined)	EPLAN parça değişiminin dahili değerleri (0: tanımsız)
 Isometric view, everything shown	İzometrik görünüm, her şey görünür
 It connects only to the parts server you name, which receives your requests, your sign-in and the parts you save. Its operator has a privacy notice of their own.	Yalnızca sizin belirttiğiniz parça sunucusuna bağlanır; bu sunucu isteklerinizi, oturum açma bilgilerinizi ve kaydettiğiniz parçaları alır. İşletmecisinin kendi gizlilik bildirimi vardır.

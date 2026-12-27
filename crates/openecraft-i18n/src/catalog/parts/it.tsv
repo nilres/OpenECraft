@@ -399,6 +399,7 @@ Progressive feeders	Distributori progressivi
 Project {} not found	Progetto {} non trovato
 Projects	Progetti
 Projects in use	Progetti in uso
+Projects not opened	Progetti non aperti
 Protection devices	Dispositivi di protezione
 Proximity switches	Interruttori di prossimità
 Pump brackets	Supporti per pompe
@@ -434,7 +435,6 @@ Restore from a file	Ripristina da un file
 Return flushing filters, all-autom.	Filtri autopulenti, completamente automatici
 Revision {} on the server	Revisione {} sul server
 Ribbon cables	Cavi piatti
-Roles	Ruoli
 Roof hook	Gancio da tetto
 Routing accessories	Accessori di posa
 Routing path (topology)	Tratto di posa (topologia)
@@ -562,6 +562,7 @@ The roles given here apply to this catalog and its parts, whatever their manufac
 The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	I ruoli dati qui valgono per questo progetto; nega toglie i diritti del ruolo. Solo gli amministratori revocano un diniego.
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	I ruoli, le assegnazioni, i gruppi e l'accesso senza login, con la versione del server. Il ripristino sostituisce ruoli e assegnazioni e aggiunge i gruppi; i servizi di directory restano come configurati sul server.
 The server cannot be reached	Il server non è raggiungibile
+The server could not read these projects and left their files as they are.	Il server non ha potuto leggere questi progetti e ha lasciato i loro file invariati.
 The server keeps the last {} ended sessions.	Il server conserva le ultime {} sessioni terminate.
 The server offers no sign-in with Cloudflare Access ({})	Il server non offre l'accesso con Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Il server registra chi ha modificato un articolo e quando (la cronologia dell'articolo).

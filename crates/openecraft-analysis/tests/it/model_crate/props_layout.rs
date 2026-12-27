@@ -1,17 +1,8 @@
-#![allow(unused_imports)]
 use openecraft_core::props::layout::*;
 // uses of the module
-use openecraft_core::props::*;
-use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_core::model::*;
-use openecraft_core::symlib::Symbols;
-use std::sync::OnceLock;
-use openecraft_core::props::*;
-use openecraft_core::frame;
 use openecraft_core::geom::R;
-use openecraft_core::symbols::{Anchor, SymbolDef};
-use openecraft_core::text::{est_width, rotate, TextStyle};
-use std::collections::HashMap;
+use openecraft_core::symbols::Anchor;
 use openecraft_core::geom::{p, P};
 use openecraft_core::properties::{self, DataType, ObjectClass, PropDef};
 use openecraft_core::render::{Draw, Ink};

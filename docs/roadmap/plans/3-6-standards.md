@@ -10,7 +10,7 @@ and [3.32](3-32-symbol-sets-as-files.md). Cited code is `master` at `8f94aca5c`.
 
 State: the mechanism, four kinds and the shipped symbols are merged; PR 1 (title blocks, the one table of kinds),
 PR 2 (report forms, schemes and definitions), PR 3 (items of standards as files with IDs, folder layout 29), PR 4 (a master library per standard), PR 5 (the pane
-*Standards*), PR 6 (kinds chosen by name) and PR 7 (kinds chosen by ID) are built.
+*Standards*), PR 6 (kinds chosen by name), PR 7 (kinds chosen by ID) and PR 8 (a company's own symbols) are built.
 The other pull requests below are open.
 
 ## Done-when
@@ -51,7 +51,7 @@ All of it is in `crates/openecraft-model/src/model/standards.rs`.
 | `macro` (3D) | `panel::macros::all_macros` (`openecraft-design/src/panel/macros.rs`); then the built-in ones |
 | `page_template` | `page_templates::all` and `find` (`openecraft-core/src/page_templates.rs`); then the built-in ones |
 | `plot_style_table` | `library_plot_table`, read by `openecraft-core/src/plotstyle.rs` |
-| `symbol` | `symlib::resolve` over `SymbolStandards` (`openecraft-model/src/symlib.rs`). The drawings come from the files shipped with the program. A project's own symbols have keys that start with `user:` and are found in `Project::symbols` only (`Symbols::get`) |
+| `symbol` | `symlib::resolve` over `SymbolStandards` (`openecraft-model/src/symlib.rs`). A standard draws with the symbols the project holds for it (`SymbolStandards::own_standard`), then with the files shipped with the program. General's own have keys that start with `user:` (`Symbols::get`) |
 
 ### How the other kinds are found
 
@@ -106,7 +106,7 @@ The test: a standard is a library of items "drawn or written one way" (ADR 0006)
 | Kind | Belongs | Why |
 | --- | --- | --- |
 | `plot_frame`, `macro`, `page_template`, `plot_style_table` | Yes, built | |
-| `symbol` | Yes, shipped ones built | The company's own are missing: PR 8 |
+| `symbol` | Yes, built | Shipped ones, and the company's own with PR 8 |
 | `title_block` | Yes | The first thing a client prescribes. A frame of a standard already names one, but it is found only in General |
 | `report_form`, `report_scheme`, `report_definition` | Yes | Columns, layout and content of the client's lists; named by ADR 0006 |
 | `table` | Yes | Texts a client writes differently (colour codes, names of functions). The project's own level still comes first |

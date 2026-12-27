@@ -12,6 +12,8 @@ pub use crate::model::{default_anchor, is_left, migrate};
 pub use crate::model::props::Scheme;
 pub mod layout;
 pub mod parts;
+mod settle;
+pub use settle::settle_choices;
 
 /// The definition of a property placed at a symbol and the object it is read from.
 fn object_of<'a>(prj: &'a Project, page_i: usize, s: &SymbolInst, key: &str) -> Option<(&'a properties::PropDef, properties::Object)> {
@@ -374,6 +376,56 @@ pub fn place_again(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, id: &
     s.props = props;
 }
 
+/// Marks the texts of a symbol of a scheme that differ from those it had `before` or are new, so that placing the scheme
+/// again keeps them.
+pub fn mark_changes(before: &SymbolInst, s: &mut SymbolInst) {
+    if !s.scheme.is_empty() {
+        s.props.iter_mut().filter(|pp| !before.props.contains(pp)).for_each(|pp| pp.local = true);
+    }
+}
+
+/// Whether the text `pp` is just what the entry `e` of its scheme places at a symbol with the reference point `r`, apart
+/// from the mark: the way to the scheme and back rounds its place.
+fn is_as_placed(e: &PlacedProp, r: P, pp: &PlacedProp) -> bool {
+    let e = placed(e, r);
+    let off = e.offset - pp.offset;
+    off.x.abs() < 0.001 && off.y.abs() < 0.001 && PlacedProp { offset: pp.offset, ..e } == PlacedProp { local: false, ..pp.clone() }
+}
+
+/// Takes the mark (`local`) away from the texts of the property `key` that are just what the scheme of their symbol places,
+/// after the scheme took their settings: they follow the scheme again. A symbol whose texts of `key` are not one for one
+/// those of the scheme (one differs, one was removed there) keeps the marks: placing the scheme again would lose one or
+/// bring one back ([`place_again`]).
+/// Released pages stay as they are.
+pub fn unmark_as_placed(prj: &mut Project, key: &str) {
+    let mut entries = std::collections::HashMap::<String, Vec<PlacedProp>>::new();
+    for s in prj.whole_pages().flat_map(|pg| &pg.symbols) {
+        if s.scheme.is_empty() || entries.contains_key(&s.scheme) || !s.props.iter().any(|pp| pp.local && pp.key == key) {
+            continue;
+        }
+        let of_key = scheme(prj, &s.scheme).map(|x| x.entries.iter().filter(|e| e.key == key).cloned().collect());
+        entries.insert(s.scheme.clone(), of_key.unwrap_or_default());
+    }
+    if entries.is_empty() {
+        return;
+    }
+    let symbols = prj.symbol_table();
+    let marked = |pp: &PlacedProp| pp.local && pp.key == key;
+    let as_placed = |s: &SymbolInst| {
+        let Some(list) = entries.get(&s.scheme).filter(|_| s.props.iter().any(marked)) else { return false };
+        let r = reference(&symbols, s);
+        let mut left: Vec<&PlacedProp> = list.iter().collect();
+        let mut of_key = s.props.iter().filter(|pp| pp.key == key);
+        of_key.all(|pp| left.iter().position(|e| is_as_placed(e, r, pp)).map(|i| left.swap_remove(i)).is_some()) && left.is_empty()
+    };
+    let uses = |pg: &Page| pg.is_editable() && pg.symbols.iter().any(as_placed);
+    for s in prj.whole_pages_mut_if(uses).flat_map(|pg| pg.symbols.iter_mut()) {
+        if as_placed(s) {
+            s.props.iter_mut().filter(|pp| marked(pp)).for_each(|pp| pp.local = false);
+        }
+    }
+}
+
 /// Takes the marks of the texts changed at a symbol (`local`) away: what is placed there is now what
 /// its scheme places, or it has no scheme any more.
 pub fn forget_changes(s: &mut SymbolInst) {
@@ -602,6 +654,26 @@ pub fn reapply(prj: &mut Project, r: &str) -> usize {
     n
 }
 
+/// How many symbols have a text their scheme does not place, by the name of the scheme: the standards changed without the
+/// symbols being placed again, by a merge of the files. Only on pages that can change: a released one keeps its texts.
+/// Texts changed at a symbol (`local`) count for none, nor does one missing there or its place, which a turned symbol
+/// changes. Nothing for a project without standards, nor for the built-in schemes, which no standard changes.
+pub fn placed_otherwise(prj: &Project) -> std::collections::BTreeMap<String, usize> {
+    let mut out = std::collections::BTreeMap::<String, usize>::new();
+    if prj.standards == Default::default() {
+        return out;
+    }
+    let mut schemes = std::collections::HashMap::<&str, Option<&Scheme>>::new();
+    let like = |e: &PlacedProp, pp: &PlacedProp| e.key == pp.key && PlacedProp { offset: pp.offset, local: false, ..e.clone() } == *pp;
+    for s in prj.pages.iter().filter(|pg| pg.is_editable()).flat_map(|pg| &pg.symbols).filter(|s| !s.scheme.is_empty()) {
+        let Some(scheme) = *schemes.entry(&s.scheme).or_insert_with(|| scheme(prj, &s.scheme).filter(|x| !x.builtin)) else { continue };
+        if s.props.iter().any(|pp| !pp.local && !scheme.entries.iter().any(|e| like(e, pp))) {
+            *out.entry(scheme.name.clone()).or_default() += 1;
+        }
+    }
+    out
+}
+
 /// Applies a scheme (ID or name) to symbols by id (on editable pages). Returns the number changed.
 pub fn apply_to(prj: &mut Project, r: &str, ids: &[u64]) -> Result<usize, String> {
     let symbols = prj.symbol_table();
@@ -616,3 +688,6 @@ pub fn apply_to(prj: &mut Project, r: &str, ids: &[u64]) -> Result<usize, String
     }
     Ok(n)
 }
+
+#[cfg(test)]
+mod tests;

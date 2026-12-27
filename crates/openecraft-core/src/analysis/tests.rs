@@ -366,3 +366,18 @@ fn a_report_with_a_key_is_kept_although_its_functions_are_made_again() {
     assert_eq!(*other.report(&prj, ReportId::new("pages")).unwrap(), *table);
     assert_eq!(other.reports_computed(), 2);
 }
+
+#[test]
+fn the_cores_of_a_page_are_those_its_connections_read() {
+    let mut cores = 0;
+    for example in crate::sample::EXAMPLES {
+        let prj = (example.build)();
+        let an = Analysis::build(&prj);
+        for page in 0..=prj.pages.len() {
+            let on_page = crate::netlist::wire_cores_on_page(&an.connections, page);
+            assert_eq!(an.wire_cores(page), on_page, "{}: page {page}", example.key);
+            cores += on_page.len();
+        }
+    }
+    assert!(cores > 0, "an example with cable cores");
+}

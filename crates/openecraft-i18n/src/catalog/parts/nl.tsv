@@ -399,6 +399,7 @@ Progressive feeders	Progressieve verdelers
 Project {} not found	Project {} niet gevonden
 Projects	Projecten
 Projects in use	Projecten in gebruik
+Projects not opened	Niet geopende projecten
 Protection devices	Beveiligingsapparaten
 Proximity switches	Naderingsschakelaars
 Pump brackets	Pompdragers
@@ -434,7 +435,6 @@ Restore from a file	Herstellen uit een bestand
 Return flushing filters, all-autom.	Terugspoelfilters, volautomatisch
 Revision {} on the server	Revisie {} op de server
 Ribbon cables	Flatcables
-Roles	Rollen
 Roof hook	Dakhaak
 Routing accessories	Routeringstoebehoren
 Routing path (topology)	Traject (topologie)
@@ -562,6 +562,7 @@ The roles given here apply to this catalog and its parts, whatever their manufac
 The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	De hier gegeven rollen gelden voor dit project; weigeren neemt de rechten van de rol weg. Alleen beheerders heffen een weigering op.
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	De rollen, de toekenningen, de groepen en de toegang zonder aanmelding, met de versie van de server. Herstellen vervangt de rollen en toekenningen en voegt de groepen toe; de directoryservices blijven zoals ingesteld op de server.
 The server cannot be reached	De server is niet bereikbaar
+The server could not read these projects and left their files as they are.	De server kon deze projecten niet lezen en heeft hun bestanden ongewijzigd gelaten.
 The server keeps the last {} ended sessions.	De server bewaart de laatste {} beëindigde sessies.
 The server offers no sign-in with Cloudflare Access ({})	De server biedt geen aanmelding met Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	De server legt vast wie een artikel heeft gewijzigd en wanneer (de geschiedenis van het artikel).

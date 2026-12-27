@@ -466,11 +466,11 @@ impl App {
         });
         ui_kit::card(ui, |ui| {
             egui::Grid::new("appearance_3d").num_columns(2).min_col_width(150.0).spacing([16.0, 8.0]).show(ui, |ui| {
-                ui.label(tr("3D view"));
+                ui.label(tr("Graphics card"));
                 ui.horizontal_wrapped(|ui| {
                     let r = ui.checkbox(&mut self.shell.gpu_3d, tr("Draw with the graphics card"));
-                    r.on_hover_text(tr("Draws the 3D view of the panel layout with OpenGL 3 / WebGL 2, much faster for large rooms; off: drawn by the processor"));
-                    if self.shell.gpu_3d && self.panel_ui.gpu_failed() {
+                    r.on_hover_text(tr("Draws the pages and the 3D views with OpenGL 3 / WebGL 2, much faster for large pages and rooms; off: drawn by the processor"));
+                    if self.shell.gpu_3d && (self.editor.gpu_failed() || self.panel_ui.gpu_failed()) {
                         ui.colored_label(crate::style::warning(), tr("not available, drawn by the processor"));
                     }
                 });

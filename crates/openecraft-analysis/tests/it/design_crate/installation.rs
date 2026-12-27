@@ -1,18 +1,11 @@
-#![allow(unused_imports)]
 use openecraft_core::installation::*;
 // uses of the module
 use openecraft_core::panel::EnclosureExt;
-use openecraft_core::electrical;
-use openecraft_core::geom::{p, P, GRID};
+use openecraft_core::geom::{p, P};
 use openecraft_core::issue::{Issue, Severity};
-use openecraft_core::model::{Page, PageKind, Project, SymbolInst, Wire};
-use openecraft_core::netlist::{Connection, Netlist, PinRef};
-use openecraft_core::panel::{self, Face, ItemKind, PanelItem, SitePose};
-use openecraft_core::parts::Part;
-use openecraft_core::shortcircuit::FeederCable;
-use openecraft_core::symbols::SymbolRef;
-use openecraft_i18n::{tr, tr_fmt};
-use std::collections::{BTreeSet, HashMap};
+use openecraft_core::model::{Page, PageKind, Project, SymbolInst};
+use openecraft_core::netlist::Netlist;
+use openecraft_core::panel::{self, Face, ItemKind};
 
 /// The electrical room example: room +ER1 with the line-up +CAB1, whose -F2 (10 A)
 /// feeds a service socket.

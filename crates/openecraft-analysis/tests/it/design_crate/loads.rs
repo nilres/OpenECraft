@@ -1,23 +1,7 @@
-#![allow(unused_imports)]
 use openecraft_core::loads::*;
 // uses of the module
-use openecraft_core::electrical::{circuits, mains, value_with_unit};
-
-use openecraft_core::model::*;
-
 use openecraft_core::netlist::Netlist;
-
-use openecraft_core::parts::{kind_of_symbol, FnKind, Part};
-
-use openecraft_core::potentials::PotentialKind;
-
-use openecraft_core::issue::{Issue, Severity};
-
-use openecraft_core::sizing::{device_parts, is_protective, parse_current, parse_voltage, passes_current};
-
-use openecraft_core::symbols::Func;
-
-use std::collections::{BTreeMap, BTreeSet};
+use openecraft_core::parts::{FnKind, Part};
 use openecraft_core::testkit::Kit;
 
 #[test]

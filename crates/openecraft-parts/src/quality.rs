@@ -43,8 +43,9 @@ pub enum Severity {
 }
 
 /// The checks of [`check_parts`]: [`problems`] of one part, a number given twice, a number
-/// differing only in case, two numbers that would share a file and the [`warnings`].
-pub const CHECKS: &[&str] = &["part", "duplicate", "number_case", "file_clash", "current_power"];
+/// differing only in case, two numbers that would share a file, the [`warnings`] and an accessory with
+/// accessories of its own (roadmap F13.4).
+pub const CHECKS: &[&str] = &["part", "duplicate", "number_case", "file_clash", "current_power", "accessory"];
 
 /// The English texts of the findings of [`check_parts`], `{}` for their values: this crate
 /// has no translations, the callers translate them where they show them (catalog of the
@@ -83,6 +84,7 @@ pub const TEXTS: &[&str] = &[
     CONTROL,
     BLANKS,
     CURRENT_POWER,
+    ACCESSORY_HOLDS,
 ];
 const MISSING_NUMBER: &str = "the part number is missing";
 const MISSING_DESCRIPTION: &str = "the description is missing";
@@ -117,6 +119,8 @@ const DOT_SEGMENT: &str = "the part number '{}' has a path segment '.' or '..'";
 const CONTROL: &str = "the part number '{}' holds a control character";
 const BLANKS: &str = "the part number '{}' starts or ends with blanks";
 const CURRENT_POWER: &str = "the current '{}' is far above power over voltage (about {} A): an inrush current?";
+
+const ACCESSORY_HOLDS: &str = "the part is an accessory and cannot have accessories of its own";
 
 /// One finding of [`check_parts`]: its text in English and, to translate it where it is shown,
 /// the text without its values and the values.
@@ -187,6 +191,9 @@ pub fn check_parts(parts: &[Part], shared: bool) -> Vec<(usize, Finding)> {
             }
         }
         out.extend(current_power(part).map(|args| (i, Finding::new(Severity::Warning, "current_power", CURRENT_POWER, args))));
+        if part.accessory && !part.accessories.is_empty() {
+            out.push((i, Finding::new(Severity::Warning, "accessory", ACCESSORY_HOLDS, Vec::new())));
+        }
     }
     out
 }
@@ -309,7 +316,8 @@ pub fn consistency(part: &Part, shared: bool) -> Vec<Finding> {
 fn texts(part: &Part, manufacturers: &[String], shared: bool) -> Vec<(&'static str, Vec<String>)> {
     let mut out = Vec::new();
     for (text, value) in [(MISSING_NUMBER, &part.number), (MISSING_DESCRIPTION, &part.description), (MISSING_MANUFACTURER, &part.manufacturer)] {
-        if value.trim().is_empty() {
+        // An accessory list (roadmap F13.4) is of no manufacturer.
+        if value.trim().is_empty() && !(text == MISSING_MANUFACTURER && part.is_accessory_list()) {
             out.push((text, Vec::new()));
         }
     }
@@ -355,7 +363,8 @@ fn texts(part: &Part, manufacturers: &[String], shared: bool) -> Vec<(&'static s
 fn consistency_problems(part: &Part) -> Vec<(&'static str, Vec<String>)> {
     let mut out = Vec::new();
     let number = part.number.trim();
-    if number.is_empty() {
+    // An accessory list (roadmap F13.4) has no order number.
+    if number.is_empty() || part.is_accessory_list() {
         return out;
     }
     let code = crate::tidy::manufacturer_code(&part.manufacturer);

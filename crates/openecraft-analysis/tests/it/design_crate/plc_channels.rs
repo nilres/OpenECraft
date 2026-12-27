@@ -1,15 +1,10 @@
-#![allow(unused_imports)]
 use openecraft_core::plc::channels::*;
 // uses of the parents
-use openecraft_core::plc::*;
 use openecraft_core::model::*;
-use openecraft_core::netlist::{pin_designation, Netlist};
+use openecraft_core::netlist::Netlist;
 use openecraft_core::symbols::Func;
-use std::collections::{BTreeMap, HashMap, HashSet};
 // uses of the module
-use openecraft_core::plc::*;
-use openecraft_core::symbols::{PlcChannelDef, SymbolDef};
-use openecraft_core::model::plc_hw::bindings::{key,set_value};
+use openecraft_core::symbols::PlcChannelDef;
 use openecraft_core::geom::p;
 use openecraft_core::symlib::{UserPin,UserSymbol};
 

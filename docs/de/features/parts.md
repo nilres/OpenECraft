@@ -72,9 +72,19 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   Artikel nicht arbeitet, ist als *Gefordert* markiert: Die Auswahl des Artikels für ein
   Betriebsmittel fügt es hinzu, außer die Einstellung `project.skip_required_accessories`
   ist an, und die Prüfung `required_accessories` meldet ein Betriebsmittel, dem es fehlt.
-  Befehlszeile / MCP:
-  `list_accessories`, `add_accessory`, `add_accessories`; Artikelserver: `GET /parts/{number}/accessories`;
-  CSV-Spalten `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`
+  Das Platzieren des Artikels
+  als neues Betriebsmittel fügt es im selben Rückgängig-Schritt ebenfalls hinzu und meldet, wie viel
+  optionales Zubehör wählbar ist; die Artikelauswahl listet beides neben dem Artikel. Eine
+  **Zubehörliste** (*Neue Zubehörliste*) ist ein benannter Datensatz im Artikelbaum, der Zubehör mit
+  Mengen enthält und auf den viele Artikel verweisen, sodass sie einmal bearbeitet wird. Eine
+  erforderliche Liste mit *Liste komplett einfügen* bringt ihr gesamtes Zubehör mit, jede andere
+  erforderliche Liste verlangt eines davon, und die Wahl der Liste fügt alles hinzu. Erforderliches
+  Zubehör wird für die Menge hinzugefügt, die der Artikel beim Platzieren oder Wählen hat; eine spätere
+  Änderung der Menge lässt es unverändert. Ein Zubehör und
+  eine Zubehörliste können kein eigenes Zubehör haben. Befehlszeile / MCP:
+  `list_accessories`, `add_accessory`, `add_accessories`, `list_accessory_lists`,
+  `set_accessory_list`, `set_part_accessory`, `remove_part_accessory`; Artikelserver: `GET /parts/{number}/accessories`;
+  CSV-Spalten `Accessory`, `Accessory mounting`, `Fits`, `Required accessories`, `Accessory list`
   (Artikelnummern durch `,` getrennt, durch ` | `, wenn eine ein Komma enthält);
   BMEcat-Referenzen der Arten `accessories` und `base_product`; EPLAN-XML und EDZ
   `P_ARTICLE_ISACCESSORY` und `<accessoryposition>` (`necessary`: erforderlich; eine

@@ -1,14 +1,9 @@
-#![allow(unused_imports)]
 use openecraft_core::panel::macros::*;
 // uses of the module
 use openecraft_core::panel::EnclosureExt;
-use openecraft_core::panel::placement::AnchorExt;
-use openecraft_core::panel::{apply_one_anchor, part_by_number, snap_to_rail, Align, Anchor, Face, ItemKind, PanelItem, DUCT_PART, DUCT_PROFILE, RAIL_PART, RAIL_PROFILE};
-use openecraft_core::geom::P;
+use openecraft_core::panel::{part_by_number, Face, ItemKind, PanelItem, DUCT_PROFILE};
 use openecraft_core::model::Project;
-use openecraft_i18n::{tr, tr_const};
-use std::collections::HashSet;
-use openecraft_core::model::panel::{ItemGroup, PanelMacro};
+use openecraft_core::model::panel::PanelMacro;
 use openecraft_core::geom::p;
 use openecraft_core::panel::{collisions, outside};
 use openecraft_core::sample::demo_project;

@@ -58,3 +58,32 @@ fn interruption_references_and_checks_respect_the_connection_scope() {
     let an = openecraft_analysis::checked_analysis(&prj);
     assert!(an.issues.iter().any(|i| i.message() == "Interruption point 'A' has no counterpart"));
 }
+
+#[test]
+fn the_pages_of_a_device_follow_the_project_while_the_index_stays() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let idx = Index::build(&prj);
+    let check = |prj: &Project, what: &str| {
+        for tag in prj.devices.keys() {
+            let on: Vec<usize> = (0..prj.pages.len()).filter(|i| prj.pages[*i].symbols.iter().any(|s| s.tag == *tag)).collect();
+            assert_eq!(idx.pages_of(prj, tag), on, "{what}: {tag}");
+            let reserve = openecraft_core::parts::reserve_functions(prj, None, tag);
+            assert_eq!(openecraft_core::parts::reserve_functions_on(prj, None, tag, &on), reserve, "{what}: {tag}");
+        }
+    };
+    check(&prj, "as built");
+    let from = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| prj.devices.contains_key(&s.tag))).unwrap();
+    let at = prj.pages[from].symbols.iter().position(|s| prj.devices.contains_key(&s.tag)).unwrap();
+    let moved = prj.pages[from].symbols.remove(at);
+    check(&prj, "a symbol deleted");
+    let to = (from + 1) % prj.pages.len();
+    prj.pages[to].symbols.push(moved);
+    check(&prj, "put on another page");
+    prj.pages.remove(from);
+    check(&prj, "a page deleted");
+    prj.pages.reverse();
+    check(&prj, "the pages in another order");
+    let last = prj.pages.iter().rposition(|pg| pg.symbols.iter().any(|s| prj.devices.contains_key(&s.tag))).unwrap();
+    prj.pages.truncate(last);
+    check(&prj, "the last pages deleted");
+}

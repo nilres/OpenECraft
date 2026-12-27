@@ -1,18 +1,17 @@
 //! The standards of the project (roadmap 3.6): the ordered list that every lookup of a
 //! library item walks down to General, the lists of single kinds, pinned items and the
 //! items of the standards other than General (`openecraft_core::model::standards`). A
-//! standard holds the kinds of `standards::HELD` only; the commands refuse the others. Symbols
-//! (`standards::SHIPPED`) are listed and pinned too, but the standards other than General
-//! that draw them are shipped with the program: they cannot be copied or removed.
+//! standard holds the kinds of `standards::HELD` only; the commands refuse the others. A
+//! symbol of a standard is the project's, or shipped with the program; only the first can be copied and removed.
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::released::Refusal;
-use openecraft_core::model::standards::{scheme_key, Library, Standards, GENERAL, GENERAL_ONLY, HELD, KINDS, ONE, SHIPPED};
+use openecraft_core::model::standards::{scheme_key, Library, Standards, GENERAL, GENERAL_ONLY, HELD, KINDS, ONE};
 use openecraft_core::store::library_sync::Moved;
 use openecraft_core::block_format::tables;
-use openecraft_core::{forms, frame, item_numbers, marking, props};
+use openecraft_core::{forms, frame, item_numbers, marking, props, symlib};
 use openecraft_core::model::{Page, PageKind, Project, ReportId};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -80,6 +79,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("key", Kind::Str, KEY),
             param("standard", Kind::Str, tr_const!("The standard to copy it into")),
             optional("from", Kind::Str, tr_const!("The standard to copy it from (default: the one it resolves from)")),
+            optional("as", Kind::Str, tr_const!("For a symbol: the key of the shipped symbol it is drawn in place of, e.g. coil; both need the same connection points")),
         ],
         run: |c, a| c.edit(|p| copy(p, a)),
     },
@@ -128,41 +128,28 @@ fn show(prj: &Project) -> Value {
         "pins": s.pins,
         "masters": s.masters,
         "followed": s.followed,
-        "can_hold": HELD.iter().chain(&SHIPPED).collect::<Vec<_>>(),
+        "can_hold": HELD,
         "general_only": { "kinds": GENERAL_ONLY, "reason": tr("Items of these kinds belong to the plant or to this project, whatever the standard: a change of the list must not change parts, connections or data") },
         "items": s.libraries.iter().map(|(name, lib)| (name.clone(), Value::Object(count(lib)))).collect::<serde_json::Map<_, _>>(),
     })
 }
 
-/// The kind `name` names: one of [`HELD`] or of [`SHIPPED`].
+/// The kind `name` names: one of [`HELD`].
 fn kind_of(a: &Args, name: &str) -> Result<&'static str, String> {
     let kind = a.req(name).trim();
-    let listed = || HELD.iter().chain(&SHIPPED).copied().collect::<Vec<_>>().join(", ");
+    let listed = || HELD.join(", ");
     if GENERAL_ONLY.contains(&kind) {
         return Err(tr_fmt!("A standard cannot hold {}: items of this kind belong to the plant or to this project, whatever the standard. Only {} can belong to one", kind, listed()));
     }
-    if KINDS.contains(&kind) && !Standards::lists_kind(kind) {
+    if KINDS.contains(&kind) && !Standards::holds_kind(kind) {
         return Err(tr_fmt!("A standard cannot hold {} yet: only {}", kind, listed()));
     }
-    HELD.iter().chain(&SHIPPED).copied().find(|k| *k == kind).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown kind of library item: {} (one of {})", kind, listed())))
+    HELD.into_iter().find(|k| *k == kind).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown kind of library item: {} (one of {})", kind, listed())))
 }
 
-/// The kind `name` names, of the ones a standard of the project holds ([`HELD`]): the
-/// symbols of the standards are shipped with the program.
-fn held_kind_of(a: &Args, name: &str) -> Result<&'static str, String> {
-    let kind = kind_of(a, name)?;
-    if SHIPPED.contains(&kind) {
-        return Err(tr_fmt!("The standards draw the symbols shipped with the program, which cannot be copied into a standard or removed from it: pin a symbol to a standard or change the list instead"));
-    }
-    Ok(kind)
-}
-
-/// Whether the standard `standard` has the item `key` of `kind`: a shipped drawing of a symbol.
+/// Whether the standard `standard` has the item `key` of `kind`, a symbol also as a shipped drawing.
 fn has(prj: &Project, kind: &str, key: &str, standard: &str) -> bool {
-    match SHIPPED.contains(&kind) {
-        true => openecraft_core::symbols::drawing(standard, key).is_some(),
-        false => prj.shelf(standard).is_some_and(|s| s.has(kind, key)),
-    }
+    prj.shelf(standard).is_some_and(|s| s.has(kind, key)) || (kind == "symbol" && openecraft_core::symbols::drawing(standard, key).is_some())
 }
 
 fn standard_of(text: &str) -> Result<String, String> {
@@ -210,6 +197,8 @@ fn drawn(prj: &Project) -> Vec<Vec<Drawn>> {
             let standard = prj.resolve(kind, &key).map(|r| r.standard.to_string());
             let (builtin, item) = match kind {
                 "title_block" => (builtin_blocks.contains(&key), serde_json::to_value(&*forms::find(prj, &key))),
+                // One shipped with the program is no item of the project; losing it leaves the shipped drawing of the key.
+                "symbol" => (!key.starts_with(symlib::PREFIX), Ok(standard.as_deref().and_then(|s| prj.shelf(s)).and_then(|s| s.item(kind, &key).ok().flatten()).unwrap_or_default())),
                 // A frame a standard replaced is asked for, also when a built-in one has its name.
                 "plot_frame" => (false, serde_json::to_value(frame::find(prj, &key))),
                 _ => (false, Ok(standard.as_deref().and_then(|s| prj.shelf(s)).and_then(|s| s.item(kind, &key).ok().flatten()).unwrap_or_default())),
@@ -228,8 +217,14 @@ fn drawn(prj: &Project) -> Vec<Vec<Drawn>> {
     };
     let pages: Vec<_> = prj.pages.iter().map(|p| report(report_of(p))).collect();
     let blocks: Vec<_> = prj.report_blocks.iter().map(|b| Vec::from(report(Some((b.kind, &b.scheme))))).collect();
-    let page = |(i, report): (usize, [Drawn; 3])| [of("plot_frame", frame::page_frame_name(prj, i).to_string()), of("title_block", forms::title_block_name(prj, i))].into_iter().chain(report).collect();
-    pages.into_iter().enumerate().map(page).chain(blocks).collect()
+    let page = |(i, report): (usize, [Drawn; 3])| [of("plot_frame", frame::page_frame_name(prj, i).to_string()), of("title_block", forms::title_block_name(prj, i))].into_iter().chain(report).collect::<Vec<_>>();
+    let mut out: Vec<Vec<Drawn>> = pages.into_iter().enumerate().map(page).chain(blocks).collect();
+    // The symbols each page places, in the order of their keys: a change of the standards places none.
+    for (p, users) in prj.pages.iter().zip(&mut out) {
+        let keys: BTreeSet<&str> = p.symbols.iter().map(|s| s.library_key()).collect();
+        users.extend(keys.into_iter().map(|key| of("symbol", key.to_string())));
+    }
+    out
 }
 
 /// What a change of the standards is compared with ([`changes`]).
@@ -239,6 +234,8 @@ struct Before {
     /// Of the project as a whole: the global replacement tables its formats name, the labeling scheme chosen and the
     /// numbering schemes of the kinds whose items keep a number.
     project: Vec<Drawn>,
+    /// A project of the symbols and the standards alone, for the connection points ([`symlib::refuse_other_points`]).
+    symbols: Project,
     /// What the project refers to by library ID ([`chosen`]).
     chosen: Vec<(Chosen, Drawn)>,
 }
@@ -251,13 +248,24 @@ struct Chosen {
     held: String,
     /// The key it stood for.
     key: String,
-    by_id: bool,
+    /// The ID of its item, also where the reference holds the name.
+    id: Option<String>,
 }
 
 impl Chosen {
     /// The key the reference stands for in `prj`: that of the item with its ID, which a rename keeps, else the one it had.
     fn key_in(&self, prj: &Project) -> String {
-        self.by_id.then(|| prj.key_of_id(self.kind, &self.held)).flatten().unwrap_or_else(|| self.key.clone())
+        self.id.as_deref().and_then(|id| prj.key_of_id(self.kind, id)).unwrap_or_else(|| self.key.clone())
+    }
+
+    /// The ID the reference has to hold in `prj` to find its item: that of the item its key is found as when its own is
+    /// gone, and the ID in place of the name when a sync renamed the item. None when it can stay.
+    fn heir(&self, prj: &Project) -> Option<String> {
+        match self.id.as_deref() {
+            Some(id) if id == self.held => prj.key_of_id(self.kind, id).is_none().then(|| prj.id_of_key(self.kind, &self.key)).flatten(),
+            Some(id) => prj.key_of_id(self.kind, id).filter(|key| *key != self.key).map(|_| id.to_string()),
+            None => None,
+        }
     }
 }
 
@@ -272,7 +280,13 @@ fn chosen(prj: &Project) -> Vec<Chosen> {
     let marking = &prj.revision_marking;
     let single = [("check_scheme", &prj.check_settings.scheme_id), ("revision_style", &marking.style), ("revision_index_scheme", &marking.index_scheme)];
     let single = single.into_iter().filter_map(|(kind, id)| prj.key_of_id(kind, id).map(|key| (kind, id.as_str(), key)));
-    arrangements.chain(single).map(|(kind, held, key)| Chosen { kind, held: held.to_string(), key, by_id: prj.key_of_id(kind, held).is_some() }).collect()
+    arrangements
+        .chain(single)
+        .map(|(kind, held, key)| {
+            let id = if prj.key_of_id(kind, held).is_some() { Some(held.to_string()) } else { prj.id_of_key(kind, &key) };
+            Chosen { kind, held: held.to_string(), key, id }
+        })
+        .collect()
 }
 
 impl Before {
@@ -285,7 +299,8 @@ impl Before {
             let item = whole(prj, c.kind, c.key.clone());
             (c, item)
         });
-        Before { users: drawn(prj), project: tables.chain(labeling).chain(numbered).collect(), chosen: chosen.collect() }
+        let symbols = Project { symbols: prj.symbols.clone(), standards: prj.standards.clone(), ..Default::default() };
+        Before { symbols, users: drawn(prj), project: tables.chain(labeling).chain(numbered).collect(), chosen: chosen.collect() }
     }
 
     /// What the project as a whole used, each with the key it uses in `prj`, the project after the change: another one
@@ -334,6 +349,7 @@ fn shortened(names: &[&str]) -> String {
 /// its own shows all its columns, so a form may go. A table a format names and the labeling scheme chosen have to stay
 /// too: the format would show an error and the markers could not be exported.
 fn changes(prj: &Project, before: &Before) -> Result<Value, String> {
+    symlib::refuse_other_points(&before.symbols, prj)?;
     let after = drawn(prj);
     let pairs = || before.users.iter().zip(&after).enumerate().flat_map(|(page, (b, a))| b.iter().zip(a).map(move |(b, a)| (page, b, a)));
     let lost = |b: &Drawn, a: &Drawn| a.kind != "report_form" && b.standard.is_some() && a.missing;
@@ -343,6 +359,7 @@ fn changes(prj: &Project, before: &Before) -> Result<Value, String> {
         return Err(match first.kind {
             "report_scheme" => tr_fmt!("The report scheme {} is used by {}: after this change no standard of the project would have it", first.key, shortened(&pages)),
             "report_definition" => tr_fmt!("The report definition {} is used by {}: after this change no standard of the project would have it", first.key, shortened(&pages)),
+            "symbol" => tr_fmt!("The symbol {} is used by the pages {}: after this change no standard of the project would have it", first.key, shortened(&pages)),
             "title_block" => tr_fmt!("The title block {} is used by the pages {}: after this change no standard of the project would have it", first.key, shortened(&pages)),
             _ => tr_fmt!("The plot frame {} is used by the pages {}: after this change no standard of the project would have it", first.key, shortened(&pages)),
         });
@@ -375,7 +392,17 @@ fn changes(prj: &Project, before: &Before) -> Result<Value, String> {
         let released = Refusal::of(prj, pages.iter().map(|&i| prj.pages[i].id)).names;
         json!({ "kind": kind, "key": key, "from": from, "to": to, "pages": names, "released": released, "report_blocks": blocks })
     });
-    let whole = whole.iter().filter(|(b, a)| b.item != a.item).map(|(b, a)| json!({ "kind": b.kind, "key": a.key, "from": b.standard, "to": a.standard, "pages": [], "released": [], "report_blocks": [] }));
+    // The pages with symbols of an arrangement: the released ones keep the texts they have.
+    let placing = |key: &str| -> Vec<&Page> {
+        let held: BTreeSet<&str> = before.chosen.iter().filter(|(c, _)| c.kind == "property_scheme" && c.key_in(prj) == key).map(|(c, _)| c.held.as_str()).collect();
+        prj.pages.iter().filter(|p| p.symbols.iter().any(|s| held.contains(s.scheme.as_str()))).collect()
+    };
+    let whole = whole.iter().filter(|(b, a)| b.item != a.item).map(|(b, a)| {
+        let pages = if b.kind == "property_scheme" { placing(&a.key) } else { Vec::new() };
+        let names: Vec<&str> = pages.iter().map(|p| p.name.as_str()).collect();
+        let released = Refusal::of(prj, pages.iter().map(|p| p.id)).names;
+        json!({ "kind": b.kind, "key": a.key, "from": b.standard, "to": a.standard, "pages": names, "released": released, "report_blocks": [] })
+    });
     Ok(Value::Array(list.chain(whole).collect()))
 }
 
@@ -413,11 +440,10 @@ pub fn moved(before: &Project, after: &Project) -> Vec<Moved> {
     out
 }
 
-/// The references by library ID whose item the change took away get the ID of the item their key is found as now, so that
-/// none is left without an item; [`changes`] refused those with none. A released page would change with its symbols: refused.
+/// The references by library ID whose item the change took away get the ID of the item their key is found as now, and those
+/// that hold the name of an item a sync renamed its ID, so that none is left without an item; [`changes`] refused those with none. A released page would change with its symbols: refused.
 fn follow(prj: &mut Project, before: &Before) -> Result<(), String> {
-    let gone = before.chosen.iter().map(|(c, _)| c).filter(|c| c.by_id && prj.key_of_id(c.kind, &c.held).is_none());
-    let heirs: BTreeMap<(&str, &str), String> = gone.filter_map(|c| Some(((c.kind, c.held.as_str()), prj.id_of_key(c.kind, &c.key)?))).collect();
+    let heirs: BTreeMap<(&str, &str), String> = before.chosen.iter().filter_map(|(c, _)| Some(((c.kind, c.held.as_str()), c.heir(prj)?))).collect();
     let heir = |kind: &str, held: &str| heirs.get(&(kind, held)).cloned();
     if heirs.is_empty() {
         return Ok(());
@@ -449,11 +475,22 @@ fn follow(prj: &mut Project, before: &Before) -> Result<(), String> {
 }
 
 /// `answer` with what the change of the standards does to the project ([`changes`]), its references by library ID moved
-/// where their item is gone ([`follow`]) and its symbols placed again ([`place_again`]).
+/// where their item is gone ([`follow`]) and its symbols placed again ([`place_again`]). `symbol_differences` names the
+/// symbols drawn in place of a shipped one that differ from it in more than the drawing, if there are any.
 fn with_changes(prj: &mut Project, before: &Before, mut answer: Value) -> Result<Value, String> {
     answer["changed"] = changes(prj, before)?;
     follow(prj, before)?;
     place_again(prj, before);
+    let differing: Vec<Value> = symlib::other_than_shipped(prj)
+        .into_iter()
+        .map(|d| {
+            let differs = [("points", d.points), ("function", d.function), ("connections", d.connections)];
+            json!({ "key": d.key, "standard": d.standard, "differs": differs.iter().filter(|(_, is)| *is).map(|(name, _)| *name).collect::<Vec<_>>() })
+        })
+        .collect();
+    if !differing.is_empty() {
+        answer["symbol_differences"] = json!(differing);
+    }
     Ok(answer)
 }
 
@@ -573,7 +610,7 @@ fn other_standard(a: &Args) -> Result<String, String> {
 }
 
 fn copy(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let kind = held_kind_of(a, "kind")?;
+    let kind = kind_of(a, "kind")?;
     let key = a.req("key").trim();
     let standard = other_standard(a)?;
     // Only into a standard of the kind's list: one no list names would hold it unused.
@@ -585,7 +622,19 @@ fn copy(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(from) => standard_of(from)?,
         None => prj.resolve(kind, key).map(|r| r.standard.to_string()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No standard of the project has {} {}", kind, key)))?,
     };
-    let item = prj.shelf(&from).map(|s| s.item(kind, key)).transpose()?.flatten().ok_or_else(|| tr_fmt!("The standard {} has no {} {}", from, kind, key))?;
+    let mut item = prj.shelf(&from).map(|s| s.item(kind, key)).transpose()?.flatten().ok_or_else(|| match has(prj, kind, key, &from) {
+        true => tr_fmt!("The symbol {} of the standard {} is shipped with the program: copy it into the project (copy_symbol_to_project), change the copy and copy that into the standard with as = {}", key, from, key),
+        false => tr_fmt!("The standard {} has no {} {}", from, kind, key),
+    })?;
+    // A symbol of the project takes the place of the shipped symbol `as`.
+    let key = match a.str("as").map(str::trim).filter(|to| !to.is_empty() && *to != key) {
+        None => key,
+        Some(to) if kind == "symbol" && !openecraft_core::symbols::standards_of(to).is_empty() => {
+            item["key"] = json!(to);
+            to
+        }
+        Some(to) => return Err(tr_fmt!("Only a symbol can be copied under another key, that of a shipped symbol: {}", to)),
+    };
     let before = Before::of(prj);
     prj.standards.libraries.entry(standard).or_default().put(kind, key, Some(item))?;
     let answer = resolve_of(prj, kind, key)?;
@@ -593,7 +642,7 @@ fn copy(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn remove(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let kind = held_kind_of(a, "kind")?;
+    let kind = kind_of(a, "kind")?;
     let key = a.req("key").trim();
     let standard = other_standard(a)?;
     let before = Before::of(prj);
@@ -614,12 +663,12 @@ fn resolve(prj: &Project, a: &Args) -> Result<Value, String> {
 }
 
 fn resolve_of(prj: &Project, kind: &str, key: &str) -> Result<Value, String> {
-    let at = if SHIPPED.contains(&kind) { prj.symbol_standard(key) } else { prj.resolve(kind, key) };
+    let at = prj.resolve(kind, key);
     let list = prj.standards.list(kind);
-    let have: Vec<&str> = match SHIPPED.contains(&kind) {
-        true => openecraft_core::symbols::standards_of(key),
-        false => list.iter().copied().filter(|s| has(prj, kind, key, s)).collect(),
-    };
+    // A shipped symbol is also in the shipped standards that no list names.
+    let shipped = if kind == "symbol" { openecraft_core::symbols::standards_of(key) } else { Vec::new() };
+    let mut have: Vec<&str> = list.iter().copied().filter(|s| has(prj, kind, key, s)).collect();
+    have.extend(shipped.into_iter().filter(|s| !list.contains(s)));
     Ok(json!({
         "kind": kind,
         "key": key,
