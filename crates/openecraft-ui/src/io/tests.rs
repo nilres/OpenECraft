@@ -454,3 +454,26 @@ fn only_files_of_the_same_folder_are_read_beside_one() {
     assert_eq!(read("part.dxf", "sub", 7), None);
     std::fs::remove_dir_all(&dir).unwrap();
 }
+
+/// A dialog without the window it belongs to can go behind it, while the program waits for the dialog (#2101).
+#[test]
+fn file_dialogs_belong_to_the_window() {
+    use raw_window_handle::{DisplayHandle, HandleError, HasDisplayHandle, HasWindowHandle, RawDisplayHandle, RawWindowHandle, WindowHandle, XlibDisplayHandle, XlibWindowHandle};
+    struct Window;
+    impl HasWindowHandle for Window {
+        fn window_handle(&self) -> Result<WindowHandle<'_>, HandleError> {
+            Ok(unsafe { WindowHandle::borrow_raw(RawWindowHandle::Xlib(XlibWindowHandle::new(2101))) })
+        }
+    }
+    impl HasDisplayHandle for Window {
+        fn display_handle(&self) -> Result<DisplayHandle<'_>, HandleError> {
+            Ok(unsafe { DisplayHandle::borrow_raw(RawDisplayHandle::Xlib(XlibDisplayHandle::new(None, 0))) })
+        }
+    }
+    assert!(format!("{:?}", dialog(None)).contains("parent: None"));
+    dialogs_over(&Window);
+    for folder in [None, Some(env!("CARGO_MANIFEST_DIR"))] {
+        let made = format!("{:?}", dialog(folder));
+        assert!(made.contains("window: 2101") && made.contains("parent_display: Some"), "{made}");
+    }
+}

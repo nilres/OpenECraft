@@ -51,6 +51,7 @@ fn main() -> eframe::Result {
         "OpenECraft",
         options,
         Box::new(move |cc| {
+            openecraft_ui::io::dialogs_over(cc);
             app::App::write_caches_beside(&cc.egui_ctx);
             Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, None).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx)))
         }),
