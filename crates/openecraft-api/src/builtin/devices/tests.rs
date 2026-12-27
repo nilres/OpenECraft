@@ -906,3 +906,14 @@ fn devices_only_their_data_is_left_of_are_listed_until_deleted() {
     prj.field.places.push(openecraft_core::model::field::Place { tag: "-Q96".into(), ..Default::default() });
     assert_eq!(tags(&mut s), before);
 }
+
+#[test]
+fn a_part_is_saved_in_the_project() {
+    let mut s = demo_session();
+    let made = run(&mut s, "save_project_part", json!({ "part": { "number": "OWN.1", "description": "First" } })).unwrap();
+    assert_eq!(made, json!({ "saved": "OWN.1", "replaced": false }));
+    assert_eq!(run(&mut s, "save_project_part", json!({ "part": { "number": "OWN.1", "description": "Second" } })).unwrap()["replaced"], true);
+    let own: Vec<_> = s.project().unwrap().parts.iter().filter(|p| p.number == "OWN.1").map(|p| p.description.clone()).collect();
+    assert_eq!(own, ["Second"]);
+    assert!(run(&mut s, "save_project_part", json!({ "part": { "number": " " } })).is_err());
+}

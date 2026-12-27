@@ -170,6 +170,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| place_open_template(p, a)),
     },
     CtxSpec {
+        name: "save_project_part",
+        help: tr_const!("Creates or replaces a part in the project itself (same JSON as parts_get; missing fields are empty); parts_save writes to the parts server"),
+        params: &[param("part", Kind::Object, tr_const!("Part data"))],
+        run: |c, a| c.edit(|p| save_project_part(p, a)),
+    },
+    CtxSpec {
         name: "replace_part",
         help: tr_const!("Replaces a part assigned to a device by another part: it keeps the place, the quantity and the functions bound to the part it replaces; the connection point designations stay"),
         params: &[
@@ -496,6 +502,25 @@ fn place_open_template(prj: &mut Project, a: &Args) -> Result<Value, String> {
     out["template"] = json!(n);
     out["open"] = open_json(&parts::open_templates(prj, Some(&db), tag));
     Ok(out)
+}
+
+fn save_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let part: parts::Part = serde_json::from_value(a.value("part").cloned().unwrap_or_default()).map_err(|e| tr_fmt!("Not a valid part: {}", e))?;
+    if part.number.trim().is_empty() {
+        return Err(tr("The part number must not be empty").to_string());
+    }
+    let number = part.number.clone();
+    let replaced = match prj.parts.iter_mut().find(|p| p.number == number) {
+        Some(own) => {
+            *own = part;
+            true
+        }
+        None => {
+            prj.parts.push(part);
+            false
+        }
+    };
+    Ok(json!({ "saved": number, "replaced": replaced }))
 }
 
 fn replace_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

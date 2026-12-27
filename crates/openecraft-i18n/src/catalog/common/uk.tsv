@@ -528,6 +528,7 @@ Not a macro file: {}	Не файл макросів: {}
 Not a settings file: {}	Не файл налаштувань: {}
 Not a symbol id: {}	Не є ідентифікатором символу: {}
 Not a title block file: {}	Не файл основних написів: {}
+Not a valid part: {}	Недійсний виріб: {}
 Not a valid rule set file: {}	Недійсний файл набору правил: {}
 Not applicable	Не застосовується
 Not in the schematic	Немає на схемі
@@ -886,6 +887,7 @@ The long side of the modules along the rows	Довга сторона модул
 The macro needs a name	Макросу потрібна назва
 The month is 1 to 12 and the day one of that month	Місяць від 1 до 12, а день — один із днів цього місяця
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритні ширина й висота з розмірами (глибина на вигляді згори; не на ізометричному вигляді)
+The part number must not be empty	Номер виробу не може бути порожнім
 The plugin Project management is switched off	Плагін «Керування проєктами» вимкнено
 The plugin Sheets is switched off	Плагін «Аркуші» вимкнено
 The plugin of the lighting calculation is switched off	Плагін розрахунку освітлення вимкнено
@@ -901,6 +903,7 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	Потрібні значення не досягаються
 The required values are reached	Потрібні значення досягаються
 The sign-in was cancelled	Вхід скасовано
+The symbol is placed in the project	Символ використовується в проєкті
 The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
 Thermal	Тепловий режим

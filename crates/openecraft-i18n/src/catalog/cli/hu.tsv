@@ -179,7 +179,6 @@ No role {} defined	Nincs definiálva {} szerepkör
 No simulation is running: simulation_step starts one	Nem fut szimuláció: a simulation_step indít egyet
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nincs sablonmappa: adja meg a --templates <mappa> kapcsolót, vagy állítsa be az OPENECRAFT_TEMPLATES változót
 Not a valid catalog: {}	Nem érvényes katalógus: {}
-Not a valid part: {}	Nem érvényes alkatrész: {}
 Not connected to a vault: use vault_connect first	Nincs kapcsolat vaulttal: előbb használja a vault_connect parancsot
 Not in the canonical form ({}): {}	Nincs kanonikus formában ({}): {}
 Nothing to change: pass set, remove, replace or rename	Nincs mit módosítani: adja meg a set, remove, replace vagy rename paramétert
@@ -303,7 +302,6 @@ Text to replace	Cserélendő szöveg
 Text to search for	Keresendő szöveg
 The catalog needs a name	A katalógushoz név szükséges
 The open project has unsaved changes: save it first or pass discard	A megnyitott projektnek nem mentett változtatásai vannak: előbb mentse, vagy adja meg a discard paramétert
-The part number must not be empty	A cikkszám nem lehet üres
 The parts are meant for the shared parts of OpenECraft: each needs its licence, its order number and its type number	Az alkatrészek az OpenECraft közös alkatrészei közé készülnek: mindegyiknek kell licenc, rendelési szám és típusszám
 The parts server has no form library yet	Az alkatrészkiszolgálón még nincs űrlapkönyvtár
 The project has no file yet: pass a path	A projektnek még nincs fájlja: adjon meg elérési utat

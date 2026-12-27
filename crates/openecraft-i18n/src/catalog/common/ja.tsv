@@ -522,6 +522,7 @@ Not a macro file: {}	マクロファイルではありません: {}
 Not a settings file: {}	設定ファイルではありません: {}
 Not a symbol id: {}	シンボル ID ではありません: {}
 Not a title block file: {}	表題欄ファイルではありません: {}
+Not a valid part: {}	有効な部品ではありません: {}
 Not a valid rule set file: {}	有効なルールセットファイルではありません: {}
 Not applicable	該当なし
 Not in the schematic	回路図にありません
@@ -878,6 +879,7 @@ The long side of the modules along the rows	モジュールの長辺を列に沿
 The macro needs a name	マクロには名前が必要です
 The month is 1 to 12 and the day one of that month	月は1～12で、日はその月の日です
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	全幅と全高を寸法表示（上面図では奥行き。等角図では表示しません）
+The part number must not be empty	部品番号は空にできません
 The plugin Project management is switched off	プラグイン プロジェクト管理はオフです
 The plugin Sheets is switched off	プラグイン シートはオフです
 The plugin of the lighting calculation is switched off	照明計算のプラグインがオフになっています
@@ -890,6 +892,7 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	求められた値に達していません
 The required values are reached	求められた値に達しています
 The sign-in was cancelled	サインインはキャンセルされました
+The symbol is placed in the project	シンボルはプロジェクト内で使用されています
 The template has no parameter {}	テンプレートにパラメーター {} はありません
 There is a connection symbol at this point already	この点にはすでに接続シンボルがあります
 Thermal	熱

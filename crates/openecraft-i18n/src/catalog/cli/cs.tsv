@@ -178,7 +178,6 @@ No role {} defined	Není definována žádná role {}
 No simulation is running: simulation_step starts one	Žádná simulace neběží: simulation_step ji spustí
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Žádná složka šablon: zadejte --templates <složka> nebo nastavte OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Není platný katalog: {}
-Not a valid part: {}	Neplatný artikl: {}
 Not connected to a vault: use vault_connect first	Není připojeno k Vault: nejprve použijte vault_connect
 Not in the canonical form ({}): {}	Není v kanonickém tvaru ({}): {}
 Nothing to change: pass set, remove, replace or rename	Není co měnit: zadejte set, remove, replace nebo rename
@@ -302,7 +301,6 @@ Text to replace	Text k nahrazení
 Text to search for	Hledaný text
 The catalog needs a name	Katalog potřebuje název
 The open project has unsaved changes: save it first or pass discard	Otevřený projekt obsahuje neuložené změny: nejprve jej uložte nebo zadejte discard
-The part number must not be empty	Číslo artiklu nesmí být prázdné
 The parts are meant for the shared parts of OpenECraft: each needs its licence, its order number and its type number	Díly jsou určeny pro sdílené díly OpenECraft: každý potřebuje svou licenci, objednací číslo a typové číslo
 The parts server has no form library yet	Server dílů zatím nemá knihovnu formulářů
 The project has no file yet: pass a path	Projekt zatím nemá soubor: zadejte cestu

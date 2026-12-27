@@ -178,7 +178,6 @@ No role {} defined	Nie zdefiniowano roli {}
 No simulation is running: simulation_step starts one	Żadna symulacja nie działa: simulation_step ją uruchamia
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Brak folderu szablonów: podaj --templates <folder> lub ustaw OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	To nie jest prawidłowy katalog: {}
-Not a valid part: {}	To nie jest prawidłowy artykuł: {}
 Not connected to a vault: use vault_connect first	Brak połączenia z magazynem Vault: najpierw użyj vault_connect
 Not in the canonical form ({}): {}	Nie w postaci kanonicznej ({}): {}
 Nothing to change: pass set, remove, replace or rename	Nic do zmiany: podaj set, remove, replace lub rename
@@ -302,7 +301,6 @@ Text to replace	Tekst do zamiany
 Text to search for	Tekst do wyszukania
 The catalog needs a name	Katalog wymaga nazwy
 The open project has unsaved changes: save it first or pass discard	Otwarty projekt ma niezapisane zmiany: najpierw go zapisz lub podaj discard
-The part number must not be empty	Numer artykułu nie może być pusty
 The parts are meant for the shared parts of OpenECraft: each needs its licence, its order number and its type number	Części są przeznaczone do wspólnych części OpenECraft: każda potrzebuje swojej licencji, numeru zamówieniowego i numeru typu
 The parts server has no form library yet	Serwer części nie ma jeszcze biblioteki formularzy
 The project has no file yet: pass a path	Projekt nie ma jeszcze pliku: podaj ścieżkę

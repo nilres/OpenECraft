@@ -178,7 +178,6 @@ No role {} defined	Nu este definit niciun rol {}
 No simulation is running: simulation_step starts one	Nu rulează nicio simulare: simulation_step pornește una
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Niciun folder de șabloane: indicați --templates <folder> sau setați OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Nu este un catalog valid: {}
-Not a valid part: {}	Nu este un articol valid: {}
 Not connected to a vault: use vault_connect first	Nu există conexiune la un vault: folosiți mai întâi vault_connect
 Not in the canonical form ({}): {}	Nu sunt în forma canonică ({}): {}
 Nothing to change: pass set, remove, replace or rename	Nimic de modificat: indicați set, remove, replace sau rename
@@ -302,7 +301,6 @@ Text to replace	Text de înlocuit
 Text to search for	Text de căutat
 The catalog needs a name	Catalogul necesită un nume
 The open project has unsaved changes: save it first or pass discard	Proiectul deschis are modificări nesalvate: salvați-l mai întâi sau transmiteți discard
-The part number must not be empty	Numărul de articol nu poate fi gol
 The parts are meant for the shared parts of OpenECraft: each needs its licence, its order number and its type number	Articolele sunt destinate articolelor comune ale OpenECraft: fiecare are nevoie de licența sa, de numărul său de comandă și de numărul său de tip
 The parts server has no form library yet	Serverul de piese nu are încă o bibliotecă de formulare
 The project has no file yet: pass a path	Proiectul nu are încă un fișier: indicați o cale
