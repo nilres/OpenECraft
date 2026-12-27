@@ -61,6 +61,22 @@ pub fn single_of(multi: &str) -> Option<&'static str> {
     MAPPING.iter().find(|m| m.1 == multi).map(|m| m.0).or_else(|| ALSO.iter().find(|m| m.0 == multi).map(|m| m.1))
 }
 
+/// Single-line symbol of the placed power symbol `s`: that of its symbol, for a symbol of the
+/// project that of the built-in symbol it is a copy of.
+fn single_for(prj: &Project, s: &SymbolInst) -> Option<&'static str> {
+    single_of(&s.sym).or_else(|| {
+        let power = MAPPING.iter().map(|m| m.1).chain(ALSO.iter().map(|m| m.0));
+        crate::ops::copied_from(prj, s, power).and_then(single_of)
+    })
+}
+
+/// Whether the device is drawn with a symbol of the project that may be a power device (a main
+/// function with three connection points or more) and has no single-line symbol.
+fn unknown_power(prj: &Project, dev: &DeviceEntry) -> bool {
+    let unknown = |s: &SymbolInst| prj.symbols.iter().any(|u| u.key == s.sym) && prj.symbol(&s.sym).is_some_and(|d| matches!(d.func, crate::symbols::Func::Main { .. }) && d.pins.len() >= 3);
+    single_loc(prj, dev).is_none() && dev.mains.iter().filter_map(|l| sym_at(prj, l)).any(unknown)
+}
+
 fn is_single_line(prj: &Project, sym: &str) -> bool {
     prj.symbol(sym).is_some_and(|d| d.category == Category::SingleLine)
 }
@@ -110,7 +126,7 @@ fn single_loc<'a>(prj: &'a Project, dev: &DeviceEntry) -> Option<(&'a SymbolInst
 
 /// First multi-line power symbol of a device.
 fn power_loc<'a>(prj: &'a Project, dev: &DeviceEntry) -> Option<(&'a SymbolInst, Loc)> {
-    dev.mains.iter().chain(&dev.auxs).find_map(|l| sym_at(prj, l).filter(|s| single_of(&s.sym).is_some()).map(|s| (s, *l)))
+    dev.mains.iter().chain(&dev.auxs).find_map(|l| sym_at(prj, l).filter(|s| single_for(prj, s).is_some()).map(|s| (s, *l)))
 }
 
 fn engineered(dev: &DeviceEntry) -> bool {
@@ -127,7 +143,7 @@ pub fn devices(prj: &Project, idx: &Index) -> Vec<Device> {
         let status = match (&single, &multi) {
             (None, None) => continue,
             (None, Some(_)) => Status::NotInSingleLine,
-            (Some((s, _)), Some((m, _))) if multi_of(&s.sym).is_some() && single_of(&m.sym) != Some(s.sym.as_str()) => Status::Mismatch,
+            (Some((s, _)), Some((m, _))) if multi_of(&s.sym).is_some() && single_for(prj, m) != Some(s.sym.as_str()) => Status::Mismatch,
             (Some(_), _) if engineered(dev) => Status::Engineered,
             (Some(_), _) => Status::Planned,
         };
@@ -285,7 +301,7 @@ fn device_pin_nets(prj: &Project, nl: &Netlist) -> HashMap<DevicePin, usize> {
 fn power_nets(prj: &Project, nl: &Netlist, dev: &DeviceEntry) -> BTreeSet<usize> {
     let mut v = BTreeSet::new();
     for l in dev.mains.iter().chain(&dev.auxs) {
-        let Some(s) = sym_at(prj, l).filter(|s| single_of(&s.sym).is_some()) else { continue };
+        let Some(s) = sym_at(prj, l).filter(|s| single_for(prj, s).is_some()) else { continue };
         let n = prj.symbol(&s.sym).map(|d| d.pins.len()).unwrap_or(0);
         v.extend((0..n).filter_map(|i| nl.pin_net.get(&(s.id, i)).copied()));
     }
@@ -544,12 +560,17 @@ pub fn to_singleline(prj: &mut Project, after: usize) -> Result<Generated, Strin
     let mut nodes: Vec<Node> = Vec::new();
     for tag in idx.sorted_tags() {
         let dev = &idx.devices[tag];
-        let Some((s, _)) = power_loc(prj, dev) else { continue };
+        let Some((s, _)) = power_loc(prj, dev) else {
+            if unknown_power(prj, dev) {
+                skipped.push(tag.clone());
+            }
+            continue;
+        };
         if single_loc(prj, dev).is_some() {
             skipped.push(tag.clone());
             continue;
         }
-        let (Some(single), Some(def)) = (single_of(&s.sym), prj.symbol(&s.sym)) else { continue };
+        let (Some(single), Some(def)) = (single_for(prj, s), prj.symbol(&s.sym)) else { continue };
         let nets = |upper: bool| side_pins(&def, upper).into_iter().filter_map(|i| nl.pin_net.get(&(s.id, i)).copied()).collect::<BTreeSet<_>>();
         let (upper, lower) = (nets(true), nets(false));
         let lower = if lower == upper { BTreeSet::new() } else { lower };

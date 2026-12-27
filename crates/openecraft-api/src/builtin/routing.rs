@@ -806,6 +806,13 @@ fn list_routing(prj: &Project, a: &Args) -> Result<Value, String> {
                 "missed_points": i.missed.iter().map(|n| n + 1).collect::<Vec<_>>(),
                 "problem": i.control_error,
             });
+            if let Some(o) = &i.obstacle {
+                v["obstacle"] = json!({
+                    "possible_bend_radius_mm": o.radius,
+                    "item": o.item.as_ref().map(|(name, id)| json!({ "name": name, "id": id })),
+                    "at": o.at.as_ref().map(|(e, q)| json!({ "enclosure": e, "x": q[0].round(), "y": q[1].round(), "z": q[2].round() })),
+                });
+            }
             if a.flag("ways") {
                 v["way"] = json!(way_json(prj, i));
                 v["on_door"] = json!(door_ways(prj, &an, i));

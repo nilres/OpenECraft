@@ -24,6 +24,7 @@ fn item(key: &str, class: Class, diameter: f32, points: Vec<V3>) -> RoutedItem {
         laying: crate::routing3d::Laying::Surface,
         controls: Vec::new(),
         control_error: None,
+        obstacle: None,
         automatic: Vec::new(),
         missed: Vec::new(),
         follows: None, core: None, ruled: Default::default(), stripped: [0.0; 2],

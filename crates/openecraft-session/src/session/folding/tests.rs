@@ -32,7 +32,7 @@ pub(in crate::session) struct Gate {
     pub(in crate::session) fail_once: bool,
     /// Another program holds this file: it is not renamed.
     pub(in crate::session) held: Option<PathBuf>,
-    /// The share: the manifest of a Save as gets its name, but the answer is lost; so many tries fail, as the share is
+    /// The share: the next file gets its name, but the answer is lost; so many tries to name a manifest fail, as the share is
     /// out of reach; the call does not return.
     pub(in crate::session) unanswered: bool,
     pub(in crate::session) unreachable: usize,
@@ -52,6 +52,13 @@ impl Gated {
     pub(in crate::session) fn set(&self, f: impl FnOnce(&mut Gate)) {
         f(&mut self.gate.lock().unwrap());
         self.moved.notify_all();
+    }
+
+    fn answer(&self) -> io::Result<()> {
+        if std::mem::take(&mut self.gate.lock().unwrap().unanswered) {
+            return Err(io::Error::new(io::ErrorKind::TimedOut, "the share does not answer"));
+        }
+        Ok(())
     }
 
     pub(in crate::session) fn reads_lost(&self) -> Option<usize> {
@@ -86,12 +93,13 @@ impl Gated {
         if g.killed { Err(io::Error::other("the program was killed")) } else { Ok(()) }
     }
 
-    /// Waits until the fold of `s` stops at the gate; whether it did, or was over before.
+    /// Waits until the fold of `s`, or the write of its branch, stops at the gate; whether it did, or was over before.
     pub(in crate::session) fn stopped(&self, s: &Session) -> bool {
         let start = std::time::Instant::now();
         while !self.gate.lock().unwrap().waiting {
             assert!(start.elapsed() < PATIENCE, "the job neither came to the gate nor ended in {PATIENCE:?}");
-            if s.folding.as_ref().is_none_or(|f| f.job.is_over()) {
+            let branch = s.on_branch.as_ref().and_then(|on| on.writing.as_ref());
+            if s.folding.as_ref().is_none_or(|f| f.job.is_over()) && branch.is_none_or(|w| w.job.is_over()) {
                 return false;
             }
             std::thread::yield_now();
@@ -128,7 +136,8 @@ impl FileSystem for Gated {
             return Err(io::Error::new(io::ErrorKind::PermissionDenied, "another program has the file"));
         }
         if !from.to_string_lossy().ends_with(openecraft_core::store::layout::SAVING) {
-            return self.fs.rename(from, to);
+            self.fs.rename(from, to)?;
+            return self.answer();
         }
         let mut g = self.moved.wait_timeout_while(self.gate.lock().unwrap(), PATIENCE, |g| g.frozen).unwrap().0;
         if g.unreachable > 0 {
@@ -137,10 +146,8 @@ impl FileSystem for Gated {
             return Err(if cfg!(windows) { io::Error::from_raw_os_error(64) } else { io::ErrorKind::TimedOut.into() });
         }
         self.fs.rename(from, to)?;
-        if std::mem::take(&mut g.unanswered) {
-            return Err(io::Error::new(io::ErrorKind::TimedOut, "the share does not answer"));
-        }
-        Ok(())
+        drop(g);
+        self.answer()
     }
     fn remove_file(&self, path: &Path) -> io::Result<()> {
         self.pass()?;

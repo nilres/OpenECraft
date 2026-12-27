@@ -1,0 +1,1 @@
+- The single-line diagram made from a schematic takes over devices drawn with a copy of a built-in symbol, and names power devices whose symbol of the project has no single-line symbol (#1865)

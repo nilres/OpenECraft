@@ -215,7 +215,6 @@ No role {} defined	Roolia {} ei ole määritetty
 No simulation is running: simulation_step starts one	Simulaatio ei ole käynnissä: simulation_step käynnistää sen
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Ei mallikansiota: anna --templates <kansio> tai aseta OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Ei kelvollinen luettelo: {}
-Not a valid part: {}	Ei kelvollinen osa: {}
 Not connected to a vault: use vault_connect first	Ei yhteyttä Vaultiin: käytä ensin komentoa vault_connect
 Not in the canonical form ({}): {}	Ei kanonisessa muodossa ({}): {}
 Nothing to change: pass set, remove, replace or rename	Ei muutettavaa: anna set, remove, replace tai rename
@@ -378,7 +377,6 @@ The file name {} cannot name the files of the steps	Tiedostonimeä {} ei voi kä
 The folder has no EPLAN window macros	Kansiossa ei ole EPLAN-ikkunamakroja
 The history of the project folder cannot be written: {}	Projektikansion historiaa ei voi kirjoittaa: {}
 The open project has unsaved changes: save it first or pass discard	Avoimessa projektissa on tallentamattomia muutoksia: tallenna se ensin tai anna discard
-The part number must not be empty	Osanumero ei saa olla tyhjä
 The parts are meant for the shared parts of OpenECraft: each needs its licence, its order number and its type number	Osat on tarkoitettu OpenECraftin yhteisiin osiin: jokainen tarvitsee lisenssinsä, tilausnumeronsa ja tyyppinumeronsa
 The parts have {} errors:	Osissa on {} virhettä:
 The parts server has no form library yet	Osapalvelimella ei ole vielä lomakekirjastoa

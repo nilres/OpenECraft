@@ -52,6 +52,8 @@ objc2-pdf-kit = { version = "0.3", default-features = false, features = ["std", 
 # operating system (`io::random_token`).
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 ron = { workspace = true }
+# The window the file dialogs belong to (`io::dialogs_over`); the version eframe and rfd have.
+raw-window-handle = "0.6"
 getrandom = { workspace = true }
 # Certificates of the servers pinned on first use (`openecraft_client::pinned`).
 openecraft-client = { path = "../openecraft-client", features = ["pinning"] }
