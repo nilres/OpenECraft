@@ -1,0 +1,1 @@
+- A cable, wire or tube that cannot be routed says why: the item that leaves too little room and where, or the bend radius a way exists with; command line and MCP server give it as `obstacle` too (#1864)
