@@ -48,10 +48,12 @@ pub fn header(out: &mut String, layers: &[(String, u8)]) {
 pub fn header_with(out: &mut String, layers: &[(String, u8)], attrs: &HashMap<String, String>) {
     out.push_str("0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n4\n9\n$FILLMODE\n70\n1\n0\nENDSEC\n");
     out.push_str("0\nSECTION\n2\nTABLES\n");
-    out.push_str("0\nTABLE\n2\nLTYPE\n70\n3\n");
+    out.push_str("0\nTABLE\n2\nLTYPE\n70\n5\n");
     out.push_str("0\nLTYPE\n2\nCONTINUOUS\n70\n0\n3\nSolid line\n72\n65\n73\n0\n40\n0.0\n");
     out.push_str("0\nLTYPE\n2\nDASHED\n70\n0\n3\nDashed\n72\n65\n73\n2\n40\n2.5\n49\n1.5\n49\n-1.0\n");
     out.push_str("0\nLTYPE\n2\nDASHDOT\n70\n0\n3\nDash dot\n72\n65\n73\n4\n40\n8.8\n49\n6.0\n49\n-1.2\n49\n0.4\n49\n-1.2\n");
+    out.push_str("0\nLTYPE\n2\nDOT\n70\n0\n3\nDot\n72\n65\n73\n2\n40\n1.0\n49\n0.0\n49\n-1.0\n");
+    out.push_str("0\nLTYPE\n2\nDIVIDE\n70\n0\n3\nDash dot dot\n72\n65\n73\n6\n40\n9.8\n49\n6.0\n49\n-1.0\n49\n0.4\n49\n-1.0\n49\n0.4\n49\n-1.0\n");
     out.push_str("0\nENDTAB\n");
     out.push_str("0\nTABLE\n2\nSTYLE\n70\n3\n");
     out.push_str("0\nSTYLE\n2\nSTANDARD\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n2.5\n3\ntxt\n4\n\n");

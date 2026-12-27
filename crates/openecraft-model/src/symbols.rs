@@ -368,6 +368,99 @@ impl Paint {
     }
 }
 
+/// The line type of a symbol graphic: one of the line types every project has, so that a symbol does not need the table of
+/// a project. CAD programs know them by the names of [`Dash::dxf`].
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Dash {
+    #[default]
+    Solid,
+    Dashed,
+    DashDot,
+    Dotted,
+    DashDotDot,
+}
+
+impl Dash {
+    /// In the order of the line types every project has.
+    pub const ALL: [Dash; 5] = [Dash::Solid, Dash::Dashed, Dash::DashDot, Dash::Dotted, Dash::DashDotDot];
+
+    pub fn is_solid(&self) -> bool {
+        *self == Dash::Solid
+    }
+
+    /// The name of the line type in a project.
+    pub fn name(self) -> &'static str {
+        ["solid", "dashed", "dash_dot", "dotted", "dash_dot_dot"][self as usize]
+    }
+
+    /// The name of the line type in DXF and DWG drawings.
+    pub fn dxf(self) -> &'static str {
+        ["CONTINUOUS", "DASHED", "DASHDOT", "DOT", "DIVIDE"][self as usize]
+    }
+
+    /// The line type nearest to one of a CAD drawing: the variants of other scales (`DASHED2`, `DASHEDX2`) are the same,
+    /// an unknown name with dots is dash-dot. The ISO types say in their names what they consist of.
+    pub fn of_dxf(name: &str) -> Dash {
+        let n = name.to_ascii_uppercase();
+        let has = |words: &[&str]| words.iter().any(|w| n.contains(w));
+        if has(&["DIVIDE", "PHANTOM", "DOT DOT", "DOUBLE-DOT", "DOTDOT"]) {
+            Dash::DashDotDot
+        } else if has(&["DASHDOT", "CENTER", "CENTRE", "BORDER"]) || has(&["DASH"]) && has(&["DOT"]) {
+            Dash::DashDot
+        } else if n.starts_with("DOT") || n.ends_with(" DOT") {
+            Dash::Dotted
+        } else if has(&["DOT"]) {
+            Dash::DashDot
+        } else if has(&["DASH", "HIDDEN"]) {
+            Dash::Dashed
+        } else {
+            Dash::Solid
+        }
+    }
+}
+
+impl From<bool> for Dash {
+    fn from(dashed: bool) -> Dash {
+        if dashed { Dash::Dashed } else { Dash::Solid }
+    }
+}
+
+/// As the flag the first two were before there were others, so that the hash of a symbol stays.
+impl std::hash::Hash for Dash {
+    fn hash<H: std::hash::Hasher>(&self, h: &mut H) {
+        (*self != Dash::Solid).hash(h);
+        if !matches!(self, Dash::Solid | Dash::Dashed) {
+            (*self as u8).hash(h);
+        }
+    }
+}
+
+/// Solid and dashed are `false` and `true`, as older versions write and read them; the others by name.
+impl Serialize for Dash {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Dash::Solid | Dash::Dashed => s.serialize_bool(*self == Dash::Dashed),
+            other => s.serialize_str(other.name()),
+        }
+    }
+}
+
+impl<'de> Deserialize<'de> for Dash {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Dash, D::Error> {
+        #[derive(Deserialize)]
+        #[serde(untagged)]
+        enum Stored {
+            Flag(bool),
+            Name(String),
+        }
+        // A name of a later version is drawn dashed rather than refusing the project.
+        Ok(match Stored::deserialize(d)? {
+            Stored::Flag(dashed) => dashed.into(),
+            Stored::Name(name) => Dash::ALL.into_iter().find(|t| t.name() == name).unwrap_or(Dash::Dashed),
+        })
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Prim {
     /// Embedded bitmap with local corners in texture order (top left clockwise).
@@ -384,11 +477,11 @@ pub enum Prim {
         data: openecraft_parts::Shared<String>,
     },
     /// `color` none = the normal line colour; `width` 0 = the normal symbol line width (mm).
-    Line { a: P, b: P, dashed: bool, #[serde(default, skip_serializing_if = "Option::is_none")] color: Option<[u8;3]>, #[serde(default, skip_serializing_if = "is_zero")] width: f32 },
-    Poly { pts: Vec<P>, closed: bool, fill: bool, #[serde(default, skip_serializing_if = "Option::is_none")] color: Option<[u8;3]>, #[serde(default, skip_serializing_if = "is_zero")] width: f32, #[serde(default, skip_serializing_if = "std::ops::Not::not")] dashed: bool, #[serde(default, skip_serializing_if = "Paint::is_plain")] paint: Paint },
+    Line { a: P, b: P, dashed: Dash, #[serde(default, skip_serializing_if = "Option::is_none")] color: Option<[u8;3]>, #[serde(default, skip_serializing_if = "is_zero")] width: f32 },
+    Poly { pts: Vec<P>, closed: bool, fill: bool, #[serde(default, skip_serializing_if = "Option::is_none")] color: Option<[u8;3]>, #[serde(default, skip_serializing_if = "is_zero")] width: f32, #[serde(default, skip_serializing_if = "Dash::is_solid")] dashed: Dash, #[serde(default, skip_serializing_if = "Paint::is_plain")] paint: Paint },
     /// Vector path with an explicit stroke from a symbol library.
-    Path { pts: Vec<P>, closed: bool, fill: bool, color: Option<[u8;3]>, width: f32, dashed: bool, #[serde(default, skip_serializing_if = "Paint::is_plain")] paint: Paint },
-    Circle { c: P, r: f32, fill: bool, #[serde(default, skip_serializing_if = "Option::is_none")] color: Option<[u8;3]>, #[serde(default, skip_serializing_if = "is_zero")] width: f32, #[serde(default, skip_serializing_if = "std::ops::Not::not")] dashed: bool, #[serde(default, skip_serializing_if = "Paint::is_plain")] paint: Paint },
+    Path { pts: Vec<P>, closed: bool, fill: bool, color: Option<[u8;3]>, width: f32, dashed: Dash, #[serde(default, skip_serializing_if = "Paint::is_plain")] paint: Paint },
+    Circle { c: P, r: f32, fill: bool, #[serde(default, skip_serializing_if = "Option::is_none")] color: Option<[u8;3]>, #[serde(default, skip_serializing_if = "is_zero")] width: f32, #[serde(default, skip_serializing_if = "Dash::is_solid")] dashed: Dash, #[serde(default, skip_serializing_if = "Paint::is_plain")] paint: Paint },
     Text { pos: P, text: String, size: f32, anchor: Anchor, #[serde(default, skip_serializing_if = "Option::is_none")] angle: Option<f32>, #[serde(default, skip_serializing_if = "Option::is_none")] color: Option<[u8;3]>, #[serde(default = "usual_width", skip_serializing_if = "is_usual_width")] width_factor: f32 },
     /// Instance property drawn at this position (stays horizontal when rotated).
     Field { kind: FieldKind, pos: P, size: f32, anchor: Anchor, #[serde(default, skip_serializing_if = "Option::is_none")] angle: Option<f32> },
@@ -420,7 +513,9 @@ impl Prim {
             let mut part = self.clone();
             if let Prim::Poly { fill, color, dashed, paint, .. } | Prim::Path { fill, color, dashed, paint, .. } | Prim::Circle { fill, color, dashed, paint, .. } = &mut part {
                 (*fill, *color, *paint) = (filled, colour, Paint::default());
-                *dashed &= !filled;
+                if filled {
+                    *dashed = Dash::Solid;
+                }
             }
             part
         };

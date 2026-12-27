@@ -16,7 +16,7 @@ use crate::parts::{self, FnKind};
 use crate::analysis::Analysis;
 use crate::props::parts::{self as text_parts, Shown};
 use crate::{graphics, references, structure, text, wirenum};
-use crate::symbols::{Anchor, BlockRow, ContactKind, FieldKind, Func, PictureSource, Prim, SymbolDef, SymbolRef};
+use crate::symbols::{Anchor, BlockRow, ContactKind, Dash, FieldKind, Func, PictureSource, Prim, SymbolDef, SymbolRef};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 
@@ -931,11 +931,19 @@ pub fn field_text(s: &SymbolInst, kind: FieldKind, notation: Option<&crate::stru
     }
 }
 
+/// The strokes of a line type that is neither solid nor dashed, which the back ends draw themselves.
+fn beyond_dashed(dash: Dash, width: f32) -> Option<graphics::Dashes> {
+    if matches!(dash, Dash::Solid | Dash::Dashed) {
+        return None;
+    }
+    graphics::find_line_type(&[], dash.name())?.dashes(0.0, width)
+}
+
 /// A polygon of a symbol with its outline in `pen` and its fill. One with a fill in the colour of its outline is a single
 /// polygon, its outline solid.
 #[allow(clippy::too_many_arguments)]
-fn draw_outlined(d: &mut dyn Draw, pts: &[P], closed: bool, width: f32, pen: Ink, fill: Option<Ink>, dashed: bool, paint: crate::symbols::Paint) {
-    if paint.is_plain() && (fill.is_some() || !dashed) {
+fn draw_outlined(d: &mut dyn Draw, pts: &[P], closed: bool, width: f32, pen: Ink, fill: Option<Ink>, dash: Dash, paint: crate::symbols::Paint) {
+    if paint.is_plain() && (fill.is_some() || dash.is_solid()) {
         return d.poly(pts, closed, width, pen, fill.is_some());
     }
     if let Some(fill) = fill {
@@ -944,8 +952,11 @@ fn draw_outlined(d: &mut dyn Draw, pts: &[P], closed: bool, width: f32, pen: Ink
             return;
         }
     }
-    if !dashed {
+    if dash.is_solid() {
         return d.poly(pts, closed, width, pen, false);
+    }
+    if let Some(pattern) = beyond_dashed(dash, width) {
+        return patterned(d, pts, closed, width, pen, pattern.period, &pattern.marks);
     }
     for pair in pts.windows(2) {
         d.line(pair[0], pair[1], width, pen, true);
@@ -970,7 +981,13 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
             Prim::PropertyBlock(block) => draw_property_block(d, block, s, ink, property, refs, notation),
             // Only the symbol editor draws a symbol with its conditions.
             Prim::When { draw, .. } => draw_prims_resolved(d, std::slice::from_ref(draw), s, ink, (property, refs, pictures, notation), labels),
-            Prim::Line { a, b, dashed, color, width } => d.line(tf(*a), tf(*b), if *width > 0.0 { *width } else { SYMBOL_W }, own(color, ink), *dashed),
+            Prim::Line { a, b, dashed, color, width } => {
+                let (a, b, width, pen) = (tf(*a), tf(*b), if *width > 0.0 { *width } else { SYMBOL_W }, own(color, ink));
+                match beyond_dashed(*dashed, width) {
+                    Some(pattern) => patterned(d, &[a, b], false, width, pen, pattern.period, &pattern.marks),
+                    None => d.line(a, b, width, pen, !dashed.is_solid()),
+                }
+            }
             Prim::Poly { pts, closed, fill, color, width, dashed, paint } => {
                 let v: Vec<P> = pts.iter().map(|q| tf(*q)).collect();
                 let fill = fill.then(|| own(&paint.fill_color.or(*color), ink));
@@ -978,7 +995,7 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
             }
             Prim::Circle { c, r, fill, color, width, dashed, paint } => {
                 let (c, width, pen) = (tf(*c), if *width > 0.0 { *width } else { SYMBOL_W }, own(color, ink));
-                if !*dashed && (paint.is_plain() || !*fill) {
+                if dashed.is_solid() && (paint.is_plain() || !*fill) {
                     d.circle(c, *r, width, pen, *fill);
                     continue;
                 }
@@ -989,9 +1006,10 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
                 if *fill && paint.no_stroke {
                     continue;
                 }
-                if *dashed {
+                if !dashed.is_solid() {
                     let ring: Vec<P> = (0..72).map(|i| c + p(*r, 0.0).turned(i as f32 * 5.0)).collect();
-                    patterned(d, &ring, true, width, pen, 2.5, &[(0.0, 1.5)]);
+                    let pattern = beyond_dashed(*dashed, width).unwrap_or(graphics::Dashes { period: 2.5, marks: vec![(0.0, 1.5)] });
+                    patterned(d, &ring, true, width, pen, pattern.period, &pattern.marks);
                 } else {
                     d.circle(c, *r, width, pen, false);
                 }

@@ -451,5 +451,46 @@ pub fn width_button(ui: &mut Ui, width: &mut f32, default: f32) -> bool {
     *width != before
 }
 
+/// A button with the line type of an item, one of `types`: its name and its pattern in mm (strokes positive, gaps
+/// negative, a dot 0; empty: solid). The button and each row of its menu show a line of the type. Gives whether another
+/// one was chosen.
+pub fn line_type_button(ui: &mut Ui, chosen: &mut usize, types: &[(String, &[f32])]) -> bool {
+    let sample = |ui: &Ui, right: f32, y: f32, pattern: &[f32]| {
+        // Two patterns of the longest type fit; 1 mm is 4 px as in [`width_button`].
+        let (left, stroke) = (right - 80.0, Stroke::new(1.5, ui.visuals().text_color()));
+        if !pattern.iter().any(|v| *v < 0.0) {
+            ui.painter().hline(left..=right, y, stroke);
+            return;
+        }
+        let mut x = left;
+        for v in pattern.iter().cycle() {
+            if x >= right {
+                break;
+            }
+            let length = if *v == 0.0 { 1.5 } else { v.abs() * 4.0 };
+            if *v >= 0.0 {
+                ui.painter().hline(x..=(x + length).min(right), y, stroke);
+            }
+            x += length;
+        }
+    };
+    let before = *chosen;
+    let Some((name, pattern)) = types.get(*chosen) else { return false };
+    let button = ui.add(egui::Button::new(name).right_text("").min_size(Vec2::new(190.0, 0.0)));
+    sample(ui, button.rect.right() - 8.0, button.rect.center().y, pattern);
+    egui::Popup::menu(&button).show(|ui| {
+        ui.set_min_width(206.0);
+        for (i, (name, pattern)) in types.iter().enumerate() {
+            let row = ui.selectable_label(*chosen == i, name);
+            sample(ui, row.rect.right() - 8.0, row.rect.center().y, pattern);
+            if row.clicked() {
+                *chosen = i;
+                ui.close();
+            }
+        }
+    });
+    *chosen != before
+}
+
 #[cfg(test)]
 mod tests;

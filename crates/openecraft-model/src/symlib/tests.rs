@@ -76,7 +76,7 @@ fn copies_of_a_symbol_get_names_of_their_own() {
 
 #[test]
 fn a_window_takes_what_it_encloses_and_a_crossing_one_what_it_touches() {
-    let line = |a: (f32, f32), b: (f32, f32)| Prim::Line { a: p(a.0, a.1), b: p(b.0, b.1), dashed: false, color: None, width: 0.0 };
+    let line = |a: (f32, f32), b: (f32, f32)| Prim::Line { a: p(a.0, a.1), b: p(b.0, b.1), dashed: Default::default(), color: None, width: 0.0 };
     let u = UserSymbol {
         prims: vec![line((0.0, 0.0), (2.0, 0.0)), line((4.0, 0.0), (9.0, 0.0))],
         pins: vec![UserPin { pos: p(1.0, 1.0), ..Default::default() }, UserPin { pos: p(20.0, 20.0), ..Default::default() }],
@@ -92,7 +92,7 @@ fn a_window_takes_what_it_encloses_and_a_crossing_one_what_it_touches() {
 
 #[test]
 fn align_and_distribute_move_the_group_to_its_outer_edges_and_spacing() {
-    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() };
+    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() };
     let at = |u: &UserSymbol, i: usize| hit_bounds(u, Hit::Prim(i)).expect("square");
     let group = [Hit::Prim(0), Hit::Prim(1), Hit::Prim(2)];
 
@@ -110,7 +110,7 @@ fn align_and_distribute_move_the_group_to_its_outer_edges_and_spacing() {
 
 #[test]
 fn centre_puts_the_others_on_the_middle_of_the_first_element_which_stays() {
-    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() };
+    let square = |x: f32, y: f32| Prim::Poly { pts: vec![p(x, y), p(x + 2.0, y), p(x + 2.0, y + 2.0), p(x, y + 2.0)], closed: true, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() };
     let group = [Hit::Prim(0), Hit::Prim(1), Hit::Prim(2)];
     let mut u = UserSymbol { prims: vec![square(0.0, 0.0), square(5.0, 9.0), square(20.0, 3.0)], ..Default::default() };
     align(&mut u, &group, Align::HCentre);
@@ -161,8 +161,8 @@ fn a_colour_and_width_change_the_hash_only_where_they_are_set() {
         hash_prim(prim, &mut h);
         h.finish()
     };
-    let line = |color, width| Prim::Line { a: p(1.0, 2.0), b: p(3.0, 4.0), dashed: true, color, width };
-    let poly = |color, width| Prim::Poly { pts: vec![p(1.0, 2.0), p(3.0, 4.0)], closed: true, fill: false, color, width, dashed: false, paint: Default::default() };
+    let line = |color, width| Prim::Line { a: p(1.0, 2.0), b: p(3.0, 4.0), dashed: true.into(), color, width };
+    let poly = |color, width| Prim::Poly { pts: vec![p(1.0, 2.0), p(3.0, 4.0)], closed: true, fill: false, color, width, dashed: Default::default(), paint: Default::default() };
     let mut before = DefaultHasher::new();
     std::mem::discriminant(&line(None, 0.0)).hash(&mut before);
     for v in [1.0f32, 2.0, 3.0, 4.0] {
@@ -196,7 +196,7 @@ fn a_shape_names_its_paint_only_where_it_is_set() {
         hash_prim(prim, &mut h);
         h.finish()
     };
-    let circle = |width, dashed, paint| Prim::Circle { c: p(1.0, 2.0), r: 3.0, fill: true, color: None, width, dashed, paint };
+    let circle = |width, dashed: bool, paint| Prim::Circle { c: p(1.0, 2.0), r: 3.0, fill: true, color: None, width, dashed: dashed.into(), paint };
     let all = [
         plain,
         circle(0.5, false, Paint::default()),
@@ -216,7 +216,7 @@ fn a_shape_names_its_paint_only_where_it_is_set() {
 
 #[test]
 fn distributed_centres_have_the_same_distance() {
-    let circle = |x: f32, r: f32| Prim::Circle { c: p(x, 1.0), r, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() };
+    let circle = |x: f32, r: f32| Prim::Circle { c: p(x, 1.0), r, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() };
     let mut u = UserSymbol { prims: vec![circle(20.0, 1.0), circle(0.0, 5.0), circle(3.0, 2.0)], ..Default::default() };
     distribute_centres(&mut u, &[Hit::Prim(0), Hit::Prim(1), Hit::Prim(2)], false);
     assert_eq!(u.prims, [circle(20.0, 1.0), circle(0.0, 5.0), circle(10.0, 2.0)]);
@@ -225,7 +225,7 @@ fn distributed_centres_have_the_same_distance() {
 #[test]
 fn graphics_move_in_the_drawing_order_and_keep_theirs() {
     // Four circles over each other and, third, one far away.
-    let circle = |i: usize| Prim::Circle { c: p(if i == 2 { 90.0 } else { 0.0 }, 0.0), r: 1.0 + i as f32, fill: true, color: None, width: 0.0, dashed: false, paint: Default::default() };
+    let circle = |i: usize| Prim::Circle { c: p(if i == 2 { 90.0 } else { 0.0 }, 0.0), r: 1.0 + i as f32, fill: true, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() };
     let moved = |group: &[usize], to: Order| {
         let mut u = UserSymbol { prims: (0..5).map(circle).collect(), ..Default::default() };
         let hits: Vec<Hit> = group.iter().map(|&i| Hit::Prim(i)).chain([Hit::Pin(0)]).collect();
@@ -262,4 +262,20 @@ fn a_width_factor_is_stored_measured_and_fingerprinted_only_when_set() {
     assert!(prim_distance(&with(0.5), end) > 0.5);
     let print = |factor: f32| fingerprint(&[UserSymbol { key: "user:w".into(), prims: vec![with(factor)], ..Default::default() }]);
     assert_ne!(print(1.0), print(0.5));
+}
+
+#[test]
+fn line_types_are_stored_as_older_versions_do_where_they_know_them() {
+    use crate::symbols::Dash;
+    let line = |dashed| Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed, color: None, width: 0.0 };
+    let stored = Dash::ALL.map(|t| serde_json::to_value(line(t)).unwrap()["Line"]["dashed"].clone());
+    assert_eq!(stored[..2], [serde_json::json!(false), serde_json::json!(true)]);
+    for t in Dash::ALL {
+        assert_eq!(serde_json::from_value::<Prim>(serde_json::to_value(line(t)).unwrap()).unwrap(), line(t));
+        // The name of the line types every project has.
+        let def = &crate::graphics::builtin_line_types()[t as usize];
+        assert_eq!((def.name.as_str(), def.is_solid()), (t.name(), t.is_solid()));
+        assert!(t.is_solid() || t == Dash::Dashed || stored[t as usize] == serde_json::json!(t.name()));
+    }
+    assert_eq!(serde_json::from_value::<Dash>(serde_json::json!("of a later version")).unwrap(), Dash::Dashed);
 }
