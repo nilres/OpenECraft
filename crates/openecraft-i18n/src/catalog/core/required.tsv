@@ -1937,7 +1937,9 @@ Over the project	Über das Projekt	Sur tout le projet	En todo el proyecto
 Over the structure: {}	Über die Struktur: {}	Sur la structure : {}	Por la estructura: {}
 Overcast sky	Bedeckter Himmel	Ciel couvert	Cielo cubierto
 Overload aux contact NC	Überlast-Hilfskontakt Öffner	Contact auxiliaire de relais thermique NF	Contacto auxiliar de relé térmico NC
+Overload aux contact NO	Überlast-Hilfskontakt Schließer	Contact auxiliaire de relais thermique NO	Contacto auxiliar de relé térmico NA
 Overload auxiliary contact	Hilfskontakt Überlastrelais	Contact auxiliaire du relais de surcharge	Contacto auxiliar del relé de sobrecarga
+Overload auxiliary contact (normally open)	Hilfskontakt Überlastrelais (Schließer)	Contact auxiliaire du relais de surcharge (à fermeture)	Contacto auxiliar del relé de sobrecarga (normalmente abierto)
 Overload capacity	Überlastfähigkeit	Capacité de surcharge	Capacidad de sobrecarga
 Overload contact NC (NFPA)	Überlastkontakt Öffner (NFPA)	Contact de surcharge NF (NFPA)	Contacto de sobrecarga NC (NFPA)
 Overload heater (NFPA)	Überlast-Heizelement (NFPA)	Élément chauffant de relais thermique (NFPA)	Elemento térmico de sobrecarga (NFPA)
