@@ -6,7 +6,7 @@ use openecraft_core::model::line::Core;
 use openecraft_core::model::routing3d::{Class, ControlPoint, DoorCrossing, Joint, PathKind, RouteRule, RouteStep, RuleTarget, Surface, Take};
 use openecraft_core::model::{Cable, Project};
 use openecraft_core::panel::{self, doors, Face, ItemKind, PanelItem};
-use openecraft_core::parts::vec3::{dist, V3};
+use openecraft_core::parts::vec3::{dist, sub, V3};
 use openecraft_core::routing3d::{grid, manual, RoutedItem};
 use openecraft_core::sample::demo_project;
 
@@ -656,7 +656,12 @@ fn a_cable_led_into_a_cable_duct_goes_on_through_it_wherever_it_crosses_the_hing
         let it = an.routing.item(CABLE).unwrap();
         // Down in the cable duct on the left (x 25 to 65), not beside it.
         let down = it.points.windows(2).any(|s| s.iter().all(|q| (25.0..65.0).contains(&q[0]) && q[2] < 80.0) && (s[0][1] - s[1][1]).abs() > 50.0);
-        assert!(it.control_error.is_none() && down, "{y}: {:?} {:?}", it.control_error, it.points);
+        // From the hinge into it in right angles: there is less room between them than its whole bends take.
+        let square = it.points.windows(2).filter(|s| s.iter().any(|q| q[0] < 25.0)).all(|s| (0..3).filter(|k| (s[0][*k] - s[1][*k]).abs() > 5.0).count() < 2);
+        assert!(it.missed.is_empty() && it.automatic.is_empty() && down && square, "{y}: {:?} {:?}", it.control_error, it.points);
+        // Its device is close above a cable duct: in right angles there, bent a little tighter, not aslant.
+        let device = it.points.windows(2).filter(|s| s.iter().all(|q| q[0] > 200.0 && q[1] < 760.0));
+        assert!(it.radii.iter().all(|r| *r == 0.0 || *r > 20.0) && device.clone().count() > 1 && device.clone().all(|s| (0..3).filter(|&k| (s[0][k] - s[1][k]).abs() > 1.0).count() == 1), "{y}: {:?} {:?}", it.radii, it.points);
     }
 }
 
@@ -724,6 +729,125 @@ fn a_cable_led_down_the_door_goes_on_through_the_cable_ducts_of_the_cabinet() {
     let an = Analysis::build(&prj);
     let it = an.routing.item(CABLE).unwrap();
     assert!(it.missed.is_empty() && it.free < 400.0, "{} mm of {} outside of the cable ducts", it.free, it.length);
+}
+
+/// Level with two points on the door beside each other over the hinge, not a bend above or below them.
+#[test]
+fn a_cable_crosses_the_hinge_level_with_the_two_points_it_comes_through() {
+    for y in [88.0, 660.0] {
+        let mut prj = with_cable("-K1", "-P1");
+        let an = Analysis::build(&prj);
+        let mut points = vec![door(&prj, 368.0, y), door(&prj, 50.0, y)];
+        if an.routing.item(CABLE).unwrap().ends[1].tag == "-P1" {
+            points.reverse();
+        }
+        manual::lay(&mut prj, &an.routing, CABLE, points, false).unwrap();
+        prj.edit_control(CABLE, |c| {
+            c.auto_end = true;
+            c.points.iter_mut().for_each(|p| p.auto = true);
+        });
+        let an = Analysis::build(&prj);
+        let way = on_door(&prj, an.routing.item(CABLE).unwrap());
+        let near: Vec<f32> = way.iter().filter(|q| q[0] < 60.0).map(|q| q[1]).collect();
+        assert!(!near.is_empty() && near.iter().all(|v| (v - y).abs() < 1.0), "{y}: {near:?} {way:?}");
+    }
+}
+
+/// The sheath cut in the cable duct beyond the last point: the cable stays in the duct and comes to it in right
+/// angles, bent tighter, as before it was cut, not aslant across.
+#[test]
+fn a_cable_led_over_the_hinge_comes_to_the_end_of_its_sheath_in_right_angles() {
+    let mut prj = with_cable("-K1", "-P1");
+    let side = ControlPoint { on: Some(Surface::Face(Face::Left)), ..door(&prj, 80.0, 636.0) };
+    let mut points = vec![side, door(&prj, 62.5, 603.5)];
+    let end = Analysis::build(&prj).routing.item(CABLE).unwrap().ends.iter().position(|e| e.tag == "-K1").unwrap();
+    if end == 1 {
+        points.reverse();
+    }
+    lay(&mut prj, CABLE, points);
+    prj.edit_control(CABLE, |c| {
+        c.auto_end = true;
+        c.points.iter_mut().for_each(|p| p.auto = true);
+    });
+    let an = Analysis::build(&prj);
+    for y in [545.0, 580.0] {
+        let mut prj = prj.clone();
+        let cut = ControlPoint { on: None, at: [45.0, y, 50.0], ..side };
+        manual::strip(&mut prj, &an.routing, CABLE, end, Some(cut)).unwrap();
+        let an = Analysis::build(&prj);
+        let it = an.routing.item(CABLE).unwrap();
+        let mut way = way(&prj, it);
+        if end == 1 {
+            way.reverse();
+        }
+        let d = sub(way[1], way[0]);
+        assert!(it.missed.is_empty() && d[0].abs() < 1.0 && d[1] > 40.0, "{y}: {way:?}");
+    }
+}
+
+/// From the hinge of the door into the cable duct beside it, where there is no room for the whole bend radius: in right
+/// angles, bent tighter, and not aslant.
+#[test]
+fn a_cable_runs_from_the_hinge_into_the_cable_duct_in_right_angles() {
+    let mut prj = with_cable("-K1", "-P1");
+    let on_plate = ControlPoint { on: Some(Surface::Face(Face::Plate)), at: [27.0, 397.0, 24.0], ..door(&prj, 0.0, 0.0) };
+    let mut points: Vec<ControlPoint> = [on_plate, door(&prj, 62.5, 300.0)].map(|p| ControlPoint { auto: true, ..p }).into();
+    let an = Analysis::build(&prj);
+    if an.routing.item(CABLE).unwrap().ends[0].tag == "-P1" {
+        points.reverse();
+    }
+    manual::lay(&mut prj, &an.routing, CABLE, points, false).unwrap();
+    prj.edit_control(CABLE, |c| c.auto_end = true);
+    let an = Analysis::build(&prj);
+    let ways = an.routing.item(CABLE).unwrap().ways(&prj.layout, &panel::positions(&prj.layout));
+    let inside = ways.iter().filter(|w| w.door.is_none()).flat_map(|w| w.points.windows(2));
+    let aslant: Vec<&[V3]> = inside.filter(|s| (0..3).filter(|k| (s[1][*k] - s[0][*k]).abs() > 5.0).count() > 1).collect();
+    assert!(aslant.is_empty(), "{aslant:?}");
+}
+
+/// The sheath cut before points it was led through: they do not lead it there and back, the nearest one goes onto the
+/// cable behind the cut, which stays where it was laid.
+#[test]
+fn a_cable_stays_on_its_way_up_to_a_sheath_cut_before_its_points() {
+    for (from, to) in [("-K1", "-P1"), ("-P1", "-K1")] {
+        let mut prj = with_cable(from, to);
+        let inside = |x: f32, y: f32| ControlPoint { on: None, at: [x, y, 50.0], ..door(&prj, 0.0, 0.0) };
+        let (cut, mut points) = (inside(180.0, 765.0), vec![inside(360.0, 765.0), inside(300.0, 765.0), door(&prj, 62.5, 603.5)]);
+        let end = Analysis::build(&prj).routing.item(CABLE).unwrap().ends.iter().position(|e| e.tag == "-K1").unwrap();
+        if end == 1 {
+            points.reverse();
+        }
+        let an = lay(&mut prj, CABLE, points);
+        let before = way(&prj, an.routing.item(CABLE).unwrap());
+        manual::strip(&mut prj, &an.routing, CABLE, end, Some(cut)).unwrap();
+        let points = manual::control(&prj.layout, CABLE).unwrap().points;
+        assert_eq!(points.iter().map(|p| p.on_door()).collect::<Vec<_>>(), [end == 1, end == 0], "{points:?}");
+        let an = Analysis::build(&prj);
+        let it = an.routing.item(CABLE).unwrap();
+        let now = way(&prj, it);
+        assert!(it.missed.is_empty() && now.iter().all(|q| dist(*q, cut.at) < 3.0 || before.iter().any(|b| dist(*b, *q) < 3.0)), "{before:?} {now:?}");
+    }
+}
+
+/// To a point beside the cable duct on the door and back into it: in a bow, not back on the line it came on.
+#[test]
+fn a_wire_led_to_a_point_beside_the_cable_duct_on_the_door_does_not_turn_back_on_the_spot() {
+    let key = "-P1:X2|-P2:X2";
+    for (x, y) in [(398.0, 370.0), (340.0, 370.0), (398.0, 250.0)] {
+        let mut prj = demo_project();
+        let an = Analysis::build(&prj);
+        let point = door(&prj, x, y);
+        manual::place_beside(&mut prj, &an.routing, key, point, None, &[]).unwrap();
+        let an = Analysis::build(&prj);
+        let it = an.routing.item(key).unwrap();
+        let mut way = on_door(&prj, it);
+        way.dedup_by(|a, b| dist(*a, *b) < 0.5);
+        let back = |s: &[V3]| {
+            let (u, v) = (sub(s[1], s[0]), sub(s[2], s[1]));
+            (0..3).map(|k| u[k] * v[k]).sum::<f32>() < -0.9 * dist(s[0], s[1]) * dist(s[1], s[2])
+        };
+        assert!(it.control_error.is_none() && !way.windows(3).any(back), "{x} {y}: {:?} {way:?}", it.control_error);
+    }
 }
 
 /// A crossing of the one leaf of the demo's door, 40 mm wide.

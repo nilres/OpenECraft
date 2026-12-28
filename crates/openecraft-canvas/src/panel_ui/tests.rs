@@ -2386,6 +2386,54 @@ fn a_route_laid_by_hand_is_drawn_on_the_floor_of_the_duct_where_its_points_lie()
     assert!((off - half - openecraft_core::routing3d::manual::LAID_GAP).abs() < 0.1, "{off} above the floor, {half} thick");
 }
 
+/// Behind the last point the automatic routing lays the route: there it goes under or over the others in the
+/// cable duct as told, while the point stays where it is.
+#[test]
+fn a_route_laid_by_hand_is_stacked_where_the_automatic_routing_lays_it() {
+    use openecraft_core::routing3d::manual::{self, Place};
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.layout.routing.fill_from_floor = true;
+    let key = "-K1:2|-X1:1";
+    let duct = prj.layout.enclosures[0].items.iter().find(|i| i.kind == ItemKind::Duct && i.face == panel::Face::Plate && i.w > i.h && i.y == 480.0).unwrap().clone();
+    let y = duct.y + duct.h / 2.0;
+    lay_on_plate(&mut prj, key, &[[330.0, y]]);
+    let an = Analysis::build(&prj);
+    assert!(!manual::stacks(&prj.layout, key) && manual::stack(&mut prj, &an.routing, key, &Place::Top).is_err());
+    prj.edit_control(key, |c| c.auto_end = true);
+    let heights = |place: Place| {
+        let mut prj = prj.clone();
+        let an = Analysis::build(&prj);
+        manual::stack(&mut prj, &an.routing, key, &place).unwrap();
+        let an = Analysis::build(&prj);
+        let it = an.routing.item(key).unwrap();
+        let mut ui = PanelUi { enclosure: 0, show_wires: true, ..Default::default() };
+        let shown = ui.shown_3d(&prj, 0);
+        let s = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+        let (path, ..) = s.tube_paths.iter().find(|t| matches!(t.2, routing_ui::RouteRef::Wire(wi) if Some(wi) == it.wire)).unwrap();
+        let x = |x: f32| scene3d::layout_to_view(&prj, &shown, &panel::positions(&prj.layout), 0, None, vec3::add(panel::face_point(&prj.layout.enclosures[0], panel::Face::Plate, [x, y, 0.0]), panel::positions(&prj.layout)[0]))[0];
+        // At the point, and behind it among the wires in the duct.
+        let far = (0..path.len()).max_by(|a, b| path[*a][0].total_cmp(&path[*b][0])).unwrap();
+        let at = |x: f32| path[far..].windows(2).find(|p| (p[0][0] - x) * (p[1][0] - x) <= 0.0).map(|p| p[0][2].min(p[1][2])).unwrap();
+        (path[far][2], at(x(140.0)))
+    };
+    let (bottom, top) = (heights(Place::Bottom), heights(Place::Top));
+    assert!((bottom.0 - top.0).abs() < 0.1 && top.1 > bottom.1 + 2.0, "{bottom:?} {top:?}");
+    // Where nothing is stacked it lies as it was led.
+    let way = |open: bool| {
+        let mut prj = prj.clone();
+        prj.layout.routing.fill_from_floor = false;
+        let an = Analysis::build(&prj);
+        let mut ui = PanelUi { enclosure: 0, show_wires: true, ..Default::default() };
+        let shown = ui.shown_3d(&prj, 0);
+        if !open {
+            prj.edit_control(key, |c| c.auto_end = false);
+        }
+        let s = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+        s.tube_paths.iter().find(|t| matches!(t.2, routing_ui::RouteRef::Wire(wi) if Some(wi) == an.routing.item(key).unwrap().wire)).unwrap().0.clone()
+    };
+    assert_eq!(way(true), way(false));
+}
+
 #[test]
 fn an_end_goes_as_far_into_its_terminal_as_its_ferrule_and_the_opening_allow() {
     use openecraft_core::production::{self, Termination};

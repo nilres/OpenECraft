@@ -1749,8 +1749,8 @@ envolvente; un hilo por `from|to`, sus puntos de conexión); `list_routing` los 
 tiende el enrutado automático; lo tendido a mano va antes, y los demás recorridos hacen
 sitio. Esto vale para hilos, cables, mangueras neumáticas y tuberías hidráulicas, en
 armarios y en salas. *Espacio de montaje › Tendido › Enrutar a mano* pone los puntos de
-paso uno tras otro, en la vista frontal y en la vista 3D: seleccione el hilo, cable o
-tubo (o haga clic primero en él) y luego haga clic en las superficies por las que pasa. El
+paso uno tras otro, en la vista frontal y en la vista 3D: seleccione primero el hilo, cable o
+tubo y luego haga clic en las superficies por las que pasa. El
 recorrido se tiende desde el aparato cuyo camino hasta el primer punto es el más corto, por los
 puntos en su orden y hasta el otro aparato; la línea al pie de la vista nombra los dos (*Inicio*,
 *destino*), y los puntos se numeran desde ese aparato. Entre los puntos y a partir del último,
@@ -1793,9 +1793,13 @@ automáticamente* los quita todos.
   automáticamente* elimina los puntos de paso y lo que sigue el recorrido.
 
 **Seguir otro recorrido.** *Espacio de montaje › Tendido › Seguir un recorrido* (también
-en el menú contextual) tiende el hilo, cable o tubo seleccionado junto al que se hace
-clic: se acerca a él, va a su lado por el carril libre más cercano y lo deja cerca de su
-propio final. Cuando el otro se tiende de otra manera, lo acompaña. Un recorrido puede
+en el menú contextual y como botón de la vista 3D) tiende el hilo, cable o tubo seleccionado junto
+a otro: haga clic en el que debe seguir y luego, sobre este, en el lugar donde se acerca a él y en
+el lugar donde lo deja. Con más clics continúa junto a otro siguiente. Ctrl+clic hace que otro
+recorrido también siga, Retroceso deshace el último clic, Intro o Esc termina la herramienta. El
+recorrido va junto al otro por el carril libre más cercano. Después del lugar donde lo deja, el
+tendido automático sigue el camino; sin ese lugar permanece a su lado hasta cerca de su propio
+final. Cuando el otro se tiende de otra manera, lo acompaña. Un recorrido puede
 seguir a uno que a su vez sigue a otro, pero no en círculo. Cuando se elimina el recorrido seguido, el primero de los que lo seguían
 hereda sus puntos de paso y los demás siguen a ese; deshacer lo restablece todo. Un hilo
 que sigue a uno en las canaletas toma las mismas canaletas. *Seguir desde aquí* y *Seguir
@@ -1848,8 +1852,8 @@ del todo* o, con *Debajo de otro…*, debajo del que se haga clic a continuació
 *Automático* lo deshace. Una canaleta con un recorrido así se llena siempre desde
 su fondo. Cada capa empieza una fila propia mientras la canaleta sea lo bastante
 profunda para todas; en una canaleta más llena solo queda el orden. La capa vale en todas las canaletas por
-las que pasa el recorrido y se mantiene cuando se tiende de otra manera. Los recorridos con puntos de
-paso están donde están estos y no tienen capa. Comando: `stack_route` con `place`
+las que pasa el recorrido y se mantiene cuando se tiende de otra manera. Un recorrido tendido a mano
+está donde lo llevan sus puntos de paso o el recorrido al que sigue; su capa vale donde lo tiende el tendido automático: antes del primer punto, después del último y desde el lugar en que deja el recorrido seguido. Un recorrido guiado en todo su camino no tiene capa. Comando: `stack_route` con `place`
 (`bottom`, `top`, `under` u `over` con `other`, `automatic`).
 
 **Empotrado en las salas.** Cada cable, hilo y tubo se tiende en las salas *en

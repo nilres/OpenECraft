@@ -396,6 +396,23 @@ fn a_wire_that_stays_on_the_door_takes_control_points_there_only() {
     assert!(manual::control(&prj.layout, &jumper).unwrap().points[0].on_door());
 }
 
+/// The place where it leaves the other route is set on that one, its own way runs on a lane beside it: from there on it
+/// is open, not from its beginning.
+#[test]
+fn a_route_is_open_from_where_it_leaves_the_one_it_follows() {
+    let mut prj = followed();
+    let an = Analysis::build(&prj);
+    let places = &an.routing.item(LEAD).unwrap().controls;
+    let along = manual::Along { leader: LEAD.into(), from: Some(places[0]), to: Some(places[1]) };
+    manual::follow_along(&mut prj, &an.routing, &an.wiring, FIRST, None, &[along]).unwrap();
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(FIRST).unwrap();
+    let hand = manual::hands(&prj.layout, &|_| true).remove(FIRST).unwrap();
+    let ways = manual::open_ways(it, &hand);
+    let (leaves, last) = (it.controls[1], ways.last().unwrap());
+    assert!(!passes(it, leaves) && dist(last[0], leaves) < 50.0 && last.last() == it.points.last(), "{leaves:?} {ways:?} {:?}", it.points);
+}
+
 #[test]
 fn a_wire_follows_another_one_between_two_places_only() {
     let mut prj = followed();
@@ -708,6 +725,24 @@ fn the_first_control_point_leaves_the_way_through_a_passage_and_to_a_gland() {
     }
 }
 
+/// A route laid by hand gives way to those laid before it, also where the routing takes it first otherwise.
+#[test]
+fn a_route_laid_by_hand_stays_where_it_is_when_another_one_is_laid() {
+    for (first, second, x, y) in [("-Q1:4|-K1:3", "-Q1:1|-F1:1", 180.0, 500.0), ("-K1:4|-X1:2", "-X1:PE|-T1:PE", 27.0, 300.0)] {
+        let mut prj = demo_project();
+        let mut lay = |key: &str| {
+            let an = Analysis::build(&prj);
+            let p = ControlPoint { auto: true, ..plate(&prj, x, y) };
+            manual::place_beside(&mut prj, &an.routing, key, p, None, &[]).unwrap();
+            prj.edit_control(key, |c| c.auto_end = true);
+            let an = Analysis::build(&prj);
+            an.routing.item(first).unwrap().ways(&prj.layout, &panel::positions(&prj.layout)).into_iter().flat_map(|w| w.points).collect::<Vec<V3>>()
+        };
+        let was = lay(first);
+        assert_eq!(lay(second), was, "{first} beside {second}");
+    }
+}
+
 /// Laid click by click only the places clicked lead a route: the automatic routing lays it anew between them and
 /// on from the last one, not back along the way it had.
 #[test]
@@ -814,6 +849,31 @@ fn a_cable_goes_on_from_a_point_through_the_ducts_without_a_loop() {
     let highest = it.points.iter().map(|q| q[1]).fold(f32::INFINITY, f32::min);
     let ends = it.points[0][1].min(it.points[it.points.len() - 1][1]);
     assert!(it.control_error.is_none() && highest > ends - 5.0, "{:?} {:?}", it.control_error, it.points);
+}
+
+/// Where its points leave little room, a wire is bent tighter and told so: it runs in right angles, not aslant from
+/// its terminal to the first point and on to the next.
+#[test]
+fn a_wire_runs_through_its_points_in_right_angles() {
+    for (key, points) in [("-Q1:2|-K1:1", [(139.0, 195.0), (165.0, 349.0)]), ("-Q1:6|-K1:5", [(201.0, 193.0), (167.0, 349.0)])] {
+        let mut prj = demo_project();
+        let mut last = None;
+        for (x, y) in points {
+            let an = Analysis::build(&prj);
+            let p = ControlPoint { auto: true, ..plate(&prj, x, y) };
+            last = Some(manual::place_beside(&mut prj, &an.routing, key, p, last.map(|n| (n, false)), &[]).unwrap());
+            prj.edit_control(key, |c| c.auto_end = true);
+        }
+        let an = Analysis::build(&prj);
+        let it = an.routing.item(key).unwrap();
+        let aslant = |s: &&[V3]| {
+            let mut d = sub(s[1], s[0]).map(f32::abs);
+            d.sort_by(f32::total_cmp);
+            d[1] > 6.0 && d[1] > 0.25 * d[2]
+        };
+        let slants: f32 = it.points.windows(2).filter(aslant).map(|s| dist(s[0], s[1])).sum();
+        assert!(it.missed.is_empty() && slants < 30.0, "{key}: {slants} {:?} {:?}", it.missed, it.points);
+    }
 }
 
 /// The first point is on the door: a wire is laid from the device there through the first and the second point

@@ -1781,6 +1781,14 @@ pub fn route_door_through(e: &Enclosure, from: P, upright: bool, through: &[Door
                 if let Some(r) = ways.iter().skip(1).find_map(|(over, _)| met(at, over, q).first().copied()) {
                     ways.extend(past(at, q, &r).into_iter().map(|over| (over, [0; 3])));
                 }
+                // Where one turns back on the spot: in a bow beside the way it came.
+                let bows: Vec<_> = ways.iter().flat_map(|(over, _)| bows(line, over, q, 2.0 * radius + 2.0)).collect();
+                let round = bows.len();
+                // (As bad as one that leans, twice where it comes back to the way it came on.)
+                ways.extend(bows.into_iter().map(|over| {
+                    let met = meets(line, &over, q);
+                    (over, [0, 1 + usize::from(met), 0])
+                }));
                 let through: Vec<usize> = ways.iter().map(|(over, _)| met(at, over, q).len()).collect();
                 let fewest = through.iter().copied().min().unwrap_or(0);
                 // Through the cable ducts, unless that is a long way round: from one point to the
@@ -1788,7 +1796,10 @@ pub fn route_door_through(e: &Enclosure, from: P, upright: bool, through: &[Door
                 let bare = if i > 0 && i + 1 < steps { BESIDE_DUCTS } else { DOOR_DUCTS };
                 let costs: Vec<f32> = ways.iter().map(|(over, _)| door_cost(e, bare, std::iter::once(at).chain(over.iter().copied()).chain([q]))).collect();
                 let least = costs.iter().zip(&through).filter(|(_, n)| **n == fewest).map(|(c, _)| *c).fold(f32::INFINITY, f32::min);
-                ways.iter_mut().zip(costs.iter().zip(&through)).for_each(|(w, (c, n))| w.1[0] = usize::from(*c > 1.05 * least) + if *n > fewest { 2 } else { 0 });
+                // (The bow itself may lie outside of them.)
+                let bow = |i: usize, over: &[P]| if i + round >= costs.len() { bare * manhattan(at, over[0]) } else { 0.0 };
+                let outside: Vec<bool> = ways.iter().enumerate().map(|(i, (over, _))| costs[i] - bow(i, over) > 1.05 * least).collect();
+                ways.iter_mut().zip(outside.iter().zip(&through)).for_each(|(w, (outside, n))| w.1[0] = usize::from(*outside) + if *n > fewest { 2 } else { 0 });
                 lengths = costs;
             }
             for (n, (over, against)) in ways.into_iter().enumerate() {
@@ -1854,8 +1865,8 @@ fn door_cost(e: &Enclosure, bare: f32, line: impl Iterator<Item = P>) -> f32 {
 /// The way `line` through the cable ducts on the door without a step shorter than `room` at its
 /// ends: it runs in the duct in line with them, not in the middle of it.
 fn in_line(mut line: Vec<P>, room: f32) -> Vec<P> {
-    // (Without the places where other ducts meet the one it runs in.)
-    let along = |a: P, b: P, c: P| (b.x - a.x) * (c.y - b.y) == (b.y - a.y) * (c.x - b.x) && (b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y) >= 0.0;
+    // (Without the places where other ducts meet the one it runs in, or past which it turns back at once.)
+    let along = |a: P, b: P, c: P| (b.x - a.x) * (c.y - b.y) == (b.y - a.y) * (c.x - b.x);
     let mut i = 1;
     while i + 1 < line.len() {
         if along(line[i - 1], line[i], line[i + 1]) {
@@ -1879,6 +1890,41 @@ fn in_line(mut line: Vec<P>, room: f32) -> Vec<P> {
         line.remove(1);
     }
     line
+}
+
+/// The ways to `q` that leave the end of the line `came` in a bow `room` wide to either side, where the one over the
+/// points `over` turns back there on the spot. (As wide as to the next bend where that is little farther.)
+fn bows(came: &[P], over: &[P], q: P, room: f32) -> Vec<Vec<P>> {
+    let [.., before, at] = came else { return Vec::new() };
+    let on: Vec<P> = over.iter().copied().chain([q]).collect();
+    if tight_turns(&[*before, *at, on[0]], 0.0) == 0 {
+        return Vec::new();
+    }
+    let long = (on[0].x - at.x).hypot(on[0].y - at.y).max(1e-3);
+    let aside = p(-(on[0].y - at.y) / long, (on[0].x - at.x) / long);
+    let bow = |side: f32| {
+        let next = on.get(1).map_or(0.0, |v| side * ((v.x - on[0].x) * aside.x + (v.y - on[0].y) * aside.y));
+        let wide = side * if (room..2.0 * room).contains(&next) { next } else { room };
+        let mut line: Vec<P> = [*at, on[0]].iter().map(|v| p(v.x + aside.x * wide, v.y + aside.y * wide)).chain(on[1..].iter().copied()).collect();
+        // (Without its end, which is `q`, but where it comes to that from beside it.)
+        if on.len() > 1 {
+            line.pop();
+        }
+        line.dedup_by(|a, b| a.dist(*b) < 0.5);
+        line
+    };
+    vec![bow(1.0), bow(-1.0)]
+}
+
+/// Whether the way on from the end of the line `came` over the points `over` to `q` meets that line again.
+fn meets(came: &[P], over: &[P], q: P) -> bool {
+    let on: Vec<P> = came.last().into_iter().chain(over).copied().chain([q]).collect();
+    let side = |a: P, b: P, c: P| (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    let near = |q: P, s: &[P]| closest_on_segment(q, s[0], s[1]).dist(q) < 0.5;
+    let cross = |s: &[P], t: &[P]| side(s[0], s[1], t[0]) * side(s[0], s[1], t[1]) < 0.0 && side(t[0], t[1], s[0]) * side(t[0], t[1], s[1]) < 0.0;
+    let touch = |s: &[P], t: &[P]| cross(s, t) || s.iter().any(|q| near(*q, t)) || t.iter().any(|q| near(*q, s));
+    let last = came.len().saturating_sub(2);
+    came.windows(2).enumerate().any(|(i, s)| on.windows(2).skip(usize::from(i == last)).any(|t| touch(s, t)))
 }
 
 /// Whether the line `on` runs back beside the line `came` it goes on from, further than `near`.
@@ -1968,8 +2014,10 @@ fn route_to_hinge(e: &Enclosure, at: V3, axis: Option<V3>, (hand, who): (&DoorLe
     }
     let mut through = hand.steps.clone();
     // The automatic goes on from the last point as the way came to it: the bend to the hinge has its room behind it.
-    let led = route_door_through(e, from, is_upright(axis), &through, radius).points;
-    if let Some((a, b)) = led.iter().rev().nth(1).zip(led.last()).filter(|_| hand.over_auto && !hand.follows).filter(|(a, b)| (b.y - a.y).abs() > (b.x - a.x).abs()) {
+    let on: Vec<DoorStep> = through.iter().copied().chain([DoorStep { to: over(last.y), slant: false, auto: hand.over_auto }]).collect();
+    let led = route_door_through(e, from, is_upright(axis), &on, radius).points;
+    let came = led.iter().rposition(|q| q.dist(last) < 1e-3).filter(|n| *n > 0);
+    if let Some((a, b)) = came.map(|n| (led[n - 1], led[n])).filter(|_| hand.over_auto && !hand.follows).filter(|(a, b)| (b.y - a.y).abs() > (b.x - a.x).abs()) {
         let on = p(last.x, (last.y + (radius + 5.0).copysign(b.y - a.y)).clamp(DOOR_FRAME, (e.height - DOOR_FRAME).max(DOOR_FRAME)));
         if (on.y - last.y) * (b.y - a.y) > 0.0 {
             through.push(DoorStep { to: on, slant: false, auto: false });

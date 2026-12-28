@@ -1549,8 +1549,8 @@ enclosure; a wire by `from|to`, its connection points); `list_routing` lists the
 automatic routing; what is laid by hand goes before it, and the other routes make room.
 This holds for wires, cables, pneumatic hoses and hydraulic pipes, in cabinets and in
 rooms. *Layout space › Routing › Route by hand* sets the control points one after the
-other, in the front view and in the 3D view: select the wire, cable or tube (or click it
-first), then click the surfaces it passes. The route is laid from the device
+other, in the front view and in the 3D view: select the wire, cable or tube
+first, then click the surfaces it passes. The route is laid from the device
 whose way to the first point is the shorter one, through the points in their order and on to
 the other device; the line at the bottom of the view names both (*Start*, *target*), and the points are
 numbered from that device. Between the points and on from the last one the automatic routing
@@ -1586,8 +1586,12 @@ points or devices at both ends of that stretch. *Route automatically* removes th
   removes the control points and what the route follows.
 
 **Following another route.** *Layout space › Routing › Follow a route* (also in the
-context menu) lays the wire, cable or tube selected beside the one clicked: it goes over
-to it, runs beside it on the nearest free lane and leaves it near its own end. When the
+context menu and as a button of the 3D view) lays the wire, cable or tube selected beside
+another one: click the one it is to follow, then the place on it where the route goes over to it
+and the place where it leaves it. Further clicks let it go on beside a next one. Ctrl+click lets
+another route follow too, Backspace takes back the last click, Enter or Esc ends the tool. The
+route runs beside the other one on the nearest free lane. Behind the place where it leaves it the
+automatic routing lays the way on; without that place it stays beside it up to near its own end. When the
 other one is laid another way, it goes along. A route can follow one that follows
 another one itself, but not in a circle. When the route
 followed is deleted, the first of those that followed it takes over its control points
@@ -1640,7 +1644,7 @@ the cable duct* in the context menu of a wire, cable or tube puts it *To the bot
 or, *Under another one…*, under the one clicked next; *Automatic* takes that back. A
 duct with such a route in it is always filled from its floor up. Every layer begins a row of its own as long as the duct is deep enough for all of them; in a fuller duct
 only the order stays. The layer applies in all ducts the route goes through and stays when it is
-laid another way. Routes with control points lie where those are and have no layer. Command: `stack_route` with
+laid another way. A route laid by hand lies where its control points or the route it follows lead it; its layer holds where the automatic routing lays it: before the first point, behind the last one and behind the place where it leaves the route followed. One led all its way has no layer. Command: `stack_route` with
 `place` (`bottom`, `top`, `under` or `over` with `other`, `automatic`).
 
 **Flush-mounted in rooms.** Every cable, wire and tube is laid in rooms *surface-mounted*

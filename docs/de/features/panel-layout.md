@@ -1750,8 +1750,8 @@ Koordinaten eines Gehäuses; eine Leitung als `from|to`, ihre Anschlusspunkte);
 automatische Verlegung; was von Hand verlegt ist, geht vor, und die anderen Wege machen
 Platz. Das gilt für Leitungen, Kabel, Pneumatikschläuche und Hydraulikrohre, in
 Schränken und in Räumen. *Layoutbereich › Verlegung › Von Hand verlegen* setzt die
-Stützpunkte nacheinander, in der Vorderansicht und in der 3D-Ansicht: Leitung, Kabel
-oder Schlauch auswählen (oder zuerst anklicken), dann die Flächen anklicken, über die der
+Stützpunkte nacheinander, in der Vorderansicht und in der 3D-Ansicht: zuerst Leitung, Kabel
+oder Schlauch auswählen, dann die Flächen anklicken, über die der
 Weg geht. Verlegt wird von dem Gerät aus, das den kürzeren Weg zum ersten Punkt
 hat, durch die Punkte in ihrer Reihenfolge und weiter zum anderen Gerät; die Zeile unten in
 der Ansicht nennt beide (*Start*, *Ziel*), und die Punkte zählen von diesem Gerät an. Zwischen den
@@ -1793,10 +1793,14 @@ oder Geräte an dessen beiden Enden. *Automatisch verlegen* entfernt sie alle.
 - **Zurück zur automatischen Verlegung:** *Layoutbereich › Verlegung › Automatisch
   verlegen* entfernt die Stützpunkte und die Folge-Beziehung.
 
-**Einer anderen Verlegung folgen.** *Layoutbereich › Verlegung › Verlegung folgen* (auch
-im Kontextmenü) legt die gewählte Leitung, das Kabel oder den Schlauch neben die
-angeklickte Verlegung: Sie geht zu ihr hinüber, läuft auf der nächsten freien Spur neben
-ihr und verlässt sie nahe ihrem eigenen Ende. Wird die andere anders verlegt, geht sie
+**Einer anderen Verlegung folgen.** *Layoutbereich › Verlegung › Einer Verbindung
+folgen* (auch im Kontextmenü und als Knopf der 3D-Ansicht) legt die gewählte Leitung, das Kabel
+oder den Schlauch neben eine andere Verlegung: die anklicken, der sie folgen soll, dann auf ihr die
+Stelle, an der sie zu ihr hinübergeht, und die Stelle, an der sie sie verlässt. Weitere Klicks lassen
+sie neben einer nächsten weiterlaufen. Strg+Klick lässt eine weitere Verlegung mitfolgen, die
+Rücktaste nimmt den letzten Klick zurück, Eingabe oder Esc beendet das Werkzeug. Die Verlegung läuft
+auf der nächsten freien Spur neben der anderen. Hinter der Stelle, an der sie sie verlässt, verlegt
+die Automatik weiter; ohne diese Stelle bleibt sie bis nahe an ihr eigenes Ende neben ihr. Wird die andere anders verlegt, geht sie
 mit. Eine Verlegung kann einer folgen, die selbst einer anderen folgt, aber nicht im
 Kreis. Wird die Verlegung gelöscht, der gefolgt
 wird, übernimmt die erste, die ihr folgte, ihre Stützpunkte, und die anderen folgen
@@ -1855,7 +1859,7 @@ angeklickte; *Automatisch* nimmt das zurück. Ein
 Kanal mit einem solchen Weg wird immer vom Boden her gefüllt. Jede Lage beginnt eine eigene Reihe, solange
 der Kanal für alle tief genug ist; in einem volleren Kanal bleibt nur die Reihenfolge. Die
 Lage gilt in allen Kanälen, durch die der Weg geht, und bleibt, wenn er anders verlegt
-wird. Wege mit Stützpunkten liegen dort, wo diese sind, und haben keine Lage. Befehl:
+wird. Ein von Hand verlegter Weg liegt dort, wohin ihn seine Stützpunkte oder die Verbindung führen, der er folgt; seine Lage gilt, wo die automatische Verlegung ihn legt: vor dem ersten Punkt, hinter dem letzten und ab der Stelle, an der er die andere Verbindung verlässt. Ein ganz geführter Weg hat keine Lage. Befehl:
 `stack_route` mit `place` (`bottom`, `top`, `under` oder `over` mit `other`, `automatic`).
 
 **Unterputz in Räumen.** Jedes Kabel, jeder Draht und jeder Schlauch wird in Räumen

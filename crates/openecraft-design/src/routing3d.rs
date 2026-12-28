@@ -2112,7 +2112,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                 // Where it goes over to another route and leaves it: on that one.
                 for s in mine.iter_mut().filter(|s| s.joint.is_some()) {
                     if let Some(Some(l)) = joints.get(s.number).copied().flatten().and_then(|k| lines.get(k)) {
-                        *s = manual::Stop { at: manual::nearest_on(&l.points, s.at), ..*s };
+                        *s = manual::Stop { at: manual::joined_at(&l.points, s.at, s.joint), ..*s };
                     }
                 }
                 let mut own = mine.clone();

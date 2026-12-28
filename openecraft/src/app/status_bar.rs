@@ -16,10 +16,11 @@ impl App {
         // other than Select keeps its hint before what is under the pointer.
         let hint = if in_layout {
             // The panel layout: what the tool expects, then the position or the last message.
-            let tool = LAYOUT_TOOLS.iter().find(|c| self.cmd_checked(**c) == Some(true)).map(|c| tr(crate::commands::def(*c).tip)).unwrap_or("");
+            let tip = || LAYOUT_TOOLS.iter().find(|c| self.cmd_checked(**c) == Some(true)).map(|c| tr(crate::commands::def(*c).tip).to_string()).unwrap_or_default();
+            let tool = self.panel_ui.routing_step(&self.session.analysis).unwrap_or_else(tip);
             match (tool.is_empty(), self.panel_ui.status.is_empty()) {
                 (true, _) => self.panel_ui.status.clone(),
-                (false, true) => tool.to_string(),
+                (false, true) => tool,
                 (false, false) => format!("{}   |   {}", tool, self.panel_ui.status),
             }
         } else if in_lighting {
