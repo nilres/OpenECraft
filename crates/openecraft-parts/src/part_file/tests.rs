@@ -60,7 +60,13 @@ fn assert_stem_safe(number: &str) {
 
 #[test]
 fn manufacturer_numbers_with_slashes_and_dots_map_to_a_safe_stem() {
+    assert_eq!(stem("PXC.0825670"), "PXC/0825670");
     assert_eq!(stem("PXC.0825670:/"), "PXC/0825670%3A%2F");
+    assert_ne!(stem("PXC.0825670"), stem("PXC.0825670:/"));
+    assert_eq!(stem("FES.5111184"), "FES/5111184");
+    assert_eq!(stem("HAR.09140060313"), "HAR/09140060313");
+    assert_eq!(stem("RIT.3584000"), "RIT/3584000");
+    assert_eq!(stem("SLZ.10.01.29.00396"), "SLZ/10.01.29.00396");
     assert_eq!(stem("PXC.IBS RBC-T/"), "PXC/IBS RBC-T%2F");
     assert_eq!(stem("PXC.SAC-4P-M12MS-M8FS SH BK/.../."), "PXC/SAC-4P-M12MS-M8FS SH BK%2F...%2F%2E");
     assert_eq!(stem("PXC.SAC-3P-M12Y-2XM12FR-2LB/.../.."), "PXC/SAC-3P-M12Y-2XM12FR-2LB%2F...%2F.%2E");
@@ -70,7 +76,12 @@ fn manufacturer_numbers_with_slashes_and_dots_map_to_a_safe_stem() {
     assert_eq!(stem("."), "%/%");
     assert_eq!(stem(".."), "%/%2E");
     for number in [
+        "PXC.0825670",
         "PXC.0825670:/",
+        "FES.5111184",
+        "HAR.09140060313",
+        "RIT.3584000",
+        "SLZ.10.01.29.00396",
         "PXC.IBS RBC-T/",
         "PXC.SAC-4P-M12MS-M8FS SH BK/.../.",
         "PXC.SAC-3P-M12Y-2XM12FR-2LB/.../..",

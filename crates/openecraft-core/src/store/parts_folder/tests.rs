@@ -73,6 +73,45 @@ fn a_slash_in_the_part_number_is_kept_and_escaped_in_the_file_name() {
     assert_eq!(check(&fs, dir, false).into_iter().filter(|f| f.finding.check == "part" && f.finding.severity == Severity::Error).collect::<Vec<_>>(), Vec::new());
 }
 
+fn example(number: &str, manufacturer: &str, order_number: &str, type_number: &str, description: &str) -> Part {
+    Part {
+        number: number.into(),
+        manufacturer: manufacturer.into(),
+        order_number: order_number.into(),
+        type_number: type_number.into(),
+        description: description.into(),
+        licence: format!("Datasheet of {manufacturer}"),
+        ..Default::default()
+    }
+}
+
+#[test]
+fn manufacturer_examples_with_dots_and_special_characters_round_trip_side_by_side() {
+    let parts = [
+        example("PXC.0825670", "Phoenix Contact", "0825670", "SD-WMS 3 (SY)R YE", "Wire marking tag"),
+        example("PXC.0825670:/", "Phoenix Contact", "0825670:/", "SD-WMS 3 (SY)R YE:/", "Wire marking tag labelled /"),
+        example("FES.5111184", "Festo", "5111184", "CMMT-AS-...-3A-...", "Servo drive"),
+        example("HAR.09140060313", "HARTING", "09140060313", "Han-Modular hinged frame 6B a..b", "Hinged frame"),
+        example("RIT.3584000", "Rittal", "3584000", "SV 3584.000", "Copper busbar"),
+        example("SLZ.10.01.29.00396", "Schmalz", "10.01.29.00396", "SNGi-AE 10 1.2 V 10 IOL", "Electric needle gripper"),
+    ];
+    assert_ne!(part_file::stem("PXC.0825670"), part_file::stem("PXC.0825670:/"));
+    let (fs, dir) = folder(&parts);
+    assert!(fs.exists(&dir.join("parts/PXC/0825670.json")));
+    assert!(fs.exists(&dir.join("parts/PXC/0825670%3A%2F.json")));
+    assert!(fs.exists(&dir.join("parts/FES/5111184.json")));
+    assert!(fs.exists(&dir.join("parts/HAR/09140060313.json")));
+    assert!(fs.exists(&dir.join("parts/RIT/3584000.json")));
+    assert!(fs.exists(&dir.join("parts/SLZ/10.01.29.00396.json")));
+    let read = read(&fs, dir);
+    let mut got: Vec<(&str, &str, &str)> = read.iter().map(|p| (p.number.as_str(), p.order_number.as_str(), p.type_number.as_str())).collect();
+    got.sort();
+    let mut want: Vec<(&str, &str, &str)> = parts.iter().map(|p| (p.number.as_str(), p.order_number.as_str(), p.type_number.as_str())).collect();
+    want.sort();
+    assert_eq!(got, want);
+    assert_eq!(check(&fs, dir, true), Vec::new());
+}
+
 #[test]
 fn a_malformed_part_number_and_an_unescaped_slash_path_are_errors() {
     let (fs, dir) = folder(&[part("ACME.K1"), part("TB.LNPG/M63")]);

@@ -220,7 +220,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   Zeichen, die anderen Felder höchstens 256 (Beschreibung, Hinweis, technische Daten,
   Zertifikate und Datenblatt 20000), der Katalog, den ein Artikel nennt, muss existieren,
   und ein Import lehnt eine Datei ab, die eine Artikelnummer doppelt enthält. Ein `/` in
-  der Nummer bleibt (`TB.LNPG/M63`, `PXC.0825670:/`); ein `\`, ein `/` am Anfang oder
+  der Nummer bleibt (`TB.LNPG/M63`, `PXC.0825670:/`; `PXC.0825670` und `PXC.0825670:/` sind zwei Artikel); ein `\`, ein `/` am Anfang oder
   Ende, `//` und ein Pfadsegment `.` oder `..` bleiben ebenfalls, weil die Artikeldatei
   sie als `%XX` schreibt. Eine leere Nummer, ein Steuerzeichen und Leerzeichen am
   Anfang oder Ende werden abgelehnt. Hat der Hersteller einen bekannten Code,

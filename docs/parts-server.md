@@ -205,7 +205,7 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
 - Parts are checked before they are stored: part numbers have at most 128 characters, the
   other fields at most 256 (description, note, technical data, certificates and data sheet
   20000), the catalog a part names must exist, and an import refuses a file that has a
-  part number twice. A `/` in the number is kept (`TB.LNPG/M63`, `PXC.0825670:/`);
+  part number twice. A `/` in the number is kept (`TB.LNPG/M63`, `PXC.0825670:/`; `PXC.0825670` and `PXC.0825670:/` are two parts);
   `\`, a leading or trailing `/`, `//` and a path segment `.` or `..` are kept as well,
   because the part file writes them as `%XX`. An empty number, a control character and
   blanks at the ends are refused. When the manufacturer
