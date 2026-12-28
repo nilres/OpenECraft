@@ -390,6 +390,7 @@ Contactor coil KM (GOST)	Катушка контактора KM (ГОСТ)
 Contactor main contacts KM (GB)	Главные контакты контактора KM (GB)
 Contactor main contacts KM (GOST)	Главные контакты контактора KM (ГОСТ)
 Contactor main contacts MC (JIS)	Главные контакты контактора MC (JIS)
+Contacts	Контакты
 Contacts of relays, contactors and timers	Контакты реле, контакторов и реле времени
 Contents	Содержимое
 Continued on the next page	Продолжение на следующем листе
@@ -729,6 +730,7 @@ File name written into the file header	Имя файла, записываемо
 Fill level (%)	Степень заполнения (%)
 Filled area	Залитая область
 Filter fan with outlet filter	Фильтрующий вентилятор с выходным фильтром
+Filter pins…	Фильтр контактов…
 Filter rating	Тонкость фильтрации
 Fire barriers and protection against thermal effects	Противопожарные перегородки и защита от тепловых воздействий
 Firmware version	Версия микропрограммы
@@ -925,6 +927,7 @@ Hour meter	Счётчик моточасов
 House connection box	Вводной щит
 Housing colour	Цвет корпуса
 Housing material	Материал корпуса
+Housing part	Изделие корпуса
 Hydraulic motor	Гидромотор
 Hydraulic oil	Гидравлическое масло
 Hydraulic power unit	Гидростанция
@@ -1619,8 +1622,10 @@ Pilot lamp PL (JIS)	Сигнальная лампа PL (JIS)
 Pilot light (NFPA)	Сигнальная лампа (NFPA)
 Pilot line	Линия управления
 Pin connection diagram	Схема подключения контактов штекеров
+Pin side	Сторона штырей
 Pin side (male)	Сторона штырей (вилка)
 Pin terminal	Штыревой наконечник
+Pin {} of plug {} has only the other side	У контакта {} разъёма {} есть только другая сторона
 Pipe	Труба
 Piston diameter	Диаметр поршня
 Piston rod diameter	Диаметр штока
@@ -1641,6 +1646,7 @@ Plug male pin	Штырь штекера
 Plug pin and socket	Контакт штекера: штырь и гнездо
 Plug pin {}	Контакт штекера {}
 Plug pins	Контакты штекеров
+Plug sides	Стороны разъёмов
 Plug tag, e.g. -X10 (default: all plugs)	Обозначение разъёма, напр. -X10 (по умолчанию: все разъёмы)
 Plug, socket outlet	Вилка, розетка
 Plug-in jumper	Вставная перемычка
@@ -1917,6 +1923,7 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Помещения и светильники для DIALux и Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Помещения и светильники для DIALux и Relux (STF)
 Rooms without a level	Помещения без уровня
+Rotation	Поворот
 Round punch	Круглый пуансон
 Route {}	Трасса {}
 Route {} has no control point {}	У трассы {} нет опорной точки {}
@@ -1932,9 +1939,9 @@ Rule checks	Проверки правил
 Rule set verification	Проверка по наборам правил
 Rule sets	Наборы правил
 Rule {}: no macro {}	Правило {}: нет макроса {}
+Rule {}: the macro {} does not hold a whole page	Правило {}: макрос {} не содержит весь лист
 Rule {}: {}	Правило {}: {}
 Rule {}: {} has no variant {}	Правило {}: у {} нет варианта {}
-Rule {}: {} is no page macro	Правило {}: {} не является макросом листа
 Run-up time	Время разгона
 SELV, PELV, Electrical separation or none	БСНН, ЗСНН, Электрическое разделение или нет
 SVG image (one page)	Изображение SVG (один лист)
@@ -2084,6 +2091,7 @@ Socket outlet	Розетка
 Socket outlet three-phase	Розетка трёхфазная
 Socket outlet, 1 to 4 outlets	Розетка, от 1 до 4 мест
 Socket outlets and power	Розетки и силовая сеть
+Socket side	Сторона гнёзд
 Socket side (female)	Сторона гнёзд (розетка)
 Soft starter	Устройство плавного пуска
 Solar charge controller	Солнечный контроллер заряда
@@ -2932,6 +2940,7 @@ yellow	жёлтый
 {} was changed by another program since it was read: open it again and repeat the changes	{} изменён другой программой после чтения: откройте его снова и повторите изменения
 {} was not applied: {}	{} не применён: {}
 {} was not sent: the master library has another state of it now	{} не отправлен: в основной библиотеке теперь другое его состояние
+{} wires	Проводов: {}
 {} wiring marks belong to wires that no longer exist	Отметки монтажа ({}) относятся к проводам, которых больше нет
 {} without device tag on page {}	{} без обозначения устройства на листе {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} невозможно проложить через его опорную точку {}: нет пути, который держит половину толщины от всего и изгибается с радиусом {} мм. Прокладывается без опорных точек; переместите опорную точку.

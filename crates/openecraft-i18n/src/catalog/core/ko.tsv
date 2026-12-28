@@ -367,6 +367,7 @@ Contactor coil KM (GOST)	접촉기 코일 KM(GOST)
 Contactor main contacts KM (GB)	접촉기 주접점 KM(GB)
 Contactor main contacts KM (GOST)	접촉기 주접점 KM(GOST)
 Contactor main contacts MC (JIS)	접촉기 주접점 MC(JIS)
+Contacts	접점
 Contacts of relays, contactors and timers	릴레이, 접촉기 및 타이머의 접점
 Contents	내용
 Continued on the next page	다음 페이지에 계속
@@ -696,6 +697,7 @@ File name written into the file header	파일 헤더에 기록되는 파일 이�
 Fill level (%)	충전율(%)
 Filled area	채워진 영역
 Filter fan with outlet filter	배출 필터가 있는 필터 팬
+Filter pins…	핀 필터…
 Filter rating	여과 등급
 Fire barriers and protection against thermal effects	방화 구획 및 열적 영향에 대한 보호
 Firmware version	펌웨어 버전
@@ -885,6 +887,7 @@ Hour meter	운전 시간계
 House connection box	인입함
 Housing colour	하우징 색상
 Housing material	하우징 재질
+Housing part	하우징 부품
 Hydraulic motor	유압 모터
 Hydraulic oil	유압유
 Hydraulic power unit	유압 파워 유닛
@@ -1537,8 +1540,10 @@ Pilot lamp PL (JIS)	파일럿 램프 PL(JIS)
 Pilot light (NFPA)	표시등(NFPA)
 Pilot line	파일럿 라인
 Pin connection diagram	핀 연결 다이어그램
+Pin side	핀 측
 Pin side (male)	핀 측 (수)
 Pin terminal	핀 단자
+Pin {} of plug {} has only the other side	플러그 {1}의 핀 {0}에는 반대쪽만 있습니다
 Pipe	배관
 Piston diameter	피스톤 직경
 Piston rod diameter	피스톤 로드 직경
@@ -1559,6 +1564,7 @@ Plug male pin	플러그 수 핀
 Plug pin and socket	플러그 핀 및 소켓
 Plug pin {}	플러그 핀 {}
 Plug pins	플러그 핀
+Plug sides	플러그 측
 Plug tag, e.g. -X10 (default: all plugs)	플러그 태그, 예: -X10 (기본값: 모든 플러그)
 Plug, socket outlet	플러그, 콘센트
 Plug-in jumper	플러그인 점퍼
@@ -1832,6 +1838,7 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	DIALux 및 Relux용 방과 조명기구 (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	DIALux 및 Relux용 방과 조명기구 (STF)
 Rooms without a level	레벨 없는 방
+Rotation	회전
 Round punch	원형 펀치
 Route {}	배선 경로 {}
 Route {} has no control point {}	경로 {}에 경유점 {}이(가) 없음
@@ -1847,9 +1854,9 @@ Rule checks	규칙 검사
 Rule set verification	규칙 세트 검증
 Rule sets	규칙 집합
 Rule {}: no macro {}	규칙 {}: 매크로 {} 없음
+Rule {}: the macro {} does not hold a whole page	규칙 {}: 매크로 {}에는 페이지 전체가 없습니다
 Rule {}: {}	규칙 {}: {}
 Rule {}: {} has no variant {}	규칙 {0}: {1}에 변형 {2}이(가) 없습니다
-Rule {}: {} is no page macro	규칙 {}: {}은(는) 페이지 매크로가 아닙니다
 Run-up time	기동 시간
 SELV, PELV, Electrical separation or none	SELV, PELV, 전기적 분리 또는 없음
 SVG image (one page)	SVG 이미지(한 페이지)
@@ -1998,6 +2005,7 @@ Smoke detector	연기 감지기
 Socket outlet	콘센트
 Socket outlet three-phase	3상 콘센트
 Socket outlets and power	콘센트 및 동력
+Socket side	소켓 측
 Socket side (female)	소켓 측 (암)
 Soft starter	소프트 스타터
 Solar charge controller	태양광 충전 컨트롤러
@@ -2798,6 +2806,7 @@ yellow	노랑
 {} unused device data records removed	사용하지 않는 장치 데이터 레코드 {}개를 제거했습니다
 {} was changed by another program since it was read: open it again and repeat the changes	{}은(는) 읽은 후 다른 프로그램에서 변경되었습니다. 다시 열고 변경을 반복하십시오
 {} was not sent: the master library has another state of it now	{}을(를) 보내지 않았습니다: 마스터 라이브러리에 이제 다른 상태가 있습니다
+{} wires	전선 {}개
 {} wiring marks belong to wires that no longer exist	배선 작업 표시 {}개가 더 이상 없는 전선에 속합니다
 {} without device tag on page {}	페이지 {1}에 장치 태그 없는 {0}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {}을(를) 경유점 {}을(를) 지나 배선할 수 없음: 모든 것에서 두께의 절반 간격을 유지하며 반경 {} mm로 굽는 경로 없음. 경유점 없이 배선됩니다. 경유점을 이동하십시오.

@@ -392,6 +392,7 @@ Contactor coil KM (GOST)	Bobina contattore KM (GOST)
 Contactor main contacts KM (GB)	Contatti principali contattore KM (GB)
 Contactor main contacts KM (GOST)	Contatti principali contattore KM (GOST)
 Contactor main contacts MC (JIS)	Contatti principali contattore MC (JIS)
+Contacts	Contatti
 Contacts of relays, contactors and timers	Contatti di relè, contattori e temporizzatori
 Contents	Contenuto
 Continued on the next page	Continua alla pagina successiva
@@ -731,6 +732,7 @@ File name written into the file header	Nome del file scritto nell'intestazione d
 Fill level (%)	Livello di riempimento (%)
 Filled area	Area riempita
 Filter fan with outlet filter	Ventilatore con filtro e filtro di uscita
+Filter pins…	Filtra pin…
 Filter rating	Grado di filtrazione
 Fire barriers and protection against thermal effects	Barriere tagliafuoco e protezione contro gli effetti termici
 Firmware version	Versione firmware
@@ -927,6 +929,7 @@ Hour meter	Contaore
 House connection box	Cassetta di allacciamento
 Housing colour	Colore della custodia
 Housing material	Materiale della custodia
+Housing part	Articolo della custodia
 Hydraulic motor	Motore idraulico
 Hydraulic oil	Olio idraulico
 Hydraulic power unit	Centralina idraulica
@@ -1623,8 +1626,10 @@ Pilot lamp PL (JIS)	Lampada spia PL (JIS)
 Pilot light (NFPA)	Spia luminosa (NFPA)
 Pilot line	Linea di pilotaggio
 Pin connection diagram	Schema di collegamento pin
+Pin side	Lato maschio
 Pin side (male)	Lato pin (maschio)
 Pin terminal	Capocorda a puntale
+Pin {} of plug {} has only the other side	Il pin {} del connettore {} ha solo l'altro lato
 Pipe	Tubazione
 Piston diameter	Diametro del pistone
 Piston rod diameter	Diametro dello stelo
@@ -1645,6 +1650,7 @@ Plug male pin	Pin connettore maschio
 Plug pin and socket	Pin connettore maschio e femmina
 Plug pin {}	Pin del connettore {}
 Plug pins	Pin dei connettori
+Plug sides	Lati dei connettori
 Plug tag, e.g. -X10 (default: all plugs)	Sigla del connettore, ad es. -X10 (predefinito: tutti i connettori)
 Plug, socket outlet	Spina, presa
 Plug-in jumper	Ponticello a innesto
@@ -1921,6 +1927,7 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Locali e apparecchi di illuminazione per DIALux e Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Locali e apparecchi di illuminazione per DIALux e Relux (STF)
 Rooms without a level	Locali senza livello
+Rotation	Rotazione
 Round punch	Punzone tondo
 Route {}	Percorso {}
 Route {} has no control point {}	Il percorso {} non ha il punto di passaggio {}
@@ -1936,9 +1943,9 @@ Rule checks	Controlli delle regole
 Rule set verification	Verifica rispetto ai set di regole
 Rule sets	Insiemi di regole
 Rule {}: no macro {}	Regola {}: nessuna macro {}
+Rule {}: the macro {} does not hold a whole page	Regola {}: la macro {} non contiene una pagina intera
 Rule {}: {}	Regola {}: {}
 Rule {}: {} has no variant {}	Regola {}: {} non ha la variante {}
-Rule {}: {} is no page macro	Regola {}: {} non è una macro di pagina
 Run-up time	Tempo di avviamento
 SELV, PELV, Electrical separation or none	SELV, PELV, Separazione elettrica o nessuna
 SVG image (one page)	Immagine SVG (una pagina)
@@ -2088,6 +2095,7 @@ Socket outlet	Presa
 Socket outlet three-phase	Presa trifase
 Socket outlet, 1 to 4 outlets	Presa, da 1 a 4 posti
 Socket outlets and power	Prese e forza motrice
+Socket side	Lato femmina
 Socket side (female)	Lato prese (femmina)
 Soft starter	Avviatore statico
 Solar charge controller	Regolatore di carica solare
@@ -2942,6 +2950,7 @@ yellow	giallo
 {} was changed by another program since it was read: open it again and repeat the changes	{} è stato modificato da un altro programma dopo la lettura: aprirlo di nuovo e ripetere le modifiche
 {} was not applied: {}	{} non è stato applicato: {}
 {} was not sent: the master library has another state of it now	{} non è stato inviato: la libreria principale ne ha ora un altro stato
+{} wires	{} conduttori
 {} wiring marks belong to wires that no longer exist	{} contrassegni di cablatura appartengono a conduttori che non esistono più
 {} without device tag on page {}	{} senza sigla dispositivo a pagina {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} non può essere instradato attraverso il suo punto di passaggio {}: nessun percorso che tenga metà del suo spessore libero da tutto e curvi con il suo raggio di {} mm. Viene posato senza i suoi punti di passaggio; spostare il punto di passaggio.

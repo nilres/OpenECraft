@@ -204,6 +204,27 @@ fn a_route_follows_the_one_clicked() {
     assert!(beside(&b), "{} {}", far(&b, LEAD), far(&b, OTHER));
 }
 
+/// A route added with Ctrl that cannot follow is left out, and what was clicked for the others stays.
+#[test]
+fn a_route_that_cannot_follow_too_is_left_out() {
+    let mut b = Bench::new(View::Front);
+    b.ui.select_key(&b.an, LEAD);
+    b.ui.choose_tool(Tool::RouteByHand);
+    b.click(b.plate(140.0, 460.0));
+    b.click(b.plate(300.0, 460.0));
+    b.key(Key::Enter, false);
+    b.ui.select_key(&b.an, OTHER);
+    b.ui.choose_tool(Tool::FollowRoute);
+    b.click(b.plate(200.0, 460.0));
+    b.click(b.plate(180.0, 460.0));
+    let before = manual::control(&b.prj.layout, OTHER);
+    assert!(before.is_some(), "{}", b.ui.status);
+    const GONE: &str = "-X99:1|-X99:2";
+    b.ui.follow_click(&mut CopyOnWrite::direct(&mut b.prj), &b.an, Some((GONE.into(), [0.0; 3])), true);
+    assert!(!b.ui.follows_now(GONE) && b.ui.follows_now(OTHER));
+    assert_eq!((manual::control(&b.prj.layout, OTHER), b.ui.open_leader().as_deref()), (before, Some(LEAD)));
+}
+
 /// One route, or several, beside one up to a place, further on beside another one; every click is
 /// taken back by Backspace.
 #[test]

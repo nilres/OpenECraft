@@ -104,6 +104,7 @@ pub fn current_names(command: &str, args: &serde_json::Map<String, serde_json::V
 /// `list_` or `get_`. A command that shows something and changes it when given values
 /// (`panel_rules`) is not one of them.
 const READ: &[&str] = &[
+    "made_by", "show_component_tree",
     "show_route", "project_statistics", "share_link", "check_panel", "panel_thermal", "cnc_machines", "machining_plan", "copper_bars", "production_status", "calculate_lighting", "estimate_luminaires",
     "plot", "locate", "run_report_definition", "measure", "check_settings", "preview_core_labels", "preview_cable_definition",
     "short_circuit", "load_calculation", "emc_check", "electrical_sizing", "verify_project", "harness_data", "harness_topology",
@@ -384,8 +385,8 @@ pub const TYPED: &[&str] = &[
     // terminals
     "list_strips", "add_strip", "add_spare_terminal", "get_strip", "set_terminal", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip", "renumber_jumpers",
     // config, device boxes, devices
-    "list_macro_boxes", "get_configuration", "list_device_boxes", "list_devices", "list_placements", "list_accessories", "list_unplaced", "list_unplaced_devices",
-    "set_option", "delete_option", "add_rule", "delete_rule", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
+    "list_macro_boxes", "get_configuration", "made_by", "show_component_tree", "list_device_boxes", "list_devices", "list_placements", "list_accessories", "list_unplaced", "list_unplaced_devices",
+    "set_option", "delete_option", "add_rule", "delete_rule", "list_config_instances", "create_config_instance", "set_config_values", "pin_component", "delete_config_instance", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
     "rename_device", "delete_device", "rename_symbol_device", "renumber_devices", "device_tags", "next_device_tag",
     "open_templates", "unpaired_functions", "place_open_template",
     // electrical, field, grid, installation

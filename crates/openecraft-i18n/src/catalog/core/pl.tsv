@@ -395,6 +395,7 @@ Contactor coil KM (GOST)	Cewka stycznika KM (GOST)
 Contactor main contacts KM (GB)	Styki główne stycznika KM (GB)
 Contactor main contacts KM (GOST)	Styki główne stycznika KM (GOST)
 Contactor main contacts MC (JIS)	Styki główne stycznika MC (JIS)
+Contacts	Styki
 Contacts of relays, contactors and timers	Styki przekaźników, styczników i przekaźników czasowych
 Contents	Zawartość
 Continued on the next page	Ciąg dalszy na następnej stronie
@@ -738,6 +739,7 @@ File name written into the file header	Nazwa pliku zapisywana w nagłówku pliku
 Fill level (%)	Stopień wypełnienia (%)
 Filled area	Wypełniony obszar
 Filter fan with outlet filter	Wentylator z filtrem i filtrem wylotowym
+Filter pins…	Filtruj piny…
 Filter rating	Dokładność filtracji
 Fire barriers and protection against thermal effects	Przegrody ogniowe i ochrona przed skutkami cieplnymi
 Firmware version	Wersja oprogramowania układowego
@@ -937,6 +939,7 @@ Hour meter	Licznik godzin pracy
 House connection box	Złącze kablowe
 Housing colour	Kolor obudowy
 Housing material	Materiał obudowy
+Housing part	Artykuł obudowy
 Hydraulic motor	Silnik hydrauliczny
 Hydraulic oil	Olej hydrauliczny
 Hydraulic power unit	Zasilacz hydrauliczny
@@ -1634,8 +1637,10 @@ Pilot lamp PL (JIS)	Lampka sygnalizacyjna PL (JIS)
 Pilot light (NFPA)	Lampka sygnalizacyjna (NFPA)
 Pilot line	Przewód sterujący
 Pin connection diagram	Schemat podłączeń pinów
+Pin side	Strona pinu
 Pin side (male)	Strona pinów (męska)
 Pin terminal	Końcówka sztyftowa
+Pin {} of plug {} has only the other side	Pin {} wtyku {} ma tylko drugą stronę
 Pipe	Rurociąg
 Piston diameter	Średnica tłoka
 Piston rod diameter	Średnica tłoczyska
@@ -1656,6 +1661,7 @@ Plug male pin	Pin męski wtyku
 Plug pin and socket	Pin i gniazdo wtyku
 Plug pin {}	Pin wtyku {}
 Plug pins	Piny wtyków
+Plug sides	Strony wtyków
 Plug tag, e.g. -X10 (default: all plugs)	Oznaczenie złącza, np. -X10 (domyślnie: wszystkie złącza)
 Plug, socket outlet	Wtyczka, gniazdo wtyczkowe
 Plug-in jumper	Mostek wtykowy
@@ -1932,6 +1938,7 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Pomieszczenia i oprawy dla DIALux i Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Pomieszczenia i oprawy dla DIALux i Relux (STF)
 Rooms without a level	Pomieszczenia bez poziomu
+Rotation	Obrót
 Round punch	Stempel okrągły
 Route {}	Trasa {}
 Route {} has no control point {}	Trasa {} nie ma punktu pośredniego {}
@@ -1947,9 +1954,9 @@ Rule checks	Kontrole reguł
 Rule set verification	Weryfikacja zgodności z zestawami reguł
 Rule sets	Zestawy reguł
 Rule {}: no macro {}	Reguła {}: brak makra {}
+Rule {}: the macro {} does not hold a whole page	Reguła {}: makro {} nie zawiera całej strony
 Rule {}: {}	Reguła {}: {}
 Rule {}: {} has no variant {}	Reguła {}: {} nie ma wariantu {}
-Rule {}: {} is no page macro	Reguła {}: {} nie jest makrem strony
 Run-up time	Czas rozruchu
 SELV, PELV, Electrical separation or none	SELV, PELV, Separacja elektryczna lub brak
 SVG image (one page)	Obraz SVG (jedna strona)
@@ -2102,6 +2109,7 @@ Socket outlet	Gniazdo wtyczkowe
 Socket outlet three-phase	Gniazdo wtyczkowe trójfazowe
 Socket outlet, 1 to 4 outlets	Gniazdo, 1- do 4-krotne
 Socket outlets and power	Gniazda wtyczkowe i zasilanie
+Socket side	Strona gniazda
 Socket side (female)	Strona gniazd (żeńska)
 Soft starter	Układ łagodnego rozruchu
 Solar charge controller	Regulator ładowania solarnego
@@ -2955,6 +2963,7 @@ yellow	żółty
 {} was changed by another program since it was read: open it again and repeat the changes	{} zmienił inny program od czasu odczytu: otwórz ponownie i powtórz zmiany
 {} was not applied: {}	{} nie został zastosowany: {}
 {} was not sent: the master library has another state of it now	Nie wysłano {}: biblioteka główna ma teraz inny jego stan
+{} wires	Przewody: {}
 {} wiring marks belong to wires that no longer exist	Znaczniki okablowania należące do przewodów, które już nie istnieją: {}
 {} without device tag on page {}	{} bez oznaczenia urządzenia na stronie {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} nie może zostać poprowadzony przez swój punkt pośredni {}: brak drogi, która zachowuje połowę grubości od wszystkiego i zagina się z promieniem {} mm. Jest prowadzony bez punktów pośrednich; przesuń punkt pośredni.

@@ -238,8 +238,6 @@ fn a_page_symbol_or_wire_that_is_gone_refuses_the_edit() {
     for open in [
         Open::PageDescription { page: GONE, text: "x".into() },
         Open::FunctionText { page: spage, symbols: vec![sid, 999_999], text: "x".into() },
-        Open::Mirror { page: spage, symbols: vec![999_999], mirror: true },
-        Open::Wires { page, wires: vec![wires[0], 999_999], color: Some("RD".into()), cross_section: None, wire_type: None, class: None },
         Open::Wire { page, wire: 999_999, before: Box::new(wf.clone()), after: Box::new(wf.clone()) },
         Open::WireNumber { wires: vec![(page, wires[0]), (page, 999_999)], number: "7".into() },
         Open::Symbol { page: spage, symbol: 999_999, before: Box::new(sf.clone()), after: Box::new(sf.clone()) },
@@ -344,9 +342,7 @@ fn every_kind_of_open_edit_is_one_step_with_exact_undo_and_redo() {
     let (page, wires) = cable_wires(&session);
     let (spage, sid) = symbol_of(&session, "-K1");
     let on_page: Vec<u64> = session.prj.pages[spage.index].symbols.iter().filter(|s| !s.tag.is_empty()).map(|s| s.id).take(2).collect();
-    one_open(&mut session, Open::FunctionText { page: spage, symbols: on_page.clone(), text: "Both".into() });
-    one_open(&mut session, Open::Mirror { page: spage, symbols: on_page, mirror: true });
-    one_open(&mut session, Open::Wires { page, wires: wires.clone(), color: Some("RD".into()), cross_section: Some("2.5 mm²".into()), wire_type: Some("H07".into()), class: Some("Safety".into()) });
+    one_open(&mut session, Open::FunctionText { page: spage, symbols: on_page, text: "Both".into() });
     let wf = shown_fields(&session, page, wires[0]);
     let after = WireFields { hide_labels: true, explicit_junctions: Some(true), core_offset: Some(openecraft_core::geom::p(1.0, 1.0)), labels: vec![WireLabel::default()], ..wf.clone() };
     one_open(&mut session, Open::Wire { page, wire: wires[0], before: Box::new(wf), after: Box::new(after) });
@@ -521,23 +517,6 @@ fn a_terminal_is_edited_on_the_page_and_the_strip_it_was_drawn_with() {
 
 
 #[test]
-fn an_edit_of_several_wires_changes_only_the_field_edited() {
-    let mut session = session();
-    let (page, wires) = cable_wires(&session);
-    let pi = page.index;
-    for (w, class) in wires.iter().take(2).zip(["Safety", "Analog"]) {
-        let at = session.prj.pages[pi].wires.iter().position(|x| x.id == *w).unwrap();
-        session.prj.test_edit().pages[pi].wires[at].class = class.into();
-    }
-    session.commit(true);
-    let two = wires[..2].to_vec();
-    one_open(&mut session, Open::Wires { page, wires: two.clone(), color: Some("RD".into()), cross_section: None, wire_type: None, class: None });
-    let classes: Vec<&str> = two.iter().map(|&w| find_wire(&session, page, w).class.as_str()).collect();
-    assert_eq!(classes, ["Safety", "Analog"], "each wire keeps its class");
-    assert!(two.iter().all(|&w| find_wire(&session, page, w).color == "RD"));
-}
-
-#[test]
 fn fields_of_a_further_placement_are_shown_and_written_at_its_function() {
     let mut prj = openecraft_core::sample::demo_project();
     let at = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == "-K1")).unwrap();
@@ -631,4 +610,30 @@ fn the_value_of_a_symbol_input_is_one_step_of_the_command() {
     assert!(step(&mut session, Step::SymbolInput { symbol: sid, name: "gone".into(), value: None }).is_err());
     step(&mut session, Step::SymbolInput { symbol: sid, name: "usb".into(), value: None }).unwrap();
     assert_eq!(find_symbol(&session, page, sid).sym, "user:inputs");
+}
+
+/// A terminal keeps the number the insertion gave it: the values of the macro say another one, so it is named.
+#[test]
+fn what_does_not_follow_the_values_of_a_macro_is_named() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut m: openecraft_core::macros::Macro = serde_json::from_value(serde_json::json!({
+        "name": "Strip",
+        "clip": {"symbols": [{"id": 1, "sym": "term", "tag": "-X90", "label": "1", "pos": {"x": 10, "y": 10}, "pins": ["1", "2"]}]},
+        "parameters": [{"name": "first", "kind": "number", "default": "1"}],
+        "bindings": [{"child": "x90_1", "property": "terminal.number", "value": "first"}]
+    }))
+    .unwrap();
+    openecraft_core::macro_class::MacroClassExt::name_children(&mut m);
+    m.bindings[0].child = m.children.keys().next().unwrap().clone();
+    let place = |prj: &mut Project, x| openecraft_core::macro_boxes::place(prj, 1, &m, &Default::default(), openecraft_core::geom::p(x, 250.0)).unwrap();
+    place(&mut prj, 40.0);
+    place(&mut prj, 90.0);
+    let kept = prj.pages[1].symbols.last().unwrap().clone();
+    assert_ne!(kept.label, "1");
+    let id = prj.pages[1].macro_boxes.last().unwrap().id;
+    let mut session = Session::new(prj, None);
+    let values = [("first".to_string(), Some("10".to_string()))].into();
+    let note = step(&mut session, Step::MacroValues { macro_box: id, values }).unwrap().expect("a notice");
+    assert_eq!(session.prj.pages[1].symbols.last().unwrap().label, kept.label);
+    assert!(note.contains(&format!("{}:{}", kept.tag, kept.label)), "{note}");
 }

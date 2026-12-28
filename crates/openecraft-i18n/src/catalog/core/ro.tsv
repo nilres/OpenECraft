@@ -391,6 +391,7 @@ Contactor coil KM (GOST)	Bobină de contactor KM (GOST)
 Contactor main contacts KM (GB)	Contacte principale de contactor KM (GB)
 Contactor main contacts KM (GOST)	Contacte principale de contactor KM (GOST)
 Contactor main contacts MC (JIS)	Contacte principale de contactor MC (JIS)
+Contacts	Contacte
 Contacts of relays, contactors and timers	Contacte de relee, contactoare și relee de timp
 Contents	Conținut
 Continued on the next page	Continuare pe pagina următoare
@@ -730,6 +731,7 @@ File name written into the file header	Numele fișierului scris în antetul fiș
 Fill level (%)	Grad de umplere (%)
 Filled area	Zonă umplută
 Filter fan with outlet filter	Ventilator cu filtru și filtru de evacuare
+Filter pins…	Filtrează pinii…
 Filter rating	Finețe de filtrare
 Fire barriers and protection against thermal effects	Bariere antifoc și protecție împotriva efectelor termice
 Firmware version	Versiune firmware
@@ -926,6 +928,7 @@ Hour meter	Contor de ore de funcționare
 House connection box	Cutie de branșament
 Housing colour	Culoarea carcasei
 Housing material	Materialul carcasei
+Housing part	Articolul carcasei
 Hydraulic motor	Motor hidraulic
 Hydraulic oil	Ulei hidraulic
 Hydraulic power unit	Agregat hidraulic
@@ -1620,8 +1623,10 @@ Pilot lamp PL (JIS)	Lampă de semnalizare PL (JIS)
 Pilot light (NFPA)	Lampă de semnalizare (NFPA)
 Pilot line	Conductă de pilotare
 Pin connection diagram	Schemă de conectare a pinilor
+Pin side	Partea pinului
 Pin side (male)	Partea pinilor (tată)
 Pin terminal	Papuc pin
+Pin {} of plug {} has only the other side	Pinul {} al conectorului {} are doar cealaltă parte
 Pipe	Conductă
 Piston diameter	Diametrul pistonului
 Piston rod diameter	Diametrul tijei pistonului
@@ -1642,6 +1647,7 @@ Plug male pin	Pin tată de conector
 Plug pin and socket	Pin de conector și mufă
 Plug pin {}	Pin de conector {}
 Plug pins	Pini de conector
+Plug sides	Părțile conectorilor
 Plug tag, e.g. -X10 (default: all plugs)	Identificatorul conectorului, de ex. -X10 (implicit: toți conectorii)
 Plug, socket outlet	Conector, priză
 Plug-in jumper	Punte de inserție
@@ -1918,6 +1924,7 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Încăperi și corpuri de iluminat pentru DIALux și Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Încăperi și corpuri de iluminat pentru DIALux și Relux (STF)
 Rooms without a level	Încăperi fără nivel
+Rotation	Rotire
 Round punch	Poanson rotund
 Route {}	Traseu {}
 Route {} has no control point {}	Traseul {} nu are punctul de trecere {}
@@ -1933,9 +1940,9 @@ Rule checks	Verificări ale regulilor
 Rule set verification	Verificare conform seturilor de reguli
 Rule sets	Seturi de reguli
 Rule {}: no macro {}	Regula {}: niciun macro {}
+Rule {}: the macro {} does not hold a whole page	Regula {}: macro-ul {} nu conține o pagină întreagă
 Rule {}: {}	Regula {}: {}
 Rule {}: {} has no variant {}	Regula {}: {} nu are varianta {}
-Rule {}: {} is no page macro	Regula {}: {} nu este un macro de pagină
 Run-up time	Timp de pornire
 SELV, PELV, Electrical separation or none	SELV, PELV, Separare electrică sau niciuna
 SVG image (one page)	Imagine SVG (o pagină)
@@ -2085,6 +2092,7 @@ Socket outlet	Priză
 Socket outlet three-phase	Priză trifazată
 Socket outlet, 1 to 4 outlets	Priză, 1 până la 4 posturi
 Socket outlets and power	Prize și forță
+Socket side	Partea mufei
 Socket side (female)	Partea mufelor (mamă)
 Soft starter	Demaror progresiv
 Solar charge controller	Regulator de încărcare solară
@@ -2933,6 +2941,7 @@ yellow	galben
 {} was changed by another program since it was read: open it again and repeat the changes	{} a fost modificat de alt program de la citire: deschideți-l din nou și repetați modificările
 {} was not applied: {}	{} nu a fost aplicat: {}
 {} was not sent: the master library has another state of it now	{} nu a fost trimis: biblioteca principală are acum altă stare a sa
+{} wires	{} conductoare
 {} wiring marks belong to wires that no longer exist	{} marcaje de cablare aparțin unor conductoare care nu mai există
 {} without device tag on page {}	{} fără identificator de dispozitiv pe pagina {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} nu poate fi pozat prin punctul său de trecere {}: nicio cale care păstrează jumătate din grosime liberă de tot și se curbează cu raza de {} mm. Este pozat fără punctele de trecere; mutați punctul de trecere.

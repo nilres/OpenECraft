@@ -4649,6 +4649,43 @@ fn spikes_on_an_outline_do_not_fill_its_notch() {
     assert!((filled - 4344.0).abs() < 1.0, "{filled}");
 }
 
+/// Outside text mode the tag and the number of a selected terminal are dragged like the tag of a coil.
+#[test]
+fn the_tag_and_the_number_of_a_selected_terminal_are_dragged_into_place() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 7, sym: "term".into(), pos: p(100.0, 100.0), tag: "-X1".into(), label: "12".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { selection: BTreeSet::from([7]), ..Default::default() };
+    ready(&mut ed, &ctx, &mut prj);
+    let areas = |prj: &Project| text_fields::tag_and_label(prj, 0, &prj.symbol("term").unwrap(), &prj.pages[0].symbols[0]);
+    for i in 0..2 {
+        // The first drag from the field, the second from the place by hand.
+        for hand in [false, true] {
+            if hand {
+                let s = &mut prj.pages[0].symbols[0];
+                s.user_defined = Default::default();
+                s.tag_offset = Some(p(-24.0, -8.0));
+                s.label_place = Some(openecraft_core::model::TextPlace { offset: p(12.0, 8.0), anchor: Anchor::Left, angle: 0.0 });
+            }
+            let from = areas(&prj)[i].1.center();
+            drag(&mut ed, &ctx, &mut prj, 0, from, from + p(-12.0, 10.0));
+            let to = areas(&prj)[i].1.center();
+            assert!((to - from).dist(p(-12.0, 10.0)) < 0.6, "{i} {hand}: {from:?} -> {to:?}");
+            let s = &prj.pages[0].symbols[0];
+            assert_eq!(s.pos, p(100.0, 100.0), "the symbol stays");
+            assert_eq!(s.user_defined.is_empty(), hand, "kept where it was placed: {s:?}");
+        }
+        let s = &mut prj.pages[0].symbols[0];
+        (s.tag_offset, s.label_place, s.user_defined) = (None, None, Default::default());
+    }
+    assert!(ed.texts_left().contains(&7), "a text dropped where it was is cleaned up");
+    // Not without the symbol selected.
+    ed.selection.clear();
+    let at = areas(&prj)[1].1.center();
+    assert!(ed.prop_hit(&prj, &Index::build(&prj), 0, at).is_none());
+}
+
 /// Six coils at y = 60, 8 mm apart, each with its connection points up and down.
 fn six_coils() -> Project {
     let mut prj = Project::default();
@@ -4907,4 +4944,26 @@ fn a_pump_dropped_on_a_pipe_turns_to_its_flow() {
     ed.set_tool(Tool::Place("pid_check_valve"));
     click(&mut ed, &ctx, &mut prj, 0, p(108.0, 100.0));
     assert_eq!(prj.pages[0].symbols.last().unwrap().rot, 2);
+}
+
+#[test]
+fn ctrl_click_adds_to_the_selection_and_takes_out_of_it() {
+    let mut prj = Project::default();
+    for (id, y) in [(5, 60.0), (6, 100.0), (7, 160.0)] {
+        prj.pages[0].wires.push(Wire { id, a: p(40.0, y), b: p(60.0, y), ..Default::default() });
+    }
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    click(&mut ed, &ctx, &mut prj, 0, p(50.0, 60.0));
+    click_with(&mut ed, &ctx, &mut prj, p(50.0, 100.0), Modifiers::COMMAND);
+    assert_eq!(ed.selection, BTreeSet::from([5, 6]));
+    // A click beside everything keeps what is selected.
+    click_with(&mut ed, &ctx, &mut prj, p(150.0, 130.0), Modifiers::COMMAND);
+    assert_eq!(ed.selection, BTreeSet::from([5, 6]));
+    click_with(&mut ed, &ctx, &mut prj, p(50.0, 60.0), Modifiers::COMMAND);
+    assert_eq!(ed.selection, BTreeSet::from([6]));
+    drag_with(&mut ed, &ctx, &mut prj, 0, p(30.0, 140.0), p(70.0, 180.0), Modifiers::COMMAND);
+    assert_eq!(ed.selection, BTreeSet::from([6, 7]));
 }

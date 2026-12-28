@@ -149,7 +149,17 @@ impl PanelUi {
                 }
                 Some(_) => {}
                 None if f.picked.as_ref() == Some(&key) || f.along.iter().any(|a| a.leader == key) => self.status = tr("A route cannot follow itself").to_string(),
-                None => f.add(prj, key),
+                None => {
+                    let own = manual::control(&prj.layout, &key);
+                    let laid = if f.along.is_empty() { Ok(()) } else { manual::follow_along(prj.write(), &an.routing, &an.wiring, &key, own.as_ref(), &f.along) };
+                    // One that cannot follow is left out: the clicks of the others stay.
+                    if let Err(e) = laid {
+                        self.status = e;
+                        self.show_followers(an);
+                        return;
+                    }
+                    f.routes.push((key, own));
+                }
             }
             if self.hand.following.along.is_empty() {
                 self.show_followers(an);

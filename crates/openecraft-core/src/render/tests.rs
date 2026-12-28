@@ -3256,9 +3256,9 @@ fn the_mating_pin_follows_a_moved_tag() {
     }
     prj.next_id = 100;
     crate::plugs::couple(&mut prj, "-A1-X1", "-X5").unwrap();
-    let drawn = |set: crate::model::TextSettings| {
+    let drawn = |place: &dyn Fn(&mut SymbolInst)| {
         let mut prj = prj.clone();
-        prj.pages[0].symbols[0].user_defined.texts.insert("TAG".into(), set);
+        place(&mut prj.pages[0].symbols[0]);
         let mut d = Rec::default();
         let an = Analysis::build(&prj);
         draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
@@ -3268,14 +3268,23 @@ fn the_mating_pin_follows_a_moved_tag() {
     };
     // To the right, aligned left and larger: under it, with the link there.
     let set = crate::model::TextSettings { offset: Some(p(8.0, -15.0)), anchor: Some(Anchor::Left), size: Some(4.0), ..Default::default() };
-    let (tag, at, style, links) = drawn(set.clone());
+    let texts = |set: crate::model::TextSettings| {
+        drawn(&|s| {
+            s.user_defined.texts.insert("TAG".into(), set.clone());
+        })
+    };
+    let (tag, at, style, links) = texts(set.clone());
     assert_eq!((tag, style.h), (p(68.0, 85.0), Anchor::Left));
     assert!((at - p(68.0, 89.05)).len() < 0.01, "{at:?}");
     assert!(links.iter().any(|(a, b, page)| *page == 1 && a.x <= at.x && b.x > at.x && a.y < at.y && b.y > at.y), "{links:?}");
     // Turned upright: beside it, turned with it.
-    let (tag, at, style, _) = drawn(crate::model::TextSettings { angle: Some(90.0), ..set });
+    let (tag, at, style, _) = texts(crate::model::TextSettings { angle: Some(90.0), ..set });
     assert_eq!(style.angle, 90.0);
     assert!((at - tag - p(4.05, 0.0)).len() < 0.01, "{tag:?} {at:?}");
+    // Placed by the offset of the tag: under it too.
+    let (tag, at, style, _) = drawn(&|s| s.tag_offset = Some(p(8.0, -15.0)));
+    assert_eq!((tag.x, style.h), (68.0, Anchor::Left));
+    assert!(tag.y > 85.0 && tag.y < 88.0 && at.x == 68.0 && at.y > tag.y && at.y - tag.y < 4.1, "{tag:?} {at:?}");
 }
 
 #[test]
@@ -3540,4 +3549,40 @@ fn a_report_page_keeps_its_group_and_its_table_with_display_languages() {
         prj.pages[0].report.as_mut().unwrap().frozen = table;
         assert_eq!(drawn(&prj), live);
     });
+}
+
+#[test]
+fn dashed_circles_ellipses_and_arcs_keep_their_gaps() {
+    let shape = |kind| Shape { kind, a: p(0.0, 0.0), b: p(10.0, 6.0), sweep: 270.0, ..Default::default() };
+    for kind in [ShapeKind::Circle, ShapeKind::Ellipse, ShapeKind::Arc] {
+        for (name, longest) in [("dashed", 1.5), ("dash_dot", 6.0)] {
+            let mut s = shape(kind);
+            graphics::set_shape_line_type(&mut s, name, &[]);
+            let mut draw = Rec::default();
+            draw_shape(&mut draw, &s, Ink::Line);
+            // Strokes across the short steps of the curve, not a pattern that starts anew at each step and closes its gaps.
+            assert!(draw.lines.is_empty(), "{kind:?} {name}");
+            let (strokes, (pts, closed)) = (stroke_lengths(&draw), graphics::outline(&s));
+            let around = pts.windows(2).map(|w| w[0].dist(w[1])).sum::<f32>() + if closed { pts[0].dist(pts[pts.len() - 1]) } else { 0.0 };
+            assert!(strokes.len() > 3 && strokes.iter().all(|l| *l < longest + 0.01), "{kind:?} {name} {strokes:?}");
+            assert!(strokes.iter().sum::<f32>() < around * 0.8, "{kind:?} {name}");
+        }
+    }
+}
+
+#[test]
+fn a_shape_of_a_page_is_filled_in_its_own_colour_with_or_without_its_outline() {
+    let (red, blue) = ([255, 0, 0], [0, 0, 255]);
+    let drawn = |s: &Shape, ink| {
+        let mut d = Painted::default();
+        draw_shape(&mut d, s, ink);
+        d.0
+    };
+    let own = Shape { kind: ShapeKind::Polygon, pts: vec![p(0.0, 0.0), p(8.0, 0.0), p(8.0, 8.0)], fill: true, fill_color: Some(blue), width: 0.5, ..Default::default() };
+    let outline = ("outline", 0.5, Ink::Color(red));
+    assert_eq!(drawn(&own, Ink::Color(red)), [("fill", 0.0, Ink::Color(blue)), outline]);
+    assert_eq!(drawn(&Shape { fill_color: None, ..own.clone() }, Ink::Color(red)), [("fill", 0.0, Ink::Color(red)), outline]);
+    assert!(drawn(&own, Ink::Selected).iter().all(|x| x.2 == Ink::Selected), "a highlight takes both");
+    assert_eq!(drawn(&Shape { no_stroke: true, ..own.clone() }, Ink::Color(red)), [("fill", 0.0, Ink::Color(blue))]);
+    assert_eq!(drawn(&Shape { no_stroke: true, fill: false, ..own }, Ink::Color(red)), [outline], "without a fill the outline stays");
 }

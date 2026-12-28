@@ -363,6 +363,7 @@ Contactor coil KM (GOST)	接触器线圈 KM (GOST)
 Contactor main contacts KM (GB)	接触器主触点 KM (GB)
 Contactor main contacts KM (GOST)	接触器主触点 KM (GOST)
 Contactor main contacts MC (JIS)	接触器主触点 MC (JIS)
+Contacts	触点
 Contacts of relays, contactors and timers	继电器、接触器和时间继电器的触点
 Contents	内容
 Continued on the next page	下页续
@@ -694,6 +695,7 @@ File name written into the file header	写入文件头的文件名
 Fill level (%)	填充率 (%)
 Filled area	填充区域
 Filter fan with outlet filter	带出风过滤器的过滤风扇
+Filter pins…	筛选插针…
 Filter rating	过滤精度
 Firmware version	固件版本
 First column of the page (continues over the project or the structure)	页面的第一列（在项目或结构中连续）
@@ -882,6 +884,7 @@ Hour meter	运行小时计
 House connection box	进户箱
 Housing colour	外壳颜色
 Housing material	外壳材料
+Housing part	外壳部件
 Hydraulic motor	液压马达
 Hydraulic oil	液压油
 Hydraulic power unit	液压动力单元
@@ -1529,8 +1532,10 @@ Pilot lamp PL (JIS)	指示灯 PL (JIS)
 Pilot light (NFPA)	指示灯 (NFPA)
 Pilot line	先导管路
 Pin connection diagram	插针连接图
+Pin side	插针侧
 Pin side (male)	插针侧（公）
 Pin terminal	针形端子
+Pin {} of plug {} has only the other side	插头 {1} 的插针 {0} 只有另一侧
 Pipe	管道
 Piston diameter	活塞直径
 Piston rod diameter	活塞杆直径
@@ -1551,6 +1556,7 @@ Plug male pin	插头插针
 Plug pin and socket	插头插针和插孔
 Plug pin {}	插头插针 {}
 Plug pins	插头插针
+Plug sides	插头侧
 Plug tag, e.g. -X10 (default: all plugs)	插头标识，例如 -X10（默认：所有插头）
 Plug, socket outlet	插头、插座
 Plug-in jumper	插入式跳线
@@ -1823,6 +1829,7 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	用于 DIALux 和 Relux 的房间和灯具 (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	用于 DIALux 和 Relux 的房间和灯具 (STF)
 Rooms without a level	没有楼层的房间
+Rotation	旋转
 Round punch	圆形冲头
 Route {}	布线 {}
 Route {} has no control point {}	布线 {} 没有控制点 {}
@@ -1838,9 +1845,9 @@ Rule checks	规则检查
 Rule set verification	规则集验证
 Rule sets	规则集
 Rule {}: no macro {}	规则 {}：没有宏 {}
+Rule {}: the macro {} does not hold a whole page	规则 {}：宏 {} 不包含整页
 Rule {}: {}	规则 {}：{}
 Rule {}: {} has no variant {}	规则 {}：{} 没有变体 {}
-Rule {}: {} is no page macro	规则 {}：{} 不是页宏
 Run-up time	启动时间
 SELV, PELV, Electrical separation or none	SELV、PELV、电气隔离或无
 SVG image (one page)	SVG 图像（一页）
@@ -1989,6 +1996,7 @@ Smoke detector	烟雾探测器
 Socket outlet	插座
 Socket outlet three-phase	三相插座
 Socket outlets and power	插座与动力
+Socket side	插孔侧
 Socket side (female)	插孔侧（母）
 Soft starter	软启动器
 Solar charge controller	太阳能充电控制器
@@ -2788,6 +2796,7 @@ yellow	黄色
 {} unused device data records removed	已删除 {} 条未使用的设备数据记录
 {} was changed by another program since it was read: open it again and repeat the changes	{} 在读取后已被其他程序更改：请重新打开并重复更改
 {} was not sent: the master library has another state of it now	未发送 {}：主库中现在是它的另一个状态
+{} wires	{} 条导线
 {} wiring marks belong to wires that no longer exist	{} 个接线标记属于已不存在的导线
 {} without device tag on page {}	页 {1} 上没有设备标识符的 {0}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} 无法经过其控制点 {} 布线：没有与一切保持半个厚度间距并以 {} mm 半径弯曲的路径。将不经过其控制点布线；请移动控制点。

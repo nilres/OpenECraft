@@ -725,7 +725,7 @@ impl PanelUi {
             let more = resp.ctx.input(|i| i.modifiers.command || i.modifiers.shift);
             self.take_followers(prj, an);
             let open = self.open_leader().filter(|k| !more && self.route_point_2d(prj, an, f.ei, k, q).is_some_and(|(_, d)| d <= tol));
-            let picked = open.or_else(|| self.other_route_2d(prj, an, f.ei, q, tol, if more { "" } else { self.first_follower() }));
+            let picked = open.or_else(|| self.other_route_2d(prj, an, f.ei, q, tol, &|k| !more && self.follows_now(k)));
             let on = picked.as_ref().and_then(|k| self.route_point_2d(prj, an, f.ei, k, q)).map(|(at, _)| at);
             self.follow_click(prj, an, picked.zip(on), more);
             return;
@@ -737,7 +737,7 @@ impl PanelUi {
             match self.hand.follower.clone() {
                 None => self.hand.follower = self.pick_route_2d(prj, an, f.ei, q, tol),
                 Some(key) => {
-                    if let Some(leader) = self.other_route_2d(prj, an, f.ei, q, tol, &key) {
+                    if let Some(leader) = self.other_route_2d(prj, an, f.ei, q, tol, &|k| k == key) {
                         self.follow(prj.write(), an, &key, &leader);
                         self.set_tool(Tool::Select);
                     }
@@ -757,12 +757,12 @@ impl PanelUi {
         self.set_marker(prj.write(), an, &key, point);
     }
 
-    /// A route drawn at the face point `q` other than `key`, the nearest.
-    fn other_route_2d(&self, prj: &Project, an: &Analysis, ei: usize, q: P, tol: f32, key: &str) -> Option<String> {
+    /// A route drawn at the face point `q` other than those to `skip`, the nearest.
+    fn other_route_2d(&self, prj: &Project, an: &Analysis, ei: usize, q: P, tol: f32, skip: &dyn Fn(&str) -> bool) -> Option<String> {
         let wires = if self.face == Face::Plate && self.show_wires { panel::wires_at(&an.wiring, ei, self.face, q, tol) } else { Vec::new() };
         let wires = wires.into_iter().map(|wi| routing3d::wire_key(&an.wiring[wi])).filter(|k| an.routing.item(k).is_some_and(|i| i.routed()));
         let others = self.cables_at(prj, an, ei, q, tol).into_iter().map(|i| an.routing.items[i].key.clone());
-        wires.chain(others).find(|k| k != key)
+        wires.chain(others).find(|k| !skip(k))
     }
 
     /// Draws over the face shown: the stretches of the route selected the automatic routing

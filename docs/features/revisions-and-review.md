@@ -135,6 +135,12 @@ chosen. If a comparison ends early, the window says that its list is not complet
 
 For a project in a project folder, `list_deletions` (command line, MCP) names who deleted the
 objects a revision or checkpoint still has, and when, from the history of the folder.
+The Compare window shows the same beside each deleted object once the changes are saved.
+When a part of the history is damaged, the window says that the names are uncertain.
+
+Compared with a project file, the window has *Check the project of the file*: it checks that project as `verify_incoming` does,
+with the open project as the reference and without changing either.
+Two projects without a common id are not compared by their check findings; all of the file's are listed then.
 
 ## Review: comments and redlining
 

@@ -1853,6 +1853,9 @@ impl Editor {
             if symbol_text_usable(prj, s, FieldKey::ContactImage) && render::contact_image(prj, idx, page_i, &def, s).is_some_and(|c| c.bounds().expand(0.3).contains(q)) {
                 return Some(PropHandle(s.id, FieldKey::ContactImage));
             }
+            if let Some((key, _)) = text_fields::tag_and_label(prj, page_i, &def, s).into_iter().find(|(_, r)| r.expand(0.3).contains(q)) {
+                return Some(PropHandle(s.id, key));
+            }
         }
         None
     }
@@ -2422,6 +2425,7 @@ impl Editor {
                     if symbol_text_usable(prj, s, FieldKey::ContactImage) {
                         boxes.extend(render::contact_image(prj, idx, page_i, &def, s).map(|c| c.bounds()));
                     }
+                    boxes.extend(text_fields::tag_and_label(prj, page_i, &def, s).into_iter().map(|(_, r)| r));
                 }
             }
             if let Some(w) = page.wires.iter().find(|w| self.selection.contains(&w.id)) {
@@ -2656,7 +2660,7 @@ impl Editor {
                     for s in &clip.symbols {
                         if let Some(def) = clip.symbol(prj,&s.sym) {
                             let inst = SymbolInst { pos: s.pos + d, ..s.clone() };
-                            render::draw_symbol(g, &def, &inst, Ink::Ghost);
+                            render::draw_placed_symbol(g, prj, &def, &inst, Ink::Ghost);
                         }
                     }
                     for w in &clip.wires {
@@ -3702,7 +3706,9 @@ impl Editor {
     /// selected symbol, drags on empty space select by window. On a page that is not
     /// `editable` only the selection changes.
     fn select_mouse(&mut self, ui: &egui::Ui, resp: &egui::Response, prj: &mut CopyOnWrite<'_>, idx: &Index, page_i: usize, rect: Rect, world: Option<P>, editable: bool, out: &mut CanvasOutput) {
-        let (mods, shift) = ui.input(|i| (i.modifiers, self.gestures.held(Role::AddToSelection, i.modifiers)));
+        let mods = ui.input(|i| i.modifiers);
+        // The key that opens links adds to the selection too where there is no link.
+        let shift = [Role::AddToSelection, Role::OpenLink].into_iter().any(|role| self.gestures.held(role, mods));
         self.rotate_while_dragging(ui, prj, page_i, world, editable);
         if resp.drag_started_by(PointerButton::Primary) {
             let origin = ui.input(|i| i.pointer.press_origin()).unwrap_or(rect.center());
@@ -3771,7 +3777,11 @@ impl Editor {
                     }
                 }
                 Drag::End { moving, .. } => { moving.finish(prj.write(), page_i); }
-                Drag::Prop { moving, last: Some(_), .. } => self.reattach_labels(prj, page_i, &moving),
+                Drag::Prop { moving, last: Some(_), .. } => {
+                    // Dropped where it was, a text of the graphics is not user defined.
+                    self.text_seen.extend(moving.iter().filter(|(h, _)| matches!(h.1, FieldKey::Symbol(_))).map(|(h, _)| h.0));
+                    self.reattach_labels(prj, page_i, &moving);
+                }
                 Drag::Prop { .. } | Drag::FieldTurn { .. } | Drag::FieldWidth { .. } | Drag::Grip { .. } | Drag::Turn { .. } | Drag::Bend { .. } | Drag::Row { .. } | Drag::None => {}
             }
         }
@@ -3908,7 +3918,7 @@ impl Editor {
         ui.ctx().set_cursor_icon(icon);
     }
 
-    /// A click of the select tool at `q`: selects the item there (Shift toggles it).
+    /// A click of the select tool at `q`: selects the item there (Shift or Ctrl toggles it).
     fn select_at(&mut self, prj: &Project, page_i: usize, q: P, shift: bool) -> Option<u64> {
         let hit = self.hit_for_action(prj, page_i, q);
         match hit {
