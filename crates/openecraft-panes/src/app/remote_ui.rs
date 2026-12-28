@@ -15,6 +15,7 @@ use openecraft_core::model::Project;
 use openecraft_ui::icons::{self, Icon};
 use openecraft_parts::date_time_from_unix;
 use openecraft_i18n::{tr, tr_fmt};
+use std::collections::HashMap;
 use std::sync::Arc;
 
 /// What the dialog of a server project's properties asks for.
@@ -888,6 +889,45 @@ pub fn kept<'a>(sections: &'a [Arc<ReadOnly>], ask: impl Fn(&'a ReadOnly) -> Opt
     sections.iter().find_map(|l| ask(l))
 }
 
+/// Answers of `sections` that take more than a look, by what was asked: kept while the project, its analysis and the
+/// sections stay the same, so that a pane asks once and not in every frame.
+#[derive(Default)]
+pub struct Answers {
+    state: (u64, u64),
+    sections: Vec<Arc<ReadOnly>>,
+    known: HashMap<String, Vec<Option<String>>>,
+}
+
+impl Answers {
+    /// What `ask` tells about `key`.
+    pub fn of(&mut self, session: &Session, sections: &[Arc<ReadOnly>], key: &str, ask: impl FnOnce() -> Vec<Option<String>>) -> &[Option<String>] {
+        let state = (session.prj.generation(), session.analysis.id);
+        let same = self.state == state && self.sections.len() == sections.len() && self.sections.iter().zip(sections).all(|(a, b)| Arc::ptr_eq(a, b));
+        if !same {
+            *self = Answers { state, sections: sections.to_vec(), known: HashMap::new() };
+        }
+        if !self.known.contains_key(key) {
+            self.known.insert(key.to_string(), ask());
+        }
+        &self.known[key]
+    }
+
+    /// The one answer of [`kept`] about `key`; nothing is asked without sections.
+    pub fn kept(&mut self, session: &Session, sections: &[Arc<ReadOnly>], key: &str, ask: impl Fn(&ReadOnly) -> Option<&str>) -> Option<String> {
+        if sections.is_empty() {
+            return None;
+        }
+        self.of(session, sections, key, || vec![sections.iter().find_map(|l| ask(l)).map(str::to_string)])[0].clone()
+    }
+}
+
+/// Why what a pane shows is read only, on top of it.
+pub fn kept_note(ui: &mut egui::Ui, why: Option<&str>) {
+    if let Some(why) = why {
+        ui.colored_label(crate::style::lock(), format!("🔒 {why}"));
+    }
+}
+
 /// Text and colour of a page's lock in the page list; a page working sections keep is marked as a locked one.
 pub fn page_lock_mark(limits: &PageLimits<'_>, id: u64) -> Option<(String, egui::Color32)> {
     if let Some(user) = limits.holder(id) {
@@ -912,3 +952,6 @@ pub fn page_lock_menu(shared: Option<&Shared>, ui: &mut egui::Ui, id: u64) -> Op
         None
     }
 }
+
+#[cfg(test)]
+mod tests;

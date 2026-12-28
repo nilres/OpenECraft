@@ -614,7 +614,7 @@ fn the_active_check_scheme_is_changed_only_in_general() {
 /// The shipped symbol `key` as a symbol a project holds under that key, with a circle of its own.
 fn own_drawing(key: &str) -> crate::symlib::UserSymbol {
     let def = crate::symbols::builtin(key).unwrap();
-    let circle = crate::symbols::Prim::Circle { c: crate::geom::p(0.0, 0.0), r: 1.25, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() };
+    let circle = crate::symbols::Prim::Circle { c: crate::geom::p(0.0, 0.0), r: 1.25, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() };
     crate::symlib::UserSymbol { key: key.into(), prims: vec![circle], ..crate::symlib::from_def(def, &[]) }
 }
 

@@ -77,7 +77,6 @@ fn links_of_texts_properties_and_parts_are_changed_together() {
     // One wrong file changes nothing.
     let mut again = before.clone();
     assert!(embed(&mut again, vec![("a.pdf".into(), Document::new("a.pdf", b"A")), ("z.pdf".into(), Document::new("z.pdf", b"Z"))]).is_err());
-    assert!(embed(&mut again, vec![("a.pdf".into(), Document { name: "a.pdf".into(), data: "?".to_string().into() })]).is_err());
     assert!(again == before);
 }
 
@@ -101,7 +100,9 @@ fn only_files_of_the_project_folder_are_taken_unnamed() {
     assert_eq!(names(&[]).unwrap(), ["in.pdf"]);
     assert_eq!(names(&["../out.pdf", "large.pdf"]).unwrap(), ["../out.pdf", "in.pdf", "large.pdf"]);
     assert!(names(&["other.pdf"]).is_err());
-    assert_eq!(read(found.iter().find(|f| f.link == "in.pdf").unwrap()).unwrap(), Document::new("in.pdf", b"in"));
+    let inside = found.iter().find(|f| f.link == "in.pdf").unwrap();
+    assert_eq!(read(inside, 2).unwrap(), Document::new("in.pdf", b"in"));
+    assert!(read(inside, 1).is_err_and(|e| e.contains("in.pdf")), "larger than allowed");
     // The folder a project file lies in holds other things too: nothing there is the project's own.
     assert_eq!(state(&scan(&prj, Some(&folder.join("plant.oec")), false, None), "in.pdf"), State::Outside);
     // A project never saved has no folder.

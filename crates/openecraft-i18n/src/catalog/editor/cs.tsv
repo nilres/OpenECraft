@@ -492,6 +492,7 @@ Choose the building.	Vyberte budovu.
 Choose the symbol to draw instead	Vyberte symbol, který se nakreslí místo něj
 Choose the symbol to replace	Zvolte symbol, který se nahradí
 Chooses the pages whose structure starts with this	Vybere stránky, jejichž struktura tímto začíná
+Chosen: the item is written into the target with its revisions	Vybráno: položka se zapíše do cíle se svými revizemi
 Circle	Kružnice
 Circuits of a generic manifold	Okruhy obecného rozdělovače
 Circuits of the schematic	Obvody schématu
@@ -816,6 +817,7 @@ Deselect	Zrušit výběr
 Designation side	Strana označení
 Designations separated by blanks; empty: those of the symbol	Označení oddělená mezerami; prázdné: označení symbolu
 Destination: each end shows the connection point at the other end	Cíl: každý konec ukazuje přípojný bod na druhém konci
+Device box with corners	Box zařízení s rohy
 Device description (GSDML, ESI)	Popis zařízení (GSDML, ESI)
 Device descriptions	Popisy zařízení
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Popisy zařízení PROFINET (GSDML) a EtherCAT (ESI)
@@ -976,6 +978,7 @@ Each example builds on the one before and shows more of the features.	Každý p�
 Each point-to-point connection can belong to a harness	Každé spojení bod–bod může patřit ke kabelovému svazku
 Each request can still be taken back with one undo or Restore	Každý požadavek lze stále vrátit jedním krokem zpět nebo tlačítkem Obnovit
 Earlier in the order of the pages	Dříve v pořadí stránek
+Earlier state of the target	Dřívější stav cíle
 Earth electrodes	Zemniče
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Zemniče budovy (základový a obvodový, tyčové zemniče klikané do situačního plánu) a její ochrana před bleskem s jímacími tyčemi klikanými na střechy
 Earth fault	Zemní spojení
@@ -1613,7 +1616,6 @@ Macro boxes	Rámečky maker
 Macro boxes ({})	Rámečky maker ({})
 Macro saved to the library	Makro uloženo do knihovny
 Macro {} saved	Makro {} uloženo
-Macros	Makra
 Macros ({})	Makra ({})
 Macro…	Makro…
 Main earthing busbar	Hlavní uzemňovací přípojnice
@@ -1752,6 +1754,7 @@ Names as its author	Jako autora uvádí
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Názvy: letter (identifikační písmena), n (čítač), page, column a row (kde je zařízení umístěno), spojené znakem &; pad_digits(page, 2) zapíše stranu 9 jako 09. Bez n dostane druhé zařízení na stejném místě .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Názvy: letter (identifikační písmena), n (čítač), page, column a row (kde je hlavní funkce), spojené znakem &
 Navigators	Navigátory
+Nested in {}	Vnořeno do {}
 Neutral exchange file…	Neutrální výměnný soubor…
 New	Nový
 New barrier	Nový kryt
@@ -1818,6 +1821,8 @@ New title block	Nové razítko
 New token	Nový token
 New zone	Nová zóna
 New, empty placement scheme	Nové prázdné schéma umístění
+Newer in the project	Novější v projektu
+Newer in the target	Novější v cíli
 Newer version: {}	Novější verze: {}
 Next free contact numbers on this device	Další volná čísla kontaktů na tomto přístroji
 Next handle of the layout item being moved or placed	Další úchopový bod přesouvaného nebo umísťovaného prvku rozvržení
@@ -1877,7 +1882,6 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	V technických datech dílu chybí rozložení pinů: piny jsou zobrazeny v řadě (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Není zaškrtnuto žádné umístění k nahrazení
 No plugin adds a pane.	Žádný plugin nepřidává panel.
-No plugs: place plug pins (symbol group Plugs) in a schematic first.	Žádné konektory: nejprve umístěte do schématu kolíky konektorů (skupina symbolů Konektory).
 No problems found	Nebyly nalezeny žádné problémy
 No program: the outputs are what is set by hand.	Žádný program: výstupy jsou takové, jak jsou nastaveny ručně.
 No projects. Add a folder with project files.	Žádné projekty. Přidejte složku s projektovými soubory.
@@ -1895,6 +1899,7 @@ No stations: add one or use the automatic configuration.	Žádné stanice: přid
 No string yet: the modules are not connected.	Zatím žádný string: moduly nejsou zapojeny.
 No subprojects were taken out of this project.	Z tohoto projektu nebyly vyčleněny žádné podprojekty.
 No symbol found	Nenalezen žádný symbol
+No symbol found. Change the search or switch a filter off.	Nebyl nalezen žádný symbol. Změňte hledání nebo vypněte filtr.
 No symbol that can be replaced is placed in the project.	V projektu není umístěn žádný symbol, který lze nahradit.
 No terminal strips: place terminals in a schematic first.	Žádné svorkovnice: nejprve umístěte svorky do schématu.
 No user symbols yet. Create one or copy a built-in symbol.	Zatím žádné uživatelské symboly. Vytvořte nový nebo zkopírujte vestavěný symbol.
@@ -1925,7 +1930,6 @@ Not known until the project is checked again	Není známo, dokud nebude projekt 
 Not led through its control points: see the messages	Nevede přes své průchozí body: viz zprávy
 Not on a wire	Neleží na vodiči
 Not paired, the matching key is not unique ({})	Nespárováno, párovací klíč není jednoznačný ({})
-Not placed	Neumístěno
 Not saved yet	Ještě neuloženo
 Not saved, locked or changed by another user	Neuloženo, uzamčeno nebo změněno jiným uživatelem
 Not set	Nenastaveno
@@ -1937,7 +1941,9 @@ Nothing exchanged yet.	Zatím nebylo nic vyměněno.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Zatím se nic nezměnilo. Ovládejte přístroj nebo klikněte s klávesou Alt na vodič či symbol na stránce a sledujte jeho napětí nebo proud.
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Nic v projektu na tyto položky neodkazuje, ale používají se ručně nebo nahrazují vestavěnou položku.
 Nothing is measured here	Zde se nic neměří
+Nothing is ticked or followed until the history of the project can be read whole again: {}	Nic se nezaškrtne ani automaticky nepřevezme, dokud nepůjde historii projektu znovu přečíst celou: {}
 Nothing left in this list.	V tomto seznamu nic nezbývá.
+Nothing to send: the target has every library item of the project as it is.	Není co odeslat: cíl má každou položku knihovny projektu tak, jak je.
 Nothing to show	Nic k zobrazení
 Nothing to show.	Nic k zobrazení.
 Number contacts automatically (13/14, 21/22 …)	Číslovat kontakty automaticky (13/14, 21/22 …)
@@ -1977,7 +1983,9 @@ Only a join has separators	Oddělovače má jen join
 Only a project folder (.oecproj) has a project ID	ID projektu má jen složka projektu (.oecproj)
 Only devices on the current page	Pouze přístroje na aktuální stránce
 Only frames no page uses can be deleted	Odstranit lze jen rámečky, které nepoužívá žádná stránka
+Only in the project	Jen v projektu
 Only messages of the current page	Pouze hlášení aktuální stránky
+Only of the same function category	Pouze ze stejné kategorie funkcí
 Only on pages of these types (none ticked: on all)	Jen na stránkách těchto typů (nic nezaškrtnuto: na všech)
 Only parts whose function template provides the device's main function	Jen artikly, jejichž šablona funkce poskytuje hlavní funkci přístroje
 Only rows that pass all filters are shown	Zobrazí se jen řádky, které splňují všechny filtry
@@ -1994,7 +2002,6 @@ Open demo project	Otevřít ukázkový projekt
 Open door	Otevřít dveře
 Open in a new page tab	Otevřít v nové kartě stránky
 Open in new window	Otevřít v novém okně
-Open link	Otevřít odkaz
 Open local recovery copy	Otevřít místní obnovovací kopii
 Open or create a project first	Nejprve otevřete nebo vytvořte projekt
 Open project	Otevřít projekt
@@ -2154,6 +2161,7 @@ Part of the device by position	Artikl zařízení podle pozice
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Pouze součást označení stránky (=A1+CAB1&EFS/3): přístroje jej nedědí. Vypnutí odstraní jeho kódy
 Part of the profile: generic types or parts from the parts store	Artikl profilu: obecné typy nebo artikly z kmene artiklů
 Part of this function	Artikl této funkce
+Part prices	Ceny artiklů
 Part selection from the parts database	Výběr artiklu z databáze artiklů
 Part selection – {}	Výběr artiklu – {}
 Part selection…	Výběr artiklu…
@@ -2302,6 +2310,7 @@ Production	Výroba
 Production wire list and bill of materials	Výrobní seznam vodičů a kusovník
 Profile name	Název profilu
 Profiles	Profily
+Project (stays unless chosen)	Projekt (zůstane, pokud není vybráno)
 Project access	Přístup k projektu
 Project and user settings in one dialog	Nastavení projektu a uživatele v jednom dialogu
 Project database	Databáze projektů
@@ -2444,6 +2453,7 @@ Remove {}	Odebrat: {}
 Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Odebrat {} z prohlížeče? Kopie uložená v prohlížeči se odstraní i se změnami, které v ní byly provedeny; nelze to vrátit zpět.
 Remove {} library items	Odebrat položky knihovny: {}
 Remove {} old marks	Odebrat staré značky ({})
+Removed in the target	Odebráno v cíli
 Removes the definitions no page or device uses	Odebere definice, které nepoužívá žádná stránka ani přístroj
 Removes the list of this kind: its items are looked up in the project's list again	Odebere seznam tohoto druhu: jeho položky se znovu hledají v seznamu projektu
 Removes the mounting plane with everything mounted on it	Odebere montážní rovinu se vším, co je na ní namontováno
@@ -2524,6 +2534,7 @@ Restored; whether later changes are missing is not known	Obnoveno; není známo,
 Resulting: {} · {} · {} · {} m	Výsledek: {} · {} · {} · {} m
 Results of an earlier state: the project changed since it was last checked	Výsledky dřívějšího stavu: projekt se od poslední kontroly změnil
 Results of the project check	Výsledky kontroly projektu
+Retired: not offered for new placements	Vyřazený: nenabízí se pro nová umístění
 Retry connection	Zkusit připojení znovu
 Return path	Zpětný vodič
 Reverse	Chod vlevo
@@ -2734,6 +2745,7 @@ Semicircle	Půlkruh
 Semicolon	Středník
 Send	Odeslat
 Send backward	Posunout dozadu
+Send back…	Odeslat zpět…
 Send to back	Přesunout dozadu
 Separator	Odlučovač
 Separator text	Oddělovací text
@@ -2822,6 +2834,7 @@ Shows the escape route in the lighting view	Zobrazí únikovou cestu v zobrazen�
 Shows the glare rating (UGR) at the assumed seats of the rooms without observers, each looking the way the luminaires glare most	Zobrazí hodnocení oslnění (UGR) na předpokládaných místech k sezení v místnostech bez pozorovatelů, každé s pohledem ve směru, kde svítidla oslňují nejvíce
 Shows the illuminance at the points of the calculation, lx	Zobrazí osvětlenost v bodech výpočtu, lx
 Shows the illuminance on the working plane as bands of colour	Zobrazí osvětlenost na pracovní rovině jako barevné pásy
+Shows the items of the project that are newer than in this folder, to send them there	Zobrazí položky projektu, které jsou novější než v této složce, aby se tam daly odeslat
 Shows the levels beside each other, in 3D as they stand	Zobrazí podlaží vedle sebe, ve 3D tak, jak stojí
 Shows the lines of equal illuminance between the bands	Zobrazí čáry stejné osvětlenosti mezi pásy
 Shows the next tab of the tabs the pane in use is one of	Zobrazí další kartu z karet, k nimž patří používaný panel
@@ -3027,7 +3040,9 @@ Takes the point out of the route	Odebere bod z cesty
 Takes the rights of the role away, whatever other grants give	Odebere práva role bez ohledu na to, co dávají jiná přidělení
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Zvolí cestu s nejmenší váhou: její délka v krocích mřížky, 1,2 za ohyb a 1,5 za křížený vodič. Vypnuto: vodiče se natáhnou a ponechají si rohy.
 Takes the year of weather out of the project	Odebere meteorologický rok z projektu
+Target folder	Cílová složka
 Target languages	Cílové jazyky
+Target: {}	Cíl: {}
 Task area on it	Oblast zrakového úkolu na něm
 Tell me of new releases, install them when I say so	Oznamovat nové verze, instalovat je, až řeknu
 Temperature rise at the roof against the middle (IEC/TR 60890)	Nárůst teploty u stropu oproti středu (IEC/TR 60890)
@@ -3048,6 +3063,7 @@ Test joints	Zkušební svorky
 Text contrast	Kontrast textu
 Text offset	Posun textu
 Text size	Velikost textu
+Texts in the page scale	Texty v měřítku stránky
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal nabízí pouze vyhledávání a čtení artiklů: chcete-li jeho artikly přidat, otevřete okno datového portálu.
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Centrum vkládání najde symboly, makra, přístroje a neumístěné funkce; oblíbené a naposledy použité jsou první.
 The PLC runs: {} cycles of {} ms	PLC běží: počet cyklů {}, doba cyklu {} ms
@@ -3128,6 +3144,7 @@ The installation file {} has a value of update_check OpenECraft does not know: {
 The installation file {} has settings OpenECraft does not know: {}	Instalační soubor {} obsahuje nastavení, která OpenECraft nezná: {}
 The item or its support was changed: choose the point again to put the item back on it	Prvek nebo jeho nosič byl změněn: vyberte bod znovu, aby se na něj prvek vrátil
 The items are selected and moved together	Prvky se vybírají a přesouvají společně
+The items are written into this folder for everyone who uses it. Undo does not take them back there.	Položky se zapíší do této složky pro všechny, kdo ji používají. Krok zpět je tam nevrátí.
 The items selected on the page go along with the request	Prvky vybrané na stránce se odešlou s požadavkem
 The key {} cannot be written in a format.	Klíč {} nelze zapsat do formátu.
 The labeling scheme comes from the standard {}: copy it to change it	Schéma popisování pochází z normy {}: chcete-li je změnit, zkopírujte je
@@ -3290,10 +3307,10 @@ The sun does not rise or set on this day	Slunce tento den nevychází ani nezapa
 The sun is below the horizon	Slunce je pod obzorem
 The sun is seen from a seat	Slunce je vidět z místa k sezení
 The symbol is no longer in the library	Symbol už není v knihovně
-The symbol is placed in the project	Symbol je v projektu použit
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Systém nesděluje, kde jsou okna: zkopírujte stránku přes její místní nabídku › Kopírovat do projektu.
 The tables the plugins show of the open project, up to date after every change	Tabulky, které pluginy zobrazují z otevřeného projektu, aktuální po každé změně
 The target languages changed meanwhile	Cílové jazyky se mezitím změnily
+The target's state is never overwritten: synchronize the item first	Stav cíle se nikdy nepřepíše: položku nejprve synchronizujte
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Artikly svorek neuvádějí žádné koncové příchytky ani koncové kryty (technické údaje End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	Text obsahuje chybu: opravte ji na kartě Text, abyste mohli upravit jeho prvky.
 The time on the clocks of the place: drag it through the day	Čas na hodinách místa: přetáhněte ho během dne
@@ -3754,6 +3771,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (pinned)	{} (připnuto)
 {} (profile of the standard {})	{} (profil normy {})
 {} (project server, revision {})	{} (projektový server, revize {})
+{} (retired)	{} (vyřazený)
 {} (revision {})	{} (revize {})
 {} (standard {})	{} (norma {})
 {} (subproject of {})	{} (podprojekt projektu {})
@@ -3874,6 +3892,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} items selected	Vybráno prvků: {}
 {} items, {} %	Prvky: {}, {} %
 {} library items removed	Odebrané položky knihovny: {}
+{} library items sent	Odeslané položky knihovny: {}
 {} links created, {} function texts copied	Vytvořeno propojení: {}, zkopírováno textů funkcí: {}
 {} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm, nouzové svítidlo: tmavé, dokud je přítomna síť

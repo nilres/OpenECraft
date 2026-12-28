@@ -67,7 +67,7 @@ fn updated(s: &mut Session) -> StripsPane {
 fn frame(ctx: &egui::Context, pane: &mut StripsPane, s: &mut Session) {
     pane.update(s, &plugins(), &PaneViews::default());
     ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 300.0))), ..Default::default() }, |ui| {
-        pane.ui(ui, s, true);
+        pane.ui(ui, s, true, &[]);
     })
     .textures_delta
     .clear();
@@ -167,4 +167,19 @@ fn every_pin_placed_while_an_analysis_is_built_is_listed() {
         assert_eq!(s.analysis.id, 0);
         assert_eq!(pane_groups(&updated(&mut s)).1, navigator_plugs(&s.prj, &s.analysis), "{label}");
     }
+}
+
+/// A plug defined without a placed pin is listed with its pins, each with the symbol of its side;
+/// one without pins too.
+#[test]
+fn a_defined_plug_is_listed_with_its_open_pins() {
+    let mut prj = Project::default();
+    for tag in ["-X10", "-X11"] {
+        plugs::define(&mut prj, tag, plugs::Definition { side: Some(openecraft_core::symbols::PinKind::Male), ..Default::default() }).unwrap();
+    }
+    plugs::add_pins(&mut prj, "-X10", &["1".into(), "2".into()], None).unwrap();
+    let mut s = session(prj);
+    let pane = updated(&mut s);
+    let listed: Vec<(String, Vec<(&str, &str)>)> = pane.kept.plugs.iter().flat_map(|g| &g.1).map(|(tag, pins)| (tag.clone(), pins.iter().map(|p| (p.label.as_str(), p.symbol)).collect())).collect();
+    assert_eq!(listed, [("-X10".to_string(), vec![("1", "plug_m"), ("2", "plug_m")]), ("-X11".to_string(), Vec::new())]);
 }

@@ -124,6 +124,71 @@ fn the_dialog_shows_the_cases_proposes_the_newer_date_and_takes_only_the_chosen_
 }
 
 #[test]
+fn an_item_the_project_took_back_from_the_source_is_chosen_only_by_the_user() {
+    let (original, copy, dir) = pair("took-back");
+    let source = copy.parent().unwrap();
+    let native = openecraft_core::fsys::native;
+    let mut c = open(&copy, || 1_000_000);
+    rename(&mut c, "user:x", "X 1");
+    rename(&mut c, "user:z", "Z 1");
+    c.fold_now();
+    let mut o = open(&original, || 2_000_000);
+    assert_eq!(SyncDialog::read(native(), &mut o, source, GENERAL).unwrap().apply(&mut o), Ok(2));
+    o.undo();
+    o.fold_now();
+    // The project goes on with z as it was in the source; the source goes on with both.
+    rename(&mut o, "user:z", "Z 1");
+    o.fold_now();
+    c.writer.now_ms = || 3_000_000;
+    rename(&mut c, "user:x", "X 2");
+    rename(&mut c, "user:z", "Z 2");
+    drop(c);
+
+    let mut d = SyncDialog::read(native(), &mut o, source, GENERAL).unwrap();
+    let x = row(&d, "user:x").clone();
+    assert!(x.case == Case::BothChanged && x.proposed == Some("project") && !d.is_chosen(&x), "newer in the source, but the project took it back: {x:?}");
+    assert_eq!((proposal_text(&x), choice_text(&x)), (tr("Project (stays unless chosen)").to_string(), x.warning().unwrap()));
+    assert!(d.is_chosen(row(&d, "user:z")), "{:?}", row(&d, "user:z"));
+    assert_eq!(follow(native(), &mut o, source, GENERAL).unwrap().0, 1, "only z is followed");
+    assert_eq!((name(&o.prj, "user:x"), name(&o.prj, "user:z")), (Some("user:x".into()), Some("Z 2".into())));
+
+    // A choice made for one state of the project is none for another.
+    d = SyncDialog::read(native(), &mut o, source, GENERAL).unwrap();
+    d.choose("symbol:user:x", true);
+    o.writer.now_ms = || 4_000_000;
+    rename(&mut o, "user:x", "X ours");
+    assert!(d.apply(&mut o).is_err() && !d.is_chosen(row(&d, "user:x")));
+    d.choose("symbol:user:x", true);
+    assert_eq!(d.apply(&mut o), Ok(1));
+    assert_eq!(name(&o.prj, "user:x"), Some("X 2".into()));
+    drop(o);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn a_history_with_a_damaged_line_is_named_and_nothing_is_chosen_or_followed() {
+    let (original, copy, dir) = pair("gaps");
+    let source = copy.parent().unwrap();
+    let native = openecraft_core::fsys::native;
+    let mut c = open(&copy, || 1_000_000);
+    rename(&mut c, "user:x", "X 1");
+    drop(c);
+    let segment = original.parent().unwrap().join(history::DIR).join("0").join("2026-12-01-cccc0000-s.jsonl");
+    std::fs::create_dir_all(segment.parent().unwrap()).unwrap();
+    std::fs::write(&segment, "{ damaged\n").unwrap();
+    let mut o = open(&original, || 2_000_000);
+    let d = SyncDialog::read(native(), &mut o, source, GENERAL).unwrap();
+    assert_eq!((d.gaps().len(), d.taken(), row(&d, "user:x").case), (1, 0, Case::SourceNewer));
+    assert_eq!(follow(native(), &mut o, source, GENERAL).unwrap().0, 0);
+    // The file repaired, it is chosen again.
+    std::fs::remove_file(&segment).unwrap();
+    let d = SyncDialog::read(native(), &mut o, source, GENERAL).unwrap();
+    assert_eq!((d.gaps().len(), d.taken()), (0, 1));
+    drop(o);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
 fn a_plan_made_before_a_change_is_made_again_and_nothing_is_taken() {
     let (original, copy, dir) = pair("stale");
     let mut c = open(&copy, || 1_000_000);
@@ -253,6 +318,8 @@ fn following_the_master_takes_its_newer_items_as_one_step_and_keeps_the_rest() {
 
     let (n, left) = follow(openecraft_core::fsys::native(), &mut o, &copy, GENERAL).unwrap();
     assert_eq!(n, 1, "only x");
+    // Nobody chose them: the step is not a person's.
+    assert_eq!(o.history.log().entries().last().map(|e| e.txn.origin), Some(openecraft_core::engine::Origin::Import));
     assert_eq!((name(&o.prj, "user:x"), name(&o.prj, "user:z"), name(&o.prj, "user:w"), name(&o.prj, "user:y")), (Some("X master".into()), Some("Z project".into()), Some("user:w".into()), None));
     // What is left is offered: the new item, the newer project copy and the pinned one.
     let cases: BTreeMap<&str, Case> = left.rows().map(|r| (r.key.as_str(), r.case)).collect();
@@ -262,6 +329,41 @@ fn following_the_master_takes_its_newer_items_as_one_step_and_keeps_the_rest() {
     assert_eq!(follow(openecraft_core::fsys::native(), &mut o, &copy, GENERAL).unwrap().0, 0);
     o.undo();
     assert_eq!(o.prj.symbols, before.symbols);
+    drop(o);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+/// A master the project follows is taken by itself, so what it changes of the checks is recorded.
+#[test]
+fn a_followed_check_scheme_that_switches_a_safety_check_off_is_recorded() {
+    use openecraft_core::model::checks::CheckScheme;
+    let scheme = |on: bool| {
+        let mut s = CheckScheme { id: "plant".into(), name: "Plant".into(), ..Default::default() };
+        s.change("safety", |e| e.enabled = on);
+        s
+    };
+    let (original, copy, dir) = pair("follow-scheme");
+    let set = |s: &mut Session, on: bool| {
+        super::super::edit_copy(s, "import_check_scheme", |p| {
+            p.check_settings.schemes.retain(|x| x.id != "plant");
+            p.check_settings.schemes.push(scheme(on));
+            Ok(())
+        })
+        .unwrap();
+        s.fold_now();
+    };
+    let mut o = open(&original, || 1_000_000);
+    set(&mut o, true);
+    let mut c = open(&copy, || 1_500_000);
+    let mut take = SyncDialog::read(openecraft_core::fsys::native(), &mut c, &original, GENERAL).unwrap();
+    take.choose("check_scheme:Plant", true);
+    take.apply(&mut c).unwrap();
+    set(&mut c, false);
+    drop(c);
+    let (n, _) = follow(openecraft_core::fsys::native(), &mut o, &copy, GENERAL).unwrap();
+    assert_eq!(n, 1);
+    let changes = &o.prj.check_settings.agent_changes;
+    assert!(changes.iter().any(|c| c.name.starts_with("safety") && c.after == "off" && c.safety && c.by == "library files"), "{changes:?}");
     drop(o);
     let _ = std::fs::remove_dir_all(dir);
 }

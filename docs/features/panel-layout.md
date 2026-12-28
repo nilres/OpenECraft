@@ -62,7 +62,7 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   spares) and snapped onto rails; rotate, delete.
 - **Handle and mounting point.** An item dragged alone or placed is held by one of its
   points, the *handle* (red): the edges and the middle of the rail clip of a device, the
-  corners, edge middles and middle of its back, or the drill holes of its part. `A` takes the next
+  corners, edge middles and middle of its back, or the drill holes and handles of its part. `A` takes the next
   one (*Settings › Keys and gestures*). The mounting points in reach (blue) are marked: the ends and
   the middle of a rail, the points of a face, a mounting plate or the front of an item, drill holes.
   Dropped on one, the item is mounted there; what is mounted on it moves along. This works in the
@@ -1346,8 +1346,23 @@ loop, what it is for (wires, cables, tubes or any) and the classes it admits. Th
 `add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` and `list_door_crossings`
 write and list them, and the check *Door crossings* reports one that reaches beyond its leaf,
 overlaps another one or whose leaf is gone. When the leaves of the door change, a crossing
-keeps its hinge. So far they are only stored and checked: wires,
-cables and tubes still cross the hinge as without them (roadmap 2.27).
+keeps its hinge. What goes to a device on the door runs along the door to the
+crossing of its leaf that is meant for its kind or class, otherwise to one open to all; of
+several to the nearest. It crosses there as near to its device as the width allows, and the
+length set for the loop counts in the length of the wire (0: as without a crossing). Where no
+crossing admits it, it crosses as on a door without crossings. A route led by hand on the door
+crosses at the height of its last point there. The crossings of hoses count in their
+calculated length; the way of a hose in 3D does not follow them yet (roadmap 2.27).
+
+A routing rule can name a crossing like a cable duct: *through* it or *not through* it, for one
+wire, a potential, a class, all cables or all wires. It chooses among the crossings of the leaf
+that admit the wire or cable: of several in one rule the one meant for it or the nearest is
+taken, and a higher rule wins. Where a rule avoids every crossing, the wire crosses as on a door
+without crossings. The cores of a cable follow the rules of their cable, and a route led by hand
+on the door crosses where it is laid. The check *Routing rules* names a step that could not be
+followed. The front view of the door shows each crossing as a hatched area at the hinge with its
+name, dashed because it lies on the inside; the 3D view, printed pages and 3D model views with doors
+show it too. Exported 3D models (STEP, IFC and others) leave the crossings out.
 
 The wires of a cabinet with cable ducts on its mounting plate run through the ducts
 (layout setting *Route wires in 3D* routes them like cables instead). In a cabinet
@@ -1590,7 +1605,8 @@ point is lifted off it) or `duct` and `side`, `add_control_point` also `before` 
 changes a stretch, `follow_route` lays a route beside its `leader`, all its way or `from` and
 `to` a point (its own control points before and after stay), and without any of them stops it. `show_route` tells how one route runs, corner by corner, with the faces and cable
 ducts its points can lie on; `lay_route` lays it through a list of `points` in one step,
-with `followers` beside it, on the control point grid unless `exact`. Each of these
+with `followers` beside it, on the control point grid unless `exact`; `auto` at a point and `auto_end` let the automatic
+routing lay the stretch to it and the one to the end, as *Route by hand* does. Each of these
 commands answers with the `route` that came out: its length and way, `missed_points`,
 `automatic_stretches`, `in_front` (points on a face where a device stands: the route
 passes in front of it) and the `problem`. `list_routing` with `by_hand` lists only the

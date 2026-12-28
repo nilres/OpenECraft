@@ -56,7 +56,7 @@ fn collect_referenced_files(s: &mut Session, a: &Args) -> Result<Value, String> 
     // A file that cannot be read is named and keeps its link; the others are taken.
     let (mut contents, mut failed) = (Vec::new(), Vec::new());
     for f in chosen {
-        match files::read(f) {
+        match files::read(f, u64::MAX) {
             Ok(d) => contents.push(json!({ "link": f.link, "name": d.name, "data": d.data.as_str() })),
             Err(e) => failed.push(json!({ "link": f.link, "path": f.path, "error": e })),
         }

@@ -5,11 +5,14 @@
 
 use super::navigator::free_entry;
 use super::pane_views::{self, PaneViews};
+use super::remote_ui::kept;
 use super::*;
 use crate::editor::PlacePayload;
 use openecraft_api::Plugins;
+use openecraft_core::collab::ReadOnly;
 use openecraft_core::forms::{ReportRoot, ViewDef};
 use openecraft_view::{PlcPoint, ViewParams};
+use std::sync::Arc;
 
 /// The cards with their channels, in their order.
 type Cards = Vec<(String, Vec<PlcPoint>)>;
@@ -78,7 +81,8 @@ impl PlcPane {
 
     /// The cards, each open with its channels: a click on a placed one leads to it, a free one is
     /// dragged into the page or placed by a click.
-    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session) -> PlacesOut {
+    /// `sections`: what working sections keep off the project, with the reason.
+    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, sections: &[Arc<ReadOnly>]) -> PlacesOut {
         let mut out = PlacesOut::default();
         self.shown = true;
         if !self.is_current(session) {
@@ -95,6 +99,8 @@ impl PlcPane {
                 pane_views::headed(ui, n, heading, |ui| {
                     for (card, points) in cards {
                         openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(card_title(card, points)).monospace()), ("plc_card", card), |ui| {
+                            kept_device(ui, sections, card);
+                            let shut = kept(sections, |l| l.symbols(card));
                             for point in points {
                                 match point {
                                     PlcPoint::Placed(p) => {
@@ -104,7 +110,7 @@ impl PlcPane {
                                     }
                                     PlcPoint::Free(u) => {
                                         let payload = PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
-                                        if free_entry(ui, ("plc_free", &u.tag, &u.label), payload.clone(), point.title()) {
+                                        if free_entry(ui, ("plc_free", &u.tag, &u.label), payload.clone(), point.title(), shut) {
                                             out.place = Some(payload);
                                         }
                                     }
@@ -116,6 +122,13 @@ impl PlcPane {
             }
         });
         out
+    }
+}
+
+/// Why the device `tag` of a navigator is read only, on top of what it lists.
+pub(super) fn kept_device(ui: &mut egui::Ui, sections: &[Arc<ReadOnly>], tag: &str) {
+    if let Some(why) = kept(sections, |l| l.device(tag).or_else(|| l.symbols(tag))) {
+        ui.label(RichText::new("🔒").color(crate::style::lock())).on_hover_text(why);
     }
 }
 

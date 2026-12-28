@@ -15,6 +15,7 @@ A page type key is lower case letters, digits and _: {}	页类型的键由小写
 A page type that connects automatically must be analysed	自动连接的页类型必须被分析
 A pipe run keeps its corners: remove it and add it anew	管道走线的角点不可更改：请将其删除后重新添加
 A report definition named {} exists already	已存在名为 {} 的报表定义
+A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	布线规则需要一个要经过或避开的线槽、布线路径或柜门过线处
 A segment cannot be moved below itself	规划段不能移动到其自身下方
 A segment needs two different nodes	布线段需要两个不同的节点
 A standard cannot hold {} yet: only {}	标准目前还不能包含 {}：仅限 {}
@@ -74,6 +75,7 @@ Also properties without a value	包括没有值的属性
 Also remove entries the project no longer uses	同时移除项目不再使用的条目
 Also renumber terminal strips, plugs and PLC cards	同时重新编号端子排、插头和 PLC 卡件
 Also renumber wires with a fixed number	同时为具有固定编号的导线重新编号
+Also send every item the master library does not have	同时发送主库中没有的所有条目
 Also the items of layers that are not printed	也包括不打印图层的对象
 Also what inactive project options switch off; these hits name their option	也包括未激活的项目选项所关闭的内容；这些结果会注明其选项
 Altitude of the site in m	安装地点海拔，单位 m
@@ -525,6 +527,8 @@ Identifier, e.g. A1 or CAB1	标识符，例如 A1 或 CAB1
 Ids of interruption points	中断点的 ID
 Ids of page items	页元素的 ID
 Ids of symbols and connection symbols (default: all symbols of the page)	符号和连接符号的 id（默认：页面上的所有符号）
+Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	按顺序经过的线槽和布线路径以及要使用的柜门过线处的 ID，以逗号分隔
+Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	要避开的线槽、布线路径和柜门过线处的 ID，以逗号分隔
 Ids of the kept content (default: all of it)	保留内容的 id（默认：全部）
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	灯具阵列须达到的工作面照度，单位 lx；不给出时：房间所要求的值
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	一年中日光小时的一半所达到的室外照度，单位 lx；0：未知
@@ -686,7 +690,7 @@ Lists the simulation scenarios of the project with their steps	列出项目的�
 Lists the source and target languages of the project texts with the number of untranslated lines	列出项目文本的源语言和目标语言以及未翻译的行数
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	列出结构标识符管理：页的方面、已定义和已使用的标识符、工作区
 Lists the subprojects taken out of the project, or the project it was taken from	列出从项目中移出的子项目，或其来源项目
-Lists the symbols that can be placed, with their connection points relative to the insertion point	列出可放置的符号及其相对于插入点的连接点
+Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	列出可放置的符号及其相对于插入点的连接点；已停用的符号仅在查询为其键或名称时列出
 Lists the terminal strips with their number of terminals and length on the rail	列出端子排及其端子数量和在导轨上的长度
 Lists the terminations chosen for wire ends and the kinds there are	列出为导线端头选择的端接方式及可用类型
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	列出标题栏（内置和项目自有）及其元素、项目默认标题栏和占位符
@@ -816,6 +820,7 @@ Name of the work area	工作区名称
 Name or id; the tag for places	名称或 ID；放置则为标识符
 Name placed by hand: X offset from the insertion point in mm	手动放置的名称：相对于插入点的 X 偏移（mm）
 Name placed by hand: Y offset from the insertion point in mm	手动放置的名称：相对于插入点的 Y 偏移（mm）
+Name the folder to send to: the project has no master library (set_library_master)	请指定要发送到的文件夹：项目没有主库 (set_library_master)
 Name, e.g. light blue	名称，例如 浅蓝色
 Name, e.g. the location +M1	名称，例如位置 +M1
 Name, parameters, formulas and page conditions of a project template	项目模板的名称、参数、公式和页条件
@@ -837,6 +842,7 @@ No air-termination rod {} on building {}	建筑物 {1} 上没有接闪杆 {0}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	没有名为 {} 的内置检查：该设置适用于同名插件的检查 (list_checks)
 No built-in page type {}	没有内置页类型 {}
 No bus system {}	没有总线系统 {}
+No cable duct, routing path or door crossing {}	没有线槽、布线路径或柜门过线处 {}
 No comparison scheme {}	没有比较方案 {}
 No connection class {}	没有连接类别 {}
 No connection point {} on this page	此页上没有连接点 {}
@@ -929,6 +935,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	仅针对此类库项（如 plot_frame）：只写 general 则仅用 General，留空则恢复使用项目的列表
 Only lines without a translation into this language	仅限未翻译为此语言的行
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
+Only list what would be sent (default true); false sends it	仅列出将发送的内容（默认 true）；false 表示发送
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	只有测量仪表、通用功能和采用之前的电位的功能可以声明连接点对
 Only schematic, overview and graphics pages keep a grid size	只有原理图页、概览页和图形页保留栅格大小
 Only shows the package, no job is recorded	仅显示包，不记录作业
@@ -942,6 +949,7 @@ Only the pages of this work area (list_structure)	仅限此工作区的页 (list
 Only the settings that come from this level: default, company, workstation, user or project	仅来自此级别的设置：default、company、workstation、user 或 project
 Only the symbols of this device or the cable definitions of this cable (its tag)	仅此设备的符号或此电缆的电缆定义（其标识）
 Only these identifying letters (separated by commas, e.g. K,Q)	仅限这些标识字母（以逗号分隔，例如 K,Q）
+Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	仅这些条目，格式为 <kind>:<key>，以逗号分隔（回答中列出的名称）。标记为 uncertain 的条目仅在此处指定时才发送：历史未显示其状态是由主库中的状态生成的，发送会为所有人覆盖该状态
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	仅限这些类型，以逗号分隔：page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	仅限这些类型，以逗号分隔：page, function_text, text, description
 Only these objects (ids of page items)	仅这些对象（页元素的 ID）
@@ -1230,6 +1238,7 @@ Segments not to use, comma separated	不得使用的布线段，以逗号分隔
 Segments of the scheme: {}	方案的分段：{}
 Selective up to this short-circuit current in kA (0: not given)	在此短路电流（kA）以下具有选择性（0：未给定）
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	按部件编号查询制造商表中设备对的选择性和后备保护；添加、替换或删除条目
+Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	将项目的库条目连同其修订发送到主库（另一个项目文件夹或库文件夹），撤销操作无法收回：除非 dry_run 为 false，否则仅列出将发送的内容。发送项目中较新的条目，新条目仅在指定名称或使用 new 时发送。主库中较新、两侧均已更改或在一侧已删除的条目不会写入，而是连同其情况和两个日期一起列出 (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project)：请先同步 (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	将符号、文本、图片和形状置于同类其他对象之后
 Separator: semicolon, comma or tab	分隔符：semicolon, comma 或 tab
 Sequences of commands kept in the project, each a command of its own	保存在项目中的命令序列，每个都是一个命令
@@ -1472,6 +1481,7 @@ The plugin program failed: {}	插件程序失败：{}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	其中心线的点在房间平面图中的位置（x、z，单位 mm），从起点到出口；不给出：从房间中央到其门
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	电位穿过极（1 到 2、3 到 4、N 到 N'）：其后的导线采用其颜色和截面积；未指定时按功能模板
 The program as Structured Text	结构化文本形式的程序
+The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	要发送到的项目文件夹（或其清单）或库文件夹；默认：项目的主库 (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	项目没有检查方案 {}，也无法作为文件读取：{}
 The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码
 The project has no library item {} of the kind {}	项目没有库项 {}（类型 {}）
@@ -1487,6 +1497,7 @@ The scheme names columns the report does not have: {}	方案指定了报表中�
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	按顺序排列的分段：带有键 key（分段 points 会与条目的连接点比较）、显示名称 name（默认：该键的随附分段的名称）和新编号步长 step（默认 1）的对象
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窗玻璃上污垢留下的日光占比，大于 0 至 1（默认 0.9）
 The share of the wire's length must be from 0 to 1	导线长度比例必须在 0 到 1 之间
+The standard of the project whose items are sent, to its own master library; default: general	要发送其条目的项目标准，发送到该标准自己的主库；默认：general
 The standard to copy it from (default: the one it resolves from)	从哪个标准复制（默认：其解析来源的标准）
 The standard to copy it into	复制到哪个标准
 The standard to remove it from	从哪个标准移除
@@ -1735,6 +1746,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} and {} are needed together	{} 和 {} 需要同时指定
 {} cannot be bayed to itself	{} 不能与自身并柜
 {} cannot be mounted on the {}	{} 无法安装在 {} 上
+{} cannot be sent ({}): the state of the master library is never overwritten. Synchronize first (sync_library)	无法发送 {} ({})：主库的状态不会被覆盖。请先同步 (sync_library)
 {} cannot be translated: only the values of text properties can	{} 无法翻译：只有文本属性的值可以翻译
 {} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} 不能取区域的值：只有没有格式且允许按对象设值的设备、功能、端子和 PLC 连接点属性可以
 {} exists already: pass merge to make both one identifier	{} 已存在：指定 merge 可将两者合并为一个标识符
@@ -1750,6 +1762,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} is ambiguous: use #id:pin	{} 不明确：请使用 #id:pin
 {} is an enclosure already	{} 已经是机柜
 {} is no EPLAN variant of part {} and no symbol of the project	{} 既不是部件 {} 的 EPLAN 变体，也不是项目符号
+{} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} 不是与主库不同的库条目（名称为 <kind>:<key>，如试运行所列）
 {} is not a connection point (TAG:PIN)	{} 不是连接点 (TAG:PIN)
 {} is not a language of the project	{} 不是项目语言
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} 不是 check 显示的消息代码（例如 wires.3f9a1c）
@@ -1771,4 +1784,3 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {}: part {} is discontinued	{}：部件 {} 已停产
 {}: part {} is discontinued, successor {}	{}：部件 {} 已停产，后续产品 {}
 {}: the program to run is missing	{}：缺少要运行的程序
-{}: {} is too large	{}：{} 过大

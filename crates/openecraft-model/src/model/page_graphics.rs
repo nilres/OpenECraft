@@ -17,6 +17,7 @@ use super::{Dimension, ImageItem, Page, RefDrawing, Shape};
 use serde::{Deserialize, Serialize};
 use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, OnceLock, RwLock};
 
 /// The drawn fields of a page, for reading.
@@ -251,6 +252,8 @@ pub struct DiskCell {
     /// a save loads the cell before it writes the file over ([`DiskCell::load`]), so a read on
     /// another thread gets the file as it was, never the one written after.
     reading: std::sync::Mutex<()>,
+    /// A read that kept nothing found another file than the one of the stamp ([`DiskCell::reread`]).
+    reread: AtomicBool,
 }
 
 /// The source that reads the file of a [`DiskCell`] and the hash of the file when the cell was
@@ -269,7 +272,7 @@ impl std::fmt::Debug for DiskCell {
 impl DiskCell {
     /// The cell of a page put on disk, not loaded ([`GraphicsSource::register`]).
     fn new(source: Arc<dyn GraphicsSource>, page: u64, hash: String, summary: Summary) -> Arc<DiskCell> {
-        let cell = Arc::new(DiskCell { bound: RwLock::new(Bound { source: source.clone(), hash }), page, summary, state: OnceLock::new(), reading: std::sync::Mutex::new(()) });
+        let cell = Arc::new(DiskCell { bound: RwLock::new(Bound { source: source.clone(), hash }), page, summary, state: OnceLock::new(), reading: std::sync::Mutex::new(()), reread: AtomicBool::new(false) });
         source.register(cell)
     }
 
@@ -321,7 +324,7 @@ impl DiskCell {
             drop(reading);
             return f(state.as_ref().map(|(drawing, _)| drawing).map_err(String::as_str));
         }
-        match self.read_file() {
+        match self.read_unkept() {
             Ok((drawing, _)) => {
                 drop(reading);
                 f(Ok(&drawing))
@@ -339,8 +342,23 @@ impl DiskCell {
         let _reading = self.reading.lock().unwrap_or_else(|e| e.into_inner());
         match self.state.get() {
             Some(state) => state.clone(),
-            None => self.read_file(),
+            None => self.read_unkept(),
         }
+    }
+
+    /// [`DiskCell::read_file`] for a reader that keeps nothing: notes when the file is not that of the stamp.
+    fn read_unkept(&self) -> Result<(Drawing, String), String> {
+        let read = self.read_file()?;
+        if read.1 != self.stamp() {
+            self.reread.store(true, Ordering::SeqCst);
+        }
+        Ok(read)
+    }
+
+    /// Something read a drawing from a file changed since the cell was made and did not keep it: what it made of
+    /// the drawing is not of the file [`DiskCell::file_hash`] names.
+    pub fn reread(&self) -> bool {
+        self.reread.load(Ordering::SeqCst)
     }
 
     fn read_file(&self) -> Result<(Drawing, String), String> {
@@ -539,6 +557,16 @@ impl<'a> PageGraphicsMut<'a> {
     /// Replaces every drawn field with a copy of those of `from`.
     pub fn assign(self, from: PageGraphics<'_>) {
         self.pg.set_fields(from.to_drawing());
+    }
+}
+
+impl super::Project {
+    /// The files the drawings on disk are read from, those of the inactive model options and the revisions too:
+    /// another list after a run that read one from a file changed since the open, kept or not ([`DiskCell::reread`]),
+    /// or that could not read one.
+    pub fn drawing_files(&self) -> Vec<Option<(String, bool, bool)>> {
+        let revisions = self.revisions.iter().flat_map(|r| r.pages.0.iter());
+        self.whole_pages().chain(revisions).map(|page| page.graphics_on_disk().map(|cell| (cell.file_hash(), cell.reread(), cell.failed().is_some()))).collect()
     }
 }
 
@@ -844,6 +872,17 @@ impl Page {
     /// Whether two pages hold the drawing of the same graphics file, known without loading.
     pub fn same_drawing_on_disk(&self, other: &Page) -> bool {
         matches!((self.disk.as_deref(), other.disk.as_deref()), (Some(a), Some(b)) if a.same_file(b) && a.failed().is_none() && b.failed().is_none())
+    }
+
+    /// Whether one of the pages can stand for the other: the same, also in what `==` leaves out (the devices
+    /// and cables the holders are bound to, and where the drawing is).
+    pub(crate) fn interchangeable(&self, other: &Page) -> bool {
+        let same_place = match (self.disk.as_deref(), other.disk.as_deref()) {
+            (None, None) => true,
+            (Some(a), Some(b)) => std::ptr::eq(a, b),
+            _ => false,
+        };
+        same_place && self.same_refs(other) && super::shared_list::same(self, other)
     }
 
     /// The same drawing: by the cell when both are the same file, else by content (the edits of

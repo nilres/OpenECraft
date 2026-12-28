@@ -116,6 +116,19 @@ impl Line {
         }
     }
 
+    /// [`Line::encode`] without the content of embedded files, and whether the line has any: such a line is large, and as
+    /// their content is text, which always reads back, [`Line::to_json`] does not fail for one that passed here.
+    pub fn encode_beside_files(&self) -> Result<(String, bool), String> {
+        let files = std::rc::Rc::new(std::cell::Cell::new(false));
+        let seen = files.clone();
+        let left_out = move |d: &crate::model::document::Document| {
+            seen.set(seen.get() || !d.data.is_empty());
+            Some(String::new())
+        };
+        let json = crate::model::document::with_writer(Box::new(left_out), || self.encode())?;
+        Ok((json, files.get()))
+    }
+
     /// The line naming `author` as who made it.
     pub fn by(mut self, author: &str) -> Line {
         self.author = author.to_string();

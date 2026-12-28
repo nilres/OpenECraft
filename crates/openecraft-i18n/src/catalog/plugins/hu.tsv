@@ -15,6 +15,7 @@ A page type key is lower case letters, digits and _: {}	Az oldaltípus kulcsa ki
 A page type that connects automatically must be analysed	Az automatikusan kapcsoló oldaltípust ki kell értékelni
 A pipe run keeps its corners: remove it and add it anew	A csővezeték-nyomvonal megtartja sarkait: távolítsa el, és adja hozzá újra
 A report definition named {} exists already	Már létezik {} nevű kimutatásdefiníció
+A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	A nyomvonalvezetési szabályhoz kell egy kábelcsatorna, fektetési út vagy ajtóátvezetés, amelyen áthalad vagy amelyet elkerül
 A segment cannot be moved below itself	Egy szegmens nem helyezhető át önmaga alá
 A segment needs two different nodes	A szakaszhoz két különböző csomópont szükséges
 A standard cannot hold {} yet: only {}	Egy szabvány még nem tartalmazhat {} elemet: csak {}
@@ -77,6 +78,7 @@ Also properties without a value	Az érték nélküli tulajdonságok is
 Also remove entries the project no longer uses	A projekt által már nem használt bejegyzések eltávolítása is
 Also renumber terminal strips, plugs and PLC cards	A sorkapocslécek, csatlakozódugók és PLC-kártyák újraszámozása is
 Also renumber wires with a fixed number	A rögzített számú vezetékek újraszámozása is
+Also send every item the master library does not have	Minden olyan elem küldése is, amely a törzskönyvtárban nincs meg
 Also the items of layers that are not printed	A nem nyomtatott rétegek elemei is
 Also what inactive project options switch off; these hits name their option	Az is, amit az inaktív projektopciók kikapcsolnak; ezek a találatok megnevezik az opciójukat
 Altitude of the site in m	A telepítési hely tengerszint feletti magassága m-ben
@@ -460,6 +462,7 @@ Give the latitude and the longitude together	Adja meg együtt a szélességet é
 Give the latitude and the longitude: the reference point of the plot has none	Adja meg a szélességet és a hosszúságot: a telek vonatkoztatási pontjának nincs
 Give the month and the day together	Adja meg együtt a hónapot és a napot
 Give the name and the text of the file, or remove	Adja meg a fájl nevét és szövegét, vagy remove
+Give the segments or the scheme of a plugin, not both	Adja meg a szegmenseket vagy egy bővítmény sémáját, ne mindkettőt
 Give the text of a weather file (epw), synthetic or remove	Adja meg egy időjárási fájl szövegét (epw), synthetic vagy remove
 Give the window (id) or the room	Adja meg az ablakot (id) vagy a helyiséget
 Give x and y or a symbol	Adja meg x-et és y-t vagy egy szimbólumot
@@ -529,6 +532,8 @@ Identifier, e.g. A1 or CAB1	Azonosító, pl. A1 vagy CAB1
 Ids of interruption points	Megszakítási pontok azonosítói
 Ids of page items	Oldalelemek azonosítói
 Ids of symbols and connection symbols (default: all symbols of the page)	Szimbólumok és kapcsolati szimbólumok azonosítói (alapértelmezés: a lap minden szimbóluma)
+Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	Azoknak a kábelcsatornáknak és fektetési utaknak az azonosítói, amelyeken sorban áthalad, és a használandó ajtóátvezetéseké, vesszővel elválasztva
+Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	Az elkerülendő kábelcsatornák, fektetési utak és ajtóátvezetések azonosítói, vesszővel elválasztva
 Ids of the kept content (default: all of it)	A megőrzött tartalom azonosítói (alapértelmezés: az összes)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	A mezőnek elérendő megvilágítás a munkasíkon lx-ben; megadás nélkül: amit a helyiség előír
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	A kinti megvilágítás, amelyet egy év nappali óráinak fele elér, lx-ben; 0: nem ismert
@@ -696,7 +701,7 @@ Lists the simulation scenarios of the project with their steps	Felsorolja a proj
 Lists the source and target languages of the project texts with the number of untranslated lines	Felsorolja a projektszövegek forrás- és célnyelveit a le nem fordított sorok számával
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Felsorolja a struktúrakezelés adatait: az oldalak aspektusai, definiált és használt azonosítók, munkaterületek
 Lists the subprojects taken out of the project, or the project it was taken from	Felsorolja a projektből kiemelt alprojekteket, vagy azt a projektet, amelyből kiemelték
-Lists the symbols that can be placed, with their connection points relative to the insertion point	Felsorolja az elhelyezhető szimbólumokat a beszúrási ponthoz viszonyított csatlakozási pontjaikkal
+Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Felsorolja az elhelyezésre felkínált szimbólumokat a beszúrási ponthoz viszonyított csatlakozási pontjaikkal; a kivontat csak akkor, ha a keresés a kulcsa vagy a neve
 Lists the terminal strips with their number of terminals and length on the rail	Felsorolja a sorkapocsléceket a sorkapcsok számával és a sínen elfoglalt hosszal
 Lists the terminations chosen for wire ends and the kinds there are	Felsorolja a vezetékvégekhez választott lezárásokat és a meglévő fajtákat
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Felsorolja a szövegmezőket (beépített és a projekt saját) elemeikkel, a projekt alapértelmezését és a helyőrzőket
@@ -795,6 +800,7 @@ Name both the building and the roof, or neither for a freestanding PV array	Adja
 Name in the list of templates	Név a sablonok listájában
 Name of a revision or checkpoint of the project to compare with instead	A projekt egy revíziójának vagy ellenőrzőpontjának neve, amellyel helyette össze kell hasonlítani
 Name of a scenario of the project to play	A projekt lejátszandó forgatókönyvének neve
+Name of a scheme a plugin offers for the kind (offered of list_numbering_schemes), copied into the project in place of segments	Egy bővítmény által a fajtához kínált séma neve (list_numbering_schemes: offered), a segments helyett ez másolódik a projektbe
 Name of the assembly	A szerelvény neve
 Name of the bar, e.g. L1 -Q1	A sín neve, pl. L1 -Q1
 Name of the block	A blokk neve
@@ -827,6 +833,7 @@ Name of the work area	A munkaterület neve
 Name or id; the tag for places	Név vagy azonosító; elhelyezéseknél az azonosító
 Name placed by hand: X offset from the insertion point in mm	Kézzel elhelyezett név: X eltolás a beszúrási ponttól mm-ben
 Name placed by hand: Y offset from the insertion point in mm	Kézzel elhelyezett név: Y eltolás a beszúrási ponttól mm-ben
+Name the folder to send to: the project has no master library (set_library_master)	Adja meg a mappát, ahová küldeni kell: a projektnek nincs törzskönyvtára (set_library_master)
 Name, e.g. light blue	Név, pl. világoskék
 Name, e.g. the location +M1	Név, pl. a +M1 szerelési hely
 Name, parameters, formulas and page conditions of a project template	Egy projektsablon neve, paraméterei, képletei és oldalfeltételei
@@ -848,6 +855,7 @@ No air-termination rod {} on building {}	Nincs {} felfogórúd a(z) {} épülete
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Nincs {} nevű beépített ellenőrzés: a beállítás egy ilyen nevű bővítmény ellenőrzésére vonatkozik (list_checks)
 No built-in page type {}	Nincs {} beépített oldaltípus
 No bus system {}	Nincs {} buszrendszer
+No cable duct, routing path or door crossing {}	Nincs {} kábelcsatorna, fektetési út vagy ajtóátvezetés
 No checkpoint {}	Nincs ellenőrzőpont: {}
 No comparison scheme {}	Nincs ilyen összehasonlítási séma: {}
 No connection class {}	Nincs {} összeköttetési osztály
@@ -873,6 +881,7 @@ No page template named {}	Nincs {} nevű oldalsablon
 No page type {}	Nincs {} oldaltípus
 No panel item with id {}	Nincs {} azonosítójú elrendezési elem
 No plot frame named {}	Nincs {} nevű rajzkeret
+No plugin offers a numbering scheme {} for the kind {}	Egyetlen bővítmény sem kínál {} számozási sémát a(z) {} fajtához
 No potential definition {}	Nincs {} potenciáldefiníció
 No project function definition {}	Nincs ilyen projektfunkció-definíció: {}
 No reference drawing {}	Nincs {} referenciarajz
@@ -941,6 +950,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Csak ehhez a könyvtárelem-fajtához (pl. plot_frame): egyedül a general csak a General-t adja neki, az üres sorrend visszaviszi a projekt listájához
 Only lines without a translation into this language	Csak az erre a nyelvre le nem fordított sorok
 Only list the new tags, change nothing	Csak az új azonosítók listázása, semmi nem módosul
+Only list what would be sent (default true); false sends it	Csak listázza, mi kerülne elküldésre (alapértelmezés true); a false elküldi
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Csak a mérőműszerek, az általános funkciók és a potenciált továbbadó funkciók adhatnak meg csatlakozási pontpárokat
 Only schematic, overview and graphics pages keep a grid size	Csak a kapcsolási rajz-, áttekintő és grafikus oldalak tartanak meg rácsméretet
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
@@ -954,6 +964,7 @@ Only the pages of this work area (list_structure)	Csak ennek a munkaterületnek 
 Only the settings that come from this level: default, company, workstation, user or project	Csak az erről a szintről származó beállítások: default, company, workstation, user vagy project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Csak ennek az eszköznek a szimbólumai vagy ennek a kábelnek a kábeldefiníciói (a jelölése)
 Only these identifying letters (separated by commas, e.g. K,Q)	Csak ezek a kódbetűk (vesszővel elválasztva, pl. K,Q)
+Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Csak ezek az elemek, <kind>:<key> alakban, vesszővel elválasztva (a válaszban felsorolt nevek). Az uncertain jelölésű elem csak akkor kerül elküldésre, ha itt szerepel: az előzmények nem mutatják, hogy az állapota a törzskönyvtárban lévőből készült, amelyet a küldés mindenkinél felülír
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Csak ezek a típusok, vesszővel elválasztva: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Csak ezek a típusok, vesszővel elválasztva: page, function_text, text, description
 Only these objects (ids of page items)	Csak ezek az objektumok (oldalelemek azonosítói)
@@ -1246,6 +1257,7 @@ Segments not to use, comma separated	Kerülendő szakaszok, vesszővel elválasz
 Segments of the scheme: {}	A séma szegmensei: {}
 Selective up to this short-circuit current in kA (0: not given)	Szelektív eddig a zárlati áramig, kA-ban (0: nincs megadva)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Készülékpárok szelektivitása és tartalékvédelme a gyártói táblázatokból, cikkszám szerint; bejegyzést ad hozzá, cserél le vagy távolít el
+Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	A projekt könyvtárelemeit revízióikkal együtt egy törzskönyvtárba (másik projektmappába vagy könyvtármappába) küldi, amit a visszavonás nem von vissza: felsorolja, mi kerülne elküldésre, hacsak a dry_run nem false. A projektben újabb elemeket küldi el, az újat csak megnevezve vagy a new megadásával. A törzskönyvtárban újabb, mindkét oldalon módosított vagy az egyik oldalon eltávolított elemet soha nem írja, hanem az esetével és mindkét dátummal felsorolja (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): előbb szinkronizáljon (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	A szimbólumokat, szövegeket, képeket és alakzatokat a többi azonos fajtájú mögé küldi
 Separator: semicolon, comma or tab	Elválasztó: semicolon, comma vagy tab
 Sequences of commands kept in the project, each a command of its own	A projektben tárolt parancssorozatok, mindegyik önálló parancs
@@ -1491,6 +1503,7 @@ The plugin program failed: {}	A bővítményprogram futása sikertelen: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Középvonalának pontjai a helyiség alaprajzán (x, z mm-ben), a kezdettől a kijáratig; megadás nélkül: a helyiség közepétől az ajtajáig
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	A potenciál átmegy a pólusokon (1-ből 2, 3-ból 4, N-ből N'): az utánuk lévő vezetékek megkapják a színét és keresztmetszetét; megadás nélkül a funkciósablon szerint
 The program as Structured Text	A program strukturált szövegként
+The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	A projektmappa (vagy a manifesztje) vagy könyvtármappa, ahová küldeni kell; alapértelmezés: a projekt törzskönyvtára (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	A projektnek nincs {} ellenőrzési sémája, és fájlként sem olvasható: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	A projektnek nincsenek betűkódjai: válasszon sémát, vagy adja meg az osztályok kódjait
 The project has no library item {} of the kind {}	A projektben nincs {} könyvtárelem a(z) {} fajtából
@@ -1508,6 +1521,7 @@ The scheme names columns the report does not have: {}	A séma olyan oszlopokat n
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	A szegmensek sorrendben: objektumok key kulccsal (a points szegmenst az elem csatlakozási pontjaival veti össze), megjelenített name névvel (alapértelmezés: az adott kulcsú szállított szegmensé) és az új számok step lépésközével (alapértelmezés: 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	A nappali fény hányada, amelyet a szennyeződés az ablakok üvegén meghagy, 0 fölött 1-ig (alapérték 0,9)
 The share of the wire's length must be from 0 to 1	A vezeték hosszarányának 0 és 1 között kell lennie
+The standard of the project whose items are sent, to its own master library; default: general	A projekt azon szabványa, amelynek elemeit elküldi, a saját törzskönyvtárába; alapértelmezés: general
 The standard to copy it from (default: the one it resolves from)	A szabvány, ahonnan másol (alapértelmezés: amelyből feloldódik)
 The standard to copy it into	A szabvány, ahová másol
 The standard to remove it from	A szabvány, ahonnan eltávolítja
@@ -1756,12 +1770,14 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} and {} are needed together	{} és {} csak együtt adható meg
 {} cannot be bayed to itself	{} nem sorolható önmagához
 {} cannot be mounted on the {}	{0} nem szerelhető erre: {1}
+{} cannot be sent ({}): the state of the master library is never overwritten. Synchronize first (sync_library)	{} nem küldhető el ({}): a törzskönyvtár állapota soha nem íródik felül. Előbb szinkronizáljon (sync_library)
 {} cannot be translated: only the values of text properties can	{} nem fordítható: csak szöveges tulajdonságok értékei fordíthatók
 {} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} nem kaphatja meg egy tartomány értékét: erre csak a formátum nélküli, objektumonkénti értéket engedő készülék-, funkció-, sorkapocs- és PLC-csatlakozópont-tulajdonságok képesek
 {} exists already: pass merge to make both one identifier	A(z) {} már létezik: adja meg a merge paramétert a kettő egyesítéséhez
 {} has no enclosure bayed to its right side	{} jobb oldalához nincs szekrény sorolva
 {} has no enclosure system; give one	{} nem rendelkezik szekrényrendszerrel; adjon meg egyet
 {} has no mounting plane {}	{} nem tartalmaz {} szerelősíkot
+{} has no price in {}	{}: nincs ár ebben: {}
 {} has no window to the sky	A(z) {} nem rendelkezik égre néző ablakkal
 {} is a built-in frame; give the frame a new name	{} beépített keret; adjon a keretnek új nevet
 {} is a built-in title block; give the title block a new name	{} beépített szövegmező; adjon új nevet a szövegmezőnek
@@ -1771,6 +1787,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is ambiguous: use #id:pin	{} nem egyértelmű: használja a #id:pin formát
 {} is an enclosure already	A(z) {} már szekrény
 {} is no EPLAN variant of part {} and no symbol of the project	{} nem EPLAN-változata a(z) {} alkatrésznek, és nem is a projekt szimbóluma
+{} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} nem olyan könyvtárelem, amely eltér a törzskönyvtártól (a nevek <kind>:<key> alakúak, ahogy a próbafutás felsorolja)
 {} is not a connection point (TAG:PIN)	{} nem csatlakozási pont (AZONOSÍTÓ:TŰ)
 {} is not a language of the project	{} nem a projekt nyelve
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	A(z) {} nem a check által mutatott üzenetkód (pl. wires.3f9a1c)
@@ -1792,4 +1809,3 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {}: part {} is discontinued	{}: a(z) {} alkatrész megszűnt
 {}: part {} is discontinued, successor {}	{}: a(z) {} alkatrész megszűnt, utódja: {}
 {}: the program to run is missing	{}: hiányzik a futtatandó program
-{}: {} is too large	{}: a(z) {} túl nagy

@@ -1,0 +1,1 @@
+- **A library sync keeps what the project went back to:** *Synchronize library* and `sync_library` no longer replace an item on their own when the project took it back from the source (an undone sync), or when the histories do not show that the source's state was made from the project's. Such an item is taken only when you choose or name it (#2018).

@@ -11,6 +11,14 @@ impl App {
         if let Some((name, filter, text)) = out.export {
             self.export(ctx, name, filter, text);
         }
+        if let Some(a) = out.later {
+            let key = if matches!(a, Action::ExportAml) { "plc_aml" } else { "plc_variables" };
+            self.when_analysed(ctx, key, Vec::new(), move |app, ctx| {
+                let mut out = PlcOut::default();
+                plc_action(&mut app.session, &app.plugins, &mut app.plc_ui, a, &mut out);
+                app.plc_asked(ctx, out);
+            });
+        }
         if let Some(purpose) = out.open {
             self.io.open(ctx, purpose);
         }
@@ -28,8 +36,10 @@ impl App {
             _ => match openecraft_core::devdesc::import(text, crate::io::short_name(name)) {
                 Ok(list) => {
                     let n = list.len();
-                    plc_step(&mut self.session, "import_plc_descriptions", |hw, _| _ = hw.add_descriptions(list));
-                    self.notify(ctx, tr_fmt!("{} device descriptions imported", n));
+                    match plc_step(&mut self.session, "import_plc_descriptions", |hw, _| _ = hw.add_descriptions(list)) {
+                        Ok(()) => self.notify(ctx, tr_fmt!("{} device descriptions imported", n)),
+                        Err(e) => self.notify_error(ctx, e),
+                    }
                 }
                 Err(e) => self.notify_error(ctx, tr_fmt!("Import failed: {}", e)),
             },

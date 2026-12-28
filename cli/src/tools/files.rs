@@ -13,7 +13,7 @@ use openecraft_core::model::Project;
 use openecraft_core::sample;
 use openecraft_core::storage::{self, file_check, library, merge, schema};
 use openecraft_core::store::cache::DIR as CACHE;
-use openecraft_core::store::{is_split_index, journal, layout, repair, replay, split_files, split_stopped_save, FolderStore, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{fold, is_split_index, journal, layout, repair, replay, split_files, split_stopped_save, FolderStore, ProjectFolderStore, ProjectStore};
 use openecraft_core::structure::Dt;
 use openecraft_git::merge_check::names;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -354,6 +354,9 @@ fn fmt(s: &mut Session, a: &Args) -> Result<Value, String> {
             on.check_current()?;
         }
     }
+    // Nobody writes the folders between the read of a file and its write.
+    let folders: BTreeSet<&PathBuf> = files.iter().filter(|(on, _)| layout::is_manifest(&on.opener) && !a.flag("check")).map(|(on, _)| &on.dir).collect();
+    let _turns = folders.into_iter().map(|dir| fold::turn(&fsys::Native, dir)).collect::<Result<Vec<_>, _>>()?;
     // Every file is read before one is written: a file that cannot be read writes none.
     let (mut changed, mut untyped) = (Vec::new(), Vec::new());
     for (on, file) in &files {
@@ -440,6 +443,10 @@ fn repair_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let plan = repair::plan(&on.opener)?;
     let mut out = json!({ "path": fsys::display_path(&on.opener), "backup": plan.backup, "files": plan.files, "notes": plan.notes, "applied": a.flag("apply") });
     if a.flag("apply") {
+        // Another content than the last one saved is an earlier state, with the sign-offs and the settings of its day.
+        if s.origin == openecraft_core::engine::Origin::Mcp && plan.files.iter().any(|f| f.as_saved != Some(true)) {
+            return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, tr("The repair would bring an earlier state of the project back, which is left to a person: in the editor or with repair_project at a terminal").to_string()));
+        }
         out["kept"] = json!(fsys::display_path(&plan.apply()?));
     }
     // The open project is read again from the files as they are now.

@@ -48,26 +48,8 @@ the session or the machine (files, undo, branches), a tool of the command line a
 
 **The exception.** Releases and safety sign-offs stay with a named person: releasing or approving a revision, accepting
 a safety finding, and the signature and verdicts of an inspection report. An agent may prepare them, never complete
-them. The editor's steps `release_revision` and `decide_revision` have no command. These commands cross the line today,
-because nothing tells an agent from a person yet; the table names the ones known, and may not be complete:
-
-| Command | What it can complete |
-| --- | --- |
-| `accept_message` | Accepts any message, a safety finding too, under any user name |
-| `inspection_report` | Sets the inspector, the tester, `signed_by`, `signed_on` and the results that give the verdicts |
-| `start_revision`, a parameter of every changing built-in command | Unlocks released pages; when nothing is released, it first releases a revision without approval (`revision::start_next`), also after `delete_revision` |
-| `edit_revision` | Changes the date, author and description of a released revision |
-| `delete_revision` | Deletes a released revision with the pages it kept |
-| `set_protection` | Takes the protection off a page, function or device |
-
-A safety finding can also be switched off without a name or a reason: by `set_message_level`, `set_check`,
-`set_message_type`, `define_check_scheme`, `use_check_scheme`, `import_check_scheme` and `rule_sets` (disable, remove).
-Whether agents may do that becomes a setting ([D-H11](../roadmap/decisions.md#d-h11)): only suggest it for safety
-checks, change no check settings, or change all of them (the default). The default is a deliberate exception beside
-D-H1: switching a check off removes the finding, but accepts nothing. Every such change is to be recorded and shown
-before a release to the person, who answers for it; this relies on that person reading the list. The setting, the record
-and the list come with [#1874](https://github.com/nilres/OpenECraft/pull/1874). Until then agents may change all check
-settings, and nothing shows it before a release.
+them. The editor's steps `release_revision` and `decide_revision` have no command. What holds the exception is
+[below](#sign-offs-and-check-settings).
 
 **The gaps.** Not every edit has its command yet. `openecraft/src/conventions/command_parity.txt` lists the edits whose
 command has another name, those reserved for a person, those that only follow from another edit, and the known gaps
@@ -88,6 +70,110 @@ The test compares names, not what a command does. A reviewer has to watch what i
 - a change made by a method of the session that names no step, such as `Session::sync` or `Session::replace`;
 - a further change inside a view that writes its copy of the project while it is drawn (the page editor, the panel
   layout, the property panes): only the function that writes is listed.
+
+## Sign-offs and check settings
+
+What a program may not complete, and what it may change of the project check. One gate decides it,
+`openecraft_core::signoff`: it reads the recorded ops of a step before it is committed, so it does not matter which command,
+plugin, script or program made the step. A step whose ops touch none of the guarded fields (revisions, approvers, protections,
+reviews, check settings, rule sets, inspection, the revision index, page locks) costs a look at its ops, however large the
+project is. `signoff::judge` answers for every way in (`signoff::Way`: a step, a branch or values taken over, library files) with all
+of it at once: what is left to a person, what the setting forbids, what is recorded and which acceptances lapse. The
+conventions test `every_way_of_changing_a_project_asks_the_gate_of_the_sign_offs` lists the callers that put steps into a project. Otherwise only those fields are compared, never the pages, except the page snapshot of a revision the step itself wrote.
+
+Not decided from ops: a plain plugin command (`Registry::command`), whose ops are made by comparison at its end as before;
+and `Plugins::run` without a history. A tool that changes a project file without a session (`batch_project_properties`,
+`output_reports`) gives the gate the project before and after (`signoff::settle_file`), so it does not matter by which name or
+parameter a value was written. Two tests hold the pattern: every writing tool of the command line is in a group that says how
+the sign-offs stay with a person there (`every_writing_tool_is_known_to_the_sign_offs`), and every place that writes a project file
+or a setting is listed (`every_place_of_a_program_that_writes_a_project_file_is_listed`).
+Opening a project is no step and is not looked at. Writing one over a file that exists could bring an earlier state back, which no
+step shows: over MCP a project is written over no other file than that of the project open from there (`Session::may_replace`:
+`save_project`, `convert_project`, `new_project`, `archive_project`, `extract_subproject`, the vault tools). When that file
+changed since it was opened, the save ends with `changed_elsewhere`, as for everybody; with `overwrite_changed` it is written
+over only when `settle_file` finds nothing to judge between it and the open project (`Session::may_overwrite`). `repair_project` puts back over MCP only files that come back as last saved. On the command line
+scripts do both as before; an agent with a shell can, too. The output of a tool (`write_output`) is never written over a
+project or the own files of a project folder, whoever asks.
+
+**Person or program.** A step carries where it came from (`engine::Origin`):
+
+| Way in | Taken as |
+| --- | --- |
+| The editor: a click, a typed value, a built-in command | A person |
+| The editor: a command of an external or WASM plugin, a stored script | A program |
+| An event handler of a plugin or script | A program |
+| The assistant of the editor, agents at its MCP endpoint, the MCP server of the command line, `run_code` there | A program |
+| The command line at a terminal (input and error output both) | A program that asks: it names what is signed, and the person answers `yes`. The name signed with is that of the settings of the computer, not a parameter |
+| The command line without a terminal (a script, a pipe, a scheduled run) | A program |
+| Another editor on a shared folder or a project server | As it was taken where the step was made; the receiving side cannot check it |
+
+**What cannot be told apart.** The question at the terminal protects against accidents and ordinary agents: an agent with a
+terminal of its own can answer it like a person. So can a program signed in at the project server, whose web page takes every
+request as its user's. An agent that controls the mouse and keyboard of the editor is the person for the program. Whoever may
+write the files of a project can change them without any command. The gate keeps an agent from completing a sign-off by
+the ordinary commands; it is no protection against somebody who controls the computer.
+
+Library files (check schemes) another program changed while the project is open, and a master library the project follows, are
+read as they are and recorded as "library files" (`signoff::Way::Files`): nobody knows who wrote them, and a refusal would leave
+the file and the project apart. A scheme changed while the project was closed, of General or of another standard, is found by the history of the folder
+(`store::history::schemes_changed_outside`) and named in the Revisions pane and in the question at the terminal. A new scheme file without a
+revision is not named: the schemes of a folder just made have none either. A safety check it switches off is shown like any other.
+
+**Always left to a person,** whatever the setting below says:
+
+- a revision released, a released one changed or deleted, an approval given or changed, the approvers, the pages of a
+  revision under review, the revision index of the project once something is released;
+- released pages unlocked without a revision that takes the changes, and a protection taken off;
+- a finding of a safety check accepted (`signoff::SAFETY_CHECKS`: functional safety, short circuit, the ratings of busbars
+  and of the assembly; the check of the SCCR joins them when there is one);
+- in the inspection report the inspector, the tester, the signature, the limits and every answer that is a verdict
+  (OK, Not OK, Not applicable), any change of a signed report, and a measured value under a tester or a verdict (an empty one
+  is filled in);
+- a revision with approvals of its round changed, or submitted under approvals given before; the approval texts of the title
+  block (`project.approved_by`, `page.approved_by`, `page.approval_date`);
+- the name of the person of the computer (`project.identity`), which signs at the terminal;
+- the setting below. The record of what programs changed is written by the gate: what a program writes there is dropped.
+
+A program prepares: it starts the next revision as a draft when something is released, fills in the measured values of
+the inspection report, and suggests an acceptance or a check setting (`suggest_check_change`), which a person confirms
+in the check settings of the editor (`decide_check_suggestion`).
+
+A program does not undo or redo a step when that would bring back or remove one of these. A program does not take over a branch, or values of the journal,
+that bring one either, even if a person signed it there: a person takes such a branch over. The editor lists the
+sign-offs before the merge, with name and date, since the files of a branch may have been written by another program; which one
+it does not tell, as the merge reads the two states and not the steps between them. The setting of the project that receives the branch
+holds for what comes in, and its acceptances lapse as in a step. `merge_project_file` sees one file and no project, so
+it is refused to agents over MCP; git calls it from the command line. An agent with a shell can run git or this command itself:
+the refusal holds for MCP only. Bringing a branch up to date
+with its project is not looked at: what it takes over stands in the project already.
+
+**The setting** ([D-H11](../roadmap/decisions.md#d-h11)), `set_agent_check_policy`, says what programs may do to the check settings (checks switched on or off,
+levels, types, schemes, trades, rule sets, also when the scheme in use comes from a standard of the project), to the required performance level of the safety functions and to findings of other checks they accept, always under their own name:
+
+| Value | A program may |
+| --- | --- |
+| `all` (the default, also for a project without the setting) | Change all of them. Every change is recorded: what, when, by which program, the value before |
+| `suggest_safety` | Change those of other checks, recorded; for the safety checks, a lower performance level, a safety function removed and the rule sets only suggest |
+| `none` | Change none, only suggest |
+
+A higher performance level or a new safety function is recorded with every value and never refused. Where a program may lower
+a level or remove a safety function, the accepted findings of that function lapse, each recorded, and count again.
+
+The setting does not cover the data the safety checks work with (`Electrical`, the declared ratings of an enclosure): entering it is the
+work of a program, and any value can make a finding go. It is recorded value by value as safety data and never refused. Changes of part data (breaking
+capacity, for example) are not recorded. A signed
+inspection report keeps the verdicts and limits it was signed with (`Header::sealed`) and is shown out of date when the project gives others.
+
+It is kept in the check settings of the project (`CheckSettings::agents`), so it travels with the project and its
+templates and is shown in the check settings of the editor. The file format version stays: the fields are optional, and
+a build that does not know them drops them when it saves, which gives the default again. The default is a deliberate exception beside
+D-H1: switching a check off removes the finding, but accepts nothing. It relies on the person who releases reading the list. The Revisions pane always shows the setting in force, so
+that a reset is seen, and beside the button that releases every safety check that is off or lowered now with the number of its findings,
+whoever set it and whenever (`signoff::weak_checks`): a check stays off after a release, so the next one names it again. Below it lists what programs changed since
+the last release, one line for each setting with its single changes, the safety checks first. The question at the terminal and the
+prompt that starts the next revision show the same. The findings are
+counted in a job, as that takes seconds on thousands of pages; until then the check is named without a number. Every record has an ID of its own,
+so it stays listed after a change back, a save, a branch and a merge, until a release holds it.
 
 ## Operation events
 

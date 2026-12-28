@@ -479,6 +479,7 @@ Choose pages	ページを選択
 Choose the building.	建物を選択してください。
 Choose the symbol to draw instead	代わりに描くシンボルを選択してください
 Chooses the pages whose structure starts with this	構造がこれで始まるページを選択します
+Chosen: the item is written into the target with its revisions	選択: 項目はリビジョンとともに送信先に書き込まれます
 Circle	円
 Circuits of a generic manifold	汎用ヘッダーの回路数
 Circuits of the schematic	回路図の回路
@@ -951,6 +952,7 @@ Each example builds on the one before and shows more of the features.	各サン�
 Each point-to-point connection can belong to a harness	各ポイントツーポイント接続は 1 つのハーネスに属することができます
 Each request can still be taken back with one undo or Restore	各リクエストは、1 回の元に戻すまたは「復元」で取り消せます
 Earlier in the order of the pages	ページの順序で前へ
+Earlier state of the target	ターゲットの以前の状態
 Earth electrodes	接地極
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	建物の接地極 (基礎接地極と環状接地極、配置図でクリックして置く接地棒) と、屋根の上にクリックして置く突針を含む雷保護
 Earth fault	地絡
@@ -1568,7 +1570,6 @@ Macro boxes	マクロボックス
 Macro boxes ({})	マクロボックス ({})
 Macro saved to the library	マクロをライブラリに保存しました
 Macro {} saved	マクロ {} を保存しました
-Macros	マクロ
 Macros ({})	マクロ ({})
 Macro…	マクロ…
 Main earthing busbar	主接地ブスバー
@@ -1769,6 +1770,8 @@ New title block	新しい表題欄
 New token	新しいトークン
 New zone	新しいゾーン
 New, empty placement scheme	新しい空の配置スキーム
+Newer in the project	プロジェクトの方が新しい
+Newer in the target	送信先の方が新しい
 Newer version: {}	新しいバージョン：{}
 Next free contact numbers on this device	このデバイスの次の空き接点番号
 Next handle of the layout item being moved or placed	移動または配置中のレイアウト部品の次の基準点
@@ -1826,7 +1829,6 @@ No parts of the product group Marking in the parts database.	部品データベ�
 No parts: assign the housings in the properties of a pin (parts with the function Plug pin give the pin count).	部品がありません: ピンのプロパティでハウジングを割り当ててください (機能「プラグピン」を持つ部品がピン数を決定します)。
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	部品の技術データにピン配置がありません：ピンは一列に表示されます (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugin adds a pane.	ペインを追加するプラグインはありません。
-No plugs: place plug pins (symbol group Plugs) in a schematic first.	プラグがありません: 最初に回路図にプラグピン (シンボルグループ「プラグ」) を配置してください。
 No problems found	問題は見つかりませんでした
 No program: the outputs are what is set by hand.	プログラムなし: 出力は手動で設定した値になります。
 No projects. Add a folder with project files.	プロジェクトがありません。プロジェクトファイルのあるフォルダーを追加してください。
@@ -1870,7 +1872,6 @@ Not known until the project is checked again	プロジェクトを再度チェ�
 Not led through its control points: see the messages	経由点を通っていません: メッセージを確認してください
 Not on a wire	電線上にありません
 Not paired, the matching key is not unique ({})	対応付けなし、キーが一意ではありません ({})
-Not placed	未配置
 Not saved yet	未保存
 Not saved, locked or changed by another user	他のユーザーがロックまたは変更しているため保存されていません
 Not set	未設定
@@ -1882,7 +1883,9 @@ Nothing exchanged yet.	まだ何も交換されていません。
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	まだ何も変化していません。デバイスを操作するか、ページ上の電線またはシンボルを Alt+クリックして電圧や電流を追跡してください。
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	プロジェクト内でこれらの項目を参照するものはありませんが、手動で使用されるか、組み込みの項目を置き換えています。
 Nothing is measured here	ここでは何も測定されていません
+Nothing is ticked or followed until the history of the project can be read whole again: {}	プロジェクトの履歴を再びすべて読み取ることができるまで、自動では何も選択も取り込みもされません: {}
 Nothing left in this list.	このリストには何も残っていません。
+Nothing to send: the target has every library item of the project as it is.	送信するものはありません: 送信先にはプロジェクトのすべてのライブラリ項目がそのままあります。
 Nothing to show	表示する項目がありません
 Nothing to show.	表示する内容がありません。
 Number contacts automatically (13/14, 21/22 …)	接点に自動的に番号を付ける (13/14、21/22 …)
@@ -1920,6 +1923,7 @@ Only a join has separators	区切りがあるのは join だけです
 Only a project folder (.oecproj) has a project ID	プロジェクト ID を持つのはプロジェクトフォルダー（.oecproj）だけです
 Only devices on the current page	現在のページのデバイスのみ
 Only frames no page uses can be deleted	削除できるのはどのページでも使用されていない図枠のみです
+Only in the project	プロジェクトのみ
 Only messages of the current page	現在のページのメッセージのみ
 Only on pages of these types (none ticked: on all)	これらの種類のページのみ（未選択 = すべて）
 Only parts whose function template provides the device's main function	機能テンプレートがデバイスの主機能を提供する部品のみ
@@ -1936,7 +1940,6 @@ Open demo project	デモプロジェクトを開く
 Open door	扉を開く
 Open in a new page tab	新しいページタブで開く
 Open in new window	新しいウィンドウで開く
-Open link	リンクを開く
 Open local recovery copy	ローカル復元コピーを開く
 Open or create a project first	先にプロジェクトを開くか作成してください
 Open project	プロジェクトを開く
@@ -2238,6 +2241,7 @@ Production	製造
 Production wire list and bill of materials	製造用電線リストと部品表
 Profile name	プロファイル名
 Profiles	プロファイル
+Project (stays unless chosen)	プロジェクト (選択しない限り維持)
 Project access	プロジェクトへのアクセス
 Project and user settings in one dialog	プロジェクトとユーザーの設定を 1 つのダイアログで
 Project database	プロジェクトデータベース
@@ -2371,6 +2375,7 @@ Remove unused project parts	未使用のプロジェクト部品を削除
 Remove {}	{} を削除
 Remove {} library items	{} 件のライブラリ項目を削除
 Remove {} old marks	{} 個の古いマークを削除
+Removed in the target	送信先で削除済み
 Removes the definitions no page or device uses	どのページやデバイスでも使用されていない定義を削除します
 Removes the list of this kind: its items are looked up in the project's list again	この種類のリストを削除します。項目は再びプロジェクトのリストで検索されます
 Removes the mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除します
@@ -2653,6 +2658,7 @@ Semicircle	半円
 Semicolon	セミコロン
 Send	送信
 Send backward	背面へ移動
+Send back…	送り返す…
 Send to back	最背面へ移動
 Separator	分離器
 Separator text	区切りテキスト
@@ -2740,6 +2746,7 @@ Shows the escape route in the lighting view	照明ビューに避難経路を表
 Shows the glare rating (UGR) at the assumed seats of the rooms without observers, each looking the way the luminaires glare most	観測者のいない部屋の想定した席でのグレア評価(UGR)を表示します。各席は照明器具のグレアが最も強い方向を向きます
 Shows the illuminance at the points of the calculation, lx	計算の点での照度を表示します、lx
 Shows the illuminance on the working plane as bands of colour	作業面の照度を色の帯で表示します
+Shows the items of the project that are newer than in this folder, to send them there	このフォルダより新しいプロジェクトの項目を表示し、そこに送信できるようにします
 Shows the levels beside each other, in 3D as they stand	レベルを並べて、3Dでは実際の配置で表示します
 Shows the lines of equal illuminance between the bands	帯の間に等照度線を表示します
 Shows the next tab of the tabs the pane in use is one of	使用中のペインが属するタブの次のタブを表示します
@@ -2937,7 +2944,9 @@ Takes the point out of the route	経路から点を取り除きます
 Takes the rights of the role away, whatever other grants give	他の付与内容にかかわらず、ロールの権限を取り消します
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	重みが最小の経路を選びます: グリッド単位の長さ、曲がりごとに 1.2、交差する配線ごとに 1.5。オフ: 配線は伸びて角を保ちます。
 Takes the year of weather out of the project	プロジェクトから年間気象を取り除きます
+Target folder	送信先フォルダ
 Target languages	ターゲット言語
+Target: {}	送信先: {}
 Task area on it	その上の作業領域
 Tell me of new releases, install them when I say so	新しいリリースを知らせ、指示したときにインストールする
 Temperature rise at the roof against the middle (IEC/TR 60890)	中央部に対する天井部の温度上昇 (IEC/TR 60890)
@@ -3034,6 +3043,7 @@ The installation file {} has a value of update_check OpenECraft does not know: {
 The installation file {} has settings OpenECraft does not know: {}	インストールファイル {} に OpenECraft の知らない設定があります: {}
 The item or its support was changed: choose the point again to put the item back on it	部品または取付先が変更されました。点をもう一度選択すると部品がその上に戻ります
 The items are selected and moved together	アイテムはまとめて選択、移動されます
+The items are written into this folder for everyone who uses it. Undo does not take them back there.	項目は、このフォルダを使用するすべての人のために書き込まれます。元に戻すでは、そこから取り消されません。
 The items selected on the page go along with the request	ページで選択した項目がリクエストに添付されます
 The key {} cannot be written in a format.	キー {} は書式に書けません。
 The labeling scheme comes from the standard {}: copy it to change it	ラベリングスキームは規格 {} からのものです。変更するにはコピーしてください
@@ -3188,10 +3198,10 @@ The sun does not rise or set on this day	この日は太陽が昇りも沈みも
 The sun is below the horizon	太陽は地平線の下にあります
 The sun is seen from a seat	席から太陽が見えます
 The symbol is no longer in the library	シンボルはもうライブラリにありません
-The symbol is placed in the project	シンボルはプロジェクト内で使用されています
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	システムがウィンドウの位置を通知しません。ページの右クリック メニュー › プロジェクトへコピー でコピーしてください。
 The tables the plugins show of the open project, up to date after every change	プラグインが開いているプロジェクトについて表示する表。変更のたびに更新されます
 The target languages changed meanwhile	その間にターゲット言語が変更されました
+The target's state is never overwritten: synchronize the item first	送信先の状態は上書きされません: 先に項目を同期してください
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部品にエンドクランプまたはエンドカバーの指定がありません (技術データ End bracket、End plate)。
 The text has an error: correct it on the Text tab to edit its elements.	テキストにエラーがあります。要素を編集するには「テキスト」タブで修正してください。
 The time on the clocks of the place: drag it through the day	その場所の時計の時刻: 1日の中でドラッグして動かします
@@ -3754,6 +3764,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} items selected	{} 個の要素を選択
 {} items, {} %	{} 個のアイテム、{} %
 {} library items removed	{} 件のライブラリ項目を削除しました
+{} library items sent	{} 件のライブラリ項目を送信しました
 {} links created, {} function texts copied	{} 件のリンクを作成し、{} 件の機能テキストをコピーしました
 {} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm、非常用照明器具: 商用電源がある間は消灯

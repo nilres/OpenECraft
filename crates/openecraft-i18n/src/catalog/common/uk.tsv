@@ -140,6 +140,7 @@ Connector	Роз’єм
 Contact image	Відображення контактів
 Contact voltage UB (V)	Напруга дотику UB (В)
 Contactor	Контактор
+Contacts	Контакти
 Contacts bounce when they close	Контакти брязкотять під час замикання
 Content	Вміст
 Control	Керування
@@ -176,6 +177,7 @@ Date	Дата
 Daylight factor	Коефіцієнт денного світла
 Default	За замовчуванням
 Default value	Значення за замовчуванням
+Definition	Визначення
 Degree of protection	Ступінь захисту
 Delete	Видалити
 Density	Густина
@@ -221,6 +223,7 @@ Drive	Привод
 Drives	Приводи
 EMC clearance	Відстань ЕМС
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal та інші назви є торговельними марками їхніх власників. OpenECraft — незалежний проєкт.
+ERP number	Номер ERP
 Earth electrode resistance RA (Ω)	Опір заземлювача RA (Ом)
 Edit	Редагувати
 Editor	Редактор
@@ -408,6 +411,7 @@ Machine	Машина
 Macro	Макрос
 Macro name	Назва макросу
 Macro of the library (default: its only macro)	Макрос бібліотеки (за замовчуванням: її єдиний макрос)
+Macros	Макроси
 Main	Головн.
 Main earthing busbar (device) it is connected to; empty: none	Головна заземлювальна шина (пристрій), до якої він під'єднаний; порожньо: немає
 Main earthing terminal	Головна заземлювальна шина
@@ -532,10 +536,12 @@ Not a macro file: {}	Не файл макросів: {}
 Not a settings file: {}	Не файл налаштувань: {}
 Not a symbol id: {}	Не є ідентифікатором символу: {}
 Not a title block file: {}	Не файл основних написів: {}
+Not a valid part: {}	Недійсний виріб: {}
 Not a valid rule set file: {}	Недійсний файл набору правил: {}
 Not applicable	Не застосовується
 Not in the schematic	Немає на схемі
 Not passed	Не пройдено
+Not placed	Не розміщено
 Not rated	Не оцінено
 Not signed	Не підписано
 Not tested	Не перевірено
@@ -553,6 +559,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
 Only web and e-mail addresses (http, https, mailto) are links	Посиланнями можуть бути лише веб- і поштові адреси (http, https, mailto)
+Open link	Відкрити посилання
 Open the dialogs again that were open at exit in the reopened project	Знову відкривати в знову відкритому проєкті діалоги, відкриті під час виходу
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft надається без гарантій. Його розрахунки та перевірки допомагають у проєктуванні; кваліфікований фахівець має перевірити результати на відповідність чинним стандартам і нормам.
@@ -572,6 +579,7 @@ Overview	Огляд
 Own item of the visual inspection	Власний пункт огляду
 PCT loop	Контур КВПіА
 PCT loop overview	Огляд контурів КВПіА
+PDM number	Номер PDM
 PELV	ЗННН
 PL	PL
 PLC	ПЛК
@@ -897,9 +905,11 @@ The long side of the modules along the rows	Довга сторона модул
 The macro needs a name	Макросу потрібна назва
 The month is 1 to 12 and the day one of that month	Місяць від 1 до 12, а день — один із днів цього місяця
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Габаритні ширина й висота з розмірами (глибина на вигляді згори; не на ізометричному вигляді)
+The part number must not be empty	Номер виробу не може бути порожнім
 The plugin Project management is switched off	Плагін «Керування проєктами» вимкнено
 The plugin Sheets is switched off	Плагін «Аркуші» вимкнено
 The plugin of the lighting calculation is switched off	Плагін розрахунку освітлення вимкнено
+The price refers to this many units	Ціна стосується такої кількості одиниць
 The project changed: the simulation starts at rest again	Проєкт змінено: симуляція знову починається зі стану спокою
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
 The project has no collected file {}	У проєкті немає зібраного файлу {}
@@ -912,6 +922,7 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	Потрібні значення не досягаються
 The required values are reached	Потрібні значення досягаються
 The sign-in was cancelled	Вхід скасовано
+The symbol is placed in the project	Символ використовується в проєкті
 The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
 Thermal	Тепловий режим
@@ -1067,4 +1078,5 @@ yes	так
 {}, together with the wire to {}	{}, разом із проводом до {}
 {}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} не встановлюється на підлогу, виберіть виріб, що стоїть на підлозі
+{}: {} is too large	{}: {} завелике
 ➕ Add accessory	➕ Додати аксесуар

@@ -152,9 +152,9 @@ fn the_panes_draw_a_view_of_the_project_with_its_groups() {
         draw(&ctx, |ui| {
             connections.ui(ui, &s, true);
             cables.ui(ui, &s, &cables_pane::CablesCan { add: true, rename: true, cores: true, target: "", sections: &[] });
-            plc.ui(ui, &s);
-            strips.ui(ui, &s, true);
-            unplaced.ui(ui, &s, &db);
+            plc.ui(ui, &s, &[]);
+            strips.ui(ui, &s, true, &[]);
+            unplaced.ui(ui, &s, &db, &[]);
         });
         check.shown(0);
         review.shown_comments(0, None);
@@ -252,9 +252,9 @@ fn a_pane_shows_why_a_format_of_its_view_failed() {
         draw(&mut |ui| drop(devices.ui(ui, &s, &s.index, "", None, None, false, &[])));
         draw(&mut |ui| drop(connections.ui(ui, &s, true)));
         draw(&mut |ui| drop(cables.ui(ui, &s, &cables_pane::CablesCan { add: true, rename: true, cores: true, target: "", sections: &[] })));
-        draw(&mut |ui| drop(plc.ui(ui, &s)));
-        draw(&mut |ui| drop(strips.ui(ui, &s, true)));
-        draw(&mut |ui| drop(unplaced.ui(ui, &s, &db)));
+        draw(&mut |ui| drop(plc.ui(ui, &s, &[])));
+        draw(&mut |ui| drop(strips.ui(ui, &s, true, &[])));
+        draw(&mut |ui| drop(unplaced.ui(ui, &s, &db, &[])));
         check.shown(0);
         review.shown_comments(0, None);
     }

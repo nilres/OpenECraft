@@ -66,7 +66,7 @@ fn pane_cards(pane: &PlcPane) -> Vec<(String, Vec<Line>)> {
 fn frame(ctx: &egui::Context, pane: &mut PlcPane, s: &mut Session) {
     pane.update(s, &plugins(), &PaneViews::default());
     ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 300.0))), ..Default::default() }, |ui| {
-        pane.ui(ui, s);
+        pane.ui(ui, s, &[]);
     })
     .textures_delta
     .clear();

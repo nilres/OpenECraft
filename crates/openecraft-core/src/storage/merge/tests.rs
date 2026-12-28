@@ -1697,6 +1697,57 @@ fn an_item_of_a_standard_one_branch_removed_while_the_other_moved_it_into_a_file
     assert!(holds_standards(&serde_json::from_slice(&moved).unwrap()));
 }
 
+/// Two branches that change different pins of one plug's definition merge; the same pin changed on
+/// both is a conflict. The comparison shows the plug as changed.
+#[test]
+fn the_pins_of_a_plug_definition_merge_one_by_one() {
+    use crate::plugs::{add_pins, define, definition, remove_pins, Definition};
+    use crate::symbols::PinKind;
+    let mut base = demo_project();
+    define(&mut base, "-X90", Definition::default()).unwrap();
+    add_pins(&mut base, "-X90", &["1".into(), "2".into()], None).unwrap();
+    base.normalize();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    add_pins(&mut ours, "-X90", &["3".into()], Some(PinKind::Male)).unwrap();
+    add_pins(&mut theirs, "-X90", &["4".into()], None).unwrap();
+    remove_pins(&mut theirs, "-X90", &["1".into()]).unwrap();
+    let (both, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let pins = &definition(&both, "-X90").unwrap().pins;
+    assert_eq!(pins.iter().map(|(l, k)| (l.as_str(), *k)).collect::<Vec<_>>(), [("2", PinKind::Pair), ("3", PinKind::Male), ("4", PinKind::Pair)]);
+    assert!(crate::compare::diff(&ours, &base).iter().any(|d| d.item == crate::compare::Item::Plug("-X90".into())));
+    add_pins(&mut theirs, "-X90", &["3".into()], Some(PinKind::Female)).unwrap();
+    assert!(!merge_projects(&base, &ours, &theirs).1.is_empty());
+}
+
+#[test]
+fn the_outline_of_a_device_box_merges_as_one_value() {
+    use crate::device_boxes;
+    use crate::geom::p;
+    let mut base = demo_project();
+    let corners = vec![p(40.0, 40.0), p(80.0, 40.0), p(80.0, 60.0), p(120.0, 60.0), p(120.0, 100.0), p(40.0, 100.0)];
+    let id = device_boxes::add_outline_box(&mut base, 0, &corners, "-A77", "").unwrap();
+    let with = |x: f32, text: &str| {
+        let mut prj = base.clone();
+        let mut to = corners.clone();
+        to[3].x = x;
+        to[4].x = x;
+        device_boxes::set_outline(&mut prj, 0, id, &to).unwrap();
+        prj.pages[0].symbols.iter_mut().find(|s| s.id == id).unwrap().function_text = text.into();
+        prj
+    };
+    let outline = |prj: &Project| device_boxes::corners(prj, prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap()).unwrap()[3].x;
+    // One side moves corners, the other writes the text: both are kept.
+    let (out, conflicts) = merge_projects(&base, &with(160.0, ""), &with(120.0, "Pump"));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(outline(&out), 160.0);
+    assert_eq!(out.pages[0].symbols.iter().find(|s| s.id == id).unwrap().function_text, "Pump");
+    // Both move corners: a conflict, ours is kept whole.
+    let (out, conflicts) = merge_projects(&base, &with(160.0, ""), &with(200.0, ""));
+    assert!(!conflicts.is_empty());
+    assert_eq!(outline(&out), 160.0);
+}
+
 /// A project with the report blocks `names`, a page for each, as `format` before the IDs has them when `old`.
 fn with_blocks(names: &[&str], old: bool) -> Project {
     use crate::model::report_blocks::{ReportBlock, ReportPart};

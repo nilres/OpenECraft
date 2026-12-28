@@ -5,11 +5,14 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::session::Session;
+use super::remote_ui::{kept, kept_note};
 use super::{edit_copy, keep_refusal, show_refusal, stale_list};
+use openecraft_core::collab::ReadOnly;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::potentials::{self, ColorCode, ConnectionClass, Palette, PotentialDef, PotentialKind, Preset, Source, WireProps};
 use egui::{Color32, RichText};
 use std::collections::HashMap;
+use std::sync::Arc;
 
 /// Small colour swatch of a colour code, two halves for two colours (nothing for unknown codes).
 pub fn swatch(ui: &mut egui::Ui, palette: Palette, code: &str) {
@@ -136,9 +139,12 @@ pub const NEW_CODE_RGB: [u8; 3] = [90, 170, 230];
 
 /// Draws the pane; true when the potential overview report is asked for. The fields edit a copy that
 /// becomes an edit of the session while it is typed (one undo step when the typing ends); the clicks that
-/// change the list are steps of their own, a refused one shows its reason on top of the pane.
-pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
+/// change the list are steps of their own, a refused one shows its reason on top of the pane. `sections`: what working
+/// sections keep off the project; the potentials are data of the whole project, read only then.
+pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &mut egui::Ui) -> bool {
     show_refusal(ui, ERROR_KEY);
+    let shut = kept(sections, |l| l.potentials());
+    kept_note(ui, shut);
     let mut wires: HashMap<&str, usize> = HashMap::new();
     for net in session.analysis.netlist.nets.iter().filter(|n| n.named) {
         *wires.entry(net.name.as_str()).or_default() += net.wires.len();
@@ -152,27 +158,35 @@ pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
     ui.scope(|ui| {
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                if icons::text_button(ui, Icon::Plus, tr("New potential")).clicked() {
-                    steps.push(Step::Add);
-                }
-                ui.menu_button(tr("Load preset"), |ui| {
-                    for p in Preset::ALL {
-                        if ui.button(p.title()).clicked() {
-                            steps.push(Step::Preset(p));
-                            ui.close();
-                        }
+                ui.add_enabled_ui(shut.is_none(), |ui| {
+                    if icons::text_button(ui, Icon::Plus, tr("New potential")).clicked() {
+                        steps.push(Step::Add);
                     }
+                    ui.menu_button(tr("Load preset"), |ui| {
+                        for p in Preset::ALL {
+                            if ui.button(p.title()).clicked() {
+                                steps.push(Step::Preset(p));
+                                ui.close();
+                            }
+                        }
+                    });
                 });
                 if icons::text_button(ui, Icon::Report, tr("Potential overview")).clicked() {
                     overview = true;
                 }
                 ui.separator();
+                if shut.is_some() {
+                    ui.disable();
+                }
                 ui.checkbox(&mut prj.wire_colors, tr("Wire colours"))
                     .on_hover_text(tr("Draw wires in their colour (also in PDF and SVG); saved with the project"));
             });
             ui.weak(tr("Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable."));
         });
         egui::ScrollArea::vertical().id_salt("potentials_pane").auto_shrink([false, false]).show(ui, |ui| {
+            if shut.is_some() {
+                ui.disable();
+            }
             openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::ScrollArea::horizontal().id_salt("potentials_scroll").auto_shrink([false, true]).show(ui, |ui| {
                     egui::Grid::new("potentials").striped(true).num_columns(8).spacing([10.0, 4.0]).show(ui, |ui| {

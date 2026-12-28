@@ -305,6 +305,34 @@ fn many_schemes_are_edited_together_and_placed_again_all_or_none() {
     assert!(changed.is_empty());
 }
 
+/// A scheme may place a property twice; its texts changed at a symbol take the place of both.
+#[test]
+fn two_texts_of_a_property_are_left_when_all_schemes_take_the_settings_of_one() {
+    let mut prj = project();
+    let entry = |y: f32, key: &str| PlacedProp { offset: p(0.0, y), ..placed(key) };
+    let entries = vec![entry(0.0, "device.description"), entry(3.0, "device.description"), entry(6.0, "device.parts")];
+    define_scheme(&mut prj, Scheme { name: "Twice".into(), entries, ..Default::default() }).unwrap();
+    apply_to(&mut prj, "Twice", &[50]).unwrap();
+    let before = prj.pages[0].symbols[0].clone();
+    let s = &mut prj.pages[0].symbols[0];
+    s.props[0].size = 6.5;
+    mark_changes(&before, s);
+    let marks = |prj: &Project| prj.pages[0].symbols[0].props.iter().map(|pp| (pp.key.clone(), pp.offset, pp.local)).collect::<Vec<_>>();
+    let mut kept = marks(&prj);
+    assert_eq!(kept.iter().map(|m| m.2).collect::<Vec<_>>(), [true, false, false]);
+    let from = prj.pages[0].symbols[0].props[0].clone();
+    let (schemes, symbols) = edit_many(&mut prj, &[], |sc| Ok(take_settings(sc, &from))).unwrap();
+    assert_eq!((schemes, symbols), (vec!["Twice".to_string()], 1));
+    // The other text of the property is kept with it, and marked.
+    kept[1].2 = true;
+    assert_eq!(marks(&prj), kept);
+    // Without a scheme there is nothing to keep them from.
+    let mut free = SymbolInst { scheme: String::new(), ..before.clone() };
+    free.props[0].size = 6.5;
+    mark_changes(&before, &mut free);
+    assert!(free.props.iter().all(|pp| !pp.local));
+}
+
 #[test]
 fn schemes_nothing_uses_are_listed() {
     let mut prj = project();

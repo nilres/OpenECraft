@@ -141,6 +141,7 @@ Connector	Csatlakozó
 Contact image	Érintkezőtükör
 Contact voltage UB (V)	Érintési feszültség UB (V)
 Contactor	Mágneskapcsoló
+Contacts	Érintkezők
 Contacts bounce when they close	Az érintkezők záráskor peregnek
 Content	Tartalom
 Control	Vezérlés
@@ -177,6 +178,7 @@ Date	Dátum
 Daylight factor	Nappali fénytényező
 Default	Alapértelmezett
 Default value	Alapértelmezett érték
+Definition	Definíció
 Degree of protection	Védettségi fokozat
 Delete	Törlés
 Density	Sűrűség
@@ -223,6 +225,7 @@ Drives	Hajtások
 EMC clearance	EMC-távolság
 EPLAN macro	EPLAN makró
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	Az EPLAN, a TIA Portal és más nevek a tulajdonosaik védjegyei. Az OpenECraft független projekt.
+ERP number	ERP-szám
 Earth electrode resistance RA (Ω)	Földelési ellenállás RA (Ω)
 Edit	Szerkesztés
 Editor	Szerkesztő
@@ -410,6 +413,7 @@ Machine	Gép
 Macro	Makró
 Macro name	Makrónév
 Macro of the library (default: its only macro)	A könyvtár makrója (alapértelmezés: egyetlen makrója)
+Macros	Makrók
 Main	Fő
 Main earthing busbar (device) it is connected to; empty: none	Fő földelősín (eszköz), amelyhez csatlakozik; üres: nincs
 Main earthing terminal	Fő földelősín
@@ -534,10 +538,12 @@ Not a macro file: {}	Nem makrófájl: {}
 Not a settings file: {}	Nem beállításfájl: {}
 Not a symbol id: {}	Nem szimbólumazonosító: {}
 Not a title block file: {}	Nem szövegmezőfájl: {}
+Not a valid part: {}	Nem érvényes alkatrész: {}
 Not a valid rule set file: {}	Nem érvényes szabálykészletfájl: {}
 Not applicable	Nem alkalmazható
 Not in the schematic	Nincs a kapcsolási rajzon
 Not passed	Nem felelt meg
+Not placed	Nincs elhelyezve
 Not rated	Nincs értékelve
 Not signed	Nincs aláírva
 Not tested	Nincs vizsgálva
@@ -555,6 +561,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
+Open link	Hivatkozás megnyitása
 Open the dialogs again that were open at exit in the reopened project	Az újra megnyitott projektben a kilépéskor nyitva lévő párbeszédablakok újbóli megnyitása
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	Az OpenECraft garancia nélkül érhető el. Számításai és ellenőrzései a tervezést segítik; az eredményeket szakképzett személynek kell ellenőriznie a vonatkozó szabványok és előírások szerint.
@@ -574,6 +581,7 @@ Overview	Áttekintés
 Own item of the visual inspection	A szemrevételezés saját pontja
 PCT loop	PCT-kör
 PCT loop overview	PCT-kör-áttekintés
+PDM number	PDM-szám
 PELV	PELV
 PL	PL
 PLC	PLC
@@ -900,9 +908,11 @@ The long side of the modules along the rows	A modulok hosszabb oldala a sorok me
 The macro needs a name	A makrónak névre van szüksége
 The month is 1 to 12 and the day one of that month	A hónap 1–12, a nap pedig e hónap egyik napja
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A teljes szélesség és magasság méretezve (felülnézetben a mélység; izometrikus nézetben nem)
+The part number must not be empty	A cikkszám nem lehet üres
 The plugin Project management is switched off	A Projektkezelés bővítmény ki van kapcsolva
 The plugin Sheets is switched off	A Rajzlapok bővítmény ki van kapcsolva
 The plugin of the lighting calculation is switched off	A világításszámítás bővítménye ki van kapcsolva
+The price refers to this many units	Az ár ennyi egységre vonatkozik
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
 The project has no collected file {}	A projektben nincs ilyen összegyűjtött fájl: {}
@@ -915,6 +925,7 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	Az előírt értékek nincsenek elérve
 The required values are reached	Az előírt értékek el vannak érve
 The sign-in was cancelled	A bejelentkezés megszakadt
+The symbol is placed in the project	A szimbólum használatban van a projektben
 The template has no parameter {}	A sablonnak nincs {} paramétere
 There is a connection symbol at this point already	Ezen a ponton már van kapcsolati szimbólum
 Thermal	Hőtechnika
@@ -1070,4 +1081,5 @@ yes	igen
 {}, together with the wire to {}	{}, a(z) {} felé menő vezetékkel együtt
 {}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} nem a padlón áll, válasszon padlón álló alkatrészt
+{}: {} is too large	{}: a(z) {} túl nagy
 ➕ Add accessory	➕ Tartozék hozzáadása

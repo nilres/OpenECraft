@@ -415,6 +415,13 @@ impl From<Stored> for Structures {
     }
 }
 
+impl super::Page {
+    /// The name of the page with its designation, e.g. `=A1+CAB1/3` ([`crate::structure::page_full_name`]).
+    pub fn full_name(&self) -> String {
+        crate::structure::page_full_name(self)
+    }
+}
+
 fn notation_rows(n: &crate::structure::notation::Notation) -> Vec<NotationRow> {
     n.aspects.iter().map(|a| NotationRow { aspect: AspectRef::Id(a.aspect.reserved_id()), prefix: a.prefix.clone(), separator: a.separator.clone() }).collect()
 }

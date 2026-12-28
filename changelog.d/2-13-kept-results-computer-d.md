@@ -1,0 +1,1 @@
+- **WASM plugins are not asked again at a reopen:** what the checks of a WASM plugin found is kept in the project folder. A reopened project asks the plugin only when the parts it reads, the language, the settings or the plugin itself changed (2.13, #1598).

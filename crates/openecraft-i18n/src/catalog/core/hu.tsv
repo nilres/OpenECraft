@@ -131,6 +131,7 @@ An option cannot hide all pages	Egy opció nem rejtheti el az összes oldalt
 Analog input module	Analóg bemeneti modul
 Analog output module	Analóg kimeneti modul
 Analysis	Analízis
+Another program changed library items of the master library during the send: the contents before that are in {}	Egy másik program a küldés közben megváltoztatta a törzskönyvtár elemeit: a korábbi tartalom itt van: {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Egy másik programnak, amelyben a projekt meg van nyitva, vannak a műveletnaplóban olyan módosításai, amelyek még nincsenek a fájlokban: azokat rá hagyjuk
 Another section here has this number	Egy másik szakasznak itt már ez a száma
 Antenna outlet	Antennaaljzat
@@ -272,6 +273,7 @@ Cannot delete {}: {}	{} nem törölhető: {}
 Cannot read the DWG file: {}	A DWG-fájl nem olvasható: {}
 Cannot read the position switch: {}	A helyzetkapcsoló nem olvasható: {}
 Cannot read the simulation step: {}	A szimulációs lépés nem olvasható: {}
+Cannot remove {}: {}	{} nem távolítható el: {}
 Canteen, break room	Étkező, pihenőszoba
 Capacitive sensor, 2-wire	Kapacitív érzékelő, 2 vezetékes
 Capacitive sensor, 3-wire	Kapacitív érzékelő, 3 vezetékes
@@ -388,7 +390,6 @@ Contactor coil KM (GOST)	Mágneskapcsoló tekercse KM (GOST)
 Contactor main contacts KM (GB)	Mágneskapcsoló főérintkezői KM (GB)
 Contactor main contacts KM (GOST)	Mágneskapcsoló főérintkezői KM (GOST)
 Contactor main contacts MC (JIS)	Mágneskapcsoló főérintkezői MC (JIS)
-Contacts	Érintkezők
 Contacts of relays, contactors and timers	Relék, mágneskapcsolók és időrelék érintkezői
 Contents	Tartalom
 Continued on the next page	Folytatás a következő oldalon
@@ -449,6 +450,7 @@ Cross-section {} carries {} A, less than the {} A of {}	A(z) {} keresztmetszet {
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	A(z) {}. lapon lévő kereszteződés nem illik a vezetékeihez: mind a négy irányban vezeték kell, és nem lehet ott csatlakozási pont
 Cubic metre per hour	Köbméter óránként
 Cubic metre per second	Köbméter másodpercenként
+Currency of the part prices	A cikkárak pénzneme
 Current capacity (A)	Áramterhelhetőség (A)
 Current consumption	Áramfelvétel
 Current of the mains and delta contactor	A hálózati és a delta mágneskapcsoló árama
@@ -496,7 +498,6 @@ Default folder of libraries	A könyvtárak alapértelmezett mappája
 Default folder of projects	A projektek alapértelmezett mappája
 Default folder of templates	A sablonok alapértelmezett mappája
 Default {} ({})	Alapértelmezés {} ({})
-Definition	Definíció
 Definition points on no line	Vezetéken kívüli definíciós pontok
 Definition points that contradict each other	Egymásnak ellentmondó definíciós pontok
 Degree	Fok
@@ -610,7 +611,6 @@ EMC cable gland	EMC-kábeltömszelence
 EMC environment	EMC-környezet
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP-cikktörzs és anyagjegyzék (CSV)
-ERP number	ERP-szám
 ETIM class	ETIM-osztály
 Earth electrode	Földelő
 Earth rod	Rúdföldelő
@@ -1022,6 +1022,7 @@ Inverter, DC/DC converter, charge controller	Inverter, DC/DC átalakító, tölt
 Is UTF-16: save the file as UTF-8	UTF-16 kódolású: mentse a fájlt UTF-8 kódolással
 Isolating and switching devices in the right places	Leválasztó és kapcsolókészülékek a megfelelő helyen
 It holds data of a newer version of OpenECraft: open the project again	Az OpenECraft egy újabb verziójának adatait tartalmazza: nyissa meg újra a projektet
+It is not known whether {} was sent: the folder does not answer ({}). The next send tells	Nem ismert, hogy {} el lett-e küldve: a mappa nem válaszol ({}). A következő küldés megmutatja
 Item	Elem
 Item ID	Tételazonosító
 Item number {} has {} segments, the numbering scheme of its kind has {}	A(z) {} tételszámnak {} szegmense van, a fajtája számozási sémájának {}
@@ -1091,6 +1092,7 @@ Letters (A, B, C)	Betűk (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Betűk az IEC 81346 előtt: -K1 relé és mágneskapcsoló, -H1 jelzőlámpa, -V1 dióda, -Y1 mágnesszelep
 Level sensor	Szintérzékelő
 Level switch	Szintkapcsoló
+Library items of the master library could not be put back: their former contents are in {}	A törzskönyvtár elemeit nem sikerült visszaállítani: korábbi tartalmuk itt van: {}
 Lifecycle state	Életciklus-állapot
 Light source	Fényforrás
 Lighting of the rooms (illuminance)	Helyiségek világítása (megvilágítás)
@@ -1393,7 +1395,13 @@ Not redone: another program or user changed {} since the undo	Nincs újra végre
 Not redone: {} changed {} since the undo	Nincs újra végrehajtva: {} módosította ezt: {} a visszavonás óta
 Not undone: another program or user changed {} since this step	Nincs visszavonva: egy másik program vagy felhasználó módosította ezt: {} e lépés óta
 Not undone: {} changed {} since this step	Nincs visszavonva: {} módosította ezt: {} e lépés óta
+Nothing can be sent: the master library cannot be read whole, and what is missing could be a newer state ({})	Semmi sem küldhető: a törzskönyvtár nem olvasható teljesen, és ami hiányzik, újabb állapot lehet ({})
+Nothing can be sent: the master library {} has an older file format, and older programs that still read it would misread the items. Open it with this version and save it first	Semmi sem küldhető: a(z) {} törzskönyvtár régebbi fájlformátumú, és a még azt olvasó régebbi programok hibásan olvasnák az elemeket. Előbb nyissa meg és mentse el ezzel a verzióval
+Nothing can be sent: the master library {} was written by a newer version	Semmi sem küldhető: a(z) {} törzskönyvtárat újabb verzió írta
 Nothing required	Semmi sincs előírva
+Nothing was sent: another program changed {} in the master library meanwhile. Try again	Semmi sem lett elküldve: egy másik program közben módosította a törzskönyvtárban: {}. Próbálja újra
+Nothing was sent: {} cannot be written ({})	Semmi sem lett elküldve: {} nem írható ({})
+Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Semmi sem lett elküldve: {} éppen könyvtárelemeket küld ebbe a törzskönyvtárba ({}). Próbálja újra egy pillanat múlva
 Number of NC contacts	Nyitóérintkezők száma
 Number of NO contacts	Záróérintkezők száma
 Number of auxiliary functions	Segédfunkciók száma
@@ -1436,6 +1444,7 @@ Only devices are mounted on a rail	Sínre csak készülékek szerelhetők
 Only revisions that are not released can be submitted	Csak a ki nem adott revíziók küldhetők be
 Only symbols of the symbol library can be scaled	Csak a szimbólumtár szimbólumai méretezhetők
 Only {}	Csak {}
+Only {} of {} items were sent: {} cannot be written ({})	Csak {} elem lett elküldve ennyiből: {}; {} nem írható ({})
 Open	Nyitott
 Open area	Nyílt terület
 Open connection point {} ({})	Nyitott csatlakozási pont: {} ({})
@@ -1911,6 +1920,9 @@ Round punch	Kerek lyukasztó
 Route {}	Nyomvonal {}
 Route {} has no control point {}	A(z) {} nyomvonalnak nincs {}. támpontja
 Routing list (3D)	Nyomvonallista (3D)
+Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	{}. nyomvonalvezetési szabály: semmi, amire vonatkozik, nem halad át azon a zsanéron, ahol ez van: {}. A(z) {}. lépés kimarad
+Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	{}. nyomvonalvezetési szabály: a(z) {}. lépés kábelcsatornája, fektetési útja vagy ajtóátvezetése már nem létezik, a lépés kimarad
+Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	{}. nyomvonalvezetési szabály: a(z) {} vezeték nem halad át azon a zsanéron, ahol ez van: {}. A(z) {}. lépés kimarad
 Row {} not found	A(z) {} sor nem található
 Row {}: no job	{}. sor: nincs megbízás
 Row {}: unknown status {}	{}. sor: ismeretlen állapot: {}
@@ -1989,6 +2001,7 @@ Selector switch SA (GB)	Választókapcsoló SA (GB)
 Selector switch SA (GOST)	Választókapcsoló SA (GOST)
 Semiconductor components	Félvezető alkatelemek
 Semiconductor contactor 3-pole	Félvezetős mágneskapcsoló, 3 pólusú
+Sending stopped and the master library was changed: {} cannot be written ({})	A küldés leállt, és a törzskönyvtár megváltozott: {} nem írható ({})
 Sensing distance	Kapcsolási távolság
 Sensing principle	Érzékelési elv
 Sensor and measurement	Érzékelés és mérés
@@ -2333,6 +2346,7 @@ The middle of the device would not be on the rail	A készülék közepe nem lenn
 The middle of the furniture has to lie in the floor plan of {}	A bútor közepének a(z) {} alaprajzán kell feküdnie
 The middle of the item would not be on its support	Az elem közepe nem lenne az alátámasztásán
 The middle of the task area has to lie in the floor plan of {}	A látási feladat területe közepének a(z) {} alaprajzán kell feküdnie
+The missing history of {} library items was added to the master library	{} könyvtárelem hiányzó előzményei bekerültek a törzskönyvtárba
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A hálózati listában nincsenek csatlakozók (J, P, X, CN, TB referenciák): adja meg azokat az alkatrészeket, amelyek érintkezői a NYÁK csatlakozásai
 The next free id is already in use	A következő szabad azonosító már foglalt
@@ -2362,6 +2376,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} rajzkeret a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A nyomtatási stílustábla a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The project cannot be written as files: {}	A projekt nem írható ki fájlokként: {}
+The project cannot send its library items to its own folder	A projekt nem küldheti a könyvtárelemeit a saját mappájába
 The project does not open: {}	A projekt nem nyitható meg: {}
 The project file {} is missing	A(z) {} projektfájl hiányzik
 The project folder holds a backup of {}: {}	A projektmappában van egy {} napi biztonsági mentés: {}
@@ -2663,6 +2678,7 @@ accepted	elfogadva
 added	hozzáadva
 and {} more parts	és még {} alkatrész
 and {} more task areas	és még {} látási feladat területe
+another sender took over the lock	egy másik küldő átvette a zárolást
 auto: {} (cable {})	auto: {} ({} kábel)
 auto: {} (connection class {})	auto: {} ({} összeköttetési osztály)
 auto: {} (potential {})	auto: {} ({} potenciál)
@@ -2684,6 +2700,7 @@ direct (no ducts)	közvetlen (csatornák nélkül)
 disturbing	zavaró
 does not contain	nem tartalmazza
 does not equal	nem egyenlő
+door crossing {} ({})	{} ajtóátvezetés ({})
 draft	piszkozat
 enclosures not bayed	a szekrények nincsenek sorolva
 equals	egyenlő
@@ -2787,6 +2804,9 @@ yellow	sárga
 {} cannot be changed	{} nem módosítható
 {} cannot be removed	{} nem távolítható el
 {} cannot be renamed	{} nem nevezhető át
+{} cannot be sent: another item of the master library has its file {}	{} nem küldhető el: a törzskönyvtár egy másik eleméé a fájlja: {}
+{} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} nem küldhető el: a törzskönyvtár egy másik elemének ez a kulcsa (küldje el azt az elemet is, vagy nevezze át ezt)
+{} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} nem küldhető el: a projekt nem saját fájlban tartja (a kulcsa vagy a fájlneve nem egyedi)
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	A műveletnapló {} módosítása ütközik a fájlokon időközben végzett módosításokkal: a fájlok megtartják értékeiket
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva azokra a fájlokra, amelyeket egy másik program időközben módosított
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	A műveletnapló egész mezőkre vonatkozó {} módosítása nem alkalmazható újra: a napló nem tartalmazza az értékeiket
@@ -2818,6 +2838,7 @@ yellow	sárga
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} git-egyesítési ütközést tartalmaz: két munkapéldány ugyanazt a kliensszámot vette fel. Szakítsa meg az egyesítést (git merge --abort), futtassa a resolve_client_clash parancsot a két ág egyikének egy példányában, véglegesítsen, és egyesítsen újra (egyesítés, nem rebase: git pull --no-rebase); állítsa be az egyesítési illesztőt; az egyik változat megtartása kétszer használt azonosítókat hagyna
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	A(z) {} feloldatlan git egyesítési ütközést tartalmaz: a fájl szövegként lett egyesítve. Vegye át a fájl egyik verzióját (git checkout --ours vagy --theirs), majd az újabb egyesítés előtt állítsa be a felosztott projektek egyesítő illesztőjét (merge_project_file)
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} egy egyesítési ütközés mindkét oldalát tartalmazza: oldja fel az ütközést a gitben, majd nyissa meg újra a projektet
+{} holds the former content of {}, kept by a send that was stopped: compare them, then remove it	{} a(z) {} korábbi tartalmát őrzi egy megszakadt küldésből: hasonlítsa össze őket, majd törölje a fájlt
 {} is a built-in function definition	{} beépített funkciódefiníció
 {} is a built-in property	{} beépített tulajdonság
 {} is a built-in scheme	{} beépített séma
@@ -2909,6 +2930,7 @@ yellow	sárga
 {} unused device data records removed	{} nem használt készülékadatrekord eltávolítva
 {} was changed by another program since it was read: open it again and repeat the changes	{} a beolvasás óta egy másik program által módosult: nyissa meg újra, és ismételje meg a módosításokat
 {} was not applied: {}	{} nem lett alkalmazva: {}
+{} was not sent: the master library has another state of it now	{} nem lett elküldve: a törzskönyvtárban most más állapota van
 {} wiring marks belong to wires that no longer exist	{} huzalozási jelölés már nem létező vezetékekhez tartozik
 {} without device tag on page {}	{0} készülékazonosító nélkül a(z) {1}. oldalon
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} nem fektethető át a(z) {}. támpontján: nincs út, amely fél vastagságnyira marad mindentől és {} mm sugárral hajlik. A támpontjai nélkül lesz fektetve; helyezze át a támpontot.
@@ -3060,6 +3082,7 @@ yellow	sárga
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: az eszköznek nincs főfunkciója, amely a szekrényelrendezésben elhelyezhető; használja ezt: place_panel_device
 {}: the device {} of PV array {} does not exist	{}: a(z) {} eszköz a(z) {} PV-mezőhöz nem létezik
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: a(z) {} gyűjtősínrendszeren lévő készülékek {} A-t vesznek fel {} egyidejűségi tényezővel, a névleges áram ({} A) felett
+{}: the door crossing {} has a loop of {} mm, the hinge needs {} mm	{}: a(z) {} ajtóátvezetés hurka {} mm, a zsanérhoz {} mm kell
 {}: the earthing busbar {} of PV array {} does not exist	{}: a(z) {} földelősín a(z) {} PV mezőhöz nem létezik
 {}: the freestanding PV array {} stands on {}	{}: a(z) {} szabadföldi PV-mező ezen áll: {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: a(z) {} és {} szabadföldi PV-mezők átfedik egymást
@@ -3071,11 +3094,14 @@ yellow	sárga
 {}: the further designation {} is not a reference designation	{}: a(z) {} további jelölés nem referenciajelölés
 {}: the further designation {} is the tag of another device	{}: a(z) {} további jelölés egy másik készülék azonosítója
 {}: the generator junction box {} of PV array {} does not exist	{}: a(z) {} generátor csatlakozódoboz a(z) {} PV mezőhöz nem létezik
+{}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: az előzmények nem mutatják, hogy a projekt állapota a törzskönyvtárban lévőből készült ({}). A küldés mindenkinél felülírja azt az állapotot
+{}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: a projekt előzményei nem olvashatók teljesen, és lehet, hogy a projekt eltávolította az elemet. Csak akkor kerül átvételre, ha kiválasztja
 {}: the labels of the two symbols differ	{}: a két szimbólum felirata eltér
 {}: the lightning protection has no earth electrode	{}: a villámvédelemnek nincs földelője
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a villámvédelemnek nincsenek falai, amelyek mentén futhatna: az épületnek nincsenek helyiségei vagy tetői
 {}: the module {} of PV array {} has no electrical data	{0}: a(z) {2} PV-mező {1} moduljának nincsenek elektromos adatai
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: az áram által átjárt párok nem illenek a funkciódefiníció csatlakozási pontjaihoz, a számítások ott megállnak
+{}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: a projekt visszatért az állapotához ({}), vagy az előzmények nem mutatják, hogy a forrásé abból készült. Csak akkor cserélődik le, ha kiválasztja az elemet
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: a készüléknél megadott \"{}\" névleges áram nem 0-nál nagyobb szám, a számítások az alkatrészéét veszik
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: a készüléknél megadott \"{}\" névleges teljesítmény nem 0-nál nagyobb szám, a számítások az alkatrészéét veszik
 {}: the representation type {} is not active in this project	{}: a(z) {} ábrázolástípus nem aktív ebben a projektben

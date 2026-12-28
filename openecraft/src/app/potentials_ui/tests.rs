@@ -10,7 +10,7 @@ fn frame(session: &mut Session) -> bool {
     let ctx = egui::Context::default();
     let mut overview = false;
     ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 700.))), ..Default::default() }, |ui| {
-        overview = potentials_pane(session, ui);
+        overview = potentials_pane(session, &[], ui);
     })
     .drop_without_applying_deltas();
     overview
@@ -158,7 +158,7 @@ fn a_refusal_stays_on_top_of_the_pane_through_idle_frames_until_the_user_acts() 
     keep_refusal(&ctx, ERROR_KEY, Some(refusal.clone()), true);
     for n in 0..3 {
         ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 700.))), time: Some(f64::from(n) * 0.1), ..Default::default() }, |ui| {
-            potentials_pane(&mut session, ui);
+            potentials_pane(&mut session, &[], ui);
         })
         .drop_without_applying_deltas();
         assert_eq!(shown(&ctx), Some(refusal.clone()), "frame {n}");

@@ -137,3 +137,46 @@ fn the_check_on_request_reads_every_file_as_a_step_of_its_origin() {
     let mut loose = Session::new(Project::default(), None);
     assert_eq!(loose.check_library(Origin::Mcp), None, "no folder");
 }
+
+/// The file of a check scheme, switched to `enabled` for the safety check by another program.
+fn scheme_file(fs: &Fs, manifest: &Path, enabled: bool) {
+    let mut stack = vec![manifest.parent().unwrap().join("library/general/check_scheme")];
+    while let Some(at) = stack.pop() {
+        for e in fs.list(&at).unwrap() {
+            if e.stat.is_dir {
+                stack.push(e.path);
+            } else {
+                let mut envelope: serde_json::Value = serde_json::from_slice(&fs.read(&e.path).unwrap()).unwrap();
+                envelope["item"]["checks"]["safety"]["enabled"] = serde_json::json!(enabled);
+                fs.write(&e.path, &serde_json::to_vec_pretty(&envelope).unwrap()).unwrap();
+            }
+        }
+    }
+}
+
+/// The file of a scheme says nothing of who wrote it: while the project is open the change is recorded, while it is
+/// closed the scheme is named before a release.
+#[test]
+fn a_check_scheme_changed_outside_is_recorded_or_named() {
+    let fs: Fs = MemoryFs::shared();
+    let (mut s, manifest) = folder_on(&fs);
+    s.prj.test_edit().check_settings.set_enabled("safety", true);
+    s.prj.test_edit().check_settings.set_enabled("wires", false);
+    s.commit(true);
+    s.fold_now();
+    s.poll_library();
+    assert!(s.schemes_changed_outside().is_empty());
+    scheme_file(&fs, &manifest, false);
+    s.poll_library().unwrap();
+    assert!(!s.prj.checks().is_enabled("safety"));
+    let changes = &s.prj.check_settings.agent_changes;
+    assert!(changes.iter().any(|c| c.name.starts_with("safety") && c.safety && c.by == "library files"), "{changes:?}");
+    s.fold_now();
+    let name = s.prj.checks().scheme.unwrap().name.clone();
+    drop(s);
+    scheme_file(&fs, &manifest, true);
+    let loaded = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap();
+    let mut s = Session::new(Project::default(), None);
+    s.replace_in(Some(fs.clone()), loaded.project, Some(manifest.display().to_string()), None);
+    assert_eq!(s.schemes_changed_outside(), [name]);
+}

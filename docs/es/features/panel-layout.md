@@ -70,7 +70,7 @@ los muestran.
 - **Punto de agarre y punto de montaje.** Un elemento arrastrado solo o colocado se sujeta por
   uno de sus puntos, el *punto de agarre* (rojo): los bordes y el centro del clip de carril de
   un dispositivo, las esquinas, los centros de los bordes y el centro de su parte trasera, o
-  los taladros de su artículo. `A` toma el siguiente (*Ajustes › Teclas y gestos*). Los puntos
+  los taladros y puntos de agarre de su artículo. `A` toma el siguiente (*Ajustes › Teclas y gestos*). Los puntos
   de montaje al alcance (azules) se marcan: los extremos y el centro de un carril, los puntos
   de una cara, de una placa de montaje o del frente de un elemento, los taladros. Soltado
   sobre uno, el elemento se monta allí; lo que está montado en él se mueve con él. Funciona en
@@ -1521,8 +1521,25 @@ sirve (hilos, cables, tubos o todos) y las clases que admite. Los comandos
 `add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` y `list_door_crossings` los
 escriben y listan, y la comprobación *Pasos de puerta* notifica el que sobresale de su hoja,
 se solapa con otro o cuya hoja ya no existe. Cuando cambian las hojas de la
-puerta, un paso conserva su bisagra. Por ahora solo se guardan y se comprueban: los
-hilos, cables y tubos siguen cruzando la bisagra como sin ellos (hoja de ruta 2.27).
+puerta, un paso conserva su bisagra. Lo que va a un aparato de la puerta
+recorre la puerta hasta el paso de su hoja previsto para su tipo o clase, y si no hay ninguno,
+hasta uno abierto a todos; de varios, hasta el más cercano. Allí cruza tan cerca de su aparato
+como lo permite el ancho, y la longitud fijada para el bucle cuenta en la longitud del hilo
+(0: como sin paso). Si ningún paso lo admite, cruza como en una puerta sin pasos. Un camino
+llevado a mano por la puerta cruza a la altura de su último punto en ella. Los pasos de los
+tubos cuentan en su longitud calculada; el camino de un tubo en 3D todavía no los sigue (hoja
+de ruta 2.27).
+
+Una regla de tendido puede nombrar un paso como una canaleta: *por* él o *no por* él, para un
+hilo, un potencial, una clase, todos los cables o todos los hilos. Elige entre los pasos de la
+hoja que admiten el hilo o el cable: de varios en una regla se toma el previsto para él o el más
+cercano, y gana la regla más alta. Si una regla evita todos los pasos, el hilo cruza como en una
+puerta sin pasos. Los conductores de un cable siguen las reglas de su cable, y un camino llevado a
+mano por la puerta cruza donde está tendido. La comprobación *Reglas de tendido* nombra un paso de
+la regla que no se pudo seguir. La vista frontal de la puerta muestra cada paso como una zona
+rayada en la bisagra con su nombre, a trazos porque está en el interior; la vista 3D, las páginas
+impresas y las vistas del modelo 3D con puertas también lo muestran. Los modelos 3D exportados (STEP, IFC y
+otros) omiten los pasos.
 
 Los hilos de un armario con canaletas en su placa de montaje discurren por las canaletas
 (el ajuste de diseño *Tender los cables en 3D* los tiende como cables en su lugar). En un
@@ -1795,7 +1812,8 @@ cambia un tramo, `follow_route` tiende un recorrido junto a su `leader`, en todo
 camino o de `from` a `to` (sus propios puntos de paso de antes y después se conservan), y sin estos datos lo suelta. `show_route` muestra esquina por esquina cómo pasa un recorrido, con las caras y
 canaletas en las que pueden estar sus puntos; `lay_route` lo tiende en un paso por una
 lista de `points`, con `followers` a su lado, en la cuadrícula de los puntos de paso salvo
-con `exact`. Cada una de estas órdenes responde con la `route` resultante: longitud y
+con `exact`; con `auto` en un punto y `auto_end`, el enrutado automático tiende el tramo
+hasta él y el que va hasta el extremo, como *Enrutar a mano*. Cada una de estas órdenes responde con la `route` resultante: longitud y
 camino, `missed_points`, `automatic_stretches`, `in_front` (puntos en una cara donde hay
 un aparato: el recorrido pasa por delante) y `problem`. `list_routing` con `by_hand`
 lista solo los recorridos tendidos a mano y los que siguen a otro; `ways` añade el camino

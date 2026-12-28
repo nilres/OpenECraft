@@ -72,6 +72,10 @@ pub struct Header {
     pub signed_by: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub signed_on: String,
+    /// What the report came to when it was signed: the verdicts and the limits they rest on, which the project gives and
+    /// may change later. Empty for a report signed by an earlier build.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub sealed: BTreeMap<String, String>,
     /// The visual inspection: `ok`, `failed` or `n/a` by item (`crate::inspection::CHECKS`).
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub checks: BTreeMap<String, String>,

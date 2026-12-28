@@ -13,10 +13,12 @@ pub struct ClientId(pub u64);
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Origin {
-    #[default]
+    /// A person's edit, which the sign-offs rely on (`openecraft_core::signoff`): never the default, a way in that says
+    /// nothing is a program's.
     Editor,
     Cli,
     Mcp,
+    #[default]
     Plugin,
     Import,
 }
@@ -107,7 +109,7 @@ fn library_differs(before: &FieldValue, after: &FieldValue) -> bool {
         (FieldValue::electrical(a), FieldValue::electrical(b)) => a.rule_sets != b.rule_sets,
         (FieldValue::languages(a), FieldValue::languages(b)) => a.dictionary != b.dictionary,
         (FieldValue::marking(a), FieldValue::marking(b)) => a.schemes != b.schemes,
-        _ => matches!(after.name(), "parts" | "symbols" | "forms" | "property_db" | "page_templates" | "layers" | "plot_table" | "page_types" | "scripts" | "numbering_schemes" | "comparison_schemes"),
+        _ => matches!(after.name(), "parts" | "symbols" | "forms" | "property_db" | "page_templates" | "layers" | "plot_table" | "page_types" | "scripts" | "numbering_schemes" | "comparison_schemes" | "component_classes"),
     }
 }
 

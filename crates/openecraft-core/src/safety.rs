@@ -251,24 +251,27 @@ pub fn evaluate(prj: &Project, f: &SafetyFunction) -> Evaluation {
 
 /// Check messages of the safety functions.
 pub fn problems(prj: &Project) -> Vec<Issue> {
+    prj.electrical.safety.iter().flat_map(|f| problems_of(prj, f)).collect()
+}
+
+/// The [`problems`] of one safety function.
+pub fn problems_of(prj: &Project, f: &SafetyFunction) -> Vec<Issue> {
     let mut out = Vec::new();
-    for f in &prj.electrical.safety {
-        let e = evaluate(prj, f);
-        for s in &e.subsystems {
-            for p in &s.problems {
-                out.push(crate::issue!(Severity::Warning, None, "Safety function {}: {}", f.name, p));
-            }
-            for p in &s.notes {
-                out.push(crate::issue!(Severity::Info, None, "Safety function {}: {}", f.name, p));
-            }
+    let e = evaluate(prj, f);
+    for s in &e.subsystems {
+        for p in &s.problems {
+            out.push(crate::issue!(Severity::Warning, None, "Safety function {}: {}", f.name, p));
         }
-        match e.achieved {
-            Some(a) if a < f.required => out.push(crate::issue!(Severity::Error, None, "Safety function {} reaches PL {}, PL {} is required", f.name, a.title(), f.required.title())),
-            None if f.subsystems.is_empty() => {
-                out.push(crate::issue!(Severity::Warning, None, "Safety function {} has no subsystems", f.name))
-            }
-            _ => {}
+        for p in &s.notes {
+            out.push(crate::issue!(Severity::Info, None, "Safety function {}: {}", f.name, p));
         }
+    }
+    match e.achieved {
+        Some(a) if a < f.required => out.push(crate::issue!(Severity::Error, None, "Safety function {} reaches PL {}, PL {} is required", f.name, a.title(), f.required.title())),
+        None if f.subsystems.is_empty() => {
+            out.push(crate::issue!(Severity::Warning, None, "Safety function {} has no subsystems", f.name))
+        }
+        _ => {}
     }
     out
 }

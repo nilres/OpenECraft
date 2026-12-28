@@ -15,6 +15,7 @@ A page type key is lower case letters, digits and _: {}	La chiave di un tipo di 
 A page type that connects automatically must be analysed	Un tipo di pagina che collega automaticamente deve essere analizzato
 A pipe run keeps its corners: remove it and add it anew	Un percorso tubazioni mantiene i suoi vertici: rimuoverlo e aggiungerlo di nuovo
 A report definition named {} exists already	Esiste già una definizione di report chiamata {}
+A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Una regola di instradamento richiede una canalina, un percorso di instradamento o un passaggio porta da attraversare o da evitare
 A segment cannot be moved below itself	Un segmento non può essere spostato sotto se stesso
 A segment needs two different nodes	Un tratto richiede due nodi diversi
 A standard cannot hold {} yet: only {}	Una norma non può ancora contenere {}: solo {}
@@ -77,6 +78,7 @@ Also properties without a value	Anche le proprietà senza valore
 Also remove entries the project no longer uses	Rimuovi anche le voci non più utilizzate dal progetto
 Also renumber terminal strips, plugs and PLC cards	Rinumera anche morsettiere, connettori e schede PLC
 Also renumber wires with a fixed number	Rinumera anche i conduttori con numero fisso
+Also send every item the master library does not have	Invia anche ogni elemento che la libreria principale non ha
 Also the items of layers that are not printed	Anche gli elementi dei livelli non stampati
 Also what inactive project options switch off; these hits name their option	Anche ciò che le opzioni di progetto inattive disattivano; questi risultati indicano la loro opzione
 Altitude of the site in m	Altitudine del sito in m
@@ -461,6 +463,7 @@ Give the latitude and the longitude together	Indicare insieme latitudine e longi
 Give the latitude and the longitude: the reference point of the plot has none	Indicare latitudine e longitudine: il punto di riferimento del lotto non ne ha
 Give the month and the day together	Indicare insieme mese e giorno
 Give the name and the text of the file, or remove	Indicare il nome e il testo del file, oppure remove
+Give the segments or the scheme of a plugin, not both	Indicare i segmenti o lo schema di un plugin, non entrambi
 Give the text of a weather file (epw), synthetic or remove	Indicare il testo di un file meteo (epw), synthetic o remove
 Give the window (id) or the room	Indicare la finestra (id) o il locale
 Give x and y or a symbol	Indicare x e y o un simbolo
@@ -530,6 +533,8 @@ Identifier, e.g. A1 or CAB1	Identificatore, ad es. A1 o CAB1
 Ids of interruption points	ID dei punti di interruzione
 Ids of page items	ID degli elementi di pagina
 Ids of symbols and connection symbols (default: all symbols of the page)	Id di simboli e simboli di collegamento (predefinito: tutti i simboli della pagina)
+Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	ID delle canaline e dei percorsi di instradamento da attraversare, in ordine, e dei passaggi porta da usare, separati da virgola
+Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	ID delle canaline, dei percorsi di instradamento e dei passaggi porta da evitare, separati da virgola
 Ids of the kept content (default: all of it)	Id del contenuto conservato (predefinito: tutto)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Illuminamento sul piano di lavoro che il campo deve raggiungere, in lx; senza: quanto richiede il locale
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Illuminamento esterno raggiunto da metà delle ore diurne di un anno, in lx; 0: non noto
@@ -697,7 +702,7 @@ Lists the simulation scenarios of the project with their steps	Elenca gli scenar
 Lists the source and target languages of the project texts with the number of untranslated lines	Elenca le lingue di origine e di destinazione dei testi del progetto con il numero di righe non tradotte
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Elenca la gestione strutture: aspetti delle pagine, identificatori definiti e utilizzati, aree di lavoro
 Lists the subprojects taken out of the project, or the project it was taken from	Elenca i sottoprogetti estratti dal progetto o il progetto da cui è stato estratto
-Lists the symbols that can be placed, with their connection points relative to the insertion point	Elenca i simboli posizionabili, con i loro punti di connessione relativi al punto di inserimento
+Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Elenca i simboli proposti per il posizionamento, con i loro punti di connessione relativi al punto di inserimento; uno ritirato solo se la ricerca è la sua chiave o il suo nome
 Lists the terminal strips with their number of terminals and length on the rail	Elenca le morsettiere con il numero di morsetti e la lunghezza sulla guida
 Lists the terminations chosen for wire ends and the kinds there are	Elenca le terminazioni scelte per le estremità dei fili e i tipi disponibili
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Elenca i cartigli (integrati e quelli del progetto) con i loro elementi, quello predefinito del progetto e i segnaposto
@@ -796,6 +801,7 @@ Name both the building and the roof, or neither for a freestanding PV array	Indi
 Name in the list of templates	Nome nell'elenco dei modelli
 Name of a revision or checkpoint of the project to compare with instead	Nome di una revisione o di un punto di controllo del progetto con cui confrontare invece
 Name of a scenario of the project to play	Nome di uno scenario del progetto da eseguire
+Name of a scheme a plugin offers for the kind (offered of list_numbering_schemes), copied into the project in place of segments	Nome di uno schema che un plugin offre per il tipo (offered di list_numbering_schemes), copiato nel progetto al posto di segments
 Name of the assembly	Nome dell'assieme
 Name of the bar, e.g. L1 -Q1	Nome della barra, ad es. L1 -Q1
 Name of the block	Nome del blocco
@@ -828,6 +834,7 @@ Name of the work area	Nome dell'area di lavoro
 Name or id; the tag for places	Nome o ID; per i posizionamenti la sigla
 Name placed by hand: X offset from the insertion point in mm	Nome posizionato manualmente: scostamento X dal punto di inserimento in mm
 Name placed by hand: Y offset from the insertion point in mm	Nome posizionato manualmente: scostamento Y dal punto di inserimento in mm
+Name the folder to send to: the project has no master library (set_library_master)	Indicare la cartella a cui inviare: il progetto non ha una libreria principale (set_library_master)
 Name, e.g. light blue	Nome, ad es. azzurro
 Name, e.g. the location +M1	Nome, ad es. il luogo +M1
 Name, parameters, formulas and page conditions of a project template	Nome, parametri, formule e condizioni di pagina di un modello di progetto
@@ -849,6 +856,7 @@ No air-termination rod {} on building {}	Nessuna asta di captazione {} sull'edif
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Nessuna verifica integrata si chiama {}: l'impostazione vale per una verifica di un plugin con questo nome (list_checks)
 No built-in page type {}	Nessun tipo di pagina predefinito {}
 No bus system {}	Nessun sistema bus {}
+No cable duct, routing path or door crossing {}	Nessuna canalina, percorso di instradamento o passaggio porta {}
 No checkpoint {}	Nessun punto di controllo {}
 No comparison scheme {}	Nessuno schema di confronto {}
 No connection class {}	Nessuna classe di collegamento {}
@@ -874,6 +882,7 @@ No page template named {}	Nessun modello di pagina denominato {}
 No page type {}	Nessun tipo di pagina {}
 No panel item with id {}	Nessun elemento del layout con ID {}
 No plot frame named {}	Nessuna cornice di stampa denominata {}
+No plugin offers a numbering scheme {} for the kind {}	Nessun plugin offre uno schema di numerazione {} per il tipo {}
 No potential definition {}	Nessuna definizione di potenziale {}
 No project function definition {}	Nessuna definizione di funzione di progetto {}
 No reference drawing {}	Nessun disegno di riferimento {}
@@ -942,6 +951,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Solo per questo tipo di elemento di libreria (ad es. plot_frame): general da solo gli dà solo General, un ordine vuoto lo riporta all'elenco del progetto
 Only lines without a translation into this language	Solo righe senza traduzione in questa lingua
 Only list the new tags, change nothing	Elenca solo le nuove sigle, non modificare nulla
+Only list what would be sent (default true); false sends it	Elenca solo ciò che verrebbe inviato (predefinito true); false lo invia
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Solo gli strumenti di misura, le funzioni generiche e le funzioni che trasmettono il potenziale dichiarano coppie di punti di connessione
 Only schematic, overview and graphics pages keep a grid size	Solo le pagine di schema, di panoramica e grafiche mantengono una dimensione della griglia
 Only shows the package, no job is recorded	Mostra solo il pacchetto, nessuna commessa viene registrata
@@ -955,6 +965,7 @@ Only the pages of this work area (list_structure)	Solo le pagine di questa area 
 Only the settings that come from this level: default, company, workstation, user or project	Solo le impostazioni che provengono da questo livello: default, company, workstation, user o project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Solo i simboli di questo dispositivo o le definizioni di cavo di questo cavo (la sua sigla)
 Only these identifying letters (separated by commas, e.g. K,Q)	Solo queste lettere identificative (separate da virgole, ad es. K,Q)
+Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Solo questi elementi, come <kind>:<key> separati da virgole (i nomi elencati dalla risposta). Un elemento contrassegnato uncertain viene inviato solo se indicato qui: la cronologia non mostra che il suo stato derivi da quello della libreria master, che l'invio sovrascrive per tutti
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Solo questi tipi, separati da virgole: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Solo questi tipi, separati da virgole: page, function_text, text, description
 Only these objects (ids of page items)	Solo questi oggetti (ID degli elementi di pagina)
@@ -1247,6 +1258,7 @@ Segments not to use, comma separated	Tratti da non utilizzare, separati da virgo
 Segments of the scheme: {}	Segmenti dello schema: {}
 Selective up to this short-circuit current in kA (0: not given)	Selettivo fino a questa corrente di cortocircuito in kA (0: non indicata)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selettività e protezione di back-up di coppie di dispositivi dalle tabelle dei produttori, per codice articolo; aggiunge, sostituisce o rimuove una voce
+Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	Invia elementi di libreria del progetto con le loro revisioni a una libreria principale (un'altra cartella di progetto o di libreria), cosa che l'annullamento non ritira: elenca ciò che verrebbe inviato, a meno che dry_run sia false. Vengono inviati gli elementi più recenti nel progetto, uno nuovo solo se nominato o con new. Un elemento più recente nella libreria principale, modificato su entrambi i lati o rimosso su un lato non viene mai scritto ed è elencato con il suo caso ed entrambe le date (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): sincronizzare prima (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Porta simboli, testi, immagini e forme dietro agli altri dello stesso tipo
 Separator: semicolon, comma or tab	Separatore: semicolon, comma o tab
 Sequences of commands kept in the project, each a command of its own	Sequenze di comandi conservate nel progetto, ognuna un comando a sé
@@ -1492,6 +1504,7 @@ The plugin program failed: {}	Il programma del plugin non è riuscito: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	I punti del suo asse nella pianta del locale (x, z in mm), dalla partenza all'uscita; senza: dal centro del locale alla sua porta
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Il potenziale prosegue attraverso i poli (da 1 a 2, da 3 a 4, da N a N'): i conduttori successivi ne prendono colore e sezione; senza indicazione, come prevede il modello di funzione
 The program as Structured Text	Il programma come testo strutturato
+The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	La cartella di progetto (o il suo manifesto) o di libreria a cui inviare; predefinita: la libreria principale del progetto (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Il progetto non ha lo schema di verifica {}, e non può essere letto come file: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Il progetto non ha codici letterali: scegliere uno schema o impostare i codici delle classi
 The project has no library item {} of the kind {}	Il progetto non ha alcun elemento di libreria {} del tipo {}
@@ -1509,6 +1522,7 @@ The scheme names columns the report does not have: {}	Lo schema indica colonne c
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	I segmenti nel loro ordine: oggetti con una chiave key (un segmento points è confrontato con i punti di connessione dell'elemento), un nome mostrato name (predefinito: quello del segmento fornito con la chiave) e il passo step dei nuovi numeri (predefinito 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	La quota di luce diurna che la sporcizia lascia passare sul vetro delle finestre, superiore a 0 fino a 1 (predefinito 0,9)
 The share of the wire's length must be from 0 to 1	La frazione della lunghezza del conduttore deve essere tra 0 e 1
+The standard of the project whose items are sent, to its own master library; default: general	La norma del progetto i cui elementi vengono inviati, alla propria libreria principale; predefinita: general
 The standard to copy it from (default: the one it resolves from)	La norma da cui copiarlo (predefinita: quella da cui viene risolto)
 The standard to copy it into	La norma in cui copiarlo
 The standard to remove it from	La norma da cui rimuoverlo
@@ -1757,12 +1771,14 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} and {} are needed together	{} e {} sono richiesti insieme
 {} cannot be bayed to itself	{} non può essere affiancato a se stesso
 {} cannot be mounted on the {}	{} non può essere montato su {}
+{} cannot be sent ({}): the state of the master library is never overwritten. Synchronize first (sync_library)	{} non può essere inviato ({}): lo stato della libreria principale non viene mai sovrascritto. Sincronizzare prima (sync_library)
 {} cannot be translated: only the values of text properties can	{} non può essere tradotto: solo i valori delle proprietà di testo possono esserlo
 {} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} non può prendere il valore di una regione: possono farlo solo le proprietà di dispositivi, funzioni, morsetti e punti di collegamento PLC senza formato che consentono un valore per oggetto
 {} exists already: pass merge to make both one identifier	{} esiste già: indica merge per unire i due in un solo identificatore
 {} has no enclosure bayed to its right side	{} non ha alcun armadio affiancato sul lato destro
 {} has no enclosure system; give one	{} non ha un sistema di armadi; indicane uno
 {} has no mounting plane {}	{} non ha alcun piano di montaggio {}
+{} has no price in {}	{} non ha un prezzo in {}
 {} has no window to the sky	{} non ha finestre verso il cielo
 {} is a built-in frame; give the frame a new name	{} è una cornice integrata; assegna alla cornice un nuovo nome
 {} is a built-in title block; give the title block a new name	{} è un cartiglio integrato; assegna un nuovo nome al cartiglio
@@ -1772,6 +1788,7 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} is ambiguous: use #id:pin	{} è ambiguo: usa #id:pin
 {} is an enclosure already	{} è già un armadio
 {} is no EPLAN variant of part {} and no symbol of the project	{} non è una variante EPLAN dell'articolo {} né un simbolo del progetto
+{} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} non è un elemento di libreria diverso dalla libreria principale (i nomi sono <kind>:<key>, come li elenca la prova)
 {} is not a connection point (TAG:PIN)	{} non è un punto di connessione (SIGLA:PIN)
 {} is not a language of the project	{} non è una lingua del progetto
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} non è un codice messaggio come mostrato da check (ad es. wires.3f9a1c)
@@ -1793,4 +1810,3 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {}: part {} is discontinued	{}: l'articolo {} è fuori produzione
 {}: part {} is discontinued, successor {}	{}: l'articolo {} è fuori produzione, successore {}
 {}: the program to run is missing	{}: manca il programma da eseguire
-{}: {} is too large	{}: {} è troppo grande

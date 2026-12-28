@@ -33,6 +33,8 @@ fn job(key: &str, e: usize) -> Job {
         laying: crate::model::routing3d::Laying::Surface,
         core: None,
         steps: Vec::new(),
+        crossing: Vec::new(),
+        crossed: Default::default(),
     }
 }
 

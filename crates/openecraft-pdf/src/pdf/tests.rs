@@ -75,6 +75,25 @@ fn cross_references_are_links() {
     assert!(pdf.contains("(-K1) Tj"));
 }
 
+/// F08.16: the pins of two coupled plugs name each other, each with a link to the page of the other.
+#[test]
+fn mated_pins_of_coupled_plugs_are_links() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "2", "", PageKind::Schematic));
+    for (page, sym, tag) in [(0, "plug_f", "-A1-X1"), (1, "plug_m", "-X5")] {
+        let id = prj.new_id();
+        prj.pages[page].symbols.push(openecraft_core::model::SymbolInst { id, sym: sym.into(), tag: tag.into(), label: "1".into(), pos: p(100.0, 100.0), ..Default::default() });
+    }
+    let before = document(&prj);
+    openecraft_core::plugs::couple(&mut prj, "-A1-X1", "-X5").unwrap();
+    let coupled = document(&prj);
+    assert_eq!(coupled.matches("/Subtype /Link").count(), before.matches("/Subtype /Link").count() + 2);
+    for text in ["(-X5 /2.", "(-A1-X1 /1."] {
+        assert!(coupled.contains(text) && !before.contains(text), "{text}");
+    }
+}
+
 #[test]
 fn text_encoding_and_metrics() {
     assert_eq!(pdf_string("a(b)\\"), "a\\(b\\)\\\\");
@@ -852,4 +871,70 @@ fn a_title_block_of_a_standard_is_printed() {
     prj.standards.order = vec!["acme".into()];
     let acme = document(&prj);
     assert!(acme.contains("(of ACME) Tj") && !acme.contains("(of General) Tj"));
+}
+
+#[test]
+fn a_front_view_that_repeats_is_drawn_once_and_placed_at_every_device() {
+    use openecraft_core::parts::{Model2d, Prim2d};
+    let mut prj = demo_project();
+    let mounting = prj.pages.iter().position(|p| matches!(p.kind, openecraft_core::model::PageKind::Mounting(_))).unwrap();
+    let e = &mut prj.layout.enclosures[0];
+    let mut it = e.items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Device && i.face == openecraft_core::panel::Face::Plate).unwrap().clone();
+    e.items.retain(|i| i.kind != openecraft_core::panel::ItemKind::Device);
+    (it.part, it.w, it.h, it.rotation) = ("REPEATED".into(), 18.0, 90.0, None);
+    for n in 0..4 {
+        // The last one is wider and has a drawing of its own.
+        let w = if n == 3 { 20.0 } else { 18.0 };
+        e.items.push(openecraft_core::panel::PanelItem { id: 990_000 + n, tag: format!("-F9{n}"), x: 41.3 + 23.7 * n as f32, y: 77.1, w, ..it.clone() });
+    }
+    let mut prims: Vec<Prim2d> = (0..12).map(|i| Prim2d::Line { a: [1.0, i as f32], b: [17.0, i as f32 * 2.0] }).collect();
+    prims.push(Prim2d::Text { pos: [2.0, 40.0], text: "FRONT".into(), size: 3.0 });
+    prj.parts.push(openecraft_core::model::Part { number: "REPEATED".into(), model_2d: Some(Model2d { width: 18.0, height: 90.0, prims }.into()), ..Default::default() });
+    // On a second page too: the document holds one drawing of each size.
+    let mut copy = prj.pages[mounting].clone();
+    copy.id = 990_100;
+    prj.pages.push(copy);
+    for layers in [false, true] {
+        let pdf = plain(&export(&prj, Options { layers, ..Default::default() }));
+        assert_eq!(pdf.matches("/Subtype /Form").count(), 2, "{layers}");
+        assert_eq!((pdf.matches(" cm /V0 Do Q").count(), pdf.matches(" cm /V1 Do Q").count()), (6, 2), "{layers}");
+        assert_eq!(pdf.matches("(FRONT) Tj").count(), 8, "{layers}");
+    }
+}
+
+#[test]
+fn a_comment_goes_to_the_page_it_was_made_on() {
+    use crate::pdf_comments::{import, Imported};
+    let mut prj = demo_project();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let ids: Vec<u64> = prj.pages.iter().map(|p| p.id).collect();
+    // A note on page `k` of the PDF.
+    let noted = |pdf: &str, k: usize, text: &str| {
+        let at = pdf.match_indices("/Annots [").nth(k).unwrap().0 + "/Annots [".len();
+        format!("{}<< /Type /Annot /Subtype /Text /Rect [100 100 120 120] /Contents ({text}) /T (Anna) >> {}", &pdf[..at], &pdf[at..])
+    };
+    let add = |prj: &mut Project, pdf: String| import(prj, pdf.as_bytes(), "me", &[], "2026-12-28").unwrap();
+    let page_of = |prj: &Project, text: &str| prj.review.live_comments().find(|c| c.text == text).map(|c| c.page);
+    let one = Imported { comments: 1, ..Default::default() };
+
+    let selection = document_pages_with(&prj, &an, &[2, 4], Options::default());
+    assert_eq!(add(&mut prj, noted(&selection, 1, "Selection")), one);
+    assert_eq!(page_of(&prj, "Selection"), Some(ids[4]));
+    // Pages moved since the export, and a page deleted since.
+    let all = document_with(&prj, &an);
+    prj.pages.swap(0, 3);
+    assert_eq!(add(&mut prj, noted(&all, 3, "Moved")), one);
+    assert_eq!(page_of(&prj, "Moved"), Some(ids[3]));
+    prj.pages.retain(|p| p.id != ids[1]);
+    assert_eq!(add(&mut prj, noted(&all, 1, "Deleted")).outside, 1);
+    // A page of its own somebody put into the PDF, and an export of an older version.
+    let own = noted(&all, 4, "Foreign").replace(&format!(" /{PAGE_KEY} ({})", ids[4]), "");
+    assert_eq!(add(&mut prj, own).outside, 1);
+    let old = ids.iter().fold(noted(&all, 0, "Old"), |pdf, id| pdf.replace(&format!(" /{PAGE_KEY} ({id})"), ""));
+    assert!(!old.contains(PAGE_KEY));
+    assert_eq!(add(&mut prj, old), one);
+    assert_eq!(page_of(&prj, "Old"), Some(prj.pages[0].id));
+    // Pages without ids of their own are matched by their order.
+    prj.pages[1].id = 0;
+    assert!(!document_pages(&prj, &openecraft_analysis::builtin_analysis(&prj), &[0]).contains(PAGE_KEY));
 }

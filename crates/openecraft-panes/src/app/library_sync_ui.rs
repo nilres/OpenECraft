@@ -9,8 +9,10 @@
 //! (roadmap 3.5 PR 2: the updates of a company's master library are offered with a diff). A
 //! master the project follows ([`follow`], roadmap 3.8) has its newer items taken before the dialog shows the rest.
 //! A dialog is of one standard of the project (roadmap 3.6 PR 4), General or another, each with its own master.
+//! *Send back…* shows the other way in its place (`library_send_ui`).
 
 use super::library_items_ui::time_text;
+use super::library_send_ui::{library_send_body, SendAction, SendDialog};
 use crate::session::Session;
 use openecraft_api::builtin::standards;
 use openecraft_core::fsys::Fs;
@@ -18,6 +20,7 @@ use openecraft_core::model::standards::GENERAL;
 use openecraft_core::model::Project;
 use openecraft_core::store::history::Synced;
 use openecraft_core::store::layout;
+use openecraft_core::store::library_send::Sent;
 use openecraft_core::store::library_sync::{self, Case, Field, Moved, Row, Side, SyncPlan};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -41,6 +44,8 @@ pub struct SyncDialog {
     pub update_placements: bool,
     /// The row whose diff is shown, with its fields ([`library_sync::item_diff`]; none: not at hand).
     pub shown: Option<(String, Option<Vec<Field>>)>,
+    /// Its items are taken without asking ([`follow`]).
+    unasked: bool,
 }
 
 impl SyncDialog {
@@ -60,7 +65,7 @@ impl SyncDialog {
         let mut plan = library_sync::plan(&ours, &theirs);
         library_sync::ask_for_used(&session.prj, &ours, &theirs, &mut plan, &standards::moved);
         let chosen = plan.rows.iter().filter(|r| r.case.takeable()).map(|r| (r.name(), proposed(r))).collect();
-        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), update_placements: true, shown: None };
+        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), update_placements: true, shown: None, unasked: false };
         let first = dialog.rows().find(|r| r.case == Case::SourceNewer).map(Row::name);
         dialog.show(first.as_deref());
         dialog
@@ -80,10 +85,19 @@ impl SyncDialog {
         self.theirs.standard()
     }
 
+    pub(super) fn fs(&self) -> &Fs {
+        &self.fs
+    }
+
     /// Shows the diff of the row of the name `name` (none: no diff).
     pub fn show(&mut self, name: Option<&str>) {
         let row = name.and_then(|n| self.plan.rows.iter().find(|r| r.name() == n));
         self.shown = row.map(|r| (r.name(), library_sync::item_diff(&self.ours, &self.theirs, r)));
+    }
+
+    /// What cannot be read of the project's history: nothing is proposed or followed until it can.
+    pub fn gaps(&self) -> Vec<String> {
+        self.ours.history.check(&[])
     }
 
     /// Whether the rows hold one newer in the source.
@@ -142,16 +156,22 @@ impl SyncDialog {
     /// Takes the chosen rows into the session's project as one undo step `sync_library`, the
     /// notes left on its writer for the save; gives the number of items taken. When the project
     /// changed since the plan was made, the plan is made again (keeping the choices of the rows
-    /// it still has) and nothing is taken.
+    /// that are as they were) and nothing is taken.
     pub fn apply(&mut self, session: &mut Session) -> Result<usize, String> {
         if writes(session) != self.made || folder_of(session) != self.folder {
             let chosen = std::mem::take(&mut self.chosen);
+            let before = std::mem::take(&mut self.plan.rows);
             let update_placements = self.update_placements;
             let standard = self.standard().to_string();
             *self = SyncDialog::read(self.fs.clone(), session, &self.source.clone(), &standard)?;
             self.update_placements = update_placements;
-            for (name, c) in chosen {
-                self.choose(&name, c);
+            // Made for these states: one that is another by now starts as the plan proposes it.
+            let states = |r: &Row| (r.name(), r.project_hash.clone(), r.source_hash.clone(), r.uncertain.is_some());
+            let now: BTreeSet<_> = self.plan.rows.iter().map(states).collect();
+            for name in before.iter().filter(|r| now.contains(&states(r))).map(Row::name) {
+                if let Some(c) = chosen.get(&name) {
+                    self.choose(&name, *c);
+                }
             }
             return Err(super::stale_list().to_string());
         }
@@ -163,10 +183,18 @@ impl SyncDialog {
         if in_folder {
             session.note_sync(notes);
         }
-        if let Err(e) = super::edit_copy(session, openecraft_api::builtin::library::SYNC.name, |prj| {
-            *prj = next;
-            Ok(())
-        }) {
+        let command = openecraft_api::builtin::library::SYNC.name;
+        let taken = if self.unasked {
+            // Nobody chose these items: not a person's step (`signoff::Way::Files`).
+            let ops = openecraft_core::engine::diff(&session.prj, &next).into_iter().map(openecraft_core::engine::Op::Typed).collect();
+            session.edit_ops(openecraft_core::engine::Origin::Import, command, ops).map_err(|e| e.to_string())
+        } else {
+            super::edit_copy(session, command, |prj| {
+                *prj = next;
+                Ok(())
+            })
+        };
+        if let Err(e) = taken {
             if in_folder {
                 session.note_sync(Vec::new());
             }
@@ -189,7 +217,9 @@ pub fn follow(fs: Fs, session: &mut Session, source: &Path, standard: &str) -> R
             *c = r.followed();
         }
     }
+    d.unasked = true;
     let n = d.apply(session)?;
+    d.unasked = false;
     if n == 0 {
         d.reset();
         return Ok((0, d));
@@ -203,7 +233,7 @@ fn proposed(r: &Row) -> bool {
     r.moves.is_none() && (r.by_default || (r.case.decided() && r.proposed == Some("source") && r.held_by.is_none()))
 }
 
-fn writes(session: &Session) -> (u64, u64) {
+pub(super) fn writes(session: &Session) -> (u64, u64) {
     (session.prj.writes(), session.prj.generation())
 }
 
@@ -230,6 +260,9 @@ pub fn case_text(case: Case) -> &'static str {
 
 /// What a choice of a row does, for its hover text.
 pub fn choice_text(row: &Row) -> String {
+    if let Some(warning) = row.warning() {
+        return warning;
+    }
     match row.case {
         Case::RemovedInSource => tr("Chosen: the item is removed from the project, as in the source").to_string(),
         Case::Pinned => tr("The project keeps its revision of this item: unpin it to take the source's").to_string(),
@@ -244,6 +277,9 @@ pub fn choice_text(row: &Row) -> String {
 pub fn proposal_text(row: &Row) -> String {
     if let Some(moved) = &row.moves {
         return moves_text(moved);
+    }
+    if row.uncertain.is_some() {
+        return tr("Project (stays unless chosen)").to_string();
     }
     match row.proposed {
         Some("source") => tr("Source (newer)").to_string(),
@@ -276,6 +312,8 @@ pub struct LibrarySyncUi {
     pub waiting: VecDeque<SyncDialog>,
     /// Why the last take or reading failed.
     pub error: Option<String>,
+    /// The items sent the other way, shown in the place of [`LibrarySyncUi::dialog`].
+    pub send: Option<SendDialog>,
 }
 
 impl LibrarySyncUi {
@@ -287,13 +325,43 @@ impl LibrarySyncUi {
                 self.waiting.push_front(before);
             }
         }
-        self.error = None;
+        (self.error, self.send) = (None, None);
+    }
+
+    /// Shows what the project can send to the folder the dialog compares with.
+    pub fn open_send(&mut self, session: &mut Session) {
+        let Some(dialog) = &self.dialog else { return };
+        match SendDialog::read(dialog, session) {
+            Ok(send) => (self.send, self.error) = (Some(send), None),
+            Err(e) => self.error = Some(e),
+        }
+    }
+
+    /// Sends the chosen items and shows the sync again, compared anew with the folder; gives what was sent.
+    pub fn send(&mut self, session: &mut Session) -> Option<Sent> {
+        let sent = match self.send.as_ref()?.send(session) {
+            Ok(sent) => sent,
+            Err(e) => {
+                // The plan as it is now, with what went wrong.
+                self.open_send(session);
+                self.error = Some(e);
+                return None;
+            }
+        };
+        self.send = None;
+        if let Some(d) = &self.dialog {
+            match SyncDialog::read(d.fs.clone(), session, &d.source, d.standard()) {
+                Ok(dialog) => (self.dialog, self.error) = (Some(dialog), None),
+                Err(e) => self.error = Some(e),
+            }
+        }
+        Some(sent)
     }
 
     /// Closes the dialog and shows the next one that waits, made again for the project as it is now; one with nothing
     /// left to take is passed over.
     pub fn next(&mut self, session: &mut Session) {
-        (self.dialog, self.error) = (None, None);
+        (self.dialog, self.error, self.send) = (None, None, None);
         while let Some(dialog) = self.waiting.pop_front() {
             match dialog.replan(session) {
                 Ok(dialog) if dialog.rows().any(|r| r.case.takeable()) => {
@@ -354,11 +422,23 @@ pub enum Action {
     Close,
     /// Another source folder.
     Choose,
+    /// What the project can send to the source ([`LibrarySyncUi::open_send`]).
+    OpenSend,
+    /// The chosen items sent ([`LibrarySyncUi::send`]).
+    Send,
 }
 
 /// The body of the dialog.
 pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Action> {
     let mut action = None;
+    if let Some(send) = st.send.as_mut() {
+        match library_send_body(send, st.error.as_deref(), ui) {
+            Some(SendAction::Send) => action = Some(Action::Send),
+            Some(SendAction::Back) => (st.send, st.error) = (None, None),
+            None => {}
+        }
+        return action;
+    }
     let Some(d) = st.dialog.as_mut() else { return Some(Action::Close) };
     ui.label(tr_fmt!("Source: {}", d.source.display()));
     if d.standard() != GENERAL {
@@ -366,6 +446,10 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
     }
     if d.folder.is_none() {
         ui.weak(tr("The project is not in a project folder: its items have no history, and the sync records none."));
+    }
+    let gaps = d.gaps();
+    if !gaps.is_empty() {
+        ui.colored_label(ui.visuals().warn_fg_color, tr_fmt!("Nothing is ticked or followed until the history of the project can be read whole again: {}", gaps.join("; ")));
     }
     if let Some(e) = &st.error {
         ui.colored_label(ui.visuals().error_fg_color, e);
@@ -415,7 +499,7 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
     }
     if let Some((name, fields)) = &d.shown {
         ui.separator();
-        diff_body(ui, name, fields.as_deref());
+        diff_body(ui, name, fields.as_deref(), [tr("Project"), tr("Source")]);
     }
     ui.separator();
     ui.horizontal(|ui| {
@@ -431,6 +515,9 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
         if ui.button(tr("Other folder…")).clicked() {
             action = Some(Action::Choose);
         }
+        if ui.button(tr("Send back…")).on_hover_text(tr("Shows the items of the project that are newer than in this folder, to send them there")).clicked() {
+            action = Some(Action::OpenSend);
+        }
         if ui.button(tr("Cancel")).clicked() {
             action = Some(Action::Close);
         }
@@ -438,8 +525,9 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
     action
 }
 
-/// The fields the source changes in the item of the row `name`, the project's value beside the source's.
-fn diff_body(ui: &mut egui::Ui, name: &str, fields: Option<&[Field]>) {
+/// The fields a take or a send changes in the item of the row `name`, the value before beside the one after under the
+/// names `sides`.
+pub(super) fn diff_body(ui: &mut egui::Ui, name: &str, fields: Option<&[Field]>, sides: [&str; 2]) {
     let Some(fields) = fields else {
         ui.weak(tr_fmt!("{}: the fields of this item cannot be compared, its kind keeps it in a record of the project", name));
         return;
@@ -449,25 +537,28 @@ fn diff_body(ui: &mut egui::Ui, name: &str, fields: Option<&[Field]>) {
         return;
     }
     ui.strong(tr_fmt!("{}: {} fields differ", name, fields.len()));
-    egui::ScrollArea::vertical().id_salt("library_sync_diff").max_height(ui.available_height() - 40.0).auto_shrink([false, true]).show(ui, |ui| {
-        egui::Grid::new("library_sync_diff_grid").striped(true).num_columns(3).show(ui, |ui| {
-            for title in [tr("Field"), tr("Project"), tr("Source")] {
-                ui.strong(title);
+    egui::ScrollArea::vertical().id_salt("library_sync_diff").max_height(ui.available_height() - 40.0).auto_shrink([false, true]).show(ui, |ui| diff_grid(ui, fields, sides));
+}
+
+/// The value of each field before beside the one after, under the names `sides`.
+pub fn diff_grid(ui: &mut egui::Ui, fields: &[Field], sides: [&str; 2]) {
+    egui::Grid::new("library_sync_diff_grid").striped(true).num_columns(3).show(ui, |ui| {
+        for title in [tr("Field"), sides[0], sides[1]] {
+            ui.strong(title);
+        }
+        ui.end_row();
+        for f in fields {
+            ui.monospace(&f.path);
+            for value in [&f.before, &f.after] {
+                let full = value.as_ref().map(|v| v.to_string()).unwrap_or_default();
+                let short: String = if full.chars().count() > 80 { full.chars().take(79).chain(['…']).collect() } else { full.clone() };
+                let label = ui.monospace(short);
+                if full.chars().count() > 80 {
+                    label.on_hover_text(full);
+                }
             }
             ui.end_row();
-            for f in fields {
-                ui.monospace(&f.path);
-                for value in [&f.before, &f.after] {
-                    let full = value.as_ref().map(|v| v.to_string()).unwrap_or_default();
-                    let short: String = if full.chars().count() > 80 { full.chars().take(79).chain(['…']).collect() } else { full.clone() };
-                    let label = ui.monospace(short);
-                    if full.chars().count() > 80 {
-                        label.on_hover_text(full);
-                    }
-                }
-                ui.end_row();
-            }
-        });
+        }
     });
 }
 

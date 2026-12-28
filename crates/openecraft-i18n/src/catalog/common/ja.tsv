@@ -136,6 +136,7 @@ Connector	コネクター
 Contact image	接点イメージ
 Contact voltage UB (V)	接触電圧 UB (V)
 Contactor	電磁接触器
+Contacts	接点
 Contacts bounce when they close	接点は閉じるときにバウンスする
 Content	内容
 Control	制御
@@ -172,6 +173,7 @@ Date	日付
 Daylight factor	昼光率
 Default	既定
 Default value	既定値
+Definition	定義
 Degree of protection	保護等級
 Delete	削除
 Density	密度
@@ -216,6 +218,7 @@ Drive	ドライブ
 Drives	駆動
 EMC clearance	EMC クリアランス
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN、TIA Portal、その他の名称は各所有者の商標です。OpenECraft は独立したプロジェクトです。
+ERP number	ERP 番号
 Earth electrode resistance RA (Ω)	接地極抵抗 RA (Ω)
 Edit	編集
 Editor	編集者
@@ -402,6 +405,7 @@ Machine	機械
 Macro	マクロ
 Macro name	マクロ名
 Macro of the library (default: its only macro)	ライブラリのマクロ (既定: ライブラリ内の 1 つだけのマクロ)
+Macros	マクロ
 Main	メイン
 Main earthing busbar (device) it is connected to; empty: none	接続先の主接地ブスバー (デバイス)。空欄: なし
 Main earthing terminal	主接地端子
@@ -525,10 +529,12 @@ Not a macro file: {}	マクロファイルではありません: {}
 Not a settings file: {}	設定ファイルではありません: {}
 Not a symbol id: {}	シンボル ID ではありません: {}
 Not a title block file: {}	表題欄ファイルではありません: {}
+Not a valid part: {}	有効な部品ではありません: {}
 Not a valid rule set file: {}	有効なルールセットファイルではありません: {}
 Not applicable	該当なし
 Not in the schematic	回路図にありません
 Not passed	不合格
+Not placed	未配置
 Not rated	評価なし
 Not signed	未サイン
 Not tested	未試験
@@ -546,6 +552,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	オン
 Only rows containing this text	このテキストを含む行のみ
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
+Open link	リンクを開く
 Open the dialogs again that were open at exit in the reopened project	再び開いたプロジェクトで終了時に開いていたダイアログを再び開く
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft は無保証で提供されます。計算とチェックは設計を支援するものであり、結果は有資格者が適用される規格と規制に照らして確認する必要があります。
@@ -565,6 +572,7 @@ Overview	概要
 Own item of the visual inspection	目視点検の独自項目
 PCT loop	計装ループ
 PCT loop overview	計装ループ概要
+PDM number	PDM 番号
 PELV	PELV
 PL	PL
 PLC	PLC
@@ -887,9 +895,11 @@ The long side of the modules along the rows	モジュールの長辺を列に沿
 The macro needs a name	マクロには名前が必要です
 The month is 1 to 12 and the day one of that month	月は1～12で、日はその月の日です
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	全幅と全高を寸法表示（上面図では奥行き。等角図では表示しません）
+The part number must not be empty	部品番号は空にできません
 The plugin Project management is switched off	プラグイン プロジェクト管理はオフです
 The plugin Sheets is switched off	プラグイン シートはオフです
 The plugin of the lighting calculation is switched off	照明計算のプラグインがオフになっています
+The price refers to this many units	価格はこの数量に対するものです
 The project changed: the simulation starts at rest again	プロジェクトが変更されました: シミュレーションは初期状態から再開します
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
 The project has no collected file {}	取り込んだファイル {} はプロジェクトにありません
@@ -899,6 +909,7 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	求められた値に達していません
 The required values are reached	求められた値に達しています
 The sign-in was cancelled	サインインはキャンセルされました
+The symbol is placed in the project	シンボルはプロジェクト内で使用されています
 The template has no parameter {}	テンプレートにパラメーター {} はありません
 There is a connection symbol at this point already	この点にはすでに接続シンボルがあります
 Thermal	熱
@@ -1049,4 +1060,5 @@ yes	はい
 {}, together with the wire to {}	{}、{} への電線と共用
 {}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} は床置きではありません。床置き部品を選択してください
+{}: {} is too large	{}: {} は大きすぎます
 ➕ Add accessory	➕ 付属品を追加

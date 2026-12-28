@@ -147,3 +147,31 @@ fn the_prompt_names_the_revision_that_takes_the_change() {
     assert_eq!(revision::next_name(&app.session.prj), "A");
     assert_eq!(revision::next_for_change(&app.session.prj), "B");
 }
+
+/// The texts drawn in `shape`.
+fn texts(shape: &egui::Shape, out: &mut Vec<String>) {
+    match shape {
+        egui::Shape::Text(t) => out.push(t.galley.text().to_string()),
+        egui::Shape::Vec(v) => v.iter().for_each(|s| texts(s, out)),
+        _ => {}
+    }
+}
+
+/// Without a release yet the answer makes one, so the state of the safety checks is seen here too.
+#[test]
+fn the_prompt_shows_a_safety_check_that_is_off() {
+    let (mut app, tag) = released_app();
+    app.session.prj.test_edit().check_settings.set_enabled("safety", false);
+    app.session.commit(true);
+    let refusal = ops::rename_released(&app.session.prj, &tag);
+    assert!(app.ask_next_revision("rename_device", refusal, |_| Ok(())));
+    let ctx = egui::Context::default();
+    let mut shown = Vec::new();
+    for _ in 0..2 {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 700.))), ..Default::default() };
+        let mut full = ctx.run_ui(input, |ui| app.released_window(ui.ctx()));
+        full.shapes.iter().for_each(|c| texts(&c.shape, &mut shown));
+        full.textures_delta.clear();
+    }
+    assert!(shown.iter().any(|t| t.contains("safety check safety is switched off")), "{shown:?}");
+}

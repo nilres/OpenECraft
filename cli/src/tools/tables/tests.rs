@@ -120,3 +120,22 @@ fn a_table_goes_through_an_excel_workbook() {
     std::fs::write(&file, b"\xd0\xcf\x11\xe0").unwrap();
     refused(&mut s, "table_import", import);
 }
+
+#[test]
+fn a_table_import_leaves_out_what_a_working_section_keeps() {
+    use openecraft_core::forms::{ReportRoot, ViewDef};
+    let mut s = demo();
+    let mut prj = Project::clone(s.project().unwrap());
+    prj.forms.view_defs.push(ViewDef { name: "Kept".into(), root: ReportRoot::Device, filter: "device.tag = \"-K1\"".into(), working_section: true, ..Default::default() });
+    let limit = held::take(&prj, "sub", "Kept").unwrap();
+    held::hold(&mut prj.subprojects, limit);
+    s.replace(prj, None);
+    let kept = s.project().unwrap().devices["-K1"].description.clone();
+    let file = temp_dir("table-kept").join("devices.csv");
+    std::fs::write(&file, "Key;Description\n-K1;New text\n-M1;New text\n").unwrap();
+    let r = run(&mut s, "table_import", json!({ "table": "devices", "path": file.to_str().unwrap() })).unwrap();
+    assert_eq!((&r["changed"], &r["kept_by_working_sections"]), (&json!(1), &json!(1)), "{r}");
+    assert!(r["kept_because"].as_str().unwrap().contains("Kept (sub)"), "{r}");
+    let devices = &s.project().unwrap().devices;
+    assert_eq!((devices["-K1"].description.as_str(), devices["-M1"].description.as_str()), (kept.as_str(), "New text"));
+}

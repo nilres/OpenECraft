@@ -254,6 +254,38 @@ fn projects_are_read_from_and_written_to_every_kind_of_file() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The index of a released project is that of its release, which a program does not write.
+#[test]
+fn a_batch_of_a_program_leaves_the_index_of_a_released_project() {
+    let mut prj = crate::sample::demo_project();
+    prj.revisions.clear();
+    let batch = |by_program: bool| Batch { set: [("revision".to_string(), "Z".to_string())].into(), program: by_program.then(|| "MCP".to_string()), ..Default::default() };
+    assert!(batch(true).apply(&mut prj.clone()).is_ok(), "nothing is released");
+    prj.workflow = Default::default();
+    crate::revision::create(&mut prj, "A", "", "", "", false);
+    assert!(batch(true).apply(&mut prj.clone()).is_err());
+    assert!(batch(false).apply(&mut prj).is_ok());
+}
+
+/// The approval of a title block by every way a batch writes a value, as it stands in the project after it.
+#[test]
+fn a_batch_of_a_program_writes_no_approval() {
+    let mut prj = crate::sample::demo_project();
+    prj.info.properties.insert("signer".into(), "Anna".into());
+    let approved = "project.approved_by".to_string();
+    let set = Batch { set: [(approved.clone(), "Anna".to_string())].into(), ..Default::default() };
+    let rename = Batch { rename: vec![("signer".into(), approved.clone())], ..Default::default() };
+    let mut held = prj.clone();
+    set.apply(&mut held).unwrap();
+    let replace = Batch { replace: vec![("*".into(), "Anna".into(), "Bob".into())], ..Default::default() };
+    let remove = Batch { remove: vec![approved], ..Default::default() };
+    for (name, batch, prj) in [("set", set, &prj), ("rename", rename, &prj), ("replace", replace, &held), ("remove", remove, &held)] {
+        assert!(!batch.apply(&mut prj.clone()).unwrap().is_empty(), "{name}: a person");
+        let e = Batch { program: Some("MCP".into()), ..batch }.apply(&mut prj.clone()).unwrap_err();
+        assert_eq!(crate::error_kind::kind_of(&e), crate::error_kind::ErrorKind::Refused, "{name}: {e}");
+    }
+}
+
 /// The file is replaced, never written over: a full disk or a crash leaves the old project whole.
 #[test]
 fn a_batch_replaces_a_project_file_and_an_archive_whole() {

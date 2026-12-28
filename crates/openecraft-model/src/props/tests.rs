@@ -82,6 +82,21 @@ fn texts_of_one_property_keep_their_marks_together() {
 }
 
 #[test]
+fn a_text_without_the_mark_stays_with_the_marked_one_of_its_property() {
+    // As older versions wrote it: one of the two is marked.
+    let mut prj = motors(1, &[POWER, CURRENT, POWER]);
+    let props = &mut prj.pages[0].symbols[0].props;
+    (props[2].size, props[2].local) = (6.5, true);
+    let places = |prj: &Project| prj.pages[0].symbols[0].props.iter().filter(|pp| pp.key == POWER).map(|pp| (pp.offset.x, pp.offset.y)).collect::<Vec<_>>();
+    let before = places(&prj);
+    for _ in 0..2 {
+        reapply(&mut prj, "Mine");
+        assert_eq!(sizes(&prj, 0), [(2.0, true), (6.5, true), (2.0, false)], "both texts of the property, then the other one");
+        assert_eq!(places(&prj), before);
+    }
+}
+
+#[test]
 fn a_text_removed_at_the_symbol_does_not_come_back() {
     let mut prj = motors(1, &[POWER, POWER]);
     let props = &mut prj.pages[0].symbols[0].props;

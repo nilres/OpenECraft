@@ -21,9 +21,16 @@ impl Session {
     }
 }
 
+/// The built-in plugins as a person at a terminal uses them, who answers yes to every sign-off.
+pub fn signing() -> Plugins {
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.ask_sign_off = Some(|_| true);
+    plugins
+}
+
 /// Session without a project.
 pub fn session() -> Session {
-    Session { plugins: Plugins::new(Vec::<String>::new()), project: None }
+    Session { plugins: signing(), project: None }
 }
 
 /// Session with `prj` open.

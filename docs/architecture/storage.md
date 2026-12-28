@@ -311,6 +311,12 @@ another standard the kinds that belong to a standard ([plan 3.6](../roadmap/plan
   before leaves such files alone but does not read them, so it would draw the shipped symbols and save an archive without
   the company's: it refuses a folder of layout 30 by its layout and an archive of it by the archive version 21. The first
   save or commit of an older folder only raises its layout.
+- Thirteenth slice (folder layout 31, roadmap 2.49): the macros with parameters the project uses
+  (`Project::component_classes`) are the kind `component_class`, keyed by their name, taken out of the index
+  (`component_classes`). They are written as the macro library has them, tags as text, so their hash is that of the same
+  macro in any other project. The first save or commit of a folder of layout 30 only raises its layout; a project
+  without such a macro gets no other file or key. Older builds refuse a folder of layout 31 by its layout and an archive
+  of it by the archive version 22.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds and the pinned items are the field
   `Project::standards`, kept in the index
   (`project.json`; none while General is alone); General's items stay the project's own
@@ -902,12 +908,21 @@ whose use the project records (`JUDGED`); items used by hand (`BY_HAND`: page te
 view definitions, report forms, import schemes, export profiles) and those in place of a built-in one stay and are named.
 What a revision shows stays and is listed, and the items of the other standards are not touched. Not built yet: the
 filter by structure and the planning data of compress, synchronising (3.4), the
-journal fold and the history entry (3.26); the editor's window offers all four.
+journal fold and the history entry (3.26); the editor's window offers all five.
 Collected files (#1799): a plain file put into `documents/` would be in no archive or copy, and a save may remove it. So
 the project holds them, `Project::collected_files` (`openecraft_core::collected_files`), written to `documents/` by
 their hash like every embedded document, and a link names one: `document:<name>`, read through that list, also where
 there is no folder. The tool `collect_referenced_files` reads the disk, the command `embed_referenced_files` changes the
-project. The editor does not offer it yet.
+project. In the editor it is *Find linked files* of Project maintenance (#2029): the files are looked for and read in
+jobs beside the window, the list has their size and what is missing, and the ticked ones are taken by the step of the
+same command, one undo step. That step runs in the window without handling the content: the thread of the journal makes
+the line with it into text. Files outside the project folder, on another computer or over 20 MB are not ticked, and at
+most 150 MB are taken at once, as the project keeps its files in memory and a guest or a project server gets them in one
+message. A link `document:<name>` opens wherever a web link does (`openecraft_ui::links`, which asks the application for
+the file): as a read-only copy in a new temporary folder for documents and pictures, and saved through the file dialog
+for every other type, since a project may come from somebody else. It needs the right to export. A path is never opened,
+nor is the link of a part of the parts database or a parts server, which was written in another project
+(`links::without_project`).
 
 ## Backups and integrity
 
@@ -935,11 +950,36 @@ The other ways to write a project:
 - **The revision of a project on the server** is in a state file beside it, written after the project. It names a
   fingerprint of the files (`Tracked::fingerprint`): files that are not those of the revision, because the state file was
   not written or another program changed them, get a revision of their own at the next start.
+- **A save on the project server** has three steps (`store::writing`): rights, revision and page locks are judged under the
+  lock of the project (`project_locks`) and that of the server, the files are written under that of the project alone, and
+  the server takes over what came of it. The save is made once its journal is on the disk. One that is broken off by a
+  fault of the program is read again from its files, so that the server never works from a state they do not have.
 - **A project file** (`.oec`) and an archive (`.oecz`) are written beside their place, flushed and renamed
   (`fsys::save_file`). A file whose owner or group cannot be given to a new file, or that cannot be renamed over, is
   written in place, one program at a time and read back, while a copy of the new content lies beside it
   (`<file>.unsaved-copy-<n>`) until it is on the disk. A crash then can leave the project file damaged; the message of an
   open that fails names the copy. In a folder that lets the user make no file, it is written in place without a copy.
+  A save compares the hash of the file with the one it had when this program read or last wrote it (`seen_file`, kept
+  between runs of the editor), again just before the new content takes its place. A file another program changed is not
+  written over: the editor asks, the command line and the MCP server end with `changed_elsewhere`. Overwriting on purpose
+  keeps the other content as `<file>.replaced-<n>` first. A change in the instant between the last look and the rename
+  is not noticed.
+- **One program at a time writes a project folder:** a commit, a save, a new project ID, a repair, `fmt`, the end of a git
+  merge and the finish of a stopped step hold the lock `.save/turn` of the operating system (`fold::turn`) from their
+  look at the files to the last rename. Others wait up to 10 s, then end with `locked`; the lock goes with a program
+  that dies. A host of a share takes it too, as programs without a lease write under it, but waits 1 s at most: its
+  lease keeps other hosts out. When that program stands in the middle of its step (`.save/fold.json`), the host writes
+  nothing and tries again with the next fold. The git merge driver writes only the file git gives it. For programs that
+  know nothing of the lock (git, a file service), and on file systems without locks, the hash of every file to be
+  written or removed is compared once more right before the journal (`fold::apply_over`, `apply_staged_over`); a change
+  in the instant after it is not noticed.
+- **A command on a project folder** whose files another program changed meanwhile writes everything or nothing
+  (`ProjectFolderStore::whole`). One that works on the project alone runs again on the folder read anew, also when only
+  files changed that it would not write (`ProjectFolderStore::as_read`): a name another program gave meanwhile is taken.
+  Once something of it is written, as when a script answers its change with another one, it does not run again. The
+  other tools, `run_script` and an MCP session make their changes again on the folder (`replay::redo`); where both
+  changed one value, or the files have a new object under the same ID, they write nothing and end with
+  `changed_elsewhere`. The programs of one computer give no ID twice ([ADR 0001](../adr/0001-object-ids.md)).
 
 Not flushed: the daily backup of a folder on a local disk, the copies made before an upgrade or a reorganize, the
 revision lines of library items in `history/` and `.cache/`; a power cut can cost the last of them, not the project.
@@ -1522,6 +1562,19 @@ it runs at once on the calling thread; the command line and the servers do not u
   them. The project does not move while an edit is open, requests of other programs are answered or git changes the
   folder of before. A failure is told and changes nothing. No other window opens the new folder meanwhile
   (`Session::saving_to`), and Save waits for the move. A project without a folder gets its first one the same way.
+- **A step on a branch** (`Session::flush_branch`, `session/branches.rs`) writes the operations file of the branch, whole, as a job
+  started as soon as the step is committed: one write at a time, and the next one is of the newest state, so the steps
+  made meanwhile are one write. Leaving, updating and merging the branch, another project and closing wait for the newest
+  state (`Session::finish_branch`), without a limit, as for every fold: a share that stops answering during the write holds
+  the window that long. A failure is told once for the state it is of; the branch stays unsaved and is
+  written with the next step or when it is left (`Session::close_branch`: one more try,
+  unless the user discarded the changes in the question about them). What the disk holds after a failure is not known: a
+  share may have done the write and lost the answer, which the next write finds (`Stored::write`); changes discarded after such a write stay in the file. A branch has no journal: a crash loses the steps whose write is not
+  over, as it loses the lines of the journal that are not flushed yet, for at most the write under way and the one after
+  it. The file before stays whole until then: each file is written beside its place, flushed and renamed over
+  (`fsys::write_durable`), and an update, which gives the branch another start, writes the files of the new start under
+  names of their own and the IDs, which name the start, last. The tests of `branches/tests.rs` end the program at every
+  change of both writes: the next open has the branch before or after.
 - **The state of the app** (eframe, every 30 seconds) waits for no fold where the journal has every change the files lack
   (`Session::keep_committed`): it asks for the flush of the journal and stores the project as one without unsaved changes,
   so that the next start reads the folder and replays the journal. Changes without a line (a restored project, a line the
@@ -1539,15 +1592,14 @@ it runs at once on the calling thread; the command line and the servers do not u
 
 What still runs on the window's thread:
 
-- the copy of the project at the start of a fold, a Save or a Save as. Its pages are shared with the project since the
-  numbers below were taken, so it copies what is beside the pages (the devices and the libraries);
+- the copy of the project at the start of a fold, a Save or a Save as, under 1 ms at 5,000 pages: it shares the pages, the
+  device tables and the enclosures with the project. An edit after it copies the shared parts it changes (not measured);
 - a Save the job cannot do: with an edit still open (a value being typed, a drag), while the session follows a host as
   its guest, and after a job that failed or found files another program changed;
 - a Save as the job does not do: as a single file or a split project, over a project that is there already (its files are
   compared and may need an answer), of a branch, as a guest, with an edit open, and while the files of the folder of
   before wait for a merge or for another program's changes;
 - the copy of the project the autosave takes when the state of the app is stored;
-- the operations file of a branch, written whole after every step on the branch;
 - the flush of the journal for every transaction while other programs follow this window as its guests, who are told of
   a transaction only once it is on the disk (3 to 7 ms on a local disk).
 
@@ -1561,8 +1613,19 @@ so the order of magnitude only). The parts of a fold are those of `cargo bench -
 | 2,000 | 0.25 ms | 7.4 ms | 1,024 ms (624 + 374 + 27) | 1.6 s | 3.8 s | 40 to 45 ms |
 | 5,000 | | | | | | 207 to 219 ms |
 
-At 5,000 pages the copy alone is longer than a frame by far: pages shared between copies would make it small. A Save
-takes the same one copy; its fold and its comparison of every file are written by the job (not measured apart).
+The copy was longer than a frame by far at 5,000 pages then; pages, device tables and enclosures shared between copies
+made it small. A Save takes the same one copy; its fold and its comparison of every file are written by the job.
+
+Measured again on 2026-12-27 with `journal 500 2000 5000`, three times, on a desktop with nothing else building (Core Ultra
+9 285HX, 24 threads, 64 GB, NVMe SSD, Windows 11, release build). The median of the three, with the lowest and the highest,
+and the limit (`LIMITS` of the benchmark: the median plus half, rounded; for the copy 1 ms). The benchmark ends with exit
+code 1 over a limit; CI does not run it, and another machine may need more:
+
+| Pages | Copy of the project | Fold, one symbol | Save of the whole project | Save as a new folder |
+| --- | --- | --- | --- | --- |
+| 500 | 0.04 ms, limit 1 ms | 65 ms (49 to 78), limit 100 ms | 538 ms (531 to 547), limit 810 ms | 1.29 s (1.12 to 1.30), limit 1.9 s |
+| 2,000 | 0.10 ms (0.09 to 0.11), limit 1 ms | 194 ms (192 to 218), limit 290 ms | 1.99 s (1.99 to 2.03), limit 3 s | 5.96 s (5.78 to 6.02), limit 8.9 s |
+| 5,000 | 0.23 ms (0.22 to 0.25), limit 1 ms | 564 ms (470 to 633), limit 850 ms | 4.71 s (4.58 to 5.15), limit 7.1 s | 15.8 s (15.4 to 15.9), limit 24 s |
 
 ### The results cache (roadmap 2.11)
 
@@ -1585,7 +1648,13 @@ open does not compute them again:
   known to be all a check read; any change runs the checks again. Stored are the list of `openecraft_analysis::checks`,
   the panel layout check and the lighting checks. Those of the simulation read the device models too, which plugins may
   add: their findings are stored while all models are those of the build, and neither taken nor kept while a plugin
-  gives one (`Check::stored_while`). Those of an external plugin never are: its code may read anything.
+  gives one (`Check::stored_while`). Those of a plugin that is a program never are: its code may read anything.
+- **Findings of the checks of WASM plugins** (`Declared::content`, `results::content_key`), by the hash of the module, the
+  check and the content of what it declared to read, as it is sent. A module in the sandbox can read nothing else, so a
+  change of something else asks it nothing, and another module takes nothing of the one before. A drawing counts by the
+  hash its graphics file has or will have, so that one edited in memory is found again from its file; one read from a file changed since the open makes
+  nothing to keep. An embedded file counts by its name, its hash: in a damaged folder, one altered in place is not
+  noticed. A check that failed or was ended is asked again. Over the limit below, these findings are left out first.
 - A cache of more than 256 MB is neither read nor written (`results::LIMIT`): the file may come with the folder, and its
   hash can only be checked once it is in memory.
 - Two programs with the folder open write one file per user; the last write stays. Each takes from it only what is

@@ -313,7 +313,8 @@ fn filling_many_rows_leaves_out_the_kept_ones() {
     app.session.analysis_now(&app.plugins);
     let rows = tables::rows_in(&app.session.prj, &app.session.analysis.netlist, &app.session.analysis.open, TableKind::Devices, &ViewUnits::new());
     let sections = app.sections();
-    let told = openecraft_panes::app::tables_ui::kept_rows(&app.session.prj, TableKind::Devices, &rows.iter().collect::<Vec<_>>(), 2, "", &sections).unwrap();
+    let fill = openecraft_panes::app::tables_ui::Step::Replace { rows: rows.clone(), column: 2, find: String::new(), replace: "Filled".into() };
+    let told = openecraft_panes::app::tables_ui::kept_rows(&app.session.prj, &app.session.analysis.open, TableKind::Devices, &ViewUnits::new(), &fill, &sections).unwrap();
     assert!(rows.len() == 2 && told.starts_with("1 rows are read only") && told.contains("Cabinet A"), "{told}");
     // Filled from the pane: one step, with what stayed told.
     let mut st = openecraft_panes::app::tables_ui::TablesUi { column: 2, replace: "Filled".into(), ..Default::default() };
@@ -323,4 +324,175 @@ fn filling_many_rows_leaves_out_the_kept_ones() {
     assert_eq!(app.session.history.undo_steps(), steps + 1);
     let description = |tag: &str| app.session.prj.devices.get(tag).map_or("", |d| d.description.as_str());
     assert_eq!((description("-K1"), description("-K9")), ("Filled", ""));
+}
+
+/// [`listed`] with the terminal strip `-X1` on both pages, a PLC card and a plug outside the section, and a potential.
+fn engineered() -> Project {
+    let mut prj = listed();
+    let mut place = |page: usize, id: u64, sym: &str, tag: &str, label: &str, key: &str| {
+        let pos = openecraft_core::geom::p((id % 10) as f32 * 20.0 + 20.0, 140.0 + (id / 10 % 10) as f32 * 20.0);
+        prj.pages[page].symbols.push(SymbolInst { id, sym: sym.into(), tag: tag.into(), label: label.into(), sort_key: key.into(), pos, ..Default::default() });
+    };
+    let keys = openecraft_core::sort_key::spread(3);
+    (0..3).for_each(|i| place(usize::from(i == 2), 111 + i as u64, "term", "-X1", &(i + 1).to_string(), &keys[i]));
+    (0..2).for_each(|i| place(1, 121 + i as u64, "plug_f", "-XP1", &(i + 1).to_string(), &keys[i]));
+    (0..2).for_each(|i| place(1, 131 + i as u64, "plc_in", "-A1", &format!("I0.{i}"), ""));
+    prj.potentials.push(openecraft_core::potentials::PotentialDef { name: "L+".into(), ..Default::default() });
+    prj.next_id = 1000;
+    prj.normalize();
+    prj.sync_device_ids();
+    prj
+}
+
+/// How many locks the panes of terminal strips, plugs, PLC, PLC hardware, potentials and the navigator of the strips show.
+fn pane_locks(app: &mut App, ctx: &egui::Context) -> [usize; 6] {
+    use crate::app::{engineering, plc_ui, plugs_ui, potentials_ui};
+    app.session.analysis_now(&app.plugins);
+    let sections = app.sections();
+    app.eng.card = "-A1".into();
+    [
+        locks(&texts(ctx, |ui| _ = engineering::strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &sections, ui))),
+        locks(&texts(ctx, |ui| _ = plugs_ui::plugs_pane(&mut app.session, &app.plugins, &mut app.plugs_ui, &sections, ui))),
+        locks(&texts(ctx, |ui| _ = engineering::plc_overview_pane(&mut app.session, &app.plugins, &mut app.eng, &sections, ui))),
+        locks(&texts(ctx, |ui| _ = plc_ui::plc_hw_pane(&mut app.session, &app.plugins, &mut app.plc_ui, &sections, ui))),
+        locks(&texts(ctx, |ui| _ = potentials_ui::potentials_pane(&mut app.session, &sections, ui))),
+        locks(&texts(ctx, |ui| {
+            app.strips_pane.update(&mut app.session, &app.plugins, &app.shell.pane_views);
+            let idx = std::mem::take(&mut app.session.index);
+            app.navigator(ui, &idx, LeftTab::Strips);
+            app.session.index = idx;
+        })),
+    ]
+}
+
+#[test]
+fn the_engineering_panes_mark_what_is_kept() {
+    let prj = engineered();
+    let mut branch = prj.clone();
+    branch.subprojects.limit = Some(held::take(&prj, "sub", "Cabinet A").unwrap());
+    let (mut kept, ctx) = app(branch);
+    // The terminal on page 2 and both pins; the card, the hardware and the potentials each on top of their pane.
+    assert_eq!(pane_locks(&mut kept, &ctx)[..5], [1, 2, 1, 1, 1]);
+    let (mut free, ctx) = app(prj);
+    assert_eq!(pane_locks(&mut free, &ctx), [0; 6]);
+}
+
+#[test]
+fn a_kept_strip_is_neither_sorted_nor_renumbered() {
+    use crate::app::engineering::strips_pane;
+    let prj = engineered();
+    let mut branch = prj.clone();
+    branch.subprojects.limit = Some(held::take(&prj, "sub", "Cabinet A").unwrap());
+    for (prj, steps) in [(prj, 1), (branch, 0)] {
+        let (mut app, ctx) = app(prj);
+        app.session.analysis_now(&app.plugins);
+        let sections = app.sections();
+        let out = crate::app::test_steps::click(&ctx, "Sort by designation", |ui| strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &sections, ui));
+        assert_eq!(out.steps.len(), steps);
+    }
+}
+
+/// The definition of a plug with pins outside the section is shown, not changed: *Delete* does nothing there.
+#[test]
+fn a_kept_plug_is_not_defined_or_deleted() {
+    use crate::app::plugs_ui::plugs_pane;
+    let mut prj = engineered();
+    openecraft_core::plugs::define(&mut prj, "-XP1", Default::default()).unwrap();
+    let mut branch = prj.clone();
+    branch.subprojects.limit = Some(held::take(&prj, "sub", "Cabinet A").unwrap());
+    for (prj, left) in [(prj, 0), (branch, 1)] {
+        let (mut app, ctx) = app(prj);
+        app.session.analysis_now(&app.plugins);
+        let sections = app.sections();
+        let out = crate::app::test_steps::click(&ctx, "Delete", |ui| plugs_pane(&mut app.session, &app.plugins, &mut app.plugs_ui, &sections, ui));
+        assert_eq!((out.error, openecraft_core::plugs::plug_tags(&app.session.prj).len()), (None, left));
+    }
+}
+
+#[test]
+fn a_file_read_into_a_table_leaves_out_the_kept_cells_after_asking() {
+    use openecraft_core::tables::TableKind;
+    let mut prj = listed();
+    prj.subprojects.limit = Some(held::take(&prj, "sub", "Cabinet A").unwrap());
+    let (mut app, ctx) = app(prj);
+    let file = "Key;Description\n-K1;Pump\n-K9;Fan\n";
+    let steps = app.session.history.undo_steps();
+    let description = |app: &App, tag: &str| app.session.prj.devices.get(tag).map_or(String::new(), |d| d.description.clone());
+    app.import_table(&ctx, TableKind::Devices, file.as_bytes());
+    let told = app.import_kept.as_ref().map(|(_, _, told)| told.clone()).expect("a question");
+    assert!(told.starts_with("1 cells are read only") && told.contains("Cabinet A"), "{told}");
+    assert_eq!((app.session.history.undo_steps(), description(&app, "-K1")), (steps, String::new()));
+    crate::app::test_steps::click(&ctx, "Import the other cells", |ui| app.import_kept_window(ui.ctx()));
+    assert!(app.import_kept.is_none());
+    assert_eq!((app.session.history.undo_steps(), description(&app, "-K1"), description(&app, "-K9")), (steps + 1, "Pump".into(), String::new()));
+    // Nothing kept: no question.
+    app.import_table(&ctx, TableKind::Devices, b"Key;Description\n-K1;Pump 2\n");
+    assert!(app.import_kept.is_none());
+    assert_eq!(description(&app, "-K1"), "Pump 2");
+}
+
+#[test]
+fn the_answer_reads_the_file_into_the_project_it_was_asked_for() {
+    use openecraft_core::tables::TableKind;
+    let mut prj = listed();
+    prj.subprojects.limit = Some(held::take(&prj, "sub", "Cabinet A").unwrap());
+    let (mut app, ctx) = app(prj);
+    let first = app.current;
+    app.import_table(&ctx, TableKind::Devices, b"Key;Description\n-K1;Pump\n-K9;Fan\n");
+    assert!(app.import_kept.is_some());
+    app.open_project_window(listed(), None);
+    let second = *app.projects.ids().last().unwrap();
+    app.activate(second);
+    crate::app::test_steps::click(&ctx, "Import the other cells", |ui| app.import_kept_window(ui.ctx()));
+    assert!(app.import_kept.is_none() && app.current == second);
+    let description = |app: &App| app.session.prj.devices.get("-K1").map_or(String::new(), |d| d.description.clone());
+    assert_eq!(description(&app), "");
+    app.activate(first);
+    assert_eq!(description(&app), "Pump");
+}
+
+#[test]
+fn copying_a_symbol_for_all_placements_leaves_out_the_held_pages() {
+    let mut prj = plant();
+    let limit = held::take(&prj, "sub", "Cabinet A").unwrap();
+    held::hold(&mut prj.subprojects, limit);
+    let (mut app, ctx) = app(prj);
+    let out = openecraft_panes::app::symbol_editor::SymbolsOut { edit_builtin: Some(("coil".into(), "Mine".into())), ..Default::default() };
+    app.symbols_asked(&ctx, out);
+    let key = app.session.prj.symbols.last().expect("a copy").key.clone();
+    let drawn = |page: usize| app.session.prj.pages[page].symbols[0].sym.clone();
+    assert_eq!((drawn(0), drawn(1)), ("coil".to_string(), key));
+}
+
+#[test]
+fn a_station_with_a_held_card_is_neither_removed_nor_silently_kept() {
+    use crate::app::plc_ui::{plc_action, plc_hw_pane, Action, PlcOut};
+    use openecraft_core::model::PlcCard;
+    use openecraft_core::plc_hw::{Rack, Station};
+    let mut prj = engineered();
+    prj.plc.stations.push(Station { id: 500, name: "PLC1".into(), racks: vec![Rack { id: 501, number: "0".into(), ..Default::default() }], ..Default::default() });
+    prj.plc_cards.insert("-A1".into(), PlcCard { station: 500, rack: 501, ..Default::default() });
+    let open = prj.clone();
+    prj.forms.view_defs.push(ViewDef { name: "Card".into(), root: ReportRoot::Device, filter: "device.tag = \"-A1\"".into(), working_section: true, ..Default::default() });
+    let limit = held::take(&prj, "sub", "Card").unwrap();
+    held::hold(&mut prj.subprojects, limit);
+    for (prj, left) in [(prj, 1), (open, 0)] {
+        let (mut app, ctx) = app(prj);
+        app.session.analysis_now(&app.plugins);
+        let sections = app.sections();
+        assert!(sections.iter().all(|l| l.plc().is_none()), "the hardware itself is open");
+        let shown = texts(&ctx, |ui| _ = plc_hw_pane(&mut app.session, &app.plugins, &mut app.plc_ui, &sections, ui));
+        assert_eq!(shown.iter().filter(|t| *t == "🔒 -A1").count(), 2 * left, "in the rack table and in the modules");
+        let out = crate::app::test_steps::click(&ctx, "Remove station", |ui| plc_hw_pane(&mut app.session, &app.plugins, &mut app.plc_ui, &sections, ui));
+        assert_eq!((app.session.prj.plc.stations.len(), out.told.len()), (left, 0));
+        if left == 1 {
+            // Asked for all the same, the refusal is told.
+            for action in [Action::RemoveStation("PLC1".into()), Action::RemoveRack("PLC1".into(), "0".into())] {
+                let mut out = PlcOut::default();
+                plc_action(&mut app.session, &app.plugins, &mut app.plc_ui, action, &mut out);
+                assert!(matches!(&out.told[..], [Err(why)] if why.contains("Card (sub)")), "{:?}", out.told);
+            }
+            assert_eq!(app.session.prj.plc.stations[0].racks.len(), 1);
+        }
+    }
 }

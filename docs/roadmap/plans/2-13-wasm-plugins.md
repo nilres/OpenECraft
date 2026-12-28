@@ -5,7 +5,7 @@ Roadmap item [2.13](../phase-2-object-model.md#2-13) (M, needs 2.4 and 2.12), ti
 [automation.md](../../architecture/automation.md#extension-tiers) and [queries.md](../../architecture/queries.md).
 Issue #1598, Computer D. Cited code is `master` at `fbac5b05c`.
 
-**State:** PR 1 to PR 4 are built; PR 5 waits for 2.11.
+**State:** PR 1 to PR 5 are built.
 
 ## Done-when
 
@@ -171,7 +171,8 @@ page has no plugin folder; it is kept in the browser's storage. Process plugins 
    (`openecraft_core::report_queries::sent`). Compared by the analysis, a renamed device would leave a kept result.
 5. **PR 5 (S, after 2.11, #1574). Kept across sessions.** The results of WASM checks in the results cache, with the hash
    of the module and the declared parts in the key. *Done when:* a reopened project asks the plugin nothing, and a changed
-   module makes the results out of date.
+   module makes the results out of date. Built for the checks: their findings are kept by the content of what they were
+   made of (`Declared::content`). The tables of reports are not in the results cache, those of the program neither.
 
 PR 2 needs PR 1; PR 3, 4 and 5 need PR 2 and nothing of each other.
 

@@ -6,7 +6,7 @@
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_core::model::checks::{Accepted, CheckType, Level};
+use openecraft_core::model::checks::{Accepted, AgentPolicy, CheckType, Level, Suggestion};
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -82,7 +82,113 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[optional("enabled", Kind::Bool, tr_const!("Accepted messages come back when their text changes (default true)"))],
         run: reopen_changed,
     },
+    CtxSpec {
+        name: "set_agent_check_policy",
+        help: tr_const!("Sets what programs, scripts and AI agents may change of the check settings; only a person sets it. Every change they make is recorded (check_settings: agent_changes)"),
+        params: &[param("policy", Kind::Str, tr_const!("all: every change, recorded; suggest_safety: only suggestions for the safety checks, lower required performance levels and the rule sets; none: only suggestions"))],
+        run: set_policy,
+    },
+    CtxSpec {
+        name: "suggest_check_change",
+        help: tr_const!("Suggests a change of the check settings or the acceptance of a message, which a person confirms in the check settings: for what a program may not do itself"),
+        params: &[
+            param("command", Kind::Str, tr_const!("accept_message, reopen_changed_messages, set_check, set_message_level, set_message_type, use_check_scheme, set_check_scheme_trades, delete_check_scheme, rule_sets or safety_functions")),
+            param("args", Kind::Object, tr_const!("Parameters of the command")),
+            optional("reason", Kind::Str, tr_const!("Why it is suggested")),
+        ],
+        run: suggest,
+    },
+    CtxSpec {
+        name: "decide_check_suggestion",
+        help: tr_const!("Confirms a suggested change of the check settings, which is then made, or dismisses it (check_settings: suggestions)"),
+        params: &[
+            param("id", Kind::Int, tr_const!("Number of the suggestion")),
+            param("confirm", Kind::Bool, tr_const!("true makes the change, false dismisses it")),
+            optional("user", Kind::Str, tr_const!("Who confirms it")),
+            optional("date", Kind::Str, tr_const!("Date of the confirmation")),
+        ],
+        run: decide,
+    },
 ];
+
+/// The commands [`suggest`] takes, with their tables.
+fn suggestible(name: &str) -> Option<&'static CtxSpec> {
+    let known = matches!(name, "accept_message" | "reopen_changed_messages" | "set_check" | "set_message_level" | "set_message_type" | "use_check_scheme" | "set_check_scheme_trades" | "delete_check_scheme" | "rule_sets" | "safety_functions");
+    CTX_COMMANDS.iter().chain(schemes::CTX_COMMANDS).chain(super::electrical::CTX_COMMANDS).find(|c| known && c.name == name)
+}
+
+fn set_policy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let key = a.req("policy").trim().to_ascii_lowercase();
+    let policy = AgentPolicy::ALL.into_iter().find(|p| p.key() == key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {} (all, suggest_safety or none)", key)))?;
+    ctx.edit(|prj| {
+        prj.check_settings.agents = policy;
+        show(prj, a)
+    })
+}
+
+fn suggest(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let command = a.req("command").trim().to_string();
+    let spec = suggestible(&command).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("{} is no command that can be suggested", command)))?;
+    let mut args = a.value("args").and_then(Value::as_object).cloned().unwrap_or_default();
+    crate::params::check(spec.params, &args)?;
+    if command == "accept_message" {
+        as_found(ctx.project(), &mut args)?;
+    }
+    // Tried on a copy: what would fail when it is confirmed is told now.
+    (spec.run)(&mut Ctx::new(&mut ctx.project().clone()), &Args(&args))?;
+    ctx.edit(|prj| {
+        let suggestions = &mut prj.check_settings.suggestions;
+        if !suggestions.iter().any(|s| s.command == command && s.args == args) {
+            let id = openecraft_core::signoff::fresh_id();
+            // Who and when is written by the gate (`signoff::settle`), not by the program.
+            suggestions.push(Suggestion { id, command, args, reason: a.str("reason").unwrap_or_default().trim().to_string(), ..Default::default() });
+        }
+        show(prj, a)
+    })
+}
+
+/// Puts what the finding says now into the arguments of `accept_message`; refused for one the project does not have, or
+/// one of the check of a plugin, which only the Messages pane shows.
+fn as_found(prj: &Project, args: &mut serde_json::Map<String, Value>) -> Result<(), String> {
+    let key = args.get("fingerprint").and_then(Value::as_str).unwrap_or_default().trim().to_string();
+    let found = crate::host::finding_of(&openecraft_analysis::checks::builtin(), prj, &key);
+    let issue = found.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no finding {} now: check it again", key)))?;
+    args.insert("message".into(), issue.message().into());
+    args.insert("content".into(), issue.content_key().into());
+    Ok(())
+}
+
+fn decide(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let id = a.int("id").and_then(|id| u64::try_from(id).ok()).unwrap_or_default();
+    let found = ctx.project().check_settings.suggestions.iter().find(|s| s.id == id).cloned();
+    let s = found.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No suggestion {}", id)))?;
+    if a.flag("confirm") {
+        let spec = suggestible(&s.command).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("{} is no command that can be suggested", s.command)))?;
+        let mut args = s.args.clone();
+        if s.command == "accept_message" {
+            // The finding as it is now, and who confirms it: not what the program wrote.
+            as_found(ctx.project(), &mut args)?;
+            for key in ["user", "date"] {
+                args.insert(key.into(), a.str(key).unwrap_or_default().into());
+            }
+            if args.get("note").and_then(Value::as_str).unwrap_or_default().is_empty() {
+                args.insert("note".into(), s.reason.clone().into());
+            }
+        }
+        crate::params::check(spec.params, &args)?;
+        (spec.run)(ctx, &Args(&args))?;
+    }
+    ctx.edit(|prj| {
+        prj.check_settings.suggestions.retain(|x| x.id != id);
+        show(prj, a)
+    })
+}
+
+/// The answer of a command that tells the check settings, as they are once the gate of the sign-offs wrote who signed and
+/// what was recorded.
+pub(crate) fn settled(prj: &Project, answer: Value) -> Value {
+    if ["accepted", "agent_changes"].iter().all(|k| answer.get(k).is_some()) { show(prj, &Args(&Default::default())).unwrap_or(answer) } else { answer }
+}
 
 fn show(prj: &Project, _: &Args) -> Result<Value, String> {
     use openecraft_core::settings::{min_text_height, min_text_height_floor, text_clearance};
@@ -96,6 +202,9 @@ fn show(prj: &Project, _: &Args) -> Result<Value, String> {
         "levels": checks.message_levels().iter().map(|(code, l)| (code.clone(), json!(l.key()))).collect::<serde_json::Map<_, _>>(),
         "accepted": s.accepted.iter().map(|a| json!({ "fingerprint": a.id, "message": a.message, "note": a.note, "user": a.user, "date": a.date, "content": a.content })).collect::<Vec<_>>(),
         "reopen_changed": s.reopen_changed,
+        "agents": s.agents.key(),
+        "agent_changes": s.agent_changes,
+        "suggestions": s.suggestions,
         "limits": {
             "min_text_height": mm(min_text_height(prj)),
             "min_text_height_floor": mm(min_text_height_floor(prj)),

@@ -84,18 +84,18 @@ fn draw(app: &mut App, ctx: &egui::Context, pane: fn(&mut App, &mut egui::Ui)) {
 }
 
 fn strips(app: &mut App, ui: &mut egui::Ui) {
-    let out = strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, ui);
+    let out = strips_pane(&mut app.session, &app.plugins, &mut app.eng, true, &[], ui);
     assert!(out.errors.is_empty() && out.steps.is_empty() && !out.new_strip && out.jump.is_none());
 }
 
 fn macros(app: &mut App, ui: &mut egui::Ui) {
     let source = app.representation_source();
-    let out = macros_pane(&app.session, &mut app.macro_lib, &mut app.eng, true, &source, ui);
+    let out = macros_pane(&app.session, &mut app.macro_lib, &mut app.eng, true, &source, &[], ui);
     assert!(out.save.is_none() && out.action.is_none() && out.take.is_none());
 }
 
 fn plc_overview(app: &mut App, ui: &mut egui::Ui) {
-    let out = plc_overview_pane(&mut app.session, &app.plugins, &mut app.eng, ui);
+    let out = plc_overview_pane(&mut app.session, &app.plugins, &mut app.eng, &[], ui);
     assert!(out.error.is_none() && out.notes.is_empty() && out.step.is_none());
 }
 
@@ -167,7 +167,7 @@ fn the_strips_pane_gives_back_its_clicks_and_writes_a_number_left_typed() {
     session.refresh(&plugins, false);
     let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
     let before = project(&session);
-    let out = click(&ctx, tr("Renumber 1 … n"), |ui| strips_pane(&mut session, &plugins, &mut st, true, ui));
+    let out = click(&ctx, tr("Renumber 1 … n"), |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
     assert_eq!(out.steps, [Step::Renumber("-X1".into())]);
     assert_eq!(project(&session), before);
     // A number typed for a terminal of another strip goes to it first, as one step.
@@ -178,12 +178,12 @@ fn the_strips_pane_gives_back_its_clicks_and_writes_a_number_left_typed() {
     st.strip = tags[0].clone();
     ctx.data_mut(|d| d.insert_temp(egui::Id::unique("strip_number"), (id, "77".to_string())));
     one_step(&mut session, "set_terminal_number", |s| {
-        ctx.run_ui(egui::RawInput::default(), |ui| assert!(strips_pane(s, &plugins, &mut st, true, ui).errors.is_empty())).drop_without_applying_deltas();
+        ctx.run_ui(egui::RawInput::default(), |ui| assert!(strips_pane(s, &plugins, &mut st, true, &[], ui).errors.is_empty())).drop_without_applying_deltas();
     });
     // Without strips the pane offers the dialog of a new one, unless none may be made.
     let mut empty = crate::session::Session::new(Project::default(), None);
-    assert!(click(&ctx, tr("New terminal strip…"), |ui| strips_pane(&mut empty, &plugins, &mut st, true, ui)).new_strip);
-    assert!(!click(&ctx, tr("New terminal strip…"), |ui| strips_pane(&mut empty, &plugins, &mut st, false, ui)).new_strip);
+    assert!(click(&ctx, tr("New terminal strip…"), |ui| strips_pane(&mut empty, &plugins, &mut st, true, &[], ui)).new_strip);
+    assert!(!click(&ctx, tr("New terminal strip…"), |ui| strips_pane(&mut empty, &plugins, &mut st, false, &[], ui)).new_strip);
 }
 
 #[test]
@@ -196,7 +196,7 @@ fn the_plc_overview_gives_back_its_clicks_and_writes_nothing_itself() {
     let before = project(&session);
     let card = openecraft_core::plc::cards(&session.prj)[0].clone();
     let mut st = EngineeringUi { card: card.clone(), ..Default::default() };
-    let mut clicked = |text: &str| click(&ctx, text, |ui| plc_overview_pane(&mut session, &plugins, &mut st, ui));
+    let mut clicked = |text: &str| click(&ctx, text, |ui| plc_overview_pane(&mut session, &plugins, &mut st, &[], ui));
     assert_eq!(clicked(tr("Readdress card")).step, Some(Step::Readdress(card)));
     assert!(clicked(tr("Export symbol table (CSV)…")).csv.is_some_and(|csv| csv.contains("Logical Address")));
     assert!(clicked(tr("Import symbol table…")).import);
@@ -213,14 +213,14 @@ fn the_macros_pane_runs_without_the_app_and_gives_back_what_the_window_does() {
     lib.upsert_variant(macros::from_page(&session.prj.pages[2], "Control"), "");
     let mut st = EngineeringUi { macro_sel: Some("Control".into()), ..Default::default() };
     let source = representations::Source { page: macros::SINGLE_LINE, segment: false };
-    let out = click(&ctx, tr("Take single-line from the open page"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, ui));
+    let out = click(&ctx, tr("Take single-line from the open page"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, &[], ui));
     assert_eq!(out.take, Some((0, macros::SINGLE_LINE)));
-    let out = click(&ctx, tr("Save page as macro…"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, ui));
+    let out = click(&ctx, tr("Save page as macro…"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, &[], ui));
     assert_eq!(out.save, Some(true));
-    let out = click(&ctx, tr("➕ Insert as new page"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, ui));
+    let out = click(&ctx, tr("➕ Insert as new page"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, &[], ui));
     assert!(matches!(out.action, Some(MacroAction::Insert(0))));
     // The library is the pane's own: it deletes a macro itself.
-    let out = click(&ctx, tr("Delete macro"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, ui));
+    let out = click(&ctx, tr("Delete macro"), |ui| macros_pane(&session, &mut lib, &mut st, false, &source, &[], ui));
     assert!(out.save.is_none() && out.action.is_none());
     assert!(lib.macros.is_empty() && st.macro_sel.is_none());
 }

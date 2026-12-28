@@ -289,8 +289,16 @@ pub fn set_number(prj: &mut Project, wires: &[(usize, u64)], number: &str, fixed
     set_numbers(prj, &[(wires, number)], fixed)
 }
 
-/// [`set_number`] for many connections at once (renumbering), each by its wires.
-pub fn set_numbers(prj: &mut Project, numbers: &[(&[(usize, u64)], &str)], fixed: bool) -> usize {
+/// What [`set_numbers`] does, before it does it.
+#[derive(Default)]
+struct Plan<'a> {
+    /// The points (page, index) that get a number, those that go and those placed on a line.
+    set: Vec<(usize, usize, &'a str)>,
+    gone: HashSet<(usize, usize)>,
+    placed: Vec<((usize, u64), P, &'a str)>,
+}
+
+fn plan<'a>(prj: &Project, numbers: &[(&[(usize, u64)], &'a str)], fixed: bool) -> Plan<'a> {
     // The wires and the points of each line, by (page, line), found once.
     let mut lines: HashMap<(usize, u64), &Wire> = HashMap::new();
     let mut at: HashMap<(usize, u64), Vec<usize>> = HashMap::new();
@@ -301,9 +309,7 @@ pub fn set_numbers(prj: &mut Project, numbers: &[(&[(usize, u64)], &str)], fixed
             at.entry((pi, c.line)).or_default().push(i);
         }
     }
-    let mut set: Vec<(usize, usize, &str)> = Vec::new();
-    let mut gone: HashSet<(usize, usize)> = HashSet::new();
-    let mut placed: Vec<((usize, u64), P, &str)> = Vec::new();
+    let Plan { mut set, mut gone, mut placed } = Plan::default();
     for &(wires, number) in numbers {
         let points: Vec<(usize, usize)> = wires.iter().flat_map(|&(pi, line)| at.get(&(pi, line)).into_iter().flatten().map(move |&i| (pi, i))).collect();
         let point = |&(pi, i): &(usize, usize)| &prj.pages[pi].conn_defs[i];
@@ -320,7 +326,19 @@ pub fn set_numbers(prj: &mut Project, numbers: &[(&[(usize, u64)], &str)], fixed
             None => {}
         }
     }
-    drop(lines);
+    Plan { set, gone, placed }
+}
+
+/// The pages a new number of the connection of the wires `wires`, set by hand, is written on ([`set_number`]).
+pub fn number_pages(prj: &Project, wires: &[(usize, u64)]) -> BTreeSet<usize> {
+    let plan = plan(prj, &[(wires, "?")], true);
+    let legacy = wires.iter().filter(|(pi, line)| prj.pages[*pi].wires.iter().any(|w| w.id == *line && w.has_legacy_number()));
+    plan.set.iter().map(|s| s.0).chain(plan.gone.iter().map(|g| g.0)).chain(plan.placed.iter().map(|p| p.0 .0)).chain(legacy.map(|w| w.0)).collect()
+}
+
+/// [`set_number`] for many connections at once (renumbering), each by its wires.
+pub fn set_numbers(prj: &mut Project, numbers: &[(&[(usize, u64)], &str)], fixed: bool) -> usize {
+    let Plan { set, gone, placed } = plan(prj, numbers, fixed);
     let mut n = 0;
     for (pi, i, number) in set {
         let c = &mut prj.pages[pi].conn_defs[i];

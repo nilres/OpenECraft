@@ -29,6 +29,10 @@ pub struct BranchesUi {
     pub again: Option<String>,
     /// That question was answered with yes: the merge whose conflicts are listed goes on without it.
     confirmed: bool,
+    /// The branch whose merge waits for a look at the releases and sign-offs it brings, with the sides chosen and what it brings.
+    pub brings: Option<(String, BTreeMap<String, Side>, Vec<String>)>,
+    /// They were seen: the merge goes on.
+    seen: bool,
     /// The project folder (its manifest) the conflicts, the question and the list are about.
     of: Option<PathBuf>,
     /// The branches of the folder and when they were read.
@@ -140,6 +144,7 @@ pub fn branches_pane(session: &mut Session, st: &mut BranchesUi, ui: &mut egui::
     held(session, shown.is_none(), ui, &mut out);
     discard(session, st, ui, &mut out);
     again(session, st, ui, &mut out);
+    seen(session, st, ui, &mut out);
     conflicts(session, st, ui, &mut out);
     out
 }
@@ -195,7 +200,42 @@ fn asked_again(session: &Session, st: &mut BranchesUi, name: &str) -> bool {
     ask
 }
 
+/// Whether the merge waits for a look at the releases and sign-offs the branch brings.
+fn brings(session: &Session, st: &mut BranchesUi, name: &str, take: &BTreeMap<String, Side>) -> bool {
+    if std::mem::take(&mut st.seen) {
+        return false;
+    }
+    let list = session.merge_brings(name, take);
+    let wait = !list.is_empty();
+    if wait {
+        (st.brings, st.conflicts) = (Some((name.to_string(), take.clone(), list)), None);
+    }
+    wait
+}
+
+/// Asks before a merge that brings releases or sign-offs, and names them.
+fn seen(session: &mut Session, st: &mut BranchesUi, ui: &mut egui::Ui, out: &mut BranchesOut) {
+    let Some((name, take, list)) = st.brings.clone() else { return };
+    ui.separator();
+    ui.label(RichText::new(tr_fmt!("The branch {} brings releases or sign-offs. Another program may have written its files: check who made them", name)).strong().color(crate::style::error()));
+    for line in &list {
+        ui.label(line);
+    }
+    ui.horizontal(|ui| {
+        if ui.button(tr("Merge with these sign-offs")).clicked() {
+            (st.brings, st.seen) = (None, true);
+            merge(session, st, &name, take, out);
+        }
+        if ui.button(tr("Cancel")).clicked() {
+            (st.brings, st.confirmed) = (None, false);
+        }
+    });
+}
+
 fn merge(session: &mut Session, st: &mut BranchesUi, name: &str, take: BTreeMap<String, Side>, out: &mut BranchesOut) {
+    if brings(session, st, name, &take) {
+        return;
+    }
     let merged = session.merge_branch(name, &take, st.confirmed);
     show_merged(merged, st, name, take, out);
 }
@@ -227,7 +267,7 @@ fn update_listed(session: &mut Session, st: &mut BranchesUi, name: &str, list: &
 /// Merges with the sides `take` chosen for the conflicts `list`. Conflicts that came since then are shown first: a side
 /// goes for a whole file.
 fn merge_listed(session: &mut Session, st: &mut BranchesUi, name: &str, list: &[Conflict], take: BTreeMap<String, Side>, out: &mut BranchesOut) {
-    if asked_again(session, st, name) {
+    if asked_again(session, st, name) || brings(session, st, name, &take) {
         return;
     }
     match session.merge_branch(name, &BTreeMap::new(), st.confirmed) {

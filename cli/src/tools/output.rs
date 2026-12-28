@@ -11,7 +11,7 @@ pub struct Disk;
 
 impl openecraft_api::output::Files for Disk {
     fn write(&mut self, path: &str, bytes: &[u8]) -> Result<(), String> {
-        std::fs::write(path, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))
+        super::write_output(path, bytes)
     }
 
     fn read(&mut self, path: &str) -> Result<Vec<u8>, String> {

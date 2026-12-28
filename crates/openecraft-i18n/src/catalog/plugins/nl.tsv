@@ -15,6 +15,7 @@ A page type key is lower case letters, digits and _: {}	Een sleutel van een pagi
 A page type that connects automatically must be analysed	Een paginatype dat automatisch verbindt, moet geanalyseerd worden
 A pipe run keeps its corners: remove it and add it anew	Een leidingtracé behoudt zijn hoeken: verwijder het en voeg het opnieuw toe
 A report definition named {} exists already	Er bestaat al een rapportdefinitie met de naam {}
+A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Een routeringsregel heeft een kabelgoot, routeringspad of deurovergang nodig om doorheen te lopen of te vermijden
 A segment cannot be moved below itself	Een segment kan niet onder zichzelf worden verplaatst
 A segment needs two different nodes	Een segment heeft twee verschillende knooppunten nodig
 A standard cannot hold {} yet: only {}	Een norm kan {} nog niet bevatten: alleen {}
@@ -77,6 +78,7 @@ Also properties without a value	Ook eigenschappen zonder waarde
 Also remove entries the project no longer uses	Ook items verwijderen die het project niet meer gebruikt
 Also renumber terminal strips, plugs and PLC cards	Ook klemmenstroken, stekkers en PLC-kaarten opnieuw nummeren
 Also renumber wires with a fixed number	Ook draden met een vast nummer opnieuw nummeren
+Also send every item the master library does not have	Ook elk item verzenden dat de hoofdbibliotheek niet heeft
 Also the items of layers that are not printed	Ook de elementen van lagen die niet worden afgedrukt
 Also what inactive project options switch off; these hits name their option	Ook wat inactieve projectopties uitschakelen; deze treffers noemen hun optie
 Altitude of the site in m	Hoogte van de opstellingsplaats in m
@@ -461,6 +463,7 @@ Give the latitude and the longitude together	Geef de breedtegraad en de lengtegr
 Give the latitude and the longitude: the reference point of the plot has none	Geef de breedtegraad en de lengtegraad op: het referentiepunt van het perceel heeft er geen
 Give the month and the day together	Geef de maand en de dag samen op
 Give the name and the text of the file, or remove	Geef de naam en de tekst van het bestand op, of verwijder
+Give the segments or the scheme of a plugin, not both	Geef de segmenten of het schema van een plugin op, niet beide
 Give the text of a weather file (epw), synthetic or remove	Geef de tekst van een weerbestand (epw), synthetisch of verwijder
 Give the window (id) or the room	Geef het raam (id) of de ruimte op
 Give x and y or a symbol	Geef x en y of een symbool op
@@ -530,6 +533,8 @@ Identifier, e.g. A1 or CAB1	Aanduiding, bijv. A1 of CAB1
 Ids of interruption points	Id's van onderbrekingspunten
 Ids of page items	ID's van pagina-elementen
 Ids of symbols and connection symbols (default: all symbols of the page)	Ids van symbolen en verbindingssymbolen (standaard: alle symbolen van de pagina)
+Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	ID's van de kabelgoten en routeringspaden om op volgorde doorheen te lopen en van de te nemen deurovergangen, gescheiden door komma's
+Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	ID's van de te vermijden kabelgoten, routeringspaden en deurovergangen, gescheiden door komma's
 Ids of the kept content (default: all of it)	Id's van de bewaarde inhoud (standaard: alles)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Verlichtingssterkte op het werkvlak die het veld moet halen, in lx; zonder: wat de ruimte vraagt
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Verlichtingssterkte buiten die de helft van de daglichturen van een jaar haalt, in lx; 0: niet bekend
@@ -697,7 +702,7 @@ Lists the simulation scenarios of the project with their steps	Toont de simulati
 Lists the source and target languages of the project texts with the number of untranslated lines	Geeft een lijst van de bron- en doeltalen van de projectteksten met het aantal onvertaalde regels
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Geeft het structuurbeheer weer: aspecten van de pagina's, gedefinieerde en gebruikte aanduidingen, werkgebieden
 Lists the subprojects taken out of the project, or the project it was taken from	Toont de uit het project afgesplitste deelprojecten, of het project waaruit het is afgesplitst
-Lists the symbols that can be placed, with their connection points relative to the insertion point	Geeft een lijst van de symbolen die kunnen worden geplaatst, met hun aansluitpunten ten opzichte van het invoegpunt
+Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Geeft een lijst van de symbolen die voor plaatsing worden aangeboden, met hun aansluitpunten ten opzichte van het invoegpunt; een ingetrokken symbool alleen als de zoekopdracht de sleutel of naam ervan is
 Lists the terminal strips with their number of terminals and length on the rail	Toont de klemmenstroken met hun aantal klemmen en lengte op de rail
 Lists the terminations chosen for wire ends and the kinds there are	Toont de gekozen afwerkingen van draadeinden en de beschikbare soorten
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Toont de titelblokken (ingebouwde en die van het project) met hun elementen, de projectstandaard en de plaatshouders
@@ -796,6 +801,7 @@ Name both the building and the roof, or neither for a freestanding PV array	Geef
 Name in the list of templates	Naam in de lijst van sjablonen
 Name of a revision or checkpoint of the project to compare with instead	Naam van een revisie of controlepunt van het project om in plaats daarvan mee te vergelijken
 Name of a scenario of the project to play	Naam van een scenario van het project dat wordt afgespeeld
+Name of a scheme a plugin offers for the kind (offered of list_numbering_schemes), copied into the project in place of segments	Naam van een schema dat een plugin voor de soort aanbiedt (offered van list_numbering_schemes), in plaats van segments naar het project gekopieerd
 Name of the assembly	Naam van het samenstel
 Name of the bar, e.g. L1 -Q1	Naam van de rail, bijv. L1 -Q1
 Name of the block	Naam van het blok
@@ -828,6 +834,7 @@ Name of the work area	Naam van het werkgebied
 Name or id; the tag for places	Naam of ID; bij plaatsingen de aanduiding
 Name placed by hand: X offset from the insertion point in mm	Naam handmatig geplaatst: X-afstand tot het invoegpunt in mm
 Name placed by hand: Y offset from the insertion point in mm	Naam handmatig geplaatst: Y-afstand tot het invoegpunt in mm
+Name the folder to send to: the project has no master library (set_library_master)	Noem de map waarnaar moet worden verzonden: het project heeft geen hoofdbibliotheek (set_library_master)
 Name, e.g. light blue	Naam, bijv. lichtblauw
 Name, e.g. the location +M1	Naam, bijv. de plaats +M1
 Name, parameters, formulas and page conditions of a project template	Naam, parameters, formules en paginavoorwaarden van een projectsjabloon
@@ -849,6 +856,7 @@ No air-termination rod {} on building {}	Geen opvangstaaf {} op gebouw {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Geen ingebouwde controle heet {}: de instelling geldt voor een controle van een plugin met die naam (list_checks)
 No built-in page type {}	Geen ingebouwd paginatype {}
 No bus system {}	Geen bussysteem {}
+No cable duct, routing path or door crossing {}	Geen kabelgoot, routeringspad of deurovergang {}
 No checkpoint {}	Geen controlepunt {}
 No comparison scheme {}	Geen vergelijkingsschema {}
 No connection class {}	Geen verbindingsklasse {}
@@ -874,6 +882,7 @@ No page template named {}	Geen paginasjabloon met de naam {}
 No page type {}	Geen paginatype {}
 No panel item with id {}	Geen element met de ID {}
 No plot frame named {}	Geen plotkader met de naam {}
+No plugin offers a numbering scheme {} for the kind {}	Geen plugin biedt een nummeringsschema {} voor de soort {}
 No potential definition {}	Geen potentiaaldefinitie {}
 No project function definition {}	Geen projectfunctiedefinitie {}
 No reference drawing {}	Geen referentietekening {}
@@ -942,6 +951,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Alleen voor dit soort bibliotheekitem (bijv. plot_frame): alleen general geeft het alleen General, een lege volgorde brengt het terug naar de lijst van het project
 Only lines without a translation into this language	Alleen regels zonder vertaling in deze taal
 Only list the new tags, change nothing	Alleen de nieuwe aanduidingen weergeven, niets wijzigen
+Only list what would be sent (default true); false sends it	Alleen tonen wat zou worden verzonden (standaard true); false verzendt het
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Alleen meters, generieke functies en functies die het potentiaal doorgeven geven paren aansluitpunten op
 Only schematic, overview and graphics pages keep a grid size	Alleen schema-, overzichts- en grafische pagina's bewaren een rastergrootte
 Only shows the package, no job is recorded	Toont alleen het pakket, er wordt geen opdracht vastgelegd
@@ -955,6 +965,7 @@ Only the pages of this work area (list_structure)	Alleen de pagina's van dit wer
 Only the settings that come from this level: default, company, workstation, user or project	Alleen de instellingen die van dit niveau komen: default, company, workstation, user of project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Alleen de symbolen van dit apparaat of de kabeldefinities van deze kabel (de tag)
 Only these identifying letters (separated by commas, e.g. K,Q)	Alleen deze kenletters (gescheiden door komma's, bijv. K,Q)
+Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Alleen deze items, als <kind>:<key> gescheiden door komma's (de namen die het antwoord toont). Een item met uncertain wordt alleen verzonden als het hier wordt genoemd: de geschiedenis toont niet dat zijn toestand uit die van de hoofdbibliotheek is gemaakt, die het verzenden voor iedereen overschrijft
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Alleen deze soorten, gescheiden door komma's: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Alleen deze soorten, gescheiden door komma's: page, function_text, text, description
 Only these objects (ids of page items)	Alleen deze objecten (ID's van pagina-elementen)
@@ -1247,6 +1258,7 @@ Segments not to use, comma separated	Niet te gebruiken segmenten, gescheiden doo
 Segments of the scheme: {}	Segmenten van het schema: {}
 Selective up to this short-circuit current in kA (0: not given)	Selectief tot deze kortsluitstroom in kA (0: niet opgegeven)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selectiviteit en back-upbeveiliging van apparaatparen uit de tabellen van de fabrikanten, op artikelnummer; voegt een item toe, vervangt of verwijdert het
+Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	Verzendt bibliotheekitems van het project met hun revisies naar een hoofdbibliotheek (een andere projectmap of bibliotheekmap), wat ongedaan maken niet terugneemt: toont wat zou worden verzonden, tenzij dry_run false is. De items die nieuwer zijn in het project worden verzonden, een nieuw item alleen als het wordt genoemd of met new. Een item dat nieuwer is in de hoofdbibliotheek, aan beide kanten is gewijzigd of aan een kant is verwijderd, wordt nooit geschreven en wordt getoond met zijn geval en beide datums (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchroniseer eerst (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Stuurt symbolen, teksten, afbeeldingen en vormen naar achteren, achter de andere van hun soort
 Separator: semicolon, comma or tab	Scheidingsteken: semicolon, comma of tab
 Sequences of commands kept in the project, each a command of its own	Reeksen opdrachten die in het project worden bewaard, elk een eigen opdracht
@@ -1492,6 +1504,7 @@ The plugin program failed: {}	Het pluginprogramma is mislukt: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	De punten van zijn hartlijn in de plattegrond van de ruimte (x, z in mm), van het begin tot de uitgang; zonder: van het midden van de ruimte tot zijn deur
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Het potentiaal loopt door de polen (1 naar 2, 3 naar 4, N naar N'): de draden erna krijgen zijn kleur en doorsnede; zonder opgave zoals het functiesjabloon het heeft
 The program as Structured Text	Het programma als gestructureerde tekst
+The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	De projectmap (of haar manifest) of bibliotheekmap waarnaar wordt verzonden; standaard: de hoofdbibliotheek van het project (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Het project heeft geen controleschema {}, en het kan niet als bestand worden gelezen: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Het project heeft geen lettercodes: kies een schema of stel de codes van de klassen in
 The project has no library item {} of the kind {}	Het project heeft geen bibliotheekelement {} van de soort {}
@@ -1509,6 +1522,7 @@ The scheme names columns the report does not have: {}	Het schema noemt kolommen 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	De segmenten in hun volgorde: objecten met een sleutel key (een segment points wordt vergeleken met de aansluitpunten van het item), een getoonde naam name (standaard: die van het meegeleverde segment met de sleutel) en de stap step van nieuwe nummers (standaard 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Het aandeel van het daglicht dat vuil op het glas van de ramen overlaat, boven 0 tot 1 (standaard 0,9)
 The share of the wire's length must be from 0 to 1	Het aandeel van de draadlengte moet tussen 0 en 1 liggen
+The standard of the project whose items are sent, to its own master library; default: general	De norm van het project waarvan de items worden verzonden, naar haar eigen hoofdbibliotheek; standaard: general
 The standard to copy it from (default: the one it resolves from)	De norm waaruit gekopieerd wordt (standaard: die waaruit het wordt opgelost)
 The standard to copy it into	De norm waarin gekopieerd wordt
 The standard to remove it from	De norm waaruit het verwijderd wordt
@@ -1757,12 +1771,14 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} and {} are needed together	{} en {} zijn samen vereist
 {} cannot be bayed to itself	{} kan niet aan zichzelf worden gekoppeld
 {} cannot be mounted on the {}	{} kan niet op {} worden gemonteerd
+{} cannot be sent ({}): the state of the master library is never overwritten. Synchronize first (sync_library)	{} kan niet worden verzonden ({}): de toestand van de hoofdbibliotheek wordt nooit overschreven. Synchroniseer eerst (sync_library)
 {} cannot be translated: only the values of text properties can	{} kan niet worden vertaald: alleen de waarden van teksteigenschappen kunnen dat
 {} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} kan de waarde van een gebied niet krijgen: dat kunnen alleen eigenschappen van apparaten, functies, klemmen en PLC-aansluitpunten zonder indeling die een waarde per object toestaan
 {} exists already: pass merge to make both one identifier	{} bestaat al: geef merge op om beide tot één aanduiding samen te voegen
 {} has no enclosure bayed to its right side	Aan de rechterzijde van {} is geen behuizing gekoppeld
 {} has no enclosure system; give one	{} heeft geen behuizingssysteem; geef er een op
 {} has no mounting plane {}	{} heeft geen montagevlak {}
+{} has no price in {}	{} heeft geen prijs in {}
 {} has no window to the sky	{} heeft geen raam naar de hemel
 {} is a built-in frame; give the frame a new name	{} is een ingebouwd kader; geef het kader een nieuwe naam
 {} is a built-in title block; give the title block a new name	{} is een ingebouwd titelblok; geef het titelblok een nieuwe naam
@@ -1772,6 +1788,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} is ambiguous: use #id:pin	{} is dubbelzinnig: gebruik #id:pin
 {} is an enclosure already	{} is al een behuizing
 {} is no EPLAN variant of part {} and no symbol of the project	{} is geen EPLAN-variant van artikel {} en geen symbool van het project
+{} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} is geen bibliotheekitem dat van de hoofdbibliotheek verschilt (namen zijn <kind>:<key>, zoals de proefrun ze toont)
 {} is not a connection point (TAG:PIN)	{} is geen aansluitpunt (AANDUIDING:PIN)
 {} is not a language of the project	{} is geen taal van het project
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} is geen meldingscode zoals check die toont (bijv. wires.3f9a1c)
@@ -1793,4 +1810,3 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {}: part {} is discontinued	{}: artikel {} is niet meer leverbaar
 {}: part {} is discontinued, successor {}	{}: artikel {} is niet meer leverbaar, opvolger {}
 {}: the program to run is missing	{}: het uit te voeren programma ontbreekt
-{}: {} is too large	{}: {} is te groot

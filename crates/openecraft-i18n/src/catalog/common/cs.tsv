@@ -140,6 +140,7 @@ Connector	Konektor
 Contact image	Zrcadlo kontaktů
 Contact voltage UB (V)	Dotykové napětí UB (V)
 Contactor	Stykač
+Contacts	Kontakty
 Contacts bounce when they close	Kontakty při sepnutí zakmitávají
 Content	Obsah
 Control	Řízení
@@ -176,6 +177,7 @@ Date	Datum
 Daylight factor	Činitel denní osvětlenosti
 Default	Výchozí
 Default value	Výchozí hodnota
+Definition	Definice
 Degree of protection	Stupeň krytí
 Delete	Odstranit
 Density	Hustota
@@ -221,6 +223,7 @@ Drive	Pohon
 Drives	Pohony
 EMC clearance	Odstup EMC
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal a další názvy jsou ochranné známky svých vlastníků. OpenECraft je nezávislý projekt.
+ERP number	Číslo ERP
 Earth electrode resistance RA (Ω)	Odpor uzemnění RA (Ω)
 Edit	Úpravy
 Editor	Editor
@@ -408,6 +411,7 @@ Machine	Stroj
 Macro	Makro
 Macro name	Název makra
 Macro of the library (default: its only macro)	Makro knihovny (výchozí: její jediné makro)
+Macros	Makra
 Main	Hlavní
 Main earthing busbar (device) it is connected to; empty: none	Hlavní uzemňovací přípojnice (zařízení), ke které je připojen; prázdné: žádná
 Main earthing terminal	Hlavní uzemňovací svorka
@@ -532,10 +536,12 @@ Not a macro file: {}	Nejde o soubor maker: {}
 Not a settings file: {}	Není soubor nastavení: {}
 Not a symbol id: {}	Není ID symbolu: {}
 Not a title block file: {}	Nejde o soubor rohových razítek: {}
+Not a valid part: {}	Neplatný artikl: {}
 Not a valid rule set file: {}	Neplatný soubor sady pravidel: {}
 Not applicable	Nehodí se
 Not in the schematic	Není ve schématu
 Not passed	Nevyhovuje
+Not placed	Neumístěno
 Not rated	Nehodnoceno
 Not signed	Nepodepsáno
 Not tested	Nezkoušeno
@@ -553,6 +559,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
+Open link	Otevřít odkaz
 Open the dialogs again that were open at exit in the reopened project	Ve znovu otevřeném projektu znovu otevřít dialogy otevřené při ukončení
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft je poskytován bez záruky. Jeho výpočty a kontroly podporují projektování; výsledky musí kvalifikovaná osoba ověřit podle platných norem a předpisů.
@@ -572,6 +579,7 @@ Overview	Přehled
 Own item of the visual inspection	Vlastní bod prohlídky
 PCT loop	Smyčka MaR
 PCT loop overview	Přehled smyček MaR
+PDM number	Číslo PDM
 PELV	PELV
 PL	PL
 PLC	PLC
@@ -897,9 +905,11 @@ The long side of the modules along the rows	Delší strana modulů podél řad
 The macro needs a name	Makro potřebuje název
 The month is 1 to 12 and the day one of that month	Měsíc je 1 až 12 a den jeden z tohoto měsíce
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Celková šířka a výška okótovány (hloubka v pohledu shora; ne v izometrickém pohledu)
+The part number must not be empty	Číslo artiklu nesmí být prázdné
 The plugin Project management is switched off	Zásuvný modul Správa projektů je vypnutý
 The plugin Sheets is switched off	Zásuvný modul Listy je vypnutý
 The plugin of the lighting calculation is switched off	Plugin výpočtu osvětlení je vypnutý
+The price refers to this many units	Cena se vztahuje na tento počet jednotek
 The project changed: the simulation starts at rest again	Projekt se změnil: simulace začíná znovu v klidu
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
 The project has no collected file {}	Projekt nemá shromážděný soubor {}
@@ -912,6 +922,7 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	Požadované hodnoty nejsou dosaženy
 The required values are reached	Požadované hodnoty jsou dosaženy
 The sign-in was cancelled	Přihlášení bylo zrušeno
+The symbol is placed in the project	Symbol je v projektu použit
 The template has no parameter {}	Šablona nemá parametr {}
 There is a connection symbol at this point already	V tomto bodě už symbol spojení je
 Thermal	Tepelné poměry
@@ -1067,4 +1078,5 @@ yes	ano
 {}, together with the wire to {}	{}, společně s vodičem do {}
 {}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} nestojí na podlaze, zvolte artikl stojící na podlaze
+{}: {} is too large	{}: {} je příliš velké
 ➕ Add accessory	➕ Přidat příslušenství

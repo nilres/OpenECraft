@@ -42,7 +42,7 @@ pub use over_door::DoorWay;
 pub use controls::{add_control, control_points, move_control, remove_control};
 pub use shield::{is_shielded, ShieldEnd, ShieldInfo, Termination};
 pub use crate::model::routing3d::ShieldEnds;
-pub use crate::panel::network::class_of_net;
+pub use crate::panel::network::{class_of_cable, class_of_net};
 pub use crate::model::routing3d::{Class, ControlPoint, DoorCrossing, FrozenLeg, FrozenRoute, InstallationZone, Laying, PathKind, Reservation, ReserveMode, RouteControl, RouteKind, RouteRule, RouteStep, RuleTarget, Surface, Take, RoutingPath, RoutingRules, ZoneKind};
 pub use crate::model::routing3d::german_zones;
 
@@ -100,6 +100,41 @@ pub enum Status {
     Unrouted(String),
 }
 
+/// What keeps a route from finding a way.
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct Obstacle {
+    /// The bend radius a way exists with, mm: the radius is the problem, not an item.
+    pub radius: Option<f32>,
+    /// The item that leaves too little room (tag, else part number) and its id.
+    pub item: Option<(String, u64)>,
+    /// The enclosure and the narrowest place in it (from its corner), mm.
+    pub at: Option<(String, V3)>,
+}
+
+impl Obstacle {
+    fn of(prj: &Project, found: grid::NoWay, enclosure: usize, origin: V3) -> Obstacle {
+        let named = |id: u64| {
+            let it = prj.layout.enclosures.iter().flat_map(|e| &e.items).find(|i| i.id == id)?;
+            Some((if it.tag.is_empty() { it.part.clone() } else { it.tag.clone() }, id))
+        };
+        let name = prj.layout.enclosures.get(enclosure).map(|e| e.name.clone()).unwrap_or_default();
+        Obstacle { radius: found.radius, item: found.item.and_then(named), at: found.at.map(|q| (name, sub(q, origin))) }
+    }
+
+    /// What it says to the user, a sentence of its own.
+    fn text(&self) -> Option<String> {
+        if let Some(r) = self.radius {
+            return Some(tr_fmt!("With a bend radius of {} mm there is a way.", format!("{r:.0}")));
+        }
+        let (enclosure, q) = self.at.as_ref()?;
+        let at = format!("{:.0} / {:.0} / {:.0}", q[0], q[1], q[2]);
+        Some(match &self.item {
+            Some((item, _)) => tr_fmt!("{} leaves too little room at {} mm in {}.", item, at, enclosure),
+            None => tr_fmt!("The way is narrowest at {} mm in {}.", at, enclosure),
+        })
+    }
+}
+
 /// A routed wire, cable or tube.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct RoutedItem {
@@ -145,6 +180,9 @@ pub struct RoutedItem {
     /// the views to show where the points are edited.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub control_error: Option<String>,
+    /// What keeps a route without a way from one, where known.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub obstacle: Option<Obstacle>,
     /// The stretches of a route laid by hand ([`manual`]) that the automatic routing had to
     /// lay: by the control point each leads to (from 0), the number of control points for
     /// the one to its end.
@@ -452,15 +490,6 @@ pub fn runs_freely(e: &panel::Enclosure) -> bool {
 pub fn ties_in(layout: &Layout, e: &panel::Enclosure, kind: RouteKind, diameter: f32) -> bool {
     let cell = layout.routing.grid.max(if e.is_room() { room::ROOM_GRID } else { 5.0 });
     kind != RouteKind::Tube && runs_freely(e) && diameter <= grid::tied_thickness(cell)
-}
-
-/// Class of a cable: signal for shielded and bus cables, otherwise the class of its
-/// cores (the highest).
-pub fn class_of_cable(prj: &Project, c: &Cable, conns: &[&Connection]) -> Class {
-    if is_shielded(c) {
-        return Class::Signal;
-    }
-    conns.iter().map(|x| class_of_net(prj, &x.net)).min().unwrap_or(Class::Control)
 }
 
 /// Outer diameter of a cable: as set, otherwise from its cores and cross-section.
@@ -797,6 +826,10 @@ pub struct Job {
     core: Option<CoreOf>,
     /// The steps of the routing rules for it, in whichever line-up or room.
     steps: Vec<Step>,
+    /// Those that name crossings of a door hinge; the cores of a cable have the ones of the cable.
+    crossing: Vec<Step>,
+    /// What the rules made of the crossings it takes.
+    crossed: panel::Ruled,
 }
 
 impl Job {
@@ -1029,7 +1062,8 @@ impl Cache {
 
 #[derive(Clone)]
 struct Last {
-    /// The project without its pages: the routing takes them only through the jobs.
+    /// The project without its pages, which the routing takes only through the jobs, and its harnesses, which it does
+    /// not read.
     prj: Project,
     lang: openecraft_i18n::Lang,
     jobs: Vec<Job>,
@@ -1066,12 +1100,12 @@ pub fn kept(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], open
     lookup(prj, wiring, conns, open, cache).ok()
 }
 
-/// The kept routing, or what it is kept for: the project without its pages, the
+/// The kept routing, or what it is kept for: the project without its pages and harnesses, the
 /// language and the jobs.
 fn lookup(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], open: &Netlist, cache: &Cache) -> Result<Routing, Box<(Project, openecraft_i18n::Lang, Vec<Job>)>> {
     let jobs = jobs(prj, wiring, conns, open);
     let lang = openecraft_i18n::lang();
-    let rest = Project { pages: Default::default(), ..prj.clone() };
+    let rest = Project { pages: Default::default(), harnesses: Vec::new(), ..prj.clone() };
     match cache.last.as_deref().filter(|l| l.lang == lang && l.jobs == jobs && l.wiring == wiring && l.prj == rest) {
         Some(last) => {
             wiring.clone_from_slice(&last.routed);
@@ -1122,6 +1156,8 @@ fn core_jobs(prj: &Project, pos: &[V3], c: &Cable, cores: &[&Connection], tags: 
                 laying: Laying::Surface,
                 core: Some(CoreOf { cable: c.tag.clone(), core: name, color: x.color.clone(), end: i }),
                 steps: Vec::new(),
+                crossing: Vec::new(),
+                crossed: panel::Ruled::default(),
             });
         }
         if jobs.len() > before {
@@ -1188,6 +1224,7 @@ fn stripped_lengths(items: &mut [RoutedItem], rules: &RoutingRules) {
 
 /// The cables to be routed, the thickest first.
 fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glands, jobs: &mut Vec<Job>) {
+    let rules = panel::WireRules::new(&prj.layout);
     let mut cables: Vec<&Cable> = prj.cables.iter().collect();
     cables.sort_by(|a, b| cable_diameter(b).total_cmp(&cable_diameter(a)).then(a.tag.cmp(&b.tag)));
     for c in cables {
@@ -1198,10 +1235,12 @@ fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glan
             end.apart = cores_apart(prj, pos, &cores, [&a, &b], i, end);
         }
         let class = class_of_cable(prj, c, &cores);
-        let potential = cores.first().map(|x| x.potential.as_str()).filter(|p| cores.iter().all(|x| x.potential == *p)).unwrap_or_default();
+        let potential = panel::network::potential_of_cable(&cores);
         let steps = panel::route_rules::cable_steps(&prj.layout, &c.tag, potential, class);
+        let crossing = rules.crossing_steps(panel::route_rules::Laying::Cable, potential, class);
         let shielded = is_shielded(c);
-        let stripped = core_jobs(prj, pos, c, &cores, [&a, &b], &mut ends);
+        let mut stripped = core_jobs(prj, pos, c, &cores, [&a, &b], &mut ends);
+        stripped.iter_mut().for_each(|j| j.crossing.clone_from(&crossing));
         let whole = (0..2).filter(|i| !stripped.iter().any(|j| j.core.as_ref().is_some_and(|x| x.end == *i))).count();
         jobs.push(Job {
             kind: RouteKind::Cable,
@@ -1222,6 +1261,8 @@ fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glan
             laying: Laying::Surface,
             core: None,
             steps,
+            crossing,
+            crossed: panel::Ruled::default(),
         });
         jobs.extend(stripped);
     }
@@ -1278,6 +1319,8 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
             laying: Laying::Surface,
             core: None,
             steps: Vec::new(),
+            crossing: Vec::new(),
+            crossed: panel::Ruled::default(),
         });
     }
     // Wires: cable cores run in their cable, links of one device are not laid.
@@ -1359,6 +1402,8 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
             laying: Laying::Surface,
             core: None,
             steps: Vec::new(),
+            crossing: Vec::new(),
+            crossed: panel::Ruled::default(),
         });
     }
     over_door::lead_jobs(prj, &pos, wiring, &mut jobs);
@@ -1493,7 +1538,7 @@ pub fn rerouted(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], 
     layout.controls = last.prj.layout.controls.clone();
     layout.route_rules = last.prj.layout.route_rules.clone();
     // (The first point of a route makes a rule, which takes an ID.)
-    if (Project { pages: Default::default(), layout, next_id: last.prj.next_id, ..prj.clone() }) != last.prj {
+    if (Project { pages: Default::default(), harnesses: Vec::new(), layout, next_id: last.prj.next_id, ..prj.clone() }) != last.prj {
         return None;
     }
     let all = jobs(prj, wiring, conns, open);
@@ -1825,11 +1870,12 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             laying: job.laying,
             controls: Vec::new(),
             control_error: None,
+            obstacle: None,
             automatic: Vec::new(),
             missed: Vec::new(),
             follows: by_hand.get(job.key.as_str()).and_then(|h| h.leader.clone()),
             core: job.core.clone(),
-            ruled: panel::Ruled::default(),
+            ruled: job.crossed.clone(),
             stripped: [0.0; 2],
         };
         // Wires through the cable ducts are routed already (also those on the door).
@@ -2182,6 +2228,8 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                 }
             };
             let Some((points, cells, free)) = way else {
+                let first = lineups[leg.lineup][0];
+                item.obstacle = Some(Obstacle::of(prj, space.why_none(leg.a, leg.b, &req, rules), first, pos[first]));
                 ways.clear();
                 break;
             };
@@ -2271,7 +2319,11 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         }
         if ways.is_empty() {
             item.status = Status::Unrouted(tr("no way through the enclosure").to_string());
-            problems.push(Problem { level: Level::Error, message: tr_fmt!("{} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.", job.kind.title(), job.label, format!("{radius:.0}")), target: job.target });
+            let mut message = tr_fmt!("{} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.", job.kind.title(), job.label, format!("{radius:.0}"));
+            if let Some(why) = item.obstacle.as_ref().and_then(Obstacle::text) {
+                message = format!("{message} {why}");
+            }
+            problems.push(Problem { level: Level::Error, message, target: job.target });
             items.push(item);
             continue;
         }

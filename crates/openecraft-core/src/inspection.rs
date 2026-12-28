@@ -586,6 +586,7 @@ fn unsign(h: &mut Header) {
     if !h.signed_by.is_empty() || !h.signed_on.is_empty() {
         h.signed_by.clear();
         h.signed_on.clear();
+        h.sealed.clear();
         h.rev += 1;
     }
 }
@@ -775,10 +776,22 @@ pub fn set_header_all<'a>(prj: &mut Project, values: impl IntoIterator<Item = (&
             return Err(tr_fmt!("Unknown field: {}", k));
         }
     }
+    let signs = !sign.is_empty();
     for (k, v) in sign {
         changed |= set_header(prj, k, v)?;
     }
+    if signs && changed {
+        // What is signed is the report as it comes to now, with the data the project gives.
+        let sealed = if prj.inspection.header.signed_by.is_empty() { Default::default() } else { report_now(prj).seal() };
+        prj.inspection.header.sealed = sealed;
+    }
     Ok(changed)
+}
+
+/// The report of `prj`, with a netlist of its own.
+fn report_now(prj: &Project) -> Report {
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    Report::of(prj, &nl, &crate::netlist::connections(prj, &nl, &open))
 }
 
 /// Where a circuit, a source or the whole report stands.
@@ -1327,6 +1340,9 @@ pub struct Report {
     /// `own.<n>`, `breaking.<circuit>` (a protective device fed from the origin breaks
     /// less than the fault current measured there).
     pub failed: Vec<String>,
+    /// Signed, and these verdicts or limits are others now ([`Report::seal`]): the project changed since.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub outdated: Vec<String>,
     /// What to look at again: `breaking.<circuit>` (a protective device further down
     /// breaks less than the fault current measured at the origin).
     pub notes: Vec<String>,
@@ -1408,7 +1424,7 @@ impl Report {
         } else {
             Verdict::Incomplete
         };
-        Report {
+        let mut report = Report {
             u0: supply.u0(),
             earthing: supply.earthing.title().into(),
             it,
@@ -1425,7 +1441,29 @@ impl Report {
                 .iter()
                 .map(|(k, t, d, src)| LimitSetting { key: k.to_string(), title: t.to_string(), value: limit(h, k), default: *d, source: src.to_string() })
                 .collect(),
+            outdated: Vec::new(),
+        };
+        if !h.signed_by.is_empty() && !h.sealed.is_empty() {
+            let now = report.seal();
+            let keys: std::collections::BTreeSet<&String> = h.sealed.keys().chain(now.keys()).collect();
+            report.outdated = keys.into_iter().filter(|k| h.sealed.get(*k) != now.get(*k)).cloned().collect();
         }
+        report
+    }
+
+    /// The verdicts and the limits they rest on, as the signature keeps them ([`Header::sealed`]): the report, its
+    /// sources and circuits by their device.
+    pub fn seal(&self) -> std::collections::BTreeMap<String, String> {
+        let range = |min: Option<f32>, max: Option<f32>| format!("{}..{}", min.map(|v| v.to_string()).unwrap_or_default(), max.map(|v| v.to_string()).unwrap_or_default());
+        let mut out = std::collections::BTreeMap::new();
+        out.insert("report".to_string(), format!("{} {}", self.verdict.key(), self.failed.join(" ")).trim().to_string());
+        out.extend(self.limits.iter().map(|l| (format!("limit.{}", l.key), range(l.min, l.max))));
+        out.extend(self.sources.iter().map(|s| (format!("source.{}", s.device), s.verdict.key().to_string())));
+        for c in &self.circuits {
+            let limits: Vec<String> = c.limits.iter().map(|l| format!("{}={}", l.field.key(), range(l.min, l.max))).collect();
+            out.insert(format!("circuit.{}", c.circuit), format!("{} {}", c.verdict.key(), limits.join(" ")).trim().to_string());
+        }
+        out
     }
 
     /// The range of a value of the report.
@@ -1527,6 +1565,9 @@ pub fn summary_rows(r: &Report) -> Vec<(&'static str, [String; 3])> {
         rows.push(("limit", [tr(LIMITS.iter().find(|x| x.0 == l.key).map_or("", |x| x.1)).into(), fmt(l.value), tr_fmt!("instead of {}", fmt(l.default))]));
     }
     let passed = r.circuits.iter().filter(|c| c.verdict == Verdict::Passed).count();
+    if !r.outdated.is_empty() {
+        rows.push(("signature", [tr("Signature").into(), tr("Out of date").into(), tr_fmt!("{} verdicts or limits changed since", r.outdated.len())]));
+    }
     rows.push(("circuits", [tr("Circuits").into(), tr_fmt!("{} of {} passed", passed, r.circuits.len()), String::new()]));
     rows.push(("result", [tr("Result").into(), r.verdict.title().into(), String::new()]));
     rows

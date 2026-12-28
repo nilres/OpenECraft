@@ -566,6 +566,9 @@ fn a_save_onto_a_folder_another_program_has_open_is_refused() {
     s.save(Some(file.to_str().unwrap())).unwrap();
     assert_eq!(stored(&file).info.name, "Ours");
     other.close_folder();
+    // An agent writes over no other project; a person at the command line does.
+    assert!(s.save(Some(theirs.to_str().unwrap())).is_err());
+    s.origin = engine::Origin::Cli;
     s.save(Some(theirs.to_str().unwrap())).unwrap();
     assert_eq!(stored(&theirs).info.name, "Ours");
 }

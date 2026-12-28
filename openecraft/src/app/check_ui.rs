@@ -18,6 +18,9 @@ impl App {
         if let Some((pg, id)) = out.jump {
             self.goto(pg, id);
         }
+        if let Some(number) = out.part {
+            self.parts_ui.show_part(&number, true);
+        }
         if out.show_layout {
             self.show_pane(crate::dock::Pane::LayoutView);
         }
@@ -39,6 +42,7 @@ impl App {
         let (known, stale) = self.session.stale_accepted().map_or((false, Vec::new()), |s| (true, s));
         let (mut export, mut import) = (false, false);
         let commands = commands_on(&self.plugins);
+        let (user, date) = (self.user_name(), self.today());
         // Typing a note edits the copy (an open edit, see `open_check_settings`), the clicks become steps.
         let mut settings = self.session.prj.check_settings.clone();
         let s = &mut settings;
@@ -119,6 +123,7 @@ impl App {
                     }
                 });
             });
+            openecraft_ui::ui_kit::card(ui, |ui| step = agents_section(ui, &self.session.prj, &self.session.analysis.issues, s, commands, &user, &date).or(step.take()));
         });
         if let Err(e) = open_check_settings(&mut self.session, settings) {
             self.notify_error(ctx, e);

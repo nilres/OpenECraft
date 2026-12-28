@@ -113,8 +113,8 @@ symboles du projet, dessine les symboles sélectionnés avec la copie et l'ouvre
 (`copy_symbol_to_project`) ; ils gardent la définition de fonction du symbole intégré, de sorte que les vérifications, les rapports et
 la simulation les traitent comme avant. Pour tous les placements à la fois, l'éditeur de symboles liste les symboles intégrés
 que les pages utilisent : **Copier dans le projet et modifier les N placements** les dessine tous avec une seule copie, en une
-seule étape d'annulation (`copy_symbol_for_all`) ; les placements sur des pages libérées et sur des pages qu'un autre
-utilisateur détient restent inchangés.
+seule étape d'annulation (`copy_symbol_for_all`) ; les placements sur des pages libérées, sur des pages qu'un autre
+utilisateur détient et sur des pages qu'une section de travail retient restent inchangés ; l'éditeur dit avant combien une section en retient.
 **Depuis un dessin ou une image…** importe un dessin (DXF, DWG, SVG) ou une image (PNG, JPEG) : un dialogue
 demande sa taille (échelle, largeur ou hauteur ; les proportions restent) et s'il devient un nouveau symbole, nommé
 d'après le fichier, ou s'ajoute au symbole ouvert. Une image devient une image, de 40 mm de large sauf autre choix,
@@ -171,7 +171,9 @@ Un symbole placé peut être **remplacé** par un autre symbole de la bibliothè
 **Remplacer le symbole…** dans le menu contextuel des symboles sélectionnés, ou le bouton
 à côté du nom dans leurs propriétés, ouvre un sélecteur avec un aperçu de chaque symbole
 qui convient, ceux de la même catégorie en premier et, sauf désactivation, ceux ayant
-autant de points de connexion ; une recherche avec `*` et `?` le restreint, un double-clic
+autant de points de connexion et de la même catégorie de fonction (des contacts pour un
+contact) ; les symboles ayant plus de points de connexion et les symboles retirés ne sont
+pas proposés ; une recherche avec `*` et `?` le restreint, un double-clic
 ou Entrée remplace, tous les symboles sélectionnés en une seule étape d'annulation
 (`update_symbol` avec `symbol`, `list_symbol_replacements` liste les symboles qui
 conviennent). Son repère d'appareil, sa désignation (adresse API, numéro de borne), son texte de
@@ -184,6 +186,13 @@ nouveau symbole est supprimée. Les potentiels, points d'interruption, jonctions
 graphiques ne sont échangés qu'avec des symboles de leur propre type, car leur
 désignation nomme le réseau ; les boîtes d'appareil et les symboles dont le propre
 symbole de bibliothèque manque ne sont pas échangés.
+Un symbole qui ne doit plus être utilisé est **retiré** : **Retiré : n'est plus proposé pour de nouveaux placements** dans
+ses propriétés dans l'éditeur de symboles (commande `retire_symbol_definition`, avec `retired` à false pour le proposer à
+nouveau). Le centre d'insertion, ses favoris et Remplacer le symbole l'omettent, même si son nom exact est recherché ;
+l'éditeur de symboles l'affiche toujours. Les pages qui le contiennent restent telles quelles et sont copiées et collées ;
+une commande qui nomme sa clé le place, de même que les articles et macros qui l'utilisent. `list_symbols` ne le nomme que
+pour sa clé ou son nom exact, avec `retired`. Un symbole retiré dans la bibliothèque maître l'est dans le projet à la
+prochaine synchronisation ; une copie de ce symbole (*Dupliquer*) ne l'est pas.
 **Remplacer tous les N symboles de ce type** dans ce sélecteur remplace tous les
 placements de ce type de symbole dans le projet (un facteur d'échelle est ignoré),
 chacun gardant son échelle, en une seule étape d'annulation (`replace_symbol_for_all`) ; les placements sur les

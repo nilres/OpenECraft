@@ -1,0 +1,1 @@
+- **Cable cores at terminals with one connection point:** a core drawn on the wire at one side of the terminal no longer appears on the connection at the other side as well (#2036)

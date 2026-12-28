@@ -59,6 +59,36 @@ Punkten; Kopien werden ein neues Betriebsmittel mit eigenen Punkten. Befehle:
 `add_device_connections` (mehrere in einem Abstand, Bezeichnungen angegeben oder
 fortlaufend nummeriert), `update_device_connection`, `list_device_boxes`.
 
+Eine Box muss kein Rechteck sein: *Einfügen › Gerätebox mit Ecken* zeichnet ihren Umriss Ecke
+für Ecke (Doppelklick, Enter oder Rechtsklick schließt ihn ab), auf dem Raster. Punkte auf
+jeder ihrer Kanten gehören zu ihr und führen von der Kante weg, was in einer Einkerbung des
+Umrisses liegt, ist außerhalb der Box, und Verbindungen dürfen durch die Einkerbung geführt
+werden. Eine ausgewählte Box hat an jeder Ecke einen Griff: Die Punkte auf den beiden Kanten,
+die sich bewegen, gehen zur nächsten freien Rasterstelle auf ihnen, ihre Leitungen folgen. Ein
+Punkt, dessen Kante keine solche Stelle hat, und ein Umriss mit anderen Ecken lassen den Punkt,
+wo er war: Er behält sein Betriebsmittel und zeigt dessen Kennzeichen. Ein Umriss, der sich
+selbst kreuzt oder keine Fläche umschließt, wird abgelehnt. Das Drehen einer Box dreht ihren
+Umriss, das Spiegeln lässt ihn wie bei einer rechteckigen Box unverändert. Befehlszeile und MCP
+nehmen die Ecken als `outline` von `add_device_box` und `update_device_box`.
+
+Ein Anschlusspunkt lässt sich mit seinem Betriebsmittel eingeben: `-A1:L` in seinem Feld
+*Gehört zum Betriebsmittel* oder als Bezeichnung von `add_device_connections` und `update_device_connection`
+weist ihn dem Betriebsmittel `-A1` mit der Bezeichnung `L` zu. Der erste Doppelpunkt beendet das
+Kennzeichen, außer es gibt ein Betriebsmittel, dessen Kennzeichen einen Doppelpunkt enthält.
+Text ohne Betriebsmittelkennzeichen vor dem Doppelpunkt (`+24V:1`) bleibt eine Bezeichnung.
+
+*Texte im Seitenmaßstab* in den Eigenschaften einer Box (`scale_texts`) zeichnet ihr
+Kennzeichen, ihren Funktionstext und die übrigen Texte auf Schaltplanseiten im Maßstab der
+Seite: bei 1 : 2 halb so groß. Auf anderen Seiten und bei Boxen älterer Projekte behalten sie
+ihre Größe. Die Lesbarkeitsprüfung misst die Texte so, wie sie gezeichnet sind, und meldet die zu
+kleinen.
+
+Eine Box in einer anderen ist ein eigenes Betriebsmittel. *Geschachtelt in -A1* in ihren
+Eigenschaften (`nested`) stellt das Kennzeichen der kleinsten umgebenden Box vor das eigene, aus
+`-X1` wird `-A1-X1`, und nimmt es wieder weg; das Betriebsmittel wird überall umbenannt, mit den
+darin geschachtelten. Wird die äußere Box später umbenannt oder verschoben, bleibt das innere
+Kennzeichen, wie es ist.
+
 Eine Box kann auch ein anderswo platziertes Betriebsmittel fortsetzen: Man gibt ihr das
 Kennzeichen des Betriebsmittels und wählt ihre *Rolle* in den Eigenschaften (`role` von
 `add_device_box` und `update_device_box`). Eine *Erweiterung* fügt dem Betriebsmittel
@@ -468,7 +498,10 @@ Zeilenumbruch bei einer festgelegten Breite, einem Breitenfaktor der Buchstaben 
 Engschrift; so gezeichnet auf dem Bildschirm und in den SVG-, PDF- und DXF- /
 DWG-Exporten), fett / kursiv / unterstrichen, einer Umrandung und einem deckenden
 Hintergrund sowie einem Hyperlink
-(Strg + Klick öffnet ihn; anklickbar im PDF- und SVG-Export). Ein Doppelklick auf einen
+(Strg + Klick öffnet ihn; anklickbar im PDF- und SVG-Export). Eine mit einem Pfad
+genannte Datei ist kein Link, der sich öffnet; *Projektdaten › Projektpflege › Verlinkte
+Dateien suchen* übernimmt solche Dateien ins Projekt, und der Link öffnet dann eine Kopie
+der Datei (ein Typ, der etwas ausführen kann, wird nur gespeichert). Ein Doppelklick auf einen
 freien Text bearbeitet ihn auf der Seite: Eingabe oder ein Klick daneben übernimmt den Text
 (ein Rückgängig-Schritt), Umschalt + Eingabe bricht die Zeile um, Esc lässt ihn, wie er war.
 **Sondertexte** zeigen
@@ -588,6 +621,20 @@ gepunktete Linien die Leitungen, die es zeichnen würde; das Leitungswerkzeug ka
 Symbole und andere Leitungen herum verlegen
 (A); Leitungsstücke in einer Linie lassen sich zusammenfassen. Auch als Befehle `route` /
 `autoconnect`.
+
+Ziehen mit einem Symbol am Cursor platziert eine Reihe: Kopien folgen dem Zeiger quer oder
+längs über die Seite, im Abstand der Breite des Symbols in Schritten von 8 mm (Klemmen 8 mm
+auseinander wie die Pole eines Betriebsmittels), und beim Loslassen werden alle in einem
+Rückgängig-Schritt platziert und verbunden. Klemmen zählen in ihrer Leiste weiter, Kontakte
+in ihrem Betriebsmittel, Betriebsmittel erhalten das nächste Kennzeichen. Die Reihe endet am
+Rand der Seite; Esc bricht sie ab und behält das Werkzeug. Ein Symbol wird nicht auf dem
+Einfügepunkt eines anderen Symbols platziert, auch nicht, wo ein Anschlusspunkt auf einem
+in dieselbe Richtung läge: Eine Meldung nennt das Symbol dort, und von einer Reihe wird
+nichts platziert. Einander zugewandte Anschlusspunkte dürfen sich berühren und verbinden
+ihre Symbole. Eine Pumpe, ein Ventil oder ein anderes Symbol mit zwei Anschlüssen dreht sich
+auf einem Rohr in dessen Flussrichtung, von einer Pumpe oder Versorgung zu einem
+Sauganschluss hin; sagt die Seite nichts über den Fluss, dreht es sich nur in die Linie.
+Befehl: `place_symbol` (`count`, `pitch`, `down`).
 
 ## Eigenschaftsplatzierung
 
@@ -731,7 +778,7 @@ Kabeldefinitionen, eine Kabeldefinition zeichnen), Ebenen und die Prüfung.
 Die Registerkarte *Nicht platziert* listet, was die Projektdaten haben, der Schaltplan
 aber nicht: die Kanäle von SPS-Karten mit einer Gerätebeschreibung, die kein Ein- /
 Ausgangssymbol haben (mit ihrer Adresse), die Funktionen der zugewiesenen Artikel, die
-kein Symbol verwendet (Spulen, Kontakte mit ihren Bezeichnungen), und die im Projekt
+kein Symbol verwendet (Spulen, Kontakte mit ihren Bezeichnungen), die definierten Pins der Stecker ohne Symbol und die im Projekt
 definierten Potenziale, die noch kein Potenzialanschlusspunkt trägt; eines davon in die
 Seite ziehen (oder anklicken, dann in die Seite klicken), um es mit Kennzeichen, Adresse
 und Bezeichnungen zu platzieren. Befehl:
@@ -767,6 +814,20 @@ Projekttexte aus dem Wörterbuch, Berichte und Schriftfelder in dieser Sprache (
 Deutsch, Französisch, Spanisch; andere Sprachen erhalten englische
 Berichtsüberschriften).
 
+**Anzeigesprachen** zeigen ein Projekt in mehreren Sprachen zugleich: Man wählt sie in *Projektdaten ›
+Projektsprachen…* in der Reihenfolge der Seiten (Befehlszeile: `set_project_languages` mit `display`).
+Funktionstexte, freie Texte, Seiten- und Projektbeschreibungen, die Felder des Schriftfelds und die Überschriften der
+Berichte stehen dann in der ersten Sprache mit den anderen darunter oder in einer Zeile mit einem Trenntext. Ein Text
+ohne Übersetzung erscheint in der Quellsprache, gleiche Texte einmal; Betriebsmittelkennzeichen und andere
+Bezeichnungen bleiben, wie sie sind. Ein Feld des Schriftfelds behält seinen Platz: Seine Sprachen stehen kleiner um
+die bisherige Zeile herum. Ein freier Text oder eine platzierte Eigenschaft kann nur eine Sprache zeigen (*Sprachen*
+in seinen Eigenschaften): eine des Projekts, die Sprache der Bedienoberfläche oder Anzeigesprache 1 bis 5, die der
+gewählten Reihenfolge folgt. Ein Export in einer Sprache lässt die anderen weg, außer in Texten, die auf
+eine andere Sprache beschränkt sind, und auf eingefrorenen Berichtsseiten, die behalten, was sie zeigen. Die Wörter,
+die ein Bericht in seine Zeilen schreibt (Arten, Zustände), bleiben in der Sprache der Bedienoberfläche, in einem
+Export in dessen Sprache. Ohne Anzeigesprachen zeigen die
+Seiten wie bisher die Quellsprache.
+
 Ein Eintrag deckt alle Texte ab, die sich nur in ihren Zahlen unterscheiden: In der
 Quellzeile und ihrer Übersetzung stehen `%0` bis `%99` für je eine Ziffernfolge. `Motor %0`
 übersetzt „Motor 1“ und „Motor 40“, und „1.3kw“ ist `%0.%1kw`, denn eine Dezimalzahl sind
@@ -783,6 +844,15 @@ die nicht übersetzt werden* desselben Fensters (oder Rechtsklick auf eine Zeile
 Wörterbuchs und *Nicht übersetzen*); `OEC-%0` steht für jede Nummer einer Reihe. Ein Text der
 Liste bleibt in jeder Sprache unverändert, auch wenn das Wörterbuch eine Übersetzung hat,
 wird nicht als fehlend gemeldet und geht an keine maschinelle Übersetzung.
+
+Ein Teil des Projekts wird über seine Seiten (oder einen Arbeitsabschnitt) im selben Fenster
+übersetzt: *Übersetzung ansehen* schlägt die offenen Texte im Systemwörterbuch nach, fragt den
+Übersetzer eines Plugins nach dem Rest und zeigt das Ergebnis; *Übernehmen* übernimmt es als
+einen Rückgängig-Schritt. Ein Text, der auch auf anderen Seiten steht, wird dort ebenfalls
+übersetzt, und die Vorschau sagt es. Für einen Übersetzer außer Haus gehen die fehlenden Wörter
+dieser Seiten als CSV oder Excel mit einer Spalte je Sprache hinaus, und *Liste importieren…*
+zeigt, was die ausgefüllte Liste ändern würde. Der Papierkorb neben einer Zielsprache entfernt
+sie mit allen ihren Übersetzungen.
 
 ## Projektvorlagen
 

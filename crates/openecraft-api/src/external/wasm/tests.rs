@@ -3,7 +3,7 @@ use crate::trust::{candidate, may_change, Abilities, ArchiveFiles, Candidate, Si
 use super::*;
 use crate::{Info, Origin, Plugins};
 use openecraft_core::analysis::{Analysis, QueryDb};
-use openecraft_core::ext::CheckQueries;
+use openecraft_core::ext::{Check, CheckQueries, Findings};
 use openecraft_core::issue::Issue;
 use openecraft_core::model::{Project, ReportId};
 use openecraft_core::sample::demo_project;
@@ -33,7 +33,16 @@ fn fixed(imports: &str, before: &str, answer: &Value) -> Vec<u8> {
 
 fn plugin(id: &str, transport: Transport) -> External {
     let info = Info { id: id.into(), name: crate::Text::Owned(id.into()), version: "1".into(), description: crate::Text::Owned(String::new()) };
-    External { abilities: Abilities::Sandbox { read: true, edit: true }, ..External::new(info, transport) }
+    External { abilities: Abilities::Sandbox { read: true, edit: true }, module: Some("module".into()), ..External::new(info, transport) }
+}
+
+/// The findings of `check` in `prj` at an open that takes `known` from the open before, and what it leaves for the next.
+fn opened(check: &Check, prj: &Project, known: Findings) -> (Vec<Issue>, Findings) {
+    let (mut cache, an) = (CheckQueries::default(), QueryDb::default().analyse(prj));
+    cache.adopt(known);
+    let issues = cache.issues(check, prj, &an).unwrap();
+    assert!(cache.undeclared().is_empty());
+    (issues, cache.take_found())
 }
 
 /// The plugins with the one that answers every request with `answer`, or why it is refused.
@@ -462,4 +471,147 @@ fn a_module_that_reads_connections_alone_is_asked_after_a_wire_was_deleted_and_n
     assert_eq!(request["analysis"]["connections"].as_array().unwrap().len(), an.connections.len());
     let symbols: usize = request["project"]["pages"].as_array().into_iter().flatten().map(|p| p["symbols"].as_array().map_or(0, Vec::len)).sum();
     assert_eq!(symbols, 0);
+}
+
+/// The done-when of plan 2.13, PR 5: the next session asks the module only about a content it has not seen.
+#[test]
+fn the_next_session_asks_a_module_only_about_what_changed_of_what_it_reads() {
+    let (p, log) = counted();
+    let check = p.checks().find(|c| c.name == "parts_without_manufacturer").unwrap();
+    let mut prj = demo_project();
+    prj.parts[0].manufacturer.clear();
+    let (issues, kept) = opened(check, &prj, Findings::default());
+    assert_eq!((issues.len(), kept.content.len(), kept.checks.len(), asked(&log, "check")), (1, 1, 0, 1));
+    assert_eq!(opened(check, &prj, kept.clone()), (issues.clone(), kept.clone()));
+    // What it does not read may change meanwhile.
+    prj.pages.pop();
+    prj.info.name = "Other".into();
+    prj.new_id();
+    assert_eq!(opened(check, &prj, kept.clone()), (issues, kept.clone()));
+    assert_eq!(asked(&log, "check"), 1, "asked by the first session only");
+    prj.parts[1].manufacturer.clear();
+    let (issues, after) = opened(check, &prj, kept.clone());
+    assert_eq!((issues.len(), asked(&log, "check")), (2, 2));
+    assert_ne!(after, kept);
+}
+
+/// Within a session an edit takes what the last one found, and one after it asks again.
+#[test]
+fn findings_taken_follow_the_edits_after_the_open() {
+    let (p, log) = counted();
+    let check = p.checks().find(|c| c.name == "parts_without_manufacturer").unwrap();
+    let mut prj = demo_project();
+    let kept = opened(check, &prj, Findings::default()).1;
+    let (mut cache, an) = (CheckQueries::default(), Analysis::default());
+    cache.adopt(kept.clone());
+    let before = cache.issues(check, &prj, &an).unwrap().len();
+    assert_eq!(cache.take_found(), kept);
+    prj.info.name = "Other".into();
+    cache.adopt(Findings::default());
+    assert_eq!((cache.issues(check, &prj, &an).unwrap().len(), asked(&log, "check")), (before, 1));
+    assert_eq!(cache.take_found(), kept, "kept again without being asked, for the close");
+    prj.parts[0].manufacturer.clear();
+    assert_eq!((cache.issues(check, &prj, &an).unwrap().len(), asked(&log, "check")), (before + 1, 2));
+}
+
+#[test]
+fn another_module_of_the_same_plugin_takes_nothing_of_the_one_before() {
+    let load = |archive: Vec<u8>| {
+        let mut p = Plugins::new(Vec::<String>::new());
+        p.load_archive("wasm_sample.zip", archive, &unsigned).unwrap();
+        let check = p.checks().find(|c| c.name == "parts_without_manufacturer").unwrap().clone();
+        check
+    };
+    let packed = |module: &[u8]| {
+        let mut zip = openecraft_core::zip::ZipWriter::new("2026-01-01");
+        zip.add(MANIFEST, &std::fs::read(sample().join(MANIFEST)).unwrap());
+        zip.add("wasm_sample.wasm", module);
+        zip.finish()
+    };
+    let module = std::fs::read(sample().join("wasm_sample.wasm")).unwrap();
+    // The same code with a section of its own that says nothing.
+    let changed = [module.as_slice(), &[0, 2, 1, b'x']].concat();
+    let prj = demo_project();
+    let names = |check: &Check| opened(check, &prj, Findings::default()).1.content.into_keys().collect::<Vec<_>>();
+    let first = names(&load(packed(&module)));
+    assert_eq!(first.len(), 1);
+    assert_eq!(names(&load(packed(&module))), first, "loaded again it is the same");
+    assert_ne!(names(&load(packed(&changed))), first);
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.load_dir(&sample(), &|_: &Candidate| Verdict::Load(may_change()));
+    assert_eq!(names(p.checks().find(|c| c.name == "parts_without_manufacturer").unwrap()), first, "from its folder too");
+}
+
+/// A program may read anything, and a module that failed may answer the next time.
+#[test]
+fn nothing_is_kept_of_a_program_or_of_a_check_that_failed() {
+    let answer = json!({ "checks": [{ "name": "wired", "reads": ["pages"] }], "issues": [{ "message": "seen" }] });
+    let kept = |module: Option<&str>, transport: Transport| {
+        let mut p = Plugins::new(Vec::<String>::new());
+        p.add(&External { module: module.map(String::from), ..plugin("wired", transport) }, Origin::External("wired".into())).unwrap();
+        let (issues, kept) = opened(p.checks().find(|c| c.name == "wired").unwrap(), &demo_project(), Findings::default());
+        assert_eq!(issues.len(), 1);
+        kept.content.len()
+    };
+    let answers = || guest(&fixed("", "", &answer), Budget::default(), ANY.to_vec()).unwrap();
+    assert_eq!(kept(Some("module"), answers()), 1);
+    assert_eq!(kept(None, answers()), 0);
+    let fails = answers();
+    let fails: Transport = Arc::new(move |request: &Value| if request["method"] == "check" { Err("stopped".into()) } else { fails(request) });
+    assert_eq!(kept(Some("module"), fails), 0);
+}
+
+/// A graphics file replaced between the open and the request, which reads it and keeps nothing: the answer is of
+/// neither file as far as anybody knows.
+#[test]
+fn findings_of_a_drawing_replaced_after_the_open_are_not_kept() {
+    use openecraft_core::fsys::{Fs, MemoryFs};
+    use openecraft_core::storage::{graphics, graphics_file};
+    use openecraft_core::store::{ProjectFolderStore, ProjectStore};
+    let answer = json!({ "checks": [{ "name": "drawn", "reads": ["pages"] }], "issues": [{ "message": "seen" }] });
+    let module = guest(&fixed("", "", &answer), Budget::default(), ANY.to_vec()).unwrap();
+    let log: Arc<Mutex<Vec<Value>>> = Default::default();
+    let sent = log.clone();
+    let transport: Transport = Arc::new(move |request: &Value| {
+        sent.lock().unwrap().push(request.clone());
+        module(request)
+    });
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&plugin("drawn", transport), Origin::External("drawn".into())).unwrap();
+    let check = p.checks().find(|c| c.name == "drawn").unwrap();
+
+    let (fs, manifest): (Fs, _) = (Arc::new(MemoryFs::default()), Path::new("/mem/kept/plant/Plant.oecproj"));
+    let mut changed = demo_project();
+    let mut draw = || {
+        let id = changed.new_id();
+        changed.pages[0].graphics_mut().shapes_mut().push(openecraft_core::model::Shape { id, ..Default::default() });
+        changed.clone()
+    };
+    ProjectFolderStore::create_in(&fs, manifest, &draw()).unwrap();
+    let load = || ProjectFolderStore::open_in(&fs, manifest).unwrap().load().unwrap().project;
+    let prj = load();
+    let page = prj.pages.iter().position(|p| p.graphics_on_disk().is_some_and(|cell| !cell.is_loaded())).unwrap();
+    let file = manifest.parent().unwrap().join(graphics::path(prj.pages[page].id));
+    let old = fs.read(&file).unwrap();
+    let new = graphics_file(draw().pages[page].graphics()).unwrap();
+    assert_ne!(old, new);
+    let shapes = |log: &Arc<Mutex<Vec<Value>>>| log.lock().unwrap().last().unwrap()["project"]["pages"][page]["shapes"].as_array().map_or(0, Vec::len);
+
+    fs.write(&file, &new).unwrap();
+    let mut cache = CheckQueries::default();
+    cache.adopt(Findings::default());
+    assert_eq!(cache.issues(check, &prj, &Analysis::default()).unwrap().len(), 1);
+    assert_eq!(cache.take_found(), Findings::default(), "nothing is kept");
+    assert!(!prj.pages[page].graphics_on_disk().unwrap().is_loaded(), "the request kept nothing");
+    let sent_new = shapes(&log);
+    drop((prj, cache));
+
+    // The next session opens the new file, the one after it the old one again.
+    let kept = opened(check, &load(), Findings::default()).1;
+    assert_eq!((kept.content.len(), asked(&log, "check")), (1, 2));
+    fs.write(&file, &old).unwrap();
+    let after = opened(check, &load(), kept).1;
+    assert_eq!((asked(&log, "check"), shapes(&log) + 1), (3, sent_new), "asked about the old drawing");
+    assert_eq!(opened(check, &load(), after.clone()).1, after);
+    assert_eq!(asked(&log, "check"), 3);
 }

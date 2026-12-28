@@ -70,7 +70,7 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   leurs bornes et leurs réserves) et accrochés sur les rails ; rotation, suppression.
 - **Point d'accroche et point de montage.** Un élément glissé seul ou placé est tenu par l'un
   de ses points, le *point d'accroche* (rouge) : les bords et le milieu du clip de rail d'un
-  appareil, les coins, les milieux des bords et le milieu de son dos, ou les perçages de son
+  appareil, les coins, les milieux des bords et le milieu de son dos, ou les perçages et les points d'accroche de son
   article. `A` prend le suivant (*Paramètres › Touches et gestes*). Les points de montage à
   portée (bleus) sont marqués : les extrémités et le milieu d'un rail, les points d'une face,
   d'une plaque de montage ou de l'avant d'un élément, les perçages. Déposé sur l'un d'eux,
@@ -1552,8 +1552,26 @@ longueur de sa boucle, son usage (fils, câbles, tuyaux ou tous) et les classes 
 Les commandes `add_door_crossing`, `edit_door_crossing`, `remove_door_crossing` et
 `list_door_crossings` les écrivent et les listent, et le contrôle *Passages de porte* signale
 celui qui dépasse de son vantail, en chevauche un autre ou dont le vantail n'existe plus. Quand
-les vantaux de la porte changent, un passage garde sa charnière. Pour l'instant, ils sont seulement enregistrés et contrôlés : les fils, les câbles et les tuyaux
-franchissent encore la charnière comme sans eux (feuille de route 2.27).
+les vantaux de la porte changent, un passage garde sa charnière. Ce qui va à un appareil de la
+porte longe la porte jusqu'au passage de son vantail prévu pour son genre ou sa classe, sinon
+jusqu'à un passage ouvert à tous ; de plusieurs, jusqu'au plus proche. Il y franchit la
+charnière aussi près de son appareil que la largeur le permet, et la longueur fixée pour la
+boucle compte dans la longueur du fil (0 : comme sans passage). Si aucun passage ne l'admet, il
+la franchit comme sur une porte sans passages. Un trajet mené à la main sur la porte la
+franchit à la hauteur de son dernier point sur celle-ci. Les passages des tuyaux comptent dans
+leur longueur calculée ; le trajet d'un tuyau en 3D ne les suit pas encore (feuille de route
+2.27).
+
+Une règle de routage peut nommer un passage comme une goulotte : *par* lui ou *pas par* lui, pour
+un fil, un potentiel, une classe, tous les câbles ou tous les fils. Elle choisit parmi les
+passages du vantail qui admettent le fil ou le câble : de plusieurs dans une règle, celui prévu
+pour lui ou le plus proche est pris, et la règle la plus haute l'emporte. Si une règle évite tous
+les passages, le fil franchit la charnière comme sur une porte sans passages. Les conducteurs
+d'un câble suivent les règles de leur câble, et un trajet mené à la main sur la porte la franchit
+là où il est posé. Le contrôle *Règles de routage* nomme une étape qui n'a pas pu être suivie. La
+vue de face de la porte montre chaque passage comme une zone hachurée à la charnière avec son nom,
+en tirets parce qu'il se trouve à l'intérieur ; la vue 3D, les pages imprimées et les vues du
+modèle 3D avec portes le montrent aussi. Les modèles 3D exportés (STEP, IFC et autres) omettent les passages.
 
 Les fils d'une armoire ayant des goulottes sur sa plaque de montage passent par les
 goulottes (le paramètre d'implantation *Router les fils en 3D* les route plutôt comme
@@ -1841,7 +1859,8 @@ combien le point en est écarté) ou `duct` et `side`, `add_control_point` aussi
 `leader`, sur tout son chemin ou de `from` à `to` (ses propres points de passage avant et après restent), et, sans ces indications, l'en détache. `show_route` montre coin par coin comment passe un
 parcours, avec les faces et les goulottes où ses points peuvent se trouver ; `lay_route`
 le pose en une étape par une liste de `points`, avec des `followers` à côté, sur la grille
-des points de passage sauf avec `exact`. Chacune de ces commandes répond avec la `route`
+des points de passage sauf avec `exact` ; avec `auto` à un point et `auto_end`, le routage
+automatique pose le tronçon jusqu'à lui et celui jusqu'à l'extrémité, comme *Router à la main*. Chacune de ces commandes répond avec la `route`
 obtenue : longueur et chemin, `missed_points`, `automatic_stretches`, `in_front` (points sur
 une face où se trouve un appareil : le parcours passe devant) et `problem`.
 `list_routing` avec `by_hand` ne liste que les parcours posés à la main et ceux qui en

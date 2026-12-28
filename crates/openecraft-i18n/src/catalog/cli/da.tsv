@@ -178,7 +178,6 @@ No role {} defined	Ingen rolle {} defineret
 No simulation is running: simulation_step starts one	Ingen simulering kører: simulation_step starter en
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Ingen skabelonmappe: angiv --templates <mappe> eller sæt OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Ikke et gyldigt katalog: {}
-Not a valid part: {}	Ikke en gyldig artikel: {}
 Not connected to a vault: use vault_connect first	Ikke forbundet til en vault: brug først vault_connect
 Not in the canonical form ({}): {}	Ikke i kanonisk form ({}): {}
 Nothing to change: pass set, remove, replace or rename	Intet at ændre: angiv set, remove, replace eller rename
@@ -302,7 +301,6 @@ Text to replace	Tekst, der skal erstattes
 Text to search for	Tekst, der skal søges efter
 The catalog needs a name	Kataloget skal have et navn
 The open project has unsaved changes: save it first or pass discard	Det åbne projekt har ikke-gemte ændringer: Gem det først, eller angiv discard
-The part number must not be empty	Artikelnummeret må ikke være tomt
 The parts are meant for the shared parts of OpenECraft: each needs its licence, its order number and its type number	Delene er beregnet til de fælles dele i OpenECraft: hver skal have sin licens, sit bestillingsnummer og sit typenummer
 The parts server has no form library yet	Komponentserveren har endnu intet formularbibliotek
 The project has no file yet: pass a path	Projektet har endnu ingen fil: Angiv en sti

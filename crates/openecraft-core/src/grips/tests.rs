@@ -289,3 +289,23 @@ fn a_shape_of_a_later_version_has_no_grips() {
     let id = shape(&mut prj, ShapeKind::named("Hatch"), p(0.0, 0.0), p(10.0, 0.0));
     assert!(grips(&prj, 0, id).is_empty());
 }
+
+#[test]
+fn a_corner_of_a_device_box_with_corners_moves_alone() {
+    let mut prj = Project::default();
+    let corners = vec![p(40.0, 40.0), p(80.0, 40.0), p(80.0, 60.0), p(120.0, 60.0), p(120.0, 100.0), p(40.0, 100.0)];
+    let id = device_boxes::add_outline_box(&mut prj, 0, &corners, "", "").unwrap();
+    let pt = device_boxes::place_point(&mut prj, 0, p(100.0, 60.0), 0, "", "").unwrap();
+    assert_eq!(grips(&prj, 0, id).len(), 6);
+    let before = prj.to_json();
+    let at = |prj: &Project| device_boxes::corners(prj, prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap()).unwrap();
+    let grip = grab(&prj, 0, id, Grip::Point(4)).unwrap();
+    drag(&mut prj, 0, &grip, p(140.0, 120.0)).unwrap();
+    assert_eq!((at(&prj)[4], at(&prj)[3]), (p(140.0, 120.0), p(120.0, 60.0)));
+    // Where the outline would cross itself the corner stays at its last valid place.
+    drag(&mut prj, 0, &grip, p(60.0, 20.0)).unwrap();
+    assert_eq!(at(&prj)[4], p(140.0, 120.0));
+    drag(&mut prj, 0, &grip, p(120.0, 100.0)).unwrap();
+    assert_eq!(prj.to_json(), before, "back where it was");
+    assert!(prj.pages[0].symbols.iter().any(|s| s.id == pt && s.pos == p(100.0, 60.0)));
+}

@@ -18,6 +18,7 @@ pub fn ids(prj: &Project) -> Vec<u64> {
 pub fn step(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value, typed: bool, touched: &[u64]) -> Project {
     let mut work = prj.clone();
     let mut h = History::new(&work);
+    h.program.person = "Kim".into();
     let command = plugins.command(name).unwrap();
     plugins.run_txn(command, &mut h, &mut work, EngineOrigin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{name}: {e}"));
     assert_ne!(&work, prj, "{name} changed nothing");
@@ -41,7 +42,7 @@ pub fn step(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Valu
 }
 
 pub fn setup() -> (Plugins, Project) {
-    (Plugins::new(Vec::<String>::new()), demo_project())
+    (super::testing::signing(), demo_project())
 }
 
 /// A project taken from step to step: [`Chain::step`] checks one command as [`step`] does and
@@ -56,7 +57,7 @@ pub struct Chain {
 impl Chain {
     pub fn new(mut prj: Project) -> Chain {
         prj.normalize();
-        Chain { plugins: Plugins::new(Vec::<String>::new()), prj, done: Vec::new() }
+        Chain { plugins: super::testing::signing(), prj, done: Vec::new() }
     }
 
     pub fn prepare(&mut self, name: &str, args: serde_json::Value) -> serde_json::Value {
@@ -99,6 +100,7 @@ impl Chain {
 pub fn attempt(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value) -> (Result<serde_json::Value, String>, Project, usize) {
     let mut work = prj.clone();
     let mut h = History::new(&work);
+    h.program.person = "Kim".into();
     let r = plugins.run_txn(plugins.command(name).unwrap(), &mut h, &mut work, EngineOrigin::Cli, true, args.as_object().unwrap()).map(|(v, _)| v);
     let steps = h.log().entries().len();
     (r, work, steps)
@@ -126,6 +128,7 @@ pub fn refused(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::V
 pub fn typed_ops(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value) -> (Vec<openecraft_core::engine::TypedOp>, Project) {
     let mut work = prj.clone();
     let mut h = History::new(&work);
+    h.program.person = "Kim".into();
     plugins.run_txn(plugins.command(name).unwrap(), &mut h, &mut work, EngineOrigin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{name}: {e}"));
     let ops = h.log().entries().last().unwrap().txn.ops.iter().filter_map(|o| if let Op::Typed(t) = o { Some(t.clone()) } else { None }).collect();
     (ops, work)
@@ -151,6 +154,7 @@ pub fn assert_renames_by_id(plugins: &Plugins, prj: &Project, name: &str, args: 
     assert_eq!(renames, moved.len(), "{name}: renames without a moved id");
     let mut work = prj.clone();
     let mut h = History::new(&work);
+    h.program.person = "Kim".into();
     plugins.run_txn(plugins.command(name).unwrap(), &mut h, &mut work, EngineOrigin::Cli, true, args.as_object().unwrap()).unwrap();
     assert_eq!(work, after);
     h.undo(&mut work);
@@ -164,6 +168,7 @@ pub fn assert_renames_by_id(plugins: &Plugins, prj: &Project, name: &str, args: 
 pub fn changes(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value) -> ChangeSet {
     let mut work = prj.clone();
     let mut h = History::new(&work);
+    h.program.person = "Kim".into();
     plugins.run_txn(plugins.command(name).unwrap(), &mut h, &mut work, EngineOrigin::Cli, true, args.as_object().unwrap()).unwrap();
     ChangeSet::of_ops_in(&h.log().entries().last().unwrap().txn.ops, &work)
 }

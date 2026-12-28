@@ -190,6 +190,34 @@ fn the_editor_host_offers_the_library_tools_with_a_folder_and_answers_as_the_sha
 }
 
 #[test]
+fn an_agent_of_the_editor_sends_library_items_only_to_the_master_of_the_project() {
+    use openecraft_core::model::symlib::UserSymbol;
+    use openecraft_core::store::layout::ProjectFolderStore;
+    use openecraft_core::store::ProjectStore;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let fs: Fs = openecraft_core::fsys::MemoryFs::shared();
+    let (plant, company) = (PathBuf::from("/mem/publish/plant/Plant.oecproj"), PathBuf::from("/mem/publish/company/Company.oecproj"));
+    let mut prj = demo_project();
+    ProjectFolderStore::create_in(&fs, &company, &prj).unwrap();
+    prj.symbols.push(UserSymbol { key: "user:new".into(), name: "New".into(), ..Default::default() });
+    let target = company.parent().unwrap().display().to_string();
+    prj.standards.masters.insert("general".into(), target.clone());
+    ProjectFolderStore::create_in(&fs, &plant, &prj).unwrap();
+    let mut work = Folder { prj, fs: fs.clone(), dir: plant.parent().unwrap().to_path_buf(), notes: Vec::new() };
+    let mut host = EditorHost::new(&plugins, &mut work, 0, Vec::new());
+    assert!(editor_offer().offers("publish_library"));
+    assert_eq!(host.effect("publish_library", &Map::new()), Some(Effect::Read), "a list unless told otherwise");
+    assert_eq!(host.effect("publish_library", &args(json!({ "dry_run": false }))), Some(Effect::Change));
+    let refused = host.call("publish_library", &args(json!({ "target": "/mem/elsewhere", "dry_run": false }))).unwrap_err();
+    assert_eq!(openecraft_api::kind_of(&refused), openecraft_api::ErrorKind::Refused);
+    let sent = host.call("publish_library", &args(json!({ "target": target, "items": "symbol:user:new", "dry_run": false }))).unwrap();
+    assert_eq!(sent["sent"], 1, "{sent}");
+    assert!(!host.project.changed, "the project stays as it is");
+    let master = ProjectFolderStore::open_in(&fs, &company).unwrap().load().unwrap().project;
+    assert!(master.symbols.iter().any(|s| s.key == "user:new"));
+}
+
+#[test]
 fn the_editor_host_opens_pages_selects_and_previews() {
     let plugins = Plugins::new(Vec::<String>::new());
     let mut prj = demo_project();
@@ -431,8 +459,15 @@ fn the_editor_host_runs_no_translator() {
     let e = host.call("machine_translate", &args(json!({ "language": "de" }))).unwrap_err();
     assert_eq!(openecraft_api::kind_of(&e), openecraft_api::ErrorKind::Refused);
     assert!(e.contains("Languages pane"), "{e}");
+    assert!(host.call("run_translation", &args(json!({ "translator": "never" }))).unwrap_err().contains("fill_translations"));
     let batch = args(json!({ "steps": [{ "command": "machine_translate", "args": { "language": "de" } }] }));
     assert_eq!(openecraft_api::kind_of(&host.call("batch", &batch).unwrap_err()), openecraft_api::ErrorKind::Refused);
+    // Nor in a program, whose other calls stay allowed.
+    for code in ["oec.run_translation({ translator: 'never', dry_run: true })", "oec.machine_translate({ language: 'de' })"] {
+        let e = host.call("run_code", &args(json!({ "code": code }))).unwrap_err();
+        assert!(openecraft_api::kind_of(&e) == openecraft_api::ErrorKind::Refused && e.contains("Languages pane"), "{e}");
+    }
+    host.call("run_code", &args(json!({ "code": "oec.run_translation({ dry_run: true })" }))).unwrap();
 }
 
 /// Only the user says which plugins start: an agent has no tool that answers the question or opens it, also not as a step.

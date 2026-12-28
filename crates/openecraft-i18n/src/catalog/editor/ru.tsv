@@ -492,6 +492,7 @@ Choose the building.	Выберите здание.
 Choose the symbol to draw instead	Выберите символ, который будет нарисован вместо него
 Choose the symbol to replace	Выберите заменяемый символ
 Chooses the pages whose structure starts with this	Выбирает листы, структура которых начинается с этого
+Chosen: the item is written into the target with its revisions	Выбрано: элемент записывается в целевую папку вместе со своими ревизиями
 Circle	Окружность
 Circuits of a generic manifold	Контуры типового распределителя
 Circuits of the schematic	Цепи схемы
@@ -815,6 +816,7 @@ Deselect	Снять выбор
 Designation side	Сторона обозначения
 Designations separated by blanks; empty: those of the symbol	Обозначения через пробел; пусто: обозначения символа
 Destination: each end shows the connection point at the other end	Адресная: каждый конец показывает точку подключения на другом конце
+Device box with corners	Блок устройства с углами
 Device description (GSDML, ESI)	Описание устройства (GSDML, ESI)
 Device descriptions	Описания устройств
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Описания устройств PROFINET (GSDML) и EtherCAT (ESI)
@@ -975,6 +977,7 @@ Each example builds on the one before and shows more of the features.	Кажды
 Each point-to-point connection can belong to a harness	Каждое соединение «точка – точка» может входить в жгут
 Each request can still be taken back with one undo or Restore	Каждый запрос по-прежнему можно отменить одной отменой или кнопкой «Восстановить»
 Earlier in the order of the pages	Раньше в порядке листов
+Earlier state of the target	Прежнее состояние цели
 Earth electrodes	Заземлители
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Заземлители здания (фундаментный и кольцевой, вертикальные заземлители щелчком на ситуационном плане) и его молниезащита с молниеприёмными стержнями, установленными щелчком на крышах
 Earth fault	Замыкание на землю
@@ -1612,7 +1615,6 @@ Macro boxes	Рамки макросов
 Macro boxes ({})	Рамки макросов ({})
 Macro saved to the library	Макрос сохранён в библиотеке
 Macro {} saved	Макрос {} сохранён
-Macros	Макросы
 Macros ({})	Макросы ({})
 Macro…	Макрос…
 Main earthing busbar	Главная заземляющая шина
@@ -1751,6 +1753,7 @@ Names as its author	Указывает автором
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Имена: letter (буквенный код), n (счётчик), page, column и row (место размещения устройства), соединённые знаком &; pad_digits(page, 2) записывает страницу 9 как 09. Без n второе устройство в том же месте получает .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Имена: letter (буквенный код), n (счётчик), page, column и row (место главной функции), соединённые знаком &
 Navigators	Навигаторы
+Nested in {}	Вложено в {}
 Neutral exchange file…	Нейтральный файл обмена…
 New	Создать
 New barrier	Новое ограждение
@@ -1817,6 +1820,8 @@ New title block	Новая основная надпись
 New token	Новый маркер
 New zone	Новая зона
 New, empty placement scheme	Новая пустая схема размещения
+Newer in the project	Новее в проекте
+Newer in the target	Новее в целевой папке
 Newer version: {}	Более новая версия: {}
 Next free contact numbers on this device	Следующие свободные номера контактов на этом устройстве
 Next handle of the layout item being moved or placed	Следующая точка захвата перемещаемого или размещаемого элемента компоновки
@@ -1876,7 +1881,6 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	В технических данных изделия нет расположения контактов: контакты показаны в ряд (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Не отмечено ни одного размещения для замены
 No plugin adds a pane.	Ни один плагин не добавляет панель.
-No plugs: place plug pins (symbol group Plugs) in a schematic first.	Нет штекеров: сначала разместите на схеме контакты штекеров (группа символов «Штекеры»).
 No problems found	Проблем не найдено
 No program: the outputs are what is set by hand.	Программы нет: выходы принимают значения, заданные вручную.
 No projects. Add a folder with project files.	Нет проектов. Добавьте папку с файлами проектов.
@@ -1894,6 +1898,7 @@ No stations: add one or use the automatic configuration.	Станций нет: 
 No string yet: the modules are not connected.	Строк ещё нет: модули не соединены.
 No subprojects were taken out of this project.	Из этого проекта не выносилось подпроектов.
 No symbol found	Символ не найден
+No symbol found. Change the search or switch a filter off.	Символ не найден. Измените поиск или отключите фильтр.
 No symbol that can be replaced is placed in the project.	В проекте не размещено ни одного заменяемого символа.
 No terminal strips: place terminals in a schematic first.	Нет клеммных колодок: сначала разместите клеммы на схеме.
 No user symbols yet. Create one or copy a built-in symbol.	Пользовательских символов пока нет. Создайте символ или скопируйте встроенный.
@@ -1924,7 +1929,6 @@ Not known until the project is checked again	Неизвестно, пока пр
 Not led through its control points: see the messages	Не проходит через свои опорные точки: см. сообщения
 Not on a wire	Не на проводе
 Not paired, the matching key is not unique ({})	Не сопоставлено, ключ не уникален ({})
-Not placed	Не размещено
 Not saved yet	Ещё не сохранено
 Not saved, locked or changed by another user	Не сохранено, заблокировано или изменено другим пользователем
 Not set	Не задано
@@ -1936,7 +1940,9 @@ Nothing exchanged yet.	Обмена ещё не было.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Пока ничего не изменилось. Приведите устройство в действие или щёлкните с Alt по проводу или символу на листе, чтобы отслеживать его напряжение или ток.
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Ничто в проекте не ссылается на эти элементы, но они используются вручную или заменяют встроенный элемент.
 Nothing is measured here	Здесь ничего не измеряется
+Nothing is ticked or followed until the history of the project can be read whole again: {}	Ничего не отмечается и не берётся автоматически, пока историю проекта нельзя снова прочитать полностью: {}
 Nothing left in this list.	В этом списке больше ничего нет.
+Nothing to send: the target has every library item of the project as it is.	Нечего отправлять: в целевой папке есть каждый элемент библиотеки проекта в его текущем виде.
 Nothing to show	Нет данных для отображения
 Nothing to show.	Нечего показать.
 Number contacts automatically (13/14, 21/22 …)	Нумеровать контакты автоматически (13/14, 21/22 …)
@@ -1976,7 +1982,9 @@ Only a join has separators	Разделители есть только у join
 Only a project folder (.oecproj) has a project ID	ID проекта есть только у папки проекта (.oecproj)
 Only devices on the current page	Только устройства на текущем листе
 Only frames no page uses can be deleted	Удалять можно только рамки, которые не используются ни одним листом
+Only in the project	Только в проекте
 Only messages of the current page	Только сообщения текущего листа
+Only of the same function category	Только той же категории функций
 Only on pages of these types (none ticked: on all)	Только на листах этих типов (ничего не отмечено: на всех)
 Only parts whose function template provides the device's main function	Только изделия, шаблон функций которых предоставляет главную функцию устройства
 Only rows that pass all filters are shown	Показываются только строки, удовлетворяющие всем фильтрам
@@ -1993,7 +2001,6 @@ Open demo project	Открыть демонстрационный проект
 Open door	Открыть дверь
 Open in a new page tab	Открыть в новой вкладке листа
 Open in new window	Открыть в новом окне
-Open link	Открыть ссылку
 Open local recovery copy	Открыть локальную копию восстановления
 Open or create a project first	Сначала откройте или создайте проект
 Open project	Открыть проект
@@ -2153,6 +2160,7 @@ Part of the device by position	Изделие устройства по пози
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Только часть обозначения листа (=A1+CAB1&EFS/3): устройства его не наследуют. Отключение удаляет его коды
 Part of the profile: generic types or parts from the parts store	Изделие профиля: универсальные типы или изделия из базы изделий
 Part of this function	Изделие этой функции
+Part prices	Цены изделий
 Part selection from the parts database	Выбор изделия из базы данных изделий
 Part selection – {}	Выбор изделия – {}
 Part selection…	Выбор изделия…
@@ -2301,6 +2309,7 @@ Production	Производство
 Production wire list and bill of materials	Производственный список проводов и спецификация
 Profile name	Имя профиля
 Profiles	Профили
+Project (stays unless chosen)	Проект (остаётся, если не выбрано)
 Project access	Доступ к проекту
 Project and user settings in one dialog	Настройки проекта и пользователя в одном диалоге
 Project database	База данных проектов
@@ -2443,6 +2452,7 @@ Remove {}	Удалить: {}
 Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Удалить {} из браузера? Хранящаяся там копия будет удалена вместе с внесёнными в неё изменениями; это нельзя отменить.
 Remove {} library items	Удалить элементы библиотеки: {}
 Remove {} old marks	Удалить старые отметки ({})
+Removed in the target	Удалён в целевой папке
 Removes the definitions no page or device uses	Удаляет определения, которые не используются ни одним листом или устройством
 Removes the list of this kind: its items are looked up in the project's list again	Удаляет список этого вида: его элементы снова ищутся в списке проекта
 Removes the mounting plane with everything mounted on it	Удаляет монтажную плоскость со всем, что на ней смонтировано
@@ -2523,6 +2533,7 @@ Restored; whether later changes are missing is not known	Восстановле�
 Resulting: {} · {} · {} · {} m	Итог: {} · {} · {} · {} м
 Results of an earlier state: the project changed since it was last checked	Результаты более раннего состояния: проект изменился после последней проверки
 Results of the project check	Результаты проверки проекта
+Retired: not offered for new placements	Выведен из употребления: не предлагается для новых размещений
 Retry connection	Повторить подключение
 Return path	Обратный проводник
 Reverse	Обратное вращение
@@ -2733,6 +2744,7 @@ Semicircle	Полуокружность
 Semicolon	Точка с запятой
 Send	Отправить
 Send backward	Переместить назад
+Send back…	Отправить обратно…
 Send to back	На задний план
 Separator	Сепаратор
 Separator text	Текст-разделитель
@@ -2821,6 +2833,7 @@ Shows the escape route in the lighting view	Показывает эвакуац�
 Shows the glare rating (UGR) at the assumed seats of the rooms without observers, each looking the way the luminaires glare most	Показывает оценку блескости (UGR) на предполагаемых местах помещений без наблюдателей, каждое из которых смотрит в сторону, где светильники слепят сильнее всего
 Shows the illuminance at the points of the calculation, lx	Показывает освещённость в точках расчёта, lx
 Shows the illuminance on the working plane as bands of colour	Показывает освещённость на рабочей плоскости полосами цвета
+Shows the items of the project that are newer than in this folder, to send them there	Показывает элементы проекта, которые новее, чем в этой папке, чтобы отправить их туда
 Shows the levels beside each other, in 3D as they stand	Показывает уровни рядом, в 3D как они стоят
 Shows the lines of equal illuminance between the bands	Показывает линии равной освещённости между полосами
 Shows the next tab of the tabs the pane in use is one of	Показывает следующую вкладку из вкладок, к которым относится используемая панель
@@ -3026,7 +3039,9 @@ Takes the point out of the route	Убирает точку из пути
 Takes the rights of the role away, whatever other grants give	Отнимает права роли независимо от того, что дают другие назначения
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Выбирает путь с наименьшим весом: его длина в шагах сетки, 1,2 за изгиб и 1,5 за пересечённый провод. Выкл.: провода растягиваются и сохраняют свои углы.
 Takes the year of weather out of the project	Убирает год погоды из проекта
+Target folder	Целевая папка
 Target languages	Целевые языки
+Target: {}	Цель: {}
 Task area on it	Рабочая зона на нём
 Tell me of new releases, install them when I say so	Сообщать о новых версиях, устанавливать по моему решению
 Temperature rise at the roof against the middle (IEC/TR 60890)	Повышение температуры у крыши относительно середины (IEC/TR 60890)
@@ -3047,6 +3062,7 @@ Test joints	Контрольные соединения
 Text contrast	Контраст текста
 Text offset	Смещение текста
 Text size	Размер текста
+Texts in the page scale	Тексты в масштабе страницы
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal позволяет только искать и читать изделия: откройте окно портала данных, чтобы добавить его изделия.
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Центр вставки находит символы, макросы, устройства и неразмещённые функции; избранные и недавно использованные идут первыми.
 The PLC runs: {} cycles of {} ms	ПЛК работает: {} циклов по {} ms
@@ -3127,6 +3143,7 @@ The installation file {} has a value of update_check OpenECraft does not know: {
 The installation file {} has settings OpenECraft does not know: {}	Файл установки {} содержит настройки, которых OpenECraft не знает: {}
 The item or its support was changed: choose the point again to put the item back on it	Элемент или его опора изменены: выберите точку снова, чтобы вернуть на неё элемент
 The items are selected and moved together	Элементы выделяются и перемещаются вместе
+The items are written into this folder for everyone who uses it. Undo does not take them back there.	Элементы записываются в эту папку для всех, кто её использует. Отмена не убирает их оттуда.
 The items selected on the page go along with the request	Выделенные на листе элементы прилагаются к запросу
 The key {} cannot be written in a format.	Ключ {} нельзя записать в формате.
 The labeling scheme comes from the standard {}: copy it to change it	Схема маркировки взята из стандарта {}: чтобы изменить, скопируйте её
@@ -3289,10 +3306,10 @@ The sun does not rise or set on this day	Солнце в этот день не 
 The sun is below the horizon	Солнце ниже горизонта
 The sun is seen from a seat	Солнце видно с места
 The symbol is no longer in the library	Символа больше нет в библиотеке
-The symbol is placed in the project	Символ используется в проекте
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Система не сообщает, где находятся окна: скопируйте лист через его контекстное меню › Копировать в проект.
 The tables the plugins show of the open project, up to date after every change	Таблицы, которые плагины показывают по открытому проекту, актуальные после каждого изменения
 The target languages changed meanwhile	Целевые языки тем временем изменились
+The target's state is never overwritten: synchronize the item first	Состояние целевой папки никогда не перезаписывается: сначала синхронизируйте элемент
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	В изделиях клемм не указаны концевые держатели или концевые крышки (технические данные End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	В тексте ошибка: исправьте её на вкладке «Текст», чтобы изменить его элементы.
 The time on the clocks of the place: drag it through the day	Время по часам места: перетащите его по дню
@@ -3753,6 +3770,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (pinned)	{} (закреплён)
 {} (profile of the standard {})	{} (профиль стандарта {})
 {} (project server, revision {})	{} (сервер проектов, ревизия {})
+{} (retired)	{} (выведен из употребления)
 {} (revision {})	{} (ревизия {})
 {} (standard {})	{} (стандарт {})
 {} (subproject of {})	{} (подпроект {})
@@ -3873,6 +3891,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} items selected	Выбрано элементов: {}
 {} items, {} %	Элементов: {}, {} %
 {} library items removed	Удалено элементов библиотеки: {}
+{} library items sent	Отправлено элементов библиотеки: {}
 {} links created, {} function texts copied	Создано связей: {}, скопировано текстов функций: {}
 {} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm, аварийный светильник: тёмный, пока есть сеть

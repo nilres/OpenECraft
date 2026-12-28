@@ -7,13 +7,16 @@
 
 use super::plc_pane::{by_tag, PlacesOut};
 use super::pane_views::{self, PaneViews};
+use super::remote_ui::kept;
 use super::*;
 use crate::editor::PlacePayload;
 use openecraft_api::Plugins;
+use openecraft_core::collab::ReadOnly;
 use openecraft_core::forms::{ReportRoot, ViewDef};
 use openecraft_core::parts::PartsDb;
 use openecraft_core::unplaced::Unplaced;
 use openecraft_view::{UnplacedKind, ViewParams};
+use std::sync::Arc;
 
 /// The shipped view: what the pane shows until another is chosen, and the insert center always.
 pub const VIEW: &str = "unplaced";
@@ -111,8 +114,9 @@ impl UnplacedPane {
             .map(|(title, kind)| (title, by_tag(Self::of(rows, kind), |u| &u.tag)))
     }
 
-    /// The groups with their entries: each is dragged into the page or placed by a click.
-    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, db: &PartsDb) -> PlacesOut {
+    /// The groups with their entries: each is dragged into the page or placed by a click, unless `sections` (what working
+    /// sections keep off the project) place nothing of its device.
+    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, db: &PartsDb, sections: &[Arc<ReadOnly>]) -> PlacesOut {
         let mut out = PlacesOut::default();
         self.show(ui.ctx(), session, db);
         ui.weak(tr("Drag an entry into the page, or click it and then click into the page."));
@@ -129,7 +133,12 @@ impl UnplacedPane {
                         openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(tr_fmt!("{} ({})", title, count)).strong()).default_open(true), title, |ui| {
                             for (tag, items) in &devices {
                                 openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(format!("{tag}  ({})", items.len())).monospace()), (title, tag), |ui| {
+                                    let shut = kept(sections, |l| l.symbols(tag));
                                     for u in items {
+                                        if let Some(why) = shut {
+                                            ui.weak(format!("🔒 {}", u.title)).on_hover_text(why);
+                                            continue;
+                                        }
                                         let payload = PlacePayload { symbol: u.symbol, tag: u.tag.clone(), label: u.label.clone(), pins: u.pins.clone() };
                                         let r = drag_source(ui, ui.make_persistent_id(("unplaced", &u.tag, &u.title)), payload.clone(), |ui| ui.link(&u.title).on_hover_text(tr("Click, or drag it into the page")));
                                         if r.clicked() {

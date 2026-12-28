@@ -245,6 +245,48 @@ fn a_library_macro_names_its_representation_types_and_reaches_a_segment() {
     assert!(run(&mut s, "insert_library_macro", json!({ "macros": path })).is_err(), "neither a page nor a segment");
 }
 
+/// The tool that reads a check scheme is held to the setting of the project like the commands, and recorded.
+#[test]
+fn an_imported_check_scheme_is_held_to_the_setting_for_programs() {
+    use openecraft_core::model::checks::AgentPolicy;
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let file = temp_dir("check-scheme-agents").join("scheme.json");
+    std::fs::write(&file, r#"{ "disabled": ["safety"] }"#).unwrap();
+    let import = json!({ "path": file.to_str().unwrap() });
+    for origin in [openecraft_core::engine::Origin::Cli, openecraft_core::engine::Origin::Mcp] {
+        for policy in [AgentPolicy::SuggestSafety, AgentPolicy::None] {
+            s.origin = openecraft_core::engine::Origin::Editor;
+            s.edit("", |p| p.check_settings.agents = policy).unwrap();
+            s.origin = origin;
+            assert!(run(&mut s, "import_check_scheme", import.clone()).is_err(), "{origin:?} {policy:?}");
+            assert!(s.project().unwrap().checks().is_enabled("safety"));
+        }
+    }
+    s.origin = openecraft_core::engine::Origin::Editor;
+    s.edit("", |p| p.check_settings.agents = AgentPolicy::All).unwrap();
+    s.origin = openecraft_core::engine::Origin::Cli;
+    run(&mut s, "import_check_scheme", import).unwrap();
+    let c = &s.project().unwrap().check_settings.agent_changes;
+    assert!(c.iter().any(|c| c.setting == "check" && c.by.starts_with("command line")), "{c:?}");
+}
+
+/// Who signs at the terminal is who the settings of the computer name: no program names itself as that person.
+#[test]
+fn a_program_does_not_set_the_name_a_person_signs_with() {
+    use openecraft_core::engine::Origin;
+    let mut s = session();
+    // By its short name and with blanks too, as the settings take them.
+    for key in ["project.identity", "identity", " identity "] {
+        for (origin, terminal) in [(Origin::Mcp, false), (Origin::Mcp, true), (Origin::Cli, false)] {
+            s.origin = origin;
+            s.plugins.ask_sign_off = terminal.then_some(|_: &str| true);
+            let e = run(&mut s, "set_setting_level", json!({ "key": key, "value": "Anna", "level": "user" })).unwrap_err();
+            assert_eq!(openecraft_api::kind_of(&e), openecraft_api::ErrorKind::Refused, "{key} {origin:?} {terminal}: {e}");
+        }
+    }
+}
+
 #[test]
 fn settings_are_taken_without_the_checks_a_standard_sets() {
     let mut s = session();

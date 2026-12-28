@@ -548,3 +548,26 @@ fn the_cores_of_a_stripped_cable_come_out_of_its_sheath() {
     }
     assert_eq!(starts.len(), 4);
 }
+
+#[test]
+fn a_door_crossing_turns_with_its_door() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    // Without the wires: led over the crossing, they pass through other fingers of the ducts, which are left out.
+    let mut ui = PanelUi { show_wires: false, ..Default::default() };
+    let before = scene_of(&mut ui, &prj, &an, 0).0.faces.len();
+    let id = prj.new_id();
+    prj.layout.enclosures[0].door_crossings.push(openecraft_core::routing3d::DoorCrossing { id, name: "C1".into(), y: 100.0, width: 50.0, ..Default::default() });
+    let an = Analysis::build(&prj);
+    let points = |ui: &mut PanelUi, angle: f32| {
+        ui.door_angle = angle;
+        scene_of(ui, &prj, &an, 0).0.faces.iter().flat_map(|f| f.pts).collect::<Vec<_>>()
+    };
+    let (closed, open) = (points(&mut ui, 0.0), points(&mut ui, DOOR_OPEN_ANGLE));
+    assert_eq!(closed.len() / 4, before + 6, "one box more");
+    // The farthest corner from the hinge, on the inside of the closed door and away from it on the open one.
+    let e = &prj.layout.enclosures[0];
+    let corner = [panel::HINGE_RADIUS, e.height - 75.0, e.depth];
+    let there = |all: &[V3]| all.iter().any(|q| vec3::dist(*q, corner) < 0.01);
+    assert!(there(&closed) && !there(&open));
+}

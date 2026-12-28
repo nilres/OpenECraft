@@ -478,6 +478,7 @@ Choose pages	페이지 선택
 Choose the building.	건물을 선택하세요.
 Choose the symbol to draw instead	대신 그릴 심볼을 선택하십시오
 Chooses the pages whose structure starts with this	구조가 이 값으로 시작하는 페이지를 선택합니다
+Chosen: the item is written into the target with its revisions	선택됨: 항목이 리비전과 함께 대상에 기록됩니다
 Circle	원
 Circuits of a generic manifold	일반 분배기의 회로 수
 Circuits of the schematic	회로도의 회로
@@ -949,6 +950,7 @@ Each example builds on the one before and shows more of the features.	각 예제
 Each point-to-point connection can belong to a harness	각 점대점 연결은 하네스에 속할 수 있습니다
 Each request can still be taken back with one undo or Restore	각 요청은 실행 취소 한 번이나 복원으로 되돌릴 수 있습니다
 Earlier in the order of the pages	페이지 순서에서 앞으로
+Earlier state of the target	대상의 이전 상태
 Earth electrodes	접지극
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	건물의 접지극 (기초 및 환상 접지극, 배치도에서 클릭해 놓는 접지봉)과 지붕에 클릭해 놓는 피뢰침을 포함한 피뢰
 Earth fault	지락
@@ -1566,7 +1568,6 @@ Macro boxes	매크로 박스
 Macro boxes ({})	매크로 박스({})
 Macro saved to the library	매크로를 라이브러리에 저장했습니다
 Macro {} saved	매크로 {} 저장됨
-Macros	매크로
 Macros ({})	매크로 ({})
 Macro…	매크로…
 Main earthing busbar	주 접지 부스바
@@ -1767,6 +1768,8 @@ New title block	새 표제란
 New token	새 토큰
 New zone	새 구역
 New, empty placement scheme	새 빈 배치 스키마
+Newer in the project	프로젝트가 더 최신
+Newer in the target	대상이 더 최신
 Newer version: {}	최신 버전: {}
 Next free contact numbers on this device	이 장치의 다음 빈 접점 번호
 Next handle of the layout item being moved or placed	이동하거나 배치하는 레이아웃 항목의 다음 기준점
@@ -1824,7 +1827,6 @@ No parts of the product group Marking in the parts database.	부품 데이터베
 No parts: assign the housings in the properties of a pin (parts with the function Plug pin give the pin count).	부품 없음: 핀의 속성에서 하우징을 지정하세요(기능이 플러그 핀인 부품이 핀 수를 결정함).
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	부품의 기술 데이터에 핀 배치가 없습니다: 핀이 한 줄로 표시됩니다 (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugin adds a pane.	창을 추가하는 플러그인이 없습니다.
-No plugs: place plug pins (symbol group Plugs) in a schematic first.	플러그 없음: 먼저 회로도에 플러그 핀(심볼 그룹 플러그)을 배치하세요.
 No problems found	문제가 없습니다
 No program: the outputs are what is set by hand.	프로그램 없음: 출력은 수동으로 설정한 값이 됩니다.
 No projects. Add a folder with project files.	프로젝트가 없습니다. 프로젝트 파일이 있는 폴더를 추가하세요.
@@ -1868,7 +1870,6 @@ Not known until the project is checked again	프로젝트를 다시 검사할 �
 Not led through its control points: see the messages	경유점을 지나지 않음: 메시지를 확인하십시오
 Not on a wire	전선 위에 없음
 Not paired, the matching key is not unique ({})	연결되지 않음, 키가 고유하지 않음 ({})
-Not placed	배치 안 됨
 Not saved yet	아직 저장되지 않음
 Not saved, locked or changed by another user	다른 사용자가 잠그거나 변경하여 저장되지 않음
 Not set	설정 안 함
@@ -1880,7 +1881,9 @@ Nothing exchanged yet.	아직 교환된 내용이 없습니다.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	아직 변경된 것이 없습니다. 장치를 조작하거나, 페이지의 전선 또는 심볼을 Alt+클릭하여 전압이나 전류를 추적하세요.
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	프로젝트에서 이 항목을 참조하는 것은 없지만 수동으로 사용되거나 기본 제공 항목을 대신합니다.
 Nothing is measured here	여기서는 아무것도 측정되지 않습니다
+Nothing is ticked or followed until the history of the project can be read whole again: {}	프로젝트의 기록을 다시 모두 읽을 수 있을 때까지 자동으로 선택하거나 가져오지 않습니다: {}
 Nothing left in this list.	이 목록에 남은 항목이 없습니다.
+Nothing to send: the target has every library item of the project as it is.	보낼 것이 없습니다: 대상에 프로젝트의 모든 라이브러리 항목이 그대로 있습니다.
 Nothing to show	표시할 항목 없음
 Nothing to show.	표시할 내용이 없습니다.
 Number contacts automatically (13/14, 21/22 …)	접점 자동 번호 지정(13/14, 21/22 …)
@@ -1918,6 +1921,7 @@ Only a join has separators	구분자는 join에만 있습니다
 Only a project folder (.oecproj) has a project ID	프로젝트 폴더(.oecproj)만 프로젝트 ID를 가집니다
 Only devices on the current page	현재 페이지의 장치만
 Only frames no page uses can be deleted	어떤 페이지도 사용하지 않는 프레임만 삭제할 수 있습니다
+Only in the project	프로젝트에만 있음
 Only messages of the current page	현재 페이지의 메시지만
 Only on pages of these types (none ticked: on all)	이 유형의 페이지에서만(선택 없음 = 모두)
 Only parts whose function template provides the device's main function	기능 템플릿이 장치의 주 기능을 제공하는 부품만
@@ -1934,7 +1938,6 @@ Open demo project	데모 프로젝트 열기
 Open door	도어 열기
 Open in a new page tab	새 페이지 탭에서 열기
 Open in new window	새 창에서 열기
-Open link	링크 열기
 Open local recovery copy	로컬 복구 사본 열기
 Open or create a project first	먼저 프로젝트를 열거나 만드세요
 Open project	프로젝트 열기
@@ -2235,6 +2238,7 @@ Production	생산
 Production wire list and bill of materials	생산용 전선 목록 및 자재 명세서
 Profile name	프로필 이름
 Profiles	프로필
+Project (stays unless chosen)	프로젝트(선택하지 않으면 유지)
 Project access	프로젝트 액세스
 Project and user settings in one dialog	프로젝트 설정과 사용자 설정을 한 대화 상자에서
 Project database	프로젝트 데이터베이스
@@ -2368,6 +2372,7 @@ Remove unused project parts	사용하지 않는 프로젝트 부품 제거
 Remove {}	{} 제거
 Remove {} library items	라이브러리 항목 {}개 제거
 Remove {} old marks	오래된 표시 {}개 제거
+Removed in the target	대상에서 제거됨
 Removes the definitions no page or device uses	어떤 페이지나 장치도 사용하지 않는 정의를 제거합니다
 Removes the list of this kind: its items are looked up in the project's list again	이 종류의 목록을 제거합니다. 항목을 다시 프로젝트 목록에서 찾습니다
 Removes the mounting plane with everything mounted on it	장착면을 그 위에 장착된 모든 것과 함께 제거합니다
@@ -2650,6 +2655,7 @@ Semicircle	반원
 Semicolon	세미콜론
 Send	보내기
 Send backward	뒤로 보내기
+Send back…	돌려보내기…
 Send to back	뒤로 보내기
 Separator	분리기
 Separator text	구분 텍스트
@@ -2737,6 +2743,7 @@ Shows the escape route in the lighting view	조명 보기에서 피난 경로를
 Shows the glare rating (UGR) at the assumed seats of the rooms without observers, each looking the way the luminaires glare most	관찰자가 없는 방의 가정한 좌석에서 눈부심 등급(UGR)을 표시합니다. 각 좌석은 조명기구가 가장 눈부신 방향을 바라봅니다
 Shows the illuminance at the points of the calculation, lx	계산 점의 조도(lx)를 표시합니다
 Shows the illuminance on the working plane as bands of colour	작업면의 조도를 색 띠로 표시합니다
+Shows the items of the project that are newer than in this folder, to send them there	이 폴더보다 최신인 프로젝트 항목을 표시하여 그곳으로 보낼 수 있게 합니다
 Shows the levels beside each other, in 3D as they stand	레벨을 나란히, 3D에서는 있는 그대로 표시합니다
 Shows the lines of equal illuminance between the bands	띠 사이에 같은 조도의 선을 표시합니다
 Shows the next tab of the tabs the pane in use is one of	사용 중인 창이 속한 탭 중 다음 탭을 표시합니다
@@ -2934,7 +2941,9 @@ Takes the point out of the route	경로에서 점을 제거합니다
 Takes the rights of the role away, whatever other grants give	다른 권한 부여와 관계없이 역할의 권한을 박탈합니다
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	가중치가 가장 작은 경로를 택합니다: 그리드 단위 길이, 꺾임마다 1.2, 교차하는 전선마다 1.5. 사용 안 함: 전선이 늘어나며 모서리를 유지합니다.
 Takes the year of weather out of the project	프로젝트에서 연간 기상을 제거합니다
+Target folder	대상 폴더
 Target languages	대상 언어
+Target: {}	대상: {}
 Task area on it	그 위의 작업 영역
 Tell me of new releases, install them when I say so	새 릴리스를 알리고 내가 원할 때 설치
 Temperature rise at the roof against the middle (IEC/TR 60890)	중앙 대비 천장부 온도 상승(IEC/TR 60890)
@@ -3031,6 +3040,7 @@ The installation file {} has a value of update_check OpenECraft does not know: {
 The installation file {} has settings OpenECraft does not know: {}	설치 파일 {}에 OpenECraft가 모르는 설정이 있습니다: {}
 The item or its support was changed: choose the point again to put the item back on it	항목 또는 장착 대상이 변경되었습니다: 점을 다시 선택하면 항목이 그 위로 돌아갑니다
 The items are selected and moved together	항목이 함께 선택되고 이동됩니다
+The items are written into this folder for everyone who uses it. Undo does not take them back there.	항목은 이 폴더를 사용하는 모든 사람을 위해 기록됩니다. 실행 취소로 그곳에서 되돌릴 수 없습니다.
 The items selected on the page go along with the request	페이지에서 선택한 항목을 요청과 함께 보냅니다
 The key {} cannot be written in a format.	키 {}은(는) 형식에 쓸 수 없습니다.
 The labeling scheme comes from the standard {}: copy it to change it	라벨링 스키마는 표준 {}에서 왔습니다. 변경하려면 복사하십시오
@@ -3185,10 +3195,10 @@ The sun does not rise or set on this day	이날 태양은 뜨거나 지지 않�
 The sun is below the horizon	태양이 지평선 아래에 있습니다
 The sun is seen from a seat	태양이 좌석에서 보입니다
 The symbol is no longer in the library	심볼이 더 이상 라이브러리에 없습니다
-The symbol is placed in the project	심볼이 프로젝트에 배치되어 있습니다
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	시스템이 창의 위치를 알려 주지 않습니다. 페이지의 오른쪽 클릭 메뉴 › 프로젝트로 복사로 복사하세요.
 The tables the plugins show of the open project, up to date after every change	플러그인이 열린 프로젝트에 대해 보여 주는 표, 변경할 때마다 최신 상태
 The target languages changed meanwhile	그동안 대상 언어가 변경되었습니다
+The target's state is never overwritten: synchronize the item first	대상의 상태는 덮어쓰지 않습니다: 먼저 항목을 동기화하세요
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	단자 부품에 엔드 브래킷이나 엔드 플레이트가 지정되어 있지 않습니다(기술 데이터 End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	텍스트에 오류가 있습니다. 요소를 편집하려면 텍스트 탭에서 고치십시오.
 The time on the clocks of the place: drag it through the day	그 장소 시계의 시각: 하루 동안 끌어서 이동합니다
@@ -3749,6 +3759,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} items selected	항목 {}개 선택됨
 {} items, {} %	항목 {}개, {} %
 {} library items removed	라이브러리 항목 {}개를 제거했습니다
+{} library items sent	라이브러리 항목 {}개를 보냄
 {} links created, {} function texts copied	연결 {}개 생성됨, 기능 텍스트 {}개 복사됨
 {} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm, 비상 조명기구: 전원이 있는 동안은 꺼짐

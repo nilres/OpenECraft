@@ -477,6 +477,7 @@ Choose pages	选择页
 Choose the building.	请选择建筑物。
 Choose the symbol to draw instead	选择要改画的符号
 Chooses the pages whose structure starts with this	选择结构以此开头的页
+Chosen: the item is written into the target with its revisions	已选择：条目连同其修订一起写入目标
 Circle	圆
 Circuits of a generic manifold	通用分配器的回路数
 Circuits of the schematic	原理图的回路
@@ -949,6 +950,7 @@ Each example builds on the one before and shows more of the features.	每个示�
 Each point-to-point connection can belong to a harness	每个点对点连接都可以属于一个线束
 Each request can still be taken back with one undo or Restore	每个请求仍可通过一次撤销或“恢复”撤回
 Earlier in the order of the pages	在页顺序中前移
+Earlier state of the target	目标的先前状态
 Earth electrodes	接地极
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	建筑物的接地极（基础接地极和环形接地极，在总平面图中单击放置的垂直接地极）及其防雷，包括在屋顶上单击放置的接闪杆
 Earth fault	接地故障
@@ -1565,7 +1567,6 @@ Macro boxes	宏边框
 Macro boxes ({})	宏边框 ({})
 Macro saved to the library	宏已保存到库
 Macro {} saved	已保存宏 {}
-Macros	宏
 Macros ({})	宏 ({})
 Macro…	宏…
 Main earthing busbar	总接地母线
@@ -1766,6 +1767,8 @@ New title block	新标题栏
 New token	新令牌
 New zone	新建安装区
 New, empty placement scheme	新的空放置方案
+Newer in the project	项目中较新
+Newer in the target	目标中较新
 Newer version: {}	较新版本：{}
 Next free contact numbers on this device	此设备上的下一个空闲触点编号
 Next handle of the layout item being moved or placed	正在移动或放置的布局元件的下一个固定点
@@ -1822,7 +1825,6 @@ No parts of the product group Marking in the parts database.	部件数据库中�
 No parts: assign the housings in the properties of a pin (parts with the function Plug pin give the pin count).	无部件：请在插针的属性中分配外壳（具有“插头插针”功能的部件决定针数）。
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	部件的技术数据中没有引脚布局：引脚显示为一排 (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugin adds a pane.	没有插件添加窗格。
-No plugs: place plug pins (symbol group Plugs) in a schematic first.	无插头：请先在原理图中放置插头插针（符号组“插头”）。
 No problems found	未发现问题
 No program: the outputs are what is set by hand.	没有程序：输出为手动设置的值。
 No projects. Add a folder with project files.	没有项目。请添加包含项目文件的文件夹。
@@ -1866,7 +1868,6 @@ Not known until the project is checked again	在再次检查项目之前未知
 Not led through its control points: see the messages	未经过其控制点：请查看消息
 Not on a wire	不在导线上
 Not paired, the matching key is not unique ({})	未配对，键有重复（{}）
-Not placed	未放置
 Not saved yet	尚未保存
 Not saved, locked or changed by another user	未保存，已被其他用户锁定或更改
 Not set	未设置
@@ -1878,7 +1879,9 @@ Nothing exchanged yet.	尚未进行任何交换。
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	尚无任何变化。操作一个设备，或在页上的导线或符号上按 Alt+单击，以跟踪其电压或电流。
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	项目中没有任何内容引用这些项目，但它们由人工使用或替换了内置项目。
 Nothing is measured here	此处没有测量内容
+Nothing is ticked or followed until the history of the project can be read whole again: {}	在能够再次完整读取项目的历史之前，不会自动选择或获取任何条目：{}
 Nothing left in this list.	此列表中没有剩余项。
+Nothing to send: the target has every library item of the project as it is.	没有可发送的内容：目标中已有项目的所有库条目，且内容相同。
 Nothing to show	无可显示内容
 Nothing to show.	没有可显示的内容。
 Number contacts automatically (13/14, 21/22 …)	自动为触点编号（13/14、21/22 …）
@@ -1916,6 +1919,7 @@ Only a join has separators	只有 join 有分隔符
 Only a project folder (.oecproj) has a project ID	只有项目文件夹（.oecproj）才有项目 ID
 Only devices on the current page	仅限当前页上的设备
 Only frames no page uses can be deleted	只能删除没有页使用的图框
+Only in the project	仅在项目中
 Only messages of the current page	仅限当前页的消息
 Only on pages of these types (none ticked: on all)	仅在这些类型的页上（未勾选 = 所有页）
 Only parts whose function template provides the device's main function	仅限功能模板提供设备主功能的部件
@@ -1931,7 +1935,6 @@ Open demo project	打开演示项目
 Open door	打开柜门
 Open in a new page tab	在新的页选项卡中打开
 Open in new window	在新窗口中打开
-Open link	打开链接
 Open local recovery copy	打开本地恢复副本
 Open or create a project first	请先打开或新建一个项目
 Open project	打开项目
@@ -2233,6 +2236,7 @@ Production	生产
 Production wire list and bill of materials	生产导线列表和物料清单
 Profile name	配置文件名称
 Profiles	配置文件
+Project (stays unless chosen)	项目（未选择则保留）
 Project access	项目访问权限
 Project and user settings in one dialog	在一个对话框中进行项目和用户设置
 Project database	项目数据库
@@ -2366,6 +2370,7 @@ Remove unused project parts	移除未使用的项目部件
 Remove {}	删除 {}
 Remove {} library items	删除 {} 个库项目
 Remove {} old marks	移除 {} 个旧标记
+Removed in the target	已在目标中删除
 Removes the definitions no page or device uses	移除没有页或设备使用的定义
 Removes the list of this kind: its items are looked up in the project's list again	删除此类型的列表：其项重新在项目的列表中查找
 Removes the mounting plane with everything mounted on it	删除该安装平面及其上安装的所有内容
@@ -2647,6 +2652,7 @@ Semicircle	半圆
 Semicolon	分号
 Send	发送
 Send backward	下移一层
+Send back…	送回…
 Send to back	置于底层
 Separator	分离器
 Separator text	分隔文本
@@ -2734,6 +2740,7 @@ Shows the escape route in the lighting view	在照明视图中显示该疏散路
 Shows the glare rating (UGR) at the assumed seats of the rooms without observers, each looking the way the luminaires glare most	显示没有观察者的房间在假定座位处的眩光评级 (UGR)，每个座位朝灯具眩光最强的方向看
 Shows the illuminance at the points of the calculation, lx	显示计算点处的照度，单位 lx
 Shows the illuminance on the working plane as bands of colour	以色带显示工作面上的照度
+Shows the items of the project that are newer than in this folder, to send them there	显示项目中比此文件夹更新的条目，以便发送到该处
 Shows the levels beside each other, in 3D as they stand	并排显示各楼层，三维按其实际位置
 Shows the lines of equal illuminance between the bands	显示色带之间的等照度线
 Shows the next tab of the tabs the pane in use is one of	显示正在使用的窗格所在选项卡组中的下一个选项卡
@@ -2931,7 +2938,9 @@ Takes the point out of the route	将点从路线中移除
 Takes the rights of the role away, whatever other grants give	收回该角色的权限，不论其他授权如何
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	采用权重最小的路径：以栅格步数计的长度，每个弯折 1.2，每跨过一根导线 1.5。关闭：导线拉伸并保留其拐角。
 Takes the year of weather out of the project	将气象年从项目中移除
+Target folder	目标文件夹
 Target languages	目标语言
+Target: {}	目标：{}
 Task area on it	其上的任务区
 Tell me of new releases, install them when I say so	提示新版本，由我决定何时安装
 Temperature rise at the roof against the middle (IEC/TR 60890)	柜顶相对于中部的温升 (IEC/TR 60890)
@@ -3028,6 +3037,7 @@ The installation file {} has a value of update_check OpenECraft does not know: {
 The installation file {} has settings OpenECraft does not know: {}	安装文件 {} 含有 OpenECraft 不认识的设置：{}
 The item or its support was changed: choose the point again to put the item back on it	元件或其支撑已更改：再次选择该点可将元件放回
 The items are selected and moved together	这些元素将一起被选择和移动
+The items are written into this folder for everyone who uses it. Undo does not take them back there.	条目将写入此文件夹，供所有使用者使用。撤销操作不会将其从该处收回。
 The items selected on the page go along with the request	页上所选对象随请求一起发送
 The key {} cannot be written in a format.	键 {} 无法写入格式。
 The labeling scheme comes from the standard {}: copy it to change it	标记方案来自标准 {}：复制后才能更改
@@ -3182,10 +3192,10 @@ The sun does not rise or set on this day	当天太阳不升不落
 The sun is below the horizon	太阳在地平线以下
 The sun is seen from a seat	座位上看得到太阳
 The symbol is no longer in the library	符号已不在库中
-The symbol is placed in the project	该符号已在项目中使用
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	系统未提供窗口的位置：请通过页的右键菜单 › 复制到项目 复制该页。
 The tables the plugins show of the open project, up to date after every change	插件显示的打开项目的表格，每次更改后更新
 The target languages changed meanwhile	目标语言在此期间已更改
+The target's state is never overwritten: synchronize the item first	目标的状态不会被覆盖：请先同步该条目
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部件未指定终端固定件或终端盖板（技术数据 End bracket、End plate）。
 The text has an error: correct it on the Text tab to edit its elements.	文本有错误：请在“文本”选项卡中更正后再编辑其元素。
 The time on the clocks of the place: drag it through the day	当地时钟的时间：拖动它即可贯穿一天
@@ -3747,6 +3757,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} items selected	已选择 {} 个元素
 {} items, {} %	{} 个元素，{} %
 {} library items removed	已删除 {} 个库项目
+{} library items sent	已发送 {} 个库条目
 {} links created, {} function texts copied	已创建 {} 个关联，已复制 {} 个功能文本
 {} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm，应急灯具：市电正常时不亮

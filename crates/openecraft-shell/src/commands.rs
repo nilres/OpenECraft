@@ -104,6 +104,7 @@ pub enum Cmd {
     InterruptionPoint,
     PotentialPoint,
     DeviceBoxTool,
+    DeviceBoxOutlineTool,
     DeviceConnectionTool,
     InsertMacro,
     SaveSelectionAsMacro,
@@ -532,6 +533,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::InterruptionPoint
             | Cmd::PotentialPoint
             | Cmd::DeviceBoxTool
+            | Cmd::DeviceBoxOutlineTool
             | Cmd::DeviceConnectionTool
             | Cmd::LineTool
             | Cmd::RectTool
@@ -772,6 +774,8 @@ pub static ALL: &[Def] = &[
     d(C::PotentialPoint, "potential_point", tr_const!("Potential"), I::Potential),
     d(C::DeviceBoxTool, "device_box", tr_const!("Device box"), I::DeviceBox)
         .tip(tr_const!("Device box: draw a box of any size as a device (power supply, measuring instrument, control module)")),
+    d(C::DeviceBoxOutlineTool, "device_box_outline", tr_const!("Device box with corners"), I::DeviceBox)
+        .tip(tr_const!("Device box with corners: draw a device box with an outline of any shape, corner by corner")),
     d(C::DeviceConnectionTool, "device_connection_point", tr_const!("Device connection point"), I::DeviceConnection)
         .tip(tr_const!("Device connection point: placed on a device box it is a connection of its device, numbered on")),
     d(C::InsertMacro, "insert_macro", tr_const!("Macro…"), I::Macro),

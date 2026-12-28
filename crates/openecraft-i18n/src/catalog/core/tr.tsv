@@ -132,6 +132,7 @@ An option cannot hide all pages	Bir seçenek tüm sayfaları gizleyemez
 Analog input module	Analog giriş modülü
 Analog output module	Analog çıkış modülü
 Analysis	Analiz
+Another program changed library items of the master library during the send: the contents before that are in {}	Gönderim sırasında başka bir program ana kitaplığın öğelerini değiştirdi: önceki içerik şurada: {}
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Projeyi açık tutan başka bir programın işlem günlüğünde henüz dosyalarda olmayan değişiklikleri var: bunlar ona bırakılıyor
 Another section here has this number	Buradaki başka bir bölüm bu numaraya sahip
 Antenna outlet	Anten prizi
@@ -274,6 +275,7 @@ Cannot delete {}: {}	{} silinemiyor: {}
 Cannot read the DWG file: {}	DWG dosyası okunamıyor: {}
 Cannot read the position switch: {}	Konum şalteri okunamıyor: {}
 Cannot read the simulation step: {}	Simülasyon adımı okunamıyor: {}
+Cannot remove {}: {}	{} kaldırılamıyor: {}
 Canteen, break room	Kantin, dinlenme odası
 Capacitive sensor, 2-wire	Kapasitif sensör, 2 telli
 Capacitive sensor, 3-wire	Kapasitif sensör, 3 telli
@@ -390,7 +392,6 @@ Contactor coil KM (GOST)	Kontaktör bobini KM (GOST)
 Contactor main contacts KM (GB)	Kontaktör ana kontakları KM (GB)
 Contactor main contacts KM (GOST)	Kontaktör ana kontakları KM (GOST)
 Contactor main contacts MC (JIS)	Kontaktör ana kontakları MC (JIS)
-Contacts	Kontaklar
 Contacts of relays, contactors and timers	Rölelerin, kontaktörlerin ve zaman rölelerinin kontakları
 Contents	İçerik
 Continued on the next page	Sonraki sayfada devam ediyor
@@ -451,6 +452,7 @@ Cross-section {} carries {} A, less than the {} A of {}	{} kesiti {} A taşıyor
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Sayfa {} üzerindeki kesişme tellerine uymuyor: dört yönde de tel gerekir ve orada bağlantı noktası olmamalı
 Cubic metre per hour	Saatte metreküp
 Cubic metre per second	Saniyede metreküp
+Currency of the part prices	Parça fiyatlarının para birimi
 Current capacity (A)	Akım taşıma kapasitesi (A)
 Current consumption	Akım tüketimi
 Current of the mains and delta contactor	Şebeke ve üçgen kontaktörünün akımı
@@ -481,6 +483,9 @@ DC/DC converter	DC/DC dönüştürücü
 DGP {}	DGP {}
 DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (eski şemalar)
 DWG export failed: {}	DWG dışa aktarımı başarısız oldu: {}
+DXF: texts in UTF-8 (AutoCAD 2007) instead of character codes	DXF: karakter kodları yerine UTF-8 metinler (AutoCAD 2007)
+DXF: the nearest colour of the colour index instead of true colours	DXF: gerçek renkler yerine renk indeksinin en yakın rengi
+DXF: without line weights	DXF: çizgi kalınlıkları olmadan
 Data or antenna outlet	Veri veya anten prizi
 Data outlet	Veri prizi
 Data sheet	Veri sayfası
@@ -498,7 +503,6 @@ Default folder of libraries	Kütüphanelerin varsayılan klasörü
 Default folder of projects	Projelerin varsayılan klasörü
 Default folder of templates	Şablonların varsayılan klasörü
 Default {} ({})	Varsayılan {} ({})
-Definition	Tanım
 Definition points on no line	Hiçbir hat üzerinde olmayan tanım noktaları
 Definition points that contradict each other	Birbiriyle çelişen tanım noktaları
 Degree	Derece
@@ -612,7 +616,6 @@ EMC cable gland	EMC kablo rakoru
 EMC environment	EMC ortamı
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP malzeme ana verileri ve malzeme listesi (CSV)
-ERP number	ERP numarası
 ETIM class	ETIM sınıfı
 Earth electrode	Topraklama elektrodu
 Earth rod	Topraklama kazığı
@@ -1024,6 +1027,7 @@ Inverter, DC/DC converter, charge controller	İnvertör, DC/DC dönüştürücü
 Is UTF-16: save the file as UTF-8	UTF-16: dosyayı UTF-8 olarak kaydedin
 Isolating and switching devices in the right places	Ayırma ve anahtarlama cihazları doğru yerlerde
 It holds data of a newer version of OpenECraft: open the project again	OpenECraft'ın daha yeni bir sürümünün verilerini içeriyor: projeyi yeniden açın
+It is not known whether {} was sent: the folder does not answer ({}). The next send tells	{} gönderildi mi bilinmiyor: klasör yanıt vermiyor ({}). Sonraki gönderim gösterir
 Item	Öğe
 Item ID	Öğe kimliği
 Item number {} has {} segments, the numbering scheme of its kind has {}	{} öğe numarasının {} segmenti var, türünün numaralandırma şemasında {} var
@@ -1093,6 +1097,7 @@ Letters (A, B, C)	Harfler (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	IEC 81346 öncesi harfler: -K1 röle ve kontaktör, -H1 sinyal lambası, -V1 diyot, -Y1 solenoid valf
 Level sensor	Seviye sensörü
 Level switch	Seviye şalteri
+Library items of the master library could not be put back: their former contents are in {}	Ana kitaplığın öğeleri geri konulamadı: önceki içerikleri {} içinde
 Lifecycle state	Yaşam döngüsü durumu
 Light source	Işık kaynağı
 Lighting of the rooms (illuminance)	Odaların aydınlatması (aydınlık şiddeti)
@@ -1395,7 +1400,13 @@ Not redone: another program or user changed {} since the undo	Yinelenmedi: başk
 Not redone: {} changed {} since the undo	Yinelenmedi: {} geri almadan sonra {} öğesini değiştirdi
 Not undone: another program or user changed {} since this step	Geri alınmadı: başka bir program veya kullanıcı bu adımdan sonra {} öğesini değiştirdi
 Not undone: {} changed {} since this step	Geri alınmadı: {} bu adımdan sonra {} öğesini değiştirdi
+Nothing can be sent: the master library cannot be read whole, and what is missing could be a newer state ({})	Hiçbir şey gönderilemez: ana kitaplık tümüyle okunamıyor ve eksik olan daha yeni bir durum olabilir ({})
+Nothing can be sent: the master library {} has an older file format, and older programs that still read it would misread the items. Open it with this version and save it first	Hiçbir şey gönderilemez: ana kitaplık {} daha eski bir dosya biçiminde ve onu hâlâ okuyan eski programlar öğeleri yanlış okur. Önce bu sürümle açıp kaydedin
+Nothing can be sent: the master library {} was written by a newer version	Hiçbir şey gönderilemez: ana kitaplık {} daha yeni bir sürümle yazılmış
 Nothing required	Gerekli bir şey yok
+Nothing was sent: another program changed {} in the master library meanwhile. Try again	Hiçbir şey gönderilmedi: bu sırada başka bir program ana kütüphanede şunu değiştirdi: {}. Yeniden deneyin
+Nothing was sent: {} cannot be written ({})	Hiçbir şey gönderilmedi: {} yazılamıyor ({})
+Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Hiçbir şey gönderilmedi: {} şu anda bu ana kütüphaneye kütüphane öğeleri gönderiyor ({}). Birazdan yeniden deneyin
 Number of NC contacts	NK kontak sayısı
 Number of NO contacts	NA kontak sayısı
 Number of auxiliary functions	Yardımcı işlev sayısı
@@ -1438,6 +1449,7 @@ Only devices are mounted on a rail	Raya yalnızca cihazlar monte edilir
 Only revisions that are not released can be submitted	Yalnızca yayımlanmamış revizyonlar gönderilebilir
 Only symbols of the symbol library can be scaled	Yalnızca sembol kitaplığındaki semboller ölçeklenebilir
 Only {}	Yalnızca {}
+Only {} of {} items were sent: {} cannot be written ({})	{1} öğeden yalnızca {0} tanesi gönderildi: {2} yazılamıyor ({3})
 Open	Açık
 Open area	Panik önleme alanı
 Open connection point {} ({})	Açık bağlantı noktası {} ({})
@@ -1479,7 +1491,9 @@ Over the project	Tüm projede
 Over the structure: {}	Yapıya göre: {}
 Overcast sky	Kapalı gökyüzü
 Overload aux contact NC	Aşırı yük yardımcı kontağı NK
+Overload aux contact NO	Aşırı yük yardımcı kontağı NA
 Overload auxiliary contact	Aşırı yük rölesi yardımcı kontağı
+Overload auxiliary contact (normally open)	Aşırı yük rölesi yardımcı kontağı (normalde açık)
 Overload capacity	Aşırı yük kapasitesi
 Overload contact NC (NFPA)	Aşırı yük kontağı NK (NFPA)
 Overload heater (NFPA)	Aşırı yük ısıtıcısı (NFPA)
@@ -1914,6 +1928,9 @@ Round punch	Yuvarlak zımba
 Route {}	Güzergah {}
 Route {} has no control point {}	{} güzergâhında {} numaralı ara nokta yok
 Routing list (3D)	Yönlendirme listesi (3D)
+Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Yönlendirme kuralı {}: uygulandığı hiçbir şey şuradaki menteşenin üzerinden geçmiyor: {}. Adım {} atlanıyor
+Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Yönlendirme kuralı {}: {}. adımın kablo kanalı, yönlendirme yolu veya kapı geçişi artık yok, adım atlanıyor
+Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Yönlendirme kuralı {}: {} teli şuradaki menteşenin üzerinden geçmiyor: {}. Adım {} atlanıyor
 Row {} not found	{} satırı bulunamadı
 Row {}: no job	Satır {}: iş emri yok
 Row {}: unknown status {}	Satır {}: bilinmeyen durum {}
@@ -1992,6 +2009,7 @@ Selector switch SA (GB)	Seçici şalter SA (GB)
 Selector switch SA (GOST)	Seçici şalter SA (GOST)
 Semiconductor components	Yarı iletken bileşenler
 Semiconductor contactor 3-pole	Yarı iletken kontaktör 3 kutuplu
+Sending stopped and the master library was changed: {} cannot be written ({})	Gönderim durdu ve ana kitaplık değişti: {} yazılamıyor ({})
 Sensing distance	Algılama mesafesi
 Sensing principle	Algılama prensibi
 Sensor and measurement	Sensör ve ölçüm
@@ -2337,6 +2355,7 @@ The middle of the device would not be on the rail	Cihazın ortası rayın üzeri
 The middle of the furniture has to lie in the floor plan of {}	Mobilyanın ortası {} kat planı içinde olmalıdır
 The middle of the item would not be on its support	Öğenin ortası desteğinin üzerinde olmazdı
 The middle of the task area has to lie in the floor plan of {}	Görev alanının ortası {} kat planı içinde olmalıdır
+The missing history of {} library items was added to the master library	{} kitaplık öğesinin eksik geçmişi ana kitaplığa eklendi
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Net listesinde konnektör yok (referanslar J, P, X, CN, TB): pinleri kartın bağlantıları olan bileşenleri belirtin
 The next free id is already in use	Sonraki boş kimlik zaten kullanımda
@@ -2366,6 +2385,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim çerçevesi {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim stili tablosu {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The project cannot be written as files: {}	Proje dosyalar olarak yazılamıyor: {}
+The project cannot send its library items to its own folder	Proje, kütüphane öğelerini kendi klasörüne gönderemez
 The project does not open: {}	Proje açılmıyor: {}
 The project file {} is missing	Proje dosyası {} eksik
 The project folder holds a backup of {}: {}	Proje klasöründe {} tarihli bir yedek var: {}
@@ -2414,6 +2434,7 @@ The time zone is -12 to 14 hours from UTC	Saat dilimi UTC'den -12 ila 14 saat fa
 The title block {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Antet {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The view {} has no input named {}	{} görünümünde {} adlı bir giriş yok
 The wall zone and the distance of the points cannot be negative	Duvar bölgesi ve noktaların aralığı negatif olamaz
+The way is narrowest at {} mm in {}.	Yol en dar {} mm konumunda, {} içinde.
 The weather file has {} of the 8760 hours of a year	Hava durumu dosyasında bir yılın 8760 saatinden {} tanesi var
 The weather file states no latitude and longitude	Hava durumu dosyası enlem ve boylam belirtmiyor
 The workbook has no sheet	Çalışma kitabında sayfa yok
@@ -2647,6 +2668,7 @@ Wiring machine	Kablo işleme makinesi
 Wiring machine job list (CSV)	Kablo işleme makinesi iş listesi (CSV)
 Wiring marks	Kablolama işaretleri
 Wiring problem {} – {}: {}	Kablolama sorunu {} – {}: {}
+With a bend radius of {} mm there is a way.	{} mm bükme yarıçapıyla bir yol var.
 With the reference drawings themselves (with reference)	Referans çizimlerinin kendisiyle (başvuruyla)
 Within a suite, free-standing	Dizi içinde, serbest duran
 Within a suite, wall mounted	Dizi içinde, duvara monte
@@ -2667,6 +2689,7 @@ accepted	kabul edildi
 added	eklendi
 and {} more parts	ve {} parça daha
 and {} more task areas	ve {} görev alanı daha
+another sender took over the lock	başka bir gönderen kilidi devraldı
 auto: {} (cable {})	otomatik: {} (kablo {})
 auto: {} (connection class {})	otomatik: {} (bağlantı sınıfı {})
 auto: {} (potential {})	otomatik: {} (potansiyel {})
@@ -2688,6 +2711,7 @@ direct (no ducts)	doğrudan (kanal yok)
 disturbing	rahatsız edici
 does not contain	içermez
 does not equal	eşit değildir
+door crossing {} ({})	kapı geçişi {} ({})
 draft	taslak
 enclosures not bayed	panolar yan yana bağlı değil
 equals	eşittir
@@ -2791,6 +2815,9 @@ yellow	sarı
 {} cannot be changed	{} değiştirilemez
 {} cannot be removed	{} kaldırılamaz
 {} cannot be renamed	{} yeniden adlandırılamaz
+{} cannot be sent: another item of the master library has its file {}	{} gönderilemez: dosyası ana kütüphanenin başka bir öğesine ait: {}
+{} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} gönderilemez: ana kütüphanenin başka bir öğesi bu anahtara sahip (o öğeyi de gönderin veya bunu yeniden adlandırın)
+{} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} gönderilemez: proje onu kendi dosyasında tutmuyor (anahtarı veya dosya adı benzersiz değil)
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	İşlem günlüğünün {} değişikliği, bu arada dosyalarda yapılan değişikliklerle çakışıyor: dosyalar kendi değerlerini koruyor
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği, başka bir programın bu arada değiştirdiği dosyalara yeniden uygulandı
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	İşlem günlüğündeki tüm alanlara ait {} değişiklik yeniden uygulanamıyor: günlük değerlerini içermiyor
@@ -2822,6 +2849,7 @@ yellow	sarı
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} bir git birleştirme çakışması içeriyor: iki çalışma kopyası aynı istemci numarasını aldı. Birleştirmeyi iptal edin (git merge --abort), iki daldan birinin kopyasında resolve_client_clash çalıştırın, commit edin ve yeniden birleştirin (rebase değil, birleştirme: git pull --no-rebase); birleştirme sürücüsünü kurun; tek bir sürümü almak iki kez kullanılan kimlikleri bırakır
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} çözülmemiş bir git birleştirme çakışması içeriyor: dosya metin olarak birleştirildi. Dosyanın bir sürümünü alın (git checkout --ours veya --theirs), ardından yeniden birleştirmeden önce bölünmüş projeler için birleştirme sürücüsünü kurun (merge_project_file)
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} bir birleştirme çakışmasının iki tarafını da içeriyor: çakışmayı git'te çözün, ardından projeyi yeniden açın
+{} holds the former content of {}, kept by a send that was stopped: compare them, then remove it	{}, yarıda kalan bir gönderimin sakladığı {} dosyasının önceki içeriğini tutuyor: karşılaştırın, sonra dosyayı kaldırın
 {} is a built-in function definition	{} yerleşik bir fonksiyon tanımıdır
 {} is a built-in property	{} yerleşik bir özelliktir
 {} is a built-in scheme	{} yerleşik bir şemadır
@@ -2874,6 +2902,7 @@ yellow	sarı
 {} is used before it is defined	{} tanımlanmadan önce kullanılıyor
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} yapısını korur: ana fonksiyonları farklı yapı kutularında veya bölgelerde ({})
 {} keeps its structure: {} exists already	{} yapısını korur: {} zaten var
+{} leaves too little room at {} mm in {}.	{}, {} mm konumunda ({}) çok az yer bırakıyor.
 {} lies on the common edge of the regions {} and {}, which give it different values	{}, {} ve {} bölgelerinin ortak kenarında duruyor; bu bölgeler ona farklı değerler veriyor
 {} lies outside page {}	{} sayfa {} dışında
 {} lx with daylight, uniformity {}	Gün ışığıyla {} lx, düzgünlük {}
@@ -2913,6 +2942,7 @@ yellow	sarı
 {} unused device data records removed	Kullanılmayan {} cihaz veri kaydı kaldırıldı
 {} was changed by another program since it was read: open it again and repeat the changes	{} okunduktan sonra başka bir program tarafından değiştirildi: yeniden açın ve değişiklikleri tekrarlayın
 {} was not applied: {}	{} uygulanmadı: {}
+{} was not sent: the master library has another state of it now	{} gönderilmedi: ana kütüphanede şimdi başka bir durumu var
 {} wiring marks belong to wires that no longer exist	{} kablolama işareti artık var olmayan tellere ait
 {} without device tag on page {}	{} sayfasında cihaz etiketi olmayan {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {}, {} numaralı ara noktasından geçirilemiyor: her şeyden yarı kalınlığı kadar uzak kalan ve {} mm yarıçapla bükülen yol yok. Ara noktaları olmadan döşenir; ara noktayı taşıyın.
@@ -2957,6 +2987,8 @@ yellow	sarı
 {}: category 4 needs a high DCavg and MTTFd	{}: kategori 4 yüksek DCavg ve MTTFd gerektirir
 {}: category {} needs a DCavg of at least 60 %	{}: kategori {} en az %60 DCavg gerektirir
 {}: category {} needs measures against common cause failure	{}: kategori {} ortak nedenli arızalara karşı önlemler gerektirir
+{}: characteristic {} disconnects within {} s at the same rated current	{}: {} karakteristiği aynı anma akımında {} s içinde açar
+{}: characteristic {} disconnects within {} s up to a rated current of {} A	{}: {} karakteristiği {} s içinde en fazla {} A anma akımına kadar açar
 {}: column {} holds a formula without a value: {}	{}: {} sütununda değeri olmayan bir formül var: {}
 {}: compression method not supported	{}: sıkıştırma yöntemi desteklenmiyor
 {}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: sembolün {} bağlantı noktaları kablolu; yalnızca kablosuz bir çizim çift çapraz referans olabilir
@@ -3009,6 +3041,7 @@ yellow	sarı
 {}: no light	{}: ışık yok
 {}: no part assigned	{}: atanmış parça yok
 {}: no service space of {} mm in front of {} (the door is too close)	{0}: {2} önünde {1} mm servis alanı yok (kapı çok yakın)
+{}: no terminal uses part {}, it is missing from the bill of materials	{}: {} parçasını hiçbir klemens kullanmıyor, malzeme listesinde eksik
 {}: none for this cross-section	{}: bu kesit için yok
 {}: not in the single-line diagram	{}: tek hat şemasında yok
 {}: not placed in the panel layout	{}: pano yerleşiminde yerleştirilmemiş
@@ -3064,6 +3097,7 @@ yellow	sarı
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: cihazın pano yerleşimine yerleştirilecek ana fonksiyonu yok; place_panel_device kullanın
 {}: the device {} of PV array {} does not exist	{0}: PV dizisi {2} için {1} cihazı mevcut değil
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{0}: {1} bara sistemindeki cihazlar {3} eşzamanlılık katsayısıyla {2} A çekiyor, anma akımı {4} A üzerinde
+{}: the door crossing {} has a loop of {} mm, the hinge needs {} mm	{}: {} kapı geçişinin ilmeği {} mm, menteşe için {} mm gerekir
 {}: the earthing busbar {} of PV array {} does not exist	{0}: PV dizisi {2} için topraklama barası {1} yok
 {}: the freestanding PV array {} stands on {}	{}: arazi tipi PV dizisi {}, {} üzerinde duruyor
 {}: the freestanding PV arrays {} and {} stand on each other	{}: arazi tipi PV dizileri {} ve {} üst üste duruyor
@@ -3075,11 +3109,14 @@ yellow	sarı
 {}: the further designation {} is not a reference designation	{}: ek tanım {} bir referans tanımı değil
 {}: the further designation {} is the tag of another device	{}: ek tanım {} başka bir cihazın etiketi
 {}: the generator junction box {} of PV array {} does not exist	{0}: PV dizisi {2} için jeneratör bağlantı kutusu {1} yok
+{}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: geçmiş, projedeki durumun ana kitaplıktakinden ({}) yapıldığını göstermiyor. Gönderim bu durumu herkes için değiştirir
+{}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: projenin geçmişi tam olarak okunamıyor ve proje öğeyi kaldırmış olabilir. Yalnızca seçtiğinizde alınır
 {}: the labels of the two symbols differ	{}: iki sembolün etiketleri farklı
 {}: the lightning protection has no earth electrode	{}: yıldırımdan korunmanın topraklama elektrodu yok
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: yıldırımdan korunmanın boyunca uzanacağı duvarlar yok: binada oda veya çatı yok
 {}: the module {} of PV array {} has no electrical data	{0}: PV dizisi {2} içindeki {1} modülünün elektrik verisi yok
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: akımın geçtiği çiftler fonksiyon tanımının bağlantı noktalarına uymuyor, hesaplamalar orada durur
+{}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: proje kendi durumuna ({}) geri döndü veya geçmiş, kaynağınkinin ondan yapıldığını göstermiyor. Yalnızca öğeyi seçtiğinizde değiştirilir
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: cihaz için ayarlanan \"{}\" anma akımı 0'dan büyük bir sayı değil, hesaplamalar parçasınınkini kullanır
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: cihaz için ayarlanan \"{}\" anma gücü 0'dan büyük bir sayı değil, hesaplamalar parçasınınkini kullanır
 {}: the representation type {} is not active in this project	{}: {} gösterim türü bu projede etkin değil

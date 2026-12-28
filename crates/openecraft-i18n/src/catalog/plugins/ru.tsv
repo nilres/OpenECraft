@@ -15,6 +15,7 @@ A page type key is lower case letters, digits and _: {}	Ключ типа лис
 A page type that connects automatically must be analysed	Тип листа с автоматическим соединением должен анализироваться
 A pipe run keeps its corners: remove it and add it anew	Трасса трубопровода сохраняет свои углы: удалите её и добавьте заново
 A report definition named {} exists already	Определение отчёта с именем {} уже существует
+A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Правилу прокладки нужен кабельный канал, путь прокладки или дверной переход, через который идти или который обходить
 A segment cannot be moved below itself	Сегмент нельзя переместить под самого себя
 A segment needs two different nodes	Для участка требуются два разных узла
 A standard cannot hold {} yet: only {}	Стандарт пока не может содержать {}: только {}
@@ -77,6 +78,7 @@ Also properties without a value	Также свойства без значен�
 Also remove entries the project no longer uses	Также удалить записи, которые проект больше не использует
 Also renumber terminal strips, plugs and PLC cards	Также перенумеровать клеммные колодки, штекеры и платы ПЛК
 Also renumber wires with a fixed number	Перенумеровать также провода с фиксированным номером
+Also send every item the master library does not have	Отправить также каждый элемент, которого нет в основной библиотеке
 Also the items of layers that are not printed	Также элементы непечатаемых слоёв
 Also what inactive project options switch off; these hits name their option	Также то, что отключают неактивные опции проекта; в этих результатах указана их опция
 Altitude of the site in m	Высота места установки над уровнем моря в м
@@ -460,6 +462,7 @@ Give the latitude and the longitude together	Задайте широту и до
 Give the latitude and the longitude: the reference point of the plot has none	Задайте широту и долготу: у опорной точки участка их нет
 Give the month and the day together	Задайте месяц и день вместе
 Give the name and the text of the file, or remove	Задайте имя и текст файла или удалите
+Give the segments or the scheme of a plugin, not both	Укажите сегменты или схему плагина, но не то и другое
 Give the text of a weather file (epw), synthetic or remove	Задайте текст файла погоды (epw), synthetic или remove
 Give the window (id) or the room	Задайте окно (id) или помещение
 Give x and y or a symbol	Укажите x и y или символ
@@ -529,6 +532,8 @@ Identifier, e.g. A1 or CAB1	Идентификатор, например A1 ил
 Ids of interruption points	ID точек разрыва
 Ids of page items	Идентификаторы элементов листов
 Ids of symbols and connection symbols (default: all symbols of the page)	Id символов и символов соединений (по умолчанию: все символы страницы)
+Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	ID кабельных каналов и путей прокладки, проходимых по порядку, и используемых дверных переходов, через запятую
+Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	ID кабельных каналов, путей прокладки и дверных переходов, которых следует избегать, через запятую
 Ids of the kept content (default: all of it)	Id сохранённого содержимого (по умолчанию: всё)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Освещённость на рабочей плоскости, которой должно достигать поле, в lx; без указания: требуемая помещению
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Освещённость снаружи, которой достигает половина светлых часов года, в lx; 0: неизвестна
@@ -696,7 +701,7 @@ Lists the simulation scenarios of the project with their steps	Выводит с
 Lists the source and target languages of the project texts with the number of untranslated lines	Выводит исходный и целевые языки текстов проекта с числом непереведённых строк
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Выводит управление структурой: аспекты листов, определённые и используемые идентификаторы, рабочие области
 Lists the subprojects taken out of the project, or the project it was taken from	Выводит список подпроектов, вынесенных из проекта, или проект, из которого он был вынесен
-Lists the symbols that can be placed, with their connection points relative to the insertion point	Выводит список символов, которые можно разместить, с их точками подключения относительно точки вставки
+Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Выводит список символов, предлагаемых для размещения, с их точками подключения относительно точки вставки; выведенный из употребления только тогда, когда запрос равен его ключу или имени
 Lists the terminal strips with their number of terminals and length on the rail	Выводит список клеммных колодок с числом клемм и длиной на рейке
 Lists the terminations chosen for wire ends and the kinds there are	Перечисляет выбранные оконцевания концов проводов и доступные виды
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Перечисляет основные надписи (встроенные и собственные проекта) с их элементами, надпись по умолчанию и заполнители
@@ -795,6 +800,7 @@ Name both the building and the roof, or neither for a freestanding PV array	Ук
 Name in the list of templates	Имя в списке шаблонов
 Name of a revision or checkpoint of the project to compare with instead	Имя ревизии или контрольной точки проекта, с которой нужно сравнить вместо этого
 Name of a scenario of the project to play	Имя сценария проекта для воспроизведения
+Name of a scheme a plugin offers for the kind (offered of list_numbering_schemes), copied into the project in place of segments	Имя схемы, которую плагин предлагает для вида (offered в list_numbering_schemes); копируется в проект вместо segments
 Name of the assembly	Имя сборки
 Name of the bar, e.g. L1 -Q1	Имя шины, например L1 -Q1
 Name of the block	Имя блока
@@ -827,6 +833,7 @@ Name of the work area	Имя рабочей области
 Name or id; the tag for places	Имя или идентификатор; для размещений – обозначение
 Name placed by hand: X offset from the insertion point in mm	Имя размещено вручную: смещение по X от точки вставки в мм
 Name placed by hand: Y offset from the insertion point in mm	Имя размещено вручную: смещение по Y от точки вставки в мм
+Name the folder to send to: the project has no master library (set_library_master)	Укажите папку, в которую отправить: у проекта нет основной библиотеки (set_library_master)
 Name, e.g. light blue	Название, например голубой
 Name, e.g. the location +M1	Имя, например место установки +M1
 Name, parameters, formulas and page conditions of a project template	Имя, параметры, формулы и условия листов шаблона проекта
@@ -848,6 +855,7 @@ No air-termination rod {} on building {}	Нет молниеприёмного �
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Встроенной проверки с именем {} нет: настройка относится к проверке плагина с этим именем (list_checks)
 No built-in page type {}	Нет встроенного типа листа {}
 No bus system {}	Нет шинной системы {}
+No cable duct, routing path or door crossing {}	Нет кабельного канала, пути прокладки или дверного перехода {}
 No checkpoint {}	Нет контрольной точки {}
 No comparison scheme {}	Нет схемы сравнения {}
 No connection class {}	Нет класса соединения {}
@@ -873,6 +881,7 @@ No page template named {}	Нет шаблона листа с именем {}
 No page type {}	Нет типа листа {}
 No panel item with id {}	Нет элемента компоновки с идентификатором {}
 No plot frame named {}	Нет рамки листа с именем {}
+No plugin offers a numbering scheme {} for the kind {}	Ни один плагин не предлагает схему нумерации {} для вида {}
 No potential definition {}	Нет определения потенциала {}
 No project function definition {}	Нет определения функции проекта {}
 No reference drawing {}	Нет опорного чертежа {}
@@ -941,6 +950,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Только для этого вида элементов библиотеки (напр. plot_frame): только general даёт ему только General, пустой порядок возвращает его к списку проекта
 Only lines without a translation into this language	Только строки без перевода на этот язык
 Only list the new tags, change nothing	Только вывести новые обозначения, ничего не изменять
+Only list what would be sent (default true); false sends it	Только перечислить, что было бы отправлено (по умолчанию true); false отправляет
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Только измерительные приборы, общие функции и функции, передающие потенциал, задают пары точек подключения
 Only schematic, overview and graphics pages keep a grid size	Шаг сетки сохраняют только листы схем, обзорные и графические листы
 Only shows the package, no job is recorded	Только показывает пакет, задание не создаётся
@@ -954,6 +964,7 @@ Only the pages of this work area (list_structure)	Только листы это
 Only the settings that come from this level: default, company, workstation, user or project	Только настройки этого уровня: default, company, workstation, user или project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Только символы этого устройства или определения кабеля этого кабеля (его обозначение)
 Only these identifying letters (separated by commas, e.g. K,Q)	Только эти буквенные коды (через запятую, например K,Q)
+Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Только эти элементы, в виде <kind>:<key> через запятую (имена, которые перечисляет ответ). Элемент с пометкой uncertain отправляется, только если назван здесь: история не показывает, что его состояние получено из состояния в главной библиотеке, которое отправка перезапишет для всех
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Только эти виды, через запятую: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Только эти виды, через запятую: page, function_text, text, description
 Only these objects (ids of page items)	Только эти объекты (идентификаторы элементов листов)
@@ -1246,6 +1257,7 @@ Segments not to use, comma separated	Участки, которые нельзя
 Segments of the scheme: {}	Сегменты схемы: {}
 Selective up to this short-circuit current in kA (0: not given)	Селективно до этого тока короткого замыкания в kA (0: не указано)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Селективность и резервная защита пар устройств по таблицам производителей, по номеру изделия; добавляет, заменяет или удаляет запись
+Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	Отправляет элементы библиотеки проекта с их ревизиями в основную библиотеку (другую папку проекта или библиотеки), чего отмена не возвращает: перечисляет, что было бы отправлено, если dry_run не равен false. Отправляются элементы, которые новее в проекте, новый — только если он назван, или с new. Элемент, который новее в основной библиотеке, изменён с обеих сторон или удалён с одной стороны, никогда не записывается и перечисляется со своим случаем и обеими датами (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): сначала синхронизируйте (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Перемещает символы, тексты, изображения и фигуры на задний план относительно других того же вида
 Separator: semicolon, comma or tab	Разделитель: semicolon, comma или tab
 Sequences of commands kept in the project, each a command of its own	Последовательности команд, хранящиеся в проекте, каждая — отдельная команда
@@ -1491,6 +1503,7 @@ The plugin program failed: {}	Сбой программы плагина: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки его осевой линии в плане помещения (x, z в mm), от начала до выхода; без указания: от середины помещения до его двери
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенциал проходит через полюсы (1 к 2, 3 к 4, N к N'): провода после них получают его цвет и сечение; если не указано, как в шаблоне функции
 The program as Structured Text	Программа в виде структурированного текста
+The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Папка проекта (или её манифест) или папка библиотеки, в которую отправить; по умолчанию: основная библиотека проекта (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	В проекте нет схемы проверки {}, и её нельзя прочитать как файл: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов
 The project has no library item {} of the kind {}	В проекте нет элемента библиотеки {} вида {}
@@ -1508,6 +1521,7 @@ The scheme names columns the report does not have: {}	Схема называе�
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Сегменты по порядку: объекты с ключом key (сегмент points сравнивается с точками подключения элемента), отображаемым именем name (по умолчанию имя поставляемого сегмента с этим ключом) и шагом step новых номеров (по умолчанию 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Доля дневного света, которую загрязнение оставляет на стекле окон, больше 0 до 1 (по умолчанию 0.9)
 The share of the wire's length must be from 0 to 1	Доля длины провода должна быть от 0 до 1
+The standard of the project whose items are sent, to its own master library; default: general	Стандарт проекта, элементы которого отправляются, в его собственную основную библиотеку; по умолчанию: general
 The standard to copy it from (default: the one it resolves from)	Стандарт, из которого копировать (по умолчанию: тот, из которого он находится)
 The standard to copy it into	Стандарт, в который копировать
 The standard to remove it from	Стандарт, из которого удалить
@@ -1756,12 +1770,14 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} and {} are needed together	{} и {} требуются вместе
 {} cannot be bayed to itself	{} нельзя пристыковать к самому себе
 {} cannot be mounted on the {}	{} нельзя установить на: {}
+{} cannot be sent ({}): the state of the master library is never overwritten. Synchronize first (sync_library)	Не удаётся отправить {} ({}): состояние основной библиотеки никогда не перезаписывается. Сначала синхронизируйте (sync_library)
 {} cannot be translated: only the values of text properties can	{} нельзя перевести: переводить можно только значения текстовых свойств
 {} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} не может получать значение области: это могут только свойства устройств, функций, клемм и точек подключения ПЛК без формата, допускающие значение для объекта
 {} exists already: pass merge to make both one identifier	{} уже существует: укажите merge, чтобы объединить оба в один идентификатор
 {} has no enclosure bayed to its right side	К {} справа не пристыкован ни один шкаф
 {} has no enclosure system; give one	У {} нет системы корпусов; укажите её
 {} has no mounting plane {}	У {} нет монтажной плоскости {}
+{} has no price in {}	{} не имеет цены в {}
 {} has no window to the sky	У {} нет окна на небо
 {} is a built-in frame; give the frame a new name	{} – встроенная рамка; задайте рамке новое имя
 {} is a built-in title block; give the title block a new name	{} — встроенная основная надпись; дайте надписи новое имя
@@ -1771,6 +1787,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} is ambiguous: use #id:pin	{} неоднозначно: используйте #id:pin
 {} is an enclosure already	{} уже является корпусом
 {} is no EPLAN variant of part {} and no symbol of the project	{} не является ни вариантом EPLAN изделия {}, ни символом проекта
+{} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} не является элементом библиотеки, отличающимся от основной библиотеки (имена имеют вид <kind>:<key>, как их перечисляет пробный запуск)
 {} is not a connection point (TAG:PIN)	{} не является точкой подключения (TAG:PIN)
 {} is not a language of the project	{} не является языком проекта
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} не является кодом сообщения, как его показывает check (например wires.3f9a1c)
@@ -1792,4 +1809,3 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {}: part {} is discontinued	{}: изделие {} снято с производства
 {}: part {} is discontinued, successor {}	{}: изделие {} снято с производства, преемник {}
 {}: the program to run is missing	{}: отсутствует запускаемая программа
-{}: {} is too large	{}: {} слишком велико

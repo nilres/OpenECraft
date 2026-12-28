@@ -91,7 +91,11 @@ switched stay; *Reload from…* reads a new revision from another file and links
 one. The DXF / DWG export of a page with the option `reference` writes the page in the
 coordinates of that reference drawing, without the frame, for the other trade to take
 in as an external reference; `with_reference` adds the reference drawings themselves
-on layers of their own. The command line and the MCP server have
+on layers of their own.
+Three options write a DXF file for programs that read less: `index_colors` (the nearest
+colour of the colour index instead of true colours), `no_line_weights` and `utf8` (texts in
+UTF-8, AutoCAD 2007). The dialogs of the symbol editor and of the title blocks offer them
+too; without them the file is written as before. The command line and the MCP server have
 `add_reference_drawing`, `reload_reference_drawings`, `list_reference_drawings`,
 `set_reference_drawing` and `delete_reference_drawing`.
 

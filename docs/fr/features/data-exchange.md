@@ -106,7 +106,11 @@ placement et les calques basculés restent ; *Recharger depuis…* lit une nouve
 révision depuis un autre fichier et lie celui-ci. L'export DXF / DWG d'une page avec
 l'option `reference` écrit la page dans les coordonnées de ce dessin de référence, sans
 cadre, pour que l'autre corps de métier la reprenne en référence externe ;
-`with_reference` ajoute les dessins de référence eux-mêmes sur des calques à eux. La
+`with_reference` ajoute les dessins de référence eux-mêmes sur des calques à eux.
+Trois options écrivent un fichier DXF pour les programmes qui lisent moins : `index_colors`
+(la couleur la plus proche de l'index des couleurs au lieu des couleurs vraies),
+`no_line_weights` et `utf8` (textes en UTF-8, AutoCAD 2007). Les dialogues de l'éditeur de
+symboles et des cartouches les proposent aussi ; sans elles, le fichier est écrit comme avant. La
 ligne de commande et le serveur MCP ont `add_reference_drawing`,
 `reload_reference_drawings`, `list_reference_drawings`, `set_reference_drawing` et
 `delete_reference_drawing`.

@@ -32,6 +32,7 @@ pub mod process;
 pub mod options;
 pub mod page_templates;
 pub mod shared_list;
+pub mod lookup;
 pub mod page_types;
 pub mod records;
 pub mod numbering_schemes;
@@ -43,6 +44,7 @@ pub mod mounting;
 pub mod preplanning;
 pub mod macro_box;
 pub mod macro_class;
+pub mod macros;
 pub mod plugs;
 pub mod terminal_blocks;
 pub mod terminal_order;
@@ -166,7 +168,11 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
 /// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
 pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
-/// The newest file format this version reads and writes. 2026.12.22 names the device or cable of a
+/// The newest file format this version reads and writes. 2026.12.28 holds what came after 0.1.8, which writes
+/// 2026.12.27 (the format 2026.12.24 of its development builds named after the release): line types of symbol graphics
+/// by name ([`crate::symbols::Dash`]), which 0.1.8 cannot read, and the outlines of device boxes
+/// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports, which it
+/// would drop on a save. 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
 /// and cable definitions, the layout, harnesses, side tables). The builds before would read the ids
 /// as no tag, so they refuse the file; every project is written in it. They would also drop the
@@ -179,19 +185,37 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// as they would the connection point a line was left from ([`MovedLine::symbol`], roadmap 1.25).
 /// A text of a symbol can have a width factor ([`crate::symbols::Prim::Text`], roadmap 1.22), left out when it is 1.
 /// The project can hold files collected from its links ([`Project::collected_files`], roadmap 3.23), which the builds
-/// before would drop on a save.
+/// before would drop on a save, as they would the definition of a plug ([`plugs::PlugData::definition`]) and the pins a
+/// part is on ([`crate::parts::PartRef::pins`], roadmap F08.15).
+/// A symbol can be retired ([`symlib::UserSymbol::retired`], F05.4), left out when it is not.
 /// A report block can keep a page for an empty result ([`report_blocks::ReportBlock::empty_page`], roadmap 2.33).
+/// The project can have display languages ([`translation::Languages::display`]) and a free text the languages it
+/// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
+/// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
 /// release renames it after the release's date (`docs/releasing.md`). Development builds thus
 /// write a format every later release reads (as older, upgraded with a backup) and no earlier
 /// one does.
-pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 24);
+pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 28);
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
-/// counter, and the drawn IDs the source of the pages on disk read after the open.
+/// counter, the drawn IDs the source of the pages on disk read after the open, and the counters this program has for itself
+/// ([`crate::objectid::Numbers`]).
 #[derive(Clone, Debug, Default)]
-pub struct IdFloor(pub u64, pub page_graphics::DrawnIds);
+pub struct IdFloor(pub u64, pub page_graphics::DrawnIds, pub Option<std::sync::Arc<dyn crate::objectid::Numbers>>);
+
+impl IdFloor {
+    /// The counter `n` of `client`, or the next one after it that no other program of this computer gives.
+    pub fn fit(&self, client: u16, n: u64) -> u64 {
+        self.2.as_ref().map_or(n, |reserved| reserved.fit(client, n))
+    }
+
+    /// The same for a project edited beside this one (a branch, a program of an agent): counters of its own.
+    pub fn apart(&self) -> Option<std::sync::Arc<dyn crate::objectid::Numbers>> {
+        self.2.as_ref().map(|reserved| reserved.apart())
+    }
+}
 
 impl PartialEq for IdFloor {
     fn eq(&self, _: &IdFloor) -> bool {
@@ -327,6 +351,10 @@ pub struct Project {
     /// means the one of that name (`openecraft_core::collected_files`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub collected_files: Vec<document::Document>,
+    /// The macros with parameters the project uses (roadmap 2.49, library kind `component_class`), as the library they
+    /// were inserted from had them: a placed one can be updated without that library.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub component_classes: Vec<openecraft_parts::Shared<macros::Macro>>,
     /// The kinds of the records of plugins (roadmap 2.47), by their key `<plugin>.<name>`.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub record_kinds: BTreeMap<String, records::RecordKind>,
@@ -449,7 +477,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, collected_files, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, collected_files, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -494,6 +522,7 @@ impl Project {
             numbering_schemes: numbering_schemes.clone(),
             comparison_schemes: comparison_schemes.clone(),
             collected_files: collected_files.clone(),
+            component_classes: component_classes.clone(),
             record_kinds: record_kinds.clone(),
             records: records.clone(),
             layers: layers.clone(),
@@ -579,6 +608,7 @@ impl Default for Project {
             numbering_schemes: Vec::new(),
             comparison_schemes: Vec::new(),
             collected_files: Vec::new(),
+            component_classes: Vec::new(),
             record_kinds: Default::default(),
             records: Default::default(),
             layers: Vec::new(),
@@ -1870,6 +1900,14 @@ pub struct SymbolInst {
     /// +x / +y before the rotation (see [`crate::device_boxes`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub size: Option<P>,
+    /// Corners of a device box that is no rectangle, from `pos` before the rotation; `size` is
+    /// then the extent of them, for versions that know rectangles only. Empty: a rectangle.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub outline: Vec<P>,
+    /// Device box: on a schematic page its texts are drawn in the scale of the page
+    /// ([`Page::scale`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub scale_texts: bool,
     /// Connection point designation placed by hand (symbols with one connection point,
     /// such as device connection points); None: beside the connection point.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1953,9 +1991,26 @@ impl SymbolInst {
     /// else the symbol's.
     pub fn local_bounds(&self, def: &crate::symbols::SymbolDef) -> crate::geom::R {
         match self.size {
+            Some(_) if self.outline.len() >= 3 => {
+                let mut r = crate::geom::R::nothing();
+                self.outline.iter().for_each(|q| r.extend(*q));
+                r
+            }
             Some(sz) => crate::geom::R::from_points(p(0.0, 0.0), sz),
             None => def.bounds,
         }
+    }
+
+    /// The corners on the page of a device box that is no rectangle (a device box is not
+    /// mirrored).
+    pub fn page_outline(&self) -> Option<Vec<P>> {
+        (self.size.is_some() && self.outline.len() >= 3).then(|| self.outline.iter().map(|q| self.pos + q.transform(self.rot, false)).collect())
+    }
+
+    /// How much larger the texts of the symbol are drawn on `page`: those of a device box set
+    /// to it follow the scale of a schematic page (1 : 2 draws them half as large).
+    pub fn text_factor(&self, page: &Page) -> f32 {
+        if self.scale_texts && page.kind == PageKind::Schematic { 1.0 / crate::graphics::page_scale(page) } else { 1.0 }
     }
 
     /// Area of the symbol graphics on the page (a device box is not mirrored).
@@ -2093,6 +2148,8 @@ impl Default for SymbolInst {
             values: Default::default(),
             plc_bindings: BTreeMap::new(),
             size: None,
+            outline: Vec::new(),
+            scale_texts: false,
             pin_label: None,
             pin_ends: BTreeMap::new(),
             box_role: DeviceBoxRole::Device,
@@ -3322,6 +3379,9 @@ pub struct TextItem {
     /// have none of their own.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub path_function: bool,
+    /// Which languages of the project the text shows.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub languages: PropLanguages,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -3348,6 +3408,7 @@ impl Default for TextItem {
             background: false,
             link: String::new(),
             path_function: false,
+            languages: PropLanguages::Source,
             extra: Default::default(),
         }
     }
@@ -4182,6 +4243,35 @@ pub struct DeviceData {
     pub extra: extra::Extra,
 }
 
+impl DeviceData {
+    /// The place of the first part of the device as a whole: contacts on pins of a plug are none.
+    pub fn first_part_at(&self) -> Option<usize> {
+        self.parts.iter().position(PartRef::of_device)
+    }
+
+    /// The first part of the device as a whole, of a plug its housing ([`Self::first_part_at`]).
+    pub fn first_part(&self) -> Option<&PartRef> {
+        self.parts.iter().find(|r| r.of_device())
+    }
+
+    /// Gives the first part of the device the number `number`; a device without one gets it.
+    pub fn set_first_part(&mut self, number: &str) {
+        match self.first_part_at() {
+            Some(i) => self.parts[i].number = number.to_string(),
+            None => {
+                self.add_part(PartRef { number: number.to_string(), ..Default::default() });
+            }
+        }
+    }
+
+    /// Adds a part of the device as a whole behind the others, before the contacts on pins; gives its place.
+    pub fn add_part(&mut self, row: PartRef) -> usize {
+        let at = self.parts.iter().position(|r| !r.of_device()).unwrap_or(self.parts.len());
+        self.parts.insert(at, row);
+        at
+    }
+}
+
 impl PropKind {
     pub const ALL: [PropKind; 7] =
         [PropKind::Description, PropKind::PartNumber, PropKind::TypeNumber, PropKind::Manufacturer, PropKind::Label, PropKind::Pins, PropKind::Structure];
@@ -4250,6 +4340,7 @@ impl Project {
     /// builds its ops from the project without changing it.
     pub fn peek_id(&self) -> (u64, u64) {
         let n = self.next_id.max(self.id_floor.0).max(self.id_floor.1.floor(self.client)).max(u64::from(self.client == 0));
+        let n = self.id_floor.fit(self.client, n);
         (crate::objectid::make(self.client, n), n + 1)
     }
 
@@ -4713,7 +4804,7 @@ impl Project {
         self.devices
             .keys()
             .chain(self.strips.keys())
-            .chain(self.plugs.iter().filter(|(_, d)| !d.order.is_empty()).map(|(t, _)| t))
+            .chain(self.plugs.iter().filter(|(_, d)| !d.order.is_empty() || d.definition.is_some()).map(|(t, _)| t))
             .chain(self.plc_cards.keys())
             .map(String::as_str)
             .chain(self.layout.enclosures.iter().flat_map(|e| e.items.iter()).map(|i| i.tag.as_str()))

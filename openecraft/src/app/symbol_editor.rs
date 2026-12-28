@@ -3,6 +3,7 @@ use super::App;
 use crate::editor::Tool;
 use crate::io;
 pub(crate) use openecraft_panes::app::symbol_editor::*;
+use openecraft_panes::app::replace_symbol::Outside;
 
 impl App {
     /// Does what the Symbol editor pane asked.
@@ -23,8 +24,9 @@ impl App {
             self.notify(ctx, tr_fmt!("Click into the page to place {}", tr(name)));
         }
         if let Some((key, name)) = out.edit_builtin {
-            let held = self.pages_held_by_others();
-            self.symbol_step(ctx, Step::EditBuiltin { key, name, held });
+            let sections = self.sections();
+            let (held, outside) = (self.pages_left_out(&sections), Outside::of(&self.session.prj, &key, &sections));
+            self.symbol_step(ctx, Step::EditBuiltin { key, name, held, outside });
         }
         if let Some(key) = out.format {
             self.open_format(&key);
@@ -44,7 +46,7 @@ impl App {
         let stem: String = u.name.trim().chars().map(|c| if c.is_control() || "<>:\"/\\|?*".contains(c) { '_' } else { c }).collect();
         let name = format!("{}.dxf", if stem.is_empty() { "symbol" } else { stem.as_str() });
         let choice = self.shell.drawing_export;
-        self.export_with_files(ctx, name, (tr("DXF drawing"), "dxf"), |stem, taken| symbol_dxf_files(&u, choice.pictures_inside, choice.grid, stem, taken));
+        self.export_with_files(ctx, name, (tr("DXF drawing"), "dxf"), |stem, taken| symbol_dxf_files(&u, choice, stem, taken));
     }
 
     /// Imports the DXF or DWG drawing of the path `file`, told apart by its content, with the pictures beside it ([`Self::import_dxf_symbol`]).

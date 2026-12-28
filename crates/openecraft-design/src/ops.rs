@@ -113,14 +113,20 @@ fn next_terminal(prj: &Project, strip: &str) -> String {
     (max + 1).to_string()
 }
 
-/// Next free pin number of a plug for pins of this kind (a pair counts as both).
+/// Next free pin number of a plug for pins of this kind (a pair counts as both): the first pin of
+/// its definition no symbol shows, else the number after the highest one.
 fn next_plug_pin(prj: &Project, plug: &str, kind: PinKind) -> String {
+    if let Some((label, _)) = crate::plugs::open_pins(prj, plug).into_iter().find(|(_, k)| *k == kind || *k == PinKind::Pair) {
+        return label;
+    }
+    let defined = crate::model::plugs::definition(prj, plug).into_iter().flat_map(|d| d.pins.keys()).filter_map(|l| l.parse::<u32>().ok()).max();
     let max = symbols_with_tag(prj, plug)
         .filter(|s| match prj.symbol(&s.sym).map(|d| s.func(&d)) {
             Some(Func::Plug(k)) => k == kind || k == PinKind::Pair || kind == PinKind::Pair,
             _ => false,
         })
         .filter_map(|s| s.label.parse::<u32>().ok())
+        .chain(defined)
         .max()
         .unwrap_or(0);
     (max + 1).to_string()
@@ -680,11 +686,14 @@ pub struct Replacement {
     pub key: String,
     /// The number of its connection points.
     pub pins: usize,
+    /// It stands for functions of the category of every one of them ([`crate::functions::same_category`]).
+    pub same_category: bool,
 }
 
-/// The symbols every one of the placed symbols `ids` of page `page` can be exchanged for ([`replace_symbol`]): the
-/// built-in ones and the user symbols of the project, the one they are all drawn with left out. Ids that are not
-/// symbols of the page are passed over; with none left there are none.
+/// The symbols offered to exchange every one of the placed symbols `ids` of page `page` for ([`replace_symbol`]): the
+/// built-in ones and the user symbols of the project, without the one they are all drawn with, those with more
+/// connection points than one of them and the retired ones ([`crate::symlib::retired_keys`]); an exchange that names
+/// such a symbol is not refused. Ids that are not symbols of the page are passed over; with none left there are none.
 pub fn replacements(prj: &Project, page: usize, ids: &[u64]) -> Vec<Replacement> {
     let placed: Vec<(usize, u64)> = ids.iter().map(|id| (page, *id)).collect();
     replacements_for(prj, &placed)
@@ -701,12 +710,32 @@ pub fn replacements_for(prj: &Project, placed: &[(usize, u64)]) -> Vec<Replaceme
     let Some((_, first, _)) = placed.first() else { return Vec::new() };
     let base = crate::symlib::library_key(&first.sym);
     let same = placed.iter().all(|(_, s, _)| crate::symlib::library_key(&s.sym) == base);
+    let points = placed.iter().map(|(_, _, d)| d.pins.len()).min().unwrap_or_default();
+    let retired = crate::symlib::retired_keys(prj);
+    // Each kind of function once: there can be thousands of placements for hundreds of symbols.
+    let functions: HashMap<(&str, &str), &SymbolInst> = placed.iter().map(|(_, s, _)| ((prj.function_of(s).function_def.as_str(), prj.function_of(s).sym.as_str()), *s)).collect();
+    let categories: BTreeSet<_> = functions.into_values().map(|s| crate::functions::category_of_function(prj, s)).collect();
+    let same_category = |key: &str| {
+        let new = crate::functions::category_of_symbol(prj, key);
+        categories.iter().all(|c| crate::functions::same_category(*c, new))
+    };
     let keys = crate::symbols::library().iter().map(|d| d.key.to_string()).chain(prj.symbols.iter().map(|u| u.key.clone()));
-    keys.filter(|key| !(same && key == base))
+    keys.filter(|key| !(same && key == base) && !retired.contains(key.as_str()))
         .filter_map(|key| symbols.get(&key).map(|new| (key, new)))
+        .filter(|(_, new)| new.pins.len() <= points)
         .filter(|(key, new)| placed.iter().all(|(page, s, old)| refuse_replace(prj, *page, s, old, key, new).is_ok()))
-        .map(|(key, new)| Replacement { pins: new.pins.len(), key })
+        .map(|(key, new)| Replacement { pins: new.pins.len(), same_category: same_category(&key), key })
         .collect()
+}
+
+/// The one of the built-in symbols `keys` the placed symbol `s` is drawn with a copy of, by the
+/// function definition it kept ([`copy_symbol_to_project`]); `None` for a symbol that says nothing about it.
+pub fn copied_from(prj: &Project, s: &SymbolInst, keys: impl IntoIterator<Item = &'static str>) -> Option<&'static str> {
+    let def = prj.function_of(s).function_def.as_str();
+    if def.is_empty() || def == "fn.generic" || !prj.symbols.iter().any(|u| u.key == s.sym) {
+        return None;
+    }
+    keys.into_iter().find(|key| crate::functions::default_for_symbol(prj, key).key == def)
 }
 
 /// Copies the symbol the placed symbols `ids` of page `page` are drawn with into the user symbols of the project and
@@ -887,6 +916,7 @@ fn copy_and_draw(prj: &mut Project, key: &str, placed: &[(usize, u64)], name: Op
             }
             copy.name = format!("{} (copy)", u.name);
             copy.sort_key.clear();
+            copy.retired = false;
             copy
         }
         None => {
@@ -1369,7 +1399,7 @@ fn paste_cables(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target:
 }
 
 /// Whether an item of a page refers to cable `tag`, switched off or not.
-fn cable_in_use(prj:&Project,tag:&str)->bool {
+pub(crate) fn cable_in_use(prj:&Project,tag:&str)->bool {
     prj.whole_project().pages.iter().any(|pg| pg.wires.iter().any(|w|w.cable==tag) || pg.conn_defs.iter().any(|x|x.cable==tag)
         || pg.cable_defs.iter().any(|x|x.cable==tag) || pg.symbols.iter().any(|s|s.tag==tag || s.values.get("function.cable").is_some_and(|c|c==tag)))
 }
@@ -1395,7 +1425,8 @@ fn paste_symbol_definitions<'a>(prj:&mut Project,clip:&'a Clip)->HashMap<&'a str
 }
 
 /// Installs definitions without replacing local revisions; returns a key per input. The manual
-/// order is the project's: it makes no definition differ, and a new one comes without a place.
+/// order is the project's: it makes no definition differ, and a new one comes without a place. So is whether a symbol it
+/// has is retired; a new one comes as it is defined.
 pub fn merge_symbol_definitions(prj:&mut Project,definitions:&[crate::symlib::UserSymbol])->Vec<String> {
     let mut library_keys = Vec::with_capacity(definitions.len());
     for definition in definitions {
@@ -1406,6 +1437,7 @@ pub fn merge_symbol_definitions(prj:&mut Project,definitions:&[crate::symlib::Us
             match prj.symbols.iter().find(|s| s.key == incoming.key).or_else(|| crate::symlib::project_symbol(prj, &incoming.key)) {
                 Some(existing) => {
                     incoming.sort_key.clone_from(&existing.sort_key);
+                    incoming.retired = existing.retired;
                     if *existing == incoming {
                         break;
                     }
@@ -1414,6 +1446,8 @@ pub fn merge_symbol_definitions(prj:&mut Project,definitions:&[crate::symlib::Us
                 }
                 None => {
                     incoming.sort_key.clear();
+                    // Not the state of the different symbol whose key it had.
+                    incoming.retired = definition.retired;
                     prj.symbols.push(incoming.clone());
                     break;
                 }
@@ -1451,6 +1485,29 @@ impl PastedTerminals {
 #[derive(Default)]
 struct Relabeled {
     tags: HashMap<String, String>,
+}
+
+/// The defined plugs of the target the clip was cut from, or that wait for its pins: the pins join
+/// them instead of making a plug of their own. Each pin of the clip has to be missing there: an open
+/// pin of the definition or, where the clip holds the same definition, one no symbol shows.
+fn joined_plugs(prj: &Project, clip: &Clip, source: &crate::structure::Dt, target: &crate::structure::Dt) -> BTreeSet<String> {
+    if clip.plugs.is_empty() && !prj.plugs.values().any(|d| d.definition.is_some()) {
+        return BTreeSet::new();
+    }
+    let mut pins: BTreeMap<String, Vec<(&str, PinKind)>> = BTreeMap::new();
+    for s in &clip.symbols {
+        if let Some(Func::Plug(kind)) = clip.symbol(prj, &s.sym).map(|d| s.func(&d)) {
+            pins.entry(target.complete(&source.relative(&s.tag))).or_default().push((s.label.as_str(), kind));
+        }
+    }
+    let fits = |tag: &str, pins: &[(&str, PinKind)]| {
+        let Some(definition) = crate::plugs::definition(prj, tag) else { return false };
+        let same = clip.plugs.iter().any(|(t, d)| d.definition.as_ref() == Some(definition) && target.complete(&source.relative(t)) == tag);
+        let (open, placed) = (crate::plugs::open_pins(prj, tag), crate::plugs::pins(prj, tag));
+        let shown = |label: &str, kind: PinKind| placed.iter().any(|p| p.label == label && (p.kind == kind || p.kind == PinKind::Pair || kind == PinKind::Pair));
+        pins.iter().all(|(label, kind)| open.iter().any(|(l, k)| l == label && (k == kind || *k == PinKind::Pair)) || (same && !shown(label, *kind)))
+    };
+    pins.into_iter().filter(|(tag, pins)| fits(tag, pins)).map(|(tag, _)| tag).collect()
 }
 
 /// Next free tag with the letters of `tag` (`-X10` → `-X11`), reserved for the paste.
@@ -1499,6 +1556,12 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
     // The pasted terminals and pins come after those there, in the order of the clip.
     for tag in pasted.tags.keys() {
         crate::model::terminal_order::order_pasted(prj, &to(tag), new_ids);
+    }
+    for (tag, data) in clip.plugs.iter().filter(|(_, d)| d.definition.is_some()) {
+        let to = to(tag);
+        if !existing.contains(&to) && crate::model::plugs::definition(prj, &to).is_none() {
+            prj.plugs.entry(to).or_default().definition.clone_from(&data.definition);
+        }
     }
     for (tag, card) in &clip.plc_cards {
         let to = to(tag);
@@ -1616,9 +1679,11 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
         new_ids.push((old, x.id));
         prj.pages[page_i].regions.push(x);
     }
+    let joins = joined_plugs(prj, clip, &source, &target);
     let mut symbols_out = Vec::new();
     let mut terminal_numbers = PastedTerminals::default();
-    let placed: BTreeSet<String> = prj.all_tags().into_iter().collect();
+    // A plug is there with a placed pin or with a definition.
+    let placed: BTreeSet<String> = prj.all_tags().into_iter().chain(prj.plugs.iter().filter(|(_, d)| d.definition.is_some()).map(|(t, _)| t.clone())).collect();
     // Tags and designations the clip's terminals, pins and PLC points got.
     let mut pasted = Relabeled::default();
     for s in &clip.symbols {
@@ -1657,12 +1722,13 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
                 }
                 Func::Plug(kind) => {
                     // A plug is one device: a plug the target has already gets a new tag.
-                    if placed.contains(&s.tag) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
+                    if placed.contains(&s.tag) && !joins.contains(&s.tag) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
                         let n = new_tag(prj, &s.tag, def.letter, &mut reserved);
                         rename.insert(s.tag.clone(), n.clone());
                         s.set_tag(n);
                     }
-                    if s.label.chars().all(|c| c.is_ascii_digit()) {
+                    // The pins of a definition keep their designations: it comes with them, or they fill it.
+                    if clip.plugs.get(&clip_tag).is_none_or(|d| d.definition.is_none()) && !joins.contains(&s.tag) && s.label.chars().all(|c| c.is_ascii_digit()) {
                         s.label = next_plug_pin(prj, &s.tag, kind);
                     }
                 }

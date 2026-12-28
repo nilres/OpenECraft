@@ -52,6 +52,50 @@ sous-projet détient sont verrouillées pour une autre raison et ne sont jamais 
 ainsi. En ligne de commande et dans MCP, chaque commande qui modifie le projet accepte le
 paramètre `start_revision` pour ce oui ; sans lui, le refus nomme les pages et le paramètre.
 
+## Programmes et agents IA
+
+Les diffusions et les validations de sécurité reviennent à une personne. Un script, un plugin ou un agent IA les prépare et
+est refusé quand une étape en achèverait une, quelle que soit la commande :
+
+- diffuser une révision, modifier ou supprimer une révision diffusée, les approbations et les approbateurs ;
+- accepter un message d'une vérification de sécurité (fonctions de sécurité, court-circuit, valeurs assignées des jeux de
+  barres et de l'ensemble) ;
+- le vérificateur, le testeur, les réponses OK et Non conforme, les limites et la signature du rapport de vérification, et
+  toute modification d'un rapport signé ;
+- retirer une protection, et déverrouiller des pages diffusées sans commencer la révision suivante ;
+- les valeurs mesurées dont répond un vérificateur ou un testeur, et qui a approuvé une page ou le projet dans le cartouche ;
+- reprendre une branche qui en apporte.
+
+Un programme peut commencer la révision suivante comme brouillon quand une révision est diffusée, saisir les valeurs mesurées et
+proposer une modification des réglages de vérification ou l'acceptation d'un message avec `suggest_check_change`. Une personne
+confirme ou rejette la proposition dans les *Réglages de vérification*.
+
+*Réglages de vérification › Programmes et agents IA* fixe ce que les programmes peuvent modifier dans les réglages de
+vérification : tout (par défaut), seulement des propositions pour les vérifications de sécurité, un niveau de performance requis plus bas ou une fonction de
+sécurité supprimée et les jeux de règles, ou seulement des propositions. Quand un programme abaisse un tel niveau, les messages acceptés de cette fonction comptent de nouveau. Un programme ne peut pas modifier ce réglage. Chaque modification d'un programme est enregistrée avec la date, le
+programme et la valeur précédente ; le volet *Révisions* liste celles faites depuis la dernière diffusion à côté du bouton qui diffuse
+et montre toujours le réglage en vigueur. Il est enregistré dans le projet ; une version plus ancienne d'OpenECraft qui enregistre le
+projet le remet à sa valeur par défaut.
+
+Avant une diffusion, une personne voit quelles vérifications de sécurité sont désactivées ou abaissées à ce moment, avec le nombre
+de leurs messages, quels qu'en soient l'auteur et la date : dans le volet *Révisions*, dans la question qui commence la révision
+suivante et dans la question au terminal. Une vérification désactivée le reste après la diffusion, et est de nouveau nommée avant
+la suivante.
+
+Le réglage ne couvre pas les données avec lesquelles travaillent les vérifications de sécurité : l'alimentation, les canaux d'une
+fonction de sécurité, les valeurs assignées déclarées d'une armoire. Un programme peut toujours les saisir ; chaque modification est
+enregistrée et listée avec les autres. Les modifications des données d'article (le pouvoir de coupure, par exemple) ne sont pas enregistrées. Quand le projet donne plus tard d'autres verdicts ou limites que lors de la signature d'un
+rapport de vérification, le rapport montre la signature comme *Périmé*.
+
+Avant la fusion d'une branche, le volet *Branches du projet* liste les diffusions et les validations qu'elle apporte, avec les noms et les
+dates. Il ne peut pas dire quel programme les a écrites. Par MCP, un agent n'écrase pas non plus un autre projet existant et ne répare un dossier de projet qu'avec des fichiers dans leur dernier état enregistré : une copie antérieure rétablirait ce qu'une personne a modifié depuis. Un agent IA qui dispose d'un shell peut lancer lui-même git ou `merge_project_file` ; le refus ne vaut que pour MCP. Un schéma de vérification dont un autre programme modifie le fichier est
+repris et enregistré tant que le projet est ouvert ; celui modifié pendant qu'il était fermé est nommé dans le volet *Révisions*.
+Une bibliothèque maître que le projet suit est enregistrée de la même façon.
+
+Une modification dans l'éditeur compte comme celle d'une personne, sauf si un plugin ou un script enregistré l'a faite. La
+question dans un terminal protège des erreurs et des agents ordinaires, pas de quelqu'un qui a son propre terminal. Le programme ne
+peut pas non plus savoir qui commande la souris ou a modifié un fichier du projet en dehors de lui.
+
 ## Processus de diffusion
 
 Lorsque des approbateurs sont définis (*Données de projet › Révisions… › Circuit
@@ -122,7 +166,8 @@ Les **commentaires PDF** qu'un relecteur a faits dans un export PDF (Acrobat ou 
 autre visionneuse : notes, zones de texte, surlignages, formes, réponses) sont importés
 dans le calque de revue (*Révision › Importer des commentaires PDF…*, commande
 `import_pdf_comments`) ; les rectangles et les lignes deviennent aussi des annotations
-redline, les commentaires déjà importés sont ignorés.
+redline, les commentaires déjà importés sont ignorés. Un commentaire va sur la page où il a été fait, même
+si seules certaines pages ont été exportées, ou si des pages ont été déplacées depuis.
 
 Le nom des commentaires, réponses, annotations, approbations et nouvelles révisions, qui
 est aussi le nom comparé aux approbateurs, est un nom que le serveur de projets connaît
@@ -186,7 +231,11 @@ telle quelle jusqu'à la fusion de la branche ; les deux refusent toute autre mo
   tableau* dont quelque chose est retenu, avec les commandes et les cellules qui seraient refusées désactivées, et sur une branche
   ou avec des droits sur une section, les articles du projet et l'implantation de l'armoire en entier. *Remplir* et *Remplacer* dans
   le tableau et un remplacement de symboles dans tout le projet laissent de côté ce qui est retenu et disent avant combien et
-  pourquoi.
+  pourquoi ; de même un fichier CSV ou Excel lu dans un tableau, *Copier dans le projet et modifier les N placements* et une mise à
+  jour de boîtes de macro.
+- **Borniers, Connecteurs, API et Non placés** désactivent, avec la raison, ce qui serait refusé : les pontages et les réglages d'un
+  bornier, une borne ou une broche qui ne peut pas être déplacée, une carte, son octet de départ et ses points. Les potentiels, le
+  matériel automate et les symboles du projet sont en lecture seule en entier sur une branche et avec des droits sur une section.
 - **Les modifications du projet depuis** atteignent la branche avec *Reprendre les modifications du projet* : ce qui est hors de la
   section est repris tel quel, ce qui est dedans est fusionné. La branche garde ses objets et ceux qu'elle a créés. Ce que le projet
   a ajouté entre-temps à la section reste en lecture seule sur la branche, car le projet ne le retient pas, et les nouveaux objets

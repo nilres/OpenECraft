@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::geom::P;
 use crate::model::records::Record;
+use crate::model::shared_list::same;
 use crate::model::structure_levels::RenameError;
 use crate::model::*;
 
@@ -139,7 +140,7 @@ macro_rules! page_objects {
             let stale = || EngineError::Stale(format!("object {}", o.id()));
             match o {
                 Object::Page(x) => {
-                    if at.parent != PROJECT || p.pages.get(at.index) != Some(&**x) {
+                    if at.parent != PROJECT || !p.pages.get(at.index).is_some_and(|now| same(now, &**x)) {
                         return Err(stale());
                     }
                     p.pages.remove(at.index);
@@ -147,7 +148,7 @@ macro_rules! page_objects {
                 $(Object::$V(x) => {
                     let pg = page_mut(p, at.parent)?;
                     readable(pg, ObjectKind::$V)?;
-                    if pg.$($get)+.get(at.index) != Some(&**x) {
+                    if !pg.$($get)+.get(at.index).is_some_and(|now| same(now, &**x)) {
                         return Err(stale());
                     }
                     pg.$($put)+.remove(at.index);
@@ -225,7 +226,7 @@ pub(crate) fn key_id(key: &str) -> Option<u64> {
 
 /// Deletes (last first), reorders, then creates (first first) for one list of a page; the
 /// pairs that stay but differ go to `changed`. `None` when ids repeat.
-fn diff_list<T: PartialEq>(
+fn diff_list<T: PartialEq + std::fmt::Debug>(
     parent: u64,
     a: &[T],
     b: &[T],
@@ -256,7 +257,7 @@ fn diff_list<T: PartialEq>(
     for (index, x) in b.iter().enumerate().filter(|(_, x)| !before.contains_key(&id(x))) {
         out.push(TypedOp::Create { at: Place { parent, index }, object: obj(x) });
     }
-    changed.extend(b.iter().filter_map(|x| before.get(&id(x)).filter(|o| **o != x).map(|o| (obj(o), obj(x)))));
+    changed.extend(b.iter().filter_map(|x| before.get(&id(x)).filter(|o| !same(**o, x)).map(|o| (obj(o), obj(x)))));
     Some(())
 }
 
@@ -269,7 +270,7 @@ fn changed_ops(page: u64, a: Object, b: Object) -> Vec<TypedOp> {
         let id = x.id;
         macro_rules! prop {
             ($f:ident, $p:expr, $v:expr) => {
-                if x.$f != y.$f {
+                if !same(&x.$f, &y.$f) {
                     ops.push(TypedOp::SetProp { object: id, page, prop: $p, before: $v(x.$f.clone()), after: $v(y.$f.clone()) });
                     rest.$f = y.$f.clone();
                 }
@@ -281,7 +282,7 @@ fn changed_ops(page: u64, a: Object, b: Object) -> Vec<TypedOp> {
         prop!(pos, PropRef::SymbolPos, Value::Pos);
         prop!(rot, PropRef::SymbolRot, Value::Quarters);
         prop!(mirror, PropRef::SymbolMirror, Value::Flag);
-        if rest == **y {
+        if same(&rest, &**y) {
             return ops;
         }
     }
@@ -482,7 +483,7 @@ pub fn page_props(before: &Page, after: &Page) -> Vec<TypedOp> {
         .into_iter()
         .filter_map(|prop| {
             let (a, b) = (prop.of_page(before), prop.of_page(after));
-            (a != b).then_some(TypedOp::SetProp { object: before.id, page: PROJECT, prop, before: a, after: b })
+            (!same(&a, &b)).then_some(TypedOp::SetProp { object: before.id, page: PROJECT, prop, before: a, after: b })
         })
         .collect()
 }
@@ -651,7 +652,7 @@ impl TypedOp {
             TypedOp::SetProp { object, prop, before, after, .. } => {
                 match prop.get(p, *object) {
                     None => return Err(EngineError::Missing(*object)),
-                    Some(now) if now != *before => return Err(EngineError::Stale(format!("{prop:?} of object {object}"))),
+                    Some(now) if !same(&now, before) => return Err(EngineError::Stale(format!("{prop:?} of object {object}"))),
                     Some(_) => {}
                 }
                 prop.set(p, *object, after)
@@ -664,7 +665,7 @@ impl TypedOp {
                     // The fields of a page (`engine::diff` keeps its objects as they are): swapped in place,
                     // without checking the ids of every object it holds against the project.
                     let pg = p.pages.iter().find(|pg| pg.id == *object).ok_or(EngineError::Missing(*object))?;
-                    if *pg != **b {
+                    if !same(pg, &**b) {
                         return Err(EngineError::Stale(format!("page {object}")));
                     }
                     p.pages.put(std::sync::Arc::new((**a).clone()));

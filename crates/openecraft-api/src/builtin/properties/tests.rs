@@ -95,8 +95,8 @@ fn a_renamed_property_keeps_its_id_and_values() {
 #[test]
 fn queries_find_objects_by_path_with_and_without_a_comparison() {
     let mut s = new_session();
-    for tag in ["-Q1", "-Q2"] {
-        run(&mut s, "place_symbol", json!({"page":"1","symbol":"coil","tag":tag,"x":40,"y":40})).unwrap();
+    for (tag, x) in [("-Q1", 40), ("-Q2", 60)] {
+        run(&mut s, "place_symbol", json!({"page":"1","symbol":"coil","tag":tag,"x":x,"y":40})).unwrap();
     }
     run(&mut s, "set_properties", json!({"object":"device:-Q1","values":{"device.rated_voltage":"400"}})).unwrap();
     let has = run(&mut s, "query_property", json!({"path":"device.rated_voltage"})).unwrap();
@@ -386,6 +386,21 @@ fn a_text_changed_at_a_symbol_survives_placing_its_scheme_again_until_it_is_rese
     assert!(props(&mut s, m2).iter().all(|pp| !pp.local));
     run(&mut s, "edit_property_schemes", json!({ "schemes": "Wide", "settings": { "underline": true } })).unwrap();
     assert!(props(&mut s, m2).iter().all(|pp| pp.text.underline));
+}
+
+/// A scheme may place a property twice; changing one of the two texts at a symbol loses neither.
+#[test]
+fn both_texts_of_a_property_stay_when_one_of_them_is_changed_at_the_symbol() {
+    let (mut s, id) = motor_session();
+    let entry = |y: f32| openecraft_core::model::PlacedProp { key: "device.speed".into(), offset: openecraft_core::geom::p(0.0, y), ..Default::default() };
+    let prj = s.project_mut().unwrap();
+    openecraft_core::props::define_scheme(prj, openecraft_core::props::Scheme { name: "Twice".into(), entries: vec![entry(0.0), entry(5.0)], ..Default::default() }).unwrap();
+    openecraft_core::props::apply_to(prj, "Twice", &[id]).unwrap();
+    run(&mut s, "place_property", json!({ "id": id, "key": "device.speed", "size": 6.5 })).unwrap();
+    let texts = |s: &mut Session| s.project().unwrap().pages[0].symbols.iter().find(|x| x.id == id).unwrap().props.iter().map(|pp| (pp.size, pp.local)).collect::<Vec<_>>();
+    assert_eq!(texts(&mut s), [(6.5, true), (2.0, false)]);
+    run(&mut s, "edit_property_schemes", json!({ "schemes": "Twice", "settings": { "bold": true } })).unwrap();
+    assert_eq!(texts(&mut s), [(6.5, true), (2.0, true)]);
 }
 
 #[test]
@@ -792,6 +807,7 @@ fn protected_pages_functions_and_devices_refuse_changes_until_their_protection_i
     let (p, prj) = crate::builtin::step_testing::setup();
     let mut work = prj.clone();
     let mut h = openecraft_core::history::History::new(&work);
+    h.program.person = "Kim".into();
     let go = |work: &mut Project, h: &mut openecraft_core::history::History, name: &str, args: Value| {
         p.run_txn(p.command(name).unwrap(), h, work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap())
     };

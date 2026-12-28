@@ -13,6 +13,7 @@ use crate::charset::{Changed, Charset};
 use crate::interchange::Proposal;
 use crate::issue::Issue;
 use crate::model::forms::ViewDef;
+use crate::model::numbering_schemes::ItemScheme;
 use crate::report_queries::{Area, Reader};
 use crate::simulation::plc::{PlcError, PlcLink, PlcProgram, PlcSetup};
 use crate::simulation::Model;
@@ -215,7 +216,8 @@ pub struct Check {
     /// The findings may be kept in the project folder and taken at the next open of the same
     /// project (roadmap 2.11, `store::results`). Only for a check known to read nothing but the
     /// project, its analysis, the settings and the dictionary of this computer and the language:
-    /// a built-in one. Never that of an external plugin, whose code may change or read anything.
+    /// a built-in one. Never that of an external plugin, whose code may change or read anything; one of a
+    /// module in the sandbox is kept by [`Declared::content`] instead.
     pub stored: bool,
     /// For a stored check that reads something else too (the device models of the simulation): the number of
     /// what it reads now while that is the build's own, none while it is not. Findings are taken only while there is
@@ -323,7 +325,15 @@ pub struct Declared {
     /// the reader (`Reader::slice`, inside this crate only): finer than the areas.
     pub slice: Option<Arc<SliceFn>>,
     pub run: Arc<DeclaredFn>,
+    /// Names everything `run` makes its issues of, by content: equal names, equal issues, in every session with the
+    /// same language and settings. The findings are then kept in the project folder by that name (roadmap 2.13), so
+    /// that a check of the same content is not run again. None: not known now. Only for code that can read nothing
+    /// else: a module in the sandbox, named with its hash.
+    pub content: Option<Arc<ContentFn>>,
 }
+
+/// [`Declared::content`].
+pub type ContentFn = dyn Fn(&Reader) -> Option<String> + Send + Sync;
 
 /// The part of the project a declared check reads, compared by value.
 #[derive(Clone)]
@@ -369,7 +379,7 @@ impl Check {
             trade: String::new(),
             stored: false,
             stored_while: None,
-            reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))) }),
+            reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))), content: None }),
         }
     }
 
@@ -387,7 +397,7 @@ impl Check {
             trade: String::new(),
             stored: false,
             stored_while: None,
-            reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run }),
+            reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run, content: None }),
         }
     }
 
@@ -491,6 +501,9 @@ pub struct Exporter {
     /// block names); `None` if it takes every name as it is. The export maps the rest
     /// and lists every name it changed ([`Exported::changed`]).
     pub accepts: Option<Charset>,
+    /// The export reads the project texts in their source language: a host gives it the project untranslated whatever
+    /// language is asked for.
+    pub source_texts: bool,
     pub run: Arc<ExportFn>,
 }
 
@@ -804,6 +817,18 @@ impl PlcBackend {
     }
 }
 
+/// A numbering scheme of the item numbers of a kind that a project can take
+/// (`set_numbering_scheme`): the project keeps a copy, so it needs the plugin no longer.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NumberingScheme {
+    pub name: String,
+    pub title: String,
+    pub description: String,
+    #[serde(flatten)]
+    pub scheme: ItemScheme,
+}
+
 /// What one plugin adds. Names are snake_case and unique among all plugins (commands
 /// also among the built-in commands of the front ends), see `openecraft_api::Plugins::add`.
 #[derive(Clone, Default)]
@@ -822,6 +847,8 @@ pub struct Registry {
     pub mergers: Vec<Merger>,
     /// Letter codes of device tags a project can choose (`crate::letter_codes`).
     pub letter_schemes: Vec<LetterScheme>,
+    /// Numbering schemes of item numbers a project can take (roadmap 3.7).
+    pub numbering_schemes: Vec<NumberingScheme>,
     /// Navigators and lists of objects, listed before those of the project by
     /// `openecraft_api::Plugins::views_of`.
     pub views: Vec<ViewDef>,
@@ -928,7 +955,16 @@ impl Registry {
     /// this a check added with [`Registry::check`] reads everything. (The reports have [`Registry::reads`].)
     pub fn check_reads(&mut self, areas: &[Area], reads: impl Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
         if let Some(c) = self.checks.last_mut() {
-            c.reads = Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run: Arc::new(reads) });
+            c.reads = Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run: Arc::new(reads), content: None });
+        }
+        self
+    }
+
+    /// Lets the findings of the check added last, which declares its reads ([`Registry::check_reads`]), be kept in the
+    /// project folder by what `content` names ([`Declared::content`]).
+    pub fn check_content(&mut self, content: impl Fn(&Reader) -> Option<String> + Send + Sync + 'static) -> &mut Self {
+        if let Some(Check { reads: Reads::Declared(d), .. }) = self.checks.last_mut() {
+            d.content = Some(Arc::new(content));
         }
         self
     }
@@ -1036,7 +1072,7 @@ impl Registry {
         run: impl Fn(&Project, &Analysis, &Args) -> Result<R, String> + Send + Sync + 'static,
     ) -> &mut Self {
         let run = move |prj: &Project, an: &Analysis, args: &Args| run(prj, an, args).map(Into::into);
-        self.exporters.push(Exporter { name: name.into(), title: title.into(), extension: extension.into(), binary, params, accepts: None, run: Arc::new(run) });
+        self.exporters.push(Exporter { name: name.into(), title: title.into(), extension: extension.into(), binary, params, accepts: None, source_texts: false, run: Arc::new(run) });
         self
     }
 
@@ -1044,6 +1080,14 @@ impl Registry {
     pub fn accepts(&mut self, charset: Charset) -> &mut Self {
         if let Some(e) = self.exporters.last_mut() {
             e.accepts = Some(charset);
+        }
+        self
+    }
+
+    /// Makes the exporter added last read the project texts in their source language ([`Exporter::source_texts`]).
+    pub fn source_texts(&mut self) -> &mut Self {
+        if let Some(e) = self.exporters.last_mut() {
+            e.source_texts = true;
         }
         self
     }
@@ -1080,6 +1124,13 @@ impl Registry {
     /// (`crate::letter_codes::CLASSES`), alternatives after `|`.
     pub fn letter_scheme(&mut self, scheme: LetterScheme) -> &mut Self {
         self.letter_schemes.push(scheme);
+        self
+    }
+
+    /// A numbering scheme of item numbers a project can take ([`NumberingScheme`]); `Plugins::add`
+    /// refuses one of a kind that keeps no numbers or without valid segments.
+    pub fn numbering_scheme(&mut self, scheme: NumberingScheme) -> &mut Self {
+        self.numbering_schemes.push(scheme);
         self
     }
 
@@ -1228,7 +1279,7 @@ impl Registry {
         let r = self.reports.iter().map(|x| ("report", x.name.as_str()));
         let e = self.exporters.iter().map(|x| ("exporter", x.name.as_str()));
         let i = self.importers.iter().map(|x| ("importer", x.name.as_str())).chain(self.mergers.iter().map(|x| ("merger", x.name.as_str())));
-        let l = self.letter_schemes.iter().map(|x| ("letter_scheme", x.name.as_str()));
+        let l = self.letter_schemes.iter().map(|x| ("letter_scheme", x.name.as_str())).chain(self.numbering_schemes.iter().map(|x| ("numbering_scheme", x.name.as_str())));
         let w = self.views.iter().map(|x| ("view", x.name.as_str()));
         let p = self.prompts.iter().map(|x| ("prompt", x.name.as_str()));
         let m = self.device_models.iter().map(|x| ("device_model", x.name.as_str()));
@@ -1245,7 +1296,7 @@ impl Registry {
 
 pub mod cancel;
 mod queries;
-pub use queries::CheckQueries;
+pub use queries::{CheckQueries, Findings};
 
 #[cfg(test)]
 mod tests;

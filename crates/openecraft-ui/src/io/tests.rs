@@ -454,3 +454,60 @@ fn only_files_of_the_same_folder_are_read_beside_one() {
     assert_eq!(read("part.dxf", "sub", 7), None);
     std::fs::remove_dir_all(&dir).unwrap();
 }
+
+#[test]
+fn a_file_of_a_project_is_opened_as_a_copy_only_when_it_is_no_program() {
+    for name in ["manual.pdf", "Plan.PDF", "a.b.png", "list.xlsx"] {
+        assert!(opens_copy(name), "{name}");
+    }
+    for name in ["setup.exe", "a.pdf.bat", "a.pdf.lnk", "macro.xlsm", "old.doc", "page.html", "drawing.svg", "a.pdf ", "a.pdf.", "pdf", ""] {
+        assert!(!opens_copy(name) && open_as_copy(name, b"").is_err(), "{name}");
+    }
+}
+
+#[test]
+fn the_copy_of_a_file_stays_in_its_own_folder_whatever_its_name() {
+    for (name, plain) in [
+        ("manual (2).pdf", "manual (2).pdf"),
+        ("../../etc/passwd.txt", "passwd.txt"),
+        (r"C:\Windows\a.pdf", "a.pdf"),
+        ("a.exe:b.pdf", "a.exe_b.pdf"),
+        ("a\u{202e}fdp.exe", "a_fdp.exe"),
+        ("Pl\u{e4}ne.pdf", "Pl\u{e4}ne.pdf"),
+        ("..", "file"),
+        ("", "file"),
+    ] {
+        assert_eq!(plain_file_name(name), plain);
+    }
+    assert!(plain_file_name(&format!("{}.pdf", "x".repeat(400))).ends_with("x.pdf"));
+    let paths = ["../nul.pdf", "../nul.pdf"].map(|name| write_copy(name, b"%PDF").unwrap());
+    assert_ne!(paths[0], paths[1], "a folder of its own");
+    for path in paths {
+        assert!(path.starts_with(std::env::temp_dir()) && path.file_name().is_some_and(|n| n == "copy of nul.pdf"), "{path:?}");
+        assert!(std::fs::read(&path).unwrap() == b"%PDF" && std::fs::metadata(&path).unwrap().permissions().readonly());
+        let _ = std::fs::remove_dir_all(path.parent().unwrap());
+    }
+}
+
+/// A dialog without the window it belongs to can go behind it, while the program waits for the dialog (#2101).
+#[test]
+fn file_dialogs_belong_to_the_window() {
+    use raw_window_handle::{DisplayHandle, HandleError, HasDisplayHandle, HasWindowHandle, RawDisplayHandle, RawWindowHandle, WindowHandle, XlibDisplayHandle, XlibWindowHandle};
+    struct Window;
+    impl HasWindowHandle for Window {
+        fn window_handle(&self) -> Result<WindowHandle<'_>, HandleError> {
+            Ok(unsafe { WindowHandle::borrow_raw(RawWindowHandle::Xlib(XlibWindowHandle::new(2101))) })
+        }
+    }
+    impl HasDisplayHandle for Window {
+        fn display_handle(&self) -> Result<DisplayHandle<'_>, HandleError> {
+            Ok(unsafe { DisplayHandle::borrow_raw(RawDisplayHandle::Xlib(XlibDisplayHandle::new(None, 0))) })
+        }
+    }
+    assert!(format!("{:?}", dialog(None)).contains("parent: None"));
+    dialogs_over(&Window);
+    for folder in [None, Some(env!("CARGO_MANIFEST_DIR"))] {
+        let made = format!("{:?}", dialog(folder));
+        assert!(made.contains("window: 2101") && made.contains("parent_display: Some"), "{made}");
+    }
+}

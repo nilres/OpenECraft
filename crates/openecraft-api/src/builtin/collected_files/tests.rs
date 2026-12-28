@@ -54,3 +54,13 @@ fn contents_that_are_no_files_of_a_link_are_refused() {
         assert_eq!(after, prj);
     }
 }
+
+#[test]
+fn content_that_is_no_base64_is_refused() {
+    let (p, mut prj) = setup();
+    prj.pages[0].texts.push(TextItem { text: "Manual".into(), link: "a.pdf".into(), ..Default::default() });
+    let before = prj.clone();
+    let args = json!({ "contents": [{ "link": "a.pdf", "name": "a.pdf", "data": "?" }] });
+    assert!(p.run(&p.command("embed_referenced_files").unwrap().clone(), &mut prj, args.as_object().unwrap()).is_err_and(|e| e.contains("a.pdf")));
+    assert_eq!(prj, before);
+}

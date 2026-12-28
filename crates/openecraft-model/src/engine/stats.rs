@@ -5,7 +5,7 @@
 use std::cell::Cell;
 
 thread_local! {
-    static COUNTS: Cell<Counts> = const { Cell::new(Counts { pages_compared: 0, projects_cloned: 0, pages_cloned: 0, fields_cloned: 0, rows_compared: 0, ids_synced: 0, ids_counted: 0, refs_settled: 0 }) };
+    static COUNTS: Cell<Counts> = const { Cell::new(Counts { pages_compared: 0, pages_read: 0, projects_cloned: 0, pages_cloned: 0, fields_cloned: 0, rows_compared: 0, ids_synced: 0, ids_counted: 0, refs_settled: 0 }) };
 }
 
 /// What was done since [`reset`] on this thread.
@@ -13,6 +13,8 @@ thread_local! {
 pub struct Counts {
     /// Pages compared with their other state to find a change.
     pub pages_compared: usize,
+    /// Of these the ones compared by what they hold: not the same shared page on both sides.
+    pub pages_read: usize,
     /// Whole projects cloned by a step (a working copy, a copy to restore).
     pub projects_cloned: usize,
     /// Single pages cloned beside that.
@@ -50,6 +52,10 @@ pub fn counts() -> Counts {
 
 pub fn compared(pages: usize) {
     update(|c| c.pages_compared += pages);
+}
+
+pub fn read(pages: usize) {
+    update(|c| c.pages_read += pages);
 }
 
 pub fn cloned_project() {

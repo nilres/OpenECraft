@@ -175,7 +175,7 @@ fn pages_as_sheets() {
     assert_eq!(doc.model_space_entities().count(), 0);
     assert!(doc.layers.contains("OEC_WIRES") && doc.layers.contains("OEC_FRAME"));
     // Written as DXF and DWG of AutoCAD 2004, the layouts come back.
-    let dxf = sheets_dxf(&demo, &an, &pages, true).unwrap();
+    let dxf = sheets_dxf(&demo, &an, &pages, true, Default::default()).unwrap();
     assert!(dxf.contains("AC1018") && dxf.contains("AcDbLayout"));
     let back = DxfReader::from_reader(Cursor::new(dxf.into_bytes())).unwrap().read().unwrap();
     assert_eq!(layouts(&back).iter().map(|l| (l.0.clone(), l.1)).collect::<Vec<_>>(), got.iter().map(|l| (l.0.clone(), l.1)).collect::<Vec<_>>());
@@ -202,7 +202,7 @@ fn sheets_keep_characters_beyond_ascii() {
     let an = openecraft_analysis::builtin_analysis(&demo);
     let page = (0..demo.pages.len()).find(|&i| openecraft_core::dxf::pages_dxf_with(&demo, &an, &[i], true).contains(r"mm\U+00B2")).expect("a page with mm²");
     // In the DXF as \U+XXXX, which means the same in any code page.
-    let dxf = sheets_dxf(&demo, &an, &[page], true).unwrap();
+    let dxf = sheets_dxf(&demo, &an, &[page], true, Default::default()).unwrap();
     assert!(dxf.is_ascii() && dxf.contains(r"mm\U+00B2") && !dxf.contains("U+FFFD"));
     // In the DWG in its code page: read back, the characters are there.
     assert!(to_dxf(&sheets_dwg(&demo, &an, &[page], true).unwrap()).unwrap().contains("mm²"));
@@ -237,7 +237,7 @@ fn sheets_keep_symbols_as_blocks() {
     assert!(doc.block_records.get(&k1.0).is_some_and(|b| b.flags.has_attributes));
     assert_eq!(doc.model_space_entities().count(), 0);
     // Written as DXF and as DWG, they come back.
-    let dxf = sheets_dxf(&demo, &an, &[page], true).unwrap();
+    let dxf = sheets_dxf(&demo, &an, &[page], true, Default::default()).unwrap();
     assert_eq!(references(&DxfReader::from_reader(Cursor::new(dxf.into_bytes())).unwrap().read().unwrap()), refs);
     let dwg = sheets_dwg(&demo, &an, &[page], true).unwrap();
     assert_eq!(references(&DwgReader::from_stream(Cursor::new(dwg)).read().unwrap()), refs);
@@ -253,7 +253,7 @@ fn pages_as_a_drawing_of_autocad_2004() {
     let demo = demo_project();
     let an = openecraft_analysis::builtin_analysis(&demo);
     let pages = [0, k1_page(&demo)];
-    let dxf = pages_dxf_2004(&demo, &an, &pages, true).unwrap();
+    let dxf = pages_dxf_2004(&demo, &an, &pages, true, Default::default()).unwrap();
     assert!(dxf.is_ascii());
     let back = DxfReader::from_reader(Cursor::new(dxf.into_bytes())).unwrap().read().unwrap();
     assert_eq!(back.version, DxfVersion::AC1018);
@@ -346,7 +346,7 @@ fn full_symbol() -> UserSymbol {
     use openecraft_core::geom::p;
     use openecraft_core::model::symlib::UserPin;
     use openecraft_core::symbols::{Anchor, BlockAlign, BlockRow, FieldKind, PictureSource, Prim, PropertyBlock};
-    let rect = |x: f32, fill, color, width| Prim::Poly { pts: vec![p(x, 0.0), p(x + 9.0, 0.0), p(x + 9.0, 6.0), p(x, 6.0)], closed: true, fill, color, width, dashed: false, paint: Default::default() };
+    let rect = |x: f32, fill, color, width| Prim::Poly { pts: vec![p(x, 0.0), p(x + 9.0, 0.0), p(x + 9.0, 6.0), p(x, 6.0)], closed: true, fill, color, width, dashed: Default::default(), paint: Default::default() };
     let five = vec![p(0.0, 20.0), p(6.0, 20.0), p(8.0, 24.0), p(4.0, 28.0), p(0.0, 26.0)];
     let text = |y, text: &str, anchor, angle| Prim::Text { pos: p(30.0, y), text: text.into(), size: 3.0, anchor, angle, color: Some([200, 30, 90]), width_factor: 1.0 };
     UserSymbol {
@@ -357,12 +357,12 @@ fn full_symbol() -> UserSymbol {
             rect(0.0, false, Some([12, 34, 56]), 0.7),
             rect(10.0, true, Some([0, 160, 0]), 0.0),
             rect(20.0, false, None, 0.0),
-            Prim::Poly { pts: five, closed: true, fill: true, color: Some([1, 2, 3]), width: 0.0, dashed: false, paint: Default::default() },
-            Prim::Poly { pts: vec![p(0.0, 40.0), p(5.0, 45.0), p(10.0, 40.0)], closed: false, fill: false, color: Some([255, 0, 0]), width: 0.35, dashed: false, paint: Default::default() },
-            Prim::Line { a: p(0.0, 10.0), b: p(30.0, 10.0), dashed: true, color: Some([255, 0, 0]), width: 0.5 },
-            Prim::Line { a: p(0.0, 12.0), b: p(30.0, 12.0), dashed: false, color: None, width: 0.0 },
-            Prim::Circle { c: p(20.0, 25.0), r: 4.0, fill: true, color: Some([9, 99, 199]), width: 0.0, dashed: false, paint: Default::default() },
-            Prim::Circle { c: p(40.0, 25.0), r: 4.0, fill: false, color: Some([255, 128, 0]), width: 0.0, dashed: false, paint: Default::default() },
+            Prim::Poly { pts: five, closed: true, fill: true, color: Some([1, 2, 3]), width: 0.0, dashed: Default::default(), paint: Default::default() },
+            Prim::Poly { pts: vec![p(0.0, 40.0), p(5.0, 45.0), p(10.0, 40.0)], closed: false, fill: false, color: Some([255, 0, 0]), width: 0.35, dashed: Default::default(), paint: Default::default() },
+            Prim::Line { a: p(0.0, 10.0), b: p(30.0, 10.0), dashed: true.into(), color: Some([255, 0, 0]), width: 0.5 },
+            Prim::Line { a: p(0.0, 12.0), b: p(30.0, 12.0), dashed: Default::default(), color: None, width: 0.0 },
+            Prim::Circle { c: p(20.0, 25.0), r: 4.0, fill: true, color: Some([9, 99, 199]), width: 0.0, dashed: Default::default(), paint: Default::default() },
+            Prim::Circle { c: p(40.0, 25.0), r: 4.0, fill: false, color: Some([255, 128, 0]), width: 0.0, dashed: Default::default(), paint: Default::default() },
             text(30.0, " Şönt <x> 5 % ", Anchor::Center, Some(30.0)),
             text(34.0, "right", Anchor::Right, None),
             Prim::Field { kind: FieldKind::Label, pos: p(30.0, 38.0), size: 3.0, anchor: Anchor::Left, angle: Some(90.0) },
@@ -388,7 +388,7 @@ fn a_symbol_as_dxf_2004_reads_back_like_the_dxf_it_is_made_from() {
         u
     };
     let u = full_symbol();
-    let dxf = symbol_dxf_2004(&u, &openecraft_core::dxf::symbol_pictures(&u, "Şalter 1", |_, _| false), true).unwrap();
+    let dxf = symbol_dxf_2004(&u, &openecraft_core::dxf::symbol_pictures(&u, "Şalter 1", |_, _| false), true, Default::default()).unwrap();
     assert_eq!(header(dxf.as_bytes()).0, VERSION);
     assert!(dxf.is_ascii());
     // The picture is an object of its own, linked with its definition.
@@ -424,7 +424,7 @@ fn texts_of_every_language_come_back_from_a_symbol_as_dxf_2004() {
         let text = Prim::Text { pos: p(0.0, 0.0), text: word.into(), size: 3.0, anchor: Anchor::Left, angle: None, color: None, width_factor: 1.0 };
         let pin = UserPin { pos: p(0.0, 5.0), label: word.into(), ..Default::default() };
         let u = UserSymbol { key: "word".into(), name: word.into(), prims: vec![text], pins: vec![pin], ..Default::default() };
-        let dxf = symbol_dxf_2004(&u, &openecraft_core::dxf::symbol_pictures(&u, "Şalter 1", |_, _| false), true).unwrap();
+        let dxf = symbol_dxf_2004(&u, &openecraft_core::dxf::symbol_pictures(&u, "Şalter 1", |_, _| false), true, Default::default()).unwrap();
         assert!(dxf.is_ascii(), "{word}");
         let mut back = UserSymbol::default();
         openecraft_core::dxf_geometry::symbol_parts(&dxf).expect("a DXF drawing").apply_to(&mut back);
@@ -488,7 +488,7 @@ fn read_back(items: &[FormItem], change: impl Fn(String) -> String) -> [Vec<Form
     let prj = openecraft_core::sample::demo_project();
     let schematic = prj.pages.iter().position(|p| p.kind == openecraft_core::model::PageKind::Schematic).unwrap();
     let page = Some(Guides { prj: &prj, page: schematic, frame: true, grid: true });
-    let drawings = [title_block_dxf(items, &files, page), title_block_dxf_2004(items, &files, page).unwrap(), to_dxf(&title_block_dwg(items, &files, page).unwrap()).unwrap()];
+    let drawings = [title_block_dxf(items, &files, page), title_block_dxf_2004(items, &files, page, Default::default()).unwrap(), to_dxf(&title_block_dwg(items, &files, page).unwrap()).unwrap()];
     drawings.map(|dxf| openecraft_dxf::dxf_import::title_block::read(&change(dxf), None, &Default::default(), None, 1.0).unwrap().items)
 }
 
@@ -629,7 +629,7 @@ fn a_picture_of_a_title_block_can_be_a_box_with_its_name() {
     let (logo, new) = (png(320, 160, 400), png(400, 200, 500));
     assert!(picture("logo.png", &logo).is_some() && picture("mark.png", &new).is_some());
     let items = [FormItem::image(p(200.0, 2.0), p(230.0, 22.0), picture("logo.png", &logo)), FormItem::image(p(240.0, 2.0), p(260.0, 12.0), picture("mark.png", &new))];
-    let drawings = [title_block_dxf_2004(&items, &[], None).unwrap(), to_dxf(&title_block_dwg(&items, &[], None).unwrap()).unwrap()];
+    let drawings = [title_block_dxf_2004(&items, &[], None, Default::default()).unwrap(), to_dxf(&title_block_dwg(&items, &[], None).unwrap()).unwrap()];
     for dxf in drawings {
         // The class of picture files is always listed; an object of it starts with the code 0.
         let lines: Vec<&str> = dxf.lines().map(str::trim).collect();
@@ -646,4 +646,32 @@ fn a_picture_of_a_title_block_can_be_a_box_with_its_name() {
     assert_eq!(tb.items[2..], [FormItem::image(p(100.0, 5.0), p(120.0, 15.0), picture("new.png", &new))]);
     let tb = read(&|_| None);
     assert_eq!((tb.items.as_slice(), tb.skipped), (items.as_slice(), vec!["new.png".to_string()]));
+}
+
+#[test]
+fn a_dxf_file_is_written_for_programs_that_read_less() {
+    use openecraft_core::geom::p;
+    use openecraft_core::symbols::{Anchor, Prim};
+    let line = Prim::Line { a: p(0.0, 0.0), b: p(20.0, 0.0), dashed: Default::default(), color: Some([250, 10, 10]), width: 0.5 };
+    let text = Prim::Text { pos: p(0.0, 8.0), text: "Şalter Ω".into(), size: 2.5, anchor: Anchor::Left, angle: None, color: None, width_factor: 1.0 };
+    let u = UserSymbol { key: "user:s".into(), name: "S".into(), prims: vec![line, text], ..Default::default() };
+    let written = |style| symbol_dxf_2004(&u, &[], false, style).unwrap();
+    // The colour and the width of the line, as it is read back.
+    let read = |dxf: &str| {
+        let parts = openecraft_core::dxf_geometry::symbol_parts(dxf).unwrap();
+        let line = parts.prims.iter().find_map(|x| if let Prim::Line { color, width, .. } = x { Some((*color, *width)) } else { None }).unwrap();
+        assert!(parts.prims.iter().any(|x| matches!(x, Prim::Text { text, .. } if text == "Şalter Ω")), "{:?}", parts.prims);
+        line
+    };
+    let today = written(DxfStyle::default());
+    assert!(today.contains("AC1018") && today.is_ascii());
+    assert_eq!(read(&today), (Some([250, 10, 10]), 0.5));
+    let index = written(DxfStyle { index_colors: true, ..Default::default() });
+    assert!(!index.lines().any(|l| l.trim() == "420"));
+    assert_eq!(read(&index), (Some([255, 0, 0]), 0.5));
+    let thin = written(DxfStyle { no_line_weights: true, ..Default::default() });
+    assert_eq!(read(&thin), (Some([250, 10, 10]), 0.0));
+    let utf8 = written(DxfStyle { utf8: true, ..Default::default() });
+    assert!(utf8.contains("AC1021") && utf8.contains("Şalter Ω") && !utf8.contains("\\U+015E"));
+    assert_eq!(read(&utf8), read(&today));
 }

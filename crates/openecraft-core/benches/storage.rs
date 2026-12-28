@@ -12,7 +12,7 @@
 //! (`storage::folder::write`), an open (`storage::folder::read` and every file parsed on all
 //! threads; the operating system's cache is warm, a cold open needs a reboot or a fresh
 //! share), and, when `git` is on the path, a commit, a `git gc`, a `git status` on the clean
-//! tree and after the macro save, and a `git clone` of the folder. It measures and prints; it
+//! tree and after the macro save, and a `git clone` of the folder. This part measures and prints; it
 //! sets no limit. The prototypes reformat today's files: they are not the canonical writer of PR 1.
 //!
 //! Plan 3.26 PR 6 (`docs/roadmap/plans/3-26-operation-journal.md`) saves a project folder
@@ -20,7 +20,9 @@
 //! journal (the whole project compared with the stored one, then committed) and as it does
 //! with it (each transaction a line of the journal, a fold writes the files its operations
 //! touched): the line, the durable flush of one transaction, the fold in its parts and a fold
-//! of ten edits. The word `journal` runs only this part, `forms` only the one of plan 3.25:
+//! of ten edits; and what Save writes after a fold (the whole project compared) and Save as (the new
+//! folder). An error over a limit ([`LIMITS`], roadmap 3.14) ends it with exit code 1. The word `journal`
+//! runs only this part, `forms` only the one of plan 3.25:
 //!
 //!     cargo bench -p openecraft-core --bench storage -- journal 500 2000 5000
 
@@ -42,6 +44,19 @@ use std::time::Instant;
 const SEED: u64 = 7;
 /// Group sizes of the kind blocks (plan 3.25, section 1: 16 by default).
 const GROUPS: [usize; 4] = [1, 16, 64, 256];
+
+/// The sizes with limits: others are only reported.
+const SIZES: [usize; 3] = [500, 2000, 5000];
+
+/// The limits of what the window waits for or shows as "Saving…", in milliseconds by [`SIZES`] (roadmap
+/// 3.14): the times of a desktop plus half (2026-12-27, `docs/architecture/storage.md`), but 1 ms
+/// for the copy, which takes a fraction of it. A ratchet: lowered as work lands, never raised for a change.
+const LIMITS: [(&str, [f64; 3]); 4] = [
+    ("copy of the project (on the window's thread)", [1.0, 1.0, 1.0]),
+    ("fold of one symbol", [100.0, 290.0, 850.0]),
+    ("save of the whole project", [810.0, 3000.0, 7100.0]),
+    ("save as a new folder", [1900.0, 8900.0, 24000.0]),
+];
 
 #[derive(Clone, Copy)]
 enum Form {
@@ -491,8 +506,8 @@ fn median_fold(folds: &[Fold]) -> Fold {
 }
 
 /// Saves a project folder of `pages` pages one edit at a time, before and with the journal;
-/// returns the median time of the fold of a macro.
-fn measure_journal(pages: usize, root: &Path) -> f64 {
+/// returns the median time of the fold of a macro, and whether [`LIMITS`] hold.
+fn measure_journal(pages: usize, root: &Path) -> (f64, bool) {
     let prj = bench_project(pages, SEED);
     let dir = root.join(format!("oec-journal-{pages}"));
     let _ = std::fs::remove_dir_all(&dir);
@@ -533,8 +548,28 @@ fn measure_journal(pages: usize, root: &Path) -> f64 {
         news.push(last.clone());
     }
     let burst = fold_edits(&mut store, &dir, &mut journal, &mut base, news, Some(10));
-    assert!(fold_macro.files <= mac.2, "the fold writes {} files, the whole save {}", fold_macro.files, mac.2);
+    // Both ways on the same edit, not timed: every round changes another page with other devices, so other files.
+    round += 1;
+    let new = Edit::Macro.apply(&base, round);
+    let whole = store.changes(Some(&base), &new, false).expect("changes");
+    let whole = whole.pages.len() + whole.records.len() + whole.files.len();
+    let fold = fold_edits(&mut store, &dir, &mut journal, &mut base, vec![new], Some(1));
+    assert!(fold.files <= whole, "the fold writes {} files, the whole save {whole}", fold.files);
     let hashes = std::fs::metadata(dir.join(integrity::HASHES)).map_or(0, |m| m.len());
+    let whole = (0..runs).map(|_| {
+        let start = Instant::now();
+        store.save_with(&base, None).expect("save");
+        ms(start)
+    });
+    let whole = median(whole.collect());
+    let copies = (0..5).map(|_| {
+        let start = Instant::now();
+        let copy = std::hint::black_box(base.clone());
+        let time = ms(start);
+        drop(copy);
+        time
+    });
+    let copy = median(copies.collect());
     drop(journal);
     let _ = std::fs::remove_dir_all(&dir);
 
@@ -548,7 +583,14 @@ fn measure_journal(pages: usize, root: &Path) -> f64 {
     for (name, f) in [("one symbol moved", fold_symbol), ("macro", fold_macro), ("burst of 10 macros", burst)] {
         println!("  {name:<24} {:>10.1} {:>12.1} {:>10.1} {:>12.1} {:>10.1} {:>7} {:>7}", f.segment, f.changes, f.write, f.history, f.total(), f.files, f.named);
     }
-    fold_macro.total()
+    let mut ok = true;
+    for ((name, limits), time) in LIMITS.iter().zip([copy, fold_symbol.total(), whole, first]) {
+        let limit = SIZES.iter().position(|&size| size == pages).map(|at| limits[at]);
+        let over = limit.is_some_and(|limit| time > limit);
+        ok &= !over;
+        println!("  {name:<46} {time:>10.2} ms{}{}", limit.map_or(String::new(), |limit| format!(", limit {limit:.0}")), if over { "  OVER THE LIMIT" } else { "" });
+    }
+    (fold_macro.total(), ok)
 }
 
 fn main() {
@@ -589,7 +631,12 @@ fn main() {
     }
     if journal {
         println!("\nOperation journal (plan 3.26 PR 6) in {}, {} threads", root.display(), threads());
-        let folds: Vec<(usize, f64)> = sizes.iter().map(|&pages| (pages, measure_journal(pages, &root))).collect();
+        let mut ok = true;
+        let folds: Vec<(usize, f64)> = sizes.iter().map(|&pages| {
+            let (time, held) = measure_journal(pages, &root);
+            ok &= held;
+            (pages, time)
+        }).collect();
         let (small, large) = (folds.iter().min_by_key(|f| f.0), folds.iter().max_by_key(|f| f.0));
         if let (Some(&(p0, t0)), Some(&(p1, t1))) = (small, large) {
             if p1 > p0 {
@@ -597,6 +644,9 @@ fn main() {
                 let verdict = if time > pages.sqrt() { "grows with the project" } else { "stays flat" };
                 println!("\nFold of a macro: {time:.1} times the time at {p1} pages as at {p0}, {pages:.1} times the pages: {verdict}");
             }
+        }
+        if !ok {
+            std::process::exit(1);
         }
     }
 }

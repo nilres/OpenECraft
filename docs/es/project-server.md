@@ -80,6 +80,10 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   los proyectos están en el nivel superior y el servidor rechaza los cambios de las carpetas hasta
   que se restaure o se quite el archivo y se reinicie el servidor; los derechos de acceso quedan
   como están.
+- **Varios proyectos a la vez:** un proyecto se escribe mientras se atienden los demás; solo quien abre o cambia el mismo
+  proyecto espera a que se guarde. Un guardado continúa cuando su editor pierde la conexión. Al terminar, el servidor espera
+  hasta 30 segundos los guardados en curso y nombra en su registro los proyectos que no esperó: un guardado registrado se
+  termina en el próximo inicio, cualquier otro no ocurrió.
 - **Proyectos de un formato de archivo anterior:** el servidor lee un proyecto así tal como
   está y lo escribe en el formato actual en el primer guardado que lo modifica. Desde
   entonces las versiones anteriores de OpenECraft, en el servidor y en cada equipo, no

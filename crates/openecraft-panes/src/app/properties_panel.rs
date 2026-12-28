@@ -530,6 +530,17 @@ impl PropertiesState<'_> {
                 ui.end_row();
             }
         });
+        let mut scaled = s.scale_texts;
+        if ui.checkbox(&mut scaled, tr("Texts in the page scale")).on_hover_text(tr("On schematic pages the texts of the box are drawn in the scale of the page: at 1 : 2 half as large. On other pages they keep their size")).changed() {
+            out.opens.push(Open::DeviceBox { page, id: s.id, edit: BoxEdit::ScaleTexts(scaled) });
+        }
+        if let Some(outer) = device_boxes::outer_box(&self.session.prj, &self.session.prj.pages[pi], s.id).filter(|_| s.box_role.is_device()) {
+            let mut nested = device_boxes::nested_in(&s.tag, &outer.tag);
+            let label = tr_fmt!("Nested in {}", notation.show(&here.relative(&outer.tag)));
+            if ui.checkbox(&mut nested, label).on_hover_text(tr("Puts the device tag of the box around it before its own, or takes it away again; the device is renamed everywhere")).changed() {
+                out.opens.push(Open::DeviceBox { page, id: s.id, edit: BoxEdit::Nested(nested) });
+            }
+        }
         if role != s.box_role {
             out.opens.push(Open::DeviceBox { page, id: s.id, edit: BoxEdit::Role(role) });
         }
@@ -763,17 +774,27 @@ impl PropertiesState<'_> {
                             let notation = self.session.prj.structures.notation.clone();
                             let now = notation.show(&here.relative(&edited.tag));
                             let mut typed: String = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| now.clone());
+                            // A connection point is typed with its designation: `-A1:L`.
+                            let known = |t: &str| idx.devices.contains_key(&here.complete(&notation.read(t)));
+                            let entered = |typed: &str| -> (String, String) {
+                                let (tag, designation) = if def.func == Func::Connection { device_boxes::split_point(typed, known) } else { (typed, "") };
+                                (tag.to_string(), designation.to_string())
+                            };
                             ui.add_enabled_ui(!linked, |ui| {
                                 let r = ui
                                     .add(egui::TextEdit::singleline(&mut typed).id(key.with("edit")).desired_width(90.0).font(egui::TextStyle::Monospace))
                                     .on_hover_text(tr_fmt!("Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.", notation.show(&edited.tag)));
                                 if r.lost_focus() {
                                     let esc = ui.input(|i| i.key_pressed(egui::Key::Escape));
-                                    if let TagEdit::Move(tag) = typed_tag_edit(&notation, &typed, &edited.tag, &here, esc) {
+                                    let (tag, designation) = entered(&typed);
+                                    if let TagEdit::Move(tag) = typed_tag_edit(&notation, &tag, &edited.tag, &here, esc) {
                                         edited.set_tag(tag);
                                     }
+                                    if !esc && !designation.is_empty() && edited.pins.len() == 1 {
+                                        edited.pins[0] = designation;
+                                    }
                                 }
-                                tag_note = if r.has_focus() { tag_note_of(&notation, &typed, &edited.tag, &here, idx) } else { None };
+                                tag_note = if r.has_focus() { tag_note_of(&notation, &entered(&typed).0, &edited.tag, &here, idx) } else { None };
                                 if r.has_focus() {
                                     ui.data_mut(|d| d.insert_temp(key, typed));
                                 } else {
@@ -1063,15 +1084,17 @@ impl PropertiesState<'_> {
                     ui_kit::card_header(ui, &tr_fmt!("Parts of {}", edited.tag));
                     egui::Grid::new("devparts").num_columns(2).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
                         for (i, r) in data.parts.iter_mut().enumerate() {
-                            let known = self.session.prj.parts.iter().find(|p| p.number == r.number);
+                            let known = self.session.prj.parts.iter().find(|p| p.number == r.number).map(|p| parts::shown(&self.session.prj, std::borrow::Cow::Borrowed(p)));
                             // Accessories show the part they are attached to.
-                            let on = known.filter(|p| p.accessory).map(|_| parts::attached_to(&self.session.prj, Some(self.parts_db), &edited.tag, &r.number).map(|m| m.number.clone()));
+                            let on = known.as_deref().filter(|p| p.accessory).map(|_| parts::attached_to(&self.session.prj, Some(self.parts_db), &edited.tag, &r.number).map(|m| m.number.clone()));
+                            // A contact is on pins of the plug, which are counted.
                             let link = match &on {
+                                None if !r.of_device() => ui.link(RichText::new(format!("{}  [{}]", r.number, r.pins.join(", "))).monospace()),
                                 Some(Some(main)) => ui.link(RichText::new(format!("{}  ({})", r.number, main)).monospace()),
                                 Some(None) => ui.link(RichText::new(&r.number).monospace().color(crate::style::warning())),
                                 None => ui.link(RichText::new(&r.number).monospace()),
                             };
-                            let link = match (known, &on) {
+                            let link = match (known.as_deref(), &on) {
                                 (Some(p), Some(None)) => link.on_hover_text(format!("{}\n{}", p.description, tr("The accessory fits none of the device's parts"))),
                                 (Some(p), Some(Some(main))) => link.on_hover_text(format!("{}\n{}", p.description, tr_fmt!("Fits {}", main))),
                                 (Some(p), None) => link.on_hover_text(format!("{}\n{}", p.description, p.template_summary())),

@@ -199,7 +199,7 @@ pub struct RoutingPath {
 }
 
 /// A place where wires, cables and tubes cross from a door leaf to the cabinet, over the
-/// hinge of the leaf (roadmap 2.27). Nothing is routed through it yet.
+/// hinge of the leaf (roadmap 2.27).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct DoorCrossing {

@@ -191,7 +191,7 @@ pub fn set_order(prj: &mut Project, strip: &str, order: &[String]) {
 
 /// The designations of a strip in the units that move together, in strip order: the
 /// blocks on the rail with all their levels. `list`: its [`terminals`].
-fn order_blocks(prj: &Project, strip: &str, list: &[Terminal]) -> Vec<Vec<String>> {
+pub fn order_blocks(prj: &Project, strip: &str, list: &[Terminal]) -> Vec<Vec<String>> {
     let mut blocks: Vec<Vec<String>> = Vec::new();
     for e in terminal_elements(prj, strip).iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_))) {
         let keys = e.designations();
@@ -280,11 +280,22 @@ pub fn renumber(prj: &mut Project, strip: &str) -> usize {
     if list.iter().any(keyed) && !list.iter().all(keyed) {
         store_order(prj, &list.iter().map(|t| (t.page, t.sym)).collect::<Vec<_>>(), &vec![false; list.len()]);
     }
+    let new = renumbered(&list);
+    let changed = new.len();
+    for ((page, sym), label) in new {
+        prj.pages[page].symbols[sym].label = label;
+    }
+    changed
+}
+
+/// The symbols (page, index) of the terminals `list` of a strip that get another designation when it is numbered
+/// 1, 2, 3 … ([`renumber`]), with that designation.
+pub fn renumbered(list: &[Terminal]) -> Vec<((usize, usize), String)> {
     let mut n = 0;
-    let mut changed = 0;
+    let mut changed = Vec::new();
     // Designation before and after of the terminal before.
     let mut last: Option<(&str, String)> = None;
-    for t in &list {
+    for t in list {
         if !t.label.chars().all(|c| c.is_ascii_digit()) {
             continue;
         }
@@ -300,8 +311,7 @@ pub fn renumber(prj: &mut Project, strip: &str) -> usize {
         };
         last = Some((t.label.as_str(), new.clone()));
         if t.label != new {
-            prj.pages[t.page].symbols[t.sym].label = new;
-            changed += 1;
+            changed.push(((t.page, t.sym), new));
         }
     }
     changed
@@ -690,11 +700,24 @@ pub fn set_level(prj: &mut Project, strip: &str, t: &Terminal, level: u8) -> Res
         return Err(tr_fmt!("Not a terminal key: {} (the level after @ is 2 to 9)", format!("{}@{level}", t.label)));
     }
     let list = terminals(prj, strip);
-    let shared = list.iter().any(|o| o.label == t.label && (o.page, o.sym) != (t.page, t.sym));
-    if shared && list.iter().any(|o| (o.page, o.sym) == (t.page, t.sym)) {
+    if alone(&list, t) {
         return set_symbol_level(prj, strip, t.page, t.sym, level);
     }
     set_key_level(prj, strip, &t.key, level)
+}
+
+/// Whether a level of the terminal `t` of the strip `list` goes on its symbol alone: another shares its designation.
+fn alone(list: &[Terminal], t: &Terminal) -> bool {
+    let shared = list.iter().any(|o| o.label == t.label && (o.page, o.sym) != (t.page, t.sym));
+    shared && list.iter().any(|o| (o.page, o.sym) == (t.page, t.sym))
+}
+
+/// The symbols (page, index) that get the level of the terminal `t` of the strip `list` ([`set_level`]).
+pub fn level_symbols(list: &[Terminal], t: &Terminal) -> Vec<(usize, usize)> {
+    if alone(list, t) {
+        return vec![(t.page, t.sym)];
+    }
+    list.iter().filter(|o| o.key == t.key).map(|o| (o.page, o.sym)).collect()
 }
 
 /// One row of the terminal diagram / strip editor.
@@ -1519,6 +1542,18 @@ pub fn device_part_rows(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn
         }
     }
     out
+}
+
+/// The part references of terminal strip `tag` (id, part number) that count per terminal but
+/// that no terminal uses: [`device_part_rows`] leaves them out.
+pub fn unused_terminal_parts(prj: &Project, tag: &str) -> Vec<(u64, String)> {
+    let Some(data) = prj.devices.get(tag) else { return Vec::new() };
+    let counted = |r: &&crate::parts::PartRef| !r.total && r.quantity() > 0 && part_by_number(prj, &r.number).is_some_and(|p| is_terminal_part(&p));
+    if !data.parts.iter().any(|r| counted(&r)) || !is_strip(prj, tag) || strip_layout(prj, tag).is_empty() {
+        return Vec::new();
+    }
+    let rows = device_part_rows(prj, tag, true, &|_| false);
+    data.parts.iter().filter(counted).filter(|r| !rows.iter().any(|(_, part, _)| *part == r.number)).map(|r| (r.id, r.number.clone())).collect()
 }
 
 /// Whether an item stands for device `tag` as a whole, not for one terminal or one of its parts.

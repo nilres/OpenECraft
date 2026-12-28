@@ -334,7 +334,8 @@ position (error code `conflict`); messages already there block no other edit. A 
 (`electrical`, `fluid`, `process`, `installation`, `mechanical`): the checks of the others do not run under it, those of no
 trade always do. Commands:
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `set_message_type`, `accept_message`,
-`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `set_check_scheme_trades`, `delete_check_scheme`;
+`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `set_check_scheme_trades`, `delete_check_scheme`,
+`set_agent_check_policy`, `suggest_check_change`, `decide_check_suggestion`;
 tools `export_check_scheme`, `import_check_scheme`; `check` shows codes and
 fingerprints.
 

@@ -26,6 +26,9 @@ impl Plugin for DeviceBoxes {
 
 const ID: Param = param("id", Kind::Int, tr_const!("Item id"));
 const ROLE: Param = optional("role", Kind::Str, tr_const!("What the box is: device (default), extension (more connection points of a device placed elsewhere) or view (shows connection points a device placed elsewhere already has)"));
+const OUTLINE: Param = optional("outline", Kind::Points, tr_const!("Corners of an outline that is no rectangle in mm, on the grid (instead of position and size)"));
+const NESTED: Param = optional("nested", Kind::Bool, tr_const!("Put the device tag of the box around it before its own (-X1 in -A1 becomes -A1-X1), or take it away again"));
+const SCALE_TEXTS: Param = optional("scale_texts", Kind::Bool, tr_const!("Draw the texts of the box in the scale of the page, on schematic pages only (at 1 : 2 half as large)"));
 const DIRECTION: Param = optional("direction", Kind::Str, tr_const!("Direction the connection leads away: up, right, down or left (default: away from the edge of the box it is on)"));
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
@@ -42,13 +45,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Draws a device box of any size as a new device; device connection points placed on it belong to its device"),
         params: &[
             PAGE,
-            param("x", Kind::Num, tr_const!("X position of the top left corner in mm")),
-            param("y", Kind::Num, tr_const!("Y position of the top left corner in mm (downwards)")),
-            param("width", Kind::Num, tr_const!("Width in mm")),
-            param("height", Kind::Num, tr_const!("Height in mm")),
+            optional("x", Kind::Num, tr_const!("X position of the top left corner in mm")),
+            optional("y", Kind::Num, tr_const!("Y position of the top left corner in mm (downwards)")),
+            optional("width", Kind::Num, tr_const!("Width in mm")),
+            optional("height", Kind::Num, tr_const!("Height in mm")),
+            OUTLINE,
             optional("tag", Kind::Str, tr_const!("Device tag, e.g. -A1 (default: the next free -A tag)")),
             optional("function_text", Kind::Str, tr_const!("Function text")),
             ROLE,
+            NESTED,
+            SCALE_TEXTS,
         ],
         run: add_device_box,
     },
@@ -62,9 +68,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("y", Kind::Num, tr_const!("Y position of the top left corner in mm (downwards)")),
             optional("width", Kind::Num, tr_const!("Width in mm")),
             optional("height", Kind::Num, tr_const!("Height in mm")),
+            OUTLINE,
             optional("tag", Kind::Str, tr_const!("New device tag of the box and its connection points")),
             optional("function_text", Kind::Str, tr_const!("Function text")),
             ROLE,
+            NESTED,
+            SCALE_TEXTS,
         ],
         run: update_device_box,
     },
@@ -82,7 +91,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("x", Kind::Num, tr_const!("X position of the first point in mm (on the outline of the box)")),
             param("y", Kind::Num, tr_const!("Y position of the first point in mm (downwards)")),
             DIRECTION,
-            optional("designations", Kind::Str, tr_const!("Connection point designations, comma separated, e.g. L,N,PE (default: the next numbers)")),
+            optional("designations", Kind::Str, tr_const!("Connection point designations, comma separated, e.g. L,N,PE, or with their device, e.g. -A1:L,-A1:N (default: the next numbers)")),
             optional("count", Kind::Int, tr_const!("Number of points (default: one per designation, else 1)")),
             optional("dx", Kind::Num, tr_const!("Distance to the next point in x, mm (default: 8 along a horizontal edge)")),
             optional("dy", Kind::Num, tr_const!("Distance to the next point in y, mm (default: 8 along a vertical edge)")),
@@ -96,7 +105,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             PAGE,
             ID,
-            optional("designation", Kind::Str, tr_const!("Connection point designation, e.g. +24V")),
+            optional("designation", Kind::Str, tr_const!("Connection point designation, e.g. +24V, or with its device, e.g. -A1:L")),
             DIRECTION,
             optional("box", Kind::Int, tr_const!("Id of the device box whose device the point belongs to")),
             optional("label_dx", Kind::Num, tr_const!("Position of the designation relative to the point in x, mm")),
@@ -177,9 +186,11 @@ fn box_json(prj: &Project, page: usize, id: u64) -> Value {
     let Some(b) = find(prj, page, id) else { return Value::Null };
     let r = boxes::rect(prj, b).unwrap_or(R::nothing());
     let points: Vec<Value> = boxes::points_of(prj, &prj.pages[page], id).into_iter().filter_map(|i| find(prj, page, i)).map(|s| point_json(prj, page, s)).collect();
-    json!({
+    let mut v = json!({
         "id": b.id,
         "tag": b.tag,
+        "nested_in": boxes::outer_box(prj, &prj.pages[page], id).filter(|o| boxes::nested_in(&b.tag, &o.tag)).map(|o| &o.tag),
+        "scale_texts": b.scale_texts,
         "function_text": b.function_text,
         "role": role_name(b.box_role),
         "device_pins": boxes::device_pins(prj, &b.tag),
@@ -188,7 +199,30 @@ fn box_json(prj: &Project, page: usize, id: u64) -> Value {
         "width": r.width(),
         "height": r.height(),
         "points": points,
-    })
+    });
+    if let Some(outline) = b.page_outline() {
+        v["outline"] = outline.iter().map(|q| json!([q.x, q.y])).collect();
+    }
+    v
+}
+
+/// The corners given as `outline`, if any.
+fn outline(a: &Args) -> Option<Vec<P>> {
+    a.value("outline").filter(|v| !v.is_null()).map(|_| a.points("outline").into_iter().map(|[x, y]| p(x, y)).collect())
+}
+
+/// Applies the optional settings of a box that adding and changing share.
+fn settings(prj: &mut Project, i: usize, id: u64, a: &Args) -> Result<(), String> {
+    if let Some(role) = box_role(a)? {
+        boxes::set_role(prj, i, id, role)?;
+    }
+    if let Some(on) = a.value("scale_texts").and_then(Value::as_bool) {
+        boxes::set_scale_texts(prj, i, id, on)?;
+    }
+    match a.value("nested").and_then(Value::as_bool) {
+        Some(nested) => boxes::nest(prj, i, id, nested),
+        None => Ok(()),
+    }
 }
 
 fn the_box(prj: &Project, page: usize, id: u64) -> Result<&SymbolInst, String> {
@@ -206,12 +240,18 @@ fn add_device_box(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if role.is_some_and(|r| !r.is_device()) && tag.trim().is_empty() {
             return Err(tr("A device box that extends or shows a device needs the tag of that device").to_string());
         }
+        let corners = outline(a);
+        if let Some(name) = ["x", "y", "width", "height"].into_iter().find(|name| corners.is_none() && a.num(name).is_none()) {
+            return Err(tr_fmt!("Missing parameter: {}", name));
+        }
         let at = p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default());
         let size = p(a.num("width").unwrap_or_default(), a.num("height").unwrap_or_default());
-        let id = boxes::add_box(prj, i, at, at + size, tag, a.str("function_text").unwrap_or_default())?;
-        if let Some(role) = role {
-            boxes::set_role(prj, i, id, role)?;
-        }
+        let text = a.str("function_text").unwrap_or_default();
+        let id = match corners {
+            Some(corners) => boxes::add_outline_box(prj, i, &corners, tag, text)?,
+            None => boxes::add_box(prj, i, at, at + size, tag, text)?,
+        };
+        settings(prj, i, id, a)?;
         Ok(box_json(prj, i, id))
     })
 }
@@ -233,6 +273,9 @@ fn update_device_box(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 boxes::resize(prj, i, id, to)?;
             }
         }
+        if let Some(corners) = outline(a) {
+            boxes::set_outline(prj, i, id, &corners)?;
+        }
         if let Some(tag) = a.str("tag") {
             openecraft_core::ops::check_tag(tag)?;
             let pos = find(prj, i, id).map_or(p(0.0, 0.0), |s| s.pos);
@@ -244,9 +287,7 @@ fn update_device_box(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 s.function_text = t.into();
             }
         }
-        if let Some(role) = box_role(a)? {
-            boxes::set_role(prj, i, id, role)?;
-        }
+        settings(prj, i, id, a)?;
         Ok(box_json(prj, i, id))
     })
 }
@@ -265,7 +306,7 @@ fn add_device_connections(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let i = editable(prj, a.req("page"))?;
         let start = p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default()).snap(GRID);
-        let names: Vec<String> = a.str("designations").map(|d| d.split(',').map(|s| s.trim().to_string()).collect()).unwrap_or_default();
+        let mut names: Vec<String> = a.str("designations").map(|d| d.split(',').map(|s| s.trim().to_string()).collect()).unwrap_or_default();
         let count = a.int("count").unwrap_or(names.len().max(1) as i64);
         if !(1..=200).contains(&count) {
             return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The number of points must be between 1 and 200").to_string()));
@@ -277,9 +318,13 @@ fn add_device_connections(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         // Along the edge the points are on: across their direction.
         let along = if rot % 2 == 0 { p(8.0, 0.0) } else { p(0.0, 8.0) };
         let step = p(a.num("dx").unwrap_or(along.x), a.num("dy").unwrap_or(along.y));
-        let tag = a.str("tag").unwrap_or_default();
+        let mut tag = a.str("tag").unwrap_or_default().to_string();
+        if let Some((device, designation)) = boxes::entered_point(prj, i, start, &tag).filter(|_| names.is_empty()) {
+            tag = device;
+            names.push(designation);
+        }
         if !tag.trim().is_empty() {
-            openecraft_core::ops::check_tag(tag)?;
+            openecraft_core::ops::check_tag(&tag)?;
         }
         let before = prj.clone();
         let mut out = Vec::new();
@@ -288,7 +333,17 @@ fn add_device_connections(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let at: P = start + step * n as f32;
             // Designations given go first, then the numbers go on from the last one.
             let designation = names.get(n).cloned().filter(|d| !d.is_empty()).or_else(|| boxes::increment(&last)).unwrap_or_default();
-            match boxes::place_point(prj, i, at, rot, tag, &designation) {
+            let entered = boxes::entered_point(prj, i, at, &designation);
+            // The points after one entered with its device go to that device too.
+            let designation = match entered {
+                Some((device, designation)) => {
+                    openecraft_core::ops::check_tag(&device)?;
+                    tag = device;
+                    designation
+                }
+                None => designation,
+            };
+            match boxes::place_point(prj, i, at, rot, &tag, &designation) {
                 Ok(id) => {
                     let s = find(prj, i, id).cloned().unwrap_or_default();
                     last = s.pins.first().cloned().unwrap_or_default();
@@ -316,8 +371,15 @@ fn update_device_connection(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let rot = direction(a)?;
         let align = anchor(a)?;
+        let entered = a.str("designation").and_then(|d| boxes::entered_point(prj, i, find(prj, i, id)?.pos, d));
+        if let Some((device, _)) = &entered {
+            openecraft_core::ops::check_tag(device)?;
+        }
         let s = prj.pages[i].symbols.iter_mut().find(|s| s.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device connection point with id {}", id)))?;
-        if let Some(d) = a.str("designation") {
+        if let Some((device, designation)) = entered {
+            s.set_tag(device);
+            s.pins = vec![designation];
+        } else if let Some(d) = a.str("designation") {
             s.pins = vec![d.trim().to_string()];
         }
         if let Some(r) = rot {

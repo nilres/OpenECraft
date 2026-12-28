@@ -947,13 +947,16 @@ fn batch_warnings(s: &mut Session, steps: Value) -> Vec<String> {
 #[test]
 fn a_locked_report_page_is_named_after_the_first_batch_only() {
     let mut s = with_device_list(true);
+    // A person's: no program unlocks a released page.
     let lock = |s: &mut Session, locked: bool| {
+        let origin = std::mem::replace(&mut s.origin, openecraft_core::engine::Origin::Editor);
         s.edit_typed("lock_page", |p| {
             let mut next = p.clone();
             next.pages.iter_mut().filter(|p| p.report.is_some()).for_each(|p| p.locked = locked);
             Ok((next, ()))
         })
-        .unwrap()
+        .unwrap();
+        s.origin = origin;
     };
     lock(&mut s, true);
     for (from, named) in [(0, 1), (4, 0)] {

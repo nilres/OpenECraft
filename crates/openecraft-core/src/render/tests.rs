@@ -31,7 +31,7 @@ fn frame_artwork_uses_live_page_properties_without_page_objects() {
     project.pages[0].frame="Source frame".into();
     project.pages[0].description="Initial caption".into();
     project.forms.frames.push(crate::frame::PlotFrame {name:"Source frame".into(),artwork:vec![
-        Prim::Line {a:p(1.,2.),b:p(10.,2.),dashed:false, color: None, width: 0.0 },
+        Prim::Line {a:p(1.,2.),b:p(10.,2.),dashed: Default::default(), color: None, width: 0.0 },
         Prim::PropertyBlock(PropertyBlock {rows:vec![BlockRow::Property("page.description".into())],pos:p(10.,20.),
             step:p(0.,3.),size:2.,anchor:Anchor::Left,angle:0.,align:BlockAlign::Start,color:None})],..Default::default()});
     let mut first=Rec::default();draw_frame(&mut first,&project,0);
@@ -180,8 +180,8 @@ impl Draw for Strokes {
 #[test]
 fn lines_and_polygons_of_a_symbol_keep_their_own_colour_and_width() {
     let red = [200, 30, 40];
-    let line = |color, width| Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: false, color, width };
-    let poly = |color, width| Prim::Poly { pts: vec![p(0.0, 0.0), p(8.0, 0.0), p(8.0, 8.0)], closed: true, fill: false, color, width, dashed: false, paint: Default::default() };
+    let line = |color, width| Prim::Line { a: p(0.0, 0.0), b: p(8.0, 0.0), dashed: Default::default(), color, width };
+    let poly = |color, width| Prim::Poly { pts: vec![p(0.0, 0.0), p(8.0, 0.0), p(8.0, 8.0)], closed: true, fill: false, color, width, dashed: Default::default(), paint: Default::default() };
     let prims = [line(None, 0.0), line(Some(red), 0.7), poly(None, 0.0), poly(Some(red), 0.7)];
     let drawn = |ink| {
         let mut d = Strokes::default();
@@ -220,7 +220,8 @@ fn a_shape_is_drawn_with_its_fill_under_its_outline_each_in_its_colour() {
         draw_prims(&mut d, &[prim], &SymbolInst::default(), ink);
         d.0
     };
-    let shapes = |dashed, paint| {
+    let shapes = |dashed: bool, paint| {
+        let dashed = dashed.into();
         let pts = vec![p(0.0, 0.0), p(8.0, 0.0), p(8.0, 8.0)];
         [
             Prim::Poly { pts: pts.clone(), closed: true, fill: true, color: Some(red), width: 0.5, dashed, paint },
@@ -256,8 +257,8 @@ fn frame_artwork_keeps_its_own_colours() {
     project.forms.frames.push(crate::frame::PlotFrame {
         name: "Logo frame".into(),
         artwork: vec![
-            Prim::Path { pts: vec![p(1., 1.), p(5., 1.), p(5., 5.)], closed: true, fill: true, width: 0.25, color: Some(red), dashed: false, paint: Default::default() },
-            Prim::Path { pts: vec![p(10., 1.), p(20., 1.)], closed: false, fill: false, width: 0.25, color: None, dashed: false, paint: Default::default() },
+            Prim::Path { pts: vec![p(1., 1.), p(5., 1.), p(5., 5.)], closed: true, fill: true, width: 0.25, color: Some(red), dashed: Default::default(), paint: Default::default() },
+            Prim::Path { pts: vec![p(10., 1.), p(20., 1.)], closed: false, fill: false, width: 0.25, color: None, dashed: Default::default(), paint: Default::default() },
         ],
         ..Default::default()
     });
@@ -1637,7 +1638,7 @@ fn an_auxiliary_function_that_is_no_contact_has_its_own_symbol_in_the_contact_im
         key: "user:coil_block".into(),
         func: Func::Auxiliary,
         show_tag: true,
-        prims: vec![Prim::Circle { c: p(0.0, 0.0), r: 4.0, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() }, Prim::Text { pos: p(0.0, 0.0), text: "M".into(), size: 2.5, anchor: Anchor::Center, angle: None, color: None, width_factor: 1.0 }],
+        prims: vec![Prim::Circle { c: p(0.0, 0.0), r: 4.0, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() }, Prim::Text { pos: p(0.0, 0.0), text: "M".into(), size: 2.5, anchor: Anchor::Center, angle: None, color: None, width_factor: 1.0 }],
         ..Default::default()
     });
     prj.pages[0].symbols.push(SymbolInst {
@@ -1872,6 +1873,31 @@ fn the_door_shows_its_hinges_on_the_hinge_side() {
     };
     assert_eq!(hinges(panel::DoorHinge::Left), [-3.0, -3.0]);
     assert_eq!(hinges(panel::DoorHinge::Right), [597.0, 597.0]);
+}
+
+#[test]
+fn the_door_shows_its_crossings_with_their_names() {
+    let prj = Project::default();
+    let mut e = Enclosure { width: 600.0, height: 800.0, ..Default::default() };
+    e.door_crossings.push(crate::model::routing3d::DoorCrossing { id: 5, name: "Signals".into(), y: 300.0, width: 60.0, ..Default::default() });
+    let drawn = |e: &Enclosure, face: Face, inside: bool, selected: &[u64]| {
+        let mut d = Rec::default();
+        draw_enclosure(&mut d, e, face, inside, p(0.0, 0.0), 1.0, &selected.iter().copied().collect(), &BTreeSet::new(), &prj);
+        d
+    };
+    for hinge in [panel::DoorHinge::Left, panel::DoorHinge::Right] {
+        e.door_hinge = hinge;
+        for inside in [false, true] {
+            let d = drawn(&e, Face::Door, inside, &[]);
+            let at = d.texts.iter().find(|t| t.1 == "Signals").map(|t| t.0).expect("its name");
+            assert!((at.y - 300.0).abs() < 1.0 && (at.x < 60.0) == (hinge == panel::DoorHinge::Left), "{at:?}");
+            // Its edges along the hinge.
+            let edge = if hinge == panel::DoorHinge::Left { 0.0 } else { 600.0 };
+            assert!(d.line_positions.iter().any(|(a, b)| a.x == edge && b.x == edge && (a.y - b.y).abs() == 60.0), "{hinge:?}");
+        }
+    }
+    assert!(drawn(&e, Face::Door, false, &[5]).lines.contains(&Ink::Selected));
+    assert!(drawn(&e, Face::Plate, false, &[]).texts.iter().all(|t| t.1 != "Signals"));
 }
 
 #[test]
@@ -2490,7 +2516,7 @@ fn a_plc_point_without_function_text_has_no_tag_block_bounds() {
 fn a_symbol_with_a_tag_field_writes_its_tag_once() {
     let mut prj = Project::default();
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:tagged".into(), show_tag: true,
-        prims: vec![Prim::Line { a: p(0., -4.), b: p(0., 4.), dashed: false, color: None, width: 0.0 }, Prim::Field { kind: FieldKind::Tag, pos: p(3., 0.), size: 2., anchor: Anchor::Left, angle: None }],
+        prims: vec![Prim::Line { a: p(0., -4.), b: p(0., 4.), dashed: Default::default(), color: None, width: 0.0 }, Prim::Field { kind: FieldKind::Tag, pos: p(3., 0.), size: 2., anchor: Anchor::Left, angle: None }],
         pins: vec![crate::symlib::UserPin { pos: p(0., -4.), label: "1".into(), internal: false, ..Default::default() }], ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:tagged".into(), pos: p(100.0, 100.0), tag: "-B1".into(), function_text: "Level".into(), ..Default::default() });
     let an = Analysis::build(&prj);
@@ -2507,7 +2533,7 @@ fn the_tag_fields_of_a_symbol_follow_the_notation() {
     let mut prj = Project::default();
     let field = |kind, y| Prim::Field { kind, pos: p(3., y), size: 2., anchor: Anchor::Left, angle: None };
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:fields".into(), show_tag: true,
-        prims: vec![Prim::Line { a: p(0., -4.), b: p(0., 4.), dashed: false, color: None, width: 0.0 }, field(FieldKind::Tag, -3.), field(FieldKind::TagName, 0.), field(FieldKind::Product(2), 3.)],
+        prims: vec![Prim::Line { a: p(0., -4.), b: p(0., 4.), dashed: Default::default(), color: None, width: 0.0 }, field(FieldKind::Tag, -3.), field(FieldKind::TagName, 0.), field(FieldKind::Product(2), 3.)],
         pins: vec![crate::symlib::UserPin { pos: p(0., -4.), label: "1".into(), internal: false, ..Default::default() }], ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:fields".into(), pos: p(100.0, 100.0), tag: "=A1-U1-K1".into(), ..Default::default() });
     prj.structures.notation.set(crate::structure::Aspect::Function, Some("!"), None);
@@ -3117,7 +3143,7 @@ fn the_fill_of_a_circle_is_a_circle() {
         fn rect(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
     }
     let paint = crate::symbols::Paint { fill_color: Some([0, 0, 255]), no_stroke: false };
-    let circle = Prim::Circle { c: p(0.0, 0.0), r: 4.0, fill: true, color: Some([255, 0, 0]), width: 0.5, dashed: false, paint };
+    let circle = Prim::Circle { c: p(0.0, 0.0), r: 4.0, fill: true, color: Some([255, 0, 0]), width: 0.5, dashed: Default::default(), paint };
     let mut d = Circles::default();
     draw_prims(&mut d, &[circle], &SymbolInst::default(), Ink::Line);
     assert_eq!(d.0, [(4.0, Ink::Color([0, 0, 255]), true), (4.0, Ink::Color([255, 0, 0]), false)]);
@@ -3143,10 +3169,8 @@ fn a_symbol_text_is_drawn_with_its_width_factor_upright_and_turned() {
     }
 }
 
-/// A card whose symbol shows the texts of its I/O points: they are drawn, the locations lead to the exact points and
-/// are not listed a second time beside the symbol.
-#[test]
-fn the_io_point_texts_of_a_card_are_drawn_with_links_to_their_points() {
+/// A card whose symbol shows the texts of its I/O points, which are on the second page.
+fn card_with_points() -> Project {
     use crate::symbols::{BlockAlign, BlockRow, PropertyBlock};
     let mut prj = Project::default();
     let id = prj.new_id();
@@ -3159,6 +3183,13 @@ fn the_io_point_texts_of_a_card_are_drawn_with_links_to_their_points() {
     for (id, x, label, text) in [(11, 200., "I0.1", "Stop"), (12, 60., "I0.0", "Start")] {
         prj.pages[1].symbols.push(SymbolInst { id, sym: "plc_in".into(), tag: "-A1".into(), label: label.into(), function_text: text.into(), pos: p(x, 180.), ..Default::default() });
     }
+    prj
+}
+
+/// They are drawn, the locations lead to the exact points and are not listed a second time beside the symbol.
+#[test]
+fn the_io_point_texts_of_a_card_are_drawn_with_links_to_their_points() {
+    let prj = card_with_points();
     let an = Analysis::build(&prj);
     let mut d = Rec::default();
     draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
@@ -3170,6 +3201,123 @@ fn the_io_point_texts_of_a_card_are_drawn_with_links_to_their_points() {
     let targets = symbol_targets(&prj, &an.index, 0, &def, s);
     assert_eq!(targets.iter().map(|t| (t.1, t.2)).collect::<Vec<_>>(), [(1, 12), (1, 11)]);
     assert!(targets[0].0.contains(p(108., 85.)) && targets[1].0.contains(p(108., 90.)));
+}
+
+/// The pins of a plug show their mating pins under the tag, the tag of the counterpart once in a row; uncoupled they
+/// are drawn as before.
+#[test]
+fn the_mating_pins_of_a_counterpart_are_drawn_under_the_tag() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(crate::model::Page::new(id, "2", "", crate::model::PageKind::Schematic));
+    // Pins 1 and 2 in a row, 3 on its own, 4 turned with its tag above the conductor.
+    for (i, x, rot) in [(1u64, 60.0, 0), (2, 72.0, 0), (3, 140.0, 0), (4, 220.0, 1)] {
+        prj.pages[0].symbols.push(SymbolInst { id: 10 + i, sym: "plug_m".into(), tag: "-A1-X1".into(), label: i.to_string(), pos: p(x, 100.0), rot, ..Default::default() });
+        prj.pages[1].symbols.push(SymbolInst { id: 20 + i, sym: "plug_f".into(), tag: "-X5".into(), label: i.to_string(), pos: p(x, 100.0), ..Default::default() });
+    }
+    prj.next_id = 100;
+    let drawn = |prj: &Project| {
+        let mut d = Rec::default();
+        let an = Analysis::build(prj);
+        draw_page(&mut d, prj, &an.index, &an, 0, &Opts::default());
+        d
+    };
+    let before = drawn(&prj);
+    crate::plugs::couple(&mut prj, "-A1-X1", "-X5").unwrap();
+    let after = drawn(&prj);
+    let coupled = prj.clone();
+    let place = |x: f32| crate::properties::position_from(&coupled, 1, p(x, 100.0), 0);
+    let added: Vec<_> = after.texts.iter().filter(|t| !before.texts.contains(t)).cloned().collect();
+    assert_eq!(added.iter().map(|t| t.1.clone()).collect::<Vec<_>>(), [format!("-X5 {}", place(60.0)), place(72.0), format!("-X5 {}", place(140.0)), format!("-X5 {}", place(220.0))]);
+    assert_eq!((after.texts.len() - before.texts.len(), &after.link_symbols[..], after.page_links.iter().all(|l| l.2 == 1)), (4, &[21, 22, 23, 24][..], true));
+    let tags: Vec<P> = after.texts.iter().filter(|t| t.1 == "-A1-X1").map(|t| t.0).collect();
+    assert!((added[0].0 - tags[0] - p(0.0, 2.7)).len() < 0.01, "under the tag: {tags:?} {added:?}");
+    assert!((added[3].0.y < tags[2].y) == (tags[2].y < 100.0), "away from the conductor: {tags:?} {added:?}");
+    // The reference as a field of its own replaces it, and the switch hides it.
+    let s = &mut prj.pages[0].symbols[2];
+    s.props.push(PlacedProp { key: references::PROPERTY.into(), offset: p(10.0, 10.0), ..Default::default() });
+    let moved = drawn(&prj);
+    assert_eq!(moved.texts.iter().filter(|t| t.1 == format!("-X5 {}", place(140.0))).map(|t| t.0).collect::<Vec<_>>(), [p(150.0, 110.0)]);
+    prj.pages[0].symbols[0].values.insert(references::DISPLAY_PROPERTY.into(), "Never".into());
+    let hidden = drawn(&prj);
+    assert!(!hidden.link_symbols.contains(&21) && hidden.texts.iter().any(|t| t.1 == format!("-X5 {}", place(72.0))), "the next pin of the row names the counterpart");
+}
+
+/// The reference to the mating pin goes where the tag of the placed symbol is, not where its symbol has the tag.
+#[test]
+fn the_mating_pin_follows_a_moved_tag() {
+    let mut prj = Project::default();
+    prj.pages.clear();
+    for (sym, tag) in [("plug_m", "-A1-X1"), ("plug_f", "-X5")] {
+        let id = prj.new_id();
+        let mut page = crate::model::Page::new(id, tag, "", crate::model::PageKind::Schematic);
+        page.symbols.push(SymbolInst { id: id + 10, sym: sym.into(), tag: tag.into(), label: "1".into(), pos: p(60.0, 100.0), ..Default::default() });
+        prj.pages.push(page);
+    }
+    prj.next_id = 100;
+    crate::plugs::couple(&mut prj, "-A1-X1", "-X5").unwrap();
+    let drawn = |set: crate::model::TextSettings| {
+        let mut prj = prj.clone();
+        prj.pages[0].symbols[0].user_defined.texts.insert("TAG".into(), set);
+        let mut d = Rec::default();
+        let an = Analysis::build(&prj);
+        draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
+        let find = |start: &str| d.styled.iter().find(|t| t.1.starts_with(start)).map(|t| (t.0, t.2)).unwrap();
+        let (at, style) = find("-X5 ");
+        (find("-A1-X1").0, at, style, d.page_links)
+    };
+    // To the right, aligned left and larger: under it, with the link there.
+    let set = crate::model::TextSettings { offset: Some(p(8.0, -15.0)), anchor: Some(Anchor::Left), size: Some(4.0), ..Default::default() };
+    let (tag, at, style, links) = drawn(set.clone());
+    assert_eq!((tag, style.h), (p(68.0, 85.0), Anchor::Left));
+    assert!((at - p(68.0, 89.05)).len() < 0.01, "{at:?}");
+    assert!(links.iter().any(|(a, b, page)| *page == 1 && a.x <= at.x && b.x > at.x && a.y < at.y && b.y > at.y), "{links:?}");
+    // Turned upright: beside it, turned with it.
+    let (tag, at, style, _) = drawn(crate::model::TextSettings { angle: Some(90.0), ..set });
+    assert_eq!(style.angle, 90.0);
+    assert!((at - tag - p(4.05, 0.0)).len() < 0.01, "{tag:?} {at:?}");
+}
+
+#[test]
+fn a_device_box_with_corners_is_drawn_along_its_outline_with_its_tag_inside() {
+    let mut prj = Project::default();
+    // The notch is at the top left: the tag may not stand at the corner of the extent.
+    let outline = [p(80.0, 40.0), p(120.0, 40.0), p(120.0, 100.0), p(40.0, 100.0), p(40.0, 68.0), p(80.0, 68.0)];
+    crate::device_boxes::add_outline_box(&mut prj, 0, &outline, "-A1", "").unwrap();
+    let an = Analysis::build(&prj);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
+    for i in 0..6 {
+        assert!(d.line_positions.contains(&(outline[i], outline[(i + 1) % 6])), "edge {i}");
+    }
+    assert!(!d.line_positions.contains(&(p(40.0, 40.0), p(120.0, 40.0))));
+    let tag = d.texts.iter().find(|t| t.1 == "-A1").unwrap();
+    assert!(crate::model::region::contains(&outline, tag.0), "{tag:?}");
+    let dxf = crate::dxf::pages_dxf_with(&prj, &an, &[0], false);
+    assert!(dxf.contains("-A1"));
+    let svg = crate::svg::page_svg_with(&prj, &an, 0);
+    assert!(svg.contains(">-A1</text>"));
+}
+
+#[test]
+fn a_device_box_scales_its_texts_with_the_page_on_schematic_pages_only() {
+    use crate::model::PageKind;
+    let mut prj = Project::default();
+    let id = crate::device_boxes::add_box(&mut prj, 0, p(40.0, 40.0), p(120.0, 100.0), "-A1", "Control module").unwrap();
+    crate::device_boxes::place_point(&mut prj, 0, p(60.0, 40.0), 0, "", "L").unwrap();
+    let size = |prj: &Project, text: &str| {
+        let an = Analysis::build(prj);
+        let mut d = Rec::default();
+        draw_page(&mut d, prj, &an.index, &an, 0, &Opts::default());
+        d.texts.iter().find(|t| t.1 == text).unwrap_or_else(|| panic!("{text}")).2
+    };
+    let (tag, text, pin) = (size(&prj, "-A1"), size(&prj, "Control module"), size(&prj, "L"));
+    prj.pages[0].scale = 2.0;
+    assert_eq!(size(&prj, "-A1"), tag, "a box of an older file keeps its texts");
+    crate::device_boxes::set_scale_texts(&mut prj, 0, id, true).unwrap();
+    assert_eq!((size(&prj, "-A1"), size(&prj, "Control module"), size(&prj, "L")), (tag / 2.0, text / 2.0, pin));
+    prj.pages[0].kind = PageKind::Graphic;
+    assert_eq!(size(&prj, "-A1"), tag, "a page that is no schematic keeps the size");
 }
 
 #[test]
@@ -3184,4 +3332,212 @@ fn a_legend_plate_is_as_wide_as_its_drawn_text() {
     let (a, b) = d.rects[0];
     let drawn = crate::text::drawn_width(text, LEGEND_TEXT, false);
     assert!((b.x - a.x).abs() > drawn + 1.0, "{} for a text of {drawn}", (b.x - a.x).abs());
+}
+
+/// A page with a function text, free texts and a description in a project shown in `display`.
+fn in_display_languages(display: &[&str]) -> Project {
+    let mut prj = Project::default();
+    prj.languages.targets = vec!["de".into(), "fr".into()];
+    prj.languages.display = display.iter().map(|l| l.to_string()).collect();
+    for (line, de, fr) in [("Pump", "Pumpe", "Pompe"), ("Cooling", "Kuehlung", "Refroidissement"), ("Page {page.name}", "Seite {page.name}", "Feuille {page.name}"), ("K1", "WRONG", "WRONG")] {
+        prj.languages.set(line, "de", de);
+        prj.languages.set(line, "fr", fr);
+    }
+    let page = &mut prj.pages[0];
+    page.name = "7".into();
+    page.description = "Cooling".into();
+    page.symbols.push(SymbolInst { id: 10, sym: "coil".into(), pos: p(100., 100.), tag: "K1".into(), function_text: "Pump".into(), ..Default::default() });
+    page.texts.push(TextItem { id: 11, pos: p(200., 100.), text: "Pump".into(), size: 3., ..Default::default() });
+    page.texts.push(TextItem { id: 12, pos: p(200., 150.), text: "Pump".into(), languages: PropLanguages::One("fr".into()), ..Default::default() });
+    page.texts.push(TextItem { id: 13, pos: p(200., 180.), text: "Page {page.name}".into(), ..Default::default() });
+    prj
+}
+
+fn page_in_languages(prj: &Project) -> Rec {
+    let mut d = Rec::default();
+    draw_page(&mut d, prj, &Index::build(prj), &Analysis::build(prj), 0, &Opts::default());
+    d
+}
+
+#[test]
+fn a_page_shows_two_display_languages_stacked_in_their_order() {
+    let at = |d: &Rec, x: f32, y: std::ops::Range<f32>| -> Vec<(String, f32)> { d.texts.iter().filter(|t| t.0.x == x && y.contains(&t.0.y)).map(|t| (t.1.clone(), t.0.y)).collect() };
+    let names = |v: Vec<(String, f32)>| v.into_iter().map(|t| t.0).collect::<Vec<_>>();
+    for (display, pump, sheet, cooling) in [
+        (&[][..], &["Pump"][..], &["Page 7"][..], &["Cooling"][..]),
+        (&["de", "fr"], &["Pumpe", "Pompe"], &["Seite 7", "Feuille 7"], &["Kuehlung", "Refroidissement"]),
+        (&["fr", "de"], &["Pompe", "Pumpe"], &["Feuille 7", "Seite 7"], &["Refroidissement", "Kuehlung"]),
+    ] {
+        let d = page_in_languages(&in_display_languages(display));
+        let free = at(&d, 200., 95.0..140.0);
+        assert_eq!(names(free.clone()), pump, "{display:?}");
+        assert!(free.windows(2).all(|w| (w[1].1 - w[0].1 - 3. * text::LINE).abs() < 1e-3), "one line below the other");
+        assert_eq!(names(at(&d, 200., 145.0..170.0)), ["Pompe"], "the text limited to French");
+        assert_eq!(names(at(&d, 200., 175.0..200.0)), sheet, "a text with a special text");
+        // The function text in the tag block and the description in the title block.
+        let block: Vec<&str> = d.texts.iter().filter(|t| t.0.x != 200. && pump.contains(&t.1.as_str())).map(|t| t.1.as_str()).collect();
+        assert_eq!(block, pump);
+        assert_eq!(d.texts.iter().filter(|t| cooling.contains(&t.1.as_str())).map(|t| t.1.as_str()).collect::<Vec<_>>(), cooling);
+        assert!(d.texts.iter().any(|t| t.1 == "K1") && !d.texts.iter().any(|t| t.1 == "WRONG"), "a device tag is never translated");
+    }
+}
+
+#[test]
+fn stacked_languages_turn_with_their_text_and_its_area_covers_them() {
+    let mut prj = in_display_languages(&["de", "fr"]);
+    prj.pages[0].texts[0] = TextItem { angle: 90., align: Anchor::Center, valign: VAnchor::Middle, ..prj.pages[0].texts[0].clone() };
+    let mut d = Rec::default();
+    let t = &prj.pages[0].texts[0];
+    draw_text_item(&mut d, &prj, 0, t, Ink::Text);
+    assert_eq!(d.texts.iter().map(|t| t.1.as_str()).collect::<Vec<_>>(), ["Pumpe", "Pompe"]);
+    let half = 3. * text::LINE / 2.;
+    assert!(d.texts[0].0.dist(p(200. - half, 100.)) < 1e-3 && d.texts[1].0.dist(p(200. + half, 100.)) < 1e-3, "{:?}", d.texts);
+    assert!(d.styled.iter().all(|s| s.2.angle == 90. && s.2.h == Anchor::Center));
+    let area = text_bounds(&prj, 0, t);
+    assert!(d.texts.iter().all(|t| area.contains(t.0)));
+}
+
+#[test]
+fn a_function_text_field_of_a_symbol_shows_the_languages_on_lines_of_their_own() {
+    let prj = in_display_languages(&["de", "fr"]);
+    for angle in [None, Some(0.)] {
+        let def = SymbolDef { prims: vec![Prim::Field { kind: FieldKind::FunctionText, pos: p(5., 0.), size: 2., anchor: Anchor::Left, angle }], show_tag: false, ..(*prj.symbol("coil").unwrap()).clone() };
+        let mut d = Rec::default();
+        let s = &prj.pages[0].symbols[0];
+        draw_page_symbol(&mut d, &prj, &Index::build(&prj), 0, false, true, false, &def, s, Ink::Line);
+        let lines: Vec<(&str, P)> = d.texts.iter().filter(|t| t.1.starts_with('P')).map(|t| (t.1.as_str(), t.0)).collect();
+        assert_eq!(lines, [("Pumpe", p(105., 100.)), ("Pompe", p(105., 100. + 2. * text::LINE))], "{angle:?}");
+    }
+}
+
+#[test]
+fn report_headings_and_texts_are_in_the_display_languages() {
+    let mut reg = crate::ext::Registry::default();
+    reg.report("device_list", "Device list", |_: &Project, _: &Analysis| {
+        let mut t = crate::table::Table::new(["Device", "Function text"]);
+        t.push(vec!["K1".into(), "Pump".into()], None);
+        Ok(t)
+    });
+    let mut prj = in_display_languages(&["de", "fr"]);
+    prj.pages[0] = Page::new(5, "1", "", PageKind::Report(crate::model::ReportKind::DeviceList.into()));
+    let shown = |prj: &Project| {
+        let mut an = Analysis::build(prj);
+        an.set_reports(reg.reports.clone());
+        let mut d = Rec::default();
+        draw_page(&mut d, prj, &Index::build(prj), &an, 0, &Opts::default());
+        d
+    };
+    let d = shown(&prj);
+    let at = |text: &str| d.texts.iter().find(|t| t.1 == text).unwrap_or_else(|| panic!("no {text}: {:?}", d.texts)).0;
+    use openecraft_i18n::{translate, Lang};
+    for heading in ["Device list", "Function text"] {
+        let (de, fr) = (at(translate(heading, Lang::De)), at(translate(heading, Lang::Fr)));
+        assert!(de.x == fr.x && de.y < fr.y, "{heading}: {de:?} {fr:?}");
+    }
+    assert!(at("Pumpe / Pompe").y > at(translate("Function text", Lang::Fr)).y, "the table starts below its headings");
+    assert_eq!(at("K1").y, at("Pumpe / Pompe").y);
+    assert!(!d.texts.iter().any(|t| t.1 == "WRONG"));
+    prj.languages.display.clear();
+    assert!(shown(&prj).texts.iter().any(|t| t.1 == "Pump"));
+}
+
+#[test]
+fn a_report_shows_the_texts_of_the_part_of_a_row_in_the_display_languages() {
+    let mut reg = crate::ext::Registry::default();
+    reg.report("device_list", "Device list", |prj: &Project, _: &Analysis| {
+        let mut t = crate::table::Table::new(["Part number", "Description"]);
+        for (cell, number) in [("A", "A"), ("2× B", "B"), ("C", "C")] {
+            t.push(vec![cell.into(), crate::parts::shown_part(prj, number).unwrap().description.clone()], None);
+        }
+        t.push(vec!["A".into(), "Cooling".into()], None);
+        Ok(t)
+    });
+    let mut prj = in_display_languages(&["de", "fr"]);
+    // Two parts of one description have texts of their own; one without takes the dictionary.
+    let part = |number: &str, texts: &[(&str, &str)]| crate::parts::Part { number: number.into(), description: "Pump".into(), descriptions: texts.iter().map(|(l, t)| (l.to_string(), t.to_string())).collect(), ..Default::default() };
+    prj.parts = vec![part("A", &[("de", "Tauchpumpe"), ("fr", "Pompe immergee")]), part("B", &[("de", "Kreiselpumpe")]), part("C", &[])];
+    prj.pages[0] = Page::new(5, "1", "", PageKind::Report(crate::model::ReportKind::DeviceList.into()));
+    let mut an = Analysis::build(&prj);
+    an.set_reports(reg.reports.clone());
+    let table = crate::report_blocks::page_table(&prj, &an, 0).unwrap();
+    let texts: Vec<&str> = table.rows.iter().map(|r| r[1].as_str()).collect();
+    assert_eq!(texts, ["Tauchpumpe / Pompe immergee", "Kreiselpumpe / Pompe", "Pumpe / Pompe", "Kuehlung / Refroidissement"]);
+}
+
+#[test]
+fn the_function_texts_a_symbol_shows_of_other_functions_are_in_the_display_languages() {
+    let mut prj = card_with_points();
+    prj.languages = in_display_languages(&["de", "fr"]).languages;
+    prj.pages[1].symbols[1].function_text = "Pump".into();
+    let point = &mut prj.pages[1].symbols[0];
+    point.function_text = "Cooling".into();
+    point.props.push(crate::model::PlacedProp { key: "function.automatic_text".into(), offset: p(20., 0.), ..Default::default() });
+    let texts = |page: usize| {
+        let mut d = Rec::default();
+        let an = Analysis::build(&prj);
+        draw_page(&mut d, &prj, &an.index, &an, page, &Opts::default());
+        d.texts.into_iter().map(|t| t.1).collect::<Vec<_>>()
+    };
+    let card = texts(0);
+    for text in ["Pumpe", "Pompe", "Kuehlung", "Refroidissement", "I0.0"] {
+        assert!(card.iter().any(|t| t == text), "{text}: {card:?}");
+    }
+    assert!(!card.iter().any(|t| t == "Pump"), "{card:?}");
+    // The function text in the tag block and the automatic one placed at the symbol.
+    let points = texts(1);
+    assert_eq!(points.iter().filter(|t| *t == "Refroidissement").count(), 2, "{points:?}");
+}
+
+#[test]
+fn a_text_limited_to_a_language_is_filled_in_that_language_in_output_in_another() {
+    let mut prj = in_display_languages(&["de", "fr"]);
+    prj.pages[0].texts = [(20, PropLanguages::One("fr".into())), (21, PropLanguages::Neutral), (22, PropLanguages::Source), (23, PropLanguages::One("en".into()))]
+        .map(|(id, languages)| TextItem { id, text: "{page.description}".into(), languages, ..Default::default() })
+        .into();
+    let shown = |prj: &Project| (0..4).map(|i| text_shown(prj, 0, &prj.pages[0].texts[i])).collect::<Vec<_>>();
+    assert_eq!(shown(&prj), ["Refroidissement", "Cooling", "Kuehlung\nRefroidissement", "Cooling"]);
+    assert_eq!(shown(&crate::translation::translated(&prj, "de")), ["Refroidissement", "Cooling", "Kuehlung", "Cooling"]);
+}
+
+/// Pages name their group, and the panes ask the report, in the language of the user interface.
+#[test]
+fn a_report_page_keeps_its_group_and_its_table_with_display_languages() {
+    use openecraft_i18n::{tr, with_lang, Lang};
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::Arc;
+    let runs = Arc::new(AtomicUsize::new(0));
+    let mut reg = crate::ext::Registry::default();
+    let count = runs.clone();
+    reg.report("device_list", "Device list", move |_: &Project, _: &Analysis| {
+        count.fetch_add(1, Ordering::Relaxed);
+        let mut t = crate::table::Table::new(["Type", "Device"]);
+        t.push(vec![tr("Cover").into(), "K1".into()], None);
+        t.push(vec![tr("Report").into(), "K2".into()], None);
+        Ok(t)
+    });
+    let mut prj = in_display_languages(&["de", "en"]);
+    let kind = crate::model::ReportKind::DeviceList;
+    prj.pages[0] = Page::new(5, "1", "", PageKind::Report(kind.into()));
+    with_lang(Lang::En, || {
+        prj.pages[0].report = Some(crate::model::report_blocks::ReportPart { group: Some(tr("Cover").into()), ..Default::default() });
+        let mut an = Analysis::build(&prj);
+        an.set_reports(reg.reports.clone());
+        let drawn = |prj: &Project| {
+            let mut d = Rec::default();
+            draw_page(&mut d, prj, &an.index, &an, 0, &Opts::default());
+            d.texts.into_iter().map(|t| t.1).collect::<Vec<_>>()
+        };
+        let live = drawn(&prj);
+        assert!(live.iter().any(|t| t == "K1") && !live.iter().any(|t| t == "K2"), "{live:?}");
+        assert!(live.iter().any(|t| t == openecraft_i18n::translate("Device", Lang::De)), "the headings are in the first display language: {live:?}");
+        for _ in 0..3 {
+            an.report(&prj, kind);
+            drawn(&prj);
+        }
+        assert_eq!(runs.load(Ordering::Relaxed), 1, "the pane and the page share the table");
+        // A frozen page keeps what it shows.
+        let table = crate::report_blocks::page_table(&prj, &an, 0);
+        prj.pages[0].report.as_mut().unwrap().frozen = table;
+        assert_eq!(drawn(&prj), live);
+    });
 }

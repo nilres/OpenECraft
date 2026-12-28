@@ -392,7 +392,8 @@ andere Bearbeitung. Ein Schema kann nur die Prüfungen einiger Gewerke behalten
 (`electrical`, `fluid`, `process`, `installation`, `mechanical`): die Prüfungen der anderen laufen darunter nicht, die
 ohne Gewerk immer. Befehle:
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `set_message_type`, `accept_message`,
-`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `set_check_scheme_trades`, `delete_check_scheme`;
+`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `set_check_scheme_trades`, `delete_check_scheme`,
+`set_agent_check_policy`, `suggest_check_change`, `decide_check_suggestion`;
 Werkzeuge `export_check_scheme`, `import_check_scheme`; `check` zeigt Codes und
 Fingerabdrücke.
 

@@ -44,7 +44,7 @@ use openecraft_api::builtin::common;
 use openecraft_api::params;
 pub use openecraft_api::params::{optional, param, Args, Kind, Param};
 use openecraft_api::{Command, Effect, Origin};
-use openecraft_i18n::tr;
+use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{Map, Value};
 
 pub type Run = fn(&mut Session, &Args) -> Result<Value, String>;
@@ -75,6 +75,22 @@ const READ: &[&str] = &["plugin_pane", "plugin_list", "branch_list", "branch_cha
 /// Tools outside the areas `parts_…` and `vault_…` that ask the parts server or the project server, or the sources of
 /// installed plugins.
 const SERVER: &[&str] = &["assign_part", "open_shared_project", "plugin_install", "plugin_list", "plugin_update"];
+
+/// Writes a file a tool gives out: an export, a report, a library. Never over a project or one of its own files, where a wrong
+/// path would destroy it; a project is written by the tools that save one.
+pub(crate) fn write_output(path: impl AsRef<std::path::Path>, bytes: impl AsRef<[u8]>) -> Result<(), String> {
+    let path = path.as_ref();
+    refuse_project(path)?;
+    std::fs::write(path, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", openecraft_core::fsys::display_path(path), openecraft_i18n::io_error(&e)))
+}
+
+/// Refuses `path` as the place of an output when a project is there or it belongs to one.
+pub(crate) fn refuse_project(path: &std::path::Path) -> Result<(), String> {
+    if openecraft_core::projects::holds_project(&crate::mcp::resolve(path)) {
+        return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, tr_fmt!("{} belongs to a project: choose another file", openecraft_core::fsys::display_path(path))));
+    }
+    Ok(())
+}
 
 /// Runs `f` on a copy of the open project and makes what it changed one undo step named `command`
 /// ([`Session::edit_typed`]); a failure changes nothing.
@@ -218,6 +234,7 @@ fn run_entry(session: &mut Session, entry: Entry, values: &Map<String, Value>) -
     let values = &openecraft_api::builtin::current_names(entry.name(), values);
     params::check(entry.params(), values)?;
     session.take_warnings();
+    session.name_program();
     let before = match &entry {
         Entry::Tool(t) if t.needs_project => Some((session.state(), session.project()?.clone())),
         _ => None,

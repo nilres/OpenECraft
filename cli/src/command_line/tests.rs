@@ -396,3 +396,9 @@ fn a_code_to_trust_needs_the_server_it_is_for() {
     // The variable alone may be set for every run, also for one without a server.
     assert_eq!(trust(&Default::default(), |k| (k == "OPENECRAFT_TRUST").then(|| "AB12-CD34-EF56-7890-1122-3344".into())), Ok(()));
 }
+
+#[test]
+fn a_sign_off_at_the_terminal_needs_the_whole_word() {
+    assert!(confirms("yes\n") && confirms(" YES \r\n"));
+    assert!(!confirms("y\n") && !confirms("\n") && !confirms("") && !confirms("yes please"));
+}

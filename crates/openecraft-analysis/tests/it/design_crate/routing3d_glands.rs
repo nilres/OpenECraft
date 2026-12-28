@@ -394,3 +394,19 @@ fn an_edit_beside_the_cables_builds_no_netlist() {
     prj.layout.enclosures.clear();
     assert_eq!(built(&prj, page, &renamed), 0, "no enclosure to leave");
 }
+
+#[test]
+fn an_added_gland_lies_within_the_flanges() {
+    for (system, size) in [("", [800.0, 2000.0, 600.0]), ("baying", [800.0, 2000.0, 600.0]), ("compact", [600.0, 600.0, 250.0])] {
+        let mut prj = Project::default();
+        let mut e = panel::Enclosure { id: 1, name: "+CAB1".into(), width: size[0], height: size[1], depth: size[2], ..Default::default() };
+        if !system.is_empty() {
+            panel::apply_system(&mut e, system, Some((size[0], size[1], size[2])));
+        }
+        prj.layout.enclosures = vec![e].into();
+        for _ in 0..3 {
+            put_into(&mut prj, 0, "GEN.GLAND-M20", Face::Bottom).unwrap();
+        }
+        assert_eq!(panel::outside(&prj.layout.enclosures[0]), Vec::<u64>::new(), "{system}");
+    }
+}

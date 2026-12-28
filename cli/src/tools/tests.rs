@@ -76,7 +76,8 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 168 and 169: `collect_referenced_files` reads the files links name from the disk, `export_collected_file` writes one (roadmap 3.23).
     // 170: `list_deletions` reads the history segments of a project folder on disk (roadmap 2.25).
     // 171: `title_block_to_file` writes a title block and its pictures as drawing files (#1754).
-    assert!(all().count() <= 171, "the project commands are plugin commands: {}", all().count());
+    // 172: `publish_library` writes library items into the folder of a master library (roadmap 3.8).
+    assert!(all().count() <= 172, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
@@ -405,4 +406,30 @@ fn the_skill_has_the_schema_of_every_kind_of_file() {
         assert!(&file == text, "skill/schemas/{kind}.schema.json differs from the generated one: run file_schemas --path skill/schemas");
     }
     assert!(generated["page"].contains("\"properties\""), "the pages of the examples are learnt");
+}
+
+/// Every tool of the command line and the MCP server that writes something, by why the sign-offs (`openecraft_core::signoff`)
+/// stay with a person there. A new one is put into its group; one that writes a project file or a setting by itself asks the
+/// gate (the conventions test `every_place_of_a_program_that_writes_a_project_file_is_listed` finds the call).
+#[test]
+fn every_writing_tool_is_known_to_the_sign_offs() {
+    const GROUPS: &[(&str, &[&str])] = &[
+        ("changes the open project in a step, for which `Session::edit_typed` and the host ask the gate; a branch or values taken over too", &["add_document_page", "add_page", "add_reference_drawing", "add_title_block_image", "apply_library_files", "apply_structure_template", "assign_part", "batch", "branch_merge", "collect_referenced_files", "copy_pages_from_project", "extract_subproject", "generate_from_specification_file", "generate_pages", "generate_preplanning_pages", "import_aml", "import_check_scheme", "import_device_descriptions", "import_dictionary", "import_dwg", "import_dxf", "import_eplan_symbols", "import_floor_plan", "import_into", "import_kicad", "import_pdf_comments", "import_photometry", "import_plot_styles", "import_preplanning", "import_property_library", "import_settings", "import_weather", "insert_library_macro", "insert_subproject", "integration_import", "letter_schemes", "reload_reference_drawings", "run_code", "set_project_info", "sync_library", "table_import", "take_replayed", "title_block_from_file", "update_macro_boxes", "vault_sync_items"]),
+        ("undoes or does again a step, asked by `signoff::moved`", &["undo", "redo"]),
+        ("changes project files without a session: the project before and after goes to `signoff::settle_file`", &["batch_project_properties", "output_reports"]),
+        ("refused to AI agents, or for the name a person signs with", &["merge_project_file", "set_setting_level"]),
+        ("runs other tools, each asked by itself, in a session that knows who runs them", &["run_script"]),
+        ("opens, makes or saves a project as it is: its changes were asked when they were made. An agent writes it over no other project, nor over a file changed since (`Session::may_replace`)", &["branch_create", "branch_discard", "branch_switch", "branch_update", "import_project", "new_project", "new_project_id", "open_project", "open_shared_project", "save_project", "vault_download", "vault_open", "workspace_open"]),
+        ("writes the project of a file again with the same content, in another form, place or numbering; an agent to a new file only, or in place", &["archive_project", "convert_project", "copy_project", "fmt", "fold_journal", "merge_renumber", "reorganize_project", "resolve_client_clash"]),
+        ("puts damaged files of a folder back from its own backup and history; an agent only those that come back as last saved", &["repair_project"]),
+        ("writes files (`write_output`, never over those of a project) that are no project, or a template, which holds no release, signature or record", &["changed_pages", "clean_history", "delete_macro", "delete_project_template", "export", "export_check_scheme", "export_collected_file", "export_document", "export_property_library", "export_settings", "export_structure_template", "export_symbol_file", "file_schemas", "import_system_dictionary", "index_projects", "integration_export", "report", "save_macro", "save_project_template", "search_projects", "system_dictionary", "table_get", "title_block_to_file"]),
+        ("sends library items to the folder of a master library as they are in the project: their changes were asked when they were made, and no item holds a release, signature or accepted finding", &["publish_library"]),
+        ("the parts server or the vault, no project", &["parts_access", "parts_attach", "parts_catalog_delete", "parts_catalog_save", "parts_check_updates", "parts_compact", "parts_company_forms", "parts_connect", "parts_delete", "parts_detach", "parts_export", "parts_favorites", "parts_file", "parts_grant", "parts_import", "parts_registration", "parts_rename", "parts_role", "parts_save", "parts_sign_in_access", "parts_sign_out_access", "parts_user_approve", "parts_user_delete", "parts_user_save", "vault_connect", "vault_upload"]),
+        ("the plugins, windows, git set-up and shares of this computer", &["copy_workspace", "delete_workspace", "export_workspaces", "import_workspaces", "plugin_install", "plugin_key", "plugin_sign", "plugin_trust", "plugin_uninstall", "plugin_update", "plugins", "setup_git", "share_approve", "share_confirm_host", "share_deny", "share_requests", "workspace_save"]),
+    ];
+    let output = openecraft_api::output::TOOLS.iter().map(Entry::Output);
+    let writing: std::collections::BTreeSet<String> = all().map(Entry::Tool).chain(output).filter(|e| e.effect() != openecraft_api::Effect::Read).map(|e| e.name().to_string()).collect();
+    let mut listed: Vec<String> = GROUPS.iter().flat_map(|(_, names)| names.iter().map(|n| n.to_string())).collect();
+    listed.sort();
+    assert_eq!(listed, writing.into_iter().collect::<Vec<_>>(), "put the tool into the group that says how the sign-offs stay with a person there");
 }

@@ -45,6 +45,9 @@ fn embed_referenced_files(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         Some((text("link")?, Document { name: text("name")?, data: text("data")?.into() }))
     };
     let list: Vec<(String, Document)> = given.iter().map(file).collect::<Option<_>>().ok_or_else(|| tr("contents must be a list of objects with link, name and data").to_string())?;
+    for (_, file) in &list {
+        file.bytes()?;
+    }
     let done = ctx.edit(|prj| files::embed(prj, list))?;
     Ok(json!({ "collected": done.iter().map(|e| json!({ "link": e.link, "name": e.name, "new_link": format!("{}{}", files::SCHEME, e.name) })).collect::<Vec<_>>() }))
 }

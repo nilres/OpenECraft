@@ -5,7 +5,7 @@ use super::{common, edit_copy, optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::config::{self};
 use openecraft_core::preplanning;
-use openecraft_core::macros::{self, Macro, MacroKind, MacroLibrary, FIRST_VARIANT};
+use openecraft_core::macros::{self, Macro, MacroExt, MacroKind, MacroLibrary, FIRST_VARIANT};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use std::collections::BTreeSet;
 use serde_json::{json, Value};
@@ -145,12 +145,17 @@ pub static TOOLS: &[Tool] = &[
 
 fn export_settings(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
-    std::fs::write(path, openecraft_core::settings_scheme::export(s.project()?)).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
+    super::write_output(path, openecraft_core::settings_scheme::export(s.project()?))?;
     Ok(json!({ "path": path }))
 }
 
 fn set_setting_level(s: &mut Session, a: &Args) -> Result<Value, String> {
     let level = openecraft_core::settings::SettingLevel::parse(a.req("level"))?;
+    // The name a person signs with is theirs to set.
+    let person = s.origin == openecraft_core::engine::Origin::Cli && s.plugins.ask_sign_off.is_some();
+    if openecraft_core::signoff::persons_setting(a.req("key")) && !person {
+        return Err(openecraft_api::coded(openecraft_api::ErrorKind::Refused, tr("The name of the person of this computer, who signs with it, is set by that person: in the settings of the editor or at a terminal").to_string()));
+    }
     let path = openecraft_client::places::set_setting_level(level, a.req("key"), a.req("value"))?;
     s.follow_undo_steps();
     s.follow_author();
@@ -185,7 +190,7 @@ fn import_plot_styles(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn export_check_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
-    std::fs::write(path, openecraft_core::checks::scheme_json(s.project()?)).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
+    super::write_output(path, openecraft_core::checks::scheme_json(s.project()?))?;
     Ok(json!({ "path": path }))
 }
 
@@ -210,8 +215,16 @@ fn update_macro_boxes(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(name) = name.filter(|n| lib.get(n).is_none()) {
         return Err(tr_fmt!("No macro named {}", name));
     }
-    let r = edit_copy(s, "update_macro_boxes", |prj| Ok(openecraft_core::macro_boxes::update_macro(prj, &lib, name)))?;
-    Ok(json!({ "updated": r.updated, "locked": r.locked, "macros_not_found": r.missing, "refused": r.refused, "pages": r.pages }))
+    let (r, left) = edit_copy(s, "update_macro_boxes", |prj| {
+        let limits = openecraft_core::collab::held::read_only(prj);
+        let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, name, &[&limits]);
+        Ok((openecraft_core::macro_boxes::update_except(prj, &lib, name, &kept), left))
+    })?;
+    let mut told = json!({ "updated": r.updated, "locked": r.locked, "macros_not_found": r.missing, "refused": r.refused, "pages": r.pages, "kept_by_working_sections": r.held });
+    if let Some((_, why)) = left {
+        told["kept_because"] = why.into();
+    }
+    Ok(told)
 }
 
 fn read_library(path: &str) -> Result<MacroLibrary, String> {
@@ -221,7 +234,7 @@ fn read_library(path: &str) -> Result<MacroLibrary, String> {
 
 fn write_library(path: &str, lib: &MacroLibrary) -> Result<(), String> {
     let json = serde_json::to_string_pretty(lib).unwrap_or_default();
-    std::fs::write(path, json).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))
+    super::write_output(path, json)
 }
 
 fn kind_name(m: &Macro) -> &'static str {

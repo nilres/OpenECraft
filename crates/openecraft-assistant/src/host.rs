@@ -9,7 +9,7 @@ use openecraft_api::params::{self, optional, param, Args, Kind, Param};
 use openecraft_api::{coded, Batch, Command, Effect, ErrorKind, Origin, Plugins};
 use openecraft_api::builtin::devices;
 use openecraft_api::builtin::history as history_tools;
-use openecraft_api::builtin::languages::MACHINE_TRANSLATE;
+use openecraft_api::builtin::languages::{asks_translator, MACHINE_TRANSLATE};
 use openecraft_api::builtin::library::{self as library_tools, FolderTool};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::fsys::Fs;
@@ -439,6 +439,12 @@ pub trait Workspace {
     /// (`Writer::note_sync`) before the take is made: the save of the take records them.
     fn note_sync(&mut self, _notes: Vec<Synced>) {}
 
+    /// The writer of the lines a send leaves in the history of the master library (`publish_library`), in the name of the
+    /// open project's user.
+    fn sender(&self) -> history::Writer {
+        history::Writer::editor()
+    }
+
     /// Reads the library files of the project folder another program changed, added or removed
     /// back into the project as one undo step (`apply_library_files`, roadmap 3.5 PR 3).
     fn library_files(&mut self) -> Result<LibraryFiles, String> {
@@ -508,13 +514,8 @@ impl Workspace for Project {
 
     fn run_code(&mut self, plugins: &Plugins, code: &str, dry_run: bool, offer: &Offer, read_only: bool) -> Result<Value, String> {
         let tools = project_tools(plugins);
-        let mut no_files = |_: &Project, name: &str, args: &mut Map<String, Value>| -> Result<(), String> {
-            if names_file(name, args) {
-                return Err(coded(ErrorKind::Refused, format!("{name} reads and writes no files here")));
-            }
-            Ok(())
-        };
-        crate::codemode::run_on_project(code, dry_run, plugins, &tools, offer, self, read_only, &mut no_files, &|| false)
+        let mut check = |_: &Project, name: &str, args: &mut Map<String, Value>| check_program_call(name, args);
+        crate::codemode::run_on_project(code, dry_run, plugins, &tools, offer, self, read_only, &mut check, &|| false)
     }
 
     fn change(&mut self, _: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
@@ -797,16 +798,16 @@ file is saved the first time by the user (File > Save as)",
 );
 
 /// Tools of the editor on the project folder, offered when the open project is in one.
-const FOLDER_TOOLS: [&FolderTool; 5] = [&library_tools::HISTORY, &library_tools::SYNC, &library_tools::FILES, &history_tools::QUERY, &history_tools::DELETIONS];
+const FOLDER_TOOLS: [&FolderTool; 6] = [&library_tools::HISTORY, &library_tools::SYNC, &library_tools::PUBLISH, &library_tools::FILES, &history_tools::QUERY, &history_tools::DELETIONS];
 
 /// The tools offered by the assistant of the editor.
 pub fn editor_offer() -> Offer {
-    Offer::listing(["core", "get_selection", "show_items", "open_page", "close_page", "set_selection", "preview", library_tools::HISTORY.name, library_tools::SYNC.name, library_tools::FILES.name, history_tools::QUERY.name, history_tools::DELETIONS.name].map(String::from).to_vec())
+    Offer::listing(["core", "get_selection", "show_items", "open_page", "close_page", "set_selection", "preview", library_tools::HISTORY.name, library_tools::SYNC.name, library_tools::PUBLISH.name, library_tools::FILES.name, history_tools::QUERY.name, history_tools::DELETIONS.name].map(String::from).to_vec())
 }
 
 /// A tool on the project folder as a host offers it.
 fn folder_info(t: &FolderTool) -> ToolInfo {
-    let effect = if t.name == library_tools::SYNC.name || t.name == library_tools::FILES.name { Effect::Change } else { Effect::Read };
+    let effect = if [library_tools::SYNC.name, library_tools::PUBLISH.name, library_tools::FILES.name].contains(&t.name) { Effect::Change } else { Effect::Read };
     ToolInfo { name: t.name.to_string(), help: t.help.to_string(), params: t.params.to_vec(), effect, open_world: false }
 }
 
@@ -956,18 +957,34 @@ pub fn editor_effect(plugins: &Plugins, prj: &Project, name: &str, args: &Map<St
         let dry = args.get("dry_run").is_some_and(|v| v.as_bool() == Some(true) || v.as_str() == Some("true"));
         return Some(if dry { Effect::Read } else { Effect::Change });
     }
+    // Another folder is written, not the project: allowed by the user as a change is.
+    if name == library_tools::PUBLISH.name {
+        return Some(if library_tools::publish_lists(args) { Effect::Read } else { Effect::Change });
+    }
     project_effect(plugins, prj, name, args)
 }
 
-const TRANSLATOR_IN_THE_EDITOR: &str = "machine_translate waits for the translation service of a plugin, which the editor does not \
-do on its window's thread: the user starts it in the Languages pane (Machine translation), or translate the lines of missing_words \
+const TRANSLATOR_IN_THE_EDITOR: &str = "machine_translate and run_translation with a translator wait for the translation service of a plugin, which the editor does not \
+do on its window's thread: the user starts it in the Languages pane (Machine translation, Preview translation), or translate the lines of missing_words \
 yourself and fill them in with fill_translations";
 
-/// Whether a call runs a translator of a plugin (`machine_translate`), also as a step of a batch.
+/// Whether a call runs a translator of a plugin (`machine_translate`, `run_translation` naming one), also as a step of a batch.
 fn runs_a_translator(name: &str, args: &Map<String, Value>) -> bool {
-    name == MACHINE_TRANSLATE
-        || (name == output::BATCH.name
-            && args.get("steps").and_then(Value::as_array).into_iter().flatten().any(|s| s.get("command").and_then(Value::as_str) == Some(MACHINE_TRANSLATE)))
+    let none = Map::new();
+    let step = |s: &Value| asks_translator(s.get("command").and_then(Value::as_str).unwrap_or_default(), s.get("args").and_then(Value::as_object).unwrap_or(&none));
+    asks_translator(name, args) || (name == output::BATCH.name && args.get("steps").and_then(Value::as_array).into_iter().flatten().any(step))
+}
+
+/// Refuses a call inside a program (`run_code`) of the editor's agents that a call of its own is refused too: one that
+/// names a file or a translator.
+pub fn check_program_call(name: &str, args: &Map<String, Value>) -> Result<(), String> {
+    if names_file(name, args) {
+        return Err(coded(ErrorKind::Refused, format!("{name} reads and writes no files here")));
+    }
+    if runs_a_translator(name, args) {
+        return Err(coded(ErrorKind::Refused, TRANSLATOR_IN_THE_EDITOR.into()));
+    }
+    Ok(())
 }
 
 /// The page `page` and the items `ids` on it, as the model reads them.
@@ -1023,6 +1040,15 @@ impl Host for EditorHost<'_> {
                 let looked = work.library_files()?;
                 self.project.changed |= !looked.applied.is_empty();
                 return Ok(library_tools::files_answer(&looked));
+            }
+            if tool.name == library_tools::PUBLISH.name {
+                // An agent writes into no folder but the master library the project names.
+                let standard = openecraft_api::builtin::standards::standard_with_master(work.project(), &a)?;
+                let master = work.project().standards.master(&standard);
+                if a.str("target").map(str::trim).is_some_and(|t| !t.is_empty() && Some(t) != master) {
+                    return Err(coded(ErrorKind::Refused, "publish_library of the editor sends only to the master library of the project (set_library_master); the user sends to another folder in the Synchronize library dialog".to_string()));
+                }
+                return library_tools::publish(&fs, work.project(), Some(&dir), &a, work.sender());
             }
             let outcome = library_tools::sync(&*fs, work.project(), Some(&dir), &a)?;
             if let Some((next, notes)) = outcome.taken {

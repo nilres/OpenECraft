@@ -292,6 +292,11 @@ pub fn drop_given(prj: &mut Project, owners: &BTreeSet<u64>) {
     }
 }
 
+/// Which of the texts of its property at a symbol the text `i` is, from 0: a scheme may place a property more than once.
+fn rank(props: &[PlacedProp], i: usize) -> usize {
+    props[..i].iter().filter(|pp| pp.key == props[i].key).count()
+}
+
 /// Gives the symbols `to` the settings of the texts of the symbol `from` on page `page_i`: places,
 /// heights, style, alignment, angles and box widths, those that are not set included, so that they
 /// look alike; what the texts say stays. Only the symbols of the same symbol definition take them.
@@ -323,7 +328,7 @@ pub fn copy_settings(prj: &mut Project, page_i: usize, from: u64, to: &BTreeSet<
         s.contact_image_offset = src.contact_image_offset.map(|o| place(FieldKey::ContactImage, o));
         s.contact_text = src.contact_text.clone();
         for (i, pp) in src.props.iter().enumerate() {
-            if let Some(x) = s.props.iter_mut().find(|x| x.key == pp.key) {
+            if let Some(x) = s.props.iter_mut().filter(|x| x.key == pp.key).nth(rank(&src.props, i)) {
                 let offset = place(FieldKey::Prop(i), pp.offset);
                 // Marked where it is no longer the text the scheme of this symbol places.
                 let local = !s.scheme.is_empty() && (pp.local || s.scheme != src.scheme || offset != pp.offset);
@@ -589,7 +594,7 @@ pub fn reset(prj: &mut Project, page_i: usize, owner: u64, key: FieldKey) -> boo
         let scheme = crate::props::scheme(prj, &s.scheme)?;
         let mut probe = s.clone();
         crate::props::apply_scheme(&symbols, &mut probe, scheme, &s.scheme);
-        probe.props.into_iter().find(|e| e.key == pp.key)
+        probe.props.into_iter().filter(|e| e.key == pp.key).nth(rank(&s.props, i))
     };
     let page = &prj.pages[page_i];
     let entry = page.symbols.iter().find(|s| s.id == owner).and_then(|s| if let FieldKey::Prop(i) = key { scheme(s, i) } else { None });

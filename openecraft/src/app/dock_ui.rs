@@ -419,7 +419,8 @@ impl App {
                 }
             }
             T::Potentials => {
-                if super::potentials_ui::potentials_pane(&mut self.session, ui) {
+                let sections = self.sections();
+                if super::potentials_ui::potentials_pane(&mut self.session, &sections, ui) {
                     self.report_kind = ReportKind::PotentialList.into();
                     self.show_reports = true;
                 }
@@ -433,7 +434,8 @@ impl App {
             }
             T::TerminalStrips => {
                 let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
-                let out = super::engineering::strips_pane(&mut self.session, &self.plugins, &mut self.eng, can_add, ui);
+                let sections = self.sections();
+                let out = super::engineering::strips_pane(&mut self.session, &self.plugins, &mut self.eng, can_add, &sections, ui);
                 let ctx = ui.ctx().clone();
                 for e in out.errors {
                     self.notify_error(&ctx, e);
@@ -449,20 +451,20 @@ impl App {
                 }
             }
             T::Plugs => {
-                let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.plugs_ui, ui);
+                let sections = self.sections();
+                let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.plugs_ui, &sections, ui);
                 if out.diagram {
                     self.report_kind = ReportKind::PlugDiagram.into();
                     self.show_reports = true;
                 }
-                if let Some((page, id)) = out.jump {
-                    self.goto(page, id);
-                }
+                self.places_action(openecraft_panes::app::plc_pane::PlacesOut { jump: out.jump, place: out.place });
                 if let Some(e) = out.error {
                     self.notify_error(ui.ctx(), e);
                 }
             }
             T::PlcOverview => {
-                let out = super::engineering::plc_overview_pane(&mut self.session, &self.plugins, &mut self.eng, ui);
+                let sections = self.sections();
+                let out = super::engineering::plc_overview_pane(&mut self.session, &self.plugins, &mut self.eng, &sections, ui);
                 let ctx = ui.ctx().clone();
                 if let Some(e) = out.error {
                     self.notify_error(&ctx, e);
@@ -476,6 +478,12 @@ impl App {
                 if let Some(csv) = out.csv {
                     self.export(&ctx, "plc_symbols.csv".into(), ("CSV", "csv"), csv);
                 }
+                if out.csv_later {
+                    self.when_analysed(&ctx, "plc_symbols", Vec::new(), |app, ctx| {
+                        let csv = super::engineering::symbol_table(&mut app.session, &app.plugins);
+                        app.export(ctx, "plc_symbols.csv".into(), ("CSV", "csv"), csv);
+                    });
+                }
                 if out.import {
                     self.io.open(&ctx, Purpose::PlcTable);
                 }
@@ -487,13 +495,15 @@ impl App {
                 }
             }
             T::PlcHardware => {
-                let out = super::plc_ui::plc_hw_pane(&mut self.session, &self.plugins, &mut self.plc_ui, ui);
+                let sections = self.sections();
+                let out = super::plc_ui::plc_hw_pane(&mut self.session, &self.plugins, &mut self.plc_ui, &sections, ui);
                 self.plc_asked(ui.ctx(), out);
             }
             T::Macros => {
                 let selection = !self.editor.selection.is_empty();
                 let source = self.representation_source();
-                let out = super::engineering::macros_pane(&self.session, &mut self.macro_lib, &mut self.eng, selection, &source, ui);
+                let sections = self.sections();
+                let out = super::engineering::macros_pane(&self.session, &mut self.macro_lib, &mut self.eng, selection, &source, &sections, ui);
                 self.macros_asked(ui.ctx(), out);
             }
             T::Harnesses => {
@@ -546,6 +556,7 @@ impl App {
             }
             T::Revisions => {
                 let user = self.user_name();
+                self.count_weak_checks(ui.ctx());
                 let out = super::revisions_ui::revisions_pane(&mut self.session, &mut self.revisions_ui, &user, &mut self.editor.show_revision_marks, ui);
                 let ctx = ui.ctx().clone();
                 match out.notice {
@@ -622,6 +633,7 @@ impl App {
                     self.notify_ok(&ctx, n);
                 }
                 if let Some(target) = out.switch {
+                    self.session.keep_discarded();
                     if let Err(e) = self.switch_branch(&ctx, target.as_deref()) {
                         self.notify_error(&ctx, e);
                     }
@@ -761,6 +773,12 @@ impl App {
                 if out.import_csv {
                     self.io.open(&ctx, Purpose::Dictionary);
                 }
+                if out.import_missing {
+                    self.io.open(&ctx, Purpose::MissingWords);
+                }
+                if let Some((e, args)) = out.missing_words.and_then(|(name, args)| Some((self.plugins.exporter(name)?.clone(), args))) {
+                    self.run_exporter_with(&ctx, &e, None, args);
+                }
                 if let Some(l) = out.pdf {
                     self.export_pdf_in(&ctx, &l);
                 }
@@ -813,7 +831,8 @@ impl App {
                 }
             }
             T::SymbolEditor => {
-                let out = super::symbol_editor::symbol_editor_pane(&mut self.session, &mut self.symed, &mut self.shell.drawing_export, ui);
+                let sections = self.sections();
+                let out = super::symbol_editor::symbol_editor_pane(&mut self.session, &mut self.symed, &mut self.shell.drawing_export, &sections, ui);
                 self.symbols_asked(ui.ctx(), out);
             }
             T::BulkReplace => {
@@ -854,17 +873,19 @@ impl App {
                 let stale = self.session.outdated_blocks(&self.plugins);
                 let out = super::report_blocks_ui::report_blocks_pane(&mut self.session, &mut self.report_blocks_ui, &reports, &stale, ui);
                 let ctx = ui.ctx().clone();
-                let notice = out.notice.or_else(|| out.generate.map(|i| self.generate_report_block(i))).or_else(|| out.generate_level.as_ref().map(|l| self.generate_report_level(l)));
-                match notice {
-                    Some(Ok(msg)) => self.notify(&ctx, msg),
-                    Some(Err(e)) => self.notify_error(&ctx, e),
-                    None => {}
+                match out.notice {
+                    Some(notice) => self.notify_result(&ctx, notice),
+                    None => match (out.generate, out.generate_level) {
+                        (Some(i), _) => self.request_report_block(&ctx, i),
+                        (None, Some(level)) => self.request_report_level(&ctx, level),
+                        (None, None) => {}
+                    },
                 }
-                if let Some(Err(e)) = out.freeze.map(|(i, frozen)| self.freeze_report_block(i, frozen)) {
-                    self.notify_error(&ctx, e);
+                if let Some((i, frozen)) = out.freeze {
+                    self.request_on_block(&ctx, i, "freeze_block", move |app, i| app.freeze_report_block(i, frozen).map(|()| None));
                 }
-                if let Some(Err(e)) = out.follow.map(|(i, auto)| self.follow_report_block(i, auto)) {
-                    self.notify_error(&ctx, e);
+                if let Some((i, auto)) = out.follow {
+                    self.request_on_block(&ctx, i, "follow_block", move |app, i| app.follow_report_block(i, auto).map(|()| None));
                 }
                 if out.generate_all {
                     self.generate_report_blocks(&ctx);
@@ -1027,7 +1048,7 @@ impl App {
             self.open_properties(&ctx);
         }
         if let Some(url) = out.open_url {
-            ctx.open_url(egui::OpenUrl::new_tab(url));
+            openecraft_ui::links::open(&ctx, &url);
         }
         if let Some((page, id)) = out.goto {
             self.goto(page, id);

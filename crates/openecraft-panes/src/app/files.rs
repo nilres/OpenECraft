@@ -22,7 +22,16 @@ pub enum Done {
     Merged(String),
     /// The files of the open project folder were rewritten.
     Reorganized(Result<Reorganized, String>),
+    /// The files the links of the project `of` name, looked up on the disk.
+    Referenced { of: ProjectKey, found: Vec<openecraft_core::collected_files::Found> },
+    /// Files read to be taken into the project `of`, by the link that names each, and why others could not be read.
+    Collected { of: ProjectKey, files: Vec<(String, openecraft_core::document::Document)>, failed: Vec<String> },
+    /// The copy of a collected file of this name was opened, or why not.
+    Opened { name: String, result: Result<(), String> },
 }
+
+/// The project a job works for: its window and its ID, as another one may be opened there meanwhile.
+pub type ProjectKey = (u32, String);
 
 /// The choice of a working section by its name: empty for the whole project.
 pub fn section_combo(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, name: &mut String) {
@@ -52,6 +61,7 @@ pub struct Reorganized {
 pub fn export_in(prj: &Project, reports: Vec<openecraft_api::Report>, e: &openecraft_api::Exporter, lang: &str, args: &Map<String, serde_json::Value>) -> Result<openecraft_api::Exported, String> {
     let mut args = args.clone();
     openecraft_core::exporters::fix_section(prj, &mut args)?;
+    let lang = if e.source_texts { &prj.languages.source } else { lang };
     translation::with_language(prj, lang, |prj| {
         let mut an = Analysis::build(prj);
         an.set_reports(reports);

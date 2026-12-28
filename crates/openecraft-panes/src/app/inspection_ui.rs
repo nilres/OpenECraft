@@ -267,6 +267,11 @@ pub fn report_card(ui: &mut egui::Ui, st: &mut InspectionUi, report: &Report, ch
                 fact(ui, "Insulation test voltage (V)", Some(insp::limit_text(report.insulation_voltage)));
                 let signed = if h.signed_by.is_empty() { tr("Not signed").to_string() } else { tr_fmt!("Signed by {} on {}", h.signed_by, h.signed_on) };
                 fact(ui, "Signature", Some(signed));
+                if !report.outdated.is_empty() {
+                    ui.label(tr("Out of date"));
+                    ui.colored_label(crate::style::error(), tr("The project gives other verdicts or limits than when the report was signed: check it and sign again")).on_hover_text(report.outdated.join("\n"));
+                    ui.end_row();
+                }
                 if !report.failed.is_empty() {
                     ui.label(tr("Not passed"));
                     ui.colored_label(crate::style::error(), report.failed.iter().map(|f| text(f)).collect::<Vec<_>>().join(", "));

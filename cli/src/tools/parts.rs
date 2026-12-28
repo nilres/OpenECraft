@@ -526,7 +526,7 @@ fn detach(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn file(s: &mut Session, a: &Args) -> Result<Value, String> {
     let (id, path) = (a.req("id"), a.req("path"));
     let data = s.server.file(id)?;
-    std::fs::write(path, &data).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
+    super::write_output(path, &data)?;
     Ok(json!({ "path": path, "bytes": data.len() }))
 }
 
@@ -1125,6 +1125,7 @@ fn import_article(
 /// ([`openecraft_parts::merge::find_known`]): the data of its files.
 fn without_files(mut part: Part) -> Part {
     part.eplan_variants.clear();
+    part.native_macro = None;
     part.model_3d = None;
     part.model_2d = None;
     part.source_data = None;
@@ -1262,7 +1263,7 @@ fn export(s: &mut Session, a: &Args) -> Result<Value, String> {
     };
     match a.str("path") {
         Some(path) => {
-            std::fs::write(path, &csv).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
+            super::write_output(path, &csv)?;
             Ok(json!({ "path": path, "bytes": csv.len() }))
         }
         None => Ok(Value::String(csv)),

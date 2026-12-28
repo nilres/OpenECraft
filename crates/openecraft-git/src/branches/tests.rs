@@ -287,7 +287,11 @@ fn a_hook_is_asked_about_and_does_not_undo_the_switch() {
 /// Commits an executable hook in the folder `.githooks` of the work tree.
 fn commit_hook(repo: &Repo, name: &str, text: &str) {
     std::fs::create_dir_all(repo.0.join(".githooks")).unwrap();
-    std::fs::write(repo.0.join(".githooks").join(name), text).unwrap();
+    let hook = repo.0.join(".githooks").join(name);
+    std::fs::write(&hook, text).unwrap();
+    // git on Unix runs only executable hooks, and the next `add -A` takes the mode of the file.
+    #[cfg(unix)]
+    std::fs::set_permissions(&hook, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
     repo.git(&["add", "-A"]);
     repo.git(&["add", "--chmod=+x", ".githooks"]);
     repo.commit(name);

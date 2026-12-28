@@ -272,6 +272,8 @@ pub struct Writer {
     pending: Vec<(Line, Option<Box<Line>>)>,
     /// What the take of a library sync leaves for the entries of the next save ([`Writer::note_sync`]).
     synced: Vec<Synced>,
+    /// The command of the entries of [`Writer::note_sync`].
+    pub(crate) sync_command: &'static str,
     notes: Vec<Note>,
     dropped: usize,
 }
@@ -312,6 +314,7 @@ impl Writer {
             bound: None,
             pending: Vec::new(),
             synced: Vec::new(),
+            sync_command: SYNC_COMMAND,
             notes: Vec::new(),
             dropped: 0,
         }
@@ -402,10 +405,16 @@ impl Writer {
     /// Gives this writer away for a fold beside the window and leaves one without lines of the
     /// same author in its place, until [`Writer::take_back`].
     pub fn lend(&mut self) -> Writer {
+        let rest = self.beside();
+        std::mem::replace(self, rest)
+    }
+
+    /// A writer without lines of the same front end and author, for another folder (`store::library_send`).
+    pub fn beside(&self) -> Writer {
         let mut rest = Writer::new(self.host, self.name.clone());
         (rest.record, rest.author, rest.client) = (self.record.clone(), self.author.clone(), self.client);
         (rest.wait, rest.now_ms) = (self.wait, self.now_ms);
-        std::mem::replace(self, rest)
+        rest
     }
 
     /// Puts the writer `lent` back ([`Writer::lend`]); the author set meanwhile stays.
@@ -482,7 +491,7 @@ impl Writer {
             self.named = false;
         }
         if !taken.is_empty() {
-            let line = self.line(SYNC_COMMAND.into(), taken);
+            let line = self.line(self.sync_command.into(), taken);
             self.pending.push((line, None));
             self.named = false;
         }
@@ -800,6 +809,17 @@ impl LibraryHistory {
         }
         notes
     }
+}
+
+/// The check schemes of `prj` in the project folder `dir` that no line of its history knows as they are: written by another
+/// program. `unsaved`: the folder lacks changes of the project, so that nothing is told.
+pub fn schemes_changed_outside(fs: &dyn FileSystem, dir: &Path, prj: &crate::model::Project, unsaved: bool) -> Vec<String> {
+    if prj.check_settings.schemes.is_empty() && prj.standards.libraries.values().all(|l| l.check_scheme.is_empty()) {
+        return Vec::new();
+    }
+    let history = LibraryHistory { unsaved, ..library(fs, dir) };
+    let Ok(items) = crate::storage::library::items(prj) else { return Vec::new() };
+    items.items.iter().filter(|i| i.kind == "check_scheme" && history.of(i).outside).map(|i| i.key.clone()).collect()
 }
 
 /// Reads the library entries of every segment of the history of the folder `dir`,

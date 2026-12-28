@@ -492,6 +492,7 @@ Choose the building.	Vælg bygningen.
 Choose the symbol to draw instead	Vælg det symbol, der skal tegnes i stedet
 Choose the symbol to replace	Vælg det symbol, der skal erstattes
 Chooses the pages whose structure starts with this	Vælger de sider, hvis struktur begynder med dette
+Chosen: the item is written into the target with its revisions	Valgt: elementet skrives til målet med sine revisioner
 Circle	Cirkel
 Circuits of a generic manifold	Kredse i en generisk fordeler
 Circuits of the schematic	Kredse i diagrammet
@@ -816,6 +817,7 @@ Deselect	Fravælg
 Designation side	Betegnelsens side
 Designations separated by blanks; empty: those of the symbol	Betegnelser adskilt af mellemrum; tom: symbolets
 Destination: each end shows the connection point at the other end	Destination: Hver ende viser tilslutningspunktet i den anden ende
+Device box with corners	Enhedsboks med hjørner
 Device description (GSDML, ESI)	Enhedsbeskrivelse (GSDML, ESI)
 Device descriptions	Enhedsbeskrivelser
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Enhedsbeskrivelser for PROFINET-enheder (GSDML) og EtherCAT-enheder (ESI)
@@ -976,6 +978,7 @@ Each example builds on the one before and shows more of the features.	Hvert ekse
 Each point-to-point connection can belong to a harness	Hver punkt-til-punkt-forbindelse kan høre til et ledningsnet
 Each request can still be taken back with one undo or Restore	Hver anmodning kan stadig tages tilbage med én fortrydelse eller Gendan
 Earlier in the order of the pages	Tidligere i sidernes rækkefølge
+Earlier state of the target	Tidligere tilstand af målet
 Earth electrodes	Jordelektroder
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	En bygnings jordelektroder (fundament- og ringjord, jordspyd klikket ind i situationsplanen) og dens lynbeskyttelse med fangstængerne klikket på tagene
 Earth fault	Jordslutning
@@ -1613,7 +1616,6 @@ Macro boxes	Makrobokse
 Macro boxes ({})	Makrobokse ({})
 Macro saved to the library	Makro gemt i biblioteket
 Macro {} saved	Makroen {} er gemt
-Macros	Makroer
 Macros ({})	Makroer ({})
 Macro…	Makro…
 Main earthing busbar	Hovedjordskinne
@@ -1752,6 +1754,7 @@ Names as its author	Angiver som sin forfatter
 Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor enheden placeres), forbundet med &; pad_digits(page, 2) skriver side 9 som 09. Uden n får en anden enhed på samme sted .2.
 Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor hovedfunktionen står), forbundet med &
 Navigators	Navigatorer
+Nested in {}	Indlejret i {}
 Neutral exchange file…	Neutral udvekslingsfil…
 New	Ny
 New barrier	Ny afskærmning
@@ -1818,6 +1821,8 @@ New title block	Nyt tegningshoved
 New token	Nyt token
 New zone	Ny zone
 New, empty placement scheme	Nyt, tomt placeringsskema
+Newer in the project	Nyere i projektet
+Newer in the target	Nyere i målet
 Newer version: {}	Nyere version: {}
 Next free contact numbers on this device	Næste ledige kontaktnumre på denne enhed
 Next handle of the layout item being moved or placed	Næste grebspunkt for layoutelementet, der flyttes eller placeres
@@ -1877,7 +1882,6 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Ingen benplacering i artiklens tekniske data: benene vises på en række (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No placement to replace is checked	Ingen placering, der skal erstattes, er markeret
 No plugin adds a pane.	Intet plugin tilføjer et panel.
-No plugs: place plug pins (symbol group Plugs) in a schematic first.	Ingen stik: Placer først stikben (symbolgruppen Stik) i et diagram.
 No problems found	Ingen problemer fundet
 No program: the outputs are what is set by hand.	Intet program: udgangene er det, der sættes manuelt.
 No projects. Add a folder with project files.	Ingen projekter. Tilføj en mappe med projektfiler.
@@ -1895,6 +1899,7 @@ No stations: add one or use the automatic configuration.	Ingen stationer: Tilfø
 No string yet: the modules are not connected.	Ingen streng endnu: modulerne er ikke forbundet.
 No subprojects were taken out of this project.	Der er ikke udtaget delprojekter fra dette projekt.
 No symbol found	Intet symbol fundet
+No symbol found. Change the search or switch a filter off.	Intet symbol fundet. Skift søgningen, eller slå et filter fra.
 No symbol that can be replaced is placed in the project.	Der er ikke placeret noget symbol i projektet, som kan erstattes.
 No terminal strips: place terminals in a schematic first.	Ingen klemrækker: Placer først klemmer i et diagram.
 No user symbols yet. Create one or copy a built-in symbol.	Endnu ingen brugersymboler. Opret et, eller kopiér et indbygget symbol.
@@ -1925,7 +1930,6 @@ Not known until the project is checked again	Ikke kendt, før projektet kontroll
 Not led through its control points: see the messages	Ikke ført gennem sine støttepunkter: se meddelelserne
 Not on a wire	Ikke på en ledning
 Not paired, the matching key is not unique ({})	Ikke parret, nøglen er ikke entydig ({})
-Not placed	Ikke placeret
 Not saved yet	Ikke gemt endnu
 Not saved, locked or changed by another user	Ikke gemt, låst eller ændret af en anden bruger
 Not set	Ikke indstillet
@@ -1937,7 +1941,9 @@ Nothing exchanged yet.	Der er endnu ikke udvekslet noget.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Intet har ændret sig endnu. Betjen en enhed, eller Alt+klik på en ledning eller et symbol på siden for at følge dens spænding eller strøm.
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Intet i projektet henviser til disse elementer, men de bruges manuelt eller erstatter et indbygget element.
 Nothing is measured here	Her måles intet
+Nothing is ticked or followed until the history of the project can be read whole again: {}	Intet afkrydses eller tages automatisk, før projektets historik kan læses helt igen: {}
 Nothing left in this list.	Der er intet tilbage i denne liste.
+Nothing to send: the target has every library item of the project as it is.	Intet at sende: målet har hvert bibliotekselement i projektet, som det er.
 Nothing to show	Intet at vise
 Nothing to show.	Intet at vise.
 Number contacts automatically (13/14, 21/22 …)	Nummerér kontakter automatisk (13/14, 21/22 …)
@@ -1977,7 +1983,9 @@ Only a join has separators	Kun en join har skilletegn
 Only a project folder (.oecproj) has a project ID	Kun en projektmappe (.oecproj) har et projekt-ID
 Only devices on the current page	Kun enheder på den aktuelle side
 Only frames no page uses can be deleted	Kun rammer, som ingen side bruger, kan slettes
+Only in the project	Kun i projektet
 Only messages of the current page	Kun meddelelser for den aktuelle side
+Only of the same function category	Kun af samme funktionskategori
 Only on pages of these types (none ticked: on all)	Kun på sider af disse typer (ingen markeret: på alle)
 Only parts whose function template provides the device's main function	Kun artikler, hvis funktionsskabelon leverer enhedens hovedfunktion
 Only rows that pass all filters are shown	Kun rækker, der opfylder alle filtre, vises
@@ -1994,7 +2002,6 @@ Open demo project	Åbn demoprojekt
 Open door	Åbn dør
 Open in a new page tab	Åbn i en ny sidefane
 Open in new window	Åbn i nyt vindue
-Open link	Åbn link
 Open local recovery copy	Åbn den lokale gendannelseskopi
 Open or create a project first	Åbn eller opret først et projekt
 Open project	Åbn projekt
@@ -2154,6 +2161,7 @@ Part of the device by position	Enhedens artikel efter position
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Kun en del af sidebetegnelsen (=A1+CAB1&EFS/3): enheder arver den ikke. Slås den fra, fjernes dens koder
 Part of the profile: generic types or parts from the parts store	Profilens artikel: generiske typer eller artikler fra artikellageret
 Part of this function	Artikel for denne funktion
+Part prices	Artikelpriser
 Part selection from the parts database	Artikelvalg fra artikeldatabasen
 Part selection – {}	Artikelvalg – {}
 Part selection…	Artikelvalg…
@@ -2302,6 +2310,7 @@ Production	Produktion
 Production wire list and bill of materials	Produktionsledningsliste og stykliste
 Profile name	Profilnavn
 Profiles	Profiler
+Project (stays unless chosen)	Projekt (bliver, hvis ikke valgt)
 Project access	Projektadgang
 Project and user settings in one dialog	Projekt- og brugerindstillinger i én dialog
 Project database	Projektdatabase
@@ -2444,6 +2453,7 @@ Remove {}	Fjern {}
 Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Fjern {} fra browseren? Kopien, der gemmes der, slettes med de ændringer, der er lavet i den; det kan ikke fortrydes.
 Remove {} library items	Fjern {} bibliotekselementer
 Remove {} old marks	Fjern {} gamle markeringer
+Removed in the target	Fjernet i målet
 Removes the definitions no page or device uses	Fjerner de definitioner, som ingen side eller enhed bruger
 Removes the list of this kind: its items are looked up in the project's list again	Fjerner listen for denne type: dens elementer søges igen i projektets liste
 Removes the mounting plane with everything mounted on it	Fjerner monteringsplanet med alt, hvad der er monteret på det
@@ -2524,6 +2534,7 @@ Restored; whether later changes are missing is not known	Gendannet; det vides ik
 Resulting: {} · {} · {} · {} m	Resultat: {} · {} · {} · {} m
 Results of an earlier state: the project changed since it was last checked	Resultater fra en tidligere tilstand: projektet er ændret siden sidste kontrol
 Results of the project check	Resultater af projektkontrollen
+Retired: not offered for new placements	Udgået: tilbydes ikke til nye placeringer
 Retry connection	Prøv forbindelsen igen
 Return path	Returleder
 Reverse	Baglæns
@@ -2734,6 +2745,7 @@ Semicircle	Halvcirkel
 Semicolon	Semikolon
 Send	Send
 Send backward	Flyt bagud
+Send back…	Send tilbage…
 Send to back	Placer bagerst
 Separator	Separator
 Separator text	Skilletekst
@@ -2822,6 +2834,7 @@ Shows the escape route in the lighting view	Viser flugtvejen i belysningsvisning
 Shows the glare rating (UGR) at the assumed seats of the rooms without observers, each looking the way the luminaires glare most	Viser blændingsvurderingen (UGR) på de antagne siddepladser i rum uden observatører, hver med blik i den retning, hvor armaturerne blænder mest
 Shows the illuminance at the points of the calculation, lx	Viser belysningsstyrken i beregningspunkterne, lx
 Shows the illuminance on the working plane as bands of colour	Viser belysningsstyrken på arbejdsplanet som farvebånd
+Shows the items of the project that are newer than in this folder, to send them there	Viser de elementer i projektet, der er nyere end i denne mappe, så de kan sendes dertil
 Shows the levels beside each other, in 3D as they stand	Viser niveauerne ved siden af hinanden, i 3D som de står
 Shows the lines of equal illuminance between the bands	Viser linjerne med lige belysningsstyrke mellem båndene
 Shows the next tab of the tabs the pane in use is one of	Viser den næste fane af de faner, som det anvendte panel hører til
@@ -3027,7 +3040,9 @@ Takes the point out of the route	Fjerner punktet fra vejen
 Takes the rights of the role away, whatever other grants give	Fratager rollens rettigheder, uanset hvad andre tildelinger giver
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Vælger vejen med den laveste vægt: dens længde i gittertrin, 1,2 pr. knæk og 1,5 pr. krydset ledning. Fra: ledningerne strækkes og beholder deres hjørner.
 Takes the year of weather out of the project	Fjerner vejråret fra projektet
+Target folder	Målmappe
 Target languages	Målsprog
+Target: {}	Mål: {}
 Task area on it	Synsopgaveområde på det
 Tell me of new releases, install them when I say so	Fortæl mig om nye versioner, installer dem, når jeg siger til
 Temperature rise at the roof against the middle (IEC/TR 60890)	Temperaturstigning ved taget i forhold til midten (IEC/TR 60890)
@@ -3048,6 +3063,7 @@ Test joints	Målesamlinger
 Text contrast	Tekstkontrast
 Text offset	Tekstforskydning
 Text size	Tekststørrelse
+Texts in the page scale	Tekster i sidens målestok
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal giver kun mulighed for at søge efter og læse artikler: åbn dataportalvinduet for at tilføje dets artikler.
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Indsætningscentret finder symboler, makroer, enheder og ikke-placerede funktioner; favoritter og senest brugte kommer først.
 The PLC runs: {} cycles of {} ms	PLC'en kører: {} cyklusser på {} ms
@@ -3128,6 +3144,7 @@ The installation file {} has a value of update_check OpenECraft does not know: {
 The installation file {} has settings OpenECraft does not know: {}	Installationsfilen {} har indstillinger, som OpenECraft ikke kender: {}
 The item or its support was changed: choose the point again to put the item back on it	Elementet eller dets bærer er ændret: vælg punktet igen for at sætte elementet tilbage på det
 The items are selected and moved together	Elementerne markeres og flyttes samlet
+The items are written into this folder for everyone who uses it. Undo does not take them back there.	Elementerne skrives til denne mappe for alle, der bruger den. Fortryd tager dem ikke tilbage der.
 The items selected on the page go along with the request	De elementer, der er markeret på siden, følger med anmodningen
 The key {} cannot be written in a format.	Nøglen {} kan ikke skrives i et format.
 The labeling scheme comes from the standard {}: copy it to change it	Mærkningsskemaet kommer fra standarden {}: kopiér det for at ændre det
@@ -3290,10 +3307,10 @@ The sun does not rise or set on this day	Solen står ikke op eller går ned denn
 The sun is below the horizon	Solen står under horisonten
 The sun is seen from a seat	Solen ses fra en siddeplads
 The symbol is no longer in the library	Symbolet er ikke længere i biblioteket
-The symbol is placed in the project	Symbolet bruges i projektet
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Systemet oplyser ikke, hvor vinduerne er: kopiér siden med dens genvejsmenu › Kopiér til projekt.
 The tables the plugins show of the open project, up to date after every change	Tabellerne, som plugins viser for det åbne projekt, opdateret efter hver ændring
 The target languages changed meanwhile	Målsprogene er ændret i mellemtiden
+The target's state is never overwritten: synchronize the item first	Målets tilstand overskrives aldrig: synkroniser elementet først
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Klemmeartiklerne angiver ingen endeholdere eller endeplader (tekniske data End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	Teksten har en fejl: ret den på fanen Tekst for at redigere dens elementer.
 The time on the clocks of the place: drag it through the day	Klokkeslættet på stedets ure: træk det gennem dagen
@@ -3754,6 +3771,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (pinned)	{} (fastgjort)
 {} (profile of the standard {})	{} (profil i standarden {})
 {} (project server, revision {})	{} (projektserver, revision {})
+{} (retired)	{} (udgået)
 {} (revision {})	{} (revision {})
 {} (standard {})	{} (standard {})
 {} (subproject of {})	{} (delprojekt af {})
@@ -3874,6 +3892,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} items selected	{} elementer markeret
 {} items, {} %	{} elementer, {} %
 {} library items removed	{} bibliotekselementer fjernet
+{} library items sent	{} bibliotekselementer sendt
 {} links created, {} function texts copied	{} tilknytninger oprettet, {} funktionstekster kopieret
 {} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm, et nødarmatur: mørkt, så længe nettet er der

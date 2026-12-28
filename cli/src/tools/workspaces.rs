@@ -98,6 +98,7 @@ fn read_or_new(path: &str) -> Result<Vec<Raw>, String> {
 /// Writes the file whole or not at all: through a file beside it, renamed (the editor
 /// may read it at the same time).
 fn write(path: &Path, list: &[Raw]) -> Result<(), String> {
+    super::refuse_project(path)?;
     let tmp = path.with_extension(format!("{}.tmp", std::process::id()));
     let written = path
         .parent()

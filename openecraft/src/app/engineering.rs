@@ -4,9 +4,12 @@ use super::App;
 use crate::dock::{Pane, ToolPane};
 use crate::editor::Tool;
 use crate::io::Purpose;
+use openecraft_core::collab::kept_boxes;
+use openecraft_panes::app::replace_symbol::Outside;
 use openecraft_core::macro_boxes;
 use openecraft_panes::app::insert_center_ui::{insert_center_step, Done, Step as InsertStep};
-use openecraft_core::macros::{self, Macro, MacroKind};
+use openecraft_core::macro_class::MacroClassExt;
+use openecraft_core::macros::{self, Macro, MacroExt, MacroKind};
 use openecraft_core::properties::PropDef;
 use openecraft_core::marking::{self, WireText};
 use openecraft_core::parts;
@@ -179,8 +182,10 @@ impl App {
         match out.action {
             Some(MacroAction::Insert(i)) => self.insert_listed_macro(ctx, i),
             Some(MacroAction::UpdateBoxes(name)) => {
-                let held = self.pages_held_by_others();
-                self.engineering_step(ctx, Step::UpdateBoxes { name, held });
+                let sections = self.sections();
+                let (boxes, outside) = kept_boxes(&self.session.prj, &self.macro_lib, name.as_deref(), &sections);
+                let held = self.pages_held_by_others().into_iter().chain(boxes).collect();
+                self.engineering_step(ctx, Step::UpdateBoxes { name, held, outside: outside.map(|(count, why)| Outside { count, why }) });
             }
             Some(MacroAction::GotoBox(pi, id)) => {
                 if pi != self.session.page {

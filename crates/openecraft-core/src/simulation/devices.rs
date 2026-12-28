@@ -239,7 +239,7 @@ pub fn contacts(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape>
     };
     let key = symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym);
     let kind = kind_of(prj, s, def).unwrap_or(contact_fn(k));
-    Shape { follow, trip: key == "ol_nc", ..Shape::new(kind, contact(def, k), Drive::None) }.usable()
+    Shape { follow, trip: matches!(key, "ol_nc" | "ol_no"), ..Shape::new(kind, contact(def, k), Drive::None) }.usable()
 }
 
 /// Push buttons, switches and sensors.

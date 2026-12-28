@@ -10,6 +10,13 @@ fn table(prj: &Project, kind: TableKind) -> Vec<Row> {
     rows(prj, &nl, &open, kind)
 }
 
+/// A replacement nothing keeps a cell from.
+#[allow(clippy::too_many_arguments)]
+fn replace(prj: &mut Project, open: &Netlist, kind: TableKind, rows: &[Row], column: usize, find: &str, with: &str, units: &ViewUnits) -> (usize, Vec<String>, crate::model::released::Refusal) {
+    let (done, refused) = super::replace(prj, open, kind, rows, column, find, with, units, &|_, _, _, _| None);
+    (done.changed, done.problems, refused)
+}
+
 #[test]
 fn devices_are_renamed_described_and_get_parts() {
     let mut prj = demo_project();
@@ -906,7 +913,7 @@ fn edited_workbook(prj: &Project, kind: TableKind, before: &[xlsx::Sheet], edit:
 
 fn import(prj: &mut Project, kind: TableKind, bytes: &[u8]) -> Result<(usize, Vec<String>), String> {
     let (nl, open) = nets(prj);
-    apply_file(prj, &nl, &open, kind, bytes)
+    apply_file(prj, &nl, &open, kind, bytes, &|_, _, _, _| None).map(|done| (done.changed, done.problems))
 }
 
 #[test]
@@ -1006,4 +1013,37 @@ fn a_table_in_another_unit_reads_back_without_a_change() {
     let file = to_xlsx(&prj, TableKind::Devices, &rows);
     assert_eq!(import(&mut prj, TableKind::Devices, &file).unwrap(), (0, vec![]));
     assert!(prj == before);
+}
+
+/// The part column shows and changes the housing of a plug, not a contact entered before it.
+#[test]
+fn the_part_of_a_plug_is_its_housing() {
+    let mut prj = demo_project();
+    let open = Netlist::build(&prj, false);
+    let contact = crate::parts::PartRef { number: "T.PIN".into(), pins: vec!["1".into()], ..Default::default() };
+    prj.devices.entry("-K1".into()).or_default().parts = vec![contact.clone()];
+    let part = |prj: &Project| table(prj, TableKind::Devices).into_iter().find(|r| r.key == "-K1").unwrap().cells[3].clone();
+    let numbers = |prj: &Project| prj.devices["-K1"].parts.iter().map(|r| r.number.clone()).collect::<Vec<_>>();
+    assert_eq!(part(&prj), "");
+    assert!(set_cell(&mut prj, &open, TableKind::Devices, "-K1", 3, "T.HOUSING", &ViewUnits::new()).unwrap());
+    assert_eq!((part(&prj), numbers(&prj)), ("T.HOUSING".to_string(), vec!["T.HOUSING".to_string(), "T.PIN".into()]));
+    assert!(set_cell(&mut prj, &open, TableKind::Devices, "-K1", 3, "", &ViewUnits::new()).unwrap());
+    assert_eq!(prj.devices["-K1"].parts, [contact]);
+}
+
+/// Roadmap 4.4: the table shows and writes the language and the currency of the project.
+#[test]
+fn the_parts_table_has_the_language_and_the_currency_of_the_project() {
+    use crate::parts::Part;
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "A".into(), description: "Contactor".into(), descriptions: [("de".to_string(), "Schütz".to_string())].into(), price: 5.0, ..Default::default() });
+    prj.languages.source = "de".into();
+    prj.info.properties.insert(crate::settings::PART_CURRENCY.into(), "CHF".into());
+    let cells = |prj: &Project| table(prj, TableKind::Parts).into_iter().find(|r| r.key == "A").unwrap().cells;
+    assert_eq!((cells(&prj)[1].as_str(), cells(&prj)[5].as_str()), ("Schütz", ""), "no price in the currency");
+    let (_, open) = nets(&prj);
+    assert!(set_cell(&mut prj, &open, TableKind::Parts, "A", 1, "Leistungsschütz", &ViewUnits::new()).unwrap());
+    assert!(set_cell(&mut prj, &open, TableKind::Parts, "A", 5, "6.5", &ViewUnits::new()).unwrap());
+    assert_eq!((cells(&prj)[1].as_str(), cells(&prj)[5].as_str()), ("Leistungsschütz", "6.5"));
+    assert_eq!((prj.parts[0].description.as_str(), prj.parts[0].price), ("Contactor", 5.0));
 }

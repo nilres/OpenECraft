@@ -19,6 +19,18 @@ pub struct BatchMark {
     ids: Vec<u64>,
 }
 
+/// The program that makes the steps no person makes, as the record of its changes names it, and its clock.
+#[derive(Clone, Debug, Default)]
+pub struct Program {
+    /// Empty: only the front end is known.
+    pub name: String,
+    /// The person of this computer by its settings, who signs what they confirm at the terminal.
+    pub person: String,
+    pub today: Option<fn() -> String>,
+    /// Check schemes changed outside the program, which who releases at the terminal is told.
+    pub outside: Vec<String>,
+}
+
 pub struct History {
     /// Owns the committed project, the steps and the log.
     engine: Engine,
@@ -39,6 +51,8 @@ pub struct History {
     pub origin: Origin,
     /// Set while the commands an event handler answered, or those of a stored script, run.
     pub cause: Option<crate::engine::Cause>,
+    /// Who makes the steps that are no person's.
+    pub program: Program,
     /// Set while a step of an operation kind of a plugin is recorded.
     pub operation: Option<crate::engine::Operation>,
     /// Set while steps are made that no event handler here answers (`Txn::told_only`).
@@ -77,6 +91,7 @@ impl History {
             client: ClientId::default(),
             origin: Origin::default(),
             cause: None,
+            program: Program::default(),
             operation: None,
             told_only: false,
             sent: String::new(),
@@ -159,6 +174,16 @@ impl History {
     /// name (and the fields beside the objects) are, so the cost is in proportion to the step.
     pub fn track_ops(&mut self, prj: &Project, ops: Vec<Op>, command: &str) -> bool {
         self.try_track_ops(prj, ops, command).unwrap_or(false)
+    }
+
+    /// [`History::track_ops`] for a change that has to be a step: why it is none, for the user. A number that is not finite is
+    /// named with its place.
+    pub fn track_told(&mut self, prj: &Project, ops: Vec<Op>, command: &str) -> Result<(), String> {
+        match self.try_track_ops(prj, ops, command) {
+            Ok(true) => Ok(()),
+            Err(crate::engine::EngineError::NotFinite(message)) => Err(message),
+            _ => Err(openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string()),
+        }
     }
 
     /// [`History::track_ops`] that tells a step that does not fit (its ops are stale for the committed
@@ -563,7 +588,7 @@ impl History {
     /// Puts `prj` back to the committed project, dropping what was changed since.
     pub fn revert(&self, prj: &mut Project) {
         // Undo takes objects away, not their ids: the counter goes on after them.
-        let floor = crate::model::IdFloor(prj.id_floor.0.max(prj.next_id), prj.id_floor.1.clone());
+        let floor = crate::model::IdFloor(prj.id_floor.0.max(prj.next_id), prj.id_floor.1.clone(), prj.id_floor.2.clone());
         let (cache, client, clients) = (prj.symbol_cache.clone(), prj.client, std::mem::take(&mut prj.clients));
         *prj = self.engine.project().clone();
         (prj.id_floor, prj.symbol_cache, prj.client) = (floor, cache, client);

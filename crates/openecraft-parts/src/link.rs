@@ -147,6 +147,10 @@ pub struct PartLink {
 pub const MAX_LINKS: usize = 64;
 /// Longest address of a link.
 pub const MAX_LINK_LEN: usize = 2048;
+/// What a link to a file collected in the project starts with; its name follows
+/// (`openecraft_core::collected_files`).
+pub const COLLECTED: &str = "document:";
+
 /// Longest name of a link.
 pub const MAX_LINK_TITLE_LEN: usize = 256;
 

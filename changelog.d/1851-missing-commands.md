@@ -1,0 +1,1 @@
+- Command line and MCP server: `save_project_part`, `delete_symbol_definition` and `rename_symbol_definition` for the parts and symbols of the project, a colour for `add_wire` and `connect`, and `list_nets` by page and potential (#1851)

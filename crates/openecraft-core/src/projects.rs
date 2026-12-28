@@ -211,6 +211,28 @@ pub fn is_project_file(path: &str) -> bool {
     EXTENSIONS.iter().any(|ext| lower.ends_with(&format!(".{ext}"))) && !is_folder_backup(std::path::Path::new(path))
 }
 
+/// The file at `path` (resolved: no links, no `..`) is a project, or belongs to the own files of a project folder or split
+/// project, there already or not. Other files a user keeps in such a folder are none of them.
+pub fn holds_project(path: &std::path::Path) -> bool {
+    use std::path::Path;
+    let text = path.to_string_lossy();
+    let json = || path.extension().is_some_and(|e| e.eq_ignore_ascii_case("json")) && std::fs::read(path).is_ok_and(|bytes| is_project_json(&bytes));
+    if path.is_file() && (is_project_file(&text) || is_folder_backup(path) || json()) {
+        return true;
+    }
+    let is_entry = |p: &Path| p.extension().is_some_and(|e| e.eq_ignore_ascii_case(crate::store::layout::EXT) || e.eq_ignore_ascii_case(crate::storage::INDEX_EXT));
+    let entry = |dir: &Path| std::fs::read_dir(dir).is_ok_and(|list| list.flatten().any(|e| is_entry(&e.path()) && e.path().is_file()));
+    path.ancestors().skip(1).filter(|dir| !dir.as_os_str().is_empty()).any(|dir| {
+        let first = path.strip_prefix(dir).ok().and_then(|rel| rel.components().next()).map(|c| c.as_os_str().to_string_lossy().to_lowercase());
+        first.is_some_and(|f| crate::store::layout::OWN.contains(&f.as_str())) && entry(dir)
+    })
+}
+
+/// The keys every project file has at its top.
+fn is_project_json(bytes: &[u8]) -> bool {
+    serde_json::from_slice::<BTreeMap<String, serde::de::IgnoredAny>>(bytes).is_ok_and(|top| ["format", "info", "pages"].iter().all(|k| top.contains_key(*k)))
+}
+
 /// `backup.oecz` beside the manifest of a project folder (`store::integrity::BACKUP`).
 fn is_folder_backup(path: &std::path::Path) -> bool {
     path.file_name().is_some_and(|n| n == crate::store::integrity::BACKUP)
@@ -338,12 +360,16 @@ fn read(path: &std::path::Path, remember: bool) -> Result<(Project, archive::Con
         let Loaded { project, conversion, .. } = if remember { store.load_to_save()? } else { store.peek()? };
         return Ok((project, conversion, false));
     }
-    let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
-    if archive::is_archive(&bytes) {
-        let Loaded { project, conversion, .. } = ArchiveStore::of_bytes(&fsys::native(), path, &bytes).and_then(|store| store.load()).map_err(|e| archive::with_copies(path, e))?;
+    read_file(path, &std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?)
+}
+
+/// The project of the project file or archive `path` with the content `bytes`.
+pub fn read_file(path: &std::path::Path, bytes: &[u8]) -> Result<(Project, archive::Conversion, bool), String> {
+    if archive::is_archive(bytes) {
+        let Loaded { project, conversion, .. } = ArchiveStore::of_bytes(&fsys::native(), path, bytes).and_then(|store| store.load()).map_err(|e| archive::with_copies(path, e))?;
         return Ok((project, conversion, true));
     }
-    let (project, conversion) = archive::read_project(&bytes).map_err(|e| archive::with_copies(path, e))?;
+    let (project, conversion) = archive::read_project(bytes).map_err(|e| archive::with_copies(path, e))?;
     Ok((project, conversion, false))
 }
 
@@ -393,6 +419,8 @@ pub struct Batch {
     pub replace: Vec<(String, String, String)>,
     /// Property renames (old → new name).
     pub rename: Vec<(String, String)>,
+    /// The name of the program that makes the changes: what stays with a person is refused ([`crate::signoff`]). None: a person.
+    pub program: Option<String>,
 }
 
 /// A changed value.
@@ -410,6 +438,14 @@ impl Batch {
 
     /// Applies the changes to a project. Returns the changed values.
     pub fn apply(&self, prj: &mut Project) -> Result<Vec<Change>, String> {
+        let Some(program) = &self.program else { return self.applied(prj) };
+        let before = prj.clone();
+        let changes = self.applied(prj)?;
+        crate::signoff::settle_file(&before, prj, program, "")?;
+        Ok(changes)
+    }
+
+    fn applied(&self, prj: &mut Project) -> Result<Vec<Change>, String> {
         let mut changes = Vec::new();
         for (from, to) in &self.rename {
             if FIELDS.contains(&from.as_str()) || FIELDS.contains(&to.as_str()) {

@@ -132,3 +132,99 @@ fn the_keys_name_everything_the_project_holds() {
     let other = Keys::of(&prj, "de").unwrap();
     assert!(other.project != keys.project && all.iter().all(|i| other.pages[*i] != keys.pages[*i]));
 }
+
+/// [`folder`] with a drawing, which has a graphics file.
+fn drawn_folder() -> Fs {
+    let (fs, mut prj): (Fs, _) = (Arc::new(MemoryFs::default()), demo_project());
+    let id = prj.new_id();
+    prj.pages[0].graphics_mut().shapes_mut().push(crate::model::Shape { id, ..Default::default() });
+    ProjectFolderStore::create_in(&fs, Path::new(MANIFEST), &prj).unwrap();
+    fs
+}
+
+/// The name of a content is the same for a drawing in memory and in its file, and leaves out what is not read.
+#[test]
+fn a_content_has_one_name_in_memory_and_in_its_files() {
+    let fs = drawn_folder();
+    let load = || ProjectFolderStore::open_in(&fs, Path::new(MANIFEST)).unwrap().load().unwrap().project;
+    let key = |prj: &Project, graphics: bool| content_key(prj, graphics, &"module").unwrap();
+    let mut held = load();
+    assert!(held.pages.iter().any(|p| p.graphics_on_disk().is_some()));
+    let (before, plain) = (key(&held, true), key(&held, false));
+    assert_eq!(key(&load(), true), before);
+    assert_ne!(before, plain);
+    assert_ne!(content_key(&held, true, &"another module").unwrap(), before);
+    let id = held.new_id();
+    let page = held.pages.iter().position(|p| p.graphics_on_disk().is_some()).unwrap();
+    held.pages[page].graphics_mut().shapes_mut().push(crate::model::Shape { id, ..Default::default() });
+    assert!(held.pages[page].graphics_on_disk().is_none(), "the edited drawing is in memory");
+    let edited = key(&held, true);
+    assert_ne!(edited, before);
+    ProjectFolderStore::open_in(&fs, Path::new(MANIFEST)).unwrap().save(&held).unwrap();
+    let again = load();
+    assert!(again.pages[page].graphics_on_disk().is_some());
+    assert_eq!((key(&again, true), key(&again, false)), (edited, key(&held, false)), "its file has the name it had in memory");
+    // An order of the pages is a content too.
+    let mut turned = again.clone();
+    turned.pages.swap(0, 1);
+    assert_ne!(key(&turned, false), key(&again, false));
+}
+
+#[test]
+fn the_findings_of_plugins_give_way_when_all_is_over_the_limit() {
+    let mut place = place(&folder(), "me", "build");
+    place.limit = size(&results()) + 1000;
+    let with = |bytes: usize| results().into_iter().chain([(format!("{CONTENT}x"), vec![0; bytes])]).collect::<Results>();
+    let write = |place: &Place, results: Results| place.write(move || Some(results)).run(&|| false);
+    assert_eq!(write(&place, with(10)), Ok(true));
+    assert_eq!(place.read(), with(10));
+    assert_eq!(write(&place, with(5000)), Ok(true));
+    assert_eq!(place.read(), results(), "those of the program are kept");
+}
+
+/// Another check reads a drawing from a file replaced since the open, or fails to, while this one is named (here in the
+/// function that names it): what this one finds then is not kept, whether the other keeps the drawing or not.
+#[test]
+fn a_file_found_changed_while_a_check_is_named_keeps_nothing() {
+    use crate::analysis::Analysis;
+    use crate::ext::{Check, CheckQueries, Findings, Reads};
+    use crate::model::Page;
+    use crate::report_queries::Area;
+    let found = |content: Option<&[u8]>, option: bool, other: fn(&Page)| {
+        let fs = drawn_folder();
+        let mut prj = ProjectFolderStore::open_in(&fs, Path::new(MANIFEST)).unwrap().load().unwrap().project;
+        let page = prj.pages.iter().position(|p| p.graphics_on_disk().is_some_and(|cell| !cell.is_loaded())).unwrap();
+        let read = prj.pages[page].clone();
+        let file = Path::new(MANIFEST).parent().unwrap().join(storage::graphics::path(read.id));
+        if option {
+            prj.model_options.options.push(crate::options::ModelOption { name: "A".into(), active: true, members: [read.id].into(), ..Default::default() });
+            crate::options::set_active(&mut prj, "A", false).unwrap();
+            assert!(prj.pages.iter().all(|p| p.id != read.id) && prj.whole_pages().any(|p| p.id == read.id));
+        }
+        if let Some(content) = content {
+            fs.write(&file, content).unwrap();
+        }
+        let mut check = Check::reading("module", "Module", &[Area::Pages, Area::Rest], |_| Ok(Vec::new()));
+        let Reads::Declared(declared) = &mut check.reads else { unreachable!() };
+        declared.content = Some(Arc::new(move |rd| {
+            let name = content_key(&rd.view(&[Area::Pages, Area::Rest]), false, &"module");
+            other(&read);
+            name
+        }));
+        let mut cache = CheckQueries::default();
+        cache.adopt(Findings::default());
+        cache.issues(&check, &prj, &Analysis::default()).unwrap();
+        cache.take_found().content.len()
+    };
+    let empty = storage::graphics_file(Page::default().graphics()).unwrap();
+    let peek: fn(&Page) = |p| p.with_graphics(|_| ());
+    let load: fn(&Page) = |p| {
+        let _ = p.graphics();
+    };
+    for other in [peek, load] {
+        assert_eq!(found(None, false, other), 1, "the file of the open");
+        assert_eq!(found(Some(&empty), false, other), 0, "another file");
+        assert_eq!(found(Some(&empty), true, other), 0, "the page of an inactive option");
+        assert_eq!(found(Some(b"{"), false, other), 0, "a damaged file");
+    }
+}

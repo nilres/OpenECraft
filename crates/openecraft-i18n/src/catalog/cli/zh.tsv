@@ -170,7 +170,6 @@ No role {} defined	未定义角色 {}
 No simulation is running: simulation_step starts one	没有正在运行的仿真：simulation_step 会启动一个
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	没有模板文件夹：请指定 --templates <文件夹> 或设置 OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	不是有效的目录：{}
-Not a valid part: {}	不是有效的部件：{}
 Not connected to a vault: use vault_connect first	未连接到 Vault：请先使用 vault_connect
 Not in the canonical form ({}): {}	不是规范格式（{}）：{}
 Nothing to change: pass set, remove, replace or rename	无需更改：请指定 set、remove、replace 或 rename
@@ -290,7 +289,6 @@ Text to replace	要替换的文本
 Text to search for	要搜索的文本
 The catalog needs a name	目录需要名称
 The open project has unsaved changes: save it first or pass discard	已打开的项目有未保存的更改：请先保存或传递 discard
-The part number must not be empty	部件编号不能为空
 The parts server has no form library yet	零件服务器上还没有表单库
 The project has no file yet: pass a path	项目尚无文件：请传递路径
 The project has no title blocks, report schemes or plot frames of its own	项目没有自有的标题栏、报表方案或图框

@@ -117,7 +117,7 @@ fn parse_body(text: &str) -> PlotTable {
         .into_iter()
         .map(|(_, mut s, w)| {
             // Weight 0 is "use the object's weight".
-            s.weight = w.and_then(|i| weights.get(i).copied()).filter(|w| *w > 0.0);
+            s.weight = w.and_then(|i| weights.get(i).copied()).filter(|w| *w > 0.0 && w.is_finite());
             s
         })
         .collect();
@@ -279,6 +279,15 @@ impl Draw for PlotDraw<'_> {
     }
     fn item(&mut self, id: Option<u64>) {
         self.inner.item(id);
+    }
+    fn shapes(&mut self, shapes: &crate::render::Shapes, draw: &dyn Fn(&mut dyn Draw)) -> bool {
+        // The style of a layer is not part of what tells shapes apart.
+        if self.layer_style.is_some() {
+            return false;
+        }
+        let (prj, mode) = (self.prj, self.mode);
+        self.inner.group(shapes.ink);
+        self.inner.shapes(shapes, &|d| draw(&mut PlotDraw::new(d, prj, mode)))
     }
     fn begin_symbol(&mut self, def: &crate::symbols::SymbolDef, s: &crate::model::SymbolInst) {
         self.inner.begin_symbol(def, s);

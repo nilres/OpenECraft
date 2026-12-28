@@ -132,7 +132,7 @@ fn a_frame_draws_the_pane() {
     for _ in 0..4 {
         pane.update(&mut s, &plugins(), &PaneViews::default(), &db);
         ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 300.0))), ..Default::default() }, |ui| {
-            pane.ui(ui, &s, &db);
+            pane.ui(ui, &s, &db, &[]);
         })
         .textures_delta
         .clear();

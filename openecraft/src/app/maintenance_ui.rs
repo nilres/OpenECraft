@@ -2,6 +2,7 @@
 //! the commands `compress_project`, `remove_unused_library_items` and `remove_resolved_state`, each one undo step, and rewrite
 //! the files of the project folder in a job beside the window. That changes no value of the
 //! project: it is no undo step and the steps before stay; the copy of the folder is the way back.
+//! The files links name are listed and taken into the project in `collected_files_ui`.
 
 use super::App;
 use crate::jobs::Job;
@@ -25,6 +26,8 @@ pub struct Maintenance {
     library: Option<Unused>,
     /// What the last reorganisation did.
     reorganized: Option<String>,
+    /// The files the links of the project name.
+    pub(super) files: super::collected_files_ui::Files,
 }
 
 /// The library items nothing refers to.
@@ -115,7 +118,7 @@ impl App {
     pub(super) fn open_maintenance(&mut self) {
         // Values of a newer version are only removed when asked for.
         let opts = Opts { unknown: false, ..Opts::default() };
-        self.maintenance = Some(Maintenance { plan: maintenance::plan(&self.session.prj, &Opts::default()), opts, state: self.session.history.state(), raises: self.raises_folder(), library: None, reorganized: None });
+        self.maintenance = Some(Maintenance { plan: maintenance::plan(&self.session.prj, &Opts::default()), opts, state: self.session.history.state(), raises: self.raises_folder(), library: None, reorganized: None, files: Default::default() });
     }
 
     /// Whether the project is in a folder of an older file format.
@@ -166,12 +169,14 @@ impl App {
             m.state = state;
         }
         let held = self.session.files_held();
+        let (project, refused) = (self.project_key(), self.may_not_collect());
         let folder = self.session.saves_per_operation() && !self.session.on_own_file_system();
         let Some(m) = &mut self.maintenance else { return };
         let (window, esc) = self.dialogs.window(ctx, tr("Project maintenance"), "project_maintenance", None);
         let mut open = !esc;
         let (mut compress, mut resolved, mut reorganize) = (false, false, false);
         let (mut find, mut toggled, mut unused) = (false, None, false);
+        let mut files = None;
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             let r = &m.plan.remove;
             ui.checkbox(&mut m.opts.parts, tr_fmt!("Parts nothing in the project names ({})", r.parts.len()));
@@ -194,6 +199,8 @@ impl App {
             }
             ui.separator();
             resolved = ui.button(tr("Remove resolved check messages")).on_hover_text(tr("Drops the accepted check messages that no finding matches any more")).clicked();
+            ui.separator();
+            files = m.files.ui(ui, &project, refused.as_deref());
             ui.separator();
             ui.horizontal(|ui| {
                 reorganize = ui
@@ -219,6 +226,10 @@ impl App {
         }
         if reorganize {
             self.start_reorganize(ctx);
+            return;
+        }
+        if let Some(ask) = files {
+            self.collect_files(ctx, ask);
             return;
         }
         let unused_args = m.library.as_ref().map(Unused::args).filter(|_| unused);

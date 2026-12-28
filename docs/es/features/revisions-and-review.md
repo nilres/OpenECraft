@@ -50,6 +50,50 @@ por otra razón y nunca se desbloquean así. En la línea de comandos y en MCP, 
 cambia el proyecto admite el parámetro `start_revision` para ese sí; sin él, el rechazo nombra
 las páginas y el parámetro.
 
+## Programas y agentes de IA
+
+Las liberaciones y las aprobaciones de seguridad corresponden a una persona. Un script, un plugin o un agente de IA las prepara y
+se rechaza cuando un paso completaría una, sea cual sea el comando:
+
+- liberar una revisión, cambiar o eliminar una liberada, las aprobaciones y los aprobadores;
+- aceptar un mensaje de una comprobación de seguridad (funciones de seguridad, cortocircuito, valores asignados de los
+  embarrados y del conjunto);
+- el inspector, quien ensaya, las respuestas OK y No conforme, los límites y la firma del informe de inspección, y
+  cualquier cambio de un informe firmado;
+- quitar una protección, y desbloquear páginas liberadas sin iniciar la revisión siguiente;
+- los valores medidos de los que responde un inspector o quien ensaya, y quién aprobó una página o el proyecto en el cajetín;
+- incorporar una rama que traiga algo de esto.
+
+Un programa puede iniciar la revisión siguiente como borrador cuando hay una liberada, rellenar los valores medidos y proponer un
+cambio de los ajustes de comprobación o la aceptación de un mensaje con `suggest_check_change`. Una persona confirma o descarta la
+propuesta en los *Ajustes de comprobación*.
+
+*Ajustes de comprobación › Programas y agentes de IA* fija lo que los programas pueden cambiar en los ajustes de comprobación: todo
+(lo predeterminado), solo propuestas para las comprobaciones de seguridad, un nivel de prestaciones requerido más bajo o una función de seguridad eliminada
+y los conjuntos de reglas, o solo propuestas. Cuando un programa baja ese nivel, los mensajes aceptados de esa función vuelven a contar. Un programa no
+puede cambiar este ajuste. Cada cambio de un programa queda registrado con la fecha, el programa y el valor anterior; el panel
+*Revisiones* enumera los hechos desde la última liberación junto al botón que libera y muestra siempre el ajuste vigente. Se guarda en el
+proyecto; una versión anterior de OpenECraft que guarda el proyecto lo restablece al valor predeterminado.
+
+Antes de una liberación, una persona ve qué comprobaciones de seguridad están desactivadas o rebajadas en ese momento, con el número
+de sus mensajes, sea quien sea quien las cambió y cuando: en el panel *Revisiones*, en la pregunta que inicia la revisión siguiente
+y en la pregunta en un terminal. Una comprobación desactivada sigue así después de la liberación y se nombra de nuevo antes de la
+siguiente.
+
+El ajuste no abarca los datos con los que trabajan las comprobaciones de seguridad: la alimentación, los canales de una función de
+seguridad, los valores asignados declarados de un armario. Un programa siempre puede introducirlos; cada cambio queda registrado y
+se enumera con los demás. Los cambios de los datos de artículo (el poder de corte, por ejemplo) no se registran. Cuando el proyecto da más tarde otros veredictos o límites que al firmar un informe de inspección, el
+informe muestra la firma como *Desactualizado*.
+
+Antes de fusionar una rama, el panel *Ramas del proyecto* enumera las liberaciones y aprobaciones que trae, con sus nombres y fechas. No puede
+saber qué programa las escribió. Por MCP un agente tampoco sobrescribe otro proyecto existente, y repara una carpeta de proyecto solo con archivos tal como se guardaron por última vez: una copia anterior traería de vuelta lo que una persona cambió desde entonces. Un agente de IA con un shell puede ejecutar git o `merge_project_file` por sí mismo; el rechazo solo vale para MCP. Un esquema de comprobación cuyo archivo cambia otro programa se incorpora y queda registrado mientras
+el proyecto está abierto; uno cambiado mientras estaba cerrado se nombra en el panel *Revisiones*. Una biblioteca maestra que
+el proyecto sigue queda registrada del mismo modo.
+
+Una edición en el editor cuenta como de una persona, salvo que la haga un plugin o un script guardado. La pregunta en
+un terminal protege de descuidos y de agentes corrientes, no de alguien con un terminal propio. El programa tampoco puede saber
+quién maneja el ratón o cambió un archivo del proyecto fuera de él.
+
 ## Flujo de liberación
 
 Con aprobadores definidos (*Datos de proyecto › Revisiones… › Flujo de
@@ -117,7 +161,8 @@ Los **comentarios PDF** que un revisor ha hecho en una exportación PDF (Acrobat
 visor: notas, cuadros de texto, resaltados, formas, respuestas) se importan en la capa de
 comentarios (*Comentarios › Importar comentarios PDF…*, comando `import_pdf_comments`);
 los rectángulos y las líneas se convierten además en marcado redline, y los comentarios
-importados anteriormente se omiten.
+importados anteriormente se omiten. Un comentario va a la página en la que se hizo, también si solo se
+exportaron algunas páginas, o si desde entonces se movieron páginas.
 
 El nombre de los comentarios, respuestas, marcas, aprobaciones y revisiones nuevas, que
 también se compara con los aprobadores, es un nombre que el servidor de proyectos conoce
@@ -176,7 +221,12 @@ que se fusione la rama; ambos rechazan cualquier otro cambio e indican el motivo
 - **Las listas junto a las páginas** marcan lo mismo con 🔒 y el motivo: un dispositivo, un cable o una fila de *Editar en tabla* de
   los que algo está retenido, con los comandos y celdas que se rechazarían desactivados, y en una rama o con derechos sobre una
   sección, los artículos del proyecto y el diseño del armario en su conjunto. *Rellenar* y *Reemplazar* en la tabla y un
-  reemplazo de símbolos en todo el proyecto omiten lo retenido y dicen antes cuántos y por qué.
+  reemplazo de símbolos en todo el proyecto omiten lo retenido y dicen antes cuántos y por qué;
+  lo mismo un archivo CSV o Excel leído en una tabla, *Copiar en el proyecto y editar las N colocaciones* y una actualización de
+  cajas de macro.
+- **Regletas de bornes, Conectores, PLC y No colocados** desactivan, con el motivo, lo que se rechazaría: los puentes y ajustes de
+  una regleta, un borne o un pin que no se puede mover, una tarjeta, su byte inicial y sus puntos. Los potenciales, el hardware
+  PLC y los símbolos del proyecto son de solo lectura en su conjunto en una rama y con derechos sobre una sección.
 - **Los cambios del proyecto desde entonces** llegan a la rama con *Tomar los cambios del proyecto*: lo de fuera de la sección se toma
   tal como está, lo de dentro se fusiona. La rama conserva sus objetos y los que creó. Lo que el proyecto añadió entretanto a la
   sección queda de solo lectura en la rama, porque el proyecto no lo retiene, y los objetos nuevos siguen el filtro tal como lo

@@ -140,6 +140,7 @@ Connector	Stikforbinder
 Contact image	Kontaktspejl
 Contact voltage UB (V)	Berøringsspænding UB (V)
 Contactor	Kontaktor
+Contacts	Kontakter
 Contacts bounce when they close	Kontakterne preller, når de slutter
 Content	Indhold
 Control	Styring
@@ -176,6 +177,7 @@ Date	Dato
 Daylight factor	Dagslysfaktor
 Default	Standard
 Default value	Standardværdi
+Definition	Definition
 Degree of protection	Kapslingsklasse
 Delete	Slet
 Density	Densitet
@@ -221,6 +223,7 @@ Drive	Drev
 Drives	Drev
 EMC clearance	EMC-afstand
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal og andre navne er varemærker tilhørende deres ejere. OpenECraft er et uafhængigt projekt.
+ERP number	ERP-nummer
 Earth electrode resistance RA (Ω)	Jordelektrodemodstand RA (Ω)
 Edit	Rediger
 Editor	Redaktør
@@ -408,6 +411,7 @@ Machine	Maskine
 Macro	Makro
 Macro name	Makronavn
 Macro of the library (default: its only macro)	Bibliotekets makro (standard: dets eneste makro)
+Macros	Makroer
 Main	Hoved
 Main earthing busbar (device) it is connected to; empty: none	Hovedjordskinne (apparat), som den er tilsluttet; tom: ingen
 Main earthing terminal	Hovedjordskinne
@@ -532,10 +536,12 @@ Not a macro file: {}	Ikke en makrofil: {}
 Not a settings file: {}	Ikke en indstillingsfil: {}
 Not a symbol id: {}	Ikke et symbol-id: {}
 Not a title block file: {}	Ikke en tegningshovedfil: {}
+Not a valid part: {}	Ikke en gyldig artikel: {}
 Not a valid rule set file: {}	Ikke en gyldig regelsætfil: {}
 Not applicable	Ikke relevant
 Not in the schematic	Ikke i diagrammet
 Not passed	Ikke godkendt
+Not placed	Ikke placeret
 Not rated	Ikke vurderet
 Not signed	Ikke underskrevet
 Not tested	Ikke afprøvet
@@ -553,6 +559,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
+Open link	Åbn link
 Open the dialogs again that were open at exit in the reopened project	Åbn de dialogbokse, der var åbne ved afslutning, igen i det genåbnede projekt
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft leveres uden garanti. Dets beregninger og kontroller understøtter projekteringen; en kvalificeret person skal kontrollere resultaterne mod de gældende standarder og forskrifter.
@@ -572,6 +579,7 @@ Overview	Oversigt
 Own item of the visual inspection	Eget punkt i den visuelle kontrol
 PCT loop	PCT-sløjfe
 PCT loop overview	Oversigt over PCT-sløjfer
+PDM number	PDM-nummer
 PELV	PELV
 PL	PL
 PLC	PLC
@@ -897,9 +905,11 @@ The long side of the modules along the rows	Modulernes lange side langs rækkern
 The macro needs a name	Makroen skal have et navn
 The month is 1 to 12 and the day one of that month	Måneden er 1 til 12, og dagen en dag i denne måned
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Den samlede bredde og højde målsat (dybden i en visning ovenfra; ikke i en isometrisk visning)
+The part number must not be empty	Artikelnummeret må ikke være tomt
 The plugin Project management is switched off	Pluginet Projektstyring er slået fra
 The plugin Sheets is switched off	Pluginet Ark er slået fra
 The plugin of the lighting calculation is switched off	Plugin'et til belysningsberegningen er slået fra
+The price refers to this many units	Prisen gælder for dette antal enheder
 The project changed: the simulation starts at rest again	Projektet er ændret: simuleringen starter i hvile igen
 The project has no circuits fed from the mains	Projektet har ingen kredse forsynet fra nettet
 The project has no collected file {}	Projektet har ingen indsamlet fil {}
@@ -912,6 +922,7 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	De krævede værdier nås ikke
 The required values are reached	De krævede værdier nås
 The sign-in was cancelled	Login blev annulleret
+The symbol is placed in the project	Symbolet bruges i projektet
 The template has no parameter {}	Skabelonen har ingen parameter {}
 There is a connection symbol at this point already	Der er allerede et forbindelsessymbol i dette punkt
 Thermal	Termik
@@ -1066,4 +1077,5 @@ yes	ja
 {}, together with the wire to {}	{}, sammen med lederen til {}
 {}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} står ikke på gulvet, vælg en gulvstående artikel
+{}: {} is too large	{}: {} er for stort
 ➕ Add accessory	➕ Tilføj tilbehør

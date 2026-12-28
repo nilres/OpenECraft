@@ -3,12 +3,14 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
+use openecraft_core::issue::Issue;
 use openecraft_core::model::Project;
 use openecraft_core::parts::{self, Part, PartFilter, PartsDb};
 use openecraft_core::store::parts_index::Narrowing;
 use egui::{vec2, RichText};
 use openecraft_ui::client::{FileUse, Reply, ServerClient};
 use openecraft_ui::part_editor::{self as pe, EditorState, ModelKind, PartTab};
+use openecraft_ui::links;
 use openecraft_ui::portal::{self, Browser, BrowserEvent};
 use openecraft_ui::ui_kit::{card, toolbar};
 
@@ -61,6 +63,19 @@ fn listed<'a>(source: Source, db: &'a PartsDb, prj: &'a Project) -> &'a [Part] {
         Source::Database => db.summaries(),
         Source::Project => &prj.parts,
     }
+}
+
+/// The open messages of the project check about its parts, by part number.
+pub fn part_marks(issues: &[Issue]) -> pe::PartMarks {
+    let mut marks = pe::PartMarks::new();
+    for i in issues.iter().filter(|i| !i.accepted) {
+        for number in &i.parts {
+            let mark = marks.entry(number.clone()).or_insert((i.severity, Vec::new()));
+            mark.0 = mark.0.min(i.severity);
+            mark.1.push(i.message());
+        }
+    }
+    marks
 }
 
 /// Adds `part` to the parts of `source`.
@@ -200,6 +215,8 @@ pub struct PartsUi {
     pub kept: Option<String>,
     /// The parts database is kept in a parts folder: a reset starts a new one and keeps it.
     pub in_folder: bool,
+    /// What the project check found about the parts of the project ([`part_marks`]).
+    pub marks: pe::PartMarks,
 }
 
 impl Default for PartsUi {
@@ -227,6 +244,7 @@ impl Default for PartsUi {
             no_project: false,
             kept: None,
             in_folder: false,
+            marks: Default::default(),
         }
     }
 }
@@ -315,7 +333,7 @@ impl PartsUi {
             ui.add_space(4.0);
             // Results are dragged from here onto a schematic page (imported on the drop).
             self.portal.drag_parts = true;
-            if let Some(BrowserEvent::ApplyUpdates) = portal::browser(ui, &mut self.portal, &mut self.server, db.summaries()) {
+            if let Some(BrowserEvent::ApplyUpdates) = links::without_project(ctx, || portal::browser(ui, &mut self.portal, &mut self.server, db.summaries())) {
                 if let Some(updates) = &self.portal.updates {
                     let given = self.portal.remote.iter().map(|p| p.number.clone()).collect();
                     let bases: Vec<Part> = self.portal.remote.iter().filter(|p| db.has_variants(&p.number)).filter_map(|p| db.get(&p.number).cloned()).collect();
@@ -544,7 +562,9 @@ impl PartsUi {
                     });
                     egui::ScrollArea::vertical().id_salt("ptree").auto_shrink([false, false]).show(ui, |ui| {
                         // Parts are dragged from here onto a schematic page.
-                        pe::part_tree_checked(ui, "mgr", &shown, &self.filter, &categories(), &mut self.selected, true, Some(&mut self.checked_parts));
+                        let none = pe::PartMarks::new();
+                        let marks = if source == Source::Project { &self.marks } else { &none };
+                        pe::part_tree_checked(ui, "mgr", &shown, &self.filter, &categories(), &mut self.selected, true, Some(&mut self.checked_parts), marks);
                     });
                 });
             });
@@ -565,7 +585,9 @@ impl PartsUi {
                                 ui.colored_label(crate::style::lock(), format!("🔒 {why}"));
                             }
                             self.editor.read_only = why.is_some();
-                            if let Some(kind) = pe::part_editor(ui, part, &mut self.editor, &numbers, duplicate) {
+                            let ctx = ui.ctx().clone();
+                            let mut editor = || pe::part_editor(ui, part, &mut self.editor, &numbers, duplicate);
+                            if let Some(kind) = if source == Source::Database { links::without_project(&ctx, editor) } else { editor() } {
                                 self.model_target = Some((source, part.number.clone()));
                                 actions.push(PartsAction::ImportModel(kind));
                             }
@@ -862,7 +884,12 @@ impl PartsUi {
                                 if replace.is_none() {
                                     offered_accessories(ui, prj, db, &tag, p, &mut self.sel_accessories.1);
                                 }
-                                pe::part_summary(ui, p);
+                                // Of the project where the database has none of the number.
+                                if db.get(&p.number).is_none() {
+                                    pe::part_summary(ui, p);
+                                } else {
+                                    links::without_project(ctx, || pe::part_summary(ui, p));
+                                }
                             }
                             None => {
                                 ui.weak(match &replace {

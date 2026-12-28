@@ -480,16 +480,16 @@ fn dashed_and_coloured_lines_keep_their_style() {
     assert!((r.scale - 4.0 / 1.27).abs() < 1e-4);
     let prims = &r.symbols[0].prims;
     assert!(prims.iter().any(|x| matches!(x, Prim::Poly { pts, closed: true, .. } if pts.len() == 4)));
-    assert!(prims.iter().any(|x| matches!(x, Prim::Line { a, b, dashed: true, .. } if a.y == 0.0 && b.y == 0.0)), "{prims:?}");
-    assert!(prims.iter().any(|x| matches!(x, Prim::Path { pts, color: Some([255, 0, 0]), dashed: false, .. } if pts.len() == 2 && pts[0].x == 0.0)), "{prims:?}");
+    assert!(prims.iter().any(|x| matches!(x, Prim::Line { a, b, dashed: openecraft_core::symbols::Dash::Dashed, .. } if a.y == 0.0 && b.y == 0.0)), "{prims:?}");
+    assert!(prims.iter().any(|x| matches!(x, Prim::Path { pts, color: Some([255, 0, 0]), dashed: openecraft_core::symbols::Dash::Solid, .. } if pts.len() == 2 && pts[0].x == 0.0)), "{prims:?}");
     // KiCad's default colour has no opacity: the line takes the colour of the symbol.
-    assert!(prims.iter().any(|x| matches!(x, Prim::Line { a, dashed: false, .. } if a.x < 0.0 && a.y > 0.0)), "{prims:?}");
+    assert!(prims.iter().any(|x| matches!(x, Prim::Line { a, dashed: openecraft_core::symbols::Dash::Solid, .. } if a.x < 0.0 && a.y > 0.0)), "{prims:?}");
     // Written for KiCad, they come back the same.
     let mut prj = Project::default();
     crate::symlib::merge(&mut prj.symbols, crate::symlib::SymbolLibrary { symbols: r.symbols.clone() });
     let def = prj.symbol(&r.symbols[0].key).unwrap();
     let back = sym::import(&sym::export(&[&*def]), "Test").unwrap();
-    let dashed = |prims: &[Prim]| prims.iter().filter(|x| matches!(x, Prim::Line { dashed: true, .. } | Prim::Path { dashed: true, .. })).count();
+    let dashed = |prims: &[Prim]| prims.iter().filter(|x| matches!(x, Prim::Line { dashed: openecraft_core::symbols::Dash::Dashed, .. } | Prim::Path { dashed: openecraft_core::symbols::Dash::Dashed, .. })).count();
     let red = |prims: &[Prim]| prims.iter().filter(|x| matches!(x, Prim::Path { color: Some([255, 0, 0]), .. })).count();
     assert_eq!((dashed(&back[0].prims), red(&back[0].prims)), (1, 1));
 }
@@ -500,18 +500,21 @@ fn line_styles_the_symbols_do_not_have_are_problems() {
       (symbol "S" (property "Reference" "S" (at 0 0 0))
         (symbol "S_0_1"
           (polyline (pts (xy 0 0) (xy 2.54 0)) (stroke (width 0) (type dot)) (fill (type none)))
+          (polyline (pts (xy 0 1.27) (xy 2.54 1.27)) (stroke (width 0) (type wavy)) (fill (type none)))
           (circle (center 0 0) (radius 1.27) (stroke (width 0) (type dash_dot) (color 0 0 255 1)) (fill (type color) (color 0 255 0 1)))
           (text "T" (at 0 2.54 0) (effects (font (size 1.27 1.27) (color 0 128 0 1)))))
         (symbol "S_1_1" (pin passive line (at 0 -3.81 90) (length 1.27) (name "~") (number "1")))))"#;
     let r = sym::read(lib, "").unwrap();
     let key = &r.symbols[0].key;
     let lost = &r.lost[key];
-    assert_eq!(lost.len(), 3, "{lost:?}");
-    assert!(lost.iter().any(|x| x.contains("dot")) && lost.iter().any(|x| x.contains("dash_dot")), "{lost:?}");
+    assert_eq!(lost.len(), 2, "{lost:?}");
+    assert!(lost.iter().any(|x| x.contains("wavy")), "{lost:?}");
     let prims = &r.symbols[0].prims;
-    // Drawn dashed all the same; a dashed circle is a closed path.
-    assert!(prims.iter().any(|x| matches!(x, Prim::Line { dashed: true, .. })), "{prims:?}");
-    assert!(prims.iter().any(|x| matches!(x, Prim::Path { closed: true, fill: true, dashed: true, color: Some([0, 0, 255]), pts, .. } if pts.len() == 32)), "{prims:?}");
+    // Drawn dashed all the same.
+    let lines: Vec<_> = prims.iter().filter_map(|x| if let Prim::Line { dashed, .. } = x { Some(*dashed) } else { None }).collect();
+    assert!(lines.starts_with(&[openecraft_core::symbols::Dash::Dotted, openecraft_core::symbols::Dash::Dashed]), "{prims:?}");
+    // A circle with gaps is a closed path.
+    assert!(prims.iter().any(|x| matches!(x, Prim::Path { closed: true, fill: true, dashed: openecraft_core::symbols::Dash::DashDot, color: Some([0, 0, 255]), pts, .. } if pts.len() == 32)), "{prims:?}");
     assert!(prims.iter().any(|x| matches!(x, Prim::Text { color: Some([0, 128, 0]), .. })), "{prims:?}");
 }
 

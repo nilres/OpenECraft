@@ -14,14 +14,30 @@ impl App {
         true
     }
 
+    /// Gives the count of the findings of weakened safety checks a thread, where there are threads.
+    pub(super) fn count_weak_checks(&mut self, ctx: &egui::Context) {
+        if self.revisions_ui.weak.runner.is_none() && openecraft_ui::io::threads() {
+            self.revisions_ui.weak.runner = Some(crate::jobs::runner(ctx));
+        }
+    }
+
     pub(super) fn released_window(&mut self, ctx: &egui::Context) {
         let Some(mut prompt) = self.released.take() else { return };
         let (window, esc) = self.dialogs.window(ctx, tr("Released pages"), "released_pages", None);
         let name = openecraft_core::revision::next_for_change(&self.session.prj);
+        self.count_weak_checks(ctx);
+        let mut notice: Vec<String> = self.revisions_ui.weak.of(&self.session).iter().map(openecraft_core::signoff::Weak::text).collect();
+        notice.extend(openecraft_core::signoff::changes_shown(&self.session.prj));
         let (mut open, mut start, mut cancel) = (!esc, false, false);
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.label(tr_fmt!("This change would edit the released pages {}.", prompt.refusal.names.join(", ")));
             ui.label(tr_fmt!("Revision {} keeps what these pages look like now, unlocks them and takes the change. Release it again when you are done.", name));
+            // Without a release yet the answer makes one: the state of the safety checks is seen here as in the Revisions pane.
+            egui::ScrollArea::vertical().max_height(160.0).show(ui, |ui| {
+                for line in &notice {
+                    ui.colored_label(crate::style::error(), line);
+                }
+            });
             if let Some(error) = &prompt.error {
                 ui.colored_label(crate::style::error(), error);
             }

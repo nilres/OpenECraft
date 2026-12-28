@@ -123,6 +123,7 @@ impl Default for UserSymbol {
             category: None,
             function_kind: None,
             latching: false,
+            retired: false,
         }
     }
 }
@@ -210,8 +211,8 @@ fn hash_stroke(color: Option<[u8; 3]>, width: f32, h: &mut impl Hasher) {
 }
 
 /// What a shape has beyond its first properties, hashed only where it is set, as in [`hash_stroke`].
-fn hash_paint(width: f32, dashed: bool, paint: symbols::Paint, h: &mut impl Hasher) {
-    if width != 0.0 || dashed || !paint.is_plain() {
+fn hash_paint(width: f32, dashed: symbols::Dash, paint: symbols::Paint, h: &mut impl Hasher) {
+    if width != 0.0 || !dashed.is_solid() || !paint.is_plain() {
         ("paint", width.to_bits(), dashed, paint.fill_color, paint.no_stroke).hash(h);
     }
 }
@@ -254,7 +255,7 @@ fn hash_prim(prim: &Prim, h: &mut impl Hasher) {
         Prim::Path {pts,closed,fill,color,width,dashed,paint} => {
             for point in pts {hash_point(*point,h);}
             (closed,fill,color,width.to_bits(),dashed).hash(h);
-            hash_paint(0.0, false, *paint, h);
+            hash_paint(0.0, symbols::Dash::Solid, *paint, h);
         }
         Prim::Text { pos, text, size, anchor, angle, color, width_factor } => {
             color.hash(h);
@@ -449,6 +450,11 @@ pub fn project_symbol<'a>(prj: &'a Project, key: &str) -> Option<&'a UserSymbol>
     let table = prj.symbol_table();
     let (standard, _) = table.standards.as_deref()?.own_standard(key, false)?;
     prj.standards.libraries.get(standard)?.symbol.iter().find(|u| u.key == key)
+}
+
+/// The keys of the symbols of `prj` that are no longer offered for new placements ([`UserSymbol::retired`]).
+pub fn retired_keys(prj: &Project) -> HashSet<&str> {
+    prj.own_symbols().into_iter().filter(|u| u.retired).map(|u| u.key.as_str()).collect()
 }
 
 /// The symbol a placed key names as its library has it, with its inputs and conditions: one of
@@ -870,6 +876,7 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
         category: None,
         function_kind: None,
         latching: false,
+        retired: false,
     }
 }
 
@@ -1367,6 +1374,7 @@ pub fn shipped_symbol(prj: &Project, key: &str, shipped_key: Option<&str>, stand
     // A shipped symbol has its number in `item_schemes/symbols.tsv`.
     symbol.number.clear();
     symbol.based_on.clear();
+    symbol.retired = false;
     Ok(symbol)
 }
 

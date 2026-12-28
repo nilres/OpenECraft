@@ -337,7 +337,7 @@ pub(super) fn followed(hands: &BTreeMap<String, Hand>, key: &str) -> bool {
 /// The wires that follow another one along the same leaf of a door run beside it there, from
 /// and to where their joints say, each on a lane of its own (`wired`: the wiring of `conns`,
 /// [`panel::wire_connections`]).
-pub fn follow_doors(prj: &Project, conns: &[Connection], wired: &mut panel::Wired) {
+pub fn follow_doors(prj: &Project, conns: &[Connection], cables: &panel::crossings::CableClasses, wired: &mut panel::Wired) {
     let layout = &prj.layout;
     if !layout.follows() {
         return;
@@ -361,7 +361,7 @@ pub fn follow_doors(prj: &Project, conns: &[Connection], wired: &mut panel::Wire
         });
         let control = beside_on_door(layout, &mine, &DoorLine::of_wire(&wired.routed[l]), h, &lanes);
         if let Some(control) = control.or_else(|| h.own_on_door(&hands[&keys[i]])) {
-            let panel::Wired { mut routed, mut ends, .. } = panel::wire_led(prj, &conns[wired.routed_at[i]], &control);
+            let panel::Wired { mut routed, mut ends, .. } = panel::wire_led(prj, &conns[wired.routed_at[i]], &control, cables);
             if let (Some(w), Some(e)) = (routed.pop(), ends.pop()) {
                 (wired.routed[i], wired.ends[i]) = (w, e);
             }
@@ -684,8 +684,9 @@ fn over_to(e: &Enclosure, q: V3, to: V3) -> (f32, Vec<V3>) {
 
 /// The virtual wiring ([`panel::virtual_wiring`]) with the wires that follow another one.
 pub fn wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, Vec<OpenWire>) {
-    let mut wired = panel::wire_connections(prj, conns);
-    follow_doors(prj, conns, &mut wired);
+    let cables = panel::crossings::CableClasses::of(prj, conns);
+    let mut wired = panel::wire_connections_of(prj, conns, &cables);
+    follow_doors(prj, conns, &cables, &mut wired);
     let panel::Wired { mut routed, ends, open, .. } = wired;
     panel::reroute_overfull(prj, &mut routed, &ends);
     follow_ducts(prj, &mut routed, &ends);

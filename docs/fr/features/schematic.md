@@ -60,6 +60,36 @@ points. Commandes : `add_device_box`, `update_device_box`,
 `add_device_connections` (plusieurs à une distance donnée, désignations données ou
 numérotées à la suite), `update_device_connection`, `list_device_boxes`.
 
+Une boîte n'est pas forcément un rectangle : *Insertion › Boîte d'appareil à coins* dessine son
+contour coin par coin (double-clic, Entrée ou clic droit l'achève), sur la grille. Les points sur
+chacun de ses bords lui appartiennent et partent du bord, ce qui se trouve dans un renfoncement
+du contour est hors de la boîte, et les liaisons peuvent passer par le renfoncement. Une boîte
+sélectionnée a une poignée à chaque coin : les points des deux bords qui bougent vont à la place
+libre de la grille la plus proche sur ceux-ci, leurs fils suivent. Un point dont le bord n'a pas
+de telle place, ou un contour avec d'autres coins, laisse le point où il était : il garde son
+appareil et en montre le repère. Un contour qui se croise lui-même ou n'entoure aucune surface est
+refusé. Tourner une boîte tourne son contour, la mettre en miroir le laisse tel quel, comme pour
+une boîte rectangulaire. La ligne de commande et MCP prennent les coins comme `outline` de
+`add_device_box` et `update_device_box`.
+
+Un point de connexion peut être saisi avec son appareil : `-A1:L` dans son champ
+*Appartient à l'appareil*, ou
+comme désignation de `add_device_connections` et `update_device_connection`, l'affecte à
+l'appareil `-A1` avec la désignation `L`. Le premier deux-points termine le repère, sauf s'il
+existe un appareil dont le repère contient un deux-points. Un texte sans repère d'appareil devant
+le deux-points (`+24V:1`) reste une désignation.
+
+*Textes à l'échelle de la page* dans les propriétés d'une boîte (`scale_texts`) dessine son
+repère, son texte de fonction et ses autres textes à l'échelle de la page sur les pages de
+schéma : à 1 : 2 deux fois plus petits. Sur les autres pages, et pour les boîtes des projets plus
+anciens, ils gardent leur taille. La vérification de lisibilité mesure les textes tels qu'ils
+sont dessinés et signale ceux qui deviennent trop petits.
+
+Une boîte dans une autre est un appareil à part entière. *Imbriqué dans -A1* dans ses propriétés
+(`nested`) place le repère de la plus petite boîte qui l'entoure devant le sien, `-X1` devient
+`-A1-X1`, et le retire à nouveau ; l'appareil est renommé partout, avec les appareils qui y sont
+imbriqués. Renommer ou déplacer ensuite la boîte extérieure laisse le repère intérieur tel quel.
+
 Une boîte peut aussi prolonger un appareil placé ailleurs : donnez-lui le repère de
 l'appareil et choisissez son *Rôle* dans les propriétés (`role` de `add_device_box` et
 `update_device_box`). Une *Extension* ajoute des points de connexion à l'appareil, pour
@@ -466,7 +496,10 @@ bornier), alignement à gauche / centré / à droite, un ancrage vertical, retou
 à une largeur fixée, un facteur de largeur des lettres (0,8 : écriture étroite ; dessinée
 ainsi à l'écran et dans les exports SVG, PDF et DXF / DWG), gras / italique / souligné,
 une bordure et un arrière-plan opaque, et un hyperlien
-(Ctrl + clic l'ouvre ; cliquable dans l'export PDF et SVG). Un double-clic sur un texte
+(Ctrl + clic l'ouvre ; cliquable dans l'export PDF et SVG). Un fichier nommé par
+un chemin n'est pas un lien qui s'ouvre ; *Données de projet › Maintenance du projet ›
+Rechercher les fichiers liés* reprend ces fichiers dans le projet, et le lien ouvre alors une
+copie du fichier (un type qui peut exécuter quelque chose est seulement enregistré). Un double-clic sur un texte
 libre le modifie sur la page : Entrée ou un clic à côté garde le texte (une étape
 d'annulation), Maj + Entrée coupe la ligne, Échap le laisse tel qu'il était. Les **textes spéciaux**
 montrent des propriétés du projet et de la page n'importe où sur une page : les
@@ -584,6 +617,20 @@ la souris, de fines lignes pointillées montrent les fils qu'elle tracerait ; l'
 peut contourner les symboles et les autres fils
 (A) ; les tronçons de fil colinéaires peuvent être réunis. Aussi sous forme de commandes
 `route` / `autoconnect`.
+
+Faire glisser avec un symbole au curseur place une rangée : des copies suivent le pointeur
+en travers ou le long de la page, à l'écartement de la largeur du symbole par pas de 8 mm
+(les bornes à 8 mm, comme les pôles d'un appareil), et au relâchement toutes sont placées et
+reliées en une seule étape d'annulation. Les bornes continuent la numérotation de leur
+bornier, les contacts celle de leur appareil, les appareils prennent le repère suivant. La
+rangée s'arrête au bord de la page ; Échap l'abandonne et garde l'outil. Un symbole n'est pas
+placé sur le point d'insertion d'un autre symbole, ni là où un point de connexion tomberait
+sur un autre de même direction : un message nomme le symbole présent, et rien de la rangée
+n'est placé. Des points de connexion qui se font face peuvent se toucher et relient leurs
+symboles. Une pompe, une vanne ou un autre symbole à deux ports placé sur un tuyau se tourne
+dans le sens de l'écoulement, d'une pompe ou d'une alimentation vers un orifice
+d'aspiration ; si la page n'indique pas l'écoulement, il se tourne seulement dans la ligne.
+Commande : `place_symbol` (`count`, `pitch`, `down`).
 
 ## Placement des propriétés
 
@@ -726,7 +773,7 @@ tracer une définition de câble), calques et le contrôle.
 L'onglet *Non placés* liste ce que les données du projet possèdent mais pas le schéma :
 les canaux des cartes API ayant une description d'appareil qui n'ont pas de symbole
 d'entrée / de sortie (avec leur adresse), les fonctions des articles affectés qu'aucun
-symbole n'utilise (bobines, contacts avec leurs désignations), et les potentiels définis
+symbole n'utilise (bobines, contacts avec leurs désignations), les broches définies des connecteurs sans symbole, et les potentiels définis
 dans le projet qu'aucun point de connexion de potentiel ne porte encore ; faites-en
 glisser un dans la page (ou cliquez dessus, puis dans la page) pour le placer avec
 repère, adresse et désignations. Commande :
@@ -762,6 +809,18 @@ par langue – les textes du projet à partir du dictionnaire, les rapports et l
 cartouches dans cette langue (anglais, allemand, français, espagnol ; les autres langues
 reçoivent des titres de rapport en anglais).
 
+**Les langues d'affichage** montrent un projet en plusieurs langues à la fois : choisissez-les dans *Données de projet ›
+Langues du projet…*, dans l'ordre des pages (ligne de commande : `set_project_languages` avec `display`).
+Les textes de fonction, les textes libres, les descriptions de page et de projet, les champs du cartouche et les titres
+des rapports sont alors dans la première langue, les autres en dessous, ou sur une ligne avec un séparateur. Un texte
+sans traduction s'affiche dans la langue source, des textes égaux une seule fois ; les repères d'appareils et les autres
+désignations restent tels quels. Un champ du cartouche garde sa place : ses langues sont écrites plus petit autour de la
+ligne d'origine. Un texte libre ou une propriété placée peut n'afficher qu'une langue (*Langues* dans ses propriétés) :
+une du projet, la langue de l'interface ou la langue d'affichage 1 à 5, qui suit l'ordre choisi. Un export dans une
+langue omet les autres, sauf dans les textes limités à une autre langue et sur les pages de rapport figées, qui gardent
+ce qu'elles montrent. Les mots qu'un rapport écrit dans ses lignes (types, états) restent dans la langue de l'interface,
+dans un export dans la langue de celui-ci. Sans langue d'affichage, les pages montrent la langue source comme avant.
+
 Une entrée couvre tous les textes qui ne diffèrent que par leurs nombres : dans la ligne
 source et sa traduction, `%0` à `%99` représentent chacun une suite de chiffres. `Motor %0`
 traduit « Motor 1 » et « Motor 40 », et « 1.3kw » est `%0.%1kw`, un nombre décimal en étant
@@ -777,6 +836,14 @@ Les noms de produits, références et autres textes qui restent tels quels vont 
 dictionnaire et *Ne pas traduire*) ; `OEC-%0` représente chaque numéro d'une série. Un texte
 de la liste reste inchangé dans chaque langue, même si le dictionnaire en a une traduction,
 n'est pas signalé comme manquant et n'est pas envoyé à une traduction automatique.
+
+Une partie du projet se traduit par ses pages (ou une section de travail) dans la même fenêtre :
+*Aperçu de la traduction* cherche les textes ouverts dans le dictionnaire système, demande le
+reste au traducteur d'un plugin et montre le résultat ; *Appliquer* le reprend en une étape
+d'annulation. Un texte utilisé aussi sur d'autres pages y est traduit également, et l'aperçu le
+dit. Pour un traducteur externe, les mots manquants de ces pages sortent en CSV ou Excel avec une
+colonne par langue, et *Importer la liste…* montre ce que la liste remplie changerait. La
+corbeille à côté d'une langue cible la retire avec toutes ses traductions.
 
 ## Modèles de projet
 

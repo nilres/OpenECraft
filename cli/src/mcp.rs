@@ -516,6 +516,9 @@ fn answer_messages(session: &mut Session, heard: &std::sync::mpsc::Receiver<Hear
 /// Answer to one message; `None` for notifications and responses.
 pub fn handle(session: &mut Session, msg: &Value) -> Option<Value> {
     let offer = offer_of(session);
+    if let Some(name) = mcp::client_name(msg) {
+        session.agent = Some(name);
+    }
     log::trace!("{}", mcp::method(msg).unwrap_or("response"));
     mcp::handle(&mut Cli(session), &offer, msg)
 }

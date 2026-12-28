@@ -28,7 +28,7 @@ fn export_library(s: &mut Session, a: &Args) -> Result<Value, String> {
     let content = openecraft_core::props::library_for_export(s.project()?).to_json();
     match a.str("path") {
         Some(path) => {
-            std::fs::write(path, &content).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
+            super::write_output(path, &content)?;
             Ok(json!({ "path": path, "bytes": content.len() }))
         }
         None => serde_json::from_str(&content).map_err(|e| e.to_string()),

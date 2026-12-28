@@ -15,6 +15,7 @@ A page type key is lower case letters, digits and _: {}	페이지 유형 키는 
 A page type that connects automatically must be analysed	자동으로 연결하는 페이지 유형은 분석되어야 합니다
 A pipe run keeps its corners: remove it and add it anew	배관 경로의 모서리는 변경할 수 없습니다: 제거한 후 다시 추가하십시오
 A report definition named {} exists already	{}라는 이름의 보고서 정의가 이미 있습니다
+A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	배선 경로 규칙에는 통과하거나 피할 케이블 덕트, 배선 경로 또는 도어 통과부가 필요합니다
 A segment cannot be moved below itself	세그먼트를 자기 자신 아래로 이동할 수 없습니다
 A segment needs two different nodes	구간에는 서로 다른 두 노드가 필요합니다
 A standard cannot hold {} yet: only {}	표준에는 아직 {}을(를) 넣을 수 없습니다: {}만 가능
@@ -74,6 +75,7 @@ Also properties without a value	값이 없는 속성도 포함
 Also remove entries the project no longer uses	프로젝트에서 더 이상 사용하지 않는 항목도 제거
 Also renumber terminal strips, plugs and PLC cards	단자대, 플러그 및 PLC 카드의 번호도 다시 매기기
 Also renumber wires with a fixed number	고정 번호가 있는 전선도 번호 다시 지정
+Also send every item the master library does not have	마스터 라이브러리에 없는 모든 항목도 보내기
 Also the items of layers that are not printed	인쇄되지 않는 레이어의 항목도
 Also what inactive project options switch off; these hits name their option	비활성 프로젝트 옵션이 끈 내용도 포함합니다. 이러한 결과에는 해당 옵션이 표시됩니다
 Altitude of the site in m	설치 장소의 고도(m)
@@ -525,6 +527,8 @@ Identifier, e.g. A1 or CAB1	식별자(예: A1 또는 CAB1)
 Ids of interruption points	중단점 ID
 Ids of page items	페이지 항목의 ID
 Ids of symbols and connection symbols (default: all symbols of the page)	기호와 연결 기호의 id (기본: 페이지의 모든 기호)
+Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	순서대로 통과할 케이블 덕트와 배선 경로, 그리고 사용할 도어 통과부의 ID(쉼표로 구분)
+Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	피할 케이블 덕트, 배선 경로 및 도어 통과부의 ID(쉼표로 구분)
 Ids of the kept content (default: all of it)	보관된 내용의 id(기본값: 전체)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	필드가 도달해야 하는 작업면의 조도(lx); 없으면: 방이 요구하는 값
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	한 해 주광 시간의 절반이 도달하는 바깥 조도(lx); 0: 알 수 없음
@@ -686,7 +690,7 @@ Lists the simulation scenarios of the project with their steps	프로젝트의 �
 Lists the source and target languages of the project texts with the number of untranslated lines	미번역 줄 수와 함께 프로젝트 텍스트의 원본 언어와 대상 언어를 나열합니다
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	구조 관리를 나열합니다: 페이지의 측면, 정의된 식별자와 사용된 식별자, 작업 영역
 Lists the subprojects taken out of the project, or the project it was taken from	프로젝트에서 반출된 하위 프로젝트 또는 이 프로젝트를 반출한 원본 프로젝트를 나열합니다
-Lists the symbols that can be placed, with their connection points relative to the insertion point	삽입점을 기준으로 한 연결 지점과 함께 배치 가능한 심볼을 나열합니다
+Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	삽입점을 기준으로 한 연결 지점과 함께 배치 가능한 심볼을 나열합니다. 사용 중지된 심볼은 검색어가 해당 키 또는 이름일 때만 나열합니다
 Lists the terminal strips with their number of terminals and length on the rail	단자대를 단자 수 및 레일 위 길이와 함께 나열합니다
 Lists the terminations chosen for wire ends and the kinds there are	전선 끝단에 선택한 마감 방식과 사용 가능한 종류를 나열합니다
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	표제란(기본 제공 및 프로젝트 자체)을 요소, 프로젝트 기본값, 자리 표시자와 함께 나열합니다
@@ -816,6 +820,7 @@ Name of the work area	작업 영역 이름
 Name or id; the tag for places	이름 또는 ID, 배치의 경우 태그
 Name placed by hand: X offset from the insertion point in mm	수동으로 배치된 이름: 삽입점으로부터의 X 오프셋(mm)
 Name placed by hand: Y offset from the insertion point in mm	수동으로 배치된 이름: 삽입점으로부터의 Y 오프셋(mm)
+Name the folder to send to: the project has no master library (set_library_master)	보낼 폴더를 지정하세요: 프로젝트에 마스터 라이브러리가 없습니다 (set_library_master)
 Name, e.g. light blue	이름, 예: 하늘색
 Name, e.g. the location +M1	이름(예: 위치 +M1)
 Name, parameters, formulas and page conditions of a project template	프로젝트 템플릿의 이름, 매개 변수, 수식 및 페이지 조건
@@ -837,6 +842,7 @@ No air-termination rod {} on building {}	건물 {1}에 피뢰침 {0}이(가) 없
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	{}(이)라는 기본 제공 검사가 없습니다: 이 설정은 같은 이름의 플러그인 검사에 적용됩니다(list_checks)
 No built-in page type {}	기본 제공 페이지 유형 {}이(가) 없습니다
 No bus system {}	버스 시스템 {} 없음
+No cable duct, routing path or door crossing {}	케이블 덕트, 배선 경로 또는 도어 통과부 {} 없음
 No comparison scheme {}	비교 스키마 {}이(가) 없습니다
 No connection class {}	연결 클래스 {} 없음
 No connection point {} on this page	이 페이지에 연결 지점 {}이(가) 없습니다
@@ -929,6 +935,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	이 라이브러리 항목 종류에만 해당 (예: plot_frame): general만 쓰면 General만, 빈 순서는 프로젝트 목록으로 되돌립니다
 Only lines without a translation into this language	이 언어로 번역되지 않은 줄만
 Only list the new tags, change nothing	새 태그만 나열하고 아무것도 변경하지 않음
+Only list what would be sent (default true); false sends it	보낼 내용만 나열 (기본값 true); false이면 보냅니다
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	연결 지점 쌍은 계측기, 일반 기능, 전위를 이어받는 기능만 선언할 수 있습니다
 Only schematic, overview and graphics pages keep a grid size	회로도, 개요 및 그래픽 페이지만 그리드 크기를 유지합니다
 Only shows the package, no job is recorded	패키지만 표시하고 작업은 기록하지 않음
@@ -942,6 +949,7 @@ Only the pages of this work area (list_structure)	이 작업 영역의 페이지
 Only the settings that come from this level: default, company, workstation, user or project	이 수준에서 온 설정만: default, company, workstation, user 또는 project
 Only the symbols of this device or the cable definitions of this cable (its tag)	이 장치의 기호 또는 이 케이블의 케이블 정의만(태그)
 Only these identifying letters (separated by commas, e.g. K,Q)	이 식별 문자만(쉼표로 구분, 예: K,Q)
+Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	이 항목만, <kind>:<key> 형식으로 쉼표로 구분 (응답이 나열하는 이름). uncertain으로 표시된 항목은 여기에 지정한 경우에만 전송됩니다. 해당 상태가 마스터 라이브러리의 상태에서 만든 것임을 기록이 보여 주지 않으며, 전송하면 모든 사용자의 상태를 덮어씁니다
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	이 종류만(쉼표로 구분): page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	이 종류만(쉼표로 구분): page, function_text, text, description
 Only these objects (ids of page items)	이 개체만(페이지 항목의 ID)
@@ -1230,6 +1238,7 @@ Segments not to use, comma separated	사용하지 않을 구간(쉼표로 구분
 Segments of the scheme: {}	번호 체계의 세그먼트: {}
 Selective up to this short-circuit current in kA (0: not given)	이 단락 전류(kA)까지 선택 차단(0: 지정 안 됨)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	부품 번호별 제조업체 표에 따른 장치 쌍의 선택 차단 및 백업 보호. 항목을 추가, 대체 또는 제거합니다
+Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	프로젝트의 라이브러리 항목을 리비전과 함께 마스터 라이브러리(다른 프로젝트 폴더 또는 라이브러리 폴더)로 보내며, 실행 취소로 되돌릴 수 없습니다. dry_run이 false가 아니면 보낼 내용을 나열합니다. 프로젝트에서 더 최신인 항목을 보내고, 새 항목은 이름을 지정하거나 new를 사용할 때만 보냅니다. 마스터에서 더 최신이거나 양쪽에서 변경되었거나 한쪽에서 제거된 항목은 기록하지 않고 상태와 두 날짜와 함께 나열합니다 (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project). 먼저 동기화하세요 (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	기호, 텍스트, 그림, 도형을 같은 종류의 다른 항목 뒤로 보냅니다
 Separator: semicolon, comma or tab	구분 기호: semicolon, comma 또는 tab
 Sequences of commands kept in the project, each a command of its own	프로젝트에 저장된 명령 순서, 각각 하나의 명령
@@ -1472,6 +1481,7 @@ The plugin program failed: {}	플러그인 프로그램이 실패했습니다: {
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	방 평면도에서 중심선의 점(x, z, mm), 시작점부터 출구까지; 없으면: 방 중앙에서 도어까지
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	전위가 극을 통과합니다(1에서 2, 3에서 4, N에서 N'): 그 뒤의 전선은 색상과 단면적을 이어받습니다. 지정하지 않으면 기능 템플릿을 따릅니다
 The program as Structured Text	구조화 텍스트로 작성한 프로그램
+The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	보낼 프로젝트 폴더(또는 매니페스트) 또는 라이브러리 폴더; 기본값: 프로젝트의 마스터 라이브러리 (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	프로젝트에 검사 스키마 {}이(가) 없고 파일로도 읽을 수 없습니다: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	프로젝트에 문자 코드가 없습니다. 스키마를 선택하거나 클래스의 코드를 설정하십시오
 The project has no library item {} of the kind {}	프로젝트에 라이브러리 항목 {}(종류 {})이(가) 없습니다
@@ -1487,6 +1497,7 @@ The scheme names columns the report does not have: {}	스키마에 보고서에 
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	순서대로 된 세그먼트: 키 key(세그먼트 points는 항목의 연결점과 비교됨), 표시되는 이름 name(기본값: 해당 키의 제공된 세그먼트 이름), 새 번호의 간격 step(기본값 1)을 가진 객체
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	창문 유리에 오염이 남기는 주광의 비율, 0 초과 1 이하 (기본값 0.9)
 The share of the wire's length must be from 0 to 1	전선 길이 비율은 0에서 1 사이여야 합니다
+The standard of the project whose items are sent, to its own master library; default: general	항목을 보낼 프로젝트의 표준, 해당 표준의 마스터 라이브러리로 보냄; 기본값: general
 The standard to copy it from (default: the one it resolves from)	복사할 원본 표준 (기본값: 찾아지는 표준)
 The standard to copy it into	복사할 대상 표준
 The standard to remove it from	제거할 표준
@@ -1735,6 +1746,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} and {} are needed together	{}과(와) {}은(는) 함께 필요합니다
 {} cannot be bayed to itself	{}은(는) 자신에게 결합할 수 없습니다
 {} cannot be mounted on the {}	{0}은(는) {1}에 장착할 수 없습니다
+{} cannot be sent ({}): the state of the master library is never overwritten. Synchronize first (sync_library)	{}을(를) 보낼 수 없습니다 ({}): 마스터 라이브러리의 상태는 덮어쓰지 않습니다. 먼저 동기화하세요 (sync_library)
 {} cannot be translated: only the values of text properties can	{}은(는) 번역할 수 없습니다: 텍스트 속성의 값만 번역할 수 있습니다
 {} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{}은(는) 영역의 값을 받을 수 없습니다: 형식이 없고 개체별 값을 허용하는 장치, 기능, 단자, PLC 연결점의 속성만 받을 수 있습니다
 {} exists already: pass merge to make both one identifier	{}이(가) 이미 있습니다: 둘을 하나의 식별자로 합치려면 merge를 지정하십시오
@@ -1750,6 +1762,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} is ambiguous: use #id:pin	{}이(가) 모호합니다. #id:pin을 사용하세요
 {} is an enclosure already	{}은(는) 이미 외함입니다
 {} is no EPLAN variant of part {} and no symbol of the project	{}은(는) 부품 {}의 EPLAN 변형도 프로젝트 기호도 아닙니다
+{} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{}은(는) 마스터 라이브러리와 다른 라이브러리 항목이 아닙니다 (이름은 dry_run이 나열하는 <kind>:<key>)
 {} is not a connection point (TAG:PIN)	{}은(는) 연결 지점(TAG:PIN)이 아닙니다
 {} is not a language of the project	{}은(는) 프로젝트의 언어가 아닙니다
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{}은(는) check가 표시하는 메시지 코드가 아닙니다(예: wires.3f9a1c)
@@ -1771,4 +1784,3 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {}: part {} is discontinued	{}: 부품 {}이(가) 단종되었습니다
 {}: part {} is discontinued, successor {}	{}: 부품 {}이(가) 단종되었습니다. 후속 제품 {}
 {}: the program to run is missing	{}: 실행할 프로그램이 없습니다
-{}: {} is too large	{}: {}이(가) 너무 큽니다

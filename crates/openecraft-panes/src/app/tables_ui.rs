@@ -5,12 +5,13 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::edit_copy;
-use super::remote_ui::kept;
+use super::remote_ui::{kept, Answers};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::collab::ReadOnly;
 use openecraft_core::model::Project;
-use openecraft_core::tables::{self, TableKind};
+use openecraft_core::netlist::Netlist;
+use openecraft_core::tables::{self, Imported, TableKind};
 use egui::RichText;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -26,11 +27,13 @@ pub struct TablesUi {
     pub replace: String,
     /// Unit of the quantity columns of defined properties, by property key.
     pub units: tables::ViewUnits,
+    /// What working sections keep of the rows drawn.
+    pub answers: Answers,
 }
 
 impl Default for TablesUi {
     fn default() -> Self {
-        TablesUi { open: false, kind: TableKind::Devices, filter: String::new(), buffer: HashMap::new(), column: 0, find: String::new(), replace: String::new(), units: tables::ViewUnits::new() }
+        TablesUi { open: false, kind: TableKind::Devices, filter: String::new(), buffer: HashMap::new(), column: 0, find: String::new(), replace: String::new(), units: tables::ViewUnits::new(), answers: Answers::default() }
     }
 }
 
@@ -76,18 +79,35 @@ pub struct TablesOut {
     pub jump: Option<(usize, u64)>,
 }
 
-/// The rows of `rows` whose cell in the column `column` working sections keep, how many and why the first of them is
-/// read only; those a replacement of `find` would not change are not counted.
-pub fn kept_rows(prj: &Project, kind: TableKind, rows: &[&tables::Row], column: usize, find: &str, sections: &[Arc<ReadOnly>]) -> Option<String> {
-    let touched = rows.iter().filter(|r| !r.locked && r.cells.get(column).is_some_and(|c| c.contains(find)));
-    let mut whys = touched.filter_map(|r| kept(sections, |l| l.cell(prj, kind, r, column)));
-    let first = whys.next()?;
-    Some(tr_fmt!("{} rows are read only and stay as they are: {}", 1 + whys.count(), first))
+/// How many rows of the replacement `step` working sections keep, and why the first of them is read only: found by making it
+/// on a copy, as a value may be refused in one row and not in another.
+pub fn kept_rows(prj: &Project, open: &Netlist, kind: TableKind, units: &tables::ViewUnits, step: &Step, sections: &[Arc<ReadOnly>]) -> Option<String> {
+    let Step::Replace { rows, column, find, replace } = step else { return None };
+    let (done, _) = tables::replace(&mut prj.clone(), open, kind, rows, *column, find, replace, units, &|prj, row, column, value| entry(sections, prj, open, kind, row, column, value));
+    done.kept.map(rows_stay)
 }
 
-/// The rows of `rows` whose cell in the column `column` may change.
-fn open_rows(prj: &Project, kind: TableKind, rows: &[&tables::Row], column: usize, sections: &[Arc<ReadOnly>]) -> Vec<tables::Row> {
-    rows.iter().filter(|r| !r.locked && kept(sections, |l| l.cell(prj, kind, r, column)).is_none()).map(|r| (*r).clone()).collect()
+/// [`kept_rows`] of the replacement of `find` that `st` has in the rows shown.
+fn rows_told(session: &Session, st: &TablesUi, kind: TableKind, answers: &mut Answers, rows: &[&tables::Row], find: &str, sections: &[Arc<ReadOnly>]) -> Option<String> {
+    if sections.is_empty() {
+        return None;
+    }
+    let asked = format!("{:?}", (kind.key(), st.column, find, &st.replace, &st.filter, &st.units));
+    let told = || vec![kept_rows(&session.prj, &session.analysis.open, kind, &st.units, &replacement(rows, st.column, find, &st.replace), sections)];
+    answers.of(session, sections, &asked, told)[0].clone()
+}
+
+/// Why each cell of `row` is read only, by column; nothing without sections.
+fn kept_cells<'a>(session: &Session, answers: &'a mut Answers, kind: TableKind, row: &tables::Row, editable: &[usize], sections: &[Arc<ReadOnly>]) -> &'a [Option<String>] {
+    if sections.is_empty() {
+        return &[];
+    }
+    let why = |c: usize| kept(sections, |l| l.cell(&session.prj, &session.analysis.open, kind, row, c)).filter(|_| editable.contains(&c));
+    answers.of(session, sections, &format!("{} {}", kind.key(), row.key), || (0..row.cells.len()).map(|c| why(c).map(str::to_string)).collect())
+}
+
+fn rows_stay((n, why): (usize, String)) -> String {
+    tr_fmt!("{} rows are read only and stay as they are: {}", n, why)
 }
 
 /// `sections`: what working sections keep off the project; their cells are shown read only and left out of a change of
@@ -110,6 +130,7 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
     }
     let mut actions: Vec<Action> = Vec::new();
     let mut fill = None;
+    let mut answers = std::mem::take(&mut st.answers);
     let mut steps: Vec<Step> = Vec::new();
     ui.scope(|ui| {
         let tabs: Vec<(TableKind, &str)> = TableKind::ALL.iter().map(|&k| (k, k.title())).collect();
@@ -148,9 +169,9 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
                 ui.label(tr("Replace with"));
                 ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.replace, 110.0));
                 // Told before the change; the rows are counted only while the text is shown.
-                let tip = |ui: &mut egui::Ui, text: &str, find: &str| {
+                let mut tip = |ui: &mut egui::Ui, text: &str, find: &str| {
                     ui.label(text);
-                    kept_rows(&session.prj, kind, &rows, st.column, find, sections).iter().for_each(|t| drop(ui.label(t)));
+                    rows_told(session, st, kind, &mut answers, &rows, find, sections).iter().for_each(|t| drop(ui.label(t)));
                 };
                 if ui.add_enabled(!st.find.is_empty(), egui::Button::new(tr("Replace"))).on_hover_ui(|ui| tip(ui, tr("In the filtered rows"), &st.find)).clicked() {
                     fill = Some(false);
@@ -182,7 +203,8 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
                 }
                 ui.end_row();
                 for r in &rows {
-                    let why = |c: usize| kept(sections, |l| l.cell(&session.prj, kind, r, c));
+                    let whys = kept_cells(session, &mut answers, kind, r, &editable, sections);
+                    let why = |c: usize| whys.get(c).and_then(Option::as_deref);
                     ui.horizontal(|ui| {
                         if let Some((page, id)) = r.target {
                             if icons::button(ui, Icon::Next, tr("Show in the schematic")).clicked() {
@@ -223,15 +245,13 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
         });
         ui.weak(tr("Rows on released pages cannot be changed. A line break in a text is written as \\n."));
     });
+    st.answers = answers;
     let mut out = TablesOut::default();
     let mut problems: Vec<String> = Vec::new();
     if let Some(fill) = fill {
-        let find = if fill { "" } else { &st.find };
-        out.notices.extend(kept_rows(&session.prj, kind, &rows, st.column, find, sections));
-        let rows = open_rows(&session.prj, kind, &rows, st.column, sections);
-        steps.push(Step::Replace { rows, column: st.column, find: if fill { String::new() } else { st.find.clone() }, replace: st.replace.clone() });
+        steps.push(replacement(&rows, st.column, if fill { "" } else { &st.find }, &st.replace));
     }
-    run_steps(session, &st.units, kind, steps, &mut out, &mut problems);
+    run_steps(session, &st.units, kind, steps, sections, &mut out, &mut problems);
     for a in actions {
         match a {
             Action::Export => out.csv = Some((format!("{}.csv", kind.key()), tables::to_csv(&session.prj, kind, &all))),
@@ -246,15 +266,21 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, sections: &[Arc<Rea
     out
 }
 
+/// The replacement in the rows of `rows` that are on no released page.
+fn replacement(rows: &[&tables::Row], column: usize, find: &str, replace: &str) -> Step {
+    Step::Replace { rows: rows.iter().filter(|r| !r.locked).map(|r| (*r).clone()).collect(), column, find: find.into(), replace: replace.into() }
+}
+
 /// Runs the steps collected while drawing; a refused one is a problem to show.
-fn run_steps(session: &mut Session, units: &tables::ViewUnits, kind: TableKind, steps: Vec<Step>, out: &mut TablesOut, problems: &mut Vec<String>) {
+fn run_steps(session: &mut Session, units: &tables::ViewUnits, kind: TableKind, steps: Vec<Step>, sections: &[Arc<ReadOnly>], out: &mut TablesOut, problems: &mut Vec<String>) {
     for step in steps {
         let replace = matches!(step, Step::Replace { .. });
-        match tables_step(session, kind, units, step) {
-            Ok((n, p)) => {
-                problems.extend(p);
+        match tables_step(session, kind, units, step, sections) {
+            Ok(done) => {
+                problems.extend(done.problems);
+                out.notices.extend(done.kept.map(rows_stay));
                 if replace {
-                    out.notices.push(tr_fmt!("{} cells changed", n));
+                    out.notices.push(tr_fmt!("{} cells changed", done.changed));
                 }
             }
             Err(e) => problems.push(e),
@@ -263,19 +289,18 @@ fn run_steps(session: &mut Session, units: &tables::ViewUnits, kind: TableKind, 
 }
 
 /// Runs the change `step` of the table `kind` (quantities in `units`) as one undo step, an edit still open committed
-/// first. Gives the number of changed cells and the problems of single rows. A cell refused, or of a row that is not
+/// first; a replacement leaves out what `sections` keep. Gives what changed and the problems of single rows. A cell refused, or of a row that is not
 /// there any more, changes nothing and makes no step; so does a replace that changes no cell.
-pub fn tables_step(session: &mut Session, kind: TableKind, units: &tables::ViewUnits, step: Step) -> Result<(usize, Vec<String>), String> {
+pub fn tables_step(session: &mut Session, kind: TableKind, units: &tables::ViewUnits, step: Step, sections: &[Arc<ReadOnly>]) -> Result<Imported, String> {
     let open = session.analysis.open.clone();
-    let mut done = (0, Vec::new());
+    let mut done = Imported::default();
     match step {
         Step::Set(key, column, value) => edit_copy(session, "set_table_cell", |prj| {
-            done.0 = usize::from(tables::set_cell(prj, &open, kind, &key, column, &value, units)?);
+            done.changed = usize::from(tables::set_cell(prj, &open, kind, &key, column, &value, units)?);
             Ok(())
         })?,
         Step::Replace { rows, column, find, replace } => edit_copy(session, "replace_in_table", |prj| {
-            let (n, problems, _) = tables::replace(prj, &open, kind, &rows, column, &find, &replace, units);
-            done = (n, problems);
+            done = tables::replace(prj, &open, kind, &rows, column, &find, &replace, units, &|prj, row, column, value| entry(sections, prj, &open, kind, row, column, value)).0;
             Ok(())
         })?,
     }
@@ -283,15 +308,51 @@ pub fn tables_step(session: &mut Session, kind: TableKind, units: &tables::ViewU
 }
 
 /// Applies the CSV or Excel file `file` to the table `kind` it was exported from (`tables::apply_file`) as one undo step named
-/// `import_table`, from the analysis as it is now. Gives the number of changed cells and the problems of single rows.
+/// `import_table`, from the analysis as it is now, without the cells `sections` keep.
 /// A file that is refused as a whole (empty, no key column) changes nothing and makes no step.
-pub fn import_csv(session: &mut Session, plugins: &Plugins, kind: TableKind, file: impl AsRef<[u8]>) -> Result<(usize, Vec<String>), String> {
+pub fn import_csv(session: &mut Session, plugins: &Plugins, kind: TableKind, file: impl AsRef<[u8]>, sections: &[Arc<ReadOnly>]) -> Result<Imported, String> {
     session.analysis_now(plugins);
     let (netlist, open) = (session.analysis.netlist.clone(), session.analysis.open.clone());
-    let mut done = (0, Vec::new());
+    let mut done = Imported::default();
     edit_copy(session, "import_table", |prj| {
-        done = tables::apply_file(prj, &netlist, &open, kind, file.as_ref())?;
+        done = tables::apply_file(prj, &netlist, &open, kind, file.as_ref(), &|prj, row, column, value| entry(sections, prj, &open, kind, row, column, value))?;
         Ok(())
     })?;
     Ok(done)
+}
+
+fn entry(sections: &[Arc<ReadOnly>], prj: &Project, open: &Netlist, kind: TableKind, row: &tables::Row, column: usize, value: &str) -> Option<String> {
+    kept(sections, |l| l.entry(prj, open, kind, row, column, value)).map(str::to_string)
+}
+
+/// What [`import_csv`] would leave out of `file`, to be told before it is applied: the number of cells and why. Nothing is
+/// read without `sections`; a file that is refused tells nothing.
+pub fn import_kept(session: &mut Session, plugins: &Plugins, kind: TableKind, file: &[u8], sections: &[Arc<ReadOnly>]) -> Option<String> {
+    if sections.is_empty() {
+        return None;
+    }
+    session.analysis_now(plugins);
+    let open = &session.analysis.open;
+    let keeps = |prj: &Project, row: &tables::Row, column: usize, value: &str| entry(sections, prj, open, kind, row, column, value);
+    let done = tables::apply_file(&mut Project::clone(&session.prj), &session.analysis.netlist, open, kind, file, &keeps).ok()?;
+    done.kept.map(|(n, why)| tr_fmt!("{} cells are read only and stay as they are: {}", n, why))
+}
+
+/// Asks whether a file is read into a table without the cells `kept` tells about; the answer.
+pub fn import_question(ctx: &egui::Context, kept: &str) -> Option<bool> {
+    let mut answer = None;
+    egui::Modal::new(egui::Id::unique("import_table_kept")).show(ctx, |ui| {
+        ui.set_width(420.0);
+        ui.label(kept);
+        ui.add_space(8.0);
+        ui.horizontal(|ui| {
+            if ui.button(tr("Import the other cells")).clicked() {
+                answer = Some(true);
+            }
+            if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                answer = Some(false);
+            }
+        });
+    });
+    answer
 }

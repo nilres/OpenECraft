@@ -1,5 +1,6 @@
 //! The history of the library items of a project folder (roadmap 3.13 PR 3) and the sync of
 //! its library from another folder (PR 4): the tools `library_history` and `sync_library`,
+//! and `publish_library`, which sends items back to a master library (roadmap 3.8 PR 3),
 //! defined in `openecraft_api::builtin::library` with the editor's host, which answers alike
 //! (`openecraft_core::store::{history, library_sync}`). The items with their hashes are the
 //! command `list_library_items` of the plugin `library`. `export_symbol_file` writes a symbol
@@ -11,7 +12,7 @@
 use super::{Args, Tool};
 use crate::session::Session;
 use openecraft_api::builtin::history::{self, DELETIONS, QUERY};
-use openecraft_api::builtin::library::{FILES, HISTORY, SYNC};
+use openecraft_api::builtin::library::{FILES, HISTORY, PUBLISH, SYNC};
 use openecraft_api::params::{optional, param, Kind};
 use openecraft_core::engine::journal::utc_time;
 use openecraft_core::parts::FnKind;
@@ -23,6 +24,7 @@ use serde_json::{json, Value};
 pub static TOOLS: &[Tool] = &[
     Tool { name: HISTORY.name, help: HISTORY.help, params: HISTORY.params, needs_project: true, run: library_history },
     Tool { name: SYNC.name, help: SYNC.help, params: SYNC.params, needs_project: true, run: sync_library },
+    Tool { name: PUBLISH.name, help: PUBLISH.help, params: PUBLISH.params, needs_project: true, run: publish_library },
     Tool { name: FILES.name, help: FILES.help, params: FILES.params, needs_project: true, run: apply_library_files },
     Tool { name: QUERY.name, help: QUERY.help, params: QUERY.params, needs_project: true, run: project_history },
     Tool { name: DELETIONS.name, help: DELETIONS.help, params: DELETIONS.params, needs_project: true, run: list_deletions },
@@ -143,6 +145,21 @@ fn library_history(s: &mut Session, a: &Args) -> Result<Value, String> {
         s.files_current(&dir)?;
     }
     openecraft_api::builtin::library::history(s.project()?, s.library_history().as_ref(), a)
+}
+
+/// [`PUBLISH`] to a folder this session may use; the history of the project's folder is brought up to date first.
+fn publish_library(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let folder = s.folder();
+    if let Some(dir) = &folder {
+        s.files_current(dir)?;
+    }
+    match a.str("target").map(str::trim).filter(|f| !f.is_empty()) {
+        Some(target) => s.may_use_library(std::path::Path::new(target))?,
+        None => s.may_use_master_of(&openecraft_api::builtin::standards::standard_with_master(s.project()?, a)?)?,
+    }
+    let mut writer = s.writer.beside();
+    writer.set_origin(s.origin);
+    openecraft_api::builtin::library::publish(&openecraft_core::fsys::native(), s.project()?, folder.as_deref(), a, writer)
 }
 
 fn sync_library(s: &mut Session, a: &Args) -> Result<Value, String> {

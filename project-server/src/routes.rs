@@ -2,6 +2,8 @@
 
 use crate::folders::{FolderError, Folders};
 use crate::sessions::{LockError, Sessions};
+use crate::project_locks::ProjectLocks;
+use crate::store::writing::{Begun, Due, Prepared, Write};
 use crate::store::Store;
 use crate::users::{Account, Users};
 use crate::views::{Viewed, Views};
@@ -14,19 +16,22 @@ use axum::{Json, Router};
 use openecraft_auth::admin::{self, DirectoryEntry, DirectoryTestRequest};
 use openecraft_auth::{AccessFile, ClientIp, Directory, SignInError, Throttle};
 use openecraft_core::collab::{
-    changes, check_section_grants, copy_of, merge, save_plan, section_scope, valid_name, with_tied, Access, CopyRequest, CopySource, CreateRequest, CurrentAccount, FolderList, FolderRename, FolderRequest, Grant, Lock, LockRequest,
+    changes, check_section_grants, copy_of, merge, save_plan, SavePlan, section_scope, valid_name, with_tied, Access, CopyRequest, CopySource, CreateRequest, CurrentAccount, FolderList, FolderRename, FolderRequest, Grant, Lock, LockRequest,
     LoginRequest, LoginResponse, ProjectMove,
     InspectionSheet, InspectionUpdate, OpenRequest, Opened, Owned, Policy, ProjectAccess, ProjectProperties, ProjectRight, ProjectRole, ProjectSummary, ProjectUser, PropertiesUpdate, Right, SaveRequest, SectionRights, ServerInfo, Session, SessionList, Settings, Snapshot, Status, Subject,
     Target, UserUpdate, API_PREFIX, SERVER,
 };
+use openecraft_core::finite::first_not_finite;
 use openecraft_core::inspection;
-use openecraft_core::model::Project;
+use openecraft_core::model::{FileFormat, Project};
+use openecraft_core::structure::page_full_name;
 use openecraft_parts::api::error_codes;
 use openecraft_parts::api::{bearer_token, token_matches, ApiError, DirectoryTest};
 use openecraft_view::ProjectView;
 use openecraft_web::TextQuery;
 use serde::Serialize;
 use std::collections::BTreeSet;
+use std::future::Future;
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Instant;
 use tower_http::cors::{Any, CorsLayer};
@@ -201,6 +206,8 @@ fn right_of(target: Target) -> ProjectRight {
 #[derive(Clone)]
 pub struct AppState {
     pub server: Arc<Mutex<Server>>,
+    /// Taken before `server` by what changes a project, its sessions or its locks ([`alone`]).
+    pub projects: ProjectLocks,
     /// Bearer token required for every request. `None` = open server.
     pub token: Option<String>,
     /// The web page is served (`--web`).
@@ -382,12 +389,75 @@ fn lock_server(state: &AppState) -> MutexGuard<'_, Server> {
     state.server.lock().unwrap_or_else(|e| e.into_inner())
 }
 
+/// Does `work` while nobody else changes the project `name`. The wait goes with the request, the work does not: it runs on
+/// when the client goes away, so that the files of a project and the server always agree.
+async fn alone<T: Send + 'static, F: Future<Output = Result<T>> + Send + 'static>(state: &AppState, name: &str, work: impl FnOnce(AppState) -> F) -> Result<T> {
+    let held = state.projects.lock(name).await;
+    let work = work(state.clone());
+    let done = tokio::spawn(async move {
+        let _held = held;
+        work.await
+    });
+    done.await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, format!("the request was broken off: {e}")))?
+}
+
+/// The second and third step of a write (`store::writing`): the files are written while the server is free. Called in
+/// [`alone`]. Returns the revision.
+async fn write(state: &AppState, write: Write) -> Result<u64> {
+    let name = write.name.clone();
+    let permit = state.projects.write().await;
+    let written = tokio::task::spawn_blocking(move || write.run()).await;
+    let e = match written {
+        Ok(written) => return Ok(lock_server(state).store.finish(written)?),
+        Err(e) => e,
+    };
+    // Nobody knows how far it came: the files tell.
+    log::error!("the save of {name} was broken off: {e}");
+    let interrupted = lock_server(state).store.interrupted(&name);
+    if let Some(interrupted) = interrupted {
+        if let Ok(read) = tokio::task::spawn_blocking(move || interrupted.read()).await {
+            lock_server(state).store.reread(&name, read);
+        }
+    }
+    drop(permit);
+    Err(AppError::new(StatusCode::INTERNAL_SERVER_ERROR, format!("the save of project '{name}' was broken off: load it again to see whether it has your changes")))
+}
+
+/// The end of the first step of a save of the project `name` in the session `session` (none: ""): refused when it would
+/// raise the file format under other sessions.
+fn begin(state: &AppState, name: &str, session: &str, prepared: Prepared) -> Result<Begun> {
+    let mut server = lock_server(state);
+    server.may_raise_format(name, session, prepared.format())?;
+    Ok(server.store.begin(prepared)?)
+}
+
+/// [`write`] of a save, if there is something to write.
+async fn stored(state: &AppState, begun: Begun) -> Result<u64> {
+    match begun {
+        Begun::Stored(revision) => Ok(revision),
+        Begun::Write(job) => write(state, *job).await,
+    }
+}
+
+/// Looks at a skipped project again beside the requests.
+fn look_again(state: &AppState, due: Due) {
+    let state = state.clone();
+    tokio::spawn(async move {
+        let _held = state.projects.lock(&due.name).await;
+        let name = due.name.clone();
+        let found = tokio::task::spawn_blocking(move || due.look()).await.ok();
+        lock_server(&state).store.looked(&name, Instant::now(), found);
+    });
+}
+
 /// Checks the token (the server token or the session of a user) and returns the
 /// server with expired sessions removed and who is calling.
 fn server<'a>(state: &'a AppState, headers: &HeaderMap) -> Result<(MutexGuard<'a, Server>, Caller)> {
     let mut server = lock_server(state);
     server.sessions.expire(Instant::now());
-    server.store.retry_skipped(Instant::now());
+    for due in server.store.due_skipped(Instant::now()) {
+        look_again(state, due);
+    }
     let token = presented(headers);
     let caller = if token.is_some_and(|p| state.token.as_ref().is_some_and(|t| token_matches(p, t))) {
         Caller { user: None, access: Access::full(), kind: CallerKind::Token }
@@ -441,13 +511,13 @@ impl Server {
     /// folder of an older format is read as it is, `store::Entry::format`) is taken only while no
     /// session other than `session` (empty: none) has the project open: a session of an older build
     /// would go on with it without a word.
-    fn may_raise_format(&self, name: &str, session: &str, project: &Project) -> Result<()> {
+    fn may_raise_format(&self, name: &str, session: &str, format: FileFormat) -> Result<()> {
         let stored = self.store.get(name).ok_or_else(|| not_found(name))?.format;
         let others = self.sessions.others(name, session);
-        if project.file_format() > stored && others > 0 {
+        if format > stored && others > 0 {
             return Err(AppError::new(
                 StatusCode::CONFLICT,
-                format!("not saved: the project would change to file format {}, which older versions cannot read; the {others} other open sessions of it must close first", project.file_format()),
+                format!("not saved: the project would change to file format {}, which older versions cannot read; the {others} other open sessions of it must close first", format),
             ));
         }
         Ok(())
@@ -604,31 +674,64 @@ async fn move_project(State(state): State<AppState>, headers: HeaderMap, Path(na
     server.change_folders(|f| f.place(&name, &req.folder))
 }
 
+/// Refuses a project with a number that is not finite (one too large for its field is read as infinity): stored it would
+/// be a project that cannot be opened again. The answer names the page, the symbol and the field.
+fn refuse_not_finite(project: &Project) -> Result<()> {
+    let Some(path) = first_not_finite(project) else { return Ok(()) };
+    let index = |list: &str| path.split_once(&format!("{list}["))?.1.split_once(']')?.0.parse::<usize>().ok();
+    let page = index("pages").filter(|_| path.starts_with("pages[")).and_then(|i| project.pages.get(i));
+    let symbol = page.zip(index("].symbols")).and_then(|(page, i)| page.symbols.get(i)).filter(|s| !s.tag.is_empty());
+    let on = page.map(|page| format!(" on page {}", page_full_name(page))).unwrap_or_default();
+    let of = symbol.map(|s| format!(" of {}", s.tag)).unwrap_or_default();
+    Err(not_finite(&format!("{of}{on}"), &path))
+}
+
+fn not_finite(at: &str, path: &str) -> AppError {
+    AppError::new(StatusCode::UNPROCESSABLE_ENTITY, format!("not saved: a number{at} is not finite or too large ({path})"))
+}
+
 async fn create(State(state): State<AppState>, headers: HeaderMap, Json(body): Json<serde_json::Value>) -> Result<(StatusCode, Json<Opened>)> {
     if body.get("project").is_none_or(serde_json::Value::is_null) {
         return Err(bad("the request needs the project"));
     }
     let req: CreateRequest = serde_json::from_value(body).map_err(|e| AppError::new(StatusCode::UNPROCESSABLE_ENTITY, format!("invalid request: {e}")))?;
-    let (mut server, mut caller) = server(&state, &headers)?;
-    let user = caller.name(&req.user, &server.users)?;
-    if !caller.may(&req.name, ProjectRight::Create) {
-        return Err(AppError::new(StatusCode::FORBIDDEN, format!("you may not create project '{}'", req.name)));
+    // Before anything is held: a refused project keeps nobody waiting.
+    let req = blocking(move || refuse_not_finite(&req.project).map(|()| req)).await??;
+    let project = req.name.clone();
+    alone(&state, &project, |state| async move {
+        let (caller, user) = {
+            let (server, caller) = server(&state, &headers)?;
+            let user = caller.name(&req.user, &server.users)?;
+            may_create(&server, &caller, &req.name)?;
+            (caller, user)
+        };
+        let (of, by) = (req.name.clone(), user.clone());
+        let prepared = blocking(move || Prepared::create(&of, req.project, &by, openecraft_auth::unix_now(), None)).await??;
+        let begun = lock_server(&state).store.begin(prepared)?;
+        stored(&state, begun).await?;
+        let opened = lock_server(&state).created(caller, &headers, &req.name, &user)?;
+        Ok((StatusCode::CREATED, Json(opened)))
+    })
+    .await
+}
+
+/// Whether `caller` may create the project `name`, and the name is free.
+fn may_create(server: &Server, caller: &Caller, name: &str) -> Result<()> {
+    if !caller.may(name, ProjectRight::Create) {
+        return Err(AppError::new(StatusCode::FORBIDDEN, format!("you may not create project '{name}'")));
     }
-    if !valid_name(&req.name) {
-        return Err(bad(format!("'{}' is not a valid project name", req.name)));
+    if !valid_name(name) {
+        return Err(bad(format!("'{name}' is not a valid project name")));
     }
-    if let Some(existing) = server.store.taken(&req.name) {
+    if let Some(existing) = server.store.taken(name) {
         return Err(AppError::new(StatusCode::CONFLICT, format!("project '{existing}' already exists")).code(error_codes::NAME_CONFLICT));
     }
-    let opened = server.create(&mut caller, &headers, &req.name, &user, req.project, None)?;
-    Ok((StatusCode::CREATED, Json(opened)))
+    Ok(())
 }
 
 impl Server {
-    /// Stores `project` as the new project `name` (checked and free) and opens it for
-    /// `user`. If a step fails, the project is not left on the server.
-    fn create(&mut self, caller: &mut Caller, headers: &HeaderMap, name: &str, user: &str, project: Project, from: Option<CopySource>) -> Result<Opened> {
-        self.store.create(name, project, user, openecraft_auth::unix_now(), from)?;
+    /// Opens the project `name` just created for `user`. If a step fails, the project is not left on the server.
+    fn created(&mut self, mut caller: Caller, headers: &HeaderMap, name: &str, user: &str) -> Result<Opened> {
         // A signed-in user manages the projects they create.
         if let Some(owner) = caller.user.clone().filter(|_| !caller.may(name, ProjectRight::ManageAccess)) {
             let mut policy = self.access.config.policy.clone();
@@ -641,8 +744,8 @@ impl Server {
             caller.access = std::mem::take(&mut caller.access).with(Policy::default().access(&Default::default(), &[owner_grant]));
         }
         log::info!("{user} created {name}");
-        let owner = owner(headers, caller);
-        self.open(name, user, caller, owner)
+        let owner = owner(headers, &caller);
+        self.open(name, user, &caller, owner)
     }
 
     /// The project info of `name` as saved, for `caller`.
@@ -675,81 +778,106 @@ async fn properties(State(state): State<AppState>, headers: HeaderMap, Path(name
 /// it. Refused while a session has locked the project data, or if the info was changed
 /// since the revision it was loaded at.
 async fn save_properties(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>, Json(req): Json<PropertiesUpdate>) -> Result<Json<ProjectProperties>> {
-    let (mut server, caller) = server(&state, &headers)?;
-    let name = canonical(&server, name);
-    caller.need(&name, ProjectRight::EditProject)?;
-    let user = caller.name(&req.user, &server.users)?;
-    let entry = server.store.get(&name).ok_or_else(|| not_found(&name))?;
-    if let Some(l) = server.sessions.locks(&name).into_iter().find(|l| l.target == Target::Project) {
-        return Err(AppError::new(StatusCode::CONFLICT, format!("the project data is locked by {}", l.user)).code(error_codes::LOCKED));
+    if let Some(path) = first_not_finite(&req.info) {
+        return Err(not_finite("", &format!("info.{path}")));
     }
-    if server.store.at(&name, req.revision).is_none_or(|base| base.info != entry.project.info) {
-        return Err(changed(&name, entry.revision));
-    }
-    let mut project = entry.project.clone();
-    project.info = req.info;
-    caller.admit(&name, &entry.project, &mut project)?;
-    server.may_raise_format(&name, "", &project)?;
-    let revision = server.store.save(&name, project, &user, openecraft_auth::unix_now())?;
-    log::info!("{user} changed the properties of {name} (revision {revision})");
-    Ok(Json(server.properties(&name, &caller)?))
+    let project = name.clone();
+    alone(&state, &project, |state| async move {
+        let (name, caller, user, entry) = {
+            let (server, caller) = server(&state, &headers)?;
+            let name = canonical(&server, name);
+            caller.need(&name, ProjectRight::EditProject)?;
+            let user = caller.name(&req.user, &server.users)?;
+            let entry = server.store.get(&name).ok_or_else(|| not_found(&name))?;
+            if let Some(l) = server.sessions.locks(&name).into_iter().find(|l| l.target == Target::Project) {
+                return Err(AppError::new(StatusCode::CONFLICT, format!("the project data is locked by {}", l.user)).code(error_codes::LOCKED));
+            }
+            if server.store.at(&name, req.revision).is_none_or(|base| base.info != entry.project.info) {
+                return Err(changed(&name, entry.revision));
+            }
+            let entry = entry.clone();
+            (name, caller, user, entry)
+        };
+        let (of, by, rights) = (name.clone(), user.clone(), caller.clone());
+        let prepared = blocking(move || -> Result<Prepared> {
+            let mut project = entry.project.clone();
+            project.info = req.info;
+            rights.admit(&of, &entry.project, &mut project)?;
+            Ok(Prepared::save(&of, &entry, project, &by, openecraft_auth::unix_now())?)
+        });
+        let begun = begin(&state, &name, "", prepared.await??)?;
+        let revision = stored(&state, begun).await?;
+        log::info!("{user} changed the properties of {name} (revision {revision})");
+        let answer = lock_server(&state).properties(&name, &caller)?;
+        Ok(Json(answer))
+    })
+    .await
 }
 
 /// Creates a project from the saved state of another one (`openecraft_core::collab::copy_of`)
 /// and opens it. Sessions, locks and grants of the source are not copied; the source
 /// stays as it is.
 async fn copy(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>, Json(req): Json<CopyRequest>) -> Result<(StatusCode, Json<Opened>)> {
-    let (mut server, mut caller) = server(&state, &headers)?;
-    let name = canonical(&server, name);
-    caller.see(&name)?;
-    let user = caller.name(&req.user, &server.users)?;
-    if !caller.may(&req.name, ProjectRight::Create) {
-        return Err(AppError::new(StatusCode::FORBIDDEN, format!("you may not create project '{}'", req.name)));
-    }
-    if !valid_name(&req.name) {
-        return Err(bad(format!("'{}' is not a valid project name", req.name)));
-    }
-    if let Some(existing) = server.store.taken(&req.name) {
-        return Err(AppError::new(StatusCode::CONFLICT, format!("project '{existing}' already exists")).code(error_codes::NAME_CONFLICT));
-    }
-    let entry = server.store.get(&name).ok_or_else(|| not_found(&name))?;
-    if req.revision > 0 && req.revision != entry.revision {
-        return Err(changed(&name, entry.revision));
-    }
-    let from = CopySource { name: name.clone(), revision: entry.revision };
-    let project = copy_of(&entry.project, req.info, req.records);
-    let opened = server.create(&mut caller, &headers, &req.name, &user, project, Some(from))?;
-    // The copy lies beside its original.
-    let folder = server.store.folders().of(&name).to_string();
-    if !folder.is_empty() {
-        if let Err(e) = server.change_folders(|f| f.place(&req.name, &folder)) {
-            log::warn!("the copy {} stays at the top level: {}", req.name, e.message);
+    let project = req.name.clone();
+    // The lock is that of the copy: the source is taken as it is at one moment.
+    alone(&state, &project, |state| async move {
+        let (name, caller, user, from, source) = {
+            let (server, caller) = server(&state, &headers)?;
+            let name = canonical(&server, name);
+            caller.see(&name)?;
+            let user = caller.name(&req.user, &server.users)?;
+            may_create(&server, &caller, &req.name)?;
+            let entry = server.store.get(&name).ok_or_else(|| not_found(&name))?;
+            if req.revision > 0 && req.revision != entry.revision {
+                return Err(changed(&name, entry.revision));
+            }
+            let from = CopySource { name: name.clone(), revision: entry.revision };
+            let source = entry.project.clone();
+            (name, caller, user, from, source)
+        };
+        let (of, by) = (req.name.clone(), user.clone());
+        let prepared = blocking(move || Prepared::create(&of, copy_of(&source, req.info, req.records), &by, openecraft_auth::unix_now(), Some(from))).await??;
+        let begun = lock_server(&state).store.begin(prepared)?;
+        stored(&state, begun).await?;
+        let mut server = lock_server(&state);
+        let opened = server.created(caller, &headers, &req.name, &user)?;
+        // The copy lies beside its original.
+        let folder = server.store.folders().of(&name).to_string();
+        if !folder.is_empty() {
+            if let Err(e) = server.change_folders(|f| f.place(&req.name, &folder)) {
+                log::warn!("the copy {} stays at the top level: {}", req.name, e.message);
+            }
         }
-    }
-    log::info!("{user} copied {name} to {}", req.name);
-    Ok((StatusCode::CREATED, Json(opened)))
+        log::info!("{user} copied {name} to {}", req.name);
+        Ok((StatusCode::CREATED, Json(opened)))
+    })
+    .await
 }
 
 async fn delete_project(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>) -> Result<StatusCode> {
-    let (mut server, caller) = server(&state, &headers)?;
-    let name = canonical(&server, name);
-    caller.need(&name, ProjectRight::Delete)?;
-    server.exists(&name)?;
-    let users = server.sessions.users(&name);
-    if !users.is_empty() {
-        return Err(AppError::new(StatusCode::CONFLICT, format!("project '{name}' is open ({})", users.join(", "))));
-    }
-    server.store.delete(&name)?;
-    server.views.remove(&name);
-    let mut policy = server.access.config.policy.clone();
-    policy.set_grants_on(&name, Vec::new());
-    // The grants on its working sections too: a later project of the name has others.
-    policy.grants.retain(|g| section_scope(g.scope()).is_none_or(|(project, _)| !project.eq_ignore_ascii_case(&name)));
-    if policy != server.access.config.policy {
-        server.access.set_policy(policy).map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e))?;
-    }
-    log::info!("{} deleted {name}", caller.user.as_deref().unwrap_or("token"));
-    Ok(StatusCode::NO_CONTENT)
+    let project = name.clone();
+    alone(&state, &project, |state| async move {
+        let (mut server, caller) = server(&state, &headers)?;
+        let name = canonical(&server, name);
+        caller.need(&name, ProjectRight::Delete)?;
+        server.exists(&name)?;
+        let users = server.sessions.users(&name);
+        if !users.is_empty() {
+            return Err(AppError::new(StatusCode::CONFLICT, format!("project '{name}' is open ({})", users.join(", "))));
+        }
+        server.store.delete(&name)?;
+        server.views.remove(&name);
+        let mut policy = server.access.config.policy.clone();
+        policy.set_grants_on(&name, Vec::new());
+        // The grants on its working sections too: a later project of the name has others.
+        policy.grants.retain(|g| section_scope(g.scope()).is_none_or(|(project, _)| !project.eq_ignore_ascii_case(&name)));
+        if policy != server.access.config.policy {
+            server.access.set_policy(policy).map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e))?;
+        }
+        log::info!("{} deleted {name}", caller.user.as_deref().unwrap_or("token"));
+        Ok(StatusCode::NO_CONTENT)
+    })
+    .await
 }
 
 async fn snapshot(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>) -> Result<Json<Snapshot>> {
@@ -760,96 +888,189 @@ async fn snapshot(State(state): State<AppState>, headers: HeaderMap, Path(name):
 }
 
 async fn open(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>, Json(req): Json<OpenRequest>) -> Result<Json<Opened>> {
-    let (mut server, caller) = server(&state, &headers)?;
-    let name = canonical(&server, name);
-    caller.see(&name)?;
-    let user = caller.name(&req.user, &server.users)?;
-    let owner = owner(&headers, &caller);
-    Ok(Json(server.open(&name, &user, &caller, owner)?))
+    let project = name.clone();
+    alone(&state, &project, |state| async move {
+        let (mut server, caller) = server(&state, &headers)?;
+        let name = canonical(&server, name);
+        caller.see(&name)?;
+        let user = caller.name(&req.user, &server.users)?;
+        let owner = owner(&headers, &caller);
+        Ok(Json(server.open(&name, &user, &caller, owner)?))
+    })
+    .await
+}
+
+/// What a save of `req` in the project `name` does with its changes, by the rights of `caller`, what changed in `stored`
+/// since `base` and the page locks `locks`; a strict one that would leave something out is refused. With whether it has a
+/// change to store: a save of that must store something.
+fn planned(req: &SaveRequest, name: &str, caller: &Caller, stored: &Project, base: Option<&Project>, locks: &[Lock]) -> Result<(SavePlan, bool)> {
+    let Some(base) = base else {
+        if req.strict && req.base_revision > 0 {
+            return Err(AppError::new(StatusCode::CONFLICT, format!("revision {} is no longer kept: load the project again", req.base_revision)));
+        }
+        return Ok((SavePlan::default(), false));
+    };
+    let (mut mine, mut theirs) = (changes(base, &req.project), changes(base, stored));
+    let ids = |prj: &Project| -> BTreeSet<u64> { prj.pages.iter().map(|p| p.id).collect() };
+    let (of_base, of_stored) = (ids(base), ids(stored));
+    // A change of a page somebody deleted has no place any more.
+    theirs.extend(of_base.difference(&of_stored).map(|id| Target::Page(*id)));
+    let mut new_page = false;
+    if mine.iter().any(|t| theirs.contains(t)) {
+        // What is stored already is no conflict: the client sends a save again whose answer it did not get.
+        let open = changes(stored, &req.project);
+        // A page stored since the base and changed after that: against the base it is a change of the project, and what
+        // another user did to it meanwhile cannot be told.
+        new_page = open.iter().any(|t| matches!(t, Target::Page(id) if !of_base.contains(id)));
+        mine.retain(|t| match t {
+            Target::Project => new_page || open.contains(t),
+            Target::Page(id) => open.contains(t) || !of_stored.contains(id),
+        });
+    }
+    let may = |t: Target| caller.reaches(name, right_of(t));
+    let mut plan = save_plan(&mine, &theirs, locks, &req.session.session, may);
+    if new_page && !plan.ignored.contains(&Target::Project) {
+        plan.ignored.push(Target::Project);
+    }
+    // Only who has the project data can bring a deleted page back.
+    let project_held = locks.iter().any(|l| l.target == Target::Project && l.session == req.session.session) && !plan.ignored.contains(&Target::Project);
+    if !project_held {
+        let gone = |t: &Target| matches!(t, Target::Page(id) if !of_stored.contains(id));
+        let lost: Vec<Target> = mine.iter().copied().filter(|t| gone(t) && !plan.ignored.contains(t)).collect();
+        plan.ignored.extend(lost);
+    }
+    // What cannot be separated from a change left out is left out too.
+    plan.ignored = with_tied(base, &req.project, &plan.ignored).into_iter().filter(|t| mine.contains(t)).collect();
+    plan.lock.retain(|t| !plan.ignored.contains(t));
+    if req.strict && !plan.ignored.is_empty() {
+        let what: Vec<String> = plan.ignored.iter().map(|t| describe(*t, Some(stored))).collect();
+        return Err(AppError::new(StatusCode::CONFLICT, format!("not saved: {} cannot be taken over (locked or changed by another user)", what.join(", "))).code(error_codes::LOCKED));
+    }
+    Ok((plan, !mine.is_empty()))
+}
+
+/// `mine` merged into `stored` with what the session `own` has locked but for `ignored`. The inner error: the grants on
+/// working sections do not allow it.
+fn merged(mine: &Project, name: &str, caller: &Caller, stored: &Project, locks: &[Lock], own: &str, ignored: &[Target]) -> Result<Result<Project>> {
+    let mut owned = Owned::of(locks, own);
+    for t in ignored {
+        owned.remove(*t);
+    }
+    if owned.project {
+        caller.need_reach(name, ProjectRight::EditProject)?;
+        let removed = locks.iter().find(|l| match l.target {
+            Target::Page(id) => l.session != own && !mine.pages.iter().any(|p| p.id == id),
+            Target::Project => false,
+        });
+        if let Some(l) = removed {
+            return Err(AppError::new(StatusCode::CONFLICT, format!("{} cannot be deleted, it is locked by {}", describe(l.target, Some(stored)), l.user)).code(error_codes::LOCKED));
+        }
+    }
+    if !owned.pages.is_empty() {
+        caller.need_reach(name, ProjectRight::EditPages)?;
+    }
+    let mut merged = merge(stored, mine, &owned);
+    Ok(caller.admit(name, stored, &mut merged).map(|()| merged))
+}
+
+/// Between the comparison and the merge of a save, in the tests.
+#[cfg(test)]
+async fn compared(state: &AppState) {
+    let gate = lock_server(state).store.gate.clone();
+    let _ = blocking(move || gate.iter().for_each(|gate| gate(crate::store::writing::Point::Compared))).await;
 }
 
 /// Merges what the session has locked (and the review records) into the stored project.
 /// With the base revision of the request, free targets it changed are locked for it
 /// first; the changes left out are listed in the answer (`ignored`).
-async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>, Json(mut req): Json<SaveRequest>) -> Result<Json<Snapshot>> {
-    let (mut server, caller) = server(&state, &headers)?;
-    let name = canonical(&server, name);
-    caller.see(&name)?;
-    caller.owns(&req.session)?;
-    if ![ProjectRight::Review, ProjectRight::EditPages, ProjectRight::EditProject].iter().any(|r| caller.reaches(&name, *r)) {
-        return Err(AppError::new(StatusCode::FORBIDDEN, format!("you may only view project '{name}'")));
-    }
-    if let Some(refusal) = crate::store::newer_refusal(req.project.format) {
-        return Err(AppError::new(StatusCode::UNPROCESSABLE_ENTITY, refusal));
-    }
-    server.sessions.touch(&name, &req.session, Instant::now())?;
-    // An older program sends definition points without their lines: bound as the stored ones are,
-    // so that only what its user changed counts as a change.
-    req.project.pages.iter_mut().for_each(|pg| pg.bind_points());
-    let stored = server.store.get(&name).ok_or_else(|| not_found(&name))?.project.clone();
-    if let Some(user) = &caller.user {
-        openecraft_core::review::sign(&stored.review, &mut req.project.review, user);
-    }
-    let (mut ignored, mut locked) = (Vec::new(), Vec::new());
-    match server.store.at(&name, req.base_revision).filter(|_| req.base_revision > 0).cloned() {
-        Some(base) => {
-            let (mine, theirs) = (changes(&base, &req.project), changes(&base, &stored));
-            let may = |t: Target| caller.reaches(&name, right_of(t));
-            let mut plan = save_plan(&mine, &theirs, &server.sessions.locks(&name), &req.session.session, may);
-            // What cannot be separated from a change left out is left out too.
-            plan.ignored = with_tied(&base, &req.project, &plan.ignored).into_iter().filter(|t| mine.contains(t)).collect();
-            plan.lock.retain(|t| !plan.ignored.contains(t));
-            if req.strict && !plan.ignored.is_empty() {
-                let what: Vec<String> = plan.ignored.iter().map(|t| describe(*t, Some(&stored))).collect();
-                return Err(AppError::new(StatusCode::CONFLICT, format!("not saved: {} cannot be taken over (locked or changed by another user)", what.join(", "))).code(error_codes::LOCKED));
+async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>, Json(req): Json<SaveRequest>) -> Result<Json<Snapshot>> {
+    // Before anything is held: a refused project keeps nobody waiting.
+    let mut req = blocking(move || refuse_not_finite(&req.project).map(|()| req)).await??;
+    let project = name.clone();
+    alone(&state, &project, |state| async move {
+        // Rights, revision and page locks are taken while nobody else changes the project, so they hold until it is stored:
+        // projects are compared and merged without the server, which takes long for large ones.
+        let (caller, name, entry, base, locks, user) = {
+            let (mut server, caller) = server(&state, &headers)?;
+            let name = canonical(&server, name);
+            caller.see(&name)?;
+            caller.owns(&req.session)?;
+            if ![ProjectRight::Review, ProjectRight::EditPages, ProjectRight::EditProject].iter().any(|r| caller.reaches(&name, *r)) {
+                return Err(AppError::new(StatusCode::FORBIDDEN, format!("you may only view project '{name}'")));
             }
-            if !plan.lock.is_empty() {
-                server.sessions.lock(&name, &req.session, &plan.lock, Instant::now()).map_err(|e| lock_error(e, Some(&stored)))?;
+            if let Some(refusal) = crate::store::newer_refusal(req.project.format) {
+                return Err(AppError::new(StatusCode::UNPROCESSABLE_ENTITY, refusal));
             }
-            (ignored, locked) = (plan.ignored, plan.lock);
-        }
-        None if req.strict && req.base_revision > 0 => {
-            return Err(AppError::new(StatusCode::CONFLICT, format!("revision {} is no longer kept: load the project again", req.base_revision)));
-        }
-        None => {}
-    }
-    let locks = server.sessions.locks(&name);
-    let mut owned = Owned::of(&locks, &req.session.session);
-    for t in &ignored {
-        owned.remove(*t);
-    }
-    if owned.project {
-        caller.need_reach(&name, ProjectRight::EditProject)?;
-        let removed = locks.iter().find(|l| match l.target {
-            Target::Page(id) => l.session != req.session.session && !req.project.pages.iter().any(|p| p.id == id),
-            Target::Project => false,
+            server.sessions.touch(&name, &req.session, Instant::now())?;
+            let entry = server.store.get(&name).ok_or_else(|| not_found(&name))?.clone();
+            let base = server.store.at(&name, req.base_revision).filter(|_| req.base_revision > 0).cloned();
+            // The signed-in user, otherwise the user the session was opened as (not the one sent).
+            let user = caller.user.clone().or_else(|| server.sessions.user(&req.session.session).map(String::from)).unwrap_or_default();
+            (caller, name.clone(), entry, base, server.sessions.locks(&name), user)
+        };
+        let (session, release) = (req.session.clone(), std::mem::take(&mut req.release));
+        let (of, rights) = (name.clone(), caller.clone());
+        let planned = blocking(move || -> Result<_> {
+            // An older program sends definition points without their lines: bound as the stored ones are,
+            // so that only what its user changed counts as a change.
+            req.project.pages.iter_mut().for_each(|pg| pg.bind_points());
+            if let Some(user) = &rights.user {
+                openecraft_core::review::sign(&entry.project.review, &mut req.project.review, user);
+            }
+            let (plan, changed) = planned(&req, &of, &rights, &entry.project, base.as_ref(), &locks)?;
+            Ok((req, entry, plan, changed))
         });
-        if let Some(l) = removed {
-            return Err(AppError::new(StatusCode::CONFLICT, format!("{} cannot be deleted, it is locked by {}", describe(l.target, Some(&stored)), l.user)).code(error_codes::LOCKED));
+        let (req, entry, SavePlan { ignored, lock: locked, .. }, changed) = planned.await??;
+        #[cfg(test)]
+        compared(&state).await;
+        let locks = {
+            let mut server = lock_server(&state);
+            // The session may have ended while the projects were compared, and its locks with it.
+            server.sessions.touch(&name, &session, Instant::now())?;
+            if !locked.is_empty() {
+                server.sessions.lock(&name, &session, &locked, Instant::now()).map_err(|e| lock_error(e, Some(&entry.project)))?;
+            }
+            server.sessions.locks(&name)
+        };
+        let (of, own, without) = (name.clone(), session.session.clone(), ignored.clone());
+        let merged = blocking(move || -> Result<_> {
+            let (mine, old) = (&req.project, &entry.project);
+            // One the rights on working sections do not allow frees what was locked for this save alone.
+            let merged = merged(mine, &of, &caller, old, &locks, &own, &without)?;
+            let prepared = match merged.and_then(|project| Ok(Prepared::save(&of, &entry, project, &user, openecraft_auth::unix_now())?)) {
+                Ok(prepared) => prepared,
+                refused => return Ok(refused),
+            };
+            // Never an answer that says a change is saved which is not. What the rights on working sections set back on
+            // purpose ([`SectionRights::admit`]) is none.
+            if changed && without.is_empty() && prepared.is_as_stored() && changes(old, &merge(old, mine, &Owned::of(&locks, &own))).is_empty() {
+                log::error!("a save of {of} had changes and stored none of them");
+                return Ok(Err(AppError::new(StatusCode::CONFLICT, format!("not saved: the changes have no place in project '{of}' as it is now: load it again"))));
+            }
+            Ok(Ok(prepared))
+        });
+        let prepared = match merged.await?? {
+            Ok(prepared) => prepared,
+            Err(e) => {
+                lock_server(&state).sessions.release(&name, &session, &locked, Instant::now())?;
+                return Err(e);
+            }
+        };
+        let begun = begin(&state, &name, &session.session, prepared)?;
+        let revision = stored(&state, begun).await?;
+        let mut server = lock_server(&state);
+        server.sessions.saved(&session.session);
+        log::info!("{} saved {name} (revision {revision})", session.user);
+        // The save is made: a session that ended meanwhile, with its locks, does not fail it.
+        let _ = server.sessions.release(&name, &session, &release, Instant::now());
+        if !ignored.is_empty() {
+            log::info!("{} saved {name} without {} changed targets", session.user, ignored.len());
         }
-    }
-    if !owned.pages.is_empty() {
-        caller.need_reach(&name, ProjectRight::EditPages)?;
-    }
-    let mut merged = merge(&stored, &req.project, &owned);
-    if let Err(e) = caller.admit(&name, &stored, &mut merged) {
-        // What was locked for this save alone is free again.
-        server.sessions.release(&name, &req.session, &locked, Instant::now())?;
-        return Err(e);
-    }
-    server.may_raise_format(&name, &req.session.session, &merged)?;
-    // The signed-in user, otherwise the user the session was opened as (not the one sent).
-    let user = caller.user.clone().or_else(|| server.sessions.user(&req.session.session).map(String::from)).unwrap_or_default();
-    let revision = server.store.save(&name, merged, &user, openecraft_auth::unix_now())?;
-    server.sessions.saved(&req.session.session);
-    log::info!("{} saved {name} (revision {revision})", req.session.user);
-    server.sessions.release(&name, &req.session, &req.release, Instant::now())?;
-    if !ignored.is_empty() {
-        log::info!("{} saved {name} without {} changed targets", req.session.user, ignored.len());
-    }
-    let mut snapshot = server.snapshot(&name, Some(&req.session.session))?;
-    snapshot.ignored = ignored;
-    Ok(Json(snapshot))
+        let mut snapshot = server.snapshot(&name, Some(&session.session))?;
+        snapshot.ignored = ignored;
+        Ok(Json(snapshot))
+    })
+    .await
 }
 
 async fn status(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>, Json(session): Json<Session>) -> Result<Json<Status>> {
@@ -873,47 +1094,59 @@ async fn session_snapshot(State(state): State<AppState>, headers: HeaderMap, Pat
 }
 
 async fn lock(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>, Json(req): Json<LockRequest>) -> Result<Json<Status>> {
-    let (mut server, caller) = server(&state, &headers)?;
-    let name = canonical(&server, name);
-    caller.see(&name)?;
-    caller.owns(&req.session)?;
-    for t in &req.targets {
-        caller.need_reach(&name, right_of(*t))?;
-    }
-    let entry = server.store.get(&name).ok_or_else(|| not_found(&name))?;
-    if let Some(missing) = req.targets.iter().find(|t| match t {
-        Target::Page(id) => !entry.project.pages.iter().any(|p| p.id == *id),
-        Target::Project => false,
-    }) {
-        return Err(AppError::new(StatusCode::NOT_FOUND, format!("{} does not exist on the server", describe(*missing, None))));
-    }
-    let project = entry.project.clone();
-    if let Some(sections) = caller.sections(&name) {
-        req.targets.iter().try_for_each(|t| sections.may_lock(&project, *t)).map_err(|reason| AppError::new(StatusCode::FORBIDDEN, reason))?;
-    }
-    server.sessions.lock(&name, &req.session, &req.targets, Instant::now()).map_err(|e| lock_error(e, Some(&project)))?;
-    Ok(Json(server.status(&name, Some(&req.session.session))?))
+    let project = name.clone();
+    alone(&state, &project, |state| async move {
+        let (mut server, caller) = server(&state, &headers)?;
+        let name = canonical(&server, name);
+        caller.see(&name)?;
+        caller.owns(&req.session)?;
+        for t in &req.targets {
+            caller.need_reach(&name, right_of(*t))?;
+        }
+        let entry = server.store.get(&name).ok_or_else(|| not_found(&name))?;
+        if let Some(missing) = req.targets.iter().find(|t| match t {
+            Target::Page(id) => !entry.project.pages.iter().any(|p| p.id == *id),
+            Target::Project => false,
+        }) {
+            return Err(AppError::new(StatusCode::NOT_FOUND, format!("{} does not exist on the server", describe(*missing, None))));
+        }
+        let project = entry.project.clone();
+        if let Some(sections) = caller.sections(&name) {
+            req.targets.iter().try_for_each(|t| sections.may_lock(&project, *t)).map_err(|reason| AppError::new(StatusCode::FORBIDDEN, reason))?;
+        }
+        server.sessions.lock(&name, &req.session, &req.targets, Instant::now()).map_err(|e| lock_error(e, Some(&project)))?;
+        Ok(Json(server.status(&name, Some(&req.session.session))?))
+    })
+    .await
 }
 
 async fn release(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>, Json(req): Json<LockRequest>) -> Result<Json<Status>> {
-    let (mut server, caller) = server(&state, &headers)?;
-    let name = canonical(&server, name);
-    caller.see(&name)?;
-    caller.owns(&req.session)?;
-    server.exists(&name)?;
-    server.sessions.release(&name, &req.session, &req.targets, Instant::now())?;
-    Ok(Json(server.status(&name, Some(&req.session.session))?))
+    let project = name.clone();
+    alone(&state, &project, |state| async move {
+        let (mut server, caller) = server(&state, &headers)?;
+        let name = canonical(&server, name);
+        caller.see(&name)?;
+        caller.owns(&req.session)?;
+        server.exists(&name)?;
+        server.sessions.release(&name, &req.session, &req.targets, Instant::now())?;
+        Ok(Json(server.status(&name, Some(&req.session.session))?))
+    })
+    .await
 }
 
 async fn close(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>, Json(session): Json<Session>) -> Result<Json<Status>> {
-    let (mut server, caller) = server(&state, &headers)?;
-    let name = canonical(&server, name);
-    caller.see(&name)?;
-    caller.owns(&session)?;
-    server.exists(&name)?;
-    server.sessions.close(&name, &session)?;
-    log::info!("{} closed {name}", session.user);
-    Ok(Json(server.status(&name, None)?))
+    let project = name.clone();
+    alone(&state, &project, |state| async move {
+        let (mut server, caller) = server(&state, &headers)?;
+        let name = canonical(&server, name);
+        caller.see(&name)?;
+        caller.owns(&session)?;
+        server.exists(&name)?;
+        server.sessions.close(&name, &session)?;
+        log::info!("{} closed {name}", session.user);
+        Ok(Json(server.status(&name, None)?))
+    })
+    .await
 }
 
 /// A project as the web page shows it: the view with the locks and the users working on
@@ -1046,46 +1279,65 @@ async fn save_inspection(
         let tag = if req.circuit.trim().is_empty() { &req.source } else { &req.circuit };
         return Err(AppError::new(StatusCode::NOT_FOUND, format!("circuit or source '{tag}' not found")));
     }
-    {
-        let (mut server, caller) = server(&state, &headers)?;
-        let user = caller.name(&req.user, &server.users)?;
-        let entry = server.store.get(&name).ok_or_else(|| not_found(&name))?;
-        let stored = &entry.project.inspection;
-        let rev = match &record {
-            Record::Circuit(_) => stored.result(&req.circuit).map_or(0, |r| r.rev),
-            Record::Source(_) => stored.source(&req.source).map_or(0, |r| r.rev),
-            Record::Header => stored.header.rev,
+    let (project, asked) = (answer.name.clone(), headers.clone());
+    alone(&state, &project, |state| async move {
+        let (caller, user, entry) = {
+            let (server, caller) = server(&state, &asked)?;
+            // Judged again: this is the moment nobody else changes the project.
+            caller.see(&name)?;
+            if !records(&caller.rights(&name).into_iter().collect::<Vec<_>>()) {
+                return Err(AppError::new(StatusCode::FORBIDDEN, format!("you may not enter inspection results in project '{name}'")));
+            }
+            let user = caller.name(&req.user, &server.users)?;
+            let entry = server.store.get(&name).ok_or_else(|| not_found(&name))?;
+            let stored = &entry.project.inspection;
+            let rev = match &record {
+                Record::Circuit(_) => stored.result(&req.circuit).map_or(0, |r| r.rev),
+                Record::Source(_) => stored.source(&req.source).map_or(0, |r| r.rev),
+                Record::Header => stored.header.rev,
+            };
+            if rev != req.rev {
+                return Err(AppError::new(StatusCode::CONFLICT, format!("{what} were changed meanwhile: load them again")));
+            }
+            let entry = entry.clone();
+            (caller, user, entry)
         };
-        if rev != req.rev {
-            return Err(AppError::new(StatusCode::CONFLICT, format!("{what} were changed meanwhile: load them again")));
-        }
-        let mut project = entry.project.clone();
-        match &record {
-            Record::Circuit(fields) => {
-                for (field, value) in fields {
-                    inspection::set(&mut project, &req.circuit, *field, value).map_err(bad)?;
+        let (of, by) = (name.clone(), user.clone());
+        let prepared = blocking(move || -> Result<Option<Prepared>> {
+            let mut project = entry.project.clone();
+            match &record {
+                Record::Circuit(fields) => {
+                    for (field, value) in fields {
+                        inspection::set(&mut project, &req.circuit, *field, value).map_err(bad)?;
+                    }
+                    if project.inspection.result(&req.circuit).is_some_and(|r| r.tester.is_empty() && r.rev > 0) {
+                        inspection::set(&mut project, &req.circuit, inspection::Field::Tester, &by).map_err(bad)?;
+                    }
                 }
-                if project.inspection.result(&req.circuit).is_some_and(|r| r.tester.is_empty() && r.rev > 0) {
-                    inspection::set(&mut project, &req.circuit, inspection::Field::Tester, &user).map_err(bad)?;
+                Record::Source(fields) => {
+                    for (field, value) in fields {
+                        inspection::set_source(&mut project, &req.source, *field, value).map_err(bad)?;
+                    }
+                }
+                Record::Header => {
+                    inspection::set_header_all(&mut project, req.values.iter().map(|(k, v)| (k.as_str(), v.as_str()))).map_err(bad)?;
                 }
             }
-            Record::Source(fields) => {
-                for (field, value) in fields {
-                    inspection::set_source(&mut project, &req.source, *field, value).map_err(bad)?;
-                }
+            if project.inspection == entry.project.inspection {
+                return Ok(None);
             }
-            Record::Header => {
-                inspection::set_header_all(&mut project, req.values.iter().map(|(k, v)| (k.as_str(), v.as_str()))).map_err(bad)?;
-            }
-        }
-        if project.inspection != entry.project.inspection {
-            caller.admit(&name, &entry.project, &mut project)?;
-            server.may_raise_format(&name, "", &project)?;
-            let revision = server.store.save(&name, project, &user, openecraft_auth::unix_now())?;
+            caller.admit(&of, &entry.project, &mut project)?;
+            refuse_not_finite(&project)?;
+            Ok(Some(Prepared::save(&of, &entry, project, &by, openecraft_auth::unix_now())?))
+        });
+        if let Some(prepared) = prepared.await?? {
+            let revision = stored(&state, begin(&state, &name, "", prepared)?).await?;
             log::info!("{user} entered {what} of the inspection in {name} (revision {revision})");
         }
-    }
-    let (viewed, answer) = viewed(&state, &headers, name).await?;
+        Ok(())
+    })
+    .await?;
+    let (viewed, answer) = viewed(&state, &headers, answer.name).await?;
     let lang = q.lang();
     Ok(Json(blocking(move || inspection_sheet(&viewed, answer, lang)).await?))
 }

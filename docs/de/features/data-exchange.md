@@ -100,7 +100,11 @@ Layer bleiben; *Neu laden aus…* liest einen neuen Stand aus einer anderen Date
 verknüpft diese. Der DXF- / DWG-Export einer Seite mit der Option `reference` schreibt
 die Seite in den Koordinaten dieser Referenzzeichnung, ohne Rahmen, damit das andere
 Gewerk sie als externe Referenz übernimmt; `with_reference` fügt die Referenzzeichnungen
-selbst auf eigenen Layern hinzu. Die Kommandozeile und der MCP-Server haben
+selbst auf eigenen Layern hinzu.
+Drei Optionen schreiben eine DXF-Datei für Programme, die weniger lesen: `index_colors` (die
+nächste Farbe des Farbindex statt Echtfarben), `no_line_weights` und `utf8` (Texte in UTF-8,
+AutoCAD 2007). Die Dialoge des Symboleditors und der Schriftfelder bieten sie auch an; ohne
+sie wird die Datei wie bisher geschrieben. Die Kommandozeile und der MCP-Server haben
 `add_reference_drawing`, `reload_reference_drawings`, `list_reference_drawings`,
 `set_reference_drawing` und `delete_reference_drawing`.
 

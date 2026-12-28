@@ -128,6 +128,8 @@ pub struct DxfDraw {
     /// DXF layers with a dashing line type: the lines drawn solid on them are written
     /// CONTINUOUS, since the page draws its dashes itself.
     dashed_layers: HashSet<String>,
+    /// The line type of the graphic of a symbol that is written.
+    line_type: Option<&'static str>,
     /// Placed symbols as block references; otherwise exploded.
     blocks: bool,
     /// Block definitions in the order of their first use: name and entities.
@@ -306,7 +308,7 @@ impl DxfDraw {
     }
 
     fn new(user_layers: HashMap<String, String>, h: f32, blocks: bool) -> DxfDraw {
-        DxfDraw { out: String::new(), dx: 0.0, h, user_layer: None, user_layers, dashed_layers: HashSet::new(), blocks, defs: Vec::new(), symbol: None, sink: Sink::Out, field: None, place: None, exact_colours: false, objects: String::new() }
+        DxfDraw { out: String::new(), dx: 0.0, h, user_layer: None, user_layers, dashed_layers: HashSet::new(), line_type: None, blocks, defs: Vec::new(), symbol: None, sink: Sink::Out, field: None, place: None, exact_colours: false, objects: String::new() }
     }
 
     fn target(&mut self) -> &mut String {
@@ -359,10 +361,11 @@ impl DxfDraw {
         let name = self.layer_name(ink);
         let solid_on_dashed = !dashed && matches!(kind, "LINE" | "POLYLINE" | "CIRCLE") && self.dashed_layers.contains(&name);
         let colour = colour_codes(ink, self.exact_colours);
+        let line_type = self.line_type.unwrap_or("DASHED");
         let out = self.target();
         let _ = write!(out, "0\n{kind}\n8\n{name}\n{colour}");
         if dashed {
-            out.push_str("6\nDASHED\n");
+            let _ = write!(out, "6\n{line_type}\n");
         } else if solid_on_dashed {
             out.push_str("6\nCONTINUOUS\n");
         }
@@ -771,11 +774,15 @@ fn symbol_graphic(d: &mut DxfDraw, prim: &Prim, inst: &SymbolInst) {
         let flipped = corners.map(|q| p(q.x, -q.y));
         logic_block(d, "OEC_IMAGE", corners[0], &["NAME", "CORNERS", "SOURCE", "DATA"], &[name.to_string(), setting_text(&flipped), source, data.to_string()]);
     };
+    d.line_type = match prim {
+        Prim::Line { dashed, .. } | Prim::Poly { dashed, .. } | Prim::Circle { dashed, .. } => Some(dashed.dxf()),
+        _ => None,
+    };
     match prim {
         Prim::Text { .. } | Prim::Field { .. } | Prim::PropertyBlock(_) => texts_of(prim).iter().for_each(|t| text_object(d, t)),
         Prim::Image { name, data, corners } => image(d, name, data, corners, String::new()),
         Prim::PartPicture { source, name, data, corners } => image(d, name, data, corners, setting_text(source)),
-        Prim::Line { a, b, dashed, color, width } => d.line(*a, *b, *width, look(*color), *dashed),
+        Prim::Line { a, b, dashed, color, width } => d.line(*a, *b, *width, look(*color), !dashed.is_solid()),
         // A fill and the outline drawn over it are two objects, read back as one graphic (`dxf_geometry::merge_fills`).
         Prim::Poly { pts, closed, fill, color, width, dashed, paint } => {
             if *fill {
@@ -783,7 +790,7 @@ fn symbol_graphic(d: &mut DxfDraw, prim: &Prim, inst: &SymbolInst) {
                 if pts.len() > 4 { d.filled_polygon(pts, &[], ink) } else { d.poly(pts, true, 0.0, ink, true) }
             }
             if !(*fill && paint.no_stroke) {
-                d.polyline(pts, *closed || *fill, *width, look(*color), *dashed);
+                d.polyline(pts, *closed || *fill, *width, look(*color), !dashed.is_solid());
             }
         }
         Prim::Circle { c, r, fill, color, width, dashed, paint } => {
@@ -791,11 +798,12 @@ fn symbol_graphic(d: &mut DxfDraw, prim: &Prim, inst: &SymbolInst) {
                 d.filled_circle(*c, *r, look(paint.fill_color.or(*color)));
             }
             if !(*fill && paint.no_stroke) {
-                d.ring(*c, *r, *width, look(*color), *dashed);
+                d.ring(*c, *r, *width, look(*color), !dashed.is_solid());
             }
         }
         prim => crate::render::draw_prims(d, std::slice::from_ref(prim), inst, Ink::Line),
     }
+    d.line_type = None;
 }
 
 /// The ink of an object of a symbol: its own colour, else the line colour.
@@ -1058,6 +1066,52 @@ pub fn page_dxf_in_reference(prj: &Project, an: &Analysis, page: usize, id: u64,
     let opts = Opts { hide_frame: true, hide_ref_drawings: !with_reference, ..Default::default() };
     draw_page(&mut d, prj, &an.index, an, page, &opts);
     Ok(d.finish(&layers, &attrs))
+}
+
+/// How a DXF file is written, for programs that do not read all of today's: the default is AutoCAD 2004 with true
+/// colours, line weights and ASCII texts. A DWG file has no such choice.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct DxfStyle {
+    /// Every colour is the nearest of the 255 of the colour index.
+    pub index_colors: bool,
+    /// Objects and layers have no line weight of their own.
+    pub no_line_weights: bool,
+    /// Texts are UTF-8, which programs read from AutoCAD 2007 on.
+    pub utf8: bool,
+}
+
+/// A DXF file without the true colours (group code 420) or line weights (370) of its layers and objects.
+pub fn plainer(dxf: &str, style: DxfStyle) -> String {
+    let mut out = String::with_capacity(dxf.len());
+    let mut section = "";
+    let mut object: Vec<(&str, &str)> = Vec::new();
+    let mut lines = dxf.lines();
+    loop {
+        let pair = lines.next().zip(lines.next());
+        if pair.is_none_or(|(code, _)| code.trim() == "0") {
+            if let Some(("2", name)) = object.get(1).filter(|_| object[0].1 == "SECTION").map(|(code, name)| (code.trim(), *name)) {
+                section = name;
+            }
+            let true_color = object.iter().find(|(code, _)| style.index_colors && code.trim() == "420").and_then(|(_, v)| v.trim().parse::<u32>().ok());
+            let index = true_color.map(|c| crate::graphics::aci_of([(c >> 16) as u8, (c >> 8) as u8, c as u8]));
+            // A layer that is off has its colour negated.
+            let off = object.iter().any(|(code, v)| code.trim() == "62" && v.trim().starts_with('-'));
+            let of_drawing = matches!(section, "TABLES" | "BLOCKS" | "ENTITIES");
+            for (code, value) in object.drain(..) {
+                let index = index.filter(|_| of_drawing);
+                match (code.trim(), index) {
+                    ("62", Some(_)) => {}
+                    ("420", Some(index)) => out.push_str(&format!(" 62\n{}{index}\n", if off { "-" } else { "" })),
+                    ("370", _) if of_drawing && style.no_line_weights => {}
+                    _ => out.extend([code, "\n", value, "\n"]),
+                }
+            }
+        }
+        match pair {
+            Some(pair) => object.push(pair),
+            None => return out,
+        }
+    }
 }
 
 #[cfg(test)]

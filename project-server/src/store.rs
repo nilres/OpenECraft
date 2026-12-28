@@ -8,6 +8,8 @@
 
 use crate::backup;
 use crate::folders::{self as tree, Folders};
+#[cfg(test)]
+use writing::Begun;
 use openecraft_core::fsys;
 use openecraft_core::collab::{changes, name_key, stored_name, CopySource, ProjectMeta, Saved, ID_BLOCK};
 use openecraft_core::model::{FileFormat, Project, NEWEST_FORMAT};
@@ -18,6 +20,8 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime};
+
+pub mod writing;
 
 /// Project files of earlier versions of the server.
 const OLD_EXT: &str = "oec";
@@ -55,6 +59,8 @@ struct Skipped {
     wait: Duration,
     /// Its files when it was last looked at ([`listing`]).
     files: Listing,
+    /// It is being looked at ([`Store::due_skipped`]).
+    looked_at: bool,
 }
 
 /// The files of a project in the data directory with their sizes and times.
@@ -99,13 +105,16 @@ pub struct Store {
     folders: Folders,
     /// The file of the folders could not be read: it is not written over.
     folders_unread: bool,
+    /// Called in the writes ([`writing::Write::run`]).
+    #[cfg(test)]
+    pub gate: Option<writing::Gate>,
 }
 
 impl Store {
     /// A store that is not persisted (tests).
     #[cfg(test)]
     pub fn in_memory() -> Store {
-        Store { dir: None, projects: BTreeMap::new(), past: BTreeMap::new(), tracked: BTreeMap::new(), skipped: BTreeMap::new(), state_due: BTreeSet::new(), notes: BTreeMap::new(), folders: Folders::default(), folders_unread: false }
+        Store { dir: None, projects: BTreeMap::new(), past: BTreeMap::new(), tracked: BTreeMap::new(), skipped: BTreeMap::new(), state_due: BTreeSet::new(), notes: BTreeMap::new(), folders: Folders::default(), folders_unread: false, gate: None }
     }
 
     /// Opens (and creates) the data directory and loads its projects. Project files
@@ -157,7 +166,7 @@ impl Store {
                 Err(e) => {
                     log::error!("skipping project {name}, its files are left as they are: {e}");
                     let files = listing(dir, &name);
-                    skipped.insert(name, Skipped { why: e, old, next: Instant::now() + RETRY.0, wait: RETRY.0, files });
+                    skipped.insert(name, Skipped { why: e, old, next: Instant::now() + RETRY.0, wait: RETRY.0, files, looked_at: false });
                 }
             }
         }
@@ -175,7 +184,7 @@ impl Store {
         let folders = read.unwrap_or_default();
         // A skipped project keeps its place for the version that reads it.
         let folders = folders.tidy(|name| projects.contains_key(name) || skipped.contains_key(name));
-        Ok(Store { dir: Some(dir.to_path_buf()), projects, past: BTreeMap::new(), tracked, skipped, state_due, notes, folders, folders_unread })
+        Ok(Store { dir: Some(dir.to_path_buf()), projects, past: BTreeMap::new(), tracked, skipped, state_due, notes, folders, folders_unread, #[cfg(test)] gate: None })
     }
 
     /// The projects found at start that could not be read, with the reason: their files are left as they are.
@@ -183,37 +192,12 @@ impl Store {
         self.skipped.iter().map(|(name, skipped)| (name.clone(), skipped.why.clone())).collect()
     }
 
-    /// Tries the skipped projects again that are due at `now`: a file another program held, a drive that was not
-    /// ready or a project restored from a backup needs no restart. The wait doubles with every try. A project whose files
-    /// changed since the last look is being restored: it is looked at again after the first wait, and read once its files
-    /// stay as they are.
+    /// Looks at the skipped projects that are due at `now`, all steps at once.
+    #[cfg(test)]
     pub fn retry_skipped(&mut self, now: Instant) {
-        let Some(dir) = self.dir.clone() else { return };
-        let due: Vec<String> = self.skipped.iter().filter(|(_, skipped)| skipped.next <= now).map(|(name, _)| name.clone()).collect();
-        for name in due {
-            let Some(skipped) = self.skipped.get_mut(&name) else { continue };
-            let files = listing(&dir, &name);
-            if files != skipped.files {
-                (skipped.files, skipped.wait, skipped.next) = (files, RETRY.0, now + RETRY.0);
-                continue;
-            }
-            match load(&dir, &name, skipped.old) {
-                Ok((entry, files, due)) => {
-                    if due {
-                        self.state_due.insert(name.clone());
-                    }
-                    log::info!("project {name} is served now");
-                    note(&mut self.notes, &name, files.as_ref());
-                    self.skipped.remove(&name);
-                    self.tracked.insert(name.clone(), files);
-                    self.projects.insert(name, entry);
-                }
-                Err(e) => {
-                    skipped.wait = (skipped.wait * 2).min(RETRY.1);
-                    skipped.next = now + skipped.wait;
-                    skipped.why = e;
-                }
-            }
+        for due in self.due_skipped(now) {
+            let found = due.look();
+            self.looked(&due.name, now, Some(found));
         }
     }
 
@@ -259,129 +243,23 @@ impl Store {
         self.projects.keys().chain(self.skipped.keys()).find(|n| name_key(n) == key).map(String::as_str)
     }
 
-    /// Stores `entry` under `name`: in memory only if writing the files succeeded. The files are
-    /// written in the format of the project ([`Entry::format`]); the first time they are raised to
-    /// a newer one the state before is kept, without that copy nothing is written.
-    ///
-    /// Files that are recorded count as written, also when another program holds one: the next access finishes
-    /// them. The answer is the error of the state file: the project is stored then, its record is not.
-    fn put(&mut self, name: &str, mut entry: Entry) -> io::Result<Option<io::Error>> {
-        entry.project.next_id = entry.next_id;
-        entry.format = entry.project.file_format();
-        if let Some(dir) = &self.dir {
-            if let Some(from) = self.projects.get(name).map(|old| old.format).filter(|from| *from < entry.format) {
-                match backup::keep(dir, name, entry.format) {
-                    Ok(Some(kept)) => log::info!("{name} changes from file format {from} to {}: the project as it was is kept in {}", entry.format, kept.display()),
-                    Ok(None) => {}
-                    Err(e) => {
-                        let e = format!("{name} was not saved: it would change from file format {from} to {}, and the server could not keep a copy of it before ({e}); the stored project is unchanged", entry.format);
-                        return Err(io::Error::other(e));
-                    }
-                }
-            }
-            let path = index(dir, name);
-            let files = self.tracked.entry(name.to_string()).or_default();
-            match FolderStore::save_recorded(&path, &entry.project, files) {
-                Ok(saved) if saved.foreign > 0 => log::warn!("{}: {} files were changed by another program; they are not part of the project until the server is started again", path.display(), saved.foreign),
-                Ok(_) => {}
-                // The server's project counts: files another program changed are replaced.
-                Err(e) => {
-                    log::warn!("{e}; the files are replaced by the project of the server");
-                    let seen = files.take();
-                    if let Err(e) = FolderStore::save_recorded(&path, &entry.project, files) {
-                        // Nothing was written: what is known of the files stays.
-                        *files = seen;
-                        return Err(io::Error::other(e));
-                    }
-                }
-            }
-            note(&mut self.notes, name, files.as_ref());
-            if let Some(why) = files.as_ref().and_then(Tracked::pending) {
-                log::warn!("a save of {name} is recorded but not finished: {why}; the next save or start finishes it");
-            }
-        }
-        self.projects.insert(name.to_string(), entry);
-        Ok(self.write_state(name).err())
-    }
-
-    /// Writes the state file of the project `name` as it is stored; one that fails is written later.
-    fn write_state(&mut self, name: &str) -> io::Result<()> {
-        let (Some(dir), Some(entry)) = (&self.dir, self.projects.get(name)) else { return Ok(()) };
-        let written = write_state(dir, name, entry, self.tracked.get(name).and_then(Option::as_ref));
-        if written.is_ok() {
-            self.state_due.remove(name);
-        } else {
-            self.state_due.insert(name.to_string());
-        }
-        written
-    }
-
     /// Adds a new project of `user` (the caller checks that the name is free); `now`
     /// in seconds since 1970, `from` the project it is a copy of. If its files cannot
     /// be written, nothing of it stays.
-    pub fn create(&mut self, name: &str, mut project: Project, user: &str, now: u64, from: Option<CopySource>) -> io::Result<()> {
-        refuse_newer(&project)?;
-        // The files of a skipped project are not written over (nor removed when that fails).
-        if let Some(other) = self.skipped.keys().find(|n| name_key(n) == name_key(name)) {
-            return Err(io::Error::new(io::ErrorKind::AlreadyExists, format!("{other} is a project on disk that the server could not open")));
-        }
-        project.normalize();
-        let (next_id, format) = (project.next_id, project.file_format());
-        let result = self.put(name, Entry { project, revision: 1, next_id, meta: ProjectMeta::created(user, now), copied_from: from, format, saves: Vec::new() });
-        let result = result.and_then(|state| state.map_or(Ok(()), Err));
-        if result.is_err() {
-            self.projects.remove(name);
-            self.state_due.remove(name);
-            self.tracked.remove(name);
-            if let Some(dir) = &self.dir {
-                let _ = std::fs::remove_dir_all(dir.join(name));
-                let _ = std::fs::remove_file(state_file(dir, name));
-            }
-        }
-        result
+    #[cfg(test)]
+    pub fn create(&mut self, name: &str, project: Project, user: &str, now: u64, from: Option<CopySource>) -> io::Result<()> {
+        let write = self.begin_create(name, project, user, now, from)?;
+        self.finish(write.run()).map(|_| ())
     }
 
     /// Replaces the project; a new revision, last changed by `user` at `now`, if it
     /// changed. Returns the revision.
+    #[cfg(test)]
     pub fn save(&mut self, name: &str, project: Project, user: &str, now: u64) -> io::Result<u64> {
-        refuse_newer(&project)?;
-        let Some(old) = self.projects.get(name) else {
-            return Err(io::Error::new(io::ErrorKind::NotFound, name.to_string()));
-        };
-        let mut project = project;
-        project.next_id = old.next_id;
-        project.format = project.file_format();
-        if project == old.project {
-            let revision = old.revision;
-            if self.state_due.contains(name) {
-                self.write_state(name).map_err(|e| unrecorded(revision, &e))?;
-            }
-            return Ok(revision);
+        match self.begin_save(name, project, user, now)? {
+            Begun::Stored(revision) => Ok(revision),
+            Begun::Write(write) => self.finish(write.run()),
         }
-        // One revision at most is not recorded: with a second one a restart would give the number of the first to the
-        // files of the second, and a client that knows the first would count as up to date.
-        if self.state_due.contains(name) {
-            self.write_state(name).map_err(|e| io::Error::other(format!("not saved: the server could not record the revision before ({e}); an administrator has to make room on the disk of the server or correct the rights of its data directory")))?;
-        }
-        let Some(old) = self.projects.get(name) else {
-            return Err(io::Error::new(io::ErrorKind::NotFound, name.to_string()));
-        };
-        let before = (old.revision, old.project.clone());
-        let mut meta = old.meta.clone();
-        meta.changed(user, now);
-        let format = project.format;
-        let revision = old.revision + 1;
-        let mut saves = old.saves.clone();
-        saves.push(Saved { revision, user: user.into(), at: now, targets: changes(&old.project, &project).into_iter().collect() });
-        saves.drain(..saves.len().saturating_sub(KEPT_SAVES));
-        let entry = Entry { project, revision, next_id: old.next_id, meta, copied_from: old.copied_from.clone(), format, saves };
-        let state = self.put(name, entry)?;
-        let past = self.past.entry(name.to_string()).or_default();
-        past.push_back(before);
-        if past.len() > KEPT_REVISIONS {
-            past.pop_front();
-        }
-        state.map_or(Ok(revision), |e| Err(unrecorded(revision, &e)))
     }
 
     /// Removes the project with its folder, its state file and the copies kept of it ([`backup`]).

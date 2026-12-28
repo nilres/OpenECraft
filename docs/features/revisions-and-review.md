@@ -47,6 +47,46 @@ for another reason and are never unlocked this way. On the command line and in M
 that changes the project takes the parameter `start_revision` for that yes; without it the
 refusal names the pages and the parameter.
 
+## Programs and AI agents
+
+Releases and safety sign-offs are left to a person. A script, a plugin or an AI agent prepares them and is refused when a
+step would complete one, by whatever command:
+
+- releasing a revision, changing or deleting a released one, approvals and approvers;
+- accepting a finding of a safety check (safety functions, short circuit, busbar and assembly ratings);
+- the inspector, the tester, the answers OK and Not OK, the limits and the signature of the inspection report, and any
+  change of a signed report;
+- taking a protection off, and unlocking released pages without starting the next revision;
+- measured values an inspector or a tester answers for, and who approved a page or the project in the title block;
+- taking over a branch that brings one of these.
+
+A program can start the next revision as a draft when one is released, fill in measured values, and suggest a change
+of the check settings or an acceptance with `suggest_check_change`. A person confirms or dismisses it in the *Check settings*.
+
+*Check settings › Programs and AI agents* sets what programs may change of the check settings: everything (the default),
+only suggestions for the safety checks, for a lower required performance level or a safety function removed and for the rule sets, or only
+suggestions. Where a program lowers such a level, the accepted messages of that safety function count again. A program cannot change this setting. Each
+change a program makes is recorded with its date, the program and the value before; the *Revisions* pane lists those since the last
+release beside the button that releases, and always shows the setting in force. The setting is saved in the project; an older version
+of OpenECraft that saves the project resets it to the default.
+
+Before a release a person sees which safety checks are off or lowered now, with the number of their findings, whoever changed
+them and whenever: in the *Revisions* pane, in the question that starts the next revision and in the question at a terminal. A
+check that is off stays off after the release, and is named again before the next one.
+
+The setting does not cover the data the safety checks work with: the supply, the channels of a safety function, the declared
+ratings of an enclosure. A program may always enter them; each change is recorded and listed with the others. Changes of part data (breaking capacity, for example) are not recorded. When the project
+later gives other verdicts or limits than those an inspection report was signed with, the report shows the signature as
+*Out of date*.
+
+Before a branch is merged, the *Project branches* pane lists the releases and sign-offs it brings, with their names and dates. It cannot
+tell which program wrote them. Over MCP an agent also writes a project over no other existing one, and repairs a project folder only with files as they were last saved: an earlier copy would bring back what a person changed since. An AI agent with a shell can run git or `merge_project_file` itself; the refusal holds for MCP only. A check scheme whose file another program changes is taken over and recorded while the project is
+open; one changed while it was closed is named in the *Revisions* pane. A master library the project follows is recorded the same way.
+
+The program takes an edit in the editor as made by a person, unless a plugin or a stored script made it. The question
+at a terminal protects against accidents and ordinary agents, not against somebody with a terminal of their own. Nor can the
+program tell who controls the mouse or changed a project file outside it.
+
 ## Release workflow
 
 With approvers defined (*Project data › Revisions… › Approval
@@ -107,7 +147,8 @@ locked. On the project server they are merged record by record without locks.
 **PDF comments** a reviewer made in a PDF export (Acrobat or another viewer: notes,
 text boxes, highlights, shapes, replies) are imported into the review layer
 (*Review › Import PDF comments…*, command `import_pdf_comments`); rectangles and
-lines also become redline markup, comments imported before are skipped.
+lines also become redline markup, comments imported before are skipped. A comment goes to the page it was made on, also when
+only some pages were exported, or pages were moved since.
 
 The name on comments, replies, markups, approvals and new revisions, which is also the
 name checked against the approvers, is a name the project server knows (the user of the
@@ -162,7 +203,11 @@ until the branch is merged; both refuse any other edit with the reason.
 - **The lists beside the pages** mark the same with 🔒 and the reason: a device, a cable or a row of *Edit in table* of which
   something is kept, with the commands and cells off that would be refused, and on a branch or with rights on a section the parts
   of the project and the panel layout as a whole. *Fill* and *Replace* in the table and a replacement of symbols throughout the
-  project leave out what is kept and say before how many and why.
+  project leave out what is kept and say before how many and why; so do a CSV or Excel file read into a table, *Copy into project and
+  edit all N placements* and an update of macro boxes.
+- **Terminal strips, Plugs, PLC and Unplaced** turn off what would be refused, with the reason: the jumpers and settings of a strip, a
+  terminal or pin that may not be moved, a card, its start byte and its points. The potentials, the PLC hardware and the
+  symbols of the project are read only as a whole on a branch and with rights on a section.
 - **Changes of the project since** reach the branch with *Take project changes*: what is outside the section is taken as it is, what
   is inside is merged. The branch keeps its objects and those it made. What the project added to the section meanwhile stays
   read only on the branch, since the project does not hold it, and new objects follow the filter as the project has it now.

@@ -32,8 +32,12 @@ impl PageAction {
     }
 }
 
-/// An entry no symbol stands for yet, dragged into the page or (true) clicked.
-pub fn free_entry(ui: &mut egui::Ui, id: (&str, &str, &str), payload: crate::editor::PlacePayload, text: String) -> bool {
+/// An entry no symbol stands for yet, dragged into the page or (true) clicked; `why` it may be placed nowhere.
+pub fn free_entry(ui: &mut egui::Ui, id: (&str, &str, &str), payload: crate::editor::PlacePayload, text: String, why: Option<&str>) -> bool {
+    if let Some(why) = why {
+        ui.weak(format!("🔒 {text}")).on_hover_text(why);
+        return false;
+    }
     drag_source(ui, ui.make_persistent_id(id), payload, |ui| ui.selectable_label(false, RichText::new(text).weak()).on_hover_text(tr("Click, or drag it into the page"))).clicked()
 }
 

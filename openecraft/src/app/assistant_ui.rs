@@ -45,17 +45,9 @@ impl Workspace for Tools<'_> {
             return self.take_program(ran);
         }
         let tools = openecraft_assistant::host::project_tools(plugins);
-        let mut no_files = |_: &Project, name: &str, args: &mut Map<String, Value>| -> Result<(), String> {
-            if openecraft_assistant::host::names_file(name, args) {
-                return Err(openecraft_api::coded(
-                    openecraft_api::ErrorKind::Refused,
-                    format!("{name} reads and writes no files here"),
-                ));
-            }
-            Ok(())
-        };
+        let mut check = |_: &Project, name: &str, args: &mut Map<String, Value>| openecraft_assistant::host::check_program_call(name, args);
         self.0.with_dynamic_batch(openecraft_core::engine::Origin::Mcp, RUN_CODE.name, |batch| {
-            openecraft_assistant::codemode::run_in_batch(code, dry_run, plugins, &tools, offer, batch, read_only, &mut no_files, &|| false)
+            openecraft_assistant::codemode::run_in_batch(code, dry_run, plugins, &tools, offer, batch, read_only, &mut check, &|| false)
         })
     }
 
@@ -66,6 +58,12 @@ impl Workspace for Tools<'_> {
             Ok(())
         })?;
         Ok(value)
+    }
+
+    fn sender(&self) -> openecraft_core::store::history::Writer {
+        let mut writer = self.0.writer.beside();
+        writer.set_origin(openecraft_core::engine::Origin::Mcp);
+        writer
     }
 
     fn folder(&self) -> Option<(openecraft_core::fsys::Fs, std::path::PathBuf)> {
@@ -97,6 +95,9 @@ impl Workspace for Tools<'_> {
         self.settle()?;
         let next = self.0.history.next_undo().map(|t| (t.origin, t.command.clone()));
         let can = agents_step(next, "take back")?;
+        if let Some(why) = self.0.history.next_undo().and_then(|t| openecraft_core::signoff::moved(&self.0.prj, &t.inverse().ops, true)) {
+            return Err(why);
+        }
         let refused = self.0.refused.len();
         if can {
             if rest && self.0.can_undo_rest() {
@@ -112,6 +113,9 @@ impl Workspace for Tools<'_> {
         self.settle()?;
         let next = self.0.history.next_redo().map(|t| (t.origin, t.command.clone()));
         let can = agents_step(next, "bring again")?;
+        if let Some(why) = self.0.history.next_redo().and_then(|t| openecraft_core::signoff::moved(&self.0.prj, &t.ops, true)) {
+            return Err(why);
+        }
         let refused = self.0.refused.len();
         if can {
             self.0.redo();
@@ -230,6 +234,7 @@ impl App {
         let (page, selection) = self.agent_view();
         let busy = self.input_busy(ctx);
         let tabs = self.ordered_page_tabs();
+        self.name_program(None);
         let a = &mut self.assistant;
         let (changed, wanted) = {
             let mut work = Tools(&mut self.session, busy, None);
@@ -434,6 +439,16 @@ impl App {
         }
     }
 
+    /// Names who makes the next steps of an agent in the record of changed check settings: the client of the endpoint that
+    /// sent `message`, as far as it says its name, else the provider of the chat.
+    fn name_program(&mut self, message: Option<&Value>) {
+        let name = match message {
+            Some(message) => mcp::client_name(message).map_or_else(|| "MCP".to_string(), |client| format!("MCP ({client})")),
+            None => self.assistant.settings.provider().map_or_else(|| "AI assistant".to_string(), |p| format!("AI assistant ({})", p.name)),
+        };
+        self.session.history.program = openecraft_core::history::Program { name, person: String::new(), today: Some(openecraft_ui::io::today), ..Default::default() };
+    }
+
     /// Applies what the program changed, answers its agent and tells the user.
     fn program_ended(&mut self, ctx: &egui::Context, from: Asker, ran: Ran, view: &mut (usize, Vec<u64>)) {
         let changes = ran.result.as_ref().ok().filter(|(_, next)| next.is_some()).and_then(|(value, _)| value["changes_count"].as_u64());
@@ -442,6 +457,7 @@ impl App {
             Asker::Agent(inc) | Asker::ChatProgram(inc) => self.answer_external(ctx, inc, view, Some(ran)),
             Asker::Chat => {
                 let busy = self.input_busy(ctx);
+                self.name_program(None);
                 let (changed, wanted) = {
                     let mut work = Tools(&mut self.session, busy, Some(ran));
                     let mut host = EditorHost::new(&self.plugins, &mut work, view.0, view.1.clone());
@@ -463,6 +479,7 @@ impl App {
         let busy = self.input_busy(ctx);
         let page_id = self.session.prj.pages.get(view.0).map(|p| p.id);
         let tabs = self.ordered_page_tabs();
+        self.name_program(Some(&inc.message));
         let (reply, changed, wanted) = {
             let mut work = Tools(&mut self.session, busy, ran);
             let mut host = EditorHost::new(&self.plugins, &mut work, view.0, view.1.clone()).with_tabs(tabs);
@@ -566,6 +583,7 @@ impl App {
             let (page, selection) = self.agent_view();
             let busy = self.input_busy(ctx);
             let tabs = self.ordered_page_tabs();
+            self.name_program(None);
             let a = &mut self.assistant;
             let (changed, wanted) = {
                 let mut work = Tools(&mut self.session, busy, None);

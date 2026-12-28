@@ -417,9 +417,10 @@ fn a_branch_discarded_and_made_again_is_another_one() {
     assert_eq!(branches.open("b").unwrap().branch.project().unwrap().pages, other.pages);
 }
 
-/// A file system in memory that lists what it flushes and renames, and puts no ids in place while the flag is set.
+/// A file system in memory that lists what it flushes and renames, and puts no ids in place while the flag is set; with
+/// the second one it does, but its answer is lost.
 #[derive(Debug, Default)]
-struct Order(MemoryFs, std::sync::Mutex<Vec<String>>, std::sync::atomic::AtomicBool);
+struct Order(MemoryFs, std::sync::Mutex<Vec<String>>, std::sync::atomic::AtomicBool, std::sync::atomic::AtomicBool);
 
 impl Order {
     fn note(&self, what: &str, path: &Path) {
@@ -442,7 +443,11 @@ impl FileSystem for Order {
         if self.2.load(std::sync::atomic::Ordering::Relaxed) && to.ends_with(IDS_FILE) {
             return Err(std::io::ErrorKind::PermissionDenied.into());
         }
-        self.0.rename(from, to)
+        self.0.rename(from, to)?;
+        if self.3.load(std::sync::atomic::Ordering::Relaxed) && to.ends_with(IDS_FILE) {
+            return Err(std::io::ErrorKind::TimedOut.into());
+        }
+        Ok(())
     }
     fn remove_file(&self, path: &Path) -> std::io::Result<()> {
         self.0.remove_file(path)
@@ -601,6 +606,31 @@ fn an_update_that_cannot_be_written_leaves_the_branch_as_it_was() {
     fs.2.store(false, std::sync::atomic::Ordering::Relaxed);
     stored.write(&after).unwrap();
     assert_eq!(descriptions(&branches.open("b").unwrap().branch.project().unwrap()), ["Branch", "Main"]);
+}
+
+/// The ids on the disk name the new start then, whatever the program heard.
+#[test]
+fn an_update_written_without_an_answer_of_the_share_is_known_by_the_next_write() {
+    for undo in [true, false] {
+        let fs = Arc::new(Order::default());
+        let branches = Branches::new(fs.clone(), Path::new("/plant"));
+        let (mut main, mut stored, before) = apart(&branches);
+        let start = demo_project().pages[1].description.clone();
+        let mut after = stored.update(&before, &mut main, &BTreeMap::new(), branches.ids_end().unwrap()).unwrap().unwrap();
+        let kept = || branches.open("b").unwrap().branch.project().unwrap();
+        fs.3.store(true, std::sync::atomic::Ordering::Relaxed);
+        assert!(stored.write(&after).is_err());
+        assert_eq!(descriptions(&kept()), ["Branch", "Main"]);
+        fs.3.store(false, std::sync::atomic::Ordering::Relaxed);
+        if undo {
+            stored.write(&before).unwrap();
+            assert_eq!(descriptions(&kept()), ["Branch", start.as_str()]);
+        }
+        stored.write(&after).unwrap();
+        after.pages[0].description = "Next".into();
+        stored.write(&after).unwrap();
+        assert_eq!(descriptions(&kept()), ["Next", "Main"]);
+    }
 }
 
 /// What a merge brought is no start of the branch: an undo of the merge would take it from both. Once it is undone the

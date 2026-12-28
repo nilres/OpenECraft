@@ -1,0 +1,2 @@
+- **Faster edits in large projects:** finding out what an edit changed no longer reads every page of the project, only the pages that changed. The panes and commands that change a project as a whole gain most.
+- **Pages with a value that is not a number can be repaired:** such a value on a page no longer stands in the way of edits; the object that holds it can be changed or deleted. An edit that would bring one is refused with the page and the object named.

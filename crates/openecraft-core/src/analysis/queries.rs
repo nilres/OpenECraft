@@ -23,6 +23,8 @@
 //!   the line-up and those the wires reach, so a move in another line-up does not run it.
 //!   `rerouted(k)` is its second pass, only run while a duct is overfull anywhere.
 //! - `tag_pages`, `wire_pages(k)`: the pages holding symbols of each device; those the wiring of line-up `k` reads.
+//! - `cable_classes(k)`: the classes of the cables with a core in line-up `k`, by which their cores choose a door
+//!   crossing; an edit of a net or a cable wires the line-up again for it only where a class changes.
 //! - `rules_of(k)`: the routing rules for the wires of line-up `k`, so that a rule wires its
 //!   line-up only.
 //! - `wiring`: the line-ups joined in the order of the connections, with the names of their nets ([`virtual_wiring`]).
@@ -49,6 +51,7 @@ use crate::model::by_device::ByDevice;
 use crate::model::panel::{Enclosure, ItemKind, PanelItem};
 use crate::model::{Cable, DeviceData, Page, Project, StripData, SymbolInst};
 use crate::netlist::Connection;
+use crate::panel::crossings::CableClasses;
 use crate::panel::{self, DuctContent, DuctFill, DuctRuns, OpenWire, RoutedWire, Weight, WireRules, Wired};
 use crate::production::Ends;
 use crate::revision::{PageChanges, Revision};
@@ -77,6 +80,7 @@ const WIRE_CONNS: Query<u64, Wires> = Query { name: "wire_conns", run: wire_conn
 const TAG_PAGES: Query<(), BTreeMap<String, BTreeSet<usize>>> = Query { name: "tag_pages", run: tag_pages };
 const WIRE_PAGES: Query<u64, BTreeSet<usize>> = Query { name: "wire_pages", run: wire_pages };
 const RULES_OF: Query<u64, Vec<RouteRule>> = Query { name: "rules_of", run: rules_of };
+const CABLE_CLASSES: Query<u64, CableClasses> = Query { name: "cable_classes", run: cable_classes };
 const WIRING_OF: Query<u64, Raw> = Query { name: "wiring_of", run: wiring_of };
 const REROUTED: Query<u64, Vec<RoutedWire>> = Query { name: "rerouted", run: rerouted };
 const WIRING: Query<(), (Vec<RoutedWire>, Vec<OpenWire>)> = Query { name: "wiring", run: wiring };
@@ -286,6 +290,19 @@ fn rules_of(db: &Db, k: u64) -> Result<Vec<RouteRule>, Error> {
     Ok((0..rules.len()).filter(|&n| applies(n) || rules[n].lays()).map(|n| rules[n].clone()).collect())
 }
 
+/// The classes of the cables with a core in line-up `k`, by all their cores: those may start in other line-ups.
+/// Only asked where a door has crossings.
+fn cable_classes(db: &Db, k: u64) -> Result<CableClasses, Error> {
+    let wires = db.get(&WIRE_CONNS, k)?;
+    let tags: BTreeSet<&str> = wires.0.iter().map(|c| c.cable.as_str()).filter(|t| !t.is_empty()).collect();
+    if tags.is_empty() {
+        return Ok(CableClasses::default());
+    }
+    let mut prj = Project::clone(&*db.input::<(), Project>("rest", &())?);
+    add_cables(db, &mut prj)?;
+    Ok(CableClasses::of_cables(&prj, &db.input::<(), Conns>("conns", &())?, &tags))
+}
+
 /// The project as the wiring of line-up `k` reads it; none without connections.
 fn lineup_host(db: &Db, k: u64) -> Result<Option<Project>, Error> {
     let (lineups, wires, rules) = (db.get(&LINEUPS, ())?, db.get(&WIRE_CONNS, k)?, db.get(&RULES_OF, k)?);
@@ -305,7 +322,15 @@ fn lineup_host(db: &Db, k: u64) -> Result<Option<Project>, Error> {
     for ei in &real {
         add_rows(&mut prj, &*db.get(&ROWS_AT, *ei as u64)?);
     }
-    prj.layout.route_rules = (*rules).clone();
+    // A rule for cables, which its wires need not know, may name a crossing of a door here.
+    let crossings: BTreeSet<u64> = prj.layout.enclosures.iter().flat_map(|e| &e.door_crossings).map(|c| c.id).collect();
+    prj.layout.route_rules = if crossings.is_empty() {
+        (*rules).clone()
+    } else {
+        let known: BTreeSet<u64> = rules.iter().map(|r| r.id).collect();
+        let concerns = |r: &&RouteRule| known.contains(&r.id) || r.objects().any(|(.., o)| crossings.contains(&o));
+        db.input::<(), Vec<RouteRule>>("route_rules", &())?.iter().filter(concerns).cloned().collect()
+    };
     Ok(Some(prj))
 }
 
@@ -315,8 +340,10 @@ fn wiring_of(db: &Db, k: u64) -> Result<Raw, Error> {
     let Some(prj) = lineup_host(db, k)? else {
         return Ok(Raw { wired: Wired { routed: Vec::new(), ends: Vec::new(), routed_at: Vec::new(), open: Vec::new(), open_at: Vec::new() }, overfull: false });
     };
-    let mut wired = panel::wire_connections(&prj, sub);
-    crate::routing3d::manual::follow_doors(&prj, sub, &mut wired);
+    let crosses = prj.layout.enclosures.iter().any(|e| !e.door_crossings.is_empty());
+    let cables = if crosses { CableClasses::clone(&*db.get(&CABLE_CLASSES, k)?) } else { CableClasses::default() };
+    let mut wired = panel::wire_connections_of(&prj, sub, &cables);
+    crate::routing3d::manual::follow_doors(&prj, sub, &cables, &mut wired);
     let overfull = panel::overfull(&prj, &wired.routed);
     if !overfull {
         crate::routing3d::manual::follow_ducts(&prj, &mut wired.routed, &wired.ends);
@@ -517,6 +544,7 @@ impl PanelQueries {
                 .map(|s| {
                     let mut s = s.clone();
                     (s.pos, s.rot, s.mirror, s.size, s.label_place, s.xref_place) = (Default::default(), 0, false, None, None, None);
+                    s.outline.clear();
                     s
                 })
                 .collect();

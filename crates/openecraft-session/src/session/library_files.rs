@@ -18,14 +18,23 @@ impl Session {
         if self.is_folding() {
             return None;
         }
-        self.look_at_library(Origin::Editor, false)
+        // Nobody knows who wrote the files: no person's step, read as it is and recorded (`signoff::Way::Files`).
+        self.look_at_library(Origin::Import, false)
     }
 
     /// [`Session::poll_library`] on request (roadmap 3.5 PR 3): every library file is read and
     /// hashed, also one whose size and times did not change; the step is made with `origin`.
     pub fn check_library(&mut self, origin: Origin) -> Option<LibraryFiles> {
         self.finish_fold();
-        self.look_at_library(origin, true)
+        // Asked for by a person, but the files may be anybody's.
+        self.look_at_library(if origin == Origin::Editor { Origin::Import } else { origin }, true)
+    }
+
+    /// The check schemes of the project whose files another program changed while the project was closed, by the history of
+    /// its folder: known until the scheme is changed here again. Reads the history: on request, not every frame.
+    pub fn schemes_changed_outside(&self) -> Vec<String> {
+        let Some(dir) = self.stored_at.as_deref().and_then(std::path::Path::parent) else { return Vec::new() };
+        openecraft_core::store::history::schemes_changed_outside(&*self.file_system(), dir, &self.prj, self.dirty())
     }
 
     fn look_at_library(&mut self, origin: Origin, all: bool) -> Option<LibraryFiles> {

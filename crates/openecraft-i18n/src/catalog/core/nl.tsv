@@ -131,6 +131,8 @@ An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
 Analog input module	Analoge ingangsmodule
 Analog output module	Analoge uitgangsmodule
 Analysis	Analyse
+Another program changed library items of the master library during the send: the contents before that are in {}	Een ander programma heeft tijdens het verzenden items van de hoofdbibliotheek gewijzigd: de inhoud van daarvoor staat in {}
+Another program is writing the project folder {} and does not finish: nothing was written. Try again	Een ander programma schrijft de projectmap {} en komt niet klaar: er is niets geschreven. Probeer het opnieuw
 Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Een ander programma dat het project geopend heeft, heeft wijzigingen in het bewerkingsjournaal die nog niet in de bestanden staan: die worden aan dat programma overgelaten
 Another section here has this number	Een andere sectie hier heeft dit nummer al
 Antenna outlet	Antennecontactdoos
@@ -273,6 +275,7 @@ Cannot delete {}: {}	Kan {} niet verwijderen: {}
 Cannot read the DWG file: {}	Kan het DWG-bestand niet lezen: {}
 Cannot read the position switch: {}	Kan de positieschakelaar niet lezen: {}
 Cannot read the simulation step: {}	Kan de simulatiestap niet lezen: {}
+Cannot remove {}: {}	Kan {} niet verwijderen: {}
 Canteen, break room	Kantine, pauzeruimte
 Capacitive sensor, 2-wire	Capacitieve sensor, 2-draads
 Capacitive sensor, 3-wire	Capacitieve sensor, 3-draads
@@ -389,7 +392,6 @@ Contactor coil KM (GOST)	Magneetschakelaarspoel KM (GOST)
 Contactor main contacts KM (GB)	Hoofdcontacten magneetschakelaar KM (GB)
 Contactor main contacts KM (GOST)	Hoofdcontacten magneetschakelaar KM (GOST)
 Contactor main contacts MC (JIS)	Hoofdcontacten magneetschakelaar MC (JIS)
-Contacts	Contacten
 Contacts of relays, contactors and timers	Contacten van relais, magneetschakelaars en tijdrelais
 Contents	Inhoud
 Continued on the next page	Vervolg op de volgende pagina
@@ -450,6 +452,7 @@ Cross-section {} carries {} A, less than the {} A of {}	Doorsnede {} voert {} A,
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	De kruising op pagina {} past niet bij zijn draden: hij heeft een draad in alle vier richtingen en geen aansluitpunt daar nodig
 Cubic metre per hour	Kubieke meter per uur
 Cubic metre per second	Kubieke meter per seconde
+Currency of the part prices	Valuta van de artikelprijzen
 Current capacity (A)	Stroombelastbaarheid (A)
 Current consumption	Stroomopname
 Current of the mains and delta contactor	Stroom van de net- en driehoekmagneetschakelaar
@@ -497,7 +500,6 @@ Default folder of libraries	Standaardmap van bibliotheken
 Default folder of projects	Standaardmap van projecten
 Default folder of templates	Standaardmap van sjablonen
 Default {} ({})	Standaard {} ({})
-Definition	Definitie
 Definition points on no line	Definitiepunten op geen lijn
 Definition points that contradict each other	Tegenstrijdige definitiepunten
 Degree	Graad
@@ -611,7 +613,6 @@ EMC cable gland	EMC-kabelwartel
 EMC environment	EMC-omgeving
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP-artikelstamgegevens en stuklijst (CSV)
-ERP number	ERP-nummer
 ETIM class	ETIM-klasse
 Earth electrode	Aardelektrode
 Earth rod	Aardpen
@@ -1023,6 +1024,7 @@ Inverter, DC/DC converter, charge controller	Omvormer, DC/DC-omvormer, laadregel
 Is UTF-16: save the file as UTF-8	Is UTF-16: sla het bestand op als UTF-8
 Isolating and switching devices in the right places	Scheidings- en schakelapparaten op de juiste plaatsen
 It holds data of a newer version of OpenECraft: open the project again	Het bevat gegevens van een nieuwere versie van OpenECraft: open het project opnieuw
+It is not known whether {} was sent: the folder does not answer ({}). The next send tells	Het is niet bekend of {} is verzonden: de map antwoordt niet ({}). De volgende verzending toont het
 Item	Element
 Item ID	Item-ID
 Item number {} has {} segments, the numbering scheme of its kind has {}	Itemnummer {} heeft {} segmenten, het nummeringsschema van zijn soort heeft er {}
@@ -1093,6 +1095,7 @@ Letters (A, B, C)	Letters (A, B, C)
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Letters van vóór IEC 81346: -K1 relais en magneetschakelaar, -H1 signaallamp, -V1 diode, -Y1 magneetventiel
 Level sensor	Niveausensor
 Level switch	Niveauschakelaar
+Library items of the master library could not be put back: their former contents are in {}	Items van de hoofdbibliotheek konden niet worden teruggezet: hun eerdere inhoud staat in {}
 Lifecycle state	Levenscyclusstatus
 Light source	Lichtbron
 Lighting of the rooms (illuminance)	Verlichting van de ruimtes (verlichtingssterkte)
@@ -1397,7 +1400,13 @@ Not redone: {} changed {} since the undo	Niet opnieuw uitgevoerd: {} heeft {} si
 Not undone: another program or user changed {} since this step	Niet ongedaan gemaakt: een ander programma of een andere gebruiker heeft {} sinds deze stap gewijzigd
 Not undone: the project no longer holds what this step left	Niet ongedaan gemaakt: het project bevat niet meer wat deze stap achterliet
 Not undone: {} changed {} since this step	Niet ongedaan gemaakt: {} heeft {} sinds deze stap gewijzigd
+Nothing can be sent: the master library cannot be read whole, and what is missing could be a newer state ({})	Er kan niets worden verzonden: de hoofdbibliotheek is niet volledig leesbaar, en wat ontbreekt kan een nieuwere toestand zijn ({})
+Nothing can be sent: the master library {} has an older file format, and older programs that still read it would misread the items. Open it with this version and save it first	Er kan niets worden verzonden: de hoofdbibliotheek {} heeft een ouder bestandsformaat, en oudere programma's die haar nog lezen zouden de items verkeerd lezen. Open en bewaar haar eerst met deze versie
+Nothing can be sent: the master library {} was written by a newer version	Er kan niets worden verzonden: de hoofdbibliotheek {} is door een nieuwere versie geschreven
 Nothing required	Niets vereist
+Nothing was sent: another program changed {} in the master library meanwhile. Try again	Er is niets verzonden: een ander programma heeft {} intussen in de hoofdbibliotheek gewijzigd. Probeer het opnieuw
+Nothing was sent: {} cannot be written ({})	Er is niets verzonden: kan {} niet schrijven ({})
+Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Er is niets verzonden: {} verzendt op dit moment bibliotheekitems naar deze hoofdbibliotheek ({}). Probeer het zo weer
 Number of NC contacts	Aantal verbreekcontacten
 Number of NO contacts	Aantal maakcontacten
 Number of auxiliary functions	Aantal hulpfuncties
@@ -1440,6 +1449,7 @@ Only devices are mounted on a rail	Alleen apparaten worden op een rail gemonteer
 Only revisions that are not released can be submitted	Alleen revisies die niet zijn vrijgegeven, kunnen worden ingediend
 Only symbols of the symbol library can be scaled	Alleen symbolen uit de symboolbibliotheek kunnen worden geschaald
 Only {}	Alleen {}
+Only {} of {} items were sent: {} cannot be written ({})	Slechts {} van {} items zijn verzonden: kan {} niet schrijven ({})
 Open	Open
 Open area	Open ruimte
 Open connection point {} ({})	Open aansluitpunt {} ({})
@@ -1916,6 +1926,9 @@ Round punch	Ronde stempel
 Route {}	Route {}
 Route {} has no control point {}	Route {} heeft geen steunpunt {}
 Routing list (3D)	Routeringslijst (3D)
+Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	Routeringsregel {}: niets waarvoor hij geldt loopt over het scharnier bij: {}. Stap {} wordt overgeslagen
+Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	Routeringsregel {}: de kabelgoot, het routeringspad of de deurovergang van stap {} bestaat niet meer, de stap wordt overgeslagen
+Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	Routeringsregel {}: de draad {} loopt niet over het scharnier bij: {}. Stap {} wordt overgeslagen
 Row {} not found	Rij {} niet gevonden
 Row {}: no job	Rij {}: geen opdracht
 Row {}: unknown status {}	Rij {}: onbekende status {}
@@ -1994,6 +2007,7 @@ Selector switch SA (GB)	Keuzeschakelaar SA (GB)
 Selector switch SA (GOST)	Keuzeschakelaar SA (GOST)
 Semiconductor components	Halfgeleidercomponenten
 Semiconductor contactor 3-pole	Halfgeleidermagneetschakelaar 3-polig
+Sending stopped and the master library was changed: {} cannot be written ({})	Het verzenden is gestopt en de hoofdbibliotheek is gewijzigd: {} kan niet worden geschreven ({})
 Sensing distance	Schakelafstand
 Sensing principle	Detectieprincipe
 Sensor and measurement	Sensoren en meting
@@ -2264,6 +2278,9 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	De fabrikant van de v
 The board has no outline on the layer Edge.Cuts	De printplaat heeft geen contour op de laag Edge.Cuts
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	De kastenrij in haar ruimte: L-vormige plattegrond, binnenwand, deur en raam, de kastenrij op haar plaats, een montagerail met een wandcontactdoos, een op de wand gemonteerde noodverlichting en een kabelgoot onder het plafond.
 The cable of {} needs at least {} cores	De kabel van {} heeft minstens {} aders nodig
+The change gives object {} on page {} a value that is not a finite number	De wijziging geeft object {} op pagina {} een waarde die geen eindig getal is
+The change gives page {} a value that is not a finite number	De wijziging geeft pagina {} een waarde die geen eindig getal is
+The change gives {} a value that is not a finite number	De wijziging geeft {} een waarde die geen eindig getal is
 The change would change what {} stands for in another element	De wijziging zou veranderen waar {} in een ander element voor staat
 The check scheme chosen is in no standard of the project any more and does not apply: choose another one, or restore its file	Het gekozen controleschema staat in geen enkele norm van het project meer en geldt niet: kies een ander of herstel het bestand
 The codes set class by class for this project; a project template passes them on	De codes die klasse voor klasse voor dit project zijn ingesteld; een projectsjabloon geeft ze door
@@ -2338,6 +2355,7 @@ The middle of the device would not be on the rail	Het midden van het apparaat zo
 The middle of the furniture has to lie in the floor plan of {}	Het midden van het meubel moet in de plattegrond van {} liggen
 The middle of the item would not be on its support	Het midden van het element zou niet op de drager liggen
 The middle of the task area has to lie in the floor plan of {}	Het midden van het taakgebied moet in de plattegrond van {} liggen
+The missing history of {} library items was added to the master library	De ontbrekende geschiedenis van {} bibliotheekitems is aan de hoofdbibliotheek toegevoegd
 The netlist has no component {} with connected pins	De netlijst heeft geen component {} met aangesloten pennen
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	De netlijst heeft geen connectoren (referenties J, P, X, CN, TB): geef de componenten op waarvan de pennen de aansluitingen van de printplaat zijn
 The next free id is already in use	De volgende vrije ID is al in gebruik
@@ -2367,6 +2385,7 @@ The plot boundary is no polygon: it crosses itself or has fewer than three corne
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotkader {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The project cannot be written as files: {}	Het project kan niet als bestanden worden geschreven: {}
+The project cannot send its library items to its own folder	Het project kan zijn bibliotheekitems niet naar zijn eigen map verzenden
 The project does not open: {}	Het project gaat niet open: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
@@ -2668,6 +2687,7 @@ accepted	geaccepteerd
 added	toegevoegd
 and {} more parts	en nog {} artikelen
 and {} more task areas	en nog {} taakgebieden
+another sender took over the lock	een andere afzender heeft de vergrendeling overgenomen
 auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (connection class {})	auto: {} (verbindingsklasse {})
 auto: {} (potential {})	auto: {} (potentiaal {})
@@ -2689,6 +2709,7 @@ direct (no ducts)	direct (geen goten)
 disturbing	storend
 does not contain	bevat niet
 does not equal	is niet gelijk aan
+door crossing {} ({})	deurovergang {} ({})
 draft	concept
 enclosures not bayed	behuizingen niet gekoppeld
 equals	is gelijk aan
@@ -2792,6 +2813,9 @@ yellow	geel
 {} cannot be changed	{} kan niet worden gewijzigd
 {} cannot be removed	{} kan niet worden verwijderd
 {} cannot be renamed	{} kan niet worden hernoemd
+{} cannot be sent: another item of the master library has its file {}	{} kan niet worden verzonden: een ander item van de hoofdbibliotheek heeft zijn bestand {}
+{} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	{} kan niet worden verzonden: een ander item van de hoofdbibliotheek heeft deze sleutel (verzend ook dat item, of hernoem dit)
+{} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	{} kan niet worden verzonden: het project bewaart het niet in een eigen bestand (de sleutel of bestandsnaam is niet uniek)
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} wijzigingen van het bewerkingsjournaal zijn in strijd met wijzigingen die intussen in de bestanden zijn gemaakt: de bestanden behouden hun waarden
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} wijzigingen van het bewerkingsjournaal stonden nog niet in de bestanden: ze zijn opnieuw toegepast op de bestanden die een ander programma intussen heeft gewijzigd
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} wijzigingen van hele velden in het bewerkingsjournaal kunnen niet opnieuw worden toegepast: het journaal bevat hun waarden niet
@@ -2824,6 +2848,7 @@ yellow	geel
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} bevat een mergeconflict van git: twee werkkopieën namen hetzelfde clientnummer. Breek de merge af (git merge --abort), voer resolve_client_clash uit in een kopie van een van beide branches, commit en merge opnieuw (een merge, geen rebase: git pull --no-rebase); stel de mergedriver in; één versie kiezen houdt dubbel gebruikte ID's
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} bevat een onopgelost merge-conflict van git: het bestand is als tekst samengevoegd. Neem één versie van het bestand (git checkout --ours of --theirs) en stel daarna het merge-stuurprogramma voor gesplitste projecten in (merge_project_file) voordat u opnieuw samenvoegt
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} bevat beide kanten van een mergeconflict: los het conflict op in git en open het project daarna opnieuw
+{} holds the former content of {}, kept by a send that was stopped: compare them, then remove it	{} bevat de eerdere inhoud van {}, bewaard door een afgebroken verzending: vergelijk ze en verwijder daarna het bestand
 {} is a built-in function definition	{} is een ingebouwde functiedefinitie
 {} is a built-in property	{} is een ingebouwde eigenschap
 {} is a built-in scheme	{} is een ingebouwd schema
@@ -2849,6 +2874,7 @@ yellow	geel
 {} is no ID: an ID is a whole number of a client and a counter	{} is geen ID: een ID is een geheel getal uit een client en een teller
 {} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
 {} is no input of the symbol	{} is geen invoer van het symbool
+{} is no longer there, another program renamed, moved or removed it: nothing was written	{} is er niet meer, een ander programma heeft het hernoemd, verplaatst of verwijderd: er is niets geschreven
 {} is no luminaire for the ceiling	{} is geen armatuur voor het plafond
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} is geen naam van een invoer: kleine letters, cijfers en _, geen woord van de opmaaktaal
 {} is no valid library item of the kind {}: it was not applied	{} is geen geldig bibliotheekitem van de soort {}: het is niet toegepast
@@ -2916,6 +2942,7 @@ yellow	geel
 {} unused device data records removed	{} ongebruikte apparaatgegevensrecords verwijderd
 {} was changed by another program since it was read: open it again and repeat the changes	{} is sinds het lezen door een ander programma gewijzigd: open het opnieuw en herhaal de wijzigingen
 {} was not applied: {}	{} is niet toegepast: {}
+{} was not sent: the master library has another state of it now	{} is niet verzonden: de hoofdbibliotheek heeft er nu een andere toestand van
 {} wiring marks belong to wires that no longer exist	{} bedradingsmarkeringen horen bij draden die niet meer bestaan
 {} without device tag on page {}	{} zonder apparaataanduiding op pagina {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} kan niet via zijn steunpunt {} worden gerouteerd: geen weg die de halve dikte vrij houdt van alles en buigt met zijn radius van {} mm. Het wordt gelegd zonder zijn steunpunten; verplaats het steunpunt.
@@ -3067,6 +3094,7 @@ yellow	geel
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: het apparaat heeft geen hoofdfunctie om in de kastlay-out te plaatsen; gebruik place_panel_device
 {}: the device {} of PV array {} does not exist	{}: het apparaat {} van PV-veld {} bestaat niet
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: de apparaten op het railsysteem {} nemen {} A op met de gelijktijdigheidsfactor {}, boven zijn nominale stroom {} A
+{}: the door crossing {} has a loop of {} mm, the hinge needs {} mm	{}: de deurovergang {} heeft een lus van {} mm, het scharnier heeft {} mm nodig
 {}: the earthing busbar {} of PV array {} does not exist	{}: de aardrail {} van PV-veld {} bestaat niet
 {}: the freestanding PV array {} stands on {}	{}: het vrijstaande PV-veld {} staat op {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de vrijstaande PV-velden {} en {} overlappen elkaar
@@ -3078,11 +3106,14 @@ yellow	geel
 {}: the further designation {} is not a reference designation	{}: de verdere aanduiding {} is geen referentieaanduiding
 {}: the further designation {} is the tag of another device	{}: de verdere aanduiding {} is de aanduiding van een ander apparaat
 {}: the generator junction box {} of PV array {} does not exist	{}: de generatoraansluitkast {} van PV-veld {} bestaat niet
+{}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}: de geschiedenis toont niet dat de toestand van het project uit die van de hoofdbibliotheek is gemaakt ({}). Verzenden overschrijft die toestand voor iedereen
+{}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}: de geschiedenis van het project is niet volledig leesbaar en het project heeft het item mogelijk verwijderd. Het wordt alleen overgenomen als u het kiest
 {}: the labels of the two symbols differ	{}: de labels van de twee symbolen verschillen
 {}: the lightning protection has no earth electrode	{}: de bliksembeveiliging heeft geen aardelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: de bliksembeveiliging heeft geen muren om langs te lopen: het gebouw heeft geen ruimten of daken
 {}: the module {} of PV array {} has no electrical data	{}: de module {} van PV-veld {} heeft geen elektrische gegevens
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: de paren waar de stroom doorheen gaat passen niet bij de aansluitpunten van zijn functiedefinitie, de berekeningen stoppen daar
+{}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}: het project is teruggegaan naar zijn toestand ({}), of de geschiedenis toont niet dat die van de bron daaruit is gemaakt. Deze wordt alleen vervangen als u het item kiest
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: de voor het apparaat ingestelde nominale stroom \"{}\" is geen getal boven 0, de berekeningen nemen die van het artikel
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}: het voor het apparaat ingestelde nominale vermogen \"{}\" is geen getal boven 0, de berekeningen nemen dat van het artikel
 {}: the representation type {} is not active in this project	{}: het weergavetype {} is niet actief in dit project

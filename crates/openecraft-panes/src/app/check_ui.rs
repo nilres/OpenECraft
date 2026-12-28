@@ -14,7 +14,7 @@ use openecraft_core::checks;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::forms::{LevelKey, ReportRoot, ViewDef};
 use openecraft_core::issue::{Issue, Severity};
-use openecraft_core::model::checks::{CheckSettings, Level};
+use openecraft_core::model::checks::{AgentPolicy, CheckSettings, Level};
 use openecraft_core::model::natural_cmp;
 use openecraft_view::{IssueRow, ViewParams};
 use openecraft_ui::icons::{self, Icon};
@@ -152,6 +152,8 @@ pub fn level_title(l: Level) -> &'static str {
 
 pub enum Action {
     Jump(usize, u64),
+    /// A message about a part of the project: the part opens in the parts management.
+    Part(String),
     /// A message of the panel layout checks: the layout view comes to the front.
     ShowLayout,
     /// Accepts the message (`true`, with a reason) or takes the acceptance back: the user and the date come when it is handled.
@@ -182,8 +184,12 @@ pub enum Step {
     UseScheme(String),
     /// Accepted messages come back when their text changes (`true`) or stay accepted.
     ReopenChanged(bool),
+    /// What programs and AI agents may change of the check settings.
+    Agents(AgentPolicy),
+    /// Confirms or dismisses the suggestion of a program with the number `id`, by the user on the date.
+    Decide { id: u64, confirm: bool, user: String, date: String },
     /// Runs the quick fix of a message: the command of the plugins with its arguments.
-    Fix(String, serde_json::Value),
+    Fix { command: String, args: serde_json::Value, check: String },
 }
 
 /// What the hover of a message tells about its acceptance: who accepted it when and why, or that it was accepted
@@ -221,9 +227,67 @@ pub fn open_check_settings(session: &mut Session, after: CheckSettings) -> Resul
     session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
 }
 
+/// The choices of what programs may change of the check settings, as shown.
+pub fn policy_title(policy: AgentPolicy) -> &'static str {
+    match policy {
+        AgentPolicy::All => tr("Change everything; each change is recorded"),
+        AgentPolicy::SuggestSafety => tr("Only suggest changes of safety checks and rule sets"),
+        AgentPolicy::None => tr("Change nothing, only suggest"),
+    }
+}
+
+/// The section of programs and AI agents: what they may change, what they suggest and what they changed.
+pub fn agents_section(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, found: &[Issue], settings: &CheckSettings, commands: bool, user: &str, date: &str) -> Option<Step> {
+    let mut step = None;
+    egui::CollapsingHeader::new(RichText::new(tr("Programs and AI agents")).strong()).default_open(!settings.suggestions.is_empty()).show(ui, |ui| {
+        for policy in AgentPolicy::ALL {
+            if ui.add_enabled(commands, egui::RadioButton::new(settings.agents == policy, policy_title(policy))).on_disabled_hover_text(plugin_off()).clicked() && settings.agents != policy {
+                step = Some(Step::Agents(policy));
+            }
+        }
+        ui.weak(tr("Releases, safety findings and the signature of the inspection report are left to a person with every choice."));
+        if !settings.suggestions.is_empty() {
+            ui.label(RichText::new(tr_fmt!("Suggestions ({})", settings.suggestions.len())).strong());
+        }
+        for s in &settings.suggestions {
+            // A suggested acceptance shows the finding as the checks have it, never the text of the program.
+            let key = (s.command == "accept_message").then(|| s.args.get("fingerprint").and_then(|k| k.as_str()).unwrap_or_default());
+            let finding = key.map(|key| found.iter().find(|i| i.finding_key() == key || i.former_key().as_deref() == Some(key)));
+            ui.horizontal_wrapped(|ui| {
+                for (confirm, icon, hint) in [(true, Icon::Check, tr("Confirm the suggestion")), (false, Icon::Close, tr("Dismiss the suggestion"))] {
+                    let known = !confirm || finding != Some(None);
+                    if ui.add_enabled_ui(commands && known, |ui| icons::button(ui, icon, hint)).inner.clicked() {
+                        step = Some(Step::Decide { id: s.id, confirm, user: user.to_string(), date: date.to_string() });
+                    }
+                }
+                let args = s.args.iter().map(|(k, v)| format!("{k}: {}", v.as_str().map_or_else(|| v.to_string(), str::to_string))).collect::<Vec<_>>().join(", ");
+                match finding {
+                    Some(Some(i)) => _ = ui.label(openecraft_core::signoff::finding_text(prj, i)),
+                    Some(None) => _ = ui.label(tr("The finding is not among the messages shown: check the project again")),
+                    None => {
+                        ui.monospace(&s.command);
+                        ui.label(args);
+                    }
+                }
+                ui.label(&s.reason);
+                ui.weak(format!("{} {}", s.by, s.date));
+            });
+        }
+        if !settings.agent_changes.is_empty() {
+            ui.label(RichText::new(tr_fmt!("Changes made by programs ({})", settings.agent_changes.len())).strong());
+            egui::ScrollArea::vertical().id_salt("agent_log").max_height(160.0).show(ui, |ui| {
+                for c in settings.agent_changes.iter().rev() {
+                    ui.label(openecraft_core::signoff::change_text(c));
+                }
+            });
+        }
+    });
+    step
+}
+
 /// The commands of the check settings plugin are there (the plugin is switched on).
 pub fn commands_on(plugins: &Plugins) -> bool {
-    ["accept_message", "set_message_level", "set_check", "use_check_scheme", "reopen_changed_messages"].iter().all(|c| plugins.command(c).is_some())
+    ["accept_message", "set_message_level", "set_check", "use_check_scheme", "reopen_changed_messages", "set_agent_check_policy", "decide_check_suggestion"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks that run its commands are unavailable.
@@ -236,7 +300,7 @@ pub fn plugin_off() -> &'static str {
 /// switched off they give [`plugin_off`] and change nothing (the pane disables them); taking back what no check reports any more and
 /// importing a check scheme have no command and are steps of the pane.
 pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<(), String> {
-    let command_step = matches!(step, Step::Accept { .. } | Step::Level(..) | Step::Check(..) | Step::UseScheme(..) | Step::ReopenChanged(..));
+    let command_step = matches!(step, Step::Accept { .. } | Step::Level(..) | Step::Check(..) | Step::UseScheme(..) | Step::ReopenChanged(..) | Step::Agents(..) | Step::Decide { .. });
     if command_step && !commands_on(plugins) {
         return Err(plugin_off().to_string());
     }
@@ -261,7 +325,16 @@ pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Resul
         Step::Check(name, enabled) => plugins_ui::run_named(session, plugins, "set_check", json!({ "name": name, "enabled": enabled })).map(|_| ()),
         Step::UseScheme(name) => plugins_ui::run_named(session, plugins, "use_check_scheme", json!({ "name": name })).map(|_| ()),
         Step::ReopenChanged(on) => plugins_ui::run_named(session, plugins, "reopen_changed_messages", json!({ "enabled": on })).map(|_| ()),
-        Step::Fix(command, args) => plugins_ui::run_named(session, plugins, &command, args).map(|_| ()),
+        Step::Agents(policy) => plugins_ui::run_named(session, plugins, "set_agent_check_policy", json!({ "policy": policy.key() })).map(|_| ()),
+        Step::Decide { id, confirm, user, date } => plugins_ui::run_named(session, plugins, "decide_check_suggestion", json!({ "id": id, "confirm": confirm, "user": user, "date": date })).map(|_| ()),
+        // The finding of a plugin names command and values: what it completes is the plugin's step, not the person's.
+        Step::Fix { command, args, check } => {
+            let plugin = plugins.list().iter().find(|l| l.origin != openecraft_api::Origin::BuiltIn && l.registry.checks.iter().any(|c| c.name == check));
+            session.history.cause = plugin.map(|l| openecraft_core::engine::Cause { plugin: l.info.id.clone(), ..Default::default() });
+            let ran = plugins_ui::run_named(session, plugins, &command, args);
+            session.history.cause = None;
+            ran.map(|_| ())
+        }
         Step::ApplyScheme(json) => edit_copy(session, "import_check_scheme", |prj| openecraft_core::checks::apply_scheme(prj, &json)),
         Step::RemoveStale(ids) => edit_copy(session, "remove_stale_accepted", |prj| {
             prj.check_settings.accepted.retain(|a| !ids.contains(&a.id));
@@ -276,6 +349,8 @@ pub struct CheckOut {
     pub errors: Vec<String>,
     /// The page and the item of a message.
     pub jump: Option<(usize, u64)>,
+    /// The number of the project part a message is about.
+    pub part: Option<String>,
     /// The layout view comes to the front.
     pub show_layout: bool,
     /// The messages to save as a file.
@@ -442,29 +517,31 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
                     ui.end_row();
                     // The full text too: the column may be narrower than the message.
                     let layout = issue.target.is_none() && issue.check == "panel_layout";
-                    let how = if issue.target.is_some() || layout { tr("Click to show, right click for more") } else { tr("Right click for more") };
+                    let show = match (issue.target, issue.parts.first()) {
+                        (Some((pg, id)), _) => Some(Action::Jump(pg, id)),
+                        (None, Some(number)) => Some(Action::Part(number.clone())),
+                        (None, None) => layout.then_some(Action::ShowLayout),
+                    };
+                    let how = if show.is_some() { tr("Click to show, right click for more") } else { tr("Right click for more") };
                     let accepted = acceptance_text(&prj.check_settings, issue).map(|t| format!("\n\n{t}")).unwrap_or_default();
                     let explained = explanations.get(issue.check.as_str()).map(|t| format!("\n\n{t}")).unwrap_or_default();
                     let r = r.on_hover_text(format!("{}{explained}{accepted}\n\n{}", issue.message(), how));
                     if r.clicked() {
-                        if let Some((pg, id)) = issue.target {
-                            action = Some(Action::Jump(pg, id));
-                        } else if layout {
-                            action = Some(Action::ShowLayout);
-                        }
+                        action = show;
                     }
                     r.context_menu(|ui| {
-                        if issue.target.is_some() && ui.button(tr("Show")).clicked() {
-                            if let Some((pg, id)) = issue.target {
-                                action = Some(Action::Jump(pg, id));
-                            }
+                        if (issue.target.is_some() || !issue.parts.is_empty()) && ui.button(tr("Show")).clicked() {
+                            action = match issue.target {
+                                Some((pg, id)) => Some(Action::Jump(pg, id)),
+                                None => issue.parts.first().cloned().map(Action::Part),
+                            };
                             ui.close();
                         }
                         if let Some(fix) = issue.fix.as_ref().filter(|_| !issue.accepted) {
                             let known = fixes.contains(fix.command.as_str());
                             let fix_btn = ui.add_enabled(known, egui::Button::new(fix.title())).on_hover_text(tr("Quick fix: one undo step")).on_disabled_hover_text(tr("The plugin of the quick fix is switched off"));
                             if fix_btn.clicked() {
-                                action = Some(Action::Edit(Step::Fix(fix.command.clone(), fix.args.clone())));
+                                action = Some(Action::Edit(Step::Fix { command: fix.command.clone(), args: fix.args.clone(), check: issue.check.clone() }));
                                 ui.close();
                             }
                         }
@@ -521,6 +598,7 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
     }
     match action {
         Some(Action::Jump(pg, id)) => out.jump = Some((pg, id)),
+        Some(Action::Part(number)) => out.part = Some(number),
         Some(Action::ShowLayout) => out.show_layout = true,
         Some(Action::Edit(step)) => out.errors.extend(check_step(session, plugins, step).err()),
         Some(Action::Accept(issue, on, note)) => {

@@ -81,6 +81,10 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   être lu, tous les projets sont au niveau supérieur et le serveur refuse les modifications des
   dossiers jusqu'à ce que le fichier soit restauré ou supprimé et le serveur redémarré ; les
   droits d'accès restent tels quels.
+- **Plusieurs projets à la fois :** un projet est écrit pendant que les autres sont servis ; seul celui qui ouvre ou modifie le
+  même projet attend son enregistrement. Un enregistrement se poursuit quand son éditeur perd la connexion. À son arrêt, le
+  serveur attend jusqu'à 30 secondes les enregistrements en cours et nomme dans son journal les projets qu'il n'a pas
+  attendus : un enregistrement consigné est terminé au prochain démarrage, tout autre n'a pas eu lieu.
 - **Projets d'un ancien format de fichier :** le serveur lit un tel projet tel quel et
   l'écrit dans le format actuel au premier enregistrement qui le modifie. Dès lors, les
   versions antérieures d'OpenECraft, sur le serveur comme sur chaque ordinateur, ne peuvent

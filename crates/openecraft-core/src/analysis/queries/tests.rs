@@ -511,6 +511,60 @@ fn a_symbol_off_its_wires_wires_its_line_up_only() {
     assert_eq!(["wiring_of", "rows_at", "enclosure_weight"].map(|n| q.recomputed(n)), ran, "cable");
 }
 
+/// The cores of a cable choose a door crossing by the class of the cable: a core of another line-up counts, and an edit
+/// that leaves the class alone wires no line-up again for it.
+#[test]
+fn a_core_in_another_line_up_changes_the_class_its_cable_crosses_a_door_with() {
+    use crate::model::line::Core;
+    use crate::potentials::{PotentialDef, PotentialKind};
+    let mut prj = crate::sample::layout_bench_project(150, crate::sample::BENCH_SEED);
+    let conns = conns_of(&prj);
+    let line_ups = panel::lineups(&prj.layout);
+    let line_up = |c: &Connection| {
+        let at = |p: crate::netlist::PinRef| panel::locate_symbol(&prj, &prj.pages[p.page].symbols[p.sym]).map(|(ei, _)| ei);
+        at(c.b)?;
+        at(c.a).and_then(|ei| line_ups.iter().position(|l| l.contains(&ei)))
+    };
+    // Before the page edited below: the made up names of their nets stay.
+    let free: Vec<(usize, &Connection)> = conns.iter().filter(|c| c.cable.is_empty() && c.a.page < 75 && c.b.page < 75).filter_map(|c| Some((line_up(c)?, c))).collect();
+    let class = |c: &Connection| panel::network::class_of_net(&prj, &c.net);
+    let near = *free.iter().find(|(_, c)| class(c) == crate::routing3d::Class::Control).expect("a wire of a control net");
+    let far = *free.iter().find(|(k, c)| *k != near.0 && c.net != near.1.net).expect("a wire in another line-up");
+    let (net, keys) = (far.1.net.clone(), [near.1.key, far.1.key]);
+    prj.potentials.retain(|p| p.name != net);
+    prj.potentials.push(PotentialDef { name: net, kind: PotentialKind::L, ..Default::default() });
+    let core_rows = keys.iter().enumerate().map(|(n, key)| Core { id: 987_001 + n as u64, name: n.to_string(), connection: Some(*key), ..Default::default() }).collect();
+    prj.cables.push(Cable { id: 987_000, tag: "-W987".into(), cores: "0 1".into(), core_rows, ..Default::default() });
+    for (n, e) in prj.layout.enclosures.iter_mut().enumerate() {
+        e.door_crossings.push(crate::model::routing3d::DoorCrossing { id: 988_000 + n as u64, name: "C1".into(), y: 500.0, width: 60.0, ..Default::default() });
+    }
+    let cabled = |prj: &Project| conns_of(prj).iter().filter(|c| c.cable == "-W987").count();
+    assert_eq!(cabled(&prj), 2);
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "before");
+
+    // No class changes: the line-up of the edited page only, and none for the diameter.
+    let si = prj.pages[75].symbols.iter().position(|s| s.tag.starts_with("-P")).unwrap();
+    for (what, dx) in [("off", 7.0), ("back", -7.0)] {
+        let ran = q.recomputed("wiring_of");
+        prj.pages[75].symbols[si].pos.x += dx;
+        assert_queries(&mut q, &prj, what);
+        assert_eq!(q.recomputed("wiring_of") - ran, 1, "{what}");
+    }
+    let ran = q.recomputed("wiring_of");
+    prj.cables.last_mut().unwrap().diameter += 1.0;
+    assert_queries(&mut q, &prj, "diameter");
+    assert_eq!(q.recomputed("wiring_of"), ran, "diameter");
+
+    // The core of the power net goes: the other one is wired again, in its line-up, though its connection is the same.
+    let kept = |prj: &Project| conns_of(prj).into_iter().find(|c| c.key == keys[0]);
+    let before = kept(&prj);
+    prj.cables.last_mut().unwrap().core_rows.pop();
+    assert_queries(&mut q, &prj, "core of the other line-up");
+    assert!(kept(&prj) == before && cabled(&prj) == 1);
+    assert_eq!(q.recomputed("wiring_of") - ran, 2, "both line-ups");
+}
+
 /// Terminals of a wired strip on a page without a connection: they place the others in the strip, and one of them at the
 /// bottom of a block names the wired one on it.
 #[test]

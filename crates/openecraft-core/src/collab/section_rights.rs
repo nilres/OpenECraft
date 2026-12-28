@@ -24,7 +24,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 pub mod held;
 mod read_only;
 
-pub use read_only::{kept_symbols, ReadOnly};
+pub use read_only::{kept_boxes, kept_symbols, ReadOnly};
 
 /// The project pattern and the working section of the scope `project/section`; none for a scope without a section.
 pub fn section_scope(scope: &str) -> Option<(&str, &str)> {
@@ -635,15 +635,20 @@ impl<'a> Judge<'a> {
             if owners.is_empty() {
                 self.both("property_rows")?;
             }
-            owners.into_iter().try_for_each(|of| match of {
-                RowOf::Page(id) => self.page(&self.pages, *id),
-                RowOf::Item(page, owner) if self.guards() => self.page(&self.pages, *page).and_then(|()| owner.as_ref().map_or(Ok(()), |o| self.owner(&self.pages, o))),
-                RowOf::Item(page, owner) => self.page(&self.pages, *page).or_else(|e| owner.as_ref().map_or(Err(e), |o| self.owner(&self.pages, o))),
-                RowOf::Data(owner) => self.owner(&self.data, owner),
-                RowOf::Project => self.project("property_rows"),
-            })?;
+            owners.into_iter().try_for_each(|of| self.row(of))?;
         }
         Ok(())
+    }
+
+    /// A property row of the object `of`.
+    fn row(&self, of: &RowOf) -> Result<(), String> {
+        match of {
+            RowOf::Page(id) => self.page(&self.pages, *id),
+            RowOf::Item(page, owner) if self.guards() => self.page(&self.pages, *page).and_then(|()| owner.as_ref().map_or(Ok(()), |o| self.owner(&self.pages, o))),
+            RowOf::Item(page, owner) => self.page(&self.pages, *page).or_else(|e| owner.as_ref().map_or(Err(e), |o| self.owner(&self.pages, o))),
+            RowOf::Data(owner) => self.owner(&self.data, owner),
+            RowOf::Project => self.project("property_rows"),
+        }
     }
 
     /// No object there before and after came into the sections or left them, whatever moved it: it would be in reach of

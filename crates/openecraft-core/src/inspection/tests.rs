@@ -492,3 +492,26 @@ fn the_workbook_has_the_summary_the_circuits_and_the_sources() {
     // A header row and a row per circuit.
     assert_eq!(sheets[1].1.len(), r.circuits.len() + 1);
 }
+
+/// The signature stands under the verdicts and limits of its day: when the project gives others, the report says so.
+#[test]
+fn a_signature_whose_report_changed_is_out_of_date() {
+    let mut k = installation();
+    passing(&mut k.prj);
+    set_header_all(&mut k.prj, [("signed_by", "A. Smith"), ("signed_on", "2026-11-17")]).unwrap();
+    assert!(!k.prj.inspection.header.sealed.is_empty());
+    let shown = |r: &Report| summary_rows(r).iter().any(|(key, row)| *key == "signature" && row[1] == "Out of date");
+    let r = report_of(&k.prj);
+    assert!(r.outdated.is_empty() && !shown(&r), "{:?}", r.outdated);
+    // No value of the report changes, but what it is measured against.
+    k.prj.electrical.supply.voltage *= 2.0;
+    k.prj.inspection.header.limits.insert("insulation".into(), 900.0);
+    let r = report_of(&k.prj);
+    assert!(!r.outdated.is_empty() && shown(&r));
+    assert_eq!(k.prj.inspection.header.signed_by, "A. Smith", "the signature stays, marked");
+    // One of an earlier build has nothing to compare with.
+    k.prj.inspection.header.sealed.clear();
+    assert!(report_of(&k.prj).outdated.is_empty());
+    set_header(&mut k.prj, "signed_by", "").unwrap();
+    assert!(k.prj.inspection.header.sealed.is_empty());
+}

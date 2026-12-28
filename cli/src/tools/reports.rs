@@ -30,8 +30,12 @@ fn output_reports(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let pages = report_blocks::report_pages(prj, block);
     let text = std::fs::read_to_string(target).map_err(|e| tr_fmt!("Cannot read {}: {}", target, openecraft_i18n::io_error(&e)))?;
-    let (json, n) = report_blocks::output_to_file(prj, &an, &pages, &text)?;
-    std::fs::write(target, json).map_err(|e| tr_fmt!("Cannot write {}: {}", target, openecraft_i18n::io_error(&e)))?;
+    // Not `Project::from_json`: that registers the symbols of the other project.
+    let mut other = openecraft_core::model::Project::read_json(&text)?;
+    let before = other.clone();
+    let n = report_blocks::output_to_project(prj, &an, &pages, &mut other)?;
+    openecraft_core::signoff::settle_file(&before, &mut other, &s.program_name(), "")?;
+    std::fs::write(target, other.checked_json()?).map_err(|e| tr_fmt!("Cannot write {}: {}", target, openecraft_i18n::io_error(&e)))?;
     Ok(json!({ "target": target, "pages": n }))
 }
 

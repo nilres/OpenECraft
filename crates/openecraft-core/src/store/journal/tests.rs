@@ -718,7 +718,7 @@ fn lines_written_again_after_a_failed_flush_are_flushed_by_the_thread() {
 /// that loads the disk reads the same journal.
 #[test]
 fn the_journal_tests_pass_on_the_mirror_of_the_browser() {
-    let tests: [(&str, fn()); 33] = [
+    let tests: [(&str, fn()); 34] = [
         ("lines_go_to_the_segment_of_client_day_and_session", lines_go_to_the_segment_of_client_day_and_session),
         ("the_sequence_goes_on_after_a_reopen", the_sequence_goes_on_after_a_reopen),
         ("the_session_is_named_by_a_random_number", the_session_is_named_by_a_random_number),
@@ -726,6 +726,7 @@ fn the_journal_tests_pass_on_the_mirror_of_the_browser() {
         ("lines_of_a_newer_build_count_for_the_sequence", lines_of_a_newer_build_count_for_the_sequence),
         ("a_replacement_starts_a_new_segment_and_the_numbers_go_on", a_replacement_starts_a_new_segment_and_the_numbers_go_on),
         ("whole_objects_are_journaled_as_field_names", whole_objects_are_journaled_as_field_names),
+        ("the_content_of_embedded_files_is_made_into_text_by_the_writer_only", the_content_of_embedded_files_is_made_into_text_by_the_writer_only),
         ("a_transaction_without_a_time_gets_the_time_of_the_clock", a_transaction_without_a_time_gets_the_time_of_the_clock),
         ("lines_name_the_author_set_from_then_on", lines_name_the_author_set_from_then_on),
         ("a_clock_set_back_keeps_the_day_of_the_segment", a_clock_set_back_keeps_the_day_of_the_segment),
@@ -933,4 +934,27 @@ fn a_segment_without_a_whole_line_yet_is_not_dropped_with_the_folded_ones() {
     fs.write(&next, b"").unwrap();
     assert_eq!(drop_folded(&*fs, &dir, 1, journal.session(), 1), 1);
     assert!(fs.exists(&next));
+}
+
+#[test]
+fn the_content_of_embedded_files_is_made_into_text_by_the_writer_only() {
+    let file = crate::document::Document::new("scan.pdf", b"the content of the file");
+    let files = Op::Typed(TypedOp::set_field(FieldValue::collected_files(Vec::new()), FieldValue::collected_files(vec![file.clone()])));
+    let step = |ops: Vec<Op>| Txn::new(ClientId(1), Origin::Editor, "embed_referenced_files", TIME, ops);
+    let (json, large) = Line::at(1, 1, "s", &step(vec![files.clone()]), TIME).encode_beside_files().unwrap();
+    assert!(large && json.contains("scan.pdf") && !json.contains(file.data.as_str()), "{json}");
+    assert_eq!(line(1, "s", "rename").encode_beside_files().unwrap(), (line(1, "s", "rename").to_json(), false));
+
+    let (fs, dir) = folder();
+    let mut journal = Journal::start(FolderSink::new(fs.clone(), &dir), 1, "s", 0, Timing::default());
+    // What does not read back beside the content is refused as ever, without a number.
+    let scale = Op::Typed(TypedOp::SetProp { object: 1, page: 1, prop: PropRef::PageScale, before: Value::Num(1.0), after: Value::Num(f32::NAN) });
+    assert!(journal.record(&step(vec![files.clone(), scale])).is_err());
+    assert_eq!(journal.record(&txn("before")).unwrap(), 1);
+    assert_eq!(journal.record(&step(vec![files.clone()])).unwrap(), 2);
+    assert_eq!(journal.record(&txn("after")).unwrap(), 3);
+    journal.flush().unwrap();
+    let lines = &list(&*fs, &dir)[0].lines;
+    assert_eq!(lines.iter().map(|l| l.seq).collect::<Vec<_>>(), [1, 2, 3]);
+    assert_eq!(lines[1].ops, vec![lines::LineOp::of(&files)], "with its content");
 }

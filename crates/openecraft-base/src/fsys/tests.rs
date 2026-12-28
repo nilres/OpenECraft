@@ -361,7 +361,8 @@ fn disk_link(target: &Path, link: &Path) -> bool {
     #[cfg(unix)]
     let made = std::os::unix::fs::symlink(target, link);
     #[cfg(windows)]
-    let made = std::os::windows::fs::symlink_file(target, link);
+    // Windows follows a link only by `\`.
+    let made = std::os::windows::fs::symlink_file(target.components().collect::<std::path::PathBuf>(), link);
     #[cfg(not(any(unix, windows)))]
     let made: io::Result<()> = Err(io::Error::from(ErrorKind::Unsupported));
     made.is_ok()
@@ -541,11 +542,11 @@ fn two_saves_of_one_file_never_share_a_temporary_file() {
             assert_ne!(theirs, from);
             assert_eq!(std::fs::read(from).unwrap(), b"whole", "theirs leaves this one's file alone");
             Err(ErrorKind::Other.into())
-        });
+        }, |_| Ok(()));
         half.unwrap();
         rename_held(from, to)
     };
-    save_with(&file, b"whole", |_, _| Ok(()), meanwhile).unwrap();
+    save_with(&file, b"whole", |_, _| Ok(()), meanwhile, |_| Ok(())).unwrap();
     assert_eq!(std::fs::read(&file).unwrap(), b"whole");
     assert_eq!(std::fs::read(dir.join("Plant.oec.tmp")).unwrap(), b"mine");
     assert_eq!(names(&dir), ["Plant.oec", "Plant.oec.tmp"]);
@@ -562,7 +563,7 @@ fn a_file_whose_owner_or_place_cannot_be_kept_is_written_in_place() {
         save_with(&file, b"n", |_, _| answer("owner"), |from, to| {
             assert_eq!((refused, std::fs::read(from).unwrap()), ("rename", b"n".to_vec()), "the new content stays until it is in place");
             answer("rename").and_then(|()| std::fs::rename(from, to))
-        })
+        }, |_| Ok(()))
         .unwrap();
         assert_eq!((std::fs::read(&file).unwrap(), std::fs::read(&second).unwrap()), (b"n".to_vec(), b"n".to_vec()), "{refused}: the same file, cut to its length");
         assert_eq!(names(&dir), ["Plant.oec", "second"], "{refused}");
@@ -570,7 +571,7 @@ fn a_file_whose_owner_or_place_cannot_be_kept_is_written_in_place() {
     }
     // A new file has no other content to fall back to: nothing stays.
     let (dir, _) = user_file("native-save-new");
-    assert!(save_with(&dir.join("new.oec"), b"n", |_, _| Ok(()), |_, _| Err(ErrorKind::PermissionDenied.into())).is_err());
+    assert!(save_with(&dir.join("new.oec"), b"n", |_, _| Ok(()), |_, _| Err(ErrorKind::PermissionDenied.into()), |_| Ok(())).is_err());
     assert_eq!(names(&dir), ["Plant.oec"]);
     _ = std::fs::remove_dir_all(dir);
 }
@@ -582,7 +583,7 @@ fn two_programs_that_write_a_file_in_place_never_mix_their_content() {
     for _ in 0..15 {
         std::thread::scope(|scope| {
             for content in &contents {
-                scope.spawn(|| save_with(&file, content, |_, _| Err(ErrorKind::PermissionDenied.into()), rename_held).unwrap());
+                scope.spawn(|| save_with(&file, content, |_, _| Err(ErrorKind::PermissionDenied.into()), rename_held, |_| Ok(())).unwrap());
             }
         });
         let now = std::fs::read(&file).unwrap();
@@ -598,9 +599,11 @@ fn content_that_does_not_reach_its_file_is_kept_under_a_name_people_find() {
     let held = std::fs::File::open(&file).unwrap();
     held.lock().unwrap();
     for n in 1..3 {
-        let error = save_with(&file, b"new", |_, _| Err(ErrorKind::PermissionDenied.into()), rename_held).unwrap_err().to_string();
+        let error = save_with(&file, b"new", |_, _| Err(ErrorKind::PermissionDenied.into()), rename_held, |_| Ok(())).unwrap_err().to_string();
         assert!(error.contains(&format!("Plant.oec.unsaved-copy-{n}")), "{error}");
     }
+    // Windows lets nobody read a locked file.
+    drop(held);
     assert_eq!(std::fs::read(&file).unwrap(), b"old");
     let copies = unsaved_copies(&file);
     assert_eq!(copies, [dir.join("Plant.oec.unsaved-copy-1"), dir.join("Plant.oec.unsaved-copy-2")]);
@@ -612,7 +615,6 @@ fn content_that_does_not_reach_its_file_is_kept_under_a_name_people_find() {
         let mode = std::fs::metadata(&file).unwrap().permissions().mode();
         assert_eq!(std::fs::metadata(&copies[0]).unwrap().permissions().mode() & 0o777, 0o600 | mode & 0o070);
     }
-    drop(held);
     _ = std::fs::remove_dir_all(dir);
 }
 
@@ -624,7 +626,7 @@ fn content_kept_under_no_name_of_its_file_is_left_by_the_clean_up() {
     std::fs::write(&file, b"old").unwrap();
     let held = std::fs::File::open(&file).unwrap();
     held.lock().unwrap();
-    let error = save_with(&file, b"new", |_, _| Err(ErrorKind::PermissionDenied.into()), rename_held).unwrap_err().to_string();
+    let error = save_with(&file, b"new", |_, _| Err(ErrorKind::PermissionDenied.into()), rename_held, |_| Ok(())).unwrap_err().to_string();
     drop(held);
     let kept = names(&dir).into_iter().find(|name| name.starts_with("oec-unsaved-")).unwrap();
     assert!(error.contains(&kept), "{error}");
@@ -659,7 +661,7 @@ fn only_old_temporary_files_of_a_save_are_cleaned_up() {
 #[test]
 fn a_saved_file_keeps_its_owner_and_group() {
     use std::os::unix::fs::{chown, MetadataExt};
-    let (dir, file) = user_file("native-save-owner");
+    let (dir, file) = user_file("native-save-kept-owner");
     // Only an administrator gives a file away.
     if chown(&file, Some(1001), Some(2000)).is_ok() {
         std::fs::set_permissions(&file, std::os::unix::fs::PermissionsExt::from_mode(0o660)).unwrap();

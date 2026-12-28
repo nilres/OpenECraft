@@ -1,0 +1,1 @@
+- **Library items sent back to the master:** *Send back…* in the *Synchronize library* dialog and the tool `publish_library` write library items of a project with their revisions into its master library. An item that is newer there or changed on both sides is never overwritten (#2018).

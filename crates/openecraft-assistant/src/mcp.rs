@@ -18,6 +18,16 @@ pub const SUPPORTED_VERSIONS: [&str; 5] = [PROTOCOL_VERSION, "2025-11-25", "2025
 
 const META_VERSION: &str = "io.modelcontextprotocol/protocolVersion";
 const META_CAPABILITIES: &str = "io.modelcontextprotocol/clientCapabilities";
+const META_CLIENT: &str = "io.modelcontextprotocol/clientInfo";
+
+/// The name the client gives itself in `msg`: with the handshake or, in the stateless revision, with any request. As it
+/// goes into records people read, on one line and of a bounded length.
+pub fn client_name(msg: &Value) -> Option<String> {
+    let params = msg.get("params")?;
+    let info = params.get("_meta").and_then(|meta| meta.get(META_CLIENT)).or_else(|| params.get("clientInfo"))?;
+    let name: String = info.get("name")?.as_str()?.chars().filter(|c| !c.is_control()).take(64).collect();
+    Some(name.trim().to_string()).filter(|n| !n.is_empty())
+}
 const META_SERVER_INFO: &str = "io.modelcontextprotocol/serverInfo";
 /// Tools or prompts of one `tools/list` / `prompts/list` page.
 const PAGE: usize = 100;

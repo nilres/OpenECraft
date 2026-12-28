@@ -68,16 +68,16 @@ impl App {
                 self.check_asked(ui.ctx(), out);
             }
             LeftTab::Unplaced => {
-                let out = self.unplaced_pane.ui(ui, &self.session, &self.parts_db);
+                let out = self.unplaced_pane.ui(ui, &self.session, &self.parts_db, &sections);
                 self.places_action(out);
             }
             LeftTab::Plc => {
-                let out = self.plc_pane.ui(ui, &self.session);
+                let out = self.plc_pane.ui(ui, &self.session, &sections);
                 self.places_action(out);
             }
             LeftTab::Strips => {
                 let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
-                let out = self.strips_pane.ui(ui, &self.session, can_add);
+                let out = self.strips_pane.ui(ui, &self.session, can_add, &sections);
                 self.places_action(out.places);
                 if out.new_strip {
                     self.run(&ui.ctx().clone(), Cmd::NewTerminalStrip);
@@ -194,7 +194,7 @@ impl App {
 }
 
 impl App {
-    fn places_action(&mut self, out: openecraft_panes::app::plc_pane::PlacesOut) {
+    pub(super) fn places_action(&mut self, out: openecraft_panes::app::plc_pane::PlacesOut) {
         if let Some((page, id)) = out.jump {
             self.goto(page, id);
         }

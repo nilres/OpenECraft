@@ -197,6 +197,9 @@ impl Fit {
 
 /// Entry of a page scaled to a paper: scale, left and bottom of the drawing and its height, in points.
 pub(crate) const FIT_KEY: &str = "OEC_Fit";
+/// The id of the project page a page shows, as text: comments made on it find the page in whatever selection or order
+/// it was exported ([`crate::pdf_comments`]). Only in a project whose pages have an id each.
+pub(crate) const PAGE_KEY: &str = "OEC_Page";
 
 /// Points per millimetre.
 const K: f32 = 72.0 / 25.4;
@@ -375,6 +378,8 @@ pub struct PdfDraw {
     urls: Vec<([f32; 4], String)>,
     /// Bitmaps used by the page (`/Im0`, `/Im1` …).
     images: Vec<PdfImage>,
+    /// Shapes the page repeats (`/V0`, `/V1` …): what tells them apart, their bounds in PDF units and their drawing.
+    shapes: Vec<(u64, [f32; 4], String)>,
     /// Glyphs of the embedded font used on the page, with their characters.
     glyphs: BTreeMap<u16, char>,
     /// Glyphs of the fallback fonts (F6 …) used on the page, by font number.
@@ -472,6 +477,20 @@ impl PdfDraw {
 }
 
 impl Draw for PdfDraw {
+    fn shapes(&mut self, shapes: &openecraft_core::render::Shapes, draw: &dyn Fn(&mut dyn Draw)) -> bool {
+        self.enter(Some(shapes.ink));
+        let (key, b) = (shapes.outline)();
+        let k = self.shapes.iter().position(|s| s.0 == key).unwrap_or_else(|| {
+            let mut d = PdfDraw::default();
+            draw(&mut d);
+            self.shapes.push((key, [x(b.min.x), d.y(b.max.y), x(b.max.x), d.y(b.min.y)], d.ops));
+            self.shapes.len() - 1
+        });
+        let (px, py) = (x(shapes.at.x), self.y(shapes.at.y));
+        let _ = writeln!(self.ops, "q 1 0 0 1 {px:.2} {py:.2} cm /V{k} Do Q");
+        true
+    }
+
     fn group(&mut self, ink: Ink) {
         self.group = Some(ink);
     }
@@ -971,6 +990,15 @@ pub fn document_pages_drawn(prj: &Project, an: &Analysis, sel: &[usize], opts: &
     document_pages_in(prj, an, sel, Options::default(), opts, over)
 }
 
+/// The ids of the pages `sel`; none when pages of the project share one or lack it (old files).
+fn page_ids(prj: &Project, sel: &[usize]) -> Vec<u64> {
+    let all: std::collections::BTreeSet<u64> = prj.pages.iter().map(|p| p.id).collect();
+    if all.len() < prj.pages.len() || all.contains(&0) {
+        return Vec::new();
+    }
+    sel.iter().map(|&i| prj.pages[i].id).collect()
+}
+
 fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Options, opts: &dyn Fn(usize) -> Opts, over: &dyn Fn(&mut dyn Draw, usize)) -> String {
     let Options { pdfa, layers, output, paper } = options;
     let idx = &an.index;
@@ -994,6 +1022,7 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
     let sheets = Sheets {
         name: &prj.info.name,
         sizes: frames.iter().map(|f| (f.width(), f.height())).collect(),
+        ids: page_ids(prj, sel),
         paper,
         titles: sel.iter().map(|&i| format!("{} {}", openecraft_core::structure::page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string()).collect(),
         nodes: outline_nodes(prj, sel),
@@ -1039,6 +1068,7 @@ pub fn drawings(name: &str, pages: &[Drawing]) -> String {
     let sheets = Sheets {
         name,
         sizes: pages.iter().map(|p| p.size).collect(),
+        ids: Vec::new(),
         paper: None,
         titles: pages.iter().map(|p| p.title.clone()).collect(),
         nodes: (0..pages.len()).map(Outline::Page).collect(),
@@ -1057,6 +1087,8 @@ struct Sheets<'a> {
     name: &'a str,
     /// Width and height of the pages, mm.
     sizes: Vec<(f32, f32)>,
+    /// The ids of the pages ([`PAGE_KEY`]); none without them.
+    ids: Vec<u64>,
     /// The paper the pages are scaled to.
     paper: Option<OnPaper>,
     /// The bookmark of each page.
@@ -1070,7 +1102,7 @@ struct Sheets<'a> {
 
 /// The document of the drawn `pages`.
 fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> String {
-    let Sheets { name, sizes, paper, titles, nodes, place, attached } = sheets;
+    let Sheets { name, sizes, ids, paper, titles, nodes, place, attached } = sheets;
     let fits: Vec<Fit> = sizes.iter().map(|&(w, h)| paper.map_or(Fit { size: (w * K, h * K), scale: 1.0, left: 0.0, bottom: 0.0 }, |paper| paper.fit((w, h)))).collect();
     // Object numbers: 1 catalog, 2 page tree, 3 font (PDF/A: the metadata), 4 outline root, 5 info, then
     // per page: page, content, bookmark; then the link annotations.
@@ -1132,6 +1164,7 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
     let flags = if pdfa { " /F 4" } else { "" };
     // The image objects already written, so that a logo of the title block is written once.
     let mut images: std::collections::HashMap<&PdfImage, usize> = std::collections::HashMap::new();
+    let mut forms: std::collections::HashMap<u64, usize> = std::collections::HashMap::new();
     for (k, d) in pages.iter().enumerate() {
         let fit = &fits[k];
         let (width, height) = fit.size;
@@ -1193,6 +1226,16 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
             });
             xobjects.push(format!("/Im{k} {obj} 0 R"));
         }
+        for (k, (key, b, ops)) in d.shapes.iter().enumerate() {
+            let obj = *forms.entry(*key).or_insert_with(|| {
+                let ops = ascii85(&miniz_oxide::deflate::compress_to_vec_zlib(ops.as_bytes(), 6));
+                let bounds = format!("{:.2} {:.2} {:.2} {:.2}", b[0], b[1], b[2], b[3]);
+                w.obj(next, &format!("<< /Type /XObject /Subtype /Form /BBox [{bounds}] /Resources << >> /Length {} /Filter [/ASCII85Decode /FlateDecode] >>\nstream\n{ops}\nendstream", ops.len()));
+                next += 1;
+                next - 1
+            });
+            xobjects.push(format!("/V{k} {obj} 0 R"));
+        }
         let xobject = if xobjects.is_empty() { String::new() } else { format!(" /XObject << {} >>", xobjects.join(" ")) };
         let po = page_obj(k);
         let properties = if d.used.is_empty() {
@@ -1203,10 +1246,11 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
         };
         let (dw, dh) = (sizes[k].0 * K, sizes[k].1 * K);
         let fitted = if paper.is_some() { format!(" /{FIT_KEY} [{:.6} {:.2} {:.2} {dh:.2}]", fit.scale, fit.left, fit.bottom) } else { String::new() };
+        let shown = if ids.is_empty() { String::new() } else { format!(" /{PAGE_KEY} ({})", ids[k]) };
         w.obj(
             po,
             &format!(
-                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {width:.2} {height:.2}]{fitted} /Resources << /Font << {standard_fonts}{}{fallback_refs} >>{xobject}{properties} >> /Contents {} 0 R /Annots [{}] >>",
+                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {width:.2} {height:.2}]{fitted}{shown} /Resources << /Font << {standard_fonts}{}{fallback_refs} >>{xobject}{properties} >> /Contents {} 0 R /Annots [{}] >>",
                 unicode.map(|u| format!(" /F5 {u} 0 R")).unwrap_or_default(),
                 po + 1,
                 annots.join(" ")

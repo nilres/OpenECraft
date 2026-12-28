@@ -120,6 +120,7 @@ An option cannot hide all pages	选项不能隐藏所有页
 Analog input module	模拟量输入模块
 Analog output module	模拟量输出模块
 Analysis	分析
+Another program changed library items of the master library during the send: the contents before that are in {}	发送期间另一个程序更改了主库的条目：更改前的内容在 {}
 Another section here has this number	此处另一个分节已使用此编号
 Antenna outlet	天线插座
 Anticlockwise	逆时针
@@ -251,6 +252,7 @@ Cannot delete {}: {}	无法删除 {}：{}
 Cannot read the DWG file: {}	无法读取 DWG 文件：{}
 Cannot read the position switch: {}	无法读取位置开关：{}
 Cannot read the simulation step: {}	无法读取仿真步骤：{}
+Cannot remove {}: {}	无法删除 {}：{}
 Canteen, break room	食堂、休息室
 Capacitive sensor, 2-wire	电容式传感器，2 线制
 Capacitive sensor, 3-wire	电容式传感器，3 线制
@@ -361,7 +363,6 @@ Contactor coil KM (GOST)	接触器线圈 KM (GOST)
 Contactor main contacts KM (GB)	接触器主触点 KM (GB)
 Contactor main contacts KM (GOST)	接触器主触点 KM (GOST)
 Contactor main contacts MC (JIS)	接触器主触点 MC (JIS)
-Contacts	触点
 Contacts of relays, contactors and timers	继电器、接触器和时间继电器的触点
 Contents	内容
 Continued on the next page	下页续
@@ -466,7 +467,6 @@ Daylight {} lx, {} lx at the darkest point	日光 {} lx，最暗点 {} lx
 Daylight: no window to the sky	日光：没有通向天空的窗
 Daylight: the room has no window to the sky, asked for {}	日光：房间没有通向天空的窗，要求 {}
 Default {} ({})	默认 {} ({})
-Definition	定义
 Definition points on no line	不在线上的定义点
 Definition points that contradict each other	相互矛盾的定义点
 Degree	度
@@ -578,7 +578,6 @@ EMC cable gland	EMC 电缆密封接头
 EMC environment	EMC 环境
 ERP	ERP
 ERP item master and bill of materials (CSV)	ERP 物料主数据和物料清单 (CSV)
-ERP number	ERP 编号
 ETIM class	ETIM 类别
 Earth electrode	接地极
 Earth rod	垂直接地极
@@ -978,6 +977,7 @@ Inverter DC/AC	逆变器 DC/AC
 Inverter, DC/DC converter, charge controller	逆变器、DC/DC 变换器、充电控制器
 Is UTF-16: save the file as UTF-8	是 UTF-16：请将文件保存为 UTF-8
 Isolating and switching devices in the right places	隔离和开关装置位置正确
+It is not known whether {} was sent: the folder does not answer ({}). The next send tells	无法确定 {} 是否已发送：文件夹没有响应 ({})。下次发送时会显示
 Item	元素
 Item ID	物料 ID
 Items from standards further down the list	来自列表中靠后标准的项
@@ -1025,6 +1025,7 @@ Letters (A, B, C)	字母（A、B、C）
 Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	IEC 81346 之前的字母：-K1 继电器和接触器、-H1 信号灯、-V1 二极管、-Y1 电磁阀
 Level sensor	液位传感器
 Level switch	液位开关
+Library items of the master library could not be put back: their former contents are in {}	无法还原主库的条目：其先前的内容在 {}
 Lifecycle state	生命周期状态
 Light source	光源
 Lighting of the rooms (illuminance)	房间照明（照度）
@@ -1310,7 +1311,13 @@ Not redone: another program or user changed {} since the undo	未重做：其他
 Not redone: {} changed {} since the undo	未重做：{} 在撤销之后更改了 {}
 Not undone: another program or user changed {} since this step	未撤销：其他程序或用户在此步骤之后更改了 {}
 Not undone: {} changed {} since this step	未撤销：{} 在此步骤之后更改了 {}
+Nothing can be sent: the master library cannot be read whole, and what is missing could be a newer state ({})	无法发送任何内容：主库无法完整读取，缺少的部分可能是较新的状态 ({})
+Nothing can be sent: the master library {} has an older file format, and older programs that still read it would misread the items. Open it with this version and save it first	无法发送任何内容：主库 {} 的文件格式较旧，仍在读取它的旧程序会错误地读取条目。请先用此版本打开并保存
+Nothing can be sent: the master library {} was written by a newer version	无法发送任何内容：主库 {} 由较新的版本写入
 Nothing required	无要求
+Nothing was sent: another program changed {} in the master library meanwhile. Try again	未发送任何内容：其间另一个程序更改了主库中的 {}。请重试
+Nothing was sent: {} cannot be written ({})	未发送任何内容：无法写入 {} ({})
+Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	未发送任何内容：{} 正在向此主库发送库条目 ({})。请稍后重试
 Number of NC contacts	常闭触点数
 Number of NO contacts	常开触点数
 Number of auxiliary functions	辅助功能数
@@ -1353,6 +1360,7 @@ Only devices are mounted on a rail	只有设备可以安装在导轨上
 Only revisions that are not released can be submitted	只能提交尚未发布的修订
 Only symbols of the symbol library can be scaled	只能缩放符号库中的符号
 Only {}	仅 {}
+Only {} of {} items were sent: {} cannot be written ({})	仅发送了 {} 个条目，共 {} 个：无法写入 {} ({})
 Open	待完成
 Open area	开放区域
 Open connection point {} ({})	开放的连接点 {}（{}）
@@ -1819,6 +1827,9 @@ Round punch	圆形冲头
 Route {}	布线 {}
 Route {} has no control point {}	布线 {} 没有控制点 {}
 Routing list (3D)	布线列表 (3D)
+Routing rule {}: nothing it applies to runs over the door hinge of the {}, step {} is skipped	布线规则 {}：其适用的对象均不经过此处的铰链：{}。跳过步骤 {}
+Routing rule {}: the cable duct, routing path or door crossing of step {} is gone, the step is skipped	布线规则 {}：步骤 {} 的线槽、布线路径或柜门过线处已不存在，跳过该步骤
+Routing rule {}: the wire {} does not run over the door hinge of the {}, step {} is skipped	布线规则 {}：导线 {} 不经过此处的铰链：{}。跳过步骤 {}
 Row {} not found	未找到行 {}
 Row {}: no job	第 {} 行：无作业
 Row {}: unknown status {}	第 {} 行：未知状态 {}
@@ -1897,6 +1908,7 @@ Selector switch SA (GB)	选择开关 SA (GB)
 Selector switch SA (GOST)	选择开关 SA (GOST)
 Semiconductor components	半导体元件
 Semiconductor contactor 3-pole	半导体接触器，3 极
+Sending stopped and the master library was changed: {} cannot be written ({})	发送已停止，且主库已被更改：无法写入 {} ({})
 Sensing distance	感应距离
 Sensing principle	检测原理
 Sensor and measurement	传感与测量
@@ -2218,6 +2230,7 @@ The middle of the device would not be on the rail	设备的中心将不在导轨
 The middle of the furniture has to lie in the floor plan of {}	家具的中心必须位于 {} 的平面图内
 The middle of the item would not be on its support	元件的中心将不在其支承上
 The middle of the task area has to lie in the floor plan of {}	任务区的中心必须位于 {} 的平面图内
+The missing history of {} library items was added to the master library	已将 {} 个库条目缺少的历史添加到主库
 The next free id is already in use	下一个空闲 ID 已被占用
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	类型 {} 的编号方案来自标准 {}，在列表中位于 {} 之后
@@ -2244,6 +2257,7 @@ The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	图框 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	打印样式表来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The project cannot send its library items to its own folder	项目不能将其库条目发送到自己的文件夹
 The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
@@ -2534,6 +2548,7 @@ accepted	已接受
 added	已添加
 and {} more parts	以及另外 {} 个部件
 and {} more task areas	以及另外 {} 个任务区
+another sender took over the lock	其他发送者已接管锁定
 auto: {} (cable {})	自动：{}（电缆 {}）
 auto: {} (connection class {})	自动：{}（连接类别 {}）
 auto: {} (potential {})	自动：{}（电位 {}）
@@ -2555,6 +2570,7 @@ direct (no ducts)	直接（无线槽）
 disturbing	干扰
 does not contain	不包含
 does not equal	不等于
+door crossing {} ({})	柜门过线处 {}（{}）
 draft	草稿
 enclosures not bayed	机柜未并柜
 equals	等于
@@ -2656,6 +2672,9 @@ yellow	黄色
 {} cannot be changed	{} 无法更改
 {} cannot be removed	{} 无法删除
 {} cannot be renamed	{} 无法重命名
+{} cannot be sent: another item of the master library has its file {}	无法发送 {}：主库的另一个条目占用了其文件 {}
+{} cannot be sent: another item of the master library has this key (send that item too, or rename this one)	无法发送 {}：主库的另一个条目具有此键（请同时发送该条目，或重命名此条目）
+{} cannot be sent: the project keeps it in no file of its own (its key or file name is not unique)	无法发送 {}：项目没有将其保存在单独的文件中（其键或文件名重复）
 {} differences taken over	已采用 {} 处差异
 {} does not take these values	{} 不接受这些值
 {} does not take {} and {}	{} 不接受 {} 和 {}
@@ -2681,6 +2700,7 @@ yellow	黄色
 {} has nothing to manufacture	{} 没有要制造的内容
 {} has three phases: it needs a three-phase protective device	{} 为三相：需要三相保护设备
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} 包含合并冲突的两个版本：请在 git 中解决冲突，然后重新打开项目
+{} holds the former content of {}, kept by a send that was stopped: compare them, then remove it	{} 包含 {} 的先前内容，由中断的发送保留：请比较后删除该文件
 {} is a built-in function definition	{} 是内置功能定义
 {} is a built-in property	{} 是内置属性
 {} is a built-in scheme	{} 是内置方案
@@ -2767,6 +2787,7 @@ yellow	黄色
 {} texts are not translated into {}	{} 个文本未翻译为 {}
 {} unused device data records removed	已删除 {} 条未使用的设备数据记录
 {} was changed by another program since it was read: open it again and repeat the changes	{} 在读取后已被其他程序更改：请重新打开并重复更改
+{} was not sent: the master library has another state of it now	未发送 {}：主库中现在是它的另一个状态
 {} wiring marks belong to wires that no longer exist	{} 个接线标记属于已不存在的导线
 {} without device tag on page {}	页 {1} 上没有设备标识符的 {0}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} 无法经过其控制点 {} 布线：没有与一切保持半个厚度间距并以 {} mm 半径弯曲的路径。将不经过其控制点布线；请移动控制点。
@@ -2912,6 +2933,7 @@ yellow	黄色
 {}: the device has its main function at symbol {}; place that function instead	{}：设备的主功能在符号 {} 上；请放置该功能
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}：该设备没有可放置到安装板布局中的主功能；请使用 place_panel_device
 {}: the device {} of PV array {} does not exist	{0}：光伏阵列 {2} 的设备 {1} 不存在
+{}: the door crossing {} has a loop of {} mm, the hinge needs {} mm	{}：柜门过线处 {} 的线环为 {} mm，铰链需要 {} mm
 {}: the earthing busbar {} of PV array {} does not exist	{0}：光伏阵列 {2} 的接地母线 {1} 不存在
 {}: the freestanding PV array {} stands on {}	{}：地面光伏阵列 {} 位于 {} 上
 {}: the freestanding PV arrays {} and {} stand on each other	{}：地面光伏阵列 {} 和 {} 相互重叠
@@ -2923,11 +2945,14 @@ yellow	黄色
 {}: the further designation {} is not a reference designation	{}：其他代号 {} 不是参照代号
 {}: the further designation {} is the tag of another device	{}：其他代号 {} 是另一设备的标识符
 {}: the generator junction box {} of PV array {} does not exist	{0}：光伏阵列 {2} 的光伏汇流箱 {1} 不存在
+{}: the history does not show that the project's state was made from the one in the master library ({}). Sending it overwrites that state for everyone	{}：历史未显示项目的状态是由主库中的状态 ({}) 生成的。发送会为所有人覆盖该状态
+{}: the history of the project cannot be read whole, and the project may have removed the item. It is taken only when you choose it	{}：无法完整读取项目的历史，项目可能已删除该条目。仅在您选择时才会获取
 {}: the labels of the two symbols differ	{}: 两个符号的标签不同
 {}: the lightning protection has no earth electrode	{}：防雷没有接地极
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：防雷没有可沿着敷设的墙：建筑物没有房间或屋顶
 {}: the module {} of PV array {} has no electrical data	{0}：光伏阵列 {2} 的组件 {1} 没有电气数据
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: 电流通过的连接点对与功能定义的连接点不符，计算在此停止
+{}: the project went back to its state ({}), or the history does not show that the source's was made from it. It is replaced only when you choose the item	{}：项目已返回到其状态 ({})，或历史未显示源的状态是由它生成的。仅在您选择该条目时才会替换
 {}: the rated current \"{}\" set for the device is no number above 0, the calculations take that of its part	{}：为设备设置的额定电流 \"{}\" 不是大于 0 的数值，计算使用其部件的值
 {}: the rated power \"{}\" set for the device is no number above 0, the calculations take that of its part	{}：为设备设置的额定功率 \"{}\" 不是大于 0 的数值，计算使用其部件的值
 {}: the representation type {} is not active in this project	{}：表示类型 {} 在此项目中未启用

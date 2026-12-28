@@ -13,7 +13,7 @@ fn the_texts_of_the_first_point_are_added_and_repeated_with_their_numbers() {
     let (mut se, mut u) = (SymbolEditor::default(), UserSymbol::default());
     add(&mut se, &mut u, p(1.0, 2.0));
     assert_eq!(keys(&u), ["function.io_address[1]", "function.io_description[1]", "function.io_location[1]"]);
-    u.prims.push(Prim::Line { a: p(0.0, 4.0), b: p(60.0, 4.0), width: 0.0, dashed: false, color: None });
+    u.prims.push(Prim::Line { a: p(0.0, 4.0), b: p(60.0, 4.0), width: 0.0, dashed: Default::default(), color: None });
     let group: Vec<Hit> = (0..4).map(Hit::Prim).chain([Hit::Pin(0)]).collect();
     let copies = repeat(&mut u, &group, Repeat { points: 3, distance: p(0.0, 5.0) });
     assert_eq!(copies, (4..12).map(Hit::Prim).collect::<Vec<_>>());
@@ -40,7 +40,7 @@ fn texts_of_two_points_go_on_after_the_second_and_stop_at_the_last_index() {
 
 #[test]
 fn a_selection_without_such_a_text_is_not_repeated() {
-    let mut u = UserSymbol { prims: vec![Prim::Circle { c: P::default(), r: 1.0, fill: false, color: None, width: 0.0, dashed: false, paint: Default::default() }], ..Default::default() };
+    let mut u = UserSymbol { prims: vec![Prim::Circle { c: P::default(), r: 1.0, fill: false, color: None, width: 0.0, dashed: Default::default(), paint: Default::default() }], ..Default::default() };
     assert!(repeat(&mut u, &[Hit::Prim(0)], Repeat::default()).is_empty());
     assert_eq!((sample("function.io_address[10]").as_deref(), sample("function.label")), (Some("I1.1"), None));
 }

@@ -109,8 +109,8 @@ fn the_sections_change_a_copy_of_the_harness_only_by_what_the_user_does() {
 fn a_new_harness_is_one_named_step_and_gives_its_tag() {
     let mut session = session();
     let n = session.prj.harnesses.len();
-    let tag = one_step(&mut session, "add_harness", |s| step(s, Step::Add(String::new()))).unwrap().unwrap();
-    let again = one_step(&mut session, "add_harness", |s| step(s, Step::Add(String::new()))).unwrap().unwrap();
+    let tag = one_step(&mut session, "create_harness", |s| step(s, Step::Add(String::new()))).unwrap().unwrap();
+    let again = one_step(&mut session, "create_harness", |s| step(s, Step::Add(String::new()))).unwrap().unwrap();
     assert_ne!(tag, again);
     assert_eq!(session.prj.harnesses.len(), n + 2);
     let (a, b) = (harness(&session, &tag), harness(&session, &again));
@@ -125,7 +125,7 @@ fn deleting_a_harness_is_one_named_step_and_a_stale_row_is_refused() {
     let (i, id) = row(&session, "-WH1");
     refused(&mut session, Step::Remove(i, id + 1));
     refused(&mut session, Step::Remove(i + 7, id));
-    one_step(&mut session, "remove_harness", |s| step(s, Step::Remove(i, id))).unwrap();
+    one_step(&mut session, "delete_harness", |s| step(s, Step::Remove(i, id))).unwrap();
     assert!(session.prj.harnesses.iter().all(|h| h.tag != "-WH1"));
     refused(&mut session, Step::Remove(i, id));
 }
@@ -139,7 +139,7 @@ fn taking_a_connection_out_is_one_named_step_and_a_connection_that_is_gone_is_re
     refused(&mut session, Step::Unassign(i, id + 1, k.clone()));
     refused(&mut session, Step::Unassign(i, id, Member::Wire("999001:0-999002:1".parse().unwrap())));
     refused(&mut session, Step::Unassign(i, id, Member::Line(999_001)));
-    one_step(&mut session, "unassign_harness_connection", |s| step(s, Step::Unassign(i, id, k.clone()))).unwrap();
+    one_step(&mut session, "assign_harness", |s| step(s, Step::Unassign(i, id, k.clone()))).unwrap();
     assert_eq!(session.prj.harnesses[i].wires.len(), n - 1);
     refused(&mut session, Step::Unassign(i, id, k));
 }
@@ -269,10 +269,14 @@ fn typing_in_the_sections_is_one_step_when_it_ends() {
 #[test]
 fn a_length_that_is_not_a_number_neither_stops_the_edits_nor_the_steps() {
     let mut session = session();
-    let other = Harness { id: 77, tag: "-WH7".into(), length: f32::NAN, ..Default::default() };
-    session.prj.test_edit().harnesses.push(other);
-    session.prj.test_edit().harnesses[0].nodes.push(openecraft_core::model::harness::Node { id: "N1".into(), pos: [f32::NAN, 1.0, 2.0], ..Default::default() });
     session.commit(true);
+    // Others brought them: an edit made here cannot.
+    session.sync(|prj| {
+        let mut prj = prj.clone();
+        prj.harnesses.push(Harness { id: 77, tag: "-WH7".into(), length: f32::NAN, ..Default::default() });
+        prj.harnesses[0].nodes.push(openecraft_core::model::harness::Node { id: "N1".into(), pos: [f32::NAN, 1.0, 2.0], ..Default::default() });
+        prj
+    });
     let rev = session.history.rev;
     // Drawn and handed back as it is: nothing to write.
     let same = session.prj.harnesses.clone();
@@ -289,9 +293,9 @@ fn a_length_that_is_not_a_number_neither_stops_the_edits_nor_the_steps() {
     let (i, id) = row(&session, "-WH1");
     let n = session.prj.harnesses.len();
     step(&mut session, Step::Add(String::new())).unwrap();
-    assert_eq!((session.history.rev, last_step(&session)), (rev + 2, "add_harness".to_string()));
+    assert_eq!((session.history.rev, last_step(&session)), (rev + 2, "create_harness".to_string()));
     step(&mut session, Step::Remove(i, id)).unwrap();
-    assert_eq!((session.history.rev, last_step(&session)), (rev + 3, "remove_harness".to_string()));
+    assert_eq!((session.history.rev, last_step(&session)), (rev + 3, "delete_harness".to_string()));
     assert_eq!(session.prj.harnesses.len(), n);
     session.undo();
     session.undo();

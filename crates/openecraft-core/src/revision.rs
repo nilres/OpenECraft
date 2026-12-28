@@ -729,10 +729,13 @@ pub fn submit(prj: &mut Project, i: usize) -> Result<(), String> {
         _ => return Err(tr("Only revisions that are not released can be submitted").into()),
     }
     let pages = snapshot(prj);
+    // After every round with approvals of that name: a deleted revision may have had it before.
+    let name = &prj.revisions[i].name;
+    let used = prj.review.approvals.iter().filter(|a| a.revision == *name).map(|a| a.round).max().unwrap_or_default();
     let r = &mut prj.revisions[i];
     r.pages = pages;
     r.snapshot.clear();
-    r.round += 1;
+    r.round = r.round.max(used) + 1;
     r.state = State::InReview;
     Ok(())
 }

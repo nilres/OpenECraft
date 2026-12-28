@@ -25,6 +25,7 @@ mod backup;
 mod cloudflare;
 mod folders;
 mod history;
+mod project_locks;
 mod routes;
 mod sessions;
 mod settings;
@@ -35,6 +36,9 @@ mod web;
 
 use clap::Parser;
 use std::sync::{Arc, Mutex};
+
+/// How long the server waits at its end for the saves under way.
+const SHUTDOWN: std::time::Duration = std::time::Duration::from_secs(30);
 
 #[tokio::main]
 async fn main() {
@@ -108,7 +112,7 @@ async fn main() {
         }
     };
     let server = routes::Server { store, sessions: sessions::Sessions::with_history(history), users, access, throttle: Default::default(), views: Default::default() };
-    let state = routes::AppState { server: Arc::new(Mutex::new(server)), token, web: args.web, legal: Arc::new(args.legal), cloudflare, trusted_proxies: openecraft_auth::TrustedProxies { addresses: args.trusted_proxies, client_header: args.client_ip_header } };
+    let state = routes::AppState { server: Arc::new(Mutex::new(server)), projects: Default::default(), token, web: args.web, legal: Arc::new(args.legal), cloudflare, trusted_proxies: openecraft_auth::TrustedProxies { addresses: args.trusted_proxies, client_header: args.client_ip_header } };
     if let Some(verifier) = state.cloudflare.clone() {
         tokio::spawn(async move { verifier.prefetch().await });
     }
@@ -126,6 +130,7 @@ async fn main() {
             std::process::exit(1);
         }
     });
+    let projects = state.projects.clone();
     let under = args.base_path.as_ref().map(|base| format!(" (also under {base})")).unwrap_or_default();
     let scheme = if tls.is_some() { "https" } else { "http" };
     log::info!("listening on {scheme}://{}{under}{}", args.bind, if args.web { " (web page on)" } else { "" });
@@ -147,5 +152,11 @@ async fn main() {
     if let Err(e) = served {
         log::error!("server error: {e}");
         std::process::exit(1);
+    }
+    // Saves whose client went away run on: they are waited for, but not for ever.
+    let left = projects.finish(SHUTDOWN).await;
+    if !left.is_empty() {
+        log::warn!("stopped while still working on {}: a save that is recorded is finished at the next start, any other did not happen", left.join(", "));
+        std::process::exit(0);
     }
 }

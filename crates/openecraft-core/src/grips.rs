@@ -43,6 +43,8 @@ enum Item {
     /// The corners of its outline.
     Region(Vec<P>),
     DeviceBox(R),
+    /// One with corners of its own.
+    DeviceBoxOutline(device_boxes::Shape),
     Dimension(P, P),
 }
 
@@ -71,6 +73,9 @@ fn item(prj: &Project, page: &Page, id: u64) -> Option<Item> {
         return Some(Item::Dimension(d.a, d.b));
     }
     let s = page.symbols.iter().find(|s| s.id == id && device_boxes::is_box(s))?;
+    if s.page_outline().is_some() {
+        return device_boxes::Shape::of(prj, page, id).ok().map(Item::DeviceBoxOutline);
+    }
     device_boxes::rect(prj, s).map(Item::DeviceBox)
 }
 
@@ -141,7 +146,7 @@ pub fn grips(prj: &Project, page_i: usize, id: u64) -> Vec<(Grip, P)> {
         Some(Item::Image(r, angle)) => turned(frame(r, false), r, angle),
         Some(Item::StructureBox(r) | Item::DeviceBox(r)) => frame(r, true),
         Some(Item::Dimension(a, b)) => vec![(Grip::Point(0), a), (Grip::Point(1), b)],
-        Some(Item::Region(poly)) => poly.into_iter().enumerate().map(|(i, q)| (Grip::Point(i), q)).collect(),
+        Some(Item::Region(poly) | Item::DeviceBoxOutline(device_boxes::Shape { corners: poly, .. })) => poly.into_iter().enumerate().map(|(i, q)| (Grip::Point(i), q)).collect(),
         None => Vec::new(),
     }
 }
@@ -302,6 +307,14 @@ pub fn drag(prj: &mut Project, page_i: usize, g: &Grab, to: P) -> Result<(), Str
             let snapped = R::from_points(r.min.snap(GRID), r.max.snap(GRID));
             if now != Some(snapped) {
                 device_boxes::resize(prj, page_i, g.id, r)?;
+            }
+        }
+        (Item::DeviceBoxOutline(from), Grip::Point(i)) if i < from.corners.len() => {
+            let mut next = from.corners.clone();
+            next[i] = to;
+            // As the corner of a region: it stays where the outline was last valid.
+            if device_boxes::check_outline(&next).is_ok() {
+                device_boxes::reshape(prj, page_i, g.id, from, &next)?;
             }
         }
         (Item::Dimension(..), Grip::Point(i)) => {

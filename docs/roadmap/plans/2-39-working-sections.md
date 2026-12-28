@@ -5,7 +5,7 @@ Roadmap item [2.39](../phase-2-object-model.md#2-39) (M, needs 2.41 and 3.12), i
 [ADR 0012](../../adr/0012-sections-as-saved-filters.md); design:
 [collaboration.md](../../architecture/collaboration.md#working-sections-and-subprojects).
 
-**Status.** PRs 1 to 7 built.
+**Status.** PRs 1 to 8 built.
 
 ## Done-when
 
@@ -119,13 +119,38 @@ PR 1 gives the second half, PR 4 the first.
   change it is refused with the reason and leaves the selection.
 - **A replacement of all symbols** (picker, *Bulk replace symbols*, `replace_symbol_for_all`) leaves out the pages that are kept. Only
   the page decides, since a replacement changes none of the texts that follow the device.
-- **Not built:** the connection, terminal, plug, PLC and inspection tables, the panes of terminal strips, plugs, PLC, potentials,
-  harnesses, field wiring, buildings and unplaced devices, the lighting view and the mounting and wiring assistants mark nothing;
-  an edit there is refused with the reason. A CSV file read into a table, *Copy symbol for all placements*, an update of macro
-  boxes and an edit of a symbol of the project are refused as a whole if they reach something kept. A new name, cable or part, and
+- **Judged when they are made:** a new name, cable or part, and
   a symbol or cable definition that brings its device or cable into another section by the page it is drawn on, are judged when
   they are made, and so are a catalog part that renames the cores of a cable with wires on a kept page and the deletion of a cable
   that an option switched off or the material of a device names.
+
+## What PR 8 built
+
+- **Every table.** `ReadOnly::cell` answers for the connections, terminals, plugs, PLC points and inspection results too (`read_only/cells.rs`). A
+  cell is read only when every other value would be refused; `ReadOnly::entry` answers for one value. The comparison test sets every
+  cell of every table, for a branch, a held section and rights on a section.
+- **A change of many cells asks for the value of each** (`tables::replace` and `apply_file` with `ReadOnly::entry`): *Fill*, *Replace*, a file and
+  their commands leave out a cell where only this value is refused. Connections are asked in turn, since a core given to one is not free for the
+  next. A core stays with its cable and a designation with its strip: where the cable or strip of a file is left out, so are they.
+- **Terminal strips, Plugs, PLC and Unplaced** (`read_only/lists.rs`). The jumpers and settings of a strip are data of its device. A place in
+  the strip is written on the page of each symbol it moves, so each terminal and pin is asked by the pages that a move writes, and sorting,
+  renumbering, spare terminals, start bytes and new addresses by the changes they make. The navigators place no function of a kept device.
+- **Data of the whole project:** the potentials, the PLC hardware and the symbols of the project are read only as a whole on a branch and with
+  rights on a section, and stay open in the project while a section is held.
+- **A CSV or Excel file read into a table** leaves out the kept cells. The editor asks first, with how many and
+  why, and reads the others as one step; `table_import` and `table_replace` leave them out and report them.
+- **Copy symbol for all placements and updates of macro boxes** leave out what is kept, say how many before and after, and report it in the
+  answers of the commands. A box is left out when its page, a device or cable in it, or a page with a further placement of its
+  functions is kept, or when its update, tried alone on a copy, changes a kept row: the cores and harness wires that end at its symbols, or
+  the parts and symbols of the project (`kept_boxes`).
+- **Answers that take more than a look** (cells of the tables, start bytes, new addresses, what a replacement or an update leaves out) are
+  kept by the panes until the project or the sections change (`remote_ui::Answers`).
+- **Stations and racks** with a card that is kept are not removed; the PLC hardware pane tells why a step was refused.
+- **Not built:** the panes of harnesses, field wiring and buildings, the lighting view and the mounting and wiring assistants mark nothing;
+  an edit there is refused with the reason. An edit of a symbol of the project, the automatic configuration and the AutomationML import
+  of the PLC hardware and the import of a PLC symbol table are refused as a whole if they reach something kept.
+  So are, while a section is held in the project, another address scheme of a station and another slot of a Rockwell card that give kept points new
+  addresses: the PLC hardware pane offers them and shows the refusal.
 
 ## Later pull requests
 

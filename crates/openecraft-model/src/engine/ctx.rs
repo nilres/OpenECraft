@@ -6,6 +6,8 @@
 
 use std::collections::{BTreeSet, HashMap, HashSet};
 
+use crate::finite::{first_brought, first_not_finite};
+use crate::model::shared_list::same;
 use crate::model::{Page, PageList, Project};
 
 use super::stats;
@@ -65,6 +67,9 @@ impl<'a> Ctx<'a> {
 
     /// Applies `op` and records it.
     pub fn apply(&mut self, op: TypedOp) -> Result<(), String> {
+        if let Some(odd) = not_finite([&op]) {
+            return Err(not_finite_message(&self.prj.pages, &odd));
+        }
         op.apply(self.prj).map_err(|e| e.to_string())?;
         self.ops.push(Op::Typed(op));
         // A names op that gives a tag another id binds the texts the command set so far (no walk for other ops).
@@ -138,9 +143,14 @@ impl<'a> Ctx<'a> {
         stats::cloned_project();
         let mut after = self.prj.clone();
         let result = f(&mut after)?;
+        // A walk of `f` may have copied pages it left as they were: they are the shared ones again.
+        stats::read(after.pages.share_same(&self.prj.pages, |_| true));
         let typed = diff(self.prj, &after);
+        if let Some(odd) = not_finite(&typed).filter(|odd| odd.page == PROJECT) {
+            return Err(not_finite_message(&after.pages, &odd));
+        }
         if typed.iter().any(TypedOp::is_whole_objects) {
-            return Err(openecraft_i18n::tr("The change gives objects ids that repeat").into());
+            return Err(refusal(&self.prj.pages, &after.pages));
         }
         *self.prj = after;
         self.prj.numbering.given.clear();
@@ -179,9 +189,13 @@ impl<'a> Ctx<'a> {
                     }
                 };
                 #[cfg(debug_assertions)]
-                debug_assert!(self.prj.pages == rest.pages, "a step beside the pages changed pages");
-                let typed = super::tables::table_ops(&rest, self.prj).into_iter().chain(beside_ops(changed_beside_objects(&rest, self.prj)));
-                self.ops.extend(typed.map(Op::Typed));
+                debug_assert!(same_pages(&self.prj.pages, &rest.pages), "a step beside the pages changed pages");
+                let typed: Vec<TypedOp> = super::tables::table_ops(&rest, self.prj).into_iter().chain(beside_ops(changed_beside_objects(&rest, self.prj))).collect();
+                if let Some(odd) = not_finite(&typed) {
+                    self.put_fields(*rest);
+                    return Err(not_finite_message(&self.prj.pages, &odd));
+                }
+                self.ops.extend(typed.into_iter().map(Op::Typed));
                 Ok(result)
             }
             Saved::Pages { ids, saved, next_id, numbering, count, #[cfg(debug_assertions)] full } => {
@@ -205,13 +219,15 @@ impl<'a> Ctx<'a> {
                 debug_assert!(self.prj.pages.len() == count, "a step that named the pages {ids:?} added or removed pages");
                 let ops = if self.prj.pages.len() == count { page_set_ops_of(&was, &named(self.prj, &scope), &ids) } else { None };
                 let Some(mut ops) = ops else {
+                    let now: PageList = self.prj.pages.as_arcs().iter().filter(|pg| scope.contains(&pg.id)).cloned().collect();
+                    let refused = refusal(&saved, &now);
                     restore(self);
-                    return Err(openecraft_i18n::tr("The change gives objects ids that repeat").into());
+                    return Err(refused);
                 };
                 #[cfg(debug_assertions)]
                 debug_assert!(
                     self.prj.pages.len() == full.pages.len()
-                        && self.prj.pages.iter().zip(&full.pages).all(|(a, b)| scope.contains(&a.id) || a == b)
+                        && self.prj.pages.iter().zip(&full.pages).all(|(a, b)| scope.contains(&a.id) || std::ptr::eq(a, b) || same(a, b))
                         && self.prj.devices == full.devices
                         && self.prj.names == full.names
                         && self.prj.parts == full.parts
@@ -264,11 +280,12 @@ impl<'a> Ctx<'a> {
 pub fn diff(before: &Project, after: &Project) -> Vec<TypedOp> {
     let mut ops = Vec::new();
     stats::compared(before.pages.len().min(after.pages.len()));
-    if before.pages != after.pages || before.devices != after.devices || before.names != after.names || before.parts != after.parts {
+    let pages_differ = !same_pages(&before.pages, &after.pages);
+    if pages_differ || before.devices != after.devices || before.names != after.names || before.parts != after.parts {
         ops = object_ops(before, after).unwrap_or_else(|| {
             let mut whole = Vec::new();
             let field = |b: FieldValue, a: FieldValue| TypedOp::SetField { before: std::sync::Arc::new(b), after: std::sync::Arc::new(a) };
-            if before.pages != after.pages {
+            if pages_differ {
                 whole.push(field(FieldValue::pages(before.pages.clone()), FieldValue::pages(after.pages.clone())));
             }
             if before.devices != after.devices {
@@ -288,6 +305,82 @@ pub fn diff(before: &Project, after: &Project) -> Vec<TypedOp> {
         ops.extend(super::op::rebinds(before, after, &ops));
     }
     ops
+}
+
+/// Whether nothing changed from page `a` to page `b`, a value that is not a number neither. A page both sides share is not read.
+fn same_page(a: &Page, b: &Page) -> bool {
+    std::ptr::eq(a, b) || {
+        stats::read(1);
+        same(a, b)
+    }
+}
+
+/// Where a step would bring a number that is not finite: an object of a page (or a page, `object` is [`PROJECT`]), or the
+/// field `path` beside the pages (`page` and `object` are [`PROJECT`]).
+pub(super) struct Odd {
+    page: u64,
+    object: u64,
+    path: String,
+}
+
+/// The first place where `ops` would bring a number that is not finite, which no file can hold. What held such a number
+/// before may keep it, so that the rest of it can be changed. The cost follows what the ops write, not the project.
+pub(super) fn not_finite<'a>(ops: impl IntoIterator<Item = &'a TypedOp>) -> Option<Odd> {
+    let on = |page: u64, object: u64, path: Option<String>| path.map(|path| if page == PROJECT { Odd { page: object, object: PROJECT, path } } else { Odd { page, object, path } });
+    let beside = |path: Option<String>| path.map(|path| Odd { page: PROJECT, object: PROJECT, path });
+    let row = |name: &str, path: Option<String>| beside(path.map(|path| format!("{name}: {path}")));
+    // The content of a file is no number: a writer it is handed to is not asked.
+    crate::model::document::with_writer(Box::new(|_| Some(String::new())), || {
+        ops.into_iter().find_map(|op| match op {
+            TypedOp::Create { at, object } => on(at.parent, object.id(), first_not_finite(object)),
+            TypedOp::Update { object, page, before, after } => on(*page, *object, first_brought(Some(before), after)),
+            TypedOp::SetProp { object, page, before, after, .. } => on(*page, *object, first_brought(Some(before), after)),
+            TypedOp::Device { tag, before, after: Some(after), .. } => row(tag, first_brought(before.as_ref(), after)),
+            TypedOp::PartRow { before, after: Some(after), .. } => row(&after.number, first_brought(before.as_ref(), after)),
+            TypedOp::Record { before, after: Some(after), .. } => beside(first_brought(before.as_ref(), after)),
+            TypedOp::SetField { before, after } => match (&**before, &**after) {
+                (FieldValue::pages(before), FieldValue::pages(after)) => odd_on_pages(before.iter(), after.iter()),
+                (before, after) => beside(first_brought(Some(before), after)),
+            },
+            _ => None,
+        })
+    })
+}
+
+/// Why a step that brings a number that is not finite ([`not_finite`]) is refused; `pages` hold the page.
+pub(super) fn not_finite_message<'a>(pages: impl IntoIterator<Item = &'a Page>, odd: &Odd) -> String {
+    if odd.page == PROJECT {
+        return openecraft_i18n::tr_fmt!("The change gives {} a value that is not a finite number", odd.path);
+    }
+    let pg = pages.into_iter().find(|pg| pg.id == odd.page);
+    let name = pg.map(Page::full_name).unwrap_or_default();
+    if odd.object == PROJECT {
+        return openecraft_i18n::tr_fmt!("The change gives page {} a value that is not a finite number", name);
+    }
+    let tag = pg.and_then(|pg| pg.symbols.iter().find(|s| s.id == odd.object)).map(|s| s.tag.as_str()).filter(|t| !t.is_empty());
+    let object = tag.map_or_else(|| odd.object.to_string(), |tag| format!("{tag} ({})", odd.object));
+    openecraft_i18n::tr_fmt!("The change gives object {} on page {} a value that is not a finite number", object, name)
+}
+
+/// The first number that is not finite on the pages `after` and not on the pages `before`, with its object where the ids
+/// tell it. Only pages that are not the same shared ones are read.
+fn odd_on_pages<'a>(before: impl Iterator<Item = &'a Page>, after: impl Iterator<Item = &'a Page>) -> Option<Odd> {
+    let was: HashMap<u64, &Page> = before.map(|pg| (pg.id, pg)).collect();
+    after.filter(|pg| !was.get(&pg.id).is_some_and(|was| std::ptr::eq(*was, *pg))).find_map(|now| {
+        let path = first_brought(was.get(&now.id).copied(), now)?;
+        let ops = was.get(&now.id).and_then(|pg| Some([page_ops(pg, now)?, page_props(pg, now)].concat()));
+        ops.and_then(|ops| not_finite(&ops)).or(Some(Odd { page: now.id, object: PROJECT, path }))
+    })
+}
+
+/// Why no typed ops turn the pages `before` into `after`: a number that is not finite, else ids that repeat.
+fn refusal(before: &PageList, after: &PageList) -> String {
+    let odd = odd_on_pages(before.iter(), after.iter());
+    odd.map_or_else(|| openecraft_i18n::tr("The change gives objects ids that repeat").to_string(), |odd| not_finite_message(after, &odd))
+}
+
+fn same_pages(a: &PageList, b: &PageList) -> bool {
+    a.len() == b.len() && a.iter().zip(b).all(|(a, b)| same_page(a, b))
 }
 
 /// [`diff`] for a step that is known to have changed the pages `pages`, and beside the pages,
@@ -320,8 +413,8 @@ pub(super) fn diff_pages_with(before: &Project, after: &Project, pages: &[u64], 
     debug_assert!(
         {
             let mut check = Project { pages: before.pages.clone(), devices: before.devices.clone(), names: before.names.clone(), parts: before.parts.clone(), ..Project::default() };
-            // Ops that do not apply (a NaN is not equal to itself) are refused by the caller ([`super::Engine::apply_over_in`]).
-            !ops.iter().all(|o| o.apply(&mut check).is_ok()) || check.pages == after.pages && check.devices == after.devices && check.names == after.names && check.parts == after.parts
+            // Ops that do not apply are refused by the caller ([`super::Engine::apply_over_in`]).
+            !ops.iter().all(|o| o.apply(&mut check).is_ok()) || FieldValue::pages(check.pages.clone()).is_in(after) && check.devices == after.devices && check.names == after.names && check.parts == after.parts
         },
         "a step changed pages or devices it did not name: {pages:?}"
     );
@@ -364,7 +457,7 @@ fn object_ops(before: &Project, after: &Project) -> Option<Vec<TypedOp>> {
     for pg in &before.pages {
         let Some(now) = now_of.get(&pg.id).copied() else { continue };
         stats::compared(1);
-        if now != pg {
+        if !same_page(pg, now) {
             page_change(pg, now, [&mut deletes, &mut creates, &mut moves, &mut changes])?;
             touched.push(pg);
         }
@@ -389,6 +482,9 @@ fn object_ops(before: &Project, after: &Project) -> Option<Vec<TypedOp>> {
         .map(|(index, pg)| TypedOp::Create { at: Place { parent: PROJECT, index }, object: Object::Page(Box::new(pg.clone())) })
         .collect();
     let ops: Vec<TypedOp> = [deletes, reorders, moves, pages, creates, changes, super::tables::table_ops(before, after)].concat();
+    if not_finite(&ops).is_some() {
+        return None;
+    }
     // The ops touch only the objects: they are checked on a project of those alone. When the list of
     // pages is the same, only the pages that differed are copied and compared (as [`page_set_ops`]).
     let mut check = if a == b {
@@ -421,9 +517,9 @@ fn object_ops(before: &Project, after: &Project) -> Option<Vec<TypedOp>> {
                 ok
             })
         };
-        ids_ok && check.pages.len() == touched.len() && check.pages.iter().all(|pg| now_of.get(&pg.id).is_some_and(|now| *now == pg))
+        ids_ok && check.pages.len() == touched.len() && check.pages.iter().all(|pg| now_of.get(&pg.id).is_some_and(|now| same(*now, pg)))
     } else {
-        check.pages == after.pages
+        same_pages(&check.pages, &after.pages)
     };
     (pages_ok && check.devices == after.devices && check.names == after.names && check.parts == after.parts).then_some(ops)
 }
@@ -444,7 +540,7 @@ fn page_change(pg: &Page, now: &Page, [deletes, creates, moves, changes]: [&mut 
     copy_objects(now, &mut mid);
     let mut check = mid.clone();
     PropRef::PAGE.iter().for_each(|prop| _ = prop.set_page(&mut check, &prop.of_page(now)));
-    if check == *now {
+    if same(&check, now) {
         changes.extend(page_props(pg, now));
     } else {
         changes.push(TypedOp::Update { object: pg.id, page: PROJECT, before: Object::Page(Box::new(mid)), after: Object::Page(Box::new(now.clone())) });
@@ -480,17 +576,20 @@ fn page_set_ops_of(was: &HashMap<u64, &Page>, now: &HashMap<u64, &Page>, ids: &[
     for id in &distinct {
         let (Some(pg), Some(now)) = (was.get(id).copied(), now.get(id).copied()) else { return None };
         stats::compared(1);
-        if pg != now {
+        if !same_page(pg, now) {
             page_change(pg, now, [&mut deletes, &mut creates, &mut moves, &mut changes])?;
             touched.push((pg, now));
         }
     }
     let ops: Vec<TypedOp> = [deletes, moves, creates, changes].concat();
+    if not_finite(&ops).is_some() {
+        return None;
+    }
     // The ops are checked on the pages they touch alone.
     stats::cloned_pages(touched.len());
     let mut check = Project { pages: touched.iter().map(|(pg, _)| (*pg).clone()).collect(), ..Project::default() };
     for op in &ops {
         op.apply(&mut check).ok()?;
     }
-    check.pages.iter().zip(&touched).all(|(c, (_, now))| c == *now).then_some(ops)
+    check.pages.iter().zip(&touched).all(|(c, (_, now))| same(c, *now)).then_some(ops)
 }

@@ -54,6 +54,33 @@ new device with their own points. Commands: `add_device_box`, `update_device_box
 `add_device_connections` (several at a distance, designations given or numbered on),
 `update_device_connection`, `list_device_boxes`.
 
+A box need not be a rectangle: *Insert › Device box with corners* draws its outline corner by
+corner (double click, Enter or right click ends it), on the grid. Points on any of its edges
+belong to it and lead away from the edge, what lies in a notch of the outline is outside the
+box, and connections may be routed through the notch. A selected box has a grip at every
+corner: the points on the two edges that move go to the nearest free place of the grid on
+them, their wires follow. A point whose edge has no such place, or an outline with other
+corners, leaves the point where it was: it keeps its device and shows its tag. An outline
+that crosses itself or holds no area is refused. Turning a box turns its outline, mirroring
+leaves it as it is, as with a rectangular box. Command line and MCP take the corners as
+`outline` of `add_device_box` and `update_device_box`.
+
+A connection point can be entered with its device: `-A1:L` in its *Belongs to device* field, or as a
+designation of `add_device_connections` and `update_device_connection`, gives it to the
+device `-A1` with the designation `L`. The first colon ends the tag, unless a device whose
+tag holds a colon exists. Text without a device tag before the colon (`+24V:1`) stays a
+designation.
+
+*Texts in the page scale* in the properties of a box (`scale_texts`) draws its tag, function
+text and other texts in the scale of the page on schematic pages: at 1 : 2 half as large. On
+other pages, and for the boxes of older projects, they keep their size. The readability check
+measures the texts as they are drawn and reports those that get too small.
+
+A box inside another one is a device of its own. *Nested in -A1* in its properties (`nested`)
+puts the tag of the smallest box around it before its own, `-X1` becomes `-A1-X1`, and takes
+it away again; the device is renamed everywhere, with the devices nested in it. Renaming or
+moving the outer box later leaves the inner tag as it is.
+
 A box can also continue a device placed elsewhere: give it the device's tag and choose
 its *Role* in the properties (`role` of `add_device_box` and `update_device_box`). An
 *Extension* adds connection points to the device, for a device too large for one box or
@@ -413,7 +440,10 @@ strip), left / centred / right alignment, a vertical anchor, word wrap at a set
 width, a width factor of the letters (0.8: narrow lettering; drawn so on screen and in
 the SVG, PDF and DXF / DWG exports), bold / italic / underline, a border and an opaque
 background, and a hyperlink
-(Ctrl + click opens it; clickable in the PDF and SVG export). A double-click on a free text
+(Ctrl + click opens it; clickable in the PDF and SVG export). A file named by a path is no
+link that opens; *Project data › Project maintenance › Find linked files* takes such files
+into the project, and the link then opens a copy of the file (a type that may run something
+is only saved). A double-click on a free text
 edits it on the page: Enter or a click beside it keeps the text (one undo step),
 Shift + Enter breaks the line, Esc leaves it as it was. **Special texts** show
 project and page properties anywhere on a page: placeholders such as `{page}`,
@@ -519,6 +549,18 @@ Auto-connect draws wires between facing free connection points when
 symbols are placed or moved; while a symbol is placed or moved with the mouse, faint
 dotted lines show the wires it would draw; the wire tool can route around symbols and other wires
 (A); collinear wire pieces can be joined. Also as `route` / `autoconnect` commands.
+
+A drag with a symbol on the cursor places a row: copies follow the pointer across or
+down the page, at the width of the symbol in steps of 8 mm (terminals 8 mm apart, like
+the poles of a device), and on release all are placed and joined in one undo step.
+Terminals number on in their strip, contacts in their device, devices take the next tag.
+The row ends at the edge of the page; Esc gives it up and keeps the tool. A symbol is not
+placed on the insertion point of another symbol, nor where a connection point would lie
+on one that leads the same way: a message names the symbol there, and of a row nothing is
+placed. Connection points that face each other may touch and connect their symbols. A
+pump, a valve or another symbol with two ports put on a pipe turns to its flow, from a
+pump or supply towards a suction port; where the page does not tell the flow it only turns
+into the line. Command: `place_symbol` (`count`, `pitch`, `down`).
 
 ## Property placement
 
@@ -650,7 +692,7 @@ their order with their wires, *Move up* / *Move down*, cable definitions, draw a
 The *Unplaced* tab lists what the project data has but the schematic does not: the
 channels of PLC cards with a device description that have no input / output symbol
 (with their address), and the functions of the assigned parts that no symbol uses
-(coils, contacts with their designations), and the potentials defined in the project
+(coils, contacts with their designations), the defined pins of plugs that have no symbol, and the potentials defined in the project
 that no potential connection point carries yet; drag one into the page (or click it, then
 into the page) to place it with tag, address and designations. Command:
 `list_unplaced`.
@@ -682,6 +724,18 @@ with `language`) puts out the documentation per language – project texts from 
 dictionary, reports and title blocks in that language (English, German, French,
 Spanish; other languages get English report headings).
 
+**Display languages** show a project in several languages at once: choose them in *Project data ›
+Project languages…*, in the order of the pages (command line: `set_project_languages` with `display`).
+Function texts, free texts, page and project descriptions, the fields of the title block and the headings of the
+reports then stand in the first language with the others below it, or on one line with a separator. A text without a
+translation is shown in the source language, equal texts once; device tags and other designations stay as they are.
+A field of the title block keeps to its place: its languages are written smaller around the line there was. A free text
+or a placed property can show one language only (*Languages* in its properties): one of the project, the
+language of the user interface, or display language 1 to 5, which follows the order chosen. An export in one language
+leaves the others out, except in texts limited to another language and on frozen report pages, which keep what they
+show. The words a report writes into its rows (types, states) stay in the language of the user interface, in an export
+in its language. Without display languages the pages show the source language as before.
+
 One entry covers all texts that differ only in their numbers: in the source line and its
 translation, `%0` to `%99` each stand for one run of digits. `Motor %0` translates
 "Motor 1" and "Motor 40", and "1.3kw" is `%0.%1kw`, a decimal number being two, so that the
@@ -697,6 +751,14 @@ are not translated* of the same window (or right-click a line of the dictionary 
 *Do not translate*); `OEC-%0` stands for every number of a series. A listed text is left
 unchanged in every language, even if the dictionary has a translation for it, is not
 reported as missing and is not sent to a machine translation.
+
+A part of the project is translated by its pages (or a working section) in the same window:
+*Preview translation* looks the open texts up in the system dictionary, asks the translator of
+a plugin for the rest and shows the result; *Apply* takes it as one undo step. A text used on
+other pages too is translated there as well, and the preview says so. For a translator outside,
+the missing words of these pages go out as CSV or Excel with a column per language, and *Import
+list…* shows what the filled list would change. The bin beside a target language removes it with
+all its translations.
 
 ## Project templates
 

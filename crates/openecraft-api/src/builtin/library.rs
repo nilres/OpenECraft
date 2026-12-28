@@ -5,10 +5,10 @@ use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
-use openecraft_core::fsys::FileSystem;
+use openecraft_core::fsys::{FileSystem, Fs};
 use openecraft_core::storage::library;
 use openecraft_core::{forms::{self, FormLibrary}, properties};
-use openecraft_core::store::{self, history::LibraryHistory, library_sync, library_watch};
+use openecraft_core::store::{self, history::LibraryHistory, library_send::{self, SendRow}, library_sync, library_watch};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -109,10 +109,62 @@ pub const SYNC: FolderTool = FolderTool {
         optional("source", Kind::Str, tr_const!("The project folder (or its manifest) or library folder to synchronize from; default: the master library of the project (set_library_master)")),
         optional("standard", Kind::Str, tr_const!("The standard of the project whose items are synchronized, from its own master library; default: general")),
         optional("dry_run", Kind::Bool, tr_const!("Only list what the sync would take and keep; nothing is changed")),
-        optional("take", Kind::Str, tr_const!("Further items to take despite their case, as <kind>:<key> separated by commas (the names the answer lists)")),
+        optional("take", Kind::Str, tr_const!("Further items to take despite their case, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is taken only when named here: the project went back to its state, or the history does not show that the source's was made from it")),
         optional("update_placements", Kind::Bool, tr_const!("Also update the placements of the 3D macros the sync changes (the answer lists them as panel_macros)")),
     ],
 };
+
+/// Library items of the project sent back to a master library (3.8 PR 3).
+pub const PUBLISH: FolderTool = FolderTool {
+    name: "publish_library",
+    help: tr_const!("Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)"),
+    params: &[
+        optional("target", Kind::Str, tr_const!("The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)")),
+        optional("standard", Kind::Str, tr_const!("The standard of the project whose items are sent, to its own master library; default: general")),
+        optional("dry_run", Kind::Bool, tr_const!("Only list what would be sent (default true); false sends it")),
+        optional("items", Kind::Str, tr_const!("Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone")),
+        optional("new", Kind::Bool, tr_const!("Also send every item the master library does not have")),
+    ],
+};
+
+/// Whether a call of [`PUBLISH`] only lists: unless `dry_run` is false.
+pub fn publish_lists(args: &serde_json::Map<String, Value>) -> bool {
+    !args.get("dry_run").is_some_and(|v| v.as_bool() == Some(false) || v.as_str() == Some("false"))
+}
+
+/// [`PUBLISH`] of the project `prj` in the folder `folder` (none: not in one), the entries in the master's history by `writer`
+/// ([`store::history::Writer::beside`] of the session's).
+pub fn publish(fs: &Fs, prj: &Project, folder: Option<&Path>, a: &Args, writer: store::history::Writer) -> Result<Value, String> {
+    let standard = super::standards::standard_with_master(prj, a)?;
+    let master = prj.standards.master(&standard);
+    let target = a.str("target").map(str::trim).filter(|s| !s.is_empty()).or(master).ok_or_else(|| tr("Name the folder to send to: the project has no master library (set_library_master)").to_string())?;
+    let (dir, ours, theirs) = library_send::sides(&**fs, prj, folder, Path::new(target), &standard)?;
+    let plan = library_send::plan(&ours, &theirs);
+    let named: BTreeSet<String> = a.str("items").unwrap_or_default().split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect();
+    for name in &named {
+        match plan.rows.iter().find(|r| r.name() == *name) {
+            Some(r) if r.sendable() => {}
+            Some(SendRow { blocked: Some(why), .. }) => return Err(crate::coded(crate::ErrorKind::Refused, why.clone())),
+            Some(r) => return Err(crate::coded(crate::ErrorKind::Refused, tr_fmt!("{} cannot be sent ({}): the state of the master library is never overwritten. Synchronize first (sync_library)", name, json!(r.case).as_str().unwrap_or_default()))),
+            None => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("{} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)", name))),
+        }
+    }
+    let new = a.flag("new");
+    let chosen = |r: &SendRow| if named.is_empty() { r.by_default() || new && r.case == library_send::Case::New } else { named.contains(&r.name()) || new && r.case == library_send::Case::New };
+    // One that cannot be sent is listed with the reason; only a name given is refused.
+    let choice = plan.choose(chosen);
+    let mut answer = if a.value("dry_run").and_then(Value::as_bool).unwrap_or(true) {
+        let (would, notes) = library_send::preview(&ours, &theirs, &plan, &choice);
+        library_send::answer(&plan, &dir, true, &would, &notes)
+    } else {
+        let done = library_send::send(fs, &dir, &ours, &choice, writer)?;
+        library_send::answer(&done.plan, &dir, false, &done.sent, &done.notes)
+    };
+    if standard != library::STANDARD {
+        answer["standard"] = json!(standard);
+    }
+    Ok(answer)
+}
 
 /// The library files of the project folder read back on request (3.5 PR 3).
 pub const FILES: FolderTool = FolderTool {

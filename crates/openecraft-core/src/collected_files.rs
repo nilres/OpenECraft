@@ -15,10 +15,10 @@ use crate::{fsys, properties};
 use openecraft_i18n::{io_error, tr, tr_fmt};
 use serde::Serialize;
 use std::collections::{BTreeMap, HashMap, HashSet};
+use std::io::Read as _;
 use std::path::{Component, Path, PathBuf};
 
-/// What a link to a collected file starts with; its name follows.
-pub const SCHEME: &str = "document:";
+pub use openecraft_parts::COLLECTED as SCHEME;
 
 /// A larger file is only taken when the caller names it: the project keeps its files in memory.
 pub const LARGE: u64 = 20 << 20;
@@ -171,6 +171,11 @@ impl Found {
         self.state == State::Inside && self.size.is_some_and(|s| s <= LARGE)
     }
 
+    /// The file itself: the same for every link that leads to it.
+    pub fn file(&self) -> &Path {
+        &self.real
+    }
+
     /// `name` is the link or the path of the file.
     fn is(&self, name: &str) -> bool {
         let plain = |p: &str| {
@@ -257,9 +262,14 @@ pub fn choose<'a>(found: &'a [Found], named: &[&str]) -> Result<Vec<&'a Found>, 
     Ok(found.iter().filter(|f| f.taken() || named.iter().any(|name| f.is(name))).collect())
 }
 
-/// Reads a file that was chosen.
-pub fn read(found: &Found) -> Result<Document, String> {
-    let bytes = std::fs::read(&found.real).map_err(|e| tr_fmt!("Cannot read {}: {}", found.path, io_error(&e)))?;
+/// Reads a file that was chosen, refused when it has more than `most` bytes: it may have grown, and the size of one on
+/// another computer is not known before.
+pub fn read(found: &Found, most: u64) -> Result<Document, String> {
+    let mut bytes = Vec::new();
+    std::fs::File::open(&found.real).and_then(|f| f.take(most.saturating_add(1)).read_to_end(&mut bytes)).map_err(|e| tr_fmt!("Cannot read {}: {}", found.path, io_error(&e)))?;
+    if bytes.len() as u64 > most {
+        return Err(tr_fmt!("{} is too large to be taken with the others", found.path));
+    }
     let name = found.path.rsplit(['/', '\\']).next().unwrap_or_default();
     Ok(Document::new(name, &bytes))
 }
@@ -306,14 +316,12 @@ fn plain_name(name: &str) -> String {
 
 /// Takes the files `files` (the link that names each, and its content) into the project and changes these links to
 /// name them there. A file the project holds already is not taken twice; another file of a name in use gets a number
-/// (`plan (2).pdf`). A link on a released page is refused. An error changes nothing.
+/// (`plan (2).pdf`). A link on a released page is refused. An error changes nothing. Whether the content of a file that was
+/// not read here is base64 is for the caller to check: for large files that takes seconds.
 pub fn embed(prj: &mut Project, files: Vec<(String, Document)>) -> Result<Vec<Embedded>, String> {
     let known: HashSet<String> = links(prj).into_iter().map(|(link, _)| link).collect();
-    for (link, file) in &files {
-        if !known.contains(link.trim()) {
-            return Err(tr_fmt!("No link of the project names the file {}", link));
-        }
-        file.bytes()?;
+    if let Some((link, _)) = files.iter().find(|(link, _)| !known.contains(link.trim())) {
+        return Err(tr_fmt!("No link of the project names the file {}", link));
     }
     let released = released(prj, &files.iter().map(|(link, _)| link.trim()).collect());
     if !released.is_empty() {

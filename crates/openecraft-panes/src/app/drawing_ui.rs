@@ -433,14 +433,17 @@ pub fn text_properties(ui: &mut egui::Ui, prj: &crate::session::Prj, t: &mut Tex
         ui.label(tr("Link"));
         ui.horizontal(|ui| {
             ui.add(openecraft_ui::ui_kit::text_field(ui, &mut t.link, 150.0));
-            if openecraft_parts::api::is_web_link(&t.link) {
+            if openecraft_ui::links::opens(ui.ctx(), &t.link) {
                 if ui.button(tr("Open link")).on_hover_text(tr("Ctrl + click on the text opens it as well")).clicked() {
-                    ui.ctx().open_url(egui::OpenUrl::new_tab(t.link.trim().to_string()));
+                    openecraft_ui::links::open(ui.ctx(), &t.link);
                 }
             } else if !t.link.trim().is_empty() {
                 ui.colored_label(crate::style::warning(), tr("Only web and e-mail addresses (http, https, mailto) are links"));
             }
         });
+        ui.end_row();
+        ui.label(tr("Languages"));
+        super::arrangement_ui::languages(ui, "tlanguages", &mut t.languages, &prj.languages.all());
         ui.end_row();
         ui.label(tr("Layer"));
         layer_combo(ui, "tlayer", &mut t.layer, names);

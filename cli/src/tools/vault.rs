@@ -197,12 +197,16 @@ fn items(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn download(s: &mut Session, a: &Args) -> Result<Value, String> {
     let bytes = s.vault.download(a.req("version"))?;
     let path = a.req("path");
+    s.may_replace_other(std::path::Path::new(path))?;
     openecraft_core::fsys::save_file(std::path::Path::new(path), &bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;
     Ok(json!({ "path": path, "bytes": bytes.len() }))
 }
 
 fn open(s: &mut Session, a: &Args) -> Result<Value, String> {
     let id = a.req("version");
+    if let Some(path) = a.str("path") {
+        s.may_replace_other(std::path::Path::new(path))?;
+    }
     let file = s.vault.file_version(id)?;
     let bytes = s.vault.download(id)?;
     let (prj, conv) = archive::read_project(&bytes)?;

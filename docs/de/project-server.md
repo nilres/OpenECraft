@@ -85,6 +85,10 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   `folders.json` nicht gelesen werden, liegen alle Projekte auf der obersten Ebene, und der Server
   lehnt Änderungen der Ordner ab, bis die Datei wiederhergestellt oder entfernt und der Server
   neu gestartet ist; die Zugriffsrechte bleiben, wie sie sind.
+- **Mehrere Projekte zugleich:** Ein Projekt wird geschrieben, während die anderen bedient werden; nur wer dasselbe
+  Projekt öffnet oder ändert, wartet auf dessen Speichern. Ein Speichern läuft weiter, wenn sein Editor die Verbindung verliert. Am Ende
+  wartet der Server bis zu 30 Sekunden auf laufende Speichervorgänge und nennt im Protokoll die Projekte, auf die er nicht
+  gewartet hat: Ein aufgezeichnetes Speichern wird beim nächsten Start beendet, jedes andere hat nicht stattgefunden.
 - **Projekte eines älteren Dateiformats:** Der Server liest ein solches Projekt, wie es ist,
   und schreibt es bei der ersten Speicherung, die es ändert, im aktuellen Format. Danach
   können ältere Versionen von OpenECraft das Projekt nicht mehr öffnen, weder auf dem Server

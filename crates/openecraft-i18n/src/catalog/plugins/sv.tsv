@@ -15,6 +15,7 @@ A page type key is lower case letters, digits and _: {}	En sidtypsnyckel består
 A page type that connects automatically must be analysed	En sidtyp som ansluter automatiskt måste analyseras
 A pipe run keeps its corners: remove it and add it anew	En rörgata behåller sina hörn: ta bort den och lägg till den på nytt
 A report definition named {} exists already	Det finns redan en rapportdefinition med namnet {}
+A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	En dragningsregel behöver en kabelkanal, dragningsväg eller dörrövergång att gå genom eller undvika
 A segment cannot be moved below itself	Ett segment kan inte flyttas under sig självt
 A segment needs two different nodes	Ett avsnitt behöver två olika noder
 A standard cannot hold {} yet: only {}	En standard kan inte innehålla {} ännu: bara {}
@@ -77,6 +78,7 @@ Also properties without a value	Även egenskaper utan värde
 Also remove entries the project no longer uses	Ta även bort poster som projektet inte längre använder
 Also renumber terminal strips, plugs and PLC cards	Numrera även om plintrader, kontaktdon och PLC-kort
 Also renumber wires with a fixed number	Numrera även om ledningar med fast nummer
+Also send every item the master library does not have	Skicka även varje objekt som huvudbiblioteket inte har
 Also the items of layers that are not printed	Även objekten på lager som inte skrivs ut
 Also what inactive project options switch off; these hits name their option	Även det som inaktiva projektalternativ stänger av; dessa träffar anger sitt alternativ
 Altitude of the site in m	Platsens höjd över havet i m
@@ -461,6 +463,7 @@ Give the latitude and the longitude together	Ange latitud och longitud tillsamma
 Give the latitude and the longitude: the reference point of the plot has none	Ange latitud och longitud: tomtens referenspunkt har ingen
 Give the month and the day together	Ange månad och dag tillsammans
 Give the name and the text of the file, or remove	Ange filens namn och text, eller remove
+Give the segments or the scheme of a plugin, not both	Ange segmenten eller schemat från ett plugin, inte båda
 Give the text of a weather file (epw), synthetic or remove	Ange texten i en väderfil (epw), synthetic eller remove
 Give the window (id) or the room	Ange fönstret (id) eller rummet
 Give x and y or a symbol	Ange x och y eller en symbol
@@ -530,6 +533,8 @@ Identifier, e.g. A1 or CAB1	Beteckning, t.ex. A1 eller CAB1
 Ids of interruption points	ID:n för avbrottspunkter
 Ids of page items	ID:n för sidobjekt
 Ids of symbols and connection symbols (default: all symbols of the page)	Id för symboler och förbindelsesymboler (standard: alla symboler på sidan)
+Ids of the cable ducts and routing paths to run through, in order, and of the door crossings to take, comma separated	ID för kabelkanaler och dragningsvägar att gå genom i ordning och för dörrövergångar att använda, kommaavgränsade
+Ids of the cable ducts, routing paths and door crossings to avoid, comma separated	ID för kabelkanaler, dragningsvägar och dörrövergångar att undvika, kommaavgränsade
 Ids of the kept content (default: all of it)	Id:n för det bevarade innehållet (standard: allt)
 Illuminance on the working plane the field is to reach, in lx; without: what the room asks for	Belysningsstyrka på arbetsplanet som fältet ska nå, i lx; utan: vad rummet kräver
 Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known	Belysningsstyrka utomhus som hälften av årets dagsljustimmar når, i lx; 0: okänd
@@ -697,7 +702,7 @@ Lists the simulation scenarios of the project with their steps	Listar projektets
 Lists the source and target languages of the project texts with the number of untranslated lines	Listar käll- och målspråken för projekttexterna med antalet oöversatta rader
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Listar strukturhanteringen: sidornas aspekter, definierade och använda beteckningar, arbetsområden
 Lists the subprojects taken out of the project, or the project it was taken from	Listar de delprojekt som lyfts ut ur projektet, eller det projekt som det lyftes ut från
-Lists the symbols that can be placed, with their connection points relative to the insertion point	Listar de symboler som kan placeras, med deras anslutningspunkter relativt insättningspunkten
+Lists the symbols offered for placing, with their connection points relative to the insertion point; a retired one only when the query is its key or name	Listar de symboler som erbjuds för placering, med deras anslutningspunkter relativt insättningspunkten; en utgången endast när sökningen är dess nyckel eller namn
 Lists the terminal strips with their number of terminals and length on the rail	Listar plintraderna med deras antal plintar och längd på skenan
 Lists the terminations chosen for wire ends and the kinds there are	Listar valda avslutningar för ledarändar och vilka typer som finns
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Listar namnrutorna (inbyggda och projektets egna) med deras element, projektets standard och platshållarna
@@ -796,6 +801,7 @@ Name both the building and the roof, or neither for a freestanding PV array	Ange
 Name in the list of templates	Namn i listan över mallar
 Name of a revision or checkpoint of the project to compare with instead	Namn på en revision eller kontrollpunkt i projektet att jämföra med i stället
 Name of a scenario of the project to play	Namn på ett scenario i projektet som ska spelas upp
+Name of a scheme a plugin offers for the kind (offered of list_numbering_schemes), copied into the project in place of segments	Namn på ett schema som ett plugin erbjuder för typen (offered i list_numbering_schemes), kopieras till projektet i stället för segments
 Name of the assembly	Byggruppens namn
 Name of the bar, e.g. L1 -Q1	Skenans namn, t.ex. L1 -Q1
 Name of the block	Blockets namn
@@ -828,6 +834,7 @@ Name of the work area	Arbetsområdets namn
 Name or id; the tag for places	Namn eller ID; beteckningen för placeringar
 Name placed by hand: X offset from the insertion point in mm	Namn placerat manuellt: X-förskjutning från insättningspunkten i mm
 Name placed by hand: Y offset from the insertion point in mm	Namn placerat manuellt: Y-förskjutning från insättningspunkten i mm
+Name the folder to send to: the project has no master library (set_library_master)	Ange mappen att skicka till: projektet har inget huvudbibliotek (set_library_master)
 Name, e.g. light blue	Namn, t.ex. ljusblå
 Name, e.g. the location +M1	Namn, t.ex. placeringen +M1
 Name, parameters, formulas and page conditions of a project template	Namn, parametrar, formler och sidvillkor för en projektmall
@@ -849,6 +856,7 @@ No air-termination rod {} on building {}	Ingen spetsledare {} på byggnad {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Ingen inbyggd kontroll heter {}: inställningen gäller en kontroll i ett plugin med det namnet (list_checks)
 No built-in page type {}	Ingen inbyggd sidtyp {}
 No bus system {}	Inget bussystem {}
+No cable duct, routing path or door crossing {}	Ingen kabelkanal, dragningsväg eller dörrövergång {}
 No checkpoint {}	Ingen kontrollpunkt {}
 No comparison scheme {}	Inget jämförelseschema {}
 No connection class {}	Ingen förbindelseklass {}
@@ -874,6 +882,7 @@ No page template named {}	Ingen sidmall med namnet {}
 No page type {}	Ingen sidtyp {}
 No panel item with id {}	Inget layoutobjekt med ID {}
 No plot frame named {}	Ingen ritningsram med namnet {}
+No plugin offers a numbering scheme {} for the kind {}	Inget plugin erbjuder numreringsschemat {} för typen {}
 No potential definition {}	Ingen potentialdefinition {}
 No project function definition {}	Ingen funktionsdefinition {} i projektet
 No reference drawing {}	Ingen referensritning {}
@@ -942,6 +951,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Bara för denna typ av biblioteksobjekt (t.ex. plot_frame): enbart general ger den bara General, en tom ordning för den tillbaka till projektets lista
 Only lines without a translation into this language	Endast rader utan översättning till det här språket
 Only list the new tags, change nothing	Lista endast de nya beteckningarna, ändra ingenting
+Only list what would be sent (default true); false sends it	Lista bara vad som skulle skickas (standard true); false skickar det
 Only meters, generic functions and functions that pass the potential on declare pairs of connection points	Endast mätare, generiska funktioner och funktioner som för potentialen vidare anger par av anslutningspunkter
 Only schematic, overview and graphics pages keep a grid size	Endast kretsschema-, översikts- och grafiksidor behåller en rutnätsstorlek
 Only shows the package, no job is recorded	Visar bara paketet, ingen order registreras
@@ -955,6 +965,7 @@ Only the pages of this work area (list_structure)	Endast sidorna i det här arbe
 Only the settings that come from this level: default, company, workstation, user or project	Bara inställningarna som kommer från denna nivå: default, company, workstation, user eller project
 Only the symbols of this device or the cable definitions of this cable (its tag)	Endast symbolerna för denna enhet eller kabeldefinitionerna för denna kabel (dess beteckning)
 Only these identifying letters (separated by commas, e.g. K,Q)	Endast de här kodbokstäverna (åtskilda med kommatecken, t.ex. K,Q)
+Only these items, as <kind>:<key> separated by commas (the names the answer lists). An item marked uncertain is sent only when named here: the history does not show that its state was made from the one in the master library, which sending overwrites for everyone	Endast dessa objekt, som <kind>:<key> åtskilda av kommatecken (namnen som svaret listar). Ett objekt markerat uncertain skickas bara när det anges här: historiken visar inte att dess läge gjordes av det i huvudbiblioteket, som sändningen skriver över för alla
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Endast de här typerna, åtskilda med kommatecken: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Endast de här typerna, åtskilda med kommatecken: page, function_text, text, description
 Only these objects (ids of page items)	Endast dessa objekt (ID:n för sidobjekt)
@@ -1247,6 +1258,7 @@ Segments not to use, comma separated	Avsnitt som inte ska användas, kommaavgrä
 Segments of the scheme: {}	Schemats segment: {}
 Selective up to this short-circuit current in kA (0: not given)	Selektiv upp till den här kortslutningsströmmen i kA (0: inte angiven)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivitet och back-up-skydd för apparatpar från tillverkarnas tabeller, efter artikelnummer; lägger till, ersätter eller tar bort en post
+Sends library items of the project with their revisions to a master library (another project folder or library folder), which undo does not take back: lists what would be sent unless dry_run is false. Sent are the items newer in the project, a new one only when it is named or with new. An item newer in the master, changed on both sides or removed on a side is never written and listed with its case and both dates (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synchronize first (sync_library)	Skickar biblioteksobjekt i projektet med deras revisioner till ett huvudbibliotek (en annan projektmapp eller biblioteksmapp), vilket ångra inte tar tillbaka: listar vad som skulle skickas om inte dry_run är false. De objekt som är nyare i projektet skickas, ett nytt bara när det nämns eller med new. Ett objekt som är nyare i huvudbiblioteket, ändrat på båda sidor eller borttaget på en sida skrivs aldrig och listas med sitt fall och båda datumen (newer_in_master, both_changed, no_history, removed_in_master, removed_in_project): synkronisera först (sync_library)
 Sends symbols, texts, pictures and shapes to the back of the others of their kind	Flyttar symboler, texter, bilder och former bakom de andra av samma slag
 Separator: semicolon, comma or tab	Avgränsare: semicolon, comma eller tab
 Sequences of commands kept in the project, each a command of its own	Sekvenser av kommandon som sparas i projektet, var och en ett eget kommando
@@ -1492,6 +1504,7 @@ The plugin program failed: {}	Plugin-programmet misslyckades: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkterna på dess mittlinje i rummets planritning (x, z i mm), från start till utgång; utan: från rummets mitt till dess dörr
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialen fortsätter genom polerna (1 till 2, 3 till 4, N till N'): ledningarna efter dem får dess färg och tvärsnitt; utan angivelse som funktionsmallen har det
 The program as Structured Text	Programmet som strukturerad text
+The project folder (or its manifest) or library folder to send to; default: the master library of the project (set_library_master)	Projektmappen (eller dess manifest) eller biblioteksmappen att skicka till; standard: projektets huvudbibliotek (set_library_master)
 The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har inget kontrollschema {}, och det kan inte läsas som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har inga bokstavskoder: välj ett schema eller ange klassernas koder
 The project has no library item {} of the kind {}	Projektet har inget biblioteksobjekt {} av typen {}
@@ -1509,6 +1522,7 @@ The scheme names columns the report does not have: {}	Schemat nämner kolumner s
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenten i ordning: objekt med en nyckel key (ett segment points jämförs med objektets anslutningspunkter), ett namn name som visas (standard: det medföljande segmentets med nyckeln) och steget step för nya nummer (standard 1)
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Den andel av dagsljuset som smutsen lämnar på fönstrens glas, över 0 upp till 1 (standard 0,9)
 The share of the wire's length must be from 0 to 1	Andelen av ledningens längd måste vara mellan 0 och 1
+The standard of the project whose items are sent, to its own master library; default: general	Den standard i projektet vars objekt skickas, till dess eget huvudbibliotek; standard: general
 The standard to copy it from (default: the one it resolves from)	Standarden att kopiera från (standard: den den löses från)
 The standard to copy it into	Standarden att kopiera till
 The standard to remove it from	Standarden att ta bort det från
@@ -1757,12 +1771,14 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} and {} are needed together	{} och {} krävs tillsammans
 {} cannot be bayed to itself	{} kan inte byggas samman med sig själv
 {} cannot be mounted on the {}	{} kan inte monteras på {}
+{} cannot be sent ({}): the state of the master library is never overwritten. Synchronize first (sync_library)	{} kan inte skickas ({}): huvudbibliotekets tillstånd skrivs aldrig över. Synkronisera först (sync_library)
 {} cannot be translated: only the values of text properties can	{} kan inte översättas: endast värden för textegenskaper kan det
 {} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} kan inte få ett områdes värde: det kan bara egenskaper för apparater, funktioner, plintar och PLC-anslutningspunkter utan format som tillåter ett värde per objekt
 {} exists already: pass merge to make both one identifier	{} finns redan: ange merge för att slå ihop båda till en beteckning
 {} has no enclosure bayed to its right side	{} har ingen kapsling sammanbyggd på sin högra sida
 {} has no enclosure system; give one	{} har inget kapslingssystem; ange ett
 {} has no mounting plane {}	{} har inget monteringsplan {}
+{} has no price in {}	{} har inget pris i {}
 {} has no window to the sky	{} har inget fönster mot himlen
 {} is a built-in frame; give the frame a new name	{} är en inbyggd ram; ge ramen ett nytt namn
 {} is a built-in title block; give the title block a new name	{} är en inbyggd namnruta; ge namnrutan ett nytt namn
@@ -1772,6 +1788,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} is ambiguous: use #id:pin	{} är tvetydig: använd #id:pin
 {} is an enclosure already	{} är redan en kapsling
 {} is no EPLAN variant of part {} and no symbol of the project	{} är varken en EPLAN-variant av artikeln {} eller en symbol i projektet
+{} is no library item that differs from the master library (names are <kind>:<key>, as the dry run lists them)	{} är inget biblioteksobjekt som skiljer sig från huvudbiblioteket (namnen är <kind>:<key>, som provkörningen listar dem)
 {} is not a connection point (TAG:PIN)	{} är inte en anslutningspunkt (TAG:PIN)
 {} is not a language of the project	{} är inte ett språk i projektet
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} är ingen meddelandekod som check visar (t.ex. wires.3f9a1c)
@@ -1793,4 +1810,3 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {}: part {} is discontinued	{}: artikel {} har utgått
 {}: part {} is discontinued, successor {}	{}: artikel {} har utgått, efterföljare {}
 {}: the program to run is missing	{}: programmet som ska köras saknas
-{}: {} is too large	{}: {} är för stort

@@ -222,3 +222,25 @@ fn the_branch_shown_takes_the_changes_of_the_project() {
     assert_eq!((description(&p.s), p.s.prj.pages[1].description.as_str()), ("Branch", "Main"));
     assert!(p.click("Take project changes").notes[0].contains("no changes"));
 }
+
+/// Before the merge, not after it: who merges sees what the branch signs and by whom, and may leave it.
+#[test]
+fn the_sign_offs_of_a_branch_are_listed_before_the_merge() {
+    let mut s = branched("brings");
+    s.enter_branch("b").unwrap();
+    s.prj.test_edit().inspection.header.signed_by = "Anna".into();
+    s.prj.test_edit().check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: "safety.1a:2:3".into(), message: "PL".into(), user: "Bob".into(), date: "2026-12-24".into(), ..Default::default() });
+    s.commit(true);
+    s.leave_branch().unwrap();
+    let main = description(&s).to_string();
+    let mut p = pane(s);
+    p.click("Merge");
+    let (_, _, list) = p.st.brings.as_ref().expect("they are listed");
+    assert!(list.iter().any(|l| l.contains("Anna")) && list.iter().any(|l| l.contains("Bob 2026-12-24")), "{list:?}");
+    assert_eq!(description(&p.s), main, "nothing is merged yet");
+    p.click("Cancel");
+    assert!(p.st.brings.is_none() && p.s.prj.inspection.header.signed_by.is_empty());
+    p.click("Merge");
+    assert!(p.click("Merge with these sign-offs").errors.is_empty());
+    assert_eq!((description(&p.s), p.s.prj.inspection.header.signed_by.as_str()), ("Branch", "Anna"));
+}

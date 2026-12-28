@@ -386,3 +386,35 @@ fn the_findings_of_the_simulation_are_kept_with_the_built_in_models_only() {
     assert_eq!(folder.open(&prj).cache.checks_mut().recomputed(), 3);
     assert_eq!(folder.open(&prj).cache.checks_mut().recomputed(), 0);
 }
+
+/// A check that names what it is made of, as those of a WASM plugin do, runs again only for another content of
+/// what it reads, whatever else changed between the opens, and never with the settings of another open.
+#[test]
+fn findings_named_by_their_content_outlive_other_changes_of_the_project() {
+    use openecraft_core::ext::Reads;
+    use openecraft_core::report_queries::Area;
+    use openecraft_i18n::{with_lang, Lang};
+    let (mut folder, mut prj) = (Folder::new(), demo_project());
+    let runs = folder.runs.clone();
+    let mut check = Check::reading("module", "Module", &[Area::Parts], move |rd| {
+        runs.fetch_add(1, Ordering::Relaxed);
+        Ok(vec![Issue::plain(Severity::Info, format!("{} parts", rd.view(&[Area::Parts]).parts.len()), None)])
+    });
+    let Reads::Declared(declared) = &mut check.reads else { unreachable!() };
+    declared.content = Some(Arc::new(|rd| openecraft_core::store::results::content_key(&rd.view(&[Area::Parts]), true, &"module")));
+    folder.checks = vec![check];
+    let open = |prj: &Project| {
+        let open = folder.open(prj);
+        (open.ran, open.wrote)
+    };
+    assert_eq!(open(&prj), (1, true));
+    assert_eq!(open(&prj), (0, false));
+    prj.info.name.push('x');
+    prj.pages.pop();
+    assert_eq!(open(&prj).0, 0, "it reads neither");
+    prj.parts.pop();
+    assert_eq!(open(&prj), (1, true));
+    assert_eq!(open(&prj), (0, false));
+    let other = if openecraft_i18n::lang() == Lang::De { Lang::En } else { Lang::De };
+    assert_eq!(with_lang(other, || open(&prj)).0, 1);
+}

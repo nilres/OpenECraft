@@ -6,7 +6,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::dxf_header::{BRIDGE_LAYER, GRAPHIC_BLOCK, LOGIC_LAYER, MARKER_BLOCKS, VIRTUAL_LAYER};
 use crate::geom::{p, P, GRID, R};
 use crate::model::symlib::{SymbolProperties, UserPin, UserSymbol};
-use crate::symbols::{Anchor, BlockAlign, BlockRow, FieldKind, LabelSide, PictureSource, PortKind, Prim, PropertyBlock};
+use crate::symbols::{Anchor, BlockAlign, BlockRow, Dash, FieldKind, LabelSide, PictureSource, PortKind, Prim, PropertyBlock};
 use crate::symlib::{self, inputs::moved_fields, translate};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
@@ -16,6 +16,7 @@ pub struct Look {
     pub color: Option<[u8; 3]>,
     pub width: f32,
     pub fill: bool,
+    pub dash: Dash,
 }
 
 /// Drawing elements in DXF coordinates (y up).
@@ -75,6 +76,8 @@ pub struct Drawing {
     pub looks: HashMap<String, Look>,
     /// The picture files of the IMAGEDEF objects by handle.
     pub picture_files: HashMap<String, String>,
+    /// The line types of the table, by their names in capitals.
+    pub line_types: HashMap<String, Dash>,
     /// Drawing units in mm ($INSUNITS), 1 if unknown.
     pub unit: f32,
 }
@@ -136,7 +139,7 @@ pub fn parse(text: &str) -> Result<Drawing, String> {
             "LAYER" if section == "TABLES" => {
                 let own = get(&ent, 420).map_or_else(|| vec![(62, (num(&ent, 62, 7.0).abs()).to_string())], |v| vec![(420, v.to_string())]);
                 let color = colour_of(&own).filter(|c| *c != [255, 255, 255]);
-                d.looks.insert(get(&ent, 2).unwrap_or_default().to_string(), Look { color, width: lineweight(&ent), fill: false });
+                d.looks.insert(get(&ent, 2).unwrap_or_default().to_string(), Look { color, width: lineweight(&ent), ..Default::default() });
                 d.layers.push(DxfLayer {
                 name: get(&ent, 2).unwrap_or_default().to_string(),
                 visible: num(&ent, 62, 7.0) >= 0.0 && num(&ent, 70, 0.0) as i32 & 1 == 0,
@@ -145,6 +148,11 @@ pub fn parse(text: &str) -> Result<Drawing, String> {
                 color: layer_color(&ent),
                 weight: Some(num(&ent, 370, -3.0)).filter(|w| *w > 0.0).map(|w| w / 100.0),
                 });
+            }
+            "LTYPE" if section == "TABLES" => {
+                let pattern: Vec<f32> = ent.iter().filter(|(c, _)| *c == 49).filter_map(|(_, v)| number(v)).collect();
+                let dash = if !pattern.iter().any(|v| *v < 0.0) { Dash::Solid } else if pattern.contains(&0.0) { Dash::DashDot } else { Dash::Dashed };
+                d.line_types.insert(get(&ent, 2).unwrap_or_default().to_uppercase(), dash);
             }
             "BLOCK" if section == "BLOCKS" => block = Some((get(&ent, 2).unwrap_or_default().to_string(), point(&ent, 10), Vec::new())),
             "ENDBLK" => {
@@ -792,6 +800,13 @@ enum Reading {
     Symbol,
 }
 
+/// The line type of an object, by its name or, for a name nobody else uses, by its pattern in the table of the drawing.
+fn line_type(d: &Drawing, e: &Entity) -> Dash {
+    let name = get(e, 6).unwrap_or_default();
+    let known = Dash::of_dxf(name);
+    if known.is_solid() { d.line_types.get(&name.to_uppercase()).copied().unwrap_or_default() } else { known }
+}
+
 /// The colour and line width of an object. Those by layer are none, except for a symbol: there the layer gives them,
 /// unless it is one of our own drawings (`OEC_`), whose colours are not those of the graphics.
 fn look_of(d: &Drawing, e: &Entity, layer: &str, reading: Reading) -> (Option<[u8; 3]>, f32) {
@@ -953,7 +968,7 @@ fn entities_within(d: &Drawing, ents: &[Entity], tf: Tf, depth: usize, layer0: &
             }
         }
         // A hatch with a pattern or with holes is its boundaries only.
-        let look = Look { color, width, fill: kind == "SOLID" || (kind == "HATCH" && get(e, 2) == Some("SOLID") && !has_island(&geo)) };
+        let look = Look { color, width, fill: kind == "SOLID" || (kind == "HATCH" && get(e, 2) == Some("SOLID") && !has_island(&geo)), dash: line_type(d, e) };
         for g in geo {
             let g = if matches!(g, Geo::Text { .. }) { g } else { Geo::Styled(Box::new(g), look) };
             out.push((layer.to_string(), tf.geo(g)));
@@ -981,16 +996,16 @@ pub fn geometry(text: &str) -> Result<Decoded, String> {
 pub fn symbol_prim(g: Geo, local: impl Fn(P) -> P, scale: f32) -> Prim {
     match g {
         Geo::Styled(g, look) => match symbol_prim(*g, local, scale) {
-            Prim::Line { a, b, dashed, .. } => Prim::Line { a, b, dashed, color: look.color, width: look.width },
-            Prim::Poly { pts, closed, dashed, .. } => Prim::Poly { pts, closed, fill: look.fill, color: look.color, width: look.width, dashed, paint: fill_alone(look) },
-            Prim::Circle { c, r, dashed, .. } => Prim::Circle { c, r, fill: look.fill, color: look.color, width: look.width, dashed, paint: fill_alone(look) },
+            Prim::Line { a, b, .. } => Prim::Line { a, b, dashed: look.dash, color: look.color, width: look.width },
+            Prim::Poly { pts, closed, .. } => Prim::Poly { pts, closed, fill: look.fill, color: look.color, width: look.width, dashed: look.dash, paint: fill_alone(look) },
+            Prim::Circle { c, r, .. } => Prim::Circle { c, r, fill: look.fill, color: look.color, width: look.width, dashed: look.dash, paint: fill_alone(look) },
             prim => prim,
         },
-        Geo::Line(a, b, dashed) => Prim::Line { a: local(a), b: local(b), dashed, color: None, width: 0.0 },
-        Geo::Poly(pts, closed, dashed) => Prim::Poly { pts: pts.into_iter().map(local).collect(), closed, fill: false, color: None, width: 0.0, dashed, paint: Default::default() },
-        Geo::Circle(c, r, dashed) => Prim::Circle { c: local(c), r: r * scale, fill: false, color: None, width: 0.0, dashed, paint: Default::default() },
-        Geo::Arc(c, r, start, sweep, dashed) => Prim::Poly { pts: arc_points(c, r, start, start + sweep).into_iter().map(local).collect(), closed: false, fill: false, color: None, width: 0.0, dashed, paint: Default::default() },
-        Geo::Ellipse(c, m, ratio, dashed) => Prim::Poly { pts: ellipse_points(c, m, ratio, 0.0, std::f32::consts::TAU).into_iter().map(local).collect(), closed: true, fill: false, color: None, width: 0.0, dashed, paint: Default::default() },
+        Geo::Line(a, b, dashed) => Prim::Line { a: local(a), b: local(b), dashed: dashed.into(), color: None, width: 0.0 },
+        Geo::Poly(pts, closed, dashed) => Prim::Poly { pts: pts.into_iter().map(local).collect(), closed, fill: false, color: None, width: 0.0, dashed: dashed.into(), paint: Default::default() },
+        Geo::Circle(c, r, dashed) => Prim::Circle { c: local(c), r: r * scale, fill: false, color: None, width: 0.0, dashed: dashed.into(), paint: Default::default() },
+        Geo::Arc(c, r, start, sweep, dashed) => Prim::Poly { pts: arc_points(c, r, start, start + sweep).into_iter().map(local).collect(), closed: false, fill: false, color: None, width: 0.0, dashed: dashed.into(), paint: Default::default() },
+        Geo::Ellipse(c, m, ratio, dashed) => Prim::Poly { pts: ellipse_points(c, m, ratio, 0.0, std::f32::consts::TAU).into_iter().map(local).collect(), closed: true, fill: false, color: None, width: 0.0, dashed: dashed.into(), paint: Default::default() },
         Geo::Text { pos, text, height, angle, align, color, width } => Prim::Text { pos: local(pos), text, size: (height * scale).max(1.0), anchor: align, angle: Some((angle * 1000.0).round() / 1000.0).filter(|a| *a != 0.0), color, width_factor: width },
     }
 }
@@ -1252,7 +1267,7 @@ fn fill_alone(look: Look) -> crate::symbols::Paint {
 }
 
 /// The outline of a shape: colour, width and dashes.
-fn outline_look(prim: &Prim) -> Option<(Option<[u8; 3]>, f32, bool)> {
+fn outline_look(prim: &Prim) -> Option<(Option<[u8; 3]>, f32, Dash)> {
     match prim {
         Prim::Poly { color, width, dashed, .. } | Prim::Circle { color, width, dashed, .. } => Some((*color, *width, *dashed)),
         _ => None,

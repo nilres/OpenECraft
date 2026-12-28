@@ -8,3 +8,4 @@
 - **Following on the door:** a route that follows another one over the hinge keeps its place beside it there and leaves it through the cable ducts.
 - **Cores without hooks:** the 3D view no longer draws a sharp hook where a core of a stripped cable, or a wire, gives way to the one beside it, and bends it behind its ferrule where there is too little room for its whole bend radius.
 - **Cores beside the hinge of the door:** those of a cable whose sheath ends between the cable duct on the door and the hinge go straight on to the hinge and not back into the duct first.
+- **Commands:** `lay_route` takes `auto` at a point and `auto_end`, for stretches the automatic routing lays between the points, and the answers show them.

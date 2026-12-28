@@ -80,8 +80,9 @@ impl SymbolFields {
     fn put(self, before: &SymbolFields, prj: &mut Project, pi: usize, si: usize) -> Result<(), String> {
         if self.label != before.label || self.function_text != before.function_text {
             let f = function_mut(prj, pi, si)?;
-            f.label = self.label;
+            let (id, label) = (f.id, std::mem::replace(&mut f.label, self.label));
             f.function_text = self.function_text;
+            openecraft_core::model::plugs::relabelled(prj, id, &label);
         }
         let s = &mut prj.pages[pi].symbols[si];
         s.pins = self.pins;
@@ -176,6 +177,10 @@ pub enum BoxEdit {
     /// The connection points a pin view shows.
     Pins(Vec<String>),
     Resize(R),
+    /// Its texts in the scale of the page.
+    ScaleTexts(bool),
+    /// The tag of the box around it before its own.
+    Nested(bool),
 }
 
 /// A page as the pane drew it: its position and its id. Old files repeat page ids, so an edit
@@ -409,6 +414,8 @@ impl Open {
                     BoxEdit::Tag(tag) => device_boxes::set_tag(prj, pi, id, &tag),
                     BoxEdit::Pins(pins) => device_boxes::show_pins(prj, pi, id, &pins)?,
                     BoxEdit::Resize(to) => device_boxes::resize(prj, pi, id, to)?,
+                    BoxEdit::ScaleTexts(on) => device_boxes::set_scale_texts(prj, pi, id, on)?,
+                    BoxEdit::Nested(nested) => device_boxes::nest(prj, pi, id, nested)?,
                 }
             }
             Open::PointBox { page, id, device_box } => {
@@ -472,7 +479,13 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
         })
         .map(|()| None),
         Step::Harness { ends, tag } => {
-            edit_copy(session, "assign_connections_to_harness", |prj| assign_harness(prj, &ends, &tag))?;
+            // The command trims the tag: a harness with blanks around its own is out of its reach.
+            if tag == tag.trim() && plugins.command("assign_harness").is_some() {
+                let keys = openecraft_core::netlist::keys_of(&session.prj, &ends).into_iter().map(|k| k.map(|k| k.to_string())).collect::<Option<Vec<_>>>().ok_or_else(|| tr("Unknown connection").to_string())?;
+                run_named(session, plugins, "assign_harness", serde_json::json!({ "harness": tag, "connections": keys.join(";") }))?;
+            } else {
+                edit_copy(session, "assign_connections_to_harness", |prj| assign_harness(prj, &ends, &tag))?;
+            }
             Ok(Some(if tag.is_empty() { tr_fmt!("{} connections removed from their harness", ends.len()) } else { tr_fmt!("{} connections assigned to {}", ends.len(), tag) }))
         }
         Step::ResetCoreLabels { page, wire } => edit_copy(session, "reset_core_labels", |prj| {

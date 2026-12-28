@@ -87,3 +87,79 @@ fn the_device_box_commands_make_typed_steps_that_undo() {
     let view = prj.pages[0].symbols.last().unwrap().id;
     step(&p, &prj, "show_device_pins", json!({ "page": "1", "id": view, "designations": "N" }), true, &[]);
 }
+
+const L: [[f32; 2]; 6] = [[40.0, 40.0], [80.0, 40.0], [80.0, 60.0], [120.0, 60.0], [120.0, 100.0], [40.0, 100.0]];
+
+#[test]
+fn a_box_with_corners_holds_points_entered_with_their_device() {
+    let mut s = new_session();
+    let b = run(&mut s, "add_device_box", json!({ "page": "1", "outline": L, "tag": "-A1" })).unwrap();
+    assert_eq!((b["x"].as_f64(), b["width"].as_f64(), b["outline"].as_array().map(Vec::len)), (Some(40.0), Some(80.0), Some(6)));
+    let id = b["id"].as_u64().unwrap();
+    let points = run(&mut s, "add_device_connections", json!({ "page": "1", "x": 88, "y": 60, "designations": "-A1:L,-A1:N,PE" })).unwrap();
+    let named: Vec<(&str, &str, &str)> = points.as_array().unwrap().iter().map(|p| (p["tag"].as_str().unwrap(), p["designation"].as_str().unwrap(), p["direction"].as_str().unwrap())).collect();
+    assert_eq!(named, [("-A1", "L", "up"), ("-A1", "N", "up"), ("-A1", "PE", "up")]);
+    assert!(points.as_array().unwrap().iter().all(|p| p["box"] == id));
+    let one = run(&mut s, "add_device_connections", json!({ "page": "1", "x": 60, "y": 100, "tag": "-A1:+24V" })).unwrap();
+    assert_eq!((one[0]["tag"].as_str(), one[0]["designation"].as_str()), (Some("-A1"), Some("+24V")));
+    let pid = one[0]["id"].as_u64().unwrap();
+    // A point given to another device, and a designation with a sign alone.
+    let p = run(&mut s, "update_device_connection", json!({ "page": "1", "id": pid, "designation": "-A1:13" })).unwrap();
+    assert_eq!((p["tag"].as_str(), p["designation"].as_str()), (Some("-A1"), Some("13")));
+    let p = run(&mut s, "update_device_connection", json!({ "page": "1", "id": pid, "designation": "+24V:1" })).unwrap();
+    assert_eq!((p["tag"].as_str(), p["designation"].as_str()), (Some("-A1"), Some("+24V:1")));
+    assert!(run(&mut s, "add_device_box", json!({ "page": "1", "outline": [[0, 0], [40, 40], [40, 0], [0, 20]] })).unwrap_err().contains("crosses itself"));
+    // A copy is a new device with the same outline and its own points.
+    run(&mut s, "copy_items", json!({ "page": "1", "ids": [id], "dx": 0, "dy": 80 })).unwrap();
+    let list = run(&mut s, "list_device_boxes", json!({ "page": "1" })).unwrap();
+    assert_eq!((list[1]["tag"].as_str(), list[1]["points"].as_array().map(Vec::len), list[1]["outline"][2][1].as_f64()), (Some("-A2"), Some(4), Some(140.0)));
+}
+
+#[test]
+fn a_box_without_corners_needs_its_position_and_size() {
+    let mut s = new_session();
+    let whole = json!({ "page": "1", "x": 40, "y": 40, "width": 80, "height": 40 });
+    for name in ["x", "y", "width", "height"] {
+        let mut args = whole.clone();
+        args.as_object_mut().unwrap().remove(name);
+        let e = run(&mut s, "add_device_box", args).unwrap_err();
+        assert!(e.contains(&format!("Missing parameter: {name}")), "{e}");
+    }
+    assert_eq!(run(&mut s, "list_device_boxes", json!({ "page": "1" })).unwrap(), json!([]));
+    run(&mut s, "add_device_box", whole).unwrap();
+}
+
+#[test]
+fn a_macro_keeps_the_outline_of_a_box() {
+    let mut s = new_session();
+    let id = run(&mut s, "add_device_box", json!({ "page": "1", "outline": L, "scale_texts": true })).unwrap()["id"].as_u64().unwrap();
+    run(&mut s, "add_device_connections", json!({ "page": "1", "x": 100, "y": 60, "designations": "L" })).unwrap();
+    let m = run(&mut s, "make_macro", json!({ "page": "1", "ids": [id], "name": "box" })).unwrap();
+    run(&mut s, "insert_macro", json!({ "page": "1", "macro": m["macro"].to_string(), "x": 240, "y": 160 })).unwrap();
+    let list = run(&mut s, "list_device_boxes", json!({ "page": "1" })).unwrap();
+    let copy = list.as_array().unwrap().iter().find(|b| b["id"] != id).unwrap();
+    assert_eq!((copy["outline"].as_array().map(Vec::len), copy["scale_texts"].as_bool(), copy["points"].as_array().map(Vec::len)), (Some(6), Some(true), Some(1)));
+    let edge = |b: &Value, i: usize| b["outline"][i][0].as_f64().unwrap() - b["x"].as_f64().unwrap();
+    assert_eq!(edge(copy, 3), edge(&list[0], 3));
+}
+
+#[test]
+fn the_settings_of_a_box_with_corners_are_steps_that_undo() {
+    use crate::builtin::step_testing::step;
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let prj = new_session().project().unwrap().clone();
+    let prj = step(&p, &prj, "add_device_box", json!({ "page": "1", "outline": L, "tag": "-A1" }), true, &[]);
+    let outer = prj.pages[0].symbols.last().unwrap().id;
+    let prj = step(&p, &prj, "add_device_connections", json!({ "page": "1", "x": 100, "y": 60, "designations": "-A1:L" }), true, &[]);
+    let mut wide = L;
+    wide[2][1] = 72.0;
+    wide[3][1] = 72.0;
+    let prj = step(&p, &prj, "update_device_box", json!({ "page": "1", "id": outer, "outline": wide, "scale_texts": true }), true, &[]);
+    assert!(prj.pages[0].symbols.iter().any(|s| s.pins.first().is_some_and(|d| d == "L") && s.pos.y == 72.0));
+    let prj = step(&p, &prj, "add_device_box", json!({ "page": "1", "x": 44, "y": 80, "width": 24, "height": 12, "tag": "-X1", "nested": true }), true, &[]);
+    let inner = prj.pages[0].symbols.last().unwrap();
+    assert_eq!(inner.tag, "-A1-X1");
+    let id = inner.id;
+    let prj = step(&p, &prj, "update_device_box", json!({ "page": "1", "id": id, "nested": false }), true, &[]);
+    assert_eq!(prj.pages[0].symbols.last().unwrap().tag, "-X1");
+}

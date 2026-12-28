@@ -21,9 +21,7 @@ pub fn layout_view(session: &mut Session, copy: &mut ViewCopy, panel_ui: &mut Pa
 
 /// Why the panel layout is read only, on top of a pane of it ([`PanelUi::shut`]).
 fn kept_note(panel_ui: &PanelUi, ui: &mut egui::Ui) {
-    if let Some(why) = &panel_ui.shut {
-        ui.colored_label(crate::style::lock(), format!("🔒 {why}"));
-    }
+    super::remote_ui::kept_note(ui, panel_ui.shut.as_deref());
 }
 
 pub fn layout_spaces_pane(session: &mut Session, plugins: &Plugins, copy: &mut ViewCopy, panel_ui: &mut PanelUi, db: &PartsDb, ui: &mut egui::Ui) {

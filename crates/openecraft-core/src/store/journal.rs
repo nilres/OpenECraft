@@ -651,6 +651,8 @@ impl Writer {
 
 enum Msg {
     Line { seq: u64, date: String, json: String },
+    /// A line with the content of embedded files, checked but for them: made into text by the writer, not by the caller.
+    Files(Box<Line>),
     NewSegment,
     /// Write and flush now, then answer.
     Flush(Sender<()>),
@@ -918,7 +920,7 @@ impl Journal {
         let seq = self.seq.checked_add(1).ok_or_else(|| refused(format!("no sequence number after {}", self.seq)))?;
         let time = if txn.time_ms == 0 { (self.clock)() } else { txn.time_ms };
         let line = Line::at(seq, self.client, &self.session, txn, time).by(&self.author);
-        let json = line.encode().map_err(refused)?;
+        let (json, files) = line.encode_beside_files().map_err(refused)?;
         self.seq = seq;
         if !txn.sent.is_empty() {
             self.sent.insert(txn.sent.clone(), seq);
@@ -929,12 +931,13 @@ impl Journal {
         let date = line.date().to_string();
         match &mut self.mode {
             Mode::Thread { tx, .. } => {
-                if tx.send(Msg::Line { seq, date, json }).is_err() {
+                let msg = if files { Msg::Files(Box::new(line)) } else { Msg::Line { seq, date, json } };
+                if tx.send(msg).is_err() {
                     self.stopped();
                 }
             }
             Mode::Inline(w) => {
-                w.push(seq, &date, json);
+                w.push(seq, &date, if files { line.to_json() } else { json });
                 w.settle();
             }
         }
@@ -1114,6 +1117,10 @@ fn run(mut w: Writer, rx: &Receiver<Msg>, timing: Timing) {
             match msg {
                 Ok(Msg::Line { seq, date, json }) => {
                     w.push(seq, &date, json);
+                    lines = true;
+                }
+                Ok(Msg::Files(line)) => {
+                    w.push(line.seq, line.date(), line.to_json());
                     lines = true;
                 }
                 Ok(Msg::NewSegment) => w.new_segment(),

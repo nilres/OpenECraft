@@ -65,7 +65,7 @@ fn the_macros_pane_takes_three_further_types_and_places_the_macro_on_four() {
     let before = openecraft_core::model::Project::clone(&app.session.prj);
     let source = app.representation_source();
     ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200., 900.))), ..Default::default() }, |ui| {
-        let out = macros_pane(&app.session, &mut app.macro_lib, &mut app.eng, true, &source, ui);
+        let out = macros_pane(&app.session, &mut app.macro_lib, &mut app.eng, true, &source, &[], ui);
         assert!(out.take.is_none());
     }).drop_without_applying_deltas();
     assert_eq!(openecraft_core::model::Project::clone(&app.session.prj), before);

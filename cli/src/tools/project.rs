@@ -84,7 +84,7 @@ pub static TOOLS: &[Tool] = &[
     Tool {
         name: "save_project",
         help: tr_const!("Saves the project to its file or to a new path"),
-        params: &[optional("path", Kind::Str, tr_const!("New file name (save as)")), optional("upgrade", Kind::Bool, tr_const!("Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project"))],
+        params: &[optional("path", Kind::Str, tr_const!("New file name (save as)")), optional("upgrade", Kind::Bool, tr_const!("Agree that a project of an older file format is written over in the current one; the original is kept beside it; older versions of OpenECraft, also those of colleagues, cannot open the upgraded project")), optional("overwrite_changed", Kind::Bool, tr_const!("Write over a project file (.oec) although another program changed it after it was opened here; what that program had written is kept beside it as <file>.replaced-<n>"))],
         needs_project: true,
         run: save_project,
     },
@@ -141,6 +141,10 @@ fn new_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(path) = a.str("path").filter(|p| std::path::Path::new(p).exists() && !a.flag("overwrite")) {
         return Err(tr_fmt!("{} exists already: pass overwrite to replace it", path));
     }
+    if let Some(path) = a.str("path") {
+        // With the extension it gets below.
+        s.may_replace_other(std::path::Path::new(&new_file(path)))?;
+    }
     let mut prj = if a.flag("demo") {
         sample::demo_project()
     } else if let Some(key) = a.str("example") {
@@ -175,12 +179,15 @@ fn new_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     s.replace(prj, None);
     if let Some(path) = a.str("path") {
-        // A new project is a project folder unless the name asks for a file (a project
-        // extension or `.json`); a dot in a name is no extension.
-        let path = if path.to_lowercase().ends_with(".json") { path.to_string() } else { openecraft_core::projects::with_ext(path, openecraft_core::store::layout::EXT) };
-        s.save(Some(&path))?;
+        s.save(Some(&new_file(path)))?;
     }
     summary(s)
+}
+
+/// The file of a new project named `path`: a project folder unless the name asks for a file (a project extension or `.json`);
+/// a dot in a name is no extension.
+fn new_file(path: &str) -> String {
+    if path.to_lowercase().ends_with(".json") { path.to_string() } else { openecraft_core::projects::with_ext(path, openecraft_core::store::layout::EXT) }
 }
 
 fn list_examples(_: &mut Session, _: &Args) -> Result<Value, String> {
@@ -400,7 +407,11 @@ fn save_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if a.str("path").is_some_and(|p| s.path.as_deref() != Some(std::path::Path::new(p))) {
         s.plugins.may_export()?;
     }
-    let path = s.save(a.str("path"))?;
+    let before = s.overwrite_changed;
+    s.overwrite_changed |= a.flag("overwrite_changed");
+    let saved = s.save(a.str("path"));
+    s.overwrite_changed = before;
+    let path = saved?;
     let mut out = json!({ "path": path.display().to_string() });
     // Files another program changed meanwhile were kept and read in.
     add_changed(s, &mut out)?;

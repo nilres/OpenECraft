@@ -1695,3 +1695,22 @@ fn the_undo_of_a_guests_page_in_a_new_location_goes_on_after_the_host_added_anot
     assert!(!second.prj.pages.iter().any(|p| p.name == "Mine") && second.prj.pages.iter().any(|p| p.name == "Theirs"));
     assert!(!has(&second, "NEW1") && has(&second, "NEW2"));
 }
+
+#[test]
+fn a_collected_file_of_the_guest_reaches_the_host_with_its_link() {
+    let (_dir, manifest) = project_folder("collected");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    second.edit(Origin::Editor, "add_text", |p| p.pages[0].texts.push(openecraft_core::model::TextItem { id: 900_001, text: "See".into(), link: "docs/a.pdf".into(), ..Default::default() }));
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let command = plugins.command("embed_referenced_files").unwrap().clone();
+    let file = openecraft_core::document::Document::new("a.pdf", b"%PDF");
+    let args = serde_json::json!({ "contents": [{ "link": "docs/a.pdf", "name": file.name, "data": file.data.as_str() }] });
+    second.run_command(&plugins, &command, Origin::Editor, args.as_object().unwrap()).unwrap();
+    let link = |s: &Session| s.prj.pages[0].texts.last().unwrap().link.clone();
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.collected_files.len() == 1 && !s[1].dirty());
+    assert_eq!((link(&first).as_str(), first.prj.collected_files[0].bytes().unwrap()), ("document:a.pdf", b"%PDF".to_vec()));
+    second.undo();
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.collected_files.is_empty() && !s[1].dirty());
+    assert_eq!(link(&first), "docs/a.pdf");
+}

@@ -34,6 +34,8 @@ pub enum EngineError {
     Missing(u64),
     /// The op cannot be applied to this project whatever it holds (a clash of ids, a place that is not there, a value of the wrong type).
     Invalid(String),
+    /// The step would bring a number that is not finite, which no file can hold: the message names its place (translated).
+    NotFinite(String),
 }
 
 impl fmt::Display for EngineError {
@@ -41,7 +43,7 @@ impl fmt::Display for EngineError {
         match self {
             EngineError::Stale(n) => write!(f, "project field {n} changed meanwhile"),
             EngineError::Missing(id) => write!(f, "object {id} does not exist"),
-            EngineError::Invalid(m) => write!(f, "{m}"),
+            EngineError::Invalid(m) | EngineError::NotFinite(m) => write!(f, "{m}"),
         }
     }
 }
@@ -136,10 +138,8 @@ macro_rules! project_fields {
                 if let FieldValue::field(v) = self {
                     return p.field.same(v);
                 }
-                // Page by page, also those both share: a page with a value that is not a number is refused at the first step,
-                // as its undo could not find the page equal again.
                 if let FieldValue::pages(v) = self {
-                    return p.pages.iter().eq(v);
+                    return p.pages.len() == v.len() && p.pages.iter().zip(v).all(|(a, b)| std::ptr::eq(a, b) || shared_list::same(a, b));
                 }
                 match self { $(FieldValue::$f(v) => p.$f == *v),* }
             }
@@ -246,6 +246,7 @@ project_fields!(
     numbering_schemes: Vec<crate::model::numbering_schemes::ItemScheme>,
     comparison_schemes: Vec<crate::model::comparison::ComparisonScheme>,
     collected_files: Vec<Document>,
+    component_classes: Vec<openecraft_parts::Shared<crate::model::macros::Macro>>,
     record_kinds: BTreeMap<String, crate::model::records::RecordKind>,
     records: BTreeMap<u64, crate::model::records::Record>,
     layers: Vec<graphics::Layer>,

@@ -100,7 +100,11 @@ las capas cambiadas se mantienen; *Recargar desde…* lee una nueva revisión de
 archivo y vincula ese. La exportación DXF / DWG de una página con la opción `reference`
 escribe la página en las coordenadas de ese dibujo de referencia, sin marco, para que
 el otro oficio la incorpore como referencia externa; `with_reference` añade los propios
-dibujos de referencia en capas propias. La línea de comandos y el servidor MCP tienen
+dibujos de referencia en capas propias.
+Tres opciones escriben un archivo DXF para programas que leen menos: `index_colors` (el color
+más próximo del índice de colores en lugar de colores verdaderos), `no_line_weights` y `utf8`
+(textos en UTF-8, AutoCAD 2007). Los cuadros de diálogo del editor de símbolos y de los
+cajetines también las ofrecen; sin ellas el archivo se escribe como antes. La línea de comandos y el servidor MCP tienen
 `add_reference_drawing`, `reload_reference_drawings`, `list_reference_drawings`,
 `set_reference_drawing` y `delete_reference_drawing`.
 

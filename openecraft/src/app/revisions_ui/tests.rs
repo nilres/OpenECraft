@@ -267,3 +267,100 @@ fn the_marker_look_is_one_undo_step() {
     session.undo();
     assert_eq!(project(&session), before);
 }
+
+/// The texts drawn in `shape`.
+fn texts(shape: &egui::Shape, out: &mut Vec<String>) {
+    match shape {
+        egui::Shape::Text(t) => out.push(t.galley.text().to_string()),
+        egui::Shape::Vec(v) => v.iter().for_each(|s| texts(s, out)),
+        _ => {}
+    }
+}
+
+/// Off since before the last release and by a person: it is in the pane all the same, without being recorded.
+#[test]
+fn the_pane_always_shows_a_safety_check_that_is_off() {
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.workflow = Default::default();
+    prj.check_settings.set_enabled("safety", false);
+    revision::create(&mut prj, "Z", "", "", "", false);
+    let mut session = Session::new(prj, None);
+    session.refresh_analysis(&openecraft_api::Plugins::new(Vec::<String>::new()));
+    let (mut st, mut marks, ctx, mut shown) = (RevisionsUi::default(), false, egui::Context::default(), Vec::new());
+    for _ in 0..2 {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 900.))), ..Default::default() };
+        let mut full = ctx.run_ui(input, |ui| _ = revisions_pane(&mut session, &mut st, "tester", &mut marks, ui));
+        full.shapes.iter().for_each(|c| texts(&c.shape, &mut shown));
+        full.textures_delta.clear();
+    }
+    assert!(shown.iter().any(|t| t.contains("safety check safety is switched off")), "{shown:?}");
+    assert!(session.prj.check_settings.agent_changes.is_empty());
+}
+
+/// Which check is off is seen at once; the number comes from a job, one at a time, and never from an earlier state.
+#[test]
+fn the_findings_of_a_weakened_check_are_counted_beside_the_window() {
+    use std::sync::{Arc, Mutex};
+    let queue: Arc<Mutex<Vec<openecraft_jobs::Work>>> = Default::default();
+    let q = queue.clone();
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.electrical.safety = vec![openecraft_core::model::safety::SafetyFunction { name: "Stop".into(), ..Default::default() }];
+    prj.check_settings.set_enabled("safety", false);
+    let mut session = Session::new(prj, None);
+    let mut weak = WeakChecks::default();
+    weak.runner = Some(openecraft_jobs::Runner::new(move |w| q.lock().unwrap().push(w), || {}));
+    let found = |weak: &mut WeakChecks, session: &Session| weak.of(session).iter().map(|w| (w.check, w.findings)).collect::<Vec<_>>();
+    let run = || queue.lock().unwrap().drain(..).collect::<Vec<_>>().into_iter().map(|w| w()).count();
+    assert_eq!(found(&mut weak, &session), [("safety", None)]);
+    // The project changes while it counts: no second job beside the first, whose number is not taken.
+    session.prj.test_edit().electrical.safety.push(openecraft_core::model::safety::SafetyFunction { name: "Door".into(), ..Default::default() });
+    session.commit(true);
+    assert_eq!(found(&mut weak, &session), [("safety", None)]);
+    assert_eq!(run(), 1);
+    assert_eq!(found(&mut weak, &session), [("safety", None)]);
+    assert_eq!(run(), 1);
+    assert_eq!(found(&mut weak, &session), [("safety", Some(2))]);
+    assert_eq!(run(), 0, "counted once");
+    // Another project at the same revision of its history is another state.
+    let other = Session::new(openecraft_core::sample::demo_project(), None);
+    assert!(found(&mut weak, &other).is_empty());
+}
+
+/// A project whose only check scheme is a standard's: the pane asks again when that one changes, General having none.
+#[test]
+fn a_scheme_of_a_standard_changed_outside_is_named_in_the_pane() {
+    use openecraft_core::fsys::{Fs, MemoryFs};
+    use openecraft_core::store::{ProjectFolderStore, ProjectStore};
+    let fs: Fs = MemoryFs::shared();
+    let manifest = std::path::PathBuf::from("/projects/plant/plant.oecproj");
+    ProjectFolderStore::create_in(&fs, &manifest, &openecraft_core::sample::demo_project()).unwrap();
+    let open = || {
+        let loaded = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap();
+        let mut s = Session::new(Project::default(), None);
+        s.replace_in(Some(fs.clone()), loaded.project, Some(manifest.display().to_string()), None);
+        s
+    };
+    let mut s = open();
+    let mut outside = Outside::default();
+    assert!(outside.of(&s).is_empty());
+    let scheme = |on: bool| serde_json::json!({ "name": "House", "checks": { "safety": { "enabled": on } } });
+    s.prj.test_edit().standards.order = vec!["acme".into()];
+    s.prj.test_edit().standards.libraries.entry("acme".into()).or_default().put("check_scheme", "House", Some(scheme(true))).unwrap();
+    s.commit(true);
+    s.fold_now();
+    assert!(s.prj.check_settings.schemes.is_empty() && outside.of(&s).is_empty());
+    let mut stack = vec![manifest.parent().unwrap().join("library/acme/check_scheme")];
+    while let Some(at) = stack.pop() {
+        for e in fs.list(&at).unwrap() {
+            if e.stat.is_dir {
+                stack.push(e.path);
+            } else {
+                let mut file: serde_json::Value = serde_json::from_slice(&fs.read(&e.path).unwrap()).unwrap();
+                file["item"]["checks"]["safety"]["enabled"] = false.into();
+                fs.write(&e.path, &serde_json::to_vec_pretty(&file).unwrap()).unwrap();
+            }
+        }
+    }
+    drop(s);
+    assert_eq!(outside.of(&open()), ["House"], "the same pane, which knew the scheme as it was");
+}

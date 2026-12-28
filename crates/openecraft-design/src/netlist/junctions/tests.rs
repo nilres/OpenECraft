@@ -616,3 +616,83 @@ fn next_choice_cycles_through_every_routing_of_a_kind() {
     let t = Junction { dir: TeeDir::Left, ..Junction::new(JunctionKind::Tee, P::default()) };
     assert!(choices(&t).iter().all(|c| c.dir == TeeDir::Left));
 }
+
+#[test]
+fn the_arms_of_many_places_are_those_of_each() {
+    let mut seed = 5u32;
+    let mut below = |n: u32| {
+        seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        (seed >> 16) % n
+    };
+    let (mut found, mut slanted) = (0, 0);
+    for _ in 0..200 {
+        let mut page = Page::new(1, "1", "", PageKind::Schematic);
+        // Some places are a little off the grid, about as far as a wire reaches.
+        let mut place = || p(4.0 * below(8) as f32, 4.0 * below(8) as f32) + p([0.0, 0.0, 0.004, -0.009][below(4) as usize], 0.0);
+        let at: Vec<P> = (0..40).map(|_| place()).collect();
+        for id in 1..=20 {
+            let (a, b) = (place(), place());
+            let b = [p(b.x, a.y), p(a.x, b.y), b][if id == 20 { 2 } else { id as usize % 2 }];
+            let bend = (id % 7 == 0).then_some([p(2.0, 0.0), p(0.0, 2.0)]);
+            page.wires.push(Wire { id, a, b, bend, ..Default::default() });
+        }
+        let each: Vec<_> = at.iter().map(|q| arms(&page, *q)).collect();
+        assert_eq!(arms_at(&page, &at), each);
+        found += each.iter().flatten().filter(|a| a.len() > 1).count();
+        slanted += each.iter().filter(|a| a.is_none()).count();
+    }
+    assert!(found > 500 && slanted > 50, "{found} {slanted}");
+    assert!(arms_at(&Page::new(1, "1", "", PageKind::Schematic), &[]).is_empty());
+}
+
+/// Two coils on each of three pages, joined by interruption points named by `names`:
+/// from page 1 to page 2 and to page 3, from the first page or on from the second one.
+fn arrows_over_three_pages(names: [&str; 2], chained: bool) -> Project {
+    let mut prj = Project::default();
+    let pin = crate::symbols::builtin("intr").unwrap().pins[0].pos;
+    let arrow = |prj: &mut Project, page: usize, x: f32, y: f32, name: &str| _ = sym(prj, page, "intr", p(x - pin.x, y - pin.y), "", name);
+    for page in 0..3 {
+        if page > 0 {
+            prj.pages.push(Page::new(page as u64 + 1, &(page + 1).to_string(), "", PageKind::Schematic));
+        }
+        // The first page has its coils at the left, the others at the right.
+        let coils = if page == 0 { [40.0, 80.0] } else { [80.0, 120.0] };
+        wire(&mut prj, page, p(40.0, 80.0), p(80.0, 80.0));
+        wire(&mut prj, page, p(80.0, 80.0), p(120.0, 80.0));
+        for (i, x) in coils.into_iter().enumerate() {
+            sym(&mut prj, page, "coil", p(x, 120.0), &format!("-K{}", 2 * page + i + 1), "");
+            wire(&mut prj, page, p(x, 80.0), p(x, 116.0));
+        }
+        tee(&mut prj, page, p(80.0, 80.0), TeeDir::Down, 1);
+    }
+    let first: &[&str] = if chained || names[0] == names[1] { &names[..1] } else { &names };
+    for (i, name) in first.iter().enumerate() {
+        let y = 80.0 - 20.0 * i as f32;
+        arrow(&mut prj, 0, 120.0, y, name);
+        if i > 0 {
+            wire(&mut prj, 0, p(120.0, 80.0), p(120.0, y));
+        }
+    }
+    arrow(&mut prj, 1, 40.0, 80.0, names[0]);
+    arrow(&mut prj, 2, 40.0, 80.0, names[1]);
+    if chained {
+        wire(&mut prj, 1, p(120.0, 80.0), p(160.0, 80.0));
+        tee(&mut prj, 1, p(120.0, 80.0), TeeDir::Down, 1);
+        arrow(&mut prj, 1, 160.0, 80.0, names[1]);
+    }
+    prj
+}
+
+#[test]
+fn arrows_of_one_name_on_three_pages_give_each_device_one_wire() {
+    for (names, chained) in [(["A", "A"], false), (["A", "A"], true), (["A", "B"], false), (["A", "B"], true)] {
+        let prj = arrows_over_three_pages(names, chained);
+        let got = pairs(&prj);
+        assert_eq!(got.len(), 5, "{names:?} {chained} {got:?}");
+        let devices: BTreeSet<&str> = got.iter().flat_map(|(a, b)| [a.as_str(), b.as_str()]).collect();
+        assert_eq!(devices.len(), 6, "{names:?} {chained} {got:?}");
+        assert!(got.iter().all(|(a, b)| a == "-K1:A1" || b == "-K1:A1"), "-K1 feeds all of them: {names:?} {chained} {got:?}");
+        let msgs: Vec<String> = problems(&prj, &Netlist::build(&prj, false)).into_iter().map(|i| i.message()).collect();
+        assert!(msgs.iter().all(|m| !m.contains("in a loop")), "{names:?} {chained} {msgs:?}");
+    }
+}

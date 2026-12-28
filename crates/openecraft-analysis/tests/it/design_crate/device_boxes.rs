@@ -160,10 +160,10 @@ fn boxes_and_points_survive_saving_and_export() {
 
 #[test]
 fn only_the_outline_of_a_box_is_hit() {
-    let r = R::from_points(p(0.0, 0.0), p(40.0, 20.0));
-    assert!(outline_hit(r, p(20.0, 0.3), 0.5));
-    assert!(outline_hit(r, p(40.2, 10.0), 0.5));
-    assert!(!outline_hit(r, p(20.0, 10.0), 0.5));
+    let o = [p(0.0, 0.0), p(40.0, 0.0), p(40.0, 20.0), p(0.0, 20.0)];
+    assert!(outline_hit(&o, p(20.0, 0.3), 0.5));
+    assert!(outline_hit(&o, p(40.2, 10.0), 0.5));
+    assert!(!outline_hit(&o, p(20.0, 10.0), 0.5));
 }
 /// The device of `setup` and an empty second page.
 pub(crate) fn with_second_page() -> Project {

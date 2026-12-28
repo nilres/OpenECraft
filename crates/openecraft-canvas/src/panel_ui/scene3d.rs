@@ -2329,6 +2329,11 @@ impl PanelUi {
                     }
                 }
             }
+            // The crossings at the hinges of the door, on the inside of their leaves.
+            for (c, bx) in e.door_crossings.iter().filter_map(|c| Some((c, panel::crossings::place(e, c)?))) {
+                let ((min, max), [r, g, b]) = (up_box(bx), openecraft_core::export3d::CROSSING);
+                add_box(&mut s, EQUIPMENT, None, None, min, max, Color32::from_rgb(r, g, b), None, Some(c.leaf), false);
+            }
             // The restricted areas of the enclosure (its maker's data), seen through: on
             // the walls they go with the wall, on the door with the door.
             for (kind, face, corners) in panel::restricted_quads(prj, e) {

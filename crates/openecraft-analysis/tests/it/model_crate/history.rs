@@ -408,20 +408,22 @@ fn behaves_like_the_snapshot_history_on_a_recorded_session() {
 }
 
 /// Baseline of the plan: a commit costs about what the snapshot history cost (a clone and
-/// a comparison of the project), not a multiple of it. Generous bound: timing varies.
-/// The two paths are warmed up and interleaved so a parallel run does not time one of them cold.
+/// a comparison of the project), not a multiple of it.
+/// The snapshot shares its pages too, so its clone and comparison read next to none of them: a commit must read
+/// a few pages as well, not all, which is counted, whatever the machine does beside the test. The time is held
+/// against a comparison that reads every page once, what the snapshot cost when pages were not shared: a commit
+/// that reads them all (it did so three times) takes several of it. Both are interleaved, so that a parallel run
+/// does not time one of them cold.
 #[test]
 fn a_commit_costs_about_a_clone_and_a_comparison() {
     use openecraft_core::engine::stats;
     use std::time::{Duration, Instant};
     let n = 30;
     let mut prj = openecraft_core::sample::bench_project(120, 1);
-    let mut snap = prj.clone();
     let mut h = History::new(&prj);
     for i in 0..n {
         prj.pages[i % 120].description = format!("warm {i}");
         super::commit(&mut h, &prj);
-        snap.pages[i % 120].description = format!("warm {i}");
     }
     stats::reset();
     prj.pages[0].description = "counted".into();
@@ -430,22 +432,19 @@ fn a_commit_costs_about_a_clone_and_a_comparison() {
     assert_eq!(counts.projects_cloned, 0, "{counts:?}");
     assert!(counts.pages_cloned <= 1, "{counts:?}");
     assert!(counts.pages_compared <= 3 * 120, "{counts:?}");
-    snap.pages[0].description = "counted".into();
-    let mut committed = snap.clone();
-    let (mut engine, mut snapshot) = (Duration::ZERO, Duration::ZERO);
+    assert!((1..=6).contains(&counts.pages_read), "the page changed and none that was changed before it: {counts:?}");
+    let apart: openecraft_core::model::PageList = prj.pages.iter().cloned().collect();
+    let (mut engine, mut comparison) = (Duration::ZERO, Duration::ZERO);
     for i in 0..n {
         let t = Instant::now();
         prj.pages[i % 120].description = format!("edit {i}");
         super::commit(&mut h, &prj);
         engine += t.elapsed();
         let t = Instant::now();
-        snap.pages[i % 120].description = format!("again {i}");
-        if snap != committed {
-            committed = snap.clone();
-        }
-        snapshot += t.elapsed();
+        assert_eq!(apart.iter().zip(&prj.pages).filter(|(a, b)| a == b).count(), 119 - i);
+        comparison += t.elapsed();
     }
-    assert!(openecraft_base::timing::skipped() || engine < snapshot * 8 + Duration::from_millis(50), "engine {engine:?}, snapshot {snapshot:?}");
+    assert!(openecraft_base::timing::skipped() || engine < comparison + Duration::from_millis(50), "engine {engine:?}, comparison {comparison:?}");
 }
 
 #[test]

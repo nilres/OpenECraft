@@ -531,3 +531,56 @@ fn a_text_that_takes_the_settings_of_another_symbol_is_marked_by_its_own_scheme(
         assert_eq!(prj.pages[0].symbols[1].props[0].local, want, "{from} {marked} {to}");
     }
 }
+
+/// [`terminals`] with the texts of a scheme `Twice` that places the description twice.
+fn described_twice() -> Project {
+    let mut prj = terminals();
+    let entries = [3.0, 9.0].map(|y| PlacedProp { key: "device.description".into(), offset: p(0.0, y), ..Default::default() }).to_vec();
+    crate::props::define_scheme(&mut prj, crate::props::Scheme { name: "Twice".into(), entries, ..Default::default() }).unwrap();
+    assert_eq!(crate::props::apply_to(&mut prj, "Twice", &[7, 8]), Ok(2));
+    prj
+}
+
+#[test]
+fn both_texts_of_a_property_stay_when_one_is_moved_and_the_scheme_placed_again() {
+    let mut prj = described_twice();
+    let idx = Index::build(&prj);
+    let from = origin(&prj, &idx, 0, 7, FieldKey::Prop(0), &[]);
+    place(&mut prj, &idx, 0, 7, FieldKey::Prop(0), from, p(4.0, 0.0));
+    let places = |prj: &Project| prj.pages[0].symbols[0].props.iter().map(|pp| pp.offset).collect::<Vec<_>>();
+    let moved = places(&prj);
+    crate::props::reapply(&mut prj, "Twice");
+    assert_eq!(places(&prj), moved);
+    assert!(prj.pages[0].symbols[0].props.iter().all(|pp| pp.local));
+}
+
+#[test]
+fn the_second_text_of_a_property_is_reset_to_the_second_entry_of_its_scheme() {
+    let mut prj = described_twice();
+    let idx = Index::build(&prj);
+    let before = prj.pages[0].symbols[0].props.clone();
+    let from = origin(&prj, &idx, 0, 7, FieldKey::Prop(1), &[]);
+    place(&mut prj, &idx, 0, 7, FieldKey::Prop(1), from, p(4.0, 0.0));
+    assert!(reset(&mut prj, 0, 7, FieldKey::Prop(1)));
+    assert_eq!(prj.pages[0].symbols[0].props, before);
+    // One more than the scheme places has no entry: it stays.
+    let extra = PlacedProp { offset: p(0.0, 20.0), local: true, ..before[1].clone() };
+    prj.pages[0].symbols[0].props.push(extra);
+    assert!(!reset(&mut prj, 0, 7, FieldKey::Prop(2)));
+}
+
+#[test]
+fn copied_settings_go_from_each_text_of_a_property_to_the_one_of_the_same_rank() {
+    let mut prj = described_twice();
+    for (pp, size) in prj.pages[0].symbols[0].props.iter_mut().zip([4.0, 5.0]) {
+        pp.size = size;
+    }
+    let sizes = |prj: &Project| prj.pages[0].symbols[1].props.iter().map(|pp| (pp.size, pp.offset.y)).collect::<Vec<_>>();
+    let ys: Vec<f32> = sizes(&prj).iter().map(|x| x.1).collect();
+    copy_settings(&mut prj, 0, 7, &BTreeSet::from([8]));
+    assert_eq!(sizes(&prj), [(4.0, ys[0]), (5.0, ys[1])]);
+    // A text the other symbol has no counterpart of goes nowhere.
+    prj.pages[0].symbols[1].props.truncate(1);
+    copy_settings(&mut prj, 0, 7, &BTreeSet::from([8]));
+    assert_eq!(sizes(&prj), [(4.0, ys[0])]);
+}

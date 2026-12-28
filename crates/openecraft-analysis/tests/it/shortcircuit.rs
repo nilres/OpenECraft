@@ -263,3 +263,46 @@ fn the_pole_pairs_of_a_breaker_change_no_fault() {
     assert_eq!(openecraft_core::sizing::conductor_partner(&k.prj, s, 0), None);
     assert_eq!(format!("{:?}", faults_of(&k)), before);
 }
+
+#[test]
+fn a_current_set_by_hand_hides_no_error_of_a_breaker_that_cannot_be_set() {
+    // Without a characteristic C is assumed, and it is not known whether the breaker can be set.
+    for tech in ["Characteristic: C\nBreaking capacity: 10 kA", "Breaking capacity: 10 kA"] {
+        hides_no_error(feeder((FnKind::Breaker1, "63 A", tech), "2.5 mm²", 60.0));
+    }
+}
+
+fn hides_no_error(mut k: Kit) {
+    k.part("-E1", FnKind::Heater, "1 2", |p| (p.current, p.voltage) = ("8 A".into(), "230 V AC".into()));
+    let errors = |k: &Kit| openecraft_analysis::checked_analysis(&k.prj).issues.into_iter().filter(|i| i.severity == Severity::Error).map(|i| i.message()).collect::<Vec<_>>();
+    let before = errors(&k);
+    assert!(before.iter().any(|m| m == "Cross-section 2.5 mm² carries 18.3 A, less than the 63 A of -F1"), "{before:?}");
+    assert!(before.iter().any(|m| m.starts_with("-F1: fault current ") && m.contains("does not disconnect")), "{before:?}");
+    openecraft_core::properties::set(&mut k.prj, &openecraft_core::properties::Object::Device("-F1".into()), "device.rated_current", "10").unwrap();
+    assert_eq!(errors(&k), before);
+    assert!(messages(&k).iter().any(|m| m.starts_with("-F1: 10 A set for the device, but its part ")), "{:?}", messages(&k));
+}
+
+#[test]
+fn a_device_that_does_not_disconnect_names_what_would() {
+    let hint = |tech: &str, length: f32| {
+        let k = feeder((FnKind::Breaker1, "16 A", tech), "1.5 mm²", length);
+        let f = &faults_of(&k)[0];
+        let hints: Vec<String> = messages(&k).into_iter().filter(|m| m.starts_with("-F1: characteristic")).collect();
+        (f.ik_min_end, f.disconnects(), hints)
+    };
+    // 16 A trips at 160 A as C and at 80 A as B.
+    let (ik, ok, hints) = hint("Characteristic: C\nBreaking capacity: 10 kA", 70.0);
+    assert!(!ok && (80.0..160.0).contains(&ik), "{ik}");
+    assert_eq!(hints, ["-F1: characteristic B disconnects within 0.4 s at the same rated current"]);
+    // B is not enough either: the highest rated current of the characteristic it has.
+    let (ik, ok, hints) = hint("Characteristic: C\nBreaking capacity: 10 kA", 300.0);
+    assert!(!ok && ik < 80.0, "{ik}");
+    let [m] = &hints[..] else { panic!("{hints:?}") };
+    let rated: f32 = m.strip_prefix("-F1: characteristic C disconnects within 0.4 s up to a rated current of ").unwrap().strip_suffix(" A").unwrap().parse().unwrap();
+    assert!(rated * 10.0 <= ik && (rated + 0.1) * 10.0 > ik * 0.999, "{rated} {ik}");
+    // Curves of the manufacturer hold for the characteristic of the device.
+    let (_, ok, hints) = hint("Characteristic: C\nBreaking capacity: 10 kA\nTrip curve max: 1.45:60 10:0.1", 70.0);
+    assert!(ok || hints.iter().all(|m| m.contains("up to a rated current")), "{hints:?}");
+    assert!(hint("Characteristic: B\nBreaking capacity: 10 kA", 10.0).2.is_empty());
+}

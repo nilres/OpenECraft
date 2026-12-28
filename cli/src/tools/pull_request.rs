@@ -2,7 +2,7 @@
 //! with their pictures, and the GitHub workflow `setup_git --workflow` writes, which checks the project and shows them.
 
 use super::files::OnDisk;
-use super::management::write;
+use super::write_output;
 use super::{optional, param, Args, Kind, Tool};
 use crate::mcp::resolve;
 use crate::session::Session;
@@ -117,8 +117,8 @@ fn changed_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
         let style = "body { font-family: sans-serif } img { max-width: 100%; border: 1px solid #ccc }";
         let html = format!("<!DOCTYPE html>\n<html lang=\"{lang}\">\n<meta charset=\"utf-8\">\n<title>{title}</title>\n<style>{style}</style>\n<h1>{title}</h1>\n{pictures}</html>\n");
         Native.create_dir_all(folder).map_err(|e| tr_fmt!("Cannot write {}: {}", folder.display(), openecraft_i18n::io_error(&e)))?;
-        write(&folder.join("pages.html"), html.as_bytes())?;
-        write(&folder.join("changes.md"), list(&changed, &removed, problem.as_deref()).as_bytes())?;
+        write_output(folder.join("pages.html"), html.as_bytes())?;
+        write_output(folder.join("changes.md"), list(&changed, &removed, problem.as_deref()).as_bytes())?;
     }
     let mut out = json!({ "since": since, "changed": changed, "removed": removed });
     if let Some(problem) = problem {

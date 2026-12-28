@@ -230,6 +230,103 @@ fn an_older_copy_is_kept_and_reported_and_the_newer_one_taken_with_one_entry_of_
 }
 
 #[test]
+fn a_state_the_project_went_back_to_is_replaced_only_when_named() {
+    let (p, prj) = pair("went-back");
+    let c_dir = p.copy.parent().unwrap().to_path_buf();
+    let (one, two, three) = (named(&prj, "X 1"), named(&prj, "X 2"), named(&prj, "X 3"));
+    let mut wc = writer(&p.rec, || 1_000);
+    commit(&p.fs, &p.copy, &prj, &one, &mut wc);
+    // An edit of its own that the project took back is no decision against the source.
+    let mut wo = writer(&p.rec, || 2_000);
+    let own = named(&prj, "X own");
+    commit(&p.fs, &p.original, &prj, &own, &mut wo);
+    commit(&p.fs, &p.original, &own, &prj, &mut wo);
+    let (answer, taken) = sync_and_save(&p.fs, &p.original, &prj, &c_dir, &[], &mut wo);
+    assert_eq!(row(&answer, "user:x").unwrap()["taken"], true, "{answer}");
+    // The sync undone, and the source goes on.
+    wo.command = "undo".into();
+    commit(&p.fs, &p.original, &taken, &prj, &mut wo);
+    commit(&p.fs, &p.copy, &one, &two, &mut wc);
+    let (answer, kept) = sync_and_save(&p.fs, &p.original, &prj, &c_dir, &[], &mut wo);
+    let r = row(&answer, "user:x").unwrap();
+    assert_eq!((r["case"].as_str(), r["taken"].as_bool(), r["proposed"].as_str()), (Some("both_changed"), Some(false), Some("project")), "{answer}");
+    assert!(r["uncertain"].as_str().unwrap().contains("ann") && answer["notes"].to_string().contains("user:x"), "{answer}");
+    assert_eq!(kept, prj);
+    // Named it is taken, and what the source makes of it comes unasked again.
+    let (_, taken) = sync_and_save(&p.fs, &p.original, &prj, &c_dir, &["symbol:user:x"], &mut wo);
+    assert_eq!(hash(&taken, "user:x").hash, hash(&two, "user:x").hash);
+    commit(&p.fs, &p.copy, &two, &three, &mut wc);
+    let (answer, taken) = sync_and_save(&p.fs, &p.original, &taken, &c_dir, &[], &mut wo);
+    assert!(row(&answer, "user:x").unwrap()["case"] == "source_newer" && answer["notes"] == json!([]), "{answer}");
+    assert_eq!(hash(&taken, "user:x").hash, hash(&three, "user:x").hash);
+}
+
+#[test]
+fn an_undone_sync_is_not_proposed_by_its_date_and_a_source_that_went_back_is() {
+    let line = |copy: &str, seq: u64, time: &str, hash: &str, prev: &[&str]| rev(copy, seq, time, Some(hash), prev);
+    // The project's own edit d, the source's b taken by name and undone; the source goes on to c, with the newer date.
+    let b = || line("aaaa0000", 1, T1, "b", &["a"]);
+    let ours = side(vec![item("symbol", "K", "i", "d")], vec![("i", vec![line("bbbb0000", 1, T1, "d", &["a"]), b(), line("bbbb0000", 2, T2, "b", &["b", "d"]), line("bbbb0000", 3, T2, "d", &["b"])])]);
+    let theirs = side(vec![item("symbol", "K", "i", "c")], vec![("i", vec![b(), line("aaaa0000", 2, T3, "c", &["b"])])]);
+    let p = plan(&ours, &theirs);
+    assert!(p.rows[0].case == Case::BothChanged && p.rows[0].proposed == Some("project") && p.rows[0].warning().is_some(), "{p:?}");
+    // Without the sync, changed on both sides: the newer date.
+    let own = side(vec![item("symbol", "K", "i", "d")], vec![("i", vec![line("bbbb0000", 1, T1, "d", &["a"])])]);
+    let p = plan(&own, &theirs);
+    assert!(p.rows[0].case == Case::BothChanged && p.rows[0].proposed == Some("source") && p.rows[0].warning().is_none(), "{p:?}");
+    // The project took b, and the source went back to a.
+    let ours = side(vec![item("symbol", "K", "i", "b")], vec![("i", vec![b(), line("bbbb0000", 1, T2, "b", &["a"])])]);
+    let theirs = side(vec![item("symbol", "K", "i", "a")], vec![("i", vec![b(), line("aaaa0000", 2, T3, "a", &["b"])])]);
+    let p = plan(&ours, &theirs);
+    assert!(p.rows[0].case == Case::BothChanged && p.rows[0].proposed == Some("source") && p.rows[0].warning().is_none(), "{p:?}");
+}
+
+#[test]
+fn nothing_is_taken_unasked_while_the_projects_history_cannot_be_read_whole() {
+    let newer = || vec![rev("aaaa0000", 1, T2, Some("h1"), &["h0"])];
+    let theirs = side(vec![item("symbol", "K", "i", "h1"), item("symbol", "N", "n", "h1")], vec![("i", newer())]);
+    let mut ours = side(vec![item("symbol", "K", "i", "h0")], vec![]);
+    assert!(plan(&ours, &theirs).rows.iter().all(|r| r.by_default));
+    let gaps: [fn(&mut LibraryHistory); 3] = [|h| h.unread = 1, |h| h.damaged = 1, |h| h.newer = 1];
+    for gap in gaps {
+        ours.history = LibraryHistory::default();
+        gap(&mut ours.history);
+        let p = plan(&ours, &theirs);
+        assert_eq!(p.rows.iter().map(|r| r.case).collect::<Vec<_>>(), [Case::SourceNewer, Case::New]);
+        assert!(p.rows.iter().all(|r| !r.by_default && !r.followed() && r.warning().is_some()), "{p:?}");
+    }
+    // Neither side has revisions: not proposed by the date of the file.
+    let mut undated = side(vec![item("symbol", "K", "i", "h1")], vec![]);
+    ours.times.insert(("symbol".into(), "K".into()), T1.into());
+    undated.times.insert(("symbol".into(), "K".into()), T2.into());
+    let p = plan(&ours, &undated);
+    assert_eq!((p.rows[0].case, p.rows[0].proposed), (Case::NoHistory, Some("project")));
+
+    // Through the tool: a damaged line in the folder's history.
+    let (p, prj) = pair("gaps");
+    let c_dir = p.copy.parent().unwrap().to_path_buf();
+    commit(&p.fs, &p.copy, &prj, &named(&prj, "X 1"), &mut writer(&p.rec, || 1_000));
+    let segment = p.original.parent().unwrap().join(history::DIR).join("0").join("2026-12-01-cccc0000-s.jsonl");
+    p.fs.create_dir_all(segment.parent().unwrap()).unwrap();
+    p.fs.write(&segment, b"{ damaged\n").unwrap();
+    let (answer, after) = sync_and_save(&p.fs, &p.original, &prj, &c_dir, &[], &mut writer(&p.rec, || 2_000));
+    assert!(answer["taken"] == 0 && after == prj, "{answer}");
+    assert_eq!(answer["notes"].as_array().unwrap().len(), 2, "the item and why: {answer}");
+}
+
+#[test]
+fn a_state_not_in_the_projects_history_is_replaced_only_when_named() {
+    // Changed back by hand to a state the source has had: its last revision is another one.
+    let ours = side(vec![item("symbol", "K", "i", "h0")], vec![("i", vec![rev("bbbb0000", 1, T1, Some("h9"), &["h0"])])]);
+    let theirs = side(vec![item("symbol", "K", "i", "h1")], vec![("i", vec![rev("aaaa0000", 1, T2, Some("h1"), &["h0"])])]);
+    let p = plan(&ours, &theirs);
+    assert!(p.rows[0].case == Case::SourceNewer && !p.rows[0].by_default && !p.rows[0].followed() && p.rows[0].warning().is_some(), "{p:?}");
+    // Without any revision there is nothing to go by: the items a project started with are taken as before.
+    let p = plan(&side(ours.items.clone(), vec![]), &theirs);
+    assert!(p.rows[0].by_default && p.rows[0].uncertain.is_none(), "{p:?}");
+}
+
+#[test]
 fn a_diverged_take_names_both_previous_hashes() {
     let (p, prj) = pair("diverged");
     let c_dir = p.copy.parent().unwrap().to_path_buf();
@@ -482,6 +579,17 @@ fn the_diff_lists_changed_added_and_removed_fields_by_their_paths() {
 }
 
 #[test]
+fn a_changed_drawing_of_a_macro_is_one_field_of_its_diff() {
+    let m: Macro = serde_json::from_value(json!({"name": "M", "clip": {"texts": [{"id": 1, "text": "a"}]}, "parameters": [{"name": "power"}], "variants": [{"name": "B"}]})).unwrap();
+    assert!(macro_diff(&m, &m).is_empty());
+    let mut n = m.clone();
+    n.clip.texts[0].text = "b".into();
+    n.description = "Newer".into();
+    let paths: Vec<String> = macro_diff(&m, &n).into_iter().map(|f| f.path).collect();
+    assert_eq!(paths, ["clip", "description"]);
+}
+
+#[test]
 fn a_newer_item_of_the_master_is_offered_with_its_diff_and_a_new_one_with_every_field() {
     let (p, prj) = pair("diff");
     let c_dir = p.copy.parent().unwrap().to_path_buf();
@@ -503,6 +611,29 @@ fn a_newer_item_of_the_master_is_offered_with_its_diff_and_a_new_one_with_every_
     assert!(fields.iter().any(|f| f.path == "key" && f.after == Some(json!("user:y"))) && fields.iter().all(|f| f.before.is_none()), "{fields:?}");
     // The plan and its diff change nothing.
     assert_eq!(load(&p.fs, &p.original), prj);
+}
+
+#[test]
+fn a_macro_with_parameters_opens_from_its_folder_and_a_new_and_a_newer_one_are_taken() {
+    let (p, prj) = pair("macros");
+    let class = |text: &str| -> Macro { serde_json::from_value(json!({"name": "Socket", "description": text, "parameters": [{"name": "outlets"}]})).unwrap() };
+    let with = |prj: &Project, text: &str| {
+        let mut prj = prj.clone();
+        crate::macros::keep(&mut prj, &class(text));
+        prj
+    };
+    let (mut w, mut wc) = (writer(&p.rec, || 1_000), writer(&p.rec, || 2_000));
+    let first = with(&prj, "one");
+    commit(&p.fs, &p.copy, &prj, &first, &mut wc);
+    assert_eq!(load(&p.fs, &p.copy).component_classes, first.component_classes);
+    let (answer, taken) = sync_and_save(&p.fs, &p.original, &prj, &p.copy, &[], &mut w);
+    assert_eq!(row(&answer, "Socket").unwrap()["case"], "new", "{answer}");
+    assert_eq!(taken.component_classes, first.component_classes);
+    let copy = load(&p.fs, &p.copy);
+    commit(&p.fs, &p.copy, &copy, &with(&copy, "two"), &mut wc);
+    let (answer, taken) = sync_and_save(&p.fs, &p.original, &taken, &p.copy, &[], &mut w);
+    assert_eq!(row(&answer, "Socket").unwrap()["case"], "source_newer", "{answer}");
+    assert_eq!(taken.component_classes[0].description, "two");
 }
 
 #[test]
@@ -744,4 +875,24 @@ fn a_source_without_items_of_the_standard_is_named() {
     let (p, prj) = pair("standard-none");
     let e = sides(&*p.fs, &prj, p.original.parent(), p.copy.parent().unwrap(), "acme").unwrap_err();
     assert!(e.contains("acme"), "{e}");
+}
+
+#[test]
+fn a_symbol_retired_in_the_master_is_retired_in_the_project_that_places_it() {
+    let (p, prj) = pair("retired");
+    let c_dir = p.copy.parent().unwrap().to_path_buf();
+    let mut wo = writer(&p.rec, || 2_000);
+    let mut placed = prj.clone();
+    let id = placed.new_id();
+    placed.pages[0].symbols.push(crate::model::SymbolInst { id, sym: "user:x".into(), tag: "-A99".into(), ..Default::default() });
+    commit(&p.fs, &p.original, &prj, &placed, &mut wo);
+    let placed = load(&p.fs, &p.original);
+    let mut master = prj.clone();
+    master.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().retired = true;
+    commit(&p.fs, &p.copy, &prj, &master, &mut writer(&p.rec, || 1_000));
+    let (_, taken) = sync_and_save(&p.fs, &p.original, &placed, &c_dir, &[], &mut wo);
+    assert_eq!(crate::symlib::retired_keys(&taken), ["user:x"].into());
+    assert_eq!(taken.pages, placed.pages, "what is placed stays");
+    let saved = load(&p.fs, &p.original);
+    assert!(saved.symbol("user:x").is_some() && crate::symlib::retired_keys(&saved).contains("user:x"));
 }

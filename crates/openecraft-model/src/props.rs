@@ -31,30 +31,26 @@ pub fn text(prj: &Project, page_i: usize, s: &SymbolInst, pp: &PlacedProp) -> St
     let _page = properties::seen_from(prj, page_i);
     let raw = properties::get(prj, &obj, &pp.key);
     let v = format_value(d, &raw, &pp.value);
-    if v.is_empty() {
+    // A part can have a text in another language alone.
+    if v.is_empty() && !d.is_part_text() {
         return v;
     }
-    let neutral = pp.format.languages == PropLanguages::Neutral;
-    let name = (pp.name && !neutral).then(|| d.title_of(&pp.key));
+    let langs = &prj.languages;
+    let name = pp.name.then(|| d.title_of(&pp.key));
     let with_name = |t: String| match &name {
+        // Beside a text in the display languages the name is in the language of each.
+        Some(_) if !langs.display.is_empty() => format!("{}: {t}", d.title_of(&pp.key)),
         Some(n) => format!("{n}: {t}"),
         None => t,
     };
-    let langs = &prj.languages;
     match &pp.format.languages {
-        PropLanguages::Source => with_name(v),
         PropLanguages::Neutral => v,
-        PropLanguages::One(code) => with_name(langs.translate(&v, code)),
-        PropLanguages::Stacked | PropLanguages::SideBySide => {
-            let mut shown: Vec<String> = Vec::new();
-            for l in langs.all() {
-                let t = with_name(langs.translate(&v, &l));
-                if !shown.contains(&t) {
-                    shown.push(t);
-                }
-            }
-            shown.join(if pp.format.languages == PropLanguages::Stacked { "\n" } else { " / " })
-        }
+        PropLanguages::Source if !d.is_project_text() => with_name(v),
+        which if d.is_part_text() => langs.compose(which, &|_| match format_value(d, &properties::get(prj, &obj, &pp.key), &pp.value) {
+            t if t.is_empty() => t,
+            t => with_name(t),
+        }),
+        which => langs.compose(which, &|l| with_name(langs.translate(&v, l))),
     }
 }
 
@@ -117,6 +113,11 @@ pub fn symbol_property_text(prj: &Project, page_i: usize, symbol: &SymbolInst, k
     symbol_property_shown(prj, page_i, symbol, key).text
 }
 
+/// The value `text` of the property `key` as the pages show it: a project text in the display languages.
+pub fn in_languages(prj: &Project, key: &str, text: String) -> String {
+    if properties::valid_key(prj, key).is_some_and(|d| d.is_project_text()) { prj.languages.shown(&text) } else { text }
+}
+
 /// [`symbol_property_text`] with its parts and where their links lead.
 pub fn symbol_property_shown(prj: &Project, page_i: usize, symbol: &SymbolInst, key: &str) -> parts::Shown {
     use properties::ObjectClass::{Cable, Page, Project};
@@ -128,7 +129,11 @@ pub fn symbol_property_shown(prj: &Project, page_i: usize, symbol: &SymbolInst, 
         None => Some(properties::Object::Function(symbol.id)),
     };
     let Some(object) = object else { return parts::Shown::default() };
-    let text = properties::display(prj, &object, key);
+    let text = if properties::valid_key(prj, key).is_some_and(|d| d.is_part_text()) {
+        prj.languages.compose(&PropLanguages::Source, &|_| properties::display(prj, &object, key))
+    } else {
+        in_languages(prj, key, properties::display(prj, &object, key))
+    };
     let parts = parts::of(prj, &object, key, &text);
     let targets = parts.as_ref().map(|r| parts::targets(prj, r)).unwrap_or_default();
     parts::Shown { text, parts, targets }
@@ -359,9 +364,11 @@ fn placed(e: &PlacedProp, r: P) -> PlacedProp {
 }
 
 /// Places a scheme again at a symbol that uses it ([`apply_scheme`]), keeping the texts changed
-/// at the symbol (`local`): they take the place of the scheme's entries of their key.
+/// at the symbol (`local`): they take the place of the scheme's entries of their key. With one of them all texts of its key
+/// stay and are marked, so that none is lost.
 pub fn place_again(symbols: &Symbols, s: &mut SymbolInst, scheme: &Scheme, id: &str) {
-    let local: Vec<PlacedProp> = s.props.iter().filter(|pp| pp.local).cloned().collect();
+    let kept = |pp: &&PlacedProp| s.props.iter().any(|q| q.local && q.key == pp.key);
+    let local: Vec<PlacedProp> = s.props.iter().filter(kept).map(|pp| PlacedProp { local: true, ..pp.clone() }).collect();
     apply_scheme(symbols, s, scheme, id);
     let mut props: Vec<PlacedProp> = Vec::new();
     for pp in std::mem::take(&mut s.props) {
