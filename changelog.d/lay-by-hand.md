@@ -17,3 +17,7 @@
 - **On from a point on the door:** the next click in the cabinet sets the next control point there. A control point on the door has no ray out of the door any more, which caught that click.
 - **Commands:** `lay_route` takes `auto` at a point and `auto_end`, for stretches the automatic routing lays between the points, and the answers show them.
 - **Routes laid by hand stay when another one is laid:** the new one gives way to those there. It could push one laid before aside, as they were laid in the order of their kind, thickness, length and name.
+- **Control points kept beside another route:** a route that follows another one between two places keeps all of its own control points before and after them, the slots of the cable ducts at its ends too. Some of them could be lost without a word.
+- **Side by side on a slant:** several routes that follow one led aslant on the door lie beside each other. They all took the same place beside it.
+- **Warning of a tighter bend:** a cable laid by hand is only told to be laid tighter than its bend radius where it is, and with the radius it has there. The warning named the tightest one tried on the way to it.
+- **On a mounting plate placed in the cabinet:** a control point outside the cable ducts lies on the plate. The route ran inside it.

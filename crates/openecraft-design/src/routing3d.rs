@@ -2270,7 +2270,10 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
         if let Some(h) = hand.or_else(|| hands.get(&job.key).filter(|_| !item.missed.is_empty())) {
             item.missed.sort_unstable();
             item.missed.dedup();
-            let mut told: Vec<String> = tighter_bends.map(|r| manual::tighter_message(job.kind, &job.label, r, radius)).into_iter().collect();
+            // One laid by hand has at each corner as much of its bend radius as there is room for, however tight it was searched.
+            let laid = || ways.iter().flat_map(|w| &w.3).copied().filter(|r| *r > 0.0 && *r < radius - 0.05).reduce(f32::min);
+            let tighter = tighter_bends.and_then(|r| if hand.is_some() { laid() } else { Some(r) });
+            let mut told: Vec<String> = tighter.map(|r| manual::tighter_message(job.kind, &job.label, r, radius)).into_iter().collect();
             told.extend(item.missed.iter().map(|&n| manual::missed_message(job.kind, &job.label, n)));
             told.extend(item.automatic.iter().map(|&n| manual::automatic_message(job.kind, &job.label, n, h.points.len())));
             told.extend(detours.iter().map(|&n| manual::detour_message(job.kind, &job.label, n, h.points.len(), radius)));

@@ -494,6 +494,35 @@ fn a_cable_too_stiff_for_its_room_is_laid_tighter_and_told() {
     assert!(it.routed() && told(&an) && it.radii.iter().any(|r| *r < it.bend_radius), "{:?}", it.radii);
 }
 
+/// Searched with a tighter bend, a cable laid by hand has its whole bend radius again where there is room for it.
+#[test]
+fn a_cable_laid_with_its_whole_bend_radius_is_not_told_to_be_tighter() {
+    let mut prj = demo_project();
+    let e = &mut prj.layout.enclosures[0];
+    (e.width, e.height, e.depth) = (800.0, 700.0, 400.0);
+    let rail = e.items.iter().rposition(|i| i.kind == panel::ItemKind::Rail).unwrap();
+    let ducts: Vec<usize> = (0..e.items.len()).filter(|&i| e.items[i].kind == panel::ItemKind::Duct && e.items[i].face == Face::Plate).collect();
+    let strip = e.items.iter().position(|i| i.tag == "-X1").unwrap();
+    let gland = e.items.iter().position(|i| i.kind == panel::ItemKind::Accessory && i.face == Face::Bottom).unwrap();
+    for (n, x, y, w, h) in [(ducts[0], 300.0, 350.0, 280.0, 30.0), (ducts[2], 255.0, 250.0, 45.0, 275.0), (ducts[1], 25.0, 524.0, 560.0, 70.0), (rail, 330.0, 290.0, 250.0, 35.0)] {
+        (e.items[n].x, e.items[n].y, e.items[n].w, e.items[n].h) = (x, y, w, h);
+    }
+    ducts.iter().for_each(|&n| e.items[n].d = 83.0);
+    (e.items[strip].x, e.items[strip].y) = (500.0, 283.2);
+    (e.items[gland].face, e.items[gland].x, e.items[gland].y) = (Face::Left, 135.0, 600.0);
+    let keep = [ducts[0], ducts[1], ducts[2], rail, strip, gland];
+    e.items = e.items.iter().enumerate().filter(|(n, _)| keep.contains(n)).map(|(_, i)| i.clone()).collect();
+    let at = |x: f32, y: f32| ControlPoint { enclosure: prj.layout.enclosures[0].id, at: [x, y, 33.0], on: Some(Surface::Face(Face::Plate)), slant: true, ..Default::default() };
+    let (sheath, points) = (at(400.0, 365.0), vec![at(280.0, 365.0), at(280.0, 556.0), at(60.0, 556.0)]);
+    let an = Analysis::build(&prj);
+    manual::strip(&mut prj, &an.routing, "-W1", 0, Some(sheath)).unwrap();
+    prj.edit_control("-W1", |c| (c.points, c.slant_end) = (points, true));
+    let an = Analysis::build(&prj);
+    let it = an.routing.item("-W1").unwrap();
+    assert!(it.routed() && it.radii.iter().all(|r| *r == 0.0 || *r > it.bend_radius - 0.1), "{:?}", it.radii);
+    assert_eq!(it.control_error, None);
+}
+
 #[test]
 fn a_point_close_beside_a_connection_leads_no_wire_across_the_cabinet() {
     let mut prj = demo_project();

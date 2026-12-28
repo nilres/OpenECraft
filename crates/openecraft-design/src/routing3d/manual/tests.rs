@@ -95,6 +95,18 @@ fn a_point_lies_in_front_of_what_is_there() {
 }
 
 #[test]
+fn a_point_lies_on_the_mounting_plate_placed_there() {
+    let mut prj = cabinet();
+    let id = prj.new_id();
+    prj.layout.enclosures[0].items.push(PanelItem { id, kind: ItemKind::MountingPlate, face: Face::Plate, x: 100.0, y: 450.0, w: 300.0, h: 100.0, d: 2.5, ..Default::default() });
+    let e = &prj.layout.enclosures[0];
+    let depth = |x: f32, y: f32| rest_depth(e, Face::Plate, x, y, 2.0, 5.0);
+    assert_eq!([depth(300.0, 500.0), depth(300.0, 600.0)], [2.5 + 3.0, 3.0]);
+    // Half of the route lies on it at its edge.
+    assert_eq!(depth(401.0, 500.0), 2.5 + 3.0);
+}
+
+#[test]
 fn a_point_clicked_in_a_duct_lies_in_its_middle() {
     let prj = cabinet();
     let floor = shown_at(&prj, &point_in(&prj, [200.0, 320.0, 0.0]), 2.0).unwrap();
@@ -522,4 +534,33 @@ fn the_ways_no_point_or_route_leads_are_open() {
     // Left open where it follows on to its end, or from its beginning.
     assert_eq!(open(&Hand { points: vec![point(true, from)], leader: leader.clone(), auto_end: true, ..Default::default() }), [true, false]);
     assert_eq!(open(&Hand { points: vec![point(true, to)], leader, auto_end: true, ..Default::default() }), [false, true]);
+}
+
+/// Two stretches beside other routes among four points of its own: the one a stretch runs past is gone.
+#[test]
+fn own_points_stay_before_between_and_after_the_stretches_beside_others() {
+    let at = |x: f32, joint: Option<Joint>| (ControlPoint { joint, ..point(x, false) }, [x, 0.0, 0.0]);
+    let own = [at(100.0, None), at(300.0, None), at(500.0, None), at(900.0, None)];
+    let joints = [at(200.0, Some(Joint::From)), at(400.0, Some(Joint::To)), at(600.0, Some(Joint::From)), at(800.0, Some(Joint::To))];
+    let order = |own: &[(ControlPoint, V3)], joints: &[(ControlPoint, V3)]| in_one_way([[0.0; 3], [1000.0, 0.0, 0.0]], own, joints).iter().map(|p| p.at[0]).collect::<Vec<_>>();
+    assert_eq!(order(&own, &joints), [100.0, 200.0, 400.0, 500.0, 600.0, 800.0, 900.0]);
+    // From a place on, and up to one.
+    assert_eq!(order(&own, &joints[..1]), [100.0, 200.0]);
+    assert_eq!(order(&own, &joints[1..2]), [400.0, 500.0, 900.0]);
+    // At the same place it stays.
+    assert_eq!(order(&[at(200.0, None), at(400.0, None)], &joints[..2]), [200.0, 200.0, 400.0, 400.0]);
+}
+
+#[test]
+fn a_lane_beside_a_slanted_one_on_the_door_is_taken_too() {
+    let (from, to) = ([0.0, 0.0, 0.0], [300.0, 150.0, 0.0]);
+    let side = norm([-150.0, 300.0, 0.0]);
+    let beside = |by: f32| [add(from, scale(side, by)), add(to, scale(side, by))];
+    let lanes = Lanes(vec![(0, vec![from, to], 1.5, 0.0)]);
+    for by in [0.0, 2.0, -3.5] {
+        assert!(!lanes.clear(0, &beside(by), 1.5, 0.0), "{by}");
+    }
+    assert!(lanes.clear(0, &beside(4.0), 1.5, 0.0) && lanes.clear(0, &beside(-4.0), 1.5, 0.0));
+    // One that only crosses it.
+    assert!(lanes.clear(0, &[[0.0, 150.0, 0.0], [300.0, 0.0, 0.0]], 1.5, 0.0));
 }
