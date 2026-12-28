@@ -422,9 +422,10 @@ fn a_wire_follows_another_one_between_two_places_only() {
     manual::join(&mut prj, &an.routing, FIRST, Joint::From, Some(from), 0).unwrap();
     let to = plate(&prj, 300.0, 470.0);
     manual::join(&mut prj, &an.routing, FIRST, Joint::To, Some(to), 0).unwrap();
+    assert!(manual::control(&prj.layout, FIRST).unwrap().auto_end);
     let an = Analysis::build(&prj);
     // A point of its own after it leaves the other one.
-    let own = plate(&prj, 340.0, 540.0);
+    let own = plate(&prj, 250.0, 560.0);
     assert_eq!(manual::insert(&mut prj, &an.routing, FIRST, 2, own), Ok(2));
     let an = openecraft_analysis::checked_analysis(&prj);
     let (it, lead) = (an.routing.item(FIRST).unwrap(), an.routing.item(LEAD).unwrap());
@@ -769,6 +770,94 @@ fn a_route_laid_by_hand_stays_where_it_is_when_another_one_is_laid() {
         };
         let was = lay(first);
         assert_eq!(lay(second), was, "{first} beside {second}");
+    }
+}
+
+fn led_through(prj: &mut Project, key: &str, places: &[(f32, f32)]) {
+    let an = Analysis::build(prj);
+    let points = places.iter().map(|(x, y)| ControlPoint { auto: true, ..plate(prj, *x, *y) }).collect();
+    manual::lay(prj, &an.routing, key, points, false).unwrap();
+    prj.edit_control(key, |c| c.auto_end = true);
+}
+
+/// Another way of a route laid by hand leaves those laid after it where they lie, also once the project was closed.
+#[test]
+fn a_route_laid_by_hand_stays_where_it_is_when_an_older_one_changes() {
+    let mut prj = demo_project();
+    let keys = [LEAD, FIRST, SECOND, "-Q1:2|-K1:1"];
+    for key in keys {
+        led_through(&mut prj, key, &[(530.0, 600.0), (530.0, 150.0)]);
+    }
+    let lie = |prj: &Project| {
+        let an = Analysis::build(prj);
+        keys.map(|key| an.routing.item(key).unwrap().points.clone())
+    };
+    let was = lie(&prj);
+    led_through(&mut prj, LEAD, &[(570.0, 600.0), (530.0, 150.0)]);
+    let now = lie(&prj);
+    assert!(now[0] != was[0] && now[1..] == was[1..], "{was:?} {now:?}");
+    prj.layout = serde_json::from_str(&serde_json::to_string(&prj.layout).unwrap()).unwrap();
+    assert_eq!(lie(&prj), now);
+}
+
+/// A device moved takes the ends of the wires at it along; the rest of their ways stays.
+#[test]
+fn only_the_ends_of_wires_laid_by_hand_go_along_with_a_device() {
+    let mut prj = demo_project();
+    let keys = [LEAD, FIRST, SECOND];
+    for key in keys {
+        led_through(&mut prj, key, &[(530.0, 600.0), (530.0, 150.0)]);
+    }
+    let an = Analysis::build(&prj);
+    let before = manual::Before::of(&prj, 0).unwrap();
+    prj.layout.enclosures[0].items.iter_mut().find(|i| i.tag == "-X1").unwrap().x += 20.0;
+    manual::go_along(&mut prj, &an.routing, &before);
+    let now = Analysis::build(&prj);
+    for key in keys {
+        let (was, it) = (an.routing.item(key).unwrap(), now.routing.item(key).unwrap());
+        let ends = [was, it].map(|i| i.points[i.points.len() - 1]);
+        assert!((ends[1][0] - ends[0][0] - 20.0).abs() < 0.1, "{key}: {:?}", it.points);
+        let moved: Vec<&V3> = was.points.iter().filter(|q| dist(**q, ends[0]) > 150.0 && !passes(it, **q)).collect();
+        assert!(moved.is_empty(), "{key}: {moved:?} {:?}", it.points);
+    }
+}
+
+/// Several wires through one place on the floor of a cable duct share it and stay in the duct.
+#[test]
+fn wires_through_the_same_place_in_a_duct_stay_in_it() {
+    let length = |keys: &[&str]| {
+        let mut prj = demo_project();
+        for key in keys {
+            led_through(&mut prj, key, &[(530.0, 385.0)]);
+        }
+        let an = Analysis::build(&prj);
+        let it = an.routing.item(keys[keys.len() - 1]).unwrap();
+        assert!(it.control_error.is_none(), "{:?}", it.control_error);
+        it.points.windows(2).map(|s| dist(s[0], s[1])).sum::<f32>()
+    };
+    let key = "-S4:14|-A1:I0.1";
+    let (alone, second) = (length(&[key]), length(&["-Q1:21|-K1:14", key]));
+    assert!((second - alone).abs() < 10.0, "{alone} {second}");
+}
+
+/// Wires through the same two places run beside each other between the cable ducts, also where they begin that stretch in one.
+#[test]
+fn wires_through_the_same_places_do_not_share_the_room_between_the_ducts() {
+    let mut prj = demo_project();
+    let keys = ["-K1:2|-X1:1", "-K1:4|-X1:2", "-K1:6|-X1:3"];
+    for key in keys {
+        led_through(&mut prj, key, &[(275.0, 500.0), (275.0, 270.0)]);
+    }
+    let an = Analysis::build(&prj);
+    // Where each crosses the middle between the two ducts.
+    let middle = panel::face_point(&prj.layout.enclosures[0], Face::Plate, [275.0, 385.0, 0.0])[1];
+    let across: Vec<V3> = keys.iter().map(|key| {
+        let it = an.routing.item(key).unwrap();
+        let s = it.points.windows(2).find(|s| (s[0][1] - middle) * (s[1][1] - middle) <= 0.0 && (s[0][0] - 300.0).abs() < 60.0).unwrap();
+        add(s[0], scale(sub(s[1], s[0]), (middle - s[0][1]) / (s[1][1] - s[0][1])))
+    }).collect();
+    for (n, a) in across.iter().enumerate() {
+        assert!(across[..n].iter().all(|b| dist(*a, *b) > 2.9), "{across:?}");
     }
 }
 

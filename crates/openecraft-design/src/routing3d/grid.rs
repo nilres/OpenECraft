@@ -2787,14 +2787,19 @@ impl Space {
         let at = |t: f32| add(a, scale(sub(b, a), t));
         let side = 3 - d.axis - d.depth;
         let in_other = |q: V3| self.ducts.iter().enumerate().any(|(j, o)| j != i && (0..3).all(|k| q[k] >= o.lo[k] - 1.0 && q[k] <= o.hi[k] + 1.0));
+        let within = |q: V3, floor: f32| d.height(q) >= floor + half - TOLERANCE && d.height(q) <= d.top - half + TOLERANCE;
         let Some((u0, u1)) = segment_in_box(a, b, (d.lo.map(|v| v - 1e-3), d.hi.map(|v| v + 1e-3))) else {
+            // Away from it, out of a slot in whose mouth it begins or ends.
+            let mouth = |q: V3| {
+                let on_wall = (q[side] - d.lo[side]).abs().min((q[side] - d.hi[side]).abs()) < 0.01;
+                on_wall && q[d.axis] >= d.lo[d.axis] && q[d.axis] <= d.hi[d.axis] && within(q, d.rim) && dir[side].abs() >= 0.25
+            };
             // Past it: only where the route comes up to its ends, or in another duct.
-            return [o0, o1].iter().all(|t| self.near_point(at(*t), req) || in_other(at(*t)));
+            return mouth(a) || mouth(b) || [o0, o1].iter().all(|t| self.near_point(at(*t), req) || in_other(at(*t)));
         };
         if req.kind != RouteKind::Wire && 2.0 * half > (d.hi[side] - d.lo[side]).min(d.top - d.base) {
             return false;
         }
-        let within = |q: V3, floor: f32| d.height(q) >= floor + half - TOLERANCE && d.height(q) <= d.top - half + TOLERANCE;
         [u0, u1].iter().all(|&t| {
             let q = at(t);
             let in_wall = (q[side] - d.lo[side]).min(d.hi[side] - q[side]) < 0.5;

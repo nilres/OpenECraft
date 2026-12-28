@@ -8,7 +8,7 @@
 //! once and keep their places round its corners.
 
 use super::{Class, RoutedItem};
-use crate::parts::vec3::{add, cross, dist, dot, fillet_each, norm, segment_in_box, segments_closest, sub, V3};
+use crate::parts::vec3::{add, cross, dist, dot, fillet_each, length, norm, segment_in_box, segments_closest, sub, V3};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::f32::consts::{FRAC_PI_2, FRAC_PI_4};
 
@@ -448,12 +448,14 @@ type Laid = (Vec<V3>, Vec<f32>, Vec<Option<Passage>>);
 /// The ways with their runs moved onto their lanes (`moves`, by way and stretch), over
 /// the walls of the channels and over one another there.
 fn on_lanes(ways: &[Way], moves: &HashMap<(usize, usize), V3>, channels: &[Channel]) -> Vec<(Vec<V3>, Vec<f32>)> {
+    let mut apart = held_apart(ways, channels);
     let mut laid: Vec<Laid> = ways
         .iter()
         .enumerate()
         .map(|(i, way)| {
             if way.held {
-                return (way.points.to_vec(), way.radii.to_vec(), vec![None; way.points.len()]);
+                let (points, radii) = apart.remove(&i).unwrap_or_else(|| (way.points.to_vec(), way.radii.to_vec()));
+                return (points.clone(), radii, vec![None; points.len()]);
             }
             let offsets: Vec<V3> = (0..way.points.len().saturating_sub(1)).map(|j| moves.get(&(i, j)).copied().unwrap_or([0.0; 3])).collect();
             // (The stretches on a lane of a bundle of ways tied together.)
@@ -486,6 +488,125 @@ fn on_lanes(ways: &[Way], moves: &HashMap<(usize, usize), V3>, channels: &[Chann
             (points, radii)
         })
         .collect()
+}
+
+/// How much (mm) of the segment from `a` to `b` of a way `half` as thick runs inside the stretches `lain`.
+fn run_inside(a: V3, b: V3, half: f32, lain: &[(V3, V3, f32)]) -> f32 {
+    const EVERY: f32 = 3.0;
+    let near: Vec<&(V3, V3, f32)> = lain.iter().filter(|t| super::grid::segment_gap(a, b, t.0, t.1).0 < half + t.2 - 0.1).collect();
+    if near.is_empty() {
+        return 0.0;
+    }
+    let n = (dist(a, b) / EVERY).ceil().max(1.0) as usize;
+    let at = |k: usize| add(a, scale(sub(b, a), (k as f32 + 0.5) / n as f32));
+    (0..n).filter(|k| near.iter().any(|t| super::grid::segment_gap(at(*k), at(*k), t.0, t.1).0 < half + t.2 - 0.1)).count() as f32 * dist(a, b) / n as f32
+}
+
+/// The ways laid as they are ([`Way::held`]) that run inside others of them in one of the `channels`, where the routing
+/// lets them share their place: there each lies on the nearest lane free beside those before it, its ends where they are.
+fn held_apart(ways: &[Way], channels: &[Channel]) -> HashMap<usize, (Vec<V3>, Vec<f32>)> {
+    let mut out = HashMap::new();
+    let mut lain: Vec<(V3, V3, f32)> = Vec::new();
+    for (i, w) in ways.iter().enumerate().filter(|(_, w)| w.held && w.points.len() > 1) {
+        let apart = beside_held(w, &lain, channels);
+        let points = apart.as_ref().map_or(w.points, |a| &a.0);
+        lain.extend(points.windows(2).map(|s| (s[0], s[1], w.diameter / 2.0)));
+        out.extend(apart.map(|a| (i, a)));
+    }
+    out
+}
+
+/// One of [`held_apart`], `lain`: the stretches of those before it. `None`: it stays as it is.
+fn beside_held(w: &Way, lain: &[(V3, V3, f32)], channels: &[Channel]) -> Option<(Vec<V3>, Vec<f32>)> {
+    // Lanes to a side and up or down at most, and how many of them are weighed against those of the next stretch.
+    const ASIDE: i32 = 4;
+    const ROWS: i32 = 2;
+    const WEIGHED: usize = 12;
+    let (p, half, n) = (w.points, w.diameter / 2.0, w.points.len() - 1);
+    let channel = |j: usize| channels.iter().find(|c| inside(c, scale(add(p[j], p[j + 1]), 0.5)));
+    if !(0..n).any(|j| channel(j).is_some() && run_inside(p[j], p[j + 1], half, lain) > 0.0) {
+        return None;
+    }
+    let along = |j: usize| norm(sub(p[j + 1], p[j]));
+    let one_way = |j: usize| dot(along(j - 1), along(j)).abs() > 0.97;
+    // Where the lanes `a` and `b` of the stretches before and after the corner `j` meet, and how far they miss each other.
+    let corner = |j: usize, a: V3, b: V3| -> (V3, f32) {
+        let (d, e) = (along(j - 1), along(j));
+        if one_way(j) {
+            return (add(p[j], scale(add(a, b), 0.5)), 4.0 * dist(a, b));
+        }
+        let (v, c) = (sub(a, b), dot(d, e));
+        let (t, s) = ((c * dot(e, v) - dot(d, v)) / (1.0 - c * c), (dot(e, v) - c * dot(d, v)) / (1.0 - c * c));
+        let (q, r) = (add(a, scale(d, t)), add(b, scale(e, s)));
+        (add(p[j], scale(add(q, r), 0.5)), 3.0 * dist(q, r))
+    };
+    // The lanes of each stretch: how far aside, and what they cost.
+    let lanes: Vec<Vec<(V3, f32)>> = (0..n)
+        .map(|j| {
+            let stays = vec![([0.0; 3], 10.0 * run_inside(p[j], p[j + 1], half, lain))];
+            let Some(c) = channel(j).filter(|_| dist(p[j], p[j + 1]) > 1e-3) else { return stays };
+            let d = along(j);
+            let up = if dot(d, c.floor).abs() < 0.7 { c.floor } else { unit((0..3).max_by(|a, b| (c.inside.1[*a] - c.inside.0[*a]).total_cmp(&(c.inside.1[*b] - c.inside.0[*b]))).unwrap_or(0)) };
+            let up = norm(sub(up, scale(d, dot(up, d))));
+            let side = cross(d, up);
+            let gap = half + lain.iter().filter(|t| super::grid::segment_gap(p[j], p[j + 1], t.0, t.1).0 < 4.0 * half + t.2).map(|t| t.2).fold(half, f32::max) + 0.3;
+            let fits = |q: V3, to: V3| (0..3).all(|k| (q[k] + to[k] >= (c.inside.0[k] + half).min(q[k])) && (q[k] + to[k] <= (c.inside.1[k] - half).max(q[k])));
+            let mut all: Vec<(V3, f32)> = (-ASIDE..=ASIDE)
+                .flat_map(|x| (-ROWS..=ROWS).map(move |y| (x as f32 * gap, y as f32 * gap)))
+                .map(|(x, y)| (add(scale(side, x), scale(up, y)), x.abs() + 1.5 * y.abs()))
+                .filter(|(to, _)| fits(p[j], *to) && fits(p[j + 1], *to))
+                .map(|(to, far)| (to, far + 10.0 * run_inside(add(p[j], to), add(p[j + 1], to), half, lain)))
+                .collect();
+            all.sort_by(|a, b| a.1.total_cmp(&b.1));
+            all.truncate(WEIGHED);
+            if all.is_empty() { stays } else { all }
+        })
+        .collect();
+    // The cheapest lanes one after the other: how they meet, and that none runs into the others at the corner.
+    let reach = 12.0 * half;
+    let mut steps: Vec<Vec<(f32, usize)>> = vec![lanes[0].iter().map(|l| (l.1, 0)).collect()];
+    for j in 1..n {
+        let short = |q: V3, to: V3| add(q, scale(norm(sub(to, q)), reach.min(dist(q, to))));
+        let step = |b: &(V3, f32)| {
+            let from = lanes[j - 1].iter().zip(&steps[j - 1]).enumerate().map(|(k, (a, before))| {
+                let (q, missed) = corner(j, a.0, b.0);
+                let meets = run_inside(q, short(q, add(p[j - 1], a.0)), half, lain) + run_inside(q, short(q, add(p[j + 1], b.0)), half, lain);
+                (before.0 + b.1 + missed + 10.0 * meets, k)
+            });
+            from.min_by(|a, b| a.0.total_cmp(&b.0)).unwrap_or_default()
+        };
+        let next = lanes[j].iter().map(step).collect();
+        steps.push(next);
+    }
+    let mut k = (0..lanes[n - 1].len()).min_by(|a, b| steps[n - 1][*a].0.total_cmp(&steps[n - 1][*b].0))?;
+    let mut to = vec![[0.0; 3]; n];
+    for j in (0..n).rev() {
+        to[j] = lanes[j][k].0;
+        k = steps[j][k].1;
+    }
+    if to.iter().all(|t| *t == [0.0; 3]) {
+        return None;
+    }
+    // Its ends stay: from them, and from lane to lane on one way, it comes over on a slanting piece.
+    let bend = w.radii.iter().copied().fold(0.0, f32::max);
+    let radius = |j: usize| w.radii.get(j).copied().unwrap_or(0.0);
+    let onto = |j: usize, aside: f32| (LANE_CHANGE * aside).min(dist(p[j], p[j + 1]) / 2.0);
+    let mut laid: Vec<(V3, f32)> = vec![(p[0], radius(0))];
+    if to[0] != [0.0; 3] {
+        laid.push((add(add(p[0], to[0]), scale(along(0), onto(0, length(to[0])))), bend));
+    }
+    for j in 1..n {
+        if one_way(j) && to[j - 1] != to[j] {
+            laid.extend([(add(p[j], to[j - 1]), bend), (add(add(p[j], to[j]), scale(along(j), onto(j, dist(to[j - 1], to[j])))), bend)]);
+        } else {
+            laid.push((corner(j, to[j - 1], to[j]).0, radius(j)));
+        }
+    }
+    if to[n - 1] != [0.0; 3] {
+        laid.push((sub(add(p[n], to[n - 1]), scale(along(n - 1), onto(n - 1, length(to[n - 1])))), bend));
+    }
+    laid.push((p[n], radius(n)));
+    Some(laid.into_iter().unzip())
 }
 
 /// Across each line of the grid the directions of the bundles (`chains`) on it, turned

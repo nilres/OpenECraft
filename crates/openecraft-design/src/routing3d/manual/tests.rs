@@ -438,6 +438,17 @@ fn a_way_beside_a_duct_runs_outside_of_it() {
     assert_eq!([561.0, 592.7, 624.0].map(outside), [0.0; 3]);
 }
 
+/// From a place exactly in the mouth of a slot a wire runs straight away from the cable duct, not along its wall.
+#[test]
+fn a_wire_runs_straight_out_of_the_mouth_of_a_slot() {
+    let prj = duct_frame();
+    let space = Space::build(&prj, &[0], &panel::positions(&prj.layout), &RoutingRules::default());
+    let req = Request { kind: RouteKind::Wire, class: Default::default(), ignore: &[], at: [[0.0; 3]; 2], leave: [[0.0; 3]; 2], out: [0.0; 2], straight: [0.0; 2], area: 9.6, turn: 11.8, half: 1.5, avoid: &[] };
+    let clear = |to: V3| space.line_clear(&[[800.0, 559.5, 70.0], to], [false; 2], &req);
+    assert!(clear([800.0, 551.0, 70.0]) && clear([800.0, 500.0, 70.0]));
+    assert!(!clear([900.0, 559.5, 70.0]));
+}
+
 /// To a point between the walls of a cable duct a wire runs in the duct, not close beside it to
 /// where the point is.
 #[test]
@@ -563,4 +574,24 @@ fn a_lane_beside_a_slanted_one_on_the_door_is_taken_too() {
     assert!(lanes.clear(0, &beside(4.0), 1.5, 0.0) && lanes.clear(0, &beside(-4.0), 1.5, 0.0));
     // One that only crosses it.
     assert!(lanes.clear(0, &[[0.0, 150.0, 0.0], [300.0, 0.0, 0.0]], 1.5, 0.0));
+}
+
+/// Told to have no room for a bend is only what has none, the same at the start of a wire as at its end.
+#[test]
+fn a_bend_beside_the_start_of_a_wire_needs_no_more_room_than_one_at_its_end() {
+    let way = [[300.0, 100.0, 300.0], [330.0, 100.0, 300.0], [330.0, 100.0, 150.0]];
+    let leave = |i: usize| if i == 0 { [1.0, 0.0, 0.0] } else { [0.0; 3] };
+    for turned in [false, true] {
+        let order = if turned { [2, 0] } else { [0, 2] };
+        for (radius, tight) in [(20.0, false), (32.0, true)] {
+            let prj = duct_frame();
+            let rules = RoutingRules::default();
+            let space = Space::build(&prj, &[0], &panel::positions(&prj.layout), &rules);
+            let straight = order.map(|i| if i == 0 { 20.0 } else { 0.0 });
+            let req = Request { kind: RouteKind::Wire, class: Default::default(), ignore: &[], at: order.map(|i| way[i]), leave: order.map(leave), out: [0.0; 2], straight, area: 9.6, turn: radius, half: 2.45, avoid: &[] };
+            let stop = Stop { number: 0, at: way[1], slant: true, auto: false, joint: None };
+            let (l, _) = Laying { space: &space, req: &req, radius, rules: &rules, automatic: &rules, others: &[], ducts: None, door: [false; 2] }.best_through(req.at[0], req.at[1], &[stop], [true, false], &[]).unwrap();
+            assert_eq!((l.tight.is_empty(), l.way.points.len()), (!tight, 3), "{turned} {radius}: {l:?}");
+        }
+    }
 }

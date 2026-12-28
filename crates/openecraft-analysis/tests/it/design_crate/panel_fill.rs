@@ -33,6 +33,7 @@ fn wire(cross_section: &str, runs: &[(f32, f32)]) -> RoutedWire {
             space: Vec::new(),
             looped: false,
             lift: 0.0,
+            lanes: Vec::new(),
         },
         length: 0.0,
         items: (1, 2),

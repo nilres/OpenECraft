@@ -581,6 +581,7 @@ pub(super) fn control_summary(ui: &mut egui::Ui, prj: &mut Project, an: &Analysi
     let controls = set;
     if controls == 0 && it.follows.is_some() {
         if ui.small_button(tr("Route automatically")).clicked() {
+            routing3d::manual::remember(prj, &an.routing);
             let _ = routing3d::remove_control(prj, &it.key, None);
         }
         if let Some(e) = it.control_error.as_ref().filter(|_| !an.routes_pending) {
@@ -595,6 +596,7 @@ pub(super) fn control_summary(ui: &mut egui::Ui, prj: &mut Project, an: &Analysi
     ui.horizontal(|ui| {
         ui.label(tr_fmt!("Control points: {}", controls));
         if ui.small_button(tr("Remove all control points")).clicked() {
+            routing3d::manual::remember(prj, &an.routing);
             let _ = routing3d::remove_control(prj, &it.key, None);
         }
     });
@@ -918,7 +920,9 @@ impl PanelUi {
         }
         if let Some(n) = menu.handle {
             if ui.button(tr("Remove control point")).clicked() {
-                if let Err(e) = routing3d::remove_control(prj.write(), &menu.key, Some(n)) {
+                let prj = prj.write();
+                routing3d::manual::remember(prj, &an.routing);
+                if let Err(e) = routing3d::remove_control(prj, &menu.key, Some(n)) {
                     self.status = e;
                 }
                 ui.close();
@@ -937,6 +941,7 @@ impl PanelUi {
             return;
         }
         self.select_marker(prj, an, &d.key, d.index);
+        routing3d::manual::remember(prj, &an.routing);
         self.status = match routing3d::move_control(prj, &d.key, d.index, d.at) {
             Ok(()) => {
                 self.control_watch = Some((d.key.clone(), an.id));

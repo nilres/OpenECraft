@@ -1,0 +1,5 @@
+- **Routes laid by hand stay where they lie:** laying one of them another way, moving its control points or giving it back to the automatic routing leaves the others where they are, and the one changed gives way to them. Moving a device takes only the ends of the wires at it along, and what follows another route on the door keeps its place beside it. Those laid later could move too.
+- **Straight out of a slot:** a route whose control point lies exactly in the mouth of a slot of a cable duct runs straight on from there. It was told to have no way, or ran in a loop.
+- **Several routes through one place in a cable duct:** they lie side by side in it, and between two ducts too. They were drawn inside each other, and on the floor of the duct the second one left it in a bow beside the point.
+- **Follow up to here:** behind that place the automatic routing leads the route on to its device through the cable ducts, as it does after *Follow a route*. It could come to the device aslant.
+- **A bend close to where a wire starts** needs no more room than one close to its end. It was told to have no room for its bend radius.
