@@ -118,8 +118,9 @@ rápido.
   fuente (`sources`: `value`, `source`, `url`, `archive_url` opcional, `retrieved`
   como `YYYY-MM-DD`). Los detalles del artículo, el portal de datos y la página web
   del servidor de artículos las muestran bajo los enlaces. Los archivos de artículo
-  JSON las llevan; el CSV no. Los archivos de catálogo antiguos sin `discrepancies`
-  siguen siendo legibles.
+  JSON las llevan; la columna CSV `Discrepancies` las guarda como un arreglo JSON.
+  Los archivos de catálogo antiguos y los CSV sin `discrepancies` siguen siendo
+  legibles.
 - **Conjuntos**: un artículo puede constar de artículos componentes con cantidades
   (pestaña *Accesorios*, columna CSV `Components`: `NUM:2|NUM2`); la lista de materiales
   los lista bajo el conjunto (los conjuntos anidados se resuelven a cualquier profundidad,

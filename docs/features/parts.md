@@ -100,7 +100,8 @@ used, so a large database opens quickly.
   and what each source says (`sources`: `value`, `source`, `url`, optional
   `archive_url`, `retrieved` as `YYYY-MM-DD`). The part details, the data portal and
   the parts server's web page show them under the links. JSON part files carry them;
-  CSV does not. Older catalog files without `discrepancies` stay readable.
+  CSV column `Discrepancies` holds them as a JSON array. Older catalog files and CSV
+  files without `discrepancies` stay readable.
 - **Assemblies**: a part can consist of component parts with quantities (tab
   *Accessories*, CSV column `Components`: `NUM:2|NUM2`); the bill of materials lists
   them under the assembly (nested assemblies resolved at any depth, priced as included).

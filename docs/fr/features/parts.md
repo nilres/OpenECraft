@@ -118,8 +118,9 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   chaque source (`sources` : `value`, `source`, `url`, `archive_url` facultatif,
   `retrieved` au format `YYYY-MM-DD`). Les détails de l'article, le portail de
   données et la page web du serveur d'articles les montrent sous les liens. Les
-  fichiers d'article JSON les portent ; le CSV non. Les anciens fichiers de
-  catalogue sans `discrepancies` restent lisibles.
+  fichiers d'article JSON les portent ; la colonne CSV `Discrepancies` les tient
+  comme un tableau JSON. Les anciens fichiers de catalogue et les fichiers CSV
+  sans `discrepancies` restent lisibles.
 - **Ensembles** : un article peut se composer d'articles composants avec des quantités
   (onglet *Accessoires*, colonne CSV `Components` : `NUM:2|NUM2`) ; la nomenclature les
   liste sous l'ensemble (ensembles imbriqués résolus à toute profondeur, prix considéré
