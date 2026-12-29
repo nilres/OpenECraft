@@ -2716,7 +2716,6 @@ Where {} wires that end on a reference continue: no reference of the other sheet
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Vilken hänvisning som fortsätter en ledning på det andra bladet: {} par av hänvisningar har kopplats ihop i sin ordning
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Vem som godkände den senaste revisionen (granskning); {rev.2.approved_by}: den före
 Whole drawing	Hela ritningen
-Width (mm)	Bredd (mm)
 Winding connection	Lindningskoppling
 Wire assigned to unknown cable {}	Ledning tilldelad okänd kabel {}
 Wire colour GNYE is reserved for protective conductors ({})	Ledarfärgen GNYE är reserverad för skyddsledare ({})

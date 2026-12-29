@@ -2712,7 +2712,6 @@ Where {} wires that end on a reference continue: no reference of the other sheet
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Какая ссылка продолжает провод на другом листе: пар ссылок, соединённых по порядку: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Кто утвердил последнее изменение (проверка); {rev.2.approved_by}: предыдущее
 Whole drawing	Весь чертёж
-Width (mm)	Ширина (мм)
 Winding connection	Схема соединения обмоток
 Wire assigned to unknown cable {}	Провод назначен неизвестному кабелю {}
 Wire colour GNYE is reserved for protective conductors ({})	Цвет провода GNYE зарезервирован для защитных проводников ({})

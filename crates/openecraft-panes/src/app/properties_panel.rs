@@ -917,7 +917,7 @@ impl PropertiesState<'_> {
                         out.steps.push(Step::FunctionDefinition { symbol: s.id, key });
                     }
                     ui.end_row();
-                    if openecraft_core::functions::primary_partner(&s, 0).is_some() {
+                    if openecraft_core::functions::primary_partner(&self.session.prj, &s, 0).is_some() {
                         ui.label(tr("Primary"));
                         let mut passes = self.session.prj.function_of(&s).conductor_passes();
                         let hint = tr("The conductor runs through the current transformer in one piece: the connection goes from the device before it to the device behind it, and no wire ends at P1 and P2");

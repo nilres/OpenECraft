@@ -2596,7 +2596,6 @@ Where {} wires that end on a reference continue: no reference of the other sheet
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	他のシートでどの参照が電線を続けるか: {} 組の参照を順番に接続しました
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最終リビジョンの承認者（レビュー）。{rev.2.approved_by}: その前
 Whole drawing	図面全体
-Width (mm)	幅 (mm)
 Winding connection	巻線結線
 Wire assigned to unknown cable {}	電線が不明なケーブル {} に割り当てられています
 Wire colour GNYE is reserved for protective conductors ({})	電線色 GNYE は保護導体用に予約されています ({})

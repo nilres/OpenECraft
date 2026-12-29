@@ -2248,11 +2248,11 @@ Number of sheets	Anzahl der Blätter	Nombre de feuilles	Número de hojas
 Number of switch positions	Anzahl Schaltstellungen	Nombre de positions	Número de posiciones
 Number of symbols	Anzahl Symbole	Nombre de symboles	Número de símbolos
 Number of undo steps	Anzahl der Rückgängig-Schritte	Nombre d'étapes d'annulation	Número de pasos de deshacer
+Number replaced in a rescue copy	Zahl in einer Rettungskopie ersetzt	Nombre remplacé dans une copie de secours	Número sustituido en una copia de rescate
 Number with PLC data beyond this function	Über diese Funktion hinaus mit SPS-Daten nummerieren	Numéroter avec les données API au-delà de cette fonction	Numerar con datos del PLC más allá de esta función
 Numbered with PLC data	Mit SPS-Daten nummeriert	Numéroté avec les données API	Numerado con datos del PLC
 Numbering scheme {} exists already	Das Nummerierungsschema {} gibt es schon	Le schéma de numérotation {} existe déjà	El esquema de numeración {} ya existe
 Numbering schemes of terminals and pins	Nummerierungsschemata der Klemmen und Pins	Schémas de numérotation des bornes et broches	Esquemas de numeración de bornes y pines
-Number replaced in a rescue copy	Zahl in einer Rettungskopie ersetzt	Nombre remplacé dans une copie de secours	Número sustituido en una copia de rescate
 Numbering schemes of the library items	Nummerierungsschemata der Bibliothekselemente	Schémas de numérotation des éléments de bibliothèque	Esquemas de numeración de los elementos de biblioteca
 Numbering schemes of the revision index	Nummerierungsschemata des Revisionsindex	Schémas de numérotation de l'indice de révision	Esquemas de numeración del índice de revisión
 Numbering units	Nummerierungseinheiten	Unités de numérotation	Unidades de numeración
@@ -3492,6 +3492,7 @@ Terminal with four connection points	Klemme mit vier Anschlusspunkten	Borne à q
 Terminal with four connection points, square (CH)	Klemme mit vier Anschlusspunkten, quadratisch (CH)	Borne à quatre points de raccordement, carrée (CH)	Borna con cuatro puntos de conexión, cuadrada (CH)
 Terminal {}	Klemme {}	Borne {}	Borne {}
 Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Klemme {} ist offen: Ihre Seiten sind getrennte Netze; Schutz, Kabeldimensionierung, Lasten und Kurzschluss werden mit geschlossener Klemme gerechnet	La borne {} est ouverte : ses côtés sont des réseaux séparés ; protection, dimensionnement des câbles, charges et court-circuit sont calculés avec la borne fermée	El borne {} está abierto: sus lados son redes separadas; protección, dimensionado de cables, cargas y cortocircuito se calculan con el borne cerrado
+Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} der Leiste {} hat den Artikel {} ihres Bereichs: den Artikel des Bereichs an seiner Hauptklemme ändern	La borne {} du bornier {} a l'article {} de sa zone : modifiez l'article de la zone à sa borne principale	El borne {} de la regleta {} tiene el artículo {} de su área: cambie el artículo del área en su borne principal
 Terminal, square (CH)	Klemme, quadratisch (CH)	Borne, carrée (CH)	Borne, cuadrado (CH)
 Terminals and connection points	Klemmen und Anschlusspunkte	Bornes et points de connexion	Bornes y puntos de conexión
 Termination (from)	Abschluss (von)	Terminaison (de)	Terminación (desde)
@@ -4484,7 +4485,6 @@ Who approved a page or the project, and when, is entered by a person: in the pro
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Wer die letzte Revision freigegeben hat (Prüfung); {rev.2.approved_by}: die davor	Qui a approuvé la dernière révision (revue) ; {rev.2.approved_by} : la précédente	Quién aprobó la última revisión (revisión); {rev.2.approved_by}: la anterior
 Who completed the page	Wer die Seite abgeschlossen hat	Qui a terminé la page	Quién completó la página
 Whole drawing	Ganze Zeichnung	Dessin entier	Dibujo completo
-Width (mm)	Breite (mm)	Largeur (mm)	Ancho (mm)
 Width of the picture in pixels, 100 to 10000 (default: 2000)	Breite des Bilds in Pixeln, 100 bis 10000 (Standard: 2000)	Largeur de l'image en pixels, de 100 à 10000 (par défaut : 2000)	Anchura de la imagen en píxeles, de 100 a 10000 (por defecto: 2000)
 Winding connection	Wicklungsschaltung	Couplage des enroulements	Conexión del devanado
 Window or door contact	Fenster- oder Türkontakt	Contact de fenêtre ou de porte	Contacto de ventana o puerta
@@ -5166,8 +5166,8 @@ yellow	gelb	jaune	amarillo
 {}, MPP tracker {}: its strings differ in voltage ({} V and {} V)	{}, MPP-Tracker {}: seine Strings unterscheiden sich in der Spannung ({} V und {} V)	{}, tracker MPP {} : ses chaînes diffèrent en tension ({} V et {} V)	{}, seguidor MPP {}: sus strings difieren en tensión ({} V y {} V)
 {}, MPP tracker {}: the strings deliver {} A, more than the {} A it uses (the power is limited)	{}, MPP-Tracker {}: die Strings liefern {} A, mehr als die {} A, die er nutzt (die Leistung wird begrenzt)	{}, tracker MPP {} : les chaînes fournissent {} A, plus que les {} A qu'il utilise (la puissance est limitée)	{}, seguidor MPP {}: los strings entregan {} A, más que los {} A que usa (la potencia se limita)
 {}, MPP tracker {}: the strings reach a short-circuit current of {} A, more than the {} A it takes	{}, MPP-Tracker {}: die Strings erreichen einen Kurzschlussstrom von {} A, mehr als die {} A, die er verträgt	{}, tracker MPP {} : les chaînes atteignent un courant de court-circuit de {} A, plus que les {} A qu'il supporte	{}, seguidor MPP {}: los strings alcanzan una corriente de cortocircuito de {} A, más que los {} A que admite
-{}, starting duty {} assumed	{}, Anlaufart {} angenommen	{}, service de démarrage {} supposé	{}, servicio de arranque {} supuesto
 {}, numbers replaced since	{}, Zahlen seitdem ersetzt	{}, nombres remplacés depuis	{}, números sustituidos desde entonces
+{}, starting duty {} assumed	{}, Anlaufart {} angenommen	{}, service de démarrage {} supposé	{}, servicio de arranque {} supuesto
 {}, {} m apart	{}, Abstand {} m	{}, espacés de {} m	{}, a {} m entre sí
 {}, {} meter places	{}, {} Zählerplätze	{}, {} emplacements de compteur	{}, {} puestos de contador
 {}, {} × {}	{}, {} × {}	{}, {} × {}	{}, {} × {}
@@ -5673,4 +5673,3 @@ yellow	gelb	jaune	amarillo
 Δt1.0 (K)	Δt1,0 (K)	Δt1,0 (K)	Δt1,0 (K)
 … {} more rows	… {} weitere Zeilen	… {} autres lignes	… {} filas más
 … {} more rows: Page properties › Continue on following pages	… {} weitere Zeilen: Seiteneigenschaften › Auf Folgeseiten fortsetzen	… {} lignes de plus : Propriétés de la page › Continuer sur les pages suivantes	… {} filas más: Propiedades de la página › Continuar en las páginas siguientes
-Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} der Leiste {} hat den Artikel {} ihres Bereichs: den Artikel des Bereichs an seiner Hauptklemme ändern	La borne {} du bornier {} a l'article {} de sa zone : modifiez l'article de la zone à sa borne principale	El borne {} del bornero {} tiene el artículo {} de su área: cambie el artículo del área en su borne principal
