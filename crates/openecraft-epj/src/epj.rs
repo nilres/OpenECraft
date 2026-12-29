@@ -513,7 +513,7 @@ fn insert_page(project: &mut Project, after: usize, variant: &ema::Variant, key:
     let page = &mut project.pages[at];
     let first = page.symbols.len().saturating_sub(placed.len());
     let objects: Vec<(&str, u64)> = objects.into_iter().zip(page.symbols[first..].iter().map(|s| s.id)).collect();
-    let full: Vec<(usize, (String, &str), String, Vec<PartRef>)> = placed
+    let full: Vec<_> = placed
         .into_iter()
         .enumerate()
         .filter(|(_, (tag, ..))| !tag.is_empty())
