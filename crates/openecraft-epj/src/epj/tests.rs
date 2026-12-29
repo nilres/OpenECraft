@@ -545,5 +545,5 @@ fn texts_stand_where_the_symbol_or_the_function_puts_them() {
     assert_eq!(drawn(1), [("4 A".into(), 5.0, -5.0 + middle)]);
     assert!(symbol(1).show_tag, "the function places no tag");
     // The tag of the relay was not entered there: its place stays empty.
-    assert!(drawn(2).iter().all(|t| t.0 != format!("{:?}", FieldKind::Tag)) && symbol(2).show_tag);
+    assert!(drawn(2).iter().all(|t| t.0 != format!("{:?}", FieldKind::Tag)) && !symbol(2).show_tag);
 }
