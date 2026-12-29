@@ -416,6 +416,18 @@ impl Opening {
         Opening { center, angle: (360.0 - self.angle).rem_euclid(360.0), points, ..self }
     }
 
+    /// Its shape, in the current language: a rectangle whose ends are half circles is a slot, one as wide as high round.
+    pub fn shape_title(&self) -> &'static str {
+        let full = self.is_rect() && self.radius > 0.0 && self.radius >= self.w.min(self.h) / 2.0 - 0.01;
+        if self.round || (full && (self.w - self.h).abs() < 0.01) {
+            tr("Round")
+        } else if full {
+            CutoutShape::Slot.title()
+        } else {
+            self.shape.title()
+        }
+    }
+
     /// Its size as text: `Ø22.5`, `92 x 92`, `45 x 92 R2`, `HEX 30`, `OCT 40`, with its turn (`60 x 20 R10 30°`).
     pub fn size_text(&self) -> String {
         let regular = |name: &str| {

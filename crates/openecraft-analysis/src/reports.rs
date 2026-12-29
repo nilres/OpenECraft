@@ -481,9 +481,8 @@ fn cutout_legend(prj: &Project) -> Table {
             for x in &f.features {
                 let kind = &f.kinds[x.kind];
                 let Some(o) = &kind.opening else { continue };
-                let shape = if o.round { tr("Round") } else { o.shape.title() };
                 let (radius, turn) = if o.round { (0.0, 0.0) } else { (o.radius, o.angle) };
-                let row = vec![e.name.clone(), face.clone(), kind.label.clone(), shape.to_string(), dim(x.x), dim(x.y), dim(o.w), dim(o.h), some(radius), some(turn), machined_for(e, x.item)];
+                let row = vec![e.name.clone(), face.clone(), kind.label.clone(), o.shape_title().to_string(), dim(x.x), dim(x.y), dim(o.w), dim(o.h), some(radius), some(turn), machined_for(e, x.item)];
                 t.push(row, page.map(|pg| (pg, x.item)));
             }
         }

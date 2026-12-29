@@ -499,7 +499,7 @@ fn the_cutout_legend_lists_every_cutout_with_its_shape_place_and_size() {
     let y = |h: f32| openecraft_core::production::dim(height - 100.0 - h / 2.0);
     assert_eq!(row("80")[3..10], ["Rectangular", "80", &y(20.0), "60", "20", "4", "30"], "the middle from the bottom left corner, the size before the turn");
     assert_eq!(row("161.3")[3..10], ["Round", "161.3", &y(22.5), "22.5", "22.5", "", ""]);
-    assert_eq!(row("220")[3..8], ["Slot", "220", &y(10.0), "40", "10"]);
+    assert_eq!(row("220")[3..10], ["Slot", "220", &y(10.0), "40", "10", "5", ""]);
     // The letters are those of the drilling pattern.
     let pattern = table(&prj, &an, ReportKind::DrillingPattern);
     for r in &t.rows {
