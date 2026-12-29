@@ -1806,6 +1806,27 @@ impl App {
         self.take_loaded(ctx, loaded);
     }
 
+    /// The comments of the PDF file `loaded` in the review of the project.
+    fn import_pdf_comments(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        let (user, date) = (self.user_name(), self.today());
+        match step(&mut self.session, "import_pdf_comments", |prj| {
+            openecraft_pdf::pdf_comments::import(prj, &loaded.bytes, &user, &openecraft_core::settings::default_names(), &date)
+        }) {
+            Ok(r) => {
+                self.editor.review_layer = true;
+                let mut msg = tr_fmt!("{} comments, {} replies and {} markups imported", r.comments, r.replies, r.markups);
+                if r.skipped > 0 {
+                    msg = format!("{msg}\n{}", tr_fmt!("{} comments were imported before", r.skipped));
+                }
+                if r.outside > 0 {
+                    msg = format!("{msg}\n{}", tr_fmt!("{} comments are on pages the project does not have", r.outside));
+                }
+                self.notify(ctx, msg);
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
     fn take_loaded(&mut self, ctx: &egui::Context, loaded: Loaded) {
         match loaded.purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => {
@@ -1910,25 +1931,7 @@ impl App {
                 Ok((added, updated)) => self.notify(ctx, tr_fmt!("{} change requests added, {} updated", added, updated)),
                 Err(e) => self.notify_error(ctx, e),
             },
-            Purpose::PdfComments => {
-                let (user, date) = (self.user_name(), self.today());
-                match step(&mut self.session, "import_pdf_comments", |prj| {
-                    openecraft_pdf::pdf_comments::import(prj, &loaded.bytes, &user, &openecraft_core::settings::default_names(), &date)
-                }) {
-                    Ok(r) => {
-                        self.editor.review_layer = true;
-                        let mut msg = tr_fmt!("{} comments, {} replies and {} markups imported", r.comments, r.replies, r.markups);
-                        if r.skipped > 0 {
-                            msg = format!("{msg}\n{}", tr_fmt!("{} comments were imported before", r.skipped));
-                        }
-                        if r.outside > 0 {
-                            msg = format!("{msg}\n{}", tr_fmt!("{} comments are on pages the project does not have", r.outside));
-                        }
-                        self.notify(ctx, msg);
-                    }
-                    Err(e) => self.notify_error(ctx, e),
-                }
-            }
+            Purpose::PdfComments => self.import_pdf_comments(ctx, &loaded),
             Purpose::Preplanning => self.import_preplanning(ctx, &loaded.bytes),
             Purpose::MonitoredParts(replace) => match openecraft_panes::app::monitored_ui::import(&mut self.session, &loaded.bytes, replace) {
                 Ok(read) => self.notify_ok(ctx, tr_fmt!("{} entries read into the list of monitored parts", read)),

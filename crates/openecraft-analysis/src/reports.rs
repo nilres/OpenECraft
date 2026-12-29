@@ -474,6 +474,7 @@ fn cutout_legend(prj: &Project) -> Table {
         (tr_const!("Turn (°)"), 0.5),
         (tr_const!("Item"), 0.9),
     ]);
+    t.other_tag_columns = vec![10];
     let some = |v: f32| if v.abs() < 0.05 { String::new() } else { dim(v) };
     for e in &prj.layout.enclosures {
         let page = drilling_page(prj, e);
