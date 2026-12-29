@@ -76,6 +76,21 @@ fn a_routing_searched_elsewhere_is_taken_instead_of_a_search() {
     });
 }
 
+/// The routing of a project the cache has the routes of already was kept for a later project of the same wiring.
+#[test]
+fn a_routing_searched_elsewhere_that_was_not_needed_is_not_taken_after_an_edit() {
+    let mut prj = crate::sample::demo_project();
+    let mut cache = QueryDb::default();
+    let first = cache.analyse(&prj);
+    let text = cache.routing_searched().unwrap();
+    cache.adopt_routing(&text).unwrap();
+    assert!(!build_searching(&prj, &mut cache).1, "the routes are there");
+    prj.layout.routing.cable_reserve += 500.0;
+    let edited = cache.analyse(&prj);
+    assert_eq!(edited.routing, Analysis::build(&prj).routing);
+    assert_ne!(edited.routing, first.routing, "the reserve shows in the lengths");
+}
+
 #[test]
 fn a_second_build_scans_only_the_changed_page() {
     let mut prj = crate::sample::demo_project();

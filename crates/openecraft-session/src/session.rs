@@ -549,8 +549,10 @@ pub struct Session {
     build_here: bool,
     /// The report tables computed beside the window ([`Session::report`]).
     reports: Mutex<Reports>,
-    /// The 3D routing is searched elsewhere ([`Session::await_routing`]).
-    awaiting: bool,
+    /// The state of the project ([`Prj::generation`]) whose 3D routing is searched elsewhere ([`Session::await_routing`]).
+    awaiting: Option<u64>,
+    /// The routing found elsewhere with the state of the project it is of, until the next analysis takes it.
+    found: Option<(u64, String)>,
     /// The search elsewhere for the project opened ended: its analysis is built here.
     searched: bool,
     /// The 3D routing of an edited project being searched on another thread: the
@@ -563,7 +565,7 @@ pub struct Session {
     /// Without threads the front end has the 3D routing after an edit searched
     /// elsewhere ([`Session::search_routing_elsewhere`]).
     elsewhere: bool,
-    /// The history revision and language whose 3D routing is being searched
+    /// The state of the project ([`Prj::generation`]) and language whose 3D routing is being searched
     /// elsewhere ([`Session::routing_asked`]).
     asked: Option<(u64, openecraft_i18n::Lang)>,
     /// Without threads the front end has the checks run in a worker
@@ -1046,7 +1048,8 @@ impl Session {
             shown_shape: None,
             build_here: false,
             reports: Mutex::default(),
-            awaiting: false,
+            awaiting: None,
+            found: None,
             searched: false,
             routing: None,
             route_here: false,
@@ -1183,7 +1186,8 @@ impl Session {
         self.batch_end = BatchEnd::default();
         self.pages_refused.clear();
         self.waiting = None;
-        self.awaiting = false;
+        self.awaiting = None;
+        self.found = None;
         self.searched = false;
         self.routing = None;
         self.asked = None;
@@ -1214,7 +1218,7 @@ impl Session {
     /// page): the analysis is not built until [`Session::routing_found`], and the
     /// project counts as being opened meanwhile ([`Session::opening`]).
     pub fn await_routing(&mut self) {
-        self.awaiting = true;
+        self.awaiting = Some(self.prj.generation());
         self.replaced = true;
         self.opening = None;
         self.waiting = None;
@@ -1223,26 +1227,38 @@ impl Session {
     /// The search of [`Session::await_routing`] ended: with the routing it found
     /// ([`QueryDb::routing_searched`]), which the analysis takes, or with none, and the
     /// analysis searches it here.
-    /// A search asked for after an edit ([`Session::routing_asked`]) is taken only if
-    /// the project and the language are still as they were: the next analysis builds
-    /// with it; otherwise [`Session::routing_wanted`] asks for the project as it is now.
+    /// It is taken only if the project is still as it was, also by an edit not committed yet (a
+    /// drag in the panel layout), and for a search asked for after an edit
+    /// ([`Session::routing_asked`]) the language too: the next analysis builds with it;
+    /// otherwise [`Session::routes_here`] or [`Session::routing_wanted`] asks for the project as
+    /// it is now. An edit between this call and that analysis drops it as well.
     pub fn routing_found(&mut self, searched: Option<&str>) {
-        if !std::mem::take(&mut self.awaiting) {
-            if self.asked.take() == Some((self.history.rev, openecraft_i18n::lang())) {
-                // The next analysis takes it; without one (the search failed) or one
-                // that cannot be read it searches here, where a failure shows.
-                if let Some(searched) = searched {
-                    let _ = self.cache.adopt_routing(searched);
-                }
-                self.route_here = true;
+        let now = self.prj.generation();
+        let Some(of) = self.awaiting.take() else {
+            if self.asked.take() == Some((now, openecraft_i18n::lang())) {
+                self.found = searched.map(|s| (now, s.to_string()));
+                // Without one (the search failed) the next analysis searches here, where a failure shows.
+                self.route_here = searched.is_none();
                 self.invalidate();
             }
             return;
+        };
+        if searched.is_some() && of != now {
+            return;
         }
         self.searched = true;
-        if let Some(searched) = searched {
+        self.found = searched.map(|s| (now, s.to_string()));
+    }
+
+    /// Hands the routing found elsewhere to the queries for the analysis built now, if the project is still the one it was
+    /// searched for: they compare only the wiring, and would keep it as the routing of the project as it is now.
+    fn take_found(&mut self) {
+        let Some((of, searched)) = self.found.take() else { return };
+        if of == self.prj.generation() {
             // One that cannot be read is searched here.
-            let _ = self.cache.adopt_routing(searched);
+            let _ = self.cache.adopt_routing(&searched);
+            // That of a project just opened is taken without it.
+            self.route_here |= !self.replaced;
         }
     }
 
@@ -1263,18 +1279,21 @@ impl Session {
     /// ([`Analysis::routes_pending`]) and the front end searches routings elsewhere:
     /// it is to search the routing of the project as it is now, then call
     /// [`Session::routing_asked`] and, once it is found, [`Session::routing_found`].
+    /// Not during an edit: its next step would make the routing useless. Nor while the next analysis
+    /// takes the one found, or searches here.
     pub fn routing_wanted(&self) -> bool {
-        self.elsewhere && self.asked.is_none() && !self.awaiting && self.opening.is_none() && self.analysis.routes_pending
+        let under_way = self.asked.is_some() || self.awaiting.is_some() || self.opening.is_some() || self.found.is_some() || self.route_here;
+        self.elsewhere && !under_way && self.analysis.routes_pending && !self.has_open_ops()
     }
 
     /// The routing of the project as it is now is being searched elsewhere.
     pub fn routing_asked(&mut self) {
-        self.asked = Some((self.history.rev, openecraft_i18n::lang()));
+        self.asked = Some((self.prj.generation(), openecraft_i18n::lang()));
     }
 
     /// The analysis waits for a routing searched elsewhere.
     pub fn awaits_routing(&self) -> bool {
-        self.awaiting
+        self.awaiting.is_some()
     }
 
     /// The next `refresh` would build the analysis of the project just opened here,
@@ -1284,7 +1303,7 @@ impl Session {
     pub fn routes_here(&self) -> bool {
         !self.threaded
             && self.replaced
-            && !self.awaiting
+            && self.awaiting.is_none()
             && !self.searched
             && self.opening.is_none()
             && !self.prj.layout.enclosures.is_empty()
@@ -3149,7 +3168,8 @@ impl Session {
         self.take_reports();
         self.follow_former_keys();
         let lang = openecraft_i18n::lang();
-        if self.opening.is_none() && !self.awaiting && self.analysis_outdated(lang) {
+        if self.opening.is_none() && self.awaiting.is_none() && self.analysis_outdated(lang) {
+            self.take_found();
             if self.replaced {
                 self.open_in_background(plugins.checks().cloned().collect(), plugins.report_list());
             } else {
@@ -3259,7 +3279,8 @@ impl Session {
     /// netlists or the wiring calls it first: the analysis shown may be of an earlier state.
     pub fn analysis_now(&mut self, plugins: &Plugins) {
         let lang = openecraft_i18n::lang();
-        if self.opening.is_none() && !self.awaiting && !self.replaced && self.analysis_outdated(lang) {
+        if self.opening.is_none() && self.awaiting.is_none() && !self.replaced && self.analysis_outdated(lang) {
+            self.take_found();
             self.rebuild_here(plugins, lang, self.runner.clone().as_ref());
         }
     }
@@ -3365,7 +3386,7 @@ impl Session {
         if self.runner.is_none() {
             return true;
         }
-        if self.opening.is_some() || self.awaiting || !self.analysis_current() || !self.rebuilding.is_empty() {
+        if self.opening.is_some() || self.awaiting.is_some() || !self.analysis_current() || !self.rebuilding.is_empty() {
             return false;
         }
         let an = self.analysis.id;
@@ -3808,7 +3829,7 @@ impl Session {
     /// that the worker checks the project the analysis was built of.
     pub fn check_request(&mut self, plugins: &Plugins) -> Option<(u64, String)> {
         let (rev, lang) = self.checks_wanted?;
-        if !self.checks_elsewhere || self.awaiting || (self.elsewhere && (self.analysis.routes_pending || self.asked.is_some())) {
+        if !self.checks_elsewhere || self.awaiting.is_some() || (self.elsewhere && (self.analysis.routes_pending || self.asked.is_some())) {
             return None;
         }
         if self.prj.writes() != self.committed_writes || !self.prj.open.is_empty() {
@@ -4082,7 +4103,7 @@ impl Session {
     /// Where the analysis of the project just opened is while it is built in the
     /// background: the editor shows it instead of the project.
     pub fn opening(&self) -> Option<Progress> {
-        if self.awaiting {
+        if self.awaiting.is_some() {
             return Some(Progress { step: Step::Routing, done: 0, total: 0 });
         }
         let o = self.opening.as_ref()?;
