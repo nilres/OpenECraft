@@ -301,6 +301,8 @@ pub struct Session {
     committed_writes: u64,
     /// The revision a commit left with the ids of the devices synced: a move of symbols after it syncs nothing.
     ids_synced_rev: Option<u64>,
+    /// The first history state of that run: what an undo brings back from before it may not be synced.
+    ids_synced_from: u64,
     /// What uses the ids of the committed project: an edit of what pages hold syncs only what it changed.
     id_use: Option<CountedIds>,
     /// The revision whose project has no structure boxes and no regions that give identifiers.
@@ -395,6 +397,8 @@ pub struct Session {
     /// After a failed fold: when it is tried again (0: at the next commit, a new transaction
     /// came) and how many failed in a row. The error is shown once per transaction.
     fold_retry: Option<(u64, u32)>,
+    /// Why the last fold that failed did, while it is to be tried again ([`Session::not_saved`]).
+    fold_reason: String,
     /// The host of the folder for the other programs on this computer that open it
     /// ([`local`]): their requests are answered by [`Session::serve_clients`].
     host: Option<openecraft_core::store::local::Host>,
@@ -939,6 +943,7 @@ impl Session {
             index_writes: None,
             committed_writes: 0,
             ids_synced_rev: None,
+            ids_synced_from: 0,
             id_use: None,
             boxless_rev: None,
             saved,
@@ -972,6 +977,7 @@ impl Session {
             last_edit: 0,
             fold_times: FoldTimes::default(),
             fold_retry: None,
+            fold_reason: String::new(),
             host: None,
             to_guests: telling::Telling::default(),
             requests: Vec::new(),
@@ -1413,6 +1419,11 @@ impl Session {
     /// computer's disk.
     pub fn on_own_file_system(&self) -> bool {
         self.fs.is_some()
+    }
+
+    /// Why the changes are not in the files of the folder, for as long as that lasts.
+    pub fn not_saved(&self) -> Option<&str> {
+        self.fold_retry.map(|_| self.fold_reason.as_str())
     }
 
     /// The folder could not be written: the last fold failed, or its file system lost a change.
@@ -2252,6 +2263,7 @@ impl Session {
     fn retry_fold(&mut self, error: String) {
         self.fold_error = Some(error.clone());
         let (at, failed) = self.fold_retry.unwrap_or((0, 0));
+        self.fold_reason.clone_from(&error);
         // Shown once per transaction, not at every try; once per outage where the journal takes nothing either: every
         // edit would tell the same again.
         if at == 0 && (failed == 0 || self.journal_error().is_none()) {
@@ -2718,10 +2730,10 @@ impl Session {
         // it back with them.
         // Ops beside the pages (a layer, a part) may add, remove or rename library items.
         let beside = !self.prj.open.iter().all(openecraft_core::engine::op::on_page);
-        // Symbols moved, turned or mirrored on a project whose ids are synced give no device, name or level: the walk of the
+        // Symbols moved, turned or mirrored, also with their wires, on a project whose ids are synced give no device, name or level: the walk of the
         // whole project that syncs the ids is left out (roadmap 1.2). Undo, redo and a rebase change the revision. Named
         // pages mean no structure boxes or regions that give identifiers, which would rename devices by their place.
-        let ids_kept = named.is_some() && self.ids_synced_rev == Some(self.history.rev) && self.prj.open.iter().all(moves_symbols);
+        let ids_kept = named.is_some() && self.ids_synced_rev == Some(self.history.rev) && self.prj.open.iter().all(only_moves);
         // What else changes the pages only syncs the ids of what it changed.
         used = used.filter(|_| named.is_some() && !beside);
         let kept = if update {
@@ -2812,7 +2824,7 @@ impl Session {
                 });
             }
         };
-        self.ids_synced_rev = (!update).then_some(self.history.rev);
+        self.synced_ids(rev, update);
         self.boxless_rev = (!boxed).then_some(self.history.rev);
         let counted = used.or_else(|| self.id_use.take().filter(|u| ids_kept && u.rev == rev));
         self.id_use = counted.filter(|_| !update).map(|u| CountedIds { rev: self.history.rev, ..u });
@@ -2837,10 +2849,10 @@ impl Session {
     }
 
     /// The ids in use for the edit still open, when it changes what pages hold only: counted anew on the committed project
-    /// where its ids are synced. `None`: the whole project is synced, or nothing (a move of symbols).
+    /// where its ids are synced. `None`: the whole project is synced, or nothing (a move, [`only_moves`]).
     fn take_id_use(&mut self) -> Option<CountedIds> {
         let synced = self.ids_synced_rev == Some(self.history.rev);
-        if !self.prj.open.iter().all(openecraft_core::engine::op::on_page) || synced && self.prj.open.iter().all(moves_symbols) {
+        if !self.prj.open.iter().all(openecraft_core::engine::op::on_page) || synced && self.prj.open.iter().all(only_moves) {
             return None;
         }
         let rev = self.history.rev;
@@ -2852,10 +2864,22 @@ impl Session {
         })
     }
 
+    /// The ids are synced after a commit from the revision `rev`, but not after an `update` of a branch.
+    fn synced_ids(&mut self, rev: u64, update: bool) {
+        if self.ids_synced_rev != Some(rev) {
+            self.ids_synced_from = self.history.state();
+        }
+        self.ids_synced_rev = (!update).then_some(self.history.rev);
+    }
+
     /// After an undo or redo from the revision `rev`: the ids counted stay when the step changed the pages and what follows
-    /// from them only, and the project it brought back had its ids synced.
+    /// from them only, and the project it brought back had its ids synced. They stay synced when the step only moved things.
     fn keep_id_use(&mut self, rev: u64) {
         let state = self.history.state();
+        let moved = self.history.log().entries().last().is_some_and(|e| e.txn.ops.iter().all(only_moves));
+        if moved && self.ids_synced_rev == Some(rev) && self.history.rev == rev + 1 && self.ids_synced_from <= state {
+            self.ids_synced_rev = Some(self.history.rev);
+        }
         let follows = self.history.log().entries().last().is_some_and(|e| e.txn.ops.iter().all(follows_pages));
         if let Some(u) = self.id_use.as_mut().filter(|u| u.rev == rev && follows && self.history.rev == rev + 1 && u.from <= state) {
             u.rev = self.history.rev;
@@ -4520,10 +4544,23 @@ fn follows_pages(op: &Op) -> bool {
     }
 }
 
-/// `op` moves, turns or mirrors a symbol: it gives no device, name or structure level and takes none away.
-fn moves_symbols(op: &Op) -> bool {
-    use openecraft_core::engine::PropRef;
-    matches!(op, Op::Typed(TypedOp::SetProp { prop: PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror, .. }))
+/// `op` moves, turns or mirrors a symbol, or moves a wire, a definition point or a junction as the wires at a moved symbol
+/// do: it gives no device, name or structure level and takes none away.
+fn only_moves(op: &Op) -> bool {
+    use openecraft_core::engine::{Object, PropRef};
+    use openecraft_core::model::{ConnDef, Junction, Wire};
+    // A cable named by its text alone (an op of another program) is bound by the sync.
+    let bound = |cable: &str, id: Option<u64>| cable.is_empty() || id.is_some();
+    match op {
+        Op::Typed(TypedOp::SetProp { prop, .. }) => matches!(prop, PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror),
+        Op::Typed(TypedOp::Update { before, after, .. }) => match (before, after) {
+            (Object::Wire(a), Object::Wire(b)) => bound(&b.cable, b.cable_ref.id()) && Wire { a: b.a, b: b.b, bend: b.bend, ..(**a).clone() } == **b,
+            (Object::ConnDef(a), Object::ConnDef(b)) => bound(&b.cable, b.cable_ref.id()) && ConnDef { pos: b.pos, t: b.t, ..(**a).clone() } == **b,
+            (Object::Junction(a), Object::Junction(b)) => Junction { pos: b.pos, ..(**a).clone() } == **b,
+            _ => false,
+        },
+        _ => false,
+    }
 }
 
 pub mod branches;

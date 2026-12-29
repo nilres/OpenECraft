@@ -3,7 +3,7 @@
 (no product group)	(製品グループなし)
 (no supplier)	(仕入先なし)
 2D front view	2D 正面図
-2D front view (SVG)	2D 正面図 (SVG)
+2D front view (SVG, DXF)	2D 正面図 (SVG, DXF)
 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D モデル (STL、OBJ、STEP、IGES、Parasolid、IFC、JT、SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	取付板の個別モデル (Rittal の CAD モデルの CAD_MPL ファイルなど): その幅と高さが板のサイズになり、エンクロージャーの中央に配置されます
 A short title for the problem (optional)	問題の短いタイトル（任意）
@@ -67,8 +67,9 @@ Group by	グループ化
 Hides this form and takes a screenshot of the window as it is now	このフォームを隠し、現在のウィンドウのスクリーンショットを撮ります
 Identifying letter of devices using this part (K, Q, S …)	この部品を使用するデバイスの識別文字 (K、Q、S …)
 Import LDT / IES…	LDT / IES を読み込み…
+Import PNG / JPG…	PNG / JPG をインポート…
 Import STL / OBJ / STEP / IGES / IFC / JT…	STL / OBJ / STEP / IGES / IFC / JT をインポート…
-Import SVG…	SVG をインポート…
+Import SVG / DXF…	SVG / DXF をインポート…
 Import its model…	モデルをインポート…
 In the door in front of the part when it is mounted on the mounting plate	取付板に取り付けたとき、その前の扉に
 In the door, when they differ from the cutouts	扉で、切り欠きと異なる場合
@@ -117,6 +118,7 @@ Personal access token	個人用アクセストークン
 Place by clicking into the view	ビュー内をクリックして配置
 Placing	配置
 Prices / other	価格 / その他
+Product picture	製品画像
 Remember sign-in	サインインを保存
 Remove all	すべて削除
 Remove picture	画像を削除
@@ -130,6 +132,7 @@ Reports are public. A GitHub account is needed to submit them.	報告は公開�
 Restricted areas: {}	禁止領域: {}
 Retake screenshot	スクリーンショットを撮り直す
 Review your report on GitHub and submit it there.	GitHub で報告を確認し、そこで送信してください。
+Rotate 90°	90° 回転
 Rotate 90°:	90° 回転:
 Save screenshot…	スクリーンショットを保存…
 Save the file	ファイルを保存
@@ -138,6 +141,7 @@ Saved the library {}	ライブラリ {} を保存しました
 Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	この Windows ユーザーのサインインを安全に保存します。OpenECraft、コマンドライン、MCP が使用します。サインアウトすると削除されます。
 Saving favorites…	お気に入りを保存しています…
 Saving {}…	{} を保存中…
+Scale to the width of the part	部品の幅に合わせる
 Scale ×	尺度 ×
 Screenshot (optional)	スクリーンショット（任意）
 Screenshot copied. Paste it into the GitHub issue form.	スクリーンショットをコピーしました。GitHub の Issue フォームに貼り付けてください。
@@ -161,6 +165,7 @@ Take {} values from the technical data	技術データから {} 個の値を取�
 Technical details	技術情報
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D 正面図は盤の正面図と取付図ページで、3D モデルは盤の 3D ビューで使用されます。どちらも取付データ (幅 × 高さ × 奥行き) に合わせられます。
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	サーバーのアドレスと設定は、このコンピューターのユーザーフォルダーに保存されます。アクセストークンとパスワードは保存されません。
+The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	図面 ({} × {} mm) が取付データ ({} × {} mm) と異なります。取付データに合わせて伸縮されます。
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	エディターは、ご自身が設定したサーバーにのみ接続します。部品サーバー、プロジェクトサーバー、EPLAN Data Portal および Autodesk Vault は、リクエスト、サインイン情報、およびそこに保存した内容を受け取ります。これらの運営者には、それぞれ独自のプライバシーに関する通知があります。
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	照明器具があらゆる方向に出す光を含むメーカーのファイル。照明計算がそれを使います
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	モデル ({} × {} × {}) が取付データ ({} × {} × {}) と異なります。モデルは取付データに合わせて伸縮されます。
@@ -181,12 +186,15 @@ Top group {}, product group {}, subgroup {}	トップグループ {}、製品グ
 Turn the model so that its front faces the viewer (+Z) and its top is +Y	モデルの前面が視点側 (+Z)、上面が +Y を向くように回転させます
 Turn the view 90° to the left	ビューを左に 90° 回転
 Turn the view 90° to the right	ビューを右に 90° 回転
+Turns the front view clockwise	正面図を時計回りに回転します
 Uploaded {} parts, server revision {}	{} 個の部品をアップロードしました (サーバーリビジョン {})
 Uploading parts file…	部品ファイルをアップロード中…
 Uploading {} parts…	{} 個の部品をアップロード中…
+Use drawing size as mounting data	図面のサイズを取付データとして使用
 Use generated connection points again	生成された接続ポイントを再び使用
 Use macros	マクロを使用
 Use model size as mounting data	モデルサイズを取付データとして使用
+View of the drawing:	図面のビュー:
 Voltage / current	電圧 / 電流
 WALL	壁
 Wall mounting	壁取付
@@ -206,6 +214,7 @@ changes with token	トークンで変更可能
 created in your EPLAN account (ePulse)	EPLAN アカウント (ePulse) で作成
 down	下
 e.g. 25.4 for models in inch, 1000 for models in metres	例: インチ単位のモデルは 25.4、メートル単位のモデルは 1000
+e.g. for a drawing in inch that names no unit	例: 単位のないインチの図面
 from {} mm²	{} mm² 以上
 no 2D model	2D モデルなし
 no mounting data	取付データなし
@@ -237,12 +246,14 @@ up to {} mm²	{} mm² まで
 {} × {} mm, {} elements	{} × {} mm、{} 個の要素
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm、{} 個の要素、部品の EPLAN マクロから
 {} × {} × {} mm, {} triangles	{} × {} × {} mm、{} 個の三角形
+{} – not imported: {}	{} – インポートされません: {}
 {} – unreadable faces left out: {}	{} – 読み取れない面を省略: {}
 {}, {} wires per connection point	{}、接続ポイントあたり {} 本の電線
 {}: 2D front view with {} elements assigned to {}	{0}: {1} 個の要素を持つ 2D 正面図を {2} に割り当てました
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{0}: {1} 個の三角形 ({2} × {3} × {4} mm) を持つ 3D モデルを {5} に割り当てました
 {}: light distribution with {} lm assigned to {}	{}: {} lm の配光が {} に割り当てられています
 {}: mounting plate of {} × {} mm for {}	{0}: {3} の取付板 {1} × {2} mm
+{}: product picture assigned to {}	{}: 製品画像を {} に割り当てました
 {}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{0}: モデル ({1} × {2} × {3} mm) は取付板として {4} に収まりません
 ★ Favorites	★ お気に入り
 ★ Remove from favorites	★ お気に入りから削除

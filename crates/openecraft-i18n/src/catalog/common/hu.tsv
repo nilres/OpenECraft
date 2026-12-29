@@ -322,6 +322,7 @@ Identifying letter	Kódbetű
 Illuminance of the ceiling	A mennyezet megvilágítása
 Illuminance of the walls	A falak megvilágítása
 Image	Kép
+Images (PNG, JPEG)	Képek (PNG, JPEG)
 Import	Importálás
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	PLC-hardverkonfigurációt importál AutomationML-ből (pl. a TIA Portalból exportálva): állomások, modulok, címek, alhálózatok, portkapcsolatok és változómegjegyzések
 Inch	Hüvelyk
@@ -1055,6 +1056,7 @@ strip {} mm, {}	csupaszítás {} mm, {}
 the disk is full	a lemez megtelt
 the file exists already	a fájl már létezik
 this is a folder	ez egy mappa
+unknown	ismeretlen
 yes	igen
 {} %	{} %
 {} (spare)	{} (tartalék)

@@ -3,7 +3,7 @@
 //! of this module are the built-in device models ([`super::models::builtin`]).
 
 use crate::model::{Project, SymbolInst};
-use crate::parts::{kind_of_symbol, FnKind};
+use crate::parts::FnKind;
 use crate::symbols::{self, ContactKind, Func, SymbolDef};
 use serde::{Deserialize, Serialize};
 
@@ -92,7 +92,7 @@ impl Shape {
 /// otherwise of its symbol.
 pub(super) fn kind_of(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<FnKind> {
     let assigned = if s.function_def.is_empty() { None } else { crate::functions::get(prj, &s.function_def).map(|d| d.kind).filter(|k| *k != FnKind::Generic) };
-    assigned.or_else(|| kind_of_symbol(&s.sym)).or(match s.func(def) {
+    assigned.or_else(|| prj.symbol_kind(&s.sym)).or(match s.func(def) {
         Func::Aux(k) => Some(k.function()),
         _ => None,
     })
