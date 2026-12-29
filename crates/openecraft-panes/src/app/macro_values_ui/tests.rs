@@ -73,7 +73,7 @@ fn a_value_set_chosen_in_properties_changes_the_placed_macro() {
     let mut kit = PropertiesKit::new(prj, 0);
     kit.editor.selection = ids;
     let ctx = egui::Context::default();
-    let mut pane = |kit: &mut PropertiesKit, ui: &mut egui::Ui| {
+    let pane = |kit: &mut PropertiesKit, ui: &mut egui::Ui| {
         let idx = kit.session.index.clone();
         properties_pane(kit.state(), &idx, ui)
     };
