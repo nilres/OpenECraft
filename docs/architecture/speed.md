@@ -102,6 +102,12 @@ times as long for 4 times the pages. It looked for every device without data on 
 property columns the project did not have, and sorted the tags four times. Since these times it does neither, and the
 natural order of texts (`natural_cmp`), by which the bill of materials sorts too, copies nothing; not timed again yet.
 
+A move is mostly not shown by these four reports: they name the page, the column and the row of a symbol. They declare the
+areas `PagesRead` and `IndexRead` instead of `Pages` and `Index` (`report_queries.rs`). A symbol moved with its wires, or one
+without wires, leaves these areas as they are while it stays at its page reference, in the same boxes and regions, and
+everything on the page touches what it touched before. Then none of the four is made again. A property of devices with a
+format counts every move, as a format can read more. The symbol moved in the table above had no wires. Not timed yet.
+
 How the canvas meets them, as in a CAD program:
 
 - A retained GPU scene with instanced symbols and a glyph atlas, so a frame redraws only what changed.

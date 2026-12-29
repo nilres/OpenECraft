@@ -667,11 +667,13 @@ measurement ×1.5 as work lands, never raised to make a change pass.
     cargo bench -p openecraft-analysis --bench speed -- goal     # the goal of phase 2 only
 
 Measures the goal of [phase 2](roadmap/phase-2-object-model.md) on 500 and 2,000 pages, in a session with a runner as the
-editor has it: the time from an edit (one symbol moved, one device retagged) until the visible page is drawn from the
-analysis of the edited project, and until the tables of four open reports (device list, bill of materials, terminal
-diagram, connection list) are of it as well. Target 100 ms for both. The checks of an edit run on beside it and are not
+editor has it: the time from an edit until the visible page is drawn from the analysis of the edited project, and until
+the tables of four open reports (device list, bill of materials, terminal diagram, connection list) are of it as well.
+Target 100 ms for both. The edits are a symbol moved that has no wires, a symbol moved with its wires, and a device
+retagged. The first is not the usual case: judge a move by the second. The checks of an edit run on beside it and are not
 waited for. Before that it prints where the time of each edit goes, step by step on one thread: the analysis with its own
-steps, each of the four reports and the page drawn. It runs only when named, also not in CI: opening the 2,000 pages runs every check once.
+steps, each of the four reports, how many of them were made again, and the page drawn. With the times of the session it
+prints what the session did in them, in the window and in its job (copies, hand-over, device index), and what is left. It runs only when named, also not in CI: opening the 2,000 pages runs every check once.
 
     cargo bench -p openecraft-analysis --bench speed -- block    # the block properties only
 
