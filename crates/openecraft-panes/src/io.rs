@@ -97,6 +97,8 @@ pub enum Purpose {
     Preplanning,
     /// Check scheme (JSON): checks switched off and message levels.
     CheckScheme,
+    /// Filter schemes (JSON) of the navigators.
+    FilterSchemes,
     /// Settings scheme (JSON) of a project.
     SettingsScheme,
     /// Plot style table (.ctb, .stb) of AutoCAD.
@@ -147,6 +149,7 @@ impl FileKind for Purpose {
             Purpose::PdfComments => (tr("PDF with comments"), &["pdf"]),
             Purpose::Preplanning => (tr("Pre-planning (CSV, Excel)"), &["csv", "xlsx", "txt"]),
             Purpose::CheckScheme => (tr("Check scheme (JSON)"), &["json"]),
+            Purpose::FilterSchemes => (tr("Filter schemes (JSON)"), &["json"]),
             Purpose::SettingsScheme => (tr("Settings scheme (JSON)"), &["json"]),
             Purpose::PlotStyles => (tr("Plot style table (CTB, STB)"), &["ctb", "stb"]),
             Purpose::Parts => (tr("Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)"), &["csv", "json", "xml", "txt", "edz", "zip"]),

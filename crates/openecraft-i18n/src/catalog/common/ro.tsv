@@ -486,6 +486,7 @@ Name (default: the name of the file)	Nume (implicit: numele fișierului)
 Name of the copy	Numele copiei
 Name of the plot, e.g. the cadastral parcel	Numele terenului, de ex. parcela cadastrală
 Name of the point, e.g. a survey point	Numele punctului, de ex. un punct geodezic
+Name of the scheme	Numele schemei
 Name of the template	Numele șablonului
 Name of the title block	Numele cartușului
 Net	Rețea

@@ -486,6 +486,7 @@ Name (default: the name of the file)	Navn (standard: filens navn)
 Name of the copy	Navn på kopien
 Name of the plot, e.g. the cadastral parcel	Grundens navn, f.eks. matriklen
 Name of the point, e.g. a survey point	Punktets navn, f.eks. et målepunkt
+Name of the scheme	Skemaets navn
 Name of the template	Skabelonens navn
 Name of the title block	Tegningshovedets navn
 Net	Net

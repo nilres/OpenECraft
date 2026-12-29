@@ -444,7 +444,9 @@ dictionnaire, et *est vide* trouve alors les textes sans traduction. La
 case devant une ligne ou une parenthèse la désactive ; elle reste dans le filtre sans effet.
 Une vue intégrée est enregistrée comme copie filtrée
 dans le projet. Un filtre que les lignes ne peuvent pas exprimer se modifie comme expression.
-Commandes : `set_view_filter`, `list_view_values`.
+*Enregistrer le schéma* garde un filtre sous un nom pour tous vos projets ; *Choisir un schéma* le
+reprend, *Exporter…* et *Importer…* le transmettent comme fichier, et une importation ne remplace
+aucun de vos schémas. Commandes : `set_view_filter`, `list_view_values`, `view_filter_scheme`.
 
 ![La forme graphique du plan de bornes avec les butées d'arrêt, les flasques d'extrémité et les cibles de chaque borne](../../images/terminal-diagram.png)
 

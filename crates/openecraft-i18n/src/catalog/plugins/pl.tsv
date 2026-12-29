@@ -826,7 +826,6 @@ Name of the revision style; empty: the built-in style	Nazwa stylu rewizji; pusta
 Name of the revision the changes are marked since; empty: the last released one	Nazwa rewizji, od której oznaczane są zmiany; pusta: ostatnia zwolniona
 Name of the safety function to remove	Nazwa funkcji bezpieczeństwa do usunięcia
 Name of the scenario	Nazwa scenariusza
-Name of the scheme	Nazwa wzorca
 Name of the scheme (empty: the selected one)	Nazwa wzorca (puste: wybrany)
 Name of the segment	Nazwa segmentu
 Name of the title block (with page_type: empty removes the choice)	Nazwa tabliczki (z page_type: pusta usuwa wybór)

@@ -811,7 +811,6 @@ Name of the revision style; empty: the built-in style	リビジョンスタイ�
 Name of the revision the changes are marked since; empty: the last released one	変更をマークする基準となるリビジョンの名前。空：最後にリリースされたもの
 Name of the safety function to remove	削除する安全機能の名前
 Name of the scenario	シナリオの名前
-Name of the scheme	スキームの名前
 Name of the scheme (empty: the selected one)	スキームの名前 (空: 選択中のもの)
 Name of the segment	セグメントの名前
 Name of the title block (with page_type: empty removes the choice)	表題欄の名前（page_type と一緒の場合: 空で選択を削除）

@@ -538,6 +538,7 @@ Name (default: the name of the file)	Nimi (oletus: tiedoston nimi)
 Name of the copy	Kopion nimi
 Name of the plot, e.g. the cadastral parcel	Tontin nimi, esim. kiinteistötunnus
 Name of the point, e.g. a survey point	Pisteen nimi, esim. mittapiste
+Name of the scheme	Mallin nimi
 Name of the template	Mallin nimi
 Name of the title block	Nimiön nimi
 Name of the title block (one of the project's own is replaced)	Nimiön nimi (projektin oma vastaava korvataan)

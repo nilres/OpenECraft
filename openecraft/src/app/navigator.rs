@@ -1,5 +1,6 @@
 use super::*;
 use openecraft_core::forms::ReportRoot;
+use openecraft_panes::app::view_filter_ui::Ask;
 pub(crate) use openecraft_panes::app::navigator::*;
 
 impl App {
@@ -207,16 +208,26 @@ impl App {
         let Some(mut st) = self.view_filter.take() else { return };
         let (window, esc) = self.dialogs.window(ctx, tr("Filter of the navigator"), "view_filter", None);
         let mut open = !esc;
-        let mut save = false;
-        window.open(&mut open).resizable(true).default_width(520.0).show(ctx, |ui| save = st.ui(ui, &self.session, &self.plugins));
-        if save {
-            match st.save(&mut self.session, &self.plugins) {
+        let mut ask = None;
+        window.open(&mut open).resizable(true).default_width(520.0).show(ctx, |ui| ask = st.ui(ui, &self.session, &self.plugins, &mut self.shell.filter_schemes));
+        match ask {
+            Some(Ask::Save) => match st.save(&mut self.session, &self.plugins) {
                 Ok(name) => {
                     self.shell.pane_views.choose(&st.def.root, &name);
                     open = false;
                 }
                 Err(e) => st.error = Some(e),
+            },
+            Some(Ask::Export(scheme)) => {
+                let name = format!("{}.json", openecraft_core::manufacturing::file_stem(&scheme.name));
+                match self.io.save_as(&name, (tr("Filter schemes (JSON)"), "json"), &openecraft_view::filter_schemes::write(&[scheme])) {
+                    Ok(Some(path)) => self.notify(ctx, tr_fmt!("Saved {}", path)),
+                    Ok(None) => {}
+                    Err(e) => st.error = Some(e),
+                }
             }
+            Some(Ask::Import) => self.io.open(ctx, crate::io::Purpose::FilterSchemes),
+            None => {}
         }
         self.view_filter = open.then_some(st);
     }

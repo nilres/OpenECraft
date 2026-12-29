@@ -12,6 +12,7 @@ use openecraft_core::translation::language_name;
 use openecraft_i18n::tr;
 use openecraft_ui::icons::{self, Icon};
 use openecraft_view::criteria::{Criteria, Criterion, Line, Operator};
+use openecraft_view::filter_schemes::{FilterScheme, FilterSchemes};
 use serde_json::json;
 
 /// The filter being edited, while its window is open.
@@ -27,7 +28,20 @@ pub struct ViewFilter {
     /// The view is the program's or a plugin's: it is stored as a copy.
     pub copy: bool,
     pub error: Option<String>,
+    /// The name of the scheme chosen or to be saved.
+    pub scheme: String,
     values: Option<Values>,
+}
+
+/// What the dialog asks of the window.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Ask {
+    /// Store the filter with its view.
+    Save,
+    /// Write a scheme to a file.
+    Export(FilterScheme),
+    /// Take the schemes of a file.
+    Import,
 }
 
 /// The values of a property in the project, kept while its menu is open.
@@ -71,13 +85,50 @@ fn classes(root: &ReportRoot) -> &'static [ObjectClass] {
 
 impl ViewFilter {
     pub fn new(prj: &Project, def: &ViewDef) -> ViewFilter {
-        let read = Criteria::read(&def.filter);
-        let text = read.is_none().then(|| def.filter.clone());
-        let mut lines = read.unwrap_or_default();
-        if lines.lines.is_empty() {
-            lines.lines.push(Line::One(Criterion::default()));
-        }
-        ViewFilter { def: def.clone(), lines, text, title: pane_views::title(def), copy: !prj.forms.view_defs.iter().any(|d| d.name == def.name), error: None, values: None }
+        let (lines, text) = lines_of(&def.filter);
+        ViewFilter { def: def.clone(), lines, text, scheme: String::new(), title: pane_views::title(def), copy: !prj.forms.view_defs.iter().any(|d| d.name == def.name), error: None, values: None }
+    }
+
+    /// The schemes of the user: choose, save, delete, pass on.
+    fn schemes_ui(&mut self, ui: &mut egui::Ui, schemes: &mut FilterSchemes) -> Option<Ask> {
+        let mut ask = None;
+        ui.horizontal_wrapped(|ui| {
+            let root = self.def.root.clone();
+            ui.label(tr("Scheme"));
+            let mut chosen = None;
+            ui.add_enabled_ui(schemes.of(&root).next().is_some(), |ui| {
+                let list = egui::ComboBox::from_id_salt("filter_scheme").width(150.0).selected_text(tr("Choose a scheme")).show_ui(ui, |ui| {
+                    for s in schemes.of(&root) {
+                        if ui.selectable_label(s.name == self.scheme, &s.name).clicked() {
+                            chosen = Some(s.clone());
+                        }
+                    }
+                });
+                list.response.on_hover_text(tr("Your filter schemes, the same in every project"));
+            });
+            if let Some(s) = chosen {
+                (self.lines, self.text) = lines_of(&s.filter);
+                (self.scheme, self.error) = (s.name, None);
+            }
+            ui.add(egui::TextEdit::singleline(&mut self.scheme).hint_text(tr("Name of the scheme")).desired_width(150.0));
+            if ui.add_enabled(!self.scheme.trim().is_empty(), egui::Button::new(tr("Save scheme"))).on_hover_text(tr("Keeps this filter for every project; a scheme of the same name is replaced")).clicked() {
+                self.error = schemes.save(FilterScheme { name: self.scheme.clone(), root: root.clone(), filter: self.filter() }).err();
+            }
+            let kept = schemes.find(&root, &self.scheme).cloned();
+            ui.add_enabled_ui(kept.is_some(), |ui| {
+                if ui.button(tr("Delete scheme")).clicked() {
+                    schemes.remove(&root, &self.scheme);
+                    self.scheme.clear();
+                }
+                if ui.button(tr("Export…")).clicked() {
+                    ask = kept.map(Ask::Export);
+                }
+            });
+            if ui.button(tr("Import…")).clicked() {
+                ask = Some(Ask::Import);
+            }
+        });
+        ask
     }
 
     fn filter(&self) -> String {
@@ -97,8 +148,10 @@ impl ViewFilter {
         Ok(name)
     }
 
-    /// Draws the dialog; true when the filter is to be saved.
-    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, plugins: &Plugins) -> bool {
+    /// Draws the dialog.
+    pub fn ui(&mut self, ui: &mut egui::Ui, session: &Session, plugins: &Plugins, schemes: &mut FilterSchemes) -> Option<Ask> {
+        let ask = self.schemes_ui(ui, schemes);
+        ui.separator();
         if let Some(text) = &mut self.text {
             ui.label(tr("The filter as an expression: true for the objects listed"));
             ui.add(egui::TextEdit::multiline(text).code_editor().desired_rows(3).desired_width(420.0));
@@ -127,8 +180,19 @@ impl ViewFilter {
         if let Some(e) = &self.error {
             ui.colored_label(crate::style::error(), e);
         }
-        ui.button(tr("Save")).clicked()
+        if ui.button(tr("Save")).clicked() { Some(Ask::Save) } else { ask }
     }
+}
+
+/// A filter as lines, one at least, or as an expression they cannot say.
+fn lines_of(filter: &str) -> (Criteria, Option<String>) {
+    let read = Criteria::read(filter);
+    let text = read.is_none().then(|| filter.to_string());
+    let mut lines = read.unwrap_or_default();
+    if lines.lines.is_empty() {
+        lines.lines.push(Line::One(Criterion::default()));
+    }
+    (lines, text)
 }
 
 /// The lines of a filter or a bracket, with the brackets in it.

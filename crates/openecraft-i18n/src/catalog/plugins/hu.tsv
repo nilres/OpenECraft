@@ -824,7 +824,6 @@ Name of the revision style; empty: the built-in style	A revízióstílus neve; �
 Name of the revision the changes are marked since; empty: the last released one	A revízió neve, amely óta a változásokat jelöli; üres: az utolsó kiadott
 Name of the safety function to remove	Az eltávolítandó biztonsági funkció neve
 Name of the scenario	A forgatókönyv neve
-Name of the scheme	A séma neve
 Name of the scheme (empty: the selected one)	A séma neve (üres: a kiválasztott)
 Name of the segment	A szegmens neve
 Name of the title block (with page_type: empty removes the choice)	A szövegmező neve (page_type esetén: üres törli a választást)

@@ -1,4 +1,4 @@
-use super::super::testkit::click;
+use super::super::testkit::{click, click_nth};
 use super::*;
 
 #[test]
@@ -33,9 +33,10 @@ fn an_expression_the_lines_cannot_say_is_edited_as_text() {
     let mut st = ViewFilter::new(&session.prj, &def);
     assert_eq!(st.text.as_deref(), Some("count(device.parts) > 1"));
     let ctx = egui::Context::default();
-    assert!(!click(&ctx, "As an expression", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &session, &plugins)));
+    let mut schemes = FilterSchemes::default();
+    assert_eq!(click(&ctx, "As an expression", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &session, &plugins, &mut schemes)), None);
     assert!(st.text.is_some() && st.error.is_some());
-    assert!(click(&ctx, "Save", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &session, &plugins)));
+    assert_eq!(click_nth(&ctx, "Save", 1, egui::PointerButton::Primary, egui::Modifiers::NONE, &mut |ui| st.ui(ui, &session, &plugins, &mut schemes)), Some(Ask::Save));
 }
 
 #[test]
@@ -47,7 +48,7 @@ fn a_bracket_and_a_line_switched_off_are_kept_with_the_view() {
     let is = |v: &str| Line::One(Criterion { property: "device.tag".into(), operator: Operator::Is, value: v.into(), ..Default::default() });
     st.lines.lines[0] = is("-K*");
     let ctx = egui::Context::default();
-    click(&ctx, "Add bracket", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &session, &plugins));
+    click(&ctx, "Add bracket", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &session, &plugins, &mut FilterSchemes::default()));
     let Line::Bracket(b) = &mut st.lines.lines[1] else { panic!("no bracket") };
     assert!(b.any && b.lines.len() == 1, "joined the other way, with a line to fill in");
     b.lines = vec![is("*1"), Line::One(Criterion { property: "device.location".into(), operator: Operator::Empty, ..Default::default() })];
@@ -95,4 +96,33 @@ fn a_line_offers_the_languages_of_the_project_and_the_values_in_its_own() {
     let mut values = None;
     click(&ctx, "Speisepumpe (1)", egui::Modifiers::NONE, &mut |ui| values_ui(ui, &mut Of { session: &session, plugins: &plugins, def: &def, values: &mut values }, &mut line));
     assert_eq!(line.value, "Speisepumpe");
+}
+
+#[test]
+fn a_filter_is_kept_as_a_scheme_and_chosen_again_for_another_view() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let session = Session::new(openecraft_core::sample::demo_project(), None);
+    let def = |name: &str, root, filter: &str| ViewDef { name: name.into(), root, filter: filter.into(), ..Default::default() };
+    let (ctx, mut schemes) = (egui::Context::default(), FilterSchemes::default());
+    let mut st = ViewFilter::new(&session.prj, &def("x", ReportRoot::Device, "ilike(device.tag, \"-K*\")"));
+    st.scheme = "Relays".into();
+    let mut press = |st: &mut ViewFilter, schemes: &mut FilterSchemes, label: &str| click(&ctx, label, egui::Modifiers::NONE, &mut |ui| st.ui(ui, &session, &plugins, schemes));
+    press(&mut st, &mut schemes, "Save scheme");
+    let kept = schemes.find(&ReportRoot::Device, "Relays").cloned().unwrap();
+    assert_eq!((kept.filter.as_str(), &st.error), ("ilike(device.tag, \"-K*\")", &None));
+    assert_eq!(press(&mut st, &mut schemes, "Export…"), Some(Ask::Export(kept)));
+    assert_eq!(press(&mut st, &mut schemes, "Import…"), Some(Ask::Import));
+    // Another view of devices without a filter takes it; one of pages is not offered it.
+    let mut other = ViewFilter::new(&session.prj, &def("y", ReportRoot::Device, ""));
+    press(&mut other, &mut schemes, "Choose a scheme");
+    press(&mut other, &mut schemes, "Relays");
+    assert_eq!((&other.lines, other.scheme.as_str()), (&st.lines, "Relays"));
+    assert_eq!(schemes.of(&ReportRoot::Page).count(), 0);
+    press(&mut other, &mut schemes, "Delete scheme");
+    assert_eq!(schemes, FilterSchemes::default());
+    // Lines that say nothing are no scheme.
+    let mut empty = ViewFilter::new(&session.prj, &def("z", ReportRoot::Device, ""));
+    empty.scheme = "Nothing".into();
+    press(&mut empty, &mut schemes, "Save scheme");
+    assert!(empty.error.is_some() && schemes == FilterSchemes::default());
 }

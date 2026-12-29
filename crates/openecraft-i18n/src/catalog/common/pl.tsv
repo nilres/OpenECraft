@@ -490,6 +490,7 @@ Name (default: the name of the file)	Nazwa (domyślnie: nazwa pliku)
 Name of the copy	Nazwa kopii
 Name of the plot, e.g. the cadastral parcel	Nazwa działki, np. działka ewidencyjna
 Name of the point, e.g. a survey point	Nazwa punktu, np. punkt osnowy
+Name of the scheme	Nazwa wzorca
 Name of the template	Nazwa szablonu
 Name of the title block	Nazwa tabliczki rysunkowej
 Net	Sieć

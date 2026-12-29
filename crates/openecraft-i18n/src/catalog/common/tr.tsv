@@ -486,6 +486,7 @@ Name (default: the name of the file)	Ad (varsayılan: dosyanın adı)
 Name of the copy	Kopyanın adı
 Name of the plot, e.g. the cadastral parcel	Arsanın adı, ör. kadastro parseli
 Name of the point, e.g. a survey point	Noktanın adı, ör. bir ölçüm noktası
+Name of the scheme	Düzenin adı
 Name of the template	Şablonun adı
 Name of the title block	Antedin adı
 Net	Ağ

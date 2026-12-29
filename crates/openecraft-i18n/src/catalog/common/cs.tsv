@@ -486,6 +486,7 @@ Name (default: the name of the file)	Název (výchozí: název souboru)
 Name of the copy	Název kopie
 Name of the plot, e.g. the cadastral parcel	Název pozemku, např. katastrální parcela
 Name of the point, e.g. a survey point	Název bodu, např. geodetický bod
+Name of the scheme	Název schématu
 Name of the template	Název šablony
 Name of the title block	Název rohového razítka
 Net	Síť

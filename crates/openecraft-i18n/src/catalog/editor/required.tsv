@@ -865,6 +865,7 @@ Choose a revision, a checkpoint or a project file to compare the project with.	W
 Choose a room first: floor-standing parts go on its floor.	Zuerst einen Raum wählen: bodenstehende Artikel kommen auf seinen Boden.	Choisissez d'abord une salle : les articles posés au sol vont sur son sol.	Elija primero una sala: los artículos de pie sobre el suelo van en su suelo.
 Choose a room first: outlets, switches and heating circuit manifolds go on its walls.	Zuerst einen Raum wählen: Dosen, Schalter und Heizkreisverteiler kommen an seine Wände.	Choisissez d'abord une salle : prises, interrupteurs et collecteurs de chauffage se posent sur ses murs.	Elija primero una sala: tomas, interruptores y colectores de calefacción van en sus paredes.
 Choose a room first: wall-mounted parts go on its walls and ceiling.	Zuerst einen Raum wählen: Wandmontage-Artikel kommen an seine Wände und Decke.	Choisissez d'abord une salle : les articles à montage mural vont sur ses murs et son plafond.	Elija primero una sala: los artículos de montaje mural van en sus paredes y techo.
+Choose a scheme	Schema wählen	Choisir un schéma	Elegir un esquema
 Choose a symbol in the Insert center: it gets the tag {}	Ein Symbol im Einfügezentrum wählen: es erhält das Kennzeichen {}	Choisir un symbole dans le Centre d'insertion : il reçoit le repère {}	Elija un símbolo en el centro de inserción: recibe la designación {}
 Choose all	Alle auswählen	Tout choisir	Elegir todos
 Choose another project	Anderes Projekt wählen	Choisir un autre projet	Elegir otro proyecto
@@ -1963,6 +1964,8 @@ Filter by name	Nach Namen filtern	Filtrer par nom	Filtrar por nombre
 Filter fails	Filter schlägt fehl	Le filtre échoue	El filtro falla
 Filter of the navigator	Filter des Navigators	Filtre du navigateur	Filtro del navegador
 Filter parts	Artikel filtern	Filtrer les articles	Filtrar artículos
+Filter schemes (JSON)	Filterschemata (JSON)	Schémas de filtre (JSON)	Esquemas de filtro (JSON)
+Filter schemes imported: {}	Filterschemata importiert: {}	Schémas de filtre importés : {}	Esquemas de filtro importados: {}
 Filter…	Filter …	Filtre…	Filtro…
 Find	Suchen	Rechercher	Buscar
 Find a command	Befehl suchen	Rechercher une commande	Buscar un comando
@@ -2579,6 +2582,7 @@ Keeps the files' values	Behält die Werte der Dateien	Garde les valeurs des fich
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Hält die Seite fest: Querverweise und Sprünge aus den Navigatoren öffnen ihr Ziel in einer zweiten Seite	Garde la page telle quelle : les renvois et les sauts depuis les navigateurs ouvrent leur cible dans une deuxième page	Mantiene la página donde está: las referencias cruzadas y los saltos desde los navegadores abren su destino en una segunda página
 Keeps the picture of the view as it is now; it no longer follows the layout	Behält das Bild der Ansicht, wie es jetzt ist; sie folgt dem Aufbau nicht mehr	Garde l'image de la vue telle qu'elle est ; elle ne suit plus l'implantation	Conserva la imagen de la vista tal como está; ya no sigue el montaje
 Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Speichert die Einstellungen unter diesem Namen, anstelle derer, die das Profil dieses Namens hat; ein Passwort wird nie gespeichert	Conserve les réglages sous ce nom, à la place de ceux du profil de ce nom ; un mot de passe n'est jamais conservé	Guarda los ajustes con este nombre, en lugar de los que tiene el perfil de ese nombre; una contraseña nunca se guarda
+Keeps this filter for every project; a scheme of the same name is replaced	Behält diesen Filter für jedes Projekt; ein Schema mit demselben Namen wird ersetzt	Garde ce filtre pour chaque projet ; un schéma du même nom est remplacé	Guarda este filtro para cada proyecto; se sustituye un esquema con el mismo nombre
 Kept as	Gespeichert als	Enregistré comme	Guardado como
 Kept changes	Aufbewahrte Änderungen	Modifications conservées	Cambios conservados
 Kept in the file and written back, but this version cannot show them	Bleiben in der Datei erhalten und werden zurückgeschrieben, diese Version kann sie aber nicht anzeigen	Conservées dans le fichier et réécrites, mais cette version ne peut pas les afficher	Se conservan en el archivo y se vuelven a escribir, pero esta versión no puede mostrarlos
@@ -5417,6 +5421,7 @@ The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XM
 The files are being read	Die Dateien werden gelesen	Les fichiers sont en cours de lecture	Se están leyendo los archivos
 The files' values were kept	Die Werte der Dateien wurden beibehalten	Les valeurs des fichiers ont été conservées	Se conservaron los valores de los archivos
 The filter as an expression: true for the objects listed	Der Filter als Ausdruck: wahr für die gelisteten Objekte	Le filtre comme expression : vrai pour les objets listés	El filtro como expresión: verdadero para los objetos listados
+The filter schemes of the file are there already	Die Filterschemata der Datei sind bereits vorhanden	Les schémas de filtre du fichier existent déjà	Los esquemas de filtro del archivo ya existen
 The filtered view is stored in the project; the view of the program stays as it is.	Die gefilterte Ansicht wird im Projekt gespeichert; die Ansicht des Programms bleibt, wie sie ist.	La vue filtrée est enregistrée dans le projet ; la vue du programme reste telle quelle.	La vista filtrada se guarda en el proyecto; la vista del programa queda como está.
 The finding is not among the messages shown: check the project again	Die Meldung ist nicht unter den gezeigten: Prüfen Sie das Projekt erneut	Le message n'est pas parmi ceux affichés : vérifiez le projet de nouveau	El mensaje no está entre los mostrados: compruebe el proyecto de nuevo
 The findings are those of an earlier state of the project	Die Befunde sind die eines früheren Stands des Projekts	Les constats sont ceux d’un état antérieur du projet	Los hallazgos son los de un estado anterior del proyecto
@@ -6338,6 +6343,7 @@ You may only view this project.	Sie dürfen dieses Projekt nur ansehen.	Vous pou
 You may only view {}: nothing can be copied into it.	Sie dürfen {} nur ansehen: Es kann nichts hineinkopiert werden.	Vous pouvez seulement consulter {} : rien ne peut y être copié.	Solo puede ver {}: no se puede copiar nada en él.
 You may review this project: comments, markup and approvals, no other changes.	Sie dürfen dieses Projekt prüfen: Kommentare, Markierungen und Freigaben, keine anderen Änderungen.	Vous pouvez réviser ce projet : commentaires, annotations et approbations, aucune autre modification.	Puede revisar este proyecto: comentarios, marcas y aprobaciones, ningún otro cambio.
 You use OpenECraft {}. Each version has a page with its changes.	Sie verwenden OpenECraft {}. Jede Version hat eine Seite mit ihren Änderungen.	Vous utilisez OpenECraft {}. Chaque version a une page avec ses modifications.	Usa OpenECraft {}. Cada versión tiene una página con sus cambios.
+Your filter schemes, the same in every project	Ihre Filterschemata, in jedem Projekt dieselben	Vos schémas de filtre, les mêmes dans chaque projet	Sus esquemas de filtro, los mismos en cada proyecto
 Your sign-in to the project server is no longer valid. Sign in again in the Project server pane; your changes are kept.	Ihre Anmeldung am Projektserver ist nicht mehr gültig. Melden Sie sich im Bereich Projektserver erneut an; Ihre Änderungen bleiben erhalten.	Votre connexion au serveur de projets n'est plus valide. Reconnectez-vous dans le volet Serveur de projets ; vos modifications sont conservées.	Su inicio de sesión en el servidor de proyectos ya no es válido. Inicie sesión de nuevo en el panel Servidor de proyectos; sus cambios se conservan.
 Your unsaved changes of it are taken back	Ihre ungespeicherten Änderungen daran werden zurückgenommen	Vos modifications non enregistrées sont annulées	Sus cambios no guardados se deshacen
 Your version of {}	Ihre Fassung vom {}	Votre version du {}	Su versión del {}

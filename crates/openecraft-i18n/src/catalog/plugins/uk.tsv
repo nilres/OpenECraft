@@ -824,7 +824,6 @@ Name of the revision style; empty: the built-in style	Назва стилю ре
 Name of the revision the changes are marked since; empty: the last released one	Назва ревізії, з якої позначаються зміни; порожньо: остання випущена
 Name of the safety function to remove	Назва функції безпеки для вилучення
 Name of the scenario	Назва сценарію
-Name of the scheme	Назва схеми
 Name of the scheme (empty: the selected one)	Назва схеми (порожньо: вибрана)
 Name of the segment	Назва сегмента
 Name of the title block (with page_type: empty removes the choice)	Назва основного напису (з page_type: порожньо видаляє вибір)

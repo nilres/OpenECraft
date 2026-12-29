@@ -486,6 +486,7 @@ Name (default: the name of the file)	Назва (типово: назва фай
 Name of the copy	Назва копії
 Name of the plot, e.g. the cadastral parcel	Назва ділянки, напр. кадастрова ділянка
 Name of the point, e.g. a survey point	Назва точки, напр. геодезичний пункт
+Name of the scheme	Назва схеми
 Name of the template	Назва шаблону
 Name of the title block	Назва основного напису
 Net	Мережа
