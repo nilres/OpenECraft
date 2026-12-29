@@ -1272,9 +1272,11 @@ impl Session {
     /// ([`Analysis::routes_pending`]) and the front end searches routings elsewhere:
     /// it is to search the routing of the project as it is now, then call
     /// [`Session::routing_asked`] and, once it is found, [`Session::routing_found`].
-    /// Not during an edit: its next step would make the routing useless.
+    /// Not during an edit: its next step would make the routing useless. Nor while the next analysis
+    /// takes the one found, or searches here.
     pub fn routing_wanted(&self) -> bool {
-        self.elsewhere && self.asked.is_none() && self.awaiting.is_none() && self.opening.is_none() && self.analysis.routes_pending && !self.has_open_ops()
+        let under_way = self.asked.is_some() || self.awaiting.is_some() || self.opening.is_some() || self.found.is_some() || self.route_here;
+        self.elsewhere && !under_way && self.analysis.routes_pending && !self.has_open_ops()
     }
 
     /// The routing of the project as it is now is being searched elsewhere.
