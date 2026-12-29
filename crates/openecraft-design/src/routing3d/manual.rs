@@ -1262,7 +1262,7 @@ impl Laying<'_> {
     /// What it costs to run where the others are: nothing apart from them, a little beside
     /// them in a cable duct; `None` where it runs into one. Where both come up to their
     /// ends they converge.
-    fn beside(&self, points: &[V3]) -> Option<f32> {
+    pub(super) fn beside(&self, points: &[V3]) -> Option<f32> {
         let zone = self.space.end_zone(self.req);
         // Over the hinge of a door they run close together: there one may touch another.
         let part = if self.door == [false; 2] { 1.0 } else { 0.5 };
@@ -1501,6 +1501,11 @@ impl Laying<'_> {
     /// straight out of the ends of the leg (`ends`), and straight on from the other places in the
     /// direction `leave`; on a lane of its own beside the routes laid already.
     fn in_duct_network(&self, p: V3, q: V3, ends: [bool; 2], leave: [V3; 2]) -> Option<Stretch> {
+        self.in_ducts_round(p, q, ends, leave, DETOUR)
+    }
+
+    /// The same, from beside the ducts at most `most` times as far round as straight there.
+    fn in_ducts_round(&self, p: V3, q: V3, ends: [bool; 2], leave: [V3; 2], most: f32) -> Option<Stretch> {
         let ducts = self.ducts?;
         let at = [p, q];
         let leave = [0, 1].map(|i| if ends[i] { self.req.leave[i] } else { leave[i] });
@@ -1516,7 +1521,7 @@ impl Laying<'_> {
         let shortest = ducts([0, 1].map(|i| DuctEnd { on: [0.0; 3], ..toward(i, at[i]) })).map_or(0.0, |way| grid::length(&way));
         // Beside the ducts, on the way to them: no way round through them and back to it.
         let beside_ducts = (0..2).any(|i| !ends[i] && !self.space.in_channel(at[i], self.req));
-        if beside_ducts && shortest > DETOUR * square(flat(p), flat(q)) {
+        if beside_ducts && shortest > most * square(flat(p), flat(q)) {
             return None;
         }
         // From the hinge, in front of the ducts: down to the level in them there.
@@ -2425,7 +2430,7 @@ impl Laying<'_> {
                 if let Some(lane) = self.lane((from, to), &line, aside).map(|l| Lane { leave_out, auto, ..l }) {
                     // In the cable ducts the other one runs in, too: beside them where there is no room.
                     let with = self.space.in_ducts(&between(&line, nearest_along(&line, from), nearest_along(&line, to))).min(lane.free);
-                    let out = (with - self.space.in_ducts(&lane.shared) - 0.25 * lane.free).max(0.0);
+                    let out = (with - self.space.in_ducts(&lane.shared) - 0.05 * lane.free).max(0.0);
                     let more = more + x + y + OUT_COST * out + SIDE_COST * changes(&lane);
                     lanes.push((more + lane.at_least(a, b), more, n, lane));
                 }
@@ -2452,7 +2457,8 @@ impl Laying<'_> {
             }
         }
         // (On the lane chosen only: too slow to compare them.)
-        if let Some(k) = on.filter(|_| open.contains(&true) || auto.contains(&true)) {
+        let far = best.as_ref().is_some_and(|b| self.bare(&b.1) > FAR_OUTSIDE);
+        if let Some(k) = on.filter(|_| open.contains(&true) || auto.contains(&true) || far && self.ducts.is_some()) {
             let (_, more, _, lane) = lanes.swap_remove(k);
             best = self.on_lane((a, b), ends, &Lane { open, neat: true, ..lane }).map(|(cost, points)| (cost + more, points)).or(best);
         }
@@ -2572,14 +2578,22 @@ impl Laying<'_> {
             return best;
         }
         let beside = grid::length(lane);
-        // Asked for: as a wire without control points, straight on from where the lane begins.
-        if (auto || open) && end {
+        // (Longer only as far as the automatic routing would go for what then runs in the ducts.)
+        let length = |w: &(f32, Vec<V3>, f32)| grid::length(&w.1) + beside - w.2;
+        let weighed = |w: &(f32, Vec<V3>, f32)| length(w) + (self.automatic.free_factor - 1.0) * self.bare(&w.1);
+        let direct = best.clone();
+        let as_short = |w: &(f32, Vec<V3>, f32)| auto || direct.as_ref().is_none_or(|b| 2.0 * self.bare(&w.1) < bare && length(w) < LONGER_IN_DUCTS * (grid::length(&b.1) + beside) || weighed(w) < weighed(b));
+        // Asked for, or a long way in front of the devices: as a wire without control points, straight on from where the lane begins.
+        if (auto || open || neat && bare > FAR_OUTSIDE) && end {
             // (A little before that where its bend has no room there, or it runs into another one.)
             let mut best: Option<(f32, Vec<V3>, f32)> = None;
-            for cut in (0..JOINS).map(|k| 0.5 * step * k as f32).take_while(|cut| *cut <= room.max(0.0)) {
+            // (Or where it comes into the cable ducts.)
+            let farther = if auto || open { Vec::new() } else { self.duct_starts(lane) };
+            let most = if auto || open { DETOUR } else { self.automatic.free_factor };
+            for cut in (0..JOINS).map(|k| 0.5 * step * k as f32).chain(farther).filter(|cut| *cut <= room.max(0.0)) {
                 let at = between(lane, cut, beside);
                 let on = norm(sub(at[0], at[1]));
-                let way = if i == 0 { self.in_duct_network(q, at[0], [true, false], [[0.0; 3], on]) } else { self.in_duct_network(at[0], q, [false, true], [on, [0.0; 3]]) };
+                let way = if i == 0 { self.in_ducts_round(q, at[0], [true, false], [[0.0; 3], on], most) } else { self.in_ducts_round(at[0], q, [false, true], [on, [0.0; 3]], most) };
                 if let Some(mut way) = way {
                     if i == 1 {
                         way.points.reverse();
@@ -2593,8 +2607,8 @@ impl Laying<'_> {
                     }
                 }
             }
-            if best.is_some() {
-                return best;
+            if let Some(way) = best.filter(|w| open || as_short(w)) {
+                return Some(way);
             }
         }
         if bare <= FAR_OUTSIDE && !auto {
@@ -2652,11 +2666,34 @@ impl Laying<'_> {
         let on = (1..JOINS).map(|k| least + step * k as f32).take_while(|cut| *cut <= room);
         let way = fit.into_iter().map(|w| w.0).min_by(cheaper);
         let way = way.or_else(|| on.filter_map(onto).find(|w| w.1).map(|w| w.0));
+        // Back the way it came: it turns round on another lane of the cable duct.
+        let way = way.or_else(|| self.turned_round(i, q, lane).filter(|_| end).map(|way| (way.cost, way.points, 0.0)));
         let way = way.or_else(|| tight.into_iter().map(|w| w.0).filter(|w| best.is_none() || !turns_back(w)).min_by(cheaper));
-        let as_short = |w: &(f32, Vec<V3>, f32)| auto || best.as_ref().is_none_or(|b| 2.0 * self.bare(&w.1) < bare && grid::length(&w.1) + beside - w.2 < LONGER_IN_DUCTS * (grid::length(&b.1) + beside));
         let way = way.filter(as_short).map(|(cost, points, cut)| (cost + if best.is_none() { TIGHT_COST } else { 0.0 } + if auto && end && self.ducts.is_some() { ASLANT_COST } else { 0.0 }, points, cut));
         // (Straight across the enclosure only where no lane is reached through the ducts.)
         way.or_else(|| best.map(|(cost, points, cut)| (cost + if auto && bare > FAR_OUTSIDE { TIGHT_COST } else { 0.0 }, points, cut)))
+    }
+
+    /// The way from the end `i` of the leg at `q` to where `lane` begins in a cable duct (to it, seen from the lane), for one
+    /// that comes back along the duct there: straight on from the lane, and over to another lane of the duct.
+    fn turned_round(&self, i: usize, q: V3, lane: &[V3]) -> Option<Stretch> {
+        let (at, on) = (*lane.first()?, norm(sub(*lane.first()?, *lane.get(1)?)));
+        let least = 2.0 * self.tangent(std::f32::consts::FRAC_PI_2) + 0.5;
+        let out = add(at, scale(on, least));
+        // (Behind or in front of itself only where there is no room at a side.)
+        let aside = [[on[1], on[0], 0.0], [-on[1], -on[0], 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, -1.0]];
+        let ways = aside.into_iter().filter(|e| on[2].abs() < 0.02 && dot(*e, on).abs() < 0.02).filter_map(|e| {
+            let over = add(out, scale(e, least));
+            let clear = [out, over].into_iter().all(|p| self.space.in_channel(p, self.req)) && self.space.line_clear(&[at, out, over], [false; 2], self.req);
+            let back = scale(on, -1.0);
+            let mut way = if !clear { None } else if i == 0 { self.in_duct_network(q, over, [true, false], [[0.0; 3], back]) } else { self.in_duct_network(over, q, [false, true], [back, [0.0; 3]]) }?;
+            if i == 1 {
+                way.points.reverse();
+            }
+            way.points.extend([out, at]);
+            Some(Stretch { cost: way.cost + 2.0 * least + SLANT_COST * e[2].abs(), ..way })
+        });
+        ways.min_by(|a, b| a.cost.total_cmp(&b.cost))
     }
 
     /// How far along `lane`, which begins outside of the cable ducts, it comes into one, and

@@ -2812,6 +2812,19 @@ impl Space {
         })
     }
 
+    /// The insides of the cable ducts, as the 3D view lays the ways out in them.
+    pub(super) fn channels(&self) -> Vec<super::bundles::Channel> {
+        let inside = |d: &DuctBox| {
+            let (mut lo, mut hi, side) = (d.lo, d.hi, 3 - d.axis - d.depth);
+            (lo[side], hi[side]) = (lo[side] + d.base, hi[side] - d.base);
+            (lo[d.depth], hi[d.depth]) = if d.down { (d.hi[d.depth] - d.top, d.hi[d.depth] - d.base) } else { (d.lo[d.depth] + d.base, d.lo[d.depth] + d.top) };
+            let mut floor = [0.0; 3];
+            floor[d.depth] = if d.down { -1.0 } else { 1.0 };
+            super::bundles::Channel { inside: (lo, hi), floor, rim: d.rim - d.base, wall: d.base, from_floor: false }
+        };
+        self.ducts.iter().map(inside).collect()
+    }
+
     /// The width of the narrowest slot of a duct wall the route along `points` runs through
     /// (not where another duct opens into the duct there, nor over its ends).
     pub(super) fn narrowest_slot(&self, points: &[V3]) -> Option<f32> {

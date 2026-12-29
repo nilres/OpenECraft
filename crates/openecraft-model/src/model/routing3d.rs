@@ -402,6 +402,11 @@ impl super::panel::Layout {
         Some(RouteControl { key, points, slant_end, auto_end, follow, then, layer, strip, lift: 0.0, lanes: Vec::new() })
     }
 
+    /// A fingerprint of what stands in the enclosures.
+    pub fn standing(&self) -> u32 {
+        fingerprint(&self.enclosures).max(1)
+    }
+
     /// Whether a route is laid by hand at all.
     pub fn lays_by_hand(&self) -> bool {
         self.route_rules.iter().any(RouteRule::lays)
@@ -542,9 +547,25 @@ pub struct HandWay {
     pub bend_radius: f32,
     /// Its legs, one per line-up or room.
     pub legs: Vec<HandLeg>,
+    /// How they lay when it was laid, where something drove it away since: it goes back there once it can.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub home: Vec<HandLeg>,
+    /// [`Layout::standing`](super::panel::Layout::standing) then, where it has something to tell (else 0): it is tried
+    /// anew once something else stands there.
+    #[serde(skip_serializing_if = "nothing_told")]
+    pub standing: u32,
     /// Its lanes beside the routes it follows on a door.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub lanes: Vec<DoorLane>,
+}
+
+fn nothing_told(standing: &u32) -> bool {
+    *standing == 0
+}
+
+fn fingerprint(of: &impl Serialize) -> u32 {
+    let said = serde_json::to_vec(of).unwrap_or_default();
+    said.iter().fold(0x811c_9dc5, |h, b| (h ^ u32::from(*b)).wrapping_mul(0x0100_0193))
 }
 
 /// The lane of a route beside one that it follows on a door.
@@ -586,6 +607,13 @@ pub struct HandLeg {
     pub tight: Vec<usize>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub detours: Vec<usize>,
+}
+
+impl HandLeg {
+    /// How much there is to tell about it: the points it misses, then where it has no room or goes a long way round.
+    pub fn told(&self) -> (usize, usize) {
+        (self.missed.len(), self.tight.len() + self.detours.len() + usize::from(self.tighter.is_some()))
+    }
 }
 
 /// What a routing rule applies to.
@@ -660,8 +688,7 @@ impl RouteRule {
     /// A fingerprint of how it lays its route by hand, without the names of the routes: those change with their devices.
     pub fn laying(&self) -> u32 {
         let (points, ..) = self.laid();
-        let said = serde_json::to_vec(&(points, self.slant_end, self.auto_end, self.leaders().count())).unwrap_or_default();
-        said.iter().fold(0x811c_9dc5, |h, b| (h ^ u32::from(*b)).wrapping_mul(0x0100_0193))
+        fingerprint(&(points, self.slant_end, self.auto_end, self.leaders().count()))
     }
 
     /// It says the whole way of its route: it has a point that is not on a door, or leads it beside another one.

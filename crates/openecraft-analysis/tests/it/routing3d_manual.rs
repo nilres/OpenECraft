@@ -1,9 +1,9 @@
 use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::model::routing3d::{ControlPoint, Joint, RouteKind, Surface};
 use openecraft_core::model::Project;
-use openecraft_core::panel::{self, EnclosureExt, Face};
+use openecraft_core::panel::{self, EnclosureExt, Face, ItemKind};
 use openecraft_core::parts::vec3::{add, dist, scale, sub, V3};
-use openecraft_core::routing3d::{controls, grid, manual, RoutedItem};
+use openecraft_core::routing3d::{controls, grid, manual, remove_control, RoutedItem};
 use openecraft_core::sample::demo_project;
 
 const LEAD: &str = "-K1:2|-X1:1";
@@ -557,7 +557,8 @@ fn a_wire_that_follows_makes_no_way_back_to_the_start_of_the_other_one() {
     let an = Analysis::build(&prj);
     let it = an.routing.item(key).unwrap();
     let start = it.ends[0].point.unwrap();
-    let back = it.points.iter().map(|q| q[0]).fold(f32::INFINITY, f32::min);
+    // (Farther on it leaves the other one through the cable duct at the left.)
+    let back = it.points.iter().filter(|q| q[1] > 400.0).map(|q| q[0]).fold(f32::INFINITY, f32::min);
     assert!(it.follows.is_some() && back > start[0] - 45.0, "from {start:?}: {:?}", it.points);
 }
 
@@ -619,6 +620,47 @@ fn a_wire_that_follows_leaves_the_other_one_through_the_cable_ducts() {
     // No long stretch in front of the devices.
     let in_front: f32 = it.points.windows(2).filter(|s| s[0][2].min(s[1][2]) > 90.0).map(|s| dist(s[0], s[1])).sum();
     assert!(it.follows.is_some() && in_front < 100.0, "{in_front}: {:?}", it.points);
+}
+
+/// The other one begins far beside the device of the wire that follows it: up to there, too, it runs through the ducts.
+#[test]
+fn a_wire_that_follows_comes_to_the_other_one_through_the_cable_ducts() {
+    let (lead, key) = ("-S3:13|-K1:13", "-X1:PE|-T1:PE");
+    let mut prj = demo_project();
+    led_through(&mut prj, lead, &[(530.0, 500.0)]);
+    let an = Analysis::build(&prj);
+    manual::follow(&mut prj, &an.routing, &an.wiring, key, lead).unwrap();
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(key).unwrap();
+    assert!(it.follows.is_some() && it.free < 450.0, "{} mm outside of the ducts: {:?}", it.free, it.points);
+}
+
+/// Up to a place past its device: it turns round in the cable duct and comes back in right angles, not aslant.
+#[test]
+fn a_wire_that_follows_too_far_turns_round_in_the_cable_duct() {
+    let (lead, key) = ("-S3:14|-Q1:21", "-S3:13|-K1:13");
+    let mut prj = demo_project();
+    let door = |prj: &Project, x: f32| ControlPoint { on: Some(Surface::Face(Face::Door)), auto: true, ..plate(prj, x, 190.0) };
+    let an = Analysis::build(&prj);
+    let at = door(&prj, 300.0);
+    manual::lay(&mut prj, &an.routing, lead, vec![at], false).unwrap();
+    prj.edit_control(lead, |c| c.auto_end = true);
+    let an = Analysis::build(&prj);
+    manual::follow(&mut prj, &an.routing, &an.wiring, key, lead).unwrap();
+    for (joint, at) in [(Joint::From, door(&prj, 280.0)), (Joint::To, plate(&prj, 20.0, 110.0))] {
+        let an = Analysis::build(&prj);
+        manual::join(&mut prj, &an.routing, key, joint, Some(at), 0).unwrap();
+    }
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(key).unwrap();
+    let left = it.points.windows(2).rposition(|s| grid::dist_to_segment(it.controls[1], s[0], s[1]) < 10.0).unwrap();
+    let aslant = |s: &&[V3]| {
+        let mut d: V3 = std::array::from_fn(|k| (s[1][k] - s[0][k]).abs());
+        d.sort_by(f32::total_cmp);
+        d[1] > 15.0
+    };
+    assert!(it.control_error.is_none() && it.points.len() > left + 4, "{:?} {:?}", it.control_error, it.points);
+    assert_eq!(it.points[left..].windows(2).filter(aslant).count(), 0, "{:?}", it.points);
 }
 
 /// The wires of the demo and their lengths (mm) before routes could be laid by hand.
@@ -819,6 +861,68 @@ fn only_the_ends_of_wires_laid_by_hand_go_along_with_a_device() {
         assert!((ends[1][0] - ends[0][0] - 20.0).abs() < 0.1, "{key}: {:?}", it.points);
         let moved: Vec<&V3> = was.points.iter().filter(|q| dist(**q, ends[0]) > 150.0 && !passes(it, **q)).collect();
         assert!(moved.is_empty(), "{key}: {moved:?} {:?}", it.points);
+    }
+}
+
+/// What is moved and moved back leaves the routes laid by hand as they were, also what they tell.
+#[test]
+fn a_route_laid_by_hand_goes_back_to_its_place_with_what_drove_it_away() {
+    let mut prj = demo_project();
+    let keys = [LEAD, FIRST, SECOND];
+    for key in keys {
+        led_through(&mut prj, key, &[(20.0, 480.0)]);
+    }
+    let state = |prj: &Project| {
+        let an = openecraft_analysis::checked_analysis(prj);
+        (keys.map(|key| an.routing.item(key).unwrap().points.clone()), an.routing.problems.iter().map(|p| p.message.clone()).collect::<Vec<_>>())
+    };
+    let was = state(&prj);
+    for (by, back) in [(25.0, false), (-25.0, true)] {
+        let an = Analysis::build(&prj);
+        manual::remember(&mut prj, &an.routing);
+        // The cable duct left of the devices, and the wires in it.
+        prj.layout.enclosures[0].items.iter_mut().find(|i| i.kind == ItemKind::Duct && i.h > i.w && i.x < 100.0).unwrap().x += by;
+        let now = state(&prj);
+        assert_eq!(now == was, back, "{was:?} {now:?}");
+    }
+}
+
+/// One that tells to have too little room lies where it is when another one goes, too.
+#[test]
+fn a_route_laid_by_hand_that_lacks_room_stays_where_it_is_when_another_one_goes() {
+    let mut prj = demo_project();
+    let keys = [LEAD, FIRST, SECOND];
+    for key in keys {
+        led_through(&mut prj, key, &[(530.0, 300.0)]);
+    }
+    let an = Analysis::build(&prj);
+    manual::remember(&mut prj, &an.routing);
+    remove_control(&mut prj, LEAD, None).unwrap();
+    let now = Analysis::build(&prj);
+    for key in &keys[1..] {
+        assert_eq!(now.routing.item(key).unwrap().points, an.routing.item(key).unwrap().points, "{key}");
+    }
+}
+
+/// Wires laid by hand through one place in a cable duct lie beside each other in it and stay there when one of them goes.
+#[test]
+fn wires_laid_by_hand_in_one_duct_keep_their_lanes_when_one_of_them_goes() {
+    let mut prj = demo_project();
+    let keys = ["-Q1:2|-K1:1", "-Q1:4|-K1:3", "-Q1:6|-K1:5"];
+    for key in keys {
+        led_through(&mut prj, key, &[(530.0, 200.0)]);
+    }
+    let an = Analysis::build(&prj);
+    let item = |key: &str| an.routing.item(key).unwrap();
+    for (key, other) in [(keys[0], keys[1]), (keys[1], keys[2]), (keys[0], keys[2])] {
+        let shared = beside(item(key), item(other), 0.9 * item(key).diameter);
+        assert!(shared < 0.1, "{key} runs {shared} of its way inside {other}");
+    }
+    manual::remember(&mut prj, &an.routing);
+    remove_control(&mut prj, keys[0], None).unwrap();
+    let now = Analysis::build(&prj);
+    for key in &keys[1..] {
+        assert_eq!(now.routing.item(key).unwrap().points, item(key).points, "{key}");
     }
 }
 
