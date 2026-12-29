@@ -482,11 +482,21 @@ pub fn library_symbol<'a>(prj: &'a Project, key: &str) -> Option<&'a UserSymbol>
     })
 }
 
+/// Function kind of a built-in symbol: the one its shipped file names, of a national set that of the IEC symbol.
+fn shipped_kind(key: &str) -> Option<openecraft_parts::FnKind> {
+    symbols::iec_kind(symbols::iec_equivalent(key).unwrap_or(key))
+}
+
 impl Project {
+    /// The placed symbol is one of the project's own library.
+    pub fn draws_own(&self, s: &crate::model::SymbolInst) -> bool {
+        project_symbol(self, s.library_key()).is_some()
+    }
+
     /// Function kind of the symbol `key` as the project has it: for a symbol of the project that of its PLC point, else the kind it
     /// names, else that of the symbol it is a copy of while it has the same function, else that of its contact. A PLC card has none.
     pub fn symbol_kind(&self, key: &str) -> Option<openecraft_parts::FnKind> {
-        if let Some(kind) = crate::parts::kind_of_symbol(key) {
+        if let Some(kind) = shipped_kind(key) {
             return Some(kind);
         }
         // Asked for every placed symbol: kept with the symbols of the project, unless a list of standards has a say in it.
@@ -511,7 +521,7 @@ impl Project {
         use openecraft_parts::FnKind;
         let known = |key: &str| {
             let own = || library_symbol(self, key).and_then(|u| u.function_kind).filter(|k| *k != FnKind::Generic);
-            crate::parts::kind_of_symbol(key).or_else(own)
+            shipped_kind(key).or_else(own)
         };
         let def = self.symbol(key)?;
         let func = def.func;

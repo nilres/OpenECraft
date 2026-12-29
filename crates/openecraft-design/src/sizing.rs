@@ -334,9 +334,9 @@ fn unknown_kinds(prj: &Project, nl: &Netlist) -> Vec<(IssueText, (usize, u64))> 
     let own = |s: &SymbolInst| {
         !s.tag.is_empty()
             && !s.is_placement()
-            && s.function_def.is_empty()
+            && prj.function_of(s).function_def.is_empty()
             && kind_of(prj, s).is_none()
-            && crate::symlib::project_symbol(prj, s.library_key()).is_some()
+            && prj.draws_own(s)
             && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. }))
             && crate::ratings::consumption_at(prj, &s.tag, None).is_none()
     };
