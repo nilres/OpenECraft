@@ -27,12 +27,13 @@ pub enum KeptReason {
 
 /// The kept copies as an application stores them between sessions.
 pub fn kept_to_json(kept: &[Kept]) -> String {
-    serde_json::to_string(kept).unwrap_or_default()
+    let kept: Vec<Kept> = kept.to_vec();
+    crate::engine::journal::to_json(&kept).unwrap_or_else(|_| serde_json::to_string(&kept).unwrap_or_default())
 }
 
 /// The copies of [`kept_to_json`]; none for something else.
 pub fn kept_from_json(text: &str) -> Option<Vec<Kept>> {
-    serde_json::from_str(text).ok()
+    crate::engine::journal::read_json(text.as_bytes()).ok()
 }
 
 /// Local version of `targets` of a shared project, replaced by the server's version

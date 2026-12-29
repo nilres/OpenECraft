@@ -1121,6 +1121,7 @@ strip {} mm, {}	csupaszítás {} mm, {}
 the disk is full	a lemez megtelt
 the file exists already	a fájl már létezik
 this is a folder	ez egy mappa
+unknown	ismeretlen
 yes	igen
 {} %	{} %
 {} (spare)	{} (tartalék)

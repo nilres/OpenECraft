@@ -1119,6 +1119,7 @@ strip {} mm, {}	soyma {} mm, {}
 the disk is full	disk dolu
 the file exists already	dosya zaten var
 this is a folder	bu bir klasör
+unknown	bilinmiyor
 yes	evet
 {} %	{} %
 {} (spare)	{} (yedek)

@@ -533,6 +533,10 @@ impl Session {
                     Ok(seq) => local::Answer::Folded { seq },
                     Err(why) => local::Answer::Refused(why),
                 },
+                local::Request::Project => match (&self.project, &self.hosting) {
+                    (Some(prj), Some(h)) => local::project_for_guest(prj, h.journal.seq()),
+                    _ => local::Answer::Refused(super::no_project()),
+                },
                 local::Request::Apply(txn) => self.apply_for_client(txn, &author),
                 // Answered by the listener.
                 _ => local::Answer::Refused(String::new()),
