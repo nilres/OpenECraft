@@ -69,6 +69,18 @@ placée en
 `x` / `y` comme boîte de macro, ou devient une nouvelle page après `page` si elle contient une page entière. Sans fichier, `make_macro` renvoie une macro en JSON et
 `insert_macro` la prend, ou une bibliothèque, sous forme de texte.
 
+**Projets de macros :** un projet dont la propriété de projet **Projet de macros**
+est activée contient des macros à générer. Chaque boîte de macro d'une page de dessin
+est une macro de fenêtre, chaque page avec la propriété de page **Macro : nom** une
+macro de page ; les boîtes d'un même nom sont ses variantes et ses types de
+représentation (unifilaire depuis une boîte sur une page de vue d'ensemble ou avec
+`representation`). **Générer les macros** (*Insertion › Macros*) les génère toutes
+dans la bibliothèque de macros ; la commande `generate_macros` les renvoie, l'outil de
+ligne de commande `generate_macro_files` (`folder`) écrit un fichier de macro par
+macro, et `define_macro_box` fait des éléments d'une page une boîte (`ids`, `name`,
+`variant`, `representation`). Une variante ou un type de représentation défini deux
+fois est refusé.
+
 **Types de représentation :** une macro peut contenir des éléments multifilaires,
 unifilaires, d'implantation et de préplanification. Placée sur une page de vue
 d'ensemble, elle dessine ses éléments unifilaires, sur une implantation ses éléments

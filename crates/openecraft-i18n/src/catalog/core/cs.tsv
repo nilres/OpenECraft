@@ -94,6 +94,7 @@ Accuracy	Přesnost
 Accuracy class	Třída přesnosti
 Activate option {} first: it hides content of these pages	Nejprve aktivujte volbu {}: skrývá obsah těchto stránek
 Activate option {} in the target project first	Nejprve aktivujte volbu {} v cílovém projektu
+Active channel of a safety pair	Aktivní kanál bezpečnostního páru
 Active representation types	Aktivní typy zobrazení
 Actuated by	Ovládáno
 Actuation	Ovládání
@@ -1953,6 +1954,8 @@ Safe torque off (STO)	Bezpečně vypnutý moment (STO)
 Safety	Bezpečnost
 Safety and security	Bezpečnost a ochrana
 Safety category	Bezpečnostní kategorie
+Safety channel pair {} of card {} has no active point	Pár bezpečnostních kanálů {} karty {} nemá žádný aktivní bod
+Safety channel pair {} of card {} has {} active points	Pár bezpečnostních kanálů {} karty {} má {} aktivní body
 Safety function {} has no subsystems	Bezpečnostní funkce {} nemá žádné subsystémy
 Safety function {} reaches PL {}, PL {} is required	Bezpečnostní funkce {} dosahuje PL {}, požadováno je PL {}
 Safety function {}: {}	Bezpečnostní funkce {}: {}

@@ -196,6 +196,7 @@ fn proposal_json(p: &pp::Proposal) -> Value {
 
 fn report(prj: &Project, idx: &Index) -> Table {
     let mut t = Table::new([tr_const!("Segment"), tr_const!("Device tag"), tr_const!("Kind"), tr_const!("Description"), tr_const!("Power (kW)"), tr_const!("Voltage"), tr_const!("Part"), tr_const!("State")]);
+    t.other_tag_columns = vec![1];
     for r in pp::rows(prj, idx) {
         let power = if r.device.power > 0.0 { r.device.power.to_string() } else { String::new() };
         t.push(vec![r.path, r.tag, r.device.kind, r.device.description, power, r.device.voltage, r.device.part, r.state.title().to_string()], None);

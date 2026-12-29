@@ -540,5 +540,8 @@
 540	project.part_currency
 541	part.erp_number
 542	part.pdm_number
-543	device.motors_together
-544	project.motors_together
+543	project.macro_project
+544	page.macro_name
+545	plc.active_channel
+546	device.motors_together
+547	project.motors_together

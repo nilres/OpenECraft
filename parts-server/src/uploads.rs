@@ -82,10 +82,10 @@ pub struct Uploads {
 }
 
 impl Uploads {
-    /// The uploads of `config`; files left in its folder by an earlier run are removed.
+    /// The uploads of `config`; uploads left in its folder by an earlier run are removed.
     pub fn new(config: Config) -> std::io::Result<Arc<Uploads>> {
         std::fs::create_dir_all(&config.dir)?;
-        for entry in std::fs::read_dir(&config.dir)?.flatten() {
+        for entry in std::fs::read_dir(&config.dir)?.flatten().filter(|e| e.file_name().to_str().is_some_and(is_upload)) {
             let _ = std::fs::remove_file(entry.path());
         }
         Ok(Arc::new(Uploads { config, jobs: Mutex::default(), next: Mutex::new(1), queue: Mutex::default() }))
@@ -95,10 +95,14 @@ impl Uploads {
         &self.config
     }
 
-    /// Notes a new upload of `name` by `user` and gives it and the file to write it to.
+    /// Notes a new upload of `name` by `user` and gives it and the file to write it to, one
+    /// the folder does not have yet.
     pub fn begin(&self, name: &str, user: &str) -> (Job, PathBuf) {
         let id = {
             let mut next = self.next.lock().unwrap_or_else(|e| e.into_inner());
+            while self.config.dir.join(stored_name(*next)).exists() {
+                *next += 1;
+            }
             *next += 1;
             *next - 1
         };
@@ -124,7 +128,7 @@ impl Uploads {
                 None => break,
             }
         }
-        (job, self.config.dir.join(format!("{id}.edz")))
+        (job, self.config.dir.join(stored_name(id)))
     }
 
     fn jobs(&self) -> std::sync::MutexGuard<'_, Vec<Job>> {
@@ -290,6 +294,17 @@ fn answer(success: bool, out: &str, last_error: &str) -> Result<Value, String> {
         (true, None) => Err(format!("the importer gave no result: {}", out.trim())),
         (false, _) => Err(if last_error.trim().is_empty() { out.trim().to_string() } else { last_error.trim().to_string() }),
     }
+}
+
+/// The name the file of upload `id` has in the folder.
+fn stored_name(id: u64) -> String {
+    format!("upload-{id}.edz")
+}
+
+/// Whether a file of the folder is named like an upload ([`stored_name`]): others are not
+/// the server's to remove.
+fn is_upload(name: &str) -> bool {
+    name.strip_prefix("upload-").and_then(|n| n.strip_suffix(".edz")).and_then(|id| id.parse().ok()).is_some_and(|id| stored_name(id) == name)
 }
 
 /// The name of an uploaded EDZ file without folders; other files are refused, and names

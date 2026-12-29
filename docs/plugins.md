@@ -1071,6 +1071,8 @@ PLC points and drives (F10.1): `set_plc_point` sets the function definition grou
 
 PLC channels (F10.2): `set_plc_point` also sets the channel designation of a point (`channel`, the property `plc.channel_designation`), its signal type (`signal_type`: `DI`, `DO`, `AI`, `AO`, `F-DI`, `F-DO`, or two of them such as `DI/DO` for a multi-function point, `plc.signal_type`), its signal range (`signal_range`, `plc.signal_range`) and its data type (`data_type`, `plc.data_type`). A point without its own value shows that of the point its card keeps with its designation, then that of the function template of the card's part it fills: a template has the optional fields `channel`, `signal_type`, `signal_range` and `data_type`. `get_plc_points` gives `signal_type`, `signal_range` and `placed`; a point of two functions has the kind of both (`DI/DO`), and its direction and address stay those of its symbol. `set_plc_card_point` keeps a point on a card without a placed symbol (`card`, `designation` unique on the card, channel data, `address`, `symbolic`, `comment`; `remove`): `get_plc_points` lists it with `placed: false` and the unplaced functions offer it until a point of the card with its designation is placed. The open PLC functions of the part of a card without a device description are offered there too, with their channel and signal range.
 
+Safety channels, supply points and tag adoption (F10.2): the fail-safe points of a card (signal type `F-DI` or `F-DO`, or the property `plc.fail_safe`) that share a channel designation are a safety channel pair, of which one is the active point (`set_plc_point` `active`, the property `plc.active_channel`); `get_plc_points` gives `fail_safe` and `active`. `terminal_strips_and_plc` reports a pair without an active point or with several; the points of a pair share their symbolic address, which another point or pair may not use. A supply point (`power_supply`) without a channel designation of its own lists the channel of the nearest I/O point of its card above it on its page. A single PLC point that is placed takes the card of the device box it sits in, then that of the PLC symbol in the search direction of the page (`page.search_direction`, `project.search_direction`), then the card placed last.
+
 Address areas (`areas` of a module in `get_plc_hardware`, as `I0:16`: inputs or outputs, start byte, size in bits) are derived from the start bytes and the description of a card. `set_plc_card` takes `areas` to store them, which sets the start bytes too; a new start byte moves stored areas with it, and an empty text goes back to the derived ones. `plc_hardware` reports two cards of one address space whose areas share a bit. `terminal_strips_and_plc` reports a symbolic address used by more than one point of an address space, without regard to case.
 
 A drive, valve terminal or converter on a bus that is no station has bus ports of its own (`bus_ports` in `get_plc_hardware`: device, port, kind, network, address). `set_bus_port` creates or changes one, `remove_bus_port` removes it with its connections. `connect_ports` and `disconnect_port` take a port as `station:port` or `device:port`; a port without bus system joins the one of its connection. `plc_hardware` checks these devices like stations: an address used twice, a device that is not connected, a port of another kind of bus. AutomationML files contain stations only.
@@ -1140,6 +1142,13 @@ the part has none. `place_part` without `variant` and `tag` then draws the windo
 `update_macro` would draw that one in its place. `place_cabinet_device` and `place_accessory` bring the other items of the 3D
 macro, in one group with the item placed, and list them in `macro_items`; a device that is placed again only
 moves, on the same face with what is mounted on it.
+
+`list_part_variants` gives the symbol variants an EPLAN import put on a part of the project (`eplan_variants` of the
+part data): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`, `placeable`, `warnings`,
+`unresolved` and the `error` of a macro that could not be read. `set_part_variant_default` makes the `variant` with
+that key the one `place_part` places without `variant`, `remove_part_variant` takes it away; both answer with the list.
+The part data keeps the choices as `eplan_choices` (`default`, `removed`), so that another import does not undo them.
+The function types of the variants stay as imported.
 
 `place_part` and `assign_part` add the required accessories of a part the device did not have, and
 list the ones added in `accessories` and those still to choose in `offered_accessories` (so does
@@ -1293,6 +1302,15 @@ macro's own items; a mounting layout or a segment refuses it. The answer's
 `representation` names the type placed. `set_macro_representation` returns the macro
 with a type added from items of a page (`ids`), panel items of a mounting layout or the
 planned devices of a `segment`, without changing the project.
+
+In a macro project (project property `project.macro_project` set to `true`),
+`define_macro_box` makes items of a drawing page (`ids`) a macro box with `name`,
+`variant` and `representation` (`multi_line` or `single_line`, default that of the page),
+and `generate_macros` returns the macros of the project without changing it: every box a
+window macro, every page with `page.macro_name` a page macro, boxes of one name its
+variants and representation types (`macros`, `files`, `library`). The order and the
+content are the same for the same project. The command line tool `generate_macro_files`
+writes the files into `folder`.
 
 A macro with parameters takes them in `values` too, as strings, numbers or booleans, and
 `preset` names one of its value sets. Values that no combination of the macro has fail

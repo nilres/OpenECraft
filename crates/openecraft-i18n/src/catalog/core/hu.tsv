@@ -94,6 +94,7 @@ Accuracy	Pontosság
 Accuracy class	Pontossági osztály
 Activate option {} first: it hides content of these pages	Először aktiválja a(z) {} opciót: az elrejti ezeknek az oldalaknak a tartalmát
 Activate option {} in the target project first	Először aktiválja a(z) {} opciót a célprojektben
+Active channel of a safety pair	Biztonsági pár aktív csatornája
 Active representation types	Aktív ábrázolástípusok
 Actuated by	Működteti
 Actuation	Működtetés
@@ -1950,6 +1951,8 @@ Safe torque off (STO)	Biztonságos nyomatékkikapcsolás (STO)
 Safety	Biztonság
 Safety and security	Biztonság és vagyonvédelem
 Safety category	Biztonsági kategória
+Safety channel pair {} of card {} has no active point	A(z) {1} kártya {0} biztonsági csatornapárjának nincs aktív pontja
+Safety channel pair {} of card {} has {} active points	A(z) {1} kártya {0} biztonsági csatornapárjának {2} aktív pontja van
 Safety function {} has no subsystems	A(z) {} biztonsági funkciónak nincsenek alrendszerei
 Safety function {} reaches PL {}, PL {} is required	A(z) {} biztonsági funkció PL {} szintet ér el, PL {} szükséges
 Safety function {}: {}	{} biztonsági funkció: {}

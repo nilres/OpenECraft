@@ -65,6 +65,7 @@ Fits these parts	Ezekhez a cikkekhez illeszkedik
 Floor mounting	Padlóra szerelés
 Front cutout	Előlapi kivágás
 Front cutouts	Előlapi kivágások
+Function type {}	Funkciótípus {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Az alkatrész által biztosított funkciók. A készülékválasztáshoz, az érintkezőtükörhöz (tartalék érintkezők), a projektellenőrzéshez és a csatlakozásmegnevezések kiosztásához használatos. A megnevezések a szimbólum csatlakozási sorrendjében, szóközzel elválasztva szerepelnek.
 Further prices	További árak
 Generate from function template	Generálás funkciósablonból
@@ -92,6 +93,7 @@ Loading favorites…	Kedvencek betöltése…
 Loading the history…	Előzmények betöltése…
 Loading users…	Felhasználók betöltése…
 Loading {}…	{} betöltése…
+Makes it the main function, which is placed when no variant is chosen	Főfunkcióvá teszi, amely akkor kerül elhelyezésre, ha nincs változat kiválasztva
 Mark for adding to the parts database	Megjelölés az alkatrész-adatbázisba való felvételhez
 Max. mm²	Max. mm²
 Min. mm²	Min. mm²
@@ -109,6 +111,7 @@ Open GitHub issue form	GitHub issue-űrlap megnyitása
 Open datasheet	Adatlap megnyitása
 Open in the browser	Megnyitás a böngészőben
 OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	Az OpenECraft nem használ nyomkövetést és analitikát. Az Ön projektjei ott maradnak, ahová menti őket; az OpenECraft készítőinek semmi sem kerül elküldésre.
+Opens it in the symbol editor; a change shows on every placement in the project	Megnyitja a szimbólumszerkesztőben; a változás a projekt minden elhelyezésén látszik
 Opens your browser and copies the report for you to paste into the GitHub issue form.	Megnyitja a böngészőt, és kimásolja a jelentést, hogy beillessze a GitHub issue-űrlapjába.
 Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	Megnyitja a böngészőt a kitöltött jelentéssel, és kimásolja azt. Ellenőrizze, és küldje be a GitHubon.
 Other languages	További nyelvek
@@ -153,6 +156,7 @@ Screenshot saved. Attach the PNG file in the GitHub issue form.	Képernyőkép m
 Select a part to see its details.	Válasszon ki egy alkatrészt a részletei megtekintéséhez.
 Select a row, then click into the view to place it.	Jelöljön ki egy sort, majd kattintson a nézetbe az elhelyezéséhez.
 Server revision	Szerverrevízió
+Set as default	Beállítás alapértelmezettként
 Show everything (Home)	Minden megjelenítése (Home)
 Signing out…	Kijelentkezés…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Bejelentkezik a Cloudflare Access segítségével a webböngészőben, és menti a bejelentkezést ehhez a Windows-felhasználóhoz; az OpenECraft, a parancssor és az MCP ezt használja. A kijelentkezés eltávolítja.
@@ -161,6 +165,8 @@ Stands on the floor of a room	Egy helyiség padlóján áll
 Stands on the floor of a room, like pumps, tanks and compressors	Egy helyiség padlóján áll, mint a szivattyúk, tartályok és kompresszorok
 Steps to reproduce (optional)	Az előidézés lépései (nem kötelező)
 Successor {}	Utód: {}
+Symbol variants	Szimbólumváltozatok
+Symbols already placed stay as they are; another import of the part does not bring the variant back	A már elhelyezett szimbólumok változatlanok maradnak; az alkatrész újbóli importálása nem hozza vissza a változatot
 Take {} values from the technical data	{} érték átvétele a műszaki adatokból
 Technical details	Műszaki adatok
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	A 2D elölnézet a szekrény elölnézetében és a szerelésiterv-oldalakon, a 3D-modell a 3D szekrénynézetben használatos. Mindkettő a szerelési adatokhoz (szélesség × magasság × mélység) igazodik.
@@ -172,9 +178,11 @@ The one exception is the preset parts server: the public parts server of the Ope
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	Az alkatrészkezelő nem helyez el sütiket. A szerver címét és az Ön beállításait a böngészője tárhelyén tartja; a böngészőben a webhelyadatok törlése eltávolítja őket. A hozzáférési token és az Ön jelszava nem kerül tárolásra.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	Az alkatrészkezelő nem használ nyomkövetést és analitikát; az OpenECraft készítőinek semmi sem kerül elküldésre.
 The parts server has no library {} yet	Az alkatrészkiszolgálón még nincs {} könyvtár
+The project does not have this symbol yet: place the variant first	A projektben még nincs meg ez a szimbólum: előbb helyezze el a változatot
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	A jelentés tartalmazza a verziót, a rendszert és a nyitott projekt elemeinek számát, de a projekt tartalmát nem. Megosztás előtt ellenőrizze az adatokat.
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	A képernyőkép nem csatolódik magától: másolja ki vagy mentse el, majd adja hozzá a GitHub issue-űrlapjához.
 The successor is not in this parts list	Az utód nem szerepel ebben az alkatrészlistában
+The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	Az alkatrész EPLAN-makrójának szimbólumai. Ami itt be van állítva vagy el van távolítva, az alkatrész újbóli importálásakor is megmarad.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	A webes szerkesztő nem helyez el sütiket. Az Ön beállításait és a munkája visszaállításához szükséges adatokat a böngészője tárhelyén tartja; a böngészőben a webhelyadatok törlése eltávolítja őket.
 This part is an accessory	Ez a cikk tartozék
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	A frissítések kereséséhez az OpenECraft indításkor lekérdezi a GitHubtól a legújabb kiadást, hacsak Ön ezt ki nem kapcsolja a beállításokban; a GitHub megkapja az Ön számítógépének IP-címét.

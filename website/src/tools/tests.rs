@@ -105,6 +105,11 @@ fn a_parts_file_is_listed_and_converted() {
         assert_eq!(file("parts_csv", &json).unwrap(), csv.as_bytes(), "JSON back to the same CSV");
         assert_eq!(call("parts", "", &[])["error"], "Choose a file first");
     });
+    // The table names the group in the language of the page.
+    with_lang(Lang::De, || {
+        let part = openecraft_parts::Part { number: "T1".into(), group: "Terminals".into(), ..Default::default() };
+        assert_eq!(call("parts", "", openecraft_parts::to_csv(&[part]).as_bytes())["rows"][0][5], "Klemmen");
+    });
 }
 
 #[test]

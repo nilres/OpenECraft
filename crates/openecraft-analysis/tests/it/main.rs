@@ -49,6 +49,7 @@ mod render;
 mod report_areas;
 mod report_blocks;
 mod report_queries;
+mod report_tags;
 mod routing3d;
 mod routing3d_controls;
 mod routing3d_door;

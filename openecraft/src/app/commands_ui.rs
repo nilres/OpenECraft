@@ -499,6 +499,7 @@ impl App {
             if matches!(pane, Pane::LayoutSpaces | Pane::LayoutView | Pane::LayoutProperties) && self.workspace.is_workshop() {
                 self.set_workspace(Workspace::Panel);
             }
+            self.projects.open_for(pane, self.current);
             self.show_pane(pane);
             if cmd == Cmd::ImportInto && self.import_preview.source.is_none() {
                 self.io.open(ctx, Purpose::ImportInto);
@@ -807,6 +808,7 @@ impl App {
             Cmd::InsertMacro => self.show_pane(Pane::Tool(ToolPane::Macros)),
             Cmd::SaveSelectionAsMacro => self.save_as_macro(false),
             Cmd::SavePageAsMacro => self.save_as_macro(true),
+            Cmd::GenerateMacros => self.generate_macros(ctx),
             Cmd::LineTool => self.set_tool(Tool::Line),
             Cmd::RectTool => self.set_tool(Tool::Rect),
             Cmd::CircleTool => self.set_tool(Tool::Circle),
@@ -1479,12 +1481,10 @@ impl App {
                             let r = if tip.is_empty() { r } else { r.on_hover_text(tip) };
                             if r.changed() {
                                 if shown {
+                                    self.projects.open_for(pane, self.current);
                                     self.show_pane(pane);
                                 } else {
-                                    self.floating.retain(|p| *p != pane);
-                                    self.shell.windows.remove(pane);
-                                    self.shell.hidden.remove(pane);
-                                    crate::dock::close(&mut self.dock, pane);
+                                    self.close_pane(pane);
                                 }
                             }
                         }

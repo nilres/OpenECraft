@@ -7267,6 +7267,21 @@ fn report_blocks_are_generated_again_beside_the_window_in_the_step_of_the_batch(
 }
 
 #[test]
+fn report_blocks_wait_for_a_drag_that_has_written_nothing_yet() {
+    let (mut s, plugins, queue) = with_device_list();
+    let hash = s.prj.report_blocks[0].result.clone();
+    add_device(&mut s, &plugins, "-K901");
+    for _ in 0..5 {
+        s.refresh(&plugins, true);
+        drain(&queue);
+    }
+    assert!(!regenerated(&s, &hash), "no pages while the mouse is down");
+    settle(&mut s, &plugins, &queue);
+    settle(&mut s, &plugins, &queue);
+    assert!(regenerated(&s, &hash));
+}
+
+#[test]
 fn an_edit_after_the_batch_leaves_its_report_blocks_out_of_date() {
     let (mut s, plugins, queue) = with_device_list();
     let hash = s.prj.report_blocks[0].result.clone();

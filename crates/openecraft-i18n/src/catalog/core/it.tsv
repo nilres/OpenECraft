@@ -94,6 +94,7 @@ Accuracy	Precisione
 Accuracy class	Classe di precisione
 Activate option {} first: it hides content of these pages	Attiva prima l'opzione {}: nasconde il contenuto di queste pagine
 Activate option {} in the target project first	Attiva prima l'opzione {} nel progetto di destinazione
+Active channel of a safety pair	Canale attivo di una coppia di sicurezza
 Active representation types	Tipi di rappresentazione attivi
 Actuated by	Azionato da
 Actuation	Attuazione
@@ -1955,6 +1956,8 @@ Safe torque off (STO)	Safe Torque Off (STO)
 Safety	Sicurezza
 Safety and security	Sicurezza e protezione
 Safety category	Categoria di sicurezza
+Safety channel pair {} of card {} has no active point	La coppia di canali di sicurezza {} della scheda {} non ha alcun punto attivo
+Safety channel pair {} of card {} has {} active points	La coppia di canali di sicurezza {} della scheda {} ha {} punti attivi
 Safety function {} has no subsystems	La funzione di sicurezza {} non ha sottosistemi
 Safety function {} reaches PL {}, PL {} is required	La funzione di sicurezza {} raggiunge PL {}, è richiesto PL {}
 Safety function {}: {}	Funzione di sicurezza {}: {}

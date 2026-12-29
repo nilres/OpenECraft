@@ -1329,7 +1329,6 @@ Edit in table	Muokkaa taulukossa
 Edit in table…	Muokkaa taulukossa…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Muokkaustila: vedä rakennukset paikoilleen asemapiirroksessa ja käännä niitä; huoneen napsautus ei enää avaa sitä
 Edit scheme…	Muokkaa mallia…
-Edit symbol	Muokkaa symbolia
 Edit template	Muokkaa mallia
 Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties.	Muokkaa kaapelin johdinluetteloa tai valitse toinen kaapeli ja kohdista sitten ylitetyt johtimet. Aiemmat kohdistukset on muutettava erikseen johtimen ominaisuuksissa.
 Editable copy of this plot frame	Tämän piirustuskehyksen muokattava kopio
@@ -4427,7 +4426,6 @@ Unlock all	Avaa kaikkien lukitus
 Unpin from the top of the list	Irrota luettelon alusta
 Unplaced ({})	Sijoittamattomat ({})
 Unreadable property values	Lukukelvottomat ominaisuusarvot
-Unresolved placements ({})	Selvittämättömät sijoitukset ({})
 Unused	Käyttämätön
 Unused schemes: {}	Käyttämättömät mallit: {}
 Up	Ylös

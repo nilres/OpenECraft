@@ -65,6 +65,7 @@ Fits these parts	Past op deze artikelen
 Floor mounting	Vloermontage
 Front cutout	Frontuitsparing
 Front cutouts	Frontuitsparingen
+Function type {}	Functietype {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Functies die het artikel biedt. Gebruikt voor de apparaatselectie, het contactbeeld (reservecontacten), de projectcontrole en het toekennen van aansluitbenamingen. Benamingen worden vermeld in de aansluitvolgorde van het symbool, gescheiden door spaties.
 Further prices	Overige prijzen
 Generate from function template	Genereren uit functiesjabloon
@@ -92,6 +93,7 @@ Loading favorites…	Favorieten laden…
 Loading the history…	Geschiedenis laden…
 Loading users…	Gebruikers laden…
 Loading {}…	{} laden…
+Makes it the main function, which is placed when no variant is chosen	Maakt er de hoofdfunctie van, die wordt geplaatst als geen variant is gekozen
 Mark for adding to the parts database	Markeren om toe te voegen aan de artikeldatabase
 Max. mm²	Max. mm²
 Min. mm²	Min. mm²
@@ -109,6 +111,7 @@ Open GitHub issue form	GitHub-issueformulier openen
 Open datasheet	Gegevensblad openen
 Open in the browser	Openen in de browser
 OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft gebruikt geen tracking en geen analyse. Uw projecten blijven waar u ze opslaat; er wordt niets naar de makers van OpenECraft verzonden.
+Opens it in the symbol editor; a change shows on every placement in the project	Opent het in de symbooleditor; een wijziging is op elke plaatsing in het project te zien
 Opens your browser and copies the report for you to paste into the GitHub issue form.	Opent de browser en kopieert het rapport zodat u het in het GitHub-issueformulier kunt plakken.
 Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	Opent de browser met het ingevulde rapport en kopieert het. Controleer en verstuur het op GitHub.
 Other languages	Andere talen
@@ -153,6 +156,7 @@ Screenshot saved. Attach the PNG file in the GitHub issue form.	Schermafbeelding
 Select a part to see its details.	Selecteer een artikel om de details te zien.
 Select a row, then click into the view to place it.	Selecteer een rij en klik dan in de weergave om het aansluitpunt te plaatsen.
 Server revision	Serverrevisie
+Set as default	Als standaard instellen
 Show everything (Home)	Alles tonen (Home)
 Signing out…	Afmelden…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Meldt aan met Cloudflare Access in de webbrowser en slaat de aanmelding op voor deze Windows-gebruiker; OpenECraft, de opdrachtregel en MCP gebruiken haar. Afmelden verwijdert haar.
@@ -161,6 +165,8 @@ Stands on the floor of a room	Staat op de vloer van een ruimte
 Stands on the floor of a room, like pumps, tanks and compressors	Staat op de vloer van een ruimte, zoals pompen, tanks en compressoren
 Steps to reproduce (optional)	Stappen om het na te bootsen (optioneel)
 Successor {}	Opvolger {}
+Symbol variants	Symboolvarianten
+Symbols already placed stay as they are; another import of the part does not bring the variant back	Al geplaatste symbolen blijven zoals ze zijn; opnieuw importeren van het artikel brengt de variant niet terug
 Take {} values from the technical data	{} waarden uit de technische gegevens overnemen
 Technical details	Technische gegevens
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	Het 2D-vooraanzicht wordt gebruikt in het vooraanzicht van de kast en op montageplanpagina's, het 3D-model in de 3D-kastweergave. Beide worden aangepast aan de montagegegevens (breedte × hoogte × diepte).
@@ -172,9 +178,11 @@ The one exception is the preset parts server: the public parts server of the Ope
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	Het artikelbeheer plaatst geen cookies. Het bewaart het adres van de server en uw instellingen in de opslag van uw browser; het wissen van de sitegegevens in de browser verwijdert ze. Het toegangstoken en uw wachtwoord worden niet opgeslagen.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	Het artikelbeheer gebruikt geen tracking en geen analyse; er wordt niets naar de makers van OpenECraft verzonden.
 The parts server has no library {} yet	De onderdelenserver heeft nog geen bibliotheek {}
+The project does not have this symbol yet: place the variant first	Het project heeft dit symbool nog niet: plaats eerst de variant
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	Het rapport bevat de versie, het systeem en aantallen van wat het open project bevat, maar geen projectinhoud. Controleer de gegevens voordat u ze deelt.
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	De schermafbeelding wordt niet vanzelf bijgevoegd: kopieer of bewaar haar en voeg haar dan toe aan het GitHub-issueformulier.
 The successor is not in this parts list	De opvolger staat niet in deze artikellijst
+The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	De symbolen van de EPLAN-macro van het artikel. Wat hier wordt ingesteld of verwijderd, blijft als het artikel opnieuw wordt geïmporteerd.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	De webeditor plaatst geen cookies. Hij bewaart uw instellingen en de gegevens om uw werk te herstellen in de opslag van uw browser; het wissen van de sitegegevens in de browser verwijdert ze.
 This part is an accessory	Dit artikel is toebehoren
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	Om updates te vinden, vraagt OpenECraft bij het starten de nieuwste versie op bij GitHub, tenzij u dat in de instellingen uitschakelt; GitHub ontvangt daarbij het IP-adres van uw computer.

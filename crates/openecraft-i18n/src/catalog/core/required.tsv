@@ -222,6 +222,7 @@ Accuracy	Genauigkeit	Précision	Precisión
 Accuracy class	Genauigkeitsklasse	Classe de précision	Clase de precisión
 Activate option {} first: it hides content of these pages	Aktivieren Sie zuerst die Option {}: Sie blendet Inhalt dieser Seiten aus	Activez d'abord l'option {} : elle masque du contenu de ces pages	Active primero la opción {}: oculta contenido de estas páginas
 Activate option {} in the target project first	Aktivieren Sie zuerst die Option {} im Zielprojekt	Activez d'abord l'option {} dans le projet cible	Active primero la opción {} en el proyecto de destino
+Active channel of a safety pair	Aktiver Kanal eines Sicherheitskanalpaars	Canal actif d'une paire de canaux de sécurité	Canal activo de un par de canales de seguridad
 Active representation types	Aktive Darstellungsarten	Types de représentation actifs	Tipos de representación activos
 Actuated by	Betätigt durch	Actionné par	Accionado por
 Actuation	Betätigung	Actionnement	Accionamiento
@@ -453,7 +454,7 @@ Cable diagram	Kabelplan	Schéma de câbles	Diagrama de cables
 Cable entry 5 x M25	Kabeleinführung 5 x M25	Entrée de câbles 5 x M25	Entrada de cables 5 x M25
 Cable gland	Kabelverschraubung	Presse-étoupe	Prensaestopas
 Cable ladder	Kabelleiter	Échelle à câbles	Escalera portacables
-Cable marker	Kabelmarkierer	Repère de câble	Marcador de cable
+Cable marker	Kabelmarkierer	Repère de câble	Marcador de manguera
 Cable of each connection at its connection points	Kabel jeder Verbindung an ihren Anschlüssen	Câble de chaque connexion à ses points de connexion	Cable de cada conexión en sus puntos de conexión
 Cable route	Kabelweg	Cheminement du câble	Recorrido del cable
 Cable sizing	Kabeldimensionierung	Dimensionnement des câbles	Dimensionado de cables
@@ -1604,8 +1605,12 @@ MTTFd	MTTFd	MTTFd	MTTFd
 Machine (example identifiers)	Maschine (Beispielkennzeichen)	Machine (identificateurs d'exemple)	Máquina (identificadores de ejemplo)
 Machine frame	Maschinengestell	Bâti de machine	Bastidor de máquina
 Machine number	Maschinennummer	Numéro de machine	Número de máquina
+Macro project	Makroprojekt	Projet de macros	Proyecto de macros
 Macro {} comes from standard {}, further down the list than {}	Das Makro {} kommt aus der Norm {}, weiter unten in der Liste als {}	La macro {} vient de la norme {}, plus bas dans la liste que {}	La macro {} viene de la norma {}, más abajo en la lista que {}
 Macro {} has no variant {}	Makro {} hat keine Variante {}	La macro {} n'a pas de variante {}	La macro {} no tiene variante {}
+Macro {} is defined as a page macro and as a window macro (page {})	Makro {} ist als Seitenmakro und als Fenstermakro definiert (Seite {})	Macro {} définie comme macro de page et comme macro de fenêtre (page {})	Macro {} definida como macro de página y como macro de ventana (página {})
+Macro {} representation {} is defined twice (page {})	Makro {} Darstellungsart {} ist zweimal definiert (Seite {})	Macro {} type de représentation {} défini deux fois (page {})	Macro {} tipo de representación {} definido dos veces (página {})
+Macro {} variant {} is defined twice (page {})	Makro {} Variante {} ist zweimal definiert (Seite {})	Macro {} variante {} définie deux fois (page {})	Macro {} variante {} definida dos veces (página {})
 Macro {}: an option switches some of its items off. Switch it on to change the macro	Makro {}: Eine Option schaltet einige seiner Elemente aus. Zum Ändern des Makros einschalten	Macro {} : une option désactive certains de ses éléments. L'activer pour modifier la macro	Macro {}: una opción desactiva algunos de sus elementos. Active la opción para cambiar la macro
 Macro {}: missing on the page: {}	Makro {}: fehlt auf der Seite: {}	Macro {} : absent de la page : {}	Macro {}: falta en la página: {}
 Macro {}: the project does not have it, so its values cannot be changed	Makro {}: Das Projekt hat es nicht, daher lassen sich seine Werte nicht ändern	Macro {} : le projet ne l'a pas, ses valeurs ne peuvent donc pas être modifiées	Macro {}: el proyecto no la tiene, por lo que sus valores no se pueden cambiar
@@ -1613,6 +1618,7 @@ Macro {}: the project no longer has the macro this box was placed from. Update t
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: Das Projekt hat das Makro nicht mehr, aus dem dieser Kasten platziert wurde. Eine Aktualisierung des Kastens zeichnet stattdessen das der Norm {}	Macro {} : le projet n'a plus la macro à partir de laquelle cette boîte a été placée. La mise à jour de la boîte dessine à la place celle de la norme {}	Macro {}: el proyecto ya no tiene la macro con la que se colocó esta caja. Al actualizar la caja se dibuja en su lugar la de la norma {}
 Macro {}: value {} of {}: {}	Makro {}: Wert {} von {}: {}	Macro {} : valeur {} de {} : {}	Macro {}: valor {} de {}: {}
 Macro {}: {}	Makro {}: {}	Macro {} : {}	Macro {}: {}
+Macro: name	Makro: Name	Macro : nom	Macro: nombre
 Magnetic sensor	Magnetsensor	Capteur magnétique	Sensor magnético
 Magnetic trip current	Magnetischer Auslösestrom	Courant de déclenchement magnétique	Corriente de disparo magnético
 Main bonding	Schutzpotentialausgleich	Liaison équipotentielle principale	Conexión equipotencial principal
@@ -2247,12 +2253,23 @@ Part variants that are their own base	Artikelvarianten, die ihre eigene Basis si
 Part {} contains itself: {}	Artikel {} enthält sich selbst: {}	L'article {} se contient lui-même : {}	El artículo {} se contiene a sí mismo: {}
 Part {} is a variant of itself: {}	Artikel {} ist eine Variante seiner selbst: {}	L'article {} est une variante de lui-même : {}	El artículo {} es una variante de sí mismo: {}
 Part {} is {} in the PLM system (used by {})	Artikel {} ist im PLM-System {} (verwendet von {})	L'article {} est {} dans le système PLM (utilisé par {})	El artículo {} está {} en el sistema PLM (usado por {})
+Part {}: a discrepancy has no field	Artikel {}: einer Abweichung fehlt das Feld	Article {} : un écart n'a pas de champ	Artículo {}: una discrepancia no tiene campo
+Part {}: a source address is longer than {} characters	Artikel {}: eine Quellenadresse ist länger als {} Zeichen	Article {} : une adresse de source dépasse {} caractères	Artículo {}: una dirección de fuente supera los {} caracteres
+Part {}: a source of the discrepancy '{}' has no value	Artikel {}: eine Quelle der Abweichung '{}' hat keinen Wert	Article {} : une source de l'écart '{}' n'a pas de valeur	Artículo {}: una fuente de la discrepancia '{}' no tiene valor
+Part {}: a source value of the discrepancy '{}' holds a control character	Artikel {}: ein Quellenwert der Abweichung '{}' enthält ein Steuerzeichen	Article {} : une valeur de source de l'écart '{}' contient un caractère de contrôle	Artículo {}: un valor de fuente de la discrepancia '{}' contiene un carácter de control
+Part {}: more than {} discrepancies	Artikel {}: mehr als {} Abweichungen	Article {} : plus de {} écarts	Artículo {}: más de {} discrepancias
 Part {}: the archive address '{}' is no web address (http, https)	Artikel {}: die Archivadresse '{}' ist keine Webadresse (http, https)	Article {} : l'adresse d'archive '{}' n'est pas une adresse web (http, https)	Artículo {}: la dirección de archivo '{}' no es una dirección web (http, https)
 Part {}: the current '{}' is far above power over voltage (about {} A): an inrush current?	Artikel {}: der Strom '{}' liegt weit über Leistung durch Spannung (etwa {} A): ein Einschaltstrom?	Article {} : le courant '{}' est très supérieur à la puissance divisée par la tension (environ {} A) : un courant d'appel ?	Artículo {}: la corriente '{}' está muy por encima de la potencia dividida por la tensión (unos {} A): ¿una corriente de arranque?
 Part {}: the current '{}' needs its unit, e.g. {}	Artikel {}: der Strom '{}' braucht seine Einheit, z. B. {}	Article {} : le courant '{}' doit indiquer son unité, p. ex. {}	Artículo {}: la corriente '{}' necesita su unidad, p. ej. {}
 Part {}: the datasheet '{}' is neither a web address nor a file of the part	Artikel {}: das Datenblatt '{}' ist weder eine Webadresse noch eine Datei des Artikels	Article {} : la fiche technique '{}' n'est ni une adresse web ni un fichier de l'article	Artículo {}: la hoja de datos '{}' no es ni una dirección web ni un archivo del artículo
 Part {}: the depth {} is not plausible	Artikel {}: die Tiefe {} ist nicht plausibel	Article {} : la profondeur {} n'est pas plausible	Artículo {}: la profundidad {} no es plausible
 Part {}: the description is missing	Artikel {}: die Beschreibung fehlt	Article {} : la description manque	Artículo {}: falta la descripción
+Part {}: the discrepancy field '{}' holds a control character	Artikel {}: das Abweichungsfeld '{}' enthält ein Steuerzeichen	Article {} : le champ d'écart '{}' contient un caractère de contrôle	Artículo {}: el campo de discrepancia '{}' contiene un carácter de control
+Part {}: the discrepancy field '{}' is given twice	Artikel {}: das Abweichungsfeld '{}' ist zweimal angegeben	Article {} : le champ d'écart '{}' est indiqué deux fois	Artículo {}: el campo de discrepancia '{}' se indica dos veces
+Part {}: the discrepancy field '{}' is no field of a part	Artikel {}: das Abweichungsfeld '{}' ist kein Feld eines Artikels	Article {} : le champ d'écart '{}' n'est pas un champ d'article	Artículo {}: el campo de discrepancia '{}' no es un campo de un artículo
+Part {}: the discrepancy of '{}' has more than {} sources	Artikel {}: die Abweichung von '{}' hat mehr als {} Quellen	Article {} : l'écart de '{}' a plus de {} sources	Artículo {}: la discrepancia de '{}' tiene más de {} fuentes
+Part {}: the discrepancy of '{}' has no reason	Artikel {}: die Abweichung von '{}' hat keinen Grund	Article {} : l'écart de '{}' n'a pas de motif	Artículo {}: la discrepancia de '{}' no tiene motivo
+Part {}: the discrepancy of '{}' has no sources	Artikel {}: die Abweichung von '{}' hat keine Quellen	Article {} : l'écart de '{}' n'a pas de sources	Artículo {}: la discrepancia de '{}' no tiene fuentes
 Part {}: the height {} is not plausible	Artikel {}: die Höhe {} ist nicht plausibel	Article {} : la hauteur {} n'est pas plausible	Artículo {}: el alto {} no es plausible
 Part {}: the manufacturer '{}' is spelled '{}' in the other parts	Artikel {}: der Hersteller '{}' wird in den anderen Artikeln '{}' geschrieben	Article {} : le fabricant '{}' s'écrit '{}' dans les autres articles	Artículo {}: el fabricante '{}' se escribe '{}' en los demás artículos
 Part {}: the manufacturer is missing	Artikel {}: der Hersteller fehlt	Article {} : le fabricant manque	Artículo {}: falta el fabricante
@@ -2266,6 +2283,9 @@ Part {}: the part number '{}' starts or ends with blanks	Artikel {}: die Artikel
 Part {}: the part number is missing	Artikel {}: die Artikelnummer fehlt	Article {} : le numéro d'article manque	Artículo {}: falta el número de artículo
 Part {}: the power '{}' needs its unit, e.g. {}	Artikel {}: die Leistung '{}' braucht ihre Einheit, z. B. {}	Article {} : la puissance '{}' doit indiquer son unité, p. ex. {}	Artículo {}: la potencia '{}' necesita su unidad, p. ej. {}
 Part {}: the price {} is not plausible	Artikel {}: der Preis {} ist nicht plausibel	Article {} : le prix {} n'est pas plausible	Artículo {}: el precio {} no es plausible
+Part {}: the retrieval date '{}' is no date (YYYY-MM-DD)	Artikel {}: das Abrufdatum '{}' ist kein Datum (YYYY-MM-DD)	Article {} : la date de consultation '{}' n'est pas une date (YYYY-MM-DD)	Artículo {}: la fecha de consulta '{}' no es una fecha (YYYY-MM-DD)
+Part {}: the source address '{}' is no web address (http, https)	Artikel {}: die Quellenadresse '{}' ist keine Webadresse (http, https)	Article {} : l'adresse de source '{}' n'est pas une adresse web (http, https)	Artículo {}: la dirección de fuente '{}' no es una dirección web (http, https)
+Part {}: the source of the discrepancy '{}' holds a control character	Artikel {}: die Quelle der Abweichung '{}' enthält ein Steuerzeichen	Article {} : la source de l'écart '{}' contient un caractère de contrôle	Artículo {}: la fuente de la discrepancia '{}' contiene un carácter de control
 Part {}: the voltage '{}' needs its unit, e.g. {}	Artikel {}: die Spannung '{}' braucht ihre Einheit, z. B. {}	Article {} : la tension '{}' doit indiquer son unité, p. ex. {}	Artículo {}: la tensión '{}' necesita su unidad, p. ej. {}
 Part {}: the weight {} is not plausible	Artikel {}: das Gewicht {} ist nicht plausibel	Article {} : le poids {} n'est pas plausible	Artículo {}: el peso {} no es plausible
 Part {}: the width {} is not plausible	Artikel {}: die Breite {} ist nicht plausibel	Article {} : la largeur {} n'est pas plausible	Artículo {}: el ancho {} no es plausible
@@ -2719,6 +2739,8 @@ Safe torque off (STO)	Sicher abgeschaltetes Moment (STO)	Suppression sûre du co
 Safety	Sicherheit	Sécurité	Seguridad
 Safety and security	Sicherheit und Schutz	Sécurité et sûreté	Seguridad y protección
 Safety category	Sicherheitskategorie	Catégorie de sécurité	Categoría de seguridad
+Safety channel pair {} of card {} has no active point	Sicherheitskanalpaar {} der Karte {} hat keinen aktiven Anschlusspunkt	La paire de canaux de sécurité {} de la carte {} n'a aucun point actif	El par de canales de seguridad {} de la tarjeta {} no tiene ningún punto activo
+Safety channel pair {} of card {} has {} active points	Sicherheitskanalpaar {} der Karte {} hat {} aktive Anschlusspunkte	La paire de canaux de sécurité {} de la carte {} a {} points actifs	El par de canales de seguridad {} de la tarjeta {} tiene {} puntos activos
 Safety function {} has no subsystems	Sicherheitsfunktion {} hat keine Teilsysteme	La fonction de sécurité {} n'a pas de sous-systèmes	La función de seguridad {} no tiene subsistemas
 Safety function {} not verified: {}	Sicherheitsfunktion {} nicht nachgewiesen: {}	Fonction de sécurité {} non vérifiée : {}	Función de seguridad {} no verificada: {}
 Safety function {} reaches PL d by the simplified procedure, PL e is required; a PFHd calculated in detail (annex K, SISTEMA) may show e for {}: enter it at the parts of the devices	Sicherheitsfunktion {} erreicht nach dem vereinfachten Verfahren PL d, PL e ist gefordert; ein genau berechneter PFHd (Anhang K, SISTEMA) kann für {} e ergeben: bei den Artikeln der Betriebsmittel eintragen	La fonction de sécurité {} atteint PL d par la procédure simplifiée, PL e est requis ; un PFHd calculé en détail (annexe K, SISTEMA) peut donner e pour {} : l'indiquer aux articles des appareils	La función de seguridad {} alcanza PL d por el procedimiento simplificado, se requiere PL e; un PFHd calculado en detalle (anexo K, SISTEMA) puede dar e para {}: indíquelo en los artículos de los dispositivos
@@ -3505,6 +3527,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to the release of {} or a later one to open it.	Das Projekt liegt im Dateiformat {} vor, geschrieben von einer neueren Version von OpenECraft; diese Version ({}) öffnet Dateiformate bis {}. Aktualisieren Sie OpenECraft auf die Version vom {} oder eine spätere, um es zu öffnen.	Le projet est au format de fichier {}, écrit par une version plus récente d'OpenECraft ; cette version ({}) ouvre les formats de fichier jusqu'à {}. Mettez OpenECraft à jour vers la version du {} ou une plus récente pour l'ouvrir.	El proyecto está en el formato de archivo {}, escrito por una versión más reciente de OpenECraft; esta versión ({}) abre formatos de archivo hasta el {}. Actualice OpenECraft a la versión del {} o a una posterior para abrirlo.
 The project is in no commit yet: commit it first	Das Projekt ist noch in keinem Commit: Committen Sie zuerst	Le projet n'est encore dans aucun commit : validez-le d'abord	El proyecto aún no está en ningún commit: haga primero un commit
 The project is in the older file format {}: upgrade it first	Das Projekt liegt im älteren Dateiformat {} vor: konvertieren Sie es zuerst	Le projet est dans l'ancien format de fichier {} : convertissez-le d'abord	El proyecto está en el formato de archivo anterior {}: conviértalo primero
+The project is no macro project (project property Macro project)	Das Projekt ist kein Makroprojekt (Projekteigenschaft Makroprojekt)	Le projet n'est pas un projet de macros (propriété de projet Projet de macros)	El proyecto no es un proyecto de macros (propiedad de proyecto Proyecto de macros)
 The project name must not contain these characters: {}	Der Projektname darf diese Zeichen nicht enthalten: {}	Le nom du projet ne doit pas contenir ces caractères : {}	El nombre del proyecto no debe contener estos caracteres: {}
 The project name must not end in a dot or a space	Der Projektname darf nicht auf einen Punkt oder ein Leerzeichen enden	Le nom du projet ne doit pas se terminer par un point ou une espace	El nombre del proyecto no debe terminar en un punto o un espacio
 The project name must not start with a dot	Der Projektname darf nicht mit einem Punkt beginnen	Le nom du projet ne doit pas commencer par un point	El nombre del proyecto no debe empezar por un punto
@@ -4494,6 +4517,7 @@ yellow	gelb	jaune	amarillo
 {} verdicts or limits changed since	{} Ergebnisse oder Grenzwerte seitdem geändert	{} verdicts ou limites modifiés depuis	{} veredictos o límites cambiados desde entonces
 {} was changed by another program ({} UTC) after it was opened here and was not written over	{} wurde von einem anderen Programm geändert ({} UTC), nachdem die Datei hier geöffnet wurde, und nicht überschrieben	{} a été modifié par un autre programme ({} UTC) après son ouverture ici et n'a pas été écrasé	{} fue modificado por otro programa ({} UTC) después de abrirse aquí y no se sobrescribió
 {} was changed by another program since it was read: open it again and repeat the changes	{} wurde seit dem Lesen von einem anderen Programm geändert: erneut öffnen und die Änderungen wiederholen	{} a été modifié par un autre programme depuis sa lecture : ouvrez-le à nouveau et refaites les modifications	{} fue modificado por otro programa desde que se leyó: ábralo de nuevo y repita los cambios
+{} was changed by another program while the project was saved: nothing was written	{} wurde von einem anderen Programm geändert, während das Projekt gespeichert wurde: es wurde nichts geschrieben	{} a été modifié par un autre programme pendant l'enregistrement du projet : rien n'a été écrit	{} fue cambiado por otro programa mientras se guardaba el proyecto: no se escribió nada
 {} was gone, another program had removed or renamed it: it was written again	{} war nicht mehr da, ein anderes Programm hatte die Datei entfernt oder umbenannt: Sie wurde neu geschrieben	{} n'était plus là, un autre programme l'avait supprimé ou renommé : il a été écrit de nouveau	{} ya no estaba, otro programa lo había eliminado o renombrado: se escribió de nuevo
 {} was not applied: {}	{} wurde nicht übernommen: {}	{} n'a pas été appliqué : {}	{} no se aplicó: {}
 {} was not made again on the files another program changed: {}	{} wurde auf den Dateien, die ein anderes Programm geändert hat, nicht noch einmal gemacht: {}	{} n'a pas été refait sur les fichiers qu'un autre programme a modifiés : {}	{} no se hizo de nuevo sobre los archivos que otro programa cambió: {}

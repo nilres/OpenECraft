@@ -65,6 +65,7 @@ Fits these parts	Compatibile con questi articoli
 Floor mounting	Montaggio a pavimento
 Front cutout	Foratura frontale
 Front cutouts	Forature frontali
+Function type {}	Tipo di funzione {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funzioni fornite dall'articolo. Utilizzate per la selezione dei dispositivi, l'immagine contatti (contatti di riserva), la verifica del progetto e l'assegnazione delle designazioni delle connessioni. Le designazioni sono elencate nell'ordine delle connessioni del simbolo, separate da spazi.
 Further prices	Altri prezzi
 Generate from function template	Genera dal modello di funzione
@@ -92,6 +93,7 @@ Loading favorites…	Caricamento dei preferiti…
 Loading the history…	Caricamento della cronologia…
 Loading users…	Caricamento degli utenti…
 Loading {}…	Caricamento di {}…
+Makes it the main function, which is placed when no variant is chosen	La rende la funzione principale, piazzata quando non si sceglie alcuna variante
 Mark for adding to the parts database	Contrassegna per l'aggiunta al database articoli
 Max. mm²	Max. mm²
 Min. mm²	Min. mm²
@@ -109,6 +111,7 @@ Open GitHub issue form	Apri il modulo delle issue di GitHub
 Open datasheet	Apri scheda tecnica
 Open in the browser	Apri nel browser
 OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft non utilizza né tracciamento né analisi. I Suoi progetti restano dove Lei li salva; nulla viene inviato agli autori di OpenECraft.
+Opens it in the symbol editor; a change shows on every placement in the project	Lo apre nell'editor dei simboli; una modifica si vede su ogni piazzamento nel progetto
 Opens your browser and copies the report for you to paste into the GitHub issue form.	Apre il browser e copia la segnalazione da incollare nel modulo delle issue di GitHub.
 Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	Apre il browser con la segnalazione compilata e la copia. Controllala e inviala su GitHub.
 Other languages	Altre lingue
@@ -153,6 +156,7 @@ Screenshot saved. Attach the PNG file in the GitHub issue form.	Screenshot salva
 Select a part to see its details.	Seleziona un articolo per visualizzarne i dettagli.
 Select a row, then click into the view to place it.	Seleziona una riga, quindi fai clic nella vista per posizionarla.
 Server revision	Revisione del server
+Set as default	Imposta come predefinita
 Show everything (Home)	Mostra tutto (Home)
 Signing out…	Disconnessione in corso…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Accede con Cloudflare Access nel browser web e salva l'accesso per questo utente Windows; OpenECraft, la riga di comando e MCP lo usano. La disconnessione lo rimuove.
@@ -161,6 +165,8 @@ Stands on the floor of a room	Poggia sul pavimento di un locale
 Stands on the floor of a room, like pumps, tanks and compressors	Poggia sul pavimento di un locale, come pompe, serbatoi e compressori
 Steps to reproduce (optional)	Passi per riprodurlo (facoltativo)
 Successor {}	Successore {}
+Symbol variants	Varianti di simbolo
+Symbols already placed stay as they are; another import of the part does not bring the variant back	I simboli già piazzati restano come sono; un'altra importazione dell'articolo non riporta la variante
 Take {} values from the technical data	Applica {} valori dai dati tecnici
 Technical details	Dettagli tecnici
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	La vista frontale 2D viene usata nella vista frontale del quadro e nelle pagine del layout di montaggio, il modello 3D nella vista 3D del quadro. Entrambi vengono adattati ai dati di montaggio (larghezza × altezza × profondità).
@@ -172,9 +178,11 @@ The one exception is the preset parts server: the public parts server of the Ope
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	La gestione articoli non imposta cookie. Conserva l'indirizzo del server e le Sue impostazioni nella memoria del Suo browser; la cancellazione dei dati del sito nel browser li rimuove. Il token di accesso e la Sua password non vengono memorizzati.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	La gestione articoli non utilizza né tracciamento né analisi; nulla viene inviato agli autori di OpenECraft.
 The parts server has no library {} yet	Il server articoli non ha ancora la libreria {}
+The project does not have this symbol yet: place the variant first	Il progetto non ha ancora questo simbolo: piazzare prima la variante
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	La segnalazione contiene la versione, il sistema e il numero degli elementi del progetto aperto, ma nessun contenuto del progetto. Controlla i dettagli prima di condividerli.
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	Lo screenshot non viene allegato da solo: copialo o salvalo, poi aggiungilo al modulo delle issue di GitHub.
 The successor is not in this parts list	Il successore non è in questo elenco di articoli
+The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	I simboli della macro EPLAN dell'articolo. Ciò che si imposta o si rimuove qui resta quando l'articolo viene importato di nuovo.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	L'editor web non imposta cookie. Conserva le Sue impostazioni e i dati per ripristinare il Suo lavoro nella memoria del Suo browser; la cancellazione dei dati del sito nel browser li rimuove.
 This part is an accessory	Questo articolo è un accessorio
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	Per cercare aggiornamenti, all'avvio OpenECraft chiede a GitHub l'ultima versione, a meno che Lei non lo disattivi nelle impostazioni; GitHub riceve l'indirizzo IP del Suo computer.

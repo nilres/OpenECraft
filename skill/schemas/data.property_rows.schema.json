@@ -8503,10 +8503,73 @@
               "$ref": "#/$defs/value"
             }
           ],
+          "description": "Macro project",
+          "title": "project.macro_project"
+        },
+        "0.544": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Macro: name",
+          "title": "page.macro_name"
+        },
+        "0.545": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Active channel of a safety pair",
+          "title": "plc.active_channel"
+        },
+        "0.546": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
           "description": "The motors behind it run together",
           "title": "device.motors_together"
         },
-        "0.544": {
+        "0.547": {
           "anyOf": [
             {
               "additionalProperties": false,

@@ -2908,7 +2908,7 @@ impl Session {
             self.tell_plugins(plugins);
         }
         // After the handlers were told, so that it waits for their answers.
-        if self.regenerate_after_batch(plugins) {
+        if self.regenerate_after_batch(plugins, editing) {
             self.refresh_analysis(plugins);
         }
         self.refresh_index(editing);
@@ -3141,7 +3141,7 @@ impl Session {
     /// with its 3D routing is there and the event handlers have answered. The pages join the undo step of the batch, or that
     /// of the last answer to it. A change or an undo that came first ends it: pages made then would be a step the user did
     /// not ask for, so the blocks stay marked as out of date. Gives whether the project got pages.
-    fn regenerate_after_batch(&mut self, plugins: &Plugins) -> bool {
+    fn regenerate_after_batch(&mut self, plugins: &Plugins, editing: bool) -> bool {
         use openecraft_core::report_blocks::{stays_out_of_date, Regenerated};
         const COMMAND: &str = "generate_report_blocks";
         let Some(state) = self.batch_end.state else { return false };
@@ -3152,8 +3152,8 @@ impl Session {
         if !self.telling.is_empty() || !self.answers.is_empty() {
             return false;
         }
-        // An edit still open waits: given up, the batch is the last step again.
-        if self.analysis.id == 0 || !self.analysis_current() || !self.rebuilding.is_empty() || self.analysis.routes_pending || !self.all_committed() {
+        // An edit still open waits: given up, the batch is the last step again. So does one that writes at its end only.
+        if editing || self.analysis.id == 0 || !self.analysis_current() || !self.rebuilding.is_empty() || self.analysis.routes_pending || !self.all_committed() {
             return false;
         }
         let made = match self.batch_end.jobs.finished().into_iter().find(|(of, _)| *of == state) {

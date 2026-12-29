@@ -94,6 +94,7 @@ Accuracy	Doğruluk
 Accuracy class	Doğruluk sınıfı
 Activate option {} first: it hides content of these pages	Önce {} seçeneğini etkinleştirin: bu sayfaların içeriğini gizliyor
 Activate option {} in the target project first	Önce hedef projede {} seçeneğini etkinleştirin
+Active channel of a safety pair	Güvenlik çiftinin etkin kanalı
 Active representation types	Etkin gösterim türleri
 Actuated by	Tahrik eden
 Actuation	Tahrik
@@ -1958,6 +1959,8 @@ Safe torque off (STO)	Güvenli tork kapatma (STO)
 Safety	Güvenlik
 Safety and security	Emniyet ve güvenlik
 Safety category	Güvenlik kategorisi
+Safety channel pair {} of card {} has no active point	{1} kartının {0} güvenlik kanalı çiftinde etkin nokta yok
+Safety channel pair {} of card {} has {} active points	{1} kartının {0} güvenlik kanalı çiftinde {2} etkin nokta var
 Safety function {} has no subsystems	Güvenlik fonksiyonu {} için alt sistem yok
 Safety function {} reaches PL {}, PL {} is required	Güvenlik fonksiyonu {} PL {} seviyesine ulaşıyor, PL {} gerekli
 Safety function {}: {}	Güvenlik fonksiyonu {}: {}
