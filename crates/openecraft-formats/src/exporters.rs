@@ -138,7 +138,8 @@ fn layout_3d(format: Layout3d) -> impl Fn(&openecraft_core::model::Project, &ope
     move |prj, _, a| {
         with_layout(prj)?;
         let only = chosen_enclosures(prj, a.str("enclosures").unwrap_or_default())?;
-        Ok(crate::export3d::layout(prj, format, only.as_deref(), file_name(a, &format!("panel.{}", format.extension()))))
+        let file = crate::export3d::layout(prj, format, only.as_deref(), file_name(a, &format!("panel.{}", format.extension())));
+        if format.is_text() { String::from_utf8(file).map(Export::Text).map_err(|e| e.to_string()) } else { Ok(Export::Binary(file)) }
     }
 }
 
@@ -374,7 +375,7 @@ fn entries() -> Vec<Exporter> {
         let key = a.str("type").filter(|t| !t.trim().is_empty()).unwrap_or("step");
         let format = Layout3d::from_key(key).ok_or_else(|| tr_fmt!("Unknown type of 3D file {}, use {}", key, Layout3d::KEYS.join(", ")))?;
         let only = chosen_enclosures(prj, a.str("enclosures").unwrap_or_default())?;
-        Ok(Export::Binary(crate::export3d::zip(prj, format, only.as_deref())))
+        Ok(Export::Binary(page_files::archive(crate::export3d::files(prj, format, only.as_deref()))))
     })
     .exporter_with("kicad_netlist", tr_const!("KiCad netlist of the devices and potentials (.net)"), "net", false, vec![], text(|prj, an, _| Ok(openecraft_kicad::kicad::net::export(prj, an))))
     .exporter_with("kicad_symbols", tr_const!("KiCad symbol library (.kicad_sym)"), "kicad_sym", false, vec![ALL_SYMBOLS], text(|prj, _, a| Ok(openecraft_kicad::kicad::sym::export_project(prj, a.flag("all")))))

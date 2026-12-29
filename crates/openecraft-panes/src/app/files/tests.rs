@@ -33,9 +33,10 @@ fn find(shape: &egui::Shape, text: &str, at: &mut Vec<egui::Pos2>) {
 fn click(ctx: &egui::Context, prj: &Project, names: &mut String, text: &str) {
     let mut frame = |events: Vec<egui::Event>| {
         let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(600., 400.))), events, ..Default::default() };
-        let full = ctx.run_ui(input, |ui| enclosures_combo(ui, prj, names));
+        let mut full = ctx.run_ui(input, |ui| enclosures_combo(ui, prj, names));
         let mut at = Vec::new();
         full.shapes.iter().for_each(|c| find(&c.shape, text, &mut at));
+        full.textures_delta.clear();
         at
     };
     for _ in 0..2 {

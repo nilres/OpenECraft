@@ -498,7 +498,7 @@ fn an_ifc_file_of_one_enclosure_names_its_objects_as_the_whole_one() {
     let mut prj = two_enclosures();
     prj.info.id = "6f0f2c0e-3f0b-4b0e-9f0a-2f6d3f1c5a77".into();
     let ids = |only: Option<&[usize]>| -> std::collections::HashSet<String> {
-        let Export::Text(t) = crate::export3d::layout(&prj, Layout3d::Ifc, only, "panel.ifc") else { panic!("IFC is text") };
+        let t = String::from_utf8(crate::export3d::layout(&prj, Layout3d::Ifc, only, "panel.ifc")).unwrap();
         t.lines().filter(|l| l.contains("=IFCBUILDINGELEMENTPROXY(") || l.contains("=IFCELECTRICDISTRIBUTIONBOARD(")).filter_map(|l| l.split('\'').nth(1)).map(String::from).collect()
     };
     let (all, one, other) = (ids(None), ids(Some(&[0])), ids(Some(&[1])));
@@ -522,7 +522,7 @@ fn the_panel_layout_is_exported_as_a_file_per_enclosure() {
         let files = openecraft_core::zip::read_zip(&run(json!({ "type": key })).unwrap()).unwrap();
         for (i, (name, bytes)) in files.iter().enumerate() {
             assert!(name.ends_with(&format!(".{}", format.extension())), "{name}");
-            assert_eq!(*bytes, crate::export3d::layout(&prj, format, Some(&[i]), name).into_bytes(), "{name} is what the export of that enclosure writes");
+            assert_eq!(*bytes, crate::export3d::layout(&prj, format, Some(&[i]), name), "{name} is what the export of that enclosure writes");
         }
     }
     assert!(run(json!({ "type": "obj" })).unwrap_err().contains("obj"));
