@@ -5,7 +5,7 @@
 //! ready; until then the window draws the last one ([`Session::draw_analysis`]) and nothing takes that for the table of
 //! the project as it is now ([`Session::report_current`], [`Session::reports_ready`]). What belongs to the end of a build
 //! and reads the tables, the pages of the report blocks that follow the project, waits for the last of them, and so do the
-//! checks ([`ToCheck`]), which would take the threads and the memory from them. A newer revision cancels the job and drops the
+//! checks ([`ToCheck`]), which would take the threads and the memory from them, but not for long ([`TABLES_FIRST`]). A newer revision cancels the job and drops the
 //! checks that wait; the build of that revision brings its own. Where no table changes there is no job ([`Drawn::Kept`]).
 
 use super::{Session, Snapshot3};
@@ -16,6 +16,11 @@ use openecraft_core::phases;
 use openecraft_jobs::{Ctx, Runner, Slots};
 use std::collections::HashSet;
 use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::time::Duration;
+
+/// How long the checks wait for the tables at most (milliseconds): the tables of a large project take a fraction of it, but a
+/// report of an external program may hang for minutes, and every edit would have the checks wait for it again.
+pub(super) const TABLES_FIRST: u64 = 2000;
 
 /// A table made, none for a report the registry does not have, or an error where making it failed.
 type Table = (ReportId, Result<Option<MadeReport>, ()>);
@@ -67,6 +72,15 @@ pub(super) struct ToCheck {
     pub(super) lang: openecraft_i18n::Lang,
     /// The project was the committed one ([`Session::all_committed`]).
     pub(super) committed: bool,
+    /// When they start although tables are still being made (milliseconds of the session's clock).
+    pub(super) start_by: u64,
+}
+
+impl ToCheck {
+    /// How long they may still wait for the tables: not at all after [`TABLES_FIRST`], or where the clock was set back since.
+    fn may_wait(&self, now: u64) -> Option<u64> {
+        self.start_by.checked_sub(now).filter(|left| (1..=TABLES_FIRST).contains(left))
+    }
 }
 
 /// The tables of the analysis shown that are being made beside the window.
@@ -199,14 +213,15 @@ impl Session {
 
     /// What the checks of the analysis shown run on, taken before its tables are put into it.
     pub(super) fn to_check(&self, plugins: &Plugins, snapshot: Snapshot3, committed: bool, lang: openecraft_i18n::Lang) -> ToCheck {
-        ToCheck { snapshot, checks: plugins.checks().cloned().collect(), reports: self.analysis.reports().to_vec(), rev: self.analysis_rev, lang, committed }
+        let start_by = (self.clock)().saturating_add(TABLES_FIRST);
+        ToCheck { snapshot, checks: plugins.checks().cloned().collect(), reports: self.analysis.reports().to_vec(), rev: self.analysis_rev, lang, committed, start_by }
     }
 
     /// Starts the checks that wait for the tables of the analysis shown, once none is being made any more: the last was
-    /// taken, or their job failed or was stopped. While the analysis is not that of the project as it is now they go on
+    /// taken, or their job failed or was stopped. After [`TABLES_FIRST`] they start beside those still being made. While the analysis is not that of the project as it is now they go on
     /// waiting: the build that is due drops them ([`Session::cancel_checking`]).
     pub(super) fn start_checks(&mut self) {
-        if !self.making.is_over() || !self.analysis_current() {
+        if !self.analysis_current() || !self.making.is_over() && self.checks_due_in().is_some_and(|wait| !wait.is_zero()) {
             return;
         }
         let Some(waiting) = self.checks_waiting.take() else { return };
@@ -215,14 +230,30 @@ impl Session {
         self.check_beside(&runner, *waiting);
     }
 
+    /// How long until the checks that wait for tables start without them, for a front end that sleeps between events: it is
+    /// to refresh the session then. None when no checks wait, or while a build is due, which wakes the front end.
+    pub fn checks_due_in(&self) -> Option<Duration> {
+        let waiting = self.checks_waiting.as_ref().filter(|_| self.analysis_current())?;
+        Some(Duration::from_millis(waiting.may_wait((self.clock)()).unwrap_or(0)))
+    }
+
+    /// The checks stop, or do not start, for a build that brings its own. They are owed until an analysis is adopted: that
+    /// build may end for a language that is no longer the one of now, and the analysis shown would never be checked.
+    pub(super) fn stop_checks(&mut self) {
+        let owed = self.checks_owed || !self.checking.is_empty() || self.checks_waiting.is_some();
+        self.cancel_checking();
+        self.checks_owed = owed;
+    }
+
     /// The checks of the analysis before end, or do not start: they read a state that is gone.
     pub(super) fn cancel_checking(&mut self) {
         self.checking.cancel(&());
         self.drop_waiting_checks();
     }
 
-    /// The checks that wait do not start.
+    /// The checks that wait do not start, and none are owed: another analysis is shown.
     pub(super) fn drop_waiting_checks(&mut self) {
+        self.checks_owed = false;
         if let Some(waiting) = self.checks_waiting.take() {
             // The queries of a large project are not freed in a frame.
             self.discard(waiting);

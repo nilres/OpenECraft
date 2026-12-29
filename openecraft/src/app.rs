@@ -1939,6 +1939,14 @@ impl App {
         if self.session.routing() || (self.session.checks_in_worker() && self.session.checks_asked().is_none()) {
             ctx.request_repaint_after(std::time::Duration::from_millis(100));
         }
+        self.wake_for_checks(ctx);
+    }
+
+    /// A frame comes when the checks that wait for report tables start without them, also when nothing else happens.
+    pub(super) fn wake_for_checks(&self, ctx: &egui::Context) {
+        if let Some(wait) = self.session.checks_due_in() {
+            ctx.request_repaint_after(wait);
+        }
     }
 
     /// Cancels the checks running in the worker of the page: it is stopped at once.

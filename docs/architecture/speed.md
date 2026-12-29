@@ -109,7 +109,8 @@ everything on the page touches what it touched before. Then none of the four is 
 format counts every move, as a format can read more. The symbol moved in the table above had no wires. Not timed yet.
 
 The page does not wait for the four reports: their tables are made after the analysis is shown (`session/tables.rs`), and the
-checks start after the last of them, as they read everything and took the threads and the memory from the tables. Where no
+checks start after the last of them, as they read everything and took the threads and the memory from the tables. They wait for 2 seconds at most (`TABLES_FIRST`),
+since a report of an external program may hang for minutes. Where no
 table changes, as after most moves, the tables come with the analysis: it is not copied for them, and the checks start at once.
 Not timed yet.
 
