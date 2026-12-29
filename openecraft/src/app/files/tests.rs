@@ -2763,10 +2763,10 @@ fn a_3d_export_asks_for_the_enclosures_where_there_are_several() {
     prj.layout.enclosures.push(second);
     app.session = crate::session::Session::new(prj, None);
     app.run_exporter(&ctx, &e, None);
-    let (e, lang, mut texts) = app.export_form.take().expect("the form of the STEP export");
-    let field = e.params.iter().position(|p| p.name == "enclosures").unwrap();
-    assert!(!app.export_form_args(&e, lang.as_deref(), &texts).unwrap().1.contains_key("enclosures"), "all of them at first");
-    texts[field] = format!("{name}, +CAB9");
-    let (_, args) = app.export_form_args(&e, lang.as_deref(), &texts).unwrap();
+    let mut form = app.export_form.take().expect("the form of the STEP export");
+    let field = form.exporter.params.iter().position(|p| p.name == "enclosures").unwrap();
+    assert!(!app.export_form_args(&form.exporter, form.lang.as_deref(), &form.texts).unwrap().1.contains_key("enclosures"), "all of them at first");
+    form.texts[field] = format!("{name}, +CAB9");
+    let (_, args) = app.export_form_args(&form.exporter, form.lang.as_deref(), &form.texts).unwrap();
     assert_eq!(args["enclosures"], format!("{name}, +CAB9"));
 }

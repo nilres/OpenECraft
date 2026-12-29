@@ -378,11 +378,18 @@ fn a_protected_pdf_lies_beside_its_documents_as_they_are() {
     prj.collected_files.push(openecraft_core::document::Document::new("plan.pdf", b"%PDF-1.4 plan"));
     let an = Analysis::build(&prj);
     let e = builtin().into_iter().find(|e| e.name == "pdf_documents").unwrap();
-    for arguments in [json!({ "pages": "1", "read_only": true }), json!({ "pages": "1", "password": "a" })] {
-        let files = openecraft_core::zip::read_zip(&(e.run)(&prj, &an, &Args(&args(arguments))).unwrap().into_bytes()).unwrap();
-        assert!(files.len() == 2 && String::from_utf8_lossy(&files[0].1).contains("/Encrypt "));
+    let run = |a: Value| (e.run)(&prj, &an, &Args(&args(a))).map(|out| openecraft_core::zip::read_zip(&out.into_bytes()).unwrap());
+    // In the order for fast web view too, as is the PDF/A document, which takes no protection.
+    for (protection, web, encrypted) in [("read_only", false, true), ("password", false, true), ("read_only", true, true), ("password", true, true), ("pdfa", true, false)] {
+        let mut arguments = json!({ "pages": "1", "fast_web_view": web });
+        arguments[protection] = if protection == "password" { json!("a") } else { json!(true) };
+        let files = run(arguments).unwrap();
+        let pdf = String::from_utf8_lossy(&files[0].1);
+        assert_eq!((files.len(), pdf.contains("/Encrypt "), pdf.contains("/Linearized 1")), (2, encrypted, web), "{protection} {web}");
+        assert!(encrypted || pdf.contains("documents/plan.pdf"), "the link leads to the file beside it");
         assert_eq!((files[1].0.as_str(), files[1].1.as_slice()), ("documents/plan.pdf", &b"%PDF-1.4 plan"[..]));
     }
+    assert!(run(json!({ "pages": "1", "pdfa": true, "password": "a", "fast_web_view": true })).is_err());
 }
 
 #[test]

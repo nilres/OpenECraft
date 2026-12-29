@@ -42,8 +42,8 @@ pub enum Area {
     Pages,
     /// The project without its pages and sections, without what only presents it (info, the forms but
     /// the plot frames and the default frame, General's and those of the standards, report blocks, revisions, review, baselines, workflow,
-    /// templates, the macros kept, layers, subprojects but the cross references to the main project, imported sources, check settings but the values a rescue copy lost) and without the counter of new
-    /// ids: [`Reader::view`] gives these empty, but for the currency of the part prices. The plot frames stay: they place the cross references.
+    /// templates, the macros kept, layers, subprojects but the cross references to the main project, imported sources, check settings but the
+    /// values a rescue copy lost) and without the counter of new ids: [`Reader::view`] gives these empty, but for the currency of the part prices. The plot frames stay: they place the cross references.
     Rest,
     /// `Analysis::netlist`.
     Netlist,
