@@ -356,6 +356,13 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   the frame around the door are left out. The panel layout draws and checks them (see
   [panel layout](panel-layout.md#restricted-areas)). The macro, the EPLAN project
   (`.zw1`), the STEP file and the PDF documents are stored as attachments.
+- **ZIP archives** as manufacturers offer them for download: without a bill of materials
+  an archive is read by the files in it. All its EDZ files, EPLAN parts XML (of a single
+  part with the macros and pictures beside it), BMEcat, CSV and JSON files are imported at
+  once, their parts merged into the known ones as below; of a part in several of the files
+  the first is taken, in this order. An archive with only EPLAN macros is no part: the
+  message names them. It may have 10,000 files and unpack to 1 GB, the EDZ files in it
+  included; ZIP archives inside it are not opened.
 - **A part already known:** an EDZ file, an EPLAN parts XML or an enclosure package
   whose part is already in the parts database, on the parts server or in a catalog
   shipped with OpenECraft is merged into that part instead of replacing it (the editor,

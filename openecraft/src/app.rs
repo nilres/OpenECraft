@@ -1393,7 +1393,9 @@ impl App {
         self.tell_notes(ctx);
         // An opening that replayed the journal with conflicts asks which values win.
         if self.replay_ui.notice(&self.session) {
-            self.show_pane(Pane::Tool(ToolPane::ReplayConflicts));
+            let pane = Pane::Tool(ToolPane::ReplayConflicts);
+            self.projects.open_for(pane, self.current);
+            self.show_pane(pane);
         }
         let (journal, save) = (self.session.take_journal_error(), self.session.take_save_error());
         let outage = status_bar::Outage::of(&self.session);
@@ -1738,6 +1740,9 @@ impl App {
         }
         // The files of the project shown, read again.
         let same = file_name.is_some() && self.session.file_name == file_name && self.session.prj.info.id == prj.info.id;
+        if !same {
+            self.projects.replaced(self.current);
+        }
         self.take_project(fs, read_only, prj, file_name);
         self.compare_ui.project_replaced(same);
         if !own && self.current == crate::projects::MAIN {
@@ -2225,6 +2230,9 @@ impl App {
     /// Tool windows asked for by a flag of the tools (`open = true`) become panes; a
     /// flag follows whether its pane is shown.
     fn open_requests(&mut self, before: bool) {
+        if std::mem::take(&mut self.replay_ui.close) {
+            self.close_pane(Pane::Tool(ToolPane::ReplayConflicts));
+        }
         let shown: Vec<Pane> = crate::dock::panes(&self.dock).into_iter().chain(self.floating.iter().copied()).chain(self.shell.windows.panes()).chain(self.shell.hidden.panes()).collect();
         let mut show = Vec::new();
         for (flag, pane) in self.request_flags() {
@@ -2271,6 +2279,14 @@ impl App {
         self.panel_ui.status.clear();
         self.vault.status.clear();
         self.message = None;
+    }
+
+    /// Closes `pane` wherever it is shown.
+    pub(super) fn close_pane(&mut self, pane: Pane) {
+        self.floating.retain(|p| *p != pane);
+        self.shell.windows.remove(pane);
+        self.shell.hidden.remove(pane);
+        crate::dock::close(&mut self.dock, pane);
     }
 
     /// Clears the flag that asks for `pane` (the pane was closed).

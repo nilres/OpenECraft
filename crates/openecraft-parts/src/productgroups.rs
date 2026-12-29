@@ -3,7 +3,7 @@
 //! 2.9, "Overview of the Product Groups"). Parts keep their groups as text; these
 //! tables give the names offered in the editors and the numbers used for the exchange.
 
-use crate::{Part, TopGroup};
+use crate::{Part, TopGroup, PRODUCT_GROUPS};
 
 /// Generic product groups (`P_ARTICLE_PRODUCTTOPGROUP`).
 pub const TOP_GROUPS: &[(u16, &str)] = &[
@@ -371,6 +371,17 @@ pub fn subgroup_id(name: &str) -> Option<u16> {
 
 pub fn subgroup_name(id: u16) -> Option<&'static str> {
     name_of(SUBGROUPS, id)
+}
+
+/// The names a product group can have, stored in English: OpenECraft's own, then EPLAN's.
+pub fn known_groups() -> impl Iterator<Item = &'static str> {
+    PRODUCT_GROUPS.iter().map(|(g, _)| *g).chain(GROUPS.iter().map(|(_, n)| *n))
+}
+
+/// The names a product subgroup can have: those of `group` first, then OpenECraft's others and EPLAN's.
+pub fn known_subgroups(group: &str) -> impl Iterator<Item = &'static str> + '_ {
+    let own = PRODUCT_GROUPS.iter().filter(move |(g, _)| *g == group).chain(PRODUCT_GROUPS);
+    own.flat_map(|(_, subs)| subs.iter().copied()).chain(SUBGROUPS.iter().map(|(_, n)| *n))
 }
 
 /// The EPLAN numbers of a part's groups (0: undefined).

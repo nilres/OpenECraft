@@ -413,6 +413,14 @@ una sala.
   las dibuja y las comprueba (véase
   [diseño del armario](panel-layout.md#zonas-restringidas)). La macro, el proyecto de
   EPLAN (`.zw1`), el archivo STEP y los documentos PDF se guardan como adjuntos.
+- **Archivos ZIP** como los ofrecen los fabricantes para descargar: sin lista de
+  materiales, un archivo se lee según los ficheros que contiene. Todos sus ficheros EDZ, XML
+  de artículos de EPLAN (de un solo artículo con las macros e imágenes que lo acompañan),
+  BMEcat, CSV y JSON se importan de una vez, sus artículos se combinan con los conocidos
+  como se indica abajo; de un artículo que está en varios ficheros se toma el primero, en
+  este orden. Un archivo que solo tiene macros de EPLAN no es un artículo: el mensaje las
+  nombra. Puede tener 10.000 ficheros y ocupar 1 GB descomprimido, incluidos los ficheros
+  EDZ; los archivos ZIP que contiene no se abren.
 - **Un artículo ya conocido:** un archivo EDZ, un XML de artículos de EPLAN o un
   paquete de envolvente cuyo artículo ya está en la base de artículos, en el servidor
   de artículos o en un catálogo incluido en OpenECraft se combina con ese artículo en
