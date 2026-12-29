@@ -237,6 +237,11 @@ bobinas y del dimensionado de cables en pies en lugar de metros. Los cables cons
 un formulario de informe encuentra la columna de longitudes en ambas unidades. La lista de materiales, las tablas, las
 definiciones de informe propias y los comandos siguen en metros.
 
+*Longitud conocida* en el menú contextual de un cable del navegador de cables (`set_cable --cable -W1 --length 12 --fixed_length true`)
+conserva la longitud introducida, p. ej. la de un cable prefabricado: *Adoptar longitudes de corte* del *Cableado de campo*
+(`field_plan --apply true`) y *Escribir longitudes de cable* de la instalación del edificio no la tocan. La comprobación *Cableado de campo* señala una
+longitud conocida menor que el recorrido planificado con sus bajadas y reservas, y un cable marcado así sin longitud.
+
 En un cable con artículo, el navegador de cables compara los conductores con los que indica el artículo: un conductor
 marcado *no está en el artículo* no existe en el artículo, y una línea debajo de los conductores nombra los del artículo
 que le faltan al cable. Si el artículo es desconocido o no indica conductores, la línea dice que no se ha verificado nada.

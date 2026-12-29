@@ -455,6 +455,7 @@ fn plan(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                     "network_m": r1(c.network),
                     "length_m": r1(c.length),
                     "cut_m": c.cut,
+                    "known_m": c.known,
                     "diameter_mm": r1(c.diameter),
                     "shielded": c.shielded,
                     "routed": c.routed(),

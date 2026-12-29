@@ -136,6 +136,7 @@ mod before {
                 network: 0.0,
                 length: 0.0,
                 cut: 0.0,
+                known: None,
                 diameter: job.diameter,
                 shielded: job.shielded,
                 in_enclosure: job.places.map(|p| p.is_some_and(|x| x.1)),
