@@ -239,6 +239,7 @@ to the front	framåt
 up	uppåt
 up to {} mm²	upp till {} mm²
 {} (changed {})	{} (ändrad {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} kan inte rita sitt fönster: {}\n\nProgrammet behöver OpenGL 2.0 eller nyare. Installera eller uppdatera grafikkortets drivrutin. Slå på 3D-acceleration i en virtuell maskin eller använd ett programvarubaserat OpenGL som Mesa.
 {} catalogs	{} kataloger
 {} changes of part {}	{} ändringar av artikel {}
 {} connection points	{} anslutningspunkter

@@ -261,6 +261,7 @@ to the front	eteenpäin
 up	ylös
 up to {} mm²	enintään {} mm²
 {} (changed {})	{} (muutettu {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} ei voi piirtää ikkunaansa: {}\n\nOhjelma tarvitsee OpenGL 2.0:n tai uudemman. Asenna tai päivitä näytönohjaimen ajuri. Ota virtuaalikoneessa 3D-kiihdytys käyttöön tai käytä ohjelmistopohjaista OpenGL:ää, kuten Mesaa.
 {} catalogs	{} luetteloa
 {} changes of part {}	Osan {1} {0} muutosta
 {} connection points	{} liitäntäpistettä

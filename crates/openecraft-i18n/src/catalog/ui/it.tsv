@@ -239,6 +239,7 @@ to the front	in avanti
 up	verso l'alto
 up to {} mm²	fino a {} mm²
 {} (changed {})	{} (modificato {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} non può disegnare la sua finestra: {}\n\nIl programma richiede OpenGL 2.0 o successivo. Installare o aggiornare il driver della scheda grafica. In una macchina virtuale, attivare l'accelerazione 3D o usare un OpenGL software come Mesa.
 {} catalogs	{} cataloghi
 {} changes of part {}	{} modifiche dell'articolo {}
 {} connection points	{} punti di connessione

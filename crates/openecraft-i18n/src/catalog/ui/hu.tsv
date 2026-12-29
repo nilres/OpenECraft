@@ -239,6 +239,7 @@ to the front	előre
 up	felfelé
 up to {} mm²	legfeljebb {} mm²
 {} (changed {})	{} (módosítva: {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	A(z) {} nem tudja kirajzolni az ablakát: {}\n\nA programhoz OpenGL 2.0 vagy újabb szükséges. Telepítse vagy frissítse a videokártya illesztőprogramját. Virtuális gépben kapcsolja be a 3D gyorsítást, vagy használjon szoftveres OpenGL-t, például a Mesa csomagot.
 {} catalogs	{} katalógus
 {} changes of part {}	A(z) {1} alkatrész {0} módosítása
 {} connection points	{} csatlakozási pont

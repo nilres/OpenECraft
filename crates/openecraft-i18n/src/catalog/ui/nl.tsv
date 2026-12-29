@@ -239,6 +239,7 @@ to the front	naar voren
 up	naar boven
 up to {} mm²	tot {} mm²
 {} (changed {})	{} (gewijzigd {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} kan het venster niet tekenen: {}\n\nHet programma heeft OpenGL 2.0 of nieuwer nodig. Installeer of update het stuurprogramma van de grafische kaart. Schakel in een virtuele machine 3D-versnelling in of gebruik een software-OpenGL zoals Mesa.
 {} catalogs	{} catalogi
 {} changes of part {}	{} wijzigingen van artikel {}
 {} connection points	{} aansluitpunten
