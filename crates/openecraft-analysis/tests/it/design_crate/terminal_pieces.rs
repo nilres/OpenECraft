@@ -246,3 +246,31 @@ fn a_piece_has_the_connection_points_of_its_terminal() {
     let at = |id: u64| point_of(&prj, &points, prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).unwrap(), 1).map(|p| p.clamp);
     assert_eq!([at(x1), at(piece)], [Some(clamp); 2]);
 }
+
+/// A clamp is one on however many pages wires are drawn to it: those at the terminal and at its piece count together, whether
+/// its part tells how many it takes or not.
+#[test]
+fn the_wires_at_a_terminal_and_its_piece_are_counted_together() {
+    let found = |prj: &Project, check: &str| -> Vec<(Option<(usize, u64)>, String)> {
+        let an = openecraft_analysis::checked_analysis(prj);
+        an.issues.iter().filter(|i| i.check == check).map(|i| (i.target, i.message())).collect()
+    };
+    let (mut prj, x1, piece) = distributed();
+    assert_eq!(found(&prj, "terminal_clamps"), [], "one wire at each side");
+    // A second wire at the upper side, drawn at the piece.
+    let second = prj.pages.len() - 1;
+    let k3 = add(&mut prj, second, "coil", "-K3", "", 10.0);
+    wire(&mut prj, second, (k3, 1), (piece, 0));
+    prj.sync_device_ids();
+    let hints = found(&prj, "terminal_clamps");
+    assert_eq!((hints.len(), hints[0].0), (1, Some((0, x1))), "{hints:?}");
+    assert!(hints[0].1.starts_with("-X1:1 (1): 2 wires at one clamp"), "{hints:?}");
+
+    // With a part that takes one wire at that side.
+    let point = openecraft_core::parts::ConnectionPoint { pin: "1".into(), max_wires: 1, ..Default::default() };
+    prj.parts.push(openecraft_core::parts::Part { number: "ZZ.TERM".into(), connection_points: vec![point], ..Default::default() });
+    let x = prj.pages[0].symbols.iter_mut().find(|s| s.id == x1).unwrap();
+    x.values.insert("function.part_number".into(), "ZZ.TERM".into());
+    assert_eq!(found(&prj, "terminal_clamps"), []);
+    assert_eq!(found(&prj, "clamp_wires"), [(Some((0, x1)), "-X1:1 (1): 2 wires end there, the connection point takes 1".to_string())]);
+}
