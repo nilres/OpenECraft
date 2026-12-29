@@ -247,7 +247,8 @@ fn diff_list<T: PartialEq + std::fmt::Debug>(
     // The objects that stay, brought into their new order one by one.
     let mut order: Vec<u64> = a.iter().map(&id).filter(|i| after.contains_key(i)).collect();
     for (to, i) in b.iter().map(&id).filter(|i| before.contains_key(i)).enumerate() {
-        let from = order.iter().position(|&x| x == i)?;
+        // All before `to` is in its place.
+        let from = to + order[to..].iter().position(|&x| x == i)?;
         if from != to {
             out.push(TypedOp::Reorder { object: i, parent, from, to });
             order.remove(from);

@@ -329,3 +329,23 @@ fn a_part_imported_again_keeps_or_takes_the_light_distribution() {
     assert!(refresh_in_project(&mut prj, &Part { number: "LAMP.1".into(), photometry: light(2000.0), ..Default::default() }));
     assert_eq!(prj.parts[0].photometry, light(2000.0));
 }
+
+#[test]
+fn a_part_imported_again_keeps_the_chosen_and_removed_symbol_variants() {
+    let entry = |key: &str, kind: u32, name: &str| serde_json::json!({"function_type": kind, "symbol": {"key": key, "name": name, "pins": [{"label": "1"}]}}).into();
+    let import = |name: &str| Part { number: "P.1".into(), eplan_variants: vec![entry("a", 1, name), entry("b", 1, name), entry("c", 4, name)], ..Default::default() };
+    let mut prj = Project::default();
+    prj.parts.push(import("Old"));
+    assert!(prj.parts[0].set_default_eplan_variant("c") && prj.parts[0].remove_eplan_variant("a"));
+    // The parts database took away another one.
+    let mut new = import("New");
+    new.remove_eplan_variant("b");
+    assert!(refresh_in_project(&mut prj, &new));
+    let part = &prj.parts[0];
+    let left: Vec<_> = part.eplan_variants.iter().map(|v| (v["symbol"]["key"].as_str().unwrap(), v["symbol"]["name"].as_str().unwrap())).collect();
+    assert_eq!((left, part.eplan_choices.default.as_str()), (vec![("c", "New")], "c"));
+    // The way back: the part imported afresh into the database, the project's copy then taken from there.
+    let db = PartsDb::new(vec![import("New")]);
+    assert_eq!(sync_project_from_db(&mut prj, &db), 1);
+    assert_eq!(prj.parts[0], import("New"));
+}

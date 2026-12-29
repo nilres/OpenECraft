@@ -2269,11 +2269,13 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         return Ok(out);
     }
-    let selected = part.eplan_variants.iter().find(|v| match key {
-        Some(key) => v["symbol"]["key"].as_str() == Some(key),
-        None => v["function_type"].as_u64() == Some(1),
+    let selected = part.chosen_eplan_variant().filter(|_| key.is_none()).or_else(|| {
+        part.eplan_variants.iter().map(|v| v.as_ref()).find(|v| match key {
+            Some(key) => v["symbol"]["key"].as_str() == Some(key),
+            None => v["function_type"].as_u64() == Some(1),
+        })
     });
-    if let Some((variant, mut m)) = selected.and_then(|v| openecraft_core::macros::eplan_window_of(v.as_ref())) {
+    if let Some((variant, mut m)) = selected.and_then(openecraft_core::macros::eplan_window_of) {
         if tag.is_some() {
             return Err(tr("A multi-device window carries its own device tags").into());
         }

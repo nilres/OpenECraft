@@ -87,8 +87,9 @@ impl App {
     /// Places the main function of a local part as a new device with the part.
     fn place_dropped(&mut self, ctx: &egui::Context, page_i: usize, number: &str, at: P, imported: bool) {
         let Some(page) = self.session.prj.pages.get(page_i).map(|p| p.id) else { return };
-        // The macro of its maker follows the pointer: the next click places it.
-        if openecraft_core::part_macros::schematic(&self.session.prj, &self.parts_db, number).is_some() {
+        // The macro of its maker, or the window that is its default, follows the pointer: the next click places it.
+        let window = || parts::lookup(&self.session.prj, Some(&self.parts_db), number).and_then(openecraft_core::macros::chosen_window);
+        if openecraft_core::part_macros::schematic(&self.session.prj, &self.parts_db, number).is_some() || window().is_some() {
             return self.arm_part(ctx, number, None);
         }
         let id = match place_part_step(&mut self.session, &mut self.editor, &self.parts_db, (page_i, page), number, at) {

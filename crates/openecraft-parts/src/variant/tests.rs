@@ -22,6 +22,17 @@ fn a_variant_takes_what_it_leaves_at_its_default_from_its_base() {
 }
 
 #[test]
+fn a_variant_inherits_discrepancies_unless_it_has_its_own() {
+    let claim = |field: &str, value: &str| crate::Discrepancy { field: field.into(), reason: "kept".into(), sources: vec![crate::PartSource { value: value.into(), ..Default::default() }] };
+    let base = Part { discrepancies: vec![claim("description", "base")], ..base() };
+    let inherited = Part { number: "T.24V".into(), variant_of: "T.BASE".into(), voltage: "24 V".into(), ..Default::default() };
+    let own = Part { number: "T.OWN".into(), variant_of: "T.BASE".into(), discrepancies: vec![claim("tech_data", "own")], ..Default::default() };
+    let parts = vec![base, inherited, own];
+    assert_eq!(resolve(&parts[1], &find(&parts)).discrepancies, parts[0].discrepancies);
+    assert_eq!(resolve(&parts[2], &find(&parts)).discrepancies, parts[2].discrepancies);
+}
+
+#[test]
 fn a_chain_of_variants_resolves_in_order_and_a_cycle_ends_it() {
     let parts = vec![
         base(),

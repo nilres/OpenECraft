@@ -1503,7 +1503,6 @@ Edit in table	In Tabelle bearbeiten	Modifier dans un tableau	Editar en tabla
 Edit in table…	In Tabelle bearbeiten…	Modifier dans un tableau…	Editar en tabla…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Bearbeitungsmodus: Gebäude im Lageplan an ihren Platz ziehen und drehen; ein Klick auf einen Raum öffnet ihn dann nicht mehr	Mode édition : faire glisser les bâtiments à leur place dans le plan de situation et les tourner ; un clic sur une pièce ne l'ouvre plus	Modo de edición: arrastre los edificios a su sitio en el plano de situación y gírelos; un clic en un local ya no lo abre
 Edit scheme…	Schema bearbeiten…	Modifier le schéma…	Editar esquema…
-Edit symbol	Symbol bearbeiten	Modifier le symbole	Editar símbolo
 Edit template	Vorlage bearbeiten	Modifier le modèle	Editar plantilla
 Edit the branch; the project waits unchanged	Den Zweig bearbeiten; das Projekt wartet unverändert	Modifier la branche ; le projet attend sans changement	Editar la rama; el proyecto espera sin cambios
 Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties.	Aderliste des Kabels bearbeiten oder anderes Kabel wählen, dann die gekreuzten Drähte zuordnen. Vorhandene Zuordnungen müssen ausdrücklich in den Drahteigenschaften geändert werden.	Modifiez la liste des conducteurs du câble ou sélectionnez un autre câble, puis affectez les fils croisés. Les affectations existantes doivent être modifiées explicitement dans les propriétés des fils.	Edite la lista de conductores del cable o seleccione otro cable y después asigne los hilos cruzados. Las asignaciones existentes deben modificarse expresamente en las propiedades de los hilos.
@@ -5092,7 +5091,6 @@ Unlock all	Alle entsperren	Tout déverrouiller	Desbloquear todo
 Unpin from the top of the list	Nicht mehr oben in der Liste anheften	Ne plus épingler en haut de la liste	Dejar de fijar al principio de la lista
 Unplaced ({})	Nicht platziert ({})	Non placés ({})	No colocados ({})
 Unreadable property values	Nicht lesbare Eigenschaftswerte	Valeurs de propriétés illisibles	Valores de propiedades ilegibles
-Unresolved placements ({})	Nicht aufgelöste Platzierungen ({})	Placements non résolus ({})	Colocaciones sin resolver ({})
 Unused	Unbenutzt	Inutilisés	Sin usar
 Unused schemes: {}	Nicht verwendete Schemas: {}	Schémas inutilisés : {}	Esquemas sin usar: {}
 Up	Oben	Haut	Arriba

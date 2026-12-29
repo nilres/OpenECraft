@@ -60,6 +60,7 @@ Fits these parts	이 부품들과 호환
 Floor mounting	바닥 설치
 Front cutout	전면 컷아웃
 Front cutouts	전면 컷아웃
+Function type {}	기능 유형 {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	부품이 제공하는 기능입니다. 장치 선택, 접점 이미지(예비 접점), 프로젝트 검사 및 연결 명칭 지정에 사용됩니다. 명칭은 심볼의 연결 순서대로 공백으로 구분하여 나열됩니다.
 Generate from function template	기능 템플릿에서 생성
 Group by	그룹화 기준
@@ -85,6 +86,7 @@ Loading favorites…	즐겨찾기를 로드하는 중…
 Loading the history…	기록을 로드하는 중…
 Loading users…	사용자를 로드하는 중…
 Loading {}…	{} 불러오는 중…
+Makes it the main function, which is placed when no variant is chosen	변형을 선택하지 않았을 때 배치되는 주 기능으로 만듭니다
 Mark for adding to the parts database	부품 데이터베이스에 추가하도록 표시
 Max. mm²	최대 mm²
 Min. mm²	최소 mm²
@@ -102,6 +104,7 @@ Open GitHub issue form	GitHub 이슈 양식 열기
 Open datasheet	데이터시트 열기
 Open in the browser	브라우저에서 열기
 OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft는 추적이나 분석을 사용하지 않습니다. 프로젝트는 사용자가 저장한 위치에 그대로 있으며, OpenECraft 제작자에게는 아무것도 전송되지 않습니다.
+Opens it in the symbol editor; a change shows on every placement in the project	심볼 편집기에서 엽니다. 변경 사항은 프로젝트의 모든 배치에 표시됩니다
 Opens your browser and copies the report for you to paste into the GitHub issue form.	브라우저를 열고 GitHub 이슈 양식에 붙여 넣을 수 있도록 보고서를 복사합니다.
 Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	보고서를 채운 상태로 브라우저를 열고 보고서를 복사합니다. GitHub에서 검토한 후 제출하세요.
 Outside the face	면 바깥
@@ -143,6 +146,7 @@ Screenshot saved. Attach the PNG file in the GitHub issue form.	스크린샷을 
 Select a part to see its details.	세부 정보를 보려면 부품을 선택하세요.
 Select a row, then click into the view to place it.	행을 선택한 후 보기를 클릭하여 배치하세요.
 Server revision	서버 개정
+Set as default	기본값으로 설정
 Show everything (Home)	모두 표시 (Home)
 Signing out…	로그아웃 중…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	웹 브라우저에서 Cloudflare Access(으)로 로그인하고 이 Windows 사용자의 로그인을 저장합니다. OpenECraft, 명령줄, MCP가 이를 사용합니다. 로그아웃하면 삭제됩니다.
@@ -151,6 +155,8 @@ Stands on the floor of a room	방 바닥에 설치
 Stands on the floor of a room, like pumps, tanks and compressors	펌프, 탱크, 압축기처럼 방 바닥에 설치
 Steps to reproduce (optional)	재현 단계(선택 사항)
 Successor {}	후속 제품 {}
+Symbol variants	심볼 변형
+Symbols already placed stay as they are; another import of the part does not bring the variant back	이미 배치된 심볼은 그대로 유지됩니다. 부품을 다시 가져와도 변형은 돌아오지 않습니다
 Take {} values from the technical data	기술 데이터에서 값 {}개 가져오기
 Technical details	기술 정보
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D 정면도는 패널 정면도와 장착 레이아웃 페이지에서, 3D 모델은 3D 패널 보기에서 사용됩니다. 둘 다 장착 데이터(너비 × 높이 × 깊이)에 맞춰집니다.
@@ -162,9 +168,11 @@ The one exception is the preset parts server: the public parts server of the Ope
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	부품 관리자는 쿠키를 설정하지 않습니다. 서버 주소와 설정은 브라우저의 저장소에 보관되며, 브라우저의 사이트 데이터를 지우면 삭제됩니다. 액세스 토큰과 암호는 저장되지 않습니다.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	부품 관리자는 추적이나 분석을 사용하지 않으며, OpenECraft 제작자에게는 아무것도 전송되지 않습니다.
 The parts server has no library {} yet	부품 서버에 아직 라이브러리 {}이(가) 없습니다
+The project does not have this symbol yet: place the variant first	프로젝트에 아직 이 심볼이 없습니다. 먼저 변형을 배치하세요
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	보고서에는 버전, 시스템, 열린 프로젝트에 들어 있는 항목의 개수가 포함되지만 프로젝트 내용은 포함되지 않습니다. 공유하기 전에 세부 정보를 검토하세요.
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	스크린샷은 자동으로 첨부되지 않습니다. 복사하거나 저장한 다음 GitHub 이슈 양식에 추가하세요.
 The successor is not in this parts list	후속 제품이 이 부품 목록에 없습니다
+The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	부품의 EPLAN 매크로에 있는 심볼입니다. 여기에서 설정하거나 제거한 내용은 부품을 다시 가져와도 유지됩니다.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	웹 편집기는 쿠키를 설정하지 않습니다. 설정과 작업 복원을 위한 데이터는 브라우저의 저장소에 보관되며, 브라우저의 사이트 데이터를 지우면 삭제됩니다.
 This part is an accessory	이 부품은 액세서리입니다
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	업데이트를 찾기 위해 OpenECraft는 설정에서 끄지 않는 한 시작할 때 GitHub에 최신 릴리스를 문의합니다. 이때 GitHub는 PC의 IP 주소를 받습니다.

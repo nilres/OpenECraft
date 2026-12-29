@@ -65,6 +65,7 @@ Fits these parts	Compatibil cu aceste articole
 Floor mounting	Montaj pe pardoseală
 Front cutout	Decupaj frontal
 Front cutouts	Decupaje frontale
+Function type {}	Tip de funcție {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funcțiile pe care le oferă articolul. Folosite pentru selecția dispozitivului, imaginea contactelor (contacte de rezervă), verificarea proiectului și atribuirea denumirilor de conexiuni. Denumirile se listează în ordinea conexiunilor simbolului, separate prin spații.
 Further prices	Alte prețuri
 Generate from function template	Generare din șablonul de funcție
@@ -92,6 +93,7 @@ Loading favorites…	Se încarcă favoritele…
 Loading the history…	Se încarcă istoricul…
 Loading users…	Se încarcă utilizatorii…
 Loading {}…	Se încarcă {}…
+Makes it the main function, which is placed when no variant is chosen	O face funcția principală, care se plasează când nu este aleasă nicio variantă
 Mark for adding to the parts database	Marcare pentru adăugare în baza de date de articole
 Max. mm²	Max. mm²
 Min. mm²	Min. mm²
@@ -109,6 +111,7 @@ Open GitHub issue form	Deschide formularul de issue GitHub
 Open datasheet	Deschidere fișă tehnică
 Open in the browser	Deschidere în browser
 OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft nu folosește nici urmărire, nici analiză a utilizării. Proiectele dumneavoastră rămân acolo unde le salvați; nimic nu este trimis autorilor OpenECraft.
+Opens it in the symbol editor; a change shows on every placement in the project	Îl deschide în editorul de simboluri; o modificare se vede la fiecare plasare din proiect
 Opens your browser and copies the report for you to paste into the GitHub issue form.	Deschide browserul și copiază raportul ca să îl lipiți în formularul de issue GitHub.
 Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	Deschide browserul cu raportul completat și îl copiază. Verificați-l și trimiteți-l pe GitHub.
 Other languages	Alte limbi
@@ -153,6 +156,7 @@ Screenshot saved. Attach the PNG file in the GitHub issue form.	Captură de ecra
 Select a part to see its details.	Selectați un articol pentru a-i vedea detaliile.
 Select a row, then click into the view to place it.	Selectați un rând, apoi faceți clic în vedere pentru a-l plasa.
 Server revision	Revizie server
+Set as default	Setare ca implicită
 Show everything (Home)	Afișează tot (Home)
 Signing out…	Se deconectează…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Se autentifică cu Cloudflare Access în browserul web și salvează autentificarea pentru acest utilizator Windows; OpenECraft, linia de comandă și MCP o folosesc. Deconectarea o elimină.
@@ -161,6 +165,8 @@ Stands on the floor of a room	Stă pe pardoseala unei încăperi
 Stands on the floor of a room, like pumps, tanks and compressors	Stă pe pardoseala unei încăperi, ca pompele, rezervoarele și compresoarele
 Steps to reproduce (optional)	Pași pentru reproducere (opțional)
 Successor {}	Succesor {}
+Symbol variants	Variante de simbol
+Symbols already placed stay as they are; another import of the part does not bring the variant back	Simbolurile deja plasate rămân cum sunt; un nou import al articolului nu readuce varianta
 Take {} values from the technical data	Preluare {} valori din datele tehnice
 Technical details	Detalii tehnice
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	Vederea frontală 2D se folosește în vederea frontală a tabloului și pe paginile de plan de montaj, modelul 3D în vederea 3D a tabloului. Ambele se ajustează la datele de montaj (lățime × înălțime × adâncime).
@@ -172,9 +178,11 @@ The one exception is the preset parts server: the public parts server of the Ope
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	Gestionarul de articole nu setează cookie-uri. Păstrează adresa serverului și setările dumneavoastră în spațiul de stocare al browserului; ștergerea datelor site-ului din browser le elimină. Tokenul de acces și parola dumneavoastră nu sunt stocate.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	Gestionarul de articole nu folosește nici urmărire, nici analiză a utilizării; nimic nu este trimis autorilor OpenECraft.
 The parts server has no library {} yet	Serverul de piese nu are încă biblioteca {}
+The project does not have this symbol yet: place the variant first	Proiectul nu are încă acest simbol: plasați mai întâi varianta
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	Raportul include versiunea, sistemul și numărul elementelor din proiectul deschis, dar niciun conținut al proiectului. Verificați detaliile înainte de a le partaja.
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	Captura de ecran nu se atașează singură: copiați-o sau salvați-o, apoi adăugați-o în formularul de issue GitHub.
 The successor is not in this parts list	Succesorul nu se află în această listă de articole
+The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	Simbolurile macrocomenzii EPLAN a articolului. Ce se stabilește sau se elimină aici rămâne când articolul este importat din nou.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Editorul web nu setează cookie-uri. Păstrează setările dumneavoastră și datele pentru restaurarea lucrului dumneavoastră în spațiul de stocare al browserului; ștergerea datelor site-ului din browser le elimină.
 This part is an accessory	Acest articol este un accesoriu
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	Pentru a găsi actualizări, OpenECraft întreabă GitHub la pornire care este cea mai recentă versiune, cu excepția cazului în care dezactivați acest lucru în setări; GitHub primește adresa IP a computerului dumneavoastră.

@@ -110,6 +110,17 @@ rápido.
   los documentos BMEcat con
   dirección web y los documentos externos de EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …)
   se leen y escriben como enlaces.
+- **Discrepancias de fuentes**: fabricantes y distribuidores publican a veces
+  especificaciones contradictorias del mismo artículo. El artículo conserva el valor
+  canónico en su campo habitual (`description`, `tech_data`,
+  `mounting_data.hole_thread`, …) y puede listar además `discrepancies`: cada una
+  nombra el campo, por qué se conserva ese valor (`reason`) y lo que dice cada
+  fuente (`sources`: `value`, `source`, `url`, `archive_url` opcional, `retrieved`
+  como `YYYY-MM-DD`). Los detalles del artículo, el portal de datos y la página web
+  del servidor de artículos las muestran bajo los enlaces. Los archivos de artículo
+  JSON las llevan; la columna CSV `Discrepancies` las guarda como un arreglo JSON.
+  Los archivos de catálogo antiguos y los CSV sin `discrepancies` siguen siendo
+  legibles.
 - **Conjuntos**: un artículo puede constar de artículos componentes con cantidades
   (pestaña *Accesorios*, columna CSV `Components`: `NUM:2|NUM2`); la lista de materiales
   los lista bajo el conjunto (los conjuntos anidados se resuelven a cualquier profundidad,
@@ -187,6 +198,17 @@ rápido.
   colocar el artículo en una página se dibuja la macro, como dispositivo nuevo con el artículo y sus accesorios
   obligatorios. Si la macro tiene una disposición de armario, sus elementos son la macro 3D del artículo: colocado en un
   armario, el artículo trae los demás en un grupo (comando `set_part_macro`).
+- **Variantes de símbolo** (pestaña *Gráficos*): los símbolos que una importación de EPLAN (EDZ, XML de artículos) dio
+  al artículo, cada uno con su dibujo, clave, tipo de función, canal de PLC, avisos y colocaciones sin resolver.
+  **Establecer como predeterminada** convierte una en la función principal, que se coloca cuando no se elige ninguna
+  variante (una macro del fabricante va antes). **Quitar** retira una; los símbolos ya colocados conservan su dibujo.
+  **Editar símbolo** abre el símbolo en el editor de símbolos en cuanto el proyecto lo tiene, es decir, después de
+  colocar la variante; el cambio se ve en cada colocación del proyecto, el propio artículo conserva el dibujo
+  importado. La predeterminada y las retiradas se mantienen al importar de nuevo el artículo o al actualizarlo desde el
+  servidor de artículos. Para recuperar una variante retirada, eliminar el artículo de la base de datos de artículos e
+  importarlo de nuevo, y después sincronizar los artículos del proyecto desde la base de datos (menú *Extras*), lo que
+  sustituye las copias de todos los artículos del proyecto por las de la base. Comandos: `list_part_variants`,
+  `set_part_variant_default`, `remove_part_variant`.
 - **Puntos de conexión** por artículo (designación, posición en la vista frontal, la
   dirección por la que sale el hilo); los artículos que no tienen propios los reciben de
   las plantillas de función según la convención IEC (designaciones impares arriba, pares
@@ -419,7 +441,7 @@ El importador lee las referencias locales de ranura de pin y las referencias ent
 
 Despliegue **Colocaciones sin resolver** en una variante de artículo para ver el maestro, el objeto de origen y las designaciones de conector y de borne. Para un archivo o una carpeta de proveedor entera, `cargo run -p openecraft-edz --example inspect -- PATH --references` emite líneas JSON con los pines nativos, las referencias pendientes, los controles de conexión y el estado de transferencia por representación. Las coordenadas de las colocaciones sin resolver son puntos de inserción. Una definición nativa verificada con la clave `user:eplan-lib:LIBRARY:NUMBER:VARIANT` proporciona anclajes de pin explícitos. Una colocación unifilar con una designación por polo en cada punto de la definición (`1;2;3;4;5;6` para tres polos en dos puntos) recibe un pin por polo en cada punto, en el orden de sus designaciones: `1` en el primer punto, `2` en el segundo, `3` de nuevo en el primero; las designaciones de un mismo punto se escriben como `1/3/5`. Un símbolo así es la representación unifilar de su dispositivo: una conexión unifilar entre dos de estos puntos representa un conductor por polo, de la primera designación de un punto a la primera del otro (`2`–`1`, `4`–`3`, `6`–`5`), y la comprobación **Unifilar / multifilar** señala un conductor que el esquema no conecta. El material gráfico PDF no registrado se puede conservar bajo `user:pdf-review:LIBRARY:NUMBER` para comparar y no participa en la asignación.
 
-Las variantes parciales se pueden inspeccionar y colocar. Se notifican los símbolos maestros que faltan, las propiedades no compatibles, los estados de marcador de posición y otros objetos no tratados. Los ajustes de capa incrustados, los grosores de pluma explícitos y los colores predefinidos se trasladan. Las paletas personalizadas, los patrones de trazos exactos y los rellenos pueden diferir de EPLAN. La reconstrucción automática del cableado de un proyecto EPLAN completo y la conversión de modelos 3D quedan fuera del decodificador 2D. La reimportación actualiza los gráficos no editados con extremos compatibles. Las ediciones locales y las geometrías de pin existentes tienen prioridad sobre una revisión en conflicto.
+Las variantes parciales se pueden inspeccionar y colocar. Se notifican los símbolos maestros que faltan, las propiedades no compatibles, los estados de marcador de posición y otros objetos no tratados. Los ajustes de capa incrustados, los grosores de pluma explícitos y los colores predefinidos se trasladan. Las paletas personalizadas, los patrones de trazos exactos y los rellenos pueden diferir de EPLAN. La reconstrucción automática del cableado de un proyecto EPLAN completo y la conversión de modelos 3D quedan fuera del decodificador 2D. La reimportación actualiza los gráficos no editados con extremos compatibles. Las ediciones locales y las geometrías de pin existentes tienen prioridad sobre una revisión en conflicto. La variante predeterminada y las retiradas de un artículo quedan como se eligieron (*Variantes de símbolo* en el editor de artículos).
 
 Las definiciones `user:eplan-lib:LIBRARY:NUMBER:VARIANT` no tienen que dibujarse a mano: `import_eplan_symbols --path <export.epj>` las lee de una exportación de proyecto (PXF) de EPLAN (reconocida por su contenido, sea cual sea la extensión del archivo), que contiene las bibliotecas de símbolos de los datos maestros del proyecto: los puntos de conexión (con sus direcciones) y la gráfica de cada variante. También lee la exportación de una sola biblioteca de símbolos (`.esl`, *Datos maestros › Símbolos › Exportar* en EPLAN), nombrada por su raíz; una exportación de proyecto guardada sin sus datos maestros enumera las bibliotecas sin sus símbolos. `--symbols` indica los símbolos que se leerán (`IEC_symbol/20/0`, o `IEC_symbol/20` para todas las variantes); sin ello, la herramienta lee los maestros que las macros de sus artículos no pudieron asignar y de los que el proyecto no tiene definición, de modo que las definiciones dibujadas o corregidas a mano se conservan; `--refresh` vuelve a leer también las definiciones del proyecto. Una definición con la misma clave se sustituye, de modo que un símbolo de biblioteca modificado se actualiza, y el resultado lista las claves sustituidas. La misma importación es el comando `import_eplan_symbol_definitions` del plugin de dibujo, que toma el texto de la exportación (`xml`). Solo se analizan los símbolos pedidos, por lo que una exportación grande se lee en segundos. Las macros de ventana y los artículos importados antes conservan sus colocaciones sin resolver: impórtelos de nuevo para asignarlos con las nuevas definiciones.
 

@@ -14,6 +14,7 @@
 //! - the HTTP API types of the parts server ([`api`]), its data portal model
 //!   (catalogs, lifecycle, attachments, users, faceted search, update check: [`portal`])
 //! - links of parts and catalogs to the manufacturer's pages and files ([`PartLink`])
+//! - conflicting claims of several sources about a field of a part ([`Discrepancy`])
 //! - accessories that fit other parts ([`accessory`])
 //! - meter cabinets, their panels and the roles of devices in them ([`cabinet`])
 //! - the EPLAN product groups with their exchange numbers ([`productgroups`])
@@ -37,7 +38,9 @@ mod connection;
 pub mod connector;
 mod csv;
 pub mod dashboard;
+pub mod discrepancy;
 mod eplan;
+pub mod eplan_variants;
 mod filter;
 mod graphics;
 pub mod mechanics;
@@ -68,6 +71,7 @@ pub use bmecat::{from_bmecat, is_bmecat};
 pub use catalog::{add_generated_models, default_catalog, nozzles, shaft, Nozzle, Shaft, GLAND_GAP};
 pub use connection::{default_connection_points, ferrule_lengths, opening_depth, points_from_text, points_to_text, upper_side, ConnectionPoint, Exit, DEFAULT_OPENING_DEPTH};
 pub use csv::{csv_escape, from_csv, import, parse_csv, to_csv};
+pub use discrepancy::{is_part_field, is_ymd, part_json_keys, Discrepancy, PartSource, MAX_DISCREPANCIES, MAX_SOURCES};
 pub use eplan::{awg_mm2, from_eplan_documents, from_eplan_xml, from_project_properties, function_templates_from_export, is_eplan_xml, language_entries, language_text, to_eplan_xml, variant_number, variant_numbers};
 pub use filter::{complete_enclosure, count_value, CategoryOrder, distinct_counts, distinct_values, enclosure_on_floor, is_enclosure, is_enclosure_body, opening_size, set_mounting_plate, side_openings, size_from_text, EnclosureFilter, EnclosureMounting, EnclosureSort, Grouping, PartFilter, SideOpening, SizeRange};
 pub use ifc::parse_ifc;

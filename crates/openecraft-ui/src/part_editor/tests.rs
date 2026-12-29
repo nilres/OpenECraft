@@ -359,3 +359,40 @@ fn a_collected_datasheet_is_a_link_of_the_summary_in_the_editor_only() {
     crate::links::offer(&ctx, 0);
     assert!(height(&ctx) > without);
 }
+
+#[test]
+fn the_graphics_tab_sets_the_default_symbol_variant_and_removes_others() {
+    let entry = |key: &str| serde_json::json!({ "function_type": 1, "symbol": { "key": key, "name": key, "pins": [{ "label": "1" }] } }).into();
+    let mut part = Part { number: "P.1".into(), eplan_variants: vec![entry("first"), entry("second")], ..Default::default() };
+    // Only the first symbol is in the project.
+    let mut state = EditorState { tab: PartTab::Graphics, symbols: Some(["first".to_string()].into()), ..Default::default() };
+    let ctx = egui::Context::default();
+    // Clicks the `nth` text `text` of the tab.
+    let click = |part: &mut Part, state: &mut EditorState, text: &str, nth: usize| {
+        let mut at = None;
+        for events in [None, None, Some(true), Some(false), None] {
+            let mut input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 1600.0))), ..Default::default() };
+            if let (Some(pressed), Some(pos)) = (events, at) {
+                input.events = vec![egui::Event::PointerMoved(pos), egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() }];
+            }
+            let mut out = ctx.run_ui(input, |ui| _ = with_lang(Lang::En, || part_editor(ui, part, state, &KnownParts::default(), false)));
+            let found: Vec<egui::Pos2> = out.shapes.iter().filter_map(|s| match &s.shape {
+                Shape::Text(t) if t.galley.text() == text => Some(t.pos + t.galley.size() / 2.0),
+                _ => None,
+            }).collect();
+            at = at.or_else(|| found.get(nth).copied());
+            out.textures_delta.clear();
+        }
+        assert!(at.is_some(), "{text} {nth}");
+    };
+    click(&mut part, &mut state, "Edit symbol", 1);
+    assert_eq!(state.edit_symbol, None, "the project does not have it");
+    click(&mut part, &mut state, "Edit symbol", 0);
+    assert_eq!(state.edit_symbol.as_deref(), Some("first"));
+    click(&mut part, &mut state, "Set as default", 1);
+    assert_eq!(part.eplan_choices.default, "second");
+    click(&mut part, &mut state, "first", 0);
+    // The other sections of the tab have no Remove button without their models.
+    click(&mut part, &mut state, "Remove", 0);
+    assert_eq!((part.eplan_variants.len(), part.eplan_choices.removed.contains("first")), (1, true));
+}

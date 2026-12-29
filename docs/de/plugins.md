@@ -1198,6 +1198,14 @@ an seiner Stelle zeichnen.
 platzierten Element, und geben sie als `macro_items` aus; ein erneut platziertes Gerät wird nur
 verschoben, auf derselben Fläche mit dem, was darauf montiert ist.
 
+`list_part_variants` gibt die Symbolvarianten aus, die ein EPLAN-Import einem Artikel des Projekts gegeben hat
+(`eplan_variants` der Artikeldaten): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`,
+`placeable`, `warnings`, `unresolved` und den `error` eines Makros, das nicht gelesen werden konnte.
+`set_part_variant_default` macht die `variant` mit diesem Schlüssel zu der, die `place_part` ohne `variant` platziert,
+`remove_part_variant` nimmt sie weg; beide antworten mit der Liste. Die Artikeldaten behalten die Wahl als
+`eplan_choices` (`default`, `removed`), damit ein weiterer Import sie nicht rückgängig macht. Die Funktionstypen der
+Varianten bleiben wie importiert.
+
 `place_part` und `assign_part` fügen das erforderliche Zubehör eines Artikels hinzu, den das Gerät
 noch nicht hatte, und geben das hinzugefügte als `accessories` und das noch wählbare als
 `offered_accessories` aus (ebenso `select_part`). Eine gemeinsame Zubehörliste ist ein
