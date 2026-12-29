@@ -8868,7 +8868,7 @@
           "description": "Manual cross reference",
           "title": "function.manual_cross_reference"
         },
-        "0.573": {
+        "0.576": {
           "anyOf": [
             {
               "additionalProperties": false,
@@ -8889,7 +8889,7 @@
           "description": "Marked for deletion",
           "title": "plc.marked_for_deletion"
         },
-        "0.574": {
+        "0.577": {
           "anyOf": [
             {
               "additionalProperties": false,

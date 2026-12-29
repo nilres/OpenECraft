@@ -4554,6 +4554,48 @@ fn a_definition_point_for_the_number_only_takes_no_other_value() {
     assert_eq!((point(&s, id).color.as_str(), shown(&mut s)), ("GN", ["8", "GN", "-W1", "1"].map(|v| json!(v))));
 }
 
+/// F06.5 beside F06.7, F09.1 and the standard cable: a carried number goes onto a point for the number only and it stays one;
+/// the cable crossed later gives such connections its cores, which are drawn in the colour the project says.
+#[test]
+fn a_point_for_the_number_only_leaves_the_core_to_the_cable() {
+    let mut s = new_session();
+    let (cable, cores) = openecraft_core::parts::catalog().iter().filter(|c| c.group == "Cables").find_map(|c| Some((c.number.clone(), c.tech_value("Cores")?.to_string()))).unwrap();
+    assert!(!cores.is_empty());
+    run(&mut s, "standard_cable", json!({ "part": cable })).unwrap();
+    let mut wires = Vec::new();
+    for (i, x) in [100, 140].into_iter().enumerate() {
+        for (symbol, tag, y) in [("no", format!("-S{i}"), 40), ("coil", format!("-K{i}"), 80)] {
+            run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": x, "y": y, "tag": tag })).unwrap();
+        }
+        let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[x, 44], [x, 76]] })).unwrap()["ids"][0].clone();
+        run(&mut s, "place_definition_point", json!({ "page": "1", "line": wire, "t": 0.25, "number_only": true, "number": "5" })).unwrap();
+        wires.push(wire);
+    }
+    run(&mut s, "add_cable_definition", json!({ "page": "1", "points": [[90, 68], [150, 68]], "cable": "-W1" })).unwrap();
+    let shown = |s: &mut Session| {
+        let r = run(s, "list_connections", json!({})).unwrap();
+        r.as_array().unwrap().iter().map(|c| ["number", "cable", "core"].map(|k| c[k].as_str().unwrap().to_string())).collect::<Vec<_>>()
+    };
+    let before = shown(&mut s);
+    assert!(before.len() == 2 && before.iter().all(|c| c[0] == "5" && c[1] == "-W1" && !c[2].is_empty()) && before[0][2] != before[1][2], "{before:?}");
+    run(&mut s, "update_connections", json!({ "wires": [wires[0]], "number": "6" })).unwrap();
+    run(&mut s, "carry_over_wire_number", json!({ "from": "5", "to": "6" })).unwrap();
+    let after = shown(&mut s);
+    assert_eq!(after, before.iter().map(|c| ["6".to_string(), c[1].clone(), c[2].clone()]).collect::<Vec<_>>());
+    let points = |s: &Session| s.project().unwrap().pages[0].conn_defs.iter().filter(|c| !c.hidden).map(|c| (c.number.clone(), c.number_only, c.cable.clone(), c.color.clone())).collect::<Vec<_>>();
+    assert_eq!(points(&s), vec![("6".to_string(), true, String::new(), String::new()); 2]);
+    let drawn = |s: &Session| {
+        let prj = s.project().unwrap();
+        let nets = [true, false].map(|closed| openecraft_core::netlist::Netlist::build(prj, closed));
+        let colors = openecraft_core::potentials::wire_colors(prj, &nets[0], &nets[1], None);
+        wires.iter().map(|w| colors.get(&w.as_u64().unwrap()).cloned().unwrap_or_default()).collect::<Vec<_>>()
+    };
+    let own = drawn(&s);
+    assert!(own.iter().all(|c| !c.is_empty()) && own[0] != own[1], "{own:?}");
+    run(&mut s, "set_wire_colors", json!({ "cores": "potential" })).unwrap();
+    assert_ne!(drawn(&s), own);
+}
+
 /// F06.13: the points of a connection are joined in the one that counts first, which takes what only the others say; the
 /// connection keeps its values, and a point with a cable core of its own wire stays.
 #[test]
