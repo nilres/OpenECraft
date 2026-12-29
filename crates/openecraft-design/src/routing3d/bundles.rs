@@ -609,8 +609,9 @@ pub(super) fn on_free_lanes(p: &[V3], before: &[V3], radii: &[f32], half: f32, l
             lanes[j - 1].retain(|l| dot(l.0, d) <= most);
             lanes[j + 1].retain(|l| -dot(l.0, d) <= most);
         }
-        if let Some(wider) = cheapest(&lanes).filter(|_| !lanes.iter().any(Vec::is_empty)).filter(|w| w.0 < cost + super::manual::TIGHT_COST) {
-            to = wider.1;
+        let wider = if lanes.iter().any(Vec::is_empty) { None } else { cheapest(&lanes) };
+        if let Some((_, wider)) = wider.filter(|w| w.0 < cost + super::manual::TIGHT_COST) {
+            to = wider;
         }
     }
     if to.iter().all(|t| *t == [0.0; 3]) {

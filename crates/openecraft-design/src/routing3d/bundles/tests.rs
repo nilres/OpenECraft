@@ -907,3 +907,14 @@ fn every_core_of_a_cable_bends_into_its_terminal_with_its_radius() {
         assert!(tight_bends(&w[w.len() / 2..], 13.0).is_empty(), "core {k}: {:?}", tight_bends(w, 13.0));
     }
 }
+
+/// A wire turns round in a cable duct where others lie by the wall in the place of its first side: that one can only
+/// give way towards the other side, though the turn has no room for it.
+#[test]
+fn a_turn_beside_others_by_the_wall_of_its_cable_duct_finds_its_lanes() {
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [300.0, 40.0, 30.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0, from_floor: true };
+    let way = [[0.0, 4.0, 15.0], [200.0, 4.0, 15.0], [200.0, 36.0, 15.0], [0.0, 36.0, 15.0]];
+    let lain: Vec<(V3, V3, f32)> = (-3..=3).map(|k| ([0.0, 4.0, 15.0 + 3.3 * k as f32], [200.0, 4.0, 15.0 + 3.3 * k as f32], 1.5)).collect();
+    let (laid, _) = on_free_lanes(&way, &[], &[0.0, 16.0, 16.0, 0.0], 1.5, &lain, &[duct], &|_, _| true).unwrap();
+    assert!(lain.iter().all(|w| crate::routing3d::grid::segment_gap(laid[1], laid[2], w.0, w.1).0 > 2.9), "{laid:?}");
+}
