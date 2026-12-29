@@ -54,7 +54,7 @@ impl App {
                         app.vault.origin = Some(origin);
                     });
                     // Earlier versions stay in the vault.
-                    let up = super::files::Upgrade { name: file.name.clone(), conv, keep: super::files::Keep::Stays, question: String::new(), note: Some(note), handle: None, open, decline: |_| {} };
+                    let up = super::files::Upgrade { name: file.name.clone(), conv, keep: super::files::Keep::Stays, question: String::new(), note: Some(note), handle: None, open, leaves: None, decline: |_| {} };
                     self.ask_upgrade(ctx, up);
                 }
                 Err(e) => self.notify_error(ctx, e),

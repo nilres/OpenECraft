@@ -43,6 +43,12 @@ fn a_cable_is_compared_with_the_voltage_of_its_potentials() {
     let c = rated(prj.clone(), "300/500 V");
     assert_eq!((c.rated, c.carried.stated, c.carried.between, c.carried.connections, c.status()), (Some(500.0), Some(400.0), Some(400.0), 2, Status::Pass));
     assert_eq!(rated(prj.clone(), "300 V").status(), Status::Fail);
+    // As every calculation it takes the opened terminals the potentials come over as closed.
+    let mut opened = prj.clone();
+    opened.pages[0].symbols.iter_mut().for_each(|s| s.opened = s.tag == "-X1");
+    let c = rated(opened.clone(), "300 V");
+    assert_eq!((c.carried.stated, c.carried.open, c.status()), (Some(400.0), 0, Status::Fail));
+    assert_eq!(rated(opened, "300/500 V").status(), Status::Pass);
     // Missing data is no pass: no rated voltage, one that cannot be read.
     assert_eq!(rated(prj.clone(), "").status(), Status::NotVerified);
     assert_eq!(rated(prj, "high").status(), Status::NotVerified);

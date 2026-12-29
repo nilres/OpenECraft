@@ -11,7 +11,7 @@ fn import(prj: &Project, list: &str, args: Value) -> Result<(Proposal, Project),
     let Merge::Own { propose, apply } = &merger.run else { panic!("it compares the file itself") };
     let args: Map<String, Value> = args.as_object().cloned().unwrap();
     let mut an = Analysis::default();
-    an.netlist = openecraft_core::netlist::Netlist::build(prj, true);
+    an.netlist = std::sync::Arc::new(openecraft_core::netlist::Netlist::build(prj, true));
     let p = propose(prj, &an, list.as_bytes(), &Args(&args))?;
     let mut after = prj.clone();
     apply(&mut after, &an, &p, &Args(&args))?;
@@ -39,6 +39,23 @@ fn a_changed_list_becomes_rows_with_old_and_new_values_and_only_their_points_cha
     assert_eq!((now.symbolic.as_str(), now.function_text.as_str()), ("Part_ok", "Part in place"));
     assert_eq!(point(&after, "Q0.0"), point(&prj, "Q0.0"), "a point the list lacks stays");
     assert_eq!(import(&after, list, json!({})).unwrap().0.count(Action::Change), 0);
+}
+
+#[test]
+fn a_point_the_list_lacks_is_marked_on_request_until_a_list_has_it() {
+    let prj = demo_project();
+    let marked = |prj: &Project, address: &str| {
+        let p = point(prj, address);
+        marks::is_marked(prj, &prj.pages[p.page].symbols[p.sym])
+    };
+    let list = "Name;Logical Address\n;%I0.0\n";
+    let (p, after) = import(&prj, list, json!({ "mark_missing": true })).unwrap();
+    assert!(marked(&after, "I0.1") && marked(&after, "Q0.0") && !marked(&after, "I0.0"));
+    let row = p.rows.iter().find(|r| r.key == "-A1 I0.1").unwrap();
+    assert_eq!((row.action, row.changes[0].field.as_str(), row.changes[0].new.as_str()), (Action::Change, marks::POINT, "true"));
+    assert_eq!(import(&after, list, json!({ "mark_missing": true })).unwrap().0.count(Action::Change), 0, "marked already");
+    let (_, again) = import(&after, "Name;Logical Address\n;%I0.1\n", json!({})).unwrap();
+    assert!(!marked(&again, "I0.1") && marked(&again, "Q0.0"), "only what the list has loses its mark");
 }
 
 #[test]

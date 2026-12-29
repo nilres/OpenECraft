@@ -3,7 +3,7 @@
 
 use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::terminals::{numbered, numbering, target, MOVE_BEFORE, MOVE_STEPS, NUMBER_GAPS, NUMBER_LETTERS, NUMBER_N, NUMBER_OPEN, NUMBER_PE, NUMBER_PREFIX, NUMBER_SORT, NUMBER_START, NUMBER_STEP, NUMBER_SUFFIX};
+use super::terminals::{numbered, numbering, target, MOVE_BEFORE, MOVE_STEPS, NUMBER_BY_PART, NUMBER_GAPS, NUMBER_KEEP_PLC, NUMBER_LETTERS, NUMBER_LIST, NUMBER_N, NUMBER_OPEN, NUMBER_PE, NUMBER_PREFIX, NUMBER_SCHEME, NUMBER_SORT, NUMBER_START, NUMBER_STEP, NUMBER_SUFFIX};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::member_numbers;
@@ -113,6 +113,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10")),
             optional("ids", Kind::Ids, tr_const!("Ids of the symbols of the pins to number (see get_plug); without them all")),
+            NUMBER_SCHEME,
             NUMBER_START,
             NUMBER_STEP,
             NUMBER_PREFIX,
@@ -122,11 +123,14 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             NUMBER_N,
             NUMBER_PE,
             NUMBER_OPEN,
+            NUMBER_KEEP_PLC,
             NUMBER_GAPS,
             NUMBER_SORT,
+            NUMBER_LIST,
+            NUMBER_BY_PART,
         ],
         run: |c, a| {
-            let rule = numbering(a)?;
+            let rule = numbering(c.project(), a)?;
             c.edit(|prj| {
                 require_plug(prj, a.req("plug"))?;
                 let an = Analysis::build(prj);
@@ -344,7 +348,7 @@ fn plug_json(prj: &Project, plug: &str) -> Result<Value, String> {
     require_plug(prj, plug)?;
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let definition = plugs::definition(prj, plug);
-    let rows: Vec<Value> = plugs::rows(prj, plug, &nl, &open)
+    let rows: Vec<Value> = plugs::rows(prj, plug, &openecraft_core::netlist::as_drawn(prj, &nl), &open)
         .into_iter()
         .map(|r| {
             let mut v = json!({
@@ -387,7 +391,7 @@ fn get_pinout(prj: &Project, a: &Args) -> Result<Value, String> {
     let plug = a.req("plug");
     require_plug(prj, plug)?;
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
-    let po = pinout::pinout(prj, plug, &nl, &open, &openecraft_core::netlist::cored(prj, &nl, &open));
+    let po = pinout::pinout(prj, plug, &openecraft_core::netlist::as_drawn(prj, &nl), &open, &openecraft_core::netlist::cored(prj, &nl, &open));
     let end = |e: &pinout::End| json!({ "targets": e.targets, "color": e.color, "core": e.core });
     let pins: Vec<Value> = po
         .pins

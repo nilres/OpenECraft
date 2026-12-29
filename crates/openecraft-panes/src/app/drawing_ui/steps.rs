@@ -10,7 +10,7 @@ use openecraft_core::graphics::{self, DefaultLayers, Layer};
 use openecraft_core::model::*;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::structure;
-use openecraft_core::{cabledef, conndef, ops, props, references};
+use openecraft_core::{cabledef, conndef, ops, props};
 use openecraft_i18n::tr_fmt;
 use serde_json::json;
 
@@ -65,7 +65,7 @@ pub enum Step {
     /// The interruption points of a name in the order given, or with `true` in schematic order again.
     InterruptionOrder(Vec<u64>, bool),
     /// The interruption points take a name, or the name and data of the point given.
-    InterruptionName(Vec<u64>, Result<String, u64>),
+    NamePoints(Vec<u64>, Result<String, u64>),
     /// The termination, the ferrule or the stripping length of a wire end, by its command.
     WireEnd(crate::panel_ui::terminations::EndChange),
     /// A command and its arguments: how a net is wired ([`super::wiring_order`]), its points joined in one.
@@ -75,6 +75,8 @@ pub enum Step {
     UseConnection { connection: u64, page: usize, line: u64, t: f32 },
     /// The interruption point with the id made the source of the star of its name, or no longer.
     InterruptionStar(u64, bool),
+    /// Interruption points given one name (page row, symbol rows and ids).
+    InterruptionName(usize, Vec<(usize, u64)>, String),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
     ApplyScheme(u64, String),
     /// The properties placed at the symbol with the id saved as a scheme of the name.
@@ -206,17 +208,6 @@ fn assignment(prj: &Project, page: usize, id: u64) -> Done {
     let Some(def) = prj.pages[page].cable_defs.iter().find(|c| c.id == id) else { return Done::Nothing };
     let result = cabledef::plan(prj, page, def.a, def.b, &def.cable);
     Done::Assigned(result.summary(), result.unassigned() > 0)
-}
-
-/// The interruption points at the rows of the page made incoming or outgoing in a chain, or with an empty `direction`
-/// taken from their arrows again, as one undo step.
-fn set_interruption_direction(session: &mut Session, page: usize, rows: &[(usize, u64)], direction: &str) -> Result<(), String> {
-    edit_copy(session, "set_interruption_direction", |prj| {
-        for id in symbol_ids(prj, page, rows)? {
-            openecraft_core::properties::put(prj, &openecraft_core::properties::Object::Function(id), references::DIRECTION_PROPERTY, direction);
-        }
-        Ok(())
-    })
 }
 
 /// Runs the step of a frame. Open edits change nothing when what they ask is what the project holds already; a step
@@ -384,10 +375,17 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             Ok(Done::Nothing)
         }
         Step::InterruptionDirection(page, rows, direction) => {
-            set_interruption_direction(session, page, &rows, &direction)?;
+            let ids = symbol_ids(&session.prj, page, &rows)?;
+            let direction = if direction.is_empty() { "arrow" } else { &direction };
+            run_named(session, plugins, "set_interruption_direction", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "direction": direction }))?;
             Ok(Done::Nothing)
         }
-        Step::InterruptionName(ids, what) => {
+        Step::InterruptionName(page, rows, name) => {
+            let ids = symbol_ids(&session.prj, page, &rows)?;
+            run_named(session, plugins, "rename_interruption_points", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "name": name }))?;
+            Ok(Done::Nothing)
+        }
+        Step::NamePoints(ids, what) => {
             let args = match what {
                 Ok(name) => json!({ "ids": ids, "name": name }),
                 Err(like) => json!({ "ids": ids, "like": like }),
@@ -417,7 +415,7 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
                 if !prj.pages.iter().flat_map(|p| &p.symbols).any(|s| s.id == id) {
                     return Err(EngineError::Missing(id).to_string());
                 }
-                openecraft_core::properties::put(prj, &openecraft_core::properties::Object::Function(id), references::STAR_PROPERTY, if star { "true" } else { "" });
+                openecraft_core::properties::put(prj, &openecraft_core::properties::Object::Function(id), openecraft_core::references::STAR_PROPERTY, if star { "true" } else { "" });
                 Ok(())
             })?;
             Ok(Done::Nothing)

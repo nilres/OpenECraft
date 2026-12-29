@@ -26,3 +26,8 @@ test-support = []
 # Edits through `Session::edit`, the setup of tests.
 name = "history"
 required-features = ["test-support"]
+
+# A Save of a session that follows a host (roadmap 3.14).
+[[bench]]
+name = "guest"
+harness = false

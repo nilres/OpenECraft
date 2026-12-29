@@ -5,6 +5,12 @@ use openecraft_core::sample::demo_project;
 use openecraft_core::storage::library;
 use openecraft_core::store::{history, ProjectFolder};
 
+/// [`take_followed`] with the plan of what is left, made from the source as it was read: the master is read once.
+fn follow(fs: Fs, session: &mut Session, source: &Path, standard: &str) -> Result<(usize, SyncDialog), String> {
+    let (n, d) = take_followed(fs, session, source, standard)?;
+    Ok((n, if n == 0 { d } else { d.replan(session)? }))
+}
+
 /// A project folder with the symbols `user:x`, `user:z`, `user:w` and `user:v`, and a copy of
 /// it made by hand: the manifests of both.
 fn pair(tag: &str) -> (PathBuf, PathBuf, PathBuf) {

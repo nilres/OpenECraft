@@ -353,7 +353,8 @@ fn the_fluid_and_process_check_is_kept_by_what_it_does_not_read_and_runs_again_a
 #[test]
 fn open_wire_ends_is_kept_by_an_unrelated_edit_and_runs_again_after_an_edit_of_a_page_or_a_frame() {
     let check = declared("open_wire_ends");
-    assert!(matches!(&check.reads, Reads::Declared(d) if d.areas == [Area::Pages, Area::Rest]));
+    // The connections of the pages tell whether a line belongs to nothing, so that its quick fix may delete it.
+    assert!(matches!(&check.reads, Reads::Declared(d) if d.areas == [Area::Pages, Area::Rest, Area::Open]));
     let mut prj = example("conveyor");
     let mut cache = QueryDb::default();
     let first = ask(&mut cache, &check, &prj);

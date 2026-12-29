@@ -300,6 +300,17 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   --only_kinds --only_items --with_enclosure --freeze`.
 - Saut entre un appareil du schéma et son emplacement dans l'implantation d'armoire.
 
+## Disposer, serrer et insérer
+
+Les propriétés d'implantation de plusieurs éléments sélectionnés les alignent, les répartissent
+régulièrement et les **serrent** : côte à côte vers la gauche, la droite, le haut ou le bas, avec un
+écart. L'élément extrême de ce côté reste en place, et les éléments de rangées différentes sont serrés
+rangée par rangée. *Insérer entre* allonge ou raccourcit les rails, goulottes et jeux de barres
+sélectionnés, aux deux extrémités, jusqu'à la goulotte la plus proche sur leur chemin, sinon jusqu'au bord,
+avec un écart ; ce qui est monté dessus reste où il est. *Longueur* donne à tous une seule longueur. La
+commande est `arrange_panel_items` avec les actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom`,
+`fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (une seule extrémité) et `length`.
+
 ## Contrôles de collision et de limites
 
 Chevauchements, hors de la plaque, trop profond pour l'armoire compte tenu d'un
@@ -459,10 +470,54 @@ contour est fraisé avec l'outil le plus épais qui le suit en entier. Là où c
 quelque chose dans un angle aigu ou un endroit étroit, le plan dit combien ; une découpe dont
 aucun outil ne fait le tour est laissée au travail manuel.
 
+Un perçage sans foret ou poinçon de sa taille est fraisé ou grignoté, ou laissé au travail
+manuel. *Perçages sans outil de leur taille* dans la stratégie prend à la place l'outil plus
+petit ou plus grand suivant (`machining_strategy next_tool=bigger next_limit=0.3`), mais pas pour
+l'avant-trou d'un filetage ni pour les découpes. Les *Exceptions* d'une machine disent quel foret
+ou poinçon rond fait un diamètre (`set_cnc_machine exceptions="4.1 T4"`), un avant-trou aussi. Le
+plan nomme chaque perçage fait avec une autre taille (`other_size`).
+
 Les découpes tournées et celles aux angles arrondis sont fraisées le long de leur contour,
 avec l'outil le plus épais qui entre dans les angles ; une poinçonneuse les grignote avec un
 poinçon rond ou prend le poinçon rectangulaire de la taille. Si chaque outil est trop épais
 pour le rayon d'angle, le plan et le contrôle disent quel rayon les angles reçoivent.
+
+La chute d'une découpe fraisée se détache à la fin de la coupe et peut coincer l'outil. Les
+*Attaches* de la stratégie la retiennent dans la tôle : indiquez leur largeur et les longueurs à
+partir desquelles un bord en reçoit une, deux ou trois (`machining_strategy tab_width=2 one_tab_from=100`).
+L'outil est relevé au-dessus de chaque attache, qui a donc l'épaisseur de la tôle. Un quart de cercle
+compte comme un bord. Si une ou deux attaches seulement retenaient une chute, chacun de leurs bords en reçoit une de plus, pour qu'elle ne bascule pas. Le plan et le volet comptent les attaches (`tabs`), qui s'enlèvent à la main, et
+nomment une découpe qui n'a pas de place pour une attache. Les découpes grignotées n'en reçoivent pas.
+
+*Programme de reprise* fait un second programme pour chacun qui laisse des attaches (`machining_strategy
+rework=true`, `cnc_program rework=true`). Il ne fraise que là où étaient les attaches, de sorte qu'aucun
+reste n'est à limer. **Il coupe les attaches, donc une pièce encore dans la tôle se libère :
+détachez-la ou tenez-la d'abord.** Le programme s'arrête pour cela avant de commencer, et le volet le dit. Son nom se termine par `_rework`, ou comme vous le fixez. Un modèle a besoin d'une section
+`[rework]` avec l'arrêt, et le plan dit quand il n'en a pas. Les poinçonneuses et les listes CSV n'ont pas
+de reprise.
+
+Une machine dont la commande demande autre chose reçoit son propre format de programme : *Modèle
+propre* comme format (`set_cnc_machine dialect=template template="…"`), qui commence par le format ISO
+en exemple. Le modèle est un texte : des réglages (`extension`, `decimals`, `trailing_zeros`,
+`whole_point`, `plus_sign`, `line_end`, `line_numbers`, `line_prefix`), puis une section de lignes pour
+chaque étape, comme `[tool]`, `[drill]`, `[line]` ou `[footer]`, avec des variables comme `{x}`. Le
+volet montre les sections et leurs variables. Ce pour quoi un modèle n'a pas de section est laissé au
+travail manuel, et le plan le nomme. Rien ne vérifie si la machine comprend les lignes : essayez
+d'abord un nouveau modèle sans pièce.
+
+*Enregistrer la machine…* écrit une machine avec ses outils, ses exceptions et son format de programme
+dans un fichier, et *Charger une machine…* la reprend dans un autre projet. La machine chargée est
+d'abord montrée ; elle est dans le projet une fois appliquée. Si le projet a une autre machine du même
+identifiant, elle est remplacée, ou *Ajouter comme nouvelle machine* garde les deux. Les commandes sont
+l'export `cnc_machine` et `import_cnc_machine`, qui ne remplace une machine qu'avec `replace=true`. Les
+réglages que cette version ne connaît pas sont nommés et omis.
+
+*Noms des programmes* d'une machine dit comment ses fichiers sont nommés, pour une commande qui ne
+prend que des noms courts ou des numéros (`set_cnc_machine program_name="{enclosure_number}{number:3}"`).
+Les variables sont `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` et
+`{number}`, la place de la tôle dans son armoire ; `{number:3}` a trois chiffres. Un nom doit distinguer
+les armoires et les tôles. Un programme Heidenhain porte le même nom dans son texte,
+et un modèle l'a comme `{program}`.
 
 Pour une machine qui lit un dessin, *Données CN en DXF et DWG* dans la même fenêtre fixe le
 calque et la couleur du contour, des perçages, des filetages, des goujons soudés et des
@@ -547,8 +602,15 @@ poids et les éléments sans article comptent pour 0 kg et sont listés sous la 
 de même qu'une armoire sans article. Le
 poids est recalculé quand un article d'un appareil de l'armoire change. La commande
 `enclosure_weight` donne la même valeur. La visserie, les entretoises des rails, les
-supports de jeux de barres ainsi que les fils et câbles à l'intérieur ne sont pas comptés, et un appareil placé dans plusieurs
+supports de jeux de barres et les tuyaux ne sont pas comptés, et un appareil placé dans plusieurs
 armoires compte entièrement dans chacune.
+
+Les barres de cuivre fabriquées pour l'armoire comptent avec leur volume, sans
+leurs trous. Les fils et câbles routés comptent avec leur longueur dans l'armoire :
+un fil avec le poids de l'article que nomme son point de définition, un câble avec sa
+propriété *Poids du câble* (kg/km), sinon avec son article. Le poids d'un article vendu au mètre est
+celui d'un mètre. Rien n'est estimé : les fils et câbles sans poids comptent pour 0 kg, leur
+nombre et leur longueur figurent sous la valeur. Ce qui n'est pas routé n'est pas compté.
 
 ## Armoires juxtaposées
 
@@ -1969,8 +2031,8 @@ par le routage automatique ; ce qui est posé à la main passe avant, et les aut
 parcours font de la place. Cela vaut pour les fils, les câbles, les flexibles
 pneumatiques et les tuyaux hydrauliques, dans les armoires et dans les salles. *Espace de
 montage › Cheminement › Router à la main* pose les points de passage l'un après l'autre,
-dans la vue de face et dans la vue 3D : sélectionnez le fil, câble ou tube (ou cliquez
-d'abord dessus), puis cliquez sur les surfaces où il passe. Le parcours est posé à partir de
+dans la vue de face et dans la vue 3D : sélectionnez d'abord le fil, câble ou
+tube, puis cliquez sur les surfaces où il passe. Le parcours est posé à partir de
 l'appareil dont le chemin jusqu'au premier point est le plus court, par les points dans leur
 ordre, puis jusqu'à l'autre appareil ; la ligne en bas de la vue nomme les deux (*Départ*,
 *arrivée*), et les points sont numérotés à partir de cet appareil. Entre les points et à partir
@@ -2014,9 +2076,13 @@ extrémités de ce tronçon. *Router automatiquement* les retire tous.
   automatiquement* supprime les points de passage et ce que suit le parcours.
 
 **Suivre un autre parcours.** *Espace de montage › Cheminement › Suivre un parcours*
-(aussi dans le menu contextuel) pose le fil, câble ou tube sélectionné à côté de celui
-sur lequel on clique : il le rejoint, passe à côté de lui sur la voie libre la plus
-proche et le quitte près de sa propre fin. Quand l'autre est posé autrement, il
+(aussi dans le menu contextuel et comme bouton de la vue 3D) pose le fil, câble ou tube
+sélectionné à côté d'un autre : cliquez sur celui qu'il doit suivre, puis, sur celui-ci, à l'endroit
+où il le rejoint et à l'endroit où il le quitte. D'autres clics le font continuer à côté d'un
+suivant. Ctrl+clic fait suivre un parcours de plus, Retour arrière annule le dernier clic, Entrée ou
+Échap termine l'outil. Le parcours passe à côté de l'autre sur la voie libre la plus proche. Après
+l'endroit où il le quitte, le routage automatique pose la suite ; sans cet endroit, il reste à côté
+de lui jusque près de sa propre fin. Quand l'autre est posé autrement, il
 l'accompagne. Un parcours peut en suivre un qui en suit lui-même un autre, mais pas en
 cercle. Quand le parcours suivi est supprimé,
 le premier de ceux qui le suivaient reprend ses points de passage et les autres suivent
@@ -2074,7 +2140,7 @@ ensuite ; *Automatique* l'annule. Une goulotte où passe un tel parcours est tou
 remplie depuis son fond. Chaque couche commence une rangée à elle tant que la
 goulotte est assez profonde pour toutes ; dans une goulotte plus remplie, seul l'ordre reste. La couche
 vaut dans toutes les goulottes que prend le parcours et reste quand il est posé autrement.
-Les parcours avec des points de passage se trouvent là où sont ceux-ci et n'ont pas de couche.
+Un parcours posé à la main se trouve là où le mènent ses points de passage ou le parcours qu'il suit ; sa couche vaut là où le routage automatique le pose : avant le premier point, après le dernier et à partir de l'endroit où il quitte le parcours suivi. Un parcours mené sur toute sa longueur n'a pas de couche.
 Commande : `stack_route` avec `place` (`bottom`, `top`, `under` ou `over` avec `other`, `automatic`).
 
 **Encastré dans les salles.** Chaque câble, fil et tube est posé dans les salles *en

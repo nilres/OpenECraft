@@ -25,6 +25,7 @@ pub enum Cmd {
     SaveAsSplit,
     SaveAsProjectTemplate,
     CopyProject,
+    RescueCopy,
     ShareLink,
     CloseProject,
     CheckInVault,
@@ -54,12 +55,14 @@ pub enum Cmd {
     CutSection,
     Copy,
     Paste,
+    PasteNewTags,
     PasteKeepTags,
     PasteNumberLater,
     MultipleCopy,
     CopyToProject,
     NewSchematicPage,
     NewPage,
+    NewPageWithProperties,
     NewSubPage,
     NewSection,
     NewDocumentPage,
@@ -82,6 +85,8 @@ pub enum Cmd {
     Rotate,
     Mirror,
     BringToFront,
+    BringForward,
+    SendBackward,
     SendToBack,
     Align,
     Distribute,
@@ -120,6 +125,7 @@ pub enum Cmd {
     InsertMacro,
     SaveSelectionAsMacro,
     SavePageAsMacro,
+    GenerateMacros,
     LineTool,
     RectTool,
     CircleTool,
@@ -289,6 +295,7 @@ pub enum Cmd {
     FieldWiring,
     Buildings,
     Revisions,
+    History,
     Compare,
     ChangeRequests,
     Branches,
@@ -537,6 +544,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
         Cmd::Cut
             | Cmd::CutSection
             | Cmd::Paste
+            | Cmd::PasteNewTags
             | Cmd::PasteKeepTags
             | Cmd::PasteNumberLater
             | Cmd::ReplaceSymbol
@@ -545,6 +553,8 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::Rotate
             | Cmd::Mirror
             | Cmd::BringToFront
+            | Cmd::BringForward
+            | Cmd::SendBackward
             | Cmd::SendToBack
             | Cmd::MoveBy
             | Cmd::MultipleCopy
@@ -700,6 +710,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones")),
     d(C::CopyProject, "copy_project", tr_const!("Copy project…"), I::Copy)
         .tip(tr_const!("Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages")),
+    d(C::RescueCopy, "rescue_copy", tr_const!("Rescue copy…"), I::Copy)
+        .tip(tr_const!("Saves a copy of a project that cannot be saved or opened because it holds numbers no file can hold: the open project, otherwise a file you choose")),
     d(C::ShareLink, "share_link", tr_const!("Copy share link"), I::Copy)
         .tip(tr_const!("Copies an address of the web editor that holds the whole project: whoever opens it sees the project in the browser, without a server or an account")),
     d(C::CloseProject, "close_project", tr_const!("Close project"), I::Close).keys("Ctrl+Shift+F4")
@@ -743,7 +755,9 @@ pub static ALL: &[Def] = &[
     d(C::CutSection, "cut_section", tr_const!("Cut section"), I::Interruption)
         .tip(tr_const!("Cuts the selection out with its connections kept: each wire cut gets an interruption point of the same new number here and in the section, ready to paste on another page")),
     d(C::Copy, "copy", tr_const!("Copy"), I::Copy),
-    d(C::Paste, "paste", tr_const!("Paste"), I::Paste).tip(tr_const!("Copy / cut / paste (devices get new tags)")),
+    d(C::Paste, "paste", tr_const!("Paste"), I::Paste).tip(tr_const!("Pasted devices the project has already get new tags, or what Device tags… sets for pasting")),
+    d(C::PasteNewTags, "paste_new_tags", tr_const!("Paste with new tags"), I::Paste)
+        .tip(tr_const!("The pasted devices are new ones with the next free tags, whatever the project sets for pasting")),
     d(C::PasteKeepTags, "paste_keep_tags", tr_const!("Paste and keep tags"), I::Paste)
         .keys("Shift+V")
         .tip(tr_const!("The pasted functions keep their device tags: they join the device of the same tag instead of becoming a new one")),
@@ -754,6 +768,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)")),
     d(C::NewSchematicPage, "new_schematic_page", tr_const!("New schematic page"), I::SchematicPage),
     d(C::NewPage, "new_page", tr_const!("New page"), I::FileNew).menu().tip(tr_const!("Cover sheet, overview, graphics, report, mounting layout or a page template")),
+    d(C::NewPageWithProperties, "new_page_with_properties", tr_const!("New page with properties…"), I::PageProperties)
+        .tip(tr_const!("Asks for name, structure, type, plot frame and the other properties of the new page, filled in like the current page; several pages can be created in a row")),
     d(C::NewSubPage, "new_sub_page", tr_const!("New sub-page"), I::FileNew)
         .tip(tr_const!("A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering")),
     d(C::NewSection, "new_section", tr_const!("New section"), I::FolderOpen)
@@ -783,9 +799,13 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone")),
     d(C::Rotate, "rotate", tr_const!("Rotate"), I::Rotate).keys("R").canvas().tip(tr_const!("Rotate (selection or symbol being placed)")),
     d(C::Mirror, "mirror", tr_const!("Mirror"), I::Mirror).keys("M").canvas().tip(tr_const!("Mirror (selection or symbol being placed)")),
-    d(C::BringToFront, "bring_to_front", tr_const!("Bring to front"), I::ChevronUp)
+    d(C::BringToFront, "bring_to_front", tr_const!("Bring to front"), I::ToFront)
         .tip(tr_const!("Draws the selected symbols, texts, pictures and shapes over the others of their kind")),
-    d(C::SendToBack, "send_to_back", tr_const!("Send to back"), I::ChevronDown)
+    d(C::BringForward, "bring_forward", tr_const!("Bring forward"), I::ChevronUp)
+        .tip(tr_const!("Draws the selected symbols, texts, pictures and shapes over the next one of their kind that overlaps them")),
+    d(C::SendBackward, "send_backward", tr_const!("Send backward"), I::ChevronDown)
+        .tip(tr_const!("Draws the selected symbols, texts, pictures and shapes under the next one of their kind that overlaps them")),
+    d(C::SendToBack, "send_to_back", tr_const!("Send to back"), I::ToBack)
         .tip(tr_const!("Draws the selected symbols, texts, pictures and shapes under the others of their kind")),
     d(C::Align, "align", tr_const!("Align"), I::Align).menu(),
     d(C::Distribute, "distribute", tr_const!("Distribute"), I::Distribute).menu(),
@@ -843,6 +863,8 @@ pub static ALL: &[Def] = &[
     d(C::InsertMacro, "insert_macro", tr_const!("Macro…"), I::Macro),
     d(C::SaveSelectionAsMacro, "save_selection_as_macro", tr_const!("Save selection as macro…"), I::Save),
     d(C::SavePageAsMacro, "save_page_as_macro", tr_const!("Save page as macro…"), I::Save),
+    d(C::GenerateMacros, "generate_macros", tr_const!("Generate macros"), I::Macro)
+        .tip(tr_const!("Generate macros: every macro box and page macro of the macro project into the macro library")),
     d(C::LineTool, "line_tool", tr_const!("Line"), I::Line),
     d(C::RectTool, "rectangle_tool", tr_const!("Rectangle"), I::Rect),
     d(C::CircleTool, "circle_tool", tr_const!("Circle"), I::Circle),
@@ -1099,6 +1121,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::FieldWiring)
         .tip(tr_const!("Plant layout, route network, field cable planning, equipotential bonding and cable accessories")),
     d(C::Revisions, "revisions", tr_const!("Revisions"), I::Clock).tool(ToolPane::Revisions).tip(tr_const!("Revisions, approval and release")),
+    d(C::History, "history", tr_const!("Change history"), I::Clock)
+        .tool(ToolPane::History)
+        .tip(tr_const!("Who changed what and when: the history of the project folder by author, object, page and revision")),
     d(C::Compare, "compare", tr_const!("Compare and checkpoints"), I::Compare)
         .tool(ToolPane::Compare)
         .tip(tr_const!("Compare with a revision, a checkpoint or another project file and take differences over")),
@@ -1159,7 +1184,7 @@ pub static ALL: &[Def] = &[
     d(C::BulkReplaceSymbols, "bulk_replace_symbols", tr_const!("Bulk replace symbols"), I::ReplaceSymbol)
         .tool(ToolPane::BulkReplace)
         .tip(tr_const!("Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages")),
-    d(C::UnplaceFunction, "unplace_function", tr_const!("Take off the page"), I::Unplaced).tip(tr_const!("The function of the selected symbol leaves the page and stays in the Unplaced pane with its tag, text and properties, to be placed again")),
+    d(C::UnplaceFunction, "unplace_function", tr_const!("Take off the page"), I::Unplaced).tip(tr_const!("The functions of the selected symbols leave the page and stay in the Unplaced pane with their tags, texts and properties, to be placed again")),
     d(C::PlaceInAnotherRepresentation, "place_in_another_representation", tr_const!("Place in another representation"), I::SingleLine)
         .tip(tr_const!("Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data")),
     d(C::CopySymbolToProject, "copy_symbol_to_project", tr_const!("Copy symbol into project and edit"), I::SymbolEditor)
@@ -1272,13 +1297,13 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish")),
     d(C::LayoutRouteByHand, "layout_route_by_hand", tr_const!("Route by hand"), I::RouteByHand)
         .toggle()
-        .tip(tr_const!("Lay a wire, cable, hose or pipe by hand: select it (or click it first), then click the surfaces it passes, one after the other. From one control point to the next it runs with two bends at most, keeping its bend radius and clear of everything")),
+        .tip(tr_const!("Lay the route selected through points: click the surfaces it is to pass, one after the other")),
     d(C::LayoutConstraint, "layout_constraint", tr_const!("Constraint"), I::Dimension)
         .toggle()
         .tip(tr_const!("Relate two items: click a point of each, in the front view or the 3D view. The relation is measured, drawn and checked; no item moves by it. Its kind is chosen under Constraints in the properties")),
     d(C::LayoutFollowRoute, "layout_follow_route", tr_const!("Follow a route"), I::FollowRoute)
         .toggle()
-        .tip(tr_const!("Lay a wire, cable, hose or pipe beside another one: select it (or click it first), then click the one it follows. It goes along when that one changes")),
+        .tip(tr_const!("The route selected follows the course of another one: set the start and end point of following on that one")),
     d(C::LayoutSlantRoute, "layout_slant_route", tr_const!("Slanted"), I::SlantRoute)
         .toggle()
         .tip(tr_const!("While a route is laid by hand the next stretches run straight at any angle instead of in right angles, otherwise the stretch to the control point selected does")),

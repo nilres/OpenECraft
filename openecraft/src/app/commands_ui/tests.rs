@@ -864,6 +864,40 @@ fn place_in_another_representation_runs_place_function_as_one_step() {
     assert!(errors(&app).iter().any(|e| e.contains("-Q1")), "and says why");
 }
 
+/// Roadmap F08.9: with a terminal the tool draws a piece of it on a schematic page.
+#[test]
+fn place_in_another_representation_draws_a_terminal_in_pieces() {
+    let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
+    let t = openecraft_core::strips::terminals(&app.session.prj, "-X1").remove(0);
+    (app.session.page, app.editor.selection) = (t.page, [t.id].into());
+    app.exec(&ctx, Cmd::PlaceInAnotherRepresentation);
+    let Tool::Place(symbol) = app.editor.tool.clone() else { panic!("{:?}", app.editor.tool) };
+    assert_eq!(app.editor.place_function, Some(t.id));
+    app.place_function(&ctx, crate::editor::PlaceFunction { function: t.id, page: t.page, symbol: symbol.into(), at: openecraft_core::geom::p(20.0, 20.0), rot: 0, mirror: false });
+    let placed = app.session.prj.pages[t.page].symbols.last().unwrap();
+    assert!(placed.is_piece() && placed.function == t.id, "{:?}", errors(&app));
+}
+
+/// Roadmap F08.9: the tool stays for the next piece until all connection points of the part are drawn.
+#[test]
+fn the_tool_stays_while_a_terminal_has_points_to_draw() {
+    use openecraft_core::parts::{FnKind, FunctionTemplate, Part};
+    let mut prj = openecraft_core::sample::demo_project();
+    let t = openecraft_core::strips::terminals(&prj, "-X1").remove(0);
+    prj.parts.push(Part { number: "ACME.POT".into(), functions: vec![FunctionTemplate::new(FnKind::Terminal, "a b c d e")], ..Default::default() });
+    openecraft_core::strips::areas::set_part(&mut prj, "-X1", t.id, "ACME.POT").unwrap();
+    prj.pages[t.page].symbols[t.sym].pins = vec!["a".into(), "b".into()];
+    let symbol = prj.pages[t.page].symbols[t.sym].sym.clone();
+    let (mut app, ctx) = app_with(prj);
+    let place = |app: &mut App, x: f32| {
+        app.set_tool(Tool::Select);
+        app.place_function(&ctx, crate::editor::PlaceFunction { function: t.id, page: t.page, symbol: symbol.clone(), at: openecraft_core::geom::p(x, 20.0), rot: 0, mirror: false });
+        (matches!(app.editor.tool, Tool::Place(_)), app.editor.place_function)
+    };
+    assert_eq!(place(&mut app, 20.0), (true, Some(t.id)), "e is left");
+    assert_eq!(place(&mut app, 40.0), (false, None), "all are drawn");
+}
+
 #[test]
 fn place_in_another_representation_places_where_the_pointer_snapped() {
     use openecraft_core::model::{Page, PageKind, SymbolInst};
@@ -998,6 +1032,34 @@ fn devices_pasted_to_number_later_have_a_question_mark_until_the_run() {
     assert_eq!((app.session.history.rev, open(&app)), (rev + 2, 0));
 }
 
+/// F25.8: Paste follows the setting of the project, the other paste commands do what they say.
+#[test]
+fn paste_follows_the_setting_of_the_project_and_the_other_paste_commands_do_not() {
+    use openecraft_core::ops::PasteTags;
+    let (ctx, mut app) = crate::app::tests::opened_demo();
+    let (page, id) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.tag == "-Q1")?.id))).unwrap();
+    app.active_doc = Pane::Page;
+    app.session.page = page;
+    app.editor.selection = std::collections::BTreeSet::from([id]);
+    app.exec(&ctx, Cmd::Copy);
+    let mut pasted = |paste, cmd| {
+        app.session.prj.test_edit().device_tags.paste = paste;
+        let rev = app.session.history.rev;
+        app.exec(&ctx, cmd);
+        assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+        let id = *app.editor.selection.first().unwrap();
+        let tag = app.session.prj.pages[page].symbols.iter().find(|s| s.id == id).unwrap().tag.clone();
+        app.exec(&ctx, Cmd::Undo);
+        if tag == "-Q1" { "kept" } else if tag.ends_with('?') { "later" } else { "new" }
+    };
+    for (paste, name) in [(PasteTags::New, "new"), (PasteTags::Keep, "kept"), (PasteTags::Later, "later")] {
+        assert_eq!(pasted(paste, Cmd::Paste), name);
+        assert_eq!(pasted(paste, Cmd::PasteNewTags), "new");
+        assert_eq!(pasted(paste, Cmd::PasteKeepTags), "kept");
+        assert_eq!(pasted(paste, Cmd::PasteNumberLater), "later");
+    }
+}
+
 /// F02.4: the copied pages are pasted with another structure through the dialog, as one step.
 #[test]
 fn pages_are_pasted_with_the_structure_given_in_the_dialog() {
@@ -1024,4 +1086,28 @@ fn pages_are_pasted_with_the_structure_given_in_the_dialog() {
     no_step(&mut app, "pasting", |app| app.exec(&ctx, Cmd::PastePages));
     let dialog = app.adapt_pages.as_ref().expect("the dialog is open");
     assert_eq!((dialog.rows[0].structure.function.as_str(), dialog.adapt().is_plain()), ("", false));
+}
+
+/// F02.3: the window of a new page opens like the current page, stays open for the next one and closes with the last.
+#[test]
+fn pages_are_created_in_a_row_by_the_window_of_a_new_page() {
+    let (prj, page) = demo_with(|prj| prj.pages.iter_mut().for_each(|pg| pg.function = "PLANT".into()));
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    let count = app.session.prj.pages.len();
+    no_step(&mut app, "the window", |app| {
+        app.exec(&ctx, Cmd::NewPageWithProperties);
+        ctx.run_ui(egui::RawInput::default(), |ui| app.new_page_window(ui.ctx())).textures_delta.clear();
+    });
+    let mut form = app.new_page.take().expect("the window is open");
+    assert_eq!(form.page.structure.function, "PLANT");
+    form.page.description = "Spare".into();
+    app.new_page = Some(form);
+    use super::super::new_page_ui::Action;
+    one_named_step(&mut app, "add_page", |app| app.new_page_action(&ctx, Action::Apply));
+    assert!(app.new_page.is_some(), "the window stays");
+    one_named_step(&mut app, "add_page", |app| app.new_page_action(&ctx, Action::Create));
+    assert!(app.new_page.is_none());
+    let made: Vec<_> = app.session.prj.pages[page + 1..page + 3].iter().map(|p| (p.function.as_str(), p.description.as_str())).collect();
+    assert_eq!((app.session.prj.pages.len(), made, app.session.page), (count + 2, vec![("PLANT", "Spare"); 2], page + 2));
 }

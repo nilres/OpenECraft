@@ -14,6 +14,7 @@
 3D view	3D-näkymä
 A connection class needs a name	Yhteysluokalla on oltava nimi
 A device box that extends or shows a device needs the tag of that device	Laitelaatikko, joka laajentaa tai esittää laitetta, tarvitsee kyseisen laitteen tunnuksen
+A heading cannot contain {}: {}	Otsikossa ei saa olla merkkiä {}: {}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Valaisin lasketaan pelkästä valovirrastaan: anna sen osalle valonjako
 A motion named {} already exists	Liike nimeltä {} on jo olemassa
 A routing path needs {} points at least	Reitityspolku tarvitsee vähintään {} pistettä
@@ -74,8 +75,10 @@ Building installation	Rakennusten sähköasennus
 Buildings	Rakennukset
 Built-in	Sisäänrakennettu
 Built-in scheme: copy it to change it.	Sisäinen skeema: kopioi se muuttaaksesi sitä.
+Bundle	Nippu
 Bundles	Niput
 Bus coupler	Väyläliitin
+Bus system	Väyläjärjestelmä
 Busbar	Kokoojakisko
 Busbar holder	Kokoojakiskon pidike
 CPU	CPU
@@ -262,6 +265,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP-numero
 Earth electrode resistance RA (Ω)	Maadoituselektrodin resistanssi RA (Ω)
 Edit	Muokkaa
+Edit symbol	Muokkaa symbolia
 Editor	Muokkaaja
 Electrical engineering	Sähkötekniikka
 Electrical separation	Sähköinen erotus
@@ -374,6 +378,7 @@ Illuminance of the ceiling	Katon valaistusvoimakkuus
 Illuminance of the walls	Seinien valaistusvoimakkuus
 Image	Kuva
 Images	Kuvat
+Images (PNG, JPEG)	Kuvat (PNG, JPEG)
 Import	Tuonti
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Tuo PLC-laitteistokokoonpanon AutomationML-muodosta (esim. TIA Portalista viety): asemat, moduulit, osoitteet, aliverkot, porttiyhteydet ja muuttujien kommentit
 Inch	Tuuma
@@ -386,6 +391,7 @@ Inspection and test report	Tarkastus- ja testauspöytäkirja
 Inspector	Tarkastaja
 Install	Asenna
 Installation	Sijoitus
+Installation plan {}	Asennussuunnitelma {}
 Installation site	Asennuspaikka
 Installation site (++)	Asennuspaikka (++)
 Installer	Asentaja
@@ -632,6 +638,7 @@ Not a check scheme: {}	Ei tarkistusskeema: {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Ei poikkipinta-ala: {} (esim. 1.5 mm²)
 Not a language code: {}	Ei kielikoodi: {}
 Not a macro file: {}	Ei makrotiedosto: {}
+Not a number	Ei ole luku
 Not a settings file: {}	Ei asetustiedosto: {}
 Not a symbol id: {}	Ei symbolin tunnus: {}
 Not a title block file: {}	Ei nimiötiedosto: {}
@@ -669,6 +676,7 @@ Only rows containing this text, or rows whose property satisfies a comparison su
 Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Vain näitä malleja vastaavat ryhmät, esim. -X* (pilkuilla erotettuina); tyhjä: kaikki
 Only the rows that lead to an item of this page	Vain rivit, jotka johtavat tämän sivun kohteeseen
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
+Open	Avoin
 Open link	Avaa linkki
 Open the dialogs again that were open at exit in the reopened project	Avaa uudelleen avatussa projektissa lopetettaessa auki olleet valintaikkunat uudelleen
 OpenECraft	OpenECraft
@@ -989,6 +997,7 @@ Stored scripts	Tallennetut skriptit
 String	Merkkijono
 Strip	Riviliitin
 Structure	Rakenne
+Subnet mask	Aliverkon peite
 Subproject name	Aliprojektin nimi
 Subsystem	Osajärjestelmä
 Successor	Seuraaja
@@ -1043,6 +1052,7 @@ The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Häikäisyä arvioidaan oletetuilla istumapaikoilla: ruudukossa, istuen, tilan molempia akseleita pitkin katsoen
 The glare rating UGR {} is above its limit of {}	Häikäisyluku UGR {} ylittää rajansa {}
+The history of the project folder cannot be written: {}	Projektikansion historiaa ei voi kirjoittaa: {}
 The history segment {} fails its hash chain or cannot be read; project_history lists the details	Historiaosuus {} rikkoo tiivisteketjunsa tai sitä ei voida lukea; project_history näyttää yksityiskohdat
 The identifier must not be empty	Tunnus ei saa olla tyhjä
 The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntaisesti
@@ -1067,6 +1077,7 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	Vaadittuja arvoja ei saavuteta
 The required values are reached	Vaaditut arvot saavutetaan
 The ridge (or the slope of a shed roof) runs along z instead of x	Harja (tai pulpettikaton kallistus) kulkee z-akselin suuntaisesti x-akselin sijaan
+The scheme needs a column	Kaavio tarvitsee sarakkeen
 The selected symbols are drawn with different symbols	Valitut symbolit on piirretty eri symboleilla
 The sign-in was cancelled	Kirjautuminen peruttiin
 The source language changed meanwhile	Lähdekieli on muuttunut sillä välin
@@ -1078,6 +1089,7 @@ Thickest sheet or bar, mm	Paksuin levy tai kisko, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tämä sivu ei aseta evästeitä, ei käytä seurantaa eikä lataa mitään muilta palvelimilta.
 This text cannot be typed into	Tähän tekstiin ei voi kirjoittaa
 Thyristor, triac, transistor	Tyristori, triac, transistori
+Tightening torque	Kiristysmomentti
 Time	Aika
 Title	Otsikko
 Title block	Nimiö
@@ -1141,6 +1153,7 @@ Unknown table: {}	Tuntematon taulukko: {}
 Unknown user symbol: {}	Tuntematon käyttäjäsymboli: {}
 Unknown view: {}	Tuntematon näkymä: {}
 Unplaced	Sijoittamattomat
+Unresolved placements ({})	Selvittämättömät sijoitukset ({})
 Unused	Käyttämätön
 Update	Päivitä
 Upload	Lataa palvelimelle
@@ -1151,6 +1164,8 @@ User name	Käyttäjänimi
 Users	Käyttäjät
 VAT ID	ALV-tunniste
 Value	Arvo
+Value set	Arvojoukko
+Values	Arvot
 Variant	Muunnelma
 Variant of the macro (default: its first)	Makron muunnelma (oletus: ensimmäinen)
 Verified	Todennettu
@@ -1222,6 +1237,7 @@ strip {} mm, {}	kuori {} mm, {}
 the disk is full	levy on täynnä
 the file exists already	tiedosto on jo olemassa
 this is a folder	tämä on kansio
+unknown	tuntematon
 yes	kyllä
 {} %	{} %
 {} (spare)	{} (vara)

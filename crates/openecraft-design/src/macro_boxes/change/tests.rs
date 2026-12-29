@@ -815,6 +815,28 @@ fn a_macro_without_parameters_keeps_its_drawing_when_a_placeholder_changes() {
     assert_eq!((prj.pages[0].symbols[0].sym.as_str(), prj.pages[0].macro_boxes[0].variant.as_str()), ("coil", "SD"));
 }
 
+#[test]
+fn the_macro_of_a_standard_changes_in_place_without_a_copy_in_the_project() {
+    let mut prj = Project::default();
+    prj.standards.libraries.entry("acme".into()).or_default().component_class.push(outlet().into());
+    prj.standards.order = vec!["acme".into()];
+    macro_boxes::place(&mut prj, 0, &outlet(), &values(&[("ROOM", "Kitchen")]), p(50.0, 50.0)).unwrap();
+    let id = prj.pages[0].macro_boxes[0].id;
+    prj.pages[0].texts[1].text = "By hand".into();
+    macro_boxes::set_values(&mut prj, 0, id, &set(&[("outlets", "3")])).unwrap();
+    assert_eq!(prj.pages[0].symbols[0].sym, "user:tap?outlets=3&usb=true");
+    assert_eq!((prj.component_classes.len(), macro_boxes::problems(&prj)), (0, vec![]));
+
+    // Another standard before it: what the box was placed from is still known, so the text edited by hand stays.
+    let mut other = outlet();
+    other.clip.texts[0].text = "Room {ROOM}".into();
+    prj.standards.libraries.entry("iec".into()).or_default().component_class.push(other.into());
+    prj.standards.order.insert(0, "iec".into());
+    assert_eq!(macro_boxes::update(&mut prj, &MacroLibrary::default()).updated, 1);
+    let texts: Vec<&str> = prj.pages[0].texts.iter().map(|t| t.text.as_str()).collect();
+    assert_eq!((texts, prj.component_classes.len()), (vec!["Room Kitchen", "By hand"], 0));
+}
+
 /// A macro of an older version names the symbol of a DXF block without the prefix of user symbols (#2156).
 #[test]
 fn a_change_to_a_dxf_symbol_of_an_older_macro_draws_the_repaired_one() {
@@ -835,4 +857,86 @@ fn a_change_to_a_dxf_symbol_of_an_older_macro_draws_the_repaired_one() {
     let mut repaired = m.clone();
     repaired.variants[0].clip.symbols[0].sym = "user:dxf:demo".into();
     assert_eq!(source(&m), source(&repaired));
+}
+
+#[test]
+fn values_change_by_the_macro_the_box_was_placed_from_not_by_that_of_a_new_standard() {
+    let (mut prj, id) = placed(&outlet(), &[]);
+    let mut acme = outlet();
+    acme.combinations[1].part = "SO-A".into();
+    prj.standards.libraries.entry("acme".into()).or_default().component_class.push(acme.into());
+    prj.standards.order = vec!["acme".into()];
+    let tag = prj.pages[0].symbols[0].tag.clone();
+    let state = |prj: &Project| macro_boxes::state(prj, &MacroLibrary::default(), &prj.pages[0].macro_boxes[0]);
+    macro_boxes::set_values(&mut prj, 0, id, &set(&[("outlets", "3")])).unwrap();
+    assert_eq!((part(&prj, &tag).as_str(), state(&prj)), ("SO-3U", State::Outdated));
+    assert_eq!(macro_boxes::problems(&prj), vec![]);
+
+    // The project has the macro of the box no more: another one would change the drawing unasked.
+    prj.component_classes.clear();
+    let before = prj.clone();
+    let refused = macro_boxes::set_values(&mut prj, 0, id, &set(&[("outlets", "1")])).unwrap_err();
+    assert!(refused.contains("draws the one of the standard acme"), "{refused}");
+    assert_eq!(prj, before);
+
+    // Where the update refuses the values of the box, only other values help.
+    let mut fits = prj.clone();
+    let mut single = outlet();
+    single.parameters[0].values = vec!["1".into()];
+    single.combinations.truncate(1);
+    fits.standards.libraries.get_mut("acme").unwrap().component_class = vec![single.into()];
+    assert_eq!(macro_boxes::update(&mut fits, &MacroLibrary::default()).refused.len(), 1);
+    macro_boxes::set_values(&mut fits, 0, id, &set(&[("outlets", "1")])).unwrap();
+    assert_eq!(state(&fits), State::Current);
+
+    assert_eq!(macro_boxes::update(&mut prj, &MacroLibrary::default()).updated, 1);
+    assert_eq!(part(&prj, &tag), "SO-A");
+    macro_boxes::set_values(&mut prj, 0, id, &set(&[("outlets", "1")])).unwrap();
+    assert_eq!((part(&prj, &tag).as_str(), state(&prj)), ("SO-1", State::Current));
+}
+
+#[test]
+fn a_variant_the_macro_has_no_more_is_not_replaced_by_the_first_drawing() {
+    let (mut prj, id) = placed(&outlet().with_variant("B").unwrap(), &[]);
+    assert_eq!((prj.pages[0].macro_boxes[0].variant.as_str(), prj.pages[0].symbols.len()), ("B", 2));
+    let single = Macro { variants: vec![], ..outlet() };
+    let first = single.main_variant().to_string();
+    prj.component_classes = vec![single.into()];
+    let before = prj.clone();
+    let refused = macro_boxes::set_values(&mut prj, 0, id, &set(&[("outlets", "3")])).unwrap_err();
+    assert!(refused.contains("has no variant B"), "{refused}");
+    assert!(macro_boxes::set_values(&mut prj, 0, id, &set(&[("variant", "C")])).is_err());
+    assert_eq!(prj, before);
+    // Nor for one chosen by its value, where the update would refuse the other values.
+    let (mut chosen, at) = placed(&outlet(), &[("variant", "B"), ("outlets", "3")]);
+    let mut less = Macro { variants: vec![], ..outlet() };
+    less.parameters[0].values = vec!["1".into()];
+    less.combinations.truncate(1);
+    chosen.component_classes = vec![less.into()];
+    let refused = macro_boxes::set_values(&mut chosen, 0, at, &set(&[("outlets", "1")])).unwrap_err();
+    assert!(refused.contains("has no variant B"), "{refused}");
+    // A variant given with the values says what to draw.
+    macro_boxes::set_values(&mut prj, 0, id, &set(&[("outlets", "3"), ("variant", &first)])).unwrap();
+    assert_eq!(prj.pages[0].symbols.len(), 1);
+    assert_eq!(part(&prj, &prj.pages[0].symbols[0].tag), "SO-3U");
+}
+
+#[test]
+fn a_current_box_whose_macro_the_project_replaced_is_offered_the_update() {
+    let lib = MacroLibrary { macros: vec![outlet()] };
+    let (mut prj, id) = placed(&outlet(), &[]);
+    let offered = |prj: &Project| macro_boxes::to_update(prj, &lib, &prj.pages[0].macro_boxes[0]);
+    assert!(!offered(&prj));
+    // Placed on another computer, whose library has another macro of the name.
+    let mut other = outlet();
+    other.combinations[1].part = "SO-B".into();
+    prj.component_classes = vec![other.into()];
+    assert_eq!(macro_boxes::state(&prj, &lib, &prj.pages[0].macro_boxes[0]), State::Current);
+    assert!(offered(&prj));
+    let refused = macro_boxes::set_values(&mut prj, 0, id, &set(&[("outlets", "3")])).unwrap_err();
+    assert!(refused.contains("Update the box first"), "{refused}");
+    macro_boxes::update(&mut prj, &lib);
+    assert!(!offered(&prj));
+    macro_boxes::set_values(&mut prj, 0, id, &set(&[("outlets", "3")])).unwrap();
+    assert_eq!(part(&prj, &prj.pages[0].symbols[0].tag), "SO-3U");
 }

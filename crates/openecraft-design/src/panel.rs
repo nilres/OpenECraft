@@ -83,7 +83,7 @@ pub use crossings::Crosser;
 pub use network::{Carried, Drawn, Network, Networks, PREFERRED};
 pub use route_rules::{Ruled, RuledWire, WireRules};
 pub use planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
-pub use points::{device_points, has_openings, nearest_exit, nozzles, opening_depths, point_of, PlacedPoint};
+pub use points::{clamps, device_points, has_clamps, nearest_exit, nozzles, point_of, Clamp, PlacedPoint};
 pub use rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
 pub use rooms::{
     add_inner_wall, add_opening, add_pipe_run, add_wall_profile, pipe_run_offset, pipe_run_on_face, PIPE_RUN_WIDTH, inner_sides, moved_corner, moved_inner_end, moved_inner_wall, remove_inner_wall, side, INNER_WALL, door_zone, opening_sill, set_opening, SLIDE_DEPTH, entries, entry_direction, entry_point, ENTRY_SILL, ENTRY_SIZE, DOOR_SIZE, WINDOW_SILL, WINDOW_SIZE, bounds, cabinet_problems, cabinets_in, check_outline, floor_cells, floor_footprint, floor_problems, footprint, inside_outline, mount_ok, mount_on_wall, moved_wall, new_room, normalize_outline, outline, room_face_from_key, room_face_key, room_face_title, room_faces,
@@ -1071,6 +1071,12 @@ pub fn set_terminal_key(prj: &mut Project, tag: &str, id: u64, key: &str) -> Res
     refitting(prj, tag, |prj| crate::strips::set_key(prj, tag, id, key))
 }
 
+/// Gives terminals of strip `tag` a part ([`crate::strips::own_parts::set_part`]); the strip, if placed whole, takes
+/// the length of its blocks after it.
+pub fn set_terminal_part(prj: &mut Project, db: &crate::parts::PartsDb, tag: &str, ids: Option<&[u64]>, number: Option<&str>) -> Result<Vec<String>, String> {
+    refitting(prj, tag, |prj| crate::strips::own_parts::set_part(prj, db, tag, ids, number))
+}
+
 /// Gives terminal symbol `(page, sym)` of strip `tag` the designation `new` as the terminal
 /// strip window does ([`crate::strips::relabel`]); the strip, if placed whole, takes the
 /// length of its blocks after it.
@@ -1134,6 +1140,20 @@ fn locate_by<'a>(prj: &'a Project, tag: &str, find: &dyn Fn(&str) -> Option<(usi
 /// where its function is. For many symbols: [`DeviceItems::locate`].
 pub fn locate_symbol<'a>(prj:&'a Project,s:&crate::model::SymbolInst)->Option<(usize,&'a PanelItem)> {
     locate_symbol_by(prj,s,&|tag| device_items(&prj.layout).filter(|(_,it)|it.tag==tag).collect())
+}
+
+/// The symbol without where and how large it is drawn: all of it the panel layout, the wiring and the routing read.
+pub fn undrawn(s: &crate::model::SymbolInst) -> crate::model::SymbolInst {
+    let mut s = s.clone();
+    (s.pos, s.rot, s.mirror, s.size, s.label_place, s.xref_place) = (Default::default(), 0, false, None, None, None);
+    s.outline.clear();
+    s
+}
+
+/// Whether two states of a page are the same to the panel layout: their symbols but for where they are drawn, and what
+/// tells whether its terminals count ([`Project::analysed`]).
+pub fn same_devices(a: &crate::model::Page, b: &crate::model::Page) -> bool {
+    a.kind == b.kind && a.type_key == b.type_key && a.symbols.len() == b.symbols.len() && a.symbols.iter().zip(&b.symbols).all(|(a, b)| a == b || undrawn(a) == undrawn(b))
 }
 
 /// The device items of a layout with their enclosure, in their order.
@@ -1817,6 +1837,14 @@ pub fn route_door_through(e: &Enclosure, from: P, upright: bool, through: &[Door
                 if let Some(r) = ways.iter().skip(1).find_map(|(over, _)| met(at, over, q).first().copied()) {
                     ways.extend(past(at, q, &r).into_iter().map(|over| (over, [0; 3])));
                 }
+                // Where one turns back on the spot: in a bow beside the way it came.
+                let bows: Vec<_> = ways.iter().flat_map(|(over, _)| bows(line, over, q, 2.0 * radius + 2.0)).collect();
+                let round = bows.len();
+                // (As bad as one that leans, twice where it comes back to the way it came on.)
+                ways.extend(bows.into_iter().map(|over| {
+                    let met = meets(line, &over, q);
+                    (over, [0, 1 + usize::from(met), 0])
+                }));
                 let through: Vec<usize> = ways.iter().map(|(over, _)| met(at, over, q).len()).collect();
                 let fewest = through.iter().copied().min().unwrap_or(0);
                 // Through the cable ducts, unless that is a long way round: from one point to the
@@ -1824,7 +1852,10 @@ pub fn route_door_through(e: &Enclosure, from: P, upright: bool, through: &[Door
                 let bare = if i > 0 && i + 1 < steps { BESIDE_DUCTS } else { DOOR_DUCTS };
                 let costs: Vec<f32> = ways.iter().map(|(over, _)| door_cost(e, bare, std::iter::once(at).chain(over.iter().copied()).chain([q]))).collect();
                 let least = costs.iter().zip(&through).filter(|(_, n)| **n == fewest).map(|(c, _)| *c).fold(f32::INFINITY, f32::min);
-                ways.iter_mut().zip(costs.iter().zip(&through)).for_each(|(w, (c, n))| w.1[0] = usize::from(*c > 1.05 * least) + if *n > fewest { 2 } else { 0 });
+                // (The bow itself may lie outside of them.)
+                let bow = |i: usize, over: &[P]| if i + round >= costs.len() { bare * manhattan(at, over[0]) } else { 0.0 };
+                let outside: Vec<bool> = ways.iter().enumerate().map(|(i, (over, _))| costs[i] - bow(i, over) > 1.05 * least).collect();
+                ways.iter_mut().zip(outside.iter().zip(&through)).for_each(|(w, (outside, n))| w.1[0] = usize::from(*outside) + if *n > fewest { 2 } else { 0 });
                 lengths = costs;
             }
             for (n, (over, against)) in ways.into_iter().enumerate() {
@@ -1890,8 +1921,8 @@ fn door_cost(e: &Enclosure, bare: f32, line: impl Iterator<Item = P>) -> f32 {
 /// The way `line` through the cable ducts on the door without a step shorter than `room` at its
 /// ends: it runs in the duct in line with them, not in the middle of it.
 fn in_line(mut line: Vec<P>, room: f32) -> Vec<P> {
-    // (Without the places where other ducts meet the one it runs in.)
-    let along = |a: P, b: P, c: P| (b.x - a.x) * (c.y - b.y) == (b.y - a.y) * (c.x - b.x) && (b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y) >= 0.0;
+    // (Without the places where other ducts meet the one it runs in, or past which it turns back at once.)
+    let along = |a: P, b: P, c: P| (b.x - a.x) * (c.y - b.y) == (b.y - a.y) * (c.x - b.x);
     let mut i = 1;
     while i + 1 < line.len() {
         if along(line[i - 1], line[i], line[i + 1]) {
@@ -1915,6 +1946,41 @@ fn in_line(mut line: Vec<P>, room: f32) -> Vec<P> {
         line.remove(1);
     }
     line
+}
+
+/// The ways to `q` that leave the end of the line `came` in a bow `room` wide to either side, where the one over the
+/// points `over` turns back there on the spot. (As wide as to the next bend where that is little farther.)
+fn bows(came: &[P], over: &[P], q: P, room: f32) -> Vec<Vec<P>> {
+    let [.., before, at] = came else { return Vec::new() };
+    let on: Vec<P> = over.iter().copied().chain([q]).collect();
+    if tight_turns(&[*before, *at, on[0]], 0.0) == 0 {
+        return Vec::new();
+    }
+    let long = (on[0].x - at.x).hypot(on[0].y - at.y).max(1e-3);
+    let aside = p(-(on[0].y - at.y) / long, (on[0].x - at.x) / long);
+    let bow = |side: f32| {
+        let next = on.get(1).map_or(0.0, |v| side * ((v.x - on[0].x) * aside.x + (v.y - on[0].y) * aside.y));
+        let wide = side * if (room..2.0 * room).contains(&next) { next } else { room };
+        let mut line: Vec<P> = [*at, on[0]].iter().map(|v| p(v.x + aside.x * wide, v.y + aside.y * wide)).chain(on[1..].iter().copied()).collect();
+        // (Without its end, which is `q`, but where it comes to that from beside it.)
+        if on.len() > 1 {
+            line.pop();
+        }
+        line.dedup_by(|a, b| a.dist(*b) < 0.5);
+        line
+    };
+    vec![bow(1.0), bow(-1.0)]
+}
+
+/// Whether the way on from the end of the line `came` over the points `over` to `q` meets that line again.
+fn meets(came: &[P], over: &[P], q: P) -> bool {
+    let on: Vec<P> = came.last().into_iter().chain(over).copied().chain([q]).collect();
+    let side = |a: P, b: P, c: P| (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    let near = |q: P, s: &[P]| closest_on_segment(q, s[0], s[1]).dist(q) < 0.5;
+    let cross = |s: &[P], t: &[P]| side(s[0], s[1], t[0]) * side(s[0], s[1], t[1]) < 0.0 && side(t[0], t[1], s[0]) * side(t[0], t[1], s[1]) < 0.0;
+    let touch = |s: &[P], t: &[P]| cross(s, t) || s.iter().any(|q| near(*q, t)) || t.iter().any(|q| near(*q, s));
+    let last = came.len().saturating_sub(2);
+    came.windows(2).enumerate().any(|(i, s)| on.windows(2).skip(usize::from(i == last)).any(|t| touch(s, t)))
 }
 
 /// Whether the line `on` runs back beside the line `came` it goes on from, further than `near`.
@@ -2004,8 +2070,10 @@ fn route_to_hinge(e: &Enclosure, at: V3, axis: Option<V3>, (hand, who): (&DoorLe
     }
     let mut through = hand.steps.clone();
     // The automatic goes on from the last point as the way came to it: the bend to the hinge has its room behind it.
-    let led = route_door_through(e, from, is_upright(axis), &through, radius).points;
-    if let Some((a, b)) = led.iter().rev().nth(1).zip(led.last()).filter(|_| hand.over_auto && !hand.follows).filter(|(a, b)| (b.y - a.y).abs() > (b.x - a.x).abs()) {
+    let on: Vec<DoorStep> = through.iter().copied().chain([DoorStep { to: over(last.y), slant: false, auto: hand.over_auto }]).collect();
+    let led = route_door_through(e, from, is_upright(axis), &on, radius).points;
+    let came = led.iter().rposition(|q| q.dist(last) < 1e-3).filter(|n| *n > 0);
+    if let Some((a, b)) = came.map(|n| (led[n - 1], led[n])).filter(|_| hand.over_auto && !hand.follows).filter(|(a, b)| (b.y - a.y).abs() > (b.x - a.x).abs()) {
         let on = p(last.x, (last.y + (radius + 5.0).copysign(b.y - a.y)).clamp(DOOR_FRAME, (e.height - DOOR_FRAME).max(DOOR_FRAME)));
         if (on.y - last.y) * (b.y - a.y) > 0.0 {
             through.push(DoorStep { to: on, slant: false, auto: false });
@@ -2313,7 +2381,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
         let sb = &prj.pages[c.b.page].symbols[c.b.sym];
         let from = crate::netlist::pin_designation(prj, c.a);
         let to = crate::netlist::pin_designation(prj, c.b);
-        let terminal = |s: &crate::model::SymbolInst| prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
+        let terminal = |s: &crate::model::SymbolInst| s.is_piece() || prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
         let terminals = terminal(sa) && terminal(sb);
         // The same connection point, or two bridged inside the symbol: no wire. Two
         // points of one device (contacts of a contactor) are linked by a wire, once.

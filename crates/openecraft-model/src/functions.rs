@@ -255,6 +255,9 @@ const ROWS: &[Row] = {
         ("fn.terminal_n", tr_const!("N terminal"), C::Terminals, K::Terminal, "X", &["term_n"], "1.110.10.10.2.10"),
         ("fn.terminal_disconnect", tr_const!("Disconnect terminal"), C::Terminals, K::Terminal, "X", &["term_disc"], "1.110.10.10.2.20"),
         ("fn.terminal_fuse", tr_const!("Fuse terminal"), C::Terminals, K::Terminal, "X", &["term_fuse"], "1.110.10.10.2.30"),
+        ("fn.splice", tr_const!("Splice"), C::Terminals, K::Generic, "X", &["splice", "splice_4"], "1.110.10.20.n.0"),
+        ("fn.line_connector", tr_const!("Line connector"), C::Terminals, K::Generic, "X", &["line_connector"], "1.110.10.30.2.0"),
+        ("fn.busbar_point", tr_const!("Busbar connection point"), C::Terminals, K::Generic, "W", &["busbar_point", "busbar_point_2"], "1.110.10.40.n.0"),
         ("fn.plug_pair", tr_const!("Plug pin and socket"), C::Plugs, K::PlugPin, "X", &["plug_pair"], "1.120.10.10.n.0"),
         ("fn.plug_male", tr_const!("Plug male pin"), C::Plugs, K::PlugPin, "X", &["plug_m"], "1.120.10.10.n.10"),
         ("fn.plug_female", tr_const!("Plug female socket"), C::Plugs, K::PlugPin, "X", &["plug_f"], "1.120.10.10.n.20"),
@@ -282,6 +285,7 @@ const ROWS: &[Row] = {
         ("fn.black_box", tr_const!("Black box"), C::BlackBox, K::Generic, "A", &["box1", "box2", "box4"], "1.160.10.10.n.0"),
         ("fn.potential", tr_const!("Potential"), C::Potentials, K::Generic, "", &["ground"], "1.150.10.10.1.0"),
         ("fn.interruption", tr_const!("Interruption point"), C::Potentials, K::Generic, "", &["intr"], "1.150.10.20.1.0"),
+        ("fn.bundle_point", tr_const!("Bundle connection point"), C::Potentials, K::Generic, "", &["bundle_point"], "1.150.10.30.1.0"),
         ("fn.valve_coil", tr_const!("Solenoid valve coil"), C::Fluid, K::Valve, "Y", &["valve"], "2.10.10.10.2.0"),
         ("fn.directional_valve", tr_const!("Directional valve"), C::Fluid, K::DirectionalValve, "QM", &["fl_valve42", "fl_valve52"], "2.10.10.20.n.0"),
         ("fn.cylinder", tr_const!("Cylinder"), C::Fluid, K::Cylinder, "MM", &["fl_cylinder", "fl_cylinder_sa"], "2.10.10.30.n.0"),
@@ -475,10 +479,25 @@ pub fn fitting_pairs(prj: &Project, d: &FunctionDef) -> bool {
 }
 
 /// The other end of the primary of a current transformer (P1 ↔ P2): the conductor
-/// passes through it.
-pub fn primary_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
-    (pin < 2 && s.pins.len() >= 2 && crate::parts::kind_of_symbol(&s.sym) == Some(FnKind::CurrentTransformer)).then(|| 1 - pin)
+/// passes through it. A symbol of the project may show the secondary alone or first (S1 S2, k l): no conductor.
+pub fn primary_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
+    if pin >= 2 || s.pins.len() < 2 || prj.symbol_kind(&s.sym) != Some(FnKind::CurrentTransformer) {
+        return None;
+    }
+    let def = prj.symbol(&s.sym)?;
+    let secondary = def.pins.iter().take(2).any(|p| p.label.starts_with(['S', 's', 'k', 'l']));
+    (!secondary).then(|| 1 - pin)
 }
+
+/// Property of a function: the conductor runs through the device in one piece ([`SymbolInst::conductor_passes`]).
+pub const CONDUCTOR_PASSES: &str = "function.conductor_passes";
+
+/// Property of an interruption point: it joins only the points of the same scope and name. The bundle of a bundle
+/// connection point ([`SymbolInst::bundle`]).
+pub const CONNECTION_SCOPE: &str = "function.connection_scope";
+
+/// Property of a splice: the pairs of its connection points a conductor runs through uncut, e.g. `1:2` or `1:2 3:4`.
+pub const CONTINUOUS_POINTS: &str = "function.continuous_points";
 
 /// The other connection point of a pair the current passes through as the function
 /// definition of the symbol declares them ([`FunctionDef::through`]:
@@ -572,6 +591,8 @@ pub fn default_for_symbol(prj: &Project, sym: &str) -> &'static FunctionDef {
             Func::Interruption => "fn.interruption",
             Func::Terminal => "fn.terminal",
             Func::Plug(_) => "fn.plug_pair",
+            Func::Splice => "fn.splice",
+            Func::Busbar => "fn.busbar_point",
             Func::Plc => match (def.analog_input(), def.digital_input()) {
                 (Some(true), _) => "fn.plc_ai",
                 (Some(false), _) => "fn.plc_ao",
@@ -643,11 +664,12 @@ pub fn of_symbol<'a>(prj: &'a Project, s: &SymbolInst) -> Option<&'a FunctionDef
 
 /// The kind of function of a placed symbol, which says what the device is in calculations,
 /// checks and reports: that of the definition assigned to it (to its function, for a further
-/// placement), else that of its symbol; a generic definition says nothing about it.
+/// placement), else that of its symbol, also of one of the project ([`Project::symbol_kind`]); a generic definition says
+/// nothing about it.
 pub fn kind_of(prj: &Project, s: &SymbolInst) -> Option<FnKind> {
     let key = &prj.function_of(s).function_def;
     let assigned = if key.is_empty() { None } else { get(prj, key).map(|d| if d.kind == FnKind::Disconnector3 { d.settled_kind(&prj.symbol_table()) } else { d.kind }).filter(|k| *k != FnKind::Generic) };
-    assigned.or_else(|| crate::parts::kind_of_symbol(&s.sym))
+    assigned.or_else(|| prj.symbol_kind(&s.sym))
 }
 
 /// Whether a placed symbol has a residual current release by its function definition: a

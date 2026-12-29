@@ -172,6 +172,15 @@ fn automationml_is_imported_as_a_typed_step_that_undoes() {
     let aml = openecraft_aml::aml::export(&configured, &openecraft_core::netlist::Netlist::build(&configured, true));
     let after = step(&p, &prj, "import_automationml", json!({ "text": aml }), true, &[]);
     assert_eq!(after.plc.stations.len(), 1);
+    // The translations of the function texts come with it and go with it.
+    let mut german = configured.clone();
+    german.languages.targets = vec!["de".into()];
+    let text = openecraft_core::plc::tags(&german, &openecraft_core::netlist::Netlist::build(&german, true)).into_iter().map(|(_, p)| p.function_text).find(|t| !t.is_empty()).unwrap();
+    let untranslated = german.clone();
+    german.languages.set(&text, "de", "Auf Deutsch");
+    let file = openecraft_aml::aml::export(&german, &openecraft_core::netlist::Netlist::build(&german, true));
+    let after = step(&p, &untranslated, "import_automationml", json!({ "text": file, "language": "en" }), true, &[]);
+    assert_eq!(after.languages.translate(&text, "de"), "Auf Deutsch");
     let mut s = with_project(prj);
     let dry = run(&mut s, "import_automationml", json!({ "text": aml, "dry_run": true })).unwrap();
     assert_eq!((dry["system"].as_str(), dry["whole"].as_bool()), (Some("automationml"), Some(true)), "{dry}");
@@ -766,4 +775,177 @@ fn a_station_takes_an_address_scheme_of_the_library() {
     step(&p, &prj, "set_address_scheme", json!({ "name": "Octal", "remove": true }), true, &[]);
     let mut s = with_project(prj);
     assert_eq!(address(&mut s, 21), before);
+}
+
+/// Any kind of bus system can be made; ports and stations keep their network data, and what cannot be right is named.
+#[test]
+fn a_port_has_the_network_data_of_its_bus_system() {
+    use crate::builtin::step_testing::step;
+    let mut s = with_supply_and_drives();
+    let kinds = run(&mut s, "list_bus_kinds", json!({})).unwrap();
+    assert!(kinds["kinds"].as_array().unwrap().iter().any(|k| k["key"] == "io_link" && k["ip"] == false && k["ports"] == json!(["X1"])), "{kinds}");
+    run(&mut s, "set_bus_system", json!({ "name": "IOL", "kind": "IO-Link" })).unwrap();
+    run(&mut s, "set_bus_system", json!({ "name": "PN", "kind": "profinet" })).unwrap();
+    run(&mut s, "set_station", json!({ "name": "PLC1", "network": "PN", "subnet_mask": "255.255.255.0", "logical_network": "IO system 1", "master": true })).unwrap();
+    let hw = run(&mut s, "set_station", json!({ "name": "PLC2", "network": "PN", "logical_network": "IO system 1", "master": true, "interface": "X1" })).unwrap();
+    assert_eq!((&hw["bus_systems"][0]["kind"], &hw["stations"][0]["subnet_mask"], &hw["stations"][1]["interface"]), (&json!("io_link"), &json!("255.255.255.0"), &json!("X1")));
+    assert!(hw["stations"][1].get("subnet_mask").is_none(), "only what is set");
+    let clash = |hw: &Value| hw["problems"].as_array().unwrap().iter().filter(|p| p.as_str().unwrap().contains("IO system 1")).count();
+    assert_eq!(clash(&hw), 1, "{}", hw["problems"]);
+    assert_eq!(clash(&run(&mut s, "set_station", json!({ "name": "PLC2", "master": false })).unwrap()), 0);
+    assert!(run(&mut s, "set_station", json!({ "name": "PLC1", "subnet_mask": "255.0.255.0" })).is_err());
+    let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), s.project().unwrap().clone());
+    step(&p, &prj, "set_bus_port", json!({ "device": "-A1", "port": "X9", "network": "PN", "subnet_mask": "255.255.0.0", "master": true }), true, &[]);
+}
+
+#[test]
+fn lines_drawn_between_bus_ports_are_entered_as_bus_connections() {
+    use crate::builtin::step_testing::step;
+    use openecraft_core::geom::p;
+    use openecraft_core::model::{SymbolInst, Wire};
+    use openecraft_core::netlist::PinRef;
+    let mut prj = Project::default();
+    for (id, tag, x) in [(30, "-T1", 0.0), (31, "-T2", 20.0)] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "plug_f".into(), tag: tag.into(), label: "X1".into(), pos: p(x, 40.0), ..Default::default() });
+    }
+    let ends: Vec<_> = [0, 1].iter().map(|&sym| PinRef { page: 0, sym, pin: 0 }.world(&prj).unwrap()).collect();
+    prj.pages[0].wires.push(Wire { id: 40, a: ends[0], b: ends[1], ..Default::default() });
+    let mut s = with_project(prj);
+    for (tag, network) in [("-T1", "PN"), ("-T2", "")] {
+        run(&mut s, "set_bus_system", json!({ "name": "PN", "kind": "profinet" })).unwrap();
+        run(&mut s, "set_bus_port", json!({ "device": tag, "port": "X1", "network": network })).unwrap();
+    }
+    let (plugins, before) = (crate::Plugins::new(Vec::<String>::new()), s.project().unwrap().clone());
+    let after = step(&plugins, &before, "connect_drawn_ports", json!({}), true, &[]);
+    assert_eq!(after.plc.connections.len(), 1);
+    assert_eq!(after.plc.port_of("-T2", "X1").unwrap().bus, after.plc.network("PN").unwrap().id, "the port joins the bus system");
+    let v = run(&mut s, "connect_drawn_ports", json!({})).unwrap();
+    assert_eq!((v["connected"].as_array().unwrap().len(), &v["not_connected"]), (1, &json!([])), "{v}");
+    let v = run(&mut s, "connect_drawn_ports", json!({})).unwrap();
+    assert_eq!(v["connected"], json!([]), "entered already");
+}
+
+#[test]
+fn a_scheme_numbers_what_is_connected_to_the_plc_points() {
+    use crate::builtin::step_testing::step;
+    use openecraft_core::geom::p;
+    use openecraft_core::model::{SymbolInst, Wire};
+    use openecraft_core::netlist::PinRef;
+    let mut prj = Project::default();
+    for (i, (id, sym, tag, label)) in [(30, "plc_in", "-A1", "I10.4"), (31, "term", "-X1", "1"), (32, "pb_no", "-S1", "")].into_iter().enumerate() {
+        let pins = prj.symbol(sym).unwrap().pins.iter().map(|p| p.label.to_string()).collect();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), tag: tag.into(), label: label.into(), pins, pos: p(40.0, 20.0 + 40.0 * i as f32), ..Default::default() });
+    }
+    for sym in [0, 1] {
+        let last = prj.symbol(&prj.pages[0].symbols[sym].sym).unwrap().pins.len() - 1;
+        let [a, b] = [PinRef { page: 0, sym, pin: last }, PinRef { page: 0, sym: sym + 1, pin: 0 }].map(|x| x.world(&prj).unwrap());
+        prj.pages[0].wires.push(Wire { id: 40 + sym as u64, a, b, ..Default::default() });
+    }
+    let plugins = crate::Plugins::new(Vec::<String>::new());
+    let prj = step(&plugins, &prj, "set_plc_numbering", json!({ "name": "GOST", "format": "{address}" }), true, &[]);
+    let prj = step(&plugins, &prj, "set_plc_numbering", json!({ "name": "GOST", "group": "devices", "format": "{letter}{byte}.{bit}", "extent": "first_sensor", "beyond": "terminals" }), true, &[]);
+    assert_eq!(prj.library_plc_numbering_scheme("GOST").unwrap().groups.len(), 2);
+    let mut s = with_project(prj.clone());
+    assert!(run(&mut s, "set_plc_numbering", json!({ "name": "GOST", "format": "{letter}" })).is_err(), "no data of the point");
+    assert!(run(&mut s, "set_plc_numbering", json!({ "name": "GOST", "beyond": "coils" })).is_err());
+    let v = run(&mut s, "number_with_plc_data", json!({ "dry_run": true, "points": [30] })).unwrap();
+    assert_eq!(v["numbered"].as_array().unwrap().iter().map(|r| (r["old"].as_str().unwrap(), r["new"].as_str().unwrap())).collect::<Vec<_>>(), [("1", "I10.4"), ("-S1", "-S10.4")], "{v}");
+    assert_eq!(s.project().unwrap().pages[0].symbols[1].label, "1", "a dry run changes nothing");
+    let after = step(&plugins, &prj, "number_with_plc_data", json!({ "scheme": "GOST" }), true, &[]);
+    assert_eq!((after.pages[0].symbols[1].label.as_str(), after.pages[0].symbols[2].tag.as_str()), ("I10.4", "-S10.4"));
+    // A point moved leaves the names made of its address outdated (F10.5).
+    let mut moving = after.clone();
+    moving.pages[0].symbols[0].pins = vec!["4".into()];
+    let moving = step(&plugins, &moving, "set_plc_card_point", json!({ "card": "-A1", "designation": "5", "address": "I10.5" }), true, &[]);
+    let moved = step(&plugins, &moving, "move_plc_points", json!({ "from": "-A1:4", "to": "-A1:5" }), true, &[]);
+    assert_eq!((moved.pages[0].symbols[0].label.as_str(), moved.pages[0].symbols[0].pins[0].as_str()), ("I10.5", "5"));
+    let mut m = with_project(moving);
+    let before = m.project().unwrap().clone();
+    let v = run(&mut m, "move_plc_points", json!({ "from": "I10.4", "to": "-A1:5", "dry_run": true })).unwrap();
+    assert_eq!((v["moved"][0]["to_address"].as_str(), &v["outdated"]), (Some("I10.5"), &json!(["-S10.4", "-X1:I10.4"])), "{v}");
+    assert_eq!(v["parted_pairs"], json!([]));
+    assert!(*m.project().unwrap() == before, "a dry run changes nothing");
+    // A fail-safe input does not go to an ordinary point, neither in the preview nor when moved.
+    run(&mut m, "set_plc_point", json!({ "symbol": 30, "signal_type": "F-DI" })).unwrap();
+    for dry in [true, false] {
+        let why = run(&mut m, "move_plc_points", json!({ "from": "I10.4", "to": "-A1:5", "dry_run": dry })).unwrap_err();
+        assert!(why.contains("fail-safe"), "{why}");
+    }
+    let v = run(&mut m, "list_plc_places", json!({ "card": "-A1" })).unwrap();
+    assert_eq!((&v[0]["fail_safe"], &v[1]["fail_safe"]), (&json!(true), &json!(false)), "{v}");
+    let v = run(&mut m, "list_plc_places", json!({ "card": "-A1", "free": true })).unwrap();
+    assert_eq!((v.as_array().map(Vec::len), v[0]["point"].as_str()), (Some(1), Some("-A1:5")), "{v}");
+    let v = run(&mut s, "set_plc_numbering", json!({ "name": "GOST", "remove": true })).unwrap();
+    assert_eq!(v["schemes"], json!([]));
+    assert!(run(&mut s, "number_with_plc_data", json!({})).is_err(), "without a scheme");
+}
+
+#[test]
+fn terminals_numbered_with_plc_data_can_keep_their_designations() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    for (id, label) in [(30, "I10.4"), (31, "7"), (32, "9")] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: "-X1".into(), label: label.into(), pos: openecraft_core::geom::p(id as f32 * 10.0 - 280.0, 40.0), ..Default::default() });
+    }
+    prj.put_function_value(30, "function.plc_numbered", "true");
+    let mut s = with_project(prj);
+    let labels = |s: &Session| s.project().unwrap().pages[0].symbols.iter().map(|s| s.label.clone()).collect::<Vec<_>>();
+    run(&mut s, "number_terminals", json!({ "strip": "-X1", "keep_plc": true, "letters": "replace" })).unwrap();
+    assert_eq!(labels(&s), ["I10.4", "1", "2"]);
+    // Those of a list and by a scheme of the library too.
+    run(&mut s, "number_terminals", json!({ "strip": "-X1", "keep_plc": true, "designations": "U1,V1", "letters": "replace" })).unwrap();
+    assert_eq!(labels(&s), ["I10.4", "U1", "V1"]);
+    run(&mut s, "set_member_numbering", json!({ "name": "Rest", "keep_plc": true, "letters": "replace", "start": 5 })).unwrap();
+    run(&mut s, "number_terminals", json!({ "strip": "-X1", "scheme": "Rest" })).unwrap();
+    assert_eq!(labels(&s), ["I10.4", "5", "6"]);
+    let v = run(&mut s, "set_plc_numbering", json!({ "name": "A", "groups": [{ "group": "pins", "format": "{address}", "extent": "net" }, { "group": "terminals", "format": "{byte}{bit}" }] })).unwrap();
+    assert_eq!(v["schemes"][0]["groups"].as_array().unwrap().len(), 2, "{v}");
+    assert!(run(&mut s, "set_plc_numbering", json!({ "name": "A", "groups": [{ "group": "cables", "format": "{address}" }] })).is_err());
+}
+
+#[test]
+fn the_export_of_the_hardware_is_checked_before() {
+    let mut s = with_supply_and_drives();
+    run(&mut s, "set_station", json!({ "name": "PLC1" })).unwrap();
+    run(&mut s, "set_plc_card", json!({ "card": "-A1", "station": "PLC1" })).unwrap();
+    let v = run(&mut s, "check_plc_export", json!({})).unwrap();
+    assert!(v["problems"].as_array().unwrap().iter().any(|p| p.as_str().unwrap().contains("-A1")), "{v}");
+    assert!(run(&mut s, "check_plc_export", json!({ "configuration": "none" })).is_err());
+}
+
+#[test]
+fn the_active_point_of_a_safety_pair_is_set_and_listed() {
+    let mut s = card_with_templates();
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "signal_type": "F-DI" })).unwrap();
+    let p = point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31);
+    assert_eq!((p["fail_safe"].as_bool(), p["active"].as_bool()), (Some(true), Some(false)));
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "active": true })).unwrap();
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["active"], true);
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "active": false })).unwrap();
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["active"], false);
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 30)["fail_safe"], false);
+}
+
+/// The ports of a card plugged into its head station are managed there (F10.3).
+#[test]
+fn bus_ports_of_a_plugged_card_are_managed_at_the_superior_device() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "set_station", json!({ "name": "PLC1" }), true, &[]);
+    let prj = step(&p, &prj, "set_plc_card", json!({ "card": "-A1", "station": "PLC1", "rack": 0, "slot": 0, "bus_coupler": true }), true, &[]);
+    let prj = step(&p, &prj, "set_bus_port", json!({ "device": "-A2", "port": "X1 P1" }), true, &[]);
+    let prj = step(&p, &prj, "set_bus_port", json!({ "device": "-A2", "port": "X1 P2" }), true, &[]);
+    let about = |s: &mut Session| run(s, "get_plc_hardware", json!({})).unwrap();
+    let refused = |v: &Value| v["problems"].as_array().unwrap().iter().any(|p| p.as_str().unwrap().contains("managed at the superior device"));
+    let loose = step(&p, &prj, "set_plc_card", json!({ "card": "-A2", "station": "PLC1", "rack": 0, "slot": 1, "ports_at_head": true }), true, &[]);
+    let v = about(&mut with_project(loose.clone()));
+    assert!(refused(&v) && v["bus_ports"][0]["managed_at"].is_null(), "it is plugged into nothing: {v}");
+    let prj = step(&p, &loose, "set_plc_card", json!({ "card": "-A2", "on_head": true }), true, &[]);
+    let mut s = with_project(prj);
+    let v = about(&mut s);
+    assert_eq!((refused(&v), &v["bus_ports"][0]["device"], &v["bus_ports"][0]["managed_at"]), (false, &json!("-A2"), &json!("-A1")), "{v}");
+    // Such a port also goes by the tag of the superior device.
+    let v = run(&mut s, "connect_ports", json!({ "a": "-A1:X1 P1", "b": "PLC1:X1 P1" })).unwrap();
+    assert_eq!(v["connections"][0]["a"], "-A2:X1 P1", "{v}");
+    assert!(run(&mut s, "connect_ports", json!({ "a": "-A1:X9", "b": "-A2:X1 P2" })).is_err());
 }

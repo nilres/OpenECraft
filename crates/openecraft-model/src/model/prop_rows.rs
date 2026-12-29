@@ -155,6 +155,18 @@ impl PropRows {
         before - self.len()
     }
 
+    /// The rows [`PropRows::unknown`] counts of the objects `pick` takes; those without a key are of none.
+    pub fn unknown_of(&self, known: impl Fn(PropId) -> bool, pick: impl Fn(ObjectId) -> bool) -> usize {
+        self.rows.iter().filter(|(k, c)| (matches!(c, Cell::Raw(_)) || !known(k.1)) && pick(k.0)).count()
+    }
+
+    /// Removes the rows [`PropRows::unknown_of`] counts. Returns how many.
+    pub fn remove_unknown_of(&mut self, known: impl Fn(PropId) -> bool, pick: impl Fn(ObjectId) -> bool) -> usize {
+        let before = self.rows.len();
+        self.rows.retain(|k, c| !pick(k.0) || (!matches!(c, Cell::Raw(_)) && known(k.1)));
+        before - self.rows.len()
+    }
+
     /// Removes the rows of the properties `pick` takes. Returns how many.
     pub fn remove_props(&mut self, pick: impl Fn(PropId) -> bool) -> usize {
         let before = self.rows.len();

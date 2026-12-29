@@ -8,4 +8,16 @@
 - **Following on the door:** a route that follows another one over the hinge keeps its place beside it there and leaves it through the cable ducts.
 - **Cores without hooks:** the 3D view no longer draws a sharp hook where a core of a stripped cable, or a wire, gives way to the one beside it, and bends it behind its ferrule where there is too little room for its whole bend radius.
 - **Cores beside the hinge of the door:** those of a cable whose sheath ends between the cable duct on the door and the hinge go straight on to the hinge and not back into the duct first.
+- **No loops at the points set by hand:** between control points a wire, cable or tube runs in right angles where it has room, without the small steps and slants of the grid of the automatic routing. It takes a tighter bend, and tells so, where only that keeps it from running in a loop, or steeply aslant.
+- **Over the hinge level with its points:** a cable led through two points beside each other on the door crosses the hinge at their height.
+- **Context menu while laying by hand:** a right click in the 3D view no longer picks another route, *Route by hand* is ticked there and ends the tool, and Esc closes the menu only.
+- **Points beside the cable ducts of the door:** a wire led to such a point comes back to the duct in a bow and no longer on the line it came on.
+- **Clicked on the cover of a cable duct:** the control point lies in that duct. Beside a side, the roof or the bottom of the enclosure it went to that one.
+- **Sheath stripped before a control point:** the cable stays where it was laid up to there, and the point goes onto the cable behind the end of the sheath. The cable ran on to the point and back.
+- **On from a point on the door:** the next click in the cabinet sets the next control point there. A control point on the door has no ray out of the door any more, which caught that click.
 - **Commands:** `lay_route` takes `auto` at a point and `auto_end`, for stretches the automatic routing lays between the points, and the answers show them.
+- **Routes laid by hand stay when another one is laid:** the new one gives way to those there. It could push one laid before aside, as they were laid in the order of their kind, thickness, length and name.
+- **Control points kept beside another route:** a route that follows another one between two places keeps all of its own control points before and after them, the slots of the cable ducts at its ends too. Some of them could be lost without a word.
+- **Side by side on a slant:** several routes that follow one led aslant on the door lie beside each other. They all took the same place beside it.
+- **Warning of a tighter bend:** a cable laid by hand is only told to be laid tighter than its bend radius where it is, and with the radius it has there. The warning named the tightest one tried on the way to it.
+- **On a mounting plate placed in the cabinet:** a control point outside the cable ducts lies on the plate. The route ran inside it.

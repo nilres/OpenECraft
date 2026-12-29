@@ -342,10 +342,10 @@ pub fn plugin_dirs(dir: &Path) -> Result<Vec<PathBuf>, String> {
     Ok(dirs)
 }
 
-/// The plugin folders of [`PLUGIN_PATH_VAR`].
+/// The plugin folders of [`PLUGIN_PATH_VAR`]. The browser has no variables, and `split_paths` panics there.
 pub fn env_dirs() -> Vec<PathBuf> {
-    let var = std::env::var_os(PLUGIN_PATH_VAR).unwrap_or_default();
-    std::env::split_paths(&var).filter(|d| !d.as_os_str().is_empty()).collect()
+    let split = |var: std::ffi::OsString| std::env::split_paths(&var).filter(|d| !d.as_os_str().is_empty()).collect();
+    std::env::var_os(PLUGIN_PATH_VAR).map(split).unwrap_or_default()
 }
 
 impl Plugins {
@@ -667,9 +667,15 @@ impl Plugins {
         self.loaded.iter().filter(|l| l.enabled && l.origin != Origin::BuiltIn).find(|l| l.registry.checks.iter().any(|c| c.name == check)).map(|l| &l.info)
     }
 
-    /// The explanation of an issue in the current language: that of the check that found it (roadmap 6.10).
+    /// The explanation of an issue in the current language: that of its kind of message, else that of the
+    /// check that found it, with the reason why it has no quick fix when it has none (roadmap 6.10).
     pub fn explanation(&self, issue: &Issue) -> Option<String> {
-        self.checks().find(|c| c.name == issue.check)?.explanation.as_ref().map(|t| params::text(t).to_string())
+        let check = self.checks().find(|c| c.name == issue.check)?;
+        let explanation = check.explanation_of(issue).map(|t| params::text(&t).to_string())?;
+        Some(match check.unfixed.as_ref().filter(|_| issue.fix.is_none()) {
+            Some(reason) => format!("{explanation}\n\n{}", params::text(reason)),
+            None => explanation,
+        })
     }
 
     pub fn reports(&self) -> impl Iterator<Item = &Report> {

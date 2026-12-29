@@ -86,7 +86,9 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   level. Filters run on indexes where the criterion is a plain property comparison, otherwise on the objects in view
   order, visible first.
 - **Deltas.** A session keeps the rows of each view asked for and brings them up to date only when it is asked
-  again, so a view no pane shows costs nothing (`Session::view`). The device index patches its merge with the pages
+  again, so a view no pane shows costs nothing (`Session::view`). The maps of the device index are shared by its copies
+  (`index::Shared`), and the session gives its index up before the next is built, so that a frame of a drag writes into the one
+  kept instead of a copy (1.4). The device index patches its merge with the pages
   that changed and names the tags whose entries differ (`IndexDb::changed_tags`; another list of pages or other
   symbols merge in full, as `Loc::page` is a position); a change set names the rows of the device table by the hash
   of their tag (`Input::Device`, beside `Area("devices")`). A *local* view, whose levels, filter and inputs read

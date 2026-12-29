@@ -78,6 +78,10 @@ Wire type, part, length and layer are set for several connection definition poin
 the Connections pane; *(several)* stands where they differ. The pane shows the wire type and the part a connection is made with, also those it
 takes from its class, its potential or the project. The *Description* there is a remark on the connection, which report formats can show.
 
+**Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
+the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A
+colour typed for the connection in the Connections pane goes to another of its points, or to a new one.
+
 A **potential definition point** (*Insert › Potential definition point*, symbol `pot_def`) sits on a wire and names the potential of its net,
 also where no potential symbol stands at an end. A click places one with the name the net has already, or a free one (`P1`); a drag across several
 wires places one on each. The connection between the devices stays one. The properties of the point, and of every potential symbol, define
@@ -87,6 +91,7 @@ the potential: signal, type, voltage, frequency, counter potentials, colour, cro
 ferrule, crimped terminal), the length of the ferrule and the stripping length, as the panel layout does; the wiring list, the wire machine
 files and the bill of materials take them. A stripping length set by hand, in whole millimetres, stays until *Reset* or another termination.
 Commands: `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+Without one, a bare end is stripped as far as the part of its device says for the connection point ([parts](parts.md)), before any default below.
 
 Where nothing is chosen at an end, its connection point or its device, the **defaults** count: *Wire ends* of the connection class, then of the
 potential (a signal takes those of its potential), then of the project, with a termination and a stripping length. A level that names a termination ends
@@ -165,7 +170,7 @@ used twice or not in the cable.
 
 The cores of a cable are typed as designations separated by blanks (`BN BK GY GNYE`) or as a
 notation: `4x1.5` gives the cores 1 to 4 of 1.5 mm², `4G1.5` three cores and the protective conductor
-GNYE, `2x2x0.5` two pairs, `3x14 AWG` a size in AWG, and `4G` the cores alone. The wires stay on the
+GNYE, `2x2x0.5` two twisted pairs, `3x14 AWG` a size in AWG, and `4G` the cores alone. The wires stay on the
 cores at their place. Enter or leaving the field takes the cores; a notation that gives no cable
 (`3x120+70`, `0x1.5`) is refused with the reason. `add_cable` and `set_cable` take the same in `cores`.
 
@@ -255,6 +260,15 @@ same name, on another page too, shows the same shield and adds the cores it cros
 at the only line that shows a shield, it renames it. The name stands before the start of the line. A line made shorter
 takes no core off the shield. The check of cable cores reports a name the cable has no shield of and a crossed core the
 shield does not cover; `show_shield` with the same name adds the core.
+
+**Core pairs** in the same menu says which cores are twisted with each other: in pairs or in star quads, in the order of the
+cores, without the protective conductor. Entering the cores as `2x2x0.5` does it too, and so does a cable part whose data names them
+(`Core pairs: 1 1 2 2`). The property *Core pairs* of the cable takes any other division. Each core shows its pair in the
+navigator, and the check `cable_cores` reports a pair with a single core.
+
+*Core pair* in the properties of a connection definition point (`pair` of its commands) names the pair its connection belongs to: Reassign cores,
+Collect connections and a definition line put it on a core of that pair only, and `cable_cores` reports a core of another pair. Left empty,
+any core will do.
 
 **Collect connections** in the same menu finds the wires beside a cable: connections on no cable, in no
 harness and no jumper, that run between the same two devices as a drawn connection of the cable. Each gets
@@ -493,6 +507,33 @@ with `autoconnect` to draw the wires to facing connection points, `add_break_poi
 `list_connection_symbols` (kind, routing, links and the wires of each). `autoconnect`
 takes the ids of connection symbols too.
 
+**Conductor through a current transformer**: with *The conductor passes through* in the properties of a current transformer (`function.conductor_passes`) the
+conductor of its primary runs through it in one piece, as in a ring or bar transformer. The connection then goes from the device before it to the device
+behind it, with one number, one length and two wire ends; P1 and P2 only show where it passes. Potentials, the current and the protection pass as
+before. `list_connections` and report formats name the transformers a connection runs through (`feedthroughs`), for whoever wires by the list; where several
+connections share the wires of a net, none is named. Without the setting the wires end at P1 and P2.
+
+**Splices and line connectors** (symbols *Splice*, *Splice, four connections* and *Line connector* among the terminals) are devices with a tag and parts.
+Every wire ends at them and is a connection of its own, while the potential passes, unlike at a T-junction, which only says how a net is wired. *Continuous
+connections* in the properties of a splice (`function.continuous_points`, e.g. `1:2`, or `1:2 3:4` at four connections) names the connection points
+between which a conductor runs through uncut, as with a tap clamped onto a wire: that is one connection with one number and one length, the lists name the
+splice as one it runs through (`feedthroughs`), and the branch still ends at the splice.
+The check *Continuous connections of splices* (`continuous_connections`) reports a pair that lets no conductor through, such as one with a connection point
+the splice lacks.
+
+**Busbars in the schematic** (symbols *Busbar connection point*, with one or two connections) are drawn as single connection points wherever a wire meets the
+bar, on any page. All points with the tag of the bar are one conductor: the potential and the signal at one of them are at the others too, while every wire at
+the bar is a connection of its own with its number and length. The points need no designations; a point placed after another takes the tag of the bar.
+A copy of some points of a bar stays on it. A copy of the whole bar, and a bar from a macro or another project, is a bar of its own with the next free tag
+where its tag is taken, so that it never joins the other one unasked; a macro inserted with *Keep the tags* joins it.
+The first point of a bar shows cross references to the other pages the bar is on, and the points there refer to the first.
+
+**Bundles** draw many wires as one line: each wire goes into the bundle at a *Bundle connection point* and leaves it at another one with the same number. The two
+are one connection, on one page or over several. A new point takes the bundle placed last and its next number; the name of the bundle and the number are in the
+properties. Copy the points of one end to get the other end: the copies keep the bundle and the numbers. Both ends copied together, and a bundle from a macro,
+get a bundle name of their own where theirs is taken. The line of the bundle itself is drawn as a graphic and connects nothing. The check *Bundle connection
+points* (`bundle_points`) reports a point in no bundle and a number that more than two points have.
+
 ## Cutting a section
 
 *Home › Cut section* cuts the selection out and keeps its connections: every wire that leaves the section ends at an
@@ -576,6 +617,8 @@ connections by number; *Choose view* in its menu (`⋯`) groups them by source a
 A click chooses a connection and shows it, Ctrl adds others and Shift a range; number, colour, cross-section and class above
 the list belong to the chosen ones and are changed for all of them at once, on their definition points; a connection without a point
 gets one. An emptied field takes the value off again, so that class, potential and project count. Command: `update_connections`.
+After a wire number changed there, in the properties of a wire or in those of a definition point, the editor offers to give the new one to the other connections that still have the old one (command
+`carry_over_wire_number`); connections on released pages and those of a potential kind the wire numbering leaves out keep theirs.
 **Unplaced connections** join two connection points without a drawing: *New unplaced connection* in the pane, or
 `add_unplaced_connection`. The pane shows them in italics, and the lists and reports contain them. The connection drawn between the two
 points later takes over their values, and the unplaced one is gone. *Delete placement* in the menu of a drawn connection takes its wires away and
@@ -617,7 +660,7 @@ numbering gets a *Format* scheme with placeholders (`{page}`, `{column}`, `{row}
 value of the rest), counter digits and step, and potential kinds that get no number
 (e.g. PE). Commands: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
 
-The page numbering can take only the pages chosen in the navigator. *Keep the distances between the numbers* moves them as they are: pages 1, 2, 3 and 8 from 2 become 2, 3, 4 and 9, and the step does not count. *Keep the text around the numbers* turns `E12b` into `E5b` and leaves a page without a number its name; otherwise the text goes. Sub-pages stay with the page before, are counted from 1 for every page, or become pages. `renumber_pages` takes `keep_interval`, `keep_text`, `count_subpages` and `subpages`; with `dry_run` it only lists the new names and the clashes.
+The page numbering can take only the pages chosen in the navigator. *Keep the distances between the numbers* moves them as they are: pages 1, 2, 3 and 8 from 2 become 2, 3, 4 and 9, and the step does not count. *Keep the text around the numbers* turns `E12b` into `E5b` and leaves a page without a number its name; otherwise the text goes. Sub-pages stay with the page before, are counted from 1 for every page, or become pages. A name in the list can be corrected before the pages are numbered; the pages after it are counted as without it, and *Discard the corrected names* takes the numbers again. `renumber_pages` takes `keep_interval`, `keep_text`, `count_subpages`, `names` and `subpages`; with `dry_run` it only lists the new names and the clashes.
 
 The page numbering lists the old and new names; a name another page of the same designation has then too, such as one of a released page or of a page not chosen, is red, and the numbering is refused until none is left.
 
@@ -636,3 +679,10 @@ numbering…* starts from the same format and brings the tags in line with their
 again. Numbers once given are not given again unless *Fill the gaps of deleted devices*
 is chosen; every tag given automatically is marked in the history. Commands:
 `device_tags`, `next_device_tag`.
+
+*When a symbol is placed* chooses between a number, a tag to be numbered later (`-K1?`, no number is used
+up) and no tag. Without a tag a device and its contacts stay unnamed; terminals, plugs, splices, busbar points, PLC cards, device
+boxes and placed parts always get one, and so does a symbol whose tag was typed. *Device numbering…* with
+*Devices without a tag too* numbers the main functions without a tag on the schematic pages; contacts
+without one keep none, as their device is not known. Until then the check `open_tags` names these
+devices. Commands: `device_tags` with `insertion`, `renumber_devices` with `untagged`.

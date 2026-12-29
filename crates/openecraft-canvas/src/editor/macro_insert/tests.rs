@@ -51,7 +51,7 @@ fn a_macro_that_keeps_its_tags_joins_the_device_in_every_variant() {
     let (boxes, m) = (prj.pages[1].macro_boxes.len(), starter(&prj));
     let tags = prj.all_tags();
     let mut ed = Editor::default();
-    ed.start_macro(&prj, 1, m, "", BTreeMap::new(), PasteTags::Keep).unwrap();
+    ed.start_macro(&prj, 1, m, "", BTreeMap::new(), PasteTags::Keep.into()).unwrap();
     ed.place_insert(&mut prj, 1, p(100.0, 100.0));
     ed.next_variant(&prj, 1);
     assert!(ed.insert_macro.as_ref().unwrap().keeps_tags());

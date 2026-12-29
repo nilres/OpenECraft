@@ -2,6 +2,7 @@
 //! numbering window.
 
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu::{self, Offered};
 use openecraft_i18n::{tr, tr_fmt};
 use super::edit_copy;
 use super::remote_ui::kept;
@@ -15,6 +16,8 @@ use openecraft_core::{cable_voltage, ops, parts::{self, PartsDb}, structure};
 use serde_json::{json, Value};
 use std::sync::Arc;
 
+/// Example format of the wires at PLC points (a format, not a text to translate).
+pub const PLC_FORMAT_HINT: &str = "{address}";
 /// Example format of the wire numbering (a format, not a text to translate).
 pub const FORMAT_HINT: &str = "{page}.{column}.{n}";
 
@@ -187,6 +190,7 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, sections: &[Arc<Re
             openecraft_ui::ui_kit::table("cables").num_columns(11).spacing([8.0, 4.0]).show(ui, |ui| {
                 openecraft_ui::ui_kit::table_header(ui, &[tr("Cable"), tr("Type"), tr("Bus"), tr("Cores"), tr("Cross-section"), tr("Rated voltage"), tr("Length"), tr("Part"), tr("Description"), tr("Used"), ""]);
                 for (i, c) in cables.iter_mut().enumerate() {
+                    let menu = row_menu::begin(ui, c.id);
                     let (row, name, gone) = (kept(sections, |l| l.cable(&c.tag)), kept(sections, |l| l.cable_name(&c.tag)), kept(sections, |l| l.cable_row(&c.tag)));
                     ui.horizontal(|ui| {
                         if let Some(why) = row.or(name).or(gone) {
@@ -213,10 +217,11 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, sections: &[Arc<Re
                         ui.label(format!("{n}/{}", c.core_list().len()));
                     }
                     let delete = ui.add_enabled_ui(gone.is_none(), |ui| icons::button(ui, Icon::Delete, tr("Delete cable (its wires are removed from it)"))).inner;
-                    if delete.on_disabled_hover_text(gone.unwrap_or_default()).clicked() {
+                    if delete.refused(gone.unwrap_or_default()).clicked() {
                         steps.push(Step::Remove(i, c.id));
                     }
                     ui.end_row();
+                    menu.end(ui);
                 }
             });
             if cables.is_empty() {

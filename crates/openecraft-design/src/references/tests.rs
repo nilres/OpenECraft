@@ -159,6 +159,53 @@ fn plc_points_and_the_main_function_of_their_card_refer_to_each_other() {
     assert!(of_symbol(&alone, &idx, 1, &alone.symbol(&s.sym).unwrap(), s).is_empty());
 }
 
+/// Roadmap F07.5: a point of the schematic and the one on the overview page with the same card, definition and
+/// designation refer to each other; the address says nothing.
+#[test]
+fn plc_points_and_those_of_the_overview_refer_to_each_other() {
+    let mut prj = plc_card();
+    prj.pages[1].symbols[0].pins = vec!["1".into()];
+    prj.pages[1].symbols[1].pins = vec!["2".into()];
+    let mut db = crate::index::IndexDb::default();
+    db.build(&prj);
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "3", "", crate::model::PageKind::Overview));
+    // The input 2, an input 1 beside the output 1 of the schematic, one without a designation, one of another card.
+    for (id, tag, pin, x) in [(21, "-A1", "2", 60.), (22, "-A1", "1", 100.), (23, "-A1", "", 140.), (24, "-A2", "2", 180.)] {
+        prj.pages[2].symbols.push(SymbolInst { id, sym: "plc_in".into(), tag: tag.into(), label: "I9.9".into(), pins: vec![pin.into()], pos: p(x, 100.), ..Default::default() });
+    }
+    let refs = |prj: &Project, idx: &Index, id: u64| -> Vec<(Option<usize>, u64)> {
+        let (page, s) = prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.id == id)?))).unwrap();
+        of_symbol(prj, idx, page, &prj.symbol(&s.sym).unwrap(), s).iter().map(|r| (r.page, r.sym_id)).collect()
+    };
+    let idx = db.build(&prj);
+    assert_eq!(idx, Index::build(&prj));
+    assert_eq!(refs(&prj, &idx, 12), [(Some(0), 10), (Some(2), 21)], "its card, then its point on the overview");
+    assert_eq!(refs(&prj, &idx, 21), [(Some(1), 12)]);
+    // Without a counterpart a point refers to its card alone, as before.
+    assert_eq!(refs(&prj, &idx, 11), [(Some(0), 10)]);
+    assert_eq!((refs(&prj, &idx, 22), refs(&prj, &idx, 23)), (vec![(Some(0), 10)], vec![(Some(0), 10)]));
+    assert!(refs(&prj, &idx, 24).is_empty());
+    // The points of an overview are no functions of their card.
+    assert_eq!(idx.devices["-A1"].plc_points.len(), 2);
+    assert!(!idx.devices.contains_key("-A2"));
+    // Switched off between the two representation types.
+    prj.xref.unreferred = vec![("multi_line".into(), "overview".into())];
+    assert_eq!((refs(&prj, &idx, 12), refs(&prj, &idx, 21)), (vec![(Some(0), 10)], vec![(Some(1), 12)]));
+    prj.xref.unreferred.clear();
+    // The designation changes, then the point goes: the index of the changed page follows.
+    prj.pages[2].symbols[0].pins = vec!["7".into()];
+    assert_eq!(refs(&prj, &db.build(&prj), 12), [(Some(0), 10)]);
+    prj.pages[2].symbols[0].pins = vec!["2".into()];
+    prj.pages[2].symbols[3].tag = "-A1".into();
+    let idx = db.build(&prj);
+    assert_eq!(idx, Index::build(&prj));
+    assert_eq!(refs(&prj, &idx, 12), [(Some(0), 10), (Some(2), 21), (Some(2), 24)]);
+    prj.pages[2].symbols.clear();
+    let idx = db.build(&prj);
+    assert!(idx == Index::build(&prj) && idx.plc_overviews.is_empty());
+}
+
 /// Main function `-K1` on page 1, its contacts (symbol key, designations, x) on page 2.
 fn contactor(contacts: &[(&str, &[&str], f32)]) -> Project {
     // A page has private drawn fields: set the rest on a default one.
@@ -572,4 +619,59 @@ fn thousands_of_mated_pins_are_found_at_once() {
     let found = prj.pages[0].symbols.iter().filter(|s| s.id >= 10_000).filter(|s| super::shown(&prj, &idx, 0, &prj.symbol(&s.sym).unwrap(), s).iter().any(|r| r.sym_id == s.id + 10_000)).count();
     assert_eq!(found, 5000);
     assert!(started.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(2)));
+}
+
+/// Roadmap F07.5: a text typed at a function stands before its automatic references, also where these are switched off.
+#[test]
+fn a_typed_reference_stands_before_the_automatic_ones() {
+    let mut prj = circuit();
+    let lines = |prj: &Project, page: usize| {
+        let (idx, s) = (Index::build(prj), &prj.pages[page].symbols[0]);
+        let def = prj.symbol(&s.sym).unwrap();
+        let texts = |refs: Vec<Reference>| refs.into_iter().map(|r| (r.text, r.page.is_some())).collect::<Vec<_>>();
+        (texts(super::shown(prj, &idx, page, &def, s)), texts(in_tag_block(prj, &idx, page, &def, s)))
+    };
+    let automatic = lines(&prj, 0).0;
+    assert_eq!(automatic.len(), 1);
+    for page in 0..2 {
+        prj.pages[page].symbols[0].values.insert(MANUAL_PROPERTY.into(), "see manual\n\nchapter 4 ".into());
+    }
+    let typed = vec![("see manual".to_string(), false), ("chapter 4".to_string(), false)];
+    let both = [typed.clone(), automatic].concat();
+    assert_eq!(lines(&prj, 0), (both.clone(), both));
+    // The symbol with a field for its references writes both there, not in the tag block.
+    let (field, block) = lines(&prj, 1);
+    assert_eq!((&field[..2], field.len(), block.len()), (&typed[..], 3, 0));
+    prj.pages[0].symbols[0].values.insert(DISPLAY_PROPERTY.into(), "Never".into());
+    assert_eq!(lines(&prj, 0), (typed.clone(), typed));
+}
+
+#[test]
+fn an_interruption_point_has_no_typed_reference() {
+    let mut prj = interrupted();
+    let before = shown_at(&prj);
+    prj.pages[0].symbols[0].values.insert(MANUAL_PROPERTY.into(), "see manual".into());
+    assert_eq!(shown_at(&prj), before);
+}
+
+fn shown_at(prj: &Project) -> String {
+    let s = &prj.pages[0].symbols[0];
+    text(&super::shown(prj, &Index::build(prj), 0, &prj.symbol(&s.sym).unwrap(), s))
+}
+
+#[test]
+fn the_places_in_the_device_lists_are_found_once_for_an_index() {
+    let prj = Project::default();
+    let idx = Index::build(&prj);
+    let found = std::cell::Cell::new(0);
+    let find = || {
+        found.set(found.get() + 1);
+        Default::default()
+    };
+    keep_list_places(&idx, find);
+    keep_list_places(&idx, find);
+    assert_eq!(found.get(), 1);
+    // That of the next refresh is a clone, whose project may have other pages.
+    keep_list_places(&idx.clone(), find);
+    assert_eq!(found.get(), 2);
 }

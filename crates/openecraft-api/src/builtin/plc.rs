@@ -2,7 +2,7 @@
 //! connections, device descriptions, automatic configuration and AutomationML import.
 
 use crate::builtin::common::{int_in, NO_LIMIT};
-use crate::params::{optional, param, Args, Kind};
+use crate::params::{optional, optional_values, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
@@ -13,6 +13,8 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 mod lists;
+mod moving;
+mod numbering;
 
 pub struct Plc;
 
@@ -41,6 +43,7 @@ const MAX_BYTE: i64 = 1_000_000;
 /// The cards of every rack in the order of its table (E-10-083).
 fn rack_report(prj: &Project) -> Table {
     let mut table = Table::new([tr_const!("Station"), tr_const!("Rack"), tr_const!("Slot"), tr_const!("Card"), tr_const!("Type designation"), tr_const!("Card name"), tr_const!("Roles")]);
+    table.other_tag_columns = vec![3];
     for st in &prj.plc.stations {
         for r in &st.racks {
             for row in plc_hw::rack_rows(prj, r.id) {
@@ -113,6 +116,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("scheme", Kind::Str, tr_const!("Address scheme: siemens, iec, rockwell or the name of one of list_address_schemes")),
             optional("network", Kind::Str, tr_const!("Bus system name")),
             optional("address", Kind::Str, tr_const!("IP address or bus address")),
+            SUBNET_MASK,
+            INTERFACE,
+            LOGICAL_NETWORK,
+            MASTER,
             optional("device_number", Kind::Int, tr_const!("Device number on the bus")),
             optional("controller", Kind::Str, tr_const!("Remote I/O: station of the controller")),
             optional("comment", Kind::Str, tr_const!("Comment")),
@@ -140,6 +147,40 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_address_scheme,
     },
     CtxSpec {
+        name: "list_plc_numbering",
+        help: tr_const!("Lists the schemes that number terminals, pins and devices with the data of the PLC points they are connected to, and what a scheme can have: the placeholders of a format, the extents and what a net goes on behind"),
+        params: &[],
+        run: |c, _| Ok(numbering::list(c.project())),
+    },
+    CtxSpec {
+        name: "set_plc_numbering",
+        help: tr_const!("Adds or changes a scheme that numbers with PLC data (only the given settings). A format is text with placeholders in braces (list_plc_numbering), e.g. {address} or {letter}{byte:3}.{bit}, where :3 fills up with zeros; a part in square brackets is left out while a placeholder in it is empty"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the scheme")),
+            optional("new_name", Kind::Str, tr_const!("New name of the scheme")),
+            optional_values("group", tr_const!("What the format and the extent are for: terminals (default), pins or devices"), numbering::GROUPS),
+            optional("format", Kind::Str, tr_const!("Format of the designations of the group; empty: the scheme does not number it")),
+            optional_values("extent", tr_const!("How far from the PLC point: first_target (default), net, first_sensor (up to the first sensor of an input or actuator of an output) or each_sensor (up to every one)"), numbering::EXTENTS),
+            optional("groups", Kind::List, tr_const!("All groups at once instead of group, format and extent: objects with group, format and extent; what is not named is not numbered")),
+            optional("beyond", Kind::Str, tr_const!("What a net goes on behind, separated by commas: terminals, pins, contacts; empty: nothing")),
+            optional("remove", Kind::Bool, tr_const!("Remove the scheme instead")),
+        ],
+        run: numbering::set,
+    },
+    CtxSpec {
+        name: "number_with_plc_data",
+        help: tr_const!("Gives the terminals, pins and devices connected to PLC inputs and outputs the designations of a scheme (set_plc_numbering): of the points on the given pages or with the given IDs, without them of the whole project. What would get a designation that is taken, and what is on a released page, stays and is listed with the reason"),
+        params: &[
+            optional("scheme", Kind::Str, tr_const!("Name of the scheme; not needed when the project has one")),
+            optional("pages", Kind::Str, tr_const!("Only the PLC points on these pages (names separated by commas)")),
+            optional("points", Kind::Ids, tr_const!("Only the PLC points with these symbol IDs")),
+            optional_values("overwrite", tr_const!("Which designations are replaced: all (default), numbered (only those marked as numbered with PLC data) or open (only those still to be numbered, with a ?)"), &openecraft_core::plc_numbering::Overwrite::KEYS),
+            optional("mark", Kind::Bool, tr_const!("Mark what is numbered as numbered with PLC data (default true)")),
+            optional("dry_run", Kind::Bool, tr_const!("Only list the old and new designations, change nothing")),
+        ],
+        run: numbering::run,
+    },
+    CtxSpec {
         name: "remove_station",
         help: tr_const!("Removes a station; its cards stay unassigned, its bus connections are removed"),
         params: &[param("name", Kind::Str, STATION)],
@@ -165,6 +206,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("power_supply", Kind::Bool, tr_const!("The card is a power supply")),
             optional("bus_distributor", Kind::Bool, tr_const!("The card is a bus distribution device")),
             optional("on_head", Kind::Bool, tr_const!("The card is placed on or integrated in the head station of its rack")),
+            optional("ports_at_head", Kind::Bool, tr_const!("The bus ports of a card plugged into the head station of its rack are managed there")),
         ],
         run: set_plc_card,
     },
@@ -200,6 +242,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("signal_range", Kind::Str, tr_const!("Signal range, e.g. 0-10 V or 4-20 mA")),
             optional("data_type", Kind::Str, tr_const!("Data type, which sets the data length: BOOL, BYTE, WORD, DWORD, INT, DINT, REAL")),
             optional("not_addressed", Kind::Bool, tr_const!("Leaves the point out of addressing: it keeps its address")),
+            optional("active", Kind::Bool, tr_const!("The point is the active one of its safety channel pair")),
             optional("readdress", Kind::Bool, tr_const!("Rebuild channel addresses from the card configuration")),
         ],
         run: set_plc_point,
@@ -274,6 +317,27 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: address_station,
     },
     CtxSpec {
+        name: "list_plc_places",
+        help: tr_const!("Lists the points of the PLC cards inputs and outputs can be moved from and to (move_plc_points): the drawn ones, those the cards keep without a symbol and those the function templates of their parts offer"),
+        params: &[
+            optional("card", Kind::Str, tr_const!("Card tag, e.g. -A1 (default: all)")),
+            optional("free", Kind::Bool, tr_const!("Only the points nothing is assigned to")),
+        ],
+        run: |c, a| moving::list(c.project(), a),
+    },
+    CtxSpec {
+        name: "move_plc_points",
+        help: tr_const!("Moves PLC inputs and outputs to other points of their card or of another one: the drawn point keeps its place, its wires, its symbolic address and its function text and takes the designation, the address and the channel data of the target. The point it leaves stays free on its card. Names given with PLC data are not changed; those that no longer fit are listed, and so are the safety channel pairs the move takes apart"),
+        params: &[
+            param("from", Kind::Str, tr_const!("The points to move, separated by commas: card and designation, e.g. -A1:3, or an address only one point has")),
+            param("to", Kind::Str, tr_const!("As many targets in the same order, points of the same kind")),
+            optional("channels", Kind::Bool, tr_const!("The other points of the channel move too (default true); false: only the points named")),
+            optional("swap", Kind::Bool, tr_const!("A target in use is exchanged with the point moved to it; without it that is refused")),
+            optional("dry_run", Kind::Bool, tr_const!("Only lists the old and new addresses, changes nothing")),
+        ],
+        run: moving::run,
+    },
+    CtxSpec {
         name: "set_configuration_project",
         help: tr_const!("Creates, renames or removes a configuration project, which groups PLC stations for an exchange"),
         params: &[
@@ -306,12 +370,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Creates or changes a bus system (PROFINET, EtherCAT, …)"),
         params: &[
             param("name", Kind::Str, tr_const!("Bus system name, e.g. PN/IE_1")),
-            optional("kind", Kind::Str, tr_const!("profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen")),
+            optional("kind", Kind::Str, tr_const!("Kind of bus system by its key or name, e.g. profinet, ethercat or io_link (list_bus_kinds)")),
             optional("subnet", Kind::Str, tr_const!("First address of the subnet, e.g. 192.168.0.0")),
             optional("new_name", Kind::Str, tr_const!("Renames the bus system")),
             optional("remove", Kind::Bool, tr_const!("Removes the bus system with its connections")),
         ],
         run: set_bus_system,
+    },
+    CtxSpec {
+        name: "list_bus_kinds",
+        help: tr_const!("Lists the kinds of bus systems: key, name, whether their devices have an IP address, whether a port takes two cables of a line, and the usual ports of a device"),
+        params: &[],
+        run: |_, _| Ok(json!({ "kinds": BusKind::ALL.map(|k| json!({ "key": k.key(), "name": k.title(), "ip": k.ethernet(), "line": k.line_bus(), "ports": k.default_ports() })).to_vec() })),
     },
     CtxSpec {
         name: "set_bus_port",
@@ -320,9 +390,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("device", Kind::Str, tr_const!("Device tag, e.g. -T1")),
             param("port", Kind::Str, tr_const!("Port designation, e.g. X1 P1")),
             optional("new_name", Kind::Str, tr_const!("Renames the port")),
-            optional("kind", Kind::Str, tr_const!("profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen; empty: the kind of the bus system")),
+            optional("kind", Kind::Str, tr_const!("Kind of bus system by its key or name, e.g. profinet, ethercat or io_link (list_bus_kinds); empty: that of the bus system")),
             optional("network", Kind::Str, tr_const!("Bus system name")),
             optional("address", Kind::Str, tr_const!("IP address or bus address")),
+            SUBNET_MASK,
+            INTERFACE,
+            LOGICAL_NETWORK,
+            MASTER,
         ],
         run: set_bus_port,
     },
@@ -350,10 +424,27 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: create_bus_cables,
     },
     CtxSpec {
+        name: "connect_drawn_ports",
+        help: tr_const!("Enters the bus connections drawn in the schematic into the PLC hardware: a line between two connection points that are bus ports of their devices. A port that is full gives up a connection that is not drawn; the answer names what was not connected and why"),
+        params: &[],
+        run: connect_drawn_ports,
+    },
+    CtxSpec {
         name: "import_automationml",
         help: tr_const!("Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments"),
-        params: &[param("text", Kind::Str, tr_const!("AutomationML content")), optional("dry_run", Kind::Bool, tr_const!("Only shows what would change"))],
+        params: &[
+            param("text", Kind::Str, tr_const!("AutomationML content")),
+            optional("dry_run", Kind::Bool, tr_const!("Only shows what would change")),
+            optional("language", Kind::Str, tr_const!("Language of the project the function texts are in where the file does not say it (default: the source language)")).no_file(),
+            optional("mark_missing", Kind::Bool, tr_const!("Marks the cards of the stations and their points the file does not have for deletion; nothing is deleted")),
+        ],
         run: import_automationml,
+    },
+    CtxSpec {
+        name: "check_plc_export",
+        help: tr_const!("Lists what another program may miss in the AutomationML file of the PLC hardware: stations and cards without a type designation, card names used twice on a rack, points without a symbolic address or with one used twice"),
+        params: &[optional("configuration", Kind::Str, tr_const!("Only the stations of this configuration project, with what is on their bus systems (default: all)"))],
+        run: check_plc_export,
     },
     CtxSpec {
         name: "disconnect_port",
@@ -364,6 +455,38 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 ];
 
 const STATION: &str = tr_const!("Station name, e.g. PLC1");
+const SUBNET_MASK: Param = optional("subnet_mask", Kind::Str, tr_const!("Subnet mask of an Ethernet based bus system, e.g. 255.255.255.0"));
+const INTERFACE: Param = optional("interface", Kind::Str, tr_const!("Name of the bus interface: the ports of one share an address"));
+const LOGICAL_NETWORK: Param = optional("logical_network", Kind::Str, tr_const!("Logical network in the bus system, e.g. the master system"));
+const MASTER: Param = optional("master", Kind::Bool, tr_const!("Whether it is the master of its logical network"));
+
+/// Takes over what `a` says of the network data; a text that is no subnet mask is refused.
+fn set_net(net: &mut plc_hw::PortNet, a: &Args) -> Result<(), String> {
+    let text = |key: &str| a.str(key).map(|v| v.trim().to_string());
+    if let Some(mask) = text("subnet_mask") {
+        if !mask.is_empty() && !plc_hw::PortNet::is_mask(&mask) {
+            return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("{} is no subnet mask", mask)));
+        }
+        net.subnet_mask = mask;
+    }
+    if let Some(v) = text("interface") {
+        net.interface = v;
+    }
+    if let Some(v) = text("logical_network") {
+        net.logical_network = v;
+    }
+    if let Some(on) = a.value("master").and_then(Value::as_bool) {
+        net.master = on;
+    }
+    Ok(())
+}
+
+/// Adds the network data to the row of a station or port, only what is set.
+fn net_json(net: &plc_hw::PortNet, row: &mut Value) {
+    if let (Value::Object(row), Ok(Value::Object(net))) = (row, serde_json::to_value(net)) {
+        row.extend(net);
+    }
+}
 
 pub fn description_json(d: &DeviceDescription) -> Value {
     json!({
@@ -384,7 +507,7 @@ pub fn description_json(d: &DeviceDescription) -> Value {
 
 /// The structure data of a card (F10.1): its roles and CPU, only those set, and its subdevices.
 fn structure_json(c: &openecraft_core::model::PlcCard, row: &mut Value) {
-    for (key, on) in [("cpu", c.cpu), ("bus_coupler", c.bus_coupler), ("power_supply", c.power_supply), ("bus_distributor", c.bus_distributor), ("on_head", c.on_head)] {
+    for (key, on) in [("cpu", c.cpu), ("bus_coupler", c.bus_coupler), ("power_supply", c.power_supply), ("bus_distributor", c.bus_distributor), ("on_head", c.on_head), ("ports_at_head", c.ports_at_head)] {
         if on {
             row[key] = true.into();
         }
@@ -423,7 +546,7 @@ pub fn hardware_json(prj: &Project) -> Value {
                     row
                 })
                 .collect();
-            json!({
+            let mut row = json!({
                 "name": st.name,
                 "kind": st.kind.key(),
                 "tag": st.tag,
@@ -438,7 +561,9 @@ pub fn hardware_json(prj: &Project) -> Value {
                 "configuration": hw.station_configuration(st),
                 "racks": st.racks.iter().map(|r| json!({ "number": r.number, "slots": r.slots, "part": r.part, "cards": plc_hw::rack_cards(prj, r.id) })).collect::<Vec<_>>(),
                 "modules": modules,
-            })
+            });
+            net_json(&st.net, &mut row);
+            row
         })
         .collect();
     let unassigned: Vec<String> = openecraft_core::plc::cards(prj).into_iter().filter(|c| plc_hw::station_of(prj, c).is_none()).collect();
@@ -447,7 +572,14 @@ pub fn hardware_json(prj: &Project) -> Value {
         "unassigned_cards": unassigned,
         "configurations": hw.configurations.iter().map(|c| json!({ "name": c.name, "comment": c.comment, "stations": hw.stations.iter().filter(|s| s.configuration == c.id).map(|s| s.name.clone()).collect::<Vec<_>>() })).collect::<Vec<_>>(),
         "bus_systems": hw.networks.iter().map(|n| json!({ "name": n.name, "kind": n.kind.key(), "subnet": n.subnet })).collect::<Vec<_>>(),
-        "bus_ports": hw.ports.iter().map(|p| json!({ "device": p.device, "port": p.name, "kind": p.kind.key(), "network": if p.network_name.is_empty() { hw.bus_name(p.bus) } else { &p.network_name }, "address": p.address })).collect::<Vec<_>>(),
+        "bus_ports": hw.ports.iter().map(|p| {
+            let mut row = json!({ "device": p.device, "port": p.name, "kind": p.kind.key(), "network": if p.network_name.is_empty() { hw.bus_name(p.bus) } else { &p.network_name }, "address": p.address });
+            net_json(&p.net, &mut row);
+            if let Some(head) = plc_hw::superior(prj, p.device.as_str()) {
+                row["managed_at"] = head.into();
+            }
+            row
+        }).collect::<Vec<_>>(),
         "connections": hw.connections.iter().map(|c| json!({ "network": if c.network_name.is_empty() { hw.bus_name(c.bus) } else { &c.network_name }, "a": hw.port_text(&c.a), "b": hw.port_text(&c.b), "cable": c.cable })).collect::<Vec<_>>(),
         "bus_cables": prj.cables.iter().filter(|c| c.bus.is_some() || !plc_hw::cable_links(prj, &c.tag).is_empty()).map(|c| json!({
             "cable": c.tag,
@@ -466,14 +598,15 @@ fn get_plc_hardware(prj: &Project, _: &Args) -> Result<Value, String> {
 }
 
 fn get_plc_points(prj:&Project,a:&Args)->Result<Value,String> {
-    let nl=openecraft_core::netlist::Netlist::build(prj,true);
+    let closed=openecraft_core::netlist::Netlist::build(prj,true);
+    let nl=openecraft_core::netlist::as_drawn(prj,&closed);
     let points=if a.flag("representations") {openecraft_core::plc::representations(prj,&nl)} else {openecraft_core::plc::points(prj,&nl)};
     Ok(json!(points.iter().map(|p| {
         let channels=openecraft_core::plc::channels::definitions(prj,p.id);
         let pins=p.channel_index.and_then(|i|channels.get(i)).map(|c|c.pins.clone()).unwrap_or_default();
         json!({"symbol":p.id,"channel":p.channel_index,"card":p.card,"address":p.address,"input":p.direction,
                "kind":p.io_kind(),"designation":p.channel,"terminal":p.terminal,"pins":pins,"comment":p.function_text,
-               "symbolic":p.symbolic,"data_type":p.data_type,"signal_type":p.signal_type,"signal_range":p.signal_range,"placed":true,"group":p.group.code(),"subdevice":p.subdevice,"connected":p.connected,"page":prj.pages[p.page].name,
+               "symbolic":p.symbolic,"data_type":p.data_type,"signal_type":p.signal_type,"signal_range":p.signal_range,"fail_safe":p.fail_safe,"active":p.active,"placed":true,"group":p.group.code(),"subdevice":p.subdevice,"connected":p.connected,"page":prj.pages[p.page].name,
                "binding":p.channel_index.and_then(|index|prj.pages[p.page].symbols[p.sym].plc_bindings.get(&index)),
                "hardware_index":p.channel_index.and_then(|index|openecraft_core::model::plc_hw::bindings::index(prj,p.id,index))})
     }).chain(openecraft_core::plc::unplaced_points(prj).into_iter().map(|(card,p)| card_point_json(card,p))).collect::<Vec<_>>()))
@@ -640,6 +773,7 @@ fn set_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if let Some(n) = int_in(a, "device_number", 0, u32::MAX.into())? {
                 st.device_number = n as u32;
             }
+            set_net(&mut st.net, a)?;
         }
         let shown = held.map_or(0, |h| h.show(prj));
         let converted = shown + if prj.plc.stations[i].scheme != old_scheme { plc_hw::convert_addresses(prj) } else { 0 };
@@ -754,7 +888,7 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(d) = a.str("description") {
             c.description = d.trim().to_string();
         }
-        for (key, field) in [("cpu", &mut c.cpu), ("bus_coupler", &mut c.bus_coupler), ("power_supply", &mut c.power_supply), ("bus_distributor", &mut c.bus_distributor), ("on_head", &mut c.on_head)] {
+        for (key, field) in [("cpu", &mut c.cpu), ("bus_coupler", &mut c.bus_coupler), ("power_supply", &mut c.power_supply), ("bus_distributor", &mut c.bus_distributor), ("on_head", &mut c.on_head), ("ports_at_head", &mut c.ports_at_head)] {
             if let Some(v) = a.value(key).and_then(Value::as_bool) {
                 *field = v;
             }
@@ -867,6 +1001,9 @@ fn set_plc_point(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if let Some(v) = a.str(param) {
                 prj.put_function_value(id, key, v.trim());
             }
+        }
+        if let Some(on) = a.value("active").and_then(Value::as_bool) {
+            prj.put_function_value(id, "plc.active_channel", if on { "true" } else { "" });
         }
         openecraft_core::plc::clear_supply_address(prj, pi, si);
         let changed = if a.flag("readdress") { openecraft_core::plc::readdress(prj, &card) } else { 0 };
@@ -1146,6 +1283,7 @@ fn set_bus_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.str("address") {
             p.address = v.trim().to_string();
         }
+        set_net(&mut p.net, a)?;
         // A connection that names this port, which did not exist then, is on it now.
         prj.plc.resolve_own_names();
         Ok(hardware_json(prj))
@@ -1167,7 +1305,7 @@ fn remove_bus_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn port(prj: &Project, s: &str) -> Result<PortRef, String> {
     let (st, p) = s.split_once(':').ok_or_else(|| tr_fmt!("Port must be given as station:port: {}", s))?;
     let (st, p) = (st.trim(), p.trim());
-    prj.plc.find_port(st, p).ok_or_else(|| {
+    plc_hw::find_port(prj, st, p).ok_or_else(|| {
         let device = prj.plc.ports.iter().any(|d| d.device == st);
         crate::coded(crate::ErrorKind::NotFound, if device { tr_fmt!("Device {} has no bus port {}", st, p) } else { tr_fmt!("No station {}", st) })
     })
@@ -1194,6 +1332,20 @@ fn create_bus_cables(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
     })
 }
 
+/// The bus connections the lines between ports draw (F10.3).
+fn connect_drawn_ports(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let (nl, open) = (openecraft_core::netlist::Netlist::build(prj, true), openecraft_core::netlist::Netlist::build(prj, false));
+    let links = openecraft_core::plc::bus::drawn_links(prj, &openecraft_core::netlist::connections(prj, &nl, &open));
+    ctx.edit(|prj| {
+        let (made, refused) = openecraft_core::plc::bus::connect_drawn(prj, &links)?;
+        let mut v = hardware_json(prj);
+        v["connected"] = made.iter().map(|l| json!({ "a": prj.plc.port_text(&l.a), "b": prj.plc.port_text(&l.b), "cable": l.cable_tag })).collect();
+        v["not_connected"] = refused.iter().map(|i| i.message()).collect();
+        Ok(v)
+    })
+}
+
 fn disconnect_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let p = port(prj, a.req("port"))?;
@@ -1209,16 +1361,24 @@ fn disconnect_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 /// With `dry_run` the rows of what the import would change (`interchange::Proposal`,
 /// applied as a whole), otherwise the import with the hardware after it.
 fn import_automationml(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let options = openecraft_aml::aml::ImportOptions { language: a.str("language").unwrap_or_default(), mark_missing: a.flag("mark_missing") };
     if a.flag("dry_run") {
-        let p = openecraft_aml::aml::propose(ctx.project(), a.req("text"))?;
+        let p = openecraft_aml::aml::propose_with(ctx.project(), a.req("text"), options)?;
         return serde_json::to_value(p).map_err(|e| e.to_string());
     }
     ctx.edit(|prj| {
-        let r = openecraft_aml::aml::import(prj, a.req("text"))?;
+        let r = openecraft_aml::aml::import_with(prj, a.req("text"), options)?;
         let mut v = hardware_json(prj);
-        v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts, "recognized_by_id": r.recognized });
+        v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "bus_ports": r.ports, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts, "recognized_by_id": r.recognized, "parts_not_found": r.missing_parts, "not_in_file": r.not_in_file, "translations": r.translations, "translations_not_taken": r.translations_kept, "languages_not_in_project": r.other_languages, "marked_for_deletion": r.marked, "marks_taken_away": r.unmarked });
         Ok(v)
     })
+}
+
+fn check_plc_export(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let options = openecraft_aml::aml::Options { configuration: a.str("configuration").unwrap_or_default().trim().to_string(), ..Default::default() };
+    let prj = ctx.project();
+    let issues = openecraft_aml::aml::problems(prj, &openecraft_core::netlist::Netlist::build(prj, true), &options).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
+    Ok(json!({ "problems": issues.iter().map(|i| i.message()).collect::<Vec<_>>() }))
 }
 
 fn list_device_descriptions(prj: &Project, a: &Args) -> Result<Value, String> {

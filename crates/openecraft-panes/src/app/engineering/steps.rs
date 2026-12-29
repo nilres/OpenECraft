@@ -87,6 +87,12 @@ pub enum Step {
     Join { strip: String, ids: Vec<u64>, levels: Option<u8>, falling: bool },
     /// The blocks of these terminals split into single terminals.
     Split { strip: String, ids: Vec<u64> },
+    /// These terminals made main terminals, or ordinary ones again.
+    SetMain { strip: String, ids: Vec<u64>, main: bool },
+    /// The part of the area that begins at terminal `id`; empty: none.
+    AreaPart { strip: String, id: u64, part: String },
+    /// The main terminals divide the strip into areas, or not.
+    MainTerminals { strip: String, on: bool },
     /// These terminals opened or closed.
     SetOpen { strip: String, ids: Vec<u64>, open: bool },
     /// The external and internal side of these terminals swapped.
@@ -97,6 +103,8 @@ pub enum Step {
     Sort { strip: String, by: SortBy },
     /// The terminals numbered by a rule: the parameters of the command `number_terminals`.
     Number { strip: String, args: Value },
+    /// A numbering scheme saved or removed: the parameters of the command `set_member_numbering`.
+    NumberingScheme(Value),
     /// The lines drawn between neighbouring terminals made jumpers of this kind.
     DrawnJumpers { strip: String, kind: JumperKind },
     /// The terminals numbered 1 … n.
@@ -128,7 +136,7 @@ pub enum Open {
 
 /// The commands of the terminal strip plugin the strip pane runs are there.
 pub fn terminals_on(plugins: &Plugins) -> bool {
-    ["set_strip", "set_jumper_kind", "jumpers_from_drawing", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "set_terminals_open", "swap_terminal_sides", "terminal_sides_by_location", "number_terminals", "add_strip_accessory", "move_strip_accessory", "remove_strip_accessory", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
+    ["set_strip", "set_jumper_kind", "jumpers_from_drawing", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "optimize_terminals", "set_main_terminals", "set_area_part", "set_terminals_open", "swap_terminal_sides", "terminal_sides_by_location", "number_terminals", "add_strip_accessory", "move_strip_accessory", "remove_strip_accessory", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks of the strip pane that run its commands are unavailable.
@@ -269,16 +277,20 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
         // The library takes the macro once the box was read; a page that may not change (protected) keeps its box as
         // it was, the reason shown with the message, as the commit always took that part back.
         Step::SaveBox(at) => {
-            let mut next = None;
+            let (mut next, mut only_here) = (None, false);
             let step = edit_copy(session, "save_macro_box", |prj| {
                 box_page(prj, at)?;
                 let mut saved = lib.clone();
-                macro_boxes::save_to_library(prj, at.page, at.id, &mut saved)?;
-                next = Some(saved);
+                if macro_boxes::save_to_library(prj, at.page, at.id, &mut saved)? {
+                    next = Some(saved);
+                } else {
+                    only_here = true;
+                }
                 Ok(())
             });
             let Some(saved) = next else {
-                return step.map(|()| None);
+                let text = tr("Macro saved in the project only: it is pinned to General, and the macro library has another one of this name");
+                return step.map(|()| only_here.then(|| text.to_string()));
             };
             *lib = saved;
             let msg = tr("Macro saved to the library").to_string();
@@ -364,6 +376,18 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
             terminals(plugins)?;
             run_named(session, plugins, "split_terminals", json!({ "strip": strip, "ids": ids })).map(|_| None)
         }
+        Step::SetMain { strip, ids, main } => {
+            terminals(plugins)?;
+            run_named(session, plugins, "set_main_terminals", json!({ "strip": strip, "ids": ids, "main": main })).map(|_| None)
+        }
+        Step::AreaPart { strip, id, part } => {
+            terminals(plugins)?;
+            run_named(session, plugins, "set_area_part", json!({ "strip": strip, "id": id, "part": part })).map(|_| None)
+        }
+        Step::MainTerminals { strip, on } => {
+            terminals(plugins)?;
+            run_named(session, plugins, "set_strip", json!({ "strip": strip, "main_terminals": on })).map(|_| None)
+        }
         Step::SetOpen { strip, ids, open } => {
             terminals(plugins)?;
             run_named(session, plugins, "set_terminals_open", json!({ "strip": strip, "ids": ids, "open": open })).map(|_| None)
@@ -386,6 +410,10 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
             terminals(plugins)?;
             let out = run_named(session, plugins, "number_terminals", args)?;
             Ok(Some(tr_fmt!("{}: {} terminals renumbered", strip, out["numbered"].as_array().map_or(0, Vec::len))))
+        }
+        Step::NumberingScheme(args) => {
+            terminals(plugins)?;
+            run_named(session, plugins, "set_member_numbering", args).map(|_| None)
         }
         Step::DrawnJumpers { strip, kind } => {
             terminals(plugins)?;

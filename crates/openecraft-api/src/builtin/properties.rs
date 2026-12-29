@@ -301,6 +301,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|prj| rename_scheme(prj, a)),
     },
     CtxSpec {
+        name: "delete_property_scheme",
+        help: tr_const!("Deletes a placement scheme from the project; symbols placed with it keep their texts"),
+        params: &[param("name", Kind::Str, tr_const!("Name or ID of the scheme"))],
+        run: |c, a| c.edit(|prj| delete_scheme(prj, a)),
+    },
+    CtxSpec {
         name: "apply_property_scheme",
         help: tr_const!("Places the properties of a scheme at symbols; without ids it is placed again at all symbols using it"),
         params: &[param("name", Kind::Str, tr_const!("Name of the scheme")), optional("ids", Kind::Ids, tr_const!("Symbol ids"))],
@@ -338,7 +344,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_default_property_scheme",
         help: tr_const!("Makes a placement scheme the default of a symbol variant: new symbols of it get its properties (empty scheme: none)"),
-        params: &[param("symbol", Kind::Str, tr_const!("Symbol library key")), optional("scheme", Kind::Str, tr_const!("Name of the scheme"))],
+        params: &[param("symbol", Kind::Str, tr_const!("Symbol library key, for one drawn variant alone with it (user:lamp?variant=B); without its own it has that of the symbol")), optional("scheme", Kind::Str, tr_const!("Name of the scheme"))],
         run: |c, a| c.edit(|prj| set_default_scheme(prj, a)),
     },
     CtxSpec {
@@ -928,7 +934,8 @@ fn assign_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn scheme_json(prj: &Project, sc: &Scheme, used: usize) -> Value {
     let entries: Vec<Value> = sc.entries.iter().map(|e| json!({ "key": e.key, "dx": e.offset.x, "dy": e.offset.y, "size": e.size, "name": e.name, "settings": placement::settings_json(e) })).collect();
-    json!({ "id": props::scheme_id(prj, sc), "name": sc.name, "title": sc.title(), "builtin": sc.builtin, "standard": if sc.builtin { None } else { prj.resolve(props::KIND, &sc.name).map(|r| r.standard) }, "entries": entries, "used": used, "pin_labels": sc.pin_labels, "contact_image": sc.contact_image })
+    let default_of: Vec<&String> = prj.property_db.symbol_schemes.iter().filter(|(_, r)| props::scheme(prj, r).is_some_and(|x| x.name == sc.name)).map(|(symbol, _)| symbol).collect();
+    json!({ "default_of": default_of, "id": props::scheme_id(prj, sc), "name": sc.name, "title": sc.title(), "builtin": sc.builtin, "standard": if sc.builtin { None } else { prj.resolve(props::KIND, &sc.name).map(|r| r.standard) }, "entries": entries, "used": used, "pin_labels": sc.pin_labels, "contact_image": sc.contact_image })
 }
 
 fn list_unused_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
@@ -942,6 +949,16 @@ fn rename_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let used = prj.scheme_usage();
     let sc = props::scheme(prj, a.req("new_name").trim()).unwrap();
     Ok(scheme_json(prj, sc, used.get(&sc.name).copied().unwrap_or(0)))
+}
+
+fn delete_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let given = a.req("name").trim();
+    let name = props::scheme(prj, given).filter(|s| !s.builtin).map(|s| s.name.clone());
+    let name = name.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown scheme: {}", given)))?;
+    prj.refuse_shadowed(props::KIND, &name)?;
+    let symbols = prj.scheme_usage().get(&name).copied().unwrap_or(0);
+    props::remove_scheme(prj, &name);
+    Ok(json!({ "deleted": name, "symbols": symbols }))
 }
 
 fn names_of(text: &str) -> Vec<String> {
@@ -1045,8 +1062,8 @@ fn arrange_symbol_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn set_default_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbol = a.req("symbol").trim();
     let scheme = a.str("scheme").map(str::trim).unwrap_or_default();
-    props::set_default(prj, symbol, scheme)?;
-    Ok(json!({ "symbol": symbol, "scheme": scheme }))
+    let kept = props::set_default(prj, symbol, scheme)?;
+    Ok(json!({ "symbol": kept, "scheme": scheme }))
 }
 
 fn list_schemes(prj: &Project, _: &Args) -> Result<Value, String> {

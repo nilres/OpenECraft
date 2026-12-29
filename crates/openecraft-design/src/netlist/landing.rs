@@ -65,7 +65,7 @@ pub fn landings(prj: &Project, page_i: usize) -> HashMap<u64, PinRef> {
     for j in page.junctions.iter().filter(|j| j.connects()) {
         ends.entry(j.pos.key()).or_insert((j.pos, 0));
     }
-    let defs: Vec<_> = page.symbols.iter().map(|s| prj.symbol(&s.sym).filter(|d| !matches!(s.func(d), Func::Overview | Func::Graphic))).collect();
+    let defs: Vec<_> = page.symbols.iter().map(|s| prj.symbol(&s.sym).filter(|d| !s.unwired(d))).collect();
     for (s, def) in page.symbols.iter().zip(&defs) {
         let Some(def) = def else { continue };
         for i in (0..def.pins.len()).filter(|&i| def.pins[i].internal) {
@@ -97,7 +97,11 @@ pub fn landings(prj: &Project, page_i: usize) -> HashMap<u64, PinRef> {
                 }
             }
             f if f.has_tag() => {
-                for (i, &n) in nodes.iter().enumerate().filter(|(i, _)| !def.pins[*i].internal) {
+                let passages = s.passages(def);
+                for &(a, b) in &passages {
+                    g.link(nodes[a], nodes[b], 0.0);
+                }
+                for (i, &n) in nodes.iter().enumerate().filter(|(i, _)| !def.pins[*i].internal && !super::passed(&passages, *i)) {
                     g.targets.entry(n).or_default().push((si, i));
                 }
             }

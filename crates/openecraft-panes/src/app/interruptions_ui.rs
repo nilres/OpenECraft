@@ -7,6 +7,7 @@ use openecraft_core::index::Loc;
 use openecraft_core::references;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu::{self, Offered};
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
@@ -130,10 +131,15 @@ impl InterruptionsPane {
         let height = ui.spacing().interact_size.y;
         egui::ScrollArea::both().id_salt("interruptions").auto_shrink([false, false]).show_rows(ui, height, lines.len(), |ui, rows| {
             for line in &lines[rows] {
+                let menu = match *line {
+                    Line::Name(i) => row_menu::begin(ui, ("interruption name", &names[i].name)),
+                    Line::Point(i, j) => row_menu::begin(ui, ("interruption", names[i].points[j].at.sym_id)),
+                };
                 ui.horizontal(|ui| match *line {
                     Line::Name(i) => self.name_line(ui, &names[i], can_sort, &chosen, &mut asked),
                     Line::Point(i, j) => point_line(ui, &names[i], j, can_sort, &chosen, &mut asked),
                 });
+                menu.end(ui);
             }
         });
         asked
@@ -153,9 +159,9 @@ impl InterruptionsPane {
         }
         let others = n.points.iter().filter(|p| chosen.contains(&p.at.sym_id)).count() < chosen.len();
         if others && !n.name.is_empty() && icons::button(ui, Icon::Interruption, tr("Give this name to the interruption points selected on the page")).clicked() {
-            asked.steps.push(Step::InterruptionName(chosen.to_vec(), Ok(n.name.clone())));
+            asked.steps.push(Step::NamePoints(chosen.to_vec(), Ok(n.name.clone())));
         }
-        if n.by_hand && ui.add_enabled(can_sort, egui::Button::new(tr("Schematic order"))).clicked() {
+        if n.by_hand && ui.add_enabled(can_sort, egui::Button::new(tr("Schematic order"))).offered(tr("Schematic order")).clicked() {
             asked.steps.push(Step::InterruptionOrder(n.points.iter().take(1).map(|p| p.at.sym_id).collect(), true));
         }
     }
@@ -164,7 +170,7 @@ impl InterruptionsPane {
 fn point_line(ui: &mut egui::Ui, n: &Name, j: usize, can_sort: bool, chosen: &[u64], asked: &mut Asked) {
     let p = &n.points[j];
     ui.add_space(16.0);
-    if ui.link(&p.reference).on_hover_text(tr("Show")).clicked() {
+    if ui.link(&p.reference).on_hover_text(tr("Show")).offered(tr("Show")).clicked() {
         asked.jump = Some((p.at.page, p.at.sym_id));
     }
     if p.targets.is_empty() {
@@ -177,7 +183,7 @@ fn point_line(ui: &mut egui::Ui, n: &Name, j: usize, can_sort: bool, chosen: &[u
     }
     let others: Vec<u64> = chosen.iter().copied().filter(|id| *id != p.at.sym_id).collect();
     if !others.is_empty() && icons::button(ui, Icon::Copy, tr("The interruption points selected on the page take the name, the function text and the properties of this one")).clicked() {
-        asked.steps.push(Step::InterruptionName(others, Err(p.at.sym_id)));
+        asked.steps.push(Step::NamePoints(others, Err(p.at.sym_id)));
     }
     if !n.ordered {
         return;

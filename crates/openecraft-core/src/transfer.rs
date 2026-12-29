@@ -91,6 +91,9 @@ pub fn copies(kind: PageKind) -> bool {
 fn clip_for(from: &Project, page_i: usize, sel: &BTreeSet<u64>, to: &Project) -> Clip {
     let mut clip = ops::copy_with_data(from, page_i, sel);
     clip.symbol_defs.retain(|d| to.symbol(&d.key).is_none());
+    // The bars and bundles of the other project are others, also where a copy of it has points with the same ids.
+    clip.left_bar_points.clear();
+    clip.open_bundles.clear();
     clip
 }
 
@@ -136,12 +139,14 @@ fn copy_classes<'a>(from: &Project, to: &mut Project, used: impl Iterator<Item =
     }
 }
 
-/// Copies the macros with parameters of `from` placed on `page` that `to` lacks.
+/// Copies the macros with parameters of `from` placed on `page` that `to` lacks, each as the standards of `from` give
+/// it. One a standard of `to` has is that of `to`.
 fn copy_macros(from: &Project, to: &mut Project, page: &Page, copied: &mut Copied) {
     for b in &page.macro_boxes {
-        if !to.component_classes.iter().any(|m| m.name == b.name) {
-            if let Some(m) = from.component_classes.iter().find(|m| m.name == b.name) {
-                to.component_classes.push(m.clone());
+        if to.library_component_class(&b.name).is_none() {
+            // One without parameters is only kept for a configuration, which does not come along.
+            if let Some(m) = from.library_component_class(&b.name).filter(|m| m.is_class()) {
+                to.component_classes.push(m.clone().into());
                 copied.macros.push(b.name.clone());
             }
         }

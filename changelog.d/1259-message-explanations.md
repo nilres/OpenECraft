@@ -1,0 +1,1 @@
+- **Check messages explained kind by kind:** where a check finds several kinds of problems (devices, cables and wires, potentials, PLC hardware, terminal strips, structure, readability, harnesses and others), each message now has its own explanation of what it means and how to fix it, instead of one text for the whole check (#1259)

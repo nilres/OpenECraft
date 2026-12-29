@@ -74,6 +74,17 @@ fn options_keep_the_commas_of_page_lists() {
 }
 
 #[test]
+fn options_never_shorten_a_password() {
+    let password = |text: &str| split_options(text).map(|o| o.into_iter().find(|(k, _)| k == "password").unwrap().1);
+    assert_eq!(password("password=a, b=1,pages=1").as_deref(), Ok("a"));
+    assert_eq!(password("pages=1,password=a b,c").as_deref(), Ok("a b,c"));
+    assert_eq!(password("password=,pages=1").as_deref(), Ok(""));
+    for text in ["password=a,", "password=a,,b", "password= a", "password=a ,pages=1", "password= "] {
+        assert!(password(text).is_err(), "{text}");
+    }
+}
+
+#[test]
 fn pages_of_report_kinds_are_added() {
     let mut prj = demo_project();
     let pages = prj.pages.len();
@@ -81,6 +92,27 @@ fn pages_of_report_kinds_are_added() {
     assert_eq!(page["kind"], "device_list");
     assert_eq!(prj.pages.len(), pages + 1);
     assert!(run("add_page", Some(&mut prj), json!({ "kind": "bogus" }), &mut NoFiles).unwrap_err().starts_with("Unknown page type: bogus"));
+}
+
+/// Roadmap F02.3: a page takes the properties of another, what is given beside them goes first.
+#[test]
+fn a_new_page_is_like_another_page() {
+    let mut prj = Project::new_default();
+    let template = page_templates::all(&prj)[0].name.clone();
+    let mut add = |args: Value| {
+        let page = run("add_page", Some(&mut prj), args, &mut NoFiles)?;
+        Ok::<_, String>(prj.pages.iter().find(|p| p.name == page["name"].as_str().unwrap()).unwrap().clone())
+    };
+    add(json!({ "name": "5", "function": "=A1", "location": "CAB1", "description": "Pumps", "document": "EFS", "kind": "overview" })).unwrap();
+    let page = add(json!({ "like": "5", "location": "CAB2" })).unwrap();
+    assert_eq!((page.name.as_str(), page.function.as_str(), page.location.as_str(), page.description.as_str()), ("6", "A1", "CAB2", "Pumps"));
+    assert_eq!((page.kind, page.designation["document"].as_str()), (PageKind::Overview, "EFS"));
+    let page = add(json!({ "like": "5", "kind": "schematic", "description": "", "name": "9" })).unwrap();
+    assert_eq!((page.name.as_str(), page.kind, page.description.as_str()), ("9", PageKind::Schematic, ""));
+    assert_eq!(openecraft_core::error_kind::kind_of(&add(json!({ "like": "5", "name": "9" })).unwrap_err()), openecraft_core::error_kind::ErrorKind::NameConflict);
+    assert!(add(json!({ "like": "77" })).unwrap_err().contains("77"));
+    assert!(add(json!({ "title_block": "none such" })).unwrap_err().contains("none such"));
+    assert!(add(json!({ "like": "5", "template": template })).is_err());
 }
 
 #[test]
@@ -546,4 +578,17 @@ fn a_check_of_one_strip_names_its_jumpers_and_levels() {
         assert!(found.iter().any(|(m, placed)| m.contains("uses 3 levels") && *placed), "{found:?}");
         assert!(found.iter().all(|(m, _)| !m.starts_with(&format!("{other}:"))), "{found:?}");
     }
+}
+
+#[test]
+fn the_values_of_a_property_are_listed_for_the_objects_of_a_view() {
+    let mut prj = demo_project();
+    let all = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.tag" }), &mut NoFiles).unwrap();
+    let values = all["values"].as_array().unwrap().clone();
+    assert!(values.contains(&json!({ "value": "-Q1", "count": 1 })) && all["total"] == values.len(), "{all}");
+    let some = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.tag", "offset": 1, "limit": 2 }), &mut NoFiles).unwrap();
+    assert_eq!((some["values"].as_array().unwrap().as_slice(), &some["total"]), (&values[1..3], &all["total"]));
+    let unknown = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.nope" }), &mut NoFiles);
+    assert!(unknown.is_err());
+    assert!(run("list_view_values", Some(&mut prj), json!({ "view": "nope", "property": "device.tag" }), &mut NoFiles).unwrap_err().contains("nope"));
 }

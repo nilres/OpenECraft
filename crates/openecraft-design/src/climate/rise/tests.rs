@@ -207,6 +207,7 @@ fn too_much_loss_makes_devices_too_warm() {
     let t = table(&prj);
     assert_eq!(t.rows.len(), 1);
     assert!(t.rows[0][9].contains("-Q1"), "{:?}", t.rows[0]);
+    assert_eq!(t.all_tag_columns().collect::<Vec<_>>(), [9]);
 }
 
 fn check_issues(prj: &Project) -> Vec<String> {

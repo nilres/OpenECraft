@@ -8,8 +8,9 @@
 //! that is done the scene shows them as they were routed.
 
 use openecraft_core::panel::EnclosureExt;
+use super::open_ways::{from_ducts, joined, pieces, Part};
 use super::routing_ui::RouteRef;
-use super::{door_swing, door_swing_dir, PanelUi, DOOR_OPEN_ANGLE, OUTER_WALLS, wire_highlight};
+use super::{door_swing, door_swing_dir, Others, PanelUi, DOOR_OPEN_ANGLE, OUTER_WALLS, wire_highlight};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::Project;
 use openecraft_core::panel::roofs::{self, Ceiling, Lin, RoofFaceKind};
@@ -75,6 +76,8 @@ struct TubeWay {
     below: f32,
     /// Drawn as it is, not laid beside the others.
     as_is: bool,
+    /// Its stretches that are laid beside the others all the same ([`super::open_ways`]).
+    open: Vec<Vec<V3>>,
     /// Tied into bundles with the ones it runs together with (see [`Way`]).
     tied: bool,
     layer: i32,
@@ -950,6 +953,8 @@ pub(super) struct Highlight {
     pub ends: Option<(u64, u64)>,
     pub route: Option<String>,
     pub earthing: Option<(usize, lightning::Owner)>,
+    /// The other wires, cables and tubes that follow with the one selected ([`super::Tool::FollowRoute`]).
+    pub also: Vec<WayOf>,
 }
 
 impl Highlight {
@@ -965,7 +970,7 @@ impl Highlight {
             WayOf::Route(key) => self.route.as_ref() == Some(key),
             WayOf::Earthing(b, owner) => self.earthing == Some((*b, *owner)),
         };
-        match selected {
+        match selected || self.also.contains(of) {
             true => State::Selected,
             false if matches!(of, WayOf::Wire(_)) && self.wire.is_some() => State::Dimmed,
             false => State::Plain,
@@ -2011,7 +2016,7 @@ impl PanelUi {
     /// selected.
     pub(super) fn highlight_3d(&self, an: &Analysis, shown: &[(usize, SitePose)]) -> Highlight {
         let wire = self.wire_index(an).filter(|&i| shown.iter().any(|(k, _)| an.wiring[i].in_enclosure(*k)));
-        Highlight { wire, ends: wire.map(|i| an.wiring[i].items), route: self.selected_route.clone(), earthing: self.selected_earthing }
+        Highlight { wire, ends: wire.map(|i| an.wiring[i].items), route: self.selected_route.clone(), earthing: self.selected_earthing, also: self.other_followers(an) }
     }
 
     /// The wire selected in `shown` when it is drawn only while it is selected: a link of
@@ -2092,7 +2097,36 @@ impl PanelUi {
         (self.hide_pv_modules, self.see_through_pv, self.selected_object).hash(&mut h);
         unordered(self.done_items.iter()).hash(&mut h);
         unordered(self.done_wires.iter()).hash(&mut h);
+        // Which equipment stays solid is part of the scene.
+        let others = self.others_drawn();
+        others.hash(&mut h);
+        if others != Others::Solid {
+            unordered(self.selection.iter()).hash(&mut h);
+            self.highlight_3d(an, shown).ends.hash(&mut h);
+        }
         h.finish()
+    }
+
+    /// How the equipment but the current one is drawn: solid outside of the assistants.
+    fn others_drawn(&self) -> Others {
+        if self.look_only { self.others } else { Others::Solid }
+    }
+
+    /// Makes the equipment glass or leaves it out, but the items selected and those at the ends of the wire selected.
+    /// What is part of a wall (a cutout, a door) stays.
+    fn clear_others(&self, s: &mut Scene3d, ei: usize, ends: Option<(u64, u64)>) {
+        let stays = |f: &SceneFace| {
+            f.side().is_some() || f.obj().is_none() && f.item().is_none() || f.item().is_some_and(|(k, id)| k == ei && self.selection.contains(&id) || ends.is_some_and(|(a, b)| id == a || id == b))
+        };
+        match self.others_drawn() {
+            Others::Solid => {}
+            Others::SeeThrough => {
+                s.sides.push(SceneSide { normal: [0.0, 0.0, 1.0], at: [0.0; 3], inside: 0, hideable: false, decal: false, glass: true });
+                let glass = Some(s.sides.len() - 1);
+                s.faces.iter_mut().filter(|f| !stays(f)).for_each(|f| *f = f.with_side(glass));
+            }
+            Others::Hidden => s.faces.retain(stays),
+        }
     }
 
     #[allow(clippy::too_many_lines)]
@@ -2898,7 +2932,7 @@ impl PanelUi {
                     let path: Vec<V3> = path.iter().map(|q| pose.apply(*q)).collect();
                     if diameter > 0.0 {
                         let bends = vec![bend; path.len()];
-                        wire_pieces.push((wi, *i, TubeWay { points: path, bends, diameter, color, stripe, width, looks, target: RouteRef::Wire(wi), sides: WIRE_SIDES, steps: 2, rest, below, as_is: false, tied: false, layer: openecraft_core::routing3d::manual::layer(&prj.layout, &openecraft_core::routing3d::wire_key(wire)), leave: leave.map(|x| pose.turn(x)), into: [0.0; 2], ends, door }));
+                        wire_pieces.push((wi, *i, TubeWay { points: path, bends, diameter, color, stripe, width, looks, target: RouteRef::Wire(wi), sides: WIRE_SIDES, steps: 2, rest, below, as_is: false, open: Vec::new(), tied: false, layer: openecraft_core::routing3d::manual::layer(&prj.layout, &openecraft_core::routing3d::wire_key(wire)), leave: leave.map(|x| pose.turn(x)), into: [0.0; 2], ends, door }));
                         continue;
                     }
                     let points = with_door(&path, &door, delta);
@@ -2973,7 +3007,7 @@ impl PanelUi {
             let door = open_doors(prj, shown, &mut line);
             if line.diameter > 0.0 {
                 let (sides, steps) = if matches!(line.target, RouteRef::Wire(_)) { (WIRE_SIDES, 2) } else { (TUBE_SIDES, 4) };
-                pending.push(TubeWay { points: line.points, bends: line.bends, diameter: line.diameter, color: line.color, stripe: line.stripe, width: line.width, looks: line.looks, target: line.target, sides, steps, rest: line.rest, below: line.below, as_is: line.as_is, tied: line.tied, layer: line.layer, leave: line.leave, into: line.into, ends: line.ends, door });
+                pending.push(TubeWay { points: line.points, bends: line.bends, diameter: line.diameter, color: line.color, stripe: line.stripe, width: line.width, looks: line.looks, target: line.target, sides, steps, rest: line.rest, below: line.below, as_is: line.as_is, open: line.open, tied: line.tied, layer: line.layer, leave: line.leave, into: line.into, ends: line.ends, door });
                 continue;
             }
             let way = way_of(&line.target).map_or(NONE, |of| s.add_way(of, line.looks, Some(Top::Line { points: line.points.clone(), diameter: 0.0 })));
@@ -3012,15 +3046,46 @@ impl PanelUi {
         }
         // Laid by hand, a route stays where its control points are, but over the walls of the
         // cable ducts it goes through.
+        // Its stretches the automatic routing lays go among the others, where those are stacked in the duct.
+        let holds = |c: &bundles::Channel, q: V3| (0..3).all(|k| (c.inside.0[k]..=c.inside.1[k]).contains(&q[k]));
+        let within = |t: &TubeWay, c: &bundles::Channel| t.points.windows(2).any(|s| holds(c, vec3::scale(add(s[0], s[1]), 0.5)));
+        let stacked: Vec<&bundles::Channel> = channels.iter().filter(|c| c.from_floor || pending.iter().any(|t| t.layer != 0 && within(t, c))).collect();
+        let mut ways: Vec<LayoutWay> = Vec::new();
+        let mut parts: Vec<usize> = Vec::new();
+        for t in &pending {
+            let open: Vec<Vec<V3>> = t.open.iter().map(|w| from_ducts(w, &t.points, t.rest, &|q| stacked.iter().any(|c| holds(c, q)))).collect();
+            let mut pieces = if t.as_is { pieces(&t.points, &t.bends, &open) } else { vec![Part { points: t.points.clone(), bends: t.bends.clone(), held: false, ..Default::default() }] };
+            for p in pieces.iter_mut().filter(|p| p.held && t.rest != [0.0; 3]) {
+                (p.points, p.bends) = bundles::over_walls(&p.points, &p.bends, t.diameter / 2.0, &channels);
+            }
+            for k in 1..pieces.len() {
+                let (a, b) = pieces.split_at_mut(k);
+                let (Some(before), Some(next)) = (a.last_mut(), b.first_mut()) else { continue };
+                let (n, held) = (before.points.len() - 1, before.held);
+                if held {
+                    next.points[0] = before.points[n];
+                } else {
+                    before.points[n] = next.points[0];
+                }
+            }
+            let last = pieces.len() - 1;
+            parts.push(pieces.len());
+            ways.extend(pieces.into_iter().enumerate().map(|(k, p)| {
+                let ends = [k == 0, k == last];
+                LayoutWay { points: p.points, bends: p.bends, diameter: t.diameter, rest: t.rest, below: t.below, steps: t.steps, held: p.held, tied: t.tied, layer: t.layer, leave: [0, 1].map(|e| if ends[e] { t.leave[e] } else { p.leave[e] }), straight: [0, 1].map(|e| if ends[e] { t.ends[e].straight } else { 0.0 }) }
+            }));
+        }
         for t in pending.iter_mut().filter(|t| t.as_is && t.rest != [0.0; 3]) {
             (t.points, t.bends) = bundles::over_walls(&t.points, &t.bends, t.diameter / 2.0, &channels);
         }
-        let ways = pending.iter().map(|t| LayoutWay { points: t.points.clone(), bends: t.bends.clone(), diameter: t.diameter, rest: t.rest, below: t.below, steps: t.steps, held: t.as_is, tied: t.tied, layer: t.layer, leave: t.leave, straight: t.ends.each_ref().map(|e| e.straight) }).collect();
-        let laid = match lay_out(LayoutInput { ways, obstacles, channels, insides }) {
-            Ok(ways) => ways,
+        let laid: Vec<Vec<V3>> = match lay_out(LayoutInput { ways, obstacles, channels, insides }) {
+            Ok(ways) => {
+                let mut ways = ways.iter();
+                parts.iter().map(|n| joined(ways.by_ref().take(*n))).collect()
+            }
             Err(key) => {
                 s.waiting = Some(key);
-                Arc::new(pending.iter().map(|t| vec3::fillet_each(&t.points, &t.bends, t.steps)).collect())
+                pending.iter().map(|t| vec3::fillet_each(&t.points, &t.bends, t.steps)).collect()
             }
         };
         let mut laid = laid.iter();
@@ -3137,6 +3202,7 @@ impl PanelUi {
                 keep[i - 1]
             });
         }
+        self.clear_others(&mut s, ei, self.highlight_3d(an, shown).ends);
         // (Without a copy of the millions of corners of a large layout.)
         let mut pts = s.faces.iter().flat_map(|f| f.pts).chain(s.wires.iter().flat_map(|w| [w.line.a, w.line.b])).chain(s.lines.iter().flat_map(|l| [l.a, l.b])).peekable();
         s.bounds = match pts.peek() {
@@ -3146,7 +3212,8 @@ impl PanelUi {
         s.reach = reach(&s.objects, &s.faces);
         s.bvh = openecraft_core::parts::bvh::Bvh::build(&s.reach);
         s.index_picks();
-        s.instances = instancer.finish();
+        // An instance has no look of its own: without them every face is drawn as it is.
+        s.instances = if self.others_drawn() == Others::Solid { instancer.finish() } else { Default::default() };
         s
     }
 }

@@ -9,7 +9,7 @@ use crate::panel::Face;
 use crate::strips::{self, ElementKind};
 use crate::structure::marked_tag;
 use openecraft_i18n::tr_fmt;
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 pub use crate::model::marking::{Category, Column, Encoding, FileFormat, LabelFile, Scheme, Settings, WireText};
 
 mod label_file;
@@ -68,6 +68,9 @@ fn placement(prj: &Project, tag: &str) -> (String, bool) {
 pub fn markers(prj: &Project, idx: &Index, conns: &[Connection]) -> Vec<Marker> {
     let s = &prj.marking;
     let strip_tags = strips::strip_tags(prj);
+    let strip_set: BTreeSet<&str> = strip_tags.iter().map(String::as_str).collect();
+    // Their terminals are read from the pages once, not for every strip.
+    let _kept = strips::keep_strips(prj, &strip_set);
     let mut out = Vec::new();
     // Many terminals and wires have the same part.
     let mut known: HashMap<String, PartData> = HashMap::new();
@@ -77,7 +80,7 @@ pub fn markers(prj: &Project, idx: &Index, conns: &[Connection]) -> Vec<Marker> 
             out.push(Marker { category, material: material.into(), text, count, enclosure: enclosure.into(), group: group.into(), part });
         }
     };
-    for tag in idx.sorted_tags().into_iter().filter(|t| !strip_tags.contains(t)) {
+    for tag in idx.sorted_tags().into_iter().filter(|t| !strip_set.contains(t.as_str())) {
         let (enclosure, door) = placement(prj, tag);
         let material = if door { &s.door_material } else { &s.device_material };
         push(Category::Device, material, marked_tag(tag, &enclosure), 1, &enclosure, tag, crate::parts::main_part(prj, None, tag).unwrap_or_default());

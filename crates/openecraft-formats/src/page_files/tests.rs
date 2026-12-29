@@ -16,7 +16,7 @@ fn project(levels: &[&str], pages: &[(&str, &str, &str)]) -> Project {
 const PAGES: [(&str, &str, &str); 4] = [("A1", "CAB1", "1"), ("A1", "CAB2", "1"), ("A2", "", "1"), ("", "", "1")];
 
 fn named(prj: &Project, folders: bool) -> Vec<String> {
-    names(prj, &(0..prj.pages.len()).collect::<Vec<_>>(), "dxf", folders)
+    names(prj, &(0..prj.pages.len()).collect::<Vec<_>>(), "dxf", Naming { folders, pattern: "" })
 }
 
 #[test]
@@ -44,5 +44,29 @@ fn a_name_stays_inside_its_folder() {
     for name in named(&project(&["="], &pages), true) {
         assert_eq!(name.matches('/').count(), 1, "{name}");
         assert!(name.split('/').all(|part| !part.starts_with('.')), "{name}");
+    }
+}
+
+#[test]
+fn a_pattern_names_the_files_and_their_folders() {
+    let mut prj = project(&["=", "+"], &PAGES);
+    prj.info.name = "Pump".into();
+    prj.info.properties.insert("lot".into(), "7".into());
+    for (page, text) in prj.pages.iter_mut().zip(["Feed", "Drive 1/2", "", ".."]) {
+        page.description = text.into();
+    }
+    let named = |folders, pattern| names(&prj, &[0, 1, 2, 3], "pdf", Naming { folders, pattern });
+    // A slash in a value makes no folder, a folder without a value is left out.
+    assert_eq!(named(false, "{project}/{page.location}/{page.name} {page.description}"), ["Pump/CAB1/1 Feed.pdf", "Pump/CAB2/1 Drive 1_2.pdf", "Pump/1.pdf", "Pump/1 (2).pdf"]);
+    // Without a value the file has the name of the page.
+    assert_eq!(named(false, "{page.description}"), ["Feed.pdf", "Drive 1_2.pdf", "=A2_1.pdf", "1.pdf"]);
+    // Below the folders of the page tree.
+    assert_eq!(named(true, "Lot {prop:lot}/{sheet}")[..2], ["=A1/+CAB1/Lot 7/1.pdf", "=A1/+CAB2/Lot 7/2.pdf"]);
+    // Nothing leads out of the archive.
+    assert_eq!(named(false, "../{sheet}")[0], "1.pdf");
+    let run = |pattern| zip(&prj, &[0], "pdf", Naming { folders: false, pattern }, |_| Ok(Vec::new()));
+    assert!(run("{page.name} {prop:lot}").is_ok());
+    for unknown in ["{page.nam}", "{prop:page.nam}"] {
+        assert!(run(unknown).unwrap_err().contains(unknown), "{unknown}");
     }
 }

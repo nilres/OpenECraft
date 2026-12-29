@@ -59,9 +59,10 @@ derecho termina y selecciona la macro colocada en último lugar.
 **Equipos que el proyecto ya tiene**: con *Identificadores nuevos* los equipos de una macro reciben los siguientes
 identificadores libres; con *Conservar los identificadores* sus funciones se unen al equipo del mismo identificador, una
 función principal más como función auxiliar, y el equipo conserva sus artículos y datos. Los cables reciben en ambos casos
-identificadores propios. La elección está junto a *➕ Insertar* en el panel Macros, vuelve a los identificadores nuevos con otra
-macro y vale para las macros de ventana y de página en páginas de esquema; el centro de inserción siempre da
-identificadores nuevos. Comandos: `insert_macro` e `insert_library_macro` con `tags` (`new` o `keep`).
+identificadores propios. Con *Identificadores para numerar después* reciben identificadores como `-K1?`. La elección está
+junto a *➕ Insertar* en el panel Macros y vale para las macros de ventana y de página en páginas de esquema. Con otra
+macro vuelve a lo que *Identificadores de los equipos…* fija para el proyecto, que el centro de inserción también
+sigue. Comandos: `insert_macro` e `insert_library_macro` con `tags` (`new`, `keep` o `later`).
 
 **Macros 3D** de la disposición del armario: un conjunto insertado a partir de una macro
 3D la recuerda. Guardar de nuevo una macro 3D con su nombre (*Guardar como macro 3D…*) o un *Sincronizar biblioteca* que la cambia
@@ -81,6 +82,18 @@ con los valores de los marcadores de posición (`values`): se coloca en `x` / `y
 como caja de macro, o
 se convierte en una página nueva tras `page` si contiene una página entera. Sin archivo, `make_macro` devuelve una macro en JSON e
 `insert_macro` la toma, o una biblioteca, como texto.
+
+**Proyectos de macros:** un proyecto con la propiedad de proyecto **Proyecto de
+macros** contiene macros para generar. Cada caja de macro de una página de dibujo es una
+macro de ventana, cada página con la propiedad de página **Macro: nombre** una macro de
+página; las cajas de un mismo nombre son sus variantes y sus tipos de representación
+(unifilar desde una caja en una página de vista general o con `representation`).
+**Generar macros** (*Insertar › Macros*) las genera todas en la biblioteca de macros;
+el comando `generate_macros` las devuelve, la herramienta de línea de comandos
+`generate_macro_files` (`folder`) escribe un archivo de macro por macro, y
+`define_macro_box` convierte elementos de una página en una caja (`ids`, `name`,
+`variant`, `representation`). Una variante o un tipo de representación definido dos
+veces se rechaza.
 
 **Tipos de representación:** una macro puede contener elementos multifilares,
 unifilares, de distribución de montaje y de preplanificación. Colocada en una página de
@@ -159,12 +172,32 @@ que `update_macro` con `dry_run` (`differences`), que no cambia nada. La actuali
 versión nueva en el proyecto.
 El proyecto conserva también cada macro que una configuración (abajo) puede contener.
 
+**Macros de una norma**: una norma del proyecto puede contener macros de ventana y de página,
+que se encuentran por su nombre, p. ej. `motors/direct_on_line/3_kw`. La primera norma de la
+lista que tiene el nombre da la macro, tenga lo que tenga la biblioteca de macros; sin ella es
+la macro de la biblioteca y luego la copia que conserva el proyecto. El panel Macros, el centro
+de inserción, el configurador, la planificación previa y los comandos la insertan todos así, e
+`insert_macro` solo con `name` no necesita biblioteca. Tras un cambio de la lista las cajas
+figuran como cambiadas en la biblioteca, y la actualización les da la macro de la norma. Una
+caja de una macro así no se guarda de vuelta en la biblioteca. `copy_library_item` (`kind`
+`component_class`) copia en una norma una macro con parámetros que conserva el proyecto; la
+sincronización con la biblioteca maestra de la norma trae las suyas. Se copia la copia del proyecto,
+no la macro de la biblioteca de macros: si esta es más reciente, actualice primero las cajas, o
+volverán a la anterior. Una macro sin parámetros
+solo se conserva en un proyecto para una configuración (abajo); cualquier otra solo entra en
+una norma como archivo en `library/<norma>/component_class/`. Las macros que contiene una
+configuración se encuentran en el mismo orden, y la de una norma no se copia al lado.
+
 Una caja de macro colocada conserva los valores indicados, y `set_macro_values` los cambia en su
 sitio, también la variante: una toma simple pasa a ser triple con USB y conserva su designación,
 sus hilos y los textos editados a mano. Una página insertada desde una macro con
 parámetros también tiene una caja de macro. Solo se escribe lo que los valores cambian, también
 sobre un cambio hecho a mano, que la respuesta nombra. El cambio se rechaza cuando un hilo ajeno
-a la macro perdería su punto de conexión, y el mensaje nombra el hilo. La actualización funciona
+a la macro perdería su punto de conexión, y el mensaje nombra el hilo. Los valores cambian según la
+macro con la que se colocó la caja, aunque una norma tenga ya otra con ese nombre; si el proyecto ya
+no tiene esa macro, el cambio se rechaza hasta que se actualice la caja. También la actualización puede
+rechazarse, por un hilo o un elemento desactivado, y nombra el motivo: resuélvalo primero, luego
+actualice y cambie los valores. La actualización funciona
 igual cuando la macro cambia; una caja cuyos valores la macro ya no acepta, o cuyos hilos lo
 impiden, queda como está y se nombra. Una entrada que la macro da a un símbolo se cambia en la
 macro, no en el símbolo. La comprobación *Valores de macros colocadas* (`macro_values`) lista las

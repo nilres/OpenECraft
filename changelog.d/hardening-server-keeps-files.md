@@ -1,0 +1,2 @@
+- **Project server keeps what it replaces:** when a save replaces files another program changed in the data directory, the server first keeps them in `.backups/<name>/changed-<revision>/`, and the *Overview* names the place and the size. When that copy cannot be made, the save fails and nothing is replaced.
+- **A new project on the server writes over no unknown folder:** when the data directory has a folder of that name which the server does not know, creating the project is refused and the folder stays as it is.

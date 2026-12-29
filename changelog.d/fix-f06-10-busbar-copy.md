@@ -1,0 +1,1 @@
+- **Copied busbars in the schematic:** some points of a busbar copied or cut stay on it; a copy of the whole bar, and a bar from a macro, a page template or another project, gets a tag of its own where its tag is taken, so that two bars are never joined unasked.

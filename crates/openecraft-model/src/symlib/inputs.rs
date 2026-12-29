@@ -332,10 +332,13 @@ pub fn moved_fields(prim: &Prim, at: &impl Fn(usize) -> Option<usize>) -> Option
 }
 
 /// The values `values` of a placement of a symbol with `inputs`, checked: each as its input keeps
-/// it, refused for a name that is no input.
+/// it, refused for a name that is no input and for the variant that is drawn in contact images only.
 pub fn checked(inputs: &[SymbolInput], values: &Values) -> Result<Values, String> {
     if inputs.is_empty() && !values.is_empty() {
         return Err(tr("The symbol has no inputs").to_string());
+    }
+    if let Some(why) = super::variants::refused(inputs, values) {
+        return Err(why);
     }
     let input = |name: &String| inputs.iter().find(|i| i.name == *name).ok_or_else(|| tr_fmt!("{} is no input of the symbol", name));
     values.iter().map(|(name, value)| Ok((name.clone(), input(name)?.check(value)?))).collect()

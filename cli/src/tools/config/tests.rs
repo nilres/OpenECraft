@@ -73,6 +73,15 @@ fn macro_boxes_are_updated_from_a_library_file() {
     let r = run(&mut s, "update_macro_boxes", json!({ "macros": lib.to_str().unwrap(), "name": "One" })).unwrap();
     assert_eq!((r["updated"].clone(), r["pages"].clone()), (json!(1), json!([s.project().unwrap().pages[1].name])));
     assert!(s.project().unwrap().pages[1].texts.iter().any(|t| t.text == "NEW"));
+    // One only a standard of the project has is updated by its name too.
+    s.edit("", |prj| {
+        prj.standards.libraries.entry("acme".into()).or_default().component_class.push(m.clone().into());
+        prj.standards.order = vec!["acme".into()];
+    })
+    .unwrap();
+    std::fs::write(&lib, r#"{"macros": []}"#).unwrap();
+    let r = run(&mut s, "update_macro_boxes", json!({ "macros": lib.to_str().unwrap(), "name": "One" })).unwrap();
+    assert_eq!(r["updated"], json!(1));
 }
 
 #[test]

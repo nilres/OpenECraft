@@ -5,7 +5,7 @@
 
 use egui::RichText;
 use openecraft_core::symbol_inputs::{condition, Definition};
-use openecraft_core::symlib::{Hit, InputKind, SymbolInput, UserSymbol};
+use openecraft_core::symlib::{variants, Hit, InputKind, SymbolInput, UserSymbol};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 
@@ -36,7 +36,7 @@ pub fn value_field(ui: &mut egui::Ui, id: egui::Id, input: &SymbolInput, value: 
             changed = typed(ui, id, shown.unwrap_or_default(), 120.0, "").map(Some);
         } else {
             egui::ComboBox::from_id_salt(id).selected_text(shown.unwrap_or("–")).show_ui(ui, |ui| {
-                for choice in &input.values {
+                for choice in input.values.iter().filter(|v| input.name != variants::INPUT || *v != variants::CONTACT_IMAGE) {
                     if ui.selectable_label(shown == Some(choice), choice).clicked() {
                         changed = Some(Some(choice.clone()));
                     }

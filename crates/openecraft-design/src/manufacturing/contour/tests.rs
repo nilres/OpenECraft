@@ -185,3 +185,88 @@ fn wavy_outlines_of_every_kind_are_followed() {
         }
     }
 }
+
+fn milled(kind: OpKind) -> Operation {
+    Operation { seq: 1, item: 1, tool: Some(1), pos: p(500.0, 500.0), kind, tabs: Vec::new(), rework: false }
+}
+
+const FROM: [f32; 3] = [100.0, 400.0, 800.0];
+
+#[test]
+fn a_long_edge_gets_more_tabs() {
+    let count = |w: f32, h: f32| tabs(&tool_path(&milled(OpKind::MillRect { w, h }), 6.0).unwrap(), 6.0, 2.0, FROM).unwrap().len();
+    assert_eq!((count(99.0, 99.0), count(100.0, 99.0), count(400.0, 100.0), count(800.0, 50.0)), (0, 4, 6, 6));
+    // Two edges alone get two each, or the piece would tilt out of the sheet.
+    assert_eq!((count(100.0, 50.0), count(399.0, 50.0)), (4, 4));
+    // A circle has four edges, each a quarter of it.
+    let round = |d: f32| tabs(&tool_path(&milled(OpKind::MillCircle { diameter: d }), 6.0).unwrap(), 6.0, 2.0, FROM).unwrap().len();
+    assert_eq!((round(120.0), round(130.0)), (0, 4));
+    // Fewer tabs where they do not fit, and none is not silent.
+    let short = |w: f32, width: f32| tabs(&tool_path(&milled(OpKind::MillRect { w, h: w }), 6.0).unwrap(), 6.0, width, [10.0; 3]);
+    assert_eq!((short(30.0, 2.0).map(|t| t.len()), short(12.0, 2.0)), (Some(8), None));
+}
+
+/// What the tool leaves on its way: each tab as wide as it is to be, and everything between the tabs cut.
+#[test]
+fn a_tab_keeps_its_width_and_the_rest_is_cut() {
+    let free = Opening { shape: crate::production::CutoutShape::Free, points: (0..60).map(|k| f64::from(6 * k).to_radians()).map(|a| [150.0 * a.cos(), 100.0 * a.sin()]).collect(), ..opening(300.0, 200.0, 15.0, 0.0) };
+    let contour = |o: &Opening| OpKind::MillContour { shape: o.shape, w: o.w, h: o.h, angle: o.angle, radius: o.radius, path: path(o, 6.0).unwrap() };
+    let kinds = [
+        (OpKind::MillRect { w: 420.0, h: 150.0 }, 6),
+        (OpKind::MillCircle { diameter: 160.0 }, 4),
+        (contour(&opening(300.0, 150.0, 30.0, 20.0)), 4),
+        (contour(&free), 4),
+    ];
+    for (kind, n) in kinds {
+        for width in [1.5, 8.0] {
+            let path = tool_path(&milled(kind.clone()), 6.0).unwrap();
+            let tabs = tabs(&path, 6.0, width, FROM).unwrap();
+            assert_eq!(tabs.len(), n, "{}", kind.key());
+            let pieces = pieces(&path, &tabs);
+            assert_eq!(pieces.len(), n + 1);
+            let lifted: f32 = tabs.iter().map(|[a, b]| b - a).sum();
+            let cut: f32 = pieces.iter().map(|p| length(p)).sum();
+            assert!((cut + lifted - length(&path)).abs() < 0.05, "{} {cut} {lifted} {}", kind.key(), length(&path));
+            // The metal at the middle of each tab, across half its width to both sides.
+            let centres: Vec<P> = pieces.iter().flat_map(|p| hits(p, 0.05).into_iter().chain(p.last().map(|m| m.to))).collect();
+            for [a, b] in &tabs {
+                let (middle, end) = (along(&path, (a + b) / 2.0), along(&path, *b));
+                let near = centres.iter().map(|c| c.dist(middle)).fold(f32::MAX, f32::min) - 3.0;
+                assert!((near - width / 2.0).abs() < 0.1, "{}: {near} instead of {}", kind.key(), width / 2.0);
+                assert!((along(&path, *a).dist(end) - width - 6.0).abs() < 0.1);
+            }
+            // Every other point of the path is cut.
+            for k in 0..length(&path) as usize {
+                let at = k as f32;
+                if !tabs.iter().any(|[a, b]| (*a..*b).contains(&at)) {
+                    let q = along(&path, at);
+                    assert!(centres.iter().any(|c| c.dist(q) < 0.1), "{} at {at}", kind.key());
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn a_path_without_tabs_stays_one_piece() {
+    let path = path(&opening(80.0, 40.0, 30.0, 10.0), 6.0).unwrap();
+    assert_eq!(pieces(&path, &[]), [path]);
+}
+
+#[test]
+fn a_rework_cuts_the_tabs_and_nothing_else() {
+    let o = Opening { shape: Default::default(), ..opening(400.0, 300.0, 20.0, 15.0) };
+    let path = path(&o, 6.0).unwrap();
+    let tabs = tabs(&path, 6.0, 2.0, [100.0, 250.0, 500.0]).unwrap();
+    assert!(tabs.len() >= 4);
+    let (cut, rework) = (pieces(&path, &tabs), tab_pieces(&path, &tabs));
+    assert_eq!(rework.len(), tabs.len());
+    for (piece, [from, to]) in rework.iter().zip(&tabs) {
+        assert!((length(piece) - (to - from)).abs() < 1e-2);
+        // It goes in where the first cut ended and ends where that went on: the tool plunges into the open slot.
+        assert!(cut.iter().any(|c| c.last().unwrap().to.dist(piece[0].to) < 1e-2));
+        assert!(cut.iter().any(|c| c[0].to.dist(piece.last().unwrap().to) < 1e-2));
+    }
+    let all: f32 = cut.iter().chain(&rework).map(|p| length(p)).sum();
+    assert!((all - length(&path)).abs() < 0.05);
+}

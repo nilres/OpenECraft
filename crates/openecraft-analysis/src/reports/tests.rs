@@ -683,7 +683,8 @@ fn board_overview_names_the_cables_leaving_the_board() {
         page: None,
     };
     let prj = Project::default();
-    assert_eq!(electrical_reports::outgoing_cables(&prj, &[], &Default::default(), "-F1", Some(&c)), ["-W1 NYM-J 3x1.5"]);
+    let turned = openecraft_core::sizing::fed_at_even(&prj, &openecraft_core::netlist::Netlist::build(&prj, true));
+    assert_eq!(electrical_reports::outgoing_cables(&prj, &[], &turned, "-F1", Some(&c)), ["-W1 NYM-J 3x1.5"]);
 }
 
 /// The devices below the residual current device they are fed from, and what a breaker
@@ -703,7 +704,10 @@ fn board_overview_is_a_tree_with_the_texts_of_what_is_fed() {
     assert_eq!(electrical_reports::tag_ranges(&["-XD1", "-XD2", "-XD3", "-XD5", "-XD6", "-E1"]), "-XD1 – -XD3, -XD5, -XD6, -E1");
     // As a page shows it: the tags shortened, the tree only when asked for.
     let view = openecraft_core::model::report_blocks::ReportView { tree: true, tag_parts: Some(TagParts { product: true, ..TagParts::NONE }), ..Default::default() };
-    let shown = openecraft_core::report_blocks::view_table(&t, &view);
+    let mut page = Page::new(k.prj.new_id(), "R", "", PageKind::Report(ReportKind::BoardOverview.into()));
+    page.report = Some(openecraft_core::report_blocks::ReportPart { view, ..Default::default() });
+    k.prj.pages.push(page);
+    let shown = openecraft_core::report_blocks::page_table(&k.prj, &an, k.prj.pages.len() - 1).unwrap();
     let row = |tag: &str| shown.rows[t.rows.iter().position(|r| r[1] == tag).unwrap()].clone();
     assert_eq!(row("+UV1-F1")[1], "-F1");
     assert_eq!(row("+UV1-F1")[5], "-Q1", "the residual current device column is shortened too");
@@ -958,4 +962,253 @@ fn the_bom_shows_the_chosen_currency_and_never_another_price() {
     // A part the project lacks has no price in it either, and none in another currency.
     prj.parts.pop();
     assert!(rows(&prj).iter().any(|r| r[3] == "B" && r[8] == "? CHF") && rows(&prj).iter().flatten().all(|c| !c.contains("EUR")));
+}
+
+/// The bill of parts as it was before issue #2342, which went through all pages for every strip with parts.
+fn bill_before(prj: &Project, idx: &Index, scope: openecraft_core::bill::Scope) -> Vec<openecraft_core::bill::BillRow> {
+    use openecraft_core::bill::{BillRow, Scope};
+    use openecraft_core::parts;
+    let physical: BTreeSet<(&str, &str)> = prj.layout.enclosures.iter().flat_map(|e| {
+        std::iter::once((e.device_tag.as_str(), e.part.as_str())).filter(|_| !e.is_assembly() && !e.is_room() && !e.bom_excluded && !parts::excluded_from_bom(prj, &e.device_tag))
+            .chain(e.items.iter().filter(|i| i.kind != panel::ItemKind::Device && !i.bom_excluded && !parts::excluded_from_bom(prj, &i.tag)).map(|i| (i.tag.as_str(), i.part.as_str())))
+    }).filter(|(tag, part)| !tag.is_empty() && !part.is_empty()).collect();
+    let mut tags = idx.sorted_tags();
+    tags.extend(prj.devices.iter().filter(|(tag, d)| !idx.devices.contains_key(*tag) && parts::is_material_device(prj, tag, d)).map(|(tag, _)| tag));
+    tags.extend(panel::material_tags(prj));
+    tags.extend(prj.plugs.iter().filter(|(_, d)| d.definition.is_some()).filter_map(|(t, _)| prj.devices.get_key_value(t)).map(|(t, _)| t));
+    tags.sort();
+    tags.dedup();
+    tags.sort_by(|a, b| openecraft_core::model::natural_cmp(a, b));
+    if let Scope::Devices(only) = scope {
+        tags.retain(|t| only.contains(t));
+    }
+    let empty = openecraft_core::index::DeviceEntry::default();
+    let mut out = Vec::new();
+    for tag in tags {
+        let Some(data) = prj.devices.get(tag) else { continue };
+        if data.parts.is_empty() || parts::excluded_from_bom(prj, tag) {
+            continue;
+        }
+        let dev = idx.devices.get(tag).unwrap_or(&empty);
+        let terminal = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).and_then(|s| prj.symbol(&s.sym)).is_some_and(|d| d.func == Func::Terminal);
+        let strip = dev.mains.is_empty() && dev.others.iter().any(terminal);
+        let device = prj.devices.id_of(tag).unwrap_or(0);
+        for (row, part, quantity) in openecraft_core::strips::device_part_rows(prj, tag, strip, &|n| physical.contains(&(tag.as_str(), n))) {
+            let components = parts::assembly_rows(prj, &part, quantity);
+            out.push(BillRow { device, tag: tag.clone(), row, part, quantity, within: Vec::new() });
+            out.extend(components.into_iter().map(|(within, part, quantity)| BillRow { device, tag: tag.clone(), row, part, quantity, within }));
+        }
+    }
+    out
+}
+
+/// The benchmark project with the parts of the demo's strip -X1 on every strip: its copies have no device data.
+fn strips_with_parts(pages: usize) -> Project {
+    let mut prj = openecraft_core::sample::scale_project(pages);
+    let parts = prj.devices["-X1"].parts.clone();
+    assert!(!parts.is_empty(), "-X1 has parts");
+    for strip in openecraft_core::strips::strip_tags(&prj) {
+        prj.devices.entry(strip).or_default().parts = parts.clone();
+    }
+    prj.sync_device_ids();
+    prj
+}
+
+#[test]
+fn the_bill_of_parts_is_the_one_before_on_the_examples() {
+    use openecraft_core::bill::{bill_of_parts, Scope};
+    let examples = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key, (e.build)()));
+    for (name, prj) in examples.chain([("scale", strips_with_parts(40))]) {
+        let idx = Index::build(&prj);
+        assert_eq!(bill_of_parts(&prj, &idx, Scope::Project), bill_before(&prj, &idx, Scope::Project), "{name}");
+        let some: Vec<String> = idx.sorted_tags().into_iter().step_by(3).cloned().collect();
+        assert_eq!(bill_of_parts(&prj, &idx, Scope::Devices(&some)), bill_before(&prj, &idx, Scope::Devices(&some)), "{name}: some devices");
+    }
+}
+
+/// Issue #2342: every strip with parts went through all pages.
+#[test]
+fn the_bill_of_parts_goes_through_the_pages_as_often_for_many_strips_as_for_few() {
+    use openecraft_core::bill::{bill_of_parts, Scope};
+    let walks = |pages: usize| {
+        let prj = strips_with_parts(pages);
+        let idx = Index::build(&prj);
+        let before = openecraft_core::strips::walks();
+        assert!(!bill_of_parts(&prj, &idx, Scope::Project).is_empty());
+        (openecraft_core::strips::strip_tags(&prj).len(), openecraft_core::strips::walks() - before)
+    };
+    let ((few, small), (many, large)) = (walks(12), walks(48));
+    assert!(many > 2 * few, "{few} and {many} strips");
+    assert_eq!((small, large), (2, 2));
+}
+
+/// The device list as it was before issue #2342, which looked for every device without data on all pages.
+fn device_list_before(prj: &Project, idx: &Index, units: &openecraft_core::tables::ViewUnits) -> Table {
+    use openecraft_core::structure::{FURTHER_DESIGNATIONS, TYPE_DESIGNATION};
+    let has = |key: &str| prj.devices.keys().any(|tag| prj.device_own(tag, key).is_some_and(|v| !v.trim().is_empty()));
+    let (typed, further) = (has(TYPE_DESIGNATION), has(FURTHER_DESIGNATIONS));
+    let mut cols = vec![
+        (tr_const!("Device tag"), 1.2),
+        (tr_const!("Main function"), 2.0),
+        (tr_const!("Function text"), 2.0),
+        (tr_const!("Location"), 1.0),
+        (tr_const!("Aux. functions"), 1.6),
+        (tr_const!("Part number"), 1.6),
+    ];
+    let listed = || idx.sorted_tags().into_iter().filter_map(|tag| prj.devices.get(tag)).flat_map(|d| &d.parts).filter_map(|r| openecraft_core::parts::find_part(prj, None, &r.number));
+    let part_cols: Vec<_> = PART_COLUMNS.iter().filter(|c| listed().any(|p| !(c.2)(&p).trim().is_empty())).collect();
+    cols.extend(part_cols.iter().map(|c| (c.0, c.1)));
+    if typed {
+        cols.push((tr_const!("Type designation (%)"), 1.6));
+    }
+    if further {
+        cols.push((tr_const!("Further reference designations"), 2.0));
+    }
+    cols.push((tr_const!("Description"), 3.0));
+    let mut t = Table::with_widths(&cols);
+    t.device_link_columns = vec![0];
+    t.other_tag_columns = vec![0];
+    // A column per property defined for devices, a quantity in the unit asked for.
+    let props = openecraft_core::tables::property_columns(prj, openecraft_core::tables::TableKind::Devices, units);
+    for c in &props {
+        t.headers.push(c.name.clone().into());
+        t.widths.push(1.2);
+    }
+    let _kept = (!props.is_empty()).then(|| openecraft_core::properties::keep_device_symbols(prj));
+    for tag in idx.sorted_tags() {
+        let dev = &idx.devices[tag];
+        let first = dev.mains.first().or(dev.others.first()).or(dev.auxs.first()).or(dev.overviews.first()).copied();
+        let Some(loc) = first else { continue };
+        let inst = prj.pages[loc.page].symbols.iter().find(|s| s.id == loc.sym_id);
+        let (name, ftext) = inst
+            .map(|s| (openecraft_core::properties::main_function_text(prj, s, dev.mains.len(), dev.others.len()), openecraft_core::text::function_text(prj, loc.page, s).to_string()))
+            .unwrap_or_default();
+        let data = prj.devices.get(tag).cloned().unwrap_or_default();
+        // One row per part: the device's own values in the first, the tag in every row
+        // (forms leave it blank in the further rows with `blank_repeats`).
+        let refs: Vec<Option<&openecraft_core::model::PartRef>> = if data.parts.is_empty() { vec![None] } else { data.parts.iter().map(Some).collect() };
+        for (i, r) in refs.into_iter().enumerate() {
+            let part = r.and_then(|r| openecraft_core::parts::find_part(prj, None, &r.number));
+            let number = r.map(|r| if r.pieces() > 1 { format!("{}× {}", r.pieces(), r.number) } else { r.number.clone() }).unwrap_or_default();
+            let part_desc = part.as_ref().map(|p| p.description_in(&prj.languages.source).to_string()).unwrap_or_default();
+            let mut row = if i == 0 {
+                vec![tag.clone(), name.clone(), ftext.replace('\n', " "), loc_str(prj, loc.page, loc.pos), dev.auxs.len().to_string(), number]
+            } else {
+                vec![tag.clone(), String::new(), String::new(), String::new(), String::new(), number]
+            };
+            row.extend(part_cols.iter().map(|c| part.as_deref().map(|p| (c.2)(p).to_string()).unwrap_or_default()));
+            if typed {
+                row.push(if i == 0 { openecraft_core::structure::type_designation(prj, tag).unwrap_or_default() } else { String::new() });
+            }
+            if further {
+                row.push(if i == 0 { openecraft_core::structure::further_designations(prj, tag).join(", ") } else { String::new() });
+            }
+            row.push(if i == 0 && !data.description.is_empty() { data.description.clone() } else { part_desc });
+            if i == 0 {
+                let obj = openecraft_core::tables::object_of(prj, openecraft_core::tables::TableKind::Devices, tag);
+                row.extend(props.iter().map(|c| obj.as_ref().map(|o| openecraft_core::tables::property_cell(prj, o, c)).unwrap_or_default()));
+            } else {
+                row.resize(row.len() + props.len(), String::new());
+            }
+            t.push(row, Some((loc.page, loc.sym_id)));
+        }
+    }
+    t
+}
+
+/// The device list of `prj` made directly and through the queries, both compared with the one before.
+fn same_device_list(prj: &Project, name: &str) -> Table {
+    let an = crate::builtin_analysis(prj);
+    let units = openecraft_core::tables::ViewUnits::new();
+    let before = device_list_before(prj, &an.index, &units);
+    assert_eq!(device_list(prj, &an.index, &units), before, "{name}");
+    assert_eq!(*an.report(prj, ReportKind::DeviceList).expect("report"), before, "{name}: through the queries");
+    before
+}
+
+#[test]
+fn the_device_list_is_the_one_before_on_the_examples() {
+    for e in openecraft_core::sample::EXAMPLES {
+        same_device_list(&(e.build)(), e.key);
+    }
+    assert!(same_device_list(&openecraft_core::sample::scale_project(40), "scale").rows.len() > 100);
+}
+
+/// What the examples do not have together: devices without data beside property columns, a part of several devices, a part
+/// the project lacks, one of the catalog, a variant, and columns that count over the project.
+#[test]
+fn the_device_list_is_the_one_before_on_a_special_project() {
+    use openecraft_core::parts::PartRef;
+    use openecraft_core::properties::{self, Object, ObjectClass, PropDef};
+    let mut prj = demo_project();
+    let page = prj.pages.iter().position(|p| p.symbols.len() > 5).expect("a schematic page");
+    for (i, (sym, tag)) in [("coil", "-K20"), ("no", "-K20"), ("coil", "-K3"), ("no", "-K100"), ("term", "-X9"), ("coil", "-K03")].into_iter().enumerate() {
+        let id = prj.new_id();
+        prj.pages[page].symbols.push(SymbolInst { id, sym: sym.into(), tag: tag.into(), pos: openecraft_core::geom::p(30.0 + 50.0 * i as f32, 200.0), ..Default::default() });
+    }
+    prj.parts.push(Part { number: "T.BASE".into(), manufacturer: "Maker".into(), type_number: "C-9".into(), order_number: " ".into(), description: "Contactor".into(), ..Default::default() });
+    prj.parts.push(Part { number: "T.24V".into(), variant_of: "T.BASE".into(), description: "Contactor 24 V".into(), ..Default::default() });
+    let stored: BTreeSet<String> = prj.parts.iter().map(|p| p.number.clone()).collect();
+    let shipped = openecraft_core::parts::catalog().iter().find(|p| !stored.contains(&p.number)).expect("a part of the catalog alone").number.clone();
+    for (tag, numbers) in [("-K20", vec!["T.24V", "T.MISSING", "T.24V"]), ("-K3", vec!["T.24V", shipped.as_str()])] {
+        prj.devices.entry(tag.into()).or_default().parts = numbers.into_iter().map(|n| PartRef { number: n.into(), count: 2, ..Default::default() }).collect();
+    }
+    prj.sync_device_ids();
+    let t = same_device_list(&prj, "no properties");
+    let row = |t: &Table, tag: &str| t.rows.iter().filter(|r| r[0] == tag).cloned().collect::<Vec<_>>();
+    assert_eq!((row(&t, "-K20").len(), row(&t, "-K3").len(), row(&t, "-K100").len(), row(&t, "-X9").len()), (3, 2, 1, 1));
+    assert_eq!(row(&t, "-K20")[0][t.column("Manufacturer").unwrap()], "Maker");
+
+    // The columns count on over the pages, so a location depends on the pages before it.
+    let plain = row(&t, "-K100")[0][3].clone();
+    let frame = openecraft_core::frame::PlotFrame { name: "Paths".into(), column_numbering: openecraft_core::frame::ColumnNumbering::Project, ..Default::default() };
+    openecraft_core::frame::set(&mut prj, frame).unwrap();
+    prj.pages.iter_mut().for_each(|p| p.frame = "Paths".into());
+    // A schematic page before it.
+    let first = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
+    let mut copy = prj.pages[first].clone();
+    (copy.id, copy.name) = (prj.new_id(), "0".into());
+    copy.symbols.clear();
+    prj.pages.insert(0, copy);
+    let t = same_device_list(&prj, "columns over the project");
+    assert_ne!(row(&t, "-K100")[0][3], plain);
+
+    // A property of the devices: also of those without data, whose value is the default.
+    let def = PropDef { key: "user.room".into(), name: "Room".into(), class: ObjectClass::Device, default: "Hall".into(), ..Default::default() };
+    properties::define(&mut prj, def).unwrap();
+    properties::set(&mut prj, &Object::Device("-K3".into()), "user.room", "Cellar").unwrap();
+    let t = same_device_list(&prj, "a property");
+    let room = t.column("Room").unwrap();
+    assert_eq!((row(&t, "-K3")[0][room].as_str(), row(&t, "-K3")[1][room].as_str(), row(&t, "-K100")[0][room].as_str()), ("Cellar", "", "Hall"));
+}
+
+/// Issue #2342: every device without data was looked for on all pages.
+#[test]
+fn the_device_list_goes_through_the_pages_for_no_device() {
+    let prj = openecraft_core::sample::scale_project(40);
+    let idx = Index::build(&prj);
+    let units = openecraft_core::tables::ViewUnits::new();
+    let walks = |list: &dyn Fn() -> Table| {
+        let before = openecraft_core::properties::walks();
+        assert!(!list().rows.is_empty());
+        openecraft_core::properties::walks() - before
+    };
+    assert!(walks(&|| device_list_before(&prj, &idx, &units)) > 100, "the list before");
+    assert_eq!(walks(&|| device_list(&prj, &idx, &units)), 0);
+}
+
+/// A device is named once at a part it has several times, whatever stands between, and again at the next device.
+#[test]
+fn the_bill_of_materials_names_a_device_once_for_each_part() {
+    use openecraft_core::parts::PartRef;
+    let mut prj = Project::default();
+    prj.parts.extend(["T.A", "T.B"].map(|n| Part { number: n.into(), ..Default::default() }));
+    for (tag, numbers) in [("-K10", vec!["T.A"]), ("-K2", vec!["T.A", "T.B", "T.A"]), ("-K1", vec!["T.B", "T.A"])] {
+        let parts = numbers.into_iter().map(|n| PartRef { number: n.into(), count: 1, total: true, id: prj.new_id(), ..Default::default() }).collect();
+        prj.devices.entry(tag.into()).or_default().parts = parts;
+    }
+    prj.sync_device_ids();
+    let groups = bom_groups(&prj, &Index::build(&prj), &[], &[]);
+    assert_eq!((groups["T.A"].qty, groups["T.A"].used.join(" ")), (4.0, "-K1 -K2 -K10".to_string()));
+    assert_eq!((groups["T.B"].qty, groups["T.B"].used.join(" ")), (2.0, "-K1 -K2".to_string()));
 }

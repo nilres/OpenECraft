@@ -162,7 +162,7 @@ pub(super) fn start(prj: &Project, tag: &str, kind: FnKind) -> (Option<f64>, Opt
     let locked = || {
         let part = part_of(prj, tag, kind)?;
         let text = part.tech_value("Locked rotor current")?;
-        let rated = parse_current(&part.current).map(f64::from);
+        let rated = crate::protection::stated_current(&part).map(f64::from);
         match (value_with_unit(text, "A").map(f64::from), rated) {
             (Some(amps), Some(rated)) if amps > rated => Some(amps / rated),
             _ => {
@@ -203,7 +203,7 @@ pub(super) fn converter(prj: &Project, tag: &str) -> ConverterData {
     let part = part.as_deref();
     let (input, output) = part.map(|p| two_voltages(&p.voltage)).unwrap_or((None, None));
     let efficiency = part.and_then(|p| p.tech_value("Efficiency")).and_then(|v| value_with_unit(v, "%")).map(|v| f64::from(v) / 100.0).filter(|e| (0.1..=1.0).contains(e)).unwrap_or(0.9);
-    ConverterData { input, output, current: part.and_then(|p| parse_current(&p.current)).map(f64::from), efficiency }
+    ConverterData { input, output, current: part.and_then(crate::protection::stated_current).map(f64::from), efficiency }
 }
 
 pub(super) struct TransformerData {

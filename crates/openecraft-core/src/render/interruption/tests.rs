@@ -382,3 +382,183 @@ fn a_back_end_without_links_draws_the_cross_reference_without_placing_them() {
     assert!(with.linked > 0);
     assert_eq!((without.linked, without.measured.get()), (0, 0));
 }
+
+/// Collects the texts and links of a drawing and counts the letters measured for them.
+#[derive(Default)]
+struct Linked {
+    texts: Vec<(P, String)>,
+    links: Vec<(R, usize, u64)>,
+    symbol: u64,
+    letters: std::cell::Cell<usize>,
+}
+
+impl Draw for Linked {
+    fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+    fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+    fn text(&mut self, pos: P, text: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {
+        self.texts.push((pos, text.to_string()));
+    }
+    fn link(&mut self, min: P, max: P, page: usize) {
+        self.links.push((R::from_points(min, max), page, std::mem::take(&mut self.symbol)));
+    }
+    fn link_symbol(&mut self, id: u64) {
+        self.symbol = id;
+    }
+    fn measure(&self, part: &str, _: &str, size: f32) -> f32 {
+        self.letters.set(self.letters.get() + part.len());
+        crate::text::drawn_width(part, size, false)
+    }
+    fn measure_to(&self, text: &str, ends: &[usize], size: f32) -> Vec<f32> {
+        self.letters.set(self.letters.get() + text.len());
+        crate::text::drawn_widths(text, ends, size, false)
+    }
+}
+
+/// The reference to one counterpart, worked out for it alone: the plain rule the drawing follows for all at once.
+fn reference_alone(prj: &Project, from: usize, l: &Loc) -> String {
+    use crate::model::{XrefPage, XrefStructure};
+    use crate::{frame, sections, structure};
+    let designation = |page: usize| structure::page_designation(&prj.pages[page]);
+    let full = match prj.xref.structure {
+        XrefStructure::Always => true,
+        XrefStructure::Never => false,
+        XrefStructure::Different => designation(l.page) != designation(from),
+    };
+    let mut name = prj.pages[l.page].name.as_str();
+    if prj.xref.page == XrefPage::LocalInSection && sections::of_page(prj, l.page) == sections::of_page(prj, from) {
+        let local = sections::local_name(prj, l.page);
+        if prj.pages.iter().all(|p| p.name != local) {
+            name = local;
+        }
+    }
+    let place = match frame::column_at(prj, l.page, l.pos) {
+        Some(_) => frame::reference_named(prj, l.page, name, l.pos),
+        None => format!("{}{name}", prj.xref.prefix),
+    };
+    if full { designation(l.page) + &place } else { place }
+}
+
+/// Draws the cross reference of every interruption point of `prj` and compares text and links with those worked out
+/// for one counterpart after the other; the most counterparts a point had.
+fn assert_drawn_as_one_by_one(prj: &Project, what: &str) -> usize {
+    let idx = Index::build(prj);
+    let mut most = 0;
+    for (page_i, page) in prj.pages.iter().enumerate() {
+        for s in &page.symbols {
+            let Some(def) = prj.symbol(&s.sym).filter(|d| d.func == Func::Interruption) else { continue };
+            let Some((txt, _, targets)) = interruption_xref(prj, &idx, page_i, &def, s) else { continue };
+            let others = idx.interruption_targets(prj, &s.interruption_key(), s.id);
+            assert_eq!(targets.iter().map(|t| (t.1, t.2)).collect::<Vec<_>>(), others.iter().map(|l| (l.page, l.sym_id)).collect::<Vec<_>>(), "{what}");
+            for (l, (part, ..)) in others.iter().zip(&targets) {
+                let reference = reference_alone(prj, page_i, l);
+                let expected = references::fill(&references::interruption_pattern(prj, s), |name| match name {
+                    "ref" => Some(reference.clone()),
+                    "page" => Some(prj.pages[l.page].name.clone()),
+                    "column" => Some(crate::frame::column_at(prj, l.page, l.pos).unwrap_or_default()),
+                    _ => None,
+                });
+                assert_eq!(*part, if expected.is_empty() { reference } else { expected }, "{what}: page {}", page.name);
+            }
+            let mut d = Linked::default();
+            draw_xref(&mut d, prj, &idx, page_i, &def, s);
+            let place = interruption_places(&def, s).1;
+            let q = s.pos + place.offset;
+            assert_eq!(d.texts, [(q, txt.clone())], "{what}");
+            most = most.max(targets.len());
+            if targets.len() < 2 {
+                assert_eq!(d.links.len(), targets.len(), "{what}");
+                continue;
+            }
+            let width = |t: &str| crate::text::drawn_width(t, SMALL_SIZE, false);
+            let left = match place.anchor {
+                Anchor::Left => q.x,
+                Anchor::Center => q.x - width(&txt) / 2.0,
+                Anchor::Right => q.x - width(&txt),
+            };
+            let mut start = 0;
+            let expected: Vec<(R, usize, u64)> = targets
+                .iter()
+                .map(|(part, page, id)| {
+                    let x0 = left + width(&txt[..start]);
+                    start += part.len() + 1;
+                    let flat = R::from_points(p(x0, q.y - SMALL_SIZE * 0.7), p(x0 + width(part), q.y + SMALL_SIZE * 0.7));
+                    let area = turned_area(q, flat, place.angle);
+                    (R::from_points(area.min, area.max), *page, *id)
+                })
+                .collect();
+            assert_eq!(d.links, expected, "{what}: page {}", page.name);
+            // The whole text, its beginnings in one pass and its parts: not every beginning anew.
+            assert!(d.letters.get() <= 3 * txt.len(), "{what}: {} letters measured for {}", d.letters.get(), txt.len());
+        }
+    }
+    most
+}
+
+#[test]
+fn the_cross_references_of_the_examples_are_drawn_as_one_by_one() {
+    use crate::model::{InterruptionMode, XrefPage, XrefStructure};
+    let mut most = 0;
+    for example in &crate::sample::EXAMPLES {
+        let mut prj = (example.build)();
+        most = most.max(assert_drawn_as_one_by_one(&prj, example.key));
+        for mode in [InterruptionMode::All, InterruptionMode::Star, InterruptionMode::Pairs, InterruptionMode::Chain] {
+            prj.xref.interruptions = mode;
+            prj.xref.interruption_text = "{ref}".into();
+            for (structure, page) in [(XrefStructure::Different, XrefPage::LocalInSection), (XrefStructure::Always, XrefPage::Full), (XrefStructure::Never, XrefPage::LocalInSection)] {
+                (prj.xref.structure, prj.xref.page) = (structure, page);
+                assert_drawn_as_one_by_one(&prj, example.key);
+            }
+            prj.xref.interruption_text = " {page}.{column} ".into();
+            assert_drawn_as_one_by_one(&prj, example.key);
+        }
+    }
+    assert!(most > 1, "the examples have points with several counterparts");
+}
+
+/// A potential over 300 pages, two points on each: with frames of their own, page structures, sections and points
+/// outside the frame.
+#[test]
+fn a_point_with_hundreds_of_counterparts_is_drawn_as_one_by_one() {
+    use crate::model::XrefPage;
+    let mut prj = Project::default();
+    let frames = ["", "A4 landscape", "A3 landscape", "no such frame"];
+    let section = prj.new_id();
+    prj.sections.push(crate::model::Section { id: section, number: "S".into(), ..Default::default() });
+    prj.pages[0].name = "0".into();
+    for i in 1..300usize {
+        let id = prj.new_id();
+        // The second half in a section; the numbers of its last pages are names of pages outside it too.
+        let name = match i {
+            0..150 => i.to_string(),
+            150..280 => format!("S.{i}"),
+            _ => format!("S.{}", i - 280),
+        };
+        let mut page = Page::new(id, &name, "", PageKind::Schematic);
+        page.section = if i < 150 { 0 } else { section };
+        page.function = format!("C{}", i / 100);
+        page.frame = frames[i % frames.len()].into();
+        prj.pages.push(page);
+    }
+    for i in 0..300usize {
+        for k in 0..2usize {
+            let id = prj.new_id();
+            // From right to left; every 50th page has a point outside its frame.
+            let x = if i % 50 == 7 && k == 0 { 5000.0 } else { 180.0 - 70.0 * k as f32 };
+            prj.pages[i].symbols.push(SymbolInst { id, pos: p(x, 100.0), ..point((k + i % 2) as u8, false) });
+        }
+    }
+    // Every point draws hundreds of references: the points of a few pages are enough, each against all pages.
+    for i in (0..300).filter(|i| i % 75 != 0) {
+        for s in &mut prj.pages[i].symbols {
+            s.values.insert(references::DISPLAY_PROPERTY.into(), "Never".into());
+        }
+    }
+    assert_eq!(assert_drawn_as_one_by_one(&prj, "full names"), 599);
+    prj.xref.page = XrefPage::LocalInSection;
+    assert_eq!(assert_drawn_as_one_by_one(&prj, "names within the section"), 599);
+    let idx = Index::build(&prj);
+    let def = prj.symbol("intr").unwrap();
+    let (txt, ..) = interruption_xref(&prj, &idx, 225, &def, &prj.pages[225].symbols[0]).unwrap();
+    assert!(txt.contains("/200.") && txt.contains("/S.5.") && !txt.contains("/S.200."), "{txt}");
+}

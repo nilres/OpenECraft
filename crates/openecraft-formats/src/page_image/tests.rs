@@ -130,7 +130,7 @@ fn the_archive_has_a_file_per_page_named_after_it() {
         (page.function, page.location) = ("A1".into(), "CAB1".into());
     }
     let an = openecraft_analysis::builtin_analysis(&prj);
-    let files = zip::read_zip(&pictures_zip(&prj, &an, &[0, 1, 2], Style::new(Format::Png, 400, OutputMode::Colour, None, None).unwrap()).unwrap()).unwrap();
+    let files = zip::read_zip(&pictures_zip(&prj, &an, &[0, 1, 2], Style::new(Format::Png, 400, OutputMode::Colour, None, None).unwrap(), Default::default()).unwrap()).unwrap();
     assert_eq!(files.iter().map(|f| f.0.as_str()).collect::<Vec<_>>(), ["=A1+CAB1_1.png", "=A1+CAB1_a.png", "=A1+CAB1_A (2).png"]);
     for (i, (_, bytes)) in files.iter().enumerate() {
         assert_eq!(*bytes, png(&prj, &an, i, 400, OutputMode::Colour).unwrap());

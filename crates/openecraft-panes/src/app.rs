@@ -26,11 +26,13 @@ pub mod attrs;
 pub mod backstage;
 pub mod function_gen_ui;
 pub mod terminal_gen_ui;
+pub mod terminal_optimize_ui;
 pub mod cable_numbering_ui;
 pub mod cable_selection_ui;
 pub mod cablegen_ui;
 pub mod cables_pane;
 pub mod cables_ui;
+pub mod carry_over;
 pub mod connections_pane;
 pub mod cable_rename;
 pub mod replace_symbol;
@@ -69,6 +71,7 @@ pub mod pane_views;
 pub mod unplaced_pane;
 pub mod devices_pane;
 pub mod adapt_ui;
+pub mod new_page_ui;
 pub mod numbering_ui;
 pub mod properties_panel;
 pub mod ribbon_ui;
@@ -108,6 +111,7 @@ pub mod electrical_ui;
 pub mod inspection_ui;
 pub mod plc_ui;
 pub mod plugins_ui;
+pub mod export_profile_ui;
 pub mod records_ui;
 pub mod label_schemes_ui;
 pub mod machining_ui;
@@ -139,7 +143,9 @@ mod testkit;
 pub mod branches_ui;
 pub mod git_ui;
 pub mod requests_ui;
+pub mod rescue_ui;
 pub mod review_ui;
+pub mod history_ui;
 pub mod revisions_ui;
 pub mod report_blocks_ui;
 pub mod report_designer_ui;
@@ -448,6 +454,8 @@ pub enum Replace {
     Shared(String),
     /// The copy of a project of the project server (`Remote::draft`), created and opened.
     Copy,
+    /// A project read already, over the one of the number, edited since the user agreed to leave it.
+    Opened(u32),
     /// A project file of the vault.
     Vault(Box<openecraft_client::vault::FileVersion>),
     /// The window closes; with `restart` the editor starts again, updated.
@@ -527,7 +535,7 @@ pub fn open_changes(session: &mut Session, next: &Project) -> Result<(), String>
 /// Whether the user may have changed something in this frame: input came (a key, the pointer moved or is down, a file
 /// is dragged or dropped). A frame without it, a repaint, changes nothing.
 pub fn frame_may_edit(ctx: &egui::Context) -> bool {
-    ctx.input(|i| !i.events.is_empty() || i.pointer.any_down() || !i.raw.dropped_files.is_empty() || !i.raw.hovered_files.is_empty())
+    openecraft_ui::row_menu::pressing(ctx) || ctx.input(|i| !i.events.is_empty() || i.pointer.any_down() || !i.raw.dropped_files.is_empty() || !i.raw.hovered_files.is_empty())
 }
 
 /// [`frame_may_edit`] for a view drawn in `rect`: the pointer is over it or was pressed in it (also in the frame that
@@ -538,6 +546,8 @@ pub fn view_may_edit(ctx: &egui::Context, rect: egui::Rect) -> bool {
     let focused = ctx.memory(|m| m.focused()).and_then(|id| ctx.read_response(id)).is_some_and(|r| rect.intersects(r.rect));
     // Read before the view draws: the popup an entry was clicked in this frame still counts as open.
     let popup = egui::Popup::is_any_open(ctx);
+    // An entry of the menu of a row presses its button in the frame after, when the menu is closed.
+    let chosen = openecraft_ui::row_menu::pressing(ctx);
     // Where the last press began: the frame that releases the button no longer knows it.
     let pressed_at = egui::Id::unique("view_may_edit_press");
     if let Some(origin) = ctx.input(|i| i.pointer.press_origin()) {
@@ -550,7 +560,7 @@ pub fn view_may_edit(ctx: &egui::Context, rect: egui::Rect) -> bool {
         let pointer = at(i.pointer.latest_pos()) && (!i.events.is_empty() || i.pointer.any_down());
         let released = i.pointer.any_released() && at(pressed);
         let in_popup = popup && (!i.events.is_empty() || i.pointer.any_down());
-        pointer || at(i.pointer.press_origin()) || released || in_popup || (keys && focused) || !i.raw.dropped_files.is_empty() || !i.raw.hovered_files.is_empty()
+        chosen || pointer || at(i.pointer.press_origin()) || released || in_popup || (keys && focused) || !i.raw.dropped_files.is_empty() || !i.raw.hovered_files.is_empty()
     })
 }
 
@@ -638,3 +648,6 @@ pub fn drag_source<P: std::any::Any + Send + Sync>(ui: &mut egui::Ui, id: egui::
     let r = ui.dnd_drag_source(id, payload, add);
     r.inner.union(r.response.interact(egui::Sense::click()))
 }
+
+#[cfg(test)]
+mod tests;

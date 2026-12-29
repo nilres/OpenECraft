@@ -932,3 +932,190 @@ fn the_import_report_lists_what_an_eplan_export_lost_also_after_a_save() {
     // A project that was not imported has none.
     assert!((report.run)(&Project::default(), &analysis).unwrap().rows.is_empty());
 }
+
+#[test]
+fn every_message_found_has_an_explanation_of_its_kind_or_its_check() {
+    use openecraft_core::issue::Issue;
+    let p = Plugins::new(Vec::<String>::new());
+    // The kinds are templates of messages, each under one explanation of its check.
+    for c in p.checks() {
+        let mut keys: Vec<&str> = c.kinds.iter().flat_map(|(keys, _)| keys.iter().copied()).collect();
+        let all = keys.len();
+        keys.sort_unstable();
+        keys.dedup();
+        assert_eq!(keys.len(), all, "{}: a kind of message with two explanations", c.name);
+        let unknown: Vec<&str> = keys.into_iter().filter(|k| openecraft_i18n::catalog_key(k).is_none()).collect();
+        assert!(unknown.is_empty(), "{}: no message reads {unknown:?}", c.name);
+        assert!(c.kinds.iter().all(|(_, text)| text.contains("Fix: ")), "{}", c.name);
+    }
+    let examples = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.build)());
+    let projects = projects_with_a_quick_fix().into_iter().map(|(_, _, prj)| prj).chain(examples).chain([openecraft_core::model::Project::default()]);
+    let mut kinds: std::collections::BTreeMap<String, Issue> = std::collections::BTreeMap::new();
+    for prj in projects {
+        let an = openecraft_analysis::builtin_analysis(&prj);
+        for i in p.check(&prj, &an) {
+            kinds.entry(i.code()).or_insert(i);
+        }
+    }
+    assert!(kinds.len() > 20, "{}", kinds.len());
+    for (code, i) in &kinds {
+        assert!(p.explanation(i).is_some(), "{code} of {}: {}", i.check, i.message());
+    }
+    // Each kind has a quick fix or says why it has none.
+    let reasons: std::collections::BTreeMap<&str, String> = p.checks().filter_map(|c| Some((c.name.as_str(), crate::params::text(c.unfixed.as_ref()?).to_string()))).collect();
+    let silent: Vec<&str> = p.checks().map(|c| c.name.as_str()).filter(|c| !reasons.contains_key(c)).collect();
+    assert!(silent.is_empty(), "checks without a reason: {silent:?}");
+    for (code, i) in &kinds {
+        let says = p.explanation(i).unwrap().ends_with(&reasons[i.check.as_str()]);
+        assert_eq!(says, i.fix.is_none(), "{code} of {}: {}", i.check, i.message());
+    }
+    // A kind has its own text, another message of the check that of the check.
+    let general = |check: &str| p.checks().find(|c| c.name == check).and_then(|c| c.explanation.clone()).unwrap();
+    let twice = kinds.values().find(|i| i.check == "devices" && i.message().contains("main function placed")).unwrap();
+    assert!(!p.explanation(twice).unwrap().starts_with(general("devices").as_ref()));
+    let plain = Issue { text: openecraft_core::issue::IssueText::Plain("Anything".into()), ..twice.clone() };
+    assert!(p.explanation(&plain).unwrap().starts_with(general("devices").as_ref()));
+}
+
+/// Projects with a message each quick fix of the built-in checks removes: what the case is, the check and the project.
+fn projects_with_a_quick_fix() -> Vec<(&'static str, &'static str, openecraft_core::model::Project)> {
+    use openecraft_core::geom::p;
+    use openecraft_core::model::{Junction, JunctionKind, PageKind, PartRef, Project, SymbolInst, Wire};
+    use openecraft_core::parts::Part;
+    use openecraft_core::properties::{define, set_project_default, ObjectClass, PropDef};
+    use openecraft_core::references::DIRECTION_PROPERTY;
+    let mut out = Vec::new();
+    let mut add = |what, check, change: &dyn Fn(&mut Project)| {
+        let mut prj = demo_project();
+        change(&mut prj);
+        prj.normalize();
+        out.push((what, check, prj));
+    };
+    let drawing = |prj: &Project| prj.pages.iter().position(|pg| pg.kind == PageKind::Schematic && !pg.locked && prj.analysed(pg)).expect("a schematic page");
+    let part = |number: &str| Part { number: number.into(), ..Default::default() };
+    add("a main function drawn twice", "devices", &|prj| {
+        let pi = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == "-F1")).unwrap();
+        let first = prj.pages[pi].symbols.iter().find(|s| s.tag == "-F1").unwrap().clone();
+        let second = SymbolInst { id: prj.new_id(), pos: p(360.0, 200.0), ..first };
+        prj.pages[pi].symbols.push(second);
+    });
+    add("two joined wires that reach nothing, with the corner between them", "open_wire_ends", &|prj| {
+        let pi = drawing(prj);
+        let ids = [prj.new_id(), prj.new_id(), prj.new_id()];
+        prj.pages[pi].wires.push(Wire { id: ids[0], a: p(300.0, 200.0), b: p(320.0, 200.0), ..Default::default() });
+        prj.pages[pi].wires.push(Wire { id: ids[1], a: p(320.0, 200.0), b: p(320.0, 220.0), ..Default::default() });
+        prj.pages[pi].junctions.push(Junction { id: ids[2], pos: p(320.0, 200.0), kind: JunctionKind::Corner, ..Default::default() });
+    });
+    add("a definition point on no line", "orphan_definition_point", &|prj| {
+        let pi = drawing(prj);
+        let id = prj.new_id();
+        prj.pages[pi].conn_defs.push(openecraft_core::model::ConnDef { id, pos: p(300.0, 200.0), color: "BU".into(), ..Default::default() });
+    });
+    add("a property arrangement nothing uses", "property_arrangements", &|prj| {
+        openecraft_core::props::define_scheme(prj, openecraft_core::props::Scheme { name: "Unused".into(), ..Default::default() }).unwrap();
+    });
+    for (what, direction) in [("the first interruption point set to incoming", "Incoming"), ("the last interruption point set to outgoing", "Outgoing")] {
+        add(what, "interruption_directions", &|prj| {
+            prj.xref.interruptions = openecraft_core::model::InterruptionMode::Chain;
+            let mut at: Vec<(usize, usize)> = Vec::new();
+            for (pi, pg) in prj.pages.iter().enumerate() {
+                at.extend(pg.symbols.iter().enumerate().filter(|(_, s)| s.sym == "intr").map(|(si, _)| (pi, si)));
+            }
+            // The points of a name on two pages or more.
+            let label = |at: &(usize, usize)| prj.pages[at.0].symbols[at.1].label.clone();
+            let name = at.iter().map(label).find(|n| at.iter().filter(|a| label(a) == *n).map(|a| a.0).collect::<std::collections::BTreeSet<_>>().len() > 1).expect("a name on two pages");
+            at.retain(|a| label(a) == name);
+            // One point on its first and one on its last page, both of the same direction.
+            for (n, &(pi, si)) in at.iter().enumerate() {
+                let s = &mut prj.pages[pi].symbols[si];
+                if n == 0 || n == at.len() - 1 {
+                    s.values.insert(DIRECTION_PROPERTY.into(), direction.into());
+                } else {
+                    s.label = format!("ZZ{n}");
+                }
+            }
+        });
+    }
+    add("two pages of one name", "page_numbers", &|prj| {
+        prj.pages[2].name = prj.pages[1].name.clone();
+    });
+    add("a part number in another case", "part_number_case", &|prj| {
+        prj.parts.extend([part("ZZ.K1"), part("zz.k1")]);
+        let id = prj.new_id();
+        prj.devices.entry("-ZZ-K1".into()).or_default().parts.push(PartRef { number: "ZZ.K1".into(), id, ..Default::default() });
+    });
+    add("a part without its required accessory", "required_accessories", &|prj| {
+        prj.parts.push(Part { required_accessories: vec!["ZZ.AUX".into()], ..part("ZZ.K") });
+        prj.parts.push(Part { accessory: true, fits: vec!["ZZ.K".into()], ..part("ZZ.AUX") });
+        let id = prj.new_id();
+        prj.devices.entry("-ZZ-K1".into()).or_default().parts.push(PartRef { number: "ZZ.K".into(), id, ..Default::default() });
+    });
+    add("a wiring mark without its wire", "wiring_marks", &|prj| {
+        prj.wiring_marks.push(openecraft_core::model::wiring::WiringMark { from: "-ZZ1:1".into(), to: "-ZZ2:1".into(), ..Default::default() });
+    });
+    add("a mounting mark without its item", "mounting_marks", &|prj| {
+        prj.mounting_marks.push(openecraft_core::mounting::MountingMark { item: 999_999, mark: openecraft_core::model::wiring::Mark::Done, note: String::new(), x: 0.0, y: 0.0, part: String::new() });
+    });
+    add("a value at a level no longer allowed", "values_at_disallowed_levels", &|prj| {
+        let d = PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Device, ..Default::default() };
+        define(prj, d.clone()).unwrap();
+        set_project_default(prj, "user.zone", "P").unwrap();
+        define(prj, PropDef { override_levels: vec!["object".into()], ..d }).unwrap();
+    });
+    out
+}
+
+/// Roadmap 6.10: every quick fix of the built-in checks removes its message in one step, and undo brings it back.
+#[test]
+fn every_quick_fix_removes_its_message_and_one_undo_brings_it_back() {
+    use openecraft_core::engine::Origin as EngineOrigin;
+    let p = Plugins::new(Vec::<String>::new());
+    let mut commands = std::collections::BTreeSet::new();
+    for (what, check, prj) in projects_with_a_quick_fix() {
+        let run = |prj: &openecraft_core::model::Project| -> Vec<openecraft_core::issue::Issue> { p.check(prj, &Analysis::build(prj)).into_iter().filter(|i| i.check == check).collect() };
+        let before = run(&prj);
+        let (issue, fix) = before.iter().find_map(|i| i.fix.as_ref().map(|f| (i, f))).unwrap_or_else(|| panic!("{what}: no quick fix in {:?}", before.iter().map(|i| i.message()).collect::<Vec<_>>()));
+        let command = p.command(&fix.command).unwrap_or_else(|| panic!("{what}: no command {}", fix.command));
+        let (mut work, mut h) = (prj.clone(), openecraft_core::history::History::new(&prj));
+        p.run_txn(command, &mut h, &mut work, EngineOrigin::Editor, true, fix.args.as_object().unwrap()).unwrap_or_else(|e| panic!("{what}: {e}"));
+        assert_eq!(h.log().entries().len(), 1, "{what}: one step");
+        let after = run(&work);
+        assert!(after.iter().all(|i| i.finding_key() != issue.finding_key()), "{what}: {} is still there", issue.message());
+        assert!(after.len() < before.len(), "{what}: another message came in its place: {:?}", after.iter().map(|i| i.message()).collect::<Vec<_>>());
+        h.undo(&mut work);
+        assert!(work == prj, "{what}: undo");
+        assert_eq!(run(&work), before, "{what}: undo brings the message back");
+        commands.insert(fix.command.clone());
+    }
+    // The commands the sources of the checks name in a quick fix.
+    let source = include_str!("../../../openecraft-analysis/src/checks.rs");
+    let named: std::collections::BTreeSet<String> = source.match_indices("\", json!(").filter_map(|(at, _)| source[..at].rsplit('"').next()).map(String::from).collect();
+    assert!(named.len() > 5 && named.is_subset(&commands), "quick fixes no case runs: {:?}", named.difference(&commands).collect::<Vec<_>>());
+}
+
+/// A message whose repair would lose something of the user or cannot be made gets no quick fix.
+#[test]
+fn a_repair_that_is_the_users_choice_is_no_quick_fix() {
+    use openecraft_core::geom::p;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let fixes = |prj: &openecraft_core::model::Project, check: &str| -> Vec<bool> { plugins.check(prj, &Analysis::build(prj)).into_iter().filter(|i| i.check == check).map(|i| i.fix.is_some()).collect() };
+    let case = |check: &str| projects_with_a_quick_fix().into_iter().find(|c| c.1 == check).unwrap().2;
+    // A line with a connection definition point keeps the data of the user.
+    let mut prj = case("open_wire_ends");
+    let pi = prj.pages.iter().position(|pg| pg.wires.iter().any(|w| w.a == p(300.0, 200.0))).unwrap();
+    let id = prj.new_id();
+    prj.pages[pi].conn_defs.push(openecraft_core::model::ConnDef { id, pos: p(310.0, 200.0), color: "BU".into(), ..Default::default() });
+    assert_eq!(fixes(&prj, "open_wire_ends"), [false, false]);
+    // A released page.
+    let mut prj = case("open_wire_ends");
+    prj.pages[pi].locked = true;
+    assert_eq!(fixes(&prj, "open_wire_ends"), [false, false]);
+    let mut prj = case("page_numbers");
+    prj.pages[2].locked = true;
+    assert_eq!(fixes(&prj, "page_numbers"), [false]);
+    // Devices have both spellings of the part number.
+    let mut prj = case("part_number_case");
+    let id = prj.new_id();
+    prj.devices.entry("-ZZ-K2".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "zz.k1".into(), id, ..Default::default() });
+    assert_eq!(fixes(&prj, "part_number_case"), [false]);
+}

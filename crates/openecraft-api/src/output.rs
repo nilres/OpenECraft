@@ -14,10 +14,12 @@ use openecraft_core::fsys::FileSystem;
 use openecraft_core::issue::Severity;
 use openecraft_core::model::{Page, PageKind, Project, ReportKind};
 use openecraft_core::netlist::Netlist;
+use openecraft_core::new_page::NewPage;
 use openecraft_core::{frame, interchange, ops, page_templates, sections, structure, tables, working_sections};
 use openecraft_core::translation;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Map, Value};
+use std::collections::HashMap;
 
 /// Where the tools write files.
 pub trait Files {
@@ -126,6 +128,19 @@ pub static TOOLS: &[Tool] = &[
         run: run_view,
     },
     Tool {
+        name: "list_view_values",
+        help: tr_const!("Lists the values a property has at the objects of a view, whatever its filter, each with the number of objects: what a line of set_view_filter can ask for"),
+        params: &[
+            param("view", Kind::Str, tr_const!("View name as shown by list_views")),
+            param("property", Kind::Str, tr_const!("The property as in a line of the filter, e.g. device.location")),
+            optional("offset", Kind::Int, tr_const!("Number of values to skip (default 0)")),
+            optional("limit", Kind::Int, tr_const!("Most values to show (default 200)")),
+        ],
+        needs_project: true,
+        effect: Effect::Read,
+        run: list_view_values,
+    },
+    Tool {
         name: "report",
         help: tr_const!("Generates a report as table"),
         params: &[
@@ -193,6 +208,14 @@ pub static TOOLS: &[Tool] = &[
             optional("description", Kind::Str, tr_const!("Description")),
             optional("section", Kind::Str, tr_const!("Section of the page (list_sections; default: that of the page before)")),
             optional("document", Kind::Str, tr_const!("Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none")),
+            optional("like", Kind::Str, tr_const!("A page whose properties the new one takes: type, description, section, structure, document kind, plot frame, title block, scale and further properties, not its content; what is given beside it goes first")),
+            optional("assignment", Kind::Str, tr_const!("Functional assignment aspect (==) of the page")),
+            optional("function", Kind::Str, tr_const!("Function aspect (=) of the page")),
+            optional("installation", Kind::Str, tr_const!("Installation site aspect (++) of the page")),
+            optional("location", Kind::Str, tr_const!("Location aspect (+) of the page")),
+            optional("other", Kind::Str, tr_const!("Other aspect (#) of the page")),
+            optional("product", Kind::Str, tr_const!("Higher-level product aspect (-) of the page")),
+            optional("title_block", Kind::Str, tr_const!("Title block (list_title_blocks); empty = the project default")),
         ],
         needs_project: true,
         effect: Effect::Change,
@@ -725,14 +748,52 @@ fn list_views(plugins: &Plugins, prj: Option<&mut Project>, _: &Args, _: &mut dy
     Ok(Value::Array(plugins.views_of(prj).iter().map(view).collect()))
 }
 
+/// The parameters `offset` and `limit` of a list.
+fn part_of(a: &Args) -> Result<(usize, usize), String> {
+    match (usize::try_from(a.int("offset").unwrap_or(0)), usize::try_from(a.int("limit").unwrap_or(200))) {
+        (Ok(offset), Ok(limit @ 1..)) => Ok((offset, limit)),
+        _ => Err(tr("limit must be at least 1 and offset at least 0").to_string()),
+    }
+}
+
+fn known_view(plugins: &Plugins, prj: &Project, name: &str) -> Result<ViewDef, String> {
+    plugins.view_of(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown view: {}", name)))
+}
+
+/// The analysis a view reads, with the messages of the checks for a view of them.
+fn analysis_of(plugins: &Plugins, prj: &Project, def: &ViewDef) -> Option<Analysis> {
+    openecraft_view::needs_analysis(def).then(|| {
+        let mut an = Analysis::build(prj);
+        if def.root == ReportRoot::Issue {
+            // As the editor lists them: by severity.
+            an.issues = plugins.check(prj, &an);
+            an.issues.sort_by_key(|i| i.severity);
+        }
+        an
+    })
+}
+
+/// The titles of the checks by their names.
+fn check_titles(plugins: &Plugins) -> HashMap<String, String> {
+    plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect()
+}
+
+fn list_view_values(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
+    let prj = &*need(prj)?;
+    let (offset, limit) = part_of(a)?;
+    let def = known_view(plugins, prj, a.req("view").trim())?;
+    let an = analysis_of(plugins, prj, &def);
+    let found = openecraft_view::values(prj, &openecraft_core::index::Index::build(prj), an.as_ref(), &check_titles(plugins), &def, a.req("property"))?;
+    let values: Vec<Value> = found.iter().skip(offset).take(limit).map(|(value, count)| json!({ "value": value, "count": count })).collect();
+    Ok(json!({ "values": values, "total": found.len() }))
+}
+
 fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
     let prj = &*need(prj)?;
-    let (Ok(offset), Ok(limit @ 1..)) = (usize::try_from(a.int("offset").unwrap_or(0)), usize::try_from(a.int("limit").unwrap_or(200))) else {
-        return Err(tr("limit must be at least 1 and offset at least 0").to_string());
-    };
+    let (offset, limit) = part_of(a)?;
     let given = |name: &str| a.str(name).map(str::trim).filter(|v| !v.is_empty());
     let def = match (given("view"), given("definition")) {
-        (Some(name), None) => plugins.view_of(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown view: {}", name)))?,
+        (Some(name), None) => known_view(plugins, prj, name)?,
         (None, Some(json)) => crate::builtin::views::definition(json)?,
         _ => return Err(tr("Give either view or definition").to_string()),
     };
@@ -743,16 +804,8 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         params.inputs.insert(name.clone(), typed.to_string());
     }
     let idx = openecraft_core::index::Index::build(prj);
-    let an = openecraft_view::needs_analysis(&def).then(|| {
-        let mut an = Analysis::build(prj);
-        if def.root == ReportRoot::Issue {
-            // As the editor lists them: by severity.
-            an.issues = plugins.check(prj, &an);
-            an.issues.sort_by_key(|i| i.severity);
-        }
-        an
-    });
-    let checks = plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
+    let an = analysis_of(plugins, prj, &def);
+    let checks = check_titles(plugins);
     let found = openecraft_view::rows_with(prj, &idx, an.as_ref(), &checks, None, &def)?;
     let root = openecraft_view::tree(prj, &def, &found, &params)?;
     let path: Vec<String> = a.value("group").and_then(Value::as_array).into_iter().flatten().map(|k| k.as_str().map_or_else(|| k.to_string(), str::to_string)).collect();
@@ -891,10 +944,18 @@ fn list_exports(plugins: &Plugins, _: Option<&mut Project>, _: &Args, _: &mut dy
 }
 
 /// `name=value` pairs separated by commas; a part without `=` continues the value
-/// before it, so page lists keep their commas (`pages=1-3, 5`).
+/// before it, so page lists keep their commas (`pages=1-3, 5`). Refuses a `password` it would
+/// change: nobody could open the file with the one typed.
 pub fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
     let mut out: Vec<(String, String)> = Vec::new();
-    for part in text.split(',').filter(|p| !p.trim().is_empty()) {
+    let shortened = || tr("A password in the options cannot begin or end with a space or have a comma at its end or two in a row").to_string();
+    for part in text.split(',') {
+        if part.trim().is_empty() {
+            if out.last().is_some_and(|(k, v)| k == "password" && !v.is_empty()) {
+                return Err(shortened());
+            }
+            continue;
+        }
         let pair = part.split_once('=').filter(|(k, _)| !k.trim().is_empty() && !k.trim().contains(char::is_whitespace));
         match (pair, out.last_mut()) {
             (Some((k, v)), _) => out.push((k.trim().to_string(), v.to_string())),
@@ -904,6 +965,9 @@ pub fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
             }
             (None, None) => return Err(tr_fmt!("Option {} needs the form name=value", part.trim())),
         }
+    }
+    if out.iter().any(|(k, v)| k == "password" && v.trim() != v) {
+        return Err(shortened());
     }
     Ok(out.into_iter().map(|(k, v)| (k, v.trim().to_string())).collect())
 }
@@ -934,16 +998,23 @@ pub fn preview_page(plugins: &Plugins, prj: &Project, page: usize, a: &Args) -> 
 fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
     let out = export_content(plugins, files.file_system(), need(prj)?, a, a.str("path"))?;
     let changed = serde_json::to_value(&out.changed).unwrap_or_default();
+    let left_out = out.left_out.clone();
+    let told = |mut answer: Value| {
+        if !left_out.is_empty() {
+            answer["left_out"] = json!(left_out);
+        }
+        answer
+    };
     match a.str("path") {
         Some(path) => {
             let content = out.into_bytes();
             files.write(path, &content)?;
-            Ok(json!({ "path": path, "bytes": content.len(), "changed": changed }))
+            Ok(told(json!({ "path": path, "bytes": content.len(), "changed": changed })))
         }
-        None if out.changed.is_empty() => out.text().map(Value::String).ok_or_else(|| tr("This format needs an output file (path)").to_string()),
+        None if out.changed.is_empty() && out.left_out.is_empty() => out.text().map(Value::String).ok_or_else(|| tr("This format needs an output file (path)").to_string()),
         None => {
             let content = out.text().ok_or_else(|| tr("This format needs an output file (path)").to_string())?;
-            Ok(json!({ "content": content, "changed": changed }))
+            Ok(told(json!({ "content": content, "changed": changed })))
         }
     }
 }
@@ -1026,6 +1097,11 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         Some(name) => Some(page_templates::find(prj, name).ok_or_else(|| tr_fmt!("No page template named {}", name))?),
         None => None,
     };
+    let mut like = match a.str("like") {
+        Some(_) if template.is_some() => return Err(tr("A new page is like another page or from a template, not both").into()),
+        Some(name) => Some(NewPage::like(prj, page_index(prj, name)?)),
+        None => None,
+    };
     let kind = match (a.str("kind").map(|k| k.trim().to_ascii_lowercase()), &template) {
         (Some(k), _) => match k.as_str() {
             "schematic" => PageKind::Schematic,
@@ -1041,11 +1117,17 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
             _ => PageKind::Report(report.unwrap_or(ReportKind::DeviceList.into())),
         },
         (None, Some(t)) => t.kind,
-        (None, None) => PageKind::Schematic,
+        (None, None) => like.as_ref().map_or(PageKind::Schematic, |l| l.kind),
     };
     if let Some(f) = a.str("frame") {
         if !frame::names(prj).iter().any(|n| n == f) {
             return Err(tr_fmt!("No plot frame named {}", f));
+        }
+    }
+    let title_block = a.str("title_block").map(str::trim);
+    if let Some(t) = title_block.filter(|t| !t.is_empty()) {
+        if !openecraft_core::forms::names(prj).iter().any(|n| n == t) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No title block named {}", t)));
         }
     }
     let at = match a.str("after") {
@@ -1059,11 +1141,22 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
             codes.push((kind, structure::check_code(kind, v)?));
         }
     }
+    let mut aspects = Vec::new();
+    for asp in structure::Aspect::ALL {
+        if let Some(v) = a.str(asp.key()) {
+            aspects.push((asp, structure::check_identifier_in(&prj.structures.notation, asp, v)?));
+        }
+    }
     let name = match a.str("name") {
         Some(name) => {
-            let mut like = Page::default();
-            like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
-            Some(structure::page_name::check(prj, None, name, &prj.page_designation(&like))?)
+            let mut sample = Page::default();
+            let mut dt = like.as_ref().map(|l| &l.structure).or(template.as_ref().map(|t| &t.structure)).cloned().unwrap_or_default();
+            aspects.iter().for_each(|(asp, id)| dt.get_mut(*asp).clone_from(id));
+            dt.apply_to(&mut sample);
+            sample.designation = like.as_ref().map(|l| l.codes.clone()).unwrap_or_default();
+            sample.designation.extend(codes.iter().map(|(k, c)| (k.key.to_string(), c.clone())));
+            sample.designation.retain(|_, c| !c.is_empty());
+            Some(structure::page_name::check(prj, None, name, &prj.page_designation(&sample))?)
         }
         None => None,
     };
@@ -1072,15 +1165,26 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
             t.kind = kind;
             page_templates::insert(prj, &t, at)
         }
-        None => ops::add_page(prj, kind, at),
+        None => match &mut like {
+            Some(like) => {
+                like.kind = kind;
+                like.create(prj, at)?
+            }
+            None => ops::add_page(prj, kind, at),
+        },
     };
     if let Some(section) = section {
         i = sections::place_new_page(prj, i, section);
     }
+    if !aspects.is_empty() {
+        let mut dt = structure::Dt::of_page(&prj.pages[i]);
+        aspects.iter().for_each(|(asp, id)| dt.get_mut(*asp).clone_from(id));
+        dt.apply_to(&mut prj.pages[i]);
+    }
     for (kind, code) in &codes {
         structure::set_page_aspect(prj, i, kind, code);
     }
-    if !codes.is_empty() && prj.structures.page_numbers == structure::PageNumbers::PerDesignation {
+    if !(codes.is_empty() && aspects.is_empty()) && prj.structures.page_numbers == structure::PageNumbers::PerDesignation {
         prj.give_page_number(i, sections::next_name_like(prj, i));
     }
     if let Some(name) = name {
@@ -1089,6 +1193,9 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
     let pg = &mut prj.pages[i];
     if let Some(f) = a.str("frame") {
         pg.frame = f.into();
+    }
+    if let Some(t) = title_block {
+        pg.title_block = t.into();
     }
     if let Some(d) = a.str("description") {
         pg.description = d.into();

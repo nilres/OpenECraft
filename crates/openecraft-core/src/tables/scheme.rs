@@ -7,6 +7,8 @@ use crate::model::integration::ExportProfile;
 use crate::model::Project;
 use crate::netlist::Netlist;
 use crate::params::Args;
+use crate::properties::{self, Object};
+use crate::tag_form::{self, Part};
 use crate::translation;
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::HashMap;
@@ -133,6 +135,102 @@ pub fn is_scheme(p: &ExportProfile) -> bool {
 /// The schemes of the table `kind` among the export profiles of the project.
 pub fn schemes(prj: &Project, kind: TableKind) -> Vec<&ExportProfile> {
     crate::interchange::profiles(prj).into_iter().filter(|p| is_scheme(p) && p.options.get("table").is_some_and(|t| TableKind::from_key(t) == Some(kind))).collect()
+}
+
+/// The `table` of the schemes of the table of objects (roadmap F11.3): its columns are property keys and parts of the
+/// tag ([`Part::column`]), its rows are chosen by the user.
+pub const OBJECTS: &str = "objects";
+
+fn is_of_objects(table: Option<&str>) -> bool {
+    table.is_some_and(|t| t.trim().eq_ignore_ascii_case(OBJECTS))
+}
+
+/// The keys of the columns of such a scheme, each with its own heading (empty: its title).
+fn read_object_columns(prj: &Project, columns: &str) -> Result<Vec<(String, String)>, String> {
+    let mut out: Vec<(String, String)> = Vec::new();
+    for entry in names(columns) {
+        let (key, heading) = entry.split_once('=').map_or((entry, ""), |(k, h)| (k.trim(), h.trim()));
+        if Part::of_column(key).is_none() && properties::valid_key(prj, key).is_none() {
+            return Err(tr_fmt!("Unknown column: {}", key));
+        }
+        if out.iter().any(|c| c.0 == key) {
+            return Err(tr_fmt!("The scheme has the column {} twice", key));
+        }
+        out.push((key.to_string(), heading.to_string()));
+    }
+    if out.is_empty() {
+        return Err(tr("The scheme needs a column").to_string());
+    }
+    Ok(out)
+}
+
+/// The schemes of the table of objects among the export profiles of the project.
+pub fn object_schemes(prj: &Project) -> Vec<&ExportProfile> {
+    crate::interchange::profiles(prj).into_iter().filter(|p| is_scheme(p) && is_of_objects(p.options.get("table").map(String::as_str))).collect()
+}
+
+/// The columns of a scheme of the table of objects.
+pub fn object_columns(prj: &Project, p: &ExportProfile) -> Result<Vec<(String, String)>, String> {
+    read_object_columns(prj, p.options.get("columns").map(String::as_str).unwrap_or_default())
+}
+
+/// The export profile that keeps `columns` (key and heading) of the table of objects as the scheme `name`; what else a
+/// scheme of this name states stays.
+pub fn object_profile(prj: &Project, name: &str, columns: &[(String, String)]) -> Result<ExportProfile, String> {
+    let name = name.trim();
+    if name.is_empty() {
+        return Err(tr("An export profile needs a name").to_string());
+    }
+    let old = crate::interchange::profile(prj, name).ok();
+    if old.is_some_and(|p| !object_schemes(prj).iter().any(|s| s.name == p.name)) {
+        return Err(tr_fmt!("The export profile {} is no scheme of this table", name));
+    }
+    if let Some((_, h)) = columns.iter().find(|c| c.1.contains(';')) {
+        return Err(tr_fmt!("A heading cannot contain {}: {}", ";", h));
+    }
+    let entry = |(key, heading): &(String, String)| if heading.trim().is_empty() { key.clone() } else { format!("{key}={}", heading.trim()) };
+    let list = columns.iter().map(entry).collect::<Vec<_>>().join(";");
+    read_object_columns(prj, &list)?;
+    let mut p = old.cloned().unwrap_or_else(|| ExportProfile { name: name.to_string(), exporter: XLSX.into(), ..Default::default() });
+    p.options.insert("table".into(), OBJECTS.into());
+    p.options.insert("columns".into(), list);
+    Ok(p)
+}
+
+/// The title of a column of the table of objects without a heading of its own.
+pub fn object_title(prj: &Project, key: &str) -> String {
+    match Part::of_column(key) {
+        Some(part) => tr_fmt!("Tag: {}", part.title()),
+        None => properties::valid_key(prj, key).map_or_else(|| key.to_string(), |d| d.title_of(key)),
+    }
+}
+
+/// The table of objects as rows of cells: every device, cable and placed function that has one of the columns.
+fn export_objects(prj: &Project, columns: &[(String, String)]) -> Vec<Vec<String>> {
+    let cables = prj.cables.iter().map(|c| (format!("cable:{}", c.tag), Object::Cable(c.tag.clone())));
+    let functions = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| !s.tag.is_empty() && !s.is_placement() && !s.is_cable_symbol());
+    let functions: Vec<&crate::model::SymbolInst> = functions.collect();
+    let tags: std::collections::BTreeSet<&String> = prj.devices.keys().chain(functions.iter().map(|s| &s.tag)).filter(|t| prj.cable(t).is_none()).collect();
+    let devices = tags.into_iter().map(|t| (format!("device:{t}"), Object::Device(t.clone())));
+    let functions = functions.iter().map(|s| (format!("function:{}", s.id), Object::Function(s.id)));
+    let (names, objects): (Vec<String>, Vec<Object>) = devices.chain(cables).chain(functions).unzip();
+    let keys: Vec<String> = columns.iter().map(|c| c.0.clone()).collect();
+    let heading = |(key, h): &(String, String)| if h.is_empty() { object_title(prj, key) } else { h.clone() };
+    let mut out = vec![std::iter::once("Key".to_string()).chain(columns.iter().map(heading)).collect::<Vec<_>>()];
+    for (name, cells) in names.iter().zip(tag_form::table(prj, &objects, &keys)).filter(|(_, c)| c.iter().any(Option::is_some)) {
+        out.push(std::iter::once(exported(name)).chain(cells.into_iter().map(|c| c.map(|c| exported(&c.value)).unwrap_or_default())).collect());
+    }
+    out
+}
+
+/// The title and the rows of cells of the file the arguments of the exporters describe.
+pub fn file(prj: &Project, nl: &Netlist, open: &Netlist, a: &Args) -> Result<(String, Vec<Vec<String>>), String> {
+    if is_of_objects(a.str("table")) {
+        let columns = read_object_columns(prj, a.str("columns").unwrap_or_default())?;
+        return Ok((tr("Table of objects").to_string(), export_objects(prj, &columns)));
+    }
+    let scheme = Scheme::of_args(prj, a)?;
+    Ok((scheme.kind.title().to_string(), scheme.export(prj, nl, open)?))
 }
 
 /// How the columns of a file are found that a scheme has written.

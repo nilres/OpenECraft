@@ -13,10 +13,13 @@ pub mod configurator;
 pub mod contour;
 pub mod feedback;
 pub mod handoff;
+pub mod machine_file;
 pub mod machines;
 pub mod nc_files;
 pub mod post;
+pub mod program_names;
 pub mod strategy;
+pub mod template;
 
 pub use bars::{BarPlace, BarRules, Bend, CopperBar};
 pub use feedback::Feedback;

@@ -4,13 +4,16 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu::{self, Offered};
 use openecraft_core::model::Project;
 use openecraft_core::panel::RoutedWire;
-use crate::panel_ui::PanelUi;
+use crate::panel_ui::{Others, PanelUi};
 use openecraft_core::potentials::Palette;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::wiring::{self, Check, Order, Side, State, Status, Step, Verdict};
+use crate::code_field::CodeField;
 use crate::session::Session;
+use openecraft_harness_formats::workshop_code;
 use crate::style::WORKBENCH_TARGET;
 use openecraft_core::engine::TypedOp;
 use egui::{vec2, Color32, RichText, Stroke};
@@ -39,6 +42,16 @@ pub fn view_3d(ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut Pane
     panel.view_3d_current(ui, &mut copy, an);
     let ops = openecraft_core::engine::diff(prj, &copy);
     (!ops.is_empty()).then_some(ops)
+}
+
+/// The settings of the 3D view both assistants have.
+pub(crate) fn view_options(ui: &mut egui::Ui, panel: &mut PanelUi) {
+    ui.checkbox(&mut panel.hold_view, tr("Hold the view")).on_hover_text(tr("The view keeps its angle, zoom and place while you go from one to the next"));
+    egui::ComboBox::from_id_salt("assistant_others").selected_text(panel.others.title()).show_ui(ui, |ui| {
+        for o in Others::ALL {
+            ui.selectable_value(&mut panel.others, o, o.title());
+        }
+    });
 }
 
 /// The edits of the 3D view as an edit still open while the user drags: one undo step at
@@ -134,6 +147,7 @@ pub struct WiringUi {
     /// The checklist scrolls to the current wire when it is drawn next.
     scroll: bool,
     note: String,
+    code: CodeField,
     /// Export of the checklist as CSV requested.
     pub export: bool,
 }
@@ -335,6 +349,24 @@ impl WiringUi {
         panel.focus_wire(prj, w);
     }
 
+    /// Makes the wire the current one that `code` stands for; of several the first that needs work, and the next one
+    /// each time the code comes again.
+    pub fn find(&mut self, prj: &Project, an: &Analysis, panel: &mut PanelUi, code: &str) {
+        let hits = workshop_code::wires(prj, an, code);
+        let mut found: Vec<Step> = self.steps(prj, an).into_iter().filter(|s| hits.contains(&s.wire)).collect();
+        if found.is_empty() && !hits.is_empty() {
+            // Its wires are in another enclosure.
+            self.enclosure = None;
+            found = self.steps(prj, an).into_iter().filter(|s| hits.contains(&s.wire)).collect();
+        }
+        let todo = |s: &Step| if self.checking { wiring::check(prj, &an.wiring[s.wire]) == Check::ToCheck } else { s.status != Status::Done };
+        let open: Vec<bool> = found.iter().map(todo).collect();
+        if let Some(i) = self.code.pick(code, &open) {
+            self.select(prj, panel, &an.wiring[found[i].wire]);
+            self.scroll = true;
+        }
+    }
+
     /// Goes on with the next wire that needs work after `wire` (an index of `an.wiring`).
     fn advance(&mut self, prj: &Project, an: &Analysis, panel: &mut PanelUi, wire: usize) {
         let steps = self.steps(prj, an);
@@ -443,6 +475,9 @@ impl WiringUi {
                 ui.label(tr_fmt!("{} connected at one end · {} locked", prog.one_end, prog.locked));
             }
             openecraft_ui::ui_kit::hairline(ui);
+            if let Some(code) = self.code.ui(ui, tr("Selects the wire with this number, connection point or device, or this ID of the lists for wire machines")) {
+                self.find(prj, an, panel, &code);
+            }
             let all = tr("All enclosures");
             let name = |e: Option<usize>| e.and_then(|e| prj.layout.enclosures.get(e)).map(|e| e.name.clone()).unwrap_or_else(|| all.to_string());
             egui::ComboBox::from_id_salt("wiring_enc").width(ui.available_width()).selected_text(name(self.enclosure)).show_ui(ui, |ui| {
@@ -507,6 +542,7 @@ impl WiringUi {
                 ui.weak(if an.wiring.is_empty() { tr("No routed wires: place the devices in the panel layout.") } else { tr("Nothing left in this list.") });
             }
             for s in shown {
+                let menu = row_menu::begin(ui, ("wire", s.wire));
                 let w = &an.wiring[s.wire];
                 let selected = Some(s.wire) == current;
                 let frame = egui::Frame::new()
@@ -520,16 +556,16 @@ impl WiringUi {
                         if self.checking {
                             // The verdict is given beside the wire, not by a tap in the list.
                             let c = checks(s);
-                            if status_button(ui, check_badge(c), c.title()).clicked() {
+                            if status_button(ui, check_badge(c), c.title()).offered(tr("Show")).clicked() {
                                 clicked = Some(s.wire);
                             }
                         }
-                        let tip = match s.status {
-                            Status::Open | Status::OneEnd(_) => tr("Mark as wired"),
-                            Status::Locked => tr("Locked: shows the wire, where it can be opened again"),
-                            _ => tr("Mark as open"),
+                        let (tip, entry) = match s.status {
+                            Status::Open | Status::OneEnd(_) => (tr("Mark as wired"), tr("Mark as wired")),
+                            Status::Locked => (tr("Locked: shows the wire, where it can be opened again"), tr("Show")),
+                            _ => (tr("Mark as open"), tr("Mark as open")),
                         };
-                        if !self.checking && status_button(ui, badge_of(s.status), tip).clicked() {
+                        if !self.checking && status_button(ui, badge_of(s.status), tip).offered(entry).clicked() {
                             toggled = Some(s.wire);
                         }
                         swatch(ui, Palette::of(prj), &w.color, 16.0);
@@ -547,6 +583,7 @@ impl WiringUi {
                 if selected && scroll {
                     row.response.scroll_to_me(None);
                 }
+                menu.end(ui);
             }
         });
         if let Some(i) = toggled {
@@ -633,6 +670,15 @@ impl WiringUi {
                             if let Some(e) = e {
                                 metric_chip(ui, &tr_fmt!("{}: strip {} mm, {}", at, format!("{:.0}", e.strip), what(&e)), false);
                             }
+                        }
+                    }
+                }
+                let torques = [&w.from, &w.to].map(|at| wire_ends.clamp(at).torque_text());
+                match &torques {
+                    [a, b] if a == b && !a.is_empty() => metric_chip(ui, &tr_fmt!("Tighten with {} Nm", a), false),
+                    _ => {
+                        for (at, torque) in [&w.from, &w.to].into_iter().zip(&torques).filter(|(_, t)| !t.is_empty()) {
+                            metric_chip(ui, &tr_fmt!("{}: tighten with {} Nm", at, torque), false);
                         }
                     }
                 }
@@ -750,6 +796,7 @@ impl WiringUi {
         ui.horizontal(|ui| {
             ui.checkbox(&mut self.show_others, tr("Show the other wires"));
             panel.door_button(ui);
+            view_options(ui, panel);
             if icons::text_button(ui, Icon::Fit, tr("Fit")).clicked() {
                 panel.reset_camera();
                 if let Some(w) = self.current_index(an).map(|i| an.wiring[i].clone()) {

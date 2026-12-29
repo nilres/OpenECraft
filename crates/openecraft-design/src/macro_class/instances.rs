@@ -1,6 +1,6 @@
 //! Configurations (roadmap 2.24): a macro with components and the values somebody gave it, kept by the project
-//! ([`crate::model::config::Configuration::instances`]). The project also keeps every macro one can contain, so the
-//! tree of a configuration is resolved without a macro library.
+//! ([`crate::model::config::Configuration::instances`]). The project also keeps every macro one can contain, but those
+//! its standards hold, so the tree of a configuration is resolved without a macro library.
 
 use super::components::{instance_tree, known_aspect, problems, reached, Node, State};
 use super::MacroClassExt;
@@ -14,15 +14,20 @@ use std::collections::{BTreeMap, BTreeSet};
 /// Values to set by name; `None` takes one back.
 pub type Given = BTreeMap<String, Option<String>>;
 
-/// The tree of the configuration `i`, from the macros the project keeps.
+/// The tree of the configuration `i`, from the macros the project has itself ([`macros::of_project`]).
 pub fn tree(prj: &Project, i: &ConfigInstance) -> Result<Vec<Node>, String> {
-    let root = macros::kept(prj, &i.macro_name).ok_or_else(|| tr_fmt!("No macro named {}", i.macro_name))?;
-    instance_tree(&|name| macros::kept(prj, name), root, i)
+    let root = macros::of_project(prj, &i.macro_name).ok_or_else(|| tr_fmt!("No macro named {}", i.macro_name))?;
+    instance_tree(&|name| macros::of_project(prj, name), root, i)
+}
+
+/// The macros of the project the configuration `i` can contain, its own first.
+pub fn contained<'a>(prj: &'a Project, i: &ConfigInstance) -> Vec<&'a Macro> {
+    reached(&|name| macros::of_project(prj, name), &i.macro_name).0
 }
 
 /// The macros the configuration `i` can contain and the project does not have.
 pub fn missing(prj: &Project, i: &ConfigInstance) -> Vec<String> {
-    reached(&|name| macros::kept(prj, name), &i.macro_name).1
+    reached(&|name| macros::of_project(prj, name), &i.macro_name).1
 }
 
 /// The pins of `i` whose component is not in its `tree`. One below a component that is switched off or fails is not
@@ -38,8 +43,8 @@ pub fn gone_pins<'i>(tree: &[Node], i: &'i ConfigInstance) -> Vec<&'i str> {
 }
 
 /// Adds the configuration `name` of the macro `macro_name` and gives its id. The project keeps the macro with every one
-/// it can contain, those of `lib` before its own. Refused without a change when one of them is missing or wrong, or for
-/// values the macro does not take.
+/// it can contain, each as [`macros::find`] gives it; one of a standard stays there alone. Refused without a change
+/// when one of them is missing or wrong, or for values the macro does not take.
 pub fn create(prj: &mut Project, lib: &MacroLibrary, name: &str, macro_name: &str) -> Result<u64, String> {
     let (name, macro_name) = (name.trim(), macro_name.trim());
     if name.is_empty() {
@@ -48,7 +53,7 @@ pub fn create(prj: &mut Project, lib: &MacroLibrary, name: &str, macro_name: &st
     if prj.configuration.instances.iter().any(|i| i.name == name) {
         return Err(tr_fmt!("There is already a configuration {}", name));
     }
-    let find = |name: &str| lib.get(name).or_else(|| macros::kept(prj, name));
+    let find = |name: &str| macros::find(prj, lib, name);
     find(macro_name).ok_or_else(|| tr_fmt!("No macro named {}", macro_name))?;
     let (all, _) = reached(&find, macro_name);
     let wrong: Vec<String> = all.iter().flat_map(|m| problems(&find, m).into_iter().map(|p| tr_fmt!("Macro {}: {}", m.name, p))).collect();
@@ -69,7 +74,7 @@ pub fn create(prj: &mut Project, lib: &MacroLibrary, name: &str, macro_name: &st
 /// fails is shown by [`tree`].
 pub fn set_values(prj: &mut Project, id: u64, values: &Given, structure: &Given) -> Result<(), String> {
     let mut i = prj.configuration.instance(id).cloned().unwrap_or_default();
-    let root = macros::kept(prj, &i.macro_name).ok_or_else(|| tr_fmt!("No macro named {}", i.macro_name))?;
+    let root = macros::of_project(prj, &i.macro_name).ok_or_else(|| tr_fmt!("No macro named {}", i.macro_name))?;
     // One the macro had before it was updated can still be taken back.
     if let Some(name) = values.iter().find(|(name, value)| !root.takes(name) && (value.is_some() || !i.values.contains_key(*name))).map(|(name, _)| name) {
         return Err(tr_fmt!("{} is no parameter of the macro", name));
@@ -123,12 +128,12 @@ pub fn pin(prj: &mut Project, id: u64, path: &str, pin: Option<Pin>) -> Result<(
 }
 
 /// After the project took newer macros of `lib`: it keeps what its configurations can contain now, a macro named in
-/// `newer` and one it lacks as `lib` has it.
+/// `newer` and one it lacks as `lib` has it. One its standards decide on is that of the standard.
 pub(crate) fn follow(prj: &mut Project, lib: &MacroLibrary, newer: &BTreeSet<&str>) {
     let roots: BTreeSet<String> = prj.configuration.instances.iter().map(|i| i.macro_name.clone()).collect();
     for root in roots {
         let find = |name: &str| {
-            let kept = macros::kept(prj, name);
+            let kept = macros::of_project(prj, name);
             lib.get(name).filter(|_| kept.is_none() || newer.contains(name)).or(kept)
         };
         let all: Vec<Macro> = reached(&find, &root).0.into_iter().cloned().collect();

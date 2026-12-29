@@ -11,6 +11,7 @@
 3D routing	3D 布线
 3D view	3D 视图
 A connection class needs a name	连接类别需要名称
+A heading cannot contain {}: {}	标题不能包含 {}：{}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	灯具仅根据其光通量计算：请为其部件指定配光
 A motion named {} already exists	名为 {} 的运动已存在
 A routing path needs {} points at least	布线路径至少需要 {} 个点
@@ -60,8 +61,10 @@ Bridge	桥接
 Buildings	建筑
 Built-in	内置
 Built-in scheme: copy it to change it.	内置方案：复制后才能更改。
+Bundle	线缆束
 Bundles	线缆束
 Bus coupler	总线耦合器
+Bus system	总线系统
 Busbar	母线
 Busbar holder	母线支架
 CPU	CPU
@@ -332,6 +335,7 @@ Identifying letter	标识字母
 Illuminance of the ceiling	天花板照度
 Illuminance of the walls	墙照度
 Image	图像
+Images (PNG, JPEG)	图像（PNG、JPEG）
 Import	导入
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	从 AutomationML（例如从 TIA Portal 导出）导入 PLC 硬件组态：站、模块、地址、子网、端口连接和变量注释
 Inch	英寸
@@ -587,6 +591,7 @@ Only rows containing this text	仅包含此文本的行
 Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	仅匹配这些模式的组，例如 -X*（以逗号分隔）；空：全部
 Only the rows that lead to an item of this page	仅指向本页对象的行
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
+Open	待完成
 Open link	打开链接
 Open the dialogs again that were open at exit in the reopened project	在重新打开的项目中重新打开退出时打开的对话框
 OpenECraft	OpenECraft
@@ -891,6 +896,7 @@ Stored scripts	已保存的脚本
 String	组串
 Strip	剥线
 Structure	结构
+Subnet mask	子网掩码
 Subproject name	子项目名称
 Subsystem	子系统
 Successor	后续产品
@@ -959,6 +965,7 @@ The reference drawing {} has no linked file	参考图纸 {} 没有关联文件
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	场地的参考点没有纬度和经度：无法确定太阳的位置
 The required values are not reached	未达到要求值
 The required values are reached	已达到要求值
+The scheme needs a column	方案至少需要一列
 The sign-in was cancelled	登录已取消
 The symbol is placed in the project	该符号已在项目中使用
 The template has no parameter {}	模板没有参数 {}
@@ -967,6 +974,7 @@ Thermal	热
 Thickest sheet or bar, mm	最厚板材或铜排，mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	本页面不设置 Cookie，不使用跟踪，也不从其他服务器加载任何内容。
 Thyristor, triac, transistor	晶闸管、双向晶闸管、晶体管
+Tightening torque	拧紧力矩
 Time	时间
 Title	标题
 Title block	标题栏
@@ -1032,6 +1040,8 @@ User name	用户名
 Users	用户
 VAT ID	增值税号
 Value	值
+Value set	值集
+Values	值
 Variant	变体
 Variant of the macro (default: its first)	宏的变体（默认：第一个）
 Version	版本

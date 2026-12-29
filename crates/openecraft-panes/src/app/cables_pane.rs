@@ -6,6 +6,7 @@
 //! each cable its shield rows; changes go through the commands of the plugin `routing`.
 
 use super::pane_views::{self, PaneViews};
+use openecraft_ui::row_menu::{self, Offered};
 use super::remote_ui::kept;
 use super::*;
 use openecraft_api::Plugins;
@@ -216,6 +217,7 @@ impl CablesPane {
                             let rows = core_wires(&list, &used);
                             let against = drawn.parts.get(&c.tag);
                             for (i, core) in list.iter().enumerate() {
+                                let menu = row_menu::begin(ui, ("core", &c.tag, row_menu::content(core)));
                                 ui.horizontal_wrapped(|ui| {
                                     if ui.add_enabled_ui(row.is_none() && ops::core_step(&list, i, true).is_some(), |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
                                         out.moved = Some((c.tag.clone(), i, true));
@@ -241,6 +243,7 @@ impl CablesPane {
                                         ui.add_enabled_ui(cores, |ui| core_row(ui, session, drawn, c, core, choices, &mut out.command));
                                     }
                                 });
+                                menu.end(ui);
                             }
                             if let Some((text, open)) = against.and_then(|a| part_text(a.as_ref())) {
                                 ui.colored_label(if open { crate::style::neutral() } else { crate::style::warning() }, text);
@@ -255,10 +258,12 @@ impl CablesPane {
                             other.into_iter().for_each(|w| link(ui, w));
                             let defs = defs.get_or_init(|| pages.iter().enumerate().flat_map(|(pi, pg)| pg.cable_defs.iter().map(move |d| (d.cable.as_str(), pi, d.id))).collect());
                             for (_, pi, id) in defs.iter().filter(|d| d.0 == c.tag) {
+                                let menu = row_menu::begin(ui, ("definition", id));
                                 let page = structure::page_full_name(&pages[*pi]);
-                                if ui.link(tr_fmt!("Cable definition on page {}", page)).clicked() {
+                                if ui.link(tr_fmt!("Cable definition on page {}", page)).offered(tr("Show")).clicked() {
                                     out.jump = Some((*pi, *id));
                                 }
+                                menu.end(ui);
                             }
                         });
                         let header = if let Some(why) = why { header.header_response.on_hover_text(why) } else { header.header_response };
@@ -368,6 +373,20 @@ fn core_steps(ui: &mut egui::Ui, c: &Cable, strips: &[String], device: Option<&s
         out.place_cores = Some(c.tag.clone());
         ui.close();
     }
+    ui.add_enabled_ui(enabled, |ui| {
+        ui.menu_button(tr("Core pairs"), |ui| {
+            for (args, text) in [
+                (json!({ "cable": c.tag, "size": 2 }), tr("In pairs, in the order of the cores")),
+                (json!({ "cable": c.tag, "size": 4 }), tr("In star quads, in the order of the cores")),
+                (json!({ "cable": c.tag, "pairs": "" }), tr("No pairs")),
+            ] {
+                if ui.button(text).clicked() {
+                    out.command = Some(("set_core_pairs", args));
+                    ui.close();
+                }
+            }
+        });
+    });
     let hint = tr("Wires on no cable between the same devices as this cable get its free cores, each one that fits");
     if ui.add_enabled(enabled, egui::Button::new(tr("Collect connections"))).on_hover_text(hint).clicked() {
         out.command = Some(("collect_cable_connections", json!({ "cable": c.tag })));
@@ -442,6 +461,10 @@ fn core_row(
     if ui.checkbox(&mut spare, tr("Spare")).on_hover_text(tr("Reserved, not used")).changed() {
         *command = Some(("set_core_spare", json!({ "cable": c.tag, "core": core, "spare": spare })));
     }
+    let pair = c.pair_of(core);
+    if !pair.is_empty() {
+        ui.weak(tr_fmt!("Pair {}", pair)).on_hover_text(tr("Twisted with the other cores of this pair"));
+    }
     if drawn.named.contains(&(c.tag.clone(), core.to_string())) {
         if let Some(text) = connections.iter().find(|k| k.cable == c.tag && k.core == core).and_then(|k| ends(prj, k)) {
             ui.weak(text).on_hover_text(tr("The wires of the drawing name this core: change it there"));
@@ -493,12 +516,14 @@ pub fn voltage_text(v: &CableVoltage) -> Option<String> {
 /// The shield rows of `c`, each to remove, and the shields to add.
 fn shield_rows(ui: &mut egui::Ui, c: &Cable, command: &mut Option<(&'static str, Value)>) {
     for s in &c.shields {
+        let menu = row_menu::begin(ui, ("shield", s.id));
         ui.horizontal_wrapped(|ui| {
             if icons::button(ui, Icon::Delete, tr("Remove shield")).clicked() {
                 *command = Some(("remove_shield", json!({ "cable": c.tag, "shield": s.id })));
             }
             ui.label(shield_text(c, s));
         });
+        menu.end(ui);
     }
     ui.menu_button(tr("Add shield"), |ui| {
         for (extent, text) in [(ShieldExtent::All, tr("Over all cores")), (ShieldExtent::External, tr("External"))] {
@@ -534,6 +559,7 @@ fn with_misfits(mut text: String, prj: &Project, connections: &[Connection], ans
         let ends = connection_label(prj, connections, key).unwrap_or_else(|| key.to_string());
         Some(match n["reason"].as_str()? {
             "kind" => tr_fmt!("{}: the cable has no core for its kind of conductor", ends),
+            "pair" => tr_fmt!("{}: no core belongs to its pair", ends),
             "color" => tr_fmt!("{}: no core has its colour", ends),
             "cross_section" => tr_fmt!("{}: no core states a sufficient cross-section", ends),
             _ => tr_fmt!("{}: the cores that fit are in use", ends),

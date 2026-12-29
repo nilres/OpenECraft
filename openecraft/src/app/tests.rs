@@ -771,10 +771,10 @@ fn a_refused_follow_up_of_a_placing_changes_nothing() {
 #[test]
 fn a_part_that_cannot_be_assigned_is_told_and_the_symbol_stays_placed() {
     let (mut app, _, relay) = placing_app();
-    // A part of no finite price (an import before numbers were checked): the parts differ from themselves, so no op fits and
-    // the history takes no step while it is there; the follow-up is refused and told, the symbol stays placed.
+    // The part of the database has no finite price (an import before numbers were checked): the project takes no such number,
+    // the follow-up is refused and told, the symbol stays placed.
+    app.parts_db = PartsDb::new(vec![openecraft_core::parts::Part { number: "REL.1".into(), price: f32::NAN, ..Default::default() }]);
     let mut prj = (*app.session.prj).clone();
-    prj.parts.push(openecraft_core::parts::Part { number: "ODD.1".into(), price: f32::NAN, ..Default::default() });
     let symbols = prj.pages[0].symbols.clone();
     // Placed before the session is made: no step could record it.
     prj.pages[0].symbols.push(relay.clone());
@@ -872,6 +872,29 @@ fn opening_a_project_with_an_unassigned_plc_part_links_it_in_one_named_step() {
     assert!(!app.session.dirty());
 }
 
+/// The window of a file closes after a look at it; a folder gets the links as a step.
+#[test]
+fn the_links_made_on_opening_a_window_leave_a_file_saved_and_are_a_step_of_a_folder() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-linked-window", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let index = dir.join("plant").join("Plant.oecproj");
+    let (prj, db) = with_unassigned_plc_part();
+    openecraft_core::store::ProjectFolderStore::create(&index, &prj).unwrap();
+    let (mut app, _ctx) = demo_app();
+    app.parts_db = db;
+    let single = dir.join("plant.oec").display().to_string();
+    for (file, step) in [(single, false), (index.display().to_string(), true)] {
+        app.open_project_window(prj.clone(), Some(file));
+        let n = *app.projects.ids().last().unwrap();
+        let session = app.session_of(n).unwrap();
+        assert_eq!(session.prj.devices["-A3"].parts[0].number, "BEC.EL3174", "linked");
+        assert_eq!(session.can_undo(), step);
+        assert!(step || !session.dirty(), "nothing to save");
+    }
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn the_links_made_on_opening_a_project_folder_are_written_to_it() {
     let dir = std::env::temp_dir().join(format!("openecraft-app-{}-linked-folder", std::process::id()));
@@ -951,7 +974,7 @@ fn a_project_chosen_while_the_last_folder_is_read_at_the_start_stays() {
     app.reopen_folder(&ctx, manifest.clone(), false);
     let mut linked = Project::new_with_id();
     linked.info.name = "Linked".into();
-    let mut app = app.open_shared(&ctx, Some(&openecraft_core::share::code(&linked)));
+    let mut app = app.open_shared(&ctx, Some(&openecraft_core::share::code(&linked).unwrap()));
     app.finish_reading(&ctx);
     assert_eq!(app.session.prj.info.name, "Linked");
     assert_eq!(app.session.file_name, None);

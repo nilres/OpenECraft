@@ -113,3 +113,54 @@ fn a_column_is_named_and_gets_its_title_back() {
     st.naming = Some(("tag.letters".into(), "Code".into()));
     assert!(shown(&mut st).contains(&"Code".to_string()));
 }
+
+#[test]
+fn the_columns_are_saved_as_a_scheme_and_come_back_in_another_project() {
+    let (mut session, plugins, mut st) = collected(&["-K1"]);
+    st.columns = vec!["tag.letters".into(), "device.description".into()];
+    st.names.insert("tag.letters".into(), "Kind".into());
+    st.scheme = "My columns".into();
+    scheme_step(&mut session, &plugins, &st, false).unwrap();
+    let kept = openecraft_core::interchange::profile(&session.prj, "My columns").unwrap().clone();
+    // Another project with the profile.
+    let mut other = openecraft_core::sample::demo_project();
+    openecraft_core::interchange::put_profile(&mut other, kept).unwrap();
+    let mut there = ObjectTableUi::default();
+    there.take_scheme(&other, "My columns").unwrap();
+    assert_eq!((&there.columns, &there.names), (&st.columns, &st.names));
+    scheme_step(&mut session, &plugins, &st, true).unwrap();
+    assert!(scheme::object_schemes(&session.prj).is_empty());
+    session.undo();
+    assert_eq!(scheme::object_schemes(&session.prj).len(), 1);
+    // The bar lists it, and drawing writes nothing.
+    let (ctx, none, rev) = (egui::Context::default(), BTreeSet::new(), session.history.rev);
+    let (_, texts) = frame(&ctx, Vec::new(), &mut |ui| object_table_pane(&mut session, &plugins, &mut st, &none, ui));
+    assert!(texts.iter().any(|t| t.0 == "My columns") && session.history.rev == rev);
+}
+
+#[test]
+fn a_column_is_moved_beside_its_neighbour_and_a_scheme_keeps_the_order() {
+    let (mut session, plugins, mut st) = collected(&["-K1"]);
+    st.columns = vec!["tag.letters".into(), "tag.counter".into(), "device.description".into()];
+    let (ctx, none) = (egui::Context::default(), BTreeSet::new());
+    // The buttons beside the heading: fill, left, right, remove.
+    let mut press = |st: &mut ObjectTableUi, title: &str, button: f32| {
+        let mut show = |events| frame(&ctx, events, &mut |ui| (object_table_pane(&mut session, &plugins, st, &none, ui), ui.spacing().item_spacing.x, ui.spacing().interact_size.y));
+        show(Vec::new());
+        let ((_, gap, size), texts) = show(Vec::new());
+        let at = texts.iter().find(|t| t.0 == title).unwrap().1.right_center() + egui::vec2((button + 1.0) * gap + (button + 0.5) * size, 0.0);
+        for pressed in [true, false] {
+            show(vec![egui::Event::PointerMoved(at), egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE }]);
+        }
+        st.columns.clone()
+    };
+    assert_eq!(press(&mut st, "Tag: Counter", 1.0), ["tag.counter", "tag.letters", "device.description"]);
+    assert_eq!(press(&mut st, "Tag: Letters", 2.0), ["tag.counter", "device.description", "tag.letters"]);
+    // The first one cannot go further.
+    assert_eq!(press(&mut st, "Tag: Counter", 1.0), ["tag.counter", "device.description", "tag.letters"]);
+    st.scheme = "Order".into();
+    scheme_step(&mut session, &plugins, &st, false).unwrap();
+    let mut there = ObjectTableUi::default();
+    there.take_scheme(&session.prj, "Order").unwrap();
+    assert_eq!(there.columns, st.columns);
+}

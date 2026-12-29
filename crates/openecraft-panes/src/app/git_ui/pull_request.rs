@@ -3,7 +3,7 @@
 //! branch is pushed by the button only.
 
 use super::commit::said;
-use super::{place, sync, Found, GitUi, Session};
+use super::{place, sync, Found, GitOut, GitUi, Session, What};
 use egui::RichText;
 use openecraft_git::pull_requests::{create, is_base, look, CheckState, Draft, Look, Pictures, Pull, There, Trouble};
 use openecraft_i18n::{tr, tr_fmt};
@@ -84,10 +84,10 @@ impl GitUi {
     }
 
     /// Does what the user asked for in the part of the pull request.
-    pub(super) fn pull_act(&mut self, act: Act, session: &mut Session) {
+    pub(super) fn pull_act(&mut self, act: Act, session: &mut Session, out: &mut GitOut) {
         match act {
-            Act::Push => return self.sync_act(sync::Act::Push, session),
-            Act::Pull => return self.sync_act(sync::Act::Pull, session),
+            Act::Push => return self.wish(What::Sync(sync::Act::Push), session, out),
+            Act::Pull => return self.wish(What::Sync(sync::Act::Pull), session, out),
             Act::Branch => return self.show_branches(),
             Act::Cancel => {
                 if let Some(running) = &self.pull.running {

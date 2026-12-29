@@ -433,6 +433,22 @@ pub fn page_frame(prj: &Project, page_i: usize) -> std::borrow::Cow<'_, PlotFram
     found(prj, page_frame_name(prj, page_i))
 }
 
+/// The frames of pages, each looked up once by its name: for the references to many pages.
+#[derive(Default)]
+pub struct KeptFrames<'a>(Vec<(&'a str, std::borrow::Cow<'a, PlotFrame>)>);
+
+impl<'a> KeptFrames<'a> {
+    /// [`page_frame`]
+    pub fn of(&mut self, prj: &'a Project, page_i: usize) -> &PlotFrame {
+        let name = page_frame_name(prj, page_i);
+        let at = self.0.iter().position(|f| f.0 == name).unwrap_or_else(|| {
+            self.0.push((name, found(prj, name)));
+            self.0.len() - 1
+        });
+        &self.0[at].1
+    }
+}
+
 /// Whether two pages have the same identifiers of `aspect` and the aspects above it, so
 /// that they count their columns on together.
 fn same_group(a: &crate::model::Page, b: &crate::model::Page, aspect: Aspect) -> bool {
@@ -613,16 +629,15 @@ pub fn reference(prj: &Project, page_i: usize, pos: P) -> String {
 
 /// [`reference`] with `page` in place of the page name.
 pub fn reference_named(prj: &Project, page_i: usize, page: &str, pos: P) -> String {
-    let (names_page, place) = place_behind(prj, page_i, page, pos);
+    let (names_page, place) = place_behind(prj, &page_frame(prj, page_i), page_i, page, pos);
     let page = if names_page { String::new() } else { prj.printed_page_name(page_i, page) };
     format!("{}{page}{place}", prj.xref.prefix)
 }
 
 /// What a reference has behind the page: column and row with their separators, or a rung; whether that names the page
-/// itself (a rung numbered after its page).
-fn place_behind(prj: &Project, page_i: usize, page: &str, pos: P) -> (bool, String) {
+/// itself (a rung numbered after its page). `frame` is that of the page.
+fn place_behind(prj: &Project, frame: &PlotFrame, page_i: usize, page: &str, pos: P) -> (bool, String) {
     let x = &prj.xref;
-    let frame = page_frame(prj, page_i);
     // A rung names its place alone (and the page, if numbered after it): no row.
     match (frame.rung(page, pos), frame.ladder) {
         (Some(rung), Some(l)) if l.page_prefix => return (true, rung),
@@ -642,11 +657,16 @@ fn place_behind(prj: &Project, page_i: usize, page: &str, pos: P) -> (bool, Stri
 /// lists of locations keep the column of the nearest one; the prefix is that of the class of the page. `same_page`: the
 /// reference stands on the page itself, which it can leave out ([`crate::model::ReferenceFormat::omit_same_page`]).
 pub fn cross_reference_named(prj: &Project, page_i: usize, page: &str, pos: P, same_page: bool) -> String {
+    cross_reference_in(prj, &page_frame(prj, page_i), page_i, page, pos, same_page)
+}
+
+/// [`cross_reference_named`] with the frame of the page.
+pub fn cross_reference_in(prj: &Project, frame: &PlotFrame, page_i: usize, page: &str, pos: P, same_page: bool) -> String {
     let prefix = prj.xref.prefix_to(prj.pages[page_i].kind);
-    if !page_frame(prj, page_i).inside(pos) {
+    if !frame.inside(pos) {
         return format!("{prefix}{}", prj.printed_page_name(page_i, page));
     }
-    match place_behind(prj, page_i, page, pos) {
+    match place_behind(prj, frame, page_i, page, pos) {
         (true, rung) => format!("{prefix}{rung}"),
         (false, place) if same_page && prj.xref.format.omit_same_page => place,
         (false, place) => format!("{prefix}{}{place}", prj.printed_page_name(page_i, page)),

@@ -5,6 +5,7 @@
 2D front view: {} elements	2D 정면도: 요소 {}개
 3D model: {} triangles, {} × {} × {} mm	3D 모델: 삼각형 {}개, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	카탈로그 ID는 비어 있거나 공백을 포함할 수 없습니다
+A confirmed save is not in the files yet, the server keeps trying: {}	확정된 저장이 아직 파일에 없습니다. 서버가 계속 시도합니다: {}
 A directory id must not be empty or contain blanks or ':'	디렉터리 서비스 ID는 비워 둘 수 없으며 공백이나 ':'를 포함할 수 없습니다
 A grant needs a user or a group	권한 부여에는 사용자 또는 그룹이 필요합니다
 A group name must not be empty or contain ':'	그룹 이름은 비워 둘 수 없으며 ':'를 포함할 수 없습니다
@@ -13,6 +14,7 @@ A part number must not be empty or start or end with blanks	부품 번호는 비
 A project names who changed it last.	프로젝트에는 마지막으로 변경한 사람이 표시됩니다.
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	역할은 권한의 집합입니다. 권한 부여는 사용자 또는 그룹에 프로젝트에 대한 역할을 제공합니다(* 및 ?는 와일드카드, *는 전체). 거부 권한 부여는 다른 권한 부여와 관계없이 역할의 권한을 회수합니다.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	역할은 권한의 집합입니다. 권한 부여는 사용자 또는 그룹에 제조업체의 부품에 대한 역할을 제공합니다(* 및 ?는 와일드카드, *는 전체). 거부 권한 부여는 다른 권한 부여와 관계없이 역할의 권한을 회수합니다.
+A save failed, the stored project is unchanged: {}	저장에 실패했습니다. 저장된 프로젝트는 변경되지 않았습니다: {}
 A user name must not be empty or contain blanks	사용자 이름은 비어 있거나 공백을 포함할 수 없습니다
 A workspace named {} exists already	{}(이)라는 작업 공간이 이미 있습니다
 A workspace needs a name	작업 공간에는 이름이 필요합니다
@@ -192,6 +194,8 @@ Feed-through terminal	관통 단자
 Female insert	암 인서트
 Field distribution device	필드 분배 장치
 Files and history ({} files)	파일 및 기록(파일 {}개)
+Files another program changed and a save changed too are to be replaced by the project of the server: {}	다른 프로그램과 저장이 모두 변경한 파일은 서버의 프로젝트로 바뀔 예정입니다: {}
+Files another program changed and a save changed too were replaced by the project of the server, also where a note before this one says that its version is kept: {}	다른 프로그램과 저장이 모두 변경한 파일은 이전 메모에 해당 버전이 유지된다고 되어 있더라도 서버의 프로젝트로 바뀌었습니다: {}
 Files larger than {} MB are not stored: {}	{}MB보다 큰 파일은 저장되지 않습니다: {}
 Filter fan	필터 팬
 Filter sessions…	세션 필터…

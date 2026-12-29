@@ -77,11 +77,27 @@ fn generation_follows_the_options_and_replaces_its_pages() {
 }
 
 #[test]
+fn a_rule_takes_the_macro_the_standards_of_the_project_have_under_its_name() {
+    let mut prj = Project::new_default();
+    prj.configuration = Configuration { options: vec![], rules: vec![rule("Motor", "", "", "")], ..Default::default() };
+    let mut acme = library().get("Motor").unwrap().clone();
+    acme.page_description = "Motor of acme".into();
+    prj.standards.libraries.entry("acme".into()).or_default().component_class.push(acme.into());
+    generate(&mut prj, &library()).unwrap();
+    assert_eq!(prj.pages[1].description, "Motor {NAME}", "acme is not in the list");
+    prj.standards.order = vec!["acme".into()];
+    generate(&mut prj, &library()).unwrap();
+    assert_eq!(prj.pages[1].description, "Motor of acme");
+    // Without the macro library too.
+    assert_eq!(problems(&prj, &MacroLibrary::default()), [""; 0]);
+}
+
+#[test]
 fn problems_stop_the_generation() {
     let lib = library();
     let mut prj = Project::new_default();
     prj.configuration = Configuration { options: vec![option("STARTER", &["DOL", "SD"], "Y-D")], rules: vec![rule("Motor", "C", "", ""), rule("Pump", "", "", "X=1")], ..Default::default() };
-    let p = problems(&prj.configuration, &lib);
+    let p = problems(&prj, &lib);
     assert_eq!(p, vec!["Rule 1: Motor has no variant C", "Rule 2: no macro Pump", "Rule 2: Unknown option X", "Option STARTER: Y-D is not one of its choices"]);
     let before = prj.clone();
     assert!(generate(&mut prj, &lib).is_err());

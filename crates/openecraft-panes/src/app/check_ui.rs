@@ -8,7 +8,6 @@ use openecraft_i18n::{tr, tr_fmt};
 use super::pane_views::{self, PaneViews};
 use super::{counted, edit_copy, plugins_ui};
 use crate::session::Session;
-use openecraft_api::params::text;
 use openecraft_api::Plugins;
 use openecraft_core::checks;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
@@ -342,6 +341,8 @@ pub enum Step {
     Decide { id: u64, confirm: bool, user: String, date: String },
     /// Runs the quick fix of a message: the command of the plugins with its arguments.
     Fix { command: String, args: serde_json::Value, check: String },
+    /// The quick fixes of the messages of one kind of `check` ([`fixes_of_kind`]), as one step.
+    FixAll { fixes: Vec<(String, serde_json::Value)>, check: String },
 }
 
 /// What the hover of a message tells about its acceptance: who accepted it when and why, or that it was accepted
@@ -485,19 +486,56 @@ pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Resul
         Step::Agents(policy) => plugins_ui::run_named(session, plugins, "set_agent_check_policy", json!({ "policy": policy.key() })).map(|_| ()),
         Step::WiringAgents(on) => plugins_ui::run_named(session, plugins, "set_wiring_check_policy", json!({ "agents": on })).map(|_| ()),
         Step::Decide { id, confirm, user, date } => plugins_ui::run_named(session, plugins, "decide_check_suggestion", json!({ "id": id, "confirm": confirm, "user": user, "date": date })).map(|_| ()),
-        // The finding of a plugin names command and values: what it completes is the plugin's step, not the person's.
-        Step::Fix { command, args, check } => {
-            let plugin = plugins.list().iter().find(|l| l.origin != openecraft_api::Origin::BuiltIn && l.registry.checks.iter().any(|c| c.name == check));
-            session.history.cause = plugin.map(|l| openecraft_core::engine::Cause { plugin: l.info.id.clone(), ..Default::default() });
-            let ran = plugins_ui::run_named(session, plugins, &command, args);
-            session.history.cause = None;
-            ran.map(|_| ())
-        }
+        Step::Fix { command, args, check } => as_check(session, plugins, &check, |session| plugins_ui::run_named(session, plugins, &command, args).map(|_| ())),
+        Step::FixAll { fixes, check } => as_check(session, plugins, &check, |session| fix_all(session, plugins, &fixes)),
         Step::ApplyScheme(json) => edit_copy(session, "import_check_scheme", |prj| openecraft_core::checks::apply_scheme(prj, &json)),
         Step::RemoveStale(ids) => edit_copy(session, "remove_stale_accepted", |prj| {
             prj.check_settings.accepted.retain(|a| !ids.contains(&a.id));
             Ok(())
         }),
+    }
+}
+
+/// Runs a quick fix of a message of `check`. The finding of a plugin names command and values: what it completes is the
+/// plugin's step, not the person's.
+fn as_check(session: &mut Session, plugins: &Plugins, check: &str, run: impl FnOnce(&mut Session) -> Result<(), String>) -> Result<(), String> {
+    let plugin = plugins.list().iter().find(|l| l.origin != openecraft_api::Origin::BuiltIn && l.registry.checks.iter().any(|c| c.name == check));
+    session.history.cause = plugin.map(|l| openecraft_core::engine::Cause { plugin: l.info.id.clone(), ..Default::default() });
+    let ran = run(session);
+    session.history.cause = None;
+    ran
+}
+
+/// The quick fixes of the open messages of the check and kind of `like`, each command with its arguments once.
+pub fn fixes_of_kind(issues: &[Issue], like: &Issue) -> Vec<(String, serde_json::Value)> {
+    let code = like.code();
+    let mut out: Vec<(String, serde_json::Value)> = Vec::new();
+    // The menu asks for them in every frame, and a kind may have thousands.
+    let mut seen: std::collections::HashSet<(&str, String)> = std::collections::HashSet::new();
+    for fix in issues.iter().filter(|i| !i.accepted && i.fix.is_some() && i.check == like.check && i.code() == code).filter_map(|i| i.fix.as_ref()) {
+        if seen.insert((fix.command.as_str(), fix.args.to_string())) {
+            out.push((fix.command.clone(), fix.args.clone()));
+        }
+    }
+    out
+}
+
+/// Runs `fixes` as one undo step. One that fails (the message is gone since) leaves the others; the error tells how many.
+fn fix_all(session: &mut Session, plugins: &Plugins, fixes: &[(String, serde_json::Value)]) -> Result<(), String> {
+    let failed = session.with_dynamic_batch(openecraft_core::engine::Origin::Editor, openecraft_api::output::BATCH.name, |batch| {
+        let mut failed = Vec::new();
+        for (name, args) in fixes {
+            let ran = match plugins.command(name) {
+                Some(command) => batch.step_command(plugins, command, &args.as_object().cloned().unwrap_or_default()),
+                None => Err(tr_fmt!("Unknown command: {}", name)),
+            };
+            failed.extend(ran.err());
+        }
+        Ok((failed, true))
+    })?;
+    match failed.first() {
+        Some(e) => Err(tr_fmt!("{} of {} messages could not be fixed: {}", failed.len(), fixes.len(), e)),
+        None => Ok(()),
     }
 }
 
@@ -661,7 +699,6 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
         out.jump = m.issue.target;
     }
     let on = commands_on(plugins);
-    let explanations: std::collections::HashMap<&str, &str> = plugins.checks().filter_map(|c| Some((c.name.as_str(), text(c.explanation.as_ref()?)))).collect();
     let fixes: std::collections::HashSet<&str> = issues.iter().filter_map(|i| i.fix.as_ref()).map(|f| f.command.as_str()).filter(|c| plugins.command(c).is_some()).collect();
     let headings = groups.len() > 1 || groups.first().is_some_and(|g| !g.0.is_empty());
     let mut action = None;
@@ -725,9 +762,17 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
                     };
                     let how = if show.is_some() { tr("Click to show, right click for more") } else { tr("Right click for more") };
                     let accepted = acceptance_text(&prj.check_settings, issue).map(|t| format!("\n\n{t}")).unwrap_or_default();
-                    let explained = explanations.get(issue.check.as_str()).map(|t| format!("\n\n{t}")).unwrap_or_default();
-                    let code = tr_fmt!("Code: {}", issue.code());
-                    let r = r.on_hover_text(format!("{}{explained}{accepted}\n\n{code}\n{how}", issue.message()));
+                    // Looked up under the pointer only: the list may have thousands of rows.
+                    let r = r.on_hover_ui(|ui| {
+                        let explained = plugins.explanation(issue).map(|t| format!("
+
+{t}")).unwrap_or_default();
+                        let code = tr_fmt!("Code: {}", issue.code());
+                        ui.label(format!("{}{explained}{accepted}
+
+{code}
+{how}", issue.message()));
+                    });
                     if r.clicked() {
                         clicked = Some(issue.finding_key());
                         action = show;
@@ -760,6 +805,11 @@ pub fn check_pane(session: &mut Session, plugins: &Plugins, st: &mut CheckUi, se
                             let fix_btn = ui.add_enabled(known, egui::Button::new(fix.title())).on_hover_text(tr("Quick fix: one undo step")).on_disabled_hover_text(tr("The plugin of the quick fix is switched off"));
                             if fix_btn.clicked() {
                                 action = Some(Action::Edit(Step::Fix { command: fix.command.clone(), args: fix.args.clone(), check: issue.check.clone() }));
+                                ui.close();
+                            }
+                            let all = fixes_of_kind(&issues, issue);
+                            if all.len() > 1 && ui.add_enabled(known, egui::Button::new(tr_fmt!("Fix all {} of this kind", all.len()))).on_hover_text(tr("The quick fixes of all open messages of this kind in the project: one undo step")).clicked() {
+                                action = Some(Action::Edit(Step::FixAll { fixes: all, check: issue.check.clone() }));
                                 ui.close();
                             }
                         }

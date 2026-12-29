@@ -81,6 +81,10 @@ propriétés, et pour les liaisons choisies dans le volet Liaisons ; *(plusieurs
 l'article avec lesquels une liaison est réalisée, aussi ceux de sa classe, de son potentiel ou du projet. La *Description* y est une remarque sur la liaison, que
 les formats de rapport peuvent montrer.
 
+**Seulement le numéro de fil** dans les propriétés d'un point de définition de liaison (`number_only` des commandes des points de définition) en fait un
+point pour le numéro et rien d'autre : ses autres valeurs disparaissent, les commandes en refusent de nouvelles, et les fils gardent les leurs, le conducteur
+de câble aussi. Une couleur saisie pour la liaison dans le volet Liaisons va à un autre de ses points, ou à un nouveau.
+
 Un **point de définition de potentiel** (*Insertion › Point de définition de potentiel*, symbole `pot_def`) se trouve sur un fil et nomme le
 potentiel de son réseau, aussi là où aucun symbole de potentiel n'est à une extrémité. Un clic en place un avec le nom que le réseau a déjà, ou un nom
 libre (`P1`) ; un glissement sur plusieurs fils en place un sur chacun. La liaison entre les appareils reste une seule. Les propriétés du point,
@@ -91,6 +95,7 @@ conducteur, article et calque, pour tout le potentiel.
 terminaison (nue, embout, cosse), la longueur de l'embout et la longueur de dénudage, comme l'implantation d'armoire ; la liste de câblage, les
 fichiers des machines à fils et la nomenclature les reprennent. Une longueur de dénudage fixée à la main, en millimètres entiers, reste jusqu'à
 *Réinitialiser* ou une autre terminaison. Commandes : `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+Sans elle, une extrémité nue est dénudée comme l'article de son appareil le dit pour le point de connexion ([articles](parts.md)), avant toute valeur par défaut ci-dessous.
 
 Où rien n'est choisi à une extrémité, à son point de connexion ni à son appareil, les **valeurs par défaut** comptent : *Extrémités du fil* de la classe
 de liaison, puis du potentiel (un signal prend celles de son potentiel), puis du projet, avec une terminaison et une longueur de dénudage. Un niveau qui
@@ -177,7 +182,7 @@ câble.
 
 Les conducteurs d'un câble se saisissent comme désignations séparées par des espaces (`BN BK GY GNYE`)
 ou en notation abrégée : `4x1.5` donne les conducteurs 1 à 4 de 1,5 mm², `4G1.5` trois conducteurs et le
-conducteur de protection GNYE, `2x2x0.5` deux paires, `3x14 AWG` une taille en AWG, et `4G` les conducteurs
+conducteur de protection GNYE, `2x2x0.5` deux paires torsadées, `3x14 AWG` une taille en AWG, et `4G` les conducteurs
 seuls. Les fils restent sur les conducteurs à leur place. Entrée ou la sortie du champ prend les
 conducteurs ; une notation qui ne donne pas de câble (`3x120+70`, `0x1.5`) est refusée avec la raison. `add_cable` et `set_cable` prennent la même chose dans `cores`.
 
@@ -275,6 +280,15 @@ est un autre blindage ; saisi à la seule ligne qui montre un blindage, il le re
 ligne. Une ligne raccourcie n'enlève aucun conducteur au blindage. La vérification des conducteurs de câble signale un nom
 dont le câble n'a pas de blindage et un conducteur croisé que le blindage ne couvre pas ; `show_shield` avec le même nom
 ajoute le conducteur.
+
+**Paires de conducteurs** dans le même menu dit quels conducteurs sont torsadés entre eux : par paires ou en quartes étoile, dans
+l'ordre des conducteurs, sans le conducteur de protection. Saisir les conducteurs comme `2x2x0.5` le fait aussi, de même qu'un article
+de câble dont les données les nomment (`Core pairs: 1 1 2 2`). La propriété *Paires de conducteurs* du câble accepte toute autre
+répartition. Chaque conducteur montre sa paire dans le navigateur, et la vérification `cable_cores` signale une paire d'un seul conducteur.
+
+*Paire de conducteurs* dans les propriétés d'un point de définition de liaison (`pair` de ses commandes) nomme la paire à laquelle appartient sa liaison :
+Réaffecter les conducteurs, Collecter les liaisons et une ligne de définition ne la mettent que sur un conducteur de cette paire, et `cable_cores`
+signale un conducteur d'une autre paire. Si le champ est vide, tout conducteur convient.
 
 **Collecter les liaisons** dans le même menu trouve les fils à côté d'un câble : les liaisons qui ne sont sur
 aucun câble, dans aucun faisceau et ne sont pas des ponts, et qui relient les deux mêmes appareils qu'une
@@ -544,6 +558,35 @@ les points de connexion en face, `add_break_point`, `update_connection_symbol`,
 `list_connection_symbols` (type, cheminement, liens et les fils de chacun).
 `autoconnect` prend aussi les identifiants de symboles de liaison.
 
+**Conducteur à travers un transformateur de courant** : avec *Le conducteur passe à travers* dans les propriétés d'un transformateur de courant
+(`function.conductor_passes`), le conducteur de son primaire le traverse d'un seul tenant, comme dans un transformateur torique ou à barre. La liaison va
+alors de l'appareil placé avant à celui placé après, avec un numéro, une longueur et deux extrémités de fil ; P1 et P2 montrent seulement où elle passe.
+Les potentiels, le courant et la protection passent comme avant. `list_connections` et les formats de rapport nomment les transformateurs qu'une liaison
+traverse (`feedthroughs`), pour qui câble d'après la liste ; là où plusieurs liaisons partagent les fils d'un réseau, aucun n'est nommé. Sans ce réglage,
+les fils se terminent en P1 et P2.
+
+**Épissures et raccords de fil** (symboles *Épissure*, *Épissure, quatre raccordements* et *Raccord de fil* parmi les bornes) sont des appareils avec un
+repère et des articles. Chaque fil s'y termine et forme une liaison à lui, tandis que le potentiel passe, contrairement à une pièce en T, qui dit seulement
+comment un réseau est câblé. *Liaisons continues* dans les propriétés d'une épissure (`function.continuous_points`, p. ex. `1:2`, ou `1:2 3:4` pour quatre
+raccordements) nomme les points de raccordement entre lesquels un conducteur passe sans être coupé, comme avec une dérivation serrée sur un fil : c'est une
+seule liaison avec un numéro et une longueur, les listes nomment l'épissure parmi celles qu'elle traverse (`feedthroughs`), et la dérivation se termine
+toujours à l'épissure. La vérification *Liaisons continues des épissures* (`continuous_connections`) signale une paire où aucun conducteur ne passe, par
+exemple avec un point de raccordement que l'épissure n'a pas.
+
+**Les jeux de barres dans le schéma** (symboles *Raccordement de jeu de barres*, à un ou deux raccordements) se dessinent comme des points de raccordement isolés
+là où un fil rejoint la barre, sur n'importe quelle page. Tous les points portant le repère de la barre forment un seul conducteur : le potentiel et le signal de
+l'un sont aussi ceux des autres, tandis que chaque fil à la barre est une liaison à lui, avec son numéro et sa longueur. Les points n'ont pas besoin de
+désignation ; un point placé après un autre prend le repère de la barre.
+Une copie de quelques points d'une barre y reste. Une copie de toute la barre, ou une barre d'une macro ou d'un autre projet, est une barre à part avec le
+prochain repère libre si le sien est pris, pour ne jamais rejoindre l'autre sans demande ; une macro insérée avec *Garder les repères* la rejoint. Le premier point d'une barre montre des références croisées vers les autres pages de la
+barre, et les points de ces pages renvoient au premier.
+
+**Les faisceaux** dessinent plusieurs fils comme une seule ligne : chaque fil entre dans le faisceau à un *Raccordement de faisceau* et en sort à un autre du même
+numéro. Les deux forment une seule liaison, sur une page ou sur plusieurs. Un nouveau raccordement prend le dernier faisceau placé et son numéro suivant ; le nom du
+faisceau et le numéro sont dans les propriétés. Copier les raccordements d'une extrémité donne l'autre : les copies gardent le faisceau et les numéros. Les deux
+extrémités copiées ensemble, et un faisceau d'une macro, reçoivent leur propre nom de faisceau si le leur est pris. La ligne du faisceau est dessinée comme un graphique
+et ne relie rien. La vérification *Raccordements de faisceau* (`bundle_points`) signale un raccordement hors faisceau et un numéro que plus de deux raccordements ont.
+
 ## Couper une section
 
 *Accueil › Couper la section* coupe la sélection en gardant ses liaisons : chaque fil qui quitte la section se termine à un
@@ -631,6 +674,8 @@ liaisons par numéro ; *Choisir la vue* dans son menu (`⋯`) les groupe par sou
 Un clic choisit une liaison et la montre, Ctrl en ajoute d'autres et Maj une plage ; numéro, couleur, section et classe au-dessus de la
 liste sont ceux des liaisons choisies et se modifient pour toutes à la fois, sur leurs points de définition ; une liaison sans point en
 reçoit un. Un champ vidé retire la valeur, de sorte que classe, potentiel et projet comptent. Commande : `update_connections`.
+Après la modification d'un numéro de fil à cet endroit, dans les propriétés d'un fil ou dans celles d'un point de définition, l'éditeur propose de donner le nouveau aux autres liaisons qui ont encore l'ancien (commande
+`carry_over_wire_number`) ; les liaisons sur des pages validées et celles d'un type de potentiel que la numérotation des fils laisse de côté gardent le leur.
 Les **liaisons non placées** relient deux points de raccordement sans dessin : *Nouvelle liaison non placée* dans le volet, ou
 `add_unplaced_connection`. Le volet les montre en italique, et les listes et rapports les contiennent. La liaison dessinée plus tard entre les deux
 points reprend leurs valeurs, et la liaison non placée disparaît. *Supprimer le placement* dans le menu d'une liaison dessinée retire ses fils et
@@ -677,7 +722,7 @@ valeur du reste), le nombre de chiffres du compteur et le pas, et les types de p
 qui ne reçoivent pas de numéro (par exemple PE). Commandes : `renumber_devices`,
 `renumber_pages`, `set_wire_numbering`.
 
-La numérotation des pages peut ne prendre que les pages choisies dans le navigateur. *Garder les écarts entre les numéros* les déplace telles quelles : les pages 1, 2, 3 et 8 à partir de 2 deviennent 2, 3, 4 et 9, et le pas ne compte pas. *Garder le texte autour des numéros* change `E12b` en `E5b` et laisse son nom à une page sans numéro ; sinon le texte disparaît. Les sous-pages restent avec la page précédente, sont comptées à partir de 1 pour chaque page ou deviennent des pages. `renumber_pages` prend `keep_interval`, `keep_text`, `count_subpages` et `subpages` ; avec `dry_run`, elle liste seulement les nouveaux noms et les conflits.
+La numérotation des pages peut ne prendre que les pages choisies dans le navigateur. *Garder les écarts entre les numéros* les déplace telles quelles : les pages 1, 2, 3 et 8 à partir de 2 deviennent 2, 3, 4 et 9, et le pas ne compte pas. *Garder le texte autour des numéros* change `E12b` en `E5b` et laisse son nom à une page sans numéro ; sinon le texte disparaît. Les sous-pages restent avec la page précédente, sont comptées à partir de 1 pour chaque page ou deviennent des pages. Un nom de la liste peut être corrigé avant la numérotation ; les pages suivantes sont comptées comme sans lui, et *Abandonner les noms corrigés* reprend les numéros. `renumber_pages` prend `keep_interval`, `keep_text`, `count_subpages`, `names` et `subpages` ; avec `dry_run`, elle liste seulement les nouveaux noms et les conflits.
 
 La numérotation des pages liste les anciens et les nouveaux noms ; un nom qu'une autre page de la même désignation a alors aussi, par exemple une page validée ou non choisie, est en rouge, et la numérotation est refusée tant qu'il en reste.
 
@@ -697,3 +742,11 @@ fonctions d'un appareil gardent son repère ; déplacer un appareil ne le change
 leurs emplacements. Un numéro attribué une fois n'est plus réattribué, sauf si *Combler
 les trous des appareils supprimés* est choisi ; chaque repère attribué automatiquement
 est marqué dans l'historique. Commandes : `device_tags`, `next_device_tag`.
+
+*Au placement d'un symbole* choisit entre un numéro, un repère à numéroter plus tard (`-K1?`, aucun numéro
+n'est consommé) et aucun repère. Sans repère, un appareil et ses contacts restent sans nom ; bornes,
+connecteurs, épissures, raccordements de jeu de barres, cartes API, boîtes d'appareil et articles placés en reçoivent toujours un, comme un symbole
+dont le repère a été saisi. *Numérotation des appareils…* avec *Aussi les appareils sans repère* numérote
+les fonctions principales sans repère sur les pages de schéma ; les contacts sans repère n'en reçoivent
+pas, car leur appareil n'est pas connu. D'ici là, le contrôle `open_tags` nomme ces appareils.
+Commandes : `device_tags` avec `insertion`, `renumber_devices` avec `untagged`.

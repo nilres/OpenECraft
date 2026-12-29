@@ -9,14 +9,14 @@ use crate::project::{device_title, sort_groups, structure_tree, Node};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::block_format::{self, compare, describe, evaluate_text, Dep, ERROR_TEXT};
 use openecraft_core::format_lang::{parse, paths, print, Expr, Kind, Span, Value};
-use openecraft_core::forms::{LevelKey, ReportRoot, ViewDef};
+use openecraft_core::forms::{LevelKey, ReportColumn, ReportRoot, ViewDef};
 use openecraft_core::index::Index;
 use openecraft_core::model::{natural_cmp, ConnDef, Project, Wire};
 use openecraft_core::parts::PartsDb;
 use openecraft_core::properties::{keep_device_symbols, Object, ObjectClass};
 use openecraft_core::schema::path::naming;
 use openecraft_core::sections;
-use openecraft_core::netlist::{pin_designation, Connection, ConnectionKey, PinRef};
+use openecraft_core::netlist::{self, pin_designation, Connection, ConnectionKey, PinRef};
 use openecraft_core::structure::{self, Dt, WorkArea};
 use openecraft_core::unplaced;
 use openecraft_core::{conndef, potentials, wirenum};
@@ -221,8 +221,17 @@ pub fn wire_units(prj: &Project, an: &Analysis) -> Vec<WireUnit> {
     // The colour and cross-section each wire shows, and the first connection over it.
     let mut passed = HashMap::new();
     let made: HashMap<u64, potentials::WireProps> = an.open.nets.iter().filter(|n| !n.wires.is_empty()).flat_map(|n| potentials::net_values(prj, &an.netlist, n, &mut passed)).collect();
+    // The potential each wire is on now; its data stays when a terminal is opened.
+    let drawn = an.drawn(prj);
+    let potential_of: HashMap<u64, String> = if std::ptr::eq(drawn, &*an.netlist) {
+        HashMap::new()
+    } else {
+        let mut passed = HashMap::new();
+        an.open.nets.iter().filter(|n| !n.wires.is_empty()).flat_map(|n| potentials::net_values(prj, drawn, n, &mut passed)).map(|(wire, props)| (wire, props.potential)).collect()
+    };
+    let connections = netlist::connections_as_drawn(prj, &an.connections);
     let mut over: HashMap<u64, &Connection> = HashMap::new();
-    for c in an.connections.iter() {
+    for c in connections.iter() {
         for w in c.wires.iter() {
             over.entry(w.1).or_insert(c);
         }
@@ -247,7 +256,7 @@ pub fn wire_units(prj: &Project, an: &Analysis) -> Vec<WireUnit> {
                 wires: net.wires.clone(),
                 source,
                 target,
-                potential: props.potential,
+                potential: potential_of.get(&first.1).cloned().unwrap_or(props.potential),
                 color: props.color,
                 cross_section: props.cross_section,
                 class: of(|w| &w.class),
@@ -264,7 +273,7 @@ pub fn wire_units(prj: &Project, an: &Analysis) -> Vec<WireUnit> {
             plans.entry(ConnectionKey::new(a.into(), b.into())).or_insert((cd.id, cd));
         }
     }
-    let unplaced = an.connections.iter().filter(|c| !plans.is_empty() && c.wires.is_empty()).filter_map(|c| plans.get(&c.key).map(|p| (c, p)));
+    let unplaced = connections.iter().filter(|c| !plans.is_empty() && c.wires.is_empty()).filter_map(|c| plans.get(&c.key).map(|p| (c, p)));
     units.extend(unplaced.map(|(c, &(plan, cd))| WireUnit {
         number: c.number.clone(),
         points: format!("{} – {}", pin_designation(prj, c.a), pin_designation(prj, c.b)),
@@ -817,6 +826,35 @@ pub fn object_title(prj: &Project, def: &ViewDef, object: &Object, structured: b
 /// The texts of a row in the columns of the view.
 pub fn cells(prj: &Project, def: &ViewDef, row: &Row) -> Vec<String> {
     def.columns.iter().map(|c| if c.format.trim().is_empty() { String::new() } else { shown(value_of(prj, row, &c.format)) }).collect()
+}
+
+/// The values the format `property` has at the objects of a view without its filter, each with the number of
+/// objects that have it, in natural order: what a line of its filter can ask for.
+pub fn values(prj: &Project, idx: &Index, an: Option<&Analysis>, checks: &HashMap<String, String>, def: &ViewDef, property: &str) -> Result<Vec<(String, usize)>, String> {
+    if property.trim().is_empty() {
+        return Ok(Vec::new());
+    }
+    let all = ViewDef { name: def.name.clone(), root: def.root.clone(), columns: vec![ReportColumn { format: property.into(), ..Default::default() }], ..Default::default() };
+    let found = rows_with(prj, idx, an, checks, None, &all)?;
+    let _kept = keep_device_symbols(prj);
+    let (mut counts, mut error) = (HashMap::<String, usize>::new(), None);
+    for row in &found.rows {
+        match value_of(prj, row, property) {
+            Value::Error(e) => error = error.or(Some(e)),
+            v => {
+                let text = v.text();
+                if !text.trim().is_empty() {
+                    *counts.entry(text.trim().to_string()).or_default() += 1;
+                }
+            }
+        }
+    }
+    if let (true, Some(e)) = (counts.is_empty(), error) {
+        return Err(e);
+    }
+    let mut out: Vec<(String, usize)> = counts.into_iter().collect();
+    out.sort_by(|a, b| natural_cmp(&a.0, &b.0).then_with(|| a.0.cmp(&b.0)));
+    Ok(out)
 }
 
 /// The value of a format at a row: the names of a numbering unit, a message, a comment or a place

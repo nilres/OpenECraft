@@ -51,6 +51,12 @@ impl App {
                         ui.add(openecraft_ui::ui_kit::text_field(ui, &mut s.format, 220.0).hint_text(FORMAT_HINT).font(egui::TextStyle::Monospace));
                         ui.end_row();
                     }
+                    ui.label(tr("At PLC points"));
+                    ui.horizontal(|ui| {
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut s.plc_format, 160.0).hint_text(PLC_FORMAT_HINT).font(egui::TextStyle::Monospace)).on_hover_text(tr("Format of the connections at PLC inputs and outputs, whatever the scheme: {address}, {byte}, {bit}, {card}, {symbolic} and the other placeholders of the numbering with PLC data, and {n}; empty: like all others"));
+                        ui.add_enabled(!s.plc_format.trim().is_empty(), egui::Checkbox::new(&mut s.plc_net, tr("Also behind terminals")));
+                    });
+                    ui.end_row();
                     ui.label(tr("No numbers for"));
                     ui.horizontal_wrapped(|ui| {
                         for kind in openecraft_core::potentials::PotentialKind::ALL {
@@ -65,6 +71,9 @@ impl App {
                     });
                     ui.end_row();
                 });
+                if let Some(e) = Some(&s.plc_format).filter(|f| !f.trim().is_empty()).and_then(|f| openecraft_core::plc_numbering::wire_format(f).err()) {
+                    ui.colored_label(ui.visuals().error_fg_color, e);
+                }
                 if s.scheme == NumberScheme::Format {
                     ui.label(RichText::new(tr("Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.")).weak());
                 }

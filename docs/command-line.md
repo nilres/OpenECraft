@@ -110,6 +110,21 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   or `history/` is taken only when it leads to a file the copy takes from these folders
   anyway: a link to a folder, out of the project folder or to nothing is left out, and
   the answer names it in `left_out`. The same holds for an archive.
+- **Rescuing a project**: `rescue_project` saves a copy of a project that cannot be saved
+  or opened because it holds numbers no file can hold (NaN, infinity, too large for the
+  field). `--path <file>` names a project file, archive or project folder that cannot be
+  opened; without it the open project is copied. Without `--output` it lists the numbers
+  with their field and object and says which need a value (`needs_value`). With
+  `--output <new file>` it writes the copy: drawn positions get the default of their
+  field, a price that is missing is not set, and all others are taken from
+  `--values '{"electrical.supply.voltage": 400}'`; without them it refuses and names the
+  fields, it never makes a value up. Where `may_be_unknown` says so, `null` answers that
+  nobody knows the value: the copy then keeps a finding that names it until it is entered.
+  A limit that does not hold (`null` too) is said by a person, in the editor. Changes in
+  the operation journal of a project folder come along; those that do not fit are named. The project property `Replaced values` of the copy
+  lists what was replaced or entered, by whom and when. The original is only read. A copy
+  that would change a released revision, an approval or a signature is left to a person, in
+  the editor; a value entered for the safety checks is recorded as changed by a program.
 - **Names of files made from a project name**: the name of a project (`new_project`,
   `set_project_info`) may hold any character. A file or folder named after a project
   (Save as, exports, the vault, new project folders and copies) gets `_` in place of the
@@ -365,7 +380,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   parts nothing names, structure identifiers and page codes nothing uses, dictionary
   entries of texts that are gone, property arrangements nothing takes and property values
   no definition explains (also those of a newer version and of removed properties); `--dry_run false` removes them in one undo step, and `--parts`,
-  `--structure`, `--translations`, `--schemes` and `--unknown false` leave a kind out. What
+  `--structure`, `--translations`, `--schemes` and `--unknown false` leave a kind out. `--planning true` also takes the
+  completed planning data: planned devices refined into a device that has their values, and the containers and segments with
+  nothing else in them; the devices stay, the planned power and voltage go too. `--within =A1+CAB1` (or `=A*`) limits it to
+  what lies within that structure: identifiers, planning data and property values of pages, symbols, devices and cables.
+  Parts, translations, property arrangements and page codes have no place in the structure and stay then. What
   the pages of a revision show stays and is listed (`kept_for_revisions`).
   `remove_resolved_state` drops the accepted check messages that no finding of the
   built-in checks matches any more (those of checks switched off or of plugins stay).
@@ -385,7 +404,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `reorganize_project` keeps a copy of a project folder beside it
   (`<folder>.reorganized-<date>.bak`), writes every file again in the current layout and
   format, removes the files of pages and records the project no longer has and runs the
-  data check of `check_project_data`. In the editor: Project data › Project maintenance.
+  data check of `check_project_data`. It refuses a folder whose operation journal still holds changes: open the project
+  and save it first. In the editor: Project data › Project maintenance.
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page, and a second one,
   `<id>.graphics.json`, for the lines, shapes, dimensions and pictures and the document
@@ -600,9 +620,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   conflicts in `replay_conflicts`, the tool `replay_conflicts` lists them per object and
   property with both values, and `take_replayed --take 0,2` takes the journal's values of
   the ones named as one step (without `--take` all keep the files' values); the editor asks
-  the same in *File › Project information › Conflicts of the operation journal*. The conflicts wait only while
-  the project is open: once the files are written (the editor writes them soon after opening),
-  the files' values stay. A second editor that opens the folder joins the first in the same way
+  the same in *File › Project information › Conflicts of the operation journal*. The conflicts wait in
+  `journal/undecided.json` of the folder until they are decided, also after a crash. A change
+  made again on files another program changed is judged by what they say then: a step that would
+  change a page released meanwhile, or something protected meanwhile, is left out whole. The step
+  of a person waits among the conflicts with the reason; it can be taken once the next revision
+  is started, and waits on when others are taken. The step of an agent or of another program is
+  refused and named in a warning. A second editor that opens the folder joins the first in the same way
   and shows its changes; when the first closes, the second takes over the folder and its
   journal. `fold_journal` is for the pre-commit hook of git: it asks the editor to
   write its journal into the files and fails while changes of the journal are not in the

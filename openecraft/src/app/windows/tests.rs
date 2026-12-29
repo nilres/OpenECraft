@@ -426,29 +426,58 @@ fn groups_typed_on_a_page_of_a_report_block_are_one_step_with_the_block() {
     assert_eq!(project(&session), after);
 }
 
-/// Runs `f` on a project that holds numbers that are not numbers: it is refused, nothing changed (compared as JSON,
-/// where such a number equals itself) and no step was made.
-fn refused_with_nan(session: &mut Session, f: impl FnOnce(&mut Session) -> Result<(), String>) {
+/// Runs `f` on a project that holds numbers that are not numbers: it is one step, and undo takes back all of it and nothing
+/// else (compared as JSON, where such a number equals itself).
+fn one_step_beside_nan(session: &mut Session, f: impl FnOnce(&mut Session) -> Result<(), String>) {
     let (before, rev) = (serde_json::to_value(project(session)).unwrap(), session.history.rev);
-    assert!(f(session).is_err());
+    f(session).unwrap();
     session.commit(true);
+    assert_eq!(session.history.rev, rev + 1);
+    let after = serde_json::to_value(project(session)).unwrap();
+    assert_ne!(after, before);
+    session.undo();
     assert_eq!(serde_json::to_value(project(session)).unwrap(), before);
-    assert_eq!(session.history.rev, rev);
+    session.redo();
+    assert_eq!(serde_json::to_value(project(session)).unwrap(), after);
+    session.undo();
     assert!(!session.has_open_ops());
 }
 
+/// Runs `f`, which brings a number that is not a number to a project that holds others: it is refused, nothing changed
+/// (compared as JSON) and no step was made.
+#[track_caller]
+fn refused_with_nan(session: &mut Session, f: impl FnOnce(&mut Session) -> Result<(), String>) {
+    let (before, steps) = (serde_json::to_value(project(session)).unwrap(), session.history.undo_steps());
+    assert!(f(session).is_err());
+    session.commit(true);
+    assert_eq!(serde_json::to_value(project(session)).unwrap(), before);
+    assert_eq!(session.history.undo_steps(), steps);
+    assert!(!session.has_open_ops());
+}
+
+/// Every edit of such a project was refused before, the one that corrects the number too.
 #[test]
-fn an_edit_of_a_project_with_numbers_that_are_not_numbers_is_refused_cleanly() {
+fn an_edit_of_a_project_with_numbers_that_are_not_numbers_is_one_step() {
     let mut session = Session::new(rich_project(true), None);
     let page = PageAt::of(&session.prj, 1);
-    refused_with_nan(&mut session, |s| {
+    one_step_beside_nan(&mut session, |s| {
         let before = PageFields::of(&s.prj.pages[1]);
         open_page(s, page, &before, &PageFields { name: "2a".into(), ..before.clone() })
     });
-    refused_with_nan(&mut session, |s| open_grid(s, openecraft_core::grid::Grid { reserve: 12.0, ..s.prj.grid.clone() }));
-    refused_with_nan(&mut session, |s| open_info(s, openecraft_core::model::ProjectInfo { name: "Other".into(), ..s.prj.info.clone() }));
-    refused_with_nan(&mut session, |s| page_step(s, page, PageStep::Scale(20.0)));
-    refused_with_nan(&mut session, |s| project_step(s, ProjectStep::RemoveLogo));
+    one_step_beside_nan(&mut session, |s| open_grid(s, openecraft_core::grid::Grid { reserve: 12.0, ..s.prj.grid.clone() }));
+    one_step_beside_nan(&mut session, |s| open_info(s, openecraft_core::model::ProjectInfo { name: "Other".into(), ..s.prj.info.clone() }));
+    one_step_beside_nan(&mut session, |s| page_step(s, page, PageStep::Scale(20.0)));
+    one_step_beside_nan(&mut session, |s| project_step(s, ProjectStep::RemoveLogo));
+    let last = PageAt::of(&session.prj, session.prj.pages.len() - 1);
+    one_step_beside_nan(&mut session, |s| page_step(s, last, PageStep::Scale(20.0)));
+    // A new one is refused, also together with a sound change of the same step.
+    refused_with_nan(&mut session, |s| page_step(s, page, PageStep::Scale(f32::NAN)));
+    refused_with_nan(&mut session, |s| page_step(s, page, PageStep::Scale(f32::INFINITY)));
+    refused_with_nan(&mut session, |s| open_grid(s, openecraft_core::grid::Grid { country: "FR".into(), reserve: f32::NAN, ..s.prj.grid.clone() }));
+    refused_with_nan(&mut session, |s| {
+        let logo = openecraft_core::model::CoverLogo { x: 15.0, y: f32::NAN, width: 40.0, height: 20.0 };
+        open_info(s, openecraft_core::model::ProjectInfo { name: "Other".into(), cover_logo: Some(logo), ..s.prj.info.clone() })
+    });
 }
 
 /// F02.6: the Grid row follows the rule of the Grid size menu and `set_page --grid`: a released page cannot take a grid
@@ -535,6 +564,38 @@ fn a_part_chosen_to_replace_another_is_the_step_replace_part() {
     assert!(e.contains(&old.number), "{e}");
 }
 
+/// #2413: the part of one terminal changed those of all.
+#[test]
+fn a_part_chosen_for_a_terminal_is_one_step_and_leaves_the_others() {
+    use openecraft_core::strips::{own_parts, terminals};
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let db = openecraft_core::parts::PartsDb::new(openecraft_core::parts::default_catalog());
+    let parts = |s: &Session| own_parts::blocks(&s.prj, "-X1").into_iter().map(|b| b.part).collect::<Vec<_>>();
+    let ids: Vec<u64> = terminals(&session.prj, "-X1").iter().map(|t| t.id).collect();
+    let mut expected = parts(&session);
+    let old = expected.clone();
+    for (scope, changed) in [(Some(&ids[3..]), 3..4), (Some(&ids[1..3]), 1..3), (None, 0..4)] {
+        one_step(&mut session, "set_terminal_part", |s| set_terminal_part(s, &db, "-X1", scope, Some("GEN.TB-35")).map(|note| assert_eq!(note, None)));
+        expected[changed].fill("GEN.TB-35".into());
+        assert_eq!(parts(&session), expected);
+    }
+    for _ in 0..3 {
+        session.undo();
+    }
+    assert_eq!(parts(&session), old);
+}
+
+#[test]
+fn the_part_selection_of_a_selected_terminal_is_for_it_alone() {
+    let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
+    let t = openecraft_core::strips::terminals(&app.session.prj, "-X1").remove(1);
+    app.session.page = t.page;
+    app.editor.selection = [t.id].into();
+    app.run(&ctx, Cmd::PartSelection);
+    assert!(app.parts_ui.selector_open() && app.parts_ui.replacing().is_none(), "not in place of the part of the strip");
+    assert_eq!(app.parts_ui.terminals().and_then(|s| s.ids.clone()), Some(vec![t.id]));
+}
+
 #[test]
 fn drawing_the_part_selection_and_the_parts_pane_writes_nothing() {
     let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
@@ -568,6 +629,50 @@ fn a_viewer_of_a_shared_project_is_not_asked_about_its_text_heights() {
     app.text_heights_window(&ctx);
     // The question of another project stays.
     assert_eq!(app.text_heights, [app.current + 1].into());
+}
+
+/// The question is drawn in the main window, which a click there brings to the front.
+#[test]
+fn the_text_heights_of_a_project_window_are_answered_in_the_main_window() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.own_windows = true;
+    app.text_heights.clear();
+    let mut old = Project::new_default();
+    old.info.name = "Older".into();
+    old.info.properties.remove(openecraft_core::text_sizes::ISO_TEXT_HEIGHTS);
+    app.open_project_window(old, None);
+    let n = *app.projects.ids().last().unwrap();
+    assert_eq!((app.current, app.text_heights.clone()), (crate::projects::MAIN, [n].into()));
+    let before = app.session.history.rev;
+    let frame = |app: &mut App, events: Vec<egui::Event>| {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1000., 800.))), events, ..Default::default() };
+        let output = ctx.run_ui(input, |ui| app.text_heights_window(ui.ctx()));
+        let mut texts = Vec::new();
+        output.shapes.iter().for_each(|clipped| placed(&clipped.shape, &mut texts));
+        output.drop_without_applying_deltas();
+        texts
+    };
+    frame(&mut app, Vec::new());
+    let texts = frame(&mut app, Vec::new());
+    assert!(texts.iter().any(|(text, _)| text == "Older"), "names the project: {texts:?}");
+    let pos = texts.iter().find(|(text, _)| text == "Keep the values").expect("asked").1;
+    let button = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    frame(&mut app, vec![egui::Event::PointerMoved(pos)]);
+    frame(&mut app, vec![button(true)]);
+    frame(&mut app, vec![button(false)]);
+    assert!(app.text_heights.is_empty(), "answered");
+    assert!(openecraft_core::text_sizes::is_iso(&app.session_of(n).unwrap().prj));
+    assert_eq!((app.current, app.session.history.rev), (crate::projects::MAIN, before), "the main project is as it was");
+}
+
+/// The texts `shape` draws and the middle of each.
+fn placed(shape: &egui::Shape, texts: &mut Vec<(String, egui::Pos2)>) {
+    match shape {
+        egui::Shape::Text(text) => texts.push((text.galley.text().to_string(), text.visual_bounding_rect().center())),
+        egui::Shape::Vec(shapes) => shapes.iter().for_each(|shape| placed(shape, texts)),
+        _ => {}
+    }
 }
 
 #[test]

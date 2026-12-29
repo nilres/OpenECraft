@@ -5,6 +5,7 @@
 2D front view: {} elements	2D-frontvy: {} element
 3D model: {} triangles, {} × {} × {} mm	3D-modell: {} trianglar, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Ett katalog-id får inte vara tomt eller innehålla blanksteg
+A confirmed save is not in the files yet, the server keeps trying: {}	En bekräftad lagring finns ännu inte i filerna, servern fortsätter att försöka: {}
 A directory id must not be empty or contain blanks or ':'	Ett katalogtjänst-id får inte vara tomt eller innehålla mellanslag eller ':'
 A grant needs a user or a group	En tilldelning behöver en användare eller en grupp
 A group name must not be empty or contain ':'	Ett gruppnamn får inte vara tomt eller innehålla ':'
@@ -13,6 +14,7 @@ A part number must not be empty or start or end with blanks	Ett artikelnummer f�
 A project names who changed it last.	Ett projekt anger vem som senast ändrade det.
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	En roll är en uppsättning rättigheter. Tilldelningar ger en användare eller grupp en roll för projekt (* och ? som jokertecken, * för alla); en nekande tilldelning tar bort rollens rättigheter, oavsett vad andra tilldelningar ger.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	En roll är en uppsättning rättigheter. Tilldelningar ger en användare eller grupp en roll för en tillverkares artiklar (* och ? som jokertecken, * för alla); en nekande tilldelning tar bort rollens rättigheter, oavsett vad andra tilldelningar ger.
+A save failed, the stored project is unchanged: {}	En lagring misslyckades, det sparade projektet är oförändrat: {}
 A user name must not be empty or contain blanks	Ett användarnamn får inte vara tomt eller innehålla blanksteg
 A workspace named {} exists already	Det finns redan en arbetsyta med namnet {}
 A workspace needs a name	En arbetsyta behöver ett namn
@@ -193,6 +195,8 @@ Feed-through terminal	Genomgångsplint
 Female insert	Hylsinsats
 Field distribution device	Fältfördelare
 Files and history ({} files)	Filer och historik ({} filer)
+Files another program changed and a save changed too are to be replaced by the project of the server: {}	Filer som både ett annat program och en lagring hade ändrat kommer att ersättas av serverns projekt: {}
+Files another program changed and a save changed too were replaced by the project of the server, also where a note before this one says that its version is kept: {}	Filer som både ett annat program och en lagring hade ändrat ersattes av serverns projekt, även där en tidigare anmärkning säger att dess version behålls: {}
 Files larger than {} MB are not stored: {}	Filer större än {} MB sparas inte: {}
 Filter fan	Filterfläkt
 Filter sessions…	Filtrera sessioner…

@@ -175,7 +175,7 @@ const PANEL: &str = r#"<partsmanagement>
   <constructionPosition offsetx="0" offsety="0" pos="1"/>
  </part>
  <terminal P_PART_TERMINAL_NAME="SIE.HMI">
-  <terminalPosition devicetag="X80" maxcrosssection="1.5" maxcrosssectionawg="16" maxwirecount="1" mincrosssection="0.2" mincrosssectionawg="24" name="1" xpos="147.49" ydir="-1" ypos="8.02" zpos="19.71"/>
+  <terminalPosition devicetag="X80" maxcrosssection="1.5" maxcrosssectionawg="16" maxwirecount="1" mincrosssection="0.2" mincrosssectionawg="24" strippinglength="8" mintighteningtorque="0.22" maxtighteningtorque="0.25" name="1" xpos="147.49" ydir="-1" ypos="8.02" zpos="19.71"/>
   <terminalPosition maxcrosssection="0" maxcrosssectionawg="12" maxwirecount="0" mincrosssection="0" mincrosssectionawg="0" name="FE" xpos="160" ydir="-1" ypos="16.4" zpos="12.68"/>
  </terminal>
  <construction P_PART_CONSTRUCTION_NAME="SIE.HMI" P_PART_CONSTRUCTION_DESCRIPTION="en_US@Rectangular;">
@@ -188,9 +188,11 @@ fn wire_limits_and_cutouts_are_read() {
     let p = &from_eplan_xml(PANEL).unwrap()[0];
     let x80 = p.connection_points.iter().find(|c| c.pin == "X80.1").unwrap();
     assert_eq!((x80.min_cross_section, x80.max_cross_section, x80.max_wires), (0.2, 1.5, 1));
+    assert_eq!((x80.strip, x80.min_torque, x80.max_torque), (8.0, 0.22, 0.25));
     // Without metric sizes the AWG size is converted: AWG 12 is 3.31 mm².
     let fe = p.connection_points.iter().find(|c| c.pin == "FE").unwrap();
     assert_eq!((fe.min_cross_section, fe.max_cross_section, fe.max_wires), (0.0, 3.31, 0));
+    assert!(!fe.has_clamp_data());
     // The rectangular drilling position is the cutout of the panel, not a hole: 6.5 mm
     // above the middle of the front.
     let md = &p.mounting_data;
@@ -669,4 +671,13 @@ fn the_erp_number_of_a_part_with_variants_is_the_one_of_its_base() {
     let parts = from_eplan_xml(xml).unwrap();
     assert_eq!(numbers(&parts), ["4711", "", "4713"]);
     assert_eq!(numbers(&from_eplan_xml(&to_eplan_xml(&parts)).unwrap()), ["4711", "", "4713"]);
+}
+
+/// A template of the terminal category is a terminal with its designation; its connection points have no plug.
+#[test]
+fn a_terminal_template_keeps_the_designation_of_the_terminal() {
+    let xml = r#"<r><part P_ARTICLE_PARTNR="ACME.TB-3"><variant><functiontemplate connectionDesignation="1&#10;2" functiondefcategory="100" functiondefgroup="1" functiondefid="1" terminalNr="U1"/><functiontemplate connectionDesignation="1&#10;2" functiondefcategory="100" functiondefgroup="1" functiondefid="1"/></variant></part></r>"#;
+    let part = from_eplan_xml(xml).unwrap().remove(0);
+    let read: Vec<_> = part.functions.iter().map(|f| (f.kind, f.pins.as_str(), f.designation.as_str())).collect();
+    assert_eq!(read, [(FnKind::Terminal, "1 2", "U1"), (FnKind::Terminal, "1 2", "")]);
 }

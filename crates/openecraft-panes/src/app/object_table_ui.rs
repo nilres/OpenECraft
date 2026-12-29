@@ -8,9 +8,11 @@ use openecraft_api::Plugins;
 use openecraft_core::model::properties::ObjectClass;
 use openecraft_core::model::Project;
 use openecraft_core::properties::{self, Object, TableCell};
+use openecraft_core::tables::scheme;
 use openecraft_core::tag_form::{self, Part};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu;
 use serde_json::json;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -54,6 +56,8 @@ pub struct ObjectTableUi {
     names: BTreeMap<String, String>,
     /// The column being named and the text typed.
     naming: Option<(String, String)>,
+    /// The scheme chosen or saved last.
+    scheme: String,
     made: Option<Made>,
     /// The cell being typed in: its row, and its key and text.
     editing: Option<(RowOf, (String, String))>,
@@ -61,7 +65,7 @@ pub struct ObjectTableUi {
 
 impl Default for ObjectTableUi {
     fn default() -> Self {
-        ObjectTableUi { rows: Vec::new(), columns: vec!["function.function_text".into(), "device.description".into()], names: BTreeMap::new(), naming: None, made: None, editing: None }
+        ObjectTableUi { rows: Vec::new(), columns: vec!["function.function_text".into(), "device.description".into()], names: BTreeMap::new(), naming: None, scheme: String::new(), made: None, editing: None }
     }
 }
 
@@ -69,6 +73,17 @@ impl ObjectTableUi {
     /// Empties the table; the columns stay.
     pub fn clear(&mut self) {
         (self.rows, self.made, self.editing) = (Vec::new(), None, None);
+    }
+
+    /// Takes the columns and their names from the scheme `name`; an empty name leaves them.
+    fn take_scheme(&mut self, prj: &Project, name: &str) -> Result<(), String> {
+        self.scheme = name.to_string();
+        let Some(p) = scheme::object_schemes(prj).into_iter().find(|p| p.name == name) else { return Ok(()) };
+        let columns = scheme::object_columns(prj, p)?;
+        self.columns = columns.iter().map(|c| c.0.clone()).collect();
+        self.names = columns.into_iter().filter(|c| !c.1.is_empty()).collect();
+        (self.naming, self.editing) = (None, None);
+        Ok(())
     }
 
     /// Adds what is selected on the page `page`: the functions with their devices, and the cables of the wires. What is
@@ -115,6 +130,52 @@ pub fn set_cells(session: &mut Session, plugins: &Plugins, objects: &[Object], k
     super::plugins_ui::run_named(session, plugins, "set_properties", json!({ "objects": objects.join(","), "values": { key: value } })).map(|_| ())
 }
 
+/// Saves the columns as the scheme `st.scheme` (an export profile, as those of *Edit in table*), or deletes it.
+fn scheme_step(session: &mut Session, plugins: &Plugins, st: &ObjectTableUi, delete: bool) -> Result<(), String> {
+    let (command, args) = if delete {
+        ("remove_export_profile", json!({ "name": st.scheme }))
+    } else {
+        let columns: Vec<(String, String)> = st.columns.iter().map(|k| (k.clone(), st.names.get(k).cloned().unwrap_or_default())).collect();
+        ("set_export_profile", json!({ "profile": scheme::object_profile(&session.prj, &st.scheme, &columns)? }))
+    };
+    super::plugins_ui::run_named(session, plugins, command, args).map(|_| ())
+}
+
+/// The schemes of the table: choose, save under a name, delete. Gives the reason of a refusal.
+fn schemes_bar(session: &mut Session, plugins: &Plugins, st: &mut ObjectTableUi, ui: &mut egui::Ui) -> Option<String> {
+    let known: Vec<String> = scheme::object_schemes(&session.prj).into_iter().map(|p| p.name.clone()).collect();
+    let (mut chosen, mut step) = (None, None);
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Scheme"));
+        let shown = known.iter().find(|n| **n == st.scheme).map_or(tr("(none)"), String::as_str);
+        egui::ComboBox::from_id_salt("object_table_scheme").selected_text(shown).show_ui(ui, |ui| {
+            for name in &known {
+                if ui.selectable_label(*name == st.scheme, name).clicked() {
+                    chosen = Some(name.clone());
+                }
+            }
+        }).response.on_hover_text(tr("Shows the columns of the scheme under their names"));
+        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.scheme, 140.0).hint_text(tr("Name")));
+        let named = !st.scheme.trim().is_empty() && !st.columns.is_empty();
+        if ui.add_enabled(named, egui::Button::new(tr("Save scheme"))).on_hover_text(tr("Keeps the columns and their names in the project; the scheme is an export profile that other projects can take over")).clicked() {
+            step = Some(false);
+        }
+        if ui.add_enabled(known.contains(&st.scheme), egui::Button::new(tr("Delete scheme"))).clicked() {
+            step = Some(true);
+        }
+    });
+    if let Some(name) = chosen {
+        return st.take_scheme(&session.prj, &name).err();
+    }
+    let delete = step?;
+    st.scheme = st.scheme.trim().to_string();
+    let refused = scheme_step(session, plugins, st, delete).err();
+    if delete && refused.is_none() {
+        st.scheme.clear();
+    }
+    refused
+}
+
 /// The value a column is filled with and the objects it goes to: the first value of the column, and the objects that
 /// have the property with another one.
 fn filling(objects: &[(RowOf, Object)], cells: &[Vec<Option<TableCell>>], column: usize) -> Option<(String, Vec<Object>)> {
@@ -127,6 +188,10 @@ fn filling(objects: &[(RowOf, Object)], cells: &[Vec<Option<TableCell>>], column
 /// Draws the pane; `selection`: what is selected on the page shown. Gives the reason of a refused change.
 pub fn object_table_pane(session: &mut Session, plugins: &Plugins, st: &mut ObjectTableUi, selection: &BTreeSet<u64>, ui: &mut egui::Ui) -> Option<String> {
     let mut write: Option<(Vec<Object>, String, String)> = None;
+    let refused = schemes_bar(session, plugins, st, ui);
+    if refused.is_some() {
+        return refused;
+    }
     openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             if ui.add_enabled(!selection.is_empty(), egui::Button::new(tr("Add the selection"))).on_hover_text(tr("The selected functions with their devices, and the cables of the selected wires; selections of further pages are added to them")).clicked() {
@@ -155,7 +220,7 @@ pub fn object_table_pane(session: &mut Session, plugins: &Plugins, st: &mut Obje
         ui.weak(tr("Select functions or wires on a page and add them; then go to the next page and add more."));
         return None;
     }
-    let (mut gone, mut dropped) = (None, None);
+    let (mut gone, mut dropped, mut moved) = (None, None, None);
     let editing = &mut st.editing;
     let (names, naming) = (&mut st.names, &mut st.naming);
     let prj = &session.prj;
@@ -172,6 +237,12 @@ pub fn object_table_pane(session: &mut Session, plugins: &Plugins, st: &mut Obje
                         if let (true, Some((value, to))) = (b.clicked(), fill) {
                             write = Some((to, key.clone(), value));
                         }
+                        if ui.add_enabled_ui(c > 0, |ui| icons::button(ui, Icon::ChevronLeft, tr("Move left"))).inner.clicked() {
+                            moved = Some((c, c - 1));
+                        }
+                        if ui.add_enabled_ui(c + 1 < columns.len(), |ui| icons::button(ui, Icon::ChevronRight, tr("Move right"))).inner.clicked() {
+                            moved = Some((c, c + 1));
+                        }
                         if icons::button(ui, Icon::Delete, tr("Remove the column")).clicked() {
                             dropped = Some(c);
                         }
@@ -180,6 +251,7 @@ pub fn object_table_pane(session: &mut Session, plugins: &Plugins, st: &mut Obje
             }
             ui.end_row();
             for ((row, object), values) in objects.iter().zip(cells) {
+                let menu = row_menu::begin(ui, ("object", row_salt(*row)));
                 if icons::button(ui, Icon::Delete, tr("Take the row out of the table")).clicked() {
                     gone = Some(*row);
                 }
@@ -217,11 +289,15 @@ pub fn object_table_pane(session: &mut Session, plugins: &Plugins, st: &mut Obje
                     }
                 }
                 ui.end_row();
+                menu.end(ui);
             }
         });
     });
     if let Some(row) = gone {
         st.rows.retain(|r| *r != row);
+    }
+    if let Some((a, b)) = moved {
+        st.columns.swap(a, b);
     }
     if let Some(c) = dropped {
         st.columns.remove(c);
@@ -229,17 +305,9 @@ pub fn object_table_pane(session: &mut Session, plugins: &Plugins, st: &mut Obje
     write.and_then(|(objects, key, value)| set_cells(session, plugins, &objects, &key, &value).err())
 }
 
-/// The title of the column `key` without a name of the user's.
-fn title_of(prj: &Project, key: &str) -> String {
-    match Part::of_column(key) {
-        Some(part) => tr_fmt!("Tag: {}", part.title()),
-        None => properties::valid_key(prj, key).map_or_else(|| key.to_string(), |d| d.title_of(key)),
-    }
-}
-
 /// The heading of a column; a double click names it, an empty name gives its title back.
 fn heading(ui: &mut egui::Ui, prj: &Project, key: &str, names: &mut BTreeMap<String, String>, naming: &mut Option<(String, String)>) {
-    let title = title_of(prj, key);
+    let title = scheme::object_title(prj, key);
     if let Some((_, text)) = naming.as_mut().filter(|n| n.0 == key) {
         let r = ui.add(egui::TextEdit::singleline(text).hint_text(title).desired_width(100.0));
         if !r.lost_focus() {

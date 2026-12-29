@@ -5,6 +5,7 @@
 2D front view: {} elements	2D čelní pohled: prvky: {}
 3D model: {} triangles, {} × {} × {} mm	3D model: trojúhelníky: {}, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Identifikátor katalogu nesmí být prázdný ani obsahovat mezery
+A confirmed save is not in the files yet, the server keeps trying: {}	Potvrzené uložení ještě není v souborech, server to zkouší dál: {}
 A directory id must not be empty or contain blanks or ':'	Id adresářové služby nesmí být prázdné ani obsahovat mezery nebo ':'
 A grant needs a user or a group	Přidělení potřebuje uživatele nebo skupinu
 A group name must not be empty or contain ':'	Název skupiny nesmí být prázdný ani obsahovat ':'
@@ -13,6 +14,7 @@ A part number must not be empty or start or end with blanks	Číslo artiklu nesm
 A project names who changed it last.	Projekt uvádí, kdo jej naposledy změnil.
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Role je sada práv. Přidělení dávají uživateli nebo skupině roli pro projekty (* a ? jako zástupné znaky, * pro všechny); odepírající přidělení práva role odebere bez ohledu na jiná přidělení.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Role je sada práv. Přidělení dávají uživateli nebo skupině roli pro artikly výrobce (* a ? jako zástupné znaky, * pro všechny); odepírající přidělení práva role odebere bez ohledu na jiná přidělení.
+A save failed, the stored project is unchanged: {}	Uložení se nezdařilo, uložený projekt je beze změny: {}
 A user name must not be empty or contain blanks	Uživatelské jméno nesmí být prázdné ani obsahovat mezery
 A workspace named {} exists already	Pracovní prostor s názvem {} již existuje
 A workspace needs a name	Pracovní prostor potřebuje název
@@ -193,6 +195,8 @@ Feed-through terminal	Průchozí svorka
 Female insert	Dutinková vložka
 Field distribution device	Polní rozbočovač
 Files and history ({} files)	Soubory a historie (soubory: {})
+Files another program changed and a save changed too are to be replaced by the project of the server: {}	Soubory, které změnil jiný program i uložení, budou nahrazeny projektem serveru: {}
+Files another program changed and a save changed too were replaced by the project of the server, also where a note before this one says that its version is kept: {}	Soubory, které změnil jiný program i uložení, byly nahrazeny projektem serveru, i když dřívější poznámka uvádí, že jeho verze zůstává: {}
 Files larger than {} MB are not stored: {}	Soubory větší než {} MB se neukládají: {}
 Filter fan	Filtrační ventilátor
 Filter sessions…	Filtrovat relace…

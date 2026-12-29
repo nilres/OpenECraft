@@ -649,6 +649,11 @@ pub(super) const ROWS: &[Row] = &[
     r("project.part_currency", tr_const!("Currency of the part prices"), Project, Commercial, Text, "").setting(),
     r("part.erp_number", tr_const!("ERP number"), Part, Commercial, Text, "").ro(),
     r("part.pdm_number", tr_const!("PDM number"), Part, Commercial, Text, "").ro(),
+    // A macro project and the page macros it generates (roadmap 4.3; EPLAN's project type and property 11008).
+    r("project.macro_project", tr_const!("Macro project"), Project, General, Bool, ""),
+    r("page.macro_name", tr_const!("Macro: name"), Page, General, Text, ""),
+    // The point of a safety channel pair that is active (F10.2, E-10-020): one of the pair has it.
+    r("plc.active_channel", tr_const!("Active channel of a safety pair"), PlcPoint, Safety, Bool, ""),
     // Read by the sizing after the NFPA (`sizing::together`): the netlist does not tell whether motors are interlocked.
     r("device.motors_together", tr_const!("The motors behind it run together"), Device, Protection, Bool, ""),
     r("project.motors_together", tr_const!("The motors behind a protective device run together"), Project, Electrical, Bool, ""),
@@ -680,6 +685,29 @@ pub(super) const ROWS: &[Row] = &[
     // New PLC points and cards take addresses freed between the others (F10.5, `plc_hw::space`).
     r("project.plc_reuse_addresses", tr_const!("New PLC points and cards take free addresses between the others"), Project, Plc, Bool, ""),
     r("project.plc_manual_addresses", tr_const!("PLC points are placed without an address"), Project, Plc, Bool, ""),
+    // A current transformer the conductor of its primary runs through in one piece (F06.10).
+    r("function.conductor_passes", tr_const!("The conductor passes through"), Function, Electrical, Bool, ""),
+    // The pairs of connection points of a splice a conductor runs through uncut (F06.10).
+    r("function.continuous_points", tr_const!("Continuous connections"), Function, Electrical, Text, ""),
+    // Numbering with the data of PLC points (F10.11, `plc_numbering`).
+    r("function.plc_numbered", tr_const!("Numbered with PLC data"), Function, Plc, Bool, ""),
+    r("function.plc_numbering_beyond", tr_const!("Number with PLC data beyond this function"), Function, Plc, Bool, ""),
+    r("plc.no_numbering", tr_const!("Number nothing with the data of this point"), PlcPoint, Plc, Bool, ""),
+    r("project.new_main_terminals", tr_const!("New terminals are main terminals"), Project, General, Bool, "").setting(),
+    // The cores of a cable twisted with each other (F06.6, `Cable::pair_of`).
+    r("cable.core_pairs", tr_const!("Core pairs"), Cable, General, Text, "").field(),
+    // A text typed before the automatic cross references of a function (F07.5, `references::manual`).
+    r("function.manual_cross_reference", tr_const!("Manual cross reference"), Function, General, MultiLine, ""),
+    // What the last import of the PLC tool's data did not have any more (F10.7, `plc::marks`).
+    r("plc.marked_for_deletion", tr_const!("Marked for deletion"), PlcPoint, Plc, Bool, ""),
+    r("device.marked_for_deletion", tr_const!("Marked for deletion"), Device, Plc, Bool, ""),
+    // The data of the bus ports a function shows, to be written beside it (F10.3, `plc_hw::ports_shown`).
+    r("function.bus_system", tr_const!("Bus system"), Function, Plc, Text, "").ro(),
+    r("function.bus_network", tr_const!("Physical network"), Function, Plc, Text, "").ro(),
+    r("function.bus_address", tr_const!("Bus address"), Function, Plc, Text, "").ro(),
+    r("function.bus_subnet_mask", tr_const!("Subnet mask"), Function, Plc, Text, "").ro(),
+    r("function.bus_interface", tr_const!("Bus interface"), Function, Plc, Text, "").ro(),
+    r("function.bus_logical_network", tr_const!("Logical network"), Function, Plc, Text, "").ro(),
     // A second cross-section in another unit, typed in beside the first, and the cable in short (F09.1, F09.10).
     r("cable.alternative_cross_section", tr_const!("Alternative cross-section"), Cable, General, Text, ""),
     r("cable.size", tr_const!("Cores and cross-section"), Cable, General, Text, "").ro(),

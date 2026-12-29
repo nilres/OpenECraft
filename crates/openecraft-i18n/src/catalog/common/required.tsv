@@ -18,11 +18,14 @@ A cutout needs a width and a height	Ein Ausschnitt braucht eine Breite und eine 
 A device box that extends or shows a device needs the tag of that device	Eine Gerätebox, die ein Betriebsmittel erweitert oder zeigt, braucht dessen Kennzeichen	Une boîte d'appareil qui étend ou montre un appareil a besoin du repère de cet appareil	Una caja de dispositivo que amplía o muestra un dispositivo necesita la etiqueta de ese dispositivo
 A format that gives true for the objects of the working section, e.g. page.location = \"+CAB1\"; empty: all of them	Ein Format, das für die Objekte des Arbeitsabschnitts wahr ergibt, z. B. page.location = \"+CAB1\"; leer: alle	Un format qui donne vrai pour les objets de la section de travail, p. ex. page.location = \"+CAB1\" ; vide : tous	Un formato que da verdadero para los objetos de la sección de trabajo, p. ej. page.location = \"+CAB1\"; vacío: todos
 A further stretch beside another route needs the place where it goes over to it (from)	Ein weiterer Abschnitt neben einer anderen Verlegung braucht die Stelle, an der er zu ihr übergeht (from)	Un tronçon supplémentaire le long d'un autre parcours a besoin de l'endroit où il le rejoint (from)	Un tramo más junto a otro recorrido necesita el lugar donde pasa a él (from)
+A heading cannot contain {}: {}	Eine Überschrift darf {} nicht enthalten: {}	Un titre ne peut pas contenir {} : {}	Un encabezado no puede contener {}: {}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Eine Leuchte wird nur aus ihrem Lichtstrom berechnet: Geben Sie ihrem Artikel eine Lichtverteilung	Un luminaire est calculé à partir de son seul flux lumineux : donnez une distribution lumineuse à son article	Una luminaria se calcula solo a partir de su flujo luminoso: dé una distribución luminosa a su artículo
 A motion named {} already exists	Eine Bewegung mit dem Namen {} existiert bereits	Un mouvement nommé {} existe déjà	Ya existe un movimiento llamado {}
 A program has {} open: close it there first	Ein Programm hat {} geöffnet: Schließen Sie es dort zuerst	Un programme a ouvert {} : fermez-le d'abord	Un programa tiene abierto {}: ciérrelo allí primero
+A route cannot follow itself	Eine Verlegung kann nicht sich selbst folgen	Un parcours ne peut pas se suivre lui-même	Un recorrido no puede seguirse a sí mismo
 A routing path needs {} points at least	Ein Verlegeweg braucht mindestens {} Punkte	Un chemin de routage nécessite au moins {} points	Una ruta de tendido necesita al menos {} puntos
 A scenario named {} already exists	Ein Szenario mit dem Namen {} existiert bereits	Un scénario nommé {} existe déjà	Ya existe un escenario llamado {}
+A second program for each one that leaves holding tabs: it mills what stays of them once the pieces are broken out	Ein zweites Programm zu jedem, das Haltestege lässt: Es fräst weg, was von ihnen bleibt, wenn die Teile herausgebrochen sind	Un second programme pour chacun qui laisse des attaches : il fraise ce qui en reste une fois les pièces détachées	Un segundo programa para cada uno que deja puentes: fresa lo que queda de ellos una vez sacadas las piezas
 A section cannot be moved into itself	Ein Abschnitt kann nicht in sich selbst verschoben werden	Une section ne peut pas être déplacée dans elle-même	Una sección no puede moverse dentro de sí misma
 Above	Oberhalb	Au-dessus	Arriba
 Above {} V: no SELV or PELV	Über {} V: keine SELV oder PELV	Au-delà de {} V : ni TBTS ni TBTP	Por encima de {} V: ni MBTS ni MBTP
@@ -47,6 +50,7 @@ Ambient temperature	Umgebungstemperatur	Température ambiante	Temperatura ambien
 An export profile needs a name	Ein Exportprofil braucht einen Namen	Un profil d'exportation a besoin d'un nom	Un perfil de exportación necesita un nombre
 Angle	Winkel	Angle	Ángulo
 Another accessory list has the name {}	Eine andere Zubehörliste hat den Namen {}	Une autre liste d'accessoires porte le nom {}	Otra lista de accesorios tiene el nombre {}
+Another program keeps changing the files of the project: the changes made here are in the operation journal and go into the files once it stops	Ein anderes Programm ändert die Dateien des Projekts immer weiter: Die hier gemachten Änderungen sind im Operationsjournal und kommen in die Dateien, sobald es aufhört	Un autre programme ne cesse de modifier les fichiers du projet : les modifications faites ici sont dans le journal des transactions et iront dans les fichiers dès qu'il s'arrêtera	Otro programa sigue cambiando los archivos del proyecto: los cambios hechos aquí están en el diario de operaciones y pasarán a los archivos en cuanto se detenga
 Applies to	Gilt für	S'applique à	Se aplica a
 Apply	Übernehmen	Appliquer	Aplicar
 Approve	Genehmigen	Approuver	Aprobar
@@ -86,9 +90,12 @@ Building installation	Gebäudeinstallation	Installation du bâtiment	Instalació
 Buildings	Gebäude	Bâtiments	Edificios
 Built-in	Eingebaut	Intégré	Integrado
 Built-in scheme: copy it to change it.	Mitgeliefertes Schema: zum Ändern kopieren.	Schéma intégré : copiez-le pour le modifier.	Esquema integrado: cópielo para cambiarlo.
+Bundle	Bündel	Faisceau	Haz
 Bundles	Bündel	Faisceaux	Haces
 Bus coupler	Buskoppler	Coupleur de bus	Acoplador de bus
 Bus distributor	Busverteiler	Répartiteur de bus	Distribuidor de bus
+Bus ports at the superior device	Busanschlüsse am übergeordneten Gerät	Ports de bus à l'appareil supérieur	Puertos de bus en el dispositivo superior
+Bus system	Bussystem	Système de bus	Sistema de bus
 Busbar	Sammelschiene	Barre de cuivre	Pletina
 Busbar holder	Sammelschienenhalter	Support de jeu de barres	Soporte de barras
 CPU	CPU	CPU	CPU
@@ -182,6 +189,7 @@ Contact voltage UB (V)	Berührungsspannung UB (V)	Tension de contact UB (V)	Tens
 Contactor	Schütz	Contacteur	Contactor
 Contacts bounce when they close	Kontakte prellen beim Schließen	Les contacts rebondissent à la fermeture	Los contactos rebotan al cerrarse
 Content	Inhalt	Contenu	Contenido
+Continuous connections	Durchgehende Verbindungen	Liaisons continues	Conexiones continuas
 Control	Steuerung	Commande	Control
 Control voltage	Steuerspannung	Tension de commande	Tensión de mando
 Controller	Steuerung	Contrôleur	Controlador
@@ -189,6 +197,7 @@ Cooling	Kühlung	Refroidissement	Refrigeración
 Copper	Kupfer	Cuivre	Cobre
 Copper bars	Kupferschienen	Barres de cuivre	Pletinas de cobre
 Core	Ader	Âme	Núcleo
+Core pairs	Aderpaare	Paires de conducteurs	Pares de conductores
 Cores	Adern	Âmes	Núcleos
 Corner	Ecke	Coin	Esquina
 Corner radius	Eckenradius	Rayon d'angle	Radio de esquina
@@ -210,6 +219,7 @@ Custom	Benutzerdefiniert	Personnalisé	Personalizado
 Cut threads on the machine	Gewinde auf der Maschine schneiden	Tarauder sur la machine	Roscar en la máquina
 Cutout	Ausschnitt	Découpe	Recorte
 Cutouts	Ausschnitte	Découpes	Recortes
+Cuts the holding tabs away: a piece that is still in the sheet comes loose, break it out or hold it first	Schneidet die Haltestege weg: Ein Teil, das noch im Blech ist, löst sich; brechen Sie es vorher heraus oder halten Sie es	Coupe les attaches : une pièce encore dans la tôle se libère, détachez-la ou tenez-la d'abord	Corta los puentes: una pieza que aún está en la chapa se suelta; sáquela o sujétela antes
 DCavg (%)	DCavg (%)	DCavg (%)	DCavg (%)
 DRAFT	ENTWURF	BROUILLON	BORRADOR
 DWG drawing	DWG-Zeichnung	Dessin DWG	Dibujo DWG
@@ -248,7 +258,7 @@ Device the earthing conductor of the mounting runs to (earthing or equipotential
 Device {}	Betriebsmittel {}	Appareil {}	Dispositivo {}
 Device {} already exists	Betriebsmittel {} existiert bereits	L'appareil {} existe déjà	El equipo {} ya existe
 Devices	Betriebsmittel	Appareils	Dispositivos
-Devices the project has already: new (default; the macro brings devices with tags of their own), keep (its functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open); on pages of the schematic	Betriebsmittel, die das Projekt schon hat: new (Vorgabe; das Makro bringt Betriebsmittel mit eigenen Kennzeichen), keep (seine Funktionen kommen zum Betriebsmittel mit demselben Kennzeichen) oder later (eigene Betriebsmittel mit einem Kennzeichen wie -K1? für renumber_devices mit only_open); auf Schaltplanseiten	Appareils que le projet a déjà : new (par défaut ; la macro apporte des appareils avec leurs propres repères), keep (ses fonctions rejoignent l'appareil du même repère) ou later (des appareils à part avec un repère comme -K1? pour renumber_devices avec only_open) ; sur les folios de schéma	Equipos que el proyecto ya tiene: new (predeterminado; la macro trae equipos con identificadores propios), keep (sus funciones se unen al equipo del mismo identificador) o later (equipos propios con un identificador como -K1? para renumber_devices con only_open); en páginas de esquema
+Devices the project has already, by default as device_tags has it in paste: new (the macro brings devices with tags of their own), keep (its functions join the device of the same tag) or later (devices of their own with a tag such as -K1? for renumber_devices with only_open); on pages of the schematic	Betriebsmittel, die das Projekt schon hat, ohne Angabe wie paste von device_tags: new (das Makro bringt Betriebsmittel mit eigenen Kennzeichen), keep (seine Funktionen kommen zum Betriebsmittel mit demselben Kennzeichen) oder later (eigene Betriebsmittel mit einem Kennzeichen wie -K1? für renumber_devices mit only_open); auf Schaltplanseiten	Appareils que le projet a déjà, par défaut comme paste de device_tags : new (la macro apporte des appareils avec leurs propres repères), keep (ses fonctions rejoignent l'appareil du même repère) ou later (des appareils à part avec un repère comme -K1? pour renumber_devices avec only_open) ; sur les folios de schéma	Equipos que el proyecto ya tiene, de forma predeterminada como paste de device_tags: new (la macro trae equipos con identificadores propios), keep (sus funciones se unen al equipo del mismo identificador) o later (equipos propios con un identificador como -K1? para renumber_devices con only_open); en páginas de esquema
 Diameter (mm)	Durchmesser (mm)	Diamètre (mm)	Diámetro (mm)
 Digits before the letters	Ziffern vor den Kennbuchstaben	Chiffres avant les lettres	Cifras antes de las letras
 Dimensions	Abmessungen	Dimensions	Dimensiones
@@ -285,6 +295,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 ERP number	ERP-Nummer	Numéro ERP	Número ERP
 Earth electrode resistance RA (Ω)	Erdungswiderstand RA (Ω)	Résistance de la prise de terre RA (Ω)	Resistencia del electrodo de tierra RA (Ω)
 Edit	Bearbeiten	Édition	Edición
+Edit symbol	Symbol bearbeiten	Modifier le symbole	Editar símbolo
 Editor	Bearbeiter	Éditeur	Editor
 Electrical engineering	Elektrotechnik	Électrotechnique	Electrotecnia
 Electrical separation	Schutztrennung	Séparation électrique	Separación eléctrica
@@ -401,6 +412,7 @@ Illuminance of the ceiling	Beleuchtungsstärke der Decke	Éclairement du plafond
 Illuminance of the walls	Beleuchtungsstärke der Wände	Éclairement des murs	Iluminancia de las paredes
 Image	Bild	Image	Imagen
 Images	Bilder	Images	Imágenes
+Images (PNG, JPEG)	Bilder (PNG, JPEG)	Images (PNG, JPEG)	Imágenes (PNG, JPEG)
 Import	Import	Import	Importación
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importiert eine SPS-Hardwarekonfiguration aus AutomationML (z. B. aus dem TIA Portal exportiert): Stationen, Baugruppen, Adressen, Subnetze, Portverbindungen und Variablenkommentare	Importe une configuration matérielle automate depuis AutomationML (p. ex. exportée de TIA Portal) : stations, modules, adresses, sous-réseaux, liaisons de ports et commentaires de variables	Importa una configuración de hardware PLC desde AutomationML (p. ej. exportada de TIA Portal): estaciones, módulos, direcciones, subredes, conexiones de puertos y comentarios de variables
 Inch	Zoll	Pouce	Pulgada
@@ -414,6 +426,7 @@ Inspection and test report	Prüfprotokoll	Rapport de vérification	Informe de in
 Inspector	Prüfer	Vérificateur	Inspector
 Install	Installieren	Installer	Instalar
 Installation	Aufstellung	Installation	Instalación
+Installation plan {}	Installationsplan {}	Plan d'installation {}	Plano de instalación {}
 Installation site	Aufstellungsort	Lieu d'installation	Lugar de instalación
 Installation site (++)	Anlage (++)	Site d'installation (++)	Emplazamiento (++)
 Installer	Errichter	Installateur	Instalador
@@ -453,9 +466,11 @@ Key of the setting, e.g. project.warn_moved or warn_moved	Schlüssel der Einstel
 Kind	Art	Type	Tipo
 Label	Beschriftung	Libellé	Etiqueta
 Language	Sprache	Langue	Idioma
+Language of the project the function texts are in where the file does not say it (default: the source language)	Projektsprache der Funktionstexte, wo die Datei keine nennt (Vorgabe: die Quellsprache)	Langue du projet des textes de fonction là où le fichier n'en nomme pas (par défaut la langue source)	Idioma del proyecto de los textos de función donde el archivo no lo indica (por defecto el idioma de origen)
 Languages	Sprachen	Langues	Idiomas
 Larger round holes are milled, mm	Größere runde Löcher werden gefräst, mm	Les trous ronds plus grands sont fraisés, mm	Los agujeros redondos mayores se fresan, mm
 Largest difference between hole and tool, mm	Größte Abweichung zwischen Loch und Werkzeug, mm	Plus grand écart entre trou et outil, mm	Mayor diferencia entre agujero y herramienta, mm
+Largest difference of the next tool from the hole, mm	Größte Abweichung des nächsten Werkzeugs von der Bohrung, mm	Plus grand écart entre l'outil suivant et le perçage, mm	Mayor diferencia de la herramienta siguiente con el taladro, mm
 Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use	Größte zulässige Blendungsbewertung (UGR), 10 bis 40; 0: die der Nutzung	Indice d'éblouissement (UGR) maximal admis, 10 à 40 ; 0 : celui de l'usage	Índice de deslumbramiento (UGR) máximo admitido, de 10 a 40; 0: el del uso
 Largest illuminance	Größte Beleuchtungsstärke	Éclairement maximal	Iluminancia máxima
 Last change	Letzte Änderung	Dernière modification	Último cambio
@@ -478,6 +493,9 @@ Length	Länge	Longueur	Longitud
 Length (m)	Länge (m)	Longueur (m)	Longitud (m)
 Length counted for what runs along it, in mm (0: as drawn)	Länge in mm, die für alles zählt, was darin verläuft (0: wie gezeichnet)	Longueur en mm comptée pour tout ce qui l'emprunte (0 : comme dessinée)	Longitud en mm que cuenta para todo lo que discurre por ella (0: como está dibujada)
 Length counted for wires and hoses between cable ducts, in mm (0: as drawn)	Länge in mm, die für Drähte und Schläuche zwischen Kabelkanälen zählt (0: wie gezeichnet)	Longueur en mm comptée pour les fils et les tuyaux entre goulottes (0 : comme dessinée)	Longitud en mm que cuenta para cables y mangueras entre canaletas (0: como está dibujada)
+Length from which an edge of a cutout gets one holding tab, mm	Länge, ab der eine Kante eines Ausschnitts einen Haltesteg erhält, mm	Longueur à partir de laquelle un bord d'une découpe reçoit une attache, mm	Longitud a partir de la cual un borde de un recorte recibe un puente, mm
+Length from which an edge of a cutout gets three holding tabs, mm	Länge, ab der eine Kante eines Ausschnitts drei Haltestege erhält, mm	Longueur à partir de laquelle un bord d'une découpe reçoit trois attaches, mm	Longitud a partir de la cual un borde de un recorte recibe tres puentes, mm
+Length from which an edge of a cutout gets two holding tabs, mm	Länge, ab der eine Kante eines Ausschnitts zwei Haltestege erhält, mm	Longueur à partir de laquelle un bord d'une découpe reçoit deux attaches, mm	Longitud a partir de la cual un borde de un recorte recibe dos puentes, mm
 Length of the connection in metres (0: not set)	Länge der Verbindung in Metern (0: nicht angegeben)	Longueur de la liaison en mètres (0 : non indiquée)	Longitud de la conexión en metros (0: sin indicar)
 Letter-code class	Kennbuchstabenklasse	Classe des codes lettres	Clase del código de letras
 Letters	Kennbuchstaben	Lettres	Letras
@@ -513,6 +531,8 @@ Location (+)	Einbauort (+)	Emplacement (+)	Ubicación (+)
 Location along the segment, 0 … 1	Position entlang des Segments, 0 … 1	Position le long du segment, 0 … 1	Posición a lo largo del segmento, 0 … 1
 Locked	Gesperrt	Verrouillé	Bloqueada
 Locked by {}	Gesperrt von {}	Verrouillé par {}	Bloqueado por {}
+Logical network	Logisches Netz	Réseau logique	Red lógica
+Logical network in the bus system, e.g. the master system	Logisches Netz im Bussystem, z. B. das Mastersystem	Réseau logique dans le système de bus, p. ex. le système maître	Red lógica en el sistema de bus, p. ej. el sistema maestro
 Logo	Logo	Logo	Logotipo
 Loop	Stelle	Boucle	Lazo
 Loop impedance Zs (Ω)	Schleifenimpedanz Zs (Ω)	Impédance de boucle Zs (Ω)	Impedancia de bucle Zs (Ω)
@@ -537,6 +557,7 @@ Manufacturers	Hersteller	Fabricants	Fabricantes
 Manufacturing	Fertigung	Fabrication	Fabricación
 Markers	Beschriftungen	Repères	Marcadores
 Marking	Beschriftung	Marquage	Marcado
+Marks the cards of the stations and their points the file does not have for deletion; nothing is deleted	Markiert die Karten der Stationen und ihre Punkte, die die Datei nicht hat, zum Löschen; gelöscht wird nichts	Marque pour suppression les cartes des stations et leurs points que le fichier n'a pas ; rien n'est supprimé	Marca para eliminar las tarjetas de las estaciones y sus puntos que el archivo no tiene; no se elimina nada
 Match case	Groß-/Kleinschreibung beachten	Respecter la casse	Distinguir mayúsculas
 Material	Material	Matériel	Material
 Material owner device tag	Betriebsmittelkennzeichen des Materialbesitzers	Repère de l’appareil propriétaire du matériel	Etiqueta del dispositivo propietario del material
@@ -575,6 +596,7 @@ NC contact	Öffner	Contact NF	Contacto NC
 NO contact	Schließer	Contact NO	Contacto NA
 Name	Name	Nom	Nombre
 Name (default: the name of the file)	Name (Standard: der Name der Datei)	Nom (par défaut : le nom du fichier)	Nombre (por defecto: el nombre del archivo)
+Name of the bus interface: the ports of one share an address	Name der Busschnittstelle: Die Ports einer Schnittstelle teilen sich eine Adresse	Nom de l'interface de bus : les ports d'une même interface partagent une adresse	Nombre de la interfaz de bus: los puertos de una misma comparten una dirección
 Name of the copy	Name der Kopie	Nom de la copie	Nombre de la copia
 Name of the plot, e.g. the cadastral parcel	Name des Grundstücks, z. B. das Flurstück	Nom du terrain, p. ex. la parcelle cadastrale	Nombre de la parcela, p. ej. la parcela catastral
 Name of the point, e.g. a survey point	Name des Punkts, z. B. ein Vermessungspunkt	Nom du point, p. ex. un point géodésique	Nombre del punto, p. ej. un punto topográfico
@@ -605,6 +627,7 @@ No cable definition {}	Keine Kabeldefinition {}	Aucune définition de câble {}	
 No cable {}	Kein Kabel {}	Aucun câble {}	No hay manguera {}
 No circuit {}	Kein Stromkreis {}	Aucun circuit {}	Ningún circuito {}
 No circuits found	Keine Stromkreise gefunden	Aucun circuit trouvé	No se encontraron circuitos
+No configuration project {}	Kein Konfigurationsprojekt {}	Aucun projet de configuration {}	Ningún proyecto de configuración {}
 No connection point {}	Kein Anschlusspunkt {}	Pas de point de connexion {}	No hay punto de conexión {}
 No connection {}	Keine Verbindung {}	Aucune liaison {}	No hay conexión {}
 No copper bar {}	Keine Kupferschiene {}	Pas de barre de cuivre {}	No hay pletina de cobre {}
@@ -631,6 +654,7 @@ No line type {}	Kein Linientyp {}	Aucun type de trait {}	No hay tipo de línea {
 No machine {}	Keine Maschine {}	Pas de machine {}	No hay máquina {}
 No macro named {}	Kein Makro namens {}	Aucune macro nommée {}	Ninguna macro llamada {}
 No numbering scheme of the revision index {}	Kein Nummernschema des Revisionsindex {}	Aucun schéma de numérotation de l'indice de révision {}	Ningún esquema de numeración del índice de revisión {}
+No numbering scheme {}	Kein Nummerierungsschema {}	Pas de schéma de numérotation {}	Ningún esquema de numeración {}
 No observer {}	Kein Beobachter {}	Aucun observateur {}	Ningún observador {}
 No page named {}	Keine Seite mit dem Namen {}	Aucune page nommée {}	No hay ninguna página llamada {}
 No page with id {}	Keine Seite mit der ID {}	Aucune page avec l'ID {}	No hay ninguna página con el ID {}
@@ -682,6 +706,7 @@ Not a check scheme: {}	Kein Prüfschema: {}	Ce n'est pas un schéma de vérifica
 Not a cross-section: {} (e.g. 1.5 mm²)	Kein Querschnitt: {} (z. B. 1.5 mm²)	Pas une section : {} (p. ex. 1.5 mm²)	No es una sección: {} (p. ej. 1.5 mm²)
 Not a language code: {}	Kein Sprachcode: {}	Pas un code de langue : {}	No es un código de idioma: {}
 Not a macro file: {}	Keine Makrodatei: {}	Ce n'est pas un fichier de macros : {}	No es un archivo de macros: {}
+Not a number	Keine Zahl	Pas un nombre	No es un número
 Not a settings file: {}	Keine Einstellungsdatei: {}	Pas un fichier de réglages : {}	No es un archivo de ajustes: {}
 Not a symbol id: {}	Keine Symbol-ID: {}	Pas un identifiant de symbole : {}	No es un id de símbolo: {}
 Not a title block file: {}	Keine Schriftfelddatei: {}	Ce n'est pas un fichier de cartouches : {}	No es un archivo de cajetines: {}
@@ -723,7 +748,9 @@ Only rows containing this text, or rows whose property satisfies a comparison su
 Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Nur die Gruppen, die diesen Mustern entsprechen, z. B. -X* (durch Kommas getrennt); leer: alle	Seulement les groupes correspondant à ces motifs, p. ex. -X* (séparés par des virgules) ; vide : tous	Solo los grupos que coinciden con estos patrones, p. ej. -X* (separados por comas); vacío: todos
 Only the points of this PLC station and its remote stations (default: all)	Nur die Anschlüsse dieser SPS-Station und ihrer dezentralen Stationen (Standard: alle)	Seulement les points de cette station d'automate et de ses stations décentralisées (par défaut : toutes)	Solo los puntos de esta estación de PLC y de sus estaciones remotas (predeterminado: todas)
 Only the rows that lead to an item of this page	Nur die Zeilen, die zu einem Objekt dieser Seite führen	Seulement les lignes qui mènent à un élément de cette page	Solo las filas que llevan a un elemento de esta página
+Only the stations of this configuration project, with what is on their bus systems (default: all)	Nur die Stationen dieses Konfigurationsprojekts, mit allem an ihren Bussystemen (Vorgabe: alle)	Seulement les stations de ce projet de configuration, avec ce qui est sur leurs systèmes de bus (par défaut : toutes)	Solo las estaciones de este proyecto de configuración, con lo que hay en sus sistemas de bus (por defecto: todas)
 Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
+Open	Offen	Ouvert	Pendiente
 Open link	Link öffnen	Ouvrir le lien	Abrir enlace
 Open the dialogs again that were open at exit in the reopened project	Im wieder geöffneten Projekt die beim Beenden offenen Dialoge wieder öffnen	Rouvrir dans le projet rouvert les boîtes de dialogue ouvertes à la fermeture	Volver a abrir en el proyecto reabierto los diálogos abiertos al salir
 OpenECraft	OpenECraft	OpenECraft	OpenECraft
@@ -1044,7 +1071,9 @@ Smallest illuminance	Kleinste Beleuchtungsstärke	Éclairement minimal	Iluminanc
 Solenoid not linked	Magnetspule nicht verknüpft	Bobine non liée	Bobina no vinculada
 Sort by	Sortieren nach	Trier par	Ordenar por
 Source	Quelle	Source	Origen
+Source discrepancies	Quellenabweichungen	Écarts entre sources	Discrepancias de fuentes
 Source of the star	Quelle des Sterns	Source de l'étoile	Origen de la estrella
+Sources	Quellen	Sources	Fuentes
 Spare	Reserve	Réserve	Reserva
 Stairs	Treppen	Escaliers	Escaleras
 Stand-offs	Abstandsbolzen	Entretoises	Separadores
@@ -1061,10 +1090,12 @@ Stop	Aus	Arrêt	Paro
 Stored scripts	Gespeicherte Skripte	Scripts enregistrés	Scripts guardados
 String	String	Chaîne	String
 Strip	Klemmenleiste	Bornier	Regleta
+Stripping length	Abisolierlänge	Longueur de dénudage	Longitud de pelado
 Stripping length of the wire ends in mm where nothing is chosen at them (0: that of the termination)	Abisolierlänge der Verbindungsenden in mm, an denen nichts gewählt ist (0: die der Endenbehandlung)	Longueur de dénudage en mm des extrémités où rien n'est choisi (0 : celle de la terminaison)	Longitud de pelado en mm de los extremos en los que no se ha elegido nada (0: la de la terminación)
 Structure	Struktur	Structure	Estructura
 Subcounter	Unterzähler	Sous-compteur	Subcontador
 Subcounter, the part after the point	Unterzähler, der Teil nach dem Punkt	Sous-compteur, la partie après le point	Subcontador, la parte después del punto
+Subnet mask	Subnetzmaske	Masque de sous-réseau	Máscara de subred
 Subproject name	Name des Teilprojekts	Nom du sous-projet	Nombre del subproyecto
 Subsystem	Teilsystem	Sous-système	Subsistema
 Successor	Nachfolger	Successeur	Sucesor
@@ -1082,6 +1113,7 @@ Symbols	Symbole	Symboles	Símbolos
 System	System	Système	Sistema
 T-junction	T-Stück	Pièce en T	Pieza en T
 Table of contents	Inhaltsverzeichnis	Table des matières	Índice de contenido
+Table of objects	Tabelle der Objekte	Tableau d'objets	Tabla de objetos
 Tables	Tabellen	Tableaux	Tablas
 Tag	Kennzeichen	Repère	Identificador
 Tangent	Tangente	Tangente	Tangente
@@ -1114,8 +1146,8 @@ The cable definition line has no length	Die Kabeldefinitionslinie hat keine Län
 The change could not be made an undo step and was not made	Die Änderung konnte nicht als Schritt zum Rückgängigmachen aufgezeichnet werden und wurde nicht ausgeführt	La modification n'a pas pu devenir une étape d'annulation et n'a pas été faite	El cambio no pudo convertirse en un paso para deshacer y no se hizo
 The change gives objects ids that repeat	Die Änderung gibt Objekten Kennungen, die sich wiederholen	La modification donne aux objets des identifiants qui se répètent	El cambio da a los objetos identificadores que se repiten
 The changes are listed as files only: {}	Die Änderungen sind nur als Dateien aufgelistet: {}	Les modifications ne sont listées que comme fichiers : {}	Los cambios se listan solo como archivos: {}
-The changes could not be written to the files of the project	Die Änderungen konnten nicht in die Dateien des Projekts geschrieben werden	Les modifications n'ont pas pu être écrites dans les fichiers du projet	Los cambios no se pudieron escribir en los archivos del proyecto
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Die Befehle in ihrer Reihenfolge: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Les commandes dans leur ordre : [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Los comandos en su orden: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
+The conductor passes through	Der Leiter läuft durch	Le conducteur passe à travers	El conductor pasa a través
 The contacts stand upright side by side; a table has its headings on the left	Die Kontakte stehen aufrecht nebeneinander; eine Tabelle hat ihre Überschriften links	Les contacts sont debout côte à côte ; un tableau a ses en-têtes à gauche	Los contactos están en vertical uno junto a otro; una tabla tiene sus encabezados a la izquierda
 The copies get the next number after the highest one of their structure or section	Die Kopien erhalten die nächste Nummer nach der höchsten ihrer Struktur oder ihres Abschnitts	Les copies reçoivent le numéro suivant le plus élevé de leur structure ou section	Las copias reciben el número siguiente al más alto de su estructura o sección
 The doors shown closed (otherwise they are left out and the inside shows)	Die Türen geschlossen gezeigt (sonst werden sie weggelassen und das Innere ist zu sehen)	Les portes montrées fermées (sinon elles sont omises et l'intérieur est visible)	Las puertas mostradas cerradas (si no, se omiten y se ve el interior)
@@ -1124,6 +1156,7 @@ The first {} of {} rows	Die ersten {} von {} Zeilen	Les {} premières lignes sur
 The freestanding PV array {} stands outside the plot boundary	Die Freiflächenanlage {} steht außerhalb der Grundstücksgrenze	Le champ au sol {} se trouve hors de la limite du terrain	El campo sobre suelo {} está fuera del límite de la parcela
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Die Blendung wird an angenommenen Sitzplätzen bewertet: in einem Raster, sitzend, mit Blick entlang beider Achsen des Raums	L'éblouissement est évalué à des places supposées : sur une grille, assis, regardant le long des deux axes de la salle	El deslumbramiento se evalúa en asientos supuestos: sobre una retícula, sentado, mirando a lo largo de ambos ejes de la sala
 The glare rating UGR {} is above its limit of {}	Die Blendungsbewertung UGR {} liegt über ihrem Grenzwert von {}	L'indice d'éblouissement UGR {} dépasse sa limite de {}	El índice de deslumbramiento UGR {} supera su límite de {}
+The history of the project folder cannot be written: {}	Der Verlauf des Projektordners kann nicht geschrieben werden: {}	L'historique du dossier de projet ne peut pas être écrit : {}	No se puede escribir el historial de la carpeta del proyecto: {}
 The history segment {} fails its hash chain or cannot be read; project_history lists the details	Das Verlaufssegment {} verletzt seine Hash-Kette oder kann nicht gelesen werden; project_history listet die Einzelheiten	Le segment d'historique {} rompt sa chaîne de hachage ou ne peut pas être lu ; project_history en donne le détail	El segmento del historial {} rompe su cadena de hash o no se puede leer; project_history muestra los detalles
 The identifier must not be empty	Das Kennzeichen darf nicht leer sein	L'identificateur ne doit pas être vide	El identificador no debe estar vacío
 The import {} takes no import scheme	Der Import {} verwendet kein Importschema	L'import {} n'utilise pas de schéma d'importation	La importación {} no usa ningún esquema de importación
@@ -1133,6 +1166,7 @@ The long side of the modules along the rows	Die lange Seite der Module entlang d
 The macro needs a name	Das Makro braucht einen Namen	La macro a besoin d'un nom	La macro necesita un nombre
 The month is 1 to 12 and the day one of that month	Der Monat ist 1 bis 12 und der Tag einer dieses Monats	Le mois va de 1 à 12 et le jour est un jour de ce mois	El mes va de 1 a 12 y el día es uno de ese mes
 The mounting layout shows no enclosure	Der Montageplan zeigt keinen Schaltschrank	L'implantation ne montre aucune armoire	La distribución de montaje no muestra ningún armario
+The numbering scheme needs a name	Das Nummerierungsschema braucht einen Namen	Le schéma de numérotation a besoin d'un nom	El esquema de numeración necesita un nombre
 The operation journal cannot be read: {}	Das Operationsjournal kann nicht gelesen werden: {}	Le journal des transactions ne peut pas être lu : {}	No se puede leer el diario de operaciones: {}
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Gesamtbreite und -höhe bemaßt (die Tiefe in einer Draufsicht; nicht in einer isometrischen Ansicht)	La largeur et la hauteur hors tout cotées (la profondeur dans une vue de dessus ; pas dans une vue isométrique)	El ancho y el alto totales acotados (la profundidad en una vista superior; no en una vista isométrica)
 The pages of a group take the function and location of its device tag instead of those of the block	Die Seiten einer Gruppe übernehmen Funktion und Ort ihres Betriebsmittelkennzeichens statt denen des Blocks	Les pages d'un groupe prennent la fonction et l'emplacement de son repère au lieu de ceux du bloc	Las páginas de un grupo toman la función y la ubicación de su identificador de aparato en lugar de las del bloque
@@ -1147,6 +1181,8 @@ The project has no circuits fed from the mains	Das Projekt hat keine aus dem Net
 The project has no collected file {}	Das Projekt hat keine gesammelte Datei {}	Le projet n'a pas de fichier collecté {}	El proyecto no tiene ningún archivo recopilado {}
 The project has no finding {} now: check it again	Das Projekt hat jetzt keine Meldung {}: Prüfen Sie es erneut	Le projet n'a pas de message {} maintenant : vérifiez-le de nouveau	El proyecto no tiene ahora ningún mensaje {}: compruébelo de nuevo
 The project has no label scheme {}	Das Projekt hat kein Layout-Beschriftungsschema {}	Le projet n'a pas de schéma d'étiquettes {}	El proyecto no tiene el esquema de etiquetas {}
+The project has no numbering scheme {}	Das Projekt hat kein Nummerierungsschema {}	Le projet n'a pas de schéma de numérotation {}	El proyecto no tiene ningún esquema de numeración {}
+The project holds no number that keeps it from being saved or opened	Das Projekt enthält keine Zahl, die das Speichern oder Öffnen verhindert	Le projet ne contient aucun nombre qui empêche de l'enregistrer ou de l'ouvrir	El proyecto no contiene ningún número que impida guardarlo o abrirlo
 The project is in no commit yet	Das Projekt ist noch in keinem Commit	Le projet n'est encore dans aucun commit	El proyecto aún no está en ningún commit
 The project is not a project folder or split project	Das Projekt ist weder ein Projektordner noch ein geteiltes Projekt	Le projet n'est ni un dossier de projet ni un projet fractionné	El proyecto no es una carpeta de proyecto ni un proyecto dividido
 The project name is empty	Der Projektname ist leer	Le nom du projet est vide	El nombre del proyecto está vacío
@@ -1158,6 +1194,7 @@ The repository has several remotes: choose one	Das Repository hat mehrere Remote
 The required values are not reached	Die geforderten Werte werden nicht erreicht	Les valeurs requises ne sont pas atteintes	No se alcanzan los valores requeridos
 The required values are reached	Die geforderten Werte werden erreicht	Les valeurs requises sont atteintes	Se alcanzan los valores requeridos
 The ridge (or the slope of a shed roof) runs along z instead of x	Der First (oder die Neigung eines Pultdachs) verläuft entlang z statt x	Le faîtage (ou la pente d'un toit en appentis) suit z au lieu de x	La cumbrera (o la pendiente de una cubierta a un agua) va a lo largo de z en lugar de x
+The scheme needs a column	Das Schema braucht eine Spalte	Le schéma a besoin d'une colonne	El esquema necesita una columna
 The selected symbols are drawn with different symbols	Die ausgewählten Symbole sind mit verschiedenen Symbolen gezeichnet	Les symboles sélectionnés sont dessinés avec des symboles différents	Los símbolos seleccionados están dibujados con símbolos distintos
 The side of an item takes no cutout: it is no sheet of the enclosure	Die Seite eines Elements nimmt keinen Ausschnitt auf: Sie ist kein Blech des Gehäuses	Le côté d'un élément ne reçoit pas de découpe : ce n'est pas une tôle de l'enveloppe	El lado de un elemento no admite recortes: no es una chapa de la envolvente
 The sign-in was cancelled	Die Anmeldung wurde abgebrochen	La connexion a été annulée	Se canceló el inicio de sesión
@@ -1176,6 +1213,7 @@ Thickest sheet or bar, mm	Dickstes Blech oder dickste Schiene, mm	Tôle ou barre
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Diese Seite setzt keine Cookies, verwendet kein Tracking und lädt nichts von anderen Servern.	Cette page ne dépose aucun cookie, n'utilise aucun traçage et ne charge rien depuis d'autres serveurs.	Esta página no usa cookies ni seguimiento y no carga nada de otros servidores.
 This text cannot be typed into	In diesen Text kann nicht geschrieben werden	Ce texte ne peut pas être saisi	En este texto no se puede escribir
 Thyristor, triac, transistor	Thyristor, Triac, Transistor	Thyristor, triac, transistor	Tiristor, triac, transistor
+Tightening torque	Anzugsdrehmoment	Couple de serrage	Par de apriete
 Time	Zeit	Temps	Tiempo
 Title	Titel	Titre	Título
 Title block	Schriftfeld	Cartouche	Cajetín
@@ -1241,6 +1279,7 @@ Unknown table: {}	Unbekannte Tabelle: {}	Tableau inconnu : {}	Tabla desconocida:
 Unknown user symbol: {}	Unbekanntes Benutzersymbol: {}	Symbole utilisateur inconnu : {}	Símbolo de usuario desconocido: {}
 Unknown view: {}	Unbekannte Ansicht: {}	Vue inconnue : {}	Vista desconocida: {}
 Unplaced	Nicht platziert	Non placés	No colocados
+Unresolved placements ({})	Nicht aufgelöste Platzierungen ({})	Placements non résolus ({})	Colocaciones sin resolver ({})
 Unused	Unbenutzt	Inutilisés	Sin usar
 Update	Aktualisieren	Mettre à jour	Actualizar
 Upload	Hochladen	Envoyer	Subir
@@ -1251,7 +1290,9 @@ User name	Benutzername	Nom d'utilisateur	Nombre de usuario
 Users	Benutzer	Utilisateurs	Usuarios
 VAT ID	Umsatzsteuer-ID	Numéro de TVA	NIF-IVA
 Value	Wert	Valeur	Valor
+Value set	Wertesatz	Jeu de valeurs	Conjunto de valores
 Value set of the macro; values given too come first	Wertesatz des Makros; zusätzlich angegebene Werte gehen vor	Jeu de valeurs de la macro ; les valeurs données en plus priment	Conjunto de valores de la macro; los valores indicados además tienen prioridad
+Values	Werte	Valeurs	Valores
 Values of the macro's parameters and placeholders by name	Werte der Parameter und Platzhalter des Makros nach Name	Valeurs des paramètres et des espaces réservés de la macro par nom	Valores de los parámetros y marcadores de posición de la macro por nombre
 Variant	Variante	Variante	Variante
 Variant of the macro (default: its first)	Variante des Makros (Standard: seine erste)	Variante de la macro (par défaut : la première)	Variante de la macro (por defecto: la primera)
@@ -1271,11 +1312,14 @@ Warning	Warnung	Avertissement	Advertencia
 Warnings	Warnungen	Avertissements	Advertencias
 Weather file (EPW)	Wetterdatei (EPW)	Fichier météo (EPW)	Archivo meteorológico (EPW)
 Weight	Gewicht	Poids	Peso
+What the name of that second program ends with, e.g. _rework	Womit der Name dieses zweiten Programms endet, z. B. _rework	Ce par quoi se termine le nom de ce second programme, p. ex. _rework	Con qué termina el nombre de ese segundo programa, p. ej. _rework
 When the variant is the one to take: an expression of the format language read at the device (e.g. device.location = \"A1\"); empty: only when it is chosen itself	Wann die Variante zu nehmen ist: ein Ausdruck der Formatsprache, am Gerät gelesen (z. B. device.location = \"A1\"); leer: nur wenn sie selbst gewählt wird	Quand la variante est celle à prendre : une expression du langage de format lue sur l'appareil (p. ex. device.location = \"A1\") ; vide : seulement si elle est choisie elle-même	Cuándo se toma la variante: una expresión del lenguaje de formato leída en el dispositivo (p. ej. device.location = \"A1\"); vacía: solo cuando se elige ella misma
+Whether it is the master of its logical network	Ob er der Master seines logischen Netzes ist	S'il est le maître de son réseau logique	Si es el maestro de su red lógica
 Why the message is accepted	Warum die Meldung akzeptiert ist	Pourquoi le message est accepté	Por qué se acepta el mensaje
 Width	Breite	Largeur	Ancho
 Width (mm)	Breite (mm)	Largeur (mm)	Ancho (mm)
 Width and height must be greater than 0	Breite und Höhe müssen größer als 0 sein	La largeur et la hauteur doivent être supérieures à 0	El ancho y la altura deben ser mayores que 0
+Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none	Breite der Haltestege, die das Teil eines gefrästen Ausschnitts im Blech halten, mm; 0: keine	Largeur des attaches qui retiennent la chute d'une découpe fraisée dans la tôle, mm ; 0 : aucune	Anchura de los puentes que sujetan la pieza de un recorte fresado en la chapa, mm; 0: ninguno
 Window	Fenster	Fenêtre	Ventana
 Wire	Leitung	Fil	Hilo
 Wire colour code {} is used {} times (wires, potentials, wire default)	Aderfarbcode {} wird {}-mal verwendet (Verbindungen, Potenziale, Vorgabe)	Le code de couleur de fil {} est utilisé {} fois (fils, potentiels, valeur par défaut)	El código de color de hilo {} se usa {} veces (hilos, potenciales, valor por defecto)
@@ -1336,11 +1380,13 @@ strip {} mm, {}	abisolieren {} mm, {}	dénuder {} mm, {}	pelar {} mm, {}
 the disk is full	der Datenträger ist voll	le disque est plein	el disco está lleno
 the file exists already	die Datei existiert bereits	le fichier existe déjà	el archivo ya existe
 this is a folder	dies ist ein Ordner	c'est un dossier	es una carpeta
+unknown	unbekannt	inconnue	desconocida
 yes	ja	oui	sí
 {} %	{} %	{} %	{} %
 {} (spare)	{} (Reserve)	{} (réserve)	{} (reserva)
 {} ({})	{} ({})	{} ({})	{} ({})
 {} already has a mounting plane {}	{} hat bereits eine Montageebene {}	{} a déjà un plan de montage {}	{} ya tiene un plano de montaje {}
+{} and {} more	{} und {} weitere	{} et {} autres	{} y {} más
 {} cannot be changed for a function definition	{} kann nicht für eine Funktionsdefinition geändert werden	{} ne peut pas être modifié pour une définition de fonction	{} no se puede cambiar para una definición de función
 {} cannot be operated by hand	{} lässt sich nicht von Hand betätigen	{} ne peut pas être actionné à la main	{} no se puede accionar a mano
 {} cannot go on a side of itself	{} kann nicht auf eine eigene Seite kommen	{} ne peut pas aller sur un de ses propres côtés	{} no puede ir en uno de sus propios lados
@@ -1351,6 +1397,7 @@ yes	ja	oui	sí
 {} exists already	{} existiert bereits	{} existe déjà	{} ya existe
 {} exists already: pass overwrite to replace it	{} existiert bereits: overwrite angeben, um sie zu ersetzen	{} existe déjà : passez overwrite pour le remplacer	{} ya existe: indique overwrite para reemplazarlo
 {} has nothing to manufacture	{} hat nichts zu fertigen	{} n'a rien à fabriquer	{} no tiene nada que fabricar
+{} is laid by hand: its control points say where it lies in the cable ducts	{} ist von Hand verlegt: Wo sie in den Kabelkanälen liegt, bestimmen ihre Stützpunkte	{} est posé à la main : ses points de passage déterminent sa place dans les goulottes	{} está tendido a mano: sus puntos de paso determinan su lugar en las canaletas
 {} is locked and cannot be changed	{} ist gesperrt und kann nicht geändert werden	{} est verrouillé et ne peut pas être modifié	{} está bloqueado y no se puede cambiar
 {} is missing at this revision	{} fehlt in dieser Revision	{} manque dans cette révision	{} falta en esta revisión
 {} is no 19-inch rack	{} ist kein 19-Zoll-Rack	{} n'est pas une baie 19 pouces	{} no es un rack de 19 pulgadas

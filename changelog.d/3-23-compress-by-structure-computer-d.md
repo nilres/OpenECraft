@@ -1,0 +1,3 @@
+- **Compress a part of the project:** *Project maintenance* and `compress_project` can be limited to a structure such as `=A1+CAB1` or `=A*`; what lies outside, and what has no place in the structure, stays as it is.
+- **Remove completed planning data:** on request, compressing the project also removes planned devices whose device exists and has their values, with the containers and segments that are empty then. The devices stay.
+- **Reorganising a project folder** from the command line is refused while the journal of the folder holds changes that are not in its files yet.

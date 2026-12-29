@@ -5,6 +5,7 @@
 2D front view: {} elements	Vista frontale 2D: {} elementi
 3D model: {} triangles, {} × {} × {} mm	Modello 3D: {} triangoli, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Un identificativo di catalogo non può essere vuoto né contenere spazi
+A confirmed save is not in the files yet, the server keeps trying: {}	Un salvataggio confermato non è ancora nei file, il server continua a provare: {}
 A directory id must not be empty or contain blanks or ':'	L'id di un servizio di directory non può essere vuoto né contenere spazi o ':'
 A grant needs a user or a group	Un'assegnazione richiede un utente o un gruppo
 A group name must not be empty or contain ':'	Il nome di un gruppo non può essere vuoto né contenere ':'
@@ -13,6 +14,7 @@ A part number must not be empty or start or end with blanks	Un codice articolo n
 A project names who changed it last.	Un progetto indica chi lo ha modificato per ultimo.
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Un ruolo è un insieme di diritti. Le assegnazioni danno a un utente o a un gruppo un ruolo sui progetti (* e ? come caratteri jolly, * per tutti); un'assegnazione di negazione toglie i diritti del ruolo, qualunque cosa diano le altre assegnazioni.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Un ruolo è un insieme di diritti. Le assegnazioni danno a un utente o a un gruppo un ruolo sugli articoli di un produttore (* e ? come caratteri jolly, * per tutti); un'assegnazione di negazione toglie i diritti del ruolo, qualunque cosa diano le altre assegnazioni.
+A save failed, the stored project is unchanged: {}	Un salvataggio non è riuscito, il progetto salvato è invariato: {}
 A user name must not be empty or contain blanks	Un nome utente non può essere vuoto né contenere spazi
 A workspace named {} exists already	Esiste già un'area di lavoro di nome {}
 A workspace needs a name	Un'area di lavoro ha bisogno di un nome
@@ -193,6 +195,8 @@ Feed-through terminal	Morsetto passante
 Female insert	Inserto femmina
 Field distribution device	Distributore di campo
 Files and history ({} files)	File e cronologia ({} file)
+Files another program changed and a save changed too are to be replaced by the project of the server: {}	I file modificati da un altro programma e anche da un salvataggio saranno sostituiti dal progetto del server: {}
+Files another program changed and a save changed too were replaced by the project of the server, also where a note before this one says that its version is kept: {}	I file modificati da un altro programma e anche da un salvataggio sono stati sostituiti dal progetto del server, anche dove una nota precedente dice che la sua versione viene mantenuta: {}
 Files larger than {} MB are not stored: {}	I file più grandi di {} MB non vengono salvati: {}
 Filter fan	Ventilatore con filtro
 Filter sessions…	Filtra sessioni…

@@ -165,6 +165,30 @@ fn a_save_keeps_the_changes_another_program_made_to_a_split_project() {
     mine.save(Some(dir.join("mine").join("demo.oecp").to_str().unwrap())).unwrap();
 }
 
+/// Values of properties are in files of their own: those another program wrote reach the project of a run that saves over them.
+#[test]
+fn a_save_takes_over_the_property_values_another_program_wrote() {
+    use openecraft_core::model::{prop_value::PropValue, properties::PropId};
+    let dir = temp_dir("session-foreign-values");
+    let index = dir.join("demo.oecp");
+    let mut mine = session();
+    mine.replace(openecraft_core::sample::demo_project(), None);
+    mine.save(Some(index.to_str().unwrap())).unwrap();
+    let page = mine.project().unwrap().pages[1].id;
+    let mut theirs = session();
+    theirs.open(index.to_str().unwrap()).unwrap();
+    theirs.edit("", |p| p.property_rows.set(page, PropId(5), 0, Some(PropValue::Bool(true)))).unwrap();
+    theirs.save(None).unwrap();
+
+    mine.edit("", |p| p.pages[2].description = "Mine".into()).unwrap();
+    mine.save(None).unwrap();
+    let mut check = session();
+    check.open(index.to_str().unwrap()).unwrap();
+    for prj in [mine.project().unwrap(), check.project().unwrap()] {
+        assert_eq!((prj.property_rows.get(page, PropId(5), 0), prj.pages[2].description.as_str()), (Some(&PropValue::Bool(true)), "Mine"));
+    }
+}
+
 #[test]
 fn open_reports_unreadable_and_invalid_files() {
     let dir = temp_dir("session-open");
@@ -469,11 +493,9 @@ fn the_ids_a_save_gives_devices_are_one_named_step_and_a_failed_save_records_non
     assert_eq!(s.steps().len(), steps, "nothing left to give an id: no step");
 }
 
-/// The demo project with a part whose price is no number: `==` never finds it equal to itself.
-fn with_nan_part() -> Project {
-    let mut prj = openecraft_core::sample::demo_project();
-    prj.parts.push(openecraft_core::model::Part { number: "ACME.NAN".into(), price: f32::NAN, ..Default::default() });
-    prj
+/// A part whose price is no number: no step takes it.
+fn nan_part() -> openecraft_core::model::Part {
+    openecraft_core::model::Part { number: "ACME.NAN".into(), price: f32::NAN, ..Default::default() }
 }
 
 #[test]
@@ -482,15 +504,18 @@ fn a_save_of_a_project_with_a_value_that_is_no_number_stands() {
     use serde_json::json;
     let dir = temp_dir("session-save-nan");
     let mut s = session();
-    s.replace(with_nan_part(), None);
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.parts.push(nan_part());
+    s.replace(prj, None);
     assert!(s.project().unwrap().device_ids_current());
     let file = dir.join("plant.oec");
     let r = run(&mut s, "save_project", json!({ "path": file.to_str().unwrap() })).unwrap();
     assert_eq!(r, json!({ "path": file.display().to_string() }), "ids as they were: no step, no warning");
     // A device without its id: the step of the ids cannot be recorded, the file is written all the same.
-    // (A project with a value that is no number takes no step: the id is taken away behind the history's back.)
+    // (A step that brings a value that is no number is refused: the id and the part come behind the history's back.)
     let tag = s.project().unwrap().device_tags().into_iter().next().unwrap().to_string();
     s.project.as_mut().unwrap().names.remove(&tag);
+    s.project.as_mut().unwrap().parts.push(openecraft_core::model::Part { number: "ACME.NEW".into(), ..nan_part() });
     assert!(!s.project().unwrap().device_ids_current());
     let before = s.project().unwrap().clone();
     let other = dir.join("other.oec");
@@ -502,6 +527,21 @@ fn a_save_of_a_project_with_a_value_that_is_no_number_stands() {
     let written = s.saved.as_ref().unwrap();
     assert!(written.device_ids_current() && written.names.contains_key(&tag), "kept as saved: the project with the ids, as written");
     assert!(s.project().unwrap().names == before.names, "the project as it was");
+}
+
+#[test]
+fn a_report_whose_file_was_written_stands_when_its_step_cannot_be_recorded() {
+    use crate::testing::run;
+    use serde_json::json;
+    let mut s = session();
+    s.replace(openecraft_core::sample::demo_project(), None);
+    // No step takes a part whose price is no number.
+    s.project.as_mut().unwrap().parts.push(openecraft_core::model::Part { number: "ACME.NAN".into(), price: f32::NAN, ..Default::default() });
+    let path = temp_dir("report-nan").join("devices.xlsx");
+    let r = run(&mut s, "report", json!({ "kind": "device_list", "format": "xlsx", "path": path.to_str().unwrap() })).unwrap();
+    assert_eq!(r["path"], path.to_str().unwrap());
+    assert!(path.is_file());
+    assert!(r["warning"].is_string(), "{r}");
 }
 
 #[test]

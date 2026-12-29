@@ -44,6 +44,8 @@ fn stocked() -> Project {
     prj.scripts.push(crate::model::scripts::Script { name: "own_script".into(), ..Default::default() });
     prj.panel_label_schemes.push(crate::model::panel_labels::PanelLabelScheme { name: "Own page labels".into(), ..Default::default() });
     prj.address_schemes.push(crate::model::address_schemes::AddressScheme { name: "Own addresses".into(), ..Default::default() });
+    prj.member_numberings.push(crate::model::member_numbering::MemberNumbering { name: "Own numbering".into(), ..Default::default() });
+    prj.plc_numbering_schemes.push(crate::model::plc_hw::numbering::PointNumbering { name: "Own numbering".into(), ..Default::default() });
     prj.comparison_schemes.push(crate::model::comparison::ComparisonScheme { name: "Own comparison".into(), ..Default::default() });
     prj
 }

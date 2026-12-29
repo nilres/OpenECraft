@@ -121,3 +121,14 @@ fn the_signal_is_followed_through_terminals_and_interruption_points_to_another_p
     assert_eq!(get(&prj, &a, "function.function_text"), "Fault lamp");
     assert_eq!(properties::enter_automatic_texts(&mut prj, &[id]).unwrap(), Vec::<u64>::new());
 }
+
+/// The points of a busbar need no designations for the signal to reach what hangs at the others.
+#[test]
+fn the_signal_is_followed_through_a_busbar() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (relay, fed) = (k.sym("coil", 60.0, 40.0, "-K1", ""), k.sym("busbar_point_2", 60.0, 80.0, "-W1", ""));
+    let (off, lamp) = (k.sym("busbar_point", 120.0, 80.0, "-W1", ""), k.sym("lamp", 120.0, 120.0, "-P1", ""));
+    k.wire_at((relay, 1), (fed, 0));
+    k.wire_at((off, 0), (lamp, 0));
+    assert_eq!(text(&k.prj, &Object::Function(relay), "connection_points[2].signal_target.device.tag"), "-P1");
+}

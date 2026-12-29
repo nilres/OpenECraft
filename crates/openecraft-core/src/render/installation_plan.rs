@@ -66,17 +66,6 @@ pub fn symbol_radius(page: &Page) -> f32 {
     SYMBOL * page.plan.symbol_scale.clamp(10.0, 1000.0) / 100.0
 }
 
-/// A drawing nobody looks at: a page is laid out by drawing it.
-struct Unseen;
-
-impl Draw for Unseen {
-    fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
-    fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
-    fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
-    fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
-    fn image(&mut self, _: &ImageItem) {}
-}
-
 /// How an installation plan page lays the floor plan of its level out: to find the
 /// point of the plant under a point of the page. Nothing for another page and for a
 /// page without rooms.
@@ -597,6 +586,12 @@ impl Draw for Clip<'_> {
     }
     fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
         self.d.measure(part, text, size)
+    }
+    fn measure_to(&self, text: &str, ends: &[usize], size: f32) -> Vec<f32> {
+        self.d.measure_to(text, ends, size)
+    }
+    fn links(&self) -> bool {
+        self.d.links()
     }
     fn layer(&mut self, name: Option<&str>) {
         self.d.layer(name);

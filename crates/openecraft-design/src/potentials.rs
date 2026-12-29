@@ -379,16 +379,28 @@ pub fn passed_potential(prj: &Project, nl: &Netlist, start: usize) -> Option<Str
 
 /// [`passed_potential`] with the nets that `names_net` says have a name of their own.
 fn passed_name(prj: &Project, nl: &Netlist, start: usize, names_net: impl Fn(usize) -> bool) -> Option<String> {
+    let partner = |p: crate::netlist::PinRef| {
+        // Gone when the symbol was deleted since the netlist was built.
+        let s = prj.pages.get(p.page)?.symbols.get(p.sym)?;
+        Some((s.id, potential_partner(prj, s, p.pin)?))
+    };
+    passed_through(prj, nl, start, &names_net, &|p| Ok::<_, std::convert::Infallible>(partner(p))).unwrap_or_default()
+}
+
+/// The other side of the pole of a connection point: the ID of its symbol and the connection point there
+/// ([`potential_partner`]).
+pub(crate) type Partner<'a, E> = &'a dyn Fn(crate::netlist::PinRef) -> Result<Option<(u64, usize)>, E>;
+
+/// [`passed_name`] with the poles as `partner` gives them, for a reader that looks a page up only when it comes to it.
+pub(crate) fn passed_through<E>(prj: &Project, nl: &Netlist, start: usize, names_net: &dyn Fn(usize) -> bool, partner: Partner<E>) -> Result<Option<String>, E> {
     let mut seen = HashSet::from([start]);
     let mut level = vec![start];
     while !level.is_empty() {
         let mut next = Vec::new();
         for &n in &level {
             for p in &nl.nets[n].pins {
-                // Gone when the symbol was deleted since the netlist was built.
-                let Some(s) = prj.pages.get(p.page).and_then(|page| page.symbols.get(p.sym)) else { continue };
-                let Some(other) = potential_partner(prj, s, p.pin) else { continue };
-                if let Some(&m) = nl.pin_net.get(&(s.id, other)) {
+                let Some(other) = partner(*p)? else { continue };
+                if let Some(&m) = nl.pin_net.get(&other) {
                     if seen.insert(m) {
                         next.push(m);
                     }
@@ -400,12 +412,12 @@ fn passed_name(prj: &Project, nl: &Netlist, start: usize, names_net: impl Fn(usi
         names.dedup();
         match names[..] {
             [] => {}
-            [name] => return Some(name.to_string()),
-            _ => return None,
+            [name] => return Ok(Some(name.to_string())),
+            _ => return Ok(None),
         }
         level = next;
     }
-    None
+    Ok(None)
 }
 
 /// The connection point on the other side of the pole of `pin` that the potential continues
@@ -415,7 +427,7 @@ fn passed_name(prj: &Project, nl: &Netlist, start: usize, names_net: impl Fn(usi
 /// ([`crate::functions::pair_partner`]), else the other end of the primary of a current
 /// transformer, else the pole pairs of the built-in definitions ([`crate::functions::builtin_pole`]).
 pub fn potential_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
-    let pole = crate::functions::primary_partner(s, pin).or_else(|| crate::functions::builtin_pole(prj, s, pin));
+    let pole = crate::functions::primary_partner(prj, s, pin).or_else(|| crate::functions::builtin_pole(prj, s, pin));
     // Most connection points are no poles: the definition is looked up only for the others.
     if pole.is_none() && s.function_def.is_empty() && !s.is_placement() {
         return None;

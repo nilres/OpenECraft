@@ -158,3 +158,91 @@ fn a_working_section_keeps_the_terminals_not_placed_yet() {
     assert_eq!(changes.len(), 3);
     assert_eq!(open_changes(&session.prj, changes, &sections).err().as_deref(), sections[0].unplaced());
 }
+
+/// A rule saved as a scheme by the strip pane is offered to the plugs, and removed again.
+#[test]
+fn the_card_saves_and_removes_a_scheme() {
+    let ctx = egui::Context::default();
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    session.refresh(&plugins, false);
+    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
+    st.numbering.open = true;
+    st.numbering.rule = Numbering { start: 20, levels: Levels::Block, ..Default::default() };
+    let click = |session: &mut Session, st: &mut EngineeringUi, button: &'static str| {
+        let out = crate::app::testkit::click(&ctx, tr(button), Default::default(), &mut |ui| strips_pane(session, &plugins, st, true, &[], ui));
+        for step in &out.steps {
+            engineering_step(session, &plugins, &Default::default(), &mut Default::default(), step.clone()).unwrap();
+        }
+        out.steps.len()
+    };
+    // Without a name nothing is saved.
+    assert_eq!(click(&mut session, &mut st, "Save scheme"), 0);
+    st.numbering.name = "Motors".into();
+    let rev = session.history.rev;
+    assert_eq!(click(&mut session, &mut st, "Save scheme"), 1);
+    assert_eq!(session.history.rev, rev + 1);
+    let [scheme] = session.prj.member_numberings.as_slice() else { panic!("{:?}", session.prj.member_numberings) };
+    assert_eq!((scheme.name.as_str(), &scheme.rule), ("Motors", &st.numbering.rule));
+    // The same rule again is nothing to save.
+    assert_eq!(click(&mut session, &mut st, "Save scheme"), 0);
+    assert_eq!(click(&mut session, &mut st, "Remove scheme"), 1);
+    assert!(session.prj.member_numberings.is_empty());
+    crate::app::testkit::frame(&ctx, vec![], &mut |ui| _ = strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    assert!(st.numbering.scheme.is_empty() && st.numbering.rule.start == 20);
+}
+
+/// Roadmap F08.5: the marked terminals become main terminals, and the menu of an area gives it a part.
+#[test]
+fn the_strip_pane_makes_main_terminals_and_gives_an_area_its_part() {
+    let ctx = egui::Context::default();
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    session.refresh(&plugins, false);
+    let ids: Vec<u64> = strips::terminals(&session.prj, "-X1").iter().map(|t| t.id).collect();
+    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
+    st.numbering.marked = [ids[1]].into();
+    let run = |session: &mut Session, out: &[Step]| {
+        for step in out {
+            engineering_step(session, &plugins, &Default::default(), &mut Default::default(), step.clone()).unwrap();
+        }
+    };
+    let out = crate::app::testkit::click(&ctx, tr("Make main terminals"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    assert_eq!(out.steps, [Step::SetMain { strip: "-X1".into(), ids: vec![ids[1]], main: true }]);
+    run(&mut session, &out.steps);
+    session.refresh(&plugins, false);
+    let mains = |s: &Session| strips::areas::areas(&s.prj, "-X1").iter().filter_map(|a| a.main).collect::<Vec<_>>();
+    assert_eq!(mains(&session), [ids[1]]);
+    run(&mut session, &[Step::AreaPart { strip: "-X1".into(), id: ids[1], part: "GEN.TB-DISC-4".into() }]);
+    assert_eq!(strips::areas::areas(&session.prj, "-X1")[1].part, "GEN.TB-DISC-4");
+    session.refresh(&plugins, false);
+    let (_, texts) = crate::app::testkit::frame(&ctx, vec![], &mut |ui| _ = strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    assert!(texts.iter().any(|(t, _)| t.contains("GEN.TB-DISC-4")), "the area shows its part");
+    let out = crate::app::testkit::click(&ctx, tr("Use main terminals"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    run(&mut session, &out.steps);
+    assert!(mains(&session).is_empty() && session.prj.strips["-X1"].no_main_terminals);
+}
+
+/// Roadmap F08.13: the list of the card gives its designations; switched off, numbers are given again.
+#[test]
+fn the_card_numbers_by_a_list() {
+    let ctx = egui::Context::default();
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::sample::demo_project();
+    let rule = Numbering { designations: Numbering::read_designations("U1,V1,W1"), ..Default::default() };
+    openecraft_core::model::member_numbering::set(&mut prj, openecraft_core::model::member_numbering::MemberNumbering { name: "Motor".into(), rule: rule.clone() }).unwrap();
+    let mut session = Session::new(prj, None);
+    session.refresh(&plugins, false);
+    let mut st = EngineeringUi { strip: "-X1".into(), ..Default::default() };
+    st.numbering.open = true;
+    let click = |session: &mut Session, st: &mut EngineeringUi, text: &'static str| crate::app::testkit::click(&ctx, text, Default::default(), &mut |ui| strips_pane(session, &plugins, st, true, &[], ui)).steps;
+    assert!(click(&mut session, &mut st, tr("Designations from a list")).is_empty());
+    assert_eq!(st.numbering.list.as_deref(), Some(""));
+    st.numbering.rule = rule;
+    let steps = click(&mut session, &mut st, tr("Assign numbers"));
+    let [step] = steps.as_slice() else { panic!("{steps:?}") };
+    engineering_step(&mut session, &plugins, &Default::default(), &mut Default::default(), step.clone()).unwrap();
+    assert_eq!(strips::terminals(&session.prj, "-X1").iter().map(|t| t.label.as_str()).collect::<Vec<_>>(), ["U1", "V1", "W1", "PE"]);
+    click(&mut session, &mut st, tr("Designations from a list"));
+    assert!(st.numbering.list.is_none() && st.numbering.rule.designations.is_empty());
+}

@@ -75,9 +75,9 @@ impl From<PageNameError> for String {
     }
 }
 
-/// Whether `name` can be the name of a page of `designation` (`page_designation`), all pages but
-/// `except` as they are; returns the name without leading and trailing blanks.
-pub fn check(prj: &Project, except: Option<usize>, name: &str, designation: &str) -> Result<String, PageNameError> {
+/// Whether `name` has the form of a page name, whatever the other pages are called; returns it without leading and
+/// trailing blanks.
+pub fn form(prj: &Project, name: &str) -> Result<String, PageNameError> {
     let name = name.trim();
     if name.is_empty() {
         return Err(PageNameError::Empty);
@@ -94,10 +94,17 @@ pub fn check(prj: &Project, except: Option<usize>, name: &str, designation: &str
     if name.ends_with('.') || name.contains("..") {
         return Err(PageNameError::IncorrectSubcounter(name.into()));
     }
-    if let Some(i) = taken_by(prj, except, name, designation) {
-        return Err(PageNameError::Taken { name: name.into(), page: prj.page_full_name(&prj.pages[i]) });
-    }
     Ok(name.into())
+}
+
+/// Whether `name` can be the name of a page of `designation` (`page_designation`), all pages but
+/// `except` as they are; returns the name without leading and trailing blanks.
+pub fn check(prj: &Project, except: Option<usize>, name: &str, designation: &str) -> Result<String, PageNameError> {
+    let name = form(prj, name)?;
+    if let Some(i) = taken_by(prj, except, &name, designation) {
+        return Err(PageNameError::Taken { name, page: prj.page_full_name(&prj.pages[i]) });
+    }
+    Ok(name)
 }
 
 #[cfg(test)]

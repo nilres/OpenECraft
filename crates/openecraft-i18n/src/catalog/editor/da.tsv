@@ -50,6 +50,7 @@
 1 page copied to {}	1 side kopieret til {}
 1 page copied to {}, with 1 definition it lacked	1 side kopieret til {}, med 1 definition, som manglede
 1 page copied to {}, with {} definitions it lacked	1 side kopieret til {}, med {} definitioner, som manglede
+1 page created	1 side oprettet
 1 project on the server	1 projekt på serveren
 1 rail	1 skinne
 1 reference drawing lost the link to its file: link it again.	1 referencetegning mistede linket til sin fil: link den igen.
@@ -90,7 +91,6 @@ A format that gives true for the objects listed; empty: all of them	Et format, d
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Ramme bag døren, der svinger ud på sine hængsler: klik på skabet i 3D-visningen (eller på den viste flade) for at sætte den ind, og træk derefter i håndtagene for at flytte den
 A further view of the model beside the others, at the same scale	Endnu en visning af modellen ved siden af de andre, i samme målestok
 A grid size the page keeps as its own; (your grid size): the page uses yours	En gitterstørrelse, som siden beholder som sin egen; (din gitterstørrelse): siden bruger din
-A heading cannot contain {}: {}	En overskrift må ikke indeholde {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	En stor tekst hen over hver side, f.eks. UDKAST mens en revision forberedes; teksterne tager pladsholdere, tom: intet stempel.
 A level on top of the highest one	En etage over den øverste
 A local file opens locally, a server project is opened on the project server again	En lokal fil åbnes lokalt, et serverprojekt åbnes igen på projektserveren
@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Erstat symboler samlet
 Bundle Ø	Bundt-Ø
 Bus	Bus
-Bus system	Bussystem
 Bus systems	Bussystemer
 Bus topology	Bustopologi
 Busbar systems in the duct and rail totals	Samleskinnesystemer i summerne for kanaler og skinner
@@ -514,6 +513,7 @@ Class {}	Klasse {}
 Classification	Klassifikation
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor og andre agenter kan bruge projektet, der er åbent i editoren, via Model Context Protocol. Kun programmer på denne computer med tokenet når det.
 Clear	Ryd
+Clear fields	Ryd felterne
 Clear the search	Ryd søgningen
 Clearance	Frigang
 Click	Klik
@@ -631,6 +631,7 @@ Compare with a revision, a checkpoint or another project file and take differenc
 Comparison scheme {}	Sammenligningsskema {}
 Compartments: {}	Rum: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Fuldstændig mærkning: {}\nAspekter, der mangler her, overtages fra siden (=funktion +placering) eller fra den strukturboks, symbolet ligger i.
+Completed planning data ({})	Afsluttede planlægningsdata ({})
 Concrete base	Betonfod
 Condition (OPTION=value & …)	Betingelse (OPTION=værdi & …)
 Conductive frame	Ledende ramme
@@ -681,7 +682,6 @@ Copies the symbols of the plugins into the project library, where the Insert cen
 Copies to {}	Kopierer til {}
 Copper busbar system: click start and end point	Kobbersamleskinnesystem: Klik på start- og slutpunkt
 Copy	Kopiér
-Copy / cut / paste (devices get new tags)	Kopiér / klip / sæt ind (enheder får nye mærkninger)
 Copy as new	Kopiér som ny
 Copy built-in…	Kopiér indbygget…
 Copy of	Kopi af
@@ -708,9 +708,11 @@ Create	Opret
 Create a building with rooms in the layout first.	Opret først en bygning med rum i monteringsrummet.
 Create an enclosure in the panel layout first.	Opret først en kapsling i tavlelayoutet.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Opret en kapsling eller et rum (Monteringsrum › Ny kapsling, Nyt rum) for at begynde monteringslayoutet.
+Create and continue	Opret og fortsæt
 Create and open	Opret og åbn
 Create bus cables	Opret buskabler
 Create draft	Opret kladde
+Create page	Opret side
 Create revision	Opret revision
 Created	Oprettet
 Created on the server	Oprettet på serveren
@@ -870,7 +872,6 @@ Digits	Cifre
 Dimension	Målsætning
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Rettet T-stykke: hvor tre ledere mødes, angiver det den enhed, forbindelsens to ledere udgår fra, og rækkefølgen af deres mål
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Rettet krydsning: forbinder de to ledere, der krydser hinanden der; hver ende af dens linje forbindes først ligeud og derefter på tværs
-Direction in a chain	Retning i kæden
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Gitternords retning, mod uret set ovenfra fra anlæggets bagside (-z)
 Direction of view	Synsretning
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Retning, modulerne vender mod, mod uret set ovenfra (0: fremad)
@@ -963,6 +964,7 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	Tegn le
 Drawing (DXF, DWG)	Tegning (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Tegneområde {} x {} mm, kolonnebredde {} mm
 Drawing as new page	Tegning som ny side
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Tegning eller billede (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Tegninger og billeder (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Tegnes som et forbindelsespunkt; føringen bevares
 Drawn form	Tegnet formular
@@ -1034,7 +1036,6 @@ Empty: the title of the report	Tom: rapportens titel
 Enclosure system	Kapslingssystem
 Enclosure {} added	Kapsling {} tilføjet
 Enclosure {} added in room {}	Kapsling {} tilføjet i rum {}
-Enclosure {} kg, mounted parts {} kg	Kapsling {} kg, monterede dele {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kapslinger (+CAB1), enheder (-M1) og maskinplaceringer (+M1) ved knuderne
 Enclosures and rooms	Kabinetter og rum
 Enclosures, devices to place and placed devices	Skabe, enheder der skal placeres og placerede enheder
@@ -1095,6 +1096,10 @@ Export library…	Eksportér bibliotek…
 Export macros (JSON)…	Eksportér makroer (JSON)…
 Export marking (CSV)…	Eksportér mærkater (CSV)…
 Export marking (Excel)…	Eksportér mærkater (Excel)…
+Export profile	Eksportprofil
+Export profile {} deleted	Eksportprofilen {} er slettet
+Export profile {} saved	Eksportprofilen {} er gemt
+Export profile {} saved, without the password	Eksportprofilen {} er gemt, uden adgangskoden
 Export settings…	Eksportér indstillinger…
 Export symbol table (CSV)…	Eksportér symboltabel (CSV)…
 Export the messages as CSV	Eksportér meddelelserne som CSV
@@ -1130,6 +1135,7 @@ File {}	Fil {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer fra andre systemer (CSV, JSON, KiCad, FreeCAD)
 Fill	Udfyld
 Fill and stroke	Udfyldning og streg
+Fill in the page names	Udfyld sidenavnene
 Fill:	Udfyldning:
 Filled	Udfyldt
 Filled arrow	Udfyldt pil
@@ -1205,7 +1211,6 @@ Freeze route	Fastlås føring
 From / to	Fra / til
 From a region that contains it	Fra et område, der indeholder det
 From a template file…	Fra en skabelonfil…
-From drawing or image…	Fra tegning eller billede…
 From row to row; 0: free of shade in winter	Fra række til række; 0: skyggefrit om vinteren
 From the 3D routing	Fra 3D-føringen
 From the arrow	Efter pilen
@@ -1368,7 +1373,6 @@ Identifiers of the structure management	Betegnelser i strukturstyringen
 Identifying letters	Kendebogstaver
 Illuminance outside	Belysningsstyrke udenfor
 Image drawn when the part has no picture	Billede, der tegnes, når artiklen ikke har et billede
-Images (PNG, JPEG)	Billeder (PNG, JPEG)
 Image…	Billede…
 Import AutomationML…	Importér AutomationML…
 Import CSV / Excel…	Importér CSV / Excel…
@@ -1425,6 +1429,7 @@ In the middle of the first wire	Midt på den første ledning
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Midt på den forreste eller højre tagflade, på fladt tag hældt fremad; flyt det til sin plads
 In the project	I projektet
 In the structure of the current page	I den aktuelle sides struktur
+Include manually set numbers	Medtag manuelt angivne numre
 Incoming point	Indgående punkt
 Increment	Trinstørrelse
 Index	Indeks
@@ -1470,6 +1475,7 @@ Inverter or charge controller (devices with PV input data)	Inverter eller ladere
 Isolines	Isolinjer
 It stands through the working plane: the points in it are no part of the plane	Det står gennem arbejdsplanet: punkterne i det er ikke en del af planet
 It takes the place of the bundled template of this name.	Den træder i stedet for den medfølgende skabelon med dette navn.
+Item number	Elementnummer
 Items copied: {}	Kopierede elementer: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Kopierede elementer: {} (udeladte enheder: {}, en enhed placeres kun én gang)
 Items cut: {}	Klippede elementer: {}
@@ -1501,6 +1507,7 @@ Keep the luminaires on the ceiling	Behold armaturerne på loftet
 Keep the values	Behold værdierne
 Keep this route when recalculating, as long as it is still possible	Bevar denne føring ved genberegning, så længe den stadig er mulig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Holder siden fast: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Gemmer indstillingerne under dette navn i stedet for dem, profilen med dette navn har; en adgangskode gemmes aldrig
 Kept changes	Gemte ændringer
 Kept in the settings file of the user and used by every project.	Gemmes i brugerens indstillingsfil og bruges af hvert projekt.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Gemmes i brugerens indstillingsfil. Et projekt kan angive sit eget antal fortryd-trin; navnet og de seneste projekter er indstillinger for denne computer.
@@ -1645,6 +1652,7 @@ Luminous flux this luminaire gives in emergency operation with an emergency unit
 Machining	Bearbejdning
 Macro boxes	Makrobokse
 Macro boxes ({})	Makrobokse ({})
+Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makroen er kun gemt i projektet: den er fastgjort til General, og makrobiblioteket har en anden med dette navn
 Macro saved to the library	Makro gemt i biblioteket
 Macro {} inserted as page {}	Makroen {} er indsat som side {}
 Macro {} saved	Makroen {} er gemt
@@ -1822,6 +1830,8 @@ New page	Ny side
 New page after the current one	Ny side efter den aktuelle
 New page from template	Ny side fra skabelon
 New page in this section	Ny side i dette afsnit
+New page with properties	Ny side med egenskaber
+New page with properties…	Ny side med egenskaber…
 New pages for every group (strip, plug, cable, device …)	Nye sider for hver gruppe (klemrække, stik, kabel, enhed …)
 New partition	Ny skillevæg
 New plate on stand-offs	Ny plade på afstandsbolte
@@ -1864,6 +1874,7 @@ Newer in the project	Nyere i projektet
 Newer in the target	Nyere i målet
 Newer version: {}	Nyere version: {}
 Next free contact numbers on this device	Næste ledige kontaktnumre på denne enhed
+Next free name	Næste ledige navn
 Next handle of the layout item being moved or placed	Næste grebspunkt for layoutelementet, der flyttes eller placeres
 Next item	Næste element
 Next multiple of	Næste multiplum af
@@ -1994,6 +2005,7 @@ Number cores	Nummerér ledere
 Number devices	Nummerér enheder
 Number of points	Antal punkter
 Number prefix	Nummerpræfiks
+Number the copies…	Nummerér kopierne…
 Number the legend	Nummerér forklaringen
 Number the pages with every generation	Nummerér siderne ved hver generering
 Number wires	Nummerér ledninger
@@ -2039,6 +2051,7 @@ Only rows that pass all filters are shown	Kun rækker, der opfylder alle filtre,
 Only the largest body	Kun det største legeme
 Only when filled	Kun hvis udfyldt
 Only while the messages are of an earlier state and the project as it is now is analysed	Kun mens meddelelserne hører til en tidligere tilstand, og projektet, som det er nu, er analyseret
+Only within the structure	Kun inden for strukturen
 Open a specific project	Åbn et bestemt projekt
 Open and save shared projects, lock pages	Åbn og gem delte projekter, lås sider
 Open archive…	Åbn arkiv…
@@ -2123,7 +2136,6 @@ Otherwise from the plant layout, or next to the other line-ups	Ellers fra anlæg
 Out since {} (pages locked)	Udtaget siden {} (sider låst)
 Outer diameter (e.g. 8 mm) or DN	Udvendig diameter (f.eks. 8 mm) eller DN
 Outer walls	Ydervægge
-Outgoing point	Udgående punkt
 Outlets	Stikkontakter
 Outlets, switches, heating	Udtag, afbrydere, varme
 Outlines	Omrids
@@ -2289,6 +2301,7 @@ Placing symbols	Placering af symboler
 Placing {}	Placerer {}
 Placing {} devices in a row	Placerer {} apparater på række
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Planlæg enheder i enstregsdiagrammet, generer diagrammet, og hold begge synkroniseret
+Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Planlagte enheder, der er forfinet til en enhed med deres værdier, og de containere og segmenter, som ikke indeholder andet. Enhederne bliver; den planlagte effekt og spænding forsvinder også.
 Plant layout	Anlægslayout
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	Anlægslayout, føringsnet, planlægning af feltkabler, potentialudligning og kabeltilbehør
 Plant segments with planned devices before the schematic	Anlægssegmenter med planlagte enheder før diagrammet
@@ -3026,6 +3039,7 @@ Subproject {} inserted: {} pages replaced by {}	Delprojekt {} indsat: {} sider e
 Subprojects	Delprojekter
 Subsystem {}	Delsystem {}
 Subtotals	Delsummer
+Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	For eksempel =A1+CAB1 eller =A*, med niveauerne under. Dele, oversættelser, egenskabsopstillinger og sidekoder har ingen plads i strukturen og bliver så stående.
 Suggested texts	Foreslåede tekster
 Sum of the prices	Sum af priserne
 Sums the column in a row below the last row of the report	Summerer kolonnen i en række under rapportens sidste række
@@ -3188,6 +3202,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin venstre side mod den valgtes højre side; ledninger føres mellem dem gennem kabelgennemføringer
 The enclosures bayed with this one beside it, as they stand in the line-up	Skabene, der er sammenbygget med dette, ved siden af det, som de står i rækken
 The endpoint cannot start: {}	Slutpunktet kan ikke starte: {}
+The export profile {} belongs to another export: choose another name	Eksportprofilen {} hører til en anden eksport: vælg et andet navn
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den flade på skabet, som pladen er parallel med: dens plads og afstand måles på og fra den flade
 The file could not be imported as parts.	Filen kunne ikke importeres som artikler.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har ingen af de formater, som artikler læses fra: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-pakken fra en kapslingskonfigurator.
@@ -3237,6 +3252,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makroen har overskrevet værdier, der var ændret i hånden: {}
 The macro {} does not hold a whole page	Makroen {} indeholder ikke en hel side
 The main project is closed: nothing can be copied into it.	Hovedprojektet er lukket: intet kan kopieres ind i det.
+The merge or update of a branch of {} needs your answer in the Project branches pane	Fletningen eller opdateringen af en gren i {} kræver dit svar i panelet Project branches
 The messages are those of an earlier state: check the project again before exporting them	Meddelelserne er fra en tidligere tilstand: kontrollér projektet igen, før du eksporterer dem
 The messages of the project check go along with the request	Projektkontrollens meddelelser følger med anmodningen
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Visningens midte på siden i mm fra tegneområdets øverste venstre hjørne; ellers ved siden af de andre visninger
@@ -3344,7 +3360,6 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Et niveaus rum med deres armaturer og den beregnede belysningsstyrke som kort; armaturer på loftet flyttes her
 The rooms of the level side by side; click the level again for all of the plant	Etagens rum side om side; klik på etagen igen for hele anlægget
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Rummene med krævet og opnået belysningsstyrke og jævnhed; et klik viser rummet
-The scheme needs a column	Skemaet skal have en kolonne
 The second fault is checked at the line-to-earth voltage	Dobbeltfejlen kontrolleres ved spændingen fase–jord
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Den valgte enhed fremhæves på alle sider: en spole med alle dens kontakter, enhedens øvrige funktioner
 The selected devices side by side on the selected rail, from its left end	De markerede enheder side om side på den markerede skinne, fra dens venstre ende
@@ -3357,6 +3372,7 @@ The service answered with an error: {}	Tjenesten svarede med en fejl: {}
 The service cannot be reached: {}	Tjenesten kan ikke nås: {}
 The service is busy or the limit of the account is reached ({}): {}	Tjenesten er optaget, eller kontoens grænse er nået ({}): {}
 The service refused the key ({}): {}	Tjenesten afviste nøglen ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Indstillingerne i dette vindue, gemt i projektet under et navn; Filer › Eksport og kommandolinjen udfører eksporten med dem
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Den andel af dagslyset, som snavs efterlader på vinduernes glas: 0.9 for vinduer, der rengøres, 1 for rent glas
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Den andel af stoffet, der er åbninger: der går lyset lige igennem, og solen med det
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Den andel af brugstimerne, hvor dagslyset alene når den krævede belysningsstyrke, i middel over arbejdsplanet
@@ -3370,6 +3386,7 @@ The share of the light the slats reflect	Den andel af lyset, lamellerne reflekte
 The share of the opening its frame and bars take	Den andel af åbningen, dets ramme og sprosser optager
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Den andel af arbejdsplanet, hvor dagslyset alene rækker i mindst halvdelen af brugstimerne
 The side of {} is open	Siden af {} er åben
+The standard {} has a macro of this name: that one is inserted.	Standarden {} har en makro med dette navn: det er den, der indsættes.
 The standard {} has a template of this name: choose another name	Standarden {} har en skabelon med dette navn: vælg et andet navn
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lagringens tilstand vises i statuslinjen og i ruden Projektserver: gemt, ikke gemt endnu, gemmer, venter på serveren, mislykkedes eller delvist gemt. Den lokale gendannelseskopi føres ved siden af; den er ikke en lagring på projektserveren.
 The states of the devices and the values at the probes over the time of the simulation	Enhedernes tilstande og værdierne ved målepunkterne over simuleringens tid
@@ -3443,7 +3460,7 @@ Timing diagram	Tidsdiagram
 Timing diagram (SVG)	Tidsdiagram (SVG)
 Title block by page type	Tegningshoved pr. sidetype
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tegningshoved for sider med denne ramme, der ikke vælger et, f.eks. et smallere til A4 stående
-Title blocks and report schemes (JSON, DXF, DWG)	Tegningshoveder og rapportskemaer (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Tegningshoveder og rapportskemaer (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Tegningshoveder, plotrammer og sideskabeloner
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Tegningshoveder, rapportskemaer og tegningsrammer, som alle projekter deler på komponentserveren (Komponenter › Komponentserver)
 Title or standard, e.g. VDE 0100-600	Titel eller standard, f.eks. VDE 0100-600
@@ -3530,9 +3547,7 @@ User / group	Bruger / gruppe
 User defined property	Brugerdefineret egenskab
 User names, separated by commas	Brugernavne, adskilt af kommaer
 User setting: the page of the target in projects created with New project	Brugerindstilling: målets side i projekter oprettet med Nyt projekt
-Value set	Værdisæt
 Value sets	Værdisæt
-Values	Værdier
 Values (KEY=value; …)	Værdier (KEY=værdi; …)
 Values separated by commas	Værdier adskilt af kommaer
 Values without a property definition (free project properties, removed definitions)	Værdier uden egenskabsdefinition (frie projektegenskaber, fjernede definitioner)
@@ -3595,6 +3610,8 @@ What it may do	Hvad det må
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Hvad dets enheder er til (IEC 81346-2): giver dem bogstaverne fra projektets skema og lader kontrollen sammenligne deres mærkninger
 What should be checked or changed?	Hvad skal kontrolleres eller ændres?
 What the copy holds	Hvad kopien indeholder
+What waited for the files of the project was not done: another project or branch is shown there now	Det, der ventede på projektets filer, blev ikke udført: et andet projekt eller en anden gren vises der nu
+What waited for the files of the project was not done: the window closes	Det, der ventede på projektets filer, blev ikke udført: vinduet lukkes
 What's new in OpenECraft {}	Nyt i OpenECraft {}
 Wheel and touch	Hjul og berøring
 Wheel: zoom · drag: move · click on a room: its floor plan	Hjul: zoom · træk: flyt · klik på et rum: dets plantegning
@@ -3684,6 +3701,7 @@ Workspaces for the schematic, the panel layout, the wiring and mounting assistan
 Workspaces imported: {}	Importerede arbejdsområder: {}
 Wrap width (mm)	Ombrydningsbredde (mm)
 Write the file for the other system; later imports detect conflicts against this export	Skriv filen til det andet system; senere importer registrerer konflikter i forhold til denne eksport
+Writes the names of the numbering into the table, where each can still be changed	Skriver nummereringens navne i tabellen, hvor hvert enkelt stadig kan ændres
 Writes the program into the project; a running simulation starts at rest with it	Skriver programmet til projektet; en kørende simulering starter i hvile igen med det
 Writes the saved workspaces to a file for another computer	Skriver de gemte arbejdsområder til en fil til en anden computer
 Writing the cache of the project folder	Skriver projektmappens cache
@@ -3810,7 +3828,6 @@ taken over	overtaget
 the device before it	enheden før
 the project data (page list, devices, settings)	projektdataene (sideliste, enheder, indstillinger)
 then	så
-unknown	ukendt
 unsaved	ikke gemt
 used {} times	brugt {} gange
 value set…	værdisæt…
@@ -4020,6 +4037,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages copied to {}	{} sider kopieret til {}
 {} pages copied to {}, with 1 definition it lacked	{} sider kopieret til {}, med 1 definition, som manglede
 {} pages copied to {}, with {} definitions it lacked	{} sider kopieret til {}, med {} definitioner, som manglede
+{} pages created	{} sider oprettet
 {} pages generated	{} sider genereret
 {} pages generated; macros not found: {}	{} sider genereret; makroer ikke fundet: {}
 {} pages get a new name	{} sider får et nyt navn

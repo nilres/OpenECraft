@@ -295,19 +295,28 @@ pub fn matches(pattern: &str, text: &str) -> bool {
     !any
 }
 
-/// The rows of a report as a page shows them: the device tags of its tag columns with
-/// the aspects of `view` only; its tree only when the view asks for it.
-pub fn view_table(table: &Table, view: &crate::model::report_blocks::ReportView) -> Table {
-    let mut out = table.clone();
-    if let Some(parts) = view.tag_parts.filter(|t| !t.is_all()) {
-        for row in &mut out.rows {
-            for &c in &table.tag_columns {
-                if let Some(cell) = row.get_mut(c) {
-                    *cell = shorten_tags(cell, &parts);
-                }
-            }
+/// The names of the potentials, which look like tags but are none (`+24V-1`).
+fn potential_names(an: &Analysis) -> std::collections::HashSet<&str> {
+    an.netlist.nets.iter().filter(|n| n.named).map(|n| n.name.as_str()).collect()
+}
+
+/// Shortens the tags of the tag columns among `cols`, the columns of `rows`. Gives the rows with
+/// the full tags, none when no tag became shorter.
+fn shorten_rows(rows: &mut [Vec<String>], table: &Table, cols: &[usize], parts: &crate::model::TagParts, keep: &std::collections::HashSet<&str>) -> Vec<Vec<String>> {
+    let short: Vec<usize> = (0..cols.len()).filter(|&i| table.all_tag_columns().any(|c| c == cols[i])).collect();
+    let full = rows.to_vec();
+    for row in &mut *rows {
+        for &i in &short {
+            row[i] = shorten_tags(&row[i], parts, keep);
         }
     }
+    if full == *rows { Vec::new() } else { full }
+}
+
+/// The rows of a report as a page shows them, the device tags still in full
+/// ([`shorten_tags`]): its tree only when the view asks for it.
+pub fn view_table(table: &Table, view: &crate::model::report_blocks::ReportView) -> Table {
+    let mut out = table.clone();
     if !view.tree {
         out.tree_column = None;
         out.depth.clear();
@@ -315,14 +324,18 @@ pub fn view_table(table: &Table, view: &crate::model::report_blocks::ReportView)
     out
 }
 
-/// Every device tag in `cell` (words starting with `=`, `+` or `-`, separated by blanks
-/// or commas) with the aspects `parts` only.
-fn shorten_tags(cell: &str, parts: &crate::model::TagParts) -> String {
+/// Every device tag in `cell` (words starting with the sign of an aspect, separated by blanks
+/// or commas, also with a connection point: `=A1-X1:3`) with the aspects `parts` only. A word
+/// without a device name (`+CAB1`) and the names `keep` (potentials: `+24V-1`) stay.
+fn shorten_tags(cell: &str, parts: &crate::model::TagParts, keep: &std::collections::HashSet<&str>) -> String {
     let mut out = String::new();
     let mut word = String::new();
     let flush = |word: &mut String, out: &mut String| {
-        if word.len() > 1 && word.starts_with(['=', '+', '-']) && word[1..].starts_with(|c: char| c.is_alphanumeric()) {
-            out.push_str(&parts.apply(word));
+        let (tag, point) = word.split_at(word.find(':').unwrap_or(word.len()));
+        let signed = ["==", "++", "=", "+", "#", "-"].iter().find_map(|s| tag.strip_prefix(s));
+        if signed.is_some_and(|t| t.starts_with(char::is_alphanumeric)) && !keep.contains(word.as_str()) && !crate::model::structure::Dt::parse(tag).name.is_empty() {
+            out.push_str(&parts.apply(tag));
+            out.push_str(point);
         } else {
             out.push_str(word);
         }
@@ -395,33 +408,106 @@ pub fn placed_table(prj: &Project, an: &Analysis, page_i: usize, t: &PlacedRepor
     table_of(prj, an, t.report, part, Some((t, page_i)))
 }
 
+/// The rows of a report as the pages with one form and one view of them have them.
+struct Rows<'a> {
+    form: Option<&'a ReportForm>,
+    /// With the full tags, as the block has its groups and counts its lines: a page may show them shortened at the end.
+    table: Table,
+    /// The names that are no tags, where the view shortens these.
+    potentials: std::collections::HashSet<&'a str>,
+}
+
+impl<'a> Rows<'a> {
+    fn new(prj: &'a Project, an: &'a Analysis, report: &Table, kind: ReportId, part: &ReportPart) -> Rows<'a> {
+        let form = forms::report_form(prj, kind, &part.scheme).filter(|_| !report.failed);
+        let table = view_table(&scheme_table(report, form), &part.view);
+        let potentials = part.view.tag_parts.filter(|t| !t.is_all()).map(|_| potential_names(an)).unwrap_or_default();
+        Rows { form, table, potentials }
+    }
+}
+
+/// The lines of the rows a page set shows, and the first line of each of its pages.
+struct Paging {
+    rows: Vec<usize>,
+    lines: Vec<Line>,
+    starts: Vec<usize>,
+    per_page: usize,
+    graphic: bool,
+}
+
+impl Paging {
+    fn new(of: &Rows, kind: ReportId, part: &ReportPart, placed: Option<(&PlacedReport, usize)>) -> Paging {
+        let (form, table) = (of.form, &of.table);
+        let gc = group_column(table, form);
+        let in_group = |i: usize| {
+            let g = table.rows[i].get(gc).map(String::as_str).unwrap_or("");
+            let here = |page: usize| table.targets.get(i).copied().flatten().is_some_and(|(p, _)| p == page);
+            part.group.as_deref().is_none_or(|own| own == g) && matches(&part.groups, g) && placed.is_none_or(|(t, page)| !t.this_page || here(page))
+        };
+        let rows: Vec<usize> = (0..table.rows.len()).filter(|&i| in_group(i)).collect();
+        let graphic = placed.is_none() && form.is_none_or(|f| f.layout.is_none()) && view_graphic(kind, form, &part.view);
+        let per_page = placed.map_or_else(|| page_rows(kind, form, graphic), |(t, _)| t.rows.max(1));
+        let lines = lines(table, &rows, form, is_plain(kind, form, &part.view));
+        // To the start of the next page; a page the block has not generated again yet shows as many lines as fit.
+        let starts = page_starts(&lines, &|at| fit(&lines, at, per_page, form), 0, &|_| "");
+        Paging { rows, lines, starts, per_page, graphic }
+    }
+}
+
 /// The table `part` shows of the report `kind`; `placed`: on a drawing page, always as a table.
-#[allow(clippy::too_many_lines)]
 fn table_of(prj: &Project, an: &Analysis, kind: ReportId, part: ReportPart, placed: Option<(&PlacedReport, usize)>) -> Option<PageTable> {
     let report = an.report(prj, kind)?;
     // Why there is no table is shown on every page of the block, whatever rows and columns it chose.
     let part = if report.failed { ReportPart::default() } else { ReportPart { frozen: None, ..part } };
-    let form = forms::report_form(prj, kind, &part.scheme).filter(|_| !report.failed);
-    let whole = scheme_table(&report, form);
-    let table = view_table(&whole, &part.view);
-    let gc = group_column(&table, form);
-    // By the full tags, as the block has its groups: the page may show them shortened.
-    let in_group = |i: usize| {
-        let g = whole.rows[i].get(gc).map(String::as_str).unwrap_or("");
-        let here = |page: usize| table.targets.get(i).copied().flatten().is_some_and(|(p, _)| p == page);
-        part.group.as_deref().is_none_or(|own| own == g) && matches(&part.groups, g) && placed.is_none_or(|(t, page)| !t.this_page || here(page))
-    };
-    let rows: Vec<usize> = (0..table.rows.len()).filter(|&i| in_group(i)).collect();
-    let layout = form.filter(|_| placed.is_none()).and_then(|f| f.layout.clone());
-    let graphic = placed.is_none() && layout.is_none() && view_graphic(kind, form, &part.view);
-    let per_page = placed.map_or_else(|| page_rows(kind, form, graphic), |(t, _)| t.rows.max(1));
-    // By the full tags, as the block counts the lines of its pages.
-    let all_lines = lines(&whole, &rows, form, is_plain(kind, form, &part.view));
-    // To the start of the next page; a page the block has not generated again yet shows as many lines as fit.
-    let starts = page_starts(&all_lines, &|at| fit(&all_lines, at, per_page, form), 0, &|_| "");
+    let rows = Rows::new(prj, an, &report, kind, &part);
+    let mut out = page_of(prj, kind, &report, &part, (&rows, &Paging::new(&rows, kind, &part, placed)), placed.is_some());
+    if out.graphic {
+        out.tag_pages = tag_pages(prj);
+    }
+    if !out.device_links.is_empty() {
+        out.mains = an.index.devices.iter().filter_map(|(tag, d)| d.mains.first().map(|l| (tag.clone(), (l.page, l.pos)))).collect();
+    }
+    Some(out)
+}
+
+/// The tables of all pages of the report `kind` with their pages, without the pages their tags lead to
+/// ([`PageTable::mains`], [`PageTable::tag_pages`]). The rows are laid out once for the pages that share them.
+pub fn all_page_tables(prj: &Project, an: &Analysis, kind: ReportId) -> Vec<(usize, PageTable)> {
+    let pages: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].kind == PageKind::Report(kind)).collect();
+    let Some(report) = (!pages.is_empty()).then(|| an.report(prj, kind)).flatten() else { return Vec::new() };
+    let mut rows: Vec<(ReportPart, Rows)> = Vec::new();
+    let mut pagings: Vec<(usize, ReportPart, Paging)> = Vec::new();
+    let mut out = Vec::new();
+    for i in pages {
+        let part = prj.pages[i].report.clone().unwrap_or_default();
+        if part.frozen.is_some() || report.failed {
+            out.extend(page_table(prj, an, i).map(|t| (i, t)));
+            continue;
+        }
+        let r = rows.iter().position(|(p, _)| p.scheme == part.scheme && p.view == part.view).unwrap_or_else(|| {
+            rows.push((part.clone(), Rows::new(prj, an, &report, kind, &part)));
+            rows.len() - 1
+        });
+        // The pages of a group follow one another.
+        let k = pagings.iter().rposition(|(of, p, _)| *of == r && p.group == part.group && p.groups == part.groups).unwrap_or_else(|| {
+            pagings.push((r, part.clone(), Paging::new(&rows[r].1, kind, &part, None)));
+            pagings.len() - 1
+        });
+        out.push((i, page_of(prj, kind, &report, &part, (&rows[r].1, &pagings[k].2), false)));
+    }
+    out
+}
+
+/// The page `part` of the rows of a report, without the pages its tags lead to.
+#[allow(clippy::too_many_lines)]
+fn page_of(prj: &Project, kind: ReportId, report: &Table, part: &ReportPart, (of, paging): (&Rows, &Paging), placed: bool) -> PageTable {
+    let (form, table) = (of.form, &of.table);
+    let Paging { rows, lines: all_lines, starts, per_page, graphic } = paging;
+    let (per_page, graphic) = (*per_page, *graphic);
+    let layout = form.filter(|_| !placed).and_then(|f| f.layout.clone());
     let end = match starts.iter().position(|s| *s == part.first) {
         Some(k) => starts.get(k + 1).copied().unwrap_or(all_lines.len()),
-        None => part.first + fit(&all_lines, part.first, per_page, form),
+        None => part.first + fit(all_lines, part.first, per_page, form),
     };
     let end = if part.rows > 0 { end.min(part.first + part.rows) } else { end }.min(all_lines.len());
     let page_lines: &[Line] = all_lines.get(part.first..end).unwrap_or_default();
@@ -432,7 +518,7 @@ fn table_of(prj: &Project, an: &Analysis, kind: ReportId, part: ReportPart, plac
     let cols: Vec<usize> = if graphic || layout.is_some() {
         (0..table.headers.len()).collect()
     } else {
-        forms::report_columns(form, &table).into_iter().filter(|&c| !part.view.hidden.iter().any(|h| crate::table::header_matches(&table.headers[c], h))).collect()
+        forms::report_columns(form, table).into_iter().filter(|&c| !part.view.hidden.iter().any(|h| crate::table::header_matches(&table.headers[c], h))).collect()
     };
     let width = |c: usize| form.and_then(|f| forms::header_value(&f.widths, &table.headers[c])).copied().filter(|w| *w > 0.0).unwrap_or(table.widths[c]);
     let mut out_rows: Vec<Vec<String>> = shown.iter().map(|&i| cols.iter().map(|&c| table.rows[i].get(c).cloned().unwrap_or_default()).collect()).collect();
@@ -518,22 +604,24 @@ fn table_of(prj: &Project, an: &Analysis, kind: ReportId, part: ReportPart, plac
         }
     }
     let langs = &prj.languages;
-    let title_in = |lang: &str| title_in(prj, form, &kind, part.group.as_deref(), lang);
+    let tag_parts = part.view.tag_parts.filter(|t| !t.is_all());
+    let group = part.group.as_ref().map(|g| tag_parts.filter(|_| table.all_tag_columns().any(|c| c == group_column(table, form))).map_or_else(|| g.clone(), |parts| shorten_tags(g, &parts, &of.potentials)));
+    let title_in = |lang: &str| title_in(prj, form, &kind, group.as_deref(), lang);
     // Graphical and drawn forms have room for one line of title and place the header texts themselves.
     let stacks = !graphic && layout.is_none();
     let title = if stacks { langs.compose(&crate::model::PropLanguages::Source, &title_in) } else { langs.one_line(&title_in) };
     let header = |c: usize| if stacks { langs.compose(&crate::model::PropLanguages::Source, &|_| table.header_text(c).to_string()) } else { table.header_text(c).to_string() };
-    show_texts(prj, &table, (&shown, &cols), &mut out_rows);
-    let lineup = if kind == ReportId::from(ReportKind::TerminalLineup) { lineup_boxes(&table, &shown) } else { Vec::new() };
+    show_texts(prj, table, (&shown, &cols), &mut out_rows);
+    let lineup = if kind == ReportId::from(ReportKind::TerminalLineup) { lineup_boxes(table, &shown) } else { Vec::new() };
     let table_form = form.filter(|_| !graphic && layout.is_none());
     // A drawn form has headings and sums when it draws them; their text stands after the cells of its columns.
     let sum_form = form.filter(|f| !graphic && f.layout.as_ref().is_none_or(|l| !l.sums.is_empty()));
     let line_form = form.filter(|_| !is_plain(kind, form, &part.view));
     let drawn = layout.is_some();
-    let summed = sum_form.map(|f| form_totals(&report, f)).unwrap_or_default();
+    let summed = sum_form.map(|f| form_totals(report, f)).unwrap_or_default();
     // No total row when no summed column is shown.
     let sums = |rows: &[usize], label: &str| {
-        let mut out = if summed.is_empty() { Vec::new() } else { total_row(&table, rows, &cols, &summed) };
+        let mut out = if summed.is_empty() { Vec::new() } else { total_row(table, rows, &cols, &summed) };
         if out.iter().all(String::is_empty) {
             return Vec::new();
         }
@@ -550,14 +638,14 @@ fn table_of(prj: &Project, an: &Analysis, kind: ReportId, part: ReportPart, plac
     let rows_before = |line: usize| all_lines[..line.min(all_lines.len())].iter().filter(|l| matches!(l, Line::Row(_))).count();
     let carry = sum_form.is_some_and(|f| f.carry);
     let totals = match sum_form {
-        Some(_) if more == 0 => sums(&rows, ""),
+        Some(_) if more == 0 => sums(rows, ""),
         Some(_) if carry => sums(&rows[..rows_before(part.first + page_lines.len())], tr("Carried forward")),
         _ => Vec::new(),
     };
     // The rows with the headings and sums between them.
     let mut marks: Vec<RowMark> = Vec::new();
     let mut line_rows: Vec<Option<usize>> = Vec::new();
-    let heads = line_form.map(|f| heading_columns(&table, f)).unwrap_or_default();
+    let heads = line_form.map(|f| heading_columns(table, f)).unwrap_or_default();
     if !heads.is_empty() || carry && part.first > 0 {
         let heading = |level: u8, row: usize| {
             let text = heads.get(level as usize).map(|&c| {
@@ -620,16 +708,19 @@ fn table_of(prj: &Project, an: &Analysis, kind: ReportId, part: ReportPart, plac
         Vec::new()
     };
     let layout_kept = layout.is_some();
-    Some(PageTable {
+    // Last: up to here the full tags tell the rows apart, and the drawing finds devices by them.
+    let full_rows = tag_parts.map(|parts| shorten_rows(&mut out_rows, table, &cols, &parts, &of.potentials)).unwrap_or_default();
+    PageTable {
         title,
         // A column the graphic leaves out has no header either.
         headers: cols.iter().enumerate().map(|(i, &c)| if blank.contains(&i) { String::new() } else { header(c) }).collect(),
         widths: cols.iter().map(|&c| width(c)).collect(),
         rows: out_rows,
+        full_rows,
         targets: line_rows.iter().map(of_line).collect(),
         links: Vec::new(),
         // Graphics and drawn forms place the plain texts.
-        parts: if graphic || layout_kept { Vec::new() } else { cell_parts(&table, &line_rows, &cols) },
+        parts: if graphic || layout_kept { Vec::new() } else { cell_parts(table, &line_rows, &cols) },
         per_page,
         text_size: form.map(|f| f.text_size).unwrap_or(0.0),
         more,
@@ -648,10 +739,10 @@ fn table_of(prj: &Project, an: &Analysis, kind: ReportId, part: ReportPart, plac
         colors: part.view.colors,
         jumper_numbers: !part.view.hide_jumper_numbers,
         link_column: table.tag_columns.iter().find_map(|tc| cols.iter().position(|&c| c == *tc)).filter(|_| !graphic),
-        tag_pages: if graphic { tag_pages(prj, part.view.tag_parts.filter(|t| !t.is_all())) } else { Default::default() },
-        mains: if device_links.is_empty() { Default::default() } else { an.index.devices.iter().filter_map(|(tag, d)| d.mains.first().map(|l| (tag.clone(), (l.page, l.pos)))).collect() },
+        tag_pages: Default::default(),
+        mains: Default::default(),
         device_links,
-    })
+    }
 }
 
 /// The cells with parts of the lines `shown` (none: no row of the table), at the shown columns `cols`.
@@ -663,24 +754,12 @@ fn cell_parts(table: &Table, shown: &[Option<usize>], cols: &[usize]) -> Vec<Vec
     shown.iter().map(|r| r.map(|i| table.parts_of(i).iter().filter_map(at).collect()).unwrap_or_default()).collect()
 }
 
-/// The page of the first schematic symbol of every device tag; with `parts`, also of
-/// the tag as the page shows it (when no other device is shown the same).
-pub fn tag_pages(prj: &Project, parts: Option<crate::model::TagParts>) -> std::collections::BTreeMap<String, usize> {
+/// The page of the first schematic symbol of every device tag.
+pub fn tag_pages(prj: &Project) -> std::collections::BTreeMap<String, usize> {
     let mut out = std::collections::BTreeMap::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
             out.entry(s.tag.clone()).or_insert(pi);
-        }
-    }
-    if let Some(parts) = parts {
-        let mut short: std::collections::BTreeMap<String, Option<usize>> = std::collections::BTreeMap::new();
-        for (tag, &pi) in &out {
-            short.entry(parts.apply(tag)).and_modify(|e| *e = None).or_insert(Some(pi));
-        }
-        for (tag, pi) in short {
-            if let Some(pi) = pi {
-                out.entry(tag).or_insert(pi);
-            }
         }
     }
     out

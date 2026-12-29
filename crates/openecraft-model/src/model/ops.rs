@@ -54,6 +54,17 @@ pub struct Clip {
     /// first of them is the main one until the clip is pasted.
     #[serde(skip_serializing_if = "BTreeSet::is_empty")]
     pub left_auxiliary: BTreeSet<u64>,
+    /// The points of busbars that stayed in the project while others of their bar were copied or cut: while one of them is
+    /// there, the pasted points go on the same bar. A macro has none: its bar is one of its own.
+    #[serde(skip_serializing_if = "BTreeSet::is_empty")]
+    pub left_bar_points: BTreeSet<u64>,
+    /// The bundles of which the clip has only one end of a number: pasted in the project they are from, their points are the
+    /// other ends or more of them. A bundle with both ends is one of its own, and so is one of a macro, which has none here.
+    #[serde(skip_serializing_if = "BTreeSet::is_empty")]
+    pub open_bundles: BTreeSet<String>,
+    /// The points of [`Self::open_bundles`] that stayed in the project, by which a cut end finds its bundle again.
+    #[serde(skip_serializing_if = "BTreeSet::is_empty")]
+    pub left_bundle_points: BTreeSet<u64>,
     pub wires: Vec<Wire>,
     pub texts: Vec<TextItem>,
     pub shapes: Vec<Shape>,

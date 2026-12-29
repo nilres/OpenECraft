@@ -8,6 +8,7 @@ use crate::model::allocation::Numbering;
 use crate::model::foreign_keys::ForeignKeys;
 use crate::model::name_table::NameTable;
 use crate::model::records::Record;
+use crate::model::shared_list::same;
 use crate::model::{ByDevice, DeviceData, Project};
 use openecraft_parts::Part;
 
@@ -148,10 +149,10 @@ pub(super) fn set_part(p: &mut Project, at: usize, before: &Option<Box<Part>>, a
     let stale = || EngineError::Stale(format!("part {at}"));
     match (before, after) {
         (None, Some(x)) if at <= p.parts.len() => p.parts.insert(at, (**x).clone()),
-        (Some(b), None) if p.parts.get(at) == Some(&**b) => {
+        (Some(b), None) if p.parts.get(at).is_some_and(|now| same(now, &**b)) => {
             p.parts.remove(at);
         }
-        (Some(b), Some(x)) if p.parts.get(at) == Some(&**b) => p.parts[at] = (**x).clone(),
+        (Some(b), Some(x)) if p.parts.get(at).is_some_and(|now| same(now, &**b)) => p.parts[at] = (**x).clone(),
         (None, None) => return Err(EngineError::Invalid("part op without a part".into())),
         _ => return Err(stale()),
     }
@@ -245,8 +246,8 @@ fn device_ops(devices: &ByDevice<DeviceData>, ids: &NameTable, to_devices: &ByDe
 fn part_ops(before: &Project, after: &Project) -> Vec<TypedOp> {
     let mut ops = Vec::new();
     let (a, b) = (&before.parts, &after.parts);
-    let head = a.iter().zip(b).take_while(|(x, y)| x == y).count();
-    let tail = a[head..].iter().rev().zip(b[head..].iter().rev()).take_while(|(x, y)| x == y).count();
+    let head = a.iter().zip(b).take_while(|(x, y)| same(*x, *y)).count();
+    let tail = a[head..].iter().rev().zip(b[head..].iter().rev()).take_while(|(x, y)| same(*x, *y)).count();
     let (old, new) = (&a[head..a.len() - tail], &b[head..b.len() - tail]);
     let part = |x: Option<&Part>| x.cloned().map(Box::new);
     let both = old.len().min(new.len());

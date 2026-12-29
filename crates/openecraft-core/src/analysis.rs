@@ -33,10 +33,12 @@ pub struct Analysis {
     pub id: u64,
     /// Device / cross-reference index.
     pub index: Index,
-    pub netlist: Netlist,
+    /// Netlist with the terminal sides bridged: like [`Analysis::open`] and [`Analysis::ends`] the same `Arc` from
+    /// analysis to analysis of one [`QueryDb`] while it stays equal, as [`Analysis::connections`].
+    pub netlist: Arc<Netlist>,
     /// Netlist with the terminal sides apart: one net per physical connection
     /// (wire numbers, cables).
-    pub open: Netlist,
+    pub open: Arc<Netlist>,
     pub issues: Vec<Issue>,
     /// Virtual wiring of the panel layout.
     pub wiring: Vec<RoutedWire>,
@@ -56,10 +58,10 @@ pub struct Analysis {
     drawn: OnceLock<Option<Box<Netlist>>>,
     /// The wires at each connection point, for the termination of their ends (twin
     /// ferrules).
-    pub ends: crate::production::Ends,
+    pub ends: Arc<crate::production::Ends>,
     /// Fill levels of the cable ducts the wiring runs through.
     pub duct_fill: Vec<panel::DuctFill>,
-    /// The weight of each enclosure, by index ([`panel::enclosure_weight`]).
+    /// The weight of each enclosure, by index ([`panel::enclosure_weight`] with its wires and cables).
     pub weights: Vec<panel::Weight>,
     /// 3D routing of wires, cables and tubes.
     pub routing: crate::routing3d::Routing,
@@ -167,10 +169,10 @@ impl QueryDb {
     }
 
     /// How often the query of this name ran its function since the first build (the
-    /// queries of the index, the netlists, the panels and the harnesses; names are unique), for tests
+    /// queries of the index, the netlists, the panels, the 3D routing and the harnesses; names are unique), for tests
     /// and the profile of the session.
     pub fn recomputed(&self, name: &str) -> usize {
-        self.queries.recomputed(name) + self.index.recomputed(name) + self.panels.recomputed(name) + self.harnesses.lock().map_or(0, |h| h.recomputed(name))
+        self.queries.recomputed(name) + self.index.recomputed(name) + self.panels.recomputed(name) + self.routing.recomputed(name) + self.harnesses.lock().map_or(0, |h| h.recomputed(name))
     }
 
     /// Another project comes: a report page of it does not show the last table of the one before ([`Analysis::behind`]).
@@ -291,7 +293,7 @@ impl Analysis {
         let (mut wiring, open_wires) = panels.wiring(prj, &conns);
         crate::routing3d::over_door::wires_beside_cables(prj, &mut wiring, &conns, &open);
         // The queries are not shared between threads: these run before the routing.
-        let (field, changes, weights) = (panels.field(prj, &conns), panels.changes(prj), panels.weights(prj));
+        let (field, changes, mut weights) = (panels.field(prj, &conns), panels.changes(prj), panels.weights(prj));
         let drafts = panels.drafts(prj);
         step(Step::Routing);
         let (routing, routes_pending) = match before {
@@ -303,6 +305,7 @@ impl Analysis {
                 None => (crate::routing3d::rerouted(prj, &mut wiring, &conns, &open, kept).unwrap_or_else(|| before.interim(prj.layout.enclosures.len())), true),
             },
         };
+        crate::routing3d::weight::add(prj, &conns, &wiring, &routing, &mut weights);
         step(Step::Ducts);
         let fill = panels.duct_fill(prj, &wiring, &crate::routing3d::duct_contents(prj, &routing));
         Analysis {

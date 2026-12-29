@@ -3,7 +3,7 @@
 
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::panel::fastening::FasteningExt;
-use openecraft_core::panel::placement::AnchorExt;
+use openecraft_core::panel::placement::{AnchorExt, End};
 use openecraft_core::production::{CutoutShape, SheetExt};
 use openecraft_core::panel::OpeningExt;
 use openecraft_core::panel::macros::PanelMacroExt;
@@ -11,7 +11,9 @@ use openecraft_core::panel::EnclosureExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::part_editor::PartDrag;
+use openecraft_ui::portal::group_text;
 use openecraft_ui::ui_kit;
+use openecraft_ui::row_menu::{self, Offered};
 use crate::commands::Cmd;
 use crate::editor::{EguiDraw, Palette};
 use crate::gestures::{MouseAction, Role};
@@ -38,11 +40,13 @@ mod gpu3d;
 mod instancing;
 mod legend_ui;
 mod grips_ui;
+mod follow_ui;
 mod hand_ui;
 mod text_mode;
 mod menu_write;
 mod nav3d;
 mod new_enclosure;
+mod open_ways;
 mod place_row;
 mod pairs_ui;
 mod plan;
@@ -773,6 +777,10 @@ pub struct PanelUi {
     pub hide_pv_modules: bool,
     /// The 3D view shows the modules of the PV arrays see-through: their wiring is seen.
     pub see_through_pv: bool,
+    /// The camera stays as it is while the assistants of the workshop go from wire to wire or item to item.
+    pub hold_view: bool,
+    /// How the assistants show the equipment that is not the current one.
+    pub others: Others,
     /// The PV array selected in the 3D view (its id): its properties are shown.
     pub selected_array: Option<u64>,
     /// The earth electrode, the lightning protection or the air-termination rod selected
@@ -859,6 +867,9 @@ pub struct PanelUi {
     save_updates: bool,
     /// Gap between devices lined up on a rail.
     rail_gap: f32,
+    /// Gaps of packing and fitting in, mm.
+    pack_gap: f32,
+    fit_gap: f32,
     /// Parts chosen for new rails, ducts and busbars (kind, on the door).
     profile_parts: HashMap<(ItemKind, bool), String>,
     /// Diameter of new cable passages.
@@ -1086,6 +1097,8 @@ impl Default for PanelUi {
             menu_on_duct: false,
             hide_pv_modules: false,
             see_through_pv: false,
+            hold_view: false,
+            others: Others::default(),
             selected_array: None,
             selected_earthing: None,
             selected_roof: None,
@@ -1131,6 +1144,8 @@ impl Default for PanelUi {
             save_macro: None,
             save_updates: true,
             rail_gap: 0.0,
+            pack_gap: 0.0,
+            fit_gap: 0.0,
             profile_parts: HashMap::new(),
             passage_diameter: panel::PASSAGE_DIAMETER,
             path_points: Vec::new(),
@@ -1187,6 +1202,28 @@ pub(super) fn wire_look(palette: WireColors, code: &str, selected: bool, done: b
         (own.gamma_multiply(0.3), stripe.map(|s| s.gamma_multiply(0.3)), 1.0)
     } else {
         (own, stripe, 1.5)
+    }
+}
+
+/// How the 3D view of the workshop assistants shows the equipment but the current item, or the devices at the ends of
+/// the current wire.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum Others {
+    #[default]
+    Solid,
+    SeeThrough,
+    Hidden,
+}
+
+impl Others {
+    pub const ALL: [Others; 3] = [Others::Solid, Others::SeeThrough, Others::Hidden];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Others::Solid => tr("Everything solid"),
+            Others::SeeThrough => tr("The rest see-through"),
+            Others::Hidden => tr("The rest hidden"),
+        }
     }
 }
 
@@ -1748,13 +1785,26 @@ impl PanelUi {
         }
     }
 
-    /// Selects a wire and turns the 3D camera towards it (wiring assistant).
+    /// Goes to another enclosure for an assistant. Held, the camera stays where both are seen in one view, else it
+    /// looks at the other one from the same side.
+    fn go_to_enclosure(&mut self, prj: &Project, ei: usize) {
+        if self.enclosure == ei {
+            return;
+        }
+        let before = (self.enclosure < prj.layout.enclosures.len()).then(|| self.shown_3d(prj, self.enclosure));
+        self.enclosure = ei;
+        let held = self.cam.take().filter(|_| self.hold_view);
+        if let Some(cam) = held {
+            let shown = self.shown_3d(prj, ei);
+            let same = before.is_some_and(|b| b.len() == shown.len() && shown.iter().all(|s| b.contains(s)));
+            self.cam = Some(if same { cam } else { Orbit { yaw: cam.yaw, pitch: cam.pitch, ..default_cam(prj, &shown) } });
+        }
+    }
+
+    /// Selects a wire and turns the 3D camera towards it (wiring assistant), unless the view is held.
     pub fn focus_wire(&mut self, prj: &Project, w: &panel::RoutedWire) {
         let Some(e) = prj.layout.enclosures.get(w.enclosure) else { return };
-        if self.enclosure != w.enclosure {
-            self.cam = None;
-        }
-        self.enclosure = w.enclosure;
+        self.go_to_enclosure(prj, w.enclosure);
         self.select_wire(w.key());
         if w.door.0.is_some() || w.door.1.is_some() {
             self.door_open = true;
@@ -1773,6 +1823,9 @@ impl PanelUi {
     /// zoomed out as far as the whole view, frames everything shown instead: centred on
     /// `at` its zoom would push the rest of the line-up out of the view.
     fn aim_camera(&mut self, prj: &Project, enclosure: usize, at: [f32; 3]) {
+        if self.hold_view && self.cam.is_some() {
+            return;
+        }
         let shown = self.shown_3d(prj, enclosure);
         let pose = shown.iter().find(|s| s.0 == enclosure).map(|s| s.1).unwrap_or_default();
         let full = default_cam(prj, &shown);
@@ -1783,14 +1836,11 @@ impl PanelUi {
         }
     }
 
-    /// Selects a panel item and turns the 3D view to it (mounting assistant).
+    /// Selects a panel item and turns the 3D view to it (mounting assistant), unless the view is held.
     pub fn focus_item(&mut self, prj: &Project, enclosure: usize, id: u64) {
         let Some(e) = prj.layout.enclosures.get(enclosure) else { return };
         let Some(it) = e.items.iter().find(|i| i.id == id) else { return };
-        if self.enclosure != enclosure {
-            self.cam = None;
-        }
-        self.enclosure = enclosure;
+        self.go_to_enclosure(prj, enclosure);
         if self.face != it.face {
             self.path_points.clear();
         }
@@ -2104,11 +2154,12 @@ impl PanelUi {
         self.place_all_button(ui, &listed);
         egui::ScrollArea::vertical().id_salt("todo").max_height(ui.available_height() * 0.5).auto_shrink([false, true]).show(ui, |ui| {
             for d in todo.iter().filter(|d| f.is_empty() || d.tag.to_lowercase().contains(&f)) {
+                let menu = row_menu::begin(ui, ("to place", &d.tag));
                 let active = self.placing(&d.tag);
                 let text = format!("{}   {:.0}×{:.0}×{:.0}", d.tag, d.w, d.h, d.d);
                 let clicked = ui
                     .horizontal(|ui| {
-                        let r = ui.add_enabled(self.shut.is_none(), egui::Button::selectable(active, text)).on_hover_text(&d.part).clicked();
+                        let r = ui.add_enabled(self.shut.is_none(), egui::Button::selectable(active, text)).on_hover_text(&d.part).offered(tr("Place")).clicked();
                         let part = prj.parts.iter().find(|p| p.number == d.part).or_else(|| db.get(&d.part));
                         if part.is_some_and(|p| p.wall_mountable()) {
                             openecraft_ui::part_editor::wall_badge(ui);
@@ -2127,6 +2178,7 @@ impl PanelUi {
                         self.view = View::Front;
                     }
                 }
+                menu.end(ui);
             }
             if todo.is_empty() {
                 // Nothing placed and nothing to place: the devices have no parts with dimensions yet.
@@ -2147,18 +2199,20 @@ impl PanelUi {
         let e = &prj.layout.enclosures[ei];
         egui::ScrollArea::vertical().id_salt("placed").auto_shrink([false, false]).show(ui, |ui| {
             for it in placed {
+                let menu = row_menu::begin(ui, ("placed", it.id));
                 let text = match it.face {
                     Face::Plate => it.tag.clone(),
                     Face::Door => tr_fmt!("{}  (door)", it.tag),
                     f => format!("{}  ({})", it.tag, e.face_title(f)),
                 };
-                if ui.selectable_label(self.selection.contains(&it.id), text).clicked() {
+                if ui.selectable_label(self.selection.contains(&it.id), text).offered(tr("Select")).clicked() {
                     if self.face != it.face {
                         self.path_points.clear();
                     }
                     self.face = it.face;
                     self.select_item(it.id);
                 }
+                menu.end(ui);
             }
         });
     }
@@ -2617,11 +2671,13 @@ impl PanelUi {
                     let mut clicked = None;
                     egui::Grid::new("pwires").striped(true).num_columns(2).show(ui, |ui| {
                         for w in wires {
-                            if ui.selectable_label(false, format!("{} – {}", w.from, w.to)).on_hover_text(tr("Show this wire")).clicked() {
+                            let menu = row_menu::begin(ui, ("wire", w.key()));
+                            if ui.selectable_label(false, format!("{} – {}", w.from, w.to)).on_hover_text(tr("Show this wire")).offered(tr("Show")).clicked() {
                                 clicked = Some(w.key());
                             }
                             ui.label(format!("{:.0} mm", w.length));
                             ui.end_row();
+                            menu.end(ui);
                         }
                     });
                     if let Some(key) = clicked {
@@ -2758,12 +2814,15 @@ impl PanelUi {
             ui.label(format!("{pw:.0} × {ph:.0} mm"));
             ui.end_row();
             ui.label(tr("Total weight"));
-            let (own, mounted) = (format!("{:.1}", weight.own), format!("{:.1}", weight.mounted));
-            ui.label(format!("{:.1} kg", weight.total())).on_hover_text(tr_fmt!("Enclosure {} kg, mounted parts {} kg", own, mounted));
+            let [own, mounted, bars, connections] = [weight.own, weight.mounted, weight.bars, weight.connections].map(|kg| format!("{kg:.1}"));
+            ui.label(format!("{:.1} kg", weight.total())).on_hover_text(tr_fmt!("Enclosure {} kg, mounted parts {} kg, copper bars {} kg, wires and cables {} kg", own, mounted, bars, connections));
             ui.end_row();
         });
         if !weight.without_weight.is_empty() {
             ui.weak(tr_fmt!("Counted as 0 kg, no weight: {}", weight.without_weight.join(", ")));
+        }
+        if weight.unweighed.0 > 0 {
+            ui.weak(tr_fmt!("Counted as 0 kg, wires and cables without a weight: {} ({} m)", weight.unweighed.0, format!("{:.1}", weight.unweighed.1)));
         }
         if !weight.without_part.is_empty() {
             ui.weak(tr_fmt!("Counted as 0 kg, no part: {}", weight.without_part.join(", ")));
@@ -2995,17 +3054,7 @@ impl PanelUi {
         ui.separator();
         ui.label(RichText::new(tr("Cabinets in the room")).strong());
         let inside = panel::cabinets_in(&prj.layout, ei);
-        for &c in &inside {
-            let place = panel::room_place(prj, c).unwrap_or_default();
-            let (x, z, angle) = (format!("{:.0}", place.x), format!("{:.0}", place.z), format!("{:.0}", place.angle));
-            let label = tr_fmt!("{}  x {} mm, z {} mm, turned {} °", prj.layout.enclosures[c].name, x, z, angle);
-            if ui.selectable_label(false, label).on_hover_text(tr("Show this cabinet; its place in the room is in its properties")).clicked() {
-                self.enclosure = c;
-                self.selection.clear();
-                self.fit_pending = true;
-                self.cam = None;
-            }
-        }
+        self.room_cabinets(ui, prj, &inside);
         if inside.is_empty() {
             ui.weak(tr("No cabinet stands in this room yet."));
         }
@@ -3041,8 +3090,9 @@ impl PanelUi {
             let e = &prj.layout.enclosures[ei];
             let walls = panel::walls(e);
             for f in e.faces() {
+                let menu = row_menu::begin(ui, ("face", e.id, f));
                 let items: Vec<&PanelItem> = e.items.iter().filter(|i| i.face == f).collect();
-                if ui.selectable_label(self.face == f && self.view == View::Front, panel::room_face_title(e, f)).on_hover_text(tr("Show and equip this face")).clicked() {
+                if ui.selectable_label(self.face == f && self.view == View::Front, panel::room_face_title(e, f)).on_hover_text(tr("Show and equip this face")).offered(tr("Show and equip this face")).clicked() {
                     self.front_face(f, false);
                 }
                 match f {
@@ -3062,6 +3112,7 @@ impl PanelUi {
                 }
                 ui.label(face_summary(&items));
                 ui.end_row();
+                menu.end(ui);
             }
         });
         if let Some(o) = new_outline {
@@ -3073,6 +3124,23 @@ impl PanelUi {
         ui.weak(tr("Devices on a wall sit on a mounting rail; parts marked for wall mounting go directly on the wall (Layout space › Insert › Wall-mounted part)."));
         let findings = self.findings(prj, an, ei);
         checks_section(ui, prj, ei, &findings);
+    }
+
+    /// The cabinets `inside` a room, each to show.
+    fn room_cabinets(&mut self, ui: &mut egui::Ui, prj: &Project, inside: &[usize]) {
+        for &c in inside {
+            let menu = row_menu::begin(ui, ("cabinet", prj.layout.enclosures[c].id));
+            let place = panel::room_place(prj, c).unwrap_or_default();
+            let (x, z, angle) = (format!("{:.0}", place.x), format!("{:.0}", place.z), format!("{:.0}", place.angle));
+            let label = tr_fmt!("{}  x {} mm, z {} mm, turned {} °", prj.layout.enclosures[c].name, x, z, angle);
+            if ui.selectable_label(false, label).on_hover_text(tr("Show this cabinet; its place in the room is in its properties")).offered(tr("Show")).clicked() {
+                self.enclosure = c;
+                self.selection.clear();
+                self.fit_pending = true;
+                self.cam = None;
+            }
+            menu.end(ui);
+        }
     }
 
     /// The level of a building a room is on (rows of the room's properties): the new one
@@ -3117,7 +3185,8 @@ impl PanelUi {
         let mut remove = None;
         egui::Grid::new("roominner").num_columns(4).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
             for (k, w) in prj.layout.enclosures[ei].inner_walls.iter().enumerate() {
-                if ui.selectable_label(self.plan_inner == Some(w.id), format!("I{}", k + 1)).on_hover_text(tr("Select it in the floor plan")).clicked() {
+                let menu = row_menu::begin(ui, ("inner wall", w.id));
+                if ui.selectable_label(self.plan_inner == Some(w.id), format!("I{}", k + 1)).on_hover_text(tr("Select it in the floor plan")).offered(tr("Select")).clicked() {
                     self.plan_inner = Some(w.id);
                     self.floor_plan_on();
                 }
@@ -3132,6 +3201,7 @@ impl PanelUi {
                     remove = Some(w.id);
                 }
                 ui.end_row();
+                menu.end(ui);
             }
         });
         if let Some((id, length, thickness)) = change {
@@ -3335,6 +3405,16 @@ impl PanelUi {
                     panel::distribute(e, sel, false);
                 }
             });
+            ui.horizontal_wrapped(|ui| {
+                ui.label(tr("Pack"));
+                for (end, icon) in End::ALL.into_iter().zip([Icon::ChevronLeft, Icon::ChevronRight, Icon::ChevronUp, Icon::ChevronDown]) {
+                    if icons::button(ui, icon, end.pack_title()).clicked() {
+                        panel::placement::pack(e, sel, end, self.pack_gap);
+                    }
+                }
+                ui.label(tr("Gap"));
+                ui.add(egui::DragValue::new(&mut self.pack_gap).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
+            });
             let rail = e.items.iter().find(|i| sel.contains(&i.id) && i.kind == ItemKind::Rail).map(|i| i.id);
             if let Some(rail) = rail {
                 ui.horizontal(|ui| {
@@ -3346,6 +3426,24 @@ impl PanelUi {
                     }
                 });
             }
+        }
+        if e.items.iter().any(|i| sel.contains(&i.id) && i.kind.is_profile()) {
+            ui.horizontal_wrapped(|ui| {
+                if ui.button(tr("Fit in")).on_hover_text(tr("Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends")).clicked() && panel::placement::fit(e, sel, &End::ALL, self.fit_gap).is_empty() {
+                    self.status = tr("They fit already, or a cable duct leaves no room for them").to_string();
+                }
+                ui.label(tr("Gap"));
+                ui.add(egui::DragValue::new(&mut self.fit_gap).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
+                let lengths: Vec<f32> = e.items.iter().filter(|i| sel.contains(&i.id) && i.kind.is_profile()).map(|i| i.length()).collect();
+                if lengths.len() > 1 {
+                    // One length for all of them: the longest until it is changed.
+                    let mut length = lengths.into_iter().fold(0.0, f32::max);
+                    ui.label(tr("Length"));
+                    if ui.add(egui::DragValue::new(&mut length).speed(1.0).range(10.0..=100_000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("One length for the rails, ducts and busbars selected")).changed() {
+                        panel::placement::set_lengths(e, sel, length);
+                    }
+                }
+            });
         }
         // Patterns and macros of doors and windows of a room make no sense.
         let openings = e.is_room() && e.items.iter().filter(|i| sel.contains(&i.id)).all(|i| i.kind == ItemKind::Cutout);
@@ -3429,16 +3527,18 @@ impl PanelUi {
         ui.label(RichText::new(tr("Connected devices")).strong());
         let mut select = None;
         for (ei, id) in [(w.enclosure, w.items.0), (w.last_enclosure(), w.items.1)] {
+            let menu = row_menu::begin(ui, ("connected", prj.layout.enclosures.get(ei).map(|e| e.id), id));
             if let Some(it) = prj.layout.enclosures.get(ei).and_then(|e| e.item(id)) {
                 ui.horizontal(|ui| {
-                    if ui.link(RichText::new(&it.tag).monospace()).on_hover_text(tr("Select device")).clicked() {
+                    if ui.link(RichText::new(&it.tag).monospace()).on_hover_text(tr("Select device")).offered(tr("Select device")).clicked() {
                         select = Some((ei, id));
                     }
-                    if ui.small_button(tr("Show in schematic")).clicked() {
+                    if ui.small_button(tr("Show in schematic")).offered(tr("Show in schematic")).clicked() {
                         self.goto_schematic = Some(it.tag.clone());
                     }
                 });
             }
+            menu.end(ui);
         }
         if let Some((ei, id)) = select {
             self.switch_enclosure(ei);
@@ -3618,7 +3718,7 @@ impl PanelUi {
             let font = egui::TextStyle::Body.resolve(ui.style());
             let width = ui.painter().layout_no_wrap(title.clone(), font, Color32::WHITE).size().x;
             let size = ui.spacing().interact_size.y;
-            let bar = if self.prefs_3d.view_bar { self.view_bar_commands().len() as f32 * (size + 2.0) + 8.0 } else { 0.0 };
+            let bar = if self.prefs_3d.view_bar { self.view_bar_width(size) } else { 0.0 };
             let below = top.x + 16.0 + width > ui.max_rect().center().x - bar / 2.0;
             let y = if below { size + 24.0 } else { 6.0 };
             let at = egui::Rect::from_min_size(top + egui::vec2(8.0, y), egui::vec2(width + 8.0, 20.0));
@@ -4490,14 +4590,14 @@ impl PanelUi {
         makers.sort_unstable();
         makers.dedup();
         let subgroups: Vec<&str> = INSTALLATION[pick.tab].2.iter().copied().filter(|s| list.iter().any(|p| p.subgroup == *s)).collect();
-        let chips = |ui: &mut egui::Ui, label: &str, value: &mut String, options: &[&str]| {
+        let chips = |ui: &mut egui::Ui, label: &str, value: &mut String, options: &[&str], text: fn(&str) -> String| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(RichText::new(label).weak());
                 if ui.add(egui::Button::selectable(value.is_empty(), tr("All"))).clicked() {
                     value.clear();
                 }
                 for o in options {
-                    let shown = if o.is_empty() { tr("Generic").to_string() } else { o.to_string() };
+                    let shown = if o.is_empty() { tr("Generic").to_string() } else { text(o) };
                     if ui.add(egui::Button::selectable(value == o, shown)).clicked() {
                         *value = o.to_string();
                     }
@@ -4505,10 +4605,10 @@ impl PanelUi {
             });
         };
         if makers.len() > 1 {
-            chips(ui, tr("Maker"), &mut pick.maker, &makers);
+            chips(ui, tr("Maker"), &mut pick.maker, &makers, str::to_string);
         }
         if subgroups.len() > 1 {
-            chips(ui, tr("Type"), &mut pick.subgroup, &subgroups);
+            chips(ui, tr("Type"), &mut pick.subgroup, &subgroups, group_text);
         }
         let needle = pick.search.trim().to_lowercase();
         let shown: Vec<&parts::Part> = list
@@ -4516,7 +4616,7 @@ impl PanelUi {
             .copied()
             .filter(|p| pick.maker.is_empty() || p.manufacturer == pick.maker)
             .filter(|p| pick.subgroup.is_empty() || p.subgroup == pick.subgroup)
-            .filter(|p| needle.is_empty() || [&p.number, &p.description, &p.manufacturer, &p.subgroup].iter().any(|t| t.to_lowercase().contains(&needle)))
+            .filter(|p| needle.is_empty() || [&p.number, &p.description, &p.manufacturer, &p.subgroup, &group_text(&p.subgroup)].iter().any(|t| t.to_lowercase().contains(&needle)))
             .collect();
         if !shown.iter().any(|p| p.number == pick.focus) {
             pick.focus = shown.first().map(|p| p.number.clone()).unwrap_or_default();
@@ -4575,7 +4675,7 @@ impl PanelUi {
                 }
                 ui.label(RichText::new(p.number.as_str()).strong());
                 if !p.manufacturer.is_empty() {
-                    ui.weak(format!("{} · {}", p.manufacturer, p.subgroup));
+                    ui.weak(format!("{} · {}", p.manufacturer, group_text(&p.subgroup)));
                 }
                 ui.add(egui::Label::new(p.description.as_str()).wrap());
                 ui.weak(format!("{:.0} × {:.0} × {:.0} mm", p.width, p.height, p.depth));
@@ -4740,7 +4840,7 @@ impl PanelUi {
         let accessories: Vec<parts::Part> = accessory_parts(db, prj).into_iter().filter(|p| panel::allowed_faces(p).contains(&face)).collect();
         for p in &accessories {
             let active = self.tool == Tool::Accessory(p.number.clone());
-            if ui.selectable_label(active, format!("{} – {}", p.subgroup, p.number)).on_hover_text(&p.description).clicked() {
+            if ui.selectable_label(active, format!("{} – {}", group_text(&p.subgroup), p.number)).on_hover_text(&p.description).clicked() {
                 self.view = View::Front;
                 self.set_tool(Tool::Accessory(p.number.clone()));
                 ui.close();
@@ -4859,7 +4959,7 @@ impl PanelUi {
                     _ => {}
                 }
             }
-            if self.selection.is_empty() && matches!(self.tool, Tool::Select | Tool::RouteByHand) {
+            if self.selection.is_empty() && matches!(self.tool, Tool::Select | Tool::RouteByHand | Tool::FollowRoute) {
                 self.hand_keys(ui, prj, an);
             } else if del && !self.selection.is_empty() {
                 self.remove_selection(prj.write(), ei);

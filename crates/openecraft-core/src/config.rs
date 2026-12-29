@@ -7,7 +7,7 @@
 use openecraft_i18n::{tr, tr_fmt};
 use crate::macro_class::MacroClassExt;
 use crate::macro_boxes::{self, MacroBox, MadeBy};
-use crate::macros::{Macro, MacroKind, MacroLibrary};
+use crate::macros::{find, Macro, MacroKind, MacroLibrary};
 use crate::model::*;
 use std::collections::{BTreeMap, BTreeSet};
 pub use crate::model::config::{ConfigOption, Configuration, Rule};
@@ -41,11 +41,12 @@ pub struct Generated {
 
 /// Problems of the rules (unknown macro, variant or option, window macros): one
 /// message per rule, numbered from 1.
-pub fn problems(cfg: &Configuration, lib: &MacroLibrary) -> Vec<String> {
+pub fn problems(prj: &Project, lib: &MacroLibrary) -> Vec<String> {
+    let cfg = &prj.configuration;
     let mut v = Vec::new();
     for (i, r) in cfg.rules.iter().enumerate() {
         let n = i + 1;
-        match lib.get(&r.macro_name) {
+        match find(prj, lib, &r.macro_name) {
             None => v.push(tr_fmt!("Rule {}: no macro {}", n, r.macro_name)),
             Some(m) if m.kind != MacroKind::Page => v.push(tr_fmt!("Rule {}: the macro {} does not hold a whole page", n, r.macro_name)),
             Some(m) if m.with_variant(&r.variant).is_none() => v.push(tr_fmt!("Rule {}: {} has no variant {}", n, r.macro_name, r.variant)),
@@ -70,14 +71,15 @@ struct Wanted {
     record: MacroBox,
 }
 
-fn wanted(cfg: &Configuration, lib: &MacroLibrary) -> Result<Vec<Wanted>, String> {
+fn wanted(prj: &Project, lib: &MacroLibrary) -> Result<Vec<Wanted>, String> {
+    let cfg = &prj.configuration;
     let options = cfg.values();
     let mut out = Vec::new();
     for r in &cfg.rules {
         if !cfg.holds(&r.condition)? {
             continue;
         }
-        let m = lib.get(&r.macro_name).and_then(|m| m.with_variant(&r.variant)).ok_or_else(|| tr("Unknown macro").to_string())?;
+        let m = find(prj, lib, &r.macro_name).and_then(|m| m.with_variant(&r.variant)).ok_or_else(|| tr("Unknown macro").to_string())?;
         let mut values = options.clone();
         for (k, v) in parse_values(&r.values) {
             values.insert(k, fill(&v, &options));
@@ -94,14 +96,14 @@ fn wanted(cfg: &Configuration, lib: &MacroLibrary) -> Result<Vec<Wanted>, String
 /// place of the one its rule had, else of another one removed, else it comes after the page of the
 /// rule before it. Nothing changes if a rule has a problem or a generated page is released.
 pub fn generate(prj: &mut Project, lib: &MacroLibrary) -> Result<Generated, String> {
-    if let Some(p) = problems(&prj.configuration, lib).into_iter().next() {
+    if let Some(p) = problems(prj, lib).into_iter().next() {
         return Err(p);
     }
     if let Some(pg) = prj.pages.iter().find(|p| p.generated && p.locked) {
         return Err(tr_fmt!("Generated page {} is released", pg.name));
     }
     prj.name_rules();
-    let wanted = wanted(&prj.configuration, lib)?;
+    let wanted = wanted(prj, lib)?;
     // The page of each rule, by id: one that stays, or one removed whose place it takes.
     let mut at: Vec<Option<u64>> = wanted.iter().map(|w| prj.pages.iter().find(|p| is_page_of(p, &w.record)).map(|p| p.id)).collect();
     let kept: Vec<bool> = at.iter().map(Option::is_some).collect();

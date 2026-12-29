@@ -262,6 +262,16 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   --only_kinds --only_items --with_enclosure --freeze`.
 - Jump between a device in the schematic and its place in the panel layout.
 
+## Arrange, pack and fit
+
+The layout properties of several selected items align them, space them evenly and **pack** them: side by
+side to the left, the right, the top or the bottom, with a gap. The outermost item at that end stays,
+and items in different rows are packed row by row. *Fit in* lengthens or shortens the selected rails,
+cable ducts and busbars at both ends to the nearest cable duct in their way, else to the edge, with a
+gap; what is mounted on them stays where it is. *Length* gives all of them one length. The command is
+`arrange_panel_items` with the actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`,
+`fit_left`, `fit_right`, `fit_top`, `fit_bottom` (one end only) and `length`.
+
 ## Collision and boundary checks
 
 Overlaps, outside the plate, too deep for the enclosure including a door clearance,
@@ -405,10 +415,54 @@ corners as `outline` (`0,0; 60,0; 60,40; 20,40`, y down). The outline is milled 
 thickest tool that gets along all of it. Where every tool leaves something in a sharp corner or
 a narrow place, the plan says how much; a cutout no tool gets round is left to the hand.
 
+A hole without a drill or punch of its size is milled or nibbled, or left to the hand.
+*Holes without a tool of their size* in the strategy takes the next smaller or the next bigger
+tool instead (`machining_strategy next_tool=bigger next_limit=0.3`), but not for the tap drill of
+a thread and not for cutouts. *Exceptions* of a machine say which drill or round punch makes a
+diameter (`set_cnc_machine exceptions="4.1 T4"`), a tap drill too. The plan names every hole made
+with another size (`other_size`).
+
 Turned cutouts and those with rounded corners are milled along their contour, with the
 thickest tool that gets into the corners; a punching machine nibbles them with a round
 punch, or takes the rectangular punch of the size. Where every tool is too thick for the
 corner radius, the plan and the check say which radius the corners get.
+
+A milled cutout comes loose at the end of its cut and can catch the tool. *Holding tabs* in the
+strategy keep it in the sheet: give their width, and the lengths from which an edge gets one, two
+or three (`machining_strategy tab_width=2 one_tab_from=100`). The tool is lifted over each tab, so
+that it is as thick as the sheet. A quarter of a circle counts as an edge.
+Where only one or two tabs would hold a piece, each of their edges gets one more, so that it does not tilt. The plan and the pane count
+the tabs (`tabs`), which are removed by hand, and name a cutout that has no room for one. Nibbled
+cutouts get none.
+
+*Rework program* makes a second program for each one that leaves tabs (`machining_strategy
+rework=true`, `cnc_program rework=true`). It mills only where the tabs were, so that no rest of them has
+to be filed off. **It cuts the tabs, so a piece that is still in the
+sheet comes loose: break it out or hold it first.** The program stops for that before it starts, and the
+pane says it. Its
+name ends with `_rework`, or as you set it. A template needs a section `[rework]` with the stop, and the
+plan says when it has none. Punching machines and CSV lists have no rework.
+
+A machine whose control wants something else gets a program format of its own: *Own template* as its
+format (`set_cnc_machine dialect=template template="…"`), which starts with the ISO format as an
+example. The template is a text: settings (`extension`, `decimals`, `trailing_zeros`, `whole_point`,
+`plus_sign`, `line_end`, `line_numbers`, `line_prefix`), then a section of lines for each step, such
+as `[tool]`, `[drill]`, `[line]` or `[footer]`, with placeholders such as `{x}`. The pane lists the
+sections and their placeholders. What a template has no section for is left to the hand, and the plan
+names it. Nothing checks whether the machine understands the lines: try a new template without a
+workpiece first.
+
+*Save machine…* writes a machine with its tools, exceptions and program format as a file, and *Load
+machine…* takes it into another project. The loaded machine is shown first and is in the project once
+it is applied. If the project has another machine of the same id, it is replaced, or *Add as a new
+machine* keeps both. The commands are the export `cnc_machine` and `import_cnc_machine`, which replaces
+a machine only with `replace=true`. Settings that this version does not know are named and left out.
+
+*Names of the programs* of a machine say how its files are named, for a control that takes only short
+names or numbers (`set_cnc_machine program_name="{enclosure_number}{number:3}"`). The placeholders are
+`{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` and `{number}`, the place of
+the sheet in its enclosure; `{number:3}` has three digits. A name has to tell enclosures and sheets
+apart. A Heidenhain program holds the same name inside, and a template has it as `{program}`.
 
 For a machine that takes a drawing, *NC data as DXF and DWG* in the same pane sets the layer
 and the colour of the outline, the holes, the threads, the weld studs and the cutouts. A
@@ -481,8 +535,15 @@ length (by the metre for a part sold by the metre, otherwise in pieces of the pa
 length). Parts without a weight and items without a part count as 0 kg and are listed
 below the figure, as is an enclosure without a part. The weight is worked out again when a part of a device in the
 enclosure changes. The command `enclosure_weight` gives the same figure. Fastening
-hardware, rail standoffs, busbar holders and the wires and cables inside are not
-counted, and a device placed in several enclosures counts in full in each.
+hardware, rail standoffs, busbar holders and tubes are not counted, and a device placed
+in several enclosures counts in full in each.
+
+Copper bars made for the enclosure count with their volume, less the holes.
+Routed wires and cables count with their length in the enclosure: a wire with the weight
+of the part its definition point names, a cable with its property *Cable weight* (kg/km),
+otherwise with its part. The weight of a part sold by the metre is that of one metre.
+Nothing is estimated: wires and cables without a weight count as 0 kg, and their number
+and length are shown below the figure. What is not routed is not counted.
 
 ## Line-ups
 
@@ -1712,8 +1773,8 @@ enclosure; a wire by `from|to`, its connection points); `list_routing` lists the
 automatic routing; what is laid by hand goes before it, and the other routes make room.
 This holds for wires, cables, pneumatic hoses and hydraulic pipes, in cabinets and in
 rooms. *Layout space › Routing › Route by hand* sets the control points one after the
-other, in the front view and in the 3D view: select the wire, cable or tube (or click it
-first), then click the surfaces it passes. The route is laid from the device
+other, in the front view and in the 3D view: select the wire, cable or tube
+first, then click the surfaces it passes. The route is laid from the device
 whose way to the first point is the shorter one, through the points in their order and on to
 the other device; the line at the bottom of the view names both (*Start*, *target*), and the points are
 numbered from that device. Between the points and on from the last one the automatic routing
@@ -1749,8 +1810,12 @@ points or devices at both ends of that stretch. *Route automatically* removes th
   removes the control points and what the route follows.
 
 **Following another route.** *Layout space › Routing › Follow a route* (also in the
-context menu) lays the wire, cable or tube selected beside the one clicked: it goes over
-to it, runs beside it on the nearest free lane and leaves it near its own end. When the
+context menu and as a button of the 3D view) lays the wire, cable or tube selected beside
+another one: click the one it is to follow, then the place on it where the route goes over to it
+and the place where it leaves it. Further clicks let it go on beside a next one. Ctrl+click lets
+another route follow too, Backspace takes back the last click, Enter or Esc ends the tool. The
+route runs beside the other one on the nearest free lane. Behind the place where it leaves it the
+automatic routing lays the way on; without that place it stays beside it up to near its own end. When the
 other one is laid another way, it goes along. A route can follow one that follows
 another one itself, but not in a circle. When the route
 followed is deleted, the first of those that followed it takes over its control points
@@ -1803,7 +1868,7 @@ the cable duct* in the context menu of a wire, cable or tube puts it *To the bot
 or, *Under another one…*, under the one clicked next; *Automatic* takes that back. A
 duct with such a route in it is always filled from its floor up. Every layer begins a row of its own as long as the duct is deep enough for all of them; in a fuller duct
 only the order stays. The layer applies in all ducts the route goes through and stays when it is
-laid another way. Routes with control points lie where those are and have no layer. Command: `stack_route` with
+laid another way. A route laid by hand lies where its control points or the route it follows lead it; its layer holds where the automatic routing lays it: before the first point, behind the last one and behind the place where it leaves the route followed. One led all its way has no layer. Command: `stack_route` with
 `place` (`bottom`, `top`, `under` or `over` with `other`, `automatic`).
 
 **Flush-mounted in rooms.** Every cable, wire and tube is laid in rooms *surface-mounted*

@@ -1,4 +1,6 @@
 use super::*;
+use crate::planning::device_value;
+use crate::structure::Dt;
 use crate::macros::{from_page, MacroKind};
 use crate::sample::demo_project;
 
@@ -106,6 +108,18 @@ fn pages_are_generated_from_page_macros() {
     assert_eq!(prj.pages.len(), pages + 1);
     let pg = prj.pages.iter().find(|p| p.name == new[0]).unwrap();
     assert_eq!(pg.function, "A9");
+}
+
+#[test]
+fn a_page_macro_of_a_standard_is_found_without_the_macro_library() {
+    let mut prj = demo_project();
+    let m = from_page(&prj.pages[1], "Motor DOL");
+    prj.standards.order = vec!["acme".into()];
+    prj.standards.libraries.entry("acme".into()).or_default().component_class.push(m.into());
+    let seg = add_segment(&mut prj, 0, "Plant");
+    segment_mut(&mut prj, seg).unwrap().devices.push(PlannedDevice { macro_name: "Motor DOL".into(), ..device("-M50", 3.0) });
+    let (new, missing) = generate(&mut prj, seg, &MacroLibrary::default());
+    assert_eq!((new.len(), missing), (1, Vec::new()));
 }
 
 #[test]

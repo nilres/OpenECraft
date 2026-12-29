@@ -15,6 +15,7 @@ use openecraft_core::model::Project;
 use openecraft_dxf::dxf_import::{self, AttMap, DxfOptions};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu::{self, Offered};
 use std::collections::BTreeSet;
 
 /// How a file is read.
@@ -40,6 +41,16 @@ static DRAWING_PARAMS: [Param; 3] = [
     optional("fit", ParamKind::Bool, tr_const!("Scale the drawing down if it does not fit on the page")),
     optional("attributes", ParamKind::Str, tr_const!("Attribute mapping, e.g. NAME=tag,DESC=function_text,PN=part,RATING=device.technical (empty: TAG/NAME to the tag, DESC to the function text, …)")),
 ];
+
+/// How an AutomationML file is imported, as the parameters of `import_automationml` are called.
+static AML_PARAMS: [Param; 2] = [
+    optional("language", ParamKind::Str, tr_const!("Language of the project the function texts are in where the file does not say it (default: the source language)")).no_file(),
+    optional("mark_missing", ParamKind::Bool, tr_const!("Marks the cards of the stations and their points the file does not have for deletion; nothing is deleted")),
+];
+
+fn aml_options<'a>(a: &'a Args) -> openecraft_aml::aml::ImportOptions<'a> {
+    openecraft_aml::aml::ImportOptions { language: a.str("language").unwrap_or_default(), mark_missing: a.flag("mark_missing") }
+}
 
 /// The options of a drawing as typed for [`DRAWING_PARAMS`]; without symbols the mapping is not used.
 fn drawing_options(texts: &[String]) -> Result<DxfOptions, String> {
@@ -70,7 +81,7 @@ impl Source {
     fn params(&self) -> &[Param] {
         match &self.reader {
             Reader::Merger(m) => &m.params,
-            Reader::AutomationMl => &[],
+            Reader::AutomationMl => &AML_PARAMS,
             Reader::Drawing { .. } => &DRAWING_PARAMS,
         }
     }
@@ -181,6 +192,7 @@ pub fn kind_title(k: Kind) -> &'static str {
         Kind::Project => tr("Project"),
         Kind::PlcStation => tr("Station"),
         Kind::PlcNetwork => tr("Bus system"),
+        Kind::PlcBusPort => tr("Bus port"),
         Kind::PlcModule => tr("Module"),
         Kind::Text => tr("Text"),
         Kind::PlcPoint => tr("PLC point"),
@@ -316,7 +328,9 @@ impl ImportPreviewUi {
         let proposal = match (&self.read, &src.reader) {
             (None, _) => return,
             (Some(Err(e)), _) => Err(e.clone()),
-            (Some(Ok(_)), Reader::AutomationMl) => openecraft_aml::aml::propose(&session.prj, &src.text()),
+            (Some(Ok(_)), Reader::AutomationMl) => super::plugins_ui::form_args(&AML_PARAMS, &self.read_with).and_then(|args| {
+                openecraft_aml::aml::propose_with(&session.prj, &src.text(), aml_options(&Args(&args)))
+            }),
             (Some(Ok(_)), Reader::Drawing { after, .. }) => {
                 drawing_options(&self.read_with).and_then(|opts| dxf_import::propose(&session.prj, &src.text(), src.stem(), page_position(&session.prj, *after), opts))
             }
@@ -428,7 +442,8 @@ impl ImportPreviewUi {
             }
             let text = src.text();
             let name = src.name.clone();
-            edit_copy(session, "import_automationml", |prj| openecraft_aml::aml::import(prj, &text).map(|_| ()))?;
+            let args = super::plugins_ui::form_args(&AML_PARAMS, &self.read_with)?;
+            edit_copy(session, "import_automationml", |prj| openecraft_aml::aml::import_with(prj, &text, aml_options(&Args(&args))).map(|_| ()))?;
             self.checked.clear();
             return Ok(tr_fmt!("PLC hardware of {} imported", name).into());
         }
@@ -623,8 +638,9 @@ pub fn import_preview_pane(session: &mut Session, st: &mut ImportPreviewUi, ui: 
                         }
                         ui.end_row();
                         for r in rows {
+                            let menu = row_menu::begin(ui, ("record", format!("{:?}", r.kind), &r.key));
                             let mut on = if p.whole { selectable(r) } else { st.checked.contains(&r.key) };
-                            if ui.add_enabled(selectable(r) && !p.whole, egui::Checkbox::without_text(&mut on)).changed() {
+                            if ui.add_enabled(selectable(r) && !p.whole, egui::Checkbox::without_text(&mut on)).offered_switch(tr("Select"), &mut on).changed() {
                                 if on {
                                     st.checked.insert(r.key.clone());
                                 } else {
@@ -653,6 +669,7 @@ pub fn import_preview_pane(session: &mut Session, st: &mut ImportPreviewUi, ui: 
                                 }
                             });
                             ui.end_row();
+                            menu.end(ui);
                         }
                     });
                 });

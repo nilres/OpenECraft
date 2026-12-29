@@ -1,4 +1,17 @@
 use super::*;
+
+/// The end of a stopped save is found once: its note outlasts a file that cannot be read just then.
+#[test]
+fn the_note_on_a_stopped_save_is_kept_when_its_files_cannot_be_read() {
+    let dir = std::env::temp_dir().join(format!("openecraft-settle-{}", std::process::id()));
+    std::fs::create_dir_all(dir.join("pages/1.json")).unwrap();
+    let unfinished = [("pages/1.json".to_string(), Unfinished::default())].into();
+    let mut tracked = Some(Tracked { index: dir.join("p.oecp"), unfinished, ..Default::default() });
+    let index = dir.join("p.oecp");
+    assert!(settled(&fsys::Native, &index, &mut tracked, &["told".to_string()]).is_err());
+    assert_eq!(tracked.unwrap().notes(), ["told"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
 use crate::storage::INDEX;
 use crate::document::Document;
 use crate::model::{Page, PageKind};
@@ -1244,6 +1257,60 @@ fn a_save_over_an_index_of_a_newer_format_writes_nothing() {
     assert_eq!(texts(&dir), before);
 }
 
+/// The save of a project server: of the files another program changed it replaces those it changes too, a page with its
+/// graphics, and names them.
+#[test]
+fn a_replacing_save_writes_over_the_files_changed_by_both_alone() {
+    use crate::model::Shape;
+    let (fs, index) = (Faulty::new(), Path::new("/data/p.oecp"));
+    let mut base = with_document();
+    for i in 0..3 {
+        let id = base.new_id();
+        base.pages[i].graphics_mut().shapes_mut().push(Shape { id, ..Default::default() });
+    }
+    let mut theirs = base.clone();
+    for i in 0..3 {
+        theirs.pages[i].graphics_mut().shapes_mut().last_mut().unwrap().dashed = true;
+    }
+    theirs.pages[1].description = "Theirs".into();
+    theirs.pages[2].description = "Theirs".into();
+    let page = |i: usize, ext: &str| format!("pages/{}{ext}", base.pages[i].id);
+    let changed = [page(0, graphics::EXT), page(1, ".json"), page(1, graphics::EXT), page(2, ".json"), page(2, graphics::EXT)];
+    let others = split(&theirs).unwrap();
+    // The first page has our change in another file than theirs, the second in the same, the third none.
+    let mut ours = base.clone();
+    ours.pages[0].description = "Ours".into();
+    ours.pages[1].description = "Ours".into();
+    write_in(&fs, index, &split(&base).unwrap()).unwrap();
+    let mut tracked = Some(open_tracked_in(&fs, index).unwrap().2);
+    for name in &changed {
+        fs.write(&Path::new("/data").join(name), &others[name]).unwrap();
+    }
+    assert!(save_tracked_in(&fs, index, &ours, &mut tracked.clone()).unwrap_err().contains(&changed[1]), "refused for a project with a person");
+    // Without a copy of theirs nothing is written.
+    let as_it_was = fs.read(&Path::new("/data").join(&changed[1])).unwrap();
+    let mut refused = tracked.clone();
+    assert_eq!(save_replacing_in(&fs, index, &ours, &mut refused, &mut |_| Err("no room".into())).unwrap_err(), "no room");
+    assert_eq!(fs.read(&Path::new("/data").join(&changed[1])).unwrap(), as_it_was);
+    assert!(open_in(&fs, index).unwrap().0.pages[0].description != "Ours", "nor the files only we changed");
+    let mut kept = Files::new();
+    let saved = save_replacing_in(&fs, index, &ours, &mut tracked, &mut |files| { kept = files.clone(); Ok(()) }).unwrap();
+    assert_eq!(kept, changed[1..3].iter().map(|name| (name.clone(), others[name].clone())).collect::<Files>());
+    // Of the first page only the graphics are theirs: they stay, as at every save.
+    assert_eq!(tracked.as_ref().unwrap().replaced().iter().collect::<Vec<_>>(), [&changed[2], &changed[1]]);
+    assert_eq!((saved.changed, saved.foreign), (3, 3));
+    let read = open_in(&fs, index).unwrap().0;
+    let is = |i: usize| (read.pages[i].description.as_str(), read.pages[i].graphics().shapes().last().unwrap().dashed);
+    assert_eq!([is(0), is(1), is(2)], [("Ours", true), ("Ours", false), ("Theirs", true)]);
+    // Nothing is left to replace, and theirs stay unknown to the project.
+    assert_eq!(save_replacing_in(&fs, index, &ours, &mut tracked, &mut |_| Err("nothing to keep".into())).unwrap(), Saved { changed: 0, foreign: 3 });
+    assert!(tracked.as_ref().unwrap().replaced().is_empty());
+    // A page changed there and removed here goes with its graphics.
+    ours.pages.remove(2);
+    save_replacing_in(&fs, index, &ours, &mut tracked, &mut |_| Ok(())).unwrap();
+    assert!(!fs.exists(&Path::new("/data").join(&changed[3])) && !fs.exists(&Path::new("/data").join(&changed[4])));
+}
+
 #[test]
 fn a_page_file_of_layout_3_another_program_changed_is_not_hidden_by_a_graphics_file() {
     use crate::model::Shape;
@@ -1873,4 +1940,143 @@ fn a_linked_folder_of_a_split_project_is_refused() {
     std::fs::remove_file(dir.join(JOURNAL)).unwrap();
     assert!(open(&index).is_err_and(|e| e.contains("leads out")));
     let _ = std::fs::remove_dir_all(&base);
+}
+
+/// Files in memory, one of which another program writes once more right before the `at`th change.
+#[derive(Debug)]
+struct Meddled {
+    fs: fsys::MemoryFs,
+    at: std::sync::atomic::AtomicUsize,
+    /// The save is recorded: its renames follow at once.
+    recorded: std::sync::atomic::AtomicBool,
+    file: PathBuf,
+    with: Vec<u8>,
+}
+
+impl Meddled {
+    /// Before a change of `path`.
+    fn go(&self, path: &Path) {
+        use std::sync::atomic::Ordering::SeqCst;
+        if path.to_string_lossy().contains(JOURNAL) {
+            self.recorded.store(true, SeqCst);
+        }
+        if self.recorded.load(SeqCst) {
+            return;
+        }
+        if self.at.fetch_update(SeqCst, SeqCst, |left| left.checked_sub(1)) == Ok(1) {
+            self.fs.write(&self.file, &self.with).unwrap();
+        }
+    }
+}
+
+impl FileSystem for Meddled {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        self.fs.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.go(path);
+        self.fs.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.go(path);
+        self.fs.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
+        self.fs.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<fsys::Entry>> {
+        self.fs.list(dir)
+    }
+    fn stat(&self, path: &Path) -> std::io::Result<fsys::Stat> {
+        self.fs.stat(path)
+    }
+    fn flush(&self, path: &Path) -> std::io::Result<()> {
+        self.go(path);
+        self.fs.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> std::io::Result<PathBuf> {
+        self.fs.canonicalize(path)
+    }
+}
+
+/// The other program writes a file at any point before the save is recorded, one it had changed already or not; the save is
+/// of one file, of several or removes it: that version is in a copy or still in its place, once the save was tried again.
+#[test]
+fn a_version_written_while_its_file_is_replaced_is_kept_too() {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    let index = Path::new("/data/p.oecp");
+    let base = with_document();
+    let name = format!("pages/{}.json", base.pages[0].id);
+    let described = |text: &str, pages: usize| {
+        let mut prj = base.clone();
+        (0..pages).for_each(|i| prj.pages[i].description = text.into());
+        prj
+    };
+    let removed = { let mut prj = base.clone(); prj.pages.remove(0); prj };
+    let again = split(&described("Again", 1)).unwrap()[&name].clone();
+    let mut again_kept = 0;
+    let ours = [described("Ours", 1), described("Ours", 2), removed];
+    for (ours, changed_before) in ours.iter().flat_map(|ours| [(ours, true), (ours, false)]) {
+        for at in 1.. {
+            let fs = Meddled { fs: fsys::MemoryFs::new(), at: AtomicUsize::new(0), recorded: Default::default(), file: Path::new("/data").join(&name), with: again.clone() };
+            write_in(&fs, index, &split(&base).unwrap()).unwrap();
+            let mut tracked = Some(open_tracked_in(&fs, index).unwrap().2);
+            if changed_before {
+                fs.fs.write(&fs.file, &split(&described("Theirs", 1)).unwrap()[&name]).unwrap();
+            }
+            fs.recorded.store(false, Ordering::SeqCst);
+            fs.at.store(at, Ordering::SeqCst);
+            let mut copies: Vec<Files> = Vec::new();
+            // As the project server: tried again after an error, and a recorded save is finished.
+            let done = (0..5).any(|_| {
+                let saved = save_replacing_in(&fs, index, ours, &mut tracked, &mut |files| { copies.push(files.clone()); fs.go(&fs.file); Ok(()) });
+                saved.is_ok() && finish_in(&fs, index, &mut tracked).is_ok() && !tracked.as_ref().unwrap().lacks_files()
+            });
+            assert!(done, "at {at}");
+            let now = fs.fs.read(&fs.file).ok();
+            if fs.at.load(Ordering::SeqCst) > 0 {
+                assert!(at > 2, "the save makes changes");
+                break;
+            }
+            let kept = copies.iter().any(|files| files.get(&name) == Some(&again));
+            again_kept += usize::from(kept);
+            assert!(kept || now.as_ref() == Some(&again), "at {at}: lost");
+            // Written after the save it stays as every change of another program, else the save is there.
+            assert!(now.as_ref() == Some(&again) || now.as_ref() == split(ours).unwrap().get(&name), "at {at}");
+        }
+    }
+    assert!(again_kept > 0);
+}
+
+/// Reading takes a link to nothing for a file that is gone; a save does not make the file it names outside.
+#[test]
+fn a_save_makes_no_file_outside_through_a_link_to_nothing() {
+    for one in [true, false] {
+        let memory = fsys::MemoryFs::new();
+        let index = PathBuf::from("/mem/loose/p/p.oecp");
+        let prj = demo_project();
+        let mut tracked = None;
+        save_tracked_in(&memory, &index, &prj, &mut tracked).unwrap();
+        let path = index.parent().unwrap().join(format!("pages/{}.json", prj.pages[0].id));
+        let outside = Path::new("/mem/loose/outside.json");
+        memory.create_dir_all(outside.parent().unwrap()).unwrap();
+        memory.remove_file(&path).unwrap();
+        memory.link(&path, outside).unwrap();
+        let mut ours = prj.clone();
+        ours.pages[0].description = "Ours".into();
+        if !one {
+            ours.pages[1].description = "Ours".into();
+        }
+        let e = save_replacing_in(&memory, &index, &ours, &mut tracked, &mut |_| Ok(())).unwrap_err();
+        assert!(e.contains("leads out") && !memory.exists(outside), "{e}");
+    }
 }

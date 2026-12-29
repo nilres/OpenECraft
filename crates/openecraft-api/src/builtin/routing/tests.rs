@@ -241,6 +241,7 @@ fn the_routing_commands_make_typed_steps_that_undo() {
     let line = c.prepare("add_cable_definition", across.clone())["id"].clone();
     c.step("show_shield", json!({ "page": across["page"], "id": line, "name": "S1" }));
     c.step("set_core_values", json!({ "cable": "-W1", "core": "BN", "color": "VT" }));
+    c.step("set_core_pairs", json!({ "cable": "-W1", "size": 2 }));
     c.step("select_line", json!({ "cable": "-W5", "parts": "GEN.CBL-5G2.5" }));
     let bare = c.prepare("list_connections", json!({})).as_array().unwrap().iter().find(|x| x["cable"] == "" && x["from"]["symbol"] != x["to"]["symbol"]).unwrap()["key"].clone();
     c.step("generate_lines", json!({ "connections": bare }));
@@ -794,6 +795,26 @@ fn a_route_that_follows_from_a_place_on_keeps_its_points_before_it() {
     assert!(joints(&all).iter().all(Value::is_null) && all["follows"] == json!(l));
 }
 
+/// The slot by the device at each end is its own way into the cable duct, wherever the other route is taken.
+#[test]
+fn a_route_that_follows_between_two_places_keeps_the_slots_at_its_ends() {
+    let mut s = demo();
+    let slot = |s: &Session, y: f32, x: i32| {
+        let duct = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.y == y).unwrap().id;
+        json!({ "duct": duct, "side": 2, "x": x, "slant": true })
+    };
+    let (top, middle) = (slot(&s, 0.0, 86), slot(&s, 250.0, 144));
+    let key = "-Q1:1|-F1:1";
+    for (from, to) in [([39, 20], [20, 435]), ([20, 218], [64, 500])] {
+        let own = run(&mut s, "lay_route", json!({ "key": key, "points": [top, middle], "auto_end": true })).unwrap()["control_points"].clone();
+        let at = |p: [i32; 2]| json!({ "face": "plate", "x": p[0], "y": p[1] });
+        let out = run(&mut s, "follow_route", json!({ "key": key, "leader": "-X1:PE|-T1:PE", "from": at(from), "to": at(to) })).unwrap();
+        let points = out["control_points"].as_array().unwrap();
+        assert_eq!(points.iter().map(|p| p["follows"].clone()).collect::<Vec<_>>(), [Value::Null, json!("from"), json!("to"), Value::Null], "{out}");
+        assert_eq!((&points[0], &points[3]), (&own[0], &own[1]));
+    }
+}
+
 #[test]
 fn the_cores_of_a_stripped_cable_take_no_long_way_round() {
     for z in [30, 75] {
@@ -1203,6 +1224,58 @@ fn the_values_of_a_core_are_read_by_its_connection() {
     run(&mut s, "set_core_values", json!({ "cable": "-W1", "core": core, "color": "", "cross_section": "" })).unwrap();
     assert_eq!(read(&mut s), before);
     assert!(run(&mut s, "set_core_values", json!({ "cable": "-W1", "core": "XX", "color": "RD" })).unwrap_err().contains("No core"));
+}
+
+/// The cores of a cable twisted with each other (roadmap F06.6): typed or grouped, with the cores when they move, from
+/// the part, and in the lists.
+#[test]
+fn the_cores_of_a_cable_are_twisted_in_pairs() {
+    let mut s = demo();
+    run(&mut s, "add_cable", json!({ "tag": "-W77", "cores": "WH BN GN YE GNYE" })).unwrap();
+    let set = |s: &mut Session, args: Value| {
+        let mut args = args;
+        args["cable"] = json!("-W77");
+        run(s, "set_core_pairs", args).map(|v| v["pairs"].as_str().unwrap().to_string())
+    };
+    let listed = |s: &mut Session| run(s, "list_cable_cores", json!({ "cable": "-W77" })).unwrap()["cores"].as_array().unwrap().iter().map(|c| c["pair"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    assert_eq!(set(&mut s, json!({ "size": 2 })).unwrap(), "1 1 2 2");
+    assert_eq!(listed(&mut s), ["1", "1", "2", "2", ""], "the protective conductor is in none");
+    assert_eq!(set(&mut s, json!({ "size": 3 })).unwrap(), "1 1 1", "only whole groups");
+    assert_eq!(set(&mut s, json!({ "size": 4 })).unwrap(), "1 1 1 1");
+    assert_eq!(set(&mut s, json!({ "pairs": "A - A  -" })).unwrap(), "A - A");
+    run(&mut s, "move_cable_core", json!({ "cable": "-W77", "core": "GN", "before": "WH" })).unwrap();
+    let c = s.project().unwrap().cable("-W77").unwrap().clone();
+    assert_eq!((c.cores.as_str(), c.core_pairs.as_str()), ("GN WH BN YE GNYE", "A A"), "the pairs go with their cores");
+    for wrong in [json!({}), json!({ "size": 1 }), json!({ "size": 2, "pairs": "1 1" }), json!({ "pairs": "1 1 2 2 3 3" })] {
+        assert!(set(&mut s, wrong.clone()).is_err(), "{wrong}");
+    }
+    assert_eq!(set(&mut s, json!({ "pairs": "" })).unwrap(), "");
+    // A connection says the pair of its core.
+    run(&mut s, "set_core_pairs", json!({ "cable": "-W1", "size": 2 })).unwrap();
+    let cable = s.project().unwrap().cable("-W1").unwrap().clone();
+    let on: Vec<Value> = connections(&mut s).into_iter().filter(|c| c["cable"] == "-W1").collect();
+    assert!(!on.is_empty() && on.iter().all(|c| c["pair"] == cable.pair_of(c["core"].as_str().unwrap())));
+    assert!(on.iter().any(|c| c["pair"] == "1"));
+}
+
+/// The part of a cable brings its pairs; one that names none leaves those typed by hand while it has as many cores.
+#[test]
+fn a_cable_takes_the_pairs_of_its_part() {
+    let mut s = demo();
+    run(&mut s, "add_cable", json!({ "tag": "-W77", "cores": "1 2 3 4" })).unwrap();
+    let part = |number: &str, cores: &str, pairs: &str| {
+        let mut p = openecraft_core::parts::Part { number: number.into(), group: "Cables".into(), tech_data: format!("Cores: {cores}"), ..Default::default() };
+        if !pairs.is_empty() {
+            p.tech_data += &format!("\nCore pairs: {pairs}");
+        }
+        p
+    };
+    s.project_mut().unwrap().parts.extend([part("ZZ.2X2", "WH BN GN YE", "1 1 2 2"), part("ZZ.4", "1 2 3 4", ""), part("ZZ.3", "1 2 3", "")]);
+    let mut pairs = |number: &str| {
+        run(&mut s, "apply_cable_part", json!({ "cable": "-W77", "part": number })).unwrap();
+        s.project().unwrap().cable("-W77").unwrap().core_pairs.clone()
+    };
+    assert_eq!([pairs("ZZ.4"), pairs("ZZ.2X2"), pairs("ZZ.4"), pairs("ZZ.3")], ["", "1 1 2 2", "1 1 2 2", ""]);
 }
 
 /// Plan 2.29, PR 5: `generate_lines` puts connections without a cable on new cables, one core each, the
@@ -1811,45 +1884,6 @@ fn a_cable_part_is_inserted_across_the_wires() {
     assert_eq!((prj.cable("-W9").unwrap().part.as_str(), prj.pages[0].cable_defs.len()), ("GEN.CBL-5G2.5", 1));
 }
 
-/// One step on several cables is one undo step; a cable it cannot be done on is named, the others are done.
-#[test]
-fn a_step_runs_on_several_cables() {
-    let mut s = crate::builtin::testing::with_project(a_wire_beside_the_cable());
-    run(&mut s, "add_cable", json!({ "tag": "-W2", "cores": "1 2" })).unwrap();
-    assert!(run(&mut s, "run_on_cables", json!({ "step": "paint" })).unwrap_err().contains("paint"));
-    assert!(run(&mut s, "run_on_cables", json!({ "step": "collect", "cables": "-W1 -W9" })).unwrap_err().contains("-W9"));
-    let before = s.project().unwrap().to_json();
-    let dry = run(&mut s, "run_on_cables", json!({ "step": "collect", "dry_run": true })).unwrap();
-    assert_eq!(s.project().unwrap().to_json(), before, "a dry run changes nothing");
-    let done = run(&mut s, "run_on_cables", json!({ "step": "collect" })).unwrap();
-    assert_eq!(done, dry);
-    assert_eq!((done["cables"].as_array().unwrap().len(), done["cables"][0]["changed"].as_bool()), (1, Some(true)));
-    assert_eq!(done["skipped"][0]["cable"], "-W2");
-    assert!(done["skipped"][0]["reason"].as_str().unwrap().contains("none of its connections is drawn"));
-    let spare = run(&mut s, "run_on_cables", json!({ "step": "spare_terminals", "cables": "-W1" })).unwrap();
-    assert_eq!(spare["cables"][0]["connected"].as_array().unwrap().len(), 1);
-    let again = run(&mut s, "run_on_cables", json!({ "step": "reassign", "cables": "-W1" })).unwrap();
-    assert_eq!(again["cables"][0]["changed"], false);
-}
-
-/// Two cables between the same strips do not take the same wire: the second works on what the first left.
-#[test]
-fn cables_of_one_run_share_no_connection() {
-    let mut k = openecraft_core::testkit::Kit::new();
-    k.prj = a_wire_beside_the_cable();
-    k.cable("-W2", "7 8", "1.5 mm²", 5.0);
-    let (a, b) = (k.sym("term", 120.0, 60.0, "-X1", "4"), k.sym("term", 120.0, 150.0, "-X2", "4"));
-    let id = k.wire_at((a, 1), (b, 0));
-    let w = k.prj.pages[0].wires.iter_mut().find(|w| w.id == id).unwrap();
-    w.set_cable("-W2");
-    w.core = "7".into();
-    openecraft_core::line::migrate(&mut k.prj);
-    let mut s = crate::builtin::testing::with_project(k.prj);
-    let done = run(&mut s, "run_on_cables", json!({ "step": "collect" })).unwrap();
-    let count = |i: usize| done["cables"][i]["collected"].as_array().unwrap().len();
-    assert_eq!((count(0), count(1)), (1, 0), "{done}");
-}
-
 /// F06.13: the rules of the project say how a net is wired: from which device, as a star, one enclosure after the other or
 /// as drawn; an order worked out follows a changed rule, one set by hand does not, and one that cannot be is reported.
 #[test]
@@ -1912,6 +1946,45 @@ fn nets_are_wired_by_the_rules_of_the_project() {
     for bad in [json!([{ "shape": "ring" }]), json!([{ "kind": "blue" }])] {
         run(&mut s, "wiring_rules", json!({ "rules": bad })).unwrap_err();
     }
+}
+
+/// One step on several cables is one undo step; a cable it cannot be done on is named, the others are done.
+#[test]
+fn a_step_runs_on_several_cables() {
+    let mut s = crate::builtin::testing::with_project(a_wire_beside_the_cable());
+    run(&mut s, "add_cable", json!({ "tag": "-W2", "cores": "1 2" })).unwrap();
+    assert!(run(&mut s, "run_on_cables", json!({ "step": "paint" })).unwrap_err().contains("paint"));
+    assert!(run(&mut s, "run_on_cables", json!({ "step": "collect", "cables": "-W1 -W9" })).unwrap_err().contains("-W9"));
+    let before = s.project().unwrap().to_json();
+    let dry = run(&mut s, "run_on_cables", json!({ "step": "collect", "dry_run": true })).unwrap();
+    assert_eq!(s.project().unwrap().to_json(), before, "a dry run changes nothing");
+    let done = run(&mut s, "run_on_cables", json!({ "step": "collect" })).unwrap();
+    assert_eq!(done, dry);
+    assert_eq!((done["cables"].as_array().unwrap().len(), done["cables"][0]["changed"].as_bool()), (1, Some(true)));
+    assert_eq!(done["skipped"][0]["cable"], "-W2");
+    assert!(done["skipped"][0]["reason"].as_str().unwrap().contains("none of its connections is drawn"));
+    let spare = run(&mut s, "run_on_cables", json!({ "step": "spare_terminals", "cables": "-W1" })).unwrap();
+    assert_eq!(spare["cables"][0]["connected"].as_array().unwrap().len(), 1);
+    let again = run(&mut s, "run_on_cables", json!({ "step": "reassign", "cables": "-W1" })).unwrap();
+    assert_eq!(again["cables"][0]["changed"], false);
+}
+
+/// Two cables between the same strips do not take the same wire: the second works on what the first left.
+#[test]
+fn cables_of_one_run_share_no_connection() {
+    let mut k = openecraft_core::testkit::Kit::new();
+    k.prj = a_wire_beside_the_cable();
+    k.cable("-W2", "7 8", "1.5 mm²", 5.0);
+    let (a, b) = (k.sym("term", 120.0, 60.0, "-X1", "4"), k.sym("term", 120.0, 150.0, "-X2", "4"));
+    let id = k.wire_at((a, 1), (b, 0));
+    let w = k.prj.pages[0].wires.iter_mut().find(|w| w.id == id).unwrap();
+    w.set_cable("-W2");
+    w.core = "7".into();
+    openecraft_core::line::migrate(&mut k.prj);
+    let mut s = crate::builtin::testing::with_project(k.prj);
+    let done = run(&mut s, "run_on_cables", json!({ "step": "collect" })).unwrap();
+    let count = |i: usize| done["cables"][i]["collected"].as_array().unwrap().len();
+    assert_eq!((count(0), count(1)), (1, 0), "{done}");
 }
 
 /// F09.10: a line drawn by hand takes the cores of the standard cable, not its part.

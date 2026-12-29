@@ -382,6 +382,23 @@ fn the_quick_fix_of_a_plugin_is_a_step_of_the_plugin() {
     check_step(&mut s, &p, of("safety", "inspection_report", sign)).unwrap();
 }
 
+/// The fixes of all messages of a kind at once stay the plugin's too.
+#[test]
+fn the_quick_fixes_of_a_plugin_are_steps_of_the_plugin() {
+    let mut p = plugins();
+    p.add(&Offers, openecraft_api::Origin::External("offers".into())).unwrap();
+    let mut s = session();
+    let before = project(&s);
+    let of = |check: &str, command: &str, args: serde_json::Value| Step::FixAll { fixes: vec![(command.into(), args)], check: check.into() };
+    let sign = serde_json::json!({ "header": { "signed_by": "Anna" } });
+    assert!(check_step(&mut s, &p, of("offers_check", "inspection_report", sign.clone())).is_err());
+    assert_eq!(project(&s), before);
+    check_step(&mut s, &p, of("offers_check", "set_check", serde_json::json!({ "name": "safety", "enabled": false }))).unwrap();
+    assert!(s.prj.check_settings.agent_changes.iter().all(|c| c.by == "offers") && !s.prj.check_settings.agent_changes.is_empty());
+    assert!(s.history.cause.is_none());
+    check_step(&mut s, &p, of("safety", "inspection_report", sign)).unwrap();
+}
+
 #[test]
 fn the_quick_fix_of_a_message_runs_its_command_as_one_step() {
     let mut prj = openecraft_core::sample::demo_project();
@@ -396,6 +413,51 @@ fn the_quick_fix_of_a_message_runs_its_command_as_one_step() {
     one_step_of_any_name(&mut session, |s| step(s, fix("link_placement", serde_json::json!({ "id": second.id, "function": contact.id }))).unwrap());
     assert_eq!(session.prj.function_id(second.id), Ok(contact.id));
     assert!(step(&mut session, fix("no_such_command", serde_json::json!({}))).is_err());
+}
+
+/// #1259: the quick fixes of all messages of a kind are one undo step; one that fails leaves the others.
+#[test]
+fn the_quick_fixes_of_a_kind_of_message_are_one_step() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let pages: Vec<usize> = prj.pages.iter().enumerate().filter(|(_, p)| p.kind == openecraft_core::model::PageKind::Schematic && prj.analysed(p)).map(|(pi, _)| pi).take(3).collect();
+    for (n, &pi) in pages.iter().enumerate() {
+        let y = 200.0 + 10.0 * n as f32;
+        let id = prj.new_id();
+        prj.pages[pi].wires.push(openecraft_core::model::Wire { id, a: openecraft_core::geom::p(380.0, y), b: openecraft_core::geom::p(390.0, y), ..Default::default() });
+    }
+    let mut session = Session::new(prj, None);
+    let plugins = plugins();
+    let open = |s: &Session| {
+        let an = openecraft_analysis::builtin_analysis(&s.prj);
+        plugins.check(&s.prj, &an).into_iter().filter(|i| i.check == "open_wire_ends").collect::<Vec<_>>()
+    };
+    let before = open(&session);
+    assert!(before.len() >= 3, "{before:?}");
+    let all = |fixes: &[(String, serde_json::Value)]| Step::FixAll { fixes: fixes.to_vec(), check: "open_wire_ends".into() };
+    let mut fixes = fixes_of_kind(&before, &before[0]);
+    assert!(fixes.len() >= 3);
+    let mut accepted = before.clone();
+    // Both ends of a wire are found, with the same fix.
+    for i in accepted.iter_mut().filter(|i| i.fix.as_ref().map(|f| &f.args) == before[0].fix.as_ref().map(|f| &f.args)) {
+        i.accepted = true;
+    }
+    assert_eq!(fixes_of_kind(&accepted, &before[0]).len(), fixes.len() - 1, "an accepted message stays");
+    // A batch counts a state per fix, so the undo steps are counted here.
+    let (unfixed, steps) = (project(&session), session.history.undo_steps());
+    step(&mut session, all(&fixes)).unwrap();
+    let fixed = project(&session);
+    assert_eq!(session.history.undo_steps(), steps + 1);
+    session.undo();
+    assert_eq!(project(&session), unfixed);
+    session.redo();
+    assert_eq!(project(&session), fixed);
+    assert!(open(&session).iter().all(|i| i.fix.is_none()));
+    // Undone, with one fix that no longer works among them.
+    session.undo();
+    assert_eq!(open(&session).len(), before.len());
+    fixes.push(("no_such_command".into(), serde_json::json!({})));
+    assert!(step(&mut session, all(&fixes)).unwrap_err().contains("no_such_command"));
+    assert!(open(&session).iter().all(|i| i.fix.is_none()));
 }
 
 #[test]

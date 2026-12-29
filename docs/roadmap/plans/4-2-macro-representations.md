@@ -9,6 +9,8 @@ bindings, combinations, the project keeping its macros, live instances).
 
 Written by Computer C. Cited code is `master` at `49c76aebe`.
 
+**Status.** Built: PR 1 #1756, PR 2 #1775, PR 3 #1780.
+
 ## Done-when
 
 One macro holds multi-line, single-line, panel layout and pre-planning, and placing it on each kind of page draws the

@@ -5,15 +5,18 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::icons::{self, Icon};
 use openecraft_base::issue::Severity;
 use crate::io::{short_name, FileKind};
+use crate::row_menu::Offered;
 use egui::{vec2, Color32, Pos2, RichText, Sense, Shape, Stroke};
 use crate::view_cube::{Action, ViewCube};
 use openecraft_parts::vec3::{cross, dot, norm, quarter_turn, sub, view_from, Orbit};
 use openecraft_parts::{
     AccessoryList, default_connection_points, distinct_values, parse_mesh, parse_photometry, parse_svg, natural_cmp, ConnectionPoint, Exit, FnKind, FunctionTemplate, Grouping,
-    CategoryOrder, Component, Cutout, LinkKind, Mesh3d, Model2d, MountingData, Part, PartFilter, PartLink, Photometry, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
+    CategoryOrder, Component, Cutout, Discrepancy, LinkKind, Mesh3d, Model2d, MountingData, Part, PartFilter, PartLink, Photometry, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
 };
+use crate::portal::{group_text, stored_group};
 use openecraft_parts::portal::{Attachment, Lifecycle};
-use openecraft_parts::{date_from_unix, productgroups};
+use openecraft_parts::{date_from_unix, eplan_variants, productgroups};
+use openecraft_dxf::dxf_views::{self, DxfViews, ViewName};
 use openecraft_step::Missing;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -43,7 +46,7 @@ pub fn drag_row(ui: &mut egui::Ui, drag: bool, number: &str, add: impl FnOnce(&m
 /// Graphics file of a part.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ModelKind {
-    /// 2D front view (SVG).
+    /// 2D front view (SVG, DXF).
     Front2d,
     /// 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft).
     Mesh3d,
@@ -53,15 +56,18 @@ pub enum ModelKind {
     Photometry,
     /// The maker's macro of the part (a macro file of this program).
     Macro,
+    /// Product picture (PNG, JPEG).
+    Picture,
 }
 
 impl FileKind for ModelKind {
     fn filter(self) -> (&'static str, &'static [&'static str]) {
         match self {
-            ModelKind::Front2d => (tr("2D front view (SVG)"), &["svg"]),
+            ModelKind::Front2d => (tr("2D front view (SVG, DXF)"), &["svg", "dxf"]),
             ModelKind::Mesh3d | ModelKind::MountingPlate => (tr("3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)"), &["stl", "obj", "step", "stp", "igs", "iges", "x_t", "x_b", "xmt_txt", "xmt_bin", "ifc", "jt", "sc"]),
             ModelKind::Photometry => (tr("Light distribution (LDT, IES)"), &["ldt", "ies"]),
             ModelKind::Macro => (tr("Macro (JSON)"), &["json"]),
+            ModelKind::Picture => (tr("Images (PNG, JPEG)"), &["png", "jpg", "jpeg"]),
         }
     }
 }
@@ -109,9 +115,24 @@ pub enum PartTab {
 /// as the panel layout draws it.
 pub type FrontView = Box<dyn Fn(&Part) -> Option<Shared<Model2d>>>;
 
+/// The size symbol variants are drawn in: what the applications fit the drawings of [`VariantView`] into.
+pub const VARIANT_SIZE: [f32; 2] = [80.0, 60.0];
+
+/// The drawing of a symbol variant of the part with the given number: the applications give it
+/// (`openecraft_core::symlib::variant_views`).
+pub type VariantView = Box<dyn Fn(&str, &Shared<serde_json::Value>) -> Option<Shared<Model2d>>>;
+
 /// The 2D front view of a part: its own, else the one `front_view` finds.
 pub fn front_view_of(part: &Part, front_view: Option<&FrontView>) -> Option<Shared<Model2d>> {
     part.model_2d.clone().or_else(|| front_view.and_then(|find| find(part)))
+}
+
+/// The views of the drawing imported last as a front view, to choose from.
+pub struct OfferedViews {
+    /// Number of the part it was imported for.
+    part: String,
+    views: Vec<(ViewName, Shared<Model2d>)>,
+    chosen: usize,
 }
 
 /// Editor settings kept between frames.
@@ -125,9 +146,24 @@ pub struct EditorState {
     pub front_view: Option<FrontView>,
     /// The part is only looked at: its tabs open, their fields are off.
     pub read_only: bool,
+    /// Draws the symbol variants of the part.
+    pub variant_view: Option<VariantView>,
+    /// The keys of the symbols the open project has, which the symbol editor can open; none without a project.
+    pub symbols: Option<BTreeSet<String>>,
+    /// The key of the symbol to open in the symbol editor, taken by the application.
+    pub edit_symbol: Option<String>,
+    /// The views of the front view file read last ([`EditorState::offer_views`]).
+    pub views: Option<OfferedViews>,
 }
 
 impl EditorState {
+    /// Offers the views of `model`, which is assigned to the part `number`, on its Graphics tab.
+    pub fn offer_views(&mut self, number: &str, model: &Model) {
+        if let Model::Front2d(read) = model {
+            self.views = (read.views.len() > 1).then(|| OfferedViews { part: number.to_string(), views: read.views.clone(), chosen: 0 });
+        }
+    }
+
     /// The tab to draw in `ui`, off for a part only looked at.
     fn tab_in(&self, ui: &mut egui::Ui) -> PartTab {
         if self.read_only {
@@ -139,16 +175,16 @@ impl EditorState {
 
 impl Default for EditorState {
     fn default() -> Self {
-        EditorState { tab: PartTab::General, model_scale: 25.4, point: None, front_view: None, read_only: false }
+        EditorState { tab: PartTab::General, model_scale: 25.4, point: None, front_view: None, read_only: false, variant_view: None, symbols: None, edit_symbol: None, views: None }
     }
 }
 
-fn choice_row(ui: &mut egui::Ui, id: (&str, &str), label: &str, value: &mut Option<String>, options: &[String]) {
+fn choice_row(ui: &mut egui::Ui, id: (&str, &str), label: &str, value: &mut Option<String>, options: &[String], shown: impl Fn(&str) -> String) {
     ui.label(label);
-    egui::ComboBox::from_id_salt(id).selected_text(value.as_deref().unwrap_or(tr("(all)"))).width(180.0).show_ui(ui, |ui| {
+    egui::ComboBox::from_id_salt(id).selected_text(value.as_deref().map_or(tr("(all)").to_string(), &shown)).width(180.0).show_ui(ui, |ui| {
         ui.selectable_value(value, None, tr("(all)"));
         for o in options {
-            ui.selectable_value(value, Some(o.clone()), o);
+            ui.selectable_value(value, Some(o.clone()), shown(o));
         }
     });
     ui.end_row();
@@ -185,20 +221,21 @@ fn filter_controls(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFil
     });
     egui::CollapsingHeader::new(tr("Filter criteria")).id_salt((id, "criteria")).show(ui, |ui| {
         egui::Grid::new((id, "filter")).num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
-            choice_row(ui, (id, "manufacturer"), tr("Manufacturer"), &mut f.manufacturer, &distinct_values(parts.iter().copied(), |p| &p.manufacturer));
-            choice_row(ui, (id, "supplier"), tr("Supplier"), &mut f.supplier, &distinct_values(parts.iter().copied(), |p| &p.supplier));
+            choice_row(ui, (id, "manufacturer"), tr("Manufacturer"), &mut f.manufacturer, &distinct_values(parts.iter().copied(), |p| &p.manufacturer), str::to_string);
+            choice_row(ui, (id, "supplier"), tr("Supplier"), &mut f.supplier, &distinct_values(parts.iter().copied(), |p| &p.supplier), str::to_string);
             ui.label(tr("Top group"));
-            let title = f.top_group.map_or(tr("(all)"), |t| t.title());
+            let title = f.top_group.map_or(tr("(all)"), |t| tr(t.title()));
             egui::ComboBox::from_id_salt((id, "top")).selected_text(title).width(180.0).show_ui(ui, |ui| {
                 ui.selectable_value(&mut f.top_group, None, tr("(all)"));
                 for t in TopGroup::ALL {
-                    ui.selectable_value(&mut f.top_group, Some(t), t.title());
+                    ui.selectable_value(&mut f.top_group, Some(t), tr(t.title()));
                 }
             });
             ui.end_row();
             let top = f.top_group;
-            let groups = distinct_values(parts.iter().copied().filter(|p| top.is_none_or(|t| t == p.top_group)), |p| &p.group);
-            choice_row(ui, (id, "group"), tr("Product group"), &mut f.group, &groups);
+            let mut groups = distinct_values(parts.iter().copied().filter(|p| top.is_none_or(|t| t == p.top_group)), |p| &p.group);
+            groups.sort_by_cached_key(|g| group_text(g));
+            choice_row(ui, (id, "group"), tr("Product group"), &mut f.group, &groups, group_text);
             ui.label(tr("Wall mounting"));
             ui.checkbox(&mut f.wall_mount, tr("Only parts for direct wall mounting"));
             ui.end_row();
@@ -232,7 +269,7 @@ pub fn part_groups<'a>(parts: &[&'a Part], filter: &PartFilter, order: &Category
     for p in parts.iter().copied().filter(|p| filter.matches(p)) {
         // Sorted as shown: product groups in the user's language.
         let raw_group = or(&p.group, no_group);
-        let group = crate::portal::group_text(&raw_group);
+        let group = group_text(&raw_group);
         let (first, raw_first, sub) = match filter.grouping {
             Grouping::ProductGroup => ((p.top_group as usize, tr(p.top_group.title()).to_string()), p.top_group.title(), p.subgroup.as_str()),
             Grouping::Manufacturer => ((0, or(&p.manufacturer, no_manufacturer)), p.manufacturer.as_str(), ""),
@@ -240,7 +277,7 @@ pub fn part_groups<'a>(parts: &[&'a Part], filter: &PartFilter, order: &Category
         };
         let first = (order.rank(&[raw_first, &first.1]), first.0, first.1);
         let group_key = (order.rank(&[&raw_group, &group]), group);
-        let sub_key = (if sub.is_empty() { 0 } else { order.rank(&[sub, &crate::portal::group_text(sub)]) }, sub);
+        let sub_key = (if sub.is_empty() { 0 } else { order.rank(&[sub, &group_text(sub)]) }, sub);
         tree.entry(first).or_default().entry(group_key).or_default().entry(sub_key).or_default().push(p);
     }
     tree.into_iter()
@@ -300,7 +337,7 @@ pub fn part_tree_checked(
                         if on { checked.insert(p.number.clone()); } else { checked.remove(&p.number); }
                     }
                 }
-                let r = drag_row(ui, drag, &p.number, |ui| ui.selectable_label(is_sel, if p.is_accessory_list() { &p.description } else { &p.number })).on_hover_text(&p.description);
+                let r = drag_row(ui, drag, &p.number, |ui| ui.selectable_label(is_sel, if p.is_accessory_list() { &p.description } else { &p.number })).on_hover_text(&p.description).opens(&format!("parts_{id}"), &p.number, is_sel);
                 if let Some((severity, messages)) = marks.get(&p.number) {
                     let (icon, color) = match severity {
                         Severity::Error => (Icon::Error, crate::style::error()),
@@ -342,7 +379,7 @@ pub fn part_tree_checked(
                             if sub.is_empty() {
                                 leaf(ui, list);
                             } else {
-                                egui::CollapsingHeader::new(crate::portal::group_text(sub))
+                                egui::CollapsingHeader::new(group_text(sub))
                                     .id_salt((id, grouping, top, group.as_str(), *sub))
                                     .open(open)
                                     .show(ui, |ui| leaf(ui, list));
@@ -780,14 +817,14 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                 ui.end_row();
                 ui.label(tr("Product group"));
                 ui.horizontal(|ui| {
-                    ui.add(crate::ui_kit::text_field(ui, &mut part.group, 200.0));
+                    group_field(ui, "group_text", &mut part.group, productgroups::known_groups());
                     let own: Vec<&'static str> = PRODUCT_GROUPS.iter().map(|(g, _)| *g).collect();
                     group_choice(ui, "grp", &mut part.group, &own, productgroups::GROUPS);
                 });
                 ui.end_row();
                 ui.label(tr("Product subgroup"));
                 ui.horizontal(|ui| {
-                    ui.add(crate::ui_kit::text_field(ui, &mut part.subgroup, 200.0));
+                    group_field(ui, "subgroup_text", &mut part.subgroup, productgroups::known_subgroups(&part.group));
                     let own = PRODUCT_GROUPS.iter().find(|(g, _)| *g == part.group).map(|(_, s)| *s).unwrap_or(&[]);
                     group_choice(ui, "sub", &mut part.subgroup, own, productgroups::SUBGROUPS);
                 });
@@ -848,6 +885,10 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
             crate::links::link(ui, tr("Open datasheet"), &part.datasheet);
             ui.add_space(6.0);
             links_editor(ui, "plinks", &mut part.links);
+            if !part.discrepancies.is_empty() {
+                ui.add_space(8.0);
+                discrepancies_list(ui, &part.discrepancies);
+            }
         }
         PartTab::Technical => {
             egui::Grid::new("pt").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
@@ -889,8 +930,9 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
             ui.weak(tr("Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks."));
             ui.add_space(4.0);
             let mut remove = None;
-            egui::Grid::new("pf").num_columns(4).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
+            egui::Grid::new("pf").num_columns(5).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
                 ui.label(RichText::new(tr("Function")).strong());
+                ui.label(RichText::new(tr("Terminal")).strong()).on_hover_text(tr("Designation of the terminal, which the numbering of the strip can give"));
                 ui.label(RichText::new(tr("Connection designations")).strong());
                 ui.label(RichText::new(tr("Description")).strong());
                 ui.label("");
@@ -901,6 +943,8 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                             ui.selectable_value(&mut f.kind, k, tr(k.title()));
                         }
                     });
+                    let terminal = f.kind == FnKind::Terminal;
+                    ui.add_enabled(terminal, crate::ui_kit::text_field(ui, &mut f.designation, 60.0).font(egui::TextStyle::Monospace));
                     ui.add(crate::ui_kit::text_field(ui, &mut f.pins, 140.0).font(egui::TextStyle::Monospace));
                     ui.add(crate::ui_kit::text_field(ui, &mut f.description, 160.0));
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
@@ -1038,10 +1082,33 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
             }
         }
         PartTab::Connections => connections_tab(ui, part, &mut state.point, state.front_view.as_ref()),
-        PartTab::Graphics => request = graphics_tab(ui, part, &mut state.model_scale, state.front_view.as_ref()),
+        PartTab::Graphics => request = graphics_tab(ui, part, state),
         PartTab::Portal => portal_tab(ui, part, all_numbers),
     });
     request
+}
+
+/// What is typed in a [`group_field`] while it has the focus.
+#[derive(Clone)]
+struct GroupTyping {
+    text: String,
+    /// The value the text stands for; another one (set beside the field) ends the typing.
+    stored: String,
+    /// The value before the typing: two names may be shown as the same text.
+    before: String,
+}
+
+/// The text field of a product group or subgroup: shows the stored English name in the user's
+/// language, stores a typed name of `known` in English and any other text as typed.
+fn group_field(ui: &mut egui::Ui, id: &str, value: &mut String, known: impl Iterator<Item = &'static str>) {
+    let id = ui.make_persistent_id(id);
+    let typing = ui.data(|d| d.get_temp::<GroupTyping>(id)).filter(|t| t.stored == *value && ui.memory(|m| m.has_focus(id)));
+    let mut typing = typing.unwrap_or_else(|| GroupTyping { text: group_text(value), stored: value.clone(), before: value.clone() });
+    if ui.add(crate::ui_kit::text_field(ui, &mut typing.text, 200.0).id(id)).changed() {
+        *value = if typing.text == group_text(&typing.before) { typing.before.clone() } else { stored_group(&typing.text, known) };
+        typing.stored = value.clone();
+    }
+    ui.data_mut(|d| d.insert_temp(id, typing));
 }
 
 /// Menu next to a group field: OpenECraft's suggestions, then the EPLAN product
@@ -1317,7 +1384,7 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
     if own {
         let mut remove = None;
         egui::ScrollArea::horizontal().id_salt("pcp_h").auto_shrink([false, true]).show(ui, |ui| {
-            egui::Grid::new("pcp").num_columns(14).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
+            egui::Grid::new("pcp").num_columns(16).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
                 ui.label("");
                 for h in [tr("Designation"), "X", "Y", "Z", tr("Wire leaves")] {
                     ui.label(RichText::new(h).strong());
@@ -1328,6 +1395,8 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
                 ui.label(RichText::new(tr("Max. mm²")).strong()).on_hover_text(tr("Largest conductor the clamp takes (0: not known)"));
                 ui.label(RichText::new(tr("Wires")).strong()).on_hover_text(tr("Most wires the clamp takes (0: not known)"));
                 ui.label(RichText::new(tr("Opening")).strong()).on_hover_text(tr("How deep the opening for the conductor is from the connection point: a longer ferrule looks out of it (0: not known, taken as 8 mm)"));
+                ui.label(RichText::new(tr("Stripping length")).strong()).on_hover_text(tr("How far a conductor is stripped for the clamp (0: not known)"));
+                ui.label(RichText::new(tr("Tightening torque")).strong()).on_hover_text(tr("Least and greatest tightening torque of the screw of the clamp (0: not known)"));
                 ui.label("");
                 ui.end_row();
                 for (i, c) in part.connection_points.iter_mut().enumerate() {
@@ -1349,7 +1418,14 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
                     ui.add(egui::DragValue::new(&mut c.min_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
                     ui.add(egui::DragValue::new(&mut c.max_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
                     ui.add(egui::DragValue::new(&mut c.max_wires).range(0..=99).clamp_existing_to_range(false));
-                    ui.add(egui::DragValue::new(&mut c.depth).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false).max_decimals(1).suffix(" mm"));
+                    for length in [&mut c.depth, &mut c.strip] {
+                        ui.add(egui::DragValue::new(length).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false).max_decimals(1).suffix(" mm"));
+                    }
+                    ui.horizontal(|ui| {
+                        for torque in [&mut c.min_torque, &mut c.max_torque] {
+                            ui.add(egui::DragValue::new(torque).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2).suffix(" Nm"));
+                        }
+                    });
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
@@ -1409,9 +1485,76 @@ fn connection_preview(ui: &mut egui::Ui, part: &Part, front: Option<&Model2d>, p
     Some([round(q.x, w), round(q.y, h)])
 }
 
-/// 2D front view and 3D model of a part.
-fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, model_scale: &mut f32, front_view: Option<&FrontView>) -> Option<ModelKind> {
+/// Product picture of a part.
+fn picture_section(ui: &mut egui::Ui, part: &mut Part) -> Option<ModelKind> {
     let mut request = None;
+    ui.label(RichText::new(tr("Product picture")).strong());
+    ui.horizontal(|ui| {
+        part_picture(ui, part, 140.0);
+        ui.vertical(|ui| {
+            if ui.button(tr("Import PNG / JPG…")).clicked() {
+                request = Some(ModelKind::Picture);
+            }
+            if !part.picture.is_empty() && icons::text_button(ui, Icon::Delete, tr("Remove")).clicked() {
+                part.picture.clear();
+            }
+        });
+    });
+    request
+}
+
+/// View and turn of the 2D front view a part has of its own, and its size against the mounting data.
+fn front_view_controls(ui: &mut egui::Ui, part: &mut Part, offered: Option<&mut OfferedViews>) {
+    let Some(m) = &mut part.model_2d else { return };
+    ui.horizontal_wrapped(|ui| {
+        if let Some(offered) = offered.filter(|o| o.part == part.number) {
+            let before = offered.chosen;
+            ui.label(tr("View of the drawing:"));
+            egui::ComboBox::from_id_salt("front_view_of_drawing").selected_text(offered.views[before].0.title()).show_ui(ui, |ui| {
+                for (i, (name, _)) in offered.views.iter().enumerate() {
+                    ui.selectable_value(&mut offered.chosen, i, name.title());
+                }
+            });
+            if offered.chosen != before {
+                *m = offered.views[offered.chosen].1.clone();
+            }
+        }
+        if ui.button(tr("Rotate 90°")).on_hover_text(tr("Turns the front view clockwise")).clicked() {
+            m.make_mut().rotate90();
+        }
+    });
+    let differs = |a: f32, b: f32| (a - b).abs() > 0.5;
+    if !differs(m.width, part.width) && !differs(m.height, part.height) {
+        return;
+    }
+    ui.colored_label(
+        Color32::from_rgb(220, 140, 0),
+        tr_fmt!(
+            "The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.",
+            format!("{:.1}", m.width),
+            format!("{:.1}", m.height),
+            format!("{:.1}", part.width),
+            format!("{:.1}", part.height)
+        ),
+    );
+    ui.horizontal_wrapped(|ui| {
+        // A drawing in another unit would be repeated along the part, as that of one terminal is along a strip.
+        if part.width > 0.0 && m.width > 0.0 && differs(m.width, part.width) && ui.button(tr("Scale to the width of the part")).on_hover_text(tr("e.g. for a drawing in inch that names no unit")).clicked() {
+            let factor = part.width / m.width;
+            m.make_mut().scale(factor);
+        }
+        if ui.button(tr("Use drawing size as mounting data")).clicked() {
+            part.width = (m.width * 10.0).round() / 10.0;
+            part.height = (m.height * 10.0).round() / 10.0;
+        }
+    });
+}
+
+/// 2D front view and 3D model of a part.
+fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState) -> Option<ModelKind> {
+    let (model_scale, front_view) = (&mut state.model_scale, state.front_view.as_ref());
+    let mut request = picture_section(ui, part);
+    ui.separator();
     ui.weak(tr("The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth)."));
     ui.add_space(4.0);
     ui.label(RichText::new(tr("2D front view")).strong());
@@ -1424,7 +1567,7 @@ fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, model_scale: &mut f32, front
                 (None, Some(m)) => ui.label(tr_fmt!("{} × {} mm, {} elements, from the EPLAN macro of the part", format!("{:.1}", m.width), format!("{:.1}", m.height), m.prims.len())),
                 (None, None) => ui.weak(tr("none – a plain rectangle is drawn")),
             };
-            if ui.button(tr("Import SVG…")).clicked() {
+            if ui.button(tr("Import SVG / DXF…")).clicked() {
                 request = Some(ModelKind::Front2d);
             }
             if part.model_2d.is_some() && icons::text_button(ui, Icon::Delete, tr("Remove")).clicked() {
@@ -1432,6 +1575,7 @@ fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, model_scale: &mut f32, front
             }
         });
     });
+    front_view_controls(ui, part, state.views.as_mut());
     ui.separator();
     ui.label(RichText::new(tr("3D model")).strong());
     ui.horizontal(|ui| {
@@ -1539,6 +1683,7 @@ fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, model_scale: &mut f32, front
             part.native_macro = None;
         }
     });
+    symbol_variants(ui, part, state);
     if openecraft_parts::is_enclosure_body(part) {
         ui.separator();
         ui.label(RichText::new(tr("Mounting plate")).strong());
@@ -1556,19 +1701,88 @@ fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, model_scale: &mut f32, front
     request
 }
 
+/// The symbol variants an EPLAN import put on the part: which one is placed, and those not wanted.
+fn symbol_variants(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState) {
+    if part.eplan_variants.is_empty() {
+        return;
+    }
+    ui.separator();
+    ui.label(RichText::new(tr("Symbol variants")).strong()).on_hover_text(tr("The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again."));
+    let (mut default, mut remove) = (None, None);
+    for (i, (v, entry)) in eplan_variants::list(part).into_iter().zip(&part.eplan_variants).enumerate() {
+        ui.push_id(("symbol_variant", i), |ui| {
+            ui.horizontal(|ui| {
+                if v.function_type.is_some() {
+                    let drawing = state.variant_view.as_ref().and_then(|view| view(&part.number, entry));
+                    model_2d_preview(ui, drawing.as_deref(), VARIANT_SIZE.into());
+                }
+                ui.vertical(|ui| {
+                    if let Some(kind) = v.function_type {
+                        let title = v.plc_channel.map_or_else(|| v.name.to_string(), |channel| format!("{} · {channel}", v.name));
+                        ui.label(title).on_hover_text(v.description);
+                        ui.label(RichText::new(v.key.as_ref()).monospace().weak());
+                        ui.horizontal(|ui| {
+                            ui.weak(tr_fmt!("Function type {}", kind));
+                            if v.default {
+                                ui.strong(tr("Default"));
+                            }
+                        });
+                    } else {
+                        ui.weak(v.error.unwrap_or(&v.key));
+                    }
+                    if !v.warnings.is_empty() {
+                        ui.weak(v.warnings.join(", "));
+                    }
+                    ui.horizontal(|ui| {
+                        if v.placeable && ui.add_enabled(!v.default, egui::Button::new(tr("Set as default"))).on_hover_text(tr("Makes it the main function, which is placed when no variant is chosen")).clicked() {
+                            default = Some(v.key.to_string());
+                        }
+                        if let Some(symbols) = state.symbols.as_ref().filter(|_| v.placeable) {
+                            let edit = ui.add_enabled(symbols.contains(v.key.as_ref()), egui::Button::new(tr("Edit symbol")));
+                            let edit = edit.on_hover_text(tr("Opens it in the symbol editor; a change shows on every placement in the project"));
+                            if edit.on_disabled_hover_text(tr("The project does not have this symbol yet: place the variant first")).clicked() {
+                                state.edit_symbol = Some(v.key.to_string());
+                            }
+                        }
+                        if icons::text_button(ui, Icon::Delete, tr("Remove")).on_hover_text(tr("Symbols already placed stay as they are; another import of the part does not bring the variant back")).clicked() {
+                            remove = Some(v.key.to_string());
+                        }
+                    });
+                    if !v.unresolved.is_empty() {
+                        egui::CollapsingHeader::new(tr_fmt!("Unresolved placements ({})", v.unresolved.len())).id_salt("unresolved").show(ui, |ui| {
+                            for r in v.unresolved {
+                                let text = |key: &str| r[key].as_str().unwrap_or_default();
+                                let designations: Vec<&str> = r["designations"].as_array().into_iter().flatten().filter_map(|d| d.as_str()).collect();
+                                ui.label(format!("{}  {}  {}  {}", text("master"), text("object"), text("plug"), designations.join("; "))).on_hover_text(text("reason"));
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    }
+    if let Some(key) = default {
+        part.set_default_eplan_variant(&key);
+    }
+    if let Some(key) = remove {
+        part.remove_eplan_variant(&key);
+    }
+}
+
 /// Parses a model file and assigns it to the part. Returns a status message.
 pub fn apply_model(part: &mut Part, kind: ModelKind, name: &str, bytes: &[u8]) -> Result<String, String> {
     Ok(assign_model(part, name, read_model(kind, name, bytes)?))
 }
 
 /// A model read from a file: a 2D front view, a 3D model, that of a mounting plate,
-/// a light distribution or a macro.
+/// a light distribution, a macro or a product picture ([`Part::picture`]).
 pub enum Model {
-    Front2d(Model2d),
+    Front2d(DxfViews),
     Mesh3d(Mesh3d, Missing),
     MountingPlate(Mesh3d, Missing),
     Photometry(Photometry),
     Macro(serde_json::Value),
+    Picture(String),
 }
 
 /// The one window macro of a macro file, without the macros of the parts it brings.
@@ -1600,11 +1814,16 @@ fn parse_macro(bytes: &[u8]) -> Result<serde_json::Value, String> {
 /// can take long: the editor does it on another thread).
 pub fn read_model(kind: ModelKind, name: &str, bytes: &[u8]) -> Result<Model, String> {
     match kind {
-        ModelKind::Front2d => Ok(Model::Front2d(parse_svg(&String::from_utf8_lossy(bytes))?)),
+        ModelKind::Front2d if name.to_ascii_lowercase().ends_with(".dxf") => dxf_views::read(&openecraft_edz::decode_text(bytes)).map(Model::Front2d),
+        ModelKind::Front2d => {
+            let view = parse_svg(&String::from_utf8_lossy(bytes))?;
+            Ok(Model::Front2d(DxfViews { views: vec![(ViewName::Drawing, view.into())], skipped: Vec::new() }))
+        }
         ModelKind::Mesh3d => parse_model_3d(short_name(name), bytes).map(|(mesh, missing)| Model::Mesh3d(mesh, missing)),
         ModelKind::MountingPlate => parse_model_3d(short_name(name), bytes).map(|(mesh, missing)| Model::MountingPlate(mesh, missing)),
         ModelKind::Photometry => Ok(Model::Photometry(parse_photometry(short_name(name), bytes)?)),
         ModelKind::Macro => parse_macro(bytes).map(Model::Macro),
+        ModelKind::Picture => openecraft_edz::picture::thumbnail(bytes).map(Model::Picture).ok_or_else(|| tr_fmt!("{} is not a PNG or JPEG image", short_name(name))),
     }
 }
 
@@ -1631,10 +1850,11 @@ pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
         _ => None,
     };
     let msg = match model {
-        Model::Front2d(m) => {
-            let msg = tr_fmt!("{}: 2D front view with {} elements assigned to {}", file, m.prims.len(), number);
-            part.model_2d = Some(m.into());
-            msg
+        Model::Front2d(read) => {
+            let front = read.views.into_iter().next().map(|(_, m)| m);
+            let msg = tr_fmt!("{}: 2D front view with {} elements assigned to {}", file, front.as_ref().map_or(0, |m| m.prims.len()), number);
+            part.model_2d = front;
+            if read.skipped.is_empty() { msg } else { tr_fmt!("{} – not imported: {}", msg, read.skipped.join(", ")) }
         }
         Model::Mesh3d(m, _) => {
             let s = m.size();
@@ -1664,6 +1884,10 @@ pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
             let msg = tr_fmt!("{}: macro {} assigned to {}", file, m["name"].as_str().unwrap_or_default(), number);
             part.native_macro = Some(m.into());
             msg
+        }
+        Model::Picture(picture) => {
+            part.picture = picture;
+            tr_fmt!("{}: product picture assigned to {}", file, number)
         }
     };
     match left_out {
@@ -2098,6 +2322,48 @@ pub fn links_list(ui: &mut egui::Ui, links: &[PartLink]) {
     }
 }
 
+/// Conflicting source claims of a part, read only: the field, why its value is kept,
+/// and what each source says.
+pub fn discrepancies_list(ui: &mut egui::Ui, discrepancies: &[Discrepancy]) {
+    if discrepancies.is_empty() {
+        return;
+    }
+    ui.strong(tr("Source discrepancies"));
+    for d in discrepancies {
+        ui.add_space(4.0);
+        ui.label(RichText::new(d.field.trim()).monospace().weak());
+        if !d.reason.trim().is_empty() {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(RichText::new(tr("Reason")).weak());
+                ui.add(egui::Label::new(d.reason.trim()).wrap());
+            });
+        }
+        if !d.sources.is_empty() {
+            ui.label(RichText::new(tr("Sources")).weak());
+            for s in &d.sources {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(s.value.trim());
+                    if !s.source.trim().is_empty() {
+                        ui.label(RichText::new(s.source.trim()).weak());
+                    }
+                    let url = s.url.trim();
+                    if openecraft_parts::is_http_url(url) {
+                        ui.hyperlink_to(url, url).on_hover_text(url);
+                    } else if !url.is_empty() {
+                        ui.label(RichText::new(url).weak());
+                    }
+                    if let Some(archive) = s.archive().filter(|u| openecraft_parts::is_http_url(u)) {
+                        ui.hyperlink_to(tr("Archived copy"), archive).on_hover_text(archive);
+                    }
+                    if !s.retrieved.trim().is_empty() {
+                        ui.label(RichText::new(s.retrieved.trim()).weak());
+                    }
+                });
+            }
+        }
+    }
+}
+
 /// Read only summary of a part, top down whatever the layout of `ui` (in a row, its
 /// texts would not wrap and widen the window).
 pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
@@ -2110,7 +2376,7 @@ pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
                 (tr("Manufacturer"), p.manufacturer.clone()),
                 (tr("Type number"), p.type_number.clone()),
                 (tr("Order number"), p.order_number.clone()),
-                (tr("Product group"), format!("{} / {}", crate::portal::group_text(&p.group), crate::portal::group_text(&p.subgroup))),
+                (tr("Product group"), format!("{} / {}", group_text(&p.group), group_text(&p.subgroup))),
                 (tr("Voltage / current"), format!("{} {}", p.voltage, p.current)),
                 (tr("Price"), if p.price > 0.0 { format!("{} {} / {} {}", openecraft_i18n::decimal(p.price.into(), 2), p.currency, p.price_unit, quantity_unit(&p.quantity_unit)) } else { String::new() }),
                 (tr("Further prices"), p.prices.iter().filter(|(_, l)| l.price > 0.0).map(|(c, l)| format!("{} {c} / {}", openecraft_i18n::decimal(l.price.into(), 2), l.price_unit)).collect::<Vec<_>>().join(", ")),
@@ -2143,6 +2409,10 @@ pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
             ui.add_space(4.0);
             ui.strong(tr("Links"));
             links_list(ui, &links);
+        }
+        if !p.discrepancies.is_empty() {
+            ui.add_space(4.0);
+            discrepancies_list(ui, &p.discrepancies);
         }
     });
 }

@@ -4,6 +4,7 @@
 //! ([`StripsPane::update`]), so an idle frame evaluates no row.
 
 use super::navigator::free_entry;
+use openecraft_ui::row_menu::{self, Offered};
 use super::plc_pane::{by_tag, kept_device, PlacesOut};
 use super::pane_views::{self, PaneViews};
 use super::plug_sides_ui::SidesList;
@@ -115,6 +116,7 @@ impl StripsPane {
                             kept_device(ui, sections, tag);
                             let shut = why_kept(sections, |l| l.symbols(tag));
                             for t in terminals {
+                                let menu = row_menu::begin(ui, ("terminal", tag, &t.label, t.place));
                                 if t.spare {
                                     let (stored, symbol) = t.stored.unwrap_or((0, "term"));
                                     let kept = shut.or_else(|| why_kept(sections, ReadOnly::unplaced).filter(|_| stored != 0));
@@ -123,19 +125,15 @@ impl StripsPane {
                                     if entry.as_ref().is_some_and(|r| r.clicked()) {
                                         places.place = Some(payload);
                                     }
-                                    if let Some(entry) = entry.filter(|_| stored != 0) {
-                                        entry.context_menu(|ui| {
-                                            if ui.button(tr("Delete terminal")).clicked() {
-                                                places.delete = Some(stored);
-                                                ui.close();
-                                            }
-                                        });
+                                    if stored != 0 && entry.is_some_and(|r| r.chosen(tr("Delete terminal"))) {
+                                        places.delete = Some(stored);
                                     }
                                 } else if t.place.is_none() {
                                     ui.weak(t.title());
-                                } else if ui.selectable_label(false, t.title()).clicked() {
+                                } else if ui.selectable_label(false, t.title()).offered(tr("Show")).clicked() {
                                     places.jump = t.place;
                                 }
+                                menu.end(ui);
                             }
                         });
                         header.header_response.context_menu(|ui| {
@@ -174,14 +172,16 @@ impl StripsPane {
                             kept_device(ui, sections, plug);
                             let shut = why_kept(sections, |l| l.symbols(plug));
                             for p in pins {
+                                let menu = row_menu::begin(ui, ("pin", plug, &p.label, p.place));
                                 if p.place.is_none() {
                                     let payload = PlacePayload { symbol: p.symbol, tag: plug.clone(), label: p.label.clone(), pins: Vec::new(), stored: 0 };
                                     if free_entry(ui, ("plug_free", plug, &p.label), payload.clone(), p.title(), shut).is_some_and(|r| r.clicked()) {
                                         places.place = Some(payload);
                                     }
-                                } else if ui.selectable_label(false, p.title()).clicked() {
+                                } else if ui.selectable_label(false, p.title()).offered(tr("Show")).clicked() {
                                     places.jump = p.place;
                                 }
+                                menu.end(ui);
                             }
                         });
                     }

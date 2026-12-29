@@ -222,6 +222,22 @@ fn set_cross_references_is_a_typed_field_op() {
 }
 
 #[test]
+fn list_cross_references_names_the_devices_of_the_panel_layout() {
+    let (p, _) = setup();
+    let prj = openecraft_core::sample::demo_project();
+    let on = step(&p, &prj, "set_cross_references", json!({ "panel_legend": true }), true, &[]);
+    assert!(on.xref.panel_mains && !on.xref.panel_places);
+    let page = &prj.pages.iter().find(|p| matches!(p.kind, PageKind::Mounting(_))).unwrap().name;
+    let rows = |prj: &Project| p.run(p.command("list_cross_references").unwrap(), &mut prj.clone(), json!({ "page": page }).as_object().unwrap()).unwrap();
+    assert_eq!(rows(&prj), json!([]));
+    let rows = rows(&on);
+    let row = rows.as_array().unwrap().iter().find(|r| r["tag"].as_str().unwrap().ends_with("-K1")).unwrap();
+    let main = row["references"][0]["id"].as_u64().unwrap();
+    let on = prj.pages.iter().find(|p| p.symbols.iter().any(|s| s.id == main)).unwrap();
+    assert_eq!((row["references"][0]["page"].as_str(), row["references"].as_array().unwrap().len()), (Some(on.name.as_str()), 1), "{row}");
+}
+
+#[test]
 fn a_failing_section_command_changes_nothing() {
     let (p, prj) = setup();
     let mut work = prj.clone();
@@ -604,4 +620,17 @@ fn list_cross_references_names_the_other_lines_of_a_cable() {
     let rows = p.run(p.command("list_cross_references").unwrap(), &mut prj, json!({ "id": 9001 }).as_object().unwrap()).unwrap();
     assert_eq!(rows.as_array().unwrap().len(), 1);
     assert_eq!((rows[0]["tag"].as_str(), rows[0]["references"][0]["id"].as_u64()), (Some("-W77"), Some(9002)));
+}
+
+#[test]
+fn a_page_gets_the_next_free_number_by_its_id() {
+    use crate::builtin::step_testing::refused;
+    let (p, mut prj) = setup();
+    prj.pages[2].name = prj.pages[1].name.clone();
+    let id = prj.pages[2].id;
+    let after = step(&p, &prj, "renumber_page", json!({ "id": id }), true, &[id]);
+    assert!(after.pages.iter().enumerate().all(|(i, pg)| i == 2 || pg.name != after.pages[2].name), "{}", after.pages[2].name);
+    assert!(refused(&p, &prj, "renumber_page", json!({ "id": 999_999 })).contains("999999"));
+    prj.pages[2].locked = true;
+    refused(&p, &prj, "renumber_page", json!({ "id": id }));
 }

@@ -1,4 +1,5 @@
 use openecraft_i18n::tr;
+use super::after_files::Need;
 use super::App;
 use crate::io::Purpose;
 use openecraft_core::properties::Library;
@@ -21,10 +22,11 @@ impl App {
 
     pub(super) fn import_property_library(&mut self, ctx: &egui::Context, text: &str) {
         match Library::from_json(text) {
-            Ok(lib) => match properties_step(&mut self.session, &self.plugins, &mut self.properties_ui, Step::Import(Box::new(lib))) {
-                Ok(notice) => notice.into_iter().for_each(|n| self.notify(ctx, n)),
-                Err(e) => self.notify_error(ctx, e),
-            },
+            // The project's newer revisions are found in the history of its folder.
+            Ok(lib) => self.after_files(ctx, Need::Import, move |app, ctx| match properties_step(&mut app.session, &app.plugins, &mut app.properties_ui, Step::Import(Box::new(lib))) {
+                Ok(notice) => notice.into_iter().for_each(|n| app.notify(ctx, n)),
+                Err(e) => app.notify_error(ctx, e),
+            }),
             Err(e) => self.notify_error(ctx, e),
         }
     }

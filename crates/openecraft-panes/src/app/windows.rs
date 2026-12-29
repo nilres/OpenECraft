@@ -3,6 +3,7 @@
 //! keyboard shortcuts.
 
 use super::*;
+use openecraft_ui::row_menu::{self, Offered};
 use super::report_page_ui::ReportAction;
 use openecraft_core::parts::PartsDb;
 use crate::parts_ui::{PartsAction, PartsUi};
@@ -147,6 +148,82 @@ pub fn property_list(ui: &mut egui::Ui, props: &mut std::collections::BTreeMap<S
     actions
 }
 
+/// The rows of the structure identifiers of a page (a grid of three columns): the aspects the pages of the project use
+/// and those `current` has, each typed or picked from the identifiers of the structure management.
+pub fn structure_fields(ui: &mut egui::Ui, current: &Dt, dt: &mut Dt, page_aspects: &[Aspect], structure_entries: &[openecraft_core::model::structure::StructureSegment]) {
+    for a in Aspect::ALL.into_iter().filter(|a| page_aspects.contains(a) || !current.get(*a).is_empty()) {
+        ui.label(format!("{}  {}", a.title(), a.prefix()));
+        let hint = match a {
+            Aspect::Assignment => tr("e.g. PRD, UTIL"),
+            Aspect::Function => tr("e.g. A1, PUMP.2"),
+            Aspect::Installation => tr("e.g. HALL1, PLANT2"),
+            Aspect::Location => tr("e.g. CAB1, FIELD"),
+            Aspect::Other => tr("e.g. S1, OPT2"),
+            Aspect::Product => tr("e.g. U1, U1-A2"),
+        };
+        // A grid gives a field only the width its column had: the size is given.
+        let size = [140.0, ui.spacing().interact_size.y];
+        ui.add_sized(size, egui::TextEdit::singleline(dt.get_mut(a)).hint_text(hint));
+        let defined: Vec<_> = structure_entries.iter().filter(|e| e.aspect == a).collect();
+        ui.add_enabled_ui(!defined.is_empty(), |ui| {
+            let r = icons::button(ui, Icon::ChevronDown, tr("Identifiers of the structure management"));
+            egui::Popup::menu(&r).show(|ui| {
+                for e in defined {
+                    if ui.button(format!("{}  {}", a.format(&e.identifier), e.description)).clicked() {
+                        *dt.get_mut(a) = e.identifier.clone();
+                        ui.close();
+                    }
+                }
+            });
+        });
+        ui.end_row();
+    }
+}
+
+/// The choice of a page type: `more` adds the entries that differ (documents, installation plans).
+pub fn page_kind_choice(ui: &mut egui::Ui, prj: &Project, reports: &[(ReportId, String)], kind: &mut PageKind, more: impl FnOnce(&mut egui::Ui, &mut PageKind)) {
+    egui::ComboBox::from_id_salt("pgkind").selected_text(kind.label()).show_ui(ui, |ui| {
+        for k in [PageKind::Schematic, PageKind::Overview, PageKind::Graphic, PageKind::Cover] {
+            ui.selectable_value(kind, k, k.label());
+        }
+        for (k, title) in reports {
+            ui.selectable_value(kind, PageKind::Report(*k), tr_fmt!("Report: {}", title));
+        }
+        for e in &prj.layout.enclosures {
+            ui.selectable_value(kind, PageKind::Mounting(e.id), tr_fmt!("Mounting layout {}", e.name));
+        }
+        for e in &prj.layout.enclosures {
+            ui.selectable_value(kind, PageKind::Drilling(e.id), tr_fmt!("Drilling pattern {}", e.name));
+        }
+        for e in &prj.layout.enclosures {
+            ui.selectable_value(kind, PageKind::Model(e.id), tr_fmt!("Model view {}", e.name));
+        }
+        more(ui, kind);
+    });
+}
+
+/// The choice of a title block, empty: the project's.
+pub fn title_block_choice(ui: &mut egui::Ui, prj: &Project, names: &[String], title_block: &mut String) {
+    let shown = if title_block.is_empty() { tr("(project default)").to_string() } else { title_block.clone() };
+    egui::ComboBox::from_id_salt("pgtb").selected_text(shown).show_ui(ui, |ui| {
+        ui.selectable_value(title_block, String::new(), tr("(project default)"));
+        for n in names {
+            ui.selectable_value(title_block, n.clone(), openecraft_canvas::with_standard(prj, "title_block", n, n.clone()));
+        }
+    });
+}
+
+/// The choice of a plot frame, empty: the project's.
+pub fn frame_choice(ui: &mut egui::Ui, prj: &Project, names: &[String], frame: &mut String) {
+    let shown = if frame.is_empty() { tr("(project default)").to_string() } else { openecraft_core::frame::display_name(frame) };
+    egui::ComboBox::from_id_salt("pgframe").selected_text(shown).show_ui(ui, |ui| {
+        ui.selectable_value(frame, String::new(), tr("(project default)"));
+        for n in names {
+            ui.selectable_value(frame, n.clone(), openecraft_canvas::with_standard(prj, "plot_frame", n, openecraft_core::frame::display_name(n)));
+        }
+    });
+}
+
 /// The structure section of the page properties: the identifiers per aspect, checked
 /// before they can be applied. Returns the structure to apply.
 pub fn page_structure_ui(ui: &mut egui::Ui, pg: &Page, pi: usize, page_aspects: &[Aspect], structure_entries: &[openecraft_core::model::structure::StructureSegment]) -> Option<(Dt, bool)> {
@@ -156,31 +233,7 @@ pub fn page_structure_ui(ui: &mut egui::Ui, pg: &Page, pi: usize, page_aspects: 
     let (mut dt, mut move_devices): (Dt, bool) = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| (Dt::of_page(pg), true));
     let current = Dt::of_page(pg);
     egui::Grid::new("pgstruct").num_columns(3).show(ui, |ui| {
-        for a in Aspect::ALL.into_iter().filter(|a| page_aspects.contains(a) || !current.get(*a).is_empty()) {
-            ui.label(format!("{}  {}", a.title(), a.prefix()));
-            let hint = match a {
-                Aspect::Assignment => tr("e.g. PRD, UTIL"),
-                Aspect::Function => tr("e.g. A1, PUMP.2"),
-                Aspect::Installation => tr("e.g. HALL1, PLANT2"),
-                Aspect::Location => tr("e.g. CAB1, FIELD"),
-                Aspect::Other => tr("e.g. S1, OPT2"),
-                Aspect::Product => tr("e.g. U1, U1-A2"),
-            };
-            ui.add(egui::TextEdit::singleline(dt.get_mut(a)).hint_text(hint).desired_width(140.0));
-            let defined: Vec<_> = structure_entries.iter().filter(|e| e.aspect == a).collect();
-            ui.add_enabled_ui(!defined.is_empty(), |ui| {
-                let r = icons::button(ui, Icon::ChevronDown, tr("Identifiers of the structure management"));
-                egui::Popup::menu(&r).show(|ui| {
-                    for e in defined {
-                        if ui.button(format!("{}  {}", a.format(&e.identifier), e.description)).clicked() {
-                            *dt.get_mut(a) = e.identifier.clone();
-                            ui.close();
-                        }
-                    }
-                });
-            });
-            ui.end_row();
-        }
+        structure_fields(ui, &current, &mut dt, page_aspects, structure_entries);
     });
     ui.checkbox(&mut move_devices, tr("Move the devices of this page into the new structure"))
         .on_hover_text(tr("Renames the devices (all their functions, also on other pages)"));
@@ -559,6 +612,14 @@ pub fn assign_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, 
     })
 }
 
+/// Gives the terminals `ids` of `strip` (none: the whole strip) the part `number` chosen in the part selection, or
+/// without one that of the strip again, as the step `set_terminal_part` of the command line. Gives a message when
+/// others take the part too.
+pub fn set_terminal_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, strip: &str, ids: Option<&[u64]>, number: Option<&str>) -> Result<Option<String>, String> {
+    let others = super::edit_step(session, "set_terminal_part", |prj| openecraft_core::panel::set_terminal_part(prj, db, strip, ids, number))?;
+    Ok((!others.is_empty()).then(|| tr_fmt!("It is the part of the strip now: these terminals without a part of their own take it too: {}", others.join(", "))))
+}
+
 /// Puts the part `number` chosen in the part selection in place of the part `old` of the device `tag`, as the step
 /// `replace_part` of the command line.
 pub fn replace_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, tag: &str, old: &str, number: &str) -> Result<(), String> {
@@ -578,7 +639,16 @@ pub fn open_info(session: &mut Session, after: ProjectInfo) -> Result<(), String
     fits(session)?;
     // Made from the project's own field: the op fits.
     let op = TypedOp::set_field(FieldValue::info(session.prj.info.clone()), FieldValue::info(after));
-    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+    apply_open(session, op)
+}
+
+/// Applies `op` to the edit that stays open. A number that is not finite is refused here: at its commit it would take back
+/// the whole edit.
+fn apply_open(session: &mut Session, op: TypedOp) -> Result<(), String> {
+    match openecraft_core::engine::brings_not_finite(&session.prj, std::slice::from_ref(&op)) {
+        Some(why) => Err(why),
+        None => session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string()),
+    }
 }
 
 /// The grid connection as the fields leave it `after` (site, reserve), as an edit that stays open like [`open_info`].
@@ -588,7 +658,7 @@ pub fn open_grid(session: &mut Session, after: Grid) -> Result<(), String> {
     }
     fits(session)?;
     let op = TypedOp::set_field(FieldValue::grid(session.prj.grid.clone()), FieldValue::grid(after));
-    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+    apply_open(session, op)
 }
 
 /// A click or a choice of the project properties, run by [`project_step`] as one undo step named by its command.
@@ -957,13 +1027,17 @@ pub fn reports_pane(session: &mut Session, plugins: &openecraft_api::Plugins, fi
             let reports = report_list(session, filter);
             egui::ScrollArea::vertical().id_salt("report_list").auto_shrink([false, false]).show(ui, |ui| {
                 for (k, title) in &reports {
-                    ui.selectable_value(shown, *k, title);
+                    let here = *shown == *k;
+                    if ui.selectable_label(here, title).opens("report", k, here).clicked() {
+                        *shown = *k;
+                    }
                 }
             });
         });
     });
     egui::CentralPanel::default().frame(egui::Frame::NONE.inner_margin(egui::Margin { left: 6, ..Default::default() })).show(ui, |ui| {
         let kind = *shown;
+        let menu = row_menu::actions(ui, "report");
         openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 openecraft_ui::ui_kit::card_header(ui, &report_title(session, plugins, kind));
@@ -989,6 +1063,7 @@ pub fn reports_pane(session: &mut Session, plugins: &openecraft_api::Plugins, fi
                 }
             });
         });
+        menu.end_actions(ui.ctx());
         let Some(table) = session.report(kind) else {
             if session.report_pending(kind) {
                 ui.spinner();
@@ -1011,6 +1086,7 @@ pub fn reports_pane(session: &mut Session, plugins: &openecraft_api::Plugins, fi
                     // `integration::bom` leaves out the rows without a part: count the lines it keeps.
                     let mut line = 0;
                     for (row, target) in table.rows.iter().zip(&table.targets) {
+                        let menu = row_menu::begin(ui, (target, row));
                         let index = (is_bom && row.len() > 7 && !row[3].is_empty()).then(|| {
                             line += 1;
                             line - 1
@@ -1023,7 +1099,7 @@ pub fn reports_pane(session: &mut Session, plugins: &openecraft_api::Plugins, fi
                                     out.probe_row = index;
                                 }
                             } else if i == 0 && target.is_some() {
-                                if ui.link(cell).clicked() {
+                                if ui.link(cell).offered(tr("Show")).clicked() {
                                     out.jump = *target;
                                 }
                             } else {
@@ -1031,6 +1107,7 @@ pub fn reports_pane(session: &mut Session, plugins: &openecraft_api::Plugins, fi
                             }
                         }
                         ui.end_row();
+                        menu.end(ui);
                     }
                 });
                 if table.rows.is_empty() {
@@ -1114,29 +1191,13 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
                     ui.end_row();
                     ui.label(tr("Page type"));
                     let mut kind = pg.kind;
-                    egui::ComboBox::from_id_salt("pgkind").selected_text(kind.label()).show_ui(ui, |ui| {
-                        ui.selectable_value(&mut kind, PageKind::Schematic, PageKind::Schematic.label());
-                        ui.selectable_value(&mut kind, PageKind::Overview, PageKind::Overview.label());
-                        ui.selectable_value(&mut kind, PageKind::Graphic, PageKind::Graphic.label());
-                        ui.selectable_value(&mut kind, PageKind::Document, PageKind::Document.label());
-                        ui.selectable_value(&mut kind, PageKind::Cover, PageKind::Cover.label());
-                        for (k, title) in &reports {
-                            ui.selectable_value(&mut kind, PageKind::Report(*k), tr_fmt!("Report: {}", title));
-                        }
-                        for e in &prj.layout.enclosures {
-                            ui.selectable_value(&mut kind, PageKind::Mounting(e.id), tr_fmt!("Mounting layout {}", e.name));
-                        }
-                        for e in &prj.layout.enclosures {
-                            ui.selectable_value(&mut kind, PageKind::Drilling(e.id), tr_fmt!("Drilling pattern {}", e.name));
-                        }
-                        for e in &prj.layout.enclosures {
-                            ui.selectable_value(&mut kind, PageKind::Model(e.id), tr_fmt!("Model view {}", e.name));
-                        }
+                    page_kind_choice(ui, prj, &reports, &mut kind, |ui, kind| {
+                        ui.selectable_value(kind, PageKind::Document, PageKind::Document.label());
                         // One entry; the level is chosen below with the other options of the plan.
                         if let Some(&(first, _)) = levels.first() {
                             let plan = matches!(kind, PageKind::InstallationPlan(_));
                             if ui.selectable_label(plan, PageKind::InstallationPlan(first).label()).clicked() && !plan {
-                                kind = PageKind::InstallationPlan(first);
+                                *kind = PageKind::InstallationPlan(first);
                             }
                         }
                     });
@@ -1146,26 +1207,14 @@ pub fn page_properties_pane(session: &mut Session, ref_folder: Option<&std::path
                     ui.end_row();
                     ui.label(tr("Title block"));
                     let mut title_block = pg.title_block.clone();
-                    let shown = if title_block.is_empty() { tr("(project default)").to_string() } else { title_block.clone() };
-                    egui::ComboBox::from_id_salt("pgtb").selected_text(shown).show_ui(ui, |ui| {
-                        ui.selectable_value(&mut title_block, String::new(), tr("(project default)"));
-                        for n in &tb_names {
-                            ui.selectable_value(&mut title_block, n.clone(), openecraft_canvas::with_standard(prj, "title_block", n, n.clone()));
-                        }
-                    });
+                    title_block_choice(ui, prj, &tb_names, &mut title_block);
                     if title_block != pg.title_block {
                         steps.push(PageStep::TitleBlock(title_block));
                     }
                     ui.end_row();
                     ui.label(tr("Plot frame"));
                     let mut frame = pg.frame.clone();
-                    let shown = if frame.is_empty() { tr("(project default)").to_string() } else { openecraft_core::frame::display_name(&frame) };
-                    egui::ComboBox::from_id_salt("pgframe").selected_text(shown).show_ui(ui, |ui| {
-                        ui.selectable_value(&mut frame, String::new(), tr("(project default)"));
-                        for n in &frame_names {
-                            ui.selectable_value(&mut frame, n.clone(), openecraft_canvas::with_standard(prj, "plot_frame", n, openecraft_core::frame::display_name(n)));
-                        }
-                    });
+                    frame_choice(ui, prj, &frame_names, &mut frame);
                     if frame != pg.frame {
                         steps.push(PageStep::Frame(frame));
                     }

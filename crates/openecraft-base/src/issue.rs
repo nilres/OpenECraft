@@ -6,6 +6,8 @@
 //! texts (plugins, generated texts) are kept as they are.
 
 use openecraft_i18n::{tr, tr_args};
+/// Writes the arguments of a [`Fix`].
+pub use serde_json::{json, Value};
 use std::fmt::Display;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]

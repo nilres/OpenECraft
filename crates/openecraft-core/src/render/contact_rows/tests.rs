@@ -325,3 +325,54 @@ fn a_cross_and_a_table_are_at_least_as_large_as_set() {
         assert!((small.width() - fitted.width()).abs() < 0.01 && (small.height() - fitted.height()).abs() < 0.01, "{form:?}: {small:?}");
     }
 }
+
+#[test]
+fn a_contact_is_drawn_with_the_contact_image_variant_of_its_symbol() {
+    use crate::symlib::{variants, UserPin, UserSymbol};
+    let line = |a: P, b: P| Prim::Line { a, b, dashed: false.into(), color: None, width: 0.0 };
+    let pin = |y: f32| UserPin { pos: p(0.0, y), ..Default::default() };
+    // Without the contacts of the part: the two placed are the rows.
+    let placed_alone = |upright: bool| {
+        let mut prj = contactor(|o| o.upright = upright);
+        prj.devices.clear();
+        prj
+    };
+    let of = |change: &dyn Fn(&mut UserSymbol), upright: bool| {
+        let mut prj = placed_alone(upright);
+        // A contact with its blade 4 mm to the left, 20 mm long.
+        let mut u = UserSymbol { key: "user:contact".into(), func: Func::Aux(ContactKind::No), prims: vec![line(p(0.0, -10.0), p(-4.0, 10.0))], pins: vec![pin(-10.0), pin(10.0)], ..Default::default() };
+        change(&mut u);
+        prj.symbols.push(u);
+        prj.pages[0].symbols[1].sym = "user:contact@2".into();
+        prj
+    };
+    let first = |prj: &Project| (drawn(prj).lines[0], image(prj).row_at(0));
+    let near = |a: P, b: P| assert!(a.dist(b) < 0.01, "{a:?} {b:?}");
+
+    // Without the variant it is the contact every normally open one is, with other letters too.
+    let plain = drawn(&of(&|_| {}, false));
+    assert_eq!(plain.lines, drawn(&placed_alone(false)).lines);
+    assert_eq!(drawn(&of(&|u| drop(variants::make(u, None, None, 1, false).unwrap()), false)).lines, plain.lines);
+
+    // With it the drawing lies there, between its connection points, as large as the row allows.
+    let with = |u: &mut UserSymbol| drop(variants::make(u, Some("image"), None, 1, false).unwrap());
+    let ((a, b), c) = first(&of(&with, false));
+    let f = (a.x - c.x) / 10.0;
+    assert!((0.28..=0.3).contains(&f), "20 mm and the width of the line on 6 mm: {f}");
+    near(a, c + p(10.0 * f, 0.0));
+    near(b, c + p(-10.0 * f, -4.0 * f));
+    let ((a, b), c) = first(&of(&with, true));
+    near(a, c + p(0.0, 10.0 * f));
+    near(b, c + p(4.0 * f, -10.0 * f));
+    // The designations, the reference and the other contacts stay.
+    let shown = drawn(&of(&with, false));
+    assert_eq!(shown.words(), plain.words());
+    assert!(shown.lines.ends_with(&plain.lines[plain.lines.len() - 4..]));
+
+    // One with nothing drawn is a box, never another contact.
+    let empty = |u: &mut UserSymbol| {
+        with(u);
+        u.prims.retain(|prim| variants::split(&crate::symlib::inputs::condition(prim)).1 != Some(variants::CONTACT_IMAGE));
+    };
+    assert_eq!(drawn(&of(&empty, false)).lines.len(), plain.lines.len() - 3);
+}

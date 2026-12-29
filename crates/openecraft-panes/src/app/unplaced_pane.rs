@@ -6,6 +6,7 @@
 //! ([`UnplacedPane::update`]), so an idle frame evaluates no row.
 
 use super::plc_pane::{by_tag, PlacesOut};
+use openecraft_ui::row_menu::{self, Offered};
 use super::pane_views::{self, PaneViews};
 use super::remote_ui::kept;
 use super::*;
@@ -148,19 +149,16 @@ impl UnplacedPane {
                                             ui.weak(format!("🔒 {}", u.title)).on_hover_text(why);
                                             continue;
                                         }
+                                        let menu = row_menu::begin(ui, ("unplaced row", &u.tag, &u.title, u.id));
                                         let payload = payload(u);
-                                        let r = drag_source(ui, ui.make_persistent_id(("unplaced", &u.tag, &u.title, u.id)), payload.clone(), |ui| ui.link(&u.title).on_hover_text(tr("Click, or drag it into the page")));
+                                        let r = drag_source(ui, ui.make_persistent_id(("unplaced", &u.tag, &u.title, u.id)), payload.clone(), |ui| ui.link(&u.title).on_hover_text(tr("Click, or drag it into the page"))).offered(tr("Place"));
                                         if r.clicked() {
                                             out.place = Some(payload);
                                         }
-                                        if u.id != 0 {
-                                            r.context_menu(|ui| {
-                                                if ui.button(tr("Delete function")).on_hover_text(tr("Deletes the function with its data; the device stays")).clicked() {
-                                                    out.delete = Some(u.id);
-                                                    ui.close();
-                                                }
-                                            });
+                                        if u.id != 0 && r.chosen(tr("Delete function")) {
+                                            out.delete = Some(u.id);
                                         }
+                                        menu.end(ui);
                                     }
                                 });
                             }

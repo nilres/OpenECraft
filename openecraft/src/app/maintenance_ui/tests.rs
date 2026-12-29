@@ -3,9 +3,9 @@ use openecraft_core::store::ProjectStore as _;
 
 #[test]
 fn the_window_removes_only_the_kinds_ticked() {
-    let opts = Opts { parts: true, structure: false, translations: true, schemes: false, unknown: false };
+    let opts = Opts { parts: true, structure: false, translations: true, schemes: false, unknown: false, planning: true, within: Dt::filter("=A1").unwrap() };
     let args = compress_args(&opts);
-    assert_eq!(args, json!({ "dry_run": false, "parts": true, "structure": false, "translations": true, "schemes": false, "unknown": false }));
+    assert_eq!(args, json!({ "dry_run": false, "parts": true, "structure": false, "translations": true, "schemes": false, "unknown": false, "planning": true, "within": "=A1" }));
     // Every key is a parameter of the command.
     let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
     let params: Vec<String> = plugins.command("compress_project").unwrap().params.iter().map(|p| p.name.to_string()).collect();
@@ -75,4 +75,35 @@ fn the_project_folder_is_reorganised_beside_the_window_and_the_undo_steps_stay()
     assert_ne!(stored.info.name, "Renamed", "one undo takes back the edit before");
     drop(app);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_filter_by_structure_limits_what_the_window_lists_and_removes() {
+    use openecraft_core::structure::Aspect;
+    let mut prj = openecraft_core::model::Project::default();
+    prj.structures.define(Aspect::Function, "A1.OLD", "");
+    prj.structures.define(Aspect::Function, "B1", "");
+    prj.languages.dictionary.insert("Old text".into(), Default::default());
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.closed = false;
+    app.session = crate::session::Session::new(prj, None);
+    app.open_maintenance();
+    let enter = |app: &mut App, text: &str| {
+        let m = app.maintenance.as_mut().unwrap();
+        m.within = text.into();
+        m.set_within(&app.session.prj);
+        ctx.run_ui(egui::RawInput::default(), |ui| app.maintenance_window(ui.ctx())).textures_delta.clear();
+        let m = app.maintenance.as_ref().unwrap();
+        (m.plan.remove.structure.clone(), m.plan.remove.translations.len(), m.refused.is_some())
+    };
+    assert_eq!(enter(&mut app, "").1, 1);
+    // No structure: nothing is listed, and nothing can be removed by mistake.
+    assert_eq!(enter(&mut app, "A1"), (Vec::new(), 0, true));
+    assert_eq!(enter(&mut app, "=A1"), (vec!["=A1.OLD".to_string()], 0, false));
+    let args = compress_args(&app.maintenance.as_ref().unwrap().opts);
+    super::super::plugins_ui::run_named(&mut app.session, &app.plugins, "compress_project", args).unwrap();
+    assert!(app.session.prj.languages.dictionary.contains_key("Old text"));
+    let defined = |id: &str| openecraft_core::structure::overview(&app.session.prj).iter().any(|u| u.id == id && u.defined);
+    assert_eq!((defined("A1.OLD"), defined("B1")), (false, true));
 }
