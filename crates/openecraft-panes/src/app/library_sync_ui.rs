@@ -79,6 +79,9 @@ pub struct SyncDialog {
     unasked: bool,
     /// The user was told that it waits: it is shown even with nothing left to take.
     promised: bool,
+    /// The project changed after the folder was read, although the plan was made again since: others may have changed the
+    /// folder too, so that nothing is taken before it is read again.
+    old: bool,
 }
 
 impl SyncDialog {
@@ -103,7 +106,7 @@ impl SyncDialog {
         let mut plan = library_sync::plan(&ours, &theirs);
         library_sync::ask_for_used(&session.prj, &ours, &theirs, &mut plan, &standards::moved);
         let chosen = plan.rows.iter().filter(|r| r.case.takeable()).map(|r| (r.name(), proposed(r))).collect();
-        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), update_placements: true, shown: None, unasked: false, promised: false };
+        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), update_placements: true, shown: None, unasked: false, promised: false, old: false };
         let first = dialog.rows().find(|r| r.case == Case::SourceNewer).map(Row::name);
         dialog.show(first.as_deref());
         dialog
@@ -116,14 +119,15 @@ impl SyncDialog {
     }
 
     /// [`SyncDialog::replan`] for a dialog the user may have worked in: what the user chose stays, for the rows that are as
-    /// they were. The others start as the plan proposes them now.
+    /// they were. The others start as the plan proposes them now. One that was stale stays so ([`SyncDialog::is_stale`]): its
+    /// folder was not read again.
     fn replan_kept(self, session: &mut Session) -> Result<SyncDialog, String> {
         let row = |r: &Row| (r.name(), r.project_hash.clone(), r.source_hash.clone(), r.uncertain.is_some());
         let own = self.plan.rows.iter().filter(|r| r.case.takeable() && self.is_chosen(r) != proposed(r));
         let own: Vec<_> = own.map(|r| (row(r), self.is_chosen(r))).collect();
-        let (update_placements, promised) = (self.update_placements, self.promised);
+        let (update_placements, promised, old) = (self.update_placements, self.promised, self.is_stale(session));
         let mut next = self.replan(session)?;
-        (next.update_placements, next.promised) = (update_placements, promised);
+        (next.update_placements, next.promised, next.old) = (update_placements, promised, old);
         let now: BTreeSet<_> = next.plan.rows.iter().map(row).collect();
         for (r, take) in own.iter().filter(|(r, _)| now.contains(r)) {
             next.choose(&r.0, *take);
@@ -204,9 +208,9 @@ impl SyncDialog {
         Ok(taken)
     }
 
-    /// Whether the project changed since the plan was made: [`SyncDialog::apply`] takes nothing then.
+    /// Whether the project changed since the folder was read: [`SyncDialog::apply`] takes nothing then.
     pub fn is_stale(&self, session: &Session) -> bool {
-        writes(session) != self.made || folder_of(session) != self.folder
+        self.old || writes(session) != self.made || folder_of(session) != self.folder
     }
 
     /// The plan made again from the folder read again, keeping the choices of the rows that are as they were.
@@ -433,15 +437,17 @@ impl LibrarySyncUi {
         Some(sent)
     }
 
-    /// The folder of the dialog was read again, as its plan was stale: shows the new one and says so.
-    pub fn show_again(&mut self, source: Result<Source, String>, session: &mut Session) {
+    /// The folder of the dialog was read again, as its plan was stale: shows the new one, and says so when the user had
+    /// `clicked` Synchronize. When it could not be read the dialog stays stale.
+    pub fn show_again(&mut self, source: Result<Source, String>, clicked: bool, session: &mut Session) {
         let Some(dialog) = &mut self.dialog else { return };
         let made = source.and_then(|source| dialog.plan_again(source, session));
-        self.error = Some(made.err().unwrap_or_else(|| super::stale_list().to_string()));
+        self.error = made.err().or_else(|| clicked.then(|| super::stale_list().to_string()));
     }
 
     /// Closes the dialog and shows the next one that waits, made again for the project as it is now with the choices the
-    /// user made in it; one with nothing left to take is passed over, unless the user was told that it comes.
+    /// user made in it; one with nothing left to take is passed over, unless the user was told that it comes. When the project
+    /// changed while it waited it is stale: the editor has its folder read again at once.
     pub fn next(&mut self, session: &mut Session) {
         (self.dialog, self.error, self.send) = (None, None, None);
         while let Some(dialog) = self.waiting.pop_front() {

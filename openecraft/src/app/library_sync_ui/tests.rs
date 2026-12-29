@@ -605,3 +605,87 @@ fn a_master_not_trusted_is_asked_for_and_not_read() {
     assert_eq!((started(&held), app.library_reads.list.len(), app.library_masters.asking.len()), (0, 0, 2));
     end(app, &dir);
 }
+
+/// The project changed while a dialog waited: its folder is read again as it is shown, so that what was withdrawn there
+/// meanwhile does not come. Nothing is taken from the read before, also when the new one is given up or fails.
+#[test]
+fn a_dialog_that_waited_is_read_again_when_the_project_changed() {
+    let (mut app, ctx, dir, held) = app("waited");
+    opened(&mut app, &ctx, &held);
+    for given_up in [false, true] {
+        change_master(&dir, GENERAL, if given_up { "X 4" } else { "X 3" });
+        for standard in [ACME, GENERAL] {
+            app.start_library_sync(&ctx, standard, false);
+            frames(&mut app, &ctx);
+            answer(&held);
+            frames(&mut app, &ctx);
+        }
+        assert_eq!((shown(&app), app.library_sync.waiting.len()), (Some(ACME), 1));
+        change_master(&dir, GENERAL, "X");
+        edit_copy(&mut app.session, "edit_library", |p| {
+            p.symbols.push(UserSymbol { key: format!("user:own-{given_up}"), name: "Own".into(), ..Default::default() });
+            Ok(())
+        })
+        .unwrap();
+        app.close_library_sync(&ctx);
+        frames(&mut app, &ctx);
+        assert_eq!((shown(&app), takes_x(&app), started(&held)), (Some(GENERAL), Some(true), 1), "{given_up}");
+        assert!(app.library_reads.list.iter().all(|r| r.what == What::Waited) && app.library_sync.error.is_none());
+        if given_up {
+            app.library_reads.drop_reads(|_| true);
+            app.take_library_sync(&ctx);
+            frames(&mut app, &ctx);
+            answer(&held);
+            frames(&mut app, &ctx);
+            assert_eq!((symbol(&app.session.prj), started(&held)), ("X", 1), "read again for the click");
+            std::fs::rename(dir.join(GENERAL), dir.join("away")).unwrap();
+            answer(&held);
+            frames(&mut app, &ctx);
+            std::fs::rename(dir.join("away"), dir.join(GENERAL)).unwrap();
+            assert!(app.library_sync.error.as_deref().is_some_and(|e| e != openecraft_panes::app::stale_list()));
+            app.take_library_sync(&ctx);
+            frames(&mut app, &ctx);
+            assert_eq!((symbol(&app.session.prj), started(&held)), ("X", 1), "and again after the one that failed");
+        }
+        answer(&held);
+        frames(&mut app, &ctx);
+        let told = given_up.then(openecraft_panes::app::stale_list);
+        assert_eq!((shown(&app), takes_x(&app), app.library_sync.error.as_deref()), (Some(GENERAL), None, told), "only a click is told");
+        app.close_library_sync(&ctx);
+        frames(&mut app, &ctx);
+        assert!(shown(&app).is_none() && symbol(&app.session.prj) == "X");
+    }
+    end(app, &dir);
+}
+
+/// A dialog of another project that only waits, with none open, keeps none back, and nothing says so.
+#[test]
+fn a_dialog_that_only_waits_keeps_none_of_another_project_back() {
+    let (mut app, ctx, dir, held) = app("only-waits");
+    edit_copy(&mut app.session, "set_library_follow", |p| {
+        p.standards.followed.clear();
+        Ok(())
+    })
+    .unwrap();
+    frames(&mut app, &ctx);
+    answer(&held);
+    frames(&mut app, &ctx);
+    assert_eq!((shown(&app), app.library_sync.waiting.len(), started(&held)), (None, 1, 1), "General's master is still read");
+    let mut second = Project::new_with_id();
+    second.standards.masters.insert(GENERAL.into(), dir.join(ACME).display().to_string());
+    app.open_project_window(second, None);
+    let window = *app.projects.ids().last().unwrap();
+    app.bring_to_front(window);
+    frames(&mut app, &ctx);
+    app.start_library_sync(&ctx, GENERAL, false);
+    app.library_sync_of(MAIN);
+    app.messages.clear();
+    // The read as the window opened, which nobody wants any more, and the one asked for.
+    for _ in 0..2 {
+        answer(&held);
+        frames(&mut app, &ctx);
+    }
+    assert_eq!((app.library_sync.project, shown(&app), app.library_syncs[&MAIN].waiting.len()), (window, Some(GENERAL), 1));
+    assert!(app.messages.is_empty(), "{:?}", app.messages.iter().map(|m| &m.text).collect::<Vec<_>>());
+    end(app, &dir);
+}

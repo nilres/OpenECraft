@@ -55,8 +55,10 @@ enum What {
     Master,
     /// A folder the user picked, for the dialog.
     Folder,
-    /// The folder of the dialog shown, whose plan is stale.
+    /// The folder of the dialog shown, whose plan is stale: the user clicked Synchronize.
     Again,
+    /// The same for a dialog that came back from waiting: nobody clicked.
+    Waited,
     /// The folder of the dialog shown, for what can be sent back.
     Send,
 }
@@ -301,14 +303,14 @@ impl App {
                 let read = source.and_then(|source| SyncDialog::of(source, &mut self.session));
                 self.show_library_sync(ctx, &standard, read);
             }
-            What::Send | What::Again => {
+            What::Send | What::Again | What::Waited => {
                 // Those of another project may be shown by now: they stay.
                 let of_project = if self.library_sync.project == self.current { Some(&mut self.library_sync) } else { self.library_syncs.get_mut(&self.current) };
                 // The dialog it was asked in may be closed, or be another one.
                 let asked_in = of_project.filter(|ui| ui.dialog.as_ref().is_some_and(|d| d.standard() == standard && d.source.display().to_string() == folder));
                 match asked_in {
                     Some(ui) if what == What::Send => ui.open_send_to(source, &mut self.session),
-                    Some(ui) => ui.show_again(source, &mut self.session),
+                    Some(ui) => ui.show_again(source, what == What::Again, &mut self.session),
                     None => {}
                 }
             }
@@ -361,11 +363,17 @@ impl App {
         });
     }
 
-    /// The dialog of the next standard that waits, if any.
+    /// The dialog of the next standard that waits, if any. When the project changed while it waited its folder is read again
+    /// at once, unless one is already read for it.
     fn next_library_sync(&mut self, ctx: &egui::Context) {
         self.library_sync.next(&mut self.session);
         if let Some(e) = self.library_sync.error.take() {
             self.notify_warning(ctx, e);
+        }
+        let Some(dialog) = &self.library_sync.dialog else { return };
+        let is_read = self.library_reads.list.iter().any(|r| r.project == self.current && r.standard == dialog.standard());
+        if dialog.is_stale(&self.session) && !is_read {
+            self.read_dialog_folder(ctx, What::Waited);
         }
     }
 
@@ -401,7 +409,8 @@ impl App {
             Ok(dialog) => dialog,
             Err(e) => return self.notify_error(ctx, e),
         };
-        if !self.library_sync_asks() {
+        // What only waits is not shown: it does not keep this one back.
+        if self.library_sync.dialog.is_none() && self.library_masters.asking.is_empty() {
             self.library_sync_of(self.current);
         }
         let source = dialog.source.display().to_string();

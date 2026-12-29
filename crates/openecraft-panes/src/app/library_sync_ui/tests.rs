@@ -470,12 +470,20 @@ fn the_dialogs_of_two_standards_come_one_after_the_other() {
     assert_eq!((ui.dialog.as_ref().unwrap().standard(), ui.waiting.len()), ("acme", 1));
     assert_eq!(ui.dialog.as_ref().unwrap().rows().map(Row::name).collect::<Vec<_>>(), ["acme:title_block:Client"]);
     assert_eq!(ui.dialog.as_mut().unwrap().apply(&mut o), Ok(1));
-    // The next is made again for the project with the take: it is not stale. What was chosen in it stays.
+    // The next is made again for the project with the take, but its folder was read before: it stays stale until that is
+    // read again. What was chosen in it stays.
     ui.waiting[0].choose("iec:title_block:Client", false);
     ui.next(&mut o);
     let next = ui.dialog.as_mut().unwrap();
-    assert_eq!((next.standard(), next.taken()), ("iec", 0));
+    assert_eq!((next.standard(), next.taken(), next.is_stale(&o)), ("iec", 0, true));
     next.choose("iec:title_block:Client", true);
+    let before = Project::clone(&o.prj);
+    ui.show_again(Err("gone".into()), false, &mut o);
+    assert!(ui.error.as_deref() == Some("gone") && ui.dialog.as_ref().unwrap().is_stale(&o));
+    ui.show_again(Source::read(fs(), &dir.join("iec"), "iec"), false, &mut o);
+    assert_eq!((ui.error.as_deref(), &*o.prj), (None, &before));
+    let next = ui.dialog.as_mut().unwrap();
+    assert_eq!((next.taken(), next.is_stale(&o)), (1, false));
     assert_eq!(next.apply(&mut o), Ok(1));
     ui.next(&mut o);
     assert!(ui.dialog.is_none() && ui.error.is_none());
