@@ -12,6 +12,8 @@ use crate::netlist::{PinRef, pin_designation, Netlist};
 use crate::parts::FnKind;
 use crate::symbols::Func;
 
+pub mod own_parts;
+
 /// A terminal of a strip as placed in the schematic.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Terminal {
@@ -1041,17 +1043,33 @@ pub fn terminal_part<'a>(prj: &'a Project, strip: &str, pe: bool) -> Option<std:
     (k < parts.len()).then(|| parts.swap_remove(k))
 }
 
+/// The part of its own of terminal symbol `s`: the one its function names among those of the strip
+/// (`function.part_number`). None for a terminal that takes the part of the strip ([`terminal_part`]).
+fn own_part<'a>(prj: &'a Project, s: &SymbolInst) -> Option<std::borrow::Cow<'a, Part>> {
+    let number = prj.function_of(s).values.contains_key(own_parts::PART_NUMBER).then(|| s.selected_part_number(prj)).flatten()?;
+    part_by_number(prj, number)
+}
+
+/// The part of terminal symbol `s`: its own, else that of its strip; the part of its area is not looked at ([`part_of`]).
+fn part_of_terminal<'a>(prj: &'a Project, s: &SymbolInst) -> Option<std::borrow::Cow<'a, Part>> {
+    own_part(prj, s).or_else(|| terminal_part(prj, &s.tag, is_pe_symbol(&s.sym)))
+}
+
 fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
     crate::parts::find_part(prj, None, number)
 }
 
-/// The part of terminal `s`: that of its area, else the one it names itself, else the strip's ([`terminal_part`]).
+/// The part of terminal `s`: that of its area, else the one it names itself, else the strip's ([`terminal_part`]). A
+/// terminal on an upper level has the part of the block it stands on.
 pub fn part_of<'a>(prj: &'a Project, s: &SymbolInst, pe: bool) -> Option<std::borrow::Cow<'a, Part>> {
     if let Some(number) = areas::part_of(prj, s) {
         return part_by_number(prj, &number);
     }
-    let own = prj.function_of(s).values.contains_key("function.part_number").then(|| s.selected_part_number(prj)).flatten();
-    own.and_then(|n| part_by_number(prj, n)).or_else(|| terminal_part(prj, &s.tag, pe))
+    let function = prj.function_of(s);
+    match function.own_level().and_then(|_| crate::model::terminal_blocks::base(prj, function)) {
+        Some(base) => part_of_terminal(prj, base),
+        None => own_part(prj, function).or_else(|| terminal_part(prj, &s.tag, pe)),
+    }
 }
 
 /// The choices of the property `terminal.type`, which a part can name as `Terminal type`.
@@ -1296,8 +1314,13 @@ pub fn strip_length(prj: &Project, strip: &str) -> f32 {
 /// strip; else it starts a block of its own without a terminal on level 1
 /// ([`Element::bottom_free`]).
 fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
-    let element = |kind, pe, number:Option<&str>| {
-        let part = number.and_then(|n|part_by_number(prj,n)).or_else(||terminal_part(prj, strip, pe));
+    terminal_blocks(prj, strip).0
+}
+
+/// [`terminal_elements`] and the symbol ids of the terminals at the bottom of the first of them; the
+/// spare terminals after those have none.
+fn terminal_blocks(prj: &Project, strip: &str) -> (Vec<Element>, Vec<u64>) {
+    let element = |kind, part: Option<std::borrow::Cow<'_, Part>>| {
         let width = part.as_ref().and_then(|p| p.size()).map(|s| s[0]).unwrap_or(TERMINAL_WIDTH);
         Element { kind, part: part.map(|p| p.number.clone()).unwrap_or_default(), width, levels: Vec::new(), bottom_free: false, area: None, further: false }
     };
@@ -1310,18 +1333,17 @@ fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
     let mut max = 0u32;
     for (t, _) in list.iter().zip(&on).filter(|(_, b)| b.is_none()) {
         let symbol = symbol_of(prj, t);
-        let pe = is_pe_symbol(&symbol.sym);
         max = max.max(t.label.parse().unwrap_or(0));
-        let number = symbol.values.contains_key("function.part_number").then(|| symbol.selected_part_number(prj)).flatten();
+        let part = part_of_terminal(prj, symbol);
         bases.push(t.id);
         if t.level > 1 {
-            let mut block = element(ElementKind::Terminal(t.label.clone()), pe, number);
+            let mut block = element(ElementKind::Terminal(t.label.clone()), part);
             block.levels.push((t.level, t.key.clone()));
             block.bottom_free = true;
             out.push(block);
             continue;
         }
-        out.push(element(ElementKind::Terminal(t.key.clone()), pe, number));
+        out.push(element(ElementKind::Terminal(t.key.clone()), part));
     }
     for (t, b) in list.iter().zip(&on) {
         let Some(b) = *b else { continue };
@@ -1330,7 +1352,7 @@ fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
             Some(i) => out[i].levels.push((t.level, t.key.clone())),
             // Blocks that name each other in a circle: each stands alone.
             None => {
-                let mut block = element(ElementKind::Terminal(t.label.clone()), false, None);
+                let mut block = element(ElementKind::Terminal(t.label.clone()), terminal_part(prj, strip, false));
                 block.levels.push((t.level, t.key.clone()));
                 block.bottom_free = true;
                 bases.push(t.id);
@@ -1349,9 +1371,9 @@ fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
     }
     let spares = prj.strips.get(strip).map(|d| d.spares).unwrap_or(0);
     for i in 1..=spares {
-        out.push(element(ElementKind::Spare((max + i).to_string()), false,None));
+        out.push(element(ElementKind::Spare((max + i).to_string()), terminal_part(prj, strip, false)));
     }
-    out
+    (out, bases)
 }
 
 /// Gives the blocks `out`, whose lowest terminals are `bases`, the parts of their areas. A part of several terminals is
@@ -1907,6 +1929,12 @@ fn undrawn_panel_terminals(prj: &Project, tag: &str, number: &str, layout: &[Ele
         .len()
 }
 
+/// How many terminals of strip `tag` with the blocks `layout` have the part `number`, without those that have it from
+/// their area.
+fn uses(prj: &Project, tag: &str, number: &str, layout: &[Element]) -> usize {
+    layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)) && e.area.is_none() && e.part == number).count() + undrawn_panel_terminals(prj, tag, number, layout)
+}
+
 /// The parts a device is made of and how many of each, as the bill of materials counts
 /// them: a terminal strip (`strip`, see [`is_strip`]) its terminal parts as often as its
 /// layout uses them, its end brackets, end plates and jumpers (busbars in metres), other
@@ -1937,7 +1965,7 @@ pub fn device_part_rows(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn
             continue;
         }
         // Terminal parts as often as the strip layout uses them (PE terminals their own part), other parts once.
-        let used = layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)) && e.area.is_none() && e.part == r.number).count() + undrawn_panel_terminals(prj, tag, &r.number, &layout);
+        let used = uses(prj, tag, &r.number, &layout);
         let terminal_part = !layout.is_empty() && part_by_number(prj, &r.number).is_some_and(|p| is_terminal_part(&p));
         let per_device = if r.total { 1 } else if used > 0 || terminal_part { used } else { 1 };
         if per_device > 0 {

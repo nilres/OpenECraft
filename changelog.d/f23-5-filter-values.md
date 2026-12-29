@@ -1,0 +1,1 @@
+- **Values from the project in the filters of the navigators:** in *Choose view › Filter…*, *…* after the value of a line offers the values the property has in the project, with the number of objects; *is* takes several of them. Command line and AI agents: `list_view_values`.

@@ -1,0 +1,1 @@
+- **References to the device list:** main functions, and auxiliary ones on request, can name the page and column of their device in the device list (*Settings › Cross references*, `set_cross_references` with `device_list` and `device_list_auxiliaries`), marked by the prefix for report pages ([#2445](https://github.com/nilres/OpenECraft/issues/2445)).

@@ -535,8 +535,15 @@ length (by the metre for a part sold by the metre, otherwise in pieces of the pa
 length). Parts without a weight and items without a part count as 0 kg and are listed
 below the figure, as is an enclosure without a part. The weight is worked out again when a part of a device in the
 enclosure changes. The command `enclosure_weight` gives the same figure. Fastening
-hardware, rail standoffs, busbar holders and the wires and cables inside are not
-counted, and a device placed in several enclosures counts in full in each.
+hardware, rail standoffs, busbar holders and tubes are not counted, and a device placed
+in several enclosures counts in full in each.
+
+Copper bars made for the enclosure count with their volume, less the holes.
+Routed wires and cables count with their length in the enclosure: a wire with the weight
+of the part its definition point names, a cable with its property *Cable weight* (kg/km),
+otherwise with its part. The weight of a part sold by the metre is that of one metre.
+Nothing is estimated: wires and cables without a weight count as 0 kg, and their number
+and length are shown below the figure. What is not routed is not counted.
 
 ## Line-ups
 

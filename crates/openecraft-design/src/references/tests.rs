@@ -658,3 +658,20 @@ fn shown_at(prj: &Project) -> String {
     let s = &prj.pages[0].symbols[0];
     text(&super::shown(prj, &Index::build(prj), 0, &prj.symbol(&s.sym).unwrap(), s))
 }
+
+#[test]
+fn the_places_in_the_device_lists_are_found_once_for_an_index() {
+    let prj = Project::default();
+    let idx = Index::build(&prj);
+    let found = std::cell::Cell::new(0);
+    let find = || {
+        found.set(found.get() + 1);
+        Default::default()
+    };
+    keep_list_places(&idx, find);
+    keep_list_places(&idx, find);
+    assert_eq!(found.get(), 1);
+    // That of the next refresh is a clone, whose project may have other pages.
+    keep_list_places(&idx.clone(), find);
+    assert_eq!(found.get(), 2);
+}
