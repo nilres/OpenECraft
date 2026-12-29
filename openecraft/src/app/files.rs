@@ -1799,6 +1799,14 @@ impl App {
         self.take_loaded(ctx, loaded);
     }
 
+    /// Reads a file into the list of monitored parts, added to it or in its place.
+    fn import_monitored_parts(&mut self, ctx: &egui::Context, bytes: &[u8], replace: bool) {
+        match openecraft_panes::app::monitored_ui::import(&mut self.session, bytes, replace) {
+            Ok(read) => self.notify_ok(ctx, tr_fmt!("{} entries read into the list of monitored parts", read)),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
     fn take_loaded(&mut self, ctx: &egui::Context, loaded: Loaded) {
         match loaded.purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => {
@@ -1923,10 +1931,7 @@ impl App {
                 }
             }
             Purpose::Preplanning => self.import_preplanning(ctx, &loaded.bytes),
-            Purpose::MonitoredParts(replace) => match openecraft_panes::app::monitored_ui::import(&mut self.session, &loaded.bytes, replace) {
-                Ok(read) => self.notify_ok(ctx, tr_fmt!("{} entries read into the list of monitored parts", read)),
-                Err(e) => self.notify_error(ctx, e),
-            },
+            Purpose::MonitoredParts(replace) => self.import_monitored_parts(ctx, &loaded.bytes, replace),
             Purpose::SettingsScheme => {
                 let left_out = openecraft_core::settings_scheme::left_out(&self.session.prj, &loaded.text());
                 match step(&mut self.session, "import_settings", |prj| openecraft_core::settings_scheme::apply(prj, &loaded.text())) {
