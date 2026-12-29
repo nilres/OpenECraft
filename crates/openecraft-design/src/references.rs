@@ -406,6 +406,29 @@ fn shows_io_points(prj: &Project, symbol: &SymbolInst) -> bool {
     !symbol.tag.is_empty() && prj.symbol(&symbol.sym).is_some_and(|def| def.plc_channels.is_empty() && matches!(symbol.func(&def), Func::Main { .. } | Func::Overview))
 }
 
+/// Whether the page is an overview page, whose symbols are no functions of the devices.
+fn on_overview(prj: &Project, page: usize) -> bool {
+    let page = &prj.pages[page];
+    page.kind == crate::model::PageKind::Overview && prj.device_scope(page) == crate::model::page_types::DeviceScope::Overviews
+}
+
+/// The PLC connection points a point refers to (roadmap F07.5): one of the schematic to those on overview pages and the
+/// reverse, with the same card, function definition and connection point designation. The address says nothing.
+fn same_points<'a>(prj: &Project, idx: &'a Index, page_i: usize, symbol: &SymbolInst) -> Vec<&'a Loc> {
+    if symbol.tag.is_empty() || symbol.pins.iter().all(|p| p.trim().is_empty()) {
+        return Vec::new();
+    }
+    let others = if on_overview(prj, page_i) {
+        idx.devices.get(&symbol.tag).map(|d| &d.plc_points)
+    } else {
+        idx.plc_overviews.get(&symbol.tag)
+    };
+    let definition = |s: &SymbolInst| crate::functions::of_symbol(prj, s).map(|d| d.key.clone());
+    let own = definition(symbol);
+    let same = |l: &&Loc| point_symbol(prj, l).is_some_and(|s| s.pins == symbol.pins && definition(s) == own);
+    others.into_iter().flatten().filter(same).collect()
+}
+
 fn point_symbol<'a>(prj: &'a Project, loc: &Loc) -> Option<&'a SymbolInst> {
     prj.pages.get(loc.page)?.symbols.iter().find(|s| s.id == loc.sym_id)
 }
@@ -516,8 +539,17 @@ fn all_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sy
                 for loc in per_type(prj, device.mains.iter()) { add(loc); }
             } else { refs.push(Reference::missing()); }
         }
-        Func::Overview | Func::Plc => {
+        Func::Overview => {
             if let Some(device) = device { for loc in per_type(prj, device.mains.iter()) { add(loc); } }
+        }
+        Func::Plc => {
+            let same = same_points(prj, idx, page_i, symbol);
+            // A point on an overview page leads to its point in the schematic, one without to its card.
+            let overview = on_overview(prj, page_i);
+            if let Some(device) = device.filter(|_| !overview || same.is_empty()) {
+                for loc in per_type(prj, device.mains.iter()) { add(loc); }
+            }
+            for loc in per_type(prj, same.into_iter()) { add(loc); }
         }
         Func::Main { .. } if !symbol.box_role.is_device() => {
             if let Some(device) = device { for loc in per_type(prj, device.mains.iter().filter(|l| l.page != page_i)) { add(loc); } }

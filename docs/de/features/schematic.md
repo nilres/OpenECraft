@@ -307,7 +307,10 @@ bringt ihre eigene mit).
 SPS-Ein- und -Ausgänge verweisen auf die Hauptfunktion ihrer Karte, die SPS-Box oder
 Black Box mit demselben Kennzeichen (`/2.1`), und diese Hauptfunktion listet sie auf,
 wie eine Hauptfunktion ihre Kontakte; Punkte ohne eine solche Box verweisen auf
-nichts.
+nichts. Ein Punkt auf einer Übersichtsseite und der Punkt des Schaltplans mit demselben
+Kartenkennzeichen, derselben Funktionsdefinition und derselben Anschlussbezeichnung
+verweisen aufeinander; die Adresse zählt nicht. Die Tabelle der Darstellungsarten
+schaltet diese Querverweise ab (mehrpolig und Übersicht).
 
 Eine Hauptfunktion führt ihre Hilfskontakte, und ihr Kontaktspiegel zeigt sie, in der
 Reihenfolge der Gerätedefinition auf: zuerst die Kontakte, die die Funktionsschablonen

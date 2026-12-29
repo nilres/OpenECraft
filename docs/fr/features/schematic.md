@@ -309,7 +309,10 @@ avec *Nouveau projet* (un modèle de projet apporte le sien).
 Les entrées et sorties API renvoient à la fonction principale de leur carte, le boîtier
 API ou la boîte noire portant le même repère (`/2.1`), et cette fonction principale les
 liste, comme une fonction principale liste ses contacts ; les points sans un tel boîtier
-ne renvoient à rien.
+ne renvoient à rien. Un point sur une page de vue d'ensemble et le point du schéma ayant
+le même repère de carte, la même définition de fonction et la même désignation de
+connexion renvoient l'un à l'autre ; l'adresse ne compte pas. Le tableau des types de
+représentation désactive ces renvois (multifilaire et vue d'ensemble).
 
 Une fonction principale liste ses contacts auxiliaires, et son image de contacts les
 montre, dans l'ordre de la définition d'appareil : d'abord les contacts que définissent

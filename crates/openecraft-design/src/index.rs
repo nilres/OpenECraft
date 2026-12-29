@@ -207,6 +207,9 @@ pub struct Index {
     /// The definition lines of each cable by its tag, in the order of the pages: `sym_id` is the
     /// line, `pos` its left end (see [`crate::references::cable_lines`]).
     pub cable_lines: Shared<BTreeMap<String, Vec<Loc>>>,
+    /// The PLC connection points on overview pages by the tag of their card: they belong to no device of the lists and
+    /// checks, only the points of the schematic refer to them ([`crate::references`]).
+    pub plc_overviews: BTreeMap<String, Vec<Loc>>,
     /// Where the conductors of the interruption points of a page land, filled when a
     /// cross reference text asks for it: page -> symbol id -> (symbol index, pin)
     /// (see [`crate::references::landing`]).
@@ -218,6 +221,11 @@ pub struct Index {
     pub(crate) panel_places: Cache<(), HashMap<String, Vec<Loc>>>,
     /// The pages of each tag, read when a contact image asks for them ([`Index::pages_of`]).
     tag_pages: TagPages,
+}
+
+/// Whether `s` is a PLC connection point on an overview page of cards.
+pub(crate) fn overview_point(page: &Page, scope: DeviceScope, def: &crate::symbols::SymbolDef, s: &SymbolInst) -> bool {
+    page.kind == crate::model::PageKind::Overview && scope == DeviceScope::Overviews && s.func(def) == Func::Plc && !s.tag.is_empty()
 }
 
 /// The cable definition lines of `page` with the tags of their cables, `Loc::page` 0.
@@ -265,6 +273,8 @@ impl Index {
                     }
                 } else if let Some(role) = device_role(scope, &def, s) {
                     idx.devices.entry(s.tag.clone()).or_default().add(role, loc);
+                } else if overview_point(page, scope, &def, s) {
+                    idx.plc_overviews.entry(s.tag.clone()).or_default().push(loc);
                 }
             }
         }

@@ -307,7 +307,10 @@ un ajuste de usuario: el nombre de página de los proyectos creados con *Nuevo p
 Las entradas y salidas del PLC remiten a la función principal de su tarjeta, la caja PLC
 o caja negra con el mismo identificador (`/2.1`), y esa función principal las enumera,
 como una función principal enumera sus contactos; los puntos sin una caja así no
-remiten a nada.
+remiten a nada. Un punto de una página de vista general y el punto del esquema con el
+mismo identificador de tarjeta, la misma definición de función y la misma designación de
+conexión se remiten uno al otro; la dirección no cuenta. La tabla de los tipos de
+representación desactiva estas referencias (multifilar y vista general).
 
 Una función principal enumera sus contactos auxiliares, y su imagen de contactos los
 muestra, en el orden de la definición del dispositivo: primero los contactos que definen

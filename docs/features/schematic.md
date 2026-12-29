@@ -272,7 +272,10 @@ created with *New project* (a project template carries its own).
 
 PLC inputs and outputs refer to the main function of their card, the PLC box or black
 box with the same tag (`/2.1`), and that main function lists them, as a main function
-lists its contacts; points without such a box refer to nothing.
+lists its contacts; points without such a box refer to nothing. A point on an overview page
+and the point of the schematic with the same card tag, function definition and connection
+point designation refer to each other; the address does not count. The table of the
+representation types switches these references off (multi-line and overview).
 
 A main function lists its auxiliary contacts, and its contact image shows them, in the
 order of the device definition: first the contacts the function templates of its parts
