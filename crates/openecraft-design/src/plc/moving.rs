@@ -2,7 +2,7 @@
 //! drawing with the wires, symbolic address and function text) stays together and becomes another point of a card, with
 //! the designation, the address and the channel data of that point.
 
-use super::{kept_point, not_addressed, points, safety_pairs, unplaced_points, Point};
+use super::{kept_point, not_addressed, points, safety_pairs, safety_signal, unplaced_points, Point};
 use crate::model::plc_hw::{signal_functions, CardPoint, PointGroup};
 use crate::model::released::Refusal;
 use crate::model::{natural_cmp, Project};
@@ -21,7 +21,7 @@ pub struct Place {
     pub designation: String,
     pub address: String,
     pub channel: String,
-    /// The signal type, e.g. DI or F-DI; what is moved keeps it.
+    /// The signal type, e.g. DI or F-DI; what is moved keeps it. A point marked as fail-safe has that of one: F-DI.
     pub signal: String,
     pub symbolic: String,
     pub text: String,
@@ -45,11 +45,30 @@ impl Place {
         format!("{}:{}", self.card, if self.designation.is_empty() { &self.address } else { &self.designation })
     }
 
+    /// The point is one of a safety card: only such a point takes a fail-safe input or output.
+    pub fn is_fail_safe(&self) -> bool {
+        safety_signal(&self.signal)
+    }
+
     /// Whether what is at one of the points can be at the other.
     pub fn takes(&self, other: &Place) -> bool {
         let drawn = |a: &Place, b: &Place| a.symbol.is_some() || !b.special;
         self.signal == other.signal && self.group == other.group && drawn(self, other) && drawn(other, self)
     }
+}
+
+/// Why what is at one of the points cannot be at the other.
+fn unlike(a: &Place, b: &Place) -> String {
+    match (a.is_fail_safe(), b.is_fail_safe()) {
+        (true, false) => tr_fmt!("{} is fail-safe and {} is not: a fail-safe input or output needs a point of a safety card (signal type F-DI or F-DO)", a.name(), b.name()),
+        (false, true) => tr_fmt!("{} is fail-safe and {} is not: a fail-safe input or output needs a point of a safety card (signal type F-DI or F-DO)", b.name(), a.name()),
+        _ => tr_fmt!("{} and {} are not points of the same kind", a.name(), b.name()),
+    }
+}
+
+/// The signal type of a fail-safe point: `DI` as `F-DI`.
+fn fail_safe_signal(signal: &str) -> String {
+    signal.split('/').map(|t| if safety_signal(t) { t.to_string() } else { format!("F-{t}") }).collect::<Vec<_>>().join("/")
 }
 
 /// The signal type a point has: the one given, else by what its symbol is.
@@ -69,6 +88,7 @@ fn signal(given: &str, input: bool, analog: bool) -> String {
 fn drawn(prj: &Project, p: &Point) -> Place {
     let s = &prj.pages[p.page].symbols[p.sym];
     let kind = signal(&p.signal_type, p.input, p.analog_type.is_some());
+    let kind = if p.fail_safe { fail_safe_signal(&kind) } else { kind };
     let own = |key: &str| s.own(prj, key).map(|v| v.trim().to_string()).unwrap_or_default();
     let mut data = kept_point(prj, &p.card, &p.terminal).cloned().unwrap_or_default();
     data.designation.clone_from(&p.terminal);
@@ -192,7 +212,7 @@ fn pairs(places: &[Place], moves: &[(String, String)], channels: bool) -> Result
         }
         for (s, t) in sources.into_iter().zip(targets) {
             if !places[s].takes(&places[t]) {
-                return Err(tr_fmt!("{} and {} are not points of the same kind", places[s].name(), places[t].name()));
+                return Err(unlike(&places[s], &places[t]));
             }
             if out.insert(s, t).is_some_and(|old| old != t) {
                 return Err(tr_fmt!("{} is moved to two points", places[s].name()));
@@ -227,7 +247,7 @@ pub fn move_points(prj: &mut Project, moves: &[(String, String)], channels: bool
             head = *p;
         }
         if !places[end].takes(&places[head]) {
-            return Err(tr_fmt!("{} and {} are not points of the same kind", places[end].name(), places[head].name()));
+            return Err(unlike(&places[end], &places[head]));
         }
         next.insert(end, head);
     }
@@ -240,10 +260,13 @@ pub fn move_points(prj: &mut Project, moves: &[(String, String)], channels: bool
     // The connection points and values of the drawn points before anything changes.
     let mut held: BTreeMap<usize, (Vec<String>, Vec<String>)> = BTreeMap::new();
     for s in prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| ids.contains(&s.id)) {
-        let values = OF_THE_POINT.iter().map(|key| s.own(prj, key).map(|v| v.into_owned()).unwrap_or_default()).collect();
-        if let Some(i) = places.iter().position(|p| p.symbol == Some(s.id)) {
-            held.insert(i, (s.pins.clone(), values));
-        }
+        let Some(i) = places.iter().position(|p| p.symbol == Some(s.id)) else { continue };
+        // A point that is fail-safe by its mark alone says so in its signal type, for the function that comes to it.
+        let value = |key: &&str| match s.own(prj, key).map(|v| v.into_owned()).unwrap_or_default() {
+            v if *key == "plc.signal_type" && places[i].is_fail_safe() && !safety_signal(&v) => places[i].signal.clone(),
+            v => v,
+        };
+        held.insert(i, (s.pins.clone(), OF_THE_POINT.iter().map(value).collect()));
     }
     let mut out = Vec::new();
     for (&from, &to) in &next {
