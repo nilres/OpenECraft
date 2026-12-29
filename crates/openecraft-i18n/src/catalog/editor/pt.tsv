@@ -749,6 +749,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	Falha na importação do DXF: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF importado como página {}: {} elementos de desenho, {} textos
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importado como página {}: {} elementos de desenho, {} textos (não importado: {})
+Dark grid	Grade escura
 Dash-dot	Traço-ponto
 Dashed	Tracejado
 Data of the project: {}	Dados do projeto: {}
@@ -1400,6 +1401,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	Nas linhas filtradas
 In the middle of the first wire	No meio do primeiro fio
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	No meio da água frontal ou direita, num telhado plano inclinado para a frente; mova-o para o seu lugar
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	No editor de páginas, no editor de símbolos, na planta baixa e na vista de campo; nunca é impressa nem exportada
 In the project	No projeto
 In the structure of the current page	Na estrutura da página atual
 Include manually set numbers	Incluir números definidos manualmente
@@ -1505,6 +1507,7 @@ Label field	Campo de rótulo
 Labeling scheme	Esquema de etiquetagem
 Landscape	Paisagem
 Large dot	Ponto grande
+Large points	Pontos grandes
 Larger texts and buttons for a touch screen at the workbench	Textos e botões maiores para uma tela sensível ao toque na bancada
 Larger than the drawing area of the page ({} x {} mm)	Maior que a área de desenho da página ({} x {} mm)
 Largest	Maior
@@ -1557,6 +1560,7 @@ Level {} of building {}	Pavimento {} do edifício {}
 Levels	Pavimentos
 Library	Biblioteca
 Library files changed by another program were applied ({}): {}	Arquivos de biblioteca alterados por outro programa foram aplicados ({}): {}
+Light grid	Grade clara
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Cálculo de iluminação: as salas de um nível com suas luminárias e a iluminância calculada como um mapa
 Lighting data	Dados de iluminação
 Lighting results	Resultados de iluminação
@@ -1665,6 +1669,8 @@ Measure in the site plan: click two points for the distance, how far east and no
 Measured	Medido
 Measures against common cause failure (at least 65 points)	Medidas contra falhas de causa comum (pelo menos 65 pontos)
 Median illuminance outside	Iluminância externa mediana
+Medium grid	Grade média
+Medium points	Pontos médios
 Merge a symbol library file	Mesclar um arquivo de biblioteca de símbolos
 Merge devices	Unir dispositivos
 Merged with the parts already known: {}	Mesclados com as peças já conhecidas: {}
@@ -2890,6 +2896,7 @@ Slat distance	Distância das lamelas
 Slat width	Largura das lamelas
 Slot depth	Profundidade do rasgo
 Slots	Slots
+Small points	Pontos pequenos
 Smallest	Menor
 Smallest cross-section of control circuits	Menor seção transversal dos circuitos de comando
 Smallest cross-section of power circuits	Menor seção transversal dos circuitos de potência
@@ -3362,6 +3369,7 @@ These settings are edited in their panes:	Essas configurações são editadas em
 They stay and shine with the field; otherwise the field takes their place	Elas permanecem e brilham com o campo; caso contrário, o campo toma o lugar delas
 They stay kept and are tried again at the next start.	Eles continuam mantidos e uma nova tentativa é feita na próxima inicialização.
 Thickness	Espessura
+Thin lines	Linhas finas
 Thinner air needs more air flow	Ar mais rarefeito precisa de mais vazão de ar
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Este desenho não é uma legenda exportada. Exporte primeiro uma como DXF ou DWG, coloque a sua nela num programa CAD e importe esse arquivo.
 This editor has the project open: close it, then try again	Este editor tem o projeto aberto: feche-o e tente novamente

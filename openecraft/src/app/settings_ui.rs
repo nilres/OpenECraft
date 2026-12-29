@@ -485,6 +485,29 @@ impl App {
                     }
                 });
                 ui.end_row();
+                ui.label(tr("Grid"));
+                ui.vertical(|ui| {
+                    use openecraft_canvas::grid::{Size, Strength};
+                    let look = &mut self.shell.grid;
+                    ui.horizontal_wrapped(|ui| {
+                        for s in Strength::ALL {
+                            ui.selectable_value(&mut look.strength, s, tr(s.title()));
+                        }
+                    });
+                    ui.horizontal_wrapped(|ui| {
+                        ui.selectable_value(&mut look.lines, false, tr("Points"));
+                        ui.selectable_value(&mut look.lines, true, tr("Thin lines"));
+                    });
+                    ui.add_enabled_ui(!look.lines, |ui| {
+                        ui.horizontal_wrapped(|ui| {
+                            for s in Size::ALL {
+                                ui.selectable_value(&mut look.size, s, tr(s.title()));
+                            }
+                        });
+                    });
+                    ui.weak(tr("In the page editor, the symbol editor, the floor plan and the field view; never printed or exported"));
+                });
+                ui.end_row();
                 ui.label(tr("Schematic crosshair"));
                 ui.checkbox(&mut self.shell.full_crosshair, tr("Extend guides to canvas edges"));
                 ui.end_row();

@@ -727,6 +727,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF 导入失败：{}
 DXF imported as page {}: {} drawing elements, {} texts	已将 DXF 导入为页 {}：{} 个图形元素，{} 个文本
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	已将 DXF 导入为页 {}：{} 个图形元素，{} 个文本（未导入：{}）
+Dark grid	深色栅格
 Dash-dot	点划线
 Dashed	虚线
 Data of the project: {}	项目数据：{}
@@ -1361,6 +1362,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	在已筛选的行中
 In the middle of the first wire	在第一条导线的中间
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	在前坡或右坡中间，平屋顶上向前倾斜；将其移到位置
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	用于页面编辑器、符号编辑器、平面图和现场视图；不会打印或导出
 In the project	项目中
 In the structure of the current page	在当前页的结构中
 Include manually set numbers	包括手动设置的编号
@@ -1460,6 +1462,7 @@ Label field	标签字段
 Labeling scheme	标记方案
 Landscape	横向
 Large dot	大圆点
+Large points	大点
 Larger texts and buttons for a touch screen at the workbench	为工作台触摸屏提供更大的文字和按钮
 Larger than the drawing area of the page ({} x {} mm)	大于页面的绘图区域（{} x {} mm）
 Largest	最大值
@@ -1509,6 +1512,7 @@ Level of this kind of message	此类消息的级别
 Level {} added to building {}; new rooms go onto it	已向建筑物 {1} 添加楼层 {0}；新房间将放在该层
 Level {} of building {}	建筑 {1} 的楼层 {0}
 Library	库
+Light grid	浅色栅格
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	照明计算：楼层的房间及其灯具，以及作为分布图的计算照度
 Lighting data	照明数据
 Lighting results	照明结果
@@ -1616,6 +1620,8 @@ Measure in the site plan: click two points for the distance, how far east and no
 Measured	测量值
 Measures against common cause failure (at least 65 points)	防止共因失效的措施（至少 65 分）
 Median illuminance outside	室外照度中位数
+Medium grid	中等栅格
+Medium points	中点
 Merge a symbol library file	合并符号库文件
 Merge devices	合并设备
 Merged with the parts already known: {}	已与已知部件合并：{}
@@ -2793,6 +2799,7 @@ Slat distance	叶片间距
 Slat width	叶片宽度
 Slot depth	开槽深度
 Slots	插槽
+Small points	小点
 Smallest	最小值
 Smallest cross-section of control circuits	控制电路的最小截面积
 Smallest cross-section of power circuits	主电路的最小截面积
@@ -3247,6 +3254,7 @@ These settings are edited in their panes:	这些设置在各自的窗格中编�
 They stay and shine with the field; otherwise the field takes their place	它们保留并与阵列一起发光；否则阵列取代它们
 They stay kept and are tried again at the next start.	它们会继续保留，并在下次启动时重试。
 Thickness	厚度
+Thin lines	细线
 Thinner air needs more air flow	空气越稀薄，所需风量越大
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	此图纸不是导出的标题栏。请先将标题栏导出为 DXF 或 DWG，在 CAD 程序中放入您自己的标题栏，然后导入该文件。
 This editor has the project open: close it, then try again	此编辑器已打开该项目:请先关闭,然后重试

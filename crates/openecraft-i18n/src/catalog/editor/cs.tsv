@@ -749,6 +749,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	Import DXF se nezdařil: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF importováno jako stránka {}: prvky výkresu: {}, texty: {}
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importováno jako stránka {}: prvky výkresu: {}, texty: {} (neimportováno: {})
+Dark grid	Tmavý rastr
 Dash-dot	Čerchovaná
 Dashed	Čárkovaná
 Data of the project: {}	Data projektu: {}
@@ -1400,6 +1401,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	Ve filtrovaných řádcích
 In the middle of the first wire	Uprostřed prvního vodiče
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Uprostřed přední nebo pravé střešní plochy, na ploché střeše skloněné dopředu; přesuňte jej na místo
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	V editoru stránek, editoru symbolů, půdorysu a pohledu na pole; nikdy se netiskne ani neexportuje
 In the project	V projektu
 In the structure of the current page	Ve struktuře aktuální stránky
 Include manually set numbers	Zahrnout ručně zadaná čísla
@@ -1505,6 +1507,7 @@ Label field	Pole popisku
 Labeling scheme	Schéma popisování
 Landscape	Na šířku
 Large dot	Velká tečka
+Large points	Velké body
 Larger texts and buttons for a touch screen at the workbench	Větší texty a tlačítka pro dotykovou obrazovku u pracovního stolu
 Larger than the drawing area of the page ({} x {} mm)	Větší než kreslicí plocha stránky ({} x {} mm)
 Largest	Největší
@@ -1557,6 +1560,7 @@ Level {} of building {}	Podlaží {} budovy {}
 Levels	Podlaží
 Library	Knihovna
 Library files changed by another program were applied ({}): {}	Byly použity soubory knihovny změněné jiným programem ({}): {}
+Light grid	Světlý rastr
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Výpočet osvětlení: místnosti podlaží s jejich svítidly a vypočtená osvětlenost jako mapa
 Lighting data	Data osvětlení
 Lighting results	Výsledky osvětlení
@@ -1665,6 +1669,8 @@ Measure in the site plan: click two points for the distance, how far east and no
 Measured	Naměřeno
 Measures against common cause failure (at least 65 points)	Opatření proti poruchám se společnou příčinou (alespoň 65 bodů)
 Median illuminance outside	Medián venkovní osvětlenosti
+Medium grid	Střední rastr
+Medium points	Střední body
 Merge a symbol library file	Sloučit soubor knihovny symbolů
 Merge devices	Sloučit přístroje
 Merged with the parts already known: {}	Sloučeno s již známými díly: {}
@@ -2890,6 +2896,7 @@ Slat distance	Vzdálenost lamel
 Slat width	Šířka lamel
 Slot depth	Hloubka drážky
 Slots	Sloty
+Small points	Malé body
 Smallest	Nejmenší
 Smallest cross-section of control circuits	Nejmenší průřez řídicích obvodů
 Smallest cross-section of power circuits	Nejmenší průřez silových obvodů
@@ -3362,6 +3369,7 @@ These settings are edited in their panes:	Tato nastavení se upravují v jejich 
 They stay and shine with the field; otherwise the field takes their place	Zůstávají a svítí spolu s polem; jinak pole zaujme jejich místo
 They stay kept and are tried again at the next start.	Zůstanou uložené a při příštím spuštění se zkusí načíst znovu.
 Thickness	Tloušťka
+Thin lines	Tenké čáry
 Thinner air needs more air flow	Řidší vzduch vyžaduje větší průtok vzduchu
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Tento výkres není exportované razítko. Nejprve některé exportujte jako DXF nebo DWG, vložte do něj v programu CAD své vlastní a tento soubor importujte.
 This editor has the project open: close it, then try again	Tento editor má projekt otevřený: zavřete jej a zkuste to znovu

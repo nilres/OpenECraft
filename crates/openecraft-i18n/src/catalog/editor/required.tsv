@@ -1149,6 +1149,7 @@ DXF / DWG…	DXF / DWG…	DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF-Import fehlgeschlagen: {}	Échec de l'import DXF : {}	Error al importar el DXF: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF als Seite {} importiert: {} Zeichenelemente, {} Texte	DXF importé comme page {} : {} éléments de dessin, {} textes	DXF importado como página {}: {} elementos de dibujo, {} textos
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF als Seite {} importiert: {} Zeichenelemente, {} Texte (nicht importiert: {})	DXF importé comme page {} : {} éléments de dessin, {} textes (non importé : {})	DXF importado como página {}: {} elementos de dibujo, {} textos (no importado: {})
+Dark grid	Dunkles Raster	Grille foncée	Cuadrícula oscura
 Dash-dot	Strichpunkt	Trait mixte	Trazo y punto
 Dash-dot-dot	Strich-Punkt-Punkt	Trait double point	Trazo y dos puntos
 Dashed	Gestrichelt	Pointillé	Discontinuo
@@ -2072,6 +2073,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	In den gefilterten Zeilen	Dans les lignes filtrées	En las filas filtradas
 In the middle of the first wire	In der Mitte des ersten Verbindungsstücks	Au milieu du premier fil	En el centro del primer cable
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	In der Mitte der vorderen oder rechten Dachfläche, auf einem Flachdach nach vorn aufgeständert; an seinen Platz verschieben	Au milieu du pan avant ou droit, sur un toit plat incliné vers l'avant ; déplacez-le à sa place	En el centro del faldón delantero o derecho, en una cubierta plana inclinado hacia delante; muévalo a su sitio
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Im Seiteneditor, im Symboleditor, im Grundriss und in der Feldansicht; wird nie gedruckt oder exportiert	Dans l'éditeur de pages, l'éditeur de symboles, le plan et la vue du terrain ; jamais imprimée ni exportée	En el editor de páginas, el editor de símbolos, el plano y la vista de campo; nunca se imprime ni se exporta
 In the project	Im Projekt	Dans le projet	En el proyecto
 In the structure of the current page	In der Struktur der aktuellen Seite	Dans la structure de la page actuelle	En la estructura de la página actual
 Include manually set numbers	Manuell gesetzte Nummern einbeziehen	Inclure les numéros définis manuellement	Incluir los números definidos manualmente
@@ -2221,6 +2223,7 @@ Landscape	Querformat	Paysage	Horizontal
 Language of the user interface	Sprache der Bedienoberfläche	Langue de l'interface	Idioma de la interfaz
 Language-neutral	Sprachneutral	Neutre quant à la langue	Neutro en idioma
 Large dot	Großer Punkt	Gros point	Punto grande
+Large points	Große Punkte	Grands points	Puntos grandes
 Larger texts and buttons for a touch screen at the workbench	Größere Texte und Schaltflächen für einen Touchscreen an der Werkbank	Textes et boutons plus grands pour un écran tactile à l'établi	Textos y botones más grandes para una pantalla táctil en el banco de trabajo
 Larger than the drawing area of the page ({} x {} mm)	Größer als der Zeichenbereich der Seite ({} x {} mm)	Plus grand que la zone de dessin de la page ({} x {} mm)	Mayor que el área de dibujo de la página ({} x {} mm)
 Largest	Größte	Maximum	Máxima
@@ -2297,6 +2300,7 @@ Level {} of building {}	Ebene {} von Gebäude {}	Niveau {} du bâtiment {}	Nivel
 Levels	Ebenen	Niveaux	Niveles
 Library	Bibliothek	Bibliothèque	Biblioteca
 Library files changed by another program were applied ({}): {}	Von einem anderen Programm geänderte Bibliotheksdateien wurden übernommen ({}): {}	Des fichiers de bibliothèque modifiés par un autre programme ont été appliqués ({}) : {}	Se aplicaron archivos de biblioteca modificados por otro programa ({}): {}
+Light grid	Helles Raster	Grille claire	Cuadrícula clara
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Beleuchtungsberechnung: die Räume einer Etage mit ihren Leuchten und der berechneten Beleuchtungsstärke als Karte	Calcul d'éclairage : les salles d'un niveau avec leurs luminaires et l'éclairement calculé sous forme de carte	Cálculo de iluminación: las salas de un nivel con sus luminarias y la iluminancia calculada como mapa
 Lighting data	Beleuchtungsdaten	Données d'éclairage	Datos de iluminación
 Lighting results	Beleuchtungsergebnisse	Résultats d'éclairage	Resultados de iluminación
@@ -2437,6 +2441,8 @@ Measures against common cause failure (at least 65 points)	Maßnahmen gegen Ausf
 Media	Multimedia	Multimédia	Multimedia
 Media field	Multimediafeld	Champ multimédia	Campo multimedia
 Median illuminance outside	Median der Beleuchtungsstärke im Freien	Médiane de l'éclairement extérieur	Mediana de la iluminancia exterior
+Medium grid	Mittleres Raster	Grille moyenne	Cuadrícula media
+Medium points	Mittlere Punkte	Points moyens	Puntos medianos
 Merge	Zusammenführen	Fusionner	Fusionar
 Merge a symbol library file	Eine Symbolbibliotheksdatei zusammenführen	Fusionner un fichier de bibliothèque de symboles	Combinar un archivo de biblioteca de símbolos
 Merge again	Erneut zusammenführen	Fusionner de nouveau	Fusionar de nuevo
@@ -4182,6 +4188,7 @@ Slat distance	Lamellenabstand	Écartement des lames	Separación de las lamas
 Slat width	Lamellenbreite	Largeur des lames	Anchura de las lamas
 Slot depth	Einschlitztiefe	Profondeur de saignée	Profundidad de roza
 Slots	Steckplätze	Emplacements	Slots
+Small points	Kleine Punkte	Petits points	Puntos pequeños
 Smallest	Kleinste	Minimum	Mínima
 Smallest and largest value as min..max, either side may be left out; a quantity in SI units (W, V, m, …)	Kleinster und größter Wert als min..max, eine Seite darf fehlen; eine Größe in SI-Einheiten (W, V, m, …)	Valeur minimale et maximale sous la forme min..max, un côté peut être omis ; une grandeur en unités SI (W, V, m, …)	Valor mínimo y máximo como min..max, se puede omitir un lado; una magnitud en unidades SI (W, V, m, …)
 Smallest cross-section of control circuits	Kleinster Querschnitt von Steuerstromkreisen	Section minimale des circuits de commande	Sección mínima de los circuitos de mando
@@ -4977,6 +4984,7 @@ They can come from someone else, with a folder that was sent or unpacked, and ca
 They stay and shine with the field; otherwise the field takes their place	Sie bleiben und leuchten mit dem Feld; sonst tritt das Feld an ihre Stelle	Ils restent et éclairent avec le champ ; sinon le champ prend leur place	Permanecen e iluminan junto con el campo; si no, el campo ocupa su lugar
 They stay kept and are tried again at the next start.	Sie bleiben erhalten und werden beim nächsten Start noch einmal versucht.	Ils restent conservés et sont réessayés au prochain démarrage.	Siguen conservados y se vuelven a intentar en el próximo inicio.
 Thickness	Dicke	Épaisseur	Grosor
+Thin lines	Dünne Linien	Lignes fines	Líneas finas
 Thinner air needs more air flow	Dünnere Luft braucht mehr Luftvolumenstrom	Un air plus rare demande plus de débit d'air	El aire más enrarecido necesita más caudal de aire
 This branch	Dieser Zweig	Cette branche	Esta rama
 This branch deleted it, the other one changed it	Dieser Zweig hat es gelöscht, der andere hat es geändert	Cette branche l'a supprimé, l'autre l'a modifié	Esta rama lo eliminó, la otra lo cambió

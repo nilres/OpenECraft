@@ -730,6 +730,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF のインポートに失敗しました: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF をページ {} としてインポートしました: 図形要素 {} 個、テキスト {} 個
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF をページ {} としてインポートしました: 図形要素 {} 個、テキスト {} 個 (インポートされなかったもの: {})
+Dark grid	暗いグリッド
 Dashed	破線
 Data of the project: {}	プロジェクトのデータ: {}
 Day	日
@@ -1364,6 +1365,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	フィルター処理された行内
 In the middle of the first wire	最初の電線の中央
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	前面または右側の屋根面の中央、陸屋根では前方へ傾斜。所定の位置へ移動してください
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	ページエディター、シンボルエディター、平面図、フィールドの表示に使われます。印刷やエクスポートはされません
 In the project	プロジェクト内
 In the structure of the current page	現在のページの構造内
 Include manually set numbers	手動で設定した番号を含める
@@ -1463,6 +1465,7 @@ Label field	ラベルフィールド
 Labeling scheme	ラベリングスキーム
 Landscape	横
 Large dot	大きい点
+Large points	大きい点
 Larger texts and buttons for a touch screen at the workbench	作業台のタッチスクリーン用に文字とボタンを大きく
 Larger than the drawing area of the page ({} x {} mm)	ページの作図領域（{} x {} mm）より大きい
 Largest	最大
@@ -1512,6 +1515,7 @@ Level of this kind of message	この種類のメッセージのレベル
 Level {} added to building {}; new rooms go onto it	建物 {1} に階 {0} を追加しました。新しい部屋はこの階に置かれます
 Level {} of building {}	建物 {1} の階 {0}
 Library	ライブラリ
+Light grid	明るいグリッド
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	照明計算: レベルの部屋とその照明器具、および計算された照度のマップ
 Lighting data	照明データ
 Lighting results	照明の結果
@@ -1619,6 +1623,8 @@ Measure in the site plan: click two points for the distance, how far east and no
 Measured	測定値
 Measures against common cause failure (at least 65 points)	共通原因故障に対する対策 (65 ポイント以上)
 Median illuminance outside	屋外の中央値照度
+Medium grid	中間のグリッド
+Medium points	中くらいの点
 Merge a symbol library file	シンボルライブラリファイルをマージ
 Merge devices	デバイスを結合
 Merged with the parts already known: {}	既知の部品と統合: {}
@@ -2799,6 +2805,7 @@ Slat distance	スラット間隔
 Slat width	スラット幅
 Slot depth	溝の深さ
 Slots	スロット
+Small points	小さい点
 Smallest	最小
 Smallest cross-section of control circuits	制御回路の最小断面積
 Smallest cross-section of power circuits	動力回路の最小断面積
@@ -3253,6 +3260,7 @@ These settings are edited in their panes:	これらの設定は各ペインで�
 They stay and shine with the field; otherwise the field takes their place	それらは残り、フィールドとともに点灯します。省略時: フィールドがそれらの代わりになります
 They stay kept and are tried again at the next start.	保存されたまま残り、次回の起動時にもう一度読み込みます。
 Thickness	厚さ
+Thin lines	細い線
 Thinner air needs more air flow	空気が薄いほど多くの風量が必要です
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	この図面はエクスポートされた表題欄ではありません。まず表題欄を DXF または DWG でエクスポートし、CAD プログラムで自分の表題欄を配置してから、そのファイルをインポートしてください。
 This editor has the project open: close it, then try again	このエディターでプロジェクトが開いています。閉じてから、もう一度お試しください

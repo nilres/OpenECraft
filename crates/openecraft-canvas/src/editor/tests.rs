@@ -5234,3 +5234,26 @@ fn incoming_and_outgoing_points_with_arrows_to_the_right_connect() {
     let [wire] = &prj.pages[page].wires[..] else { panic!("{:?}", prj.pages[page].wires) };
     assert_eq!((wire.a.x.min(wire.b.x), wire.a.x.max(wire.b.x)), (40.0, 200.0));
 }
+
+/// #2567: with the whole page in view the grid was too fine to be drawn at all.
+#[test]
+fn the_grid_of_a_page_zoomed_out_is_coarser_and_stays_on_the_page() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { grid: 4.0, ..Default::default() };
+    ready(&mut ed, &ctx, &mut prj);
+    for (zoom, step) in [(3.0, 12.0), (1.0, 8.0), (0.5, 8.0)] {
+        (ed.zoom, ed.offset) = (zoom, vec2(20.0, 20.0));
+        let (idx, an) = (Index::build(&prj), Analysis::build(&prj));
+        let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui| {
+            ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), 0, &idx, &an);
+        });
+        out.textures_delta.clear();
+        let grid = out.shapes.iter().find_map(|s| if let EShape::Mesh(m) = &s.shape { Some(m.clone()) } else { None }).expect("a grid");
+        let dots: Vec<Pos2> = grid.vertices.chunks(4).map(|v| v[0].pos + (v[3].pos - v[0].pos) / 2.0).collect();
+        assert!((dots[1].y - dots[0].y - step).abs() < 0.01, "zoom {zoom}: {} apart", dots[1].y - dots[0].y);
+        let page = Rect::from_min_size(dots[0], vec2(ed.frame.width(), ed.frame.height()) * zoom).expand(0.1);
+        assert!(dots.iter().all(|q| page.contains(*q)), "zoom {zoom}: only on the page");
+    }
+}

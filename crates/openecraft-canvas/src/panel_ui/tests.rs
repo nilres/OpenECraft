@@ -4216,3 +4216,26 @@ fn the_context_menu_of_a_cable_duct_hides_the_covers_of_all_ducts() {
     let items = &prj.layout.enclosures[0].items;
     assert!(items.iter().all(|i| PanelUi::covered_duct(&prj, (0, i.id)) == (i.kind == openecraft_core::panel::ItemKind::Duct)));
 }
+
+/// #2567: on the canvas of the light theme the grid had the colour of the canvas.
+#[test]
+fn the_grid_of_the_floor_plan_is_seen_on_what_lies_under_it() {
+    let mut prj = Project::default();
+    let room = bld::add_room(&mut prj, "+ROOM1", None).unwrap();
+    for (theme, dark) in [(egui::Theme::Light, false), (egui::Theme::Dark, true)] {
+        let ctx = egui::Context::default();
+        ctx.set_theme(theme);
+        let mut plan = PanelUi { view: View::Plan, ..Default::default() };
+        let mut shapes = Vec::new();
+        for _ in 0..2 {
+            let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 700.0))), ..Default::default() };
+            let mut out = ctx.run_ui(input, |ui| plan.plan_view(ui, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), room));
+            out.textures_delta.clear();
+            shapes = out.shapes.into_iter().map(|s| s.shape).collect::<Vec<_>>();
+        }
+        let grid = shapes.iter().find_map(|s| if let egui::Shape::Mesh(m) = s { Some(m.vertices[0].color) } else { None }).expect("a grid");
+        // The white sheet of the dark theme, else the canvas.
+        let ground = if dark { egui::Color32::WHITE } else { crate::editor::Palette::new(false).canvas };
+        assert!(ground.intensity() - grid.intensity() > 0.2, "{theme:?}: {grid:?} on {ground:?}");
+    }
+}

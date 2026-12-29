@@ -23,6 +23,7 @@ use super::remote_ui::kept;
 use super::replace_symbol::Outside;
 use crate::session::Session;
 use openecraft_core::collab::ReadOnly;
+use openecraft_canvas::grid::Grid;
 use openecraft_canvas::text_host::{Screen, TextHost};
 use openecraft_core::text_fields::{self, Format, TextField};
 use egui::{pos2, vec2, Key, PointerButton, Pos2, RichText, Sense, Stroke};
@@ -1585,25 +1586,13 @@ fn draw_graphics(d: &mut EguiDraw, u: &UserSymbol, there: &[bool], inst: &Symbol
     }
 }
 
-/// The grid of the canvas: every millimetre and the 4 mm of the connection points.
+/// The grid of the canvas: every millimetre and the 4 mm of the connection points, with the axes.
 fn draw_grid(painter: &egui::Painter, rect: egui::Rect, origin: Pos2, zoom: f32, pal: &Palette) {
-    let (lo, hi) = ((rect.min - origin) / zoom, (rect.max - origin) / zoom);
-    for i in lo.x.floor() as i32..=hi.x.ceil() as i32 {
-        let x = origin.x + i as f32 * zoom;
-        let major = i % GRID as i32 == 0;
-        if major || zoom >= 8.0 {
-            let c = if i == 0 { pal.frame } else if major { pal.grid } else { pal.grid.gamma_multiply(0.35) };
-            painter.line_segment([pos2(x, rect.top()), pos2(x, rect.bottom())], Stroke::new(if i == 0 { 1.0 } else { 0.5 }, c));
-        }
-    }
-    for j in lo.y.floor() as i32..=hi.y.ceil() as i32 {
-        let y = origin.y + j as f32 * zoom;
-        let major = j % GRID as i32 == 0;
-        if major || zoom >= 8.0 {
-            let c = if j == 0 { pal.frame } else if major { pal.grid } else { pal.grid.gamma_multiply(0.35) };
-            painter.line_segment([pos2(rect.left(), y), pos2(rect.right(), y)], Stroke::new(if j == 0 { 1.0 } else { 0.5 }, c));
-        }
-    }
+    let (step, major) = if zoom >= 8.0 { (zoom, GRID as i32) } else { (GRID * zoom, 1) };
+    Grid { area: rect, origin, step, major }.draw(painter, pal.paper, pal.line);
+    let axis = Stroke::new(1.0, pal.frame);
+    painter.vline(origin.x, rect.y_range(), axis);
+    painter.hline(rect.x_range(), origin.y, axis);
 }
 
 /// The polyline, arc or semicircle being drawn, with the pointer at `at`, snapped at `q`.

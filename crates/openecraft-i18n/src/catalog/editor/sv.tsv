@@ -749,6 +749,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF-importen misslyckades: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF importerad som sida {}: {} ritelement, {} texter
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importerad som sida {}: {} ritelement, {} texter (inte importerat: {})
+Dark grid	Mörkt rutnät
 Dash-dot	Streckprickad
 Dashed	Streckad
 Data of the project: {}	Projektets data: {}
@@ -1400,6 +1401,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	I de filtrerade raderna
 In the middle of the first wire	I mitten av den första ledningen
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Mitt på det främre eller högra takfallet, på platt tak lutat framåt; flytta det till sin plats
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	I sidredigeraren, symbolredigeraren, planritningen och fältvyn; skrivs aldrig ut eller exporteras
 In the project	I projektet
 In the structure of the current page	I den aktuella sidans struktur
 Include manually set numbers	Inkludera manuellt angivna nummer
@@ -1505,6 +1507,7 @@ Label field	Etikettfält
 Labeling scheme	Märkningsschema
 Landscape	Liggande
 Large dot	Stor punkt
+Large points	Stora punkter
 Larger texts and buttons for a touch screen at the workbench	Större texter och knappar för en pekskärm vid arbetsbänken
 Larger than the drawing area of the page ({} x {} mm)	Större än sidans ritområde ({} x {} mm)
 Largest	Störst
@@ -1557,6 +1560,7 @@ Level {} of building {}	Plan {} i byggnad {}
 Levels	Våningar
 Library	Bibliotek
 Library files changed by another program were applied ({}): {}	Biblioteksfiler som ändrats av ett annat program har tillämpats ({}): {}
+Light grid	Ljust rutnät
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Belysningsberäkning: rummen på en nivå med sina armaturer och den beräknade belysningsstyrkan som karta
 Lighting data	Belysningsdata
 Lighting results	Belysningsresultat
@@ -1665,6 +1669,8 @@ Measure in the site plan: click two points for the distance, how far east and no
 Measured	Uppmätt
 Measures against common cause failure (at least 65 points)	Åtgärder mot fel med gemensam orsak (minst 65 poäng)
 Median illuminance outside	Median av belysningsstyrkan utomhus
+Medium grid	Medelstarkt rutnät
+Medium points	Medelstora punkter
 Merge a symbol library file	Sammanfoga en symbolbiblioteksfil
 Merge devices	Slå ihop apparater
 Merged with the parts already known: {}	Sammanfogade med redan kända artiklar: {}
@@ -2890,6 +2896,7 @@ Slat distance	Lamellavstånd
 Slat width	Lamellbredd
 Slot depth	Spårdjup
 Slots	Kortplatser
+Small points	Små punkter
 Smallest	Minst
 Smallest cross-section of control circuits	Minsta tvärsnitt för styrkretsar
 Smallest cross-section of power circuits	Minsta tvärsnitt för kraftkretsar
@@ -3362,6 +3369,7 @@ These settings are edited in their panes:	Dessa inställningar redigeras i sina 
 They stay and shine with the field; otherwise the field takes their place	De finns kvar och lyser med fältet; annars tar fältet deras plats
 They stay kept and are tried again at the next start.	De behålls och ett nytt försök görs vid nästa start.
 Thickness	Tjocklek
+Thin lines	Tunna linjer
 Thinner air needs more air flow	Tunnare luft kräver större luftflöde
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Den här ritningen är inget exporterat ritningshuvud. Exportera först ett som DXF eller DWG, placera ditt eget i det med ett CAD-program och importera den filen.
 This editor has the project open: close it, then try again	Den här redigeraren har projektet öppet: stäng det och försök igen

@@ -209,6 +209,8 @@ pub struct ShellState {
     pub hide_switched_off: bool,
     /// The dark theme draws the sheets white, as on paper (`openecraft_canvas::env::dark_sheets`).
     pub white_sheets: bool,
+    /// The look of the grid of the flat views (`openecraft_canvas::grid`).
+    pub grid: openecraft_canvas::grid::Look,
     /// The choices of the last export of a symbol or title block as a drawing.
     pub drawing_export: symbol_editor::DrawingExport,
     /// Cross-select mode: the schematic and the panel layout select the same.
@@ -292,6 +294,7 @@ impl Default for ShellState {
             dynamic_input: true,
             hide_switched_off: false,
             white_sheets: true,
+            grid: Default::default(),
             drawing_export: Default::default(),
             cross_select: false,
             highlight_device: true,

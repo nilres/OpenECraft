@@ -1002,6 +1002,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF-tuonti epäonnistui: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF tuotu sivuksi {}: {} piirustuselementtiä, {} tekstiä
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF tuotu sivuksi {}: {} piirustuselementtiä, {} tekstiä (ei tuotu: {})
+Dark grid	Tumma ruudukko
 Dash-dot	Pistekatkoviiva
 Dash-dot-dot	Viiva-piste-piste
 Dashed	Katkoviiva
@@ -1833,6 +1834,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	Suodatetuissa riveissä
 In the middle of the first wire	Ensimmäisen johdon keskelle
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Etu- tai oikean lappeen keskelle, tasakatolla eteenpäin kallistettuna; siirrä se paikalleen
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Sivueditorissa, symbolieditorissa, pohjapiirroksessa ja kenttänäkymässä; ei koskaan tulosteta eikä viedä
 In the project	Projektissa
 In the structure of the current page	Nykyisen sivun rakenteessa
 Include manually set numbers	Sisällytä manuaalisesti asetetut numerot
@@ -1959,6 +1961,7 @@ Ladder rungs	Tikapuun askelmat
 Landscape	Vaakasuunta
 Language-neutral	Kielineutraali
 Large dot	Suuri piste
+Large points	Suuret pisteet
 Larger texts and buttons for a touch screen at the workbench	Suuremmat tekstit ja painikkeet työpenkin kosketusnäytölle
 Larger than the drawing area of the page ({} x {} mm)	Suurempi kuin sivun piirustusalue ({} x {} mm)
 Largest	Suurin
@@ -2024,6 +2027,7 @@ Level {} of building {}	Rakennuksen {1} kerros {0}
 Levels	Kerrokset
 Library	Kirjasto
 Library files changed by another program were applied ({}): {}	Toisen ohjelman muuttamat kirjastotiedostot otettiin käyttöön ({}): {}
+Light grid	Vaalea ruudukko
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Valaistuslaskenta: kerroksen tilat valaisimineen ja lasketun valaistusvoimakkuuden karttana
 Lighting data	Valaistustiedot
 Lighting results	Valaistuksen tulokset
@@ -2152,6 +2156,8 @@ Measures against common cause failure (at least 65 points)	Toimenpiteet yhteisvi
 Media	Media
 Media field	Mediakenttä
 Median illuminance outside	Ulkoinen mediaanivalaistusvoimakkuus
+Medium grid	Keskivahva ruudukko
+Medium points	Keskikokoiset pisteet
 Merge a symbol library file	Yhdistä symbolikirjastotiedosto
 Merge devices	Yhdistä laitteet
 Merged with the parts already known: {}	Yhdistetty jo tunnettuihin osiin: {}
@@ -3691,6 +3697,7 @@ Slat distance	Lamellien väli
 Slat width	Lamellien leveys
 Slot depth	Uran syvyys
 Slots	Korttipaikat
+Small points	Pienet pisteet
 Smallest	Pienin
 Smallest and largest value as min..max, either side may be left out; a quantity in SI units (W, V, m, …)	Pienin ja suurin arvo muodossa min..max, kumpi tahansa puoli voidaan jättää pois; suure SI-yksiköissä (W, V, m, …)
 Smallest cross-section of control circuits	Ohjauspiirien pienin poikkipinta-ala
@@ -4313,6 +4320,7 @@ These settings are edited in their panes:	Näitä asetuksia muokataan omissa ruu
 They stay and shine with the field; otherwise the field takes their place	Ne pysyvät ja palavat kentän kanssa; muuten kenttä ottaa niiden paikan
 They stay kept and are tried again at the next start.	Ne säilytetään, ja niitä yritetään ladata uudelleen seuraavassa käynnistyksessä.
 Thickness	Paksuus
+Thin lines	Ohuet viivat
 Thinner air needs more air flow	Ohuempi ilma vaatii suuremman ilmavirran
 This cannot be undone.	Tätä ei voi kumota.
 This change would edit the released pages {}.	Tämä muutos muokkaisi julkaistuja sivuja {}.

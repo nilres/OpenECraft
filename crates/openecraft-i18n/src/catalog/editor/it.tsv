@@ -749,6 +749,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	Importazione DXF non riuscita: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF importato come pagina {}: {} elementi di disegno, {} testi
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF importato come pagina {}: {} elementi di disegno, {} testi (non importati: {})
+Dark grid	Griglia scura
 Dash-dot	Tratto-punto
 Dashed	Tratteggiato
 Data of the project: {}	Dati del progetto: {}
@@ -1400,6 +1401,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	Nelle righe filtrate
 In the middle of the first wire	Al centro del primo conduttore
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Al centro della falda anteriore o destra, su un tetto piano inclinato verso il davanti; spostalo al suo posto
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Nell'editor delle pagine, nell'editor simboli, nella pianta e nella vista del campo; mai stampata né esportata
 In the project	Nel progetto
 In the structure of the current page	Nella struttura della pagina corrente
 Include manually set numbers	Includi i numeri impostati manualmente
@@ -1505,6 +1507,7 @@ Label field	Campo etichetta
 Labeling scheme	Schema di marcatura
 Landscape	Orizzontale
 Large dot	Punto grande
+Large points	Punti grandi
 Larger texts and buttons for a touch screen at the workbench	Testi e pulsanti più grandi per un touch screen al banco di lavoro
 Larger than the drawing area of the page ({} x {} mm)	Più grande dell'area di disegno della pagina ({} x {} mm)
 Largest	Massimo
@@ -1557,6 +1560,7 @@ Level {} of building {}	Piano {} dell'edificio {}
 Levels	Piani
 Library	Libreria
 Library files changed by another program were applied ({}): {}	Sono stati applicati file di libreria modificati da un altro programma ({}): {}
+Light grid	Griglia chiara
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Calcolo dell'illuminazione: i locali di un livello con i loro apparecchi di illuminazione e l'illuminamento calcolato come mappa
 Lighting data	Dati di illuminazione
 Lighting results	Risultati di illuminazione
@@ -1665,6 +1669,8 @@ Measure in the site plan: click two points for the distance, how far east and no
 Measured	Misurato
 Measures against common cause failure (at least 65 points)	Misure contro i guasti di causa comune (almeno 65 punti)
 Median illuminance outside	Mediana dell'illuminamento esterno
+Medium grid	Griglia media
+Medium points	Punti medi
 Merge a symbol library file	Unisci un file di libreria simboli
 Merge devices	Unisci dispositivi
 Merged with the parts already known: {}	Uniti agli articoli già noti: {}
@@ -2890,6 +2896,7 @@ Slat distance	Distanza delle lamelle
 Slat width	Larghezza delle lamelle
 Slot depth	Profondità della traccia
 Slots	Slot
+Small points	Punti piccoli
 Smallest	Minimo
 Smallest cross-section of control circuits	Sezione minima dei circuiti di comando
 Smallest cross-section of power circuits	Sezione minima dei circuiti di potenza
@@ -3362,6 +3369,7 @@ These settings are edited in their panes:	Queste impostazioni si modificano nei 
 They stay and shine with the field; otherwise the field takes their place	Restano e si accendono insieme al campo; altrimenti il campo prende il loro posto
 They stay kept and are tried again at the next start.	Restano conservati e si riprova a caricarli al prossimo avvio.
 Thickness	Spessore
+Thin lines	Linee sottili
 Thinner air needs more air flow	L'aria più rarefatta richiede una maggiore portata d'aria
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Questo disegno non è un cartiglio esportato. Esportarne prima uno come DXF o DWG, inserirvi il proprio con un programma CAD e importare quel file.
 This editor has the project open: close it, then try again	Questo editor ha il progetto aperto: chiuderlo, quindi riprovare

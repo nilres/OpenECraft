@@ -266,6 +266,17 @@ fn the_dark_theme_keeps_white_sheets_unless_switched_off() {
 }
 
 #[test]
+fn the_look_of_the_grid_is_stored_with_the_shell() {
+    use openecraft_canvas::grid::{Look, Size, Strength};
+    let look = Look { strength: Strength::Dark, size: Size::Large, lines: true };
+    let shell = ShellState { grid: look, ..Default::default() };
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+    assert_eq!(stored.grid, look);
+    let old: ShellState = serde_json::from_str("{}").unwrap();
+    assert_eq!(old.grid, Look::default());
+}
+
+#[test]
 fn catalog_logos_are_shown_unless_switched_off() {
     let shell = ShellState { catalog_logos: false, ..Default::default() };
     let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();

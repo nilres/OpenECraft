@@ -758,6 +758,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF içe aktarma başarısız oldu: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF, {} sayfası olarak içe aktarıldı: {} çizim öğesi, {} metin
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF, {} sayfası olarak içe aktarıldı: {} çizim öğesi, {} metin (içe aktarılmayan: {})
+Dark grid	Koyu ızgara
 Dash-dot	Çizgi-nokta
 Dashed	Kesik çizgili
 Data of the project: {}	Projenin verileri: {}
@@ -1414,6 +1415,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	Filtrelenmiş satırlarda
 In the middle of the first wire	İlk telin ortasına
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Ön veya sağ çatı yüzeyinin ortasında, düz çatıda öne eğimli; yerine taşıyın
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	Sayfa düzenleyicide, sembol düzenleyicide, kat planında ve saha görünümünde; asla yazdırılmaz veya dışa aktarılmaz
 In the project	Projede
 In the structure of the current page	Geçerli sayfanın yapısında
 Include manually set numbers	Manuel olarak ayarlanan numaraları dahil et
@@ -1519,6 +1521,7 @@ Label field	Yazı alanı
 Labeling scheme	Etiketleme şeması
 Landscape	Yatay
 Large dot	Büyük nokta
+Large points	Büyük noktalar
 Larger texts and buttons for a touch screen at the workbench	Tezgâhtaki dokunmatik ekran için daha büyük metinler ve düğmeler
 Larger than the drawing area of the page ({} x {} mm)	Sayfanın çizim alanından büyük ({} x {} mm)
 Largest	En büyük
@@ -1572,6 +1575,7 @@ Level {} of building {}	{1} binasının {0} katı
 Levels	Katlar
 Library	Kütüphane
 Library files changed by another program were applied ({}): {}	Başka bir program tarafından değiştirilen kütüphane dosyaları uygulandı ({}): {}
+Light grid	Açık ızgara
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Aydınlatma hesaplaması: bir seviyenin odaları, armatürleri ve hesaplanan aydınlık şiddeti harita olarak
 Lighting data	Aydınlatma verileri
 Lighting results	Aydınlatma sonuçları
@@ -1680,6 +1684,8 @@ Measure in the site plan: click two points for the distance, how far east and no
 Measured	Ölçülen
 Measures against common cause failure (at least 65 points)	Ortak nedenli arızalara karşı önlemler (en az 65 puan)
 Median illuminance outside	Dış aydınlık şiddetinin medyanı
+Medium grid	Orta ızgara
+Medium points	Orta noktalar
 Merge a symbol library file	Bir sembol kütüphanesi dosyasını birleştir
 Merge devices	Cihazları birleştir
 Merged with the parts already known: {}	Zaten bilinen parçalarla birleştirildi: {}
@@ -2912,6 +2918,7 @@ Slat distance	Lamel aralığı
 Slat width	Lamel genişliği
 Slot depth	Kanal derinliği
 Slots	Slotlar
+Small points	Küçük noktalar
 Smallest	En küçük
 Smallest cross-section of control circuits	Kumanda devrelerinin en küçük kesiti
 Smallest cross-section of power circuits	Güç devrelerinin en küçük kesiti
@@ -3392,6 +3399,7 @@ These settings are edited in their panes:	Bu ayarlar kendi panellerinde düzenle
 They stay and shine with the field; otherwise the field takes their place	Kalırlar ve alanla birlikte yanarlar; aksi halde alan onların yerini alır
 They stay kept and are tried again at the next start.	Saklanmaya devam ederler ve sonraki başlatmada yeniden denenirler.
 Thickness	Kalınlık
+Thin lines	İnce çizgiler
 Thinner air needs more air flow	Daha seyrek hava daha fazla hava debisi gerektirir
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Bu çizim dışa aktarılmış bir antet değil. Önce bir anteti DXF veya DWG olarak dışa aktarın, bir CAD programında kendi antetinizi içine yerleştirin ve o dosyayı içe aktarın.
 This editor has the project open: close it, then try again	Proje bu düzenleyicide açık: kapatın, ardından yeniden deneyin

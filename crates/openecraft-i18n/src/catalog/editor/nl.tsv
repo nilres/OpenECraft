@@ -749,6 +749,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF importeren mislukt: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF geïmporteerd als pagina {}: {} tekenelementen, {} teksten
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF geïmporteerd als pagina {}: {} tekenelementen, {} teksten (niet geïmporteerd: {})
+Dark grid	Donker raster
 Dash-dot	Streep-punt
 Dashed	Gestreept
 Data of the project: {}	Gegevens van het project: {}
@@ -1400,6 +1401,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	In de gefilterde rijen
 In the middle of the first wire	In het midden van de eerste draad
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	In het midden van het voorste of rechter dakvlak, op een plat dak naar voren gekanteld; verplaats het naar zijn plek
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	In de pagina-editor, de symbooleditor, de plattegrond en de veldweergave; wordt nooit afgedrukt of geëxporteerd
 In the project	In het project
 In the structure of the current page	In de structuur van de huidige pagina
 Include manually set numbers	Handmatig ingestelde nummers meenemen
@@ -1505,6 +1507,7 @@ Label field	Labelveld
 Labeling scheme	Markeringsschema
 Landscape	Liggend
 Large dot	Grote punt
+Large points	Grote punten
 Larger texts and buttons for a touch screen at the workbench	Grotere teksten en knoppen voor een aanraakscherm aan de werkbank
 Larger than the drawing area of the page ({} x {} mm)	Groter dan het tekengebied van de pagina ({} x {} mm)
 Largest	Grootste
@@ -1557,6 +1560,7 @@ Level {} of building {}	Verdieping {} van gebouw {}
 Levels	Verdiepingen
 Library	Bibliotheek
 Library files changed by another program were applied ({}): {}	Door een ander programma gewijzigde bibliotheekbestanden zijn toegepast ({}): {}
+Light grid	Licht raster
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Verlichtingsberekening: de ruimtes van een niveau met hun armaturen en de berekende verlichtingssterkte als kaart
 Lighting data	Verlichtingsgegevens
 Lighting results	Verlichtingsresultaten
@@ -1665,6 +1669,8 @@ Measure in the site plan: click two points for the distance, how far east and no
 Measured	Gemeten
 Measures against common cause failure (at least 65 points)	Maatregelen tegen uitval door een gemeenschappelijke oorzaak (minstens 65 punten)
 Median illuminance outside	Mediaan van de verlichtingssterkte buiten
+Medium grid	Middelsterk raster
+Medium points	Middelgrote punten
 Merge a symbol library file	Een symboolbibliotheekbestand samenvoegen
 Merge devices	Apparaten samenvoegen
 Merged with the parts already known: {}	Samengevoegd met al bekende artikelen: {}
@@ -2890,6 +2896,7 @@ Slat distance	Lamelafstand
 Slat width	Lamelbreedte
 Slot depth	Sleufdiepte
 Slots	Slots
+Small points	Kleine punten
 Smallest	Kleinste
 Smallest cross-section of control circuits	Kleinste doorsnede van stuurstroomkringen
 Smallest cross-section of power circuits	Kleinste doorsnede van hoofdstroomkringen
@@ -3362,6 +3369,7 @@ These settings are edited in their panes:	Deze instellingen worden in hun panele
 They stay and shine with the field; otherwise the field takes their place	Ze blijven en branden met het veld; anders neemt het veld hun plaats in
 They stay kept and are tried again at the next start.	Ze blijven bewaard en worden bij de volgende start opnieuw geprobeerd.
 Thickness	Dikte
+Thin lines	Dunne lijnen
 Thinner air needs more air flow	IJlere lucht vereist een grotere luchtstroom
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	Deze tekening is geen geëxporteerd titelblok. Exporteer er eerst een als DXF of DWG, plaats uw eigen titelblok erin met een CAD-programma en importeer dat bestand.
 This editor has the project open: close it, then try again	Deze editor heeft het project open: sluit het en probeer het opnieuw

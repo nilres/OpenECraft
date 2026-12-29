@@ -211,7 +211,6 @@ struct SnapCache {
 pub struct Palette {
     pub canvas: Color32,
     pub paper: Color32,
-    pub grid: Color32,
     pub line: Color32,
     pub wire: Color32,
     pub text: Color32,
@@ -244,11 +243,15 @@ impl Palette {
     }
 
     /// A white sheet under a drawing without a page (the panel layout, a floor plan) where white
-    /// sheets lie on a dark canvas: its black lines would vanish there. Nothing otherwise.
-    pub(crate) fn lay_sheet(&self, painter: &egui::Painter, sheet: Rect) {
-        if !self.dark && self.canvas == Palette::theme(true).canvas {
-            painter.rect_filled(sheet, 0.0, self.paper);
+    /// sheets lie on a dark canvas: its black lines would vanish there. Nothing otherwise. Gives
+    /// where a grid under the drawing belongs and the colour of its ground: the sheet, or else the
+    /// whole canvas.
+    pub(crate) fn lay_sheet(&self, painter: &egui::Painter, sheet: Rect) -> (Rect, Color32) {
+        if self.dark || self.canvas != Palette::theme(true).canvas {
+            return (painter.clip_rect(), self.canvas);
         }
+        painter.rect_filled(sheet, 0.0, self.paper);
+        (sheet.intersect(painter.clip_rect()), self.paper)
     }
 
     /// The colours of a dark or white sheet (`dark_sheet`) on the canvas of the theme (`dark`).
@@ -272,7 +275,6 @@ impl Palette {
             Palette {
                 canvas: Color32::from_rgb(18, 19, 22),
                 paper: Color32::from_rgb(32, 34, 38),
-                grid: Color32::from_rgb(70, 72, 78),
                 line: Color32::from_rgb(225, 225, 225),
                 wire: Color32::from_rgb(120, 175, 255),
                 text: Color32::from_rgb(232, 232, 232),
@@ -291,7 +293,6 @@ impl Palette {
             Palette {
                 canvas: Color32::from_rgb(190, 193, 198),
                 paper: Color32::WHITE,
-                grid: Color32::from_rgb(190, 190, 190),
                 line: Color32::BLACK,
                 wire: Color32::from_rgb(0, 40, 160),
                 text: Color32::BLACK,
@@ -2260,8 +2261,8 @@ impl Editor {
         let page_rect = Rect::from_min_max(self.w2s(rect, p(0.0, 0.0)), self.w2s(rect, p(self.frame.width(), self.frame.height())));
         painter.rect_filled(page_rect.translate(vec2(3.0, 3.0)), 0.0, Color32::from_black_alpha(60));
         painter.rect_filled(page_rect, 0.0, pal.paper);
-        if self.show_grid && editable && self.zoom * self.grid >= 7.0 {
-            self.draw_grid(&painter, rect, &pal);
+        if self.show_grid && editable {
+            self.draw_grid(&painter, page_rect, &pal);
         }
 
         let mut opts = Opts {
@@ -2756,23 +2757,13 @@ impl Editor {
         }
     }
 
-    fn draw_grid(&self, painter: &Painter, rect: Rect, pal: &Palette) {
-        let tl = self.s2w(rect, rect.min);
-        let br = self.s2w(rect, rect.max);
-        let g = self.grid;
-        let x0 = (tl.x.max(0.0) / g).ceil() as i32;
-        let x1 = (br.x.min(self.frame.width()) / g).floor() as i32;
-        let y0 = (tl.y.max(0.0) / g).ceil() as i32;
-        let y1 = (br.y.min(self.frame.height()) / g).floor() as i32;
-        let mut mesh = egui::Mesh::default();
-        let r = if self.zoom * g > 20.0 { 1.0 } else { 0.6 };
-        for gx in x0..=x1 {
-            for gy in y0..=y1 {
-                let c = self.w2s(rect, p(gx as f32 * g, gy as f32 * g));
-                mesh.add_colored_rect(Rect::from_center_size(c, vec2(r * 2.0, r * 2.0)), pal.grid);
-            }
+    /// The grid of the page; zoomed out only every second, fourth, … point.
+    fn draw_grid(&self, painter: &Painter, page: Rect, pal: &Palette) {
+        let mut step = self.zoom * self.grid;
+        while step > 0.0 && step < 7.0 {
+            step *= 2.0;
         }
-        painter.add(EShape::mesh(mesh));
+        crate::grid::Grid { area: page.intersect(painter.clip_rect()), origin: page.min, step, major: 1 }.draw(painter, pal.paper, pal.line);
     }
 
     /// An installation plan is drawn from the rooms of its level: a device, a door or

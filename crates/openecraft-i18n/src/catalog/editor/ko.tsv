@@ -728,6 +728,7 @@ DXF / DWG…	DXF / DWG…
 DXF import failed: {}	DXF 가져오기 실패: {}
 DXF imported as page {}: {} drawing elements, {} texts	DXF를 페이지 {}(으)로 가져옴: 도면 요소 {}개, 텍스트 {}개
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF를 페이지 {}(으)로 가져옴: 도면 요소 {}개, 텍스트 {}개(가져오지 않음: {})
+Dark grid	어두운 그리드
 Dash-dot	일점쇄선
 Dashed	파선
 Data of the project: {}	프로젝트 데이터: {}
@@ -1362,6 +1363,7 @@ In the browser only services that allow requests from web pages work (Anthropic 
 In the filtered rows	필터링된 행에서
 In the middle of the first wire	첫 번째 전선의 가운데에
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	앞쪽 또는 오른쪽 지붕면 가운데, 평지붕에서는 앞쪽으로 기울임; 제자리로 옮기세요
+In the page editor, the symbol editor, the floor plan and the field view; never printed or exported	페이지 편집기, 심볼 편집기, 평면도, 필드 보기에 표시되며 인쇄되거나 내보내지지 않습니다
 In the project	프로젝트 내
 In the structure of the current page	현재 페이지의 구조로
 Include manually set numbers	수동으로 설정한 번호 포함
@@ -1461,6 +1463,7 @@ Label field	레이블 필드
 Labeling scheme	라벨링 스키마
 Landscape	가로
 Large dot	큰 점
+Large points	큰 점
 Larger texts and buttons for a touch screen at the workbench	작업대 터치스크린을 위한 더 큰 글자와 버튼
 Larger than the drawing area of the page ({} x {} mm)	페이지의 도면 영역({} x {} mm)보다 큼
 Largest	최대
@@ -1510,6 +1513,7 @@ Level of this kind of message	이 메시지 종류의 수준
 Level {} added to building {}; new rooms go onto it	건물 {1}에 층 {0}을(를) 추가했습니다. 새 실은 이 층에 놓입니다
 Level {} of building {}	건물 {1}의 {0}층
 Library	라이브러리
+Light grid	밝은 그리드
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	조명 계산: 레벨의 방과 그 조명기구, 계산된 조도를 지도로 표시
 Lighting data	조명 데이터
 Lighting results	조명 결과
@@ -1617,6 +1621,8 @@ Measure in the site plan: click two points for the distance, how far east and no
 Measured	측정값
 Measures against common cause failure (at least 65 points)	공통 원인 고장에 대한 대책(최소 65점)
 Median illuminance outside	바깥 조도의 중앙값
+Medium grid	중간 그리드
+Medium points	중간 점
 Merge a symbol library file	심볼 라이브러리 파일 병합
 Merge devices	장치 결합
 Merged with the parts already known: {}	이미 알려진 부품과 병합됨: {}
@@ -2796,6 +2802,7 @@ Slat distance	슬랫 간격
 Slat width	슬랫 너비
 Slot depth	홈 깊이
 Slots	슬롯
+Small points	작은 점
 Smallest	최소
 Smallest cross-section of control circuits	제어 회로의 최소 단면적
 Smallest cross-section of power circuits	전력 회로의 최소 단면적
@@ -3249,6 +3256,7 @@ These settings are edited in their panes:	이 설정은 각 창에서 편집합�
 They stay and shine with the field; otherwise the field takes their place	그대로 유지되며 배열과 함께 빛을 냅니다. 없으면: 배열이 그 자리를 대신합니다
 They stay kept and are tried again at the next start.	보관된 상태로 유지되며 다음 시작 시 다시 시도합니다.
 Thickness	두께
+Thin lines	가는 선
 Thinner air needs more air flow	공기가 희박하면 더 많은 풍량이 필요합니다
 This drawing is no exported title block. Export one as DXF or DWG first, place your own in it with a CAD program and import that file.	이 도면은 내보낸 표제란이 아닙니다. 먼저 표제란을 DXF 또는 DWG로 내보내고, CAD 프로그램에서 자신의 표제란을 배치한 후 그 파일을 가져오십시오.
 This editor has the project open: close it, then try again	이 편집기에 프로젝트가 열려 있습니다. 닫은 후 다시 시도하십시오
