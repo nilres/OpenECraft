@@ -60,6 +60,45 @@ fn the_topology_is_stored_and_edited() {
 }
 
 #[test]
+fn a_harness_is_laid_out_in_an_enclosure_and_taken_out_again() {
+    let mut s = demo_session();
+    let prj = s.project().unwrap();
+    let topology = |s: &mut Session| run(s, "harness_topology", json!({ "harness": "-WH1" })).unwrap();
+    let node = |t: &Value, id: &str| t["nodes"].as_array().unwrap().iter().find(|n| n["id"] == id).unwrap().clone();
+    // The last enclosure: its coordinates are not those of the layout.
+    let last = prj.layout.enclosures.len() - 1;
+    let (name, space) = (prj.layout.enclosures[last].name.clone(), prj.layout.enclosures[last].id);
+    run(&mut s, "store_harness_topology", json!({ "harness": "-WH1" })).unwrap();
+    let stored = s.project().unwrap().harnesses[0].clone();
+    assert!(topology(&mut s)["enclosure"].is_null());
+    let placed = run(&mut s, "place_harness", json!({ "harness": "-WH1", "enclosure": name })).unwrap();
+    assert_eq!(placed["enclosure"], name.as_str());
+    let h = s.project().unwrap().harnesses[0].clone();
+    assert_eq!(h.space, space);
+    let on = h.nodes.iter().find(|n| n.item != 0).unwrap().clone();
+    // Read and written again, the place is the same; the node is put by hand from now on.
+    let read = node(&placed, &on.name)["position"].clone();
+    let set = run(&mut s, "set_harness_node", json!({ "harness": "-WH1", "id": on.name, "x": read[0], "y": read[1], "z": read[2] })).unwrap();
+    assert_eq!(node(&set, &on.name)["position"], read);
+    let of = |s: &mut Session, id: u64| s.project().unwrap().harnesses[0].nodes.iter().find(|n| n.id == id).unwrap().clone();
+    assert_eq!(of(&mut s, on.id).item, 0);
+    // Its devices given again, it stands on them.
+    let devices = on.connectors.iter().map(|c| c.to_string()).collect::<Vec<_>>().join(",");
+    let set = run(&mut s, "set_harness_node", json!({ "harness": "-WH1", "id": on.name, "connectors": devices })).unwrap();
+    assert_eq!((of(&mut s, on.id).item, &node(&set, &on.name)["position"]), (on.item, &read));
+    // A node that takes them over is mounted, and the one that has none left stays where it stood.
+    let set = run(&mut s, "set_harness_node", json!({ "harness": "-WH1", "id": "NX", "connectors": devices })).unwrap();
+    assert_eq!((of(&mut s, on.id).item, &node(&set, &on.name)["position"], &node(&set, "NX")["position"]), (0, &read, &read));
+    run(&mut s, "set_harness_node", json!({ "harness": "-WH1", "id": "NX", "remove": true })).unwrap();
+    assert_eq!(run(&mut s, "release_harness", json!({ "harness": "-WH1" })).unwrap()["released"], true);
+    assert_eq!(run(&mut s, "release_harness", json!({ "harness": "-WH1" })).unwrap()["released"], false);
+    let h = s.project().unwrap().harnesses[0].clone();
+    assert_eq!((h.space, &h.segments), (0, &stored.segments));
+    assert!(run(&mut s, "place_harness", json!({ "harness": "-WH1", "enclosure": "+NOWHERE" })).unwrap_err().contains("No enclosure"));
+    assert!(run(&mut s, "release_harness", json!({ "harness": "-WH9" })).unwrap_err().contains("No harness"));
+}
+
+#[test]
 fn protections_fixings_ends_and_parts() {
     let mut s = demo_session();
     let p = run(&mut s, "set_harness_protection", json!({ "harness": "-WH1", "id": "P1", "kind": "corrugated_tube", "part": "NW10", "start": 0.1 })).unwrap();
@@ -105,6 +144,9 @@ fn the_harness_commands_make_typed_steps_that_undo() {
     let prj = step(&p, &prj, "set_harness_end", json!({ "harness": "-WH1", "device": "-S1", "terminal": "RING-M4", "strip": 6.0, "usage": "ring terminal" }), true, &[]);
     let prj = step(&p, &prj, "set_harness_part", json!({ "harness": "-WH1", "part": "BAG-1", "kind": "co_pack", "count": 3 }), true, &[]);
     let prj = step(&p, &prj, "set_harness_line", json!({ "harness": "-WH1", "line": "-W1" }), true, &[]);
+    let cabinet = prj.layout.enclosures[0].name.clone();
+    let prj = step(&p, &prj, "place_harness", json!({ "harness": "-WH1", "enclosure": cabinet }), true, &[]);
+    let prj = step(&p, &prj, "release_harness", json!({ "harness": "-WH1" }), true, &[]);
     let prj = step(&p, &prj, "clear_harness_topology", json!({ "harness": "-WH1" }), true, &[]);
     step(&p, &prj, "set_harness_node", json!({ "harness": "-WH1", "id": "NY", "x": 1.0 }), true, &[]);
 }

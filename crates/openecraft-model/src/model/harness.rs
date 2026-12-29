@@ -40,6 +40,10 @@ pub struct Harness {
     /// is derived from the panel layout or generated ([`crate::harness::topology`]).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub nodes: Vec<Node>,
+    /// The enclosure (cabinet or room) the harness is laid out in, by ID: the positions of its nodes and the points of its
+    /// segments are coordinates of it (x right, y down, z from the rear wall). 0: none, they are layout coordinates.
+    #[serde(skip_serializing_if = "crate::model::stored_default")]
+    pub space: u64,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub segments: Vec<Segment>,
     /// Wire protections (tape, tubes …) on segments.
@@ -201,8 +205,9 @@ impl Harness {
         covered.chain(fixings.iter_mut().map(|f| &mut f.segment)).for_each(|p| bind(p, &rows));
     }
 
-    /// Drops the stored topology. What names a node or a segment of it keeps the name, by which it is found in the derived one.
+    /// Drops the stored topology. What names a node or a segment of it keeps the name, by which it is found in the derived one. It is laid out in no enclosure any more.
     pub fn drop_topology(&mut self) {
+        self.space = 0;
         let named = |place: &mut Place, rows: &[(u64, String)]| {
             if let Some(i) = place.find(rows.iter().map(|(id, name)| (*id, name.as_str()))).filter(|_| *place != Place::Unset) {
                 *place = rows[i].1.as_str().into();
@@ -219,7 +224,7 @@ impl Harness {
         let Harness { length, nodes, segments, protections, fixings, ends, .. } = self;
         f(length);
         for n in nodes {
-            n.pos.iter_mut().for_each(&mut f);
+            n.pos.iter_mut().chain(&mut n.mounted).for_each(&mut f);
             f(&mut n.bend_radius);
         }
         for s in segments {
@@ -272,8 +277,15 @@ pub struct Node {
     pub id: u64,
     /// `N1`, unique in the harness.
     pub name: String,
-    /// Position, mm (layout coordinates: x right, y down, z from the rear wall).
+    /// Position, mm (layout coordinates, or those of [`Harness::space`]: x right, y down, z from the rear wall). Of a node
+    /// mounted on an item it is used only when the item is gone.
     pub pos: V3,
+    /// The item of the panel layout the node is mounted on, by ID; it stands where the item stands. 0: none.
+    #[serde(skip_serializing_if = "crate::model::stored_default")]
+    pub item: u64,
+    /// Where the item stood when the node was mounted on it, in coordinates of the space.
+    #[serde(skip_serializing_if = "crate::model::stored_default")]
+    pub mounted: V3,
     /// Device tags of the connectors at this node, each with its device by id in memory.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub connectors: Vec<DeviceText>,

@@ -3,8 +3,8 @@
 //!
 //! Inputs, each by the id of the harness:
 //!
-//! - `harness`: its length, nodes and segments, compared each time it is asked for, so an edit of it shows before the
-//!   next analysis.
+//! - `harness`: its length, nodes and segments in layout coordinates ([`super::space::in_layout`]), compared each time it
+//!   is asked for, so an edit of it shows before the next analysis.
 //! - `harness_listed`: its connections as wires, with the lengths of the panel wiring; `harness_ways`: their 3D routes,
 //!   only of a harness without a stored topology. Taken from an analysis once.
 //!
@@ -19,7 +19,7 @@
 
 use super::rules::{self, WireSteps};
 use super::topology::{self, Topology};
-use super::{joined, listed, measured, Harness, HarnessWire, Wired};
+use super::{joined, listed, measured, space, Harness, HarnessWire, Wired};
 use crate::model::Project;
 use openecraft_parts::vec3::V3;
 use openecraft_query::{Db, Durability, Error, Query};
@@ -115,6 +115,8 @@ pub struct HarnessQueries {
     /// The harnesses whose wires and whose routes were taken from the analysis, with the tag they were looked up by.
     taken: HashMap<u64, String>,
     ways: HashSet<u64>,
+    /// The harnesses laid out in an enclosure, each with itself in layout coordinates by this analysis.
+    placed: HashMap<u64, (Harness, Harness)>,
     /// The harnesses with inputs.
     held: HashSet<u64>,
 }
@@ -155,6 +157,7 @@ impl HarnessQueries {
             self.places = Places::new(an);
             self.taken.clear();
             self.ways.clear();
+            self.placed.clear();
             let gone: Vec<u64> = self.held.iter().copied().filter(|id| prj.harnesses.iter().all(|x| x.id != *id)).collect();
             for name in ["harness", "harness_listed", "harness_steps", "harness_ways"] {
                 self.db.remove_inputs(name, &gone);
@@ -164,7 +167,11 @@ impl HarnessQueries {
             });
         }
         self.held.insert(h.id);
-        let read = Harness { length: h.length, nodes: h.nodes.clone(), segments: h.segments.clone(), ..Default::default() };
+        if h.space != 0 && self.placed.get(&h.id).is_none_or(|(was, _)| !was.same(h)) {
+            self.placed.insert(h.id, (h.clone(), space::in_layout(prj, an, h).into_owned()));
+        }
+        let own = self.placed.get(&h.id).filter(|_| h.space != 0).map_or(h, |(_, own)| own);
+        let read = Harness { length: h.length, nodes: own.nodes.clone(), segments: own.segments.clone(), ..Default::default() };
         self.db.set_input("harness", &h.id, Bundle(read), Durability::Low);
         if self.taken.get(&h.id) != Some(&h.tag) {
             self.taken.insert(h.id, h.tag.clone());

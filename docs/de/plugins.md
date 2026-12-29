@@ -1067,6 +1067,8 @@ mit ihrer ganzen Leitung in einen Kabelbaum. `create_harness` (`tag`, sonst das 
 `edit_harness` (`tag`, `description`, `part`, `length`) und `delete_harness` legen einen Kabelbaum an, ändern und löschen
 ihn; `assign_harness` (`harness`, `connections`) nimmt Verbindungen in ihn auf, jede mit ihren beiden Enden
 (`-S1:13|-K1:A1`) oder ihrem Schlüssel und durch Semikolon getrennt, und nimmt sie mit leerem `harness` heraus.
+`place_harness` (`harness`, `enclosure`) legt einen Kabelbaum in ein Gehäuse, sodass seine gespeicherte Topologie sich
+mit ihm bewegt und die Knoten seiner Steckverbinder auf ihren Geräten stehen, und `release_harness` nimmt ihn wieder heraus.
 Die Nummer einer Verbindung steht auf ihren Definitionspunkten (gesetzte Punkte zuerst: auf
 einer Verbindung zwischen zwei Anschlüssen der entlang der Leiter näher an ihrer Quelle,
 sonst die kleinste ID); die Prüfung `conflicting_definition_points` meldet eine Verbindung,

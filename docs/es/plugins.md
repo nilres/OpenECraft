@@ -1066,6 +1066,8 @@ línea. `create_harness` (`tag`, o el siguiente identificador libre en `structur
 `part`, `length`) y `delete_harness` crean, cambian y eliminan un mazo; `assign_harness` (`harness`, `connections`) pone
 conexiones en él, cada una por sus dos extremos (`-S1:13|-K1:A1`) o por su clave, separadas por punto y coma, y las saca
 con un `harness` vacío.
+`place_harness` (`harness`, `enclosure`) tiende un mazo en una envolvente, de modo que su topología guardada se mueve con
+ella y los nodos de sus conectores están en sus aparatos, y `release_harness` lo saca de nuevo.
 El número de una conexión está en sus puntos de definición (los puntos colocados primero:
 en una conexión entre dos puntos de conexión el más cercano a su origen a lo largo de los
 hilos, si no el ID más bajo); la comprobación `conflicting_definition_points` informa de

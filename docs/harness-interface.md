@@ -32,7 +32,19 @@ bundle diameter of its wires. The topology comes from, in this order:
 3. otherwise a **generated** star around a common node, as on the nailboard.
 
 Coordinates are those of the panel layout: x right, y down, z from the rear wall, in
-millimetres. Wires that are not routed in the panel layout get their length from a
+millimetres.
+
+A harness can be laid out in an enclosure, a cabinet or a room (`place_harness`, or *Enclosure* in the harness
+window; `release_harness` or *none* takes it out). Its topology, the derived one if none is stored, then moves
+with the enclosure, and each connector node stands where the device of its first connector stands: in the
+enclosure, in its line-up or, for a room, in a cabinet of the room, on the plate, a wall, a mounting plane or
+the closed door. The commands `harness_topology`, `set_harness_node` and `set_harness_segment` and the harness
+window then give and take coordinates of the enclosure; this interface, KBL and glTF keep those of the panel
+layout. A node given a position by hand leaves its device; given its connectors again, it stands on it. The
+check *Harnesses* reports an enclosure or device that is gone and a connector in an enclosure the harness
+cannot reach. A harness in no enclosure is not changed by any of this.
+
+Wires that are not routed in the panel layout get their length from a
 stored topology (the sum of the formboard lengths of their segments).
 
 Protections (tape, tube, corrugated tube, braided sleeve, heat shrink) cover a part
@@ -178,6 +190,7 @@ the `Specified_…` occurrences of assembly parts.
 | `harness_data` | the harness interface document (one or all harnesses) |
 | `harness_topology` | nodes, segments, the way of each wire, problems |
 | `store_harness_topology`, `clear_harness_topology` | store the derived topology for editing, drop it |
+| `place_harness`, `release_harness` | lay the harness out in an enclosure (`enclosure`), take it out again |
 | `set_harness_node`, `set_harness_segment` | add, change or remove nodes and segments (stores the derived topology first); no wire is laid through a segment that is `closed` |
 | `set_harness_protection`, `set_harness_fixing` | protections and fixings |
 | `set_harness_end` | terminal, seal, cavity plug, stripping length and KBL usage of a connector or pin |

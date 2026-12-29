@@ -9,6 +9,7 @@ use super::edit_copy;
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
+use openecraft_core::harness::space;
 use openecraft_core::harness::topology::{self, Source, Topology};
 use openecraft_core::harness::{self, FixingKind, Harness, Place, ProtectionKind, Wired};
 use openecraft_core::model::harness::End;
@@ -61,6 +62,8 @@ pub enum Step {
     Store(usize, u64),
     /// Drops the stored topology.
     Clear(usize, u64),
+    /// Lays the harness out in the enclosure of the name, or in none.
+    Place(usize, u64, Option<String>),
     /// A new protection.
     AddProtection(usize, u64),
     /// Removes the protection of the index and the name.
@@ -77,11 +80,13 @@ pub struct At {
     pub row: usize,
     pub id: u64,
     pub commands: bool,
+    /// Where the coordinates of its nodes start in the layout ([`space::origin`]).
+    pub origin: [f32; 3],
 }
 
 /// The commands the clicks of the pane run are there (the plugin of the harnesses is switched on).
 pub fn commands_on(plugins: &Plugins) -> bool {
-    ["store_harness_topology", "clear_harness_topology", "set_harness_protection", "set_harness_fixing"].iter().all(|c| plugins.command(c).is_some())
+    ["store_harness_topology", "clear_harness_topology", "place_harness", "release_harness", "set_harness_protection", "set_harness_fixing"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks that run its commands are unavailable.
@@ -196,7 +201,7 @@ pub fn harness_pane(session: &mut Session, plugins: &Plugins, st: &mut HarnessUi
                     if ws.iter().any(|w| w.length <= 0.0) {
                         ui.colored_label(crate::style::lock(), tr("Some wires have no length: place their devices in the panel layout or set the field length."));
                     }
-                    let at = At { row: hi, id: session.prj.harnesses[hi].id, commands };
+                    let at = At { row: hi, id: session.prj.harnesses[hi].id, commands, origin: space::origin(&session.prj.layout, &session.prj.harnesses[hi]) };
                     let stale = harness::stale(&session.prj, an);
                     let h = &session.prj.harnesses[hi];
                     ui.collapsing(tr_fmt!("Connections ({})", h.wires.len() + h.lines.len() + h.connections.len()), |ui| {
@@ -232,7 +237,10 @@ pub fn harness_pane(session: &mut Session, plugins: &Plugins, st: &mut HarnessUi
                     let problems = topology::problems_in(&session.prj, h, &ws, &t).len();
                     let devices: Vec<String> = harness::connectors(&ws).into_iter().map(|c| c.device).collect();
                     let h = &mut after[hi];
-                    ui.collapsing(tr("3D topology"), |ui| topology_section(ui, &mut st.view, h, &t, problems, at, &mut steps));
+                    ui.collapsing(tr("3D topology"), |ui| {
+                        enclosure_choice(ui, &session.prj, h, at, &mut steps);
+                        topology_section(ui, &mut st.view, h, &t, problems, at, &mut steps);
+                    });
                     ui.collapsing(tr_fmt!("Protections and fixings ({})", h.protections.len() + h.fixings.len()), |ui| protections_section(ui, h, &t, at, &mut steps));
                     ui.collapsing(tr("End treatment of the connectors"), |ui| ends_section(ui, h, &devices));
                     openecraft_ui::ui_kit::hairline(ui);
@@ -366,7 +374,7 @@ fn own_command(prj: &Project, step: &Step) -> Option<(&'static str, serde_json::
 pub fn harness_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<Option<String>, String> {
     // Removing an entry runs a command only where the command does the same (`by_command`).
     let command_step = match &step {
-        Step::Store(..) | Step::Clear(..) | Step::AddProtection(..) | Step::AddFixing(..) => true,
+        Step::Store(..) | Step::Clear(..) | Step::Place(..) | Step::AddProtection(..) | Step::AddFixing(..) => true,
         Step::RemoveProtection(row, id, index, _) => at_ref(&session.prj, *row, *id).is_ok_and(|h| by_command(&h.protections.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), *index)),
         Step::RemoveFixing(row, id, index, _) => at_ref(&session.prj, *row, *id).is_ok_and(|h| by_command(&h.fixings.iter().map(|f| f.name.as_str()).collect::<Vec<_>>(), *index)),
         _ => false,
@@ -422,6 +430,8 @@ pub fn harness_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
         .map(|()| None),
         Step::Store(row, id) => command(session, "store_harness_topology", row, id, json!({})),
         Step::Clear(row, id) => command(session, "clear_harness_topology", row, id, json!({})),
+        Step::Place(row, id, Some(enclosure)) => command(session, "place_harness", row, id, json!({ "enclosure": enclosure })),
+        Step::Place(row, id, None) => command(session, "release_harness", row, id, json!({})),
         Step::AddProtection(row, id) => {
             let new = session.prj.harnesses.get(row).map_or_else(String::new, |h| next_id("P", &h.protections.iter().map(|p| p.name.as_str()).collect::<Vec<_>>()));
             command(session, "set_harness_protection", row, id, json!({ "id": new }))
@@ -469,6 +479,35 @@ pub fn source_text(s: Source) -> &'static str {
     }
 }
 
+/// The enclosure the harness is laid out in.
+fn enclosure_choice(ui: &mut egui::Ui, prj: &Project, h: &Harness, at: At, steps: &mut Vec<Step>) {
+    let own = space::space_of(&prj.layout, h);
+    let shown = match own {
+        Some(k) => prj.layout.enclosures[k].name.clone(),
+        None if h.space != 0 => format!("#{}", h.space),
+        None => tr("none").to_string(),
+    };
+    ui.horizontal(|ui| {
+        ui.label(tr("Enclosure"));
+        ui.add_enabled_ui(at.commands, |ui| {
+            egui::ComboBox::from_id_salt("harness_enclosure").selected_text(shown).show_ui(ui, |ui| {
+                if ui.selectable_label(h.space == 0, tr("none")).clicked() && h.space != 0 {
+                    steps.push(Step::Place(at.row, at.id, None));
+                }
+                for (k, e) in prj.layout.enclosures.iter().enumerate() {
+                    if ui.selectable_label(own == Some(k), &e.name).clicked() {
+                        // The one it is in too: its connectors are mounted again.
+                        steps.push(Step::Place(at.row, at.id, Some(e.name.clone())));
+                    }
+                }
+            });
+        })
+        .response
+        .on_hover_text(tr("The bundle moves with the enclosure, and its connectors stand where their devices stand"))
+        .on_disabled_hover_text(plugin_off());
+    });
+}
+
 pub fn topology_section(ui: &mut egui::Ui, view: &mut usize, h: &mut Harness, t: &Topology, problems: usize, at: At, steps: &mut Vec<Step>) {
     ui.horizontal_wrapped(|ui| {
         ui.label(source_text(t.source));
@@ -495,17 +534,25 @@ pub fn topology_section(ui: &mut egui::Ui, view: &mut usize, h: &mut Harness, t:
             ui.end_row();
             for (i, n) in t.nodes.iter().enumerate() {
                 ui.monospace(&n.name);
+                let place = |ui: &mut egui::Ui| {
+                    for (p, o) in n.pos.iter().zip(at.origin) {
+                        ui.label(format!("{:.0}", p - o));
+                    }
+                };
                 match h.nodes.get_mut(i).filter(|s| editable && s.id == n.id) {
                     Some(s) => {
-                        for p in &mut s.pos {
-                            ui.add(egui::DragValue::new(p).speed(1.0).suffix(" mm"));
+                        if s.item != 0 {
+                            // Mounted on its device.
+                            place(ui);
+                        } else {
+                            for p in &mut s.pos {
+                                ui.add(egui::DragValue::new(p).speed(1.0).suffix(" mm"));
+                            }
                         }
                         ui.add(egui::DragValue::new(&mut s.bend_radius).speed(1.0).range(0.0..=10_000.0).clamp_existing_to_range(false).suffix(" mm"));
                     }
                     None => {
-                        for p in n.pos {
-                            ui.label(format!("{p:.0}"));
-                        }
+                        place(ui);
                         ui.label(if n.bend_radius > 0.0 { format!("{:.0} mm", n.bend_radius) } else { "–".into() });
                     }
                 }

@@ -6,7 +6,7 @@
 //! node like on the nailboard (branch lengths fitted to the wire lengths).
 
 use super::rules::{self, WireSteps};
-use super::{bundle_diameter, HarnessWire};
+use super::{bundle_diameter, space, HarnessWire};
 use crate::harness::Wired;
 use crate::model::harness::{Harness, Node as StoredNode, Place, Segment as StoredSegment};
 use crate::model::{natural_cmp, Project};
@@ -200,23 +200,26 @@ pub fn of(prj: &Project, an: &dyn Wired, tag: &str) -> Option<Topology> {
 }
 
 pub fn build(prj: &Project, an: &dyn Wired, h: &Harness, wires: &[HarnessWire]) -> Topology {
-    if h.nodes.is_empty() { derive(prj, an, wires) } else { stored(h, wires, &rules::steps(prj, h, wires)) }
+    if h.nodes.is_empty() { derive(prj, an, wires) } else { stored(&space::in_layout(prj, an, h), wires, &rules::steps(prj, h, wires)) }
 }
 
 /// Stores the derived topology in the harness for editing; returns the number of
 /// nodes and segments (`None`: no harness with the tag). Over a stored one, a node with the same connectors, a branch
-/// point at the same place or between the same nodes, and a segment between the same nodes keep their IDs and names.
+/// point at the same place or between the same nodes, and a segment between the same nodes keep their IDs and names. One
+/// laid out in an enclosure stays there.
 pub fn store(prj: &mut Project, an: &dyn Wired, tag: &str) -> Option<(usize, usize)> {
     let ws = super::wires(prj, an, tag);
     let t = derive(prj, an, &ws);
     let at = prj.harnesses.iter().position(|h| h.tag == tag)?;
+    let laid_out = space::space_of(&prj.layout, &prj.harnesses[at]);
+    space::release(prj, an, tag);
     let (old_nodes, old_segments) = (prj.harnesses[at].nodes.clone(), prj.harnesses[at].segments.clone());
     let kept = same_nodes(&old_nodes, &old_segments, &t);
     let mut nodes: Vec<StoredNode> = Vec::new();
     for (n, kept) in t.nodes.iter().zip(&kept) {
         let id = kept.map_or_else(|| prj.new_id(), |k| old_nodes[k].id);
         let name = kept.map(|k| old_nodes[k].name.clone()).unwrap_or_default();
-        nodes.push(StoredNode { id, name, pos: n.pos.map(round), connectors: n.connectors.iter().map(|d| d.as_str().into()).collect(), bend_radius: n.bend_radius });
+        nodes.push(StoredNode { id, name, pos: n.pos.map(round), connectors: n.connectors.iter().map(|d| d.as_str().into()).collect(), bend_radius: n.bend_radius, ..Default::default() });
     }
     let taken: Vec<Option<String>> = nodes.iter().map(|n| (!n.name.is_empty()).then(|| n.name.clone())).collect();
     nodes.iter_mut().zip(free_names("N", t.nodes.iter().map(|n| &n.name), &taken)).for_each(|(n, name)| n.name = name);
@@ -251,7 +254,11 @@ pub fn store(prj: &mut Project, an: &dyn Wired, tag: &str) -> Option<(usize, usi
     let h = &mut prj.harnesses[at];
     (h.nodes, h.segments) = (nodes, segments);
     h.bind_places();
-    Some((h.nodes.len(), h.segments.len()))
+    let stored = (h.nodes.len(), h.segments.len());
+    if let Some(enclosure) = laid_out {
+        space::place(prj, an, tag, enclosure);
+    }
+    Some(stored)
 }
 
 /// The stored node each node of the derived topology `t` is: the one with the same connectors, for a branch point the
@@ -306,7 +313,7 @@ fn round(v: f32) -> f32 {
     (v * 10.0).round() / 10.0
 }
 
-/// Drops the stored topology (the derived one is used again).
+/// Drops the stored topology (the derived one is used again); the harness is laid out in no enclosure any more.
 pub fn clear(prj: &mut Project, tag: &str) -> bool {
     match prj.harnesses.iter_mut().find(|h| h.tag == tag) {
         Some(h) => {
@@ -327,7 +334,7 @@ fn finish(source: Source, nodes: Vec<Node>, mut segments: Vec<Segment>, routes: 
     Topology { source, nodes, segments, routes, skipped: Vec::new() }
 }
 
-/// `steps`: of the routing rules for each wire ([`rules::steps`]).
+/// `h`: in layout coordinates ([`space::in_layout`]); `steps`: of the routing rules for each wire ([`rules::steps`]).
 pub(super) fn stored(h: &Harness, wires: &[HarnessWire], steps: &[WireSteps]) -> Topology {
     let nodes: Vec<Node> = h.nodes.iter().map(|n| Node { id: n.id, name: n.name.clone(), pos: n.pos, connectors: n.connectors.iter().map(|d| d.to_string()).collect(), bend_radius: n.bend_radius }).collect();
     let at = |node: &Place| node.find(nodes.iter().map(|n| (n.id, n.name.as_str())));
@@ -746,6 +753,12 @@ pub enum Problem {
     /// The bend radius of a node is below the smallest bend radius of its bundle:
     /// (node, radius, smallest), mm.
     BendRadius(String, f32, f32),
+    /// The enclosure the harness is laid out in is gone.
+    SpaceGone,
+    /// The item a node is mounted on is gone: (node).
+    ItemGone(String),
+    /// A connector stands in an enclosure the harness cannot reach from its own.
+    OutOfReach(String),
 }
 
 /// Problems of the stored topology of a harness and of its protections and fixings.
@@ -784,6 +797,15 @@ pub fn problems_in(prj: &Project, h: &Harness, ws: &[HarnessWire], t: &Topology)
         let mut devices: Vec<&String> = ws.iter().flat_map(|w| [&w.from.0, &w.to.0]).collect();
         devices.sort_by(|a, b| natural_cmp(a, b));
         devices.dedup();
+        match space::space_of(&prj.layout, h) {
+            Some(own) => {
+                v.extend(h.nodes.iter().filter(|n| n.item != 0 && space::item(&prj.layout, n.item).is_none()).map(|n| Problem::ItemGone(n.name.clone())));
+                let out = |d: &&&String| crate::panel::locate(prj, d).is_some_and(|(ei, _)| !space::reaches(&prj.layout, own, ei));
+                v.extend(devices.iter().filter(out).map(|d| Problem::OutOfReach(d.to_string())));
+            }
+            None if h.space != 0 => v.push(Problem::SpaceGone),
+            None => {}
+        }
         for d in devices.into_iter().filter(|d| t.node_of(d).is_none()) {
             v.push(Problem::ConnectorWithoutNode(d.clone()));
         }

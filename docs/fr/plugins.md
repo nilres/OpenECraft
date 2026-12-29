@@ -1070,6 +1070,8 @@ dans un faisceau avec toute sa ligne. `create_harness` (`tag`, sinon le prochain
 `edit_harness` (`tag`, `description`, `part`, `length`) et `delete_harness` créent, modifient et suppriment un faisceau ;
 `assign_harness` (`harness`, `connections`) y met des liaisons, chacune par ses deux extrémités (`-S1:13|-K1:A1`) ou par
 sa clé, séparées par des points-virgules, et les retire avec un `harness` vide.
+`place_harness` (`harness`, `enclosure`) pose un faisceau dans une enveloppe, de sorte que sa topologie enregistrée se
+déplace avec elle et que les nœuds de ses connecteurs sont sur leurs appareils, et `release_harness` l'en retire.
 Le numéro d'une liaison est sur ses points de définition (les points placés d'abord : sur
 une liaison entre deux points de raccordement celui qui est le plus près de sa source le
 long des fils, sinon le plus petit ID) ; la vérification `conflicting_definition_points`

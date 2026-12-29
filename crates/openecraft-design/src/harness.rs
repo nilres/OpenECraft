@@ -14,6 +14,7 @@ pub use crate::model::harness::{sort_ends, End, ExtraPart, Fixing, FixingKind, H
 
 pub mod queries;
 pub mod rules;
+pub mod space;
 pub mod topology;
 
 /// KBL connector usages ([`End::usage`]).
@@ -290,7 +291,7 @@ pub fn wires(prj: &Project, an: &dyn Wired, tag: &str) -> Vec<HarnessWire> {
     let routed = |a: &str, b: &str| an.wiring().iter().find(|w| (w.from == a && w.to == b) || (w.from == b && w.to == a)).map(|w| w.length);
     let wires = listed(prj, an.connections().iter().filter(|c| c.harness == tag), &routed);
     match prj.harnesses.iter().find(|h| h.tag == tag) {
-        Some(h) => measured(h, &rules::steps(prj, h, &wires), wires),
+        Some(h) => measured(&space::in_layout(prj, an, h), &rules::steps(prj, h, &wires), wires),
         None => wires,
     }
 }
@@ -323,7 +324,7 @@ fn listed<'a>(prj: &Project, conns: impl Iterator<Item = &'a crate::netlist::Con
     v
 }
 
-/// The wires of the harness `h` with the lengths of those outside the panel layout: along the stored topology, if it
+/// The wires of the harness `h` (in layout coordinates, [`space::in_layout`]) with the lengths of those outside the panel layout: along the stored topology, if it
 /// routes them, otherwise the length of the harness.
 fn measured(h: &Harness, steps: &[rules::WireSteps], mut v: Vec<HarnessWire>) -> Vec<HarnessWire> {
     v.iter_mut().filter(|w| !w.routed).for_each(|w| w.length = h.length * 1000.0);

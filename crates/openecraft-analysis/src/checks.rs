@@ -1806,6 +1806,9 @@ fn check_harnesses(prj: &Project, an: &dyn Wired) -> Vec<Issue> {
                 Problem::OutOfRange(id) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: the location of {} is outside the segment (0 … 1)", h.tag, id),
                 Problem::ConnectorWithoutNode(dev) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: connector {} is at no node of the topology", h.tag, dev),
                 Problem::NotRouted(number, a, b) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: wire {} ({} – {}) has no way through the segments", h.tag, number, a, b),
+                Problem::SpaceGone => openecraft_core::issue!(Severity::Warning, None, "Harness {}: the enclosure it is laid out in is gone", h.tag),
+                Problem::ItemGone(node) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: the device node {} is mounted on is gone from the panel layout", h.tag, node),
+                Problem::OutOfReach(dev) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: connector {} stands in an enclosure the harness cannot reach from its own", h.tag, dev),
                 Problem::BendRadius(node, r, min) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: bend radius {} mm at node {} is below the smallest bend radius {} mm of the bundle", h.tag, format!("{r:.0}"), node, format!("{min:.0}")),
             }, Some(h.id)));
         }

@@ -6,9 +6,10 @@ use openecraft_core::harness::{joined, HarnessWire, Place};
 
 use openecraft_core::model::Project;
 
-use openecraft_core::harness::wires;
+use openecraft_core::harness::{space, wires};
 use openecraft_core::model::routing3d::{RouteRule, RouteStep, RuleTarget, Take};
-use openecraft_core::panel::network::Steps;
+use openecraft_core::panel::{self, network::Steps};
+use openecraft_core::parts::vec3::{dist, sub};
 use openecraft_core::sample::demo_project;
 use std::collections::BinaryHeap;
 
@@ -415,4 +416,144 @@ fn a_general_rule_leads_the_wires_of_the_harness_and_a_higher_rule_overrules_it(
     assert!(t.skipped.iter().any(|(w, s, by)| *w == single[0] && s.rule == 9102 && *by == Some(9101)));
     let said: Vec<String> = openecraft_core::routing3d::manual::rule_problems(&prj, &Analysis::build(&prj)).iter().map(|i| i.message()).collect();
     assert!(said.contains(&"Routing rule 2: step 1 is overruled by routing rule 1".to_string()), "{said:?}");
+}
+
+/// The demo project with the topology of -WH1 stored, -WH1 laid out in the first cabinet of the line-up its devices are in,
+/// and that topology before it was laid out.
+fn laid_out() -> (Project, usize, openecraft_core::harness::Harness) {
+    let (mut prj, an, _) = dressed();
+    let before = prj.harnesses[0].clone();
+    let device = before.nodes.iter().flat_map(|n| &n.connectors).find_map(|c| panel::locate(&prj, c)).unwrap().0;
+    let own = panel::lineup_of(&prj.layout, device)[0];
+    space::place(&mut prj, &an, "-WH1", own).unwrap();
+    (prj, own, before)
+}
+
+/// The nodes and curves of -WH1 in coordinates of its enclosure.
+fn in_enclosure(prj: &Project) -> Vec<[f32; 3]> {
+    let t = of(prj, &Analysis::build(prj), "-WH1").unwrap();
+    let o = space::origin(&prj.layout, &prj.harnesses[0]);
+    t.nodes.iter().map(|n| n.pos).chain(t.segments.iter().flat_map(|s| s.points.clone())).map(|q| sub(q, o)).collect()
+}
+
+fn equal(a: &[[f32; 3]], b: &[[f32; 3]]) -> bool {
+    a.len() == b.len() && a.iter().zip(b).all(|(p, q)| dist(*p, *q) < 0.01)
+}
+
+#[test]
+fn a_harness_put_into_a_cabinet_and_taken_out_has_the_same_places() {
+    let (mut prj, own, before) = laid_out();
+    let h = &prj.harnesses[0];
+    assert_eq!(h.space, prj.layout.enclosures[own].id);
+    assert!(h.nodes.iter().any(|n| n.item != 0));
+    assert_eq!(problems(&prj, &Analysis::build(&prj), h), Vec::new());
+    let an = Analysis::build(&prj);
+    assert!(space::release(&mut prj, &an, "-WH1") && !space::release(&mut prj, &an, "-WH1"));
+    assert_eq!(prj.harnesses[0], before);
+    // A harness without a topology gets the derived one.
+    clear(&mut prj, "-WH1");
+    space::place(&mut prj, &an, "-WH1", own).unwrap();
+    assert!(prj.harnesses[0].nodes.iter().any(|n| n.item != 0) && !prj.harnesses[0].segments.is_empty());
+    clear(&mut prj, "-WH1");
+    assert_eq!(prj.harnesses[0].space, 0);
+}
+
+#[test]
+fn a_wider_cabinet_to_the_left_leaves_the_bundle_in_its_cabinet() {
+    let (mut prj, own, _) = laid_out();
+    let left = panel::new_enclosure(&mut prj, panel::ENCLOSURE_PART, "+LEFT");
+    prj.layout.enclosures.push(left);
+    let left = prj.layout.enclosures.len() - 1;
+    assert!(panel::bay_left_of(&mut prj, left, own));
+    let (before, origin) = (in_enclosure(&prj), space::origin(&prj.layout, &prj.harnesses[0]));
+    prj.layout.enclosures[left].width += 200.0;
+    assert!((space::origin(&prj.layout, &prj.harnesses[0])[0] - origin[0] - 200.0).abs() < 0.01);
+    assert!(equal(&in_enclosure(&prj), &before));
+    // A device moved over to the neighbour is still reached, and its node stands there.
+    let i = prj.harnesses[0].nodes.iter().position(|n| n.item != 0).unwrap();
+    let item = prj.harnesses[0].nodes[i].item;
+    let from = prj.layout.enclosures.iter().position(|e| e.item(item).is_some()).unwrap();
+    let k = prj.layout.enclosures[from].items.iter().position(|it| it.id == item).unwrap();
+    let moved = prj.layout.enclosures[from].items.remove(k);
+    prj.layout.enclosures[left].items.push(moved);
+    let an = Analysis::build(&prj);
+    assert!(!problems(&prj, &an, &prj.harnesses[0]).iter().any(|p| matches!(p, Problem::OutOfReach(_) | Problem::ItemGone(_))));
+    let (x, start) = (of(&prj, &an, "-WH1").unwrap().nodes[i].pos[0], panel::positions(&prj.layout)[left][0]);
+    assert!(x >= start && x <= start + prj.layout.enclosures[left].width, "{x} {start}");
+}
+
+#[test]
+fn a_moved_device_takes_its_node_along() {
+    let (mut prj, _, stored) = laid_out();
+    let h = prj.harnesses[0].clone();
+    let i = h.nodes.iter().position(|n| n.item != 0).unwrap();
+    let nodes = |prj: &Project| of(prj, &Analysis::build(prj), "-WH1").unwrap().nodes.iter().map(|n| n.pos).collect::<Vec<_>>();
+    let before = nodes(&prj);
+    let item = prj.layout.enclosures.iter_mut().flat_map(|e| &mut e.items).find(|it| it.id == h.nodes[i].item).unwrap();
+    item.x += 37.0;
+    let after = nodes(&prj);
+    assert!((dist(before[i], after[i]) - 37.0).abs() < 0.1, "{:?} {:?}", before[i], after[i]);
+    let others = |v: &[[f32; 3]]| h.nodes.iter().zip(v).filter(|(n, _)| n.item != h.nodes[i].item).map(|(_, q)| *q).collect::<Vec<_>>();
+    assert!(equal(&others(&before), &others(&after)));
+    // The kept results show it with the new analysis.
+    let an = Analysis::build(&prj);
+    let kept = openecraft_core::harness::Wired::harness_topology(&an, &prj, &prj.harnesses[0]);
+    assert_eq!(*kept, build(&prj, &an, &prj.harnesses[0], &wires(&prj, &an, "-WH1")));
+    // Taken out of the cabinet, the node stays at the moved device and the others go back.
+    let mut out = prj.clone();
+    space::release(&mut out, &an, "-WH1");
+    let out: Vec<_> = out.harnesses[0].nodes.iter().map(|n| n.pos).collect();
+    assert!(dist(out[i], after[i]) < 0.01, "{:?} {:?}", out[i], after[i]);
+    assert_eq!(others(&out), others(&stored.nodes.iter().map(|n| n.pos).collect::<Vec<_>>()));
+}
+
+#[test]
+fn a_harness_stored_again_keeps_its_enclosure_its_nodes_and_their_devices() {
+    let (mut prj, ..) = laid_out();
+    let h = prj.harnesses[0].clone();
+    let an = Analysis::build(&prj);
+    store(&mut prj, &an, "-WH1").unwrap();
+    // A connector outside the layout stands at the length of its wires, which the stored bundle gives: it may move.
+    let kept = |h: &openecraft_core::harness::Harness| h.nodes.iter().filter(|n| n.item != 0 || n.connectors.is_empty()).cloned().collect::<Vec<_>>();
+    assert_eq!((prj.harnesses[0].space, kept(&prj.harnesses[0])), (h.space, kept(&h)));
+    assert!(prj.harnesses[0].nodes.iter().map(|n| n.id).eq(h.nodes.iter().map(|n| n.id)));
+}
+
+#[test]
+fn what_a_harness_in_a_cabinet_misses_there_is_reported() {
+    let (prj, own, _) = laid_out();
+    let found = |prj: &Project| problems(prj, &Analysis::build(prj), &prj.harnesses[0]);
+    let node = prj.harnesses[0].nodes.iter().find(|n| n.item != 0).unwrap().clone();
+    // The device leaves the layout: its node stays where it was mounted.
+    let mut gone = prj.clone();
+    gone.layout.enclosures.iter_mut().for_each(|e| e.items.retain(|it| it.id != node.item));
+    assert!(found(&gone).contains(&Problem::ItemGone(node.name.clone())), "{:?}", found(&gone));
+    let t = of(&gone, &Analysis::build(&gone), "-WH1").unwrap();
+    let at = t.nodes.iter().find(|n| n.id == node.id).unwrap().pos;
+    assert!(dist(sub(at, space::origin(&gone.layout, &gone.harnesses[0])), node.pos) < 0.01);
+    // It is laid out in a cabinet that stands apart from its devices.
+    let mut apart = prj.clone();
+    let other = panel::new_enclosure(&mut apart, panel::ENCLOSURE_PART, "+APART");
+    apart.harnesses[0].space = other.id;
+    apart.layout.enclosures.push(other);
+    assert!(found(&apart).iter().any(|p| matches!(p, Problem::OutOfReach(_))), "{:?}", found(&apart));
+    // The cabinet is gone.
+    let mut without = prj.clone();
+    without.harnesses[0].space = without.new_id();
+    assert!(found(&without).contains(&Problem::SpaceGone));
+    assert!(!found(&prj).contains(&Problem::SpaceGone) && own < prj.layout.enclosures.len());
+}
+
+#[test]
+fn a_harness_in_a_room_reaches_the_devices_in_its_cabinets() {
+    use openecraft_core::routing3d::room::cabinet_in_room;
+    let (prj, r, c) = crate::design_crate::routing3d_room::pump_room();
+    let cabinet = &prj.layout.enclosures[c];
+    let it = cabinet.items.iter().find(|it| it.tag == "-QM1").unwrap();
+    let mut h = openecraft_core::harness::Harness { tag: "-WH1".into(), space: prj.layout.enclosures[r].id, ..Default::default() };
+    h.nodes.push(openecraft_core::model::harness::Node { id: 1, item: it.id, ..Default::default() });
+    let front = panel::face_point(cabinet, it.face, [it.x + it.w / 2.0, it.y + it.h / 2.0, it.z + it.d]);
+    let shown = space::in_layout(&prj, &Analysis::build(&prj), &h);
+    let want = cabinet_in_room(&prj, &panel::site_poses(&prj), r, c, front);
+    assert!(dist(sub(shown.nodes[0].pos, panel::positions(&prj.layout)[r]), want) < 0.1, "{:?} {want:?}", shown.nodes[0].pos);
 }

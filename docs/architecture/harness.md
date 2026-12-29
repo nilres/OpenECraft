@@ -14,6 +14,21 @@ in a layout space, and its documents (nailboard, cable drawing, reports). The sa
 a cabinet routes a wire through a bundle. Every feature is an operation, a derived query or a library item, so the
 command line, MCP and the editor have all of it at once.
 
+## Today's records
+
+Item 2.42 extends the records of today instead of adding a second model beside them ([plan](../roadmap/plans/2-42-harness-design.md)). Where this file and the table below differ, the table says what is built; the rest of the file is the target.
+
+| Table or column here | Record today (`openecraft-model`, `model/harness.rs`) | Difference |
+| --- | --- | --- |
+| Harness unit: `id`, `name` | `Harness`: `id`, `tag` | No `kind`, `separator`, `variant`, `configuration` and `revision` |
+| `space` | `Harness::space` | The ID of an `Enclosure` (cabinet or room); 0: laid out in none, and the positions are coordinates of the panel layout |
+| `harness_member` | `Harness::lines`, `Harness::wires` | Lines by ID, wires no line carries by the key of their connection; connectors follow from the wires |
+| `route_node` | `Node`: `id`, `name`, `pos`, `connectors`, `bend_radius` | No kinds: a node with connectors is a connector, another one a branch |
+| Tie of a connector node to its device | `Node::item`, `Node::mounted` | The item of the panel layout by ID, not a mounting point. Its place is computed (`harness::space`); `pos` is used only when the item is gone |
+| `route_segment`, `bundle_curve` | `Segment`: `start`, `end`, `points`, `length`, `closed` | One record; the curve is a polyline, the diameter is computed without an override |
+| `protection`, `fixing` | `Protection`, `Fixing` | A fixing has a location along its segment and a part number, no attached part |
+| `twist`, `constraint` | none | Not built |
+
 ## What EPLAN does, in the rows this design follows
 
 | Need | Rows |
@@ -45,6 +60,7 @@ Today a harness is stored data of the project with its own commands and exports;
   wire assignment by device and pin, stale-assignment query.
 - `crates/openecraft-design/src/harness/queries.rs`: the wires and the topology of each harness as queries, read by
   the commands, the check, the report, the nailboard, the exports and the harness window.
+- `crates/openecraft-design/src/harness/space.rs`: a harness laid out in an enclosure, with its nodes on their devices.
 - `crates/openecraft-harness-formats/src/harness_export.rs`: wire processing list and the harness JSON format
   (`openecraft.harness`).
 - `crates/openecraft-harness-formats/src/kbl.rs`: KBL 2.4 SR-1 writer.

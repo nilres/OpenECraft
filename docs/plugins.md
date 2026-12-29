@@ -1022,6 +1022,8 @@ replace the `connections` of an older file, which are moved onto them when it is
 `create_harness` (`tag`, or the next free one in `structure`), `edit_harness` (`tag`, `description`, `part`, `length`) and
 `delete_harness` make, change and delete a harness; `assign_harness` (`harness`, `connections`) puts connections into it,
 each by its two ends (`-S1:13|-K1:A1`) or by its key and separated by semicolons, and with an empty `harness` takes them out.
+`place_harness` (`harness`, `enclosure`) lays a harness out in an enclosure, so that its stored topology moves with it and
+its connector nodes stand on their devices, and `release_harness` takes it out again.
 The number of a connection is on its definition points (placed points first: on a
 connection between two connection points the one nearer its source along the wires, else
 the lowest ID), never on its wires; the check `conflicting_definition_points` reports a

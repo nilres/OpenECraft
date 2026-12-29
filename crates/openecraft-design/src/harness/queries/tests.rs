@@ -49,7 +49,7 @@ fn harnesses(n: u64) -> (Project, Conns) {
             page.symbols.push(SymbolInst { id: 10_000 + page.symbols.len() as u64, sym: "coil".into(), tag: tag(if i < 200 { i % 20 } else { (i * 7 + 3) % 20 }), ..Default::default() });
         }
         conns.extend((0..200).map(|i| (h, first + i, first + 200 + i)));
-        let node = |i: usize| Node { id: 1000 + i as u64, name: format!("N{i}"), pos: [i as f32 * 100.0, 0.0, 0.0], connectors: if i.is_multiple_of(3) && i < 60 { vec![tag(i / 3).into()] } else { Vec::new() }, bend_radius: 0.0 };
+        let node = |i: usize| Node { id: 1000 + i as u64, name: format!("N{i}"), pos: [i as f32 * 100.0, 0.0, 0.0], connectors: if i.is_multiple_of(3) && i < 60 { vec![tag(i / 3).into()] } else { Vec::new() }, bend_radius: 0.0, ..Default::default() };
         let segment = |i: usize| Segment { id: 2000 + i as u64, name: format!("S{i}"), start: Place::Id(1000 + i as u64), end: Place::Id(1001 + i as u64), ..Default::default() };
         prj.harnesses.push(Harness { id: h + 1, tag: format!("-WH{h}"), nodes: (0..61).map(node).collect(), segments: (0..60).map(segment).collect(), ..Default::default() });
     }
@@ -114,6 +114,25 @@ fn an_edit_of_one_harness_computes_no_other_one() {
     let gone = prj.harnesses.remove(0);
     assert_eq!(ask(&mut q, &prj, &an, 6), (8, 8));
     assert!(!q.held.contains(&gone.id) && q.db.memos() == 4);
+}
+
+#[test]
+fn a_harness_in_an_enclosure_moves_with_it_and_only_it_is_computed_again() {
+    let (mut prj, an) = harnesses(3);
+    let enclosure = |id: u64, name: &str| crate::panel::Enclosure { id, name: name.into(), width: 600.0, height: 800.0, depth: 250.0, ..Default::default() };
+    prj.layout.enclosures = vec![enclosure(9001, "+A"), enclosure(9002, "+B")].into();
+    let mut q = HarnessQueries::default();
+    assert_eq!(ask(&mut q, &prj, &an, 1), (3, 3));
+    prj.harnesses[1].space = 9002;
+    let own = prj.harnesses[1].nodes[3].pos;
+    assert_eq!(ask(&mut q, &prj, &an, 1), (4, 4));
+    prj.layout.enclosures[0].width += 250.0;
+    assert_eq!(ask(&mut q, &prj, &an, 2), (5, 5));
+    let t = q.topology(&prj, &an, 2, &prj.harnesses[1]).unwrap();
+    assert_eq!(t.nodes[3].pos[0], own[0] + 850.0 + crate::panel::LINEUP_GAP);
+    // A moved node shows with the same analysis, in the enclosure too.
+    prj.harnesses[1].nodes[3].pos[1] = 40.0;
+    assert_eq!(ask(&mut q, &prj, &an, 2), (6, 6));
 }
 
 #[test]

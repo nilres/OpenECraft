@@ -955,7 +955,7 @@ fn building_entry(prj: &Project, pos: &[V3], ri: usize, near: V3) -> Option<End>
 
 /// A point `p` of enclosure `k` (layout coordinates) where it is in room `ri` (layout
 /// coordinates of the room), by where the enclosure stands in the room.
-fn room_point(prj: &Project, pos: &[V3], k: usize, ri: usize, p: V3) -> V3 {
+pub(crate) fn room_point(prj: &Project, pos: &[V3], k: usize, ri: usize, p: V3) -> V3 {
     let poses = panel::site_poses(prj);
     let (e, r) = (&prj.layout.enclosures[k], &prj.layout.enclosures[ri]);
     // Layout coordinates have y down from the top, the site y up from the floor.
