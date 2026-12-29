@@ -440,7 +440,9 @@ que se puede decir `A and (B or C)`. *…* detrás del valor ofrece los valores 
 en el proyecto, con el número de objetos; *es* admite varios. En un proyecto con idiomas de
 destino, una línea puede buscar en uno de ellos: lee las traducciones del diccionario, y *está vacío*
 encuentra entonces los textos sin traducción. La casilla delante de una línea o de un paréntesis la
-desactiva; permanece en el filtro sin efecto. Una
+desactiva; permanece en el filtro sin efecto. Una línea con *Entrada rápida* recibe un campo encima de la
+lista del navegador: escriba allí un valor y pulse Intro, o elija uno detrás de *…*. Mientras el campo está vacío,
+la línea no tiene efecto; lo que escribe vale solo para usted, hasta que se cierra el editor, y deja el proyecto como está. Una
 vista integrada se guarda como copia filtrada en el proyecto. Un filtro que las líneas no pueden
 expresar se edita como expresión. *Guardar esquema* conserva un filtro con un
 nombre para todos sus proyectos; *Elegir un esquema* lo recupera, *Exportar…* e *Importar…* lo

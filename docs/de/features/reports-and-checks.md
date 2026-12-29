@@ -464,7 +464,9 @@ Eigenschaft im Projekt hat, mit der Anzahl der Objekte; *ist* nimmt mehrere davo
 einem Projekt mit Zielsprachen kann eine Zeile in einer davon suchen: Sie liest die Übersetzungen des
 Wörterbuchs, und *ist leer* findet dann die Texte ohne Übersetzung. Das
 Kontrollkästchen vor einer Zeile oder Klammer schaltet sie aus; sie bleibt ohne Wirkung im
-Filter. Eine eingebaute Ansicht wird als gefilterte Kopie im Projekt gespeichert. Ein
+Filter. Eine Zeile mit *Schnelleingabe* bekommt ein Feld über der Liste des Navigators: Geben Sie dort einen
+Wert ein und drücken Sie die Eingabetaste, oder wählen Sie einen hinter *…*. Solange das Feld leer ist, hat die
+Zeile keine Wirkung; Ihre Eingabe gilt nur für Sie, bis der Editor endet, und lässt das Projekt, wie es ist. Eine eingebaute Ansicht wird als gefilterte Kopie im Projekt gespeichert. Ein
 Filter, den die Zeilen nicht wiedergeben können, wird als Ausdruck bearbeitet. *Schema speichern* behält
 einen Filter unter einem Namen für alle Ihre Projekte; *Schema wählen* holt ihn zurück, *Exportieren…*
 und *Importieren…* geben ihn als Datei weiter, und ein Import ersetzt keines Ihrer Schemata. Befehle:

@@ -215,9 +215,9 @@ impl MessagesView {
         // Asked in every frame drawn: the session makes the rows again only when the messages, the
         // project or the language changed, a check run of a part changes no generation.
         self.asked = Some((session.prj.generation(), filter.to_string()));
-        self.def = views.shown(plugins, &session.prj, ReportRoot::Issue);
+        self.def = views.drawn(plugins, &session.prj, ReportRoot::Issue);
         let params = ViewParams { inputs: pane_views::inputs(&self.def, filter), ..Default::default() };
-        match session.view(plugins, &self.def.name, &params) {
+        match session.view_as(plugins, &self.def, &params) {
             Ok((tree, rows)) => {
                 let messages = |at: Vec<usize>| at.into_iter().filter_map(|i| rows.rows[i].issue().cloned()).collect();
                 self.groups = pane_views::groups(&self.def, &tree, &[]).into_iter().map(|(heading, at)| (heading, messages(at))).collect();

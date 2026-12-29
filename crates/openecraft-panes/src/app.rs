@@ -154,6 +154,7 @@ pub mod macro_class_ui;
 pub mod macro_values_ui;
 pub mod update_ui;
 pub mod vault_ui;
+pub mod quick_inputs_ui;
 pub mod view_filter_ui;
 pub mod whats_new;
 

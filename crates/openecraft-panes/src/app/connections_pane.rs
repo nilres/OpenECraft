@@ -166,14 +166,14 @@ impl ConnectionsPane {
         if !std::mem::take(&mut self.shown) {
             return;
         }
-        let def = views.shown(plugins, &session.prj, ReportRoot::WireUnit);
+        let def = views.drawn(plugins, &session.prj, ReportRoot::WireUnit);
         if self.def == def && self.is_current(session) {
             return;
         }
         self.def = def;
         self.asked = Some(self.stamp(session));
         let params = ViewParams { inputs: pane_views::inputs(&self.def, &self.filter), ..Default::default() };
-        match session.view(plugins, &self.def.name, &params) {
+        match session.view_as(plugins, &self.def, &params) {
             Ok((tree, rows)) => {
                 let mut lines = Vec::new();
                 for (heading, at) in pane_views::groups(&self.def, &tree, &[]) {

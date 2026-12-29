@@ -75,7 +75,7 @@ impl UnplacedPane {
         if !std::mem::take(&mut self.shown) {
             return;
         }
-        let def = views.shown(plugins, &session.prj, ReportRoot::Unplaced);
+        let def = views.drawn(plugins, &session.prj, ReportRoot::Unplaced);
         if self.def == def && self.is_current(session, db) {
             return;
         }
@@ -92,7 +92,7 @@ impl UnplacedPane {
                 Vec::new()
             }
         };
-        self.chosen = (self.def.name != VIEW).then(|| match session.view(plugins, &self.def.name, &params) {
+        self.chosen = (self.def.name != VIEW).then(|| match session.view_as(plugins, &self.def, &params) {
             Ok((tree, rows)) => {
                 self.failed = rows.error.clone();
                 let groups = pane_views::groups(&self.def, &tree, &["unplaced.kind", "unplaced.device"]);

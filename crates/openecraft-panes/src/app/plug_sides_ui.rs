@@ -230,7 +230,7 @@ impl SidesList {
         if !std::mem::take(&mut self.shown) {
             return;
         }
-        let def = views.shown(plugins, &session.prj, ReportRoot::PlugSide);
+        let def = views.drawn(plugins, &session.prj, ReportRoot::PlugSide);
         self.can_store = can_store(plugins, &session.prj, &def);
         let inputs: BTreeMap<String, String> = self.inputs.iter().filter(|(name, _)| def.inputs.iter().any(|i| i.name == **name)).map(|(n, t)| (n.clone(), t.clone())).collect();
         let asked = Some((session.prj.generation(), session.analysis.id, openecraft_i18n::lang(), inputs.clone()));
@@ -241,7 +241,7 @@ impl SidesList {
             self.sort = None;
         }
         (self.columns, self.asked) = (columns_of(&def), asked);
-        let found = session.view(plugins, &def.name, &ViewParams { inputs, ..Default::default() }).map(|(tree, rows)| {
+        let found = session.view_as(plugins, &def, &ViewParams { inputs, ..Default::default() }).map(|(tree, rows)| {
             let of = |at: Vec<usize>| at.into_iter().map(|i| rows.rows[i].clone()).collect::<Vec<Row>>();
             (pane_views::groups(&def, &tree, &[]).into_iter().map(|(heading, at)| (heading, of(at))).collect::<Vec<_>>(), rows.error.clone())
         });

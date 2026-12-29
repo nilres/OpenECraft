@@ -69,13 +69,13 @@ impl PlcPane {
         if !std::mem::take(&mut self.shown) {
             return;
         }
-        let def = views.shown(plugins, &session.prj, ReportRoot::PlcPoint);
+        let def = views.drawn(plugins, &session.prj, ReportRoot::PlcPoint);
         if self.def == def && self.is_current(session) {
             return;
         }
         self.def = def;
         self.asked = Some(stamp(session));
-        (self.kept, self.error) = match session.view(plugins, &self.def.name, &ViewParams::default()) {
+        (self.kept, self.error) = match session.view_as(plugins, &self.def, &ViewParams::default()) {
             Ok((tree, rows)) => {
                 let cards = |at: Vec<usize>| by_tag(at.into_iter().filter_map(|i| rows.rows[i].plc_point().cloned()), PlcPoint::card);
                 (pane_views::groups(&self.def, &tree, &["channel.card"]).into_iter().map(|(heading, at)| (heading, cards(at))).collect(), rows.error.clone())

@@ -46,18 +46,18 @@ pub enum Ask {
 
 /// The values of a property in the project, kept while its menu is open.
 #[derive(Clone, Debug)]
-struct Values {
+pub(super) struct Values {
     property: String,
     rev: u64,
     found: Result<Vec<(String, usize)>, String>,
 }
 
 /// What the lines are drawn with.
-struct Of<'a> {
-    session: &'a Session,
-    plugins: &'a Plugins,
-    def: &'a ViewDef,
-    values: &'a mut Option<Values>,
+pub(super) struct Of<'a> {
+    pub session: &'a Session,
+    pub plugins: &'a Plugins,
+    pub def: &'a ViewDef,
+    pub values: &'a mut Option<Values>,
 }
 
 impl Of<'_> {
@@ -261,6 +261,8 @@ fn line_ui(ui: &mut egui::Ui, at: &mut Of, l: &mut Criterion) -> bool {
             };
             ui.add_enabled(l.operator != Operator::Empty, egui::TextEdit::singleline(&mut l.value).hint_text(hint).desired_width(120.0));
             ui.add_enabled_ui(l.operator != Operator::Empty && !l.property.trim().is_empty(), |ui| values_menu(ui, at, l));
+            let quick = ui.add_enabled(l.operator != Operator::Empty, egui::Checkbox::new(&mut l.quick, tr("Quick input")));
+            quick.on_hover_text(tr("The navigator shows a box for the value above its list; while it is empty, the line has no effect"));
         });
         icons::button(ui, Icon::Delete, tr("Delete")).clicked()
     }).inner
@@ -282,7 +284,7 @@ fn language_ui(ui: &mut egui::Ui, prj: &Project, l: &mut Criterion) {
 }
 
 /// The menu of the values the property of a line has in the project.
-fn values_menu(ui: &mut egui::Ui, at: &mut Of, l: &mut Criterion) {
+pub(super) fn values_menu(ui: &mut egui::Ui, at: &mut Of, l: &mut Criterion) {
     // Stays open while the filter is typed and for further alternatives.
     let config = egui::containers::menu::MenuConfig::new().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
     let (button, _) = egui::containers::menu::MenuButton::new("…").config(config).ui(ui, |ui| values_ui(ui, at, l));

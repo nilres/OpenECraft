@@ -744,6 +744,7 @@ pub fn step_reads(s: &crate::ReportStep) -> Option<Value> {
 
 fn list_views(plugins: &Plugins, prj: Option<&mut Project>, _: &Args, _: &mut dyn Files) -> Result<Value, String> {
     let prj = need(prj)?;
+    use openecraft_view::quick_inputs::quick_inputs;
     let titled = |title: &crate::Text, name: &str| if title.is_empty() { name.to_string() } else { text(title).to_string() };
     let view = |v: &ViewDef| {
         let mut out = json!({
@@ -751,7 +752,7 @@ fn list_views(plugins: &Plugins, prj: Option<&mut Project>, _: &Args, _: &mut dy
             "title": titled(&v.title, &v.name),
             "root": v.root,
             "project": !plugins.views().any(|r| r.name == v.name),
-            "inputs": v.inputs.iter().map(|i| json!({ "name": i.name, "label": titled(&i.label, &i.name) })).collect::<Vec<_>>(),
+            "inputs": v.inputs.iter().map(|i| json!({ "name": i.name, "label": titled(&i.label, &i.name) })).chain(quick_inputs(&v.filter).into_iter().map(|q| json!({ "name": q.name, "property": q.line.property, "operator": q.line.operator, "not": q.line.not, "value": q.line.value }))).collect::<Vec<_>>(),
         });
         if v.working_section {
             out["working_section"] = json!(true);
@@ -825,20 +826,28 @@ fn view_filter_scheme(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, fi
 }
 
 fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
+    use openecraft_view::quick_inputs::{quick_inputs, with_typed};
     let prj = &*need(prj)?;
     let (offset, limit) = part_of(a)?;
     let given = |name: &str| a.str(name).map(str::trim).filter(|v| !v.is_empty());
-    let def = match (given("view"), given("definition")) {
+    let mut def = match (given("view"), given("definition")) {
         (Some(name), None) => known_view(plugins, prj, name)?,
         (None, Some(json)) => crate::builtin::views::definition(json)?,
         _ => return Err(tr("Give either view or definition").to_string()),
     };
     let area = given("work_area").map(|name| prj.structures.work_area(name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No work area named {}", name)))).transpose()?;
     let mut params = openecraft_view::ViewParams { area, ..Default::default() };
+    // The quick inputs of the filter, beside the boxes of the view.
+    let (quick, mut quickly) = (quick_inputs(&def.filter), std::collections::BTreeMap::new());
     for (name, value) in a.value("inputs").and_then(Value::as_object).into_iter().flatten() {
         let typed = value.as_str().ok_or_else(|| tr_fmt!("The value of the input {} must be a text", name))?;
-        params.inputs.insert(name.clone(), typed.to_string());
+        if quick.iter().any(|q| q.name == *name) && !def.inputs.iter().any(|i| i.name == *name) {
+            quickly.insert(name.clone(), typed.to_string());
+        } else {
+            params.inputs.insert(name.clone(), typed.to_string());
+        }
     }
+    def.filter = with_typed(&def.filter, &quickly);
     let idx = openecraft_core::index::Index::build(prj);
     let an = analysis_of(plugins, prj, &def);
     let checks = check_titles(plugins);

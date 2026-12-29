@@ -102,7 +102,7 @@ impl DevicesPane {
         if !std::mem::take(&mut self.shown) {
             return;
         }
-        let def = views.shown(plugins, &session.prj, ReportRoot::Device);
+        let def = views.drawn(plugins, &session.prj, ReportRoot::Device);
         if self.def == def && self.is_current(session, area) {
             return;
         }
@@ -110,7 +110,7 @@ impl DevicesPane {
         self.asked = Some(self.stamp(session, area));
         let work = session.prj.structures.work_area(area).cloned();
         let params = ViewParams { inputs: pane_views::inputs(&self.def, &self.filter), area: work.as_ref(), ..Default::default() };
-        match session.view(plugins, &self.def.name, &params) {
+        match session.view_as(plugins, &self.def, &params) {
             Ok((tree, rows)) => {
                 self.error = rows.error.clone();
                 let tags = rows.rows.iter().map(|r| if let Object::Device(t) = &r.object { t.clone() } else { String::new() }).collect();

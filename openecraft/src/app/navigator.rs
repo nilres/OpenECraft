@@ -8,11 +8,14 @@ impl App {
     #[allow(clippy::too_many_lines)]
     pub(super) fn navigator(&mut self, ui: &mut egui::Ui, idx: &Index, tab: LeftTab) {
         let sections = self.sections();
+        for root in pane_views::roots(tab) {
+            self.quick_inputs.ui(ui, &self.session, &self.plugins, &mut self.shell.pane_views, &root);
+        }
         match tab {
             LeftTab::Pages => {
                 let stamp = self.page_stamp();
                 self.page_marks.follow(stamp);
-                let def = self.shell.pane_views.shown(&self.plugins, &self.session.prj, ReportRoot::Page);
+                let def = self.shell.pane_views.drawn(&self.plugins, &self.session.prj, ReportRoot::Page);
                 self.pages_toolbar(ui, def.name == "pages_by_structure");
                 self.fault_marks.follow(&self.session);
                 self.page_filter.follow(&self.session, &self.shell.page_filter, ui.ctx());
@@ -214,6 +217,7 @@ impl App {
             Some(Ask::Save) => match st.save(&mut self.session, &self.plugins) {
                 Ok(name) => {
                     self.shell.pane_views.choose(&st.def.root, &name);
+                    self.shell.pane_views.forget_typed(&name);
                     open = false;
                 }
                 Err(e) => st.error = Some(e),
