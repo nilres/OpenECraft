@@ -29,8 +29,7 @@ fn the_usual_pairs_fit_and_two_sizes_apart_do_not() {
 
 #[test]
 fn a_pair_that_does_not_fit_is_named_and_one_without_a_size_is_not_verified() {
-    let mut prj = Project::default();
-    prj.cables = [("-W1", "2.5 mm²", "16 AWG"), ("-W2", "1.5 mm²", "16 AWG"), ("-W3", "", "16 AWG"), ("-W4", "1.5 mm²", " ")]
+    let cables = [("-W1", "2.5 mm²", "16 AWG"), ("-W2", "1.5 mm²", "16 AWG"), ("-W3", "", "16 AWG"), ("-W4", "1.5 mm²", " ")]
         .into_iter()
         .enumerate()
         .map(|(i, (tag, main, second))| {
@@ -38,6 +37,7 @@ fn a_pair_that_does_not_fit_is_named_and_one_without_a_size_is_not_verified() {
             Cable { id: 900 + i as u64, tag: tag.into(), cross_section: main.into(), values, ..Default::default() }
         })
         .collect();
+    let prj = Project { cables, ..Default::default() };
     let found: Vec<(Severity, String)> = problems(&prj).iter().map(|i| (i.severity, i.message())).collect();
     assert_eq!(found.len(), 2, "{found:?}");
     assert_eq!(found[0], (Severity::Warning, "-W1: alternative cross-section 16 AWG does not fit the cross-section 2.5 mm², which the calculations take".into()));
