@@ -1654,7 +1654,9 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     for part in &clip.parts {
         if !prj.parts.iter().any(|p| p.number == part.number) {
             let mut part = part.clone();
-            if let Some(key) = library_keys.get(part.symbol.as_str()) { part.symbol = key.clone(); }
+            for symbol in std::iter::once(&mut part.symbol).chain(part.functions.iter_mut().map(|f| &mut f.symbol)) {
+                if let Some(key) = library_keys.get(symbol.as_str()) { symbol.clone_from(key); }
+            }
             prj.parts.push(part);
         }
     }

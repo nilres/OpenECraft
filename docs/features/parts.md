@@ -170,6 +170,16 @@ used, so a large database opens quickly.
   page draws the macro, as a new device with the part and its required accessories. When the macro has a panel
   layout, its items are the 3D macro of the part: placed in an enclosure, the part brings the other items of it in one
   group (command `set_part_macro`).
+- **Symbol of a function** (tab *Functions*, columns *Default* and *Symbol*): each function of a part can name the
+  symbol it is placed with: a built-in one, one of the project or a symbol variant of the part, with as many connection
+  points as the function; *(by its kind)* is the built-in symbol of its kind. *Default* marks the function the part is
+  placed with; without a mark the default symbol variant is placed, else the first function. **Set as default** at a
+  symbol variant takes the mark away, and a macro of the manufacturer goes before all of them. The open functions of a
+  device are placed with their symbols too; a symbol variant only once the part was placed in the project. A symbol the
+  project does not have, or one with another number of connection points, is not placed: the built-in one stands in for
+  it, and the check `part_symbols` reports the part and the function. Symbols and mark stay when the part is imported
+  again or updated from the parts server. CSV column `Function symbols` (a JSON array of the keys, `*` before that of
+  the default function). Commands: `list_part_functions`, `set_part_function`.
 - **Symbol variants** (tab *Graphics*): the symbols an EPLAN import (EDZ, article XML) put on the part, each with its
   drawing, key, function type, PLC channel, warnings and unresolved placements. **Set as default** makes one the main
   function, which is placed when no variant is chosen (a macro of the manufacturer goes before it). **Remove** takes
@@ -286,7 +296,7 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 - **Checks of the parts:** the project check looks at every part of the project, used or not: a part number given
   twice (`part_number_twice`), a missing or faulty property such as a negative size or a voltage without its
   unit (`part_properties`), one *ERP number* or *PDM number* on several parts (`part_system_numbers`; the number an
-  ERP import gave the part counts too) and discontinued parts with their successor (`part_lifecycle`). The check
+  ERP import gave the part counts too), a function whose symbol cannot be placed (`part_symbols`) and discontinued parts with their successor (`part_lifecycle`). The check
   scheme says which of them run and at what level, and a message accepted as checked stays accepted in the next run.
   The part tree of the project parts marks the parts with open messages, and a click on the message in the
   Messages pane opens the part.

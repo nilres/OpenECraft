@@ -165,6 +165,7 @@ The editor connects only to the servers you set up: parts servers, project serve
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	조명기구가 모든 방향으로 보내는 빛에 대한 제조사의 파일. 조명 계산이 이를 사용합니다
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	모델({} × {} × {})이 장착 데이터({} × {} × {})와 다릅니다. 장착 데이터에 맞게 늘어납니다.
 The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	유일한 예외는 미리 설정된 부품 서버입니다. 프로그램이 OpenECraft 프로젝트의 공개 부품 서버 https://parts-server.openecraft.org에 연결하면 해당 서버는 요청과 기기의 IP 주소를 받습니다. 다른 부품 서버를 사용하려면 그 주소를 입력하세요.
+The part is placed with this function. Without a mark it is placed with its default symbol variant or its first function. Click again to take the mark away.	부품이 이 기능으로 배치됩니다. 표시가 없으면 기본 심볼 변형 또는 첫 번째 기능으로 배치됩니다. 다시 클릭하면 표시가 제거됩니다.
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	부품 관리자는 쿠키를 설정하지 않습니다. 서버 주소와 설정은 브라우저의 저장소에 보관되며, 브라우저의 사이트 데이터를 지우면 삭제됩니다. 액세스 토큰과 암호는 저장되지 않습니다.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	부품 관리자는 추적이나 분석을 사용하지 않으며, OpenECraft 제작자에게는 아무것도 전송되지 않습니다.
 The parts server has no library {} yet	부품 서버에 아직 라이브러리 {}이(가) 없습니다
@@ -172,6 +173,7 @@ The project does not have this symbol yet: place the variant first	프로젝트�
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	보고서에는 버전, 시스템, 열린 프로젝트에 들어 있는 항목의 개수가 포함되지만 프로젝트 내용은 포함되지 않습니다. 공유하기 전에 세부 정보를 검토하세요.
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	스크린샷은 자동으로 첨부되지 않습니다. 복사하거나 저장한 다음 GitHub 이슈 양식에 추가하세요.
 The successor is not in this parts list	후속 제품이 이 부품 목록에 없습니다
+The symbol the function is placed with; by its kind: the built-in one	기능을 배치할 때 사용하는 심볼; 종류에 따라: 내장 심볼
 The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	부품의 EPLAN 매크로에 있는 심볼입니다. 여기에서 설정하거나 제거한 내용은 부품을 다시 가져와도 유지됩니다.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	웹 편집기는 쿠키를 설정하지 않습니다. 설정과 작업 복원을 위한 데이터는 브라우저의 저장소에 보관되며, 브라우저의 사이트 데이터를 지우면 삭제됩니다.
 This part is an accessory	이 부품은 액세서리입니다

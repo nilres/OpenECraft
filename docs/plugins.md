@@ -1143,6 +1143,12 @@ the part has none. `place_part` without `variant` and `tag` then draws the windo
 macro, in one group with the item placed, and list them in `macro_items`; a device that is placed again only
 moves, on the same face with what is mounted on it.
 
+`list_part_functions` gives the functions of a part of the project: `function` (its number), `kind`, `pins`,
+`description`, `symbol` and `default`. `set_part_function` sets the `symbol` the `function` is placed with (the key of a
+built-in symbol, of one of the project or of a symbol variant of the part, with as many connection points; empty for
+the built-in one of its kind) and with `default` the function `place_part` places; it answers with the list.
+`open_templates` shows the `symbol` of a template that names one, and `place_open_template` places it.
+
 `list_part_variants` gives the symbol variants an EPLAN import put on a part of the project (`eplan_variants` of the
 part data): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`, `placeable`, `warnings`,
 `unresolved` and the `error` of a macro that could not be read. `set_part_variant_default` makes the `variant` with

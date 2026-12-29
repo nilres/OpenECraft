@@ -192,6 +192,17 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   Artikel auf einer Seite platziert, wird das Makro gezeichnet, als neues Gerät mit dem Artikel und seinem
   erforderlichen Zubehör. Hat das Makro einen Schaltschrankaufbau, sind dessen Elemente das 3D-Makro des Artikels: In ein
   Gehäuse platziert, bringt der Artikel die übrigen in einer Gruppe mit (Befehl `set_part_macro`).
+- **Symbol einer Funktion** (Registerkarte *Funktionen*, Spalten *Vorgabe* und *Symbol*): Jede Funktion eines Artikels
+  kann das Symbol nennen, mit dem sie platziert wird: ein eingebautes, eines des Projekts oder eine Symbolvariante des
+  Artikels, mit so vielen Anschlüssen wie die Funktion; *(nach seiner Art)* ist das eingebaute Symbol ihrer Art.
+  *Vorgabe* markiert die Funktion, mit der der Artikel platziert wird; ohne Markierung wird die Vorgabe der
+  Symbolvarianten platziert, sonst die erste Funktion. **Als Vorgabe setzen** an einer Symbolvariante nimmt die
+  Markierung weg, und ein Makro des Herstellers geht allen vor. Auch die offenen Funktionen eines Geräts werden mit
+  ihren Symbolen platziert; eine Symbolvariante erst, wenn der Artikel im Projekt platziert wurde. Ein Symbol, das das
+  Projekt nicht hat, oder eines mit einer anderen Zahl von Anschlüssen wird nicht platziert: Das eingebaute steht
+  dafür, und die Prüfung `part_symbols` meldet Artikel und Funktion. Symbole und Markierung bleiben, wenn der Artikel
+  erneut importiert oder vom Artikelserver aktualisiert wird. CSV-Spalte `Function symbols` (ein JSON-Array der
+  Schlüssel, `*` vor dem der Vorgabe). Befehle: `list_part_functions`, `set_part_function`.
 - **Symbolvarianten** (Registerkarte *Grafik*): die Symbole, die ein EPLAN-Import (EDZ, Artikel-XML) dem Artikel
   gegeben hat, jeweils mit Zeichnung, Schlüssel, Funktionstyp, SPS-Kanal, Warnungen und nicht aufgelösten
   Platzierungen. **Als Vorgabe setzen** macht eine zur Hauptfunktion, die platziert wird, wenn keine Variante gewählt
@@ -319,7 +330,8 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 - **Prüfungen der Artikel:** die Projektprüfung sieht jeden Artikel des Projekts an, ob verwendet oder nicht: eine
   doppelt vergebene Artikelnummer (`part_number_twice`), eine fehlende oder fehlerhafte Eigenschaft wie ein negatives
   Maß oder eine Spannung ohne Einheit (`part_properties`), eine *ERP-Nummer* oder *PDM-Nummer* an mehreren Artikeln
-  (`part_system_numbers`; auch die Nummer, die ein ERP-Import dem Artikel gab, zählt) und abgekündigte Artikel mit
+  (`part_system_numbers`; auch die Nummer, die ein ERP-Import dem Artikel gab, zählt), eine Funktion, deren Symbol
+  nicht platziert werden kann (`part_symbols`), und abgekündigte Artikel mit
   ihrem Nachfolger (`part_lifecycle`). Das Prüfschema sagt, welche davon laufen und mit welcher Stufe, und eine als
   geprüft akzeptierte Meldung bleibt beim nächsten Lauf akzeptiert. Der Artikelbaum der Projektartikel markiert die
   Artikel mit offenen Meldungen, und ein Klick auf die Meldung im Bereich Meldungen öffnet den Artikel.

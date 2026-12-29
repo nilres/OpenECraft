@@ -198,6 +198,17 @@ rápido.
   colocar el artículo en una página se dibuja la macro, como dispositivo nuevo con el artículo y sus accesorios
   obligatorios. Si la macro tiene una disposición de armario, sus elementos son la macro 3D del artículo: colocado en un
   armario, el artículo trae los demás en un grupo (comando `set_part_macro`).
+- **Símbolo de una función** (pestaña *Funciones*, columnas *Predeterminado* y *Símbolo*): cada función de un artículo
+  puede nombrar el símbolo con el que se coloca: uno integrado, uno del proyecto o una variante de símbolo del artículo,
+  con tantos puntos de conexión como la función; *(según su tipo)* es el símbolo integrado de su tipo.
+  *Predeterminado* marca la función con la que se coloca el artículo; sin marca se coloca la variante de símbolo
+  predeterminada o, si no la hay, la primera función. **Establecer como predeterminada** en una variante de símbolo quita
+  la marca, y una macro del fabricante va antes que todas. Las funciones abiertas de un dispositivo también se colocan
+  con sus símbolos; una variante de símbolo solo cuando el artículo ya se colocó en el proyecto. Un símbolo que el
+  proyecto no tiene, o uno con otro número de puntos de conexión, no se coloca: lo sustituye el integrado, y la
+  comprobación `part_symbols` avisa del artículo y la función. Los símbolos y la marca se mantienen al importar de nuevo
+  el artículo o al actualizarlo desde el servidor de artículos. Columna CSV `Function symbols` (una matriz JSON de las
+  claves, `*` antes de la de la función predeterminada). Comandos: `list_part_functions`, `set_part_function`.
 - **Variantes de símbolo** (pestaña *Gráficos*): los símbolos que una importación de EPLAN (EDZ, XML de artículos) dio
   al artículo, cada uno con su dibujo, clave, tipo de función, canal de PLC, avisos y colocaciones sin resolver.
   **Establecer como predeterminada** convierte una en la función principal, que se coloca cuando no se elige ninguna
@@ -329,7 +340,8 @@ una sala.
 - **Comprobaciones de los artículos:** la comprobación del proyecto examina cada artículo del proyecto, usado o no: un
   número de artículo asignado dos veces (`part_number_twice`), una propiedad que falta o es errónea, como una medida
   negativa o una tensión sin unidad (`part_properties`), un *Número ERP* o *Número PDM* en varios artículos
-  (`part_system_numbers`; también cuenta el número que una importación ERP dio al artículo) y los artículos
+  (`part_system_numbers`; también cuenta el número que una importación ERP dio al artículo), una función cuyo símbolo
+  no se puede colocar (`part_symbols`) y los artículos
   descatalogados con su sucesor (`part_lifecycle`). El esquema de comprobación dice cuáles se ejecutan y con qué
   nivel, y un mensaje aceptado como comprobado sigue aceptado en la siguiente ejecución. El árbol de artículos del
   proyecto marca los que tienen mensajes abiertos, y un clic en el mensaje del panel Mensajes abre el artículo.

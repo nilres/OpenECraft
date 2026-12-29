@@ -1201,6 +1201,12 @@ alors la macro de fenêtre, et la réponse a ses `ids`, `macro_box` et le `tag` 
 l'élément placé, et les listent dans `macro_items` ; un appareil placé de nouveau est seulement déplacé,
 sur la même face avec ce qui est monté dessus.
 
+`list_part_functions` donne les fonctions d'un article du projet : `function` (son numéro), `kind`, `pins`,
+`description`, `symbol` et `default`. `set_part_function` définit le `symbol` avec lequel la `function` est placée (la
+clé d'un symbole intégré, d'un symbole du projet ou d'une variante de symbole de l'article, avec autant de points de
+connexion ; vide pour le symbole intégré de son type) et avec `default` la fonction que `place_part` place ; la réponse
+est la liste. `open_templates` montre le `symbol` d'un modèle qui en nomme un, et `place_open_template` le place.
+
 `list_part_variants` donne les variantes de symbole qu'un import EPLAN a données à un article du projet
 (`eplan_variants` des données de l'article) : `key`, `name`, `description`, `function_type`, `plc_channel`, `default`,
 `placeable`, `warnings`, `unresolved` et l'`error` d'une macro qui n'a pas pu être lue. `set_part_variant_default` fait

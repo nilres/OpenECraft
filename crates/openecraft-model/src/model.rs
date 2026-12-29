@@ -110,6 +110,7 @@ pub use arrangement::*;
 pub mod extra;
 pub mod page_graphics;
 pub mod file_format;
+pub mod part_symbols;
 pub use file_format::FileFormat;
 pub use jumper_links::{JumperEnd, JumperLink};
 pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};

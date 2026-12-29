@@ -164,6 +164,7 @@ The editor connects only to the servers you set up: parts servers, project serve
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	制造商提供的文件，含灯具向各个方向发出的光线；照明计算使用它
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	模型（{} × {} × {}）与安装数据（{} × {} × {}）不同；它将被拉伸为安装数据的尺寸。
 The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	只有一个例外，即预设的零件服务器：程序连接到 OpenECraft 项目的公共零件服务器 https://parts-server.openecraft.org 时，它会收到您的请求和您设备的 IP 地址。输入另一个零件服务器的地址即可改用该服务器。
+The part is placed with this function. Without a mark it is placed with its default symbol variant or its first function. Click again to take the mark away.	部件以此功能放置。未标记时以其默认符号变体或第一个功能放置。再次单击可取消标记。
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	部件管理器不设置任何 Cookie。它将服务器的地址和您的设置保存在浏览器的存储中；清除浏览器的网站数据会将其删除。访问令牌和您的密码不会被存储。
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	部件管理器不使用跟踪，也不使用分析；不会向 OpenECraft 的开发者发送任何内容。
 The parts server has no library {} yet	零件服务器上还没有库 {}
@@ -171,6 +172,7 @@ The project does not have this symbol yet: place the variant first	项目中还�
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	报告包含版本、系统以及打开的项目中各类内容的数量，但不包含项目内容。分享前请检查这些信息。
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	屏幕截图不会自动附加：请复制或保存它，然后将其添加到 GitHub 的问题表单中。
 The successor is not in this parts list	后续产品不在此部件列表中
+The symbol the function is placed with; by its kind: the built-in one	放置功能时使用的符号；按类型：内置符号
 The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	部件的 EPLAN 宏中的符号。在此设置或删除的内容在再次导入部件时保持不变。
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Web 编辑器不设置任何 Cookie。它将您的设置和用于恢复工作的数据保存在浏览器的存储中；清除浏览器的网站数据会将其删除。
 This part is an accessory	此部件是附件

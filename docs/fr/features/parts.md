@@ -201,6 +201,17 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   l'article sur une page dessine la macro, comme nouvel appareil avec l'article et ses accessoires obligatoires. Si
   la macro a une implantation, ses éléments sont la macro 3D de l'article : placé dans une armoire, l'article en
   apporte les autres éléments dans un groupe (commande `set_part_macro`).
+- **Symbole d'une fonction** (onglet *Fonctions*, colonnes *Par défaut* et *Symbole*) : chaque fonction d'un article
+  peut nommer le symbole avec lequel elle est placée : un symbole intégré, un symbole du projet ou une variante de
+  symbole de l'article, avec autant de points de connexion que la fonction ; *(selon son type)* est le symbole intégré
+  de son type. *Par défaut* marque la fonction avec laquelle l'article est placé ; sans marque, la variante de symbole
+  par défaut est placée, sinon la première fonction. **Définir par défaut** à une variante de symbole retire la marque,
+  et une macro du fabricant passe avant toutes. Les fonctions ouvertes d'un appareil sont aussi placées avec leurs
+  symboles ; une variante de symbole seulement quand l'article a été placé dans le projet. Un symbole que le projet n'a
+  pas, ou qui a un autre nombre de points de connexion, n'est pas placé : le symbole intégré le remplace, et le
+  contrôle `part_symbols` signale l'article et la fonction. Les symboles et la marque restent quand l'article est
+  importé de nouveau ou mis à jour depuis le serveur d'articles. Colonne CSV `Function symbols` (un tableau JSON des
+  clés, `*` devant celle de la fonction par défaut). Commandes : `list_part_functions`, `set_part_function`.
 - **Variantes de symbole** (onglet *Graphiques*) : les symboles qu'un import EPLAN (EDZ, XML d'articles) a donnés à
   l'article, chacun avec son dessin, sa clé, son type de fonction, son canal API, ses avertissements et ses placements
   non résolus. **Définir par défaut** fait d'une variante la fonction principale, placée quand aucune variante n'est
@@ -331,7 +342,8 @@ pièce.
 - **Contrôles des articles :** le contrôle du projet examine chaque article du projet, utilisé ou non : un numéro
   d'article attribué deux fois (`part_number_twice`), une propriété manquante ou erronée comme une dimension négative
   ou une tension sans unité (`part_properties`), un *Numéro ERP* ou *Numéro PDM* sur plusieurs articles
-  (`part_system_numbers` ; le numéro qu'un import ERP a donné à l'article compte aussi) et les articles arrêtés avec
+  (`part_system_numbers` ; le numéro qu'un import ERP a donné à l'article compte aussi), une fonction dont le symbole
+  ne peut pas être placé (`part_symbols`) et les articles arrêtés avec
   leur successeur (`part_lifecycle`). Le schéma de contrôle dit lesquels sont exécutés et à quel niveau, et un message
   accepté comme contrôlé le reste à l'exécution suivante. L'arborescence des articles du projet marque ceux qui ont
   des messages ouverts, et un clic sur le message dans le volet Messages ouvre l'article.

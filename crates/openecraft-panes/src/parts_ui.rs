@@ -196,6 +196,8 @@ pub struct PartsUi {
     checked_source: Source,
     confirm: Option<Confirm>,
     editor: EditorState,
+    /// The symbols `editor.function_symbols` was made of.
+    function_symbols: Option<openecraft_core::symlib::Symbols>,
     select: Option<SelectRequest>,
     sel_filter: PartFilter,
     sel_matching: bool,
@@ -233,6 +235,7 @@ impl Default for PartsUi {
             checked_source: Source::Database,
             confirm: None,
             editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), variant_view: Some(openecraft_core::symlib::variant_views(pe::VARIANT_SIZE)), ..Default::default() },
+            function_symbols: None,
             select: None,
             sel_filter: PartFilter::default(),
             sel_matching: true,
@@ -580,6 +583,11 @@ impl PartsUi {
                     let before = (source == Source::Database && db.has_variants(&selected)).then(|| db.get(&selected).cloned()).flatten();
                     self.editor.symbols = (!self.no_project && self.editor.tab == PartTab::Graphics)
                         .then(|| prj.symbols.iter().filter(|s| s.key.starts_with("user:ema:")).map(|s| s.key.clone()).collect());
+                    let table = prj.symbol_table();
+                    if self.editor.tab == PartTab::Functions && !self.function_symbols.as_ref().is_some_and(|had| had.same_snapshot(&table)) {
+                        self.editor.function_symbols = openecraft_core::parts::function_symbols(prj);
+                        self.function_symbols = Some(table);
+                    }
                     // Only the part shown in the editor is read.
                     let part = match source {
                         Source::Database => db.get_mut(&selected),

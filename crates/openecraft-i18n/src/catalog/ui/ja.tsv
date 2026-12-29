@@ -165,6 +165,7 @@ The editor connects only to the servers you set up: parts servers, project serve
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	照明器具があらゆる方向に出す光を含むメーカーのファイル。照明計算がそれを使います
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	モデル ({} × {} × {}) が取付データ ({} × {} × {}) と異なります。モデルは取付データに合わせて伸縮されます。
 The one exception is the preset parts server: the public parts server of the OpenECraft project, https://parts-server.openecraft.org, receives your requests and the IP address of your device when the program connects to it. Enter the address of another parts server to use that one instead.	例外は、あらかじめ設定された部品サーバーだけです。プログラムが OpenECraft プロジェクトの公開部品サーバー https://parts-server.openecraft.org に接続すると、そのサーバーはリクエストとデバイスの IP アドレスを受け取ります。別の部品サーバーを使うには、そのアドレスを入力してください。
+The part is placed with this function. Without a mark it is placed with its default symbol variant or its first function. Click again to take the mark away.	部品はこの機能で配置されます。マークがない場合は、既定のシンボルバリアントまたは最初の機能で配置されます。もう一度クリックするとマークを解除します。
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	部品マネージャーは Cookie を設定しません。サーバーのアドレスと設定はブラウザーのストレージに保持され、ブラウザーのサイトデータを消去すると削除されます。アクセストークンとパスワードは保存されません。
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	部品マネージャーはトラッキングもアクセス解析も使用しません。OpenECraft の開発者には何も送信されません。
 The parts server has no library {} yet	部品サーバーにはまだライブラリ {} がありません
@@ -172,6 +173,7 @@ The project does not have this symbol yet: place the variant first	プロジェ�
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	報告にはバージョン、システム、開いているプロジェクトの項目数が含まれますが、プロジェクトの内容は含まれません。共有する前に詳細を確認してください。
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	スクリーンショットは自動では添付されません。コピーまたは保存してから、GitHub の Issue フォームに追加してください。
 The successor is not in this parts list	後継品がこの部品リストにありません
+The symbol the function is placed with; by its kind: the built-in one	機能の配置に使うシンボル。種類による場合は内蔵のシンボルです
 The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	部品の EPLAN マクロのシンボルです。ここで設定または削除した内容は、部品を再度インポートしても保持されます。
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Web エディターは Cookie を設定しません。設定と作業を復元するためのデータはブラウザーのストレージに保持され、ブラウザーのサイトデータを消去すると削除されます。
 This part is an accessory	この部品はアクセサリです

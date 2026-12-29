@@ -1196,6 +1196,12 @@ en su lugar.
 colocado, y los listan en `macro_items`; un dispositivo colocado de nuevo solo se mueve,
 en la misma cara con lo que está montado en él.
 
+`list_part_functions` da las funciones de un artículo del proyecto: `function` (su número), `kind`, `pins`,
+`description`, `symbol` y `default`. `set_part_function` establece el `symbol` con el que se coloca la `function` (la
+clave de un símbolo integrado, de uno del proyecto o de una variante de símbolo del artículo, con tantos puntos de
+conexión; vacío para el integrado de su tipo) y con `default` la función que coloca `place_part`; responde con la lista.
+`open_templates` muestra el `symbol` de una plantilla que nombra uno, y `place_open_template` lo coloca.
+
 `list_part_variants` da las variantes de símbolo que una importación de EPLAN dio a un artículo del proyecto
 (`eplan_variants` de los datos del artículo): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`,
 `placeable`, `warnings`, `unresolved` y el `error` de una macro que no se pudo leer. `set_part_variant_default`

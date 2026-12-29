@@ -2313,12 +2313,11 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         return Ok(out);
     }
-    let selected = part.chosen_eplan_variant().filter(|_| key.is_none()).or_else(|| {
-        part.eplan_variants.iter().map(|v| v.as_ref()).find(|v| match key {
-            Some(key) => v["symbol"]["key"].as_str() == Some(key),
-            None => v["function_type"].as_u64() == Some(1),
-        })
-    });
+    let selected = match key {
+        Some(key) => part.eplan_variant(key),
+        None if part.chosen_function().is_some() => None,
+        None => part.chosen_eplan_variant().or_else(|| part.eplan_variants.iter().map(|v| v.as_ref()).find(|v| v["function_type"].as_u64() == Some(1))),
+    };
     if let Some((variant, mut m)) = selected.and_then(openecraft_core::macros::eplan_window_of) {
         if tag.is_some() {
             return Err(tr("A multi-device window carries its own device tags").into());
@@ -2369,14 +2368,20 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 /// A symbol of the project that is no EPLAN variant of the part, placed for it.
 fn variant_symbol(prj: &Project, part: &parts::Part, key: &str) -> Result<(&'static str, Vec<String>), String> {
-    use openecraft_core::unplaced::{part_symbol_as, Mismatch};
-    part_symbol_as(prj, part, key).map_err(|mismatch| match mismatch {
+    use openecraft_core::unplaced::part_symbol_as;
+    part_symbol_as(prj, part, key).map_err(|mismatch| symbol_refused(part, key, mismatch))
+}
+
+/// Why the symbol `key` cannot stand for the part or one of its functions.
+pub(super) fn symbol_refused(part: &parts::Part, key: &str, mismatch: openecraft_core::unplaced::Mismatch) -> String {
+    use openecraft_core::unplaced::Mismatch;
+    match mismatch {
         Mismatch::Unknown => tr_fmt!("{} is no EPLAN variant of part {} and no symbol of the project", key, part.number),
         Mismatch::Pins(pins) => {
             let functions: Vec<String> = part.functions.iter().map(|f| f.pin_list().join(" ")).filter(|p| !p.is_empty()).collect();
             tr_fmt!("The connection points of symbol {} ({}) are not those of a function of part {} ({})", key, pins.join(" "), part.number, functions.join(" / "))
         }
-    })
+    }
 }
 
 fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
