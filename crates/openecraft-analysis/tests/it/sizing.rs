@@ -199,7 +199,7 @@ fn copied_symbols_count_behind_pieces_and_bundles() {
     let pieces = |k: &mut Kit| {
         let x1 = k.sym("term", 160.0, 60.0, "-X1", "1");
         let piece = openecraft_core::placement_ops::place(&mut k.prj, x1, 0, "term", p(160.0, 100.0), 0, false).unwrap().id;
-        k.prj.pages[0].symbols.iter_mut().find(|s| s.id == piece).unwrap().pins = vec!["1".into(), "2".into()];
+        k.prj.pages[0].symbols.iter_mut().filter(|s| s.tag == "-X1").for_each(|s| s.pins = vec!["1".into(), "2".into()]);
         [(x1, "1"), (piece, "2")]
     };
     let bundle = |k: &mut Kit| {
@@ -211,12 +211,23 @@ fn copied_symbols_count_behind_pieces_and_bundles() {
             (id, "1")
         })
     };
+    let whole = |k: &mut Kit| {
+        let x1 = k.sym("term", 160.0, 80.0, "-X1", "1");
+        k.prj.pages[0].symbols.last_mut().unwrap().pins = vec!["1".into(), "2".into()];
+        [(x1, "1"), (x1, "2")]
+    };
     let own = |k: Kit, keys: &[&str]| keys.iter().fold(k, |k, key| copied(k, key, true));
     for with in [("63 A", "25 - 40 A", "4.8 A", "10 mm²"), ("35 A", "2.8 - 4 A", "3.5 A", "0.75 mm²"), ("35 A", "16 - 24 A", "20 A", "1.5 mm²")] {
-        let plain = errors(&starter(with.0, with.1, with.2, with.3));
-        assert!(!plain.is_empty(), "{with:?}");
-        for k in [starter_over(with, pieces), own(starter_over(with, pieces), &["cb1", "ol3", "motor3", "term"]), starter_over(with, bundle), own(starter_over(with, bundle), &["cb1", "ol3", "motor3"])] {
-            assert_eq!(errors(&k), plain, "{with:?}");
+        // As behind one terminal drawn whole, and as without a bundle.
+        let (terminal, plain) = (errors(&starter_over(with, whole)), errors(&starter(with.0, with.1, with.2, with.3)));
+        assert!(!terminal.is_empty() && !plain.is_empty(), "{with:?}");
+        for (k, alike) in [
+            (starter_over(with, pieces), &terminal),
+            (own(starter_over(with, pieces), &["cb1", "ol3", "motor3", "term"]), &terminal),
+            (starter_over(with, bundle), &plain),
+            (own(starter_over(with, bundle), &["cb1", "ol3", "motor3"]), &plain),
+        ] {
+            assert_eq!(&errors(&k), alike, "{with:?}");
             assert_eq!(motor_overloads(&k.prj, &Netlist::build(&k.prj, true)).len(), 1);
             assert_eq!(of_unknown_kind(&k), Vec::<String>::new());
         }
