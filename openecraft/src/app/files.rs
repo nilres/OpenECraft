@@ -20,8 +20,18 @@ pub(super) struct Upgrade {
     pub(super) handle: Option<openecraft_ui::io::Handle>,
     /// Opens the project (Upgrade).
     pub(super) open: OpenUpgraded,
+    /// It takes the place of an open project, whose last edits are written first.
+    pub(super) leaves: Option<Leaves>,
     /// Leaves it unopened (Cancel).
     pub(super) decline: fn(&mut App),
+}
+
+/// The project another one takes the place of, as it was when that was read: until then the user agreed to leave it.
+#[derive(Clone, Copy)]
+pub(super) struct Leaves {
+    project: u32,
+    /// Its number ([`crate::session::Session::shown_number`]), and the state of its history; none: the one agreed to is gone.
+    at: Option<(u64, u64)>,
 }
 
 /// A project folder being read beside the window ([`App::read_folder`]).
@@ -49,6 +59,65 @@ pub(super) struct Raised {
     pub(super) question: String,
 }
 
+/// A project saved as a file the user did not name in the file dialog, where a project is already: it is written over that
+/// one once the user says so.
+pub(super) struct Replaces {
+    pub(super) project: u32,
+    pub(super) path: String,
+    /// The project there as the user was asked about it ([`files_there`]).
+    seen: FilesThere,
+    /// It was changed since the user was asked first.
+    pub(super) again: bool,
+}
+
+/// The size and time of files by their paths.
+type FilesThere = std::collections::BTreeMap<std::path::PathBuf, (u64, Option<std::time::SystemTime>)>;
+
+/// The files of the project `path`: the file, or those of the folder of a project folder or split project, but for the
+/// hidden ones of programs that have it open.
+fn files_there(path: &std::path::Path) -> FilesThere {
+    let mut files = FilesThere::new();
+    let mut add = |path: std::path::PathBuf| {
+        if let Ok(meta) = std::fs::metadata(&path) {
+            files.insert(path, (meta.len(), meta.modified().ok()));
+        }
+    };
+    if !openecraft_core::store::layout::is_manifest(path) && !io::is_split(&path.display().to_string()) {
+        add(path.to_path_buf());
+        return files;
+    }
+    let mut dirs: Vec<_> = path.parent().map(std::path::Path::to_path_buf).into_iter().collect();
+    while let Some(dir) = dirs.pop() {
+        let entries = std::fs::read_dir(dir).into_iter().flatten().flatten();
+        for entry in entries.filter(|e| !e.file_name().to_string_lossy().starts_with('.')) {
+            if entry.file_type().is_ok_and(|kind| kind.is_dir()) {
+                dirs.push(entry.path());
+            } else {
+                add(entry.path());
+            }
+        }
+    }
+    files
+}
+
+/// Why no project is written into the folder of the manifest `file`: another program has it open and writes it alone, on a
+/// share under its lease.
+fn open_elsewhere(file: &std::path::Path) -> Option<String> {
+    use openecraft_core::{fsys::Native, store::{layout, local}};
+    let dir = file.parent().filter(|_| layout::is_manifest(file) && file.is_file())?;
+    (local::is_hosted(&Native, dir) || local::is_leased(&Native, dir)).then(|| tr_fmt!("{} is open in another program: close it there or choose another place", file.display()))
+}
+
+/// The look at the project `path` right before it is written over: it is still the one the user gave up (`seen`).
+fn last_look(path: &str, seen: FilesThere) -> LastLook {
+    let file = std::path::PathBuf::from(path);
+    Box::new(move || match open_elsewhere(&file) {
+        Some(why) => Err(why),
+        None if files_there(&file) != seen => Err(tr("That project was changed while this question was open.").to_string()),
+        None => Ok(()),
+    })
+}
+
 /// A project whose file another program changed: it is written over once the user says so.
 pub(super) struct ChangedFile {
     pub(super) project: u32,
@@ -65,6 +134,8 @@ pub(super) enum ChangedAnswer {
 }
 
 use super::edit_step as step;
+use super::after_files::Need;
+use crate::session::{KeptRead, LastLook};
 use openecraft_core::error_kind::{kind_of, ErrorKind};
 use openecraft_dxf::dxf_import;
 
@@ -84,15 +155,33 @@ impl App {
         if self.session.saving_to().is_some() {
             return self.notify_warning(ctx, tr("The project is being saved."));
         }
-        if save_as {
-            // The file changes: a Save of the one before is told first.
-            self.finish_saves(ctx);
+        if !save_as {
+            return self.save_ready(ctx, false);
         }
+        if self.save_as_waits(ctx) {
+            return;
+        }
+        self.after_files(ctx, Need::SaveAs, |app, ctx| {
+            // The file changes: a Save of the one before is told first.
+            app.finish_saves(ctx);
+            app.save_ready(ctx, true);
+        });
+    }
+
+    fn save_ready(&mut self, ctx: &egui::Context, save_as: bool) {
         // A name being typed is saved too.
         self.forms_rename_typed(ctx);
         // A branch is written as it is edited; the project waits beside it (Save as writes the branch as a project).
         if let Some(name) = self.session.branch_name().filter(|_| !save_as) {
             return self.notify_warning(ctx, tr_fmt!("The branch {} is written as you edit; go back to the project to save it", name));
+        }
+        // One over since the last frame is told first, which starts the read of the files it kept.
+        if !save_as && self.session.saved_as_kept() > 0 {
+            self.tell_saves(ctx, true);
+        }
+        // The files the last Save kept are being read: this one follows ([`App::tell_kept`]).
+        if !save_as && self.session.save_after_read() {
+            return;
         }
         let shared = self.current == crate::projects::MAIN && self.remote.shared.is_some();
         // A project folder is written beside the window where that can be ([`App::tell_saves`]).
@@ -102,7 +191,8 @@ impl App {
     }
 
     /// Tells what came of the saves beside the window ([`App::save`]) of all open projects. One that
-    /// failed or kept files another program changed is made again here, which tells why; without
+    /// failed or kept files another program changed is made again here, which tells why, or beside the window once such files are
+    /// taken in; without
     /// `again` (an edit may be in progress) it waits for a later call.
     pub(super) fn tell_saves(&mut self, ctx: &egui::Context, again: bool) {
         let take = |s: &mut crate::session::Session| if again || !s.save_unmade() { s.take_saved() } else { None };
@@ -111,16 +201,28 @@ impl App {
         for (project, saved) in done {
             self.with_project(project, |app| {
                 let path = app.session.file_name.clone().filter(|_| saved);
-                let Some(path) = path else { return app.save_here(ctx, false) };
+                let Some(path) = path else {
+                    if let Some(why) = app.session.take_save_refused() {
+                        return app.notify_error(ctx, tr_fmt!("Saving failed: {}", why));
+                    }
+                    if !app.session.save_again_beside() {
+                        app.save_here(ctx, false);
+                    }
+                    return;
+                };
                 app.remember_recent(&path);
                 if project == crate::projects::MAIN {
                     app.recovery = None;
                 }
+                // Files of others it read in: told with it, as the project may be left or a branch shown next.
+                app.tell_notes(ctx);
                 app.notify_ok(ctx, tr_fmt!("Saved {}", io::short_name(&path)));
             });
         }
-        let mut placed: Vec<(u32, Result<String, String>)> = self.session.take_saved_as().map(|r| (self.current, r)).into_iter().collect();
-        placed.extend(self.parked.iter_mut().filter_map(|p| p.session.take_saved_as().map(|r| (p.project, r))));
+        // Files of others are only read in with no edit in progress.
+        let take = |s: &mut crate::session::Session| if again || s.saved_as_kept() == 0 { s.take_saved_as() } else { None };
+        let mut placed: Vec<(u32, Result<String, String>)> = take(&mut self.session).map(|r| (self.current, r)).into_iter().collect();
+        placed.extend(self.parked.iter_mut().filter_map(|p| take(&mut p.session).map(|r| (p.project, r))));
         for (project, result) in placed {
             self.with_project(project, |app| match result {
                 Ok(path) => {
@@ -128,10 +230,42 @@ impl App {
                     // Unless another project took its place since.
                     if app.session.file_name.as_deref() == Some(path.as_str()) {
                         app.moved_to_file();
+                        app.tell_file_notes(ctx);
+                        let kept = app.session.saved_as_kept();
+                        if kept > 0 && io::is_split(&path) {
+                            return app.read_kept(ctx, &path, kept);
+                        }
+                    }
+                    if let Some(note) = app.session.take_saved_note() {
+                        return app.notify_warning(ctx, note);
                     }
                     app.notify_ok(ctx, tr_fmt!("Saved {}", io::short_name(&path)));
                 }
-                Err(e) => app.notify_error(ctx, tr_fmt!("Saving failed: {}", e)),
+                Err(e) if app.session.take_file_changed() => {
+                    app.unmade += 1;
+                    app.ask_changed(e);
+                }
+                Err(e) => {
+                    app.unmade += 1;
+                    app.tell_file_notes(ctx);
+                    app.notify_error(ctx, tr_fmt!("Saving failed: {}", e));
+                }
+            });
+        }
+        self.tell_kept(ctx);
+    }
+
+    /// Tells what came of the reads after a save of a split project that kept files of others ([`App::read_kept`]).
+    fn tell_kept(&mut self, ctx: &egui::Context) {
+        let mut read: Vec<_> = self.session.take_kept_read().map(|read| (self.current, read)).into_iter().collect();
+        read.extend(self.parked.iter_mut().filter_map(|p| p.session.take_kept_read().map(|read| (p.project, read))));
+        for (project, KeptRead { files, read, save }) in read {
+            self.with_project(project, |app| {
+                let path = app.session.file_name.clone().unwrap_or_default();
+                app.kept_read(ctx, &path, files, read);
+                if save {
+                    app.save(ctx, false);
+                }
             });
         }
     }
@@ -146,17 +280,171 @@ impl App {
             done &= p.session.finish_save_as();
             failed |= p.session.save_as_failed();
         }
+        // Files of others read in up to here: the project may go now.
+        self.tell_notes(ctx);
         self.tell_saves(ctx, true);
+        self.finish_again(ctx);
         if !done {
             self.notify_warning(ctx, tr("The project is being saved."));
         }
         done && !(close && failed)
     }
 
+    /// Whether no project folder of the open projects is to be written or read first ([`crate::session::Session::is_settled`]).
+    pub(super) fn folders_settled(&self) -> bool {
+        self.session.is_settled() && self.parked.iter().all(|p| p.session.is_settled())
+    }
+
+    /// Goes on beside the window with what [`App::folders_settled`] lacks, and gives that. At the start of a frame, where the
+    /// projects may change.
+    /// `leaves`: which projects are left; an edit under way in one of the others goes on. Of the projects `waits` leaves out
+    /// nothing is waited for, and their folds are made when they are due.
+    pub(super) fn settle_folders(&mut self, ctx: &egui::Context, waits: impl Fn(u32) -> bool, leaves: impl Fn(u32) -> bool) -> bool {
+        let mut settled = true;
+        // As for other programs ([`App::serve_other_programs`]): nobody edits in a hidden window.
+        let hidden = ctx.input(|i| i.viewport().minimized == Some(true));
+        let free = hidden || !self.input_busy(ctx);
+        // A field only has the focus.
+        let still = !ctx.input(|i| i.pointer.any_down()) && !self.panel_ui.busy() && !self.symed.busy() && !self.forms_ui.busy();
+        let plugins = &self.plugins;
+        let sessions = std::iter::once((self.current, &mut self.session, &mut self.editor)).chain(self.parked.iter_mut().map(|p| (p.project, &mut p.session, &mut p.editor)));
+        for (project, session, editor) in sessions.filter(|(project, ..)| waits(*project)) {
+            let rev = session.history.rev;
+            let can_commit = !editor.busy() && (free || still && !session.has_open_ops());
+            // What was begun in a project that is left ends, once.
+            let ends = leaves(project) && !session.is_left() && !session.is_settled();
+            settled &= session.settle(leaves(project), can_commit);
+            if session.history.rev != rev || ends {
+                editor.cancel();
+                session.refresh_analysis(plugins);
+            }
+        }
+        if !settled {
+            ctx.request_repaint_after(std::time::Duration::from_millis(50));
+        }
+        settled
+    }
+
+    /// Whether an action waits for the project folders ([`App::go_on_leaving`]).
+    pub(super) fn is_leaving(&self) -> bool {
+        self.leaving.is_some() || !self.after_files.is_empty()
+    }
+
+    /// The action that waits is taken back, or goes on now.
+    pub(super) fn stay(&mut self) {
+        self.leaving = None;
+        self.after_files.clear();
+        self.stop_settling();
+    }
+
+    /// Whether the user can take back what waits ([`App::take_back`]): an action, or the close of a project window
+    /// ([`App::close_orphans`]).
+    pub(super) fn is_waiting(&self) -> bool {
+        self.is_leaving() || !self.projects.orphans(&self.shell.windows).is_empty()
+    }
+
+    /// Nothing is left: a project window that was closed comes back.
+    pub(super) fn take_back(&mut self) {
+        for project in self.projects.orphans(&self.shell.windows) {
+            self.shell.windows.open(&mut self.dock, crate::dock::Pane::Project(project));
+        }
+        self.stay();
+    }
+
+    /// Asks about unsaved changes when the window is to be closed, and keeps it until recovery is ready.
+    pub(super) fn close_asked(&mut self, ctx: &egui::Context) {
+        if ctx.input(|i| i.viewport().close_requested()) && !self.closing {
+            ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            if self.shutdown.is_none() && !matches!(self.leaving, Some((_, Replace::Close { .. }))) {
+                self.request_replace(ctx, Replace::Close { restart: false });
+            }
+        }
+    }
+
+    /// Closing goes on in a minimised window, where only [`eframe::App::logic`] runs, once with the request to close: the window
+    /// is shown for a question or a warning, and its last steps are drawn hidden.
+    pub(super) fn leave_hidden(&mut self, ctx: &egui::Context) {
+        if ctx.input(|i| i.viewport().minimized != Some(true)) {
+            return;
+        }
+        if ctx.input(|i| i.viewport().close_requested()) {
+            self.close_asked(ctx);
+            self.show_unless_closing(ctx);
+        }
+        if self.shutdown.is_some() {
+            ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaintWhileHidden);
+            ctx.request_repaint_after(std::time::Duration::from_millis(50));
+        }
+    }
+
+    /// A minimised window that was to close and neither does nor waits has something to tell.
+    fn show_unless_closing(&self, ctx: &egui::Context) {
+        let closes = self.closing || self.shutdown.is_some() || matches!(self.leaving, Some((_, Replace::Close { .. })));
+        if !closes && ctx.input(|i| i.viewport().minimized == Some(true)) {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+        }
+    }
+
+    /// Goes on with what waits for the project folders: what needs their files ([`App::go_on_after_files`]), then an action that
+    /// leaves a project ([`App::request_replace`]). From `logic`, which runs also while the window is minimised.
+    pub(super) fn go_on_leaving(&mut self, ctx: &egui::Context) {
+        let closes = matches!(self.leaving, Some((_, Replace::Close { .. })));
+        if closes {
+            self.go_on_closing(ctx);
+            if self.leaving.is_none() {
+                return self.show_unless_closing(ctx);
+            }
+        } else {
+            self.go_on_after_files(ctx);
+        }
+        let Some(left) = self.leaving.as_ref().map(|(project, _)| *project).filter(|_| self.after_files.is_empty()) else { return };
+        if !self.settle_folders(ctx, |_| true, |project| closes || left == project) {
+            return;
+        }
+        // What was edited since goes too.
+        let sessions = std::iter::once((self.current, &mut self.session, &mut self.editor)).chain(self.parked.iter_mut().map(|p| (p.project, &mut p.session, &mut p.editor)));
+        for (_, session, editor) in sessions.filter(|(project, ..)| closes || left == *project) {
+            if session.commit(true) {
+                editor.cancel();
+            }
+        }
+        let Some((project, action)) = self.leaving.take().filter(|(project, _)| closes || self.session_of(*project).is_some()) else {
+            return self.stay();
+        };
+        if !closes {
+            // The one it was asked for, whichever came to the front since.
+            self.bring_to_front(project);
+        }
+        self.request_replace(ctx, action);
+        if closes {
+            self.show_unless_closing(ctx);
+        }
+    }
+
     /// Waits for the saves beside the window and tells them: before the project or its file is replaced.
     pub(super) fn finish_saves(&mut self, ctx: &egui::Context) {
         self.finish_folds();
+        self.tell_notes(ctx);
         self.tell_saves(ctx, true);
+        self.finish_again(ctx);
+    }
+
+    /// A save made again beside the window ([`App::tell_saves`]) is waited for and told too.
+    fn finish_again(&mut self, ctx: &egui::Context) {
+        let saving = |app: &App| app.session.saves_here() || app.parked.iter().any(|p| p.session.saves_here());
+        // Another round for each time another program was faster.
+        for _ in 0..3 {
+            if !saving(self) {
+                return;
+            }
+            self.finish_folds();
+            self.session.finish_kept();
+            self.parked.iter_mut().for_each(|p| p.session.finish_kept());
+            self.tell_saves(ctx, true);
+        }
+        if saving(self) {
+            self.notify_warning(ctx, tr("The project is being saved."));
+        }
     }
 
     /// [`App::save`] on the window's thread: done when it returns, but for a server and the browser.
@@ -169,6 +457,12 @@ impl App {
         // which the browser does not tell.
         if !save_as || !FileIo::can_save_in_place() {
             self.session.fold_now();
+        }
+        // A project in a file is written beside the window too ([`App::tell_saves`]).
+        let own = self.session.file_name.clone().filter(|_| !save_as && FileIo::can_save_in_place());
+        let elsewhere = self.web_target.is_some() || self.current == crate::projects::MAIN && self.remote.shared.is_some();
+        if own.is_some_and(|path| !elsewhere && self.raised_from().is_none() && self.save_file_beside(&path, false, None)) {
+            return;
         }
         // The record of the counter before the files that hold the new ids: without it
         // the working copy is not written (a copy saved as a new file does not need it).
@@ -203,29 +497,82 @@ impl App {
         if !save_as && self.web_target.is_some() {
             return self.write_back(ctx);
         }
+        self.session.retry_drawings();
         let ext = self.project_ext();
         let filter = (tr("OpenECraft project"), ext);
         let result = match (&self.session.file_name, save_as) {
             (Some(path), false) if FileIo::can_save_in_place() => {
                 let path = path.clone();
-                self.write_with_id(&path, false).map(|foreign| Some((path, foreign)))
+                self.write_with_id(&path, false, None).map(|foreign| Some((path, foreign)))
             }
             // On the desktop the file name decides: an index file saves a split project.
             _ if FileIo::can_save_in_place() => match self.io.pick_save_in(io::projects_folder().as_deref(), &self.save_name(ext), filter) {
-                Some(path) => match self.place_for(io::with_ext(&path, ext)) {
-                    // A new project folder is written beside the window ([`App::tell_saves`]).
-                    Ok(path) if self.session.save_as_beside(&path) => return,
-                    Ok(path) => {
-                        self.session.fold_now();
-                        self.write_to(path).map(Some)
-                    }
-                    Err(e) => Err(e),
-                },
+                Some(picked) => return self.save_picked(ctx, &picked, io::with_ext(&picked, ext)),
                 None => Ok(None),
             },
             _ => self.session.prj.checked_json().and_then(|json| self.io.save_as(&self.save_name(ext), filter, &json)).map(|path| path.map(|p| (p, io::Saved::default()))),
         };
         self.saved(ctx, result);
+    }
+
+    /// Saves the project as `path`, made from the file `picked` in the file dialog. The dialog asked about that one only:
+    /// where the project goes elsewhere ([`App::place_for`]) and a project is there already, the user is asked first
+    /// (`replaces_window`).
+    fn save_picked(&mut self, ctx: &egui::Context, picked: &str, path: String) {
+        self.save_picked_over(ctx, picked, path, None);
+    }
+
+    /// [`App::save_picked`]; `seen`: the project there as the user gave it up.
+    fn save_picked_over(&mut self, ctx: &egui::Context, picked: &str, path: String, seen: Option<FilesThere>) {
+        match self.place_for(path) {
+            Ok(path) if path != picked && self.session.file_name.as_deref() != Some(path.as_str()) && std::path::Path::new(&path).exists() => self.ask_replaces(path, false),
+            Ok(path) => self.save_placed(ctx, path, seen),
+            Err(e) => self.saved(ctx, Err(e)),
+        }
+    }
+
+    /// Saves the project to the place `path` ([`App::place_for`]).
+    fn save_placed(&mut self, ctx: &egui::Context, path: String, seen: Option<FilesThere>) {
+        // Written beside the window where that can be ([`App::tell_saves`]).
+        let look = seen.clone().map(|seen| last_look(&path, seen));
+        if self.write_beside(&path, look) {
+            return;
+        }
+        self.session.fold_now();
+        let look = seen.map(|seen| last_look(&path, seen));
+        let result = self.write_to(path, look).map(Some);
+        self.saved(ctx, result);
+    }
+
+    /// Asks whether the project at `path` may be replaced, once at a time for each project saved. `again`: it was changed
+    /// since the user was asked.
+    fn ask_replaces(&mut self, path: String, again: bool) {
+        let (project, seen) = (self.current, files_there(std::path::Path::new(&path)));
+        self.replaces.retain(|r| r.project != project);
+        self.replaces.push(Replaces { project, path, seen, again });
+    }
+
+    /// The user gives up the project in the place of a Save as, as it was when the question was asked: one changed since is
+    /// asked about again. The place is looked at again too: another program may have opened it, or changed the folder so
+    /// that the project goes elsewhere, which the user was not asked about. The file of the project itself has a question of
+    /// its own ([`App::ask_changed`]).
+    pub(super) fn agree_replaces(&mut self, ctx: &egui::Context, r: Replaces) {
+        self.with_project(r.project, |app| {
+            if app.save_as_waits(ctx) {
+                return;
+            }
+            app.after_files(ctx, Need::SaveAs, move |app, ctx| {
+                // One started meanwhile may have changed the place of the project.
+                app.finish_saves(ctx);
+                let file = std::path::Path::new(&r.path);
+                let own = app.session.file_name.as_deref() == Some(r.path.as_str());
+                if !own && file.exists() && files_there(file) != r.seen && app.place_for(r.path.clone()).is_ok_and(|place| place == r.path) {
+                    return app.ask_replaces(r.path, true);
+                }
+                let seen = if !own && file.exists() { Some(r.seen) } else { None };
+                app.save_picked_over(ctx, &r.path, r.path.clone(), seen);
+            });
+        });
     }
 
     /// The file format of the file or folder Save writes to, when it raises that to the newest
@@ -380,27 +727,89 @@ impl App {
         match up.keep.keep(&up.conv) {
             // Told first: what opening warns of comes after it.
             Ok(note) => {
-                if let Some(note) = note.or(up.note) {
-                    self.notify_ok(ctx, note);
-                }
-                // A project reopened at the start shows its last page after the upgrade too;
-                // another project opened meanwhile does not.
-                let page = self.take_pending_page(&crate::startup::Target::File(up.name.clone()));
-                (up.open)(self, ctx);
-                if let Some(page) = page {
-                    self.show_last_page(page);
-                }
+                let (name, note, open) = (up.name, note.or(up.note), up.open);
+                let Some(leaves) = up.leaves else { return self.open_upgraded(ctx, &name, note, open) };
+                // The project it takes the place of may have been edited while the file was read.
+                self.bring_to_front(leaves.project);
+                self.open_after_files(ctx, name.clone(), move |app, ctx| app.open_over(ctx, leaves, Box::new(move |app, ctx| app.open_upgraded(ctx, &name, note, open))));
             }
             Err(e) => self.not_kept(ctx, up, e),
+        }
+    }
+
+    /// Opens over the project in front; one with unsaved changes the user did not agree to drop (`leaves`) is asked about first.
+    fn open_over(&mut self, ctx: &egui::Context, leaves: Leaves, open: OpenUpgraded) {
+        let agreed = self.current == leaves.project && leaves.at == Some((self.session.shown_number(), self.session.history.state()));
+        if agreed || !self.session.leaves_unsaved() {
+            return open(self, ctx);
+        }
+        self.opening = Some(open);
+        self.discard.request(true, Replace::Opened(self.current));
+    }
+
+    fn open_upgraded(&mut self, ctx: &egui::Context, name: &str, note: Option<String>, open: OpenUpgraded) {
+        if let Some(note) = note {
+            self.notify_ok(ctx, note);
+        }
+        // A project reopened at the start shows its last page after the upgrade too;
+        // another project opened meanwhile does not.
+        let page = self.take_pending_page(&crate::startup::Target::File(name.to_string()));
+        open(self, ctx);
+        if let Some(page) = page {
+            self.show_last_page(page);
         }
     }
 
     /// Saves the project as a split project: a folder of small files for version
     /// control (desktop only).
     pub(super) fn save_split(&mut self, ctx: &egui::Context) {
-        let Some(path) = self.io.pick_save_in(io::projects_folder().as_deref(), &self.save_name(io::INDEX_EXT), (tr("OpenECraft split project"), io::INDEX_EXT)) else { return };
-        let result = self.write_project_as(format!("{}.{}", openecraft_core::projects::without_ext(&path), io::INDEX_EXT));
-        self.saved(ctx, result.map(Some));
+        if self.save_as_waits(ctx) {
+            return;
+        }
+        let Some(picked) = self.io.pick_save_in(io::projects_folder().as_deref(), &self.save_name(io::INDEX_EXT), (tr("OpenECraft split project"), io::INDEX_EXT)) else { return };
+        self.save_split_picked(ctx, picked);
+    }
+
+    fn save_split_picked(&mut self, ctx: &egui::Context, picked: String) {
+        let path = format!("{}.{}", openecraft_core::projects::without_ext(&picked), io::INDEX_EXT);
+        let place = std::path::Path::new(&path);
+        // The dialog asked about the project there as it is now, not as it is once the files are written.
+        if path == picked && place.is_file() {
+            let r = Replaces { project: self.current, seen: files_there(place), path, again: false };
+            return self.agree_replaces(ctx, r);
+        }
+        self.after_files(ctx, Need::SaveAs, move |app, ctx| {
+            app.finish_saves(ctx);
+            app.save_picked(ctx, &picked, path);
+        });
+    }
+
+    /// Saves the project to the place `path` ([`App::place_for`]) beside the window; false where that cannot be. `look`: at
+    /// another project there, right before it is written over.
+    pub(super) fn write_beside(&mut self, path: &str, look: Option<LastLook>) -> bool {
+        // Its own folder chosen again is a Save.
+        let own = self.session.branch_name().is_none() && self.session.file_name.as_deref() == Some(path);
+        if own && self.session.save_beside() {
+            return true;
+        }
+        if openecraft_core::store::layout::is_manifest(std::path::Path::new(path)) {
+            return self.session.save_as_beside_if(path, look);
+        }
+        self.save_file_beside(path, false, look)
+    }
+
+    /// The job looks whether another program changed the file since, again just before the new content takes its place;
+    /// `overwrite`: as [`App::write_with_id`].
+    fn save_file_beside(&mut self, path: &str, overwrite: bool, look: Option<LastLook>) -> bool {
+        // Chosen again as the place to save to: the original is kept as Save does.
+        let original = self.session.raised_from().filter(|_| self.session.file_name.as_deref() == Some(path));
+        self.session.save_file_beside(path, Box::new(move |file, prj, known| {
+            let before = || {
+                look.map_or(Ok(()), |look| look())?;
+                original.map_or(Ok(()), |from| openecraft_core::store::keep_original(file, from).map(|_| ()))
+            };
+            io::write_file(&file.display().to_string(), prj, &mut known.tracked, &mut known.seen, overwrite, before).map(|saved| (saved.foreign, saved.note))
+        }))
     }
 
     /// File name suggested for saving with this extension: the one of the file, or
@@ -414,13 +823,15 @@ impl App {
 
     /// Writes the project to a path the user chose; returns where it went (a split
     /// project chosen among other files gets a folder of its own).
+    #[cfg(test)]
     pub(super) fn write_project_as(&mut self, path: String) -> Result<(String, io::Saved), String> {
         let path = self.place_for(path)?;
-        self.write_to(path)
+        self.write_to(path, None)
     }
 
-    /// Where the project goes for the path `path` the user chose; an error where another window has that folder.
-    fn place_for(&self, path: String) -> Result<String, String> {
+    /// Where the project goes for the path `path` the user chose; an error where another window or program has that folder.
+    /// Drawings that could not be read are tried again, as the copy needs them all.
+    fn place_for(&mut self, path: String) -> Result<String, String> {
         let path = if io::is_split(&path) {
             openecraft_core::store::split_place(std::path::Path::new(&path)).display().to_string()
         } else if openecraft_core::store::layout::is_manifest(std::path::Path::new(&path)) {
@@ -433,33 +844,47 @@ impl App {
         if self.project_with_folder(&path, Some(self.current)).is_some() || self.folder_being_read_for_another(&path, Some(self.current)) {
             return Err(tr_fmt!("{} is open in another window: close it there or choose another place.", io::short_name(&path)));
         }
+        // Nor are files written beside a program that writes them alone, on a share without its lease.
+        let file = std::path::Path::new(&path);
+        if !self.session.has_folder_of(file) {
+            if let Some(why) = open_elsewhere(file) {
+                return Err(why);
+            }
+        }
         // The folder waits for its merge, and another program may host it meanwhile.
         if let Some(name) = self.session.branch_name().filter(|_| self.session.has_folder_of(std::path::Path::new(&path))) {
             return Err(tr_fmt!("The branch {} is written as you edit; go back to the project to save it", name));
         }
+        // The own folder written in another way is the own place: a Save.
+        if let Some(own) = self.session.own_name(std::path::Path::new(&path)) {
+            return Ok(own.to_string());
+        }
+        self.session.retry_drawings();
         Ok(path)
     }
 
-    /// Writes the project to the place `path` ([`App::place_for`]).
-    fn write_to(&mut self, path: String) -> Result<(String, io::Saved), String> {
+    /// Writes the project to the place `path` ([`App::place_for`]); `look`: as for [`App::write_beside`].
+    fn write_to(&mut self, path: String, look: Option<LastLook>) -> Result<(String, io::Saved), String> {
         // Chosen again as the place to save to: the original is kept as Save does.
         if self.session.file_name.as_deref() == Some(path.as_str()) {
             if let Some(from) = self.session.raised_from() {
                 openecraft_core::store::keep_original(std::path::Path::new(&path), from)?;
             }
         }
-        self.write_with_id(&path, false).map(|foreign| (path, foreign))
+        self.write_with_id(&path, false, look).map(|foreign| (path, foreign))
     }
 
     /// Writes the project to `path` ([`io::write_project`]) with the project ID it has there:
     /// saved as another file, a project of its own with a new ID; a project without one gets
     /// one with its first file. A failed write keeps the ID of before.
-    /// `overwrite`: also when another program changed the project file, whose version is kept beside it.
-    fn write_with_id(&mut self, path: &str, overwrite: bool) -> Result<io::Saved, String> {
+    /// `overwrite`: also when another program changed the project file, whose version is kept beside it. `look`: at another
+    /// project there, right before it is written over.
+    fn write_with_id(&mut self, path: &str, overwrite: bool, look: Option<LastLook>) -> Result<io::Saved, String> {
         // Changes made while the place was picked may be written to the folder of before.
         self.session.finish_fold();
         let before = self.session.id_for_save(path);
-        let written = io::write_project(path, &self.session.prj, &mut self.session.tracked, &mut self.session.seen_file, overwrite, Some(&mut self.session.writer));
+        let replaces = (!self.session.is_own_folder(std::path::Path::new(path))).then(|| look.unwrap_or_else(|| Box::new(|| Ok(()))));
+        let written = io::write_project_at(path, &self.session.prj, &mut self.session.tracked, &mut self.session.seen_file, overwrite, Some(&mut self.session.writer), replaces);
         if written.is_err() {
             self.session.take_project_id(before);
         }
@@ -470,6 +895,7 @@ impl App {
     /// split project that another program changed meanwhile (git), the project is
     /// read again: it then holds their changes next to those just saved.
     pub(super) fn saved(&mut self, ctx: &egui::Context, result: Result<Option<(String, io::Saved)>, String>) {
+        self.tell_file_notes(ctx);
         match result {
             Ok(Some((path, io::Saved { foreign, note }))) => {
                 self.remember_recent(&path);
@@ -499,22 +925,42 @@ impl App {
                     self.notify_warning(ctx, tr_fmt!("Saved {}. Another program changed files of the project meanwhile ({}): they were kept; open the project again to see them", io::short_name(&path), foreign));
                     return;
                 }
-                // The files of others are read in; the undo steps keep them.
-                let names = self.session.tracked.as_ref().map(|t| t.foreign().clone()).unwrap_or_default();
-                match openecraft_core::store::FolderStore::read(std::path::Path::new(&path)) {
-                    Ok((disk, tracked)) => {
-                        self.session.take_over(&disk.project, &names, tracked);
-                        self.editor.selection.clear();
-                        self.editor.cancel();
-                        self.find_ui.clear_results();
-                        self.notify_ok(ctx, tr_fmt!("Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes", io::short_name(&path), foreign));
-                    }
-                    Err(e) => self.notify_error(ctx, tr_fmt!("Saved {}, but the changes of another program could not be read: {}", io::short_name(&path), e)),
-                }
+                self.session.saved_with_kept(foreign);
+                self.read_kept(ctx, &path, foreign);
             }
             Ok(None) => {}
             Err(e) if kind_of(&e) == ErrorKind::ChangedElsewhere && self.on_seen_file() => self.ask_changed(e),
             Err(e) => self.notify_error(ctx, tr_fmt!("Saving failed: {}", e)),
+        }
+    }
+
+    /// The files of others in the split project at `path`, kept by a save, are read in, beside the window where that can be;
+    /// the undo steps keep them.
+    fn read_kept(&mut self, ctx: &egui::Context, path: &str, foreign: usize) {
+        if self.session.read_kept_beside(foreign) {
+            return self.tell_kept(ctx);
+        }
+        let read = self.session.take_in_kept();
+        self.kept_read(ctx, path, foreign, read);
+    }
+
+    fn kept_read(&mut self, ctx: &egui::Context, path: &str, foreign: usize, read: Result<(), String>) {
+        self.tell_file_notes(ctx);
+        match read {
+            Ok(()) => {
+                self.editor.selection.clear();
+                self.editor.cancel();
+                self.find_ui.clear_results();
+                self.notify_ok(ctx, tr_fmt!("Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes", io::short_name(path), foreign));
+            }
+            Err(e) => self.notify_error(ctx, tr_fmt!("Saved {}, but the changes of another program could not be read: {}", io::short_name(path), e)),
+        }
+    }
+
+    /// What a save or read of the split project in front dealt with in its files ([`openecraft_core::store::Tracked::notes`]).
+    fn tell_file_notes(&mut self, ctx: &egui::Context) {
+        for note in self.session.tracked.as_mut().map(|seen| seen.take_notes()).unwrap_or_default() {
+            self.notify_warning(ctx, note);
         }
     }
 
@@ -540,8 +986,10 @@ impl App {
         let ChangedFile { project, path, .. } = self.changed_files.remove(0);
         self.with_project(project, |app| match answer {
             ChangedAnswer::SaveAs => app.save(ctx, true),
+            // Told, or asked again, once it is written ([`App::tell_saves`]).
+            ChangedAnswer::Overwrite if app.save_file_beside(&path, true, None) => {}
             ChangedAnswer::Overwrite => {
-                let written = app.write_with_id(&path, true).map(|saved| Some((path, saved)));
+                let written = app.write_with_id(&path, true, None).map(|saved| Some((path, saved)));
                 app.saved(ctx, written);
             }
             ChangedAnswer::Cancel => app.notify_warning(ctx, tr("The project was not saved.")),
@@ -649,13 +1097,17 @@ impl App {
         if !self.may_export(ctx) {
             return;
         }
+        // The files beside the project are copied from its folder.
+        let c = c.clone();
+        self.after_files(ctx, Need::Copy, move |app, ctx| app.write_copy_now(ctx, &c, path));
+    }
+
+    fn write_copy_now(&mut self, ctx: &egui::Context, c: &CopyProject, path: Option<String>) {
         let copy = match c.copy(&self.session.prj) {
             Ok(copy) => copy,
             Err(e) => return self.notify_error(ctx, e),
         };
         let mut left_out = Vec::new();
-        // The files beside the project are copied from its folder.
-        self.session.finish_fold();
         let result = match path {
             Some(path) => {
                 // As the command line and the project database write a copy: an archive with
@@ -711,26 +1163,28 @@ impl App {
     /// the company library of the parts server).
     fn import_forms(&mut self, ctx: &egui::Context, text: &str) {
         match openecraft_core::forms::FormLibrary::from_json(text) {
-            Ok(mut lib) => {
-                // The project's newer revisions of items stay (3.13), as on the command line; the steps not folded yet count.
-                self.session.fold_committed();
-                let folder = super::library_items_ui::folder(&self.session);
-                let older = match openecraft_api::builtin::library::forms_without_older(&openecraft_core::fsys::Native, folder.as_deref(), &self.session.prj, &mut lib) {
-                    Ok(older) => older,
-                    Err(e) => return self.notify_error(ctx, e),
-                };
-                match step(&mut self.session, "import_forms", |prj| Ok(openecraft_core::forms::merge(prj, lib))) {
-                    Ok(n) => {
-                        self.notify(ctx, tr_fmt!("Imported {} title blocks, {} report schemes and {} report definitions", n.title_blocks, n.schemes, n.report_defs));
-                        self.notify_shadowed(ctx, &n.shadowed);
-                        if !older.is_empty() {
-                            self.notify(ctx, tr_fmt!("Not imported, as the project has newer revisions of them: {}", older.join(", ")));
-                        }
-                    }
-                    Err(e) => self.notify_error(ctx, e),
+            // The project's newer revisions of items stay (3.13), as on the command line; the steps not folded yet count.
+            Ok(lib) => self.after_files(ctx, Need::Import, move |app, ctx| app.take_forms(ctx, lib)),
+            Err(e) => self.notify_error(ctx, tr_fmt!("Not a title block file: {}", e)),
+        }
+    }
+
+    fn take_forms(&mut self, ctx: &egui::Context, mut lib: openecraft_core::forms::FormLibrary) {
+        self.session.fold_committed();
+        let folder = super::library_items_ui::folder(&self.session);
+        let older = match openecraft_api::builtin::library::forms_without_older(&openecraft_core::fsys::Native, folder.as_deref(), &self.session.prj, &mut lib) {
+            Ok(older) => older,
+            Err(e) => return self.notify_error(ctx, e),
+        };
+        match step(&mut self.session, "import_forms", |prj| Ok(openecraft_core::forms::merge(prj, lib))) {
+            Ok(n) => {
+                self.notify(ctx, tr_fmt!("Imported {} title blocks, {} report schemes and {} report definitions", n.title_blocks, n.schemes, n.report_defs));
+                self.notify_shadowed(ctx, &n.shadowed);
+                if !older.is_empty() {
+                    self.notify(ctx, tr_fmt!("Not imported, as the project has newer revisions of them: {}", older.join(", ")));
                 }
             }
-            Err(e) => self.notify_error(ctx, tr_fmt!("Not a title block file: {}", e)),
+            Err(e) => self.notify_error(ctx, e),
         }
     }
 
@@ -1305,8 +1759,13 @@ impl App {
     /// A file read for `loaded.purpose`: opened, or imported into the open project as one undo step.
     pub(super) fn file_loaded(&mut self, ctx: &egui::Context, loaded: Loaded) {
         if matches!(loaded.purpose, Purpose::ProjectTemplate | Purpose::Compare | Purpose::Subproject) {
-            self.finish_folds();
+            // The file may be one of an open project folder.
+            return self.after_files(ctx, Need::Read, move |app, ctx| app.take_loaded(ctx, loaded));
         }
+        self.take_loaded(ctx, loaded);
+    }
+
+    fn take_loaded(&mut self, ctx: &egui::Context, loaded: Loaded) {
         match loaded.purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => {
                 let mut loaded = loaded;
@@ -1355,7 +1814,7 @@ impl App {
                 },
                 Err(e) => self.notify_error(ctx, tr_fmt!("Not a symbol library: {}", e)),
             },
-            Purpose::Forms if ["dxf", "dwg"].iter().any(|ext| loaded.name.to_lowercase().ends_with(&format!(".{ext}"))) => self.import_title_block_drawing(ctx, &loaded.name, &loaded.bytes),
+            Purpose::Forms if ["dxf", "dwg", "svg"].iter().any(|ext| loaded.name.to_lowercase().ends_with(&format!(".{ext}"))) => self.import_title_block_drawing(ctx, &loaded.name, &loaded.bytes),
             Purpose::Forms => self.import_forms(ctx, &loaded.text()),
             Purpose::ImportProject => self.import_project(ctx, &loaded),
             Purpose::ImportInto => self.import_into_loaded(ctx, &loaded),
@@ -1659,7 +2118,7 @@ impl App {
                         app.web_target = target;
                     });
                     let note = Some(tr_fmt!("Opened {}", io::short_name(&loaded.name)));
-                    self.ask_upgrade(ctx, Upgrade { name: loaded.name.clone(), conv, keep, question: String::new(), note, handle: loaded.handle, open, decline: |_| {} });
+                    self.ask_upgrade(ctx, Upgrade { name: loaded.name.clone(), conv, keep, question: String::new(), note, handle: loaded.handle, open, leaves: None, decline: |_| {} });
                 }
                 Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded.name)), e),
             };
@@ -1785,6 +2244,7 @@ impl App {
             self.notify_warning(ctx, tr_fmt!("{} was not read again; Save asks where to keep the project.", io::short_name(&path)));
         }
         self.reading = None;
+        self.cancel_open_after_files();
     }
 
     /// As [`App::read_folder`], the read held until the sender returned sends (tests).
@@ -1832,6 +2292,11 @@ impl App {
                     if let Some(p) = target {
                         app.bring_to_front(p);
                     }
+                    // Another window took the folder while the question about the upgrade was open.
+                    if let Some(p) = app.project_with_folder(&name, (!new_window).then_some(app.current)) {
+                        app.show_project(ctx, p);
+                        return app.notify(ctx, tr_fmt!("{} is open in another window already.", io::short_name(&name)));
+                    }
                     (app.opened, app.opened_file) = (tracked, seen);
                     if let Some(file) = &file {
                         app.check_last_merge(ctx, file);
@@ -1852,7 +2317,18 @@ impl App {
                     }
                 });
                 let note = Some(tr_fmt!("Opened {}", io::short_name(&loaded_name)));
-                self.ask_upgrade(ctx, Upgrade { name: loaded_name.clone(), conv, keep, question: String::new(), note, handle, open, decline: |_| {} });
+                // A file the browser opened is kept only until then.
+                let leaves = (!new_window && handle.is_none()).then(|| {
+                    let at = |s: &crate::session::Session| (s.shown_number(), s.history.state());
+                    match target {
+                        Some(p) if self.session_of(p).is_none() => Leaves { project: self.current, at: None },
+                        _ => {
+                            let project = target.unwrap_or(self.current);
+                            Leaves { project, at: self.session_of(project).map(at) }
+                        }
+                    }
+                });
+                self.ask_upgrade(ctx, Upgrade { name: loaded_name.clone(), conv, keep, question: String::new(), note, handle, open, leaves, decline: |_| {} });
             }
             Err(e) => {
                 self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded_name)), e.clone());

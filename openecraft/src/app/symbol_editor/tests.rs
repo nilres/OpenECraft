@@ -595,8 +595,12 @@ fn the_pane_runs_its_clicks_without_the_app_and_gives_back_the_rest() {
     let (before, rev) = (project(&session), session.history.rev);
     let out = click(&ctx, tr("Place in schematic"), |ui| symbol_editor_pane(&mut session, &mut se, &mut Default::default(), &[], ui));
     assert_eq!(out.place, Some(key.clone()));
-    let out = click(&ctx, tr("Import…"), |ui| symbol_editor_pane(&mut session, &mut se, &mut Default::default(), &[], ui));
-    assert_eq!(out.open, Some(Purpose::Symbols));
+    for (entry, purpose) in [(tr("Symbol library file…"), Purpose::Symbols), (tr("Drawing or image (DXF, DWG, SVG, PNG, JPEG)…"), Purpose::SymbolImage)] {
+        let out = click(&ctx, tr("Import…"), |ui| symbol_editor_pane(&mut session, &mut se, &mut Default::default(), &[], ui));
+        assert_eq!(out.open, None, "a menu");
+        let out = click(&ctx, entry, |ui| symbol_editor_pane(&mut session, &mut se, &mut Default::default(), &[], ui));
+        assert_eq!(out.open, Some(purpose));
+    }
     assert_eq!((project(&session), session.history.rev), (before, rev), "the window places and imports");
     one_step(&mut session, "remove_user_symbol", |s| click(&ctx, tr("Delete"), |ui| symbol_editor_pane(s, &mut se, &mut Default::default(), &[], ui)));
     assert!(session.prj.symbols.iter().all(|u| u.key != key));
@@ -623,4 +627,20 @@ fn the_dxf_of_a_symbol_holds_its_pictures_as_chosen() {
     app.symed.export_ask = Some("png".into());
     frame(&mut app, &ctx);
     assert!(app.symed.export_ask.is_some());
+}
+
+#[test]
+fn an_item_number_typed_for_a_symbol_is_one_step_and_a_wrong_one_is_refused() {
+    let (ctx, mut app) = app_with_symbols();
+    let (key, points) = (app.session.prj.symbols[0].key.clone(), app.session.prj.symbols[0].pins.len());
+    app.symed.show_symbol(Some(key.clone()));
+    let asked = |number: &str| SymbolsOut { number: Some((key.clone(), number.into())), ..Default::default() };
+    let number = format!("1.10.20.10.{points}.0.1.A");
+    one_step(&mut app, "set_item_number", |app| app.symbols_asked(&ctx, asked(&number)));
+    assert_eq!(app.session.prj.symbols[0].number, number);
+    let (before, told) = (app.session.prj.clone(), app.messages.len());
+    app.symbols_asked(&ctx, asked("1.10"));
+    assert_eq!((app.session.prj.clone(), app.messages.len()), (before, told + 1), "it does not fit the scheme");
+    one_step(&mut app, "set_item_number", |app| app.symbols_asked(&ctx, asked("")));
+    assert!(app.session.prj.symbols[0].number.is_empty());
 }

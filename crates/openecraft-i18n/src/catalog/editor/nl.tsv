@@ -13,7 +13,6 @@
 (project default)	(projectstandaard)
 (repairable)	(herstelbaar)
 (set, type to replace)	(ingesteld, typ om te vervangen)
-(several)	(meerdere)
 (standard columns)	(standaardkolommen)
 (top level)	(hoogste niveau)
 (whole project)	(hele project)
@@ -104,6 +103,7 @@ A new release is shown in the status bar; Install update downloads and installs 
 A numbered section that holds pages like a directory; the page names start with its number (2.3.1)	Een genummerde sectie die pagina's bevat zoals een map; de paginanamen beginnen met het nummer ervan (2.3.1)
 A page for every level that has none yet	Een pagina voor elk niveau dat er nog geen heeft
 A page without rows while no group has any	Een pagina zonder rijen zolang geen groep er heeft
+A part of the history is damaged or cannot be read, so who deleted an object is uncertain	Een deel van de geschiedenis is beschadigd of onleesbaar, dus het is onzeker wie een object heeft verwijderd
 A picture kept in the form, e.g. the company logo	Een afbeelding die in het formulier wordt bewaard, bijv. het bedrijfslogo
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Een profiel wijst de neutrale velden toe aan de kolomnamen van een bepaald systeem (bijv. MATNR voor het ERP-nummer in SAP). Zonder toewijzing worden gangbare Engelse en Duitse namen herkend.
 A profile needs a name that no other profile has	Een profiel heeft een naam nodig die geen ander profiel heeft
@@ -117,7 +117,7 @@ A row for	Een rij voor
 A row per element of	Een rij per element van
 A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	Een scenario bedient apparaten, laat tijd verstrijken en zegt wat er wordt verwacht; de projectcontrole speelt elk scenario af.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Een schemapagina 3.1, 3.2, … na de huidige pagina, die bij het opnieuw nummeren een subpagina blijft
-A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)	Een schemapagina per gepland apparaat met een paginamacro dat nog niet in het schema staat (geselecteerd segment, anders alle)
+A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)	Een schemapagina per gepland apparaat met een macro dat nog niet in het schema staat (geselecteerd segment, anders alle)
 A set of each object, such as connection_points or device_parts; empty: a row per object	Een verzameling van elk object, zoals connection_points of device_parts; leeg: een rij per object
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Plaat die de kast verdeelt: klik in de 3D-weergave op een wand, het dak of de bodem (of op het getoonde vlak) om ze evenwijdig daaraan te plaatsen en sleep daarna de grepen om ze te verplaatsen
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Een gesplitst project (.oecp) is een map met één klein bestand per pagina, apparaat, artikel en ingesloten bestand, voor versiebeheer zoals git: Bestand › Opslaan als gesplitst project.
@@ -275,7 +275,6 @@ Approving needs an approver; you are \"{}\".	Alleen een goedkeurder kan goedkeur
 Arc	Boog
 Archive and version	Archief en versie
 Archive project…	Project archiveren…
-Arms	Armen
 Arrange	Rangschikken
 Array	Veld
 Arrow at the end	Pijl aan het eind
@@ -444,6 +443,7 @@ Changes	Wijzigingen
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Wijzigingen nog niet opgeslagen op de projectserver: voltooide wijzigingen worden binnen {} s automatisch opgeslagen
 Changes not saved on the project server: save them when the server answers again.	Wijzigingen niet opgeslagen op de projectserver: sla ze op zodra de server weer antwoordt.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Wijzigingen niet opgeslagen op de projectserver: ze worden opgeslagen zodra de server weer antwoordt.
+Changes not written	Wijzigingen niet geschreven
 Changes of agents run without asking	Wijzigingen van agents zonder vragen uitvoeren
 Changes since revision {}	Wijzigingen sinds revisie {}
 Changes the page order; the name stays	Wijzigt de paginavolgorde; de naam blijft
@@ -454,6 +454,8 @@ Check ({} errors)	Controle ({} fouten)
 Check again	Opnieuw controleren
 Check all	Alles aanvinken
 Check cancelled: the results shown are those of an earlier state	Controle geannuleerd: de getoonde resultaten zijn die van een eerdere toestand
+Check findings that this project does not have: {}	Controlemeldingen die dit project niet heeft: {}
+Check findings: {}	Controlemeldingen: {}
 Check for updates	Controleren op updates
 Check in project as new version of {}	Project inchecken als nieuwe versie van {}
 Check in to Vault	Inchecken in Vault
@@ -467,6 +469,7 @@ Check settings: checks, message levels, accepted messages	Controle-instellingen:
 Check settings…	Controle-instellingen…
 Check the entire project	Het hele project controleren
 Check the project as it is now	Het project in de huidige toestand controleren
+Check the project of the file	Project van het bestand controleren
 Check the selection	De selectie controleren
 Check this page	Deze pagina controleren
 Checked in {} as version {}	{} ingecheckt als versie {}
@@ -475,6 +478,7 @@ Checklist	Checklist
 Checklist with the mounting state	Checklist met de montagestatus
 Checklist with the wiring state	Checklist met de bedradingsstatus
 Checks switched off and message levels as a file for other projects	Uitgeschakelde controles en meldingsniveaus als bestand voor andere projecten
+Checks the data of the project in the file and lists its check findings that this project does not have and the planning rules it violates. Neither project is changed.	Controleert de gegevens van het project in het bestand en toont de controlemeldingen die dit project niet heeft en de ontwerpregels die het overtreedt. Geen van beide projecten wordt gewijzigd.
 Checks the project data (ids, references, device data, options, subprojects) together with the engineering checks.	Controleert de projectgegevens (ID's, verwijzingen, apparaatgegevens, opties, deelprojecten) samen met de engineeringcontroles.
 Choices	Keuzes
 Choices (separated by commas)	Keuzes (gescheiden door komma's)
@@ -620,6 +624,7 @@ Compare with a revision, a checkpoint or another project file and take differenc
 Comparison scheme {}	Vergelijkingsschema {}
 Compartments: {}	Compartimenten: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Volledige aanduiding: {}\nAspecten die hier ontbreken, worden overgenomen van de pagina (=functie +locatie) of van het structuurkader waarin het symbool ligt.
+Completed planning data ({})	Voltooide planningsgegevens ({})
 Concrete base	Betonvoet
 Condition (OPTION=value & …)	Voorwaarde (OPTION=waarde & …)
 Conductive frame	Geleidend frame
@@ -746,6 +751,7 @@ DXF imported as page {}: {} drawing elements, {} texts	DXF geïmporteerd als pag
 DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF geïmporteerd als pagina {}: {} tekenelementen, {} teksten (niet geïmporteerd: {})
 Dash-dot	Streep-punt
 Dashed	Gestreept
+Data of the project: {}	Gegevens van het project: {}
 Day	Dag
 Daylight	Daglicht
 Daylight at the moment	Daglicht op het moment
@@ -798,8 +804,10 @@ Delete this workspace	Deze werkruimte verwijderen
 Delete variant	Variant verwijderen
 Delete zone	Zone verwijderen
 Deleted	Verwijderd
+Deleted by {} on {}	Verwijderd door {} op {}
 Deleted completely: {} items of the layout, {} functions on the pages	Volledig verwijderd: {} elementen van de indeling, {} functies op de pagina's
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Volledig verwijderd: {} elementen van de indeling, {} functies op de pagina's; {} functies blijven op pagina's die niet bewerkt kunnen worden
+Deleted on {}	Verwijderd op {}
 Deletes the report blocks at and below this level with the pages they generated	Verwijdert de rapportblokken op en onder dit niveau met de pagina's die ze hebben gegenereerd
 Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone	Verwijdert de geselecteerde apparaten uit het hele project: hun functies op alle pagina's, hun plaatsen in de kastindeling en de 3D-weergave, hun apparaatgegevens; een geselecteerde klem wordt alleen verwijderd
 Deletes this copy of your changes for good	Verwijdert deze kopie van je wijzigingen definitief
@@ -840,7 +848,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Apparaten gaan terug naar de te plaatsen apparaten
 Devices in the box: {}	Apparaten in het kader: {}
 Devices of a channel	Apparaten van een kanaal
-Devices of the second channel; empty = like the first	Apparaten van het tweede kanaal; leeg = zoals het eerste
 Devices of {}	Apparaten van {}
 Devices placed on the page get its structure; their tags are shown without it.	Apparaten die op de pagina worden geplaatst, krijgen de structuur ervan; hun aanduidingen worden zonder die structuur getoond.
 Devices to place	Te plaatsen apparaten
@@ -856,7 +863,6 @@ Digits	Cijfers
 Dimension	Maatvoering
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Gericht T-stuk: waar drie draden samenkomen, benoemt het het apparaat waar de twee draden van de verbinding beginnen en de volgorde van hun doelen
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Gerichte kruising: verbindt de twee draden die er kruisen; elk uiteinde van zijn lijn wordt eerst rechtdoor en dan dwars bedraad
-Direction in a chain	Richting in de keten
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Richting van het roosternoorden, van boven gezien tegen de klok in vanaf de achterkant van de installatie (-z)
 Direction of view	Kijkrichting
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Richting waarin de modules wijzen, tegen de klok in van boven gezien (0: naar voren)
@@ -946,6 +952,7 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	Draden 
 Drawing (DXF, DWG)	Tekening (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Tekengebied {} x {} mm, kolombreedte {} mm
 Drawing as new page	Tekening als nieuwe pagina
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Tekening of afbeelding (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Tekeningen en afbeeldingen (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Getekend als verbindingspunt; de routering blijft
 Drawn form	Getekend formulier
@@ -1183,7 +1190,6 @@ Freeze route	Route bevriezen
 From / to	Van / naar
 From a region that contains it	Van een gebied dat het bevat
 From a template file…	Uit een sjabloonbestand…
-From drawing or image…	Uit tekening of afbeelding…
 From row to row; 0: free of shade in winter	Van rij tot rij; 0: schaduwvrij in de winter
 From the 3D routing	Uit de 3D-routering
 From the arrow	Volgens de pijl
@@ -1214,7 +1220,7 @@ Gap between devices	Afstand tussen apparaten
 Gather windows	Vensters verzamelen
 Generate all	Alles genereren
 Generate pages	Pagina's genereren
-Generate pages from page macros by options and rules	Pagina's genereren uit paginamacro's op basis van opties en regels
+Generate pages from macros by options and rules	Pagina's genereren uit macro's op basis van opties en regels
 Generate report pages per strip, plug, cable or device	Rapportpagina's genereren per klemmenstrook, stekker, kabel of apparaat
 Generate schematic from this page	Schema genereren uit deze pagina
 Generate single-line diagram	Eenlijnschema genereren
@@ -1274,7 +1280,6 @@ Header row	Koprij
 Heat map	Warmtekaart
 Heated to {} % of what trips it	Opgewarmd tot {} % van de uitschakelgrens
 Heating elements, heating circuit manifolds and control boxes	Verwarmingselementen, verdelers voor vloerverwarming en regelboxen
-Height (mm)	Hoogte (mm)
 Height above sea level	Hoogte boven zeeniveau
 Height above the floor	Hoogte boven de vloer
 Height above the plate	Hoogte boven de plaat
@@ -1399,7 +1404,6 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	In het project
 In the structure of the current page	In de structuur van de huidige pagina
 Include manually set numbers	Handmatig ingestelde nummers meenemen
-Incoming point	Inkomend punt
 Increment	Stapgrootte
 Index	Index
 Indices	Indices
@@ -1445,6 +1449,7 @@ Inverter or charge controller (devices with PV input data)	Omvormer of laadregel
 Isolines	Isolijnen
 It stands through the working plane: the points in it are no part of the plane	Het staat dwars door het werkvlak: de punten erin maken geen deel uit van het vlak
 It takes the place of the bundled template of this name.	Deze vervangt de meegeleverde sjabloon met deze naam.
+Item number	Itemnummer
 Items copied: {}	Gekopieerde elementen: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Gekopieerde elementen: {} (weggelaten apparaten: {}, een apparaat wordt maar één keer geplaatst)
 Items cut: {}	Geknipte elementen: {}
@@ -1614,9 +1619,13 @@ Luminance of the background	Luminantie van de achtergrond
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Lichtstroom die dit armatuur in noodbedrijf geeft met een eigen noodunit, wat zijn artikel ook zegt; 0: zoals zijn artikel zegt
 Macro boxes	Macrokaders
 Macro boxes ({})	Macrokaders ({})
+Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro alleen in het project opgeslagen: hij is vastgezet op General en de macrobibliotheek heeft een andere met deze naam
 Macro saved to the library	Macro opgeslagen in de bibliotheek
+Macro {} inserted as page {}	Macro {} ingevoegd als pagina {}
 Macro {} saved	Macro {} opgeslagen
 Macros ({})	Macro's ({})
+Macros inserted from now on are recorded as macro boxes.	Macro's die vanaf nu worden ingevoegd, worden vastgelegd als macrokaders.
+Macros placed on the pages (not printed)	Op de pagina's geplaatste macro's (niet afgedrukt)
 Macro…	Macro…
 Main earthing busbar	Hoofdaardrail
 Main part of the device	Hoofdartikel van het apparaat
@@ -1937,6 +1946,7 @@ Not taken: the left button alone selects, draws and moves; hold a modifier or us
 Not the shared project: changes are saved locally until it is opened on the project server again	Niet het gedeelde project: wijzigingen worden lokaal opgeslagen tot het opnieuw op de projectserver wordt geopend
 Not this time	Deze keer niet
 Not working	Niet in bedrijf
+Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back.	Er kan niets in de projectmap worden geschreven: de wijzigingen staan alleen in het geheugen van dit programma. Houd het open en maak ruimte vrij op het station, sta schrijven in de map toe of herstel de verbinding ermee: het programma probeert het vanzelf opnieuw. Of sla het project op een andere plaats op met Opslaan als; kan een tekening daarvoor niet worden gelezen, houd het programma dan open tot de map er weer is.
 Nothing exchanged yet.	Nog niets uitgewisseld.
 Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Er is nog niets veranderd. Bedien een apparaat, of Alt+klik op een draad of een symbool op de pagina om de spanning of stroom ervan te volgen.
 Nothing in the project refers to these items, but they are used by hand or take the place of a built-in item.	Niets in het project verwijst naar deze items, maar ze worden met de hand gebruikt of vervangen een ingebouwd item.
@@ -1992,6 +2002,7 @@ Only rows that pass all filters are shown	Alleen rijen die aan alle filters vold
 Only the largest body	Alleen het grootste lichaam
 Only when filled	Alleen indien ingevuld
 Only while the messages are of an earlier state and the project as it is now is analysed	Alleen zolang de meldingen van een eerdere staat zijn en het project zoals het nu is geanalyseerd is
+Only within the structure	Alleen binnen de structuur
 Open a specific project	Een bepaald project openen
 Open and save shared projects, lock pages	Gedeelde projecten openen en opslaan, pagina's vergrendelen
 Open archive…	Archief openen…
@@ -2077,7 +2088,6 @@ Otherwise from the plant layout, or next to the other line-ups	Anders uit de ins
 Out since {} (pages locked)	Afgesplitst sinds {} (pagina's vergrendeld)
 Outer diameter (e.g. 8 mm) or DN	Buitendiameter (bijv. 8 mm) of DN
 Outer walls	Buitenwanden
-Outgoing point	Uitgaand punt
 Outlets	Contactdozen
 Outlets, switches, heating	Dozen, schakelaars, verwarming
 Outlines	Contouren
@@ -2118,9 +2128,6 @@ Page graphics	Paginagrafiek
 Page heading	Paginakop
 Page in new window	Pagina in nieuw venster
 Page list, devices, parts, panel layout and settings	Paginalijst, apparaten, artikelen, kastlay-out en instellingen
-Page macro	Paginamacro
-Page macro {} inserted as page {}	Paginamacro {} ingevoegd als pagina {}
-Page macro: {}	Paginamacro: {}
 Page name / number	Paginanaam / -nummer
 Page numbers count	Paginanummering
 Page of the target	Pagina van het doel
@@ -2240,6 +2247,7 @@ Places	Plaatsen
 Placing symbols	Symbolen plaatsen
 Placing {}	{} plaatsen
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Apparaten in het eenlijnschema plannen, het schema genereren en beide synchroon houden
+Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Geplande apparaten die zijn verfijnd tot een apparaat met hun waarden, en de containers en segmenten waar verder niets in zit. De apparaten blijven; ook het geplande vermogen en de geplande spanning verdwijnen.
 Plant layout	Installatielay-out
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	Installatielay-out, tracénetwerk, veldkabelplanning, potentiaalvereffening en kabeltoebehoren
 Plant segments with planned devices before the schematic	Installatiesegmenten met geplande apparaten vóór het schema
@@ -2484,7 +2492,7 @@ Replace with	Vervangen door
 Replace {}	{} vervangen
 Replace {} symbols	{} symbolen vervangen
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Vervangen door de versie op de projectserver: {}. Je versie blijft bewaard in het deelvenster Projectserver.
-Replaced when the configurator generates again; switch off to keep the page	Wordt vervangen wanneer de configurator opnieuw genereert; schakel uit om de pagina te behouden
+Replaced when the configurator generates again and its rule gives something else; switch off to keep the page	Wordt vervangen wanneer de configurator opnieuw genereert en de regel iets anders oplevert; schakel uit om de pagina te behouden
 Replaced while you held no lock	Vervangen terwijl je geen vergrendeling had
 Replaces in free texts, function texts, page, device and cable descriptions; released pages stay	Vervangt in vrije teksten, functieteksten, pagina-, apparaat- en kabelbeschrijvingen; vrijgegeven pagina's blijven ongewijzigd
 Replaces the GEN.* parts in the database with the current example catalog (including models)	Vervangt de GEN.*-artikelen in de database door de huidige voorbeeldcatalogus (inclusief modellen)
@@ -2605,7 +2613,7 @@ Rule libraries	Regelbibliotheken
 Rule set {}	Regelset {}
 Rule sets and verification	Regelsets en verificatie
 Rules	Regels
-Rules insert page macros when their condition holds. Generating replaces the pages generated before; option values fill {OPTION} placeholders.	Regels voegen paginamacro's in als aan hun voorwaarde is voldaan. Genereren vervangt de eerder gegenereerde pagina's; optiewaarden vullen tijdelijke aanduidingen {OPTION} in.
+Rules insert macros when their condition holds. Generating replaces the generated pages whose rule gives something else now; option values fill {OPTION} placeholders.	Regels voegen macro's in als aan hun voorwaarde is voldaan. Genereren vervangt de gegenereerde pagina's waarvan de regel nu iets anders oplevert; optiewaarden vullen tijdelijke aanduidingen {OPTION} in.
 Run	Uitvoeren
 Run every change of the assistant without asking	Elke wijziging van de assistent zonder vragen uitvoeren
 Run the simulation first	Start eerst de simulatie
@@ -2739,6 +2747,7 @@ Select on this page	Selecteren op deze pagina
 Select wire	Draad selecteren
 Select wires on this page	Draden op deze pagina selecteren
 Selection ({})	Selectie ({})
+Selection: {}	Selectie: {}
 Selective up to (kA)	Selectief tot (kA)
 Selectivity and back-up protection of device pairs as tested by the manufacturer, by part number. They replace the estimate from the time-current curves.	Selectiviteit en back-upbeveiliging van apparaatparen zoals getest door de fabrikant, op artikelnummer. Ze vervangen de schatting uit de tijd-stroomkarakteristieken.
 Semicircle	Halve cirkel
@@ -2971,6 +2980,7 @@ Subproject saved as {}: its pages are locked until it is inserted	Deelproject op
 Subproject {} inserted: {} pages replaced by {}	Deelproject {} ingevoegd: {} pagina's vervangen door {}
 Subprojects	Deelprojecten
 Subsystem {}	Subsysteem {}
+Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Bijvoorbeeld =A1+CAB1 of =A*, met de niveaus eronder. Artikelen, vertalingen, eigenschapsindelingen en paginacodes hebben geen plaats in de structuur en blijven dan staan.
 Suggested texts	Voorgestelde teksten
 Sum of the prices	Som van de prijzen
 Sums the column in a row below the last row of the report	Telt de kolom op in een rij onder de laatste rij van het rapport
@@ -3064,6 +3074,7 @@ Text contrast	Tekstcontrast
 Text offset	Tekstverschuiving
 Text size	Tekstgrootte
 Texts in the page scale	Teksten in de schaal van de pagina
+That project was changed while this question was open.	Dat project is gewijzigd terwijl deze vraag openstond.
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Het EPLAN Data Portal biedt alleen het zoeken en lezen van artikelen: open het venster Dataportaal om de artikelen ervan toe te voegen.
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Het invoegcentrum vindt symbolen, macro's, apparaten en niet geplaatste functies; favorieten en recent gebruikte komen eerst.
 The PLC runs: {} cycles of {} ms	De PLC loopt: {} cycli van {} ms
@@ -3078,11 +3089,16 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	De assistent gebruikt de AI-dienst die u verbindt, met uw eigen sleutel. Sleutels worden bewaard in de referentieopslag van het systeem (Windows) of alleen voor deze sessie; nooit in de instellingen of het project.
 The assistant wants to change the project: {}	De assistent wil het project wijzigen: {}
 The band of 500 mm around the task area, as far as it lies in the room	De band van 500 mm rond het taakgebied, voor zover die in de ruimte ligt
+The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file.	De browser kan het project niet meer opslaan en het wordt niet opnieuw geprobeerd: de wijzigingen staan alleen in het geheugen van deze pagina. Houd deze open en gebruik Opslaan, dat het project als bestand downloadt.
 The browser keeps no settings file: the environment keeps the program default.	De browser heeft geen instellingenbestand: de omgeving houdt de standaard van het programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	De browser bewaart geen instellingenbestand: de naam en de recente projecten houden de programmastandaard; het aantal ongedaanmaakstappen komt uit het project of de programmastandaard.
 The browser's file system cannot be used	Het bestandssysteem van de browser kan niet worden gebruikt
 The change request is gone	Het wijzigingsverzoek bestaat niet meer
 The changes are written in English.	De wijzigingen zijn in het Engels geschreven.
+The check failed: {}	De controle is mislukt: {}
+The check found errors in the project of the file	De controle vond fouten in het project van het bestand
+The check found no errors in the project of the file	De controle vond geen fouten in het project van het bestand
+The check found no new errors in the project of the file	De controle vond geen nieuwe fouten in het project van het bestand
 The check warns about cable ducts filled above this level	De controle waarschuwt voor kabelgoten die boven deze waarde gevuld zijn
 The checkpoints changed meanwhile	De controlepunten zijn intussen gewijzigd
 The checks keep the distances between classes and let classes overlap as set in Layout checks	De controles houden de afstanden tussen klassen aan en laten klassen overlappen zoals ingesteld in Lay-outcontroles
@@ -3131,6 +3147,7 @@ The form comes from the standard {}: make a new scheme of it to change it	Het fo
 The format changed while this dialog was open. Reopen it to edit the format.	De indeling is gewijzigd terwijl dit venster open was. Open het opnieuw om de indeling te bewerken.
 The format is empty: add its first part.	De indeling is leeg: voeg het eerste deel toe.
 The glare rating of the luminaires at the seat where they glare most	De verblindingswaarde van de armaturen op de zitplaats waar ze het meest verblinden
+The history could not be read: {}	De geschiedenis kon niet worden gelezen: {}
 The horizontal wire	De horizontale draad
 The hours of a year the room is in use, by its use	De uren van een jaar dat de ruimte in gebruik is, naar zijn gebruik
 The hours of a year the sun shines on the working plane through the bare windows: on average over its points, and at the point with the most	De uren van een jaar dat de zon door de kale ramen op het werkvlak schijnt: gemiddeld over zijn punten, en in het punt met de meeste
@@ -3165,9 +3182,11 @@ The lock was refused	De vergrendeling is geweigerd
 The logo is fitted into this area keeping its aspect ratio	Het logo wordt met behoud van de beeldverhouding in dit gebied ingepast
 The logo of the project properties, e.g. the customer's	Het logo uit de projecteigenschappen, bijv. dat van de klant
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	De logo's van de catalogi van de fabrikanten op de artikelserver, naast de details van een artikel
-The macro library has no page macros (Macros › Save page as macro…).	De macrobibliotheek heeft geen paginamacro's (Macro's › Pagina opslaan als macro…).
-The macro {} is not a page macro	Macro {} is geen paginamacro
+The macro library has no macro of a whole page (Macros › Save page as macro…).	De macrobibliotheek heeft geen macro van een hele pagina (Macro's › Pagina opslaan als macro…).
+The macro wrote over values changed by hand: {}	De macro heeft handmatig gewijzigde waarden overschreven: {}
+The macro {} does not hold a whole page	Macro {} bevat geen hele pagina
 The main project is closed: nothing can be copied into it.	Het hoofdproject is gesloten: er kan niets naartoe worden gekopieerd.
+The merge or update of a branch of {} needs your answer in the Project branches pane	Het samenvoegen of bijwerken van een branch van {} heeft uw antwoord nodig in het paneel Project branches
 The messages are those of an earlier state: check the project again before exporting them	De meldingen zijn die van een eerdere toestand: controleer het project opnieuw voordat u ze exporteert
 The messages of the project check go along with the request	De meldingen van de projectcontrole gaan mee met de aanvraag
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Het midden van het aanzicht op de pagina in mm vanaf de linkerbovenhoek van het tekengebied; anders naast de andere aanzichten
@@ -3191,6 +3210,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Het geopende project is een lokale herstelkopie. De wijzigingen ervan zijn niet op de projectserver opgeslagen; voordat het gedeelde project opent, beslist u of u ze lokaal opslaat of verwerpt.
 The open project keeps its own number of undo steps: {}	Het geopende project heeft een eigen aantal ongedaanmaakstappen: {}
 The open symbol has objects: import the drawing as a new symbol or append it to the open symbol?	Het geopende symbool bevat objecten: de tekening als nieuw symbool importeren of aan het geopende symbool toevoegen?
+The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for.	Het bewerkingsjournaal van het project kan niet worden geschreven en de bestanden van het project wachten: op uw antwoord over de nieuwste bestandsindeling, of op het einde van een taak of een samenvoeging in de map. Tot dan staan de wijzigingen alleen in het geheugen van dit programma. Houd het open; Opslaan zegt waarop de bestanden wachten.
 The ordered standards the library items of the project are looked up in, the lists of single kinds, and every item with its standard and pin	De geordende normen waarin de bibliotheekitems van het project worden gezocht, de lijsten van afzonderlijke soorten en elk item met zijn norm en vastzetting
 The page belongs to a switched-off option – read only	De pagina hoort bij een uitgeschakelde optie – alleen-lezen
 The page has changed	De pagina is gewijzigd
@@ -3252,6 +3272,7 @@ The project of the last session is now kept in the browser's file system.	Het pr
 The project server does not answer: changes are not saved on it until the connection is back	De projectserver antwoordt niet: wijzigingen worden daar pas opgeslagen als de verbinding terug is
 The project server has confirmed no save of this session yet	De projectserver heeft nog geen opslag van deze sessie bevestigd
 The project server {} could not open {}.	De projectserver {} kon {} niet openen.
+The project would be saved as {}. There is a project already, which would be replaced.	Het project zou worden opgeslagen als {}. Daar staat al een project, dat zou worden vervangen.
 The project's list; a change here gives the kind a list of its own.	De lijst van het project; een wijziging hier geeft de soort een eigen lijst.
 The project's own page templates as a file	De eigen paginasjablonen van het project als bestand
 The project's own title blocks	De eigen titelblokken van het project
@@ -3298,6 +3319,7 @@ The share of the light the slats reflect	Het aandeel van het licht dat de lamell
 The share of the opening its frame and bars take	Het aandeel van de opening dat kozijn en roedes innemen
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Het aandeel van het werkvlak waar het daglicht alleen voldoende is in minstens de helft van de gebruiksuren
 The side of {} is open	De zijde van {} is open
+The standard {} has a macro of this name: that one is inserted.	Norm {} heeft een macro met deze naam: die wordt ingevoegd.
 The standard {} has a template of this name: choose another name	Norm {} heeft een sjabloon met deze naam: kies een andere naam
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	De status van de opslag staat in de statusbalk en in het deelvenster Projectserver: opgeslagen, nog niet opgeslagen, bezig met opslaan, wachten op de server, mislukt of gedeeltelijk opgeslagen. De lokale herstelkopie wordt daarnaast bijgehouden; die is geen opslag op de projectserver.
 The states of the devices and the values at the probes over the time of the simulation	De toestanden van de apparaten en de waarden op de meetpunten over de tijd van de simulatie
@@ -3316,6 +3338,7 @@ The text has an error: correct it on the Text tab to edit its elements.	De tekst
 The time on the clocks of the place: drag it through the day	De tijd op de klokken van de plaats: sleep hem door de dag
 The timing diagram follows this value now	Het tijddiagram volgt nu deze waarde
 The title block comes from the standard {}: copy it to change it	Het titelblok komt uit norm {}: kopieer het om het te wijzigen
+The two projects have no IDs in common, so the check findings are not compared: all of the project of the file are listed	De twee projecten hebben geen gemeenschappelijke ID's, dus de controlemeldingen worden niet vergeleken: alle meldingen van het project van het bestand worden getoond
 The unified glare rating (UGR) of the luminaires at the seat where they glare most	De verenigde verblindingswaarde (UGR) van de armaturen op de zitplaats waar ze het meest verblinden
 The unified glare rating (UGR) of the luminaires the observer sees, as new	De verenigde verblindingswaarde (UGR) van de armaturen die de waarnemer ziet, zoals nieuw
 The update failed	De update is mislukt
@@ -3350,6 +3373,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Deze pagina in de gesimuleerde toestand (SVG)
 This plugin is not started before you allow it. What it says about itself is not proven.	Deze plugin wordt niet gestart voordat u het toestaat. Wat hij over zichzelf zegt, is niet bewezen.
 This project folder looks like a copy of {}. Give it a new project ID?	Deze projectmap lijkt een kopie van {}. Een nieuwe project-ID geven?
+This project has changed since the check	Dit project is sinds de controle gewijzigd
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dit project is deelproject {} van {} (afgesplitst {}). Sla het op en voeg het in het hoofdproject in wanneer het werk klaar is.
 This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Dit project is gemaakt voordat tekstgrootten hoogten van de hoofdletters waren (ISO 3098): de teksten worden nu ongeveer 11 % groter afgedrukt. Wat gebeurt er met de tekstgrootten?
 This value is no longer followed	Deze waarde wordt niet meer gevolgd
@@ -3368,7 +3392,7 @@ Timing diagram (SVG)	Tijddiagram (SVG)
 Title	Titel
 Title block by page type	Titelblok per paginatype
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Titelblok van de pagina's met dit kader die er geen kiezen, bijv. een smaller voor A4 staand
-Title blocks and report schemes (JSON, DXF, DWG)	Titelblokken en rapportschema's (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Titelblokken en rapportschema's (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Titelblokken, plotkaders en paginasjablonen
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Titelblokken, rapportschema's en plotkaders die alle projecten op de onderdelenserver delen (Onderdelen › Onderdelenserver)
 Title or standard, e.g. VDE 0100-600	Titel of norm, bijv. VDE 0100-600
@@ -3489,6 +3513,7 @@ View back	Vorige weergave
 View buttons	Weergaveknoppen
 View forward	Volgende weergave
 View {}	Aanzicht {}
+Violated planning rules: {}	Overtreden ontwerpregels: {}
 Visible	Zichtbaar
 Voltage (line to line)	Spanning (fase-fase)
 Voltage at maximum power	Spanning bij maximaal vermogen
@@ -3520,6 +3545,8 @@ What it may do	Wat hij mag doen
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Waarvoor zijn apparaten dienen (IEC 81346-2): geeft ze de letters van het schema van het project en laat de controle hun aanduidingen vergelijken
 What should be checked or changed?	Wat moet er worden gecontroleerd of gewijzigd?
 What the copy holds	Wat de kopie bevat
+What waited for the files of the project was not done: another project or branch is shown there now	Wat op de bestanden van het project wachtte, is niet uitgevoerd: daar wordt nu een ander project of een andere branch getoond
+What waited for the files of the project was not done: the window closes	Wat op de bestanden van het project wachtte, is niet uitgevoerd: het venster wordt gesloten
 What's new in OpenECraft {}	Nieuw in OpenECraft {}
 Wheel and touch	Wiel en aanraking
 Wheel: zoom · drag: move · click on a room: its floor plan	Wiel: zoomen · slepen: verplaatsen · klik op een ruimte: de plattegrond
@@ -3538,9 +3565,12 @@ Where the wire starts and ends: a connection point from the part data, one gener
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Of de kolommen op elke pagina opnieuw beginnen of doorlopen over de pagina's van het project of van dezelfde structuur
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Terwijl een gereedschap op een punt wacht: typ het in mm als x y vanaf het basispunt, @dx dy of @lengte<hoek vanaf het laatste punt, of !x y op de pagina; werkt als een klik
 Who created the project on the project server and when; not the drawing author below	Wie het project op de projectserver heeft aangemaakt en wanneer; niet de auteur van de tekening hieronder
+Who deleted an object is shown once the changes are saved	Wie een object heeft verwijderd, wordt getoond zodra de wijzigingen zijn opgeslagen
 Whole accessory list: {}	Hele accessoirelijst: {}
 Whole building	Heel gebouw
 Whole line-up	Hele rij
+Whole page	Hele pagina
+Whole page: {}	Hele pagina: {}
 Whole words	Hele woorden
 Width / going	Breedte / aantrede
 Width / height (mm)	Breedte / hoogte (mm)
@@ -3551,9 +3581,6 @@ Width × depth	Breedte × diepte
 Width × height	Breedte × hoogte
 Width × height (mm)	Breedte × hoogte (mm)
 Width × height × depth	Breedte × hoogte × diepte
-Window macro: {}	Venstermacro: {}
-Window macros inserted from now on are recorded as macro boxes.	Venstermacro's die vanaf nu worden ingevoegd, worden vastgelegd als macrokaders.
-Window macros placed on the pages (not printed)	Op de pagina's geplaatste venstermacro's (niet afgedrukt)
 Window {}	Venster {}
 Windows	Vensters
 Windows of the room	Ramen van de ruimte
@@ -3774,6 +3801,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (standard {})	{} (norm {})
 {} (subproject of {})	{} (deelproject van {})
 {} (template of the user)	{} (sjabloon van de gebruiker)
+{} (uncertain)	{} (onzeker)
 {} ({} open)	{} ({} open)
 {} / {} mm  (column {})	{} / {} mm  (kolom {})
 {} PLC function texts updated	{} PLC-functieteksten bijgewerkt
@@ -3855,7 +3883,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} found	{} gevonden
 {} from {} to {} o'clock: {} lx	{} van {} tot {} uur: {} lx
 {} function texts copied	{} functieteksten gekopieerd
-{} generated pages in the project (changes on them are replaced)	{} gegenereerde pagina's in het project (wijzigingen daarop worden vervangen)
+{} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)	{} gegenereerde pagina's in het project (een pagina waarvan de regel nu iets anders oplevert, wordt vervangen, met de wijzigingen erop)
 {} grants on the project	{} toekenningen voor het project
 {} h	{} uur
 {} h of sunshine, {} kWh/m² a year on the ground	{} uur zonneschijn, {} kWh/m² per jaar op de grond
@@ -3940,7 +3968,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages copied to {}, with 1 definition it lacked	{} pagina's gekopieerd naar {}, met 1 definitie die er ontbrak
 {} pages copied to {}, with {} definitions it lacked	{} pagina's gekopieerd naar {}, met {} definities die er ontbraken
 {} pages generated	{} pagina's gegenereerd
-{} pages generated; page macros not found: {}	{} pagina's gegenereerd; paginamacro's niet gevonden: {}
+{} pages generated; macros not found: {}	{} pagina's gegenereerd; macro's niet gevonden: {}
 {} pages get a new name	{} pagina's krijgen een nieuwe naam
 {} pages removed, {} pages generated	{} pagina's verwijderd, {} pagina's gegenereerd
 {} pages renamed	{} pagina's hernoemd

@@ -58,6 +58,22 @@ fn the_items_of_two_standards_go_into_files_and_come_back() {
 }
 
 #[test]
+fn a_macro_of_a_standard_is_written_as_general_writes_it() {
+    let mut prj = demo_project();
+    let socket: crate::model::macros::Macro = crate::storage::library::tests::socket_macro();
+    prj.component_classes.push(socket.clone().into());
+    prj.standards.order = vec!["acme".into()];
+    prj.standards.libraries.entry("acme".into()).or_default().component_class.push(socket.into());
+    let (files, read) = folder_files(&prj, &[]);
+    assert_eq!((&read.standards.libraries, &read.component_classes), (&prj.standards.libraries, &prj.component_classes));
+    let hash = |standard: &str| {
+        let path = file(standard, "component_class", "Socket");
+        item_of_file(&path, &files[&path]).unwrap().hash
+    };
+    assert_eq!(hash("acme"), hash(GENERAL));
+}
+
+#[test]
 fn an_item_without_an_id_gets_the_one_derived_from_its_standard() {
     let mut prj = with_standards(demo_project());
     prj.standards.ids.clear();

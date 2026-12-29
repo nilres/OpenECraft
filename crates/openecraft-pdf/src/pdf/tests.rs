@@ -938,3 +938,15 @@ fn a_comment_goes_to_the_page_it_was_made_on() {
     prj.pages[1].id = 0;
     assert!(!document_pages(&prj, &openecraft_analysis::builtin_analysis(&prj), &[0]).contains(PAGE_KEY));
 }
+
+/// The links over the parts of a long cross reference are placed with [`Draw::measure_to`]: the same places as
+/// each beginning measured alone, in Helvetica and in the font of a text Helvetica cannot show.
+#[test]
+fn the_beginnings_of_a_text_measured_at_once_are_as_wide_as_each_alone() {
+    let d = PdfDraw::default();
+    for text in ["/2.1 =A1+CAB1/13.4 /15.4", "Ω1/2.1 Ж/13.4 中/15.4", ""] {
+        let ends: Vec<usize> = text.char_indices().map(|(at, _)| at).chain([text.len()]).collect();
+        let alone: Vec<f32> = ends.iter().map(|&end| d.measure(&text[..end], text, 1.8)).collect();
+        assert_eq!(d.measure_to(text, &ends, 1.8), alone, "{text}");
+    }
+}

@@ -4,6 +4,7 @@
 (no structure)	(ingen struktur)
 (none)	(ingen)
 (optional)	(valgfri)
+(several)	(flere)
 --json needs a JSON object	--json kræver et JSON-objekt
 3D	3D
 3D model	3D-model
@@ -185,7 +186,7 @@ Deny	Afvis
 Depth	Dybde
 Descending	Faldende
 Description	Beskrivelse
-Description (page macros: default the page description)	Beskrivelse (sidemakroer: standard er sidebeskrivelsen)
+Description (for a whole page: default the page description)	Beskrivelse (for en hel side: standard er sidebeskrivelsen)
 Designation	Betegnelse
 Device	Enhed
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Enhed (solcellegenerator), som modulerne hører til; dens dele tæller dem så i styklisten
@@ -347,7 +348,7 @@ Invalid item number: {}	Ugyldigt elementnummer: {}
 Invalid segment name: {}	Ugyldigt segmentnavn: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Det er ikke tilknyttet, godkendt af eller sponsoreret af ejerne af disse navne.
 Italic	Kursiv
-Item ids (default: the whole page as a page macro)	Element-id'er (standard: hele siden som sidemakro)
+Item ids (default: the whole page)	Element-id'er (standard: hele siden)
 Items	Elementer
 Its MPP tracker (input), from 1	Dens MPP-tracker (indgang), fra 1
 Job	Ordre
@@ -545,6 +546,7 @@ Not placed	Ikke placeret
 Not rated	Ikke vurderet
 Not signed	Ikke underskrevet
 Not tested	Ikke afprøvet
+Not verified	Ikke eftervist
 Note	Bemærkning
 Notes	Noter
 Number	Nummer
@@ -559,6 +561,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
+Open	Åben
 Open link	Åbn link
 Open the dialogs again that were open at exit in the reopened project	Åbn de dialogbokse, der var åbne ved afslutning, igen i det genåbnede projekt
 OpenECraft	OpenECraft
@@ -601,6 +604,7 @@ Page templates	Sideskabeloner
 Page to put it under	Side, den lægges under
 Page type	Sidetype
 Page {}	Side {}
+Page {} is generated and cannot be edited	Side {} genereres og kan ikke redigeres
 Page {} of {}	Side {} af {}
 Page {}: {}	Side {}: {}
 Pages	Sider
@@ -766,7 +770,6 @@ Roof	Tag
 Room	Rum
 Room (location, e.g. +ROOM1); without: every room	Rum (placering, f.eks. +ROOM1); uden: alle rum
 Rooms	Rum
-Rotation	Rotation
 Round	Rund
 Route	Før
 Routing	Føring
@@ -1017,8 +1020,8 @@ Wires	Ledninger
 Wiring	Ledningsføring
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Der udføres arbejde, som er farligt i mørke: området bevarer en tiendedel af sin belysningsstyrke, mindst 15 lx, i nøddrift
 Working plane	Arbejdsplan
-X position in mm (window macros)	X-position i mm (vinduesmakroer)
-Y position in mm, downwards (window macros)	Y-position i mm, nedad (vinduesmakroer)
+X position in mm (not for a whole page)	X-position i mm (ikke for en hel side)
+Y position in mm, downwards (not for a whole page)	Y-position i mm, nedad (ikke for en hel side)
 Yes	Ja
 Yes / no	Ja / nej
 Zs max (Ω)	Zs maks. (Ω)
@@ -1071,9 +1074,7 @@ yes	ja
 {} on page {}	{} på side {}
 {} parts	{} artikler
 {} projects	{} projekter
-{} symbols	{} symboler
 {} users	{} brugere
-{} wires	{} ledninger
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, sammen med lederen til {}
 {}: {}	{}: {}

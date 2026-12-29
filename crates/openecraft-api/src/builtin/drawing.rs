@@ -15,12 +15,12 @@ use openecraft_core::panel::{self, PanelItem};
 use openecraft_core::parts;
 use openecraft_core::settings;
 use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
-use openecraft_core::symlib::Symbols;
+use openecraft_core::symlib::{Order, Symbols};
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
 use openecraft_core::store::library_sync::macro_diff;
 use openecraft_core::{cabledef, conndef, flow, graphics, macro_boxes, placement_ops, placing, render, representation, routing, symbol_inputs, translation};
-use openecraft_core::macro_class::MacroClassExt;
+use openecraft_core::macro_class::{components, MacroClassExt};
 use openecraft_core::macros::{self, MacroExt, MacroKind, MacroLibrary};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -38,6 +38,8 @@ macro_rules! on_its_page {
     }};
 }
 const JUNCTION_POLICY:Param=optional("junction_policy",Kind::Str,tr_const!("Wire junction policy: inherit, explicit or implicit"));
+const MACRO_OR_NAME: &str = tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name");
+const NAME_OF_MACRO: &str = tr_const!("Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first");
 const PLACEMENT_ID: Param = param("id", Kind::Int, tr_const!("Item id of the symbol (list_placements)"));
 const SHAPE_POINTS: &str = tr_const!("Points in mm, [[x, y], …], snapped to the grid: line, rectangle and ellipse their two ends or corners; circle, arc and sector the centre, then a point on the circle (the start of an arc); polyline two or more, polygon three or more");
 const SHAPE_RADIUS: Param = optional("radius", Kind::Num, tr_const!("Circles, arcs and sectors: radius in mm, towards their point (to the right of the centre without one)"));
@@ -49,6 +51,8 @@ const SHAPE_WIDTH: Param = optional("width", Kind::Num, tr_const!("Line width in
 const NEW_WIRE_COLOR: Param = optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU (empty = from the potential definition)"));
 const SHAPE_COLOR: Param = optional("color", Kind::Str, tr_const!("Colour #RRGGBB (empty: the normal line colour)"));
 const SHAPE_FILL: Param = optional("fill", Kind::Bool, tr_const!("Closed shapes: filled"));
+const SHAPE_FILL_COLOR: Param = optional("fill_color", Kind::Str, tr_const!("Colour #RRGGBB of the fill (empty: the colour of the line)"));
+const SHAPE_OUTLINE: Param = optional("outline", Kind::Bool, tr_const!("Filled shapes: with their outline (default true)"));
 const SHAPE_LAYER: Param = optional("layer", Kind::Str, tr_const!("Layer name, as listed (empty: the default layer); without it a new shape lands on the layer for new shapes and a changed one keeps its layer"));
 /// The symbols to read from an EPLAN project export (shared with the file tool of the
 /// command line).
@@ -131,17 +135,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "insert_macro",
-        help: tr_const!("Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it"),
+        help: tr_const!("Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page"),
         params: &[
             optional("page", Kind::Str, tr_const!("Page name as shown by list_pages (a mounting layout takes the panel layout of the macro)")),
             optional("segment", Kind::Str, tr_const!("Pre-planning segment path that takes the planned devices of the macro instead of a page, e.g. Plant/Area 1")),
-            param("macro", Kind::Str, tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name")),
-            optional("name", Kind::Str, tr_const!("Macro of the library (default: its only macro)")),
+            optional("macro", Kind::Str, MACRO_OR_NAME),
+            optional("name", Kind::Str, NAME_OF_MACRO),
             optional("variant", Kind::Str, tr_const!("Variant of the macro (default: its first)")),
             optional("values", Kind::Object, tr_const!("Values of the macro's parameters and placeholders by name")),
             optional("preset", Kind::Str, tr_const!("Value set of the macro; values given too come first")),
-            optional("x", Kind::Num, tr_const!("X position in mm (window macros)")),
-            optional("y", Kind::Num, tr_const!("Y position in mm, downwards (window macros)")),
+            optional("x", Kind::Num, tr_const!("X position in mm (not for a whole page)")),
+            optional("y", Kind::Num, tr_const!("Y position in mm, downwards (not for a whole page)")),
         ],
         run: |c, a| c.edit(|p| insert_macro(p, a)),
     },
@@ -149,8 +153,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "update_macro",
         help: tr_const!("Gives every placement (macro box) of a macro in the project the macro's new content, keeping device tags and placeholder values, and lists the pages touched"),
         params: &[
-            param("macro", Kind::Str, tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name")),
-            optional("name", Kind::Str, tr_const!("Macro of the library (default: its only macro)")),
+            optional("macro", Kind::Str, MACRO_OR_NAME),
+            optional("name", Kind::Str, NAME_OF_MACRO),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the update would change")),
         ],
         run: |c, a| if a.flag("dry_run") { update_macro(&mut c.project().clone(), a) } else { c.edit(|p| update_macro(p, a)) },
@@ -166,15 +170,33 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "make_macro",
-        help: tr_const!("Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses"),
+        help: tr_const!("Returns a native macro made of items of a page or of the whole page, with the symbol definitions, devices, cables and parts it uses"),
         params: &[
             PAGE,
-            optional("ids", Kind::Ids, tr_const!("Item ids (default: the whole page as a page macro)")),
+            optional("ids", Kind::Ids, tr_const!("Item ids (default: the whole page)")),
             param("name", Kind::Str, tr_const!("Macro name")),
             optional("category", Kind::Str, tr_const!("Category; \" / \" separates its levels, e.g. Motors / Star-delta")),
-            optional("description", Kind::Str, tr_const!("Description (page macros: default the page description)")),
+            optional("description", Kind::Str, tr_const!("Description (for a whole page: default the page description)")),
         ],
         run: |c, a| make_macro(c.project(), a),
+    },
+    CtxSpec {
+        name: "define_macro_box",
+        help: tr_const!("Makes items of a page a macro box: the window macro (variant, representation type) that generate_macros writes from a macro project"),
+        params: &[
+            PAGE,
+            param("ids", Kind::Ids, tr_const!("Item ids of the macro")),
+            param("name", Kind::Str, tr_const!("Macro name")),
+            optional("variant", Kind::Str, tr_const!("Variant of the macro (default: its first)")),
+            optional("representation", Kind::Str, tr_const!("Representation type: multi_line or single_line (default: that of the page)")),
+        ],
+        run: |c, a| on_its_page!(c, a, define_macro_box),
+    },
+    CtxSpec {
+        name: "generate_macros",
+        help: tr_const!("Generates the macros of a macro project: every macro box a window macro, every page with a macro name (page property Macro: name) a page macro, boxes of one name its variants and representation types; returns the library and its files"),
+        params: &[],
+        run: |c, _| generate_macros(c.project()),
     },
     CtxSpec {
         name: "define_macro",
@@ -182,10 +204,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("macro", Kind::Str, tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name")),
             optional("name", Kind::Str, tr_const!("Macro of the library (default: its only macro)")),
-            optional("parameters", Kind::Object, tr_const!("All parameters in an items array: name, kind (bool, number, text or part), default and values, the values it takes")),
+            optional("parameters", Kind::Object, tr_const!("All parameters in an items array: name, kind (bool, number, text, part or macro), default and values, the values it takes")),
             optional("combinations", Kind::Object, tr_const!("All allowed combinations in an items array: values by parameter, and part")),
             optional("bindings", Kind::Object, tr_const!("All bindings in an items array: child (key of a symbol or text; empty: the macro), property (input.<name>, part, text, variant or a property key) and value, an expression over the parameters")),
             optional("presets", Kind::Object, tr_const!("All value sets in an items array: name and values")),
+            optional("components", Kind::Object, tr_const!("All macros it contains in an items array: key, macro (a name, or {name} of a parameter of the kind macro), count, enable, values and structure (identifiers by aspect), expressions over the parameters and index, the number of the component; macro then has to be the library with these macros, unless the project keeps them")),
             optional("children", Kind::Object, tr_const!("Keys of symbols and texts of a variant: key to id; null removes the key")),
             optional("variant", Kind::Str, tr_const!("Variant of the children (default: the first)")),
         ],
@@ -684,6 +707,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             SHAPE_WIDTH,
             SHAPE_COLOR,
             SHAPE_FILL,
+            SHAPE_FILL_COLOR,
+            SHAPE_OUTLINE,
             SHAPE_LAYER,
         ],
         run: |c, a| on_its_page!(c, a, add_shape),
@@ -703,6 +728,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             SHAPE_WIDTH,
             SHAPE_COLOR,
             SHAPE_FILL,
+            SHAPE_FILL_COLOR,
+            SHAPE_OUTLINE,
             SHAPE_LAYER,
         ],
         run: |c, a| on_its_page!(c, a, update_shape),
@@ -827,6 +854,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| place_interruption_texts(p, a)),
     },
     CtxSpec {
+        name: "set_interruption_direction",
+        help: tr_const!("Makes interruption points incoming or outgoing: the arrow of the shipped symbol and the cross references in a chain follow; name, wires and connection point stay"),
+        params: &[
+            PAGE,
+            param("ids", Kind::Ids, tr_const!("Ids of interruption points")),
+            param("direction", Kind::Str, tr_const!("incoming, outgoing, or arrow: without a type, as the arrow points")),
+        ],
+        run: |c, a| c.edit(|p| set_interruption_direction(p, a)),
+    },
+    CtxSpec {
+        name: "rename_interruption_points",
+        help: tr_const!("Gives interruption points one name in one step; points with the same name are connected"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Ids of interruption points")), param("name", Kind::Str, tr_const!("New name"))],
+        run: |c, a| c.edit(|p| rename_interruption_points(p, a)),
+    },
+    CtxSpec {
         name: "copy_items",
         help: tr_const!("Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers"),
         params: &[
@@ -848,13 +891,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "bring_to_front",
         help: tr_const!("Brings symbols, texts, pictures and shapes to the front of the others of their kind"),
         params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
-        run: |c, a| c.edit(|p| restack(p, a, true)),
+        run: |c, a| c.edit(|p| restack(p, a, Order::Front)),
     },
     CtxSpec {
         name: "send_to_back",
         help: tr_const!("Sends symbols, texts, pictures and shapes to the back of the others of their kind"),
         params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
-        run: |c, a| c.edit(|p| restack(p, a, false)),
+        run: |c, a| c.edit(|p| restack(p, a, Order::Back)),
+    },
+    CtxSpec {
+        name: "bring_forward",
+        help: tr_const!("Moves symbols, texts, pictures and shapes over the next one of their kind that overlaps them"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
+        run: |c, a| c.edit(|p| restack(p, a, Order::Forward)),
+    },
+    CtxSpec {
+        name: "send_backward",
+        help: tr_const!("Moves symbols, texts, pictures and shapes under the next one of their kind that overlaps them"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
+        run: |c, a| c.edit(|p| restack(p, a, Order::Backward)),
     },
     CtxSpec {
         name: "route",
@@ -1718,7 +1773,7 @@ fn replace_symbol_for_all(prj: &mut Project, a: &Args) -> Result<Value, String> 
 }
 
 /// The text a symbol keeps for a value given as JSON; `None` for null.
-fn input_text(value: &Value) -> Result<Option<String>, String> {
+pub(super) fn input_text(value: &Value) -> Result<Option<String>, String> {
     match value {
         Value::Null => Ok(None),
         Value::String(text) => Ok(Some(text.clone())),
@@ -1727,9 +1782,9 @@ fn input_text(value: &Value) -> Result<Option<String>, String> {
     }
 }
 
-/// The object `values`: numbers and booleans as text, null as none.
-fn given_values(a: &Args) -> Result<std::collections::BTreeMap<String, Option<String>>, String> {
-    a.value("values").and_then(Value::as_object).into_iter().flatten().map(|(name, value)| Ok((name.clone(), input_text(value)?))).collect()
+/// The object `param`: numbers and booleans as text, null as none.
+pub(super) fn given_values(a: &Args, param: &str) -> Result<std::collections::BTreeMap<String, Option<String>>, String> {
+    a.value(param).and_then(Value::as_object).into_iter().flatten().map(|(name, value)| Ok((name.clone(), input_text(value)?))).collect()
 }
 
 fn set_symbol_inputs(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -1739,7 +1794,7 @@ fn set_symbol_inputs(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name)));
     }
     placement_ops::released(prj, [page])?;
-    let values: std::collections::BTreeMap<String, Option<String>> = given_values(a)?;
+    let values: std::collections::BTreeMap<String, Option<String>> = given_values(a, "values")?;
     if let Some((name, of)) = values.keys().find_map(|name| Some((name, macro_boxes::feeding(prj, page, id, name)?))) {
         return Err(tr_fmt!("Input {} is given by the macro {}. Change the values of the macro", name, of));
     }
@@ -1850,9 +1905,36 @@ pub fn import_eplan_symbol_definitions(prj: &mut Project, a: &Args) -> Result<Va
     Ok(json!({ "added": added, "replaced": replaced, "keys": keys, "not_found": not_found }))
 }
 
+/// The macro the parameters `macro` (a macro or a library, may be left out) and `name` give, with all its variants, as
+/// the project finds it by its name ([`macros::find`]), and the library.
+fn macro_asked(prj: &Project, a: &Args) -> Result<(macros::Macro, MacroLibrary), String> {
+    let name = a.str("name").map(str::trim).filter(|n| !n.is_empty());
+    let lib = match a.str("macro").filter(|m| !m.trim().is_empty()) {
+        Some(text) => MacroLibrary::from_json(text)?,
+        None if name.is_none() => return Err(tr("Give a macro or the name of one the project has").into()),
+        None => MacroLibrary::default(),
+    };
+    let found = match name.and_then(|n| macros::find(prj, &lib, n)) {
+        Some(m) => m.clone(),
+        None => {
+            let name = lib.pick(name, "")?.name;
+            macros::find(prj, &lib, &name).cloned().unwrap_or_default()
+        }
+    };
+    Ok((found, lib))
+}
+
 pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let lib = MacroLibrary::from_json(a.req("macro"))?;
-    let whole = lib.get(&lib.pick(a.str("name"), "")?.name).cloned().unwrap_or_default();
+    let (whole, lib) = macro_asked(prj, a)?;
+    // The standard the macro comes from; null: it is the macro given.
+    let given = macros::of_standards(prj, &whole.name).is_none() && lib.get(&whole.name).is_some();
+    let standard = prj.resolve(macros::LIBRARY_KIND, &whole.name).filter(|_| !given).map(|r| r.standard.to_string());
+    let mut told = insert_found_macro(prj, a, whole)?;
+    told["standard"] = json!(standard);
+    Ok(told)
+}
+
+fn insert_found_macro(prj: &mut Project, a: &Args, whole: macros::Macro) -> Result<Value, String> {
     let mut values = match a.str("preset").map(str::trim).filter(|p| !p.is_empty()) {
         Some(name) => whole.value_sets.iter().find(|v| v.name == name).ok_or_else(|| tr_fmt!("Macro {} has no value set {}", whole.name, name))?.values.clone(),
         None => Default::default(),
@@ -1865,8 +1947,7 @@ pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     let mut variant = a.str("variant").unwrap_or_default().trim().to_string();
     if whole.is_class() {
-        let known = |name: &String| parameters.iter().any(|p| p.name == *name) || std::iter::once(whole.main_variant()).chain(whole.variants.iter().map(|v| v.name.as_str())).any(|v| whole.drawn(v).is_some_and(|m| m.placeholders().contains(name)));
-        if let Some(name) = values.keys().find(|name| !known(name)) {
+        if let Some(name) = values.keys().find(|name| !whole.takes(name)) {
             return Err(tr_fmt!("{} is no parameter of the macro", name));
         }
     } else if !parameters.is_empty() {
@@ -1875,7 +1956,7 @@ pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
             variant = chosen;
         }
     }
-    let m = lib.pick(Some(&whole.name), &variant)?;
+    let m = MacroLibrary { macros: vec![whole] }.pick(None, &variant)?;
     let at = p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default());
     let page = match (a.str("page").filter(|s| !s.trim().is_empty()), a.str("segment").filter(|s| !s.trim().is_empty())) {
         (Some(_), Some(_)) | (None, None) => return Err(tr("Give either a page or a segment").into()),
@@ -1992,7 +2073,7 @@ fn set_macro_values(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name)));
     }
     placement_ops::released(prj, [page])?;
-    let done = macro_boxes::set_values(prj, page, id, &given_values(a)?)?;
+    let done = macro_boxes::set_values(prj, page, id, &given_values(a, "values")?)?;
     let b = prj.pages[page].macro_boxes.iter().find(|b| b.id == id).cloned().unwrap_or_default();
     let overwritten: Vec<Value> = done.overwritten.iter().map(|o| json!({ "id": (o.item != 0).then_some(o.item), "device": o.device, "property": o.property, "value": o.value })).collect();
     Ok(json!({
@@ -2002,14 +2083,21 @@ fn set_macro_values(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let lib = MacroLibrary::from_json(a.req("macro"))?;
-    let m = lib.pick(a.str("name"), "")?;
-    let differences = macros::kept(prj, &m.name).map(|kept| macro_diff(kept, &m)).unwrap_or_default();
+    let (m, lib) = macro_asked(prj, a)?;
+    let whole = macros::as_kept(&m);
+    // The standard that decides on the macro, whatever was given; null: none.
+    let standard = macros::of_standards(prj, &m.name).and_then(|_| prj.resolve(macros::LIBRARY_KIND, &m.name)).map(|r| r.standard.to_string());
+    // With one, the project's copy is not what the boxes were placed from.
+    let had = match standard {
+        Some(_) => macro_boxes::all(prj).into_iter().filter(|(_, b)| b.name == m.name).filter_map(|(_, b)| macro_boxes::origin(prj, b)).map(macros::as_kept).find(|had| *had != whole),
+        None => macros::kept(prj, &m.name).cloned(),
+    };
+    let differences = had.map(|had| macro_diff(&had, &whole)).unwrap_or_default();
     let name = m.name;
     let limits = openecraft_core::collab::held::read_only(prj);
     let (kept, left) = openecraft_core::collab::kept_boxes(prj, &lib, Some(&name), &[&limits]);
     let done = macro_boxes::update_except(prj, &lib, Some(&name), &kept);
-    let mut told = json!({ "macro": name, "differences": differences, "updated": done.updated, "locked": done.locked, "refused": done.refused, "pages": done.pages, "kept_by_working_sections": done.held });
+    let mut told = json!({ "macro": name, "standard": standard, "differences": differences, "updated": done.updated, "locked": done.locked, "refused": done.refused, "pages": done.pages, "kept_by_working_sections": done.held });
     if let Some((_, why)) = left {
         told["kept_because"] = why.into();
     }
@@ -2021,23 +2109,25 @@ fn macro_items<T: serde::de::DeserializeOwned>(a: &Args, name: &str) -> Result<O
     let Some(given) = a.value(name) else { return Ok(None) };
     let mut items = given.get("items").filter(|v| v.is_array()).ok_or_else(|| tr_fmt!("{} needs an items array", name))?.clone();
     for item in items.as_array_mut().into_iter().flatten().filter_map(Value::as_object_mut) {
-        for key in ["default", "value"] {
+        for key in ["default", "value", "count", "enable"] {
             if let Some(value) = item.get_mut(key) {
                 *value = json!(input_text(value)?);
             }
         }
-        match item.get_mut("values") {
-            Some(Value::Array(list)) => {
-                for value in list {
-                    *value = json!(input_text(value)?.unwrap_or_default());
+        for key in ["values", "structure"] {
+            match item.get_mut(key) {
+                Some(Value::Array(list)) => {
+                    for value in list {
+                        *value = json!(input_text(value)?.unwrap_or_default());
+                    }
                 }
-            }
-            Some(Value::Object(by_name)) => {
-                for value in by_name.values_mut() {
-                    *value = json!(input_text(value)?.unwrap_or_default());
+                Some(Value::Object(by_name)) => {
+                    for value in by_name.values_mut() {
+                        *value = json!(input_text(value)?.unwrap_or_default());
+                    }
                 }
+                _ => {}
             }
-            _ => {}
         }
     }
     serde_json::from_value(items).map(Some).map_err(|e| e.to_string())
@@ -2045,7 +2135,7 @@ fn macro_items<T: serde::de::DeserializeOwned>(a: &Args, name: &str) -> Result<O
 
 fn define_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     use openecraft_core::model::macro_class::{Child, ChildKind};
-    let lib = MacroLibrary::from_json(a.req("macro"))?;
+    let mut lib = MacroLibrary::from_json(a.req("macro"))?;
     let mut m = lib.get(&lib.pick(a.str("name"), "")?.name).cloned().unwrap_or_default();
     if let Some(list) = macro_items(a, "parameters")? {
         m.parameters = list;
@@ -2058,6 +2148,9 @@ fn define_macro(prj: &Project, a: &Args) -> Result<Value, String> {
     }
     if let Some(list) = macro_items(a, "presets")? {
         m.value_sets = list;
+    }
+    if let Some(list) = macro_items(a, "components")? {
+        m.components = list;
     }
     let wanted = a.str("variant").map(str::trim).filter(|v| !v.is_empty() && *v != m.main_variant()).map(str::to_string);
     let (clip, children) = match wanted {
@@ -2082,7 +2175,10 @@ fn define_macro(prj: &Project, a: &Args) -> Result<Value, String> {
         children.insert(key.clone(), child);
     }
     m.name_children();
-    let problems = m.problems(prj);
+    let mut problems = m.problems(prj);
+    // The others may contain the macro as it is now, also when a standard has one of its name.
+    lib.upsert(m.clone());
+    problems.extend(components::problems(&|name| if name == m.name { lib.get(name) } else { macros::find(prj, &lib, name) }, &m));
     if !problems.is_empty() {
         return Err(problems.join("\n"));
     }
@@ -2097,7 +2193,36 @@ fn define_macro(prj: &Project, a: &Args) -> Result<Value, String> {
         })
         .collect();
     let presets: Vec<&str> = m.value_sets.iter().map(|v| v.name.as_str()).collect();
-    Ok(json!({ "parameters": m.parameter_list(), "combinations": m.combinations, "bindings": m.bindings, "presets": presets, "children": children, "placeholders": m.placeholders(), "macro": m }))
+    Ok(json!({ "parameters": m.parameter_list(), "combinations": m.combinations, "bindings": m.bindings, "components": m.components, "presets": presets, "children": children, "placeholders": m.placeholders(), "macro": m }))
+}
+
+fn define_macro_box(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    if !prj.pages[i].kind.is_drawing() {
+        return Err(tr_fmt!("Page {} is no drawing", prj.pages[i].name));
+    }
+    let name = a.req("name").trim();
+    if name.is_empty() {
+        return Err(tr("The macro needs a name").into());
+    }
+    let representation = match a.str("representation").map(str::trim).unwrap_or_default() {
+        "" => String::new(),
+        k @ (macros::MULTI_LINE | macros::SINGLE_LINE) => k.to_string(),
+        k => return Err(tr_fmt!("Unknown representation type: {}", k)),
+    };
+    let ids: BTreeSet<u64> = a.ids("ids").into_iter().collect();
+    let mut m = macros::capture(prj, i, Some(&ids), name)?;
+    m.variant = a.str("variant").map(str::trim).filter(|v| *v != macros::FIRST_VARIANT).unwrap_or_default().to_string();
+    m.representation = representation;
+    let id = macro_boxes::record(prj, i, &m, &Default::default(), &ids);
+    Ok(json!({ "macro_box": id, "page": prj.pages[i].name, "macro": m.name, "variant": m.main_variant() }))
+}
+
+fn generate_macros(prj: &Project) -> Result<Value, String> {
+    let lib = macro_boxes::generate(prj)?;
+    let names: Vec<&str> = lib.macros.iter().map(|m| m.name.as_str()).collect();
+    let files: Vec<String> = macro_boxes::macro_files(&lib).into_iter().map(|(f, _)| f).collect();
+    Ok(json!({ "macros": names, "files": files, "library": lib }))
 }
 
 fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
@@ -2129,7 +2254,11 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     // The maker's macro has its own tags: with a tag the function of that device is placed.
     if let Some(m) = (key.is_none() && tag.is_none()).then(|| openecraft_core::part_macros::schematic(prj, &db, &number)).flatten() {
         openecraft_core::macros::import_properties(prj, &m, false);
+        let note = macro_boxes::other_in_standard(prj, &m);
         let mut out = place_window(prj, i, &m, &Default::default(), pos, |clip| clip.transform(rot, a.flag("mirror")))?;
+        if let Some(note) = note {
+            out["note"] = json!(note);
+        }
         out["part"] = json!(number);
         out["macro"] = json!(m.name);
         let device = prj.pages[i].symbols.iter().filter(|s| out["ids"].as_array().is_some_and(|ids| ids.contains(&json!(s.id)))).find(|s| parts::main_row(prj, &s.tag, &number).is_some()).map(|s| s.tag.clone());
@@ -3067,6 +3196,12 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
         }
         s.fill = f;
     }
+    if let Some(c) = a.str("fill_color") {
+        s.fill_color = if c.trim().is_empty() { None } else { Some(hex_color(c)?) };
+    }
+    if let Some(on) = a.value("outline").and_then(Value::as_bool) {
+        s.no_stroke = !on;
+    }
     if let Some(l) = a.str("layer") {
         if l.trim().is_empty() {
             s.layer.clear();
@@ -3152,6 +3287,47 @@ fn distribute_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "moved": n }))
 }
 
+/// The interruption points among the `ids` of the page `i`.
+fn interruption_points(prj: &Project, i: usize, a: &Args) -> Result<Vec<u64>, String> {
+    let symbols = prj.symbol_table();
+    let sel = selection(&prj.pages[i], a)?;
+    let is_point = |s: &&SymbolInst| sel.contains(&s.id) && symbols.get(&s.sym).is_some_and(|d| s.func(&d) == Func::Interruption);
+    let ids: Vec<u64> = prj.pages[i].symbols.iter().filter(is_point).map(|s| s.id).collect();
+    if ids.is_empty() {
+        return Err(tr("No interruption points among the ids").to_string());
+    }
+    Ok(ids)
+}
+
+fn rename_interruption_points(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let ids = interruption_points(prj, i, a)?;
+    for &id in &ids {
+        // The name of a further placement is that of its function.
+        let placement = prj.pages[i].symbols.iter().any(|s| s.id == id && s.is_placement());
+        let function = if placement { prj.editable_function(id)? } else { id };
+        if let Some(s) = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.id == function) {
+            s.label = a.req("name").trim().to_string();
+        }
+    }
+    Ok(json!({ "points": ids }))
+}
+
+fn set_interruption_direction(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let direction = match a.req("direction").trim().to_ascii_lowercase().as_str() {
+        "incoming" => Some(false),
+        "outgoing" => Some(true),
+        "arrow" => None,
+        other => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown direction: {}", other))),
+    };
+    let ids = interruption_points(prj, i, a)?;
+    for &id in &ids {
+        openecraft_core::interruption::set_direction(prj, i, id, direction);
+    }
+    Ok(json!({ "points": ids }))
+}
+
 fn place_interruption_texts(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
@@ -3186,16 +3362,20 @@ fn place_interruption_texts(prj: &mut Project, a: &Args) -> Result<Value, String
     };
     let place_json = |t: TextPlace| json!({ "x": t.offset.x, "y": t.offset.y, "align": anchor_code(t.anchor), "angle": t.angle });
     let mut points = Vec::new();
+    // The definitions of the points with a type.
+    let typed = |s: &SymbolInst| Some((s.id, openecraft_core::interruption::point_def(openecraft_core::references::chain_direction(prj, s)?)?));
+    let drawn: std::collections::HashMap<u64, _> = prj.pages[i].symbols.iter().filter(|s| s.sym == openecraft_core::interruption::POINT && sel.contains(&s.id)).filter_map(typed).collect();
     for s in prj.pages[i].symbols.iter_mut().filter(|s| sel.contains(&s.id)) {
         let Some(def) = symbols.get(&s.sym).filter(|d| s.func(d) == Func::Interruption) else { continue };
+        let def = drawn.get(&s.id).copied().unwrap_or(&def);
         if let Some(side) = side {
             s.set_text_side(side);
         }
         if let Some(along) = along {
             s.set_text_along(along);
         }
-        let (label, xref) = render::interruption_places(&def, s);
-        let turned = |angle: Option<f32>| angle.and_then(|v| render::turned_places(&def, s, v.rem_euclid(360.0)));
+        let (label, xref) = render::interruption_places(def, s);
+        let turned = |angle: Option<f32>| angle.and_then(|v| render::turned_places(def, s, v.rem_euclid(360.0)));
         let (label_turned, xref_turned) = (turned(label_angle).map(|t| t.0), turned(xref_angle).map(|t| t.1));
         if let Some(t) = by_hand("label", label_angle, label, label_turned) {
             s.label_place = Some(t);
@@ -3203,7 +3383,7 @@ fn place_interruption_texts(prj: &mut Project, a: &Args) -> Result<Value, String
         if let Some(t) = by_hand("xref", xref_angle, xref, xref_turned) {
             s.xref_place = Some(t);
         }
-        let (label, xref) = render::interruption_places(&def, s);
+        let (label, xref) = render::interruption_places(def, s);
         points.push(json!({ "id": s.id, "name": s.label, "side": s.text_side.code(), "along": s.text_along, "label": place_json(label), "xref": place_json(xref) }));
     }
     if points.is_empty() {
@@ -3236,10 +3416,11 @@ fn delete_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "deleted": sel.len() }))
 }
 
-fn restack(prj: &mut Project, a: &Args, front: bool) -> Result<Value, String> {
+fn restack(prj: &mut Project, a: &Args, to: Order) -> Result<Value, String> {
+    let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
     let sel = selection(&prj.pages[i], a)?;
-    Ok(json!({ "moved": ops::restack(&mut prj.pages[i], &sel, front) }))
+    Ok(json!({ "moved": ops::restack(&symbols, &mut prj.pages[i], &sel, to) }))
 }
 
 fn route(prj: &mut Project, a: &Args) -> Result<Value, String> {

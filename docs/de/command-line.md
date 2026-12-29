@@ -387,7 +387,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Revision oder ein Zwischenstand (`--revision B1`, sonst die letzte freigegebene Revision)
   oder eine frühere Kopie des Projekts (`--other @file`) hat und das Projekt nicht mehr: jedes
   mit ID, Name und Seite sowie mit Zeit (UTC), Autor, Client, Sitzung, Oberfläche und Befehl
-  seiner Löschung aus `history/`. Diese sind `null`, wenn der Verlauf sie nicht nennt: Die
+  seiner Löschung aus `history/`. `incomplete` ist `true`, wenn ein Teil des Verlaufs beschädigt oder nicht
+  lesbar ist: Dann kann eine spätere Löschung fehlen, und die genannten sind unsicher. Zeit, Autor und die übrigen Angaben sind `null`, wenn der Verlauf sie nicht nennt: Die
   Zeile wurde bereinigt, das Objekt verschwand ohne eigene Löschung, etwa wenn eine
   Modelloption ausgeschaltet wird, oder ein späterer Schritt ersetzte das Projekt oder alle
   Objekte der Art. `null` sind sie auch bei einer Klemmenleiste, einem Stecker oder einer
@@ -402,7 +403,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   verwendet, Wörterbucheinträge von Texten, die es nicht mehr gibt, Eigenschaftsanordnungen,
   die nichts verwendet, und Eigenschaftswerte, die keine Definition erklärt (auch die einer neueren Version und entfernter Eigenschaften); `--dry_run
   false` entfernt sie in einem Rückgängig-Schritt, `--parts`, `--structure`,
-  `--translations`, `--schemes` und `--unknown false` lassen eine Art aus. Was die Seiten
+  `--translations`, `--schemes` und `--unknown false` lassen eine Art aus. `--planning true` nimmt auch die
+  abgeschlossenen Planungsdaten: geplante Betriebsmittel, die zu einem Betriebsmittel mit ihren Werten verfeinert sind, und
+  die Container und Segmente, in denen sonst nichts ist; die Betriebsmittel bleiben, geplante Leistung und Spannung gehen mit.
+  `--within =A1+CAB1` (oder `=A*`) beschränkt es auf das, was in dieser Struktur liegt: Kennzeichen, Planungsdaten und
+  Eigenschaftswerte von Seiten, Symbolen, Betriebsmitteln und Kabeln. Artikel, Übersetzungen, Eigenschaftsanordnungen und
+  Seitenkennungen haben keinen Platz in der Struktur und bleiben dann. Was die Seiten
   einer Revision zeigen, bleibt und wird aufgelistet (`kept_for_revisions`).
   `remove_resolved_state` entfernt die akzeptierten Prüfmeldungen, zu denen keine
   eingebaute Prüfung mehr einen Befund liefert (die abgeschalteter Prüfungen und von
@@ -425,7 +431,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `reorganize_project` legt eine Kopie des Projektordners daneben ab
   (`<folder>.reorganized-<date>.bak`), schreibt jede Datei im aktuellen Aufbau und Format
   neu, entfernt die Dateien von Seiten und Datensätzen, die das Projekt nicht mehr hat, und
-  führt die Datenprüfung von `check_project_data` aus. Im Editor: Projektdaten › Projektpflege.
+  führt die Datenprüfung von `check_project_data` aus. Einen Ordner, dessen Operationsjournal noch Änderungen enthält,
+  lehnt es ab: das Projekt zuerst öffnen und speichern. Im Editor: Projektdaten › Projektpflege.
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite und eine zweite, `<id>.graphics.json`, für die Linien, Formen, Bemaßungen und
@@ -434,7 +441,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   zu groß wird; Kabel und Kabelbäume in Dateien nach Bereichen von 16 IDs,
   `data/cables/0.16-31.json`, die wenige Kabel enthalten, solange jede Art ihre IDs aus einem Zähler nimmt, und eines über 64 KB in einer eigenen Datei; ein Artikel im Ordner seines Herstellerpräfixes, benannt nach seiner Artikelnummer, `data/parts/SIE/3RT2015-1BB41.json`: Die Datei enthält die genaue Nummer, der Name ist ASCII: Jedes Zeichen außer Buchstaben, Ziffern und einigen Zeichen wird je Byte als `%` und zwei Hexziffern geschrieben, und eine Nummer mit Kleinbuchstaben erhält einen kurzen Hash im Namen, sodass zwei Nummern, die sich nur in der Groß- und Kleinschreibung unterscheiden, zwei Dateien erhalten) und `files` (eingebettete Dokumente und Bilder als gewöhnliche Dateien)
   daneben. Es enthält dasselbe Projekt wie die `.oec`-Datei:
-  `convert_project --path plant.oec --format oecp` schreibt `plant/plant.oecp`,
+  `convert_project --path plant.oec --format oecp` schreibt `plant/plant.oecp` (ein Projekt oder eine Datei, die es dort schon gibt, wird nur überschrieben, wenn `--output` sie nennt),
   `--format oec` oder `--format oecz` wandeln zurück, und
   `--project plant/plant.oecp` arbeitet darauf wie auf einer
   Projektdatei – eine Änderung schreibt nur die Dateien neu, die sie betrifft. Jede
@@ -676,9 +683,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Werkzeug `replay_conflicts` listet sie je Objekt und Eigenschaft mit beiden Werten, und
   `take_replayed --take 0,2` übernimmt die Werte des Journals der genannten als einen Schritt
   (ohne `--take` behalten alle den Wert der Dateien); der Editor fragt dasselbe in
-  *Datei › Projektinformationen › Konflikte des Operationsjournals*. Die Konflikte warten nur,
-  solange das Projekt geöffnet ist: sind die Dateien geschrieben (der Editor schreibt sie bald nach
-  dem Öffnen), bleiben die Werte der Dateien. Ein zweiter Editor, der den Ordner öffnet,
+  *Datei › Projektinformationen › Konflikte des Operationsjournals*. Die Konflikte warten
+  in `journal/undecided.json` des Ordners, bis über sie entschieden ist, auch nach einem Absturz. Eine
+  Änderung, die auf Dateien eines anderen Programms noch einmal gemacht wird, wird nach deren
+  jetzigem Stand beurteilt: ein Schritt, der eine inzwischen freigegebene Seite oder etwas inzwischen
+  Geschütztes ändern würde, wird ganz ausgelassen. Der Schritt einer Person wartet mit dem Grund unter
+  den Konflikten; er kann übernommen werden, sobald die nächste Revision begonnen ist, und wartet
+  weiter, wenn andere übernommen werden. Der Schritt eines Agenten oder eines anderen Programms wird
+  abgelehnt und in einer Warnung genannt. Ein zweiter Editor, der den Ordner öffnet,
   tritt dem ersten auf dieselbe Weise bei und zeigt dessen Änderungen; schließt der erste,
   übernimmt der zweite den Ordner und sein Journal. `fold_journal` ist für den
   Pre-commit-Hook von git: Es bittet den Editor, sein Journal in die Dateien zu schreiben,

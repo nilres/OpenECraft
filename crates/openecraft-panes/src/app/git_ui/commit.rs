@@ -215,7 +215,7 @@ impl GitUi {
             self.commit.result = Some(Err(session.held_text().into()));
             return;
         }
-        // The edits of the last seconds are to be in the files first; the program that hosts the folder writes them.
+        // The edits of the last seconds are to be in the files first ([`GitUi::wish`]); the program that hosts the folder writes them.
         if session.follows_host() {
             self.commit.waits = Some(Instant::now());
             return;

@@ -19,6 +19,19 @@ fn xs(h: &Hand) -> Vec<f32> {
     h.points.iter().map(|p| p.at[0]).collect()
 }
 
+#[test]
+fn routes_laid_by_hand_come_in_the_order_they_were_laid_in() {
+    // -C first, then -A, which -D follows, then -B.
+    let l = layout(vec![led("-C", &[1.0], None), led("-A", &[2.0], None), led("-D", &[], Some("-A")), led("-B", &[3.0], None)]);
+    let h = hands(&l, &|_| true);
+    let keys = ["-X", "-A", "-B", "-C", "-D"];
+    let laid = |h: &BTreeMap<String, Hand>| order(&keys, h).into_iter().map(|i| keys[i]).collect::<Vec<_>>();
+    assert_eq!(laid(&h), ["-C", "-A", "-D", "-B", "-X"]);
+    // One that follows a younger one waits for it.
+    let l = layout(vec![led("-C", &[], Some("-B")), led("-A", &[2.0], None), led("-B", &[3.0], None)]);
+    assert_eq!(laid(&hands(&l, &|_| true)), ["-A", "-B", "-C", "-X", "-D"]);
+}
+
 /// A cabinet 600 x 800 x 250 with a cable duct 40 x 60 across its plate at y 300.
 fn cabinet() -> Project {
     let mut prj = Project::default();
@@ -82,6 +95,18 @@ fn a_point_lies_in_front_of_what_is_there() {
 }
 
 #[test]
+fn a_point_lies_on_the_mounting_plate_placed_there() {
+    let mut prj = cabinet();
+    let id = prj.new_id();
+    prj.layout.enclosures[0].items.push(PanelItem { id, kind: ItemKind::MountingPlate, face: Face::Plate, x: 100.0, y: 450.0, w: 300.0, h: 100.0, d: 2.5, ..Default::default() });
+    let e = &prj.layout.enclosures[0];
+    let depth = |x: f32, y: f32| rest_depth(e, Face::Plate, x, y, 2.0, 5.0);
+    assert_eq!([depth(300.0, 500.0), depth(300.0, 600.0)], [2.5 + 3.0, 3.0]);
+    // Half of the route lies on it at its edge.
+    assert_eq!(depth(401.0, 500.0), 2.5 + 3.0);
+}
+
+#[test]
 fn a_point_clicked_in_a_duct_lies_in_its_middle() {
     let prj = cabinet();
     let floor = shown_at(&prj, &point_in(&prj, [200.0, 320.0, 0.0]), 2.0).unwrap();
@@ -98,6 +123,24 @@ fn a_point_clicked_in_a_duct_lies_in_its_middle() {
     // Beside it on the plate.
     let q = shown_at(&prj, &point_in(&prj, [200.0, 500.0, 0.0]), 2.0).unwrap();
     assert_eq!(surface_point(&prj, 0, 2.0, q).at, [201.0, 501.0, 0.0]);
+}
+
+/// Beside a side of the enclosure too: the side is nearer to the cover there than the plate.
+#[test]
+fn a_point_clicked_on_the_cover_of_a_duct_lies_in_it() {
+    let mut prj = cabinet();
+    let like = prj.layout.enclosures[0].items[0].clone();
+    let (w, h) = prj.layout.enclosures[0].face_size(Face::Plate);
+    for [x, y, w, h] in [[0.0, 0.0, 40.0, h], [w - 40.0, 0.0, 40.0, h], [0.0, 0.0, w, 40.0], [0.0, h - 40.0, w, 40.0]] {
+        let duct = PanelItem { x, y, w, h, ..like.clone() };
+        prj.layout.enclosures[0].items = vec![duct.clone()];
+        for share in [0.01, 0.3, 0.5, 0.7, 0.99] {
+            let cover = panel::face_point(&prj.layout.enclosures[0], Face::Plate, [x + share * w, y + share * h, duct.z + duct.d]);
+            let p = surface_point(&prj, 0, 2.0, add(cover, panel::positions(&prj.layout)[0]));
+            let inside = p.at[0] > x && p.at[0] < x + w && p.at[1] > y && p.at[1] < y + h && p.at[2] > 5.0;
+            assert!(p.on == Some(Surface::Face(Face::Plate)) && inside, "{x} {y} {share}: {p:?}");
+        }
+    }
 }
 
 #[test]
@@ -432,7 +475,7 @@ fn a_way_onto_a_lane_from_its_own_start_needs_no_bend() {
     let req = Request { kind: RouteKind::Wire, class: Default::default(), ignore: &[], at: [start, end], leave: [[0.0; 3]; 2], out: [0.0; 2], straight: [0.0; 2], area: 9.6, turn: 11.8, half: 1.5, avoid: &[] };
     let laying = Laying { space: &space, req: &req, radius: 11.8, rules: &rules, automatic: &rules, others: &[], ducts: None, door: [false; 2] };
     for i in [0, 1] {
-        assert!(laying.join(i, start, (false, false, false), &[start, end], 0.0).is_none_or(|w| w.2 == 0.0));
+        assert!(laying.join(i, start, (false, false, false, false), &[start, end], 0.0).is_none_or(|w| w.2 == 0.0));
     }
 }
 
@@ -472,4 +515,52 @@ fn a_lane_is_taken_however_short_it_is_in_front_of_the_hinge() {
     assert!(!lanes.clear(0, &to_the_hinge(32.0), 1.0, 0.0));
     // Past it for a moment within the door: that is no lane.
     assert!(lanes.clear(0, &to_the_hinge(36.0), 1.0, 0.0));
+}
+
+/// Open to the automatic routing are the ways before the first and behind the last point and those between
+/// two stretches beside other routes; not those between two points set by hand or beside a route.
+#[test]
+fn the_ways_no_point_or_route_leads_are_open() {
+    let point = |auto: bool, joint: Option<Joint>| ControlPoint { auto, joint, ..Default::default() };
+    let open = |h: &Hand| (0..=h.points.len()).map(|n| h.is_open(n)).collect::<Vec<_>>();
+    let set = Hand { points: vec![point(true, None), point(true, None)], auto_end: true, ..Default::default() };
+    assert_eq!(open(&set), [true, false, true]);
+    assert_eq!(open(&Hand { points: vec![point(false, None)], ..Default::default() }), [false, false]);
+    let (from, to) = (Some(Joint::From), Some(Joint::To));
+    let leader = Some("-W1".to_string());
+    assert_eq!(open(&Hand { leader: leader.clone(), auto_end: true, ..Default::default() }), [false]);
+    let twice = Hand { points: vec![point(true, from), point(false, to), point(true, from), point(false, to)], leader: leader.clone(), auto_end: true, ..Default::default() };
+    assert_eq!(open(&twice), [true, false, true, false, true]);
+    // Left open where it follows on to its end, or from its beginning.
+    assert_eq!(open(&Hand { points: vec![point(true, from)], leader: leader.clone(), auto_end: true, ..Default::default() }), [true, false]);
+    assert_eq!(open(&Hand { points: vec![point(true, to)], leader, auto_end: true, ..Default::default() }), [false, true]);
+}
+
+/// Two stretches beside other routes among four points of its own: the one a stretch runs past is gone.
+#[test]
+fn own_points_stay_before_between_and_after_the_stretches_beside_others() {
+    let at = |x: f32, joint: Option<Joint>| (ControlPoint { joint, ..point(x, false) }, [x, 0.0, 0.0]);
+    let own = [at(100.0, None), at(300.0, None), at(500.0, None), at(900.0, None)];
+    let joints = [at(200.0, Some(Joint::From)), at(400.0, Some(Joint::To)), at(600.0, Some(Joint::From)), at(800.0, Some(Joint::To))];
+    let order = |own: &[(ControlPoint, V3)], joints: &[(ControlPoint, V3)]| in_one_way([[0.0; 3], [1000.0, 0.0, 0.0]], own, joints).iter().map(|p| p.at[0]).collect::<Vec<_>>();
+    assert_eq!(order(&own, &joints), [100.0, 200.0, 400.0, 500.0, 600.0, 800.0, 900.0]);
+    // From a place on, and up to one.
+    assert_eq!(order(&own, &joints[..1]), [100.0, 200.0]);
+    assert_eq!(order(&own, &joints[1..2]), [400.0, 500.0, 900.0]);
+    // At the same place it stays.
+    assert_eq!(order(&[at(200.0, None), at(400.0, None)], &joints[..2]), [200.0, 200.0, 400.0, 400.0]);
+}
+
+#[test]
+fn a_lane_beside_a_slanted_one_on_the_door_is_taken_too() {
+    let (from, to) = ([0.0, 0.0, 0.0], [300.0, 150.0, 0.0]);
+    let side = norm([-150.0, 300.0, 0.0]);
+    let beside = |by: f32| [add(from, scale(side, by)), add(to, scale(side, by))];
+    let lanes = Lanes(vec![(0, vec![from, to], 1.5, 0.0)]);
+    for by in [0.0, 2.0, -3.5] {
+        assert!(!lanes.clear(0, &beside(by), 1.5, 0.0), "{by}");
+    }
+    assert!(lanes.clear(0, &beside(4.0), 1.5, 0.0) && lanes.clear(0, &beside(-4.0), 1.5, 0.0));
+    // One that only crosses it.
+    assert!(lanes.clear(0, &[[0.0, 150.0, 0.0], [300.0, 0.0, 0.0]], 1.5, 0.0));
 }

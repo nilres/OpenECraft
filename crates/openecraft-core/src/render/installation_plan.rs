@@ -598,6 +598,12 @@ impl Draw for Clip<'_> {
     fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
         self.d.measure(part, text, size)
     }
+    fn measure_to(&self, text: &str, ends: &[usize], size: f32) -> Vec<f32> {
+        self.d.measure_to(text, ends, size)
+    }
+    fn links(&self) -> bool {
+        self.d.links()
+    }
     fn layer(&mut self, name: Option<&str>) {
         self.d.layer(name);
     }

@@ -4,10 +4,12 @@
 //! project: it is no undo step and the steps before stay; the copy of the folder is the way back.
 //! The files links name are listed and taken into the project in `collected_files_ui`.
 
+use super::after_files::Need;
 use super::App;
 use crate::jobs::Job;
 use egui::RichText;
 use openecraft_core::maintenance::{self, Opts, Plan};
+use openecraft_core::structure::Dt;
 use openecraft_core::unused_items;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_panes::app::files::{Done, Reorganized};
@@ -17,7 +19,11 @@ use std::collections::BTreeSet;
 /// The open window: what to remove and what that is.
 pub struct Maintenance {
     opts: Opts,
+    /// Every kind within the filter, also those left out.
     plan: Plan,
+    /// The filter by structure as entered, and why it is none.
+    within: String,
+    refused: Option<String>,
     /// The state of the history the plan was made for: an undo or another change makes it again.
     state: u64,
     /// The folder is of an older format, which a reorganisation raises (read from the disk with the plan).
@@ -109,16 +115,32 @@ fn told(done: &Reorganized) -> String {
     }
 }
 
+/// What [`maintenance::compress`] could remove within `within`, of every kind.
+fn all_within(prj: &openecraft_core::model::Project, within: Option<Dt>) -> Plan {
+    maintenance::plan(prj, &Opts { planning: true, within, ..Opts::default() })
+}
+
+impl Maintenance {
+    /// Takes the filter as it is entered; one that is no structure lists nothing until it is corrected.
+    fn set_within(&mut self, prj: &openecraft_core::model::Project) {
+        (self.opts.within, self.refused) = match Dt::filter(&self.within) {
+            Ok(within) => (within, None),
+            Err(e) => (None, Some(e)),
+        };
+        self.plan = if self.refused.is_some() { Plan::default() } else { all_within(prj, self.opts.within.clone()) };
+    }
+}
+
 /// The arguments of `compress_project` that remove what `opts` names.
 fn compress_args(opts: &Opts) -> Value {
-    json!({ "dry_run": false, "parts": opts.parts, "structure": opts.structure, "translations": opts.translations, "schemes": opts.schemes, "unknown": opts.unknown })
+    json!({ "dry_run": false, "parts": opts.parts, "structure": opts.structure, "translations": opts.translations, "schemes": opts.schemes, "unknown": opts.unknown, "planning": opts.planning, "within": opts.within.as_ref().map(Dt::structure).unwrap_or_default() })
 }
 
 impl App {
     pub(super) fn open_maintenance(&mut self) {
         // Values of a newer version are only removed when asked for.
         let opts = Opts { unknown: false, ..Opts::default() };
-        self.maintenance = Some(Maintenance { plan: maintenance::plan(&self.session.prj, &Opts::default()), opts, state: self.session.history.state(), raises: self.raises_folder(), library: None, reorganized: None, files: Default::default() });
+        self.maintenance = Some(Maintenance { plan: all_within(&self.session.prj, None), opts, within: String::new(), refused: None, state: self.session.history.state(), raises: self.raises_folder(), library: None, reorganized: None, files: Default::default() });
     }
 
     /// Whether the project is in a folder of an older file format.
@@ -127,11 +149,16 @@ impl App {
     }
 
     /// Rewrites the files of the project folder beside the window; edits go on meanwhile.
-    fn start_reorganize(&mut self, ctx: &egui::Context) {
+    pub(super) fn start_reorganize(&mut self, ctx: &egui::Context) {
         // The button says that older versions cannot open the folder afterwards.
         if self.session.raised_from().is_some() {
             self.session.agree_raise();
         }
+        // Its last changes are written beside the window first.
+        self.after_files(ctx, Need::Reorganize, |app, ctx| app.reorganize(ctx));
+    }
+
+    fn reorganize(&mut self, ctx: &egui::Context) {
         let hold = match self.session.hold_files() {
             Ok(hold) => hold,
             Err(e) => return self.notify_error(ctx, e),
@@ -163,34 +190,48 @@ impl App {
         if self.maintenance.as_ref().is_some_and(|m| m.state != state) {
             let raises = self.raises_folder();
             let Some(m) = &mut self.maintenance else { return };
-            m.plan = maintenance::plan(&self.session.prj, &Opts::default());
+            m.set_within(&self.session.prj);
             m.raises = raises;
             m.library = None;
             m.state = state;
         }
-        let held = self.session.files_held();
+        let held = self.session.files_held() || self.waits_for_files(Need::Reorganize);
         let (project, refused) = (self.project_key(), self.may_not_collect());
         let folder = self.session.saves_per_operation() && !self.session.on_own_file_system();
         let Some(m) = &mut self.maintenance else { return };
         let (window, esc) = self.dialogs.window(ctx, tr("Project maintenance"), "project_maintenance", None);
         let mut open = !esc;
         let (mut compress, mut resolved, mut reorganize) = (false, false, false);
-        let (mut find, mut toggled, mut unused) = (false, None, false);
+        let (mut find, mut toggled, mut unused, mut filtered) = (false, None, false, false);
         let mut files = None;
         window.open(&mut open).resizable(false).show(ctx, |ui| {
+            ui.horizontal(|ui| {
+                let label = ui.label(tr("Only within the structure"));
+                let hint = tr("Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.");
+                filtered = ui.add(egui::TextEdit::singleline(&mut m.within).hint_text("=A1+C1").desired_width(160.0)).labelled_by(label.id).on_hover_text(hint).changed();
+            });
+            if let Some(e) = &m.refused {
+                ui.colored_label(crate::style::error(), e);
+            }
             let r = &m.plan.remove;
             ui.checkbox(&mut m.opts.parts, tr_fmt!("Parts nothing in the project names ({})", r.parts.len()));
             ui.checkbox(&mut m.opts.structure, tr_fmt!("Structure identifiers nothing uses ({})", r.structure.len()));
             ui.checkbox(&mut m.opts.translations, tr_fmt!("Translations of texts that are gone ({})", r.translations.len()));
             ui.checkbox(&mut m.opts.schemes, tr_fmt!("Property arrangements nothing uses ({})", r.schemes.len()));
             ui.checkbox(&mut m.opts.unknown, tr_fmt!("Property values no definition explains ({})", m.plan.unknown));
+            let planning = ui
+                .checkbox(&mut m.opts.planning, tr_fmt!("Completed planning data ({})", r.planning.len()))
+                .on_hover_text(tr("Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too."));
+            if !r.planning.is_empty() {
+                planning.on_hover_text(listed(&r.planning));
+            }
             let k = &m.plan.kept;
             let kept = k.parts.len() + k.structure.len() + k.translations.len() + k.schemes.len();
             if kept > 0 {
                 ui.label(RichText::new(tr_fmt!("{} stay because a revision shows them", kept)).weak());
             }
             let o = &m.opts;
-            let any = [(o.parts, r.parts.len()), (o.structure, r.structure.len()), (o.translations, r.translations.len()), (o.schemes, r.schemes.len()), (o.unknown, m.plan.unknown)].iter().any(|&(on, n)| on && n > 0);
+            let any = [(o.parts, r.parts.len()), (o.structure, r.structure.len()), (o.translations, r.translations.len()), (o.schemes, r.schemes.len()), (o.unknown, m.plan.unknown), (o.planning, r.planning.len())].iter().any(|&(on, n)| on && n > 0);
             compress = ui.add_enabled(any, egui::Button::new(tr("Compress project"))).clicked();
             ui.separator();
             find = ui.button(tr("Find unused library items")).on_hover_text(tr("Lists the symbols, title blocks, plot frames, layers, schemes and other library items of the project that nothing in it refers to")).clicked();
@@ -222,6 +263,10 @@ impl App {
         let args = compress_args(&m.opts);
         if !open {
             self.maintenance = None;
+            return;
+        }
+        if filtered {
+            m.set_within(&self.session.prj);
             return;
         }
         if reorganize {
@@ -265,7 +310,7 @@ impl App {
             None => {}
         }
         if let (true, Some(m)) = (compress || resolved, &mut self.maintenance) {
-            m.plan = maintenance::plan(&self.session.prj, &Opts::default());
+            m.set_within(&self.session.prj);
             m.state = self.session.history.state();
         }
     }

@@ -109,7 +109,11 @@ Aspekte der Betriebsmittelkennzeichen (*BMK anzeigen als*: vollständiges BMK, O
 Betriebsmittel …), der Baum eines Berichts, der einen hat (*Als Baum*), und die grafische Form oder die Tabelle; diese Einstellungen gehören der Seite, auch auf den
 Seiten eines Berichtsblocks. *Form* steht oben: bei der Grafik werden nur die Spalten
 angeboten, die sie weglassen kann (im Klemmenplan Potential,
-Funktionstext und Ort), und ausgeblendete fehlen dann auch in der Grafik. Texte, die zu lang für ihre Spalte sind, werden umgebrochen
+Funktionstext und Ort), und ausgeblendete fehlen dann auch in der Grafik. Die gewählten Aspekte gelten für jedes
+Betriebsmittelkennzeichen in den Spalten des Berichts und in der Grafik, auch mit Anschluss
+(`-X1:3` für `=A1+CAB1-X1:3`); Gruppen, Filter und Links richten sich nach dem vollständigen
+BMK, Funktionstexte und die Texte der Beschriftung bleiben, wie sie sind. Ein Bericht ohne
+Betriebsmittelkennzeichen lehnt `tag_parts` ab. Texte, die zu lang für ihre Spalte sind, werden umgebrochen
 (bis zu drei Zeilen). *Auf Folgeseiten fortsetzen*
 (`continue_report_page`) fügt nach der Seite Seiten für die Zeilen an, die nicht
 passen, und entfernt sie wieder, wenn es weniger Zeilen werden (die Seite wird ein
@@ -196,6 +200,9 @@ angegebenen Platzhalter (`DRAWINGTITLE1={page.description}`), verschachtelte Bl�
 aufgelöst, nicht geplottete Layer ausgelassen. Ein Rechteck, das niedriger als der
 Schriftfeldbereich ist, sitzt unten rechts darin; ein höheres braucht seine Höhe als
 *Höhe des Schriftfelds* des Plotrahmens (`set_frame title_height=…`).
+**Schriftfelder als SVG:** *Exportieren… › Das ausgewählte Schriftfeld als SVG-Zeichnung* schreibt das angezeigte Schriftfeld für Zeichenprogramme, seine Bilder in der Datei.
+*Importieren…* liest es mit Bedingungen und Platzhaltern (`{page.description}`) zurück und übernimmt, was dort geändert oder ergänzt wurde;
+Hilfslinien gibt es keine. `title_block_to_file` und `title_block_from_file` tun dasselbe für Dateien mit der Endung `.svg`.
 **Schriftfelder als Zeichnungen:** *Formulare und Rahmen › Schriftfelder › Exportieren…* schreibt
 das angezeigte Schriftfeld als DXF- oder DWG-Zeichnung zum Ändern in einem CAD-Programm, und
 *Importieren…* liest sie zurück, auch mit einem eigenen, darin eingesetzten Schriftfeld
@@ -375,6 +382,9 @@ Einstellungen ist sie wieder offen, sobald sie etwas anderes sagt (ein Gerät od
 umbenannt, ein Wert geändert), und ihr Tooltip sagt, wie sie lautete.
 Die Registerkarte filtert nach Stufe, Seite und Text und exportiert die
 Meldungen als CSV.
+Der Hinweistext einer Meldung sagt, was sie bedeutet und wie man sie behebt. Wo nur eine Behebung richtig ist, bietet
+ihr Menü sie als Schnellkorrektur an, und *Alle … dieser Art beheben* führt die aller offenen Meldungen dieser Art im
+Projekt als einen Rückgängig-Schritt aus; die übrigen Meldungen sagen, warum sie keine Schnellkorrektur haben.
 Die Einstellungen werden mit dem Projekt gespeichert; die abgeschalteten Prüfungen und die
 geänderten
 Stufen werden als **Prüfschema**-Datei (JSON) zwischen Projekten ausgetauscht. Ein Prüfschema

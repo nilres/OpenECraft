@@ -88,6 +88,9 @@ fn measure(name: &str, mut prj: Project) {
     let tag = prj.devices.keys().next().expect("a device").clone();
     edit("one device", prj, |p| p.devices.get_mut(&tag).expect("the device").parts.clear());
     edit("one cable", prj, |p| p.cables[0].length += 1.0);
+    if !prj.layout.enclosures.is_empty() {
+        edit("one enclosure", prj, |p| p.layout.enclosures[0].name.push('x'));
+    }
 }
 
 fn main() {

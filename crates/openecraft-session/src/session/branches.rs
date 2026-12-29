@@ -17,7 +17,7 @@ use std::path::PathBuf;
 pub struct OnBranch {
     branch: Arc<Stored>,
     manifest: PathBuf,
-    fs: Option<Fs>,
+    pub(super) fs: Option<Fs>,
     /// The state of the history the branch was last written at; none after a write that failed: what the disk holds is
     /// not known then.
     pub(super) written: Option<u64>,
@@ -48,9 +48,6 @@ struct Undecided {
     list: u64,
     /// The project they were left with.
     project: Project,
-    /// They go into the journal as the session ends ([`Session::keep_undecided`]), and went there with the switch: a
-    /// session that ends on the branch leaves them to the next open.
-    keep: bool,
 }
 
 impl OnBranch {
@@ -110,7 +107,7 @@ impl Session {
     /// The folder has the project as it is shown: a branch starts from it, and it is read from there again.
     fn folder_written(&mut self) -> Result<(), String> {
         self.commit(true);
-        self.fold_now();
+        self.fold_settled();
         if self.lost || self.in_folder() != Some(self.history.state()) {
             return Err(tr("Save the project first: its folder does not have the last changes").into());
         }
@@ -195,7 +192,7 @@ impl Session {
         let undecided = match &mut self.on_branch {
             Some(on) => on.undecided.take(),
             None if self.replay_conflicts.is_empty() => None,
-            None => Some(Undecided { conflicts: self.replay_conflicts.clone(), list: self.replay_list, project: self.prj.project.clone(), keep: self.undecided }),
+            None => Some(Undecided { conflicts: self.replay_conflicts.clone(), list: self.replay_list, project: self.prj.project.clone() }),
         };
         self.replace_in(None, head, None, None);
         self.on_branch = Some(OnBranch { branch: Arc::new(branch), manifest, fs, written: Some(self.history.state()), failed: None, discarded: None, writing: None, undecided });
@@ -205,6 +202,11 @@ impl Session {
     /// Back on the project the branch left, read from its folder; the branch is written once more. Stays on a branch
     /// that cannot be written (its last changes would be lost) or whose project cannot be read. Gives the branch's name.
     pub fn leave_branch(&mut self) -> Result<Option<String>, String> {
+        if self.saving_to().is_some() {
+            // The branch is saved as a project: shown from then on.
+            self.finish_fold();
+            self.not_moving()?;
+        }
         self.write_branch()?;
         let Some(on) = &self.on_branch else { return Ok(None) };
         let (name, manifest, fs) = (on.branch.branch.name.clone(), on.manifest.clone(), on.fs.clone());
@@ -221,7 +223,6 @@ impl Session {
     /// list keeps its number when nothing changed meanwhile, so that the dialog does not open again.
     fn wait_again(&mut self, left: Undecided) {
         let found = std::mem::take(&mut self.replay_conflicts);
-        self.undecided = left.keep;
         // Read back from the journal they have other numbers.
         let known = |f: &openecraft_core::engine::replay::Conflict| left.conflicts.iter().any(|c| (&c.target, &c.property, &c.line) == (&f.target, &f.property, &f.line));
         if found.iter().all(known) && left.project == self.prj.project {
@@ -362,6 +363,12 @@ impl Session {
     /// The steps of the branch shown are being written beside the window.
     pub(super) fn is_writing_branch(&self) -> bool {
         self.on_branch.as_ref().is_some_and(|on| on.writing.is_some())
+    }
+
+    /// Every step of the branch shown is in its file, or could not be written: that is tried again when it is left.
+    pub(super) fn is_branch_settled(&self) -> bool {
+        let (state, last) = (Some(self.history.state()), self.last_entry());
+        self.on_branch.as_ref().is_none_or(|on| on.writing.is_none() && (on.written == state || on.failed == state || on.discarded == Some(last)))
     }
 
     /// Takes what the project changed since the start of the branch shown into it, as one undo step of the branch

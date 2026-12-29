@@ -33,8 +33,17 @@ impl App {
         self.eng.saving_variant.clear();
     }
 
+    /// Generates the macros of the macro project into the library (roadmap 4.3).
+    pub(super) fn generate_macros(&mut self, ctx: &egui::Context) {
+        let msg = match macro_boxes::generate(&self.session.prj) {
+            Ok(lib) => tr_fmt!("{} macros generated into the library", self.macro_lib.merge(lib)),
+            Err(e) => e,
+        };
+        self.notify(ctx, msg);
+    }
+
     /// Inserts the macro when the question about its property definitions is answered (`accept`: yes).
-    fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro, accept: bool) {
+    pub(super) fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro, accept: bool) {
         if m.kind == MacroKind::Page {
             let page = self.session.page;
             match insert_center_step(&mut self.session, InsertStep::InsertPage(page, m.clone(), self.eng.macro_values.clone(), accept)) {
@@ -52,10 +61,20 @@ impl App {
         }
     }
 
-    /// Inserts the macro `i` of the library with the values typed in the list; the question about its property
-    /// definitions keeps them.
+    /// Inserts the macro `i` of the library, or the one the standards of the project have under its name, with the
+    /// values typed in the list; the question about its property definitions keeps them.
     fn insert_listed_macro(&mut self, ctx: &egui::Context, i: usize) {
-        let m = self.macro_lib.macros[i].with_variant(&self.eng.macro_variant).unwrap_or_else(|| self.macro_lib.macros[i].clone());
+        let listed = &self.macro_lib.macros[i];
+        let m = macros::find(&self.session.prj, &self.macro_lib, &listed.name).unwrap_or(listed);
+        // That of a standard may lack the variant chosen in the list.
+        let picked = macros::MacroLibrary { macros: vec![m.clone()] }.pick(None, &self.eng.macro_variant);
+        let m = match picked {
+            Ok(m) => m,
+            Err(e) => {
+                self.notify_warning(ctx, e);
+                return;
+            }
+        };
         let page = self.session.page;
         match insert_center_step(&mut self.session, InsertStep::Macro(page, m.clone(), self.eng.macro_values.clone())) {
             Ok(Done::Missing(missing)) => self.eng.accepting = Some((m, missing)),
@@ -67,7 +86,7 @@ impl App {
 
     fn macro_page_inserted(&mut self, ctx: &egui::Context, m: &Macro, at: usize) {
         self.goto_page(at, 0);
-        self.notify(ctx, tr_fmt!("Page macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
+        self.notify(ctx, tr_fmt!("Macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
     }
 
     fn window_macro_ready(&mut self, ctx: &egui::Context, m: Macro) {
@@ -91,9 +110,11 @@ impl App {
     }
 
     /// Opens the question about the missing definitions of a macro that is to be
-    /// inserted without placeholder values.
-    pub(super) fn ask_macro_properties(&mut self, m: Macro, missing: Vec<PropDef>) {
-        self.eng.macro_values.clear();
+    /// inserted with `values`; the macro list shows it, so they are not taken for those of another macro.
+    pub(super) fn ask_macro_properties(&mut self, m: Macro, missing: Vec<PropDef>, values: std::collections::BTreeMap<String, String>) {
+        self.eng.macro_sel = Some(m.name.clone());
+        self.eng.macro_variant.clear();
+        self.eng.macro_values = values;
         self.eng.accepting = Some((m, missing));
     }
 
@@ -128,7 +149,7 @@ impl App {
         let (mut save, mut cancel) = (false, false);
         let (window, esc) = self.dialogs.window(ctx, tr("Save as macro"), "save_macro", None);
         window.resizable(false).show(ctx, |ui| {
-            ui.label(if m.kind == MacroKind::Page { tr_fmt!("Page macro: {}", m.summary()) } else { tr_fmt!("Window macro: {}", m.summary()) });
+            ui.label(if m.kind == MacroKind::Page { tr_fmt!("Whole page: {}", m.summary()) } else { tr_fmt!("Selection: {}", m.summary()) });
             egui::Grid::new("savemacro").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Name"));
                 ui.text_edit_singleline(&mut m.name);
@@ -173,6 +194,7 @@ impl App {
 
     /// Does what the Macros pane asked.
     pub(super) fn macros_asked(&mut self, ctx: &egui::Context, out: MacrosOut) {
+        out.refused.into_iter().for_each(|e| self.notify_warning(ctx, e));
         if let Some(whole_page) = out.save {
             self.save_as_macro(whole_page);
         }

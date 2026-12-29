@@ -26,7 +26,7 @@ fn compress_dry_run_changes_nothing_and_counts() {
     assert_eq!(p.remove.schemes, ["Unused"]);
     assert_eq!(p.unknown, 1);
     assert_eq!(p.kept, Items::default());
-    let only_parts = plan(&prj, &Opts { parts: true, structure: false, translations: false, schemes: false, unknown: false });
+    let only_parts = plan(&prj, &Opts { parts: true, structure: false, translations: false, schemes: false, unknown: false, ..Opts::default() });
     assert_eq!((only_parts.remove.parts.len(), only_parts.remove.structure.len(), only_parts.unknown), (1, 0, 0));
 }
 
@@ -126,4 +126,116 @@ fn compress_leaves_the_texts_that_are_not_translated() {
     prj.languages.add_keep("Siemens");
     compress(&mut prj, &Opts::default());
     assert!(prj.languages.keeps("Siemens"));
+}
+
+fn within(filter: &str) -> Opts {
+    Opts { planning: true, within: Dt::filter(filter).unwrap(), ..Opts::default() }
+}
+
+/// Roadmap 3.23: a filter leaves everything outside it as it is, also what has no place in the structure.
+#[test]
+fn compress_within_a_structure_leaves_the_rest_as_it_is() {
+    let mut prj = cluttered();
+    for id in ["A1.OLD", "A10", "B1"] {
+        prj.structures.define(Aspect::Function, id, "");
+    }
+    let unknown = crate::model::properties::PropId(0xFFFF_0001);
+    let value = || Some(crate::model::prop_value::PropValue::Text("x".into()));
+    for (id, function) in [(11, "A1"), (12, "B1")] {
+        let mut page = Page::default();
+        page.id = id;
+        page.function = function.into();
+        page.symbols.push(crate::model::SymbolInst { id: id + 10, ..Default::default() });
+        prj.pages.push(page);
+        prj.property_rows.set(id, unknown, 0, value());
+        prj.property_rows.set(id + 10, unknown, 0, value());
+    }
+    for (tag, id) in [("=A1-K1", 31), ("=B1-K1", 32)] {
+        prj.devices.insert(tag.into(), Default::default());
+        prj.names.insert(tag.into(), id);
+        prj.property_rows.set(id, unknown, 0, value());
+    }
+    let before = prj.clone();
+    let done = compress(&mut prj, &within("=A1"));
+    assert_eq!((done.remove.structure.clone(), done.unknown), (vec!["=A1.OLD".to_string()], 3), "page, symbol and device of =A1");
+    assert_eq!((done.remove.parts.len(), done.remove.translations.len(), done.remove.schemes.len()), (0, 0, 0));
+    let of = |prj: &Project, id: u64| prj.property_rows.unknown_of(|_| false, |o| o == id);
+    assert_eq!([0, 11, 21, 31, 12, 22, 32].map(|id| of(&prj, id)), [1, 0, 0, 0, 1, 1, 1]);
+    assert_eq!((&prj.pages, &prj.devices, &prj.parts, &prj.languages), (&before.pages, &before.devices, &before.parts, &before.languages));
+    // An identifier lies in one aspect alone: a filter of two takes none.
+    assert!(plan(&prj, &within("=B1+SPARE")).remove.structure.is_empty());
+    assert_eq!(plan(&prj, &within("+SP*")).remove.structure, ["+SPARE"]);
+}
+
+#[test]
+fn a_filter_that_is_no_structure_is_refused() {
+    assert!(Dt::filter("  ").unwrap().is_none());
+    assert_eq!(Dt::filter(" =A1 +CAB1 ").unwrap().unwrap().structure(), "=A1+CAB1");
+    assert_eq!(Dt::filter("+CAB1=A1").unwrap().unwrap().structure(), "=A1+CAB1");
+    for wrong in ["A1", "=", "=A1=B1", "CAB1+"] {
+        assert!(Dt::filter(wrong).is_err(), "{wrong}");
+    }
+}
+
+/// A project with the segments Plant/Area (=A1) and Plant/Idle, planned devices of every state and two devices.
+fn planned() -> Project {
+    use crate::model::preplanning::{PlannedDevice, PlanningKind, Segment};
+    use crate::planning::hash;
+    let mut prj = Project::default();
+    for (tag, id) in [("=A1-M1", 1), ("=A1-M2", 2)] {
+        prj.devices.insert(tag.into(), crate::model::DeviceData { description: "Pump".into(), ..Default::default() });
+        prj.names.insert(tag.into(), id);
+    }
+    let device = |id: u64, tag: &str, refined: u64, parent: u64| PlannedDevice {
+        id,
+        tag: tag.into(),
+        refined,
+        parent,
+        description: "Pump".into(),
+        hash: [("description".to_string(), hash("Pump")), ("part".to_string(), hash(""))].into(),
+        ..Default::default()
+    };
+    let segment = |id: u64, parent: u64, name: &str, function: &str| Segment { id, parent, name: name.into(), function: function.into(), ..Default::default() };
+    let mut area = segment(101, 100, "Area", "A1");
+    area.devices = vec![PlannedDevice { object: PlanningKind::Container, ..device(200, "-U1", 0, 0) }, device(201, "-M1", 1, 200), device(202, "-M2", 2, 0)];
+    prj.preplanning.segments = vec![segment(100, 0, "Plant", ""), area, segment(102, 100, "Idle", "B1")];
+    prj
+}
+
+#[test]
+fn compress_removes_completed_planning_data_when_asked() {
+    let mut prj = planned();
+    assert!(plan(&prj, &Opts::default()).remove.planning.is_empty(), "not by default");
+    let all = ["Plant/Area: =A1-U1", "Plant/Area: =A1-M1", "Plant/Area: =A1-M2", "Plant/Area"];
+    assert_eq!(plan(&prj, &within("")).remove.planning, all);
+    assert_eq!(plan(&prj, &within("=A1")).remove.planning, all);
+    assert!(plan(&prj, &within("=B1")).remove.planning.is_empty());
+    let (devices, names) = (prj.devices.clone(), prj.names.clone());
+    compress(&mut prj, &within("=A1"));
+    // An empty segment is planned as it is, and keeps the one above it.
+    assert_eq!(prj.preplanning.segments.iter().map(|s| s.name.as_str()).collect::<Vec<_>>(), ["Plant", "Idle"]);
+    assert_eq!((prj.devices, prj.names), (devices, names), "the devices stay");
+}
+
+#[test]
+fn compress_keeps_planning_data_that_is_still_open() {
+    let listed = |change: &dyn Fn(&mut Project)| {
+        let mut prj = planned();
+        change(&mut prj);
+        plan(&prj, &within("")).remove.planning
+    };
+    // Not refined, refined into a device that is gone, or changed since: it stays, with its container and segment.
+    let changes: [fn(&mut crate::model::preplanning::PlannedDevice); 3] = [|d| d.refined = 0, |d| d.refined = 9, |d| d.description = "Main pump".into()];
+    for change in changes {
+        assert_eq!(listed(&|prj| change(&mut prj.preplanning.segments[1].devices[1])), ["Plant/Area: =A1-M2"]);
+    }
+    // Two containers in each other hold nothing that was completed.
+    let circle = listed(&|prj| {
+        let devices = &mut prj.preplanning.segments[1].devices;
+        devices.truncate(1);
+        devices[0].parent = 203;
+        let other = crate::model::preplanning::PlannedDevice { id: 203, parent: 200, ..devices[0].clone() };
+        devices.push(other);
+    });
+    assert!(circle.is_empty(), "{circle:?}");
 }

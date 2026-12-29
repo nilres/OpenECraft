@@ -287,6 +287,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|prj| rename_scheme(prj, a)),
     },
     CtxSpec {
+        name: "delete_property_scheme",
+        help: tr_const!("Deletes a placement scheme from the project; symbols placed with it keep their texts"),
+        params: &[param("name", Kind::Str, tr_const!("Name or ID of the scheme"))],
+        run: |c, a| c.edit(|prj| delete_scheme(prj, a)),
+    },
+    CtxSpec {
         name: "apply_property_scheme",
         help: tr_const!("Places the properties of a scheme at symbols; without ids it is placed again at all symbols using it"),
         params: &[param("name", Kind::Str, tr_const!("Name of the scheme")), optional("ids", Kind::Ids, tr_const!("Symbol ids"))],
@@ -902,6 +908,16 @@ fn rename_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let used = prj.scheme_usage();
     let sc = props::scheme(prj, a.req("new_name").trim()).unwrap();
     Ok(scheme_json(prj, sc, used.get(&sc.name).copied().unwrap_or(0)))
+}
+
+fn delete_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let given = a.req("name").trim();
+    let name = props::scheme(prj, given).filter(|s| !s.builtin).map(|s| s.name.clone());
+    let name = name.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown scheme: {}", given)))?;
+    prj.refuse_shadowed(props::KIND, &name)?;
+    let symbols = prj.scheme_usage().get(&name).copied().unwrap_or(0);
+    props::remove_scheme(prj, &name);
+    Ok(json!({ "deleted": name, "symbols": symbols }))
 }
 
 fn names_of(text: &str) -> Vec<String> {

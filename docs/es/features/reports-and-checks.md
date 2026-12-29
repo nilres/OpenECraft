@@ -108,7 +108,11 @@ identificador completo, ubicación y dispositivo …), el árbol de un informe q
 (*Como árbol*) y la forma gráfica o la tabla; estos ajustes son propios de la página, también en las
 páginas de un bloque de informes. *Forma* va primero: con el gráfico solo se ofrecen las
 columnas que puede omitir (en el plano de bornes, el potencial, el texto de
-función y la ubicación), y las ocultas faltan también en el gráfico. Los textos demasiado largos para su columna se parten
+función y la ubicación), y las ocultas faltan también en el gráfico. Los aspectos elegidos valen para cada
+identificador de dispositivo en las columnas del informe y en el gráfico, también con un punto
+de conexión (`-X1:3` por `=A1+CAB1-X1:3`); los grupos, los filtros y los enlaces siguen el
+identificador completo, y los textos de función y los de las etiquetas quedan como están. Un
+informe sin identificadores de dispositivo rechaza `tag_parts`. Los textos demasiado largos para su columna se parten
 (hasta tres líneas). *Continuar en las
 páginas siguientes* (`continue_report_page`) añade tras la página páginas para las
 filas que no caben y las quita cuando hay menos filas (la página se convierte en un
@@ -193,6 +197,9 @@ atributos como los marcadores de posición dados para sus etiquetas
 no se trazan omitidas. Un rectángulo más bajo que el área del cajetín se coloca abajo a
 la derecha de ella; uno más alto necesita su altura como altura del cajetín del marco
 (`set_frame title_height=…`).
+**Cajetines en SVG:** *Exportar… › El cajetín seleccionado como dibujo SVG* escribe el cajetín mostrado para programas de dibujo, con sus imágenes en el archivo.
+*Importar…* lo vuelve a leer con sus condiciones y marcadores de posición (`{page.description}`) y toma lo cambiado o añadido allí;
+no tiene guías. `title_block_to_file` y `title_block_from_file` hacen lo mismo con los archivos `.svg`.
 **Cajetines como dibujos:** *Formularios y marcos › Cajetines › Exportar…* escribe el cajetín
 mostrado como dibujo DXF o DWG para cambiarlo en un programa CAD, e *Importar…* lo vuelve a leer,
 también con un cajetín propio colocado en él (`title_block_to_file` y `title_block_from_file` en la
@@ -353,6 +360,9 @@ cambia su texto* en los ajustes vuelve a estar abierto en cuanto dice otra cosa 
 renombrado, un valor cambiado), y su información emergente dice lo que decía. La pestaña filtra
 por nivel, página y texto y
 exporta los mensajes como CSV.
+El texto emergente de un mensaje dice qué significa y cómo corregirlo. Donde solo una corrección es la correcta, su menú
+la ofrece como corrección rápida, y *Corregir los … de este tipo* ejecuta las de todos los mensajes abiertos de ese tipo
+en el proyecto como un solo paso de deshacer; los demás mensajes dicen por qué no la tienen.
 Los ajustes se guardan con el proyecto; las comprobaciones desactivadas y los niveles
 cambiados se intercambian como archivo de **esquema de comprobación** (JSON) entre
 proyectos. Un esquema de comprobación es un elemento de biblioteca del proyecto: por

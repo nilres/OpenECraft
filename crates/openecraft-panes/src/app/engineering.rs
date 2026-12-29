@@ -1,6 +1,7 @@
 //! Engineering windows: macros, terminal strips, PLC overview and marking.
 
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu::{self, Offered};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::editor::{EguiDraw, Palette};
 use crate::session::Session;
@@ -9,7 +10,7 @@ use super::replace_symbol::Outside;
 use openecraft_api::Plugins;
 use openecraft_core::collab::{kept_boxes, ReadOnly};
 use crate::insert_center::{CatalogNode, Entry};
-use openecraft_core::macro_class::MacroClassExt;
+use openecraft_core::macro_class::{MacroClassExt, VARIANT};
 use openecraft_core::macros::{self, Macro, MacroKind, MacroLibrary};
 use openecraft_core::store::library_sync;
 use openecraft_core::properties::PropDef;
@@ -36,6 +37,8 @@ pub struct EngineeringUi {
     pub macro_sel: Option<String>,
     /// Placeholder values for the next insertion.
     pub macro_values: BTreeMap<String, String>,
+    /// The selected macro with those values.
+    pub macro_checked: super::macro_class_ui::Checked,
     /// Macro waiting for its name (save dialog) and the variant to save it as.
     pub saving: Option<Macro>,
     /// Macro to insert once the question about its missing property definitions is answered.
@@ -76,6 +79,8 @@ pub struct MacrosOut {
     pub action: Option<MacroAction>,
     /// The macro of the library to take a further representation type into, and the type.
     pub take: Option<(usize, &'static str)>,
+    /// Why changes of the parameters, combinations or bindings of the macro were refused.
+    pub refused: Vec<String>,
 }
 
 /// A category of the macro list and the levels below it.
@@ -97,7 +102,7 @@ fn macro_row(ui: &mut egui::Ui, lib: &MacroLibrary, selected: Option<&str>, name
     let Some(m) = lib.get(name) else { return };
     let icon = if m.kind == MacroKind::Page { "🗋" } else { "☐" };
     let sel = selected == Some(name);
-    if ui.selectable_label(sel, format!("{icon} {}", m.name)).on_hover_text(&m.description).clicked() {
+    if ui.selectable_label(sel, format!("{icon} {}", m.name)).on_hover_text(&m.description).opens("macros", name, sel).clicked() {
         *pick = Some(m.name.clone());
     }
 }
@@ -112,6 +117,8 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
     let (mut delete, mut delete_variant) = (None, None);
     // The library changes without the project: the answers are those of one time over a button.
     let (mut answers, mut asked) = (std::mem::take(&mut st.boxes_kept), false);
+    // The macro clicked in the list and the changes of the one shown.
+    let (mut pick, mut changes) = (None, None);
     let can_save_selection = selection && session.prj.pages[session.page].kind == PageKind::Schematic;
     ui.scope(|ui| {
         toolbar(ui, |ui| {
@@ -148,16 +155,18 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                         None => button,
                     }
                 };
-                let outdated = boxes.iter().filter(|b| b.3 == macro_boxes::State::Outdated).count();
                 ui.menu_button(tr_fmt!("Macro boxes ({})", boxes.len()), |ui| {
-                    let update = ui.add_enabled(outdated > 0, egui::Button::new(tr_fmt!("Update {} changed macros", outdated))).on_hover_text(tr("Replaces the content of the macro boxes whose macro changed in the library"));
+                    // Also those that are current while the project has another macro of the name; looked up only while the list is open.
+                    let offered: std::collections::BTreeSet<u64> =
+                        macro_boxes::all(&session.prj).into_iter().filter(|(_, b)| macro_boxes::to_update(&session.prj, lib, b)).map(|(_, b)| b.id).collect();
+                    let update = ui.add_enabled(!offered.is_empty(), egui::Button::new(tr_fmt!("Update {} changed macros", offered.len()))).on_hover_text(tr("Replaces the content of the macro boxes whose macro changed in the library"));
                     if told(update, lib, None).clicked() {
                         out.action = Some(MacroAction::UpdateBoxes(None));
                         ui.close();
                     }
                     ui.separator();
                     if boxes.is_empty() {
-                        ui.weak(tr("Window macros inserted from now on are recorded as macro boxes."));
+                        ui.weak(tr("Macros inserted from now on are recorded as macro boxes."));
                     }
                     egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
                         for (pi, id, name, st) in &boxes {
@@ -173,15 +182,17 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                                 }
                                 ui.label(tr_fmt!("Page {}: {}", page, name));
                                 let label = ui.colored_label(color, state);
-                                let kept = macros::kept(&session.prj, name).zip(lib.get(name)).filter(|(kept, m)| *st == macro_boxes::State::Outdated && kept != m);
-                                if let Some((kept, m)) = kept {
+                                // What the box was placed from, looked up only while the text is shown.
+                                let b = session.prj.pages[*pi].macro_boxes.iter().find(|b| b.id == *id).filter(|_| *st == macro_boxes::State::Outdated && label.hovered());
+                                let had = b.and_then(|b| macro_boxes::origin(&session.prj, b)).zip(macros::find(&session.prj, lib, name)).filter(|(had, m)| had != m);
+                                if let Some((had, m)) = had {
                                     label.on_hover_ui(|ui| {
                                         // A tooltip does not scroll.
-                                        let fields = library_sync::macro_diff(kept, m);
+                                        let fields = library_sync::macro_diff(had, m);
                                         super::library_sync_ui::diff_grid(ui, &fields[..fields.len().min(20)], [tr("Project"), tr("Source")]);
                                     });
                                 }
-                                let update = (*st == macro_boxes::State::Outdated).then(|| icons::button(ui, Icon::Download, tr("Update every placement of this macro")));
+                                let update = offered.contains(id).then(|| icons::button(ui, Icon::Download, tr("Update every placement of this macro")));
                                 if update.is_some_and(|b| told(b, lib, Some(name)).clicked()) {
                                     out.action = Some(MacroAction::UpdateBoxes(Some(name.clone())));
                                 }
@@ -203,9 +214,8 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                 egui::ScrollArea::vertical().id_salt("macrolist").auto_shrink([false, false]).show(ui, |ui| {
                     // The tree of the Insert center: category levels split at " / ", the same search.
                     let search = crate::insert_center::InsertCenter { query: st.macro_filter.clone(), ..Default::default() };
-                    let tree = st.macro_tree.macros(lib, &search);
+                    let tree = st.macro_tree.macros(&lib.macros.iter().collect::<Vec<_>>(), &search);
                     let searching = !search.query.trim().is_empty();
-                    let mut pick = None;
                     for node in &tree.children {
                         macro_node(ui, lib, st.macro_sel.as_deref(), node, searching, &mut pick);
                     }
@@ -219,11 +229,6 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     }
                     if lib.macros.is_empty() {
                         ui.weak(tr("No macros yet. Select items in a schematic and save them as a macro."));
-                    }
-                    if let Some(name) = pick {
-                        st.macro_sel = Some(name);
-                        st.macro_values.clear();
-                        st.macro_variant.clear();
                     }
                 });
             });
@@ -241,12 +246,18 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
             if m.with_variant(variant).is_none() {
                 variant.clear();
             }
-            let shown = m.drawn(variant).unwrap_or_else(|| m.clone());
+            let checked = &mut st.macro_checked;
+            checked.update(&session.prj, session.prj.generation(), m, variant, values);
+            // Of a macro with parameters the drawing its values choose.
+            let placed = checked.placed.as_ref().and_then(|p| p.as_ref().ok());
+            let shown = m.drawn(placed.map_or(variant.as_str(), |p| &p.variant)).unwrap_or_else(|| m.clone());
             egui::ScrollArea::vertical().id_salt("macrodetail").auto_shrink([false, false]).show(ui, |ui| {
                 card(ui, |ui| {
                     ui.horizontal_wrapped(|ui| {
                         ui.heading(&m.name);
-                        ui.weak(if m.kind == MacroKind::Page { "page macro" } else { "window macro" });
+                        if m.kind == MacroKind::Page {
+                            ui.weak(tr("Whole page"));
+                        }
                     });
                     egui::Grid::new("macroprops").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                         ui.label(tr("Category"));
@@ -268,6 +279,9 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                             for n in &names {
                                 if ui.selectable_label(shown.main_variant() == n, n).clicked() {
                                     *variant = n.clone();
+                                    if m.is_class() {
+                                        values.remove(VARIANT);
+                                    }
                                 }
                             }
                         });
@@ -279,13 +293,21 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                             ui.weak(tr("Save a selection under this name with another variant to add one."));
                         }
                     });
+                    if let Some(standard) = session.prj.shadowed(macros::LIBRARY_KIND, &m.name) {
+                        ui.label(tr_fmt!("The standard {} has a macro of this name: that one is inserted.", standard));
+                    }
                     ui.weak(shown.summary());
                     out.take = representations::card(ui, m, source).map(|key| (i, key));
                 });
                 ui.add_space(6.0);
                 card(ui, |ui| {
-                    clip_preview(ui, &session.prj, &shown.clip, vec2(ui.available_width().clamp(180.0, 420.0), 200.0));
+                    clip_preview(ui, &session.prj, placed.map_or(&shown.clip, |p| &p.clip), vec2(ui.available_width().clamp(180.0, 420.0), 200.0));
+                    if let Some(Err(refused)) = &checked.placed {
+                        ui.colored_label(crate::style::warning(), refused);
+                    }
                 });
+                ui.add_space(6.0);
+                changes = Some((i, super::macro_class_ui::class_cards(ui, &session.prj, m, &checked.problems)));
                 let names_of_values = shown.value_names();
                 let label = |name: &String| if m.parameters.iter().any(|p| p.name == *name) { name.clone() } else { format!("{{{name}}}") };
                 let labels: Vec<(&String, String)> = names_of_values.iter().map(|n| (n, label(n))).collect();
@@ -303,6 +325,7 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                                 ui.label("");
                                 ui.end_row();
                                 for (vi, vs) in m.value_sets.iter_mut().enumerate() {
+                                    let menu = row_menu::begin(ui, ("value set", &m.name, row_menu::content(vs)));
                                     ui.add_sized([110.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(&mut vs.name));
                                     for (ph, _) in &labels {
                                         ui.add_sized([100.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(vs.values.entry(ph.to_string()).or_default()));
@@ -311,6 +334,7 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                                         remove = Some(vi);
                                     }
                                     ui.end_row();
+                                    menu.end(ui);
                                 }
                             });
                         });
@@ -337,25 +361,38 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                         egui::Grid::new("insertvalues").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                             for (ph, label) in &labels {
                                 ui.label(label);
-                                ui.text_edit_singleline(values.entry(ph.to_string()).or_default());
+                                // What follows from the other values is shown until one is typed.
+                                let follows = checked.values.get(*ph).map_or("", String::as_str);
+                                ui.add(egui::TextEdit::singleline(values.entry(ph.to_string()).or_default()).hint_text(follows));
                                 ui.end_row();
                             }
                         });
                     });
                 }
                 ui.add_space(6.0);
+                let menu = row_menu::actions(ui, "macros");
                 ui.horizontal_wrapped(|ui| {
                     let label = if m.kind == MacroKind::Page { tr("➕ Insert as new page") } else { tr("➕ Insert (click into the page)") };
-                    if ui.button(label).clicked() {
+                    if ui.button(label).offered(label).clicked() {
                         out.action = Some(MacroAction::Insert(i));
                     }
                     if icons::text_button(ui, Icon::Delete, tr("Delete macro")).clicked() {
                         delete = Some(i);
                     }
                 });
+                menu.end_actions(ui.ctx());
             });
         });
     });
+    // Before the click that left the field: it may insert the macro or show another one.
+    if let Some((i, changes)) = changes {
+        out.refused.extend(changes.into_iter().filter_map(|c| super::macro_class_ui::apply(&mut lib.macros[i], &mut st.macro_values, &mut st.macro_variant, c).err()));
+    }
+    if let Some(name) = pick {
+        st.macro_sel = Some(name);
+        st.macro_values.clear();
+        st.macro_variant.clear();
+    }
     if let (Some(name), Some(m)) = (delete_variant, st.macro_sel.as_ref().and_then(|n| lib.macros.iter_mut().find(|m| &m.name == n))) {
         m.remove_variant(&name);
         st.macro_variant.clear();
@@ -855,16 +892,17 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                         ui.end_row();
                         continue;
                     };
+                    let menu = row_menu::begin(ui, ("terminal", t.id));
                     let mut moved = None;
                     ui.horizontal(|ui| {
                         if let Some(why) = shut.moves.get(i).and_then(Option::as_ref) {
                             ui.label(RichText::new("🔒").color(crate::style::lock())).on_hover_text(why);
                             return;
                         }
-                        if ui.add_enabled_ui(commands && i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.on_disabled_hover_text(&off).clicked() {
+                        if ui.add_enabled_ui(commands && i > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.refused(&off).clicked() {
                             moved = Some(true);
                         }
-                        if ui.add_enabled_ui(commands && i + 1 < placed, |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.on_disabled_hover_text(&off).clicked() {
+                        if ui.add_enabled_ui(commands && i + 1 < placed, |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.refused(&off).clicked() {
                             moved = Some(false);
                         }
                     });
@@ -902,10 +940,11 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                     ui.label(&r.internal);
                     ui.label(&r.potential);
                     ui.label(&r.function_text);
-                    if ui.link(&r.location).clicked() {
+                    if ui.link(&r.location).offered(tr("Show")).clicked() {
                         out.jump = Some((t.page, t.id));
                     }
                     ui.end_row();
+                    menu.end(ui);
                 }
             });
         });
@@ -1033,6 +1072,7 @@ pub fn plc_overview_pane(session: &mut Session, plugins: &Plugins, st: &mut Engi
                 // its new address sorts it elsewhere.
                 let shown = session.probe.shown(&session.prj, &session.analysis, session.page, &[], &points);
                 for p in &points {
+                    let menu = row_menu::begin(ui, (p.id, p.channel_index));
                     let key = (p.id, p.channel_index);
                     let probed = shown.plc.contains(&(p.page, p.id, p.channel_index));
                     if ui.selectable_label(probed, &p.card).clicked() {
@@ -1065,10 +1105,11 @@ pub fn plc_overview_pane(session: &mut Session, plugins: &Plugins, st: &mut Engi
                         edits.push((p.clone(), addr, symbolic, text));
                     }
                     ui.label(&p.connected);
-                    if ui.link(&p.location).clicked() {
+                    if ui.link(&p.location).offered(tr("Show")).clicked() {
                         out.jump = Some((p.page, p.id));
                     }
                     ui.end_row();
+                    menu.end(ui);
                 }
             });
             if points.is_empty() {

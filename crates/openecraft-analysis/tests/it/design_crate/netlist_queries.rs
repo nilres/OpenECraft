@@ -5,12 +5,13 @@ use openecraft_core::geom::P;
 use openecraft_core::model::{Page, PageKind, Project, SymbolInst};
 use openecraft_core::symbols::Func;
 use std::collections::HashSet;
+use std::sync::Arc;
 // uses of the module
 use openecraft_core::changes::ChangeSet;
 use openecraft_core::geom::p;
 
 /// What the queries give for `prj`.
-fn queried(q: &mut NetQueries, prj: &Project) -> (Netlist, Netlist, Vec<Connection>) {
+fn queried(q: &mut NetQueries, prj: &Project) -> (Arc<Netlist>, Arc<Netlist>, Vec<Connection>) {
     q.sync(prj);
     let (nl, open) = q.netlists(prj);
     let conns = Vec::clone(&q.connections(prj, &nl, &open));
@@ -26,8 +27,8 @@ fn legacy(prj: &Project) -> (Netlist, Netlist, Vec<Connection>) {
 
 fn assert_same(prj: &Project, q: &mut NetQueries, what: &str) {
     let (a, b) = (queried(q, prj), legacy(prj));
-    assert!(a.0 == b.0, "{what}: bridged netlist");
-    assert!(a.1 == b.1, "{what}: open netlist");
+    assert!(*a.0 == b.0, "{what}: bridged netlist");
+    assert!(*a.1 == b.1, "{what}: open netlist");
     assert!(a.2 == b.2, "{what}: connections");
 }
 
@@ -198,7 +199,7 @@ fn a_changed_symbol_of_a_standard_scans_every_page_again() {
     assert_same(&prj, &mut q, "and back");
     prj.standards.order.clear();
     assert_same(&prj, &mut q, "taken off the list");
-    assert!(queried(&mut q, &prj).0 == shipped.0);
+    assert!(*queried(&mut q, &prj).0 == shipped.0);
 }
 
 #[test]
@@ -530,7 +531,7 @@ fn apply_same(prj: &mut Project, q: &mut NetQueries, ops: Vec<openecraft_core::e
     let (nl, open) = q.netlists(prj);
     let conns = Vec::clone(&q.connections(prj, &nl, &open));
     let b = legacy(prj);
-    assert!(nl == b.0 && open == b.1, "{what}: netlists");
+    assert!(*nl == b.0 && *open == b.1, "{what}: netlists");
     assert!(conns == b.2, "{what}: connections");
 }
 
@@ -792,6 +793,29 @@ fn a_symbol_off_its_wires_computes_the_connections_of_its_nets_again() {
         assert_eq!(q.entries(), fresh_entries(&prj), "{what}");
     }
     assert!(owners.len() < 5 && legacy(&prj) == before);
+}
+
+/// Another tag of a symbol changes its page only: what the connections read of the nets is taken again for the pages owning
+/// a net on it, not for every page.
+#[test]
+fn a_retagged_symbol_reads_the_nets_of_the_owners_on_its_page_again_only() {
+    let mut prj = openecraft_core::sample::bench_project(40, 3);
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let at = 21;
+    let si = prj.pages[at].symbols.iter().position(|s| s.tag.starts_with("-P")).unwrap();
+    let owners = owners_where(&prj, |n| n.pins.iter().any(|p| p.page == at) || n.wires.iter().any(|w| w.0 == at));
+    assert!(owners.contains(&at) && owners.len() < 5, "{owners:?}");
+    let names = ["page_nets", "page_paths", "page_joints", "page_cables", "page_conns"];
+    let ran = names.map(|n| q.recomputed(n));
+    prj.pages[at].symbols[si].set_tag("-P987".to_string());
+    assert_same(&prj, &mut q, "retagged");
+    for (name, ran) in names.into_iter().zip(ran) {
+        let again = q.recomputed(name) - ran;
+        assert!(again <= owners.len(), "{name}: {again} pages, the nets are on {owners:?}");
+    }
+    assert!(q.recomputed("page_nets") > ran[0], "the owners are read again");
+    assert_eq!(q.entries(), fresh_entries(&prj));
 }
 
 #[test]
@@ -1111,7 +1135,7 @@ fn becomes_same(prj: &mut Project, after: Project, q: &mut NetQueries, what: &st
     let (nl, open) = q.netlists(prj);
     let conns = Vec::clone(&q.connections(prj, &nl, &open));
     let b = legacy(prj);
-    assert!(nl == b.0 && open == b.1, "{what}: netlists");
+    assert!(*nl == b.0 && *open == b.1, "{what}: netlists");
     assert!(conns == b.2, "{what}: connections");
 }
 

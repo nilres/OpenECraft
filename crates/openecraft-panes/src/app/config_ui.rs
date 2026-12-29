@@ -6,9 +6,10 @@ use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::config::{self, ConfigOption, Configuration, Generated, Rule};
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
-use openecraft_core::macros::{MacroKind, MacroLibrary};
+use openecraft_core::macros::{available, MacroKind, MacroLibrary};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu;
 use egui::RichText;
 use serde_json::json;
 
@@ -93,8 +94,8 @@ pub struct ConfigOut {
 pub fn config_pane(session: &mut Session, plugins: &Plugins, lib: &MacroLibrary, ui: &mut egui::Ui) -> ConfigOut {
     let mut out = ConfigOut::default();
     let page_macros: Vec<(String, Vec<String>)> =
-        lib.macros.iter().filter(|m| m.kind == MacroKind::Page).map(|m| (m.name.clone(), m.variant_names())).collect();
-    let problems = config::problems(&session.prj.configuration, lib);
+        available(&session.prj, lib).into_iter().filter(|m| m.kind == MacroKind::Page).map(|m| (m.name.clone(), m.variant_names())).collect();
+    let problems = config::problems(&session.prj, lib);
     let generated = session.prj.pages.iter().filter(|p| p.generated).count();
     let mut generate = false;
     let mut steps = Vec::new();
@@ -108,7 +109,7 @@ pub fn config_pane(session: &mut Session, plugins: &Plugins, lib: &MacroLibrary,
             ui.label(tr_fmt!("The plugin {} is switched off", tr("Configurator")));
         }
         egui::ScrollArea::vertical().id_salt("config_pane").auto_shrink([false, false]).show(ui, |ui| {
-            ui.weak(tr("Rules insert page macros when their condition holds. Generating replaces the pages generated before; option values fill {OPTION} placeholders."));
+            ui.weak(tr("Rules insert macros when their condition holds. Generating replaces the generated pages whose rule gives something else now; option values fill {OPTION} placeholders."));
             ui.add_space(4.0);
             openecraft_ui::ui_kit::card(ui, |ui| {
                 openecraft_ui::ui_kit::card_header_with(ui, tr("Options"), |ui| {
@@ -123,6 +124,7 @@ pub fn config_pane(session: &mut Session, plugins: &Plugins, lib: &MacroLibrary,
                         }
                         ui.end_row();
                         for (i, o) in cfg.options.iter_mut().enumerate() {
+                            let menu = row_menu::begin(ui, ("option", row_menu::content(o)));
                             ui.add(openecraft_ui::ui_kit::text_field(ui, &mut o.name, 110.0));
                             let mut choices = o.choices.join(", ");
                             if ui.add(openecraft_ui::ui_kit::text_field(ui, &mut choices, 220.0)).changed() {
@@ -141,6 +143,7 @@ pub fn config_pane(session: &mut Session, plugins: &Plugins, lib: &MacroLibrary,
                                 steps.push(Step::RemoveOption(i, shown.options[i].name.clone()));
                             }
                             ui.end_row();
+                            menu.end(ui);
                         }
                     });
                 });
@@ -153,15 +156,16 @@ pub fn config_pane(session: &mut Session, plugins: &Plugins, lib: &MacroLibrary,
                     }
                 });
                 if page_macros.is_empty() {
-                    ui.weak(tr("The macro library has no page macros (Macros › Save page as macro…)."));
+                    ui.weak(tr("The macro library has no macro of a whole page (Macros › Save page as macro…)."));
                 }
                 egui::ScrollArea::horizontal().id_salt("cfgrules_scroll").auto_shrink([false, true]).show(ui, |ui| {
                     egui::Grid::new("cfgrules").striped(true).num_columns(6).spacing([10.0, 4.0]).show(ui, |ui| {
-                        for h in ["", tr("Page macro"), tr("Variant"), tr("Values (KEY=value; …)"), tr("Condition (OPTION=value & …)"), ""] {
+                        for h in ["", tr("Macro"), tr("Variant"), tr("Values (KEY=value; …)"), tr("Condition (OPTION=value & …)"), ""] {
                             ui.label(RichText::new(h).strong());
                         }
                         ui.end_row();
                         for (i, r) in cfg.rules.iter_mut().enumerate() {
+                            let menu = row_menu::begin(ui, ("rule", row_menu::content(r)));
                             ui.label(format!("{}", i + 1));
                             egui::ComboBox::from_id_salt(("cfgmacro", i)).selected_text(r.macro_name.clone()).width(150.0).show_ui(ui, |ui| {
                                 for (name, _) in &page_macros {
@@ -181,6 +185,7 @@ pub fn config_pane(session: &mut Session, plugins: &Plugins, lib: &MacroLibrary,
                                 steps.push(Step::RemoveRule(i, shown.rules[i].clone()));
                             }
                             ui.end_row();
+                            menu.end(ui);
                         }
                     });
                 });
@@ -192,7 +197,7 @@ pub fn config_pane(session: &mut Session, plugins: &Plugins, lib: &MacroLibrary,
                 }
                 ui.horizontal_wrapped(|ui| {
                     generate = ui.add_enabled_ui(problems.is_empty() && !cfg.rules.is_empty(), |ui| icons::text_button(ui, Icon::Settings, tr("Generate pages"))).inner.clicked();
-                    ui.weak(tr_fmt!("{} generated pages in the project (changes on them are replaced)", generated));
+                    ui.weak(tr_fmt!("{} generated pages in the project (one whose rule gives something else now is replaced, with the changes on it)", generated));
                 });
             });
         });

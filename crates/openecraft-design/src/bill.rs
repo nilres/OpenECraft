@@ -55,27 +55,27 @@ pub fn bill_of_parts(prj: &Project, idx: &Index, scope: Scope) -> Vec<BillRow> {
         })
         .filter(|(tag, part)| !tag.is_empty() && !part.is_empty())
         .collect();
-    let mut tags = idx.sorted_tags();
+    let mut tags: Vec<&String> = idx.devices.keys().collect();
     tags.extend(prj.devices.iter().filter(|(tag, d)| !idx.devices.contains_key(*tag) && parts::is_material_device(prj, tag, d)).map(|(tag, _)| tag));
     tags.extend(panel::material_tags(prj));
     // A defined plug without a placed pin.
     tags.extend(prj.plugs.iter().filter(|(_, d)| d.definition.is_some()).filter_map(|(t, _)| prj.devices.get_key_value(t)).map(|(t, _)| t));
     tags.sort();
     tags.dedup();
-    tags.sort_by(|a, b| natural_cmp(a, b));
     if let Scope::Devices(only) = scope {
         tags.retain(|t| only.contains(t));
     }
+    tags.retain(|tag| prj.devices.get(*tag).is_some_and(|d| !d.parts.is_empty()) && !parts::excluded_from_bom(prj, tag));
+    // Only what is listed is put in the order of the tags.
+    tags.sort_by(|a, b| natural_cmp(a, b));
     let empty = DeviceEntry::default();
+    let strip_set: BTreeSet<&str> = tags.iter().filter(|tag| is_strip(prj, idx.devices.get(**tag).unwrap_or(&empty))).map(|tag| tag.as_str()).collect();
+    // Their terminals are read from the pages once, not for every strip.
+    let _kept = (!strip_set.is_empty()).then(|| strips::keep_strips(prj, &strip_set));
     let mut out = Vec::new();
     for tag in tags {
-        let Some(data) = prj.devices.get(tag) else { continue };
-        if data.parts.is_empty() || parts::excluded_from_bom(prj, tag) {
-            continue;
-        }
-        let dev = idx.devices.get(tag).unwrap_or(&empty);
         let device = prj.devices.id_of(tag).unwrap_or(0);
-        for (row, part, quantity) in strips::device_part_rows(prj, tag, is_strip(prj, dev), &|n| physical.contains(&(tag.as_str(), n))) {
+        for (row, part, quantity) in strips::device_part_rows(prj, tag, strip_set.contains(tag.as_str()), &|n| physical.contains(&(tag.as_str(), n))) {
             let components = parts::assembly_rows(prj, &part, quantity);
             out.push(BillRow { device, tag: tag.clone(), row, part, quantity, within: Vec::new() });
             out.extend(components.into_iter().map(|(within, part, quantity)| BillRow { device, tag: tag.clone(), row, part, quantity, within }));

@@ -729,6 +729,26 @@ fn a_route_that_follows_from_a_place_on_keeps_its_points_before_it() {
     assert!(joints(&all).iter().all(Value::is_null) && all["follows"] == json!(l));
 }
 
+/// The slot by the device at each end is its own way into the cable duct, wherever the other route is taken.
+#[test]
+fn a_route_that_follows_between_two_places_keeps_the_slots_at_its_ends() {
+    let mut s = demo();
+    let slot = |s: &Session, y: f32, x: i32| {
+        let duct = s.project().unwrap().layout.enclosures[0].items.iter().find(|i| i.kind == openecraft_core::panel::ItemKind::Duct && i.y == y).unwrap().id;
+        json!({ "duct": duct, "side": 2, "x": x, "slant": true })
+    };
+    let (top, middle) = (slot(&s, 0.0, 86), slot(&s, 250.0, 144));
+    let key = "-Q1:1|-F1:1";
+    for (from, to) in [([39, 20], [20, 435]), ([20, 218], [64, 500])] {
+        let own = run(&mut s, "lay_route", json!({ "key": key, "points": [top, middle], "auto_end": true })).unwrap()["control_points"].clone();
+        let at = |p: [i32; 2]| json!({ "face": "plate", "x": p[0], "y": p[1] });
+        let out = run(&mut s, "follow_route", json!({ "key": key, "leader": "-X1:PE|-T1:PE", "from": at(from), "to": at(to) })).unwrap();
+        let points = out["control_points"].as_array().unwrap();
+        assert_eq!(points.iter().map(|p| p["follows"].clone()).collect::<Vec<_>>(), [Value::Null, json!("from"), json!("to"), Value::Null], "{out}");
+        assert_eq!((&points[0], &points[3]), (&own[0], &own[1]));
+    }
+}
+
 #[test]
 fn the_cores_of_a_stripped_cable_take_no_long_way_round() {
     for z in [30, 75] {

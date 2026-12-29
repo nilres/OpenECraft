@@ -94,6 +94,7 @@ Accuracy	Noggrannhet
 Accuracy class	Noggrannhetsklass
 Activate option {} first: it hides content of these pages	Aktivera alternativet {} först: det döljer innehåll på de här sidorna
 Activate option {} in the target project first	Aktivera alternativet {} i målprojektet först
+Active channel of a safety pair	Aktiv kanal i ett säkerhetspar
 Active representation types	Aktiva representationstyper
 Actuated by	Manövreras av
 Actuation	Manövrering
@@ -729,6 +730,7 @@ Field segment {} is filled to {} % (allowed {} %)	Kabelvägsavsnitt {} är fyllt
 Field segment {} refers to the missing node {}	Kabelvägsavsnitt {} hänvisar till den saknade noden {}
 Fieldbus	Fältbuss
 File name written into the file header	Filnamn som skrivs i filhuvudet
+Files of a confirmed save were changed by another program before they took their place: its version is kept, the one of the save is not in the files: {}	Filer i en bekräftad lagring ändrades av ett annat program innan de kom på plats: dess version behålls, lagringens version finns inte i filerna: {}
 Fill level (%)	Fyllnadsgrad (%)
 Filled area	Fylld yta
 Filter fan with outlet filter	Filterfläkt med utloppsfilter
@@ -1141,7 +1143,10 @@ MTTFd	MTTFd
 Machine (example identifiers)	Maskin (exempelbeteckningar)
 Machine frame	Maskinstativ
 Machine number	Maskinnummer
+Macro {} comes from standard {}, further down the list than {}	Makrot {} kommer från standarden {}, längre ner i listan än {}
 Macro {} has no variant {}	Makro {} har ingen variant {}
+Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektet har inte längre det makro som den här rutan placerades från. Uppdatera rutan först
+Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektet har inte längre det makro som den här rutan placerades från. En uppdatering av rutan ritar i stället det i standarden {}
 Magnetic sensor	Magnetisk givare
 Magnetic trip current	Magnetisk utlösningsström
 Main bonding	Skyddspotentialutjämning
@@ -1451,7 +1456,6 @@ Only revisions that are not released can be submitted	Endast revisioner som inte
 Only symbols of the symbol library can be scaled	Endast symboler i symbolbiblioteket kan skalas
 Only {}	Endast {}
 Only {} of {} items were sent: {} cannot be written ({})	Endast {} av {} objekt skickades: det går inte att skriva {} ({})
-Open	Öppen
 Open area	Öppen yta
 Open connection point {} ({})	Öppen anslutningspunkt {} ({})
 Open connection points of terminals on a jumper	Öppna anslutningspunkter på plintar med bygel
@@ -1926,6 +1930,7 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Rum och armaturer för DIALux och Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Rum och armaturer för DIALux och Relux (STF)
 Rooms without a level	Rum utan nivå
+Rotation	Vridning
 Round punch	Rund stans
 Route {}	Dragning {}
 Route {} has no control point {}	Dragningen {} har ingen stödpunkt {}
@@ -1941,9 +1946,9 @@ Rule checks	Regelkontroller
 Rule set verification	Kontroll mot regelverk
 Rule sets	Regeluppsättningar
 Rule {}: no macro {}	Regel {}: inget makro {}
+Rule {}: the macro {} does not hold a whole page	Regel {}: makro {} innehåller inte en hel sida
 Rule {}: {}	Regel {}: {}
 Rule {}: {} has no variant {}	Regel {}: {} har ingen variant {}
-Rule {}: {} is no page macro	Regel {}: {} är inget sidmakro
 Run-up time	Uppstartstid
 SELV, PELV, Electrical separation or none	SELV, PELV, Elektrisk separation eller ingen
 SVG image (one page)	SVG-bild (en sida)
@@ -1952,6 +1957,8 @@ Safe torque off (STO)	Säker momentfrånkoppling (STO)
 Safety	Säkerhet
 Safety and security	Säkerhet och skydd
 Safety category	Säkerhetskategori
+Safety channel pair {} of card {} has no active point	Säkerhetskanalparet {} på kort {} har ingen aktiv punkt
+Safety channel pair {} of card {} has {} active points	Säkerhetskanalparet {} på kort {} har {} aktiva punkter
 Safety function {} has no subsystems	Säkerhetsfunktion {} har inga delsystem
 Safety function {} reaches PL {}, PL {} is required	Säkerhetsfunktion {} når PL {}, PL {} krävs
 Safety function {}: {}	Säkerhetsfunktion {}: {}
@@ -2054,6 +2061,7 @@ Signal name	Signalnamn
 Signed by	Signerad av
 Signed on	Signerad den
 Silencer	Ljuddämpare
+Simulation {}, step {}: stopped within {}, the circuit and the program of the PLC have too much to compute; the steps after it are not played	Simulering {}, steg {}: stannade i {}, kretsen och PLC-programmet har för mycket att beräkna; stegen efter spelas inte upp
 Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simulering {}, steg {}: strömmen för {} är {} A, förväntades vara mindre än {} A
 Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simulering {}, steg {}: strömmen för {} är {} A, förväntades vara mer än {} A
 Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simulering {}, steg {}: effekten för {} är {} W, förväntades vara mindre än {} W
@@ -2064,6 +2072,7 @@ Simulation {}, step {}: {} cannot be operated by hand	Simulering {}, steg {}: {}
 Simulation {}, step {}: {} does not turn forward	Simulering {}, steg {}: {} roterar inte framåt
 Simulation {}, step {}: {} does not turn in reverse	Simulering {}, steg {}: {} roterar inte bakåt
 Simulation {}, step {}: {} does not work, expected to work	Simulering {}, steg {}: {} är inte i drift men förväntades vara det
+Simulation {}, step {}: {} goes beyond the {} s a scenario may take; the steps from here on are not played	Simulering {}, steg {}: {} går utöver de {} s som ett scenario får ta; stegen härifrån spelas inte upp
 Simulation {}, step {}: {} is not a device of the circuit	Simulering {}, steg {}: {} är ingen apparat i kretsen
 Simulation {}, step {}: {} is off, expected on	Simulering {}, steg {}: {} är av, förväntades vara på
 Simulation {}, step {}: {} is on, expected off	Simulering {}, steg {}: {} är på, förväntades vara av
@@ -2350,6 +2359,8 @@ The lock {} was left by a program that stopped and was taken over	Låset {} läm
 The loop does not end within a cycle	Slingan avslutas inte inom en cykel
 The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hänga 0 till {} mm under taket
 The macro box has no items left	Makrorutan har inga objekt kvar
+The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makrot {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
+The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Artikelns makro {} har samma namn som ett annat i standarden {}: en uppdatering av makrorutorna skulle ersätta dess ritning
 The maintenance factor is above 0 and at most 1	Underhållsfaktorn är över 0 och högst 1
 The matching key {} cannot be computed for {}: {}	Matchningsnyckeln {} kan inte beräknas för {}: {}
 The median illuminance outside is 0 or above	Medianen av belysningsstyrkan utomhus är 0 eller högre
@@ -2361,6 +2372,7 @@ The missing history of {} library items was added to the master library	Den sakn
 The netlist has no component {} with connected pins	Nätlistan har ingen komponent {} med anslutna stift
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Nätlistan har inga kontaktdon (referenser J, P, X, CN, TB): ange de komponenter vars stift är kretskortets anslutningar
 The next free id is already in use	Nästa lediga ID används redan
+The number of the simulation step is too large: {}	Talet i simuleringssteget är för stort: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Numreringsschemat som valts för revisionsindexet finns inte längre i någon standard i projektet och gäller inte: välj ett annat eller återställ dess fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Numreringsschemat för typen {} kommer från standarden {}, längre ner i listan än {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Numreringsschemat för typen {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
@@ -2424,6 +2436,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	Skalan måste vara större än 0
 The scheme needs a name	Schemat behöver ett namn
 The separator of join stays its first argument	Avgränsaren för join förblir dess första argument
+The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stannade vid {} s i steget {}: kretsen och PLC-programmet har för mycket att beräkna. Vänta kortare tid eller ge PLC:n en längre cykel
 The slanted walls of {} rooms: they got corners at right angles	De sneda väggarna i {} rum: de har fått räta hörn
 The subproject needs a name	Delprojektet behöver ett namn
 The symbol has no connection points.	Symbolen har inga anslutningspunkter.
@@ -2670,6 +2683,7 @@ Wiring machine job list (CSV)	Orderlista för kabelbearbetningsmaskin (CSV)
 Wiring marks	Inkopplingsmarkeringar
 Wiring problem {} – {}: {}	Inkopplingsproblem {} – {}: {}
 With the reference drawings themselves (with reference)	Med själva referensritningarna (med referens)
+With the step {} the simulated time is longer than the {} s one call or scenario may take	Med steget {} blir den simulerade tiden längre än de {} s som ett anrop eller scenario får ta
 Within a suite, free-standing	Inom en skåprad, fristående
 Within a suite, wall mounted	Inom en skåprad, väggmonterad
 Within a suite, wall mounted, roof covered	Inom en skåprad, väggmonterad, täckt tak
@@ -2811,7 +2825,6 @@ yellow	gul
 {} and {} are not selective	{} och {} är inte selektiva
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} och {} har båda resultat i besiktnings- och provningsprotokollet; ta först bort resultaten för den ena
 {} and {} join more than one connection	{} och {} förenar mer än en förbindelse
-{} busbar systems have no short-circuit withstand data	{} samlingsskensystem saknar uppgifter om kortslutningshållfasthet
 {} cannot be changed	{} kan inte ändras
 {} cannot be removed	{} kan inte tas bort
 {} cannot be renamed	{} kan inte byta namn
@@ -2879,6 +2892,7 @@ yellow	gul
 {} is no longer there, another program renamed, moved or removed it: nothing was written	{} finns inte längre, ett annat program har bytt namn på, flyttat eller tagit bort det: inget skrevs
 {} is no luminaire for the ceiling	{} är ingen takarmatur
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} är inget namn på en ingång: små bokstäver, siffror och _, inte ett ord i formatspråket
+{} is no structure: enter it as =A1+CAB1	{} är ingen struktur: ange den som =A1+CAB1
 {} is no valid library item of the kind {}: it was not applied	{} är inget giltigt biblioteksobjekt av typen {}: det tillämpades inte
 {} is no valid name: letters, digits and _, not starting with a digit	{} är inget giltigt namn: bokstäver, siffror och _, får inte börja med en siffra
 {} is not a busbar machine	{} är inte en skenbearbetningsmaskin
@@ -2923,7 +2937,6 @@ yellow	gul
 {} placed properties converted to property keys	{} placerade egenskaper konverterade till egenskapsnycklar
 {} planned devices are not in the schematic yet	{} planerade apparater finns ännu inte i kretsschemat
 {} poles	{} poler
-{} protective devices of the mains have no breaking capacity data	{} skyddsdon i nätet saknar data om brytförmåga
 {} regions were left out: a region cannot belong to a model option	{} områden utelämnades: ett område kan inte höra till ett modellalternativ
 {} report references converted to report names	{} rapportreferenser konverterade till rapportnamn
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} revisionsrader för biblioteksobjekt kunde inte skrivas till projektmappens historik och har förkastats
@@ -2945,6 +2958,7 @@ yellow	gul
 {} was changed by another program since it was read: open it again and repeat the changes	{} har ändrats av ett annat program sedan det lästes: öppna det igen och upprepa ändringarna
 {} was not applied: {}	{} tillämpades inte: {}
 {} was not sent: the master library has another state of it now	{} skickades inte: huvudbiblioteket har nu ett annat tillstånd av det
+{} wires	{} ledningar
 {} wiring marks belong to wires that no longer exist	{} inkopplingsmarkeringar hör till ledningar som inte längre finns
 {} without device tag on page {}	{} utan apparatbeteckning på sida {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} kan inte dras genom sin stödpunkt {}: ingen väg som håller halva tjockleken fri från allt och böjer med radien {} mm. Den dras utan sina stödpunkter; flytta stödpunkten.
@@ -3046,6 +3060,7 @@ yellow	gul
 {}: not placed in the panel layout	{}: inte placerad i skåplayouten
 {}: only a single-line or overview symbol can be a further placement	{}: bara en enlinjesymbol eller översiktssymbol kan vara en ytterligare placering
 {}: only terminals on schematic pages have levels ({})	{}: bara plintar på schemasidor har våningar ({})
+{}: open the project and save it before the folder is reorganised	{}: öppna projektet och spara det innan mappen omorganiseras
 {}: operations per year needed for the B10d of {}	{}: antal manövrer per år krävs för B10d för {}
 {}: part {} is not in the project parts	{}: artikel {} finns inte bland projektets artiklar
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: artikel {} finns inte bland projektartiklarna (Artikelhantering › synkronisera)

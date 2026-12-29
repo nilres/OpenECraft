@@ -580,8 +580,10 @@ Breaking capacity: 100 kA".into();
     c.add("GEN.FLOAT-SW-1NO", "Float switch, cable 5 m, 1 NO", sw, "Level switch", "B", 21.0, (0.0, 0.0, 0.0, 0.3), &[(Sensor, "13 14")]);
     let p = c.add("GEN.PT-10BAR-420", "Pressure transmitter 0 - 10 bar, 4 - 20 mA, 2-wire, G1/4", sw, "Transmitter", "B", 135.0, (0.0, 0.0, 0.0, 0.15), &[(Transmitter, "+ -")]);
     p.voltage = "10 - 30 V DC".into();
+    p.tech_data = LOOP.into();
     let p = c.add("GEN.TT-PT100-420", "Temperature transmitter Pt100, 0 - 150 °C, 4 - 20 mA", sw, "Transmitter", "B", 118.0, (0.0, 0.0, 0.0, 0.2), &[(Transmitter, "+ -")]);
     p.voltage = "10 - 30 V DC".into();
+    p.tech_data = LOOP.into();
 
     let p = c.add("GEN.LMP-GN-24", "Indicator lamp green, LED 24 V", "Signal devices", "Indicator lamp", "P", 9.1, (30.0, 30.0, 45.0, 0.02), &[(Signal, "X1 X2")]);
     p.voltage = "24 V AC/DC".into();
@@ -728,6 +730,7 @@ Breaking capacity: 100 kA".into();
     p.power = "6 W".into();
     let p = c.add("GEN.LT-HYD-2M", "Hydrostatic level transmitter 0 - 2 m H2O, 4 - 20 mA, 2-wire, 10 m cable", sw, "Transmitter", "B", 245.0, (0.0, 0.0, 0.0, 0.4), &[(Transmitter, "+ -")]);
     p.voltage = "10 - 30 V DC".into();
+    p.tech_data = LOOP.into();
     let p = c.add("GEN.MOT-4KW", "Three-phase motor 4 kW 400 V, 2880 rpm, IE3, foot-mounted", "Motors", "Three-phase motor", "M", 410.0, (280.0, 280.0, 380.0, 26.0), &[(Motor3, "U1 V1 W1 PE")]);
     p.mounting = "Floor".into();
     p.mounting_data.floor_mount = true;
@@ -753,6 +756,7 @@ Breaking capacity: 100 kA".into();
     ] {
         let p = c.add(number, desc, sw, "Transmitter", "B", 118.0, (0.0, 0.0, 0.0, 0.2), &[(Transmitter, "+ -")]);
         p.voltage = "10 - 30 V DC".into();
+        p.tech_data = LOOP.into();
     }
     let p = c.add("GEN.RLY-24DC-1NO", "Interface relay 24 V DC, 1 NO 6 A, with socket", rc, "Relay", "K", 9.8, (6.2, 90.0, 70.0, 0.03), &[(Coil, "A1 A2"), (No, "13 14")]);
     p.voltage = "24 V DC".into();
@@ -791,6 +795,7 @@ Breaking capacity: 100 kA".into();
 
     let p = c.add("GEN.SOCKET-DIN-16A", "Socket outlet type F for mounting rail, 16 A 250 V", "Installation devices", "Socket outlet", "X", 14.0, (45.0, 90.0, 60.0, 0.1), &[(SocketOutlet, "L N PE")]);
     p.current = "16 A".into();
+    p.voltage = "250 V AC".into();
     // Service outlets of Swiss distribution boards: types 13 and 23 of SN 441011 for the
     // mounting rail, 3.5 modules wide.
     for (number, desc, current, price) in [
@@ -1143,12 +1148,49 @@ Breaking capacity: 100 kA".into();
     knx::parts(&mut c);
     door_fronts(&mut c);
     let mut parts = c.parts;
+    parts.iter_mut().for_each(example_energy);
+    parts.iter_mut().for_each(example_safety);
     parts.iter_mut().for_each(add_generated_models);
     parts.iter_mut().for_each(|p| {
         p.migrate_tech_data();
     });
     parts.sort_by(|a, b| natural_cmp(&a.number, &b.number));
     parts
+}
+
+/// What a transmitter in a two-wire current loop takes at most: the top of its signal of 4 - 20 mA.
+const LOOP: &str = "Current consumption: 20 mA";
+
+/// Gives a generic protective device the short-circuit data the demo and the examples are checked with. The parts
+/// `GEN.` are invented: the values are plausible for their rating, from no data sheet, and the part says so.
+fn example_energy(p: &mut Part) {
+    use crate::FnKind::{Breaker1, Breaker2, Breaker3, Breaker4, MotorProtection};
+    let breaker = p.functions.iter().any(|f| matches!(f.kind, Breaker1 | Breaker2 | Breaker3 | Breaker4 | MotorProtection));
+    let fuse = p.tech_value("Utilisation category") == Some("gG");
+    let rated = p.current.split(" A").next().and_then(|t| t.split(' ').next_back()).and_then(|t| t.parse::<f32>().ok());
+    let (true, Some(rated)) = (crate::is_invented(&p.number) && (breaker || fuse) && p.tech_value("Let-through energy").is_none(), rated) else { return };
+    if fuse {
+        if p.tech_value("Breaking capacity").is_none() {
+            p.tech_data += "\nBreaking capacity: 100 kA";
+        }
+        // The total clearing energy of a current-limiting fuse.
+        p.tech_data += &format!("\nLet-through energy: {:.0} A²s", 8.0 * rated * rated);
+    } else {
+        let Some(breaking) = p.tech_value("Breaking capacity").and_then(crate::cabinet::kilo_amps) else { return };
+        // From the current that trips at once in any case, there over 20 ms, up to the breaking capacity.
+        let instantaneous = if p.functions.iter().any(|f| f.kind == MotorProtection) { 15.6 } else if p.tech_value("Characteristic") == Some("B") { 5.0 } else { 10.0 };
+        let at_once = instantaneous * rated / 1000.0;
+        p.tech_data += &format!("\nLet-through energy: {at_once:.3} kA: {:.0}; {breaking:.0} kA: {:.0}", (at_once * 1000.0).powi(2) * 0.02, 1800.0 * rated);
+    }
+    p.note = "Invented part: its short-circuit data are example values, not from a data sheet".into();
+}
+
+/// Says in an invented part that its safety data are example values.
+fn example_safety(p: &mut Part) {
+    if crate::is_invented(&p.number) && ["PL", "PFHd", "MTTFd", "B10d"].iter().any(|k| p.tech_value(k).is_some()) {
+        let note = "Invented part: its safety data are example values, not from a data sheet";
+        p.note = if p.note.is_empty() { note.into() } else { format!("{}\n{note}", p.note) };
+    }
 }
 
 /// How far the devices in the door stand out of it (`Outside`): bezels, lenses and
@@ -1245,6 +1287,10 @@ fn rack_parts(c: &mut C) {
         ("GEN.RK-UPS-2U", "UPS 19-inch, 1500 VA, line interactive, 2 U", "GU", 980.0, (2.0, 450.0, 22.0), &[(Generic, "L N")][..], 40.0),
     ] {
         let p = c.add(number, desc, "General", "19-inch device", ident, price, dims(u, d, kg), functions);
+        if number == "GEN.RK-PDU-8" {
+            // As its description states them.
+            (p.voltage, p.current) = ("230 V AC".into(), "16 A".into());
+        }
         // The power inlet at the rear, on the right, its cable up along the rack.
         let (w, h) = (RACK_WIDTH, u * RACK_UNIT);
         let pins: Vec<String> = p.functions.iter().flat_map(|f| f.pin_list()).collect();

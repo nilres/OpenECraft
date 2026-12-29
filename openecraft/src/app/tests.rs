@@ -872,6 +872,29 @@ fn opening_a_project_with_an_unassigned_plc_part_links_it_in_one_named_step() {
     assert!(!app.session.dirty());
 }
 
+/// The window of a file closes after a look at it; a folder gets the links as a step.
+#[test]
+fn the_links_made_on_opening_a_window_leave_a_file_saved_and_are_a_step_of_a_folder() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-linked-window", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let index = dir.join("plant").join("Plant.oecproj");
+    let (prj, db) = with_unassigned_plc_part();
+    openecraft_core::store::ProjectFolderStore::create(&index, &prj).unwrap();
+    let (mut app, _ctx) = demo_app();
+    app.parts_db = db;
+    let single = dir.join("plant.oec").display().to_string();
+    for (file, step) in [(single, false), (index.display().to_string(), true)] {
+        app.open_project_window(prj.clone(), Some(file));
+        let n = *app.projects.ids().last().unwrap();
+        let session = app.session_of(n).unwrap();
+        assert_eq!(session.prj.devices["-A3"].parts[0].number, "BEC.EL3174", "linked");
+        assert_eq!(session.can_undo(), step);
+        assert!(step || !session.dirty(), "nothing to save");
+    }
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn the_links_made_on_opening_a_project_folder_are_written_to_it() {
     let dir = std::env::temp_dir().join(format!("openecraft-app-{}-linked-folder", std::process::id()));

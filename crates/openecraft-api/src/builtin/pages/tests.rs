@@ -507,3 +507,16 @@ fn the_continuation_of_a_report_goes_with_its_first_page() {
     let fixed = step(&p, &prj, "delete_page", json!({ "page": "R1" }), true, &[]);
     assert_eq!((names(&fixed), fixed.report_blocks.len()), (vec!["R1.1".to_string(), "R1.2".to_string()], 1));
 }
+
+#[test]
+fn a_page_gets_the_next_free_number_by_its_id() {
+    use crate::builtin::step_testing::refused;
+    let (p, mut prj) = setup();
+    prj.pages[2].name = prj.pages[1].name.clone();
+    let id = prj.pages[2].id;
+    let after = step(&p, &prj, "renumber_page", json!({ "id": id }), true, &[id]);
+    assert!(after.pages.iter().enumerate().all(|(i, pg)| i == 2 || pg.name != after.pages[2].name), "{}", after.pages[2].name);
+    assert!(refused(&p, &prj, "renumber_page", json!({ "id": 999_999 })).contains("999999"));
+    prj.pages[2].locked = true;
+    refused(&p, &prj, "renumber_page", json!({ "id": id }));
+}

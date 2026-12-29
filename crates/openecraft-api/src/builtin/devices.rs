@@ -252,6 +252,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| save_project_part(p, a)),
     },
     CtxSpec {
+        name: "delete_project_part",
+        help: tr_const!("Deletes a part from the project itself; refused while something in the project or one of its revisions names it"),
+        params: &[param("part", Kind::Str, tr_const!("Part number, in the same upper and lower case"))],
+        run: |c, a| c.edit(|p| delete_project_part(p, a)),
+    },
+    CtxSpec {
         name: "replace_part",
         help: tr_const!("Replaces a part assigned to a device by another part: it keeps the place, the quantity and the functions bound to the part it replaces; the connection point designations stay"),
         params: &[
@@ -549,7 +555,10 @@ fn add_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn add_accessories(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
     let tag = a.req("tag").trim();
-    check_tag(prj, tag)?;
+    // A device that is only in the device list has parts too, and the check `required_accessories` names it.
+    if !prj.devices.contains_key(tag) {
+        check_tag(prj, tag)?;
+    }
     let added = parts::add_required_accessories(prj, &accessory_db(), tag, None);
     Ok(json!({ "tag": tag, "added": added }))
     })
@@ -790,6 +799,18 @@ fn save_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
     };
     Ok(json!({ "saved": number, "replaced": replaced }))
+}
+
+fn delete_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    if !prj.parts.iter().any(|p| p.number == number) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Part {} is not in the project", number)));
+    }
+    if !parts::unused_and_shown(prj).0.iter().any(|n| n == number) {
+        return Err(tr_fmt!("Part {} is still used in the project or shown by one of its revisions", number));
+    }
+    prj.parts.retain(|p| p.number != number);
+    Ok(json!({ "deleted": number }))
 }
 
 fn replace_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

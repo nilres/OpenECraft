@@ -3,6 +3,23 @@ use super::*;
 use openecraft_core::parts::Part;
 
 #[test]
+fn a_preset_the_library_has_no_more_is_not_offered() {
+    let value_sets = vec![macros::ValueSet { name: "Triple".into(), ..Default::default() }];
+    let macro_lib = MacroLibrary { macros: vec![Macro { name: "Socket".into(), value_sets, ..Default::default() }] };
+    let (mut prj, parts_db, center) = (Project::default(), PartsDb::default(), InsertCenter::default());
+    let title = |prj: &Project, preset: &str| {
+        let entries = Entries { prj, macro_lib: &macro_lib, parts_db: &parts_db, center: &center, placing: None };
+        entries.entry_texts(&Entry::Preset("Socket".into(), preset.into())).map(|t| t.0)
+    };
+    assert_eq!((title(&prj, "Triple").as_deref(), title(&prj, "Quad")), (Some("Socket: Triple"), None));
+    // The presets are those of the macro that is inserted: here that of a standard.
+    let value_sets = vec![macros::ValueSet { name: "Quad".into(), ..Default::default() }];
+    prj.standards.libraries.entry("acme".into()).or_default().component_class.push(Macro { name: "Socket".into(), value_sets, ..Default::default() }.into());
+    prj.standards.order = vec!["acme".into()];
+    assert_eq!((title(&prj, "Triple"), title(&prj, "Quad").as_deref()), (None, Some("Socket: Quad")));
+}
+
+#[test]
 fn a_click_on_an_entry_is_asked_of_the_window_and_a_favorite_kept_by_the_pane() {
     let mut prj = openecraft_core::sample::demo_project();
     let functions = prj.parts.iter().find(|p| !p.functions.is_empty()).expect("a part with functions").functions.clone();

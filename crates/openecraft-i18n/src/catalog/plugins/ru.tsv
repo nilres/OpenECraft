@@ -35,7 +35,7 @@ Adds a bent and drilled copper bar (or replaces the one of the same name in the 
 Adds a board designed in KiCad as a device: a device box on a new schematic page with a connection point for every pin of its connectors (J1.1), named with the nets of the board, and a part for it	Добавляет плату, разработанную в KiCad, как устройство: блок устройства на новом листе схемы с точкой подключения для каждого контакта её разъёмов (J1.1), названной по цепям платы, и изделие для неё
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Добавляет кабельный ввод нужного размера для каждого кабеля, выходящего из шкафа и не находящего свободного ввода: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Добавляет кабельный проход к соседу справа: круглые вырезы друг напротив друга в обеих боковых стенках; провода между шкафами проходят через него
-Adds a configurator rule: insert a page macro when the condition holds	Добавляет правило конфигуратора: вставить макрос листа, если условие выполнено
+Adds a configurator rule: insert a macro when the condition holds	Добавляет правило конфигуратора: вставить макрос, если условие выполнено
 Adds a mounting plane to a cabinet: a plate on stand-offs, a partition, a barrier or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...); partitions and barriers divide it into compartments	Добавляет в шкаф монтажную плоскость: панель на стойках, перегородку, ограждение или поворотную раму, несущую с обеих сторон устройства, рейки и кабельные каналы (поверхности plane1a, plane1b, ...); перегородки и ограждения делят его на отсеки
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Добавляет узел сети трасс (ответвление, проход, точка подхода к корпусу или устройству)
 Adds a page	Добавляет лист
@@ -197,6 +197,7 @@ Columns of the pattern	Столбцы массива
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	Столбцы по страницам (page), продолжаемые по проекту (project) или по страницам одной структуры (ключ аспекта: function, location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	Столбцы через запятую: Material, Category, Text, Count, Enclosure, Group, No
 Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	Схема сравнения для проекта без общей истории: объекты сопоставляются по её ключам сопоставления, а не по ID (standard: поставляемая схема)
+Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	Завершённые данные планирования: запланированные устройства, уточнённые до устройства с их значениями, а также контейнеры и сегменты, в которых больше ничего нет; их запланированные мощность и напряжение также удаляются (по умолчанию: false)
 Conductive frame that needs equipotential bonding	Проводящая конструкция, требующая уравнивания потенциалов
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Конфигурация корпуса для конфигуратора производителя корпусов: система, размер, компоненты, принадлежности и обработка
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	Условие конфигуратора, например HEATER=yes (пусто: переключается вручную)
@@ -455,6 +456,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Заново создаёт страницы блоков отчётов на уровне структуры и ниже; остальные блоки и фиксированные страницы остаются без изменений
 Generates the program of the busbar machine: cuts, punched holes and bends	Создаёт программу станка для обработки шин: резы, пробитые отверстия и гибы
 Give a device tag or a part number	Укажите обозначение устройства или номер изделия
+Give a macro or the name of one the project has	Укажите макрос или имя макроса проекта
 Give either a page or a building and a level	Укажите либо страницу, либо здание и уровень
 Give either view or definition	Укажите либо view, либо definition
 Give only one of {}	Укажите только одно из {}
@@ -544,7 +546,7 @@ Inner height in mm (0 = no limit)	Внутренняя высота в мм (0 =
 Inner radius as a multiple of the thickness	Внутренний радиус как кратное толщины
 Inner width in mm (0 = no limit)	Внутренняя ширина в мм (0 = без ограничения)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Вставляет 3D-макрос как сборку: привязанные элементы – на своё место, остальные – относительно x / y на поверхности
-Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Вставляет нативный макрос с его определениями символов: макрос окна — на лист как рамку макроса, макрос листа — как новый лист после него
+Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	Вставляет нативный макрос с его определениями символов: на лист как рамку макроса или, если он содержит весь лист, как новый лист после него
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	План электроустановки: показываемые аспекты обозначений устройств через запятую (assignment, function, installation, location, other, product или ==, =, ++, +, #, -); all: полное обозначение
 Installation site (++) the region gives; empty = inherited	Место установки (++), задаваемое областью; пусто = наследуется
 Installation site aspect (++) of the page; the devices on the page move along	Аспект объекта установки (++) листа; устройства на листе перемещаются вместе с ним
@@ -674,6 +676,7 @@ Lists the labeling schemes for marking programs (built-in and of the project) an
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Выводит классы буквенных кодов с буквами их символов и их кодом в системе проекта
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Выводит элементы библиотеки проекта с видом, ключом, ID и хешем содержимого; хеш меняется при каждом изменении элемента, включая переименование, если элемент содержит своё имя
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	Выводит строки текстов проекта без перевода для каждого целевого языка с местами, где они встречаются
+Lists the macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Выводит список макросов, размещённых на листах (рамки макросов), с макросом, вариантом, значениями заполнителей и числом элементов
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Перечисляет монтажные плоскости шкафов с их поверхностями, листами и стойками
 Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item	Показывает точки монтажа шкафа (поверхности, рейки, монтажные платы), точки захвата реечных креплений его устройств и пары, которыми смонтированы элементы, с их местом на поверхности; с id все точки захвата и монтажа этого элемента
 Lists the numbering schemes of the library items: kind, segments, the levels of the tree and the standard of the open project the scheme comes from (general: the project's own, null: shipped)	Выводит схемы нумерации элементов библиотеки: вид, сегменты, уровни дерева и стандарт открытого проекта, из которого взята схема (general: собственная схема проекта, null: поставляемая)
@@ -708,7 +711,6 @@ Lists the title blocks (built-in and the project's own) with their elements, the
 Lists the translation dictionary of the project texts (source line and translations)	Выводит словарь переводов текстов проекта (исходная строка и переводы)
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	Перечисляет назначения, которые помещение может иметь для расчёта освещения, с освещённостью (lx), равномерностью и пределом оценки блескости (UGR), которые требует каждое
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	Выводит представления (навигаторы и списки объектов, встроенные, из плагинов и из проекта): имя для run_view, заголовок и поля ввода
-Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Выводит список оконных макросов, размещённых на листах (рамки макросов), с макросом, вариантом, значениями заполнителей и числом элементов
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Выводит список того, что схема перемещает в симуляции: движения проекта и созданные для цилиндров схемы гидропневматики, с устройствами, которые их двигают, и их позиционными выключателями
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Перечисляет, что расчёт освещения знает о помещениях: назначение, требуемую освещённость (lx), равномерность, рабочую плоскость, коэффициенты отражения и светильники с их местом в плане помещения (x, z в mm), высотой над полом, световым потоком (lm), мощностью (W) и источником их светораспределения (file, flux: известен только световой поток, none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	Показывает, где встречается устройство: его символы на страницах и его элементы в компоновке шкафа, каждый с типом представления (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -743,6 +745,8 @@ Machine of that face (empty: the sheet machine)	Станок этой повер
 Machine of the copper bars	Станок для медных шин
 Machine of the sheet metal faces	Станок для листовых поверхностей
 Machine {} is in use	Станок {} используется
+Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Макрос библиотеки (по умолчанию: её единственный макрос) или проекта; макрос с этим именем из стандартов проекта имеет приоритет
+Macro that generates its schematic	Макрос, создающий его схему
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Коэффициент эксплуатации: доля света, остающаяся при состарившихся лампах и загрязнённых поверхностях, больше 0 до 1 (по умолчанию 0.8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Делает функцию главной функцией её устройства: другие его символы главной функции становятся вспомогательными
 Makes pages or page items content of a project option	Делает листы или элементы листов содержимым опции проекта
@@ -839,6 +843,7 @@ Name, e.g. the location +M1	Имя, например место установк
 Name, parameters, formulas and page conditions of a project template	Имя, параметры, формулы и условия листов шаблона проекта
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Имя: поворот в градусах против часовой стрелки (90 читается снизу вверх); без смещений 90 или 270 у вертикальной точки размещает текст вдоль проводника, другой угол поворачивает его вокруг якоря
 Native macro JSON, or a macro library (JSON) with the macro given by name	Нативный макрос в JSON или библиотека макросов (JSON) с макросом, указанным по имени
+Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Нативный макрос в JSON или библиотека макросов (JSON) с макросом, указанным по имени; без него — макрос проекта с этим именем
 Navigators and lists of objects as definitions	Навигаторы и списки объектов в виде определений
 New corners of the outline in mm	Новые углы контура в мм
 New device tag	Новое обозначение устройства
@@ -972,6 +977,7 @@ Only these pages (names separated by commas)	Только эти листы (и�
 Only this block	Только этот блок
 Only this part number	Только этот номер изделия
 Only those of this page	Только с этой страницы
+Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	Только то, что лежит в этой структуре, например =A1+CAB1 или =A*: обозначения, данные планирования и значения свойств страниц, символов, устройств и кабелей; изделия, переводы, наборы свойств и коды страниц не имеют места в структуре и остаются
 Only wire, cable or tube	Только wire, cable или tube
 Only wires with this state: open, wired, changed or problem	Только провода с этим состоянием: open, wired, changed или problem
 Opaque background in the paper colour	Непрозрачный фон цвета бумаги
@@ -1002,8 +1008,6 @@ PNG or JPEG file of the project logo (cover page, title blocks); empty removes i
 PV arrays on roofs are mounted parallel, tilted or east_west	Фотоэлектрические поля на крышах монтируются parallel, tilted или east_west
 Page (in the editor: default the page shown)	Страница (в редакторе: по умолчанию показанная страница)
 Page (svg: required, dxf, dwg: default all pages)	Лист (svg: обязательно, dxf, dwg: по умолчанию все листы)
-Page macro name	Имя макроса листа
-Page macro that generates its schematic	Макрос листа, создающий его схему
 Page name (default: all pages)	Имя страницы (по умолчанию: все страницы)
 Page name (default: next number)	Имя листа (по умолчанию: следующий номер)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Страница цели: full (по умолчанию) или local (номер в разделе, если обе страницы в одном разделе)
@@ -1011,7 +1015,6 @@ Page template (list_page_templates) instead of kind	Шаблон листа (lis
 Page to move it to (default: its page)	Лист, на который переместить (по умолчанию: его лист)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Лист {} не может принять тип листа {}: он не основан на типе его вида ({})
 Page {} holds functions, which a graphic page type does not take: {}	Лист {} содержит функции, которые графический тип листа не принимает: {}
-Page {} is generated and cannot be edited	Лист {} создаётся автоматически и не может быть изменён
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Листы с суффиксом (3.a) остаются подлистами предыдущего листа (по умолчанию true)
 Panel layout checks	Проверки компоновки шкафа
 Panel manufacturing	Изготовление шкафов
@@ -1217,7 +1220,7 @@ Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the 
 Reserves space over the mounting plate: kept free of routes, or for one class only	Резервирует пространство над монтажной панелью: свободное от трасс или только для одного класса
 Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Разрешает конфликт номеров клиентов перед слиянием: если другая сторона тоже взяла номер клиента этой рабочей копии, эта копия берёт новый номер и перенумеровывает свои объекты и пользовательские свойства, которых нет в базе слияния, со всеми ссылками на них; отданный номер отмечается на этом компьютере, чтобы программы, ещё работающие с ним, перестали сохранять (не для разделённых проектов); результат перечисляет изменённые ID (resolve_client_clash командной строки читает обе стороны из git)
 Rest (mm)	Остаток (мм)
-Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Возвращает нативный макрос из элементов листа (макрос окна) или из всего листа (макрос листа) с используемыми им определениями символов, устройствами, кабелями и изделиями
+Returns a native macro made of items of a page or of the whole page, with the symbol definitions, devices, cables and parts it uses	Возвращает нативный макрос из элементов листа или из всего листа с используемыми им определениями символов, устройствами, кабелями и изделиями
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Возвращает программу, которую ПЛК выполняет в симуляции (структурированный текст), время её цикла, входы и выходы, которые она может называть, и ошибки в ней
 Reuse failed searches during one routing calculation	Повторно использовать неудачные поиски в рамках одного расчёта трасс
 Review the project	Проверить проект
@@ -1242,7 +1245,7 @@ Run the check	Выполнять проверку
 Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Выполняет определение отчёта без сохранения: объекты одного вида, оставленные фильтром, отсортированные, со столбцом на каждый формат
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Steps are commands of the plugins, add_page and set_project_info (without a logo file), not tools of the session such as undo or save_project	Выполняет команды одну за другой как одно изменение: один шаг отмены, проверки, отчёты и чертёж обновляются один раз в конце. Если команда завершается ошибкой, весь пакет отменяется, а ошибка называет шаг (счёт с 0). Шагами могут быть команды плагинов, add_page и set_project_info (без файла логотипа), а не инструменты сеанса, такие как undo или save_project
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	SVG, HTML, PDF, DXF и DWG листов, производственные списки и списки ПЛК, файлы обмена для жгутов и ПЛК, компоновка шкафа в 3D и словарь переводов
-Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Добавляемая или заменяемая функция безопасности (по имени): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
+Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, identical, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Добавляемая или заменяемая функция безопасности (по имени): {name, description, required: A…E, subsystems: [{name, devices, channel2, identical, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
 Safety functions (ISO 13849-1) with the performance level reached; adds, replaces or removes one	Функции безопасности (ISO 13849-1) с достигнутым уровнем PL; добавляет, заменяет или удаляет функцию
 Saves a page (type, plot frame, title block, structure, description, content) as a page template	Сохраняет лист (тип, рамку, основную надпись, структуру, описание, содержимое) как шаблон листа
 Saves items of an enclosure as a 3D macro of the project	Сохраняет элементы корпуса как 3D-макрос проекта
@@ -1382,7 +1385,7 @@ Step {} of the batch ({}): {}	Шаг {} пакета ({}): {}
 Step {} of the batch names no command	Шаг {} пакета не называет команду
 Step {} of the batch: its args must be a JSON object	Шаг {} пакета: его args должны быть объектом JSON
 Step {} of the batch: unknown command {}	Шаг {} пакета: неизвестная команда {}
-Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	Шаги через ; или с новой строки: press <обозначение>, release <обозначение>, set <обозначение> on|off, wait <секунды>, expect <обозначение> on|off|works|idle, expect <обозначение> voltage|current|power >|< <значение>; для переменной ПЛК (имя или адрес) также set <переменная> on|off|<число>, free <переменная>, expect <переменная> on|off, expect <переменная> =|>|< <число>; fault <обозначение> short|open|earth, repair <обозначение>, expect <обозначение> forward|reverse; для движения (его имя) set <движение> on|off|<процент>, expect <движение> on|off|forward|reverse, expect <движение> =|>|< <процент>
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>. The waits of one call or scenario together take at most 3600 s	Шаги через ; или с новой строки: press <обозначение>, release <обозначение>, set <обозначение> on|off, wait <секунды>, expect <обозначение> on|off|works|idle, expect <обозначение> voltage|current|power >|< <значение>; для переменной ПЛК (имя или адрес) также set <переменная> on|off|<число>, free <переменная>, expect <переменная> on|off, expect <переменная> =|>|< <число>; fault <обозначение> short|open|earth, repair <обозначение>, expect <обозначение> forward|reverse; для движения (его имя) set <движение> on|off|<процент>, expect <движение> on|off|forward|reverse, expect <движение> =|>|< <процент>. Все ожидания одного вызова или сценария вместе длятся не более 3600 с
 Stock bar	Складская заготовка
 Stock length of rails, ducts and busbars	Складская длина реек, каналов и сборных шин
 Stock length of the bars	Складская длина шин
@@ -1500,6 +1503,7 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	У участка нет года погоды (set_weather)
 The plugin program did not answer within {} s and was stopped	Программа плагина не ответила за {} с и была остановлена
 The plugin program failed: {}	Сбой программы плагина: {}
+The point is the active one of its safety channel pair	Точка является активной в своей паре каналов безопасности
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки его осевой линии в плане помещения (x, z в mm), от начала до выхода; без указания: от середины помещения до его двери
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенциал проходит через полюсы (1 к 2, 3 к 4, N к N'): провода после них получают его цвет и сечение; если не указано, как в шаблоне функции
 The program as Structured Text	Программа в виде структурированного текста
@@ -1516,6 +1520,7 @@ The regions that contain a point or a symbol, innermost first, and the structure
 The replacement table {} is used by the format of {}: after this change no standard of the project would have it	Таблицу замен {} использует формат {}: после этого изменения её не будет ни в одном стандарте проекта
 The report definition {} is used by {}: after this change no standard of the project would have it	Определение отчёта {} используют {}: после этого изменения его не будет ни в одном стандарте проекта
 The report scheme {} is used by {}: after this change no standard of the project would have it	Схему отчёта {} используют {}: после этого изменения её не будет ни в одном стандарте проекта
+The report {} has no column with device tags	В отчёте {} нет столбца с обозначениями устройств
 The rotation must be 0, 90, 180 or 270	Поворот должен быть 0, 90, 180 или 270
 The scheme names columns the report does not have: {}	Схема называет столбцы, которых нет в отчёте: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Сегменты по порядку: объекты с ключом key (сегмент points сравнивается с точками подключения элемента), отображаемым именем name (по умолчанию имя поставляемого сегмента с этим ключом) и шагом step новых номеров (по умолчанию 1)

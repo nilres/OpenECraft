@@ -65,7 +65,6 @@ delete_form_element	gap	set_title_block for title blocks; the drawn standard for
 delete_layout_completely	gap	delete_device: not certain for several items and what is no device	crates/openecraft-panes/src/app/cross_select_ui.rs website/src/views.rs
 delete_markup	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
 delete_page_items_completely	gap	delete_device: not certain for items that are no device	crates/openecraft-panes/src/app/cross_select_ui.rs
-delete_property_scheme	gap	property schemes: none removes a scheme	crates/openecraft-panes/src/app/properties_ui.rs
 delete_report_block	command	remove_report_block
 delete_report_scheme	gap	set_report_scheme makes and replaces only	crates/openecraft-panes/src/app/forms_ui.rs
 delete_template_formula	command	remove_template_parameter
@@ -196,7 +195,6 @@ set_comment_request	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
 set_comment_status	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
 set_floor_plan_area	command	set_floor_plan
 set_grid_connection	command	grid_settings
-set_interruption_direction	command	set_properties
 set_junction_routing	gap	not certain that update_connection_symbol covers it	crates/openecraft-panes/src/app/drawing_ui/steps.rs
 set_letter_codes	command	letter_schemes
 set_logo	command	set_project_info
@@ -260,14 +258,17 @@ crates/openecraft-canvas/src/panel_ui.rs::select_and_move	command	set_panel_item
 crates/openecraft-canvas/src/panel_ui.rs::site_canvas	command	set_plot
 crates/openecraft-canvas/src/panel_ui/accessory_drop.rs::accessory_drop_2d	command	place_accessory
 crates/openecraft-canvas/src/panel_ui/accessory_drop.rs::accessory_drop_3d	command	place_accessory
+crates/openecraft-canvas/src/panel_ui/follow_ui.rs::follow_again	command	follow_route
+crates/openecraft-canvas/src/panel_ui/follow_ui.rs::follow_click	command	follow_route
 crates/openecraft-canvas/src/panel_ui/grips_ui.rs::grips_2d	command	set_panel_item
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::follow_3d	command	follow_route
-crates/openecraft-canvas/src/panel_ui/hand_ui.rs::follow_menu	gap	follow_route; not certain for joining and settling routes
+crates/openecraft-canvas/src/panel_ui/hand_ui.rs::follow_menu	command	follow_route
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::hand_2d	gap	follow_route; not certain for the marks set on a route
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::hand_3d	gap	not certain for the marks set on a route
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::hand_asked	command	set_route_slant remove_control_point
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::hand_keys	gap	move_control_point; not certain for the marks set on a route
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::hand_menu	command	set_route_slant remove_control_point
+crates/openecraft-canvas/src/panel_ui/hand_ui.rs::joint_menu	gap	follow_route; not certain for joining and settling routes
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::stack_menu	command	stack_route
 crates/openecraft-canvas/src/panel_ui/hand_ui.rs::strip_menu	command	strip_cable
 crates/openecraft-canvas/src/panel_ui/pairs_ui.rs::drag_in_3d	command	set_panel_item mount_panel_item
@@ -300,7 +301,7 @@ crates/openecraft-panes/src/app/dock_ui.rs::assign_placed_part	command	assign_pa
 crates/openecraft-panes/src/app/dock_ui.rs::link_placed_channel	follows	the part of a card follows a channel placed
 crates/openecraft-panes/src/app/dock_ui.rs::page_pane	follows	applies what the functions of openecraft-canvas in this list wrote
 crates/openecraft-panes/src/app/drawing_ui/steps.rs::drawing_step	gap	default layers of new items; not certain for the settings of a layer and the translations of a text
-crates/openecraft-panes/src/app/drawing_ui/steps.rs::open_conn_def	command	set_point_property
+crates/openecraft-panes/src/app/drawing_ui/steps.rs::open_conn_defs	command	set_point_property
 crates/openecraft-panes/src/app/drawing_ui/steps.rs::open_line_types	command	set_line_type
 crates/openecraft-panes/src/app/electrical_ui.rs::open_electrical	command	electrical_settings coordination_table safety_functions rule_sets
 crates/openecraft-panes/src/app/engineering/steps.rs::open_edit	gap	set_strip, set_terminal, set_plc_point and set_marking_scheme; not certain for every field

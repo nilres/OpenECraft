@@ -94,6 +94,7 @@ Accuracy	Точность
 Accuracy class	Класс точности
 Activate option {} first: it hides content of these pages	Сначала активируйте опцию {}: она скрывает содержимое этих листов
 Activate option {} in the target project first	Сначала активируйте опцию {} в целевом проекте
+Active channel of a safety pair	Активный канал пары безопасности
 Active representation types	Активные типы представления
 Actuated by	Приводится в действие
 Actuation	Привод
@@ -727,6 +728,7 @@ Field segment {} is filled to {} % (allowed {} %)	Участок трассы {}
 Field segment {} refers to the missing node {}	Участок трассы {} ссылается на отсутствующий узел {}
 Fieldbus	Полевая шина
 File name written into the file header	Имя файла, записываемое в заголовок файла
+Files of a confirmed save were changed by another program before they took their place: its version is kept, the one of the save is not in the files: {}	Файлы подтверждённого сохранения изменила другая программа до того, как они заняли своё место: её версия оставлена, версии сохранения в файлах нет: {}
 Fill level (%)	Степень заполнения (%)
 Filled area	Залитая область
 Filter fan with outlet filter	Фильтрующий вентилятор с выходным фильтром
@@ -1138,7 +1140,10 @@ MTTFd	MTTFd
 Machine (example identifiers)	Машина (примеры идентификаторов)
 Machine frame	Станина машины
 Machine number	Номер машины
+Macro {} comes from standard {}, further down the list than {}	Макрос {} взят из стандарта {}, ниже по списку, чем {}
 Macro {} has no variant {}	У макроса {} нет варианта {}
+Macro {}: the project no longer has the macro this box was placed from. Update the box first	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Сначала обновите рамку
+Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Макрос {}: в проекте больше нет макроса, из которого была размещена эта рамка. Обновление рамки начертит вместо него макрос стандарта {}
 Magnetic sensor	Магнитный датчик
 Magnetic trip current	Ток срабатывания электромагнитного расцепителя
 Main bonding	Основное уравнивание потенциалов
@@ -1449,7 +1454,6 @@ Only revisions that are not released can be submitted	Отправить мож�
 Only symbols of the symbol library can be scaled	Масштабировать можно только символы из библиотеки символов
 Only {}	Только {}
 Only {} of {} items were sent: {} cannot be written ({})	Отправлено только {} из {} элементов: не удаётся записать {} ({})
-Open	Открытые
 Open area	Открытая зона
 Open connection point {} ({})	Неподключённая точка подключения {} ({})
 Open connection points of terminals on a jumper	Неподключённые точки клемм на перемычке
@@ -1923,6 +1927,7 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Помещения и светильники для DIALux и Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Помещения и светильники для DIALux и Relux (STF)
 Rooms without a level	Помещения без уровня
+Rotation	Поворот
 Round punch	Круглый пуансон
 Route {}	Трасса {}
 Route {} has no control point {}	У трассы {} нет опорной точки {}
@@ -1938,9 +1943,9 @@ Rule checks	Проверки правил
 Rule set verification	Проверка по наборам правил
 Rule sets	Наборы правил
 Rule {}: no macro {}	Правило {}: нет макроса {}
+Rule {}: the macro {} does not hold a whole page	Правило {}: макрос {} не содержит весь лист
 Rule {}: {}	Правило {}: {}
 Rule {}: {} has no variant {}	Правило {}: у {} нет варианта {}
-Rule {}: {} is no page macro	Правило {}: {} не является макросом листа
 Run-up time	Время разгона
 SELV, PELV, Electrical separation or none	БСНН, ЗСНН, Электрическое разделение или нет
 SVG image (one page)	Изображение SVG (один лист)
@@ -1949,6 +1954,8 @@ Safe torque off (STO)	Безопасное отключение крутящег
 Safety	Безопасность
 Safety and security	Безопасность и охрана
 Safety category	Категория безопасности
+Safety channel pair {} of card {} has no active point	Пара каналов безопасности {} карты {} не имеет активной точки
+Safety channel pair {} of card {} has {} active points	Пара каналов безопасности {} карты {} имеет активных точек: {}
 Safety function {} has no subsystems	У функции безопасности {} нет подсистем
 Safety function {} reaches PL {}, PL {} is required	Функция безопасности {} достигает PL {}, требуется PL {}
 Safety function {}: {}	Функция безопасности {}: {}
@@ -2051,6 +2058,7 @@ Signal name	Имя сигнала
 Signed by	Подписал
 Signed on	Дата подписи
 Silencer	Глушитель
+Simulation {}, step {}: stopped within {}, the circuit and the program of the PLC have too much to compute; the steps after it are not played	Симуляция {}, шаг {}: остановлена в {}, схеме и программе ПЛК нужно слишком много вычислений; следующие шаги не выполняются
 Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Симуляция {}, шаг {}: ток {} равен {} A, ожидалось меньше {} A
 Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Симуляция {}, шаг {}: ток {} равен {} A, ожидалось больше {} A
 Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Симуляция {}, шаг {}: мощность {} равна {} W, ожидалось меньше {} W
@@ -2061,6 +2069,7 @@ Simulation {}, step {}: {} cannot be operated by hand	Симуляция {}, ш�
 Simulation {}, step {}: {} does not turn forward	Симуляция {}, шаг {}: {} не вращается в прямом направлении
 Simulation {}, step {}: {} does not turn in reverse	Симуляция {}, шаг {}: {} не вращается в обратном направлении
 Simulation {}, step {}: {} does not work, expected to work	Симуляция {}, шаг {}: {} не работает, а должно работать
+Simulation {}, step {}: {} goes beyond the {} s a scenario may take; the steps from here on are not played	Симуляция {}, шаг {}: {} выходит за {} с, отведённые на сценарий; шаги начиная с этого не выполняются
 Simulation {}, step {}: {} is not a device of the circuit	Симуляция {}, шаг {}: {} не является устройством схемы
 Simulation {}, step {}: {} is off, expected on	Симуляция {}, шаг {}: {} выключено, а должно быть включено
 Simulation {}, step {}: {} is on, expected off	Симуляция {}, шаг {}: {} включено, а должно быть выключено
@@ -2347,6 +2356,8 @@ The lock {} was left by a program that stopped and was taken over	Блокиро
 The loop does not end within a cycle	Оператор цикла не завершается за один цикл ПЛК
 The luminaire can hang 0 to {} mm below the ceiling	Светильник может висеть на расстоянии от 0 до {} mm ниже потолка
 The macro box has no items left	В рамке макроса не осталось элементов
+The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
+The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Макрос {} изделия называется так же, как другой макрос в стандарте {}: обновление рамок макросов заменит его чертёж
 The maintenance factor is above 0 and at most 1	Коэффициент эксплуатации больше 0 и не более 1
 The matching key {} cannot be computed for {}: {}	Ключ сопоставления {} не удаётся вычислить для {}: {}
 The median illuminance outside is 0 or above	Медианная освещённость снаружи равна 0 или больше
@@ -2358,6 +2369,7 @@ The missing history of {} library items was added to the master library	Недо
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят
+The number of the simulation step is too large: {}	Слишком большое число в шаге симуляции: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схемы нумерации, выбранной для индекса ревизии, больше нет ни в одном стандарте проекта, и она не действует: выберите другую или восстановите её файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерации вида {} взята из стандарта {}, ниже по списку, чем {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема нумерации вида {} взята из стандарта {}: чтобы изменить схему проекта, удалите её из стандарта или уберите стандарт из списка
@@ -2421,6 +2433,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	Масштаб должен быть больше 0
 The scheme needs a name	Для схемы требуется имя
 The separator of join stays its first argument	Разделитель join остаётся его первым аргументом
+The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляция остановилась на {} с в шаге {}: схеме и программе ПЛК нужно слишком много вычислений. Задайте меньшее ожидание или более длинный цикл ПЛК
 The slanted walls of {} rooms: they got corners at right angles	Наклонные стены помещений (количество: {}): они получили прямые углы
 The subproject needs a name	Для подпроекта требуется имя
 The symbol has no connection points.	У символа нет точек подключения.
@@ -2667,6 +2680,7 @@ Wiring machine job list (CSV)	Список заданий для автомат�
 Wiring marks	Отметки проводки
 Wiring problem {} – {}: {}	Проблема монтажа {} – {}: {}
 With the reference drawings themselves (with reference)	С самими опорными чертежами (со ссылкой)
+With the step {} the simulated time is longer than the {} s one call or scenario may take	С шагом {} моделируемое время превышает {} с, отведённые на один вызов или сценарий
 Within a suite, free-standing	В середине ряда, отдельностоящий
 Within a suite, wall mounted	В середине ряда, настенный
 Within a suite, wall mounted, roof covered	В середине ряда, настенный, крыша закрыта
@@ -2808,7 +2822,6 @@ yellow	жёлтый
 {} and {} are not selective	{} и {} не селективны
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} и {} имеют результаты в протоколе осмотра и испытаний; сначала удалите результаты одного из них
 {} and {} join more than one connection	{} и {} соединяют более одного соединения
-{} busbar systems have no short-circuit withstand data	{} систем сборных шин не имеют данных о стойкости к короткому замыканию
 {} cannot be changed	{} нельзя изменить
 {} cannot be removed	{} нельзя удалить
 {} cannot be renamed	{} нельзя переименовать
@@ -2873,6 +2886,7 @@ yellow	жёлтый
 {} is no input of the symbol	{} не является входом символа
 {} is no luminaire for the ceiling	{} не является светильником для потолка
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} не является именем входа: строчные латинские буквы, цифры и _, не слово языка форматов
+{} is no structure: enter it as =A1+CAB1	{} не является структурой: введите её в виде =A1+CAB1
 {} is no valid library item of the kind {}: it was not applied	{} не является допустимым элементом библиотеки вида {}: он не применён
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустимое имя: буквы, цифры и _, не начиная с цифры
 {} is not a busbar machine	{} не является станком для обработки шин
@@ -2917,7 +2931,6 @@ yellow	жёлтый
 {} placed properties converted to property keys	Размещенных свойств преобразовано в ключи свойств: {}
 {} planned devices are not in the schematic yet	Запланированных устройств, которых ещё нет на схеме: {}
 {} poles	Полюсов: {}
-{} protective devices of the mains have no breaking capacity data	Защитных устройств сети без данных об отключающей способности: {}
 {} regions were left out: a region cannot belong to a model option	Пропущено областей: {}; область не может принадлежать опции модели
 {} report references converted to report names	Ссылок на отчёты преобразовано в имена отчётов: {}
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} строк ревизий элементов библиотеки не удалось записать в историю папки проекта, и они были отброшены
@@ -2939,6 +2952,7 @@ yellow	жёлтый
 {} was changed by another program since it was read: open it again and repeat the changes	{} изменён другой программой после чтения: откройте его снова и повторите изменения
 {} was not applied: {}	{} не применён: {}
 {} was not sent: the master library has another state of it now	{} не отправлен: в основной библиотеке теперь другое его состояние
+{} wires	Проводов: {}
 {} wiring marks belong to wires that no longer exist	Отметки монтажа ({}) относятся к проводам, которых больше нет
 {} without device tag on page {}	{} без обозначения устройства на листе {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} невозможно проложить через его опорную точку {}: нет пути, который держит половину толщины от всего и изгибается с радиусом {} мм. Прокладывается без опорных точек; переместите опорную точку.
@@ -3040,6 +3054,7 @@ yellow	жёлтый
 {}: not placed in the panel layout	{}: не размещено в компоновке шкафа
 {}: only a single-line or overview symbol can be a further placement	{}: дополнительным размещением может быть только однолинейный или обзорный символ
 {}: only terminals on schematic pages have levels ({})	{}: ярусы есть только у клемм на страницах схемы ({})
+{}: open the project and save it before the folder is reorganised	{}: откройте проект и сохраните его перед реорганизацией папки
 {}: operations per year needed for the B10d of {}	{}: для B10d {} нужно число срабатываний в год
 {}: part {} is not in the project parts	{}: изделия {} нет среди изделий проекта
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: изделия {} нет в изделиях проекта (Управление изделиями › синхронизировать)

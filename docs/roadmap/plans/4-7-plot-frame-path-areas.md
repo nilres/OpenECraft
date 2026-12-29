@@ -23,7 +23,7 @@ page type defaults of frames ([F02.5](../phase-4-parity/02-pages.md#f02-5)); pat
   the drawing area (`area()`), and optional authored `artwork` (paper millimetres) that replaces the border and the
   title block.
 - `openecraft_model::frame`: `column_index` / `row_index` divide the drawing area evenly; `column_of`,
-  `column_at`, `column_range`, `reference_named`, `cross_reference_named` and the column offsets of
+  `column_at`, `column_range`, `reference_named`, `cross_reference_in` and the column offsets of
   `column_numbering` (`Frames::of`) build on them and on `columns`.
 - `openecraft_core::render::draw_plot_frame` draws the strips of a generated frame from `column_width` /
   `row_height`; an authored frame draws its artwork, and its texts fill `{frame.column}` / `{frame.row}` through

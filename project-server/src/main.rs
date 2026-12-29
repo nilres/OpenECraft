@@ -141,6 +141,7 @@ async fn main() {
         openecraft_auth::stop_requested().await;
         log::info!("shutting down");
     };
+    let due = tokio::spawn(routes::keep_due(state.clone(), store::RETRY.0));
     let app = openecraft_web::base_path::under(args.base_path.as_deref(), routes::router(state)).into_make_service_with_connect_info::<std::net::SocketAddr>();
     let served = match tls {
         Some(c) => match openecraft_auth::tls::Listener::serve(listener, c.server) {
@@ -149,6 +150,8 @@ async fn main() {
         },
         None => axum::serve(listener, app).with_graceful_shutdown(shutdown).await,
     };
+    // Nothing new begins; a save being finished is waited for below.
+    due.abort();
     if let Err(e) = served {
         log::error!("server error: {e}");
         std::process::exit(1);

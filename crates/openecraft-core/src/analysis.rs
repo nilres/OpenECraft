@@ -33,10 +33,12 @@ pub struct Analysis {
     pub id: u64,
     /// Device / cross-reference index.
     pub index: Index,
-    pub netlist: Netlist,
+    /// Netlist with the terminal sides bridged: like [`Analysis::open`] and [`Analysis::ends`] the same `Arc` from
+    /// analysis to analysis of one [`QueryDb`] while it stays equal, as [`Analysis::connections`].
+    pub netlist: Arc<Netlist>,
     /// Netlist with the terminal sides apart: one net per physical connection
     /// (wire numbers, cables).
-    pub open: Netlist,
+    pub open: Arc<Netlist>,
     pub issues: Vec<Issue>,
     /// Virtual wiring of the panel layout.
     pub wiring: Vec<RoutedWire>,
@@ -52,7 +54,7 @@ pub struct Analysis {
     cores: OnceLock<HashMap<usize, Vec<OwnCore>>>,
     /// The wires at each connection point, for the termination of their ends (twin
     /// ferrules).
-    pub ends: crate::production::Ends,
+    pub ends: Arc<crate::production::Ends>,
     /// Fill levels of the cable ducts the wiring runs through.
     pub duct_fill: Vec<panel::DuctFill>,
     /// The weight of each enclosure, by index ([`panel::enclosure_weight`]).
@@ -163,10 +165,10 @@ impl QueryDb {
     }
 
     /// How often the query of this name ran its function since the first build (the
-    /// queries of the index, the netlists, the panels and the harnesses; names are unique), for tests
+    /// queries of the index, the netlists, the panels, the 3D routing and the harnesses; names are unique), for tests
     /// and the profile of the session.
     pub fn recomputed(&self, name: &str) -> usize {
-        self.queries.recomputed(name) + self.index.recomputed(name) + self.panels.recomputed(name) + self.harnesses.lock().map_or(0, |h| h.recomputed(name))
+        self.queries.recomputed(name) + self.index.recomputed(name) + self.panels.recomputed(name) + self.routing.recomputed(name) + self.harnesses.lock().map_or(0, |h| h.recomputed(name))
     }
 
     /// Another project comes: a report page of it does not show the last table of the one before ([`Analysis::behind`]).

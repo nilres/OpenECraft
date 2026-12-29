@@ -1,4 +1,5 @@
 use openecraft_i18n::{tr, tr_fmt};
+use super::after_files::Need;
 use super::App;
 use openecraft_core::archive::{self, ArchiveOptions};
 use crate::io::{self, Purpose};
@@ -24,13 +25,18 @@ impl App {
             Some(Action::Archive) => {
                 let st = &self.projects_ui;
                 let opts = ArchiveOptions { comment: st.comment.clone(), date: fs::today(), pdf: st.pdf.then_some(openecraft_pdf::pdf::document_with), compact: st.compact, no_history: st.no_history };
-                self.start_archive(ctx, opts);
+                self.after_files(ctx, Need::Archive, move |app, ctx| app.start_archive(ctx, opts));
             }
-            Some(Action::Scan(folders)) => self.scan_folders(&folders),
+            // The projects read and copied may be open here.
+            Some(Action::Scan(folders)) => self.after_files(ctx, Need::Read, move |app, _| app.scan_folders(&folders)),
             Some(Action::Batch(paths)) => self.run_batch(ctx, paths),
             Some(Action::Copy(paths)) => {
                 if let Some(folder) = fs::pick_folder() {
-                    self.copy_projects(&paths, &folder);
+                    self.after_files(ctx, Need::Copies, move |app, ctx| {
+                        if let Some(e) = app.copy_projects(&paths, &folder) {
+                            app.notify_error(ctx, tr_fmt!("Copying failed: {}", e));
+                        }
+                    });
                 }
             }
             None => {}
@@ -56,12 +62,12 @@ impl App {
 
     /// Copies the projects of `paths` with the scope chosen into `folder`; the log says
     /// where each went or why it was not copied.
-    pub(super) fn copy_projects(&mut self, paths: &[String], folder: &str) {
+    pub(super) fn copy_projects(&mut self, paths: &[String], folder: &str) -> Option<String> {
         self.finish_folds();
         let scope = self.projects_ui.copy_scope;
         // The copy of an archive with a PDF gets a PDF again.
         let opts = ArchiveOptions { date: fs::today(), pdf: Some(openecraft_pdf::pdf::document_with), ..Default::default() };
-        let mut log = Vec::new();
+        let (mut log, mut failed) = (Vec::new(), None);
         for path in paths {
             // The whole path: projects of the same name in different folders are told apart.
             match openecraft_core::project_copy::copy_into(std::path::Path::new(path), std::path::Path::new(folder), scope, None, &opts, &|p| self.plugins.reports_of(p)) {
@@ -71,10 +77,14 @@ impl App {
                         log.push(format!("{path}: {}", openecraft_core::store::layout::left_out_text(&to.left_out)));
                     }
                 }
-                Err(e) => log.push(format!("{path}: {e}")),
+                Err(e) => {
+                    log.push(format!("{path}: {e}"));
+                    failed.get_or_insert(format!("{path}: {e}"));
+                }
             }
         }
         self.projects_ui.log = log;
+        failed
     }
 
     fn run_batch(&mut self, ctx: &egui::Context, paths: Vec<String>) {
@@ -92,6 +102,7 @@ impl App {
         }
         let mut log = Vec::new();
         let date = fs::today();
+        let by = projects::By { origin: openecraft_core::engine::Origin::Editor, author: openecraft_session::session::default_author() };
         for path in paths {
             let name = io::short_name(&path).to_string();
             // The open project is changed in the editor (one undo step), not in its file.
@@ -103,12 +114,13 @@ impl App {
                 }
                 continue;
             }
-            match b.apply_on_disk(&path, &date, true, Some((openecraft_pdf::pdf::document_with, &|p: &openecraft_core::model::Project| self.plugins.reports_of(p)))) {
-                Ok((c, Some(entry))) => {
-                    log.push(tr_fmt!("{}: {} changes saved", name, c.len()));
+            match b.apply_on_disk(&path, &date, true, Some((openecraft_pdf::pdf::document_with, &|p: &openecraft_core::model::Project| self.plugins.reports_of(p))), &by) {
+                Ok(projects::Applied { changes, entry: Some(entry), notes }) => {
+                    log.push(tr_fmt!("{}: {} changes saved", name, changes.len()));
+                    log.extend(notes);
                     self.projects_ui.db.upsert(entry);
                 }
-                Ok((_, None)) => log.push(tr_fmt!("{}: nothing to change", name)),
+                Ok(_) => log.push(tr_fmt!("{}: nothing to change", name)),
                 Err(e) => log.push(format!("{name}: {e}")),
             }
         }

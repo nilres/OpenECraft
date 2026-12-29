@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::references;
 use crate::test_steps::{one_step, project};
 // uses of the module
 use openecraft_core::sample;
@@ -258,6 +259,24 @@ fn a_connection_definition_point_is_one_step_and_its_values_go_to_the_wires_with
 }
 
 #[test]
+fn the_shared_properties_of_a_connection_definition_point_go_to_its_wires() {
+    let mut session = session();
+    let (page, _, _, wire) = crossing(&session);
+    let Done::Id(id) = one_step(&mut session, "add_connection_definition", |s| run(s, Step::NewConnDef(page, wire))) else { panic!("an id") };
+    let start = project(&session);
+    let before = session.prj.pages[page].conn_defs.iter().find(|c| c.id == id).unwrap().clone();
+    let after = ConnDef { cross_section: "95".into(), ..before.clone() };
+    let objects = vec![(Object::ConnDef(Box::new(before)), Object::ConnDef(Box::new(after)))];
+    run(&mut session, Step::Several { page, routing: false, objects });
+    session.commit(true);
+    let pg = &session.prj.pages[page];
+    assert_eq!(pg.conn_defs.iter().find(|c| c.id == id).unwrap().cross_section, "95");
+    assert_eq!(pg.wires.iter().find(|w| w.id == wire).unwrap().cross_section, "95", "the wire under the point took it");
+    session.undo();
+    assert_eq!(project(&session), start);
+}
+
+#[test]
 fn rows_that_changed_since_the_frame_are_refused() {
     let mut session = session();
     let (page, id, tag) = cable_definition(&mut session);
@@ -348,6 +367,17 @@ fn interruption_points_are_made_incoming_or_outgoing_in_one_step() {
     one_step(&mut session, "set_interruption_direction", |s| run(s, Step::InterruptionDirection(page, rows.clone(), String::new())));
     assert!(directions(&session).iter().all(Option::is_none));
     refused(&mut session, Step::InterruptionDirection(page, vec![(rows[0].0, rows[0].1 + 1)], "Incoming".into()));
+}
+
+#[test]
+fn interruption_points_get_one_name_in_one_step() {
+    let (mut session, page, rows) = interruption_points();
+    one_step(&mut session, "rename_interruption_points", |s| run(s, Step::InterruptionName(page, rows.clone(), "L1".into())));
+    let name = |s: &Session, row: usize| s.prj.function_of(&s.prj.pages[page].symbols[row]).label.clone();
+    assert!(rows.iter().all(|&(i, _)| name(&session, i) == "L1"));
+    one_step(&mut session, "rename_interruption_points", |s| run(s, Step::InterruptionName(page, rows[..1].to_vec(), "L2".into())));
+    assert_eq!(name(&session, rows[0].0), "L2");
+    assert!(rows[1..].iter().all(|&(i, _)| name(&session, i) == "L1"));
 }
 
 /// An example with interruption points: the session, the page row and up to two of its points (rows and ids).

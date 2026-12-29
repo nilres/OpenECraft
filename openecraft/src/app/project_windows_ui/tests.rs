@@ -112,7 +112,13 @@ fn a_window_closed_over_a_failed_save_as_comes_back_with_the_error() {
             app.activate(MAIN);
         }
         app.shell.windows.remove(Pane::Project(n));
-        app.close_orphans(&ctx);
+        loop {
+            app.close_orphans(&ctx);
+            if app.folders_settled() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
         assert!(app.projects.ids().contains(&n) && app.shell.windows.of_project(n).is_some(), "{front}");
         assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error), "{:?}", app.messages.last().map(|m| &m.text));
         app.shell.windows.remove(Pane::Project(n));
@@ -121,6 +127,277 @@ fn a_window_closed_over_a_failed_save_as_comes_back_with_the_error() {
         drop(app);
         let _ = std::fs::remove_dir_all(&dir);
     }
+}
+
+/// The share of its folder does not answer: the other projects are folded as ever, and the window can be had back.
+#[test]
+fn a_closed_window_that_waits_for_its_folder_holds_up_no_other_project() {
+    let (mut app, ctx) = app();
+    let dir = std::env::temp_dir().join(format!("openecraft-window-waits-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let folder = |name: &str| {
+        let file = dir.join(name).join("plant.oecproj");
+        openecraft_core::store::ProjectFolderStore::create(&file, &openecraft_core::sample::demo_project()).unwrap();
+        file
+    };
+    let read = |file: &std::path::Path| openecraft_core::projects::read_path(file).unwrap().0;
+    let threads = || openecraft_jobs::Runner::new(|work| drop(std::thread::spawn(work)), || {});
+    let (own, other) = (folder("own"), folder("other"));
+    app.replace_project(read(&own), Some(own.display().to_string()));
+    app.session.set_runner(Some(threads()));
+    app.open_project_window(read(&other), Some(other.display().to_string()));
+    let n = *app.projects.ids().last().unwrap();
+    app.activate(n);
+    assert!(app.session.saves_per_operation());
+    app.session.set_runner(Some(threads()));
+    let held = openecraft_core::store::fold::turn(&openecraft_core::fsys::Native, other.parent().unwrap()).unwrap();
+    app.session.prj.test_edit().pages[0].name = "Other".into();
+    app.session.commit(true);
+    app.activate(MAIN);
+    app.shell.windows.remove(Pane::Project(n));
+    app.close_orphans(&ctx);
+    assert!(app.projects.ids().contains(&n), "not closed yet");
+    assert!(app.is_waiting(), "its window did not come back either");
+    assert!(!app.is_leaving());
+    // Its folds are due as ever.
+    app.session.set_clock(|| 1);
+    app.session.prj.test_edit().pages[0].name = "Own".into();
+    app.session.commit(true);
+    app.session.set_clock(|| 60_000);
+    app.session.commit(true);
+    app.session.finish_fold();
+    assert_eq!(read(&own).pages[0].name, "Own");
+    app.close_orphans(&ctx);
+    app.take_back();
+    assert!(!app.is_waiting() && app.shell.windows.of_project(n).is_some());
+    drop(held);
+    app.close_orphans(&ctx);
+    assert!(app.projects.ids().contains(&n), "it stays");
+    // Closed again, it goes with its last edit.
+    app.shell.windows.remove(Pane::Project(n));
+    let start = std::time::Instant::now();
+    while app.projects.ids().contains(&n) {
+        assert!(start.elapsed() < std::time::Duration::from_secs(30), "waited in vain");
+        app.close_orphans(&ctx);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert_eq!(read(&other).pages[0].name, "Other");
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Its last write reads in what another program changed: that is told, though its session is gone.
+#[test]
+fn a_window_closed_over_files_of_another_program_tells_them() {
+    let (mut app, ctx) = app();
+    let dir = std::env::temp_dir().join(format!("openecraft-window-notes-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let file = dir.join("plant").join("plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&file, &openecraft_core::sample::demo_project()).unwrap();
+    let read = || openecraft_core::projects::read_path(&file).unwrap().0;
+    app.open_project_window(read(), Some(file.display().to_string()));
+    let n = *app.projects.ids().last().unwrap();
+    app.activate(n);
+    let page = file.with_file_name("pages").join(format!("{}.json", app.session.prj.pages[0].id));
+    let old = std::fs::read_to_string(&page).unwrap();
+    std::fs::write(&page, old.replace(&format!("\"{}\"", app.session.prj.pages[0].name), "\"Theirs\"")).unwrap();
+    app.session.prj.test_edit().pages[0].description = "Ours".into();
+    app.session.commit(true);
+    app.activate(MAIN);
+    app.shell.windows.remove(Pane::Project(n));
+    let told = app.messages.len();
+    app.close_orphans(&ctx);
+    assert_eq!(app.projects.ids(), [MAIN]);
+    let warned = |m: &crate::app::Message| m.level == crate::style::Level::Warning && m.text.contains("Another program changed files");
+    assert!(app.messages[told..].iter().any(warned), "{:?}", app.messages[told..].iter().map(|m| &m.text).collect::<Vec<_>>());
+    let page = &read().pages[0];
+    assert_eq!((page.name.as_str(), page.description.as_str()), ("Theirs", "Ours"));
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The demo project in a folder of its own.
+fn demo_folder(name: &str) -> (std::path::PathBuf, std::path::PathBuf) {
+    let dir = std::env::temp_dir().join(format!("openecraft-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let file = dir.join("plant").join("plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&file, &openecraft_core::sample::demo_project()).unwrap();
+    (dir, file)
+}
+
+/// Chooses `file` in the file dialog, for the project in front or (`ProjectInWindow`) a window of its own.
+fn choose(app: &mut App, ctx: &egui::Context, file: &std::path::Path, purpose: Purpose) {
+    app.file_loaded(ctx, Loaded { purpose, name: file.display().to_string(), bytes: std::fs::read(file).unwrap(), folder: None, handle: None });
+    app.finish_reading(ctx);
+}
+
+/// Opens the folder of `file` in a window of its own, which comes to the front.
+fn in_window(app: &mut App, ctx: &egui::Context, file: &std::path::Path) -> u32 {
+    choose(app, ctx, file, Purpose::ProjectInWindow);
+    let n = *app.projects.ids().last().unwrap();
+    assert!(n != MAIN && app.current == MAIN, "the project of the main window stays there");
+    app.bring_to_front(n);
+    n
+}
+
+fn close_window(app: &mut App, ctx: &egui::Context, n: u32) {
+    app.bring_to_front(MAIN);
+    app.shell.windows.remove(Pane::Project(n));
+    let start = std::time::Instant::now();
+    while app.projects.ids().contains(&n) {
+        assert!(start.elapsed() < std::time::Duration::from_secs(30), "waited in vain");
+        app.close_orphans(ctx);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+}
+
+#[test]
+fn a_project_folder_opened_in_a_window_is_saved_with_every_change() {
+    let (mut app, ctx) = app();
+    let (dir, file) = demo_folder("window-saves");
+    let stored = || openecraft_core::projects::peek_path(&file).unwrap().0.pages[0].name.clone();
+    let hosted = || openecraft_core::store::local::is_hosted(&openecraft_core::fsys::Native, file.parent().unwrap());
+    let n = in_window(&mut app, &ctx, &file);
+    assert!(app.session.saves_per_operation() && app.session.is_host() && hosted());
+    app.session.set_clock(|| 1);
+    app.session.prj.test_edit().pages[0].name = "In the window".into();
+    app.session.commit(true);
+    app.session.set_clock(|| 60_000);
+    app.session.commit(true);
+    app.session.finish_fold();
+    assert_eq!(stored(), "In the window", "without a Save");
+    // Chosen again, for either window, it comes to the front instead of opening twice.
+    for purpose in [Purpose::Project, Purpose::ProjectInWindow] {
+        app.bring_to_front(MAIN);
+        choose(&mut app, &ctx, &file, purpose);
+        assert_eq!((app.current, app.projects.ids().len()), (n, 2));
+        assert!(app.messages.last().unwrap().text.contains("is open in another window already"));
+    }
+    app.session.prj.test_edit().pages[0].name = "Last".into();
+    app.session.commit(true);
+    close_window(&mut app, &ctx, n);
+    assert_eq!((stored().as_str(), hosted()), ("Last", false), "closed, the window gives the folder back");
+    assert_eq!(app.session.prj.info.name, "First");
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_window_gets_back_what_the_journal_of_a_crash_holds() {
+    use openecraft_core::engine::object::{PropRef, Value};
+    use openecraft_core::engine::{ClientId, Op, Origin, Txn, TypedOp};
+    let (mut app, ctx) = app();
+    let (dir, file) = demo_folder("window-crash");
+    let stored = || openecraft_core::projects::peek_path(&file).unwrap().0;
+    let prj = stored();
+    let op = TypedOp::set(&prj, prj.pages[0].id, PropRef::PageName, Value::Text("Before the crash".into())).unwrap();
+    // The line of a program that ended before it wrote the files.
+    let mut journal = openecraft_core::store::journal::Journal::open(openecraft_core::fsys::native(), file.parent().unwrap(), prj.client).unwrap();
+    journal.record(&Txn::new(ClientId(u64::from(prj.client)), Origin::Editor, "rename_page", 0, vec![Op::Typed(op)])).unwrap();
+    journal.flush().unwrap();
+    drop(journal);
+    assert_ne!(stored().pages[0].name, "Before the crash");
+    let n = in_window(&mut app, &ctx, &file);
+    assert_eq!(app.session.prj.pages[0].name, "Before the crash");
+    let told = app.messages.len();
+    app.tell_notes(&ctx);
+    assert!(app.messages[told..].iter().any(|m| m.text.contains("operation journal")), "{:?}", app.messages.last().map(|m| &m.text));
+    close_window(&mut app, &ctx, n);
+    assert_eq!(stored().pages[0].name, "Before the crash");
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// As while the question about its upgrade is open.
+#[test]
+fn a_folder_another_window_took_meanwhile_is_not_opened_twice() {
+    let (mut app, ctx) = app();
+    let (dir, file) = demo_folder("window-taken");
+    let name = file.display().to_string();
+    let then = crate::app::files::AfterReading::Loaded { handle: None, bytes: Vec::new(), new_window: true, target: None };
+    let release = app.read_folder_held(&ctx, name.clone(), then);
+    app.replace_project(openecraft_core::projects::read_path(&file).unwrap().0, Some(name));
+    release.send(()).unwrap();
+    app.finish_reading(&ctx);
+    assert_eq!((app.projects.ids(), app.current), (&[MAIN][..], MAIN));
+    assert!(app.session.is_host() && app.messages.last().unwrap().text.contains("is open in another window already"));
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A project opened in a window takes nothing from the question of another one, and both are answered whichever is in front.
+#[test]
+fn the_question_about_a_master_library_stays_with_its_project() {
+    use openecraft_core::model::standards::GENERAL;
+    let (mut app, ctx) = app();
+    let with_master = |folder: &str| {
+        let mut prj = Project::new_default();
+        prj.info.name = folder.into();
+        prj.standards.masters.insert(GENERAL.into(), folder.into());
+        prj
+    };
+    let asked = |app: &App| app.library_masters.asking.iter().map(|(_, folder)| folder.clone()).collect::<Vec<_>>();
+    let draw = |app: &mut App| {
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            app.dialogs.begin(false, &[]);
+            app.library_sync_window(ui.ctx());
+        })
+        .drop_without_applying_deltas();
+    };
+    app.replace_project(with_master("first master"), None);
+    app.watch_library(&ctx);
+    assert_eq!(asked(&app), ["first master"]);
+    app.open_project_window(with_master("second master"), None);
+    let second = *app.projects.ids().last().unwrap();
+    app.open_project_window(Project::new_default(), None);
+    let third = *app.projects.ids().last().unwrap();
+    for n in [second, third] {
+        app.bring_to_front(n);
+        app.watch_library(&ctx);
+    }
+    app.bring_to_front(MAIN);
+    // One after the other, without the project in front changing.
+    let mut seen = Vec::new();
+    for _ in 0..2 {
+        draw(&mut app);
+        seen.push((app.library_sync.project, asked(&app)));
+        assert_eq!(app.current, MAIN);
+        app.library_masters.asking.clear();
+    }
+    assert_eq!(seen, [(MAIN, vec!["first master".to_string()]), (second, vec!["second master".to_string()])]);
+    // The question of a window that is closed goes with it.
+    app.library_masters.asking.push((GENERAL.into(), "second master".into()));
+    app.shell.windows.remove(Pane::Project(second));
+    app.close_orphans(&ctx);
+    assert_eq!(app.projects.ids(), [MAIN, third]);
+    draw(&mut app);
+    assert!(asked(&app).is_empty() && app.library_syncs.is_empty());
+}
+
+#[test]
+fn a_window_follows_the_program_that_has_the_folder_open() {
+    let (mut app, ctx) = app();
+    let (dir, file) = demo_folder("window-follows");
+    let mut other = Session::new(Project::new_default(), None);
+    other.replace(openecraft_core::projects::read_path(&file).unwrap().0, Some(file.display().to_string()), None);
+    assert!(other.is_host());
+    let n = in_window(&mut app, &ctx, &file);
+    assert!(app.session.follows_host() && !app.session.is_host());
+    app.session.prj.test_edit().pages[0].name = "In the window".into();
+    app.session.commit(true);
+    let start = std::time::Instant::now();
+    while other.prj.pages[0].name != "In the window" || app.session.dirty() {
+        assert!(start.elapsed() < std::time::Duration::from_secs(30), "waited in vain");
+        other.serve_clients(true);
+        app.serve_other_programs(&ctx);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    close_window(&mut app, &ctx, n);
+    assert!(other.is_host(), "the other program goes on with it");
+    drop(app);
+    drop(other);
+    assert_eq!(openecraft_core::projects::peek_path(&file).unwrap().0.pages[0].name, "In the window");
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
@@ -369,6 +646,8 @@ fn a_project_folder_open_in_one_window_is_not_opened_in_a_second_one() {
     let (mut app, ctx) = app();
     let other = second(&mut app, "Second");
     app.bring_to_front(MAIN);
+    // A frame made the edits a step: one still open is asked about before another project takes the place.
+    app.session.commit(true);
     app.file_loaded(&ctx, load(Purpose::Project));
     app.finish_reading(&ctx);
     assert!(app.session.is_host());
@@ -483,6 +762,26 @@ fn the_rights_of_a_shared_project_are_those_of_its_window_only() {
     assert!(!app.cmd_enabled(Cmd::PrintAll) && !app.cmd_enabled(Cmd::SaveAs));
 }
 
+/// Roadmap 2.25: what the Compare pane compares with belongs to a project, not to the pane.
+#[test]
+fn each_project_is_compared_with_its_own_source() {
+    let (mut app, _ctx) = app();
+    let n = second(&mut app, "Second");
+    app.compare_ui.open = true;
+    let revision = (*app.session.prj).clone();
+    app.compare_ui.set_state("Revision A".into(), revision);
+    app.activate(n);
+    assert!(app.compare_ui.source.is_none() && app.compare_ui.open, "the pane stays open and has nothing of the first project");
+    app.activate(MAIN);
+    assert_eq!(app.compare_ui.source.as_ref().map(|s| s.0.as_str()), Some("Revision A"));
+    // Another project in place of it.
+    let mut other = Project::new_with_id();
+    other.info.name = "Third".into();
+    app.replace_project(other, None);
+    assert_eq!(app.session.prj.info.name, "Third");
+    assert!(app.compare_ui.source.is_none());
+}
+
 /// A translation run shown for one project is never applied to another, and waits for its own.
 #[test]
 fn a_translation_run_stays_with_its_project() {
@@ -520,4 +819,48 @@ fn a_project_opened_beside_draws_with_the_graphics_card_from_its_first_frame() {
     let n = second(&mut app, "Second");
     app.bring_to_front(n);
     assert!(app.editor.gpu_pages);
+}
+
+/// Another program releases a page while a window of its own has the project open, in front or behind the main window: the
+/// step made there on this page is left out whole, the other one goes into the files.
+#[test]
+fn a_step_in_a_window_on_a_page_released_meanwhile_is_left_out() {
+    for behind in [false, true] {
+        let (mut app, ctx) = app();
+        let (dir, file) = demo_folder(&format!("window-released-{behind}"));
+        let stored = || openecraft_core::projects::peek_path(&file).unwrap().0;
+        let was = stored().pages[0].name.clone();
+        let n = in_window(&mut app, &ctx, &file);
+        app.session.set_clock(|| 1);
+        let mut theirs = stored();
+        theirs.pages[0].locked = true;
+        let name = format!("pages/{}.json", theirs.pages[0].id);
+        std::fs::write(file.with_file_name(&name), &openecraft_core::storage::split(&theirs).unwrap()[&name]).unwrap();
+        for (page, name) in [(0, "Ours"), (1, "Free")] {
+            app.session.prj.test_edit().pages[page].name = name.into();
+            app.session.commit(true);
+        }
+        app.session.set_clock(|| 60_000);
+        app.session.commit(true);
+        if behind {
+            app.bring_to_front(MAIN);
+        }
+        let start = std::time::Instant::now();
+        while app.session_of(n).is_some_and(|s| s.dirty() || !s.prj.pages[0].locked) {
+            assert!(start.elapsed() < std::time::Duration::from_secs(30), "waited in vain");
+            app.serve_other_programs(&ctx);
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+        let session = app.session_of(n).unwrap();
+        let shown: &Project = &session.prj;
+        for prj in [&stored(), shown] {
+            assert_eq!((prj.pages[0].name.as_str(), prj.pages[0].locked, prj.pages[1].name.as_str()), (was.as_str(), true, "Free"), "{behind}");
+        }
+        let waiting = session.replay_conflicts();
+        assert!(waiting.len() == 1 && waiting[0].step.is_some(), "{behind}: it waits for the user");
+        close_window(&mut app, &ctx, n);
+        assert_eq!(app.session.replay_conflicts().len(), 0, "the main project has none of it");
+        drop(app);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

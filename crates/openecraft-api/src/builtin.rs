@@ -104,11 +104,12 @@ pub fn current_names(command: &str, args: &serde_json::Map<String, serde_json::V
 /// `list_` or `get_`. A command that shows something and changes it when given values
 /// (`panel_rules`) is not one of them.
 const READ: &[&str] = &[
+    "made_by", "show_component_tree",
     "show_route", "project_statistics", "share_link", "check_panel", "panel_thermal", "cnc_machines", "machining_plan", "copper_bars", "production_status", "calculate_lighting", "estimate_luminaires",
     "plot", "locate", "run_report_definition", "measure", "check_settings", "preview_core_labels", "preview_cable_definition",
     "short_circuit", "load_calculation", "emc_check", "electrical_sizing", "verify_project", "harness_data", "harness_topology",
     "integration_status", "preplanning", "refinement_diff", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
-    "fitting_places", "enclosure_weight", "make_macro", "define_macro", "set_macro_representation", "simulate", "temperature_rise", "plan_symbols", "trace_wire_routes",
+    "fitting_places", "enclosure_weight", "make_macro", "define_macro", "set_macro_representation", "generate_macros", "simulate", "temperature_rise", "plan_symbols", "trace_wire_routes",
     "grid_operators", "grid_requirements", "export_grid_profiles", "module_fill", "plan_meter_cabinet", "cnc_program", "copper_bar_program", "export_enclosure_configuration",
     "eval_format", "check_format", "query_property", "library_items", "resolve_library_item", "compare_projects", "revision_changes", "verify_incoming", "structure_notation",
     "open_templates", "unpaired_functions", "unused_cores",
@@ -125,10 +126,10 @@ pub fn effect(name: &str) -> Effect {
 pub fn right(name: &str) -> Option<FunctionRight> {
     use FunctionRight::*;
     Some(match name {
-        "copy_library_item" | "copy_symbol_to_project" | "delete_symbol_definition" | "rename_symbol_definition" | "retire_symbol_definition" | "define_script" | "delete_script" | "create_symbol_from_image" | "import_eplan_symbol_definitions" | "import_kicad_symbols" | "make_macro" | "define_macro" | "set_macro_representation" | "save_panel_macro" | "pin_library_item" | "remove_library_item" | "remove_unused_library_items" | "resolve_library_item" | "sync_library" | "save_property_scheme" | "edit_property_schemes" | "set_import_scheme" | "remove_import_scheme" | "set_export_profile" | "remove_export_profile" => EditLibrary,
-        "pin_library_revision" | "set_library_follow" | "set_library_master" | "copy_symbol_for_all" | "update_macro" | "update_panel_macro" | "rename_property_scheme" | "save_page_template" | "copy_page_template" | "delete_page_template" | "set_revision_index_scheme" | "set_numbering_scheme" | "set_comparison_scheme" => EditLibrary,
+        "generate_macros" | "copy_library_item" | "copy_symbol_to_project" | "delete_symbol_definition" | "rename_symbol_definition" | "retire_symbol_definition" | "define_script" | "delete_script" | "create_symbol_from_image" | "import_eplan_symbol_definitions" | "import_kicad_symbols" | "make_macro" | "define_macro" | "set_macro_representation" | "save_panel_macro" | "pin_library_item" | "remove_library_item" | "remove_unused_library_items" | "resolve_library_item" | "sync_library" | "save_property_scheme" | "edit_property_schemes" | "set_import_scheme" | "remove_import_scheme" | "set_export_profile" | "remove_export_profile" => EditLibrary,
+        "pin_library_revision" | "set_library_follow" | "set_library_master" | "copy_symbol_for_all" | "update_macro" | "update_panel_macro" | "rename_property_scheme" | "delete_property_scheme" | "save_page_template" | "copy_page_template" | "delete_page_template" | "set_revision_index_scheme" | "set_numbering_scheme" | "set_comparison_scheme" => EditLibrary,
         "set_title_block" | "title_block_from_dxf" | "rename_title_block" | "delete_title_block" | "set_default_title_block" => EditLibrary,
-        "select_part" | "set_part_mounting" | "set_part_macro" | "select_variants" | "set_part_data" | "apply_cable_part" | "select_line" | "set_harness_part" | "set_part_photometry" | "add_device_part" | "set_device_part_quantity" | "add_accessory" | "add_accessories" | "set_accessory_list" | "set_part_accessory" | "remove_part_accessory" | "replace_part" | "save_project_part" | "replace_device_part" | "remove_device_part" | "assign_part" | "define_plug" | "set_plug_contacts" => EditParts,
+        "select_part" | "set_part_mounting" | "set_part_macro" | "select_variants" | "set_part_data" | "apply_cable_part" | "select_line" | "set_harness_part" | "set_part_photometry" | "add_device_part" | "set_device_part_quantity" | "add_accessory" | "add_accessories" | "set_accessory_list" | "set_part_accessory" | "remove_part_accessory" | "replace_part" | "save_project_part" | "delete_project_part" | "replace_device_part" | "remove_device_part" | "assign_part" | "define_plug" | "set_plug_contacts" => EditParts,
         "generate_meter_cabinet" | "generate_lines" | "generate_from_specification" | "run_report_definition" | "continue_report_page" => Generate,
         "set_revision_marking" | "edit_revision" | "delete_revision" | "lock_page" | "lock_pages" | openecraft_core::model::protection::SET_PROTECTION => Release,
         "import_symbols" | "edit_builtin_symbol" | "import_forms" | "import_page_templates" | "import_plot_styles" | "import_check_scheme" | "import_eplan_symbols" | "import_property_library" | "title_block_from_file" | "add_title_block_image" => EditLibrary,
@@ -136,7 +137,7 @@ pub fn right(name: &str) -> Option<FunctionRight> {
         "generate_pages" | "generate_preplanning_pages" | "generate_from_specification_file" => Generate,
         "export_enclosure_configuration" | "export_grid_profiles" | "share_link" | "cnc_program" | "copper_bar_program" => Export,
         "export_settings" | "export_check_scheme" | "export_symbol_file" | "export_property_library" | "export_structure_template" | "export_document" | "export_collected_file" | "title_block_to_file" | "output_reports" | "integration_export" => Export,
-        "save_macro" | "copy_project" | "archive_project" | "extract_subproject" | "save_project_template" | "vault_upload" => Export,
+        "save_macro" | "generate_macro_files" | "copy_project" | "archive_project" | "extract_subproject" | "save_project_template" | "vault_upload" => Export,
         _ => return None,
     })
 }
@@ -322,17 +323,17 @@ pub fn add_ctx_commands(reg: &mut Registry, specs: &[CtxSpec]) -> Result<(), Str
 pub const TYPED: &[&str] = &[
     // pages
     "list_pages", "get_page", "list_cross_references", "list_sections",
-    "list_page_types", "define_page_type", "set_page_type", "delete_page", "duplicate_pages", "sort_pages", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
+    "list_page_types", "define_page_type", "set_page_type", "delete_page", "duplicate_pages", "sort_pages", "renumber_page", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
     // devices
-    "add_device_part", "set_device_part_quantity", "add_accessory", "select_part", "select_variants", "set_part_data", "replace_part", "save_project_part", "remove_device_part", "replace_device_part", "add_accessories", "list_accessory_lists", "set_accessory_list", "set_part_accessory", "remove_part_accessory", "set_part_mounting", "set_part_macro",
+    "add_device_part", "set_device_part_quantity", "add_accessory", "select_part", "select_variants", "set_part_data", "replace_part", "save_project_part", "delete_project_part", "remove_device_part", "replace_device_part", "add_accessories", "list_accessory_lists", "set_accessory_list", "set_part_accessory", "remove_part_accessory", "set_part_mounting", "set_part_macro",
     // structure
     "define_structure", "remove_structure", "move_structure", "tidy_structure", "set_structure_aspects", "structure_notation", "set_structure_notation", "set_page_tree", "set_work_area", "delete_work_area",
     // wiring
     "renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks",
     // drawing
     "merge_symbol_definitions", "set_pin_connection_directions", "set_pin_designation_side", "import_ema", "set_symbol_junction_paths", "wire_settings",
-    "insert_macro", "update_macro", "set_macro_values", "create_symbol_from_image", "import_eplan_symbol_definitions", "make_macro", "define_macro", "set_macro_representation", "list_symbols", "place_symbol", "place_function", "move_placement", "remove_placement", "link_placement", "set_main_function", "replace_symbol", "list_symbol_replacements", "list_symbol_types", "copy_symbol_to_project", "copy_symbol_for_all", "delete_symbol_definition", "rename_symbol_definition", "retire_symbol_definition", "replace_symbol_for_all", "set_symbol_inputs", "define_symbol_inputs", "place_part", "update_symbol", "place_pin_label", "list_points", "set_point_property", "reset_point_property", "place_contact_image", "add_wire", "connect", "update_wire",
-    "add_text", "update_text", "set_shape_arrows", "set_shape_line_type", "get_shape_segments", "set_shape_point", "set_shape_segment", "set_arc_angles", "insert_shape_point", "remove_shape_point", "list_line_types", "set_line_type", "remove_line_type", "set_layer_line_type", "add_shape", "update_shape", "move_layer", "move_symbol", "rename_layer", "remove_layer", "move_items", "move_wire_end", "align_items", "distribute_items", "bring_to_front", "send_to_back", "place_interruption_texts", "copy_items", "delete_items",
+    "define_macro_box", "generate_macros", "insert_macro", "update_macro", "set_macro_values", "create_symbol_from_image", "import_eplan_symbol_definitions", "make_macro", "define_macro", "set_macro_representation", "list_symbols", "place_symbol", "place_function", "move_placement", "remove_placement", "link_placement", "set_main_function", "replace_symbol", "list_symbol_replacements", "list_symbol_types", "copy_symbol_to_project", "copy_symbol_for_all", "delete_symbol_definition", "rename_symbol_definition", "retire_symbol_definition", "replace_symbol_for_all", "set_symbol_inputs", "define_symbol_inputs", "place_part", "update_symbol", "place_pin_label", "list_points", "set_point_property", "reset_point_property", "place_contact_image", "add_wire", "connect", "update_wire",
+    "add_text", "update_text", "set_shape_arrows", "set_shape_line_type", "get_shape_segments", "set_shape_point", "set_shape_segment", "set_arc_angles", "insert_shape_point", "remove_shape_point", "list_line_types", "set_line_type", "remove_line_type", "set_layer_line_type", "add_shape", "update_shape", "move_layer", "move_symbol", "rename_layer", "remove_layer", "move_items", "move_wire_end", "align_items", "distribute_items", "bring_to_front", "send_to_back", "bring_forward", "send_backward", "place_interruption_texts", "set_interruption_direction", "rename_interruption_points", "copy_items", "delete_items",
     "route", "autoconnect", "preview_core_labels", "align_core_labels", "list_text_fields", "move_text", "format_text", "reset_text", "copy_text_settings", "preview_cable_definition", "apply_cable_definition", "add_cable_definition",
     "add_connection_definition", "place_definition_point", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle
@@ -384,8 +385,8 @@ pub const TYPED: &[&str] = &[
     // terminals
     "list_strips", "add_strip", "add_spare_terminal", "get_strip", "set_terminal", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip", "renumber_jumpers",
     // config, device boxes, devices
-    "list_macro_boxes", "get_configuration", "list_device_boxes", "list_devices", "list_placements", "list_accessories", "list_unplaced", "list_unplaced_devices",
-    "set_option", "delete_option", "add_rule", "delete_rule", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
+    "list_macro_boxes", "get_configuration", "made_by", "show_component_tree", "list_device_boxes", "list_devices", "list_placements", "list_accessories", "list_unplaced", "list_unplaced_devices",
+    "set_option", "delete_option", "add_rule", "delete_rule", "list_config_instances", "create_config_instance", "set_config_values", "pin_component", "delete_config_instance", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
     "rename_device", "delete_device", "rename_symbol_device", "renumber_devices", "device_tags", "next_device_tag",
     "open_templates", "unpaired_functions", "place_open_template",
     // electrical, field, grid, installation
@@ -415,7 +416,7 @@ pub const TYPED: &[&str] = &[
     "list_property_schemes", "list_unused_property_schemes", "list_property_gallery", "add_gallery_property", "enter_automatic_function_texts",
     "rename_cable", "define_property", "define_replacement_table", "remove_replacement_table", "rename_property", "remove_property_definition",
     "set_properties", "reset_property", "freeze_property", "set_protection", "set_project_defaults", "remove_disallowed_values", "define_function", "remove_function_definition",
-    "assign_function_definition", "save_property_scheme", "rename_property_scheme", "apply_property_scheme", "edit_property_schemes", "arrange_symbol_text",
+    "assign_function_definition", "save_property_scheme", "rename_property_scheme", "delete_property_scheme", "apply_property_scheme", "edit_property_schemes", "arrange_symbol_text",
     "set_default_property_scheme", "place_property", "place_list_property", "remove_placed_property", "reset_placed_property",
     // structure, tables, wiring
     "list_structure", "list_structure_boxes", "list_type_designations", "list_letter_classes", "list_letter_codes", "trace_wire_routes", "list_connections", "list_nets", "find_shorts", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",

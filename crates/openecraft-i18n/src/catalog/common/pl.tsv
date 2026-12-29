@@ -4,6 +4,7 @@
 (no structure)	(brak struktury)
 (none)	(brak)
 (optional)	(opcjonalnie)
+(several)	(różne)
 --json needs a JSON object	--json wymaga obiektu JSON
 3D	3D
 3D model	Model 3D
@@ -186,7 +187,7 @@ Deny	Odmów
 Depth	Głębokość
 Descending	Malejąco
 Description	Opis
-Description (page macros: default the page description)	Opis (makra stron: domyślnie opis strony)
+Description (for a whole page: default the page description)	Opis (dla całej strony: domyślnie opis strony)
 Designation	Oznaczenie
 Device	Urządzenie
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Urządzenie (generator PV), do którego należą moduły; jego części liczą je wtedy w zestawieniu materiałów
@@ -351,7 +352,7 @@ Invalid item number: {}	Nieprawidłowy numer elementu: {}
 Invalid segment name: {}	Nieprawidłowa nazwa segmentu: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nie jest powiązany z właścicielami tych nazw ani przez nich zatwierdzony lub sponsorowany.
 Italic	Kursywa
-Item ids (default: the whole page as a page macro)	Identyfikatory elementów (domyślnie: cała strona jako makro strony)
+Item ids (default: the whole page)	Identyfikatory elementów (domyślnie: cała strona)
 Items	Elementy
 Its MPP tracker (input), from 1	Jego tracker MPP (wejście), od 1
 Job	Zlecenie
@@ -549,6 +550,7 @@ Not placed	Nie umieszczono
 Not rated	Nieoceniane
 Not signed	Niepodpisany
 Not tested	Nie badano
+Not verified	Niezweryfikowane
 Note	Uwaga
 Notes	Notatki
 Number	Numer
@@ -563,6 +565,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
 Only web and e-mail addresses (http, https, mailto) are links	Tylko adresy internetowe i e-mail (http, https, mailto) są linkami
+Open	Otwarte
 Open link	Otwórz łącze
 Open the dialogs again that were open at exit in the reopened project	Otwórz ponownie w ponownie otwartym projekcie okna dialogowe otwarte przy zamykaniu
 OpenECraft	OpenECraft
@@ -605,6 +608,7 @@ Page templates	Szablony stron
 Page to put it under	Strona, pod którą go umieścić
 Page type	Typ strony
 Page {}	Strona {}
+Page {} is generated and cannot be edited	Strona {} jest generowana i nie można jej edytować
 Page {} of {}	Strona {} z {}
 Page {}: {}	Strona {}: {}
 Pages	Strony
@@ -770,7 +774,6 @@ Roof	Dach
 Room	Pomieszczenie
 Room (location, e.g. +ROOM1); without: every room	Pomieszczenie (lokalizacja, np. +ROOM1); bez: każde pomieszczenie
 Rooms	Pomieszczenia
-Rotation	Obrót
 Round	Okrągły
 Route	Prowadź
 Routing	Prowadzenie
@@ -1022,8 +1025,8 @@ Wires	Przewody
 Wiring	Okablowanie
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Wykonuje się tam pracę niebezpieczną w ciemności: obszar zachowuje podczas pracy awaryjnej jedną dziesiątą swojego natężenia oświetlenia, co najmniej 15 lx
 Working plane	Płaszczyzna robocza
-X position in mm (window macros)	Położenie X w mm (makra okien)
-Y position in mm, downwards (window macros)	Położenie Y w mm, w dół (makra okien)
+X position in mm (not for a whole page)	Położenie X w mm (nie dla całej strony)
+Y position in mm, downwards (not for a whole page)	Położenie Y w mm, w dół (nie dla całej strony)
 Yes	Tak
 Yes / no	Tak / nie
 Zs max (Ω)	Zs maks. (Ω)
@@ -1076,9 +1079,7 @@ yes	tak
 {} on page {}	{} na stronie {}
 {} parts	Artykuły: {}
 {} projects	Projekty: {}
-{} symbols	Symbole: {}
 {} users	Użytkownicy: {}
-{} wires	Przewody: {}
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, razem z przewodem do {}
 {}: {}	{}: {}

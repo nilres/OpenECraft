@@ -10,7 +10,8 @@
 //!     cargo bench -p openecraft-canvas --bench frame -- big drag   # one scenario of one size
 //!
 //! Scenarios: 120 frames panning, 60 zooming, 120 dragging a symbol one grid step each (the
-//! session's refresh after each, measured apart as the app runs it) and 60 alternating
+//! session's commit and refresh after each, measured apart as the app runs them: the commit, the look
+//! for a new analysis and the device index, and both parts together as the whole frame) and 60 alternating
 //! between 1.0 and 1.5 pixels per point (two windows of different scale); on the big page,
 //! whose frames take seconds with the painter, a twelfth of these. Per frame: the
 //! processor time of the canvas (UI pass and tessellation; median and 95th percentile), the
@@ -18,6 +19,8 @@
 //! glow painter would make of the tessellated output. The time of the graphics card itself
 //! is not measured here: no runner has one; the frame statistics of the editor
 //! (`frame_stats`) are to gain it for a run by hand.
+//!
+//! The project of 5,000 pages is opened without the checks: they are no part of a frame and take hours on it.
 //!
 //! `hit` (also run by `all` and without a size): 2,000 hit tests of the pointer (`Editor::hit`) and 2,000 object snaps of all
 //! kinds on a page of 50,000 objects, each timed on its own (roadmap 1.5: under 1 ms).
@@ -57,9 +60,11 @@ struct Budget {
 const PAN: Budget = Budget { name: "pan, canvas", unit: "ms", target: Some(16.0), limit: [5.0, 5.0, 16.0] };
 const ZOOM: Budget = Budget { name: "zoom, canvas", unit: "ms", target: Some(16.0), limit: [5.0, 5.0, 30.0] };
 const DRAG: Budget = Budget { name: "drag, canvas", unit: "ms", target: Some(16.0), limit: [35.0, 35.0, 5_000.0] };
-/// The session's commit and refresh of a drag frame; on 5,000 pages its history and analysis
-/// grow with the project (plan question 1), so that limit stays wide until measured nightly.
-const DRAG_SESSION: Budget = Budget { name: "drag, session", unit: "ms", target: None, limit: [60.0, 10_000.0, 100.0] };
+/// The session's commit and refresh of a drag frame. Nothing is committed or analysed while the mouse is
+/// down; the device index is brought up to date in place, a copy of it exceeds the limit on 5,000 pages.
+const DRAG_SESSION: Budget = Budget { name: "drag, session", unit: "ms", target: None, limit: [10.0, 10.0, 100.0] };
+/// Canvas and session of the same drag frame together: what the 60 fps of roadmap 1.4 are about.
+const DRAG_FRAME: Budget = Budget { name: "drag, whole frame", unit: "ms", target: Some(16.0), limit: [25.0, 25.0, 5_100.0] };
 const SCALE: Budget = Budget { name: "scale 1/1.5, canvas", unit: "ms", target: Some(16.0), limit: [10.0, 10.0, 1_500.0] };
 /// The median of the bytes a pan frame uploads: the target of the retained scene is none of geometry.
 const PAN_BYTES: Budget = Budget { name: "pan, upload per frame,", unit: "KB", target: Some(0.0), limit: [2_000.0, 2_000.0, 100.0] };
@@ -74,6 +79,8 @@ const SNAP: Budget = Budget { name: "object snap", unit: "µs", target: Some(100
 struct Frames {
     canvas: Vec<f64>,
     session: Vec<f64>,
+    /// The parts of the session's time: the commit, the look for a new analysis, the device index.
+    parts: [Vec<f64>; 3],
     bytes: Vec<f64>,
     calls: Vec<f64>,
     /// Font textures uploaded whole after the first frame: atlas rebuilds.
@@ -120,7 +127,12 @@ impl Harness {
 
     /// [`Harness::new`] with the retained scene (`gpu_pages`) or the painter.
     fn drawn(prj: openecraft_core::model::Project, page: usize, gpu_pages: bool) -> Harness {
-        let plugins = Plugins::new(Vec::<String>::new());
+        let mut plugins = Plugins::new(Vec::<String>::new());
+        if prj.pages.len() >= BENCH_SIZES[1] {
+            let checking: Vec<String> = plugins.list().iter().filter(|l| !l.registry.checks.is_empty()).map(|l| l.info.id.clone()).collect();
+            checking.iter().for_each(|id| plugins.set_enabled(id, false));
+            assert_eq!(plugins.checks().count(), 0);
+        }
         let mut session = Session::new(prj, None);
         session.wait_opened(&plugins);
         let ctx = egui::Context::default();
@@ -157,12 +169,19 @@ impl Harness {
         let prims = self.ctx.tessellate(out.shapes, out.pixels_per_point);
         let canvas = at.elapsed().as_secs_f64() * 1000.0;
         self.session.index = idx;
-        let at = Instant::now();
+        let mut parts = [0.0; 3];
         if let Some(editing) = editing {
+            let mut at = Instant::now();
+            let mut lap = |part: &mut f64| *part = std::mem::replace(&mut at, Instant::now()).elapsed().as_secs_f64() * 1000.0;
             self.session.commit(!editing);
+            lap(&mut parts[0]);
+            // The refresh looks for a new analysis first and finds this one: what is left of it is the index.
+            self.session.refresh_analysis(&self.plugins);
+            lap(&mut parts[1]);
             self.session.refresh(&self.plugins, editing);
+            lap(&mut parts[2]);
         }
-        let session = at.elapsed().as_secs_f64() * 1000.0;
+        let session = parts.iter().sum();
         let (mut bytes, mut calls, mut atlas) = (0, 0, 0);
         let scene = self.ed.scene_stats.unwrap_or_default();
         for p in &prims {
@@ -184,6 +203,7 @@ impl Harness {
         if let Some(f) = f {
             f.canvas.push(canvas);
             f.session.push(session);
+            f.parts.iter_mut().zip(parts).for_each(|(all, part)| all.push(part));
             f.bytes.push(bytes as f64 / 1024.0);
             f.calls.push(calls as f64);
             f.scene.push(scene.bytes as f64 / 1024.0);
@@ -403,7 +423,10 @@ fn main() {
         if run("drag") {
             let f = drag(&mut h, n(120));
             ok &= report(&what, size, &DRAG, stat(&f.canvas), &times(&f));
-            ok &= report(&what, size, &DRAG_SESSION, stat(&f.session), &format!("   (median {:.1} ms)", median(&f.session)));
+            let [commit, analysis, index] = f.parts.each_ref().map(|part| median(part));
+            ok &= report(&what, size, &DRAG_SESSION, stat(&f.session), &format!("   (median {:.1} ms: commit {commit:.2}, analysis {analysis:.2}, device index {index:.2})", median(&f.session)));
+            let whole: Vec<f64> = f.canvas.iter().zip(&f.session).map(|(canvas, session)| canvas + session).collect();
+            ok &= report(&what, size, &DRAG_FRAME, stat(&whole), &format!("   (median {:.1} ms)", median(&whole)));
         }
     }
     if !ok {

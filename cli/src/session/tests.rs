@@ -92,6 +92,36 @@ fn split_projects_are_saved_in_place() {
 }
 
 #[test]
+fn a_project_folder_moved_into_a_folder_of_its_own_replaces_no_project_there() {
+    let dir = temp_dir("session-place-taken");
+    std::fs::write(dir.join("notes.txt"), "other files").unwrap();
+    let there = dir.join("plant").join("plant.oecproj");
+    ProjectFolderStore::create(&there, &openecraft_core::sample::demo_project()).unwrap();
+    let files = || {
+        let (mut files, mut dirs) = (std::collections::BTreeMap::new(), vec![dir.clone()]);
+        while let Some(next) = dirs.pop() {
+            for path in std::fs::read_dir(next).unwrap().flatten().map(|e| e.path()) {
+                if path.is_dir() {
+                    dirs.push(path);
+                } else {
+                    files.insert(path.clone(), std::fs::read(&path).unwrap());
+                }
+            }
+        }
+        files
+    };
+    let before = files();
+    for origin in [engine::Origin::Cli, engine::Origin::Mcp] {
+        let mut s = session();
+        s.origin = origin;
+        s.replace(Project::new_default(), None);
+        let refused = s.save(Some(dir.join("plant.oecproj").to_str().unwrap())).unwrap_err();
+        assert!(refused.contains(there.parent().unwrap().to_str().unwrap()), "{refused}");
+        assert!(files() == before && s.path.is_none(), "nothing of the project there changes");
+    }
+}
+
+#[test]
 fn a_save_keeps_the_changes_another_program_made_to_a_split_project() {
     let dir = temp_dir("session-foreign");
     let index = dir.join("demo.oecp");
@@ -133,6 +163,30 @@ fn a_save_keeps_the_changes_another_program_made_to_a_split_project() {
     assert_eq!(check.project().unwrap().pages[1].description, "Theirs again");
     // Under another name the project can still be saved.
     mine.save(Some(dir.join("mine").join("demo.oecp").to_str().unwrap())).unwrap();
+}
+
+/// Values of properties are in files of their own: those another program wrote reach the project of a run that saves over them.
+#[test]
+fn a_save_takes_over_the_property_values_another_program_wrote() {
+    use openecraft_core::model::{prop_value::PropValue, properties::PropId};
+    let dir = temp_dir("session-foreign-values");
+    let index = dir.join("demo.oecp");
+    let mut mine = session();
+    mine.replace(openecraft_core::sample::demo_project(), None);
+    mine.save(Some(index.to_str().unwrap())).unwrap();
+    let page = mine.project().unwrap().pages[1].id;
+    let mut theirs = session();
+    theirs.open(index.to_str().unwrap()).unwrap();
+    theirs.edit("", |p| p.property_rows.set(page, PropId(5), 0, Some(PropValue::Bool(true)))).unwrap();
+    theirs.save(None).unwrap();
+
+    mine.edit("", |p| p.pages[2].description = "Mine".into()).unwrap();
+    mine.save(None).unwrap();
+    let mut check = session();
+    check.open(index.to_str().unwrap()).unwrap();
+    for prj in [mine.project().unwrap(), check.project().unwrap()] {
+        assert_eq!((prj.property_rows.get(page, PropId(5), 0), prj.pages[2].description.as_str()), (Some(&PropValue::Bool(true)), "Mine"));
+    }
 }
 
 #[test]

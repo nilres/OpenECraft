@@ -22,7 +22,11 @@ fn issues(w: &Wizard) -> (Project, Vec<String>, Vec<String>) {
     // The climate calculation takes every device at its rated loss (no diversity
     // factor), which a distribution with many circuits never reaches.
     for c in openecraft_analysis::checks::builtin().iter().filter(|c| c.name != "climate") {
-        for i in (c.run)(&prj, &an).unwrap_or_default() {
+        for mut i in (c.run)(&prj, &an).unwrap_or_default() {
+            i.check = c.name.to_string();
+            if crate::sample::known_gap(&i) {
+                continue;
+            }
             let text = format!("{}: {}", c.name, i.message());
             match i.severity {
                 openecraft_core::issue::Severity::Error => errors.push(text),

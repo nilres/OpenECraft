@@ -236,6 +236,23 @@ pub(crate) fn one_item_file(path: &str) -> bool {
     })
 }
 
+/// The record the item of the library file `rel` is taken out of: a file of `data/`, its folder (`data/parts/`) or the index.
+pub(crate) fn record_of(rel: &str) -> Option<String> {
+    let kind = kind_of(rel)?;
+    let own = KINDS.iter().find(|k| k.name == kind && standard_of(rel) == Some(STANDARD));
+    Some(match own.map(|k| &k.source) {
+        Some(Source::List { folder, .. }) => format!("data/{folder}/"),
+        Some(Source::Whole { file, .. } | Source::Map { file, .. } | Source::One { file, .. }) => file.to_string(),
+        // The index holds all items of the other standards.
+        None => INDEX.to_string(),
+    })
+}
+
+/// The kind of the item of the library file `rel` as [`with_files`] names it.
+pub(crate) fn kind_of_file(rel: &str) -> Option<String> {
+    Some(kind_in(standard_of(rel)?, kind_of(rel)?))
+}
+
 /// Whether `rel` is a library file of the parts: of a part, or their order.
 pub(crate) fn part_file(rel: &str) -> bool {
     rel.starts_with(&item_dir(&KINDS[0])) || rel == order_path(&KINDS[0])
@@ -1156,7 +1173,7 @@ pub fn with_files(prj: &Project, kinds: &BTreeSet<String>, change: impl FnOnce(&
 }
 
 /// Puts the items of `kind` and their IDs of `from` into `out`.
-fn take_kind(out: &mut Project, from: &Project, kind: &str) {
+pub(crate) fn take_kind(out: &mut Project, from: &Project, kind: &str) {
     if let Some((standard, kind)) = kind.split_once('/') {
         return out.standards.take(standard, kind, &from.standards);
     }

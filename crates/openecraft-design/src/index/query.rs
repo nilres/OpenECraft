@@ -189,7 +189,8 @@ impl IndexDb {
 
     /// Like [`IndexDb::build`] for a project that differs from the last one by `changes`
     /// only: a page they do not name is not compared, the symbol table only when they
-    /// name more than pages. `None`: compare everything.
+    /// name more than pages. `None`: compare everything. An index of an earlier call that is still held
+    /// makes the pages that changed copy it whole: give it up first.
     pub fn build_changed(&mut self, prj: &Project, changes: Option<&ChangeSet>) -> Index {
         self.compared = 0;
         self.builds += 1;

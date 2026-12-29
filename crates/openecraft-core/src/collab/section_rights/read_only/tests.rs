@@ -637,9 +637,33 @@ fn a_branch_leaves_the_macros_the_project_keeps() {
     lib.macros[0].description = "Newer".into();
     assert_eq!(update(&prj, &lib), (0, 0, None, true));
     assert_eq!(update(&on_branch(prj.clone()), &lib), (0, 0, None, false));
+    // One a standard of the project has is not taken from the library, so nothing is kept back.
+    let mut acme = prj.clone();
+    acme.standards.order = vec!["acme".into()];
+    acme.standards.libraries.entry("acme".into()).or_default().component_class = prj.component_classes.clone();
+    assert_eq!(kept_boxes(&on_branch(acme.clone()), &lib, None, &[&held::read_only(&on_branch(acme.clone()))]), Default::default());
+    assert_eq!(update(&acme, &lib), (0, 0, None, false));
     lib.macros[0].clip.symbols[0].rot = 1;
     assert_eq!(update(&prj, &lib), (0, 1, None, true));
     assert_eq!(update(&on_branch(prj), &lib), (1, 0, Some(1), false));
+}
+
+/// An update brings the macros a configuration can contain, but not on a branch.
+#[test]
+fn a_branch_brings_no_macro_a_configuration_lacks() {
+    use crate::macro_boxes;
+    use crate::model::config::ConfigInstance;
+    let (mut prj, lib) = with_parameters();
+    let macro_name = lib.macros[0].name.clone();
+    prj.component_classes.retain(|k| k.name != macro_name);
+    prj.configuration.instances.push(ConfigInstance { id: 6000, name: "North".into(), macro_name: macro_name.clone(), ..Default::default() });
+    for (prj, brought) in [(prj.clone(), true), (on_branch(prj), false)] {
+        let (kept, _) = kept_boxes(&prj, &lib, None, &[&held::read_only(&prj)]);
+        let mut next = prj.clone();
+        macro_boxes::update_except(&mut next, &lib, None, &kept);
+        assert_eq!(crate::macros::kept(&next, &macro_name).is_some(), brought);
+        assert_eq!(held::refused(&prj, &next, "edit"), None);
+    }
 }
 
 /// The macros of [`with_parameters`] change in place, so less is kept than when a box is drawn anew: again exactly what the

@@ -11,7 +11,7 @@
 use std::collections::{HashMap, HashSet};
 
 use serde::de::DeserializeOwned;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Value as Json;
 
 use crate::model::options::ModelOptions;
@@ -25,7 +25,7 @@ use super::op::{on_page, FieldValue, Op};
 /// A change of a line that the project holds otherwise: what it addresses, the property and
 /// the op that would put the line's value there (none when the target is gone or the op
 /// cannot be put over what is there).
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Conflict {
     /// The sequence number of the line.
     pub seq: u64,
@@ -35,12 +35,53 @@ pub struct Conflict {
     /// The property or the properties (`/`-paths of the values, `,`-separated, each key as
     /// [`path_key`] writes it) that differ.
     pub property: String,
+    /// Built anew over the project a conflict is read for ([`Report::settle`]).
+    #[serde(skip)]
     pub ours: Option<TypedOp>,
     /// The op of the line.
     pub line: TypedOp,
+    /// A whole step that may not go in: `line` is its first op, there is no `ours`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub step: Option<Box<LeftOut>>,
+    /// A program made the change, no person: it may decide the conflict itself. Not known: a person's.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub program: bool,
+}
+
+/// A step of a person that was left out whole when it was made again on files another program changed.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct LeftOut {
+    pub command: String,
+    /// Who made it; empty: not known.
+    #[serde(default)]
+    pub author: String,
+    /// Why, as the user reads it.
+    pub reason: String,
+    pub ops: Vec<TypedOp>,
+}
+
+impl LeftOut {
+    /// The step as a line, to be replayed.
+    pub fn line(&self) -> Line {
+        Line { ops: self.ops.iter().cloned().map(LineOp::Typed).collect(), ..Line::at(0, 0, "", &super::Txn::new(super::ClientId(0), super::Origin::Editor, &self.command, 0, Vec::new()), 0) }
+    }
 }
 
 impl Conflict {
+    /// Whether `other` is this conflict, whatever the project holds now. A step found again has another number.
+    pub fn is(&self, other: &Conflict) -> bool {
+        match (&self.step, &other.step) {
+            (Some(a), Some(b)) => a.ops == b.ops,
+            (None, None) => (&self.target, &self.property, &self.line) == (&other.target, &other.property, &other.line),
+            _ => false,
+        }
+    }
+
+    /// The step `step` of the line `seq`, the `n`th left out of it, whose first op is `line`.
+    pub fn left_out(seq: u64, n: usize, line: TypedOp, step: LeftOut) -> Conflict {
+        Conflict { seq, target: format!("step:{seq}:{n}"), property: String::new(), ours: None, line, step: Some(Box::new(step)), program: false }
+    }
+
     /// The values of the property that differs as JSON: the files' (what `p` holds now) and the
     /// line's, none where there is none (an object deleted or not there, a device row taken away).
     /// Several properties of an object give an object of their paths and values.
@@ -271,6 +312,10 @@ impl Report {
         let mut scratch = p.clone();
         let mut settled: Vec<Conflict> = Vec::new();
         for c in self.conflicts.drain(..) {
+            if c.step.is_some() {
+                settled.push(c);
+                continue;
+            }
             // The device a line names by its id may have been renamed by a later line.
             let Ok(op) = in_names_of(&scratch, &c.line) else {
                 settled.push(c);
@@ -293,7 +338,7 @@ impl Report {
         }
         let mut seen = std::collections::HashSet::new();
         settled.reverse();
-        settled.retain(|c| seen.insert(key(c)) && found.get(&key(c)) != Some(&given(&c.line, c)));
+        settled.retain(|c| c.step.is_some() || seen.insert(key(c)) && found.get(&key(c)) != Some(&given(&c.line, c)));
         settled.reverse();
         self.conflicts = settled;
     }
@@ -342,7 +387,7 @@ fn replay_with(p: &mut Project, line: &Line, report: &mut Report, theirs: bool) 
         let named = match named(p, op) {
             Ok(named) => named,
             Err(id) => {
-                report.conflicts.push(Conflict { seq: line.seq, target: format!("device:{}", crate::model::structure_refs::missing_row_text(id)), property: "id".into(), ours: None, line: op.clone() });
+                report.conflicts.push(Conflict { seq: line.seq, target: format!("device:{}", crate::model::structure_refs::missing_row_text(id)), property: "id".into(), ours: None, line: op.clone(), step: None, program: line.front_end != super::Origin::Editor });
                 continue;
             }
         };
@@ -357,7 +402,7 @@ fn replay_with(p: &mut Project, line: &Line, report: &mut Report, theirs: bool) 
             }
         }
         if !matches!(outcome, Outcome::Conflict(..)) {
-            report.conflicts.retain(|c| !settled_by(p, c, by_tag));
+            report.conflicts.retain(|c| c.step.is_some() || !settled_by(p, c, by_tag));
         }
         match outcome {
             Outcome::Applied(op) => {
@@ -383,7 +428,7 @@ fn replay_with(p: &mut Project, line: &Line, report: &mut Report, theirs: bool) 
                         done.push(Op::Typed(op.clone()));
                     }
                 }
-                report.conflicts.push(Conflict { seq: line.seq, target, property, ours, line: op.clone() });
+                report.conflicts.push(Conflict { seq: line.seq, target, property, ours, line: op.clone(), step: None, program: line.front_end != super::Origin::Editor });
             }
         }
     }
@@ -515,7 +560,7 @@ fn settled_by(p: &Project, c: &Conflict, op: &TypedOp) -> bool {
 }
 
 /// What `op` addresses, as [`Conflict::target`] names it.
-fn target_of(op: &TypedOp) -> String {
+pub fn target_of(op: &TypedOp) -> String {
     match op {
         TypedOp::Create { object, .. } | TypedOp::Delete { object, .. } => object.id().to_string(),
         TypedOp::SetProp { object, .. } | TypedOp::Update { object, .. } | TypedOp::Move { object, .. } | TypedOp::Reorder { object, .. } => object.to_string(),

@@ -71,7 +71,13 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   lässt sich im Desktop-Editor öffnen und unter Versionsverwaltung halten) neben
   `<name>.state.json` (Revision, ID-Zähler, wer das Projekt angelegt und zuletzt
   geändert hat, die letzten 50 Speicherungen: wer, wann und was sie geändert haben) im Datenverzeichnis. Eine Speicherung schreibt nur die Dateien, die sich
-  geändert haben. Projektdateien früherer Versionen (`<name>.oec`) werden beim ersten
+  geändert haben. Eine Datei, die ein anderes Programm inzwischen geändert hat, bleibt bis zum nächsten Start des Servers
+  wie sie ist, außer die Speicherung ändert sie auch: Dann zählt das Projekt des Servers, die Datei wird ersetzt, und
+  Administratoren sehen ihren Namen in der *Übersicht* der Webseite. Kann eine Datei nicht gelesen oder geschrieben werden,
+  schlägt die Speicherung fehl, und nichts wird ersetzt: Speichern Sie noch einmal. Eine Seite und ihre Zeichnung zählen dabei als eine Datei. Hält ein
+  anderes Programm eine Datei einer schon bestätigten Speicherung fest, versucht der Server es von selbst wieder, zuerst nach 10 Sekunden, dann in wachsenden Abständen bis zu 10 Minuten. Die
+  *Übersicht* nennt, was noch nicht in den Dateien steht, was ersetzt wurde und was fehlschlug, jeweils mit Datum, bis zum
+  Neustart des Servers; im Protokoll bleibt es stehen. Projektdateien früherer Versionen (`<name>.oec`) werden beim ersten
   Start umgewandelt und als `<name>.oec.bak` aufbewahrt.
 - **Projekte, die der Server nicht öffnen kann:** Ein Projekt, dessen Dateien beschädigt sind oder ein
   neueres Dateiformat haben, wird beim Start übersprungen: Der Server lässt seine Dateien, wie sie
@@ -101,7 +107,14 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   zeigt sie, nur wer das Datenverzeichnis lesen kann, erreicht sie. Wird ein Projekt
   gelöscht, werden auch seine Kopien gelöscht. Ein Administrator darf eine Kopie löschen,
   sobald niemand sie mehr braucht.
-- **Eine solche Kopie wiederherstellen:** Halten Sie den Server an, verschieben Sie `<name>` und
+- **Dateien, die ein anderes Programm geändert hat:** Bevor eine Speicherung solche Dateien ersetzt, bewahrt der Server sie
+  mit ihren Pfaden so auf, wie sie sind: in `.backups/<name>/changed-<revision>/` im Datenverzeichnis (`<revision>` ist die
+  der Speicherung; `changed-<revision>.1`, wenn unter dem Namen schon andere Dateien liegen). Die *Übersicht* nennt den Ort
+  und die Größe. Lässt sich die Kopie nicht anlegen, schlägt die Speicherung fehl und nichts wird ersetzt. Nur ein
+  Stand, der genau in dem Augenblick geschrieben wird, in dem die Dateien an ihren Platz kommen, wird ohne Kopie ersetzt. Die Kopie enthält
+  nur die ersetzten Dateien, sie ist kein Projekt: Um etwas zu übernehmen, vergleichen Sie sie mit denen des Projekts. Der
+  Server löscht keine dieser Kopien, solange es das Projekt gibt: Ein Administrator löscht die, die niemand mehr braucht.
+- **Eine Kopie von vor einem neuen Dateiformat wiederherstellen:** Halten Sie den Server an, verschieben Sie `<name>` und
   `<name>.state.json` aus dem Datenverzeichnis, kopieren Sie den Ordner `<name>` und die
   Datei `<name>.state.json` (falls vorhanden) aus `.backups/<name>/format<N>/` in das
   Datenverzeichnis und starten Sie die Serverversion, die Sie vorher verwendet haben. Alle

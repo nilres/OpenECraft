@@ -199,7 +199,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
 3. `model` with its data submodules (`model/panel.rs`, `model/forms.rs`, …): the
    project file format. Data only, serde, no evaluation. The feature modules re-export
    their data types from here and keep the logic.
-4. Evaluation of the model that everything else builds on: `index`, `references` (live function and discipline links), `netlist` (with
+4. Evaluation of the model that everything else builds on: `planning` (the refinement of planned devices
+   and the planning data that is completed, read by `maintenance` and `preplanning`; refers only to `model`
+   and `structure`), `index`, `references` (live function and discipline links), `interruption` (the types of the interruption point: their drawing and a change of the type), `netlist` (with
    `netlist::junctions`, the target tracing of directed T-junctions),
    `structure` (with `structure::segments`, the hidden id of every level of every structure identifier: `Structures::segments` holds one row per identifier with the full text, the file one row per level with its own text and the id of the level above, so a rename of `A1` changes one row; a row may carry a `sort_key`, its manual place among the identifiers of its level (`Structures::move_segment` keys a level at its first move, `Structures::sort` puts keyed rows first, `Structures::identifier_order` gives the page sorting (and so the page tree, whose groups follow the pages) and the device groups the same order; after the first move a move keys only the rows added to the level since, after the last key, so that later moves of different rows merge without conflict; `Structures::merge` takes the keys of a structure file only for a level the project does not have yet; a key read from a file that `sort_key::valid` refuses makes the next move key its level anew; a rename onto another level drops the key, and the typed rename refuses that case so that it stays an exact inverse; a file without keys reads and writes as before; known limit: two branches that each make the first move in one level holding different rows conflict in the merge driver); `Project::sync_structure_ids` keeps the rows in step with what pages, boxes, regions, report blocks, pre-planning, tags and further designations use and runs inside `sync_device_ids`; in the store form (file format 7: `Project::to_json`, `storage::split_since`, so archives, project folders and what the project server saves) a page, a structure box, a region, a report block and a pre-planning segment name their identifiers by the id of the row, `"function": {"id": 17}` (format 6 did it for pages and boxes, format 7 added blocks and segments, format 10 regions, written only for a project that holds them; older files keep their texts), so a rename changes one row and none of the structure fields of a page file (nor its device references: since format 2026.12.22 the store form names a device or cable by its ID and its tag is a row of `names` that names the level by its ID, plan 2.2b PR 5), while in memory they stay texts, the only copy, and the exchange form (clips, macros, templates, revision snapshots, baselines, what external plugins get) keeps texts too: `model::structure_refs` switches the form with thread-locals like `model::document`, a baseline or snapshot inside a store-form write keeps the texts of its time, both forms are read everywhere and the ids are resolved at the end of `Project::read_json`, an id without a row becomes the text `?<id>` that `verify` reports (pages with their structure boxes and regions, switched-off pages, report blocks and pre-planning segments); the base a commit compares with is checked against the files once after opening (`ProjectStore::pages_stale`: an older layout or format, rows that loading joined) and the first commit then writes every file; the merge driver restores rows a page names, as undefined rows; `take_over` renames the identifiers of the kept pages, report blocks and pre-planning segments by the rows of the other program; the structure part of a rename is one typed op, `TypedOp::RenameSegment { id, before, after }` (an exact inverse: Stale when the row does not hold `before`, Missing without the row, Invalid when a row or a text outside the renamed subtree is or lies under `after`; a merge is no such op; rows of parents a rename adds or drops are not part of it but come from the `sync_structure_ids` after the command, and undo and redo restore them exactly), implemented once in `model::structure_levels` (the one list of holders of level texts, `Project::rename_level`) because `engine` may only see `model`, and named in change sets by `ChangeSet::of_ops_in`; and with `structure::tag_fields`, the one list of the fields that hold a device or cable tag, a `tag:pin`, a route key or a structure identifier, which the renames of devices and structure levels go through; with the page aspects of a page designation such as the document
    kind), `sections` (page sections: tree, numbers in the page names), `page_tree`
@@ -314,7 +316,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    folder as an `.oecz` archive of version 16, versions 1 to 15 still read; the files of
    a commit take their places as one step of the save journal `store/fold`
    (`.save/fold.json`, flushed before the renames, finished by the next open), as do those of a
-   full save over a folder; only a new folder gets its files one by one, the manifest last;
+   full save over a folder (over another project it folds the journal lines left there in the same
+   step, `ProjectFolder::save_over`); only a new folder gets its files one by one, the manifest last;
    there is no database store: the files are the project, ADR 0015; `store/journal` is the
    writer of the operation journal, roadmap 3.26: a thread appends every transaction as a
    line of `engine::journal` to `journal/<client>-<date>-<session>.jsonl`, with its own
@@ -661,6 +664,17 @@ targets yet, so a limit is the time measured ×1.5 (roadmap 1.1, decision D-R8: 
 and on the `scale` projects on a desktop where that was less, until the first times of CI replace them; a case not yet measured keeps a wide margin); limits are only ever lowered, to the new
 measurement ×1.5 as work lands, never raised to make a change pass.
 
+    cargo bench -p openecraft-analysis --bench speed -- goal     # the goal of phase 2 only
+
+Measures the goal of [phase 2](roadmap/phase-2-object-model.md) on 500 and 2,000 pages, in a session with a runner as the
+editor has it: the time from an edit until the visible page is drawn from the analysis of the edited project, and until
+the tables of four open reports (device list, bill of materials, terminal diagram, connection list) are of it as well.
+Target 100 ms for both. The edits are a symbol moved that has no wires, a symbol moved with its wires, and a device
+retagged. The first is not the usual case: judge a move by the second. The checks of an edit run on beside it and are not
+waited for. Before that it prints where the time of each edit goes, step by step on one thread: the analysis with its own
+steps, each of the four reports, how many of them were made again, and the page drawn. With the times of the session it
+prints what the session did in them, in the window and in its job (copies, hand-over, device index), and what is left. It runs only when named, also not in CI: opening the 2,000 pages runs every check once.
+
     cargo bench -p openecraft-analysis --bench speed -- block    # the block properties only
 
 Before the projects it measures 10,000 block properties of devices that read their device and the project (roadmap
@@ -709,11 +723,13 @@ one on a page of 50,000 objects; the 95th percentile of each stays under 1 ms (r
 headless `egui::Context` of 1920 × 1080 points on the middle page of the 1,000- or 5,000-page project or on a page of
 100,000 entities (`sample::big_page_project`: 10,000 symbols, 50,000 wires, 20,000 texts and a reference drawing of
 20,000 elements on an A0 page), then egui's tessellation. Its scenarios are 120 frames panning, 60 zooming, 120
-dragging a symbol one grid step each (the session's refresh after each frame, as the app runs it, reported apart) and
+dragging a symbol one grid step each (the session's commit and refresh after each frame, as the app runs them, reported apart
+with their parts, the commit, the look for a new analysis and the device index, and together with the canvas as the whole frame) and
 60 alternating between 1.0 and 1.5 pixels per point; a frame of the big page takes seconds with today's painter, so
 there each scenario runs a twelfth of these frames and its times are checked by their median, not a 95th percentile
 of ten frames. The drag zooms in until a grid step is 16 points (as a user would on a page fitted to the window), and
-its session part is the commit of finished edits and the refresh, the release included. Per frame it takes the
+its session part is the commit of finished edits and the refresh, the release included. The project of 5,000 pages is opened
+without the checks, which are no part of a frame and take hours on it. Per frame it takes the
 processor time of the canvas (median and 95th percentile), the bytes the glow painter would upload (vertices, indices, texture updates), its draw calls (the
 tessellated meshes) and the rebuilds of the font atlas. It draws the page from the retained scene (below), as the
 editor does, whose bytes, draw calls and texts laid out it takes from `SceneStats`; `OEC_GPU_PAGES=0` measures the

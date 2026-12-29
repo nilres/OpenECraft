@@ -4,6 +4,7 @@
 (no structure)	(yapı yok)
 (none)	(yok)
 (optional)	(isteğe bağlı)
+(several)	(çeşitli)
 --json needs a JSON object	--json bir JSON nesnesi gerektirir
 3D	3D
 3D model	3D model
@@ -185,7 +186,7 @@ Deny	Reddet
 Depth	Derinlik
 Descending	Azalan
 Description	Açıklama
-Description (page macros: default the page description)	Açıklama (sayfa makroları: varsayılan sayfa açıklaması)
+Description (for a whole page: default the page description)	Açıklama (sayfanın tamamı için: varsayılan sayfa açıklaması)
 Designation	Tanım
 Device	Cihaz
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Modüllerin ait olduğu cihaz (PV jeneratörü); parçaları onları malzeme listesinde sayar
@@ -347,7 +348,7 @@ Invalid item number: {}	Geçersiz öğe numarası: {}
 Invalid segment name: {}	Geçersiz segment adı: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Bu adların sahipleriyle bağlantılı değildir, onlar tarafından onaylanmamış ve desteklenmemiştir.
 Italic	İtalik
-Item ids (default: the whole page as a page macro)	Öğe kimlikleri (varsayılan: sayfa makrosu olarak sayfanın tamamı)
+Item ids (default: the whole page)	Öğe kimlikleri (varsayılan: sayfanın tamamı)
 Items	Öğeler
 Its MPP tracker (input), from 1	MPP izleyicisi (giriş), 1'den itibaren
 Job	İş emri
@@ -545,6 +546,7 @@ Not placed	Yerleştirilmedi
 Not rated	Değerlendirilmedi
 Not signed	İmzalanmadı
 Not tested	Test edilmedi
+Not verified	Doğrulanmadı
 Note	Not
 Notes	Notlar
 Number	Numara
@@ -559,6 +561,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
 Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
+Open	Açık
 Open link	Bağlantıyı aç
 Open the dialogs again that were open at exit in the reopened project	Yeniden açılan projede çıkışta açık olan iletişim kutularını yeniden aç
 OpenECraft	OpenECraft
@@ -601,6 +604,7 @@ Page templates	Sayfa şablonları
 Page to put it under	Altına konulacak sayfa
 Page type	Sayfa tipi
 Page {}	Sayfa {}
+Page {} is generated and cannot be edited	Sayfa {} otomatik oluşturulur ve düzenlenemez
 Page {} of {}	Sayfa {} / {}
 Page {}: {}	Sayfa {}: {}
 Pages	Sayfalar
@@ -766,7 +770,6 @@ Roof	Üst
 Room	Oda
 Room (location, e.g. +ROOM1); without: every room	Oda (konum, örn. +ROOM1); verilmezse: her oda
 Rooms	Odalar
-Rotation	Dönüş
 Round	Yuvarlak
 Route	Yönlendir
 Routing	Yönlendirme
@@ -1018,8 +1021,8 @@ Wires	Teller
 Wiring	Kablolama
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Orada karanlıkta tehlikeli olan bir iş yapılır: alan acil durum işletiminde aydınlık şiddetinin onda birini, en az 15 lx'i korur
 Working plane	Çalışma düzlemi
-X position in mm (window macros)	mm cinsinden X konumu (pencere makroları)
-Y position in mm, downwards (window macros)	mm cinsinden Y konumu, aşağı doğru (pencere makroları)
+X position in mm (not for a whole page)	mm cinsinden X konumu (sayfanın tamamı için değil)
+Y position in mm, downwards (not for a whole page)	mm cinsinden Y konumu, aşağı doğru (sayfanın tamamı için değil)
 Yes	Evet
 Yes / no	Evet / hayır
 Zs max (Ω)	Zs maks. (Ω)
@@ -1072,9 +1075,7 @@ yes	evet
 {} on page {}	{}, {} sayfasında
 {} parts	{} parça
 {} projects	{} proje
-{} symbols	{} sembol
 {} users	{} kullanıcı
-{} wires	{} tel
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, {} yönündeki telle birlikte
 {}: {}	{}: {}

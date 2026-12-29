@@ -7,6 +7,7 @@ use crate::builtin::common::{enclosure_index, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Registry};
 use crate::{Info, Plugin, Text};
+use openecraft_analysis::checks::unfixed;
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, thermal, ClassRule, Enclosure, PanelRules};
 use openecraft_core::issue::Issue;
@@ -44,11 +45,11 @@ impl Plugin for PanelChecks {
             .check_reads(LAYOUT_READS, |rd| Ok(layout_issues(&rd.view(LAYOUT_READS))))
             .check_trade("mechanical")
             .check_stored()
-            .explain(tr_const!("The layout of an enclosure cannot be built or operated as drawn: items collide or lie outside the mounting area, a clearance for mounting, ventilation or EMC is too small, or a height or temperature is out of its limits. Fix: move the items named apart or into the mounting area, choose a larger enclosure, or correct the size and clearances of the part."));
+            .explain(tr_const!("The layout of an enclosure cannot be built or operated as drawn: items collide or lie outside the mounting area, a clearance for mounting, ventilation or EMC is too small, or a height or temperature is out of its limits. Fix: move the items named apart or into the mounting area, choose a larger enclosure, or correct the size and clearances of the part.")).without_fix(unfixed::of("panel_layout"));
         reg.check("layout_constraints", tr_const!("Constraints of the panel layout"), |prj, _| Ok(panel::constraints::problems(prj)))
             .check_reads(CONSTRAINT_READS, |rd| Ok(panel::constraints::problems(&rd.view(CONSTRAINT_READS))))
             .check_trade("mechanical")
-            .explain(tr_const!("A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it."));
+            .explain(tr_const!("A constraint says how two items of an enclosure lie to each other. Items can be moved off it: nothing follows by itself. Fix: move the items back, change the value of the constraint, or delete it.")).without_fix(unfixed::of("layout_constraints"));
         reg.command_ctx(
             "check_panel",
             tr_const!("Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability"),

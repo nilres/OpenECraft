@@ -433,6 +433,22 @@ pub fn page_frame(prj: &Project, page_i: usize) -> std::borrow::Cow<'_, PlotFram
     found(prj, page_frame_name(prj, page_i))
 }
 
+/// The frames of pages, each looked up once by its name: for the references to many pages.
+#[derive(Default)]
+pub struct KeptFrames<'a>(Vec<(&'a str, std::borrow::Cow<'a, PlotFrame>)>);
+
+impl<'a> KeptFrames<'a> {
+    /// [`page_frame`]
+    pub fn of(&mut self, prj: &'a Project, page_i: usize) -> &PlotFrame {
+        let name = page_frame_name(prj, page_i);
+        let at = self.0.iter().position(|f| f.0 == name).unwrap_or_else(|| {
+            self.0.push((name, found(prj, name)));
+            self.0.len() - 1
+        });
+        &self.0[at].1
+    }
+}
+
 /// Whether two pages have the same identifiers of `aspect` and the aspects above it, so
 /// that they count their columns on together.
 fn same_group(a: &crate::model::Page, b: &crate::model::Page, aspect: Aspect) -> bool {
@@ -613,8 +629,12 @@ pub fn reference(prj: &Project, page_i: usize, pos: P) -> String {
 
 /// [`reference`] with `page` in place of the page name.
 pub fn reference_named(prj: &Project, page_i: usize, page: &str, pos: P) -> String {
+    reference_in(prj, &page_frame(prj, page_i), page_i, page, pos)
+}
+
+/// [`reference_named`] with the frame of the page.
+fn reference_in(prj: &Project, frame: &PlotFrame, page_i: usize, page: &str, pos: P) -> String {
     let x = &prj.xref;
-    let frame = page_frame(prj, page_i);
     // A rung names its place alone (and the page, if numbered after it): no row.
     match (frame.rung(page, pos), frame.ladder) {
         (Some(rung), Some(l)) if l.page_prefix => return format!("{}{rung}", x.prefix),
@@ -628,11 +648,12 @@ pub fn reference_named(prj: &Project, page_i: usize, page: &str, pos: P) -> Stri
 
 /// [`reference_named`] as a cross reference shows it: a position outside the plot frame
 /// has no column (nor row), `/3`. Lists of locations keep the column of the nearest one.
-pub fn cross_reference_named(prj: &Project, page_i: usize, page: &str, pos: P) -> String {
-    if !page_frame(prj, page_i).inside(pos) {
+/// `frame` is that of the page.
+pub fn cross_reference_in(prj: &Project, frame: &PlotFrame, page_i: usize, page: &str, pos: P) -> String {
+    if !frame.inside(pos) {
         return format!("{}{page}", prj.xref.prefix);
     }
-    reference_named(prj, page_i, page, pos)
+    reference_in(prj, frame, page_i, page, pos)
 }
 
 #[cfg(test)]

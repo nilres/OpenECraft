@@ -117,7 +117,8 @@ fn dir_of(from: P, to: P) -> Option<TeeDir> {
     }
 }
 
-fn touches(w: &Wire, q: P) -> bool {
+/// Whether wire `w` ends at `q` or runs through it.
+pub fn touches(w: &Wire, q: P) -> bool {
     w.a.same(q) || w.b.same(q) || w.contact_inside(q)
 }
 

@@ -34,7 +34,7 @@ Adds a PV array to a roof: rows of modules on rails and roof hooks parallel to a
 Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)	曲げと穴あけを施した銅バーを追加します (またはエンクロージャー内の同名の銅バーを置き換えます)
 Adds a cable gland of its size for every cable that leaves an enclosure and finds no free gland: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	盤から出て空いているグランドが見つからないケーブルごとに、そのサイズのケーブルグランドを追加します：室内の機器には天井面、フィールドまたは壁掛けの盤には底面
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	右隣へのケーブル貫通口を追加します: 両側板に向かい合う円形の切り欠き。エンクロージャー間の電線はここを通ります
-Adds a configurator rule: insert a page macro when the condition holds	コンフィギュレータールールを追加します: 条件が満たされたときにページマクロを挿入
+Adds a configurator rule: insert a macro when the condition holds	コンフィギュレータールールを追加します: 条件が満たされたときにマクロを挿入
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	フィールドルートネットワークのノード (分岐点、貫通部、エンクロージャーまたはデバイスへの到達点) を追加します
 Adds a page	ページを追加します
 Adds a planned device to a segment or changes it	セグメントに計画済みデバイスを追加または変更します
@@ -193,6 +193,7 @@ Columns of the pattern	パターンの列数
 Columns per page (page), continued over the project (project) or over the pages of the same structure (the key of an aspect: function, location …)	ページごとの列 (page)、プロジェクト全体で続く列 (project)、または同じ構造のページにわたって続く列 (アスペクトのキー: function、location …)
 Columns, comma separated: Material, Category, Text, Count, Enclosure, Group, No	列 (カンマ区切り): Material、Category、Text、Count、Enclosure、Group、No
 Comparison scheme for a project without a common history: objects pair by its matching keys, not by id (standard: the shipped scheme)	共通の履歴がないプロジェクト用の比較スキーム: オブジェクトは ID ではなくその照合キーで対応付けられます (standard: 付属のスキーム)
+Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)	完了した計画データ: 値を引き継いだデバイスに詳細化された計画デバイスと、他に何も含まないコンテナーとセグメント。計画した電力と電圧も削除されます (既定: false)
 Conductive frame that needs equipotential bonding	等電位ボンディングが必要な導電性フレーム
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	エンクロージャーメーカーのコンフィギュレーター用のエンクロージャー構成: システム、サイズ、コンポーネント、付属品、加工
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	コンフィギュレーターの条件 (例: HEATER=yes) (空欄: 手動で切り替え)
@@ -451,6 +452,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	構造レベルとその下位のレポートブロックのページを再生成します。他のブロックと固定ページはそのまま残ります
 Generates the program of the busbar machine: cuts, punched holes and bends	ブスバー加工機のプログラム (切断、パンチ穴、曲げ) を生成します
 Give a device tag or a part number	機器記号または部品番号を指定してください
+Give a macro or the name of one the project has	マクロ、またはプロジェクトにあるマクロの名前を指定してください
 Give either a page or a building and a level	ページ、または建物とレベルのどちらかを指定してください
 Give either view or definition	view または definition のどちらか一方を指定してください
 Give only one of {}	{} のうち 1 つだけを指定してください
@@ -539,7 +541,7 @@ Inner height in mm (0 = no limit)	内高 (mm) (0 = 制限なし)
 Inner radius as a multiple of the thickness	板厚に対する内側半径の倍率
 Inner width in mm (0 = no limit)	内幅 (mm) (0 = 制限なし)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	3D マクロをアセンブリとして挿入します: アンカー付きのアイテムは所定の位置に、その他は面上の x / y を基準に配置
-Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	ネイティブマクロをシンボル定義とともに挿入します。ウィンドウマクロはページ上にマクロボックスとして、ページマクロはその後の新しいページとして挿入されます
+Inserts a native macro with its symbol definitions: on a page as a macro box, or as a new page after it if it holds a whole page	ネイティブマクロをシンボル定義とともに挿入します。ページ上にマクロボックスとして、またはページ全体を含む場合はその後の新しいページとして挿入されます
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	設置図: 表示するデバイスタグのアスペクト (カンマ区切り: assignment、function、installation、location、other、product または ==、=、++、+、#、-)。all: 完全なタグ
 Installation site (++) the region gives; empty = inherited	領域が与える設置場所 (++)。空 = 継承
 Installation site aspect (++) of the page; the devices on the page move along	ページの設置場所アスペクト (++)。ページ上のデバイスも一緒に移動します
@@ -663,6 +665,7 @@ Lists the labeling schemes for marking programs (built-in and of the project) an
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	英字コードのクラスを、シンボルの文字とプロジェクトのスキームでのコードとともに一覧表示します
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	プロジェクトのライブラリ項目を種類、キー、ID、コンテンツハッシュとともに一覧表示します。ハッシュは、項目が名前を持つ場合は名前の変更を含め、項目が変更されるたびに変わります
 Lists the lines of the project texts without a translation, for each target language, with the places they are used	プロジェクトテキストのうち翻訳のない行を、ターゲット言語ごとに使用箇所とともに一覧表示します
+Lists the macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	ページに配置されたマクロ (マクロボックス) を、マクロ、バリアント、プレースホルダー値、アイテム数とともに一覧表示します
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	エンクロージャーの取付面を、その面、板、スペーサーとともに一覧表示します
 Lists the mounting points of an enclosure (faces, rails, mounting plates), the handles of the rail clips of its devices and the pairs items are mounted by, with places on the face; with id every handle and mounting point of that item	盤の取付点 (面、レール、取付板)、機器のレール取付部の基準点、および部品の取り付けに使われた点の組を面上の位置とともに一覧表示します。id を指定するとその部品のすべての基準点と取付点を表示します
 Lists the numbering schemes of the library items: kind, segments, the levels of the tree and the standard of the open project the scheme comes from (general: the project's own, null: shipped)	ライブラリ項目の番号体系を一覧表示します: 種類、セグメント、ツリーのレベル、および番号体系の元となる開いているプロジェクトの規格 (general: プロジェクト自身のもの、null: 同梱)
@@ -697,7 +700,6 @@ Lists the title blocks (built-in and the project's own) with their elements, the
 Lists the translation dictionary of the project texts (source line and translations)	プロジェクトテキストの翻訳辞書 (ソース行と翻訳) を一覧表示します
 Lists the uses a room can have for the lighting calculation, with the illuminance (lx), the uniformity and the limit of the glare rating (UGR) each asks for	照明計算で部屋が持てる用途を、それぞれが求める照度(lx)、均斉度、グレア評価の上限(UGR)とともに一覧にします
 Lists the views (navigators and lists of objects, built-in, of plugins and of the project): name for run_view, title and inputs	ビュー (組み込み、プラグイン、プロジェクトのナビゲーターとオブジェクトの一覧) を一覧表示します: run_view の名前、タイトル、入力
-Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	ページに配置されたウィンドウマクロ (マクロボックス) を、マクロ、バリアント、プレースホルダー値、アイテム数とともに一覧表示します
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	シミュレーションで回路が動かすものを一覧表示します: プロジェクトのモーションと流体回路図のシリンダー用に作成されたモーション、それらを動かすデバイスと位置スイッチ
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	照明計算が部屋について把握している内容を一覧にします: 用途、必要照度(lx)、均斉度、作業面、反射率、そして照明器具について部屋の平面図での位置(x、z、mm)、床からの高さ、光束(lm)、電力(W)、配光の出所(file、flux: 光束のみ既知、none)
 Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d, layout_3d …)	機器が現れる場所を一覧表示します。ページ上のシンボルと盤レイアウト内のアイテムを、それぞれ表現タイプとともに示します (multi_line, single_line, overview, panel_2d, layout_3d …)
@@ -732,6 +734,8 @@ Machine of that face (empty: the sheet machine)	その面の機械 (空欄: 板�
 Machine of the copper bars	銅バーの機械
 Machine of the sheet metal faces	板金面の機械
 Machine {} is in use	機械 {} は使用中です
+Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	ライブラリのマクロ (既定: ライブラリ内の 1 つだけのマクロ) またはプロジェクトのマクロ。プロジェクトの規格にこの名前のマクロがあれば、それが優先されます
+Macro that generates its schematic	回路図を生成するマクロ
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	保守率: ランプの劣化と表面の汚れの後に残る光の割合、0より大きく1まで(初期値 0.8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	機能をそのデバイスの主機能にします。デバイスの他の主機能のシンボルは補助機能になります
 Makes pages or page items content of a project option	ページまたはページアイテムをプロジェクトオプションの内容にします
@@ -826,6 +830,7 @@ Name, e.g. the location +M1	名前 (例: 取付場所 +M1)
 Name, parameters, formulas and page conditions of a project template	プロジェクトテンプレートの名前、パラメーター、数式、ページ条件
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	名前: 反時計回りの回転角度。90 は下から上へ読む。オフセットなしで垂直な点に 90 または 270 を指定すると導体に沿って配置し、他の角度はアンカーを中心に回転
 Native macro JSON, or a macro library (JSON) with the macro given by name	ネイティブマクロの JSON、または名前で指定したマクロを含むマクロライブラリ (JSON)
+Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	ネイティブマクロの JSON、または名前で指定したマクロを含むマクロライブラリ (JSON)。省略時はプロジェクトにあるその名前のマクロ
 Navigators and lists of objects as definitions	定義としてのナビゲーターとオブジェクトの一覧
 New corners of the outline in mm	輪郭の新しい角 (mm)
 New device tag	新しいデバイスタグ
@@ -957,6 +962,7 @@ Only these pages (names separated by commas)	これらのページのみ (名前
 Only this block	このブロックのみ
 Only this part number	この部品番号のみ
 Only those of this page	このページのものだけ
+Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay	この構造内にあるもののみ (例: =A1+CAB1 または =A*): 識別子、計画データ、ページ・シンボル・デバイス・ケーブルのプロパティ値。部品、翻訳、プロパティの配置、ページコードは構造内に位置を持たないため残ります
 Only wire, cable or tube	wire、cable、または tube のみ
 Only wires with this state: open, wired, changed or problem	この状態の電線のみ: open、wired、changed、または problem
 Opaque background in the paper colour	用紙色の不透明な背景
@@ -987,15 +993,12 @@ PNG or JPEG file of the project logo (cover page, title blocks); empty removes i
 PV arrays on roofs are mounted parallel, tilted or east_west	屋根上のPVアレイは parallel、tilted または east_west で取り付けます
 Page (in the editor: default the page shown)	ページ（エディターでは既定で表示中のページ）
 Page (svg: required, dxf, dwg: default all pages)	ページ (svg: 必須、dxf、dwg: 既定はすべてのページ)
-Page macro name	ページマクロ名
-Page macro that generates its schematic	回路図を生成するページマクロ
 Page name (default: all pages)	ページ名（既定：すべてのページ）
 Page name (default: next number)	ページ名 (既定: 次の番号)
 Page template (list_page_templates) instead of kind	kind の代わりのページテンプレート (list_page_templates)
 Page to move it to (default: its page)	移動先のページ (既定: シンボルのあるページ)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	ページ {0} はページタイプ {1} を取れません：その種類のタイプ ({2}) に基づいていません
 Page {} holds functions, which a graphic page type does not take: {}	ページ {} には、グラフィックページタイプが受け付けない機能があります：{}
-Page {} is generated and cannot be edited	ページ {} は生成されたページのため編集できません
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	サフィックス付きのページ (3.a) は前のページのサブページのままにする (既定 true)
 Panel layout checks	盤レイアウトチェック
 Panel manufacturing	盤製造
@@ -1198,7 +1201,7 @@ Required illuminance on the working plane in lx; 0: that of the use	作業面に
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	必要均斉度(最小照度/平均照度)、0～1。0: 用途の値
 Reserves space over the mounting plate: kept free of routes, or for one class only	取付板上の空間を予約します: ルートを通さない、または 1 つのクラス専用
 Rest (mm)	残り (mm)
-Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	ページのアイテム (ウィンドウマクロ) またはページ全体 (ページマクロ) から作成したネイティブマクロを、使用するシンボル定義、デバイス、ケーブル、部品とともに返します
+Returns a native macro made of items of a page or of the whole page, with the symbol definitions, devices, cables and parts it uses	ページのアイテムまたはページ全体から作成したネイティブマクロを、使用するシンボル定義、デバイス、ケーブル、部品とともに返します
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	シミュレーションで PLC が実行するプログラム (ストラクチャードテキスト)、サイクルタイム、プログラムで指定できる入力と出力、およびプログラムの問題点を返します
 Reuse failed searches during one routing calculation	同じ配線経路計算内で失敗した検索結果を再利用する
 Review the project	プロジェクトをレビュー
@@ -1223,7 +1226,7 @@ Run the check	チェックを実行
 Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	レポート定義を保存せずに実行します。フィルターが残す同じ種類のオブジェクトを並べ替え、書式ごとに 1 列で表示します
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Steps are commands of the plugins, add_page and set_project_info (without a logo file), not tools of the session such as undo or save_project	複数のコマンドを 1 つの変更として順に実行します。元に戻す手順は 1 つで、チェック、レポート、図面は最後に 1 回だけ更新されます。コマンドが失敗すると、バッチ全体が取り消され、エラーにその手順（0 から数えます）が示されます。手順にできるのはプラグインのコマンド、add_page、set_project_info（ロゴのファイルなし）で、undo や save_project などのセッションのツールは使えません
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	ページの SVG、HTML、PDF、DXF、DWG、製造リストと PLC リスト、ハーネスと PLC の交換ファイル、盤レイアウト 3D、翻訳辞書
-Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	追加または置換する安全機能 (名前で指定): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
+Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, identical, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	追加または置換する安全機能 (名前で指定): {name, description, required: A…E, subsystems: [{name, devices, channel2, identical, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
 Safety functions (ISO 13849-1) with the performance level reached; adds, replaces or removes one	達成されたパフォーマンスレベル付きの安全機能 (ISO 13849-1)。安全機能を追加、置換、または削除します
 Saves a page (type, plot frame, title block, structure, description, content) as a page template	ページ (タイプ、図枠、表題欄、構造、説明、内容) をページテンプレートとして保存します
 Saves items of an enclosure as a 3D macro of the project	エンクロージャーのアイテムをプロジェクトの 3D マクロとして保存します
@@ -1363,7 +1366,7 @@ Step {} of the batch ({}): {}	バッチの手順 {} ({}): {}
 Step {} of the batch names no command	バッチの手順 {} にコマンドがありません
 Step {} of the batch: its args must be a JSON object	バッチの手順 {}: args は JSON オブジェクトである必要があります
 Step {} of the batch: unknown command {}	バッチの手順 {}: 不明なコマンド {}
-Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	ステップ (; または改行で区切り): press <タグ>, release <タグ>, set <タグ> on|off, wait <秒>, expect <タグ> on|off|works|idle, expect <タグ> voltage|current|power >|< <値>; PLC の変数 (名前またはアドレス) には、さらに set <変数> on|off|<数値>, free <変数>, expect <変数> on|off, expect <変数> =|>|< <数値>; fault <タグ> short|open|earth, repair <タグ>, expect <タグ> forward|reverse; モーション (その名前) には set <モーション> on|off|<パーセント>, expect <モーション> on|off|forward|reverse, expect <モーション> =|>|< <パーセント>
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>. The waits of one call or scenario together take at most 3600 s	ステップ (; または改行で区切り): press <タグ>, release <タグ>, set <タグ> on|off, wait <秒>, expect <タグ> on|off|works|idle, expect <タグ> voltage|current|power >|< <値>; PLC の変数 (名前またはアドレス) には、さらに set <変数> on|off|<数値>, free <変数>, expect <変数> on|off, expect <変数> =|>|< <数値>; fault <タグ> short|open|earth, repair <タグ>, expect <タグ> forward|reverse; モーション (その名前) には set <モーション> on|off|<パーセント>, expect <モーション> on|off|forward|reverse, expect <モーション> =|>|< <パーセント>。1 回の呼び出しまたは 1 つのシナリオの待ち時間は合計で最大 3600 s です
 Stock bar	定尺バー
 Stock length of rails, ducts and busbars	レール、ダクト、ブスバーの定尺長
 Stock length of the bars	バーの定尺長
@@ -1492,6 +1495,7 @@ The regions that contain a point or a symbol, innermost first, and the structure
 The replacement table {} is used by the format of {}: after this change no standard of the project would have it	置換テーブル {} は {} の書式で使用されています。この変更後はプロジェクトのどの規格にも存在しなくなります
 The report definition {} is used by {}: after this change no standard of the project would have it	レポート定義 {} は {} で使用されています。この変更後はプロジェクトのどの規格にも存在しなくなります
 The report scheme {} is used by {}: after this change no standard of the project would have it	レポートスキーム {} は {} で使用されています。この変更後はプロジェクトのどの規格にも存在しなくなります
+The report {} has no column with device tags	レポート {} にはデバイスタグの列がありません
 The rotation must be 0, 90, 180 or 270	回転は 0、90、180、270 のいずれかである必要があります
 The scheme names columns the report does not have: {}	スキームにレポートにない列が指定されています: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	順番どおりのセグメント: キー key (セグメント points は項目の接続点と比較されます)、表示名 name (既定: そのキーの同梱セグメントの名前)、新しい番号のステップ step (既定 1) を持つオブジェクト

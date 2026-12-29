@@ -296,10 +296,14 @@ pub fn project_key(path: &Path) -> Option<String> {
     project_key_in(&fsys::native(), path)
 }
 
+/// The project ID of the folder of the manifest `path` on the file system `fs`.
+pub fn project_id_in(fs: &Fs, path: &Path) -> Option<String> {
+    is_manifest(path).then(|| ProjectFolder::open_in(fs, path).ok().map(|f| f.manifest.id)).flatten().filter(|id| !id.is_empty())
+}
+
 /// [`project_key`] of a folder on the file system `fs` (the browser's private one).
 pub fn project_key_in(fs: &Fs, path: &Path) -> Option<String> {
-    let id = is_manifest(path).then(|| ProjectFolder::open_in(fs, path).ok().map(|f| f.manifest.id)).flatten().filter(|id| !id.is_empty());
-    id.or_else(|| (is_manifest(path) || split_folder::is_index(path)).then(|| SHARED_KEY.to_string()))
+    project_id_in(fs, path).or_else(|| (is_manifest(path) || split_folder::is_index(path)).then(|| SHARED_KEY.to_string()))
 }
 
 /// What the computer's record counts the ids of the project at `path` under: its [`project_key`], and in a linked work tree
@@ -484,8 +488,20 @@ pub fn format_on_disk(fs: &dyn FileSystem, manifest: &Path) -> Option<crate::mod
 /// reads the project and writes every file again in the current layout and format, so
 /// files of pages and records the project no longer has are removed. Returns the copy,
 /// what the save did and the project as read again from the files written.
+///
+/// Refused while the operation journal holds changes the files lack: they were made on the files as they are, and would be
+/// a conflict with the rewritten ones. Also while a file of the journal cannot be read: what it holds is not known then.
 pub fn reorganize(manifest: &Path) -> Result<(PathBuf, Saved, Loaded), String> {
-    reorganize_folder(manifest, |_| Ok(()))
+    reorganize_folder(manifest, |folder| {
+        let mut pending = super::replay::pending(&*folder.fs, folder.dir()).map_err(|e| cannot_read(manifest, &e))?;
+        if let Some(e) = pending.take_unread() {
+            return Err(cannot_read(manifest, &e));
+        }
+        match pending.waiting() {
+            Some(why) => Err(tr_fmt!("{}: open the project and save it before the folder is reorganised", why)),
+            None => Ok(()),
+        }
+    })
 }
 
 /// [`reorganize`] of the folder a session of this process has open and does not write meanwhile, under its lease
@@ -680,6 +696,10 @@ pub struct Beside {
     /// The links not taken along ([`files_beside`]), for the message ([`left_out_text`]).
     pub left_out: Vec<String>,
 }
+
+/// Looks at the project a save is to replace, right before it is written over ([`ProjectFolder::save_over_if`]); an error: it
+/// stays as it is.
+pub type LastLook = Box<dyn FnOnce() -> Result<(), String> + Send>;
 
 /// An open project folder.
 #[derive(Clone, Debug)]
@@ -1571,8 +1591,26 @@ impl ProjectFolder {
     /// removed to `writer` as a revision line (`store::history`); none writes no line.
     /// A save whose step stopped after its journal was written still gives their line, kept pending.
     pub fn save_with(&self, prj: &Project, writer: Option<&mut Writer>) -> Result<Saved, String> {
+        self.save_as_step(prj, writer, None)
+    }
+
+    /// [`ProjectFolder::save_with`] of another project than the folder has: the lines of the replaced one that no fold
+    /// wrote count as folded with the same step, or the next opening would replay them over `prj`. A crash leaves the old
+    /// project with its lines or the new one without them. Refused, with nothing written, when the journal cannot be read
+    /// or a program that runs now has lines there. Not for the folder's own project: its lines may be missing in the files.
+    pub fn save_over(&self, prj: &Project, writer: Option<&mut Writer>) -> Result<Saved, String> {
+        self.save_over_if(prj, writer, Box::new(|| Ok(())))
+    }
+
+    /// [`ProjectFolder::save_over`] once `look` allows it: taken when no other program can write the folder any more
+    /// (`store::fold::turn`) and before this save changes anything, a stopped step included.
+    pub fn save_over_if(&self, prj: &Project, writer: Option<&mut Writer>, look: LastLook) -> Result<Saved, String> {
+        self.save_as_step(prj, writer, Some(look))
+    }
+
+    fn save_as_step(&self, prj: &Project, writer: Option<&mut Writer>, over: Option<LastLook>) -> Result<Saved, String> {
         let mut touched = Touched::new(writer.is_some());
-        let result = self.save_touching(prj, &mut touched);
+        let result = self.save_touching(prj, &mut touched, over);
         if let Some(writer) = writer {
             writer.client = prj.client;
             self.give_after(writer, &touched, &result);
@@ -1614,14 +1652,34 @@ impl ProjectFolder {
         Ok(index.and_then(|index| storage::index_library(&index).ok()).unwrap_or_default())
     }
 
-    fn save_touching(&self, prj: &Project, touched: &mut Touched) -> Result<Saved, fold::Stopped> {
+    /// The last number of the journal, and whether lines are left that no fold wrote ([`ProjectFolder::save_over`]).
+    fn lines_left(&self) -> Result<(u64, bool), String> {
+        let (dir, fs) = (self.dir(), &*self.fs);
+        let read = |seq: std::io::Result<u64>| seq.map_err(|e| cannot_read(&dir.join(super::journal::DIR), &e));
+        let last = read(super::journal::last_seq(fs, dir))?;
+        let left = last != read(super::journal::folded_seq(fs, dir))?;
+        if left && super::journal::live_floor(fs, dir, None).is_some() {
+            return Err(self.in_use());
+        }
+        Ok((last, left))
+    }
+
+    fn in_use(&self) -> String {
+        tr_fmt!("{} is open in another program: close it there or choose another place", self.manifest_path.display())
+    }
+
+    /// `replaces`: the folder has another project ([`ProjectFolder::save_over`]), replaced once this look allows it.
+    fn save_touching(&self, prj: &Project, touched: &mut Touched, replaces: Option<LastLook>) -> Result<Saved, fold::Stopped> {
         let under = self.lease.as_ref().map(lease::Held::may_save).transpose().map_err(|e| e.to_string())?;
         // A new folder is nobody else's yet.
         let turn = self.fs.is_file(&self.manifest_path).then(|| self.turn()).transpose()?.unwrap_or_default();
+        let replaces = replaces.map(|look| look()).transpose()?.is_some();
         // A step a crash or a refused rename stopped is finished first, also a staged one of this
         // host: later it would take its files over those of this save.
         let repaired = turn.recover_as(&*self.fs, self.dir(), under, &fold::Retry::default())?;
         self.step_finished();
+        // After the step finished, which may have folded some, and before anything of this save is written.
+        let left = if replaces { Some(self.lines_left()?) } else { None };
         let theirs = repaired.as_ref().map_or(0, |done| done.damaged.len()) + self.lease.as_ref().map_or(0, lease::Held::take_damaged);
         let marked = self.index_marked()?;
         let mut prj = prj.clone();
@@ -1758,6 +1816,14 @@ impl ProjectFolder {
         let Staged { mut writes, written, looked, .. } = staged;
         // The record is a cache: a folder of the journal that cannot be made leaves it out.
         let record = self.record_change(&seen).filter(|_| fs.create_dir_all(&dir.join(super::journal::DIR)).is_ok());
+        // A large project takes a while: a program that opened the folder meanwhile may have lines the number does not
+        // count, or have folded them already.
+        if let Some((last, _)) = left {
+            let hosted = self.lease.is_none() && (super::local::is_hosted(fs, dir) || super::local::is_leased(fs, dir));
+            if hosted || self.lines_left()?.0 != last {
+                return Err(self.in_use().into());
+            }
+        }
         // Before the files of a raised layout or of a standard it names now, as by a commit.
         if raised && over {
             first.extend(manifest.take());
@@ -1768,6 +1834,8 @@ impl ProjectFolder {
         } else {
             write_new_folder(fs, dir, &std::mem::take(&mut writes), manifest.as_ref())?;
         }
+        // Also when files of another program stayed: the lines belong to the replaced project either way.
+        writes.extend(left.filter(|(_, open)| *open).map(|(seq, _)| (format!("{}/{}", super::journal::DIR, super::journal::SEQ_FILE), super::journal::seq_json(seq))));
         saved.changed += gone.len();
         let seen = self.put_in_place(Places { under, backed, writes, written, looked, gone, record }, seen, &fold::Retry::default())?;
         // The open cache shows the folder as this save left it: not when files of another
@@ -1807,8 +1875,13 @@ impl ProjectFolder {
     /// step first: its changes count from the project of this one. The revision line follows
     /// the step: one that did not begin gives none, one to be finished keeps its line pending.
     pub fn commit_folded(&self, changes: &Changeset, seq: Option<u64>, retry: &fold::Retry, writer: Option<&mut Writer>) -> Result<Saved, fold::Stopped> {
+        self.commit_keeping(changes, seq, retry, writer, &mut BTreeSet::new())
+    }
+
+    /// [`ProjectFolder::commit_folded`] that names the files of `changes` it kept as another program's in `kept`.
+    fn commit_keeping(&self, changes: &Changeset, seq: Option<u64>, retry: &fold::Retry, writer: Option<&mut Writer>, kept: &mut BTreeSet<String>) -> Result<Saved, fold::Stopped> {
         let mut touched = Touched::new(writer.is_some());
-        let result = self.commit_touching(changes, seq, retry, &mut touched);
+        let result = self.commit_touching(changes, seq, retry, &mut touched, kept);
         if let Some(writer) = writer {
             self.give_after(writer, &touched, &result);
         }
@@ -1845,7 +1918,7 @@ impl ProjectFolder {
         Ok(())
     }
 
-    fn commit_touching(&self, changes: &Changeset, seq: Option<u64>, retry: &fold::Retry, touched: &mut Touched) -> Result<Saved, fold::Stopped> {
+    fn commit_touching(&self, changes: &Changeset, seq: Option<u64>, retry: &fold::Retry, touched: &mut Touched, kept: &mut BTreeSet<String>) -> Result<Saved, fold::Stopped> {
         let (dir, fs) = (self.dir(), &*self.fs);
         let under = self.lease.as_ref().map(lease::Held::may_save).transpose().map_err(|e| e.to_string())?;
         if !fs.is_file(&self.manifest_path) {
@@ -1873,6 +1946,7 @@ impl ProjectFolder {
         // other program's, and the record of this commit names their hashes.
         if let Some(done) = &repaired {
             see_again(fs, dir, &mut seen, &done.changed, &self.named());
+            kept.extend(done.damaged.iter().cloned());
         }
         let mut saved = Saved { foreign: theirs, ..Saved::default() };
         // The items of the library go to their own files; their record files in `data/`
@@ -1898,6 +1972,7 @@ impl ProjectFolder {
         // Record files of an older layout another program changed (`ungrouped_foreign`).
         let (held, same) = ungrouped_foreign(fs, dir, &seen, removed.iter(), &records, &mut saved);
         let grouped_held = |name: &str| held_kind(name).is_some_and(|kind| held.contains(kind));
+        kept.extend(records.keys().chain(&removed).filter(|name| grouped_held(name)).cloned());
         records.retain(|name, _| !grouped_held(name));
         removed.retain(|name| !grouped_held(name));
         // The index brings the files of all other standards: one that is as it was seen is not written, so that a change of
@@ -1930,6 +2005,7 @@ impl ProjectFolder {
             drawing.before_change(name);
             if beside_their_page(fs, dir, name, &seen, |page| changes.pages.get(page)) {
                 saved.foreign += 1;
+                kept.insert(name.clone());
                 continue;
             }
             // A group file another program changed: merged record by record.
@@ -1940,7 +2016,11 @@ impl ProjectFolder {
                 continue;
             }
             let index = index_as_written(name, content, marked, complete && saved.foreign == 0)?;
+            let before = saved.foreign;
             stage_file(fs, dir, name, index.as_deref().unwrap_or(content), &mut seen, &mut saved, &mut staged);
+            if saved.foreign > before {
+                kept.insert(name.clone());
+            }
         }
         let mut gone = Vec::new();
         for name in &removed {
@@ -1958,6 +2038,7 @@ impl ProjectFolder {
                 gone.push(rel);
             } else if fs.is_file(&path) {
                 saved.foreign += 1;
+                kept.insert(name.clone());
             }
         }
         for rel in &gone {
@@ -2956,7 +3037,7 @@ pub fn gone_folder(manifest: &Path) -> String {
 }
 
 /// Why no project folder is made in `dir`, which holds `found`.
-fn not_empty(dir: &Path, found: &[fsys::Entry]) -> String {
+pub fn not_empty(dir: &Path, found: &[fsys::Entry]) -> String {
     if found.iter().any(|entry| entry.name.ends_with(SAVING)) {
         return tr_fmt!("The folder {} holds the files of a Save as that did not finish: empty it or choose another folder", dir.display());
     }
@@ -3044,6 +3125,7 @@ pub struct ProjectFolderStore {
     folder: ProjectFolder,
     revision: Revision,
     last: Saved,
+    kept: BTreeSet<String>,
 }
 
 impl ProjectFolderStore {
@@ -3054,7 +3136,7 @@ impl ProjectFolderStore {
 
     /// [`ProjectFolderStore::open`] on the file system `fs`.
     pub fn open_in(fs: &Fs, manifest: &Path) -> Result<ProjectFolderStore, String> {
-        Ok(ProjectFolderStore { folder: ProjectFolder::open_in(fs, manifest)?, revision: 0, last: Saved::default() })
+        Ok(ProjectFolderStore { folder: ProjectFolder::open_in(fs, manifest)?, revision: 0, last: Saved::default(), kept: BTreeSet::new() })
     }
 
     /// The folder without the daily backup and the open cache: one nobody opens by hand, which
@@ -3092,17 +3174,29 @@ impl ProjectFolderStore {
 
     /// [`ProjectFolderStore::create`] on the file system `fs`.
     pub fn create_in(fs: &Fs, manifest: &Path, prj: &Project) -> Result<ProjectFolderStore, String> {
-        Ok(ProjectFolderStore { folder: ProjectFolder::create_at_in(fs, manifest, prj)?, revision: 0, last: Saved::default() })
+        Ok(ProjectFolderStore { folder: ProjectFolder::create_at_in(fs, manifest, prj)?, revision: 0, last: Saved::default(), kept: BTreeSet::new() })
     }
 
     /// Saves `prj` as the project of `manifest`: a new folder is created, an existing one
     /// is saved over. Files another program changed are kept and counted in [`Saved::foreign`].
     /// An existing folder gives its library revisions to `writer` (`store::history`); a new
-    /// folder starts without history.
+    /// folder starts without history. The folder is that of `prj`: another project is replaced
+    /// by [`ProjectFolderStore::replace_at`].
     pub fn save_to(manifest: &Path, prj: &Project, writer: Option<&mut Writer>) -> Result<Saved, String> {
         if fsys::Native.is_file(manifest) {
             ProjectFolderStore::open(manifest)?.save_with(prj, writer)
         } else {
+            ProjectFolderStore::create(manifest, prj).map(|_| Saved::default())
+        }
+    }
+
+    /// [`ProjectFolderStore::save_to`] over the folder of another project once `look` allows it
+    /// ([`ProjectFolder::save_over_if`]).
+    pub fn replace_at(manifest: &Path, prj: &Project, writer: Option<&mut Writer>, look: LastLook) -> Result<Saved, String> {
+        if fsys::Native.is_file(manifest) {
+            ProjectFolderStore::open(manifest)?.save_over_if(prj, writer, look)
+        } else {
+            look()?;
             ProjectFolderStore::create(manifest, prj).map(|_| Saved::default())
         }
     }
@@ -3116,8 +3210,25 @@ impl ProjectFolderStore {
     /// [`ProjectStore::save_counted`] that gives the library revisions to `writer`
     /// ([`ProjectFolder::save_with`]).
     pub fn save_with(&mut self, prj: &Project, writer: Option<&mut Writer>) -> Result<Saved, String> {
+        let result = self.folder.save_with(prj, writer);
+        self.count(result)
+    }
+
+    /// [`ProjectFolderStore::save_with`] over another project ([`ProjectFolder::save_over`]).
+    pub fn save_over(&mut self, prj: &Project, writer: Option<&mut Writer>) -> Result<Saved, String> {
+        let result = self.folder.save_over(prj, writer);
+        self.count(result)
+    }
+
+    /// [`ProjectFolderStore::save_over`] once `look` allows it ([`ProjectFolder::save_over_if`]).
+    pub fn save_over_if(&mut self, prj: &Project, writer: Option<&mut Writer>, look: LastLook) -> Result<Saved, String> {
+        let result = self.folder.save_over_if(prj, writer, look);
+        self.count(result)
+    }
+
+    fn count(&mut self, result: Result<Saved, String>) -> Result<Saved, String> {
         self.last = Saved::default();
-        let result = self.folder.save_with(prj, writer).and_then(|saved| {
+        let result = result.and_then(|saved| {
             self.last = saved;
             super::finished(self.last, &mut self.revision)
         });
@@ -3172,11 +3283,16 @@ impl ProjectFolderStore {
     /// `journal/seq.json` with the last folded number `seq` as one step
     /// ([`ProjectFolder::commit_folded`]); the library revisions go to `writer`.
     pub fn commit_folded(&mut self, changes: &Changeset, seq: Option<u64>, retry: &fold::Retry, writer: Option<&mut Writer>) -> Result<Saved, fold::Stopped> {
-        self.last = Saved::default();
-        self.last = self.folder.commit_folded(changes, seq, retry, writer)?;
+        (self.last, self.kept) = Default::default();
+        self.last = self.folder.commit_keeping(changes, seq, retry, writer, &mut self.kept)?;
         self.folder.manifest.layout = self.folder.manifest.layout.max(FOLDER_LAYOUT);
         let result = super::finished(self.last, &mut self.revision);
         super::counted(result, self.last).map_err(fold::Stopped::from)
+    }
+
+    /// The files of its changes the last [`ProjectFolderStore::commit_folded`] kept as another program's.
+    pub fn kept(&self) -> &BTreeSet<String> {
+        &self.kept
     }
 
     /// The search index of the parts of the folder (`.cache/parts-index.json`), brought up

@@ -30,7 +30,12 @@ impl Loc {
 
     /// Schematic order: page, column, top to bottom, left to right.
     pub fn order(&self, prj: &Project) -> (usize, usize, i64, i64) {
-        let col = crate::frame::page_frame(prj, self.page).column_index(self.pos);
+        self.order_in(&crate::frame::page_frame(prj, self.page))
+    }
+
+    /// [`Loc::order`] with the frame of its page.
+    fn order_in(&self, frame: &crate::frame::PlotFrame) -> (usize, usize, i64, i64) {
+        let col = frame.column_index(self.pos);
         (self.page, col, (self.pos.y * 10.0) as i64, (self.pos.x * 10.0) as i64)
     }
 }
@@ -168,10 +173,35 @@ impl PartialEq for TagPages {
     }
 }
 
+/// A map of the index, shared by its clones and copied by the first write while another one holds it: an [`IndexDb`]
+/// keeps the index it hands out, and a drag has one built in every frame.
+#[derive(Clone, Default, PartialEq)]
+pub struct Shared<T>(std::sync::Arc<T>);
+
+impl<T> std::ops::Deref for Shared<T> {
+    type Target = T;
+
+    fn deref(&self) -> &T {
+        &self.0
+    }
+}
+
+impl<T: Clone> std::ops::DerefMut for Shared<T> {
+    fn deref_mut(&mut self) -> &mut T {
+        std::sync::Arc::make_mut(&mut self.0)
+    }
+}
+
+impl<T: std::fmt::Debug> std::fmt::Debug for Shared<T> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Index {
-    pub devices: BTreeMap<String, DeviceEntry>,
-    pub interruptions: BTreeMap<String, Vec<Loc>>,
+    pub devices: Shared<BTreeMap<String, DeviceEntry>>,
+    pub interruptions: Shared<BTreeMap<String, Vec<Loc>>>,
     /// Where the conductors of the interruption points of a page land, filled when a
     /// cross reference text asks for it: page -> symbol id -> (symbol index, pin)
     /// (see [`crate::references::landing`]).
@@ -243,7 +273,8 @@ impl Index {
             InterruptionMode::Pairs | InterruptionMode::Chain => page == mine || Some(page) == before || Some(page) == after,
         };
         for on_page in all.chunk_by_mut(|a, b| a.page == b.page).filter(|c| c.len() > 1 && taken(c[0].page)) {
-            on_page.sort_by_cached_key(|l| l.order(prj));
+            let frame = crate::frame::page_frame(prj, on_page[0].page);
+            on_page.sort_by_cached_key(|l| l.order_in(&frame));
         }
         let Some(at) = all.iter().position(|l| l.sym_id == me) else { return Vec::new() };
         match prj.xref.interruptions {

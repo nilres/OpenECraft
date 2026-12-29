@@ -153,6 +153,7 @@ Accuracy	Tarkkuus
 Accuracy class	Tarkkuusluokka
 Activate option {} first: it hides content of these pages	Aktivoi ensin vaihtoehto {}: se piilottaa näiden sivujen sisältöä
 Activate option {} in the target project first	Aktivoi ensin vaihtoehto {} kohdeprojektissa
+Active channel of a safety pair	Turvaparin aktiivinen kanava
 Active representation types	Käytössä olevat esitystyypit
 Actuated by	Ohjaa
 Actuation	Käyttötapa
@@ -906,6 +907,7 @@ Field segment {} refers to the missing node {}	Reittiosuus {} viittaa puuttuvaan
 Fieldbus	Kenttäväylä
 File name written into the file header	Tiedoston otsakkeeseen kirjoitettava tiedostonimi
 File type of the pictures: png (default), jpg, bmp, gif or tiff	Kuvien tiedostotyyppi: png (oletus), jpg, bmp, gif tai tiff
+Files of a confirmed save were changed by another program before they took their place: its version is kept, the one of the save is not in the files: {}	Toinen ohjelma muutti vahvistetun tallennuksen tiedostoja ennen kuin ne siirtyivät paikoilleen: sen versio säilyy, tallennuksen versio ei ole tiedostoissa: {}
 Fill level (%)	Täyttöaste (%)
 Filled area	Täytetty alue
 Filling the cable ducts	Täytetään kaapelikouruja
@@ -1419,7 +1421,10 @@ MTTFd	MTTFd
 Machine (example identifiers)	Kone (esimerkkitunnukset)
 Machine frame	Koneen runko
 Machine number	Koneen numero
+Macro {} comes from standard {}, further down the list than {}	Makro {} tulee standardista {}, listassa alempana kuin {}
 Macro {} has no variant {}	Makrolla {} ei ole muunnelmaa {}
+Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Päivitä kehys ensin
+Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: projektissa ei ole enää makroa, josta tämä kehys sijoitettiin. Kehyksen päivitys piirtää sen sijaan standardin {} makron
 Magnetic sensor	Magneettianturi
 Magnetic trip current	Magneettinen laukaisuvirta
 Main bonding	Suojapotentiaalintasaus
@@ -1799,7 +1804,6 @@ Only the command {} changes what is protected	Vain komento {} muuttaa suojattua 
 Only the last name of {} may have an index	Vain kohteen {} viimeisellä nimellä saa olla indeksi
 Only {}	Vain {}
 Only {} of {} items were sent: {} cannot be written ({})	Vain {} / {} kohdetta lähetettiin: {} ei ole kirjoitettavissa ({})
-Open	Avoin
 Open area	Avoin alue
 Open connection point {} ({})	Avoin liitäntäpiste {} ({})
 Open connection points of terminals on a jumper	Avoimet liitäntäpisteet silloitetuissa riviliittimissä
@@ -2375,6 +2379,7 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Tilat ja valaisimet DIALuxia ja Reluxia varten (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Tilat ja valaisimet DIALuxia ja Reluxia varten (STF)
 Rooms without a level	Tilat ilman kerrosta
+Rotation	Kierto
 Round punch	Pyöreä lävistin
 Route {}	Reitti {}
 Route {} has no control point {}	Reitillä {} ei ole ohjauspistettä {}
@@ -2393,9 +2398,9 @@ Rule checks	Sääntötarkastukset
 Rule set verification	Sääntökokoelmien validointi
 Rule sets	Sääntöjoukot
 Rule {}: no macro {}	Sääntö {}: ei makroa {}
+Rule {}: the macro {} does not hold a whole page	Sääntö {}: makro {} ei sisällä koko sivua
 Rule {}: {}	Sääntö {}: {}
 Rule {}: {} has no variant {}	Sääntö {}: kohteella {} ei ole muunnelmaa {}
-Rule {}: {} is no page macro	Sääntö {}: {} ei ole sivumakro
 Run-up time	Kiihdytysaika
 SELV, PELV, Electrical separation or none	SELV, PELV, Sähköinen erotus tai ei mitään
 SVG image (one page)	SVG-kuva (yksi sivu)
@@ -2404,6 +2409,8 @@ Safe torque off (STO)	Turvallinen vääntömomentin poisto (STO)
 Safety	Turvallisuus
 Safety and security	Turvallisuus ja turvajärjestelmät
 Safety category	Turvallisuusluokka
+Safety channel pair {} of card {} has no active point	Kortin {1} turvakanavaparilla {0} ei ole aktiivista pistettä
+Safety channel pair {} of card {} has {} active points	Kortin {1} turvakanavaparilla {0} on {2} aktiivista pistettä
 Safety function {} has no subsystems	Turvatoiminnolla {} ei ole osajärjestelmiä
 Safety function {} reaches PL {}, PL {} is required	Turvatoiminto {} saavuttaa PL {}, vaaditaan PL {}
 Safety function {}: {}	Turvatoiminto {}: {}
@@ -2522,6 +2529,7 @@ Signal name	Signaalin nimi
 Signed by	Allekirjoittaja
 Signed on	Allekirjoituspäivä
 Silencer	Äänenvaimennin
+Simulation {}, step {}: stopped within {}, the circuit and the program of the PLC have too much to compute; the steps after it are not played	Simulaatio {}, askel {}: pysähtyi kohtaan {}, piirillä ja PLC-ohjelmalla on liikaa laskettavaa; seuraavia askeleita ei toisteta
 Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simulaatio {}, askel {}: kohteen {} virta on {} A, odotettiin alle {} A
 Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simulaatio {}, askel {}: kohteen {} virta on {} A, odotettiin yli {} A
 Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simulaatio {}, askel {}: kohteen {} teho on {} W, odotettiin alle {} W
@@ -2532,6 +2540,7 @@ Simulation {}, step {}: {} cannot be operated by hand	Simulaatio {}, askel {}: l
 Simulation {}, step {}: {} does not turn forward	Simulaatio {}, askel {}: {} ei pyöri eteenpäin
 Simulation {}, step {}: {} does not turn in reverse	Simulaatio {}, askel {}: {} ei pyöri taaksepäin
 Simulation {}, step {}: {} does not work, expected to work	Simulaatio {}, askel {}: {} ei ole toiminnassa, vaikka pitäisi
+Simulation {}, step {}: {} goes beyond the {} s a scenario may take; the steps from here on are not played	Simulaatio {}, askel {}: {} ylittää {} s, jonka skenaario saa kestää; askeleita tästä eteenpäin ei toisteta
 Simulation {}, step {}: {} is not a device of the circuit	Simulaatio {}, askel {}: {} ei ole virtapiirin laite
 Simulation {}, step {}: {} is off, expected on	Simulaatio {}, askel {}: {} on pois, odotettiin päällä
 Simulation {}, step {}: {} is on, expected off	Simulaatio {}, askel {}: {} on päällä, odotettiin pois
@@ -2921,6 +2930,8 @@ The loop does not end within a cycle	Silmukka ei pääty yhden kierron aikana
 The lower limit {} is above the upper limit {}	Alaraja {} on ylärajan {} yläpuolella
 The luminaire can hang 0 to {} mm below the ceiling	Katon valaisin voi riippua 0–{} mm katon alapuolella
 The macro box has no items left	Makrolaatikossa ei ole enää kohteita
+The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
+The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Osan makrolla {} on sama nimi kuin toisella makrolla standardissa {}: makrokehysten päivitys korvaisi sen piirustuksen
 The maintenance factor is above 0 and at most 1	Huoltokerroin on yli 0 ja enintään 1
 The masters (stencils) of the Visio file expand to too many shapes	Visio-tiedoston perusmuodoista (kaavaimista) syntyy liian monta muotoa
 The matching key {} cannot be computed for {}: {}	Kohdistusavainta {} ei voi laskea kohteelle {}: {}
@@ -2936,6 +2947,7 @@ The name of a replacement table must not be empty or start or end with a blank	K
 The netlist has no component {} with connected pins	Netlistassa ei ole komponenttia {}, jolla on kytkettyjä nastoja
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlistassa ei ole liittimiä (viitteet J, P, X, CN, TB): nimeä komponentit, joiden nastat ovat piirilevyn liitännät
 The next free id is already in use	Seuraava vapaa tunnus on jo käytössä
+The number of the simulation step is too large: {}	Simulaation askeleen luku on liian suuri: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Revisioindeksille valittua numerointikaaviota ei ole enää missään projektin standardissa, eikä se ole voimassa: valitse toinen tai palauta sen tiedosto
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Lajin {} numerointikaavio tulee standardista {}, listassa alempana kuin {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Lajin {} numerointikaavio tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
@@ -3027,6 +3039,7 @@ The scale of the floor plan must be greater than 0	Pohjapiirroksen mittakaavan o
 The scheme needs a name	Skeema tarvitsee nimen
 The separator of join stays its first argument	join-funktion erotin pysyy sen ensimmäisenä argumenttina
 The separator of {} must be 1 or 2 characters long	Kohteen {} erottimen on oltava 1 tai 2 merkkiä pitkä
+The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simulaatio pysähtyi ajassa {} s askeleeseen {}: piirillä ja PLC-ohjelmalla on liikaa laskettavaa. Odota lyhyempi aika tai anna PLC:lle pidempi kierto
 The slanted walls of {} rooms: they got corners at right angles	{} tilan vinot seinät: ne saivat suorakulmaiset nurkat
 The source has no file of the library item {}	Lähteessä ei ole kirjastokohteen {} tiedostoa
 The specification has no loads	Määrittelyssä ei ole kuormia
@@ -3339,6 +3352,7 @@ Wiring marks	Johdotusmerkinnät
 Wiring problem {} – {}: {}	Johdotusongelma {} – {}: {}
 Wiring the panels	Johdotetaan keskuksia
 With the reference drawings themselves (with reference)	Itse viitepiirustusten kanssa (viitteen kanssa)
+With the step {} the simulated time is longer than the {} s one call or scenario may take	Askeleen {} myötä simuloitu aika ylittää {} s, jonka yksi kutsu tai skenaario saa kestää
 Within a suite, free-standing	Rivin sisällä, vapaasti seisova
 Within a suite, wall mounted	Rivin sisällä, seinäasennus
 Within a suite, wall mounted, roof covered	Rivin sisällä, seinäasennus, katto peitetty
@@ -3529,7 +3543,6 @@ yellow	keltainen
 {} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again	{} ja {} sisältävät eri arvot kohteelle {}: aiemman version sivutiedoston yhdistäminen. Poista se jommastakummasta tiedostosta ja avaa projekti uudelleen
 {} and {} join more than one connection	{} ja {} yhdistävät useamman kuin yhden liitännän
 {} belongs inside join	{} kuuluu join-funktion sisälle
-{} busbar systems have no short-circuit withstand data	{} kiskojärjestelmällä ei ole oikosulkukestoisuuden tietoja
 {} cables are defined by the cable definition lines; {} wires are their cores	{} kaapelia on määritetty kaapelimäärittelyviivoilla; {} johdinta ovat niiden johtimia
 {} cannot be changed	Kohdetta {} ei voi muuttaa
 {} cannot be changed for a single object	Kohdetta {} ei voi muuttaa yksittäiselle kohteelle
@@ -3641,6 +3654,7 @@ yellow	keltainen
 {} is no protective device of a final circuit in the schematic	{} ei ole piirikaavion ryhmäpiirin suojalaite
 {} is no socket outlet, switch, light or heating element	{} ei ole pistorasia, kytkin, valaisin eikä lämmityselementti
 {} is no socket outlet, switch, light or heating element of circuit {}	{} ei ole pistorasia, kytkin, valaisin eikä lämmityselementti piirissä {}
+{} is no structure: enter it as =A1+CAB1	{} ei ole rakenne: anna se muodossa =A1+CAB1
 {} is no valid library item of the kind {}: it was not applied	{} ei ole kelvollinen tyypin {} kirjastokohde: sitä ei otettu käyttöön
 {} is no valid name: letters, digits and _, not starting with a digit	{} ei ole kelvollinen nimi: kirjaimet, numerot ja _, ei saa alkaa numerolla
 {} is not a PNG, JPEG or SVG image	{} ei ole PNG-, JPEG- tai SVG-kuva
@@ -3725,7 +3739,6 @@ yellow	keltainen
 {} placements on the schematic pages were left out: the export holds no symbol definition OpenECraft can draw for them	{} sijoitusta piirikaaviosivuilla jätettiin pois: viennissä ei ole niille symbolimäärittelyä, jonka OpenECraft voi piirtää
 {} planned devices are not in the schematic yet	{} suunniteltua laitetta ei ole vielä piirikaaviossa
 {} poles	{} napaa
-{} protective devices of the mains have no breaking capacity data	{} verkon suojalaitteella ei ole katkaisukykytietoja
 {} ready	{} valmis
 {} regions were left out: a region cannot belong to a model option	Alueita jätettiin pois: {}; alue ei voi kuulua malliasetukseen
 {} report references converted to report names	{} raporttiviittausta muunnettiin raporttien nimiksi
@@ -3759,6 +3772,7 @@ yellow	keltainen
 {} was changed by another program since it was read: open it again and repeat the changes	Toinen ohjelma on muuttanut kohdetta {} lukemisen jälkeen: avaa se uudelleen ja toista muutokset
 {} was not applied: {}	Kohdetta {} ei otettu käyttöön: {}
 {} was not sent: the master library has another state of it now	{} jäi lähettämättä: pääkirjastossa on nyt sen toinen tila
+{} wires	{} johtoa
 {} wires crossed, {} assigned, {} free cores, {} unassigned	{} johdinta risteää, {} määritetty, {} vapaata johdinta, {} määrittämättä
 {} wires were drawn between the connection points that meet; the wires and wire numbers of the export were not read	{} johdinta piirrettiin toisensa kohtaavien liitäntäpisteiden välille; viennin johtimia ja johdinnumeroita ei luettu
 {} wiring marks belong to wires that no longer exist	{} johdotusmerkintää kuuluu johtoihin, joita ei enää ole
@@ -3895,6 +3909,7 @@ yellow	keltainen
 {}: not placed in the panel layout	{}: ei sijoitettu kaappiasennukseen
 {}: only a single-line or overview symbol can be a further placement	{}: vain yksinapainen symboli tai yleiskatsaussymboli voi olla lisäsijoitus
 {}: only terminals on schematic pages have levels ({})	{}: vain kaaviosivujen riviliittimillä on kerroksia ({})
+{}: open the project and save it before the folder is reorganised	{}: avaa projekti ja tallenna se ennen kansion uudelleenjärjestämistä
 {}: operations per year needed for the B10d of {}	{}: tarvitaan kytkentäkerrat vuodessa kohteen {} B10d-arvoa varten
 {}: part {} is not in the project parts	{}: osa {} ei ole projektin osissa
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: osa {} ei ole projektin osissa (Osien hallinta › synkronoi)

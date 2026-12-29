@@ -4,6 +4,7 @@
 (no structure)	(geen structuur)
 (none)	(geen)
 (optional)	(optioneel)
+(several)	(meerdere)
 --json needs a JSON object	--json verwacht een JSON-object
 3D	3D
 3D model	3D-model
@@ -185,7 +186,7 @@ Deny	Weigeren
 Depth	Diepte
 Descending	Aflopend
 Description	Beschrijving
-Description (page macros: default the page description)	Beschrijving (paginamacro's: standaard de paginabeschrijving)
+Description (for a whole page: default the page description)	Beschrijving (voor een hele pagina: standaard de paginabeschrijving)
 Designation	Benaming
 Device	Apparaat
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Apparaat (PV-generator) waartoe de modules behoren; zijn artikelen tellen ze dan in de stuklijst
@@ -347,7 +348,7 @@ Invalid item number: {}	Ongeldig itemnummer: {}
 Invalid segment name: {}	Ongeldige segmentnaam: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Het is niet verbonden met, goedgekeurd door of gesponsord door de eigenaren van deze namen.
 Italic	Cursief
-Item ids (default: the whole page as a page macro)	Element-id's (standaard: de hele pagina als paginamacro)
+Item ids (default: the whole page)	Element-id's (standaard: de hele pagina)
 Items	Elementen
 Its MPP tracker (input), from 1	Zijn MPP-tracker (ingang), vanaf 1
 Job	Opdracht
@@ -545,6 +546,7 @@ Not placed	Niet geplaatst
 Not rated	Niet beoordeeld
 Not signed	Niet ondertekend
 Not tested	Niet getest
+Not verified	Niet aangetoond
 Note	Opmerking
 Notes	Notities
 Number	Nummer
@@ -559,6 +561,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
+Open	Open
 Open link	Koppeling openen
 Open the dialogs again that were open at exit in the reopened project	De dialoogvensters die bij het afsluiten open waren opnieuw openen in het heropende project
 OpenECraft	OpenECraft
@@ -601,6 +604,7 @@ Page templates	Paginasjablonen
 Page to put it under	Pagina waaronder hij wordt geplaatst
 Page type	Paginatype
 Page {}	Pagina {}
+Page {} is generated and cannot be edited	Pagina {} wordt gegenereerd en kan niet worden bewerkt
 Page {} of {}	Pagina {} van {}
 Page {}: {}	Pagina {}: {}
 Pages	Pagina's
@@ -766,7 +770,6 @@ Roof	Dak
 Room	Ruimte
 Room (location, e.g. +ROOM1); without: every room	Ruimte (locatie, bijv. +ROOM1); zonder: elke ruimte
 Rooms	Ruimtes
-Rotation	Draaiing
 Round	Rond
 Route	Routeren
 Routing	Routering
@@ -1017,8 +1020,8 @@ Wires	Draden
 Wiring	Bedrading
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Hier wordt werk gedaan dat in het donker gevaarlijk is: het gebied behoudt in noodbedrijf een tiende van zijn verlichtingssterkte, minstens 15 lx
 Working plane	Werkvlak
-X position in mm (window macros)	X-positie in mm (venstermacro's)
-Y position in mm, downwards (window macros)	Y-positie in mm, naar beneden (venstermacro's)
+X position in mm (not for a whole page)	X-positie in mm (niet voor een hele pagina)
+Y position in mm, downwards (not for a whole page)	Y-positie in mm, naar beneden (niet voor een hele pagina)
 Yes	Ja
 Yes / no	Ja / nee
 Zs max (Ω)	Zs max (Ω)
@@ -1071,9 +1074,7 @@ yes	ja
 {} on page {}	{} op pagina {}
 {} parts	{} artikelen
 {} projects	{} projecten
-{} symbols	{} symbolen
 {} users	{} gebruikers
-{} wires	{} draden
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, samen met de draad naar {}
 {}: {}	{}: {}

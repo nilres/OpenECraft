@@ -188,6 +188,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: delete_page,
     },
     CtxSpec {
+        name: "renumber_page",
+        help: tr_const!("Gives one page the next free page number of its section and designation, e.g. a page whose name another page has too"),
+        params: &[param("id", Kind::Int, tr_const!("Page id"))],
+        run: renumber_page,
+    },
+    CtxSpec {
         name: "renumber_pages",
         help: tr_const!("Numbers the pages with a start value and step; released pages keep their name"),
         params: &[
@@ -782,6 +788,20 @@ fn list_cross_references(prj: &Project, a: &Args) -> Result<Value, String> {
         }
     }
     Ok(rows.into())
+}
+
+fn renumber_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let id = a.int("id").unwrap_or_default() as u64;
+    let i = prj.pages.iter().position(|pg| pg.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No page with id {}", id)))?;
+    if prj.pages[i].locked {
+        return Err(openecraft_core::model::released::Refusal::of(prj, [id]).refuse());
+    }
+    let name = openecraft_core::sections::next_name_like(prj, i);
+    let name = structure::page_name::check(prj, Some(i), &name, &structure::page_designation(&prj.pages[i]))?;
+    let before = prj.pages[i].name.clone();
+    ctx.set(id, PropRef::PageName, Prop::Text(name.clone()))?;
+    Ok(json!({ "id": id, "before": before, "page": name }))
 }
 
 fn renumber_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

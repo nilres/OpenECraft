@@ -292,14 +292,26 @@ fn batch_project_properties(s: &mut Session, a: &Args) -> Result<Value, String> 
         return Err(tr("Pass files or a folder").into());
     }
     let (query, dry, date) = (a.str("query").unwrap_or_default(), a.flag("dry_run"), today());
+    let by = projects::By { origin: s.origin, author: s.new_writer().author.clone() };
     let mut out = Vec::new();
     for path in files {
         let name = path.display().to_string();
-        if !query.is_empty() && !Entry::load(&name, None).matches(query) {
+        let open = open_folder(s, &path);
+        // The files of the folder open here lag behind its steps.
+        let entry = || if open { s.main().map(|prj| Entry::of(&name, prj, None)).unwrap_or_default() } else { Entry::load(&name, None) };
+        if !query.is_empty() && !entry().matches(query) {
             continue;
         }
-        match b.apply_on_disk(&name, &date, !dry, Some((openecraft_pdf::pdf::document_with, &|p: &openecraft_core::model::Project| s.plugins.reports_of(p)))) {
-            Ok((changes, written)) => out.push(json!({ "file": name, "changes": changes, "written": written.is_some() })),
+        let applied = match open {
+            // The project folder open here: a step of its own history, written as every other one.
+            true => batch_on_open(s, &b, dry),
+            false => b.apply_on_disk(&name, &date, !dry, Some((openecraft_pdf::pdf::document_with, &|p: &openecraft_core::model::Project| s.plugins.reports_of(p))), &by).map(|done| {
+                done.notes.into_iter().for_each(|note| s.warn(note));
+                (done.changes, done.entry.is_some())
+            }),
+        };
+        match applied {
+            Ok((changes, written)) => out.push(json!({ "file": name, "changes": changes, "written": written })),
             Err(e) => {
                 let mut item = json!({ "file": name, "error": e });
                 // A file of an older format is not rewritten: say how to upgrade it here.
@@ -316,6 +328,31 @@ fn batch_project_properties(s: &mut Session, a: &Args) -> Result<Value, String> 
         }
     }
     Ok(json!(out))
+}
+
+/// Whether `path` is the manifest of the project folder open here, also while the session is on a branch of it.
+fn open_folder(s: &Session, path: &Path) -> bool {
+    layout::is_manifest(path) && s.branch_manifest().is_some_and(|own| crate::session::same_file(&own, path))
+}
+
+/// The batch as one step of the open project folder; the folder is written with the end of the tool.
+fn batch_on_open(s: &mut Session, b: &Batch, dry: bool) -> Result<(Vec<projects::Change>, bool), String> {
+    if s.path.as_deref() != s.branch_manifest().as_deref() {
+        return Err(tr("The project folder is open here on a branch: switch back to the project first").into());
+    }
+    if dry {
+        return Ok((b.apply(&mut s.project()?.clone())?, false));
+    }
+    if let Some(why) = s.not_written() {
+        return Err(why);
+    }
+    let changes = s.edit_typed(projects::BATCH_COMMAND, |prj| {
+        let mut next = prj.clone();
+        let changes = b.apply(&mut next)?;
+        Ok((next, changes))
+    })?;
+    let written = !changes.is_empty();
+    Ok((changes, written))
 }
 
 /// A step of `run_script`: the tool or command and its parameters.
@@ -643,6 +680,9 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let format = a.str("format");
     // A project folder converted in place is saved over next; any other source is only read.
     let in_place = layout::is_manifest(path) && matches!(format, None | Some(layout::EXT)) && a.str("output").is_none_or(|o| Path::new(o) == path);
+    if in_place && s.hosted_elsewhere(path) {
+        return Err(tr_fmt!("{} is open in another program: close it there or choose another place", path.display()));
+    }
     // The folder this MCP server hosts is read with the steps of its journal.
     s.files_current(path)?;
     let (prj, conv, is_archive) = if in_place { crate::session::read_project_to_write(path)? } else { crate::session::read_project(path)? };
@@ -674,6 +714,10 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     // In place the same project is written again; another file is never written over by an agent.
     if !crate::session::same_file(&output, path) {
         s.may_replace_other(&output)?;
+        // Nor by anybody who did not name it.
+        if a.str("output").is_none() && output.exists() {
+            return Err(openecraft_api::coded(openecraft_api::ErrorKind::NameConflict, tr_fmt!("{} exists already: give an output to write over it or to choose another file", output.display())));
+        }
     }
     // The converted file may replace the original: keep that as a backup (an archive
     // only when it is written over in place).

@@ -284,3 +284,192 @@ fn a_meter_with_renamed_designations_still_passes() {
     s.pins = s.pins.iter().map(|d| format!("X{d}")).collect();
     assert_eq!(devices(&k.prj), ["-F0", "-F1"]);
 }
+
+/// The feeds as they were found before issue #2342, which went through all pages for each device and compared the nets of
+/// every two of them: what [`feeds`] and [`circuits`] have to go on giving.
+mod before {
+    use super::*;
+    use openecraft_core::functions::residual_release;
+    use openecraft_core::sizing::{fed_at_even, is_protective, on_line_side, protected_nets};
+    use std::collections::BTreeSet;
+
+    pub fn gather(prj: &Project, nl: &Netlist) -> Vec<Feed> {
+        let mains = mains(prj, nl);
+        let turned = fed_at_even(prj, nl);
+        let mut out: Vec<Feed> = Vec::new();
+        for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+            for (si, s) in pg.symbols.iter().enumerate() {
+                if !is_protective(prj, s) || s.tag.is_empty() {
+                    continue;
+                }
+                let line: BTreeSet<usize> = (0..s.pins.len()).filter(|&i| on_line_side(s, i, &turned) == Some(true)).filter_map(|i| nl.pin_net.get(&(s.id, i)).copied()).collect();
+                let phases: BTreeSet<String> = line.iter().filter_map(|n| mains.get(n).cloned()).collect();
+                if phases.is_empty() {
+                    continue;
+                }
+                let nets = protected_nets(prj, nl, pi, si, &turned);
+                if let Some(c) = out.iter_mut().find(|c| c.device == s.tag) {
+                    c.line.extend(line);
+                    c.nets.extend(nets);
+                    c.phases.extend(phases);
+                    continue;
+                }
+                out.push(Feed { device: s.tag.clone(), page: pi, symbol: s.id, line, nets, phases, parent: None, rcd: None });
+            }
+        }
+        out
+    }
+
+    fn sides(prj: &Project, nl: &Netlist, tag: &str, turned: &openecraft_core::sizing::FeedSides) -> (BTreeSet<usize>, BTreeSet<usize>) {
+        let (mut line, mut load) = (BTreeSet::new(), BTreeSet::new());
+        for s in prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| p.symbols.iter()).filter(|s| s.tag == tag) {
+            for i in 0..s.pins.len() {
+                let (Some(line_side), Some(&n)) = (on_line_side(s, i, turned), nl.pin_net.get(&(s.id, i))) else { continue };
+                if line_side { line.insert(n) } else { load.insert(n) };
+            }
+        }
+        (line, load)
+    }
+
+    pub fn link(prj: &Project, nl: &Netlist, feeds: &mut [Feed]) {
+        let mut tags: Vec<String> =
+            prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| p.symbols.iter()).filter(|s| residual_release(prj, s) && !s.tag.is_empty()).map(|s| s.tag.clone()).collect();
+        tags.dedup();
+        let turned = fed_at_even(prj, nl);
+        let rcds: Vec<(String, BTreeSet<usize>, BTreeSet<usize>)> = tags
+            .into_iter()
+            .map(|t| {
+                let (line, load) = sides(prj, nl, &t, &turned);
+                (t, line, load)
+            })
+            .collect();
+        let alone = |nets: &BTreeSet<usize>, own: &str, rcd: &str| {
+            nets.iter().filter_map(|&n| nl.nets.get(n)).flat_map(|net| net.pins.iter()).all(|p| {
+                let s = &prj.pages[p.page].symbols[p.sym];
+                s.tag.is_empty() || s.tag == own || s.tag == rcd
+            })
+        };
+        for i in 0..feeds.len() {
+            feeds[i].parent = (0..feeds.len()).find(|&j| j != i && !feeds[j].nets.is_disjoint(&feeds[i].line));
+            let c = &feeds[i];
+            let out = sides(prj, nl, &c.device, &turned).1;
+            let before = rcds.iter().find(|(_, _, load)| !load.is_disjoint(&c.line));
+            let after = || rcds.iter().find(|(tag, line, _)| !line.is_disjoint(&out) && alone(&out, &c.device, tag));
+            let own = rcds.iter().find(|(tag, _, _)| *tag == c.device);
+            feeds[i].rcd = own.or(before).or_else(after).map(|r| r.0.clone());
+        }
+        for i in 0..feeds.len() {
+            let mut p = feeds[i].parent;
+            let mut depth = 0;
+            while let (Some(j), None, true) = (p, &feeds[i].rcd, depth < feeds.len()) {
+                feeds[i].rcd = feeds[j].rcd.clone();
+                p = feeds[j].parent;
+                depth += 1;
+            }
+        }
+    }
+}
+
+/// Compares the feeds and the circuits of `prj` with those before; gives the feeds.
+fn same_feeds(name: &str, prj: &Project) -> Vec<Feed> {
+    let nl = Netlist::build(prj, true);
+    let mut then = before::gather(prj, &nl);
+    let mut protected: Vec<Feed> = then.iter().filter(|f| openecraft_core::protection::of_device(prj, &f.device).is_some()).cloned().collect();
+    before::link(prj, &nl, &mut then);
+    let now = feeds(prj, &nl);
+    assert_eq!(now.len(), then.len(), "{name}: feeds");
+    for (n, t) in now.iter().zip(&then) {
+        assert_eq!(format!("{n:?}"), format!("{t:?}"), "{name}");
+    }
+    before::link(prj, &nl, &mut protected);
+    let circuits = circuits(prj, &nl);
+    assert_eq!(circuits.len(), protected.len(), "{name}: circuits");
+    for (n, t) in circuits.iter().zip(&protected) {
+        assert_eq!((&n.device, n.symbol, &n.line, &n.nets), (&t.device, t.symbol, &t.line, &t.nets), "{name}");
+        assert_eq!((n.parent, n.residual.is_some()), (t.parent, t.rcd.is_some()), "{name}: {}", n.device);
+    }
+    now
+}
+
+/// Issue #2342: the devices upstream and the residual current devices found by their nets are those found before.
+#[test]
+fn the_feeds_are_those_before_on_the_examples() {
+    let examples = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key, (e.build)()));
+    let (mut parents, mut rcds) = (0, 0);
+    for (name, prj) in examples.chain([("scale", openecraft_core::sample::scale_project(40))]) {
+        let feeds = same_feeds(name, &prj);
+        parents += feeds.iter().filter(|f| f.parent.is_some()).count();
+        rcds += feeds.iter().filter(|f| f.rcd.is_some()).count();
+    }
+    assert!(parents > 0 && rcds > 0, "{parents} feeds below another, {rcds} with a residual current device");
+}
+
+/// A breaker symbol with its connection point 1 at the potential `phase`.
+fn fed_breaker(k: &mut Kit, x: f32, tag: &str, phase: &str) -> u64 {
+    let supply = k.sym("pot_l1", x, 20.0, "", phase);
+    let breaker = k.sym("cb1", x, 40.0, tag, "");
+    k.wire((supply, ""), (breaker, "1"));
+    breaker
+}
+
+/// What the examples lack: a device of two symbols, two feeds that feed each other, feeds whose load net is their own line
+/// net, and two residual current devices on one net, before a feed and behind one.
+fn special_feeds() -> Project {
+    let mut k = Kit::new();
+    // -F1 has a pole on L1 and one on L2, -F2 is behind the second.
+    fed_breaker(&mut k, 40.0, "-F1", "L1");
+    let second = fed_breaker(&mut k, 80.0, "-F1", "L2");
+    let f2 = k.sym("cb1", 80.0, 60.0, "-F2", "");
+    k.wire((second, "2"), (f2, "1"));
+    // L1, a pole of -F3, -F4, the other pole of -F3.
+    let f3 = fed_breaker(&mut k, 120.0, "-F3", "L1");
+    let f4 = k.sym("cb1", 120.0, 60.0, "-F4", "");
+    let f3b = k.sym("cb1", 120.0, 80.0, "-F3", "");
+    k.wire((f3, "2"), (f4, "1"));
+    k.wire((f4, "2"), (f3b, "1"));
+    // -F5 and -F7 have L3 on both sides, -F6 on its line side only.
+    for (x, tag) in [(160.0, "-F5"), (240.0, "-F7")] {
+        let bridged = fed_breaker(&mut k, x, tag, "L3");
+        let below = k.sym("pot_l1", x, 52.0, "", "L3");
+        k.wire((bridged, "2"), (below, ""));
+    }
+    fed_breaker(&mut k, 200.0, "-F6", "L3");
+    // -Q1 and -Q2 side by side before -F8.
+    let f8 = k.sym("cb1", 330.0, 80.0, "-F8", "");
+    for (x, tag) in [(300.0, "-Q1"), (360.0, "-Q2")] {
+        let supply = k.sym("pot_l1", x, 20.0, "", "L2");
+        let rcd = k.sym("rcd4", x, 40.0, tag, "");
+        k.wire((supply, ""), (rcd, "1"));
+        k.wire((rcd, "2"), (f8, "1"));
+    }
+    // -Q3 and -Q4 share the load of -F9, -Q5 has that of -F10 alone.
+    let f9 = fed_breaker(&mut k, 450.0, "-F9", "L1");
+    let f10 = fed_breaker(&mut k, 560.0, "-F10", "L1");
+    for (x, tag, feed) in [(420.0, "-Q3", f9), (480.0, "-Q4", f9), (560.0, "-Q5", f10)] {
+        let rcd = k.sym("rcd4", x, 80.0, tag, "");
+        k.wire((feed, "2"), (rcd, "1"));
+    }
+    for n in 1..=10 {
+        k.part(&format!("-F{n}"), FnKind::Breaker1, "1 2", |p| p.current = "16 A".into());
+    }
+    for n in 1..=5 {
+        k.part(&format!("-Q{n}"), FnKind::ResidualCurrent, "1 3 5 N 2 4 6 N'", |p| p.current = "40 A".into());
+    }
+    k.prj
+}
+
+/// Issue #2342: as [`the_feeds_are_those_before_on_the_examples`], where several devices are on one net.
+#[test]
+fn the_feeds_are_those_before_on_special_circuits() {
+    let feeds = same_feeds("special circuits", &special_feeds());
+    let by = |tag: &str| feeds.iter().find(|f| f.device == tag).unwrap_or_else(|| panic!("{tag} is fed"));
+    let parent = |tag: &str| by(tag).parent.map(|i| feeds[i].device.as_str());
+    // The project has what it is made for.
+    assert_eq!(feeds.len(), 10, "one feed for each device: {feeds:?}");
+    assert_eq!((by("-F1").phases.len(), parent("-F2")), (2, Some("-F1")), "a device of two symbols");
+    assert_eq!((parent("-F3"), parent("-F4")), (Some("-F4"), Some("-F3")), "they feed each other");
+    assert!(!by("-F5").line.is_disjoint(&by("-F5").nets), "the load net is the line net");
+    assert_eq!((parent("-F5"), parent("-F6"), parent("-F7")), (Some("-F7"), Some("-F5"), Some("-F5")), "never itself");
+    assert_eq!(by("-F8").rcd.as_deref(), Some("-Q1"), "the first of two before it");
+    assert_eq!((by("-F9").rcd.as_deref(), by("-F10").rcd.as_deref()), (None, Some("-Q5")), "only one that takes all of the load");
+}

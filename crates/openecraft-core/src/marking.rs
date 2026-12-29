@@ -9,6 +9,7 @@ use crate::panel::Face;
 use crate::strips::{self, ElementKind};
 use crate::structure::marked_tag;
 use openecraft_i18n::tr_fmt;
+use std::collections::BTreeSet;
 pub use crate::model::marking::{Category, Column, Scheme, Settings, WireText};
 
 /// A label (or several equal ones) to print.
@@ -41,13 +42,16 @@ fn placement(prj: &Project, tag: &str) -> (String, bool) {
 pub fn markers(prj: &Project, idx: &Index, conns: &[Connection]) -> Vec<Marker> {
     let s = &prj.marking;
     let strip_tags = strips::strip_tags(prj);
+    let strip_set: BTreeSet<&str> = strip_tags.iter().map(String::as_str).collect();
+    // Their terminals are read from the pages once, not for every strip.
+    let _kept = strips::keep_strips(prj, &strip_set);
     let mut out = Vec::new();
     let mut push = |category, material: &str, text: String, count, enclosure: &str, group: &str| {
         if !text.is_empty() {
             out.push(Marker { category, material: material.into(), text, count, enclosure: enclosure.into(), group: group.into() });
         }
     };
-    for tag in idx.sorted_tags().into_iter().filter(|t| !strip_tags.contains(t)) {
+    for tag in idx.sorted_tags().into_iter().filter(|t| !strip_set.contains(t.as_str())) {
         let (enclosure, door) = placement(prj, tag);
         let material = if door { &s.door_material } else { &s.device_material };
         push(Category::Device, material, marked_tag(tag, &enclosure), 1, &enclosure, tag);

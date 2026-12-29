@@ -3,13 +3,14 @@
 //! templates, page generation from page macros and the CSV / Excel exchange.
 
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu::{self, Offered};
 use super::typed_text::typed_text;
 use crate::session::Session;
 use egui::{Color32, RichText};
 use openecraft_api::Plugins;
 use openecraft_core::engine::{self, FieldValue, Op, Origin, TypedOp};
 use openecraft_core::index::Index;
-use openecraft_core::macros::{MacroKind, MacroLibrary};
+use openecraft_core::macros::{self, MacroKind, MacroLibrary};
 use openecraft_core::model::Project;
 use openecraft_core::preplanning::{self as pp, Preplanning, State};
 use openecraft_i18n::{tr, tr_fmt};
@@ -77,6 +78,7 @@ pub fn preplanning_pane(session: &mut Session, plugins: &Plugins, st: &mut Prepl
                 if icons::text_button(ui, Icon::Plus, tr("Segment")).on_hover_text(tr("At the top level")).clicked() {
                     actions.push(Action::AddSegment(None));
                 }
+                let menu = row_menu::actions(ui, "preplanning");
                 let sel = st.selected.filter(|id| pp::segment(&session.prj, *id).is_some());
                 if ui.add_enabled_ui(sel.is_some(), |ui| icons::text_button(ui, Icon::Plus, tr("Sub-segment"))).inner.clicked() {
                     actions.extend(sel.map(|p| Action::AddSegment(Some(p))));
@@ -84,6 +86,7 @@ pub fn preplanning_pane(session: &mut Session, plugins: &Plugins, st: &mut Prepl
                 if ui.add_enabled_ui(sel.is_some(), |ui| icons::text_button(ui, Icon::Delete, tr("Remove segment"))).inner.on_hover_text(tr("With everything below it")).clicked() {
                     actions.extend(sel.map(Action::RemoveSegment));
                 }
+                menu.end_actions(ui.ctx());
                 ui.separator();
                 out.import = ui.button(tr("Import CSV / Excel…")).clicked();
                 if ui.button(tr("Export CSV…")).clicked() {
@@ -92,7 +95,7 @@ pub fn preplanning_pane(session: &mut Session, plugins: &Plugins, st: &mut Prepl
                 if ui.button(tr("Export Excel…")).clicked() {
                     export = Some(true);
                 }
-                if ui.button(tr("Generate pages")).on_hover_text(tr("A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)")).clicked() {
+                if ui.button(tr("Generate pages")).on_hover_text(tr("A schematic page per planned device with a macro that is not in the schematic yet (selected segment, otherwise all)")).clicked() {
                     actions.push(Action::Generate(sel));
                 }
             });
@@ -249,11 +252,11 @@ pub fn preplanning_action(session: &mut Session, plugins: &Plugins, st: &mut Pre
 }
 
 /// Runs `insert_macro` of the drawing plugin with the macro `name` into the segment `path` as one undo step.
-fn insert_macro(session: &mut Session, plugins: &Plugins, macros: &MacroLibrary, path: &str, name: &str) -> Result<Value, String> {
+fn insert_macro(session: &mut Session, plugins: &Plugins, lib: &MacroLibrary, path: &str, name: &str) -> Result<Value, String> {
     if plugins.command("insert_macro").is_none() {
         return Err(tr("The plugin of this command is switched off").into());
     }
-    let m = macros.get(name).ok_or_else(|| tr("Unknown macro").to_string())?;
+    let m = macros::find(&session.prj, lib, name).ok_or_else(|| tr("Unknown macro").to_string())?;
     let text = serde_json::to_string(m).map_err(|e| e.to_string())?;
     super::plugins_ui::run_named(session, plugins, "insert_macro", json!({ "segment": path, "macro": text }))
 }
@@ -297,7 +300,7 @@ fn generate(session: &mut Session, macros: &MacroLibrary, root: Option<u64>) -> 
     Ok(if missing.is_empty() {
         tr_fmt!("{} pages generated", pages.len())
     } else {
-        tr_fmt!("{} pages generated; page macros not found: {}", pages.len(), missing.join(", "))
+        tr_fmt!("{} pages generated; macros not found: {}", pages.len(), missing.join(", "))
     })
 }
 
@@ -313,7 +316,7 @@ pub fn preplanning_tree(session: &Session, st: &mut PreplanningUi, ui: &mut egui
             ui.horizontal(|ui| {
                 ui.add_space(16.0 * depth as f32);
                 let text = if power > 0.0 { format!("{name}   ({n} · {power:.1} kW)") } else { format!("{name}   ({n})") };
-                if ui.selectable_label(st.selected == Some(id), text).clicked() {
+                if ui.selectable_label(st.selected == Some(id), text).opens("preplanning", id, st.selected == Some(id)).clicked() {
                     st.selected = Some(id);
                 }
             });
@@ -332,14 +335,15 @@ fn unsigned(t: &str) -> String {
 }
 
 /// Draws the selected segment into `pre`, the pre-planning as edited; buttons add to `actions`.
-pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &MacroLibrary, pre: &mut Preplanning, edited: &mut Edited, actions: &mut Vec<Action>, ui: &mut egui::Ui) {
+pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, lib: &MacroLibrary, pre: &mut Preplanning, edited: &mut Edited, actions: &mut Vec<Action>, ui: &mut egui::Ui) {
     let Some(id) = st.selected.filter(|id| pp::segment(&session.prj, *id).is_some()) else {
         ui.weak(tr("Select a segment."));
         return;
     };
     let prj = &session.prj;
     let idx = Index::build(prj);
-    let page_macros: Vec<String> = macros.macros.iter().filter(|m| m.kind == MacroKind::Page).map(|m| m.name.clone()).collect();
+    let available = macros::available(prj, lib);
+    let page_macros: Vec<String> = available.iter().filter(|m| m.kind == MacroKind::Page).map(|m| m.name.clone()).collect();
     let tags: Vec<(String, State)> = pp::segment(prj, id)
         .map(|s| {
             s.devices
@@ -396,11 +400,12 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &M
         openecraft_ui::ui_kit::card(ui, |ui| {
             egui::ScrollArea::horizontal().id_salt("pp_devices").auto_shrink([false, true]).show(ui, |ui| {
                 egui::Grid::new("pp_dev").striped(true).num_columns(11).spacing([6.0, 3.0]).show(ui, |ui| {
-                    for h in [tr("Planning object"), tr("Level of detail"), tr("Tag"), tr("Kind"), tr("Description"), tr("kW"), tr("Voltage"), tr("Part"), tr("Page macro"), tr("State"), ""] {
+                    for h in [tr("Planning object"), tr("Level of detail"), tr("Tag"), tr("Kind"), tr("Description"), tr("kW"), tr("Voltage"), tr("Part"), tr("Macro"), tr("State"), ""] {
                         ui.label(RichText::new(h).strong());
                     }
                     ui.end_row();
                     for (i, d) in s.devices.iter_mut().enumerate() {
+                        let menu = row_menu::begin(ui, (id, row_menu::content(d)));
                         ui.label(pp::kind_title(d.object));
                         ui.label(d.level.to_string());
                         for (key, field, width) in [("tag", &mut d.tag, 60.0), ("kind", &mut d.kind, 70.0), ("description", &mut d.description, 120.0)] {
@@ -434,6 +439,7 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &M
                             actions.push(Action::RemoveDevice(id, i));
                         }
                         ui.end_row();
+                        menu.end(ui);
                     }
                 });
             });
@@ -460,7 +466,7 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &M
             });
         });
         // The macros with a pre-planning representation (roadmap 4.2).
-        let planned: Vec<&str> = macros.macros.iter().filter(|m| m.representation_keys().contains(&openecraft_core::macros::PREPLANNING)).map(|m| m.name.as_str()).collect();
+        let planned: Vec<&str> = available.iter().filter(|m| m.representation_keys().contains(&macros::PREPLANNING)).map(|m| m.name.as_str()).collect();
         if !planned.is_empty() {
             ui.add_space(6.0);
             openecraft_ui::ui_kit::card(ui, |ui| {

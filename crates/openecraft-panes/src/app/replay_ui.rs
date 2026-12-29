@@ -6,6 +6,7 @@
 //! the command `replay_conflicts` while they wait.
 
 use crate::session::Session;
+use openecraft_ui::row_menu::{self, Offered};
 use egui::RichText;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_session::conflicts;
@@ -16,7 +17,7 @@ pub const MAX_CHARS: usize = 80;
 /// The most characters of the whole value on hover.
 pub const MAX_HOVER: usize = 2000;
 /// The hover of Later.
-pub const LATER: &str = tr_const!("Closes the dialog; the command Conflicts of the operation journal opens it again while the project stays open. Once it is closed, the files' values stay");
+pub const LATER: &str = tr_const!("Closes the dialog; the command Conflicts of the operation journal opens it again. The conflicts wait until they are decided, also after the project is closed");
 
 type Key = (u64, u64, u64, openecraft_i18n::Lang);
 
@@ -50,7 +51,7 @@ pub struct Row {
     pub journal_full: Option<String>,
     pub takes: bool,
     /// Why the journal's value cannot be taken.
-    pub reason: Option<&'static str>,
+    pub reason: Option<String>,
 }
 
 /// The rows of the replay conflicts of the session, translated.
@@ -66,7 +67,7 @@ pub fn rows(session: &Session) -> Vec<Row> {
             files_full: hover(r.files.as_deref()),
             journal_full: hover(r.journal.as_deref()),
             takes: r.takes,
-            reason: (!r.takes).then(|| tr("The journal's value cannot be put there: the object is gone or no longer fits")),
+            reason: (!r.takes).then(|| r.held.unwrap_or_else(|| tr("The journal's value cannot be put there: the object is gone or no longer fits").to_string())),
         })
         .collect()
 }
@@ -91,9 +92,9 @@ pub fn hover(v: Option<&str>) -> Option<String> {
 
 /// The hover of the journal's value of a row: why it cannot be taken, and the whole value where the row shortens it.
 pub fn journal_hover(r: &Row) -> Option<String> {
-    match (&r.journal_full, r.reason) {
+    match (&r.journal_full, &r.reason) {
         (Some(full), Some(why)) => Some(format!("{why}\n\n{full}")),
-        (None, Some(why)) => Some(why.to_string()),
+        (None, Some(why)) => Some(why.clone()),
         (Some(full), None) => Some(full.clone()),
         _ => None,
     }
@@ -203,6 +204,7 @@ pub fn replay_pane(session: &mut Session, st: &mut ReplayUi, ui: &mut egui::Ui) 
             ui.label(RichText::new(tr("Value of the journal")).strong());
             ui.end_row();
             for r in rows {
+                let menu = row_menu::begin(ui, ("conflict", r.index, &r.subject, &r.property));
                 let on = picked.contains(&r.index);
                 ui.label(&r.subject);
                 ui.label(&r.property);
@@ -211,7 +213,7 @@ pub fn replay_pane(session: &mut Session, st: &mut ReplayUi, ui: &mut egui::Ui) 
                     Some(full) => files.on_hover_text(full),
                     _ => files,
                 };
-                if files.clicked() {
+                if files.offered(tr("Value of the project")).clicked() {
                     picked.remove(&r.index);
                 }
                 let journal = ui.add_enabled(r.takes, egui::RadioButton::new(on, r.journal.as_str()));
@@ -220,10 +222,11 @@ pub fn replay_pane(session: &mut Session, st: &mut ReplayUi, ui: &mut egui::Ui) 
                     Some(text) => journal.on_disabled_hover_text(text),
                     None => journal,
                 };
-                if journal.clicked() {
+                if journal.offered(tr("Value of the journal")).clicked() {
                     picked.insert(r.index);
                 }
                 ui.end_row();
+                menu.end(ui);
             }
         });
     });

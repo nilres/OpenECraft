@@ -86,7 +86,9 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   level. Filters run on indexes where the criterion is a plain property comparison, otherwise on the objects in view
   order, visible first.
 - **Deltas.** A session keeps the rows of each view asked for and brings them up to date only when it is asked
-  again, so a view no pane shows costs nothing (`Session::view`). The device index patches its merge with the pages
+  again, so a view no pane shows costs nothing (`Session::view`). The maps of the device index are shared by its copies
+  (`index::Shared`), and the session gives its index up before the next is built, so that a frame of a drag writes into the one
+  kept instead of a copy (1.4). The device index patches its merge with the pages
   that changed and names the tags whose entries differ (`IndexDb::changed_tags`; another list of pages or other
   symbols merge in full, as `Loc::page` is a position); a change set names the rows of the device table by the hash
   of their tag (`Input::Device`, beside `Area("devices")`). A *local* view, whose levels, filter and inputs read
@@ -154,7 +156,7 @@ a, key in b, property ID, old value, new value). Kinds of change are added, dele
   overview list deleted pages without a table of their own. The revision overview takes them from the snapshot of the
   revision; who deleted an object and when is in the history of the project folder, which a report cannot read:
   `list_deletions` looks it up there by the ID of each object the comparison misses
-  (`openecraft_core::object_history::deletions`).
+  (`openecraft_core::object_history::deletions`), and the Compare pane shows it beside such an object once the changes are saved.
 - **Cost.** Matching is a hash join on the keys, linear in objects; property comparison is per matched pair on the
   scheme's properties only. It runs as a job with partial results (one kind after the other), cancellable.
 

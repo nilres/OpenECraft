@@ -16,10 +16,11 @@ impl App {
         // other than Select keeps its hint before what is under the pointer.
         let hint = if in_layout {
             // The panel layout: what the tool expects, then the position or the last message.
-            let tool = LAYOUT_TOOLS.iter().find(|c| self.cmd_checked(**c) == Some(true)).map(|c| tr(crate::commands::def(*c).tip)).unwrap_or("");
+            let tip = || LAYOUT_TOOLS.iter().find(|c| self.cmd_checked(**c) == Some(true)).map(|c| tr(crate::commands::def(*c).tip).to_string()).unwrap_or_default();
+            let tool = self.panel_ui.routing_step(&self.session.analysis).unwrap_or_else(tip);
             match (tool.is_empty(), self.panel_ui.status.is_empty()) {
                 (true, _) => self.panel_ui.status.clone(),
-                (false, true) => tool.to_string(),
+                (false, true) => tool,
                 (false, false) => format!("{}   |   {}", tool, self.panel_ui.status),
             }
         } else if in_lighting {
@@ -137,6 +138,13 @@ impl App {
                 // a local file, the project server or a local copy of a server project.
                 if !self.closed && self.source_segment(ui) {
                     self.show_pane(Pane::Tool(ToolPane::ProjectServer));
+                }
+                // An action waits for the project folders, perhaps for a share that does not answer: it can be taken back.
+                if self.is_waiting() {
+                    ui.weak(tr("Saving…"));
+                    if ui.small_button(tr("Cancel")).clicked() {
+                        self.take_back();
+                    }
                 }
                 ui.separator();
                 let lang = openecraft_i18n::lang();
@@ -263,9 +271,42 @@ impl App {
     }
 }
 
-/// What it means that the operation journal cannot be written (`Session::journal_error`).
-pub(super) fn journal_lost() -> &'static str {
-    tr("The operation journal of the project cannot be written: as long as this lasts, each change goes into the project files at once")
+/// What of the changes is written while the operation journal or the project files cannot be.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Outage {
+    /// The files take them (`Session::journal_error`).
+    Journal,
+    /// Nothing, while changes and the files wait for an answer or a job (`Session::folds_wait`).
+    Waiting,
+    /// Nothing; it is tried again (`Session::folder_failed`).
+    Folder,
+    /// Nothing, for good: the worker of the browser failed (`Session::folder_lost`).
+    Browser,
+}
+
+impl Outage {
+    pub(super) fn of(session: &crate::session::Session) -> Outage {
+        if session.folder_lost() {
+            Outage::Browser
+        } else if session.folds_wait() {
+            // Also after a write that failed: it is not tried again before the files may be written.
+            Outage::Waiting
+        } else if session.folder_failed() {
+            Outage::Folder
+        } else {
+            Outage::Journal
+        }
+    }
+
+    /// What it means and what to do.
+    pub(super) fn text(self) -> &'static str {
+        match self {
+            Outage::Journal => tr("The operation journal of the project cannot be written: as long as this lasts, each change goes into the project files at once"),
+            Outage::Waiting => tr("The operation journal of the project cannot be written, and the files of the project wait: for your answer about the newest file format, or for the end of a job or a merge in the folder. The changes are only in the memory of this program until then. Keep it open; Save says what the files wait for."),
+            Outage::Folder => tr("Nothing can be written to the project folder: the changes are only in the memory of this program. Keep it open and free space on the drive, allow writing to the folder or restore the connection to it: the program tries again by itself. Or save the project in another place with Save as; if a drawing cannot be read for that, keep the program open until the folder is back."),
+            Outage::Browser => tr("The browser cannot store the project any more, and it is not tried again: the changes are only in the memory of this page. Keep it open and use Save, which downloads the project as a file."),
+        }
+    }
 }
 
 impl App {
@@ -311,13 +352,16 @@ impl App {
             // Written, not yet confirmed by the browser's file system; or a Save beside the window.
             text = format!("{text} – {}", tr("Saving…"));
         }
-        let journal = self.session.journal_error();
+        // While it is not known whether the files take the changes, nothing is said of them.
+        let journal = self.session.journal_error().filter(|_| !self.session.journal_in_doubt());
         let (color, icon, tip) = match &journal {
             Some(why) => {
-                text = format!("{text} – {}", tr("Journal not written"));
+                let outage = Outage::of(&self.session);
+                let lost = outage != Outage::Journal;
+                text = format!("{text} – {}", if lost { tr("Changes not written") } else { tr("Journal not written") });
                 // The writer tries again beside the window: the note goes once it succeeds.
                 ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
-                (if color == c.error { color } else { c.warning }, icon.or(Some(Icon::Warning)), format!("{tip}\n{}\n{why}", journal_lost()))
+                (if lost || color == c.error { c.error } else { c.warning }, icon.or(Some(Icon::Warning)), format!("{tip}\n{}\n{why}", outage.text()))
             }
             None => (color, icon, tip),
         };

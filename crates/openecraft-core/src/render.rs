@@ -232,7 +232,7 @@ fn draw_page_texts(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
         crate::review::draw(d, prj, page_i, opts.review_selected);
     }
     if opts.screen && opts.macro_boxes {
-        for b in &page.macro_boxes {
+        for b in page.macro_boxes.iter().filter(|b| b.made_by.is_none()) {
             if let Some(r) = crate::macro_boxes::bounds(prj, page_i, b) {
                 let (a, c) = (p(r.min.x - 2.0, r.min.y - 4.5), p(r.max.x + 2.0, r.max.y + 2.0));
                 d.poly(&[a, p(c.x, a.y), c, p(a.x, c.y)], true, 0.2, Ink::Ghost, false);
@@ -469,12 +469,20 @@ fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Lo
         }
     }
     if s.fill && closed && ink != Ink::Ghost {
+        // A highlight takes the fill too.
+        let ink = match (s.fill_color, ink) {
+            (Some(c), Ink::Line | Ink::Color(_)) => Ink::Color(look.blend(c)),
+            _ => ink,
+        };
         if graphics::is_sector(s) {
             d.fan(pts[0], &pts[1..], ink);
         } else if !pieces.is_empty() {
             d.curve(&pieces, true, 0.0, ink, true);
         } else {
             d.poly(&pts, true, 0.0, ink, true);
+        }
+        if s.no_stroke {
+            return;
         }
     }
     let lt = look.shape_line_type(s);
@@ -484,10 +492,10 @@ fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Lo
     let dotted = legacy && lt.name == "dash_dot";
     let dashed = legacy && lt.name == "dashed";
     let pattern = if legacy { None } else { lt.dashes(s.pattern_length, width) };
+    let curve = graphics::is_spline(s) || matches!(s.kind, ShapeKind::Circle | ShapeKind::Ellipse | ShapeKind::Arc);
     if let Some(pattern) = pattern {
         // Curves and outlines of the projection "continuous" run the pattern on across
         // their points; the corners of other outlines start it anew.
-        let curve = graphics::is_spline(s) || matches!(s.kind, ShapeKind::Circle | ShapeKind::Ellipse | ShapeKind::Arc);
         if curve || lt.projection == graphics::Projection::Continuous {
             patterned(d, &pts, closed, width, ink, pattern.period, &pattern.marks);
         } else {
@@ -496,7 +504,7 @@ fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Lo
                 patterned(d, &[pts[i], pts[(i + 1) % pts.len()]], false, width, ink, pattern.period, &pattern.marks);
             }
         }
-    } else if (dashed || dotted) && graphics::is_spline(s) {
+    } else if (dashed || dotted) && curve {
         // The points of a curve lie close together: the pattern runs on along the whole
         // curve instead of starting again at each of them (also when it stops at a head).
         let marks: &[(f64, f64)] = if dotted { &[(0.0, 6.0), (7.2, 0.4)] } else { &[(0.0, 1.5)] };
@@ -809,6 +817,7 @@ fn with_function_texts(prj: &Project, s: &SymbolInst, tag: String) -> SymbolInst
 /// A symbol of a page with its fields, references (`xrefs`) and annotations.
 #[allow(clippy::too_many_arguments)]
 fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize, structured: bool, export: bool, xrefs: bool, def: &SymbolDef, s: &SymbolInst, ink: Ink) {
+    let def = crate::interruption::drawn_def(prj, def, s);
     let page = &prj.pages[page_i];
     let tag = if hides_tag(prj, page_i, def, s) {
         String::new()
@@ -875,6 +884,7 @@ pub fn symbol_targets(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef
 
 /// [`draw_symbol`] with the tag and label where they were placed by hand (previews of what is pasted).
 pub fn draw_placed_symbol(d: &mut dyn Draw, prj: &Project, def: &SymbolDef, s: &SymbolInst, ink: Ink) {
+    let def = crate::interruption::drawn_def(prj, def, s);
     draw_symbol(d, def, &symbol_fields::with_places(def, s, &prj.function_of(s).function_text), ink);
 }
 
@@ -2608,24 +2618,25 @@ fn draw_missing_report(d: &mut dyn Draw, kind: ReportId, frame: &crate::frame::P
 }
 
 /// For each of the `lines` [`wrap_cell`] made of `cell`, whether its first and its last
-/// word are pieces of a word the wrapping broke or cut short (with `-` or `…`).
-fn broken_ends(cell: &str, lines: &[String]) -> Vec<(bool, bool)> {
+/// word are pieces of a word the wrapping broke or cut short (with `-` or `…`), and where
+/// it starts in the cell.
+fn broken_ends(cell: &str, lines: &[String]) -> Vec<(bool, bool, Option<usize>)> {
     let mut rest = Some(cell);
     let mut head = false;
     lines
         .iter()
         .map(|line| {
             let line = line.as_str();
-            let Some(r) = rest.map(|r| r.trim_start_matches(' ')) else { return (true, true) };
+            let Some(r) = rest.map(|r| r.trim_start_matches(' ')) else { return (true, true, None) };
             // The hyphen of a broken word and the `…` of a cut line are not in the cell.
             let own = if r.starts_with(line) { line } else { line.strip_suffix('-').or_else(|| line.strip_suffix('…')).unwrap_or(line) };
             let Some(after) = r.strip_prefix(own) else {
                 rest = None;
-                return (true, true);
+                return (true, true, None);
             };
             let broken = own.len() < line.len() || !(after.is_empty() || after.starts_with(' '));
             rest = Some(after);
-            (std::mem::replace(&mut head, broken), broken)
+            (std::mem::replace(&mut head, broken), broken, Some(cell.len() - r.len()))
         })
         .collect()
 }
@@ -2633,13 +2644,15 @@ fn broken_ends(cell: &str, lines: &[String]) -> Vec<(bool, bool)> {
 /// Links the device tags of the `lines` the wrapping made of a `cell` (words separated by
 /// blanks or commas) to the main functions of their devices, measured as the back end
 /// draws the lines; the text stays as it is, a piece of a broken word links nowhere. `x`
-/// is where the lines are anchored (`align`), `y` and `h` the top and height of the row.
+/// is where the lines are anchored (`align`), `y` and `h` the top and height of the row;
+/// `full` is the cell with its full tags, word by word, when it shows them shortened.
 /// False if no tag has a main function.
 #[allow(clippy::too_many_arguments)]
-fn device_tag_links(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, cell: &str, lines: &[String], x: f32, align: Anchor, (y, h): (f32, f32), size: f32, line_h: f32) -> bool {
+fn device_tag_links(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, cell: &str, full: Option<&str>, lines: &[String], x: f32, align: Anchor, (y, h): (f32, f32), size: f32, line_h: f32) -> bool {
     let first = y + h / 2.0 - (lines.len().max(1) - 1) as f32 * line_h / 2.0;
     let mut linked = false;
-    for ((k, line), (head, tail)) in lines.iter().enumerate().zip(broken_ends(cell, lines)) {
+    const ENDS: [char; 2] = [' ', ','];
+    for ((k, line), (head, tail, from)) in lines.iter().enumerate().zip(broken_ends(cell, lines)) {
         let mid = first + k as f32 * line_h;
         let w = d.measure(line, line, size);
         let left = match align {
@@ -2648,13 +2661,17 @@ fn device_tag_links(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, cell:
             Anchor::Right => x - w,
         };
         let mut start = 0;
-        for word in line.split([' ', ',']) {
+        for word in line.split(ENDS) {
             let at = start;
             start += word.len() + 1;
             if (at == 0 && head) || (at + word.len() == line.len() && tail) {
                 continue;
             }
-            if let Some(&(page, pos)) = t.mains.get(word) {
+            let tag = match full {
+                Some(full) => from.and_then(|from| full.split(ENDS).nth(cell[..from + at].matches(ENDS).count())).unwrap_or(""),
+                None => word,
+            };
+            if let Some(&(page, pos)) = t.mains.get(tag) {
                 let x0 = left + d.measure(&line[..at], line, size);
                 let x1 = x0 + d.measure(word, line, size);
                 d.link_at(p(x0, mid - size * 0.7), p(x1, mid + size * 0.7), page, pos);
@@ -2783,7 +2800,8 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
         for &c in &t.device_links {
             let (x, align) = anchor(c, depth_of(ri));
             let cell = t.rows.get(ri).and_then(|r| r.get(c)).map(String::as_str).unwrap_or("");
-            tags_linked |= device_tag_links(d, t, cell, lines.get(c).map(Vec::as_slice).unwrap_or_default(), x, align, (y, h), size * scale.max(0.6), line_h * scale);
+            let full = t.full_rows.get(ri).and_then(|r| r.get(c)).map(String::as_str);
+            tags_linked |= device_tag_links(d, t, cell, full, lines.get(c).map(Vec::as_slice).unwrap_or_default(), x, align, (y, h), size * scale.max(0.6), line_h * scale);
         }
         // So does a row whose cells have links of their own.
         tags_linked |= t.parts.get(ri).is_some_and(|row| row.iter().any(|c| parts(ri, c.column).is_some() && c.rich.runs.iter().any(|r| r.link.is_some())));
@@ -3967,6 +3985,9 @@ impl Draw for Window<'_> {
     }
     fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
         self.d.measure(part, text, size)
+    }
+    fn measure_to(&self, text: &str, ends: &[usize], size: f32) -> Vec<f32> {
+        self.d.measure_to(text, ends, size)
     }
     fn group(&mut self, ink: Ink) {
         self.d.group(ink);

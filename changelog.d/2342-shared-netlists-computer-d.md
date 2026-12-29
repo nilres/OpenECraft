@@ -1,0 +1,1 @@
+- **Less copying after an edit in large projects:** the netlists of the project and the wires at each connection point are no longer copied after every edit, and what reads them sees at once that they stayed the same (#2342).

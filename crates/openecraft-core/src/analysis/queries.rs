@@ -538,16 +538,7 @@ impl PanelQueries {
                 continue;
             }
             self.compared += 1;
-            let symbols: Vec<SymbolInst> = p
-                .symbols
-                .iter()
-                .map(|s| {
-                    let mut s = s.clone();
-                    (s.pos, s.rot, s.mirror, s.size, s.label_place, s.xref_place) = (Default::default(), 0, false, None, None, None);
-                    s.outline.clear();
-                    s
-                })
-                .collect();
+            let symbols: Vec<SymbolInst> = p.symbols.iter().map(panel::undrawn).collect();
             // With what tells whether its terminals count (`Project::analysed`).
             let mut page = Page::default();
             (page.kind, page.type_key, page.symbols) = (p.kind, p.type_key.clone(), symbols);
@@ -620,12 +611,9 @@ impl PanelQueries {
         }
     }
 
-    /// [`Ends::new`] of the project last synced.
-    pub fn ends(&self, prj: &Project, conns: &[Connection]) -> Ends {
-        match self.db.get(&ENDS, ()) {
-            Ok(e) => (*e).clone(),
-            Err(_) => Ends::new(prj, conns),
-        }
+    /// [`Ends::new`] of the project last synced: the same `Arc` as the call before while they stay equal.
+    pub fn ends(&self, prj: &Project, conns: &[Connection]) -> Arc<Ends> {
+        self.db.get(&ENDS, ()).unwrap_or_else(|_| Arc::new(Ends::new(prj, conns)))
     }
 
     /// [`field::plan`] of the project last synced.

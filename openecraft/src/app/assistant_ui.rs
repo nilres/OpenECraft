@@ -308,8 +308,8 @@ impl App {
         if wanted.save {
             self.save(ctx, false);
             // The agent may read the files next.
-            self.session.finish_fold();
-            self.tell_saves(ctx, true);
+            self.finish_saves(ctx);
+            self.session.wait_for_host(std::time::Duration::from_secs(5));
         }
     }
 

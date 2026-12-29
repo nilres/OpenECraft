@@ -56,6 +56,72 @@ fn a_file_changed_while_it_is_saved_is_kept_too() {
     let _ = std::fs::remove_dir_all(dir);
 }
 
+/// The content of the copies of `file` another program's versions are kept in.
+fn copies(file: &Path) -> Vec<String> {
+    fsys::replaced_copies(file).iter().map(|copy| std::fs::read_to_string(copy).unwrap()).collect()
+}
+
+/// What the other program does, what the copies hold then, and whether the file was gone.
+type Case<'a> = (&'a dyn Fn(&Path), &'a [&'a str], bool);
+
+#[test]
+fn a_version_written_while_the_one_before_is_kept_is_kept_in_its_place() {
+    // What the other program does right after its version `theirs` was kept, then what the copies hold.
+    let cases: [Case; 4] = [
+        (&|_| (), &["{\"theirs\":1}"], false),
+        (&|file| std::fs::write(file, "{\"theirs\":2}").unwrap(), &["{\"theirs\":2}"], false),
+        (&|file| std::fs::write(file, "{\"a\":1}").unwrap(), &[], false),
+        (&|file| std::fs::remove_file(file).unwrap(), &["{\"theirs\":1}"], true),
+    ];
+    for (n, (then, left, gone)) in cases.into_iter().enumerate() {
+        let (dir, file) = file(&format!("kept-{n}"));
+        let seen = SeenFile::of(&file, b"{\"a\":1}");
+        std::fs::write(&file, "{\"theirs\":1}").unwrap();
+        let mut keeps = 0;
+        let keep = |path: &Path, theirs: &[u8]| {
+            keeps += 1;
+            let copy = fsys::keep_replaced(path, theirs);
+            if keeps == 1 {
+                then(path);
+            }
+            copy
+        };
+        let written = write_keeping(&file, b"{\"a\":2}", Some(&seen), Some(&|_| Ok(())), || Ok(()), keep).unwrap();
+        assert_eq!((std::fs::read_to_string(&file).unwrap().as_str(), written.gone), ("{\"a\":2}", gone), "{n}");
+        assert_eq!(copies(&file), left, "{n}");
+        assert_eq!(written.kept.into_iter().collect::<Vec<_>>(), fsys::replaced_copies(&file), "the one told is the one there: {n}");
+        let _ = std::fs::remove_dir_all(dir);
+    }
+}
+
+#[test]
+fn a_newer_version_that_may_not_be_written_over_stays_without_a_copy_of_the_one_before() {
+    let (dir, file) = file("judged-again");
+    let seen = SeenFile::of(&file, b"{\"a\":1}");
+    std::fs::write(&file, "{\"theirs\":1}").unwrap();
+    let judge = |theirs: &[u8]| if theirs == b"{\"theirs\":1}" { Ok(()) } else { Err("not that one".to_string()) };
+    let keep = |path: &Path, theirs: &[u8]| {
+        let copy = fsys::keep_replaced(path, theirs);
+        std::fs::write(path, "{\"theirs\":2}").unwrap();
+        copy
+    };
+    let e = write_keeping(&file, b"{\"a\":2}", Some(&seen), Some(&judge), || Ok(()), keep).unwrap_err();
+    assert_eq!((e.as_str(), std::fs::read_to_string(&file).unwrap().as_str()), ("not that one", "{\"theirs\":2}"));
+    // One that never stops writing is not written over either.
+    let mut n = 2;
+    let keep = |path: &Path, theirs: &[u8]| {
+        n += 1;
+        let copy = fsys::keep_replaced(path, theirs);
+        std::fs::write(path, format!("{{\"theirs\":{n}}}")).unwrap();
+        copy
+    };
+    let e = write_keeping(&file, b"{\"a\":2}", Some(&seen), Some(&|_| Ok(())), || Ok(()), keep).unwrap_err();
+    assert_eq!(kind_of(&e), ErrorKind::ChangedElsewhere);
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), format!("{{\"theirs\":{n}}}"));
+    assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1, "nothing is left beside it");
+    let _ = std::fs::remove_dir_all(dir);
+}
+
 #[test]
 fn a_file_that_is_gone_or_the_same_or_another_is_written() {
     let (dir, file) = file("gone");

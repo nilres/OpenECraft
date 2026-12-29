@@ -72,6 +72,16 @@ fn part_json_keys_include_skipped_fields() {
     assert!(!is_part_field(""));
 }
 
+/// A field left out of the JSON while it is empty has to be filled in `part_json_keys`.
+#[test]
+fn every_field_of_a_part_can_have_a_discrepancy() {
+    let body = include_str!("../part.rs").split("pub struct Part {").nth(1).unwrap().split("\n}").next().unwrap();
+    let fields: Vec<&str> = body.lines().filter_map(|l| l.strip_prefix("    pub ")?.split(':').next()).collect();
+    assert!(fields.contains(&"number") && fields.contains(&"discrepancies"), "{fields:?}");
+    let missing: Vec<&str> = fields.into_iter().filter(|f| !is_part_field(f)).collect();
+    assert!(missing.is_empty(), "{missing:?}");
+}
+
 #[test]
 fn a_calendar_day_is_yyyy_mm_dd() {
     assert!(is_ymd("2026-12-01"));

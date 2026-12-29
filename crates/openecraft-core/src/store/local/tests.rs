@@ -177,6 +177,23 @@ fn a_host_of_a_computer_with_no_name_is_never_taken_for_one_of_this_program() {
 }
 
 #[test]
+fn a_guest_knows_a_host_of_its_own_program_where_the_computer_has_no_name() {
+    let dir = folder("own-host");
+    let first = host(&dir);
+    let Ok(Join::Joined(client)) = Client::join_to_read(&Native, &dir) else { panic!("joins the host") };
+    // As the session file of a share names it on a Mac: no computer, so no number of a program.
+    let file = SessionFile { key: client.host.key.clone(), address: format!("127.0.0.1:{}", first.port()), device: own_key(), ..SessionFile::default() };
+    let unnamed = Client::on_share_at(&file, "", None).unwrap();
+    assert!(unnamed.host.pid == 0 && unnamed.is_of_this_program() && client.is_of_this_program());
+    // Another program has another key, whatever number it names.
+    let other = SessionFile { key: share::wire::Secret::random().unwrap().to_text(), pid: client.host.pid, computer: "PC-1".into(), ..file };
+    assert!(!Client::on_share_at(&other, "pc-1", None).unwrap().is_of_this_program());
+    drop(first);
+    assert!(!unnamed.is_of_this_program(), "a host that went is none");
+    _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn the_listener_serves_a_bounded_number_of_connections_at_once() {
     let dir = folder("flood");
     let first = host(&dir);
@@ -769,7 +786,7 @@ fn an_editor_that_left_is_asked_for_again_but_not_for_a_new_connection_of_one_ru
 fn a_host_that_did_not_take_the_request_gives_no_answer_to_it_and_is_not_met() {
     use share::peer::MAX_NUMBERS;
     let txn = Txn::new(ClientId(3), Origin::Cli, "edit", 7, Vec::new());
-    let false_ones = || [Answer::Folded { seq: 5 }, Answer::Applied { seq: 6 }, Answer::Since { epoch: 1, txns: vec![(7, Txn::new(ClientId(3), Origin::Cli, "forged", 7, Vec::new()))] }, Answer::Gap { epoch: 1, floor: 0 }];
+    let false_ones = || [Answer::Folded { seq: 5 }, Answer::Applied { seq: 6 }, Answer::Since { epoch: 1, txns: vec![(7, Txn::new(ClientId(3), Origin::Cli, "forged", 7, Vec::new()))] }, Answer::Gap { epoch: 1, floor: 0, left_out: Vec::new() }];
     // At once, or in the place of the host's number.
     for begins in [false, true] {
         let answers = Mutex::new(false_ones().to_vec());

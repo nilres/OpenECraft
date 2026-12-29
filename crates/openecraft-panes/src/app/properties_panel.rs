@@ -12,6 +12,7 @@ use openecraft_core::parts::PartsDb;
 use openecraft_core::symbols::{Anchor, Func};
 use openecraft_core::{ops, placements, potentials, properties, structure, wirenum};
 use openecraft_ui::ui_kit;
+use openecraft_ui::row_menu::{self, Offered};
 use super::remote_ui::PageLimits;
 use steps::{BoxEdit, Edits, Open, PageRef, Step, SymbolFields, WireFields};
 
@@ -81,7 +82,7 @@ pub struct PropertiesOut {
 }
 
 impl PropertiesOut {
-    fn error(&mut self, text: String) {
+    pub fn error(&mut self, text: String) {
         self.messages.push(Message { text, level: crate::style::Level::Error, ..Default::default() });
     }
 }
@@ -102,6 +103,7 @@ pub fn wire_labels_ui(ui: &mut egui::Ui, labels: &mut Vec<openecraft_core::model
     ui.collapsing(tr("Placed wire labels"), |ui| {
         let mut remove = None;
         for (index, label) in labels.iter_mut().enumerate() {
+            let menu = row_menu::begin(ui, ("wire label", row_menu::content(label)));
             ui.push_id(index, |ui| {
                 ui.horizontal(|ui| {
                     let title = |kind| match kind {
@@ -114,7 +116,7 @@ pub fn wire_labels_ui(ui: &mut egui::Ui, labels: &mut Vec<openecraft_core::model
                             ui.selectable_value(&mut label.kind, kind, title(kind));
                         }
                     });
-                    if ui.button(tr("Delete")).clicked() {remove = Some(index);}
+                    if ui.button(tr("Delete")).offered(tr("Delete")).clicked() {remove = Some(index);}
                 });
                 egui::Grid::new("layout").num_columns(2).show(ui, |ui| {
                     ui.label(tr("Position"));
@@ -132,6 +134,7 @@ pub fn wire_labels_ui(ui: &mut egui::Ui, labels: &mut Vec<openecraft_core::model
                     ui.add(egui::DragValue::new(&mut label.width).speed(0.2).range(0.0..=500.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Box width; the text wraps at it (0: as wide as the text)"));ui.end_row();
                 });
             });
+            menu.end(ui);
         }
         if let Some(index) = remove {labels.remove(index);}
         if ui.button(tr("Add row")).clicked() {labels.push(WireLabel::default());}
@@ -232,7 +235,11 @@ pub fn pin_column_widths(texts: &[f32], padding: f32, cap: f32) -> Vec<f32> {
 pub fn properties_pane(mut st: PropertiesState<'_>, idx: &Index, ui: &mut egui::Ui) -> PropertiesOut {
     let mut edits = Edits::default();
     st.properties_draw(ui, idx, &mut edits);
+    let changed_macro = edits.steps.iter().find_map(|s| if let Step::MacroValues { macro_box, .. } = s { Some(*macro_box) } else { None });
     let done = steps::apply(st.session, st.plugins, st.parts_db, edits);
+    if let Some(id) = changed_macro.filter(|_| !st.editor.selection.is_empty()) {
+        st.reselect_macro(id);
+    }
     let mut asked = st.asked;
     asked.messages.extend(done.notices.into_iter().map(|text| Message { text, ..Default::default() }));
     // A refusal that stays while the user drags (a size) is told once, not at every frame.
@@ -247,49 +254,14 @@ pub fn properties_pane(mut st: PropertiesState<'_>, idx: &Index, ui: &mut egui::
 }
 
 impl PropertiesState<'_> {
-    /// The fields the selected symbols share: a value that differs shows "(several)".
-    fn common_symbol_fields(&mut self, ui: &mut egui::Ui, pi: usize, out: &mut Edits) {
-        let syms: Vec<usize> = self.session.prj.pages[pi].symbols.iter().enumerate().filter(|(_, s)| self.editor.selection.contains(&s.id)).map(|(i, _)| i).collect();
-        if syms.len() < 2 {
-            return;
+    /// Leaves what is gone out of the selection after the macro `id` changed; the macro is selected if nothing is left.
+    fn reselect_macro(&mut self, id: u64) {
+        let page = &self.session.prj.pages[self.session.page];
+        let all = ops::all_ids(page);
+        self.editor.selection.retain(|item| all.contains(item));
+        if let Some(b) = page.macro_boxes.iter().find(|b| b.id == id).filter(|_| self.editor.selection.is_empty()) {
+            self.editor.selection = openecraft_core::macro_boxes::live_items(page, b);
         }
-        ui.add_space(6.0);
-        ui_kit::card(ui, |ui| {
-            ui_kit::card_header(ui, &tr_fmt!("{} symbols", syms.len()));
-            let page = &self.session.prj.pages[pi];
-            let (page_id, ids): (PageRef, Vec<u64>) = (PageRef { index: pi, id: page.id }, syms.iter().map(|&i| page.symbols[i].id).collect());
-            let text_of = |i: usize| &self.session.prj.function_of(&page.symbols[i]).function_text;
-            let first = text_of(syms[0]).clone();
-            let same = syms.iter().all(|&i| *text_of(i) == first);
-            let key = ui.scope_id().with("common_function_text");
-            let mut text: String = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| if same { first.clone() } else { String::new() });
-            let mirror_all = syms.iter().all(|&i| page.symbols[i].mirror);
-            let held = syms.iter().find_map(|&i| function_held(&self.session.prj, &self.limits, pi, &page.symbols[i]));
-            egui::Grid::new("common_props").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
-                ui.label(tr("Function text"));
-                let field = egui::TextEdit::multiline(&mut text).desired_rows(2).desired_width(ui.available_width().max(140.0)).hint_text(if same { "" } else { tr("(several)") });
-                let r = ui.add_enabled(held.is_none(), field).on_disabled_hover_text(held.unwrap_or_default());
-                if r.changed() {
-                    out.opens.push(Open::FunctionText { page: page_id, symbols: ids.clone(), text: text.clone() });
-                }
-                if let Some((chosen_text, chosen)) = super::languages_ui::suggestion_popup(&r, &self.session.prj, &text) {
-                    text.clone_from(&chosen_text);
-                    out.steps.push(Step::Suggestion { text: Open::FunctionText { page: page_id, symbols: ids.clone(), text: chosen_text }, chosen });
-                }
-                ui.end_row();
-                ui.label(tr("Mirror"));
-                let mut m = mirror_all;
-                if ui.checkbox(&mut m, if mirror_all || syms.iter().all(|&i| !self.session.prj.pages[pi].symbols[i].mirror) { "" } else { tr("(several)") }).changed() {
-                    out.opens.push(Open::Mirror { page: page_id, symbols: ids.clone(), mirror: m });
-                }
-                ui.end_row();
-            });
-            ui.data_mut(|d| d.insert_temp(key, text));
-            let intr: Vec<usize> = syms.into_iter().filter(|&i| self.session.prj.symbol(&self.session.prj.pages[pi].symbols[i].sym).is_some_and(|d| d.func == Func::Interruption)).collect();
-            if !intr.is_empty() {
-                self.interruption_texts(ui, pi, &intr);
-            }
-        });
     }
 
     #[allow(clippy::too_many_lines)]
@@ -308,6 +280,12 @@ impl PropertiesState<'_> {
             if nothing {
                 ui.disable();
             }
+        }
+        if let Some((b, m)) = super::macro_values_ui::placed_macro(&self.session.prj, pi, &self.editor.selection) {
+            if let Some(values) = super::macro_values_ui::values_card(ui, &self.session.prj, b, m) {
+                out.steps.push(Step::MacroValues { macro_box: b.id, values });
+            }
+            ui.add_space(6.0);
         }
         if sel.is_empty() {
             let pg = &self.session.prj.pages[pi];
@@ -337,6 +315,9 @@ impl PropertiesState<'_> {
             if matches!(self.editor.tool, Tool::Junction(_)) {
                 ui_kit::card(ui, |ui| self.junction_tool_properties(ui));
                 ui.add_space(6.0);
+            } else if self.editor.places_point() {
+                ui_kit::card(ui, |ui| self.point_tool_properties(ui));
+                ui.add_space(6.0);
             }
             ui.weak(self.editor.hint());
             return;
@@ -362,84 +343,21 @@ impl PropertiesState<'_> {
                     }
                 });
             });
-            self.common_symbol_fields(ui, pi, out);
-            let page_id = PageRef::of(&self.session.prj, pi);
-            let wires: Vec<u64> = self.session.prj.pages[pi].wires.iter().filter(|w| self.editor.selection.contains(&w.id)).map(|w| w.id).collect();
-            if !wires.is_empty() {
-                ui.add_space(6.0);
+            ui.add_space(6.0);
+            let shown = self.several_properties(ui, pi, out);
+            let prj = &self.session.prj;
+            let is_interruption = |s: &SymbolInst| prj.symbol(&s.sym).is_some_and(|d| d.func == Func::Interruption);
+            let interruptions: Vec<usize> = prj.pages[pi].symbols.iter().enumerate().filter(|(_, s)| shown.contains(&s.id) && is_interruption(s)).map(|(i, _)| i).collect();
+            // What only interruption points have is shown for them alone.
+            if !interruptions.is_empty() && interruptions.len() == shown.len() {
                 ui_kit::card(ui, |ui| {
-                    ui_kit::card_header(ui, &super::counted(wires.len(), tr("1 wire"), tr_fmt!("{} wires", wires.len())));
-                    let first = self.session.prj.pages[pi].wires.iter().find(|w| w.id == wires[0]).cloned().unwrap_or_default();
-                    let (mut color, mut cs) = (first.color.clone(), first.cross_section.clone());
-                    let mut wire_type = first.wire_type.clone();
-                    let mut class = first.class.clone();
-                    let auto = potentials::props_of_wire(&self.session.prj, &self.session.analysis.netlist, &self.session.analysis.open, first.id);
-                    egui::Grid::new("wprops").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
-                        potentials_ui::wire_fields(ui, potentials::Palette::of(&self.session.prj), &mut color, &mut cs, &auto);
-                        ui.label(tr("Wire type"));
-                        ui.text_edit_singleline(&mut wire_type);
-                        ui.end_row();
-                        potentials_ui::class_field(ui, &mut class, &self.session.prj.connection_classes);
-                    });
-                    let changed = |now: String, was: &String| (now != *was).then_some(now);
-                    let (color, cross_section, wire_type, class) = (changed(color, &first.color), changed(cs, &first.cross_section), changed(wire_type, &first.wire_type), changed(class, &first.class));
-                    if color.is_some() || cross_section.is_some() || wire_type.is_some() || class.is_some() {
-                        out.opens.push(Open::Wires { page: page_id, wires: wires.clone(), color, cross_section, wire_type, class });
+                    if let Some(step) = super::drawing_ui::interruption_direction(ui, &self.session.prj, pi, &interruptions) {
+                        self.drawing_steps(vec![step]);
                     }
-                    let notation = self.session.prj.structures.notation.clone();
-                    let cables: Vec<String> = self.session.prj.cables.iter().map(|c| c.tag.clone()).collect();
-                    let mut assign = None;
-                    ui.horizontal_wrapped(|ui| {
-                        ui.menu_button(tr("Assign to cable"), |ui| {
-                            for c in &cables {
-                                if ui.button(notation.show(c)).clicked() {
-                                    assign = Some(c.clone());
-                                }
-                            }
-                            if cables.is_empty() {
-                                ui.weak(tr("No cables yet – Connections › Cables"));
-                            }
-                        })
-                        .response
-                        .on_hover_text(tr("The wires get the free cores of the cable in order (left to right)"));
-                        if ui.button(tr("Remove from cable")).clicked() {
-                            out.steps.push(Step::LeaveCable { page: page_id, wires: wires.clone() });
-                        }
-                    });
-                    let harnesses: Vec<String> = self.session.prj.harnesses.iter().map(|h| h.tag.clone()).collect();
-                    let mut to_harness = None;
-                    ui.horizontal_wrapped(|ui| {
-                        ui.menu_button(tr("Assign to harness"), |ui| {
-                            for h in &harnesses {
-                                if ui.button(notation.show(h)).clicked() {
-                                    to_harness = Some(h.clone());
-                                }
-                            }
-                            if harnesses.is_empty() {
-                                ui.weak(tr("No harnesses yet – Connections › Harnesses"));
-                            }
-                        })
-                        .response
-                        .on_hover_text(tr("Connections whose two ends are both on selected wires"));
-                        if ui.button(tr("Remove from harness")).clicked() {
-                            to_harness = Some(String::new());
-                        }
-                    });
-                    if let Some(tag) = to_harness {
-                        let sel: std::collections::BTreeSet<u64> = wires.iter().copied().collect();
-                        let conns = openecraft_core::harness::connections_at(&self.session.prj, &self.session.analysis, pi, &sel);
-                        let ends: Vec<(String, String)> = conns
-                            .iter()
-                            .map(|&i| {
-                                let c = &self.session.analysis.connections[i];
-                                (pin_designation(&self.session.prj, c.a), pin_designation(&self.session.prj, c.b))
-                            })
-                            .collect();
-                        out.steps.push(Step::Harness { ends, tag });
+                    if interruptions.len() > 1 {
+                        self.interruption_names(ui, pi, &interruptions);
                     }
-                    if let Some(c) = assign {
-                        out.steps.push(Step::AssignCores { page: page_id, wires: wires.clone(), cable: c });
-                    }
+                    self.interruption_texts(ui, pi, &interruptions);
                 });
             }
             return;
@@ -721,6 +639,7 @@ impl PropertiesState<'_> {
             .then(|| openecraft_core::strips::terminals(&self.session.prj, &s.tag).into_iter().find(|t| t.id == s.id).map(|t| t.level))
             .flatten();
         let mut level_set: Option<u8> = None;
+        let mut direction = None;
         let mut typed: Option<String> = None;
         // A number left typed for another symbol goes to it first, not lost.
         if let Some((id, text)) = super::engineering::pending_number(ui, egui::Id::unique("terminal_number"), |id| id == s.id) {
@@ -755,6 +674,9 @@ impl PropertiesState<'_> {
         if tab == PropTab::Device {
             let can_assign = self.plugins.command("assign_function_definition").is_some();
             ui_kit::card(ui, |ui| {
+                if intr {
+                    direction = super::drawing_ui::interruption_direction(ui, &self.session.prj, pi, &[si]);
+                }
                 egui::Grid::new("sprops").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                     if def.func.has_tag() {
                         let (label, tip) = match def.func {
@@ -936,7 +858,12 @@ impl PropertiesState<'_> {
                     for (input, value) in openecraft_core::symbol_inputs::inputs_of(&self.session.prj, &s.sym) {
                         ui.label(&input.name);
                         let id = egui::Id::unique(("symbol_input_value", s.id, &input.name));
-                        if let Some(value) = super::symbol_inputs_ui::value_field(ui, id, &input, value.as_deref()) {
+                        let giver = super::macro_values_ui::giver(&self.session.prj, pi, s.id, &input.name);
+                        let field = ui.add_enabled_ui(giver.is_none(), |ui| super::symbol_inputs_ui::value_field(ui, id, &input, value.as_deref()));
+                        if let Some(of) = giver {
+                            field.response.on_hover_text(tr_fmt!("Input {} is given by the macro {}. Change the values of the macro", input.name, of));
+                        }
+                        if let Some(value) = field.inner {
                             out.steps.push(Step::SymbolInput { symbol: s.id, name: input.name.clone(), value });
                         }
                         ui.end_row();
@@ -978,6 +905,9 @@ impl PropertiesState<'_> {
         // step: every change of it can change the blocks of the strip.
         if let Some(key) = typed {
             out.opens.push(Open::TerminalKey { page: page_id, symbol: s.id, tag: s.tag.clone(), key });
+        }
+        if let Some(step) = direction {
+            self.drawing_steps(vec![step]);
         }
         if let Some(level) = level_set {
             out.opens.push(Open::TerminalLevel { page: page_id, symbol: s.id, tag: s.tag.clone(), level });
@@ -1084,6 +1014,7 @@ impl PropertiesState<'_> {
                     ui_kit::card_header(ui, &tr_fmt!("Parts of {}", edited.tag));
                     egui::Grid::new("devparts").num_columns(2).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
                         for (i, r) in data.parts.iter_mut().enumerate() {
+                            let menu = row_menu::begin(ui, ("part", &edited.tag, row_menu::content(r)));
                             let known = self.session.prj.parts.iter().find(|p| p.number == r.number).map(|p| parts::shown(&self.session.prj, std::borrow::Cow::Borrowed(p)));
                             // Accessories show the part they are attached to.
                             let on = known.as_deref().filter(|p| p.accessory).map(|_| parts::attached_to(&self.session.prj, Some(self.parts_db), &edited.tag, &r.number).map(|m| m.number.clone()));
@@ -1100,7 +1031,7 @@ impl PropertiesState<'_> {
                                 (Some(p), None) => link.on_hover_text(format!("{}\n{}", p.description, p.template_summary())),
                                 (None, _) => link.on_hover_text(tr("Not in the project parts – synchronize in parts management")),
                             };
-                            if link.clicked() {
+                            if link.offered(tr("Show")).clicked() {
                                 show_part = Some(r.number.clone());
                             }
                             ui.horizontal(|ui| {
@@ -1115,6 +1046,7 @@ impl PropertiesState<'_> {
                                 }
                             });
                             ui.end_row();
+                            menu.end(ui);
                         }
                     });
                     ui_kit::hairline(ui);
@@ -1196,14 +1128,16 @@ impl PropertiesState<'_> {
                     ui_kit::card_header(ui, tr("Cross references"));
                     for (kind, locs) in [(tr("Main"), &dev.mains), (tr("Aux"), &dev.auxs), ("", &dev.others), ("", &dev.overviews)] {
                         for loc in locs {
+                            let menu = row_menu::begin(ui, ("cross reference", loc.page, loc.sym_id));
                             let inst = self.session.prj.pages[loc.page].symbols.iter().find(|x| x.id == loc.sym_id);
                             let Some(inst) = inst else { continue };
                             let dname = self.session.prj.symbol(&inst.sym).map(|d| tr(d.name)).unwrap_or("?");
                             let extra = function_name(&self.session.prj, inst);
                             let me = if loc.sym_id == s.id { " ◀" } else { "" };
-                            if ui.link(format!("{} {kind} {dname} {extra}{me}", loc.reference(&self.session.prj))).clicked() {
+                            if ui.link(format!("{} {kind} {dname} {extra}{me}", loc.reference(&self.session.prj))).offered(tr("Show")).clicked() {
                                 jump = Some((loc.page, loc.sym_id));
                             }
+                            menu.end(ui);
                         }
                     }
                 });
@@ -1305,7 +1239,6 @@ impl PropertiesState<'_> {
             })
             .collect();
         let mut harness_change = None;
-        let auto = potentials::props_of_wire(&self.session.prj, &self.session.analysis.netlist, &self.session.analysis.open, id);
         let page_id = PageRef::of(&self.session.prj, pi);
         // Drawn on a copy of the wire; what the fields changed is written after the frame.
         // The core it shows: that of the row of its connection (plan 2.29 PR 3b-2).
@@ -1375,11 +1308,6 @@ impl PropertiesState<'_> {
                     });
                     ui.end_row();
                 }
-                potentials_ui::wire_fields(ui, potentials::Palette::of(&self.session.prj), &mut w.color, &mut w.cross_section, &auto);
-                ui.label(tr("Wire type"));
-                ui.text_edit_singleline(&mut w.wire_type);
-                ui.end_row();
-                potentials_ui::class_field(ui, &mut w.class, &self.session.prj.connection_classes);
                 for (name, value) in [(openecraft_i18n::tr_const!("Colour"), &given.color), (openecraft_i18n::tr_const!("Cross-section"), &given.cross_section), (openecraft_i18n::tr_const!("Connection class"), &given.class), (openecraft_i18n::tr_const!("Cable"), &given.cable), (openecraft_i18n::tr_const!("Core"), &given.core)] {
                     if let Some(from) = open_net.as_ref().and_then(|n| point_source(&self.session.prj, n, value.source)) {
                         ui.label(tr(name));
@@ -1406,8 +1334,11 @@ impl PropertiesState<'_> {
                     }
                 });
             }
+            let _parent = row_menu::within(("wire", page_id.id, id));
             wire_labels_ui(ui, &mut w.labels);
         });
+        let shown = self.session.prj.pages[pi].wires[wi].clone();
+        self.object_cards(ui, pi, vec![openecraft_core::engine::Object::Wire(Box::new(shown))], &[], None);
         if let Some(cable) = rename_cable {
             self.asked.rename_cable = Some(cable);
         }

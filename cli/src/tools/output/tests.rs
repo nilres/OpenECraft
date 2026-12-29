@@ -186,7 +186,7 @@ fn the_check_runs_on_a_scope_with_a_scheme() {
     // A scheme for this run only, as JSON or as a file; the project keeps its own.
     let off = json!({ "disabled": ["readability"] }).to_string();
     assert!(readability(&run(&mut s, "check", json!({ "scheme": off })).unwrap()).is_empty());
-    let file = temp_dir("check-scheme").join("scheme.json");
+    let file = temp_dir("check-scheme-of-a-run").join("scheme.json");
     std::fs::write(&file, &off).unwrap();
     assert!(readability(&run(&mut s, "check", json!({ "scheme": file.to_str().unwrap(), "pages": schematic[1] })).unwrap()).is_empty());
     assert!(openecraft_core::checks::is_enabled(s.project().unwrap(), "readability"));

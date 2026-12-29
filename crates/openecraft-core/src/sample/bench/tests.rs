@@ -81,11 +81,13 @@ fn scale_projects_have_the_pages_and_devices_of_each_size() {
         assert_eq!(prj.pages.len(), pages);
         assert_eq!(prj.all_tags().len(), tags, "{pages} pages");
         assert_eq!(prj.pages.iter().map(|p| p.symbols.len()).sum::<usize>(), symbols, "{pages} pages");
-        let mut ids: Vec<u64> = prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.id).chain(p.wires.iter().map(|w| w.id))).collect();
+        let mut ids: Vec<u64> = prj.pages.iter().flat_map(|p| crate::options::item_ids(p).into_iter().chain([p.id])).collect();
         let all = ids.len();
         ids.sort_unstable();
         ids.dedup();
         assert_eq!(ids.len(), all, "every copy has ids of its own");
+        let points = prj.pages.iter().flat_map(|p| p.conn_defs.iter().filter(|c| c.line != 0).map(move |c| p.wires.iter().any(|w| w.id == c.line))).collect::<Vec<_>>();
+        assert!(!points.is_empty() && points.iter().all(|on| *on), "a definition point is on a wire of its own page");
     }
     assert_eq!(scale_project(500).to_json(), scale_project(500).to_json());
 }

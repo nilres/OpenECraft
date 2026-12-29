@@ -351,3 +351,265 @@ fn terminal_diagram_treats_swiss_terminals_like_iec_ones() {
     assert_eq!(pe("=B+L-XPE", "PE1"), pe("=B+L-X1", "PE"));
     assert!(cell("-X2", "1", 12).starts_with("-E1") && cell("-X2", "1", 11).starts_with("-E2"), "{:?}", rows(t, "-X2"));
 }
+
+/// The terminal diagram as it was before issue #2342, which went through all pages for every strip, all connections for every
+/// terminal and the whole net for every connection point: what the report has to go on giving.
+mod before {
+    use super::*;
+    use openecraft_core::netlist::Netlist;
+    use openecraft_core::strips::{self, ElementKind, Row};
+    use std::collections::BTreeMap;
+
+    fn targets(prj: &Project, nl: &Netlist, net: Option<usize>, exclude: (usize, usize)) -> String {
+        let Some(ni) = net else { return String::new() };
+        let mut v: Vec<String> = nl.nets[ni].pins.iter().filter(|p| (p.page, p.sym) != exclude).map(|p| pin_designation(prj, *p)).collect();
+        v.sort_by(|a, b| natural_cmp(a, b));
+        v.dedup();
+        v.join(", ")
+    }
+
+    fn strip_rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row> {
+        let data = prj.strips.get(strip).cloned().unwrap_or_default();
+        let numbers = strips::jumper_numbers(prj, strip);
+        let mut out = Vec::new();
+        let mut max = 0u32;
+        for t in strips::terminals(prj, strip) {
+            let s = &prj.pages[t.page].symbols[t.sym];
+            max = max.max(t.label.parse().unwrap_or(0));
+            let side = |bottom: bool| {
+                let pins = prj.symbol(&s.sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
+                let mut all: Vec<String> = Vec::new();
+                for v in pins.iter().map(|&i| targets(prj, open, open.pin_net.get(&(s.id, i)).copied(), (t.page, t.sym))) {
+                    all.extend(v.split(", ").filter(|x| !x.is_empty() && !all.iter().any(|a| a == x)).map(str::to_string).collect::<Vec<_>>());
+                }
+                all.join(", ")
+            };
+            out.push(Row {
+                level: t.level,
+                label: t.label.clone(),
+                jumper: numbers.get(&t.key).copied().unwrap_or(0),
+                external: side(data.external_below),
+                internal: side(!data.external_below),
+                potential: nl.pin_net.get(&(s.id, 0)).map(|&n| openecraft_core::potentials::name_at(prj, nl, n)).unwrap_or_default(),
+                location: openecraft_core::frame::reference(prj, t.page, s.pos),
+                function_text: openecraft_core::text::function_text(prj, t.page, s).replace('\n', " "),
+                terminal: Some(t),
+            });
+        }
+        for i in 1..=data.spares {
+            let empty = String::new;
+            out.push(Row { terminal: None, label: (max + i).to_string(), level: 1, jumper: 0, external: empty(), internal: empty(), potential: empty(), location: empty(), function_text: "spare".into() });
+        }
+        out
+    }
+
+    fn phases_by_net(prj: &Project, nl: &Netlist) -> BTreeMap<usize, String> {
+        let mut out = BTreeMap::new();
+        let turned = openecraft_core::sizing::fed_at_even(prj, nl);
+        for f in openecraft_core::electrical::feeds(prj, nl) {
+            let phases: Vec<&String> = f.phases.iter().collect();
+            for s in prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| p.symbols.iter()).filter(|s| s.tag == f.device) {
+                for pin in 0..s.pins.len() {
+                    let load = openecraft_core::sizing::on_line_side(s, pin, &turned) == Some(false);
+                    let Some(d) = openecraft_core::sizing::designation_number(s, pin).filter(|d| *d > 0 && load) else { continue };
+                    if let (Some(ph), Some(&n)) = (phases.get(((d - 1) / 2) as usize), nl.pin_net.get(&(s.id, pin))) {
+                        out.entry(n).or_insert_with(|| (*ph).clone());
+                    }
+                }
+            }
+        }
+        out
+    }
+
+    fn terminal_extras(prj: &Project, conns: &[Connection], strip: &str, r: &Row, jumpers: &[strips::Jumper], phase: Option<&str>) -> [String; 4] {
+        let kind = match jumpers.iter().find(|j| r.jumper > 0 && j.number == r.jumper) {
+            Some(j) => j.kind.code().to_string(),
+            None if r.terminal.as_ref().is_some_and(|t| strips::on_rail(prj, strip, &t.key)) => JumperKind::RAIL.to_string(),
+            None => String::new(),
+        };
+        let Some(term) = &r.terminal else { return [kind, String::new(), String::new(), String::new()] };
+        let sym = prj.pages[term.page].symbols[term.sym].sym.as_str();
+        let pins = |bottom: bool| prj.symbol(sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
+        let side = |bottom: bool| -> String {
+            let ats: Vec<PinRef> = pins(bottom).into_iter().map(|pin| PinRef { page: term.page, sym: term.sym, pin }).collect();
+            conns
+                .iter()
+                .filter_map(|c| if ats.contains(&c.a) { Some((c.b, c)) } else if ats.contains(&c.b) { Some((c.a, c)) } else { None })
+                .filter(|(other, _)| (other.page, other.sym) != (term.page, term.sym))
+                .map(|(other, c)| [pin_designation(prj, other), c.cable.clone(), c.core.clone()].iter().filter(|s| !s.is_empty()).cloned().collect::<Vec<_>>().join(" "))
+                .collect::<Vec<_>>()
+                .join(", ")
+        };
+        let named = conductor(prj, sym, &r.potential);
+        let conductor = if named.is_empty() { phase.unwrap_or("").to_string() } else { named.to_string() };
+        let below = prj.strips.get(strip).is_some_and(|d| d.external_below);
+        [kind, conductor, side(below), side(!below)]
+    }
+
+    /// The cells of a row and where it leads (page, symbol).
+    type LedRow = (Vec<String>, Option<(usize, u64)>);
+
+    /// The rows and where each leads.
+    pub fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Vec<LedRow> {
+        let mut out = Vec::new();
+        let phases = phases_by_net(prj, nl);
+        for strip in strips::strip_tags(prj) {
+            let mut rows = strip_rows(prj, &strip, nl, open);
+            let strip_jumpers = strips::strip_jumpers(prj, &strip);
+            for e in strips::strip_layout(prj, &strip) {
+                let accessory = |title: &str| {
+                    let mut v = vec![strip.clone(), title.to_string(), String::new(), String::new(), e.part.clone()];
+                    v.resize(13, String::new());
+                    v
+                };
+                match &e.kind {
+                    ElementKind::Terminal(_) | ElementKind::Spare(_) => {
+                        for label in e.designations() {
+                            let Some(i) = rows.iter().position(|r| r.terminal.as_ref().map_or(r.label.as_str(), |t| t.key.as_str()) == label) else { continue };
+                            let r = rows.remove(i);
+                            let target = r.terminal.as_ref().map(|t| (t.page, t.id));
+                            let jumper = if r.jumper > 0 { r.jumper.to_string() } else { String::new() };
+                            let level = if e.levels.is_empty() { String::new() } else { r.level.to_string() };
+                            let name = r.terminal.as_ref().map_or(r.label.clone(), |t| t.key.clone());
+                            let net = r.terminal.as_ref().and_then(|t| nl.pin_net.get(&(prj.pages[t.page].symbols[t.sym].id, 0)));
+                            let [kind, conductor, ext_wired, int_wired] = terminal_extras(prj, conns, &strip, &r, &strip_jumpers, net.and_then(|n| phases.get(n)).map(String::as_str));
+                            out.push((vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, r.function_text, kind, conductor, ext_wired, int_wired], target));
+                        }
+                    }
+                    ElementKind::EndBracket => out.push((accessory(openecraft_i18n::tr("End bracket")), None)),
+                    ElementKind::EndPlate => out.push((accessory(openecraft_i18n::tr("End plate")), None)),
+                }
+            }
+            for j in strip_jumpers {
+                let level = if j.level > 1 { j.level.to_string() } else { String::new() };
+                let mut row = vec![strip.clone(), strips::jumper_kind_title(j.kind).into(), level, j.number.to_string(), j.part.clone(), j.length_text(), String::new(), j.broken_text(), j.span_text()];
+                row.resize(13, String::new());
+                out.push((row, None));
+            }
+        }
+        out
+    }
+}
+
+/// The two netlists and the connections of a project, all the terminal diagram reads of the analysis.
+fn wired(prj: &Project) -> (openecraft_core::netlist::Netlist, openecraft_core::netlist::Netlist, Vec<Connection>) {
+    use openecraft_core::netlist::{connections, Netlist};
+    let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let conns = connections(prj, &nl, &open);
+    (nl, open, conns)
+}
+
+/// Compares the terminal diagram of `prj` with the one before, also with the external side of every other strip changed and
+/// with spare terminals. Gives the number of rows.
+fn same_as_before(name: &str, mut prj: Project) -> usize {
+    let (nl, open, conns) = wired(&prj);
+    let mut rows = 0;
+    for changed in [false, true] {
+        if changed {
+            for strip in openecraft_core::strips::strip_tags(&prj).into_iter().step_by(2) {
+                let data = prj.strips.entry(strip).or_default();
+                data.external_below = !data.external_below;
+                data.spares += 1;
+            }
+        }
+        let now = crate::reports::terminal_diagram(&prj, &nl, &open, &conns);
+        let then = before::terminal_diagram(&prj, &nl, &open, &conns);
+        assert_eq!((now.rows.len(), now.targets.len()), (then.len(), then.len()), "{name}: rows");
+        for (i, (row, target)) in then.iter().enumerate() {
+            assert_eq!((&now.rows[i], &now.targets[i]), (row, target), "{name}: row {i}, changed: {changed}");
+        }
+        rows += then.len();
+    }
+    rows
+}
+
+#[test]
+fn the_terminal_diagram_is_the_one_before_on_the_examples() {
+    let mut with_rows = 0;
+    for e in &openecraft_core::sample::EXAMPLES {
+        with_rows += usize::from(same_as_before(e.key, (e.build)()) > 0);
+    }
+    assert!(with_rows > 3, "{with_rows} examples have terminals");
+}
+
+/// Potentials run over every copy here, so a net has the terminals of many strips.
+#[test]
+fn the_terminal_diagram_is_the_one_before_on_many_pages() {
+    assert!(same_as_before("scale", openecraft_core::sample::scale_project(40)) > 0);
+}
+
+/// What the examples lack: two clamps on one side of a terminal on the same net, a strip name in two structures, a block of
+/// two levels, a jumper and a strip that is only planned.
+fn special_strips() -> Project {
+    let mut k = openecraft_core::testkit::Kit::new();
+    let (a, b) = ("=A+L-X1", "=B+L-X1");
+    let k3 = k.sym("coil", 140.0, 76.0, "-K3", "");
+    let k4 = k.sym("coil", 200.0, 76.0, "-K4", "");
+    let lamp = k.sym("lamp", 140.0, 130.0, "-E1", "");
+    let two = k.sym("term_4", 140.0, 100.0, a, "2");
+    let one = k.sym("term", 100.0, 100.0, a, "1");
+    let other = k.sym("term", 200.0, 100.0, b, "1");
+    let lower = k.sym("term", 240.0, 100.0, a, "3");
+    let upper = k.sym("term", 260.0, 100.0, a, "3");
+    let block = k.prj.pages[0].symbols.iter_mut().find(|s| s.id == upper).unwrap();
+    (block.level, block.block) = (Some(2), lower);
+    let at = |prj: &Project, (id, i): (u64, usize)| {
+        let s = prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap();
+        prj.symbol(&s.sym).unwrap().pin_world(i, s.pos, s.rot, s.mirror)
+    };
+    // The points 0 and 1 of the terminal with four are the clamps of its upper side, 2 and 3 those of the lower one.
+    let wires = [
+        ((two, 0), (k3, 1)),
+        ((two, 1), (k3, 1)),
+        ((one, 0), (k3, 1)),
+        ((two, 2), (lamp, 0)),
+        ((one, 1), (lamp, 0)),
+        ((other, 1), (lamp, 0)),
+        ((other, 0), (k4, 1)),
+        ((lower, 0), (k4, 1)),
+        ((upper, 1), (lamp, 0)),
+    ];
+    for (from, to) in wires {
+        let (a, b) = (at(&k.prj, from), at(&k.prj, to));
+        let id = k.prj.new_id();
+        k.prj.pages[0].wires.push(Wire { id, a, b, ..Default::default() });
+    }
+    for terminal in ["1", "2"] {
+        openecraft_core::strips::set_jumper(&mut k.prj, a, terminal, 1);
+    }
+    k.prj.strips.entry("-X9".into()).or_default().spares = 2;
+    k.prj
+}
+
+#[test]
+fn the_terminal_diagram_is_the_one_before_on_special_strips() {
+    let prj = special_strips();
+    let (nl, open, conns) = wired(&prj);
+    let t = crate::reports::terminal_diagram(&prj, &nl, &open, &conns);
+    let row = |strip: &str, terminal: &str| t.rows.iter().find(|r| r[0] == strip && r[1] == terminal).unwrap_or_else(|| panic!("{strip}:{terminal} {:?}", t.rows));
+    // The project has what it is made for.
+    let (one, two, other) = (row("=A+L-X1", "1"), row("=A+L-X1", "2"), row("=B+L-X1", "1"));
+    assert_eq!(two[4].matches("-K3").count(), 1, "both clamps lead there, named once: {two:?}");
+    assert!(one[4].contains("-K3") && other[4].contains("-K4") && !other[4].contains("-K3"), "{one:?} {other:?}");
+    assert_eq!((one[3].as_str(), two[3].as_str(), other[3].as_str()), ("1", "1", ""), "the jumper");
+    assert!(t.rows.iter().any(|r| r[0] == "=A+L-X1" && r[2] == "2"), "the upper level: {:?}", t.rows);
+    assert_eq!(rows(&t, "-X9").len(), 2, "the spare terminals of the planned strip");
+    assert!(same_as_before("special strips", prj) > 0);
+}
+
+/// Issue #2342: every strip went through all pages, so the time grew with the square of the project.
+#[test]
+fn the_terminal_diagram_goes_through_the_pages_as_often_for_many_strips_as_for_few() {
+    let walks = |pages: usize| {
+        let prj = openecraft_core::sample::scale_project(pages);
+        let (nl, open, conns) = wired(&prj);
+        let before = openecraft_core::strips::walks();
+        assert!(!crate::reports::terminal_diagram(&prj, &nl, &open, &conns).rows.is_empty());
+        (openecraft_core::strips::strip_tags(&prj).len(), openecraft_core::strips::walks() - before)
+    };
+    let ((few, small), (many, large)) = (walks(12), walks(48));
+    assert!(many > 2 * few, "{few} and {many} strips");
+    assert_eq!(small, large);
+    // Once for what the strips are, once for their terminals.
+    assert_eq!(large, 2);
+}

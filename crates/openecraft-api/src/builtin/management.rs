@@ -8,6 +8,7 @@ use openecraft_core::engine::TypedOp;
 use openecraft_core::issue::Severity;
 use openecraft_core::model::Project;
 use openecraft_core::{maintenance, options, subproject, unused_items, verify};
+use openecraft_core::structure::Dt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use openecraft_core::compare::changes::{changes, Kind as ChangeKind, ObjectChange};
@@ -239,6 +240,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("translations", Kind::Bool, tr_const!("Dictionary entries of texts that are gone (default: true)")),
             optional("schemes", Kind::Bool, tr_const!("Property arrangements nothing uses (default: true)")),
             optional("unknown", Kind::Bool, tr_const!("Property values no definition explains, also those of a newer version and of removed properties (default: true)")),
+            optional("planning", Kind::Bool, tr_const!("Completed planning data: planned devices refined into a device that has their values, and the containers and segments with nothing else in them; their planned power and voltage go too (default: false)")),
+            optional("within", Kind::Str, tr_const!("Only what lies within this structure, such as =A1+CAB1 or =A*: identifiers, planning data and property values of pages, symbols, devices and cables; parts, translations, property arrangements and page codes have no place in the structure and stay")),
         ],
         run: compress_project,
     },
@@ -805,11 +808,13 @@ fn apply_model_options(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
 
 fn compress_project(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let on = |name: &str| a.value(name).and_then(Value::as_bool).unwrap_or(true);
-    let opts = maintenance::Opts { parts: on("parts"), structure: on("structure"), translations: on("translations"), schemes: on("schemes"), unknown: on("unknown") };
+    let opts = maintenance::Opts { parts: on("parts"), structure: on("structure"), translations: on("translations"), schemes: on("schemes"), unknown: on("unknown"), planning: a.flag("planning"), within: Dt::filter(a.str("within").unwrap_or_default())? };
     let dry_run = on("dry_run");
     let p = if dry_run { maintenance::plan(ctx.project(), &opts) } else { ctx.beside_pages().edit(|prj| Ok(maintenance::compress(prj, &opts)))? };
     let items = |i: &maintenance::Items| json!({ "parts": i.parts, "structure": i.structure, "translations": i.translations, "schemes": i.schemes });
-    Ok(json!({ "dry_run": dry_run, "removed": items(&p.remove), "unknown_values": p.unknown, "kept_for_revisions": items(&p.kept) }))
+    let mut removed = items(&p.remove);
+    removed["planning"] = json!(p.remove.planning);
+    Ok(json!({ "dry_run": dry_run, "within": opts.within.as_ref().map(Dt::structure), "removed": removed, "unknown_values": p.unknown, "kept_for_revisions": items(&p.kept) }))
 }
 
 fn remove_unused_library_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

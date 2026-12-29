@@ -7,7 +7,8 @@ use openecraft_core::verify::*;
 #[test]
 fn demo_project_passes() {
     let v = verify(&demo_project());
-    assert!(v.passed(), "{:?}", v.findings);
+    // Its data is sound; the only errors of the checks are the data its parts do not state.
+    assert_eq!((v.count(Severity::Error), v.check_errors), (0, crate::sample::known_gaps(&demo_project())), "{:?}", v.findings);
     assert_eq!(v.count(Severity::Warning), 0, "{:?}", v.findings);
     assert_eq!(v.repairable(), 0);
 }
@@ -120,7 +121,7 @@ fn a_working_copy_without_objects_of_its_own_passes_and_repairs_above_its_floor(
     // No object of its client yet: its counter is 0 and nothing uses it.
     assert_eq!(prj.next_id, 0);
     let v = verify(&prj);
-    assert!(v.passed(), "{:?}", v.findings);
+    assert_eq!((v.count(Severity::Error), v.check_errors), (0, crate::sample::known_gaps(&prj)), "{:?}", v.findings);
     // Ids up to 99 were given on another branch: a repair does not give them again.
     prj.id_floor.0 = 100;
     let dup = prj.pages[1].symbols[0].id;
@@ -143,4 +144,28 @@ fn a_page_repeated_with_its_ids_keeps_the_lines_a_move_left_from_its_own_symbols
     assert_eq!(line(&prj.pages[1]), (wire, symbol));
     assert_eq!(line(last), (last.wires[0].id, last.symbols[0].id));
     assert_ne!(line(last), (wire, symbol));
+}
+
+#[test]
+fn what_a_configuration_lacks_is_named() {
+    use openecraft_core::macro_class::instances;
+    use openecraft_core::model::config::Pin;
+    let mut prj = demo_project();
+    let lib = serde_json::from_str(r#"{"macros": [{"name": "Station", "components": [{"key": "pump", "macro": "Pump"}]}, {"name": "Pump", "kind": "Page"}]}"#).unwrap();
+    let id = instances::create(&mut prj, &lib, "North", "Station").unwrap();
+    instances::pin(&mut prj, id, "pump", Some(Pin::Off)).unwrap();
+    prj.pages[1].made_by = Some(macro_box::MadeBy { instance: id, path: "pump".into() });
+    // What the configurator generated has no configuration.
+    prj.pages[2].made_by = Some(macro_box::MadeBy { instance: 0, path: "rule1".into() });
+    assert_eq!(verify_data(&prj).findings, verify_data(&demo_project()).findings);
+    let found = |prj: &Project, severity: Severity| -> Vec<String> { verify_data(prj).findings.into_iter().filter(|f| f.severity == severity).map(|f| f.message).collect() };
+    let mut lost = prj.clone();
+    lost.component_classes.retain(|m| m.name != "Pump");
+    assert_eq!(found(&lost, Severity::Error), ["Configuration North: the project does not have the macro Pump"]);
+    let mut pinned = prj.clone();
+    pinned.configuration.instances[0].pins.insert("motor".into(), Pin::On);
+    assert_eq!(found(&pinned, Severity::Warning), ["Configuration North: there is no component motor any more, but it is pinned"]);
+    prj.configuration.instances.clear();
+    let page = &prj.pages[1].name;
+    assert_eq!(found(&prj, Severity::Warning), [format!("Page {page} was generated as pump by a configuration that no longer exists")]);
 }

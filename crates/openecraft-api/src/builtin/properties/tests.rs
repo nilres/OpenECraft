@@ -710,6 +710,9 @@ fn the_property_commands_make_typed_steps_that_undo() {
     c.step("reset_placed_property", json!({ "id": m2, "key": "device.rated_power" }));
     c.step("set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Plate" }));
     c.step("rename_property_scheme", json!({ "name": "Plate", "new_name": "Motor plate" }));
+    c.step("delete_property_scheme", json!({ "name": "Motor plate" }));
+    assert!(crate::builtin::step_testing::refused(&c.plugins, &c.prj, "delete_property_scheme", json!({ "name": "Motor plate" })).contains("Motor plate"));
+    assert!(c.prj.pages[0].symbols.iter().any(|s| !s.props.is_empty()), "the texts stay");
     c.covers(CTX_COMMANDS);
     // The commands that read make no step.
     let reads = [

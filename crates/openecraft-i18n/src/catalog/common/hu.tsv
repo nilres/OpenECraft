@@ -4,6 +4,7 @@
 (no structure)	(nincs struktúra)
 (none)	(nincs)
 (optional)	(nem kötelező)
+(several)	(több)
 --json needs a JSON object	A --json JSON-objektumot vár
 2D view	2D nézet
 3D	3D
@@ -186,7 +187,7 @@ Deny	Megtagadás
 Depth	Mélység
 Descending	Csökkenő
 Description	Leírás
-Description (page macros: default the page description)	Leírás (oldalmakrók: alapértelmezés az oldalleírás)
+Description (for a whole page: default the page description)	Leírás (teljes oldalnál: alapértelmezés az oldalleírás)
 Designation	Megnevezés
 Device	Készülék
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Eszköz (PV-generátor), amelyhez a modulok tartoznak; alkatrészei ekkor számolják őket az anyagjegyzékben
@@ -349,7 +350,7 @@ Invalid item number: {}	Érvénytelen tételszám: {}
 Invalid segment name: {}	Érvénytelen szegmensnév: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nem áll kapcsolatban e nevek tulajdonosaival, azok nem hagyták jóvá és nem támogatják.
 Italic	Dőlt
-Item ids (default: the whole page as a page macro)	Elemazonosítók (alapértelmezés: a teljes oldal oldalmakróként)
+Item ids (default: the whole page)	Elemazonosítók (alapértelmezés: a teljes oldal)
 Items	Elemek
 Its MPP tracker (input), from 1	Az MPP-követője (bemenet), 1-től
 Job	Megbízás
@@ -547,6 +548,7 @@ Not placed	Nincs elhelyezve
 Not rated	Nincs értékelve
 Not signed	Nincs aláírva
 Not tested	Nincs vizsgálva
+Not verified	Nem igazolt
 Note	Megjegyzés
 Notes	Megjegyzések
 Number	Szám
@@ -561,6 +563,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
+Open	Nyitott
 Open link	Hivatkozás megnyitása
 Open the dialogs again that were open at exit in the reopened project	Az újra megnyitott projektben a kilépéskor nyitva lévő párbeszédablakok újbóli megnyitása
 OpenECraft	OpenECraft
@@ -603,6 +606,7 @@ Page templates	Oldalsablonok
 Page to put it under	Az oldal, amely alá kerül
 Page type	Oldaltípus
 Page {}	Oldal {}
+Page {} is generated and cannot be edited	A(z) {} oldal generált, nem szerkeszthető
 Page {} of {}	{}. oldal (összesen: {})
 Page {}: {}	{} oldal: {}
 Pages	Oldalak
@@ -768,7 +772,6 @@ Roof	Tető
 Room	Helyiség
 Room (location, e.g. +ROOM1); without: every room	Helyiség (hely, pl. +ROOM1); megadás nélkül: minden helyiség
 Rooms	Helyiségek
-Rotation	Elforgatás
 Round	Kerek
 Route	Elvezetés
 Routing	Nyomvonalvezetés
@@ -1021,8 +1024,8 @@ Wires	Vezetékek
 Wiring	Huzalozás
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Ott sötétben veszélyes munkát végeznek: a terület biztonsági üzemben megtartja megvilágításának egytizedét, legalább 15 lx-et
 Working plane	Munkasík
-X position in mm (window macros)	X pozíció mm-ben (ablakmakrók)
-Y position in mm, downwards (window macros)	Y pozíció mm-ben, lefelé (ablakmakrók)
+X position in mm (not for a whole page)	X pozíció mm-ben (teljes oldalnál nem)
+Y position in mm, downwards (not for a whole page)	Y pozíció mm-ben, lefelé (teljes oldalnál nem)
 Yes	Igen
 Yes / no	Igen / nem
 Zs max (Ω)	Zs max. (Ω)
@@ -1075,9 +1078,7 @@ yes	igen
 {} on page {}	{}, a(z) {}. oldalon
 {} parts	{} alkatrész
 {} projects	{} projekt
-{} symbols	Szimbólumok: {}
 {} users	{} felhasználó
-{} wires	{} vezeték
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, a(z) {} felé menő vezetékkel együtt
 {}: {}	{}: {}

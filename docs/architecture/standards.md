@@ -29,7 +29,7 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
   `Standards::ids`) holds plot frames, title blocks, report forms,
   report schemes (key `<report>/<name>`), report definitions, 3D macros, page templates, the plot style table, global
   replacement tables, labeling schemes, import schemes, export profiles, numbering schemes, property arrangements, check
-  schemes, revision styles, the numbering schemes of the revision index and symbols
+  schemes, revision styles, the numbering schemes of the revision index, symbols and window and page macros
   (`standards::HELD`, made with `Library` and `Shelf` from the one table `held_kinds!`): every path reads them through `Project::resolve_with` and `Project::resolved_items`
   (`openecraft_model::model::standards`), the pinned standard while it is in the kind's list and has the key,
   else the first of the kind's list that has it, General last, and an edit of General's item a standard
@@ -39,8 +39,9 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
   `pin_library_item`, `copy_library_item`, `remove_library_item`, `resolve_library_item`) read and change
   them. The check `standards` lists only items the project uses (the plot frames and title blocks of its pages, the forms, schemes and definitions of its report pages and report blocks; the plot
   style table has one key and always comes from the first standard holding it) that come from further down: in the ACME-over-NFPA setup above the NFPA items nobody places, and the
-  pinned ones, give no warning; macros and page templates are copied where they are used and are not listed.
-  The last four kinds are referred to by library ID: `Project::key_of_id` turns the ID of an item of any standard into its
+  pinned ones, give no warning; 3D macros and page templates are copied where they are used and are not listed, window
+  macros are, by their macro boxes.
+  Property arrangements, check schemes, revision styles and the numbering schemes of the revision index are referred to by library ID: `Project::key_of_id` turns the ID of an item of any standard into its
   key, which is resolved, and `Project::id_of_key` gives a reference General's ID while General has the item, so that it
   outlives a standard taken off the list. When a command of the standards or a sync takes the item away, a reference to it
   gets the ID of the item its key is found as then (`follow` in the plugin `standards`), and a rename keeps the ID. One that no
@@ -68,7 +69,11 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
   `builtin::standards::moved`, and handed in, because the store does not know the forms and tables.
 - **Macros work like symbols.** A macro belongs to a standard and is found by its name, a path such as
   `motors/direct_on_line/3_kw`. Where a standard needs a different circuit, its library has a macro of the same name;
-  a macro in General is drawn with whatever symbols the project's standards give it.
+  a macro in General is drawn with whatever symbols the project's standards give it. Built for window and page macros
+  (kind `component_class`, plan 3.6 PR 9) with one lookup, `macros::find` (`crates/openecraft-design/src/macros.rs`): the
+  standards of the project (another than General, or the one the macro is pinned to), then the macro library of the
+  application, then the copy General keeps. The library comes before that copy because the copy follows it (plan 2.49).
+  A macro is not replaced on a page when the list changes: its box is told as changed, and an update draws it anew.
 - **Switching standards** is editing the list. Every placed item resolves again at once: symbols are redrawn, macros
   are replaced by the macro of the same name, plot frames and forms change. Connection points are matched by their
   designations, so wires stay connected (below); an item whose connection points differ is kept as it was and

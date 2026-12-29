@@ -10,8 +10,8 @@ and [3.32](3-32-symbol-sets-as-files.md). Cited code is `master` at `8f94aca5c`.
 
 State: the mechanism, four kinds and the shipped symbols are merged; PR 1 (title blocks, the one table of kinds),
 PR 2 (report forms, schemes and definitions), PR 3 (items of standards as files with IDs, folder layout 29), PR 4 (a master library per standard), PR 5 (the pane
-*Standards*), PR 6 (kinds chosen by name), PR 7 (kinds chosen by ID) and PR 8 (a company's own symbols) are built.
-The other pull requests below are open.
+*Standards*), PR 6 (kinds chosen by name), PR 7 (kinds chosen by ID), PR 8 (a company's own symbols) and PR 9 (window
+and page macros by name) are built, so every pull request below is.
 
 ## Done-when
 
@@ -107,6 +107,7 @@ The test: a standard is a library of items "drawn or written one way" (ADR 0006)
 | --- | --- | --- |
 | `plot_frame`, `macro`, `page_template`, `plot_style_table` | Yes, built | |
 | `symbol` | Yes, built | Shipped ones, and the company's own with PR 8 |
+| `component_class` | Yes, built with PR 9 | Window and page macros: another client wants another circuit under the same name |
 | `title_block` | Yes | The first thing a client prescribes. A frame of a standard already names one, but it is found only in General |
 | `report_form`, `report_scheme`, `report_definition` | Yes | Columns, layout and content of the client's lists; named by ADR 0006 |
 | `table` | Yes | Texts a client writes differently (colour codes, names of functions). The project's own level still comes first |
@@ -157,8 +158,19 @@ through General's master library, which reads every kind (`library_sync::plan`).
 7. **Kinds referred to by ID** (PR 7): the reference is turned into the key of the item that has the ID, in General or
    in any standard; then the key is resolved. So the reference stays as it is, and a change of the list changes the
    item.
-8. **Window macros** join as the kind `component_class`, by name, once [plan 2.49](2-49-macro-classes.md) PR 2 keeps
-   them in the project. Until then "macros found by name" holds for 3D macros only.
+8. **Window macros** join as the kind `component_class`, by name, since [plan 2.49](2-49-macro-classes.md) PR 2 keeps
+   those with parameters in the project. Built with PR 9 (`macros::find`):
+   - The order is the standards in front of General (or the one the macro is pinned to), then the macro library of the
+     application, then General's copy. The table below first had General before the library. But General's copy is only
+     kept for a computer without the library, and plan 2.49 lets a newer macro of the library replace it: with General
+     first, a macro changed in the library would never reach a project that uses it. Who wants General's copy pins it.
+   - A change of the list replaces nothing on the pages. The macro boxes are told as changed, and the update of the
+     boxes draws the macro of the standard. A box whose macro no standard has any more keeps its items, so taking a
+     standard off the list is not refused for it.
+   - An insertion or an update of a standard's macro leaves General's copy alone, and saving such a box back into the
+     library is refused: the library would not reach the project.
+   - General keeps macros with parameters only. One without gets into a standard as a file, in its folder or in that of
+     its master library, not by `copy_library_item`.
 
 ### Pins
 
@@ -293,7 +305,7 @@ the feature pages with their translations, `standards.md`, `storage.md` and a ch
 | 6 | **Kinds chosen by name**: `table`, `labeling_scheme`, `import_scheme`, `export_profile` | M | 1 | `export` finds a profile only `acme` has, without a master library. A format reads `acme`'s table, and the project's own level still wins. Marking files take `acme`'s columns |
 | 7 | **Kinds chosen by ID**: `property_scheme`, `check_scheme`, `revision_style`, `revision_index_scheme` | M | 3 | A symbol that refers to an arrangement is placed as `acme` has it, and back, without a change of the symbol. The chosen check scheme follows the list. An edit of a shadowed scheme is refused, also by the actions that change the active scheme (`active_mut`) |
 | 8 | **A company's own symbols in a standard**: `Library` holds `UserSymbol` items, under `user:` keys or keys of shipped symbols | L | 3 | `coil` from `acme` is drawn on every page that places `coil`, wires stay connected, exports are the same as the screen. A symbol with other connection points than the one it replaces is refused, naming them. The frame benchmark stays within its limit |
-| 9 | **Window and page macros by name** (`component_class`) | S | 3, plan 2.49 PR 2 | Inserting `motors/direct_on_line/3_kw` takes `acme`'s macro when `acme` is first, else General's, else the application's library |
+| 9 | **Window and page macros by name** (`component_class`) | S | 3, plan 2.49 PR 2 | Inserting `motors/direct_on_line/3_kw` takes `acme`'s macro when `acme` is first, else the application's library's, else General's copy (decision 8) |
 
 PR 6 needs only PR 1 and can run beside 3 to 5. Item 3.6 is done after PR 8, and after PR 9 for window macros.
 

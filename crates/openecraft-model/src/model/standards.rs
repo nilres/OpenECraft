@@ -1,7 +1,8 @@
 //! The standards of a project (roadmap 3.6, ADR 0006): an ordered list, first match wins
 //! down to General. The project's own fields (`forms.frames`, `forms.title_blocks`, `forms.reports`,
 //! `forms.schemes`, `forms.report_defs`, `layout.macros`, `page_templates`, `plot_table`, `property_db.replacements`,
-//! `marking.schemes`, `integration.import_schemes`, `integration.export_profiles`, `numbering_schemes`, `comparison_schemes`) are the items of General;
+//! `marking.schemes`, `integration.import_schemes`, `integration.export_profiles`, `numbering_schemes`, `comparison_schemes`,
+//! `component_classes`) are the items of General;
 //! [`Standards::libraries`] holds
 //! those of the other standards. Every lookup of an item of a kind a standard can hold
 //! ([`HELD`]) walks the list ([`Project::resolve_with`]): the kind's own list if it has one,
@@ -22,6 +23,7 @@ use super::graphics::PlotTable;
 use super::integration::{ExportProfile, ImportScheme};
 use super::comparison::ComparisonScheme;
 use super::numbering_schemes::ItemScheme;
+use super::macros::Macro;
 use super::marking;
 use super::properties::ReplacementTable;
 use super::page_templates::PageTemplate;
@@ -34,6 +36,7 @@ use super::revision_style::RevisionStyle;
 use super::extra::Extra;
 use super::{Page, Project, ReportId, SymbolInst};
 use crate::symlib::SymbolStandards;
+use openecraft_parts::Shared;
 use openecraft_i18n::tr_fmt;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
@@ -385,6 +388,12 @@ impl Item for UserSymbol {
     }
 }
 
+impl Item for Shared<Macro> {
+    fn key(&self) -> Cow<'_, str> {
+        Cow::Borrowed(&self.name)
+    }
+}
+
 impl Item for ComparisonScheme {
     fn key(&self) -> Cow<'_, str> {
         Cow::Borrowed(&self.name)
@@ -691,6 +700,7 @@ held_kinds! {
     "revision_style" revision_style: Vec<RevisionStyle> = |p| &p.revision_marking.styles;
     "revision_index_scheme" revision_index_scheme: Vec<IndexScheme> = |p| &p.revision_marking.index_schemes;
     "symbol" symbol: SymbolList = |p| &p.symbols;
+    "component_class" component_class: Vec<Shared<Macro>> = |p| &p.component_classes;
 }
 
 /// Where a key resolved from.
@@ -771,7 +781,8 @@ impl Project {
             return self.symbol_standard(key);
         }
         if self.general_only(kind) {
-            return self.general_shelf().has(kind, key).then_some(Resolved { standard: GENERAL, pinned: false });
+            let pinned = self.standards.pin(kind, key) == Some(GENERAL);
+            return self.general_shelf().has(kind, key).then_some(Resolved { standard: GENERAL, pinned });
         }
         let has = |s: &str| self.shelf(s).is_some_and(|shelf| shelf.has(kind, key));
         let list = self.standards.list(kind);
@@ -810,6 +821,7 @@ impl Project {
             "property_scheme" => tr_fmt!("The property arrangement {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "check_scheme" => tr_fmt!("The check scheme {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "symbol" => tr_fmt!("The symbol {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
+            "component_class" => tr_fmt!("The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "revision_style" => tr_fmt!("The revision style {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             "revision_index_scheme" => tr_fmt!("The numbering scheme of the revision index {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
             _ => tr_fmt!("The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
@@ -1088,6 +1100,12 @@ impl Project {
     /// The comparison scheme `name` of the project's standards.
     pub fn library_comparison_scheme(&self, name: &str) -> Option<&ComparisonScheme> {
         self.resolve_with("comparison_scheme", name, |s| s.comparison_scheme.iter().find(|x| x.name == name))
+    }
+
+    /// The window or page macro `name` of the project's standards. The macro library of the application is not asked:
+    /// `crate::macros::find` of `openecraft-design` is the lookup of every insertion by name.
+    pub fn library_component_class(&self, name: &str) -> Option<&Macro> {
+        self.resolve_with("component_class", name, |s| s.component_class.iter().find(|m| m.name == name)).map(|m| &**m)
     }
 
     /// The import scheme `name` of the project's standards.

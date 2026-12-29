@@ -13,11 +13,14 @@
 //! [`ProjectFolder::changed_since_fold`]: crate::store::ProjectFolder::changed_since_fold
 
 use super::journal::{self, segments};
+use super::redo;
+use super::Changeset;
 use crate::engine::journal::{Line, LineOp};
 use crate::engine::replay::{self, Report};
-use crate::engine::{self, ClientId, Origin, Txn, TypedOp};
+use crate::engine::{self, ClientId, Object, Origin, Place, Txn, TypedOp};
 use crate::fsys::FileSystem;
 use crate::model::Project;
+use crate::storage::{self, library};
 use openecraft_i18n::{io_error, tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io;
@@ -39,16 +42,22 @@ pub struct Pending {
     /// The lowest number not folded of the segments of sessions that run now
     /// ([`journal::is_live`]): left to their program, neither replayed nor dropped.
     live: Option<u64>,
+    /// The numbers of all lines read.
+    seqs: Vec<u64>,
+    /// What is not replayed: undecided conflicts, and the steps [`Pending::judge`] left out.
+    left: redo::Left,
 }
 
-/// The command of a line that holds the conflicts the user had not decided when the project was
-/// closed: no step of the history ([`crate::store::journal_history::past`]).
+/// The command of a line that holds the conflicts the user had not decided when a version before the file for them
+/// ([`super::undecided`]) closed the project: no step of the history ([`crate::store::journal_history::past`]).
 pub const UNDECIDED: &str = "undecided_conflicts";
 
 /// What [`Pending::replay`] did.
 #[derive(Clone, Debug, Default)]
 pub struct Replayed {
     pub report: Report,
+    /// The steps of programs that were refused.
+    pub refused: Vec<String>,
     /// The highest number replayed: a fold that records it or a higher one holds the lines.
     pub seq: u64,
     /// The segments read whole ([`drop_replayed`] after the fold).
@@ -97,13 +106,22 @@ pub fn pending_taken_over(fs: &dyn FileSystem, project_dir: &Path, from: &[(u16,
     }
     // In the order of their numbers; lines of one number from two sessions in the order of their segments.
     pending.lines.sort_by_key(|l| l.seq);
+    pending.seqs = pending.lines.iter().map(|l| l.seq).collect();
+    // Never made: where the files hold no other value a replay would.
+    for line in pending.lines.extract_if(.., |l| l.command == UNDECIDED) {
+        let conflict = |op| match op {
+            LineOp::Typed(op) => Some(replay::Conflict { seq: line.seq, target: String::new(), property: String::new(), ours: None, line: op, step: None, program: false }),
+            _ => None,
+        };
+        pending.left.conflicts.extend(line.ops.into_iter().filter_map(conflict));
+    }
     Ok(pending)
 }
 
 impl Pending {
-    /// No line to replay.
+    /// No line to replay and nothing left out.
     pub fn is_empty(&self) -> bool {
-        self.lines.is_empty()
+        self.lines.is_empty() && self.left.is_empty()
     }
 
     /// The segments to drop after the next fold, though no line is replayed (all are folded).
@@ -144,7 +162,21 @@ impl Pending {
 
     /// The highest number of the lines to replay; 0 without one.
     pub fn max_seq(&self) -> u64 {
-        self.lines.iter().map(|l| l.seq).max().unwrap_or(0)
+        self.seqs.iter().copied().max().unwrap_or(0)
+    }
+
+    /// Leaves only the lines a replay over `prj`, the project of files another program changed, may make now
+    /// ([`redo::judged`]).
+    pub fn judge(&mut self, prj: &Project, gate: &redo::Gate) {
+        redo::cancel(&mut self.lines);
+        let left = redo::judged(prj, &mut self.lines, gate);
+        self.left.conflicts.extend(left.conflicts);
+        self.left.refused.extend(left.refused);
+    }
+
+    /// Takes what is not replayed; the conflicts are as they were found ([`Report::settle`]).
+    pub fn take_left(&mut self) -> redo::Left {
+        std::mem::take(&mut self.left)
     }
 
     /// The lines to replay, by number.
@@ -154,7 +186,7 @@ impl Pending {
 
     /// The numbers of the lines to replay.
     pub fn seqs(&self) -> impl Iterator<Item = u64> + '_ {
-        self.lines.iter().map(|l| l.seq)
+        self.seqs.iter().copied()
     }
 
     /// Replays the lines over `prj` and keeps them: for every state of an undo history (a
@@ -171,10 +203,12 @@ impl Pending {
     /// since the last fold.
     pub fn replay(self, prj: &mut Project, foreign: bool) -> Replayed {
         let mut report = self.replay_over(prj);
+        let seq = self.max_seq();
+        report.conflicts.extend(self.left.conflicts);
         report.settle(prj);
         // Never a number at or above a line of a running session: a fold that records it would count that line as folded.
-        let seq = self.lines.iter().map(|l| l.seq).max().unwrap_or(0).min(self.live.map_or(u64::MAX, |first| first - 1));
-        Replayed { report, seq, segments: self.segments, errors: self.errors, foreign, live: self.live.is_some() }
+        let seq = seq.min(self.live.map_or(u64::MAX, |first| first - 1));
+        Replayed { report, seq, refused: self.left.refused, segments: self.segments, errors: self.errors, foreign, live: self.live.is_some() }
     }
 }
 
@@ -189,9 +223,7 @@ impl Replayed {
                 false => tr_fmt!("{} changes of the operation journal were not in the files yet: they were replayed", r.applied + r.merged),
             });
         }
-        if !r.conflicts.is_empty() {
-            notes.push(conflicts_note(r.conflicts.len()));
-        }
+        notes.extend(redo::notes(&r.conflicts, &self.refused));
         if r.lost > 0 {
             notes.push(tr_fmt!("{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values", r.lost));
         }
@@ -204,16 +236,13 @@ impl Replayed {
 }
 
 /// What was changed between `before` and `now` made again over `files`: a host whose fold met
-/// files another program changed reads the project again from them (`files`), and `before` is its
-/// project at the last fold that kept no such file. Gives the project with both changes and what
+/// files another program changed reads the project again from them (`files`), and `before` is what
+/// its folds last wrote into each file ([`as_written`]). Gives the project with both changes and what
 /// the replay did; where both changed one value the files keep theirs, a conflict of the line
 /// `seq`. The counter of the ids and the client number are of the working copy: they go on from
 /// `now` and conflict with nothing.
 pub fn redo(files: &Project, before: &Project, now: &Project, seq: u64) -> (Project, Report) {
     let counts = |op: &TypedOp| matches!(op, TypedOp::SetField { after, .. } if matches!(after.name(), "next_id" | "client"));
-    // The ops themselves, also those of whole fields, which a line of the journal only names.
-    let ops = engine::diff(before, now).into_iter().filter(|op| !counts(op)).map(LineOp::Typed).collect();
-    let line = Line { ops, ..Line::at(seq, 0, "", &Txn::new(ClientId(0), Origin::Editor, "foreign_files", 0, Vec::new()), 0) };
     let mut next = files.clone();
     next.next_id = if next.client == now.client { next.next_id.max(now.next_id) } else { now.next_id };
     next.client = now.client;
@@ -221,19 +250,220 @@ pub fn redo(files: &Project, before: &Project, now: &Project, seq: u64) -> (Proj
     if let Some(own) = now.clients.get(now.client).filter(|_| next.clients.get(now.client).is_none()) {
         next.clients.add(own.clone());
     }
-    // A new object under an id the files have for another one: never taken for the same, as a line replayed twice is.
-    let taken = |op: &LineOp| match op {
-        LineOp::Typed(create @ TypedOp::Create { object, .. }) if engine::object::find(files, object.id()).is_some_and(|(_, theirs)| theirs != *object) => {
-            Some(replay::Conflict { seq, target: object.id().to_string(), property: "id".into(), ours: None, line: create.clone() })
+    let mut before = std::borrow::Cow::Borrowed(before);
+    let (mut told, settled) = one_copy(&mut next, &mut before, now, seq);
+    // The ops themselves, also those of whole fields, which a line of the journal only names.
+    let ops: Vec<TypedOp> = engine::diff(&before, now).into_iter().filter(|op| !counts(op) && !object_of(op).is_some_and(|id| settled.contains(&id))).collect();
+    // An object moved to another page is taken from the one and made on the other.
+    let taken: BTreeMap<u64, &Object> = ops.iter().filter_map(|op| match op { TypedOp::Delete { object, .. } => Some((object.id(), object)), _ => None }).collect();
+    let mut moved = Vec::new();
+    for op in &ops {
+        let TypedOp::Create { object, .. } = op else { continue };
+        let was = taken.get(&object.id());
+        let Some((at, theirs)) = engine::object::find(&next, object.id()) else { continue };
+        // A new object under an id the files have for another one: never taken for the same, as a line replayed twice is.
+        if theirs != *object && was.is_none_or(|was| theirs != **was) {
+            told.push(replay::Conflict { seq, target: object.id().to_string(), property: "id".into(), ours: None, line: op.clone(), step: None, program: false });
         }
-        _ => None,
-    };
-    let taken: Vec<replay::Conflict> = line.ops.iter().filter_map(taken).collect();
+        if was.is_some() {
+            moved.push((at, theirs));
+        }
+    }
+    let line = Line { ops: ops.iter().cloned().map(LineOp::Typed).collect(), ..Line::at(seq, 0, "", &Txn::new(ClientId(0), Origin::Editor, "foreign_files", 0, Vec::new()), 0) };
     let mut report = Report::default();
     replay::replay(&mut next, &line, &mut report);
     report.settle(&next);
-    report.conflicts.extend(taken);
+    report.conflicts.extend(told);
+    // The page it was moved to is gone, a conflict by now: it stays where the files have it.
+    for (at, object) in moved {
+        if engine::id_count(&next, object.id()) == 0 {
+            let index = engine::object::list_len(&next, at.parent, &object).map_or(at.index, |n| at.index.min(n));
+            _ = TypedOp::Create { at: Place { index, ..at }, object }.apply(&mut next);
+        }
+    }
     (next, report)
+}
+
+/// `files` with the counters of the ids and the client number of the working copy `now`, which go on.
+pub(super) fn carried_on(files: &Project, now: &Project) -> Project {
+    let mut next = files.clone();
+    next.next_id = if next.client == now.client { next.next_id.max(now.next_id) } else { now.next_id };
+    next.client = now.client;
+    next.id_floor.0 = next.id_floor.0.max(now.id_floor.0);
+    if let Some(own) = now.clients.get(now.client).filter(|_| next.clients.get(now.client).is_none()) {
+        next.clients.add(own.clone());
+    }
+    next
+}
+
+/// The new objects of `lines` under an id the files have for another one: never taken for the same, as a line replayed
+/// twice is. One a line takes from another page is no new one.
+pub(super) fn taken(files: &Project, lines: &[Line], seq: u64) -> Vec<replay::Conflict> {
+    let ops = || lines.iter().flat_map(|line| &line.ops);
+    let moved: BTreeSet<u64> = ops().filter_map(|op| match op { LineOp::Typed(TypedOp::Delete { object, .. }) => Some(object.id()), _ => None }).collect();
+    let taken = |op: &LineOp| match op {
+        LineOp::Typed(create @ TypedOp::Create { object, .. }) if !moved.contains(&object.id()) && engine::object::find(files, object.id()).is_some_and(|(_, theirs)| theirs != *object) => {
+            Some(replay::Conflict { seq, target: object.id().to_string(), property: "id".into(), ours: None, line: create.clone(), step: None, program: false })
+        }
+        _ => None,
+    };
+    ops().filter_map(taken).collect()
+}
+
+/// An object moved from a page whose file the fold kept to one it wrote is on both in the files, wherever `now` has it: one copy
+/// stays there and in `before`. Where the other program changed one, that is the one that stays, a conflict if it is not where
+/// `now` has the object. Gives the conflicts and the objects they settle.
+fn one_copy(files: &mut Project, before: &mut std::borrow::Cow<Project>, now: &Project, seq: u64) -> (Vec<replay::Conflict>, BTreeSet<u64>) {
+    let on = |prj: &Project, page: u64, id: u64| {
+        let page = prj.pages.iter().find(|pg| pg.id == page)?.clone();
+        engine::object::find(&Project { pages: vec![page].into(), ..Project::default() }, id)
+    };
+    let take = |prj: &mut Project, page: u64, id: u64| {
+        if let Some((at, object)) = on(prj, page, id) {
+            _ = TypedOp::Delete { at, object }.apply(prj);
+        }
+    };
+    let (in_files, in_before) = (on_pages(files), on_pages(before));
+    // An id `now` has twice too was so before.
+    let ids: BTreeSet<u64> = in_files.keys().chain(in_before.keys()).copied().filter(|id| engine::id_count(now, *id) < 2).collect();
+    let (mut told, mut settled) = (Vec::new(), BTreeSet::new());
+    for id in ids {
+        let pages = |several: &BTreeMap<u64, BTreeSet<u64>>, prj: &Project| -> Vec<u64> {
+            several.get(&id).map_or_else(|| engine::object::find(prj, id).map(|(at, _)| at.parent).into_iter().collect(), |pages| pages.iter().copied().collect())
+        };
+        let (theirs, ours) = (pages(&in_files, files), pages(&in_before, before));
+        let place = engine::object::find(now, id);
+        let here = place.as_ref().map(|(at, _)| at.parent);
+        let is_here = |page: &u64| Some(*page) == here;
+        let changed: Vec<u64> = theirs.iter().copied().filter(|page| on(files, *page, id).map(|(_, object)| object) != on(before, *page, id).map(|(_, object)| object)).collect();
+        let stays = changed.iter().chain(&theirs).copied().find(is_here).filter(|page| changed.is_empty() || changed.contains(page)).or(changed.first().copied()).or(theirs.first().copied());
+        let conflict = changed.iter().any(|page| !is_here(page));
+        if conflict {
+            let line = place.map(|(at, object)| TypedOp::Create { at, object }).or_else(|| engine::object::find(before, id).map(|(at, object)| TypedOp::Delete { at, object }));
+            told.extend(line.map(|line| replay::Conflict { seq, target: id.to_string(), property: "place".into(), ours: None, line, step: None, program: false }));
+            settled.insert(id);
+        }
+        theirs.iter().filter(|page| Some(**page) != stays).for_each(|page| take(files, *page, id));
+        // The one `now` has, else the one that stays in the files: what differs from it was made since.
+        let held = ours.iter().copied().find(is_here).or(ours.iter().copied().find(|page| Some(*page) == stays)).or(ours.first().copied());
+        ours.iter().filter(|page| conflict || Some(**page) != held).for_each(|page| take(before.to_mut(), *page, id));
+    }
+    (told, settled)
+}
+
+/// The object an op changes.
+fn object_of(op: &TypedOp) -> Option<u64> {
+    match op {
+        TypedOp::Create { object, .. } | TypedOp::Delete { object, .. } => Some(object.id()),
+        TypedOp::SetProp { object, .. } | TypedOp::Update { object, .. } | TypedOp::Move { object, .. } | TypedOp::Reorder { object, .. } => Some(*object),
+        _ => None,
+    }
+}
+
+/// The ids that are on more than one page, with these pages; those drawn on a page on disk from its summary, not loaded.
+fn on_pages(prj: &Project) -> BTreeMap<u64, BTreeSet<u64>> {
+    let (mut first, mut out) = (std::collections::HashMap::new(), BTreeMap::<u64, BTreeSet<u64>>::new());
+    for pg in &prj.pages {
+        let mut add = |id: u64| {
+            let at = *first.entry(id).or_insert(pg.id);
+            if at != pg.id {
+                out.entry(id).or_default().extend([at, pg.id]);
+            }
+        };
+        if !engine::objects_on(pg, |_, id| add(id)) {
+            pg.drawn_ids().into_iter().for_each(add);
+        }
+    }
+    out
+}
+
+/// What the folds of a session last wrote into each file: `held`, what the files had of it before a fold, with the files of
+/// its `changes` of `stored` as `folded` has them, but for those it `kept` as another program's. `present` as for
+/// [`crate::storage::split_in`].
+///
+/// The pages and the data in one file, or in files that are all of one side, are those of the projects, not copied. Only a field
+/// with files of both sides is put together from its files (`storage::split_only_in`); the pages never are, as that would
+/// read the drawings that are on disk from files others may have changed.
+pub fn as_written(held: &Project, stored: &Project, folded: &Project, changes: &Changeset, kept: &BTreeSet<String>, present: storage::Present) -> Project {
+    // The field of a file in `data/`, also of a library file whose item is taken out of one.
+    let field = |name: &str| {
+        let record = library::record_of(name).unwrap_or_else(|| name.to_string());
+        Some(record.strip_prefix("data/")?.split(['/', '.']).next().unwrap_or_default().to_string())
+    };
+    let is_page = |name: &str| name.starts_with("pages/");
+    let before = storage::other_fields(held, stored);
+    let written = || changes.records.keys().chain(&changes.removed);
+    let mut mixed: BTreeSet<String> = kept.iter().filter_map(|name| field(name)).collect();
+    mixed.extend(written().filter_map(|name| field(name)).filter(|field| before.contains(&field.as_str())));
+    // The library items of the index are files of their own.
+    let mut kinds: BTreeSet<String> = kept.iter().filter(|name| library::record_of(name).as_deref() == Some(storage::INDEX)).filter_map(|name| library::kind_of_file(name)).collect();
+    let mut names: BTreeSet<String> = changes.pages.keys().chain(written()).filter(|name| !kept.contains(*name) && !field(name).is_some_and(|field| mixed.contains(&field))).cloned().collect();
+    let index_kept = kept.iter().any(|name| name == storage::INDEX || name == "project.json");
+    if index_kept {
+        names.remove(storage::INDEX);
+        kinds.clear();
+    }
+    let joined = (!mixed.is_empty() || !kinds.is_empty()).then(|| joined([held, stored, folded], &mixed, kept, present));
+    let joined = match joined {
+        Some(Ok((joined, files))) => {
+            // A file kept under a name the project does not write (an older layout): its field stays as it was held, with the same limit
+            // as one that cannot be split or joined, below.
+            let unknown: Vec<&String> = kept.iter().filter(|name| !is_page(name) && !files.contains(*name)).collect();
+            mixed.retain(|mixed| !unknown.iter().any(|name| field(name).as_ref() == Some(mixed)));
+            if unknown.iter().any(|name| library::record_of(name).as_deref() == Some(storage::INDEX)) {
+                names.remove(storage::INDEX);
+                kinds.clear();
+            }
+            Some(joined)
+        }
+        Some(Err(_)) => {
+            // As held before the fold: a change made here may be told as a conflict, and one taken back since stays as the fold wrote it.
+            mixed.clear();
+            if !kinds.is_empty() {
+                names.remove(storage::INDEX);
+            }
+            None
+        }
+        None => None,
+    };
+    let mut out = storage::take_over(held, folded, &names);
+    if let Some(joined) = joined {
+        out = storage::take_over(&out, &joined, &mixed.iter().map(|field| format!("data/{field}.json")).collect());
+        kinds.iter().for_each(|kind| library::take_kind(&mut out, &joined, kind));
+    }
+    // A new page whose file is another program's.
+    let had: BTreeSet<u64> = held.pages.iter().map(|pg| pg.id).collect();
+    let theirs = |id: u64| !had.contains(&id) && !names.contains(&format!("pages/{id}.json"));
+    if out.pages.iter().any(|pg| theirs(pg.id)) {
+        out.pages = out.pages.iter().filter(|pg| !theirs(pg.id)).cloned().collect::<Vec<_>>().into();
+    }
+    out
+}
+
+/// The `fields` of the project of the files of `held`, over them those in which `folded` differs from `stored` but for the
+/// `kept` ones, and the names of all these files.
+fn joined([held, stored, folded]: [&Project; 3], fields: &BTreeSet<String>, kept: &BTreeSet<String>, present: storage::Present) -> Result<(Project, BTreeSet<String>), String> {
+    // The rows of the structures are what other data names by id.
+    let fields: Vec<&str> = fields.iter().map(String::as_str).chain(["structures"]).collect();
+    let files = |prj: &Project| {
+        let mut files = storage::split_only_in(prj, &fields, present)?;
+        library::extract(&mut files)?;
+        Ok::<_, String>(files)
+    };
+    let (mut out, was, is) = (files(held)?, files(stored)?, files(folded)?);
+    let names: BTreeSet<String> = [&out, &was, &is].into_iter().flat_map(|files| files.keys().cloned()).collect();
+    for name in names.iter().filter(|name| was.get(*name) != is.get(*name) && !kept.contains(*name)) {
+        match is.get(name) {
+            Some(content) => _ = out.insert(name.clone(), content.clone()),
+            // A file kept may name an embedded one.
+            None if name.starts_with(storage::EMBEDDED) => {}
+            None => _ = out.remove(name),
+        }
+    }
+    let items: Vec<String> = out.keys().filter(|name| library::standard_of(name).is_some()).cloned().collect();
+    let items = items.iter().filter_map(|name| out.remove_entry(name)).collect();
+    library::restore(&mut out, &items)?;
+    Ok((storage::join_stored(&out)?, names))
 }
 
 /// The note that the project was read again with `files` files of another program ([`redo`]).

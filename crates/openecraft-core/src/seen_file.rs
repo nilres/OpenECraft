@@ -8,6 +8,8 @@ use crate::error_kind::{coded, ErrorKind};
 use crate::fsys;
 use openecraft_i18n::{io_error, tr_fmt};
 use serde::{Deserialize, Serialize};
+use std::fs::File;
+use std::io::{Read, Seek};
 use std::path::{Path, PathBuf};
 use std::time::UNIX_EPOCH;
 
@@ -61,6 +63,18 @@ impl Written {
     }
 }
 
+/// How often the version of another program is kept that a newer one of it replaces before the save is through.
+const KEEPS: u32 = 10;
+
+/// The content of the file now, read from `open` where the save holds it (on Windows nobody else reads it then).
+fn look_at(path: &Path, open: Option<&mut File>) -> std::io::Result<Option<Vec<u8>>> {
+    let Some(file) = open else { return look(path) };
+    let mut now = Vec::new();
+    file.rewind()?;
+    file.read_to_end(&mut now)?;
+    Ok(Some(now))
+}
+
 /// The content of the file now; none: it is not there.
 fn look(path: &Path) -> std::io::Result<Option<Vec<u8>>> {
     match std::fs::read(path) {
@@ -92,6 +106,11 @@ pub type Judge<'a> = &'a dyn Fn(&[u8]) -> Result<(), String>;
 
 /// [`write`] that asks `overwrite` before it writes over what another program wrote.
 pub fn write_judged(path: &Path, content: &[u8], seen: Option<&SeenFile>, overwrite: Option<Judge>, before: impl FnOnce() -> Result<(), String>) -> Result<Written, String> {
+    write_keeping(path, content, seen, overwrite, before, fsys::keep_replaced)
+}
+
+/// [`write_judged`] with `keep` for [`fsys::keep_replaced`].
+fn write_keeping(path: &Path, content: &[u8], seen: Option<&SeenFile>, overwrite: Option<Judge>, before: impl FnOnce() -> Result<(), String>, mut keep: impl FnMut(&Path, &[u8]) -> std::io::Result<PathBuf>) -> Result<Written, String> {
     let cannot = |e: &std::io::Error| tr_fmt!("Cannot write {}: {}", path.display(), io_error(e));
     let seen = seen.filter(|seen| seen.is_for(path));
     let first = match look(path) {
@@ -108,31 +127,51 @@ pub fn write_judged(path: &Path, content: &[u8], seen: Option<&SeenFile>, overwr
     }
     before()?;
     drop(first);
-    let (mut kept, mut refused, mut gone) = (None, None, false);
-    let saved = fsys::save_file_if(path, content, |target| {
+    // The copy of what another program wrote, and what it holds.
+    let mut kept: Option<(PathBuf, Vec<u8>)> = None;
+    let (mut refused, mut gone) = (None, false);
+    // Asked before every try to put the content in place: another program may write the file between two of them.
+    let saved = fsys::save_file_if(path, content, |target, mut open| {
         if seen.is_none() {
             return Ok(());
         }
-        // Changed while the new content was written: the content tells, not its size and time.
-        let now = look(target)?;
-        gone = now.is_none();
-        if !others(&now) {
-            return Ok(());
+        for _ in 0..KEEPS {
+            // Changed while the new content was written: the content tells, not its size and time.
+            let now = look_at(target, open.as_deref_mut())?;
+            gone = now.is_none();
+            if !others(&now) {
+                // The other program took its version back itself; the copy of one it removed stays.
+                if let Some((copy, _)) = kept.take_if(|_| now.is_some()) {
+                    let _ = std::fs::remove_file(copy);
+                }
+                return Ok(());
+            }
+            let theirs = now.unwrap_or_default();
+            if kept.as_ref().is_some_and(|(_, held)| *held == theirs) {
+                return Ok(());
+            }
+            if let Err(why) = overwrite.map_or_else(|| Err(changed(target)), |judge| judge(&theirs)) {
+                refused = Some(why);
+                return Err(std::io::ErrorKind::Other.into());
+            }
+            let copy = keep(target, &theirs)?;
+            // The other program replaced the version kept before itself.
+            if let Some((older, _)) = kept.replace((copy, theirs)) {
+                let _ = std::fs::remove_file(older);
+            }
+            // Judging and keeping take a while: they hold for that version only.
         }
-        // Judging takes a while: it holds for the content judged.
-        let theirs = now.as_deref().unwrap_or_default();
-        let judged = overwrite.map_or_else(|| Err(changed(target)), |judge| judge(theirs));
-        if let Err(why) = judged.and_then(|()| if look(target).is_ok_and(|again| again == now) { Ok(()) } else { Err(changed(target)) }) {
-            refused = Some(why);
-            return Err(std::io::ErrorKind::Other.into());
-        }
-        kept = Some(fsys::keep_replaced(target, now.as_deref().unwrap_or_default())?);
-        Ok(())
+        refused = Some(changed(target));
+        Err(std::io::ErrorKind::Other.into())
     });
     if let Err(e) = saved {
+        // Nothing was written over: the file itself has that version, or a newer one. Written in part, the copy is needed.
+        if let Some((copy, _)) = kept.filter(|(_, held)| refused.is_some() || look(path).is_ok_and(|now| now.as_ref() == Some(held))) {
+            let _ = std::fs::remove_file(copy);
+        }
         return Err(refused.unwrap_or_else(|| cannot(&e)));
     }
-    Ok(Written { seen: SeenFile::of(path, content), kept, gone })
+    Ok(Written { seen: SeenFile::of(path, content), kept: kept.map(|(copy, _)| copy), gone })
 }
 
 #[cfg(test)]

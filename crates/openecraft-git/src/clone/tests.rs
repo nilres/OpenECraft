@@ -110,9 +110,17 @@ fn a_clone_that_ends_early_leaves_only_what_was_there() {
     for name in ["empty", "mine"] {
         assert!(clone(&address, &place, name, &|| false).unwrap_err().contains("is there already"));
     }
-    // Cancelled once git has begun.
+    // Cancelled once git has begun. Asked right after git started, it waits for that: asked again and again, it could
+    // come after the end of so small a clone.
     let begun = place.join("copy/.git");
-    assert_eq!(clone(&address, &place, "copy", &|| begun.exists()).unwrap_err(), cancelled_text());
+    let once_begun = || {
+        let start = std::time::Instant::now();
+        while !begun.exists() && start.elapsed() < Duration::from_secs(30) {
+            std::thread::sleep(Duration::from_millis(1));
+        }
+        true
+    };
+    assert_eq!(clone(&address, &place, "copy", &once_begun).unwrap_err(), cancelled_text());
     // No repository, and one whose files cannot all be written.
     let failed = clone(&Address::of_folder(&repo.0.join("nothing")), &place, "copy", &|| false).unwrap_err();
     assert!(failed.starts_with("git clone failed: "), "{failed}");

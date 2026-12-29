@@ -1192,3 +1192,15 @@ fn a_part_is_saved_in_the_project() {
     assert_eq!(own, ["Second"]);
     assert!(run(&mut s, "save_project_part", json!({ "part": { "number": " " } })).is_err());
 }
+
+#[test]
+fn a_part_of_the_project_is_deleted_only_when_nothing_uses_it() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, mut prj) = setup();
+    prj.parts.push(openecraft_core::parts::Part { number: "OWN.1".into(), ..Default::default() });
+    let after = step(&p, &prj, "delete_project_part", json!({ "part": "OWN.1" }), true, &[]);
+    assert_eq!(after.parts.len(), prj.parts.len() - 1);
+    let used = prj.devices.iter().find_map(|(_, d)| d.parts.first()).unwrap().number.clone();
+    assert!(refused(&p, &prj, "delete_project_part", json!({ "part": used })).contains("still used"));
+    assert!(refused(&p, &prj, "delete_project_part", json!({ "part": "own.1" })).contains("not in the project"));
+}

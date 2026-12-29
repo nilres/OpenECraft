@@ -692,6 +692,7 @@ Field segment {} is filled to {} % (allowed {} %)	布线段 {} 的填充率为 {
 Field segment {} refers to the missing node {}	布线段 {} 引用了不存在的节点 {}
 Fieldbus	现场总线
 File name written into the file header	写入文件头的文件名
+Files of a confirmed save were changed by another program before they took their place: its version is kept, the one of the save is not in the files: {}	已确认保存的文件在就位之前被其他程序更改：保留其版本，保存的版本不在文件中：{}
 Fill level (%)	填充率 (%)
 Filled area	填充区域
 Filter fan with outlet filter	带出风过滤器的过滤风扇
@@ -1071,7 +1072,10 @@ MTTFd	MTTFd
 Machine (example identifiers)	机器（示例标识符）
 Machine frame	机器框架
 Machine number	机器编号
+Macro {} comes from standard {}, further down the list than {}	宏 {} 来自标准 {}，在列表中位于 {} 之后
 Macro {} has no variant {}	宏 {} 没有变体 {}
+Macro {}: the project no longer has the macro this box was placed from. Update the box first	宏 {}：项目中已没有放置此宏框时所用的宏。请先更新该宏框
+Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
 Magnetic sensor	磁性传感器
 Magnetic trip current	电磁脱扣电流
 Main bonding	主等电位联结
@@ -1364,7 +1368,6 @@ Only revisions that are not released can be submitted	只能提交尚未发布�
 Only symbols of the symbol library can be scaled	只能缩放符号库中的符号
 Only {}	仅 {}
 Only {} of {} items were sent: {} cannot be written ({})	仅发送了 {} 个条目，共 {} 个：无法写入 {} ({})
-Open	待完成
 Open area	开放区域
 Open connection point {} ({})	开放的连接点 {}（{}）
 OpenDocument file	OpenDocument 文件
@@ -1829,6 +1832,7 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	用于 DIALux 和 Relux 的房间和灯具 (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	用于 DIALux 和 Relux 的房间和灯具 (STF)
 Rooms without a level	没有楼层的房间
+Rotation	旋转
 Round punch	圆形冲头
 Route {}	布线 {}
 Route {} has no control point {}	布线 {} 没有控制点 {}
@@ -1844,9 +1848,9 @@ Rule checks	规则检查
 Rule set verification	规则集验证
 Rule sets	规则集
 Rule {}: no macro {}	规则 {}：没有宏 {}
+Rule {}: the macro {} does not hold a whole page	规则 {}：宏 {} 不包含整页
 Rule {}: {}	规则 {}：{}
 Rule {}: {} has no variant {}	规则 {}：{} 没有变体 {}
-Rule {}: {} is no page macro	规则 {}：{} 不是页宏
 Run-up time	启动时间
 SELV, PELV, Electrical separation or none	SELV、PELV、电气隔离或无
 SVG image (one page)	SVG 图像（一页）
@@ -1957,6 +1961,7 @@ Signal name	信号名称
 Signed by	签名人
 Signed on	签名日期
 Silencer	消声器
+Simulation {}, step {}: stopped within {}, the circuit and the program of the PLC have too much to compute; the steps after it are not played	仿真 {}，步骤 {}：停在 {}，电路和 PLC 程序的计算量过大；其后的步骤不再执行
 Simulation {}, step {}: the current of {} is {} A, expected less than {} A	仿真 {}，步骤 {}：{} 的电流为 {} A，预期小于 {} A
 Simulation {}, step {}: the current of {} is {} A, expected more than {} A	仿真 {}，步骤 {}：{} 的电流为 {} A，预期大于 {} A
 Simulation {}, step {}: the power of {} is {} W, expected less than {} W	仿真 {}，步骤 {}：{} 的功率为 {} W，预期小于 {} W
@@ -1967,6 +1972,7 @@ Simulation {}, step {}: {} cannot be operated by hand	仿真 {}，步骤 {}：{}
 Simulation {}, step {}: {} does not turn forward	仿真 {}，步骤 {}：{} 未正转
 Simulation {}, step {}: {} does not turn in reverse	仿真 {}，步骤 {}：{} 未反转
 Simulation {}, step {}: {} does not work, expected to work	仿真 {}，步骤 {}：{} 未工作，预期应工作
+Simulation {}, step {}: {} goes beyond the {} s a scenario may take; the steps from here on are not played	仿真 {}，步骤 {}：{} 超过了一个场景允许的 {} s；从此处起的步骤不再执行
 Simulation {}, step {}: {} is not a device of the circuit	仿真 {}，步骤 {}：{} 不是电路中的设备
 Simulation {}, step {}: {} is off, expected on	仿真 {}，步骤 {}：{} 为关，预期为开
 Simulation {}, step {}: {} is on, expected off	仿真 {}，步骤 {}：{} 为开，预期为关
@@ -2230,6 +2236,8 @@ The lock {} was left by a program that stopped and was taken over	锁 {} 由已�
 The loop does not end within a cycle	循环未在一个周期内结束
 The luminaire can hang 0 to {} mm below the ceiling	灯具可悬吊在天花板下方 0 到 {} mm
 The macro box has no items left	宏边框中已没有元素
+The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	部件的宏 {} 与标准 {} 中的另一个宏同名：更新宏框会替换其图形
 The maintenance factor is above 0 and at most 1	维护系数大于 0 且至多为 1
 The matching key {} cannot be computed for {}: {}	匹配键 {} 无法为 {} 计算：{}
 The median illuminance outside is 0 or above	室外照度中位数为 0 或更大
@@ -2239,6 +2247,7 @@ The middle of the item would not be on its support	元件的中心将不在其�
 The middle of the task area has to lie in the floor plan of {}	任务区的中心必须位于 {} 的平面图内
 The missing history of {} library items was added to the master library	已将 {} 个库条目缺少的历史添加到主库
 The next free id is already in use	下一个空闲 ID 已被占用
+The number of the simulation step is too large: {}	仿真步骤中的数值过大：{}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	类型 {} 的编号方案来自标准 {}，在列表中位于 {} 之后
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	类型 {} 的编号方案来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
@@ -2298,6 +2307,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	比例必须大于 0
 The scheme needs a name	方案需要名称
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
+The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期
 The slanted walls of {} rooms: they got corners at right angles	{} 个房间的斜墙：已改为直角
 The subproject needs a name	子项目需要名称
 The symbol has no connection points.	该符号没有连接点。
@@ -2536,6 +2546,7 @@ Wiring machine job list (CSV)	导线加工机作业清单 (CSV)
 Wiring marks	接线标记
 Wiring problem {} – {}: {}	接线问题 {} – {}：{}
 With the reference drawings themselves (with reference)	包括参考图纸本身（含引用）
+With the step {} the simulated time is longer than the {} s one call or scenario may take	加上步骤 {}，仿真时间超过了一次调用或一个场景允许的 {} s
 Within a suite, free-standing	柜列中间，落地式
 Within a suite, wall mounted	柜列中间，壁挂式
 Within a suite, wall mounted, roof covered	柜列中间，壁挂式，顶部遮盖
@@ -2732,6 +2743,7 @@ yellow	黄色
 {} is no ID: an ID is a whole number of a client and a counter	{} 不是 ID：ID 是由客户端和计数器组成的整数
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面
 {} is no luminaire for the ceiling	{} 不是天花板灯具
+{} is no structure: enter it as =A1+CAB1	{} 不是结构：请按 =A1+CAB1 的形式输入
 {} is no valid name: letters, digits and _, not starting with a digit	{} 不是有效名称：只能使用字母、数字和 _，且不能以数字开头
 {} is not a busbar machine	{} 不是母线加工机
 {} is not a column of the report	{} 不是报表的列
@@ -2775,7 +2787,6 @@ yellow	黄色
 {} placed properties converted to property keys	已将 {} 个放置的属性转换为属性键
 {} planned devices are not in the schematic yet	{} 个已规划设备尚未在原理图中
 {} poles	{} 极
-{} protective devices of the mains have no breaking capacity data	{} 个电网保护设备没有分断能力数据
 {} regions were left out: a region cannot belong to a model option	已省略 {} 个区域：区域不能属于模型选项
 {} report references converted to report names	已将 {} 个报表引用转换为报表名称
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} 条库项目修订记录无法写入项目文件夹的历史，已放弃
@@ -2795,6 +2806,7 @@ yellow	黄色
 {} unused device data records removed	已删除 {} 条未使用的设备数据记录
 {} was changed by another program since it was read: open it again and repeat the changes	{} 在读取后已被其他程序更改：请重新打开并重复更改
 {} was not sent: the master library has another state of it now	未发送 {}：主库中现在是它的另一个状态
+{} wires	{} 条导线
 {} wiring marks belong to wires that no longer exist	{} 个接线标记属于已不存在的导线
 {} without device tag on page {}	页 {1} 上没有设备标识符的 {0}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} 无法经过其控制点 {} 布线：没有与一切保持半个厚度间距并以 {} mm 半径弯曲的路径。将不经过其控制点布线；请移动控制点。
@@ -2895,6 +2907,7 @@ yellow	黄色
 {}: not placed in the panel layout	{}：未在安装板布局中放置
 {}: only a single-line or overview symbol can be a further placement	{}: 只有单线符号或概览符号可以作为附加放置
 {}: only terminals on schematic pages have levels ({})	{}：只有原理图页上的端子才有层（{}）
+{}: open the project and save it before the folder is reorganised	{}：重新组织文件夹之前，请打开项目并保存
 {}: operations per year needed for the B10d of {}	{}：计算 {} 的 B10d 需要每年操作次数
 {}: part {} is not in the project parts	{}：部件 {} 不在项目部件中
 {}: part {} is not in the project parts (Parts management › synchronize)	{}：部件 {} 不在项目部件中（部件管理 › 同步）

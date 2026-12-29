@@ -569,8 +569,8 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "clamp_wires" => check_clamp_wires(prj, &an.connections),
         "single_line" => openecraft_core::singleline::problems(prj, &an.index, &an.netlist).into_iter().map(|(severity, message, target)| Issue::plain(severity, message, target)).collect(),
         "twin_ferrules" => check_twin_ferrules(prj, &an.ends),
-        "open_wire_ends" => check_open_wire_ends(prj),
-        "orphan_definition_point" => openecraft_core::conndef::orphans(prj),
+        "open_wire_ends" => check_open_wire_ends(prj, &an.open),
+        "orphan_definition_point" => check_orphan_points(prj),
         "cable_cores" => check_cable_cores(prj, &an.open, &an.connections),
         "core_count_mismatch" => check_core_count(prj),
         "conflicting_definition_points" => [openecraft_core::conndef::conflicts(prj, &an.open), openecraft_core::conndef::drawn_plans(prj, &an.connections)].concat(),
@@ -1451,7 +1451,7 @@ fn an_accepted_open_wire_end_stays_accepted_when_the_other_end_is_connected() {
     let pi = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && !p.wires.is_empty()).unwrap();
     let id = prj.new_id();
     prj.pages[pi].wires.push(Wire { id, a: openecraft_core::geom::p(300.0, 200.0), b: openecraft_core::geom::p(320.0, 200.0), ..Default::default() });
-    let ends = |prj: &Project| check_open_wire_ends(prj).into_iter().filter(|i| i.target == Some((pi, id))).collect::<Vec<_>>();
+    let ends = |prj: &Project| check_open_wire_ends(prj, &openecraft_core::netlist::Netlist::build(prj, false)).into_iter().filter(|i| i.target == Some((pi, id))).collect::<Vec<_>>();
     let found = ends(&prj);
     assert_eq!(found.len(), 2, "both ends of a lone wire");
     assert_ne!(found[0].finding_key(), found[1].finding_key());
@@ -1806,6 +1806,20 @@ fn the_standards_name_a_symbol_once_for_all_values_it_is_placed_with() {
     }
     let symbols: Vec<String> = used_library_keys(&prj).into_iter().filter(|(kind, _)| *kind == "symbol").map(|(_, key)| key).collect();
     assert_eq!(symbols, ["inst_socket_outlet"]);
+}
+
+#[test]
+fn the_standards_name_a_macro_of_a_box_from_further_down_the_list() {
+    use openecraft_core::model::{macro_box::MacroBox, macros::Macro};
+    let mut prj = Project::default();
+    for (standard, name) in [("acme", "Lamp"), ("iec", "Motor"), ("iec", "Pump")] {
+        prj.standards.order.push(standard.into());
+        prj.standards.libraries.entry(standard.into()).or_default().component_class.push(Macro { name: name.into(), ..Default::default() }.into());
+    }
+    prj.standards.order.dedup();
+    prj.pages[0].macro_boxes = ["Lamp", "Motor", "Unknown"].map(|name| MacroBox { name: name.into(), ..Default::default() }).into();
+    let told: Vec<String> = check_standards(&prj, &used_library_keys(&prj)).iter().map(|i| i.message()).collect();
+    assert_eq!(told, ["Macro Motor comes from standard iec, further down the list than acme"]);
 }
 
 /// Plan 2.29, PR 3b: a wire of a cable takes the core of the row that carries its connection.

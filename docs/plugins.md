@@ -1071,6 +1071,8 @@ PLC points and drives (F10.1): `set_plc_point` sets the function definition grou
 
 PLC channels (F10.2): `set_plc_point` also sets the channel designation of a point (`channel`, the property `plc.channel_designation`), its signal type (`signal_type`: `DI`, `DO`, `AI`, `AO`, `F-DI`, `F-DO`, or two of them such as `DI/DO` for a multi-function point, `plc.signal_type`), its signal range (`signal_range`, `plc.signal_range`) and its data type (`data_type`, `plc.data_type`). A point without its own value shows that of the point its card keeps with its designation, then that of the function template of the card's part it fills: a template has the optional fields `channel`, `signal_type`, `signal_range` and `data_type`. `get_plc_points` gives `signal_type`, `signal_range` and `placed`; a point of two functions has the kind of both (`DI/DO`), and its direction and address stay those of its symbol. `set_plc_card_point` keeps a point on a card without a placed symbol (`card`, `designation` unique on the card, channel data, `address`, `symbolic`, `comment`; `remove`): `get_plc_points` lists it with `placed: false` and the unplaced functions offer it until a point of the card with its designation is placed. The open PLC functions of the part of a card without a device description are offered there too, with their channel and signal range.
 
+Safety channels, supply points and tag adoption (F10.2): the fail-safe points of a card (signal type `F-DI` or `F-DO`, or the property `plc.fail_safe`) that share a channel designation are a safety channel pair, of which one is the active point (`set_plc_point` `active`, the property `plc.active_channel`); `get_plc_points` gives `fail_safe` and `active`. `terminal_strips_and_plc` reports a pair without an active point or with several; the points of a pair share their symbolic address, which another point or pair may not use. A supply point (`power_supply`) without a channel designation of its own lists the channel of the nearest I/O point of its card above it on its page. A single PLC point that is placed takes the card of the device box it sits in, then that of the PLC symbol in the search direction of the page (`page.search_direction`, `project.search_direction`), then the card placed last.
+
 Address areas (`areas` of a module in `get_plc_hardware`, as `I0:16`: inputs or outputs, start byte, size in bits) are derived from the start bytes and the description of a card. `set_plc_card` takes `areas` to store them, which sets the start bytes too; a new start byte moves stored areas with it, and an empty text goes back to the derived ones. `plc_hardware` reports two cards of one address space whose areas share a bit. `terminal_strips_and_plc` reports a symbolic address used by more than one point of an address space, without regard to case.
 
 A drive, valve terminal or converter on a bus that is no station has bus ports of its own (`bus_ports` in `get_plc_hardware`: device, port, kind, network, address). `set_bus_port` creates or changes one, `remove_bus_port` removes it with its connections. `connect_ports` and `disconnect_port` take a port as `station:port` or `device:port`; a port without bus system joins the one of its connection. `plc_hardware` checks these devices like stations: an address used twice, a device that is not connected, a port of another kind of bus. AutomationML files contain stations only.
@@ -1136,7 +1138,8 @@ again for one `tag` or every device and lists `changed` (`tag`, `old`, `part`) a
 `set_part_macro` gives a part of the project the macros of its maker (`native_macro` of the part data): `macro` is a
 window macro as JSON, `panel_macro` the name of a 3D macro of the project with an item of the part; without either
 the part has none. `place_part` without `variant` and `tag` then draws the window macro, and the answer has its `ids`,
-`macro_box` and the `tag` of the device. `place_cabinet_device` and `place_accessory` bring the other items of the 3D
+`macro_box` and the `tag` of the device, and a `note` when a standard of the project has another macro of its name:
+`update_macro` would draw that one in its place. `place_cabinet_device` and `place_accessory` bring the other items of the 3D
 macro, in one group with the item placed, and list them in `macro_items`; a device that is placed again only
 moves, on the same face with what is mounted on it.
 
@@ -1266,11 +1269,18 @@ unknown placeholders stay literal. Invalid non-string values fail before any edi
 Omitting the parameter preserves existing unresolved template text. This option is
 available through the shared registry in every frontend.
 
+`macro` may be left out: `insert_macro` and `update_macro` then take the macro `name` the
+project has, that of the first of its standards that holds one, else the copy General
+keeps (kind `component_class`). A macro of that name in a standard in front of General, or
+one pinned, also comes before the one given in `macro`; the answers of both name
+the `standard` the macro came from, `null` for the one given (`update_macro` also gives `null`
+for the copy of a project without a standard or pin for it).
+
 `macro` may also be a macro library (the editor's JSON export): `name` picks the
 macro, which may be left out when the library holds only one, and `variant` one of its
-variants (default the first). A window macro is pasted at `x` / `y` and recorded as a
-macro box (the answer's `macro_box`), as when placing it in the editor; a page macro is
-inserted as a new page after `page` (the answer's `page`). `make_macro` returns the
+variants (default the first). It is pasted at `x` / `y` and recorded as a
+macro box (the answer's `macro_box`), as when placing it in the editor; a macro of a
+whole page is inserted as a new page after `page` (the answer's `page`). `make_macro` returns the
 macro of items of a page (`ids`) or of the whole page with the symbol definitions,
 devices, cables and parts it uses, without changing the project.
 
@@ -1285,6 +1295,15 @@ macro's own items; a mounting layout or a segment refuses it. The answer's
 `representation` names the type placed. `set_macro_representation` returns the macro
 with a type added from items of a page (`ids`), panel items of a mounting layout or the
 planned devices of a `segment`, without changing the project.
+
+In a macro project (project property `project.macro_project` set to `true`),
+`define_macro_box` makes items of a drawing page (`ids`) a macro box with `name`,
+`variant` and `representation` (`multi_line` or `single_line`, default that of the page),
+and `generate_macros` returns the macros of the project without changing it: every box a
+window macro, every page with `page.macro_name` a page macro, boxes of one name its
+variants and representation types (`macros`, `files`, `library`). The order and the
+content are the same for the same project. The command line tool `generate_macro_files`
+writes the files into `folder`.
 
 A macro with parameters takes them in `values` too, as strings, numbers or booleans, and
 `preset` names one of its value sets. Values that no combination of the macro has fail
@@ -1301,6 +1320,23 @@ one step; null takes a value back, those not named stay. It returns the ids `add
 `id` or `device`, `property` and the former `value`) and `left` (wires and graphics changed by
 hand that stay as they are; terminals, plug pins and PLC points that keep their number or
 address where the macro has another one now). `set_symbol_inputs` refuses an input that a macro gives.
+
+`define_macro` also takes `components`, the macros a macro contains, in an `items` array
+with `key`, `macro`, `count`, `enable`, `values` and `structure`; `macro` then has to be the
+library with their macros, unless the project keeps them. `show_component_tree` resolves
+them for the given `values` and returns `components`, a list from the top with `path`,
+`macro`, `values`, `structure`, `page`, `state` (`on`, `off` or `error`), `error` and `pin`. It
+changes nothing.
+
+`create_config_instance` (`name`, `macro`: the name of a macro, `library`: the macro library that
+has it and those it contains, optional when the project keeps them, `values`, `structure`,
+`section`) makes a configuration. `set_config_values` (`instance`: name or id, `values`,
+`structure`, `section`) changes it; null takes a value back, those not named stay.
+`pin_component` (`instance`, `path`, `pin`: `on`, `off`, `detached` or `none`) decides for one
+component. These commands and `list_config_instances` answer with `id`, `name`, `macro`,
+`values`, `structure`, `section`, `pins`, `components` (how many are on) and `errors` (`path` and
+`error`); `show_component_tree` with `instance` in place of the macro gives the whole tree.
+`delete_config_instance` deletes the configuration. Each is one step.
 
 The `parallel_cable_cores` host feature confirms that physical connection consumers
 retain distinct authored parallel core routes. Importers must check the running
@@ -1616,7 +1652,7 @@ Plug definitions (roadmap F08.15): a row of `project.plugs` may have `definition
 
 ### Ordered standards
 
-Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (an object by the name of the report), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme`, `export_profile`, `numbering_scheme`, `property_scheme`, `check_scheme`, `revision_style`, `revision_index_scheme`, `comparison_scheme` and `symbol`). A plot frame, 3D macro, page template, title block, report form (key: the name of the report), report scheme (key: `<report>/<name>`), report definition, global replacement table (`table`), labeling scheme, import scheme, export profile, numbering scheme (key: the kind it numbers), comparison scheme or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards held items was written in file format 9, one without in format 8; since format 2026.12.27 every project is written in the newest format. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
+Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (an object by the name of the report), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme`, `export_profile`, `numbering_scheme`, `property_scheme`, `check_scheme`, `revision_style`, `revision_index_scheme`, `comparison_scheme`, `symbol` and `component_class` (window and page macros)). A plot frame, 3D macro, page template, title block, report form (key: the name of the report), report scheme (key: `<report>/<name>`), report definition, global replacement table (`table`), labeling scheme, import scheme, export profile, numbering scheme (key: the kind it numbers), comparison scheme, window or page macro or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards held items was written in file format 9, one without in format 8; since format 2026.12.27 every project is written in the newest format. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
 
 Property arrangements, check schemes, revision styles and the numbering schemes of the revision index are referred to by the library ID of an item: `scheme` of a symbol, `scheme_id` of `check_settings`, `style` and `index_scheme` of `revision_marking`. Such a reference stands for the key of the item that has the ID, in General or in any other standard, and the key is looked up in the list, so a change of the list changes the item and leaves the reference as it is. An item renamed by a sync keeps its ID, so the reference follows it. When a change takes the item away and another standard has one of its name, the reference gets the ID of that one; when symbols of a released page would have to change for it, the change is refused, naming the page. When an item file is deleted by hand, nothing can refuse it: the check `standards` then warns of the choice whose item no standard has any more. When an arrangement comes from another standard after `set_standards`, `pin_library_item`, `copy_library_item`, `remove_library_item` or `sync_library`, its symbols are placed by it again on the pages that can change. A change after which no standard would have an arrangement symbols use, or the check scheme, the revision style or the numbering scheme of the revision index chosen, is refused. While a standard shadows them, the commands that change these items refuse it, also `set_check`, `set_message_level`, `set_message_type` and `import_check_scheme`, which change the check scheme in use. `list_property_schemes` and `list_check_schemes` give `standard`.
 

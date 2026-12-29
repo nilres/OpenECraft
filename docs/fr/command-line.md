@@ -383,7 +383,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   révision ou un point de contrôle (`--revision B1`, sinon la dernière révision diffusée) ou une
   copie antérieure du projet (`--other @file`) possède et que le projet n'a plus : chacun avec
   son ID, son nom et sa page, et avec l'heure (UTC), l'auteur, le client, la session,
-  l'interface et la commande de sa suppression d'après `history/`. Ces valeurs sont `null`
+  l'interface et la commande de sa suppression d'après `history/`. `incomplete` vaut `true` quand une partie de
+  l'historique est endommagée ou illisible : une suppression ultérieure peut alors manquer, et celles qui sont nommées sont incertaines. L'heure, l'auteur et les autres indications sont `null`
   quand l'historique ne les nomme pas : la ligne a été nettoyée, l'objet a disparu sans
   suppression propre, par exemple quand une option de modèle est désactivée, ou une étape
   ultérieure a remplacé le projet ou tous les objets du type. Elles sont aussi `null` pour un
@@ -399,7 +400,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   n'utilise, entrées du dictionnaire de textes disparus, dispositions des propriétés que
   rien n'utilise et valeurs de propriétés qu'aucune définition n'explique (y compris celles d'une version plus récente et de propriétés supprimées) ; `--dry_run
   false` les supprime en une seule étape d'annulation, et `--parts`, `--structure`,
-  `--translations`, `--schemes` et `--unknown false` laissent une catégorie de côté. Ce que
+  `--translations`, `--schemes` et `--unknown false` laissent une catégorie de côté. `--planning true` prend aussi les
+  données de planification achevées : les appareils planifiés affinés en un appareil qui a leurs valeurs, et les conteneurs et
+  segments qui ne contiennent rien d'autre ; les appareils restent, la puissance et la tension planifiées disparaissent aussi.
+  `--within =A1+CAB1` (ou `=A*`) limite la commande à ce qui se trouve dans cette structure : identifiants, données de
+  planification et valeurs de propriétés des pages, symboles, appareils et câbles. Les articles, traductions, dispositions des
+  propriétés et codes de page n'ont pas de place dans la structure et restent alors. Ce que
   montrent les pages d'une révision reste et est listé (`kept_for_revisions`).
   `remove_resolved_state` supprime les messages de contrôle acceptés auxquels plus aucun
   résultat des contrôles intégrés ne correspond (ceux des contrôles désactivés ou des
@@ -422,7 +428,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `reorganize_project` garde une copie du dossier de projet à côté
   (`<folder>.reorganized-<date>.bak`), réécrit chaque fichier dans l'organisation et le
   format actuels, supprime les fichiers des pages et enregistrements que le projet n'a plus
-  et exécute la vérification des données de `check_project_data`. Dans l'éditeur : Données
+  et exécute la vérification des données de `check_project_data`. Elle refuse un dossier dont le journal des opérations
+  contient encore des modifications : ouvrez d'abord le projet et enregistrez-le. Dans l'éditeur : Données
   de projet › Maintenance du projet.
 - Un **projet fractionné** conserve le projet sous forme de nombreux petits fichiers pour la
   gestion de versions (git) : l'index `<name>.oecp` avec, à côté de lui, un dossier `pages`
@@ -433,7 +440,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `data/cables/0.16-31.json`, qui contiennent peu de câbles tant que chaque type prend ses ID d'un seul compteur, et celui de plus de 64 Ko dans un fichier à lui ; un article dans le dossier de son préfixe de fabricant, nommé d'après sa référence, `data/parts/SIE/3RT2015-1BB41.json` : le fichier contient la référence exacte, le nom est en ASCII : tout caractère autre que les lettres, les chiffres et quelques signes est écrit, octet par octet, `%` suivi de deux chiffres hexadécimaux, et une référence avec des minuscules reçoit un court hachage dans son nom, de sorte que deux références qui ne diffèrent que par la casse ont deux fichiers) et `files` (les documents et images
   intégrés comme fichiers ordinaires). Il contient le même projet que le fichier
   `.oec` : `convert_project --path plant.oec --format oecp` écrit
-  `plant/plant.oecp`, `--format oec` ou `--format oecz` reconvertissent, et `--project
+  `plant/plant.oecp` (un projet ou un fichier qui s'y trouve déjà n'est écrasé que si `--output` le nomme), `--format oec` ou `--format oecz` reconvertissent, et `--project
   plant/plant.oecp` y travaille comme sur un fichier de projet – une modification ne réécrit
   que les fichiers qu'elle concerne. Chaque fichier est du JSON avec une propriété par
   ligne (un point reste sur une ligne) et ne dépend que du contenu du projet, de sorte qu'enregistrer un projet inchangé ne modifie rien. Le premier
@@ -668,9 +675,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `replay_conflicts` les liste par objet et propriété avec les deux valeurs, et
   `take_replayed --take 0,2` reprend les valeurs du journal de ceux nommés en une étape (sans
   `--take`, tous gardent la valeur des fichiers) ; l'éditeur demande la même chose dans
-  *Fichier › Informations sur le projet › Conflits du journal des transactions*. Les conflits n'attendent
-  que tant que le projet est ouvert : une fois les fichiers écrits (l'éditeur les écrit peu après
-  l'ouverture), les valeurs des fichiers restent. Un second éditeur qui ouvre le dossier rejoint le
+  *Fichier › Informations sur le projet › Conflits du journal des transactions*. Les conflits attendent
+  dans `journal/undecided.json` du dossier jusqu'à ce qu'ils soient tranchés, même après un plantage.
+  Une modification refaite sur des fichiers qu'un autre programme a modifiés est jugée d'après leur
+  état du moment : une étape qui modifierait une page libérée entre-temps, ou un élément protégé
+  entre-temps, est omise en entier. L'étape d'une personne attend parmi les conflits avec la raison ;
+  elle peut être reprise une fois la révision suivante commencée, et attend encore quand d'autres sont
+  reprises. L'étape d'un agent ou d'un autre programme est refusée et nommée dans un avertissement.
+  Un second éditeur qui ouvre le dossier rejoint le
   premier de la même façon et affiche ses modifications ; quand le premier se ferme, le
   second reprend le dossier et son journal.
   `fold_journal` sert au hook pre-commit de git : il demande à l'éditeur d'écrire son

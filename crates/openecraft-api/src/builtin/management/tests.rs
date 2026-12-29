@@ -46,6 +46,37 @@ fn compress_project_lists_first_and_is_one_undo_step() {
 }
 
 #[test]
+fn compress_project_takes_a_structure_and_completed_planning_data() {
+    use crate::builtin::step_testing::{attempt, setup, step};
+    use openecraft_core::preplanning as pp;
+    let (p, mut prj) = setup();
+    prj.structures.define(openecraft_core::structure::Aspect::Function, "Z9.OLD", "");
+    prj.structures.define(openecraft_core::structure::Aspect::Function, "Z8", "");
+    prj.parts.push(openecraft_core::model::Part { number: "OLD-1".into(), ..Default::default() });
+    let tag = prj.devices.keys().next().unwrap().clone();
+    let segment = pp::add_segment(&mut prj, 0, "Plant");
+    let planned = |tag: &str| openecraft_core::preplanning::PlannedDevice { tag: tag.into(), ..Default::default() };
+    let s = pp::segment_mut(&mut prj, segment).unwrap();
+    s.function = "Z9".into();
+    s.devices = vec![planned("-M1"), planned("-M2")];
+    assert!(pp::refine(&mut prj, segment, 0, &tag, ""));
+    // As a loaded project has them: the rows and ids of the structure levels (`=Z9` above `=Z9.OLD`), which every command run syncs.
+    prj.sync_device_ids();
+    let (out, after, steps) = attempt(&p, &prj, "compress_project", json!({ "within": "=Z9", "planning": true }));
+    let out = out.unwrap();
+    assert!(after == prj, "the dry run changes nothing");
+    assert_eq!(steps, 0, "the dry run makes no step");
+    assert_eq!((out["within"].clone(), out["removed"]["structure"].clone(), out["removed"]["parts"].clone()), (json!("=Z9"), json!(["=Z9.OLD"]), json!([])));
+    assert_eq!(out["removed"]["planning"], json!(["Plant: =Z9-M1"]));
+    let done = step(&p, &prj, "compress_project", json!({ "within": "=Z9", "planning": true, "dry_run": false }), true, &[]);
+    assert_eq!(pp::segment(&done, segment).unwrap().devices.iter().map(|d| d.tag.as_str()).collect::<Vec<_>>(), ["-M2"]);
+    assert!(done.devices == prj.devices && done.pages == prj.pages && done.parts == prj.parts);
+    // A filter that is no structure changes nothing instead of everything.
+    let (refused, _, steps) = attempt(&p, &prj, "compress_project", json!({ "within": "Z9", "dry_run": false }));
+    assert!(refused.is_err() && steps == 0);
+}
+
+#[test]
 fn remove_unused_library_items_lists_first_and_is_one_undo_step() {
     use crate::builtin::step_testing::{attempt, setup, step};
     let (p, mut prj) = setup();

@@ -528,7 +528,12 @@ pub fn split_in(prj: &Project, present: Present) -> Result<Files, String> {
 /// The files of the fields `only` of the project and of the index, without the pages and the
 /// other records: what [`split`] writes for them (`storage::library::items`).
 pub fn split_only(prj: &Project, only: &[&str]) -> Result<Files, String> {
-    crate::model::split_form(|| split_files(prj, None, &nothing_present, Some(only), None)).map(|(files, _)| files)
+    split_only_in(prj, only, &nothing_present)
+}
+
+/// [`split_only`] for the store whose files `present` names.
+pub(crate) fn split_only_in(prj: &Project, only: &[&str], present: Present) -> Result<Files, String> {
+    crate::model::split_form(|| split_files(prj, None, present, Some(only), None)).map(|(files, _)| files)
 }
 
 /// The project cannot be written as files (nothing is written then: an empty set
@@ -1186,6 +1191,15 @@ impl<'a> Serializer for Capture<'a> {
 
 /// The project of the files written by [`split`].
 pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
+    join_as(files, archive::convert)
+}
+
+/// [`join`] of a part of the files of a project: nothing is derived from what they lack ([`Project::normalize`]).
+pub(crate) fn join_stored(files: &Files) -> Result<Project, String> {
+    join_as(files, Project::read_json)
+}
+
+fn join_as<T>(files: &Files, read: impl FnOnce(&str) -> Result<T, String>) -> Result<T, String> {
     let (text, embedded) = crate::phases::time("join", || join_text(files))?;
     let missing = Rc::new(RefCell::new(None::<String>));
     let (content, noted) = (embedded.clone(), missing.clone());
@@ -1197,11 +1211,11 @@ pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
         }
         data
     };
-    let (prj, conv) = crate::phases::time("convert", || with_reader(Box::new(reader), || archive::convert(&text)))?;
+    let read = crate::phases::time("convert", || with_reader(Box::new(reader), || read(&text)))?;
     let missing = missing.borrow_mut().take();
     match missing {
         Some(path) => Err(missing_file(&path)),
-        None => Ok((prj, conv)),
+        None => Ok(read),
     }
 }
 
@@ -1439,7 +1453,7 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
     }
     fields!(
         baselines, cables, clients, configuration, devices, electrical, field, foreign_keys, forms, harnesses, import_sources, languages, layout, mounting_marks, page_templates, parts, pct_loops, plc, plc_cards, plugs,
-        preplanning, property_db, record_kinds, records, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
+        preplanning, property_db, property_rows, record_kinds, records, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
     );
     // The pages in the order of the side the index is from; each page from the side
     // its file is from. A page whose file they removed is gone.
@@ -2249,6 +2263,17 @@ pub(crate) fn refuse_link(fs: &dyn FileSystem, dir: &Path, path: &Path) -> Resul
         return Ok(());
     }
     Err(link_refused(fs, path))
+}
+
+/// [`fsys::leads_out`], also for the link `path` to a file or folder that is not there yet, which a write would make.
+pub(crate) fn ends_outside(fs: &dyn FileSystem, dir: &Path, path: &Path) -> bool {
+    if fs.exists(path) {
+        return fsys::leads_out(fs, dir, path);
+    }
+    let target = fsys::written_path(fs, path);
+    let there = target.ancestors().skip(1).find_map(|folder| fs.canonicalize(folder).ok());
+    let root = fs.canonicalize(dir).ok();
+    !matches!((there, root), (Some(there), Some(root)) if there.starts_with(&root))
 }
 
 /// Why the link `path` out of the project folder is refused ([`refuse_link`]).

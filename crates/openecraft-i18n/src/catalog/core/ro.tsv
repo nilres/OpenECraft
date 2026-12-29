@@ -94,6 +94,7 @@ Accuracy	Precizie
 Accuracy class	Clasă de precizie
 Activate option {} first: it hides content of these pages	Activați mai întâi opțiunea {}: aceasta ascunde conținut al acestor pagini
 Activate option {} in the target project first	Activați mai întâi opțiunea {} în proiectul țintă
+Active channel of a safety pair	Canal activ al unei perechi de siguranță
 Active representation types	Tipuri de reprezentare active
 Actuated by	Acționat de
 Actuation	Acționare
@@ -728,6 +729,7 @@ Field segment {} is filled to {} % (allowed {} %)	Segmentul de traseu {} este um
 Field segment {} refers to the missing node {}	Segmentul de traseu {} face referire la nodul lipsă {}
 Fieldbus	Magistrală de câmp
 File name written into the file header	Numele fișierului scris în antetul fișierului
+Files of a confirmed save were changed by another program before they took their place: its version is kept, the one of the save is not in the files: {}	Fișierele unei salvări confirmate au fost modificate de alt program înainte de a-și ocupa locul: versiunea lui este păstrată, cea a salvării nu este în fișiere: {}
 Fill level (%)	Grad de umplere (%)
 Filled area	Zonă umplută
 Filter fan with outlet filter	Ventilator cu filtru și filtru de evacuare
@@ -1139,7 +1141,10 @@ MTTFd	MTTFd
 Machine (example identifiers)	Mașină (identificatori exemplu)
 Machine frame	Cadrul mașinii
 Machine number	Număr mașină
+Macro {} comes from standard {}, further down the list than {}	Macro-ul {} provine din standardul {}, mai jos în listă decât {}
 Macro {} has no variant {}	Macro-ul {} nu are varianta {}
+Macro {}: the project no longer has the macro this box was placed from. Update the box first	Macro {}: proiectul nu mai are macro-ul din care a fost plasată această casetă. Actualizați mai întâi caseta
+Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Macro {}: proiectul nu mai are macro-ul din care a fost plasată această casetă. Actualizarea casetei desenează în locul lui pe cel al standardului {}
 Magnetic sensor	Senzor magnetic
 Magnetic trip current	Curent de declanșare electromagnetică
 Main bonding	Legătură echipotențială principală
@@ -1449,7 +1454,6 @@ Only revisions that are not released can be submitted	Pot fi trimise doar revizi
 Only symbols of the symbol library can be scaled	Doar simbolurile din biblioteca de simboluri pot fi scalate
 Only {}	Doar {}
 Only {} of {} items were sent: {} cannot be written ({})	S-au trimis doar {} din {} elemente: {} nu poate fi scris ({})
-Open	Deschis
 Open area	Zonă anti-panică
 Open connection point {} ({})	Punct de conexiune deschis {} ({})
 Open connection points of terminals on a jumper	Puncte de conexiune deschise ale clemelor pe o punte
@@ -1924,6 +1928,7 @@ Room {}: {} lx at the darkest point of the open area in emergency operation, {} 
 Rooms and luminaires for DIALux and Relux (IFC)	Încăperi și corpuri de iluminat pentru DIALux și Relux (IFC)
 Rooms and luminaires for DIALux and Relux (STF)	Încăperi și corpuri de iluminat pentru DIALux și Relux (STF)
 Rooms without a level	Încăperi fără nivel
+Rotation	Rotire
 Round punch	Poanson rotund
 Route {}	Traseu {}
 Route {} has no control point {}	Traseul {} nu are punctul de trecere {}
@@ -1939,9 +1944,9 @@ Rule checks	Verificări ale regulilor
 Rule set verification	Verificare conform seturilor de reguli
 Rule sets	Seturi de reguli
 Rule {}: no macro {}	Regula {}: niciun macro {}
+Rule {}: the macro {} does not hold a whole page	Regula {}: macro-ul {} nu conține o pagină întreagă
 Rule {}: {}	Regula {}: {}
 Rule {}: {} has no variant {}	Regula {}: {} nu are varianta {}
-Rule {}: {} is no page macro	Regula {}: {} nu este un macro de pagină
 Run-up time	Timp de pornire
 SELV, PELV, Electrical separation or none	SELV, PELV, Separare electrică sau niciuna
 SVG image (one page)	Imagine SVG (o pagină)
@@ -1950,6 +1955,8 @@ Safe torque off (STO)	Cuplu oprit în siguranță (STO)
 Safety	Siguranță
 Safety and security	Siguranță și securitate
 Safety category	Categorie de siguranță
+Safety channel pair {} of card {} has no active point	Perechea de canale de siguranță {} a cartelei {} nu are niciun punct activ
+Safety channel pair {} of card {} has {} active points	Perechea de canale de siguranță {} a cartelei {} are {} puncte active
 Safety function {} has no subsystems	Funcția de securitate {} nu are subsisteme
 Safety function {} reaches PL {}, PL {} is required	Funcția de securitate {} atinge PL {}, este necesar PL {}
 Safety function {}: {}	Funcția de securitate {}: {}
@@ -2052,6 +2059,7 @@ Signal name	Nume semnal
 Signed by	Semnat de
 Signed on	Semnat la
 Silencer	Amortizor de zgomot
+Simulation {}, step {}: stopped within {}, the circuit and the program of the PLC have too much to compute; the steps after it are not played	Simularea {}, pasul {}: oprită în {}, circuitul și programul PLC au prea mult de calculat; pașii următori nu sunt redați
 Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simularea {}, pasul {}: curentul lui {} este de {} A, se aștepta mai puțin de {} A
 Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simularea {}, pasul {}: curentul lui {} este de {} A, se aștepta mai mult de {} A
 Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simularea {}, pasul {}: puterea lui {} este de {} W, se aștepta mai puțin de {} W
@@ -2062,6 +2070,7 @@ Simulation {}, step {}: {} cannot be operated by hand	Simularea {}, pasul {}: {}
 Simulation {}, step {}: {} does not turn forward	Simularea {}, pasul {}: {} nu se rotește în sens direct
 Simulation {}, step {}: {} does not turn in reverse	Simularea {}, pasul {}: {} nu se rotește în sens invers
 Simulation {}, step {}: {} does not work, expected to work	Simularea {}, pasul {}: {} nu funcționează, deși ar trebui să funcționeze
+Simulation {}, step {}: {} goes beyond the {} s a scenario may take; the steps from here on are not played	Simularea {}, pasul {}: {} depășește cele {} s cât poate dura un scenariu; pașii de aici încolo nu sunt redați
 Simulation {}, step {}: {} is not a device of the circuit	Simularea {}, pasul {}: {} nu este un dispozitiv al circuitului
 Simulation {}, step {}: {} is off, expected on	Simularea {}, pasul {}: {} este dezactivat, se aștepta activat
 Simulation {}, step {}: {} is on, expected off	Simularea {}, pasul {}: {} este activat, se aștepta dezactivat
@@ -2348,6 +2357,8 @@ The lock {} was left by a program that stopped and was taken over	Blocarea {} l�
 The loop does not end within a cycle	Bucla nu se încheie într-un ciclu
 The luminaire can hang 0 to {} mm below the ceiling	Corpul de iluminat poate fi suspendat de la 0 la {} mm sub tavan
 The macro box has no items left	Caseta macro nu mai are elemente
+The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Macro-ul {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
+The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Macro-ul {} al articolului are numele altuia din standardul {}: actualizarea casetelor macro i-ar înlocui desenul
 The maintenance factor is above 0 and at most 1	Factorul de mentenanță este peste 0 și cel mult 1
 The matching key {} cannot be computed for {}: {}	Cheia de potrivire {} nu poate fi calculată pentru {}: {}
 The median illuminance outside is 0 or above	Mediana iluminării exterioare este 0 sau mai mare
@@ -2359,6 +2370,7 @@ The missing history of {} library items was added to the master library	Istoricu
 The netlist has no component {} with connected pins	Lista de conexiuni nu are nicio componentă {} cu pini conectați
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista de conexiuni nu are conectori (referințe J, P, X, CN, TB): indicați componentele ai căror pini sunt conexiunile plăcii
 The next free id is already in use	Următorul ID liber este deja utilizat
+The number of the simulation step is too large: {}	Numărul din pasul de simulare este prea mare: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Schema de numerotare aleasă pentru indicele de revizie nu mai există în niciun standard al proiectului și nu se aplică: alegeți alta sau restaurați fișierul ei
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Schema de numerotare a tipului {} provine din standardul {}, mai jos în listă decât {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Schema de numerotare a tipului {} provine din standardul {}: pentru a o modifica pe cea a proiectului, eliminați-o din standard sau scoateți standardul din listă
@@ -2422,6 +2434,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	Scara trebuie să fie mai mare decât 0
 The scheme needs a name	Schema necesită un nume
 The separator of join stays its first argument	Separatorul lui join rămâne primul său argument
+The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simularea s-a oprit la {} s în pasul {}: circuitul și programul PLC au prea mult de calculat. Așteptați mai puțin sau dați PLC-ului un ciclu mai lung
 The slanted walls of {} rooms: they got corners at right angles	Pereții oblici ai {} încăperi: au primit colțuri în unghi drept
 The subproject needs a name	Subproiectul necesită un nume
 The symbol has no connection points.	Simbolul nu are puncte de conexiune.
@@ -2668,6 +2681,7 @@ Wiring machine job list (CSV)	Listă de lucrări pentru automatul de prelucrare 
 Wiring marks	Marcaje de cablare
 Wiring problem {} – {}: {}	Problemă de cablare {} – {}: {}
 With the reference drawings themselves (with reference)	Cu desenele de referință înseși (cu referință)
+With the step {} the simulated time is longer than the {} s one call or scenario may take	Cu pasul {} timpul simulat depășește cele {} s cât poate dura un apel sau un scenariu
 Within a suite, free-standing	În interiorul unui rând, independent
 Within a suite, wall mounted	În interiorul unui rând, montat pe perete
 Within a suite, wall mounted, roof covered	În interiorul unui rând, montat pe perete, cu partea superioară acoperită
@@ -2809,7 +2823,6 @@ yellow	galben
 {} and {} are not selective	{} și {} nu sunt selective
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} și {} au ambele rezultate în raportul de verificare; ștergeți mai întâi rezultatele unuia dintre ele
 {} and {} join more than one connection	{} și {} unesc mai mult de o conexiune
-{} busbar systems have no short-circuit withstand data	{} sisteme de bare nu au date privind rezistența la scurtcircuit
 {} cannot be changed	{} nu poate fi modificat
 {} cannot be removed	{} nu poate fi eliminat
 {} cannot be renamed	{} nu poate fi redenumit
@@ -2874,6 +2887,7 @@ yellow	galben
 {} is no input of the symbol	{} nu este o intrare a simbolului
 {} is no luminaire for the ceiling	{} nu este un corp de iluminat de tavan
 {} is no name of an input: lowercase letters, digits and _, not a word of the format language	{} nu este un nume de intrare: litere mici, cifre și _, nu un cuvânt al limbajului de format
+{} is no structure: enter it as =A1+CAB1	{} nu este o structură: introduceți-o ca =A1+CAB1
 {} is no valid library item of the kind {}: it was not applied	{} nu este un element de bibliotecă valid de tipul {}: nu a fost aplicat
 {} is no valid name: letters, digits and _, not starting with a digit	{} nu este un nume valid: litere, cifre și _, fără a începe cu o cifră
 {} is not a busbar machine	{} nu este o mașină de prelucrare a barelor
@@ -2918,7 +2932,6 @@ yellow	galben
 {} placed properties converted to property keys	{} proprietăți plasate convertite în chei de proprietate
 {} planned devices are not in the schematic yet	{} dispozitive planificate nu sunt încă în schemă
 {} poles	{} poli
-{} protective devices of the mains have no breaking capacity data	{} dispozitive de protecție ale rețelei nu au date despre capacitatea de rupere
 {} regions were left out: a region cannot belong to a model option	Regiuni omise: {}; o regiune nu poate aparține unei opțiuni de model
 {} report references converted to report names	{} referințe de raport convertite în nume de raport
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} linii de revizie ale elementelor de bibliotecă nu au putut fi scrise în istoricul dosarului de proiect și au fost abandonate
@@ -2940,6 +2953,7 @@ yellow	galben
 {} was changed by another program since it was read: open it again and repeat the changes	{} a fost modificat de alt program de la citire: deschideți-l din nou și repetați modificările
 {} was not applied: {}	{} nu a fost aplicat: {}
 {} was not sent: the master library has another state of it now	{} nu a fost trimis: biblioteca principală are acum altă stare a sa
+{} wires	{} conductoare
 {} wiring marks belong to wires that no longer exist	{} marcaje de cablare aparțin unor conductoare care nu mai există
 {} without device tag on page {}	{} fără identificator de dispozitiv pe pagina {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} nu poate fi pozat prin punctul său de trecere {}: nicio cale care păstrează jumătate din grosime liberă de tot și se curbează cu raza de {} mm. Este pozat fără punctele de trecere; mutați punctul de trecere.
@@ -3041,6 +3055,7 @@ yellow	galben
 {}: not placed in the panel layout	{}: nu este plasat în amplasarea în tablou
 {}: only a single-line or overview symbol can be a further placement	{}: doar un simbol monofilar sau de prezentare generală poate fi o plasare suplimentară
 {}: only terminals on schematic pages have levels ({})	{}: doar bornele de pe paginile de schemă au niveluri ({})
+{}: open the project and save it before the folder is reorganised	{}: deschideți proiectul și salvați-l înainte de reorganizarea dosarului
 {}: operations per year needed for the B10d of {}	{}: sunt necesare manevrele pe an pentru B10d al lui {}
 {}: part {} is not in the project parts	{}: articolul {} nu se află în articolele proiectului
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: articolul {} nu se află în articolele proiectului (Gestionare articole › sincronizare)

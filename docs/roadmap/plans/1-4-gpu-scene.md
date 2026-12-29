@@ -53,10 +53,19 @@ frame in ten) no longer settles the devices of the whole project. The canvas of 
 to 11 ms to 2 to 3 ms on the 1,000 pages (95th percentile 20 to 24 ms, now 3 ms) and from 57 to 77 ms to 5 to 7 ms on
 the 5,000 pages (132 to 187 ms, now 7 to 9 ms), four runs each with and without the scene. These runs had the checks
 of the project switched off, which are no part of a frame: with them the 5,000 pages take over two hours to open. The
-canvas of a drag is under the 16 ms on both. Left: the session's part of the frame (commit and index), which the
-budget leaves out and which stayed at a median of 23 to 36 ms on the 5,000 pages; and a potential on many pages, one of
+canvas of a drag is under the 16 ms on both. Left of it: a potential on many pages, one of
 which has any wire with a colour, cross-section or class of its own: it is still read whole for its colours in a project
 that draws the wires in them.
+The session's part of a drag frame built after that (#2231). The benchmark splits it into the commit, the look for a new
+analysis and the device index, and checks canvas and session together against the 16 ms (`drag, whole frame`); the
+project of 5,000 pages is opened without the checks. While the mouse is down nothing is committed or analysed: the time
+was the device index, which every frame brought up to date and then copied whole. The maps of the index are shared now
+(`index::Shared`), and the session gives up its index before the next one is built, so a step is written into the index
+kept; one that is still held elsewhere stays as it was. On the 5,000 pages the session's part went from a median of
+20.3 to 0.8 ms (95th percentile 25.2 to 1.1 ms), nearly all of it the device index, and the whole frame from 24.4 to
+3.4 ms (95th percentile 30.0 to 4.4 ms): one round each, Windows desktop, no other build running, before master
+3192a6c01 was merged. On the 1,000 pages the whole frame went from 3.0 to 1.2 ms. So a drag on the 5,000 pages is under the 16 ms as a whole. The frame that releases the mouse,
+which commits the drag and starts the analysis, is one of the 121 and does not show in these numbers.
 PR 6 built: on by default, in the editor and on the website; *Settings › Appearance › Graphics card* (`shell.gpu_3d`,
 the stored name unchanged) governs the pages and the 3D views, `OEC_GPU_PAGES` (1 or 0) overrides it for the pages in
 tests. The pages shown before are kept up to 64 MB per editor, 16 MB in the browser, also on phones and tablets.
@@ -440,7 +449,8 @@ where `gl` is set; the done-when numbers. Every PR:
 
 1. **Drag and 1.2:** a drag frame changes the project, so at 5,000 pages its time includes the history and analysis
    of the session. Default: 1.4 is done when the canvas part of the drag frame meets 16 ms; the whole drag frame at
-   5,000 pages is checked again when 1.2 lands, and row 1.4's "Needs" stays "–".
+   5,000 pages is checked again when 1.2 lands, and row 1.4's "Needs" stays "–". Checked since 1.2: the benchmark holds
+   the whole frame to a limit of its own (Status above).
 2. **Picture tolerance:** default as in [11](#11-picture-tests) (0.5 % over 24, no 3 × 3 block over 64).
 3. **Glyph atlas:** default egui's atlas; an own SDF atlas only if PR 6's zoom scenario shows atlas rebuilds costing
    more than a frame.

@@ -214,6 +214,26 @@ impl Dt {
         dt.tag()
     }
 
+    /// A filter by structure as entered: `=A1+CAB1` takes the levels at and below both, `=A*` those
+    /// that begin so ([`matches`]). Nothing entered: none. An error for a text that is no structure.
+    pub fn filter(entered: &str) -> Result<Option<Dt>, String> {
+        let text: String = entered.chars().filter(|c| !c.is_whitespace()).collect();
+        if text.is_empty() {
+            return Ok(None);
+        }
+        let dt = Dt::parse_structure(&text);
+        // What the parser drops (a name without a sign, an aspect given twice) would widen the filter unseen.
+        if dt.structure().len() != text.len() || Aspect::ALL.into_iter().any(|a| !dt.get(a).is_empty() && clean_aspect(dt.get(a)).is_empty()) {
+            return Err(tr_fmt!("{} is no structure: enter it as =A1+CAB1", entered.trim()));
+        }
+        Ok(Some(dt))
+    }
+
+    /// Whether the structure `dt` lies within this filter; an empty aspect of it takes any.
+    pub fn accepts(&self, dt: &Dt) -> bool {
+        Aspect::ALL.into_iter().all(|a| matches(self.get(a), dt.get(a)))
+    }
+
     /// Shortest form of a complete tag in this structure: equal aspects are left out.
     pub fn relative(&self, tag: &str) -> String {
         let mut dt = Dt::parse(tag);
@@ -577,6 +597,12 @@ pub fn find_page(prj: &Project, name: &str) -> Result<Option<usize>, PageNameErr
         _ => full,
     };
     Err(PageNameError::Ambiguous { name: name.into(), pages: several.iter().map(|&i| page_full_name(&prj.pages[i])).collect() })
+}
+
+/// The full name of page `pi` when it finds that page ([`find_page`]), as a command takes it; none when another page has it too.
+pub fn name_of_page(prj: &Project, pi: usize) -> Option<String> {
+    let name = page_full_name(&prj.pages[pi]);
+    matches!(find_page(prj, &name), Ok(Some(i)) if i == pi).then_some(name)
 }
 
 /// Complete tag of a tag entered on a page: missing aspects come from the page.
@@ -1047,7 +1073,7 @@ impl Structures {
 
 impl WorkArea {
     pub fn contains(&self, dt: &Dt) -> bool {
-        Aspect::ALL.into_iter().all(|a| matches(self.filter.get(a), dt.get(a)))
+        self.filter.accepts(dt)
     }
 
     /// Schematic pages in the work area; other pages (cover, reports, mounting

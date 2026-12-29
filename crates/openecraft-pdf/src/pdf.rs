@@ -100,6 +100,12 @@ fn font_of(primary: &'static Font<'static>, c: char, fallbacks: &[(u8, &'static 
     fallbacks.iter().find(|(_, f)| f.glyph(c) != 0).copied().unwrap_or((5, primary))
 }
 
+/// Width of a character in the font it is written with ([`font_of`]), in em.
+fn advance(primary: &'static Font<'static>, c: char, fallbacks: &[(u8, &'static Font<'static>)]) -> f32 {
+    let (_, font) = font_of(primary, c, fallbacks);
+    font.advance(font.glyph(c)) as f32 / font.units_per_em as f32
+}
+
 /// The text has characters Helvetica (WinAnsi) cannot show.
 fn needs_unicode(text: &str) -> bool {
     text.chars().any(|c| c != '?' && win_ansi(c) == b'?')
@@ -415,10 +421,7 @@ impl PdfDraw {
             Some(f) => {
                 let fallbacks = fallbacks();
                 text.chars()
-                    .map(|c| {
-                        let (_, ff) = font_of(f, c, &fallbacks);
-                        ff.advance(ff.glyph(c)) as f32 / ff.units_per_em as f32
-                    })
+                    .map(|c| advance(f, c, &fallbacks))
                     .sum::<f32>()
                     * fs
                     / K
@@ -662,6 +665,16 @@ impl Draw for PdfDraw {
 
     fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
         self.width(part, &TextStyle::plain(size, Anchor::Left, VAnchor::Middle), self.font_for(text), false)
+    }
+
+    /// As [`PdfDraw::width`] measures each beginning.
+    fn measure_to(&self, text: &str, ends: &[usize], size: f32) -> Vec<f32> {
+        let Some(f) = self.font_for(text) else {
+            return openecraft_core::text::drawn_widths(text, ends, size * K, false).into_iter().map(|w| w / K).collect();
+        };
+        let fs = font_size(&TextStyle::plain(size, Anchor::Left, VAnchor::Middle), Some(f), false);
+        let fallbacks = fallbacks();
+        openecraft_core::text::sums_to(text, ends, |c| advance(f, c, &fallbacks)).into_iter().map(|w| w * fs / K).collect()
     }
 
     fn link_at(&mut self, min: P, max: P, page: usize, at: P) {

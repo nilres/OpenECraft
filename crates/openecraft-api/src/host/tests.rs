@@ -1082,13 +1082,14 @@ fn a_step_that_brings_a_number_that_is_not_finite_is_refused_and_named() {
     let e = prj.layout.enclosures.iter().find(|e| !e.items.is_empty()).unwrap();
     let (cabinet, item) = (e.name.clone(), e.items[0].id);
     let (before, steps) = (prj.clone(), h.undo_steps());
-    let svg = r#"<svg viewBox="0 0 10 10"><path d="M 0 0 L 1e39 5 L 5 5" stroke="black"/></svg>"#;
+    // The drawing has finite numbers; those of the symbol, stretched to its width, are not.
+    let svg = r#"<svg viewBox="0 0 10 10"><path d="M 0 0 L 0.01 0.005 L 0.005 0.005" stroke="black"/></svg>"#;
     let cases = [
         ("set_panel_item", json!({ "enclosure": cabinet, "id": item, "anchor_x": "start:inf" }), "layout.enclosures"),
         ("set_panel_item", json!({ "enclosure": cabinet, "id": item, "anchor_x": "start:1e39" }), "layout.enclosures"),
         ("place_accessory", json!({ "enclosure": cabinet, "part": "GEN.GLAND-M25", "face": "bottom", "anchor_x": "center:inf", "y": 60 }), "layout.enclosures"),
         ("set_room_outline", json!({ "room": "+ROOM1", "corners": "-3e38,0; 3e38,0; 3e38,6000; -3e38,6000" }), "layout."),
-        ("create_symbol_from_image", json!({ "name": "Far", "file": "far.svg", "data": svg, "width": 20 }), "symbols"),
+        ("create_symbol_from_image", json!({ "name": "Far", "file": "far.svg", "data": svg, "width": 3e38 }), "symbols"),
         ("stretch_cable", json!({}), "cables[0].length"),
         ("stretch_page", json!({}), "on page"),
     ];

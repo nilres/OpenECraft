@@ -1118,6 +1118,8 @@ Puntos PLC y accionamientos (F10.1): `set_plc_point` establece el grupo de defin
 
 Canales PLC (F10.2): `set_plc_point` también establece la designación del canal de un punto (`channel`, la propiedad `plc.channel_designation`), su tipo de señal (`signal_type`: `DI`, `DO`, `AI`, `AO`, `F-DI`, `F-DO`, o dos de ellos como `DI/DO` para un punto multifunción, `plc.signal_type`), su rango de señal (`signal_range`, `plc.signal_range`) y su tipo de datos (`data_type`, `plc.data_type`). Un punto sin valor propio muestra el del punto que su tarjeta conserva con su designación y, después, el de la plantilla de función del artículo de la tarjeta que rellena: una plantilla tiene los campos opcionales `channel`, `signal_type`, `signal_range` y `data_type`. `get_plc_points` da `signal_type`, `signal_range` y `placed`; un punto de dos funciones tiene el tipo de ambas (`DI/DO`), y su dirección y su dirección PLC siguen siendo las de su símbolo. `set_plc_card_point` conserva un punto en una tarjeta sin símbolo colocado (`card`, `designation` única en la tarjeta, datos de canal, `address`, `symbolic`, `comment`; `remove`): `get_plc_points` lo lista con `placed: false` y las funciones no colocadas lo ofrecen hasta que se coloca un punto de la tarjeta con su designación. Las funciones PLC abiertas del artículo de una tarjeta sin descripción de dispositivo también se ofrecen allí, con su canal y su rango de señal.
 
+Canales de seguridad, puntos de alimentación y adopción del identificador (F10.2): los puntos de seguridad de una tarjeta (tipo de señal `F-DI` o `F-DO`, o la propiedad `plc.fail_safe`) que comparten una designación de canal son un par de canales de seguridad, del que un punto es el activo (`set_plc_point` `active`, la propiedad `plc.active_channel`); `get_plc_points` da `fail_safe` y `active`. `terminal_strips_and_plc` informa de un par sin punto activo o con varios; los puntos de un par comparten su dirección simbólica, que ningún otro punto ni otro par puede usar. Un punto de alimentación (`power_supply`) sin designación de canal propia muestra el canal del punto de E/S más cercano de su tarjeta por encima de él en su página. Un punto PLC suelto que se coloca toma la tarjeta de la caja de dispositivo en la que está, luego la del símbolo PLC en la dirección de búsqueda de la página (`page.search_direction`, `project.search_direction`) y luego la tarjeta colocada en último lugar.
+
 Las áreas de direcciones (`areas` de un módulo en `get_plc_hardware`, como `I0:16`: entradas o salidas, byte inicial, tamaño en bits) se derivan de los bytes iniciales y de la descripción de una tarjeta. `set_plc_card` toma `areas` para guardarlas, lo que también fija los bytes iniciales; un nuevo byte inicial desplaza consigo las áreas guardadas, y un texto vacío vuelve a las derivadas. `plc_hardware` informa de dos tarjetas de un mismo espacio de direcciones cuyas áreas comparten un bit. `terminal_strips_and_plc` informa de una dirección simbólica usada por más de un punto de un espacio de direcciones, sin distinguir mayúsculas y minúsculas.
 
 Un accionamiento, una isla de válvulas o un convertidor en un bus que no es una estación tiene puertos de bus propios (`bus_ports` en `get_plc_hardware`: dispositivo, puerto, tipo, sistema de bus, dirección). `set_bus_port` crea o modifica uno, `remove_bus_port` lo elimina con sus conexiones. `connect_ports` y `disconnect_port` toman un puerto como `station:port` o `device:port`; un puerto sin sistema de bus se une al de su conexión. `plc_hardware` comprueba estos dispositivos como estaciones: una dirección usada dos veces, un dispositivo sin conectar, un puerto de otro tipo de bus. Los archivos AutomationML solo contienen estaciones.
@@ -1187,7 +1189,9 @@ el ajuste `project.part_currency` elige la moneda que muestran los informes y la
 `set_part_macro` da a un artículo del proyecto las macros de su fabricante (`native_macro` de los datos del
 artículo): `macro` es una macro de ventana en JSON, `panel_macro` el nombre de una macro 3D del proyecto con un
 elemento del artículo; sin ninguna de las dos, el artículo no tiene. `place_part` sin `variant` ni `tag` dibuja
-entonces la macro de ventana, y la respuesta tiene sus `ids`, `macro_box` y el `tag` del dispositivo.
+entonces la macro de ventana, y la respuesta tiene sus `ids`, `macro_box` y el `tag` del dispositivo, y
+`note` cuando una norma del proyecto tiene otra macro con ese nombre: `update_macro` dibujaría esa
+en su lugar.
 `place_cabinet_device` y `place_accessory` traen los demás elementos de la macro 3D, en un grupo con el elemento
 colocado, y los listan en `macro_items`; un dispositivo colocado de nuevo solo se mueve,
 en la misma cara con lo que está montado en él.
@@ -1339,11 +1343,18 @@ valores no válidos que no son cadenas fallan antes de cualquier edición.
 Omitir el parámetro conserva el texto de plantilla sin resolver existente. Esta opción está
 disponible mediante el registro compartido en todas las interfaces.
 
+`macro` puede omitirse: `insert_macro` y `update_macro` toman entonces la macro `name` del
+proyecto, la de la primera de sus normas que tenga una, y si no la copia que guarda General
+(tipo `component_class`). Una macro con ese nombre en una norma situada delante de General, o
+una fijada, también va antes que la indicada en `macro`; las respuestas de ambos
+nombran la norma (`standard`) de la que vino la macro, `null` para la indicada (`update_macro`
+también para la copia de un proyecto que no tiene norma ni fijación para ella).
+
 `macro` también puede ser una biblioteca de macros (la exportación JSON del editor):
 `name` elige la macro, que puede omitirse cuando la biblioteca solo contiene una, y
-`variant` una de sus variantes (por defecto la primera). Una macro de ventana se pega en
+`variant` una de sus variantes (por defecto la primera). Se pega en
 `x` / `y` y se registra como caja de macro (`macro_box` de la respuesta), como al
-colocarla en el editor; una macro de página se inserta como página nueva tras `page`
+colocarla en el editor; una macro de una página entera se inserta como página nueva tras `page`
 (`page` de la respuesta). `make_macro` devuelve la macro de elementos de una página
 (`ids`) o de la página entera con las definiciones de símbolos, dispositivos, cables y
 artículos que usa, sin cambiar el proyecto.
@@ -1360,6 +1371,16 @@ la macro; una distribución de montaje o un segmento la rechaza. `representation
 respuesta nombra el tipo colocado. `set_macro_representation` devuelve la macro con un
 tipo añadido a partir de elementos de una página (`ids`), elementos de una distribución
 de montaje o los equipos planificados de un `segment`, sin cambiar el proyecto.
+
+En un proyecto de macros (propiedad de proyecto `project.macro_project` a `true`),
+`define_macro_box` convierte elementos de una página de dibujo (`ids`) en una caja de
+macro con `name`, `variant` y `representation` (`multi_line` o `single_line`, por
+defecto el de la página), y `generate_macros` devuelve las macros del proyecto sin
+cambiarlo: cada caja una macro de ventana, cada página con `page.macro_name` una macro
+de página, las cajas de un mismo nombre sus variantes y tipos de representación
+(`macros`, `files`, `library`). El orden y el contenido son los mismos para el mismo
+proyecto. La herramienta de línea de comandos `generate_macro_files` escribe los
+archivos en `folder`.
 
 Una macro con parámetros los toma también en `values`, como cadenas, números o booleanos, y
 `preset` nombra uno de sus conjuntos de valores. Los valores que ninguna combinación de la
@@ -1379,6 +1400,23 @@ la macro sobrescribió, con `id` o `device`, `property` y el `value` anterior) y
 gráficos cambiados a mano que quedan como están; bornes, pines de conector y puntos de PLC que
 conservan su número o dirección donde la macro tiene ahora otro). `set_symbol_inputs` rechaza una entrada que da
 una macro.
+
+`define_macro` toma también `components`, las macros que contiene una macro, en una matriz
+`items` con `key`, `macro`, `count`, `enable`, `values` y `structure`; `macro` tiene que ser
+entonces la biblioteca con sus macros, salvo que el proyecto las conserve.
+`show_component_tree` los resuelve para los `values` indicados y devuelve `components`, una
+lista desde arriba con `path`, `macro`, `values`, `structure`, `page`, `state` (`on`, `off` o
+`error`), `error` y `pin`. No cambia nada.
+
+`create_config_instance` (`name`, `macro`: el nombre de una macro, `library`: la biblioteca de
+macros que la tiene con las que contiene, opcional cuando el proyecto las conserva, `values`,
+`structure`, `section`) crea una configuración. `set_config_values` (`instance`: nombre o
+identificador, `values`, `structure`, `section`) la cambia; null retira un valor, los no nombrados
+se conservan. `pin_component` (`instance`, `path`, `pin`: `on`, `off`, `detached` o `none`) decide
+para un componente. Estos comandos y `list_config_instances` responden con `id`, `name`, `macro`,
+`values`, `structure`, `section`, `pins`, `components` (cuántos están activos) y `errors` (`path` y
+`error`); `show_component_tree` con `instance` en lugar de la macro da el árbol entero.
+`delete_config_instance` elimina la configuración. Cada uno es un paso.
 
 La característica de anfitrión `parallel_cable_cores` confirma que los consumidores de
 conexiones físicas conservan los caminos distintos de núcleos paralelos dibujados. Los
@@ -1731,7 +1769,7 @@ Definiciones de conectores (hoja de ruta F08.15): una fila de `project.plugs` pu
 
 ### Normas ordenadas
 
-Los anfitriones que anuncian `library_standards` guardan `standards` en el proyecto: `order` (las normas delante de General, gana la primera que tiene una clave), `kinds` (listas de tipos sueltos), `pins` (por tipo y clave, la norma con la que se queda un elemento) y `libraries` (por norma, sus `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (un objeto por nombre de informe), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme`, `export_profile`, `numbering_scheme`, `property_scheme`, `check_scheme`, `revision_style`, `revision_index_scheme`, `comparison_scheme` y `symbol`). Un marco, una macro 3D, una plantilla de página, un cajetín, un formulario de informe (clave: el nombre del informe), un esquema de informe (clave: `<report>/<name>`), una definición de informe, una tabla de sustitución global (`table`), un esquema de marcado, un esquema de importación, un perfil de exportación, un esquema de numeración (clave: el tipo que numera), un esquema de comparación o la tabla de estilos de trazado se busca por su clave en las normas de la lista hasta General, los elementos propios del proyecto. Un proyecto cuyas normas contenían elementos se escribía en el formato de archivo 9, uno sin ellos en el formato 8; desde el formato 2026.12.27, cada proyecto se escribe en el formato más reciente. Un plugin que responde con un proyecto conserva `standards` tal como lo recibió; los campos y tipos que el anfitrión no conoce también se conservan.
+Los anfitriones que anuncian `library_standards` guardan `standards` en el proyecto: `order` (las normas delante de General, gana la primera que tiene una clave), `kinds` (listas de tipos sueltos), `pins` (por tipo y clave, la norma con la que se queda un elemento) y `libraries` (por norma, sus `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (un objeto por nombre de informe), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme`, `export_profile`, `numbering_scheme`, `property_scheme`, `check_scheme`, `revision_style`, `revision_index_scheme`, `comparison_scheme`, `symbol` y `component_class` (macros de ventana y de página)). Un marco, una macro 3D, una plantilla de página, un cajetín, un formulario de informe (clave: el nombre del informe), un esquema de informe (clave: `<report>/<name>`), una definición de informe, una tabla de sustitución global (`table`), un esquema de marcado, un esquema de importación, un perfil de exportación, un esquema de numeración (clave: el tipo que numera), un esquema de comparación, una macro de ventana o de página o la tabla de estilos de trazado se busca por su clave en las normas de la lista hasta General, los elementos propios del proyecto. Un proyecto cuyas normas contenían elementos se escribía en el formato de archivo 9, uno sin ellos en el formato 8; desde el formato 2026.12.27, cada proyecto se escribe en el formato más reciente. Un plugin que responde con un proyecto conserva `standards` tal como lo recibió; los campos y tipos que el anfitrión no conoce también se conservan.
 
 Las disposiciones de propiedades, los esquemas de comprobación, los estilos de revisión y los esquemas de numeración del índice de revisión se nombran por el ID de biblioteca de un elemento: `scheme` de un símbolo, `scheme_id` de `check_settings`, `style` e `index_scheme` de `revision_marking`. Tal referencia vale por la clave del elemento que tiene ese ID, en General o en otra norma, y la clave se busca en la lista: un cambio de la lista cambia, pues, el elemento y deja la referencia como está. Un elemento renombrado por una sincronización conserva su ID, de modo que la referencia lo sigue. Cuando un cambio quita el elemento y otra norma tiene uno con su nombre, la referencia recibe el ID de este; si para ello tuvieran que cambiar símbolos de una página liberada, el cambio se rechaza nombrando la página. Cuando se borra a mano el archivo de un elemento, nada puede rechazarlo: la comprobación `standards` avisa entonces de la elección cuyo elemento ya no tiene ninguna norma. Cuando una disposición viene de otra norma tras `set_standards`, `pin_library_item`, `copy_library_item`, `remove_library_item` o `sync_library`, sus símbolos se colocan de nuevo según ella en las páginas modificables. Se rechaza un cambio tras el cual ninguna norma tendría una disposición que usan símbolos, o el esquema de comprobación, el estilo de revisión o el esquema de numeración del índice de revisión elegidos. Mientras una norma los oculta, los comandos que cambian estos elementos lo rechazan, también `set_check`, `set_message_level`, `set_message_type` e `import_check_scheme`, que cambian el esquema de comprobación en uso. `list_property_schemes` y `list_check_schemes` dan `standard`.
 

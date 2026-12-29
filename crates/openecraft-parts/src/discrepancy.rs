@@ -3,7 +3,7 @@
 //! why that value was kept, so a catalog can report the contradiction without changing
 //! the fields existing consumers already read.
 
-use crate::{is_http_url, Part, MAX_LINK_LEN};
+use crate::Part;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 use std::sync::OnceLock;
@@ -58,17 +58,24 @@ pub fn part_json_keys() -> &'static BTreeSet<String> {
     static KEYS: OnceLock<BTreeSet<String>> = OnceLock::new();
     KEYS.get_or_init(|| {
         let part = Part {
+            descriptions: [("de".to_string(), "d".to_string())].into(),
+            notes: [("de".to_string(), "n".to_string())].into(),
+            erp_number: "e".into(),
+            pdm_number: "p".into(),
+            prices: [("EUR".to_string(), crate::ListPrice::default())].into(),
             links: vec![crate::PartLink::default()],
             mounting_data: crate::MountingData { hole_thread: "M".into(), ..Default::default() },
             symbol: "s".into(),
             plan_symbol: "s".into(),
             source_data: Some(crate::Shared::new(serde_json::json!({}))),
             eplan_macro: "m".into(),
+            native_macro: Some(crate::Shared::new(serde_json::json!({}))),
             eplan_variants: vec![crate::Shared::new(serde_json::json!({}))],
             picture: "p".into(),
             required_accessories: vec!["a".into()],
             accessory: true,
             accessory_mount: crate::AccessoryMount::Left,
+            accessory_list: crate::AccessoryList::Choice,
             fits: vec!["f".into()],
             components: vec![crate::Component::default()],
             model_2d: Some(crate::Shared::new(crate::Model2d::default())),
@@ -80,6 +87,8 @@ pub fn part_json_keys() -> &'static BTreeSet<String> {
             successor: "s".into(),
             variant_of: "v".into(),
             variant: "1".into(),
+            variant_rule: "r".into(),
+            drive_device_type: "d".into(),
             attachments: vec![crate::portal::Attachment::default()],
             revision: 1,
             modified: 1,
@@ -105,12 +114,6 @@ pub fn is_part_field(field: &str) -> bool {
 pub fn is_ymd(text: &str) -> bool {
     let text = text.trim();
     text.len() == 10 && crate::unix_from_date(text).is_some_and(|t| crate::date_from_unix(t) == text)
-}
-
-/// Whether a non-empty address is an http or https URL of at most [`MAX_LINK_LEN`].
-pub fn is_source_url(url: &str) -> bool {
-    let url = url.trim();
-    url.is_empty() || (is_http_url(url) && url.chars().count() <= MAX_LINK_LEN)
 }
 
 #[cfg(test)]

@@ -9,23 +9,17 @@ use crate::issue::{Issue, Severity};
 use crate::macro_class::MacroClassExt;
 use crate::macros::MacroLibrary;
 use crate::model::Project;
-use crate::structure::Dt;
+pub use crate::planning::{full_tag, gone, path, refined_tag, refinement_diff, segment, structure, Proposal, PATH_SEP, TRANSFERRED};
+use crate::planning::{hash, planned_value};
 pub use crate::model::preplanning::{DefinitionChild, PlannedDevice, PlanningKind, Preplanning, Segment, SegmentDefinition, SegmentTemplate};
 use openecraft_i18n::tr;
 use std::collections::{BTreeMap, HashSet};
-
-/// Separator of segment paths in the exchange files.
-pub const PATH_SEP: char = '/';
 
 /// Adds a segment below `parent` (0: top level); returns its id.
 pub fn add_segment(prj: &mut Project, parent: u64, name: &str) -> u64 {
     let id = prj.new_id();
     prj.preplanning.segments.push(Segment { id, parent, name: name.trim().to_string(), ..Default::default() });
     id
-}
-
-pub fn segment(prj: &Project, id: u64) -> Option<&Segment> {
-    prj.preplanning.segments.iter().find(|s| s.id == id)
 }
 
 pub fn segment_mut(prj: &mut Project, id: u64) -> Option<&mut Segment> {
@@ -93,49 +87,6 @@ pub fn tree(prj: &Project) -> Vec<(usize, &Segment)> {
     out
 }
 
-/// The path of a segment from the top (`Plant/Area/Unit`).
-pub fn path(prj: &Project, id: u64) -> String {
-    let mut names = Vec::new();
-    let mut at = id;
-    for _ in 0..32 {
-        let Some(s) = segment(prj, at) else { break };
-        names.push(s.name.clone());
-        // Parent 0 is the top level, also in a file with a segment of id 0.
-        if s.parent == 0 {
-            break;
-        }
-        at = s.parent;
-    }
-    names.reverse();
-    names.join(&PATH_SEP.to_string())
-}
-
-/// Function and location of a segment, inherited from its parents where empty.
-pub fn structure(prj: &Project, id: u64) -> (String, String) {
-    let (mut function, mut location) = (String::new(), String::new());
-    let mut at = id;
-    for _ in 0..32 {
-        let Some(s) = segment(prj, at) else { break };
-        if function.is_empty() {
-            function = s.function.clone();
-        }
-        if location.is_empty() {
-            location = s.location.clone();
-        }
-        if s.parent == 0 {
-            break;
-        }
-        at = s.parent;
-    }
-    (function, location)
-}
-
-/// Complete device tag of a planned device (`=A1+L1-M1`).
-pub fn full_tag(prj: &Project, seg: u64, d: &PlannedDevice) -> String {
-    let (function, location) = structure(prj, seg);
-    Dt { function, location, ..Default::default() }.complete(&d.tag)
-}
-
 /// The first free tag `-<letter>1`, `-<letter>2`, … for a new planned device of segment `seg`: its complete tag is that of
 /// no planned device and of nothing in the project, so that a mark of it ([`Project::numbering`]) names this one only.
 pub fn free_tag(prj: &Project, seg: u64, letter: &str) -> String {
@@ -171,17 +122,6 @@ impl State {
             State::Gone => tr("Device gone"),
         }
     }
-}
-
-/// The tag of the device a planned device was refined into, while that device exists: it
-/// follows a rename of the device.
-pub fn refined_tag<'a>(prj: &'a Project, d: &PlannedDevice) -> Option<&'a str> {
-    (d.refined != 0).then(|| prj.names.tag_of(d.refined)).flatten()
-}
-
-/// Whether the device a planned device was refined into is gone.
-pub fn gone(prj: &Project, d: &PlannedDevice) -> bool {
-    d.refined != 0 && refined_tag(prj, d).is_none()
 }
 
 pub fn state(prj: &Project, idx: &Index, tag: &str, d: &PlannedDevice) -> State {
@@ -273,7 +213,7 @@ pub fn generate(prj: &mut Project, seg: u64, lib: &MacroLibrary) -> (Vec<String>
     let mut made = Vec::new();
     let (mut pages, mut missing) = (Vec::new(), Vec::new());
     for (s, i, d, tag) in todo {
-        let Some(m) = lib.get(&d.macro_name).cloned() else {
+        let Some(m) = crate::macros::find(prj, lib, &d.macro_name).cloned() else {
             if !missing.contains(&d.macro_name) {
                 missing.push(d.macro_name.clone());
             }
@@ -359,30 +299,6 @@ pub fn refine(prj: &mut Project, seg: u64, i: usize, tag: &str, macro_key: &str)
     true
 }
 
-/// The planning values a refinement transfers to its device.
-pub const TRANSFERRED: [&str; 2] = ["description", "part"];
-
-/// FNV-1a hash of a value (stable across versions and platforms).
-fn hash(text: &str) -> u32 {
-    text.bytes().fold(0x811c_9dc5u32, |h, b| (h ^ u32::from(b)).wrapping_mul(0x0100_0193))
-}
-
-fn planned_value<'a>(d: &'a PlannedDevice, property: &str) -> &'a str {
-    match property {
-        "description" => &d.description,
-        _ => &d.part,
-    }
-}
-
-/// The value of a transferred property of the device `tag`: its description, or its first part.
-fn device_value(prj: &Project, tag: &str, property: &str) -> String {
-    let Some(data) = prj.devices.get(tag) else { return String::new() };
-    match property {
-        "description" => data.description.clone(),
-        _ => data.first_part().map(|p| p.number.clone()).unwrap_or_else(|| data.part.clone()),
-    }
-}
-
 fn set_device_value(prj: &mut Project, tag: &str, property: &str, value: &str) {
     let new_row = prj.devices.get(tag).is_none();
     let data = prj.devices.entry(tag.to_string()).or_default();
@@ -401,40 +317,6 @@ fn set_device_value(prj: &mut Project, tag: &str, property: &str, value: &str) {
     if new_row {
         prj.adopt_device_ids();
     }
-}
-
-/// What [`refinement_diff`] proposes for the device of a refined planned device.
-#[derive(Clone, Debug, PartialEq)]
-pub enum Proposal {
-    /// Set `property` of the device from `from` to the planned value `to`. `conflict`: the device's
-    /// value was changed by hand since the last transfer; [`apply_refinement_update`] keeps it.
-    Set { property: &'static str, from: String, to: String, conflict: bool },
-    /// The device it was refined into is gone: reported, not made again.
-    Gone,
-}
-
-/// The update the planned device `i` of segment `seg` proposes for its device (roadmap 2.28, the
-/// query `refinement_diff`): a planning value changed since the last transfer is set where the
-/// device still has the value of that transfer, and is a conflict where the device's value was
-/// changed by hand. Writes nothing; empty for a planned device that is not refined.
-pub fn refinement_diff(prj: &Project, seg: u64, i: usize) -> Vec<Proposal> {
-    let Some(d) = segment(prj, seg).and_then(|s| s.devices.get(i)) else { return Vec::new() };
-    if d.refined == 0 {
-        return Vec::new();
-    }
-    let Some(tag) = refined_tag(prj, d) else { return vec![Proposal::Gone] };
-    let mut out = Vec::new();
-    for property in TRANSFERRED {
-        let (planned, base) = (planned_value(d, property), d.hash.get(property).copied());
-        let now = device_value(prj, tag, property);
-        if base == Some(hash(planned)) || now == planned {
-            continue;
-        }
-        // A link without the hash of this value (refined before 2.28 PR 3) cannot tell a value changed by hand.
-        let conflict = base != Some(hash(&now));
-        out.push(Proposal::Set { property, from: now, to: planned.to_string(), conflict });
-    }
-    out
 }
 
 /// Applies what [`refinement_diff`] proposes for the planned device `i` of segment `seg`, except

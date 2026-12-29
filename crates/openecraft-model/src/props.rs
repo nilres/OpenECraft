@@ -306,6 +306,11 @@ pub fn scheme<'a>(prj: &'a Project, r: &str) -> Option<&'a Scheme> {
 }
 
 impl Project {
+    /// Like [`Project::scheme_usage`], with the symbols of options that are switched off.
+    pub fn scheme_usage_everywhere(&self) -> std::collections::BTreeMap<String, usize> {
+        self.whole_project().scheme_usage()
+    }
+
     /// Number of symbols that were taken from each scheme, by the name of the scheme (a
     /// reference to no scheme by what it holds).
     pub fn scheme_usage(&self) -> std::collections::BTreeMap<String, usize> {

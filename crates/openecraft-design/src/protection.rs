@@ -214,7 +214,7 @@ pub(crate) fn setting_range(text: &str) -> Option<(f32, f32)> {
 
 /// The current a part states, A: the top of its [`setting_range`], else the highest in its text; none for a text
 /// that cannot be read and for one not above 0.
-pub(crate) fn stated_current(part: &Part) -> Option<f32> {
+pub fn stated_current(part: &Part) -> Option<f32> {
     setting_range(&part.current).map(|r| r.1).or_else(|| crate::sizing::parse_current(&part.current)).filter(|i| *i > 0.0)
 }
 
@@ -233,17 +233,14 @@ pub(crate) fn is_adjustable(part: &Part, kind: FnKind) -> bool {
 /// The tripping characteristic of the device `tag` as its parts state it; `None` where
 /// the calculations assume C ([`of_device`]).
 pub fn stated_characteristic(prj: &Project, tag: &str) -> Option<Characteristic> {
-    crate::sizing::protective_parts(prj, tag, None).into_iter().find_map(|(p, kind)| {
-        let part = crate::sizing::fuse_link(prj, tag).unwrap_or(p);
-        crate::sizing::parse_current(&part.current)?;
-        stated(&part, kind, part.tech_value("Short-time pickup").and_then(first_number).is_some())
-    })
+    let (part, kind) = crate::sizing::leading_part(prj, tag, None)?;
+    stated(&part, kind, part.tech_value("Short-time pickup").and_then(first_number).is_some())
 }
 
 impl Protection {
     /// Protection data of a part with a protective function of this kind.
     pub fn of_part(part: &Part, kind: FnKind) -> Option<Protection> {
-        let rated = crate::sizing::parse_current(&part.current)?;
+        let rated = stated_current(part)?;
         let short_pickup = part.tech_value("Short-time pickup").and_then(first_number);
         let characteristic = stated(part, kind, short_pickup.is_some()).unwrap_or(Characteristic::C);
         // Read as the wizard reads them when it chooses parts.
@@ -366,8 +363,8 @@ impl Protection {
         b
     }
 
-    /// Energy let through at the current `i` in A²s; `None` in the instantaneous range
-    /// of a circuit breaker without data from the manufacturer.
+    /// Energy let through at the current `i` in A²s; `None` in the instantaneous range of a circuit breaker
+    /// and beyond the curve of a fuse without data from the manufacturer.
     pub fn energy(&self, i: f32) -> Option<f32> {
         // Within the currents of the manufacturer's curve.
         if let Some(e) = interpolate(&self.energy_curve, i).filter(|_| self.energy_curve.last().is_some_and(|l| i <= l.0)) {
@@ -378,7 +375,8 @@ impl Protection {
             return None;
         }
         if self.characteristic.is_fuse() {
-            return Some(i * i * t.max(FUSE_MIN_TIME));
+            // Beyond its curve a fuse limits the current: only its maker knows the energy.
+            return if self.beyond_curve(i) { self.let_through } else { Some(i * i * t) };
         }
         if t >= 0.1 && i < self.instantaneous.1 * self.rated {
             Some(i * i * t)
@@ -389,26 +387,25 @@ impl Protection {
 }
 
 /// Protection data of a device: its part with a protective function; none for a fuse
-/// switch disconnector fitted with solid links (an isolator).
+/// switch disconnector fitted with solid links (an isolator). Its rated current is the one that counts with the
+/// values set for the device ([`crate::ratings`]); none where that is not known. Of several protective parts the one
+/// with the highest current counts.
 pub fn of_device(prj: &Project, tag: &str) -> Option<Protection> {
     if crate::sizing::isolates_only(prj, tag) {
         return None;
     }
-    crate::sizing::protective_parts(prj, tag, None).into_iter().find_map(|(p, kind)| {
-        // A fuse base or fuse switch disconnector protects with its fuse links.
-        let link = crate::sizing::fuse_link(prj, tag);
-        let mut found = Protection::of_part(&link.unwrap_or(p), kind)?;
-        // The magnetic release of a motor protection switch is fixed: a lower setting of the device does not lower its
-        // current.
-        if found.characteristic == Characteristic::Motor {
-            let full = crate::sizing::part(prj, &found.part).and_then(|p| stated_current(&p));
-            if let Some(full) = full {
-                let (lo, hi) = found.instantaneous;
-                found.instantaneous = (lo * full / found.rated, hi * full / found.rated);
-            }
+    let (part, kind) = crate::sizing::leading_part(prj, tag, None)?;
+    let mut found = Protection::of_part(&part, kind)?;
+    // The magnetic release of a motor protection switch is fixed: a lower setting of the device does not lower its
+    // current.
+    if found.characteristic == Characteristic::Motor {
+        let full = crate::sizing::part(prj, &found.part).and_then(|p| stated_current(&p));
+        if let Some(full) = full {
+            let (lo, hi) = found.instantaneous;
+            found.instantaneous = (lo * full / found.rated, hi * full / found.rated);
         }
-        Some(found)
-    })
+    }
+    Some(found)
 }
 
 #[cfg(test)]

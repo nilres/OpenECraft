@@ -10,7 +10,7 @@ use openecraft_core::graphics::{self, DefaultLayers, Layer};
 use openecraft_core::model::*;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::structure;
-use openecraft_core::{cabledef, conndef, ops, props, references};
+use openecraft_core::{cabledef, conndef, ops, props};
 use openecraft_i18n::tr_fmt;
 use serde_json::json;
 
@@ -19,6 +19,9 @@ use serde_json::json;
 pub enum Step {
     /// An object replaced by `after`, as an edit that stays open (`before` as drawn).
     OpenObject { page: usize, before: Object, after: Object },
+    /// The properties of several objects as drawn, each before and after: an edit that stays open, or a step of its own
+    /// for the `routing` of connection symbols. The wires of a connection definition point among them take its values.
+    Several { page: usize, routing: bool, objects: Vec<(Object, Object)> },
     /// A connection definition point replaced; the wires of its connection take its values in the same edit.
     OpenConnDef { page: usize, before: Box<ConnDef>, after: Box<ConnDef> },
     /// The cables after the edit.
@@ -53,6 +56,8 @@ pub enum Step {
     /// Interruption points made incoming or outgoing in a chain (`Incoming`, `Outgoing`), or with an empty value taken
     /// from their arrows again (page row, symbol rows and ids).
     InterruptionDirection(usize, Vec<(usize, u64)>, String),
+    /// Interruption points given one name (page row, symbol rows and ids).
+    InterruptionName(usize, Vec<(usize, u64)>, String),
     /// The placement scheme (ID or name) placed again at the symbol with the id.
     ApplyScheme(u64, String),
     /// The properties placed at the symbol with the id saved as a scheme of the name.
@@ -135,19 +140,35 @@ fn page_name(prj: &Project, page: usize) -> Result<String, String> {
     Ok(full)
 }
 
-/// The point `before` as drawn replaced by `after`, and the wires of its connection take its values but the number (read from the point), as an open edit.
-fn open_conn_def(session: &mut Session, page: usize, before: &ConnDef, after: &ConnDef) -> Result<(), String> {
+/// The connection definition points (and the wires changed with them) as drawn, each replaced by the second, and the wires
+/// of their connections take the values of the points but the number (read from the point), as an open edit.
+fn open_conn_defs(session: &mut Session, page: usize, objects: Vec<(Object, Object)>) -> Result<(), String> {
     let prj: &Project = &session.prj;
-    let now = check(prj, page, before.id, |pg| pg.conn_defs.as_slice(), |c| c.id)?;
-    if !same(now, before) {
-        return Err(EngineError::Stale(format!("connection definition {}", before.id)).to_string());
-    }
     let mut next = prj.clone();
-    if let Some(c) = next.pages[page].conn_defs.iter_mut().find(|c| c.id == before.id) {
-        *c = after.clone();
+    let mut points = Vec::new();
+    for (before, after) in objects {
+        // Refuses an object that changed since the frame.
+        replace(prj, page, before, after.clone())?;
+        let pg = &mut next.pages[page];
+        match after {
+            Object::ConnDef(after) => {
+                points.push(after.id);
+                if let Some(c) = pg.conn_defs.iter_mut().find(|c| c.id == after.id) {
+                    *c = *after;
+                }
+            }
+            Object::Wire(after) => {
+                if let Some(w) = pg.wires.iter_mut().find(|w| w.id == after.id) {
+                    *w = *after;
+                }
+            }
+            other => return Err(EngineError::Invalid(format!("object {} has no values of a wire", other.id())).to_string()),
+        }
     }
     let open_net = Netlist::build(&next, false);
-    conndef::apply(&mut next, &open_net, page, after.id);
+    for id in points {
+        conndef::apply(&mut next, &open_net, page, id);
+    }
     let ops = engine::diff(prj, &next);
     open(session, ops)
 }
@@ -170,17 +191,6 @@ fn assignment(prj: &Project, page: usize, id: u64) -> Done {
     Done::Assigned(result.summary(), result.unassigned() > 0)
 }
 
-/// The interruption points at the rows of the page made incoming or outgoing in a chain, or with an empty `direction`
-/// taken from their arrows again, as one undo step.
-fn set_interruption_direction(session: &mut Session, page: usize, rows: &[(usize, u64)], direction: &str) -> Result<(), String> {
-    edit_copy(session, "set_interruption_direction", |prj| {
-        for id in symbol_ids(prj, page, rows)? {
-            openecraft_core::properties::put(prj, &openecraft_core::properties::Object::Function(id), references::DIRECTION_PROPERTY, direction);
-        }
-        Ok(())
-    })
-}
-
 /// Runs the step of a frame. Open edits change nothing when what they ask is what the project holds already; a step
 /// that fails changes nothing and gives the reason.
 #[allow(clippy::too_many_lines)]
@@ -193,9 +203,24 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             }
             Ok(Done::Nothing)
         }
+        Step::Several { page, routing, objects } => {
+            let changed: Vec<(Object, Object)> = objects.into_iter().filter(|(a, b)| !same(a, b)).collect();
+            if changed.iter().any(|(a, _)| matches!(a, Object::ConnDef(_))) {
+                open_conn_defs(session, page, changed)?;
+                return Ok(Done::Nothing);
+            }
+            let ops = |prj: &Project| changed.into_iter().map(|(a, b)| replace(prj, page, a, b)).collect::<Result<Vec<_>, String>>();
+            if routing {
+                session.edit_typed(engine::Origin::Editor, "set_junction_routing", ops)?;
+            } else {
+                let ops = ops(&session.prj)?;
+                open(session, ops)?;
+            }
+            Ok(Done::Nothing)
+        }
         Step::OpenConnDef { page, before, after } => {
             if !same(&before, &after) {
-                open_conn_def(session, page, &before, &after)?;
+                open_conn_defs(session, page, vec![(Object::ConnDef(before), Object::ConnDef(after))])?;
             }
             Ok(Done::Nothing)
         }
@@ -303,7 +328,14 @@ pub fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Res
             Ok(Done::Nothing)
         }
         Step::InterruptionDirection(page, rows, direction) => {
-            set_interruption_direction(session, page, &rows, &direction)?;
+            let ids = symbol_ids(&session.prj, page, &rows)?;
+            let direction = if direction.is_empty() { "arrow" } else { &direction };
+            run_named(session, plugins, "set_interruption_direction", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "direction": direction }))?;
+            Ok(Done::Nothing)
+        }
+        Step::InterruptionName(page, rows, name) => {
+            let ids = symbol_ids(&session.prj, page, &rows)?;
+            run_named(session, plugins, "rename_interruption_points", json!({ "page": page_name(&session.prj, page)?, "ids": ids, "name": name }))?;
             Ok(Done::Nothing)
         }
         Step::ApplyScheme(id, name) => {

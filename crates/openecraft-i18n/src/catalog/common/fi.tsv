@@ -5,6 +5,7 @@
 (no structure)	(ei rakennetta)
 (none)	(ei mitään)
 (optional)	(valinnainen)
+(several)	(useita)
 --json needs a JSON object	--json vaatii JSON-objektin
 2D view	2D-näkymä
 3D	3D
@@ -202,7 +203,7 @@ Deny	Estä
 Depth	Syvyys
 Descending	Laskeva
 Description	Kuvaus
-Description (page macros: default the page description)	Kuvaus (sivumakrot: oletuksena sivun kuvaus)
+Description (for a whole page: default the page description)	Kuvaus (koko sivulle: oletuksena sivun kuvaus)
 Designation	Nimitys
 Device	Laite
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Laite (aurinkosähkögeneraattori), johon moduulit kuuluvat; sen osat laskevat ne silloin osaluetteloon
@@ -386,7 +387,7 @@ Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Inverter	Invertteri
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Se ei ole näiden nimien omistajien yhteistyökumppani, hyväksymä eikä sponsoroima.
 Italic	Kursivointi
-Item ids (default: the whole page as a page macro)	Kohteiden tunnisteet (oletus: koko sivu sivumakrona)
+Item ids (default: the whole page)	Kohteiden tunnisteet (oletus: koko sivu)
 Items	Kohteet
 Its MPP tracker (input), from 1	Sen MPP-seurain (tulo), alkaen 1
 Job	Työ
@@ -612,6 +613,7 @@ Not rated	Ei arvioitu
 Not signed	Ei allekirjoitettu
 Not tested	Ei testattu
 Not valid answers of the wizard: {}	Ohjatun toiminnon vastaukset eivät kelpaa: {}
+Not verified	Ei todennettu
 Note	Huomautus
 Notes	Huomautukset
 Number	Numero
@@ -627,6 +629,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Päällä
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
+Open	Avoin
 Open link	Avaa linkki
 Open the dialogs again that were open at exit in the reopened project	Avaa uudelleen avatussa projektissa lopetettaessa auki olleet valintaikkunat uudelleen
 OpenECraft	OpenECraft
@@ -669,6 +672,7 @@ Page templates	Sivumallit
 Page to put it under	Sivu, jonka alle se sijoitetaan
 Page type	Sivutyyppi
 Page {}	Sivu {}
+Page {} is generated and cannot be edited	Sivu {} on luotu automaattisesti, eikä sitä voi muokata
 Page {} is no report page	Sivu {} ei ole raporttisivu
 Page {} of {}	Sivu {} / {}
 Page {}: {}	Sivu {}: {}
@@ -842,7 +846,6 @@ Roof	Katto
 Room	Tila
 Room (location, e.g. +ROOM1); without: every room	Tila (sijainti, esim. +ROOM1); ilman: jokainen tila
 Rooms	Tilat
-Rotation	Kierto
 Round	Pyöreä
 Route	Reititä
 Routing	Reititys
@@ -985,6 +988,7 @@ The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Häikäisyä arvioidaan oletetuilla istumapaikoilla: ruudukossa, istuen, tilan molempia akseleita pitkin katsoen
 The glare rating UGR {} is above its limit of {}	Häikäisyluku UGR {} ylittää rajansa {}
+The history of the project folder cannot be written: {}	Projektikansion historiaa ei voi kirjoittaa: {}
 The history segment {} fails its hash chain or cannot be read; project_history lists the details	Historiaosuus {} rikkoo tiivisteketjunsa tai sitä ei voida lukea; project_history näyttää yksityiskohdat
 The identifier must not be empty	Tunnus ei saa olla tyhjä
 The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntaisesti
@@ -1118,9 +1122,9 @@ Wiring	Johdotus
 Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation	Siellä tehdään työtä, joka on vaarallista pimeässä: alue pitää kymmenyksen valaistusvoimakkuudestaan, vähintään 15 lx, hätäkäytössä
 Working plane	Työtaso
 X (mm)	X (mm)
-X position in mm (window macros)	X-sijainti millimetreinä (ikkunamakrot)
+X position in mm (not for a whole page)	X-sijainti millimetreinä (ei koko sivulle)
 Y (mm)	Y (mm)
-Y position in mm, downwards (window macros)	Y-sijainti millimetreinä, alaspäin (ikkunamakrot)
+Y position in mm, downwards (not for a whole page)	Y-sijainti millimetreinä, alaspäin (ei koko sivulle)
 Yes	Kyllä
 Yes / no	Kyllä / ei
 Zoom in	Lähennä
@@ -1182,9 +1186,7 @@ yes	kyllä
 {} on page {}	{} sivulla {}
 {} parts	{} osaa
 {} projects	{} projektia
-{} symbols	Symboleja: {}
 {} users	{} käyttäjää
-{} wires	{} johtoa
 {} × {} × {} mm	{} × {} × {} mm
 {}, together with the wire to {}	{}, yhdessä johtimen {} kanssa
 {}: {}	{}: {}

@@ -34,7 +34,7 @@ fn assert_changed(q: &mut PanelQueries, prj: &Project, changes: Option<&ChangeSe
     let (qw, qo) = q.wiring(prj, &conns);
     assert!(qw == wiring, "{what}: wiring");
     assert!(qo == open, "{what}: open wires");
-    assert!(q.ends(prj, &conns) == Ends::new(prj, &conns), "{what}: ends");
+    assert!(*q.ends(prj, &conns) == Ends::new(prj, &conns), "{what}: ends");
     assert!(q.field(prj, &conns) == field::plan(prj, &conns), "{what}: field plan");
     assert!(q.changes(prj) == crate::revision::pending(prj), "{what}: revision changes");
     let weights: Vec<_> = prj.layout.enclosures.iter().map(|e| panel::enclosure_weight(prj, e)).collect();
@@ -47,7 +47,7 @@ fn assert_analysis(q: &mut PanelQueries, prj: &Project, what: &str) {
     let contents = crate::routing3d::duct_contents(prj, &a.routing);
     assert!(q.duct_fill(prj, &a.wiring, &contents) == panel::duct_fill(prj, &a.wiring, &contents), "{what}: duct fill");
     assert!(a.duct_fill == panel::duct_fill(prj, &a.wiring, &contents), "{what}: analysis duct fill");
-    assert!(a.ends == Ends::new(prj, &a.connections), "{what}: analysis ends");
+    assert!(*a.ends == Ends::new(prj, &a.connections), "{what}: analysis ends");
 }
 
 #[test]

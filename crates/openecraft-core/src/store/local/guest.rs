@@ -47,10 +47,15 @@ pub enum Event {
     /// The project as the files hold it after a fold of the host, which holds every
     /// transaction up to `seq`: what the guest shows from now on.
     Reload { seq: u64, project: Box<Project> },
+    /// Steps the host had confirmed and left out since, of this guest or others. A [`Event::Reload`] without them follows.
+    LeftOut(Vec<super::LeftOutStep>),
     /// The host does not take the changes of this program, which could not write to the folder
     /// ([`Failed::NotAdmitted`]): the transaction of the first id and those sent after it are
     /// dropped, and a [`Event::Reload`] follows.
     NotAdmitted { ids: Vec<u64>, why: String },
+    /// The host folded for [`Guest::fold`]: its files have every transaction sent before that it did not refuse; or why
+    /// it did not. A host that goes before gives [`Event::Gone`] only.
+    Folded(Result<(), String>),
     /// The host does not answer (it closed or was killed): why.
     Gone(String),
     /// The host's user has not let this computer in yet: the code both screens show (empty while the host does not show the request), who
@@ -78,8 +83,12 @@ pub struct Guest {
     client: Client,
 }
 
-/// A transaction to send, by id, and while the host is of this program what keeps it awaited.
-type Job = (u64, Txn, Option<Awaited>);
+/// What the sender asks of the host, and while the host is of this program what keeps it awaited.
+enum Job {
+    /// A transaction to send, by id.
+    Txn(u64, Box<Txn>, Option<Awaited>),
+    Fold(Option<Awaited>),
+}
 
 /// What the threads of a guest share.
 #[derive(Clone)]
@@ -183,10 +192,10 @@ impl Guest {
     pub fn start(client: Client, manifest: &Path, resend: Vec<(u64, Txn)>, wake: Wake) -> std::io::Result<Guest> {
         let (jobs, todo) = mpsc::channel();
         let (tell, events) = mpsc::channel();
-        let in_process = (super::PROGRAM.get() == Some(&client.host.pid)).then(|| client.awaited_name());
+        let in_process = client.is_of_this_program().then(|| client.awaited_name());
         let stop = Arc::new(AtomicBool::new(false));
         for (id, txn) in resend {
-            _ = jobs.send((id, txn, in_process.as_deref().map(Awaited::new)));
+            _ = jobs.send(Job::Txn(id, Box::new(txn), in_process.as_deref().map(Awaited::new)));
         }
         let link = Link { client: client.clone(), manifest: manifest.to_path_buf(), tell, wake, told: Arc::default() };
         let (sending, stopped) = (link.clone(), Arc::clone(&stop));
@@ -214,7 +223,14 @@ impl Guest {
     /// Sends the transaction `id` to the host after those sent before.
     pub fn send(&self, id: u64, txn: Txn) {
         if let Some(jobs) = &self.jobs {
-            _ = jobs.send((id, txn, self.in_process.as_deref().map(Awaited::new)));
+            _ = jobs.send(Job::Txn(id, Box::new(txn), self.in_process.as_deref().map(Awaited::new)));
+        }
+    }
+
+    /// Asks the host to fold after the transactions sent before (Save): [`Event::Folded`] tells what came of it.
+    pub fn fold(&self) {
+        if let Some(jobs) = &self.jobs {
+            _ = jobs.send(Job::Fold(self.in_process.as_deref().map(Awaited::new)));
         }
     }
 
@@ -263,7 +279,18 @@ fn send(link: &Link, todo: &Receiver<Job>, stop: &AtomicBool) {
                 return;
             }
         }
-        let Some((id, txn, _awaited)) = job.or_else(|| todo.recv().ok()) else { return };
+        let (id, txn, _awaited) = match job.or_else(|| todo.recv().ok()) {
+            Some(Job::Txn(id, txn, awaited)) => (id, txn, awaited),
+            Some(Job::Fold(_awaited)) => {
+                link.tell(match link.client.fold() {
+                    Ok(_) => Event::Folded(Ok(())),
+                    Err(Failed::Unanswered(why) | Failed::OtherKey(why)) => return link.tell(Event::Gone(why)),
+                    Err(failed) => Event::Folded(Err(failed.to_string())),
+                });
+                continue;
+            }
+            None => return,
+        };
         let mut told = None;
         let mut asked = link.client.hand_over(&txn);
         // Kept until the host's user lets this computer change the project, or does not.
@@ -288,7 +315,13 @@ fn send(link: &Link, todo: &Receiver<Job>, stop: &AtomicBool) {
             Err(failed) => failed,
         };
         // Those sent after it were made on what the host did not take.
-        let ids = std::iter::once(id).chain(todo.try_iter().map(|(id, ..)| id)).collect();
+        let (mut ids, mut folds) = (vec![id], Vec::new());
+        for job in todo.try_iter() {
+            match job {
+                Job::Txn(id, ..) => ids.push(id),
+                fold => folds.push(fold),
+            }
+        }
         link.tell(match failed {
             Failed::NotAdmitted(why) | Failed::Denied(why) => Event::NotAdmitted { ids, why },
             Failed::Refused(why) | Failed::Unanswered(why) | Failed::OtherKey(why) | Failed::Waiting(_, why) => Event::Refused { ids, why },
@@ -297,6 +330,8 @@ fn send(link: &Link, todo: &Receiver<Job>, stop: &AtomicBool) {
         if link.tell_reload(stop).is_none() {
             return;
         }
+        // The host folded for the files just read.
+        folds.iter().for_each(|_| link.tell(Event::Folded(Ok(()))));
     }
 }
 
@@ -325,8 +360,11 @@ fn follow(link: &Link, stop: &AtomicBool) {
                     link.tell(Event::Txn { seq, txn });
                 }
             }
-            Ok(Answer::Gap { epoch: now, floor }) => {
+            Ok(Answer::Gap { epoch: now, floor, left_out }) => {
                 backoff = Duration::ZERO;
+                if !left_out.is_empty() {
+                    link.tell(Event::LeftOut(left_out));
+                }
                 let Some(seq) = link.tell_reload(stop) else { return };
                 (after, epoch) = (seq.max(floor), now);
             }

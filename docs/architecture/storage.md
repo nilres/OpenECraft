@@ -316,7 +316,9 @@ another standard the kinds that belong to a standard ([plan 3.6](../roadmap/plan
   (`component_classes`). They are written as the macro library has them, tags as text, so their hash is that of the same
   macro in any other project. The first save or commit of a folder of layout 30 only raises its layout; a project
   without such a macro gets no other file or key. Older builds refuse a folder of layout 31 by its layout and an archive
-  of it by the archive version 22.
+  of it by the archive version 22. Those of the other standards (plan 3.6 PR 9) are the files
+  `library/<standard>/component_class/<stem>.json` of the same layout and archive version: no release and no build of
+  layout 31 wrote any before, and one that finds them leaves them alone.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds and the pinned items are the field
   `Project::standards`, kept in the index
   (`project.json`; none while General is alone); General's items stay the project's own
@@ -906,9 +908,19 @@ undoable command that lists first. There is no index of links yet, so any text o
 ID of an item counts as a reference, followed from item to item; an item mentioned by chance stays. It judges the kinds
 whose use the project records (`JUDGED`); items used by hand (`BY_HAND`: page templates, 3D macros, scripts, report and
 view definitions, report forms, import schemes, export profiles) and those in place of a built-in one stay and are named.
-What a revision shows stays and is listed, and the items of the other standards are not touched. Not built yet: the
-filter by structure and the planning data of compress, synchronising (3.4), the
-journal fold and the history entry (3.26); the editor's window offers all five.
+What a revision shows stays and is listed, and the items of the other standards are not touched. The editor's
+window offers all five.
+`compress_project` takes a filter by structure and the planning data (#2271). With `within` (`=A1+CAB1`, `=A*`; the
+patterns of work areas) only what has a place within the structure is removed: identifiers, planning data and the unknown
+property rows of pages, symbols, devices and cables. What has none (parts, dictionary, arrangements, page codes, the
+project's own rows) stays, since a filter must not change what it leaves out. `planning` (default false, as the planned
+power and voltage are nowhere else) removes what `planning::completed` finds: planned devices refined into a device that
+exists, with no planned value still to be transferred, and containers and segments whose whole content is completed.
+Synchronising from a master or another project is `sync_library` and `publish_library` for the library items (3.8, 3.13);
+the other settings are taken over with a settings file (`export_settings`, `import_settings`), not compared. The journal is folded before a folder is reorganised by the editor and by the program that
+hosts it; `reorganize_project` refuses a folder whose journal still holds changes. Not built yet: unplaced functions and
+connections in compress ([F01.7](../roadmap/phase-4-parity/01-project.md#f01-7)), and the maintenance entry of a
+reorganisation in the history, whose lines are operations only.
 Collected files (#1799): a plain file put into `documents/` would be in no archive or copy, and a save may remove it. So
 the project holds them, `Project::collected_files` (`openecraft_core::collected_files`), written to `documents/` by
 their hash like every embedded document, and a link names one: `document:<name>`, read through that list, also where
@@ -947,6 +959,8 @@ The other ways to write a project:
   new files of a recorded save are lost, the save is given up while no file took its place, and the project is refused
   otherwise, as is one whose journal cannot be read: it never opens as a mix. A file another program changed before the
   save took its place is kept. Both are told: by the command line and the editor, on the server in its log and to the administrators.
+  A session that saves again after such a save knows the files that did not take their place as they were before it
+  (`Tracked`): its changes in them are written again, or merged or named as changed by both, never taken for the other program's.
 - **The revision of a project on the server** is in a state file beside it, written after the project. It names a
   fingerprint of the files (`Tracked::fingerprint`): files that are not those of the revision, because the state file was
   not written or another program changed them, get a revision of their own at the next start.
@@ -960,10 +974,11 @@ The other ways to write a project:
   (`<file>.unsaved-copy-<n>`) until it is on the disk. A crash then can leave the project file damaged; the message of an
   open that fails names the copy. In a folder that lets the user make no file, it is written in place without a copy.
   A save compares the hash of the file with the one it had when this program read or last wrote it (`seen_file`, kept
-  between runs of the editor), again just before the new content takes its place. A file another program changed is not
+  between runs of the editor), again before every try of the rename, which another program that holds the file can refuse
+  for a moment, and before a write in place, once the lock is held. A file another program changed is not
   written over: the editor asks, the command line and the MCP server end with `changed_elsewhere`. Overwriting on purpose
-  keeps the other content as `<file>.replaced-<n>` first. A change in the instant between the last look and the rename
-  is not noticed.
+  keeps the other content as `<file>.replaced-<n>` first and looks again: a version written meanwhile is kept in place of
+  that one. A change in the instant between the last look and the rename is not noticed.
 - **One program at a time writes a project folder:** a commit, a save, a new project ID, a repair, `fmt`, the end of a git
   merge and the finish of a stopped step hold the lock `.save/turn` of the operating system (`fold::turn`) from their
   look at the files to the last rename. Others wait up to 10 s, then end with `locked`; the lock goes with a program
@@ -1114,6 +1129,17 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   discards (they wait for the newest file format, or a fold failed) leave the journal when the project is closed or
   replaced (`Session::discard_unfolded`, `journal::discard`): the lines of the session and those this client replayed,
   never those of another client, nor the steps of other programs the session had confirmed (PR 5).
+  Which steps may still go in: changes made again on files another program changed (a fold that kept foreign files, a
+  replay on open or at a takeover, a merge of git) are judged step by step by the project as it is then
+  (`store::redo`): released pages (`model::released::changed`), protection, sections held by branches, rights, and for
+  the step of a program the sign-off rules (`signoff::gate`, given to the store, which lies below). A step that may not go in is left out whole, and so is one that builds on
+  it. That of a person becomes a conflict with its reason (`engine::replay::LeftOut`), that of a program is refused and
+  named. A guest whose confirmed step is left out hears it with the answer that makes it read the files again
+  (`Answer::Gap`, `left_out`; a program before it reads the answer without the field). The conflicts not decided are
+  in `journal/undecided.json` (`store::undecided`), written before the fold that counts their lines as done and
+  rewritten when they are decided; the lines `undecided_conflicts` earlier versions left in the journal are read as
+  conflicts and never applied. A version before the file ignores it. An undo or redo never changes a page that is
+  released before and after it (`History::undo`).
   Built (3.26 PR 4): before a fold or a replay drops a segment of `journal/`, its lines go to the history
   (`store::journal_history::keep`), `history/<client>/<date>-<session>.jsonl`, by the client, session and day (UTC) of
   each line, in the order of their numbers; a line at or below the highest number of its segment is there already
@@ -1539,10 +1565,53 @@ it runs at once on the calling thread; the command line and the servers do not u
   tells the result when the job is over (`App::tell_saves`). Edits made meanwhile have lines above the folded number, so
   the project counts as changed again. The question about unsaved changes, a close, an open of another project and
   `save_project` of an agent wait for it. The host of the folder and its journal stay: such a Save no longer attaches the
-  folder anew. A job that fails or finds files another program changed is never told as saved: the window
-  saves again on its own thread as before, which takes such files in or tells the error. With an edit in progress that
+  folder anew. A job that fails or finds files another program changed is never told as saved: such files are
+  read beside the window and the Save goes on after it (below); after another error the window saves again on its own thread. With an edit in progress that
   waits for its end (`Session::save_unmade`), still shown as "Saving…". A Save that meets such files with an edit still
-  open (`Session::fold_now`) ends the edit first: they are only read in with nothing open.
+  open (`Session::fold_now`) ends the edit first: they are only read in with nothing open. A Save asked for with an edit
+  open (a value being typed, a drag) ends it the same way before the job starts: the files get what the window shows, and
+  what the user goes on with is the next step.
+- **Files another program changed** in a project folder are read by a job (`session/reading.rs`), which also makes the changes
+  made here on them again (`replay::redo`, the table below). Nothing is written into the folder until the result is in place, as the read makes
+  the files known to the program: a fold in between would write over them. The window puts the result in place with no edit
+  open. After steps made meanwhile a further job makes the changes again on the files read, three times at most, then the
+  window does. Where both changed one value the files keep theirs and the conflict is listed. A Save that met such files
+  goes on by itself afterwards, also when only the comparison of the whole project found them, and a fold a guest asked for
+  is answered after it. After a panic of the
+  job nothing is folded until the files are read. A host that lost the lease of a share meanwhile leaves them to the new one.
+
+  Each file is compared with what this program last wrote into it (`Foreign::held`, `replay::as_written`): the project at the
+  last fold that wrote the file, not at one that kept it; the project as read where none did. For each value and object:
+
+  | In the files | Here, since it was last written | Result |
+  | --- | --- | --- |
+  | As last written | Not changed | Stays |
+  | As last written | Changed, deleted or taken back | As here |
+  | Changed or deleted by others, also to an older value of ours | Not changed | As in the files |
+  | Changed by others | Changed to the same | That |
+  | Changed or deleted by others | Changed otherwise | As in the files, a conflict |
+  | Changed by others | Deleted | Stays as in the files, a conflict |
+  | Another object under the ID | New | As in the files, a conflict |
+  | The page is gone | Object moved to it | Stays on the page the files have it on, a conflict |
+  | On no page: the fold wrote the page it came from and kept the new one, which is gone | Object moved to it | Lost, a conflict: no page is left to put it on |
+  | On the page it came from, a file the fold kept, and on the new one | Moved to a page the fold wrote, perhaps deleted or moved on since | As here; on the old page, a conflict, where others changed it there |
+
+  A field in several files (`data/devices/…`, `data/cables/…`, the parts) counts file by file: where a fold kept some of them, the
+  field is put together from the files last written, those kept as they were before that fold. The pages are not split for it:
+  a drawing on disk would be read from a file others may have changed.
+
+  Limit: a field stays as it was before the fold where one of its kept files has a name the project does not write (a folder of
+  an older layout), or where its files cannot be split or joined (no case known). A change that fold wrote and that is taken
+  back before the read is over then stays, and one made on top of it is a conflict the files win.
+
+- **Save of a guest** (`Session::save_beside` of a session that follows a host) writes no file: it asks the host to fold,
+  after the steps sent to it before (`Guest::fold`, the request `Fold` of the protocol, so an older host answers it too),
+  and the status bar shows "Saving…" until the answer. An edit made meanwhile is sent after it and is no part of the
+  Save. The host's reason is told once when it could not write; it has the steps in its journal and tries again itself.
+  When the host goes first, the guest saves as the next host, or asks that one. Before, the guest wrote the whole project
+  over the files of its host and attached the folder anew.
+- **The fold a guest asks for** (`Session::answer_folds`) is written beside the window of the host too, and answered once
+  it is over. One asked for while a fold is written gets the next one, which has what the guest sent before.
 - **Save as a project folder** (`Session::save_as_beside`, `session/saving_as.rs`) is a job in the same place, so no fold is
   written while it runs. What the folder of before lacks is folded into it first, and files that fold kept because another
   program changed them are read in (`Session::settle_foreign`); if they cannot be read, the Save as fails and says why.
@@ -1562,6 +1631,75 @@ it runs at once on the calling thread; the command line and the servers do not u
   them. The project does not move while an edit is open, requests of other programs are answered or git changes the
   folder of before. A failure is told and changes nothing. No other window opens the new folder meanwhile
   (`Session::saving_to`), and Save waits for the move. A project without a folder gets its first one the same way.
+  A guest stays one until the move, so its host gets the edits made meanwhile; what other programs change meanwhile gets
+  into the new folder with the fold after the move. When the host goes during it, the guest takes its place only as it
+  leaves the folder, or once the Save as failed.
+- **Save as over a project folder** is the same job with another write (`Kind::Over`): the folder is saved over as one step
+  of `store::fold`, its files compared in the job, and it keeps its project ID, so a crash leaves the one or the other
+  project. It has a manifest at once: another program may open it before the session moves. What every program changes that
+  writes or opens a folder (the manifest, the index, the hashes, the list of the journal) is looked at when the job ends
+  and at the move; after a change the files are read before the next fold. Where the editor asked whether the project there
+  may be replaced, the save looks at it once more (`LastLook`): one changed since stays as it is. A folder is looked at
+  once the save has its turn (`.save/turn`) and before it changes anything (`ProjectFolder::save_over_if`), a file or
+  split project before its new content is written beside it. A save on the thread of the window, where no job can save,
+  takes the same look. A Save as that waits for the files of the project (`App::after_files`) looks when it runs, and compares
+  with the project as it was when the user agreed.
+- **Save as a file,** and Save of a project in one (`Session::save_file_beside`, `Kind::File`): the front end gives the
+  function that writes it (backup, check for a newer format, a file beside it renamed over; a split project only its
+  changed files), the job runs it. The record of the counter is kept before the file is written. The edits made meanwhile
+  are not in the file: the project counts as changed. Files of a split project that another program changed are kept;
+  then the whole project is read by a job (`Session::read_kept_beside`) and what was edited since the first job started is
+  made on it again, as after a merge of git. Where both changed one value, theirs stays and the conflict is listed.
+  After an error the session keeps the stamps of the files the job wrote: the next access may finish such a save.
+  The job makes the comparison of `seen_file` with what the session knew at its start (`Known`) and hands back what it
+  wrote. For a file another program changed the window asks in the next frame, and a close with Save waits for the answer;
+  Overwrite is the same job again.
+- **The lock of the folder** (`fold::turn`) is taken by the jobs that write it, those of a host for its guests too, so
+  the window does not wait for another program that writes. It still may, up to 10 s, where a function of the window folds
+  itself (below). When a Save got no turn, or files kept changing under it, its reason is told and the window does not try
+  itself (`Session::take_save_refused`); the changes stay in the journal and the next fold writes them.
+- **Before the project is left or its folder reorganised** (`Session::settle`, `session/settling.rs`) the editor asks in its
+  frames whether every project folder is written and the files of other programs are read; the action goes on once they are
+  (`App::go_on_leaving`), and the status bar shows "Saving…" with Cancel, which takes the action back. What is waited for is
+  the project as it was when this was asked for: what the user, a guest or an agent changes since goes with the last fold, on
+  the window's thread, so that nobody can hold up the close. An edit under way ends once, in the projects that are left only.
+  A project window that was closed goes then too; only its folder is waited for, the other projects are folded as ever, and
+  Cancel brings the window back. In a minimised window `App::logic` goes on with it (`App::leave_hidden`), which gets the
+  request to close once: the window is shown only for a question or an error. A fold that failed a moment ago is not tried again on the window's thread (`Session::failed_just_now`): the question about unsaved changes
+  comes at once, and the last try is made as the session ends.
+- **What needs the files with the last edits** (`App::after_files`, `openecraft/src/app/after_files.rs`) waits in the frames in the
+  same way: the commit, pull, merge and switch of the Git pane, creating, updating, merging, showing and discarding a branch,
+  the library sync and sending items back, the import of forms and property definitions, Save as, a copy, an archive, a file
+  read to compare or insert, the project database, and opening another project over this one. One waits after the other, in the
+  order asked for, each for the project it was asked for; leaving the project comes after all of them. Closing the program
+  waits for the saves and copies among them, stays when one fails, and drops the rest, which is told; closing the window of a
+  project does the same for that project. Cancel in the status bar
+  takes them back. While another project waits to be opened the window shows only that, and changes made since the user agreed
+  to leave the one before are asked about (`App::open_over`). What the user edits meanwhile is written first, three times at most;
+  then the function folds itself. Where another project or branch is shown by then it is not done, and that is told; a project saved as another file meanwhile
+  is the same one. After
+  a fold that failed it runs and refuses with the reason (`Session::fold_settled`). The panes grey out what waits. The state of
+  the repository is read once the last edits are in the files. A Save while the files of a split project are read is
+  made after the read (`Session::save_after_read`), or not at all when they cannot be read.
+- **The takeover** of a folder whose host went (`session/taking.rs`, `Session::take_over_beside`) runs as a job: the claim of the
+  lock or the lease, or the connection to the program that was faster, then the read of the files, of the lines the old host left,
+  of the history and of the conflicts not decided, and whether another program changed files, for which the window judges the
+  steps (`store::redo`). The session stays a guest without a host meanwhile: it writes nothing, keeps its steps, and what others ask
+  the new host waits in its listener. The window puts the result in place once no edit is open, with the steps made since, whose
+  numbers come after all it saw. Where the folder cannot be had it asks again after half a second (`RETAKE`). A session that could
+  neither host nor join a share tries again the same way (`Session::retry_beside`). Leaving the project waits for the job in the
+  frames. A Save as asked for meanwhile starts after it; what waits for the folds on the window's thread (`Session::finish_fold`)
+  then waits for the job too, but not the store of the state of the app (`Session::keep_committed`), whose copy has the steps. A program that ends in between has changed no file: the lines of the old host are replayed at the next open. A session
+  without a runner does all of it at once (`Session::take_over`).
+- **The lease of a share** is read by a job before the steps of guests are taken (`Session::lease_read`); they wait for it. It is
+  a second old at most, else it is read again: what fences a confirmation is the check after the flush, as before.
+- **Save as of a branch** takes any of these ways. The branch is written as ever while the job runs, has every step made
+  meanwhile, and is left when the project moves.
+- **Telling the guests** (`session/telling.rs`): the lines of the host's steps and the answers to its guests wait in one
+  queue, in their order. A job waits for the flush of the journal, checks the lease on a share, then publishes or answers;
+  the window goes on. A flush or a check that fails makes the guests read the files again, and an answer is not given
+  then, as before: the protocol is the same. A host that leaves, or lost its lease, tells what waits first. Without guests
+  the lines are published at once.
 - **A step on a branch** (`Session::flush_branch`, `session/branches.rs`) writes the operations file of the branch, whole, as a job
   started as soon as the step is committed: one write at a time, and the next one is of the newest state, so the steps
   made meanwhile are one write. Leaving, updating and merging the branch, another project and closing wait for the newest
@@ -1577,13 +1715,16 @@ it runs at once on the calling thread; the command line and the servers do not u
   change of both writes: the next open has the branch before or after.
 - **The state of the app** (eframe, every 30 seconds) waits for no fold where the journal has every change the files lack
   (`Session::keep_committed`): it asks for the flush of the journal and stores the project as one without unsaved changes,
-  so that the next start reads the folder and replays the journal. Changes without a line (a restored project, a line the
-  journal refused), folds that fail or wait for the user's answer about the file format, and a session without a runner
-  are folded first, as before.
+  so that the next start reads the folder and replays the journal, also while files of another program wait to be read. It
+  does not wait for the flush, and stores no copy for it: the next start would write the copy over the folder, with all that
+  was changed there until then. A power cut within that moment can cost these lines. An error of the journal asks for a copy.
+  Changes
+  without a line (a restored project, a line the journal refused) and a session without a runner are folded first, as before.
+  After a fold or read that failed nothing is tried here: the copy stored has the changes.
 - **Who waits** (`Session::finish_fold`, `Session::wait_folded`): closing or replacing the project, the start of a Save as, the
   switch to a branch, an archive, a copy, a new project ID, the project database, a project read to compare or insert,
   the library sync, the assistant's reads of the folder, a fold another program asks for
-  and the merge with files another program changed. The watch of the library files looks again once the fold is over.
+  and the merge with files another program changed. In the editor most of them have waited in the frames before (above) and find nothing left. The watch of the library files looks again once the fold is over.
 - **Drawings.** The fold loads the drawings whose files it writes over; until it is over the window drops no drawing and
   puts none on disk (`FolderGraphics::set_folding`).
 - **Failures.** An error, or a panic of the job, is told and tried again as before; the journal keeps the lines. The tests
@@ -1594,14 +1735,23 @@ What still runs on the window's thread:
 
 - the copy of the project at the start of a fold, a Save or a Save as, under 1 ms at 5,000 pages: it shares the pages, the
   device tables and the enclosures with the project. An edit after it copies the shared parts it changes (not measured);
-- a Save the job cannot do: with an edit still open (a value being typed, a drag), while the session follows a host as
-  its guest, and after a job that failed or found files another program changed;
-- a Save as the job does not do: as a single file or a split project, over a project that is there already (its files are
-  compared and may need an answer), of a branch, as a guest, with an edit open, and while the files of the folder of
-  before wait for a merge or for another program's changes;
-- the copy of the project the autosave takes when the state of the app is stored;
-- the flush of the journal for every transaction while other programs follow this window as its guests, who are told of
-  a transaction only once it is on the disk (3 to 7 ms on a local disk).
+- the copy of the project the autosave takes when the state of the app is stored: the same copy, under 1 ms. It waits
+  for the write of the autosave before, 30 seconds earlier, should that still run;
+- putting the files another program changed in place once they are read: the changes are made on the steps for undo too;
+- the folds of functions that need the files at once (`Session::fold_now`, `Session::fold_committed`), with the read of files
+  another program changed: the assistant's reads of the library history, whose call is answered on the window's thread, a Save
+  that cannot be made beside the window, and what was changed while the project was about to be left, or by somebody who does not
+  pause while a function waits for the files. They wait for the lock of the folder, up to 10 s;
+- one more try of a branch whose write failed, when it is left, and a job that holds the files while the project is left: a merge
+  of git is asked to stop;
+- the read of a master library, which may be on a slow share;
+- the second try of a Save whose job failed for another reason than the lock;
+- the claim of the folder, or the connection to its host, as a project is opened, and by a host on a share that lost its lease
+  while the computer slept: it looks for the new host once on this thread, then beside the window;
+- putting what a takeover read in place: the steps the files lack are made on the project and its undo steps.
+
+While the user works, the window is to wait for no write. Leaving the project and closing the window wait for the last one,
+so that nothing is lost, in the frames: the window goes on being drawn, also when a share stops answering during a write.
 
 Measured on 2026-12-23 (Windows 11 on NTFS with Defender, 32 threads, release build, the machine loaded with other builds,
 so the order of magnitude only). The parts of a fold are those of `cargo bench -p openecraft-core --bench storage -- journal

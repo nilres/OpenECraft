@@ -120,77 +120,113 @@ fn the_ratings_are_those_of_the_leading_function() {
 }
 
 #[test]
-fn a_protective_device_protects_at_the_rated_current_set_for_it() {
+fn a_protective_device_protects_at_the_rated_current_set_for_it_where_its_part_can_be_set() {
+    let both = |prj: &Project| (protective_current(prj, "-F1"), of_device(prj, "-F1").map(|p| p.rated));
     let mut prj = device("cb1", "-F1", FnKind::Breaker1, "8 - 16 A", "");
     set(&mut prj, "-F1", CURRENT, "10 A");
-    assert_eq!(protective_current(&prj, "-F1"), Some(10.0));
-    let found = of_device(&prj, "-F1").unwrap();
-    assert_eq!((found.part.as_str(), found.rated), ("P1", 10.0));
-    let told = |prj: &Project| problems(prj).iter().map(|i| i.message()).collect::<Vec<_>>();
-    assert!(told(&prj).is_empty());
-    // One current and no characteristic: not known whether it can be set, the larger current counts.
+    assert_eq!((both(&prj), of_device(&prj, "-F1").unwrap().part.as_str()), ((Some(10.0), Some(10.0)), "P1"));
+    // One current that may be the top of a range: not known.
     prj.parts[0].current = "16 A".into();
-    for (value, counts) in [("10", 16.0), ("20", 20.0)] {
+    prj.parts[0].tech_data = "Characteristic: LSI".into();
+    assert_eq!(both(&prj), (None, None));
+    // Not known whether it can be set: the larger current counts.
+    prj.parts[0].tech_data.clear();
+    for (value, counts) in [("20", 20.0), ("10", 16.0)] {
         set(&mut prj, "-F1", CURRENT, value);
-        assert_eq!((protective_current(&prj, "-F1"), of_device(&prj, "-F1").unwrap().rated), (Some(counts), counts));
-        assert_eq!(told(&prj), [format!("-F1: {value} A set for the device, but its part P1 states 16 A and not whether it can be set: the calculations take the larger, {counts} A")]);
+        assert_eq!(both(&prj), (Some(counts), Some(counts)));
+        assert_eq!(problems(&prj).iter().map(|i| i.message()).collect::<Vec<_>>(), [format!("-F1: {value} A set for the device, but its part P1 states 16 A and not whether it can be set: the calculations take the larger, {counts} A")]);
     }
-    set(&mut prj, "-F1", CURRENT, "10 A");
-    // A characteristic that is not adjustable: the part counts, and the check says so.
+    // A characteristic that is not adjustable: the part counts.
     prj.parts[0].tech_data = "Characteristic: C".into();
-    assert_eq!((protective_current(&prj, "-F1"), of_device(&prj, "-F1").unwrap().rated), (Some(16.0), 16.0));
-    assert_eq!(told(&prj), ["-F1: 10 A set for the device, but its part P1 is rated 16 A and cannot be set to that: the calculations take 16 A"]);
-    // So does the rated current of a fuse link.
+    assert_eq!(both(&prj), (Some(16.0), Some(16.0)));
+    // The rated current of a fuse is that of its links.
     prj.parts[0].tech_data.clear();
     prj.parts[0].subgroup = crate::sizing::FUSE_LINK.into();
-    assert_eq!((protective_current(&prj, "-F1"), of_device(&prj, "-F1").unwrap().rated), (Some(16.0), 16.0));
-    assert_eq!(told(&prj).len(), 1);
+    assert_eq!(both(&prj), (Some(16.0), Some(16.0)));
     // Enough without any part, nothing for one with solid links.
     prj.devices.get_mut("-F1").unwrap().parts.clear();
-    assert_eq!((protective_current(&prj, "-F1"), of_device(&prj, "-F1").unwrap().rated), (Some(10.0), 10.0));
+    assert_eq!(both(&prj), (Some(10.0), Some(10.0)));
     assign(&mut prj, "-F1", Part { subgroup: crate::sizing::SOLID_LINK.into(), ..part_with("SOLID", None, "400 A", "") });
     assert_eq!(protective_current(&prj, "-F1"), None);
 }
 
+/// What counts for a part and a value set by hand, and whether it is told.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Row {
+    /// This current, without a message: the part is set to it, or none is set.
+    Quiet(f32),
+    /// This current, with a message.
+    Told(f32),
+    /// No current, with a message.
+    Open,
+}
+
 #[test]
-fn no_way_to_write_the_current_of_a_part_lets_an_error_pass_silently() {
-    const FIXED: &str = "is rated 63 A and cannot be set to that: the calculations take 63 A";
-    const LARGER: &str = "states 63 A and not whether it can be set: the calculations take the larger, 63 A";
-    const UNREAD: &str = "cannot be read (expected as 63 A), the calculations take the 10 A set for the device: a lower current than that of the part can hide errors";
-    // The current of the part; with the characteristic C and without one what counts with 10 A set for the device, and
-    // the end of the message ("": none).
-    let rows = [
-        ("63 A", (63.0, FIXED), (63.0, LARGER)),
-        ("3 x 63 A", (63.0, FIXED), (63.0, LARGER)),
-        ("63 A (IEC 60947-2)", (63.0, FIXED), (63.0, LARGER)),
-        ("6 - 63 A", (63.0, FIXED), (10.0, "")),
-        ("6...63 A", (63.0, FIXED), (10.0, "")),
-        ("6..63 A", (63.0, FIXED), (10.0, "")),
-        ("6 … 63 A", (63.0, FIXED), (10.0, "")),
-        ("6 to 63 A", (63.0, FIXED), (10.0, "")),
-        ("6 A - 63 A", (63.0, FIXED), (10.0, "")),
-        ("630 mA", (10.0, UNREAD), (10.0, UNREAD)),
-        ("63", (10.0, UNREAD), (10.0, UNREAD)),
-        ("C63", (10.0, UNREAD), (10.0, UNREAD)),
-        ("63 AT", (10.0, UNREAD), (10.0, UNREAD)),
-        ("on request", (10.0, UNREAD), (10.0, UNREAD)),
+fn every_form_of_a_current_meets_every_value_set_by_hand() {
+    use Row::*;
+    const VALUES: [&str; 5] = ["", "10", "40", "100", "0"];
+    // The current of the part, how it can be set, and what counts without a value, for 10, 40, 100 and 0 A.
+    let kinds = [("fixed", "Characteristic: C"), ("adjustable", "Characteristic: LSI"), ("unknown", "")];
+    const RANGE: [[Row; 5]; 3] = [[Quiet(63.0), Told(63.0), Told(63.0), Told(63.0), Told(63.0)], [Quiet(63.0), Told(25.0), Quiet(40.0), Told(63.0), Told(63.0)], [Quiet(63.0), Told(25.0), Quiet(40.0), Told(63.0), Told(63.0)]];
+    const UNREAD: [[Row; 5]; 3] = [[Open, Told(10.0), Told(40.0), Told(100.0), Open]; 3];
+    let rows: [(&str, [[Row; 5]; 3]); 17] = [
+        ("63 A", [[Quiet(63.0), Told(63.0), Told(63.0), Told(63.0), Told(63.0)], [Quiet(63.0), Open, Open, Told(63.0), Told(63.0)], [Quiet(63.0), Told(63.0), Told(63.0), Told(100.0), Told(63.0)]]),
+        ("3 x 63 A", [[Quiet(63.0), Told(63.0), Told(63.0), Told(63.0), Told(63.0)], [Quiet(63.0), Open, Open, Told(63.0), Told(63.0)], [Quiet(63.0), Told(63.0), Told(63.0), Told(100.0), Told(63.0)]]),
+        ("63 A (IEC 60947-2)", [[Quiet(63.0), Told(63.0), Told(63.0), Told(63.0), Told(63.0)], [Quiet(63.0), Open, Open, Told(63.0), Told(63.0)], [Quiet(63.0), Told(63.0), Told(63.0), Told(100.0), Told(63.0)]]),
+        // With a fixed characteristic the range is that of a family of parts.
+        ("25 - 63 A", RANGE),
+        ("0.63 A", [[Quiet(0.63), Told(0.63), Told(0.63), Told(0.63), Told(0.63)], [Quiet(0.63), Told(0.63), Told(0.63), Told(0.63), Told(0.63)], [Quiet(0.63), Told(10.0), Told(40.0), Told(100.0), Told(0.63)]]),
+        ("25...63 A", RANGE),
+        ("25..63 A", RANGE),
+        ("25 … 63 A", RANGE),
+        ("25 to 63 A", RANGE),
+        ("25 A - 63 A", RANGE),
+        // Not to be read: the value set by hand is all there is, and that is told.
+        ("630 mA", UNREAD),
+        ("63", UNREAD),
+        ("C63", UNREAD),
+        ("63 AT", UNREAD),
+        ("on request", UNREAD),
         // Not above 0: as if nothing were stated.
-        ("0 A", (10.0, ""), (10.0, "")),
-        ("", (10.0, ""), (10.0, "")),
+        ("0 A", [[Open, Quiet(10.0), Quiet(40.0), Quiet(100.0), Open]; 3]),
+        // Nothing stated: the value set by hand is all there is.
+        ("", [[Open, Quiet(10.0), Quiet(40.0), Quiet(100.0), Open]; 3]),
     ];
-    for (text, fixed, unknown) in rows {
-        for (tech, (counts, told)) in [("Characteristic: C", fixed), ("", unknown)] {
-            let mut prj = device("cb1", "-F1", FnKind::Breaker1, text, "");
-            prj.parts[0].tech_data = tech.into();
-            // The same part in two rows of the device.
-            let row = prj.devices["-F1"].parts[0].clone();
-            prj.devices.get_mut("-F1").unwrap().parts.push(row);
-            set(&mut prj, "-F1", CURRENT, "10 A");
-            assert_eq!((protective_current(&prj, "-F1"), of_device(&prj, "-F1").map(|p| p.rated)), (Some(counts), Some(counts)), "{text:?} {tech:?}");
-            let found: Vec<String> = problems(&prj).iter().map(|i| i.message()).collect();
-            assert!(if told.is_empty() { found.is_empty() } else { found.len() == 1 && found[0].ends_with(told) }, "{text:?} {tech:?}: {found:?}");
+    for (text, of_kinds) in rows {
+        for ((kind, tech), of_values) in kinds.into_iter().zip(of_kinds) {
+            for (value, expected) in VALUES.into_iter().zip(of_values) {
+                for key in [CURRENT, SETTING] {
+                    let mut prj = device("cb1", "-F1", FnKind::Breaker1, text, "");
+                    prj.parts[0].tech_data = tech.into();
+                    // As a file may hold it: the properties refuse some of them.
+                    if !value.is_empty() {
+                        prj.devices.get_mut("-F1").unwrap().values.insert(key.into(), value.into());
+                    }
+                    let current = protective_current(&prj, "-F1");
+                    assert_eq!(current, of_device(&prj, "-F1").map(|p| p.rated), "one current for all: {text:?} {kind} {value:?} {key}");
+                    // A device without a current is named by the checks that need it.
+                    let told = current.is_none() || !problems(&prj).is_empty();
+                    let found = match current {
+                        None => Open,
+                        Some(i) if told => Told(i),
+                        Some(i) => Quiet(i),
+                    };
+                    assert_eq!(found, expected, "{text:?} {kind} {value:?} {key}");
+                }
+            }
         }
     }
+}
+
+#[test]
+fn a_setting_above_the_rated_current_of_the_device_is_told() {
+    let mut prj = device("cb3", "-Q1", FnKind::MotorProtection, "4 - 63 A", "");
+    set(&mut prj, "-Q1", CURRENT, "25");
+    set(&mut prj, "-Q1", SETTING, "20");
+    assert!(problems(&prj).is_empty());
+    set(&mut prj, "-Q1", SETTING, "40");
+    assert_eq!(problems(&prj).iter().map(|i| i.message()).collect::<Vec<_>>(), ["-Q1: set to 40 A, above the rated current 25 A set for the device"]);
+    assert_eq!(protective_current(&prj, "-Q1"), Some(40.0));
 }
 
 #[test]
@@ -220,7 +256,7 @@ fn a_fuse_base_with_an_unreadable_link_counts_with_the_current_set() {
 
 #[test]
 fn the_magnetic_release_of_a_motor_protection_switch_does_not_follow_its_setting() {
-    let mut prj = device("cb3", "-Q1", FnKind::MotorProtection, "10 A", "");
+    let mut prj = device("cb3", "-Q1", FnKind::MotorProtection, "6.3 - 10 A", "");
     let release = |prj: &Project| of_device(prj, "-Q1").map(|p| (p.rated, (p.instantaneous.0 * p.rated).round(), (p.instantaneous.1 * p.rated).round())).unwrap();
     let (_, lo, hi) = release(&prj);
     set(&mut prj, "-Q1", CURRENT, "8 A");
