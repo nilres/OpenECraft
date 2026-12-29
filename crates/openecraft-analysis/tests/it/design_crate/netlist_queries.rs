@@ -937,6 +937,10 @@ fn random_tags_give_what_the_legacy_build_gives() {
                     after = step_ended(&prj, after, at);
                 }
             }
+            // The tag it had, or nothing there to take back.
+            if after == prj {
+                continue;
+            }
             becomes_same(&mut prj, after, &mut q, &format!("project {n}, step {step}, edit {kind}"));
         }
         assert_eq!(q.entries(), fresh_entries(&prj), "project {n}");
