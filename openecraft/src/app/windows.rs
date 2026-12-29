@@ -901,6 +901,7 @@ impl App {
         self.new_device_window(ctx);
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
+        self.rename_pages_window(ctx);
         self.function_texts_window(ctx);
         self.tag_parts_window(ctx);
         self.cable_generation_window(ctx);

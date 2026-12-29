@@ -731,6 +731,7 @@ Cables between the same devices one after another	Kabel zwischen denselben Gerä
 Cables changed: {}, nothing to do: {}, left out: {}.	Geänderte Kabel: {}, nichts zu tun: {}, ausgelassen: {}.	Câbles modifiés : {}, rien à faire : {}, laissés de côté : {}.	Cables modificados: {}, nada que hacer: {}, omitidos: {}.
 Cables lead to the superior device	Kabel führen zum übergeordneten Betriebsmittel	Les câbles mènent à l'appareil supérieur	Los cables llevan al aparato superior
 Cables made by hand before the generated ones	Von Hand angelegte Kabel vor den erzeugten	Les câbles créés à la main avant les câbles générés	Los cables creados a mano antes que los generados
+Cables that also lie on other pages and stay: {}	Kabel, die auch auf anderen Seiten liegen und bleiben: {}	Câbles qui se trouvent aussi sur d'autres pages et restent : {}	Cables que también están en otras páginas y se quedan: {}
 Cables, tubes and pipes are routed through it from one building to the other	Kabel, Schläuche und Rohre werden durch sie von einem Gebäude zum anderen verlegt	Les câbles, flexibles et tuyaux y sont acheminés d'un bâtiment à l'autre	Los cables, mangueras y tuberías se tienden por él de un edificio a otro
 Cables…	Kabel…	Câbles…	Cables…
 Calculate in the Lighting tab starts the calculation again	Berechnen in der Registerkarte Beleuchtung startet die Berechnung wieder	Calculer dans l'onglet Éclairage relance le calcul	Calcular en la pestaña Iluminación vuelve a iniciar el cálculo
@@ -2123,6 +2124,7 @@ Functional	Funktional	Fonctionnel	Funcional
 Functions by a numbering pattern, to be placed later	Funktionen nach einem Nummernmuster, später zu platzieren	Fonctions selon un modèle de numérotation, à placer plus tard	Funciones según un patrón de numeración, para colocar después
 Functions of the parts	Funktionen der Artikel	Fonctions des articles	Funciones de los artículos
 Functions of the project data not placed yet	Funktionen der Projektdaten, die noch nicht platziert sind	Fonctions des données de projet pas encore placées	Funciones de los datos del proyecto aún no colocadas
+Functions on other pages too	Auch Funktionen auf anderen Seiten	Aussi les fonctions sur d'autres pages	También las funciones en otras páginas
 Functions taken off the page: {}, symbols left: {}	Von der Seite genommene Funktionen: {}, gebliebene Symbole: {}	Fonctions retirées de la page : {}, symboles restants : {}	Funciones quitadas de la página: {}, símbolos restantes: {}
 Functions, devices and cables of several selections in one table, with the properties you pick as columns	Funktionen, Betriebsmittel und Kabel mehrerer Auswahlen in einer Tabelle, mit den gewählten Eigenschaften als Spalten	Fonctions, appareils et câbles de plusieurs sélections dans un tableau, avec les propriétés choisies comme colonnes	Funciones, dispositivos y cables de varias selecciones en una tabla, con las propiedades elegidas como columnas
 Furniture	Möbel	Mobilier	Mobiliario
@@ -2188,6 +2190,7 @@ Give this name to the interruption points selected on the page	Diesen Namen den 
 Give this working copy a new number	Dieser Arbeitskopie eine neue Nummer geben	Donner un nouveau numéro à cette copie de travail	Dar un número nuevo a esta copia de trabajo
 Gives every selected object with the same symbol the places and settings of all texts of {}, the object selected first	Gibt jedem ausgewählten Objekt mit demselben Symbol die Plätze und Einstellungen aller Texte von {}, dem zuerst ausgewählten Objekt	Donne à chaque objet sélectionné du même symbole les emplacements et réglages de tous les textes de {}, l'objet sélectionné en premier	Da a cada objeto seleccionado con el mismo símbolo los lugares y ajustes de todos los textos de {}, el objeto seleccionado primero
 Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Gibt den Betriebsmitteln, deren Buchstaben nicht passen, den Code ihrer Klasse (alle ihre Funktionen); ein vergebenes Kennzeichen erhält die nächste Nummer	Donne aux appareils dont les lettres ne conviennent pas le code de leur classe (toutes leurs fonctions) ; un repère déjà pris reçoit le numéro suivant	Da a los dispositivos cuyas letras no encajan el código de su clase (todas sus funciones); un identificador ya ocupado recibe el número siguiente
+Gives the pages below this node another identifier	Gibt den Seiten unter diesem Knoten ein anderes Kennzeichen	Donne aux pages sous ce nœud un autre identificateur	Da a las páginas bajo este nodo otro identificador
 Gives the project folder a new project ID, e.g. a folder copied by hand that is to be a project of its own	Gibt dem Projektordner eine neue Projekt-ID, z. B. einem von Hand kopierten Ordner, der ein eigenes Projekt werden soll	Donne un nouvel ID de projet au dossier de projet, p. ex. à un dossier copié à la main qui doit devenir un projet à part entière	Da a la carpeta del proyecto un nuevo ID de proyecto, p. ej. a una carpeta copiada a mano que ha de ser un proyecto propio
 Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them	Gibt den Fenstern des gewählten Raums einen üblichen Sonnenschutz, lässt ihn herunter, zieht ihn hoch oder entfernt ihn; das Tageslicht zu einem Zeitpunkt wird mit ihm berechnet	Donne aux fenêtres de la salle choisie un store courant, descend ou relève leurs stores ou les enlève ; la lumière du jour à un moment est calculée avec eux	Da a las ventanas de la sala elegida una persiana habitual, baja o sube sus persianas o las quita; la luz diurna en un momento se calcula con ellas
 Glare	Blendung	Éblouissement	Deslumbramiento
@@ -2533,6 +2536,7 @@ Its wires take their values from the potential or the project default again	Ihre
 Join	Beitreten	Rejoindre	Unirse
 Join collinear wires	Fluchtende Verbindungen zusammenfassen	Fusionner les fils alignés	Unir cables alineados
 Join identifiers that get the same text	Kennzeichen mit gleichem neuen Text zusammenführen	Réunir les identificateurs qui reçoivent le même texte	Unir los identificadores que reciben el mismo texto
+Join the devices	Betriebsmittel zusammenführen	Réunir les appareils	Unir los dispositivos
 Join the marked rows in groups of {}	Markierte Zeilen in Gruppen zu {} verbinden	Réunir les lignes marquées par groupes de {}	Unir las filas marcadas en grupos de {}
 Join the marked rows into one terminal	Markierte Zeilen zu einer Klemme verbinden	Réunir les lignes marquées en une borne	Unir las filas marcadas en un borne
 Joins	Verbindet	Relie	Une
@@ -3069,6 +3073,7 @@ New folder…	Neuer Ordner…	Nouveau dossier…	Nueva carpeta…
 New functions of a device, to be placed from the Unplaced pane later	Neue Funktionen eines Betriebsmittels, später aus dem Fenster Nicht platziert zu platzieren	Nouvelles fonctions d'un appareil, à placer plus tard depuis le volet Non placés	Nuevas funciones de un dispositivo, para colocar después desde el panel No colocados
 New graphics page	Neue Grafikseite	Nouvelle page graphique	Nueva página gráfica
 New harness	Neuer Kabelbaum	Nouveau faisceau	Nuevo mazo
+New identifier in place of {}	Neues Kennzeichen anstelle von {}	Nouvel identificateur à la place de {}	Nuevo identificador en lugar de {}
 New in the source	Neu in der Quelle	Nouveau dans la source	Nuevo en el origen
 New installation plan page	Neue Installationsplan-Seite	Nouvelle page de plan d'installation	Nueva página de plano de instalación
 New items go onto these layers	Neue Elemente kommen auf diese Ebenen	Les nouveaux éléments vont sur ces calques	Los elementos nuevos van a estas capas
@@ -3465,6 +3470,7 @@ On startup	Beim Start	Au démarrage	Al iniciar
 On the centre line, straight from the luminaires that shine in emergency operation	Auf der Mittellinie, direkt von den Leuchten, die im Notbetrieb leuchten	Sur l'axe, directement des luminaires allumés en fonctionnement de secours	Sobre el eje, directamente de las luminarias que lucen en funcionamiento de emergencia
 On the roof, joined to the air-termination conductors; move it to its place	Auf dem Dach, mit den Fangleitungen verbunden; an ihren Platz verschieben	Sur le toit, reliée aux conducteurs de capture ; la déplacer à sa place	En el tejado, unida a los conductores captadores; muévala a su lugar
 On: A1.1 becomes A3.1 when A1 becomes A3. Off: A1.1 stays	Ein: Aus A1.1 wird A3.1, wenn aus A1 A3 wird. Aus: A1.1 bleibt	Activé : A1.1 devient A3.1 quand A1 devient A3. Désactivé : A1.1 reste	Activado: A1.1 pasa a A3.1 cuando A1 pasa a A3. Desactivado: A1.1 se queda
+On: a device or cable that also lies on other pages is renamed as a whole. Off: its functions on other pages keep their tag, which separates the device, and such a cable stays	Ein: Ein Betriebsmittel oder Kabel, das auch auf anderen Seiten liegt, wird als Ganzes umbenannt. Aus: Seine Funktionen auf anderen Seiten behalten ihr Kennzeichen, was das Betriebsmittel trennt, und ein solches Kabel bleibt	Activé : un appareil ou un câble qui se trouve aussi sur d'autres pages est renommé en entier. Désactivé : ses fonctions sur d'autres pages gardent leur repère, ce qui sépare l'appareil, et un tel câble reste	Activado: un dispositivo o cable que también está en otras páginas cambia de nombre entero. Desactivado: sus funciones en otras páginas conservan su identificador, lo que separa el dispositivo, y un cable así se queda
 One KBL file (VDA 4964) per harness	Eine KBL-Datei (VDA 4964) je Kabelbaum	Un fichier KBL (VDA 4964) par faisceau	Un archivo KBL (VDA 4964) por mazo de cables
 One after the other	Einer nach dem anderen	L'un après l'autre	Uno tras otro
 One after the other, with the shortest wires between the devices as they are placed	Einer nach dem anderen, mit den kürzesten Leitungen zwischen den Betriebsmitteln, wie sie platziert sind	L'un après l'autre, avec les fils les plus courts entre les appareils tels qu'ils sont placés	Uno tras otro, con los cables más cortos entre los aparatos tal como están colocados
@@ -3730,6 +3736,7 @@ Pages sorted by designation	Seiten nach Kennzeichnung sortiert	Pages triées par
 Pages that look different, are new or were removed: {}	Seiten, die anders aussehen, neu sind oder entfernt wurden: {}	Pages dont l'aspect diffère, nouvelles ou supprimées : {}	Páginas que se ven distintas, son nuevas o se eliminaron: {}
 Pages, panel layout and plans	Seiten, Schaltschrankaufbau und Pläne	Pages, implantation d'armoire et plans	Páginas, diseño del armario y planos
 Pages: {}	Seiten: {}	Pages : {}	Páginas: {}
+Pages: {}, devices and cables renamed: {}	Seiten: {}, umbenannte Betriebsmittel und Kabel: {}	Pages : {}, appareils et câbles renommés : {}	Páginas: {}, dispositivos y cables con nuevo nombre: {}
 Pair cross-reference	Paarverweis	Renvoi par paire	Referencia cruzada por pares
 Pair objects by	Objekte zuordnen nach	Associer les objets par	Emparejar objetos por
 Pair {}	Paar {}	Paire {}	Par {}
@@ -4299,6 +4306,7 @@ Rename device	Betriebsmittel umbenennen	Renommer l'appareil	Renombrar dispositiv
 Rename devices	Betriebsmittel umbenennen	Renommer les appareils	Renombrar dispositivos
 Rename device…	Betriebsmittel umbenennen…	Renommer l'appareil…	Renombrar dispositivo…
 Rename folder…	Ordner umbenennen…	Renommer le dossier…	Renombrar carpeta…
+Rename in the page tree	Im Seitenbaum umbenennen	Renommer dans l'arborescence des pages	Cambiar el nombre en el árbol de páginas
 Rename in the whole project	Im ganzen Projekt umbenennen	Renommer dans tout le projet	Renombrar en todo el proyecto
 Rename property	Eigenschaft umbenennen	Renommer la propriété	Renombrar propiedad
 Rename the folder {} to	Ordner {} umbenennen in	Renommer le dossier {} en	Renombrar la carpeta {} a
@@ -4714,6 +4722,7 @@ Send back…	Zurücksenden…	Renvoyer…	Devolver…
 Send to back	In den Hintergrund	Mettre à l'arrière-plan	Enviar al fondo
 Sends the commits of this branch to the remote. Commits of others there are never replaced	Sendet die Commits dieses Zweigs an das Remote. Commits anderer dort werden nie ersetzt	Envoie les commits de cette branche au dépôt distant. Les commits des autres n'y sont jamais remplacés	Envía los commits de esta rama al remoto. Los commits de otros allí nunca se reemplazan
 Sends the {} lines without a translation to {}; what it answers is marked as machine-made	Sendet die {} Zeilen ohne Übersetzung an {}; was er antwortet, wird als maschinell markiert	Envoie les {} lignes sans traduction à {} ; ce qu'il répond est marqué comme automatique	Envía las {} líneas sin traducción a {}; lo que responde se marca como automático
+Separated from their functions on other pages: {}	Getrennt von ihren Funktionen auf anderen Seiten: {}	Séparés de leurs fonctions sur d'autres pages : {}	Separados de sus funciones en otras páginas: {}
 Separator	Abscheider	Collecteur	Colector
 Separator text	Trenntext	Texte de séparation	Texto separador
 Sequence	Reihenfolge	Ordre	Orden

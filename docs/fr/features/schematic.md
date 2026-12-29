@@ -284,6 +284,13 @@ refusé et les nomme. Commandes : `replace_in_structure`, `upper_case_structure`
 Le tableau montre à côté d'un identificateur renommé son nom d'origine, celui que le tableau
 a montré en premier. Une description peut avoir plusieurs lignes (Entrée).
 
+**Un autre identificateur pour les pages d'un nœud.** Dans le volet Pages, classé par structure, un double-clic sur
+un nœud ou *Renommer…* dans son menu donne aux pages en dessous un autre identificateur, avec les fonctions qui s'y
+trouvent ; le reste du projet garde l'ancien. Un appareil qui a aussi des fonctions sur d'autres pages est séparé :
+celles-ci gardent leur repère. Avec *Aussi les fonctions sur d'autres pages*, il suit en entier. Le dialogue montre
+d'abord ce qui change et ne réunit les appareils dont le nouveau repère existe déjà que sur demande. Commande :
+`rename_page_structure`.
+
 **Descriptions en plusieurs langues.** Les descriptions des identificateurs et des codes du type de document sont
 des textes du projet : le dictionnaire (*Données de projet › Langues du projet…*) les liste et les traduit, et un
 export dans une autre langue les écrit dans celle-ci, dans les cartouches et les rapports.

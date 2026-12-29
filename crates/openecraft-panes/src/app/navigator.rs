@@ -16,6 +16,8 @@ pub enum PageAction {
     Lock(openecraft_core::collab::Target, bool),
     Table,
     Section(sections_ui::SectionAction),
+    /// Another identifier for the pages below a node of the page tree.
+    Rename(page_rename_ui::Draft),
     /// A page command on this page (new page after it, delete, renumber).
     Run(usize, crate::commands::Cmd),
     /// Copies the page into another open project.
@@ -164,6 +166,11 @@ impl PageView {
     /// The first page of a group, here or below.
     fn first(&self, g: &openecraft_view::TreeNode) -> Option<usize> {
         g.rows.iter().map(|&r| self.pages[r]).chain(g.children.iter().filter_map(|c| self.first(c))).min()
+    }
+
+    /// The pages of a group, here and below.
+    fn below(&self, g: &openecraft_view::TreeNode) -> Vec<usize> {
+        g.rows.iter().map(|&r| self.pages[r]).chain(g.children.iter().flat_map(|c| self.below(c))).collect()
     }
 
     /// Whether the page `page` is in a group, here or below.
@@ -322,9 +329,20 @@ impl PageTree<'_> {
             }
             _ => {
                 let mut action = PageAction::None;
-                openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&g.title).default_open(true), ("ptree", g.id()), |ui| {
+                let node = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(&g.title).default_open(true), ("ptree", g.id()), |ui| {
                     action = self.page_node(ui, view, g, probe);
                 });
+                let draft = || page_rename_ui::Draft::of_node(prj, g.id(), view.below(g));
+                let mut asked = node.header_response.double_clicked();
+                node.header_response.context_menu(|ui| {
+                    if ui.add_enabled(draft().is_some(), egui::Button::new(tr("Rename…"))).on_hover_text(tr("Gives the pages below this node another identifier")).clicked() {
+                        asked = true;
+                        ui.close();
+                    }
+                });
+                if let Some(draft) = asked.then(draft).flatten() {
+                    action = PageAction::Rename(draft);
+                }
                 action
             }
         }
