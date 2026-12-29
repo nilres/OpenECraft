@@ -3,7 +3,7 @@
 //! field plan, the report tables of the registered reports (generated on demand) and
 //! the issues the host's checks found.
 
-use crate::ext::Report;
+use crate::ext::{cancel::uncancelled, Report};
 use crate::harness::queries::HarnessQueries;
 use crate::harness::{topology::Topology, Harness, HarnessWire};
 use crate::index::Index;
@@ -432,7 +432,8 @@ impl Analysis {
         if self.awaits(id) {
             return self.report_db.last(id);
         }
-        let table = crate::frame::with_column_offsets(prj, || self.report_db.table(prj, self, r).unwrap_or_else(|| Arc::new((r.run)(prj, self).unwrap_or_default())));
+        // Kept beyond the check that may have asked for it: whole, also when its run is cancelled.
+        let table = uncancelled(|| crate::frame::with_column_offsets(prj, || self.report_db.table(prj, self, r).unwrap_or_else(|| Arc::new((r.run)(prj, self).unwrap_or_default()))));
         self.report_db.keep_last(id, &table);
         Some(table)
     }
@@ -468,7 +469,7 @@ impl Analysis {
     pub fn compute_report(&self, prj: &Project, id: impl Into<ReportId>) -> Option<MadeReport> {
         let id = id.into();
         let r = self.reports.iter().find(|r| r.name == id.as_str())?;
-        let (table, every) = crate::frame::with_column_offsets(prj, || self.report_db.table_apart(prj, self, r));
+        let (table, every) = uncancelled(|| crate::frame::with_column_offsets(prj, || self.report_db.table_apart(prj, self, r)));
         Some(MadeReport { id, table, every, with: (openecraft_i18n::lang(), r.stamp.as_ref().map(|s| s())) })
     }
 

@@ -244,6 +244,10 @@ impl Run {
 
 /// Cables with a core on one of the nets, with their cross-section (mm²).
 fn cables_at<'a>(prj: &'a Project, nl: &Netlist, conns: &[Connection], nets: &BTreeSet<usize>) -> Vec<(&'a Cable, f32)> {
+    // Goes through all connections, for each circuit: none once the check that asks is cancelled.
+    if crate::cancel::cancelled() {
+        return Vec::new();
+    }
     let mut tags: Vec<&str> = conns
         .iter()
         .filter(|k| !k.cable.is_empty())

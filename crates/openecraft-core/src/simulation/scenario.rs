@@ -238,6 +238,9 @@ fn play_within(run: &mut Run, steps: &[Step], work: u64, scan: &mut Scan, seen: 
     let mut waited = 0.0;
     run.allow(work);
     for step in steps {
+        if crate::cancel::cancelled() {
+            break;
+        }
         let failure = match step {
             Step::Wait(seconds) => {
                 waited += seconds.max(0.0);
