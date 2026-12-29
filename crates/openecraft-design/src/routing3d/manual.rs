@@ -2599,7 +2599,8 @@ impl Laying<'_> {
         let beside = grid::length(lane);
         // (Longer only as far as the automatic routing would go for what then runs in the ducts.)
         let length = |w: &(f32, Vec<V3>, f32)| grid::length(&w.1) + beside - w.2;
-        let weighed = |w: &(f32, Vec<V3>, f32)| length(w) + (self.automatic.free_factor - 1.0) * self.bare(&w.1);
+        // (With the rest of the lane: two that only join it at different places are the same way.)
+        let weighed = |w: &(f32, Vec<V3>, f32)| self.weighed(&grid::simplify(w.1.iter().chain(&between(lane, w.2, beside)[1..]).copied().collect()));
         let direct = best.clone();
         let as_short = |w: &(f32, Vec<V3>, f32)| auto || direct.as_ref().is_none_or(|b| 2.0 * self.bare(&w.1) < bare && length(w) < LONGER_IN_DUCTS * (grid::length(&b.1) + beside) || weighed(w) < weighed(b));
         // Asked for, or a long way in front of the devices: as a wire without control points, straight on from where the lane begins.
