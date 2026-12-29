@@ -853,7 +853,8 @@ funktionieren.
 Gezeichnete Varianten sind die Texteingabe `variant` mit den Buchstaben `A` bis `H`; ihre Elemente
 haben die Bedingung `variant = "B"`. `make_symbol_variant` (`symbol`, `variant`, `from`, `rotation`,
 `mirror`) kopiert eine, `remove_symbol_variant` (`symbol`, `variant`) entfernt eine, `set_default_symbol_variant`
-(`symbol`, `variant`) macht eine zum Standard, und die platzierten Symbole behalten ihre;
+(`symbol`, `variant`) macht eine zum Standard, `set_default_library_variant` (`library`, `variant`) für alle Symbole einer
+Bibliothek mit dieser Variante, und die platzierten Symbole behalten ihre;
 `user:lamp?variant=B` platziert sie. Die Variante `image` wird in Kontaktspiegeln für das Symbol gezeichnet und nie
 platziert (`contact_image` in den Antworten sagt, ob es sie gibt).
 

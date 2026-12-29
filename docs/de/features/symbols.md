@@ -80,7 +80,8 @@ bleiben. Befehle: `make_symbol_variant` und `remove_symbol_variant`.
 
 Bei gedrückter Strg-Taste bleibt das zu platzierende Symbol stehen, und der Zeiger um es herum wählt die Variante: die erste
 über ihm, die anderen im Uhrzeigersinn. *Als Standard* im Symboleditor bestimmt, mit welcher Variante eine neue Platzierung
-beginnt; die platzierten Symbole behalten die, mit der sie gezeichnet sind. Befehl: `set_default_symbol_variant`. Ein Rechtsklick
+beginnt; die platzierten Symbole behalten die, mit der sie gezeichnet sind. Befehl: `set_default_symbol_variant`. *Als Standard
+in der Bibliothek* tut es für alle Symbole der Bibliothek mit dieser Variante (`set_default_library_variant`). Ein Rechtsklick
 auf das Symbol im Einfügezentrum zeigt seine Varianten, und ein Klick auf eine platziert das Symbol darin. Der Symboleditor zeigt
 das nächste Symbol in derselben Variante oder meldet, dass es sie nicht hat.
 

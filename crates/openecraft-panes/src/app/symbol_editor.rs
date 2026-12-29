@@ -604,6 +604,8 @@ pub enum Step {
     /// Removes a drawn variant of the symbol.
     RemoveVariant { key: String, letter: String },
     DefaultVariant { key: String, letter: String },
+    /// Makes a variant the default of all symbols of a library that have it.
+    LibraryVariant { library: String, letter: String },
     /// Makes an arrangement (ID; empty: none) the default of the symbol or variant `key`.
     Arrangement { key: String, scheme: String },
     /// Copies the built-in symbol `key` into the project, named `name`, and draws every placement of it with the copy,
@@ -676,6 +678,11 @@ pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<(Op
         Step::Inputs { key, change } => super::edit_copy(session, "define_symbol_inputs", |prj| openecraft_core::symbol_inputs::define_symbol_inputs(prj, &key, &change))?,
         Step::MakeVariant { key, letter, from, rot, mirror } => super::edit_copy(session, "make_symbol_variant", |prj| openecraft_core::symbol_inputs::make_symbol_variant(prj, &key, letter.as_deref(), from.as_deref(), rot, mirror).map(|_| ()))?,
         Step::DefaultVariant { key, letter } => super::edit_copy(session, "set_default_symbol_variant", |prj| openecraft_core::symbol_inputs::set_default_symbol_variant(prj, &key, &letter))?,
+        Step::LibraryVariant { library, letter } => super::edit_copy(session, "set_default_library_variant", |prj| {
+            let done = openecraft_core::symbol_inputs::set_default_library_variant(prj, &library, &letter)?;
+            told = Some(tr_fmt!("Default variant {} in the library {}: {} changed, {} without this variant", letter, library, done.changed.len(), done.without.len()));
+            Ok(())
+        })?,
         Step::Arrangement { key, scheme } => super::edit_copy(session, "set_default_property_scheme", |prj| openecraft_core::props::set_default(prj, &key, &scheme).map(|_| ()))?,
         Step::RemoveVariant { key, letter } => super::edit_copy(session, "remove_symbol_variant", |prj| openecraft_core::symbol_inputs::remove_symbol_variant(prj, &key, &letter))?,
         Step::EditBuiltin { key, name, held, outside } => super::edit_copy(session, "edit_builtin_symbol", |prj| {
@@ -796,6 +803,8 @@ pub enum Action {
     /// Delete the variant of the selected symbol.
     RemoveVariant(String),
     DefaultVariant(String),
+    /// Make the variant the default of the whole library (library, letter).
+    LibraryVariant(String, String),
     /// Make an arrangement (ID; empty: none) the default of the symbol or the variant of this key.
     Arrangement(String, String),
     /// Give the symbol (key) the item number (empty: take it back).
@@ -952,7 +961,7 @@ pub fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) -
 }
 
 /// The drawn variants of the symbol: the one the canvas shows, a new one from it and its removal.
-pub fn variant_properties(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &UserSymbol) -> Option<Action> {
+pub fn variant_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u: &UserSymbol) -> Option<Action> {
     let mut action = None;
     let shown = variants::letter_of(u, &se.preview).map(str::to_string);
     ui.horizontal_wrapped(|ui| {
@@ -992,13 +1001,20 @@ pub fn variant_properties(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &UserSymb
                 }
             });
         }
-        if let Some(letter) = shown.filter(|l| variants::default_letter(u) != Some(l.as_str())) {
+        if let Some(letter) = shown.clone().filter(|l| variants::default_letter(u) != Some(l.as_str())) {
             let image = letter == variants::CONTACT_IMAGE;
             let delete = if image { tr("Delete the contact image variant").to_string() } else { tr_fmt!("Delete variant {}", letter) };
             if !image && ui.button(tr("Make default")).on_hover_text(tr("New placements start with this variant; the symbols placed keep the one they have")).clicked() {
                 action = Some(Action::DefaultVariant(letter));
             } else if icons::button(ui, Icon::Delete, &delete).clicked() {
                 action = Some(Action::RemoveVariant(letter));
+            }
+        }
+        let starts_otherwise = |o: &UserSymbol, letter: &str| o.key != u.key && o.library.trim() == u.library.trim() && variants::default_letter(o) != Some(letter) && variants::letters(o).iter().any(|l| l == letter);
+        if let Some(letter) = shown.filter(|l| l != variants::CONTACT_IMAGE && prj.symbols.iter().any(|o| starts_otherwise(o, l))) {
+            let hint = tr("New placements of every symbol of this library that has the variant shown start with it; the symbols placed keep the one they have");
+            if ui.button(tr("Make default in the library")).on_hover_text(hint).clicked() {
+                action = Some(Action::LibraryVariant(u.library.clone(), letter));
             }
         }
     });
@@ -2255,7 +2271,7 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
                         action = Some(Action::Number(u.key.clone(), n));
                     }
                     if let Some(a) = ui_kit::card(ui, |ui| {
-                        let of_variant = variant_properties(ui, se, u);
+                        let of_variant = variant_properties(ui, prj, se, u);
                         of_variant.or(arrangement_properties(ui, prj, se, u))
                     }) {
                         action = Some(a);
@@ -2500,6 +2516,7 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
             step = se.sel.clone().map(|key| Step::MakeVariant { key, letter: letter.map(str::to_string), from, rot, mirror });
         }
         Some(Action::DefaultVariant(letter)) => step = se.sel.clone().map(|key| Step::DefaultVariant { key, letter }),
+        Some(Action::LibraryVariant(library, letter)) => step = Some(Step::LibraryVariant { library, letter }),
         Some(Action::Arrangement(key, scheme)) => step = Some(Step::Arrangement { key, scheme }),
         Some(Action::RemoveVariant(letter)) => step = se.sel.clone().map(|key| Step::RemoveVariant { key, letter }),
         None => {}

@@ -648,6 +648,12 @@ fn variants_are_made_shown_drawn_in_and_deleted() {
     one_step(&mut app, "set_default_symbol_variant", |app| app.symbol_step(&ctx, Step::DefaultVariant { key: key.clone(), letter: "B".into() }));
     assert_eq!(variants::default_letter(&app.session.prj.symbols[0]), Some("B"));
     app.session.undo();
+    let library = u.library.clone();
+    let told = app.messages.len();
+    app.symbol_step(&ctx, Step::LibraryVariant { library, letter: "B".into() });
+    assert_eq!(variants::default_letter(&app.session.prj.symbols[0]), Some("B"));
+    assert_eq!(app.messages.len(), told + 1, "how many were changed");
+    app.session.undo();
     one_step(&mut app, "remove_symbol_variant", |app| app.symbol_step(&ctx, Step::RemoveVariant { key: key.clone(), letter: "B".into() }));
     assert!(!app.symed.preview.contains_key(variants::INPUT));
     assert_eq!(app.session.prj.symbols[0], u);

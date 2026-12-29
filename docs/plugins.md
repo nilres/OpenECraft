@@ -827,7 +827,8 @@ reports missing and wrong values and conditions that do not work.
 Drawn variants are the text input `variant` with the letters `A` to `H`; their elements have the
 condition `variant = "B"`. `make_symbol_variant` (`symbol`, `variant`, `from`, `rotation`, `mirror`)
 copies one, `remove_symbol_variant` (`symbol`, `variant`) removes one, `set_default_symbol_variant`
-(`symbol`, `variant`) makes one the default, and the symbols placed keep theirs; `user:lamp?variant=B` places it. The variant `image` is drawn
+(`symbol`, `variant`) makes one the default, `set_default_library_variant` (`library`, `variant`) for every symbol of a
+library that has it, and the symbols placed keep theirs; `user:lamp?variant=B` places it. The variant `image` is drawn
 for the symbol in contact images and never placed (`contact_image` in the answers says whether there is one).
 
 A user symbol with `retired` (left out when false) is no longer offered: `retire_symbol_definition` (`symbol`, `retired`,

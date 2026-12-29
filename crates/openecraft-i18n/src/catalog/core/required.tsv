@@ -2126,6 +2126,7 @@ No such revision	Keine solche Revision	Aucune révision de ce type	No existe esa
 No surge arrester in the main supply ({})	Kein Überspannungsableiter in der Hauptstromversorgung ({})	Pas de parafoudre dans l'alimentation principale ({})	Ningún descargador de sobretensiones en la alimentación principal ({})
 No surge protective device at the supply (IEC 60364-4-44)	Kein Überspannungsschutz an der Einspeisung (IEC 60364-4-44)	Pas de parafoudre à l'alimentation (IEC 60364-4-44)	Sin protector contra sobretensiones en la alimentación (IEC 60364-4-44)
 No symbol libraries in the EPLAN project export	Keine Symbolbibliotheken im EPLAN-Projektexport	Aucune bibliothèque de symboles dans l'export de projet EPLAN	No hay bibliotecas de símbolos en la exportación de proyecto de EPLAN
+No symbol of the library {} has the variant {}	Kein Symbol der Bibliothek {} hat die Variante {}	Aucun symbole de la bibliothèque {} n'a la variante {}	Ningún símbolo de la biblioteca {} tiene la variante {}
 No symbol {} in the project	Kein Symbol {} im Projekt	Aucun symbole {} dans le projet	Ningún símbolo {} en el proyecto
 No template of the user is named {}	Keine Vorlage des Benutzers heißt {}	Aucun modèle de l'utilisateur ne s'appelle {}	Ninguna plantilla del usuario se llama {}
 No template {}	Keine Vorlage {}	Aucun modèle {}	No hay plantilla {}

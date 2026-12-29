@@ -1364,6 +1364,7 @@ Default properties	Standardeigenschaften	Propriétés par défaut	Propiedades pr
 Default rules	Standardregeln	Règles par défaut	Reglas predeterminadas
 Default settings	Standardeinstellungen	Réglages par défaut	Ajustes predeterminados
 Default values	Vorgabewerte	Valeurs par défaut	Valores predeterminados
+Default variant {} in the library {}: {} changed, {} without this variant	Standardvariante {} in der Bibliothek {}: {} geändert, {} ohne diese Variante	Variante par défaut {} dans la bibliothèque {} : {} modifiés, {} sans cette variante	Variante predeterminada {} en la biblioteca {}: {} cambiados, {} sin esta variante
 Defaults of the project	Vorgaben des Projekts	Valeurs par défaut du projet	Valores por defecto del proyecto
 Define	Definieren	Définir	Definir
 Define all used	Alle verwendeten definieren	Définir tous les utilisés	Definir todos los usados
@@ -2803,6 +2804,7 @@ Main part: {} stays, {} becomes a further part	Hauptartikel: {} bleibt, {} wird 
 Main working window	Hauptarbeitsfenster	Fenêtre de travail principale	Ventana de trabajo principal
 Make an empty repository at GitHub or another server first, and enter its address here. Nothing is sent yet	Legen Sie zuerst ein leeres Repository bei GitHub oder auf einem anderen Server an und geben Sie hier seine Adresse ein. Es wird noch nichts gesendet	Créez d'abord un dépôt vide sur GitHub ou un autre serveur et saisissez ici son adresse. Rien n'est encore envoyé	Cree primero un repositorio vacío en GitHub u otro servidor e introduzca aquí su dirección. Todavía no se envía nada
 Make default	Als Standard	Par défaut	Predeterminar
+Make default in the library	Als Standard in der Bibliothek	Par défaut dans la bibliothèque	Predeterminar en la biblioteca
 Make jumpers of the lines	Linien zu Brücken machen	Faire des ponts de ces lignes	Convertir las líneas en puentes
 Make main terminals	Zu Hauptklemmen machen	En faire des bornes principales	Convertir en bornes principales
 Make ordinary terminals	Zu gewöhnlichen Klemmen machen	En faire des bornes ordinaires	Convertir en bornes ordinarios
@@ -3068,6 +3070,7 @@ New page with properties	Neue Seite mit Eigenschaften	Nouvelle page avec propri�
 New page with properties…	Neue Seite mit Eigenschaften…	Nouvelle page avec propriétés…	Nueva página con propiedades…
 New pages for every group (strip, plug, cable, device …)	Neue Seiten für jede Gruppe (Leiste, Stecker, Kabel, Gerät …)	Nouvelles pages pour chaque groupe (bornier, connecteur, câble, appareil …)	Páginas nuevas para cada grupo (regleta, conector, cable, equipo …)
 New partition	Neue Trennwand	Nouvelle séparation	Nueva pared de separación
+New placements of every symbol of this library that has the variant shown start with it; the symbols placed keep the one they have	Neue Platzierungen aller Symbole dieser Bibliothek mit der gezeigten Variante beginnen mit ihr; die platzierten Symbole behalten ihre	Les nouveaux placements de tous les symboles de cette bibliothèque qui ont la variante affichée commencent par elle ; les symboles placés gardent la leur	Las nuevas colocaciones de todos los símbolos de esta biblioteca que tienen la variante mostrada empiezan con ella; los símbolos colocados conservan la suya
 New placements of the variant shown get the properties of this arrangement; one that has it and changes its variant gets that of the other	Neue Platzierungen der gezeigten Variante erhalten die Eigenschaften dieser Anordnung; eine, die sie hat und die Variante wechselt, erhält die der anderen	Les nouveaux placements de la variante affichée reçoivent les propriétés de cette disposition ; celui qui l'a et change de variante reçoit celle de l'autre	Las colocaciones nuevas de la variante mostrada reciben las propiedades de esta disposición; la que la tiene y cambia de variante recibe la de la otra
 New placements start with this variant	Neue Platzierungen beginnen mit dieser Variante	Les nouveaux placements commencent par cette variante	Las nuevas colocaciones empiezan con esta variante
 New placements start with this variant; the symbols placed keep the one they have	Neue Platzierungen beginnen mit dieser Variante; die platzierten Symbole behalten ihre	Les nouveaux placements commencent par cette variante ; les symboles placés gardent la leur	Las nuevas colocaciones empiezan con esta variante; los símbolos colocados conservan la suya

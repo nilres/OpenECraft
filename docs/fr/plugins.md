@@ -858,7 +858,8 @@ fonctionnent pas.
 Les variantes dessinées sont l'entrée de texte `variant` avec les lettres `A` à `H` ; leurs éléments
 ont la condition `variant = "B"`. `make_symbol_variant` (`symbol`, `variant`, `from`, `rotation`,
 `mirror`) en copie une, `remove_symbol_variant` (`symbol`, `variant`) en supprime une, `set_default_symbol_variant`
-(`symbol`, `variant`) en fait la variante par défaut, et les symboles placés gardent la leur ;
+(`symbol`, `variant`) en fait la variante par défaut, `set_default_library_variant` (`library`, `variant`) pour tous les
+symboles d'une bibliothèque qui l'ont, et les symboles placés gardent la leur ;
 `user:lamp?variant=B` la place. La variante `image` est dessinée pour le symbole dans les images de contacts et jamais
 placée (`contact_image` dans les réponses dit si elle existe).
 

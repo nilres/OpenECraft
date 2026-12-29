@@ -86,7 +86,8 @@ fils restent. Commandes : `make_symbol_variant` et `remove_symbol_variant`.
 
 Avec Ctrl enfoncé, le symbole à placer reste en place et le pointeur autour de lui choisit la variante : la première au-dessus,
 les autres dans le sens horaire. *Par défaut* dans l'éditeur de symboles dit par quelle variante commence un nouveau placement ;
-les symboles placés gardent celle avec laquelle ils sont dessinés. Commande : `set_default_symbol_variant`. Un clic droit sur
+les symboles placés gardent celle avec laquelle ils sont dessinés. Commande : `set_default_symbol_variant`. *Par défaut
+dans la bibliothèque* le fait pour tous les symboles de la bibliothèque qui ont la variante (`set_default_library_variant`). Un clic droit sur
 le symbole dans le Centre d'insertion montre ses variantes, et un clic sur l'une d'elles place le symbole ainsi. L'éditeur de symboles
 montre le symbole suivant dans la même variante, ou signale qu'il ne l'a pas.
 

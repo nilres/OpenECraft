@@ -170,27 +170,66 @@ pub fn remove_symbol_variant(prj: &mut Project, key: &str, gone: &str) -> Result
 /// placed keep the drawing they have, so those of the default before name it from now on; refused where one of them is
 /// on a released page.
 pub fn set_default_symbol_variant(prj: &mut Project, key: &str, letter: &str) -> Result<(), String> {
-    prj.refuse_shadowed("symbol", key)?;
-    let mut new = prj.symbols.iter().find(|u| u.key == key).ok_or_else(|| tr_fmt!("Unknown user symbol: {}", key))?.clone();
-    let before = variants::set_default(&mut new, letter)?;
+    let u = prj.symbols.iter().find(|u| u.key == key).ok_or_else(|| tr_fmt!("Unknown user symbol: {}", key))?.clone();
+    start_with(prj, vec![u], letter)
+}
+
+/// What [`set_default_library_variant`] did, as the keys of the symbols.
+#[derive(Debug, Default, PartialEq)]
+pub struct LibraryDefault {
+    pub changed: Vec<String>,
+    /// Those with drawn variants, but not this one: they keep their default.
+    pub without: Vec<String>,
+}
+
+/// Makes the variant `letter` the default of every symbol of the project's library `library` that has it, as
+/// [`set_default_symbol_variant`]; all of them or, where one is refused, none.
+pub fn set_default_library_variant(prj: &mut Project, library: &str, letter: &str) -> Result<LibraryDefault, String> {
+    let wanted = letter.trim().to_uppercase();
+    if !variants::LETTERS.contains(&wanted.as_str()) {
+        return Err(tr_fmt!("{} is no variant: the letters are A to H", letter));
+    }
+    let drawn = prj.symbols.iter().filter(|u| u.library.trim() == library.trim() && !variants::letters(u).is_empty());
+    let (has, without): (Vec<&UserSymbol>, Vec<&UserSymbol>) = drawn.partition(|u| variants::letters(u).contains(&wanted));
+    if has.is_empty() {
+        return Err(tr_fmt!("No symbol of the library {} has the variant {}", library, wanted));
+    }
+    let change: Vec<UserSymbol> = has.into_iter().filter(|u| variants::default_letter(u) != Some(wanted.as_str())).cloned().collect();
+    let keys = |list: &mut dyn Iterator<Item = &UserSymbol>| list.map(|u| u.key.clone()).collect();
+    let done = LibraryDefault { changed: keys(&mut change.iter()), without: keys(&mut without.into_iter()) };
+    start_with(prj, change, &wanted)?;
+    Ok(done)
+}
+
+/// Makes `letter` the default of the symbols `list` of the project; the placed ones keep their drawing.
+fn start_with(prj: &mut Project, list: Vec<UserSymbol>, letter: &str) -> Result<(), String> {
+    let mut new = BTreeMap::new();
+    for mut u in list {
+        prj.refuse_shadowed("symbol", &u.key)?;
+        let before = variants::set_default(&mut u, letter)?;
+        new.insert(u.key.clone(), (u, before));
+    }
     // A letter the symbol does not have draws the default, so that one is named for it too.
-    let kept = |s: &crate::model::SymbolInst| {
+    let kept = |s: &SymbolInst| {
+        let (u, before) = new.get(s.library_key())?;
         let values = inputs::values_of(&s.sym);
-        let named = values.get(variants::INPUT).map(|l| l.trim()).filter(|l| variants::letters(&new).iter().any(|has| has == l));
-        variants::key_of(&new, &s.sym, named.unwrap_or(&before))
+        let named = values.get(variants::INPUT).map(|l| l.trim()).filter(|l| variants::letters(u).iter().any(|has| has == l));
+        Some(variants::key_of(u, &s.sym, named.unwrap_or(before))).filter(|to| *to != s.sym)
     };
-    let released = prj.pages.iter().filter(|p| p.locked && p.symbols.iter().any(|s| s.library_key() == key && kept(s) != s.sym)).map(|p| p.id);
+    let released = prj.pages.iter().filter(|p| p.locked && p.symbols.iter().any(|s| kept(s).is_some())).map(|p| p.id);
     let refusal = crate::model::released::Refusal::of(prj, released.collect::<Vec<_>>());
     if !refusal.is_empty() {
         return Err(refusal.refuse());
     }
     prj.each_symbol_mut(&mut |s| {
-        if s.library_key() == key {
-            s.sym = kept(s);
+        if let Some(to) = kept(s) {
+            s.sym = to;
         }
     });
-    if let Some(u) = prj.symbols.iter_mut().find(|u| u.key == key) {
-        *u = new;
+    for u in prj.symbols.iter_mut() {
+        if let Some((to, _)) = new.remove(&u.key) {
+            *u = to;
+        }
     }
     Ok(())
 }

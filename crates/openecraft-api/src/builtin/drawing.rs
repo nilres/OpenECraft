@@ -470,6 +470,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| set_default_symbol_variant(p, a)),
     },
     CtxSpec {
+        name: "set_default_library_variant",
+        help: tr_const!("Makes a drawn variant the default of every user symbol of a library that has it; the symbols placed keep the variant they are drawn with. Tells the symbols changed and those with other variants only"),
+        params: &[param("library", Kind::Str, tr_const!("Name of the symbol library")), param("variant", Kind::Str, tr_const!("Letter of the variant"))],
+        run: |c, a| c.edit(|p| set_default_library_variant(p, a)),
+    },
+    CtxSpec {
         name: "remove_symbol_variant",
         help: tr_const!("Removes a drawn variant of a user symbol; the symbols placed with it are drawn with the default variant, their wires follow. The default variant stays"),
         params: &[param("symbol", Kind::Str, tr_const!("Symbol key")), param("variant", Kind::Str, tr_const!("Letter of the variant, or image"))],
@@ -2272,6 +2278,11 @@ fn set_default_symbol_variant(prj: &mut Project, a: &Args) -> Result<Value, Stri
     let key = a.req("symbol");
     symbol_inputs::set_default_symbol_variant(prj, key, a.req("variant"))?;
     Ok(variants_json(prj, key))
+}
+
+fn set_default_library_variant(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let done = symbol_inputs::set_default_library_variant(prj, a.req("library"), a.req("variant"))?;
+    Ok(json!({"changed": done.changed, "without": done.without}))
 }
 
 fn remove_symbol_variant(prj: &mut Project, a: &Args) -> Result<Value, String> {

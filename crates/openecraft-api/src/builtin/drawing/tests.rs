@@ -3867,6 +3867,10 @@ fn variants_of_a_symbol_are_made_placed_changed_and_removed_by_commands() {
     ] {
         assert!(refused(&plugins, &image, command, args).contains("contact image"), "{command}");
     }
+    let library = image.symbols[0].library.clone();
+    let started = step(&plugins, &image, "set_default_library_variant", json!({"library": library, "variant": "b"}), true, &[page]);
+    assert_eq!(openecraft_core::symlib::variants::default_letter(&started.symbols[0]), Some("B"));
+    assert!(refused(&plugins, &image, "set_default_library_variant", json!({"library": library, "variant": "H"})).contains('H'));
     let without = step(&plugins, &image, "remove_symbol_variant", json!({"symbol": "user:lamp", "variant": "image"}), true, &[]);
     assert_eq!(without.symbols[0], placed.symbols[0]);
 }
