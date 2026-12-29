@@ -3251,6 +3251,7 @@ No neighbour to adopt the tag from; it keeps the one it had	Kein Nachbar, von de
 No number changes.	Keine Nummer ändert sich.	Aucun numéro ne change.	No cambia ningún número.
 No numbers and no legend	Keine Nummern und keine Legende	Ni numéros ni légende	Sin números ni leyenda
 No numbers for	Keine Nummern für	Pas de numéros pour	Sin números para
+No object has such a value	Kein Objekt hat einen solchen Wert	Aucun objet n'a une telle valeur	Ningún objeto tiene un valor así
 No object of this project gives a text for it	Kein Objekt dieses Projekts ergibt dafür einen Text	Aucun objet de ce projet ne donne de texte pour elle	Ningún objeto de este proyecto da un texto para ella
 No other cabinet in the project	Kein anderer Schrank im Projekt	Aucune autre armoire dans le projet	Ningún otro armario en el proyecto
 No other symbol fits the selected symbols	Kein anderes Symbol passt zu den ausgewählten Symbolen	Aucun autre symbole ne convient aux symboles sélectionnés	Ningún otro símbolo se ajusta a los símbolos seleccionados
@@ -6115,6 +6116,7 @@ Value sets	Wertesätze	Jeux de valeurs	Conjuntos de valores
 Values (KEY=value; …)	Werte (KEY=Wert; …)	Valeurs (KEY=valeur ; …)	Valores (KEY=valor; …)
 Values may be set for	Werte dürfen gesetzt werden für	Valeurs modifiables pour	Valores que se pueden fijar para
 Values only you can tell	Werte, die nur Sie angeben können	Valeurs à indiquer par vos soins	Valores que solo usted puede indicar
+Values of this property in the project	Werte dieser Eigenschaft im Projekt	Valeurs de cette propriété dans le projet	Valores de esta propiedad en el proyecto
 Values separated by commas	Werte durch Kommas getrennt	Valeurs séparées par des virgules	Valores separados por comas
 Values that differ: choose the one that stays	Verschiedene Werte: Wählen Sie den, der bleibt	Valeurs différentes : choisissez celle qui reste	Valores distintos: elija el que se mantiene
 Values without a property definition (free project properties, removed definitions)	Werte ohne Eigenschaftsdefinition (freie Projekteigenschaften, entfernte Definitionen)	Valeurs sans définition de propriété (propriétés de projet libres, définitions supprimées)	Valores sin definición de propiedad (propiedades de proyecto libres, definiciones eliminadas)

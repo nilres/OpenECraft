@@ -437,11 +437,12 @@ lignes, des rectangles et des textes sont ajoutés et glissés.
 lignes de propriété, d'opérateur (*contient*, *est* avec `*`, `?` et des alternatives comme
 `K*; Q?`, *inférieur à*, *supérieur à*, *est vide*) et de valeur, chacune aussi niée, dont
 toutes ou une seule doivent être vraies. *Ajouter une parenthèse* met d'autres lignes à la place d'une
-seule, avec leur propre choix de toutes ou d'une, ce qui permet de dire `A and (B or C)`. La
+seule, avec leur propre choix de toutes ou d'une, ce qui permet de dire `A and (B or C)`. *…* après la valeur propose les valeurs que la propriété
+a dans le projet, avec le nombre d'objets ; *est* en prend plusieurs. La
 case devant une ligne ou une parenthèse la désactive ; elle reste dans le filtre sans effet.
 Une vue intégrée est enregistrée comme copie filtrée
 dans le projet. Un filtre que les lignes ne peuvent pas exprimer se modifie comme expression.
-Commande : `set_view_filter`.
+Commandes : `set_view_filter`, `list_view_values`.
 
 ![La forme graphique du plan de bornes avec les butées d'arrêt, les flasques d'extrémité et les cibles de chaque borne](../../images/terminal-diagram.png)
 
