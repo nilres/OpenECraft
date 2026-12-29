@@ -570,3 +570,4 @@
 570	project.new_main_terminals
 571	cable.core_pairs
 572	function.manual_cross_reference
+573	device.simultaneity_factor

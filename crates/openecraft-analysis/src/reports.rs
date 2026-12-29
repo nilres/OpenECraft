@@ -1749,6 +1749,7 @@ fn climate_report(prj: &Project) -> Table {
         (tr_const!("Heating (W)"), 0.7),
         (tr_const!("Dew point (°C)"), 0.7),
         (tr_const!("Devices without power loss"), 2.0),
+        (tr_const!("All switched on (W)"), 0.8),
     ]);
     for e in prj.layout.enclosures.iter().filter(|e| !e.is_room()) {
         let r = openecraft_core::climate::calculate(prj, e);
@@ -1763,6 +1764,7 @@ fn climate_report(prj: &Project) -> Table {
                 if r.heating > 0.0 { format!("{:.0}", r.heating) } else { "–".into() },
                 r.dew_point.map(|d| format!("{d:.1}")).unwrap_or_else(|| "–".into()),
                 r.without_data.join(", "),
+                format!("{:.0}", r.whole_loss),
             ],
             None,
         );

@@ -301,6 +301,10 @@ fn climate_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
             ui.add(egui::DragValue::new(&mut c.extra_loss).speed(1.0).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(" W"))
                 .on_hover_text(tr("Power loss not covered by the parts (tech data Power loss: 7.5 W)"));
             ui.end_row();
+            ui.label(tr("Simultaneity factor"));
+            ui.add(egui::DragValue::new(&mut c.simultaneity).speed(0.01).range(0.01..=1.0).clamp_existing_to_range(false).max_decimals(2))
+                .on_hover_text(tr("Share of the power loss the devices give off at the same time; a device can have its own in its properties. It does not reduce the temperature-rise verification"));
+            ui.end_row();
             ui.label(tr("Altitude"));
             ui.add(egui::DragValue::new(&mut c.altitude).speed(10.0).range(0.0..=5000.0).clamp_existing_to_range(false).suffix(" m")).on_hover_text(tr("Thinner air needs more air flow"));
             ui.end_row();
@@ -311,7 +315,11 @@ fn climate_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
             ui.checkbox(&mut c.sealed, tr("Keep the degree of protection")).on_hover_text(tr("No filter fans: an air/air heat exchanger or a cooling unit"));
             ui.end_row();
             ui.label(tr("Power loss"));
-            ui.label(format!("{:.0} W", result.loss));
+            if result.whole_loss > result.loss {
+                ui.label(tr_fmt!("{} W ({} W with all devices switched on)", format!("{:.0}", result.loss), format!("{:.0}", result.whole_loss)));
+            } else {
+                ui.label(format!("{:.0} W", result.loss));
+            }
             ui.end_row();
             ui.label(tr("Effective surface"));
             ui.label(format!("{:.2} m²", result.surface));
@@ -342,6 +350,10 @@ fn climate_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
         }
         if !result.without_data.is_empty() {
             ui.weak(tr_fmt!("Without power loss data: {}", result.without_data.join(", ")));
+        }
+        if !result.bad_factors.is_empty() {
+            let tags: Vec<&str> = result.bad_factors.iter().map(|(tag, _)| tag.as_str()).collect();
+            ui.weak(tr_fmt!("Simultaneity factor not from 0 to 1: {}", tags.join(", ")));
         }
     })
     .header_response
@@ -507,6 +519,9 @@ fn balance_line(ui: &mut egui::Ui, b: &panel::thermal::Balance, limit: f32) {
     });
     if !b.without_data.is_empty() {
         ui.weak(tr_fmt!("Not counted, no power loss data: {}", b.without_data.join(", ")));
+    }
+    if !b.bad_factors.is_empty() {
+        ui.weak(tr_fmt!("Simultaneity factor not from 0 to 1: {}", b.bad_factors.join(", ")));
     }
     if b.without_place > 0.0 {
         ui.weak(tr_fmt!("Not counted, extra loss without a place: {} W", format!("{:.0}", b.without_place)));

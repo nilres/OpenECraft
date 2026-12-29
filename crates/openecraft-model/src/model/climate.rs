@@ -17,6 +17,10 @@ pub struct Climate {
     pub inside_min: f32,
     /// Power loss not covered by the parts (W), e.g. devices without data.
     pub extra_loss: f32,
+    /// Share of the power loss of the devices given off at the same time, above 0 to 1, of those without the property
+    /// `device.simultaneity_factor`.
+    #[serde(skip_serializing_if = "is_one")]
+    pub simultaneity: f32,
     /// Altitude of the site (m): thinner air needs more air flow.
     pub altitude: f32,
     /// The degree of protection must be kept: no filter fans, an air/air heat
@@ -34,6 +38,10 @@ pub struct Climate {
     pub inlet: f32,
     #[serde(skip_serializing_if = "is_zero")]
     pub outlet: f32,
+}
+
+fn is_one(v: &f32) -> bool {
+    *v == 1.0
 }
 
 fn is_zero(v: &f32) -> bool {
@@ -83,6 +91,7 @@ impl Default for Climate {
             inside_max: 35.0,
             inside_min: 5.0,
             extra_loss: 0.0,
+            simultaneity: 1.0,
             altitude: 0.0,
             sealed: false,
             humidity: 0.0,

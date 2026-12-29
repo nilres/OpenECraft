@@ -241,7 +241,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// builds before cannot read, and exceptions, names of its programs, the strategy a next tool, holding tabs and their rework, a cutout a shape
 /// ([`panel::CutoutForm`]), which they would drop on a save.
 /// The rules of the panel layout checks have a limit for the difference of the power loss between the halves of an
-/// enclosure ([`panel::PanelRules::loss_difference`], roadmap F16.18), which the builds before would drop on a save.
+/// enclosure ([`panel::PanelRules::loss_difference`], roadmap F16.18), and the climate settings a simultaneity factor
+/// ([`climate::Climate::simultaneity`]), which the builds before would drop on a save.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own

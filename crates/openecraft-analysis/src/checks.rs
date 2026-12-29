@@ -1585,12 +1585,17 @@ fn check_duct_fill(prj: &Project, fill: &[panel::DuctFill]) -> Vec<Issue> {
     v
 }
 
-/// Enclosures that get too warm without cooling (rooms are not calculated).
+/// Enclosures that get too warm without cooling (rooms are not calculated), and simultaneity factors that cannot be
+/// used.
 fn check_climate(prj: &Project) -> Vec<Issue> {
     use openecraft_core::climate::Cooling;
     let mut v = Vec::new();
     for e in prj.layout.enclosures.iter().filter(|e| !e.is_room()) {
         let r = openecraft_core::climate::calculate(prj, e);
+        for (tag, value) in &r.bad_factors {
+            let found = openecraft_core::issue!(Severity::Warning, None, "{}: the simultaneity factor {} of {} is not a number from 0 to 1, its whole power loss counts", e.name, value, tag);
+            v.push(found.about([e.id]).discriminated(format!("simultaneity|{tag}")));
+        }
         if r.cooling != Cooling::None {
             // The kind of cooling, not the name of the enclosure or the translated text: the key stays after a rename and in every language.
             let kind = match r.cooling {

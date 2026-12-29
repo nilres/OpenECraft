@@ -19,6 +19,15 @@ fn climate_and_sizing_of_the_demo() {
     assert!((c[0]["dew_point"].as_f64().unwrap() as f32 - dew).abs() < 0.01, "{}", c[0]["dew_point"]);
     assert_eq!((c[0]["sealed"].as_bool(), c[0]["altitude_m"].as_f64()), (Some(true), Some(1500.0)));
 
+    let all_on = c[0]["power_loss_all_on_w"].as_f64().unwrap();
+    assert_eq!((c[0]["power_loss_w"].as_f64(), c[0]["simultaneity"].as_f64()), (Some(all_on), Some(1.0)));
+    let c = run(&mut s, "enclosure_climate", json!({ "enclosure": name, "simultaneity": 0.5 })).unwrap();
+    assert_eq!((c[0]["power_loss_all_on_w"].as_f64(), &c[0]["invalid_simultaneity"]), (Some(all_on), &json!([])));
+    assert!((c[0]["power_loss_w"].as_f64().unwrap() - (300.0 + (all_on - 300.0) / 2.0)).abs() < 0.01, "{}", c[0]);
+    for wrong in [0.0, 1.1] {
+        assert!(run(&mut s, "enclosure_climate", json!({ "enclosure": name, "simultaneity": wrong })).is_err());
+    }
+
     let z = run(&mut s, "electrical_sizing", json!({})).unwrap();
     assert_eq!(z["too_thin"], json!([]));
     assert_eq!(z["voltage_drop_limit_percent"], 5.0);
@@ -30,7 +39,7 @@ fn the_engineering_commands_make_typed_steps_that_undo() {
     use crate::builtin::step_testing::{setup, step};
     let (p, prj) = setup();
     let name = prj.layout.enclosures.iter().find(|e| !e.is_room()).unwrap().name.clone();
-    let prj = step(&p, &prj, "enclosure_climate", json!({ "enclosure": name, "material": "plastic", "extra_loss": 300.0 }), true, &[]);
+    let prj = step(&p, &prj, "enclosure_climate", json!({ "enclosure": name, "material": "plastic", "extra_loss": 300.0, "simultaneity": 0.75 }), true, &[]);
     let mut thin = prj.clone();
     thin.pages.iter_mut().flat_map(|pg| &mut pg.wires).for_each(|w| w.cross_section = "0.05 mm²".into());
     step(&p, &thin, "size_wires", json!({}), true, &[]);

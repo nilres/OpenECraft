@@ -693,4 +693,6 @@ pub(super) const ROWS: &[Row] = &[
     r("cable.core_pairs", tr_const!("Core pairs"), Cable, General, Text, "").field(),
     // A text typed before the automatic cross references of a function (F07.5, `references::manual`).
     r("function.manual_cross_reference", tr_const!("Manual cross reference"), Function, General, MultiLine, ""),
+    // The share of its power loss a device gives off while the others do (F16.18, `climate::simultaneity`).
+    r("device.simultaneity_factor", tr_const!("Simultaneity factor"), Device, Electrical, Real, ""),
 ];

@@ -198,6 +198,7 @@ fn balance_json(b: &thermal::Balance, limit: f32) -> Value {
         "limit_percent": limit,
         "rise_k": round(b.rise),
         "devices_without_data": b.without_data,
+        "invalid_simultaneity": b.bad_factors,
         "power_loss_without_place_w": round(b.without_place),
     })
 }

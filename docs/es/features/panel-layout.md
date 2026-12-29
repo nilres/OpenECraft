@@ -563,7 +563,7 @@ IEC/TR 60890, en las propiedades de la envolvente: potencia disipada de los disp
 colocados a partir de los datos de montaje o técnicos de sus artículos (`Power loss: 7.5 W`), o la
 *Potencia disipada* indicada en las propiedades del dispositivo (p. ej. una fuente a media
 carga), cada borne de una regleta una vez, en la envolvente donde está colocado, más una
-pérdida adicional, superficie efectiva según el tipo de instalación (individual, en
+pérdida adicional (la de los dispositivos por el factor de simultaneidad, véase más abajo), superficie efectiva según el tipo de instalación (individual, en
 fila, exenta, mural, con el techo cubierto), material (coeficiente de transmisión
 térmica), temperatura ambiente y temperatura interior admisible
 → temperatura interior, caudal de aire del ventilador con filtro (corregido según la
@@ -571,7 +571,17 @@ altitud del emplazamiento), intercambiador de calor aire/aire (W/K, cuando hay q
 mantener el grado de protección) o potencia del equipo de refrigeración, potencia de la
 calefacción que además mantiene el interior por encima del punto de rocío del aire
 ambiente (humedad relativa); informe *Climatización de armarios*, la comprobación
-advierte cuando se necesita refrigeración. El panel *Estimación de la refrigeración
+advierte cuando se necesita refrigeración.
+
+Los dispositivos de una envolvente rara vez funcionan todos a la vez: *Factor de simultaneidad* en
+las propiedades de la envolvente (`enclosure_climate --enclosure +CAB1 --simultaneity 0.75`) es la
+parte de la potencia disipada que ceden al mismo tiempo, y un dispositivo puede tener el suyo en la
+propiedad *Factor de simultaneidad* (0 a 1). El informe da también la potencia disipada con todos
+los dispositivos conectados. La comprobación avisa de un factor que no es un número de 0 a 1, y el
+dispositivo cuenta con toda su potencia disipada. La pérdida adicional, el aire caliente encima de un
+dispositivo en el mapa térmico y la verificación del calentamiento no se reducen.
+
+El panel *Estimación de la refrigeración
 (IEC 60890)* dimensiona ventiladores y equipos de refrigeración con un balance térmico
 lineal; no es la verificación del calentamiento según IEC 61439-1, 10.10.
 Esa es el panel *Verificación del calentamiento (IEC 61439-1)* de al lado, con las

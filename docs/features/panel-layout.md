@@ -504,13 +504,22 @@ like *Open cable ducts* in the row of buttons and in the ribbon.
 IEC/TR 60890, in the enclosure properties: power loss of the placed devices from the
 mounting or tech data of their parts (`Power loss: 7.5 W`), or the *Power loss* set in the
 properties of the single device (e.g. a power supply at half load), every terminal of a strip once, in the
-enclosure it is placed in, plus an additional loss, effective
+enclosure it is placed in, times the simultaneity factor (see below), plus an additional loss, effective
 surface by installation type (single, in a suite, free-standing, wall mounted, roof
 covered), material (heat transfer coefficient), ambient and allowed inside temperatures
 → inside temperature, filter fan air flow (corrected for the altitude of the site),
 air/air heat exchanger (W/K, when the degree of protection must be kept) or cooling unit
 output, heater output that also keeps the inside above the dew point of the ambient air
 (relative humidity); report *Enclosure climate*, the check warns when cooling is needed.
+
+The devices of an enclosure rarely all run at once: *Simultaneity factor* in the enclosure
+properties (`enclosure_climate --enclosure +CAB1 --simultaneity 0.75`) is the share of the
+power loss they give off at the same time, and a device can have its own in the property
+*Simultaneity factor* (0 to 1). The report also gives the loss with all devices switched on. A
+factor that is not a number from 0 to 1 is reported by the check, and the device counts with its
+whole loss. The additional loss, the warm air above a device in the heat map and the
+temperature-rise verification are not reduced.
+
 The panel *Cooling estimate (IEC 60890)* sizes fans and coolers with a linear heat
 balance; it is not the temperature-rise verification of IEC 61439-1, 10.10. That one
 is the panel *Temperature-rise verification (IEC 61439-1)* beside it, with the
