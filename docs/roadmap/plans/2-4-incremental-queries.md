@@ -241,6 +241,9 @@ The connections read a device tag in few cases only (`read_tags`: strips with ju
 names, all tags where the source goes by their order), so the pages their nets read leave the others out: another tag of a
 device costs what a move costs. The places in the panel layout are looked up page by page (`page_places`), and the cables
 of the nets of a page are kept with its drawn routes, so there are as many results per page as before. Not timed yet.
+The terminal diagram and the connection list keep the parts of their last table (`Reader::keep`, `reports::kept`): while the
+nets and the connections are the same and only tags or the data kept by tag changed, the diagram makes the strips that show
+such a tag again and the list its rows. Any other edit makes both in full. Not timed yet.
 Left: an edit that changes a netlist cuts the nets of all pages again; the drawn
 routes are looked up for all pages when a page changes; a potential over every page is read whole for an edit of any of
 them; a net with a terminal on another block, a page with a cable per connection or an ID used twice still reads the
