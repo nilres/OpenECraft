@@ -91,7 +91,8 @@ const REPORTS: [ReportKind; 4] = [ReportKind::DeviceList, ReportKind::BillOfMate
 /// The goal of phase 2 of the roadmap: from an edit ([`GOAL_EDITS`]) until the visible page is
 /// drawn from the analysis of the edited project, and until the tables of [`REPORTS`], open in panes, are of it too
 /// ([`goal_ms`]). The limits are the times of 2026-12-28 on a desktop with all changes of issue #2342, and half as much
-/// again; 5,000 pages and the wired symbol are not timed yet and keep a wide margin.
+/// again; those of the wired symbol are of 2026-12-28 (28 and 168 ms), before the branches of the issue for the netlists,
+/// the wiring and the copy of the queries; with them it took 9.6 and 47 ms. 5,000 pages are not timed yet and keep a wide margin.
 const GOAL: [[Budget; 2]; 3] = [
     [GOAL_PAGE, Budget { name: "  and the open reports", ..GOAL_PAGE }],
     [GOAL_WIRED, Budget { name: "  and the open reports, wired", ..GOAL_WIRED }],
@@ -100,7 +101,7 @@ const GOAL: [[Budget; 2]; 3] = [
 /// What the edits of [`GOAL`] are, in its order.
 const GOAL_EDITS: [&str; 3] = ["symbol without wires moved (not the usual case)", "symbol moved with its wires (the usual case)", "device retagged (its symbol without wires)"];
 const GOAL_PAGE: Budget = Budget { name: "free symbol moved, page drawn", target_ms: Some(100.0), limit_ms: [255.0, 1_900.0, 100_000.0] };
-const GOAL_WIRED: Budget = Budget { name: "wired symbol moved, page drawn", limit_ms: [2_000.0, 20_000.0, 100_000.0], ..GOAL_PAGE };
+const GOAL_WIRED: Budget = Budget { name: "wired symbol moved, page drawn", limit_ms: [42.0, 252.0, 100_000.0], ..GOAL_PAGE };
 const GOAL_RETAGGED: Budget = Budget { name: "device retagged, page drawn", limit_ms: [305.0, 2_215.0, 100_000.0], ..GOAL_PAGE };
 /// How often each edit of [`GOAL`] is timed; the median counts.
 const GOAL_ROUNDS: usize = 7;
