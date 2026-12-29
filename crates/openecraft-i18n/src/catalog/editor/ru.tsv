@@ -261,6 +261,7 @@ Appearance	Оформление
 Append to the open symbol	Добавить к открытому символу
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Применяется ко всем проводам этого соединения; автоматическая нумерация сохраняет ручные номера
 Applies to report pages, the PDF and the print export.	Применяется к листам отчётов, PDF и экспорту для печати.
+Applies to the whole project, as in Connections › Cross references	Действует для всего проекта, как в Соединения › Перекрёстные ссылки
 Apply conditions	Применить условия
 Apply connection definitions	Применить определения соединений
 Apply designations	Применить обозначения
@@ -3125,6 +3126,7 @@ The devices do not fit onto the rail	Устройства не помещают�
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Устройства симуляции с их состоянием, напряжением и током, а также сценарии проекта
 The dictionary is empty: collect the texts from the project.	Словарь пуст: соберите тексты из проекта.
 The differences changed meanwhile	Различия тем временем изменились
+The direction only counts with Chain	Направление учитывается только в режиме «Цепочка»
 The disk image could not be opened	Не удалось открыть образ диска
 The distance must be a finite number	Расстояние должно быть конечным числом
 The door seen from the front: door devices and cutouts	Дверь спереди: устройства на двери и вырезы

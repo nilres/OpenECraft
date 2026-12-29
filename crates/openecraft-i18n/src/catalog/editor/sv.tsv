@@ -261,6 +261,7 @@ Appearance	Utseende
 Append to the open symbol	Lägg till i den öppna symbolen
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Gäller alla ledningar i den här förbindelsen; automatisk numrering behåller manuella nummer
 Applies to report pages, the PDF and the print export.	Gäller rapportsidor, PDF:en och utskriftsexporten.
+Applies to the whole project, as in Connections › Cross references	Gäller hela projektet, som i Förbindelser › Korsreferenser
 Apply conditions	Tillämpa villkor
 Apply connection definitions	Tillämpa förbindelsedefinitioner
 Apply designations	Verkställ beteckningar
@@ -3126,6 +3127,7 @@ The devices do not fit onto the rail	Apparaterna får inte plats på skenan
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens apparater med tillstånd, spänning och ström samt projektets scenarier
 The dictionary is empty: collect the texts from the project.	Ordlistan är tom: samla in texterna från projektet.
 The differences changed meanwhile	Skillnaderna har ändrats under tiden
+The direction only counts with Chain	Riktningen räknas bara med Kedja
 The disk image could not be opened	Skivavbilden kunde inte öppnas
 The distance must be a finite number	Avståndet måste vara ett ändligt tal
 The door seen from the front: door devices and cutouts	Dörren sedd framifrån: dörrapparater och urtag

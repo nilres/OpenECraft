@@ -410,6 +410,7 @@ Appearance	Erscheinungsbild	Apparence	Apariencia
 Append to the open symbol	An das geöffnete Symbol anhängen	Ajouter au symbole ouvert	Añadir al símbolo abierto
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Gilt für alle Leitungen dieser Verbindung; die automatische Nummerierung behält manuelle Nummern bei	S'applique à tous les fils de cette liaison ; la numérotation automatique conserve les numéros manuels	Se aplica a todos los hilos de esta conexión; la numeración automática conserva los números manuales
 Applies to report pages, the PDF and the print export.	Gilt für Berichtsseiten, das PDF und den Druckexport.	S'applique aux pages de rapport, au PDF et à l'export d'impression.	Se aplica a las páginas de informe, al PDF y a la exportación para impresión.
+Applies to the whole project, as in Connections › Cross references	Gilt für das ganze Projekt, wie unter Verbindungen › Querverweise	S'applique à tout le projet, comme dans Liaisons › Renvois	Se aplica a todo el proyecto, como en Conexiones › Referencias cruzadas
 Apply ({} of the journal)	Übernehmen ({} aus dem Journal)	Appliquer ({} du journal)	Aplicar ({} del diario)
 Apply conditions	Bedingungen anwenden	Appliquer les conditions	Aplicar condiciones
 Apply connection definitions	Verbindungsdefinitionen anwenden	Appliquer les définitions de liaison	Aplicar las definiciones de conexión
@@ -4573,6 +4574,7 @@ The devices do not fit onto the rail	Die Geräte passen nicht auf die Schiene	Le
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Die Betriebsmittel der Simulation mit Zustand, Spannung und Strom sowie die Szenarien des Projekts	Les appareils de la simulation avec leur état, leur tension et leur courant, et les scénarios du projet	Los dispositivos de la simulación con su estado, tensión y corriente, y los escenarios del proyecto
 The dictionary is empty: collect the texts from the project.	Das Wörterbuch ist leer: Sammeln Sie die Texte aus dem Projekt.	Le dictionnaire est vide : collectez les textes du projet.	El diccionario está vacío: recopile los textos del proyecto.
 The differences changed meanwhile	Die Unterschiede wurden inzwischen geändert	Les différences ont changé entre-temps	Las diferencias cambiaron entretanto
+The direction only counts with Chain	Die Richtung zählt nur bei Kette	Le sens ne compte qu'avec Chaîne	La dirección solo cuenta con Cadena
 The disk image could not be opened	Das Disk-Image konnte nicht geöffnet werden	L'image disque n'a pas pu être ouverte	No se pudo abrir la imagen de disco
 The distance must be a finite number	Der Abstand muss eine endliche Zahl sein	La distance doit être un nombre fini	La distancia debe ser un número finito
 The door seen from the front: door devices and cutouts	Die Tür von vorn: Türgeräte und Ausschnitte	La porte vue de face : appareils de porte et découpes	La puerta vista de frente: equipos de la puerta y recortes

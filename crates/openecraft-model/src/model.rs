@@ -3043,6 +3043,24 @@ pub enum InterruptionMode {
     Chain,
 }
 
+impl InterruptionMode {
+    pub const ALL: [InterruptionMode; 4] = [InterruptionMode::All, InterruptionMode::Star, InterruptionMode::Pairs, InterruptionMode::Chain];
+
+    /// Name in the command line and MCP.
+    pub const fn code(self) -> &'static str {
+        match self {
+            InterruptionMode::All => "all",
+            InterruptionMode::Star => "star",
+            InterruptionMode::Pairs => "pairs",
+            InterruptionMode::Chain => "chain",
+        }
+    }
+
+    pub fn from_code(code: &str) -> Option<InterruptionMode> {
+        Self::ALL.into_iter().find(|m| m.code().eq_ignore_ascii_case(code.trim()))
+    }
+}
+
 /// How cross references are shown: `/3.4`, `/3.4.B`, `=A1/3.4` …
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]

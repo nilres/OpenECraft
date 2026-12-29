@@ -253,6 +253,7 @@ Anywhere along the rail	导轨上任意位置
 Appearance	外观
 Applies to all wires of this connection; automatic numbering keeps manual numbers	适用于此连接的所有导线；自动编号会保留手动编号
 Applies to report pages, the PDF and the print export.	适用于报表页、PDF 和打印导出。
+Applies to the whole project, as in Connections › Cross references	适用于整个项目，与 连接 › 交叉引用 中的设置相同
 Apply conditions	应用条件
 Apply connection definitions	应用连接定义
 Apply designations	应用标识
@@ -3022,6 +3023,7 @@ The devices do not fit onto the rail	设备无法放入导轨
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	仿真的设备及其状态、电压和电流，以及项目的场景
 The dictionary is empty: collect the texts from the project.	词典为空：请从项目中收集文本。
 The differences changed meanwhile	差异在此期间已更改
+The direction only counts with Chain	方向仅在链中有效
 The disk image could not be opened	无法打开磁盘映像
 The distance must be a finite number	距离必须是有限的数字
 The door seen from the front: door devices and cutouts	从正面看柜门：柜门设备和开孔

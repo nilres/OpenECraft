@@ -261,6 +261,7 @@ Appearance	Aspect
 Append to the open symbol	Adaugă la simbolul deschis
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Se aplică tuturor conductoarelor acestei conexiuni; numerotarea automată păstrează numerele manuale
 Applies to report pages, the PDF and the print export.	Se aplică paginilor de raport, PDF-ului și exportului de tipărire.
+Applies to the whole project, as in Connections › Cross references	Se aplică întregului proiect, ca în Conexiuni › Referințe încrucișate
 Apply conditions	Aplicare condiții
 Apply connection definitions	Aplicare definiri de conexiune
 Apply designations	Aplicare denumiri
@@ -3126,6 +3127,7 @@ The devices do not fit onto the rail	Dispozitivele nu încap pe șină
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Dispozitivele simulării cu starea, tensiunea și curentul lor, precum și scenariile proiectului
 The dictionary is empty: collect the texts from the project.	Dicționarul este gol: colectați textele din proiect.
 The differences changed meanwhile	Diferențele s-au schimbat între timp
+The direction only counts with Chain	Direcția contează numai cu Lanț
 The disk image could not be opened	Imaginea de disc nu a putut fi deschisă
 The distance must be a finite number	Distanța trebuie să fie un număr finit
 The door seen from the front: door devices and cutouts	Ușa văzută din față: dispozitive de ușă și decupaje

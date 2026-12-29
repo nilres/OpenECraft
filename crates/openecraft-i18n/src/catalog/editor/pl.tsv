@@ -261,6 +261,7 @@ Appearance	Wygląd
 Append to the open symbol	Dołącz do otwartego symbolu
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Dotyczy wszystkich przewodów tego połączenia; automatyczna numeracja zachowuje numery ręczne
 Applies to report pages, the PDF and the print export.	Dotyczy stron raportów, pliku PDF i eksportu do druku.
+Applies to the whole project, as in Connections › Cross references	Dotyczy całego projektu, jak w Połączenia › Odsyłacze
 Apply conditions	Zastosuj warunki
 Apply connection definitions	Zastosuj definicje połączeń
 Apply designations	Zastosuj oznaczenia
@@ -3127,6 +3128,7 @@ The devices do not fit onto the rail	Urządzenia nie mieszczą się na szynie
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Urządzenia symulacji z ich stanem, napięciem i prądem oraz scenariusze projektu
 The dictionary is empty: collect the texts from the project.	Słownik jest pusty: zbierz teksty z projektu.
 The differences changed meanwhile	Różnice zmieniły się w międzyczasie
+The direction only counts with Chain	Kierunek liczy się tylko przy opcji Łańcuch
 The disk image could not be opened	Nie udało się otworzyć obrazu dysku
 The distance must be a finite number	Odległość musi być liczbą skończoną
 The door seen from the front: door devices and cutouts	Drzwi widziane z przodu: urządzenia na drzwiach i wycięcia

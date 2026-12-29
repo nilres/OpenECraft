@@ -336,6 +336,9 @@ Pfeilspitze, ein abgehender dahinter, sodass ein ankommender am linken Ende eine
 und ein abgehender am rechten beide nach rechts zeigen und sich verbinden. Ein Wechsel des
 Typs behält Name, Drähte und Anschlusspunkt. *Nach dem Pfeil* nimmt den Typ wieder weg.
 Befehl: `set_interruption_direction`.
+Unter dem Typ zeigen die Eigenschaften, worauf Unterbrechungspunkte verweisen, und ändern
+es für das ganze Projekt (Befehl: `set_cross_references --interruptions`). Der Typ bestimmt
+die Querverweise nur in einer Kette; bei einer anderen Wahl sagen es die Eigenschaften.
 Sind mehrere Punkte ausgewählt, geben die Eigenschaften allen einen Namen oder jedem
 seinen eigenen (Enter: der nächste). Befehl: `rename_interruption_points`.
 

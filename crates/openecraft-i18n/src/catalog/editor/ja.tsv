@@ -253,6 +253,7 @@ Anywhere along the rail	レールの任意の位置
 Appearance	外観
 Applies to all wires of this connection; automatic numbering keeps manual numbers	この接続のすべての電線に適用されます。自動番号付けでは手動の番号が保持されます
 Applies to report pages, the PDF and the print export.	レポートページ、PDF、印刷エクスポートに適用されます。
+Applies to the whole project, as in Connections › Cross references	プロジェクト全体に適用されます（接続 › 相互参照 と同じ設定）
 Apply conditions	条件を適用
 Apply connection definitions	接続定義を適用
 Apply designations	名称を適用
@@ -3028,6 +3029,7 @@ The devices do not fit onto the rail	デバイスがレールに収まりませ�
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	シミュレーションのデバイスとその状態、電圧、電流、およびプロジェクトのシナリオ
 The dictionary is empty: collect the texts from the project.	辞書が空です: プロジェクトからテキストを収集してください。
 The differences changed meanwhile	その間に相違点が変更されました
+The direction only counts with Chain	方向はチェーンの場合のみ有効です
 The disk image could not be opened	ディスクイメージを開けませんでした
 The distance must be a finite number	距離は有限の数値でなければなりません
 The door seen from the front: door devices and cutouts	前面から見た扉: 扉取付機器と切り欠き

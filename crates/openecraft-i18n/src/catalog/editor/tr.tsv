@@ -263,6 +263,7 @@ Appearance	Görünüş
 Append to the open symbol	Açık sembole ekle
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Bu bağlantının tüm tellerine uygulanır; otomatik numaralandırma manuel numaraları korur
 Applies to report pages, the PDF and the print export.	Rapor sayfalarına, PDF'ye ve yazdırma dışa aktarımına uygulanır.
+Applies to the whole project, as in Connections › Cross references	Tüm proje için geçerlidir, Bağlantılar › Çapraz referanslar altındaki gibi
 Apply conditions	Koşulları uygula
 Apply connection definitions	Bağlantı tanımlarını uygula
 Apply designations	Tanımları uygula
@@ -3150,6 +3151,7 @@ The devices do not fit onto the rail	Cihazlar raya sığmıyor
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simülasyonun cihazları durum, gerilim ve akımlarıyla birlikte ve projenin senaryoları
 The dictionary is empty: collect the texts from the project.	Sözlük boş: metinleri projeden toplayın.
 The differences changed meanwhile	Farklar bu arada değişti
+The direction only counts with Chain	Yön yalnızca Zincir ile geçerlidir
 The disk image could not be opened	Disk görüntüsü açılamadı
 The distance must be a finite number	Mesafe sonlu bir sayı olmalıdır
 The door seen from the front: door devices and cutouts	Önden görülen kapı: kapı cihazları ve kesimler

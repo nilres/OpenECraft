@@ -300,6 +300,9 @@ behind it, so that an incoming point at the left end of a conductor and an outgo
 its right end both point to the right and connect. Changing the type keeps name, wires and
 connection point. *From the arrow* takes the type away again. Command:
 `set_interruption_direction`.
+Below the type the properties show what interruption points refer to and change it, for the
+whole project (command: `set_cross_references --interruptions`). The type decides the cross
+references only in a chain; with another choice the properties say so.
 With several points selected, the properties give all of them one name or each its own
 (Enter: the next one). Command: `rename_interruption_points`.
 

@@ -261,6 +261,7 @@ Appearance	Udseende
 Append to the open symbol	Føj til det åbne symbol
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Gælder for alle ledninger i denne forbindelse; automatisk nummerering bevarer manuelle numre
 Applies to report pages, the PDF and the print export.	Gælder for rapportsider, PDF-filen og udskriftseksporten.
+Applies to the whole project, as in Connections › Cross references	Gælder for hele projektet, som i Forbindelser › Krydsreferencer
 Apply conditions	Anvend betingelser
 Apply connection definitions	Anvend forbindelsesdefinitioner
 Apply designations	Anvend betegnelser
@@ -3126,6 +3127,7 @@ The devices do not fit onto the rail	Enhederne passer ikke på skinnen
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens enheder med tilstand, spænding og strøm samt projektets scenarier
 The dictionary is empty: collect the texts from the project.	Ordbogen er tom: Indsaml teksterne fra projektet.
 The differences changed meanwhile	Forskellene er ændret i mellemtiden
+The direction only counts with Chain	Retningen gælder kun med Kæde
 The disk image could not be opened	Diskbilledet kunne ikke åbnes
 The distance must be a finite number	Afstanden skal være et endeligt tal
 The door seen from the front: door devices and cutouts	Døren set forfra: dørenheder og udskæringer

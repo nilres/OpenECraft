@@ -253,6 +253,7 @@ Anywhere along the rail	레일의 임의의 위치
 Appearance	모양
 Applies to all wires of this connection; automatic numbering keeps manual numbers	이 연결의 모든 전선에 적용됩니다. 자동 번호 지정은 수동 번호를 유지합니다
 Applies to report pages, the PDF and the print export.	보고서 페이지, PDF 및 인쇄 내보내기에 적용됩니다.
+Applies to the whole project, as in Connections › Cross references	연결 › 상호 참조와 같이 프로젝트 전체에 적용됩니다
 Apply conditions	조건 적용
 Apply connection definitions	연결 정의 적용
 Apply designations	명칭 적용
@@ -3025,6 +3026,7 @@ The devices do not fit onto the rail	장치가 레일에 맞지 않습니다
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	시뮬레이션의 장치와 그 상태, 전압, 전류 및 프로젝트의 시나리오
 The dictionary is empty: collect the texts from the project.	사전이 비어 있습니다. 프로젝트에서 텍스트를 수집하세요.
 The differences changed meanwhile	그동안 차이가 변경되었습니다
+The direction only counts with Chain	방향은 체인에서만 적용됩니다
 The disk image could not be opened	디스크 이미지를 열 수 없습니다
 The distance must be a finite number	거리는 유한한 숫자여야 합니다
 The door seen from the front: door devices and cutouts	앞에서 본 도어: 도어 장치 및 컷아웃

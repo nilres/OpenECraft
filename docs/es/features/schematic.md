@@ -337,6 +337,9 @@ detrás, de modo que uno entrante en el extremo izquierdo de un conductor y uno 
 el derecho apuntan ambos a la derecha y se conectan. Cambiar el tipo conserva el nombre,
 los hilos y el punto de conexión. *Según la flecha* quita el tipo. Comando:
 `set_interruption_direction`.
+Bajo el tipo, las propiedades muestran a qué remiten los puntos de interrupción y lo cambian,
+para todo el proyecto (comando: `set_cross_references --interruptions`). El tipo decide las
+referencias cruzadas solo en una cadena; con otra opción, las propiedades lo indican.
 Con varios puntos seleccionados, las propiedades dan un nombre a todos o a cada uno el
 suyo (Intro: el siguiente). Comando: `rename_interruption_points`.
 

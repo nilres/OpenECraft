@@ -261,6 +261,7 @@ Appearance	Вигляд інтерфейсу
 Append to the open symbol	Додати до відкритого символу
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Стосується всіх проводів цього з’єднання; автоматична нумерація зберігає ручні номери
 Applies to report pages, the PDF and the print export.	Стосується сторінок звітів, PDF і експорту для друку.
+Applies to the whole project, as in Connections › Cross references	Діє для всього проєкту, як у З’єднання › Перехресні посилання
 Apply conditions	Застосувати умови
 Apply connection definitions	Застосувати визначення з’єднань
 Apply designations	Застосувати позначення
@@ -3125,6 +3126,7 @@ The devices do not fit onto the rail	Пристрої не вміщуються 
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Пристрої симуляції з їхнім станом, напругою та струмом, а також сценарії проєкту
 The dictionary is empty: collect the texts from the project.	Словник порожній: зберіть тексти з проєкту.
 The differences changed meanwhile	Відмінності тим часом змінилися
+The direction only counts with Chain	Напрямок враховується лише в режимі «Ланцюжок»
 The disk image could not be opened	Не вдалося відкрити образ диска
 The distance must be a finite number	Відстань має бути скінченним числом
 The door seen from the front: door devices and cutouts	Двері спереду: пристрої на дверях і вирізи

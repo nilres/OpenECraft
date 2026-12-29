@@ -21,6 +21,7 @@ use openecraft_core::{cabledef, conndef, forms, properties, props, references, s
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::row_menu::{self, Offered};
 use super::attrs::{Attr, PlaceRows};
+use super::xref_ui::interruption_title;
 use egui::RichText;
 
 mod attrs;
@@ -72,8 +73,9 @@ fn point_types(ui: &mut egui::Ui, selected: impl Fn(bool) -> bool) -> Option<boo
     clicked
 }
 
-/// The type of the interruption points `syms` of a page in one row, with a button that takes it away: the step to do.
-pub fn interruption_direction(ui: &mut egui::Ui, prj: &Project, pi: usize, syms: &[usize]) -> Option<Step> {
+/// The type of the interruption points `syms` of a page in one row, with a button that takes it away, and what the points
+/// of the project refer to: the step to do.
+pub fn interruption_direction(ui: &mut egui::Ui, prj: &Project, plugins: &Plugins, pi: usize, syms: &[usize]) -> Option<Step> {
     let page = &prj.pages[pi];
     let directions: Vec<Option<bool>> = syms.iter().map(|&i| references::chain_direction(prj, &page.symbols[i])).collect();
     let all = |d: Option<bool>| directions.iter().all(|own| *own == d);
@@ -87,7 +89,34 @@ pub fn interruption_direction(ui: &mut egui::Ui, prj: &Project, pi: usize, syms:
     });
     row.response.on_hover_text(tr("In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing."));
     let rows = syms.iter().map(|&i| (i, page.symbols[i].id)).collect();
-    row.inner.map(|value| Step::InterruptionDirection(pi, rows, value.into()))
+    let mode = interruption_mode(ui, prj, plugins);
+    row.inner.map(|value| Step::InterruptionDirection(pi, rows, value.into())).or(mode)
+}
+
+/// What the interruption points of the project refer to, as in the cross reference settings, below their type, which only
+/// counts in a chain: the step to do.
+fn interruption_mode(ui: &mut egui::Ui, prj: &Project, plugins: &Plugins) -> Option<Step> {
+    let mode = prj.xref.interruptions;
+    if mode != InterruptionMode::Chain {
+        ui.weak(tr("The direction only counts with Chain"));
+    }
+    let can = plugins.command("set_cross_references").is_some();
+    let mut chosen = mode;
+    ui.label(tr("Interruption points refer to"));
+    ui.add_enabled_ui(can, |ui| {
+        let title = interruption_title(mode);
+        let combo = egui::ComboBox::from_id_salt("intr_mode").selected_text(title).width(ui.available_width()).truncate().show_ui(ui, |ui| {
+            for m in InterruptionMode::ALL {
+                ui.selectable_value(&mut chosen, m, interruption_title(m));
+            }
+        });
+        combo.response.on_hover_text(title);
+    });
+    if !can {
+        ui.weak(tr("The plugin of this command is switched off"));
+    }
+    ui.weak(tr("Applies to the whole project, as in Connections › Cross references"));
+    (chosen != mode).then_some(Step::InterruptionMode(chosen))
 }
 
 /// A type of the interruption point as a button: its arrow to the right, with a dot at the connection point and the
@@ -1154,6 +1183,8 @@ impl PropertiesState<'_> {
         if let Some(outgoing) = ui.horizontal_wrapped(|ui| point_types(ui, |outgoing| self.editor.place_outgoing == outgoing)).inner {
             self.editor.place_outgoing = outgoing;
         }
+        let mode = interruption_mode(ui, &self.session.prj, self.plugins);
+        self.drawing_steps(mode.into_iter().collect());
         let keys = &self.editor.shortcuts;
         ui.weak(tr_fmt!(
             "The next point is placed with this type; placed points keep theirs · {} other type · {} turns it",

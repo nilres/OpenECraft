@@ -261,6 +261,7 @@ Appearance	Weergave
 Append to the open symbol	Aan het geopende symbool toevoegen
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Geldt voor alle draden van deze verbinding; automatische nummering behoudt handmatige nummers
 Applies to report pages, the PDF and the print export.	Geldt voor rapportpagina's, de PDF en de afdrukexport.
+Applies to the whole project, as in Connections › Cross references	Geldt voor het hele project, zoals in Verbindingen › Kruisverwijzingen
 Apply conditions	Voorwaarden toepassen
 Apply connection definitions	Verbindingsdefinities toepassen
 Apply designations	Benamingen toepassen
@@ -3126,6 +3127,7 @@ The devices do not fit onto the rail	De apparaten passen niet op de rail
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	De apparaten van de simulatie met hun toestand, spanning en stroom, en de scenario's van het project
 The dictionary is empty: collect the texts from the project.	Het woordenboek is leeg: verzamel de teksten uit het project.
 The differences changed meanwhile	De verschillen zijn intussen gewijzigd
+The direction only counts with Chain	De richting telt alleen bij Keten
 The disk image could not be opened	Het schijfkopiebestand kon niet worden geopend
 The distance must be a finite number	De afstand moet een eindig getal zijn
 The door seen from the front: door devices and cutouts	De deur gezien van voren: deurapparaten en uitsparingen
