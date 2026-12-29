@@ -215,16 +215,6 @@ fn cut_pieces_by_part_enclosure_and_length() {
 }
 
 #[test]
-fn the_stock_length_of_a_part_is_read_with_its_unit() {
-    let mut prj = Project::new_default();
-    for (text, mm) in [("2 m", 2000.0), ("2000 mm", 2000.0), ("2000", 2000.0), ("200 cm", 2000.0)] {
-        prj.parts = vec![openecraft_core::parts::Part { number: "DUCT".into(), quantity_unit: "m".into(), tech_data: format!("Stock length: {text}"), ..Default::default() }];
-        assert_eq!(stock_length(&prj, "DUCT"), mm, "{text}");
-        assert_eq!(bars_needed(&[1200.0, 900.0, 700.0], stock_length(&prj, "DUCT")), 2, "{text}");
-    }
-}
-
-#[test]
 fn bars_needed_first_fit_decreasing() {
     assert_eq!(bars_needed(&[], 2000.0), 0);
     assert_eq!(bars_needed(&[1200.0, 900.0, 700.0], 2000.0), 2);

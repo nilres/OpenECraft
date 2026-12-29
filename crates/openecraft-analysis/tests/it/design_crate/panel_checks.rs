@@ -38,6 +38,17 @@ fn clearances_from_the_part_data() {
 }
 
 #[test]
+fn the_stock_length_of_a_part_is_read_with_its_unit() {
+    use openecraft_core::panel::{bars_needed, stock_length};
+    let mut prj = Project::new_default();
+    for (text, mm) in [("2 m", 2000.0), ("2000 mm", 2000.0), ("2000", 2000.0), ("200 cm", 2000.0)] {
+        prj.parts = vec![Part { number: "DUCT".into(), quantity_unit: "m".into(), tech_data: format!("Stock length: {text}"), ..Default::default() }];
+        assert_eq!(stock_length(&prj, "DUCT"), mm, "{text}");
+        assert_eq!(bars_needed(&[1200.0, 900.0, 700.0], stock_length(&prj, "DUCT")), 2, "{text}");
+    }
+}
+
+#[test]
 fn ventilation_zones_above_and_below() {
     let part = Part { number: "PS".into(), tech_data: "Clearance: 25 mm".into(), ..Default::default() };
     let dev = PanelItem { part: "PS".into(), z: 7.5, ..item(1, ItemKind::Device, 100.0, 100.0, 40.0, 125.0) };
