@@ -2,7 +2,8 @@
 //! and generation rules that insert page macros (in a variant, with placeholder
 //! values) when their condition holds. Generating keeps the generated pages that stay the
 //! same and replaces the others, so the project follows the options; option values fill
-//! `{OPTION}` placeholders. Each generated page names its rule.
+//! `{OPTION}` placeholders. Each generated page names its rule. The pages of configurations are
+//! generated in [`instances`]; the rules leave them alone.
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::macro_class::MacroClassExt;
@@ -11,6 +12,8 @@ use crate::macros::{find, Macro, MacroKind, MacroLibrary};
 use crate::model::*;
 use std::collections::{BTreeMap, BTreeSet};
 pub use crate::model::config::{ConfigOption, Configuration, Rule};
+
+pub mod instances;
 
 /// `KEY=value; KEY2=value` → map (keys and values trimmed).
 pub fn parse_values(text: &str) -> BTreeMap<String, String> {
@@ -99,7 +102,7 @@ pub fn generate(prj: &mut Project, lib: &MacroLibrary) -> Result<Generated, Stri
     if let Some(p) = problems(prj, lib).into_iter().next() {
         return Err(p);
     }
-    if let Some(pg) = prj.pages.iter().find(|p| p.generated && p.locked) {
+    if let Some(pg) = prj.pages.iter().find(|p| p.is_of_rules() && p.locked) {
         return Err(tr_fmt!("Generated page {} is released", pg.name));
     }
     prj.name_rules();
@@ -107,7 +110,7 @@ pub fn generate(prj: &mut Project, lib: &MacroLibrary) -> Result<Generated, Stri
     // The page of each rule, by id: one that stays, or one removed whose place it takes.
     let mut at: Vec<Option<u64>> = wanted.iter().map(|w| prj.pages.iter().find(|p| is_page_of(p, &w.record)).map(|p| p.id)).collect();
     let kept: Vec<bool> = at.iter().map(Option::is_some).collect();
-    let mut free: Vec<(u64, Option<MadeBy>)> = prj.pages.iter().filter(|p| p.generated && !at.contains(&Some(p.id))).map(|p| (p.id, p.made_by.clone())).collect();
+    let mut free: Vec<(u64, Option<MadeBy>)> = prj.pages.iter().filter(|p| p.is_of_rules() && !at.contains(&Some(p.id))).map(|p| (p.id, p.made_by.clone())).collect();
     let mut out = Generated { removed: free.len(), kept: kept.iter().filter(|k| **k).count(), pages: Vec::new() };
     // A page generated again with the same name and designation keeps its PDM link.
     let place = |p: &Page| (p.name.clone(), p.function.clone(), p.location.clone(), p.assignment.clone(), p.other.clone(), p.designation.clone());
@@ -122,8 +125,8 @@ pub fn generate(prj: &mut Project, lib: &MacroLibrary) -> Result<Generated, Stri
     }
     // All of them go before the first new one comes, which may then take their device tags. Old files
     // repeat ids: a page drawn by hand that has the same one is none of them.
-    prj.pages.retain(|p| !(p.generated && free.iter().any(|(id, _)| *id == p.id)));
-    for p in prj.pages.iter_mut().filter(|p| p.generated && removed.contains(&p.id)) {
+    prj.pages.retain(|p| !(p.is_of_rules() && free.iter().any(|(id, _)| *id == p.id)));
+    for p in prj.pages.iter_mut().filter(|p| p.is_of_rules() && removed.contains(&p.id)) {
         let section = p.section;
         *p = Page::new(p.id, &p.name, "", PageKind::Schematic);
         p.section = section;
@@ -135,7 +138,7 @@ pub fn generate(prj: &mut Project, lib: &MacroLibrary) -> Result<Generated, Stri
     for (n, w) in wanted.iter().enumerate().filter(|(n, _)| !kept[*n]) {
         crate::macros::import_properties(prj, &w.m, false);
         let placed = w.m.placed(prj, &w.values)?;
-        let index = |id: &u64| prj.pages.iter().position(|p| p.generated && p.id == *id);
+        let index = |id: &u64| prj.pages.iter().position(|p| p.is_of_rules() && p.id == *id);
         // A name found here is marked as given; that of the page before stays as it was.
         let (i, mut given) = match at[n].as_ref().and_then(index) {
             Some(i) => (i, false),
@@ -159,7 +162,7 @@ pub fn generate(prj: &mut Project, lib: &MacroLibrary) -> Result<Generated, Stri
         if given {
             prj.page_number_given(i);
         }
-        crate::macros::fill_page(prj, i, &placed.clip, &placed.page_description);
+        crate::macros::fill_page(prj, i, &placed.clip, &placed.clip.structure(), &placed.page_description);
         let record = MacroBox { id: prj.new_id(), items: crate::ops::all_ids(&prj.pages[i]), ..w.record.clone() };
         let page = &mut prj.pages[i];
         page.generated = true;
@@ -172,12 +175,17 @@ pub fn generate(prj: &mut Project, lib: &MacroLibrary) -> Result<Generated, Stri
             prj.integration.carry_page_links([(old, id)]);
         }
     }
+    leave_a_page(prj);
+    prj.integration.drop_deleted_pages(&prj.pages);
+    Ok(out)
+}
+
+/// Gives a project without pages an empty one.
+fn leave_a_page(prj: &mut Project) {
     if prj.pages.is_empty() {
         let id = prj.new_id();
         prj.pages.push(Page::new(id, "1", "", PageKind::Schematic));
     }
-    prj.integration.drop_deleted_pages(&prj.pages);
-    Ok(out)
 }
 
 /// Whether `page` is what the rule of `record` generates now.

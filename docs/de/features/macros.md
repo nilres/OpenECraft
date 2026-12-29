@@ -249,8 +249,19 @@ ihrer Regel fest: `on`, `off` (mit allem darunter) oder `detached` (die Seite ge
 `show_component_tree` mit `instance` zeigt eine vollständig, und `delete_config_instance`
 löscht sie. `update_macro` übernimmt eine neuere Fassung eines ihrer Makros in das Projekt.
 Die Prüfung der Projektdaten nennt ein fehlendes Makro, eine festgelegte Komponente, die es
-nicht mehr gibt, und eine Seite, deren Konfiguration nicht mehr existiert. Seiten werden aus
-einer Konfiguration noch nicht erzeugt.
+nicht mehr gibt, und eine Seite, deren Konfiguration nicht mehr existiert.
+
+`generate_configuration` (`instance`) fügt für jede Komponente, deren Makro eine Seite ist,
+eine Seite ein, in ihrer Reihenfolge, mit ihren Strukturkennzeichen und im Abschnitt der
+Konfiguration. Ein Lauf fügt nur ein, was fehlt. Eine vorhandene Seite bleibt, wie sie ist,
+und eine, die nicht mehr passt, wird als veraltet aufgelistet: Ihre Werte, ihr Makro oder
+ihre Strukturkennzeichen haben sich geändert, oder ihre Komponente ist weg oder
+ausgeschaltet. Eine fehlerhafte Komponente wird aufgelistet, die anderen werden erzeugt.
+Eine gelöschte Seite kommt mit dem nächsten Lauf wieder; legen Sie ihre Komponente auf `off`
+fest, um sie wegzulassen. `made_by` gibt die Konfiguration und den Pfad der Komponente einer
+solchen Seite, ihrer Elemente und ihrer Betriebsmittel an. `delete_config_instance` braucht
+`pages`, wenn es erzeugte Seiten gibt: `keep` macht sie zu eigenen Seiten, `delete` löscht sie
+außer denen von Komponenten mit `detached`.
 
 **EPLAN-Makros**: Eine Fenstermakrodatei (`.ema`, `.ems`), in der Symbolbibliothek geöffnet
 oder mit `import_ema` gelesen, ergibt ein Makro je Darstellungsart. Seine Varianten A, B, …

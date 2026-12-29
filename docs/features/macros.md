@@ -226,8 +226,18 @@ inserted. `pin_component` decides for one component, whatever its rule says: `on
 the configurations with their errors, `show_component_tree` with `instance` shows one in
 full, and `delete_config_instance` deletes it. `update_macro` puts a newer version of one of
 their macros into the project. The check of the project data names a macro that is missing,
-a pinned component that is gone, and a page whose configuration no longer exists. Pages are
-not generated from a configuration yet.
+a pinned component that is gone, and a page whose configuration no longer exists.
+
+`generate_configuration` (`instance`) inserts a page for each component whose macro is a
+page, in their order, with their structure identifiers and in the section of the
+configuration. A run only inserts what is missing. A page that is there stays as it is, and
+one that no longer fits is listed as outdated: its values, macro or structure identifiers
+changed, or its component is gone or switched off. A component that fails is listed and the
+others are generated. A page you delete comes back with the next run; pin its component `off`
+to leave it out. `made_by` gives the configuration and the path of the component of such a
+page, its items and its devices. `delete_config_instance` needs `pages` when there are
+generated pages: `keep` makes them pages of your own, `delete` deletes them except those of
+detached components.
 
 **EPLAN macros**: a window macro file (`.ema`, `.ems`) opened in the symbol library, or read
 with `import_ema`, gives one macro for each representation type. Its variants A, B, … are

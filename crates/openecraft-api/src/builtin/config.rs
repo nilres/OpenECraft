@@ -1,9 +1,10 @@
 //! Configurator commands: options, rules and what the rules generated; configurations of macros with components.
 
-use crate::params::{optional, param, param_values, Args, Kind};
+use crate::params::{optional, optional_values, param, param_values, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::drawing::{given_values, input_text};
 use super::{add_ctx_commands, common, info, CtxSpec};
+use openecraft_core::config::instances::{self as pages, Made, Pages};
 use openecraft_core::config::{self, ConfigOption, Rule};
 use openecraft_core::macro_boxes::{live_items, MacroBox};
 use openecraft_core::macro_class::components::{component_tree, Node, State};
@@ -45,7 +46,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "made_by",
-        help: tr_const!("Names the configurator rule that generated a page, an item or the symbols of a device, or lists what a rule generated (give one of page, id, device and rule)"),
+        help: tr_const!("Names the configurator rule, or the configuration and the path of its component, that generated a page, an item or the symbols of a device, or lists what a rule generated (give one of page, id, device and rule)"),
         params: &[
             optional("page", Kind::Str, tr_const!("Page name as shown by list_pages")),
             optional("id", Kind::Int, tr_const!("Item id")),
@@ -106,7 +107,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "create_config_instance",
-        help: tr_const!("Creates a configuration from a macro with components and values; the project keeps every macro it can contain. Pages are not generated yet"),
+        help: tr_const!("Creates a configuration from a macro with components and values; the project keeps every macro it can contain. generate_configuration makes its pages"),
         params: &[
             param("name", Kind::Str, tr_const!("Name of the configuration")),
             param("macro", Kind::Str, tr_const!("Name of the macro")),
@@ -144,14 +145,24 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| pin_component(p, a)),
     },
     CtxSpec {
+        name: "generate_configuration",
+        help: tr_const!("Inserts the pages of a configuration that are missing, one for each component whose macro is a page; pages that are there stay as they are. Lists what was inserted, the pages that no longer fit (outdated) and the components that fail"),
+        params: &[param("instance", Kind::Str, INSTANCE)],
+        run: |c, a| c.edit(|p| generate_configuration(p, a)),
+    },
+    CtxSpec {
         name: "delete_config_instance",
         help: tr_const!("Deletes a configuration; the project goes on keeping its macros"),
-        params: &[param("instance", Kind::Str, INSTANCE)],
+        params: &[
+            param("instance", Kind::Str, INSTANCE),
+            optional_values("pages", tr_const!("What becomes of its generated pages, needed when there are some: keep (they are yours from then on) or delete"), &["keep", "delete"]),
+        ],
         run: |c, a| {
             c.edit(|p| {
                 let id = instance_id(p, a)?;
-                p.configuration.instances.retain(|i| i.id != id);
-                Ok(json!({ "deleted": id }))
+                let choice = a.str("pages").map(|v| if v == "keep" { Pages::Keep } else { Pages::Delete });
+                let names = pages::delete(p, id, choice)?;
+                Ok(json!({ "deleted": id, "pages": names }))
             })
         },
     },
@@ -249,9 +260,16 @@ fn list_macro_boxes(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(Value::Array(boxes))
 }
 
-/// The rule of a generated page with what it was generated from.
+/// The rule of a generated page, or its component of a configuration, with what it was generated from.
 fn source_json(prj: &Project, page: &Page, b: &MacroBox) -> Value {
     let by = b.made_by.clone().unwrap_or_default();
+    if by.instance != 0 {
+        let name = prj.configuration.instance(by.instance).map(|i| &i.name);
+        return json!({
+            "instance": by.instance, "configuration": name, "path": by.path,
+            "page": page.name, "macro": b.name, "variant": b.variant, "values": b.values,
+        });
+    }
     json!({
         "rule": by.path, "number": prj.configuration.rule(&by).map(|(n, _)| n),
         "page": page.name, "macro": b.name, "variant": b.variant, "values": b.values,
@@ -352,6 +370,14 @@ fn pin_component(prj: &mut Project, a: &Args) -> Result<Value, String> {
     };
     instances::pin(prj, id, a.req("path").trim(), pin)?;
     Ok(instance_json(prj, &prj.configuration.instance(id).cloned().unwrap_or_default()))
+}
+
+fn generate_configuration(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = instance_id(prj, a)?;
+    let run = pages::generate(prj, id)?;
+    let list = |made: &[Made]| made.iter().map(|m| json!({ "path": m.path, "page": m.page, "id": m.id })).collect::<Vec<_>>();
+    let errors: Vec<Value> = run.errors.iter().map(|(path, e)| json!({ "path": path, "error": e })).collect();
+    Ok(json!({ "instance": id, "inserted": list(&run.inserted), "outdated": list(&run.outdated), "errors": errors }))
 }
 
 fn show_component_tree(prj: &Project, a: &Args) -> Result<Value, String> {

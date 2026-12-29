@@ -248,7 +248,19 @@ erreurs, `show_component_tree` avec `instance` en montre une en entier, et
 `delete_config_instance` la supprime. `update_macro` reprend dans le projet une version plus
 récente d'une de leurs macros. La vérification des données du projet nomme une macro
 manquante, un composant fixé qui n'existe plus et une page dont la configuration n'existe
-plus. Les pages ne sont pas encore générées à partir d'une configuration.
+plus.
+
+`generate_configuration` (`instance`) insère une page pour chaque composant dont la macro est
+une page, dans leur ordre, avec leurs identifiants de structure et dans la section de la
+configuration. Une exécution n'insère que ce qui manque. Une page présente reste telle
+quelle, et une page qui ne correspond plus est listée comme périmée : ses valeurs, sa macro
+ou ses identifiants de structure ont changé, ou son composant n'existe plus ou est désactivé.
+Un composant en erreur est listé et les autres sont générés. Une page que vous supprimez
+revient à l'exécution suivante ; fixez son composant à `off` pour l'omettre. `made_by` donne
+la configuration et le chemin du composant d'une telle page, de ses éléments et de ses
+appareils. `delete_config_instance` a besoin de `pages` quand il y a des pages générées :
+`keep` en fait des pages à vous, `delete` les supprime sauf celles des composants fixés à
+`detached`.
 
 **Macros EPLAN** : un fichier de macro de fenêtre (`.ema`, `.ems`) ouvert dans la
 bibliothèque de symboles, ou lu avec `import_ema`, donne une macro par type de

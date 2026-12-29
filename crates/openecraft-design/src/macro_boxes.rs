@@ -8,7 +8,7 @@ use crate::engine::PROJECT;
 use crate::geom::{p, R};
 use crate::issue::{Issue, Severity};
 use crate::issue;
-use crate::macro_class::MacroClassExt;
+use crate::macro_class::{MacroClassExt, Placed};
 use crate::macros::{Macro, MacroExt, MacroLibrary, MacroRepresentation};
 use crate::model::macro_class::{Child, ChildKind, Children, Values};
 use crate::model::{Page, Project};
@@ -131,6 +131,12 @@ fn given(m: &Macro, values: &Values) -> Values {
 pub fn of_page(m: &Macro, values: &BTreeMap<String, String>, by: MadeBy) -> MacroBox {
     let b = boxed(m, &m.values_read(values));
     MacroBox { source: hash(&format!("{} {}", b.source, m.page_description)), made_by: Some(by), ..b }
+}
+
+/// The children of the box of a page that was just filled with `placed`, the drawing of `m`, which gave it `items`; none
+/// for a macro without parameters.
+pub fn children_of_page(page: &Page, m: &Macro, items: &[u64], placed: &Placed) -> Children {
+    if m.is_class() { children_on(page, &items.iter().copied().collect(), &placed.clip, &placed.children) } else { Children::new() }
 }
 
 /// Items of a box that still exist.

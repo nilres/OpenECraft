@@ -1423,7 +1423,11 @@ se conservan. `pin_component` (`instance`, `path`, `pin`: `on`, `off`, `detached
 para un componente. Estos comandos y `list_config_instances` responden con `id`, `name`, `macro`,
 `values`, `structure`, `section`, `pins`, `components` (cuántos están activos) y `errors` (`path` y
 `error`); `show_component_tree` con `instance` en lugar de la macro da el árbol entero.
-`delete_config_instance` elimina la configuración. Cada uno es un paso.
+`generate_configuration` (`instance`) inserta las páginas que faltan y responde con `inserted` y
+`outdated` (`path`, `page` e `id`) y `errors`. `made_by` responde para una página así con
+`instance`, `configuration` (su nombre) y `path` en lugar de `rule` y `number`.
+`delete_config_instance` (`instance`, `pages`: `keep` o `delete`, necesario cuando hay páginas
+generadas) elimina la configuración y responde con sus nombres. Cada uno es un paso.
 
 La característica de anfitrión `parallel_cable_cores` confirma que los consumidores de
 conexiones físicas conservan los caminos distintos de núcleos paralelos dibujados. Los

@@ -244,8 +244,19 @@ es suya). `list_config_instances` lista las configuraciones con sus errores,
 `show_component_tree` con `instance` muestra una entera, y `delete_config_instance` la
 elimina. `update_macro` pone en el proyecto una versión más reciente de una de sus macros.
 La comprobación de los datos del proyecto nombra una macro que falta, un componente fijado
-que ya no existe y una página cuya configuración ya no existe. Todavía no se generan páginas
-a partir de una configuración.
+que ya no existe y una página cuya configuración ya no existe.
+
+`generate_configuration` (`instance`) inserta una página por cada componente cuya macro es una
+página, en su orden, con sus identificadores de estructura y en la sección de la
+configuración. Cada ejecución solo inserta lo que falta. Una página que ya está se queda como
+está, y una que ya no corresponde se lista como desactualizada: cambiaron sus valores, su
+macro o sus identificadores de estructura, o su componente ya no existe o está desactivado.
+Un componente con error se lista y los demás se generan. Una página que usted elimina vuelve
+en la siguiente ejecución; fije su componente en `off` para omitirla. `made_by` da la
+configuración y la ruta del componente de una página así, de sus elementos y de sus
+dispositivos. `delete_config_instance` necesita `pages` cuando hay páginas generadas: `keep`
+las convierte en páginas propias, `delete` las elimina salvo las de los componentes fijados en
+`detached`.
 
 **Macros de EPLAN**: un archivo de macro de ventana (`.ema`, `.ems`) abierto en la biblioteca
 de símbolos, o leído con `import_ema`, da una macro por tipo de representación. Sus variantes

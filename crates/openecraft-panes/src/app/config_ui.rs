@@ -96,7 +96,7 @@ pub fn config_pane(session: &mut Session, plugins: &Plugins, lib: &MacroLibrary,
     let page_macros: Vec<(String, Vec<String>)> =
         available(&session.prj, lib).into_iter().filter(|m| m.kind == MacroKind::Page).map(|m| (m.name.clone(), m.variant_names())).collect();
     let problems = config::problems(&session.prj, lib);
-    let generated = session.prj.pages.iter().filter(|p| p.generated).count();
+    let generated = session.prj.pages.iter().filter(|p| p.is_of_rules()).count();
     let mut generate = false;
     let mut steps = Vec::new();
     let rules_on = plugins.command("add_rule").is_some() && plugins.command("delete_rule").is_some();

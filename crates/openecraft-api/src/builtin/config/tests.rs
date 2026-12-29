@@ -119,3 +119,38 @@ fn configurations_are_made_changed_pinned_and_deleted_in_one_step_each() {
     assert!(refused(&p, &two, "delete_config_instance", json!({ "instance": "North" })).contains("North"));
     step(&p, &two, "delete_config_instance", json!({ "instance": id.to_string() }), true, &[]);
 }
+
+#[test]
+fn a_configuration_is_generated_in_one_step_and_its_objects_name_their_component() {
+    use crate::builtin::step_testing::{attempt, read, refused, setup, step};
+    let (p, prj) = setup();
+    let page = |name: &str| json!({ "name": name, "kind": "Page", "clip": { "symbols": [{ "id": 1, "sym": "no_contact", "tag": "-K1" }], "texts": [{ "id": 2, "text": "{number}", "size": 2.5 }] } });
+    let station = json!({
+        "name": "Station",
+        "parameters": [{ "name": "pumps", "kind": "number", "default": "2" }],
+        "components": [{ "key": "pump", "macro": "Pump", "count": "pumps", "values": { "number": "index" }, "structure": { "location": "join(\"\", \"P\", index)" } }]
+    });
+    let lib = json!({ "macros": [station, page("Pump")] }).to_string();
+    let made = step(&p, &prj, "create_config_instance", json!({ "name": "North", "macro": "Station", "library": lib, "structure": { "function": "PU1" } }), true, &[]);
+    let id = made.configuration.instances[0].id;
+    let north = json!({ "instance": "North" });
+    let prj = step(&p, &made, "generate_configuration", north.clone(), true, &[]);
+    assert_eq!(prj.pages.len(), made.pages.len() + 2);
+    let second = prj.pages.last().unwrap();
+    let source = json!([{ "instance": id, "configuration": "North", "path": "pump[2]", "page": second.name, "macro": "Pump", "variant": "", "values": { "number": "2" } }]);
+    for args in [json!({ "page": openecraft_core::structure::page_full_name(second) }), json!({ "id": second.id }), json!({ "id": second.symbols[0].id }), json!({ "id": second.texts[0].id }), json!({ "device": "=PU1+P2-K1" })] {
+        assert_eq!(read(&p, &prj, "made_by", args.clone()).unwrap()["made_by"], source, "{args}");
+    }
+    // A second run makes no step.
+    let (answer, after, steps) = attempt(&p, &prj, "generate_configuration", north.clone());
+    assert_eq!(answer.unwrap(), json!({ "instance": id, "inserted": [], "outdated": [], "errors": [] }));
+    assert!(steps == 0 && after == prj);
+    let less = step(&p, &prj, "set_config_values", json!({ "instance": "North", "values": { "pumps": 1 } }), true, &[]);
+    let (answer, _, steps) = attempt(&p, &less, "generate_configuration", north.clone());
+    assert_eq!((&answer.unwrap()["outdated"], steps), (&json!([{ "path": "pump[2]", "page": second.name, "id": second.id }]), 0));
+    assert!(refused(&p, &prj, "delete_config_instance", north).contains("North"));
+    let kept = step(&p, &prj, "delete_config_instance", json!({ "instance": "North", "pages": "keep" }), true, &[second.id]);
+    assert!(kept.pages.len() == prj.pages.len() && kept.pages.iter().all(|p| p.made_by.is_none()));
+    let gone = step(&p, &prj, "delete_config_instance", json!({ "instance": "North", "pages": "delete" }), true, &[]);
+    assert_eq!(gone.pages, made.pages);
+}

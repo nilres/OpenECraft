@@ -1343,7 +1343,11 @@ has it and those it contains, optional when the project keeps them, `values`, `s
 component. These commands and `list_config_instances` answer with `id`, `name`, `macro`,
 `values`, `structure`, `section`, `pins`, `components` (how many are on) and `errors` (`path` and
 `error`); `show_component_tree` with `instance` in place of the macro gives the whole tree.
-`delete_config_instance` deletes the configuration. Each is one step.
+`generate_configuration` (`instance`) inserts the pages that are missing and answers with
+`inserted` and `outdated` (`path`, `page` and `id`) and `errors`. `made_by` answers for such a page
+with `instance`, `configuration` (its name) and `path` in place of `rule` and `number`.
+`delete_config_instance` (`instance`, `pages`: `keep` or `delete`, needed when there are generated
+pages) deletes the configuration and answers with their names. Each is one step.
 
 The `parallel_cable_cores` host feature confirms that physical connection consumers
 retain distinct authored parallel core routes. Importers must check the running

@@ -1424,7 +1424,12 @@ genannte bleiben. `pin_component` (`instance`, `path`, `pin`: `on`, `off`, `deta
 entscheidet für eine Komponente. Diese Befehle und `list_config_instances` antworten mit `id`,
 `name`, `macro`, `values`, `structure`, `section`, `pins`, `components` (wie viele eingeschaltet
 sind) und `errors` (`path` und `error`); `show_component_tree` mit `instance` anstelle des Makros
-gibt den ganzen Baum. `delete_config_instance` löscht die Konfiguration. Jeder ist ein Schritt.
+gibt den ganzen Baum. `generate_configuration` (`instance`) fügt die fehlenden Seiten ein und
+antwortet mit `inserted` und `outdated` (`path`, `page` und `id`) und `errors`. `made_by`
+antwortet für eine solche Seite mit `instance`, `configuration` (ihrem Namen) und `path` anstelle
+von `rule` und `number`. `delete_config_instance` (`instance`, `pages`: `keep` oder `delete`,
+nötig, wenn es erzeugte Seiten gibt) löscht die Konfiguration und antwortet mit deren Namen. Jeder
+ist ein Schritt.
 
 Das Host-Merkmal `parallel_cable_cores` bestätigt, dass Verbraucher physischer
 Verbindungen getrennte gestaltete parallele Aderwege behalten. Importer müssen den
