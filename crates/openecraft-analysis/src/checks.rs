@@ -17,6 +17,7 @@ use openecraft_core::report_queries::{Area, Reader};
 use openecraft_core::issue::{json, Fix, Issue, IssueText, Severity, Value};
 use openecraft_core::harness::Wired;
 use openecraft_core::symbols::Func;
+use openecraft_core::references::external;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 mod classes;
@@ -296,7 +297,11 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
     }
     let mut v = Vec::new();
     for name in idx.interruptions.keys() {
-        let all = idx.interruption_points(prj, name);
+        let mut all = idx.interruption_points(prj, name);
+        all.retain(|l| external::at(prj, l).is_none());
+        if all.is_empty() {
+            continue;
+        }
         let (first, last) = (all[0].page, all[all.len() - 1].page);
         // A name with a star of its own does not run from page to page.
         if first == last || !openecraft_core::references::star_sources(prj, &all).is_empty() {
@@ -742,7 +747,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
     for tag in idx.sorted_tags() {
         let dev = &idx.devices[tag];
         let t = |l: &openecraft_core::index::Loc| Some((l.page, l.sym_id));
-        if dev.mains.is_empty() && !dev.auxs.is_empty() {
+        if dev.mains.is_empty() && !dev.auxs.is_empty() && !dev.auxs.iter().any(|l| external::at(prj, l).is_some()) {
             v.push(openecraft_core::issue!(Severity::Error, t(&dev.auxs[0]), "{}: auxiliary function(s) without main function", tag).discriminated(""));
         }
         let mains = mains_of_main_parts(prj, tag, &dev.mains);
@@ -822,11 +827,12 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
     }
     for (name, locs) in idx.interruptions.iter() {
         let label = &prj.pages[locs[0].page].symbols.iter().find(|s| s.id == locs[0].sym_id).unwrap().label;
-        if locs.len() == 1 {
+        // The counterpart of a point of a subproject can be in its main project.
+        if locs.len() == 1 && external::at(prj, &locs[0]).is_none() {
             v.push(openecraft_core::issue!(Severity::Warning, Some((locs[0].page, locs[0].sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
         } else if prj.xref.interruptions == InterruptionMode::Pairs {
             // In pairs the last point of an odd number has no partner.
-            if let Some(l) = locs.iter().find(|l| idx.interruption_targets(prj, name, l.sym_id).is_empty()) {
+            if let Some(l) = locs.iter().find(|l| idx.interruption_targets(prj, name, l.sym_id).is_empty() && external::at(prj, l).is_none()) {
                 v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
             }
         } else if prj.xref.interruptions == InterruptionMode::Chain {

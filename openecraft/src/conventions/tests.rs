@@ -726,7 +726,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // macros: the baseline of a text of an EPLAN symbol that becomes a text of the page (2.49)
     ("macros", &["device_boxes", "draw", "geom", "line", "macro_boxes", "macro_class", "model", "ops", "properties", "symbols", "symlib"]),
     ("page_templates", &["model", "ops", "structure"]),
-    ("subproject", &["model", "objectid", "options", "placements", "properties", "schema", "structure", "symlib"]),
+    ("subproject", &["model", "objectid", "options", "placements", "properties", "references", "schema", "structure", "symlib"]),
     ("transfer", &["error_kind", "forms", "frame", "geom", "graphics", "model", "ops", "options", "placements", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
     ("graphics", &["document", "geom", "model", "text"]),
     ("grips", &["device_boxes", "geom", "graphics", "model", "symbols"]),

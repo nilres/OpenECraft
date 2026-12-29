@@ -30,8 +30,11 @@ pub type ReferenceFlag = (&'static str, fn(&mut ReferenceFormat) -> &mut bool);
 impl ReferenceFormat {
     pub const FLAGS: [ReferenceFlag; 4] = [("parentheses", |f| &mut f.parentheses), ("row_first", |f| &mut f.row_first), ("omit_same_page", |f| &mut f.omit_same_page), ("differing_aspects", |f| &mut f.differing_aspects)];
 
+    /// The class of the references of a subproject to its main project ([`super::subproject::ExternalReferences`]).
+    pub const EXTERNAL: &'static str = "external";
+
     /// The classes of target pages that can have a prefix of their own.
-    pub const CLASSES: [&'static str; 5] = ["schematic", "overview", "graphic", "report", "panel"];
+    pub const CLASSES: [&'static str; 6] = ["schematic", "overview", "graphic", "report", "panel", Self::EXTERNAL];
 
     pub fn class_of(kind: PageKind) -> &'static str {
         match kind {
@@ -47,6 +50,15 @@ impl ReferenceFormat {
 impl CrossRefs {
     /// The prefix of references to a page of the kind `kind`.
     pub fn prefix_to(&self, kind: PageKind) -> &str {
-        self.format.prefixes.get(ReferenceFormat::class_of(kind)).unwrap_or(&self.prefix)
+        self.prefix_of(ReferenceFormat::class_of(kind))
+    }
+
+    fn prefix_of(&self, class: &str) -> &str {
+        self.format.prefixes.get(class).unwrap_or(&self.prefix)
+    }
+
+    /// The prefix of references to a page of the class `class` in the main project of a subproject.
+    pub fn external_prefix(&self, class: &str) -> &str {
+        self.format.prefixes.get(ReferenceFormat::EXTERNAL).map_or_else(|| self.prefix_of(class), String::as_str)
     }
 }

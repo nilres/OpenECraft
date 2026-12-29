@@ -13,6 +13,7 @@ use crate::model::forms::Forms;
 use crate::model::macros::Macro;
 use crate::model::project_template::TemplateDefinition;
 use crate::model::standards::Standards;
+use crate::model::subproject::{Parent, Subprojects};
 use crate::model::graphics::{DefaultLayers, Layer};
 use crate::model::revision::Revision;
 use crate::model::revision_style::RevisionMarking;
@@ -41,7 +42,7 @@ pub enum Area {
     Pages,
     /// The project without its pages and sections, without what only presents it (info, the forms but
     /// the plot frames and the default frame, General's and those of the standards, report blocks, revisions, review, baselines, workflow,
-    /// templates, the macros kept, layers, subprojects, imported sources, check settings but the values a rescue copy lost) and without the counter of new
+    /// templates, the macros kept, layers, subprojects but the cross references to the main project, imported sources, check settings but the values a rescue copy lost) and without the counter of new
     /// ids: [`Reader::view`] gives these empty, but for the currency of the part prices. The plot frames stay: they place the cross references.
     Rest,
     /// `Analysis::netlist`.
@@ -122,7 +123,8 @@ fn rest(prj: &Project) -> Project {
     r.layers.clear();
     r.default_layers = Default::default();
     r.plot_table = None;
-    r.subprojects = Default::default();
+    // In a subproject the functions refer to the main project.
+    r.subprojects = Subprojects { parent: r.subprojects.parent.take().map(|p| Parent { references: p.references, ..Default::default() }), ..Default::default() };
     r.import_sources.clear();
     // The values a rescue copy lost stay: a check tells of them.
     r.check_settings = crate::model::checks::CheckSettings { unknown_values: std::mem::take(&mut r.check_settings.unknown_values), ..Default::default() };
