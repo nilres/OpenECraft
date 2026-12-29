@@ -54,7 +54,8 @@ pub fn zip(prj: &Project, pages: &[usize], ext: &str, naming: Naming, content: i
 pub fn documents(prj: &Project) -> Vec<(String, String)> {
     let mut taken = HashSet::new();
     let mut out = Vec::new();
-    for doc in prj.collected_files.iter().filter(|d| !collected_files::uses(prj, &d.name).is_empty()) {
+    let linked = collected_files::linked(prj);
+    for doc in prj.collected_files.iter().filter(|d| linked.contains(d.name.as_str())) {
         let (stem, ext) = doc.name.rsplit_once('.').filter(|(stem, _)| !stem.is_empty()).unwrap_or((&doc.name, ""));
         let ext: String = ext.chars().filter(|c| c.is_ascii_alphanumeric()).collect();
         let named = |stem: &str| if ext.is_empty() { projects::file_stem(stem) } else { projects::file_name(stem, &ext) };

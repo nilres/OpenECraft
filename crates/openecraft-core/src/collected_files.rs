@@ -286,6 +286,11 @@ pub fn missing(prj: &Project) -> Vec<String> {
     all(prj).into_keys().filter(|link| file_of(link).is_some() || lost(link)).map(str::to_string).collect()
 }
 
+/// The names of the collected files a link leads to.
+pub fn linked(prj: &Project) -> HashSet<&str> {
+    all(prj).into_keys().filter_map(|link| resolve(prj, link)).map(|d| d.name.as_str()).collect()
+}
+
 /// The places whose link names the collected file `name`.
 pub fn uses(prj: &Project, name: &str) -> Vec<Place> {
     all(prj).into_iter().filter(|(link, _)| resolve(prj, link).is_some_and(|d| d.name == name)).flat_map(|(_, places)| places).collect()
