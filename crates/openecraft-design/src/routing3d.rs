@@ -1080,7 +1080,8 @@ impl Cache {
     }
 
     /// Takes a routing searched elsewhere ([`Cache::searched`]): the next routing that
-    /// would have to be searched is this one, if it is of the same wiring and language.
+    /// would have to be searched is this one, if it is of the same wiring and language. Only the next
+    /// [`analyse_cached`] takes it: one it has no use for is dropped, not kept for a later project.
     pub fn adopt(&mut self, searched: &str) -> Result<(), String> {
         self.searched = Some(Box::new(serde_json::from_str(searched).map_err(|e| e.to_string())?));
         Ok(())
@@ -1145,7 +1146,11 @@ struct Last {
 /// changed, and keeping this one there.
 pub fn analyse_cached(prj: &Project, wiring: &mut [RoutedWire], conns: &Arc<Vec<Connection>>, open: &Arc<Netlist>, cache: &mut Cache, progress: &dyn Fn(usize, usize)) -> Routing {
     match lookup(prj, wiring, conns, open, cache) {
-        Ok(routing) => routing,
+        Ok(routing) => {
+            // One searched elsewhere is of this project: a later one of the same wiring would take it.
+            cache.searched = None;
+            routing
+        }
         Err(listed) => {
             let lang = openecraft_i18n::lang();
             let jobs = listed.unwrap_or_else(|| {

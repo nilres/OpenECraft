@@ -834,6 +834,7 @@ fn without_threads_edits_and_languages_are_routed_elsewhere() {
     assert!(s.routing_wanted());
     s.routing_asked();
     s.routing_found(None);
+    assert!(!s.routing_wanted(), "the next analysis searches here");
     s.refresh(&plugins, false);
     assert!(!s.analysis.routes_pending && !s.routing());
     move_k1(&mut s);
@@ -4214,6 +4215,7 @@ fn a_routing_found_elsewhere_is_not_taken_for_a_project_edited_meanwhile() {
         let found = worker(s);
         s.routing_asked();
         s.routing_found(Some(&found));
+        assert!(!s.routing_wanted(), "{on}: not searched a second time before the analysis takes it");
         s.refresh(&plugins, false);
         assert!(!s.analysis.routes_pending && !s.routing(), "{on}");
         assert_eq!(s.analysis.routing, Analysis::build(&s.prj).routing, "{on}: as routed at once");
