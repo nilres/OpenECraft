@@ -565,3 +565,30 @@ fn a_machine_names_its_programs() {
     assert!(!handoff::changed(&prj).is_empty());
     assert_eq!(program(&mut prj, "plate")["file"], "CAB1_plate.h");
 }
+
+#[test]
+fn the_rework_of_the_holding_tabs_is_a_program_of_its_own() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    run(&p, &mut prj, "place_cutout", json!({ "enclosure": "+CAB1", "x": 400, "y": 700, "width": 150, "height": 120 })).unwrap();
+    let rework = |prj: &mut Project| run(&p, prj, "cnc_program", json!({ "enclosure": "+CAB1", "face": "plate", "rework": true }));
+    assert!(rework(&mut prj).is_err(), "no tabs");
+    run(&p, &mut prj, "machining_strategy", json!({ "tab_width": 2 })).unwrap();
+    let made = rework(&mut prj).unwrap();
+    assert_eq!(made["file"], "CAB1_plate_rework.nc");
+    assert!(made["warning"].as_str().unwrap().contains("hold it first"));
+    assert!(made["content"].as_str().unwrap().contains("BREAK OUT OR HOLD THE PIECES"));
+    // The hand-off has it only when the strategy asks for it.
+    let names = |prj: &Project| handoff::programs(prj, 0).unwrap().into_iter().map(|p| p.name).collect::<Vec<_>>();
+    let before = names(&prj);
+    let kept = prj.clone();
+    for bad in ["", "1", "_a/b", "_{sheet}"] {
+        assert!(run(&p, &mut prj, "machining_strategy", json!({ "rework_suffix": bad })).is_err(), "{bad}");
+    }
+    assert_eq!(prj, kept);
+    run(&p, &mut prj, "machining_strategy", json!({ "rework": true, "rework_suffix": "_NA" })).unwrap();
+    let after = names(&prj);
+    assert_eq!(after.len(), before.len() + 1);
+    assert!(after.contains(&"CAB1_plate_NA.nc".to_string()) && before.iter().all(|n| after.contains(n)));
+    assert_eq!(rework(&mut prj).unwrap()["file"], "CAB1_plate_NA.nc");
+}

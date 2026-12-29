@@ -436,7 +436,10 @@ lignes, des rectangles et des textes sont ajoutés et glissés.
 *Choisir la vue › Filtre…* liste seulement les objets dont les propriétés conviennent : des
 lignes de propriété, d'opérateur (*contient*, *est* avec `*`, `?` et des alternatives comme
 `K*; Q?`, *inférieur à*, *supérieur à*, *est vide*) et de valeur, chacune aussi niée, dont
-toutes ou une seule doivent être vraies. Une vue intégrée est enregistrée comme copie filtrée
+toutes ou une seule doivent être vraies. *Ajouter une parenthèse* met d'autres lignes à la place d'une
+seule, avec leur propre choix de toutes ou d'une, ce qui permet de dire `A and (B or C)`. La
+case devant une ligne ou une parenthèse la désactive ; elle reste dans le filtre sans effet.
+Une vue intégrée est enregistrée comme copie filtrée
 dans le projet. Un filtre que les lignes ne peuvent pas exprimer se modifie comme expression.
 Commande : `set_view_filter`.
 

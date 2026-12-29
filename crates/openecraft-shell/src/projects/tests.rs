@@ -255,3 +255,28 @@ fn on_macos_windows_on_screens_of_different_scales_are_compared_in_points() {
     let doubled = Projects::on_screen(egui::Rect::from_min_size(egui::pos2(2000.0, 200.0), egui::Vec2::ZERO), 2.0, 1.0).min;
     assert_eq!(projects.drop_target(&windows, &rects, None, doubled), PageDrop::Here);
 }
+
+#[test]
+fn the_replay_conflicts_keep_the_project_they_were_opened_for() {
+    let (mut projects, mut windows, mut main, a) = two_projects();
+    let conflicts = Pane::Tool(ToolPane::ReplayConflicts);
+    projects.focus(&windows, windows.of_project(a));
+    assert_eq!(projects.shown(&windows, conflicts), a, "opened for none: the one in front");
+    projects.open_for(conflicts, a);
+    projects.open_for(Pane::Tool(ToolPane::Reports), MAIN);
+    projects.focus(&windows, None);
+    assert_eq!(projects.shown(&windows, conflicts), a);
+    assert_eq!(projects.shown(&windows, Pane::Tool(ToolPane::Reports)), MAIN, "the others follow the front");
+    // Also in the window of another project.
+    let b = projects.add();
+    windows.open(&mut main, Pane::Project(b)).unwrap();
+    windows.move_to(&mut main, conflicts, windows.of_project(b).unwrap());
+    assert_eq!(projects.shown(&windows, conflicts), a);
+    projects.close(a);
+    assert_ne!(projects.shown(&windows, conflicts), a);
+    projects.open_for(conflicts, MAIN);
+    projects.focus(&windows, windows.of_project(b));
+    assert_eq!(projects.shown(&windows, conflicts), MAIN);
+    projects.replaced(MAIN);
+    assert_eq!(projects.shown(&windows, conflicts), b);
+}

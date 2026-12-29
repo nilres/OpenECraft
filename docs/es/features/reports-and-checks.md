@@ -434,7 +434,10 @@ se añaden y se arrastran líneas, rectángulos y textos.
 
 *Elegir vista › Filtro…* lista solo los objetos cuyas propiedades encajan: líneas de propiedad,
 operador (*contiene*, *es* con `*`, `?` y alternativas como `K*; Q?`, *menor que*, *mayor que*,
-*está vacío*) y valor, cada una también negada, de las que deben cumplirse todas o una. Una
+*está vacío*) y valor, cada una también negada, de las que deben cumplirse todas o una. *Añadir
+paréntesis* pone más líneas en el lugar de una, con su propia elección de todas o una, de modo
+que se puede decir `A and (B or C)`. La casilla delante de una línea o de un paréntesis la
+desactiva; permanece en el filtro sin efecto. Una
 vista integrada se guarda como copia filtrada en el proyecto. Un filtro que las líneas no pueden
 expresar se edita como expresión. Comando: `set_view_filter`.
 

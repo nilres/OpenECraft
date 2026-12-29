@@ -135,6 +135,8 @@ pub fn merge(known: &Part, imported: &Part) -> Part {
     out.accessories = union(&known.accessories, &imported.accessories);
     out.required_accessories = union(&known.required_accessories, &imported.required_accessories);
     out.fits = union(&known.fits, &imported.fits);
+    out.eplan_choices = known.eplan_choices.over(&imported.eplan_choices);
+    out.drop_removed_eplan_variants();
     if out.variant_of == out.number {
         (out.variant_of, out.variant) = Default::default();
     }

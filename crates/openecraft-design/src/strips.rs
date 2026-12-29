@@ -3,6 +3,7 @@
 //! the layout of the strip on the rail.
 
 pub mod areas;
+pub mod distributed;
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::model::*;
@@ -1631,6 +1632,7 @@ pub fn level_findings(prj: &Project, strip: &str) -> Vec<(String, Vec<u64>)> {
         }
     }
     v.extend(areas::findings(prj, strip));
+    v.extend(distributed::findings(prj, strip));
     v
 }
 

@@ -297,6 +297,17 @@ los muestran.
   --only_kinds --only_items --with_enclosure --freeze`.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
 
+## Disponer, juntar y encajar
+
+Las propiedades del montaje de varios elementos seleccionados los alinean, los reparten por igual y los
+**juntan**: uno al lado del otro hacia la izquierda, la derecha, arriba o abajo, con una separación. El
+elemento más exterior de ese lado se queda, y los elementos de filas distintas se juntan fila por fila.
+*Encajar entre* alarga o acorta los carriles, canaletas y barras seleccionados en ambos extremos hasta la
+canaleta más cercana en su camino, o si no hasta el borde, con una separación; lo que está montado en ellos
+se queda donde está. *Longitud* da a todos una sola longitud. El comando es `arrange_panel_items` con las
+acciones `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`,
+`fit_bottom` (un solo extremo) y `length`.
+
 ## Comprobaciones de colisión y de límites
 
 Solapamientos, fuera de la placa, demasiado profundo para la envolvente incluida una
@@ -475,6 +486,13 @@ partir de las cuales un borde recibe uno, dos o tres (`machining_strategy tab_wi
 La herramienta se levanta sobre cada puente, que tiene por tanto el grosor de la chapa. Un cuarto de
 círculo cuenta como un borde. Si solo uno o dos puentes sujetaran una pieza, cada uno de sus bordes recibe uno más, para que no se incline. El plan y el panel cuentan los puentes (`tabs`), que se quitan a mano, y
 nombran un recorte que no tiene sitio para uno. Los recortes punzonados no reciben ninguno.
+
+*Programa de repaso* hace un segundo programa para cada uno que deja puentes (`machining_strategy
+rework=true`, `cnc_program rework=true`). Fresa solo donde estaban los puentes, de modo que no queda
+ningún resto que limar. **Corta los puentes, así que una pieza que aún está en la chapa se suelta:
+sáquela o sujétela antes.** El programa se detiene para ello antes de empezar, y el panel lo dice. Su nombre termina en `_rework`, o como usted lo fije. Una plantilla necesita una sección
+`[rework]` con la parada, y el plan dice cuándo no la tiene. Las punzonadoras y las listas CSV no tienen
+repaso.
 
 Una máquina cuyo control pide otra cosa recibe su propio formato de programa: *Plantilla propia* como
 formato (`set_cnc_machine dialect=template template="…"`), que empieza con el formato ISO como ejemplo.

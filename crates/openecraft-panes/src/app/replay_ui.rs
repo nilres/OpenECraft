@@ -24,6 +24,8 @@ type Key = (u64, u64, u64, openecraft_i18n::Lang);
 #[derive(Default)]
 pub struct ReplayUi {
     pub open: bool,
+    /// Later or Apply asks the app to close the pane.
+    pub close: bool,
     /// The list of conflicts the dialog shows ([`Session::replay_list`]).
     shown: Option<u64>,
     /// The lists it was opened for: another list (another opening) opens it again, the window of
@@ -238,10 +240,14 @@ pub fn replay_pane(session: &mut Session, st: &mut ReplayUi, ui: &mut egui::Ui) 
             .clicked();
         if ui.button(tr("Later")).on_hover_text(tr(LATER)).clicked() {
             st.open = false;
+            st.close = true;
         }
         if apply {
             match st.apply(session) {
-                Ok(msg) => out.notice = Some(msg),
+                Ok(msg) => {
+                    st.close = true;
+                    out.notice = Some(msg);
+                }
                 Err(e) => out.errors.push(e),
             }
         }

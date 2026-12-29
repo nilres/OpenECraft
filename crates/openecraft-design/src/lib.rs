@@ -2,7 +2,7 @@
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
 use openecraft_base::{charset, geom, issue, parallel, raster, table, units, wallscan, zip};
-use openecraft_model::{changes, devdesc, device_kinds, document, draw, engine, frame, functions, graphics, model, parts, placements, properties, representation, schema, sections, settings, structure, subpages, symbols, symlib, tag_parts, text};
+use openecraft_model::{changes, devdesc, device_kinds, document, draw, engine, frame, functions, graphics, model, parts, placements, properties, props, representation, schema, sections, settings, structure, subpages, symbols, symlib, tag_parts, text};
 
 pub mod adoption;
 pub mod beyond;

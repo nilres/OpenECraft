@@ -73,7 +73,8 @@ field of its properties: tag, designations and wires stay. Commands: `make_symbo
 
 With Ctrl held the symbol to place stays where it is, and the pointer around it chooses the variant: the first above it, the
 others clockwise. *Make default* in the symbol editor says which variant a new placement starts with; the symbols placed keep
-the one they are drawn with. Command: `set_default_symbol_variant`. A right click on the symbol in the Insert center
+the one they are drawn with. Command: `set_default_symbol_variant`. *Make
+default in the library* does it for every symbol of the library that has the variant (`set_default_library_variant`). A right click on the symbol in the Insert center
 shows its variants, and a click on one places the symbol in it. The symbol editor shows the next symbol in the same variant,
 or says that it has none.
 
@@ -82,6 +83,11 @@ another main function draws the contact with it in place of the usual sign: lyin
 connection points in the row, smaller where it is too large. An auxiliary function that is no contact takes it too.
 It is none of the eight, is never placed, and its texts are left out: the designations come from the contact. A contact of a part that is
 not placed keeps the usual sign. Commands: `make_symbol_variant` and `remove_symbol_variant` with `image` as the variant.
+
+Each variant can have a **property arrangement** of its own (symbol editor, *Property arrangement*; in the properties of a
+placed symbol *Default for variant*), without one it has that of the symbol. A new placement gets it. A placed symbol with the
+default arrangement of its variant takes that of the other one when its variant changes, and keeps the texts changed at it; one arranged
+otherwise stays as it is. Command: `set_default_property_scheme` with the variant in the key (`user:lamp?variant=B`).
 
 The project's list of standards decides how the shipped symbols are drawn (command
 `set_standards`, also for symbols alone with `--kind symbol`): with `ch` in front every

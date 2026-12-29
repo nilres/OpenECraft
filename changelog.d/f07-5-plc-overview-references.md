@@ -1,0 +1,1 @@
+- **PLC points and their overview:** a PLC connection point of the schematic and the one on an overview page with the same card, function definition and designation refer to each other ([#2445](https://github.com/nilres/OpenECraft/issues/2445)).
