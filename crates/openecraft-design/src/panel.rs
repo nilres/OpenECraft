@@ -2805,7 +2805,7 @@ pub fn cut_pieces(prj: &Project) -> Vec<(String, String, f32, usize)> {
 pub fn stock_length(prj: &Project, part: &str) -> f32 {
     let pd = part_by_number(prj, part);
     let pd = pd.as_deref();
-    pd.and_then(|p| data_number(p, "Stock length"))
+    pd.and_then(|p| p.stock_length_mm(1.0).or_else(|| data_number(p, "Stock length")))
         .or_else(|| pd.filter(|p| p.quantity_unit != "m" && p.width > 0.0).map(|p| p.width))
         .unwrap_or(prj.layout.checks.stock_length)
 }
