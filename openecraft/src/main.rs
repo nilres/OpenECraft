@@ -47,15 +47,17 @@ fn main() -> eframe::Result {
     // Kept absolute: the next start may run in another folder (Reopen last project).
     let file = argument.filter(|_| shared.is_none()).map(|f| std::path::absolute(&f).map_or(f, |p| p.display().to_string()));
     // A server project of a link (`#server=…&open=…`) is opened by the web editor only.
-    eframe::run_native(
-        "OpenECraft",
-        options,
-        Box::new(move |cc| {
-            openecraft_ui::io::dialogs_over(cc);
-            app::App::write_caches_beside(&cc.egui_ctx);
-            Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, None).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx)))
-        }),
-    )
+    openecraft_ui::io::run_window("OpenECraft", eframe::storage_dir("OpenECraft"), || {
+        eframe::run_native(
+            "OpenECraft",
+            options,
+            Box::new(move |cc| {
+                openecraft_ui::io::dialogs_over(cc);
+                app::App::write_caches_beside(&cc.egui_ctx);
+                Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, None).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx)))
+            }),
+        )
+    })
 }
 
 /// Window and taskbar icon (`assets/icon.png`, generated with `installer/icon.py`).

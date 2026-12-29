@@ -314,6 +314,7 @@ Identifying letter	識別文字
 Illuminance of the ceiling	天井の照度
 Illuminance of the walls	壁の照度
 Image	画像
+Images (PNG, JPEG)	画像 (PNG、JPEG)
 Import	インポート
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML (例: TIA Portal からエクスポートしたもの) から PLC ハードウェア構成をインポートします: ステーション、モジュール、アドレス、サブネット、ポート接続、タグコメント
 Inch	インチ

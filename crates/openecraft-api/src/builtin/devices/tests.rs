@@ -1193,6 +1193,27 @@ fn a_part_is_saved_in_the_project() {
     assert!(run(&mut s, "save_project_part", json!({ "part": { "number": " " } })).is_err());
 }
 
+/// Saved under a new number a part keeps the error of a value a rescue copy lost.
+#[test]
+fn a_part_saved_under_a_new_number_keeps_what_is_unknown_of_it() {
+    use openecraft_core::model::{checks::UnknownValue, unreadable::unknown};
+    let mut s = demo_session();
+    let mut part = s.project().unwrap().parts[0].clone();
+    let at = ["parts".to_string(), format!("number={}", part.number), "mounting_data".into(), "power_loss".into()];
+    let prj = s.project_mut().unwrap();
+    prj.parts[0].mounting_data.power_loss = 0.0;
+    prj.check_settings.unknown_values = vec![UnknownValue { at: at.into(), ..Default::default() }];
+    part.mounting_data.power_loss = 0.0;
+    part.number = "OWN.2".into();
+    run(&mut s, "save_project_part", json!({ "part": part })).unwrap();
+    assert_eq!(unknown::unknown(s.project().unwrap()).count(), 2);
+    // One of the same series that is entered in full stays without an error.
+    part.number = "OWN.3".into();
+    part.mounting_data.power_loss = 12.0;
+    run(&mut s, "save_project_part", json!({ "part": part })).unwrap();
+    assert_eq!(s.project().unwrap().check_settings.unknown_values.len(), 2);
+}
+
 #[test]
 fn the_symbol_variants_of_a_part_are_listed_chosen_and_removed() {
     use crate::builtin::step_testing::{setup, step};

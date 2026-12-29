@@ -46,6 +46,27 @@ pub struct Revision {
     /// project then.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub project_snapshot: String,
+    /// What a rescue copy put in place of numbers the revision lost: it is no longer what was released.
+    #[serde(skip_serializing_if = "Repaired::is_empty")]
+    pub repaired: Repaired,
+}
+
+/// Numbers of a revision replaced in a rescue copy (`crate::model::unreadable::copy`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct Repaired {
+    /// The ids of the pages concerned, which count as changed since the revision.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub pages: Vec<u64>,
+    /// The places and what stands there now, a line each.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub lines: Vec<String>,
+}
+
+impl Repaired {
+    pub fn is_empty(&self) -> bool {
+        self.pages.is_empty() && self.lines.is_empty()
+    }
 }
 
 pub(crate) fn is_released(s: &State) -> bool {

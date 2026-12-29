@@ -96,6 +96,88 @@ fn an_overload_relay_protects_the_wires_before_and_behind_it() {
     assert!(found.iter().any(|o| o.rated == 24.0) && found.iter().any(|o| o.rated == 35.0), "{found:?}");
 }
 
+/// The kit with the devices of the symbol `key` drawn with a copy of it in the project; `told`: the copy says what it is
+/// a copy of.
+fn copied(mut k: Kit, key: &str, told: bool) -> Kit {
+    let mut own = openecraft_core::symlib::from_def(&k.prj.symbol(key).unwrap(), &k.prj.symbols);
+    if !told {
+        own.based_on.clear();
+        own.function_kind = None;
+    }
+    k.prj.pages[0].symbols.iter_mut().filter(|s| s.sym == key).for_each(|s| s.sym.clone_from(&own.key));
+    k.prj.symbols.push(own);
+    k
+}
+
+/// The devices whose kind nothing tells.
+fn of_unknown_kind(k: &Kit) -> Vec<String> {
+    let issues = openecraft_analysis::checked_analysis(&k.prj).issues;
+    issues.iter().filter(|i| i.key().is_some_and(|k| k.contains("tells what kind of device it is"))).map(|i| i.message().split(':').next().unwrap().to_string()).collect()
+}
+
+#[test]
+fn a_motor_drawn_with_a_copied_symbol_is_protected_alike() {
+    // The relay can only be set above the current of the motor.
+    let k = || starter("63 A", "25 - 40 A", "4.8 A", "10 mm²");
+    let found = errors(&k());
+    assert!(found.iter().any(|e| e.contains("-M1")), "{found:?}");
+    assert_eq!(errors(&copied(k(), "motor3", true)), found);
+}
+
+#[test]
+fn a_breaker_drawn_with_a_copied_symbol_protects_alike() {
+    // 0.75 mm² does not withstand what the breaker lets through.
+    let k = || starter("35 A", "2.8 - 4 A", "3.5 A", "0.75 mm²");
+    let found = errors(&k());
+    assert!(found.iter().any(|e| e.contains("-F1")), "{found:?}");
+    assert_eq!(errors(&copied(k(), "cb1", true)), found);
+}
+
+#[test]
+fn an_overload_relay_drawn_with_a_copied_symbol_protects_alike() {
+    // Its setting is above what the wires behind it carry.
+    let k = || starter("35 A", "16 - 24 A", "20 A", "1.5 mm²");
+    let found = errors(&k());
+    assert!(found.iter().any(|e| e.contains("24 A")), "{found:?}");
+    assert_eq!(errors(&copied(k(), "ol3", true)), found);
+}
+
+#[test]
+fn a_device_whose_kind_nothing_tells_is_named_as_not_verified() {
+    let k = || starter("35 A", "9 - 12 A", "11 A", "1.5 mm²");
+    assert_eq!(of_unknown_kind(&k()), Vec::<String>::new());
+    // Told by the symbol it is a copy of, not told by a drawing of its own: the walks stop at the breaker.
+    for (key, tag) in [("motor3", "-M1"), ("cb1", "-F1"), ("ol3", "-F2")] {
+        assert_eq!(of_unknown_kind(&copied(k(), key, true)), Vec::<String>::new(), "{key}");
+        assert_eq!(of_unknown_kind(&copied(k(), key, false)), [tag], "{key}");
+    }
+    // The definition of its function tells it, and that it is none of the kinds.
+    let breaker = |def: &str| {
+        let mut k = copied(k(), "cb1", false);
+        k.prj.pages[0].symbols.iter_mut().find(|s| s.tag == "-F1").unwrap().function_def = def.into();
+        k
+    };
+    let defs = openecraft_core::functions::all(&k().prj).filter(|d| matches!(d.kind, FnKind::Breaker1 | FnKind::Generic)).map(|d| d.key.clone()).collect::<Vec<_>>();
+    assert!(defs.len() > 1);
+    for def in defs {
+        assert_eq!(of_unknown_kind(&breaker(&def)), Vec::<String>::new(), "{def}");
+    }
+    // Nothing feeds it.
+    let mut unfed = copied(k(), "cb1", false);
+    unfed.prj.pages[0].symbols.retain(|s| s.sym != "pot_l1");
+    assert_eq!(of_unknown_kind(&unfed), Vec::<String>::new());
+}
+
+#[test]
+fn devices_drawn_with_symbols_of_the_project_are_calculated_alike() {
+    let copied = |k: Kit| ["cb1", "ol3", "motor3"].into_iter().fold(k, |k, key| copied(k, key, true));
+    for (breaker, relay, motor, wire) in [("63 A", "25 - 40 A", "4.8 A", "10 mm²"), ("35 A", "2.8 - 4 A", "3.5 A", "0.75 mm²"), ("63 A", "4 - 6 A", "4.8 A", "10 mm²")] {
+        let (shipped, own) = (starter(breaker, relay, motor, wire), copied(starter(breaker, relay, motor, wire)));
+        assert_eq!(errors(&own), errors(&shipped), "{breaker} {relay} {motor} {wire}");
+        assert_eq!(motor_overloads(&own.prj, &Netlist::build(&own.prj, true)).len(), 1);
+    }
+}
+
 #[test]
 fn wires_that_rely_on_a_relay_have_to_withstand_the_short_circuit() {
     // k²S² of 0.75 mm²: 7439 A²s, below what the breaker lets through at 10 kA.

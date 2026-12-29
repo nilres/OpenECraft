@@ -6,6 +6,7 @@
 //! their paths stay `openecraft_core::<module>`. Contains no UI code.
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
+pub mod cancel;
 pub mod charset;
 pub mod child;
 pub mod error_kind;

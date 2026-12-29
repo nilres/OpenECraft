@@ -603,6 +603,12 @@ fn copy_dir(fs: &dyn FileSystem, from: &Path, to: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// Gives the revisions of `prj`, read from the files of the project folder `manifest` as they are, their pages and projects.
+pub(crate) fn fill_revisions(fs: &dyn FileSystem, manifest: &Path, prj: &mut Project) {
+    let dir = folder_of(manifest);
+    snapshots::fill(prj, &|name| fs.read(&dir.join(name)).ok(), &|files| read_files(storage::INDEX, files));
+}
+
 /// The project of a project folder or split project whose files are given by their paths in
 /// its folder (`pages/0.3.json`), as a commit of git holds them: `entry` is the name of its
 /// manifest (`.oecproj`) or index (`.oecp`), read as the folder on disk is read. For the
@@ -815,6 +821,7 @@ impl ProjectFolder {
         if let Some(found) = fs.list(dir).ok().filter(|found| !found.is_empty()) {
             return Err(not_empty(dir, &found));
         }
+        let is_new = !fs.is_dir(dir);
         make_dir(&**fs, dir)?;
         // The project's ID is the folder's (one for the folder and the GUIDs of its objects); a
         // project without one gets a new folder ID, and its own when it is saved by a session
@@ -822,7 +829,13 @@ impl ProjectFolder {
         let id = if prj.info.id.is_empty() { new_id(&**fs, dir, &prj.info.name) } else { prj.info.id.clone() };
         let manifest = Manifest { id, standards: vec!["general".into()], ..Default::default() };
         let folder = ProjectFolder { fs: fs.clone(), manifest_path: manifest_path.to_path_buf(), manifest, cache: CacheFor::None, backup: true, whole: false, as_read: false, lease: None, writer: None, graphics: None };
-        folder.save(&prj.as_new_project())?;
+        if let Err(e) = folder.save(&prj.as_new_project()) {
+            // A project that is refused leaves no empty folder behind; one with files in it stays.
+            if is_new && fs.list(dir).is_ok_and(|found| found.is_empty()) {
+                _ = fs.remove_dir(dir);
+            }
+            return Err(e);
+        }
         ProjectFolder::open_in(fs, manifest_path)
     }
 
@@ -1028,6 +1041,12 @@ impl ProjectFolder {
         Some(integrity::changed(Some(&recorded), &self.step().before.folded()))
     }
 
+    /// [`ProjectFolder::changed_since_fold`] of the files as they are now, all of them read.
+    pub fn changed_on_disk(&self) -> Option<Vec<String>> {
+        let recorded = integrity::read_hashes(&*self.fs, self.dir())?;
+        Some(integrity::changed(Some(&recorded), &hash_disk(&*self.fs, self.dir(), &self.named()).folded()))
+    }
+
     /// Finishes a step that stopped after its journal was written ([`fold::recover`]): returns how
     /// many files another program changed meanwhile and kept.
     fn finish_step(&self, retry: &fold::Retry) -> Result<usize, String> {
@@ -1097,7 +1116,7 @@ impl ProjectFolder {
         // Handed to the writer (none: written at once, with this result).
         let written = match (clock, encoded) {
             // Sections of the files as they stand, which need not be normalised: no index.
-            (Some((_, made)), Some(encoded)) if !loaded.conversion.converted() && loaded.conversion.steps.is_empty() => self.write_cache(ctx, encoded, Vec::new(), loaded.project.clone(), &seen, made),
+            (Some((_, made)), Some(encoded)) if !loaded.conversion.converted() && loaded.conversion.steps.is_empty() && loaded.conversion.notes.is_empty() => self.write_cache(ctx, encoded, Vec::new(), loaded.project.clone(), &seen, made),
             _ => {
                 unmake();
                 Some(Ok(false))
@@ -1158,7 +1177,7 @@ impl ProjectFolder {
         let changed = integrity::changed(recorded.as_ref(), &seen.folded());
         // The format of the files the cache was written from (`normalize` stamps it: 9 with standards).
         let from = project.format;
-        Ok(((Loaded { project, conversion: Conversion { from, steps: Vec::new() }, changed }, seen), Opened::Cache))
+        Ok(((Loaded { project, conversion: Conversion { from, ..Default::default() }, changed }, seen), Opened::Cache))
     }
 
     /// The project from the open cache `cached` with the files `changed` since it was written
@@ -1277,7 +1296,7 @@ impl ProjectFolder {
         }
         let changed = integrity::changed(recorded.as_ref(), &seen.folded());
         let from = project.format;
-        Ok((Loaded { project, conversion: Conversion { from, steps: Vec::new() }, changed }, seen))
+        Ok((Loaded { project, conversion: Conversion { from, ..Default::default() }, changed }, seen))
     }
 
     /// Hands the write `work` of the open cache to the writer (`cache::submit`); best effort:
@@ -1422,7 +1441,14 @@ impl ProjectFolder {
         if let Some(path) = named_by_drawings.iter().find(|path| !storage::has_embedded(fs, &dir.join(DOCUMENTS).join(&path[EMBEDDED.len()..]))) {
             return Err(name_damaged(storage::missing_file(path)));
         }
-        let (mut project, mut conversion) = storage::join(&files).map_err(name_damaged)?;
+        // A number the files lack is told with the file it is missing in, which can be put back alone.
+        let not_joined = |not: storage::NotJoined| {
+            let Some(place) = not.place else { return name_damaged(not.error) };
+            let file = json.iter().find(|rel| fs.read(&dir.join(rel)).is_ok_and(|content| place.is_in(&content)));
+            let error = file.map_or(not.error.clone(), |rel| tr_fmt!("{}. It is in the file {}: correct the number there or put back an older version of the file.", not.error, rel));
+            integrity::with_backup(fs, dir, error)
+        };
+        let (mut project, mut conversion) = storage::join_placed(&files).map_err(not_joined)?;
         // A project converted on reading takes its drawings in: the conversion may change them.
         if !drawn.is_empty() && (conversion.converted() || !conversion.steps.is_empty()) {
             for (id, content) in std::mem::take(&mut drawn) {
@@ -3265,6 +3291,11 @@ impl ProjectFolderStore {
     /// [`ProjectFolder::changed_since_fold`].
     pub fn changed_since_fold(&self) -> Option<Vec<String>> {
         self.folder.changed_since_fold()
+    }
+
+    /// [`ProjectFolder::changed_on_disk`].
+    pub fn changed_on_disk(&self) -> Option<Vec<String>> {
+        self.folder.changed_on_disk()
     }
 
     /// What gives the write of [`ProjectFolder::refresh_cache`] later, without reading the

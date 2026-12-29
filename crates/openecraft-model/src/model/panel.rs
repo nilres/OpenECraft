@@ -2715,8 +2715,9 @@ impl Layout {
     /// layout; the files of floor plans and drawings under the levels compare by their content, not as text. Every
     /// field is named: a new one does not build until it is compared here.
     pub fn same(&self, other: &Layout) -> bool {
+        use super::shared_list::compared;
         fn one<T: PartialEq + std::fmt::Debug>(a: &T, b: &T) -> bool {
-            a == b || format!("{a:?}") == format!("{b:?}")
+            super::shared_list::same(a, b)
         }
         fn list<T: PartialEq>(a: &[T], b: &[T], same: impl Fn(&T, &T) -> bool) -> bool {
             a.len() == b.len() && a.iter().zip(b).all(|(x, y)| x == y || same(x, y))
@@ -2736,7 +2737,7 @@ impl Layout {
             format!("{b:?}")
         }
         fn building(a: &Building, b: &Building) -> bool {
-            files(a).eq(files(b)) && text(a) == text(b)
+            files(a).eq(files(b)) && compared(&text(a)) == compared(&text(b))
         }
         if self == other {
             return true;
@@ -2757,7 +2758,7 @@ impl Layout {
             && one(routing, &other.routing)
             && list(frozen, &other.frozen, one)
             && list(controls, &other.controls, one)
-            && route_rules == &other.route_rules
+            && list(route_rules, &other.route_rules, one)
             && one(laying, &other.laying)
             && one(pv_design, &other.pv_design)
             && one(checks, &other.checks)
