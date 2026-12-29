@@ -327,13 +327,16 @@ fn entries() -> Vec<Exporter> {
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "pdf", naming(a), |page| protected(a, || Ok(crate::pdf::document_pages_with(prj, an, &[page], options))).map(Export::into_bytes)).map(Export::Binary))
     })
     .exporter_with("pdf_documents", tr_const!("PDF document with its linked documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, JUMP_CHAIN, LANGUAGES, READ_ONLY, PASSWORD, REVISION_STYLE, REVISION_SINCE, SKIP_MISSING], |prj, an, a| {
-        let documents = page_files::documents(prj)?;
+        let documents = page_files::documents(prj);
         let missing = collected_files::missing(prj);
         if !missing.is_empty() && !a.flag("skip_missing") {
             return Err(tr_fmt!("Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)", missing.join(", ")));
         }
         let pdf = protected(a, || pdf_document(prj, an, a, &documents))?.into_bytes();
-        let left_out = missing.iter().map(|link| tr_fmt!("The export lacks the linked file {}: it is not collected in the project", link)).collect();
+        let mut left_out: Vec<String> = missing.iter().map(|link| tr_fmt!("The export lacks the linked file {}: it is not collected in the project", link)).collect();
+        if documents.is_empty() && missing.is_empty() {
+            left_out.push(tr("The project has no linked files collected in it").into());
+        }
         Ok(Exported { content: Export::Binary(page_files::with_documents(prj, &pdf, &documents)?), changed: Vec::new(), left_out })
     })
     .own_languages()

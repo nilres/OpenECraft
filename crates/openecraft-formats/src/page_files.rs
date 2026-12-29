@@ -4,7 +4,7 @@
 use openecraft_core::model::Project;
 use openecraft_core::page_tree::{self, Group, Level};
 use openecraft_core::{collected_files, forms, projects, properties, zip};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::tr_fmt;
 use std::collections::{HashMap, HashSet};
 
 /// How the files are named.
@@ -51,7 +51,7 @@ pub fn zip(prj: &Project, pages: &[usize], ext: &str, naming: Naming, content: i
 
 /// The collected files a link of the project names: name and path in an archive beside a document (`documents/plan.pdf`).
 /// None twice, and none outside the folder, whatever the project calls them.
-pub fn documents(prj: &Project) -> Result<Vec<(String, String)>, String> {
+pub fn documents(prj: &Project) -> Vec<(String, String)> {
     let mut taken = HashSet::new();
     let mut out = Vec::new();
     for doc in prj.collected_files.iter().filter(|d| !collected_files::uses(prj, &d.name).is_empty()) {
@@ -66,10 +66,7 @@ pub fn documents(prj: &Project) -> Result<Vec<(String, String)>, String> {
         }
         out.push((doc.name.clone(), format!("documents/{name}")));
     }
-    if out.is_empty() {
-        return Err(tr("The project has no linked files collected in it").into());
-    }
-    Ok(out)
+    out
 }
 
 /// The document `pdf` of the project with the collected files `documents` beside it.

@@ -523,5 +523,13 @@ fn the_linked_documents_lie_beside_the_pdf_and_its_links_lead_to_them() {
     let told = run(&prj, json!({ "pages": "1", "skip_missing": true })).unwrap().left_out;
     assert!(told.len() == 2 && told.iter().any(|t| t.contains("sheets/motor.pdf")), "{told:?}");
     prj.collected_files.clear();
-    assert!(run(&prj, json!({ "skip_missing": true })).is_err(), "no linked file at all");
+    let none = run(&prj, json!({ "pages": "1", "skip_missing": true })).unwrap();
+    assert_eq!(none.left_out.len(), 6, "{:?}", none.left_out);
+    assert_eq!(openecraft_core::zip::read_zip(&none.into_bytes()).unwrap().len(), 1);
+    // Nothing linked at all: the document alone, and the answer says so.
+    prj.parts[0].datasheet.clear();
+    prj.pages[0].texts.retain(|t| t.link.is_empty());
+    let nothing = run(&prj, json!({ "pages": "1" })).unwrap();
+    assert_eq!(nothing.left_out, ["The project has no linked files collected in it"]);
+    assert_eq!(openecraft_core::zip::read_zip(&nothing.into_bytes()).unwrap().len(), 1);
 }
