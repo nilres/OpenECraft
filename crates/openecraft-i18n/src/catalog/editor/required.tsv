@@ -1996,6 +1996,7 @@ First slot	Erster Steckplatz	Premier emplacement	Primera ranura
 First terminal on the top level	Erste Klemme auf der obersten Etage	Première borne à l’étage supérieur	Primer borne en el nivel superior
 First value	Erster Wert	Première valeur	Primer valor
 Fit all plastic covers	Alle Kunststoffabdeckungen anbringen	Poser tous les capots plastiques	Colocar todas las cubiertas de plástico
+Fit in	Einpassen zwischen	Insérer entre	Encajar entre
 Fit into the drawing area	In den Zeichenbereich einpassen	Ajuster à la zone de dessin	Ajustar al área de dibujo
 Fit level	Etage einpassen	Ajuster le niveau	Ajustar el nivel
 Fit onto the page	Auf die Seite einpassen	Ajuster à la page	Ajustar a la página
@@ -2683,6 +2684,7 @@ Length of the wall; its end moves, the next wall with it	Länge der Wand; ihr En
 Length of wires that are not routed in the panel layout	Länge der Leitungen, die im Schaltschrank-Layout nicht geroutet sind	Longueur des fils non routés dans l'implantation de l'armoire	Longitud de los hilos que no están tendidos en la distribución del armario
 Length {} mm	Länge {} mm	Longueur {} mm	Longitud {} mm
 Length; its end moves	Länge; ihr Ende verschiebt sich	Longueur ; son extrémité se déplace	Longitud; su extremo se mueve
+Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends	Verlängert oder kürzt die gewählten Schienen, Kanäle und Sammelschienen an beiden Enden bis zum nächsten Kabelkanal oder zum Rand	Allonge ou raccourcit les rails, goulottes et jeux de barres sélectionnés jusqu'à la goulotte la plus proche ou au bord, aux deux extrémités	Alarga o acorta los carriles, canaletas y barras seleccionados hasta la canaleta más cercana o el borde en ambos extremos
 Lengths in inches, the NFPA symbols and the ladder frame of 11 x 17 in whose rungs are numbered after the page (page 20: 2001 to 2060); off: millimetres and IEC	Längen in Zoll, die NFPA-Symbole und der Leiterrahmen von 11 x 17 in, dessen Sprossen nach der Seite nummeriert sind (Seite 20: 2001 bis 2060); aus: Millimeter und IEC	Longueurs en pouces, les symboles NFPA et le cadre en échelle de 11 x 17 in dont les barreaux sont numérotés d'après la page (page 20 : 2001 à 2060) ; désactivé : millimètres et CEI	Longitudes en pulgadas, los símbolos NFPA y el marco de escalera de 11 x 17 in cuyos peldaños se numeran según la página (página 20: 2001 a 2060); desactivado: milímetros e IEC
 Let AI agents use the open project	KI-Agenten das geöffnete Projekt nutzen lassen	Laisser les agents IA utiliser le projet ouvert	Permitir que los agentes de IA usen el proyecto abierto
 Let a script run by itself?	Ein Skript von selbst laufen lassen?	Laisser un script s'exécuter de lui-même ?	¿Dejar que un script se ejecute solo?
@@ -3471,6 +3473,7 @@ One connection point in common	Ein gemeinsamer Anschluss	Un point de raccordemen
 One designation per line	Eine Bezeichnung je Zeile	Une désignation par ligne	Una designación por línea
 One format per line: objects equal in all of them share a row	Ein Format je Zeile: Objekte, die in allen gleich sind, teilen sich eine Zeile	Un format par ligne : les objets égaux dans tous partagent une ligne	Un formato por línea: los objetos iguales en todos comparten una fila
 One leaf	Ein Flügel	Un vantail	Una hoja
+One length for the rails, ducts and busbars selected	Eine Länge für die gewählten Schienen, Kanäle und Sammelschienen	Une seule longueur pour les rails, goulottes et jeux de barres sélectionnés	Una sola longitud para los carriles, canaletas y barras seleccionados
 One level down	Eine Ebene tiefer	Un niveau plus bas	Un nivel más abajo
 One level up	Eine Ebene höher	Un niveau plus haut	Un nivel más arriba
 One line is enough	Eine Zeile genügt	Une ligne suffit	Basta una línea
@@ -3681,6 +3684,7 @@ PV array {} lies outside the protection of the air-termination system	PV-Anlage 
 PV array {} of building {}: {} modules	PV-Anlage {} von Gebäude {}: {} Module	Champ photovoltaïque {} du bâtiment {} : {} modules	Campo fotovoltaico {} del edificio {}: {} módulos
 PV array {} of building {}: {} modules, {} kWp	PV-Anlage {} von Gebäude {}: {} Module, {} kWp	Champ photovoltaïque {} du bâtiment {} : {} modules, {} kWc	Campo fotovoltaico {} del edificio {}: {} módulos, {} kWp
 PV arrays	PV-Anlagen	Champs photovoltaïques	Campos fotovoltaicos
+Pack	Zusammenschieben	Serrer	Juntar
 Page 47 and an offset of 10 give 60 for 10; 0: any number	Seite 47 und ein Versatz von 10 ergeben bei 10 die 60; 0: jede Nummer	La page 47 et un décalage de 10 donnent 60 pour 10 ; 0 : n'importe quel numéro	La página 47 y un desplazamiento de 10 dan 60 para 10; 0: cualquier número
 Page and column of the device on the mounting layout pages; the prefix for pages of the panel layout marks these references	Seite und Spalte des Geräts auf den Montageplan-Seiten; das Präfix für Seiten des Schaltschrankaufbaus kennzeichnet diese Querverweise	Page et colonne de l'appareil sur les pages d'implantation ; le préfixe des pages d'implantation d'armoire marque ces renvois	Página y columna del dispositivo en las páginas de distribución de montaje; el prefijo de las páginas del diseño del armario marca estas referencias
 Page back to main window	Seite zurück ins Hauptfenster	Remettre la page dans la fenêtre principale	Devolver la página a la ventana principal
@@ -5866,6 +5870,7 @@ These settings are edited in their panes:	Diese Einstellungen werden in ihren Fe
 These values are those of the whole potential.	Diese Werte gelten für das ganze Potenzial.	Ces valeurs sont celles de tout le potentiel.	Estos valores son los de todo el potencial.
 They are on no page	Sie sind auf keiner Seite	Ils ne sont sur aucune page	No están en ninguna página
 They can come from someone else, with a folder that was sent or unpacked, and can do anything you can do. Allow them only when you know them. You are asked again when they change.	Sie können von jemand anderem stammen, mit einem zugesandten oder entpackten Ordner, und alles tun, was Sie tun können. Erlauben Sie sie nur, wenn Sie sie kennen. Sie werden erneut gefragt, wenn sie sich ändern.	Ils peuvent venir de quelqu'un d'autre, avec un dossier envoyé ou décompressé, et peuvent faire tout ce que vous pouvez faire. Ne les autorisez que si vous les connaissez. La question est posée de nouveau quand ils changent.	Pueden venir de otra persona, con una carpeta enviada o descomprimida, y pueden hacer todo lo que puede hacer usted. Permítalos solo si los conoce. Se le pregunta de nuevo cuando cambian.
+They fit already, or a cable duct leaves no room for them	Sie passen schon, oder ein Kabelkanal lässt ihnen keinen Platz	Ils sont déjà ajustés, ou une goulotte ne leur laisse pas de place	Ya encajan, o una canaleta no les deja sitio
 They stay and shine with the field; otherwise the field takes their place	Sie bleiben und leuchten mit dem Feld; sonst tritt das Feld an ihre Stelle	Ils restent et éclairent avec le champ ; sinon le champ prend leur place	Permanecen e iluminan junto con el campo; si no, el campo ocupa su lugar
 They stay kept and are tried again at the next start.	Sie bleiben erhalten und werden beim nächsten Start noch einmal versucht.	Ils restent conservés et sont réessayés au prochain démarrage.	Siguen conservados y se vuelven a intentar en el próximo inicio.
 Thickness	Dicke	Épaisseur	Grosor

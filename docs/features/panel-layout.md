@@ -262,6 +262,16 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   --only_kinds --only_items --with_enclosure --freeze`.
 - Jump between a device in the schematic and its place in the panel layout.
 
+## Arrange, pack and fit
+
+The layout properties of several selected items align them, space them evenly and **pack** them: side by
+side to the left, the right, the top or the bottom, with a gap. The outermost item at that end stays,
+and items in different rows are packed row by row. *Fit in* lengthens or shortens the selected rails,
+cable ducts and busbars at both ends to the nearest cable duct in their way, else to the edge, with a
+gap; what is mounted on them stays where it is. *Length* gives all of them one length. The command is
+`arrange_panel_items` with the actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`,
+`fit_left`, `fit_right`, `fit_top`, `fit_bottom` (one end only) and `length`.
+
 ## Collision and boundary checks
 
 Overlaps, outside the plate, too deep for the enclosure including a door clearance,

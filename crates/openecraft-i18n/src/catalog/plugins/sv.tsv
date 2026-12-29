@@ -64,7 +64,6 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Lägger till, ersätter eller tar bort en profil: en anslutning med de kolumnnamn som det andra systemet använder
 After it instead of before	Efter i stället för före
 Air-termination rod: its name	Spetsledare: dess namn
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Justerar objekt, fördelar dem jämnt, radar upp apparater på en skena eller kopierar objekt i ett mönster
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Justerar symboler, texter och grafik mot en gemensam kant eller mittlinje; anslutna ledningsändar följer med
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Alla punkter på dess mittlinje i byggnadens planritning (x, z i mm), från start till utgång
 Allow renaming onto an identifier in use: both become one	Tillåt namnbyte till en beteckning som används: båda blir en
@@ -447,7 +446,6 @@ Further device tags of the loop, separated by commas or blanks	Ytterligare appar
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Ytterligare parametrar för exporten som namn=värde, kommaavgränsade (se list_exports), t.ex. harness=-WH1
 Fuse overview	Säkringsöversikt
 Gap between devices side by side	Avstånd mellan apparater sida vid sida
-Gap between the devices on the rail in mm	Mellanrum mellan apparaterna på skenan i mm
 General always comes last: {}	General kommer alltid sist: {}
 Generates a report as table	Genererar en rapport som tabell
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererar ett enlinjeschema för de kraftapparater i kretsschemat som ännu saknar ett, på en ny översiktssida efter en sida

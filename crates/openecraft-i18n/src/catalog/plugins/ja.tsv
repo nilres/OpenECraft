@@ -61,7 +61,6 @@ Adds the outline of a machine, building or area to the plant layout	機械、建
 Adds, replaces or removes a profile: a connector with the column names the other system uses	プロファイル (相手システムで使用される列名を持つコネクター) を追加、置換、または削除します
 After it instead of before	前ではなく後ろへ
 Air-termination rod: its name	突針：その名前
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	アイテムの整列、均等配置、レール上へのデバイスの整列、パターンでのアイテムのコピーを行います
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	シンボル、テキスト、グラフィックを共通の端または中央に揃えます。接続された電線の端も追従します
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	建物の平面図(x、z、mm)における中心線のすべての点、始点から出口まで
 Allow renaming onto an identifier in use: both become one	使用中の識別子への名前変更を許可: 両方が 1 つになります
@@ -442,7 +441,6 @@ Further device tags of the loop, separated by commas or blanks	ループのそ�
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	エクスポートの追加パラメーター (名前=値、カンマ区切り、list_exports を参照) (例: harness=-WH1)
 Fuse overview	ヒューズ一覧
 Gap between devices side by side	横に並んだデバイス間の間隔
-Gap between the devices on the rail in mm	レール上のデバイス間の間隔 (mm)
 General always comes last: {}	General は常に最後です: {}
 Generates a report as table	レポートを表として生成します
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	単線結線図がまだない回路図の動力デバイスについて、指定ページの後の新しい概要ページに単線結線図を生成します

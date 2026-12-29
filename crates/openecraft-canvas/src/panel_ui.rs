@@ -3,7 +3,7 @@
 
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::panel::fastening::FasteningExt;
-use openecraft_core::panel::placement::AnchorExt;
+use openecraft_core::panel::placement::{AnchorExt, End};
 use openecraft_core::production::{CutoutShape, SheetExt};
 use openecraft_core::panel::OpeningExt;
 use openecraft_core::panel::macros::PanelMacroExt;
@@ -867,6 +867,9 @@ pub struct PanelUi {
     save_updates: bool,
     /// Gap between devices lined up on a rail.
     rail_gap: f32,
+    /// Gaps of packing and fitting in, mm.
+    pack_gap: f32,
+    fit_gap: f32,
     /// Parts chosen for new rails, ducts and busbars (kind, on the door).
     profile_parts: HashMap<(ItemKind, bool), String>,
     /// Diameter of new cable passages.
@@ -1141,6 +1144,8 @@ impl Default for PanelUi {
             save_macro: None,
             save_updates: true,
             rail_gap: 0.0,
+            pack_gap: 0.0,
+            fit_gap: 0.0,
             profile_parts: HashMap::new(),
             passage_diameter: panel::PASSAGE_DIAMETER,
             path_points: Vec::new(),
@@ -3397,6 +3402,16 @@ impl PanelUi {
                     panel::distribute(e, sel, false);
                 }
             });
+            ui.horizontal_wrapped(|ui| {
+                ui.label(tr("Pack"));
+                for (end, icon) in End::ALL.into_iter().zip([Icon::ChevronLeft, Icon::ChevronRight, Icon::ChevronUp, Icon::ChevronDown]) {
+                    if icons::button(ui, icon, end.pack_title()).clicked() {
+                        panel::placement::pack(e, sel, end, self.pack_gap);
+                    }
+                }
+                ui.label(tr("Gap"));
+                ui.add(egui::DragValue::new(&mut self.pack_gap).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
+            });
             let rail = e.items.iter().find(|i| sel.contains(&i.id) && i.kind == ItemKind::Rail).map(|i| i.id);
             if let Some(rail) = rail {
                 ui.horizontal(|ui| {
@@ -3408,6 +3423,24 @@ impl PanelUi {
                     }
                 });
             }
+        }
+        if e.items.iter().any(|i| sel.contains(&i.id) && i.kind.is_profile()) {
+            ui.horizontal_wrapped(|ui| {
+                if ui.button(tr("Fit in")).on_hover_text(tr("Lengthens or shortens the rails, ducts and busbars selected to the nearest cable duct or the edge at both ends")).clicked() && panel::placement::fit(e, sel, &End::ALL, self.fit_gap).is_empty() {
+                    self.status = tr("They fit already, or a cable duct leaves no room for them").to_string();
+                }
+                ui.label(tr("Gap"));
+                ui.add(egui::DragValue::new(&mut self.fit_gap).speed(0.5).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
+                let lengths: Vec<f32> = e.items.iter().filter(|i| sel.contains(&i.id) && i.kind.is_profile()).map(|i| i.length()).collect();
+                if lengths.len() > 1 {
+                    // One length for all of them: the longest until it is changed.
+                    let mut length = lengths.into_iter().fold(0.0, f32::max);
+                    ui.label(tr("Length"));
+                    if ui.add(egui::DragValue::new(&mut length).speed(1.0).range(10.0..=100_000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("One length for the rails, ducts and busbars selected")).changed() {
+                        panel::placement::set_lengths(e, sel, length);
+                    }
+                }
+            });
         }
         // Patterns and macros of doors and windows of a room make no sense.
         let openings = e.is_room() && e.items.iter().filter(|i| sel.contains(&i.id)).all(|i| i.kind == ItemKind::Cutout);

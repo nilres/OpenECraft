@@ -126,7 +126,6 @@ Air-termination rod: its name	Ukkosenjohdatintanko: sen nimi
 Alignment of the designation: left, center or right	Tunnuksen tasaus: left, center tai right
 Alignment: left, center or right	Tasaus: left, center tai right
 Aligns core labels only when the preview has no placement conflicts; replaces manual core label positions	Tasaa johdinmerkinnät vain, jos esikatselussa ei ole sijoitusristiriitoja; korvaa manuaaliset johdinmerkintöjen sijainnit
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Tasaa kohteet, jakaa ne tasaisesti, rivittää laitteet kiskolle tai kopioi kohteet kuvioksi
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Tasaa symbolit, tekstit ja grafiikan yhteiseen reunaan tai keskikohtaan; liitetyt johtojen päät seuraavat
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Kaikki keskilinjan pisteet rakennuksen pohjapiirroksessa (x, z mm:nä), alusta uloskäynnille
 Allow renaming onto an identifier in use: both become one	Salli uudelleennimeäminen käytössä olevaksi tunnukseksi: molemmista tulee yksi
@@ -692,7 +691,6 @@ Further parameters of the export as name=value, separated by commas (see list_ex
 Fuse overview	Sulakekatsaus
 Gap between devices side by side	Vierekkäisten laitteiden välinen rako
 Gap between docked texts in mm	Väli telakoitujen tekstien välillä millimetreinä
-Gap between the devices on the rail in mm	Laitteiden väli kiskolla millimetreinä
 General always comes last: {}	General on aina viimeisenä: {}
 Generate a default mounting plate when no explicit plate is placed	Luo oletusarvoinen asennuslevy, kun erillistä levyä ei ole sijoitettu
 Generates a report as table	Luo raportin taulukkona
@@ -2776,7 +2774,6 @@ keepout (default), power, control, signal or fluid	keepout (oletus), power, cont
 l, n, pe, dc_plus, dc_minus, signal or other	l, n, pe, dc_plus, dc_minus, signal tai other
 left or right: the side the stair turns to on the way up	left tai right: puoli, johon portaat kääntyvät ylös noustessa
 left, center, right, top, middle or bottom	left, center, right, top, middle tai bottom
-left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail or pattern	left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail tai pattern
 left, right, above or below in the symbol's own orientation, or auto	left, right, above tai below symbolin omassa suunnassa, tai auto
 left, right, above or below on the page, or auto (default)	left, right, above tai below sivulla, tai auto (oletus)
 limit must be at least 1 and offset at least 0	limit on oltava vähintään 1 ja offset vähintään 0

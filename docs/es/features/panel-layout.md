@@ -297,6 +297,17 @@ los muestran.
   --only_kinds --only_items --with_enclosure --freeze`.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
 
+## Disponer, juntar y encajar
+
+Las propiedades del montaje de varios elementos seleccionados los alinean, los reparten por igual y los
+**juntan**: uno al lado del otro hacia la izquierda, la derecha, arriba o abajo, con una separación. El
+elemento más exterior de ese lado se queda, y los elementos de filas distintas se juntan fila por fila.
+*Encajar entre* alarga o acorta los carriles, canaletas y barras seleccionados en ambos extremos hasta la
+canaleta más cercana en su camino, o si no hasta el borde, con una separación; lo que está montado en ellos
+se queda donde está. *Longitud* da a todos una sola longitud. El comando es `arrange_panel_items` con las
+acciones `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`,
+`fit_bottom` (un solo extremo) y `length`.
+
 ## Comprobaciones de colisión y de límites
 
 Solapamientos, fuera de la placa, demasiado profundo para la envolvente incluida una

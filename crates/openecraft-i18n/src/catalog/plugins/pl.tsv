@@ -64,7 +64,6 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Dodaje, zastępuje lub usuwa profil: konektor z nazwami kolumn używanymi przez inny system
 After it instead of before	Za zamiast przed
 Air-termination rod: its name	Iglica odgromowa: jej nazwa
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Wyrównuje elementy, rozmieszcza je równomiernie, ustawia urządzenia w rzędzie na szynie lub kopiuje elementy według wzoru
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Wyrównuje symbole, teksty i grafikę do wspólnej krawędzi lub środka; podłączone końce przewodów podążają za nimi
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Wszystkie punkty jej osi na rzucie budynku (x, z w mm), od początku do wyjścia
 Allow renaming onto an identifier in use: both become one	Zezwól na zmianę nazwy na używany identyfikator: oba staną się jednym
@@ -447,7 +446,6 @@ Further device tags of the loop, separated by commas or blanks	Dalsze oznaczenia
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Dalsze parametry eksportu jako nazwa=wartość, rozdzielone przecinkami (zobacz list_exports), np. harness=-WH1
 Fuse overview	Zestawienie zabezpieczeń
 Gap between devices side by side	Odstęp między urządzeniami obok siebie
-Gap between the devices on the rail in mm	Odstęp między urządzeniami na szynie w mm
 General always comes last: {}	General jest zawsze ostatnia: {}
 Generates a report as table	Generuje raport w postaci tabeli
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Generuje schemat jednokreskowy urządzeń mocy schematu elektrycznego, które jeszcze go nie mają, na nowej stronie przeglądowej za wskazaną stroną

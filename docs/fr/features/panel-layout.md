@@ -300,6 +300,17 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   --only_kinds --only_items --with_enclosure --freeze`.
 - Saut entre un appareil du schéma et son emplacement dans l'implantation d'armoire.
 
+## Disposer, serrer et insérer
+
+Les propriétés d'implantation de plusieurs éléments sélectionnés les alignent, les répartissent
+régulièrement et les **serrent** : côte à côte vers la gauche, la droite, le haut ou le bas, avec un
+écart. L'élément extrême de ce côté reste en place, et les éléments de rangées différentes sont serrés
+rangée par rangée. *Insérer entre* allonge ou raccourcit les rails, goulottes et jeux de barres
+sélectionnés, aux deux extrémités, jusqu'à la goulotte la plus proche sur leur chemin, sinon jusqu'au bord,
+avec un écart ; ce qui est monté dessus reste où il est. *Longueur* donne à tous une seule longueur. La
+commande est `arrange_panel_items` avec les actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom`,
+`fit`, `fit_left`, `fit_right`, `fit_top`, `fit_bottom` (une seule extrémité) et `length`.
+
 ## Contrôles de collision et de limites
 
 Chevauchements, hors de la plaque, trop profond pour l'armoire compte tenu d'un

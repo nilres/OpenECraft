@@ -61,7 +61,6 @@ Adds the outline of a machine, building or area to the plant layout	向工厂布
 Adds, replaces or removes a profile: a connector with the column names the other system uses	添加、替换或删除配置文件：使用其他系统列名的接口
 After it instead of before	移到其后而非其前
 Air-termination rod: its name	接闪杆：其名称
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	对齐元素、均匀分布元素、在导轨上排列设备或按阵列复制元素
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	将符号、文本和图形对齐到共同的边缘或中心；连接的导线端点随之移动
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	其中心线上所有点在建筑平面图中的位置（x、z，单位 mm），从起点到出口
 Allow renaming onto an identifier in use: both become one	允许重命名为已使用的标识符：两者合而为一
@@ -442,7 +441,6 @@ Further device tags of the loop, separated by commas or blanks	回路的其他�
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	导出的其他参数，格式为 name=value，以逗号分隔（参见 list_exports），例如 harness=-WH1
 Fuse overview	熔断器一览
 Gap between devices side by side	并排设备之间的间距
-Gap between the devices on the rail in mm	导轨上设备之间的间隙 (mm)
 General always comes last: {}	General 始终排在最后：{}
 Generates a report as table	以表格形式生成报表
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	为原理图中尚无单线表示的动力设备生成单线图，放在指定页之后的新概览页上
