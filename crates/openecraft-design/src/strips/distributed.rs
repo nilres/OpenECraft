@@ -30,7 +30,7 @@ fn template(prj: &Project, t: &Terminal) -> Option<(String, Vec<String>)> {
 }
 
 /// The symbols of terminal `t`: its own, then those of its pieces.
-fn drawings<'a>(prj: &'a Project, t: &Terminal, of: &std::collections::HashMap<u64, Vec<(usize, usize)>>) -> Vec<&'a SymbolInst> {
+pub(super) fn drawings<'a>(prj: &'a Project, t: &Terminal, of: &std::collections::HashMap<u64, Vec<(usize, usize)>>) -> Vec<&'a SymbolInst> {
     let further = of.get(&t.id).into_iter().flatten().map(|&(page, sym)| &prj.pages[page].symbols[sym]);
     std::iter::once(symbol_of(prj, t)).chain(further).collect()
 }

@@ -3,13 +3,11 @@
 //! area is looked at or changed.
 
 use super::areas::{areas, templates, Area};
+use super::distributed::drawings;
 use super::{is_pe_part, is_pe_symbol, is_terminal_part, part_by_number, part_levels, symbol_of, Terminal, OFF_PAGE};
 use crate::model::{Project, SymbolInst};
 use crate::parts::Part;
 use openecraft_i18n::{tr, tr_fmt};
-use std::collections::HashMap;
-
-type Pieces = HashMap<u64, Vec<(usize, usize)>>;
 
 /// What the terminals of an area need of its part.
 pub struct Wanted {
@@ -28,11 +26,6 @@ pub fn area_from(prj: &Project, strip: &str, id: u64) -> Result<Area, String> {
         found = Area { main: Some(id), part: String::new(), templates: 0, terminals: found.terminals.split_off(at) };
     }
     Ok(found)
-}
-
-/// The drawings of terminal `t`: its symbol, then its pieces.
-fn drawings<'a>(prj: &'a Project, t: &Terminal, pieces: &Pieces) -> Vec<&'a SymbolInst> {
-    std::iter::once(symbol_of(prj, t)).chain(pieces.get(&t.id).into_iter().flatten().map(|&(page, sym)| &prj.pages[page].symbols[sym])).collect()
 }
 
 fn points(prj: &Project, s: &SymbolInst) -> usize {
