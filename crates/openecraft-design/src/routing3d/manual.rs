@@ -2457,10 +2457,15 @@ impl Laying<'_> {
             }
         }
         // (On the lane chosen only: too slow to compare them.)
+        let asked = open.contains(&true) || auto.contains(&true);
         let far = best.as_ref().is_some_and(|b| self.bare(&b.1) > FAR_OUTSIDE);
-        if let Some(k) = on.filter(|_| open.contains(&true) || auto.contains(&true) || far && self.ducts.is_some()) {
+        if let Some(k) = on.filter(|_| asked || far && self.ducts.is_some()) {
             let (_, more, _, lane) = lanes.swap_remove(k);
-            best = self.on_lane((a, b), ends, &Lane { open, neat: true, ..lane }).map(|(cost, points)| (cost + more, points)).or(best);
+            let anew = self.on_lane((a, b), ends, &Lane { open, neat: true, ..lane }).map(|(cost, points)| (cost + more, points));
+            // (Not asked for: only what the automatic routing would go farther for, and no long way round, which would be bent tighter.)
+            let weighed = |w: &(f32, Vec<V3>)| grid::length(&w.1) + (self.automatic.free_factor - 1.0) * self.bare(&w.1);
+            let better = |w: &(f32, Vec<V3>)| best.as_ref().is_none_or(|b| weighed(w) < weighed(b) && grid::length(&w.1) < DETOUR * grid::length(&b.1));
+            best = anew.filter(|w| asked || better(w)).or(best);
         }
         // In a cable duct with no lane left: with the others in it.
         let best = best.or_else(|| self.lane((nearest_on(&line, from), nearest_on(&line, to)), &line, [0.0; 3]).and_then(|l| self.on_lane((a, b), ends, &l)));
