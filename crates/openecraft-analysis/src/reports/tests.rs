@@ -475,6 +475,42 @@ fn the_drilling_pattern_lists_every_hole_and_cutout_from_the_bottom_left() {
 }
 
 #[test]
+fn the_cutout_legend_lists_every_cutout_with_its_shape_place_and_size() {
+    use openecraft_core::model::panel::CutoutShape;
+    use openecraft_core::panel::{Face, ItemKind, PanelItem};
+    let mut prj = demo_project();
+    let first = prj.layout.enclosures[0].id * 1000;
+    let e = &mut prj.layout.enclosures[0];
+    let height = openecraft_core::panel::Sheet::from(Face::Plate).size(e).1;
+    let item = |id: u64, x: f32, w: f32, h: f32| PanelItem { id: first + id, kind: ItemKind::Cutout, face: Face::Plate, x, y: 100.0, w, h, ..Default::default() };
+    let mut turned = item(1, 50.0, 60.0, 20.0);
+    turned.cutout.radius = 4.0;
+    turned.cutout.angle = 30.0;
+    let mut round = item(2, 150.0, 22.5, 22.5);
+    round.set_cutout_shape(None);
+    let mut slot = item(3, 200.0, 40.0, 10.0);
+    slot.set_cutout_shape(Some(CutoutShape::Slot));
+    e.items.extend([turned, round, slot]);
+    let an = crate::builtin_analysis(&prj);
+    let t = table(&prj, &an, ReportKind::CutoutLegend);
+    let openings: usize = prj.layout.enclosures.iter().flat_map(|e| openecraft_core::production::sheets(e).into_iter().map(|s| openecraft_core::production::sheet_openings(e, &prj.parts, s).len())).sum();
+    assert_eq!(t.rows.len(), openings, "a row per cutout, no holes and no sums");
+    let row = |x: &str| t.rows.iter().find(|r| r[1] == openecraft_core::panel::Sheet::from(Face::Plate).front_title(&prj.layout.enclosures[0]) && r[4] == x).unwrap_or_else(|| panic!("{x}: {:?}", t.rows));
+    let y = |h: f32| openecraft_core::production::dim(height - 100.0 - h / 2.0);
+    assert_eq!(row("80")[3..10], ["Rectangular", "80", &y(20.0), "60", "20", "4", "30"], "the middle from the bottom left corner, the size before the turn");
+    assert_eq!(row("161.3")[3..10], ["Round", "161.3", &y(22.5), "22.5", "22.5", "", ""]);
+    assert_eq!(row("220")[3..8], ["Slot", "220", &y(10.0), "40", "10"]);
+    // The letters are those of the drilling pattern.
+    let pattern = table(&prj, &an, ReportKind::DrillingPattern);
+    for r in &t.rows {
+        assert!(pattern.rows.iter().any(|p| p[..3] == r[..3] && p[3..5] == r[4..6]), "{r:?}");
+    }
+    assert!(crate::reports::builtin().iter().any(|r| r.name == "cutout_legend"));
+    prj.layout.enclosures.clear();
+    assert!(table(&prj, &crate::builtin_analysis(&prj), ReportKind::CutoutLegend).rows.is_empty());
+}
+
+#[test]
 fn the_device_list_shows_a_defined_quantity_in_the_unit_asked() {
     use openecraft_core::properties::{self, DataType, Group, Object, ObjectClass, PropDef};
     let mut prj = demo_project();

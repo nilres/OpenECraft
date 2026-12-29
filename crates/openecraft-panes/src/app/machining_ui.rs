@@ -781,3 +781,6 @@ fn tools_table(ui: &mut egui::Ui, m: &mut Machine) {
         m.tools.push(Tool { number, kind, diameter: 5.0, height: 0.0 });
     }
 }
+
+#[cfg(test)]
+mod tests;
