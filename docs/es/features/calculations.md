@@ -27,7 +27,9 @@ dispositivo es el que mira al
 suministro: las designaciones impares (1, 3, 5), las pares (2, 4, 6) de un dispositivo
 alimentado por ellas, como un interruptor-seccionador con fusibles montado al revés; `L1` /
 `T1` y `1/L1` / `2/T1` valen como 1 y 2. Un dispositivo cuyas designaciones no indican ningún
-lado queda *No verificado*. Un
+lado queda *No verificado*. Igualmente un dispositivo
+conectado a una fase o a un potencial positivo, dibujado con un símbolo del proyecto y del que ni el símbolo ni una
+definición de función indican el tipo: asígnele una definición de función en sus propiedades. Un
 conductor que termina en un dispositivo de protección
 más pequeño – una derivación de un embarrado a un interruptor automático – queda
 protegido contra sobrecargas por ese dispositivo (IEC 60364-4-43, 433.2.2), salvo que

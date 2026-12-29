@@ -399,6 +399,8 @@ pub struct Made {
     pub scaled: Mutex<HashMap<String, Arc<SymbolDef>>>,
     /// Symbols drawn with values of their own ([`inputs`]).
     variants: Mutex<HashMap<String, Arc<SymbolDef>>>,
+    /// Their function kinds ([`Project::symbol_kind`]).
+    kinds: Mutex<HashMap<String, Option<openecraft_parts::FnKind>>>,
 }
 
 impl Made {
@@ -484,15 +486,33 @@ impl Project {
     /// Function kind of the symbol `key` as the project has it: for a symbol of the project that of its PLC point, else the kind it
     /// names, else that of the symbol it is a copy of while it has the same function, else that of its contact. A PLC card has none.
     pub fn symbol_kind(&self, key: &str) -> Option<openecraft_parts::FnKind> {
-        use openecraft_parts::FnKind;
-        let shipped = |key: &str| symbols::iec_kind(symbols::iec_equivalent(key).unwrap_or(key));
-        let known = |key: &str| {
-            let own = || library_symbol(self, key).and_then(|u| u.function_kind).filter(|k| *k != FnKind::Generic);
-            shipped(key).or_else(own)
-        };
-        if let Some(kind) = shipped(key) {
+        if let Some(kind) = crate::parts::kind_of_symbol(key) {
             return Some(kind);
         }
+        // Asked for every placed symbol: kept with the symbols of the project, unless a list of standards has a say in it.
+        let table = self.symbol_table();
+        if table.standards.is_some() {
+            return self.own_symbol_kind(key);
+        }
+        let key = scale_of(key).0;
+        let known = table.made.kinds.lock().unwrap_or_else(|e| e.into_inner()).get(key).copied();
+        known.unwrap_or_else(|| {
+            let kind = self.own_symbol_kind(key);
+            let mut kinds = table.made.kinds.lock().unwrap_or_else(|e| e.into_inner());
+            if kinds.len() >= MAX_VARIANTS.max(2 * table.made.list.len()) {
+                kinds.clear();
+            }
+            kinds.insert(key.to_string(), kind);
+            kind
+        })
+    }
+
+    fn own_symbol_kind(&self, key: &str) -> Option<openecraft_parts::FnKind> {
+        use openecraft_parts::FnKind;
+        let known = |key: &str| {
+            let own = || library_symbol(self, key).and_then(|u| u.function_kind).filter(|k| *k != FnKind::Generic);
+            crate::parts::kind_of_symbol(key).or_else(own)
+        };
         let def = self.symbol(key)?;
         let func = def.func;
         if func == Func::Plc {
