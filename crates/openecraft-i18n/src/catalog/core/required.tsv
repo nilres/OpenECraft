@@ -1255,6 +1255,7 @@ Harness interface for machines and tools (JSON)	Kabelbaum-Schnittstelle für Mas
 Harness nailboard drawing to scale (SVG)	Kabelbaum-Nagelbrett-Zeichnung maßstäblich (SVG)	Plan de clouage du faisceau à l'échelle (SVG)	Plano de clavos del mazo a escala (SVG)
 Harness tag, e.g. -WH1 (default: the only harness of the project)	Kabelbaum-BMK, z. B. -WH1 (Vorgabe: der einzige Kabelbaum des Projekts)	Repère du faisceau, p. ex. -WH1 (par défaut : le seul faisceau du projet)	Identificador del mazo, p. ej. -WH1 (por defecto: el único mazo del proyecto)
 Harness {}: bend radius {} mm at node {} is below the smallest bend radius {} mm of the bundle	Kabelbaum {}: Biegeradius {} mm an Knoten {} ist kleiner als der kleinste Biegeradius {} mm des Bündels	Faisceau {} : le rayon de courbure {} mm au nœud {} est inférieur au rayon minimal {} mm du faisceau	Mazo {}: el radio de curvatura {} mm en el nodo {} es menor que el radio mínimo {} mm del mazo
+Harness {}: cable {} is laid and measured on its own, not along the bundle	Kabelbaum {}: Kabel {} wird für sich verlegt und gemessen, nicht entlang des Bündels	Faisceau {} : le câble {} est posé et mesuré à part, non le long du toron	Mazo {}: el cable {} se tiende y se mide aparte, no a lo largo del haz
 Harness {}: connection {} – {} does not exist in the schematic	Kabelbaum {}: Verbindung {} – {} existiert im Schaltplan nicht	Faisceau {} : la liaison {} – {} n'existe pas dans le schéma	Mazo {}: la conexión {} – {} no existe en el esquema
 Harness {}: connector {} is at no node of the topology	Kabelbaum {}: Steckverbinder {} liegt an keinem Knoten der Topologie	Faisceau {} : le connecteur {} n'est à aucun nœud de la topologie	Mazo {}: el conector {} no está en ningún nodo de la topología
 Harness {}: connector {} stands in an enclosure the harness cannot reach from its own	Kabelbaum {}: Steckverbinder {} liegt in einem Gehäuse, das der Kabelbaum aus seinem nicht erreicht	Faisceau {} : le connecteur {} se trouve dans une enveloppe que le faisceau n'atteint pas depuis la sienne	Mazo {}: el conector {} está en una envolvente a la que el mazo no llega desde la suya
@@ -1263,6 +1264,7 @@ Harness {}: the device node {} is mounted on is gone from the panel layout	Kabel
 Harness {}: the enclosure it is laid out in is gone	Kabelbaum {}: Das Gehäuse, in dem er liegt, ist weg	Faisceau {} : l'enveloppe dans laquelle il est posé n'existe plus	Mazo {}: la envolvente en la que está tendido ya no existe
 Harness {}: the id {} is used more than once	Kabelbaum {}: die ID {} wird mehrfach verwendet	Faisceau {} : l'identifiant {} est utilisé plusieurs fois	Mazo {}: el ID {} se usa más de una vez
 Harness {}: the location of {} is outside the segment (0 … 1)	Kabelbaum {}: die Position von {} liegt außerhalb des Segments (0 … 1)	Faisceau {} : la position de {} est hors du segment (0 … 1)	Mazo {}: la posición de {} está fuera del segmento (0 … 1)
+Harness {}: the wire {} – {} runs in the bundle, its control points or frozen route are not used	Kabelbaum {}: der Draht {} – {} verläuft im Bündel, seine Kontrollpunkte oder sein eingefrorener Weg werden nicht verwendet	Faisceau {} : le fil {} – {} passe dans le toron, ses points de contrôle ou son trajet figé ne sont pas utilisés	Mazo {}: el hilo {} – {} va en el haz, sus puntos de control o su ruta congelada no se usan
 Harness {}: wire {} ({} – {}) has no way through the segments	Kabelbaum {}: Leitung {} ({} – {}) hat keinen Weg durch die Segmente	Faisceau {} : le fil {} ({} – {}) n'a aucun chemin à travers les segments	Mazo {}: el cable {} ({} – {}) no tiene camino por los segmentos
 Harness {}: {} lies on segment {}, which does not exist	Kabelbaum {}: {} liegt auf Segment {}, das nicht existiert	Faisceau {} : {} se trouve sur le segment {}, qui n'existe pas	Mazo {}: {} está en el segmento {}, que no existe
 Harnesses and cable accessories bound to the device of their tag	Kabelbäume und Kabelzubehör an das Betriebsmittel ihres Kennzeichens gebunden	Faisceaux et accessoires de câble liés à l'appareil de leur repère	Mazos y accesorios de cable vinculados al aparato de su designación
@@ -4098,6 +4100,7 @@ imperceptible	nicht wahrnehmbar	imperceptible	imperceptible
 implemented	umgesetzt	réalisée	implementada
 in progress	in Arbeit	en cours	en curso
 in review	in Prüfung	en vérification	en revisión
+in the bundle of its harness	im Bündel seines Kabelbaums	dans le toron de son faisceau	en el haz de su mazo
 in the cable ducts	in den Kabelkanälen	dans les goulottes	en las canaletas
 in the field	im Feld	sur le terrain	en campo
 in work	in Bearbeitung	en traitement	en trabajo

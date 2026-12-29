@@ -168,8 +168,8 @@ rules. Nothing about it is a second algorithm.
   ducts) are nodes and segments of the network with a capacity.
 - **Commands** ([E-27-050](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/27-harness-cable-prod.md)): route all, route the selection, route
   unrouted wires, route unrouted cables; the targets (into bundles, trays, ducts, leading parts, clips) are filters of
-  the query's candidate segments. Each is an operation batch that writes `route_pin` records only where a person pinned a
-  route; the route itself stays derived, so it is recomputed when geometry moves, as the Routing section says.
+  the query's candidate segments. Each is an operation batch that writes routing rules only where a person leads a wire
+  through a segment (`RouteStep::Segment`); the route itself stays derived, so it is recomputed when geometry moves, as the Routing section says.
 - **New bundle through unrouted wires.** Routing makes a `bundle_curve` and the nodes it needs as proposals in the plan
   of a dry run; accepting writes them (an operation), because a bundle that people edit is stored.
 - **Length.** `route.length` as in the Routing section, plus: the bend radius from the part, the formboard length
@@ -183,6 +183,15 @@ rules. Nothing about it is a second algorithm.
   User tasks (notes with a resolved state) are records of their own kind, `harness_task`, listed beside the findings;
   they are not finding states, so the maintenance that drops finding states without a finding never removes them.
   Batch resolve is a command; findings that need input stay listed.
+
+Today (roadmap 2.42 PR 6): the single wires of a harness laid out in an enclosure run along its stored segments.
+`harness::routes` works out their ways from the harness, the connections, the placements and the routing rules, never from
+the wiring: from the connection point straight to the node of the device, along the segments, straight to the other
+connection point. The length is that way with the set segment lengths, the wire reserve of the layout and 150 mm
+(`DOOR_LOOP`) wherever it goes over from a door leaf, unless the length of that segment is set. The panel wiring takes
+the way and the length (`RoutedWire::bundled`); such a wire is in no cable duct but where a segment lies in one, and the
+3D router does not search it. A wire whose end is at no node or out of reach, or that has no way, and the cores of cables
+are laid by the panel as before, and the check *Harnesses* says so.
 
 ## Nailboard and cable drawing
 

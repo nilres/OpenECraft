@@ -92,7 +92,7 @@ impl Places {
 
     fn listed(&self, prj: &Project, an: &dyn Wired, tag: &str) -> Vec<HarnessWire> {
         let conns = self.connections.get(tag).into_iter().flatten().map(|&i| &an.connections()[i]);
-        listed(prj, conns, &|a, b| self.wiring.get(&pair(a, b)).map(|&i| an.wiring()[i].length))
+        listed(prj, conns, &|a, b| self.wiring.get(&pair(a, b)).map(|&i| &an.wiring()[i]).map(|w| (w.length, w.bundled.is_some())))
     }
 
     fn way(&self, an: &dyn Wired, w: &HarnessWire) -> Option<Vec<V3>> {

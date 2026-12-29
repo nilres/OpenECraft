@@ -511,8 +511,10 @@ fn a_moved_device_takes_its_node_along() {
 fn a_harness_stored_again_keeps_its_enclosure_its_nodes_and_their_devices() {
     let (mut prj, ..) = laid_out();
     let h = prj.harnesses[0].clone();
-    let an = Analysis::build(&prj);
-    store(&mut prj, &an, "-WH1").unwrap();
+    // Derived from the ways the panel gives its wires, not from its own bundle.
+    let mut free = prj.clone();
+    free.harnesses[0].space = 0;
+    store(&mut prj, &Analysis::build(&free), "-WH1").unwrap();
     // A connector outside the layout stands at the length of its wires, which the stored bundle gives: it may move.
     let kept = |h: &openecraft_core::harness::Harness| h.nodes.iter().filter(|n| n.item != 0 || n.connectors.is_empty()).cloned().collect::<Vec<_>>();
     assert_eq!((prj.harnesses[0].space, kept(&prj.harnesses[0])), (h.space, kept(&h)));

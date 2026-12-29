@@ -206,7 +206,8 @@ pub fn build(prj: &Project, an: &dyn Wired, h: &Harness, wires: &[HarnessWire]) 
 /// Stores the derived topology in the harness for editing; returns the number of
 /// nodes and segments (`None`: no harness with the tag). Over a stored one, a node with the same connectors, a branch
 /// point at the same place or between the same nodes, and a segment between the same nodes keep their IDs and names. One
-/// laid out in an enclosure stays there.
+/// laid out in an enclosure stays there; `an` is then of the project with it in none ([`Harness::space`] 0), or it would be
+/// derived from its own bundle.
 pub fn store(prj: &mut Project, an: &dyn Wired, tag: &str) -> Option<(usize, usize)> {
     let ws = super::wires(prj, an, tag);
     let t = derive(prj, an, &ws);
@@ -759,6 +760,10 @@ pub enum Problem {
     ItemGone(String),
     /// A connector stands in an enclosure the harness cannot reach from its own.
     OutOfReach(String),
+    /// A cable of a harness laid out in an enclosure is laid and measured on its own, not along the bundle.
+    CableApart(String),
+    /// What is laid by hand of a wire in the bundle is not used: (from, to).
+    ByHand(String, String),
 }
 
 /// Problems of the stored topology of a harness and of its protections and fixings.
@@ -802,6 +807,14 @@ pub fn problems_in(prj: &Project, h: &Harness, ws: &[HarnessWire], t: &Topology)
                 v.extend(h.nodes.iter().filter(|n| n.item != 0 && space::item(&prj.layout, n.item).is_none()).map(|n| Problem::ItemGone(n.name.clone())));
                 let out = |d: &&&String| crate::panel::locate(prj, d).is_some_and(|(ei, _)| !space::reaches(&prj.layout, own, ei));
                 v.extend(devices.iter().filter(out).map(|d| Problem::OutOfReach(d.to_string())));
+                let cables: BTreeSet<&String> = ws.iter().map(|w| &w.cable).filter(|c| !c.is_empty()).collect();
+                v.extend(cables.into_iter().map(|c| Problem::CableApart(c.clone())));
+                let by_hand = |w: &&HarnessWire| {
+                    let (a, b) = (super::joined(&w.from), super::joined(&w.to));
+                    let key = format!("{a}|{b}");
+                    prj.layout.control(&key).is_some_and(|c| c.leads()) || prj.layout.frozen.iter().any(|f| f.key == *key)
+                };
+                v.extend(ws.iter().filter(|w| w.bundled).filter(by_hand).map(|w| Problem::ByHand(super::joined(&w.from), super::joined(&w.to))));
             }
             None if h.space != 0 => v.push(Problem::SpaceGone),
             None => {}

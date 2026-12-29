@@ -5,7 +5,7 @@
 use super::{topology, Harness, Wired};
 use crate::model::harness::Node;
 use crate::model::Project;
-use crate::netlist::PinRef;
+use crate::netlist::{Connection, PinRef};
 use crate::panel::{self, Layout, PanelItem};
 use crate::routing3d::{device_end, room_point};
 use openecraft_parts::vec3::{add, dist, sub, V3};
@@ -38,9 +38,9 @@ fn clean(q: V3) -> V3 {
 }
 
 /// Where the devices of a harness in the enclosure `space` stand.
-struct Places<'a> {
+pub(super) struct Places<'a> {
     prj: &'a Project,
-    pos: Vec<V3>,
+    pub(super) pos: Vec<V3>,
     space: usize,
     /// The cabinets that stand in the space.
     cabinets: Vec<usize>,
@@ -49,11 +49,11 @@ struct Places<'a> {
 }
 
 impl<'a> Places<'a> {
-    fn new(prj: &'a Project, an: &dyn Wired, tag: &str, space: usize) -> Places<'a> {
+    pub(super) fn new(prj: &'a Project, conns: &[Connection], tag: &str, space: usize) -> Places<'a> {
         let items = panel::DeviceItems::new(&prj.layout);
         // The analysis may be older than the project: a symbol that is gone is left out.
         let there = |p: &PinRef| prj.pages.get(p.page).is_some_and(|page| p.sym < page.symbols.len());
-        let pins = an.connections().iter().filter(|c| c.harness == tag).flat_map(|c| [c.a, c.b]).filter(there);
+        let pins = conns.iter().filter(|c| c.harness == tag).flat_map(|c| [c.a, c.b]).filter(there);
         let pins = pins.map(|p| (p, items.locate(prj, &prj.pages[p.page].symbols[p.sym]).map(|(_, it)| it.id))).collect();
         Places { prj, pos: panel::positions(&prj.layout), space, cabinets: panel::cabinets_in(&prj.layout, space), pins }
     }
@@ -66,7 +66,29 @@ impl<'a> Places<'a> {
         let end = if pins.is_empty() { None } else { Some(device_end(self.prj, &self.pos, &it.tag, &pins)) };
         let front = || add(panel::face_point(&self.prj.layout.enclosures[ei], it.face, [it.x + it.w / 2.0, it.y + it.h / 2.0, it.z + it.d]), self.pos[ei]);
         let q = end.filter(|e| e.item == Some(id)).and_then(|e| e.point).unwrap_or_else(front);
-        Some(if self.cabinets.contains(&ei) { room_point(self.prj, &self.pos, ei, self.space, q) } else { q })
+        Some(self.shown(ei, q))
+    }
+
+    /// The point `q` of the enclosure `ei` where the space has it: of a cabinet in a room where that stands in the room.
+    fn shown(&self, ei: usize, q: V3) -> V3 {
+        if self.cabinets.contains(&ei) { room_point(self.prj, &self.pos, ei, self.space, q) } else { q }
+    }
+
+    /// Where the connection point `p` of the harness is, with the item it is at; `None` where the harness cannot reach it.
+    pub(super) fn pin(&self, p: PinRef) -> Option<(V3, u64)> {
+        let id = self.pins.iter().find(|(q, _)| *q == p)?.1?;
+        let (ei, it) = item(&self.prj.layout, id).filter(|(ei, _)| reaches(&self.prj.layout, self.space, *ei))?;
+        Some((self.shown(ei, device_end(self.prj, &self.pos, &it.tag, &[p]).point?), id))
+    }
+
+    /// The harness `h` with its nodes and curves in layout coordinates, the mounted nodes where their items stand.
+    pub(super) fn laid(&self, h: &Harness) -> Harness {
+        let mut out = h.clone();
+        for n in &mut out.nodes {
+            n.pos = add(self.stands(n).unwrap_or(n.pos), self.pos[self.space]);
+        }
+        out.segments.iter_mut().flat_map(|s| &mut s.points).for_each(|q| *q = add(*q, self.pos[self.space]));
+        out
     }
 
     /// The item of the connector `tag` the harness can reach.
@@ -99,13 +121,7 @@ impl<'a> Places<'a> {
 /// is gone keeps its coordinates.
 pub fn in_layout<'a>(prj: &Project, an: &dyn Wired, h: &'a Harness) -> Cow<'a, Harness> {
     let Some(space) = space_of(&prj.layout, h) else { return Cow::Borrowed(h) };
-    let places = Places::new(prj, an, &h.tag, space);
-    let mut out = h.clone();
-    for n in &mut out.nodes {
-        n.pos = add(places.stands(n).unwrap_or(n.pos), places.pos[space]);
-    }
-    out.segments.iter_mut().flat_map(|s| &mut s.points).for_each(|q| *q = add(*q, places.pos[space]));
-    Cow::Owned(out)
+    Cow::Owned(Places::new(prj, an.connections(), &h.tag, space).laid(h))
 }
 
 /// Lays the harness out in the enclosure (index): its topology, the derived one where none is stored, moves with the
@@ -120,7 +136,7 @@ pub fn place(prj: &mut Project, an: &dyn Wired, tag: &str, enclosure: usize) -> 
     release(prj, an, tag);
     let id = panel::ensure_id(prj, enclosure);
     let mut h = prj.harnesses[at].clone();
-    let places = Places::new(prj, an, tag, enclosure);
+    let places = Places::new(prj, an.connections(), tag, enclosure);
     for n in &mut h.nodes {
         // The place it had stays stored: released, it goes back there unless the device moved.
         n.pos = places.local(n.pos);
@@ -138,7 +154,7 @@ pub fn release(prj: &mut Project, an: &dyn Wired, tag: &str) -> bool {
     let Some(at) = prj.harnesses.iter().position(|h| h.tag == tag && h.space != 0) else { return false };
     let mut h = prj.harnesses[at].clone();
     if let Some(space) = space_of(&prj.layout, &h) {
-        let places = Places::new(prj, an, tag, space);
+        let places = Places::new(prj, an.connections(), tag, space);
         for n in &mut h.nodes {
             let moved = places.stands(n).filter(|q| dist(*q, n.mounted) > 0.05);
             n.pos = clean(add(moved.unwrap_or(n.pos), places.pos[space]));
@@ -157,7 +173,7 @@ pub fn mount(prj: &mut Project, an: &dyn Wired, tag: &str, ids: &[u64], on_devic
     let Some(at) = prj.harnesses.iter().position(|h| h.tag == tag) else { return };
     let Some(space) = space_of(&prj.layout, &prj.harnesses[at]) else { return };
     let mut h = prj.harnesses[at].clone();
-    let places = Places::new(prj, an, tag, space);
+    let places = Places::new(prj, an.connections(), tag, space);
     for n in h.nodes.iter_mut().filter(|n| ids.contains(&n.id)) {
         n.pos = places.stands(n).unwrap_or(n.pos);
         (n.item, n.mounted) = Default::default();

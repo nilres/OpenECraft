@@ -13,6 +13,7 @@ use std::sync::Arc;
 pub use crate::model::harness::{sort_ends, End, ExtraPart, Fixing, FixingKind, Harness, PartKind, Place, Protection, ProtectionKind};
 
 pub mod queries;
+pub mod routes;
 pub mod rules;
 pub mod space;
 pub mod topology;
@@ -255,6 +256,8 @@ pub struct HarnessWire {
     /// harness length); 0 = unknown.
     pub length: f32,
     pub routed: bool,
+    /// The bundle of the harness gives the panel wiring its way and length ([`routes`]).
+    pub bundled: bool,
     pub target: Option<(usize, u64)>,
     /// Potential of the wire.
     pub net: String,
@@ -288,7 +291,7 @@ pub fn joined(e: &(String, String)) -> String {
 
 /// Wires of a harness, in wire number order.
 pub fn wires(prj: &Project, an: &dyn Wired, tag: &str) -> Vec<HarnessWire> {
-    let routed = |a: &str, b: &str| an.wiring().iter().find(|w| (w.from == a && w.to == b) || (w.from == b && w.to == a)).map(|w| w.length);
+    let routed = |a: &str, b: &str| an.wiring().iter().find(|w| (w.from == a && w.to == b) || (w.from == b && w.to == a)).map(|w| (w.length, w.bundled.is_some()));
     let wires = listed(prj, an.connections().iter().filter(|c| c.harness == tag), &routed);
     match prj.harnesses.iter().find(|h| h.tag == tag) {
         Some(h) => measured(&space::in_layout(prj, an, h), &rules::steps(prj, h, &wires), wires),
@@ -296,9 +299,12 @@ pub fn wires(prj: &Project, an: &dyn Wired, tag: &str) -> Vec<HarnessWire> {
     }
 }
 
+/// Of the wire between two connection points its length in the panel layout, and whether its bundle gives it.
+type Routed<'a> = dyn Fn(&str, &str) -> Option<(f32, bool)> + 'a;
+
 /// The wires of the connections `conns` in wire number order, those the panel layout routes with their length
-/// (`routed`: of the wire between two connection points), the others without one.
-fn listed<'a>(prj: &Project, conns: impl Iterator<Item = &'a crate::netlist::Connection>, routed: &dyn Fn(&str, &str) -> Option<f32>) -> Vec<HarnessWire> {
+/// (`routed`), the others without one.
+fn listed<'a>(prj: &Project, conns: impl Iterator<Item = &'a crate::netlist::Connection>, routed: &Routed) -> Vec<HarnessWire> {
     let mut v: Vec<HarnessWire> = conns
         .map(|c| {
             let (from, to) = (end(prj, c.a), end(prj, c.b));
@@ -309,8 +315,9 @@ fn listed<'a>(prj: &Project, conns: impl Iterator<Item = &'a crate::netlist::Con
                 to,
                 color: c.color.clone(),
                 cross_section: c.cross_section.clone(),
-                length: routed.unwrap_or(0.0),
+                length: routed.map_or(0.0, |r| r.0),
                 routed: routed.is_some(),
+                bundled: routed.is_some_and(|r| r.1),
                 target: Some((c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id)),
                 net: c.net.clone(),
                 potential: c.potential.clone(),

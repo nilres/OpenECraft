@@ -502,11 +502,14 @@ pub fn problems(prj: &Project, wiring: &[RoutedWire], cables: &[RuledCable], lea
         };
         let mut say = |issue: Issue, what: String| out.push(issue.about([r.id]).discriminated(what));
         let wire = key.as_str().split_once('|').and_then(|(a, b)| wires.get(&ends(a, b)).copied());
+        // The bundle of its harness leads it ([`crate::harness::rules::problems`]).
+        let in_bundle = wire.is_some_and(|w| w.bundled.is_some());
+        let wire = wire.filter(|_| !in_bundle);
         let label = key.as_str().replace('|', " – ");
         // It names a duct or path there is, and none of its door crossings holds.
         let inside = steps_of(r).any(|s| object(layout, s.object).is_some()) && wire.is_some_and(|w| w.ruled.crossings.iter().all(|s| s.rule != r.id));
         match wire {
-            None if bundled(key.as_str()) => {}
+            None if in_bundle || bundled(key.as_str()) => {}
             None => say(crate::issue!(Severity::Warning, None, "Routing rule {}: the wire {} is not in the panel wiring", n, label), "wire".into()),
             Some(w) if !w.cable.is_empty() => {
                 say(crate::issue!(Severity::Warning, None, "Routing rule {}: the wire {} is a core of the cable {}, which the rule does not lead", n, label, w.cable), "wire".into());

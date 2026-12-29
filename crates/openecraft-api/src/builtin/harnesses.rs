@@ -324,6 +324,8 @@ fn problem_json(p: &Problem) -> Value {
         Problem::SpaceGone => json!({ "problem": "space_gone" }),
         Problem::ItemGone(n) => json!({ "problem": "item_gone", "node": n }),
         Problem::OutOfReach(d) => json!({ "problem": "out_of_reach", "connector": d }),
+        Problem::CableApart(c) => json!({ "problem": "cable_apart", "cable": c }),
+        Problem::ByHand(a, b) => json!({ "problem": "laid_by_hand", "from": a, "to": b }),
         Problem::BendRadius(n, r, min) => json!({ "problem": "bend_radius", "node": n, "radius_mm": round(*r), "smallest_mm": round(*min) }),
     }
 }
@@ -367,7 +369,10 @@ fn harness_topology(prj: &Project, a: &Args) -> Result<Value, String> {
 fn store_topology(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let tag = a.req("harness").trim().to_string();
-        let an = openecraft_analysis::checked_analysis(prj);
+        // The wires of one laid out run in its bundle: it is derived from the ways the panel gives them without it.
+        let mut free = prj.clone();
+        free.harnesses.iter_mut().filter(|h| h.tag == tag).for_each(|h| h.space = 0);
+        let an = openecraft_analysis::checked_analysis(&free);
         let (nodes, segments) = topology::store(prj, &an, &tag).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No harness {}", tag)))?;
         Ok(json!({ "harness": tag, "nodes": nodes, "segments": segments }))
     })

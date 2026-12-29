@@ -341,6 +341,10 @@ fn a_clip_on_one_segment_stores_the_topology_and_refers_to_the_segment_by_id() {
     let again = &s.project().unwrap().harnesses[0];
     assert_eq!((again.fixings[0].id, &again.fixings[0].segment), (h.fixings[0].id, &Place::Id(segment)));
     assert_eq!(again.record_ids().collect::<std::collections::BTreeSet<_>>(), ids);
+    // Laid out, it is not derived from its own bundle.
+    run(&mut s, "place_harness", json!({ "harness": "-WH1", "enclosure": "+CAB1" })).unwrap();
+    run(&mut s, "store_harness_topology", json!({ "harness": "-WH1" })).unwrap();
+    assert_eq!(s.project().unwrap().harnesses[0].record_ids().collect::<std::collections::BTreeSet<_>>(), ids);
     // Its segment removed, the clip names it no more, also when another gets its name.
     run(&mut s, "set_harness_segment", json!({ "harness": "-WH1", "id": "S1", "remove": true })).unwrap();
     let t = run(&mut s, "harness_topology", json!({ "harness": "-WH1" })).unwrap();
@@ -371,4 +375,124 @@ fn a_segment_is_closed_and_named_in_a_routing_rule_by_the_commands() {
     let rules = run(&mut s, "list_route_rules", json!({})).unwrap();
     assert!(rules["problems"][0].as_str().unwrap().contains("is closed"), "{rules}");
     assert!(run(&mut s, "add_route_rule", json!({ "wire": wire, "avoid": "-WH1:S99" })).unwrap_err().contains("No segment"));
+}
+
+/// The wires of -WH1: in the bundle or not, their length and whether the panel layout routes them.
+/// The panel wiring, its report, the wire list, the harness report, the harness interface, the
+/// processing list and KBL give the same length.
+fn lengths(prj: &Project) -> Vec<(bool, f32, bool)> {
+    use openecraft_analysis::reports::table;
+    use openecraft_core::harness::joined;
+    use openecraft_core::model::ReportKind;
+    use openecraft_harness_formats::{harness_export, kbl};
+    let an = openecraft_analysis::checked_analysis(prj);
+    let ws = harness::wires(prj, &an, "-WH1");
+    let doc = harness_export::document(prj, &an, Some("-WH1")).unwrap();
+    let rows = harness_export::processing_rows(prj, &an, Some("-WH1")).unwrap();
+    let kbl = kbl::export(prj, &an, Some("-WH1")).unwrap();
+    let tables = [table(prj, &an, ReportKind::PanelWiring), openecraft_core::exporters::wire_list::production_wire_list(prj, &an)];
+    let report = table(prj, &an, ReportKind::HarnessData);
+    for (w, json) in ws.iter().zip(doc["harnesses"][0]["wires"].as_array().unwrap()) {
+        let (from, to, mm) = (joined(&w.from), joined(&w.to), format!("{:.0}", w.length));
+        let routed = an.wiring.iter().find(|r| r.from == from && r.to == to);
+        assert_eq!(routed.map(|r| (r.length, r.bundled.is_some())), w.routed.then_some((w.length, w.bundled)), "{from} {to}");
+        assert!((json["length_mm"].as_f64().unwrap() as f32 - w.length).abs() < 0.06, "{json}");
+        assert_eq!(json["length_source"], if w.bundled { "topology" } else if w.routed { "panel" } else { json["length_source"].as_str().unwrap() });
+        let list = rows.iter().find(|r| r.contains(&from) && r.contains(&to)).unwrap();
+        assert!(list.iter().any(|c| c.parse::<f32>().is_ok_and(|l| (l - w.length).abs() < 0.06)), "{list:?} {}", w.length);
+        assert!(kbl.contains(format!("{:.3}", w.length).trim_end_matches('0').trim_end_matches('.')), "{}", w.length);
+        for t in tables.iter().filter(|_| w.routed) {
+            let row = t.rows.iter().find(|r| r.contains(&from) && r.contains(&to)).unwrap();
+            assert!(row.contains(&mm), "{row:?} {mm}");
+        }
+        assert!(report.rows.iter().any(|r| r.iter().any(|c| c.trim_end_matches(" *").parse::<f32>().is_ok_and(|l| (l - w.length).abs() < 0.51))), "{mm} in the harness report");
+    }
+    ws.iter().map(|w| (w.bundled, w.length, w.routed)).collect()
+}
+
+/// The test of roadmap 2.42 for the designed bundle.
+#[test]
+fn a_harness_laid_out_in_its_cabinet_gives_the_routes_and_lengths_of_its_wires() {
+    use openecraft_core::harness::topology::{self, polyline_length};
+    use openecraft_core::panel::{item_box, Face, ItemKind, DOOR_LOOP};
+    use openecraft_core::{archive, storage};
+    let (p, mut prj) = crate::builtin::step_testing::setup();
+    let mut h = openecraft_core::history::History::new(&prj);
+    let mut states = vec![prj.clone()];
+    let mut go = |prj: &mut Project, name: &str, args: Value| {
+        p.run_txn(p.command(name).unwrap(), &mut h, prj, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{name}: {e}"));
+        states.push(prj.clone());
+    };
+    let drawn = lengths(&prj);
+    go(&mut prj, "store_harness_topology", json!({ "harness": "-WH1" }));
+    // (A wire the panel layout does not route has its length along a stored bundle anyway.)
+    let routed = |v: &[(bool, f32, bool)]| v.iter().filter(|w| w.2).copied().collect::<Vec<_>>();
+    assert_eq!(routed(&lengths(&prj)), routed(&drawn), "a stored bundle in no enclosure changes no length");
+    go(&mut prj, "place_harness", json!({ "harness": "-WH1", "enclosure": "+CAB1" }));
+    let cabinet = prj.layout.enclosures.iter().position(|e| e.name == "+CAB1").unwrap();
+    let placed = prj.clone();
+
+    // Every wire over the hinge has its loop, none is in a duct of its own way, and the 3D view shows the bundle.
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let mut over = 0;
+    for (i, w) in an.wiring.iter().enumerate().filter(|(_, w)| w.bundled.is_some()) {
+        let b = w.bundled.as_ref().unwrap();
+        let crosses = w.door.0.is_some() != w.door.1.is_some();
+        over += usize::from(crosses);
+        assert!(!crosses || w.length + 0.1 >= polyline_length(&b.points) + prj.layout.wire_reserve + DOOR_LOOP, "{} {}", w.from, w.to);
+        assert!(w.route.runs.is_empty() && w.door_routes == (None, None));
+        let shown = an.routing.items.iter().find(|it| it.wire == Some(i)).unwrap();
+        assert!(shown.routed() && shown.points.first() == b.points.first() && shown.points.last() == b.points.last() && shown.length == w.length);
+    }
+    assert!(over > 0);
+    let first = lengths(&prj);
+
+    // A segment set to a length gives it to its wires, in place of its own with the loop. (One that alone leads to a node: round
+    // another its wires would take the shorter way.)
+    let (t, ws) = (topology::of(&prj, &an, "-WH1").unwrap(), harness::wires(&prj, &an, "-WH1"));
+    let alone = |s: usize| [t.segments[s].start, t.segments[s].end].iter().any(|n| t.segments.iter().filter(|o| o.start == *n || o.end == *n).count() == 1);
+    let s = (0..t.segments.len()).find(|&s| alone(s) && t.segments[s].wires.iter().any(|&w| ws[w].bundled)).unwrap();
+    let seg = t.segments[s].name.clone();
+    go(&mut prj, "set_harness_segment", json!({ "harness": "-WH1", "id": seg, "length": t.segments[s].physical + 1000.0 }));
+    let second = lengths(&prj);
+    for (i, (a, b)) in first.iter().zip(&second).enumerate().filter(|(_, (a, _))| a.0) {
+        let (more, through) = (b.1 - a.1, t.segments[s].wires.contains(&i));
+        assert!(if through { (1000.0 - 2.0 * DOOR_LOOP - 0.1..1000.1).contains(&more) } else { more.abs() < 0.1 }, "wire {i}: {a:?} {b:?}");
+    }
+
+    // A clip and a sleeve change no length; a segment moved does.
+    go(&mut prj, "set_harness_fixing", json!({ "harness": "-WH1", "id": "F1", "kind": "clip", "segment": seg }));
+    go(&mut prj, "set_harness_protection", json!({ "harness": "-WH1", "id": "P1", "kind": "sleeve", "segment": seg, "start": 0.1, "end": 0.9 }));
+    assert_eq!(lengths(&prj), second);
+    go(&mut prj, "set_harness_segment", json!({ "harness": "-WH1", "id": seg, "length": 0.0, "points": "50,900,60" }));
+    let third = lengths(&prj);
+    assert!(t.segments[s].wires.iter().filter(|&&w| ws[w].bundled).all(|&w| (third[w].1 - first[w].1).abs() > 1.0));
+
+    // Along a duct it fills it.
+    let e = &prj.layout.enclosures[cabinet];
+    let duct = e.items.iter().find(|i| i.kind == ItemKind::Duct && i.face == Face::Plate && i.w > i.h).unwrap().clone();
+    let (low, high) = item_box(e, &duct);
+    let (y, z) = ((low[1] + high[1]) / 2.0, (low[2] + high[2]) / 2.0);
+    let points = format!("{},{y},{z}; {},{y},{z}", low[0] + 10.0, high[0] - 10.0);
+    go(&mut prj, "set_harness_segment", json!({ "harness": "-WH1", "id": seg, "points": points }));
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let through = an.wiring.iter().filter_map(|w| w.bundled.as_ref()).filter(|b| b.runs.iter().any(|(_, r)| r.duct == duct.id && r.to - r.from > duct.w - 25.0)).count();
+    let fill = |an: &openecraft_core::analysis::Analysis| an.duct_fill.iter().find(|f| f.duct == duct.id).map_or(0, |f| f.total_wires);
+    assert!(through > 0 && fill(&an) >= through && fill(&an) > fill(&openecraft_analysis::checked_analysis(&placed)));
+
+    // The same from a file and from a folder, and undo gives the first results.
+    let last = lengths(&prj);
+    let (file, folder) = (archive::convert(&prj.to_json()).unwrap().0, storage::join(&storage::split(&prj).unwrap()).unwrap().0);
+    for again in [file, folder] {
+        assert_eq!(again.harnesses, prj.harnesses);
+        assert_eq!(lengths(&again), last);
+    }
+    for before in states.iter().rev().skip(1) {
+        h.undo(&mut prj);
+        assert_eq!(&prj, before);
+        if *before == placed {
+            assert_eq!(lengths(&prj), first);
+        }
+    }
+    assert_eq!(lengths(&prj), drawn);
 }

@@ -381,7 +381,7 @@ pub fn follow_doors(prj: &Project, conns: &[Connection], cables: &panel::crossin
         lanes.add(&DoorLine::of_wire(&wired.routed[i]));
     }
     for i in order {
-        let Some(h) = hands.get(&keys[i]) else { continue };
+        let Some(h) = hands.get(&keys[i]).filter(|_| wired.routed[i].bundled.is_none()) else { continue };
         let Some(l) = leader(i) else { continue };
         let mine = DoorLine::of_wire(&wired.routed[i]);
         let h = &further_on_door(layout, &mine, h, &lanes, &mut |key, with| {
@@ -717,7 +717,7 @@ fn over_to(e: &Enclosure, q: V3, to: V3) -> (f32, Vec<V3>) {
 /// The virtual wiring ([`panel::virtual_wiring`]) with the wires that follow another one.
 pub fn wiring(prj: &Project, conns: &[Connection]) -> (Vec<RoutedWire>, Vec<OpenWire>) {
     let cables = panel::crossings::CableClasses::of(prj, conns);
-    let mut wired = panel::wire_connections_of(prj, conns, &cables);
+    let mut wired = panel::wire_connections_of(prj, conns, &cables, &crate::harness::routes::all(prj, conns));
     follow_doors(prj, conns, &cables, &mut wired);
     let panel::Wired { mut routed, ends, open, .. } = wired;
     panel::reroute_overfull(prj, &mut routed, &ends);

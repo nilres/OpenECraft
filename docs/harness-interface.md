@@ -42,7 +42,9 @@ the closed door. The commands `harness_topology`, `set_harness_node` and `set_ha
 window then give and take coordinates of the enclosure; this interface, KBL and glTF keep those of the panel
 layout. A node given a position by hand leaves its device; given its connectors again, it stands on it. The
 check *Harnesses* reports an enclosure or device that is gone and a connector in an enclosure the harness
-cannot reach. A harness in no enclosure is not changed by any of this.
+cannot reach. The single wires of such a harness take their way and length from its segments (`length_source`:
+`topology`), also in the panel wiring; without a way they are laid by the panel, as its cables are. A harness in no
+enclosure is not changed by any of this.
 
 Wires that are not routed in the panel layout get their length from a
 stored topology (the sum of the formboard lengths of their segments).

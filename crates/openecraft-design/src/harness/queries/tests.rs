@@ -184,3 +184,27 @@ fn a_moved_node_gives_the_routes_and_lengths_in_time() {
     println!("a moved node: {took:?}");
     assert!(took < openecraft_base::timing::limit(Duration::from_millis(if cfg!(debug_assertions) { 50 } else { 5 })), "{took:?}");
 }
+
+/// The same for a harness laid out in an enclosure: the ways its line-up is wired with.
+#[test]
+fn a_moved_node_gives_the_ways_of_the_wires_in_time() {
+    use crate::panel::{Enclosure, ItemKind, PanelItem};
+    let (mut prj, an) = harnesses(20);
+    let item = |d: usize| PanelItem { id: 5000 + d as u64, kind: ItemKind::Device, tag: format!("-A7X{d}"), x: 20.0 + 50.0 * d as f32, y: 300.0, w: 40.0, h: 60.0, d: 50.0, ..Default::default() };
+    prj.layout.enclosures = vec![Enclosure { id: 9001, name: "+A".into(), width: 1200.0, height: 800.0, depth: 250.0, items: (0..20).map(item).collect(), ..Default::default() }].into();
+    prj.harnesses[7].space = 9001;
+    let own: Vec<Connection> = an.0.iter().filter(|c| c.harness == "-WH7").cloned().collect();
+    let took = (0..5u8)
+        .map(|i| {
+            prj.harnesses[7].nodes[30].pos[1] = 10.0 + f32::from(i);
+            let start = Instant::now();
+            let ways = crate::harness::routes::of(&prj, &own, &prj.harnesses[7]);
+            let took = start.elapsed();
+            assert_eq!(ways.len(), own.len());
+            took
+        })
+        .min()
+        .unwrap();
+    println!("the ways: {took:?}");
+    assert!(took < openecraft_base::timing::limit(Duration::from_millis(if cfg!(debug_assertions) { 50 } else { 5 })), "{took:?}");
+}

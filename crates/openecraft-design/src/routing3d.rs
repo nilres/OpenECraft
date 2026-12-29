@@ -404,9 +404,9 @@ pub fn wire_ends(prj: &Project, conns: &[Connection], key: &str) -> Option<[End;
 /// every wire with [`RoutingRules::wires_3d`], the wires of a room and of a cabinet
 /// without cable ducts always ([`between_points`]) and a wire with control points
 /// (it is led through them), never a wire to the door. A wire led by routing rules keeps to
-/// the ducts and paths they name.
+/// the ducts and paths they name. One in the bundle of a harness is drawn along it.
 pub fn wire_in_3d(layout: &Layout, w: &RoutedWire) -> bool {
-    (between_points(layout, w) || !w.ruled.led && (layout.routing.wires_3d || has_controls(layout, w))) && w.door == (None, None) && !w.links_one_device()
+    w.bundled.is_some() || (between_points(layout, w) || !w.ruled.led && (layout.routing.wires_3d || has_controls(layout, w))) && w.door == (None, None) && !w.links_one_device()
 }
 
 /// Where a route with these ends crosses the hinge of a swing frame: one of its ends
@@ -1357,6 +1357,32 @@ fn device_of(designation: &str) -> &str {
     designation.split(':').next().unwrap_or_default()
 }
 
+/// The job of the wire `wire` of the wiring in the bundle of its harness: that leads it, nothing is searched.
+fn bundled_job(w: &RoutedWire, wire: usize, b: &crate::harness::routes::Bundled, class: Class, target: Option<(usize, u64)>) -> Job {
+    let end = |tag: &str, item: u64, q: Option<&V3>| End { tag: tag.into(), enclosure: Some(b.space), point: q.copied(), item: Some(item), ..Default::default() };
+    Job {
+        kind: RouteKind::Wire,
+        key: wire_key(w),
+        label: format!("{} – {}", w.from, w.to),
+        class,
+        ends: [end(&w.from, w.items.0, b.points.first()), end(&w.to, w.items.1, b.points.last())],
+        diameter: crate::harness::outer_diameter(&w.cross_section),
+        shielded: false,
+        wire: Some(wire),
+        fixed: Some(b.points.clone()),
+        extra: 0.0,
+        bend: 0.0,
+        straight: [0.0; 2],
+        set_length: 0.0,
+        target,
+        laying: Laying::Surface,
+        core: None,
+        steps: Vec::new(),
+        crossing: Vec::new(),
+        crossed: panel::Ruled::default(),
+    }
+}
+
 /// What is to be routed: the cables, hoses and the wires that are no cores of a cable,
 /// in the order they are routed (the cable glands of the line-ups taken, the thickest
 /// cable first).
@@ -1432,6 +1458,10 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
             continue;
         }
         let class = class_of_net(prj, &w.net);
+        if let Some(b) = &w.bundled {
+            jobs.push(bundled_job(w, i, b, class, conn.map(|c| target(&c.a))));
+            continue;
+        }
         let end = |tag: &str, ei: usize, item: u64, q: Option<&crate::geom::P>| End {
             tag: tag.into(),
             enclosure: Some(ei),
@@ -1655,7 +1685,8 @@ pub fn rerouted(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], 
     // The other wires as they were routed; those searched again from the wiring now.
     let fresh = wiring.to_vec();
     wiring.clone_from_slice(&last.routed);
-    for wi in mine.iter().filter_map(|j| j.wire) {
+    let bundled = (0..fresh.len()).filter(|&wi| fresh[wi].bundled.is_some() || last.routed[wi].bundled.is_some());
+    for wi in mine.iter().filter_map(|j| j.wire).chain(bundled) {
         wiring[wi] = fresh[wi].clone();
     }
     let around: Vec<RoutedItem> = last.routing.items.iter().filter(|i| i.routed() && !changed.contains(&i.key)).cloned().collect();
@@ -2410,7 +2441,8 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             problems.extend(blocked.iter().map(|&(i, have)| Problem { level: Level::Warning, message: manual::blocked_message(job.kind, &job.label, &job.ends[i].tag, have, job.straight[i] + radius), target: job.target }));
         }
         // One led by a routing rule keeps to its ducts: the check of the rules says that its points are not used.
-        let ruled = job.wire.is_some_and(|wi| wiring[wi].ruled.led);
+        // The check of the harnesses says it of one in a bundle.
+        let ruled = job.wire.is_some_and(|wi| wiring[wi].ruled.led || wiring[wi].bundled.is_some());
         if known && !ruled && controls.get(job.key.as_str()).is_some_and(|c| !c.is_empty()) {
             let message = tr_fmt!("{} {} runs to the door: it cannot be led through its control points. Remove them.", job.kind.title(), job.label);
             item.control_error.get_or_insert_with(|| message.clone());

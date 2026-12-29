@@ -113,7 +113,7 @@ pub fn problems(prj: &Project, an: &dyn Wired, bundled: &[(String, String)]) -> 
             }
         }
         let Some(key) = r.wire().filter(|_| r.objects().next().is_some()) else { continue };
-        let in_wiring = an.wiring().iter().any(|w| same_wire(key.as_str(), &format!("{}|{}", w.from, w.to)));
+        let in_wiring = an.wiring().iter().any(|w| w.bundled.is_none() && same_wire(key.as_str(), &format!("{}|{}", w.from, w.to)));
         if let Some((_, tag)) = bundled.iter().find(|(k, _)| !in_wiring && same_wire(k, key.as_str())) {
             // One that is gone is reported as that.
             for (index, ..) in r.objects().filter(|(.., o)| object_name(&prj.layout, *o).is_some()) {

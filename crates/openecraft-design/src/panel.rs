@@ -14,6 +14,7 @@ use crate::panel::fastening::FasteningExt;
 use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::{p, P, R};
 use crate::model::Project;
+use crate::harness::routes::{Bundled, Routes};
 use crate::netlist::Connection;
 use crate::parts::vec3::{box_triangles, surfaces_intersect, Tri, V3};
 use crate::parts::{Exit, FnKind};
@@ -1542,6 +1543,11 @@ pub struct Route {
 }
 
 impl Route {
+    /// No path at all.
+    fn none() -> Route {
+        Route { points: Vec::new(), plate_length: 0.0, via_ducts: false, runs: Vec::new(), space: Vec::new(), looped: false, lift: 0.0 }
+    }
+
     /// The path with its heights above the plate, `height` where it keeps one.
     pub fn in_space(&self, height: f32) -> Vec<V3> {
         if self.space.is_empty() { self.points.iter().map(|q| [q.x, q.y, height]).collect() } else { self.space.clone() }
@@ -2146,6 +2152,10 @@ pub struct RoutedWire {
     /// What the routing rules made of it.
     #[serde(default, skip_serializing_if = "Ruled::is_empty")]
     pub ruled: Ruled,
+    /// The way along the bundle of a harness laid out in an enclosure: the wire takes it and its length, `route`, the
+    /// routes on the doors and those of `legs` are empty.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bundled: Option<Bundled>,
 }
 
 /// Where a routed wire end comes from.
@@ -2168,6 +2178,9 @@ impl RoutedWire {
 
     /// How the wire is laid, for lists.
     pub fn routing(&self) -> &'static str {
+        if self.bundled.is_some() {
+            return tr("in the bundle of its harness");
+        }
         if !self.legs.is_empty() {
             return tr("through cable passages into the neighbouring enclosure");
         }
@@ -2187,8 +2200,11 @@ impl RoutedWire {
     }
 
     /// Like [`RoutedWire::stretches`], with the cable passages (line-up coordinates)
-    /// each stretch comes in through and leaves through.
+    /// each stretch comes in through and leaves through; none of a wire in a bundle.
     pub fn stretch_passages(&self) -> Vec<(usize, &Route, Option<V3>, Option<V3>)> {
+        if self.bundled.is_some() {
+            return Vec::new();
+        }
         let entries = std::iter::once(None).chain(self.legs.iter().map(|l| Some(l.passage)));
         let exits = self.legs.iter().map(|l| Some(l.passage)).chain(std::iter::once(None));
         self.stretches().zip(entries.zip(exits)).map(|((e, r), (a, b))| (e, r, a, b)).collect()
@@ -2307,20 +2323,21 @@ pub struct Wired {
 
 /// First pass of [`virtual_wiring`]: every connection routed on its own, shortest way.
 pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
-    wire_connections_of(prj, conns, &crossings::CableClasses::of(prj, conns))
+    wire_connections_of(prj, conns, &crossings::CableClasses::of(prj, conns), &crate::harness::routes::all(prj, conns))
 }
 
-/// [`wire_connections`] for some of the connections of the project, with the classes of all its cables.
-pub fn wire_connections_of(prj: &Project, conns: &[Connection], cables: &crossings::CableClasses) -> Wired {
-    wire_with(prj, conns, None, cables)
+/// [`wire_connections`] for some of the connections of the project, with the classes of all its cables and the
+/// ways of the wires in bundles ([`crate::harness::routes`]).
+pub fn wire_connections_of(prj: &Project, conns: &[Connection], cables: &crossings::CableClasses, bundles: &Routes) -> Wired {
+    wire_with(prj, conns, None, cables, bundles)
 }
 
 /// [`wire_connections`] for one connection, its wire led along the door by `control`.
 pub fn wire_led(prj: &Project, conn: &Connection, control: &crate::model::routing3d::RouteControl, cables: &crossings::CableClasses) -> Wired {
-    wire_with(prj, std::slice::from_ref(conn), Some(control), cables)
+    wire_with(prj, std::slice::from_ref(conn), Some(control), cables, &Routes::new())
 }
 
-fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::routing3d::RouteControl>, cables: &crossings::CableClasses) -> Wired {
+fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::routing3d::RouteControl>, cables: &crossings::CableClasses, bundles: &Routes) -> Wired {
     let mut routed = Vec::new();
     let mut ends = Vec::new();
     let mut open = Vec::new();
@@ -2393,20 +2410,26 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
         };
         let (pa, la, ka, da, ra, (ta, xa)) = end(ea, ia, sa, c.a.pin, false);
         let (pb, lb, kb, db, rb, (tb, xb)) = end(eb, ib, sb, c.b.pin, true);
+        let link = sa.tag == sb.tag && ia.id == ib.id;
+        let bundled = bundles.get(&c.key).filter(|_| c.cable.is_empty() && !link).cloned();
         let e = &prj.layout.enclosures[ea];
         let carried = Carried::laid(prj, &c.cable, &c.net);
         let usable = !rules.is_empty() && route_rules::can_be_led(&prj.layout, &c.cable, (ea, eb), (ia.id, ib.id), (ia.face, ib.face));
         let steps = rules.steps(&RuledWire { from: &from, to: &to, potential: &c.potential, class: carried.class, enclosures: (ea, eb), at: (pa.pos, pb.pos), usable });
         let carried = Some(carried);
-        let mut ruled;
+        let mut ruled = Ruled::default();
         let (r, length, door_routes, legs) = match (da, db) {
+            _ if bundled.is_some() => {
+                let leg = Leg { enclosure: eb, route: Route::none(), passage: [0.0; 3], passage_length: 0.0 };
+                (Route::none(), bundled.as_ref().map_or(0.0, |b| b.length), (None, None), if ea == eb { Vec::new() } else { vec![leg] })
+            }
             // Both ends on one leaf of the door: along the door, not into the cabinet.
             (Some(a), Some(b)) if ea == eb && doors::leaf_index(e, a[0]) == doors::leaf_index(e, b[0]) => {
                 let on_door = route_along_door(e, [(a, xa), (b, xb)], control, looped, radius, &|s, t| on_door(ea, s, t));
                 let bundle = door_depth(e, &on_door);
                 ruled = route_rules::follow_first(&steps, false, |_| None::<()>).1;
                 let length = (a[2] - bundle).abs() + on_door.plate_length + (b[2] - bundle).abs();
-                (Route { points: Vec::new(), plate_length: 0.0, via_ducts: false, runs: Vec::new(), space: Vec::new(), looped: false, lift: 0.0 }, length, (Some(on_door), None), Vec::new())
+                (Route::none(), length, (Some(on_door), None), Vec::new())
             }
             _ if ea == eb => {
                 let net = networks.of(ea);
@@ -2435,7 +2458,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
             }
         };
         // On the door alone it crosses no hinge; what holds for a core is told of its cable.
-        if c.cable.is_empty() && (da.is_none() || db.is_none() || door_routes.1.is_some()) {
+        if bundled.is_none() && c.cable.is_empty() && (da.is_none() || db.is_none() || door_routes.1.is_some()) {
             ruled.add(crossed);
         }
         ends.push((pa, pb));
@@ -2460,8 +2483,9 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
             terminals: (ta, tb),
             axes: (xa, xb),
             legs,
-            link: sa.tag == sb.tag && ia.id == ib.id,
+            link,
             ruled,
+            bundled,
         });
     }
     Wired { routed, ends, routed_at, open, open_at }
@@ -2497,7 +2521,10 @@ pub fn reroute(prj: &Project, routed: &mut [RoutedWire], ends: &[(WireEnd, WireE
             loads.add(r, *area);
         }
     }
-    order.retain(|&i| !routed[i].on_door() && routed[i].legs.is_empty());
+    for (w, area) in routed.iter().zip(&areas) {
+        loads.add_runs(w.bundled.iter().flat_map(|b| &b.runs).map(|(_, r)| r), *area);
+    }
+    order.retain(|&i| routed[i].bundled.is_none() && !routed[i].on_door() && routed[i].legs.is_empty());
     for i in order {
         let (from, to) = ends[i];
         let area = areas[i];
