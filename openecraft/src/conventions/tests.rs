@@ -671,19 +671,19 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // sizing: the pairs of connection points the function definitions declare the current passes (#644)
     // the sizes and sizing tables of the standards; the factor and the cross-sections of IEC are read for their basis
     ("conductors", &["electrical", "model", "parts", "production", "sizing"]),
-    ("sizing", &["beyond", "conductors", "electrical", "functions", "issue", "loads", "model", "netlist", "parts", "potentials", "production", "properties", "ratings", "rules", "symbols", "units", "wirenum"]),
+    ("sizing", &["beyond", "cancel", "conductors", "electrical", "functions", "issue", "loads", "model", "netlist", "parts", "potentials", "production", "properties", "ratings", "rules", "symbols", "units", "wirenum"]),
     ("inspection", &["electrical", "functions", "model", "netlist", "parts", "production", "properties", "protection", "rules", "shortcircuit", "sizing", "table", "xlsx"]),
     ("assembly", &["electrical", "issue", "loads", "model", "netlist", "panel", "protection", "shortcircuit", "sizing", "table"]),
     ("section_cut", &["geom", "model", "ops", "symbols"]),
     // beyond: the cables in series behind a protective device
     ("beyond", &["geom", "model", "netlist", "strips", "symbols"]),
-    ("shortcircuit", &["beyond", "electrical", "issue", "loads", "model", "netlist", "panel", "parts", "production", "protection", "ratings", "rules", "sizing"]),
+    ("shortcircuit", &["beyond", "cancel", "electrical", "issue", "loads", "model", "netlist", "panel", "parts", "production", "protection", "ratings", "rules", "sizing"]),
     ("loads", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "ratings", "rules", "sizing", "symbols"]),
     ("emc", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "routing3d", "rules"]),
     ("safety", &["issue", "model", "parts", "sizing"]),
     ("rules", &["climate", "conductors", "electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "production", "routing3d", "sizing", "symbols"]),
     ("singleline", &["fluid", "geom", "index", "issue", "model", "netlist", "ops", "structure", "symbols"]),
-    ("simulation", &["analysis", "electrical", "electrofluid", "fluid", "functions", "geom", "issue", "loads", "model", "netlist", "params", "parts", "plc", "potentials", "production", "properties", "protection", "ratings", "render", "sizing", "svg", "symbols", "table", "wirenum"]),
+    ("simulation", &["analysis", "cancel", "electrical", "electrofluid", "fluid", "functions", "geom", "issue", "loads", "model", "netlist", "params", "parts", "plc", "potentials", "production", "properties", "protection", "ratings", "render", "sizing", "svg", "symbols", "table", "wirenum"]),
     ("snap_lines", &["geom", "model", "symbols"]),
     ("spatial", &["geom", "graphics", "model", "render"]),
     // cable_ends: the ends of the connections of a cable, their devices and structure (F09.6)
@@ -726,7 +726,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // macros: the baseline of a text of an EPLAN symbol that becomes a text of the page (2.49)
     ("macros", &["device_boxes", "draw", "geom", "line", "macro_boxes", "macro_class", "model", "ops", "properties", "symbols", "symlib"]),
     ("page_templates", &["model", "ops", "structure"]),
-    ("subproject", &["model", "objectid", "options", "placements", "properties", "schema", "structure", "symlib"]),
+    ("subproject", &["model", "objectid", "options", "placements", "properties", "references", "schema", "structure", "symlib"]),
     ("transfer", &["error_kind", "forms", "frame", "geom", "graphics", "model", "ops", "options", "placements", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
     ("graphics", &["document", "geom", "model", "text"]),
     ("grips", &["device_boxes", "geom", "graphics", "model", "symbols"]),
@@ -832,7 +832,7 @@ fn core_modules_respect_the_layer_rules() {
 /// The rules among the modules of `openecraft-base`, which the compiler does not enforce
 /// (it only keeps them from referring to core): each refers to the modules listed, nothing
 /// else. Modules without an entry refer to none.
-const BASE_RULES: &[(&str, &[&str])] = &[("format_lang", &["units"]), ("formula", &["format_lang"]), ("import_conversion", &["format_lang"]), ("params", &["error_kind"]), ("table", &["format_lang", "params"]), ("tag_format", &["format_lang"]), ("wallscan", &["raster"]), ("xlsx", &["format_lang", "xml", "zip"])];
+const BASE_RULES: &[(&str, &[&str])] = &[("format_lang", &["units"]), ("formula", &["format_lang"]), ("import_conversion", &["format_lang"]), ("parallel", &["cancel"]), ("params", &["error_kind"]), ("table", &["format_lang", "params"]), ("tag_format", &["format_lang"]), ("wallscan", &["raster"]), ("xlsx", &["format_lang", "xml", "zip"])];
 
 #[test]
 fn base_modules_respect_their_rules() {

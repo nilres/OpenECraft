@@ -428,6 +428,22 @@ pub fn update_first(prj: &Project, b: &MacroBox) -> Option<String> {
     })
 }
 
+/// The macro to give the box `b` other values by: that of the project ([`changeable`]), else, as of a macro with
+/// placeholders alone, which no project keeps, the one an insertion by its name finds ([`crate::macros::find`]).
+pub fn to_change<'a>(prj: &'a Project, lib: &'a MacroLibrary, b: &MacroBox) -> Option<&'a Macro> {
+    changeable(prj, b).or_else(|| crate::macros::find(prj, lib, &b.name))
+}
+
+/// Why the box `b` has to be updated before the macro `m` ([`to_change`]) gives it other values: [`update_first`], or
+/// `m` is not the one it was placed from any more.
+pub fn update_before(prj: &Project, b: &MacroBox, m: &Macro) -> Option<String> {
+    if changeable(prj, b).is_some() {
+        return update_first(prj, b);
+    }
+    let same = of_box(m, &b.variant, b).is_some_and(|m| source(&m) == b.source);
+    (!same).then(|| tr_fmt!("Macro {}: the macro changed since this box was placed. Update the box first", b.name))
+}
+
 /// Whether to offer the update for the box `b`: its macro changed, or the project has another one than it was placed
 /// from, whose place the update gives back to that of the library.
 pub fn to_update(prj: &Project, lib: &MacroLibrary, b: &MacroBox) -> bool {
@@ -448,16 +464,22 @@ pub fn other_in_standard(prj: &Project, m: &Macro) -> Option<String> {
 
 /// Gives the box `id` of page `page_i` other values: `set` on top of those it has, `None` for one that is not given
 /// any more. Its items change in place, as [`change::apply`] says, by the macro it was placed from. Refused for a box whose
-/// macro the project does not keep, for one to update first ([`update_first`]) and for one of a generated page.
+/// macro the project does not have, for one to update first ([`update_before`]) and for one of a generated page.
 pub fn set_values(prj: &mut Project, page_i: usize, id: u64, set: &BTreeMap<String, Option<String>>) -> Result<Changed, String> {
+    set_values_from(prj, &MacroLibrary::default(), page_i, id, set)
+}
+
+/// [`set_values`] with the macro library at hand, which has the macros the project does not keep ([`to_change`]).
+pub fn set_values_from(prj: &mut Project, lib: &MacroLibrary, page_i: usize, id: u64, set: &BTreeMap<String, Option<String>>) -> Result<Changed, String> {
     let b = prj.pages[page_i].macro_boxes.iter().find(|b| b.id == id).cloned().ok_or_else(|| tr("Unknown macro box").to_string())?;
     if b.made_by.is_some() {
         return Err(tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page_i].name));
     }
-    let m = changeable(prj, &b).cloned().ok_or_else(|| tr_fmt!("The macro {} has no parameters", b.name))?;
-    if let Some(why) = update_first(prj, &b) {
+    let m = to_change(prj, lib, &b).cloned().ok_or_else(|| tr_fmt!("The project does not have the macro {}: its macro library is needed to change the values", b.name))?;
+    if let Some(why) = update_before(prj, &b, &m) {
         return Err(why);
     }
+    let whole = m.clone();
     // The macro has no drawing the box shows: only a variant given now says which one to draw.
     let listed = m.parameter_list().iter().any(|p| p.name == crate::macro_class::VARIANT);
     // One chosen by its value is there; a macro that asks for it refuses the value itself.
@@ -477,7 +499,8 @@ pub fn set_values(prj: &mut Project, page_i: usize, id: u64, set: &BTreeMap<Stri
     }
     // Without a value of its own the drawing stays the one that was asked for when it was placed.
     let asked = set.get(crate::macro_class::VARIANT);
-    let had = placed_from(prj, &prj.component_classes, &b);
+    // Without a macro kept it is that of the library, which is the same ([`update_before`]).
+    let had = placed_from(prj, &prj.component_classes, &b).or_else(|| of_box(&m, &b.variant, &b).filter(|m| source(m) == b.source));
     let wanted = if m.is_class() && (listed || !lost) {
         if asked.is_some() { "" } else { &b.variant }
     } else if listed || lost {
@@ -493,7 +516,11 @@ pub fn set_values(prj: &mut Project, page_i: usize, id: u64, set: &BTreeMap<Stri
     };
     let m = m.with_variant(wanted).ok_or_else(|| tr_fmt!("Macro {} has no variant {}", m.name, wanted))?;
     let m = of_box(&m, "", &b).ok_or_else(|| tr_fmt!("Unknown representation type: {}", b.representation))?;
-    change::apply(prj, (page_i, &BTreeSet::new()), &b, had.as_ref(), &m, &values)
+    let done = change::apply(prj, (page_i, &BTreeSet::new()), &b, had.as_ref(), &m, &values)?;
+    if changeable(prj, &b).is_none() {
+        crate::macros::keep(prj, &whole);
+    }
+    Ok(done)
 }
 
 /// Gives the box `id` of page `page_i` the macro `m` with `values` in place, as [`set_values`] does, whatever macro it
@@ -628,6 +655,45 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
         x.children = children;
     }
     Ok(!other)
+}
+
+/// Takes the items `add` of page `page_i` into the box `id`, out of any other box they are in, and the items `release` out of
+/// it; nothing moves on the page. Gives how many changed. Refused for the box of a generated page, for an item the page does not
+/// have and when nothing would be left in the box or in one the items come from.
+pub fn set_items(prj: &mut Project, page_i: usize, id: u64, add: &BTreeSet<u64>, release: &BTreeSet<u64>) -> Result<usize, String> {
+    let page = &prj.pages[page_i];
+    let b = page.macro_boxes.iter().find(|b| b.id == id).ok_or_else(|| tr("Unknown macro box").to_string())?;
+    if b.made_by.is_some() {
+        return Err(tr_fmt!("Page {} is generated and cannot be edited", page.name));
+    }
+    let there: BTreeSet<u64> = ops::all_ids(page).into_iter().collect();
+    if let Some(gone) = add.iter().chain(release).find(|i| !there.contains(i)) {
+        return Err(tr_fmt!("No item with id {} on page {}", gone, page.name));
+    }
+    let of_generated = |i: &u64| page.macro_boxes.iter().any(|x| x.made_by.is_some() && x.items.contains(i));
+    if add.iter().any(of_generated) {
+        return Err(tr_fmt!("Page {} is generated and cannot be edited", page.name));
+    }
+    let mut boxes = page.macro_boxes.clone();
+    let mut changed = 0;
+    for x in &mut boxes {
+        let mut items = x.items.clone();
+        items.retain(|i| if x.id == id { !release.contains(i) } else { !add.contains(i) });
+        if x.id == id {
+            let more: Vec<u64> = add.iter().filter(|i| !items.contains(i) && !release.contains(i)).copied().collect();
+            changed = x.items.len() - items.len() + more.len();
+            items.extend(more);
+        }
+        let had = x.items.iter().any(|i| there.contains(i));
+        if had && !items.iter().any(|i| there.contains(i)) {
+            return Err(tr_fmt!("Nothing would be left in the macro box of {}: remove the box instead", x.name));
+        }
+        x.items = items;
+    }
+    if boxes != prj.pages[page_i].macro_boxes {
+        prj.pages[page_i].macro_boxes = boxes;
+    }
+    Ok(changed)
 }
 
 /// Removes a box; its items stay on the page. That of a generated page stays too.

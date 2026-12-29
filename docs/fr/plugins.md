@@ -22,7 +22,7 @@ avant l'import, la ligne de commande les prend comme `--options`. Un importateur
 aussi dire ce qu'il faut savoir d'un fichier avant de l'importer (`Registry::notes`) :
 l'éditeur affiche ces phrases au-dessus des paramètres, la ligne de commande avec
 `import_project --inspect`. Le plugin intégré `project_imports` lit les projets
-d'Elektroplanung (`.epr`), les exports de projet d'EPLAN (`.epj`) et les dessins Visio (`.vsdx`,
+d'Elektroplanung (`.epr`), les exports (`.epj`) et sauvegardes (`.zw1`) de projets d'EPLAN et les dessins Visio (`.vsdx`,
 `.vdx`) ; pour `.epr`, il nomme
 aussi les feuilles qui ne tiennent pas sur leur page.
 
@@ -1494,14 +1494,21 @@ espaces réservés et dans les entrées de ses symboles ; ses liaisons n'atteign
 propres dessins.
 
 `set_macro_values` (`macro_box` : l'identifiant donné par `insert_macro` ou `list_macro_boxes`,
-`values` : `{"outlets": 3, "usb": null}`) modifie sur place les valeurs d'une macro placée avec
-des paramètres, en une étape ; null retire une valeur, celles qui ne sont pas nommées restent.
+`values` : `{"outlets": 3, "usb": null}`) modifie sur place les valeurs d'une macro placée,
+en une étape ; null retire une valeur, celles qui ne sont pas nommées restent. `preset` nomme un jeu de valeurs de la macro,
+sur lequel `values` priment ; l'un des deux est nécessaire. `macro` (la macro ou une bibliothèque, JSON) est nécessaire pour
+une macro sans paramètres, que le projet ne garde pas.
 Elle renvoie les identifiants `added` et `removed`, `removed_devices`, `overwritten` (valeurs
 saisies à la main que la macro a remplacées, avec `id` ou `device`, `property` et l'ancienne
 `value`) et `left` (fils et graphiques modifiés à la main qui restent tels quels ;
 bornes, broches de connecteur et points d'API qui gardent leur numéro ou adresse là où la macro
 en a maintenant un autre).
 `set_symbol_inputs` refuse une entrée donnée par une macro.
+
+`set_macro_box_items` (`macro_box`, `add`, `release` : identifiants d'éléments de sa page) prend des éléments dans une boîte de
+macro, en les retirant d'une autre où ils se trouvent, ou les en libère, et renvoie les `ids` qu'elle a alors et combien ont changé
+(`changed`). `remove_macro_boxes` (`macro_box`, `name` ou `all`) supprime des boîtes et laisse leurs éléments ; elle renvoie les
+identifiants `removed` et combien restent sur des pages validées (`locked`).
 
 `define_macro` prend aussi `components`, les macros qu'une macro contient, dans un tableau
 `items` avec `key`, `macro`, `count`, `enable`, `values` et `structure` ; `macro` doit alors

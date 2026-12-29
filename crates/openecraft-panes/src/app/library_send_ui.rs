@@ -6,7 +6,7 @@
 //! choices ([`SendDialog`]) are kept apart from the drawing.
 
 use super::library_items_ui::time_text;
-use super::library_sync_ui::{diff_body, folder_of, writes, SyncDialog};
+use super::library_sync_ui::{diff_body, folder_of, writes, Source, SyncDialog};
 use crate::session::Session;
 use openecraft_core::engine::Origin;
 use openecraft_core::fsys::Fs;
@@ -36,12 +36,19 @@ impl SendDialog {
     /// The plan of a send of the session's project to the folder the sync `dialog` compares with; none for the folder of
     /// the project itself.
     pub fn read(dialog: &SyncDialog, session: &mut Session) -> Result<SendDialog, String> {
+        let own = folder_of(session);
+        SendDialog::of(Source::read_target(dialog.fs().clone(), own.as_deref(), &dialog.source, dialog.standard(), &|| false)?, session)
+    }
+
+    /// [`SendDialog::read`] with the target read already ([`Source::read_target`]).
+    pub fn of(target: Source, session: &mut Session) -> Result<SendDialog, String> {
         session.fold_settled();
         let folder = folder_of(session);
-        let (target, project, master) = library_send::sides(&**dialog.fs(), &session.prj, folder.as_deref(), &dialog.source, dialog.standard())?;
+        let (fs, target, master) = target.into_parts();
+        let project = library_sync::our_side(&*fs, &session.prj, folder.as_deref(), master.standard())?;
         let plan = library_send::plan(&project, &master);
         let chosen = plan.rows.iter().filter(|r| r.by_default()).map(SendRow::name).collect();
-        Ok(SendDialog { fs: dialog.fs().clone(), target, plan, project, master, chosen, made: writes(session), shown: None })
+        Ok(SendDialog { fs, target, plan, project, master, chosen, made: writes(session), shown: None })
     }
 
     pub fn is_chosen(&self, row: &SendRow) -> bool {

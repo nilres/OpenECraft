@@ -51,6 +51,7 @@ Connection designations	Verbindungsbezeichnungen	Désignations des liaisons	Desi
 Copy report	Bericht kopieren	Copier le rapport	Copiar el informe
 Copy screenshot	Bildschirmfoto kopieren	Copier la capture d'écran	Copiar la captura de pantalla
 Could not save the screenshot: {}	Das Bildschirmfoto konnte nicht gespeichert werden: {}	Impossible d'enregistrer la capture d'écran : {}	No se pudo guardar la captura de pantalla: {}
+Create from the 3D model	Aus dem 3D-Modell erzeugen	Créer à partir du modèle 3D	Crear a partir del modelo 3D
 Cut-out	Ausschnitt	Découpe	Recorte
 Datasheet (URL)	Datenblatt (URL)	Fiche technique (URL)	Hoja de datos (URL)
 Deleted catalog {}	Katalog {} gelöscht	Catalogue {} supprimé	Catálogo {} eliminado
@@ -65,6 +66,7 @@ Door cutouts	Türausschnitte	Découpes de porte	Recortes de puerta
 Downloaded {} ({} bytes)	{} heruntergeladen ({} Bytes)	{} téléchargé ({} octets)	{} descargado ({} bytes)
 Downloading parts…	Artikel werden heruntergeladen …	Téléchargement des articles…	Descargando artículos…
 Drag it onto a schematic page to place it, an enclosure also into Enclosures and rooms	Auf eine Schaltplanseite ziehen, um ihn zu platzieren, ein Gehäuse auch in Gehäuse und Räume	Faites-le glisser sur une page de schéma pour le placer, une enveloppe aussi dans Enveloppes et salles	Arrástrelo a una página de esquema para colocarlo, una envolvente también a Envolventes y salas
+Draws the edges of the 3D model that are visible from the front	Zeichnet die von vorn sichtbaren Kanten des 3D-Modells	Dessine les arêtes du modèle 3D visibles de face	Dibuja las aristas del modelo 3D visibles desde el frente
 EPLAN numbers	EPLAN-Nummern	Numéros EPLAN	Números EPLAN
 EPLAN product groups	EPLAN-Produktgruppen	Groupes de produits EPLAN	Grupos de productos EPLAN
 Expected result (optional)	Erwartetes Ergebnis (optional)	Résultat attendu (facultatif)	Resultado esperado (opcional)
@@ -206,6 +208,8 @@ Symbols already placed stay as they are; another import of the part does not bri
 Take {} values from the technical data	{} Werte aus den technischen Daten übernehmen	Reprendre {} valeurs des données techniques	Tomar {} valores de los datos técnicos
 Technical details	Technische Angaben	Détails techniques	Detalles técnicos
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	Die 2D-Frontansicht wird in der Schaltschrank-Frontansicht und auf Montageplan-Seiten verwendet, das 3D-Modell in der 3D-Schaltschrankansicht. Beide werden an die Montagedaten (Breite × Höhe × Tiefe) angepasst.	La vue de face 2D est utilisée dans la vue de face de l'armoire et sur les pages d'implantation, le modèle 3D dans la vue 3D de l'armoire. Les deux sont adaptés aux données de montage (largeur × hauteur × profondeur).	La vista frontal 2D se usa en la vista frontal del armario y en las páginas de distribución de montaje, el modelo 3D en la vista 3D del armario. Ambos se ajustan a los datos de montaje (ancho × alto × profundidad).
+The 3D model has no surface that is visible from the front.	Das 3D-Modell hat keine von vorn sichtbare Fläche.	Le modèle 3D n'a aucune surface visible de face.	El modelo 3D no tiene ninguna superficie visible desde el frente.
+The 3D model has too many edges for a drawing.	Das 3D-Modell hat zu viele Kanten für eine Zeichnung.	Le modèle 3D a trop d'arêtes pour un dessin.	El modelo 3D tiene demasiadas aristas para un dibujo.
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	Die Adresse des Servers und Ihre Einstellungen liegen in Ihrem Benutzerordner auf diesem Computer; das Zugriffstoken und Ihr Passwort werden nicht gespeichert.	L'adresse du serveur et vos paramètres sont conservés dans votre dossier utilisateur sur cet ordinateur ; le jeton d'accès et votre mot de passe ne sont pas enregistrés.	La dirección del servidor y sus ajustes se guardan en su carpeta de usuario en este equipo; el token de acceso y su contraseña no se guardan.
 The archived copy needs a web address (http, https)	Die archivierte Kopie braucht eine Webadresse (http, https)	La copie archivée doit être une adresse web (http, https)	La copia archivada necesita una dirección web (http, https)
 The base part is not in this parts list	Der Basisartikel ist nicht in dieser Artikelliste	L'article de base n'est pas dans cette liste d'articles	El artículo base no está en esta lista de artículos
@@ -291,6 +295,7 @@ to the front	nach vorn	vers l'avant	hacia delante
 up	nach oben	vers le haut	hacia arriba
 up to {} mm²	bis {} mm²	jusqu'à {} mm²	hasta {} mm²
 {} (changed {})	{} (geändert {})	{} (modifié le {})	{} (modificado {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} kann sein Fenster nicht zeichnen: {}\n\nDas Programm braucht OpenGL 2.0 oder neuer. Installieren oder aktualisieren Sie den Treiber der Grafikkarte. Schalten Sie in einer virtuellen Maschine die 3D-Beschleunigung ein oder verwenden Sie ein Software-OpenGL wie Mesa.	{} ne peut pas dessiner sa fenêtre : {}\n\nLe programme nécessite OpenGL 2.0 ou plus récent. Installez ou mettez à jour le pilote de la carte graphique. Dans une machine virtuelle, activez l'accélération 3D ou utilisez un OpenGL logiciel tel que Mesa.	{} no puede dibujar su ventana: {}\n\nEl programa necesita OpenGL 2.0 o posterior. Instale o actualice el controlador de la tarjeta gráfica. En una máquina virtual, active la aceleración 3D o utilice un OpenGL por software como Mesa.
 {} catalogs	{} Kataloge	{} catalogues	{} catálogos
 {} changes of part {}	{} Änderungen von Artikel {}	{} modifications de l'article {}	{} cambios del artículo {}
 {} connection points	{} Anschlüsse	{} points de connexion	{} puntos de conexión

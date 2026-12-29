@@ -82,7 +82,7 @@ pub(super) fn interruption_points(prj: &Project) -> Vec<Issue> {
         }
     }
     // The points of a bundle are meant to be on one page as well.
-    for points in named.values().filter(|p| p.len() > 1 && p[0].1.bundle().is_none() && p.iter().all(|(pi, _)| *pi == p[0].0)) {
+    for points in named.values().filter(|p| p.len() > 1 && p[0].1.bundle().is_none() && !p.iter().any(|(_, s)| openecraft_core::references::external::of(prj, s).is_some()) && p.iter().all(|(pi, _)| *pi == p[0].0)) {
         let (pi, first) = points[0];
         v.push(openecraft_core::issue!(Severity::Info, Some((pi, first.id)), "The interruption points '{}' are all on page {}", first.label, prj.pages[pi].name).about(points[1..].iter().map(|(_, s)| s.id)).discriminated(""));
     }

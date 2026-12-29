@@ -940,3 +940,36 @@ fn a_current_box_whose_macro_the_project_replaced_is_offered_the_update() {
     macro_boxes::set_values(&mut prj, 0, id, &set(&[("outlets", "3")])).unwrap();
     assert_eq!(part(&prj, &prj.pages[0].symbols[0].tag), "SO-3U");
 }
+
+#[test]
+fn a_macro_the_project_does_not_keep_changes_by_that_of_the_library() {
+    let mut m = outlet();
+    (m.parameters, m.combinations, m.bindings, m.variants, m.children) = Default::default();
+    let (mut prj, id) = placed(&m, &[("ROOM", "Hall")]);
+    let (symbol, before) = (prj.pages[0].symbols[0].clone(), prj.clone());
+    let mut lib = MacroLibrary { macros: vec![m] };
+    let bath = set(&[("ROOM", "Bath")]);
+    assert!(macro_boxes::set_values(&mut prj, 0, id, &bath).unwrap_err().contains(&lib.macros[0].name));
+    assert!(macro_boxes::set_values_from(&mut prj, &lib, 0, id, &set(&[("NONE", "x")])).is_err() && prj == before);
+    macro_boxes::set_values_from(&mut prj, &lib, 0, id, &bath).unwrap();
+    assert_eq!((&prj.pages[0].symbols[0], prj.pages[0].texts[0].text.as_str(), &prj.pages[0].macro_boxes[0].values), (&symbol, "Bath", &values(&[("ROOM", "Bath")])));
+    assert!(prj.component_classes.is_empty());
+    // A macro changed since is drawn only by an update of the box.
+    lib.macros[0].clip.texts[0].text = "Room {ROOM}".into();
+    let before = prj.clone();
+    let b = prj.pages[0].macro_boxes[0].clone();
+    assert!(macro_boxes::update_before(&prj, &b, &lib.macros[0]).is_some());
+    assert!(macro_boxes::set_values_from(&mut prj, &lib, 0, id, &set(&[("ROOM", "Hall")])).is_err() && prj == before);
+}
+
+#[test]
+fn another_drawing_of_a_macro_of_the_library_keeps_the_device() {
+    let mut m: Macro = from_value(json!({"name": "Motor"})).unwrap();
+    m.clip = Clip { symbols: vec![drawn_at(1, "lamp", "-P1", "", p(10.0, 10.0))], ..Default::default() };
+    m.set_variant("SD", String::new(), Clip { symbols: vec![drawn_at(1, "coil", "-K1", "", p(10.0, 10.0))], ..Default::default() }, String::new());
+    let (mut prj, id) = placed(&m, &[]);
+    let lib = MacroLibrary { macros: vec![m] };
+    macro_boxes::set_values_from(&mut prj, &lib, 0, id, &set(&[("variant", "SD")])).unwrap();
+    let pg = &prj.pages[0];
+    assert_eq!((pg.symbols.len(), pg.symbols[0].sym.as_str(), pg.macro_boxes[0].variant.as_str()), (1, "coil", "SD"));
+}

@@ -349,6 +349,7 @@ impl App {
         for project in self.projects.orphans(&self.shell.windows) {
             self.shell.windows.open(&mut self.dock, crate::dock::Pane::Project(project));
         }
+        self.library_reads.take_back();
         self.stay();
     }
 
@@ -1238,9 +1239,9 @@ impl App {
     /// Runs an export; exports with parameters beyond the page and the file name ask
     /// for them first.
     pub(super) fn run_exporter(&mut self, ctx: &egui::Context, e: &openecraft_api::Exporter, lang: Option<&str>) {
-        // A list of one PLC station is only a choice where there are several.
-        let stations = self.session.prj.plc.stations.len() > 1;
-        if e.params.iter().any(|p| p.name != "page" && p.name != "file" && (p.name != "station" || stations)) {
+        // A list of one PLC station or one enclosure is only a choice where there are several.
+        let (stations, enclosures) = (self.session.prj.plc.stations.len() > 1, self.session.prj.layout.enclosures.len() > 1);
+        if e.params.iter().any(|p| p.name != "page" && p.name != "file" && (p.name != "station" || stations) && (p.name != "enclosures" || enclosures)) {
             let page = self.session.prj.pages[self.session.page].name.clone();
             let harness = self.harness_ui.sel.clone().or_else(|| self.session.prj.harnesses.first().map(|h| h.tag.clone())).unwrap_or_default();
             let texts = e
@@ -1284,6 +1285,12 @@ impl App {
                         let before = t.clone();
                         section_combo(ui, &self.session.prj, t);
                         section_chosen |= *t != before && !t.is_empty();
+                        ui.end_row();
+                        continue;
+                    }
+                    if p.name == "enclosures" {
+                        ui.label(tr("Enclosures")).on_hover_text(text(&p.help));
+                        enclosures_combo(ui, &self.session.prj, t);
                         ui.end_row();
                         continue;
                     }
@@ -1799,6 +1806,27 @@ impl App {
         self.take_loaded(ctx, loaded);
     }
 
+    /// The comments of the PDF file `loaded` in the review of the project.
+    fn import_pdf_comments(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        let (user, date) = (self.user_name(), self.today());
+        match step(&mut self.session, "import_pdf_comments", |prj| {
+            openecraft_pdf::pdf_comments::import(prj, &loaded.bytes, &user, &openecraft_core::settings::default_names(), &date)
+        }) {
+            Ok(r) => {
+                self.editor.review_layer = true;
+                let mut msg = tr_fmt!("{} comments, {} replies and {} markups imported", r.comments, r.replies, r.markups);
+                if r.skipped > 0 {
+                    msg = format!("{msg}\n{}", tr_fmt!("{} comments were imported before", r.skipped));
+                }
+                if r.outside > 0 {
+                    msg = format!("{msg}\n{}", tr_fmt!("{} comments are on pages the project does not have", r.outside));
+                }
+                self.notify(ctx, msg);
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
     fn take_loaded(&mut self, ctx: &egui::Context, loaded: Loaded) {
         match loaded.purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => {
@@ -1903,26 +1931,12 @@ impl App {
                 Ok((added, updated)) => self.notify(ctx, tr_fmt!("{} change requests added, {} updated", added, updated)),
                 Err(e) => self.notify_error(ctx, e),
             },
-            Purpose::PdfComments => {
-                let (user, date) = (self.user_name(), self.today());
-                match step(&mut self.session, "import_pdf_comments", |prj| {
-                    openecraft_pdf::pdf_comments::import(prj, &loaded.bytes, &user, &openecraft_core::settings::default_names(), &date)
-                }) {
-                    Ok(r) => {
-                        self.editor.review_layer = true;
-                        let mut msg = tr_fmt!("{} comments, {} replies and {} markups imported", r.comments, r.replies, r.markups);
-                        if r.skipped > 0 {
-                            msg = format!("{msg}\n{}", tr_fmt!("{} comments were imported before", r.skipped));
-                        }
-                        if r.outside > 0 {
-                            msg = format!("{msg}\n{}", tr_fmt!("{} comments are on pages the project does not have", r.outside));
-                        }
-                        self.notify(ctx, msg);
-                    }
-                    Err(e) => self.notify_error(ctx, e),
-                }
-            }
+            Purpose::PdfComments => self.import_pdf_comments(ctx, &loaded),
             Purpose::Preplanning => self.import_preplanning(ctx, &loaded.bytes),
+            Purpose::MonitoredParts(replace) => match openecraft_panes::app::monitored_ui::import(&mut self.session, &loaded.bytes, replace) {
+                Ok(read) => self.notify_ok(ctx, tr_fmt!("{} entries read into the list of monitored parts", read)),
+                Err(e) => self.notify_error(ctx, e),
+            },
             Purpose::SettingsScheme => {
                 let left_out = openecraft_core::settings_scheme::left_out(&self.session.prj, &loaded.text());
                 match step(&mut self.session, "import_settings", |prj| openecraft_core::settings_scheme::apply(prj, &loaded.text())) {

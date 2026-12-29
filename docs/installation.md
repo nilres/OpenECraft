@@ -27,6 +27,14 @@ sudo apt install libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev
 
 A project file given on the command line is opened at start (`openecraft plant.oec`).
 
+## Graphics driver and virtual machines
+
+The editor and the parts manager draw with OpenGL 2.0 or newer. Without it a message
+names the error and the program ends: install or update the driver of the graphics card.
+In a virtual machine, switch on its 3D acceleration, or use a software OpenGL such as
+[Mesa](https://www.mesa3d.org/): on Windows its `opengl32.dll` and `libgallium_wgl.dll`
+beside `openecraft.exe`.
+
 ## Windows installer
 
 `OpenECraft-<version>-setup.exe` installs the editor with a Start menu entry, without

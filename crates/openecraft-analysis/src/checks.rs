@@ -4,6 +4,7 @@
 //! list, [`run_builtin`] the issues of all of them.
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_core::ext::cancel::cancelled;
 use openecraft_core::ext::Check;
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
@@ -16,6 +17,7 @@ use openecraft_core::report_queries::{Area, Reader};
 use openecraft_core::issue::{json, Fix, Issue, IssueText, Severity, Value};
 use openecraft_core::harness::Wired;
 use openecraft_core::symbols::Func;
+use openecraft_core::references::external;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 mod classes;
@@ -295,7 +297,11 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
     }
     let mut v = Vec::new();
     for name in idx.interruptions.keys() {
-        let all = idx.interruption_points(prj, name);
+        let mut all = idx.interruption_points(prj, name);
+        all.retain(|l| external::at(prj, l).is_none());
+        if all.is_empty() {
+            continue;
+        }
         let (first, last) = (all[0].page, all[all.len() - 1].page);
         // A name with a star of its own does not run from page to page.
         if first == last || !openecraft_core::references::star_sources(prj, &all).is_empty() {
@@ -392,15 +398,21 @@ fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str,
 /// graphics of another symbol, in the title block or outside the drawing area, or smaller than
 /// the project asks for ([`openecraft_core::render::readability`]). Warnings, one per item and
 /// the item it runs into; an error for a text below the least height.
+///
+/// The longest of the built-in checks in a large project (it draws every page): it ends at the next page once its run is
+/// cancelled.
 fn check_readability(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist) -> Vec<Issue> {
     let limits = readability_limits(prj);
     // The contact image of a coil reads the functions of its device.
     let _kept = openecraft_core::properties::keep_device_symbols(prj);
     // A potential runs over every page: its number is found once, not on each of them.
     let numbers = openecraft_core::wirenum::wire_numbers_by_page(prj, open);
+    if cancelled() {
+        return Vec::new();
+    }
     let drawn = openecraft_core::wirenum::numbers_drawn_by_page(prj, open);
     let cored = openecraft_core::netlist::CoredPages::new(prj, nets, open);
-    drawn.into_iter().enumerate().flat_map(|(page_i, drawn)| readability_on(prj, idx, nets, open, &cored, page_i, limits, Some((&numbers[page_i], drawn.into())))).collect()
+    drawn.into_iter().enumerate().take_while(|_| !cancelled()).flat_map(|(page_i, drawn)| readability_on(prj, idx, nets, open, &cored, page_i, limits, Some((&numbers[page_i], drawn.into())))).collect()
 }
 
 /// The height of the capitals below which a text is warned of and the least one, and the
@@ -735,7 +747,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
     for tag in idx.sorted_tags() {
         let dev = &idx.devices[tag];
         let t = |l: &openecraft_core::index::Loc| Some((l.page, l.sym_id));
-        if dev.mains.is_empty() && !dev.auxs.is_empty() {
+        if dev.mains.is_empty() && !dev.auxs.is_empty() && !dev.auxs.iter().any(|l| external::at(prj, l).is_some()) {
             v.push(openecraft_core::issue!(Severity::Error, t(&dev.auxs[0]), "{}: auxiliary function(s) without main function", tag).discriminated(""));
         }
         let mains = mains_of_main_parts(prj, tag, &dev.mains);
@@ -815,11 +827,12 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
     }
     for (name, locs) in idx.interruptions.iter() {
         let label = &prj.pages[locs[0].page].symbols.iter().find(|s| s.id == locs[0].sym_id).unwrap().label;
-        if locs.len() == 1 {
+        // The counterpart of a point of a subproject can be in its main project.
+        if locs.len() == 1 && external::at(prj, &locs[0]).is_none() {
             v.push(openecraft_core::issue!(Severity::Warning, Some((locs[0].page, locs[0].sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
         } else if prj.xref.interruptions == InterruptionMode::Pairs {
             // In pairs the last point of an odd number has no partner.
-            if let Some(l) = locs.iter().find(|l| idx.interruption_targets(prj, name, l.sym_id).is_empty()) {
+            if let Some(l) = locs.iter().find(|l| idx.interruption_targets(prj, name, l.sym_id).is_empty() && external::at(prj, l).is_none()) {
                 v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
             }
         } else if prj.xref.interruptions == InterruptionMode::Chain {

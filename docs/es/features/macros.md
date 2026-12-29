@@ -56,6 +56,13 @@ con identificadores propios y un paso de deshacer propio. Tab (*Ajustes › Ataj
 siguiente, cuyo nombre aparece en la indicación; las variantes que no aceptan los valores dados se saltan. Esc o un clic
 derecho termina y selecciona la macro colocada en último lugar.
 
+**Objetos de una caja de macro**: con algo seleccionado en la página abierta, *Incluir la selección* en la lista **Cajas de macro (n)**
+lo incluye en una caja, y *Sacar la selección* lo libera; nada se mueve en la página. Un objeto está como máximo en una caja, y una
+caja nunca queda vacía. Lo que contiene una caja es lo que selecciona *Mostrar*, lo que toma al guardarla en la biblioteca y lo que
+sustituye una actualización. El campo sobre la lista la filtra por macro, página o estado. Comandos: `set_macro_box_items`
+(`macro_box`, `add`, `release`) y `remove_macro_boxes` (`macro_box`, `name` o `all`), que elimina cajas y deja sus elementos, para un
+proyecto que se vaya a entregar sin ellas.
+
 **Equipos que el proyecto ya tiene**: con *Identificadores nuevos* los equipos de una macro reciben los siguientes
 identificadores libres; con *Conservar los identificadores* sus funciones se unen al equipo del mismo identificador, una
 función principal más como función auxiliar, y el equipo conserva sus artículos y datos. Los cables reciben en ambos casos
@@ -202,6 +209,13 @@ igual cuando la macro cambia; una caja cuyos valores la macro ya no acepta, o cu
 impiden, queda como está y se nombra. Una entrada que la macro da a un símbolo se cambia en la
 macro, no en el símbolo. La comprobación *Valores de macros colocadas* (`macro_values`) lista las
 macros cuyos valores ya no encajan y aquellas cuyos símbolos se borraron.
+
+Esto vale también para las macros que solo tienen marcadores de posición. El proyecto no conserva una macro así, por lo que sus
+valores se cambian con la macro de la biblioteca de macros (`macro` del comando), mientras sea aquella con la que se colocó la
+caja; una *cambiada en la biblioteca* se actualiza primero. También se puede elegir un **conjunto de valores** (`preset`): ocupa
+el lugar de los parámetros indicados, y un marcador de posición que no nombra se conserva. Solo se ofrecen los conjuntos de
+valores que encajan con la variante y las combinaciones, aquí y en *Insertar con*; el puntero sobre *no encajan* nombra los
+demás con el motivo.
 
 *Propiedades* muestra estos valores como campos cuando está seleccionado algo de una macro
 colocada, o nada en una página hecha con una macro. Solo se ofrecen los valores que tienen una

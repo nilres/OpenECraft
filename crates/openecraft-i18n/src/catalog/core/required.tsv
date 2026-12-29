@@ -688,6 +688,7 @@ Column of the PLC point	Spalte des SPS-Punkts	Colonne du point API	Columna del p
 Column of the device	Spalte des Betriebsmittels	Colonne de l'appareil	Columna del dispositivo
 Column of the main function	Spalte der Hauptfunktion	Colonne de la fonction principale	Columna de la función principal
 Column {} cannot be changed	Spalte {} kann nicht geändert werden	La colonne {} ne peut pas être modifiée	La columna {} no se puede cambiar
+Column {} is missing	Spalte {} fehlt	La colonne {} manque	Falta la columna {}
 Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)	Spalten in ihrer Reihenfolge, durch ; getrennt, nach Name oder Eigenschaftsschlüssel, jede mit eigener Überschrift nach = (Standard: alle Spalten)	Colonnes dans leur ordre, séparées par ;, par nom ou clé de propriété, chacune avec son propre titre après = (par défaut : toutes les colonnes)	Columnas en su orden, separadas por ;, por nombre o clave de propiedad, cada una con su propio encabezado después de = (predeterminado: todas las columnas)
 Columns that only inform, separated by ;: a change of them in the file is not applied	Spalten nur zur Information, durch ; getrennt: eine Änderung in der Datei wird nicht übernommen	Colonnes purement informatives, séparées par ; : leur modification dans le fichier n'est pas appliquée	Columnas solo informativas, separadas por ;: un cambio en el archivo no se aplica
 Comment {}	Kommentar {}	Commentaire {}	Comentario {}
@@ -812,6 +813,7 @@ Cores used	Adern belegt	Âmes utilisées	Núcleos usados
 Cores × cross-section	Adern × Querschnitt	Âmes × section	Núcleos × sección
 Cores, cross-section and length	Adern, Querschnitt und Länge	Conducteurs, section et longueur	Conductores, sección y longitud
 Corner on page {} does not fit its wires: it needs one wire in each of its two directions and no connection point there	Ecke auf Seite {} passt nicht zu ihren Verbindungslinien: sie braucht je eine Linie in ihren beiden Richtungen und keinen Anschlusspunkt dort	Le coin en page {} ne correspond pas à ses fils : il lui faut un fil dans chacune de ses deux directions et aucun point de connexion à cet endroit	La esquina en la página {} no se ajusta a sus cables: necesita un cable en cada una de sus dos direcciones y ningún punto de conexión allí
+Corner radius (mm)	Eckenradius (mm)	Rayon d'angle (mm)	Radio de esquina (mm)
 Correction required	Korrektur nötig	Correction nécessaire	Requiere corrección
 Corridor	Korridor	Couloir	Pasillo
 Corrugated tube	Wellrohr	Gaine annelée	Tubo corrugado
@@ -866,6 +868,7 @@ Customs tariff number	Zolltarifnummer	Numéro de tarif douanier	Número de aranc
 Cut length (m)	Schnittlänge (m)	Longueur de coupe (m)	Longitud de corte (m)
 Cut length (mm)	Ablänglänge (mm)	Longueur de coupe (mm)	Longitud de corte (mm)
 Cut length {} mm	Ablänglänge {} mm	Longueur de coupe {} mm	Longitud de corte {} mm
+Cutout legend	Ausschnittlegende	Légende des découpes	Leyenda de recortes
 Cylinder	Zylinder	Vérin	Cilindro
 Cylinder, double-acting	Zylinder, doppeltwirkend	Vérin double effet	Cilindro de doble efecto
 Cylinder, single-acting	Zylinder, einfachwirkend	Vérin simple effet	Cilindro de simple efecto
@@ -1059,6 +1062,7 @@ ECLASS class	ECLASS-Klasse	Classe ECLASS	Clase ECLASS
 EMC	EMV	CEM	CEM
 EMC cable gland	EMV-Kabelverschraubung	Presse-étoupe CEM	Prensaestopas CEM
 EMC environment	EMV-Umgebung	Environnement CEM	Entorno CEM
+EPLAN project backup (.zw1)	EPLAN-Projektsicherung (.zw1)	Sauvegarde de projet EPLAN (.zw1)	Copia de seguridad de proyecto EPLAN (.zw1)
 EPLAN project export (.epj)	EPLAN-Projektexport (.epj)	Export de projet EPLAN (.epj)	Exportación de proyecto EPLAN (.epj)
 ERP	ERP	ERP	ERP
 ERP and PDM numbers of several parts	ERP- und PDM-Nummern mehrerer Artikel	Numéros ERP et PDM de plusieurs articles	Números ERP y PDM de varios artículos
@@ -1115,6 +1119,7 @@ Enclosure light	Schaltschrankleuchte	Éclairage d'armoire	Luz de armario
 Enclosure not found - choose another one in the page properties	Gehäuse nicht gefunden – wählen Sie in den Seiteneigenschaften ein anderes	Enveloppe introuvable - choisissez-en une autre dans les propriétés de la page	Envolvente no encontrada - elige otra en las propiedades de la página
 Enclosure whose single wires are listed, e.g. +CAB1 (default: all)	Gehäuse, dessen Einzeladern aufgeführt werden, z. B. +CAB1 (Vorgabe: alle)	Armoire dont les fils simples sont listés, p. ex. +CAB1 (par défaut : toutes)	Armario cuyos hilos sueltos se enumeran, p. ej. +CAB1 (por defecto: todos)
 Enclosures and panel items bound to the device of their tag	Gehäuse und Aufbauelemente an das Betriebsmittel ihres Kennzeichens gebunden	Enveloppes et éléments d'implantation liés à l'appareil de leur repère	Envolventes y elementos de montaje vinculados al aparato de su designación
+Enclosures to export, separated by commas, e.g. +CAB1, +CAB2 (default: all); they keep their places to each other	Zu exportierende Gehäuse, durch Kommas getrennt, z. B. +CAB1, +CAB2 (Standard: alle); sie behalten ihre Lage zueinander	Armoires à exporter, séparées par des virgules, p. ex. +CAB1, +CAB2 (par défaut : toutes) ; elles gardent leur position l'une par rapport à l'autre	Envolventes que se exportan, separadas por comas, p. ej. +CAB1, +CAB2 (por defecto: todas); conservan su posición entre sí
 Encoder	Geber	Codeur	Encoder
 Encrypted PDF files cannot be read	Verschlüsselte PDF-Dateien können nicht gelesen werden	Les fichiers PDF chiffrés ne peuvent pas être lus	No se pueden leer archivos PDF cifrados
 End bracket	Endhalter	Butée d'arrêt	Soporte final
@@ -1181,6 +1186,7 @@ Fan 1-phase	Lüfter 1-phasig	Ventilateur monophasé	Ventilador monofásico
 Fan 3-phase	Lüfter 3-phasig	Ventilateur triphasé	Ventilador trifásico
 Fan 3-phase, 6 terminals	Lüfter 3-phasig, 6 Anschlüsse	Ventilateur triphasé, 6 bornes	Ventilador trifásico, 6 bornes
 Fan\n5.5 kW	Lüfter\n5,5 kW	Ventilateur\n5,5 kW	Ventilador\n5,5 kW
+Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first	Schnelle Webanzeige: Ein Leseprogramm zeigt die Seiten eines PDF auf einem Webserver, ohne zuerst die ganze Datei zu laden	Affichage web rapide : un lecteur montre les pages d'un PDF sur un serveur web sans charger d'abord tout le fichier	Vista rápida en la web: un lector muestra las páginas de un PDF en un servidor web sin cargar antes todo el archivo
 Faulty part properties	Fehlerhafte Artikeleigenschaften	Propriétés d'article erronées	Propiedades de artículo erróneas
 Feed-through	Durchgang	Traversée	Paso
 Feeder 1	Abgang 1	Départ 1	Salida 1
@@ -1205,6 +1211,7 @@ Field segment {} refers to the missing node {}	Trassenabschnitt {} verweist auf 
 Fieldbus	Feldbus	Bus de terrain	Bus de campo
 Fifth last counter of the address	Fünftletzter Zähler der Adresse	Cinquième compteur de l'adresse à partir de la fin	Quinto contador de la dirección desde el final
 File name written into the file header	Dateiname, der in den Dateikopf geschrieben wird	Nom de fichier écrit dans l'en-tête du fichier	Nombre de archivo escrito en la cabecera del archivo
+File type of the 3D files: step (default), gltf, iges, ifc, jt, parasolid or solidcraft	Dateityp der 3D-Dateien: step (Standard), gltf, iges, ifc, jt, parasolid oder solidcraft	Type des fichiers 3D : step (par défaut), gltf, iges, ifc, jt, parasolid ou solidcraft	Tipo de los archivos 3D: step (por defecto), gltf, iges, ifc, jt, parasolid o solidcraft
 File type of the pictures: png (default), jpg, bmp, gif or tiff	Dateityp der Bilder: png (Standard), jpg, bmp, gif oder tiff	Type de fichier des images : png (par défaut), jpg, bmp, gif ou tiff	Tipo de archivo de las imágenes: png (por defecto), jpg, bmp, gif o tiff
 Files changed since the merge stopped, and taking it back would lose that: finish the merge with git, or take it back with git merge --abort	Seit dem Halt des Merge haben sich Dateien geändert, und das ginge beim Zurücknehmen verloren: Schließen Sie den Merge mit git ab, oder nehmen Sie ihn mit git merge --abort zurück	Des fichiers ont changé depuis l'arrêt de la fusion, et l'annuler les perdrait : terminez la fusion avec git, ou annulez-la avec git merge --abort	Hay archivos cambiados desde que se detuvo la fusión y se perderían al deshacerla: termine la fusión con git o deshágala con git merge --abort
 Files of a confirmed save were changed by another program before they took their place: its version is kept, the one of the save is not in the files: {}	Dateien einer bestätigten Speicherung wurden von einem anderen Programm geändert, bevor sie ihren Platz einnahmen: Dessen Fassung bleibt, die der Speicherung steht nicht in den Dateien: {}	Des fichiers d'un enregistrement confirmé ont été modifiés par un autre programme avant de prendre leur place : sa version est conservée, celle de l'enregistrement n'est pas dans les fichiers : {}	Otro programa cambió archivos de un guardado confirmado antes de que ocuparan su lugar: se conserva su versión, la del guardado no está en los archivos: {}
@@ -1443,6 +1450,7 @@ Heating element (installation)	Heizelement (Installation)	Élément chauffant (i
 Heating element three-phase	Heizelement dreiphasig	Élément chauffant triphasé	Elemento calefactor trifásico
 Heating water	Heizungswasser	Eau de chauffage	Agua de calefacción
 Heating, ventilation and air conditioning	Heizung, Lüftung und Klima	Chauffage, ventilation et climatisation	Calefacción, ventilación y aire acondicionado
+Height (mm)	Höhe (mm)	Hauteur (mm)	Altura (mm)
 Height of the room	Raumhöhe	Hauteur de la salle	Altura de la sala
 Hertz	Hertz	Hertz	Hercio
 Hexagon	Sechseck	Hexagone	Hexágono
@@ -1808,6 +1816,7 @@ Macro {} representation {} is defined twice (page {})	Makro {} Darstellungsart {
 Macro {} variant {} is defined twice (page {})	Makro {} Variante {} ist zweimal definiert (Seite {})	Macro {} variante {} définie deux fois (page {})	Macro {} variante {} definida dos veces (página {})
 Macro {}: an option switches some of its items off. Switch it on to change the macro	Makro {}: Eine Option schaltet einige seiner Elemente aus. Zum Ändern des Makros einschalten	Macro {} : une option désactive certains de ses éléments. L'activer pour modifier la macro	Macro {}: una opción desactiva algunos de sus elementos. Active la opción para cambiar la macro
 Macro {}: missing on the page: {}	Makro {}: fehlt auf der Seite: {}	Macro {} : absent de la page : {}	Macro {}: falta en la página: {}
+Macro {}: the macro changed since this box was placed. Update the box first	Makro {}: Das Makro wurde geändert, seit dieser Kasten platziert wurde. Aktualisieren Sie zuerst den Kasten	Macro {} : la macro a changé depuis que cette boîte a été placée. Mettez d'abord la boîte à jour	Macro {}: la macro ha cambiado desde que se colocó esta caja. Actualice primero la caja
 Macro {}: the project does not have it, so its values cannot be changed	Makro {}: Das Projekt hat es nicht, daher lassen sich seine Werte nicht ändern	Macro {} : le projet ne l'a pas, ses valeurs ne peuvent donc pas être modifiées	Macro {}: el proyecto no la tiene, por lo que sus valores no se pueden cambiar
 Macro {}: the project no longer has the macro this box was placed from. Update the box first	Makro {}: Das Projekt hat das Makro nicht mehr, aus dem dieser Kasten platziert wurde. Aktualisieren Sie zuerst den Kasten	Macro {} : le projet n'a plus la macro à partir de laquelle cette boîte a été placée. Mettez d'abord la boîte à jour	Macro {}: el proyecto ya no tiene la macro con la que se colocó esta caja. Actualice primero la caja
 Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	Makro {}: Das Projekt hat das Makro nicht mehr, aus dem dieser Kasten platziert wurde. Eine Aktualisierung des Kastens zeichnet stattdessen das der Norm {}	Macro {} : le projet n'a plus la macro à partir de laquelle cette boîte a été placée. La mise à jour de la boîte dessine à la place celle de la norme {}	Macro {}: el proyecto ya no tiene la macro con la que se colocó esta caja. Al actualizar la caja se dibuja en su lugar la de la norma {}
@@ -2083,6 +2092,7 @@ No holes or cutouts in this enclosure	Keine Bohrungen oder Ausschnitte in diesem
 No identifying letter for the device tag.	Kein Kennbuchstabe für das Betriebsmittelkennzeichen.	Pas de lettre d'identification pour le repère d'appareil.	Falta la letra identificativa de la designación del dispositivo.
 No internal separation	Keine innere Unterteilung	Pas de séparation interne	Sin separación interna
 No interruption point with id {}	Kein Unterbrechungspunkt mit der ID {}	Aucun point d'interruption avec l'id {}	No hay ningún punto de interrupción con id {}
+No item with id {} on page {}	Kein Element mit der Kennung {} auf Seite {}	Aucun élément avec l'identifiant {} sur la page {}	Ningún elemento con el identificador {} en la página {}
 No jumper {} on strip {}	Keine Brücke {} an Leiste {}	Pas de pont {} sur le bornier {}	No hay puente {} en la regleta {}
 No known column in the header row	Keine bekannte Spalte in der Kopfzeile	Aucune colonne connue dans la ligne d'en-tête	Ninguna columna conocida en la fila de encabezado
 No level {}	Keine Etage {}	Pas de niveau {}	No hay nivel {}
@@ -2236,6 +2246,7 @@ Nothing was pulled, but not every file could be put back: {}	Es wurde nichts üb
 Nothing was sent: another program changed {} in the master library meanwhile. Try again	Nichts wurde gesendet: Ein anderes Programm hat {} in der Stammbibliothek inzwischen geändert. Versuchen Sie es erneut	Rien n'a été envoyé : un autre programme a modifié {} dans la bibliothèque maître entre-temps. Réessayez	No se envió nada: otro programa cambió {} en la biblioteca maestra mientras tanto. Inténtelo de nuevo
 Nothing was sent: {} cannot be written ({})	Nichts wurde gesendet: {} kann nicht geschrieben werden ({})	Rien n'a été envoyé : impossible d'écrire {} ({})	No se envió nada: no se puede escribir {} ({})
 Nothing was sent: {} is sending library items to this master library right now ({}). Try again in a moment	Nichts wurde gesendet: {} sendet gerade Bibliothekselemente an diese Stammbibliothek ({}). Versuchen Sie es gleich noch einmal	Rien n'a été envoyé : {} envoie en ce moment des éléments à cette bibliothèque maître ({}). Réessayez dans un instant	No se envió nada: {} está enviando elementos a esta biblioteca maestra ahora mismo ({}). Inténtelo de nuevo en un momento
+Nothing would be left in the macro box of {}: remove the box instead	Im Makrokasten von {} bliebe nichts übrig: Entfernen Sie stattdessen den Kasten	Il ne resterait rien dans la boîte de macro de {} : supprimez plutôt la boîte	No quedaría nada en la caja de macro de {}: elimine la caja en su lugar
 Number like the others	Wie die anderen nummerieren	Numéroter comme les autres	Numerar como los demás
 Number nothing with the data of this point	Nichts mit den Daten dieses Punkts nummerieren	Ne rien numéroter avec les données de ce point	No numerar nada con los datos de este punto
 Number of NC contacts	Anzahl Öffner	Nombre de contacts à ouverture	Número de contactos NC
@@ -2531,6 +2542,7 @@ Panel layout in 3D (STEP)	Schaltschrankaufbau in 3D (STEP)	Implantation d'armoir
 Panel layout in 3D (SolidCraft)	Schaltschrankaufbau in 3D (SolidCraft)	Implantation d'armoire en 3D (SolidCraft)	Diseño de armario en 3D (SolidCraft)
 Panel layout in 3D (glTF)	Schaltschrankaufbau in 3D (glTF)	Implantation d'armoire en 3D (glTF)	Diseño de armario en 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Schaltschrankaufbau in 3D für FreeCAD (Makro)	Implantation d'armoire en 3D pour FreeCAD (macro)	Diseño de armario en 3D para FreeCAD (macro)
+Panel layout in 3D, a file per enclosure (ZIP)	Schaltschrankaufbau in 3D, eine Datei je Gehäuse (ZIP)	Implantation d'armoire en 3D, un fichier par armoire (ZIP)	Diseño del armario en 3D, un archivo por envolvente (ZIP)
 Panel layout or model view page	Seite mit Schaltschrankaufbau oder Modellansicht	Page d'implantation d'armoire ou de vue de modèle	Página de montaje de armario o de vista de modelo
 Panel layout settings	Einstellungen Schaltschrankaufbau	Paramètres d'implantation d'armoire	Ajustes del montaje del armario
 Panel legend	Schaltschranklegende	Légende de l'armoire	Leyenda del armario
@@ -3060,10 +3072,12 @@ Routing rule {}: {} is no longer in the panel layout, its control points are kep
 Row by row	Reihe für Reihe	Rangée par rangée	Fila por fila
 Row of the PLC point	Zeile des SPS-Punkts	Ligne du point API	Fila del punto PLC
 Row of the device	Zeile des Betriebsmittels	Ligne de l'appareil	Fila del dispositivo
+Row {} has no part number	Zeile {} hat keine Artikelnummer	La ligne {} n'a pas de numéro d'article	La fila {} no tiene número de artículo
 Row {} not found	Zeile {} nicht gefunden	Ligne {} introuvable	Fila {} no encontrada
 Row {}: no job	Zeile {}: kein Auftrag	Ligne {} : pas d'ordre	Fila {}: sin orden
 Row {}: unknown status {}	Zeile {}: unbekannter Status {}	Ligne {} : état inconnu {}	Fila {}: estado desconocido {}
 Row {}: {}	Zeile {}: {}	Ligne {} : {}	Fila {}: {}
+Row {}: {} is no number of parts	Zeile {}: {} ist keine Anzahl von Artikeln	Ligne {} : {} n'est pas un nombre d'articles	Fila {}: {} no es una cantidad de artículos
 Rows of the device tables are not kept under the ids of their device names	Zeilen der Betriebsmitteltabellen liegen nicht unter den IDs ihrer Betriebsmittelnamen	Des lignes des tables d'appareils ne sont pas rangées sous les identifiants de leurs noms d'appareil	Filas de las tablas de aparatos no están bajo los ids de sus nombres de aparato
 Rows of the device tables moved under the ids of their device names	Zeilen der Betriebsmitteltabellen unter die IDs ihrer Betriebsmittelnamen verschoben	Lignes des tables d'appareils rangées sous les identifiants de leurs noms d'appareil	Filas de las tablas de aparatos movidas bajo los ids de sus nombres de aparato
 Rows {} and {} have the same identifier {}	Die Zeilen {} und {} haben dasselbe Kennzeichen {}	Les lignes {} et {} ont le même identificateur {}	Las filas {} y {} tienen el mismo identificador {}
@@ -3503,6 +3517,7 @@ Terminal strips, plugs and PLC cards	Klemmenleisten, Stecker und SPS-Karten	Born
 Terminal with four connection points	Klemme mit vier Anschlusspunkten	Borne à quatre points de raccordement	Borna con cuatro puntos de conexión
 Terminal with four connection points, square (CH)	Klemme mit vier Anschlusspunkten, quadratisch (CH)	Borne à quatre points de raccordement, carrée (CH)	Borna con cuatro puntos de conexión, cuadrada (CH)
 Terminal {}	Klemme {}	Borne {}	Borne {}
+Terminal {} is drawn with {} connection points, its template has {}	Klemme {} ist mit {} Anschlüssen gezeichnet, ihre Funktionsvorlage hat {}	La borne {} est dessinée avec {} points de raccordement, son modèle de fonction en a {}	El borne {} está dibujado con {} puntos de conexión, su plantilla de función tiene {}
 Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed	Klemme {} ist offen: Ihre Seiten sind getrennte Netze; Schutz, Kabeldimensionierung, Lasten und Kurzschluss werden mit geschlossener Klemme gerechnet	La borne {} est ouverte : ses côtés sont des réseaux séparés ; protection, dimensionnement des câbles, charges et court-circuit sont calculés avec la borne fermée	El borne {} está abierto: sus lados son redes separadas; protección, dimensionado de cables, cargas y cortocircuito se calculan con el borne cerrado
 Terminal {} of strip {} has the part {} of its area: change the part of the area at its main terminal	Klemme {} der Leiste {} hat den Artikel {} ihres Bereichs: den Artikel des Bereichs an seiner Hauptklemme ändern	La borne {} du bornier {} a l'article {} de sa zone : modifiez l'article de la zone à sa borne principale	El borne {} de la regleta {} tiene el artículo {} de su área: cambie el artículo del área en su borne principal
 Terminal, square (CH)	Klemme, quadratisch (CH)	Borne, carrée (CH)	Borne, cuadrado (CH)
@@ -3532,6 +3547,7 @@ The DXF file is incomplete: its end is missing	Die DXF-Datei ist unvollständig:
 The EPLAN backup is protected by a password: it is not opened	Die EPLAN-Sicherung ist mit einem Passwort geschützt: Sie wird nicht geöffnet	La sauvegarde EPLAN est protégée par un mot de passe : elle n'est pas ouverte	La copia de seguridad de EPLAN está protegida con contraseña: no se abre
 The EPLAN project export lists {} symbol libraries but has {} library blocks	Der EPLAN-Projektexport führt {} Symbolbibliotheken auf, enthält aber {} Bibliotheksblöcke	L'export de projet EPLAN liste {} bibliothèques de symboles mais contient {} blocs de bibliothèque	La exportación de proyecto de EPLAN enumera {} bibliotecas de símbolos pero contiene {} bloques de biblioteca
 The EPLAN project has more than {} MB or too many files: it is not opened	Das EPLAN-Projekt hat mehr als {} MB oder zu viele Dateien: Es wird nicht geöffnet	Le projet EPLAN a plus de {} Mo ou trop de fichiers : il n'est pas ouvert	El proyecto EPLAN tiene más de {} MB o demasiados archivos: no se abre
+The EPLAN project holds records this program cannot read to their end: nothing was read	Das EPLAN-Projekt enthält Datensätze, die dieses Programm nicht bis zum Ende lesen kann: Es wurde nichts gelesen	Le projet EPLAN contient des enregistrements que ce programme ne peut pas lire jusqu'au bout : rien n'a été lu	El proyecto de EPLAN contiene registros que este programa no puede leer hasta el final: no se leyó nada
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Das FreeCAD-Dokument enthält keine Geräte aus OpenECraft (Objekte mit der Eigenschaft OEC_Tag)	Le document FreeCAD ne contient aucun appareil d'OpenECraft (objets avec la propriété OEC_Tag)	El documento de FreeCAD no contiene dispositivos de OpenECraft (objetos con la propiedad OEC_Tag)
 The ID {} ({}) is used more than once	Die ID {} ({}) wird mehrmals verwendet	L'ID {} ({}) est utilisé plusieurs fois	El ID {} ({}) se usa más de una vez
 The ID {} belongs to the device {} in the project	Die ID {} gehört im Projekt zum Betriebsmittel {}	L'ID {} appartient à l'appareil {} dans le projet	El ID {} pertenece al dispositivo {} en el proyecto
@@ -3732,6 +3748,7 @@ The file is from an earlier extraction of subproject {}	Die Datei stammt aus ein
 The file is named after client {}, which has no file {}	Die Datei ist nach dem Client {} benannt, der keine Datei {} hat	Le fichier porte le nom du client {}, qui n'a pas de fichier {}	El archivo lleva el nombre del cliente {}, que no tiene archivo {}
 The file is no weather file (EPW): its first line does not start with LOCATION	Die Datei ist keine Wetterdatei (EPW): Ihre erste Zeile beginnt nicht mit LOCATION	Le fichier n'est pas un fichier météo (EPW) : sa première ligne ne commence pas par LOCATION	El archivo no es un archivo meteorológico (EPW): su primera línea no empieza por LOCATION
 The file is not an SVG drawing	Die Datei ist keine SVG-Zeichnung	Le fichier n’est pas un dessin SVG	El archivo no es un dibujo SVG
+The file names no part	Die Datei nennt keinen Artikel	Le fichier ne nomme aucun article	El archivo no nombra ningún artículo
 The file names the ID {} more than once	Die Datei nennt die ID {} mehr als einmal	Le fichier nomme l'ID {} plus d'une fois	El archivo nombra el ID {} más de una vez
 The file names the device {} more than once	Die Datei nennt das Betriebsmittel {} mehr als einmal	Le fichier nomme l'appareil {} plus d'une fois	El archivo nombra el dispositivo {} más de una vez
 The file {} is outside the folder that may be used	Die Datei {} liegt außerhalb des Ordners, der verwendet werden darf	Le fichier {} se trouve hors du dossier autorisé	El archivo {} está fuera de la carpeta permitida
@@ -3854,7 +3871,6 @@ The macro contains itself: {}	Das Makro enthält sich selbst: {}	La macro se con
 The macro is empty	Das Makro ist leer	La macro est vide	La macro está vacía
 The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Das Makro {} kommt aus der Norm {}: Um das des Projekts zu ändern, entfernen Sie es aus der Norm oder nehmen Sie die Norm aus der Liste	La macro {} vient de la norme {} : pour modifier celle du projet, retirez-la de la norme ou retirez la norme de la liste	La macro {} viene de la norma {}: para cambiar la del proyecto, quítela de la norma o quite la norma de la lista
 The macro {} has more than {} components with these values	Das Makro {} hat mit diesen Werten mehr als {} Komponenten	La macro {} a plus de {} composants avec ces valeurs	La macro {} tiene más de {} componentes con estos valores
-The macro {} has no parameters	Das Makro {} hat keine Parameter	La macro {} n'a pas de paramètres	La macro {} no tiene parámetros
 The macro {} is a part of a page: components are macros of a whole page, or macros without a drawing that only contain others	Das Makro {} ist ein Teil einer Seite: Komponenten sind Makros einer ganzen Seite oder Makros ohne Zeichnung, die nur andere enthalten	La macro {} est une partie de page : les composants sont des macros d'une page entière, ou des macros sans dessin qui ne font qu'en contenir d'autres	La macro {} es una parte de una página: los componentes son macros de una página entera, o macros sin dibujo que solo contienen otras
 The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	Das Makro {} des Artikels heißt wie ein anderes in der Norm {}: Eine Aktualisierung der Makrokästen würde seine Zeichnung ersetzen	La macro {} de l'article porte le nom d'une autre dans la norme {} : la mise à jour des boîtes de macro remplacerait son dessin	La macro {} del artículo tiene el nombre de otra en la norma {}: actualizar las cajas de macro sustituiría su dibujo
 The maintenance factor is above 0 and at most 1	Der Wartungsfaktor liegt über 0 und höchstens bei 1	Le facteur de maintenance est supérieur à 0 et au plus égal à 1	El factor de mantenimiento es mayor que 0 y como máximo 1
@@ -3926,6 +3942,8 @@ The paper needs a format with a fixed size	Das Papier braucht ein Format mit fes
 The parameter {} chooses a macro and has to list its values	Der Parameter {} wählt ein Makro und muss seine Werte auflisten	Le paramètre {} choisit une macro et doit lister ses valeurs	El parámetro {} elige una macro y tiene que listar sus valores
 The parameter {} has no value	Der Parameter {} hat keinen Wert	Le paramètre {} n'a pas de valeur	El parámetro {} no tiene valor
 The parent of a planning object must be a segment or a container	Das übergeordnete Objekt eines Planungsobjekts muss ein Abschnitt oder ein Container sein	Le parent d'un objet de planification doit être un tronçon ou un conteneur	El padre de un objeto de planificación debe ser un tramo o un contenedor
+The part is a PE terminal, the terminal is not	Der Artikel ist eine PE-Klemme, die Klemme nicht	L'article est une borne PE, la borne non	El artículo es un borne PE, el borne no
+The part is {} terminals, the area has {}	Der Artikel ist {} Klemmen, der Bereich hat {}	L'article correspond à {} bornes, la zone en a {}	El artículo es de {} bornes, la zona tiene {}
 The part numbers {} differ only in case	Die Artikelnummern {} unterscheiden sich nur in der Groß-/Kleinschreibung	Les numéros d'article {} ne diffèrent que par la casse	Los números de artículo {} solo difieren en mayúsculas y minúsculas
 The part of a device names an accessory it cannot do without, and the device does not have it, so it is missing in the bill of materials. Fix: add the accessory to the device, or correct the accessories of the part.	Der Artikel eines Betriebsmittels nennt ein Zubehör, ohne das er nicht auskommt, und das Betriebsmittel hat es nicht. Es fehlt daher in der Stückliste. Behebung: Das Zubehör zum Betriebsmittel hinzufügen oder das Zubehör des Artikels berichtigen.	L'article d'un appareil cite un accessoire indispensable que l'appareil n'a pas : il manque donc dans la nomenclature. Correction : ajouter l'accessoire à l'appareil, ou corriger les accessoires de l'article.	El artículo de un aparato indica un accesorio imprescindible que el aparato no tiene, así que falta en la lista de materiales. Corrección: añadir el accesorio al aparato, o corregir los accesorios del artículo.
 The part {} belongs in {}	Der Artikel {} gehört in {}	L'article {} va dans {}	El artículo {} va en {}
@@ -3970,6 +3988,7 @@ The project cannot be written as files: {}	Das Projekt kann nicht als Dateien ge
 The project cannot send its library items to its own folder	Das Projekt kann seine Bibliothekselemente nicht an seinen eigenen Ordner senden	Le projet ne peut pas envoyer ses éléments de bibliothèque à son propre dossier	El proyecto no puede enviar sus elementos de biblioteca a su propia carpeta
 The project data	Die Projektdaten	Les données du projet	Los datos del proyecto
 The project defines its potentials, but this one is only drawn, so its wires take the colour and cross-section of the project. Fix: define it in the Potentials pane, or correct its name if it is misspelt.	Das Projekt definiert seine Potentiale, dieses ist aber nur gezeichnet, sodass seine Verbindungen Farbe und Querschnitt des Projekts erhalten. Behebung: Es im Bereich Potentiale definieren oder seinen Namen berichtigen, wenn er falsch geschrieben ist.	Le projet définit ses potentiels, mais celui-ci est seulement dessiné ; ses fils prennent donc la couleur et la section du projet. Correction : le définir dans le volet Potentiels ou corriger son nom s'il est mal écrit.	El proyecto define sus potenciales, pero este solo está dibujado, por lo que sus cables toman el color y la sección del proyecto. Corrección: definirlo en el panel Potenciales o corregir su nombre si está mal escrito.
+The project does not have the macro {}: its macro library is needed to change the values	Das Projekt hat das Makro {} nicht: Zum Ändern der Werte wird seine Makrobibliothek gebraucht	Le projet n'a pas la macro {} : sa bibliothèque de macros est nécessaire pour modifier les valeurs	El proyecto no tiene la macro {}: se necesita su biblioteca de macros para cambiar los valores
 The project does not have these languages of the file: {}	Das Projekt hat diese Sprachen der Datei nicht: {}	Le projet n'a pas ces langues du fichier : {}	El proyecto no tiene estos idiomas del archivo: {}
 The project does not keep a rule of the rule sets it is verified against; the message gives the rule and its source. Fix: change the object named as the rule asks, or correct or switch off the rule in its rule set if it does not apply here.	Das Projekt hält eine Regel der Regelsätze nicht ein, gegen die es geprüft wird; die Meldung nennt die Regel und ihre Quelle. Behebung: Das genannte Objekt so ändern, wie die Regel es verlangt, oder die Regel in ihrem Regelsatz berichtigen oder abschalten, wenn sie hier nicht gilt.	Le projet ne respecte pas une règle des jeux de règles par rapport auxquels il est vérifié ; le message donne la règle et sa source. Correction : modifier l'objet nommé comme la règle le demande, ou corriger ou désactiver la règle dans son jeu si elle ne s'applique pas ici.	El proyecto no cumple una regla de los conjuntos de reglas con los que se verifica; el mensaje indica la regla y su fuente. Corrección: cambiar el objeto nombrado como pide la regla, o corregir o desactivar la regla en su conjunto si no se aplica aquí.
 The project does not open: {}	Das Projekt lässt sich nicht öffnen: {}	Le projet ne s'ouvre pas : {}	El proyecto no se abre: {}
@@ -4127,6 +4146,7 @@ The tag {} has an aspect that does not identify devices of its kind: it would be
 The tags of the devices the signal of a function leads to, through terminals, plugs and interruption points	Die Kennzeichen der Betriebsmittel, zu denen das Signal einer Funktion führt, durch Klemmen, Stecker und Abbruchstellen	Les repères des appareils auxquels mène le signal d'une fonction, à travers les bornes, les connecteurs et les points d'interruption	Las identificaciones de los aparatos a los que lleva la señal de una función, a través de bornes, conectores y puntos de interrupción
 The template has no section	Die Vorlage hat keinen Abschnitt	Le modèle n'a aucune section	La plantilla no tiene ninguna sección
 The template of {} has no section [rework]: the program does not stop for the pieces to be broken out first	Die Vorlage von {} hat keinen Abschnitt [rework]: Das Programm hält nicht an, damit die Teile vorher herausgebrochen werden	Le modèle de {} n'a pas de section [rework] : le programme ne s'arrête pas pour que les pièces soient d'abord détachées	La plantilla de {} no tiene sección [rework]: el programa no se detiene para sacar antes las piezas
+The terminal is a PE terminal, the part is not	Die Klemme ist eine PE-Klemme, der Artikel nicht	La borne est une borne PE, l'article non	El borne es un borne PE, el artículo no
 The text is gone	Der Text ist nicht mehr da	Le texte n'existe plus	El texto ya no existe
 The text is on the list of the texts that are not translated	Der Text steht auf der Liste der Texte, die nicht übersetzt werden	Le texte est sur la liste des textes qui ne sont pas traduits	El texto está en la lista de los textos que no se traducen
 The text is smaller than the height set for the project, so it cannot be read on a printed sheet. Fix: make the text larger, or change the least height in the project settings.	Der Text ist kleiner als die für das Projekt eingestellte Höhe, sodass er auf dem gedruckten Blatt nicht lesbar ist. Behebung: Den Text vergrößern oder die Mindesthöhe in den Projekteinstellungen ändern.	Le texte est plus petit que la hauteur fixée pour le projet ; il est donc illisible sur la feuille imprimée. Correction : agrandir le texte ou changer la hauteur minimale dans les paramètres du projet.	El texto es menor que la altura fijada para el proyecto, por lo que no se lee en la hoja impresa. Corrección: agrandar el texto o cambiar la altura mínima en los ajustes del proyecto.
@@ -4306,6 +4326,7 @@ Tubes	Schläuche	Tuyaux	Tubos
 Tubing	Rohrmaterial	Tubes	Tubos
 Tubing / piping list	Rohr- / Schlauchmaterialliste	Liste des tubes / tuyauteries	Lista de tubos / tuberías
 Tubing {}	Rohrmaterial {}	Tube {}	Tubo {}
+Turn (°)	Drehung (°)	Rotation (°)	Giro (°)
 Turned once (quarter landing)	Einmal gewinkelt (Viertelpodest)	Tournant une fois (palier d'angle)	Girada una vez (descansillo de esquina)
 Turned twice (two quarter landings)	Zweimal gewinkelt (zwei Viertelpodeste)	Tournant deux fois (deux paliers d'angle)	Girada dos veces (dos descansillos de esquina)
 Twin ferrule	Zwillingsaderendhülse	Embout double	Puntera doble
@@ -4398,6 +4419,7 @@ Unknown source {}, use panel, harness or all	Unbekannte Quelle {}, panel, harnes
 Unknown symbol	Unbekanntes Symbol	Symbole inconnu	Símbolo desconocido
 Unknown symbol '{}'	Unbekanntes Symbol '{}'	Symbole inconnu '{}'	Símbolo desconocido '{}'
 Unknown tool {}	Unbekanntes Werkzeug {}	Outil inconnu {}	Herramienta desconocida {}
+Unknown type of 3D file {}, use {}	Unbekannter Typ einer 3D-Datei {}, verwenden Sie {}	Type de fichier 3D inconnu {}, utilisez {}	Tipo de archivo 3D desconocido {}, use {}
 Unknown type {}	Unbekannter Typ {}	Type inconnu {}	Tipo desconocido {}
 Unknown unit group: {}	Unbekannte Einheitengruppe: {}	Groupe d'unités inconnu : {}	Grupo de unidades desconocido: {}
 Unknown use of a room: {}	Unbekannte Nutzung eines Raums: {}	Usage de salle inconnu : {}	Uso de sala desconocido: {}

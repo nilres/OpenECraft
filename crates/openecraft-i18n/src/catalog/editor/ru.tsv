@@ -3233,6 +3233,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Схема 
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Последнее сохранение не удалось: {}. Ваши изменения не сохранены на сервере проектов; автоматическое сохранение повторит попытку.
 The level whose rooms the lighting view shows, or all levels beside each other	Уровень, помещения которого показывает вид освещения, или все уровни рядом
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Уровни листов, сгруппированных по структуре: навигатор, закладки PDF, содержание и сортировка. Без уровней листы группируются по полному обозначению.
+The library in {} was read. It is shown once the open dialog is closed	Библиотека в {} прочитана. Она появится после закрытия открытого диалога
 The light distribution of its part	Светораспределение его изделия
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Свет помещений рассчитывается в фоне; до тех пор вид освещения показывает их прежние результаты.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Свет помещений рассчитывается при каждом их изменении; пока он рассчитывается, это останавливает расчёт и снова запускает его для пропущенных помещений

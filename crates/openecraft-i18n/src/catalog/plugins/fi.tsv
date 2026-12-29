@@ -1789,7 +1789,7 @@ Project reports	Projektin raportit
 Project statistics	Projektin tilastot
 Project templates	Projektimallit
 Project views	Projektin näkymät
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr), EPLAN-projektivientitiedostot (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr), EPLAN-projektivientitiedostot (.epj) ja varmuuskopiot (.zw1)
 Prompts	Kehotteet
 Property and function definitions, property values and placement schemes	Ominaisuus- ja toimintomäärittelyt, ominaisuusarvot ja sijoitteluskeemat
 Property arrangements nothing uses (default: true)	Ominaisuusasettelut, joita mikään ei käytä (oletus: true)

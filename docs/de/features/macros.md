@@ -57,6 +57,13 @@ Makrokasten mit eigenen Betriebsmittelkennzeichen und einem eigenen Rückgängig
 Tastenkürzel*) wechselt die Vorschau zur nächsten Variante, deren Name im Hinweis steht; Varianten, die die angegebenen Werte
 nicht annehmen, werden übergangen. Esc oder ein Rechtsklick beendet und wählt das zuletzt platzierte Makro aus.
 
+**Objekte eines Makrokastens**: Ist auf der offenen Seite etwas ausgewählt, nimmt *Auswahl aufnehmen* in der Liste **Makrokästen (n)**
+es in einen Kasten auf, und *Auswahl herausnehmen* gibt es frei; auf der Seite bewegt sich nichts. Ein Objekt ist in höchstens einem
+Kasten, und ein Kasten wird nie leer. Was ein Kasten enthält, wählt *Anzeigen* aus, übernimmt das Zurückspeichern und ersetzt eine
+Aktualisierung. Das Feld über der Liste filtert sie nach Makro, Seite oder Zustand. Befehle: `set_macro_box_items` (`macro_box`,
+`add`, `release`) und `remove_macro_boxes` (`macro_box`, `name` oder `all`), das Kästen entfernt und ihre Elemente lässt, für ein
+Projekt, das ohne sie weitergegeben werden soll.
+
 **Betriebsmittel, die das Projekt schon hat**: Mit *Neue Kennzeichen* erhalten die Betriebsmittel eines Makros die nächsten
 freien Kennzeichen; mit *Kennzeichen behalten* kommen seine Funktionen zum Betriebsmittel mit demselben Kennzeichen, eine
 weitere Hauptfunktion als Hilfsfunktion, und das Betriebsmittel behält seine Artikel und Daten. Kabel erhalten in beiden
@@ -206,6 +213,13 @@ sich das Makro ändert; ein Kasten, dessen Werte das Makro nicht mehr annimmt od
 Drähte im Weg sind, bleibt unverändert und wird genannt. Eine Eingabe, die das Makro einem
 Symbol vorgibt, wird am Makro geändert, nicht am Symbol. Die Prüfung *Werte platzierter Makros*
 (`macro_values`) nennt Makros, deren Werte nicht mehr passen oder deren Symbole gelöscht wurden.
+
+Das geht auch bei Makros, die nur Platzhalter haben. Das Projekt behält ein solches Makro nicht, seine Werte ändern sich
+deshalb mit dem Makro der Makrobibliothek (`macro` des Befehls), solange es das ist, aus dem der Kasten platziert wurde; ein
+*in der Bibliothek geändertes* wird zuerst aktualisiert. Auch ein **Wertesatz** lässt sich wählen (`preset`): Er tritt an die
+Stelle der angegebenen Parameter, und ein Platzhalter, den er nicht nennt, bleibt. Angeboten werden nur die Wertesätze, die
+zur Variante und zu den Kombinationen passen, hier und unter *Einfügen mit*; der Mauszeiger auf *passen nicht* nennt die
+übrigen mit dem Grund.
 
 *Eigenschaften* zeigt diese Werte als Felder, wenn etwas von einem platzierten Makro ausgewählt
 ist oder auf einer Seite aus einem Makro nichts. Angeboten werden nur Werte, für die es eine

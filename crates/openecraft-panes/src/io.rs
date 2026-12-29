@@ -97,6 +97,8 @@ pub enum Purpose {
     PdfComments,
     /// Pre-planning segments and devices (CSV, Excel).
     Preplanning,
+    /// Entries of the list of monitored parts (CSV, Excel): added to it, or (`true`) in its place.
+    MonitoredParts(bool),
     /// Check scheme (JSON): checks switched off and message levels.
     CheckScheme,
     /// Filter schemes (JSON) of the navigators.
@@ -151,6 +153,7 @@ impl FileKind for Purpose {
             Purpose::ChangeRequests => (tr("Change requests (CSV, JSON)"), &["csv", "json", "txt"]),
             Purpose::PdfComments => (tr("PDF with comments"), &["pdf"]),
             Purpose::Preplanning => (tr("Pre-planning (CSV, Excel)"), &["csv", "xlsx", "txt"]),
+            Purpose::MonitoredParts(_) => (tr("Monitored parts (CSV, Excel)"), &["csv", "xlsx", "txt"]),
             Purpose::CheckScheme => (tr("Check scheme (JSON)"), &["json"]),
             Purpose::FilterSchemes => (tr("Filter schemes (JSON)"), &["json"]),
             Purpose::SettingsScheme => (tr("Settings scheme (JSON)"), &["json"]),

@@ -2,7 +2,7 @@
 
 use super::Project;
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// The command that takes what the project changed since into a branch: it brings the project as it is.
 pub const BRANCH_UPDATE: &str = "branch_update";
@@ -53,6 +53,48 @@ pub struct Parent {
     pub name: String,
     pub pages: Vec<u64>,
     pub exported: String,
+    /// The cross references of the functions and interruption points, by their ids, to the pages that stayed in the main
+    /// project (roadmap F07.5).
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub references: BTreeMap<u64, ExternalReferences>,
+}
+
+/// The cross references of a function or an interruption point to the main project of its subproject.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct ExternalReferences {
+    /// The device tag or the name it had: one that has another now belongs to something else.
+    pub name: String,
+    /// It has no counterpart among the pages of the subproject.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub outside: bool,
+    pub texts: Vec<ExternalReference>,
+}
+
+/// A place in the main project.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct ExternalReference {
+    /// As the main project showed it, with [`ExternalReference::PREFIX`] where its prefix was.
+    pub text: String,
+    /// The class of the page it leads to ([`super::ReferenceFormat::CLASSES`]).
+    pub class: String,
+    /// What it leads to, for the row of a contact image.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contact: Option<ExternalContact>,
+}
+
+/// An auxiliary function in the main project that the contact image of a main function shows.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct ExternalContact {
+    /// The key of its symbol.
+    pub symbol: String,
+    pub pins: Vec<String>,
+}
+
+impl ExternalReference {
+    pub const PREFIX: &'static str = "{prefix}";
 }
 
 /// A subproject taken out of this project.

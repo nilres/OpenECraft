@@ -194,6 +194,7 @@ A part of the history is damaged or cannot be read, so who deleted an object is 
 A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Ein Artikel auf der Schiene neben einer Klemme, etwa eine Trennwand oder ein Abschlussdeckel: ein Artikel des Projekts oder des eingebauten Katalogs, Gruppe Klemmen	Un article sur le rail à côté d’une borne, p. ex. une cloison ou un flasque d’extrémité : un article du projet ou du catalogue intégré, groupe Bornes	Un artículo en el carril junto a un borne, p. ej. una placa separadora o una tapa final: un artículo del proyecto o del catálogo integrado, grupo Bornes
 A picture kept in the form, e.g. the company logo	Ein im Formular gespeichertes Bild, z. B. das Firmenlogo	Une image conservée dans le formulaire, p. ex. le logo de l'entreprise	Una imagen guardada en el formulario, p. ej. el logotipo de la empresa
 A point on a wire that names the potential of its net; type, voltage, colour and the other values are set in its properties	Ein Punkt auf einer Leitung, der das Potenzial ihres Netzes benennt; Typ, Spannung, Farbe und die übrigen Werte stehen in seinen Eigenschaften	Un point sur un fil qui nomme le potentiel de son réseau ; type, tension, couleur et les autres valeurs se règlent dans ses propriétés	Un punto en un hilo que nombra el potencial de su red; tipo, tensión, color y los demás valores se ajustan en sus propiedades
+A point that shows no value always has a mark.	Ein Punkt, der keinen Wert zeigt, ist immer markiert.	Un point qui n'affiche aucune valeur a toujours une marque.	Un punto que no muestra ningún valor siempre tiene marca.
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Ein Profil ordnet die neutralen Felder den Spaltennamen eines bestimmten Systems zu (z. B. MATNR für die ERP-Nummer in SAP). Ohne Zuordnung werden übliche englische und deutsche Namen erkannt.	Un profil affecte les champs neutres aux noms de colonnes d'un système donné (p. ex. MATNR pour le numéro ERP dans SAP). Sans affectation, les noms courants en anglais et en allemand sont reconnus.	Un perfil asigna los campos neutros a los nombres de columna de un sistema concreto (p. ej. MATNR para el número ERP en SAP). Sin asignación se reconocen los nombres habituales en inglés y alemán.
 A profile needs a name that no other profile has	Ein Profil braucht einen Namen, den kein anderes Profil hat	Un profil a besoin d'un nom qu'aucun autre profil n'a	Un perfil necesita un nombre que ningún otro perfil tenga
 A program of the AI agent made {} changes; Undo takes them back in one step.	Ein Programm des KI-Agenten hat {} Änderungen gemacht; Rückgängig nimmt sie in einem Schritt zurück.	Un programme de l'agent IA a fait {} modifications ; Annuler les reprend en une étape.	Un programa del agente de IA hizo {} cambios; Deshacer los revierte en un solo paso.
@@ -302,6 +303,7 @@ Add profile for this connector	Profil für diesen Konnektor hinzufügen	Ajouter 
 Add property	Eigenschaft hinzufügen	Ajouter une propriété	Añadir propiedad
 Add row	Zeile hinzufügen	Ajouter une ligne	Añadir fila
 Add rule	Regel hinzufügen	Ajouter une règle	Añadir regla
+Add selection	Auswahl aufnehmen	Ajouter la sélection	Incluir la selección
 Add shield	Schirm hinzufügen	Ajouter un blindage	Añadir pantalla
 Add sort key	Sortierung hinzufügen	Ajouter un critère de tri	Añadir criterio de orden
 Add tag column	Kennzeichenspalte hinzufügen	Ajouter une colonne du repère	Añadir columna del identificador
@@ -314,6 +316,7 @@ Add the selection	Auswahl hinzufügen	Ajouter la sélection	Añadir la selecció
 Add to device	Zum Betriebsmittel hinzufügen	Ajouter à l'appareil	Añadir al dispositivo
 Add to project	Zum Projekt hinzufügen	Ajouter au projet	Añadir al proyecto
 Add to the device's parts	Zu den Artikeln des Betriebsmittels hinzufügen	Ajouter aux articles de l'appareil	Añadir a los artículos del dispositivo
+Add to the list…	Zur Liste hinzufügen…	Ajouter à la liste…	Añadir a la lista…
 Add to the pre-planning	In die Vorplanung übernehmen	Ajouter à la pré-étude	Añadir a la preplanificación
 Add user	Benutzer hinzufügen	Ajouter un utilisateur	Añadir usuario
 Add view	Ansicht hinzufügen	Ajouter une vue	Añadir vista
@@ -556,6 +559,7 @@ Assign selection	Auswahl zuordnen	Affecter la sélection	Asignar selección
 Assign to cable	Kabel zuweisen	Affecter au câble	Asignar al cable
 Assign to existing device	Vorhandenem Betriebsmittel zuweisen	Affecter à un appareil existant	Asignar a un dispositivo existente
 Assign to harness	Kabelbaum zuweisen	Affecter au faisceau	Asignar al mazo
+Assign to the area	Dem Bereich zuweisen	Affecter à la zone	Asignar a la zona
 Assign wires: select them in the schematic › Assign to cable.	Leitungen zuweisen: Wählen Sie sie im Schaltplan › Kabel zuweisen.	Affecter des fils : sélectionnez-les dans le schéma › Affecter au câble.	Asignar hilos: selecciónalos en el esquema › Asignar al cable.
 Assignment order from line start	Zuordnungsreihenfolge ab Linienanfang	Ordre d'affectation depuis le début de la ligne	Orden de asignación desde el inicio de la línea
 Assume Windows trackpad (default) pans unknown point-based or fractional-line scrolling; whole-line and page scrolling zoom. Strict treats every unknown source as a mouse wheel.	Windows-Trackpad annehmen (Standard) verschiebt Scrollen mit unbekannter Quelle in Punkten oder Zeilenbruchteilen; ganze Zeilen- und Seitenschritte zoomen. Streng behandelt jede unbekannte Quelle als Mausrad.	Supposer un pavé tactile Windows (par défaut) déplace les défilements inconnus en points ou en fractions de ligne ; les lignes entières et les pages zooment. Strict traite toute source inconnue comme une molette de souris.	Suponer panel táctil de Windows (predeterminado) desplaza los desplazamientos desconocidos en puntos o fracciones de línea; las líneas completas y las páginas hacen zoom. Estricto trata todas las fuentes desconocidas como ruedas de ratón.
@@ -865,6 +869,7 @@ Choose a cable part…	Kabelartikel wählen…	Choisir un article de câble…	E
 Choose a file of another system, e.g. a device list, to see what importing it into the open project would change.	Wähle eine Datei eines anderen Systems, z. B. eine Betriebsmittelliste, um zu sehen, was ihr Import im offenen Projekt ändern würde.	Choisissez un fichier d'un autre système, par exemple une liste d'appareils, pour voir ce que son importation changerait dans le projet ouvert.	Elija un archivo de otro sistema, por ejemplo una lista de dispositivos, para ver qué cambiaría su importación en el proyecto abierto.
 Choose a fill first: a shape without a fill needs its outline	Zuerst eine Füllung wählen: Eine Form ohne Füllung braucht ihre Kontur	Choisissez d’abord un fond : une forme sans fond a besoin de son contour	Elija primero un relleno: una forma sin relleno necesita su trazo
 Choose a model of the service	Wählen Sie ein Modell des Dienstes	Choisissez un modèle du service	Elija un modelo del servicio
+Choose a part…	Artikel wählen…	Choisir un article…	Elegir un artículo…
 Choose a remote	Remote wählen	Choisir un dépôt distant	Elegir un remoto
 Choose a revision, a checkpoint or a project file to compare the project with.	Wählen Sie eine Revision, einen Zwischenstand oder eine Projektdatei zum Vergleich.	Choisissez une révision, un point de contrôle ou un fichier de projet à comparer.	Elija una revisión, un punto de control o un archivo de proyecto para comparar el proyecto.
 Choose a room first: floor-standing parts go on its floor.	Zuerst einen Raum wählen: bodenstehende Artikel kommen auf seinen Boden.	Choisissez d'abord une salle : les articles posés au sol vont sur son sol.	Elija primero una sala: los artículos de pie sobre el suelo van en su suelo.
@@ -1545,6 +1550,7 @@ Diameter	Durchmesser	Diamètre	Diámetro
 Diameter / bends	Durchmesser / Biegungen	Diamètre / coudes	Diámetro / curvas
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Durchmesser eines Runddrahts; 0: ein Flachband 30 x 3,5 mm	Diamètre d'un fil rond ; 0 : un feuillard 30 x 3,5 mm	Diámetro de un alambre redondo; 0: una pletina 30 x 3,5 mm
 Diameter of the rod	Durchmesser der Stange	Diamètre de la tige	Diámetro de la punta
+Diamond	Raute	Losange	Rombo
 Dictionary for translators: one column per language	Wörterbuch für Übersetzer: eine Spalte je Sprache	Dictionnaire pour les traducteurs : une colonne par langue	Diccionario para traductores: una columna por idioma
 Did not follow the new values, check them: {}	Nicht an die neuen Werte angepasst, bitte prüfen: {}	N’a pas suivi les nouvelles valeurs, à vérifier : {}	No siguió los nuevos valores, compruébelo: {}
 Differences	Unterschiede	Différences	Diferencias
@@ -2376,6 +2382,7 @@ Image drawn when the part has no picture	Bild, das gezeichnet wird, wenn der Art
 Image…	Bild…	Image…	Imagen…
 Implicit junctions	Implizite Verbindungen	Jonctions implicites	Uniones implícitas
 Import AutomationML…	AutomationML importieren…	Importer AutomationML…	Importar AutomationML…
+Import CSV / Excel	CSV / Excel importieren	Importer CSV / Excel	Importar CSV / Excel
 Import CSV / Excel…	CSV / Excel importieren…	Importer CSV / Excel…	Importar CSV / Excel…
 Import CSV…	CSV importieren…	Importer un CSV…	Importar CSV…
 Import DXF / DWG as page…	DXF / DWG als Seite importieren…	Importer un DXF / DWG comme page…	Importar DXF / DWG como página…
@@ -2823,6 +2830,7 @@ Macro saved in the project only: it is pinned to General, and the macro library 
 Macro saved to the library	Makro in der Bibliothek gespeichert	Macro enregistrée dans la bibliothèque	Macro guardada en la biblioteca
 Macro {} inserted as page {}	Makro {} als Seite {} eingefügt	Macro {} insérée comme page {}	Macro {} insertada como página {}
 Macro {} saved	Makro {} gespeichert	Macro {} enregistrée	Macro {} guardada
+Macro, page or state	Makro, Seite oder Zustand	Macro, page ou état	Macro, página o estado
 Macros (JSON, EMA, EDZ)	Makros (JSON, EMA, EDZ)	Macros (JSON, EMA, EDZ)	Macros (JSON, EMA, EDZ)
 Macros ({})	Makros ({})	Macros ({})	Macros ({})
 Macros inserted from now on are recorded as macro boxes.	Ab jetzt eingefügte Makros werden als Makrokästen erfasst.	Les macros insérées désormais sont enregistrées comme boîtes de macro.	Las macros insertadas a partir de ahora se registran como cajas de macro.
@@ -2834,6 +2842,7 @@ Main functions refer to their devices in the device list	Hauptfunktionen verweis
 Main functions refer to their devices in the panel layout	Hauptfunktionen verweisen auf ihre Geräte im Schaltschrankaufbau	Les fonctions principales renvoient à leurs appareils dans l'implantation d'armoire	Las funciones principales remiten a sus dispositivos en el diseño del armario
 Main part of the device	Hauptartikel des Betriebsmittels	Article principal du matériel	Artículo principal del equipo
 Main part: {} stays, {} becomes a further part	Hauptartikel: {} bleibt, {} wird ein weiterer Artikel	Article principal : {} reste, {} devient un article supplémentaire	Artículo principal: {} se mantiene, {} pasa a ser un artículo adicional
+Main project of a subproject	Hauptprojekt eines Teilprojekts	Projet principal d'un sous-projet	Proyecto principal de un subproyecto
 Main working window	Hauptarbeitsfenster	Fenêtre de travail principale	Ventana de trabajo principal
 Make an empty repository at GitHub or another server first, and enter its address here. Nothing is sent yet	Legen Sie zuerst ein leeres Repository bei GitHub oder auf einem anderen Server an und geben Sie hier seine Adresse ein. Es wird noch nichts gesendet	Créez d'abord un dépôt vide sur GitHub ou un autre serveur et saisissez ici son adresse. Rien n'est encore envoyé	Cree primero un repositorio vacío en GitHub u otro servidor e introduzca aquí su dirección. Todavía no se envía nada
 Make default	Als Standard	Par défaut	Predeterminar
@@ -2866,6 +2875,7 @@ Mark as not wirable; describe the problem in the note	Als nicht verdrahtbar mark
 Mark as numbered with PLC data	Als mit SPS-Daten nummeriert kennzeichnen	Marquer comme numéroté avec les données API	Marcar como numerado con datos del PLC
 Mark as open	Als offen markieren	Marquer comme ouvert	Marcar como pendiente
 Mark as wired	Als verdrahtet markieren	Marquer comme câblé	Marcar como cableado
+Mark of connection definition points	Markierung der Verbindungsdefinitionspunkte	Marque des points de définition de liaison	Marca de los puntos de definición de conexión
 Mark the row; with Shift all rows from the one marked last	Zeile markieren; mit Umschalt alle Zeilen ab der zuletzt markierten	Marquer la ligne ; avec Maj, toutes les lignes depuis la dernière marquée	Marcar la fila; con Mayús, todas las filas desde la última marcada
 Marked rows to the end	Markierte Zeilen ans Ende	Lignes marquées à la fin	Filas marcadas al final
 Marked rows to the start	Markierte Zeilen an den Anfang	Lignes marquées au début	Filas marcadas al principio
@@ -2949,6 +2959,7 @@ Modules on top of each other on a table	Module übereinander auf einem Modultisc
 Moment	Zeitpunkt	Moment	Momento
 Monitor	Überwachen	Surveiller	Supervisar
 Monitor this part	Diesen Artikel überwachen	Surveiller cet article	Supervisar este artículo
+Monitored parts (CSV, Excel)	Überwachte Artikel (CSV, Excel)	Articles surveillés (CSV, Excel)	Artículos supervisados (CSV, Excel)
 Monospace	Festbreitenschrift	Chasse fixe	Monoespaciada
 Month	Monat	Mois	Mes
 Month/day/year	Monat/Tag/Jahr	Mois/jour/année	Mes/día/año
@@ -3262,6 +3273,7 @@ No longer in the project: take it out if it was wired	Nicht mehr im Projekt: aus
 No longer reported	Wird nicht mehr gemeldet	N'est plus signalé	Ya no se notifica
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Es ist keine Deckenleuchte mit Lichtverteilung oder Lichtstrom bekannt	Aucun luminaire de plafond avec une distribution lumineuse ou un flux lumineux n'est connu	No se conoce ninguna luminaria de techo con distribución luminosa o flujo luminoso
 No macros yet. Select items in a schematic and save them as a macro.	Noch keine Makros. Wählen Sie Elemente in einem Schaltplan und speichern Sie sie als Makro.	Aucune macro pour l'instant. Sélectionnez des éléments dans un schéma et enregistrez-les comme macro.	Aún no hay macros. Selecciona elementos en un esquema y guárdalos como macro.
+No mark: only its values	Keine Markierung: nur die Werte	Aucune marque : seulement ses valeurs	Sin marca: solo sus valores
 No messages with these limits	Keine Meldungen mit diesen Einschränkungen	Aucun message avec ces limites	Ningún mensaje con estos límites
 No modules: plug in PLC cards of the schematic.	Keine Baugruppen: Stecken Sie SPS-Karten des Schaltplans.	Aucun module : insérez des cartes automate du schéma.	No hay módulos: inserte tarjetas PLC del esquema.
 No neighbour to adopt the tag from; it keeps the one it had	Kein Nachbar, von dem das Kennzeichen übernommen werden kann; das bisherige bleibt	Aucun voisin dont reprendre le repère ; il garde celui qu'il avait	No hay vecino del que adoptar el identificador; conserva el que tenía
@@ -3535,6 +3547,7 @@ Only plain holes: a thread keeps its tap drill, a cutout its size	Nur glatte Boh
 Only rows that pass all filters are shown	Nur Zeilen, die alle Filter erfüllen, werden angezeigt	Seules les lignes qui passent tous les filtres sont affichées	Solo se muestran las filas que cumplen todos los filtros
 Only suggest changes of safety checks and rule sets	Änderungen von Sicherheitsprüfungen und Regelsätzen nur vorschlagen	Seulement proposer les modifications des vérifications de sécurité et des jeux de règles	Solo proponer cambios de comprobaciones de seguridad y conjuntos de reglas
 Only tags with a question mark (pasted to number later)	Nur Kennzeichen mit Fragezeichen (eingefügt, um später nummeriert zu werden)	Seulement les repères avec un point d'interrogation (collés pour être numérotés plus tard)	Solo identificadores con signo de interrogación (pegados para numerar después)
+Only terminal parts whose function templates fit the terminals of the area	Nur Klemmenartikel, deren Funktionsvorlagen zu den Klemmen des Bereichs passen	Seulement les articles de borne dont les modèles de fonction conviennent aux bornes de la zone	Solo artículos de borne cuyas plantillas de función se ajustan a los bornes de la zona
 Only terminals of one designation are put together; otherwise all that are connected are collected anew and numbered	Nur Klemmen einer Bezeichnung werden zusammengefasst; sonst werden alle verbundenen neu gesammelt und nummeriert	Seules des bornes de même désignation sont réunies ; sinon toutes celles qui sont reliées sont réunies à nouveau et numérotées	Solo se reúnen bornes de una misma designación; si no, todos los conectados se reúnen de nuevo y se numeran
 Only the current page	Nur die aktuelle Seite	Seulement la page actuelle	Solo la página actual
 Only the devices wired directly (with cable and core)	Nur direkt verdrahtete Betriebsmittel (mit Kabel und Ader)	Seulement les appareils câblés directement (avec câble et conducteur)	Solo los dispositivos cableados directamente (con cable y conductor)
@@ -3889,6 +3902,7 @@ Place an interruption point of this name with the next click on the page	Platzie
 Place connection definition point	Verbindungsdefinitionspunkt setzen	Placer un point de définition de liaison	Colocar punto de definición de conexión
 Place connection points	Anschlusspunkte setzen	Placer des points de connexion	Colocar puntos de conexión
 Place cores one by one	Adern einzeln platzieren	Placer les conducteurs un par un	Colocar los conductores uno a uno
+Place device	Betriebsmittel platzieren	Placer l'appareil	Colocar dispositivo
 Place functions of this device	Funktionen dieses Geräts platzieren	Placer des fonctions de cet appareil	Colocar funciones de este equipo
 Place in another representation	In anderer Darstellungsart platzieren	Placer dans une autre représentation	Colocar en otra representación
 Place in schematic	Im Schaltplan platzieren	Placer dans le schéma	Colocar en el esquema
@@ -4367,6 +4381,7 @@ Replace part…	Artikel ersetzen…	Remplacer l'article…	Reemplazar artículo�
 Replace symbol	Symbol ersetzen	Remplacer le symbole	Reemplazar símbolo
 Replace symbol…	Symbol ersetzen…	Remplacer le symbole…	Reemplazar símbolo…
 Replace text	Text ersetzen	Remplacer du texte	Reemplazar texto
+Replace the list…	Liste ersetzen…	Remplacer la liste…	Sustituir la lista…
 Replace the part…	Artikel ersetzen…	Remplacer l'article…	Reemplazar el artículo…
 Replace the symbol of {}	Symbol von {} ersetzen	Remplacer le symbole de {}	Reemplazar el símbolo de {}
 Replace the symbol of {} symbols	Symbol von {} Symbolen ersetzen	Remplacer le symbole de {} symboles	Reemplazar el símbolo de {} símbolos
@@ -4703,6 +4718,7 @@ Select a file to import it	Datei auswählen, um sie zu importieren	Sélectionnez
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Funktionsdefinition auswählen. Projektdefinitionen (fett) können geändert werden und werden in Eigenschaftsbibliotheken gespeichert.	Sélectionnez une définition de fonction. Les définitions de projet (en gras) sont modifiables et enregistrées dans les bibliothèques de propriétés.	Seleccione una definición de función. Las definiciones de proyecto (en negrita) se pueden modificar y se guardan en las bibliotecas de propiedades.
 Select a macro.	Wählen Sie ein Makro.	Sélectionnez une macro.	Selecciona una macro.
 Select a part. Double click adds it to the device.	Wählen Sie einen Artikel. Doppelklick fügt ihn dem Betriebsmittel hinzu.	Sélectionnez un article. Un double-clic l'ajoute à l'appareil.	Selecciona un artículo. Doble clic lo añade al dispositivo.
+Select a part. Double click assigns it to the area.	Wählen Sie einen Artikel. Ein Doppelklick weist ihn dem Bereich zu.	Sélectionnez un article. Un double-clic l'affecte à la zone.	Seleccione un artículo. Un doble clic lo asigna a la zona.
 Select a part. Double click gives it to {}.	Wählen Sie einen Artikel. Doppelklick gibt ihn {}.	Sélectionnez un article. Un double-clic l'attribue à {}.	Selecciona un artículo. Doble clic lo asigna a {}.
 Select a part. Double click puts it in place of {}.	Wählen Sie einen Artikel. Doppelklick setzt ihn an die Stelle von {}.	Sélectionnez un article. Un double-clic le met à la place de {}.	Selecciona un artículo. Doble clic lo pone en lugar de {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Platzierungsschema auswählen. Ein Schema platziert Eigenschaften neben Symbolen; Symbole, die es verwenden, werden bei Änderungen aktualisiert.	Sélectionnez un schéma de placement. Un schéma place des propriétés à côté des symboles ; les symboles qui l'utilisent sont mis à jour lorsqu'il change.	Seleccione un esquema de colocación. Un esquema coloca propiedades junto a los símbolos; los símbolos que lo usan se actualizan cuando cambia.
@@ -4815,6 +4831,7 @@ Shielded drive cables	Geschirmte Antriebsleitungen	Câbles de variateur blindés
 Short circuit	Kurzschluss	Court-circuit	Cortocircuito
 Short circuit and selectivity	Kurzschluss und Selektivität	Court-circuit et sélectivité	Cortocircuito y selectividad
 Short circuit, selectivity, loads, EMC, functional safety and verification against rule sets	Kurzschluss, Selektivität, Lasten, EMV, funktionale Sicherheit und Prüfung gegen Regelwerke	Court-circuit, sélectivité, charges, CEM, sécurité fonctionnelle et vérification par rapport aux jeux de règles	Cortocircuito, selectividad, cargas, CEM, seguridad funcional y verificación frente a conjuntos de reglas
+Short stroke	Kurzer Strich	Trait court	Trazo corto
 Short-circuit currents	Kurzschlussströme	Courants de court-circuit	Corrientes de cortocircuito
 Short-circuit power of the network	Kurzschlussleistung des Netzes	Puissance de court-circuit du réseau	Potencia de cortocircuito de la red
 Shorten ferrule to {} mm	Aderendhülse auf {} mm kürzen	Raccourcir l'embout à {} mm	Acortar la puntera a {} mm
@@ -5220,10 +5237,12 @@ Take over	Übernehmen	Reprendre	Adoptar
 Take over again	Wieder übernehmen	Reprendre	Volver a adoptar
 Take over cut lengths	Schnittlängen übernehmen	Reprendre les longueurs de coupe	Adoptar longitudes de corte
 Take over selected ({})	Ausgewählte übernehmen ({})	Reprendre la sélection ({})	Adoptar seleccionadas ({})
+Take over the connection point designations	Anschlussbezeichnungen übernehmen	Reprendre les désignations des points de raccordement	Adoptar las designaciones de los puntos de conexión
 Take over {} changes	{} Änderungen übernehmen	Reprendre {} modifications	Aplicar {} cambios
 Take page out of its option	Seite aus ihrer Option nehmen	Retirer la page de son option	Sacar la página de su opción
 Take pre-planning from the selected segment	Vorplanung aus dem gewählten Segment übernehmen	Reprendre la préplanification du segment sélectionné	Tomar la preplanificación del segmento seleccionado
 Take project changes	Projektänderungen übernehmen	Reprendre les modifications du projet	Tomar los cambios del proyecto
+Take selection out	Auswahl herausnehmen	Retirer la sélection	Sacar la selección
 Take selection out of its option	Auswahl aus ihrer Option nehmen	Retirer la sélection de son option	Sacar la selección de su opción
 Take single-line from the open page	Einpolig aus der offenen Seite übernehmen	Reprendre l'unifilaire de la page ouverte	Tomar unifilar de la página abierta
 Take the acceptance back	Akzeptanz zurücknehmen	Annuler l'acceptation	Deshacer la aceptación
@@ -5236,6 +5255,8 @@ Take the part off the list	Artikel von der Liste nehmen	Retirer l'article de la 
 Take the room out of the building; it stays where it stands	Raum aus dem Gebäude nehmen; er bleibt, wo er steht	Retirer la pièce du bâtiment ; elle reste où elle est	Sacar la sala del edificio; queda donde está
 Take the row out of the table	Zeile aus der Tabelle nehmen	Retirer la ligne du tableau	Quitar la fila de la tabla
 Take the selection	Auswahl übernehmen	Prendre la sélection	Tomar la selección
+Take the selection into the macro box	Die Auswahl in den Makrokasten aufnehmen	Prendre la sélection dans la boîte de macro	Incluir la selección en la caja de macro
+Take the selection out of the macro box; its items stay on the page	Die Auswahl aus dem Makrokasten freigeben; ihre Elemente bleiben auf der Seite	Libérer la sélection de la boîte de macro ; ses éléments restent sur la page	Liberar la selección de la caja de macro; sus elementos quedan en la página
 Take what the project changed since into the branch as one undo step; the branch then goes on from the project as it is	Übernimmt als ein Rückgängig-Schritt in den Zweig, was das Projekt seitdem geändert hat; der Zweig geht dann vom Projekt aus, wie es jetzt ist	Reprend dans la branche, en une seule étape d'annulation, ce que le projet a modifié depuis ; la branche repart alors du projet tel qu'il est	Lleva a la rama, como un solo paso de deshacer, lo que el proyecto cambió desde entonces; la rama parte luego del proyecto tal como está
 Take with these sides	Mit diesen Seiten übernehmen	Reprendre avec ces côtés	Tomar con estos lados
 Take {} files into the project ({})	{} Dateien ins Projekt übernehmen ({})	Reprendre {} fichiers dans le projet ({})	Incorporar {} archivos al proyecto ({})
@@ -5533,6 +5554,7 @@ The level whose rooms the lighting view shows, or all levels beside each other	D
 The levels at which a value may be set: for the project, in a function definition, for a single object	Die Ebenen, auf denen ein Wert gesetzt werden darf: für das Projekt, in einer Funktionsdefinition, für ein einzelnes Objekt	Les niveaux auxquels une valeur peut être définie : pour le projet, dans une définition de fonction, pour un objet unique	Los niveles en los que se puede fijar un valor: para el proyecto, en una definición de función, para un objeto individual
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Die Ebenen der nach Struktur gruppierten Seiten: Navigator, PDF-Lesezeichen, Inhaltsverzeichnis und Sortierung. Ohne Ebenen werden die Seiten nach ihrer ganzen Kennzeichnung gruppiert.	Les niveaux des pages groupées par structure : navigateur, signets PDF, table des matières et tri. Sans niveaux, les pages sont groupées par leur désignation entière.	Los niveles de las páginas agrupadas por estructura: navegador, marcadores PDF, índice y ordenación. Sin niveles, las páginas se agrupan por su designación completa.
 The library files cannot be checked now: the project is not in a project folder, or an edit is open	Die Bibliotheksdateien können jetzt nicht geprüft werden: Das Projekt liegt in keinem Projektordner, oder eine Bearbeitung ist offen	Les fichiers de bibliothèque ne peuvent pas être vérifiés maintenant : le projet n'est pas dans un dossier de projet, ou une modification est en cours	Los archivos de biblioteca no se pueden comprobar ahora: el proyecto no está en una carpeta de proyecto o hay una edición abierta
+The library in {} was read. It is shown once the open dialog is closed	Die Bibliothek in {} wurde gelesen. Sie wird gezeigt, sobald der offene Dialog geschlossen ist	La bibliothèque dans {} a été lue. Elle s'affichera une fois la boîte de dialogue ouverte fermée	Se leyó la biblioteca de {}. Se mostrará cuando se cierre el diálogo abierto
 The library items of the project with their hashes, changed dates and revisions	Die Bibliothekselemente des Projekts mit Hashes, Änderungsdaten und Revisionen	Les éléments de bibliothèque du projet avec leurs hashs, dates de modification et révisions	Los elementos de biblioteca del proyecto con sus hashes, fechas de cambio y revisiones
 The light distribution of its part	Die Lichtverteilung ihres Artikels	La distribution lumineuse de son article	La distribución luminosa de su artículo
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Das Licht der Räume wird im Hintergrund berechnet; bis dahin zeigt die Beleuchtungsansicht ihre früheren Ergebnisse.	La lumière des salles est calculée en arrière-plan ; d'ici là, la vue d'éclairage affiche leurs résultats précédents.	La luz de las salas se calcula en segundo plano; hasta entonces la vista de iluminación muestra sus resultados anteriores.
@@ -5593,6 +5615,7 @@ The nearest of 255 colours instead of the exact one; black and white become the 
 The net is wired as the drawing and its connection symbols say again	Das Netz wird wieder verdrahtet, wie die Zeichnung und ihre Verbindungssymbole es sagen	Le réseau est de nouveau câblé comme le disent le dessin et ses symboles de liaison	La red se cablea de nuevo como dicen el dibujo y sus símbolos de conexión
 The new features of every version of OpenECraft, one page per version	Die neuen Funktionen jeder Version von OpenECraft, eine Seite je Version	Les nouvelles fonctions de chaque version d'OpenECraft, une page par version	Las nuevas funciones de cada versión de OpenECraft, una página por versión
 The new symbol cuts {} wires	Das neue Symbol trennt {} Verbindungen	Le nouveau symbole coupe {} fils	El nuevo símbolo corta {} cables
+The next click on a page places a device with the part	Der nächste Klick auf eine Seite platziert ein Betriebsmittel mit dem Artikel	Le prochain clic sur une page place un appareil avec l'article	El siguiente clic en una página coloca un dispositivo con el artículo
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Der nächste Klick oder eingegebene Punkt wird Basispunkt dieser Seite: Die Statusleiste zeigt die Koordinaten relativ zu ihm, eingegebene x y beginnen bei ihm; !x y gibt einen Punkt der Seite ein	Le prochain clic ou point saisi devient le point de base de cette page : la barre d'état affiche les coordonnées par rapport à lui et les x y saisis partent de lui ; !x y saisit un point de la page	El siguiente clic o punto escrito pasa a ser el punto base de esta página: la barra de estado muestra las coordenadas respecto a él y los x y escritos parten de él; !x y escribe un punto de la página
 The next point is placed with this type; placed points keep theirs · {} other type · {} turns it	Der nächste Unterbrechungspunkt wird mit diesem Typ platziert; platzierte behalten ihren · {} anderer Typ · {} dreht ihn	Le prochain point est placé avec ce type ; les points placés gardent le leur · {} autre type · {} le tourne	El siguiente punto se coloca con este tipo; los colocados conservan el suyo · {} otro tipo · {} lo gira
 The next symbol is placed with this routing; placed symbols keep theirs · {} next routing · {} turns it	Das nächste Symbol wird mit dieser Verlegung platziert; platzierte Symbole behalten ihre · {} nächste Verlegung · {} dreht es	Le prochain symbole est placé avec ce cheminement ; les symboles placés gardent le leur · {} cheminement suivant · {} le tourne	El siguiente símbolo se coloca con este tendido; los símbolos colocados conservan el suyo · {} siguiente tendido · {} lo gira
@@ -5867,6 +5890,8 @@ The tag of the nearest function in the search direction; moved, it adopts again.
 The target languages changed meanwhile	Die Zielsprachen wurden inzwischen geändert	Les langues cibles ont changé entre-temps	Los idiomas de destino cambiaron entretanto
 The target's state is never overwritten: synchronize the item first	Der Stand des Ziels wird nie überschrieben: Gleichen Sie das Element zuerst ab	L'état de la cible n'est jamais écrasé : synchronisez d'abord l'élément	El estado del destino nunca se sobrescribe: sincronice primero el elemento
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Die Klemmenartikel nennen keine Endhalter oder Abschlussdeckel (technische Daten End bracket, End plate).	Les articles de bornes n'indiquent ni butées d'arrêt ni flasques d'extrémité (données techniques End bracket, End plate).	Los artículos de bornas no indican soportes finales ni tapas finales (datos técnicos End bracket, End plate).
+The terminal parts that fit the terminals of the area	Die Klemmenartikel, die zu den Klemmen des Bereichs passen	Les articles de borne qui conviennent aux bornes de la zone	Los artículos de borne que se ajustan a los bornes de la zona
+The terminals of the area get the connection point designations of the function templates they fill	Die Klemmen des Bereichs bekommen die Anschlussbezeichnungen der Funktionsvorlagen, die sie belegen	Les bornes de la zone reçoivent les désignations des points de raccordement des modèles de fonction qu'elles occupent	Los bornes de la zona reciben las designaciones de los puntos de conexión de las plantillas de función que ocupan
 The tessellation quality sets how finely the curved faces of STEP, IGES, Parasolid and SolidCraft models are divided into triangles; a model that would get too many is divided more coarsely. The unit is that of STEP files without a length unit and of STL and OBJ files. Only the largest body leaves out the parts of a model that do not touch its largest one. The up axis turns a model whose file points Z or X up so that its height lies along Y, as the 3D views have it. They apply to the 3D models of parts and the STEP models of enclosure packages (ZIP) read from now on.	Die Tessellierungsqualität bestimmt, wie fein die gekrümmten Flächen von STEP-, IGES-, Parasolid- und SolidCraft-Modellen in Dreiecke geteilt werden; ein Modell, das zu viele bekäme, wird gröber geteilt. Die Einheit gilt für STEP-Dateien ohne Längeneinheit sowie für STL- und OBJ-Dateien. Nur der größte Körper lässt die Teile eines Modells weg, die seinen größten Körper nicht berühren. Die Hochachse dreht ein Modell, dessen Datei Z oder X nach oben zeigen lässt, so dass seine Höhe entlang Y liegt, wie in den 3D-Ansichten. Sie gelten für die 3D-Modelle von Artikeln und die STEP-Modelle von Gehäusepaketen (ZIP), die ab jetzt gelesen werden.	La qualité de tessellation fixe la finesse avec laquelle les faces courbes des modèles STEP, IGES, Parasolid et SolidCraft sont divisées en triangles ; un modèle qui en aurait trop est divisé plus grossièrement. L'unité est celle des fichiers STEP sans unité de longueur et des fichiers STL et OBJ. Seulement le plus grand corps laisse de côté les parties d'un modèle qui ne touchent pas son plus grand corps. L'axe vertical tourne un modèle dont le fichier oriente Z ou X vers le haut pour que sa hauteur suive Y, comme dans les vues 3D. Ils s'appliquent aux modèles 3D des articles et aux modèles STEP des paquets d'armoire (ZIP) lus à partir de maintenant.	La calidad de teselado fija con qué finura se dividen en triángulos las caras curvas de los modelos STEP, IGES, Parasolid y SolidCraft; un modelo que tendría demasiados se divide más grueso. La unidad es la de los archivos STEP sin unidad de longitud y la de los archivos STL y OBJ. Solo el cuerpo más grande deja fuera las partes de un modelo que no tocan su cuerpo más grande. El eje vertical gira un modelo cuyo archivo orienta Z o X hacia arriba para que su altura siga Y, como en las vistas 3D. Se aplican a los modelos 3D de artículos y a los modelos STEP de los paquetes de armario (ZIP) leídos a partir de ahora.
 The text as it is written	Der Text, wie er geschrieben ist	Le texte tel qu'il est écrit	El texto tal como está escrito
 The text has an error: correct it on the Text tab to edit its elements.	Der Text enthält einen Fehler: Korrigieren Sie ihn auf der Registerkarte Text, um seine Elemente zu bearbeiten.	Le texte contient une erreur : corrigez-la dans l'onglet Texte pour modifier ses éléments.	El texto tiene un error: corríjalo en la pestaña Texto para editar sus elementos.
@@ -6745,12 +6770,14 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} devices placed, {} wires routed ({} m)	{} Betriebsmittel platziert, {} Leitungen verlegt ({} m)	{} appareils placés, {} fils cheminés ({} m)	{} dispositivos colocados, {} hilos tendidos ({} m)
 {} devices renamed	{} Betriebsmittel umbenannt	{} appareils renommés	{} dispositivos renombrados
 {} differences to {}	{} Unterschiede zu {}	{} différences avec {}	{} diferencias con {}
+{} do not fit	{} passen nicht	{} ne conviennent pas	{} no encajan
 {} does not exist	{} existiert nicht	{} n'existe pas	{} no existe
 {} doors	{} Türen	{} portes	{} puertas
 {} down conductors with test joints, {} m of conductors	{} Ableitungen mit Trennstellen, {} m Leitungen	{} conducteurs de descente avec bornes de contrôle, {} m de conducteurs	{} bajantes con puntos de seccionamiento, {} m de conductores
 {} drawn bus connections entered	{} gezeichnete Busverbindungen übernommen	{} liaisons bus dessinées reprises	{} conexiones de bus dibujadas introducidas
 {} elements selected	{} Elemente ausgewählt	{} éléments sélectionnés	{} elementos seleccionados
 {} entries in {}	{} Einträge in {}	{} entrées dans {}	{} entradas en {}
+{} entries read into the list of monitored parts	{} Einträge in die Liste der überwachten Artikel eingelesen	{} entrées lues dans la liste des articles surveillés	{} entradas leídas en la lista de artículos supervisados
 {} errors	{} Fehler	{} erreurs	{} errores
 {} errors, 1 warning	{} Fehler, 1 Warnung	{} erreurs, 1 avertissement	{} errores, 1 advertencia
 {} errors, {} warnings	{} Fehler, {} Warnungen	{} erreurs, {} avertissements	{} errores, {} advertencias

@@ -3234,6 +3234,7 @@ The labeling scheme comes from the standard {}: copy it to change it	O esquema d
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	O último salvamento falhou: {}. As suas alterações não estão salvas no servidor de projetos; o salvamento automático tenta novamente.
 The level whose rooms the lighting view shows, or all levels beside each other	O nível cujas salas a vista de iluminação mostra, ou todos os níveis lado a lado
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Os níveis das páginas agrupadas por estrutura: navegador, marcadores PDF, sumário e ordenação. Sem níveis, as páginas são agrupadas por sua designação completa.
+The library in {} was read. It is shown once the open dialog is closed	A biblioteca em {} foi lida. Será mostrada quando a caixa de diálogo aberta for fechada
 The light distribution of its part	A distribuição luminosa de sua peça
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	A luz das salas é calculada em segundo plano; até então a vista de iluminação mostra seus resultados anteriores.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	A luz das salas é calculada sempre que elas mudam; enquanto é calculada, isto a interrompe e a inicia novamente para as salas deixadas de fora
