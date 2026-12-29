@@ -444,6 +444,8 @@ pub struct App {
     library_sync: library_sync_ui::LibrarySyncUi,
     /// Those of the other open projects with something to answer, by their numbers.
     library_syncs: std::collections::BTreeMap<u32, library_sync_ui::LibrarySyncUi>,
+    /// The folders read beside the window for the syncs of all open projects.
+    library_reads: library_sync_ui::LibraryReads,
     /// The time of the input at the last look at the library files of the project folder.
     library_polled: f64,
     /// The projects just opened whose master library is to be looked at (roadmap 3.5 PR 2).
@@ -942,6 +944,7 @@ impl App {
             standards_ui: Default::default(),
             library_sync: Default::default(),
             library_syncs: Default::default(),
+            library_reads: Default::default(),
             library_polled: 0.0,
             library_master_due: BTreeSet::new(),
             library_masters: library_sync_ui::MasterTrust { trusted: trusted_masters, asking: Vec::new() },

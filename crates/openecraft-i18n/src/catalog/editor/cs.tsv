@@ -3234,6 +3234,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Schéma pop
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Poslední uložení se nezdařilo: {}. Vaše změny nejsou uloženy na projektovém serveru; automatické ukládání to zkusí znovu.
 The level whose rooms the lighting view shows, or all levels beside each other	Podlaží, jehož místnosti zobrazení osvětlení ukazuje, nebo všechna podlaží vedle sebe
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Úrovně stránek seskupených podle struktury: navigátor, záložky PDF, obsah a řazení. Bez úrovní se stránky seskupují podle celého označení.
+The library in {} was read. It is shown once the open dialog is closed	Knihovna v {} byla načtena. Zobrazí se po zavření otevřeného dialogu
 The light distribution of its part	Rozložení svítivosti jeho artiklu
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Světlo místností se počítá na pozadí; do té doby zobrazení osvětlení ukazuje jejich dřívější výsledky.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Světlo místností se počítá při každé jejich změně; během výpočtu ho toto zastaví a znovu spustí pro vynechané místnosti
