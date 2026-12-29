@@ -3411,6 +3411,87 @@ fn report_blocks_that_follow_without_a_change_do_not_hold_back_the_checks() {
     assert!(s.check_request(&plugins).is_some(), "the block changed nothing: no write waits for a commit");
 }
 
+/// Only the wiring told whether a routing found by the worker of the page is of the project: after an edit that leaves the
+/// wiring as it is (here the reserve of the cables) the old routes were kept for good.
+#[test]
+fn a_routing_found_elsewhere_is_not_taken_for_a_project_edited_meanwhile() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let worker = |s: &Session| search_routing(&serde_json::to_string(&*s.prj).unwrap(), openecraft_i18n::lang().code(), "").unwrap();
+    let longer = |s: &mut Session| {
+        s.prj.test_edit().layout.routing.cable_reserve += 500.0;
+    };
+    let show = |s: &mut Session| {
+        for _ in 0..2 {
+            s.opening_shown();
+            s.refresh(&plugins, false);
+        }
+        assert!(s.opening().is_none());
+    };
+    let mut s = Session::new(demo_project(), None);
+    s.threaded = false;
+    s.search_routing_elsewhere(true);
+    show(&mut s);
+    // The routing of the project as it is now is asked for, found and taken.
+    let settle = |s: &mut Session, on: &str| {
+        assert!(s.analysis.routes_pending && s.routing_wanted(), "{on}: the project as it is now is to be searched");
+        let found = worker(s);
+        s.routing_asked();
+        s.routing_found(Some(&found));
+        s.refresh(&plugins, false);
+        assert!(!s.analysis.routes_pending && !s.routing(), "{on}");
+        assert_eq!(s.analysis.routing, Analysis::build(&s.prj).routing, "{on}: as routed at once");
+    };
+    let before = s.analysis.routing.clone();
+    longer(&mut s);
+    s.commit(true);
+    s.refresh(&plugins, false);
+    settle(&mut s, "an edit");
+    assert_ne!(s.analysis.routing, before, "the reserve shows in the lengths");
+
+    // A gesture writes to the project and is not committed when the answer comes.
+    longer(&mut s);
+    s.commit(true);
+    s.refresh(&plugins, false);
+    let found = worker(&s);
+    s.routing_asked();
+    longer(&mut s);
+    s.routing_found(Some(&found));
+    s.refresh(&plugins, true);
+    assert!(s.analysis.routes_pending && !s.routing_wanted(), "nothing is searched before the gesture ends");
+    s.commit(true);
+    s.refresh(&plugins, false);
+    settle(&mut s, "a gesture");
+
+    // An edit after the answer, before the analysis: the answer of a plugin to an event.
+    longer(&mut s);
+    s.commit(true);
+    s.refresh(&plugins, false);
+    let found = worker(&s);
+    s.routing_asked();
+    s.routing_found(Some(&found));
+    longer(&mut s);
+    s.commit(true);
+    s.refresh(&plugins, false);
+    settle(&mut s, "an edit after the answer");
+
+    // A project being opened that is edited while its routing is searched.
+    let mut s = Session::new(demo_project(), None);
+    s.threaded = false;
+    s.search_routing_elsewhere(true);
+    let found = worker(&s);
+    s.await_routing();
+    longer(&mut s);
+    s.commit(true);
+    s.routing_found(Some(&found));
+    assert!(s.routes_here(), "it is to be searched again");
+    let found = worker(&s);
+    s.await_routing();
+    s.routing_found(Some(&found));
+    assert!(!s.routes_here());
+    show(&mut s);
+    assert_eq!(s.analysis.routing, Analysis::build(&s.prj).routing, "the project opened");
+}
+
 #[test]
 fn a_routing_found_after_cancel_does_not_check_again() {
     let (mut s, plugins) = checked_elsewhere();
