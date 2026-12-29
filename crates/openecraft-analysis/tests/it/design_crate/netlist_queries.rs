@@ -1593,3 +1593,50 @@ fn the_pages_as_drawn_are_held_only_while_a_net_needs_them() {
         }
     }
 }
+
+/// What a net keeps of its wiring beside the drawing, and what its wires run through, stay when a symbol is moved with its
+/// wires: the order set by hand, the order of a release and the devices a conductor passes.
+#[test]
+fn moves_with_wires_keep_set_orders_and_passed_devices() {
+    use openecraft_core::model::connection::PinKey;
+    let mut k = openecraft_core::testkit::Kit::new();
+    // Drawn against the order of the page, so that a chain found on undrawn pages would show.
+    let ids = [("-K1", 140.0), ("-K2", 60.0), ("-K3", 100.0), ("-K4", 20.0)].map(|(tag, x)| k.sym("coil", x, 80.0, tag, ""));
+    for w in ids.windows(2) {
+        k.wire_at((w[0], 0), (w[1], 0));
+    }
+    let (q, t, m) = (k.sym("cb1", 200.0, 60.0, "-Q1", ""), k.sym("ct", 200.0, 100.0, "-T1", ""), k.sym("coil", 200.0, 140.0, "-K5", ""));
+    k.wire_at((q, 1), (t, 0));
+    k.wire_at((t, 1), (m, 0));
+    let mut drawn = k.prj;
+    drawn.pages[0].symbols.iter_mut().filter(|s| s.id == t).for_each(|s| drop(s.values.insert(openecraft_core::functions::CONDUCTOR_PASSES.into(), "true".into())));
+    let by_hand = {
+        let mut prj = drawn.clone();
+        let open = Netlist::build(&prj, false);
+        let wire = prj.pages[0].wires[0].id;
+        openecraft_core::conndef::set_order(&mut prj, &open, 0, wire, [ids[2], ids[0], ids[3], ids[1]].map(|id| PinKey(id, 0)).to_vec(), false, false).unwrap();
+        prj
+    };
+    let released = {
+        let mut prj = drawn.clone();
+        openecraft_core::revision::create(&mut prj, "A", "2026-12-28", "Kim", "", true);
+        // The connection points it leaves out follow in the order of the page.
+        prj.revisions[0].wiring = vec![[ids[2], ids[0]].map(|id| PinKey(id, 0)).to_vec()];
+        prj
+    };
+    let passed = |prj: &Project| legacy_connections(prj).iter().filter(|c| c.feedthroughs == ["-T1"]).count();
+    for (what, mut prj) in [("drawn", drawn), ("by hand", by_hand), ("released", released)] {
+        let mut q = NetQueries::default();
+        assert_same(&prj, &mut q, what);
+        assert_eq!(passed(&prj), 1, "{what}: a conductor runs through the transformer");
+        for si in 0..prj.pages[0].symbols.len() {
+            let after = moved_with_wires(&prj, 0, si, p(0.0, 2.0));
+            becomes_same(&mut prj, after, &mut q, &format!("{what}, symbol {si}"));
+            assert_eq!(passed(&prj), 1, "{what}, symbol {si}");
+        }
+    }
+}
+
+fn legacy_connections(prj: &Project) -> Vec<openecraft_core::netlist::Connection> {
+    openecraft_core::netlist::connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false))
+}
