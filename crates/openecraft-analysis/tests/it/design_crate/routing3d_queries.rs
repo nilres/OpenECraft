@@ -308,11 +308,13 @@ fn the_routing_is_kept_when_a_device_it_does_not_read_gets_another_tag() {
         assert_eq!(cache.recomputed("route_jobs") - listed, 1, "{key}: the next analysis is compared with this project");
         assert_eq!(cache.recomputed("routing_component"), routed, "{key}: nothing is routed again");
 
-        // The row of a device in the panel layout is read.
-        let placed = prj.layout.enclosures.iter().flat_map(|e| &e.items).map(|i| i.tag.clone()).find(|t| prj.devices.contains_key(t.as_str())).expect("a placed device");
+        // The row of a device in the panel layout is read, and that of one in a fluid device group: the press has no layout.
+        let placed = prj.layout.enclosures.iter().flat_map(|e| &e.items).map(|i| i.tag.clone());
+        let grouped = prj.fluid.groups.iter().flat_map(|g| &g.members).map(|t| t.as_str().to_string());
+        let read = placed.chain(grouped).find(|t| prj.devices.contains_key(t.as_str())).unwrap_or_else(|| panic!("{key}: a device the router reads"));
         let mut other = prj.clone();
-        other.devices.entry(placed).or_default().description.push('x');
-        assert!(kept(&other, &mut of(&other).0, &conns, &open, &mut cache).is_none(), "{key}: a placed device");
+        other.devices.entry(read).or_default().description.push('x');
+        assert!(kept(&other, &mut of(&other).0, &conns, &open, &mut cache).is_none(), "{key}: a device the router reads");
 
         // Any symbol: where the routing is kept, it is the one found anew.
         let symbols: Vec<(usize, usize)> = start.pages.iter().enumerate().flat_map(|(pi, pg)| (0..pg.symbols.len()).map(move |si| (pi, si))).collect();
@@ -375,11 +377,15 @@ fn a_terminal_that_comes_to_a_strip_on_busbars_or_leaves_it_has_the_routes_searc
     let mut full = start.clone();
     retag(&mut full, page, "-X98", "2", "-X97");
 
+    // The nets without a name are numbered through the pages: only a new terminal behind all others leaves the wires the
+    // names of their nets.
+    let last = (0..start.pages.len()).rev().find(|i| start.analysed(&start.pages[*i])).unwrap();
+
     type Edit<'a> = (&'a str, &'a Project, [usize; 2], &'a dyn Fn(&mut Project));
     let edits: [Edit; 5] = [
         ("the only terminal of another strip comes to it", &start, [1, 2], &|prj| retag(prj, page, "-X98", "2", "-X97")),
         ("one leaves it for a new strip", &full, [2, 1], &|prj| retag(prj, page, "-X97", "2", "-X98")),
-        ("a new one is placed", &start, [1, 2], &|prj| add(prj, page, "-X97", "3")),
+        ("a new one is placed", &start, [1, 2], &|prj| add(prj, last, "-X97", "3")),
         // No name comes or goes, so nothing but the terminals tells it.
         ("one of two comes to it", &two, [1, 2], &|prj| retag(prj, page, "-X98", "2", "-X97")),
         ("a strip that is not placed gets another tag", &start, [1, 1], &|prj| retag(prj, page, "-X98", "2", "-X99")),
@@ -393,7 +399,8 @@ fn a_terminal_that_comes_to_a_strip_on_busbars_or_leaves_it_has_the_routes_searc
         edit(&mut prj);
         assert_eq!([on_bars(before), on_bars(&prj)], terminals, "{name}: terminals on the bars");
         let (now, conns, open) = of(&prj);
-        assert!(now == wiring && jobs(&prj, &now, &conns, &open) == to_route, "{name}: the same is to be routed");
+        assert!(now == wiring, "{name}: the same wires");
+        assert!(jobs(&prj, &now, &conns, &open) == to_route, "{name}: the same is to be routed");
         let given = kept(&prj, &mut now.clone(), &conns, &open, &mut cache);
         assert_eq!(given.is_some(), terminals[0] == terminals[1], "{name}");
         let (mut held, mut anew) = (now.clone(), now);
