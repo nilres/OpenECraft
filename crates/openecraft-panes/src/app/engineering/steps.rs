@@ -137,7 +137,7 @@ pub enum Open {
 
 /// The commands of the terminal strip plugin the strip pane runs are there.
 pub fn terminals_on(plugins: &Plugins) -> bool {
-    ["set_strip", "set_jumper_kind", "jumpers_from_drawing", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "set_main_terminals", "assign_main_terminal", "set_area_part", "set_terminals_open", "swap_terminal_sides", "terminal_sides_by_location", "number_terminals", "add_strip_accessory", "move_strip_accessory", "remove_strip_accessory", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
+    ["set_strip", "set_jumper_kind", "jumpers_from_drawing", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "optimize_terminals", "set_main_terminals", "assign_main_terminal", "set_area_part", "set_terminals_open", "swap_terminal_sides", "terminal_sides_by_location", "number_terminals", "add_strip_accessory", "move_strip_accessory", "remove_strip_accessory", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks of the strip pane that run its commands are unavailable.

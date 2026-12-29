@@ -66,6 +66,8 @@ pub enum Event {
     HostKey(super::Seen),
     /// The host's user did not let this computer in to follow the project: why. Asked again later.
     Denied(String),
+    /// What the guest shows may lack changes of the host, which is there: why. Told once until the guest follows again.
+    Behind(String),
 }
 
 /// The guest of the host of a project folder: see the module.
@@ -104,6 +106,8 @@ struct Link {
 
 /// What [`Link::told`] holds after a denial: no code.
 const DENIED: &str = "denied";
+/// How many folds in a row the host refuses before the guest is told that it waits for them ([`Event::Behind`]).
+const REFUSED_FOLDS: u32 = 3;
 
 impl Link {
     fn tell(&self, event: Event) {
@@ -129,10 +133,11 @@ impl Link {
     }
 
     /// Asks the host to fold and reads the files: the number they hold and the project. The
-    /// host's fold may fail for a while (a file held by another program): asked again then. A
+    /// host's fold may fail for a while (a file held by another program): asked again then, unless
+    /// the host gives the project itself ([`Client::project`]). A
     /// host that is not at its address ([`Failed::OtherKey`], a few times in a row) is gone.
     fn reload(&self, stop: &AtomicBool) -> Result<(u64, Box<Project>), String> {
-        let mut other_key = 0;
+        let (mut other_key, mut refused) = (0, 0);
         let mut told = None;
         loop {
             match self.client.fold() {
@@ -161,8 +166,15 @@ impl Link {
                     other_key += 1;
                     std::thread::sleep(RETRY / 10);
                 }
-                Err(_) if !stop.load(Ordering::SeqCst) => {
-                    other_key = 0;
+                Err(failed) if !stop.load(Ordering::SeqCst) => {
+                    // A number no file can hold keeps the host from writing: it gives the project itself.
+                    if let Some((seq, project)) = self.client.project() {
+                        return Ok((seq, Box::new(project)));
+                    }
+                    (other_key, refused) = (0, refused + 1);
+                    if refused == REFUSED_FOLDS {
+                        self.tell(Event::Behind(failed.to_string()));
+                    }
                     std::thread::sleep(RETRY);
                 }
                 Err(failed) => return Err(failed.to_string()),
@@ -324,7 +336,7 @@ fn send(link: &Link, todo: &Receiver<Job>, stop: &AtomicBool) {
         }
         link.tell(match failed {
             Failed::NotAdmitted(why) | Failed::Denied(why) => Event::NotAdmitted { ids, why },
-            Failed::Refused(why) | Failed::Unanswered(why) | Failed::OtherKey(why) | Failed::Waiting(_, why) => Event::Refused { ids, why },
+            Failed::Refused(why) | Failed::Unanswered(why) | Failed::OtherKey(why) | Failed::Waiting(_, why) | Failed::Unread(why) => Event::Refused { ids, why },
         });
         before = false;
         if link.tell_reload(stop).is_none() {
@@ -346,6 +358,7 @@ fn follow(link: &Link, stop: &AtomicBool) {
     let (mut after, mut epoch) = (0, 0);
     let mut backoff = Duration::ZERO;
     let mut other_key = 0;
+    let mut behind = false;
     while !stop.load(Ordering::SeqCst) {
         let asked = link.client.since(after, epoch);
         other_key = if matches!(asked, Err(Failed::OtherKey(_))) { other_key + 1 } else { 0 };
@@ -355,6 +368,7 @@ fn follow(link: &Link, stop: &AtomicBool) {
         match asked {
             Ok(Answer::Since { txns, .. }) => {
                 backoff = Duration::ZERO;
+                behind = false;
                 for (seq, txn) in txns {
                     after = after.max(seq);
                     link.tell(Event::Txn { seq, txn });
@@ -392,6 +406,16 @@ fn follow(link: &Link, stop: &AtomicBool) {
                     link.tell(Event::Denied(why));
                 }
                 std::thread::sleep(FOLLOW_BACKOFF);
+            }
+            // Those transactions are passed over: the files read after a fold hold them, or the host tells why it cannot write.
+            Err(Failed::Unread(why)) => {
+                if !std::mem::replace(&mut behind, true) {
+                    link.tell(Event::Behind(why));
+                }
+                backoff = (backoff * 2).clamp(RETRY / 10, FOLLOW_BACKOFF);
+                std::thread::sleep(backoff);
+                let Some(seq) = link.tell_reload(stop) else { return };
+                after = after.max(seq);
             }
             Err(Failed::Refused(_) | Failed::NotAdmitted(_) | Failed::OtherKey(_)) => {
                 backoff = (backoff * 2).clamp(RETRY / 10, FOLLOW_BACKOFF);

@@ -242,6 +242,13 @@ marcado *no está en el artículo* no existe en el artículo, y una línea debaj
 que le faltan al cable. Si el artículo es desconocido o no indica conductores, la línea dice que no se ha verificado nada.
 `list_cable_cores` responde lo mismo con `in_part` en cada conductor y `missing`.
 
+*Sección alternativa* en las propiedades de un cable contiene un segundo valor en otra unidad, por ejemplo `16 AWG` junto a
+`1.5 mm²`. Se escribe a mano; ni el dimensionado ni la elección de artículos la lee. Las definiciones de informe propias y las
+vistas la leen como `cable.alternative_cross_section`. El cable en breve sale de sus datos: `cable.size` (`4G1.5 mm²` con un
+conductor de protección, si no `4x1.5 mm²`), `cable.type_size` con el tipo delante salvo que este ya nombre el tamaño, y
+`cable.size_length` y `cable.type_size_length` con la longitud en la unidad de las longitudes de cables. Sin conductores o sin
+sección el tamaño queda vacío.
+
 La *Tensión nominal* de un cable es la de su artículo o la introducida en la ventana *Cables* (`set_cable --voltage "300/500 V"`);
 de dos valores cuenta la que hay entre los conductores. Elegir otro artículo que indica una tensión borra la entrada. La comprobación
 *Tensión nominal de los cables* y el navegador de cables la comparan con las tensiones de los potenciales que lleva el cable: una
@@ -270,6 +277,10 @@ nombra. Trazada sobre hilos de un cable, la línea es de ese cable y da sus cond
 orden de los conductores, sin el conductor de protección. Escribir los conductores como `2x2x0.5` también lo hace, igual que un
 artículo de cable cuyos datos los nombran (`Core pairs: 1 1 2 2`). La propiedad *Pares de conductores* del cable admite cualquier otra
 división. Cada conductor muestra su par en el navegador, y la comprobación `cable_cores` notifica un par de un solo conductor.
+
+*Par de conductores* en las propiedades de un punto de definición de conexión (`pair` de sus comandos) indica el par al que pertenece su conexión:
+Reasignar conductores, Recopilar conexiones y una línea de definición solo la ponen en un conductor de ese par, y `cable_cores` notifica un conductor
+de otro par. Si el campo queda vacío, sirve cualquier conductor.
 
 **Recopilar conexiones** en el mismo menú encuentra los hilos junto a un cable: conexiones que no están en ningún
 cable ni mazo, que no son puentes y que unen los mismos dos aparatos que una conexión dibujada del cable. Cada

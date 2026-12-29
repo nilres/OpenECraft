@@ -4,7 +4,7 @@
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_core::issue::Issue;
-use openecraft_core::model::Project;
+use openecraft_core::model::{unreadable::unknown, Project};
 use openecraft_core::parts::{self, Part, PartFilter, PartsDb};
 use openecraft_core::store::parts_index::Narrowing;
 use openecraft_core::strips::{self, area_parts};
@@ -130,8 +130,20 @@ pub struct PendingDrop {
 /// Id of the part selection window.
 const SELECTOR: &str = "part_selection";
 
+/// The terminals of a strip a part is chosen for.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TerminalScope {
+    /// Their symbols; none: the whole strip.
+    pub ids: Option<Vec<u64>>,
+    pub count: usize,
+    /// What the part selection calls them, such as `-X1:4`.
+    pub name: String,
+}
+
 struct SelectRequest {
     tag: String,
+    /// The part is for these terminals of the strip `tag`, not for the device.
+    terminals: Option<TerminalScope>,
     /// The assigned part the chosen one replaces; `None` adds it to the device.
     replace: Option<String>,
     /// The main terminal whose area of the terminal strip `tag` gets the part, instead of the whole device.
@@ -143,6 +155,8 @@ struct SelectRequest {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Choice {
     pub tag: String,
+    /// The terminals of the strip `tag` it is for; none: for the device.
+    pub terminals: Option<TerminalScope>,
     pub number: String,
     pub replace: Option<String>,
     /// The optional accessories and accessory lists chosen with the part.
@@ -293,6 +307,7 @@ impl PartsUi {
     /// was requested for.
     pub fn assign_model(&mut self, name: &str, model: pe::Model, db: &mut PartsDb, prj: &mut Project) -> Result<String, String> {
         let (source, number) = self.model_target.take().ok_or("no part selected for the model")?;
+        self.editor.offer_views(&number, &model);
         let assigned = match source {
             Source::Database => db.change(&number, |part| pe::assign_model(part, name, model)),
             Source::Project => prj.parts.iter_mut().find(|p| p.number == number).map(|part| pe::assign_model(part, name, model)),
@@ -460,20 +475,31 @@ impl PartsUi {
 
     /// Opens the part selection dialog for a device, to add a part to it.
     pub fn select_for(&mut self, tag: &str) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), replace: None, area: None });
+        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: None, replace: None, area: None });
         self.sel_part = None;
     }
 
     /// Opens the part selection dialog for a device, to replace its part `old`.
     pub fn replace_for(&mut self, tag: &str, old: &str) {
-        self.select = Some(SelectRequest { tag: tag.to_string(), replace: Some(old.to_string()), area: None });
+        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: None, replace: Some(old.to_string()), area: None });
         self.sel_part = None;
     }
 
     /// Opens the part selection dialog for the area of the terminal strip `strip` that begins at main terminal `id`.
     pub fn select_for_area(&mut self, strip: &str, id: u64) {
-        self.select = Some(SelectRequest { tag: strip.to_string(), replace: None, area: Some(id) });
+        self.select = Some(SelectRequest { tag: strip.to_string(), terminals: None, replace: None, area: Some(id) });
         self.sel_part = None;
+    }
+
+    /// Opens the part selection dialog for terminals of the strip `tag`.
+    pub fn terminals_for(&mut self, tag: &str, terminals: TerminalScope) {
+        self.select = Some(SelectRequest { tag: tag.to_string(), terminals: Some(terminals), replace: None, area: None });
+        self.sel_part = None;
+    }
+
+    /// The terminals the open part selection is for.
+    pub fn terminals(&self) -> Option<&TerminalScope> {
+        self.select.as_ref()?.terminals.as_ref()
     }
 
     /// The assigned part the open part selection replaces, if it replaces one.
@@ -534,7 +560,11 @@ impl PartsUi {
                                 false => parts::unique_number(listed(source, db, prj), &format!("{}_COPY", p.number)),
                             };
                             self.selected = Some(p.number.clone());
+                            let to = p.number.clone();
                             add(source, db, prj, p);
+                            if source == Source::Project {
+                                unknown::carry(prj, number, &to);
+                            }
                         }
                     }
                     if self.checked_parts.is_empty() {
@@ -628,6 +658,7 @@ impl PartsUi {
                         Source::Database => db.get_mut(&selected),
                         Source::Project => prj.parts.iter_mut().find(|p| p.number == selected),
                     };
+                    let mut renamed = None;
                     match part.filter(|_| self.selected.is_some()) {
                         Some(part) => {
                             let why = self.kept.as_ref().filter(|_| source == Source::Project);
@@ -644,6 +675,7 @@ impl PartsUi {
                             actions.extend(self.editor.edit_symbol.take().map(PartsAction::EditSymbol));
                             if part.number != selected {
                                 self.selected = Some(part.number.clone());
+                                renamed = (source == Source::Project).then(|| part.number.clone());
                             }
                         }
                         None => {
@@ -654,6 +686,9 @@ impl PartsUi {
                                 Source::Project => ui.label(tr("Project parts are the copies stored in this project; they are used for the bill of materials and the project check.")),
                             };
                         }
+                    }
+                    if let Some(to) = renamed {
+                        unknown::carry(prj, &selected, &to);
                     }
                     if let Some(number) = self.selected.as_deref().filter(|_| source == Source::Database) {
                         // The variants of the part take what was changed.
@@ -843,6 +878,7 @@ impl PartsUi {
     pub fn selector(&mut self, ctx: &egui::Context, db: &PartsDb, prj: &Project) -> Option<Choice> {
         let req = self.select.as_ref()?;
         let tag = req.tag.clone();
+        let terminals = req.terminals.clone();
         let mut replace = req.replace.clone();
         let area = req.area;
         let wish = area.and_then(|id| area_wish(prj, &tag, id));
@@ -876,7 +912,7 @@ impl PartsUi {
         let main = parts::main_kind(prj, &tag);
         // The list takes the room left between the rows above and below it: sized from the
         // available height, the window grew by those rows every frame up to the screen.
-        let title = wish.as_ref().map_or_else(|| tag.clone(), |w| format!("{tag}: {}", w.title));
+        let title = wish.as_ref().map_or_else(|| terminals.as_ref().map_or(&tag, |t| &t.name).clone(), |w| format!("{tag}: {}", w.title));
         let window = egui::Window::new(tr_fmt!("Part selection – {}", title)).id(egui::Id::unique(SELECTOR));
         // Bounded like the floating panes, so that its title bar and close button stay on screen.
         let screen = ctx.content_rect();
@@ -889,7 +925,7 @@ impl PartsUi {
                     if wish.is_some() {
                         ui.checkbox(&mut self.sel_designations, tr("Take over the connection point designations"))
                             .on_hover_text(tr("The terminals of the area get the connection point designations of the function templates they fill"));
-                    } else if !assigned.is_empty() || replace.is_some() {
+                    } else if terminals.is_none() && (!assigned.is_empty() || replace.is_some()) {
                         ui.separator();
                         let mode = |r: &Option<String>| r.as_ref().map_or_else(|| tr("Add to the device's parts").to_string(), |n| tr_fmt!("Replace {}", n));
                         egui::ComboBox::from_id_salt("sel_replace")
@@ -909,10 +945,13 @@ impl PartsUi {
             });
             egui::Panel::bottom("sel_buttons").show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    let button = |ui: &mut egui::Ui| match &replace {
-                        None if wish.is_some() => icons::text_button(ui, Icon::Check, tr("Assign to the area")),
-                        Some(old) => icons::text_button(ui, Icon::ReplaceSymbol, &tr_fmt!("Replace {}", old)),
-                        None => icons::text_button(ui, Icon::Check, tr("Add to device")),
+                    let button = |ui: &mut egui::Ui| match (&terminals, &replace) {
+                        _ if wish.is_some() => icons::text_button(ui, Icon::Check, tr("Assign to the area")),
+                        (Some(t), _) if t.ids.is_none() => icons::text_button(ui, Icon::Check, tr("Use for the whole strip")),
+                        (Some(t), _) if t.count == 1 => icons::text_button(ui, Icon::Check, tr("Use for this terminal")),
+                        (Some(t), _) => icons::text_button(ui, Icon::Check, &tr_fmt!("Use for {} terminals", t.count)),
+                        (None, Some(old)) => icons::text_button(ui, Icon::ReplaceSymbol, &tr_fmt!("Replace {}", old)),
+                        (None, None) => icons::text_button(ui, Icon::Check, tr("Add to device")),
                     };
                     if ui.add_enabled_ui(self.sel_part.is_some(), button).inner.clicked() {
                         chosen = self.sel_part.clone();
@@ -952,7 +991,7 @@ impl PartsUi {
                                         Ok(open) => _ = ui.weak(tr_fmt!("{} open templates", open)),
                                         Err(why) => _ = ui.colored_label(crate::style::warning(), why),
                                     }
-                                } else if replace.is_none() {
+                                } else if replace.is_none() && terminals.is_none() {
                                     offered_accessories(ui, prj, db, &tag, p, &mut self.sel_accessories.1);
                                 }
                                 // Of the project where the database has none of the number.
@@ -963,10 +1002,11 @@ impl PartsUi {
                                 }
                             }
                             None => {
-                                ui.weak(match &replace {
-                                    Some(old) => tr_fmt!("Select a part. Double click puts it in place of {}.", old),
-                                    None if wish.is_some() => tr("Select a part. Double click assigns it to the area.").to_string(),
-                                    None => tr("Select a part. Double click adds it to the device.").to_string(),
+                                ui.weak(match (&terminals, &replace) {
+                                    _ if wish.is_some() => tr("Select a part. Double click assigns it to the area.").to_string(),
+                                    (Some(t), _) => tr_fmt!("Select a part. Double click gives it to {}.", t.name),
+                                    (None, Some(old)) => tr_fmt!("Select a part. Double click puts it in place of {}.", old),
+                                    (None, None) => tr("Select a part. Double click adds it to the device.").to_string(),
                                 });
                             }
                         }
@@ -980,8 +1020,8 @@ impl PartsUi {
             req.replace.clone_from(&replace);
         }
         // A double click takes the part marked before it with its accessories, another part alone.
-        let accessories = if chosen == self.sel_accessories.0 && replace.is_none() { std::mem::take(&mut self.sel_accessories.1).into_iter().collect() } else { Vec::new() };
-        chosen.map(|number| Choice { tag, number, replace, accessories, area: area.map(|id| (id, self.sel_designations)) })
+        let accessories = if chosen == self.sel_accessories.0 && replace.is_none() && terminals.is_none() { std::mem::take(&mut self.sel_accessories.1).into_iter().collect() } else { Vec::new() };
+        chosen.map(|number| Choice { tag, terminals, number, replace, accessories, area: area.map(|id| (id, self.sel_designations)) })
     }
 }
 

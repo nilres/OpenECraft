@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Zbiorcza zamiana symboli
 Bundle Ø	Ø wiązki
 Bus	Magistrala
-Bus system	System magistrali
 Bus systems	Systemy magistral
 Bus topology	Topologia magistrali
 Busbar systems in the duct and rail totals	Systemy szyn zbiorczych w sumach kanałów i szyn
@@ -1037,7 +1036,6 @@ Empty: the title of the report	Puste: tytuł raportu
 Enclosure system	System obudów
 Enclosure {} added	Dodano obudowę {}
 Enclosure {} added in room {}	Dodano obudowę {} w pomieszczeniu {}
-Enclosure {} kg, mounted parts {} kg	Obudowa {} kg, zamontowane części {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Obudowy (+CAB1), urządzenia (-M1) i lokalizacje maszyn (+M1) w węzłach
 Enclosures and rooms	Obudowy i pomieszczenia
 Enclosures, devices to place and placed devices	Obudowy, urządzenia do umieszczenia i umieszczone
@@ -1376,7 +1374,6 @@ Identifiers of the structure management	Identyfikatory zarządzania strukturą
 Identifying letters	Litery kodu
 Illuminance outside	Natężenie oświetlenia na zewnątrz
 Image drawn when the part has no picture	Obraz rysowany, gdy artykuł nie ma obrazu
-Images (PNG, JPEG)	Obrazy (PNG, JPEG)
 Image…	Obraz…
 Import AutomationML…	Importuj AutomationML…
 Import CSV / Excel…	Importuj CSV / Excel…
@@ -3833,7 +3830,6 @@ taken over	przejęte
 the device before it	poprzednie urządzenie
 the project data (page list, devices, settings)	dane projektu (lista stron, urządzenia, ustawienia)
 then	to
-unknown	nieznana
 unsaved	niezapisany
 used {} times	użyty {} razy
 value set…	zestaw wartości…

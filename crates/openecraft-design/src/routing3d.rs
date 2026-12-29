@@ -38,6 +38,7 @@ pub mod room;
 mod sheath;
 pub mod shield;
 mod steps;
+pub mod weight;
 pub use bundles::{Branch, Bundle};
 pub use over_door::DoorWay;
 pub use controls::{add_control, control_points, move_control, remove_control};

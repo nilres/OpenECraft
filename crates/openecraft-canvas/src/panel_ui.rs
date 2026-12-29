@@ -2814,12 +2814,15 @@ impl PanelUi {
             ui.label(format!("{pw:.0} × {ph:.0} mm"));
             ui.end_row();
             ui.label(tr("Total weight"));
-            let (own, mounted) = (format!("{:.1}", weight.own), format!("{:.1}", weight.mounted));
-            ui.label(format!("{:.1} kg", weight.total())).on_hover_text(tr_fmt!("Enclosure {} kg, mounted parts {} kg", own, mounted));
+            let [own, mounted, bars, connections] = [weight.own, weight.mounted, weight.bars, weight.connections].map(|kg| format!("{kg:.1}"));
+            ui.label(format!("{:.1} kg", weight.total())).on_hover_text(tr_fmt!("Enclosure {} kg, mounted parts {} kg, copper bars {} kg, wires and cables {} kg", own, mounted, bars, connections));
             ui.end_row();
         });
         if !weight.without_weight.is_empty() {
             ui.weak(tr_fmt!("Counted as 0 kg, no weight: {}", weight.without_weight.join(", ")));
+        }
+        if weight.unweighed.0 > 0 {
+            ui.weak(tr_fmt!("Counted as 0 kg, wires and cables without a weight: {} ({} m)", weight.unweighed.0, format!("{:.1}", weight.unweighed.1)));
         }
         if !weight.without_part.is_empty() {
             ui.weak(tr_fmt!("Counted as 0 kg, no part: {}", weight.without_part.join(", ")));
