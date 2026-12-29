@@ -31,6 +31,11 @@ impl App {
         if let Some(key) = out.format {
             self.open_format(&key);
         }
+        if let Some((key, number)) = out.number {
+            let args = serde_json::json!({ "kind": "symbol", "key": key, "number": number });
+            let refused = super::plugins_ui::run_named(&mut self.session, &self.plugins, "set_item_number", args).err();
+            self.tell(ctx, refused.map(Err));
+        }
     }
 
     /// Runs a step of the symbol library ([`symbol_step`]) and tells its message or why it was refused.
