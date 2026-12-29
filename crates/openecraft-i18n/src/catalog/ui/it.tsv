@@ -3,7 +3,7 @@
 (no product group)	(nessun gruppo prodotti)
 (no supplier)	(nessun fornitore)
 2D front view	Vista frontale 2D
-2D front view (SVG)	Vista frontale 2D (SVG)
+2D front view (SVG, DXF)	Vista frontale 2D (SVG, DXF)
 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	Modello 3D (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	Un modello separato della piastra di montaggio (come il file CAD_MPL dei modelli CAD di Rittal): la sua larghezza e altezza diventano la dimensione della piastra, centrata nell'armadio
 A short title for the problem (optional)	Un titolo breve per il problema (facoltativo)
@@ -73,8 +73,9 @@ Group by	Raggruppa per
 Hides this form and takes a screenshot of the window as it is now	Nasconde questo modulo e fa uno screenshot della finestra com'è ora
 Identifying letter of devices using this part (K, Q, S …)	Lettera identificativa dei dispositivi che usano questo articolo (K, Q, S …)
 Import LDT / IES…	Importa LDT / IES…
+Import PNG / JPG…	Importa PNG / JPG…
 Import STL / OBJ / STEP / IGES / IFC / JT…	Importa STL / OBJ / STEP / IGES / IFC / JT…
-Import SVG…	Importa SVG…
+Import SVG / DXF…	Importa SVG / DXF…
 Import its model…	Importa il suo modello…
 In the door in front of the part when it is mounted on the mounting plate	Nella porta davanti all'articolo quando è montato sulla piastra di montaggio
 In the door, when they differ from the cutouts	Nella porta, quando differiscono dalle aperture
@@ -125,6 +126,7 @@ Personal access token	Token di accesso personale
 Place by clicking into the view	Posiziona facendo clic nella vista
 Placing	Posizionamento
 Prices / other	Prezzi / altro
+Product picture	Immagine del prodotto
 Remember sign-in	Ricorda l'accesso
 Remove all	Rimuovi tutto
 Remove picture	Rimuovi immagine
@@ -140,6 +142,7 @@ Reports are public. A GitHub account is needed to submit them.	Le segnalazioni s
 Restricted areas: {}	Aree interdette: {}
 Retake screenshot	Rifai lo screenshot
 Review your report on GitHub and submit it there.	Controlla la segnalazione su GitHub e inviala lì.
+Rotate 90°	Ruota di 90°
 Rotate 90°:	Ruota di 90°:
 Save screenshot…	Salva lo screenshot…
 Save the file	Salva il file
@@ -148,6 +151,7 @@ Saved the library {}	Libreria {} salvata
 Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Salva l'accesso in modo sicuro per questo utente Windows; OpenECraft, la riga di comando e MCP lo usano. La disconnessione lo rimuove.
 Saving favorites…	Salvataggio dei preferiti…
 Saving {}…	Salvataggio di {}…
+Scale to the width of the part	Scala alla larghezza dell'articolo
 Scale ×	Scala ×
 Screenshot (optional)	Screenshot (facoltativo)
 Screenshot copied. Paste it into the GitHub issue form.	Screenshot copiato. Incollalo nel modulo delle issue di GitHub.
@@ -171,6 +175,7 @@ Take {} values from the technical data	Applica {} valori dai dati tecnici
 Technical details	Dettagli tecnici
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	La vista frontale 2D viene usata nella vista frontale del quadro e nelle pagine del layout di montaggio, il modello 3D nella vista 3D del quadro. Entrambi vengono adattati ai dati di montaggio (larghezza × altezza × profondità).
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	L'indirizzo del server e le Sue impostazioni sono conservati nella Sua cartella utente su questo computer; il token di accesso e la Sua password non vengono memorizzati.
+The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	Il disegno ({} × {} mm) differisce dai dati di montaggio ({} × {} mm); viene adattato ai dati di montaggio.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	L'editor si collega solo ai server che Lei configura: i server articoli, i server di progetto, l'EPLAN Data Portal e Autodesk Vault ricevono le Sue richieste, il Suo accesso e ciò che Lei vi salva. I rispettivi gestori hanno informative sulla privacy proprie.
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	Il file del produttore con la luce che un apparecchio emette in ogni direzione; il calcolo illuminotecnico lo utilizza
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	Il modello ({} × {} × {}) differisce dai dati di montaggio ({} × {} × {}); viene adattato ai dati di montaggio.
@@ -191,13 +196,16 @@ Top group {}, product group {}, subgroup {}	Gruppo principale {}, gruppo di prod
 Turn the model so that its front faces the viewer (+Z) and its top is +Y	Ruota il modello in modo che il lato anteriore sia rivolto verso l'osservatore (+Z) e il lato superiore sia +Y
 Turn the view 90° to the left	Ruotare la vista di 90° a sinistra
 Turn the view 90° to the right	Ruotare la vista di 90° a destra
+Turns the front view clockwise	Ruota la vista frontale in senso orario
 Uploaded {} parts, server revision {}	{} articoli caricati, revisione server {}
 Uploading parts file…	Caricamento del file articoli in corso…
 Uploading {} parts…	Caricamento di {} articoli in corso…
+Use drawing size as mounting data	Usa le dimensioni del disegno come dati di montaggio
 Use generated connection points again	Usa di nuovo i punti di connessione generati
 Use macros	Usa macro
 Use model size as mounting data	Usa le dimensioni del modello come dati di montaggio
 Variant rule	Regola della variante
+View of the drawing:	Vista del disegno:
 Voltage / current	Tensione / corrente
 WALL	PARETE
 Wall mounting	Montaggio a parete
@@ -217,6 +225,7 @@ changes with token	modifiche con token
 created in your EPLAN account (ePulse)	creato nel proprio account EPLAN (ePulse)
 down	verso il basso
 e.g. 25.4 for models in inch, 1000 for models in metres	ad es. 25,4 per modelli in pollici, 1000 per modelli in metri
+e.g. for a drawing in inch that names no unit	ad es. per un disegno in pollici che non indica l'unità
 from {} mm²	da {} mm²
 no 2D model	nessun modello 2D
 no mounting data	nessun dato di montaggio
@@ -248,12 +257,14 @@ up to {} mm²	fino a {} mm²
 {} × {} mm, {} elements	{} × {} mm, {} elementi
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} elementi, dalla macro EPLAN dell'articolo
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} triangoli
+{} – not imported: {}	{} – non importato: {}
 {} – unreadable faces left out: {}	{} – facce illeggibili omesse: {}
 {}, {} wires per connection point	{}, {} conduttori per punto di connessione
 {}: 2D front view with {} elements assigned to {}	{}: vista frontale 2D con {} elementi assegnata a {}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: modello 3D con {} triangoli ({} × {} × {} mm) assegnato a {}
 {}: light distribution with {} lm assigned to {}	{}: distribuzione luminosa con {} lm assegnata a {}
 {}: mounting plate of {} × {} mm for {}	{}: piastra di montaggio di {} × {} mm per {}
+{}: product picture assigned to {}	{}: immagine del prodotto assegnata a {}
 {}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{}: il modello ({} × {} × {} mm) non entra in {} come sua piastra di montaggio
 ★ Favorites	★ Preferiti
 ★ Remove from favorites	★ Rimuovi dai preferiti

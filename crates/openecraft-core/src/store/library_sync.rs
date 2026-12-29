@@ -549,6 +549,12 @@ fn items_in(standard: &str, items: Vec<Item>) -> Vec<Item> {
 
 /// The side of the library files of `standard` below the folder `dir`, with its history.
 pub fn side_of(fs: &dyn FileSystem, dir: &Path, standard: &str) -> Result<Side, String> {
+    side_until(fs, dir, standard, &|| false)
+}
+
+/// [`side_of`], which ends before the next file with an error nobody is told once `cancelled` says so.
+fn side_until(fs: &dyn FileSystem, dir: &Path, standard: &str, cancelled: &dyn Fn() -> bool) -> Result<Side, String> {
+    let going = || if cancelled() { Err(String::new()) } else { Ok(()) };
     let mut files = Files::new();
     let mut times = BTreeMap::new();
     storage::refuse_links(fs, dir, [format!("{}/{standard}", library::DIR).as_str()])?;
@@ -556,6 +562,7 @@ pub fn side_of(fs: &dyn FileSystem, dir: &Path, standard: &str) -> Result<Side, 
     let mut stack = vec![dir.join(library::DIR).join(standard)];
     let mut unlisted = None;
     while let Some(at) = stack.pop() {
+        going()?;
         let entries = fs.list(&at).unwrap_or_else(|e| {
             if e.kind() != std::io::ErrorKind::NotFound {
                 unlisted = Some(tr_fmt!("Cannot read {}: {}", at.display(), openecraft_i18n::io_error(&e)));
@@ -574,6 +581,7 @@ pub fn side_of(fs: &dyn FileSystem, dir: &Path, standard: &str) -> Result<Side, 
             if library::standard_of(&rel) != Some(standard) {
                 continue;
             }
+            going()?;
             let content = fs.read(&entry.path).map_err(|e| tr_fmt!("Cannot read {}: {}", entry.path.display(), openecraft_i18n::io_error(&e)))?;
             if let (Some(item), Some(ms)) = (library::item_of_file(&rel, &content), entry.stat.modified.and_then(|m| m.duration_since(UNIX_EPOCH).ok())) {
                 times.insert((item.kind, item.key), crate::engine::journal::utc_time(u64::try_from(ms.as_millis()).unwrap_or(u64::MAX)));
@@ -582,7 +590,10 @@ pub fn side_of(fs: &dyn FileSystem, dir: &Path, standard: &str) -> Result<Side, 
         }
     }
     let items = library::items_of(&files)?.items;
-    Ok(Side { standard: standard.into(), items, history: history::library(fs, dir), times, files, pinned: BTreeSet::new(), unlisted })
+    let history = history::library_until(fs, dir, cancelled);
+    // It may lack files then.
+    going()?;
+    Ok(Side { standard: standard.into(), items, history, times, files, pinned: BTreeSet::new(), unlisted })
 }
 
 /// The folder of a source given as a folder or as a file in it (a manifest).
@@ -613,11 +624,18 @@ fn project_file(fs: &dyn FileSystem, path: &Path) -> Option<Result<Project, Stri
 /// history) from `source` (a folder or a file in it): the source's folder, the project's side
 /// with its items as the project holds them now, and the source's side.
 pub fn sides(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: &Path, standard: &str) -> Result<(std::path::PathBuf, Side, Side), String> {
+    let (source_dir, theirs) = source_side(fs, source, standard, &|| false)?;
+    Ok((source_dir, our_side(fs, prj, folder, standard)?, theirs))
+}
+
+/// The source's folder and side of [`sides`]: all that is read of the source, which may be on a slow share. Once `cancelled`
+/// says so it ends before the next file, with an error nobody is told.
+pub fn source_side(fs: &dyn FileSystem, source: &Path, standard: &str, cancelled: &dyn Fn() -> bool) -> Result<(std::path::PathBuf, Side), String> {
     let (source_dir, theirs) = match project_file(fs, source) {
         Some(file) => (source.to_path_buf(), our_side(fs, &file?, None, standard)?),
         None => {
             let dir = folder_of(fs, source)?;
-            let side = side_of(fs, &dir, standard)?;
+            let side = side_until(fs, &dir, standard, cancelled)?;
             (dir, side)
         }
     };
@@ -625,7 +643,7 @@ pub fn sides(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: 
     if !is_general(standard) && theirs.items.is_empty() && !theirs.history.items.values().flatten().any(|r| r.standard == standard) {
         return Err(tr_fmt!("{} holds no library items of the standard {} (no folder library/{})", source_dir.display(), standard, standard));
     }
-    Ok((source_dir, our_side(fs, prj, folder, standard)?, theirs))
+    Ok((source_dir, theirs))
 }
 
 /// The project's side of a sync: the items as the project `prj` holds them now, not as its folder

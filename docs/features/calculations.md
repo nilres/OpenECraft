@@ -23,7 +23,9 @@ through*, `1:2 3:4 5:6 N:N'`); a transformer-operated meter declares none.
 The line side of a device is the one facing the supply: the odd
 designations (1, 3, 5), the even ones (2, 4, 6) of a device fed at them, such as a
 fuse switch turned over; `L1` / `T1` and `1/L1` / `2/T1` count as 1 and 2. A device whose
-designations tell no side is *Not verified*. A conductor that ends at a smaller protective device – a tap
+designations tell no side is *Not verified*. So is a device
+at a phase or a plus potential drawn with a symbol of the project of which neither the symbol nor a function definition
+tells what kind of device it is: assign a function definition in its properties. A conductor that ends at a smaller protective device – a tap
 from a
 busbar to a circuit breaker – is protected against overload by that device
 (IEC 60364-4-43, 433.2.2), unless it feeds a contact or a switch too that no overload

@@ -26,7 +26,9 @@ points de connexion que leur définition de fonction indique (*Courant traversan
 réseau d'un appareil est celui tourné vers l'alimentation : les repères impairs
 (1, 3, 5), les pairs (2, 4, 6) d'un appareil alimenté par ceux-ci, comme un
 interrupteur-sectionneur à fusibles monté à l'envers ; `L1` / `T1` et `1/L1` / `2/T1` valent 1
-et 2. Un appareil dont les repères n'indiquent aucun côté est *Non vérifié*. Un
+et 2. Un appareil dont les repères n'indiquent aucun côté est *Non vérifié*. De même un
+appareil relié à une phase ou à un potentiel positif, dessiné avec un symbole du projet et dont ni le symbole ni une
+définition de fonction n'indique le type : lui affecter une définition de fonction dans ses propriétés. Un
 conducteur qui aboutit à un appareil de protection plus petit – une dérivation d'un
 jeu de barres vers un disjoncteur – est protégé contre les surcharges par cet appareil
 (IEC 60364-4-43, 433.2.2), sauf s'il alimente aussi un contact ou un interrupteur que ne

@@ -1349,7 +1349,6 @@ Identifiers of the structure management	A struktúrakezelés azonosítói
 Identifying letters	Kódbetűk
 Illuminance outside	Megvilágítás kint
 Image drawn when the part has no picture	Kép, amely akkor jelenik meg, ha az alkatrésznek nincs képe
-Images (PNG, JPEG)	Képek (PNG, JPEG)
 Image…	Kép…
 Import AutomationML…	AutomationML importálása…
 Import CSV / Excel…	CSV / Excel importálása…
@@ -3174,6 +3173,7 @@ The labeling scheme comes from the standard {}: copy it to change it	A feliratoz
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Az utolsó mentés sikertelen volt: {}. A módosításai nincsenek mentve a projektszerverre; az automatikus mentés újra megpróbálja.
 The level whose rooms the lighting view shows, or all levels beside each other	A szint, amelynek helyiségeit a világítási nézet mutatja, vagy az összes szint egymás mellett
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	A struktúra szerint csoportosított oldalak szintjei: navigátor, PDF-könyvjelzők, tartalomjegyzék és rendezés. Szintek nélkül az oldalak a teljes jelölésük szerint csoportosulnak.
+The library in {} was read. It is shown once the open dialog is closed	A(z) {} helyen lévő könyvtár beolvasása kész. A nyitott párbeszédablak bezárása után jelenik meg
 The light distribution of its part	Alkatrészének fényeloszlása
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	A helyiségek fényét a háttérben számítják; addig a világítási nézet a korábbi eredményeiket mutatja.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	A helyiségek fényét számítják, amint változnak; számítás közben ez leállítja, és újraindítja a kihagyott helyiségekre

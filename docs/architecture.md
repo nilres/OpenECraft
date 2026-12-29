@@ -21,7 +21,7 @@ openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / 
                            │                                  └─► openecraft-api ─► editor, cli
                            └─► project-server, view, session, ... (no acadrust, no fonts)
                            │                 ▲
-openecraft-client ─► openecraft-ui ──────────┘ (editor, parts-manager)
+openecraft-client, openecraft-dxf, openecraft-edz ─► openecraft-ui ──────────┘ (editor, parts-manager)
 openecraft-core ─► openecraft-view (read-only project views, view definitions) ─► openecraft-api, openecraft-session, editor, project-server
 openecraft-core ─► openecraft-git (the repository of a project folder; runs the installed git) ─► openecraft-panes, cli
 openecraft-core ─► openecraft-step (SolidCraft designs), openecraft-edz (ZIP packages)

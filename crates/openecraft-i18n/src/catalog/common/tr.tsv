@@ -320,6 +320,7 @@ Identifying letter	Tanıtıcı harf
 Illuminance of the ceiling	Tavanın aydınlık şiddeti
 Illuminance of the walls	Duvarların aydınlık şiddeti
 Image	Görüntü
+Images (PNG, JPEG)	Görüntüler (PNG, JPEG)
 Import	İçe aktar
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML'den (ör. TIA Portal'dan dışa aktarılmış) bir PLC donanım yapılandırmasını içe aktarır: istasyonlar, modüller, adresler, alt ağlar, port bağlantıları ve değişken açıklamaları
 Inch	İnç

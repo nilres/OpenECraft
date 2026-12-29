@@ -320,6 +320,7 @@ Identifying letter	Буквенный код
 Illuminance of the ceiling	Освещённость потолка
 Illuminance of the walls	Освещённость стен
 Image	Изображение
+Images (PNG, JPEG)	Изображения (PNG, JPEG)
 Import	Импорт
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Импортирует аппаратную конфигурацию ПЛК из AutomationML (например, экспортированную из TIA Portal): станции, модули, адреса, подсети, соединения портов и комментарии тегов
 Inch	Дюйм

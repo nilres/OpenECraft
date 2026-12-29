@@ -1523,6 +1523,7 @@ Last revision	Letzte Revision	Dernière révision	Última revisión
 Latching	Rastend	À accrochage	Enclavamiento
 Latitude is within ±90° and longitude within ±180°	Die Breite liegt innerhalb von ±90° und die Länge innerhalb von ±180°	La latitude est comprise entre ±90° et la longitude entre ±180°	La latitud está dentro de ±90° y la longitud dentro de ±180°
 Layers a viewer can switch (one per drawing layer or kind of line)	Ebenen, die ein Viewer schalten kann (eine je Zeichnungsebene oder Linienart)	Calques que la visionneuse peut activer (un par calque du dessin ou type de ligne)	Capas que un visor puede activar (una por capa del dibujo o tipo de línea)
+Layout {}	Layout {}	Présentation {}	Presentación {}
 Lead time (days)	Lieferzeit (Tage)	Délai de livraison (jours)	Plazo de entrega (días)
 Leakage current	Ableitstrom	Courant de fuite	Corriente de fuga
 Leakage line	Leckölleitung	Conduite de fuite	Línea de fugas
@@ -1914,6 +1915,7 @@ No symbol {} in the project	Kein Symbol {} im Projekt	Aucun symbole {} dans le p
 No template of the user is named {}	Keine Vorlage des Benutzers heißt {}	Aucun modèle de l'utilisateur ne s'appelle {}	Ninguna plantilla del usuario se llama {}
 No template {}	Keine Vorlage {}	Aucun modèle {}	No hay plantilla {}
 No terminal {}	Keine Klemme {}	Aucune borne {}	No hay borne {}
+No terminals on strip {}	Keine Klemmen auf Leiste {}	Aucune borne sur le bornier {}	Ningún borne en la regleta {}
 No text of the project reads like this; it was changed or deleted since the export	Kein Text des Projekts lautet so; er wurde seit dem Export geändert oder gelöscht	Aucun texte du projet n'est écrit ainsi ; il a été modifié ou supprimé depuis l'export	Ningún texto del proyecto dice esto; se cambió o se eliminó desde la exportación
 No twin ferrule for {} at {} (wire to {})	Keine Zwillingsaderendhülse für {} an {} (Leitung nach {})	Aucun embout double pour {} en {} (fil vers {})	Ninguna puntera doble para {} en {} (cable hacia {})
 No wall near the point	Keine Wand in der Nähe des Punkts	Aucun mur près du point	No hay ninguna pared cerca del punto
@@ -3150,6 +3152,7 @@ The 3D macro {} comes from the standard {}: to change the project's own, remove 
 The 3D model of the enclosure part has another size than the enclosure in the layout, so the 3D view shows plain walls instead. Fix: set the enclosure to the size of the part, or choose the part of the size drawn.	Das 3D-Modell des Gehäuseartikels hat eine andere Größe als das Gehäuse im Aufbau, daher zeigt die 3D-Ansicht nur einfache Wände. Behebung: Das Gehäuse auf die Größe des Artikels setzen oder den Artikel in der gezeichneten Größe wählen.	Le modèle 3D de l'article de l'armoire n'a pas la taille de l'armoire de l'implantation : la vue 3D montre de simples parois. Correction : donner à l'armoire la taille de l'article, ou choisir l'article de la taille dessinée.	El modelo 3D del artículo del armario tiene otro tamaño que el armario del montaje, así que la vista 3D muestra solo paredes lisas. Corrección: dar al armario el tamaño del artículo, o elegir el artículo del tamaño dibujado.
 The CPU or bus coupler of the station a PLC card is in, with its linked location	Die CPU oder der Buskoppler der Station, in der eine SPS-Karte steckt, mit verknüpfter Position	La CPU ou le coupleur de bus de la station où se trouve une carte API, avec sa position liée	La CPU o el acoplador de bus de la estación en la que está una tarjeta PLC, con su posición enlazada
 The DXF file contains nothing that can be imported	Die DXF-Datei enthält nichts, was importiert werden kann	Le fichier DXF ne contient rien d'importable	El archivo DXF no contiene nada que se pueda importar
+The DXF file is incomplete: its end is missing	Die DXF-Datei ist unvollständig: Ihr Ende fehlt	Le fichier DXF est incomplet : sa fin manque	El archivo DXF está incompleto: falta su final
 The EPLAN project export lists {} symbol libraries but has {} library blocks	Der EPLAN-Projektexport führt {} Symbolbibliotheken auf, enthält aber {} Bibliotheksblöcke	L'export de projet EPLAN liste {} bibliothèques de symboles mais contient {} blocs de bibliothèque	La exportación de proyecto de EPLAN enumera {} bibliotecas de símbolos pero contiene {} bloques de biblioteca
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Das FreeCAD-Dokument enthält keine Geräte aus OpenECraft (Objekte mit der Eigenschaft OEC_Tag)	Le document FreeCAD ne contient aucun appareil d'OpenECraft (objets avec la propriété OEC_Tag)	El documento de FreeCAD no contiene dispositivos de OpenECraft (objetos con la propiedad OEC_Tag)
 The ID {} ({}) is used more than once	Die ID {} ({}) wird mehrmals verwendet	L'ID {} ({}) est utilisé plusieurs fois	El ID {} ({}) se usa más de una vez
@@ -3294,6 +3297,7 @@ The drawing and the data of the devices do not fit: a contact without its coil, 
 The drawing has more than one symbol (block OEC_SYMBOL)	Die Zeichnung hat mehr als ein Symbol (Block OEC_SYMBOL)	Le dessin a plus d'un symbole (bloc OEC_SYMBOL)	El dibujo tiene más de un símbolo (bloque OEC_SYMBOL)
 The drawing has more than {} MB	Die Zeichnung hat mehr als {} MB	Le dessin dépasse {} Mo	El dibujo tiene más de {} MB
 The drawing has more than {} objects	Die Zeichnung hat mehr als {} Objekte	Le dessin a plus de {} objets	El dibujo tiene más de {} objetos
+The drawing has more than {} points	Die Zeichnung hat mehr als {} Punkte	Le dessin a plus de {} points	El dibujo tiene más de {} puntos
 The drawing has no block named {}	Die Zeichnung hat keinen Block namens {}	Le dessin n'a pas de bloc nommé {}	El dibujo no tiene ningún bloque llamado {}
 The drawing has nothing in the area of the title block	Die Zeichnung hat nichts im Bereich des Schriftfelds	Le dessin n'a rien dans la zone du cartouche	El dibujo no tiene nada en el área del cajetín
 The drawing of page {} cannot be read: {}	Die Zeichnung der Seite {} kann nicht gelesen werden: {}	Le dessin de la page {} ne peut pas être lu : {}	El dibujo de la página {} no se puede leer: {}
@@ -3976,6 +3980,7 @@ Which reference continues a wire on the other sheet: {} pairs of references were
 While the motor turns one way, the button of the other way does nothing	Solange der Motor in eine Richtung dreht, bewirkt der Taster der anderen Richtung nichts	Tant que le moteur tourne dans un sens, le bouton de l'autre sens est sans effet	Mientras el motor gira en un sentido, el pulsador del otro sentido no hace nada
 Who approved a page or the project, and when, is entered by a person: in the properties in the editor	Wer eine Seite oder das Projekt wann genehmigt hat, trägt eine Person ein: in den Eigenschaften im Editor	Qui a approuvé une page ou le projet, et quand, est saisi par une personne : dans les propriétés dans l'éditeur	Quién aprobó una página o el proyecto, y cuándo, lo introduce una persona: en las propiedades en el editor
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Wer die letzte Revision freigegeben hat (Prüfung); {rev.2.approved_by}: die davor	Qui a approuvé la dernière révision (revue) ; {rev.2.approved_by} : la précédente	Quién aprobó la última revisión (revisión); {rev.2.approved_by}: la anterior
+Whole drawing	Ganze Zeichnung	Dessin entier	Dibujo completo
 Width (mm)	Breite (mm)	Largeur (mm)	Ancho (mm)
 Width of the picture in pixels, 100 to 10000 (default: 2000)	Breite des Bilds in Pixeln, 100 bis 10000 (Standard: 2000)	Largeur de l'image en pixels, de 100 à 10000 (par défaut : 2000)	Anchura de la imagen en píxeles, de 100 a 10000 (por defecto: 2000)
 Winding connection	Wicklungsschaltung	Couplage des enroulements	Conexión del devanado
@@ -4416,6 +4421,7 @@ yellow	gelb	jaune	amarillo
 {} is not a position in {}	{} ist keine Position in {}	{} n'est pas une position dans {}	{} no es una posición en {}
 {} is not a property of this symbol	{} ist keine Eigenschaft dieses Symbols	{} n'est pas une propriété de ce symbole	{} no es una propiedad de este símbolo
 {} is not a property of {}	{} ist keine Eigenschaft von {}	{} n'est pas une propriété de {}	{} no es una propiedad de {}
+{} is not a terminal part	{} ist kein Klemmenartikel	{} n'est pas un article de borne	{} no es un artículo de borne
 {} is not a time	{} ist keine Zeit	{} n'est pas une durée	{} no es un tiempo
 {} is not a unit of {}	{} ist keine Einheit von {}	{} n'est pas une unité de {}	{} no es una unidad de {}
 {} is not a variable for whole numbers	{} ist keine Variable für ganze Zahlen	{} n'est pas une variable pour nombres entiers	{} no es una variable para números enteros
@@ -4756,6 +4762,7 @@ yellow	gelb	jaune	amarillo
 {}: not verified, length of cable {} missing	{}: nicht nachgewiesen, Länge des Kabels {} fehlt	{} : non vérifié, longueur du câble {} manquante	{}: no verificado, falta la longitud del cable {}
 {}: not verified, let-through energy for cable {} missing	{}: nicht nachgewiesen, Durchlassenergie für Kabel {} fehlt	{} : non vérifié, énergie passante pour le câble {} manquante	{}: no verificado, falta la energía pasante para el cable {}
 {}: not verified, let-through energy for the wires of {} mm² missing	{}: nicht nachgewiesen, Durchlassenergie für die Drähte mit {} mm² fehlt	{} : non vérifié, énergie passante pour les fils de {} mm² manquante	{}: no verificado, falta la energía pasante para los hilos de {} mm²
+{}: not verified, neither its symbol nor a function definition tells what kind of device it is: the calculations do not know whether it protects, switches or draws a current	{}: nicht nachgewiesen, weder das Symbol noch eine Funktionsdefinition sagt, was für ein Betriebsmittel es ist: Die Berechnungen wissen nicht, ob es schützt, schaltet oder einen Strom aufnimmt	{} : non vérifié, ni son symbole ni une définition de fonction n'indique de quel type d'appareil il s'agit : les calculs ne savent pas s'il protège, commute ou consomme un courant	{}: no verificado, ni su símbolo ni una definición de función indican qué tipo de dispositivo es: los cálculos no saben si protege, conmuta o consume una corriente
 {}: not verified, no current-carrying capacity known for its cross-section {}	{}: nicht nachgewiesen, keine Strombelastbarkeit für den Querschnitt {} bekannt	{} : non vérifié, courant admissible inconnu pour sa section {}	{}: no verificado, no se conoce la intensidad admisible de su sección {}
 {}: not verified, no current-carrying capacity known for the cross-section {} behind it	{}: nicht nachgewiesen, keine Strombelastbarkeit für den Querschnitt {} dahinter bekannt	{} : non vérifié, courant admissible inconnu pour la section {} en aval	{}: no verificado, no se conoce la intensidad admisible de la sección {} aguas abajo
 {}: not verified, no motor found behind it: its overload protection	{}: nicht nachgewiesen, kein Motor dahinter gefunden: sein Überlastschutz	{} : non vérifié, aucun moteur trouvé en aval : sa protection contre les surcharges	{}: no verificado, no se encontró ningún motor aguas abajo: su protección contra sobrecarga

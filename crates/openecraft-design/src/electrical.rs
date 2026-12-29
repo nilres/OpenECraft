@@ -35,9 +35,18 @@ pub fn net_kind(prj: &Project, name: &str) -> PotentialKind {
 /// the function definitions declare (direct energy meters) and other pass-through
 /// devices, with the phase potential each comes from.
 pub fn mains(prj: &Project, nl: &Netlist) -> BTreeMap<usize, String> {
+    fed_from(prj, nl, &[PotentialKind::L])
+}
+
+/// As [`mains`], with what a plus potential feeds.
+pub(crate) fn live(prj: &Project, nl: &Netlist) -> BTreeMap<usize, String> {
+    fed_from(prj, nl, &[PotentialKind::L, PotentialKind::DcPlus])
+}
+
+fn fed_from(prj: &Project, nl: &Netlist, kinds: &[PotentialKind]) -> BTreeMap<usize, String> {
     // A net of two names of one phase (`2L1 / L1`) has no definition under its joined name.
     let name = |n: &crate::netlist::Net| crate::potentials::common_name(prj, n).unwrap_or(&n.name).to_string();
-    let start = nl.nets.iter().enumerate().filter(|(_, n)| n.named).map(|(i, n)| (i, name(n))).filter(|(_, n)| net_kind(prj, n) == PotentialKind::L).collect();
+    let start = nl.nets.iter().enumerate().filter(|(_, n)| n.named).map(|(i, n)| (i, name(n))).filter(|(_, n)| kinds.contains(&net_kind(prj, n))).collect();
     spread(prj, nl, start)
 }
 
