@@ -217,7 +217,7 @@ fn conductor(prj: &Project, nl: &Netlist, s: &SymbolInst, rule: &Numbering) -> C
         return Conductor::Number;
     }
     let kind = || nl.pin_net.get(&(s.id, 0)).map(|&n| crate::potentials::net_kind(prj, &crate::potentials::name_at(prj, nl, n)));
-    match crate::symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym) {
+    match prj.origin_symbol(&s.sym) {
         strips::PE_SYMBOL => rule.pe,
         "term_n" => rule.n,
         _ => match kind() {

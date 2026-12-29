@@ -350,7 +350,7 @@ impl Before {
 fn shown(prj: &Project, d: Drawing) -> (u64, String, Vec<String>, String) {
     let s = symbol(prj, d);
     let f = prj.function_of(s);
-    let part = strips::part_of(prj, f, strips::is_pe_symbol(&f.sym)).map(|p| p.number.clone()).unwrap_or_default();
+    let part = strips::part_of(prj, f, strips::is_pe_symbol(prj, &f.sym)).map(|p| p.number.clone()).unwrap_or_default();
     (f.id, f.label.clone(), s.pins.clone(), part)
 }
 

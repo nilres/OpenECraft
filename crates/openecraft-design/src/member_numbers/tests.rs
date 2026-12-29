@@ -166,3 +166,16 @@ fn a_list_with_a_designation_in_use_is_refused() {
         assert!(rule(bad).problem().is_some(), "{bad}");
     }
 }
+
+/// A terminal drawn with a copy of the N or PE symbol in the project is numbered as the rule says for its conductor.
+#[test]
+fn copied_n_and_pe_symbols_carry_their_conductor() {
+    let mut prj = Project::default();
+    let rule = Numbering { n: Conductor::Count, pe: Conductor::Skip, ..Default::default() };
+    for (of, wanted) in [("term", Conductor::Number), ("term_n", Conductor::Count), ("term_pe", Conductor::Skip)] {
+        let copy = crate::symlib::from_def(&prj.symbol(of).unwrap(), &prj.symbols);
+        let s = SymbolInst { id: 1, sym: copy.key.clone(), ..Default::default() };
+        prj.symbols.push(copy);
+        assert_eq!(conductor(&prj, &Netlist::build(&prj, true), &s, &rule), wanted, "{of}");
+    }
+}

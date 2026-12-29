@@ -42,7 +42,7 @@ fn points(prj: &Project, drawn: &[&SymbolInst]) -> Vec<Vec<usize>> {
 /// What `area` needs of its part ([`Wanted::fits`]).
 pub fn wanted(prj: &Project, area: &Area) -> Wanted {
     let pieces = prj.pieces();
-    let of = |t: &Terminal| (t.key.clone(), points(prj, &drawings(prj, t, &pieces)).iter().map(Vec::len).sum(), is_pe_symbol(&symbol_of(prj, t).sym));
+    let of = |t: &Terminal| (t.key.clone(), points(prj, &drawings(prj, t, &pieces)).iter().map(Vec::len).sum(), is_pe_symbol(prj, &symbol_of(prj, t).sym));
     Wanted { terminals: area.terminals.iter().map(of).collect() }
 }
 

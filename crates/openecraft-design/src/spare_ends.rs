@@ -158,7 +158,7 @@ fn free_terminals(prj: &Project, strip: &str, bottom: bool) -> Vec<Spot> {
     taken.extend(prj.strips.get(strip).iter().flat_map(|d| &d.links).flat_map(|l| [l.a.symbol, l.b.symbol]));
     strips::unplaced_terminals(prj, strip).into_iter().filter(|t| !taken.contains(&t.id)).map(|t| {
         let s = strips::symbol_of(prj, &t);
-        Spot { at: (t.id, side_pin(prj, s, bottom)), pe: strips::is_pe_symbol(&s.sym), name: t.label }
+        Spot { at: (t.id, side_pin(prj, s, bottom)), pe: strips::is_pe_symbol(prj, &s.sym), name: t.label }
     }).collect()
 }
 
