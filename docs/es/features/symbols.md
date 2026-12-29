@@ -94,6 +94,11 @@ centro entre sus puntos de conexión en la fila y reducida donde es demasiado gr
 No cuenta entre las ocho, nunca se coloca y sus textos se omiten: las designaciones vienen del contacto. Un contacto no colocado de un
 artículo conserva el signo habitual. Comandos: `make_symbol_variant` y `remove_symbol_variant` con `image` como variante.
 
+Cada variante puede tener su propia **disposición de propiedades** (editor de símbolos, *Disposición de propiedades*; en las propiedades de un
+símbolo colocado *Predeterminado para la variante*); sin una propia tiene la del símbolo. Una colocación nueva la recibe. Un símbolo colocado
+con la disposición predeterminada de su variante toma la de la otra al cambiar de variante y conserva los textos modificados en él; uno dispuesto
+de otro modo queda como está. Comando: `set_default_property_scheme` con la variante en la clave (`user:lamp?variant=B`).
+
 La lista de normas del proyecto decide cómo se dibujan los símbolos que se entregan
 (comando `set_standards`, también solo para los símbolos con `--kind symbol`): con `ch`
 delante, cada borne se dibuja cuadrado; con `nfpa`, las bobinas, contactos, pulsadores,

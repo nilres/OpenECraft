@@ -565,7 +565,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("placements", &["engine", "model", "representation", "symbols"]),
     ("points", &["model", "symbols", "symlib"]),
     ("representation", &["model", "settings", "symbols"]),
-    ("symbol_inputs", &["geom", "issue", "model", "netlist", "ops", "symbols", "symlib"]),
+    // properties, props: the default arrangement of a variant (F05.1)
+    ("symbol_inputs", &["geom", "issue", "model", "netlist", "ops", "properties", "props", "symbols", "symlib"]),
     ("adoption", &["device_boxes", "issue", "model", "ops", "placement_ops", "strips", "symbols"]),
     ("placement_ops", &["adoption", "device_boxes", "geom", "model", "ops", "panel", "part_macros", "placements", "properties", "representation", "routing", "symbols", "symlib"]),
     ("engine", &["finite", "geom", "model", "objectid", "options"]),

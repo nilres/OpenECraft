@@ -96,6 +96,11 @@ dessinée (son premier point de connexion à gauche : *Tournée de 270°* pour u
 la prend aussi. Elle ne compte pas parmi les huit, n'est jamais placée, et ses textes sont omis : les désignations viennent du contact. Un contact
 non placé d'un article garde le signe habituel. Commandes : `make_symbol_variant` et `remove_symbol_variant` avec `image` comme variante.
 
+Chaque variante peut avoir sa propre **disposition des propriétés** (éditeur de symboles, *Disposition des propriétés* ; dans les
+propriétés d'un symbole placé *Par défaut pour la variante*), sinon elle a celle du symbole. Un nouveau placement la reçoit. Un symbole placé
+avec la disposition par défaut de sa variante prend celle de l'autre quand sa variante change et garde les textes modifiés sur lui ; un symbole
+disposé autrement reste tel quel. Commande : `set_default_property_scheme` avec la variante dans la clé (`user:lamp?variant=B`).
+
 La liste des normes du projet décide de la façon dont les symboles livrés sont dessinés
 (commande `set_standards`, aussi pour les seuls symboles avec `--kind symbol`) : avec `ch`
 en tête, chaque borne est dessinée carrée ; avec `nfpa`, les bobines, contacts,

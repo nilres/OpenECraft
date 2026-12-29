@@ -90,6 +90,11 @@ ist (der erste Anschlusspunkt links: *Um 270° gedreht* für einen stehenden Kon
 übernimmt sie. Sie zählt nicht zu den acht, wird nie platziert, und ihre Texte entfallen: Die Bezeichnungen kommen vom Kontakt. Ein nicht
 platzierter Kontakt eines Artikels behält das übliche Zeichen. Befehle: `make_symbol_variant` und `remove_symbol_variant` mit `image` als Variante.
 
+Jede Variante kann eine eigene **Eigenschaftsanordnung** haben (Symboleditor, *Eigenschaftsanordnung*; in den Eigenschaften eines
+platzierten Symbols *Standard für Variante*), ohne eigene hat sie die des Symbols. Eine neue Platzierung erhält sie. Ein platziertes
+Symbol mit der Standardanordnung seiner Variante übernimmt beim Wechsel der Variante die der anderen und behält die an ihm geänderten Texte;
+ein anders angeordnetes bleibt, wie es ist. Befehl: `set_default_property_scheme` mit der Variante im Schlüssel (`user:lamp?variant=B`).
+
 Die Liste der Normen des Projekts entscheidet, wie die mitgelieferten Symbole gezeichnet
 werden (Befehl `set_standards`, mit `--kind symbol` auch nur für Symbole): mit `ch` vorn
 wird jede Klemme quadratisch gezeichnet, mit `nfpa` erhalten Spulen, Kontakte, Taster,

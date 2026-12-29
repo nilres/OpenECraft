@@ -526,6 +526,7 @@ As the grid operator prefers	Wie der Netzbetreiber bevorzugt	Comme le gestionnai
 As the line	Wie die Linie	Comme la ligne	Como la línea
 As the report form says	Wie im Berichtsformular	Comme le dit le formulaire du rapport	Como indica el formulario del informe
 As the rules say ({})	Wie die Regeln sagen ({})	Selon les règles ({})	Según las reglas ({})
+As the symbol: {}	Wie das Symbol: {}	Comme le symbole : {}	Como el símbolo: {}
 Ask	Fragen	Demander	Preguntar
 Ask GitHub again	GitHub erneut fragen	Interroger GitHub à nouveau	Preguntar otra vez a GitHub
 Ask again before this change	Vor dieser Änderung wieder fragen	Redemander avant cette modification	Volver a preguntar antes de este cambio
@@ -1354,6 +1355,7 @@ Decimals	Nachkommastellen	Décimales	Decimales
 Default ({})	Standard ({})	Par défaut ({})	Predeterminado ({})
 Default for new projects	Standard für neue Projekte	Par défaut pour les nouveaux projets	Predeterminado para proyectos nuevos
 Default for this symbol kind	Standard für diese Symbolart	Par défaut pour ce type de symbole	Predeterminado para este tipo de símbolo
+Default for variant {}	Standard für Variante {}	Par défaut pour la variante {}	Predeterminado para la variante {}
 Default function text	Standardfunktionstext	Texte de fonction par défaut	Texto de función predeterminado
 Default label	Standardbezeichnung	Désignation par défaut	Designación predeterminada
 Default medium	Standardmedium	Fluide par défaut	Medio predeterminado
@@ -3066,6 +3068,7 @@ New page with properties	Neue Seite mit Eigenschaften	Nouvelle page avec propri�
 New page with properties…	Neue Seite mit Eigenschaften…	Nouvelle page avec propriétés…	Nueva página con propiedades…
 New pages for every group (strip, plug, cable, device …)	Neue Seiten für jede Gruppe (Leiste, Stecker, Kabel, Gerät …)	Nouvelles pages pour chaque groupe (bornier, connecteur, câble, appareil …)	Páginas nuevas para cada grupo (regleta, conector, cable, equipo …)
 New partition	Neue Trennwand	Nouvelle séparation	Nueva pared de separación
+New placements of the variant shown get the properties of this arrangement; one that has it and changes its variant gets that of the other	Neue Platzierungen der gezeigten Variante erhalten die Eigenschaften dieser Anordnung; eine, die sie hat und die Variante wechselt, erhält die der anderen	Les nouveaux placements de la variante affichée reçoivent les propriétés de cette disposition ; celui qui l'a et change de variante reçoit celle de l'autre	Las colocaciones nuevas de la variante mostrada reciben las propiedades de esta disposición; la que la tiene y cambia de variante recibe la de la otra
 New placements start with this variant	Neue Platzierungen beginnen mit dieser Variante	Les nouveaux placements commencent par cette variante	Las nuevas colocaciones empiezan con esta variante
 New placements start with this variant; the symbols placed keep the one they have	Neue Platzierungen beginnen mit dieser Variante; die platzierten Symbole behalten ihre	Les nouveaux placements commencent par cette variante ; les symboles placés gardent la leur	Las nuevas colocaciones empiezan con esta variante; los símbolos colocados conservan la suya
 New plate on stand-offs	Neue Platte auf Abstandsbolzen	Nouvelle plaque sur entretoises	Nueva placa sobre separadores
@@ -3102,6 +3105,7 @@ New sub-page	Neue Unterseite	Nouvelle sous-page	Nueva subpágina
 New subsection	Neuer Unterabschnitt	Nouvelle sous-section	Nueva subsección
 New swing frame	Neuer Schwenkrahmen	Nouveau cadre pivotant	Nuevo bastidor pivotante
 New symbol	Neues Symbol	Nouveau symbole	Símbolo nuevo
+New symbols in this variant get the properties of this scheme, whatever the default of the symbol is	Neue Symbole in dieser Variante erhalten die Eigenschaften dieses Schemas, was auch immer der Standard des Symbols ist	Les nouveaux symboles dans cette variante reçoivent les propriétés de ce schéma, quel que soit le défaut du symbole	Los símbolos nuevos en esta variante reciben las propiedades de este esquema, sea cual sea el predeterminado del símbolo
 New symbols of this kind get the properties of this scheme	Neue Symbole dieser Art erhalten die Eigenschaften dieses Schemas	Les nouveaux symboles de ce type reçoivent les propriétés de ce schéma	Los símbolos nuevos de este tipo reciben las propiedades de este esquema
 New tag for {}	Neues Kennzeichen für {}	Nouveau repère pour {}	Nueva identificación para {}
 New tags	Neue Kennzeichen	Nouveaux repères	Identificadores nuevos
@@ -4032,6 +4036,7 @@ Properties of {} devices	Eigenschaften von {} Betriebsmitteln	Propriétés de {}
 Properties of {} functions	Eigenschaften von {} Funktionen	Propriétés de {} fonctions	Propiedades de {} funciones
 Properties pane	Eigenschaftenfenster	Panneau des propriétés	Panel de propiedades
 Properties…	Eigenschaften…	Propriétés…	Propiedades…
+Property arrangement	Eigenschaftsanordnung	Disposition des propriétés	Disposición de propiedades
 Property arrangements nothing uses ({})	Eigenschaftsanordnungen, die nichts verwendet ({})	Dispositions des propriétés que rien n'utilise ({})	Disposiciones de propiedades que nada usa ({})
 Property database	Eigenschaftsdatenbank	Base de propriétés	Base de propiedades
 Property definitions	Eigenschaftsdefinitionen	Définitions de propriétés	Definiciones de propiedades

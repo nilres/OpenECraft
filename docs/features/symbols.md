@@ -83,6 +83,11 @@ connection points in the row, smaller where it is too large. An auxiliary functi
 It is none of the eight, is never placed, and its texts are left out: the designations come from the contact. A contact of a part that is
 not placed keeps the usual sign. Commands: `make_symbol_variant` and `remove_symbol_variant` with `image` as the variant.
 
+Each variant can have a **property arrangement** of its own (symbol editor, *Property arrangement*; in the properties of a
+placed symbol *Default for variant*), without one it has that of the symbol. A new placement gets it. A placed symbol with the
+default arrangement of its variant takes that of the other one when its variant changes, and keeps the texts changed at it; one arranged
+otherwise stays as it is. Command: `set_default_property_scheme` with the variant in the key (`user:lamp?variant=B`).
+
 The project's list of standards decides how the shipped symbols are drawn (command
 `set_standards`, also for symbols alone with `--kind symbol`): with `ch` in front every
 terminal is drawn square, with `nfpa` the coils, contacts, push buttons, switches,
