@@ -87,23 +87,6 @@ fn reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<ReportI
     following.chain(shown).chain(wanted.iter().copied()).collect()
 }
 
-/// Makes the tables of `kinds` on the thread of the build, since a plugin or a large project may take its time: the reports of `analysis`
-/// then give them at once, for as long as it is shown. They are made outside the queries, which the window asks for
-/// other tables meanwhile; the table of one that declares its reads is then kept by them over edits
-/// ([`Analysis::make_report`]).
-fn make_tables(analysis: &mut Analysis, prj: &Project, kinds: &[ReportId], cancelled: impl Fn() -> bool) {
-    let mut reports = analysis.reports().to_vec();
-    for kind in kinds.iter().take_while(|_| !cancelled()) {
-        let Some(r) = reports.iter_mut().find(|r| r.name == kind.as_str() && r.reads.is_none()) else { continue };
-        let table = openecraft_core::frame::with_column_offsets(prj, || (r.run)(prj, analysis)).unwrap_or_default();
-        r.run = Arc::new(move |_: &Project, _: &Analysis| Ok(table.clone()));
-    }
-    analysis.set_reports(reports);
-    for kind in kinds.iter().take_while(|_| !cancelled()) {
-        analysis.make_report(prj, *kind);
-    }
-}
-
 fn next_generation() -> u64 {
     GENERATION.fetch_add(1, Ordering::Relaxed) + 1
 }
@@ -301,6 +284,8 @@ pub struct Session {
     committed_writes: u64,
     /// The revision a commit left with the ids of the devices synced: a move of symbols after it syncs nothing.
     ids_synced_rev: Option<u64>,
+    /// The first history state of that run: what an undo brings back from before it may not be synced.
+    ids_synced_from: u64,
     /// What uses the ids of the committed project: an edit of what pages hold syncs only what it changed.
     id_use: Option<CountedIds>,
     /// The revision whose project has no structure boxes and no regions that give identifiers.
@@ -544,6 +529,8 @@ pub struct Session {
     build_here: bool,
     /// The report tables computed beside the window ([`Session::report`]).
     reports: Mutex<Reports>,
+    /// The tables of the analysis shown being made after it.
+    making: tables::Making,
     /// The 3D routing is searched elsewhere ([`Session::await_routing`]).
     awaiting: bool,
     /// The search elsewhere for the project opened ended: its analysis is built here.
@@ -760,8 +747,8 @@ struct Rebuilt {
     snapshot: Snapshot3,
     /// The project was the committed one ([`Session::all_committed`]).
     committed: bool,
-    /// The tables of the reports the views showed ([`Session::report`]), made with it.
-    tables: Vec<(ReportId, Arc<Table>)>,
+    /// What the tables of the reports the window asks for are made from once it is shown; none when it asks for none.
+    drawn: Option<Box<tables::Drawn>>,
 }
 
 /// What the checks of an analysis run on: the project, the queries as built and the routing.
@@ -939,6 +926,7 @@ impl Session {
             index_writes: None,
             committed_writes: 0,
             ids_synced_rev: None,
+            ids_synced_from: 0,
             id_use: None,
             boxless_rev: None,
             saved,
@@ -1039,6 +1027,7 @@ impl Session {
             shown_shape: None,
             build_here: false,
             reports: Mutex::default(),
+            making: tables::Making::default(),
             awaiting: false,
             searched: false,
             routing: None,
@@ -1173,6 +1162,7 @@ impl Session {
         self.rebuilding_for = None;
         self.build_here = false;
         self.reports = Mutex::default();
+        self.making.cancel();
         self.batch_end = BatchEnd::default();
         self.pages_refused.clear();
         self.waiting = None;
@@ -2718,10 +2708,10 @@ impl Session {
         // it back with them.
         // Ops beside the pages (a layer, a part) may add, remove or rename library items.
         let beside = !self.prj.open.iter().all(openecraft_core::engine::op::on_page);
-        // Symbols moved, turned or mirrored on a project whose ids are synced give no device, name or level: the walk of the
+        // Symbols moved, turned or mirrored, also with their wires, on a project whose ids are synced give no device, name or level: the walk of the
         // whole project that syncs the ids is left out (roadmap 1.2). Undo, redo and a rebase change the revision. Named
         // pages mean no structure boxes or regions that give identifiers, which would rename devices by their place.
-        let ids_kept = named.is_some() && self.ids_synced_rev == Some(self.history.rev) && self.prj.open.iter().all(moves_symbols);
+        let ids_kept = named.is_some() && self.ids_synced_rev == Some(self.history.rev) && self.prj.open.iter().all(only_moves);
         // What else changes the pages only syncs the ids of what it changed.
         used = used.filter(|_| named.is_some() && !beside);
         let kept = if update {
@@ -2812,7 +2802,7 @@ impl Session {
                 });
             }
         };
-        self.ids_synced_rev = (!update).then_some(self.history.rev);
+        self.synced_ids(rev, update);
         self.boxless_rev = (!boxed).then_some(self.history.rev);
         let counted = used.or_else(|| self.id_use.take().filter(|u| ids_kept && u.rev == rev));
         self.id_use = counted.filter(|_| !update).map(|u| CountedIds { rev: self.history.rev, ..u });
@@ -2837,10 +2827,10 @@ impl Session {
     }
 
     /// The ids in use for the edit still open, when it changes what pages hold only: counted anew on the committed project
-    /// where its ids are synced. `None`: the whole project is synced, or nothing (a move of symbols).
+    /// where its ids are synced. `None`: the whole project is synced, or nothing (a move, [`only_moves`]).
     fn take_id_use(&mut self) -> Option<CountedIds> {
         let synced = self.ids_synced_rev == Some(self.history.rev);
-        if !self.prj.open.iter().all(openecraft_core::engine::op::on_page) || synced && self.prj.open.iter().all(moves_symbols) {
+        if !self.prj.open.iter().all(openecraft_core::engine::op::on_page) || synced && self.prj.open.iter().all(only_moves) {
             return None;
         }
         let rev = self.history.rev;
@@ -2852,10 +2842,22 @@ impl Session {
         })
     }
 
+    /// The ids are synced after a commit from the revision `rev`, but not after an `update` of a branch.
+    fn synced_ids(&mut self, rev: u64, update: bool) {
+        if self.ids_synced_rev != Some(rev) {
+            self.ids_synced_from = self.history.state();
+        }
+        self.ids_synced_rev = (!update).then_some(self.history.rev);
+    }
+
     /// After an undo or redo from the revision `rev`: the ids counted stay when the step changed the pages and what follows
-    /// from them only, and the project it brought back had its ids synced.
+    /// from them only, and the project it brought back had its ids synced. They stay synced when the step only moved things.
     fn keep_id_use(&mut self, rev: u64) {
         let state = self.history.state();
+        let moved = self.history.log().entries().last().is_some_and(|e| e.txn.ops.iter().all(only_moves));
+        if moved && self.ids_synced_rev == Some(rev) && self.history.rev == rev + 1 && self.ids_synced_from <= state {
+            self.ids_synced_rev = Some(self.history.rev);
+        }
         let follows = self.history.log().entries().last().is_some_and(|e| e.txn.ops.iter().all(follows_pages));
         if let Some(u) = self.id_use.as_mut().filter(|u| u.rev == rev && follows && self.history.rev == rev + 1 && u.from <= state) {
             u.rev = self.history.rev;
@@ -3153,7 +3155,7 @@ impl Session {
             return false;
         }
         // An edit still open waits: given up, the batch is the last step again.
-        if self.analysis.id == 0 || !self.analysis_current() || !self.rebuilding.is_empty() || self.analysis.routes_pending || !self.all_committed() {
+        if self.analysis.id == 0 || !self.analysis_current() || !self.rebuilding.is_empty() || !self.making.is_over() || self.analysis.routes_pending || !self.all_committed() {
             return false;
         }
         let made = match self.batch_end.jobs.finished().into_iter().find(|(of, _)| *of == state) {
@@ -3236,6 +3238,12 @@ impl Session {
         let lang = openecraft_i18n::lang();
         if self.opening.is_none() && !self.awaiting && !self.replaced && self.analysis_outdated(lang) {
             self.rebuild_here(plugins, lang, self.runner.clone().as_ref());
+        } else if !self.making.is_over() {
+            // A build here ends with the pages of the report blocks: made from tables computed here.
+            self.stop_tables();
+            if self.analysis_current() {
+                self.follow_report_blocks();
+            }
         }
     }
 
@@ -3259,6 +3267,10 @@ impl Session {
         }
         // While the analysis is being built, or empty, the build brings the table.
         if !self.rebuilding.is_empty() || !self.analysis_current() || an == 0 {
+            return earlier.map(|(_, t)| t);
+        }
+        // Made after the analysis, the table is on its way.
+        if self.making.waits_for(id) {
             return earlier.map(|(_, t)| t);
         }
         // The checks end after the build: only the analysis shown has their issues. The queries keep the table until
@@ -3309,7 +3321,7 @@ impl Session {
         }
         let an = self.analysis.id;
         // An interim 3D routing gives lengths no report was generated with.
-        let ready = an != 0 && st.of != an && self.analysis_current() && self.rebuilding.is_empty() && !self.analysis.routes_pending;
+        let ready = an != 0 && st.of != an && self.analysis_current() && self.rebuilding.is_empty() && self.making.is_over() && !self.analysis.routes_pending;
         if ready && blocks.iter().any(|b| !b.frozen) {
             st.of = an;
             let (prj, mut queries, list) = (self.prj.clone(), self.cache.clone(), plugins.report_list());
@@ -3340,7 +3352,8 @@ impl Session {
         if self.runner.is_none() {
             return true;
         }
-        if self.opening.is_some() || self.awaiting || !self.analysis_current() || !self.rebuilding.is_empty() {
+        // The pages of the report blocks that follow the project come after the last table made with the analysis.
+        if self.opening.is_some() || self.awaiting || !self.analysis_current() || !self.rebuilding.is_empty() || !self.making.is_over() {
             return false;
         }
         let an = self.analysis.id;
@@ -3410,23 +3423,6 @@ impl Session {
         }
     }
 
-    /// The tables made with the analysis just adopted, which they are of.
-    fn adopt_tables(&mut self, tables: Vec<(ReportId, Arc<Table>)>) {
-        let an = self.analysis.id;
-        let Ok(mut st) = self.reports.lock() else { return };
-        let wanted: Vec<ReportId> = st.wanted.iter().copied().collect();
-        // The jobs of the analysis before make tables of it.
-        for id in wanted {
-            st.jobs.cancel(&id);
-            st.running.remove(&id);
-        }
-        st.failed.clear();
-        st.absent.clear();
-        for (id, table) in tables {
-            st.tables.insert(id, (an, table));
-        }
-    }
-
     /// Builds the analysis on this thread; with a `runner` only the structure (the views read its
     /// netlists), the checks, which read everything, find their issues on a copy beside the window and the
     /// issues of before stay until then.
@@ -3473,7 +3469,7 @@ impl Session {
         self.stale = false;
         self.analysis_lang = lang;
         self.shown_shape = Some(shape::of(&self.prj));
-        self.adopt_tables(Vec::new());
+        self.adopt_tables(None);
         self.follow_report_blocks();
         if self.analysis.routes_pending && self.routing.is_none() && self.threaded {
             self.route_in_background();
@@ -3521,11 +3517,7 @@ impl Session {
         let committed = self.all_committed();
         // The checks and the reports of the analysis before read a state that is gone.
         self.checking.cancel(&());
-        if let Ok(mut st) = self.reports.lock() {
-            for (id, _) in std::mem::take(&mut st.running) {
-                st.jobs.cancel(&id);
-            }
-        }
+        self.stop_tables();
         let mut queries = phases::time("copy of the queries", || self.cache.clone());
         if let Some(from) = self.cache_rev {
             queries.set_changes(self.history.changes_since(from));
@@ -3534,7 +3526,7 @@ impl Session {
         let wanted: Vec<ReportId> = self.reports.lock().map(|r| r.wanted.iter().copied().collect()).unwrap_or_default();
         let drawn = reports_drawn(&self.prj, self.page, &wanted);
         // The issues shown until the checks of this build end: the tables that read them are made with them.
-        let issues = if wanted.is_empty() && drawn.is_empty() { Vec::new() } else { self.analysis.issues.clone() };
+        let issues = if drawn.is_empty() { Vec::new() } else { self.analysis.issues.clone() };
         let job = move |ctx: &Ctx| -> Option<Rebuilt> {
             // Stops the build at its next step: the unwinding is caught below and is not a failure.
             let progress = |p: Progress| {
@@ -3551,17 +3543,14 @@ impl Session {
                     if ctx.cancelled() {
                         return None;
                     }
-                    let mut analysis = phases::time("analysis", || analyse(&prj, &mut queries, before.as_ref(), reports.of(&prj), |_, _, _| Vec::new(), &progress));
-                    analysis.issues = issues;
-                    make_tables(&mut analysis, &prj, &drawn, || ctx.cancelled());
+                    let analysis = phases::time("analysis", || analyse(&prj, &mut queries, before.as_ref(), reports.of(&prj), |_, _, _| Vec::new(), &progress));
+                    let drawn = tables::Drawn::of(&prj, &analysis, issues, drawn, lang);
                     let shape = phases::time("shape of the project", || shape::of(&prj));
                     // For the checks, which start from the queries as built.
                     let mut for_checks = phases::time("copy of the queries for the checks", || queries.clone());
                     for_checks.set_changes(openecraft_core::changes::ChangeSet::default());
                     let routing = phases::time("copy of the routing", || Some(analysis.routing.clone()));
-                    // The tables the views show are made here, so that they find them when the analysis is shown.
-                    let tables = phases::time("open reports", || wanted.into_iter().take_while(|_| !ctx.cancelled()).filter_map(|id| analysis.report(&prj, id).map(|t| (id, t))).collect());
-                    Some(Rebuilt { analysis, cache: queries, rev, lang, shape, snapshot: (prj, for_checks, routing), committed, tables })
+                    Some(Rebuilt { analysis, cache: queries, rev, lang, shape, snapshot: (prj, for_checks, routing), committed, drawn })
                 })
             }));
             match built {
@@ -3606,10 +3595,16 @@ impl Session {
                     self.cache_rev = Some(r.rev);
                     if r.rev == self.history.rev && r.lang == openecraft_i18n::lang() {
                         let mut analysis = r.analysis;
-                        analysis.issues = if self.shown_shape == Some(r.shape) { std::mem::take(&mut self.analysis.issues) } else { Vec::new() };
+                        analysis.issues = if self.shown_shape == Some(r.shape) {
+                            std::mem::take(&mut self.analysis.issues)
+                        } else {
+                            // The last tables name places that may hold other objects now.
+                            self.cache.forget_last_tables();
+                            Vec::new()
+                        };
                         let old = std::mem::replace(&mut self.analysis, analysis);
                         self.discard(old);
-                        self.adopt_tables(r.tables);
+                        self.adopt_tables(r.drawn);
                         self.analysis_rev = r.rev;
                         self.analysis_lang = r.lang;
                         self.shown_shape = Some(r.shape);
@@ -3631,7 +3626,13 @@ impl Session {
         }
         if self.rebuilding.is_empty() {
             self.rebuilding_for = None;
+            // The build was not adopted and the analysis shown is current again (the language was switched there and back):
+            // it lacks the tables and the pages of the report blocks that were stopped for the build.
+            if self.making.is_owed() && self.analysis_current() {
+                self.invalidate();
+            }
         }
+        self.take_tables();
         self.take_checked(plugins);
     }
 
@@ -3639,9 +3640,13 @@ impl Session {
     /// the change (or the undo) that moved the rows: a step of their own would come back after every undo.
     /// The pages are typed ops (the ops of what `report_blocks::follow` did to a copy): joined to the last step when no
     /// edit is pending, otherwise kept open for the commit of that edit.
-    /// Without the right to them the blocks stay out of date, and the reason is told.
+    /// Without the right to them the blocks stay out of date, and the reason is told. While the tables of the analysis are
+    /// made they wait for the last one ([`Session::take_tables`]).
     fn follow_report_blocks(&mut self) {
         use openecraft_core::report_blocks::{report_pages, stays_out_of_date};
+        if self.making.holds_back_blocks() {
+            return;
+        }
         const COMMAND: &str = "follow_report_blocks";
         // Read first: the project is copied only when a block gets pages, not after every edit (roadmap 1.2).
         let open = !self.prj.open.is_empty() || self.prj.writes() != self.committed_writes;
@@ -3744,9 +3749,9 @@ impl Session {
     }
 
     /// The checks of the analysis shown are running beside the window: its issues are
-    /// those of an earlier state until they end.
+    /// those of an earlier state until they end. Also while its report tables are made.
     pub fn checking(&self) -> bool {
-        !self.checking.is_empty() || !self.rebuilding.is_empty() || self.checks_in_worker()
+        !self.checking.is_empty() || !self.rebuilding.is_empty() || !self.making.is_over() || self.checks_in_worker()
     }
 
     /// Without threads (the browser) the front end runs the checks in a worker, where they
@@ -4482,6 +4487,8 @@ mod folding;
 mod reading;
 mod saving_as;
 mod settling;
+mod tables;
+use tables::make_tables;
 mod taking;
 mod telling;
 mod local;
@@ -4520,10 +4527,23 @@ fn follows_pages(op: &Op) -> bool {
     }
 }
 
-/// `op` moves, turns or mirrors a symbol: it gives no device, name or structure level and takes none away.
-fn moves_symbols(op: &Op) -> bool {
-    use openecraft_core::engine::PropRef;
-    matches!(op, Op::Typed(TypedOp::SetProp { prop: PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror, .. }))
+/// `op` moves, turns or mirrors a symbol, or moves a wire, a definition point or a junction as the wires at a moved symbol
+/// do: it gives no device, name or structure level and takes none away.
+fn only_moves(op: &Op) -> bool {
+    use openecraft_core::engine::{Object, PropRef};
+    use openecraft_core::model::{ConnDef, Junction, Wire};
+    // A cable named by its text alone (an op of another program) is bound by the sync.
+    let bound = |cable: &str, id: Option<u64>| cable.is_empty() || id.is_some();
+    match op {
+        Op::Typed(TypedOp::SetProp { prop, .. }) => matches!(prop, PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror),
+        Op::Typed(TypedOp::Update { before, after, .. }) => match (before, after) {
+            (Object::Wire(a), Object::Wire(b)) => bound(&b.cable, b.cable_ref.id()) && Wire { a: b.a, b: b.b, bend: b.bend, ..(**a).clone() } == **b,
+            (Object::ConnDef(a), Object::ConnDef(b)) => bound(&b.cable, b.cable_ref.id()) && ConnDef { pos: b.pos, t: b.t, ..(**a).clone() } == **b,
+            (Object::Junction(a), Object::Junction(b)) => Junction { pos: b.pos, ..(**a).clone() } == **b,
+            _ => false,
+        },
+        _ => false,
+    }
 }
 
 pub mod branches;
