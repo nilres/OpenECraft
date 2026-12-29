@@ -182,7 +182,9 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                         None => button,
                     }
                 };
-                ui.menu_button(tr_fmt!("Macro boxes ({})", boxes.len()), |ui| {
+                // A click into the filter leaves the list open.
+                let config = egui::containers::menu::MenuConfig::new().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
+                egui::containers::menu::MenuButton::new(tr_fmt!("Macro boxes ({})", boxes.len())).config(config).ui(ui, |ui| {
                     // Also those that are current while the project has another macro of the name; looked up only while the list is open.
                     let offered: std::collections::BTreeSet<u64> =
                         macro_boxes::all(&session.prj).into_iter().filter(|(_, b)| macro_boxes::to_update(&session.prj, lib, b)).map(|(_, b)| b.id).collect();
@@ -247,6 +249,9 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                             });
                         }
                     });
+                    if out.action.is_some() {
+                        ui.close();
+                    }
                 });
             });
         });

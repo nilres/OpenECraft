@@ -547,3 +547,25 @@ fn a_macro_asks_for_the_tags_when_the_project_says_so() {
     app.insert_listed_macro(&ctx, 0);
     assert!(app.numbering_ui.paste.is_none());
 }
+
+#[test]
+fn the_list_of_macro_boxes_stays_open_while_its_filter_is_typed() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let items: Vec<u64> = prj.pages[1].symbols.iter().take(2).map(|s| s.id).collect();
+    for (name, item) in ["Pump", "Lamp"].into_iter().zip(items) {
+        let id = prj.new_id();
+        prj.pages[1].macro_boxes.push(macro_boxes::MacroBox { id, name: name.into(), items: vec![item], ..Default::default() });
+    }
+    let page = prj.pages[1].name.clone();
+    app.replace_project(prj, None);
+    let mut p = Pane { ctx, app };
+    p.click("Macro boxes (2)");
+    let row = |name: &str| format!("Page {page}: {name}");
+    assert!(!p.frame(Vec::new(), &row("Pump")).is_empty());
+    p.retype("Filter…", "lamp");
+    assert_eq!(p.app.eng.boxes_filter, "lamp");
+    assert!(p.frame(Vec::new(), &row("Pump")).is_empty());
+    assert!(!p.frame(Vec::new(), &row("Lamp")).is_empty(), "the list is still open");
+}
