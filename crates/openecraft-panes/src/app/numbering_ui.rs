@@ -3,9 +3,11 @@
 
 use crate::session::Session;
 use openecraft_api::Plugins;
-use openecraft_core::allocation::{DeviceTags, TagFormat};
-use openecraft_core::engine::{FieldValue, Op, TypedOp};
+use openecraft_core::allocation::{DeviceTags, PasteTags, TagFormat};
+use openecraft_core::engine::{FieldValue, Op, Origin, TypedOp};
+use openecraft_core::geom::P;
 use openecraft_core::model::Project;
+use openecraft_core::ops::Clip;
 use openecraft_core::numbering::{self, DeviceNumbering, PageNumbering};
 use openecraft_core::structure::{self, page_name::PageNameError};
 use openecraft_i18n::{tr, tr_fmt};
@@ -26,6 +28,48 @@ pub struct NumberingUi {
     pub letters: String,
     /// The settings of new device tags as edited.
     pub tags: Option<TagsDraft>,
+    /// The paste waiting for the answer which tags its devices get.
+    pub paste: Option<PasteQuestion>,
+}
+
+/// The question at a paste (roadmap F25.8): what is pasted where, and the answer as chosen so far.
+#[derive(Clone, Debug)]
+pub struct PasteQuestion {
+    pub clip: Clip,
+    /// The id of the page and the point on it, both as they were when the paste was asked for.
+    pub page: u64,
+    pub at: P,
+    pub tags: PasteTags,
+    /// The project takes the answer for every paste and does not ask again.
+    pub always: bool,
+}
+
+impl PasteQuestion {
+    /// The choices and buttons: true pastes, false cancels.
+    pub fn ui(&mut self, ui: &mut egui::Ui) -> Option<bool> {
+        for tags in PasteTags::ALL {
+            ui.radio_value(&mut self.tags, tags, super::engineering::paste_tags_name(tags));
+        }
+        ui.checkbox(&mut self.always, tr("Always paste this way in this project")).on_hover_text(tr("Device tags… switches the question on again."));
+        ui.horizontal(|ui| {
+            let paste = ui.button(tr("Paste"));
+            // Enter pastes.
+            if ui.memory(|m| m.focused().is_none()) {
+                paste.request_focus();
+            }
+            let cancel = ui.button(tr("Cancel"));
+            if paste.clicked() { Some(true) } else { cancel.clicked().then_some(false) }
+        })
+        .inner
+    }
+}
+
+/// The project pastes with `tags` from now on and does not ask again: one undo step of its own.
+pub fn always_paste(session: &mut Session, tags: PasteTags) -> Result<(), String> {
+    let before = session.prj.device_tags.clone();
+    let after = DeviceTags { paste: tags, paste_ask: false, ..before.clone() };
+    let op = TypedOp::set_field(FieldValue::device_tags(before), FieldValue::device_tags(after));
+    session.edit_ops(Origin::Editor, "device_tags", vec![Op::Typed(op)]).map(|_| ()).map_err(|e| e.to_string())
 }
 
 /// The settings of new device tags being edited: a format being typed may not be readable yet, so the draft is

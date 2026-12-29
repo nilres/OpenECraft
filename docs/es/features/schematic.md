@@ -642,6 +642,11 @@ dispositivos que ya tiene: identificadores nuevos (predeterminado), conservar lo
 numerar después. *Pegar con identificadores nuevos* y los dos comandos anteriores tienen prioridad. Comandos:
 `device_tags` con `paste`; `copy_items` e `insert_macro` sin `tags` lo siguen.
 
+Con *Preguntar en cada pegado, con esta opción primero*, *Pegar* y `Ctrl+V` preguntan qué identificadores reciben los
+dispositivos antes de pegar nada. *Pegar siempre así en este proyecto* toma la respuesta como opción del proyecto y pone
+fin a la pregunta. Las macros y *Copia múltiple…* no preguntan. Comando: `device_tags` con `paste_ask`; los comandos
+nunca preguntan.
+
 Las bornas numeradas siguen la misma elección: con identificadores nuevos toman los siguientes números libres de su
 regleta, o los del esquema de numeración elegido en *Bornas y pines pegados*, que numera también los pines de un conector
 nuevo; si se conservan los identificadores, conservan sus designaciones; para numerar después reciben un `?` en lugar del

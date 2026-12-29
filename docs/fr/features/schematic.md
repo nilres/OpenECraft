@@ -647,6 +647,11 @@ déjà : de nouveaux repères (par défaut), garder les repères, ou des repère
 nouveaux repères* et les deux commandes ci-dessus passent avant ce réglage. Commandes : `device_tags` avec `paste` ;
 `copy_items` et `insert_macro` sans `tags` le suivent.
 
+Avec *Demander à chaque collage, avec ce choix en premier*, *Coller* et `Ctrl+V` demandent quels repères les appareils
+reçoivent avant de coller quoi que ce soit. *Toujours coller ainsi dans ce projet* reprend la réponse comme choix du
+projet et met fin à la question. Les macros et *Copie multiple…* ne demandent rien. Commande : `device_tags` avec
+`paste_ask` ; les commandes ne demandent jamais.
+
 Les bornes numérotées suivent le même choix : avec de nouveaux repères, elles prennent les prochains numéros libres de
 leur bornier, ou ceux du schéma de numérotation choisi sous *Bornes et broches collées*, qui numérote aussi les broches
 d'un nouveau connecteur ; si les repères sont gardés, elles gardent leurs désignations ; à numéroter plus tard, elles

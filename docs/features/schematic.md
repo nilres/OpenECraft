@@ -579,6 +579,10 @@ Commands: `copy_items` with `tags` `later`, `renumber_devices` with `only_open`.
 (the default), keep the tags, or tags to be numbered later. *Paste with new tags* and the two commands above go before
 it. Commands: `device_tags` with `paste`; `copy_items` and `insert_macro` without `tags` follow it.
 
+With *Ask at each paste, with this choice first* there, *Paste* and `Ctrl+V` ask which tags the devices get before
+anything is pasted. *Always paste this way in this project* takes the answer as the project's choice and ends the
+question. Macros and *Multiple copy…* do not ask. Command: `device_tags` with `paste_ask`; commands never ask.
+
 Terminals numbered with digits follow the same choice: with new tags they take the next free numbers of their strip, or
 those of the numbering scheme chosen under *Pasted terminals and pins*, which numbers the pins of a new plug too; with
 the tags kept they keep their designations; to be numbered later they get a `?` in place of the number, which *Number by

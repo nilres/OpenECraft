@@ -1773,6 +1773,7 @@ impl App {
         self.function_texts = None;
         self.tag_parts = None;
         self.replace_symbol = None;
+        self.numbering_ui.paste = None;
         self.bulk_replace = Default::default();
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
