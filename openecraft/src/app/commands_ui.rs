@@ -906,9 +906,14 @@ impl App {
                     self.rename_device = Some((tag.clone(), tag));
                 }
             }
-            // On a device with a main part the selection replaces it; the dialog can add the part instead.
+            // On a device with a main part the selection replaces it; the dialog can add the part instead. For terminals
+            // of a strip it is their part, not that of the whole strip.
             Cmd::PartSelection => {
-                if let Some(tag) = self.selected_tag() {
+                let terminals = openecraft_panes::app::properties_panel::terminal_part::terminals_of(&self.session.prj, self.session.page, &self.editor.selection);
+                if let Some((strip, ids)) = terminals {
+                    let scope = openecraft_panes::app::properties_panel::terminal_part::scope_of(&self.session.prj, &strip, ids);
+                    self.parts_ui.terminals_for(&strip, scope);
+                } else if let Some(tag) = self.selected_tag() {
                     match openecraft_core::parts::main_part(&self.session.prj, Some(&self.parts_db), &tag) {
                         Some(main) => self.parts_ui.replace_for(&tag, main),
                         None => self.parts_ui.select_for(&tag),

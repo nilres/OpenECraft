@@ -283,6 +283,7 @@ pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> Gla
     if prj.cables == before.cables && (same(prj) || cores_kept(prj, before, pages)) {
         return Glands::default();
     }
+    crate::engine::stats::searched_cores();
     add_missing(prj)
 }
 

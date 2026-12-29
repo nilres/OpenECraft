@@ -3167,6 +3167,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Mærkningss
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den seneste lagring mislykkedes: {}. Dine ændringer er ikke gemt på projektserveren; den automatiske lagring prøver igen.
 The level whose rooms the lighting view shows, or all levels beside each other	Det niveau, hvis rum belysningsvisningen viser, eller alle niveauer ved siden af hinanden
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Niveauerne for siderne grupperet efter struktur: navigator, PDF-bogmærker, indholdsfortegnelse og sortering. Uden niveauer grupperes siderne efter hele deres betegnelse.
+The library in {} was read. It is shown once the open dialog is closed	Biblioteket i {} er læst. Det vises, når den åbne dialog er lukket
 The light distribution of its part	Lysfordelingen for dens artikel
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Rummenes lys beregnes i baggrunden; indtil da viser belysningsvisningen deres tidligere resultater.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Rummenes lys beregnes, hver gang de ændres; mens det beregnes, stopper dette det og starter det igen for de udeladte rum
