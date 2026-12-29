@@ -29,6 +29,12 @@ fn clearances_from_the_part_data() {
     assert_eq!((c.top, c.bottom, c.left, c.right, c.front, c.emc, c.service), (25.0, 25.0, 10.0, 0.0, 0.0, 100.0, 80.0));
     let part = Part { tech_data: "Clearance: 50\nClearance top: 100".into(), ..Default::default() };
     assert_eq!((clearances(&part).top, clearances(&part).bottom), (100.0, 50.0));
+    // With the unit they are given in, also once they are typed data.
+    let mut part = Part { tech_data: "Clearance: 5 cm (above and below)\nEMC clearance: 0.1 m".into(), ..Default::default() };
+    let read = |p: &Part| (clearances(p).top.round(), clearances(p).bottom.round(), clearances(p).emc.round());
+    assert_eq!(read(&part), (50.0, 50.0, 100.0));
+    assert_eq!(part.migrate_tech_data(), 2);
+    assert_eq!(read(&part), (50.0, 50.0, 100.0));
 }
 
 #[test]

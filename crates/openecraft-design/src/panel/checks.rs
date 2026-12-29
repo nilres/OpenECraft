@@ -90,8 +90,13 @@ pub fn item_class(prj: &Project, kinds: &HashMap<&str, BTreeSet<FnKind>>, it: &P
     .into()
 }
 
-/// First number of a part data value ("25 mm (above and below)" → 25).
+/// Length of a part data value in mm ("25 mm (above and below)" → 25, "2 m" → 2000).
 pub fn data_number(part: &Part, name: &str) -> Option<f32> {
+    crate::parts::length_mm(&part.data_value(name)?)
+}
+
+/// First number of a part data value that is no length ("60 kg" → 60), without its unit.
+pub fn plain_number(part: &Part, name: &str) -> Option<f32> {
     let v = part.data_value(name)?;
     let num: String = v.chars().take_while(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | '-' | '+')).collect();
     num.replace(',', ".").parse().ok()

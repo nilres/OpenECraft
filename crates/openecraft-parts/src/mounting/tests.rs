@@ -33,6 +33,19 @@ fn values_round_trip_through_text() {
 }
 
 #[test]
+fn lengths_are_read_with_their_unit() {
+    let lengths = [("2 m", 2000.0), ("2000 mm", 2000.0), ("2000", 2000.0), ("2,5cm", 25.0), ("0.1 KM", 100_000.0), ("10 ft", 3048.0), ("2 in", 50.8), ("2\"", 50.8)];
+    let texts = [("25 mm (above and below)", 25.0), ("5 cm (above)", 50.0), ("25 (above)", 25.0), ("25 in front", 25.0), ("-2 mm", -2.0)];
+    for (text, mm) in lengths.into_iter().chain(texts) {
+        assert!(length_mm(text).is_some_and(|v| (v - mm).abs() < 0.01), "{text}: {:?}", length_mm(text));
+    }
+    assert_eq!((length_mm("long"), length_mm("")), (None, None));
+    let mut m = MountingData::default();
+    assert!(m.set("Clearance", "5 cm") && m.set("Outside", "0.03 m") && m.set("Power loss", "7.5 W"));
+    assert_eq!((m.clearance_top, m.clearance_bottom, m.outside, m.power_loss), (50.0, 50.0, 30.0, 7.5));
+}
+
+#[test]
 fn bad_values_and_unknown_keys_are_refused() {
     let mut m = MountingData::default();
     assert!(!m.set("Power loss", "a lot"));

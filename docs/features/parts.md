@@ -159,7 +159,8 @@ used, so a large database opens quickly.
   calculation; CSV has a column per value (`Power loss`, `Mounting holes`, …). Older
   parts with these values as `Key: value` lines in the technical data still work;
   imports and the built-in catalog move such lines into the typed fields, the part
-  editor offers it for existing parts.
+  editor offers it for existing parts. Clearances there and the `Stock length` of ducts, rails and
+  busbars may be given in mm, cm, m, km, in or ft (`Stock length: 2 m`); a number without a unit is in mm.
 - **Mounting points and placement areas** of the manufacturer (tab *Mounting*, *Mounting points*;
   CSV column `Mounting points`): `handle foot 10/95/0; receiver front 0/0/60 45 x 90`. A `handle` is a point the
   part is held by, a `receiver` one that takes the handle of another part, each with a name and its place from the
