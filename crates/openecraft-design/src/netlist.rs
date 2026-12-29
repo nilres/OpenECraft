@@ -831,7 +831,9 @@ pub(crate) fn read_of(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn
 /// the cores of the wires, not at their ends) and is not read, unless the wires of its own name its cable and no core.
 // shortcut: parallel cores share a key (plan 2.20, question 9), so connections of a key held twice keep the cores of their wires; read the rows once the key has an occurrence.
 pub fn by_core_rows(prj: &Project, connections: &mut [Connection]) {
-    if prj.cables.iter().all(|c| c.core_rows.is_empty()) {
+    // The connections the rows name: the others are not looked up.
+    let named: HashSet<ConnectionKey> = prj.cables.iter().flat_map(|c| &c.core_rows).filter_map(|r| r.connection).collect();
+    if named.is_empty() {
         return;
     }
     let rows = {
@@ -840,15 +842,15 @@ pub fn by_core_rows(prj: &Project, connections: &mut [Connection]) {
             drawn.entry((c.cable.as_str(), c.core.as_str())).or_default().insert(c.key);
         }
         // A connection whose wires name no core (their fields went onto the rows, PR 3b-2) reads its row.
-        let bare: HashSet<(ConnectionKey, &str)> = connections.iter().filter(|c| c.core.is_empty()).map(|c| (c.key, c.cable.as_str())).collect();
+        let bare: HashSet<(ConnectionKey, &str)> = connections.iter().filter(|c| c.core.is_empty() && named.contains(&c.key)).map(|c| (c.key, c.cable.as_str())).collect();
         crate::model::line::carried(&prj.cables, |cable, core, key| bare.contains(&(key, cable)) || drawn.get(&(cable, core)).is_none_or(|keys| keys.contains(&key)))
     };
     let mut keys: HashMap<ConnectionKey, usize> = HashMap::new();
-    for c in connections.iter() {
+    for c in connections.iter().filter(|c| named.contains(&c.key)) {
         *keys.entry(c.key).or_default() += 1;
     }
     // A connection of a key held twice whose wires name no core reads the row all the same.
-    for c in connections.iter_mut().filter(|c| keys[&c.key] == 1 || c.core.is_empty()) {
+    for c in connections.iter_mut().filter(|c| keys.get(&c.key).is_some_and(|n| *n == 1 || c.core.is_empty())) {
         if let Some(&(cable, core)) = rows.get(&c.key) {
             *c = Connection { cable: cable.into(), core: core.into(), ..c.clone() };
         }
@@ -1215,6 +1217,9 @@ fn net_connections(cx: &Ctx, net: &Net, passed: &mut HashMap<usize, Option<Strin
 /// wires, the values of the point. The first point of a connection names it.
 // shortcut: a drawn connection does not take the values of a point planned for it; read them through the point once 2.20 is followed up.
 fn planned(prj: &Project, nl: &Netlist, joints: &crate::strips::Joints, assigned: &HashMap<ConnectionKey, String>, drawn: &[Connection]) -> Vec<Connection> {
+    if !prj.pages.iter().flat_map(|pg| &pg.conn_defs).any(|cd| cd.planned().is_some()) {
+        return Vec::new();
+    }
     let mut seen: HashSet<ConnectionKey> = drawn.iter().map(|c| c.key).collect();
     let mut out = Vec::new();
     for cd in prj.pages.iter().flat_map(|pg| &pg.conn_defs) {

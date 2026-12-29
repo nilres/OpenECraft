@@ -23,7 +23,8 @@ use crate::panel::route_rules::{Places, Step};
 use crate::panel::{self, ItemKind, Layout, PanelItem, RoutedWire, DUCT_PROFILE};
 use crate::parts::vec3::{add, dist, dot, manhattan, norm, scale, sub, V3};
 use openecraft_i18n::{tr, tr_fmt};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::sync::Arc;
 
 pub mod bundles;
 pub mod controls;
@@ -1029,14 +1030,20 @@ pub fn analyse(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], o
 
 /// Like [`analyse`], telling `progress` how many of all routes are done before each.
 pub fn analyse_with(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], open: &Netlist, progress: &dyn Fn(usize, usize)) -> Routing {
-    analyse_cached(prj, wiring, conns, open, &mut Cache::default(), progress)
+    let listed = jobs(prj, wiring, conns, open);
+    queries::RouteQueries::default().routing(prj, wiring, listed, progress)
 }
 
 /// What a routing keeps for the next one: its inputs and result, reused while they
 /// stay the same (edits of the schematic that change no route).
 #[derive(Clone, Default)]
 pub struct Cache {
-    last: Option<Box<Last>>,
+    /// Shared with the copies of this one, which are made for every edit.
+    last: Option<Arc<Last>>,
+    /// What the jobs of `last` were made of.
+    seen: Option<Seen>,
+    /// How often the jobs were listed.
+    listed: usize,
     /// A routing searched elsewhere, for the next search here ([`Cache::adopt`]).
     searched: Option<Box<Searched>>,
     /// The routing by components, for the routing that has to be searched ([`queries`]).
@@ -1055,6 +1062,12 @@ struct Searched {
 }
 
 impl Cache {
+    /// How often the query of this name ran ([`queries`]); `route_jobs`: how often everything to be routed was
+    /// listed ([`jobs`]) to tell whether the routing is still the one kept.
+    pub fn recomputed(&self, name: &str) -> usize {
+        if name == "route_jobs" { self.listed } else { self.queries.recomputed(name) }
+    }
+
     /// The routing kept here as text, for [`Cache::adopt`] of a build of the same
     /// project elsewhere (another process, the worker of a web page); none before the
     /// first routing.
@@ -1080,6 +1093,40 @@ impl Cache {
     }
 }
 
+/// What [`jobs`] reads beside the wiring and what [`Last`] holds of the project. While it is as it was the jobs are the
+/// same and are not listed again.
+#[derive(Clone)]
+struct Seen {
+    pages: crate::model::PageList,
+    conns: Arc<Vec<Connection>>,
+    open: Arc<Netlist>,
+}
+
+impl Seen {
+    fn new(prj: &Project, conns: &Arc<Vec<Connection>>, open: &Arc<Netlist>) -> Seen {
+        Seen { pages: prj.pages.clone(), conns: conns.clone(), open: open.clone() }
+    }
+
+    /// The jobs read the devices of the symbols and the connections, not where a symbol is drawn. Only the hoses are read
+    /// from the pages as they are drawn ([`crate::fluid::hoses`]), those their nets run over.
+    fn holds(&self, prj: &Project, conns: &Arc<Vec<Connection>>, open: &Arc<Netlist>) -> bool {
+        fn same<T: PartialEq>(a: &Arc<T>, b: &Arc<T>) -> bool {
+            Arc::ptr_eq(a, b) || **a == **b
+        }
+        if self.pages.len() != prj.pages.len() || !same(&self.conns, conns) || !same(&self.open, open) {
+            return false;
+        }
+        let pages = self.pages.as_arcs().iter().zip(prj.pages.as_arcs()).enumerate();
+        let mut changed = pages.filter(|(_, (a, b))| !Arc::ptr_eq(a, b)).peekable();
+        if changed.peek().is_none() {
+            return true;
+        }
+        let hoses = open.nets.iter().filter(|n| n.fluid && !n.mixed);
+        let drawn: HashSet<usize> = hoses.flat_map(|n| n.pins.iter().map(|p| p.page).chain(n.wires.iter().map(|w| w.0))).collect();
+        changed.all(|(pi, (a, b))| if drawn.contains(&pi) { **a == **b } else { panel::same_devices(a, b) })
+    }
+}
+
 #[derive(Clone)]
 struct Last {
     /// The project without its pages, which the routing takes only through the jobs, and its harnesses, which it does
@@ -1095,11 +1142,15 @@ struct Last {
 
 /// Like [`analyse_with`], taking the routing from `cache` when nothing it depends on
 /// changed, and keeping this one there.
-pub fn analyse_cached(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], open: &Netlist, cache: &mut Cache, progress: &dyn Fn(usize, usize)) -> Routing {
+pub fn analyse_cached(prj: &Project, wiring: &mut [RoutedWire], conns: &Arc<Vec<Connection>>, open: &Arc<Netlist>, cache: &mut Cache, progress: &dyn Fn(usize, usize)) -> Routing {
     match lookup(prj, wiring, conns, open, cache) {
         Ok(routing) => routing,
-        Err(key) => {
-            let (rest, lang, jobs) = *key;
+        Err(listed) => {
+            let lang = openecraft_i18n::lang();
+            let jobs = listed.unwrap_or_else(|| {
+                cache.listed += 1;
+                jobs(prj, wiring, conns, open)
+            });
             let before = wiring.to_vec();
             let routing = match cache.searched.take().filter(|s| (s.lang.is_empty() || s.lang == lang.code()) && s.wiring == before && s.routed.len() == before.len()) {
                 Some(searched) => {
@@ -1108,7 +1159,8 @@ pub fn analyse_cached(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connect
                 }
                 None => cache.queries.routing(prj, wiring, jobs.clone(), progress),
             };
-            cache.last = Some(Box::new(Last { prj: rest, lang, jobs, wiring: before, routed: wiring.to_vec(), routing: routing.clone() }));
+            cache.last = Some(Arc::new(Last { prj: without_drawn(prj), lang, jobs, wiring: before, routed: wiring.to_vec(), routing: routing.clone() }));
+            cache.seen = Some(Seen::new(prj, conns, open));
             routing
         }
     }
@@ -1116,23 +1168,30 @@ pub fn analyse_cached(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connect
 
 /// The routing kept in `cache` if nothing it depends on changed (`wiring` routed as
 /// with it); `None` where it would have to be searched.
-pub fn kept(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], open: &Netlist, cache: &Cache) -> Option<Routing> {
+pub fn kept(prj: &Project, wiring: &mut [RoutedWire], conns: &Arc<Vec<Connection>>, open: &Arc<Netlist>, cache: &mut Cache) -> Option<Routing> {
     lookup(prj, wiring, conns, open, cache).ok()
 }
 
-/// The kept routing, or what it is kept for: the project without its pages and harnesses, the
-/// language and the jobs.
-fn lookup(prj: &Project, wiring: &mut [RoutedWire], conns: &[Connection], open: &Netlist, cache: &Cache) -> Result<Routing, Box<(Project, openecraft_i18n::Lang, Vec<Job>)>> {
-    let jobs = jobs(prj, wiring, conns, open);
-    let lang = openecraft_i18n::lang();
-    let rest = Project { pages: Default::default(), harnesses: Vec::new(), ..prj.clone() };
-    match cache.last.as_deref().filter(|l| l.lang == lang && l.jobs == jobs && l.wiring == wiring && l.prj == rest) {
-        Some(last) => {
-            wiring.clone_from_slice(&last.routed);
-            Ok(last.routing.clone())
+/// The project as [`Last`] holds it: without its pages and harnesses.
+fn without_drawn(prj: &Project) -> Project {
+    Project { pages: Default::default(), harnesses: Vec::new(), ..prj.clone() }
+}
+
+/// The kept routing, or the jobs where they had to be listed to tell that it is another one.
+fn lookup(prj: &Project, wiring: &mut [RoutedWire], conns: &Arc<Vec<Connection>>, open: &Arc<Netlist>, cache: &mut Cache) -> Result<Routing, Option<Vec<Job>>> {
+    let same = |l: &Arc<Last>| l.lang == openecraft_i18n::lang() && l.wiring == *wiring && l.prj == without_drawn(prj);
+    let Some(last) = cache.last.clone().filter(same) else { return Err(None) };
+    if !cache.seen.as_ref().is_some_and(|s| s.holds(prj, conns, open)) {
+        cache.listed += 1;
+        let listed = jobs(prj, wiring, conns, open);
+        if listed != last.jobs {
+            return Err(Some(listed));
         }
-        None => Err(Box::new((rest, lang, jobs))),
+        // Other inputs, the same jobs: the next edit is compared with these.
+        cache.seen = Some(Seen::new(prj, conns, open));
     }
+    wiring.clone_from_slice(&last.routed);
+    Ok(last.routing.clone())
 }
 
 /// The cores of the cable `c` between the devices `tags` that run on their own from where its
@@ -1245,10 +1304,14 @@ fn stripped_lengths(items: &mut [RoutedItem], rules: &RoutingRules) {
 /// The cables to be routed, the thickest first.
 fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glands, jobs: &mut Vec<Job>) {
     let rules = panel::WireRules::new(&prj.layout);
+    let mut cores_of: HashMap<&str, Vec<&Connection>> = HashMap::new();
+    for x in conns {
+        cores_of.entry(x.cable.as_str()).or_default().push(x);
+    }
     let mut cables: Vec<&Cable> = prj.cables.iter().collect();
     cables.sort_by(|a, b| cable_diameter(b).total_cmp(&cable_diameter(a)).then(a.tag.cmp(&b.tag)));
     for c in cables {
-        let cores: Vec<&Connection> = conns.iter().filter(|x| x.cable == c.tag).collect();
+        let cores = cores_of.get(c.tag.as_str()).cloned().unwrap_or_default();
         let Some((a, b)) = cable_end_tags(prj, c, &cores) else { continue };
         let Some(mut ends) = ends_between(prj, pos, &a, &b, [&pins_at(prj, &cores, &a), &pins_at(prj, &cores, &b)], glands, cable_diameter(c)) else { continue };
         for (i, end) in ends.iter_mut().enumerate() {
@@ -1286,6 +1349,12 @@ fn cable_jobs(prj: &Project, conns: &[Connection], pos: &[V3], glands: &mut Glan
         });
         jobs.extend(stripped);
     }
+}
+
+/// The designation of a connection point ([`crate::netlist::pin_designation`]) up to its first colon: for a device that of
+/// its tag, whatever its connection points are called.
+fn device_of(designation: &str) -> &str {
+    designation.split(':').next().unwrap_or_default()
 }
 
 /// What is to be routed: the cables, hoses and the wires that are no cores of a cable,
@@ -1344,11 +1413,19 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
         });
     }
     // Wires: cable cores run in their cable, links of one device are not laid.
+    // Only the connections at the connection points of these wires are named, not those of the whole project.
+    let devices: HashSet<&str> = wiring.iter().flat_map(|w| [device_of(&w.from), device_of(&w.to)]).collect();
+    let wired = |p: PinRef| {
+        let s = &prj.pages[p.page].symbols[p.sym];
+        devices.contains(device_of(&s.tag)) || prj.symbol(&s.sym).is_none_or(|d| !d.func.has_tag())
+    };
     let net_of: HashMap<(String, String), &Connection> = conns
         .iter()
+        .filter(|c| wired(c.a) && wired(c.b))
         .map(|c| ((crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b)), c))
         .collect();
-    let wire_ends = crate::production::Ends::new(prj, conns);
+    // Read for the wires that run straight out of their connection points only.
+    let wire_ends = std::cell::LazyCell::new(|| crate::production::Ends::new(prj, &conns.iter().filter(|c| wired(c.a) || wired(c.b)).cloned().collect::<Vec<_>>()));
     for (i, w) in wiring.iter().enumerate() {
         let conn = net_of.get(&(w.from.clone(), w.to.clone())).or_else(|| net_of.get(&(w.to.clone(), w.from.clone())));
         if conn.is_some_and(|c| !c.cable.is_empty()) || w.links_one_device() {
@@ -1394,7 +1471,8 @@ pub fn jobs(prj: &Project, wiring: &[RoutedWire], conns: &[Connection], open: &N
         // Straight out of its connection points as far as its ferrules or terminals go.
         let diameter = crate::harness::outer_diameter(&w.cross_section);
         let looped = [&w.door_routes.0, &w.door_routes.1].into_iter().flatten().any(|r| r.looped);
-        let mut straight = conn.map_or([0.0; 2], |c| straight_out(prj, &wire_ends, w, c, direct, from_door.is_some() && looped));
+        let led_in = from_door.is_some() && looped;
+        let mut straight = conn.filter(|_| direct || led_in).map_or([0.0; 2], |c| straight_out(prj, &wire_ends, w, c, direct, led_in));
         if direct || from_door.is_some() {
             for (end, straight) in ends.iter_mut().zip(&mut straight) {
                 if at_slant(end, *straight + prj.layout.routing.bend_radius(RouteKind::Wire, diameter)) {

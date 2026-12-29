@@ -44,6 +44,7 @@ Aluminium	Aluminium	Aluminium	Aluminio
 Ambient temperature	Umgebungstemperatur	Température ambiante	Temperatura ambiente
 Angle	Winkel	Angle	Ángulo
 Another accessory list has the name {}	Eine andere Zubehörliste hat den Namen {}	Une autre liste d'accessoires porte le nom {}	Otra lista de accesorios tiene el nombre {}
+Another program keeps changing the files of the project: the changes made here are in the operation journal and go into the files once it stops	Ein anderes Programm ändert die Dateien des Projekts immer weiter: Die hier gemachten Änderungen sind im Operationsjournal und kommen in die Dateien, sobald es aufhört	Un autre programme ne cesse de modifier les fichiers du projet : les modifications faites ici sont dans le journal des transactions et iront dans les fichiers dès qu'il s'arrêtera	Otro programa sigue cambiando los archivos del proyecto: los cambios hechos aquí están en el diario de operaciones y pasarán a los archivos en cuanto se detenga
 Applies to	Gilt für	S'applique à	Se aplica a
 Apply	Übernehmen	Appliquer	Aplicar
 Approve	Genehmigen	Approuver	Aprobar
@@ -1022,7 +1023,6 @@ The branch has no upstream branch yet: push it first	Der Zweig hat noch keinen U
 The change could not be made an undo step and was not made	Die Änderung konnte nicht als Schritt zum Rückgängigmachen aufgezeichnet werden und wurde nicht ausgeführt	La modification n'a pas pu devenir une étape d'annulation et n'a pas été faite	El cambio no pudo convertirse en un paso para deshacer y no se hizo
 The change gives objects ids that repeat	Die Änderung gibt Objekten Kennungen, die sich wiederholen	La modification donne aux objets des identifiants qui se répètent	El cambio da a los objetos identificadores que se repiten
 The changes are listed as files only: {}	Die Änderungen sind nur als Dateien aufgelistet: {}	Les modifications ne sont listées que comme fichiers : {}	Los cambios se listan solo como archivos: {}
-The changes could not be written to the files of the project	Die Änderungen konnten nicht in die Dateien des Projekts geschrieben werden	Les modifications n'ont pas pu être écrites dans les fichiers du projet	Los cambios no se pudieron escribir en los archivos del proyecto
 The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Die Befehle in ihrer Reihenfolge: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Les commandes dans leur ordre : [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]	Los comandos en su orden: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]
 The doors shown closed (otherwise they are left out and the inside shows)	Die Türen geschlossen gezeigt (sonst werden sie weggelassen und das Innere ist zu sehen)	Les portes montrées fermées (sinon elles sont omises et l'intérieur est visible)	Las puertas mostradas cerradas (si no, se omiten y se ve el interior)
 The first {} of {} rows	Die ersten {} von {} Zeilen	Les {} premières lignes sur {}	Las primeras {} de {} filas

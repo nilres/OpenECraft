@@ -16,10 +16,17 @@ impl Session {
     /// Whether nothing is left that the window would wait for: the folder has every committed change, those up to the first
     /// [`Session::settle`] once that was called, and the project what another program changed there. Also where no more can
     /// be done beside the window: without a runner, after a fold or read that failed a moment ago, where the user is to answer
-    /// first, and for a session that follows a host or has lost its folder. On a branch: whether its file has every step, or
-    /// could not be written.
+    /// first, and for a session that follows a host or has lost its folder; one whose host went takes the folder over first.
+    /// On a branch: whether its file has every step, or could not be written.
     pub fn is_settled(&self) -> bool {
-        if self.runner.is_none() || self.guest.is_some() || self.lost || self.discarded {
+        if self.runner.is_none() || self.lost || self.discarded {
+            return true;
+        }
+        if self.is_taking() {
+            // Its result comes in once the edit ends.
+            return self.has_open_ops() && self.settling.as_ref().is_some_and(|settling| !settling.leaves);
+        }
+        if self.guest.is_some() {
             return true;
         }
         if self.files_held() {

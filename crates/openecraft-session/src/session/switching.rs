@@ -4,6 +4,7 @@
 //! it runs; the edits made meanwhile are made again on the other branch, where they are changes not committed.
 
 use super::*;
+use openecraft_core::store::redo;
 use openecraft_i18n::tr;
 use std::path::Path;
 
@@ -73,14 +74,14 @@ impl Session {
         let (mut files, tracked) = open_split(Path::new(file))?;
         files.normalize();
         openecraft_core::line::migrate(&mut files);
-        let (project, report) = replay::redo(&files, &base, self.history.committed(), 0);
+        let (project, report, left) = self.redo_on(&files, &base, 0);
         let same = *base == *self.history.committed();
         self.replace_in(None, if same { files } else { project }, Some(file.to_string()), Some(tracked));
         if !same {
             self.mark_unsaved();
         }
+        self.replay_notes.extend(redo::notes(&report.conflicts, &left.refused));
         if !report.conflicts.is_empty() {
-            self.replay_notes.push(replay::conflicts_note(report.conflicts.len()));
             self.replay_conflicts = report.conflicts;
         }
         Ok(())
