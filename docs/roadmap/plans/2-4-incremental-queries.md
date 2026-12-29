@@ -233,6 +233,10 @@ A netlist reads the scans of the pages and no page (`page_scans`, `pin_views`), 
 any, scans its page again and joins neither netlist; another device tag joins them only in a project with pin views. The
 terminals of the jumpers and PE rails are looked for on all pages only when a symbol of such a strip, the list of the
 pages or something beside the pages changed. Not timed yet.
+A copy of a database, made for every edit and once more for the checks, shares the inputs and results with the original
+in parts and blocks; a write copies the part it falls in (`openecraft-query`, `shared`). When a result was last found up to
+date changes with nearly every edit, so it stands in a list of its own, which a copy copies. A result that comes out equal
+with the same reads is not written. Not timed yet.
 Left: an edit that changes a netlist cuts the nets of all pages again; the places in the panel layout and the drawn
 routes are looked up for all pages when a page changes; a potential over every page is read whole for an edit of any of
 them; a net with a terminal on another block, a page with a cable per connection or an ID used twice still reads the

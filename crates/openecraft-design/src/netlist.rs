@@ -1010,8 +1010,10 @@ fn wire_cores_where(connections: &[Connection], on: impl Fn(usize) -> bool) -> W
             held.1 = None;
         }
     }
+    // Few wires are cores: only these are held, and the lists of the others looked through for them.
+    let (cored, bare): (Vec<_>, Vec<_>) = lists.into_values().partition(|(_, v)| v.is_some_and(|(cable, core)| !cable.is_empty() && !core.is_empty()));
     let mut out: HashMap<(usize, u64), Held> = HashMap::new();
-    for (c, value) in lists.into_values() {
+    for (c, value) in cored {
         for w in c.wires.iter().filter(|w| on(w.0)) {
             let held = out.entry(*w).or_insert(value);
             if *held != value {
@@ -1019,7 +1021,15 @@ fn wire_cores_where(connections: &[Connection], on: impl Fn(usize) -> bool) -> W
             }
         }
     }
-    out.into_iter().filter_map(|(w, v)| Some((w, v.filter(|(cable, core)| !cable.is_empty() && !core.is_empty())?))).collect()
+    let pages: HashSet<usize> = out.keys().map(|w| w.0).collect();
+    for wires in bare.iter().flat_map(|(c, _)| c.wires.chunk_by(|a, b| a.0 == b.0)).filter(|wires| pages.contains(&wires[0].0)) {
+        for w in wires {
+            if let Some(held) = out.get_mut(w) {
+                *held = None;
+            }
+        }
+    }
+    out.into_iter().filter_map(|(w, v)| Some((w, v?))).collect()
 }
 
 /// The cable and core of wire `w` on page `page`: those its connections read ([`wire_cores`]),

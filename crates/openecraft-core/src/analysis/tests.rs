@@ -473,6 +473,44 @@ fn a_report_with_a_key_is_kept_although_its_functions_are_made_again() {
     assert_eq!(other.reports_computed(), 2);
 }
 
+/// An edit that leaves the connections as they are leaves the cores of the wires too: the next page drawn does not read
+/// them out of all connections again.
+#[test]
+fn an_edit_that_changes_no_connection_keeps_the_cores_of_the_wires() {
+    let mut prj = crate::sample::demo_project();
+    let start = Analysis::build(&prj);
+    let page = (0..prj.pages.len()).find(|page| !start.wire_cores(*page).is_empty()).expect("a page with cable cores");
+    let id = prj.new_id();
+    prj.pages[page].symbols.push(crate::model::SymbolInst { id, sym: "coil".into(), tag: "-K986".into(), pos: p(500.0, 300.0), ..Default::default() });
+    let mut cache = QueryDb::default();
+    let first = cache.analyse(&prj);
+    assert!(first.cores.get().is_none() && !first.wire_cores(page).is_empty());
+    let edits: [fn(&mut crate::model::SymbolInst); 2] = [|s| s.pos.x += 20.0, |s| s.set_tag("-K987")];
+    for edit in edits {
+        edit(prj.pages[page].symbols.last_mut().unwrap());
+        // Also beside the window, on a copy of the queries.
+        let mut beside = cache.clone();
+        for cache in [&mut cache, &mut beside] {
+            let an = cache.analyse(&prj);
+            assert!(Arc::ptr_eq(&an.connections, &first.connections));
+            assert!(an.cores.get().is_some(), "read before the page is drawn");
+            assert_eq!(an.wire_cores(page), crate::netlist::wire_cores_on_page(&an.connections, page));
+            assert!(an.copy().cores.get().is_some());
+        }
+    }
+
+    // The wires of a cable gone: other connections, and the cores are read out of them.
+    let cable = first.wire_cores(page).values().next().unwrap().0.to_string();
+    let before: HashMap<_, _> = first.wire_cores(page);
+    let wires: Vec<u64> = before.iter().filter(|(_, core)| core.0 == cable).map(|(wire, _)| wire.1).collect();
+    prj.pages[page].wires.retain(|w| !wires.contains(&w.id));
+    let an = cache.analyse(&prj);
+    assert!(!Arc::ptr_eq(&an.connections, &first.connections) && an.cores.get().is_none());
+    let now = an.wire_cores(page);
+    assert_eq!(now, crate::netlist::wire_cores_on_page(&an.connections, page));
+    assert!(now != before, "the wires of {cable} are gone");
+}
+
 #[test]
 fn the_cores_of_a_page_are_those_its_connections_read() {
     let mut cores = 0;

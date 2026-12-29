@@ -21,6 +21,8 @@ use std::sync::{Arc, Mutex, OnceLock};
 
 /// A wire, its cable and its core.
 type OwnCore = (u64, String, String);
+/// The cores of the wires of each page, once a page was drawn.
+type PageCores = Arc<OnceLock<HashMap<usize, Vec<OwnCore>>>>;
 /// The queries of the harnesses, shared by the analyses built one after the other.
 type HarnessDb = Arc<Mutex<HarnessQueries>>;
 
@@ -50,8 +52,8 @@ pub struct Analysis {
     /// equal.
     pub connections: Arc<Vec<Connection>>,
     /// The cable and core of the wires of each page as the connections read them, read out of them at the first
-    /// page drawn ([`Analysis::wire_cores`]); it goes with the analysis.
-    cores: OnceLock<HashMap<usize, Vec<OwnCore>>>,
+    /// page drawn ([`Analysis::wire_cores`]); shared by the analyses of one [`QueryDb`] with the same connections.
+    cores: PageCores,
     /// The wires at each connection point, for the termination of their ends (twin
     /// ferrules).
     pub ends: Arc<crate::production::Ends>,
@@ -167,6 +169,8 @@ pub struct QueryDb {
     reports: ReportDb,
     harnesses: HarnessDb,
     checks: crate::ext::CheckQueries,
+    /// The connections of the last analysis and its [`Analysis::cores`], for the next one with the same `Arc`.
+    cores: Option<(Arc<Vec<Connection>>, PageCores)>,
     /// What changed in the project since the build before, for the next build only.
     changes: Option<crate::changes::ChangeSet>,
 }
@@ -297,12 +301,16 @@ impl Analysis {
             let ids: std::collections::BTreeSet<u64> = prj.pages.iter().map(|p| p.id).collect();
             ids.len() == prj.pages.len() && !ids.contains(&0)
         });
-        let QueryDb { queries, routing: kept, index: queried, panels, reports: kept_reports, harnesses, .. } = cache;
+        let QueryDb { queries, routing: kept, index: queried, panels, reports: kept_reports, harnesses, cores: kept_cores, .. } = cache;
         queries.sync_changed(prj, changes.as_ref());
         let (netlist, open) = queries.netlists(prj);
         let idx = queried.build_changed(prj, changes.as_ref());
         step(Step::Connections);
         let conns = queries.connections(prj, &netlist, &open);
+        let cores = match kept_cores {
+            Some((of, cores)) if Arc::ptr_eq(of, &conns) => cores.clone(),
+            _ => kept_cores.insert((conns.clone(), PageCores::default())).1.clone(),
+        };
         step(Step::Wiring);
         panels.sync_changed(prj, &conns, changes.as_ref());
         let (mut wiring, open_wires) = panels.wiring(prj, &conns);
@@ -330,7 +338,7 @@ impl Analysis {
             wiring,
             open_wires,
             changes,
-            cores: OnceLock::new(),
+            cores,
             ends: panels.ends(prj, &conns),
             connections: conns,
             duct_fill: fill,
@@ -364,7 +372,7 @@ impl Analysis {
             open_wires: self.open_wires.clone(),
             changes: self.changes.clone(),
             connections: self.connections.clone(),
-            cores: OnceLock::new(),
+            cores: self.cores.clone(),
             ends: self.ends.clone(),
             duct_fill: self.duct_fill.clone(),
             weights: self.weights.clone(),
@@ -390,7 +398,7 @@ impl Analysis {
     }
 
     /// The cable and core of the wires of the page of index `page` ([`crate::netlist::wire_cores_on_page`]); the
-    /// connections are walked once for all pages.
+    /// connections are walked once for all pages, and not again for the next analysis with the same ones.
     pub fn wire_cores(&self, page: usize) -> crate::netlist::WireCores<'_> {
         let cores = self.cores.get_or_init(|| {
             let mut on: HashMap<usize, Vec<OwnCore>> = HashMap::new();
