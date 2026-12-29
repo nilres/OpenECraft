@@ -425,7 +425,29 @@ fn a_file_in_another_language_brings_translations() {
     let file = export(&plain, &Netlist::build(&plain, true)).replace(&text, "Auf Deutsch");
     let mut back = prj.clone();
     back.languages.dictionary.clear();
-    let res = import_in(&mut back, &file, "de").unwrap();
+    let res = import_with(&mut back, &file, ImportOptions { language: "de", ..Default::default() }).unwrap();
     assert_eq!((res.texts, back.languages.translate(&text, "de-de")), (0, "Auf Deutsch".to_string()));
-    assert!(import_in(&mut back, &file, "it").is_err());
+    assert!(import_with(&mut back, &file, ImportOptions { language: "it", ..Default::default() }).is_err());
+}
+
+/// Roadmap F10.7: what the file does not have is marked on request, and only that.
+#[test]
+fn cards_and_points_the_file_lacks_are_marked_for_deletion_on_request() {
+    let full = configured();
+    let file = |prj: &Project| export(prj, &Netlist::build(prj, true));
+    let mut smaller = full.clone();
+    let gone = smaller.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.tag == "-A1" && !s.label.is_empty() && smaller.symbol(&s.sym).is_some_and(|d| d.func == openecraft_core::symbols::Func::Plc)).unwrap().id;
+    for pg in smaller.pages.iter_mut() {
+        pg.symbols.retain(|s| s.id != gone);
+    }
+    let (whole, part) = (file(&full), file(&smaller));
+    let mut prj = full.clone();
+    prj.plc_cards.insert("-A9".into(), PlcCard { station: prj.plc.stations[0].id, ..Default::default() });
+    assert!(import(&mut prj, &part).unwrap().marked.is_empty(), "not unasked");
+    let res = import_with(&mut prj, &part, ImportOptions { mark_missing: true, ..Default::default() }).unwrap();
+    assert_eq!((res.marked.len(), res.marked[0].as_str()), (2, "-A9"), "{:?}", res.marked);
+    let marked = |prj: &Project| prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| marks::is_marked(prj, s)).map(|s| s.id).collect::<Vec<_>>();
+    assert_eq!((marked(&prj), marks::is_card_marked(&prj, "-A9")), (vec![gone], true));
+    assert_eq!(import(&mut prj, &whole).unwrap().unmarked, 1);
+    assert!(marked(&prj).is_empty() && marks::is_card_marked(&prj, "-A9"), "the file still lacks the card");
 }

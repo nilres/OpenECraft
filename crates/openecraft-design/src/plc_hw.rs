@@ -815,6 +815,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             }
         }
     }
+    v.extend(crate::plc::marks::problems(prj, &prj.symbol_table()));
     structure_problems(prj, &mut v);
     device_port_problems(prj, &mut v);
     network_problems(hw, &mut v);

@@ -1851,6 +1851,8 @@ Manufacturing line (stations as levels)	Fertigungslinie (Stationen als Ebenen)	L
 Margin around the page in mm, with paper (default: 10)	Rand um die Seite in mm, mit paper (Standard: 10)	Marge autour de la page en mm, avec paper (par défaut : 10)	Margen alrededor de la página en mm, con paper (por defecto: 10)
 Mark at least two terminals to join	Mindestens zwei Klemmen zum Verbinden markieren	Marquer au moins deux bornes à réunir	Marque al menos dos bornes para unir
 Mark at least {} terminals for {} levels	Für {1} Etagen mindestens {0} Klemmen markieren	Marquer au moins {0} bornes pour {1} étages	Marque al menos {0} bornes para {1} niveles
+Marked for deletion	Zum Löschen markiert	Marqué pour suppression	Marcado para eliminar
+Marked for deletion, the file does not have them: {}	Zum Löschen markiert, die Datei hat sie nicht: {}	Marqués pour suppression, le fichier ne les a pas : {}	Marcados para eliminar, el archivo no los tiene: {}
 Marker {}	Beschriftung {}	Repère {}	Marcador {}
 Marking (CSV)	Beschriftung (CSV)	Repérage (CSV)	Marcado (CSV)
 Marking (Excel)	Beschriftung (Excel)	Repérage (Excel)	Marcado (Excel)
@@ -2388,6 +2390,7 @@ PLC card list	SPS-Kartenliste	Liste des cartes API	Lista de tarjetas PLC
 PLC card overview	SPS-Kartenübersicht	Vue d'ensemble des cartes API	Vista general de tarjetas PLC
 PLC card {} has no type designation: choose a device description or a part	SPS-Karte {} hat keine Typbezeichnung: Gerätebeschreibung oder Artikel wählen	La carte API {} n'a pas de désignation de type : choisir une description d'appareil ou un article	La tarjeta PLC {} no tiene designación de tipo: elija una descripción de dispositivo o un artículo
 PLC card {} is a CPU without a CPU name	SPS-Karte {} ist eine CPU ohne CPU-Namen	La carte API {} est une CPU sans nom de CPU	La tarjeta PLC {} es una CPU sin nombre de CPU
+PLC card {} is marked for deletion: the last import did not have it	SPS-Karte {} ist zum Löschen markiert: Der letzte Import hatte sie nicht	La carte API {} est marquée pour suppression : le dernier import ne l'avait pas	La tarjeta PLC {} está marcada para eliminar: la última importación no la tenía
 PLC card {} is not assigned to a station	SPS-Karte {} ist keiner Station zugeordnet	La carte automate {} n'est affectée à aucune station	La tarjeta PLC {} no está asignada a ninguna estación
 PLC card {} is not on the rack of {}	SPS-Karte {} sitzt nicht auf dem Baugruppenträger von {}	La carte API {} n'est pas sur le châssis de {}	La tarjeta PLC {} no está en el bastidor de {}
 PLC card {} is on no rack	SPS-Karte {} sitzt auf keinem Baugruppenträger	La carte API {} n'est sur aucun châssis	La tarjeta PLC {} no está en ningún bastidor
@@ -3507,6 +3510,7 @@ The PLC address scheme {} comes from standard {}, further down the list than {}	
 The PLC cards {} of station {} have the same name {}: the file numbers them	Die SPS-Karten {} der Station {} haben denselben Namen {}: Die Datei nummeriert sie	Les cartes API {} de la station {} ont le même nom {} : le fichier les numérote	Las tarjetas PLC {} de la estación {} tienen el mismo nombre {}: el archivo las numera
 The PLC hardware is not complete: the controller cannot reach this device yet. Fix: draw the bus connection, or assign the card or station in the PLC hardware.	Die SPS-Hardware ist nicht vollständig: Die Steuerung kann dieses Gerät noch nicht erreichen. Behebung: Die Busverbindung zeichnen oder die Karte oder Station in der SPS-Hardware zuordnen.	Le matériel d'automate n'est pas complet : l'automate ne peut pas encore atteindre cet appareil. Correction : dessiner la liaison de bus ou affecter la carte ou la station dans le matériel d'automate.	El hardware de PLC no está completo: el controlador aún no puede alcanzar este equipo. Corrección: dibujar la conexión de bus o asignar la tarjeta o la estación en el hardware de PLC.
 The PLC has no input or output {}	Die SPS hat keinen Ein- oder Ausgang {}	L'automate n'a pas d'entrée ou de sortie {}	El PLC no tiene ninguna entrada o salida {}
+The PLC point {} of {} is marked for deletion: the last import did not have it	Der SPS-Punkt {} von {} ist zum Löschen markiert: Der letzte Import hatte ihn nicht	Le point API {} de {} est marqué pour suppression : le dernier import ne l'avait pas	El punto PLC {} de {} está marcado para eliminar: la última importación no lo tenía
 The SolidCraft design has no bodies	Das SolidCraft-Design enthält keine Körper	La conception SolidCraft ne contient aucun corps	El diseño de SolidCraft no tiene cuerpos
 The SolidCraft design is damaged	Das SolidCraft-Design ist beschädigt	La conception SolidCraft est endommagée	El diseño de SolidCraft está dañado
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Das SolidCraft-Design wurde ohne sein Modell gespeichert: in SolidCraft mit dem Modell-Cache speichern	La conception SolidCraft a été enregistrée sans son modèle : enregistrez-la dans SolidCraft avec le cache du modèle	El diseño de SolidCraft se guardó sin su modelo: guárdelo en SolidCraft con la caché del modelo
@@ -5006,6 +5010,7 @@ yellow	gelb	jaune	amarillo
 {} lx, at most {} : 1	{} lx, höchstens {} : 1	{} lx, au plus {} : 1	{} lx, como máximo {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, Gleichmäßigkeit {}, UGR höchstens {}	{} lx, uniformité {}, UGR au plus {}	{} lx, uniformidad {}, UGR como máximo {}
 {} lx, uniformity {}, UGR {}	{} lx, Gleichmäßigkeit {}, UGR {}	{} lx, uniformité {}, UGR {}	{} lx, uniformidad {}, UGR {}
+{} marks for deletion are taken away, the file has these cards and points again	{} Löschmarkierungen werden entfernt, die Datei hat diese Karten und Punkte wieder	{} marques de suppression sont retirées, le fichier a de nouveau ces cartes et points	Se quitan {} marcas de eliminación, el archivo vuelve a tener estas tarjetas y puntos
 {} meter places but {} selective main circuit breakers ({})	{} Zählerplätze, aber {} selektive Hauptleitungsschutzschalter ({})	{} emplacements de compteur mais {} disjoncteurs de branchement sélectifs ({})	{} puestos de contador pero {} interruptores selectivos de acometida ({})
 {} meter places need a main switch after the meter, there are {} ({})	{} Zählerplätze brauchen einen Hauptschalter nach dem Zähler, es gibt {} ({})	{} emplacements de compteur exigent un interrupteur principal après le compteur, il y en a {} ({})	{} puestos de contador necesitan un interruptor principal después del contador, hay {} ({})
 {} min {} s	{} min {} s	{} min {} s	{} min {} s

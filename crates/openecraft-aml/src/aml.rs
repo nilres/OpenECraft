@@ -6,6 +6,7 @@
 
 use crate::model::*;
 use crate::netlist::Netlist;
+use crate::plc::marks;
 use crate::plc_hw::{self, BusKind, BusPort, BusSystem, DescPort, DeviceDescription, ModuleKind, PortNet, PortRef, Scheme, Station, StationKind};
 use crate::xml::{self, Element, Writer};
 use crate::translation::{normalize_code, Languages};
@@ -474,6 +475,19 @@ pub struct ImportResult {
     pub translations_kept: Vec<String>,
     /// Languages of the file the project does not have.
     pub other_languages: Vec<String>,
+    /// Cards and points marked for deletion because the file does not have them.
+    pub marked: Vec<String>,
+    /// How many the file has again lost their mark.
+    pub unmarked: usize,
+}
+
+/// How a file is imported.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct ImportOptions<'a> {
+    /// The language of the project the function texts are in where the file names none; empty: the source language.
+    pub language: &'a str,
+    /// The cards of the stations of the file and their points the file does not have are marked for deletion.
+    pub mark_missing: bool,
 }
 
 fn role_of(el: &Element) -> String {
@@ -614,6 +628,37 @@ fn take_texts(prj: &mut Project, p: &Parsed, main: &str, res: &mut ImportResult)
             }
         }
     }
+}
+
+/// Takes the marks for deletion of what the file has; with `missing` the cards it lacks get one, and the points of its
+/// stations no tag of the file has the address of. A station without a tag table says nothing of its points.
+fn mark(prj: &mut Project, p: &Parsed, missing: bool, res: &mut ImportResult) -> Result<(), String> {
+    for m in &p.modules {
+        res.unmarked += usize::from(marks::mark_card(prj, &m.tag, false));
+    }
+    for card in res.not_in_file.iter().filter(|_| missing) {
+        if marks::mark_card(prj, card, true) {
+            res.marked.push(card.clone());
+        }
+    }
+    let mut points = Vec::new();
+    // What is connected to the points is not asked for.
+    for point in crate::plc::points(prj, &Netlist::default()).into_iter().filter(|q| q.channel_index.is_none() && !q.address.trim().is_empty()) {
+        let Some(texts) = plc_hw::station_of(prj, &point.card).and_then(|st| p.texts.get(&st.name)) else { continue };
+        let address = address_key(&crate::plc::standard(prj, &point));
+        let there = texts.iter().any(|(a, _)| address_key(a) == address);
+        if there || missing {
+            points.push((point.id, !there, format!("{} {}", point.card, point.address)));
+        }
+    }
+    for (id, on, name) in points {
+        match (marks::mark_point(prj, id, on)?, on) {
+            (true, true) => res.marked.push(name),
+            (true, false) => res.unmarked += 1,
+            _ => {}
+        }
+    }
+    Ok(())
 }
 
 /// Takes the translation `text` of `own` line by line; false if one of them has another already, or the lines do not match.
@@ -933,13 +978,12 @@ fn description_for(prj: &Project, order: &str, missing: &mut Vec<String>, make: 
 /// with the same name are replaced; cards are matched by their device tag (or the
 /// module name). The points of the imported cards are readdressed.
 pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
-    import_in(prj, text, "")
+    import_with(prj, text, ImportOptions::default())
 }
 
-/// [`import`] of a file whose function texts are in the language `language` of the project where it names none; empty:
-/// the source language.
-pub fn import_in(prj: &mut Project, text: &str, language: &str) -> Result<ImportResult, String> {
-    let main = project_language(&prj.languages, language)?.to_string();
+/// [`import`] as `options` say.
+pub fn import_with(prj: &mut Project, text: &str, options: ImportOptions) -> Result<ImportResult, String> {
+    let main = project_language(&prj.languages, options.language)?.to_string();
     let root = xml::parse(text)?;
     if root.name != "CAEXFile" {
         return Err(format!("not an AutomationML file (root element {})", root.name));
@@ -1160,19 +1204,20 @@ pub fn import_in(prj: &mut Project, text: &str, language: &str) -> Result<Import
         prj.foreign_keys.put(SYSTEM, &m.id, Some(object));
     }
     take_texts(prj, &p, &main, &mut res);
+    mark(prj, &p, options.mark_missing, &mut res)?;
     Ok(res)
 }
 
 /// What [`import`] would change, row by row: the stations, bus systems and cards it adds or
 /// changes, with the fields and their old and new value. The import is applied as a whole.
 pub fn propose(prj: &Project, text: &str) -> Result<Proposal, String> {
-    propose_in(prj, text, "")
+    propose_with(prj, text, ImportOptions::default())
 }
 
-/// [`propose`] of what [`import_in`] would change.
-pub fn propose_in(prj: &Project, text: &str, language: &str) -> Result<Proposal, String> {
+/// [`propose`] of what [`import_with`] would change.
+pub fn propose_with(prj: &Project, text: &str, options: ImportOptions) -> Result<Proposal, String> {
     let mut after = prj.clone();
-    let res = import_in(&mut after, text, language)?;
+    let res = import_with(&mut after, text, options)?;
     let mut out = Proposal { system: SYSTEM.to_string(), whole: true, ..Default::default() };
     // The rows name stations and bus systems: their hidden IDs mean nothing to the reader.
     for st in &after.plc.stations {
@@ -1211,6 +1256,12 @@ pub fn propose_in(prj: &Project, text: &str, language: &str) -> Result<Proposal,
     }
     if !res.not_in_file.is_empty() {
         out.notes.push(tr_fmt!("The file does not have these cards of its stations, they stay: {}", res.not_in_file.join(", ")));
+    }
+    if !res.marked.is_empty() {
+        out.notes.push(tr_fmt!("Marked for deletion, the file does not have them: {}", res.marked.join(", ")));
+    }
+    if res.unmarked > 0 {
+        out.notes.push(tr_fmt!("{} marks for deletion are taken away, the file has these cards and points again", res.unmarked));
     }
     if res.translations > 0 {
         out.notes.push(tr_fmt!("{} translations of function texts come into the dictionary", res.translations));
