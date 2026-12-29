@@ -587,6 +587,6 @@ fn the_data_of_a_macro_box_are_changed_in_the_list() {
     p.click("Apply");
     assert_eq!(p.app.session.prj.pages[1].macro_boxes[0].data.version, "1.1");
     assert!(p.app.eng.box_data.is_none());
-    p.app.undo();
+    p.app.undo(1);
     assert_eq!(p.app.session.prj.pages[1].macro_boxes[0].data.version, "1.0");
 }
