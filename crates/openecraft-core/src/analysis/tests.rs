@@ -624,3 +624,60 @@ fn a_report_asked_for_in_a_cancelled_run_has_all_its_rows() {
     until(&|| true, || an.make_report(&prj, id));
     assert_eq!(an.report(&prj, id).unwrap().rows.len(), all, "made for the window");
 }
+
+/// A report gets the parts it kept for its next table, whichever way the table is made, but not in another language and not
+/// for another project; the rest of the project is the same `Arc` while it is equal.
+#[test]
+fn a_report_gets_what_it_kept_of_its_last_table() {
+    use crate::report_queries::Area;
+    type Seen = Arc<Mutex<Vec<(Option<usize>, Arc<Project>)>>>;
+    let seen = Seen::default();
+    let note = seen.clone();
+    let report = Report {
+        reads: Some(Arc::new(move |rd| {
+            let (before, pages) = (rd.take_kept::<usize>("pages"), rd.view(&[Area::Pages]).pages.len());
+            // Taken out: nobody else gets it.
+            assert!(rd.take_kept::<usize>("pages").is_none());
+            rd.keep("pages", pages);
+            note.lock().unwrap().push((before, rd.rest()));
+            Ok(Table { rows: vec![vec![pages.to_string()]], ..Default::default() })
+        })),
+        areas: vec![Area::Pages, Area::Rest],
+        ..counting_pages(1)
+    };
+    let last = || seen.lock().unwrap().last().cloned().unwrap();
+    let mut prj = crate::sample::demo_project();
+    let (pages, id) = (prj.pages.len(), ReportId::new("pages"));
+    let mut cache = QueryDb::default();
+    analysed(&prj, &mut cache, &report).report(&prj, id).unwrap();
+    let first = last();
+    assert_eq!(first.0, None, "nothing was kept before");
+    assert!(first.1.pages.is_empty() && first.1.devices == prj.devices);
+
+    prj.pages[0].description.push('x');
+    analysed(&prj, &mut cache, &report).report(&prj, id).unwrap();
+    let second = last();
+    assert!(second.0 == Some(pages) && Arc::ptr_eq(&first.1, &second.1), "only a page changed");
+
+    // Outside the queries, as for a window, and with another device.
+    prj.pages[0].description.push('x');
+    prj.devices.entry("-Z987".into()).or_default();
+    analysed(&prj, &mut cache, &report).make_report(&prj, id);
+    let third = last();
+    assert!(third.0 == Some(pages) && !Arc::ptr_eq(&first.1, &third.1) && third.1.devices == prj.devices);
+
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || analysed(&prj, &mut cache, &report).report(&prj, id).unwrap());
+    assert_eq!(last().0, None, "kept in another language");
+    cache.forget_last_tables();
+    prj.pages[0].description.push('x');
+    analysed(&prj, &mut cache, &report).report(&prj, id).unwrap();
+    assert_eq!(last().0, None, "forgotten");
+    assert_eq!(seen.lock().unwrap().len(), 5);
+
+    // Run apart from the queries nothing is kept or given.
+    let an = analysed(&prj, &mut cache, &report);
+    for _ in 0..2 {
+        (report.reads.as_ref().unwrap())(&Reader::plain(&prj, &an)).unwrap();
+        assert_eq!(last().0, None);
+    }
+}
