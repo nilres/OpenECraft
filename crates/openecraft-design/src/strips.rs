@@ -2,6 +2,7 @@
 //! jumpers), multi-level terminals, spare terminals, the part of every terminal and
 //! the layout of the strip on the rail.
 
+pub mod area_parts;
 pub mod areas;
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};

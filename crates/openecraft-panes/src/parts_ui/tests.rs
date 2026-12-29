@@ -308,3 +308,22 @@ fn the_menu_of_a_part_of_the_data_portal_selects_it_and_goes_to_its_successor() 
     assert_eq!((b.text.as_str(), b.selected.as_deref()), ("B.2", Some("B.2")));
     assert_eq!(client.status, tr("Searching…"));
 }
+
+/// Roadmap F08.5: opened for an area the selection offers no part to replace, and closes once the area is gone.
+#[test]
+fn the_part_selection_of_an_area_closes_with_the_area() {
+    let (mut prj, db) = (demo_project(), PartsDb::new(parts::default_catalog()));
+    let id = strips::all_terminals(&prj, "-X1")[1].id;
+    strips::areas::set_main(&mut prj, "-X1", &[id], true).unwrap();
+    let wish = area_wish(&prj, "-X1", id).unwrap();
+    assert!(wish.title.contains('2') && wish.title.contains("PE"), "{}", wish.title);
+    let mut parts_ui = PartsUi::default();
+    parts_ui.select_for_area("-X1", id);
+    let ctx = egui::Context::default();
+    let mut draw = |prj: &Project| ctx.run_ui(egui::RawInput::default(), |ui| assert!(parts_ui.selector(&ui.ctx().clone(), &db, prj).is_none())).drop_without_applying_deltas();
+    draw(&prj);
+    draw(&prj);
+    prj.strips.entry("-X1".into()).or_default().no_main_terminals = true;
+    draw(&prj);
+    assert!(!parts_ui.selector_open());
+}

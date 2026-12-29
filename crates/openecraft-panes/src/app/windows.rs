@@ -612,6 +612,21 @@ pub fn assign_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, 
     })
 }
 
+/// Gives the area of `strip` that begins at main terminal `id` the part `number` chosen in the part selection, as the step
+/// `set_area_part` of the command line; the part comes into the project from the parts database. With `designations` the
+/// terminals of the area take the connection point designations of the function templates.
+pub fn set_area_part(session: &mut Session, db: &PartsDb, strip: &str, id: u64, number: &str, designations: bool) -> Result<(), String> {
+    edit_copy(session, "set_area_part", |prj| {
+        let number = &openecraft_core::variant_rules::by_rule(prj, Some(db), strip, number)?;
+        parts::ensure_in_project(prj, db, number);
+        openecraft_core::panel::refitting(prj, strip, |prj| strips::areas::set_part(prj, strip, id, number))?;
+        if designations {
+            strips::area_parts::take_points(prj, strip, id)?;
+        }
+        Ok(())
+    })
+}
+
 /// Puts the part `number` chosen in the part selection in place of the part `old` of the device `tag`, as the step
 /// `replace_part` of the command line.
 pub fn replace_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, tag: &str, old: &str, number: &str) -> Result<(), String> {

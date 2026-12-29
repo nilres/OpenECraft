@@ -882,6 +882,7 @@ impl App {
                     return self.small_windows(ctx);
                 }
                 let done = match &c.replace {
+                    _ if c.area.is_some() => c.area.map_or(Ok(()), |(id, designations)| set_area_part(&mut self.session, &self.parts_db, &c.tag, id, &c.number, designations)),
                     Some(old) => replace_part(&mut self.session, &self.parts_db, &c.tag, old, &c.number),
                     None => assign_part(&mut self.session, &self.parts_db, &c.tag, &c.number, &c.accessories),
                 };
