@@ -1519,7 +1519,7 @@ impl App {
         }
         let editor = openecraft_ui::io::page_address().unwrap_or_else(|| openecraft_core::share::PUBLIC_EDITOR.to_string());
         let prj = &self.session.prj;
-        let link = match openecraft_core::model::page_graphics::drawings_read(|| openecraft_core::share::link(&editor, prj)) {
+        let link = match openecraft_core::model::page_graphics::drawings_read(|| openecraft_core::share::link(&editor, prj)).and_then(|link| link) {
             Ok(link) => link,
             Err(e) => return self.notify_error(ctx, tr_fmt!("Export failed: {}", e)),
         };
@@ -1774,6 +1774,7 @@ impl App {
                 self.open_loaded_project(ctx, &mut loaded, new_window);
                 self.release_handles();
             }
+            Purpose::Rescue => self.read_rescue(ctx, loaded.name.clone(), loaded.bytes, true),
             // Asked for like a template of the library: name, creator, date and parameters.
             Purpose::ProjectTemplate => match io::read_project(&loaded.name, &loaded.bytes) {
                 Ok((t, _, _)) => self.ask_start(t),
@@ -2333,6 +2334,7 @@ impl App {
             }
             Err(e) => {
                 self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded_name)), e.clone());
+                self.offer_rescue(ctx, loaded_name.clone(), bytes.clone());
                 self.offer_repair(ctx, loaded_name, e, &AfterReading::Loaded { handle, bytes, new_window, target });
             }
         }

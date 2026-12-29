@@ -94,3 +94,18 @@ fn other_files_sizes_and_points_are_refused() {
     assert!(parse_pins("1:x,4").is_err());
     assert!(parse_pins("0,4").is_err());
 }
+
+/// An element with a measure no file can hold is not left out without a word, beside sound ones too.
+#[test]
+fn a_drawing_with_a_measure_too_large_is_refused_with_the_reason() {
+    for sound in ["", r#"<line x1="0" y1="0" x2="5" y2="5" stroke="black"/>"#] {
+        let svg = format!(r#"<svg viewBox="0 0 10 10">{sound}<path d="M 0 0 L 1e39 5 L 5 5" stroke="black"/></svg>"#);
+        let e = symbol(&[], "Far", "far.svg", svg.as_bytes(), 20.0, None, Vec::new()).unwrap_err();
+        assert!(e.contains("not a finite number") && e.contains("symbols (far.svg)"), "{e}");
+        // The editor tells how many are left out, and imports no empty symbol.
+        match symbol_svg::symbol_parts(&svg) {
+            Ok(parts) => assert_eq!((parts.skipped, parts.prims.len(), sound.is_empty()), (1, 1, false)),
+            Err(e) => assert!(sound.is_empty() && e.contains("not a finite number"), "{e}"),
+        }
+    }
+}

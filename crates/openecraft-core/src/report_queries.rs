@@ -40,7 +40,7 @@ pub enum Area {
     Pages,
     /// The project without its pages and sections, without what only presents it (info, the forms but
     /// the plot frames and the default frame, General's and those of the standards, report blocks, revisions, review, baselines, workflow,
-    /// templates, layers, subprojects, imported sources, check settings) and without the counter of new
+    /// templates, layers, subprojects, imported sources, check settings but the values a rescue copy lost) and without the counter of new
     /// ids: [`Reader::view`] gives these empty, but for the currency of the part prices. The plot frames stay: they place the cross references.
     Rest,
     /// `Analysis::netlist`.
@@ -119,7 +119,8 @@ fn rest(prj: &Project) -> Project {
     r.plot_table = None;
     r.subprojects = Default::default();
     r.import_sources.clear();
-    r.check_settings = Default::default();
+    // The values a rescue copy lost stay: a check tells of them.
+    r.check_settings = crate::model::checks::CheckSettings { unknown_values: std::mem::take(&mut r.check_settings.unknown_values), ..Default::default() };
     r.revision_marking = Default::default();
     r.next_id = 0;
     r

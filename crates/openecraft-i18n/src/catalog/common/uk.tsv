@@ -1052,6 +1052,7 @@ strip {} mm, {}	зачистити {} мм, {}
 the disk is full	диск заповнено
 the file exists already	файл уже існує
 this is a folder	це папка
+unknown	невідома
 yes	так
 {} %	{} %
 {} (spare)	{} (резерв)

@@ -34,11 +34,16 @@ fn quick_fix(text: &'static str, with: &[&String], command: &str, args: Value) -
     Fix { text: IssueText::Template { key: text, args: with.iter().map(|t| t.to_string()).collect() }, command: command.into(), args }
 }
 
+/// The numbers that are not finite and that calculations take.
+fn check_numbers(prj: &Project) -> Vec<Issue> {
+    openecraft_core::numbers::problems(prj)
+}
+
 /// The trade of a built-in check ([`Check::trade`]): empty for those of the project as a whole (pages, names, parts,
 /// languages, settings), else the trade of what it checks.
 pub fn trade_of(check: &str) -> &'static str {
     match check {
-        "assembly_cycle" | "variant_cycle" | "part_number_case" | "part_number_twice" | "part_properties" | "part_system_numbers" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "structure" | "irregular_tags"
+        "numbers_not_finite" | "assembly_cycle" | "variant_cycle" | "part_number_case" | "part_number_twice" | "part_properties" | "part_system_numbers" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "structure" | "irregular_tags"
         | "representation_types" | "page_numbers" | "letter_codes" | "translations" | "readability" | "moved_lines" | "expensive_formats" | "standards"
         | "property_arrangements" | "preplanning" | "plot_frame_areas" | "values_at_disallowed_levels" | "item_numbers" | "symbol_inputs" | "macro_values" => "",
         "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" | "route_rules" | "door_crossings" => "mechanical",
@@ -51,6 +56,7 @@ pub fn trade_of(check: &str) -> &'static str {
 /// The built-in checks in the order their issues are listed.
 pub fn builtin() -> Vec<Check> {
     let checks = vec![
+        reading("numbers_not_finite", tr_const!("Numbers that are not finite"), &[Area::Pages, Area::Rest, Area::Layout, Area::Forms, Area::Template], |prj, _| check_numbers(prj)).explained(tr_const!("The project holds a number that is infinite or no number, from a file with one too large for its field or from another program. What is calculated from it cannot be right, and other checks may pass over it in silence; the project cannot be saved with it either. Fix: correct the value at the place named, or save a copy without it (Rescue copy).")),
         reading("devices", tr_const!("Devices and connection points"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist], |prj, rd| check(prj, rd.index(), rd.netlist())).explained(tr_const!("The drawing and the data of the devices do not fit: a contact without its coil, a main function placed twice, a connection point designation used twice, a symbol without a device tag, a part missing in the project, an interruption point without a counterpart or an open connection point. A short circuit between potentials is reported here too. Fix: correct the tag, the symbol or the part of the device named, or connect the open point; for a short circuit separate the wires that join the potentials.")),
         reading("jumpered_open_points", tr_const!("Open connection points of terminals on a jumper"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| open_points(prj, rd.netlist(), true)).explained(tr_const!("A terminal on a jumper has a connection point without a wire. The jumper connects the terminal, so the open point is often intended. Fix: connect the point if a wire is missing; otherwise nothing has to be done.")),
         reading("accessories", tr_const!("Part accessories"), &[Area::Pages, Area::Rest, Area::Template, Area::Index], |prj, rd| check_accessories(prj, rd.index())).explained(tr_const!("A device has an accessory that its parts do not list as fitting. It may belong to another part or a former one. Fix: choose an accessory that fits the part, or add it to the accessories of the part.")),

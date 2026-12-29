@@ -568,6 +568,7 @@ impl App {
             Cmd::SaveAsSplit => self.save_split(ctx),
             Cmd::SaveAsProjectTemplate => self.save_as_template(),
             Cmd::CopyProject => self.copy_project = Some((self.current, files::CopyProject::new(&self.session.prj))),
+            Cmd::RescueCopy => self.rescue_copy(ctx),
             Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
             Cmd::KnownComputers => {

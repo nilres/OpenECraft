@@ -395,6 +395,8 @@ pub struct Session {
     /// After a failed fold: when it is tried again (0: at the next commit, a new transaction
     /// came) and how many failed in a row. The error is shown once per transaction.
     fold_retry: Option<(u64, u32)>,
+    /// Why the last fold that failed did, while it is to be tried again ([`Session::not_saved`]).
+    fold_reason: String,
     /// The host of the folder for the other programs on this computer that open it
     /// ([`local`]): their requests are answered by [`Session::serve_clients`].
     host: Option<openecraft_core::store::local::Host>,
@@ -972,6 +974,7 @@ impl Session {
             last_edit: 0,
             fold_times: FoldTimes::default(),
             fold_retry: None,
+            fold_reason: String::new(),
             host: None,
             to_guests: telling::Telling::default(),
             requests: Vec::new(),
@@ -1413,6 +1416,11 @@ impl Session {
     /// computer's disk.
     pub fn on_own_file_system(&self) -> bool {
         self.fs.is_some()
+    }
+
+    /// Why the changes are not in the files of the folder, for as long as that lasts.
+    pub fn not_saved(&self) -> Option<&str> {
+        self.fold_retry.map(|_| self.fold_reason.as_str())
     }
 
     /// The folder could not be written: the last fold failed, or its file system lost a change.
@@ -2252,6 +2260,7 @@ impl Session {
     fn retry_fold(&mut self, error: String) {
         self.fold_error = Some(error.clone());
         let (at, failed) = self.fold_retry.unwrap_or((0, 0));
+        self.fold_reason.clone_from(&error);
         // Shown once per transaction, not at every try; once per outage where the journal takes nothing either: every
         // edit would tell the same again.
         if at == 0 && (failed == 0 || self.journal_error().is_none()) {

@@ -1052,6 +1052,7 @@ strip {} mm, {}	desencapar {} mm, {}
 the disk is full	o disco está cheio
 the file exists already	o arquivo já existe
 this is a folder	isto é uma pasta
+unknown	desconhecido
 yes	sim
 {} %	{} %
 {} (spare)	{} (reserva)

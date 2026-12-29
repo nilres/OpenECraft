@@ -1009,6 +1009,8 @@ pub struct Svg {
     pub origin: [f32; 2],
     pub page: [f32; 2],
     pub elements: Vec<SvgElement>,
+    /// How many elements were left out for a measure no project file can hold.
+    pub unmeasured: usize,
 }
 
 /// Reads the drawing elements of an SVG file (`line`, `rect`, `circle`, `ellipse`, `polyline`, `polygon`, `path`, `text`,
@@ -1293,8 +1295,9 @@ pub fn read_svg(text: &str) -> Result<Svg, String> {
             elements.truncate(before);
         }
     }
+    let read = elements.len();
     elements.retain(SvgElement::measured);
-    Ok(Svg { root, origin: [vx * sx, vy * sy], page: [mw, mh], elements })
+    Ok(Svg { root, origin: [vx * sx, vy * sy], page: [mw, mh], unmeasured: read - elements.len(), elements })
 }
 
 /// The lines, shapes and texts of an SVG file ([`read_svg`]). The view is the extent of the drawing, not the page it lies

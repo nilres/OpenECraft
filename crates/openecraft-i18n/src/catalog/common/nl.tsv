@@ -1051,6 +1051,7 @@ strip {} mm, {}	strippen {} mm, {}
 the disk is full	de schijf is vol
 the file exists already	het bestand bestaat al
 this is a folder	dit is een map
+unknown	onbekend
 yes	ja
 {} %	{} %
 {} (spare)	{} (reserve)

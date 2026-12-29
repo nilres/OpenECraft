@@ -408,29 +408,58 @@ fn groups_typed_on_a_page_of_a_report_block_are_one_step_with_the_block() {
     assert_eq!(project(&session), after);
 }
 
-/// Runs `f` on a project that holds numbers that are not numbers: it is refused, nothing changed (compared as JSON,
-/// where such a number equals itself) and no step was made.
-fn refused_with_nan(session: &mut Session, f: impl FnOnce(&mut Session) -> Result<(), String>) {
+/// Runs `f` on a project that holds numbers that are not numbers: it is one step, and undo takes back all of it and nothing
+/// else (compared as JSON, where such a number equals itself).
+fn one_step_beside_nan(session: &mut Session, f: impl FnOnce(&mut Session) -> Result<(), String>) {
     let (before, rev) = (serde_json::to_value(project(session)).unwrap(), session.history.rev);
-    assert!(f(session).is_err());
+    f(session).unwrap();
     session.commit(true);
+    assert_eq!(session.history.rev, rev + 1);
+    let after = serde_json::to_value(project(session)).unwrap();
+    assert_ne!(after, before);
+    session.undo();
     assert_eq!(serde_json::to_value(project(session)).unwrap(), before);
-    assert_eq!(session.history.rev, rev);
+    session.redo();
+    assert_eq!(serde_json::to_value(project(session)).unwrap(), after);
+    session.undo();
     assert!(!session.has_open_ops());
 }
 
+/// Runs `f`, which brings a number that is not a number to a project that holds others: it is refused, nothing changed
+/// (compared as JSON) and no step was made.
+#[track_caller]
+fn refused_with_nan(session: &mut Session, f: impl FnOnce(&mut Session) -> Result<(), String>) {
+    let (before, steps) = (serde_json::to_value(project(session)).unwrap(), session.history.undo_steps());
+    assert!(f(session).is_err());
+    session.commit(true);
+    assert_eq!(serde_json::to_value(project(session)).unwrap(), before);
+    assert_eq!(session.history.undo_steps(), steps);
+    assert!(!session.has_open_ops());
+}
+
+/// Every edit of such a project was refused before, the one that corrects the number too.
 #[test]
-fn an_edit_of_a_project_with_numbers_that_are_not_numbers_is_refused_cleanly() {
+fn an_edit_of_a_project_with_numbers_that_are_not_numbers_is_one_step() {
     let mut session = Session::new(rich_project(true), None);
     let page = PageAt::of(&session.prj, 1);
-    refused_with_nan(&mut session, |s| {
+    one_step_beside_nan(&mut session, |s| {
         let before = PageFields::of(&s.prj.pages[1]);
         open_page(s, page, &before, &PageFields { name: "2a".into(), ..before.clone() })
     });
-    refused_with_nan(&mut session, |s| open_grid(s, openecraft_core::grid::Grid { reserve: 12.0, ..s.prj.grid.clone() }));
-    refused_with_nan(&mut session, |s| open_info(s, openecraft_core::model::ProjectInfo { name: "Other".into(), ..s.prj.info.clone() }));
-    refused_with_nan(&mut session, |s| page_step(s, page, PageStep::Scale(20.0)));
-    refused_with_nan(&mut session, |s| project_step(s, ProjectStep::RemoveLogo));
+    one_step_beside_nan(&mut session, |s| open_grid(s, openecraft_core::grid::Grid { reserve: 12.0, ..s.prj.grid.clone() }));
+    one_step_beside_nan(&mut session, |s| open_info(s, openecraft_core::model::ProjectInfo { name: "Other".into(), ..s.prj.info.clone() }));
+    one_step_beside_nan(&mut session, |s| page_step(s, page, PageStep::Scale(20.0)));
+    one_step_beside_nan(&mut session, |s| project_step(s, ProjectStep::RemoveLogo));
+    let last = PageAt::of(&session.prj, session.prj.pages.len() - 1);
+    one_step_beside_nan(&mut session, |s| page_step(s, last, PageStep::Scale(20.0)));
+    // A new one is refused, also together with a sound change of the same step.
+    refused_with_nan(&mut session, |s| page_step(s, page, PageStep::Scale(f32::NAN)));
+    refused_with_nan(&mut session, |s| page_step(s, page, PageStep::Scale(f32::INFINITY)));
+    refused_with_nan(&mut session, |s| open_grid(s, openecraft_core::grid::Grid { country: "FR".into(), reserve: f32::NAN, ..s.prj.grid.clone() }));
+    refused_with_nan(&mut session, |s| {
+        let logo = openecraft_core::model::CoverLogo { x: 15.0, y: f32::NAN, width: 40.0, height: 20.0 };
+        open_info(s, openecraft_core::model::ProjectInfo { name: "Other".into(), cover_logo: Some(logo), ..s.prj.info.clone() })
+    });
 }
 
 /// F02.6: the Grid row follows the rule of the Grid size menu and `set_page --grid`: a released page cannot take a grid

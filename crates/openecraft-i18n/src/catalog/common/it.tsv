@@ -1052,6 +1052,7 @@ strip {} mm, {}	spelare {} mm, {}
 the disk is full	il disco è pieno
 the file exists already	il file esiste già
 this is a folder	è una cartella
+unknown	sconosciuta
 yes	sì
 {} %	{} %
 {} (spare)	{} (riserva)

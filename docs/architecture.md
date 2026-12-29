@@ -331,7 +331,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    the folded lines in `history/<client>/<date>-<session>.jsonl` before their segments go, each
    segment headed by the hashes of the segments it follows, roadmap 3.26 PR 4; `store/local`
    lets the other programs of the computer join the program that hosts a project folder
-   (`.lock`, `.session/local.json`, requests to fold and to apply a transaction over
+   (`.lock`, `.session/local.json`, requests to fold, to apply a transaction and, while a number no file can hold keeps the host from writing, for the project itself over
    127.0.0.1) and refuses a commit of git while journal lines wait, roadmap 3.26 PR 5, and
    `store/local/guest` lets a second editor follow the host until it takes over; `store/lease`
    holds the lease of a host on a network share, `.session/<n>.json`, roadmap 3.26 PR 5b; `store/repair` repairs the damaged

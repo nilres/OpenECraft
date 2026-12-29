@@ -4,7 +4,7 @@
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_core::issue::Issue;
-use openecraft_core::model::Project;
+use openecraft_core::model::{unreadable::unknown, Project};
 use openecraft_core::parts::{self, Part, PartFilter, PartsDb};
 use openecraft_core::store::parts_index::Narrowing;
 use egui::{vec2, RichText};
@@ -497,7 +497,11 @@ impl PartsUi {
                                 false => parts::unique_number(listed(source, db, prj), &format!("{}_COPY", p.number)),
                             };
                             self.selected = Some(p.number.clone());
+                            let to = p.number.clone();
                             add(source, db, prj, p);
+                            if source == Source::Project {
+                                unknown::carry(prj, number, &to);
+                            }
                         }
                     }
                     if self.checked_parts.is_empty() {
@@ -585,6 +589,7 @@ impl PartsUi {
                         Source::Database => db.get_mut(&selected),
                         Source::Project => prj.parts.iter_mut().find(|p| p.number == selected),
                     };
+                    let mut renamed = None;
                     match part.filter(|_| self.selected.is_some()) {
                         Some(part) => {
                             let why = self.kept.as_ref().filter(|_| source == Source::Project);
@@ -601,6 +606,7 @@ impl PartsUi {
                             actions.extend(self.editor.edit_symbol.take().map(PartsAction::EditSymbol));
                             if part.number != selected {
                                 self.selected = Some(part.number.clone());
+                                renamed = (source == Source::Project).then(|| part.number.clone());
                             }
                         }
                         None => {
@@ -611,6 +617,9 @@ impl PartsUi {
                                 Source::Project => ui.label(tr("Project parts are the copies stored in this project; they are used for the bill of materials and the project check.")),
                             };
                         }
+                    }
+                    if let Some(to) = renamed {
+                        unknown::carry(prj, &selected, &to);
                     }
                     if let Some(number) = self.selected.as_deref().filter(|_| source == Source::Database) {
                         // The variants of the part take what was changed.

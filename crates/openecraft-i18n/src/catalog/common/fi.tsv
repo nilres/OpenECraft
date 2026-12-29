@@ -599,6 +599,7 @@ Not OK	Ei OK
 Not a check scheme: {}	Ei tarkistusskeema: {}
 Not a language code: {}	Ei kielikoodi: {}
 Not a macro file: {}	Ei makrotiedosto: {}
+Not a number	Ei ole luku
 Not a settings file: {}	Ei asetustiedosto: {}
 Not a symbol id: {}	Ei symbolin tunnus: {}
 Not a title block file: {}	Ei nimiötiedosto: {}
@@ -1159,6 +1160,7 @@ strip {} mm, {}	kuori {} mm, {}
 the disk is full	levy on täynnä
 the file exists already	tiedosto on jo olemassa
 this is a folder	tämä on kansio
+unknown	tuntematon
 yes	kyllä
 {} %	{} %
 {} (spare)	{} (vara)

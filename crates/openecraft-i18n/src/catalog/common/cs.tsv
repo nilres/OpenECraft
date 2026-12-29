@@ -1052,6 +1052,7 @@ strip {} mm, {}	odizolovat {} mm, {}
 the disk is full	disk je plný
 the file exists already	soubor již existuje
 this is a folder	toto je složka
+unknown	neznámá
 yes	ano
 {} %	{} %
 {} (spare)	{} (rezerva)

@@ -898,6 +898,7 @@ impl App {
         self.arrange_windows(ctx);
         self.copied_folder_window(ctx);
         self.copy_project_window(ctx);
+        self.rescue_window(ctx);
         self.git_clone_window(ctx);
         self.save_macro_dialog(ctx);
         self.new_strip_dialog(ctx);
