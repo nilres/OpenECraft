@@ -51,7 +51,7 @@ pub fn par_map_n<T: Sync, R: Send>(items: &[T], threads: usize, f: impl Fn(&T) -
     };
     let mut done: Vec<(usize, R)> = std::thread::scope(|s| {
         // SAFETY: the scope waits for the threads.
-        let workers: Vec<_> = (0..n).map(|_| s.spawn(|| unsafe { run.run(|| openecraft_i18n::with_lang(lang, &work)) })).collect();
+        let workers: Vec<_> = (0..n).map(|_| s.spawn(|| unsafe { run.run(|| openecraft_i18n::with_lang(lang, work)) })).collect();
         let mut done = Vec::with_capacity(items.len());
         for w in workers {
             let (part, seen) = w.join().unwrap_or_else(|e| std::panic::resume_unwind(e));
