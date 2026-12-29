@@ -2973,6 +2973,8 @@ fn with_two_tables() -> (Session, Plugins, Queue, Calls, [ReportId; 2]) {
     let (runner, queue) = queued();
     s.set_runner(Some(runner));
     s.threaded = false;
+    // The time stands still: the checks wait for the tables however slow the computer is.
+    test_clock(&mut s);
     s.report(ids[1]);
     settle(&mut s, &plugins, &queue);
     assert_eq!(s.report(ids[1]).unwrap().rows, [["First"]]);
@@ -3450,6 +3452,74 @@ fn the_checks_start_once_the_tables_are_over() {
         fresh.refresh(&plugins, false);
         opened(&mut fresh, &plugins);
         assert_eq!(s.analysis.issues, fresh.analysis.issues, "{end:?}");
+    }
+}
+
+/// A report that takes its time does not hold the checks back for longer than the limit: they start beside it, once, in the
+/// frame the front end is told to draw, and the tables come after them.
+#[test]
+fn the_checks_start_beside_tables_that_take_too_long() {
+    use super::tables::TABLES_FIRST;
+    use std::time::Duration;
+    let (mut s, plugins, queue, tables, checked) = with_two_tables_and_a_check();
+    let clock = test_clock(&mut s);
+    assert!(s.checks_due_in().is_none(), "no checks wait");
+    shown_without_tables(&mut s, &plugins, &queue, "Second");
+    assert_eq!(s.checks_due_in(), Some(Duration::from_millis(TABLES_FIRST)));
+    advance(&clock, TABLES_FIRST - 1);
+    s.refresh(&plugins, false);
+    assert!(s.checking.is_empty() && s.checks_due_in() == Some(Duration::from_millis(1)));
+    advance(&clock, 1);
+    assert_eq!(s.checks_due_in(), Some(Duration::ZERO));
+    s.refresh(&plugins, false);
+    assert!(s.checks_waiting.is_none() && !s.checking.is_empty() && !s.making.is_over() && s.checks_due_in().is_none());
+    assert_eq!(queue.lock().unwrap().len(), 2, "the tables and the checks");
+    // The checks end first.
+    let checks = queue.lock().unwrap().pop().unwrap();
+    std::thread::spawn(checks).join().unwrap();
+    s.refresh(&plugins, false);
+    assert!(s.issues_current() && named(&s) == ["Second"] && tables.lock().unwrap().is_empty());
+    assert!(s.checking() && !s.reports_ready(&[]), "the tables are still being made");
+    settle(&mut s, &plugins, &queue);
+    assert!(s.reports_ready(&[]) && s.issues_current() && tables.lock().unwrap().len() == 2);
+    // The wait starts anew with the next analysis; a clock set back ends it.
+    shown_without_tables(&mut s, &plugins, &queue, "Third");
+    assert_eq!(s.checks_due_in(), Some(Duration::from_millis(TABLES_FIRST)));
+    clock.fetch_sub(3_600_000, std::sync::atomic::Ordering::Relaxed);
+    s.refresh(&plugins, false);
+    assert!(s.checks_waiting.is_none() && !s.checking.is_empty() && !s.making.is_over());
+    // An edit that comes now stops both.
+    rename(&mut s, "Fourth");
+    s.refresh(&plugins, false);
+    assert!(s.checks_waiting.is_none() && s.checks_due_in().is_none(), "the build that is due wakes the front end");
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(checked.lock().unwrap().iter().map(|(_, name)| name.as_str()).collect::<Vec<_>>(), ["Second", "Fourth"]);
+}
+
+/// The checks run, the language is switched, its build ends, and the language is switched back before a frame takes that
+/// build: the checks stopped for it are made up for. Checks that had ended are not run again.
+#[test]
+fn checks_stopped_for_a_build_nobody_takes_run_again() {
+    for ended in [false, true] {
+        let (mut s, plugins, queue, _, checked) = with_two_tables_and_a_check();
+        shown_without_tables(&mut s, &plugins, &queue, "Second");
+        drain(&queue);
+        s.refresh(&plugins, false);
+        assert!(s.making.is_over() && !s.checking.is_empty(), "the checks run");
+        if ended {
+            settle(&mut s, &plugins, &queue);
+        }
+        let (shown, now) = (s.analysis.id, openecraft_i18n::lang());
+        let other = if now == openecraft_i18n::Lang::De { openecraft_i18n::Lang::En } else { openecraft_i18n::Lang::De };
+        openecraft_i18n::with_lang(other, || s.refresh(&plugins, false));
+        assert!(s.checking.is_empty() && !s.rebuilding.is_empty(), "stopped for the build in the other language");
+        drain(&queue);
+        s.refresh(&plugins, false);
+        assert_eq!(s.analysis.id, shown, "that build was not adopted");
+        assert_eq!(s.checking(), !ended, "only checks that did not end are owed");
+        settle(&mut s, &plugins, &queue);
+        assert!(s.issues_current() && !s.issues_outdated() && s.analysis_current(), "ended before: {ended}");
+        assert_eq!(checked.lock().unwrap().iter().map(|(_, name)| name.as_str()).collect::<Vec<_>>(), ["Second"], "ended before: {ended}");
     }
 }
 

@@ -517,6 +517,8 @@ pub struct Session {
     checking: Slots<(), Checked>,
     /// The checks of the analysis shown that wait for its tables ([`Session::start_checks`]).
     checks_waiting: Option<Box<tables::ToCheck>>,
+    /// The checks of the analysis shown were stopped for a build, and no analysis was adopted since ([`Session::stop_checks`]).
+    checks_owed: bool,
     /// The structure of the project (netlists, wiring, index, panels) being built beside the window
     /// under the one key `()`: a newer revision cancels the build before.
     rebuilding: Slots<(), Option<Rebuilt>>,
@@ -1024,6 +1026,7 @@ impl Session {
             runner: None,
             checking: Slots::default(),
             checks_waiting: None,
+            checks_owed: false,
             rebuilding: Slots::default(),
             rebuilding_for: None,
             kept_routing: None,
@@ -3524,7 +3527,7 @@ impl Session {
         self.results.rebuilt();
         let committed = self.all_committed();
         // The checks and the reports of the analysis before read a state that is gone.
-        self.cancel_checking();
+        self.stop_checks();
         self.stop_tables();
         let mut queries = phases::time("copy of the queries", || self.cache.clone());
         if let Some(from) = self.cache_rev {
@@ -3634,8 +3637,8 @@ impl Session {
         if self.rebuilding.is_empty() {
             self.rebuilding_for = None;
             // The build was not adopted and the analysis shown is current again (the language was switched there and back):
-            // it lacks the tables and the pages of the report blocks that were stopped for the build.
-            if self.making.is_owed() && self.analysis_current() {
+            // it lacks the tables, the pages of the report blocks and the checks that were stopped for the build.
+            if (self.making.is_owed() || self.checks_owed) && self.analysis_current() {
                 self.invalidate();
             }
         }
