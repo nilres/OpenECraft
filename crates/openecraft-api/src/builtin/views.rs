@@ -7,7 +7,7 @@ use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use openecraft_core::forms::ViewDef;
 use openecraft_core::index::Index;
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_view::criteria::Criteria;
 use serde_json::{json, Value};
 

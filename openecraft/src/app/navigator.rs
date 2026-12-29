@@ -218,9 +218,9 @@ impl App {
                 }
                 Err(e) => st.error = Some(e),
             },
-            Some(Ask::Export(scheme)) => {
-                let name = format!("{}.json", openecraft_core::manufacturing::file_stem(&scheme.name));
-                match self.io.save_as(&name, (tr("Filter schemes (JSON)"), "json"), &openecraft_view::filter_schemes::write(&[scheme])) {
+            Some(Ask::Export { name, content }) => {
+                let name = format!("{}.json", openecraft_core::manufacturing::file_stem(&name));
+                match self.io.save_as(&name, (tr("Filter schemes (JSON)"), "json"), &content) {
                     Ok(Some(path)) => self.notify(ctx, tr_fmt!("Saved {}", path)),
                     Ok(None) => {}
                     Err(e) => st.error = Some(e),

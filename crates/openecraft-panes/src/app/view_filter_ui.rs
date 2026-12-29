@@ -12,7 +12,7 @@ use openecraft_core::translation::language_name;
 use openecraft_i18n::tr;
 use openecraft_ui::icons::{self, Icon};
 use openecraft_view::criteria::{Criteria, Criterion, Line, Operator};
-use openecraft_view::filter_schemes::{FilterScheme, FilterSchemes};
+use openecraft_view::filter_schemes::{write, FilterScheme, FilterSchemes};
 use serde_json::json;
 
 /// The filter being edited, while its window is open.
@@ -38,8 +38,8 @@ pub struct ViewFilter {
 pub enum Ask {
     /// Store the filter with its view.
     Save,
-    /// Write a scheme to a file.
-    Export(FilterScheme),
+    /// Write the file of the scheme `name`.
+    Export { name: String, content: String },
     /// Take the schemes of a file.
     Import,
 }
@@ -121,7 +121,7 @@ impl ViewFilter {
                     self.scheme.clear();
                 }
                 if ui.button(tr("Export…")).clicked() {
-                    ask = kept.map(Ask::Export);
+                    ask = kept.map(|s| Ask::Export { name: s.name.clone(), content: write(&[s]) });
                 }
             });
             if ui.button(tr("Import…")).clicked() {
