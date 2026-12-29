@@ -232,6 +232,15 @@ impl App {
         self.view_filter = open.then_some(st);
     }
 
+    /// Takes the filter schemes of a file for the user.
+    pub(super) fn import_filter_schemes(&mut self, ctx: &egui::Context, text: &str) {
+        match self.shell.filter_schemes.import(text) {
+            Ok(new) if new.is_empty() => self.notify(ctx, tr("The filter schemes of the file are there already")),
+            Ok(new) => self.notify(ctx, tr_fmt!("Filter schemes imported: {}", new.join(", "))),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
     /// The table *Edit in table* of the pane menu opens for a navigator.
     pub(super) fn navigator_table(tab: LeftTab) -> Option<openecraft_core::tables::TableKind> {
         use openecraft_core::tables::TableKind;
