@@ -408,6 +408,14 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   (siehe
   [Schaltschrankaufbau](panel-layout.md#sperrflächen)). Das Makro, das EPLAN-Projekt
   (`.zw1`), die STEP-Datei und die PDF-Dokumente werden als Anhänge gespeichert.
+- **ZIP-Archive**, wie Hersteller sie zum Herunterladen anbieten: Ohne Stückliste wird ein
+  Archiv nach den Dateien darin gelesen. Alle EDZ-Dateien, EPLAN-Artikel-XML (bei einem
+  einzelnen Artikel mit den Makros und Bildern daneben), BMEcat-, CSV- und JSON-Dateien
+  werden auf einmal importiert, ihre Artikel wie unten mit den bekannten zusammengeführt;
+  von einem Artikel in mehreren der Dateien gilt der erste, in dieser Reihenfolge. Ein
+  Archiv nur mit EPLAN-Makros ist kein Artikel: Die Meldung nennt sie. Es darf 10.000
+  Dateien haben und entpackt 1 GB groß sein, die EDZ-Dateien darin eingeschlossen;
+  ZIP-Archive darin werden nicht geöffnet.
 - **Ein schon bekannter Artikel:** eine EDZ-Datei, ein EPLAN-Artikel-XML oder ein
   Gehäusepaket, dessen Artikel schon in der Artikeldatenbank, auf dem Artikelserver
   oder in einem mit OpenECraft gelieferten Katalog ist, wird mit diesem Artikel

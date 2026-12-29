@@ -13,6 +13,7 @@ use openecraft_parts::{
     AccessoryList, default_connection_points, distinct_values, parse_mesh, parse_photometry, parse_svg, natural_cmp, ConnectionPoint, Exit, FnKind, FunctionTemplate, Grouping,
     CategoryOrder, Component, Cutout, Discrepancy, LinkKind, Mesh3d, Model2d, MountingData, Part, PartFilter, PartLink, Photometry, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
 };
+use crate::portal::{group_text, stored_group};
 use openecraft_parts::portal::{Attachment, Lifecycle};
 use openecraft_parts::{date_from_unix, eplan_variants, productgroups};
 use openecraft_step::Missing;
@@ -157,12 +158,12 @@ impl Default for EditorState {
     }
 }
 
-fn choice_row(ui: &mut egui::Ui, id: (&str, &str), label: &str, value: &mut Option<String>, options: &[String]) {
+fn choice_row(ui: &mut egui::Ui, id: (&str, &str), label: &str, value: &mut Option<String>, options: &[String], shown: impl Fn(&str) -> String) {
     ui.label(label);
-    egui::ComboBox::from_id_salt(id).selected_text(value.as_deref().unwrap_or(tr("(all)"))).width(180.0).show_ui(ui, |ui| {
+    egui::ComboBox::from_id_salt(id).selected_text(value.as_deref().map_or(tr("(all)").to_string(), &shown)).width(180.0).show_ui(ui, |ui| {
         ui.selectable_value(value, None, tr("(all)"));
         for o in options {
-            ui.selectable_value(value, Some(o.clone()), o);
+            ui.selectable_value(value, Some(o.clone()), shown(o));
         }
     });
     ui.end_row();
@@ -199,20 +200,21 @@ fn filter_controls(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFil
     });
     egui::CollapsingHeader::new(tr("Filter criteria")).id_salt((id, "criteria")).show(ui, |ui| {
         egui::Grid::new((id, "filter")).num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
-            choice_row(ui, (id, "manufacturer"), tr("Manufacturer"), &mut f.manufacturer, &distinct_values(parts.iter().copied(), |p| &p.manufacturer));
-            choice_row(ui, (id, "supplier"), tr("Supplier"), &mut f.supplier, &distinct_values(parts.iter().copied(), |p| &p.supplier));
+            choice_row(ui, (id, "manufacturer"), tr("Manufacturer"), &mut f.manufacturer, &distinct_values(parts.iter().copied(), |p| &p.manufacturer), str::to_string);
+            choice_row(ui, (id, "supplier"), tr("Supplier"), &mut f.supplier, &distinct_values(parts.iter().copied(), |p| &p.supplier), str::to_string);
             ui.label(tr("Top group"));
-            let title = f.top_group.map_or(tr("(all)"), |t| t.title());
+            let title = f.top_group.map_or(tr("(all)"), |t| tr(t.title()));
             egui::ComboBox::from_id_salt((id, "top")).selected_text(title).width(180.0).show_ui(ui, |ui| {
                 ui.selectable_value(&mut f.top_group, None, tr("(all)"));
                 for t in TopGroup::ALL {
-                    ui.selectable_value(&mut f.top_group, Some(t), t.title());
+                    ui.selectable_value(&mut f.top_group, Some(t), tr(t.title()));
                 }
             });
             ui.end_row();
             let top = f.top_group;
-            let groups = distinct_values(parts.iter().copied().filter(|p| top.is_none_or(|t| t == p.top_group)), |p| &p.group);
-            choice_row(ui, (id, "group"), tr("Product group"), &mut f.group, &groups);
+            let mut groups = distinct_values(parts.iter().copied().filter(|p| top.is_none_or(|t| t == p.top_group)), |p| &p.group);
+            groups.sort_by_cached_key(|g| group_text(g));
+            choice_row(ui, (id, "group"), tr("Product group"), &mut f.group, &groups, group_text);
             ui.label(tr("Wall mounting"));
             ui.checkbox(&mut f.wall_mount, tr("Only parts for direct wall mounting"));
             ui.end_row();
@@ -246,7 +248,7 @@ pub fn part_groups<'a>(parts: &[&'a Part], filter: &PartFilter, order: &Category
     for p in parts.iter().copied().filter(|p| filter.matches(p)) {
         // Sorted as shown: product groups in the user's language.
         let raw_group = or(&p.group, no_group);
-        let group = crate::portal::group_text(&raw_group);
+        let group = group_text(&raw_group);
         let (first, raw_first, sub) = match filter.grouping {
             Grouping::ProductGroup => ((p.top_group as usize, tr(p.top_group.title()).to_string()), p.top_group.title(), p.subgroup.as_str()),
             Grouping::Manufacturer => ((0, or(&p.manufacturer, no_manufacturer)), p.manufacturer.as_str(), ""),
@@ -254,7 +256,7 @@ pub fn part_groups<'a>(parts: &[&'a Part], filter: &PartFilter, order: &Category
         };
         let first = (order.rank(&[raw_first, &first.1]), first.0, first.1);
         let group_key = (order.rank(&[&raw_group, &group]), group);
-        let sub_key = (if sub.is_empty() { 0 } else { order.rank(&[sub, &crate::portal::group_text(sub)]) }, sub);
+        let sub_key = (if sub.is_empty() { 0 } else { order.rank(&[sub, &group_text(sub)]) }, sub);
         tree.entry(first).or_default().entry(group_key).or_default().entry(sub_key).or_default().push(p);
     }
     tree.into_iter()
@@ -356,7 +358,7 @@ pub fn part_tree_checked(
                             if sub.is_empty() {
                                 leaf(ui, list);
                             } else {
-                                egui::CollapsingHeader::new(crate::portal::group_text(sub))
+                                egui::CollapsingHeader::new(group_text(sub))
                                     .id_salt((id, grouping, top, group.as_str(), *sub))
                                     .open(open)
                                     .show(ui, |ui| leaf(ui, list));
@@ -794,14 +796,14 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                 ui.end_row();
                 ui.label(tr("Product group"));
                 ui.horizontal(|ui| {
-                    ui.add(crate::ui_kit::text_field(ui, &mut part.group, 200.0));
+                    group_field(ui, "group_text", &mut part.group, productgroups::known_groups());
                     let own: Vec<&'static str> = PRODUCT_GROUPS.iter().map(|(g, _)| *g).collect();
                     group_choice(ui, "grp", &mut part.group, &own, productgroups::GROUPS);
                 });
                 ui.end_row();
                 ui.label(tr("Product subgroup"));
                 ui.horizontal(|ui| {
-                    ui.add(crate::ui_kit::text_field(ui, &mut part.subgroup, 200.0));
+                    group_field(ui, "subgroup_text", &mut part.subgroup, productgroups::known_subgroups(&part.group));
                     let own = PRODUCT_GROUPS.iter().find(|(g, _)| *g == part.group).map(|(_, s)| *s).unwrap_or(&[]);
                     group_choice(ui, "sub", &mut part.subgroup, own, productgroups::SUBGROUPS);
                 });
@@ -1060,6 +1062,29 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
         PartTab::Portal => portal_tab(ui, part, all_numbers),
     });
     request
+}
+
+/// What is typed in a [`group_field`] while it has the focus.
+#[derive(Clone)]
+struct GroupTyping {
+    text: String,
+    /// The value the text stands for; another one (set beside the field) ends the typing.
+    stored: String,
+    /// The value before the typing: two names may be shown as the same text.
+    before: String,
+}
+
+/// The text field of a product group or subgroup: shows the stored English name in the user's
+/// language, stores a typed name of `known` in English and any other text as typed.
+fn group_field(ui: &mut egui::Ui, id: &str, value: &mut String, known: impl Iterator<Item = &'static str>) {
+    let id = ui.make_persistent_id(id);
+    let typing = ui.data(|d| d.get_temp::<GroupTyping>(id)).filter(|t| t.stored == *value && ui.memory(|m| m.has_focus(id)));
+    let mut typing = typing.unwrap_or_else(|| GroupTyping { text: group_text(value), stored: value.clone(), before: value.clone() });
+    if ui.add(crate::ui_kit::text_field(ui, &mut typing.text, 200.0).id(id)).changed() {
+        *value = if typing.text == group_text(&typing.before) { typing.before.clone() } else { stored_group(&typing.text, known) };
+        typing.stored = value.clone();
+    }
+    ui.data_mut(|d| d.insert_temp(id, typing));
 }
 
 /// Menu next to a group field: OpenECraft's suggestions, then the EPLAN product
@@ -2240,7 +2265,7 @@ pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
                 (tr("Manufacturer"), p.manufacturer.clone()),
                 (tr("Type number"), p.type_number.clone()),
                 (tr("Order number"), p.order_number.clone()),
-                (tr("Product group"), format!("{} / {}", crate::portal::group_text(&p.group), crate::portal::group_text(&p.subgroup))),
+                (tr("Product group"), format!("{} / {}", group_text(&p.group), group_text(&p.subgroup))),
                 (tr("Voltage / current"), format!("{} {}", p.voltage, p.current)),
                 (tr("Price"), if p.price > 0.0 { format!("{} {} / {} {}", openecraft_i18n::decimal(p.price.into(), 2), p.currency, p.price_unit, quantity_unit(&p.quantity_unit)) } else { String::new() }),
                 (tr("Further prices"), p.prices.iter().filter(|(_, l)| l.price > 0.0).map(|(c, l)| format!("{} {c} / {}", openecraft_i18n::decimal(l.price.into(), 2), l.price_unit)).collect::<Vec<_>>().join(", ")),

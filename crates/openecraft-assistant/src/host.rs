@@ -22,7 +22,8 @@ use std::path::PathBuf;
 /// What the tools of a project draw and how: the same for every host.
 macro_rules! drawing {
     () => {
-        "Pages are A3 (420 x 297 mm, y downwards, 10 columns, 6 rows); positions snap to a 4 mm grid. Use \
+        "Pages are A3 (420 x 297 mm, y downwards, 10 columns, 6 rows); positions snap to a 4 mm grid, or to the \
+grid size a page keeps (set_page grid). Use \
 list_symbols for symbol keys and connection points, get_page for positions and item ids, connect to draw wires \
 between connection points (TAG:PIN, e.g. -K1:A1), check to find errors and report / export for the results. Device \
 tags follow IEC 81346 (-K1 contactor, -S1 switch, -X1 terminal strip). Cables: add_cable_definition draws a line \
