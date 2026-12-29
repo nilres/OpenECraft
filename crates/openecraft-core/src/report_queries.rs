@@ -562,6 +562,23 @@ impl Areas {
         }
     }
 
+    /// Whether `areas` may be those compared last, told without comparing or copying anything: `false` when an area the
+    /// analysis shares while it stays the same is another one now, and for those made only to be sent, which cost their making.
+    fn may_be_same(&self, an: &Analysis, areas: &[Area]) -> bool {
+        fn same<V>(held: &Option<Arc<V>>, now: &Arc<V>) -> bool {
+            held.as_ref().is_some_and(|held| Arc::ptr_eq(held, now))
+        }
+        let c = &self.copies;
+        areas.iter().all(|area| match area {
+            Area::Netlist => same(&c.netlist, &an.netlist),
+            Area::Open => same(&c.open, &an.open),
+            Area::Connections => same(&c.connections, &an.connections),
+            Area::Ends => same(&c.ends, &an.ends),
+            Area::SentConnections | Area::SentNets => false,
+            _ => self.numbers.contains_key(area),
+        })
+    }
+
     /// Sets the inputs of `areas` in `db` to their numbers.
     pub(crate) fn set(&self, db: &mut Db, areas: &[Area]) {
         for area in areas {
@@ -687,6 +704,19 @@ impl ReportDb {
         let ready = Apart::Ready(table.clone(), every);
         UNDECLARED.set(undeclared);
         (self.0.lock().ok().and_then(|mut s| Self::ask(&mut s, prj, an, r, ready)).unwrap_or_else(|| Arc::new(table)), every)
+    }
+
+    /// The tables of `reports`, if the queries hold them all for `an`: see [`Analysis::kept_reports`].
+    pub(crate) fn kept(&self, prj: &Project, an: &Analysis, reports: &[&Report]) -> Option<Vec<Arc<Table>>> {
+        if an.id == 0 {
+            return None;
+        }
+        let mut s = self.0.lock().ok()?;
+        // One without declared reads is made for every analysis.
+        if !reports.iter().all(|r| r.reads.is_some() && !r.areas.is_empty() && s.areas.may_be_same(an, &r.areas)) {
+            return None;
+        }
+        reports.iter().map(|r| Self::ask(&mut s, prj, an, r, Apart::Probe)).collect()
     }
 
     /// Asks the queries of `s` for the table of `r`.

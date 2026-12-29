@@ -515,6 +515,8 @@ pub struct Session {
     /// The checks of the analysis shown, running beside the window under the one key `()`:
     /// the checks of a newer analysis cancel them.
     checking: Slots<(), Checked>,
+    /// The checks of the analysis shown that wait for its tables ([`Session::start_checks`]).
+    checks_waiting: Option<Box<tables::ToCheck>>,
     /// The structure of the project (netlists, wiring, index, panels) being built beside the window
     /// under the one key `()`: a newer revision cancels the build before.
     rebuilding: Slots<(), Option<Rebuilt>>,
@@ -747,8 +749,8 @@ struct Rebuilt {
     snapshot: Snapshot3,
     /// The project was the committed one ([`Session::all_committed`]).
     committed: bool,
-    /// What the tables of the reports the window asks for are made from once it is shown; none when it asks for none.
-    drawn: Option<Box<tables::Drawn>>,
+    /// The tables of the reports the window asks for, or what they are made from once it is shown; none when it asks for none.
+    drawn: Option<tables::Drawn>,
 }
 
 /// What the checks of an analysis run on: the project, the queries as built and the routing.
@@ -1021,6 +1023,7 @@ impl Session {
             threaded: analysis::threads() >= 2,
             runner: None,
             checking: Slots::default(),
+            checks_waiting: None,
             rebuilding: Slots::default(),
             rebuilding_for: None,
             kept_routing: None,
@@ -1150,7 +1153,7 @@ impl Session {
         self.cache_rev = None;
         self.results = Default::default();
         self.opening = None;
-        self.checking.cancel(&());
+        self.cancel_checking();
         self.checks_wanted = None;
         self.checks_asked = None;
         self.checks_cancelled = None;
@@ -3244,6 +3247,7 @@ impl Session {
             if self.analysis_current() {
                 self.follow_report_blocks();
             }
+            self.start_checks();
         }
     }
 
@@ -3429,6 +3433,7 @@ impl Session {
     fn rebuild_here(&mut self, plugins: &Plugins, lang: openecraft_i18n::Lang, runner: Option<&Runner>) {
         self.rebuilding.cancel(&());
         self.rebuilding_for = None;
+        self.drop_waiting_checks();
         self.results.rebuilt();
         let committed = self.all_committed();
         // The queries take what the edits since their last build changed, not the whole project.
@@ -3461,7 +3466,10 @@ impl Session {
                 let mut queries = self.cache.clone();
                 queries.set_changes(openecraft_core::changes::ChangeSet::default());
                 let snapshot = (self.prj.clone(), queries, Some(self.analysis.routing.clone()));
-                self.check_beside(runner, plugins, snapshot, committed, lang);
+                // No table is made beside the window for a build here.
+                self.analysis_rev = self.history.rev;
+                let checks = self.to_check(plugins, snapshot, committed, lang);
+                self.check_beside(runner, checks);
             }
         }
         self.analysis_rev = self.history.rev;
@@ -3516,7 +3524,7 @@ impl Session {
         self.results.rebuilt();
         let committed = self.all_committed();
         // The checks and the reports of the analysis before read a state that is gone.
-        self.checking.cancel(&());
+        self.cancel_checking();
         self.stop_tables();
         let mut queries = phases::time("copy of the queries", || self.cache.clone());
         if let Some(from) = self.cache_rev {
@@ -3543,8 +3551,8 @@ impl Session {
                     if ctx.cancelled() {
                         return None;
                     }
-                    let analysis = phases::time("analysis", || analyse(&prj, &mut queries, before.as_ref(), reports.of(&prj), |_, _, _| Vec::new(), &progress));
-                    let drawn = tables::Drawn::of(&prj, &analysis, issues, drawn, lang);
+                    let mut analysis = phases::time("analysis", || analyse(&prj, &mut queries, before.as_ref(), reports.of(&prj), |_, _, _| Vec::new(), &progress));
+                    let drawn = tables::Drawn::of(&prj, &mut analysis, issues, &drawn, lang);
                     let shape = phases::time("shape of the project", || shape::of(&prj));
                     // For the checks, which start from the queries as built.
                     let mut for_checks = phases::time("copy of the queries for the checks", || queries.clone());
@@ -3580,8 +3588,8 @@ impl Session {
     }
 
     /// Takes the analysis built beside the window once it is ready: it is shown when it is of the revision
-    /// and language of now (and the plugins did not change since), and its checks start. Its queries are
-    /// kept either way, so that the next build compares only what changed after it.
+    /// and language of now (and the plugins did not change since), and its checks start once its tables are over
+    /// ([`Session::start_checks`]). Its queries are kept either way, so that the next build compares only what changed after it.
     fn take_rebuilt(&mut self, plugins: &Plugins) {
         for (_, outcome) in self.rebuilding.finished() {
             match outcome {
@@ -3604,17 +3612,16 @@ impl Session {
                         };
                         let old = std::mem::replace(&mut self.analysis, analysis);
                         self.discard(old);
-                        self.adopt_tables(r.drawn);
                         self.analysis_rev = r.rev;
                         self.analysis_lang = r.lang;
+                        self.drop_waiting_checks();
+                        self.checks_waiting = Some(Box::new(self.to_check(plugins, r.snapshot, r.committed, r.lang)));
+                        self.adopt_tables(r.drawn);
                         self.shown_shape = Some(r.shape);
                         self.kept_routing = None;
                         phases::time("report blocks", || self.follow_report_blocks());
                         if self.analysis.routes_pending && self.routing.is_none() && self.threaded {
                             self.route_in_background();
-                        }
-                        if let Some(runner) = self.runner.clone() {
-                            self.check_beside(&runner, plugins, r.snapshot, r.committed, r.lang);
                         }
                     }
                 }
@@ -3633,6 +3640,7 @@ impl Session {
             }
         }
         self.take_tables();
+        self.start_checks();
         self.take_checked(plugins);
     }
 
@@ -3749,9 +3757,9 @@ impl Session {
     }
 
     /// The checks of the analysis shown are running beside the window: its issues are
-    /// those of an earlier state until they end. Also while its report tables are made.
+    /// those of an earlier state until they end. Also while its report tables are made, for which the checks wait.
     pub fn checking(&self) -> bool {
-        !self.checking.is_empty() || !self.rebuilding.is_empty() || !self.making.is_over() || self.checks_in_worker()
+        !self.checking.is_empty() || self.checks_waiting.is_some() || !self.rebuilding.is_empty() || !self.making.is_over() || self.checks_in_worker()
     }
 
     /// Without threads (the browser) the front end runs the checks in a worker, where they
@@ -3946,13 +3954,10 @@ impl Session {
         self.issues_current().then(|| openecraft_core::checks::stale_accepted(&self.prj, &self.analysis.issues).into_iter().map(|a| a.id.clone()).collect())
     }
 
-    /// Starts the checks of the analysis just built (its reports are those of the project) on `snapshot` (the project, the queries and the routing
-    /// of the state before as the analysis took them), for the revision and language of now. They
-    /// cancel the checks of the analysis before and stop at their own next check once cancelled
-    /// (a newer revision). `committed`: the project is the committed one.
-    fn check_beside(&mut self, runner: &Runner, plugins: &Plugins, snapshot: Snapshot3, committed: bool, lang: openecraft_i18n::Lang) {
-        let (prj, mut cache, before) = snapshot;
-        let (checks, reports, rev) = (plugins.checks().cloned().collect::<Vec<Check>>(), self.analysis.reports().to_vec(), self.history.rev);
+    /// Starts the checks of the analysis shown ([`Session::to_check`]). They cancel the checks of the analysis
+    /// before and stop at their own next check once cancelled (a newer revision).
+    fn check_beside(&mut self, runner: &Runner, of: tables::ToCheck) {
+        let tables::ToCheck { snapshot: (prj, mut cache, before), checks, reports, rev, lang, committed } = of;
         let job = move |ctx: &Ctx| {
             let mut checked = Checked { issues: Vec::new(), queries: CheckQueries::default(), rev, lang, noted: None };
             openecraft_i18n::with_lang(lang, || {
@@ -4105,7 +4110,7 @@ impl Session {
         let place = self.stored_at.as_deref().filter(|_| self.fs.is_none()).and_then(|m| self.folder(m).ok()).and_then(|folder| folder.results());
         let writer = self.cache_writer.clone();
         self.cache_rev = None;
-        self.checking.cancel(&());
+        self.cancel_checking();
         self.rebuilding.cancel(&());
         self.rebuilding_for = None;
         let job = {

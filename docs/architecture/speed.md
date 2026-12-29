@@ -116,6 +116,11 @@ wires it changes neither the wiring nor the wire ends; with wires their lists ar
 other pages. An enclosure is weighed again only when a page with one of its devices changes. Before, the steps `Wiring`
 and `Ducts` took 66 and 54 ms for a retag at 2,000 pages, against 4 and 3 ms for a move. Not timed yet.
 
+The page does not wait for the four reports: their tables are made after the analysis is shown (`session/tables.rs`), and the
+checks start after the last of them, as they read everything and took the threads and the memory from the tables. Where no
+table changes, as after most moves, the tables come with the analysis: it is not copied for them, and the checks start at once.
+Not timed yet.
+
 How the canvas meets them, as in a CAD program:
 
 - A retained GPU scene with instanced symbols and a glyph atlas, so a frame redraws only what changed.
