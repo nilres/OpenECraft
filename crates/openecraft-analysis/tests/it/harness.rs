@@ -217,7 +217,7 @@ fn an_edit_of_a_harness_computes_no_other_one_and_no_wiring() {
         assert_queries(&prj, &an, what);
         assert_eq!(counts(&db), (others, ws + runs, ts + runs), "{what}");
         assert!(std::sync::Arc::ptr_eq(&an.connections, &connections) && an.wiring == wiring, "{what}");
-        assert!(openecraft_core::routing3d::kept(&prj, &mut wiring.clone(), &connections, &first.open, &routes).is_some(), "{what}: the 3D routing is kept");
+        assert!(openecraft_core::routing3d::kept(&prj, &mut wiring.clone(), &connections, &first.open, &mut routes).is_some(), "{what}: the 3D routing is kept");
     }
     // A connection taken from another harness is read by the connections, and by the data of these two only.
     let key = Analysis::build(&prj).connections.iter().find(|c| c.harness == "-WH98").unwrap().key;

@@ -4,7 +4,7 @@
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_core::issue::Issue;
-use openecraft_core::model::Project;
+use openecraft_core::model::{unreadable::unknown, Project};
 use openecraft_core::parts::{self, Part, PartFilter, PartsDb};
 use openecraft_core::store::parts_index::Narrowing;
 use egui::{vec2, RichText};
@@ -13,6 +13,7 @@ use openecraft_ui::part_editor::{self as pe, EditorState, ModelKind, PartTab};
 use openecraft_ui::links;
 use openecraft_ui::portal::{self, Browser, BrowserEvent};
 use openecraft_ui::ui_kit::{card, toolbar};
+use openecraft_ui::row_menu;
 
 /// The data portal browser, with the front views of the EPLAN macros of its parts.
 fn browser() -> Browser {
@@ -40,6 +41,8 @@ pub enum PartsAction {
     /// A macro library (JSON) downloaded from the data portal.
     ImportMacros(String),
     Message(String),
+    /// Open the symbol (key) of the project in the symbol editor.
+    EditSymbol(String),
     /// Reset the parts database: a new empty parts folder, or the example catalog where no
     /// parts folder keeps it.
     ResetDatabase,
@@ -185,7 +188,7 @@ enum Confirm {
 pub struct PartsUi {
     pub open: bool,
     source: Source,
-    filter: PartFilter,
+    pub filter: PartFilter,
     selected: Option<String>,
     /// Parts checked in the tree, for deleting several at once.
     checked_parts: std::collections::BTreeSet<String>,
@@ -229,7 +232,7 @@ impl Default for PartsUi {
             checked_parts: Default::default(),
             checked_source: Source::Database,
             confirm: None,
-            editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), ..Default::default() },
+            editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), variant_view: Some(openecraft_core::symlib::variant_views(pe::VARIANT_SIZE)), ..Default::default() },
             select: None,
             sel_filter: PartFilter::default(),
             sel_matching: true,
@@ -259,6 +262,7 @@ impl PartsUi {
     /// was requested for.
     pub fn assign_model(&mut self, name: &str, model: pe::Model, db: &mut PartsDb, prj: &mut Project) -> Result<String, String> {
         let (source, number) = self.model_target.take().ok_or("no part selected for the model")?;
+        self.editor.offer_views(&number, &model);
         let assigned = match source {
             Source::Database => db.change(&number, |part| pe::assign_model(part, name, model)),
             Source::Project => prj.parts.iter_mut().find(|p| p.number == number).map(|part| pe::assign_model(part, name, model)),
@@ -453,6 +457,7 @@ impl PartsUi {
             }
             let project = !self.no_project;
             toolbar(ui, |ui| {
+                let menu = row_menu::actions(ui, "parts_mgr");
                 ui.horizontal_wrapped(|ui| {
                     ui.selectable_value(&mut self.source, Source::Database, tr("🗄 Parts database"));
                     ui.add_enabled_ui(project, |ui| ui.selectable_value(&mut self.source, Source::Project, tr_fmt!("📁 Project parts ({})", prj.parts.len())))
@@ -493,7 +498,11 @@ impl PartsUi {
                                 false => parts::unique_number(listed(source, db, prj), &format!("{}_COPY", p.number)),
                             };
                             self.selected = Some(p.number.clone());
+                            let to = p.number.clone();
                             add(source, db, prj, p);
+                            if source == Source::Project {
+                                unknown::carry(prj, number, &to);
+                            }
                         }
                     }
                     if self.checked_parts.is_empty() {
@@ -528,6 +537,7 @@ impl PartsUi {
                     ui.toggle_value(&mut self.show_portal, tr("🔎 Data portal"))
                         .on_hover_text(tr("Search the parts server by catalog, product group and technical data, add parts and check the database for updates"));
                 });
+                menu.end_actions(ui.ctx());
             });
             ui.add_space(6.0);
             self.confirm_bar(ui, db, prj, &mut actions);
@@ -573,11 +583,14 @@ impl PartsUi {
                     let selected = self.selected.clone().unwrap_or_default();
                     let duplicate = listed(source, db, prj).iter().filter(|p| p.number == selected).count() > 1;
                     let before = (source == Source::Database && db.has_variants(&selected)).then(|| db.get(&selected).cloned()).flatten();
+                    self.editor.symbols = (!self.no_project && self.editor.tab == PartTab::Graphics)
+                        .then(|| prj.symbols.iter().filter(|s| s.key.starts_with("user:ema:")).map(|s| s.key.clone()).collect());
                     // Only the part shown in the editor is read.
                     let part = match source {
                         Source::Database => db.get_mut(&selected),
                         Source::Project => prj.parts.iter_mut().find(|p| p.number == selected),
                     };
+                    let mut renamed = None;
                     match part.filter(|_| self.selected.is_some()) {
                         Some(part) => {
                             let why = self.kept.as_ref().filter(|_| source == Source::Project);
@@ -591,8 +604,10 @@ impl PartsUi {
                                 self.model_target = Some((source, part.number.clone()));
                                 actions.push(PartsAction::ImportModel(kind));
                             }
+                            actions.extend(self.editor.edit_symbol.take().map(PartsAction::EditSymbol));
                             if part.number != selected {
                                 self.selected = Some(part.number.clone());
+                                renamed = (source == Source::Project).then(|| part.number.clone());
                             }
                         }
                         None => {
@@ -603,6 +618,9 @@ impl PartsUi {
                                 Source::Project => ui.label(tr("Project parts are the copies stored in this project; they are used for the bill of materials and the project check.")),
                             };
                         }
+                    }
+                    if let Some(to) = renamed {
+                        unknown::carry(prj, &selected, &to);
                     }
                     if let Some(number) = self.selected.as_deref().filter(|_| source == Source::Database) {
                         // The variants of the part take what was changed.

@@ -88,25 +88,12 @@ impl Shape {
     }
 }
 
-fn contact_fn(kind: ContactKind) -> FnKind {
-    match kind {
-        ContactKind::No => FnKind::No,
-        ContactKind::Nc => FnKind::Nc,
-        ContactKind::Changeover => FnKind::Changeover,
-        ContactKind::MainNo => FnKind::MainContact,
-        ContactKind::NoOnDelay => FnKind::NoOnDelay,
-        ContactKind::NcOnDelay => FnKind::NcOnDelay,
-        ContactKind::NoOffDelay => FnKind::NoOffDelay,
-        ContactKind::NcOffDelay => FnKind::NcOffDelay,
-    }
-}
-
 /// The function kind of a placed symbol: of the function definition assigned to it,
 /// otherwise of its symbol.
 pub(super) fn kind_of(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<FnKind> {
     let assigned = if s.function_def.is_empty() { None } else { crate::functions::get(prj, &s.function_def).map(|d| d.kind).filter(|k| *k != FnKind::Generic) };
     assigned.or_else(|| kind_of_symbol(&s.sym)).or(match s.func(def) {
-        Func::Aux(k) => Some(contact_fn(k)),
+        Func::Aux(k) => Some(k.function()),
         _ => None,
     })
 }
@@ -238,7 +225,7 @@ pub fn contacts(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape>
         None => Follow::Direct,
     };
     let key = symbols::iec_equivalent(&s.sym).unwrap_or(&s.sym);
-    let kind = kind_of(prj, s, def).unwrap_or(contact_fn(k));
+    let kind = kind_of(prj, s, def).unwrap_or(k.function());
     Shape { follow, trip: matches!(key, "ol_nc" | "ol_no"), ..Shape::new(kind, contact(def, k), Drive::None) }.usable()
 }
 

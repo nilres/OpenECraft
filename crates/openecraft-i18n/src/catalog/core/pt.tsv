@@ -94,6 +94,7 @@ Accuracy	Exatidão
 Accuracy class	Classe de exatidão
 Activate option {} first: it hides content of these pages	Ative primeiro a opção {}: ela oculta conteúdo destas páginas
 Activate option {} in the target project first	Ative primeiro a opção {} no projeto de destino
+Active channel of a safety pair	Canal ativo de um par de segurança
 Active representation types	Tipos de representação ativos
 Actuated by	Acionado por
 Actuation	Acionamento
@@ -1080,6 +1081,7 @@ Last inspection	Última inspeção
 Last revision	Última revisão
 Latching	Com retenção
 Latitude is within ±90° and longitude within ±180°	A latitude fica dentro de ±90° e a longitude dentro de ±180°
+Layout {}	Layout {}
 Lead time (days)	Prazo de entrega (dias)
 Leakage current	Corrente de fuga
 Leakage line	Linha de dreno
@@ -1456,7 +1458,6 @@ Only revisions that are not released can be submitted	Somente revisões não lib
 Only symbols of the symbol library can be scaled	Somente símbolos da biblioteca de símbolos podem ser dimensionados
 Only {}	Somente {}
 Only {} of {} items were sent: {} cannot be written ({})	Somente {} de {} itens foram enviados: não é possível gravar {} ({})
-Open	Aberto
 Open area	Área aberta
 Open connection point {} ({})	Ponto de conexão aberto {} ({})
 Open connection points of terminals on a jumper	Pontos de conexão abertos de bornes em um jumper
@@ -1958,6 +1959,8 @@ Safe torque off (STO)	Desligamento seguro de torque (STO)
 Safety	Segurança
 Safety and security	Segurança e proteção
 Safety category	Categoria de segurança
+Safety channel pair {} of card {} has no active point	O par de canais de segurança {} do cartão {} não tem ponto ativo
+Safety channel pair {} of card {} has {} active points	O par de canais de segurança {} do cartão {} tem {} pontos ativos
 Safety function {} has no subsystems	A função de segurança {} não tem subsistemas
 Safety function {} reaches PL {}, PL {} is required	A função de segurança {} atinge PL {}, é exigido PL {}
 Safety function {}: {}	Função de segurança {}: {}
@@ -2060,6 +2063,7 @@ Signal name	Nome do sinal
 Signed by	Assinado por
 Signed on	Assinado em
 Silencer	Silenciador
+Simulation {}, step {}: stopped within {}, the circuit and the program of the PLC have too much to compute; the steps after it are not played	Simulação {}, passo {}: parada em {}, o circuito e o programa do CLP têm coisas demais para calcular; os passos seguintes não são reproduzidos
 Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simulação {}, passo {}: a corrente de {} é de {} A, esperado menos de {} A
 Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simulação {}, passo {}: a corrente de {} é de {} A, esperado mais de {} A
 Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simulação {}, passo {}: a potência de {} é de {} W, esperado menos de {} W
@@ -2070,6 +2074,7 @@ Simulation {}, step {}: {} cannot be operated by hand	Simulação {}, passo {}: 
 Simulation {}, step {}: {} does not turn forward	Simulação {}, passo {}: {} não gira no sentido direto
 Simulation {}, step {}: {} does not turn in reverse	Simulação {}, passo {}: {} não gira no sentido reverso
 Simulation {}, step {}: {} does not work, expected to work	Simulação {}, passo {}: {} não funciona, mas deveria funcionar
+Simulation {}, step {}: {} goes beyond the {} s a scenario may take; the steps from here on are not played	Simulação {}, passo {}: {} ultrapassa os {} s que um cenário pode durar; os passos a partir daqui não são reproduzidos
 Simulation {}, step {}: {} is not a device of the circuit	Simulação {}, passo {}: {} não é um dispositivo do circuito
 Simulation {}, step {}: {} is off, expected on	Simulação {}, passo {}: {} está desativado, esperado ativado
 Simulation {}, step {}: {} is on, expected off	Simulação {}, passo {}: {} está ativado, esperado desativado
@@ -2270,6 +2275,7 @@ Texts of further placements dropped, as their functions have others: {}	Textos d
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A macro 3D {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The DXF file contains nothing that can be imported	O arquivo DXF não contém nada que possa ser importado
+The DXF file is incomplete: its end is missing	O arquivo DXF está incompleto: falta o final
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	O documento do FreeCAD não tem dispositivos do OpenECraft (objetos com a propriedade OEC_Tag)
 The ID {} ({}) is used more than once	O ID {} ({}) é usado mais de uma vez
 The KiCad symbol library has no symbols	A biblioteca de símbolos do KiCad não tem símbolos
@@ -2310,6 +2316,7 @@ The demo project: PLC inputs and outputs, panel layout of the enclosure with rai
 The drawing has more than one symbol (block OEC_SYMBOL)	O desenho tem mais de um símbolo (bloco OEC_SYMBOL)
 The drawing has more than {} MB	O desenho tem mais de {} MB
 The drawing has more than {} objects	O desenho tem mais de {} objetos
+The drawing has more than {} points	O desenho tem mais de {} pontos
 The drawing of page {} cannot be read: {}	Não é possível ler o desenho da página {}: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	O desenho de {} folhas é maior que a área de desenho da página: a opção de ajuste o reduz
 The drawing refers to the block {}, which it does not define	O desenho se refere ao bloco {}, que não define
@@ -2372,6 +2379,7 @@ The missing history of {} library items was added to the master library	O histó
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
 The next free id is already in use	O próximo ID livre já está em uso
+The number of the simulation step is too large: {}	O número do passo da simulação é grande demais: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	O esquema de numeração escolhido para o índice de revisão já não está em nenhuma norma do projeto e não se aplica: escolha outro ou restaure o seu ficheiro
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	O esquema de numeração do tipo {} vem da norma {}, mais abaixo na lista que {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O esquema de numeração do tipo {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
@@ -2435,6 +2443,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	A escala deve ser maior que 0
 The scheme needs a name	O esquema precisa de um nome
 The separator of join stays its first argument	O separador de join continua sendo seu primeiro argumento
+The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A simulação parou em {} s no passo {}: o circuito e o programa do CLP têm coisas demais para calcular. Espere menos tempo ou dê ao CLP um ciclo mais longo
 The slanted walls of {} rooms: they got corners at right angles	As paredes oblíquas de {} salas: receberam cantos em ângulo reto
 The subproject needs a name	O subprojeto precisa de um nome
 The symbol has no connection points.	O símbolo não tem pontos de conexão.
@@ -2659,6 +2668,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	O 
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Onde continuam {} fios que terminam em uma referência: nenhuma referência da outra folha aponta de volta
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Qual referência continua um fio na outra folha: {} pares de referências foram unidos pela ordem
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Quem aprovou a última revisão (revisão); {rev.2.approved_by}: a anterior
+Whole drawing	Desenho inteiro
 Width (mm)	Largura (mm)
 Winding connection	Ligação do enrolamento
 Wire assigned to unknown cable {}	Fio atribuído a cabo desconhecido {}
@@ -2681,6 +2691,7 @@ Wiring machine job list (CSV)	Lista de ordens para máquina de processamento de 
 Wiring marks	Marcas de fiação
 Wiring problem {} – {}: {}	Problema de fiação {} – {}: {}
 With the reference drawings themselves (with reference)	Com os próprios desenhos de referência (com referência)
+With the step {} the simulated time is longer than the {} s one call or scenario may take	Com o passo {}, o tempo simulado ultrapassa os {} s que uma chamada ou um cenário pode durar
 Within a suite, free-standing	Dentro de uma fileira, autoportante
 Within a suite, wall mounted	Dentro de uma fileira, montado na parede
 Within a suite, wall mounted, roof covered	Dentro de uma fileira, montado na parede, teto coberto
@@ -2822,7 +2833,6 @@ yellow	amarelo
 {} and {} are not selective	{} e {} não são seletivos
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} e {} têm ambos resultados no relatório de inspeção e ensaio; apague primeiro os de um deles
 {} and {} join more than one connection	{} e {} unem mais de uma conexão
-{} busbar systems have no short-circuit withstand data	{} sistemas de barramento não têm dados de suportabilidade a curto-circuito
 {} cannot be changed	{} não pode ser alterado
 {} cannot be removed	{} não pode ser removido
 {} cannot be renamed	{} não pode ser renomeado
@@ -2935,7 +2945,6 @@ yellow	amarelo
 {} placed properties converted to property keys	{} propriedades posicionadas convertidas em chaves de propriedade
 {} planned devices are not in the schematic yet	{} dispositivos planejados ainda não estão no esquema elétrico
 {} poles	{} polos
-{} protective devices of the mains have no breaking capacity data	{} dispositivos de proteção da rede não têm dados de capacidade de interrupção
 {} regions were left out: a region cannot belong to a model option	{} regiões foram deixadas de fora: uma região não pode pertencer a uma opção de modelo
 {} report references converted to report names	{} referências de relatório convertidas em nomes de relatório
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} linhas de revisão de itens da biblioteca não puderam ser gravadas no histórico da pasta do projeto e foram descartadas

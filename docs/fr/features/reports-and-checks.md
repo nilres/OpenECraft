@@ -108,7 +108,11 @@ emplacement et appareil …), l'arbre d'un rapport qui en a un (*En arbre*) et l
 pages d'un bloc de rapports. *Forme* vient en premier : avec le graphique, seules les
 colonnes qu'il peut omettre sont proposées (dans le plan de bornes, le potentiel, le
 texte de fonction et l'emplacement), et celles masquées manquent
-aussi dans le graphique. Les textes trop longs pour leur colonne passent à la ligne
+aussi dans le graphique. Les aspects choisis valent pour chaque repère d'appareil dans les
+colonnes du rapport et dans le graphique, aussi avec un point de connexion (`-X1:3` pour
+`=A1+CAB1-X1:3`) ; les groupes, les filtres et les liens suivent le repère complet, les textes
+de fonction et ceux des étiquettes restent tels quels. Un rapport sans repère d'appareil
+refuse `tag_parts`. Les textes trop longs pour leur colonne passent à la ligne
 (jusqu'à trois lignes). *Continuer sur les pages suivantes*
 (`continue_report_page`) ajoute après la page des pages pour les lignes qui ne tiennent
 pas et les retire quand les lignes diminuent (la page devient un bloc de rapports qui
@@ -192,6 +196,9 @@ donnés pour leurs étiquettes (`DRAWINGTITLE1={page.description}`), les blocs i
 décomposés, les calques non tracés omis. Un rectangle moins haut que la zone du
 cartouche se place en bas à droite de celle-ci ; un plus haut demande sa hauteur comme
 hauteur du cartouche du cadre (`set_frame title_height=…`).
+**Cartouches en SVG :** *Exporter… › Le cartouche sélectionné en dessin SVG* écrit le cartouche affiché pour les programmes de dessin, ses images dans le fichier.
+*Importer…* le relit avec ses conditions et ses espaces réservés (`{page.description}`) et prend ce qui y a été modifié ou ajouté ;
+il n'a pas de repères. `title_block_to_file` et `title_block_from_file` font de même pour les fichiers en `.svg`.
 **Cartouches en dessins :** *Formulaires et cadres › Cartouches › Exporter…* écrit le cartouche
 affiché en dessin DXF ou DWG à modifier dans un logiciel de CAO, et *Importer…* le relit, même avec
 votre propre cartouche placé dedans (`title_block_to_file` et `title_block_from_file` en ligne de

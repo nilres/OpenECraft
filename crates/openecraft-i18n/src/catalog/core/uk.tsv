@@ -94,6 +94,7 @@ Accuracy	Точність
 Accuracy class	Клас точності
 Activate option {} first: it hides content of these pages	Спочатку активуйте опцію {}: вона приховує вміст цих сторінок
 Activate option {} in the target project first	Спочатку активуйте опцію {} у цільовому проєкті
+Active channel of a safety pair	Активний канал пари безпеки
 Active representation types	Активні типи подання
 Actuated by	Приводиться в дію
 Actuation	Приведення в дію
@@ -1078,6 +1079,7 @@ Last inspection	Остання перевірка
 Last revision	Остання ревізія
 Latching	З фіксацією
 Latitude is within ±90° and longitude within ±180°	Широта лежить у межах ±90°, а довгота — у межах ±180°
+Layout {}	Аркуш {}
 Lead time (days)	Термін поставки (днів)
 Leakage current	Струм витоку
 Leakage line	Дренажна лінія
@@ -1452,7 +1454,6 @@ Only revisions that are not released can be submitted	Подавати можн�
 Only symbols of the symbol library can be scaled	Масштабувати можна лише символи з бібліотеки символів
 Only {}	Лише {}
 Only {} of {} items were sent: {} cannot be written ({})	Надіслано лише {} з {} елементів: не вдалося записати {} ({})
-Open	Відкрито
 Open area	Антипанічна зона
 Open connection point {} ({})	Незайнята точка підключення {} ({})
 Open connection points of terminals on a jumper	Незайняті точки клем на перемичці
@@ -1953,6 +1954,8 @@ Safe torque off (STO)	Безпечне вимкнення моменту (STO)
 Safety	Безпека
 Safety and security	Безпека та охорона
 Safety category	Категорія безпеки
+Safety channel pair {} of card {} has no active point	Пара каналів безпеки {} карти {} не має активної точки
+Safety channel pair {} of card {} has {} active points	Пара каналів безпеки {} карти {} має активних точок: {}
 Safety function {} has no subsystems	Функція безпеки {} не має підсистем
 Safety function {} reaches PL {}, PL {} is required	Функція безпеки {} досягає PL {}, потрібен PL {}
 Safety function {}: {}	Функція безпеки {}: {}
@@ -2055,6 +2058,7 @@ Signal name	Назва сигналу
 Signed by	Підписав
 Signed on	Дата підпису
 Silencer	Глушник
+Simulation {}, step {}: stopped within {}, the circuit and the program of the PLC have too much to compute; the steps after it are not played	Симуляція {}, крок {}: зупинено в {}, схемі та програмі ПЛК потрібно забагато обчислень; наступні кроки не виконуються
 Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Симуляція {}, крок {}: струм {} дорівнює {} A, очікувалося менше ніж {} A
 Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Симуляція {}, крок {}: струм {} дорівнює {} A, очікувалося більше ніж {} A
 Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Симуляція {}, крок {}: потужність {} дорівнює {} W, очікувалося менше ніж {} W
@@ -2065,6 +2069,7 @@ Simulation {}, step {}: {} cannot be operated by hand	Симуляція {}, к�
 Simulation {}, step {}: {} does not turn forward	Симуляція {}, крок {}: {} не обертається в прямому напрямку
 Simulation {}, step {}: {} does not turn in reverse	Симуляція {}, крок {}: {} не обертається у зворотному напрямку
 Simulation {}, step {}: {} does not work, expected to work	Симуляція {}, крок {}: {} не працює, а має працювати
+Simulation {}, step {}: {} goes beyond the {} s a scenario may take; the steps from here on are not played	Симуляція {}, крок {}: {} виходить за {} с, відведені на сценарій; кроки, починаючи з цього, не виконуються
 Simulation {}, step {}: {} is not a device of the circuit	Симуляція {}, крок {}: {} не є пристроєм схеми
 Simulation {}, step {}: {} is off, expected on	Симуляція {}, крок {}: {} вимкнено, а має бути ввімкнено
 Simulation {}, step {}: {} is on, expected off	Симуляція {}, крок {}: {} увімкнено, а має бути вимкнено
@@ -2265,6 +2270,7 @@ Texts of further placements dropped, as their functions have others: {}	Текс
 Texts of symbols that show a parameter of the placed symbol	Тексти символів, що показують параметр розміщеного символу
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} походить зі стандарту {}: щоб змінити макрос проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The DXF file contains nothing that can be imported	Файл DXF не містить нічого, що можна імпортувати
+The DXF file is incomplete: its end is missing	Файл DXF неповний: бракує його кінця
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Документ FreeCAD не містить пристроїв OpenECraft (об’єктів із властивістю OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) використовується більше одного разу
 The KiCad symbol library has no symbols	Бібліотека символів KiCad не містить символів
@@ -2302,6 +2308,7 @@ The demo project: PLC inputs and outputs, panel layout of the enclosure with rai
 The drawing has more than one symbol (block OEC_SYMBOL)	У кресленні більше одного символу (блок OEC_SYMBOL)
 The drawing has more than {} MB	Креслення більше за {} МБ
 The drawing has more than {} objects	У кресленні понад {} об'єктів
+The drawing has more than {} points	Креслення має понад {} точок
 The drawing of page {} cannot be read: {}	Не вдається прочитати креслення сторінки {}: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Креслення більше за область креслення сторінки (аркушів: {}): параметр припасування зменшує його
 The drawing refers to the block {}, which it does not define	Креслення посилається на блок {}, якого не визначає
@@ -2364,6 +2371,7 @@ The missing history of {} library items was added to the master library	Відс
 The netlist has no component {} with connected pins	Список з’єднань не містить компонента {} з підключеними контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Список з’єднань не містить роз’ємів (позначення J, P, X, CN, TB): укажіть компоненти, контакти яких є підключеннями плати
 The next free id is already in use	Наступний вільний ідентифікатор уже зайнято
+The number of the simulation step is too large: {}	Завелике число в кроці симуляції: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Схеми нумерації, вибраної для індексу ревізії, більше немає в жодному стандарті проєкту, і вона не діє: виберіть іншу або відновіть її файл
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Схема нумерації виду {} походить зі стандарту {}, нижче у списку, ніж {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Схема нумерації виду {} походить зі стандарту {}: щоб змінити схему проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
@@ -2427,6 +2435,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	Масштаб має бути більшим за 0
 The scheme needs a name	Схемі потрібна назва
 The separator of join stays its first argument	Роздільник join залишається його першим аргументом
+The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Симуляція зупинилася на {} с у кроці {}: схемі та програмі ПЛК потрібно забагато обчислень. Задайте менше очікування або довший цикл ПЛК
 The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути
 The subproject needs a name	Підпроєкту потрібна назва
 The symbol has no connection points.	Символ не має точок підключення.
@@ -2651,6 +2660,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Т
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Де продовжуються проводи, що закінчуються на посиланні ({}): жодне посилання іншого аркуша не вказує назад
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Яке посилання продовжує провід на іншому аркуші: пар посилань, з'єднаних за порядком: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Хто затвердив останню зміну (перевірка); {rev.2.approved_by}: попередню
+Whole drawing	Усе креслення
 Width (mm)	Ширина (мм)
 Winding connection	Схема з’єднання обмоток
 Wire assigned to unknown cable {}	Провід призначено невідомому кабелю {}
@@ -2673,6 +2683,7 @@ Wiring machine job list (CSV)	Список завдань для автомат�
 Wiring marks	Позначки монтажу проводів
 Wiring problem {} – {}: {}	Проблема монтажу {} – {}: {}
 With the reference drawings themselves (with reference)	З самими опорними кресленнями (з посиланням)
+With the step {} the simulated time is longer than the {} s one call or scenario may take	З кроком {} модельований час перевищує {} с, відведені на один виклик або сценарій
 Within a suite, free-standing	Усередині ряду, окремостояча
 Within a suite, wall mounted	Усередині ряду, настінна
 Within a suite, wall mounted, roof covered	Усередині ряду, настінна, дах закрито
@@ -2814,7 +2825,6 @@ yellow	жовтий
 {} and {} are not selective	{} і {} не селективні
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} і {} мають результати в протоколі огляду та випробувань; спочатку видаліть результати одного з них
 {} and {} join more than one connection	{} і {} з'єднують більше ніж одне з'єднання
-{} busbar systems have no short-circuit withstand data	{} систем збірних шин не мають даних про стійкість до короткого замикання
 {} cannot be changed	{} не можна змінити
 {} cannot be removed	{} не можна вилучити
 {} cannot be renamed	{} не можна перейменувати
@@ -2924,7 +2934,6 @@ yellow	жовтий
 {} placed properties converted to property keys	Розміщених властивостей, перетворених на ключі властивостей: {}
 {} planned devices are not in the schematic yet	Запланованих пристроїв, яких ще немає на схемі: {}
 {} poles	Полюсів: {}
-{} protective devices of the mains have no breaking capacity data	Захисних пристроїв мережі без даних про відключну здатність: {}
 {} regions were left out: a region cannot belong to a model option	Пропущено областей: {}; область не може належати до опції моделі
 {} report references converted to report names	Посилань на звіти, перетворених на назви звітів: {}
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} рядків ревізій елементів бібліотеки не вдалося записати в історію теки проєкту, і їх відкинуто

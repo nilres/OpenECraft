@@ -1,9 +1,11 @@
 //! The refusal of an edit that would change released pages (see `docs/architecture.md`): which pages,
 //! and whether the next revision may unlock them.
 
-use super::Project;
+use super::{Page, Project};
 use openecraft_i18n::tr_fmt;
 use std::cell::RefCell;
+use std::collections::HashMap;
+use std::sync::Arc;
 
 /// An edit that would change pages locked by a release. The pages a subproject holds are listed
 /// apart: no revision unlocks them.
@@ -19,6 +21,23 @@ pub struct Refusal {
 
 thread_local! {
     static LAST: RefCell<Option<(String, Refusal)>> = const { RefCell::new(None) };
+}
+
+/// The names of the released pages of `before` that `after` changes or lacks; `counts` tells whether one does by what it
+/// is then (none: it is gone).
+pub fn changed(before: &Project, after: &Project, counts: impl Fn(Option<&Page>) -> bool) -> Vec<String> {
+    if !before.pages.iter().any(|pg| pg.locked) {
+        return Vec::new();
+    }
+    let (old, new) = (before.pages.as_arcs(), after.pages.as_arcs());
+    let by_id: HashMap<u64, &Arc<Page>> = new.iter().map(|pg| (pg.id, pg)).collect();
+    // An old file may give one id to several pages: the one in the same place first.
+    let is = |i: usize, pg: &Arc<Page>| new.get(i).filter(|n| n.id == pg.id).or_else(|| by_id.get(&pg.id).copied());
+    let differs = |i: usize, pg: &Arc<Page>| match is(i, pg) {
+        Some(n) => !Arc::ptr_eq(n, pg) && n != pg && counts(Some(n)),
+        None => counts(None),
+    };
+    old.iter().enumerate().filter(|(i, pg)| pg.locked && differs(*i, pg)).map(|(_, pg)| pg.name.clone()).collect()
 }
 
 impl Project {

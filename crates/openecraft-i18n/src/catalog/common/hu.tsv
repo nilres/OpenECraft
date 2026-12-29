@@ -322,6 +322,7 @@ Identifying letter	Kódbetű
 Illuminance of the ceiling	A mennyezet megvilágítása
 Illuminance of the walls	A falak megvilágítása
 Image	Kép
+Images (PNG, JPEG)	Képek (PNG, JPEG)
 Import	Importálás
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	PLC-hardverkonfigurációt importál AutomationML-ből (pl. a TIA Portalból exportálva): állomások, modulok, címek, alhálózatok, portkapcsolatok és változómegjegyzések
 Inch	Hüvelyk
@@ -548,6 +549,7 @@ Not placed	Nincs elhelyezve
 Not rated	Nincs értékelve
 Not signed	Nincs aláírva
 Not tested	Nincs vizsgálva
+Not verified	Nem igazolt
 Note	Megjegyzés
 Notes	Megjegyzések
 Number	Szám
@@ -562,6 +564,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
+Open	Nyitott
 Open link	Hivatkozás megnyitása
 Open the dialogs again that were open at exit in the reopened project	Az újra megnyitott projektben a kilépéskor nyitva lévő párbeszédablakok újbóli megnyitása
 OpenECraft	OpenECraft
@@ -1053,6 +1056,7 @@ strip {} mm, {}	csupaszítás {} mm, {}
 the disk is full	a lemez megtelt
 the file exists already	a fájl már létezik
 this is a folder	ez egy mappa
+unknown	ismeretlen
 yes	igen
 {} %	{} %
 {} (spare)	{} (tartalék)

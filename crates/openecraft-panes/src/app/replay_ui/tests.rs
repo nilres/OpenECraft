@@ -50,7 +50,7 @@ fn rows_show_both_values_and_a_row_without_an_op_cannot_take_the_journals() {
     let (_dir, s) = opened_with_conflicts("rows");
     let rows = en(|| rows(&s));
     assert_eq!(rows.len(), 3);
-    assert_eq!((rows[0].journal.as_str(), rows[0].takes, rows[0].reason), ("Ours 0", true, None));
+    assert_eq!((rows[0].journal.as_str(), rows[0].takes, rows[0].reason.clone()), ("Ours 0", true, None));
     assert_eq!(rows[0].files, s.prj.pages[0].name);
     assert!(rows[0].subject.starts_with("Page "), "{}", rows[0].subject);
     assert_eq!((rows[2].files.as_str(), rows[2].journal.as_str(), rows[2].takes), ("(none)", "Gone", false));
@@ -170,7 +170,7 @@ fn rows_follow_the_language() {
 #[test]
 fn a_row_that_cannot_take_the_journals_value_shows_why_and_the_whole_value() {
     let long = "y".repeat(3 * MAX_CHARS);
-    let row = Row { index: 0, subject: String::new(), property: String::new(), files: shown(None), journal: shown(Some(&long)), files_full: None, journal_full: hover(Some(&long)), takes: false, reason: Some("why") };
+    let row = Row { index: 0, subject: String::new(), property: String::new(), files: shown(None), journal: shown(Some(&long)), files_full: None, journal_full: hover(Some(&long)), takes: false, reason: Some("why".into()) };
     let text = journal_hover(&row).unwrap();
     assert!(text.starts_with("why") && text.contains(&long), "{text}");
     let short = Row { journal_full: None, ..row.clone() };
@@ -180,9 +180,9 @@ fn a_row_that_cannot_take_the_journals_value_shows_why_and_the_whole_value() {
 }
 
 #[test]
-fn later_says_the_conflicts_wait_only_while_the_project_stays_open() {
-    // The first fold writes the replayed project and drops the journal's segments: the undecided conflicts live in memory.
-    assert!(LATER.contains("while the project stays open"), "{LATER}");
+fn later_says_the_conflicts_wait_until_they_are_decided() {
+    // They are in a file of the folder, which outlasts the segments the first fold drops.
+    assert!(LATER.contains("until they are decided"), "{LATER}");
 }
 
 #[test]
@@ -196,4 +196,41 @@ fn the_conflicts_of_two_open_projects_are_told_once_each_and_not_mixed_up() {
     st.rows(&b);
     assert_eq!(st.builds, 2, "the rows of the other project are not shown");
     assert!(!st.notice(&a) && !st.notice(&b), "the project in front changes: neither asks again");
+}
+
+#[test]
+fn a_step_left_out_for_a_release_shows_the_reason_and_waits_until_the_page_is_unlocked() {
+    let (_dir, mut s) = opened_with_conflicts("step");
+    s.edit(Origin::Editor, "release_revision", |p| p.pages[1].locked = true);
+    let mut st = ReplayUi::default();
+    let rows = en(|| st.rows(&s).to_vec());
+    assert!(rows[0].takes && !rows[1].takes, "a conflict on a released page waits too");
+    assert!(rows[1].reason.as_ref().unwrap().contains("start the next revision"), "{:?}", rows[1].reason);
+    st.select_all(&s);
+    assert_eq!(st.picked, BTreeSet::from([0]));
+    st.apply(&mut s).unwrap();
+    assert_eq!((s.prj.pages[0].name.as_str(), s.replay_conflicts().len()), ("Ours 0", 1), "the one that waits stays");
+    s.edit(Origin::Editor, "start_revision", |p| p.pages[1].locked = false);
+    assert!(st.rows(&s)[0].takes);
+}
+
+#[test]
+fn the_menu_of_a_row_chooses_its_value_where_the_row_can_take_it() {
+    use crate::test_steps::{choose, row_menu};
+    let (_dir, mut s) = opened_with_conflicts("menu");
+    let mut st = ReplayUi::default();
+    st.notice(&s);
+    let subjects: Vec<String> = st.rows(&s).iter().map(|r| r.subject.clone()).collect();
+    let (project, journal) = (tr("Value of the project"), tr("Value of the journal"));
+    let ctx = egui::Context::default();
+    // The row, the entry, and the rows picked then; the last row is greyed.
+    for (row, entry, picked) in [(1, journal, &[1][..]), (2, journal, &[1][..]), (0, journal, &[0, 1][..]), (1, project, &[0][..])] {
+        let mut pane = |ui: &mut egui::Ui| _ = replay_pane(&mut s, &mut st, ui);
+        let menu = row_menu(&ctx, &subjects[row], 0, &mut pane);
+        assert!([project, journal].iter().all(|e| menu.iter().any(|t| t == e)), "{menu:?}");
+        choose(&ctx, entry, &mut pane);
+        assert_eq!(st.picked, picked.iter().copied().collect::<BTreeSet<usize>>(), "row {row}");
+        // A greyed entry leaves the menu open.
+        crate::test_steps::click(&ctx, tr("Object"), |ui| _ = replay_pane(&mut s, &mut st, ui));
+    }
 }

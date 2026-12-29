@@ -646,6 +646,8 @@ fn a_project_folder_open_in_one_window_is_not_opened_in_a_second_one() {
     let (mut app, ctx) = app();
     let other = second(&mut app, "Second");
     app.bring_to_front(MAIN);
+    // A frame made the edits a step: one still open is asked about before another project takes the place.
+    app.session.commit(true);
     app.file_loaded(&ctx, load(Purpose::Project));
     app.finish_reading(&ctx);
     assert!(app.session.is_host());
@@ -817,4 +819,182 @@ fn a_project_opened_beside_draws_with_the_graphics_card_from_its_first_frame() {
     let n = second(&mut app, "Second");
     app.bring_to_front(n);
     assert!(app.editor.gpu_pages);
+}
+
+/// Another program releases a page while a window of its own has the project open, in front or behind the main window: the
+/// step made there on this page is left out whole, the other one goes into the files.
+#[test]
+fn a_step_in_a_window_on_a_page_released_meanwhile_is_left_out() {
+    for behind in [false, true] {
+        let (mut app, ctx) = app();
+        let (dir, file) = demo_folder(&format!("window-released-{behind}"));
+        let stored = || openecraft_core::projects::peek_path(&file).unwrap().0;
+        let was = stored().pages[0].name.clone();
+        let n = in_window(&mut app, &ctx, &file);
+        app.session.set_clock(|| 1);
+        let mut theirs = stored();
+        theirs.pages[0].locked = true;
+        let name = format!("pages/{}.json", theirs.pages[0].id);
+        std::fs::write(file.with_file_name(&name), &openecraft_core::storage::split(&theirs).unwrap()[&name]).unwrap();
+        for (page, name) in [(0, "Ours"), (1, "Free")] {
+            app.session.prj.test_edit().pages[page].name = name.into();
+            app.session.commit(true);
+        }
+        app.session.set_clock(|| 60_000);
+        app.session.commit(true);
+        if behind {
+            app.bring_to_front(MAIN);
+        }
+        let start = std::time::Instant::now();
+        while app.session_of(n).is_some_and(|s| s.dirty() || !s.prj.pages[0].locked) {
+            assert!(start.elapsed() < std::time::Duration::from_secs(30), "waited in vain");
+            app.serve_other_programs(&ctx);
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+        let session = app.session_of(n).unwrap();
+        let shown: &Project = &session.prj;
+        for prj in [&stored(), shown] {
+            assert_eq!((prj.pages[0].name.as_str(), prj.pages[0].locked, prj.pages[1].name.as_str()), (was.as_str(), true, "Free"), "{behind}");
+        }
+        let waiting = session.replay_conflicts();
+        assert!(waiting.len() == 1 && waiting[0].step.is_some(), "{behind}: it waits for the user");
+        close_window(&mut app, &ctx, n);
+        assert_eq!(app.session.replay_conflicts().len(), 0, "the main project has none of it");
+        drop(app);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+/// [`demo_folder`] whose journal holds a rename of its first page to `ours` that conflicts with the files.
+fn conflict_folder(name: &str, ours: &str) -> (std::path::PathBuf, std::path::PathBuf) {
+    use openecraft_core::engine::object::{PropRef, Value};
+    use openecraft_core::engine::{ClientId, Op, Origin, Txn, TypedOp, PROJECT};
+    let (dir, file) = demo_folder(name);
+    let prj = openecraft_core::projects::peek_path(&file).unwrap().0;
+    let op = TypedOp::SetProp { object: prj.pages[0].id, page: PROJECT, prop: PropRef::PageName, before: Value::Text("Before".into()), after: Value::Text(ours.into()) };
+    let mut journal = openecraft_core::store::journal::Journal::open(openecraft_core::fsys::native(), file.parent().unwrap(), prj.client).unwrap();
+    journal.record(&Txn::new(ClientId(u64::from(prj.client)), Origin::Editor, "rename_page", 0, vec![Op::Typed(op)])).unwrap();
+    journal.flush().unwrap();
+    (dir, file)
+}
+
+const CONFLICTS: Pane = Pane::Tool(ToolPane::ReplayConflicts);
+
+/// A frame of the main window, which has the focus, with the pane of the replay conflicts docked in it: its texts and where they are.
+fn conflicts_in_main(app: &mut App, ctx: &egui::Context, events: Vec<egui::Event>) -> Vec<(String, egui::Pos2)> {
+    fn placed(shape: &egui::Shape, texts: &mut Vec<(String, egui::Pos2)>) {
+        match shape {
+            egui::Shape::Text(text) => texts.push((text.galley.text().to_string(), text.visual_bounding_rect().center())),
+            egui::Shape::Vec(shapes) => shapes.iter().for_each(|shape| placed(shape, texts)),
+            _ => {}
+        }
+    }
+    let mut input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1000., 800.))), events, ..Default::default() };
+    input.viewports.get_mut(&egui::ViewportId::ROOT).unwrap().focused = Some(true);
+    let output = ctx.run_ui(input, |ui| {
+        app.follow_front_window(ui.ctx());
+        app.pane_ui(ui, CONFLICTS, &Default::default());
+    });
+    let mut texts = Vec::new();
+    output.shapes.iter().for_each(|clipped| placed(&clipped.shape, &mut texts));
+    output.drop_without_applying_deltas();
+    texts
+}
+
+/// Clicks the text that starts with `text` in the pane docked in the main window.
+fn click_conflicts(app: &mut App, ctx: &egui::Context, text: &str) {
+    let project = app.projects.shown(&app.shell.windows, CONFLICTS);
+    app.with_project(project, |app| app.session.wait_opened(&app.plugins));
+    conflicts_in_main(app, ctx, Vec::new());
+    let texts = conflicts_in_main(app, ctx, Vec::new());
+    let pos = texts.iter().find(|(t, _)| t.starts_with(text)).unwrap_or_else(|| panic!("no {text}: {texts:?}")).1;
+    let button = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    conflicts_in_main(app, ctx, vec![egui::Event::PointerMoved(pos)]);
+    conflicts_in_main(app, ctx, vec![button(true)]);
+    conflicts_in_main(app, ctx, vec![button(false)]);
+}
+
+fn first_page(app: &App, project: u32) -> String {
+    app.session_of(project).unwrap().prj.pages[0].name.clone()
+}
+
+/// The pane opened by itself for the project of a window: a click on it in the main window brings the main project to
+/// the front, not into the pane.
+#[test]
+fn the_replay_conflicts_of_a_window_are_answered_in_the_main_window() {
+    let (mut app, ctx) = app();
+    let (dir, file) = conflict_folder("window-conflicts", "Ours");
+    let n = in_window(&mut app, &ctx, &file);
+    let (name, was) = (app.session.prj.info.name.clone(), first_page(&app, MAIN));
+    app.tell_session_notes(&ctx);
+    assert!(app.pane_shown(CONFLICTS), "it asks by itself");
+    click_conflicts(&mut app, &ctx, "Ours");
+    assert_eq!((app.current, app.projects.front), (MAIN, MAIN), "the main window is in front");
+    let texts = conflicts_in_main(&mut app, &ctx, Vec::new());
+    assert!(texts.iter().any(|(t, _)| *t == name), "names the project: {texts:?}");
+    let rev = app.session.history.rev;
+    click_conflicts(&mut app, &ctx, "Apply (1");
+    assert_eq!(first_page(&app, n), "Ours");
+    assert!(app.session_of(n).unwrap().replay_conflicts().is_empty());
+    assert_eq!((first_page(&app, MAIN), app.session.history.rev), (was, rev), "the main project is as it was");
+    app.open_requests(false);
+    assert!(!app.pane_shown(CONFLICTS), "decided, it closes");
+    // Its project closed, the pane shows the one in front, which needs no name alone.
+    close_window(&mut app, &ctx, n);
+    assert_eq!(app.projects.shown(&app.shell.windows, CONFLICTS), MAIN);
+    let texts = conflicts_in_main(&mut app, &ctx, Vec::new());
+    assert!(texts.iter().any(|(t, _)| t.starts_with("No conflicts")) && !texts.iter().any(|(t, _)| t == "First"), "{texts:?}");
+    let b = second(&mut app, "B");
+    app.bring_to_front(b);
+    assert_eq!(app.projects.shown(&app.shell.windows, CONFLICTS), b, "again the one in front");
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_replay_conflicts_of_two_projects_are_answered_for_the_one_shown() {
+    let (mut app, ctx) = app();
+    let (dir, file) = conflict_folder("main-conflicts", "Of the main");
+    let (dir_b, file_b) = conflict_folder("other-conflicts", "Of the window");
+    app.replace_project(openecraft_core::projects::read_path(&file).unwrap().0, Some(file.display().to_string()));
+    assert_eq!(app.session.replay_conflicts().len(), 1);
+    app.tell_session_notes(&ctx);
+    let shown = |app: &App| app.projects.shown(&app.shell.windows, CONFLICTS);
+    let n = in_window(&mut app, &ctx, &file_b);
+    assert_eq!(shown(&app), MAIN, "another window in front changes nothing");
+    app.tell_session_notes(&ctx);
+    assert_eq!(shown(&app), n, "its conflicts are new");
+    click_conflicts(&mut app, &ctx, "Of the window");
+    // Moved about in the main window it stays with its project.
+    app.pane_request(crate::app::dock_ui::PaneRequest::Float(CONFLICTS), None);
+    app.tell_session_notes(&ctx);
+    assert_eq!((app.current, shown(&app)), (MAIN, n));
+    // The command opens it for the project in front, where nothing is picked yet.
+    app.run(&ctx, Cmd::ReplayConflicts);
+    assert_eq!(shown(&app), MAIN);
+    click_conflicts(&mut app, &ctx, "Of the main");
+    app.bring_to_front(n);
+    let was = first_page(&app, n);
+    click_conflicts(&mut app, &ctx, "Apply (1");
+    assert_eq!((first_page(&app, MAIN).as_str(), first_page(&app, n)), ("Of the main", was));
+    assert_eq!([MAIN, n].map(|p| app.session_of(p).unwrap().replay_conflicts().len()), [0, 1]);
+    app.open_requests(false);
+    // Later closes it too, and the conflicts wait.
+    app.with_project(n, |app| app.run(&ctx, Cmd::ReplayConflicts));
+    app.open_requests(true);
+    assert!(app.pane_shown(CONFLICTS));
+    click_conflicts(&mut app, &ctx, "Later");
+    app.open_requests(false);
+    assert!(!app.pane_shown(CONFLICTS) && !app.replay_ui.open);
+    assert_eq!(app.session_of(n).unwrap().replay_conflicts().len(), 1);
+    app.projects.open_for(CONFLICTS, MAIN);
+    // Another project takes the place of the main one: the pane was not opened for it.
+    app.replace_project(Project::new_default(), None);
+    app.bring_to_front(n);
+    assert_eq!(shown(&app), n);
+    app.bring_to_front(MAIN);
+    assert_eq!(shown(&app), MAIN);
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_dir_all(&dir_b);
 }

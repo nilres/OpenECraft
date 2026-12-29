@@ -366,6 +366,33 @@ fn shortened_tags_do_not_change_the_rows_of_the_pages() {
 }
 
 #[test]
+fn only_the_tags_of_a_cell_are_shortened() {
+    let parts = |keys: &[Aspect]| {
+        let mut parts = crate::model::TagParts::NONE;
+        keys.iter().for_each(|a| *parts.get_mut(*a) = true);
+        parts
+    };
+    let product = parts(&[Aspect::Product]);
+    let keep = ["+24V-1"].into_iter().collect();
+    for (cell, short) in [
+        ("=A1+CAB1-X1", "-X1"),
+        ("=A1+CAB1-X1:3, ==P=A1++H1+CAB2#Z-K1-F2:A1", "-X1:3, -K1-F2:A1"),
+        ("=A1+CAB1-F2:2 =A1+CAB1-W1 BN", "-F2:2 -W1 BN"),
+        ("=A1+CAB1-W1 NYM-J 3x1.5", "-W1 NYM-J 3x1.5"),
+        ("Too warm: =A1+CAB1-K1 70 > 55 °C, =A1+CAB1-K2 71 > 55 °C", "Too warm: -K1 70 > 55 °C, -K2 71 > 55 °C"),
+        ("=A1+CAB1-G1:+, =A1+CAB1-G1:-", "-G1:+, -G1:-"),
+        // An enclosure, potentials, numbers, texts.
+        ("+CAB1, +24V, +24V-1, -5, – , -", "+CAB1, +24V, +24V-1, -5, – , -"),
+        ("reserve", "reserve"),
+        ("", ""),
+    ] {
+        assert_eq!(shorten_tags(cell, &product, &keep), short);
+    }
+    // The connection point is no part of the tag, whatever is in it.
+    assert_eq!(shorten_tags("=A1+CAB1-U1-K1:A1-2", &parts(&[Aspect::Location]), &keep), "+CAB1-K1:A1-2");
+}
+
+#[test]
 fn a_block_without_rows_has_a_page_when_it_says_so() {
     let count = |per_group, empty_page| {
         let (mut prj, reports) = with_rows(&["a"], ReportBlock { per_group, empty_page, groups: "-X9".into(), ..Default::default() });

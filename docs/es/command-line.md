@@ -116,6 +116,23 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   todos modos de estas carpetas: un enlace a una carpeta, fuera de la carpeta de proyecto
   o a nada se omite, y la respuesta lo nombra en `left_out`. Lo mismo vale para un archivo
   comprimido.
+- **Rescatar un proyecto**: `rescue_project` guarda una copia de un proyecto que no se
+  puede guardar o abrir porque contiene números que ningún archivo puede contener (NaN,
+  infinito, demasiado grande para el campo). `--path <archivo>` indica un archivo de
+  proyecto, un archivo comprimido o una carpeta de proyecto que no se puede abrir; sin él
+  se copia el proyecto abierto. Sin `--output` enumera los números con su campo y objeto e
+  indica cuáles necesitan un valor (`needs_value`). Con `--output <archivo nuevo>` escribe
+  la copia: las posiciones dibujadas reciben el valor predeterminado de su campo, un
+  precio que falta queda sin definir y todos los demás valores se toman de
+  `--values '{"electrical.supply.voltage": 400}'`; sin ellos se niega y nombra los campos,
+  nunca inventa un valor. Donde `may_be_unknown` lo permite, `null` dice que nadie conoce
+  el valor: la copia conserva entonces un hallazgo que lo nombra hasta que se introduzca.
+  Que un límite no se aplica (también `null`) lo dice una persona, en el editor. Los
+  cambios del diario de una carpeta de proyecto se incluyen; los que no encajan se nombran. La propiedad de proyecto `Replaced values` de la copia enumera
+  lo que se sustituyó o introdujo, quién y cuándo. El original solo se lee. Una
+  copia que cambiaría una revisión liberada, una aprobación o una firma queda para una
+  persona, en el editor; un valor introducido para las comprobaciones de seguridad se
+  registra como cambiado por un programa.
 - **Nombres de archivos a partir de un nombre de proyecto**: el nombre de un proyecto
   (`new_project`, `set_project_info`) puede contener cualquier carácter. Un archivo o una
   carpeta nombrados según un proyecto (Guardar como, exportaciones, el almacén, carpetas
@@ -660,9 +677,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   por objeto y propiedad con ambos valores, y `take_replayed --take 0,2` toma los valores del
   diario de los nombrados como un paso (sin `--take` todos conservan el valor de los
   archivos); el editor pregunta lo mismo en
-  *Archivo › Información del proyecto › Conflictos del diario de operaciones*. Los conflictos solo esperan
-  mientras el proyecto está abierto: una vez escritos los archivos (el editor los escribe poco
-  después de abrirlo), se mantienen los valores de los archivos. Un segundo editor que abre la
+  *Archivo › Información del proyecto › Conflictos del diario de operaciones*. Los conflictos esperan
+  en `journal/undecided.json` de la carpeta hasta que se decidan, también después de un fallo. Un
+  cambio que se hace de nuevo sobre archivos que otro programa cambió se juzga por lo que dicen
+  entonces: un paso que cambiaría una página liberada entretanto, o algo protegido entretanto, se
+  omite entero. El paso de una persona espera entre los conflictos con el motivo; se puede tomar una
+  vez iniciada la siguiente revisión, y sigue esperando cuando se toman otros. El paso de un agente
+  o de otro programa se rechaza y se nombra en una advertencia. Un segundo editor que abre la
   carpeta se une al primero de la misma manera y muestra sus cambios; cuando el primero se
   cierra, el segundo toma la carpeta y su diario. `fold_journal` es para el hook pre-commit de git: pide al editor que escriba su
   diario en los archivos y falla mientras haya cambios del diario que no estén en los

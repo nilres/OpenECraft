@@ -320,7 +320,7 @@ mod before {
         out
     }
 
-    fn sides(prj: &Project, nl: &Netlist, tag: &str, turned: &BTreeSet<u64>) -> (BTreeSet<usize>, BTreeSet<usize>) {
+    fn sides(prj: &Project, nl: &Netlist, tag: &str, turned: &openecraft_core::sizing::FeedSides) -> (BTreeSet<usize>, BTreeSet<usize>) {
         let (mut line, mut load) = (BTreeSet::new(), BTreeSet::new());
         for s in prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| p.symbols.iter()).filter(|s| s.tag == tag) {
             for i in 0..s.pins.len() {

@@ -320,6 +320,7 @@ Identifying letter	Letra de identificação
 Illuminance of the ceiling	Iluminância do teto
 Illuminance of the walls	Iluminância das paredes
 Image	Imagem
+Images (PNG, JPEG)	Imagens (PNG, JPEG)
 Import	Importação
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa uma configuração de hardware de CLP do AutomationML (por exemplo, exportada do TIA Portal): estações, módulos, endereços, sub-redes, conexões de portas e comentários de variáveis
 Inch	Polegada
@@ -546,6 +547,7 @@ Not placed	Não posicionado
 Not rated	Não avaliado
 Not signed	Não assinado
 Not tested	Não verificado
+Not verified	Não verificado
 Note	Nota
 Notes	Notas
 Number	Número
@@ -560,6 +562,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Ativado
 Only rows containing this text	Apenas linhas que contêm este texto
 Only web and e-mail addresses (http, https, mailto) are links	Somente endereços web e de e-mail (http, https, mailto) são links
+Open	Aberto
 Open link	Abrir link
 Open the dialogs again that were open at exit in the reopened project	Reabrir no projeto reaberto as caixas de diálogo abertas ao sair
 OpenECraft	OpenECraft
@@ -1050,6 +1053,7 @@ strip {} mm, {}	desencapar {} mm, {}
 the disk is full	o disco está cheio
 the file exists already	o arquivo já existe
 this is a folder	isto é uma pasta
+unknown	desconhecido
 yes	sim
 {} %	{} %
 {} (spare)	{} (reserva)

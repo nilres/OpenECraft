@@ -6,7 +6,8 @@
 //! the host to fold its journal before it reads the files ([`Request::Fold`]), and sends
 //! its transactions to the host ([`Request::Apply`]), which puts them in order, applies
 //! them to its project and writes them to its journal: one journal per folder. The
-//! pre-commit hook of git asks the same fold ([`fold_before_commit`]).
+//! pre-commit hook of git asks the same fold ([`fold_before_commit`]). While a number no file can hold keeps the host
+//! from writing the files, a guest gets the project from it instead ([`Request::Project`]).
 //!
 //! A request is a message of JSON with its length and admission ([`Head`]), on which the host says
 //! whether it takes it ([`Word`]), then the request itself, its answer one message back, all sealed on a connection
@@ -33,6 +34,7 @@
 use super::lease::{self, Held, LeaseError, SessionFile, Times};
 use super::share::{self, wire};
 use super::{journal, replay};
+use crate::engine::journal as messages;
 use crate::engine::{Object, Op, Txn, TypedOp};
 use crate::fsys::{self, FileSystem, Fs};
 use crate::uuid;
@@ -193,6 +195,9 @@ pub enum Request {
     Joins,
     /// Approves or denies exactly this request, as [`Request::Joins`] gave it.
     AnswerJoin { request: Box<share::peer::JoinRequest>, approve: bool },
+    /// The project as the host has it, for a guest whose fold was refused: only while it holds a number no file can, which
+    /// keeps the host from writing what the guest would read ([`project_for_guest`]).
+    Project,
 }
 
 /// The host's answer.
@@ -201,6 +206,8 @@ pub enum Request {
 pub enum Answer {
     /// The files hold every transaction up to this number.
     Folded { seq: u64 },
+    /// The project of [`Request::Project`] with every transaction up to this number, packed ([`crate::archive::pack`]).
+    Project { seq: u64, packed: String },
     /// The transaction is applied and in the journal (on the disk) under this number.
     Applied { seq: u64 },
     /// The transaction was applied before, under this number: the client sent it again since it heard no answer
@@ -212,7 +219,14 @@ pub enum Answer {
     Since { epoch: u64, txns: Vec<(u64, Txn)> },
     /// The host cannot give the transactions asked (another epoch, kept no longer, a change of
     /// whole fields): the guest reads the files after a fold, and goes on after `floor` in `epoch`.
-    Gap { epoch: u64, floor: u64 },
+    /// `left_out`: steps confirmed before that the host left out since ([`LeftOutStep`]); a program before them knows
+    /// nothing of it and reads the files as ever.
+    Gap {
+        epoch: u64,
+        floor: u64,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        left_out: Vec<LeftOutStep>,
+    },
     /// Not done yet: the request to join is shown to the host's user, who lets the computer in or
     /// not ([`share::peer::Approvals`]); the guest asks again. Both sides made its code themselves.
     Waiting,
@@ -229,6 +243,18 @@ pub enum Answer {
     NotAdmitted,
 }
 
+/// A step of a guest the host had confirmed and left out when it made its changes again on files another program changed.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct LeftOutStep {
+    /// The name the guest gave it ([`Txn::sent`]).
+    pub sent: String,
+    /// Why, in the host's language.
+    pub reason: String,
+}
+
+/// How many steps left out are kept to be told.
+const LEFT_OUT: usize = 100;
+
 /// The transactions a host published for its guests ([`Host::publish`]).
 struct Published {
     /// Raised when the host cannot give a transaction as ops: guests of an older epoch read the files again.
@@ -236,6 +262,8 @@ struct Published {
     /// The guests read the files for the transactions up to this number.
     floor: u64,
     txns: VecDeque<(u64, Txn)>,
+    /// The steps left out, each with the epoch from which the files lack it.
+    left_out: VecDeque<(u64, LeftOutStep)>,
     /// The last [`Request::Since`] of a guest.
     seen: Option<SystemTime>,
     /// The clock of the host: that of its file system (std has none in the browser).
@@ -273,10 +301,19 @@ impl Teller {
     /// The guests read the files again for what the host has up to `seq` (a change the
     /// journal holds no values of, a line it could not take, a replay).
     pub fn reset(&self, seq: u64) {
+        self.reset_without(seq, Vec::new());
+    }
+
+    /// [`Teller::reset`] for a project that lacks the steps `left_out`: the guest that made one is told.
+    pub fn reset_without(&self, seq: u64, left_out: Vec<LeftOutStep>) {
         self.change(|p| {
             p.epoch += 1;
             p.floor = seq;
             p.txns.clear();
+            let epoch = p.epoch;
+            p.left_out.extend(left_out.into_iter().map(|step| (epoch, step)));
+            let over = p.left_out.len().saturating_sub(LEFT_OUT);
+            p.left_out.drain(..over);
         });
     }
 
@@ -305,7 +342,8 @@ fn since(shared: &Shared, after: u64, epoch: u64, wait: Duration) -> Answer {
     let deadline = now + wait;
     loop {
         if p.epoch != epoch || after < p.floor {
-            return Answer::Gap { epoch: p.epoch, floor: p.floor };
+            let left_out = p.left_out.iter().filter(|(from, _)| *from > epoch).map(|(_, step)| step.clone()).collect();
+            return Answer::Gap { epoch: p.epoch, floor: p.floor, left_out };
         }
         let txns: Vec<(u64, Txn)> = p.txns.iter().filter(|(seq, _)| *seq > after).cloned().collect();
         let left = deadline.duration_since(p.fs.now()).unwrap_or_default();
@@ -569,7 +607,7 @@ impl Host {
         let (tx, incoming) = mpsc::channel();
         let stop = Arc::new(AtomicBool::new(false));
         let stopped = Arc::clone(&stop);
-        let published: Shared = Arc::new((Mutex::new(Published { epoch: 1, floor: seq, txns: VecDeque::new(), seen: None, fs: mode.admit.file_system().clone() }), Condvar::new()));
+        let published: Shared = Arc::new((Mutex::new(Published { epoch: 1, floor: seq, txns: VecDeque::new(), left_out: VecDeque::new(), seen: None, fs: mode.admit.file_system().clone() }), Condvar::new()));
         let shared = Arc::clone(&published);
         let connections = Arc::new(AtomicUsize::new(0));
         let serving = Arc::clone(&connections);
@@ -905,7 +943,7 @@ fn serve(wire: &mut wire::Sealed, mode: &Listening, from: Option<IpAddr>, tx: &S
         // The admission may have ended while the change came.
         let still = if head.changes { mode.admit.admits(&head.key, &wire.peer().key) } else { Some(admitted) };
         let Some(admitted) = still else { return };
-        let answer = match serde_json::from_slice::<Request>(&body) {
+        let answer = match messages::read_json::<Request>(&body) {
             Ok(Request::Since { after, epoch }) => since(published, after, epoch, SINCE_WAIT),
             // The host's own user on its computer answers for it, nobody else.
             Ok(Request::Joins | Request::AnswerJoin { .. }) if wire.peer().key != mode.device.public() => Answer::Denied,
@@ -950,10 +988,29 @@ fn serve(wire: &mut wire::Sealed, mode: &Listening, from: Option<IpAddr>, tx: &S
             }
             Err(e) => Answer::Refused(e.to_string()),
         };
-        let Ok(bytes) = serde_json::to_vec(&answer) else { return };
-        if wire.send(&bytes).is_err() {
+        let bytes = messages::to_json(&answer).or_else(|_| messages::to_json(&unsent(answer)));
+        let Ok(bytes) = bytes else { return };
+        if wire.send(bytes.as_bytes()).is_err() {
             return;
         }
+    }
+}
+
+/// The host's answer to [`Request::Project`]: `prj` has every transaction up to `seq`. Without a number no file can hold the
+/// files are the way: a fold that fails then is made again.
+pub fn project_for_guest(prj: &crate::model::Project, seq: u64) -> Answer {
+    // The content of a file is no number: it is not handled for the look.
+    let odd = crate::model::document::with_writer(Box::new(|_| Some(String::new())), || crate::finite::first_not_finite(prj).is_some());
+    let packed = if odd { crate::archive::pack(prj) } else { String::new() };
+    if !odd || crate::archive::not_packed(&packed) { Answer::Refused(String::new()) } else { Answer::Project { seq, packed } }
+}
+
+/// What is answered in place of `answer`, which holds a value no message can: the guest reads the files again for its
+/// transactions, as for one without values ([`Teller::publish`]).
+fn unsent(answer: Answer) -> Answer {
+    match answer {
+        Answer::Since { epoch, txns } => Answer::Gap { epoch, floor: txns.last().map_or(0, |(seq, _)| *seq), left_out: Vec::new() },
+        _ => Answer::Refused(tr("The program that has the project open gave an answer that does not fit the request").to_string()),
     }
 }
 
@@ -1247,6 +1304,13 @@ impl Client {
         }
     }
 
+    /// The project as the host has it and the last transaction in it ([`Request::Project`]); none when the host does not
+    /// give it (an older one, or nothing keeps it from writing the files).
+    pub(crate) fn project(&self) -> Option<(u64, crate::model::Project)> {
+        let Ok(Answer::Project { seq, packed }) = self.ask(Request::Project) else { return None };
+        crate::archive::unpack(&packed).ok().map(|project| (seq, project))
+    }
+
     /// Sends `txn` to the host, which applies and journals it; its number there. The drawings of
     /// deleted pages are loaded first: the host removes their files, and an undo here needs them.
     pub fn apply(&self, txn: &Txn) -> Result<u64, Failed> {
@@ -1376,7 +1440,7 @@ impl Client {
             // network: every wait is bounded by what the host may take.
             Via::Share { secret, admission, .. } => (secret, admission, share_wait(&request)),
         };
-        let body = serde_json::to_vec(&request).map_err(|e| Failed::Refused(e.to_string()))?;
+        let body = messages::to_json(&request).map_err(Failed::Refused)?;
         // Every request carries the admission: the host asks its user once for each.
         let key = admission.as_deref().map(share::Admission::token).unwrap_or_default();
         let mut busy = Busy::default();
@@ -1410,11 +1474,11 @@ impl Client {
             Word::Go => {
                 // Nothing of the project goes to a host the user has to confirm first.
                 self.held_for_confirmation()?;
-                sealed.send(&body).map_err(no_answer)?;
+                sealed.send(body.as_bytes()).map_err(no_answer)?;
                 let Some(line) = sealed.receive().map_err(no_answer)? else {
                     return Err(no_answer(io::Error::from(io::ErrorKind::UnexpectedEof)));
                 };
-                serde_json::from_slice(&line).map_err(|e| no_answer(io::Error::new(io::ErrorKind::InvalidData, e)))?
+                messages::read_json(&line).map_err(|e| Failed::Unread(tr_fmt!("The answer of the program that has the project open cannot be read: {}", e)))?
             }
             Word::Commit => self.begin_request(&mut sealed, &host.key, &key, waits.as_deref()).map_err(no_answer)?,
             Word::Done(answer) => answer,
@@ -1648,7 +1712,7 @@ fn share_wait(request: &Request) -> Duration {
     match request {
         Request::Since { .. } => SINCE_WAIT + Duration::from_secs(5),
         Request::Apply(_) | Request::Joins | Request::AnswerJoin { .. } => ANSWER_TIMEOUT + Duration::from_secs(20),
-        Request::Fold => CLIENT_TIMEOUT,
+        Request::Fold | Request::Project => CLIENT_TIMEOUT,
     }
 }
 
@@ -1684,12 +1748,14 @@ pub enum Failed {
     /// read (a host that came after it, at its port): nothing was sent, and the host this one
     /// joined is not there; it reads the session file again to find the one that is.
     OtherKey(String),
+    /// The host answered what this program cannot read: it is there, and may have done what was asked.
+    Unread(String),
 }
 
 impl std::fmt::Display for Failed {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Failed::Unanswered(why) | Failed::Refused(why) | Failed::NotAdmitted(why) | Failed::OtherKey(why) | Failed::Waiting(_, why) | Failed::Denied(why) => f.write_str(why),
+            Failed::Unanswered(why) | Failed::Refused(why) | Failed::NotAdmitted(why) | Failed::OtherKey(why) | Failed::Waiting(_, why) | Failed::Denied(why) | Failed::Unread(why) => f.write_str(why),
         }
     }
 }

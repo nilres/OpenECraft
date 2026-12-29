@@ -28,6 +28,8 @@ pub(in crate::session) struct Gate {
     /// Every change fails: of the folds (a full disk), or of everybody (the program was killed).
     pub(in crate::session) full: bool,
     pub(in crate::session) killed: bool,
+    /// The program is killed after so many changes, of the folds or of the window.
+    pub(in crate::session) kill_after: Option<usize>,
     /// The next change of the folds fails.
     pub(in crate::session) fail_once: bool,
     /// Another program holds this file: it is not renamed.
@@ -40,6 +42,9 @@ pub(in crate::session) struct Gate {
     /// A file read by a job does not come back; or it fails, as the share is out of reach, and is counted.
     pub(in crate::session) stuck: bool,
     pub(in crate::session) lost: Option<usize>,
+    /// Another program changes a file of the project before each of the next listings of its pages: a file read is another
+    /// one when the fold looks again.
+    pub(in crate::session) meddled: usize,
     /// The flush of the journal does not return.
     pub(in crate::session) unflushed: bool,
     /// This folder cannot be listed.
@@ -71,18 +76,31 @@ impl Gated {
         self.set(|g| g.pass = None);
     }
 
+    /// A test that failed leaves its session with the gate shut: what the session still writes passes.
+    fn let_go(&self) {
+        if std::thread::current().id() == self.window && std::thread::panicking() {
+            let mut g = self.gate.lock().unwrap_or_else(|e| e.into_inner());
+            (g.pass, g.frozen, g.stuck, g.unflushed) = (None, false, false, false);
+            self.moved.notify_all();
+        }
+    }
+
     fn pass(&self) -> io::Result<()> {
+        self.let_go();
         let mut g = self.gate.lock().unwrap();
         if std::thread::current().id() != self.window {
+            let start = std::time::Instant::now();
             while g.pass == Some(0) {
                 g.waiting = true;
-                self.moved.notify_all();
-                let (gate, waited) = self.moved.wait_timeout(g, PATIENCE).unwrap();
-                g = gate;
-                if waited.timed_out() && g.pass == Some(0) {
-                    eprintln!("the gate stayed shut for {PATIENCE:?}: the change fails");
+                let left = PATIENCE.saturating_sub(start.elapsed());
+                if left.is_zero() {
+                    eprintln!("the gate stayed shut for {PATIENCE:?}: the change fails, and the gate opens");
+                    (g.pass, g.waiting) = (None, false);
+                    self.moved.notify_all();
                     return Err(io::Error::new(io::ErrorKind::TimedOut, "the gate of the test stayed shut"));
                 }
+                // Wakes nobody: several changes that wait here would wake each other for ever.
+                g = self.moved.wait_timeout(g, left).unwrap().0;
             }
             g.waiting = false;
             if let Some(n) = &mut g.pass {
@@ -91,6 +109,11 @@ impl Gated {
             if g.full || std::mem::take(&mut g.fail_once) {
                 return Err(io::Error::new(io::ErrorKind::StorageFull, "disk full"));
             }
+        }
+        match &mut g.kill_after {
+            Some(0) => g.killed = true,
+            Some(n) => *n -= 1,
+            None => {}
         }
         if g.killed { Err(io::Error::other("the program was killed")) } else { Ok(()) }
     }
@@ -120,6 +143,7 @@ impl Drop for Gated {
 
 impl FileSystem for Gated {
     fn read(&self, path: &Path) -> io::Result<Vec<u8>> {
+        self.let_go();
         // Poisoned by one of the tests.
         let mut g = self.gate.lock().unwrap_or_else(|e| e.into_inner());
         if g.stuck && std::thread::current().id() != self.window {
@@ -173,6 +197,19 @@ impl FileSystem for Gated {
     fn list(&self, dir: &Path) -> io::Result<Vec<Entry>> {
         if self.gate.lock().unwrap().unlisted.as_deref() == Some(dir) {
             return Err(io::Error::new(io::ErrorKind::TimedOut, "the share does not answer"));
+        }
+        let pages = manifest().with_file_name("pages");
+        let meddles = dir == pages && {
+            let mut g = self.gate.lock().unwrap();
+            let meddles = g.meddled > 0;
+            g.meddled = g.meddled.saturating_sub(1);
+            meddles
+        };
+        if meddles {
+            let page = self.fs.list(&pages)?.into_iter().map(|e| e.path).filter(|p| p.extension().is_some_and(|x| x == "json")).max().unwrap();
+            let mut bytes = self.fs.read(&page)?;
+            bytes.insert(bytes.len() - 1, b' ');
+            self.fs.write(&page, &bytes)?;
         }
         self.fs.list(dir)
     }
@@ -729,4 +766,158 @@ fn edits_the_journal_does_not_have_are_folded_before_the_next_start() {
     gated.set(|g| g.full = false);
     s.mark_unsaved();
     assert!(s.needs_copy(), "restored with unsaved changes");
+}
+
+/// How many symbols, wires, devices and parts a project has.
+fn counted(p: &Project) -> [usize; 4] {
+    [p.pages.iter().map(|pg| pg.symbols.len()).sum(), p.pages.iter().map(|pg| pg.wires.len()).sum(), p.devices.len(), p.parts.len()]
+}
+
+/// A step over the pages 0 and 1, or 0, 1 and 2: a symbol moves from one page to the other.
+fn step_over(s: &mut Session, pages: usize, origin: Origin) {
+    let mut next = s.prj.project.clone();
+    let from = next.pages.iter().position(|pg| !pg.symbols.is_empty()).unwrap();
+    let to = (from + 1) % next.pages.len();
+    let symbol = next.pages[from].symbols.remove(0);
+    next.pages[to].symbols.push(symbol);
+    if pages == 3 {
+        let third = (from + 2) % next.pages.len();
+        next.pages[third].name = "Third".into();
+    }
+    let ops = openecraft_core::engine::diff(&s.prj, &next).into_iter().map(Op::Typed).collect();
+    s.edit_ops(origin, "move_placement", ops).unwrap();
+}
+
+/// Another program releases page `index` in the files.
+fn release(fs: &Fs, index: usize) -> Project {
+    let mut theirs = ProjectFolderStore::open_in(fs, &manifest()).unwrap().peek().unwrap().project;
+    theirs.pages[index].locked = true;
+    let name = format!("pages/{}.json", theirs.pages[index].id);
+    fs.write(&manifest().with_file_name(&name), &openecraft_core::storage::split(&theirs).unwrap()[&name]).unwrap();
+    theirs
+}
+
+/// The program ends at every change between the fold that meets the release and the last write: the files never hold a
+/// part of the step, whoever made it, and the step of a person waits.
+#[test]
+fn a_step_over_several_pages_is_in_the_files_whole_or_not_at_all() {
+    for (pages, origin) in [(2, Origin::Editor), (3, Origin::Editor), (2, Origin::Mcp), (3, Origin::Mcp)] {
+        for changes in 0.. {
+            let (gated, mut s) = gated();
+            let files: Fs = gated.fs.clone();
+            rarely(&mut s);
+            let before = s.prj.project.clone();
+            let from = before.pages.iter().position(|pg| !pg.symbols.is_empty()).unwrap();
+            let to = (from + 1) % before.pages.len();
+            step_over(&mut s, pages, origin);
+            rename_page(&mut s, (from + 3) % before.pages.len(), "Free");
+            s.journal.as_mut().unwrap().flush().unwrap();
+            let theirs = release(&files, to);
+            gated.set(|g| g.kill_after = Some(changes));
+            s.fold_now();
+            s.settle_foreign();
+            let killed = gated.gate.lock().unwrap().killed;
+            let what = format!("{pages} pages, {origin:?}, killed after {changes}");
+            if killed {
+                std::mem::forget(s);
+            } else {
+                assert_eq!(s.replay_conflicts().len(), usize::from(origin == Origin::Editor), "{what}");
+                drop(s);
+            }
+            gated.set(|g| (g.killed, g.kill_after) = (false, None));
+            for again in [false, true] {
+                if again {
+                    let mut s = open(files.clone());
+                    s.fold_now();
+                    s.settle_foreign();
+                    assert_eq!(s.replay_conflicts().len(), usize::from(origin == Origin::Editor), "{what}: it waits after the next open");
+                }
+                let now = read(&files);
+                assert_eq!(counted(&now), counted(&before), "{what}, opened again: {again}");
+                assert!(now.pages[to] == theirs.pages[to] && now.pages[from].symbols.len() == before.pages[from].symbols.len(), "{what}, opened again: {again}");
+                assert_ne!(now.pages[(from + 2) % before.pages.len()].name, "Third", "{what}, opened again: {again}");
+            }
+            assert_eq!(read(&files).pages[(from + 3) % before.pages.len()].name, "Free", "{what}: the other step goes in");
+            if !killed {
+                assert!(changes > 5, "the folds made changes");
+                break;
+            }
+        }
+    }
+}
+
+/// The same with a release of another page: the step goes in, all of it.
+#[test]
+fn a_step_beside_a_released_page_is_in_the_files_whole_after_a_kill_at_any_change() {
+    for changes in 0.. {
+        let (gated, mut s) = gated();
+        let files: Fs = gated.fs.clone();
+        rarely(&mut s);
+        let before = s.prj.project.clone();
+        let from = before.pages.iter().position(|pg| !pg.symbols.is_empty()).unwrap();
+        step_over(&mut s, 3, Origin::Editor);
+        let done = s.prj.project.clone();
+        s.journal.as_mut().unwrap().flush().unwrap();
+        release(&files, (from + 3) % before.pages.len());
+        gated.set(|g| g.kill_after = Some(changes));
+        s.fold_now();
+        s.settle_foreign();
+        let killed = gated.gate.lock().unwrap().killed;
+        if killed { std::mem::forget(s) } else { drop(s) }
+        gated.set(|g| (g.killed, g.kill_after) = (false, None));
+        let now = read(&files);
+        let is = |p: &Project| (0..3).all(|i| now.pages[(from + i) % before.pages.len()].symbols.len() == p.pages[(from + i) % before.pages.len()].symbols.len() && now.pages[(from + i) % before.pages.len()].name == p.pages[(from + i) % before.pages.len()].name);
+        assert!(is(&before) || is(&done), "killed after {changes}: a part of the step");
+        assert_eq!(counted(&now), counted(&before), "killed after {changes}");
+        let mut s = open(files.clone());
+        s.fold_now();
+        drop(s);
+        let now = read(&files);
+        assert!((0..3).all(|i| now.pages[(from + i) % before.pages.len()].symbols == done.pages[(from + i) % before.pages.len()].symbols), "killed after {changes}: the step is there after the next open");
+        if !killed {
+            break;
+        }
+    }
+}
+
+#[test]
+fn a_program_that_goes_on_writing_neither_loses_the_steps_nor_holds_up_the_close() {
+    let (gated, mut s) = gated();
+    let files: Fs = gated.fs.clone();
+    let clock = Arc::new(std::sync::atomic::AtomicU64::new(1_796_306_709_120));
+    let read_clock = clock.clone();
+    s.set_clock(move || read_clock.load(std::sync::atomic::Ordering::Relaxed));
+    rarely(&mut s);
+    rename_page(&mut s, 0, "Ours");
+    gated.set(|g| g.meddled = usize::MAX);
+    let mut waits = Vec::new();
+    for _ in 0..3 {
+        s.fold_now();
+        assert!(s.dirty(), "not told as saved");
+        let (at, _) = s.fold_retry.expect("it is tried again");
+        waits.push(at - clock.load(std::sync::atomic::Ordering::Relaxed));
+    }
+    assert!(waits[0] < waits[1] && waits[1] < waits[2], "{waits:?}");
+    assert!(s.take_save_error().is_some_and(|e| e.contains("keeps changing")));
+    assert_eq!((s.prj.pages[0].name.as_str(), read(&files).pages[0].name == "Ours"), ("Ours", false));
+    let start = std::time::Instant::now();
+    drop(s);
+    assert!(start.elapsed() < PATIENCE, "the close ends");
+    gated.set(|g| g.meddled = 0);
+    let mut s = open(files.clone());
+    assert_eq!(s.prj.pages[0].name, "Ours", "the journal has it");
+    s.fold_now();
+    assert_eq!(read(&files).pages[0].name, "Ours");
+}
+
+#[test]
+fn a_program_that_stops_soon_holds_up_nothing() {
+    let (gated, mut s) = gated();
+    let files: Fs = gated.fs.clone();
+    rarely(&mut s);
+    rename_page(&mut s, 0, "Ours");
+    gated.set(|g| g.meddled = 2);
+    s.fold_now();
+    assert!(!s.dirty() && s.fold_retry.is_none());
+    assert_eq!(read(&files).pages[0].name, "Ours");
 }

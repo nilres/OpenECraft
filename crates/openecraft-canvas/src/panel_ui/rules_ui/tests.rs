@@ -259,5 +259,5 @@ fn a_rule_can_be_given_a_door_crossing_from_the_menu() {
     prj.layout.enclosures[0].door_crossings.push(openecraft_core::routing3d::DoorCrossing { id, name: "C1".into(), y: 100.0, width: 50.0, ..Default::default() });
     let name = format!("door crossing C1 ({})", prj.layout.enclosures[0].name);
     assert!(objects(&prj, 0).contains(&(id, name.clone())));
-    assert_eq!(step_text(&prj, Take::Avoid, id), format!("not through: {name}"));
+    assert_eq!(step_text(&prj, &routing3d::RouteStep::Object { take: Take::Avoid, object: id }), Some(format!("not through: {name}")));
 }

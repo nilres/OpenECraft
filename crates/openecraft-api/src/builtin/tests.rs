@@ -194,7 +194,7 @@ fn statistics_counts_the_demo_project() {
     let mut prj = demo_project();
     let out = p.run(p.command("project_statistics").unwrap(), &mut prj, &Map::new()).unwrap();
     assert_eq!(out["pages"], prj.pages.len());
-    assert_eq!(out["errors"], 0);
+    assert_eq!(out["errors"], crate::builtin::testing::known_gaps(&prj).0);
     let table = (p.report("project_statistics").unwrap().run)(&prj, &openecraft_analysis::checked_analysis(&prj)).unwrap();
     assert_eq!(table.rows.len(), 8);
     let tags = (p.exporter("device_tags").unwrap().run)(&prj, &Analysis::build(&prj), &Args(&Map::new())).unwrap().text().unwrap();
@@ -833,7 +833,7 @@ fn the_statistics_run_through_a_context_and_change_nothing() {
     let out = out.unwrap();
     let keys: Vec<&str> = out.as_object().unwrap().keys().map(String::as_str).collect();
     assert_eq!(keys.len(), 8, "{keys:?}");
-    assert_eq!((out["pages"].as_u64(), out["errors"].as_u64()), (Some(prj.pages.len() as u64), Some(0)));
+    assert_eq!((out["pages"].as_u64(), out["errors"].as_u64()), (Some(prj.pages.len() as u64), Some(crate::builtin::testing::known_gaps(&prj).0 as u64)));
 }
 
 #[test]

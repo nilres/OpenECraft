@@ -16,6 +16,7 @@ mod sync;
 mod trees;
 
 use super::compare_ui::{kind_color, record_kind, record_title, same_object};
+use openecraft_ui::row_menu::{self, Offered};
 use crate::session::Session;
 use egui::RichText;
 use openecraft_api::Plugins;
@@ -75,6 +76,8 @@ pub struct GitUi {
     result: Option<Result<Done, String>>,
     /// The manifests and indexes of the other open projects (given by the editor), which nothing holds while git changes files.
     pub beside: Vec<PathBuf>,
+    /// What the user asked for waits in the editor until the files have the last edits (given by the editor, [`GitOut::wish`]).
+    pub waits: bool,
     /// The manifest or index the rest is about.
     of: Option<PathBuf>,
     state: Option<State>,
@@ -144,6 +147,20 @@ enum Line {
     File(String, FileChange),
 }
 
+/// What a [`Line`] is about: its text, and of an object the IDs and the name.
+type LineId<'a> = (&'a str, Option<(Option<u64>, Option<u64>, Option<u64>, &'a str)>);
+
+impl Line {
+    /// What the line is about, for the menu of its row.
+    fn id(&self) -> LineId<'_> {
+        match self {
+            Line::Heading(text) => (text, None),
+            Line::Object(records) => (records[0].object, Some((records[0].id, records[0].old_id, records[0].page, &records[0].name))),
+            Line::File(path, _) => (path, None),
+        }
+    }
+}
+
 /// The project of the last commit, for the Compare pane.
 pub struct Comparison {
     pub name: String,
@@ -160,6 +177,28 @@ pub struct GitOut {
     pub compare: Option<Comparison>,
     pub note: Option<String>,
     pub error: Option<String>,
+    /// To be done once the files of the project have the last edits: [`GitUi::go_on`].
+    pub wish: Option<Wish>,
+}
+
+/// What the user asked for in the pane, for the project of that manifest or index.
+pub struct Wish(What, PathBuf);
+
+enum What {
+    Commit(commit::Act),
+    Sync(sync::Act),
+    Branch(branches::Act),
+}
+
+impl What {
+    /// Git reads or changes files that are to have the last edits. An answer to a question: of whatever it was asked for.
+    fn needs_files(&self) -> bool {
+        match self {
+            What::Commit(act) => !matches!(act, commit::Act::Cancel),
+            What::Sync(act) => matches!(act, sync::Act::Pull | sync::Act::Merge | sync::Act::TakeBack | sync::Act::Finish | sync::Act::Allow),
+            What::Branch(act) => matches!(act, branches::Act::Switch(_) | branches::Act::Allow),
+        }
+    }
 }
 
 /// The folder and the name in it of a manifest or index.
@@ -337,11 +376,13 @@ impl GitUi {
             self.at = None;
         }
         (self.pass, self.focused) = (pass, focused);
-        // The edits of the last seconds are in the files too. Another program that hosts the folder is asked in the job.
+        // The edits of the last seconds are in the files too, which are read after that. Another program that hosts the folder
+        // is asked in the job.
         let ask_host = self.at.is_none() && session.follows_host();
         if self.at.is_none() {
-            session.fold_committed();
+            session.fold_soon();
         }
+        let folds = self.at.is_none() && session.is_folding();
         let time = ui.input(|i| i.time);
         // The host tells no fold: what it wrote is looked up on the disk.
         if !session.follows_host() || self.at.is_none() || time - self.asked >= HOST_ASKED {
@@ -368,7 +409,7 @@ impl GitUi {
                 self.pictures.listed = false;
             }
         }
-        if self.job.is_none() && self.at != Some(now) {
+        if self.job.is_none() && !folds && self.at != Some(now) {
             self.at = Some(now);
             let (file, program, answers) = (file.to_path_buf(), self.program.clone(), self.answers.clone());
             self.job = Some(self.runner().start(tr("Reading the git repository"), move |_: &openecraft_jobs::Ctx| {
@@ -381,6 +422,37 @@ impl GitUi {
                 read(&file, program.as_ref(), &answers)
             }));
         }
+    }
+
+    /// Does what the user asked for, or leaves it to the editor until the files have the last edits. What a job or a merge
+    /// holds the files for is refused at once.
+    fn wish(&mut self, what: What, session: &mut Session, out: &mut GitOut) {
+        let Some(file) = self.of.clone() else { return };
+        let needs = what.needs_files();
+        if needs {
+            session.commit(true);
+        }
+        let wish = Wish(what, file);
+        if needs && !session.is_settled() && !session.files_held() {
+            self.waits = true;
+            out.wish = Some(wish);
+        } else {
+            self.go_on(wish, session);
+        }
+    }
+
+    /// Does what waited for the files. False, with nothing done, where the pane is of another project by now.
+    pub fn go_on(&mut self, Wish(what, file): Wish, session: &mut Session) -> bool {
+        self.waits = false;
+        if self.of.as_ref() != Some(&file) {
+            return false;
+        }
+        match what {
+            What::Commit(act) => self.act(act, session),
+            What::Sync(act) => self.sync_act(act, session),
+            What::Branch(act) => self.branch_act(act, session),
+        }
+        true
     }
 
     fn runner(&self) -> Runner {
@@ -462,7 +534,7 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
     st.follow_set_up();
     st.follow(session, &file, ui);
     st.follow_commit(session, ui);
-    st.follow_sync(session, plugins, ui);
+    st.follow_sync(session, plugins, ui, &mut out);
     st.follow_branch(ui);
     st.follow_tree(ui);
     st.follow_pull(ui);
@@ -486,7 +558,7 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
                 st.pictures.hide();
             }
         }
-        if st.job.is_some() || st.comparing.is_some() || st.setting_up.is_some() || st.commit.busy() || st.sync.busy() || st.branches.busy() || st.trees.busy() || st.pull.busy() {
+        if st.waits || st.at.is_none() || st.job.is_some() || st.comparing.is_some() || st.setting_up.is_some() || st.commit.busy() || st.sync.busy() || st.branches.busy() || st.trees.busy() || st.pull.busy() {
             ui.spinner();
         }
     });
@@ -497,7 +569,7 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
     set_up_part(st, &file, ui);
     let (mut allowed, mut act, mut sync_act, mut branch_act, mut tree_act, mut pull_act, runner) = (None, None, None, None, None, None, st.runner());
     let (mut commit_shown, written) = (None, st.written.0);
-    let idle = !st.commit.busy() && st.setting_up.is_none();
+    let idle = !st.commit.busy() && st.setting_up.is_none() && !st.waits;
     match &st.state {
         None => {}
         Some(State::NoGit) => {
@@ -524,7 +596,8 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
             sync_act = sync::part(found, &mut st.sync, session.files_held(), idle && !st.branches.busy() && !st.trees.busy(), ui);
             pull_act = pull_request::part(found, &mut st.pull, st.sync.chosen(), st.at.is_some() && st.job.is_none(), idle && !st.sync.busy() && !st.branches.busy() && !st.trees.busy(), ui);
             ui.separator();
-            act = commit::part(found, &mut st.commit, st.at.is_some() && st.job.is_none(), ui);
+            let read = st.at.is_some() && st.job.is_none();
+            act = ui.add_enabled_ui(!st.waits, |ui| commit::part(found, &mut st.commit, read, ui)).inner;
             ui.separator();
             list(found, &mut st.commit, session, ui, &mut out, &mut compare);
         }
@@ -542,15 +615,15 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
         st.compare(object);
     }
     if let Some(act) = act {
-        st.act(act, session);
+        st.wish(What::Commit(act), session, &mut out);
         ui.ctx().request_repaint();
     }
     if let Some(act) = sync_act {
-        st.sync_act(act, session);
+        st.wish(What::Sync(act), session, &mut out);
         ui.ctx().request_repaint();
     }
     if let Some(act) = branch_act {
-        st.branch_act(act, session);
+        st.wish(What::Branch(act), session, &mut out);
         ui.ctx().request_repaint();
     }
     if let Some(act) = tree_act {
@@ -558,7 +631,7 @@ pub fn git_pane(session: &mut Session, plugins: &Plugins, st: &mut GitUi, ui: &m
         ui.ctx().request_repaint();
     }
     if let Some(act) = pull_act {
-        st.pull_act(act, session);
+        st.pull_act(act, session, &mut out);
         ui.ctx().request_repaint();
     }
     out
@@ -691,6 +764,7 @@ fn list(found: &Found, commit: &mut commit::CommitUi, session: &Session, ui: &mu
     let height = ui.spacing().interact_size.y;
     egui::ScrollArea::both().auto_shrink([false, false]).show_rows(ui, height, found.lines.len(), |ui, rows| {
         for line in &found.lines[rows] {
+            let menu = row_menu::begin(ui, line.id());
             ui.horizontal(|ui| match line {
                 Line::Heading(text) => _ = ui.label(RichText::new(text).strong()),
                 Line::Object(records) => object_line(records, session, ui, out, compare),
@@ -709,6 +783,7 @@ fn list(found: &Found, commit: &mut commit::CommitUi, session: &Session, ui: &mu
                     }
                 }
             });
+            menu.end(ui);
         }
     });
 }
@@ -719,14 +794,14 @@ fn object_line(records: &[ObjectChange], session: &Session, ui: &mut egui::Ui, o
     ui.label(RichText::new(tr(c.object)).weak());
     if !has_place(c) {
         ui.label(&c.name);
-    } else if ui.link(&c.name).clicked() {
+    } else if ui.link(&c.name).offered(tr("Show")).clicked() {
         out.jump = place_of(&session.prj, c);
         if out.jump.is_none() {
             out.note = Some(tr_fmt!("{} is on no page", c.name));
         }
     }
     let properties: Vec<&str> = records.iter().filter(|c| !c.property.is_empty()).map(|c| openecraft_i18n::translation(&c.property, openecraft_i18n::lang()).unwrap_or(&c.property)).collect();
-    if !properties.is_empty() && ui.link(RichText::new(properties.join(", ")).small()).on_hover_text(tr("Show the old and the new values in the Compare pane")).clicked() {
+    if !properties.is_empty() && ui.link(RichText::new(properties.join(", ")).small()).on_hover_text(tr("Show the old and the new values in the Compare pane")).offered(tr("Compare")).clicked() {
         *compare = Some(Some((c.object, c.id, c.name.clone())));
     }
 }

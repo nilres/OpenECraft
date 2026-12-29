@@ -1082,13 +1082,14 @@ fn a_step_that_brings_a_number_that_is_not_finite_is_refused_and_named() {
     let e = prj.layout.enclosures.iter().find(|e| !e.items.is_empty()).unwrap();
     let (cabinet, item) = (e.name.clone(), e.items[0].id);
     let (before, steps) = (prj.clone(), h.undo_steps());
-    let svg = r#"<svg viewBox="0 0 10 10"><path d="M 0 0 L 1e39 5 L 5 5" stroke="black"/></svg>"#;
+    // The drawing has finite numbers; those of the symbol, stretched to its width, are not.
+    let svg = r#"<svg viewBox="0 0 10 10"><path d="M 0 0 L 0.01 0.005 L 0.005 0.005" stroke="black"/></svg>"#;
     let cases = [
         ("set_panel_item", json!({ "enclosure": cabinet, "id": item, "anchor_x": "start:inf" }), "layout.enclosures"),
         ("set_panel_item", json!({ "enclosure": cabinet, "id": item, "anchor_x": "start:1e39" }), "layout.enclosures"),
         ("place_accessory", json!({ "enclosure": cabinet, "part": "GEN.GLAND-M25", "face": "bottom", "anchor_x": "center:inf", "y": 60 }), "layout.enclosures"),
         ("set_room_outline", json!({ "room": "+ROOM1", "corners": "-3e38,0; 3e38,0; 3e38,6000; -3e38,6000" }), "layout."),
-        ("create_symbol_from_image", json!({ "name": "Far", "file": "far.svg", "data": svg, "width": 20 }), "symbols"),
+        ("create_symbol_from_image", json!({ "name": "Far", "file": "far.svg", "data": svg, "width": 3e38 }), "symbols"),
         ("stretch_cable", json!({}), "cables[0].length"),
         ("stretch_page", json!({}), "on page"),
     ];
@@ -1215,6 +1216,70 @@ fn commands_work_in_a_project_with_a_value_that_is_not_a_number() {
         assert_eq!(h.redo(&mut prj), None);
         assert!(text(&prj) == after, "{command} {args}: redo");
     }
+}
+
+/// Found in the review of #2154: with a NaN in the project already, the ops of a refused step did not fit when they were
+/// taken back, and the change stayed without an undo step.
+#[test]
+fn a_refused_step_beside_a_value_that_is_not_a_number_is_taken_back_whole() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.normalize();
+    prj.sync_device_ids();
+    let odd = prj.layout.enclosures.iter().position(|e| !e.items.is_empty()).unwrap();
+    prj.layout.enclosures[odd].items[0].x = f32::NAN;
+    let name = prj.layout.enclosures[odd].name.clone();
+    let whole = |prj: &Project| format!("{:?}", (&prj.layout, &prj.devices, &prj.pages, &prj.review, &prj.names().iter().collect::<Vec<_>>()));
+    for args in [json!({ "enclosure": name, "device_tag": "-A77", "owner_device": "-K1" }), json!({ "enclosure": name, "device_tag": "-A77" }), json!({ "enclosure": name, "description": "Door" })] {
+        let (mut now, mut h) = (prj.clone(), History::new(&prj));
+        let done = p.run_txn(p.command("set_enclosure").unwrap(), &mut h, &mut now, EngineOrigin::Cli, true, args.as_object().unwrap());
+        assert!(whole(&now) == whole(h.committed()), "{args}: {done:?}");
+        if done.is_ok() {
+            assert_eq!(h.undo_steps(), 1, "{args}");
+            assert_eq!(h.undo(&mut now), None);
+        } else {
+            assert_eq!(h.undo_steps(), 0, "{args}: {done:?}");
+        }
+        assert!(whole(&now) == whole(&prj), "{args}: {done:?}");
+    }
+}
+
+/// What holds a number that is not finite already is corrected or deleted in one step, wherever it stands, and undo gives it
+/// back; an edit beside it is a step too. A revision names what to correct, not its copy.
+#[test]
+fn a_value_that_is_not_a_number_is_corrected_wherever_it_stands() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.normalize();
+    prj.sync_device_ids();
+    let number = prj.parts[0].number.clone();
+    type Set = fn(&mut Project, f32);
+    let places: [(&str, Set, &str, Value); 4] = [
+        ("voltage", |p, v| p.electrical.supply.voltage = v, "electrical_settings", json!({ "voltage": 400.0 })),
+        ("weight", |p, v| p.parts[0].weight = v, "save_project_part", json!({ "part": { "number": number, "weight": 0.5 } })),
+        ("price", |p, v| p.parts[0].price = v, "save_project_part", json!({ "part": { "number": number, "price": 2.5 } })),
+        ("length", |p, v| p.cables[0].length = v, "set_cable", json!({ "cable": prj.cables[0].tag, "length": 5.0 })),
+    ];
+    for (what, set, command, args) in places {
+        for odd in [f32::NAN, f32::INFINITY] {
+            let mut prj = prj.clone();
+            set(&mut prj, odd);
+            for (command, args) in [("add_strip", json!({ "strip": "-X77" })), (command, args.clone())] {
+                let (mut now, mut h) = (prj.clone(), History::new(&prj));
+                p.run_txn(p.command(command).unwrap(), &mut h, &mut now, EngineOrigin::Cli, true, args.as_object().unwrap()).unwrap_or_else(|e| panic!("{what} {odd} {command}: {e}"));
+                assert_eq!(h.undo_steps(), 1, "{what} {odd} {command}");
+                assert_eq!(now.checked_json().is_ok(), command != "add_strip" || what == "price", "{what} {odd} {command}");
+                assert_eq!(h.undo(&mut now), None);
+                assert!(format!("{:?}{:?}{:?}", now.electrical, now.parts, now.cables) == format!("{:?}{:?}{:?}", prj.electrical, prj.parts, prj.cables), "{what} {odd} {command}");
+            }
+        }
+    }
+    let at = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == "-Q1")).unwrap();
+    prj.pages[at].symbols.iter_mut().find(|s| s.tag == "-Q1").unwrap().pos.x = f32::INFINITY;
+    let name = prj.pages[at].full_name();
+    let mut h = History::new(&prj);
+    let e = p.run_txn(p.command("checkpoint").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, true, json!({ "name": "R" }).as_object().unwrap()).unwrap_err();
+    assert!(e.contains(&name) && e.contains("-Q1") && !e.contains("revisions["), "{e}");
 }
 
 /// A plugin with a ribbon button for its command, or for `command` when it has none of that name.

@@ -38,6 +38,10 @@ pub struct Point {
     pub group: crate::model::plc_hw::PointGroup,
     /// Index of the subdevice of the card the point belongs to (E-10-157); 0: the card itself.
     pub subdevice: u8,
+    /// A point of a safety controller (E-10-020): signal type `F-DI` / `F-DO` or `plc.fail_safe`.
+    pub fail_safe: bool,
+    /// The active point of a safety channel pair (`plc.active_channel`).
+    pub active: bool,
 }
 
 impl Point {
@@ -118,6 +122,40 @@ pub fn channel_data(prj: &Project, s: &SymbolInst, terminal: &str, template: Opt
         Some(t) => data.or(ChannelData::of_template(t)),
         None => data,
     }
+}
+
+/// A signal type of a safety controller (`F-DI`, `F-DO`, E-10-020).
+pub fn safety_signal(signal_type: &str) -> bool {
+    signal_type.split('/').any(|t| t.trim().to_ascii_uppercase().starts_with("F-"))
+}
+
+/// Gives the supply points without a channel designation of their own the channel they feed (E-10-076, E-10-155):
+/// that of the nearest I/O point of their card above them on their page (the help gives no distances).
+fn supply_channels(prj: &Project, v: &mut [Point], supplies: &[usize]) {
+    let at = |p: &Point| prj.pages[p.page].symbols[p.sym].pos;
+    for &i in supplies {
+        let (s, pos) = (&v[i], at(&v[i]));
+        let fed = v.iter()
+            .filter(|p| p.page == s.page && p.card == s.card && p.group == crate::model::plc_hw::PointGroup::Io && !p.channel.is_empty())
+            .map(|p| (at(p), p))
+            .filter(|(q, _)| q.y < pos.y - 1e-3)
+            .min_by(|a, b| a.0.dist(pos).total_cmp(&b.0.dist(pos)))
+            .map(|(_, p)| p.channel.clone());
+        if let Some(channel) = fed {
+            v[i].channel = channel;
+        }
+    }
+}
+
+/// The safety channel pairs (E-10-020): the fail-safe single points of a card that share a channel designation,
+/// by card and designation. One of a pair is to be the active one.
+pub fn safety_pairs(points: &[Point]) -> BTreeMap<(String, String), Vec<&Point>> {
+    let mut by: BTreeMap<(String, String), Vec<&Point>> = BTreeMap::new();
+    for p in points.iter().filter(|p| p.fail_safe && p.channel_index.is_none() && p.direction.is_some() && !p.channel.trim().is_empty()) {
+        by.entry((p.card.clone(), p.channel.trim().to_string())).or_default().push(p);
+    }
+    by.retain(|_, v| v.len() > 1);
+    by
 }
 
 /// The point the card `card` keeps with the designation `designation` (F10.2).
@@ -229,6 +267,7 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
     // thousands of pins on large projects).
     let mut by_net: HashMap<usize, Vec<(String, PinAt)>> = HashMap::new();
     let mut templates = Templates::default();
+    let mut untyped_supplies = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         if !prj.analysed(pg) {
             continue;
@@ -280,6 +319,11 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
             // The exports write the type of an analog point: the one chosen for it, as for a channel of a module.
             let chosen = Some(&data.data_type).filter(|t| !t.is_empty() && !t.eq_ignore_ascii_case("BOOL"));
             let analog_type = analog_type.map(|t| chosen.cloned().unwrap_or(t));
+            let flag = |key: &str| s.own(prj, key).is_some_and(|v| v.trim() == "true");
+            let fail_safe = safety_signal(&data.signal_type) || flag("plc.fail_safe");
+            if group == crate::model::plc_hw::PointGroup::PowerSupply && data.channel.is_empty() {
+                untyped_supplies.push(v.len());
+            }
             v.push(Point {
                 page: pi,
                 sym: si,
@@ -301,9 +345,12 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
                 direction: (!group.is_supply()).then_some(input),
                 group,
                 subdevice: point_subdevice(prj, s),
+                fail_safe,
+                active: flag("plc.active_channel"),
             });
         }
     }
+    supply_channels(prj, &mut v, &untyped_supplies);
     v.sort_by(|a, b| natural_cmp(&a.card, &b.card).then_with(|| address_key(&a.address).cmp(&address_key(&b.address))));
     v
 }
@@ -934,11 +981,19 @@ pub fn duplicate_addresses(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Poin
 }
 
 /// Symbolic addresses used by more than one point of an address space (E-10-036), compared
-/// without case as PLC tools do.
+/// without case as PLC tools do. The points of a safety channel pair share theirs: a pair counts once,
+/// so two pairs on one symbolic address are listed.
 pub fn duplicate_symbols(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Point>)> {
+    let all = points(prj, nl);
+    let paired: HashMap<u64, (String, String)> = safety_pairs(&all).into_iter().flat_map(|(key, v)| v.into_iter().map(move |p| (p.id, key.clone()))).collect();
     let mut by: BTreeMap<(String, String), Vec<Point>> = BTreeMap::new();
-    for p in points(prj, nl).into_iter().filter(|p| !p.symbolic.trim().is_empty()) {
-        by.entry((crate::plc_hw::card_domain(prj, &p.card), p.symbolic.trim().to_lowercase())).or_default().push(p);
+    let mut seen = HashSet::new();
+    for p in all.iter().filter(|p| !p.symbolic.trim().is_empty()) {
+        let symbol = p.symbolic.trim().to_lowercase();
+        if paired.get(&p.id).is_some_and(|pair| !seen.insert((symbol.clone(), pair.clone()))) {
+            continue;
+        }
+        by.entry((crate::plc_hw::card_domain(prj, &p.card), symbol)).or_default().push(p.clone());
     }
     by.into_values().filter(|v| v.len() > 1).map(|v| (v[0].symbolic.trim().to_string(), v)).collect()
 }

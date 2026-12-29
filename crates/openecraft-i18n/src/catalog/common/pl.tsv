@@ -324,6 +324,7 @@ Identifying letter	Litera kodu
 Illuminance of the ceiling	Natężenie oświetlenia sufitu
 Illuminance of the walls	Natężenie oświetlenia ścian
 Image	Obraz
+Images (PNG, JPEG)	Obrazy (PNG, JPEG)
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje konfigurację sprzętową PLC z AutomationML (np. wyeksportowaną z TIA Portal): stacje, moduły, adresy, podsieci, połączenia portów i komentarze zmiennych
 Inch	Cal
@@ -550,6 +551,7 @@ Not placed	Nie umieszczono
 Not rated	Nieoceniane
 Not signed	Niepodpisany
 Not tested	Nie badano
+Not verified	Niezweryfikowane
 Note	Uwaga
 Notes	Notatki
 Number	Numer
@@ -564,6 +566,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
 Only web and e-mail addresses (http, https, mailto) are links	Tylko adresy internetowe i e-mail (http, https, mailto) są linkami
+Open	Otwarte
 Open link	Otwórz łącze
 Open the dialogs again that were open at exit in the reopened project	Otwórz ponownie w ponownie otwartym projekcie okna dialogowe otwarte przy zamykaniu
 OpenECraft	OpenECraft
@@ -1054,6 +1057,7 @@ strip {} mm, {}	odizolować {} mm, {}
 the disk is full	dysk jest pełny
 the file exists already	plik już istnieje
 this is a folder	to jest folder
+unknown	nieznana
 yes	tak
 {} %	{} %
 {} (spare)	{} (rezerwa)

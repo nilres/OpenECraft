@@ -94,6 +94,7 @@ Accuracy	Pontosság
 Accuracy class	Pontossági osztály
 Activate option {} first: it hides content of these pages	Először aktiválja a(z) {} opciót: az elrejti ezeknek az oldalaknak a tartalmát
 Activate option {} in the target project first	Először aktiválja a(z) {} opciót a célprojektben
+Active channel of a safety pair	Biztonsági pár aktív csatornája
 Active representation types	Aktív ábrázolástípusok
 Actuated by	Működteti
 Actuation	Működtetés
@@ -1078,6 +1079,7 @@ Last inspection	Utolsó felülvizsgálat
 Last revision	Utolsó revízió
 Latching	Reteszelő
 Latitude is within ±90° and longitude within ±180°	A szélesség ±90°, a hosszúság ±180° között van
+Layout {}	Elrendezés {}
 Lead time (days)	Szállítási idő (nap)
 Leakage current	Szivárgási áram
 Leakage line	Szivárgóolaj-vezeték
@@ -1452,7 +1454,6 @@ Only revisions that are not released can be submitted	Csak a ki nem adott revíz
 Only symbols of the symbol library can be scaled	Csak a szimbólumtár szimbólumai méretezhetők
 Only {}	Csak {}
 Only {} of {} items were sent: {} cannot be written ({})	Csak {} elem lett elküldve ennyiből: {}; {} nem írható ({})
-Open	Nyitott
 Open area	Nyílt terület
 Open connection point {} ({})	Nyitott csatlakozási pont: {} ({})
 Open connection points of terminals on a jumper	Áthidalt sorkapcsok nyitott csatlakozási pontjai
@@ -1953,6 +1954,8 @@ Safe torque off (STO)	Biztonságos nyomatékkikapcsolás (STO)
 Safety	Biztonság
 Safety and security	Biztonság és vagyonvédelem
 Safety category	Biztonsági kategória
+Safety channel pair {} of card {} has no active point	A(z) {1} kártya {0} biztonsági csatornapárjának nincs aktív pontja
+Safety channel pair {} of card {} has {} active points	A(z) {1} kártya {0} biztonsági csatornapárjának {2} aktív pontja van
 Safety function {} has no subsystems	A(z) {} biztonsági funkciónak nincsenek alrendszerei
 Safety function {} reaches PL {}, PL {} is required	A(z) {} biztonsági funkció PL {} szintet ér el, PL {} szükséges
 Safety function {}: {}	{} biztonsági funkció: {}
@@ -2055,6 +2058,7 @@ Signal name	Jelnév
 Signed by	Aláírta
 Signed on	Aláírás dátuma
 Silencer	Hangtompító
+Simulation {}, step {}: stopped within {}, the circuit and the program of the PLC have too much to compute; the steps after it are not played	{} szimuláció, {}. lépés: megállt itt: {}, az áramkörnek és a PLC-programnak túl sok a számítanivalója; a további lépések nem játszódnak le
 Simulation {}, step {}: the current of {} is {} A, expected less than {} A	{} szimuláció, {}. lépés: a(z) {} árama {} A, a várt érték kisebb, mint {} A
 Simulation {}, step {}: the current of {} is {} A, expected more than {} A	{} szimuláció, {}. lépés: a(z) {} árama {} A, a várt érték nagyobb, mint {} A
 Simulation {}, step {}: the power of {} is {} W, expected less than {} W	{} szimuláció, {}. lépés: a(z) {} teljesítménye {} W, a várt érték kisebb, mint {} W
@@ -2065,6 +2069,7 @@ Simulation {}, step {}: {} cannot be operated by hand	{} szimuláció, {}. lép�
 Simulation {}, step {}: {} does not turn forward	{} szimuláció, {}. lépés: a(z) {} nem forog előre
 Simulation {}, step {}: {} does not turn in reverse	{} szimuláció, {}. lépés: a(z) {} nem forog hátrafelé
 Simulation {}, step {}: {} does not work, expected to work	{} szimuláció, {}. lépés: a(z) {} nem üzemel, pedig üzemelnie kellene
+Simulation {}, step {}: {} goes beyond the {} s a scenario may take; the steps from here on are not played	{} szimuláció, {}. lépés: a(z) {} túllépi azt a {} s-ot, ameddig egy forgatókönyv tarthat; a lépések innentől nem játszódnak le
 Simulation {}, step {}: {} is not a device of the circuit	{} szimuláció, {}. lépés: a(z) {} nem az áramkör készüléke
 Simulation {}, step {}: {} is off, expected on	{} szimuláció, {}. lépés: a(z) {} ki van kapcsolva, a várt állapot: be
 Simulation {}, step {}: {} is on, expected off	{} szimuláció, {}. lépés: a(z) {} be van kapcsolva, a várt állapot: ki
@@ -2265,6 +2270,7 @@ Texts of further placements dropped, as their functions have others: {}	További
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} 3D-makró a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The DXF file contains nothing that can be imported	A DXF-fájl nem tartalmaz importálható elemet
+The DXF file is incomplete: its end is missing	A DXF-fájl hiányos: a vége hiányzik
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	A FreeCAD-dokumentum nem tartalmaz OpenECraft-készülékeket (OEC_Tag tulajdonságú objektumokat)
 The ID {} ({}) is used more than once	A(z) {} ({}) azonosítót többször használják
 The KiCad symbol library has no symbols	A KiCad szimbólumkönyvtár nem tartalmaz szimbólumokat
@@ -2302,6 +2308,7 @@ The demo project: PLC inputs and outputs, panel layout of the enclosure with rai
 The drawing has more than one symbol (block OEC_SYMBOL)	A rajzban egynél több szimbólum van (OEC_SYMBOL blokk)
 The drawing has more than {} MB	A rajz nagyobb, mint {} MB
 The drawing has more than {} objects	A rajzban több mint {} objektum van
+The drawing has more than {} points	A rajz több mint {} pontot tartalmaz
 The drawing of page {} cannot be read: {}	A(z) {} oldal rajza nem olvasható: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} lap rajza nagyobb az oldal rajzterületénél: az illesztés opció lekicsinyíti
 The drawing refers to the block {}, which it does not define	A rajz a(z) {} blokkra hivatkozik, amelyet nem definiál
@@ -2364,6 +2371,7 @@ The missing history of {} library items was added to the master library	{} köny
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A hálózati listában nincsenek csatlakozók (J, P, X, CN, TB referenciák): adja meg azokat az alkatrészeket, amelyek érintkezői a NYÁK csatlakozásai
 The next free id is already in use	A következő szabad azonosító már foglalt
+The number of the simulation step is too large: {}	A szimulációs lépés száma túl nagy: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	A revízióindexhez választott számozási séma már a projekt egyik szabványában sincs meg, és nem érvényes: válasszon másikat, vagy állítsa vissza a fájlját
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	A(z) {} fajta számozási sémája a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} fajta számozási sémája a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
@@ -2427,6 +2435,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	A méretaránynak 0-nál nagyobbnak kell lennie
 The scheme needs a name	A sémához név szükséges
 The separator of join stays its first argument	A join elválasztója az első argumentuma marad
+The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	A szimuláció {} s-nál megállt a(z) {} lépésben: az áramkörnek és a PLC-programnak túl sok a számítanivalója. Várjon rövidebb ideig, vagy adjon a PLC-nek hosszabb ciklust
 The slanted walls of {} rooms: they got corners at right angles	{} helyiség ferde falai: derékszögű sarkokat kaptak
 The subproject needs a name	Az alprojekthez név szükséges
 The symbol has no connection points.	A szimbólumnak nincsenek csatlakozási pontjai.
@@ -2651,6 +2660,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Am
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hol folytatódik {} hivatkozáson végződő vezeték: a másik lap egyik hivatkozása sem mutat vissza
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Melyik hivatkozás folytat egy vezetéket a másik lapon: {} hivatkozáspár a sorrendje szerint lett összekötve
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Ki hagyta jóvá az utolsó revíziót (ellenőrzés); {rev.2.approved_by}: az azt megelőzőt
+Whole drawing	Teljes rajz
 Width (mm)	Szélesség (mm)
 Winding connection	Tekercskapcsolás
 Wire assigned to unknown cable {}	A vezeték ismeretlen kábelhez van rendelve: {}
@@ -2673,6 +2683,7 @@ Wiring machine job list (CSV)	Huzalfeldolgozó automata feladatlistája (CSV)
 Wiring marks	Huzalozási jelölések
 Wiring problem {} – {}: {}	Huzalozási probléma {} – {}: {}
 With the reference drawings themselves (with reference)	Magukkal a referenciarajzokkal (hivatkozással)
+With the step {} the simulated time is longer than the {} s one call or scenario may take	A(z) {} lépéssel a szimulált idő hosszabb, mint az a {} s, ameddig egy hívás vagy forgatókönyv tarthat
 Within a suite, free-standing	Sor belsejében, szabadon álló
 Within a suite, wall mounted	Sor belsejében, falra szerelt
 Within a suite, wall mounted, roof covered	Sor belsejében, falra szerelt, tetővel fedett
@@ -2814,7 +2825,6 @@ yellow	sárga
 {} and {} are not selective	{} és {} nem szelektív
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} és {} egyaránt rendelkezik eredményekkel az ellenőrzési és vizsgálati jegyzőkönyvben; először törölje az egyik eredményeit
 {} and {} join more than one connection	{} és {} több kapcsolatot is összeköt
-{} busbar systems have no short-circuit withstand data	{} gyűjtősínrendszernek nincs zárlatállósági adata
 {} cannot be changed	{} nem módosítható
 {} cannot be removed	{} nem távolítható el
 {} cannot be renamed	{} nem nevezhető át
@@ -2924,7 +2934,6 @@ yellow	sárga
 {} placed properties converted to property keys	{} elhelyezett tulajdonság tulajdonságkulccsá alakítva
 {} planned devices are not in the schematic yet	{} tervezett készülék még nem szerepel a kapcsolási rajzon
 {} poles	{} pólus
-{} protective devices of the mains have no breaking capacity data	A hálózat {} védőkészülékének nincs megszakítóképesség-adata
 {} regions were left out: a region cannot belong to a model option	Kihagyott tartományok: {}; egy tartomány nem tartozhat modellopcióhoz
 {} report references converted to report names	{} kimutatáshivatkozás kimutatásnévvé alakítva
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} könyvtárelem-revíziósort nem sikerült a projektmappa előzményeibe írni, ezért elvetettük őket

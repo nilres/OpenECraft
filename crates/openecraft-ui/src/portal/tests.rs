@@ -297,3 +297,48 @@ fn two_files_of_the_same_content_keep_the_widths_of_their_own_buttons() {
     }
     assert_eq!(passes.last(), Some(&1), "passes per frame: {passes:?}");
 }
+
+#[test]
+fn typed_group_names_are_stored_in_english() {
+    use openecraft_i18n::{with_lang, Lang};
+    use productgroups::{known_groups, known_subgroups};
+    with_lang(Lang::De, || {
+        assert_eq!([group_text("Terminals"), group_text("Feed-through terminal")], ["Klemmen", "Durchgangsklemme"]);
+        assert_eq!(stored_group("Klemmen", known_groups()), "Terminals");
+        assert_eq!(stored_group(" klemmen ", known_groups()), "Terminals");
+        assert_eq!(stored_group("Durchgangsklemme", known_subgroups("Terminals")), "Feed-through terminal");
+        // Any other text stays as typed, also the name of a text that is no group.
+        for free in ["Klemme", "Eigene Gruppe ", "Suche", ""] {
+            assert_eq!(stored_group(free, known_groups()), free);
+        }
+        // Two groups shown as the same text: OpenECraft's own one is stored.
+        assert_eq!(group_text("Protection devices"), group_text("Safety devices"));
+        assert_eq!(stored_group("Schutzeinrichtungen", known_groups()), "Safety devices");
+    });
+    // The name of the part's own group comes first.
+    assert_eq!(known_subgroups("Marking").next(), Some("Device marker"));
+}
+
+#[test]
+fn known_groups_survive_showing_and_storing_in_every_language() {
+    use openecraft_i18n::{with_lang, Lang};
+    use openecraft_parts::PRODUCT_GROUPS;
+    use productgroups::{known_groups, known_subgroups};
+    for lang in Lang::ALL {
+        with_lang(lang, || {
+            for name in known_groups() {
+                let stored = stored_group(&group_text(name), known_groups());
+                assert!(known_groups().any(|n| n == stored), "{lang:?} {name}: {stored}");
+                assert_eq!(group_text(&stored).to_lowercase(), group_text(name).to_lowercase(), "{lang:?} {name}");
+            }
+            for (group, own) in PRODUCT_GROUPS.iter().copied().chain([("", &[][..])]) {
+                for name in own.iter().copied().chain(known_subgroups(group)) {
+                    let stored = stored_group(&group_text(name), known_subgroups(group));
+                    assert_eq!(group_text(&stored).to_lowercase(), group_text(name).to_lowercase(), "{lang:?} {group} {name}");
+                    // A subgroup of the group is never stored as one of another group.
+                    assert!(!own.contains(&name) || own.contains(&stored.as_str()), "{lang:?} {group} {name}: {stored}");
+                }
+            }
+        });
+    }
+}

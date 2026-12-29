@@ -410,21 +410,18 @@ fn a_page_continues_on_following_pages_that_follow_the_rows() {
     assert!(back.report_blocks.iter().any(|b| b.name == "R1" && b.auto));
 }
 
-/// The targets of a graphic link to their device also when the page shows shortened
-/// tags, unless two devices are shown the same (self-review before the pull request).
+/// The devices of a graphic are found by their full tags only: a shortened one may be the
+/// full tag of another device.
 #[test]
-fn shortened_tags_find_the_page_of_their_device() {
+fn the_pages_of_the_devices_are_by_their_full_tags() {
     let mut prj = demo_project();
     let (pi, ids): (usize, Vec<usize>) = prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic).map(|(pi, p)| (pi, p.symbols.iter().enumerate().filter(|(_, s)| !s.tag.is_empty()).map(|(i, _)| i).take(3).collect::<Vec<_>>())).find(|(_, ids)| ids.len() == 3).unwrap();
-    for (&i, tag) in ids.iter().zip(["+A-F91", "+B-F91", "+A-K91"]) {
+    for (&i, tag) in ids.iter().zip(["+A-F91", "-F91", "+A-K91"]) {
         prj.pages[pi].symbols[i].tag = tag.into();
     }
-    let parts = openecraft_core::model::TagParts { product: true, ..openecraft_core::model::TagParts::NONE };
-    let pages = tag_pages(&prj, Some(parts));
-    assert_eq!(pages.get("-K91"), Some(&pi));
-    assert_eq!(pages.get("+A-K91"), Some(&pi));
-    assert_eq!(pages.get("-F91"), None, "two devices shown as -F91");
-    assert_eq!(tag_pages(&prj, None).get("-K91"), None);
+    let pages = tag_pages(&prj);
+    assert_eq!((pages.get("+A-F91"), pages.get("-F91"), pages.get("+A-K91")), (Some(&pi), Some(&pi), Some(&pi)));
+    assert_eq!(pages.get("-K91"), None);
 }
 
 /// A block of a report the analysis does not know (a plugin's report, read without its

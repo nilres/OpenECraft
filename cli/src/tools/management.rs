@@ -6,6 +6,7 @@ use crate::session::{Session, Upgrade};
 use openecraft_core::archive::{self, ArchiveOptions, ARCHIVE_EXT};
 use openecraft_core::project_copy;
 use openecraft_core::projects::{self, Batch, Database, Entry};
+use openecraft_core::rescue::Rescue;
 use openecraft_core::storage::{merge, INDEX_EXT};
 use openecraft_core::store::{layout, is_split_index, ArchiveStore, FolderStore, ProjectFolder, ProjectFolderStore};
 use openecraft_core::{subproject, transfer};
@@ -78,6 +79,17 @@ pub static TOOLS: &[Tool] = &[
         ],
         needs_project: false,
         run: run_script,
+    },
+    Tool {
+        name: "rescue_project",
+        help: tr_const!("Saves a copy of a project that cannot be saved or opened because it holds numbers no file can hold (NaN, infinity, too large): drawn positions get their default, values with a \"not set\" are not set, all others need a value. Without output it lists the numbers; the list stays in the copy with who entered the values. The original is not changed"),
+        params: &[
+            optional("path", Kind::Str, tr_const!("Project file, archive or project folder (.oecproj) that cannot be opened; default: the open project")),
+            optional("output", Kind::Str, tr_const!("New project file, archive or .oecproj for the copy")),
+            optional("values", Kind::Object, tr_const!("The numbers for the fields listed as needing one, e.g. {\"electrical.supply.voltage\": 400}; null: nobody knows it, where may_be_unknown says so")),
+        ],
+        needs_project: false,
+        run: rescue_project,
     },
     Tool {
         name: "copy_project",
@@ -292,14 +304,26 @@ fn batch_project_properties(s: &mut Session, a: &Args) -> Result<Value, String> 
         return Err(tr("Pass files or a folder").into());
     }
     let (query, dry, date) = (a.str("query").unwrap_or_default(), a.flag("dry_run"), today());
+    let by = projects::By { origin: s.origin, author: s.new_writer().author.clone() };
     let mut out = Vec::new();
     for path in files {
         let name = path.display().to_string();
-        if !query.is_empty() && !Entry::load(&name, None).matches(query) {
+        let open = open_folder(s, &path);
+        // The files of the folder open here lag behind its steps.
+        let entry = || if open { s.main().map(|prj| Entry::of(&name, prj, None)).unwrap_or_default() } else { Entry::load(&name, None) };
+        if !query.is_empty() && !entry().matches(query) {
             continue;
         }
-        match b.apply_on_disk(&name, &date, !dry, Some((openecraft_pdf::pdf::document_with, &|p: &openecraft_core::model::Project| s.plugins.reports_of(p)))) {
-            Ok((changes, written)) => out.push(json!({ "file": name, "changes": changes, "written": written.is_some() })),
+        let applied = match open {
+            // The project folder open here: a step of its own history, written as every other one.
+            true => batch_on_open(s, &b, dry),
+            false => b.apply_on_disk(&name, &date, !dry, Some((openecraft_pdf::pdf::document_with, &|p: &openecraft_core::model::Project| s.plugins.reports_of(p))), &by).map(|done| {
+                done.notes.into_iter().for_each(|note| s.warn(note));
+                (done.changes, done.entry.is_some())
+            }),
+        };
+        match applied {
+            Ok((changes, written)) => out.push(json!({ "file": name, "changes": changes, "written": written })),
             Err(e) => {
                 let mut item = json!({ "file": name, "error": e });
                 // A file of an older format is not rewritten: say how to upgrade it here.
@@ -316,6 +340,31 @@ fn batch_project_properties(s: &mut Session, a: &Args) -> Result<Value, String> 
         }
     }
     Ok(json!(out))
+}
+
+/// Whether `path` is the manifest of the project folder open here, also while the session is on a branch of it.
+fn open_folder(s: &Session, path: &Path) -> bool {
+    layout::is_manifest(path) && s.branch_manifest().is_some_and(|own| crate::session::same_file(&own, path))
+}
+
+/// The batch as one step of the open project folder; the folder is written with the end of the tool.
+fn batch_on_open(s: &mut Session, b: &Batch, dry: bool) -> Result<(Vec<projects::Change>, bool), String> {
+    if s.path.as_deref() != s.branch_manifest().as_deref() {
+        return Err(tr("The project folder is open here on a branch: switch back to the project first").into());
+    }
+    if dry {
+        return Ok((b.apply(&mut s.project()?.clone())?, false));
+    }
+    if let Some(why) = s.not_written() {
+        return Err(why);
+    }
+    let changes = s.edit_typed(projects::BATCH_COMMAND, |prj| {
+        let mut next = prj.clone();
+        let changes = b.apply(&mut next)?;
+        Ok((next, changes))
+    })?;
+    let written = !changes.is_empty();
+    Ok((changes, written))
 }
 
 /// A step of `run_script`: the tool or command and its parameters.
@@ -545,6 +594,31 @@ fn with_project(value: &Value, project: &str) -> Value {
         Value::Object(map) => Value::Object(map.iter().map(|(k, v)| (k.clone(), with_project(v, project))).collect()),
         other => other.clone(),
     }
+}
+
+fn rescue_project(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let given = |key: &str| a.str(key).map(str::trim).filter(|v| !v.is_empty()).map(PathBuf::from);
+    let path = given("path").map(|path| if path.is_dir() { projects::dropped_project(&path, |_| false).unwrap_or(path) } else { path });
+    let rescue = match &path {
+        Some(path) => Rescue::of_path(path)?,
+        None => Rescue::of_project(s.project()?)?,
+    };
+    let Some(rescue) = rescue else { return Err(tr("The project holds no number that keeps it from being saved or opened").into()) };
+    let rescue = rescue.by_program(s.program_name());
+    let asked: Vec<&str> = rescue.asked().iter().map(|m| m.path.as_str()).collect();
+    let numbers: Vec<Value> = rescue.missing().iter().map(|m| json!({ "field": m.path, "place": m.place, "needs_value": asked.contains(&m.path.as_str()), "may_be_unknown": m.rule.may_lack() })).collect();
+    let Some(output) = given("output") else { return Ok(json!({ "numbers": numbers })) };
+    s.may_replace_other(&output)?;
+    let mut values = std::collections::BTreeMap::new();
+    for (field, value) in a.value("values").and_then(Value::as_object).into_iter().flatten() {
+        let number = value.as_f64();
+        if number.is_none() && !value.is_null() {
+            return Err(tr_fmt!("The value of {} is no number", field));
+        }
+        values.insert(field.clone(), number);
+    }
+    let replaced = rescue.write(&values, &s.program_name(), &today(), &output)?;
+    Ok(json!({ "output": output.display().to_string(), "replaced": replaced }))
 }
 
 fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {

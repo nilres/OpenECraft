@@ -320,6 +320,7 @@ Identifying letter	Kenletter
 Illuminance of the ceiling	Verlichtingssterkte van het plafond
 Illuminance of the walls	Verlichtingssterkte van de wanden
 Image	Afbeelding
+Images (PNG, JPEG)	Afbeeldingen (PNG, JPEG)
 Import	Importeren
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importeert een PLC-hardwareconfiguratie uit AutomationML (bijv. geëxporteerd uit TIA Portal): stations, modules, adressen, subnetten, poortverbindingen en variabelecommentaren
 Inch	Inch
@@ -546,6 +547,7 @@ Not placed	Niet geplaatst
 Not rated	Niet beoordeeld
 Not signed	Niet ondertekend
 Not tested	Niet getest
+Not verified	Niet aangetoond
 Note	Opmerking
 Notes	Notities
 Number	Nummer
@@ -560,6 +562,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
+Open	Open
 Open link	Koppeling openen
 Open the dialogs again that were open at exit in the reopened project	De dialoogvensters die bij het afsluiten open waren opnieuw openen in het heropende project
 OpenECraft	OpenECraft
@@ -1049,6 +1052,7 @@ strip {} mm, {}	strippen {} mm, {}
 the disk is full	de schijf is vol
 the file exists already	het bestand bestaat al
 this is a folder	dit is een map
+unknown	onbekend
 yes	ja
 {} %	{} %
 {} (spare)	{} (reserve)

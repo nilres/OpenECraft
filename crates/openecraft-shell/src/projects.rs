@@ -20,11 +20,14 @@ pub struct Projects {
     /// The windows in the order they last had the focus, the latest last (`None`: the
     /// main window): their stacking order.
     raised: Vec<Option<u32>>,
+    /// The project the pane of the replay conflicts was opened for: it asks which values win, so it
+    /// keeps its project whichever window is in front.
+    conflicts: Option<u32>,
 }
 
 impl Default for Projects {
     fn default() -> Projects {
-        Projects { open: vec![MAIN], front: MAIN, raised: Vec::new() }
+        Projects { open: vec![MAIN], front: MAIN, raised: Vec::new(), conflicts: None }
     }
 }
 
@@ -59,20 +62,37 @@ impl Projects {
             return;
         }
         self.open.retain(|p| *p != id);
+        self.replaced(id);
         if self.front == id {
             self.front = MAIN;
         }
     }
 
+    /// The user, or what a project brings, opens `pane` for `project`: the pane of the replay
+    /// conflicts keeps it ([`Projects::shown`]).
+    pub fn open_for(&mut self, pane: Pane, project: u32) {
+        if pane == Pane::Tool(ToolPane::ReplayConflicts) {
+            self.conflicts = Some(project);
+        }
+    }
+
+    /// The project `id` is gone, closed or another one in its place: no pane was opened for that one.
+    pub fn replaced(&mut self, id: u32) {
+        self.conflicts = self.conflicts.filter(|p| *p != id);
+    }
+
     /// The project a pane shows. The page and its second pages are the main project's, the page of a project
     /// window that project's; the project server and the vault belong to the main
-    /// project; a pane in a window of a project shows it, any other pane the project in
-    /// front.
+    /// project, the pane of the replay conflicts to the one it was opened for; a pane in a
+    /// window of a project shows it, any other pane the project in front.
     pub fn shown(&self, windows: &PaneWindows, pane: Pane) -> u32 {
         match pane {
             Pane::Project(n) => n,
             Pane::Page | Pane::PageView(_) | Pane::Tool(ToolPane::ProjectServer | ToolPane::Vault) => MAIN,
-            _ => windows.find(pane).and_then(|id| windows.get(id)).and_then(|w| w.project()).unwrap_or(self.front),
+            _ => {
+                let kept = self.conflicts.filter(|_| pane == Pane::Tool(ToolPane::ReplayConflicts));
+                kept.or_else(|| windows.find(pane).and_then(|id| windows.get(id)).and_then(|w| w.project())).unwrap_or(self.front)
+            }
         }
     }
 

@@ -320,6 +320,7 @@ Identifying letter	Kodbokstav
 Illuminance of the ceiling	Belysningsstyrka i taket
 Illuminance of the walls	Belysningsstyrka på väggarna
 Image	Bild
+Images (PNG, JPEG)	Bilder (PNG, JPEG)
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerar en PLC-hårdvarukonfiguration från AutomationML (t.ex. exporterad från TIA Portal): stationer, moduler, adresser, subnät, portanslutningar och variabelkommentarer
 Inch	Tum
@@ -546,6 +547,7 @@ Not placed	Inte placerad
 Not rated	Ej värderad
 Not signed	Inte signerad
 Not tested	Inte provad
+Not verified	Ej verifierat
 Note	Obs!
 Notes	Anteckningar
 Number	Nummer
@@ -560,6 +562,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	På
 Only rows containing this text	Endast rader som innehåller den här texten
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
+Open	Öppen
 Open link	Öppna länk
 Open the dialogs again that were open at exit in the reopened project	Öppna dialogrutorna som var öppna vid avslut igen i det återöppnade projektet
 OpenECraft	OpenECraft
@@ -1050,6 +1053,7 @@ strip {} mm, {}	skala {} mm, {}
 the disk is full	disken är full
 the file exists already	filen finns redan
 this is a folder	detta är en mapp
+unknown	okänd
 yes	ja
 {} %	{} %
 {} (spare)	{} (reserv)

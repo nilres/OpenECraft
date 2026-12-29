@@ -70,7 +70,8 @@ fn faces_a_model_lacks_are_told() {
 
 #[test]
 fn model_file_filters() {
-    assert_eq!(ModelKind::Front2d.filter().1, &["svg"]);
+    assert_eq!(ModelKind::Front2d.filter().1, &["svg", "dxf"]);
+    assert_eq!(ModelKind::Picture.filter().1, &["png", "jpg", "jpeg"]);
     assert_eq!(ModelKind::Mesh3d.filter().1, &["stl", "obj", "step", "stp", "igs", "iges", "x_t", "x_b", "xmt_txt", "xmt_bin", "ifc", "jt", "sc"]);
 }
 
@@ -358,4 +359,241 @@ fn a_collected_datasheet_is_a_link_of_the_summary_in_the_editor_only() {
     let without = height(&ctx);
     crate::links::offer(&ctx, 0);
     assert!(height(&ctx) > without);
+}
+
+/// The part editor's General tab in one context, typed into like a user does.
+struct Typist {
+    ctx: egui::Context,
+    state: EditorState,
+    part: Part,
+}
+
+impl Typist {
+    fn new(group: &str, subgroup: &str) -> Typist {
+        Typist { ctx: egui::Context::default(), state: EditorState::default(), part: Part { group: group.into(), subgroup: subgroup.into(), ..Default::default() } }
+    }
+
+    /// One frame with `events`; every text painted in it.
+    fn frame(&mut self, events: Vec<egui::Event>) -> Vec<(String, egui::Rect)> {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1000.0, 1200.0))), events, ..Default::default() };
+        let known = KnownParts { numbers: Vec::new(), ..Default::default() };
+        let mut out = self.ctx.run_ui(input, |ui| {
+            part_editor(ui, &mut self.part, &mut self.state, &known, false);
+        });
+        out.textures_delta.clear();
+        out.shapes.iter().filter_map(|s| match &s.shape {
+            Shape::Text(t) => Some((t.galley.text().to_string(), t.visual_bounding_rect())),
+            _ => None,
+        }).collect()
+    }
+
+    fn shows(&mut self, text: &str) -> bool {
+        self.frame(Vec::new());
+        self.frame(Vec::new()).iter().any(|(t, _)| t == text)
+    }
+
+    fn click(&mut self, pos: Pos2) {
+        let button = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+        self.frame(vec![egui::Event::PointerMoved(pos)]);
+        self.frame(vec![button(true)]);
+        self.frame(vec![button(false)]);
+    }
+
+    /// Clicks into the field showing `text` and marks all of it.
+    fn enter(&mut self, text: &str) {
+        self.frame(Vec::new());
+        let at = self.frame(Vec::new()).into_iter().find(|(t, _)| t == text).unwrap_or_else(|| panic!("no field shows {text}")).1.center();
+        self.click(at);
+        self.key(egui::Key::A, egui::Modifiers::COMMAND);
+    }
+
+    fn key(&mut self, key: egui::Key, modifiers: egui::Modifiers) {
+        self.frame(vec![egui::Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers }]);
+    }
+
+    /// Types `text` a character a frame; the field shows what was typed after each.
+    fn types(&mut self, text: &str) {
+        let mut typed = String::new();
+        for c in text.chars() {
+            self.frame(vec![egui::Event::Text(c.to_string())]);
+            typed.push(c);
+            assert!(self.shows(&typed), "the field does not show {typed}");
+        }
+    }
+}
+
+#[test]
+fn the_group_fields_show_and_store_translated_names() {
+    with_lang(Lang::De, || {
+        let mut t = Typist::new("Terminals", "Feed-through terminal");
+        assert!(t.shows("Klemmen") && t.shows("Durchgangsklemme") && !t.shows("Terminals") && !t.shows("Feed-through terminal"));
+        assert_eq!((t.part.group.as_str(), t.part.subgroup.as_str()), ("Terminals", "Feed-through terminal"), "showing changes nothing");
+        // Switching the language shows the other name at once.
+        with_lang(Lang::Fr, || assert!(t.shows("Bornes") && !t.shows("Klemmen")));
+
+        // A German name is stored in English, in the letters typed until the field is left.
+        t.enter("Klemmen");
+        t.types("ventile");
+        assert_eq!(t.part.group, "Valves");
+        t.click(Pos2::new(900.0, 1100.0));
+        assert!(t.shows("Ventile") && !t.shows("ventile"));
+        // An English name on the way to another text does not turn into the German one.
+        t.enter("Ventile");
+        t.types("Valves XL");
+        assert_eq!(t.part.group, "Valves XL");
+        t.click(Pos2::new(900.0, 1100.0));
+        assert!(t.shows("Valves XL"));
+        // Pasted at once.
+        t.enter("Durchgangsklemme");
+        t.frame(vec![egui::Event::Paste("Endhalter".into())]);
+        assert_eq!(t.part.subgroup, "End bracket");
+    });
+}
+
+#[test]
+fn a_group_with_the_translation_of_another_keeps_its_name() {
+    with_lang(Lang::De, || {
+        let mut t = Typist::new("Protection devices", "");
+        t.enter("Schutzeinrichtungen");
+        t.key(egui::Key::End, egui::Modifiers::NONE);
+        t.frame(vec![egui::Event::Text("x".into())]);
+        assert_eq!(t.part.group, "Schutzeinrichtungenx");
+        t.key(egui::Key::Backspace, egui::Modifiers::NONE);
+        assert_eq!(t.part.group, "Protection devices");
+    });
+}
+
+#[test]
+fn the_filter_of_the_part_tree_shows_translated_groups() {
+    let part = Part { group: "Terminals".into(), ..Default::default() };
+    let mut filter = PartFilter { group: Some("Terminals".into()), top_group: Some(TopGroup::Fluid), ..Default::default() };
+    let ctx = egui::Context::default();
+    ctx.all_styles_mut(|s| s.animation_time = 0.0);
+    let mut frame = |events: Vec<egui::Event>| -> Vec<(String, Pos2)> {
+        let mut out = ctx.run_ui(egui::RawInput { events, ..Default::default() }, |ui| part_filter(ui, "t", &[&part], &mut filter));
+        out.textures_delta.clear();
+        out.shapes.iter().filter_map(|s| if let Shape::Text(t) = &s.shape { Some((t.galley.text().to_string(), t.visual_bounding_rect().center())) } else { None }).collect()
+    };
+    with_lang(Lang::De, || {
+        // The criteria are folded at the start.
+        frame(Vec::new());
+        let pos = frame(Vec::new()).into_iter().find(|(t, _)| t == tr("Filter criteria")).unwrap().1;
+        frame(vec![egui::Event::PointerMoved(pos)]);
+        for pressed in [true, false] {
+            frame(vec![egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() }]);
+        }
+        frame(Vec::new());
+        let texts = frame(Vec::new());
+        assert!(["Klemmen", tr(TopGroup::Fluid.title())].iter().all(|shown| texts.iter().any(|(t, _)| t == shown)), "{texts:?}");
+    });
+}
+
+#[test]
+fn the_graphics_tab_sets_the_default_symbol_variant_and_removes_others() {
+    let entry = |key: &str| serde_json::json!({ "function_type": 1, "symbol": { "key": key, "name": key, "pins": [{ "label": "1" }] } }).into();
+    let mut part = Part { number: "P.1".into(), eplan_variants: vec![entry("first"), entry("second")], ..Default::default() };
+    // Only the first symbol is in the project.
+    let mut state = EditorState { tab: PartTab::Graphics, symbols: Some(["first".to_string()].into()), ..Default::default() };
+    let ctx = egui::Context::default();
+    // Clicks the `nth` text `text` of the tab.
+    let click = |part: &mut Part, state: &mut EditorState, text: &str, nth: usize| {
+        let mut at = None;
+        for events in [None, None, Some(true), Some(false), None] {
+            let mut input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 1600.0))), ..Default::default() };
+            if let (Some(pressed), Some(pos)) = (events, at) {
+                input.events = vec![egui::Event::PointerMoved(pos), egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() }];
+            }
+            let mut out = ctx.run_ui(input, |ui| _ = with_lang(Lang::En, || part_editor(ui, part, state, &KnownParts::default(), false)));
+            let found: Vec<egui::Pos2> = out.shapes.iter().filter_map(|s| match &s.shape {
+                Shape::Text(t) if t.galley.text() == text => Some(t.pos + t.galley.size() / 2.0),
+                _ => None,
+            }).collect();
+            at = at.or_else(|| found.get(nth).copied());
+            out.textures_delta.clear();
+        }
+        assert!(at.is_some(), "{text} {nth}");
+    };
+    click(&mut part, &mut state, "Edit symbol", 1);
+    assert_eq!(state.edit_symbol, None, "the project does not have it");
+    click(&mut part, &mut state, "Edit symbol", 0);
+    assert_eq!(state.edit_symbol.as_deref(), Some("first"));
+    click(&mut part, &mut state, "Set as default", 1);
+    assert_eq!(part.eplan_choices.default, "second");
+    click(&mut part, &mut state, "first", 0);
+    // The other sections of the tab have no Remove button without their models.
+    click(&mut part, &mut state, "Remove", 0);
+    assert_eq!((part.eplan_variants.len(), part.eplan_choices.removed.contains("first")), (1, true));
+}
+
+/// A drawing with two blocks of the size 10 × 20 and 20 × 20 side by side.
+const TWO_VIEWS: &str = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nFRONT\n10\n0\n20\n0\n0\nLINE\n10\n0\n20\n0\n11\n10\n21\n20\n0\nENDBLK\n0\nBLOCK\n2\nLEFT\n10\n0\n20\n0\n0\nLINE\n10\n0\n20\n0\n11\n20\n21\n20\n0\nENDBLK\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nINSERT\n2\nFRONT\n10\n0\n20\n0\n0\nINSERT\n2\nLEFT\n10\n30\n20\n0\n0\nENDSEC\n0\nEOF\n";
+
+#[test]
+fn a_dxf_front_view_offers_its_views() {
+    let mut part = Part { number: "WAGO.1".into(), ..Default::default() };
+    let model = read_model(ModelKind::Front2d, "C:/wago/Views.DXF", TWO_VIEWS.as_bytes()).unwrap();
+    let mut state = EditorState::default();
+    state.offer_views("WAGO.1", &model);
+    let msg = with_lang(Lang::En, || assign_model(&mut part, "C:/wago/Views.DXF", model));
+    assert_eq!(msg, "Views.DXF: 2D front view with 2 elements assigned to WAGO.1");
+    let size = |m: &Model2d| (m.width, m.height);
+    assert_eq!(size(part.model_2d.as_ref().unwrap()), (50.0, 20.0));
+    let offered = state.views.as_ref().unwrap();
+    let views: Vec<_> = offered.views.iter().map(|(name, m)| (name.clone(), size(m))).collect();
+    let block = |name: &str| ViewName::Block(name.into());
+    assert_eq!(views, [(ViewName::Drawing, (50.0, 20.0)), (block("FRONT"), (10.0, 20.0)), (block("LEFT"), (20.0, 20.0))]);
+
+    // A damaged file changes nothing; the one view of an SVG file leaves no choice.
+    let before = part.clone();
+    assert!(apply_model(&mut part, ModelKind::Front2d, "views.dxf", &TWO_VIEWS.as_bytes()[..200]).is_err());
+    assert!(apply_model(&mut part, ModelKind::Front2d, "views.dxf", b"").is_err());
+    assert!(part == before);
+    state.offer_views("WAGO.1", &read_model(ModelKind::Front2d, "a.svg", br#"<svg><line x1="0" y1="0" x2="5" y2="5"/></svg>"#).unwrap());
+    assert!(state.views.is_none());
+}
+
+/// Clicks the button `text` of the Graphics tab.
+fn click_on_graphics(part: &mut Part, state: &mut EditorState, text: &str) -> Option<ModelKind> {
+    fn find(s: &Shape, text: &str) -> Option<Pos2> {
+        match s {
+            Shape::Text(t) if t.galley.text() == text => Some(t.pos + t.galley.size() / 2.0),
+            Shape::Vec(v) => v.iter().find_map(|s| find(s, text)),
+            _ => None,
+        }
+    }
+    let ctx = egui::Context::default();
+    let (mut at, mut asked) = (None, None);
+    for step in 0..4 {
+        let button = |pressed| egui::Event::PointerButton { pos: at.unwrap(), button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+        let events = match step {
+            2 => vec![egui::Event::PointerMoved(at.unwrap()), button(true)],
+            3 => vec![button(false)],
+            _ => vec![],
+        };
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(Pos2::ZERO, vec2(900.0, 1400.0))), events, ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui| asked = graphics_tab(ui, part, state).or(asked));
+        out.textures_delta.clear();
+        if step == 1 {
+            at = out.shapes.iter().find_map(|s| find(&s.shape, text));
+            assert!(at.is_some(), "no button {text}");
+        }
+    }
+    asked
+}
+
+#[test]
+fn the_graphics_tab_turns_and_scales_the_front_view() {
+    with_lang(Lang::En, || {
+        let mut part = Part { number: "WAGO.1".into(), width: 5.0, height: 2.0, ..Default::default() };
+        let mut state = EditorState::default();
+        apply_model(&mut part, ModelKind::Front2d, "views.dxf", TWO_VIEWS.as_bytes()).unwrap();
+        let size = |p: &Part| p.model_2d.as_ref().map(|m| [m.width, m.height]).unwrap();
+        click_on_graphics(&mut part, &mut state, "Scale to the width of the part");
+        assert_eq!(size(&part), [5.0, 2.0]);
+        click_on_graphics(&mut part, &mut state, "Rotate 90°");
+        assert_eq!(size(&part), [2.0, 5.0]);
+        click_on_graphics(&mut part, &mut state, "Use drawing size as mounting data");
+        assert_eq!((part.width, part.height), (2.0, 5.0));
+        assert_eq!(click_on_graphics(&mut part, &mut state, "Import PNG / JPG…"), Some(ModelKind::Picture));
+    });
 }

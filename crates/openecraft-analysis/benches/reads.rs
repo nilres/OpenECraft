@@ -75,7 +75,7 @@ fn declared_checks(plugins: &Plugins, prj: &openecraft_core::model::Project, pag
 /// the same table, kept.
 fn declared(plugins: &Plugins, mut prj: openecraft_core::model::Project, pages: usize) {
     let mut cache = QueryDb::default();
-    let names: Vec<String> = plugins.reports().filter(|r| r.reads.is_some() && r.areas.contains(&Area::Pages)).map(|r| r.name.clone()).collect();
+    let names: Vec<String> = plugins.reports().filter(|r| r.reads.is_some() && (r.areas.contains(&Area::Pages) || r.areas.contains(&Area::PagesRead))).map(|r| r.name.clone()).collect();
     let analyse = |cache: &mut QueryDb, prj: &openecraft_core::model::Project| {
         let mut an = cache.analyse(prj);
         an.set_reports(plugins.reports().cloned());

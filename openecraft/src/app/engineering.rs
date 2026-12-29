@@ -33,6 +33,15 @@ impl App {
         self.eng.saving_variant.clear();
     }
 
+    /// Generates the macros of the macro project into the library (roadmap 4.3).
+    pub(super) fn generate_macros(&mut self, ctx: &egui::Context) {
+        let msg = match macro_boxes::generate(&self.session.prj) {
+            Ok(lib) => tr_fmt!("{} macros generated into the library", self.macro_lib.merge(lib)),
+            Err(e) => e,
+        };
+        self.notify(ctx, msg);
+    }
+
     /// Inserts the macro when the question about its property definitions is answered (`accept`: yes).
     pub(super) fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro, accept: bool) {
         if m.kind == MacroKind::Page {

@@ -607,6 +607,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "harnesses" => check_harnesses(prj, an),
         "moved_lines" => check_moved_lines(prj),
         "part_properties" => super::parts::check_properties(prj),
+        "numbers_not_finite" => check_numbers(prj),
         _ => unreachable!("{name}"),
     }
 }
@@ -620,7 +621,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
 /// for a wire that does not exist and a crossing of a door leaf that does not exist.
 fn odd_demo() -> Project {
     let mut odd = demo_project();
-    odd.parts.push(openecraft_core::model::Part { number: "ODD.1".into(), width: -1.0, ..Default::default() });
+    odd.parts.push(openecraft_core::model::Part { number: "ODD.1".into(), width: -1.0, weight: f32::INFINITY, ..Default::default() });
     let an = Analysis::build(&odd);
     let at = an.ends.points().find(|p| an.ends.wires_at(p).len() == 2).expect("a point with two wires").to_string();
     odd.layout.ferrules = true;
@@ -1871,7 +1872,7 @@ fn the_safety_checks_are_all_on_the_list_of_the_sign_offs() {
     let mut found = Vec::new();
     for c in &checks {
         let entry = place(&c.name).map_or("", |at| &body[at..starts.iter().copied().find(|s| *s > at).unwrap_or(body.len())]);
-        let runs = ["::safety::", "::shortcircuit::", "::assembly::"].iter().any(|m| entry.contains(m));
+        let runs = ["::safety::", "::shortcircuit::", "::assembly::"].iter().any(|m| entry.contains(m)) || c.name == openecraft_core::signoff::NUMBERS;
         let said = format!("{} {}", c.name, c.title).to_lowercase();
         if runs || ["safety", "short circuit", "short_circuit", "short-circuit", "sccr"].iter().any(|w| said.contains(w)) {
             found.push(c.name.as_str());
@@ -1881,7 +1882,8 @@ fn the_safety_checks_are_all_on_the_list_of_the_sign_offs() {
     let mut listed = SAFETY_CHECKS.to_vec();
     listed.sort_unstable();
     assert_eq!(found, listed, "add the check to openecraft_core::signoff::SAFETY_CHECKS");
-    assert!(SAFETY_CHECKS.iter().all(|c| trade_of(c) == SAFETY_TRADE));
+    // The numbers are of no trade: every scheme runs them.
+    assert!(SAFETY_CHECKS.iter().all(|c| trade_of(c) == if *c == openecraft_core::signoff::NUMBERS { "" } else { SAFETY_TRADE }));
 }
 
 /// The "done when" of roadmap F04.5.
@@ -2037,4 +2039,87 @@ fn a_terminal_part_no_terminal_uses_is_reported() {
     assert_eq!(found(&prj), ["-X1: no terminal uses part GEN.TB-35, it is missing from the bill of materials"]);
     prj.devices.get_mut("-X1").unwrap().parts[1].total = true;
     assert!(found(&prj).is_empty());
+}
+
+/// A number too large for its field in a file never passes for a value: the file is refused, or the number is told by the
+/// check for such numbers, or only what is drawn depends on it. For every number field the demo project and a rule of the
+/// routing have.
+#[test]
+fn a_number_too_large_in_a_file_never_passes_a_check() {
+    use openecraft_core::model::routing3d::{ControlPoint, RouteRule, RouteStep, RuleTarget};
+    use serde_json::Value;
+    fn numbers(v: &Value, pointer: String, field: String, found: &mut std::collections::BTreeMap<String, String>) {
+        match v {
+            Value::Array(list) => list.iter().enumerate().for_each(|(i, v)| numbers(v, format!("{pointer}/{i}"), field.clone(), found)),
+            Value::Object(map) => map.iter().for_each(|(key, v)| numbers(v, format!("{pointer}/{}", key.replace('~', "~0").replace('/', "~1")), format!("{field}.{key}"), found)),
+            Value::Number(_) => _ = found.entry(field).or_insert(pointer),
+            _ => {}
+        }
+    }
+    let mut prj = demo_project();
+    prj.layout.route_rules.push(RouteRule { id: 1, applies_to: RuleTarget::Cables, steps: vec![RouteStep::Point { point: ControlPoint { enclosure: 1, at: [1.5, 2.5, 3.5], ..Default::default() } }], ..Default::default() });
+    let json: Value = serde_json::from_str(&prj.to_json()).unwrap();
+    let mut found = Default::default();
+    numbers(&json, String::new(), String::new(), &mut found);
+    assert!(found.len() > 100, "{}", found.len());
+    let check = builtin().into_iter().find(|c| c.name == "numbers_not_finite").unwrap();
+    let (mut told, mut drawn) = (0, 0);
+    for (field, pointer) in &found {
+        let mut json = json.clone();
+        *json.pointer_mut(pointer).unwrap() = serde_json::json!(1e39);
+        let Ok((read, notes)) = Project::read_json_told(&json.to_string()) else { continue };
+        if openecraft_core::finite::first_not_finite(&read).is_none() {
+            continue;
+        }
+        assert_eq!(notes.len(), 1, "{field}: told on opening");
+        if !(check.run)(&read, &openecraft_core::analysis::Analysis::build(&read)).unwrap().is_empty() {
+            told += 1;
+        } else {
+            assert!(field.starts_with(".parts.model_"), "{field} passes in silence");
+            drawn += 1;
+        }
+    }
+    assert!(told > 0 && drawn > 0, "{told} told, {drawn} drawn");
+}
+
+/// A value nobody could tell when a project was rescued never lets a check pass in silence: each field a copy may leave open
+/// gives a finding that names it, for as long as nothing is entered.
+#[test]
+fn a_value_left_unknown_in_a_rescue_copy_is_a_finding() {
+    use openecraft_core::model::unreadable::copy::Rule;
+    let mut prj = demo_project();
+    prj.electrical.supply.ik_min = 900.0;
+    prj.electrical.supply.transformer = Some(openecraft_core::model::electrical::Transformer { losses: 3000.0, ..Default::default() });
+    prj.electrical.coordination = vec![openecraft_core::model::electrical::Coordination { selectivity: 1000.0, backup: 1000.0, ..Default::default() }];
+    prj.pages[1].wires[0].length = 2.0;
+    prj.cables[0].diameter = 9.0;
+    prj.parts[0].mounting_data.power_loss = 4000.0;
+    prj.parts[0].connection_points = vec![openecraft_core::parts::ConnectionPoint { pin: "1".into(), min_cross_section: 1.0, max_cross_section: 4.0, ..Default::default() }];
+    type Field = fn(&mut Project) -> &mut f32;
+    let odd: [(&str, Field); 10] = [
+        ("electrical.supply.ik_min", |p| &mut p.electrical.supply.ik_min),
+        ("electrical.supply.transformer.losses", |p| &mut p.electrical.supply.transformer.as_mut().unwrap().losses),
+        ("electrical.coordination[0].selectivity", |p| &mut p.electrical.coordination[0].selectivity),
+        ("electrical.coordination[0].backup", |p| &mut p.electrical.coordination[0].backup),
+        ("cables[0].diameter", |p| &mut p.cables[0].diameter),
+        ("cables[0].length", |p| &mut p.cables[0].length),
+        ("pages[1].wires[0].length", |p| &mut p.pages[1].wires[0].length),
+        ("parts[0].mounting_data.power_loss", |p| &mut p.parts[0].mounting_data.power_loss),
+        ("parts[0].connection_points[0].min_cross_section", |p| &mut p.parts[0].connection_points[0].min_cross_section),
+        ("parts[0].connection_points[0].max_cross_section", |p| &mut p.parts[0].connection_points[0].max_cross_section),
+    ];
+    let check = builtin().into_iter().find(|c| c.name == "numbers_not_finite").unwrap();
+    let found = |prj: &Project| (check.run)(prj, &openecraft_core::analysis::Analysis::build(prj)).unwrap().iter().map(|i| i.message()).collect::<Vec<_>>();
+    assert!(found(&prj).is_empty());
+    for (path, field) in odd {
+        let mut lost = prj.clone();
+        *field(&mut lost) = f32::NAN;
+        let rescue = openecraft_core::rescue::Rescue::of_project(&lost).unwrap().unwrap();
+        assert!(rescue.missing().iter().all(|m| m.rule == Rule::Unknown) && rescue.asked()[0].path == path, "{:?}", rescue.missing());
+        let (mut copy, _) = rescue.copy(&[(path.to_string(), None)].into(), "Ann", "").unwrap();
+        let issues = found(&copy);
+        assert!(issues.len() == 1 && issues[0].contains(path), "{path}: {issues:?}, {:?}", copy.check_settings.unknown_values);
+        *field(&mut copy) = 5.0;
+        assert!(found(&copy).is_empty(), "{path} entered");
+    }
 }
