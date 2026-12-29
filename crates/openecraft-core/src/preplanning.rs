@@ -213,7 +213,7 @@ pub fn generate(prj: &mut Project, seg: u64, lib: &MacroLibrary) -> (Vec<String>
     let mut made = Vec::new();
     let (mut pages, mut missing) = (Vec::new(), Vec::new());
     for (s, i, d, tag) in todo {
-        let Some(m) = lib.get(&d.macro_name).cloned() else {
+        let Some(m) = crate::macros::find(prj, lib, &d.macro_name).cloned() else {
             if !missing.contains(&d.macro_name) {
                 missing.push(d.macro_name.clone());
             }

@@ -1155,7 +1155,6 @@ Digits	Numeroita
 Dimension	Mitoitus
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Suunnattu T-haara: kohdassa, jossa kolme johdinta kohtaa, se määrää laitteen, josta liitoksen kaksi johdinta lähtevät, ja kohteiden järjestyksen
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Suunnattu risteys: yhdistää siinä risteävät kaksi johdinta; linjan kumpikin pää johdotetaan ensin suoraan ja sitten poikittain
-Direction in a chain	Suunta ketjussa
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Karttapohjoisen suunta vastapäivään ylhäältä katsottuna laitoksen takaosasta (-z)
 Direction of view	Katselusuunta
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Suunta, johon moduulit osoittavat, vastapäivään ylhäältä katsottuna (0: eteenpäin)
@@ -1264,6 +1263,7 @@ Draw with the graphics card	Piirrä näytönohjaimella
 Drawing (DXF, DWG)	Piirustus (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Piirustusalue {} x {} mm, sarakkeen leveys {} mm
 Drawing as new page	Piirustus uutena sivuna
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Piirustus tai kuva (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Piirustukset ja kuvat (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Piirretään liitospisteenä; reititys säilyy
 Drawn form	Piirretty lomake
@@ -1574,7 +1574,6 @@ Freeze the value of the format as a value of its own	Kiinnitä muodon arvo omaks
 From / to	Mistä / mihin
 From a region that contains it	Sen sisältävältä alueelta
 From a template file…	Mallitiedostosta…
-From drawing or image…	Piirustuksesta tai kuvasta…
 From page	Sivulta
 From row to row; 0: free of shade in winter	Rivistä riviin; 0: varjoton talvella
 From the 3D routing	3D-reitityksestä
@@ -1840,7 +1839,6 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	Projektissa
 In the structure of the current page	Nykyisen sivun rakenteessa
 Include manually set numbers	Sisällytä manuaalisesti asetetut numerot
-Incoming point	Tuleva piste
 Increment	Askel
 Index	Indeksi
 Index numbering	Indeksinumerointi
@@ -2102,6 +2100,7 @@ Machine translation: editing it marks it reviewed	Konekäännös: muokkaaminen m
 Macro box	Makrolaatikko
 Macro boxes	Makrolaatikot
 Macro boxes ({})	Makrolaatikot ({})
+Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro tallennettiin vain projektiin: se on kiinnitetty kohteeseen General, ja makrokirjastossa on toinen samanniminen
 Macro saved to the library	Makro tallennettiin kirjastoon
 Macro {} inserted as page {}	Makro {} lisätty sivuksi {}
 Macro {} saved	Makro {} tallennettu
@@ -2686,7 +2685,6 @@ Otherwise from the plant layout, or next to the other line-ups	Muuten laitoksen 
 Out since {} (pages locked)	Irrotettu {} alkaen (sivut lukittu)
 Outer diameter (e.g. 8 mm) or DN	Ulkohalkaisija (esim. 8 mm) tai DN
 Outer walls	Ulkoseinät
-Outgoing point	Lähtevä piste
 Outlets	Pistorasiat
 Outlets, switches, heating	Rasiat, kytkimet, lämmitys
 Outlines	Ääriviivat
@@ -4088,6 +4086,7 @@ The macro {} uses {} property definitions the project does not have:	Makro {} k�
 The main project is closed: nothing can be copied into it.	Pääprojekti on suljettu: siihen ei voi kopioida mitään.
 The master library could not be read: {}	Pääkirjastoa ei voitu lukea: {}
 The master library has newer library items: check them before you synchronize	Pääkirjastossa on uudempia kirjastokohteita: tarkista ne ennen synkronointia
+The merge or update of a branch of {} needs your answer in the Project branches pane	Projektin {} haaran yhdistäminen tai päivitys odottaa vastaustasi paneelissa Project branches
 The messages are those of an earlier state: check the project again before exporting them	Viestit ovat aiemmasta tilasta: tarkista projekti uudelleen ennen niiden vientiä
 The messages of the project check go along with the request	Projektin tarkistuksen viestit lähetetään pyynnön mukana
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Näkymän keskikohta sivulla millimetreinä piirustusalueen vasemmasta yläkulmasta; muuten muiden näkymien vieressä
@@ -4267,6 +4266,7 @@ The share of the working plane where the daylight alone is enough in at least ha
 The side of {} is open	Kohteen {} puoli on avoin
 The simulation is to start this program to reach a PLC outside it:	Simulaation tulee käynnistää tämä ohjelma tavoittaakseen ulkopuolisen PLC:n:
 The simulation is {} ms behind the clock	Simulaatio on {} ms jäljessä kelloa
+The standard {} has a macro of this name: that one is inserted.	Standardissa {} on tämänniminen makro: se lisätään.
 The standard {} has a template of this name: choose another name	Standardissa {} on tämänniminen malli: valitse toinen nimi
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Tallennuksen tila näkyy tilarivillä ja Projektipalvelin-ruudussa: tallennettu, ei vielä tallennettu, tallennetaan, odotetaan palvelinta, epäonnistui tai tallennettu osittain. Paikallista palautuskopiota pidetään lisäksi; se ei ole tallennus projektipalvelimelle.
 The states of the devices and the values at the probes over the time of the simulation	Laitteiden tilat ja mittauspisteiden arvot simulaation ajan kuluessa
@@ -4353,7 +4353,7 @@ Title bar	Otsikkopalkki
 Title block by page type	Nimiö sivutyypin mukaan
 Title block height (mm)	Nimiön korkeus (mm)
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tämän kehyksen sivujen nimiö, kun ne eivät valitse omaa, esim. kapeampi A4-pystylle
-Title blocks and report schemes (JSON, DXF, DWG)	Otsikkotaulut ja raporttikaaviot (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Otsikkotaulut ja raporttikaaviot (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Nimiöt, piirustuskehykset ja sivumallit
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Kaikkien projektien jakamat nimiöt, raporttimallit ja piirustuskehykset osapalvelimella (Osat › Osapalvelin)
 Title or standard, e.g. VDE 0100-600	Otsikko tai standardi, esim. VDE 0100-600
@@ -4545,6 +4545,8 @@ What it may do	Mitä se saa tehdä
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Mihin sen laitteet ovat (IEC 81346-2): antaa niille projektin skeeman kirjaimet ja antaa tarkistuksen verrata niiden tunnuksia
 What should be checked or changed?	Mitä pitäisi tarkistaa tai muuttaa?
 What the copy holds	Mitä kopio sisältää
+What waited for the files of the project was not done: another project or branch is shown there now	Projektin tiedostoja odottanutta toimintoa ei tehty: siinä näytetään nyt toista projektia tai haaraa
+What waited for the files of the project was not done: the window closes	Projektin tiedostoja odottanutta toimintoa ei tehty: ikkuna suljetaan
 What's new in OpenECraft {}	Uutta OpenECraftissa {}
 Wheel and touch	Rulla ja kosketus
 Wheel source	Vierityslähde

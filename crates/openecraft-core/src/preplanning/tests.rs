@@ -111,6 +111,18 @@ fn pages_are_generated_from_page_macros() {
 }
 
 #[test]
+fn a_page_macro_of_a_standard_is_found_without_the_macro_library() {
+    let mut prj = demo_project();
+    let m = from_page(&prj.pages[1], "Motor DOL");
+    prj.standards.order = vec!["acme".into()];
+    prj.standards.libraries.entry("acme".into()).or_default().component_class.push(m.into());
+    let seg = add_segment(&mut prj, 0, "Plant");
+    segment_mut(&mut prj, seg).unwrap().devices.push(PlannedDevice { macro_name: "Motor DOL".into(), ..device("-M50", 3.0) });
+    let (new, missing) = generate(&mut prj, seg, &MacroLibrary::default());
+    assert_eq!((new.len(), missing), (1, Vec::new()));
+}
+
+#[test]
 fn a_page_macro_that_does_not_take_the_values_is_told() {
     let mut prj = demo_project();
     let mut m = from_page(&prj.pages[1], "Motor DOL");

@@ -450,14 +450,45 @@ fn look_again(state: &AppState, due: Due) {
     });
 }
 
+/// Finishes a save that is recorded only beside the requests.
+fn finish_save(state: &AppState, name: String) {
+    let state = state.clone();
+    tokio::spawn(async move {
+        let _held = state.projects.lock(&name).await;
+        let job = lock_server(&state).store.finishing(&name);
+        if let Some(job) = job {
+            // What came of it is in the log and the notes.
+            let _ = write(&state, *job).await;
+        }
+    });
+}
+
+/// Starts what is due beside the requests: skipped projects to look at again and saves to finish.
+fn start_due(state: &AppState, server: &mut Server) {
+    for due in server.store.due_skipped(Instant::now()) {
+        look_again(state, due);
+    }
+    for name in server.store.due_unfinished(Instant::now()) {
+        finish_save(state, name);
+    }
+}
+
+/// [`start_due`] every `every`, also while no request comes in. Runs until it is dropped.
+pub async fn keep_due(state: AppState, every: std::time::Duration) {
+    let mut turns = tokio::time::interval(every);
+    turns.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+    loop {
+        turns.tick().await;
+        start_due(&state, &mut lock_server(&state));
+    }
+}
+
 /// Checks the token (the server token or the session of a user) and returns the
 /// server with expired sessions removed and who is calling.
 fn server<'a>(state: &'a AppState, headers: &HeaderMap) -> Result<(MutexGuard<'a, Server>, Caller)> {
     let mut server = lock_server(state);
     server.sessions.expire(Instant::now());
-    for due in server.store.due_skipped(Instant::now()) {
-        look_again(state, due);
-    }
+    start_due(state, &mut server);
     let token = presented(headers);
     let caller = if token.is_some_and(|p| state.token.as_ref().is_some_and(|t| token_matches(p, t))) {
         Caller { user: None, access: Access::full(), kind: CallerKind::Token }

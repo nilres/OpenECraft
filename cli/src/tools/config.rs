@@ -212,7 +212,9 @@ fn update_macro_boxes(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("macros");
     let lib = read_library(path)?;
     let name = a.str("name").map(str::trim).filter(|n| !n.is_empty());
-    if let Some(name) = name.filter(|n| lib.get(n).is_none()) {
+    // One a standard of the project has needs no macro in the file.
+    let prj = s.project()?;
+    if let Some(name) = name.filter(|n| macros::find(prj, &lib, n).is_none()) {
         return Err(tr_fmt!("No macro named {}", name));
     }
     let (r, left) = edit_copy(s, "update_macro_boxes", |prj| {

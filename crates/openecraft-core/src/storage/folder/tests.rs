@@ -1,4 +1,17 @@
 use super::*;
+
+/// The end of a stopped save is found once: its note outlasts a file that cannot be read just then.
+#[test]
+fn the_note_on_a_stopped_save_is_kept_when_its_files_cannot_be_read() {
+    let dir = std::env::temp_dir().join(format!("openecraft-settle-{}", std::process::id()));
+    std::fs::create_dir_all(dir.join("pages/1.json")).unwrap();
+    let unfinished = [("pages/1.json".to_string(), Unfinished::default())].into();
+    let mut tracked = Some(Tracked { index: dir.join("p.oecp"), unfinished, ..Default::default() });
+    let index = dir.join("p.oecp");
+    assert!(settled(&fsys::Native, &index, &mut tracked, &["told".to_string()]).is_err());
+    assert_eq!(tracked.unwrap().notes(), ["told"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
 use crate::storage::INDEX;
 use crate::document::Document;
 use crate::model::{Page, PageKind};
@@ -1242,6 +1255,52 @@ fn a_save_over_an_index_of_a_newer_format_writes_nothing() {
     // Also without what was read: a new place over the folder.
     assert!(save_tracked(&index, &ours, &mut None).unwrap_err().contains("newer version"));
     assert_eq!(texts(&dir), before);
+}
+
+/// The save of a project server: of the files another program changed it replaces those it changes too, a page with its
+/// graphics, and names them.
+#[test]
+fn a_replacing_save_writes_over_the_files_changed_by_both_alone() {
+    use crate::model::Shape;
+    let (fs, index) = (Faulty::new(), Path::new("/data/p.oecp"));
+    let mut base = with_document();
+    for i in 0..3 {
+        let id = base.new_id();
+        base.pages[i].graphics_mut().shapes_mut().push(Shape { id, ..Default::default() });
+    }
+    let mut theirs = base.clone();
+    for i in 0..3 {
+        theirs.pages[i].graphics_mut().shapes_mut().last_mut().unwrap().dashed = true;
+    }
+    theirs.pages[1].description = "Theirs".into();
+    theirs.pages[2].description = "Theirs".into();
+    let page = |i: usize, ext: &str| format!("pages/{}{ext}", base.pages[i].id);
+    let changed = [page(0, graphics::EXT), page(1, ".json"), page(1, graphics::EXT), page(2, ".json"), page(2, graphics::EXT)];
+    let others = split(&theirs).unwrap();
+    // The first page has our change in another file than theirs, the second in the same, the third none.
+    let mut ours = base.clone();
+    ours.pages[0].description = "Ours".into();
+    ours.pages[1].description = "Ours".into();
+    write_in(&fs, index, &split(&base).unwrap()).unwrap();
+    let mut tracked = Some(open_tracked_in(&fs, index).unwrap().2);
+    for name in &changed {
+        fs.write(&Path::new("/data").join(name), &others[name]).unwrap();
+    }
+    assert!(save_tracked_in(&fs, index, &ours, &mut tracked.clone()).unwrap_err().contains(&changed[1]), "refused for a project with a person");
+    let saved = save_replacing_in(&fs, index, &ours, &mut tracked).unwrap();
+    // Of the first page only the graphics are theirs: they stay, as at every save.
+    assert_eq!(tracked.as_ref().unwrap().replaced().iter().collect::<Vec<_>>(), [&changed[2], &changed[1]]);
+    assert_eq!((saved.changed, saved.foreign), (3, 3));
+    let read = open_in(&fs, index).unwrap().0;
+    let is = |i: usize| (read.pages[i].description.as_str(), read.pages[i].graphics().shapes().last().unwrap().dashed);
+    assert_eq!([is(0), is(1), is(2)], [("Ours", true), ("Ours", false), ("Theirs", true)]);
+    // Nothing is left to replace, and theirs stay unknown to the project.
+    assert_eq!(save_replacing_in(&fs, index, &ours, &mut tracked).unwrap(), Saved { changed: 0, foreign: 3 });
+    assert!(tracked.as_ref().unwrap().replaced().is_empty());
+    // A page changed there and removed here goes with its graphics.
+    ours.pages.remove(2);
+    save_replacing_in(&fs, index, &ours, &mut tracked).unwrap();
+    assert!(!fs.exists(&Path::new("/data").join(&changed[3])) && !fs.exists(&Path::new("/data").join(&changed[4])));
 }
 
 #[test]

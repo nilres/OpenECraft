@@ -220,7 +220,7 @@ fn comparison_scheme() -> crate::model::comparison::ComparisonScheme {
 
 /// A macro with a parameter, two variants and the tag of a device of the demo project: the kind of folder layout 31
 /// (roadmap 2.49).
-fn socket_macro() -> crate::model::macros::Macro {
+pub(super) fn socket_macro() -> crate::model::macros::Macro {
     serde_json::from_value(serde_json::json!({
         "name": "Socket",
         "clip": {

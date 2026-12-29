@@ -2,9 +2,9 @@
 //! `set_macro_values`, which changes the macro in place. Offered are the values that have a combination.
 
 use super::symbol_inputs_ui::value_field;
-use openecraft_core::macro_boxes::MacroBox;
+use openecraft_core::macro_boxes::{self, MacroBox};
 use openecraft_core::macro_class::{choice, MacroClassExt, VARIANT};
-use openecraft_core::macros::{self, Macro, MacroKind};
+use openecraft_core::macros::{Macro, MacroKind};
 use openecraft_core::model::macro_class::{ChildKind, ParameterKind, Values};
 use openecraft_core::model::Project;
 use openecraft_i18n::tr;
@@ -15,7 +15,7 @@ use std::collections::{BTreeMap, BTreeSet};
 /// The placed macro with parameters all of `selection` belongs to; without a selection the one that is the page.
 pub fn placed_macro<'a>(prj: &'a Project, page: usize, selection: &BTreeSet<u64>) -> Option<(&'a MacroBox, &'a Macro)> {
     prj.pages[page].macro_boxes.iter().filter(|b| b.made_by.is_none() && selection.iter().all(|id| b.items.contains(id))).find_map(|b| {
-        let m = macros::kept(prj, &b.name)?;
+        let m = macro_boxes::changeable(prj, b)?;
         ((!selection.is_empty() || m.kind == MacroKind::Page) && !m.parameter_list().is_empty()).then_some((b, m))
     })
 }
@@ -25,7 +25,7 @@ pub fn placed_macro<'a>(prj: &'a Project, page: usize, selection: &BTreeSet<u64>
 pub fn giver<'a>(prj: &'a Project, page: usize, id: u64, input: &str) -> Option<&'a str> {
     prj.pages[page].macro_boxes.iter().find_map(|b| {
         let key = b.children.iter().find(|(_, c)| c.kind == ChildKind::Symbol && c.item == id)?.0;
-        let m = macros::kept(prj, &b.name)?;
+        let m = macro_boxes::macro_of(prj, b)?;
         // The bindings do not reach a further representation type.
         let bound = b.representation.is_empty() && m.bindings.iter().any(|x| x.child == *key && x.property.strip_prefix("input.") == Some(input));
         (bound || m.parameter_list().iter().any(|p| p.name == input)).then_some(b.name.as_str())
@@ -42,13 +42,17 @@ fn given(b: &MacroBox) -> Values {
 }
 
 /// The card with the values of the placed macro `b` of the macro `m`; gives the values to set (none: not given any more).
-pub fn values_card(ui: &mut egui::Ui, b: &MacroBox, m: &Macro) -> Option<BTreeMap<String, Option<String>>> {
+pub fn values_card(ui: &mut egui::Ui, prj: &Project, b: &MacroBox, m: &Macro) -> Option<BTreeMap<String, Option<String>>> {
     let before = given(b);
     let completed = m.complete(&before);
     let mut now = before.clone();
     card(ui, |ui| {
         card_header(ui, tr("Macro"));
         ui.label(&b.name);
+        if let Some(why) = macro_boxes::update_first(prj, b) {
+            ui.colored_label(openecraft_ui::style::warning(), why);
+            ui.disable();
+        }
         if let Err(refused) = &completed {
             ui.colored_label(openecraft_ui::style::warning(), refused);
         }

@@ -1136,7 +1136,8 @@ again for one `tag` or every device and lists `changed` (`tag`, `old`, `part`) a
 `set_part_macro` gives a part of the project the macros of its maker (`native_macro` of the part data): `macro` is a
 window macro as JSON, `panel_macro` the name of a 3D macro of the project with an item of the part; without either
 the part has none. `place_part` without `variant` and `tag` then draws the window macro, and the answer has its `ids`,
-`macro_box` and the `tag` of the device. `place_cabinet_device` and `place_accessory` bring the other items of the 3D
+`macro_box` and the `tag` of the device, and a `note` when a standard of the project has another macro of its name:
+`update_macro` would draw that one in its place. `place_cabinet_device` and `place_accessory` bring the other items of the 3D
 macro, in one group with the item placed, and list them in `macro_items`; a device that is placed again only
 moves, on the same face with what is mounted on it.
 
@@ -1265,6 +1266,13 @@ strings. It resolves instance and portable definition fields together before pas
 unknown placeholders stay literal. Invalid non-string values fail before any edit.
 Omitting the parameter preserves existing unresolved template text. This option is
 available through the shared registry in every frontend.
+
+`macro` may be left out: `insert_macro` and `update_macro` then take the macro `name` the
+project has, that of the first of its standards that holds one, else the copy General
+keeps (kind `component_class`). A macro of that name in a standard in front of General, or
+one pinned, also comes before the one given in `macro`; the answers of both name
+the `standard` the macro came from, `null` for the one given (`update_macro` also gives `null`
+for the copy of a project without a standard or pin for it).
 
 `macro` may also be a macro library (the editor's JSON export): `name` picks the
 macro, which may be left out when the library holds only one, and `variant` one of its
@@ -1633,7 +1641,7 @@ Plug definitions (roadmap F08.15): a row of `project.plugs` may have `definition
 
 ### Ordered standards
 
-Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (an object by the name of the report), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme`, `export_profile`, `numbering_scheme`, `property_scheme`, `check_scheme`, `revision_style`, `revision_index_scheme`, `comparison_scheme` and `symbol`). A plot frame, 3D macro, page template, title block, report form (key: the name of the report), report scheme (key: `<report>/<name>`), report definition, global replacement table (`table`), labeling scheme, import scheme, export profile, numbering scheme (key: the kind it numbers), comparison scheme or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards held items was written in file format 9, one without in format 8; since format 2026.12.27 every project is written in the newest format. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
+Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template`, `plot_style_table`, `title_block`, `report_form` (an object by the name of the report), `report_scheme`, `report_definition`, `table`, `labeling_scheme`, `import_scheme`, `export_profile`, `numbering_scheme`, `property_scheme`, `check_scheme`, `revision_style`, `revision_index_scheme`, `comparison_scheme`, `symbol` and `component_class` (window and page macros)). A plot frame, 3D macro, page template, title block, report form (key: the name of the report), report scheme (key: `<report>/<name>`), report definition, global replacement table (`table`), labeling scheme, import scheme, export profile, numbering scheme (key: the kind it numbers), comparison scheme, window or page macro or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards held items was written in file format 9, one without in format 8; since format 2026.12.27 every project is written in the newest format. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
 
 Property arrangements, check schemes, revision styles and the numbering schemes of the revision index are referred to by the library ID of an item: `scheme` of a symbol, `scheme_id` of `check_settings`, `style` and `index_scheme` of `revision_marking`. Such a reference stands for the key of the item that has the ID, in General or in any other standard, and the key is looked up in the list, so a change of the list changes the item and leaves the reference as it is. An item renamed by a sync keeps its ID, so the reference follows it. When a change takes the item away and another standard has one of its name, the reference gets the ID of that one; when symbols of a released page would have to change for it, the change is refused, naming the page. When an item file is deleted by hand, nothing can refuse it: the check `standards` then warns of the choice whose item no standard has any more. When an arrangement comes from another standard after `set_standards`, `pin_library_item`, `copy_library_item`, `remove_library_item` or `sync_library`, its symbols are placed by it again on the pages that can change. A change after which no standard would have an arrangement symbols use, or the check scheme, the revision style or the numbering scheme of the revision index chosen, is refused. While a standard shadows them, the commands that change these items refuse it, also `set_check`, `set_message_level`, `set_message_type` and `import_check_scheme`, which change the check scheme in use. `list_property_schemes` and `list_check_schemes` give `standard`.
 

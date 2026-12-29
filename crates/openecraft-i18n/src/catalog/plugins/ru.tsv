@@ -456,6 +456,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Заново создаёт страницы блоков отчётов на уровне структуры и ниже; остальные блоки и фиксированные страницы остаются без изменений
 Generates the program of the busbar machine: cuts, punched holes and bends	Создаёт программу станка для обработки шин: резы, пробитые отверстия и гибы
 Give a device tag or a part number	Укажите обозначение устройства или номер изделия
+Give a macro or the name of one the project has	Укажите макрос или имя макроса проекта
 Give either a page or a building and a level	Укажите либо страницу, либо здание и уровень
 Give either view or definition	Укажите либо view, либо definition
 Give only one of {}	Укажите только одно из {}
@@ -744,6 +745,7 @@ Machine of that face (empty: the sheet machine)	Станок этой повер
 Machine of the copper bars	Станок для медных шин
 Machine of the sheet metal faces	Станок для листовых поверхностей
 Machine {} is in use	Станок {} используется
+Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Макрос библиотеки (по умолчанию: её единственный макрос) или проекта; макрос с этим именем из стандартов проекта имеет приоритет
 Macro that generates its schematic	Макрос, создающий его схему
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Коэффициент эксплуатации: доля света, остающаяся при состарившихся лампах и загрязнённых поверхностях, больше 0 до 1 (по умолчанию 0.8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Делает функцию главной функцией её устройства: другие его символы главной функции становятся вспомогательными
@@ -841,6 +843,7 @@ Name, e.g. the location +M1	Имя, например место установк
 Name, parameters, formulas and page conditions of a project template	Имя, параметры, формулы и условия листов шаблона проекта
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Имя: поворот в градусах против часовой стрелки (90 читается снизу вверх); без смещений 90 или 270 у вертикальной точки размещает текст вдоль проводника, другой угол поворачивает его вокруг якоря
 Native macro JSON, or a macro library (JSON) with the macro given by name	Нативный макрос в JSON или библиотека макросов (JSON) с макросом, указанным по имени
+Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Нативный макрос в JSON или библиотека макросов (JSON) с макросом, указанным по имени; без него — макрос проекта с этим именем
 Navigators and lists of objects as definitions	Навигаторы и списки объектов в виде определений
 New corners of the outline in mm	Новые углы контура в мм
 New device tag	Новое обозначение устройства
@@ -1382,7 +1385,7 @@ Step {} of the batch ({}): {}	Шаг {} пакета ({}): {}
 Step {} of the batch names no command	Шаг {} пакета не называет команду
 Step {} of the batch: its args must be a JSON object	Шаг {} пакета: его args должны быть объектом JSON
 Step {} of the batch: unknown command {}	Шаг {} пакета: неизвестная команда {}
-Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	Шаги через ; или с новой строки: press <обозначение>, release <обозначение>, set <обозначение> on|off, wait <секунды>, expect <обозначение> on|off|works|idle, expect <обозначение> voltage|current|power >|< <значение>; для переменной ПЛК (имя или адрес) также set <переменная> on|off|<число>, free <переменная>, expect <переменная> on|off, expect <переменная> =|>|< <число>; fault <обозначение> short|open|earth, repair <обозначение>, expect <обозначение> forward|reverse; для движения (его имя) set <движение> on|off|<процент>, expect <движение> on|off|forward|reverse, expect <движение> =|>|< <процент>
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>. The waits of one call or scenario together take at most 3600 s	Шаги через ; или с новой строки: press <обозначение>, release <обозначение>, set <обозначение> on|off, wait <секунды>, expect <обозначение> on|off|works|idle, expect <обозначение> voltage|current|power >|< <значение>; для переменной ПЛК (имя или адрес) также set <переменная> on|off|<число>, free <переменная>, expect <переменная> on|off, expect <переменная> =|>|< <число>; fault <обозначение> short|open|earth, repair <обозначение>, expect <обозначение> forward|reverse; для движения (его имя) set <движение> on|off|<процент>, expect <движение> on|off|forward|reverse, expect <движение> =|>|< <процент>. Все ожидания одного вызова или сценария вместе длятся не более 3600 с
 Stock bar	Складская заготовка
 Stock length of rails, ducts and busbars	Складская длина реек, каналов и сборных шин
 Stock length of the bars	Складская длина шин

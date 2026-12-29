@@ -316,7 +316,9 @@ another standard the kinds that belong to a standard ([plan 3.6](../roadmap/plan
   (`component_classes`). They are written as the macro library has them, tags as text, so their hash is that of the same
   macro in any other project. The first save or commit of a folder of layout 30 only raises its layout; a project
   without such a macro gets no other file or key. Older builds refuse a folder of layout 31 by its layout and an archive
-  of it by the archive version 22.
+  of it by the archive version 22. Those of the other standards (plan 3.6 PR 9) are the files
+  `library/<standard>/component_class/<stem>.json` of the same layout and archive version: no release and no build of
+  layout 31 wrote any before, and one that finds them leaves them alone.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds and the pinned items are the field
   `Project::standards`, kept in the index
   (`project.json`; none while General is alone); General's items stay the project's own
@@ -1629,7 +1631,8 @@ it runs at once on the calling thread; the command line and the servers do not u
   may be replaced, the save looks at it once more (`LastLook`): one changed since stays as it is. A folder is looked at
   once the save has its turn (`.save/turn`) and before it changes anything (`ProjectFolder::save_over_if`), a file or
   split project before its new content is written beside it. A save on the thread of the window, where no job can save,
-  takes the same look.
+  takes the same look. A Save as that waits for the files of the project (`App::after_files`) looks when it runs, and compares
+  with the project as it was when the user agreed.
 - **Save as a file,** and Save of a project in one (`Session::save_file_beside`, `Kind::File`): the front end gives the
   function that writes it (backup, check for a newer format, a file beside it renamed over; a split project only its
   changed files), the job runs it. The record of the counter is kept before the file is written. The edits made meanwhile
@@ -1653,6 +1656,20 @@ it runs at once on the calling thread; the command line and the servers do not u
   Cancel brings the window back. In a minimised window `App::logic` goes on with it (`App::leave_hidden`), which gets the
   request to close once: the window is shown only for a question or an error. A fold that failed a moment ago is not tried again on the window's thread (`Session::failed_just_now`): the question about unsaved changes
   comes at once, and the last try is made as the session ends.
+- **What needs the files with the last edits** (`App::after_files`, `openecraft/src/app/after_files.rs`) waits in the frames in the
+  same way: the commit, pull, merge and switch of the Git pane, creating, updating, merging, showing and discarding a branch,
+  the library sync and sending items back, the import of forms and property definitions, Save as, a copy, an archive, a file
+  read to compare or insert, the project database, and opening another project over this one. One waits after the other, in the
+  order asked for, each for the project it was asked for; leaving the project comes after all of them. Closing the program
+  waits for the saves and copies among them, stays when one fails, and drops the rest, which is told; closing the window of a
+  project does the same for that project. Cancel in the status bar
+  takes them back. While another project waits to be opened the window shows only that, and changes made since the user agreed
+  to leave the one before are asked about (`App::open_over`). What the user edits meanwhile is written first, three times at most;
+  then the function folds itself. Where another project or branch is shown by then it is not done, and that is told; a project saved as another file meanwhile
+  is the same one. After
+  a fold that failed it runs and refuses with the reason (`Session::fold_settled`). The panes grey out what waits. The state of
+  the repository is read once the last edits are in the files. A Save while the files of a split project are read is
+  made after the read (`Session::save_after_read`), or not at all when they cannot be read.
 - **The lease of a share** is read by a job before the steps of guests are taken (`Session::lease_read`); they wait for it. It is
   a second old at most, else it is read again: what fences a confirmation is the check after the flush, as before.
 - **Save as of a branch** takes any of these ways. The branch is written as ever while the job runs, has every step made
@@ -1686,7 +1703,7 @@ it runs at once on the calling thread; the command line and the servers do not u
 - **Who waits** (`Session::finish_fold`, `Session::wait_folded`): closing or replacing the project, the start of a Save as, the
   switch to a branch, an archive, a copy, a new project ID, the project database, a project read to compare or insert,
   the library sync, the assistant's reads of the folder, a fold another program asks for
-  and the merge with files another program changed. The watch of the library files looks again once the fold is over.
+  and the merge with files another program changed. In the editor most of them have waited in the frames before (above) and find nothing left. The watch of the library files looks again once the fold is over.
 - **Drawings.** The fold loads the drawings whose files it writes over; until it is over the window drops no drawing and
   puts none on disk (`FolderGraphics::set_folding`).
 - **Failures.** An error, or a panic of the job, is told and tried again as before; the journal keeps the lines. The tests
@@ -1701,10 +1718,12 @@ What still runs on the window's thread:
   for the write of the autosave before, 30 seconds earlier, should that still run;
 - putting the files another program changed in place once they are read: the changes are made on the steps for undo too;
 - the folds of functions that need the files at once (`Session::fold_now`, `Session::fold_committed`), with the read of files
-  another program changed: a commit, pull, merge or switch in the Git pane, the library sync and sending items back to a library,
-  the import of forms and of property definitions, the assistant's reads of the library history, a Save made while files of a
-  split project are read or that cannot be made beside the window, and what was edited while the project was about to be left. They wait for the lock of the folder, up to 10 s;
-- the last write of a branch, and a job that holds the files while the project is left: a merge of git is asked to stop;
+  another program changed: the assistant's reads of the library history, whose call is answered on the window's thread, a Save
+  that cannot be made beside the window, and what was changed while the project was about to be left, or by somebody who does not
+  pause while a function waits for the files. They wait for the lock of the folder, up to 10 s;
+- one more try of a branch whose write failed, when it is left, and a job that holds the files while the project is left: a merge
+  of git is asked to stop;
+- the read of a master library, which may be on a slow share;
 - the second try of a Save whose job failed for another reason than the lock;
 - a session that takes the place of a host that went (`Session::take_over`): the claim of the lease, the connection to the
   next host and the read of the folder. Between the claim and the end of the read the session would be the host with a

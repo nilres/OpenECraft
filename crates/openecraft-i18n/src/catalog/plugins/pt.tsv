@@ -457,6 +457,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Gera novamente as páginas dos blocos de relatório de um nível de estrutura e dos níveis abaixo; os outros blocos e as páginas fixas ficam como estão
 Generates the program of the busbar machine: cuts, punched holes and bends	Gera o programa da máquina de processamento de barramentos: cortes, furos puncionados e dobras
 Give a device tag or a part number	Informe uma identificação de dispositivo ou um número de peça
+Give a macro or the name of one the project has	Indique uma macro ou o nome de uma macro do projeto
 Give either a page or a building and a level	Informe uma página ou um edifício e um nível
 Give either view or definition	Informe view ou definition, não ambos
 Give only one of {}	Informe somente um de {}
@@ -745,6 +746,7 @@ Machine of that face (empty: the sheet machine)	Máquina dessa face (vazio: a m�
 Machine of the copper bars	Máquina das barras de cobre
 Machine of the sheet metal faces	Máquina das faces de chapa
 Machine {} is in use	A máquina {} está em uso
+Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	Macro da biblioteca (padrão: sua única macro) ou do projeto; a que as normas do projeto têm com este nome vem primeiro
 Macro that generates its schematic	Macro que gera seu esquema elétrico
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Fator de manutenção: a parcela da luz que resta com lâmpadas envelhecidas e superfícies sujas, acima de 0 até 1 (padrão 0,8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	Torna uma função a função principal do seu dispositivo: os outros símbolos de função principal dele passam a ser auxiliares
@@ -842,6 +844,7 @@ Name, e.g. the location +M1	Nome, por exemplo, a localização +M1
 Name, parameters, formulas and page conditions of a project template	Nome, parâmetros, fórmulas e condições de página de um modelo de projeto
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nome: rotação em graus no sentido anti-horário (90 lê-se de baixo para cima); sem deslocamentos, 90 ou 270 num ponto vertical coloca-o ao longo do condutor, outro ângulo roda-o em torno da sua âncora
 Native macro JSON, or a macro library (JSON) with the macro given by name	Macro nativa em JSON, ou uma biblioteca de macros (JSON) com a macro indicada pelo nome
+Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	Macro nativa em JSON, ou uma biblioteca de macros (JSON) com a macro indicada pelo nome; sem ela, a macro que o projeto tem com esse nome
 Navigators and lists of objects as definitions	Navegadores e listas de objetos como definições
 New corners of the outline in mm	Novos cantos do contorno em mm
 New device tag	Novo identificador de dispositivo
@@ -1383,7 +1386,7 @@ Step {} of the batch ({}): {}	Etapa {} do lote ({}): {}
 Step {} of the batch names no command	A etapa {} do lote não indica nenhum comando
 Step {} of the batch: its args must be a JSON object	Etapa {} do lote: seus args devem ser um objeto JSON
 Step {} of the batch: unknown command {}	Etapa {} do lote: comando desconhecido {}
-Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	Passos separados por ; ou quebras de linha: press <identificador>, release <identificador>, set <identificador> on|off, wait <segundos>, expect <identificador> on|off|works|idle, expect <identificador> voltage|current|power >|< <valor>; para uma variável do CLP (nome ou endereço) também set <variável> on|off|<número>, free <variável>, expect <variável> on|off, expect <variável> =|>|< <número>; fault <identificador> short|open|earth, repair <identificador>, expect <identificador> forward|reverse; para um movimento (seu nome) set <movimento> on|off|<porcentagem>, expect <movimento> on|off|forward|reverse, expect <movimento> =|>|< <porcentagem>
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>. The waits of one call or scenario together take at most 3600 s	Passos separados por ; ou quebras de linha: press <identificador>, release <identificador>, set <identificador> on|off, wait <segundos>, expect <identificador> on|off|works|idle, expect <identificador> voltage|current|power >|< <valor>; para uma variável do CLP (nome ou endereço) também set <variável> on|off|<número>, free <variável>, expect <variável> on|off, expect <variável> =|>|< <número>; fault <identificador> short|open|earth, repair <identificador>, expect <identificador> forward|reverse; para um movimento (seu nome) set <movimento> on|off|<porcentagem>, expect <movimento> on|off|forward|reverse, expect <movimento> =|>|< <porcentagem>. As esperas de uma chamada ou cenário duram juntas no máximo 3600 s
 Stock bar	Barra em estoque
 Stock length of rails, ducts and busbars	Comprimento em estoque de trilhos, canaletas e barramentos
 Stock length of the bars	Comprimento em estoque das barras

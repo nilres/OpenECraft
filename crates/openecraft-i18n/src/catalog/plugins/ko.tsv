@@ -452,6 +452,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	구조 수준과 그 하위의 보고서 블록 페이지를 다시 생성합니다. 다른 블록과 고정 페이지는 그대로 유지됩니다
 Generates the program of the busbar machine: cuts, punched holes and bends	부스바 가공기 프로그램(절단, 펀칭 구멍 및 굽힘)을 생성합니다
 Give a device tag or a part number	장치 태그 또는 부품 번호를 입력하십시오
+Give a macro or the name of one the project has	매크로 또는 프로젝트에 있는 매크로의 이름을 지정하십시오
 Give either a page or a building and a level	페이지 또는 건물과 층 중 하나를 지정하세요
 Give either view or definition	view 또는 definition 중 하나만 지정하십시오
 Give only one of {}	{} 중 하나만 지정하십시오
@@ -733,6 +734,7 @@ Machine of that face (empty: the sheet machine)	해당 면의 기계(비워 두�
 Machine of the copper bars	동바의 기계
 Machine of the sheet metal faces	판금 면의 기계
 Machine {} is in use	기계 {}이(가) 사용 중입니다
+Macro of the library (default: its only macro) or of the project; one the standards of the project have under this name comes first	라이브러리의 매크로(기본값: 유일한 매크로) 또는 프로젝트의 매크로. 프로젝트의 표준에 이 이름의 매크로가 있으면 그것이 우선합니다
 Macro that generates its schematic	회로도를 생성하는 매크로
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	보수율: 노후한 램프와 더러워진 표면에서 남는 빛의 비율, 0 초과 1 이하 (기본값 0.8)
 Makes a function the main function of its device: its other symbols of a main function become auxiliary	기능을 해당 장치의 주 기능으로 만듭니다. 장치의 다른 주 기능 심볼은 보조 기능이 됩니다
@@ -828,6 +830,7 @@ Name, e.g. the location +M1	이름(예: 위치 +M1)
 Name, parameters, formulas and page conditions of a project template	프로젝트 템플릿의 이름, 매개 변수, 수식 및 페이지 조건
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	이름: 시계 반대 방향 회전 각도. 90은 아래에서 위로 읽음. 오프셋이 없으면 수직 점에서 90 또는 270은 도체를 따라 배치하고, 다른 각도는 앵커를 중심으로 회전
 Native macro JSON, or a macro library (JSON) with the macro given by name	고유 형식 매크로 JSON 또는 이름으로 지정한 매크로가 있는 매크로 라이브러리(JSON)
+Native macro JSON, or a macro library (JSON) with the macro given by name; without it the macro the project has under that name	고유 형식 매크로 JSON 또는 이름으로 지정한 매크로가 있는 매크로 라이브러리(JSON). 없으면 프로젝트에 있는 그 이름의 매크로
 Navigators and lists of objects as definitions	정의로 된 탐색기와 객체 목록
 New corners of the outline in mm	윤곽의 새 꼭짓점(mm)
 New device tag	새 장치 태그
@@ -1363,7 +1366,7 @@ Step {} of the batch ({}): {}	배치의 단계 {} ({}): {}
 Step {} of the batch names no command	배치의 단계 {}에 명령이 없습니다
 Step {} of the batch: its args must be a JSON object	배치의 단계 {}: args는 JSON 객체여야 합니다
 Step {} of the batch: unknown command {}	배치의 단계 {}: 알 수 없는 명령 {}
-Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	단계(; 또는 줄 바꿈으로 구분): press <태그>, release <태그>, set <태그> on|off, wait <초>, expect <태그> on|off|works|idle, expect <태그> voltage|current|power >|< <값>; PLC의 변수(이름 또는 주소)에는 추가로 set <변수> on|off|<숫자>, free <변수>, expect <변수> on|off, expect <변수> =|>|< <숫자>; fault <태그> short|open|earth, repair <태그>, expect <태그> forward|reverse; 모션(그 이름)에는 set <모션> on|off|<퍼센트>, expect <모션> on|off|forward|reverse, expect <모션> =|>|< <퍼센트>
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>. The waits of one call or scenario together take at most 3600 s	단계(; 또는 줄 바꿈으로 구분): press <태그>, release <태그>, set <태그> on|off, wait <초>, expect <태그> on|off|works|idle, expect <태그> voltage|current|power >|< <값>; PLC의 변수(이름 또는 주소)에는 추가로 set <변수> on|off|<숫자>, free <변수>, expect <변수> on|off, expect <변수> =|>|< <숫자>; fault <태그> short|open|earth, repair <태그>, expect <태그> forward|reverse; 모션(그 이름)에는 set <모션> on|off|<퍼센트>, expect <모션> on|off|forward|reverse, expect <모션> =|>|< <퍼센트>. 한 번의 호출 또는 한 시나리오의 대기 시간은 모두 합쳐 최대 3600 s입니다
 Stock bar	원자재 바
 Stock length of rails, ducts and busbars	레일, 덕트 및 부스바의 재고 길이
 Stock length of the bars	바의 재고 길이

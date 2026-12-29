@@ -91,6 +91,7 @@ mod plugs_ui;
 mod tables_ui;
 mod pages_ui;
 mod page_dnd;
+mod after_files;
 mod part_drop;
 mod sections_ui;
 mod potentials_ui;
@@ -253,8 +254,15 @@ pub struct App {
     discard: crate::session::Guard<Replace>,
     /// What leaves a project and waits for its folder, with the project it was asked for ([`App::go_on_leaving`]).
     leaving: Option<(u32, Replace)>,
-    /// The project whose folder is reorganised once its files are written.
-    reorganizing: Option<u32>,
+    /// What waits for the files of a project with its last edits ([`App::go_on_after_files`]).
+    after_files: Vec<after_files::AfterFiles>,
+    /// Opens a project over one edited since the user agreed to leave it, once that is agreed too ([`Replace::Opened`]).
+    opening: Option<files::OpenUpgraded>,
+    /// How many failures were told.
+    failures: u64,
+    /// How many saves to another file and copies were not made, and how many when closing was asked for.
+    unmade: u64,
+    unmade_before: u64,
     /// A project of an older file format that waits for the user to agree to upgrade it.
     upgrade: crate::session::Guard<files::Upgrade>,
     /// Projects whose save waits for the user to agree to the newest file format.
@@ -777,7 +785,11 @@ impl App {
             manage_layouts: None,
             discard: Default::default(),
             leaving: None,
-            reorganizing: None,
+            after_files: Vec::new(),
+            opening: None,
+            failures: 0,
+            unmade: 0,
+            unmade_before: 0,
             upgrade: Default::default(),
             raised: Vec::new(),
             replaces: Vec::new(),
@@ -948,7 +960,7 @@ impl App {
                         app.check_last_merge(ctx, &path);
                         app.session.replace(prj, Some(path), Some(read));
                     });
-                    app.ask_upgrade(&cc.egui_ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, open, decline: App::detach });
+                    app.ask_upgrade(&cc.egui_ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, open, leaves: None, decline: App::detach });
                 }
                 // A newer format, say: the copy of the last session is not attached to it.
                 Err(e) => {
@@ -967,7 +979,7 @@ impl App {
             match older_file(&path) {
                 Ok(Some((conv, read))) => {
                     let keep = files::Keep::Backup(path.clone(), read);
-                    let up = files::Upgrade { name: path, conv, keep, question: String::new(), note: None, handle: None, open: Box::new(|_, _| {}), decline: App::detach };
+                    let up = files::Upgrade { name: path, conv, keep, question: String::new(), note: None, handle: None, open: Box::new(|_, _| {}), leaves: None, decline: App::detach };
                     app.ask_upgrade(&cc.egui_ctx, up);
                 }
                 Ok(None) => {}
@@ -1304,7 +1316,7 @@ impl App {
                         app.notify_warning(ctx, merged);
                     }
                 });
-                self.ask_upgrade(ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, open, decline: App::detach });
+                self.ask_upgrade(ctx, files::Upgrade { name, conv, keep, question: String::new(), note: None, handle: None, open, leaves: None, decline: App::detach });
             }
             Err(e) => {
                 // The copy may be the only one of what the folder lost: nothing replaces it unasked.
@@ -1360,6 +1372,18 @@ impl App {
         self.post(ctx, Message { text: msg.into(), detail: String::new(), level: crate::style::Level::Error });
     }
 
+    /// The rows of the panes that show views of the project, before they are drawn.
+    fn update_panes(&mut self, ctx: &egui::Context) {
+        self.devices_pane.update(ctx, &mut self.session, &self.plugins, &self.shell.pane_views, &self.work_area);
+        self.connections_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.cables_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.plc_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.strips_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.unplaced_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views, &self.parts_db);
+        self.check_ui.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.review_ui.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+    }
+
     /// Tells the notes, the failed save and the files changed by another program of the
     /// last commit.
     fn tell_session_notes(&mut self, ctx: &egui::Context) {
@@ -1403,6 +1427,7 @@ impl App {
 
     /// [`App::post`] at the time `time` of the input (0 before the first frame).
     fn post_at(&mut self, time: f64, msg: Message) {
+        self.failures += u64::from(msg.level == crate::style::Level::Error);
         self.messages.push(msg.clone());
         if self.messages.len() > 50 {
             self.messages.remove(0);
@@ -1421,19 +1446,16 @@ impl App {
             self.activate(crate::projects::MAIN);
         }
         let close = matches!(r, Replace::Close { .. });
-        if !self.folders_settled() {
+        if !self.folders_settled() || !self.after_files.is_empty() {
             if close || !matches!(self.leaving, Some((_, Replace::Close { .. }))) {
                 self.leaving = Some((self.current, r));
+                self.unmade_before = self.unmade;
             }
             ctx.request_repaint();
             return;
         }
-        // A folder to reorganise waits on.
-        let reorganizing = self.reorganizing;
         self.stay();
-        self.reorganizing = reorganizing;
         self.fold_projects();
-        self.tell_notes(ctx);
         if !self.copies_done(ctx, close) {
             return;
         }
@@ -1475,6 +1497,14 @@ impl App {
             }
             Replace::Shared(name) => self.remote.open(&name),
             Replace::Copy => self.remote.copy(),
+            Replace::Opened(project) => {
+                let Some(open) = self.opening.take() else { return };
+                if self.session_of(project).is_none() {
+                    return self.tell_dropped(ctx);
+                }
+                self.bring_to_front(project);
+                open(self, ctx);
+            }
             Replace::Vault(file) => self.vault.download(*file, crate::vault::Use::Project),
             Replace::Close { restart } => {
                 // One the question about unsaved changes was asked over.
@@ -1646,6 +1676,7 @@ impl App {
 
     /// The views start on the state of the project that came in its place.
     fn show_project_state(&mut self) {
+        openecraft_ui::row_menu::close_all();
         self.bulk_replace = Default::default();
         self.editor.selection.clear();
         self.editor.project_replaced();
@@ -1662,6 +1693,7 @@ impl App {
     /// `read_only`: another tab of the browser edits the folder; it is shown, never written, and
     /// takes no edit on opening.
     fn replace_project_in(&mut self, fs: Option<openecraft_core::fsys::Fs>, read_only: bool, prj: Project, file_name: Option<String>) {
+        openecraft_ui::row_menu::close_all();
         self.drop_waiting();
         self.rename_cable = None;
         self.replace_symbol = None;
@@ -2349,10 +2381,10 @@ impl App {
 }
 
 impl eframe::App for App {
-    /// Tab picks the next routing of the connection symbol tool while no widget has
+    /// Tab picks the next routing of the connection symbol tool, or the other type of the interruption point tool, while no widget has
     /// the keyboard focus, instead of moving the focus to the first widget.
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
-        if matches!(self.editor.tool, crate::editor::Tool::Junction(_)) && ctx.memory(|m| m.focused().is_none()) {
+        if (matches!(self.editor.tool, crate::editor::Tool::Junction(_)) || self.editor.places_point()) && ctx.memory(|m| m.focused().is_none()) {
             for _ in 0..self.editor.shortcuts.take_tab(raw_input, crate::shortcuts::Action::NextRouting) {
                 self.editor.next_routing();
             }
@@ -2407,7 +2439,7 @@ impl eframe::App for App {
         self.poll_written(&ctx);
         // While a project folder is read nothing changes the project it is to replace: the
         // question about unsaved changes was asked before the read. Jobs and agents wait.
-        if self.reading.is_none() {
+        if self.reading.is_none() && self.opens_after_files().is_none() {
             self.poll_jobs(&ctx);
             self.run_waiting(&ctx, windows_were_busy);
         }
@@ -2430,7 +2462,7 @@ impl eframe::App for App {
         }
         let actions = self.parts_ui.poll_server(&ctx, &mut self.parts_db);
         self.parts_actions(&ctx, actions);
-        if self.reading.is_none() {
+        if self.reading.is_none() && self.opens_after_files().is_none() {
             self.assistant_frame(&ctx);
         }
 
@@ -2445,8 +2477,8 @@ impl eframe::App for App {
             self.opening_window(ui, progress);
             return;
         }
-        // A project folder being read: no edit of the project it replaces meanwhile.
-        if let Some(name) = self.reading.as_ref().map(|r| r.name.clone()) {
+        // A project folder being read, or waiting for the files of those open: no edit of the project it replaces meanwhile.
+        if let Some(name) = self.reading.as_ref().map(|r| r.name.as_str()).or(self.opens_after_files()).map(str::to_string) {
             self.reading_window(ui, &name);
             return;
         }
@@ -2460,14 +2492,7 @@ impl eframe::App for App {
         self.scroll_nav = now != self.last_selection;
         self.last_selection = now;
         // While the index is in the session: the panes drawn last frame ask for their views.
-        self.devices_pane.update(&ctx, &mut self.session, &self.plugins, &self.shell.pane_views, &self.work_area);
-        self.connections_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
-        self.cables_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
-        self.plc_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
-        self.strips_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views);
-        self.unplaced_pane.update(&mut self.session, &self.plugins, &self.shell.pane_views, &self.parts_db);
-        self.check_ui.update(&mut self.session, &self.plugins, &self.shell.pane_views);
-        self.review_ui.update(&mut self.session, &self.plugins, &self.shell.pane_views);
+        self.update_panes(&ctx);
         let idx = std::mem::take(&mut self.session.index);
 
         self.load_languages(&ctx);
@@ -2497,10 +2522,7 @@ impl eframe::App for App {
         self.probe_repaint(&ctx);
 
         let can_commit = self.commit_frame(&ctx);
-        let close = matches!(self.discard.pending(), Some(Replace::Close { .. }));
-        if let Some(r) = self.discard.after_save(!self.unsaved_projects(close).is_empty(), self.saves_under_way()) {
-            self.perform(&ctx, r);
-        }
+        self.go_on_after_save(&ctx);
         if self.save_untold() {
             ctx.request_repaint();
         }

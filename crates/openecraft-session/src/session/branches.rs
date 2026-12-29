@@ -110,7 +110,7 @@ impl Session {
     /// The folder has the project as it is shown: a branch starts from it, and it is read from there again.
     fn folder_written(&mut self) -> Result<(), String> {
         self.commit(true);
-        self.fold_now();
+        self.fold_settled();
         if self.lost || self.in_folder() != Some(self.history.state()) {
             return Err(tr("Save the project first: its folder does not have the last changes").into());
         }
@@ -367,6 +367,12 @@ impl Session {
     /// The steps of the branch shown are being written beside the window.
     pub(super) fn is_writing_branch(&self) -> bool {
         self.on_branch.as_ref().is_some_and(|on| on.writing.is_some())
+    }
+
+    /// Every step of the branch shown is in its file, or could not be written: that is tried again when it is left.
+    pub(super) fn is_branch_settled(&self) -> bool {
+        let (state, last) = (Some(self.history.state()), self.last_entry());
+        self.on_branch.as_ref().is_none_or(|on| on.writing.is_none() && (on.written == state || on.failed == state || on.discarded == Some(last)))
     }
 
     /// Takes what the project changed since the start of the branch shown into it, as one undo step of the branch

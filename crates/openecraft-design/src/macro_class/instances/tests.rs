@@ -168,3 +168,41 @@ fn updating_the_macros_keeps_what_the_configurations_need() {
     macro_boxes::update(&mut plain, &lib);
     assert!(plain.component_classes.is_empty());
 }
+
+#[test]
+fn the_standards_of_the_project_decide_on_the_macros_of_a_configuration() {
+    let mut lib = library();
+    // The drive of acme has no starter of its own.
+    let mut acme = lib.macros[1].clone();
+    acme.components.truncate(1);
+    let mut prj = Project::default();
+    prj.standards.libraries.entry("acme".into()).or_default().component_class.push(acme.into());
+    prj.standards.order = vec!["acme".into()];
+    let id = create(&mut prj, &lib, "North", "Station").unwrap();
+    let of_acme = ["", "pump[1]", "pump[1]/power", "pump[2]", "pump[2]/power"];
+    assert_eq!(on(&prj, id), of_acme);
+    // It stays in its standard alone, also when the library has a newer one.
+    lib.macros[1].description = "Newer".into();
+    macro_boxes::update(&mut prj, &lib);
+    assert!(macros::kept(&prj, "Drive").is_none() && macros::kept(&prj, "Pump").is_some());
+    assert_eq!((on(&prj, id), missing(&prj, instance(&prj, id))), (of_acme.map(String::from).to_vec(), vec![]));
+    assert!(contained(&prj, instance(&prj, id)).iter().any(|m| m.name == "Drive"));
+    // Off the list the project lacks it, and an update brings that of the library.
+    prj.standards.order.clear();
+    assert_eq!(missing(&prj, instance(&prj, id)), ["Drive"]);
+    macro_boxes::update(&mut prj, &lib);
+    assert_eq!(macros::kept(&prj, "Drive").unwrap().description, "Newer");
+    assert_eq!(on(&prj, id).last().unwrap(), "pump[2]/starter");
+}
+
+#[test]
+fn a_box_of_a_macro_without_parameters_can_be_changed_when_a_configuration_has_it() {
+    let lib = library();
+    let mut prj = Project::default();
+    prj.standards.libraries.entry("acme".into()).or_default().component_class.push(lib.macros[2].clone().into());
+    prj.standards.order = vec!["acme".into()];
+    let b = macro_boxes::MacroBox { name: "Pump".into(), ..Default::default() };
+    assert!(macro_boxes::changeable(&prj, &b).is_none());
+    create(&mut prj, &lib, "North", "Station").unwrap();
+    assert!(macros::kept(&prj, "Pump").is_none() && macro_boxes::changeable(&prj, &b).is_some());
+}

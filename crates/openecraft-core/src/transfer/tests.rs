@@ -771,6 +771,17 @@ fn a_macro_with_parameters_comes_along_with_its_box_unless_the_target_has_its_ow
     let copied = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
     assert!(copied.macros.is_empty());
     assert_eq!(to.component_classes[0].description, "own");
+
+    // Of a standard of the source: that one comes along, into General, unless a standard of the target has its own.
+    src.standards.order = vec!["acme".into()];
+    src.standards.libraries.entry("acme".into()).or_default().component_class.push(class("acme").into());
+    let mut to = Project::new_default();
+    let copied = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    assert_eq!((copied.macros, to.component_classes[0].description.as_str()), (vec!["Motor".to_string()], "acme"));
+    let mut to = Project::new_default();
+    to.standards = src.standards.clone();
+    let copied = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    assert!(copied.macros.is_empty() && to.component_classes.is_empty());
 }
 
 #[test]

@@ -148,12 +148,33 @@ pointeur sur ce texte montre les différences, tout comme `update_macro` avec `d
 (`differences`), qui ne change rien. La mise à jour reprend la nouvelle version dans le projet.
 Le projet garde aussi chaque macro qu'une configuration (ci-dessous) peut contenir.
 
+**Macros d'une norme** : une norme du projet peut contenir des macros de fenêtre et de page,
+trouvées par leur nom, p. ex. `motors/direct_on_line/3_kw`. La première norme de la liste qui a
+ce nom donne la macro, quel que soit le contenu de la bibliothèque de macros ; sans elle, c'est
+la macro de la bibliothèque, puis la copie que le projet garde. Le volet Macros, le centre
+d'insertion, le configurateur, la préplanification et les commandes l'insèrent tous ainsi, et
+`insert_macro` avec `name` seul n'a besoin d'aucune bibliothèque. Après un changement de la
+liste, les boîtes sont signalées comme modifiées dans la bibliothèque et la mise à jour leur
+donne la macro de la norme. Une boîte d'une telle macro n'est pas réenregistrée dans la
+bibliothèque. `copy_library_item` (`kind` `component_class`) copie dans une norme une macro à
+paramètres que le projet garde ; la synchronisation avec la bibliothèque maître de la norme
+apporte les siennes. C'est la copie du projet qui est copiée, pas la macro de la bibliothèque de
+macros : si celle-ci est plus récente, mettez d'abord les boîtes à jour, sinon elles reviennent à
+l'ancienne. Une macro sans paramètres n'est gardée dans un projet que pour une
+configuration (ci-dessous) ; toute autre n'entre dans une norme que comme fichier dans
+`library/<norme>/component_class/`. Les macros qu'une configuration contient sont trouvées dans
+le même ordre, et celle d'une norme n'est pas copiée à côté.
+
 Une boîte de macro placée garde les valeurs données, et `set_macro_values` les modifie sur place,
 la variante aussi : une prise simple devient triple avec USB et garde son repère d'appareil, ses
 fils et les textes modifiés à la main. Une page insérée depuis une macro avec des
 paramètres a aussi une boîte de macro. Seul ce que les valeurs changent est écrit, aussi par-dessus
 une modification manuelle, que la réponse nomme. La modification est refusée quand un fil qui
-n'est pas de la macro perdrait son point de connexion, et le message nomme le fil. La mise à jour
+n'est pas de la macro perdrait son point de connexion, et le message nomme le fil. Les valeurs
+changent selon la macro à partir de laquelle la boîte a été placée, même si une norme en a
+entre-temps une autre de ce nom ; si le projet n'a plus cette macro, la modification est refusée
+jusqu'à la mise à jour de la boîte. Celle-ci peut aussi être refusée, à cause d'un fil ou d'un élément
+désactivé, et nomme la raison : réglez-la d'abord, puis mettez à jour et modifiez les valeurs. La mise à jour
 procède de même quand la macro change ; une boîte dont la macro n'accepte plus les valeurs, ou
 que ses fils empêchent de changer, reste telle quelle et est nommée. Une entrée que la macro donne
 à un symbole se modifie dans la macro, pas dans le symbole. La vérification *Valeurs des macros

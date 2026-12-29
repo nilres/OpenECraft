@@ -71,18 +71,31 @@ impl Gated {
         self.set(|g| g.pass = None);
     }
 
+    /// A test that failed leaves its session with the gate shut: what the session still writes passes.
+    fn let_go(&self) {
+        if std::thread::current().id() == self.window && std::thread::panicking() {
+            let mut g = self.gate.lock().unwrap_or_else(|e| e.into_inner());
+            (g.pass, g.frozen, g.stuck, g.unflushed) = (None, false, false, false);
+            self.moved.notify_all();
+        }
+    }
+
     fn pass(&self) -> io::Result<()> {
+        self.let_go();
         let mut g = self.gate.lock().unwrap();
         if std::thread::current().id() != self.window {
+            let start = std::time::Instant::now();
             while g.pass == Some(0) {
                 g.waiting = true;
-                self.moved.notify_all();
-                let (gate, waited) = self.moved.wait_timeout(g, PATIENCE).unwrap();
-                g = gate;
-                if waited.timed_out() && g.pass == Some(0) {
-                    eprintln!("the gate stayed shut for {PATIENCE:?}: the change fails");
+                let left = PATIENCE.saturating_sub(start.elapsed());
+                if left.is_zero() {
+                    eprintln!("the gate stayed shut for {PATIENCE:?}: the change fails, and the gate opens");
+                    (g.pass, g.waiting) = (None, false);
+                    self.moved.notify_all();
                     return Err(io::Error::new(io::ErrorKind::TimedOut, "the gate of the test stayed shut"));
                 }
+                // Wakes nobody: several changes that wait here would wake each other for ever.
+                g = self.moved.wait_timeout(g, left).unwrap().0;
             }
             g.waiting = false;
             if let Some(n) = &mut g.pass {
@@ -120,6 +133,7 @@ impl Drop for Gated {
 
 impl FileSystem for Gated {
     fn read(&self, path: &Path) -> io::Result<Vec<u8>> {
+        self.let_go();
         // Poisoned by one of the tests.
         let mut g = self.gate.lock().unwrap_or_else(|e| e.into_inner());
         if g.stuck && std::thread::current().id() != self.window {

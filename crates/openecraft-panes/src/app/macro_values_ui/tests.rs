@@ -1,6 +1,6 @@
 use super::*;
 use openecraft_core::geom::p;
-use openecraft_core::macro_boxes;
+use openecraft_core::macros;
 use serde_json::{from_value, json};
 
 fn socket() -> Macro {

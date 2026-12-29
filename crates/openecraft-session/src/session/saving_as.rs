@@ -349,7 +349,8 @@ impl Session {
     /// Why the files another program changed could not be read.
     fn foreign_unread(&self) -> String {
         let file = self.stored_at.as_ref().map(|at| at.display().to_string()).or_else(|| self.file_name.clone()).unwrap_or_default();
-        self.save_error.clone().unwrap_or_else(|| openecraft_i18n::tr_fmt!("Cannot write {}: {}", file, openecraft_i18n::tr("another program changed it")))
+        // The first is told and gone once a frame has shown it.
+        self.save_error.clone().or_else(|| self.fold_error.clone()).unwrap_or_else(|| openecraft_i18n::tr_fmt!("Cannot write {}: {}", file, openecraft_i18n::tr("another program changed it")))
     }
 
     /// The manifest a Save as beside the window writes, until the project moved there.
