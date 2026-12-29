@@ -251,6 +251,11 @@ fn the_clamps_of_a_terminal_are_those_of_its_own_part() {
     own_parts::set_part(&mut prj, &Default::default(), "-X1", Some(&[list[1].id]), Some("OWN.TB")).unwrap();
     let limited = |t: &openecraft_core::strips::Terminal| clamp_at(&prj, PinRef { page: t.page, sym: t.sym, pin: 0 }).is_some();
     assert_eq!(list.iter().map(limited).collect::<Vec<_>>(), [false, true, false, false]);
+    // Terminal 3 on the block of terminal 2 has the part of that block.
+    let upper = &mut prj.pages[list[2].page].symbols[list[2].sym];
+    (upper.level, upper.block) = (Some(2), list[1].id);
+    let limited = |t: &openecraft_core::strips::Terminal| clamp_at(&prj, PinRef { page: t.page, sym: t.sym, pin: 0 }).is_some();
+    assert_eq!(list.iter().map(limited).collect::<Vec<_>>(), [false, true, true, false]);
 }
 
 #[test]

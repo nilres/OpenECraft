@@ -1670,7 +1670,10 @@ fn clamp_at(prj: &Project, end: PinRef) -> Option<(String, openecraft_parts::Con
         Func::Potential | Func::Interruption => return None,
         Func::Terminal => {
             let side = terminal_side(&def, end.pin).to_string();
-            let part = openecraft_core::strips::part_of_terminal(prj, prj.function_of(s))?;
+            // A terminal on an upper level has the part of the block it stands on.
+            let function = prj.function_of(s);
+            let base = function.own_level().and_then(|_| openecraft_core::model::terminal_blocks::base(prj, function)).unwrap_or(function);
+            let part = openecraft_core::strips::part_of_terminal(prj, base)?;
             let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&def, end.pin));
             (vec![part], side, at)
         }

@@ -47,8 +47,9 @@ pub fn blocks_of(prj: &Project, strip: &str, ids: &[u64]) -> Result<BTreeSet<u64
 /// Gives the terminals `ids` of `strip`, or without them the whole strip, the part `number`; without a number they
 /// take the part of the strip again. The other terminals keep the part they have; a part no terminal has any more
 /// leaves the strip, its other parts and accessories stay. The front ends go through
-/// `panel::set_terminal_part`, which also fits the placed strip. Gives the designations of the other terminals that had no part and take the new one as that of the
-/// strip, and of the spare terminals whose part changed: neither can have a part, or none, of their own.
+/// `panel::set_terminal_part`, which also fits the placed strip. Gives the designations of the other terminals that
+/// had no part and take the new one as that of the strip, and of the spare terminals whose part changed: neither can
+/// have a part, or none, of their own.
 pub fn set_part(prj: &mut Project, db: &PartsDb, strip: &str, ids: Option<&[u64]>, number: Option<&str>) -> Result<Vec<String>, String> {
     let chosen = match ids {
         Some(ids) => blocks_of(prj, strip, ids)?,
