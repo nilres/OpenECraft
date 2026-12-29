@@ -97,6 +97,7 @@ Accuracy	Precizie
 Accuracy class	Clasă de precizie
 Activate option {} first: it hides content of these pages	Activați mai întâi opțiunea {}: aceasta ascunde conținut al acestor pagini
 Activate option {} in the target project first	Activați mai întâi opțiunea {} în proiectul țintă
+Active channel of a safety pair	Canal activ al unei perechi de siguranță
 Active representation types	Tipuri de reprezentare active
 Actuated by	Acționat de
 Actuation	Acționare
@@ -221,7 +222,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Clădire (niveluri și încăperi ca locuri de montare)
 Building 1	Clădirea 1
 Buildings, levels and shafts	Clădiri, niveluri și puțuri
-Bundle	Mănunchi
 Bundle list	Listă de mănunchiuri
 Bundle {}	Fascicul {}
 Bundle Ø {} mm	Fascicul Ø {} mm
@@ -1977,6 +1977,8 @@ Safe torque off (STO)	Cuplu oprit în siguranță (STO)
 Safety	Siguranță
 Safety and security	Siguranță și securitate
 Safety category	Categorie de siguranță
+Safety channel pair {} of card {} has no active point	Perechea de canale de siguranță {} a cartelei {} nu are niciun punct activ
+Safety channel pair {} of card {} has {} active points	Perechea de canale de siguranță {} a cartelei {} are {} puncte active
 Safety function {} has no subsystems	Funcția de securitate {} nu are subsisteme
 Safety function {} reaches PL {}, PL {} is required	Funcția de securitate {} atinge PL {}, este necesar PL {}
 Safety function {}: {}	Funcția de securitate {}: {}
@@ -2292,6 +2294,7 @@ Termination (from)	Terminație (de la)
 Termination (to)	Terminație (la)
 Tessellation quality of imported 3D models	Calitatea teselării modelelor 3D importate
 Text file	Fișier text
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Textul marcajului fiecărei pagini cu substituenții indicatoarelor, de ex. {sheet} {page.description}; {prop:…} pentru orice proprietate a paginii sau a proiectului (implicit: numele complet al paginii și descrierea)
 Text sizes are heights of the capitals (ISO 3098)	Dimensiunile textelor sunt înălțimi ale majusculelor (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Textele unor plasări suplimentare au fost eliminate, deoarece funcțiile lor au altele: {}
 Texts of symbols that show a parameter of the placed symbol	Texte ale simbolurilor care arată un parametru al simbolului plasat
@@ -2513,7 +2516,6 @@ Through-beam sensor, 3-wire	Senzor barieră unidirecțională, 3 fire
 Through-beam sensor, 4-wire	Senzor barieră unidirecțională, 4 fire
 Through-beam transmitter	Emițător barieră unidirecțională
 Thyristor	Tiristor
-Tightening torque	Cuplu de strângere
 Tilted on a flat roof	Înclinat pe acoperiș plat
 Time a key point stays marked after the pointer left it	Timpul cât un punct cheie rămâne marcat după ce cursorul l-a părăsit
 Time function	Funcție de temporizare
@@ -2621,6 +2623,7 @@ Unknown mounting point: {}	Punct de montaj necunoscut: {}
 Unknown object: {}	Obiect necunoscut: {}
 Unknown order of the bookmarks: {}	Ordine necunoscută a marcajelor: {}
 Unknown placeholder {} in the file name	Substituent necunoscut {} în numele fișierului
+Unknown placeholder {} in the text of the bookmarks	Substituent necunoscut {} în textul marcajelor
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}
 Unknown symbol '{}'	Simbol necunoscut '{}'

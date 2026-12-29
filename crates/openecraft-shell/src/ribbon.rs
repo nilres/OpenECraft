@@ -116,7 +116,7 @@ pub static TABS: &[Tab] = &[
                 &[L(C::WireTool), S(C::JunctionTool), S(C::CornerTool), S(C::CrossingTool), S(C::BridgeTool), S(C::BreakPointTool), S(C::DiagonalTool), S(C::ConnDefTool), S(C::CableDefTool), S(C::InterruptionPoint), S(C::PotentialPoint), S(C::PotentialDefPoint)],
             ),
             g("structure", tr_const!("Structure"), &[L(C::StructureBoxTool), S(C::RegionTool)]),
-            g("macros", tr_const!("Macros"), &[L(C::InsertMacro), S(C::SaveSelectionAsMacro), S(C::SavePageAsMacro)]),
+            g("macros", tr_const!("Macros"), &[L(C::InsertMacro), S(C::SaveSelectionAsMacro), S(C::SavePageAsMacro), S(C::GenerateMacros)]),
             g("text", tr_const!("Text"), &[L(C::TextTool), S(C::PathFunctionText), S(C::SpecialText), S(C::ReportTable)]),
             g(
                 "graphics",
@@ -226,7 +226,7 @@ pub static TABS: &[Tab] = &[
         groups: &[
             g("check", tr_const!("Check"), &[L(C::MessagesPane), S(C::NextMessage), S(C::PreviousMessage), S(C::CheckSettings), S(C::CheckAgain)]),
             g("reports", tr_const!("Reports"), &[L(C::ReportsPane), S(C::ReportBlocks), S(C::UpdateReportBlocks), S(C::ReportDesigner), S(C::WorkingSections)]),
-            g("revisions", tr_const!("Revisions"), &[L(C::Revisions), S(C::Compare), S(C::ChangeRequests), S(C::Branches), S(C::Git), S(C::GitSetUp), S(C::GitCommit), S(C::GitSync), S(C::GitBranches), S(C::GitPullRequest)]),
+            g("revisions", tr_const!("Revisions"), &[L(C::Revisions), S(C::History), S(C::Compare), S(C::ChangeRequests), S(C::Branches), S(C::Git), S(C::GitSetUp), S(C::GitCommit), S(C::GitSync), S(C::GitBranches), S(C::GitPullRequest)]),
             g("review", tr_const!("Review"), &[L(C::ReviewPane)]),
             g("languages", tr_const!("Languages"), &[L(C::ProjectLanguages), S(C::PdfInLanguage)]),
             g("options", tr_const!("Options"), &[L(C::Configurator)]),

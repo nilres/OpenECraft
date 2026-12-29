@@ -153,6 +153,8 @@ pub struct Options<'a> {
     /// What a viewer shows of a page a link to a place on it opens.
     pub zoom: LinkZoom,
     pub bookmarks: Bookmarks,
+    /// The text of the bookmark of a page, with the placeholders of title blocks; empty: its full name and description.
+    pub bookmark_text: &'a str,
     /// A page per device after the pages of the project ([`device_pages`]) for those whose tag matches (empty: all); none: no such pages.
     pub devices: Option<&'a str>,
     /// Every symbol leads to the other places of its device too ([`device_pages::links`]).
@@ -913,6 +915,15 @@ fn outline_nodes(prj: &Project, sel: &[usize]) -> Vec<Outline> {
         .collect()
 }
 
+/// The text of the bookmark of page `i`, in one line: what `pattern` gives, without a value the full name and the description.
+fn page_title(prj: &Project, i: usize, pattern: &str) -> String {
+    let own = openecraft_core::forms::fill(pattern, prj, i).split_whitespace().collect::<Vec<_>>().join(" ");
+    if own.is_empty() {
+        return format!("{} {}", prj.page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string();
+    }
+    own
+}
+
 /// The bookmarks of the pages `sel` in a group per page type.
 fn outline_by_type(prj: &Project, sel: &[usize]) -> Vec<Outline> {
     let mut groups: Vec<(String, String, Vec<Outline>)> = Vec::new();
@@ -1157,7 +1168,7 @@ fn part_in(prj: &Project, an: &Analysis, sel: &[usize], options: Options, title:
     }
     let mut sizes: Vec<(f32, f32)> = sel.iter().map(|&i| openecraft_core::frame::of_page(prj, i)).map(|f| (f.width(), f.height())).collect();
     sizes.extend(devices.iter().map(|_| device_pages::SHEET));
-    let mut titles: Vec<String> = sel.iter().map(|&i| format!("{} {}", prj.page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string()).collect();
+    let mut titles: Vec<String> = sel.iter().map(|&i| page_title(prj, i, options.bookmark_text)).collect();
     titles.extend(devices.iter().map(|d| d.title()));
     let mut nodes = match bookmarks {
         Bookmarks::Structure => outline_nodes(prj, sel),

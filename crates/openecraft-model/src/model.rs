@@ -189,7 +189,9 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`wiring_rules`]), the order a release keeps ([`revision::Revision::wiring`]) and what cables show as their ends
 /// ([`WireSettings::superior_ends`], [`Cable::connected_devices`]), the standard cable
 /// ([`WireSettings::standard_cable`]), the order of the cores ([`WireSettings::core_order`]) and the unit of cable lengths
-/// ([`WireSettings::cable_length_unit`]), which it would drop on a save. 2026.12.22 names the device or cable of a
+/// ([`WireSettings::cable_length_unit`]), which it would drop on a save, as it would the earth resistance of the supply
+/// ([`electrical::Supply::earth_resistance`]). A safety subsystem can be without a category and state an identical second
+/// channel ([`safety::Subsystem`]), both left out where they say nothing: 0.1.8 would read a missing category as category 3. 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
 /// and cable definitions, the layout, harnesses, side tables). The builds before would read the ids
 /// as no tag, so they refuse the file; every project is written in it. They would also drop the
@@ -201,8 +203,6 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// type of its macro ([`macro_box::MacroBox::representation`], roadmap 4.2), which the builds before would drop,
 /// as they would the connection point a line was left from ([`MovedLine::symbol`], roadmap 1.25).
 /// A text of a symbol can have a width factor ([`crate::symbols::Prim::Text`], roadmap 1.22), left out when it is 1.
-/// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
-/// left out where they say nothing: the builds before would read a missing category as category 3.
 /// The project can hold files collected from its links ([`Project::collected_files`], roadmap 3.23), which the builds
 /// before would drop on a save, as they would the definition of a plug ([`plugs::PlugData::definition`]) and the pins a
 /// part is on ([`crate::parts::PartRef::pins`], roadmap F08.15). A page can have break points ([`JunctionKind::Break`], roadmap F06.1), a kind the
@@ -2888,6 +2888,9 @@ pub struct Cable {
 }
 
 impl Cable {
+    /// Property of the rated voltage where it is not that of the part.
+    pub const RATED_VOLTAGE: &str = "cable.voltage_rating";
+
     /// The own text of a property of the cable ([`crate::properties::own`]).
     pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
         crate::properties::own(prj, self.id, &self.values, key)

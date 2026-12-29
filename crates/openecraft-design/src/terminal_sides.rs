@@ -17,7 +17,7 @@ pub struct ByLocation {
 /// what is connected directly counts, jumpers do not. `conns`: the connections of the project.
 pub fn by_location(prj: &Project, conns: &[Connection], strip: &str) -> ByLocation {
     let mut out = ByLocation::default();
-    let pieces = strips::pieces(prj);
+    let pieces = prj.pieces();
     for t in strips::all_terminals(prj, strip) {
         let away = |bottom: bool| {
             let side = |page: usize, sym: usize| prj.symbol(&prj.pages[page].symbols[sym].sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));

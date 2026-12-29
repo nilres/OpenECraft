@@ -485,7 +485,7 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
         all.iter().find(|t| Some(t.id) == id).is_some_and(|t| strips::symbol_of(prj, t).sides_swapped)
     };
     // Where else a distributed terminal is drawn (F08.9).
-    let drawn = strips::pieces(prj);
+    let drawn = prj.pieces();
     let pieces = |r: &strips::Row| -> Vec<Value> {
         let places = r.terminal.as_ref().and_then(|t| drawn.get(&t.id)).into_iter().flatten();
         places.map(|&(page, sym)| json!({ "id": prj.pages[page].symbols[sym].id, "page": prj.pages[page].name })).collect()

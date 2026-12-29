@@ -1,7 +1,6 @@
 use openecraft_core::sizing::*;
 // uses of the module
 use openecraft_core::model::*;
-use openecraft_core::issue::Severity;
 use openecraft_core::units::{check_rating, parse_current, parse_voltage};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::{FnKind, Part};
@@ -9,6 +8,7 @@ use std::collections::BTreeSet;
 use openecraft_core::geom::p;
 use openecraft_core::parts::{FunctionTemplate, PartRef};
 use openecraft_core::analysis::Analysis;
+use openecraft_core::issue::Severity;
 
 pub(crate) fn sym(prj: &mut Project, key: &str, x: f32, y: f32, tag: &str, label: &str) {
     let def = prj.symbol(key).unwrap();
@@ -192,7 +192,7 @@ fn a_device_fed_at_its_even_connection_points_protects_its_odd_ones() {
     let id = f1.id;
     let nl = Netlist::build(&prj, true);
     let turned = fed_at_even(&prj, &nl);
-    assert_eq!(turned, BTreeSet::from([id]));
+    assert_eq!(turned.at_even(), &BTreeSet::from([id]));
     let (f1, f2) = (&prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap(), prj.pages[0].symbols.iter().find(|s| s.tag == "-F2").unwrap());
     assert_eq!((on_line_side(f1, 0, &turned), on_line_side(f1, 1, &turned)), (Some(true), Some(false)));
     assert_eq!((on_line_side(f2, 0, &turned), on_line_side(f2, 1, &turned)), (Some(true), Some(false)));
@@ -203,7 +203,7 @@ fn a_device_fed_at_its_even_connection_points_protects_its_odd_ones() {
     assert!(overloaded_by(&tap("1.5 mm²", "10 A")).is_empty());
     // Fed at 1 again, nothing is turned.
     let prj = tap("1.5 mm²", "16 A");
-    assert!(fed_at_even(&prj, &Netlist::build(&prj, true)).is_empty());
+    assert!(fed_at_even(&prj, &Netlist::build(&prj, true)).at_even().is_empty());
 }
 
 #[test]
@@ -485,6 +485,8 @@ fn a_cable_to_a_busbar_feeds_what_hangs_at_its_other_points() {
         let mut k = openecraft_core::testkit::Kit::new();
         let (f1, fed) = (k.sym("cb1", 60.0, 40.0, "-F1", ""), k.sym("busbar_point_2", 60.0, 80.0, "-W1", ""));
         let (off, f2) = (k.sym("busbar_point", 120.0, 80.0, tag, ""), k.sym("cb1", 120.0, 120.0, "-F2", ""));
+        let l1 = k.sym("pot_l1", 60.0, 20.0, "", "L1");
+        k.wire((l1, ""), (f1, "1"));
         k.core((f1, "2"), (fed, ""), "-WD5", "1");
         k.wire((off, ""), (f2, "1"));
         k.cable("-WD5", "1", "10 mm²", 20.0);

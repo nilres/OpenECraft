@@ -14,7 +14,7 @@ tels que le polonais, le tchèque, le turc, le grec ou le cyrillique sont écrit
 un sous-ensemble incorporé de la police Ubuntu, avec recherche et copie possibles, sur demande mis à l'échelle d'un format de papier avec une marge (options
 d'export `paper` et `margin`, p. ex. un projet A3 sur A4 ; les commentaires sont relus à leur place),
 avec des liens qui s'ouvrent au zoom choisi (`zoom` : `page` ou un pourcentage) et des signets selon l'arborescence des
-pages ou par type de page (`bookmarks`), en plusieurs langues du projet dans un fichier (`languages`, p. ex. `de, en` :
+pages ou par type de page (`bookmarks`) avec un texte de votre choix (`bookmark_text`, p. ex. `{sheet} {page.description}`), en plusieurs langues du projet dans un fichier (`languages`, p. ex. `de, en` :
 toutes les pages une fois par langue, chaque langue avec ses propres signets), sur demande avec une page par appareil
 après les dessins (`device_pages` : ses propriétés, ses articles et un lien vers chaque endroit où il est dessiné ; sa
 fonction principale dans le dessin y mène ; `device_filter` ne prend que les appareils dont le repère correspond, p. ex.

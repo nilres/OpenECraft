@@ -1497,6 +1497,7 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	Grunden har intet vejrår (set_weather)
 The plugin program did not answer within {} s and was stopped	Plugin-programmet svarede ikke inden for {} s og blev stoppet
 The plugin program failed: {}	Plugin-programmet mislykkedes: {}
+The point is the active one of its safety channel pair	Punktet er det aktive i sit sikkerhedskanalpar
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkterne på dens midterlinje i rummets plantegning (x, z i mm), fra start til udgang; uden: fra rummets midte til dets dør
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialet fortsætter gennem polerne (1 til 2, 3 til 4, N til N'): ledningerne efter dem får dets farve og tværsnit; uden angivelse som funktionsskabelonen har det
 The program as Structured Text	Programmet som struktureret tekst
@@ -1513,6 +1514,7 @@ The regions that contain a point or a symbol, innermost first, and the structure
 The replacement table {} is used by the format of {}: after this change no standard of the project would have it	Erstatningstabellen {} bruges af formatet for {}: efter denne ændring ville ingen standard i projektet have den
 The report definition {} is used by {}: after this change no standard of the project would have it	Rapportdefinitionen {} bruges af {}: efter denne ændring ville ingen standard i projektet have den
 The report scheme {} is used by {}: after this change no standard of the project would have it	Rapportskemaet {} bruges af {}: efter denne ændring ville ingen standard i projektet have det
+The report {} has no column with device tags	Rapporten {} har ingen kolonne med enhedsmærkninger
 The rotation must be 0, 90, 180 or 270	Rotationen skal være 0, 90, 180 eller 270
 The scheme names columns the report does not have: {}	Skemaet nævner kolonner, som rapporten ikke har: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenterne i rækkefølge: objekter med en nøgle key (et segment points sammenlignes med elementets tilslutningspunkter), et vist navn name (standard: det medleverede segments med nøglen) og trinnet step for nye numre (standard 1)

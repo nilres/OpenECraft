@@ -2497,6 +2497,30 @@ fn terminal_targets_link_to_their_devices() {
     assert!(d.page_links.iter().any(|(a, b, pg)| *pg == 4 && a.x < pos.x && b.x >= pos.x - 0.5 && a.y < pos.y && b.y > pos.y), "{:?} {pos:?}", d.page_links);
 }
 
+/// Two strips, cables, plugs or PLC cards of the same name in two cabinets stay apart when the page
+/// shows their tags without the cabinet, and the targets link by their full tags.
+#[test]
+fn shortened_tags_do_not_join_the_devices_of_a_graphic() {
+    use crate::model::ReportKind;
+    let prj = crate::sample::demo_project();
+    let frame = crate::frame::of_page(&prj, 0);
+    let row = |cells: &[&str]| cells.iter().map(|c| c.to_string()).chain(std::iter::repeat_n(String::new(), 13 - cells.len())).collect::<Vec<_>>();
+    for (kind, tag) in [(ReportKind::TerminalDiagram, "-X1"), (ReportKind::CableDiagram, "-X1"), (ReportKind::PlugDiagram, "-X1"), (ReportKind::PlcAssignment, "-X1")] {
+        let full = vec![row(&["+A-X1", "1", "", "1", "+A-F1:2"]), row(&["+B-X1", "1", "", "1", "+B-F1:2"])];
+        let rows = vec![row(&["-X1", "1", "", "1", "-F1:2"]), row(&["-X1", "1", "", "1", "-F1:2"])];
+        let tag_pages = [("+A-F1".to_string(), 4), ("+B-F1".to_string(), 5), ("-F1".to_string(), 6)].into_iter().collect();
+        let t = crate::report_blocks::PageTable { targets: vec![Some((0, 1)); 2], rows, full_rows: full, tag_pages, per_page: 30, graphic: true, ..Default::default() };
+        let mut d = Rec::default();
+        report_graphics::draw(&mut d, kind.into(), &t, &frame);
+        assert_eq!(d.texts.iter().filter(|t| t.1 == tag).count(), 2, "{kind:?}: {:?}", d.texts);
+        assert!(!d.texts.iter().any(|t| t.1.contains('+')), "{kind:?}: {:?}", d.texts);
+        if kind == ReportKind::TerminalDiagram {
+            assert_eq!(report_graphics::jumper_tracks(&t).len(), 2, "a jumper of each strip");
+            assert_eq!(d.page_links.iter().map(|l| l.2).filter(|p| *p > 0).collect::<Vec<_>>(), [4, 5]);
+        }
+    }
+}
+
 /// The graphic reads the jumper kind and the mounting rail from codes, so that a page
 /// output into another project (its rows kept as they were) draws the same in any
 /// language.
@@ -2863,15 +2887,20 @@ fn a_device_tag_broken_by_the_wrapping_links_nowhere() {
     // `-K100` cut after four letters (no syllable break), behind `-K1`.
     let cell = "-K1, -K100";
     let lines = vec!["-K1, -K10".to_string(), "0".to_string()];
-    assert_eq!(broken_ends(cell, &lines), [(false, true), (true, false)]);
+    assert_eq!(broken_ends(cell, &lines), [(false, true, Some(0)), (true, false, Some(9))]);
     let mut d = Links(Vec::new());
-    assert!(device_tag_links(&mut d, &t, cell, &lines, 0.0, Anchor::Left, (0.0, 10.0), 2.0, 2.5));
+    assert!(device_tag_links(&mut d, &t, cell, None, &lines, 0.0, Anchor::Left, (0.0, 10.0), 2.0, 2.5));
     assert_eq!(d.0, [1], "-K1, not -K10");
     // Broken with a hyphen, then cut short; whole words at the ends of the lines.
-    assert_eq!(broken_ends("-K10 Motor", &["-K1-".to_string(), "0 Mo…".to_string()]), [(false, true), (true, true)]);
-    assert_eq!(broken_ends("-K1, -K10", &["-K1,".to_string(), "-K10".to_string()]), [(false, false), (false, false)]);
+    assert_eq!(broken_ends("-K10 Motor", &["-K1-".to_string(), "0 Mo…".to_string()]), [(false, true, Some(0)), (true, true, Some(3))]);
+    assert_eq!(broken_ends("-K1, -K10", &["-K1,".to_string(), "-K10".to_string()]), [(false, false, Some(0)), (false, false, Some(5))]);
     let mut d = Links(Vec::new());
-    assert!(device_tag_links(&mut d, &t, "-K1, -K10", &["-K1,".to_string(), "-K10".to_string()], 0.0, Anchor::Left, (0.0, 10.0), 2.0, 2.5));
+    assert!(device_tag_links(&mut d, &t, "-K1, -K10", None, &["-K1,".to_string(), "-K10".to_string()], 0.0, Anchor::Left, (0.0, 10.0), 2.0, 2.5));
+    assert_eq!(d.0, [1, 2]);
+    // Shown shortened, every tag links by its full one, also when two are shown the same.
+    let t = crate::report_blocks::PageTable { mains: [("+A-K1".to_string(), (1, p(10.0, 20.0))), ("+B-K1".to_string(), (2, p(30.0, 40.0))), ("-K1".to_string(), (3, p(0.0, 0.0)))].into_iter().collect(), ..Default::default() };
+    let mut d = Links(Vec::new());
+    assert!(device_tag_links(&mut d, &t, "-K1, -K1", Some("+A-K1, +B-K1"), &["-K1,".to_string(), "-K1".to_string()], 0.0, Anchor::Left, (0.0, 10.0), 2.0, 2.5));
     assert_eq!(d.0, [1, 2]);
 }
 
@@ -3701,4 +3730,21 @@ fn a_shape_of_a_page_is_filled_in_its_own_colour_with_or_without_its_outline() {
     assert!(drawn(&own, Ink::Selected).iter().all(|x| x.2 == Ink::Selected), "a highlight takes both");
     assert_eq!(drawn(&Shape { no_stroke: true, ..own.clone() }, Ink::Color(red)), [("fill", 0.0, Ink::Color(blue))]);
     assert_eq!(drawn(&Shape { no_stroke: true, fill: false, ..own }, Ink::Color(red)), [outline], "without a fill the outline stays");
+}
+
+#[test]
+fn a_contact_with_a_symbol_of_the_project_is_no_reserve_as_well() {
+    use crate::parts::{FnKind, FunctionTemplate, Part};
+    let mut prj = Project::default();
+    let sym = |id: u64, key: &str, x: f32, pins: [&str; 2]| SymbolInst { id, sym: key.into(), pos: p(x, 100.0), tag: "-K1".into(), pins: pins.map(String::from).to_vec(), ..Default::default() };
+    prj.pages[0].symbols.extend([sym(1, "coil", 200.0, ["A1", "A2"]), sym(2, "no", 40.0, ["13", "14"])]);
+    let functions = [(FnKind::Coil, "A1 A2"), (FnKind::No, "13 14"), (FnKind::No, "33 34")].map(|(kind, pins)| FunctionTemplate::new(kind, pins));
+    prj.parts.push(Part { number: "K".into(), functions: functions.to_vec(), ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default().parts.push(crate::model::PartRef { number: "K".into(), count: 1, ..Default::default() });
+    let rows = |prj: &Project| image_of(prj, 1).unwrap().rows.into_iter().map(|r| (r.left, r.reference.is_some())).collect::<Vec<_>>();
+    let expected = [("13".to_string(), true), ("33".to_string(), false)];
+    assert_eq!(rows(&prj), expected);
+    prj.symbols.push(crate::symlib::UserSymbol { key: "user:contact".into(), func: Func::Aux(ContactKind::No), pins: vec![Default::default(); 2], ..Default::default() });
+    prj.pages[0].symbols[1].sym = "user:contact".into();
+    assert_eq!(rows(&prj), expected);
 }

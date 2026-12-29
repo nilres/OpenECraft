@@ -659,6 +659,30 @@ fn the_pages_messages_and_review_panes_show_why_a_format_of_their_view_failed() 
     }
 }
 
+/// F25.8: Ctrl+V on the page gives the pasted devices their tags by the setting of the project, as Home › Paste does.
+#[test]
+fn the_paste_key_follows_the_setting_of_the_project() {
+    use openecraft_core::{allocation::DeviceGroup, ops, ops::PasteTags};
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let (page, id) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.tag == "-Q1")?.id))).unwrap();
+    app.session.page = page;
+    app.editor.keys_active = true;
+    let text = ops::copy_with_data(&app.session.prj, page, &std::collections::BTreeSet::from([id])).to_text();
+    // The last one: devices of a group the project does not number keep their tag.
+    for (paste, group, name) in [(PasteTags::New, None, "new"), (PasteTags::Keep, None, "kept"), (PasteTags::Later, None, "later"), (PasteTags::New, Some(DeviceGroup::General), "kept")] {
+        app.session.prj.test_edit().device_tags.paste = paste;
+        app.session.prj.test_edit().device_tags.not_numbered = group.into_iter().collect();
+        let rev = app.session.history.rev;
+        frame(&mut app, &ctx, vec![egui::Event::Paste(text.clone())]);
+        app.session.commit(true);
+        assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+        let new = *app.editor.selection.first().expect("pasted");
+        let tag = app.session.prj.pages[page].symbols.iter().find(|s| s.id == new).unwrap().tag.clone();
+        assert_eq!(if tag == "-Q1" { "kept" } else if tag.ends_with('?') { "later" } else { "new" }, name, "{tag}");
+        app.session.undo();
+    }
+}
+
 /// A frame of 0.4 s of `pane` alone in the window with `events`.
 fn pane_frame(app: &mut App, ctx: &egui::Context, pane: Pane, events: Vec<egui::Event>) -> Vec<String> {
     app.session.commit(true);
@@ -812,6 +836,7 @@ fn no_menu(pane: Pane) -> Option<&'static str> {
         T::ImportPreview => Some("rows (with a menu) only once a file is read"),
         T::ReplayConflicts => Some("rows (with a menu) only for conflicts of the operation journal"),
         T::Branches => Some("rows (with a menu) only in a project folder"),
+        T::History => Some("rows (with a menu) only in a project folder"),
         T::Git => Some("rows (with a menu) only in a project folder under git"),
         T::DataPortal | T::ProjectServer | T::Vault => Some("rows (with a menu) only once signed in to a server"),
         _ => None,

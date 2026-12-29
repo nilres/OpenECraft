@@ -1498,6 +1498,7 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	Działka nie ma roku pogodowego (set_weather)
 The plugin program did not answer within {} s and was stopped	Program wtyczki nie odpowiedział w ciągu {} s i został zatrzymany
 The plugin program failed: {}	Program wtyczki zakończył się błędem: {}
+The point is the active one of its safety channel pair	Punkt jest aktywnym punktem swojej pary kanałów bezpieczeństwa
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkty jej osi na rzucie pomieszczenia (x, z w mm), od początku do wyjścia; bez: od środka pomieszczenia do jego drzwi
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potencjał przechodzi przez bieguny (1 do 2, 3 do 4, N do N'): przewody za nimi przejmują jego kolor i przekrój; bez podania tak, jak ma szablon funkcji
 The program as Structured Text	Program jako tekst strukturalny
@@ -1514,6 +1515,7 @@ The regions that contain a point or a symbol, innermost first, and the structure
 The replacement table {} is used by the format of {}: after this change no standard of the project would have it	Tabeli zamian {} używa format {}: po tej zmianie nie miałaby jej żadna norma projektu
 The report definition {} is used by {}: after this change no standard of the project would have it	Definicji raportu {} używają {}: po tej zmianie nie miałaby jej żadna norma projektu
 The report scheme {} is used by {}: after this change no standard of the project would have it	Wzorca raportu {} używają {}: po tej zmianie nie miałaby go żadna norma projektu
+The report {} has no column with device tags	Raport {} nie ma kolumny z oznaczeniami urządzeń
 The rotation must be 0, 90, 180 or 270	Obrót musi wynosić 0, 90, 180 lub 270
 The scheme names columns the report does not have: {}	Wzorzec wymienia kolumny, których raport nie ma: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	Segmenty w kolejności: obiekty z kluczem key (segment points jest porównywany z punktami przyłączeniowymi elementu), wyświetlaną nazwą name (domyślnie: dostarczonego segmentu o tym kluczu) i krokiem step nowych numerów (domyślnie 1)

@@ -58,7 +58,7 @@ fn run(prj: &mut Project, only: &[u64], o: &Options) -> Result<Optimized, String
 
 /// Each terminal of -X1 with the designations of the connected points of its drawings.
 fn shown(prj: &Project) -> Vec<(String, Vec<String>)> {
-    let of = strips::pieces(prj);
+    let of = prj.pieces();
     let list = strips::terminals(prj, "-X1");
     let pins = |t: &strips::Terminal| {
         let further = of.get(&t.id).into_iter().flatten().map(|&(page, sym)| &prj.pages[page].symbols[sym]);

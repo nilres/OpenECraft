@@ -203,7 +203,6 @@ Brought forward	承上页
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	将各页的平面图在布局空间中建成带楼层和房间的建筑，包括门和设备；这样的页成为其楼层的安装平面图页
 Building (levels and rooms as locations)	建筑（楼层和房间作为位置）
 Building 1	建筑 1
-Bundle	线缆束
 Bundle list	线缆束列表
 Bundle {}	线缆束 {}
 Bundle Ø {} mm	线束 Ø {} mm
@@ -2182,6 +2181,7 @@ Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）
 Text file	文本文件
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	每页书签的文本，使用标题栏的占位符，例如 {sheet} {page.description}；{prop:…} 用于页面或项目的任何属性（默认：完整页名和描述）
 Text sizes are heights of the capitals (ISO 3098)	文本尺寸为大写字母高度 (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	附加放置的文本已丢弃, 因为其功能有其他文本: {}
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
@@ -2375,7 +2375,6 @@ Through-beam sensor, 3-wire	对射式传感器，3 线制
 Through-beam sensor, 4-wire	对射式传感器，4 线制
 Through-beam transmitter	对射式发射器
 Thyristor	晶闸管
-Tightening torque	拧紧力矩
 Tilted on a flat roof	平屋顶上倾斜安装
 Time a key point stays marked after the pointer left it	指针离开后关键点保持标记的时间
 Time function	时间功能
@@ -2480,6 +2479,7 @@ Unknown mounting point: {}	未知的安装点：{}
 Unknown object: {}	未知对象：{}
 Unknown order of the bookmarks: {}	未知的书签排列：{}
 Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
+Unknown placeholder {} in the text of the bookmarks	书签文本中有未知的占位符 {}
 Unknown revision	未知修订
 Unknown settings level: {}	未知的设置级别：{}
 Unknown symbol '{}'	未知符号“{}”

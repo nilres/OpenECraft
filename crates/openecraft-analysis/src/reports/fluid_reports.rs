@@ -23,6 +23,7 @@ pub(super) fn netlist(prj: &Project, open: &Netlist) -> Table {
         (tr_const!("Ports"), 3.0),
         (tr_const!("Branches"), 0.6),
     ]);
+    t.other_tag_columns = vec![5];
     for n in fluid::fluid_nets(prj, open) {
         let ports: Vec<String> = n.ports.iter().map(|p| format!("{} ({})", p.designation, p.kind.title())).collect();
         let target = n.ports.first().map(|p| (p.pin.page, prj.pages[p.pin.page].symbols[p.pin.sym].id));
@@ -46,6 +47,7 @@ pub(super) fn configuration(prj: &Project, open: &Netlist) -> Table {
         (tr_const!("Cut length (m)"), 0.7),
         (tr_const!("Max. pressure (bar)"), 0.7),
     ]);
+    t.other_tag_columns = vec![2, 4];
     for h in fluid::hoses(prj, open) {
         let c = &h.config;
         let length = match &h.routed {
@@ -99,6 +101,7 @@ pub(super) fn groups(prj: &Project, idx: &Index) -> Table {
         (tr_const!("Location"), 0.7),
         (tr_const!("Part"), 1.0),
     ]);
+    t.other_tag_columns = vec![0, 3, 5];
     for g in &prj.fluid.groups {
         t.push(vec![g.tag.to_string(), g.kind.title().into(), String::new(), String::new(), g.description.clone(), String::new(), String::new(), g.part.clone()], None);
         for (i, m) in g.members.iter().enumerate() {
@@ -131,6 +134,7 @@ pub(super) fn electro_fluid(prj: &Project, idx: &Index) -> Table {
         (tr_const!("Location"), 0.7),
         (tr_const!("Status"), 1.2),
     ]);
+    t.other_tag_columns = vec![0, 3];
     for e in electrofluid::entries(prj, idx) {
         let mut first = true;
         let head = |first: bool| if first { (e.tag.clone(), e.function.clone(), e.location.clone()) } else { Default::default() };

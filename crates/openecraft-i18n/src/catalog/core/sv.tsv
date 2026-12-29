@@ -97,6 +97,7 @@ Accuracy	Noggrannhet
 Accuracy class	Noggrannhetsklass
 Activate option {} first: it hides content of these pages	Aktivera alternativet {} först: det döljer innehåll på de här sidorna
 Activate option {} in the target project first	Aktivera alternativet {} i målprojektet först
+Active channel of a safety pair	Aktiv kanal i ett säkerhetspar
 Active representation types	Aktiva representationstyper
 Actuated by	Manövreras av
 Actuation	Manövrering
@@ -222,7 +223,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Byggnad (våningar och rum som placeringar)
 Building 1	Byggnad 1
 Buildings, levels and shafts	Byggnader, våningar och schakt
-Bundle	Knippe
 Bundle list	Knippelista
 Bundle {}	Knippe {}
 Bundle Ø {} mm	Knippe Ø {} mm
@@ -1980,6 +1980,8 @@ Safe torque off (STO)	Säker momentfrånkoppling (STO)
 Safety	Säkerhet
 Safety and security	Säkerhet och skydd
 Safety category	Säkerhetskategori
+Safety channel pair {} of card {} has no active point	Säkerhetskanalparet {} på kort {} har ingen aktiv punkt
+Safety channel pair {} of card {} has {} active points	Säkerhetskanalparet {} på kort {} har {} aktiva punkter
 Safety function {} has no subsystems	Säkerhetsfunktion {} har inga delsystem
 Safety function {} reaches PL {}, PL {} is required	Säkerhetsfunktion {} når PL {}, PL {} krävs
 Safety function {}: {}	Säkerhetsfunktion {}: {}
@@ -2295,6 +2297,7 @@ Termination (from)	Avslutning (från)
 Termination (to)	Avslutning (till)
 Tessellation quality of imported 3D models	Tessellationskvalitet för importerade 3D-modeller
 Text file	Textfil
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Text på varje sidas bokmärke med ritningshuvudenas platshållare, t.ex. {sheet} {page.description}; {prop:…} för valfri egenskap hos sidan eller projektet (standard: sidans fullständiga namn och beskrivningen)
 Text sizes are heights of the capitals (ISO 3098)	Textstorlekar är versalhöjder (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Texter från ytterligare placeringar togs bort, eftersom deras funktioner har andra: {}
 Texts of symbols that show a parameter of the placed symbol	Texter i symboler som visar en parameter för den placerade symbolen
@@ -2516,7 +2519,6 @@ Through-beam sensor, 3-wire	Envägsfotocell, 3-tråds
 Through-beam sensor, 4-wire	Envägsfotocell, 4-tråds
 Through-beam transmitter	Envägsfotocell, sändare
 Thyristor	Tyristor
-Tightening torque	Åtdragningsmoment
 Tilted on a flat roof	Lutat på platt tak
 Time a key point stays marked after the pointer left it	Tid som en nyckelpunkt förblir markerad efter att pekaren lämnat den
 Time function	Tidsfunktion
@@ -2624,6 +2626,7 @@ Unknown mounting point: {}	Okänd monteringspunkt: {}
 Unknown object: {}	Okänt objekt: {}
 Unknown order of the bookmarks: {}	Okänd ordning för bokmärkena: {}
 Unknown placeholder {} in the file name	Okänd platshållare {} i filnamnet
+Unknown placeholder {} in the text of the bookmarks	Okänd platshållare {} i bokmärkenas text
 Unknown revision	Okänd revision
 Unknown settings level: {}	Okänd inställningsnivå: {}
 Unknown symbol '{}'	Okänd symbol '{}'

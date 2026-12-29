@@ -18,11 +18,11 @@ fn us() -> Kit {
     k
 }
 
-/// The findings but the one that stands in every US project.
+/// The findings but the one that stands in every US project and that no potential is drawn.
 fn all_found(k: &Kit) -> Vec<(Severity, String)> {
     let (nl, open) = (Netlist::build(&k.prj, true), Netlist::build(&k.prj, false));
     let mut all: Vec<_> = problems(&k.prj, &nl, &open, &connections(&k.prj, &nl, &open)).into_iter().map(|i| (i.severity, i.message())).collect();
-    all.retain(|i| !i.1.starts_with("Neutral and other return conductors"));
+    all.retain(|i| !i.1.starts_with("Neutral and other return conductors") && !i.1.starts_with("No potential is drawn"));
     all
 }
 
@@ -404,6 +404,32 @@ fn the_voltage_drop_recommended_is_no_requirement() {
     assert!(about(&k).iter().any(|i| i.0 == Severity::Error && i.1.starts_with("-W1: 14 AWG carries 15 A, the load -M1 of 14 A needs 17.5 A")));
 }
 
+/// Motors of 10 and 5 hp at 460 V behind one cable: 14 + 7.6 = 21.6 A, the conductors for 1.25 × 14 + 7.6 = 25.1 A
+/// (430.24): 12 AWG (20 A) are too thin, 10 AWG carry 30 A.
+#[test]
+fn the_motors_behind_one_cable_are_added() {
+    let mut k = us();
+    let q = k.sym("cb3", 100.0, 40.0, "-Q1", "");
+    let motors = [("-M1", "10 hp", 100.0), ("-M2", "5 hp", 180.0)].map(|(tag, hp, x)| {
+        let id = k.sym("motor3", x, 140.0, tag, "");
+        k.part(tag, FnKind::Motor3, "U1 V1 W1", |p| (p.power, p.voltage) = (hp.into(), "460 V".into()));
+        id
+    });
+    for (i, ((_, load), u)) in POLES.into_iter().zip(["U1", "V1", "W1"]).enumerate() {
+        let x = k.sym("term", 100.0 + 8.0 * i as f32, 90.0, "-X1", &(i + 1).to_string());
+        k.prj.pages[0].symbols.last_mut().unwrap().pins = vec!["a".into(), "b".into()];
+        k.core((q, load), (x, "a"), "-W1", &(i + 1).to_string());
+        motors.iter().for_each(|m| _ = k.wire((x, "b"), (*m, u)));
+    }
+    k.cable("-W1", "1 2 3 GNYE", "12 AWG", 10.0);
+    let drops = |k: &Kit| cable_drops(&k.prj, &connections(&k.prj, &Netlist::build(&k.prj, true), &Netlist::build(&k.prj, false))).remove(0);
+    let near = |a: Option<f32>, b: f32| a.is_some_and(|a| (a - b).abs() < 0.01);
+    let d = drops(&k);
+    assert!(near(d.current, 21.6) && near(d.need, 25.1) && d.carries == Some(false), "{:?} {:?} {:?}", d.current, d.need, d.missing());
+    k.prj.cables[0].cross_section = "10 AWG".into();
+    assert_eq!((drops(&k).ampacity, drops(&k).carries), (Some(30.0), Some(true)));
+}
+
 /// What the next steps bring is said, once for each drive and transformer, however large the wires are.
 #[test]
 fn drives_and_transformers_never_pass_silently() {
@@ -675,6 +701,7 @@ fn the_cores_of_a_cable_count() {
     let cores = (1..=24).map(|i| i.to_string()).chain(["GNYE".to_string()]).collect::<Vec<_>>().join(" ");
     k.cable("-W1", &cores, "14 AWG", 10.0);
     k.part("-F1", FnKind::Breaker1, "1 2", |p| p.current = "15 A".into());
+    k.part("-P1", FnKind::Signal, "X1 X2", |p| (p.current, p.voltage) = ("0.02 A".into(), "120 V".into()));
     size_all(&mut k, "14 AWG");
     let all = found(&k);
     assert!(all.len() == 1 && all[0].1.contains("number of current-carrying conductors together missing"), "{all:?}");

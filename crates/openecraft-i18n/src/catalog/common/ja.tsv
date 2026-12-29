@@ -61,6 +61,7 @@ Bridge	ブリッジ
 Buildings	建物
 Built-in	組み込み
 Built-in scheme: copy it to change it.	組み込みのスキーム: 変更するにはコピーしてください。
+Bundle	束
 Bundles	束
 Bus coupler	バスカプラー
 Busbar	ブスバー
@@ -972,6 +973,7 @@ Thermal	熱
 Thickest sheet or bar, mm	最大の板厚またはバー厚 (mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	このページは Cookie を設定せず、トラッキングを使わず、他のサーバーから何も読み込みません。
 Thyristor, triac, transistor	サイリスター、トライアック、トランジスター
+Tightening torque	締付トルク
 Time	時間
 Title	タイトル
 Title block	表題欄

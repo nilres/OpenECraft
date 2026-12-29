@@ -87,6 +87,7 @@ pub fn builtin() -> Vec<Check> {
             .explained(tr_const!("A rule says how the net is wired, but its order cannot be worked out: a device is not placed in the panel layout, or the device the rule puts first is not on the net. The net is wired in the order of the drawing. Fix: place the device and work out the order again, change the rule, or set the wiring order of the net by hand. A net on released pages has other connection points than at its release: start a revision for its pages, or bring the connection points back.")),
         reading("cable_cores", tr_const!("Cable cores and shields"), &[Area::Pages, Area::Rest, Area::Open, Area::Connections], |prj, rd| check_cable_cores(prj, rd.open(), rd.connections())).explained(tr_const!("The core table of a cable does not fit the cable or the schematic: data for a core the cable does not have, a core that carries a connection no longer drawn, or a connection carried by several cores. Fix: assign the cores of the cable again, or remove the core or shield that is left over.")),
         reading("core_count_mismatch", tr_const!("Cores against the cable part"), &[Area::Rest], |prj, _| check_core_count(prj)).explained(tr_const!("The cable has another number of cores than its part names: a core was added or removed by hand, or the part was changed in the parts database. Fix: select the part again (select_line or apply_cable_part), or correct the cores of the cable.")),
+        reading("cable_voltage", tr_const!("Rated voltage of cables"), &[Area::Pages, Area::Rest, Area::Connections], |prj, rd| openecraft_core::cable_voltage::problems(prj, rd.connections())).explained(tr_const!("A cable carries a potential of a higher voltage than it is rated for. The rated voltage is that entered at the cable, else that of its part. Fix: choose a cable for the voltage, correct its rated voltage or that of the potential; where data is missing, enter it.")),
         reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| check_orphan_points(prj)).explained(tr_const!("A connection definition point gives a wire its data (cross-section, colour, number) only where it sits on the wire. This one sits on no wire, so its data is not used. Fix: move it onto its wire, or delete it.")),
         reading("connection_symbols", tr_const!("Connection symbols"), &[Area::Pages, Area::Rest, Area::Open], |prj, rd| openecraft_core::netlist::junctions::problems(prj, rd.open())).explained(tr_const!("A T-junction, corner, crossing or bridge does not fit the wires at it, lies on another one, or leads the connection in a loop. Its direction is then not used. Fix: turn or move the symbol so that each of its arms meets a wire, or delete it.")),
         reading("continuous_connections", tr_const!("Continuous connections of splices"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::netlist::junctions::idle_passages(prj)).explained(tr_const!("A pair of the continuous connections of a splice has no effect, so its wires end at the splice instead of running through it: the splice has no connection point of that designation, a point is in two pairs, or the device is no splice. Fix: write each pair with the designations of two connection points of the splice, such as 1:2, or delete it.")),
@@ -155,6 +156,7 @@ pub fn builtin() -> Vec<Check> {
         reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)).explained(tr_const!("Two pages have the same name, so a cross reference or an interruption point that names a page cannot tell them apart. Fix: rename or renumber one of the pages.")),
         Check::declared("plot_frame_areas", tr_const!("Path areas of the plot frames"), frames_with_areas, |frames| check_plot_frame_areas(frames)).explained(tr_const!("The path areas of a plot frame say where its columns and rows are. An area that overlaps another gives a position two designations, one outside the border lies where no path is, and one without width or height holds no position. Fix: correct the edges and sizes of the areas in the plot frame tab, or set the frame back to even columns and rows.")),
         reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())).explained(tr_const!("An interruption point continues a connection on another page by its name. A point set to outgoing needs a point of the same name set to incoming on a later page, and the other way round. Fix: correct the name or the direction of the point, or add the missing point on the other page.")),
+        reading("bundle_points", tr_const!("Bundle connection points"), &[Area::Pages, Area::Rest], |prj, _| classes::bundle_points(prj)).explained(tr_const!("A bundle joins the two connection points of one number: where a wire goes into the bundle and where it leaves it. A point is in no bundle and joins none, or more than two points have the same number, so that all their wires are connected. Fix: give the point the name of its bundle, or give the surplus points numbers of their own.")),
         reading("interruption_points", tr_const!("Interruption points"), &[Area::Pages, Area::Rest], |prj, _| classes::interruption_points(prj)).explained(tr_const!("Interruption points join by their name. One without a name joins nothing, and points of one name that are all on one page only replace a wire that could be drawn there. Fix: give the point the name of its counterpart, or draw the wire and delete the points.")),
         reading("device_boxes", tr_const!("Device boxes"), &[Area::Pages, Area::Rest], |prj, _| classes::device_boxes(prj)).explained(tr_const!("A component belongs to the device box around it. In two boxes that overlap, neither inside the other, it is not clear to which it belongs, and an empty box without connection points shows nothing of its device. Fix: draw one box inside the other or apart from it, and add the connection points of the device or delete the box.")),
         reading("stacked_symbols", tr_const!("Symbols on each other"), &[Area::Pages, Area::Rest], |prj, _| classes::stacked_symbols(prj)).explained(tr_const!("Two symbols have the same insertion point, so one hides the other and wires reach both. This happens when objects are pasted twice at the same place. Fix: move one of them away or delete it.")),
@@ -1496,7 +1498,7 @@ fn check_pole_pairs(prj: &Project) -> Vec<Issue> {
 }
 
 /// Jumper links that are loose, run in a circle or have a kind their terminal does not take,
-/// terminal parts of a strip no terminal uses, PLC addresses and symbolic addresses used more than once.
+/// terminal parts of a strip no terminal uses, PLC addresses and symbolic addresses used more than once, safety channel pairs without one active point.
 fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     use openecraft_core::strips::LinkProblem;
     let mut v = Vec::new();
@@ -1549,6 +1551,17 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     for (symbol, points) in openecraft_core::plc::duplicate_symbols(prj, nl) {
         let addresses: Vec<&str> = points.iter().map(|p| p.address.as_str()).collect();
         v.push(openecraft_core::issue!(Severity::Error, Some((points[1].page, points[1].id)), "Symbolic address {} used by {} points: {}", symbol, points.len(), addresses.join(", ")).discriminated(format!("symbol|{symbol}")));
+    }
+    let points = openecraft_core::plc::points(prj, nl);
+    for ((card, channel), pair) in openecraft_core::plc::safety_pairs(&points) {
+        let active = pair.iter().filter(|p| p.active).count();
+        let at = Some((pair[0].page, pair[0].id));
+        let ids = pair.iter().map(|p| p.id);
+        if active == 0 {
+            v.push(openecraft_core::issue!(Severity::Warning, at, "Safety channel pair {} of card {} has no active point", channel, card).about(ids).discriminated(format!("safety|{card}|{channel}")));
+        } else if active > 1 {
+            v.push(openecraft_core::issue!(Severity::Warning, at, "Safety channel pair {} of card {} has {} active points", channel, card, active).about(ids).discriminated(format!("safety|{card}|{channel}|{active}")));
+        }
     }
     v
 }

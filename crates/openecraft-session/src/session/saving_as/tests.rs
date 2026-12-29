@@ -419,7 +419,8 @@ fn a_last_look_that_says_no_leaves_a_stopped_step_and_the_lines_of_the_journal()
 /// both, and sees what was written to the place meanwhile.
 #[test]
 fn the_last_look_comes_after_the_fold_a_save_as_waits_for() {
-    for foreign in [false, true] {
+    // By what waits for it, or by the frames of the window alone.
+    for (foreign, frames) in [(false, false), (true, false), (false, true), (true, true)] {
         let (gated, mut s) = gated();
         rarely(&mut s);
         occupied(&gated);
@@ -450,8 +451,18 @@ fn the_last_look_comes_after_the_fold_a_save_as_waits_for() {
         other.fold_now();
         drop(other);
         gated.open();
-        s.finish_save_as();
-        assert_eq!(s.take_saved_as(), Some(Err("changed".into())), "{foreign}");
+        let start = std::time::Instant::now();
+        while frames && s.saving_to().is_some() {
+            assert!(start.elapsed() < std::time::Duration::from_secs(30), "{foreign}: it never ends");
+            s.commit(true);
+            s.serve_clients(true);
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        if !frames {
+            s.finish_save_as();
+        }
+        assert_eq!(s.take_saved_as(), Some(Err("changed".into())), "{foreign}, {frames}");
+        s.finish_fold();
         assert_eq!((load(&files, &target()).pages[0].name.as_str(), s.file_name.as_deref()), ("Newer", manifest().to_str()));
         let name = if foreign { "Theirs" } else { &own };
         for page in [&load(&files, &manifest()).pages[0], &s.prj.pages[0]] {

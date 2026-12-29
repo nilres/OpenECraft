@@ -359,6 +359,23 @@ pub fn plan(prj: &Project, nl: &Netlist, connections: &[Connection], scheme: &Po
     Ok(out)
 }
 
+/// The functions numbered with PLC data ([`NUMBERED`]) behind the points with the symbols `ids`, as tag or tag and
+/// designation: what no longer fits once the points are others.
+pub fn numbered_behind(prj: &Project, nl: &Netlist, connections: &[Connection], ids: &[u64]) -> Vec<String> {
+    let ways = Ways::new(prj, nl, connections);
+    let points = crate::plc::points(prj, nl);
+    let mut out = BTreeSet::new();
+    for point in points.iter().filter(|p| ids.contains(&p.id)) {
+        for pin in ways.reached(signal_pin(prj, point), point.input, Extent::Net, &[Beyond::Terminals, Beyond::Pins, Beyond::Contacts]) {
+            let s = symbol(prj, pin);
+            if is_numbered(prj, s) {
+                out.insert(if place(prj, s) == Place::Device { s.tag.clone() } else { format!("{}:{}", s.tag, s.label) });
+            }
+        }
+    }
+    out.into_iter().collect()
+}
+
 /// Marks the rows that cannot be done: on a released page, or with a designation something else keeps or takes.
 fn refuse(prj: &Project, rows: &mut [Row]) {
     let locked = |r: &Row| prj.pages.iter().filter(|pg| pg.locked).any(|pg| pg.symbols.iter().any(|s| s.tag == r.tag && (r.of == Numbered::Devices || s.label == r.old)));

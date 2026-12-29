@@ -12,7 +12,7 @@ use crate::netlist::Netlist;
 use crate::functions::residual_release;
 use crate::potentials::PotentialKind;
 use crate::protection::Protection;
-use crate::sizing::{conductor_partner, fed_at_even, is_protective, on_line_side, passes_current, protected_nets, through_partner};
+use crate::sizing::{conductor_partner, fed_at_even, is_protective, on_line_side, passes_current, protected_nets, through_partner, FeedSides};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 pub use crate::model::electrical::{Conditions, Coordination, Earthing, Electrical, Insulation, Material, Nfpa, Supply, Transformer};
 
@@ -35,11 +35,21 @@ pub fn net_kind(prj: &Project, name: &str) -> PotentialKind {
 /// the function definitions declare (direct energy meters) and other pass-through
 /// devices, with the phase potential each comes from.
 pub fn mains(prj: &Project, nl: &Netlist) -> BTreeMap<usize, String> {
-    let mut out: BTreeMap<usize, String> = BTreeMap::new();
     // A net of two names of one phase (`2L1 / L1`) has no definition under its joined name.
     let name = |n: &crate::netlist::Net| crate::potentials::common_name(prj, n).unwrap_or(&n.name).to_string();
-    let mut todo: Vec<(usize, String)> =
-        nl.nets.iter().enumerate().filter(|(_, n)| n.named).map(|(i, n)| (i, name(n))).filter(|(_, n)| net_kind(prj, n) == PotentialKind::L).collect();
+    let start = nl.nets.iter().enumerate().filter(|(_, n)| n.named).map(|(i, n)| (i, name(n))).filter(|(_, n)| net_kind(prj, n) == PotentialKind::L).collect();
+    spread(prj, nl, start)
+}
+
+/// The nets a short circuit of a phase feeds, as [`mains`] finds those of the phases, with the potentials it
+/// joins: no phase is known for them, so the calculations leave out what hangs there.
+pub fn shorted(prj: &Project, nl: &Netlist) -> BTreeMap<usize, String> {
+    let phase = |n: &crate::netlist::Net| n.labels.iter().any(|l| net_kind(prj, &l.0) == PotentialKind::L);
+    spread(prj, nl, nl.nets.iter().enumerate().filter(|(_, n)| phase(n)).filter_map(|(i, n)| Some((i, crate::potentials::short_name(prj, n)?))).collect())
+}
+
+fn spread(prj: &Project, nl: &Netlist, mut todo: Vec<(usize, String)>) -> BTreeMap<usize, String> {
+    let mut out: BTreeMap<usize, String> = BTreeMap::new();
     while let Some((n, phase)) = todo.pop() {
         if out.contains_key(&n) {
             continue;
@@ -132,7 +142,7 @@ fn residual_current(prj: &Project, tag: &str) -> f32 {
 
 /// The protective devices fed from the mains in schematic order, without the device
 /// upstream and the residual current device ([`link`]). `turned`: [`fed_at_even`].
-fn gather(prj: &Project, nl: &Netlist, turned: &BTreeSet<u64>) -> Vec<Feed> {
+fn gather(prj: &Project, nl: &Netlist, turned: &FeedSides) -> Vec<Feed> {
     let mains = mains(prj, nl);
     let mut out: Vec<Feed> = Vec::new();
     let mut places: HashMap<&str, usize> = HashMap::new();
@@ -167,7 +177,7 @@ type Sides = (BTreeSet<usize>, BTreeSet<usize>);
 
 /// The nets of the two sides ([`on_line_side`]) of the devices `tags`, from their symbols on the schematic pages: one
 /// walk of the pages for all of them.
-fn sides<'a>(prj: &'a Project, nl: &Netlist, tags: &HashSet<&str>, turned: &BTreeSet<u64>) -> HashMap<&'a str, Sides> {
+fn sides<'a>(prj: &'a Project, nl: &Netlist, tags: &HashSet<&str>, turned: &FeedSides) -> HashMap<&'a str, Sides> {
     let mut out: HashMap<&str, Sides> = HashMap::new();
     for s in prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| p.symbols.iter()).filter(|s| tags.contains(s.tag.as_str())) {
         let (line, load) = out.entry(s.tag.as_str()).or_default();
@@ -185,7 +195,7 @@ fn sides<'a>(prj: &'a Project, nl: &Netlist, tags: &HashSet<&str>, turned: &BTre
 /// is protected by that of the feed upstream. A residual current device behind a feed
 /// that also feeds other circuits past it protects only the circuits behind it. A
 /// circuit breaker with a residual current release (RCBO) protects its own circuit.
-fn link(prj: &Project, nl: &Netlist, feeds: &mut [Feed], turned: &BTreeSet<u64>) {
+fn link(prj: &Project, nl: &Netlist, feeds: &mut [Feed], turned: &FeedSides) {
     let mut rcds: Vec<&str> = prj
         .pages
         .iter()
@@ -282,7 +292,7 @@ pub fn network(prj: &Project, nl: &Netlist) -> (Vec<Feed>, Vec<Circuit>) {
     (feeds, circuits)
 }
 
-fn circuits_of(prj: &Project, nl: &Netlist, feeds: Vec<Feed>, turned: &BTreeSet<u64>) -> Vec<Circuit> {
+fn circuits_of(prj: &Project, nl: &Netlist, feeds: Vec<Feed>, turned: &FeedSides) -> Vec<Circuit> {
     let (mut kept, mut protections) = (Vec::new(), Vec::new());
     for f in feeds {
         if let Some(p) = crate::protection::of_device(prj, &f.device) {

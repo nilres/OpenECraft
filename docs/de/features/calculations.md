@@ -8,7 +8,7 @@ Leiterdimensionierung, Kurzschluss und Schutzkoordination, Lastberechnung, EMV, 
 Schutzeinrichtung – von ihrer Lastseite über Hauptkontakte und Überlastrelais – müssen
 ihren Bemessungsstrom führen können (Artikel `Current`, der obere Wert eines
 Einstellbereichs; Strombelastbarkeit nach Tabelle 6, Verlegeart B2); Kabel erhalten
-ihren Spannungsfall bis zur Last mit dem höchsten Bemessungsstrom an ihren Enden (√3
+ihren Spannungsfall bis zu den Lasten dahinter (√3
 bei drei Adern, Kupfer bei Betriebstemperatur), Auswertung *Kabeldimensionierung*; die
 Prüfung meldet zu dünne Leitungen und Kabel (Fehler) und Spannungsfälle über 5 %. Die
 Belastbarkeit wird für Umgebungstemperatur, Häufung von Stromkreisen
@@ -24,7 +24,8 @@ die ihre Funktionsdefinition angibt (*Strom fließt durch*,
 `1:2 3:4 5:6 N:N'`); ein Wandlerzähler gibt keine an. Die Netzseite
 eines Geräts ist die der Einspeisung zugewandte: die ungeraden Bezeichnungen (1, 3, 5),
 die geraden (2, 4, 6) eines Geräts, das an ihnen eingespeist wird, etwa eines umgedreht
-eingebauten Sicherungslasttrennschalters. Eine Leitung, die
+eingebauten Sicherungslasttrennschalters; `L1` / `T1` und `1/L1` / `2/T1` gelten als 1 und 2.
+Ein Gerät, dessen Bezeichnungen keine Seite zeigen, ist *Nicht nachgewiesen*. Eine Leitung, die
 an einer kleineren Schutzeinrichtung endet – ein Abzweig von einer Sammelschiene zu
 einem Leitungsschutzschalter –, ist durch diese gegen Überlast geschützt
 (IEC 60364-4-43, 433.2.2), es sei denn, sie speist auch einen Kontakt oder Schalter, dem
@@ -93,11 +94,45 @@ nicht der Leuchte darin). Die Prüfung meldet einen Wert, der keine Zahl über 0
 Berechnungen nehmen dann den des Artikels. Haben die Artikel eines Geräts keine
 Funktionsvorlagen, schützt sein Hauptartikel; die Prüfung meldet ein als Schutzorgan
 gezeichnetes Gerät, von dem kein Artikel eines mit einem Bemessungsstrom ist.
-Eine Sicherung und ein Leitungsschutzschalter der Charakteristik B, C, D, K oder Z lassen
-sich nicht einstellen: Sie behalten den Bemessungsstrom ihres Artikels, und die Prüfung
-meldet einen anderen, der am Gerät gesetzt ist.
-Sagt der Artikel nicht, ob er sich einstellen lässt (keine Charakteristik, kein
-Einstellbereich), zählt der größere der beiden Ströme, mit einer Meldung.
+
+**Eine Schutzeinrichtung oder ein Überlastrelais zählt mit dem, worauf sich der Artikel
+einstellen lässt**, was auch immer am Gerät als *Stromeinstellung* oder *Bemessungsstrom*
+eingetragen ist: Eine Sicherung und ein Leitungsschutzschalter der Charakteristik B, C, D,
+K oder Z behalten den Strom des Artikels, ein Einstellbereich begrenzt den Wert auf seine
+Enden, und die Prüfung sagt es. Sagt der Artikel nicht, ob er sich einstellen lässt
+(keine Charakteristik, kein Bereich), zählt der größere der beiden Ströme. Nennt der Artikel nur einen Strom, der das obere Ende eines
+Bereichs sein kann (ein elektronischer Auslöser, ein Relais), und ist weniger eingetragen,
+ist das Ergebnis *Nicht nachgewiesen*: Den Einstellbereich am Artikel eintragen, zum
+Beispiel `100 - 250 A`. Ein Relais, dessen Bereich unter dem Strom seines Motors endet, ist
+eine Warnung. Ergebnisse mit den Beispielwerten eines erfundenen Artikels (`GEN.…`) nennen
+den Artikel.
+Ein Strom des Artikels wird als `63 A`, `3 x 63 A` oder Bereich wie `10 - 16 A`,
+`10...16 A` oder `10 to 16 A` gelesen; ein anderer Text wird gemeldet.
+
+**Die Lasten hinter einem Kabel werden addiert**, je Leiter und als gleichzeitig in Betrieb
+angenommen, über Klemmen, weitere Kabel, Kontakte und Schütze; eine Information nennt sie,
+ein Gleichzeitigkeitsfaktor wird nicht angewandt. Ein zweimal erreichter Motor (Wendeschütz,
+Stern-Dreieck) zählt einmal. Gegeneinander verriegelte Schütze werden nicht erkannt: ihre
+Motoren werden addiert. Von Steckdosen zählt die größte, höchstens mit dem, was das
+Schutzorgan davor neben den anderen Lasten übrig lässt. Jedes erreichte Gerät wird beurteilt:
+Es zählt mit, leitet den Strom weiter, nimmt bekanntermaßen nichts auf (Überspannungsableiter,
+SPS-Eingang, Spannungsmesser) oder wird als *Nicht nachgewiesen* genannt. Ein Strom, der nur
+eine Obergrenze ist – was Kontakte führen, was ein Netzgerät liefert –, wird ebenfalls
+addiert. Ein Gerät, das nur angibt, was seine
+Kontakte führen, oder eine Last ohne Angabe ihrer Stromaufnahme lässt kein Kabel
+durchfallen: Das Ergebnis ist *Nicht nachgewiesen*, ebenso wo die Zeichnung nicht zeigt, von
+welcher Seite ein Kabel gespeist wird. Was eine SPS-Karte oder ein anderes Gerät an seinen
+übrigen Anschlüssen speist, wird zu seiner eigenen Stromaufnahme addiert; hat die Karte eine zweite
+Versorgung auf anderem Weg, ist das Kabel *Nicht nachgewiesen*. Netzgerät, Transformator und
+Umrichter zählen allein mit ihren Bemessungsdaten. Die Spannung einer Last ist die
+zwischen ihren eigenen Anschlüssen, über Schutzorgane und Kontakte: Außenleiter und Neutralleiter, wie der
+Neutralleiter sie angibt, zwei Außenleiter, Plus und Minus oder die Sekundärseite eines Transformators. Zusammen mit
+der Spannung ihrer Daten zählt die niedrigere; eine Last an mehr als ihrer Bemessungsspannung ist *Nicht
+nachgewiesen*, ebenso eine Leistung ohne jede Spannung. Sanftanlaufgeräte zählen mit dem Strom des Motors dahinter.
+
+**Ein Überlastrelais in den Wicklungen eines Stern-Dreieck-Motors**, zwischen Netzschütz und
+Motor, führt den Bemessungsstrom geteilt durch 1,73 und wird damit verglichen; eines vor den
+Schützen führt den ganzen Strom.
 
 ## Elektrische Berechnungen und Nachweise
 

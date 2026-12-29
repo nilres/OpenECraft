@@ -658,6 +658,13 @@ impl App {
                     self.show_reports = true;
                 }
             }
+            T::History => {
+                let selected = (self.editor.selection.len() == 1).then(|| self.editor.selection.first().copied()).flatten();
+                let out = super::history_ui::history_pane(&mut self.session, &mut self.history_ui, selected, ui);
+                if let Some((pg, id)) = out.jump {
+                    self.goto(pg, id);
+                }
+            }
             T::Compare => {
                 let user = self.user_name();
                 if self.compare_ui.runner.is_none() && openecraft_ui::io::threads() {

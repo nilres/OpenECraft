@@ -1,10 +1,12 @@
 //! Distributed terminals (roadmap F08.9): one terminal drawn in pieces, each wired where it stands.
 
 use openecraft_core::geom::p;
+use openecraft_core::model::member_numbering::{self, MemberNumbering, Numbering};
 use openecraft_core::model::{Page, PageKind, Project, SymbolInst, Wire};
 use openecraft_core::netlist::queries::NetQueries;
 use openecraft_core::netlist::{connections, pin_designation, Netlist};
-use openecraft_core::{ops, placement_ops, placements, strips};
+use openecraft_core::{ops, placement_ops, placements, strips, tracking, wirenum};
+use std::collections::BTreeSet;
 
 fn add(prj: &mut Project, page: usize, sym: &str, tag: &str, label: &str, y: f32) -> u64 {
     let id = prj.new_id();
@@ -220,4 +222,103 @@ fn a_terminal_is_distributed_until_all_its_points_are_drawn() {
     assert_eq!(strips::terminals(&prj, "-X1").len(), 1);
     let k1 = prj.pages[0].symbols.iter().find(|s| s.tag == "-K1").unwrap().id;
     assert!(placement_ops::distribute(&mut prj, k1, 0, Some(1), row).is_err());
+}
+
+/// The symbol `id` wherever it is.
+fn symbol(prj: &Project, id: u64) -> SymbolInst {
+    prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).cloned().unwrap()
+}
+
+/// A terminal copied with its piece is one more terminal with one more piece, which shows the new designation; a piece
+/// copied alone is a terminal.
+#[test]
+fn a_copied_piece_counts_only_without_its_terminal() {
+    for scheme in [false, true] {
+        let mut prj = Project::new_default();
+        if scheme {
+            let rule = Numbering { start: 10, ..Default::default() };
+            member_numbering::set(&mut prj, MemberNumbering { name: "From ten".into(), rule }).unwrap();
+            prj.device_tags.member_scheme = "From ten".into();
+        }
+        let x1 = add(&mut prj, 0, "term", "-X1", "1", 100.0);
+        let piece = placement_ops::place(&mut prj, x1, 0, "term", p(100.0, 40.0), 0, false).unwrap().id;
+        let count = |prj: &Project| strips::terminals(prj, "-X1").len();
+        let clip = ops::copy_with_data(&prj, 0, &BTreeSet::from([x1, piece]));
+        let pasted = ops::paste_mapped(&mut prj, 0, &clip, p(200.0, 100.0));
+        let [terminal, second] = [x1, piece].map(|id| symbol(&prj, pasted.ids[&id]));
+        assert!(second.is_piece() && second.function == terminal.id && terminal.label != "1");
+        assert_eq!((count(&prj), pin_designation(&prj, place_of(&prj, second.id))), (2, pin_designation(&prj, place_of(&prj, terminal.id))));
+        let clip = ops::copy_with_data(&prj, 0, &BTreeSet::from([piece]));
+        let pasted = ops::paste_mapped(&mut prj, 0, &clip, p(300.0, 100.0));
+        let alone = symbol(&prj, pasted.ids[&piece]);
+        assert!(!alone.is_placement() && !alone.piece && ![&terminal.label, "1"].contains(&alone.label.as_str()), "{}", alone.label);
+        assert_eq!(count(&prj), 3);
+    }
+}
+
+/// The first connection point of the symbol `id`.
+fn place_of(prj: &Project, id: u64) -> openecraft_core::netlist::PinRef {
+    prj.pages.iter().enumerate().find_map(|(page, p)| p.symbols.iter().position(|s| s.id == id).map(|sym| openecraft_core::netlist::PinRef { page, sym, pin: 0 })).unwrap()
+}
+
+/// The tracking of the connections goes on at a piece, and the wires at both have one number where the strip gives the
+/// sides of its terminals one.
+#[test]
+fn the_way_and_the_wire_number_go_on_at_a_piece() {
+    let (mut prj, x1, _) = distributed();
+    for opened in [false, true] {
+        let (page, k) = (0, place_of(&prj, x1).sym);
+        prj.pages[page].symbols[k].opened = opened;
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        let conns = connections(&prj, &nl, &open);
+        assert_eq!(tracking::tracks(&prj, &nl, &conns).iter().map(Vec::len).collect::<Vec<_>>(), [2], "opened: {opened}");
+    }
+    let joined = |prj: &Project| {
+        let open = Netlist::build(prj, false);
+        let units = wirenum::units(prj, &open);
+        let wired = |t: &wirenum::Through| t.units.iter().filter(|u| !units[**u].wires.is_empty()).count();
+        wirenum::through(prj, &units).iter().map(|t| (t.strip.clone(), wired(t))).collect::<Vec<_>>()
+    };
+    assert_eq!(joined(&prj), []);
+    prj.strips.entry("-X1".into()).or_default().same_number = true;
+    assert_eq!(joined(&prj), [("-X1".to_string(), 2)]);
+}
+
+/// A jumper at the terminal and a bundle at the piece carry its potential on, and neither names the piece as a terminal.
+#[test]
+fn jumpers_and_bundles_go_on_at_a_piece() {
+    let (mut prj, x1, piece) = distributed();
+    let second = prj.pages.len() - 1;
+    let k3 = add(&mut prj, 0, "coil", "-K3", "", 160.0);
+    let points = [(second, 160.0), (0, 220.0)].map(|(page, y)| {
+        let id = add(&mut prj, page, "bundle_point", "", "1", y);
+        prj.pages[page].symbols.last_mut().unwrap().set_bundle("B1".into());
+        id
+    });
+    wire(&mut prj, second, (piece, 0), (points[0], 0));
+    wire(&mut prj, 0, (k3, 1), (points[1], 0));
+    prj.sync_device_ids();
+    let nl = Netlist::build(&prj, true);
+    assert_eq!(nl.pin_net[&(k3, 1)], nl.pin_net[&(x1, 0)]);
+    assert!(pairs(&prj).contains(&["-K3:A2".to_string(), "-X1:1".to_string()]), "{:?}", pairs(&prj));
+    let x2 = add(&mut prj, 0, "term", "-X1", "2", 280.0);
+    let k4 = add(&mut prj, 0, "coil", "-K4", "", 340.0);
+    wire(&mut prj, 0, (x2, 1), (k4, 0));
+    prj.sync_device_ids();
+    ["1", "2"].iter().for_each(|key| strips::set_jumper(&mut prj, "-X1", key, 1));
+    let nl = Netlist::build(&prj, true);
+    let far = prj.pages[second].symbols.iter().find(|s| s.tag == "-K2").unwrap().id;
+    assert_eq!(nl.pin_net[&(k4, 0)], nl.pin_net[&(far, 0)]);
+    assert_eq!(strips::terminals(&prj, "-X1").len(), 2);
+}
+
+/// F06.15: the clamp of a piece is that of its terminal.
+#[test]
+fn a_piece_has_the_connection_points_of_its_terminal() {
+    use openecraft_core::panel::{point_of, Clamp, PlacedPoint};
+    let (prj, x1, piece) = distributed();
+    let clamp = Clamp { strip: 9.0, ..Default::default() };
+    let points = [PlacedPoint { pin: "2".into(), terminal: "1".into(), pos: [0.0; 3], exit: Default::default(), dir: [0.0, 1.0, 0.0], exact: true, clamp }];
+    let at = |id: u64| point_of(&prj, &points, prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).unwrap(), 1).map(|p| p.clamp);
+    assert_eq!([at(x1), at(piece)], [Some(clamp); 2]);
 }

@@ -54,15 +54,14 @@ impl<'a> Parallel<'a> {
         self.over[&wire].iter().all(|&i| self.conns[i].key == key).then(|| self.ends.get(&key).map(|on| self.alike(on)))?
     }
 
-    /// The cores in parallel with each core of the cable `tag` but the protective conductor, its own or
-    /// those of other cables. `None`: there is none.
-    pub fn cable(&self, tag: &str) -> Option<Share> {
-        let own = || self.conns.iter().filter(|k| k.cable == tag && !crate::potentials::is_protective(self.prj, &k.net));
+    /// The cores in parallel with each core of the cable with the connections `on` but the protective conductor, its
+    /// own or those of other cables. `None`: there is none.
+    pub fn cable(&self, on: &[&Connection]) -> Option<Share> {
         if self.ends.is_empty() {
             return None;
         }
         let mut share: Option<Option<Share>> = None;
-        for k in own() {
+        for k in on.iter().filter(|k| !crate::potentials::is_protective(self.prj, &k.net)) {
             let here = self.ends.get(&k.key).map(|on| self.alike(on));
             match share {
                 None => share = Some(here),

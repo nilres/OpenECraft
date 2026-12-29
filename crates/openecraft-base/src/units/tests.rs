@@ -181,3 +181,13 @@ fn common_spellings_of_area_and_flow() {
     assert!(near(parse("5 L/min", UnitGroup::Flow).unwrap(), 5.0 / 60000.0));
     assert!(near(parse("2 L/s", UnitGroup::Flow).unwrap(), 0.002));
 }
+
+#[test]
+fn the_rated_voltage_of_a_cable_is_the_one_between_its_conductors() {
+    for (text, volts) in [("300/500 V", 500.0), ("450/750V AC", 750.0), ("0.6/1 kV", 1000.0), ("0,6/1 kV", 1000.0), ("600 V", 600.0), ("max. 48 V", 48.0), ("300 V / 500 V", 300.0)] {
+        assert_eq!(cable_rating(text), Some(volts), "{text}");
+    }
+    for text in ["", "500", "300/500", "1.5 mm²", "V", "1.2.3 V", "0 V"] {
+        assert_eq!(cable_rating(text), None, "{text}");
+    }
+}

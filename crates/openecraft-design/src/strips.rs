@@ -871,7 +871,7 @@ pub struct NetTargets<'a> {
 
 impl<'a> NetTargets<'a> {
     pub fn new(prj: &'a Project, open: &'a Netlist) -> Self {
-        NetTargets { prj, open, shown: None, nets: std::collections::HashMap::new(), pieces: pieces(prj) }
+        NetTargets { prj, open, shown: None, nets: std::collections::HashMap::new(), pieces: prj.pieces() }
     }
 
     /// With the ends of cables as `shown` has them, for the reports.
@@ -915,18 +915,6 @@ impl<'a> NetTargets<'a> {
         }
         out
     }
-}
-
-/// The pieces of the distributed terminals on the analysed pages (page, symbol index), by the id of the terminal
-/// (roadmap F08.9).
-pub fn pieces(prj: &Project) -> std::collections::HashMap<u64, Vec<(usize, usize)>> {
-    let mut out: std::collections::HashMap<u64, Vec<(usize, usize)>> = std::collections::HashMap::new();
-    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| pg.symbols.iter().any(SymbolInst::is_piece) && prj.analysed(pg)) {
-        for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| s.is_piece()) {
-            out.entry(s.function).or_default().push((pi, si));
-        }
-    }
-    out
 }
 
 /// Terminal diagram rows of a strip: its terminals in strip order, those on no page yet among

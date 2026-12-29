@@ -8,8 +8,8 @@ Dimensionado de conductores, cortocircuito y coordinación de protecciones, cál
 protección – desde su lado de carga, a través de contactos principales y relés de
 sobrecarga – deben soportar su corriente asignada (`Current` del artículo, el valor
 superior de un rango de ajuste; intensidad admisible según la tabla 6, método B2); los
-cables reciben su caída de tensión hasta la carga con la mayor corriente asignada en sus
-extremos (√3 para tres conductores, cobre a temperatura de servicio), informe
+cables reciben su caída de tensión hasta las cargas aguas
+abajo (√3 para tres conductores, cobre a temperatura de servicio), informe
 *Dimensionado de cables*; la comprobación notifica los hilos y cables demasiado delgados
 (errores) y las caídas de tensión superiores al 5 %. La intensidad admisible se corrige
 según la temperatura ambiente, la agrupación de circuitos (IEC 60364-5-52, B.52.17), el
@@ -25,7 +25,9 @@ su definición de función (*Corriente pasante*, `1:2 3:4 5:6 N:N'`); un
 contador por transformadores no declara ninguno. El lado de red de un
 dispositivo es el que mira al
 suministro: las designaciones impares (1, 3, 5), las pares (2, 4, 6) de un dispositivo
-alimentado por ellas, como un interruptor-seccionador con fusibles montado al revés. Un
+alimentado por ellas, como un interruptor-seccionador con fusibles montado al revés; `L1` /
+`T1` y `1/L1` / `2/T1` valen como 1 y 2. Un dispositivo cuyas designaciones no indican ningún
+lado queda *No verificado*. Un
 conductor que termina en un dispositivo de protección
 más pequeño – una derivación de un embarrado a un interruptor automático – queda
 protegido contra sobrecargas por ese dispositivo (IEC 60364-4-43, 433.2.2), salvo que
@@ -92,11 +94,45 @@ un valor que no es un número mayor que 0; los cálculos toman entonces el del a
 Si los artículos de un dispositivo no tienen plantillas de función, protege su artículo
 principal; la comprobación notifica un dispositivo dibujado como dispositivo de
 protección del que ningún artículo lo es con una corriente nominal.
-Un fusible y un interruptor automático de característica B, C, D, K o Z no se pueden
-ajustar: conservan la corriente nominal de su artículo, y la comprobación notifica otra
-definida para el dispositivo.
-Si el artículo no dice si se puede ajustar (sin característica ni rango de ajuste), cuenta
-la mayor de las dos corrientes, con un mensaje.
+
+**Un dispositivo de protección o un relé de sobrecarga cuenta con aquello a lo que se puede
+ajustar su artículo**, sea lo que sea lo indicado en el dispositivo como *Ajuste de
+corriente* o *Corriente nominal*: un fusible y un interruptor automático de característica
+B, C, D, K o Z conservan la corriente del artículo, un rango de ajuste limita el valor a sus
+extremos, y la comprobación lo dice. Si el artículo no dice si se puede ajustar (sin
+característica ni rango), cuenta la mayor de las dos corrientes. Si el artículo solo indica una corriente que puede ser
+el extremo superior de un rango (un disparador electrónico, un relé) y se indica menos, el
+resultado es *No verificado*: indique el rango de ajuste en el artículo, por ejemplo
+`100 - 250 A`. Un relé cuyo rango termina por debajo de la corriente de su motor es una
+advertencia. Los resultados que se basan en los valores de ejemplo de un artículo inventado
+(`GEN.…`) nombran el artículo.
+Una corriente del artículo se lee como `63 A`, `3 x 63 A` o un rango como `10 - 16 A`,
+`10...16 A` o `10 to 16 A`; otro texto se notifica.
+
+**Las cargas detrás de un cable se suman**, por conductor y supuestas en servicio a la vez, a
+través de bornes, otros cables, contactos y contactores; una información las nombra y no se
+aplica ningún factor de simultaneidad. Un motor alcanzado dos veces (inversión,
+estrella-triángulo) cuenta una vez. Los contactores que se enclavan entre sí no se reconocen:
+sus motores se suman. De las tomas de corriente cuenta la mayor, como máximo con lo que deja
+el dispositivo de protección anterior junto a las otras cargas. Cada dispositivo alcanzado se juzga:
+se cuenta, deja pasar la corriente, se sabe que no consume nada (descargador de
+sobretensiones, entrada de PLC, voltímetro) o se nombra como *No verificado*. Una corriente
+que solo es un límite superior – lo que soportan los contactos, lo que da una fuente de
+alimentación – también se suma. Un dispositivo que solo
+indica lo que soportan sus contactos, o una carga sin indicación de su consumo, no hace
+fallar ningún cable: el resultado es *No verificado*, igual que donde el dibujo no indica
+desde qué lado se alimenta un cable. Lo que una tarjeta de PLC u otro dispositivo alimenta en sus
+demás puntos de conexión se suma a su propio consumo; si la tarjeta tiene una segunda alimentación
+por otro camino, el cable queda *No verificado*. Una fuente de alimentación, un transformador y un
+convertidor cuentan solo con sus valores nominales. La tensión de una carga es la que hay entre sus propios puntos de
+conexión, a través de dispositivos de protección y contactos: fase y neutro como la indica el neutro, dos fases,
+positivo y negativo, o el secundario de un transformador. Junto con la tensión de sus datos cuenta la más baja; una
+carga a más de su tensión nominal queda *No verificado*, igual que una potencia sin ninguna tensión. Los arrancadores
+suaves cuentan con la corriente del motor que alimentan.
+
+**Un relé de sobrecarga en los devanados de un motor estrella-triángulo**, entre el contactor
+de línea y el motor, conduce la corriente nominal dividida por 1,73 y se compara con ella;
+uno antes de los contactores conduce la corriente completa.
 
 ## Cálculos eléctricos y verificación
 

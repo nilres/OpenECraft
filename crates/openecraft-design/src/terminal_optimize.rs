@@ -231,7 +231,7 @@ pub fn optimize(prj: &mut Project, db: &PartsDb, (nl, conns): (&Netlist, &[Conne
         }
     }
     let list = strips::all_terminals(prj, strip);
-    let pieces = strips::pieces(prj);
+    let pieces = prj.pieces();
     let mut chosen: HashSet<u64> = HashSet::new();
     for &id in only {
         let terminal = prj.function_id(id).unwrap_or(id);
@@ -324,7 +324,7 @@ impl Before {
 
     fn compared(&self, prj: &Project, strip: &str, all: &HashSet<u64>) -> (Vec<Made>, bool) {
         let list = strips::all_terminals(prj, strip);
-        let pieces = strips::pieces(prj);
+        let pieces = prj.pieces();
         let made = list.iter().filter(|t| all.contains(&t.id)).map(|t| {
             let further = pieces.get(&t.id).into_iter().flatten().map(|&(page, sym)| (page, prj.pages[page].symbols[sym].id));
             let drawings: Drawings = std::iter::once((t.page, t.id)).chain(further).collect();
@@ -358,7 +358,7 @@ fn shown(prj: &Project, d: Drawing) -> (u64, String, Vec<String>, String) {
 /// The terminals `taking` of the strip `list` as the drawings to be collected, by what can be put together, and those that
 /// stay as they are.
 fn grouped(prj: &Project, db: &PartsDb, (nl, conns, loose): (&Netlist, &[Connection], &Loose), strip: &str, list: &[Terminal], taking: &[&Terminal], o: &Options) -> (Vec<(Key, Vec<Unit>)>, Vec<Left>) {
-    let pieces = strips::pieces(prj);
+    let pieces = prj.pieces();
     let circuits = Circuits::new(prj, conns);
     let collecting: HashSet<u64> = taking.iter().flat_map(|t| std::iter::once(t.id).chain(pieces.get(&t.id).into_iter().flatten().map(|&(page, sym)| prj.pages[page].symbols[sym].id))).collect();
     let mut left = Vec::new();
