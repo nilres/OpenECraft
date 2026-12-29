@@ -188,8 +188,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports, the rules for the wiring order of nets
 /// ([`wiring_rules`]), the order a release keeps ([`revision::Revision::wiring`]) and what cables show as their ends
 /// ([`WireSettings::superior_ends`], [`Cable::connected_devices`]), the standard cable
-/// ([`WireSettings::standard_cable`]), the order of the cores ([`WireSettings::core_order`]) and the unit of cable lengths
-/// ([`WireSettings::cable_length_unit`]), which it would drop on a save, as it would the earth resistance of the supply
+/// ([`WireSettings::standard_cable`]), the order of the cores ([`WireSettings::core_order`]), the unit of cable lengths
+/// ([`WireSettings::cable_length_unit`]) and the colour of cable cores ([`WireSettings::core_colors`]), which it would drop on a save, as it would the earth resistance of the supply
 /// ([`electrical::Supply::earth_resistance`]). A safety subsystem can be without a category and state an identical second
 /// channel ([`safety::Subsystem`]), both left out where they say nothing: 0.1.8 would read a missing category as category 3. 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
@@ -3577,6 +3577,9 @@ pub struct WireSettings {
     /// The unit the lengths of cables are entered and reported in; they are stored in metres.
     #[serde(skip_serializing_if = "is_zero")]
     pub cable_length_unit: CableLengthUnit,
+    /// The colour the cores of cables are drawn in while wires are drawn in their colour ([`Project::wire_colors`]).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub core_colors: CoreColors,
     /// How nets without drawn targets are wired when the software works out their order: the first rule for a net counts.
     #[serde(skip_serializing_if = "wiring_rules::WiringRules::is_empty")]
     pub wiring_rules: wiring_rules::WiringRules,
@@ -3603,6 +3606,16 @@ pub enum CoreOrder {
     Source,
     /// As [`CoreOrder::Source`], but in the order of the plug at the target where the source is none.
     PlugPins,
+}
+
+/// The colour the lines of cable cores are drawn in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum CoreColors {
+    /// That of the core.
+    #[default]
+    Cable,
+    /// That of the connection, as at a wire of no cable: by its potential.
+    Potential,
 }
 
 /// The unit the lengths of cables are shown in.
@@ -3675,6 +3688,7 @@ keyed!(JumpStyle { None => "none", Arc => "arc", Bridge => "bridge", Gap => "gap
 keyed!(JumpWire { Vertical => "vertical", Horizontal => "horizontal" });
 keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
 keyed!(SourceBy { Placement => "placement", TagOrder => "tag_order" });
+keyed!(CoreColors { Cable => "cable", Potential => "potential" });
 keyed!(CableLengthUnit { Metre => "m", Foot => "ft" });
 keyed!(CoreOrder { Drawing => "drawing", Source => "source", PlugPins => "plug_pins" });
 keyed!(ConnectionEnd { Source => "source", Target => "target" });
