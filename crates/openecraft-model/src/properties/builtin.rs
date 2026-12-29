@@ -714,4 +714,6 @@ pub(super) const ROWS: &[Row] = &[
     r("cable.type_size", tr_const!("Type, cores and cross-section"), Cable, General, Text, "").ro(),
     r("cable.size_length", tr_const!("Cores, cross-section and length"), Cable, General, Text, "").ro(),
     r("cable.type_size_length", tr_const!("Type, cores, cross-section and length"), Cable, General, Text, "").ro(),
+    // What a device adds to the field cables at their end at it (F09.13, `field::extra_length`).
+    r("device.field_cable_extra_length", tr_const!("Extra length of field cables"), Device, General, Real, "m"),
 ];

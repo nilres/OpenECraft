@@ -250,6 +250,11 @@ Ansichten lesen ihn als `cable.alternative_cross_section`. Das Kabel in Kurzform
 nennt, sowie `cable.size_length` und `cable.type_size_length` mit der Länge in der Einheit der Kabellängen. Ohne Adern oder ohne
 Querschnitt bleibt die Größe leer.
 
+*Zusatzlänge der Feldkabel* in den Eigenschaften eines Betriebsmittels kommt zu jedem Feldkabel hinzu, das an ihm endet, einmal je
+Ende, z. B. für den Weg in einer Maschine vom letzten Knoten bis zum Motor. Sie gilt zusätzlich zur Reserve und zur Länge im Schaltschrank, die
+die Regeln der *Feldverdrahtung* jedem Kabel geben; danach wird die Schnittlänge aufgerundet. `field_plan` zeigt beide Enden als
+`extra_m`. Eine negative Länge wird gemeldet und nicht addiert. In 3D verlegte Kabel in einem Schaltschrank lesen sie nicht.
+
 Die *Bemessungsspannung* eines Kabels ist die seines Artikels oder die im Fenster *Kabel* eingetragene (`set_cable --voltage "300/500 V"`);
 von zwei Werten zählt der zwischen den Leitern. Die Wahl eines anderen Artikels, der eine Spannung nennt, löscht den Eintrag. Die Prüfung
 *Bemessungsspannung der Kabel* und der Kabelnavigator vergleichen sie mit den Spannungen der Potenziale, die das Kabel führt: eine

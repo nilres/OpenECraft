@@ -1,0 +1,1 @@
+- **Extra cable length at a device:** the property *Extra length of field cables* of a device is added to every field cable that ends at it, before the cut length is rounded up; `field_plan` shows it as `extra_m` ([#2648](https://github.com/nilres/OpenECraft/issues/2648)).

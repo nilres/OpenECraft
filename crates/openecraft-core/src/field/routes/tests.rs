@@ -134,6 +134,7 @@ mod before {
                 nodes: Vec::new(),
                 segments: Vec::new(),
                 network: 0.0,
+                extra: [0.0; 2],
                 length: 0.0,
                 cut: 0.0,
                 diameter: job.diameter,

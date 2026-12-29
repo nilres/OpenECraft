@@ -8931,6 +8931,31 @@
           "description": "Alternative cross-section",
           "title": "cable.alternative_cross_section"
         },
+        "0.589": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "group": {
+                  "const": "length"
+                },
+                "quantity": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "group",
+                "quantity"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Extra length of field cables: length in m, shown in m",
+          "title": "device.field_cable_extra_length"
+        },
         "0.76": {
           "anyOf": [
             {
