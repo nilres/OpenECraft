@@ -746,6 +746,33 @@ fn edits_of_the_layout_are_routed_in_the_background() {
     assert_ne!(s.analysis.routing, before);
 }
 
+/// Issue #2342: the new name of a device had the routes searched again, and the analysis and the reports made a second time.
+#[test]
+fn a_retag_of_a_device_that_is_not_placed_searches_no_routes() {
+    use openecraft_core::engine::{Origin, PropRef, Value};
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    let mut free = openecraft_core::model::SymbolInst { id, sym: "coil".into(), pos: openecraft_core::geom::p(900.0, 900.0), ..Default::default() };
+    free.set_tag("-Q901");
+    let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
+    prj.pages[page].symbols.push(free);
+    prj.sync_device_ids();
+    let mut s = Session::new(prj, None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    routed(&mut s, &plugins);
+    let before = s.analysis.routing.clone();
+    assert!(!before.items.is_empty());
+    for tag in ["-Q902", "-Q903"] {
+        s.edit_typed(Origin::Editor, "retag", |p| Ok(vec![TypedOp::set(p, id, PropRef::SymbolTag, Value::Text(tag.into())).unwrap()])).unwrap();
+        s.refresh(&plugins, false);
+        assert!(s.index.devices.contains_key(tag) && s.prj.names.contains_key(tag), "{tag} is analysed and named");
+        assert!(!s.analysis.routes_pending && !s.routing(), "{tag}: the routes are kept");
+        assert_eq!(s.analysis.routing, before);
+    }
+}
+
 #[test]
 fn without_threads_edits_and_languages_are_routed_elsewhere() {
     let plugins = Plugins::new(Vec::<String>::new());
