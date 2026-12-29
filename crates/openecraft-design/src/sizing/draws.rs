@@ -244,7 +244,7 @@ impl<'a> With<'a> for (Found<'a>, bool) {
 }
 
 /// The connection point of a load for the return conductor: "N", "ACin-N", "-", "BAT-", "M".
-fn neutral_pin(s: &SymbolInst, pin: usize) -> bool {
+pub(super) fn neutral_pin(s: &SymbolInst, pin: usize) -> bool {
     let name = point_name(s, pin);
     neutral_pole(s, pin) || name == "N" || name.ends_with("-N") || name.ends_with('-') || name == "M"
 }
@@ -1158,6 +1158,10 @@ impl<'a> Search<'a> {
         let outlet = kind == FnKind::SocketOutlet;
         let motor = self.us.filter(|_| matches!(kind, FnKind::Motor3 | FnKind::Motor1)).map(|t| std::rc::Rc::new(nfpa::Motor::of(prj, t, &s.tag, kind, self.sources())));
         let of_table = motor.as_ref().and_then(|m| m.conductor);
+        // Which current of its part holds is not known: not the highest of them.
+        if of_table.is_none() && motor.as_ref().is_some_and(|m| m.unclear.is_some()) {
+            return End::Open(Open::Unrated);
+        }
         let (current, bound) = match (highest, of_table.or(drawn).or(input)) {
             (_, Some(i)) => (i, false),
             // A power is stated, but not the voltage it is at.

@@ -11,9 +11,3 @@ fn a_power_is_read_in_horsepower() {
     let row = |p: Power| table.current(p.hp?, 460.0, p.within);
     assert_eq!((row(Power::parse("7.5 kW").unwrap()), row(Power::of_watts(7457.0))), (None, Some(14.0)));
 }
-
-#[test]
-fn the_voltages_of_a_motor_are_read_apart() {
-    assert_eq!(stated_volts("208-230/460 V"), [(208.0, 230.0), (460.0, 460.0)]);
-    assert_eq!((stated_volts("460 V AC"), stated_volts("3 x 460 V"), stated_volts("")), (vec![(460.0, 460.0)], vec![(460.0, 460.0)], vec![]));
-}

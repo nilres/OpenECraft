@@ -3,6 +3,7 @@
 //! that 430.6 holds with it too is our reading.
 
 use super::*;
+use super::plate::Currents;
 use crate::sizing::voltage::{Sources, Stated, Traced};
 
 /// Up to this speed the nameplate of a motor may be far from the table, rpm (NFPA 70, 430.6(A)(1)).
@@ -27,6 +28,8 @@ pub(in crate::sizing) struct Motor {
     pub from: String,
     /// Why the current is not surely the one the standard asks for.
     pub open: Option<IssueText>,
+    /// Its nameplate has several currents, and which of them holds is not known.
+    pub unclear: Option<IssueText>,
 }
 
 /// The power a motor states.
@@ -55,32 +58,38 @@ impl Power {
     }
 }
 
-/// The voltages a text states, each with the highest of its range: `208-230/460 V`.
-fn stated_volts(text: &str) -> Vec<(f32, f32)> {
-    let Some(end) = text.find('V') else { return Vec::new() };
-    let number = |t: &str| t.chars().filter(|c| c.is_ascii_digit() || *c == '.').collect::<String>().parse::<f32>().ok().filter(|u| *u > 0.0);
-    let one = |t: &str| {
-        let ends: Vec<f32> = t.split(['-', '–']).filter_map(number).collect();
-        Some((ends.iter().copied().reduce(f32::min)?, ends.iter().copied().reduce(f32::max)?))
-    };
-    let text = text[..end].trim_start();
-    let text = ["3 x ", "3x", "3~", "3 AC ", "1 x ", "1~"].iter().find_map(|p| text.strip_prefix(p)).unwrap_or(text);
-    text.split(['/', ',', ';']).filter_map(one).collect()
+/// The motor may be in a circuit of `t` V: a tenth above its voltages, or below them (230 V on a system of 208 V).
+fn fits(stated: &[(f32, f32)], t: f32) -> bool {
+    stated.is_empty() || stated.iter().any(|v| within(*v, t))
+}
+
+fn within((low, high): (f32, f32), t: f32) -> bool {
+    t >= low * 0.9 && t <= high * 1.1
+}
+
+/// The voltages `text` states as the walk to the sources takes them.
+fn stated(text: &str) -> Option<Stated> {
+    let volts = plate::volts(text)?;
+    let (low, high) = volts.iter().copied().reduce(|a, b| (a.0.min(b.0), a.1.max(b.1)))?;
+    Some(if low == high { Stated::One(low) } else { Stated::Within(low, high) })
 }
 
 /// The voltage the table is read at, and why it is not surely that of the motor: that of its circuit, else the one
 /// its part states.
 fn volts_of(prj: &Project, table: &MotorCurrent, tag: &str, text: &str, sources: &Sources) -> (f32, Option<IssueText>) {
-    let stated = stated_volts(text);
     let supply = prj.electrical.supply.voltage;
+    let traced = sources.of_motor(tag, stated(text));
+    let Some(stated) = plate::volts(text) else {
+        let at = if let Traced::Volts(t) = traced { t } else { supply };
+        return (at, Some(IssueText::new(tr_const!("{}: not verified, the voltage of its part cannot be read completely ({}): calculated for {} V"), &[&tag, &text.trim(), &at.round()])));
+    };
     // The columns its part allows; a voltage without one stands for itself.
     let mut allowed: Vec<f32> = stated.iter().flat_map(|&(a, b)| [Some(a), Some(b)].into_iter().chain(table.volts.iter().map(move |v| Some(*v).filter(|v| (a..=b).contains(v))))).flatten().map(|v| table.named(v).unwrap_or(v)).collect();
     allowed.sort_by(f32::total_cmp);
     allowed.dedup();
     let lowest = allowed.first().copied().unwrap_or(supply);
-    let fits = |t: f32| stated.is_empty() || stated.iter().any(|&(a, b)| t >= a / 1.1 && t <= b * 1.1);
-    match sources.of_motor(tag, Stated::parse(text)) {
-        Traced::Volts(t) if fits(t) => (t, None),
+    match traced {
+        Traced::Volts(t) if fits(&stated, t) => (t, None),
         Traced::Volts(t) => (t.min(lowest), Some(IssueText::new(tr_const!("{}: not verified, its part is made for {}, but its circuit has {} V"), &[&tag, &text.trim(), &t.round()]))),
         Traced::Against(u) => (lowest, Some(IssueText::new(tr_const!("{}: not verified, the voltage of its circuit is not known: its phases state {} V, the supply of the project is set to {} V: calculated for {} V"), &[&tag, &u, &supply, &lowest]))),
         Traced::Unknown if allowed.len() == 1 => (lowest, None),
@@ -88,15 +97,46 @@ fn volts_of(prj: &Project, table: &MotorCurrent, tag: &str, text: &str, sources:
     }
 }
 
+/// The current on the nameplate of the motor `tag`: the one set for the device, else that of its parts. Of several the
+/// one at the place of the voltage of its circuit; `Err`: the text of those of which that is not known.
+pub(in crate::sizing) fn nameplate(prj: &Project, tag: &str, kind: FnKind, sources: &dyn Fn(Option<Stated>) -> Traced) -> Result<Option<f32>, String> {
+    let highest = motors::motor_current(prj, tag, kind);
+    let own = OwnRatings::of(prj, tag, kind);
+    if own.current.is_some() || own.power.is_some() || highest.is_none() {
+        return Ok(highest);
+    }
+    let mut out: Option<f32> = None;
+    for p in device_parts(prj, tag) {
+        let current = match plate::currents(&p.current) {
+            Currents::One => crate::ratings::stated_current(&p),
+            Currents::Unclear => return Err(p.current.trim().into()),
+            Currents::Several(all) => {
+                let volts = plate::volts(&p.voltage).filter(|v| v.len() == all.len());
+                let Some((volts, Traced::Volts(t))) = volts.map(|v| (v, sources(stated(&p.voltage)))) else { return Err(p.current.trim().into()) };
+                let mut at = volts.iter().zip(&all).filter(|(v, _)| within(**v, t)).map(|x| *x.1);
+                match (at.next(), at.next()) {
+                    (Some(i), None) => Some(i),
+                    _ => return Err(p.current.trim().into()),
+                }
+            }
+        };
+        out = current.into_iter().chain(out).reduce(f32::max);
+    }
+    Ok(out)
+}
+
 impl Motor {
     pub fn of(prj: &Project, tables: &Tables, tag: &str, kind: FnKind, sources: &Sources) -> Motor {
-        let nameplate = motors::motor_current(prj, tag, kind);
+        let (nameplate, unclear) = match nameplate(prj, tag, kind, &|stated| sources.of_motor(tag, stated)) {
+            Ok(current) => (current, None),
+            Err(text) => (None, Some(IssueText::new(tr_const!("{}: not verified, which of the currents of its part holds for the voltage of its circuit is not known ({})"), &[&tag, &text]))),
+        };
         let own = OwnRatings::of(prj, tag, kind);
         let plain = || match own.current {
             Some(_) => tr("rated current set for the device"),
             None => tr("current of the part"),
         };
-        let mut out = Motor { conductor: nameplate, nameplate, from: plain().into(), ..Motor::default() };
+        let mut out = Motor { conductor: nameplate, nameplate, from: plain().into(), unclear, ..Motor::default() };
         let phases = match kind {
             FnKind::Motor3 => 3,
             FnKind::Motor1 => 1,
@@ -142,7 +182,8 @@ impl Motor {
                 tr_fmt!("at {} rpm the larger of its nameplate, {} A, and {}, {} A, for the conductors, the smaller for the protective device", speed.round(), amps(i), name, amps(listed))
             }
             (None, Some(speed)) => {
-                out.open = Some(IssueText::new(tr_const!("{}: not verified, its rated current is missing: at {} rpm that of {} may not be enough"), &[&tag, &speed.round(), &name]));
+                let missing = || IssueText::new(tr_const!("{}: not verified, its rated current is missing: at {} rpm that of {} may not be enough"), &[&tag, &speed.round(), &name]);
+                out.open = Some(out.unclear.clone().unwrap_or_else(missing));
                 name
             }
             (Some(i), None) if i > listed + 0.01 => tr_fmt!("{} A of its nameplate, above the {} A of {}, which hold for the protective device", amps(i), amps(listed), name),

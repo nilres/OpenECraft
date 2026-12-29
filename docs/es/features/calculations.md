@@ -141,8 +141,11 @@ con las normas.
   `2.5` mm².
 - Un motor cuenta con la tensión de su circuito o, si falta, con la de su artículo. Sin corriente
   en la placa su relé de sobrecarga queda *no verificado*; sin relé, el motor.
-- Detrás de los contactos no se siguen las cargas: un hilo que allí no soporta el dispositivo de
-  protección queda *no verificado*. El dimensionado nunca hace un hilo más fino.
+  De varias corrientes (`28/14 A` para `230/460 V`) cuenta la que está en el lugar de la tensión
+  de su circuito; si no está claro o una tensión no se puede leer, queda *no verificado*.
+- Detrás de contactos, sensores, instrumentos y dispositivos de función desconocida no se siguen
+  las cargas: un hilo que allí no soporta el dispositivo de protección más cercano aguas arriba
+  queda *no verificado*. El dimensionado nunca hace un hilo más fino.
 - Los motores pueden estar enclavados entre sí, lo que el esquema no dice. La propiedad *Los
   motores que alimenta funcionan a la vez* del dispositivo de protección lo indica; que lo
   hacen, también la del proyecto, para todos. Sin ella, un dispositivo admitido solo si todos

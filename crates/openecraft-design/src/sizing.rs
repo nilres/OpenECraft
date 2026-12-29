@@ -677,7 +677,7 @@ pub struct Loading {
     /// The protective devices behind another one, by symbol, and the motor protection switches with
     /// their tag and a wire.
     behind: HashSet<u64>,
-    switches: Vec<(u64, String, (usize, u64))>,
+    switches: Vec<(u64, String, bool, (usize, u64))>,
     /// The devices already told to be too large for wires below 14 AWG.
     small: HashSet<String>,
     /// The overload devices compared with their motors after the NFPA.
@@ -706,9 +706,13 @@ impl Loading {
 
     /// The missing settings as one finding each.
     fn finish(mut self) -> Loading {
-        for (id, tag, wire) in std::mem::take(&mut self.switches) {
+        for (id, tag, several, wire) in std::mem::take(&mut self.switches) {
             if !self.behind.contains(&id) {
-                let text = tr_const!("{}: not verified, a motor protection switch as the only device has to be listed as a combination motor controller (type E or F)");
+                let text = if several {
+                    tr_const!("{}: not verified, a motor protection switch as the only device in front of several motors has to be listed as a combination motor controller (type E or F) or for group installation (NFPA 70, 430.53(C))")
+                } else {
+                    tr_const!("{}: not verified, a motor protection switch as the only device has to be listed as a combination motor controller (type E or F)")
+                };
                 self.not_verified(IssueText::new(text, &[&tag]), wire);
             }
         }
@@ -1089,7 +1093,7 @@ fn drops_on(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection], t
                 _ => tables.err(),
             };
             let motors = nfpa::cable_motors(&counted);
-            let mut unchecked: Vec<IssueText> = counted.iter().filter_map(|(d, _)| nfpa::unchecked(d.tag, Some(d.kind)).filter(|_| us.is_some())).chain(motors.iter().filter_map(|m| m.1.open.clone())).chain(drive.clone()).collect();
+            let mut unchecked: Vec<IssueText> = counted.iter().filter_map(|(d, _)| nfpa::unchecked(d.tag, Some(d.kind)).filter(|_| us.is_some())).chain(motors.iter().filter_map(|m| m.1.open.clone().or_else(|| m.1.unclear.clone()))).chain(drive.clone()).collect();
             if us.is_some() && alike > 1.0 {
                 unchecked.push(IssueText::new(tr_const!("{}: not verified, conductors in parallel are not checked yet after the NFPA tables"), &[&cable.tag]));
             }

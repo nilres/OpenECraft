@@ -15,9 +15,10 @@ use openecraft_i18n::tr;
 mod feed;
 mod limits;
 mod motor;
+mod plate;
 
 pub(super) use feed::Trees;
-pub(super) use motor::Motor;
+pub(super) use motor::{nameplate, Motor};
 use feed::{Fed, Load, Source, Way};
 use limits::*;
 
@@ -702,7 +703,10 @@ pub(super) fn device(
             let Ok(of_wire) = Size::parse_us(&group.size) else { continue };
             let size = Sized { cs: &group.size, cores: group.cores, of_wire, capacity: c, fits_all: circuit.fits(c, &whole) };
             let mut see = |trees: &mut Trees| beyond.get_or_insert_with(|| feed.shared_wires(n, &source, &trees.of(prj, nl, n))).clone();
-            if let Some(same) = circuit.same_for_all(c, &whole, group.cores, &group.size) {
+            let same = circuit.same_for_all(c, &whole, group.cores, &group.size);
+            #[cfg(test)]
+            let same = same.filter(|_| !tests::ONE_BY_ONE.get());
+            if let Some(same) = same {
                 let paths = whole.unknown.then(|| trees.of(prj, nl, n));
                 if let Some(wire) = paths.as_ref().and_then(|paths| feed.open_in((n, i), group, &source, paths)) {
                     out.not_verified(unknown(&s.tag, &group.size), wire);
@@ -749,9 +753,13 @@ pub(super) fn device(
         out.not_verified(IssueText::new(tr_const!("{}: not verified, current of {} missing"), &[&s.tag, &blind]), first);
     }
     let mut doubtful = false;
-    for text in motors().filter(|l| l.current.is_some()).filter_map(|l| l.open.clone()) {
-        doubtful = true;
-        out.not_verified(text, first);
+    for l in motors() {
+        if let Some(text) = l.open.clone().filter(|_| l.current.is_some()) {
+            doubtful = true;
+            out.not_verified(text, first);
+        } else if let Some(text) = l.unclear.clone() {
+            out.not_verified(text, first);
+        }
     }
     let mut relays = std::mem::take(&mut out.relays);
     let mut tell = |found: Result<Option<IssueText>, IssueText>, wire| match found {
@@ -782,8 +790,8 @@ pub(super) fn device(
     rests_on(&circuit, first, out);
 }
 
-/// The wires behind the contacts the device feeds: which loads they lead to is not followed, so that they have to
-/// carry the device.
+/// The wires behind the contacts the device feeds, and whatever else is no load, without another protective device in
+/// front of them: which loads they lead to is not followed, so that they have to carry the device.
 fn behind_contacts(circuit: &Circuit, wiring: &Wiring, feed: &feed::Feed, trees: &mut Trees, sections: &mut dyn FnMut(usize) -> Rc<Sizes>, out: &mut Loading) {
     let mut small = false;
     for wire in trees.behind_contacts(wiring, feed, sections).iter() {
@@ -800,8 +808,8 @@ fn behind_contacts(circuit: &Circuit, wiring: &Wiring, feed: &feed::Feed, trees:
         } else if let Some(gap) = circuit.tables.undecided(circuit.prj, c.basis.size, wire.cores, |c| circuit.covered(c)) {
             out.undecided(gap, circuit.tag(), wire.at);
         } else {
-            let text = tr_const!("{}: not verified, cross-section {} behind the contact {} carries {} A, less than its {} A: what the contact switches is not followed");
-            out.not_verified(IssueText::new(text, &[&circuit.tag(), &wire.size, &wire.contact, &amps(c.current), &amps(circuit.rated)]), wire.at);
+            let text = tr_const!("{}: not verified, cross-section {} behind {} carries {} A, less than its {} A: where the current goes on to there is not followed");
+            out.not_verified(IssueText::new(text, &[&circuit.tag(), &wire.size, &wire.by, &amps(c.current), &amps(circuit.rated)]), wire.at);
         }
     }
 }
@@ -840,7 +848,8 @@ fn rests_on(circuit: &Circuit, first: (usize, u64), out: &mut Loading) {
         out.notes.push((IssueText::new(tr_const!("{}: the result for its wires rests on the output limit of {} A its part states"), &[&circuit.tag(), &amps(limit)]), first));
     }
     if circuit.motor_switch && any_motor(circuit) {
-        out.switches.push((circuit.symbol.id, circuit.symbol.tag.clone(), first));
+        let several = circuit.of(&circuit.all).filter(|l| l.motor()).count() > 1;
+        out.switches.push((circuit.symbol.id, circuit.symbol.tag.clone(), several, first));
     }
 }
 
@@ -861,3 +870,6 @@ pub(super) fn all_wires(net: &Net, sized: Sizes) -> Sizes {
 fn any_motor(circuit: &Circuit) -> bool {
     circuit.of(&circuit.all).any(Load::motor)
 }
+
+#[cfg(test)]
+mod tests;

@@ -222,7 +222,16 @@ fn devices<'a>(prj: &'a Project, kinds: &'a [FnKind]) -> impl Iterator<Item = (u
 /// setting and what is missing for it are told after the NFPA ([`nfpa`]).
 pub(super) fn problems(prj: &Project, nl: &Netlist, us: bool) -> Vec<(Severity, IssueText, (usize, u64))> {
     let mut out = Vec::new();
-    for (o, behind) in walk(prj, nl) {
+    let sources = std::cell::OnceCell::new();
+    for (mut o, behind) in walk(prj, nl) {
+        if us {
+            // Of several currents on a nameplate the one for the voltage of the circuit; what is not known is told there.
+            for (tag, current) in &mut o.motors {
+                let kind = |s: &&SymbolInst| kind_of(prj, s).filter(|k| matches!(k, FnKind::Motor3 | FnKind::Motor1 | FnKind::MotorDc));
+                let Some(kind) = crate::ratings::placed_symbols(prj, tag).iter().find_map(kind) else { continue };
+                *current = nfpa::nameplate(prj, tag, kind, &|stated| sources.get_or_init(|| voltage::Sources::new(prj, nl, true)).of_motor(tag, stated)).unwrap_or(None);
+            }
+        }
         let motors = o.motors.iter().map(|m| m.0.as_str()).collect::<Vec<_>>().join(", ");
         let mut say = |severity: Severity, text: IssueText| out.push((severity, text, o.target));
         if behind.unnamed {

@@ -18,6 +18,8 @@ pub(super) struct Load {
     pub volts: f32,
     /// Why the current of a motor is not surely the one the standard asks for.
     pub open: Option<IssueText>,
+    /// Which of the currents on its nameplate holds is not known.
+    pub unclear: Option<IssueText>,
     /// A motor with both ends of its windings led out (wye-delta).
     pub open_windings: bool,
 }
@@ -34,14 +36,15 @@ impl Load {
                 _ if motor.is_some() => motor.as_ref().and_then(|m| Some((m.conductor?, m.from.clone()))),
                 Some(FnKind::Coil) => Some((0.0, String::new())),
                 // What a contact leads to is not followed: it counts as a load of an unknown current.
-                Some(k) if contact(k) => None,
+                Some(_) if crate::ratings::is_contact(prj, s) => None,
                 _ => load_current(prj, &s.tag, kind),
             },
             device: motor.as_ref().and_then(|m| m.device),
             nameplate: motor.as_ref().and_then(|m| m.nameplate),
             hp: motor.as_ref().and_then(|m| m.hp),
             volts: motor.as_ref().map_or(0.0, |m| m.volts),
-            open: motor.and_then(|m| m.open),
+            open: motor.as_ref().and_then(|m| m.open.clone()),
+            unclear: motor.and_then(|m| m.unclear),
             open_windings: windings("U2") && windings("W2"),
         }
     }
@@ -70,7 +73,7 @@ impl Load {
     }
 }
 
-/// A contact of a control circuit.
+/// A contact whose circuit may be fed at both of its sides.
 fn contact(kind: FnKind) -> bool {
     use FnKind as K;
     matches!(kind, K::No | K::Nc | K::Changeover | K::NoOnDelay | K::NcOnDelay | K::NoOffDelay | K::NcOffDelay | K::PushbuttonNo | K::PushbuttonNc | K::SwitchNo | K::SwitchNc)
@@ -161,8 +164,8 @@ pub(super) type Wires = HashMap<(usize, u64), Option<Fed>>;
 /// The nets behind a protective device, through the protective devices after it too. Devices that feed the same
 /// nets share one: each is another feed for the others.
 pub(super) struct Feed {
-    /// The nets with a contact on them, which is not followed, and the first of each.
-    contacts: BTreeMap<usize, String>,
+    /// The nets without another protective device of a known rating in front of them.
+    nearest: BTreeSet<usize>,
     /// [`Trees::behind_contacts`].
     switched: RefCell<Option<Rc<Vec<Switched>>>>,
     pub loads: Vec<Load>,
@@ -215,7 +218,7 @@ impl Feed {
         let (mut loads, mut index): (Vec<Load>, HashMap<String, usize>) = (Vec::new(), HashMap::new());
         let mut at: HashMap<PinRef, Fed> = HashMap::new();
         // The passages from net to net away from the device: the point, the net after it, the way.
-        let mut contacts: BTreeMap<usize, String> = BTreeMap::new();
+        let mut nearest = starts.clone();
         let mut passages: Vec<(usize, PinRef, Option<usize>, Way)> = Vec::new();
         let mut k = 0;
         while k < order.len() {
@@ -263,6 +266,9 @@ impl Feed {
                     }
                     // Not back towards the supply, nor across to another phase (reversing contactors).
                     if level[&m] == next {
+                        if nearest.contains(&n) && !(protective && rated_current(prj, &other.tag, Some(other)).is_some()) {
+                            nearest.insert(m);
+                        }
                         entries.entry(m).or_default().push(PinRef { pin: j, ..*p });
                         passages.push((level[&n], *p, Some(m), way));
                     } else if m != n {
@@ -289,9 +295,6 @@ impl Feed {
                     at.entry(*p).or_default().unknown = true;
                     continue;
                 }
-                if kind.is_some_and(contact) {
-                    contacts.entry(n).or_insert_with(|| other.tag.clone());
-                }
                 let i = *index.entry(other.tag.clone()).or_insert_with(|| {
                     loads.push(Load::new(prj, tables, other, kind, sources));
                     loads.len() - 1
@@ -300,7 +303,7 @@ impl Feed {
             }
         }
         // From the loads towards the device: a point leads to all of the net after it.
-        let mut feed = Feed { contacts, switched: RefCell::default(), loads, entries, feeders, index, at, whole: HashMap::new(), asked: RefCell::default(), known: RefCell::default(), open_groups: RefCell::default() };
+        let mut feed = Feed { nearest, switched: RefCell::default(), loads, entries, feeders, index, at, whole: HashMap::new(), asked: RefCell::default(), known: RefCell::default(), open_groups: RefCell::default() };
         passages.sort_by_key(|e| std::cmp::Reverse(e.0));
         for (_, p, after, way) in passages {
             let mut fed = after.map(|m| feed.all_of(nl, m).clone()).unwrap_or_default();
@@ -425,70 +428,149 @@ pub(super) struct Group {
     pub wires: Vec<(usize, u64)>,
 }
 
-/// A size of the wires behind contacts, with one of them and its contact.
+/// A size of the wires behind a device the walk stops at, with one of them and that device.
 pub(super) struct Switched {
     pub size: String,
     pub cores: Option<u32>,
     pub at: (usize, u64),
-    pub contact: String,
+    pub by: String,
 }
 
-/// The nets joined by contacts and pass-through devices, up to the loads and the protective devices.
-struct Joined {
-    /// The number of the group of each net.
-    of: Vec<usize>,
-    /// The nets of each group with more than one.
-    nets: HashMap<usize, Vec<usize>>,
-}
-
-impl Joined {
-    fn new(prj: &Project, nl: &Netlist) -> Joined {
-        let mut of: Vec<usize> = (0..nl.nets.len()).collect();
-        fn root(of: &mut [usize], mut n: usize) -> usize {
-            while of[n] != n {
-                of[n] = of[of[n]];
-                n = of[n];
-            }
-            n
-        }
-        for (page, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
-            for (sym, s) in pg.symbols.iter().enumerate() {
-                let switch = kind_of(prj, s).is_some_and(contact);
-                if !switch && is_protective(prj, s) {
-                    continue;
-                }
-                for pin in 0..s.pins.len() {
-                    let p = PinRef { page, sym, pin };
-                    let further: Vec<usize> = match () {
-                        _ if switch => draws::beyond(prj, s, p).into_iter().map(|q| q.pin).collect(),
-                        _ if passes_current(prj, s) || conductor_partner(prj, s, pin).is_some() => through_partner(prj, s, pin).into_iter().collect(),
-                        _ => continue,
-                    };
-                    for q in further {
-                        if let Some((&a, &b)) = nl.pin_net.get(&(s.id, pin)).zip(nl.pin_net.get(&(s.id, q))) {
-                            let (a, b) = (root(&mut of, a), root(&mut of, b));
-                            of[a.max(b)] = a.min(b);
-                        }
-                    }
-                }
-            }
-        }
-        let mut nets: HashMap<usize, Vec<usize>> = HashMap::new();
-        for n in 0..of.len() {
-            let r = root(&mut of, n);
-            of[n] = r;
-            nets.entry(r).or_default().push(n);
-        }
-        nets.retain(|_, on| on.len() > 1);
-        Joined { of, nets }
+/// The current ends at a device of the kind: a load, a source, a protective device. Whatever else the walk stops at
+/// passes it on to where nobody has followed it. No default: of a new kind it has to be said here.
+fn ends(kind: FnKind) -> bool {
+    use FnKind as K;
+    match kind {
+        K::Motor3 | K::Motor1 | K::MotorDc | K::Brake | K::FrequencyConverter | K::SoftStarter | K::Heater | K::SocketOutlet | K::Signal | K::Coil | K::Valve | K::Actuator => true,
+        K::PowerSupply | K::Transformer | K::CurrentTransformer | K::Battery | K::PvGenerator | K::PlcInput | K::PlcAnalogInput => true,
+        K::Breaker1 | K::Breaker2 | K::Breaker3 | K::Breaker4 | K::MotorProtection | K::Fuse | K::Fuse3 | K::SurgeProtection => true,
+        K::DirectionalValve | K::Cylinder | K::Pump | K::FluidComponent => true,
+        K::MainContacts3 | K::MainContacts4 | K::MainContact | K::Overload | K::Disconnector3 | K::Disconnector4 | K::ResidualCurrent => false,
+        K::No | K::Nc | K::Changeover | K::NoOnDelay | K::NcOnDelay | K::NoOffDelay | K::NcOffDelay => false,
+        K::PushbuttonNo | K::PushbuttonNc | K::SwitchNo | K::SwitchNc | K::Sensor | K::SensorNc | K::Transmitter | K::Thermistor | K::Meter => false,
+        K::Terminal | K::PlugPin | K::PlcOutput | K::PlcAnalogOutput | K::Generic => false,
     }
 }
 
-/// The wires of one size on the nets of a group, with the net of each.
-struct OnNets {
-    size: String,
-    cores: Option<u32>,
-    wires: Vec<(usize, (usize, u64))>,
+/// What leads on to further nets where the walk of a [`Feed`] stops.
+struct Onward {
+    /// The nets that lead back: neutral, minus and protective conductors.
+    returns: HashSet<usize>,
+    /// The nets with a feed of their own: what lies between two of them is a load, no way from one to the other.
+    fed: HashSet<usize>,
+    /// The symbols of each device whose function is not known or that is a PLC output: it may give at one what it
+    /// takes at another.
+    places: HashMap<String, Vec<At>>,
+    /// The nets each net leads to, with the device in between.
+    links: HashMap<usize, Rc<Vec<(usize, At)>>>,
+}
+
+impl Onward {
+    fn new(wiring: &Wiring) -> Onward {
+        use crate::model::potentials::PotentialKind as P;
+        let Wiring { prj, nl, turned, .. } = *wiring;
+        let named = |of: &[P]| nl.nets.iter().enumerate().filter(|(_, n)| n.named && of.contains(&crate::potentials::net_kind(prj, crate::potentials::common_name(prj, n).unwrap_or(&n.name)))).map(|x| x.0).collect::<Vec<_>>();
+        let (mut back, mut feeding) = (named(&[P::N, P::Pe, P::DcMinus]), named(&[P::L, P::DcPlus]));
+        let mut places: HashMap<String, Vec<At>> = HashMap::new();
+        for (page, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+            for (sym, s) in pg.symbols.iter().enumerate().filter(|(_, s)| !s.tag.is_empty()) {
+                let protective = is_protective(prj, s) && !isolates_only(prj, &s.tag);
+                for pin in 0..s.pins.len() {
+                    let Some(&n) = nl.pin_net.get(&(s.id, pin)) else { continue };
+                    if supply_minus(prj, s, pin) {
+                        back.push(n);
+                    } else if supply_output(prj, s, pin) || (protective && on_line_side(s, pin, turned) == Some(false)) {
+                        feeding.push(n);
+                    }
+                }
+                if !s.is_placement() && opaque(prj, s) {
+                    places.entry(s.tag.clone()).or_default().push((page, sym));
+                }
+            }
+        }
+        let returns = Self::reached(wiring, back, false, &feeding.iter().copied().collect());
+        let fed = Self::reached(wiring, feeding, true, &returns);
+        Onward { returns, fed, places, links: HashMap::new() }
+    }
+
+    /// The nets reached from those of `todo` over what passes the current, `contacts` too, up to those of `not`.
+    fn reached(wiring: &Wiring, mut todo: Vec<usize>, contacts: bool, not: &HashSet<usize>) -> HashSet<usize> {
+        let Wiring { prj, nl, .. } = *wiring;
+        let mut out = HashSet::new();
+        while let Some(n) = todo.pop() {
+            if !out.insert(n) {
+                continue;
+            }
+            for p in &nl.nets[n].pins {
+                let s = &prj.pages[p.page].symbols[p.sym];
+                let further: Vec<usize> = match () {
+                    _ if passes_current(prj, s) || is_protective(prj, s) || conductor_partner(prj, s, p.pin).is_some() => through_partner(prj, s, p.pin).into_iter().collect(),
+                    _ if contacts && kind_of(prj, s).is_some_and(contact) => draws::beyond(prj, s, *p).into_iter().map(|q| q.pin).collect(),
+                    _ => continue,
+                };
+                todo.extend(further.into_iter().filter_map(|q| nl.pin_net.get(&(s.id, q)).copied()).filter(|m| !not.contains(m)));
+            }
+        }
+        out
+    }
+
+    /// The nets net `n` leads to over contacts, pass-through devices and whatever else is no load, no source and no
+    /// protective device.
+    fn links(&mut self, wiring: &Wiring, n: usize) -> Rc<Vec<(usize, At)>> {
+        if let Some(found) = self.links.get(&n) {
+            return found.clone();
+        }
+        let (mut out, mut seen): (Vec<(usize, At)>, HashSet<usize>) = (Vec::new(), HashSet::from([n]));
+        for p in &wiring.nl.nets[n].pins {
+            out.extend(self.beyond(wiring, n, *p).into_iter().filter(|m| seen.insert(*m)).map(|m| (m, (p.page, p.sym))));
+        }
+        let out = Rc::new(out);
+        self.links.insert(n, out.clone());
+        out
+    }
+
+    /// The nets on the other side of the device at the point `p` of net `n`.
+    fn beyond(&self, wiring: &Wiring, n: usize, p: PinRef) -> Vec<usize> {
+        let Wiring { prj, nl, .. } = *wiring;
+        let s = &prj.pages[p.page].symbols[p.sym];
+        let net = |s: &SymbolInst, pin: usize| nl.pin_net.get(&(s.id, pin)).copied();
+        if is_protective(prj, s) && !isolates_only(prj, &s.tag) {
+            return Vec::new();
+        }
+        if passes_current(prj, s) || conductor_partner(prj, s, p.pin).is_some() {
+            return through_partner(prj, s, p.pin).and_then(|q| net(s, q)).into_iter().collect();
+        }
+        let kind = kind_of(prj, s);
+        if kind.is_some_and(contact) {
+            return draws::beyond(prj, s, p).into_iter().filter_map(|q| net(s, q.pin)).collect();
+        }
+        let of_device = prj.symbol(&s.sym).map(|d| s.func(&d)).is_some_and(|f| f.has_tag() && !f.is_feedthrough());
+        // The return of a device with more than two connection points says so.
+        let returning = |s: &SymbolInst, pin: usize| s.pins.len() > 2 && (draws::neutral_pin(s, pin) || ["PE", "BU"].iter().any(|x| s.pins[pin].trim().eq_ignore_ascii_case(x)));
+        if !of_device || kind.is_some_and(ends) || self.returns.contains(&n) || returning(s, p.pin) {
+            return Vec::new();
+        }
+        let further = |s: &SymbolInst, pin: usize| net(s, pin).filter(|m| !returning(s, pin) && !self.returns.contains(m));
+        if crate::ratings::is_contact(prj, s) || kind == Some(FnKind::Meter) {
+            let measures = kind == Some(FnKind::Meter);
+            return draws::beyond(prj, s, p).into_iter().filter_map(|q| further(s, q.pin)).filter(|m| !measures || !self.fed.contains(m)).collect();
+        }
+        // Its parts may say that it is a load.
+        let functions = || device_parts(prj, &s.tag).iter().flat_map(|p| p.functions.iter().map(|f| f.kind)).collect::<Vec<_>>();
+        if !s.tag.is_empty() && Some(functions()).is_some_and(|f| !f.is_empty() && f.into_iter().all(ends)) {
+            return Vec::new();
+        }
+        let own = [(p.page, p.sym)];
+        let symbols = self.places.get(&s.tag).filter(|on| on.contains(&own[0])).map_or(&own[..], Vec::as_slice);
+        let points = symbols.iter().map(|&(page, sym)| &prj.pages[page].symbols[sym]).flat_map(|s| (0..s.pins.len()).filter_map(move |pin| further(s, pin)));
+        points.filter(|m| !self.fed.contains(m)).collect()
+    }
+}
+
+/// A symbol of a device of which nobody knows what it does with the current: a box, a connection point, a PLC output.
+fn opaque(prj: &Project, s: &SymbolInst) -> bool {
+    let func = prj.symbol(&s.sym).map(|d| s.func(&d));
+    matches!(func, Some(Func::Main { .. } | Func::Auxiliary | Func::Plc | Func::Connection)) && matches!(kind_of(prj, s), None | Some(FnKind::Generic | FnKind::PlcOutput | FnKind::PlcAnalogOutput))
 }
 
 /// The trees of the nets, kept for the devices one after the other.
@@ -498,8 +580,7 @@ pub(in crate::sizing) struct Trees {
     nets: HashMap<usize, Rc<Paths>>,
     feeds: HashMap<BTreeSet<usize>, Rc<Feed>>,
     groups: HashMap<usize, Rc<Vec<Group>>>,
-    joined: Option<Rc<Joined>>,
-    on_nets: HashMap<usize, Rc<Vec<OnNets>>>,
+    onward: Option<Onward>,
 }
 
 impl Trees {
@@ -509,48 +590,36 @@ impl Trees {
         self.feeds.entry(starts.clone()).or_insert_with(|| Rc::new(Feed::new(wiring, &starts))).clone()
     }
 
-    /// The wires behind the contacts of `feed`, one of each size.
+    /// The wires behind the contacts of `feed` and the other devices it stops at, one of each size. Behind another
+    /// protective device that one is judged.
     pub(in crate::sizing::nfpa) fn behind_contacts(&mut self, wiring: &Wiring, feed: &Feed, sections: &mut dyn FnMut(usize) -> Rc<Sizes>) -> Rc<Vec<Switched>> {
         if let Some(found) = &*feed.switched.borrow() {
             return found.clone();
         }
-        let joined = self.joined.get_or_insert_with(|| Rc::new(Joined::new(wiring.prj, wiring.nl))).clone();
+        let onward = self.onward.get_or_insert_with(|| Onward::new(wiring));
+        // The nets behind them, each with the device that leads out of the feed.
+        let mut nets: Vec<(usize, At)> = Vec::new();
+        let mut seen: HashSet<usize> = HashSet::new();
+        for n in &feed.nearest {
+            let named = |at: At| !wiring.prj.pages[at.0].symbols[at.1].tag.is_empty();
+            nets.extend(onward.links(wiring, *n).iter().filter(|(m, at)| named(*at) && !feed.whole.contains_key(m) && seen.insert(*m)));
+        }
+        let mut k = 0;
+        while k < nets.len() {
+            let (n, by) = nets[k];
+            k += 1;
+            nets.extend(onward.links(wiring, n).iter().filter(|(m, _)| !feed.whole.contains_key(m) && seen.insert(*m)).map(|(m, _)| (*m, by)));
+        }
         let mut out: Vec<Switched> = Vec::new();
-        let mut seen: BTreeSet<usize> = BTreeSet::new();
-        for (n, contact) in &feed.contacts {
-            let Some(nets) = joined.nets.get(&joined.of[*n]).filter(|_| seen.insert(joined.of[*n])) else { continue };
-            let sizes = match self.on_nets.get(&joined.of[*n]) {
-                Some(sizes) => sizes.clone(),
-                None => {
-                    let sizes = Rc::new(self.on_nets(wiring, nets, sections));
-                    self.on_nets.insert(joined.of[*n], sizes.clone());
-                    sizes
-                }
-            };
-            for g in sizes.iter().filter(|g| !out.iter().any(|x| x.size == g.size && x.cores == g.cores)).collect::<Vec<_>>() {
-                // What the device feeds without a contact is judged already.
-                if let Some((_, at)) = g.wires.iter().find(|w| !feed.whole.contains_key(&w.0)) {
-                    out.push(Switched { size: g.size.clone(), cores: g.cores, at: *at, contact: contact.clone() });
+        let mut sizes: HashSet<(String, Option<u32>)> = HashSet::new();
+        for (n, (page, sym)) in nets {
+            for g in self.groups(wiring, n, sections).iter() {
+                if sizes.insert((g.size.clone(), g.cores)) {
+                    out.push(Switched { size: g.size.clone(), cores: g.cores, at: g.wires[0], by: wiring.prj.pages[page].symbols[sym].tag.clone() });
                 }
             }
         }
         feed.switched.borrow_mut().insert(Rc::new(out)).clone()
-    }
-
-    fn on_nets(&mut self, wiring: &Wiring, nets: &[usize], sections: &mut dyn FnMut(usize) -> Rc<Sizes>) -> Vec<OnNets> {
-        let mut out: Vec<OnNets> = Vec::new();
-        let mut places: HashMap<(String, Option<u32>), usize> = HashMap::new();
-        for &n in nets {
-            for g in self.groups(wiring, n, sections).iter() {
-                let i = *places.entry((g.size.clone(), g.cores)).or_insert_with(|| {
-                    out.push(OnNets { size: g.size.clone(), cores: g.cores, wires: Vec::new() });
-                    out.len() - 1
-                });
-                // One wire of each net is enough.
-                out[i].wires.push((n, g.wires[0]));
-            }
-        }
-        out
     }
 
     /// The wires of net `n` by their size.

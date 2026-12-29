@@ -138,9 +138,12 @@ verglichen.
   ist AWG, `2.5` mm².
 - Ein Motor zählt mit der Spannung seines Stromkreises, sonst mit der seines Artikels. Ohne
   Strom auf dem Typenschild ist sein Überlastrelais *nicht nachgewiesen*, ohne Relais der Motor.
-- Hinter Kontakten werden die Lasten nicht verfolgt: Eine Leitung, die dort die
-  Schutzeinrichtung nicht trägt, ist *nicht nachgewiesen*. Das Bemessen der Leitungen macht
-  keine Leitung dünner.
+  Von mehreren Strömen (`28/14 A` bei `230/460 V`) zählt der an der Stelle der Spannung seines
+  Stromkreises; wo das nicht klar ist oder eine Spannung nicht lesbar ist, ist er *nicht
+  nachgewiesen*.
+- Hinter Kontakten, Sensoren, Messgeräten und Betriebsmitteln unbekannter Funktion werden die
+  Lasten nicht verfolgt: Eine Leitung, die dort die nächste Schutzeinrichtung davor nicht
+  trägt, ist *nicht nachgewiesen*. Das Bemessen der Leitungen macht keine Leitung dünner.
 - Motoren können gegeneinander verriegelt sein, was der Schaltplan nicht sagt. Die
   Eigenschaft *Die Motoren dahinter laufen zusammen* der Schutzeinrichtung gibt es an,
   und dass sie es tun, auch die des Projekts für alle. Ohne sie ist eine

@@ -215,6 +215,9 @@ pub(super) fn overload(prj: &Project, tables: &Tables, relay: &SymbolInst, motor
     let Some(rule) = tables.rules().overload.as_ref() else { return Ok(None) };
     // It is set by the nameplate, whatever the table says (NFPA 70, 430.6(A)(2)).
     let Some(current) = motor.nameplate else {
+        if motor.unclear.is_some() {
+            return Ok(Some(IssueText::new(tr_const!("{}: not verified, which current on the nameplate of the motor {} holds is not known: its overload protection"), &[&relay.tag, &motor.tag])));
+        }
         return Ok(Some(IssueText::new(tr_const!("{}: not verified, rated current of the motor {} missing: its overload protection"), &[&relay.tag, &motor.tag])));
     };
     if found.is_some_and(|o| o.unplaced.contains(&motor.tag)) {
