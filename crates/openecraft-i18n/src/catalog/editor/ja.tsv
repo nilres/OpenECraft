@@ -824,7 +824,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	デバイスは配置するデバイスに戻ります
 Devices in the box: {}	ボックス内のデバイス: {}
 Devices of a channel	チャンネルのデバイス
-Devices of the second channel; empty = like the first	第 2 チャンネルのデバイス。空欄 = 第 1 チャンネルと同じ
 Devices placed on the page get its structure; their tags are shown without it.	ページに配置されたデバイスはページの構造を引き継ぎます。タグは構造なしで表示されます。
 Devices to place	配置するデバイス
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	主機能がボックス内にあるデバイスは、ここで設定した識別子を取ります。空のアスペクトはページまたは外側のボックスから継承されます。
@@ -1412,6 +1411,7 @@ Inverter or charge controller (devices with PV input data)	インバーターま
 Isolines	等値線
 It stands through the working plane: the points in it are no part of the plane	作業面を貫いて立っています: その中の点は作業面の一部ではありません
 It takes the place of the bundled template of this name.	この名前の組み込みテンプレートの代わりになります。
+Item number	項目番号
 Items copied: {}	コピーした要素: {}
 Items copied: {} (devices left out: {}, a device is placed once)	コピーした要素: {} (除外したデバイス: {}、デバイスは一度だけ配置されます)
 Items cut: {}	切り取った要素: {}

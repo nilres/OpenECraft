@@ -848,7 +848,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Os dispositivos voltam para os dispositivos a posicionar
 Devices in the box: {}	Dispositivos na caixa: {}
 Devices of a channel	Dispositivos de um canal
-Devices of the second channel; empty = like the first	Dispositivos do segundo canal; vazio = como o primeiro
 Devices of {}	Dispositivos de {}
 Devices placed on the page get its structure; their tags are shown without it.	Os dispositivos posicionados na página recebem sua estrutura; seus identificadores são exibidos sem ela.
 Devices to place	Dispositivos a posicionar
@@ -1450,6 +1449,7 @@ Inverter or charge controller (devices with PV input data)	Inversor ou controlad
 Isolines	Isolinhas
 It stands through the working plane: the points in it are no part of the plane	Ela atravessa o plano de trabalho: os pontos nela não fazem parte do plano
 It takes the place of the bundled template of this name.	Ele substitui o modelo incluído com este nome.
+Item number	Número de item
 Items copied: {}	Elementos copiados: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Elementos copiados: {} (dispositivos omitidos: {}, um dispositivo é posicionado uma única vez)
 Items cut: {}	Elementos recortados: {}

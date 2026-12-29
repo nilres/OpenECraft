@@ -311,6 +311,7 @@ pub fn merge(base: &Part, own_part: &Part) -> Part {
         certificates,
         datasheet,
         links,
+        discrepancies,
         width,
         height,
         depth,
@@ -323,6 +324,7 @@ pub fn merge(base: &Part, own_part: &Part) -> Part {
         source_data,
         eplan_macro,
         eplan_variants,
+        eplan_choices,
         native_macro,
         picture,
         accessories,
@@ -349,7 +351,7 @@ pub fn merge(base: &Part, own_part: &Part) -> Part {
         licence,
         drive_device_type,
     } = own_part;
-    Part {
+    let mut out = Part {
         number: number.clone(),
         type_number: pick(type_number, &base.type_number, &d.type_number),
         order_number: pick(order_number, &base.order_number, &d.order_number),
@@ -378,6 +380,7 @@ pub fn merge(base: &Part, own_part: &Part) -> Part {
         certificates: pick(certificates, &base.certificates, &d.certificates),
         datasheet: pick(datasheet, &base.datasheet, &d.datasheet),
         links: pick(links, &base.links, &d.links),
+        discrepancies: pick(discrepancies, &base.discrepancies, &d.discrepancies),
         width: pick(width, &base.width, &d.width),
         height: pick(height, &base.height, &d.height),
         depth: pick(depth, &base.depth, &d.depth),
@@ -390,6 +393,7 @@ pub fn merge(base: &Part, own_part: &Part) -> Part {
         source_data: pick(source_data, &base.source_data, &d.source_data),
         eplan_macro: pick(eplan_macro, &base.eplan_macro, &d.eplan_macro),
         eplan_variants: pick(eplan_variants, &base.eplan_variants, &d.eplan_variants),
+        eplan_choices: pick(eplan_choices, &base.eplan_choices, &d.eplan_choices),
         native_macro: pick(native_macro, &base.native_macro, &d.native_macro),
         picture: pick(picture, &base.picture, &d.picture),
         accessories: pick(accessories, &base.accessories, &d.accessories),
@@ -415,7 +419,10 @@ pub fn merge(base: &Part, own_part: &Part) -> Part {
         portal_id: portal_id.clone(),
         licence: pick(licence, &base.licence, &d.licence),
         drive_device_type: pick(drive_device_type, &base.drive_device_type, &d.drive_device_type),
-    }
+    };
+    // Those the variant took away of its base.
+    out.drop_removed_eplan_variants();
+    out
 }
 
 #[cfg(test)]

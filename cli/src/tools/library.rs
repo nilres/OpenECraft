@@ -52,6 +52,13 @@ pub static TOOLS: &[Tool] = &[
         needs_project: true,
         run: export_symbol_file,
     },
+    Tool {
+        name: "generate_macro_files",
+        help: tr_const!("Generates the macros of a macro project like the command generate_macros and writes them into a folder, one macro file (JSON) per macro, replacing files of the same name"),
+        params: &[param("folder", Kind::Str, tr_const!("Folder the macro files are written to"))],
+        needs_project: true,
+        run: generate_macro_files,
+    },
 ];
 
 /// [`QUERY`] on the folder of the open project; `unsaved` tells of changes the history lacks yet.
@@ -113,6 +120,19 @@ fn export_symbol_file(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     std::fs::write(&path, &bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
     Ok(json!({ "path": path.display().to_string(), "file": rel, "standard": standard }))
+}
+
+fn generate_macro_files(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let lib = openecraft_core::macro_boxes::generate(s.project()?)?;
+    let dir = std::path::Path::new(a.req("folder"));
+    std::fs::create_dir_all(dir).map_err(|e| tr_fmt!("Cannot write {}: {}", dir.display(), openecraft_i18n::io_error(&e)))?;
+    let mut files = Vec::new();
+    for (name, text) in openecraft_core::macro_boxes::macro_files(&lib) {
+        let path = dir.join(&name);
+        super::write_output(&path, text)?;
+        files.push(name);
+    }
+    Ok(json!({ "folder": dir.display().to_string(), "files": files }))
 }
 
 /// [`FILES`]: every library file of the folder read and hashed, those another program changed

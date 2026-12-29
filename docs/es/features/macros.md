@@ -70,6 +70,18 @@ como caja de macro, o
 se convierte en una página nueva tras `page` si contiene una página entera. Sin archivo, `make_macro` devuelve una macro en JSON e
 `insert_macro` la toma, o una biblioteca, como texto.
 
+**Proyectos de macros:** un proyecto con la propiedad de proyecto **Proyecto de
+macros** contiene macros para generar. Cada caja de macro de una página de dibujo es una
+macro de ventana, cada página con la propiedad de página **Macro: nombre** una macro de
+página; las cajas de un mismo nombre son sus variantes y sus tipos de representación
+(unifilar desde una caja en una página de vista general o con `representation`).
+**Generar macros** (*Insertar › Macros*) las genera todas en la biblioteca de macros;
+el comando `generate_macros` las devuelve, la herramienta de línea de comandos
+`generate_macro_files` (`folder`) escribe un archivo de macro por macro, y
+`define_macro_box` convierte elementos de una página en una caja (`ids`, `name`,
+`variant`, `representation`). Una variante o un tipo de representación definido dos
+veces se rechaza.
+
 **Tipos de representación:** una macro puede contener elementos multifilares,
 unifilares, de distribución de montaje y de preplanificación. Colocada en una página de
 vista general dibuja sus elementos unifilares, en una distribución de montaje sus

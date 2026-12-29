@@ -847,7 +847,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Пристрої повертаються до пристроїв для розміщення
 Devices in the box: {}	Пристрої в рамці: {}
 Devices of a channel	Пристрої каналу
-Devices of the second channel; empty = like the first	Пристрої другого каналу; порожньо = як у першого
 Devices of {}	Пристрої {}
 Devices placed on the page get its structure; their tags are shown without it.	Пристрої, розміщені на сторінці, отримують її структуру; їхні позначення показано без неї.
 Devices to place	Пристрої для розміщення
@@ -1449,6 +1448,7 @@ Inverter or charge controller (devices with PV input data)	Інвертор аб
 Isolines	Ізолінії
 It stands through the working plane: the points in it are no part of the plane	Він проходить крізь робочу площину: точки в ньому не належать площині
 It takes the place of the bundled template of this name.	Він замінює вбудований шаблон із цією назвою.
+Item number	Номер елемента
 Items copied: {}	Скопійовано елементів: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Скопійовано елементів: {} (пропущено пристроїв: {}, пристрій розміщується лише один раз)
 Items cut: {}	Вирізано елементів: {}

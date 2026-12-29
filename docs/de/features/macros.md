@@ -73,6 +73,17 @@ platziert oder, wenn es eine ganze Seite enthält, eine neue Seite nach `page`. 
 gibt `make_macro` ein Makro als JSON zurück, und `insert_macro` nimmt es oder eine
 Bibliothek als Text.
 
+**Makroprojekte:** Ein Projekt mit der Projekteigenschaft **Makroprojekt** enthält
+Makros zum Erzeugen. Jeder Makrokasten einer Zeichnungsseite ist ein Fenstermakro, jede
+Seite mit der Seiteneigenschaft **Makro: Name** ein Seitenmakro; Makrokästen eines
+Namens sind seine Varianten und Darstellungsarten (einpolig aus einem Makrokasten auf
+einer Übersichtsseite oder mit `representation`). **Makros erzeugen**
+(*Einfügen › Makros*) erzeugt sie alle in die Makrobibliothek; der Befehl
+`generate_macros` gibt sie zurück, das Kommandozeilenwerkzeug `generate_macro_files`
+(`folder`) schreibt eine Makrodatei je Makro, und `define_macro_box` macht Elemente
+einer Seite zu einem Makrokasten (`ids`, `name`, `variant`, `representation`). Eine
+zweimal definierte Variante oder Darstellungsart wird abgelehnt.
+
 **Darstellungsarten:** Ein Makro kann mehrpolige, einpolige, Montageplan- und
 Vorplanungselemente enthalten. Auf einer Übersichtsseite platziert zeichnet es seine
 einpoligen Elemente, auf einem Montageplan seine Elemente des Montageplans, in einem

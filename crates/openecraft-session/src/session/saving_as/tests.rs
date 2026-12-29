@@ -419,7 +419,8 @@ fn a_last_look_that_says_no_leaves_a_stopped_step_and_the_lines_of_the_journal()
 /// both, and sees what was written to the place meanwhile.
 #[test]
 fn the_last_look_comes_after_the_fold_a_save_as_waits_for() {
-    for foreign in [false, true] {
+    // By what waits for it, or by the frames of the window alone.
+    for (foreign, frames) in [(false, false), (true, false), (false, true), (true, true)] {
         let (gated, mut s) = gated();
         rarely(&mut s);
         occupied(&gated);
@@ -431,7 +432,7 @@ fn the_last_look_comes_after_the_fold_a_save_as_waits_for() {
             let old = String::from_utf8(files.read(&theirs).unwrap()).unwrap();
             files.write(&theirs, old.replace(&format!("\"{own}\""), "\"Theirs\"").as_bytes()).unwrap();
         }
-        // The fold keeps the page the other program changed: it stops at the gate for the second one.
+        // The fold is held at the gate; one that meets files of another program ends without a write, and these are to be read.
         s.edit(Origin::Editor, "describe_page", |p| (0..2).for_each(|i| p.pages[i].description = "Ours".into()));
         s.commit(true);
         gated.set(|g| g.pass = Some(0));
@@ -439,14 +440,29 @@ fn the_last_look_comes_after_the_fold_a_save_as_waits_for() {
         let look = move || if String::from_utf8(seen.read(&there).unwrap()).unwrap().contains("\"Other\"") { Ok(()) } else { Err("changed".to_string()) };
         let path = target().display().to_string();
         assert!(s.save_as_beside_if(&path, Some(Box::new(look))));
-        assert!(gated.stopped(&s) && s.save_as_due.is_some(), "the fold comes first");
+        if foreign {
+            s.wait_folded();
+        } else {
+            assert!(gated.stopped(&s), "the fold comes first");
+        }
+        assert!(s.save_as_due.is_some(), "{foreign}: it waits");
         let mut other = opened(&files, &target());
         rename_page(&mut other, 0, "Newer");
         other.fold_now();
         drop(other);
         gated.open();
-        s.finish_save_as();
-        assert_eq!(s.take_saved_as(), Some(Err("changed".into())), "{foreign}");
+        let start = std::time::Instant::now();
+        while frames && s.saving_to().is_some() {
+            assert!(start.elapsed() < std::time::Duration::from_secs(30), "{foreign}: it never ends");
+            s.commit(true);
+            s.serve_clients(true);
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        if !frames {
+            s.finish_save_as();
+        }
+        assert_eq!(s.take_saved_as(), Some(Err("changed".into())), "{foreign}, {frames}");
+        s.finish_fold();
         assert_eq!((load(&files, &target()).pages[0].name.as_str(), s.file_name.as_deref()), ("Newer", manifest().to_str()));
         let name = if foreign { "Theirs" } else { &own };
         for page in [&load(&files, &manifest()).pages[0], &s.prj.pages[0]] {

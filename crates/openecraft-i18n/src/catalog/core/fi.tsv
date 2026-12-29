@@ -153,6 +153,7 @@ Accuracy	Tarkkuus
 Accuracy class	Tarkkuusluokka
 Activate option {} first: it hides content of these pages	Aktivoi ensin vaihtoehto {}: se piilottaa näiden sivujen sisältöä
 Activate option {} in the target project first	Aktivoi ensin vaihtoehto {} kohdeprojektissa
+Active channel of a safety pair	Turvaparin aktiivinen kanava
 Active representation types	Käytössä olevat esitystyypit
 Actuated by	Ohjaa
 Actuation	Käyttötapa
@@ -2408,6 +2409,8 @@ Safe torque off (STO)	Turvallinen vääntömomentin poisto (STO)
 Safety	Turvallisuus
 Safety and security	Turvallisuus ja turvajärjestelmät
 Safety category	Turvallisuusluokka
+Safety channel pair {} of card {} has no active point	Kortin {1} turvakanavaparilla {0} ei ole aktiivista pistettä
+Safety channel pair {} of card {} has {} active points	Kortin {1} turvakanavaparilla {0} on {2} aktiivista pistettä
 Safety function {} has no subsystems	Turvatoiminnolla {} ei ole osajärjestelmiä
 Safety function {} reaches PL {}, PL {} is required	Turvatoiminto {} saavuttaa PL {}, vaaditaan PL {}
 Safety function {}: {}	Turvatoiminto {}: {}
@@ -3540,7 +3543,6 @@ yellow	keltainen
 {} and {} hold different values of {}: the merge of a page file of an earlier version. Remove it from one of the two files, then open the project again	{} ja {} sisältävät eri arvot kohteelle {}: aiemman version sivutiedoston yhdistäminen. Poista se jommastakummasta tiedostosta ja avaa projekti uudelleen
 {} and {} join more than one connection	{} ja {} yhdistävät useamman kuin yhden liitännän
 {} belongs inside join	{} kuuluu join-funktion sisälle
-{} busbar systems have no short-circuit withstand data	{} kiskojärjestelmällä ei ole oikosulkukestoisuuden tietoja
 {} cables are defined by the cable definition lines; {} wires are their cores	{} kaapelia on määritetty kaapelimäärittelyviivoilla; {} johdinta ovat niiden johtimia
 {} cannot be changed	Kohdetta {} ei voi muuttaa
 {} cannot be changed for a single object	Kohdetta {} ei voi muuttaa yksittäiselle kohteelle
@@ -3737,7 +3739,6 @@ yellow	keltainen
 {} placements on the schematic pages were left out: the export holds no symbol definition OpenECraft can draw for them	{} sijoitusta piirikaaviosivuilla jätettiin pois: viennissä ei ole niille symbolimäärittelyä, jonka OpenECraft voi piirtää
 {} planned devices are not in the schematic yet	{} suunniteltua laitetta ei ole vielä piirikaaviossa
 {} poles	{} napaa
-{} protective devices of the mains have no breaking capacity data	{} verkon suojalaitteella ei ole katkaisukykytietoja
 {} ready	{} valmis
 {} regions were left out: a region cannot belong to a model option	Alueita jätettiin pois: {}; alue ei voi kuulua malliasetukseen
 {} report references converted to report names	{} raporttiviittausta muunnettiin raporttien nimiksi

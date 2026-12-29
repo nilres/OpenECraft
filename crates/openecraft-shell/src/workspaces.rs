@@ -182,6 +182,7 @@ pub fn window_panes(layout: &Layout) -> Vec<crate::dock::ToolPane> {
                 "import_preview" => T::ImportPreview,
                 "replay_conflicts" => T::ReplayConflicts,
                 "change_requests" => T::ChangeRequests,
+                "history" => T::History,
                 "branches" => T::Branches,
                 "structure" => T::Structure,
                 "property_database" => T::PropertyDatabase,

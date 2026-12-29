@@ -1,0 +1,36 @@
+{
+  "name": "Heater circuit",
+  "category": "",
+  "description": "Heater",
+  "kind": "Page",
+  "clip": {
+    "magic": "openecraft-clipboard-v1",
+    "function": "",
+    "location": "",
+    "symbols": [
+      {
+        "id": 7,
+        "sym": "heater",
+        "pos": {
+          "x": 100.0,
+          "y": 100.0
+        },
+        "rot": 0,
+        "mirror": false,
+        "tag": "-E1",
+        "label": "",
+        "function_text": "",
+        "pins": [
+          "1",
+          "2"
+        ],
+        "block": 0
+      }
+    ],
+    "wires": [],
+    "texts": [],
+    "shapes": []
+  },
+  "page_description": "Heater",
+  "value_sets": []
+}

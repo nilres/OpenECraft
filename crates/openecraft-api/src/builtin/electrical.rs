@@ -9,6 +9,7 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::electrical::{Coordination, Earthing, Insulation, Material, Transformer};
+use openecraft_core::issue::IssueText;
 use openecraft_core::shortcircuit::Basis;
 use openecraft_core::model::Project;
 use openecraft_core::rules::{self, RuleSet};
@@ -79,6 +80,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("ik_max", Kind::Num, tr_const!("Highest three-phase short-circuit current at the supply in kA")),
             optional("ik_min", Kind::Num, tr_const!("Lowest line-to-earth fault current at the supply in kA (0: from ik_max)")),
             optional("rated_current", Kind::Num, tr_const!("Rated current of the supply in A (0: not limited)")),
+            optional("earth_resistance", Kind::Num, tr_const!("TT system: earth resistance RA of the exposed parts in Ω (0: not given)")),
             optional("rx", Kind::Num, tr_const!("R/X ratio of the supply impedance")),
             optional("transformer_kva", Kind::Num, tr_const!("Rated power of the transformer feeding the supply in kVA (0: none, the short-circuit currents are given)")),
             optional("transformer_uk", Kind::Num, tr_const!("Short-circuit voltage of the transformer in %")),
@@ -110,7 +112,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "safety_functions",
         help: tr_const!("Safety functions (ISO 13849-1) with the performance level reached; adds, replaces or removes one"),
         params: &[
-            optional("set", Kind::Object, tr_const!("Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}")),
+            optional("set", Kind::Object, tr_const!("Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, identical, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}")),
             optional("remove", Kind::Str, tr_const!("Name of the safety function to remove")),
         ],
         run: safety_functions,
@@ -162,6 +164,9 @@ fn electrical_settings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = int_in(a, "grouped", 1, u32::MAX.into())? {
             el.conditions.grouped = v as u32;
         }
+        if let Some(v) = num_in(a, "earth_resistance", 0.0, NO_MAX)? {
+            el.supply.earth_resistance = v;
+        }
         if let Some(v) = num_in(a, "rx", 0.0, NO_MAX)? {
             el.supply.rx = v;
         }
@@ -191,6 +196,7 @@ fn electrical_settings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             "earthing": EARTHING.iter().find(|x| x.1 == el.supply.earthing).map(|x| x.0),
             "ik_max_ka": el.supply.ik_max,
             "ik_min_ka": el.supply.ik_min,
+            "earth_resistance_ohm": el.supply.earth_resistance,
             "rx": el.supply.rx,
             "transformer": el.supply.transformer.as_ref().map(|t| json!({ "kva": t.power, "uk_percent": t.uk, "losses_w": t.load_losses(), "network_mva": t.network })),
             "motors": el.supply.motors,
@@ -266,7 +272,8 @@ fn inspection_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn short_circuit(prj: &Project, _: &Args) -> Result<Value, String> {
     let an = Analysis::build(prj);
-    let faults: Vec<Value> = shortcircuit::faults(prj, &an.netlist, &an.connections)
+    let (faults, unknown) = shortcircuit::calculate(prj, &an.netlist, &an.connections);
+    let faults: Vec<Value> = faults
         .iter()
         .map(|f| {
             json!({
@@ -274,7 +281,8 @@ fn short_circuit(prj: &Project, _: &Args) -> Result<Value, String> {
                 "characteristic": f.protection.characteristic.title(),
                 "rated_a": f.protection.rated,
                 "breaking_capacity_ka": f.protection.breaking,
-                "making_capacity_ka": f.protection.making,
+                "making_capacity_ka": f.making(),
+                "making_capacity_stated": f.protection.making.is_some(),
                 "ik_max_a": f.ik_max,
                 "ip_a": f.ip,
                 "motors_a": f.ik_motors,
@@ -289,12 +297,15 @@ fn short_circuit(prj: &Project, _: &Args) -> Result<Value, String> {
                 "permitted_s": f.limit,
                 "trip_current_a": finite(f.trip_current),
                 "residual_ma": f.residual,
-                "energy_a2s": f.energy.map(|e| e.0),
-                "withstand_a2s": f.energy.map(|e| e.1),
+                "energy_a2s": f.weakest().and_then(|t| t.energy),
+                "withstand_a2s": f.weakest().map(|t| t.withstands),
                 "breaks": f.breaks(),
                 "makes": f.makes(),
-                "disconnects": f.disconnects(),
+                "disconnects": f.disconnection(),
                 "withstands": f.withstands(),
+                "result": f.verdict().key(),
+                "missing": texts(&mut f.missing().iter()),
+                "assumed": texts(&mut f.assumptions().iter()),
             })
         })
         .collect();
@@ -311,7 +322,14 @@ fn short_circuit(prj: &Project, _: &Args) -> Result<Value, String> {
         })
         .collect();
     let src = shortcircuit::Source::of(&prj.electrical.supply);
-    Ok(json!({ "supply_ik3_a": src.ik3, "supply_ik1_a": src.ik1, "devices": faults, "selectivity": selectivity }))
+    Ok(json!({
+        "supply_ik3_a": src.ik3,
+        "supply_ik1_a": src.ik1,
+        "supply_assumed": shortcircuit::supply_assumed(prj),
+        "devices": faults,
+        "without_rated_current": unknown.iter().map(|f| &f.device).collect::<Vec<_>>(),
+        "selectivity": selectivity,
+    }))
 }
 
 fn coordination_table(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -347,7 +365,7 @@ fn load_calculation(prj: &Project, _: &Args) -> Result<Value, String> {
         .iter()
         .map(|l| json!({ "device": l.device, "kind": l.kind.title(), "feeder": l.feeder, "phases": l.phases, "power_kw": l.power, "apparent_kva": l.apparent, "current_a": l.current }))
         .collect();
-    let feeders: Vec<Value> = c.feeders.iter().map(|f| json!({ "device": f.device, "rated_a": f.rated, "loads": f.loads, "current_a": f.current })).collect();
+    let feeders: Vec<Value> = c.feeders.iter().map(|f| json!({ "device": f.device, "rated_a": f.rated, "loads": f.loads, "current_a": f.current, "diversity": f.diversity })).collect();
     let budgets: Vec<Value> = c
         .budgets
         .iter()
@@ -377,6 +395,10 @@ fn emc_check(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(json!({ "cables": cables, "problems": problems }))
 }
 
+fn texts(of: &mut dyn Iterator<Item = &IssueText>) -> Vec<String> {
+    of.map(IssueText::text).collect()
+}
+
 fn safety_functions(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         if let Some(v) = a.value("set") {
@@ -404,7 +426,7 @@ fn safety_functions(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 let subs: Vec<Value> = e
                     .subsystems
                     .iter()
-                    .map(|r| json!({ "name": r.name, "mttfd_years": r.mttfd, "dc_avg": r.dc, "pfh": r.pfh, "pl": r.pl.map(|p| p.title()), "problems": r.problems, "notes": r.notes }))
+                    .map(|r| json!({ "name": r.name, "mttfd_years": r.mttfd, "dc_avg": r.dc, "pfh": r.pfh, "pl": r.pl.map(|p| p.title()), "result": r.verdict().key(), "problems": texts(&mut r.problems.iter().chain(&r.missing)), "missing": texts(&mut r.missing.iter()), "notes": texts(&mut r.notes.iter()) }))
                     .collect();
                 json!({
                     "name": f.name,
@@ -413,6 +435,7 @@ fn safety_functions(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                     "pfh": e.pfh,
                     "sil": e.achieved.and_then(|p| p.sil()),
                     "met": e.is_met(),
+                    "result": e.verdict().key(),
                     "subsystems": subs,
                     "definition": f,
                 })

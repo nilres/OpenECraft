@@ -65,6 +65,7 @@ Fits these parts	Pasuje do tych części
 Floor mounting	Montaż na podłodze
 Front cutout	Wycięcie frontowe
 Front cutouts	Wycięcia frontowe
+Function type {}	Typ funkcji {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	Funkcje udostępniane przez artykuł. Używane do wyboru urządzenia, obrazu styków (styki rezerwowe), kontroli projektu i nadawania oznaczeń przyłączy. Oznaczenia są podane w kolejności przyłączy symbolu, oddzielone spacjami.
 Further prices	Dalsze ceny
 Generate from function template	Generuj z szablonu funkcji
@@ -92,6 +93,7 @@ Loading favorites…	Ładowanie ulubionych…
 Loading the history…	Ładowanie historii…
 Loading users…	Ładowanie użytkowników…
 Loading {}…	Wczytywanie {}…
+Makes it the main function, which is placed when no variant is chosen	Czyni go funkcją główną, umieszczaną, gdy nie wybrano wariantu
 Mark for adding to the parts database	Oznacz do dodania do bazy danych artykułów
 Max. mm²	Maks. mm²
 Min. mm²	Min. mm²
@@ -109,6 +111,7 @@ Open GitHub issue form	Otwórz formularz zgłoszenia na GitHubie
 Open datasheet	Otwórz kartę katalogową
 Open in the browser	Otwórz w przeglądarce
 OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft nie stosuje śledzenia ani analityki. Państwa projekty pozostają tam, gdzie je Państwo zapisują; nic nie jest wysyłane do twórców OpenECraft.
+Opens it in the symbol editor; a change shows on every placement in the project	Otwiera go w edytorze symboli; zmiana jest widoczna w każdym umieszczeniu w projekcie
 Opens your browser and copies the report for you to paste into the GitHub issue form.	Otwiera przeglądarkę i kopiuje zgłoszenie, aby wkleić je do formularza zgłoszenia na GitHubie.
 Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	Otwiera przeglądarkę z wypełnionym zgłoszeniem i kopiuje je. Sprawdź je i wyślij na GitHubie.
 Other languages	Inne języki
@@ -153,6 +156,7 @@ Screenshot saved. Attach the PNG file in the GitHub issue form.	Zrzut ekranu zap
 Select a part to see its details.	Wybierz artykuł, aby zobaczyć szczegóły.
 Select a row, then click into the view to place it.	Wybierz wiersz, a następnie kliknij w widoku, aby go umieścić.
 Server revision	Rewizja serwera
+Set as default	Ustaw jako domyślny
 Show everything (Home)	Pokaż wszystko (Home)
 Signing out…	Wylogowywanie…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Loguje przez Cloudflare Access w przeglądarce i zapisuje logowanie dla tego użytkownika Windows; OpenECraft, wiersz poleceń i MCP z niego korzystają. Wylogowanie je usuwa.
@@ -161,6 +165,8 @@ Stands on the floor of a room	Stoi na podłodze pomieszczenia
 Stands on the floor of a room, like pumps, tanks and compressors	Stoi na podłodze pomieszczenia, jak pompy, zbiorniki i sprężarki
 Steps to reproduce (optional)	Kroki do odtworzenia (opcjonalnie)
 Successor {}	Następca {}
+Symbol variants	Warianty symbolu
+Symbols already placed stay as they are; another import of the part does not bring the variant back	Umieszczone już symbole pozostają bez zmian; ponowny import artykułu nie przywraca wariantu
 Take {} values from the technical data	Przejmij wartości z danych technicznych ({})
 Technical details	Dane techniczne
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	Widok 2D z przodu jest używany w widoku z przodu szafy i na stronach planu montażu, model 3D w widoku 3D szafy. Oba są dopasowywane do danych montażowych (szerokość × wysokość × głębokość).
@@ -172,9 +178,11 @@ The one exception is the preset parts server: the public parts server of the Ope
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	Menedżer artykułów nie ustawia plików cookie. Przechowuje adres serwera i Państwa ustawienia w pamięci przeglądarki; wyczyszczenie danych witryny w przeglądarce je usuwa. Token dostępu i Państwa hasło nie są zapisywane.
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	Menedżer artykułów nie stosuje śledzenia ani analityki; nic nie jest wysyłane do twórców OpenECraft.
 The parts server has no library {} yet	Serwer części nie ma jeszcze biblioteki {}
+The project does not have this symbol yet: place the variant first	Projekt nie ma jeszcze tego symbolu: najpierw umieść wariant
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	Zgłoszenie zawiera wersję, system i liczby elementów otwartego projektu, ale żadnej treści projektu. Sprawdź dane, zanim je udostępnisz.
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	Zrzut ekranu nie jest dołączany sam: skopiuj go lub zapisz, a potem dodaj do formularza zgłoszenia na GitHubie.
 The successor is not in this parts list	Następcy nie ma na tej liście artykułów
+The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	Symbole makra EPLAN artykułu. To, co tu ustawiono lub usunięto, pozostaje po ponownym imporcie artykułu.
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Edytor internetowy nie ustawia plików cookie. Przechowuje Państwa ustawienia i dane do przywrócenia pracy w pamięci przeglądarki; wyczyszczenie danych witryny w przeglądarce je usuwa.
 This part is an accessory	Ta część jest akcesorium
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	Aby znaleźć aktualizacje, OpenECraft przy uruchomieniu pyta GitHub o najnowsze wydanie, chyba że wyłączą to Państwo w ustawieniach; GitHub otrzymuje adres IP Państwa komputera.
