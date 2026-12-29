@@ -230,6 +230,7 @@ to the front	前
 up	上
 up to {} mm²	{} mm² まで
 {} (changed {})	{} ({} に変更)
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} はウィンドウを描画できません: {}\n\nこのプログラムには OpenGL 2.0 以降が必要です。グラフィックカードのドライバーをインストールまたは更新してください。仮想マシンでは 3D アクセラレーションを有効にするか、Mesa などのソフトウェア OpenGL を使用してください。
 {} catalogs	カタログ {} 個
 {} changes of part {}	部品 {1} の変更 {0} 件
 {} connection points	{} 個の接続ポイント

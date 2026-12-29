@@ -229,6 +229,7 @@ to the front	向前
 up	向上
 up to {} mm²	最多 {} mm²
 {} (changed {})	{}（更改于 {}）
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} 无法绘制窗口：{}\n\n程序需要 OpenGL 2.0 或更高版本。请安装或更新显卡驱动程序。在虚拟机中，请启用 3D 加速，或使用 Mesa 等软件 OpenGL。
 {} catalogs	{} 个目录
 {} changes of part {}	部件 {1} 的 {0} 处更改
 {} connection points	{} 个连接点

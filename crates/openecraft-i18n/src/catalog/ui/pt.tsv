@@ -241,6 +241,7 @@ to the front	para a frente
 up	para cima
 up to {} mm²	até {} mm²
 {} (changed {})	{} (alterado {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} não consegue desenhar sua janela: {}\n\nO programa precisa do OpenGL 2.0 ou mais recente. Instale ou atualize o driver da placa de vídeo. Em uma máquina virtual, ative a aceleração 3D ou use um OpenGL por software, como o Mesa.
 {} catalogs	{} catálogos
 {} changes of part {}	{} alterações da peça {}
 {} connection points	{} pontos de conexão
