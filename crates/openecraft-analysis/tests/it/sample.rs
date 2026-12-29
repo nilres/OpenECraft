@@ -2,6 +2,7 @@ use openecraft_core::sample::*;
 use openecraft_core::index::Index;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::issue::Severity;
+pub(crate) use openecraft_core::testkit::known_gap;
 
 use openecraft_core::model::*;
 
@@ -9,6 +10,63 @@ fn checked(key: &str) -> (Project, Analysis) {
     let prj = example(key).unwrap_or_else(|| panic!("example {key}"));
     let an = openecraft_analysis::checked_analysis(&prj);
     (prj, an)
+}
+
+/// How many errors of the project are [`known_gap`]s.
+pub(crate) fn known_gaps(prj: &Project) -> usize {
+    openecraft_analysis::checked_analysis(prj).issues.iter().filter(|i| i.severity == Severity::Error && known_gap(i)).count()
+}
+
+/// Nothing but known gaps, each by name: a new one, or one that is gone, is looked at.
+#[test]
+fn the_demo_and_the_examples_lack_only_data_their_parts_do_not_state() {
+    let (mut found, mut gaps) = (Vec::new(), Vec::new());
+    for (key, prj) in std::iter::once(("demo", demo_project())).chain(EXAMPLES.iter().map(|e| (e.key, (e.build)()))) {
+        let an = openecraft_analysis::checked_analysis(&prj);
+        let shown = |i: &openecraft_core::issue::Issue| format!("{key}: {}", i.message());
+        let open: Vec<_> = an.issues.iter().filter(|i| i.severity <= Severity::Warning && !i.accepted).collect();
+        found.extend(open.iter().filter(|i| !known_gap(i)).map(|i| shown(i)));
+        gaps.extend(open.iter().filter(|i| known_gap(i)).map(|i| shown(i)));
+    }
+    assert!(found.is_empty(), "{found:#?}");
+    assert_eq!(
+        gaps,
+        [
+            "building_services: =AIR+CC2-Q1: not verified, breaking capacity missing",
+            "building_services: =AIR+CC2-Q1: not verified, let-through energy for cable =AIR-W1 missing",
+            "building_services: =HEAT+CC2-Q1: not verified, let-through energy for cable =HEAT-W1 missing",
+            "building_services: =GRID+HAK-F1: not verified, no current-carrying capacity known for the cross-section 150 mm² behind it",
+            "building_services: =GRID+HAK-F1: not verified, no current-carrying capacity known for the cross-section 300 mm² behind it",
+            "building_services: =ESS+TR-F1: not verified, rated current missing: the wires behind it are not checked",
+            "building_services: =ESS+TR-F2: not verified, rated current missing: the wires behind it are not checked",
+            "building_services: =ESS+TR-F3: not verified, rated current missing: the wires behind it are not checked",
+            "building_services: =GRID-W1: voltage drop not verified, =GRID+HAK-F1 may be fed over it, the current is not known",
+            "building_services: =GRID-W2: voltage drop not verified, =MD+MD-Q1, =MD+MD-Q2, =MD+MD-Q3 may be fed over it, the current is not known",
+            "building_services: =MD-W11: voltage drop not verified, =CTL+CC1-F1, =CTL+CC1-F2 may be fed over it, the current is not known",
+            "building_services: =MD-W12: voltage drop not verified, =ESS+ACD-Q1 may be fed over it, the current is not known",
+            "building_services: =MD-W13: voltage drop not verified, =WAT+CC2-Q1 may be fed over it, the current is not known",
+            "building_services: =PV-W51: voltage drop not verified, =PV+GAK-F1 may be fed over it, the current is not known",
+            "building_services: =PV-W51: voltage drop not verified, voltage of the load =PV+ROOF-G1 missing",
+            "building_services: =PV-W52: voltage drop not verified, =PV+GAK-F2 may be fed over it, the current is not known",
+            "building_services: =PV-W52: voltage drop not verified, voltage of the load =PV+ROOF-G2 missing",
+            "building_services: =PV-W55: voltage drop not verified, =ESS+ACD-F21 may be fed over it, the current is not known",
+            "building_services: =PV-W56: voltage drop not verified, =ESS+ACD-F22 may be fed over it, the current is not known",
+            "building_services: =ESS+TR-F1: drawn as a protective device, but none of its parts is one with a rated current, the protection calculations leave it out",
+            "building_services: =ESS+TR-F2: drawn as a protective device, but none of its parts is one with a rated current, the protection calculations leave it out",
+            "building_services: =ESS+TR-F3: drawn as a protective device, but none of its parts is one with a rated current, the protection calculations leave it out",
+            "pv_transformer_metering: =GRID-W1: voltage drop not verified, =GRID+HV-F2, =MS1+HV-F10 may be fed over it, the current is not known",
+            "pv_transformer_metering: =NA-W30: not verified, what =NA+HV-K32, =NA+HV-Q30 draws is not stated",
+            "industrial_main_distribution: =NA+HV1-Q31: not verified, let-through energy for cable =PV-W43 missing",
+            "industrial_main_distribution: =GRID+HAK1-F1: not verified, no current-carrying capacity known for the cross-section 240 mm² behind it",
+            "industrial_main_distribution: =GRID+HAK1-F1: not verified, no current-carrying capacity known for the cross-section 300 mm² behind it",
+            "industrial_main_distribution: =GRID+HAK1-F1: not verified, no current-carrying capacity known for the cross-section 150 mm² behind it",
+            "industrial_main_distribution: =GRID+HAK2-F1: not verified, no current-carrying capacity known for the cross-section 240 mm² behind it",
+            "industrial_main_distribution: =GRID+HAK2-F1: not verified, no current-carrying capacity known for the cross-section 300 mm² behind it",
+            "industrial_main_distribution: =GRID+HAK2-F1: not verified, no current-carrying capacity known for the cross-section 150 mm² behind it",
+            "industrial_main_distribution: =GRID-W1: voltage drop not verified, =DIST+HV2-F21, =DIST+HV2-F22, =DIST+HV2-F23, =DIST+HV2-F24, =DIST+HV2-Q21, … (16) may be fed over it, the current is not known",
+            "industrial_main_distribution: =GRID-W2: voltage drop not verified, =DIST+HV2-F21, =DIST+HV2-F22, =DIST+HV2-F23, =DIST+HV2-F24, =DIST+HV2-Q21, … (16) may be fed over it, the current is not known",
+        ]
+    );
 }
 
 #[test]
@@ -70,7 +128,7 @@ fn connectors_show_their_pin_outs_and_the_ribbon_cable() {
 fn demo_is_consistent() {
     let prj = demo_project();
     let an = openecraft_analysis::checked_analysis(&prj);
-    let errors: Vec<_> = an.issues.iter().filter(|i| i.severity == Severity::Error).collect();
+    let errors: Vec<_> = an.issues.iter().filter(|i| i.severity == Severity::Error && !known_gap(i)).collect();
     assert!(errors.is_empty(), "{errors:#?}");
     let idx = Index::build(&prj);
     assert_eq!(idx.devices["-K1"].mains.len(), 1);
@@ -79,7 +137,7 @@ fn demo_is_consistent() {
     let lamp = prj.pages[2].symbols.iter().find(|s| s.tag == "-P1").unwrap();
     let net = an.netlist.pin_net[&(lamp.id, 1)];
     assert_eq!(an.netlist.nets[net].name, "0V");
-    let warnings: Vec<_> = an.issues.iter().filter(|i| i.severity == Severity::Warning).map(|i| i.message()).collect();
+    let warnings: Vec<_> = an.issues.iter().filter(|i| i.severity == Severity::Warning && !known_gap(i)).map(|i| i.message()).collect();
     assert!(warnings.is_empty(), "{warnings:#?}");
     // Unused contacts of contactor + auxiliary block are reserves (2 NC of the block).
     let reserve = openecraft_core::parts::reserve_functions(&prj, None, "-K1");

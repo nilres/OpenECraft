@@ -234,6 +234,7 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
 - Function templates drive **reserve contacts** in the contact image, "Apply
   designations" (connection point numbers from the part) and the project check (more
   functions placed than the parts provide, parts missing in the project).
+  A symbol of the project counts as the built-in one it is a copy of, a contact drawn by hand as a contact of its kind.
 - **Device selection on the command line / MCP:** `select_part` makes a part the main
   part of a device and pairs its function templates with the placed functions: a
   function keeps the template of its connection point designations, the others take

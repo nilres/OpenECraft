@@ -139,3 +139,16 @@ fn a_load_between_two_phases_counts_on_both() {
     let q = c.feeders.iter().find(|f| f.device == "-Q1").unwrap();
     assert!((q.current - (i1 + i2) * diversity(&k.prj.electrical, 2)).abs() < 1e-3, "{}", q.current);
 }
+
+#[test]
+fn an_overload_names_the_diversity_factor_it_is_reduced_by() {
+    let messages = |on| {
+        let mut k = heaters(on);
+        k.prj.parts.last_mut().unwrap().current = "4 A".into();
+        problems(&k.prj, &Netlist::build(&k.prj, true)).into_iter().map(|i| i.message()).filter(|m| m.starts_with("-Q1: load")).collect::<Vec<_>>()
+    };
+    let (alone, together) = (messages([0, 1, 2]), messages([0, 0, 0]));
+    assert!(alone.len() == 1 && !alone[0].contains("diversity"), "{alone:?}");
+    let factor = diversity(&heaters([0, 0, 0]).prj.electrical, 3);
+    assert!(factor < 1.0 && together.len() == 1 && together[0].contains(&format!("A with the diversity factor {factor} above the usable")), "{together:?}");
+}

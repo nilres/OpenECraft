@@ -108,6 +108,8 @@ pub enum Point {
     Compared,
     /// Before anything is written.
     Before,
+    /// The files another program changed are kept ([`backup::keep_changed`]) and not replaced yet.
+    Kept,
     /// The files are new, the state file is not.
     Made,
     /// Before a skipped project is looked at.
@@ -126,6 +128,8 @@ pub struct Written {
     made: bool,
     /// The stored revision is not recorded in the state file.
     due: bool,
+    /// Why the recorded save could not be finished, where its files do not tell ([`why_unfinished`]).
+    unfinished: Option<String>,
     error: Option<io::Error>,
 }
 
@@ -138,8 +142,12 @@ impl Write {
         let at = |point: Point| gate.iter().for_each(|gate| gate(point));
         #[cfg(test)]
         at(Point::Before);
+        #[cfg(test)]
+        let kept = || at(Point::Kept);
+        #[cfg(not(test))]
+        let kept = || ();
         let Write { dir, name, kind, entry, raised_from, files, due, .. } = self;
-        let mut written = Written { name, kind, entry, files, notes: Vec::new(), made: false, due: due.is_some(), error: None };
+        let mut written = Written { name, kind, entry, files, notes: Vec::new(), made: false, due: due.is_some(), unfinished: None, error: None };
         let Some(dir) = dir else {
             written.made = true;
             return written;
@@ -151,10 +159,12 @@ impl Write {
             written.notes = taken_notes(&mut written.files);
             // A file another program changed first: the server's project counts as at every save, before a restart takes theirs.
             if done.is_ok() && written.files.as_ref().is_some_and(Tracked::lacks_files) {
-                done = FolderStore::save_replacing(&path, &written.entry.project, &mut written.files).map(|_| {
+                let (saved, copy) = save_over(&dir, &written.name, &written.entry, &mut written.files, &kept);
+                done = saved.map(|_| {
                     written.notes.extend(taken_notes(&mut written.files));
-                    tell_replaced(&written.name, &written.files, &mut written.notes);
+                    tell_replaced(&written.name, &written.files, copy, &mut written.notes);
                 });
+                written.unfinished = done.as_ref().err().cloned();
             }
             if let Err(e) = done {
                 log::info!("the save of {} is not finished yet: {e}", written.name);
@@ -171,12 +181,18 @@ impl Write {
             }
             written.due = false;
         }
+        if kind == Kind::New {
+            #[cfg(test)]
+            let made = || at(Point::Made);
+            #[cfg(not(test))]
+            let made = || ();
+            written.error = make(&dir, &mut written, &made).err();
+            written.made = written.error.is_none();
+            return written;
+        }
         if kind != Kind::Record {
-            if let Err(e) = write_files(&dir, &written.name, &written.entry, raised_from, &mut written.files, &mut written.notes) {
+            if let Err(e) = write_files(&dir, &written.name, &written.entry, raised_from, &mut written.files, &mut written.notes, &kept) {
                 written.error = Some(e);
-                if kind == Kind::New {
-                    remove_new(&dir, &written.name);
-                }
                 return written;
             }
         }
@@ -186,10 +202,6 @@ impl Write {
         let state = write_state(&dir, &written.name, &written.entry, written.files.as_ref());
         written.due = state.is_err();
         written.error = state.err();
-        if kind == Kind::New && written.due {
-            remove_new(&dir, &written.name);
-            written.made = false;
-        }
         written
     }
 }
@@ -200,10 +212,82 @@ const AGAIN: [Duration; 2] = [Duration::from_millis(100), Duration::from_millis(
 /// The most replaced files a note names; the log names all.
 const NAMED: usize = 20;
 
-/// Removes what a create that failed wrote.
-fn remove_new(dir: &Path, name: &str) {
-    let _ = std::fs::remove_dir_all(dir.join(name));
-    let _ = std::fs::remove_file(state_file(dir, name));
+/// The folder in the data directory where new projects are written until they are whole. No project has such a name, so
+/// nothing there is listed, opened or served.
+const NEW: &str = ".new";
+
+/// Makes the files of a new project: in a folder of the server ([`NEW`]), which takes the place of the project as the last
+/// step. A create that is stopped leaves nothing there, and what the server did not write is neither changed nor removed.
+/// `made` is called when the files are written.
+fn make(dir: &Path, written: &mut Written, made: &dyn Fn()) -> io::Result<()> {
+    let own = dir.join(NEW);
+    let (from, to) = (own.join(&written.name), dir.join(&written.name));
+    if !is_free(&to)? {
+        return Err(occupied(&written.name));
+    }
+    discard(dir, &written.name)?;
+    std::fs::create_dir_all(&from)?;
+    let files = write_files(&own, &written.name, &written.entry, None, &mut written.files, &mut written.notes, &|| ());
+    let done = files.and_then(|()| {
+        made();
+        // Without its project a state file says nothing: the next create writes it again.
+        write_state(dir, &written.name, &written.entry, written.files.as_ref())
+    });
+    let placed = done.and_then(|()| {
+        // Only an empty folder goes.
+        let gone = std::fs::remove_dir(&to).or_else(|e| if e.kind() == io::ErrorKind::NotFound { Ok(()) } else { Err(e) });
+        gone.and_then(|()| backup::rename(&from, &to)).map_err(|e| {
+            let _ = std::fs::remove_file(state_file(dir, &written.name));
+            if is_free(&to).unwrap_or(true) { e } else { occupied(&written.name) }
+        })
+    });
+    if let Err(e) = placed {
+        let _ = discard(dir, &written.name);
+        return Err(e);
+    }
+    fsys::flush_folders(&fsys::Native, dir, [dir.to_path_buf()]);
+    written.files.iter_mut().for_each(|files| files.move_to(&index(dir, &written.name)));
+    Ok(())
+}
+
+/// Whether a new project may take the place `path`: nothing is there, or an empty folder.
+fn is_free(path: &Path) -> io::Result<bool> {
+    match std::fs::symlink_metadata(path) {
+        Ok(meta) if meta.is_dir() => Ok(std::fs::read_dir(path)?.next().is_none()),
+        Ok(_) => Ok(false),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(true),
+        Err(e) => Err(e),
+    }
+}
+
+fn occupied(name: &str) -> io::Error {
+    let text = format!("the data directory of the server has something named '{name}' already that is no project of the server: choose another name, or ask an administrator to look at it");
+    io::Error::new(io::ErrorKind::AlreadyExists, text)
+}
+
+/// Removes what a create of the project `name` that failed or was stopped left in the folder of the server.
+fn discard(dir: &Path, name: &str) -> io::Result<()> {
+    match std::fs::remove_dir_all(dir.join(NEW).join(name)) {
+        Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e),
+        _ => Ok(()),
+    }
+}
+
+/// The files of another program a save replaces, kept before ([`backup::keep_changed`]): where, and how many bytes.
+type Copy = (String, usize);
+
+/// Saves the project `entry` over the files another program changed too, once a copy of them is on the disk: without it
+/// nothing is written. `kept` is called between the two.
+fn save_over(dir: &Path, name: &str, entry: &Entry, files: &mut Option<Tracked>, kept: &dyn Fn()) -> (Result<openecraft_core::store::Saved, String>, Option<Copy>) {
+    let mut copy = None;
+    let saved = FolderStore::save_replacing(&index(dir, name), &entry.project, files, &mut |theirs| {
+        let place = backup::keep_changed(dir, name, entry.revision, theirs).map_err(|e| openecraft_i18n::tr_fmt!("the server could not keep a copy of the files another program changed: {}", e))?;
+        log::info!("{name}: the files another program changed are kept in {place}");
+        copy = Some((place, theirs.values().map(Vec::len).sum()));
+        kept();
+        Ok(())
+    });
+    (saved, copy)
 }
 
 /// Writes the files of the project `entry` in its format; the first time they are raised to a newer one (`raised_from`)
@@ -212,9 +296,9 @@ fn remove_new(dir: &Path, name: &str) {
 /// Files that are recorded count as written, also when another program holds one: the next access finishes them.
 ///
 /// The server's project counts: a file changed by it and by another program is replaced, and named in `notes`; one only
-/// the other program changed stays. An error is no reason to replace anything: the files are tried again shortly, then the
+/// the other program changed stays. What is replaced is kept first ([`save_over`]). An error is no reason to replace anything: the files are tried again shortly, then the
 /// save fails, the stored project stays and the next save compares with the same files.
-fn write_files(dir: &Path, name: &str, entry: &Entry, raised_from: Option<FileFormat>, files: &mut Option<Tracked>, notes: &mut Vec<String>) -> io::Result<()> {
+fn write_files(dir: &Path, name: &str, entry: &Entry, raised_from: Option<FileFormat>, files: &mut Option<Tracked>, notes: &mut Vec<String>, kept: &dyn Fn()) -> io::Result<()> {
     if let Some(from) = raised_from {
         match backup::keep(dir, name, entry.format) {
             Ok(Some(kept)) => log::info!("{name} changes from file format {from} to {}: the project as it was is kept in {}", entry.format, kept.display()),
@@ -228,12 +312,12 @@ fn write_files(dir: &Path, name: &str, entry: &Entry, raised_from: Option<FileFo
     let path = index(dir, name);
     // A new project has no files another program could hold for a moment.
     let mut waits = AGAIN.iter().filter(|_| files.is_some()).collect::<Vec<_>>().into_iter();
-    let saved = loop {
-        let saved = FolderStore::save_replacing(&path, &entry.project, files);
+    let (saved, copy) = loop {
+        let (saved, copy) = save_over(dir, name, entry, files, kept);
         // The end of a stopped save is told once, by the try that found it.
         notes.extend(taken_notes(files));
         match (saved, waits.next()) {
-            (Ok(saved), _) => break saved,
+            (Ok(saved), _) => break (saved, copy),
             (Err(e), Some(wait)) => {
                 log::warn!("{name}: {e}; trying again");
                 std::thread::sleep(*wait);
@@ -249,7 +333,7 @@ fn write_files(dir: &Path, name: &str, entry: &Entry, raised_from: Option<FileFo
     if saved.foreign > 0 {
         log::warn!("{}: {} files were changed by another program; they are not part of the project until the server is started again", path.display(), saved.foreign);
     }
-    tell_replaced(name, files, notes);
+    tell_replaced(name, files, copy, notes);
     Ok(())
 }
 
@@ -259,19 +343,24 @@ fn why_unfinished(files: &Option<Tracked>) -> Option<&str> {
     files.pending().or_else(|| files.lacks_files().then(|| openecraft_i18n::tr("another program changed it")))
 }
 
-/// Names the files the last save replaced in the log and in `notes`.
-fn tell_replaced(name: &str, files: &Option<Tracked>, notes: &mut Vec<String>) {
+/// Names the files the last save replaced, and where they are kept, in the log and in `notes`.
+fn tell_replaced(name: &str, files: &Option<Tracked>, copy: Option<Copy>, notes: &mut Vec<String>) {
     let pending = files.as_ref().and_then(Tracked::pending);
     let replaced: Vec<&str> = files.iter().flat_map(Tracked::replaced).map(String::as_str).collect();
     if !replaced.is_empty() {
         log::warn!("{name}: replaced by the project of the server: {}", replaced.join(", "));
         let more = if replaced.len() > NAMED { ", \u{2026}" } else { "" };
         let named = format!("{}{more}", replaced[..replaced.len().min(NAMED)].join(", "));
-        notes.push(if pending.is_some() {
+        let mut note = if pending.is_some() {
             openecraft_i18n::tr_fmt!("Files another program changed and a save changed too are to be replaced by the project of the server: {}", named)
         } else {
             openecraft_i18n::tr_fmt!("Files another program changed and a save changed too were replaced by the project of the server, also where a note before this one says that its version is kept: {}", named)
-        });
+        };
+        if let Some((place, bytes)) = copy {
+            note.push_str(". ");
+            note.push_str(&openecraft_i18n::tr_fmt!("What the other program had written is kept in {} in the data directory of the server ({})", place, openecraft_core::document::size_text(bytes)));
+        }
+        notes.push(note);
     }
 }
 
@@ -290,7 +379,7 @@ impl Interrupted {
     /// Reads the project; the store is not needed meanwhile.
     pub fn read(&self) -> Reread {
         if self.new {
-            remove_new(&self.dir, &self.name);
+            let _ = discard(&self.dir, &self.name);
             return Reread(None);
         }
         Reread(Some(load(&self.dir, &self.name, false).map(|(entry, files, _)| (entry, files))))
@@ -381,12 +470,12 @@ impl Store {
     /// The third step of a save or a create: stores what came of the second. Returns the revision; an error also when the
     /// project is stored but its revision is not recorded.
     pub fn finish(&mut self, written: Written) -> io::Result<u64> {
-        let Written { name, kind, entry, files, notes, made, due, error } = written;
+        let Written { name, kind, entry, files, notes, made, due, unfinished, error } = written;
         if kind == Kind::New && !made {
             return Err(error.unwrap_or_else(|| io::Error::other(name)));
         }
         note(&mut self.notes, &name, notes);
-        self.see_unfinished(&name, why_unfinished(&files));
+        self.see_unfinished(&name, unfinished.as_deref().or_else(|| why_unfinished(&files)));
         self.tracked.insert(name.clone(), files);
         if kind == Kind::Finish {
             return Ok(entry.revision);

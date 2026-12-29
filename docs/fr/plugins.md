@@ -1123,6 +1123,8 @@ Points API et entraînements (F10.1) : `set_plc_point` définit le groupe de dé
 
 Canaux API (F10.2) : `set_plc_point` définit aussi la désignation du canal d'un point (`channel`, la propriété `plc.channel_designation`), son type de signal (`signal_type` : `DI`, `DO`, `AI`, `AO`, `F-DI`, `F-DO`, ou deux d'entre eux comme `DI/DO` pour un point multifonction, `plc.signal_type`), sa plage de signal (`signal_range`, `plc.signal_range`) et son type de données (`data_type`, `plc.data_type`). Un point sans valeur propre montre celle du point que sa carte garde avec sa désignation, puis celle du modèle de fonction de l'article de la carte qu'il remplit : un modèle a les champs facultatifs `channel`, `signal_type`, `signal_range` et `data_type`. `get_plc_points` donne `signal_type`, `signal_range` et `placed` ; un point à deux fonctions a le type des deux (`DI/DO`), sa direction et son adresse restent celles de son symbole. `set_plc_card_point` garde un point sur une carte sans symbole placé (`card`, `designation` unique sur la carte, données de canal, `address`, `symbolic`, `comment` ; `remove`) : `get_plc_points` le liste avec `placed: false` et les fonctions non placées le proposent jusqu'à ce qu'un point de la carte avec sa désignation soit placé. Les fonctions API ouvertes de l'article d'une carte sans description d'appareil y sont aussi proposées, avec leur canal et leur plage de signal.
 
+Canaux de sécurité, points d'alimentation et reprise du repère (F10.2) : les points de sécurité d'une carte (type de signal `F-DI` ou `F-DO`, ou la propriété `plc.fail_safe`) qui partagent une désignation de canal forment une paire de canaux de sécurité, dont un point est le point actif (`set_plc_point` `active`, la propriété `plc.active_channel`) ; `get_plc_points` donne `fail_safe` et `active`. `terminal_strips_and_plc` signale une paire sans point actif ou avec plusieurs ; les points d'une paire partagent leur adresse symbolique, qu'aucun autre point ni aucune autre paire ne peut utiliser. Un point d'alimentation (`power_supply`) sans désignation de canal propre affiche le canal du point E/S le plus proche de sa carte au-dessus de lui sur sa page. Un point API seul que l'on place reprend la carte de la boîte d'appareil où il se trouve, puis celle du symbole API dans la direction de recherche de la page (`page.search_direction`, `project.search_direction`), puis la carte placée en dernier.
+
 Les plages d'adresses (`areas` d'un module dans `get_plc_hardware`, sous la forme `I0:16` : entrées ou sorties, octet de début, taille en bits) sont dérivées des octets de début et de la description d'une carte. `set_plc_card` prend `areas` pour les enregistrer, ce qui fixe aussi les octets de début ; un nouvel octet de début déplace avec lui les plages enregistrées, et un texte vide revient aux plages dérivées. `plc_hardware` signale deux cartes d'un même espace d'adressage dont les plages partagent un bit. `terminal_strips_and_plc` signale une adresse symbolique utilisée par plus d'un point d'un espace d'adressage, sans tenir compte de la casse.
 
 Un variateur, un îlot de distributeurs ou un convertisseur sur un bus qui n'est pas une station a ses propres ports de bus (`bus_ports` dans `get_plc_hardware` : appareil, port, type, système de bus, adresse). `set_bus_port` en crée ou en modifie un, `remove_bus_port` le supprime avec ses liaisons. `connect_ports` et `disconnect_port` prennent un port sous la forme `station:port` ou `device:port` ; un port sans système de bus rejoint celui de sa liaison. `plc_hardware` contrôle ces appareils comme des stations : une adresse utilisée deux fois, un appareil non relié, un port d'un autre type de bus. Les fichiers AutomationML ne contiennent que des stations.
@@ -1368,6 +1370,15 @@ macro ; une implantation ou un segment la refuse. `representation` de la répons
 le type placé. `set_macro_representation` renvoie la macro avec un type ajouté à partir
 d'éléments d'une page (`ids`), d'éléments d'une implantation ou des appareils planifiés
 d'un `segment`, sans modifier le projet.
+
+Dans un projet de macros (propriété de projet `project.macro_project` à `true`),
+`define_macro_box` fait des éléments d'une page de dessin (`ids`) une boîte de macro avec
+`name`, `variant` et `representation` (`multi_line` ou `single_line`, par défaut celui de
+la page), et `generate_macros` renvoie les macros du projet sans le modifier : chaque
+boîte une macro de fenêtre, chaque page avec `page.macro_name` une macro de page, les
+boîtes d'un même nom ses variantes et types de représentation (`macros`, `files`,
+`library`). L'ordre et le contenu sont les mêmes pour le même projet. L'outil de ligne
+de commande `generate_macro_files` écrit les fichiers dans `folder`.
 
 Une macro avec des paramètres les prend aussi dans `values`, sous forme de chaînes, de
 nombres ou de booléens, et `preset` nomme l'un de ses jeux de valeurs. Des valeurs

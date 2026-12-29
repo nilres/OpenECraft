@@ -1118,6 +1118,8 @@ Puntos PLC y accionamientos (F10.1): `set_plc_point` establece el grupo de defin
 
 Canales PLC (F10.2): `set_plc_point` también establece la designación del canal de un punto (`channel`, la propiedad `plc.channel_designation`), su tipo de señal (`signal_type`: `DI`, `DO`, `AI`, `AO`, `F-DI`, `F-DO`, o dos de ellos como `DI/DO` para un punto multifunción, `plc.signal_type`), su rango de señal (`signal_range`, `plc.signal_range`) y su tipo de datos (`data_type`, `plc.data_type`). Un punto sin valor propio muestra el del punto que su tarjeta conserva con su designación y, después, el de la plantilla de función del artículo de la tarjeta que rellena: una plantilla tiene los campos opcionales `channel`, `signal_type`, `signal_range` y `data_type`. `get_plc_points` da `signal_type`, `signal_range` y `placed`; un punto de dos funciones tiene el tipo de ambas (`DI/DO`), y su dirección y su dirección PLC siguen siendo las de su símbolo. `set_plc_card_point` conserva un punto en una tarjeta sin símbolo colocado (`card`, `designation` única en la tarjeta, datos de canal, `address`, `symbolic`, `comment`; `remove`): `get_plc_points` lo lista con `placed: false` y las funciones no colocadas lo ofrecen hasta que se coloca un punto de la tarjeta con su designación. Las funciones PLC abiertas del artículo de una tarjeta sin descripción de dispositivo también se ofrecen allí, con su canal y su rango de señal.
 
+Canales de seguridad, puntos de alimentación y adopción del identificador (F10.2): los puntos de seguridad de una tarjeta (tipo de señal `F-DI` o `F-DO`, o la propiedad `plc.fail_safe`) que comparten una designación de canal son un par de canales de seguridad, del que un punto es el activo (`set_plc_point` `active`, la propiedad `plc.active_channel`); `get_plc_points` da `fail_safe` y `active`. `terminal_strips_and_plc` informa de un par sin punto activo o con varios; los puntos de un par comparten su dirección simbólica, que ningún otro punto ni otro par puede usar. Un punto de alimentación (`power_supply`) sin designación de canal propia muestra el canal del punto de E/S más cercano de su tarjeta por encima de él en su página. Un punto PLC suelto que se coloca toma la tarjeta de la caja de dispositivo en la que está, luego la del símbolo PLC en la dirección de búsqueda de la página (`page.search_direction`, `project.search_direction`) y luego la tarjeta colocada en último lugar.
+
 Las áreas de direcciones (`areas` de un módulo en `get_plc_hardware`, como `I0:16`: entradas o salidas, byte inicial, tamaño en bits) se derivan de los bytes iniciales y de la descripción de una tarjeta. `set_plc_card` toma `areas` para guardarlas, lo que también fija los bytes iniciales; un nuevo byte inicial desplaza consigo las áreas guardadas, y un texto vacío vuelve a las derivadas. `plc_hardware` informa de dos tarjetas de un mismo espacio de direcciones cuyas áreas comparten un bit. `terminal_strips_and_plc` informa de una dirección simbólica usada por más de un punto de un espacio de direcciones, sin distinguir mayúsculas y minúsculas.
 
 Un accionamiento, una isla de válvulas o un convertidor en un bus que no es una estación tiene puertos de bus propios (`bus_ports` en `get_plc_hardware`: dispositivo, puerto, tipo, sistema de bus, dirección). `set_bus_port` crea o modifica uno, `remove_bus_port` lo elimina con sus conexiones. `connect_ports` y `disconnect_port` toman un puerto como `station:port` o `device:port`; un puerto sin sistema de bus se une al de su conexión. `plc_hardware` comprueba estos dispositivos como estaciones: una dirección usada dos veces, un dispositivo sin conectar, un puerto de otro tipo de bus. Los archivos AutomationML solo contienen estaciones.
@@ -1369,6 +1371,16 @@ la macro; una distribución de montaje o un segmento la rechaza. `representation
 respuesta nombra el tipo colocado. `set_macro_representation` devuelve la macro con un
 tipo añadido a partir de elementos de una página (`ids`), elementos de una distribución
 de montaje o los equipos planificados de un `segment`, sin cambiar el proyecto.
+
+En un proyecto de macros (propiedad de proyecto `project.macro_project` a `true`),
+`define_macro_box` convierte elementos de una página de dibujo (`ids`) en una caja de
+macro con `name`, `variant` y `representation` (`multi_line` o `single_line`, por
+defecto el de la página), y `generate_macros` devuelve las macros del proyecto sin
+cambiarlo: cada caja una macro de ventana, cada página con `page.macro_name` una macro
+de página, las cajas de un mismo nombre sus variantes y tipos de representación
+(`macros`, `files`, `library`). El orden y el contenido son los mismos para el mismo
+proyecto. La herramienta de línea de comandos `generate_macro_files` escribe los
+archivos en `folder`.
 
 Una macro con parámetros los toma también en `values`, como cadenas, números o booleanos, y
 `preset` nombra uno de sus conjuntos de valores. Los valores que ninguna combinación de la

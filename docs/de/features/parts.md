@@ -263,6 +263,7 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 - Funktionsvorlagen steuern **Reservekontakte** im Kontaktspiegel, „Bezeichnungen
   übernehmen“ (Anschlussnummern aus dem Artikel) und die Projektprüfung (mehr
   Funktionen platziert, als die Artikel bereitstellen, im Projekt fehlende Artikel).
+  Ein Symbol des Projekts zählt als das eingebaute, von dem es eine Kopie ist, ein selbst gezeichneter Kontakt als Kontakt seiner Art.
 - **Gerätewahl auf der Kommandozeile / MCP:** `select_part` macht einen Artikel zum
   Hauptartikel eines Betriebsmittels und ordnet seine Funktionsvorlagen den platzierten
   Funktionen zu: eine Funktion behält die Vorlage ihrer Anschlussbezeichnungen, die

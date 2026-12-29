@@ -270,6 +270,7 @@ una sala.
   contactos, «Aplicar designaciones» (números de los puntos de conexión tomados del
   artículo) y la comprobación del proyecto (más funciones colocadas de las que
   proporcionan los artículos, artículos que faltan en el proyecto).
+  Un símbolo del proyecto cuenta como el integrado del que es copia, un contacto dibujado por uno mismo como un contacto de su tipo.
 - **Selección de dispositivo en la línea de comandos / MCP:** `select_part` hace de un
   artículo el artículo principal de un dispositivo y asigna sus plantillas de función a
   las funciones colocadas: una función conserva la plantilla de sus designaciones de

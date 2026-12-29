@@ -2265,6 +2265,17 @@ pub(crate) fn refuse_link(fs: &dyn FileSystem, dir: &Path, path: &Path) -> Resul
     Err(link_refused(fs, path))
 }
 
+/// [`fsys::leads_out`], also for the link `path` to a file or folder that is not there yet, which a write would make.
+pub(crate) fn ends_outside(fs: &dyn FileSystem, dir: &Path, path: &Path) -> bool {
+    if fs.exists(path) {
+        return fsys::leads_out(fs, dir, path);
+    }
+    let target = fsys::written_path(fs, path);
+    let there = target.ancestors().skip(1).find_map(|folder| fs.canonicalize(folder).ok());
+    let root = fs.canonicalize(dir).ok();
+    !matches!((there, root), (Some(there), Some(root)) if there.starts_with(&root))
+}
+
 /// Why the link `path` out of the project folder is refused ([`refuse_link`]).
 pub(crate) fn link_refused(fs: &dyn FileSystem, path: &Path) -> String {
     // With the separators of the platform.
