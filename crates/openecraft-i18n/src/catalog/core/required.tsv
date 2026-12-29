@@ -19,6 +19,7 @@
 19-inch rack	19-Zoll-Rack	Baie 19 pouces	Rack de 19 pulgadas
 19-inch rack elevation	19-Zoll-Rackbelegung	Plan d'occupation de baie 19 pouces	Ocupación del rack de 19 pulgadas
 2 · Relay with self-holding contact	2 · Relais mit Selbsthaltung	2 · Relais avec auto-maintien	2 · Relé con autorretención
+20 · Pump station from a configuration	20 · Pumpstation aus einer Konfiguration	20 · Station de pompage issue d'une configuration	20 · Estación de bombeo a partir de una configuración
 3 · Star-delta motor starter	3 · Stern-Dreieck-Anlauf	3 · Démarreur étoile-triangle	3 · Arrancador estrella-triángulo
 3-point mounting	Dreipunktbefestigung	fixation 3 points	fijación de 3 puntos
 3/2 directional valve	3/2-Wegeventil	Distributeur 3/2	Válvula distribuidora 3/2
@@ -294,7 +295,6 @@ Another program took over the project as session {}	Ein anderes Programm hat das
 Another section here has this number	Ein anderer Abschnitt hier hat bereits diese Nummer	Une autre section ici porte déjà ce numéro	Otra sección aquí ya tiene este número
 Another system (ERP, PLM) knows an object of the project by a key of its own, and the object was deleted here. The key is kept so that undoing the deletion makes it whole again. Fix: undo the deletion, or remove the foreign key when the other system should forget the object.	Ein anderes System (ERP, PLM) kennt ein Objekt des Projekts unter einem eigenen Schlüssel, und das Objekt wurde hier gelöscht. Der Schlüssel bleibt, damit das Zurücknehmen des Löschens alles wiederherstellt. Behebung: Das Löschen zurücknehmen oder den Fremdschlüssel entfernen, wenn das andere System das Objekt vergessen soll.	Un autre système (ERP, PLM) connaît un objet du projet par sa propre clé, et l'objet a été supprimé ici. La clé est conservée pour que l'annulation de la suppression rétablisse tout. Correction : annuler la suppression, ou retirer la clé étrangère si l'autre système doit oublier l'objet.	Otro sistema (ERP, PLM) conoce un objeto del proyecto por una clave propia, y el objeto se borró aquí. La clave se conserva para que al deshacer el borrado todo quede completo. Corrección: deshacer el borrado, o quitar la clave externa si el otro sistema debe olvidar el objeto.
 Another user has locked a page it would change too	Ein anderer Benutzer hat eine Seite gesperrt, die sich auch ändern würde	Un autre utilisateur a verrouillé une page qui changerait aussi	Otro usuario ha bloqueado una página que también cambiaría
-Another user has locked the page	Ein anderer Benutzer hat die Seite gesperrt	Un autre utilisateur a verrouillé la page	Otro usuario ha bloqueado la página
 Antenna outlet	Antennendose	Prise d'antenne	Toma de antena
 Anticlockwise	Linkslauf	Sens antihoraire	Giro a la izquierda
 Apartment building	Mehrfamilienhaus	Immeuble collectif	Edificio de viviendas
@@ -2240,6 +2240,7 @@ Pages as SVG images (ZIP)	Seiten als SVG-Bilder (ZIP)	Pages en images SVG (ZIP)	
 Pages as pictures (ZIP)	Seiten als Bilder (ZIP)	Pages en images (ZIP)	Páginas como imágenes (ZIP)
 Pages by section	Seiten nach Abschnitt	Pages par section	Páginas por sección
 Pages by structure	Seiten nach Struktur	Pages par structure	Páginas por estructura
+Pages generated from a macro with components: a supply, a feeder for each pump and an enclosure heater. Change the number of pumps, their power or the heater in the configurator, see the plan and generate again; what was changed by hand stays.	Seiten, erzeugt aus einem Makro mit Komponenten: eine Einspeisung, ein Abgang für jede Pumpe und eine Schaltschrankheizung. Ändern Sie die Anzahl der Pumpen, ihre Leistung oder die Heizung im Konfigurator, sehen Sie den Plan an und erzeugen Sie neu; was von Hand geändert wurde, bleibt.	Pages générées à partir d'une macro à composants : une alimentation, un départ pour chaque pompe et un chauffage d'armoire. Modifiez le nombre de pompes, leur puissance ou le chauffage dans le configurateur, consultez le plan et générez de nouveau ; ce qui a été modifié à la main reste.	Páginas generadas a partir de una macro con componentes: una alimentación, una salida para cada bomba y una calefacción de armario. Cambie el número de bombas, su potencia o la calefacción en el configurador, vea el plan y genere de nuevo; lo que se cambió a mano permanece.
 Pages in section	Seiten im Abschnitt	Pages de la section	Páginas de la sección
 Pages of subproject {} cannot be taken out again	Seiten des Teilprojekts {} können nicht erneut ausgelagert werden	Les pages du sous-projet {} ne peuvent pas être extraites à nouveau	Las páginas del subproyecto {} no se pueden extraer de nuevo
 Pages of the configurations	Seiten der Konfigurationen	Pages des configurations	Páginas de las configuraciones

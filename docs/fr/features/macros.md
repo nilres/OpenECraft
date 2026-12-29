@@ -289,6 +289,17 @@ appareils. `delete_config_instance` a besoin de `pages` quand il y a des pages g
 `keep` en fait des pages à vous, `delete` les supprime sauf celles des composants fixés à
 `detached`.
 
+**Dans l'éditeur**, la carte *Configurations* du configurateur (*Données de projet ›
+Configurateur…*) fait de même. Choisissez une macro à composants, de la bibliothèque de macros
+ou du projet, et *Nouvelle configuration*. Ses paramètres sont des champs, et chaque composant a
+un interrupteur qui le fixe à actif ou inactif ; la flèche à côté laisse de nouveau décider sa
+règle. *Afficher le plan* liste les pages que *Générer* insérerait, modifierait et supprimerait,
+et ce qui reste avec la raison : *Remplacer* génère et écrase ce qui y a été modifié à la main,
+*Me l'approprier* le retire de ce qui est généré. Chacune de ces actions est une étape
+d'annulation. Les pages verrouillées par un autre utilisateur d'un projet partagé restent telles
+quelles. Le projet d'exemple *20 · Station de pompage issue d'une configuration*
+(`configured_pump_station`) le montre.
+
 **Macros EPLAN** : un fichier de macro de fenêtre (`.ema`, `.ems`) ouvert dans la
 bibliothèque de symboles, ou lu avec `import_ema`, donne une macro par type de
 représentation. Ses variantes A, B, … sont les valeurs de `variant`. Un objet à espaces
@@ -328,6 +339,7 @@ d'une option de projet restent à côté des paramètres ; elles ne modifient pl
 n'est converti, et les raisons sont nommées, quand une macro manque, quand une page
 générée est validée ou ne nomme pas sa règle, ou quand une règle ou une option signifierait
 autre chose dans une configuration (par exemple une valeur avec des accolades).
+Le bouton *Convertir en configuration* sous les règles le fait avec la bibliothèque de macros de l'éditeur.
 
 ## Édition en tableaux
 

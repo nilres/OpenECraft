@@ -283,6 +283,17 @@ dispositivos. `delete_config_instance` necesita `pages` cuando hay páginas gene
 las convierte en páginas propias, `delete` las elimina salvo las de los componentes fijados en
 `detached`.
 
+**En el editor**, la tarjeta *Configuraciones* del configurador (*Datos de proyecto ›
+Configurador…*) hace lo mismo. Elija una macro con componentes, de la biblioteca de macros o del
+proyecto, y *Nueva configuración*. Sus parámetros son campos, y cada componente tiene un
+interruptor que lo fija como activado o desactivado; la flecha a su lado deja que su regla vuelva
+a decidir. *Mostrar el plan* lista las páginas que *Generar* insertaría, cambiaría y eliminaría,
+y lo que queda con el motivo: *Reemplazar* genera y sobrescribe lo que se cambió allí a mano,
+*Hacerlo mío* lo saca de lo generado. Cada una de estas acciones es un paso de deshacer. Las
+páginas que otro usuario de un proyecto compartido ha bloqueado quedan como están. El proyecto de
+ejemplo *20 · Estación de bombeo a partir de una configuración* (`configured_pump_station`) lo
+muestra.
+
 **Macros de EPLAN**: un archivo de macro de ventana (`.ema`, `.ems`) abierto en la biblioteca
 de símbolos, o leído con `import_ema`, da una macro por tipo de representación. Sus variantes
 A, B, … son los valores de `variant`. Un objeto de marcadores de posición se convierte en un
@@ -322,6 +333,7 @@ la condición de una opción de proyecto quedan junto a los parámetros; ya no c
 páginas. No se convierte nada, y se nombran los motivos, cuando falta una macro, cuando
 una página generada está liberada o no nombra su regla, o cuando una regla o una opción
 significaría otra cosa en una configuración (por ejemplo, un valor con llaves).
+El botón *Convertir en configuración* bajo las reglas lo hace con la biblioteca de macros del editor.
 
 ## Edición en tablas
 

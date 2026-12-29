@@ -291,6 +291,17 @@ solchen Seite, ihrer Elemente und ihrer Betriebsmittel an. `delete_config_instan
 `pages`, wenn es erzeugte Seiten gibt: `keep` macht sie zu eigenen Seiten, `delete` löscht sie
 außer denen von Komponenten mit `detached`.
 
+**Im Editor** leistet dasselbe die Karte *Konfigurationen* des Konfigurators (*Projektdaten ›
+Konfigurator…*). Wählen Sie ein Makro mit Komponenten, aus der Makrobibliothek oder aus dem
+Projekt, und *Neue Konfiguration*. Seine Parameter sind Felder, und jede Komponente hat einen
+Schalter, der sie auf ein oder aus festlegt; der Pfeil daneben lässt wieder ihre Regel
+entscheiden. *Plan anzeigen* listet die Seiten auf, die *Erzeugen* einfügen, ändern und löschen
+würde, und was bleibt, mit dem Grund: *Ersetzen* erzeugt und überschreibt, was dort von Hand
+geändert wurde, *Zu meinem machen* nimmt es aus dem Erzeugten heraus. Jedes davon ist ein
+Rückgängig-Schritt. Seiten, die ein anderer Benutzer eines geteilten Projekts gesperrt hat,
+bleiben, wie sie sind. Das Beispielprojekt *20 · Pumpstation aus einer Konfiguration*
+(`configured_pump_station`) zeigt es.
+
 **EPLAN-Makros**: Eine Fenstermakrodatei (`.ema`, `.ems`), in der Symbolbibliothek geöffnet
 oder mit `import_ema` gelesen, ergibt ein Makro je Darstellungsart. Seine Varianten A, B, …
 sind die Werte von `variant`. Ein Platzhalterobjekt wird zu einem Parameter, der seinen
@@ -331,6 +342,7 @@ Bedingung einer Projektoption liest, bleiben neben den Parametern; die Seiten ä
 mehr. Nichts wird umgewandelt, und die Gründe werden genannt, wenn ein Makro fehlt, eine
 erzeugte Seite freigegeben ist oder ihre Regel nicht nennt oder eine Regel oder Option in einer
 Konfiguration etwas anderes bedeuten würde (zum Beispiel ein Wert mit geschweiften Klammern).
+Die Schaltfläche *In eine Konfiguration umwandeln* unter den Regeln tut es mit der Makrobibliothek des Editors.
 
 ## Bearbeiten in Tabellen
 

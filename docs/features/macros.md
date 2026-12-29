@@ -262,6 +262,16 @@ page, its items and its devices. `delete_config_instance` needs `pages` when the
 generated pages: `keep` makes them pages of your own, `delete` deletes them except those of
 detached components.
 
+**In the editor** the card *Configurations* of the configurator (*Project data › Configurator…*)
+does the same. Choose a macro with components, of the macro library or of the project, and
+*New configuration*. Its parameters are fields, and each component has a switch, which pins it
+on or off; the arrow beside it lets its rule decide again. *Show plan* lists the pages
+*Generate* would insert, change and delete, and what stays with the reason: *Replace*
+generates and writes over what was changed there by hand, *Make it mine* takes it out of what is
+generated. Each of these is one undo step. Pages another user of a shared project has locked
+stay as they are. The example project *20 · Pump station from a configuration*
+(`configured_pump_station`) shows it.
+
 **EPLAN macros**: a window macro file (`.ema`, `.ems`) opened in the symbol library, or read
 with `import_ema`, gives one macro for each representation type. Its variants A, B, … are
 the values of `variant`. A placeholder object becomes a parameter that chooses its value
@@ -298,6 +308,7 @@ Options that the condition of a project option reads stay beside the parameters;
 change the pages. Nothing is converted, and the reasons are named, when a macro is missing, a
 generated page is released or does not name its rule, or a rule or an option would mean
 something else in a configuration (for example a value with braces).
+The button *Convert to a configuration* below the rules does it with the macro library of the editor.
 
 ## Editing in tables
 
