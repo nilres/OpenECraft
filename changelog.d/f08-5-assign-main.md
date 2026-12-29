@@ -1,0 +1,1 @@
+- **Main terminal of an area:** *Main terminal of its area* in the strip window makes a marked terminal the main terminal in place of the one the area has; the area keeps its terminals and its part (command `assign_main_terminal`).

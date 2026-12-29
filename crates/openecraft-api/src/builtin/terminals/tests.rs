@@ -1142,6 +1142,8 @@ fn an_area_has_a_part_of_its_own() {
     assert_eq!(bill(&mut s), none);
     let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), openecraft_core::sample::demo_project());
     let prj = step(&p, &prj, "set_area_part", json!({ "strip": "-X1", "id": ids[0], "part": "GEN.TB-2.5" }), true, &[]);
+    let other = step(&p, &prj, "assign_main_terminal", json!({ "strip": "-X1", "id": ids[1] }), true, &[]);
+    assert_eq!(strips::areas::areas(&other, "-X1")[0].main, Some(ids[1]));
     step(&p, &prj, "set_main_terminals", json!({ "strip": "-X1", "ids": [ids[0]], "main": false }), true, &[]);
 }
 

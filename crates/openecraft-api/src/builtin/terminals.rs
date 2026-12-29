@@ -287,6 +287,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_main_terminals,
     },
     CtxSpec {
+        name: "assign_main_terminal",
+        help: tr_const!("Makes a terminal the main terminal of the area it stands in, in place of the one the area has, which becomes an ordinary one. The area keeps its terminals and its part; the new main terminal goes to its start with its whole block. In a block only the first terminal can be one"),
+        params: &[STRIP, param("id", Kind::Int, tr_const!("Id of the terminal (see get_strip)")).range(1, i64::MAX)],
+        run: assign_main_terminal,
+    },
+    CtxSpec {
         name: "set_area_part",
         help: tr_const!("Gives the area that begins at a terminal a terminal part, which counts once and whose function templates the terminals of the area fill in strip order, never one of the next area; the terminal becomes a main terminal. get_strip lists the areas with the templates still open and the terminals without one"),
         params: &[
@@ -731,6 +737,16 @@ fn set_main_terminals(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         existing(prj, &strip)?;
         let main = a.value("main").and_then(Value::as_bool).unwrap_or(true);
         panel::refitting(prj, &strip, |prj| strips::areas::set_main(prj, &strip, &a.ids("ids"), main))?;
+        get_strip(prj, a)
+    })
+}
+
+fn assign_main_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let strip = strip_tag(prj, a);
+        existing(prj, &strip)?;
+        let id = a.int("id").unwrap_or_default() as u64;
+        panel::refitting(prj, &strip, |prj| strips::areas::assign_main(prj, &strip, id))?;
         get_strip(prj, a)
     })
 }

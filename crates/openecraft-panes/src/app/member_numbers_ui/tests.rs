@@ -218,6 +218,13 @@ fn the_strip_pane_makes_main_terminals_and_gives_an_area_its_part() {
     session.refresh(&plugins, false);
     let (_, texts) = crate::app::testkit::frame(&ctx, vec![], &mut |ui| _ = strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
     assert!(texts.iter().any(|(t, _)| t.contains("GEN.TB-DISC-4")), "the area shows its part");
+    // The marked terminal after it takes its place, with the part.
+    st.numbering.marked = [ids[2]].into();
+    let out = crate::app::testkit::click(&ctx, tr("Main terminal of its area"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
+    assert_eq!(out.steps, [Step::AssignMain { strip: "-X1".into(), id: ids[2] }]);
+    run(&mut session, &out.steps);
+    session.refresh(&plugins, false);
+    assert_eq!((mains(&session), strips::areas::areas(&session.prj, "-X1")[1].part.as_str()), (vec![ids[2]], "GEN.TB-DISC-4"));
     let out = crate::app::testkit::click(&ctx, tr("Use main terminals"), Default::default(), &mut |ui| strips_pane(&mut session, &plugins, &mut st, true, &[], ui));
     run(&mut session, &out.steps);
     assert!(mains(&session).is_empty() && session.prj.strips["-X1"].no_main_terminals);

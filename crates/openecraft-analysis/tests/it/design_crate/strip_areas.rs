@@ -240,3 +240,40 @@ fn a_terminal_in_pieces_takes_the_points_piece_by_piece() {
     let of = |id: u64| prj.pages[t.page].symbols.iter().find(|s| s.id == id).unwrap().pins.clone();
     assert_eq!((of(t.id), of(9_000_001)), (vec!["1".to_string(), "2".into()], vec!["3".to_string(), "4".into()]));
 }
+
+#[test]
+fn another_terminal_takes_the_place_of_the_main_terminal_of_its_area() {
+    let (mut prj, ids) = demo();
+    prj.parts.push(terminal_part("PAIR", &["11 12", "21 22"]));
+    set_part(&mut prj, "-X1", ids[1], "PAIR").unwrap();
+    set_main(&mut prj, "-X1", &[ids[3]], true).unwrap();
+    let nets = openecraft_core::netlist::Netlist::build(&prj, true).pin_net.len();
+    assign_main(&mut prj, "-X1", ids[2]).unwrap();
+    // The same terminals, the same part, the borders where they were.
+    let list = areas(&prj, "-X1");
+    let shown: Vec<_> = list.iter().map(|a| (a.main, a.part.as_str(), keys(&a.terminals))).collect();
+    assert_eq!(shown, [(None, "", vec!["1"]), (Some(ids[2]), "PAIR", vec!["3", "2"]), (Some(ids[3]), "", vec!["PE"])]);
+    assert_eq!(openecraft_core::netlist::Netlist::build(&prj, true).pin_net.len(), nets);
+    // The main terminal itself: nothing to do.
+    let same = prj.clone();
+    assign_main(&mut prj, "-X1", ids[2]).unwrap();
+    assert!(prj == same);
+    // No area has the first terminal; a strip without main terminals has no areas.
+    assert!(assign_main(&mut prj, "-X1", ids[0]).is_err() && assign_main(&mut prj, "-X1", 999_999).is_err());
+    assert!(prj == same);
+    prj.strips.entry("-X1".into()).or_default().no_main_terminals = true;
+    assert!(assign_main(&mut prj, "-X1", ids[1]).is_err());
+}
+
+/// The main terminal does not go from one level of a block to another.
+#[test]
+fn an_upper_level_does_not_become_the_main_terminal() {
+    let (mut prj, ids) = demo();
+    openecraft_core::terminal_join::join(&mut prj, "-X1", &[ids[0], ids[1]], None, false).unwrap();
+    let first = all_terminals(&prj, "-X1")[0].id;
+    set_main(&mut prj, "-X1", &[first], true).unwrap();
+    let before = prj.clone();
+    let upper = if first == ids[0] { ids[1] } else { ids[0] };
+    assert!(assign_main(&mut prj, "-X1", upper).is_err());
+    assert!(prj == before);
+}

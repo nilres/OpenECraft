@@ -90,6 +90,7 @@ pub enum Step {
     /// These terminals made main terminals, or ordinary ones again.
     SetMain { strip: String, ids: Vec<u64>, main: bool },
     /// The part of the area that begins at terminal `id`; empty: none.
+    AssignMain { strip: String, id: u64 },
     AreaPart { strip: String, id: u64, part: String },
     /// The main terminals divide the strip into areas, or not.
     MainTerminals { strip: String, on: bool },
@@ -136,7 +137,7 @@ pub enum Open {
 
 /// The commands of the terminal strip plugin the strip pane runs are there.
 pub fn terminals_on(plugins: &Plugins) -> bool {
-    ["set_strip", "set_jumper_kind", "jumpers_from_drawing", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "set_main_terminals", "set_area_part", "set_terminals_open", "swap_terminal_sides", "terminal_sides_by_location", "number_terminals", "add_strip_accessory", "move_strip_accessory", "remove_strip_accessory", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
+    ["set_strip", "set_jumper_kind", "jumpers_from_drawing", "move_terminal", "move_terminals", "sort_strip", "join_terminals", "split_terminals", "set_main_terminals", "assign_main_terminal", "set_area_part", "set_terminals_open", "swap_terminal_sides", "terminal_sides_by_location", "number_terminals", "add_strip_accessory", "move_strip_accessory", "remove_strip_accessory", "renumber_strip", "renumber_jumpers"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks of the strip pane that run its commands are unavailable.
@@ -379,6 +380,10 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
         Step::SetMain { strip, ids, main } => {
             terminals(plugins)?;
             run_named(session, plugins, "set_main_terminals", json!({ "strip": strip, "ids": ids, "main": main })).map(|_| None)
+        }
+        Step::AssignMain { strip, id } => {
+            terminals(plugins)?;
+            run_named(session, plugins, "assign_main_terminal", json!({ "strip": strip, "id": id })).map(|_| None)
         }
         Step::AreaPart { strip, id, part } => {
             terminals(plugins)?;

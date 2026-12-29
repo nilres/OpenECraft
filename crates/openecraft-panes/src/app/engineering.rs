@@ -1058,6 +1058,16 @@ pub fn strips_pane(session: &mut Session, plugins: &Plugins, st: &mut Engineerin
                         if button.on_hover_text(hint).on_disabled_hover_text(kept_state.unwrap_or(&off)).clicked() {
                             out.steps.push(Step::SetMain { strip: strip.clone(), ids: st.numbering.ids(), main });
                         }
+                        // One ordinary terminal of an area can take the place of its main terminal.
+                        let inside = |id: u64| strips::areas::areas(&session.prj, &strip).iter().any(|a| a.main.is_some_and(|m| m != id) && a.terminals.iter().any(|t| t.id == id));
+                        if let Some(t) = chosen.first().filter(|t| chosen.len() == 1 && inside(t.id)) {
+                            let closed = kept_state.or_else(|| shut.order());
+                            let button = ui.add_enabled(commands && closed.is_none(), egui::Button::new(tr("Main terminal of its area")));
+                            let hint = tr("Takes the place of the main terminal of the area with its part and goes to the start of the area");
+                            if button.on_hover_text(hint).on_disabled_hover_text(closed.unwrap_or(&off)).clicked() {
+                                out.steps.push(Step::AssignMain { strip: strip.clone(), id: t.id });
+                            }
+                        }
                     }
                     let open = !chosen.iter().any(|t| strips::symbol_of(&session.prj, t).opened);
                     let button = ui.add_enabled(commands && kept_state.is_none(), egui::Button::new(if open { tr("Open terminals") } else { tr("Close terminals") }));
