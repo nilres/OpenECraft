@@ -182,7 +182,8 @@ fn read(bytes: &[u8]) -> Result<Export, String> {
         })
         .collect();
     let mut notes = Vec::new();
-    let wanted = wanted(decoded.iter().flatten().map(|d| &d.variant));
+    let mut wanted = wanted(decoded.iter().flatten().map(|d| &d.variant));
+    wanted.extend(own_symbols(&schematic, &libraries));
     let mut found = Vec::new();
     if !wanted.is_empty() && text.contains("<O46") {
         match definitions::read(text, &wanted) {
@@ -285,7 +286,11 @@ fn apply(export: Export) -> Import {
         let used = add_cable_line(&mut project, at, line, &d.structure, &d.variant, &mut owners, &mut clashes, &mut cables);
         naming.extend(used.into_iter().map(|i| (at, i)));
     }
-    // The points that name cores are used, so they are no markers left out.
+    let points = place_points(&mut project, &pages, &naming);
+    let given = points.len();
+    naming.extend(points);
+    openecraft_core::conndef::apply_all(&mut project);
+    // The points that name cores or are on the page are used, so they are no markers left out.
     markers -= naming.len();
     let cores = project.pages.iter().flat_map(|p| &p.wires).filter(|w| !w.cable.is_empty()).count();
     // A placement the export draws no symbol for still names parts of its device, when the
@@ -301,6 +306,9 @@ fn apply(export: Export) -> Import {
     let linked = project.devices.values().filter(|d| !d.parts.is_empty()).count();
     let terminals = project.symbols.iter().filter(|d| d.func == crate::symbols::Func::Terminal).count();
     left_out.extend(summary(&Summary { pages: &not_read, parts: parts_added, linked, terminals, renamed, scaled, guessed, structured, clashes: clashes.len(), wires, warnings: warnings.len(), markers, placeholders, transfers, unresolved }));
+    if given > 0 {
+        left_out.push(tr_fmt!("{} connection definition points were imported; their wires have the colour, cross-section, type and part they name", given));
+    }
     if !cables.is_empty() {
         left_out.push(tr_fmt!("{} cables are defined by the cable definition lines; {} wires are their cores", cables.len(), cores));
     }
@@ -333,6 +341,63 @@ fn complete<'a>(page: &crate::model::Page, q: crate::geom::P, structure: &str, t
         "" => (crate::structure::complete_at(page, q, tag), key),
         own => (format!("{own}{tag}"), ""),
     }
+}
+
+/// Places the connection definition points on the wires of their pages, but those that name a core (`naming`), those without
+/// a value and those on no wire. One on a cable definition line that names no core is left out: it names a core twice. Returns the points placed, by page and index.
+fn place_points(project: &mut Project, pages: &[ExportPage], naming: &BTreeSet<(usize, usize)>) -> Vec<(usize, usize)> {
+    const NEAR: f32 = 0.5;
+    let mut placed = Vec::new();
+    let open = openecraft_core::netlist::Netlist::build(project, false);
+    for (at, page) in pages.iter().enumerate() {
+        for (i, m) in page.variant.connection_markers.iter().enumerate() {
+            if m.kind != "connection definition point" || naming.contains(&(at, i)) || openecraft_core::conndef::wire_at(&project.pages[at], m.position).is_none() {
+                continue;
+            }
+            if page.variant.cable_lines.iter().any(|l| crate::geom::dist_to_segment(m.position, l.a, l.b) <= NEAR) {
+                continue;
+            }
+            // What the point does not name stays as the wire has it, such as its cable and core.
+            let mut point = openecraft_core::conndef::adopt(project, &open, at, m.position);
+            if !take_values(&mut point, &m.properties) {
+                continue;
+            }
+            point.id = project.new_id();
+            keep_object_id(project, &m.object, point.id);
+            project.pages[at].conn_defs.push(point);
+            placed.push((at, i));
+        }
+    }
+    placed
+}
+
+/// Gives a connection definition point the values of its properties: 31004 the colour, or the number of a core, which is
+/// none of a wire; 31002 the cross-section and 31059 its unit, of which 0 (mm²) is known; 31048 the type, 31000 the length
+/// in metres, 31011 the designation, 31009 the description and 20100 the part. False: it has no value.
+fn take_values(point: &mut crate::model::ConnDef, properties: &BTreeMap<String, String>) -> bool {
+    let text = |name: &str| Some(openecraft_parts::language_text(properties.get(name)?).trim().to_string()).filter(|t| !t.is_empty());
+    let number = |name: &str| text(name)?.replace(',', ".").parse::<f32>().ok().filter(|n| n.is_finite() && *n > 0.);
+    let millimetres = text("P31059").is_none_or(|unit| unit == "0") && number("P31002").is_some();
+    let cross_section = text("P31002").map(|c| if millimetres { format!("{c} mm²") } else { c });
+    let mut any = false;
+    for (field, value) in [
+        (&mut point.color, text("P31004").filter(|c| c.chars().any(char::is_alphabetic))),
+        (&mut point.cross_section, cross_section),
+        (&mut point.wire_type, text("P31048")),
+        (&mut point.number, text("P31011")),
+        (&mut point.description, text("P31009")),
+        (&mut point.part, text("P20100_1")),
+    ] {
+        if let Some(value) = value {
+            *field = value;
+            any = true;
+        }
+    }
+    if let Some(length) = number("P31000") {
+        point.length = length;
+        any = true;
+    }
+    any
 }
 
 /// Keeps the object ID a record has in EPLAN as the foreign key of what it became.
@@ -834,6 +899,21 @@ fn wanted<'a>(variants: impl Iterator<Item = &'a ema::Variant>) -> Vec<definitio
         })
         .collect();
     all.into_iter().collect()
+}
+
+/// The symbols of the function placements that the reader also draws without a definition, with a ring at the connection
+/// point: the file can have the symbol itself. Those of `SPECIAL` stay with the reader, which knows what they mean.
+fn own_symbols(pages: &[Element], libraries: &BTreeMap<&str, &str>) -> BTreeSet<definitions::Wanted> {
+    let mut out = BTreeSet::new();
+    let mut open: Vec<&Element> = pages.iter().collect();
+    while let Some(el) = open.pop() {
+        open.extend(&el.children);
+        let number = el.attribute("A1262").filter(|n| el.name == "O17" && !n.starts_with('-'));
+        if let (Some(library), Some(number)) = (el.attribute("A1261").and_then(|l| libraries.get(l)).filter(|l| **l != "SPECIAL"), number) {
+            out.insert((library.to_string(), number.to_string(), Some(el.attribute("A1263").and_then(|v| v.parse().ok()).unwrap_or(0))));
+        }
+    }
+    out
 }
 
 /// The page description: the language texts of `P11011`.

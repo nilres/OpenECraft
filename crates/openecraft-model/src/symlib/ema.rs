@@ -770,7 +770,8 @@ impl Reader<'_> {
                     ("O59", Some("SPECIAL"), Some("311")) => self.marker(el, f, "connection definition point"),
                     ("O59", Some("SPECIAL"), Some("308")) => {
                         self.marker(el, f, "connection definition point");
-                        if el.attribute("R9").is_none() && el.child("S31x5").is_none() {
+                        // On a page of a project the point is one of the page and drawn as such.
+                        if !self.per_function && el.attribute("R9").is_none() && el.child("S31x5").is_none() {
                             self.unresolved(el, f, "visible connection-definition glyph unavailable");
                         }
                     }
