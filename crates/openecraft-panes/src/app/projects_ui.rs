@@ -72,6 +72,8 @@ pub struct ProjectsUi {
     pub new_option: String,
     /// The group typed for an option, until the field is left: its name and the group.
     pub option_group: Option<(String, String)>,
+    /// The switched-off option the pane asks about: what becomes of its content.
+    pub option_leaving: Option<String>,
     pub comment: String,
     pub pdf: bool,
     pub compact: bool,
@@ -150,6 +152,8 @@ pub enum Step {
     Unassign(Vec<u64>),
     /// Removes the option of the name; its content stays in the project.
     Remove(String),
+    /// Removes a switched-off option and deletes its content.
+    RemoveContent(String),
     /// Switches the options with a condition by the configurator options.
     ApplyConditions,
     /// Repairs the repairable findings of the verification.
@@ -176,7 +180,7 @@ pub enum Done {
 /// plugin switched off they give [`plugin_off`] and change nothing (the pane disables them). The batch and taking out
 /// and inserting a subproject have no command of their own and are steps of the pane. A step refused changes nothing.
 pub fn projects_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<Done, String> {
-    let command_step = matches!(step, Step::Discard(_) | Step::Define(_) | Step::Group(..) | Step::SetActive(..) | Step::Assign(..) | Step::Unassign(_) | Step::Remove(_) | Step::ApplyConditions | Step::Repair);
+    let command_step = matches!(step, Step::Discard(_) | Step::Define(_) | Step::Group(..) | Step::SetActive(..) | Step::Assign(..) | Step::Unassign(_) | Step::Remove(_) | Step::RemoveContent(_) | Step::ApplyConditions | Step::Repair);
     if command_step && !commands_on(plugins) {
         return Err(plugin_off().to_string());
     }
@@ -189,6 +193,7 @@ pub fn projects_step(session: &mut Session, plugins: &Plugins, step: Step) -> Re
         Step::Assign(name, ids) => run("assign_model_option", json!({ "name": name, "ids": ids })).map(|a| a["note"].as_str().map_or(Done::Nothing, |note| Done::Note(note.into()))),
         Step::Unassign(ids) => run("unassign_model_option", json!({ "ids": ids })).map(|_| Done::Nothing),
         Step::Remove(name) => run("remove_model_option", json!({ "name": name })).map(|_| Done::Nothing),
+        Step::RemoveContent(name) => run("remove_model_option", json!({ "name": name, "content": true })).map(|_| Done::Nothing),
         Step::ApplyConditions => run("apply_model_options", json!({})).map(|a| Done::Switched(a["switched"].as_array().map_or(0, Vec::len))),
         Step::Batch(b) => {
             let mut n = 0;
@@ -638,7 +643,12 @@ fn options_tab(session: &Session, plugins: &Plugins, st: &mut ProjectsUi, select
                             step = Some(Step::Assign(o.name.clone(), vec![page_id]));
                         }
                         if ui.add_enabled_ui(on, |ui| icons::button(ui, Icon::Delete, tr("Removes the option; its content stays in the project"))).inner.refused(off).clicked() {
-                            step = Some(Step::Remove(o.name.clone()));
+                            // A switched-off option may take its content with it: the pane asks.
+                            if o.active || o.members.is_empty() {
+                                step = Some(Step::Remove(o.name.clone()));
+                            } else {
+                                st.option_leaving = Some(o.name.clone());
+                            }
                         }
                     });
                     typed.push(fields);
@@ -647,6 +657,22 @@ fn options_tab(session: &Session, plugins: &Plugins, st: &mut ProjectsUi, select
                 }
             });
         });
+        let leaving = st.option_leaving.take().and_then(|name| prj.model_options.get(&name)).filter(|o| !o.active);
+        if let Some(o) = leaving {
+            openecraft_ui::ui_kit::hairline(ui);
+            ui.label(tr_fmt!("Remove the switched-off option {}? It has {} objects, {} of them pages.", o.name, o.members.len(), options::page_count(prj, o)));
+            ui.horizontal_wrapped(|ui| {
+                let delete = ui.add_enabled(on, egui::Button::new(tr("Delete its content too"))).on_hover_text(tr("Deletes the pages and objects of the option from the project")).on_disabled_hover_text(off);
+                let keep = ui.add_enabled(on, egui::Button::new(tr("Keep its content"))).on_hover_text(tr("Puts the pages and objects of the option back into the project")).on_disabled_hover_text(off);
+                if delete.clicked() {
+                    step = Some(Step::RemoveContent(o.name.clone()));
+                } else if keep.clicked() {
+                    step = Some(Step::Remove(o.name.clone()));
+                } else if !ui.button(tr("Cancel")).clicked() {
+                    st.option_leaving = Some(o.name.clone());
+                }
+            });
+        }
         openecraft_ui::ui_kit::hairline(ui);
         ui.horizontal_wrapped(|ui| {
             ui.add(egui::TextEdit::singleline(&mut st.new_option).hint_text(tr("New option")).desired_width(160.0));

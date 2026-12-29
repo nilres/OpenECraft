@@ -239,8 +239,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "remove_model_option",
-        help: tr_const!("Removes a project option; its content stays in the project"),
-        params: &[param("name", Kind::Str, tr_const!("Option name"))],
+        help: tr_const!("Removes a project option; its content stays in the project, or is deleted with a switched-off option (content)"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Option name")),
+            optional("content", Kind::Bool, tr_const!("true: delete the pages and objects of the option too; it has to be switched off")),
+        ],
         run: remove_model_option,
     },
     CtxSpec {
@@ -831,6 +834,10 @@ fn define_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn remove_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
+        if a.flag("content") {
+            let n = options::remove_with_content(prj, a.req("name"))?;
+            return Ok(json!({ "deleted": n, "options": options_json(prj) }));
+        }
         options::remove(prj, a.req("name"))?;
         Ok(options_json(prj))
     })

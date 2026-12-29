@@ -729,3 +729,21 @@ fn one_option_of_a_group_is_active() {
     prj = step(&p, &prj, "set_model_option", json!({ "name": "690 V", "active": false }), true, &[]);
     assert!(active(&prj).is_empty());
 }
+
+#[test]
+fn a_switched_off_option_is_removed_with_its_content_in_one_step() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, prj) = setup();
+    let with = |prj: &Project, name: &str, args: serde_json::Value| step(&p, prj, name, args, true, &[]);
+    let text = prj.pages.iter().flat_map(|pg| &pg.symbols).next().unwrap().id;
+    let mut on = with(&prj, "define_model_option", json!({ "name": "PLC" }));
+    on = with(&on, "assign_model_option", json!({ "name": "PLC", "pages": "4", "ids": [text] }));
+    refused(&p, &on, "remove_model_option", json!({ "name": "PLC", "content": true }));
+    let off = with(&on, "set_model_option", json!({ "name": "PLC", "active": false }));
+    let gone = with(&off, "remove_model_option", json!({ "name": "PLC", "content": true }));
+    assert!(gone.model_options.is_empty() && gone.switched_off().next().is_none());
+    assert_eq!(gone.pages.len(), prj.pages.len() - 1);
+    // Without it the content comes back.
+    let kept = with(&off, "remove_model_option", json!({ "name": "PLC" }));
+    assert_eq!(kept.pages.len(), prj.pages.len());
+}

@@ -1172,7 +1172,6 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Удаляет параметр или формулу шаблона
 Removes a planned device from a segment	Удаляет запланированное устройство из сегмента
 Removes a project function definition; its symbols go back to their built-in one	Удаляет определение функции проекта; его символы снова получают встроенное определение
-Removes a project option; its content stays in the project	Удаляет опцию проекта; её содержимое остаётся в проекте
 Removes a reference drawing from its page or level	Удаляет опорный чертёж с его страницы или уровня
 Removes a report block; the pages it generated stay	Удаляет блок отчёта; созданные им листы остаются
 Removes a routing path or reservation	Удаляет путь прокладки или резервирование

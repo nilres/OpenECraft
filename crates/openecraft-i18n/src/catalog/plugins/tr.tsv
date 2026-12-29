@@ -1202,7 +1202,6 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Şablonun bir parametresini veya formülünü kaldırır
 Removes a planned device from a segment	Bir segmentten planlanmış bir cihazı kaldırır
 Removes a project function definition; its symbols go back to their built-in one	Bir proje fonksiyon tanımını kaldırır; sembolleri yeniden yerleşik tanımlarına döner
-Removes a project option; its content stays in the project	Bir proje seçeneğini kaldırır; içeriği projede kalır
 Removes a reference drawing from its page or level	Bir referans çizimini sayfasından veya seviyesinden kaldırır
 Removes a report block; the pages it generated stay	Bir rapor bloğunu kaldırır; oluşturduğu sayfalar kalır
 Removes a routing path or reservation	Bir yönlendirme yolunu veya ayrılmış alanı kaldırır

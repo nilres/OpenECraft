@@ -1897,7 +1897,6 @@ Removes a part reference of a device by its id, with the accessories that accomp
 Removes a planned device from a segment	Poistaa suunnitellun laitteen segmentistä
 Removes a point of a polyline, polygon or spline; two points of an open one and three of a closed one stay	Poistaa murtoviivan, monikulmion tai splinin pisteen; avoimeen jää vähintään kaksi ja suljettuun kolme pistettä
 Removes a project function definition; its symbols go back to their built-in one	Poistaa projektin toimintomäärittelyn; sen symbolit palaavat sisäiseen määrittelyynsä
-Removes a project option; its content stays in the project	Poistaa projektivaihtoehdon; sen sisältö jää projektiin
 Removes a property text placed beside a symbol (every copy of the key)	Poistaa symbolin viereen sijoitetun ominaisuustekstin (jokaisen avaimen kopion)
 Removes a rack of a PLC station; its cards stay on the station without rack	Poistaa PLC-aseman telineen; sen kortit jäävät asemaan ilman telinettä
 Removes a reference drawing from its page or level	Poistaa viitepiirustuksen sen sivulta tai kerroksesta

@@ -1190,3 +1190,51 @@ fn a_condition_that_holds_switches_the_others_of_its_group_off() {
     prj.configuration.options[0].value = "400".into();
     assert!(by_conditions(&prj).unwrap().is_empty());
 }
+
+#[test]
+fn an_option_is_removed_with_its_content_only_while_it_is_off() {
+    let (mut prj, id) = with_area();
+    assert!(remove_with_content(&mut prj, "Off").unwrap_err().contains("Off"));
+    set_active(&mut prj, "Off", false).unwrap();
+    let off = prj.clone();
+    assert_eq!(remove_with_content(&mut prj, "Off").unwrap(), 4);
+    let pg = page_of(&prj, id);
+    assert!(pg.switched_off_items().is_empty() && prj.model_options.is_empty());
+    assert_eq!((pg.structure_boxes.len(), pg.regions.len(), pg.texts.len(), pg.graphics().ref_drawings().len()), (1, 1, 1, 1));
+    // The first macro still has its region on the page, so its box stays with what is left of it.
+    assert_eq!(pg.macro_boxes.iter().map(|b| (b.id, b.items.contains(&104))).collect::<Vec<_>>(), [(108, false), (109, false)]);
+    // A released page keeps it all.
+    let mut released = off;
+    released.pages.iter_mut().find(|pg| pg.id == id).unwrap().locked = true;
+    let before = released.clone();
+    assert!(remove_with_content(&mut released, "Off").is_err());
+    assert!(released == before);
+    assert!(remove_with_content(&mut released, "None").is_err());
+}
+
+#[test]
+fn a_page_deleted_with_its_option_takes_what_other_options_hold_on_it() {
+    let (mut prj, id) = with_area();
+    define(&mut prj, "Page", "", "").unwrap();
+    assign(&mut prj, "Page", &[id]).unwrap();
+    for name in ["Off", "Page"] {
+        set_active(&mut prj, name, false).unwrap();
+    }
+    let others: Vec<u64> = prj.pages.iter().map(|pg| pg.id).collect();
+    assert_eq!(remove_with_content(&mut prj, "Page").unwrap(), 1);
+    assert_eq!(prj.pages.iter().map(|pg| pg.id).collect::<Vec<_>>(), others);
+    assert_eq!(prj.whole_pages().count(), others.len());
+    assert!(prj.model_options.get("Off").unwrap().members.is_empty());
+    set_active(&mut prj, "Off", true).unwrap();
+    assert_eq!((prj.pages.len(), prj.lost_content().count()), (others.len(), 0));
+    // Lost content of the option goes too, that of others stays.
+    let (mut prj, id) = with_area();
+    set_active(&mut prj, "Off", false).unwrap();
+    let page = prj.pages.iter().position(|pg| pg.id == id).unwrap();
+    let lost: Vec<Parked> = prj.pages[page].switched_off_items().iter().map(|s| Parked { page: id, index: s.index, item: s.item.clone(), order: Vec::new() }).collect();
+    prj.pages.remove(page);
+    prj.model_options.hold(lost);
+    prj.model_options.hold(vec![Parked { page: id, index: 0, item: Item::Text(TextItem { id: 900, ..Default::default() }), order: Vec::new() }]);
+    remove_with_content(&mut prj, "Off").unwrap();
+    assert_eq!(prj.lost_content().map(|(item, _)| item.id()).collect::<Vec<_>>(), [900]);
+}

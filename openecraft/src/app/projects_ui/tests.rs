@@ -417,3 +417,61 @@ fn a_group_makes_its_options_a_choice_in_one_step_each() {
     one_step(&mut session, "set_model_option", |s| step(s, Step::SetActive("400 V".into(), true))).unwrap();
     assert_eq!(active(&session), [("Voltage".to_string(), false), ("Voltage".to_string(), true)]);
 }
+
+#[test]
+fn the_pane_asks_what_becomes_of_the_content_of_a_switched_off_option() {
+    fn at(shape: &egui::Shape, text: &str) -> Option<egui::Pos2> {
+        match shape {
+            egui::Shape::Text(t) if t.galley.text() == text => Some(t.pos + t.galley.rect.center().to_vec2()),
+            egui::Shape::Vec(v) => v.iter().find_map(|s| at(s, text)),
+            _ => None,
+        }
+    }
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(with_options_and_subproject(), None);
+    app.projects_ui.tab = Tab::Options;
+    let frame = |app: &mut App, events: Vec<egui::Event>, text: &str| {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1600., 1200.))), events, ..Default::default() };
+        let full = ctx.run_ui(input, |ui| pane(app, ui));
+        let found = full.shapes.iter().find_map(|c| at(&c.shape, text));
+        full.drop_without_applying_deltas();
+        found
+    };
+    let click = |app: &mut App, text: &str| {
+        for _ in 0..3 {
+            frame(app, Vec::new(), text);
+        }
+        let Some(pos) = frame(app, Vec::new(), text) else { return false };
+        let button = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+        frame(app, vec![egui::Event::PointerMoved(pos), button(true)], text);
+        frame(app, vec![button(false)], text);
+        frame(app, Vec::new(), text);
+        true
+    };
+    // It never asks about an option that is on.
+    app.projects_ui.option_leaving = Some("PLC".into());
+    assert!(!click(&mut app, "Delete its content too"));
+    assert!(app.projects_ui.option_leaving.is_none());
+    step(&mut app.session, Step::SetActive("PLC".into(), false)).unwrap();
+    let off = project(&app.session);
+    app.projects_ui.option_leaving = Some("PLC".into());
+    assert!(click(&mut app, "Cancel"));
+    assert!(app.projects_ui.option_leaving.is_none() && project(&app.session) == off);
+    app.projects_ui.option_leaving = Some("PLC".into());
+    assert!(click(&mut app, "Delete its content too"));
+    assert!(app.session.prj.model_options.options.is_empty() && app.session.prj.switched_off().next().is_none());
+    assert_eq!(app.session.prj.pages.len(), off.pages.len());
+}
+
+#[test]
+fn removing_an_option_with_its_content_is_one_step() {
+    let mut session = session();
+    let page = page_ids(&session)[1];
+    step(&mut session, Step::Define("PLC".into())).unwrap();
+    step(&mut session, Step::Assign("PLC".into(), vec![page])).unwrap();
+    refused(&mut session, |s| step(s, Step::RemoveContent("PLC".into())));
+    step(&mut session, Step::SetActive("PLC".into(), false)).unwrap();
+    one_step(&mut session, "remove_model_option", |s| step(s, Step::RemoveContent("PLC".into()))).unwrap();
+    assert!(session.prj.whole_pages().all(|p| p.id != page));
+}

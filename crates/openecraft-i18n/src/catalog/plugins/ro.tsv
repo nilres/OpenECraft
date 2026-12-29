@@ -1172,7 +1172,6 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Elimină un parametru sau o formulă a șablonului
 Removes a planned device from a segment	Elimină un dispozitiv planificat dintr-un segment
 Removes a project function definition; its symbols go back to their built-in one	Elimină o definiție de funcție a proiectului; simbolurile sale revin la cea integrată
-Removes a project option; its content stays in the project	Elimină o opțiune de proiect; conținutul său rămâne în proiect
 Removes a reference drawing from its page or level	Elimină un desen de referință de pe pagina sau nivelul său
 Removes a report block; the pages it generated stay	Elimină un bloc de raport; paginile generate de acesta rămân
 Removes a routing path or reservation	Elimină o cale de pozare sau o rezervare

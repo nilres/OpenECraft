@@ -1173,7 +1173,6 @@ Removes a node (with its segments and places), segment, place, outline, bonding 
 Removes a parameter or formula of the template	Remove um parâmetro ou uma fórmula do modelo
 Removes a planned device from a segment	Remove um dispositivo planejado de um segmento
 Removes a project function definition; its symbols go back to their built-in one	Remove uma definição de função de projeto; seus símbolos voltam à definição integrada
-Removes a project option; its content stays in the project	Remove uma opção de projeto; seu conteúdo permanece no projeto
 Removes a reference drawing from its page or level	Remove um desenho de referência da sua página ou do seu nível
 Removes a report block; the pages it generated stay	Remove um bloco de relatório; as páginas geradas por ele permanecem
 Removes a routing path or reservation	Remove um caminho de roteamento ou uma reserva
