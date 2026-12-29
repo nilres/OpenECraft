@@ -241,7 +241,7 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`WireNumbering::plc_format`]), which they would drop too.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
 /// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), which the
-/// builds before cannot read, and exceptions, names of its programs, the strategy a next tool and holding tabs, a cutout a shape
+/// builds before cannot read, and exceptions, names of its programs, the strategy a next tool, holding tabs and their rework, a cutout a shape
 /// ([`panel::CutoutForm`]), which they would drop on a save.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release

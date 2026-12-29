@@ -425,6 +425,14 @@ Where only one or two tabs would hold a piece, each of their edges gets one more
 the tabs (`tabs`), which are removed by hand, and name a cutout that has no room for one. Nibbled
 cutouts get none.
 
+*Rework program* makes a second program for each one that leaves tabs (`machining_strategy
+rework=true`, `cnc_program rework=true`). It mills only where the tabs were, so that no rest of them has
+to be filed off. **It cuts the tabs, so a piece that is still in the
+sheet comes loose: break it out or hold it first.** The program stops for that before it starts, and the
+pane says it. Its
+name ends with `_rework`, or as you set it. A template needs a section `[rework]` with the stop, and the
+plan says when it has none. Punching machines and CSV lists have no rework.
+
 A machine whose control wants something else gets a program format of its own: *Own template* as its
 format (`set_cnc_machine dialect=template template="…"`), which starts with the ISO format as an
 example. The template is a text: settings (`extension`, `decimals`, `trailing_zeros`, `whole_point`,

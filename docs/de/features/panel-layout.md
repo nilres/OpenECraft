@@ -487,6 +487,14 @@ Das Werkzeug wird über jedem Steg abgehoben, er ist also so dick wie das Blech.
 Kreises zählt als Kante. Hielten nur ein oder zwei Stege ein Teil, erhält jede ihrer Kanten einen mehr, damit es nicht kippt. Der Plan und das Fenster zählen die Stege (`tabs`), die von Hand entfernt
 werden, und nennen einen Ausschnitt, der keinen Platz für einen hat. Genibbelte Ausschnitte erhalten keine.
 
+*Nacharbeitsprogramm* macht zu jedem Programm, das Haltestege lässt, ein zweites (`machining_strategy
+rework=true`, `cnc_program rework=true`). Es fräst nur dort, wo die Stege waren, sodass kein Rest von
+ihnen abzufeilen ist. **Es schneidet die Stege, sodass ein Teil, das noch im Blech ist, sich löst:
+Brechen Sie es vorher heraus oder halten Sie es.** Das Programm hält dafür an, bevor es beginnt, und das
+Fenster sagt es. Sein Name endet auf `_rework` oder wie Sie es festlegen. Eine Vorlage braucht einen Abschnitt
+`[rework]` mit dem Halt, und der Plan sagt, wenn sie keinen hat. Stanzmaschinen und CSV-Listen haben keine
+Nacharbeit.
+
 Eine Maschine, deren Steuerung etwas anderes verlangt, erhält ein eigenes Programmformat: *Eigene
 Vorlage* als Format (`set_cnc_machine dialect=template template="…"`), das mit dem ISO-Format als
 Beispiel beginnt. Die Vorlage ist ein Text: Einstellungen (`extension`, `decimals`, `trailing_zeros`,

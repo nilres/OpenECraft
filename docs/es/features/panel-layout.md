@@ -476,6 +476,13 @@ La herramienta se levanta sobre cada puente, que tiene por tanto el grosor de la
 círculo cuenta como un borde. Si solo uno o dos puentes sujetaran una pieza, cada uno de sus bordes recibe uno más, para que no se incline. El plan y el panel cuentan los puentes (`tabs`), que se quitan a mano, y
 nombran un recorte que no tiene sitio para uno. Los recortes punzonados no reciben ninguno.
 
+*Programa de repaso* hace un segundo programa para cada uno que deja puentes (`machining_strategy
+rework=true`, `cnc_program rework=true`). Fresa solo donde estaban los puentes, de modo que no queda
+ningún resto que limar. **Corta los puentes, así que una pieza que aún está en la chapa se suelta:
+sáquela o sujétela antes.** El programa se detiene para ello antes de empezar, y el panel lo dice. Su nombre termina en `_rework`, o como usted lo fije. Una plantilla necesita una sección
+`[rework]` con la parada, y el plan dice cuándo no la tiene. Las punzonadoras y las listas CSV no tienen
+repaso.
+
 Una máquina cuyo control pide otra cosa recibe su propio formato de programa: *Plantilla propia* como
 formato (`set_cnc_machine dialect=template template="…"`), que empieza con el formato ISO como ejemplo.
 La plantilla es un texto: ajustes (`extension`, `decimals`, `trailing_zeros`, `whole_point`,

@@ -192,6 +192,13 @@ fn the_pane_counts_the_holding_tabs() {
     assert_eq!(tabs(&session), 0);
     one_step(&mut session, "machining_strategy", |s| run_named(s, &plugins, "machining_strategy", json!({ "tab_width": 2 })).unwrap());
     assert_eq!(tabs(&session), 4);
+    let rework = |s: &Session| sheet_rows(&s.prj, 0).into_iter().filter_map(|r| r.rework).collect::<Vec<_>>();
+    assert!(rework(&session).is_empty());
+    let (ctx, mut st) = (egui::Context::default(), MachiningUi::default());
+    one_step(&mut session, "machining_strategy", |s| click(&ctx, "Rework program", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    let [(name, content)] = &rework(&session)[..] else { panic!("one program") };
+    let made = handoff::programs(&session.prj, 0).unwrap().into_iter().find(|p| p.name == *name).unwrap();
+    assert_eq!((name.as_str(), content), ("CAB1_plate_rework.nc", &made.content));
 }
 
 #[test]

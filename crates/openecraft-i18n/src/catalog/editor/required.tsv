@@ -4424,6 +4424,7 @@ Revision {} withdrawn	Revision {} zurückgezogen	Révision {} retirée	Revisión
 Revisions	Revisionen	Révisions	Revisiones
 Revisions merged into {}	Revisionen zu {} zusammengeführt	Révisions fusionnées en {}	Revisiones fusionadas en {}
 Revisions, approval and release	Revisionen, Genehmigung und Freigabe	Révisions, approbation et diffusion	Revisiones, aprobación y liberación
+Rework program	Nacharbeitsprogramm	Programme de reprise	Programa de repaso
 Ribbon	Menüband	Ruban	Cinta de opciones
 Ribbon (JSON)	Menüband (JSON)	Ruban (JSON)	Cinta de opciones (JSON)
 Ribbon imported	Menüband importiert	Ruban importé	Cinta de opciones importada
@@ -4555,6 +4556,7 @@ Save scheme	Schema speichern	Enregistrer le schéma	Guardar esquema
 Save selection as macro…	Auswahl als Makro speichern…	Enregistrer la sélection comme macro…	Guardar selección como macro…
 Save shared projects to the project server automatically	Gemeinsame Projekte automatisch auf dem Projektserver speichern	Enregistrer automatiquement les projets partagés sur le serveur de projets	Guardar automáticamente los proyectos compartidos en el servidor de proyectos
 Save the box content as the macro in the library	Inhalt des Kastens als Makro in der Bibliothek speichern	Enregistrer le contenu de la boîte comme macro dans la bibliothèque	Guardar el contenido de la caja como macro en la biblioteca
+Save the program that mills the holding tabs away once the pieces are broken out	Das Programm speichern, das die Haltestege wegfräst, wenn die Teile herausgebrochen sind	Enregistrer le programme qui fraise les attaches une fois les pièces détachées	Guardar el programa que fresa los puentes una vez sacadas las piezas
 Save this program	Dieses Programm speichern	Enregistrer ce programme	Guardar este programa
 Save this search	Diese Suche speichern	Enregistrer cette recherche	Guardar esta búsqueda
 Save to project server	Auf dem Projektserver speichern	Enregistrer sur le serveur de projets	Guardar en el servidor de proyectos

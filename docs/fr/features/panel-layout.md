@@ -478,6 +478,13 @@ L'outil est relevé au-dessus de chaque attache, qui a donc l'épaisseur de la t
 compte comme un bord. Si une ou deux attaches seulement retenaient une chute, chacun de leurs bords en reçoit une de plus, pour qu'elle ne bascule pas. Le plan et le volet comptent les attaches (`tabs`), qui s'enlèvent à la main, et
 nomment une découpe qui n'a pas de place pour une attache. Les découpes grignotées n'en reçoivent pas.
 
+*Programme de reprise* fait un second programme pour chacun qui laisse des attaches (`machining_strategy
+rework=true`, `cnc_program rework=true`). Il ne fraise que là où étaient les attaches, de sorte qu'aucun
+reste n'est à limer. **Il coupe les attaches, donc une pièce encore dans la tôle se libère :
+détachez-la ou tenez-la d'abord.** Le programme s'arrête pour cela avant de commencer, et le volet le dit. Son nom se termine par `_rework`, ou comme vous le fixez. Un modèle a besoin d'une section
+`[rework]` avec l'arrêt, et le plan dit quand il n'en a pas. Les poinçonneuses et les listes CSV n'ont pas
+de reprise.
+
 Une machine dont la commande demande autre chose reçoit son propre format de programme : *Modèle
 propre* comme format (`set_cnc_machine dialect=template template="…"`), qui commence par le format ISO
 en exemple. Le modèle est un texte : des réglages (`extension`, `decimals`, `trailing_zeros`,
