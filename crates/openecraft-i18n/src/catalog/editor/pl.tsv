@@ -864,7 +864,6 @@ Digits	Cyfry
 Dimension	Wymiar
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Trójnik kierunkowy: tam, gdzie spotykają się trzy przewody, wskazuje urządzenie, od którego wychodzą dwa przewody połączenia, i kolejność ich celów
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Skrzyżowanie kierunkowe: łączy dwa krzyżujące się tam przewody; każdy koniec jego linii jest łączony najpierw na wprost, a potem poprzecznie
-Direction in a chain	Kierunek w łańcuchu
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Kierunek północy siatki, przeciwnie do ruchu wskazówek zegara patrząc z góry od tyłu instalacji (-z)
 Direction of view	Kierunek patrzenia
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Kierunek, w którym zwrócone są moduły, przeciwnie do ruchu wskazówek zegara patrząc z góry (0: do przodu)
@@ -954,6 +953,7 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	Rysuj p
 Drawing (DXF, DWG)	Rysunek (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Obszar rysunku {} x {} mm, szerokość kolumny {} mm
 Drawing as new page	Rysunek jako nowa strona
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Rysunek lub obraz (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Rysunki i obrazy (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Rysowany jako punkt połączenia; prowadzenie pozostaje
 Drawn form	Formularz rysowany
@@ -1191,7 +1191,6 @@ Freeze route	Zamroź trasę
 From / to	Od / do
 From a region that contains it	Z obszaru, który go zawiera
 From a template file…	Z pliku szablonu…
-From drawing or image…	Z rysunku lub obrazu…
 From row to row; 0: free of shade in winter	Od rzędu do rzędu; 0: bez zacienienia zimą
 From the 3D routing	Z trasowania 3D
 From the arrow	Według strzałki
@@ -1407,7 +1406,6 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	W projekcie
 In the structure of the current page	W strukturze bieżącej strony
 Include manually set numbers	Uwzględnij numery ustawione ręcznie
-Incoming point	Punkt wchodzący
 Increment	Przyrost
 Index	Indeks
 Indices	Indeksy
@@ -2091,7 +2089,6 @@ Otherwise from the plant layout, or next to the other line-ups	W przeciwnym razi
 Out since {} (pages locked)	Wydzielony od {} (strony zablokowane)
 Outer diameter (e.g. 8 mm) or DN	Średnica zewnętrzna (np. 8 mm) lub DN
 Outer walls	Ściany zewnętrzne
-Outgoing point	Punkt wychodzący
 Outlets	Gniazda
 Outlets, switches, heating	Gniazda, łączniki, ogrzewanie
 Outlines	Obrysy
@@ -3190,6 +3187,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makro nadpisało wartości zmienione ręcznie: {}
 The macro {} does not hold a whole page	Makro {} nie zawiera całej strony
 The main project is closed: nothing can be copied into it.	Projekt główny jest zamknięty: nie można do niego nic skopiować.
+The merge or update of a branch of {} needs your answer in the Project branches pane	Scalanie lub aktualizacja gałęzi projektu {} wymaga odpowiedzi w panelu Project branches
 The messages are those of an earlier state: check the project again before exporting them	Komunikaty dotyczą wcześniejszego stanu: przed eksportem sprawdź projekt ponownie
 The messages of the project check go along with the request	Komunikaty kontroli projektu są dołączane do żądania
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Środek widoku na stronie w mm od lewego górnego rogu obszaru rysunku; w przeciwnym razie obok innych widoków
@@ -3396,7 +3394,7 @@ Title	Tytuł
 Title block by page type	Tabliczka według typu strony
 Title block height (mm)	Wysokość tabliczki (mm)
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tabliczka stron z tą ramką, które żadnej nie wybierają, np. węższa dla A4 pionowo
-Title blocks and report schemes (JSON, DXF, DWG)	Tabliczki rysunkowe i schematy raportów (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Tabliczki rysunkowe i schematy raportów (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Tabliczki rysunkowe, ramki rysunku i szablony stron
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Tabliczki, schematy raportów i ramki wspólne dla wszystkich projektów na serwerze części (Części › Serwer części)
 Title or standard, e.g. VDE 0100-600	Tytuł lub norma, np. VDE 0100-600
@@ -3549,6 +3547,8 @@ What it may do	Co może robić
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Do czego służą jego urządzenia (IEC 81346-2): nadaje im litery schematu projektu i pozwala kontroli porównać ich oznaczenia
 What should be checked or changed?	Co należy sprawdzić lub zmienić?
 What the copy holds	Zawartość kopii
+What waited for the files of the project was not done: another project or branch is shown there now	To, co czekało na pliki projektu, nie zostało wykonane: jest tam teraz pokazany inny projekt lub inna gałąź
+What waited for the files of the project was not done: the window closes	To, co czekało na pliki projektu, nie zostało wykonane: okno jest zamykane
 What's new in OpenECraft {}	Nowości w OpenECraft {}
 Wheel and touch	Kółko i dotyk
 Wheel: zoom · drag: move · click on a room: its floor plan	Kółko: powiększenie · przeciągnij: przesuń · kliknij pomieszczenie: jego rzut

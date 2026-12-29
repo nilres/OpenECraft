@@ -12,13 +12,14 @@
 //! journals what the old host never confirmed; or it follows the program that took over first.
 
 use super::reading::{Files, Read};
+use super::taking::{due_at, Claim, Old};
 use super::telling::Word;
 use super::Session;
 use openecraft_core::engine::journal::{Line, LineOp};
 use openecraft_core::engine::{self, log, replay as engine_replay, Op, Txn};
 use openecraft_core::model::Project;
 use openecraft_core::store::local::guest::{Event, Guest};
-use openecraft_core::store::{journal, journal_history, layout, local, replay, share, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{journal, journal_history, layout, local, redo, replay, share, undecided};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_jobs::{Outcome, Runner};
 use std::collections::{BTreeMap, VecDeque};
@@ -35,7 +36,7 @@ fn in_one_folder(file: &Path, manifests: &[Option<PathBuf>]) -> bool {
 pub(crate) struct Joined {
     guest: Guest,
     /// The transactions sent that the host did not confirm yet, by the number of their step in the log.
-    unconfirmed: Vec<(u64, Txn)>,
+    pub(super) unconfirmed: Vec<(u64, Txn)>,
     /// The highest number of the host's journal this session holds: the files read and the transactions after them, its own too.
     received: u64,
     /// The highest number of the host's journal this session heard of (also of its own transactions).
@@ -61,8 +62,10 @@ pub(crate) struct Joined {
     not_admitted: bool,
     /// The transactions the host refused, until the files read again take them back.
     refused: Vec<Txn>,
+    /// The names and commands of the last steps sent, to tell which of them the host left out later.
+    names: VecDeque<(String, String)>,
     /// The folds asked of the host for a Save that it did not answer yet ([`Session::save_beside`]).
-    folds: usize,
+    pub(super) folds: usize,
     /// Why one of them was not done.
     not_folded: Option<String>,
 }
@@ -119,7 +122,7 @@ impl Joined {
 
     /// Ends the guest once its sender is through (at once when the host is of this program) and
     /// takes the answers it still got, so that no transaction the host did counts as unconfirmed.
-    fn settle(&mut self) {
+    pub(super) fn settle(&mut self) {
         self.guest.end();
         self.waiting.extend(self.guest.events());
         for event in std::mem::take(&mut self.waiting) {
@@ -136,9 +139,14 @@ impl Joined {
                     self.held.push_back((seq, txn));
                 }
                 Event::Reload { seq, .. } => self.seen = self.seen.max(seq),
-                Event::Folded(_) | Event::Gone(_) | Event::Waiting { .. } | Event::HostKey(_) | Event::Denied(_) => {}
+                Event::Folded(_) | Event::LeftOut(_) | Event::Gone(_) | Event::Waiting { .. } | Event::HostKey(_) | Event::Denied(_) => {}
             }
         }
+    }
+
+    /// Whether the host is gone and this session has yet to take the folder over, or find who did.
+    pub(super) fn is_orphan(&self) -> bool {
+        self.waiting.iter().any(|event| matches!(event, Event::Gone(_)))
     }
 
     /// Sorts the transactions the host published, oldest first, as far as it can: one in
@@ -184,11 +192,11 @@ pub(super) enum Found {
 }
 
 /// What a session that takes a folder over holds of the host before ([`Session::take_over_files`]).
-struct Left {
+pub(super) struct Left {
     /// The transactions no host confirmed, by step.
-    unconfirmed: Vec<(u64, Txn)>,
+    pub(super) unconfirmed: Vec<(u64, Txn)>,
     /// The highest number of a host's journal the session saw.
-    seen: u64,
+    pub(super) seen: u64,
     /// What the host told of its journal, by number.
     told: BTreeMap<u64, Line>,
     /// Lines of the unconfirmed transactions without a name, if the host journaled them, are numbered above it.
@@ -200,10 +208,22 @@ impl Left {
     fn own(unconfirmed: Vec<(u64, Txn)>, seen: u64) -> Left {
         Left { unconfirmed, seen, told: BTreeMap::new(), after: u64::MAX }
     }
+
+    /// What the guest `joined` holds whose host is gone.
+    pub(super) fn of(joined: &Joined) -> Left {
+        let mut told: BTreeMap<u64, Line> = joined.recent.iter().map(|l| (l.seq, l.clone())).collect();
+        told.extend(joined.held.iter().map(|(seq, txn)| (seq, txn)).chain(&joined.mine).map(|(seq, txn)| (*seq, Line::at(*seq, 0, "", txn, txn.time_ms))));
+        Left { unconfirmed: joined.unconfirmed.clone(), seen: joined.seen, told, after: joined.after.max(joined.own) }
+    }
+
+    /// Drops the transactions whose lines are among `kept`, read from the history: the files hold them.
+    pub(super) fn confirm(&mut self, kept: Vec<Line>) {
+        confirm_journaled(&mut self.unconfirmed, kept, self.after);
+    }
 }
 
 /// A session whose folder lies on a share that could neither host it under the lease nor join
-/// its host ([`Session::host_or_join_share`]: the share failed for a moment, the old host's
+/// its host ([`super::taking::Ask::claim`]: the share failed for a moment, the old host's
 /// journal could not be read at a takeover): without a lease nothing fences a write, so it
 /// writes nothing to the folder, neither journal nor fold, and tries again
 /// ([`Session::retry_hosting`]), sending or journaling what it holds then.
@@ -221,8 +241,17 @@ pub(crate) struct Unhosted {
 }
 
 impl Unhosted {
-    pub(crate) fn retry_at(&self) -> u64 {
-        self.at
+    pub(crate) fn retry_at(&self, now: u64) -> u64 {
+        due_at(self.at, now, UNHOSTED_RETRY)
+    }
+
+    pub(super) fn is_due(&self, now: u64) -> bool {
+        now >= self.retry_at(now)
+    }
+
+    /// The transactions no host confirmed, the number seen, and the last step of the log then.
+    pub(super) fn held(&self) -> (Vec<(u64, Txn)>, u64, u64) {
+        (self.resend.clone(), self.seen, self.step)
     }
 
     /// Why no fold writes the folder.
@@ -241,9 +270,8 @@ const RECENT: usize = 4096;
 const LEASE_READ_MS: u64 = 1_000;
 
 /// How often a session asks for the host that holds the lock of the folder but has not
-/// written its session file yet ([`Session::host_or_join`]), and how long it waits between.
+/// written its session file yet ([`Session::host_or_join`]).
 pub(super) const ANNOUNCE_TRIES: usize = 250;
-const ANNOUNCE_WAIT: std::time::Duration = std::time::Duration::from_millis(20);
 
 /// How often a guest that closes looks for a program that takes what its host never took.
 const LEAVE_TRIES: usize = 3;
@@ -289,117 +317,57 @@ pub(super) fn sent(txn: &Txn) -> bool {
 
 impl Session {
     /// Hosts the project folder of `manifest` for the journal of this session ([`Session::is_host`]),
-    /// or follows the program that hosts it, sending it `resend` first. A program that took the
-    /// lock writes its session file a moment later: asked `tries` times.
+    /// or follows the program that hosts it, sending it `resend` first ([`super::taking::Ask::claim`], `tries` as there).
     pub(super) fn host_or_join(&mut self, manifest: &Path, resend: Vec<(u64, Txn)>, tries: usize) -> Found {
         self.leave_host();
-        let Some(dir) = manifest.parent() else { return Found::Alone };
-        let options = self.share.clone().or_else(|| share::on_share(&openecraft_core::fsys::Native, dir).then(share::Options::default));
-        if let Some(options) = options {
-            return self.host_or_join_share(manifest, dir, resend, &options, tries);
-        }
-        for left in (0..tries).rev() {
-            let Some(journal) = &self.journal else {
-                return if local::is_hosted(&openecraft_core::fsys::Native, dir) { Found::Silent } else { Found::Alone };
-            };
-            match local::Host::start(openecraft_core::fsys::native(), dir, journal.client(), journal.session(), journal.seq(), "editor", self.wake_fn()) {
-                Ok(Some(host)) => {
-                    self.host_with(host, dir);
-                    return Found::Host;
-                }
-                Ok(None) => {}
-                Err(_) => return Found::Alone,
+        let Some(ask) = self.ask_for(manifest) else { return Found::Alone };
+        match ask.claim(&mut self.journal, tries) {
+            Claim::Host(host) => {
+                self.host_with(*host, &ask.dir);
+                Found::Host
             }
-            match local::Client::join(&openecraft_core::fsys::Native, dir) {
-                Ok(local::Join::Joined(client)) => {
-                    return match self.follow_client(client, manifest, dir, resend) {
-                        Ok(joined) => Found::Joined(joined),
-                        Err(_) => Found::Silent,
-                    };
+            Claim::Client { client, folded, share } => match self.follow_client(client, manifest, &ask.dir, folded, resend.clone()) {
+                Ok(joined) => {
+                    self.unhosted = None;
+                    Found::Joined(joined)
                 }
-                // The host closed meanwhile: this session may host now.
-                Ok(local::Join::Alone) => {}
-                // Its session file is not written yet.
-                Err(_) if left > 0 => std::thread::sleep(ANNOUNCE_WAIT),
-                Err(_) => {}
-            }
+                Err(e) if share => self.unhost(resend, openecraft_i18n::io_error(&e)),
+                Err(_) => Found::Silent,
+            },
+            Claim::Silent => Found::Silent,
+            Claim::Alone => Found::Alone,
+            Claim::Failed(why) => self.unhost(resend, why),
         }
-        Found::Silent
-    }
-
-    /// [`Session::host_or_join`] of a folder on a network share: hosts it under the lease, whose
-    /// folds are staged in its fence ([`Session::host_under_lease`]), or follows its host over the network.
-    /// Only a host that has not written where it is reached yet is asked again, `tries` times; a
-    /// share that cannot be read is not (each try waits for the share).
-    /// shortcut: a guest whose host went without handing over asks again at every frame until
-    /// the lease runs out (2 minutes), then takes over
-    /// shortcut: the claim and the connection run on the thread of the session (a job of `openecraft-jobs` is to come)
-    fn host_or_join_share(&mut self, manifest: &Path, dir: &Path, resend: Vec<(u64, Txn)>, options: &share::Options, tries: usize) -> Found {
-        if self.journal.is_none() {
-            match journal::Journal::open(openecraft_core::fsys::native(), dir, self.prj.client) {
-                Ok(mut journal) => {
-                    journal.set_author(&self.writer.author);
-                    self.journal = Some(journal);
-                }
-                Err(e) => return self.unhost(resend, openecraft_i18n::io_error(&e)),
-            }
-        }
-        let mut why = String::new();
-        for left in (0..tries).rev() {
-            let Some(journal) = &self.journal else { return Found::Alone };
-            let me = share::Me { client: journal.client(), session: journal.session(), seq: journal.seq(), app: "editor" };
-            let clock = Arc::clone(&self.clock);
-            match share::open(openecraft_core::fsys::native(), dir, &me, options, Arc::new(move || clock()), self.wake_fn()) {
-                Ok(share::Opened::Host(host)) => {
-                    self.lease = host.lease().cloned();
-                    self.host_with(*host, dir);
-                    return Found::Host;
-                }
-                Ok(share::Opened::Guest(client)) => match self.follow_client(client, manifest, dir, resend.clone()) {
-                    Ok(joined) => {
-                        self.unhosted = None;
-                        return Found::Joined(joined);
-                    }
-                    Err(e) => return self.unhost(resend, openecraft_i18n::io_error(&e)),
-                },
-                // The host has not written where it is reached yet.
-                Err(share::Unopened::NotAnnounced(not)) => {
-                    why = not;
-                    if left > 0 {
-                        std::thread::sleep(ANNOUNCE_WAIT);
-                    }
-                }
-                Err(share::Unopened::Failed(failed)) => return self.unhost(resend, failed),
-            }
-        }
-        self.unhost(resend, why)
     }
 
     /// Hosts the folder `dir` as `host`: the editors its user let in while this session hosted the
     /// folder before are not asked for again.
-    fn host_with(&mut self, host: local::Host, dir: &Path) {
+    pub(super) fn host_with(&mut self, host: local::Host, dir: &Path) {
         if let Some((_, before)) = self.approvals_before.take().filter(|(of, _)| of == dir) {
             host.approvals().take_editors(&before);
+        }
+        if host.on_share() {
+            self.lease = host.lease().cloned();
         }
         self.host = Some(host);
         self.leased = None;
     }
 
-    /// Follows the host `client` joined, sending it `resend` first.
-    fn follow_client(&mut self, mut client: local::Client, manifest: &Path, dir: &Path, resend: Vec<(u64, Txn)>) -> std::io::Result<Box<Joined>> {
+    /// Follows the host `client` joined, sending it `resend` first; the files hold the lines up to the number `after`.
+    pub(super) fn follow_client(&mut self, mut client: local::Client, manifest: &Path, dir: &Path, after: u64, resend: Vec<(u64, Txn)>) -> std::io::Result<Box<Joined>> {
         client.author.clone_from(&self.writer.author);
-        let after = journal::folded_seq(&openecraft_core::fsys::Native, dir).unwrap_or(0);
+        let names = resend.iter().map(|(_, txn)| (txn.sent.clone(), txn.command.clone())).collect();
         let guest = Guest::start(client.asking_to_confirm(), manifest, resend.clone(), self.wake_fn())?;
         // The same stay while the hosts of the folder change: this program is asked for once.
         self.stay.take_if(|stay| !stay.is_in(dir));
         self.stay.get_or_insert_with(|| share::Stay::new(dir)).keep_file = guest.is_in_process();
-        Ok(Box::new(Joined { guest, unconfirmed: resend, received: 0, seen: 0, after, own: 0, mine: BTreeMap::new(), held: VecDeque::new(), recent: VecDeque::new(), waiting: Vec::new(), not_admitted: false, refused: Vec::new(), folds: 0, not_folded: None }))
+        Ok(Box::new(Joined { guest, unconfirmed: resend, received: 0, seen: 0, after, own: 0, mine: BTreeMap::new(), held: VecDeque::new(), recent: VecDeque::new(), waiting: Vec::new(), not_admitted: false, refused: Vec::new(), folds: 0, not_folded: None, names }))
     }
 
     /// This session could neither host its folder on a share nor join its host, for `why`: it
     /// drops its journal and writes nothing to the folder until it tries again ([`Unhosted`]),
     /// told once, not at every try.
-    fn unhost(&mut self, resend: Vec<(u64, Txn)>, why: String) -> Found {
+    pub(super) fn unhost(&mut self, resend: Vec<(u64, Txn)>, why: String) -> Found {
         let why = tr_fmt!("This window can neither host the project on the share nor reach the program that hosts it ({}): it writes nothing to the project folder and tries again", why);
         if self.unhosted.is_none() {
             self.replay_notes.push(why.clone());
@@ -415,23 +383,32 @@ impl Session {
     /// time ([`Unhosted`]): it hosts and journals what no host confirmed and the steps made
     /// meanwhile (the next fold writes them), or follows the host and sends them. It stays
     /// unhosted until either is done.
-    fn retry_hosting(&mut self) -> bool {
+    /// Beside the window where the session has a runner ([`Session::retry_beside`]).
+    fn retry_hosting(&mut self, can_commit: bool) -> bool {
+        if self.unhosted.is_some() && self.runner.is_some() {
+            return self.retry_beside(can_commit);
+        }
         let now = (self.clock)();
-        let Some(u) = self.unhosted.as_mut().filter(|u| now >= u.at) else { return false };
-        u.at = u64::MAX;
-        let (mut resend, seen, step) = (u.resend.clone(), u.seen, u.step);
+        let Some(u) = self.unhosted.as_ref().filter(|u| u.is_due(now)) else { return false };
+        let held = u.held();
+        let left = self.unhosted_left(held);
+        self.host_or_follow_after(left, 1);
+        true
+    }
+
+    /// What a session without a host holds ([`Unhosted::held`]), with the steps made since.
+    pub(super) fn unhosted_left(&self, (mut resend, seen, step): (Vec<(u64, Txn)>, u64, u64)) -> Left {
         let entries = self.history.log().entries();
         // The log starts anew with a replacement: all of it is after.
         let restarted = entries.last().is_some_and(|last| last.seq < step);
         resend.extend(entries.iter().filter(|e| restarted || e.seq > step).map(|e| (e.seq, step_txn(e))).filter(|(_, txn)| sent(txn)).map(|(step, txn)| (step, named(txn))));
-        self.host_or_follow_after(Left::own(resend, seen), 1);
-        true
+        Left::own(resend, seen)
     }
 
     /// A new host on a share that could not read the journal of the host before or record how
     /// far it read it ([`share::taken_over_lines`]): it does not host (its next fold would count
     /// the old host's lines it did not read as folded) and hands the lease back.
-    fn give_up_share(&mut self, resend: Vec<(u64, Txn)>, seen: u64, why: String) {
+    pub(super) fn give_up_share(&mut self, resend: Vec<(u64, Txn)>, seen: u64, why: String) {
         self.requests.clear();
         self.to_guests.finish();
         self.host = None;
@@ -442,7 +419,7 @@ impl Session {
     }
 
     /// Calls the wake of the front end, when it is set ([`Session::set_wake`]).
-    fn wake_fn(&self) -> local::Wake {
+    pub(super) fn wake_fn(&self) -> local::Wake {
         let slot = Arc::clone(&self.wake);
         Arc::new(move || {
             if let Some(wake) = slot.lock().ok().and_then(|w| w.clone()) {
@@ -487,6 +464,10 @@ impl Session {
                 joined.after = joined.after.max(joined.received);
             }
             let txn = named(txn.clone());
+            joined.names.push_back((txn.sent.clone(), txn.command.clone()));
+            if joined.names.len() > RECENT {
+                joined.names.pop_front();
+            }
             joined.guest.send(*step, txn.clone());
             joined.unconfirmed.push((*step, txn));
         }
@@ -503,7 +484,7 @@ impl Session {
         let (Some(host), Some(journal)) = (&self.host, &mut self.journal) else { return };
         if refused {
             let seq = journal.seq();
-            return self.tell(Word::Reset(seq));
+            return self.tell(Word::Reset(seq, Vec::new()));
         }
         // Nobody follows and nobody waits for an answer: the next guest reads them from the disk.
         if !host.has_guests() && self.to_guests.is_over() {
@@ -557,6 +538,13 @@ impl Session {
                         joined.mine.insert(seq, txn.unwrap_or_default());
                     }
                     joined.sort_published(&mut lines);
+                }
+                Event::LeftOut(steps) => {
+                    for step in steps {
+                        if let Some((_, command)) = joined.names.iter().find(|(sent, _)| *sent == step.sent) {
+                            self.refused.push(tr_fmt!("{} was left out by the program that has the project open: {}", command, step.reason));
+                        }
+                    }
                 }
                 Event::Refused { ids, why } => {
                     joined.refuse(&ids);
@@ -616,11 +604,16 @@ impl Session {
                 }
                 // The takeover would end the Save as in its midst: it comes once that is over, at the latest as the
                 // project leaves the folder ([`Session::leave_guest`]).
-                Event::Gone(why) if self.saving_to().is_some() => {
+                Event::Gone(why) if self.saving_to().is_some() && self.taking.is_none() => {
                     changed |= self.replay_lines(&lines, &|op| joined.later(op)).changed();
                     joined.waiting = std::iter::once(Event::Gone(why)).chain(events).collect();
                     self.guest = Some(joined);
                     return changed;
+                }
+                Event::Gone(why) if self.runner.is_some() => {
+                    changed |= self.replay_lines(&lines, &|op| joined.later(op)).changed();
+                    joined.waiting = std::iter::once(Event::Gone(why)).chain(events).collect();
+                    return self.take_over_beside(joined) | changed;
                 }
                 Event::Gone(_) => {
                     self.replay_lines(&lines, &|op| joined.later(op));
@@ -703,10 +696,14 @@ impl Session {
     pub(super) fn take_over_host(&mut self, joined: Joined, tries: usize) {
         let saving = joined.is_saving();
         self.take_over(joined, tries);
+        self.save_taken_over(saving);
+    }
+
+    /// After a takeover: a Save the old host did not answer (`saving`) goes on.
+    pub(super) fn save_taken_over(&mut self, saving: bool) {
         if !saving || self.guest.as_ref().is_some_and(Joined::is_saving) {
             return;
         }
-        // The Save the old host did not answer.
         if let Some(joined) = &mut self.guest {
             joined.ask_fold();
         } else if let Some(why) = self.unhosted.as_ref().map(Unhosted::why) {
@@ -717,18 +714,20 @@ impl Session {
         }
     }
 
+    /// The guest `joined` stays one without a host: it asks again later.
+    pub(super) fn stay_without_host(&mut self, mut joined: Joined) {
+        self.journal = None;
+        joined.waiting.push(Event::Gone(String::new()));
+        self.guest = Some(joined);
+    }
+
     fn take_over(&mut self, mut joined: Joined, tries: usize) {
         joined.settle();
         let Some(manifest) = self.stored_at.clone() else { return };
         let Some(dir) = manifest.parent().map(Path::to_path_buf) else { return };
         let fs = openecraft_core::fsys::Native;
-        let wait = |s: &mut Session, mut joined: Joined| {
-            s.journal = None;
-            joined.waiting.push(Event::Gone(String::new()));
-            s.guest = Some(joined);
-        };
         if local::Client::join_to_read(&fs, &dir).is_err() && tries == 1 {
-            return wait(self, joined);
+            return self.stay_without_host(joined);
         }
         let after = joined.after.max(joined.own);
         self.confirm_folded(&dir, &mut joined.unconfirmed, after);
@@ -739,13 +738,11 @@ impl Session {
                 self.guest = Some(*next);
                 return;
             }
-            Found::Silent => return wait(self, joined),
+            Found::Silent => return self.stay_without_host(joined),
             Found::Unhosted => return self.unhosted_after(joined.seen),
             Found::Host | Found::Alone => {}
         }
-        let mut told: BTreeMap<u64, Line> = joined.recent.iter().map(|l| (l.seq, l.clone())).collect();
-        told.extend(joined.held.iter().map(|(seq, txn)| (seq, txn)).chain(&joined.mine).map(|(seq, txn)| (*seq, Line::at(*seq, 0, "", txn, txn.time_ms))));
-        if self.take_over_files(&manifest, &dir, Left { unconfirmed: joined.unconfirmed, seen: joined.seen, told, after }) {
+        if self.take_over_files(&manifest, Left::of(&joined)) {
             self.replay_notes.push(tr("The program that had the project open closed: this window writes the project folder now").to_string());
         }
     }
@@ -769,7 +766,7 @@ impl Session {
     }
 
     /// A session without a host on a share ([`Unhosted`]) saw the number `seen` of its journal.
-    fn unhosted_after(&mut self, seen: u64) {
+    pub(super) fn unhosted_after(&mut self, seen: u64) {
         if let Some(u) = &mut self.unhosted {
             u.seen = u.seen.max(seen);
         }
@@ -795,51 +792,45 @@ impl Session {
                 self.unhosted_after(left.seen);
             }
             Found::Host | Found::Alone => {
-                self.take_over_files(&manifest, &dir, left);
+                self.take_over_files(&manifest, left);
             }
         }
     }
 
-    /// The session hosts the folder `dir` of `manifest` now. It reads the files as the base of its
-    /// next fold and of its project: the files, the lines the old host left in the journal, what the old
-    /// host told and has no line of, and the transactions it never took, which are journaled. Its
-    /// lines are numbered after every number it saw, so that no number is given twice. False when
+    /// The session hosts the folder of `manifest` now and goes on from its files ([`Session::take_over_from`]). False when
     /// it does not host after all: a new host on a share that cannot read the lines of the old one,
     /// or record how far it did.
-    fn take_over_files(&mut self, manifest: &Path, dir: &Path, mut left: Left) -> bool {
+    fn take_over_files(&mut self, manifest: &Path, left: Left) -> bool {
         self.finish_fold();
-        let fs = openecraft_core::fsys::Native;
-        // Read as the host: nobody writes them now. The load finishes a fold the old host was
-        // ended in. The files as they are: the base of the next fold, which compares the whole project.
-        let disk = ProjectFolderStore::open(manifest).and_then(|f| f.load()).ok().map(|loaded| {
-            let mut disk = loaded.project;
-            disk.normalize();
-            disk
-        });
-        let pending = match &self.host {
-            // On a share also those of a host asleep that still holds them.
-            Some(host) if host.on_share() => match share::taken_over_lines(&fs, dir, host) {
-                Ok(pending) => Some(pending),
-                Err(e) => {
-                    self.give_up_share(left.unconfirmed, left.seen, openecraft_i18n::io_error(&e));
-                    return false;
-                }
-            },
-            _ => replay::pending(&fs, dir).ok(),
-        };
+        let Some(ask) = self.ask_for(manifest) else { return false };
+        match ask.read_old(self.host.as_ref(), !left.unconfirmed.is_empty()) {
+            Ok(old) => {
+                self.take_over_from(left, old);
+                true
+            }
+            Err(why) => {
+                self.give_up_share(left.unconfirmed, left.seen, why);
+                false
+            }
+        }
+    }
+
+    /// The new host takes the files as the base of its next fold and of its project: the files, the lines the old host left in
+    /// the journal, what the old host told and has no line of, and the transactions it never took, which are journaled. Its
+    /// lines are numbered after every number it saw, so that no number is given twice.
+    pub(super) fn take_over_from(&mut self, mut left: Left, old: Old) {
+        let Old { disk, mut pending, kept, folded, changed, waiting } = old;
         self.unhosted = None;
-        // The journal before the history: a fold of a host between moved the lines from one to the other.
         if let Some(pending) = &pending {
             // Not by a line without its values: the project does not get them by its replay.
-            confirm_journaled(&mut left.unconfirmed, pending.lines().iter().filter(|l| !l.lacks_values()).cloned().collect(), left.after);
+            left.confirm(pending.lines().iter().filter(|l| !l.lacks_values()).cloned().collect());
         }
-        self.confirm_folded(dir, &mut left.unconfirmed, left.after);
+        left.confirm(kept);
         let mut project = disk.clone().unwrap_or_else(|| self.prj.project.clone());
         if disk.is_some() {
             self.stored = disk.map(Arc::new);
         }
         // The lines the files lack by number: what this session heard, and the journal's own over it.
-        let folded = journal::folded_seq(&fs, dir).unwrap_or(0);
         let mut lines = left.told;
         lines.retain(|seq, _| *seq > folded);
         lines.extend(pending.iter().flat_map(replay::Pending::lines).map(|l| (l.seq, l.clone())));
@@ -849,8 +840,13 @@ impl Session {
         // With the values of what they set whole, which a line only names.
         let whole = |txn: &Txn| txn.ops.iter().map(|op| if let Op::Typed(op) = op { LineOp::Typed(op.clone()) } else { LineOp::of(op) }).collect();
         let own = left.unconfirmed.iter().map(|(_, txn)| Line { ops: whole(txn), ..Line::at(0, 0, "", txn, txn.time_ms) });
-        for line in lines.into_values().chain(own) {
-            engine_replay::replay(&mut project, &line, &mut engine_replay::Report::default());
+        let mut lines: Vec<Line> = lines.into_values().filter(|l| l.command != replay::UNDECIDED).chain(own).collect();
+        let mut out = redo::Left::default();
+        if changed {
+            out = redo::judged(&project, &mut lines, &|before, after, line| super::gate(&self.rights, before, after, line));
+        }
+        for line in &lines {
+            engine_replay::replay(&mut project, line, &mut engine_replay::Report::default());
         }
         let mut report = engine_replay::Report::default();
         if let Some(pending) = &pending {
@@ -858,6 +854,7 @@ impl Session {
             self.replayed = pending.segments().to_vec();
             self.confirmed.extend(pending.seqs());
         }
+        out.conflicts.extend(pending.as_mut().map(|p| p.take_left().conflicts).unwrap_or_default());
         self.rebase_onto(project, false);
         let on_share = self.host.as_ref().is_some_and(local::Host::on_share);
         if let Some(journal) = &mut self.journal {
@@ -878,7 +875,9 @@ impl Session {
         if report.changed() {
             self.replay_notes.push(tr_fmt!("{} changes of the operation journal were not in the files yet: they were replayed", report.applied + report.merged));
         }
-        true
+        self.put_undecided(waiting);
+        self.replay_notes.extend(out.refused);
+        self.wait_for_user(out.conflicts);
     }
 
     /// Replays the lines of `pending` over the project and every undo state; their segments go
@@ -907,11 +906,18 @@ impl Session {
     pub(super) fn replay_taken_over(&mut self) {
         let Some(dir) = self.stored_at.as_deref().and_then(Path::parent).map(Path::to_path_buf) else { return };
         let Some(host) = self.host.as_ref().filter(|h| h.on_share() && !h.taken_over().is_empty()) else { return };
-        let pending = match share::taken_over_lines(&openecraft_core::fsys::Native, &dir, host) {
+        let mut pending = match share::taken_over_lines(&openecraft_core::fsys::Native, &dir, host) {
             Ok(pending) => pending,
             Err(e) => return self.give_up_share(Vec::new(), 0, openecraft_i18n::io_error(&e)),
         };
+        let changed = self.stored_at.as_deref().is_some_and(|manifest| super::changed_elsewhere(&openecraft_core::fsys::native(), manifest));
+        if changed {
+            pending.judge(&self.prj.project, &|before, after, line| super::gate(&self.rights, before, after, line));
+        }
+        let left = pending.take_left();
         let report = self.replay_pending(&pending);
+        self.replay_notes.extend(left.refused);
+        self.wait_for_user(left.conflicts);
         if let Some(journal) = &mut self.journal {
             journal.go_on_after(pending.max_seq());
             journal.know(pending.lines());
@@ -964,7 +970,7 @@ impl Session {
 
     /// Whether requests of other programs wait for the end of an edit ([`Session::serve_clients`]).
     pub fn has_requests(&self) -> bool {
-        !self.requests.is_empty() || !self.folds_asked.is_empty() || self.guest.as_ref().is_some_and(|j| !j.waiting.is_empty())
+        !self.requests.is_empty() || !self.folds_asked.is_empty() || self.has_taken() || self.taking.is_none() && self.retake_at.is_none() && self.guest.as_ref().is_some_and(|j| !j.waiting.is_empty())
     }
 
     /// The requests to join that wait for this program's user ([`share::peer::Approvals`]);
@@ -1030,7 +1036,7 @@ impl Session {
     /// withdrawn and not done. A session that follows a host takes what it answered and
     /// published ([`Session::follows_host`]). Returns whether the project changed.
     pub fn serve_clients(&mut self, can_commit: bool) -> bool {
-        let retried = self.retry_hosting();
+        let retried = self.retry_hosting(can_commit);
         let mut followed = self.follow(can_commit) || retried;
         self.take_merged();
         if can_commit && self.foreign_due() {
@@ -1205,6 +1211,11 @@ impl Session {
     /// say where it listens, or takes nothing), it leaves its steps in a journal of its own for
     /// the next open.
     fn leave_guest(&mut self) {
+        if let Some(joined) = &mut self.guest {
+            // The host folds what it has, and a host after it does on closing.
+            joined.folds = 0;
+        }
+        self.finish_taking();
         if self.guest.is_some() {
             // What waited for a fold when this session opened the folder is the host's to fold;
             // a takeover below counts anew.
@@ -1215,10 +1226,10 @@ impl Session {
                 self.feed_journal();
             }
             let Some(mut joined) = self.guest.take() else { return };
-            // The host folds what it has, and a host after it does on closing.
             joined.folds = 0;
-            // A host of this program answers what was sent before it closes ([`local::Awaited`]).
-            if joined.guest.is_in_process() {
+            joined.waiting.extend(joined.guest.events());
+            // A host of this program answers what was sent before it closes ([`local::Awaited`]), unless it closed already.
+            if joined.guest.is_in_process() && !joined.is_orphan() {
                 return;
             }
             joined.settle();
@@ -1290,24 +1301,26 @@ impl Session {
                 self.take_read(read);
                 true
             }
-            Some(Err(e)) => {
+            // A step that touches none of the files another program changed goes in all the same: it may bring a file back.
+            Some(Err(e)) => self.fold_beside_unreadable() || {
                 self.retry_fold(e);
                 false
-            }
+            },
             None => false,
         }
     }
 
     /// Puts what was read of the files, with the changes made here on it, in place of the project.
     pub(super) fn take_read(&mut self, read: Read) {
-        let Read { files, project, report, .. } = read;
+        let Read { files, project, report, left, .. } = read;
         if self.stored.is_none() {
-            return self.take_split(files, project, report);
+            return self.take_split(files, project, report, left);
         }
         let changed = self.foreign.as_ref().map_or(0, |foreign| foreign.files);
         if changed > 0 {
-            self.replay_notes.push(replay::redone_note(changed));
+            self.replay_notes.push(replay::redone_note(changed.max(files.changed)));
         }
+        let notes = redo::notes(&report.conflicts, &left.refused);
         let (found, waiting) = (report.conflicts.len(), std::mem::take(&mut self.replay_conflicts));
         let listed = waiting.len();
         let list = crate::conflicts::join(waiting, report.conflicts, &self.prj.project, &project);
@@ -1322,24 +1335,44 @@ impl Session {
         self.lined &= self.unfolded_since != Some(0);
         (self.unfolded_since, self.last_edit) = (Some(now), now);
         if let Some(seq) = self.journal.as_ref().map(journal::Journal::seq) {
-            self.tell(Word::Reset(seq));
+            self.tell(Word::Reset(seq, left.told));
         }
         if found > 0 || list.len() != listed {
             self.replay_list = super::next_list();
         }
         self.replay_conflicts = list;
-        if found > 0 {
-            self.replay_notes.push(replay::conflicts_note(found));
-            self.undecided = true;
+        self.replay_notes.extend(notes);
+    }
+
+    /// Folds although the files another program changed cannot be read: what touches none of them, all of it or nothing.
+    /// Whether it was written; they are read again then.
+    pub(super) fn fold_beside_unreadable(&mut self) -> bool {
+        let new = self.folded_rev != Some(self.history.rev);
+        let Some(foreign) = self.foreign.as_mut().filter(|foreign| foreign.met && new) else { return false };
+        foreign.unread = false;
+        // A Save that waits for the files goes on waiting: this fold is not the one it asked for.
+        let due = std::mem::take(&mut self.save_due);
+        let (waited, error, met, writes) = (self.fold_retry, self.save_error.clone(), self.met, self.store_writes);
+        self.unreadable = true;
+        self.fold();
+        self.unreadable = false;
+        self.save_due |= due;
+        let written = self.store_writes != writes;
+        if let Some(foreign) = &mut self.foreign {
+            foreign.unread = true;
         }
+        if !written {
+            (self.fold_retry, self.save_error, self.met) = (waited, error, met);
+        }
+        written
     }
 
     /// [`Session::take_read`] of a split project: a Save writes the changes made here.
-    fn take_split(&mut self, files: Files, project: Project, report: engine_replay::Report) {
+    fn take_split(&mut self, files: Files, project: Project, report: engine_replay::Report, left: redo::Left) {
         let same = project == *files.project;
         (self.foreign, self.fold_retry, self.fold_error, self.tracked) = (None, None, None, files.tracked);
+        self.replay_notes.extend(redo::notes(&report.conflicts, &left.refused));
         if !report.conflicts.is_empty() {
-            self.replay_notes.push(replay::conflicts_note(report.conflicts.len()));
             self.replay_conflicts = crate::conflicts::join(std::mem::take(&mut self.replay_conflicts), report.conflicts, &self.prj.project, &project);
             self.replay_list = super::next_list();
         }
@@ -1348,19 +1381,63 @@ impl Session {
         self.kept_over(Ok(()));
     }
 
-    /// Before the session leaves its folder: the conflicts with files another program changed
-    /// while it was open that the user has not decided go into the journal as lines no fold
-    /// holds, so that the next open asks for them. A line each: one the journal refuses loses no other.
-    pub(super) fn keep_undecided(&mut self) {
-        if !std::mem::take(&mut self.undecided) || self.discarded || self.unfolded_since.is_some() {
+    /// The folder whose conflicts this session keeps ([`undecided`]): only the program that writes the folder does.
+    fn undecided_in(&self) -> Option<std::path::PathBuf> {
+        let writes = self.guest.is_none() && self.stored.is_some();
+        self.stored_at.as_deref().filter(|_| writes).and_then(Path::parent).map(Path::to_path_buf)
+    }
+
+    /// Writes the conflicts found beside the journal ([`undecided`]): before the fold that counts their lines as done, so
+    /// that neither the end of the session nor a crash loses them.
+    pub(super) fn keep_undecided(&mut self) -> Result<(), String> {
+        let new: Vec<_> = self.replay_conflicts.iter().filter(|c| !self.known.iter().any(|k| k.is(c))).cloned().collect();
+        let Some(dir) = self.undecided_in().filter(|_| !new.is_empty()) else { return Ok(()) };
+        undecided::add(&*self.file_system(), &dir, &new)?;
+        self.known.extend(new);
+        Ok(())
+    }
+
+    /// Takes those that were decided out of the file: once the files hold what was taken.
+    pub(super) fn settle_undecided(&mut self) -> Result<(), String> {
+        self.keep_undecided()?;
+        let decided = self.known.iter().any(|k| !self.replay_conflicts.iter().any(|c| k.is(c)));
+        let Some(dir) = self.undecided_in().filter(|_| decided) else { return Ok(()) };
+        undecided::settle(&*self.file_system(), &dir, &self.known, &self.replay_conflicts)?;
+        self.known.clone_from(&self.replay_conflicts);
+        Ok(())
+    }
+
+    /// The conflicts that wait in the folder this session writes wait here, with those its journal gave on opening.
+    pub(super) fn read_undecided(&mut self) {
+        let Some(dir) = self.undecided_in() else { return };
+        self.put_undecided(undecided::read(&*self.file_system(), &dir));
+    }
+
+    /// [`Session::read_undecided`] with what was `read` of the file.
+    fn put_undecided(&mut self, read: Result<Vec<engine_replay::Conflict>, String>) {
+        if self.undecided_in().is_none() {
             return;
         }
-        if let Some(journal) = &mut self.journal {
-            for c in &self.replay_conflicts {
-                _ = journal.record(&Txn::new(self.history.client, engine::Origin::Editor, replay::UNDECIDED, 0, vec![engine::Op::Typed(c.line.clone())]));
-            }
-            _ = journal.flush();
+        let kept = match read {
+            Ok(kept) if kept.is_empty() => return,
+            Ok(kept) => kept,
+            Err(e) => return self.replay_notes.push(e),
+        };
+        self.known.clone_from(&kept);
+        self.replay_conflicts = crate::conflicts::with_kept(kept, std::mem::take(&mut self.replay_conflicts), &self.prj.project);
+        self.replay_list = super::next_list();
+    }
+
+    /// Adds the conflicts `found` over the project as it is now to those that wait.
+    fn wait_for_user(&mut self, found: Vec<engine_replay::Conflict>) {
+        if found.is_empty() {
+            return;
         }
+        let mut report = engine_replay::Report { conflicts: found, ..Default::default() };
+        report.settle(&self.prj.project);
+        self.replay_notes.extend(redo::notes(&report.conflicts, &[]));
+        self.replay_conflicts = crate::conflicts::join(std::mem::take(&mut self.replay_conflicts), report.conflicts, &self.prj.project, &self.prj.project);
+        self.replay_list = super::next_list();
     }
 
     /// Before a host closes: answers what guests of this program sent it that it has not
@@ -1484,7 +1561,14 @@ impl Session {
             }
             // The handlers of the program that made it answer it.
             (s.history.told_only, s.history.cause, s.history.operation, s.history.sent) = (true, txn.cause, txn.operation, txn.sent);
-            let applied = s.edit_ops(txn.origin, command, txn.ops);
+            // Its program may not have read a release yet.
+            let released = crate::conflicts::released_by_ops(s.history.committed(), &txn.ops);
+            s.history.author = author.to_string();
+            let applied = match released {
+                Some(why) => Err(openecraft_core::engine::EngineError::Invalid(why)),
+                None => s.edit_ops(txn.origin, command, txn.ops),
+            };
+            s.history.author.clear();
             (s.history.told_only, s.history.cause, s.history.operation, s.history.sent) = (false, None, None, String::new());
             if let Some(j) = &mut s.journal {
                 j.set_author(&s.writer.author);

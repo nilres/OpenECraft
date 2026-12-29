@@ -863,7 +863,6 @@ Digits	Разряды
 Dimension	Размер
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Направленный Т-образный узел: где сходятся три провода, задаёт устройство, от которого идут два провода соединения, и порядок их целей
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Направленное пересечение: соединяет два пересекающихся там провода; каждый конец его линии соединяется сначала прямо, затем поперёк
-Direction in a chain	Направление в цепочке
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Направление севера сетки, против часовой стрелки при виде сверху от задней стороны установки (-z)
 Direction of view	Направление взгляда
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Направление, в которое обращены модули, против часовой стрелки при виде сверху (0: вперёд)
@@ -953,6 +952,7 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	Рис�
 Drawing (DXF, DWG)	Чертёж (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Область чертежа {} x {} мм, ширина столбца {} мм
 Drawing as new page	Чертёж как новый лист
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Чертёж или изображение (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Чертежи и изображения (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Рисуется как точка соединения; маршрут сохраняется
 Drawn form	Нарисованная форма
@@ -1190,7 +1190,6 @@ Freeze route	Зафиксировать трассу
 From / to	От / к
 From a region that contains it	Из содержащей его области
 From a template file…	Из файла шаблона…
-From drawing or image…	Из чертежа или изображения…
 From row to row; 0: free of shade in winter	От ряда к ряду; 0: без затенения зимой
 From the 3D routing	Из 3D-трассировки
 From the arrow	По стрелке
@@ -1405,7 +1404,6 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	В проекте
 In the structure of the current page	В структуре текущего листа
 Include manually set numbers	Включить номера, заданные вручную
-Incoming point	Входящая точка
 Increment	Шаг перемещения
 Index	Индекс
 Indices	Индексы
@@ -2089,7 +2087,6 @@ Otherwise from the plant layout, or next to the other line-ups	Иначе по �
 Out since {} (pages locked)	Вынесен с {} (листы заблокированы)
 Outer diameter (e.g. 8 mm) or DN	Наружный диаметр (например, 8 мм) или DN
 Outer walls	Наружные стены
-Outgoing point	Исходящая точка
 Outlets	Розетки
 Outlets, switches, heating	Розетки, выключатели, отопление
 Outlines	Контуры
@@ -3188,6 +3185,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Макрос перезаписал значения, изменённые вручную: {}
 The macro {} does not hold a whole page	Макрос {} не содержит весь лист
 The main project is closed: nothing can be copied into it.	Основной проект закрыт: в него ничего нельзя скопировать.
+The merge or update of a branch of {} needs your answer in the Project branches pane	Слияние или обновление ветки проекта {} требует вашего ответа на панели Project branches
 The messages are those of an earlier state: check the project again before exporting them	Сообщения относятся к более раннему состоянию: перед экспортом проверьте проект снова
 The messages of the project check go along with the request	Сообщения проверки проекта прилагаются к запросу
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Середина вида на странице в мм от левого верхнего угла области чертежа; иначе рядом с другими видами
@@ -3393,7 +3391,7 @@ Timing diagram (SVG)	Временная диаграмма (SVG)
 Title	Заголовок
 Title block by page type	Основная надпись по типу листа
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Основная надпись листов с этой рамкой, которые не выбирают свою, например более узкая для A4 книжной
-Title blocks and report schemes (JSON, DXF, DWG)	Основные надписи и схемы отчётов (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Основные надписи и схемы отчётов (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Основные надписи, рамки листов и шаблоны листов
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Основные надписи, схемы отчётов и рамки, общие для всех проектов на сервере изделий (Изделия › Сервер изделий)
 Title or standard, e.g. VDE 0100-600	Название или стандарт, например VDE 0100-600
@@ -3546,6 +3544,8 @@ What it may do	Что ему разрешено
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Для чего служат его устройства (IEC 81346-2): даёт им буквы схемы проекта и позволяет проверке сравнивать их обозначения
 What should be checked or changed?	Что нужно проверить или изменить?
 What the copy holds	Что содержит копия
+What waited for the files of the project was not done: another project or branch is shown there now	То, что ожидало файлов проекта, не выполнено: там теперь показан другой проект или другая ветка
+What waited for the files of the project was not done: the window closes	То, что ожидало файлов проекта, не выполнено: окно закрывается
 What's new in OpenECraft {}	Что нового в OpenECraft {}
 Wheel and touch	Колесо и касание
 Wheel: zoom · drag: move · click on a room: its floor plan	Колесо: масштаб · перетаскивание: сдвиг · щелчок по помещению: его план

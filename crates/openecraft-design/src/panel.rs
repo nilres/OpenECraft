@@ -1122,6 +1122,20 @@ pub fn locate_symbol<'a>(prj:&'a Project,s:&crate::model::SymbolInst)->Option<(u
     locate_symbol_by(prj,s,&|tag| device_items(&prj.layout).filter(|(_,it)|it.tag==tag).collect())
 }
 
+/// The symbol without where and how large it is drawn: all of it the panel layout, the wiring and the routing read.
+pub fn undrawn(s: &crate::model::SymbolInst) -> crate::model::SymbolInst {
+    let mut s = s.clone();
+    (s.pos, s.rot, s.mirror, s.size, s.label_place, s.xref_place) = (Default::default(), 0, false, None, None, None);
+    s.outline.clear();
+    s
+}
+
+/// Whether two states of a page are the same to the panel layout: their symbols but for where they are drawn, and what
+/// tells whether its terminals count ([`Project::analysed`]).
+pub fn same_devices(a: &crate::model::Page, b: &crate::model::Page) -> bool {
+    a.kind == b.kind && a.type_key == b.type_key && a.symbols.len() == b.symbols.len() && a.symbols.iter().zip(&b.symbols).all(|(a, b)| a == b || undrawn(a) == undrawn(b))
+}
+
 /// The device items of a layout with their enclosure, in their order.
 fn device_items(layout:&Layout)->impl Iterator<Item=(usize,&PanelItem)> {
     layout.enclosures.iter().enumerate().flat_map(|(ei,e)|e.items.iter().map(move |it|(ei,it))).filter(|(_,it)|it.kind==ItemKind::Device)

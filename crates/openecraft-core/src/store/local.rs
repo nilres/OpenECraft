@@ -212,7 +212,14 @@ pub enum Answer {
     Since { epoch: u64, txns: Vec<(u64, Txn)> },
     /// The host cannot give the transactions asked (another epoch, kept no longer, a change of
     /// whole fields): the guest reads the files after a fold, and goes on after `floor` in `epoch`.
-    Gap { epoch: u64, floor: u64 },
+    /// `left_out`: steps confirmed before that the host left out since ([`LeftOutStep`]); a program before them knows
+    /// nothing of it and reads the files as ever.
+    Gap {
+        epoch: u64,
+        floor: u64,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        left_out: Vec<LeftOutStep>,
+    },
     /// Not done yet: the request to join is shown to the host's user, who lets the computer in or
     /// not ([`share::peer::Approvals`]); the guest asks again. Both sides made its code themselves.
     Waiting,
@@ -229,6 +236,18 @@ pub enum Answer {
     NotAdmitted,
 }
 
+/// A step of a guest the host had confirmed and left out when it made its changes again on files another program changed.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct LeftOutStep {
+    /// The name the guest gave it ([`Txn::sent`]).
+    pub sent: String,
+    /// Why, in the host's language.
+    pub reason: String,
+}
+
+/// How many steps left out are kept to be told.
+const LEFT_OUT: usize = 100;
+
 /// The transactions a host published for its guests ([`Host::publish`]).
 struct Published {
     /// Raised when the host cannot give a transaction as ops: guests of an older epoch read the files again.
@@ -236,6 +255,8 @@ struct Published {
     /// The guests read the files for the transactions up to this number.
     floor: u64,
     txns: VecDeque<(u64, Txn)>,
+    /// The steps left out, each with the epoch from which the files lack it.
+    left_out: VecDeque<(u64, LeftOutStep)>,
     /// The last [`Request::Since`] of a guest.
     seen: Option<SystemTime>,
     /// The clock of the host: that of its file system (std has none in the browser).
@@ -273,10 +294,19 @@ impl Teller {
     /// The guests read the files again for what the host has up to `seq` (a change the
     /// journal holds no values of, a line it could not take, a replay).
     pub fn reset(&self, seq: u64) {
+        self.reset_without(seq, Vec::new());
+    }
+
+    /// [`Teller::reset`] for a project that lacks the steps `left_out`: the guest that made one is told.
+    pub fn reset_without(&self, seq: u64, left_out: Vec<LeftOutStep>) {
         self.change(|p| {
             p.epoch += 1;
             p.floor = seq;
             p.txns.clear();
+            let epoch = p.epoch;
+            p.left_out.extend(left_out.into_iter().map(|step| (epoch, step)));
+            let over = p.left_out.len().saturating_sub(LEFT_OUT);
+            p.left_out.drain(..over);
         });
     }
 
@@ -305,7 +335,8 @@ fn since(shared: &Shared, after: u64, epoch: u64, wait: Duration) -> Answer {
     let deadline = now + wait;
     loop {
         if p.epoch != epoch || after < p.floor {
-            return Answer::Gap { epoch: p.epoch, floor: p.floor };
+            let left_out = p.left_out.iter().filter(|(from, _)| *from > epoch).map(|(_, step)| step.clone()).collect();
+            return Answer::Gap { epoch: p.epoch, floor: p.floor, left_out };
         }
         let txns: Vec<(u64, Txn)> = p.txns.iter().filter(|(seq, _)| *seq > after).cloned().collect();
         let left = deadline.duration_since(p.fs.now()).unwrap_or_default();
@@ -569,7 +600,7 @@ impl Host {
         let (tx, incoming) = mpsc::channel();
         let stop = Arc::new(AtomicBool::new(false));
         let stopped = Arc::clone(&stop);
-        let published: Shared = Arc::new((Mutex::new(Published { epoch: 1, floor: seq, txns: VecDeque::new(), seen: None, fs: mode.admit.file_system().clone() }), Condvar::new()));
+        let published: Shared = Arc::new((Mutex::new(Published { epoch: 1, floor: seq, txns: VecDeque::new(), left_out: VecDeque::new(), seen: None, fs: mode.admit.file_system().clone() }), Condvar::new()));
         let shared = Arc::clone(&published);
         let connections = Arc::new(AtomicUsize::new(0));
         let serving = Arc::clone(&connections);
