@@ -305,6 +305,12 @@ every device with a tag, those without a number after the numbered ones, each wi
 functions. The columns of the legend are wider then, so the views can get a smaller scale. Command:
 `set_cross_references --panel_legend true`.
 
+*Main functions refer to their devices in the device list* adds the page and column of the row of the device on the report
+pages with the device list to the cross references of a main function, with *Auxiliary functions too* also to those of an
+auxiliary one; off in a new project. A device is named once in each list, at its first row. The prefix for report pages
+marks these references, for example `>7.1`. The list shows the way back in its column *Location*. Command:
+`set_cross_references --device_list true --device_list_auxiliaries true`.
+
 *Manual cross reference* (`function.manual_cross_reference`) in the *Properties* tab of a function is a text of one or
 several lines written before the automatic cross references, for example the place in a document outside the project.
 It also shows where these are switched off with *Never*; an interruption point has its own text instead. Command:

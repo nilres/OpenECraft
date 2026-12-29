@@ -343,6 +343,13 @@ distribución de montaje lista cada dispositivo con identificador, los que no ti
 página y la columna de sus funciones principales. Las columnas de la leyenda son entonces más anchas y las vistas pueden
 quedar a una escala menor. Comando: `set_cross_references --panel_legend true`.
 
+*Las funciones principales remiten a sus dispositivos en la lista de dispositivos* añade a las referencias cruzadas de una
+función principal la página y la columna de la fila del dispositivo en las páginas de informe con la lista de
+dispositivos, con *También las funciones auxiliares* también a las de una función auxiliar; desactivado en un proyecto
+nuevo. Un dispositivo se nombra una vez por lista, en su primera fila. El prefijo de las páginas de informe marca estas
+referencias, por ejemplo `>7.1`. La lista muestra el camino de vuelta en su columna *Ubicación*. Comando:
+`set_cross_references --device_list true --device_list_auxiliaries true`.
+
 *Referencia cruzada manual* (`function.manual_cross_reference`) en la pestaña *Propiedades* de una función es un texto
 de una o varias líneas escrito antes de las referencias automáticas, por ejemplo el lugar en un documento fuera del
 proyecto. También se muestra donde estas están desactivadas con *Nunca*; un punto de interrupción tiene en su lugar su

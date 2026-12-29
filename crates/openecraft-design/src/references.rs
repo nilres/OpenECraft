@@ -149,6 +149,34 @@ pub fn panel_places(prj: &Project, idx: &Index, tag: &str) -> Vec<Loc> {
     kept.entry(()).or_insert_with(|| find(prj)).get(tag).cloned().unwrap_or_default()
 }
 
+/// Keeps in `idx` where the device tag lists show each device, by its tag and in the order of the pages, unless it has the
+/// places: `find` reads the reports, which the index knows nothing of. References that read an index without them name none.
+pub fn keep_list_places(idx: &Index, find: impl FnOnce() -> std::collections::HashMap<String, Vec<Loc>>) {
+    let kept = || idx.list_places.0.lock().unwrap_or_else(|e| e.into_inner());
+    if kept().is_empty() {
+        // Not while it is locked: a report can ask for cross references.
+        let found = find();
+        kept().entry(()).or_insert(found);
+    }
+}
+
+/// Where the device tag lists show the device of `symbol`: at its main functions, and at its auxiliary ones where the
+/// project wants it ([`crate::model::CrossRefs::device_lists`]).
+fn list_places(prj: &Project, idx: &Index, def: &SymbolDef, symbol: &SymbolInst) -> Vec<Loc> {
+    let wanted = match symbol.func(def) {
+        Func::Main { .. } => prj.xref.device_lists,
+        Func::Aux(_) | Func::Auxiliary => prj.xref.device_lists && prj.xref.device_lists_auxs,
+        _ => false,
+    };
+    if !wanted || symbol.tag.is_empty() {
+        return Vec::new();
+    }
+    let kept = idx.list_places.0.lock().unwrap_or_else(|e| e.into_inner());
+    let places = kept.get(&()).and_then(|places| places.get(&symbol.tag)).into_iter().flatten();
+    // A page deleted since the index was built is no longer there.
+    places.filter(|l| l.page < prj.pages.len()).copied().collect()
+}
+
 /// The places of the main functions of the device `tag`, which a mounting layout page (`page_i`) refers to; none while the
 /// project does not want them ([`crate::model::CrossRefs::panel_mains`]).
 pub fn of_mounted(prj: &Project, idx: &Index, page_i: usize, tag: &str) -> Vec<Reference> {
@@ -583,6 +611,9 @@ fn all_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sy
     if matches!(symbol.func(def), Func::Main { .. }) && !symbol.is_placement() {
         let places = panel_places(prj, idx, &symbol.tag);
         refs.extend(once(prj, page_i, &per_type(prj, places.iter())));
+    }
+    if !symbol.is_placement() {
+        refs.extend(once(prj, page_i, &per_type(prj, list_places(prj, idx, def, symbol).iter())));
     }
     if let Some(device) = device.filter(|_| !symbol.is_placement()) {
         let placed = placed(prj, device, symbol.id);

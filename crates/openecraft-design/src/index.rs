@@ -219,6 +219,8 @@ pub struct Index {
     /// Where the mounting layout pages show each device, worked out when a cross reference asks for it
     /// ([`crate::references::panel_places`]).
     pub(crate) panel_places: Cache<(), HashMap<String, Vec<Loc>>>,
+    /// Where the device tag lists show each device ([`crate::references::keep_list_places`]).
+    pub(crate) list_places: Cache<(), HashMap<String, Vec<Loc>>>,
     /// The pages of each tag, read when a contact image asks for them ([`Index::pages_of`]).
     tag_pages: TagPages,
 }

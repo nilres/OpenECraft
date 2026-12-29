@@ -3399,6 +3399,12 @@ pub struct CrossRefs {
     /// The mounting layout pages list their devices with the places of the main functions (roadmap F07.5).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub panel_mains: bool,
+    /// Main functions refer to the rows of their device in the device tag lists (roadmap F07.5).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub device_lists: bool,
+    /// With [`Self::device_lists`]: the auxiliary functions too.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub device_lists_auxs: bool,
     /// Further settings of how a reference is written (roadmap F07.4).
     #[serde(default, skip_serializing_if = "is_zero")]
     pub format: ReferenceFormat,
@@ -3424,6 +3430,8 @@ impl Default for CrossRefs {
             unreferred: Vec::new(),
             panel_places: false,
             panel_mains: false,
+            device_lists: false,
+            device_lists_auxs: false,
             format: ReferenceFormat::default(),
         }
     }

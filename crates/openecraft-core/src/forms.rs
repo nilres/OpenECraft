@@ -885,15 +885,12 @@ pub fn draw_layout(d: &mut dyn Draw, layout: &FormLayout, t: &crate::model::repo
     let first = |text: &str| prj.languages.first(&|_| page_value(text));
     draw_items(d, &in_languages(&layout.header, prj, &page_value), o, 1.0, &Context { logo, page_type, value: &first });
     let bounds = items_bounds(&layout.row);
-    let mut at = o + layout.first_row;
+    let origins = row_origins(layout, t, o);
     // The total row and the carried sums come after the rows of the page.
     let total = (!t.totals.is_empty()).then_some((&t.totals, RowMark { kind: RowKind::Sum, level: 0 }));
     let rows = t.rows.iter().enumerate().map(|(ri, row)| (row, t.marks.get(ri).copied().unwrap_or_default()));
-    for (ri, (row, mark)) in rows.chain(total).enumerate() {
-        let own = match mark.kind {
-            RowKind::Row => None,
-            kind => layout.drawing(kind == RowKind::Sum, mark.level),
-        };
+    for (ri, ((row, mark), at)) in rows.chain(total).zip(origins).enumerate() {
+        let own = own_drawing(layout, mark);
         // The text of a heading or of sums stands after the cells of the columns.
         let fill_row = |text: &str| match (own, row.get(t.keys.len())) {
             (Some(_), Some(heading)) => fill_row(&text.replace("{heading}", &heading.replace('{', "{{").replace('}', "}}")), &t.keys, &t.headers, row),
@@ -903,8 +900,27 @@ pub fn draw_layout(d: &mut dyn Draw, layout: &FormLayout, t: &crate::model::repo
         if let (Some(Some((page, _))), Some((a, b)), None) = (t.targets.get(ri), bounds, own) {
             d.link(at + a, at + b, *page);
         }
-        at = at + own.and_then(|r| r.step).unwrap_or(layout.step);
     }
+}
+
+/// What a form draws for a heading or sums in place of its row.
+fn own_drawing(layout: &FormLayout, mark: RowMark) -> Option<&RowDrawing> {
+    match mark.kind {
+        RowKind::Row => None,
+        kind => layout.drawing(kind == RowKind::Sum, mark.level),
+    }
+}
+
+/// Where [`draw_layout`] draws each row of the table, and the total row behind them.
+pub fn row_origins(layout: &FormLayout, t: &crate::model::report_blocks::PageTable, o: P) -> Vec<P> {
+    let mut at = o + layout.first_row;
+    let mut out = vec![at];
+    for ri in 0..t.rows.len() {
+        let own = own_drawing(layout, t.marks.get(ri).copied().unwrap_or_default());
+        at = at + own.and_then(|r| r.step).unwrap_or(layout.step);
+        out.push(at);
+    }
+    out
 }
 
 /// Smallest rectangle around form items (texts by their estimated width).

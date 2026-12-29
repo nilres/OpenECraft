@@ -3394,6 +3394,72 @@ fn report_blocks_that_still_fit_their_rows_cost_no_copy_of_the_project_after_an_
     assert_eq!(s.prj.pages.len(), pages);
 }
 
+/// Roadmap F07.5: every device is referred to at the page that has its row, also after the list got a page more.
+#[test]
+fn the_references_to_the_device_list_stay_right_when_it_grows_by_a_page() {
+    use openecraft_core::model::ReportKind;
+    use openecraft_core::{references, render::list_places, report_blocks, symbols::Func};
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.xref.device_lists = true;
+    prj.pages.retain(|p| p.kind != PageKind::Report(ReportKind::DeviceList.into()));
+    let mut s = Session::new(prj, None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    // In front of the schematic, so that a page more moves every other one.
+    openecraft_core::ops::add_page(&mut s.prj.test_edit(), PageKind::Report(ReportKind::DeviceList.into()), 1);
+    report_blocks::continue_page(&mut s.prj.test_edit(), &s.analysis, 1, false).unwrap();
+    s.commit(true);
+    s.refresh(&plugins, false);
+    s.commit(true);
+    s.refresh(&plugins, false);
+    // The pages the main functions of each device refer to, checked against the rows of these pages.
+    let checked = |s: &Session| -> Vec<(String, usize)> {
+        let (prj, an) = (&s.prj.project, &s.analysis);
+        list_places::keep(prj, &an.index, an);
+        let mut out = Vec::new();
+        for (tag, d) in an.index.devices.iter() {
+            let Some(l) = d.mains.first() else { continue };
+            let symbol = prj.pages[l.page].symbols.iter().find(|x| x.id == l.sym_id).unwrap();
+            let def = prj.symbol(&symbol.sym).unwrap();
+            if !matches!(symbol.func(&def), Func::Main { .. }) {
+                continue;
+            }
+            let refs = references::shown(prj, &an.index, l.page, &def, symbol);
+            let lists: Vec<usize> = refs.iter().filter_map(|r| r.page).filter(|p| prj.pages[*p].kind == PageKind::Report(ReportKind::DeviceList.into())).collect();
+            assert_eq!(lists.len(), 1, "{tag}");
+            let rows = report_blocks::page_table(prj, an, lists[0]).unwrap();
+            assert!(rows.rows.iter().any(|r| r.iter().any(|c| c == tag)), "{tag} is on page {}", lists[0]);
+            out.push((tag.clone(), lists[0]));
+        }
+        out
+    };
+    let before = checked(&s);
+    assert!(!before.is_empty());
+    let pages = s.prj.pages.len();
+    // More parts at the first device push the others to a new page.
+    let first = s.analysis.index.sorted_tags()[0].clone();
+    s.edit(openecraft_core::engine::Origin::default(), "parts", |p| {
+        let part = openecraft_core::model::PartRef { number: "GEN.MCB-1P-C6".into(), ..Default::default() };
+        p.devices.entry(first.clone()).or_default().parts.extend(vec![part; 40]);
+    });
+    s.refresh(&plugins, false);
+    // A window that draws before the next refresh keeps places by the pages of now in the index of before.
+    list_places::keep(&s.prj.project, &s.analysis.index, &s.analysis);
+    s.refresh(&plugins, false);
+    assert!(s.analysis_current());
+    assert!(s.prj.pages.len() > pages, "the list has a page more");
+    let after = checked(&s);
+    assert_ne!(after, before);
+    s.undo();
+    s.refresh(&plugins, false);
+    // A window that draws before the next refresh keeps places by the pages of now in the index of before.
+    list_places::keep(&s.prj.project, &s.analysis.index, &s.analysis);
+    s.refresh(&plugins, false);
+    assert!(s.analysis_current());
+    assert_eq!((s.prj.pages.len(), checked(&s)), (pages, before));
+}
+
 #[test]
 fn report_blocks_that_follow_without_a_change_do_not_hold_back_the_checks() {
     use openecraft_core::model::ReportKind;
