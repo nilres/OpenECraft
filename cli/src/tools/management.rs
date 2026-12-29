@@ -888,6 +888,8 @@ fn extract_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
     let prj = s.project()?;
     let pages = subproject::select_pages(prj, &page_list(a), a.str("structure").unwrap_or_default())?;
     let mut edited = prj.clone();
+    // The references to the panel layout go along too.
+    openecraft_core::render::mounting_page::install();
     let sub = subproject::extract(&mut edited, a.req("name"), a.str("description").unwrap_or_default(), &pages, &today())?;
     let path = Path::new(a.req("path"));
     s.may_replace(path)?;

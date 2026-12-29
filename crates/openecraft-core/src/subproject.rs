@@ -3,7 +3,8 @@
 //! there (by a colleague or a subcontractor) and inserted again. While a subproject
 //! is out its pages are locked in the main project; inserting replaces them with the
 //! edited pages. Ids created in the subproject come from a range reserved for it, so
-//! they cannot collide with ids created in the main project meanwhile.
+//! they cannot collide with ids created in the main project meanwhile. The cross references to
+//! pages that stay in the main project go along as texts (`references::external`).
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
@@ -98,13 +99,14 @@ pub fn extract(prj: &mut Project, name: &str, description: &str, pages: &[u64], 
         }
     }
 
+    let references = crate::references::external::collect(prj, &chosen);
     let mut sub = prj.clone();
     sub.pages.retain(|p| chosen.contains(&p.id));
     // The switched-off pages stay here; what is switched off on the chosen ones goes along with its data.
     sub.drop_switched_off_pages();
     sub.with_all_options(|sub| keep_used(sub, prj));
     sub.subprojects = Subprojects {
-        parent: Some(Parent { project: prj.info.name.clone(), name: name.into(), pages: pages.to_vec(), exported: date.into() }),
+        parent: Some(Parent { project: prj.info.name.clone(), name: name.into(), pages: pages.to_vec(), exported: date.into(), references }),
         ..Default::default()
     };
     sub.info.name = name.into();

@@ -366,6 +366,14 @@ D'autres options écrivent les renvois *Entre parenthèses* (`(/3.4)`), avec la 
 renvois vers les vues d'ensemble, les rapports ou l'implantation d'armoire leur propre marque. Toutes changent
 chaque renvoi du projet d'un coup.
 
+**Sous-projets.** Dans un sous-projet, les fonctions et les points d'interruption continuent de nommer leurs
+correspondants sur les pages restées dans le projet principal, comme ils le faisaient là-bas : un contact sa bobine, une
+bobine ses contacts dans son image de contacts, un point d'interruption les points dont il fait partie. Ces renvois sont des
+textes, car les pages auxquelles ils mènent ne sont pas dans le fichier ; le préfixe *Projet principal d'un sous-projet*
+les marque, et la vérification ne signale pas un tel correspondant comme manquant. Ils montrent l'état au moment de
+l'extraction des pages et disparaissent dès que le sous-projet est inséré. Ceux vers la liste des appareils sont
+omis. `list_cross_references` les nomme `external` ; préfixe : `set_cross_references --prefixes '{"external":"^"}'`.
+
 Les bobines et les relais thermiques dessinent leur image de contacts sous le symbole, à
 droite de ses points de connexion, de sorte qu'elle laisse libres les conducteurs de tous
 les pôles. *Image de contacts des bobines et des relais thermiques* la désactive ; *Aussi

@@ -66,6 +66,7 @@ mod sizing_nfpa;
 mod solar_strings;
 mod opened_terminals;
 mod strips;
+mod subproject;
 mod svg;
 mod standards;
 mod text;

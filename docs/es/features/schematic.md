@@ -366,6 +366,14 @@ Otras opciones escriben las referencias *Entre paréntesis* (`(/3.4)`), con la *
 las referencias a vistas generales, informes o al diseño del armario una marca propia. Todas cambian a la vez
 cada referencia del proyecto.
 
+**Subproyectos.** En un subproyecto las funciones y los puntos de interrupción siguen nombrando sus contrapartes en las
+páginas que quedaron en el proyecto principal, como lo hacían allí: un contacto su bobina, una bobina sus contactos en
+su imagen de contactos, un punto de interrupción los puntos a los que pertenece. Estas referencias son textos, porque las
+páginas a las que llevan no están en el archivo; el prefijo *Proyecto principal de un subproyecto* las marca, y la
+comprobación no avisa de que falte una contraparte así. Muestran el estado en el momento de extraer las páginas y
+desaparecen en cuanto se inserta el subproyecto. Las de la lista de dispositivos no se incluyen.
+`list_cross_references` las nombra `external`; prefijo: `set_cross_references --prefixes '{"external":"^"}'`.
+
 Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
 derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
 polos. *Imagen de contactos de bobinas y relés térmicos* la desactiva; *También para

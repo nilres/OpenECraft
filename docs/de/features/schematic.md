@@ -363,6 +363,14 @@ Seite von `=A1+CAB1` ist ein Ziel in `=A1+CAB2` dann `+CAB2/3.4`. *Präfix nach 
 Querverweisen auf Übersichten, Auswertungen oder den Schaltschrankaufbau ein eigenes Zeichen. Alle ändern jeden
 Querverweis des Projekts auf einmal.
 
+**Teilprojekte.** In einem Teilprojekt nennen die Funktionen und Unterbrechungspunkte weiter ihre Gegenstücke auf den
+Seiten, die im Hauptprojekt geblieben sind, so wie dort: ein Kontakt seine Spule, eine Spule ihre Kontakte in ihrem
+Kontaktspiegel, ein Unterbrechungspunkt die Punkte, zu denen er gehört. Diese Querverweise sind Texte, denn die Seiten, zu
+denen sie führen, sind nicht in der Datei; das Präfix *Hauptprojekt eines Teilprojekts* kennzeichnet sie, und die
+Prüfung meldet ein solches Gegenstück nicht als fehlend. Sie zeigen den Stand beim Auslagern der Seiten und sind weg,
+sobald das Teilprojekt eingefügt ist. Die zur Betriebsmittelliste fehlen. `list_cross_references` nennt sie als
+`external`; Präfix: `set_cross_references --prefixes '{"external":"^"}'`.
+
 Spulen und Motorschutzrelais zeichnen ihren Kontaktspiegel unter dem Symbol, rechts
 seiner Anschlusspunkte, so dass er die Leiter aller Pole frei lässt. *Kontaktspiegel von
 Spulen und Motorschutzrelais* schaltet ihn ab; *Auch für andere Geräte mit

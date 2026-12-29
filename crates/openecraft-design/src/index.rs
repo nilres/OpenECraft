@@ -341,7 +341,9 @@ impl Index {
             let mine = sources.iter().any(|s| s.sym_id == me);
             return self.interruption_points(prj, name).into_iter().filter(|l| source(l) != mine).collect();
         }
-        let all = if self.by_hand.contains_key(name) { self.interruption_points(prj, name) } else { self.near_points(prj, name, me) };
+        // In a subproject the counterparts need not be on the next page.
+        let mut all = if self.by_hand.contains_key(name) || crate::references::external::any(prj) { self.interruption_points(prj, name) } else { self.near_points(prj, name, me) };
+        crate::references::external::retain_joined(prj, name, me, &mut all);
         let Some(at) = all.iter().position(|l| l.sym_id == me) else { return Vec::new() };
         match prj.xref.interruptions {
             InterruptionMode::All => all.into_iter().filter(|l| l.sym_id != me).collect(),
