@@ -192,7 +192,8 @@ A check is an incremental query that returns **findings**. Built-in checks and t
 - **Cancelled runs.** An edit cancels the run of the checks of the state before. No other check starts then, and those
   that take long in a large project (the readability of the pages, the simulation, the sizing and the short-circuit
   calculation) ask for the cancel in their loops (`ext::cancel::cancelled`), also on the threads they use. A check that
-  was told so gives no findings at all, never a part of them, and nothing of it is kept.
+  was told so gives no findings at all, never a part of them, and nothing of it is kept. The table of a report that a
+  check asks for is kept for others, so it is always made whole (`cancel::uncancelled`).
 - **Scoped runs.** A run takes a scheme and a scope, an object set (a selection, the pages chosen, a function, or
   the whole project; [E-15-016](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/15-checks.md), [E-15-023](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/15-checks.md)). A
   check declares whether it is *local* (its findings depend only on the objects it is asked about and their

@@ -3,7 +3,8 @@
 //! threads the check spreads its work over ([`crate::parallel`]).
 //!
 //! A loop that asks [`cancelled`] and ends early gives half a result. That is no harm: who asked was told so ([`seen`]),
-//! and the run then drops the result of the whole check. So no function that keeps its result beyond the check may ask.
+//! and the run then drops the result of the whole check. So what is kept beyond the check, such as the table of a report,
+//! is made [`uncancelled`].
 
 use std::cell::Cell;
 
@@ -33,6 +34,13 @@ pub fn until<R>(ask: &(dyn Fn() -> bool + Sync), f: impl FnOnce() -> R) -> (R, b
     let _restore = Restore(CANCELLED.replace(Some(ask)), SEEN.replace(false));
     let result = f();
     (result, SEEN.get())
+}
+
+/// Runs `f` as if outside of a run: in it [`cancelled`] never says yes. For a result that is kept for others than the check
+/// that asked for it, which must be whole. What the check itself was told stays as it was.
+pub fn uncancelled<R>(f: impl FnOnce() -> R) -> R {
+    let _restore = Restore(CANCELLED.replace(None), SEEN.replace(false));
+    f()
 }
 
 /// Whether the run this thread works for is cancelled; never outside of [`until`].

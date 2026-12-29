@@ -34,3 +34,12 @@ fn the_threads_that_work_for_a_run_hear_of_its_cancel() {
     assert_eq!(par_map_n(&items, 2, |_| cancelled()), vec![false; 4]);
     assert!(!cancelled() && !super::seen());
 }
+
+/// What is kept for others is made whole inside a cancelled run, and the run is cancelled as before after it.
+#[test]
+fn what_is_made_uncancelled_hears_of_no_cancel() {
+    use crate::parallel::par_map_n;
+    let made = || super::uncancelled(|| (cancelled(), par_map_n(&[1, 2], 2, |_| cancelled())));
+    assert_eq!(until(&|| true, made), ((false, vec![false; 2]), false));
+    assert_eq!(until(&|| true, || (cancelled(), made().0, super::seen(), cancelled())), ((true, false, true, true), true));
+}
