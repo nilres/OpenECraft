@@ -235,7 +235,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// The project can have display languages ([`translation::Languages::display`]) and a free text the languages it
 /// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
 /// The bus systems have further kinds ([`devdesc::BusKind`], roadmap F10.3), which the builds before cannot read, and a
-/// station and a bus port network data ([`plc_hw::PortNet`]), which they would drop on a save. The
+/// station and a bus port network data ([`plc_hw::PortNet`]), and a card plugged into its head station bus ports managed
+/// there ([`PlcCard::ports_at_head`]), which they would drop on a save. The
 /// project has schemes of the numbering with PLC data ([`plc_hw::numbering`], F10.11) and a format of its own for the wire numbers at PLC points
 /// ([`WireNumbering::plc_format`]), which they would drop too.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
@@ -3237,6 +3238,9 @@ pub struct PlcCard {
     /// Placed on or integrated in the head station of its rack, not beside it.
     #[serde(skip_serializing_if = "is_zero")]
     pub on_head: bool,
+    /// The bus ports of a card plugged into its head station are managed there, with those of the head (F10.3).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub ports_at_head: bool,
     /// Key of the card in the manual order of its rack (`sort_key`); empty: after the keyed ones, by slot.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub sort_key: String,
