@@ -251,6 +251,9 @@ impl From<std::io::Error> for AppError {
         if e.kind() == std::io::ErrorKind::InvalidInput {
             return AppError::new(StatusCode::UNPROCESSABLE_ENTITY, e.to_string());
         }
+        if e.kind() == std::io::ErrorKind::AlreadyExists {
+            return AppError::new(StatusCode::CONFLICT, e.to_string()).code(error_codes::NAME_CONFLICT);
+        }
         log::error!("storage error: {e}");
         AppError::new(StatusCode::INTERNAL_SERVER_ERROR, format!("storage error: {e}"))
     }

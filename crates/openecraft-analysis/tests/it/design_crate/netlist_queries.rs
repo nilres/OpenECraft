@@ -795,6 +795,29 @@ fn a_symbol_off_its_wires_computes_the_connections_of_its_nets_again() {
     assert!(owners.len() < 5 && legacy(&prj) == before);
 }
 
+/// Another tag of a symbol changes its page only: what the connections read of the nets is taken again for the pages owning
+/// a net on it, not for every page.
+#[test]
+fn a_retagged_symbol_reads_the_nets_of_the_owners_on_its_page_again_only() {
+    let mut prj = openecraft_core::sample::bench_project(40, 3);
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let at = 21;
+    let si = prj.pages[at].symbols.iter().position(|s| s.tag.starts_with("-P")).unwrap();
+    let owners = owners_where(&prj, |n| n.pins.iter().any(|p| p.page == at) || n.wires.iter().any(|w| w.0 == at));
+    assert!(owners.contains(&at) && owners.len() < 5, "{owners:?}");
+    let names = ["page_nets", "page_paths", "page_joints", "page_cables", "page_conns"];
+    let ran = names.map(|n| q.recomputed(n));
+    prj.pages[at].symbols[si].set_tag("-P987".to_string());
+    assert_same(&prj, &mut q, "retagged");
+    for (name, ran) in names.into_iter().zip(ran) {
+        let again = q.recomputed(name) - ran;
+        assert!(again <= owners.len(), "{name}: {again} pages, the nets are on {owners:?}");
+    }
+    assert!(q.recomputed("page_nets") > ran[0], "the owners are read again");
+    assert_eq!(q.entries(), fresh_entries(&prj));
+}
+
 #[test]
 fn an_edit_of_a_cable_or_strip_computes_the_connections_that_read_it_again() {
     let mut prj = openecraft_core::sample::bench_project(40, 3);

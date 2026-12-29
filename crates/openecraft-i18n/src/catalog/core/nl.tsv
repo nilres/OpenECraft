@@ -94,6 +94,7 @@ Accuracy	Nauwkeurigheid
 Accuracy class	Nauwkeurigheidsklasse
 Activate option {} first: it hides content of these pages	Activeer eerst optie {}: deze verbergt inhoud van deze pagina's
 Activate option {} in the target project first	Activeer eerst optie {} in het doelproject
+Active channel of a safety pair	Actief kanaal van een veiligheidspaar
 Active representation types	Actieve weergavetypen
 Actuated by	Bediend door
 Actuation	Bediening
@@ -1080,6 +1081,7 @@ Last inspection	Laatste keuring
 Last revision	Laatste revisie
 Latching	Vergrendelend
 Latitude is within ±90° and longitude within ±180°	De breedtegraad ligt binnen ±90° en de lengtegraad binnen ±180°
+Layout {}	Layout {}
 Lead time (days)	Levertijd (dagen)
 Leakage current	Lekstroom
 Leakage line	Lekolieleiding
@@ -1457,7 +1459,6 @@ Only revisions that are not released can be submitted	Alleen revisies die niet z
 Only symbols of the symbol library can be scaled	Alleen symbolen uit de symboolbibliotheek kunnen worden geschaald
 Only {}	Alleen {}
 Only {} of {} items were sent: {} cannot be written ({})	Slechts {} van {} items zijn verzonden: kan {} niet schrijven ({})
-Open	Open
 Open area	Open ruimte
 Open connection point {} ({})	Open aansluitpunt {} ({})
 Open connection points of terminals on a jumper	Open aansluitpunten van klemmen aan een brug
@@ -1959,6 +1960,8 @@ Safe torque off (STO)	Safe torque off (STO)
 Safety	Veiligheid
 Safety and security	Veiligheid en beveiliging
 Safety category	Veiligheidscategorie
+Safety channel pair {} of card {} has no active point	Veiligheidskanaalpaar {} van kaart {} heeft geen actief punt
+Safety channel pair {} of card {} has {} active points	Veiligheidskanaalpaar {} van kaart {} heeft {} actieve punten
 Safety function {} has no subsystems	Veiligheidsfunctie {} heeft geen subsystemen
 Safety function {} reaches PL {}, PL {} is required	Veiligheidsfunctie {} bereikt PL {}, PL {} is vereist
 Safety function {}: {}	Veiligheidsfunctie {}: {}
@@ -2061,6 +2064,7 @@ Signal name	Signaalnaam
 Signed by	Ondertekend door
 Signed on	Ondertekend op
 Silencer	Geluiddemper
+Simulation {}, step {}: stopped within {}, the circuit and the program of the PLC have too much to compute; the steps after it are not played	Simulatie {}, stap {}: gestopt in {}, de schakeling en het PLC-programma hebben te veel te berekenen; de stappen erna worden niet afgespeeld
 Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simulatie {}, stap {}: de stroom van {} is {} A, verwacht was minder dan {} A
 Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simulatie {}, stap {}: de stroom van {} is {} A, verwacht was meer dan {} A
 Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simulatie {}, stap {}: het vermogen van {} is {} W, verwacht was minder dan {} W
@@ -2071,6 +2075,7 @@ Simulation {}, step {}: {} cannot be operated by hand	Simulatie {}, stap {}: {} 
 Simulation {}, step {}: {} does not turn forward	Simulatie {}, stap {}: {} draait niet rechtsom
 Simulation {}, step {}: {} does not turn in reverse	Simulatie {}, stap {}: {} draait niet linksom
 Simulation {}, step {}: {} does not work, expected to work	Simulatie {}, stap {}: {} werkt niet, maar zou moeten werken
+Simulation {}, step {}: {} goes beyond the {} s a scenario may take; the steps from here on are not played	Simulatie {}, stap {}: {} gaat over de {} s heen die een scenario mag duren; de stappen vanaf hier worden niet afgespeeld
 Simulation {}, step {}: {} is not a device of the circuit	Simulatie {}, stap {}: {} is geen apparaat van de schakeling
 Simulation {}, step {}: {} is off, expected on	Simulatie {}, stap {}: {} is uit, verwacht was aan
 Simulation {}, step {}: {} is on, expected off	Simulatie {}, stap {}: {} is aan, verwacht was uit
@@ -2271,6 +2276,7 @@ Texts of further placements dropped, as their functions have others: {}	Teksten 
 Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen die een parameter van het geplaatste symbool tonen
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De 3D-macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The DXF file contains nothing that can be imported	Het DXF-bestand bevat niets wat kan worden geïmporteerd
+The DXF file is incomplete: its end is missing	Het DXF-bestand is onvolledig: het einde ontbreekt
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Het FreeCAD-document bevat geen apparaten van OpenECraft (objecten met de eigenschap OEC_Tag)
 The ID {} ({}) is used more than once	Het ID {} ({}) wordt meer dan eens gebruikt
 The KiCad symbol library has no symbols	De KiCad-symboolbibliotheek bevat geen symbolen
@@ -2311,6 +2317,7 @@ The demo project: PLC inputs and outputs, panel layout of the enclosure with rai
 The drawing has more than one symbol (block OEC_SYMBOL)	De tekening heeft meer dan één symbool (blok OEC_SYMBOL)
 The drawing has more than {} MB	De tekening is groter dan {} MB
 The drawing has more than {} objects	De tekening heeft meer dan {} objecten
+The drawing has more than {} points	De tekening heeft meer dan {} punten
 The drawing of page {} cannot be read: {}	De tekening van pagina {} kan niet worden gelezen: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	De tekening van {} bladen is groter dan het tekengebied van de pagina: de optie om in te passen verkleint ze
 The drawing refers to the block {}, which it does not define	De tekening verwijst naar het blok {}, dat zij niet definieert
@@ -2373,6 +2380,7 @@ The missing history of {} library items was added to the master library	De ontbr
 The netlist has no component {} with connected pins	De netlijst heeft geen component {} met aangesloten pennen
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	De netlijst heeft geen connectoren (referenties J, P, X, CN, TB): geef de componenten op waarvan de pennen de aansluitingen van de printplaat zijn
 The next free id is already in use	De volgende vrije ID is al in gebruik
+The number of the simulation step is too large: {}	Het getal van de simulatiestap is te groot: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Het nummeringsschema dat voor de revisie-index is gekozen, staat in geen enkele norm van het project meer en geldt niet: kies een ander of herstel het bestand
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Het nummeringsschema van de soort {} komt uit norm {}, verder omlaag in de lijst dan {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het nummeringsschema van de soort {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
@@ -2436,6 +2444,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	De schaal moet groter zijn dan 0
 The scheme needs a name	Het schema heeft een naam nodig
 The separator of join stays its first argument	Het scheidingsteken van join blijft zijn eerste argument
+The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	De simulatie is bij {} s gestopt in de stap {}: de schakeling en het PLC-programma hebben te veel te berekenen. Wacht korter of geef de PLC een langere cyclus
 The slanted walls of {} rooms: they got corners at right angles	De schuine wanden van {} ruimtes: ze hebben rechte hoeken gekregen
 The subproject needs a name	Het deelproject heeft een naam nodig
 The symbol has no connection points.	Het symbool heeft geen aansluitpunten.
@@ -2660,6 +2669,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Wa
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Waar {} draden die op een verwijzing eindigen verdergaan: geen verwijzing van het andere blad wijst terug
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Welke verwijzing een draad op het andere blad voortzet: {} paren verwijzingen zijn in hun volgorde verbonden
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Wie de laatste revisie goedkeurde (beoordeling); {rev.2.approved_by}: die daarvoor
+Whole drawing	Hele tekening
 Width (mm)	Breedte (mm)
 Winding connection	Wikkelingschakeling
 Wire assigned to unknown cable {}	Draad toegewezen aan onbekende kabel {}
@@ -2682,6 +2692,7 @@ Wiring machine job list (CSV)	Opdrachtenlijst voor draadbewerkingsmachines (CSV)
 Wiring marks	Bedradingsmarkeringen
 Wiring problem {} – {}: {}	Bedradingsprobleem {} – {}: {}
 With the reference drawings themselves (with reference)	Met de referentietekeningen zelf (met referentie)
+With the step {} the simulated time is longer than the {} s one call or scenario may take	Met de stap {} is de gesimuleerde tijd langer dan de {} s die één aanroep of scenario mag duren
 Within a suite, free-standing	Binnen een rij, vrijstaand
 Within a suite, wall mounted	Binnen een rij, wandmontage
 Within a suite, wall mounted, roof covered	Binnen een rij, wandmontage, dak afgedekt
@@ -2823,7 +2834,6 @@ yellow	geel
 {} and {} are not selective	{} en {} zijn niet selectief
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} en {} hebben beide resultaten in het inspectie- en testrapport; wis eerst die van een van beide
 {} and {} join more than one connection	{} en {} verbinden meer dan één verbinding
-{} busbar systems have no short-circuit withstand data	{} railsystemen hebben geen gegevens over kortsluitvastheid
 {} cannot be changed	{} kan niet worden gewijzigd
 {} cannot be removed	{} kan niet worden verwijderd
 {} cannot be renamed	{} kan niet worden hernoemd
@@ -2936,7 +2946,6 @@ yellow	geel
 {} placed properties converted to property keys	{} geplaatste eigenschappen omgezet in eigenschapssleutels
 {} planned devices are not in the schematic yet	{} geplande apparaten staan nog niet in het schema
 {} poles	{} polen
-{} protective devices of the mains have no breaking capacity data	{} beveiligingsapparaten van het net hebben geen gegevens over het uitschakelvermogen
 {} regions were left out: a region cannot belong to a model option	{} gebieden zijn weggelaten: een gebied kan niet bij een modeloptie horen
 {} report references converted to report names	{} rapportverwijzingen omgezet in rapportnamen
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} revisieregels van bibliotheekitems konden niet naar de geschiedenis van de projectmap worden geschreven en zijn opgegeven

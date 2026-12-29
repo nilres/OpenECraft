@@ -133,3 +133,58 @@ fn a_session_without_a_folder_or_a_runner_has_nothing_to_wait_for() {
     rename_page(&mut s, 0, "First");
     assert!(s.is_settled() && s.fold_committed());
 }
+
+/// The write of a branch does not come back: nothing that needs its file waits for it on the window's thread.
+#[test]
+fn a_branch_is_settled_once_its_file_has_the_steps_or_failed() {
+    let (gated, mut s) = gated();
+    s.create_branch("b").unwrap();
+    s.enter_branch("b").unwrap();
+    assert!(s.is_settled());
+    gated.set(|g| g.pass = Some(0));
+    rename_page(&mut s, 0, "First");
+    assert!(!s.settle(true, true) && s.is_folding());
+    gated.open();
+    until_settled(&mut s);
+    s.stop_settling();
+    assert!(s.is_settled() && !s.dirty());
+    // A write that fails is told; it does not keep the window waiting.
+    gated.set(|g| g.full = true);
+    rename_page(&mut s, 0, "Second");
+    until_settled(&mut s);
+    s.stop_settling();
+    assert!(s.is_settled() && s.dirty());
+    gated.set(|g| g.full = false);
+    s.leave_branch().unwrap();
+    s.enter_branch("b").unwrap();
+    assert_eq!(names(&s.prj)[0], "Second");
+}
+
+/// After a sync of the library: the fold is started and not waited for.
+#[test]
+fn a_fold_is_started_without_a_wait() {
+    let (gated, mut s) = gated();
+    rarely(&mut s);
+    gated.set(|g| g.pass = Some(0));
+    rename_page(&mut s, 0, "First");
+    s.fold_soon();
+    assert!(s.folding.is_some());
+    rename_page(&mut s, 1, "Second");
+    s.fold_soon();
+    gated.open();
+    s.finish_fold();
+    s.fold_soon();
+    s.finish_fold();
+    assert_eq!(names(&open(gated.fs.clone()).prj), ["First", "Second"]);
+    // One that failed a moment ago is not tried again.
+    s.set_clock(|| 1);
+    gated.set(|g| g.full = true);
+    rename_page(&mut s, 0, "Third");
+    until_settled(&mut s);
+    s.stop_settling();
+    let writes = s.store_writes();
+    gated.set(|g| g.full = false);
+    s.fold_soon();
+    s.fold_settled();
+    assert!(s.folding.is_none() && s.store_writes() == writes && s.folder_failed());
+}

@@ -1,10 +1,13 @@
 //! Copies of stored projects from before their first save in a newer file format
 //! (D-R5): `.backups/<name>/format<N>/` in the data directory holds the folder of the
-//! project and its state file as they were. No project has a name that starts with a dot
+//! project and its state file as they were. Beside them `changed-<revision>/` holds the files
+//! another program had changed and the save of this revision replaced. No project has a name that starts with a dot
 //! (`openecraft_core::collab::stored_name`), so nothing there is listed, opened or served.
 
 use crate::store::{index, state_file, State};
+use openecraft_core::fsys;
 use openecraft_core::model::FileFormat;
+use openecraft_core::storage::Files;
 use openecraft_core::store::layout::copy_folder;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -27,18 +30,10 @@ pub fn keep(dir: &Path, name: &str, to: FileFormat) -> io::Result<Option<PathBuf
         return Ok(None);
     }
     let backups = dir.join(DIR).join(name);
-    std::fs::create_dir_all(&backups)?;
-    let mut n = 0;
-    let backup = loop {
-        let backup = backups.join(if n == 0 { format!("format{from}") } else { format!("format{from}.{n}") });
-        if !backup.try_exists()? {
-            break backup;
-        }
-        if same(dir, &backup, name, &bytes)? {
-            return Ok(None);
-        }
-        n += 1;
-    };
+    let (backup, kept) = place(&backups, &format!("format{from}"), |backup| same(dir, backup, name, &bytes))?;
+    if kept {
+        return Ok(None);
+    }
     let part = backups.join("incomplete.tmp");
     let made = copy(dir, name, &part).and_then(|()| rename(&part, &backup));
     if let Err(e) = made {
@@ -46,6 +41,61 @@ pub fn keep(dir: &Path, name: &str, to: FileFormat) -> io::Result<Option<PathBuf
         return Err(e);
     }
     Ok(Some(backup))
+}
+
+/// Keeps the `files` of the project `name` another program changed, by their paths in its folder, before the save of
+/// `revision` replaces them: they are on the disk when it returns. Gives the folder they are in, as a path in the data
+/// directory; one that holds them already (a save that failed after the copy) is taken again.
+pub fn keep_changed(dir: &Path, name: &str, revision: u64, files: &Files) -> io::Result<String> {
+    let backups = dir.join(DIR).join(name);
+    let holds = |backup: &Path| {
+        for (path, content) in files {
+            match std::fs::read(backup.join(path)) {
+                Ok(kept) if kept == *content => {}
+                Ok(_) => return Ok(false),
+                Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(false),
+                Err(e) => return Err(e),
+            }
+        }
+        Ok(true)
+    };
+    let (backup, kept) = place(&backups, &format!("changed-{revision}"), holds)?;
+    if !kept {
+        let part = backups.join("incomplete.tmp");
+        let made = clear(&part).and_then(|()| files.iter().try_for_each(|(path, content)| fsys::write_durable(&fsys::Native, &part.join(path), content))).and_then(|()| rename(&part, &backup));
+        if let Err(e) = made {
+            let _ = std::fs::remove_dir_all(&part);
+            return Err(e);
+        }
+    }
+    let folders = files.keys().filter_map(|path| backup.join(path).parent().map(Path::to_path_buf));
+    fsys::flush_folders(&fsys::Native, dir, folders);
+    Ok(format!("{DIR}/{name}/{}", backup.file_name().unwrap_or_default().to_string_lossy()))
+}
+
+/// The folder in `backups` for a copy named `base`: the first free name (`base`, `base.1`, …), or one that has the copy
+/// already (`same`), which is told.
+fn place(backups: &Path, base: &str, same: impl Fn(&Path) -> io::Result<bool>) -> io::Result<(PathBuf, bool)> {
+    std::fs::create_dir_all(backups)?;
+    let mut n = 0;
+    loop {
+        let backup = backups.join(if n == 0 { base.to_string() } else { format!("{base}.{n}") });
+        if !backup.try_exists()? {
+            return Ok((backup, false));
+        }
+        if same(&backup)? {
+            return Ok((backup, true));
+        }
+        n += 1;
+    }
+}
+
+/// Removes what a stopped copy left.
+fn clear(part: &Path) -> io::Result<()> {
+    match std::fs::remove_dir_all(part) {
+        Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e),
+        _ => Ok(()),
+    }
 }
 
 /// Removes the copies of the project `name`.
@@ -78,10 +128,7 @@ fn same(dir: &Path, backup: &Path, name: &str, bytes: &[u8]) -> io::Result<bool>
 
 /// Copies the folder and the state file of the project into the new folder `to`.
 fn copy(dir: &Path, name: &str, to: &Path) -> io::Result<()> {
-    match std::fs::remove_dir_all(to) {
-        Err(e) if e.kind() != io::ErrorKind::NotFound => return Err(e),
-        _ => {}
-    }
+    clear(to)?;
     copy_folder(&dir.join(name), &to.join(name)).map_err(io::Error::other)?;
     match std::fs::copy(state_file(dir, name), state_file(to, name)) {
         Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e),
@@ -91,7 +138,7 @@ fn copy(dir: &Path, name: &str, to: &Path) -> io::Result<()> {
 
 /// Renames the folder `from`. On Windows a virus scanner that reads the files just written
 /// keeps it from being renamed for a moment.
-fn rename(from: &Path, to: &Path) -> io::Result<()> {
+pub fn rename(from: &Path, to: &Path) -> io::Result<()> {
     for _ in 0..20 {
         match std::fs::rename(from, to) {
             Err(e) if cfg!(windows) && e.kind() == io::ErrorKind::PermissionDenied => std::thread::sleep(std::time::Duration::from_millis(50)),

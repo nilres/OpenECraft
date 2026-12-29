@@ -320,6 +320,7 @@ Identifying letter	Kódové písmeno
 Illuminance of the ceiling	Osvětlenost stropu
 Illuminance of the walls	Osvětlenost stěn
 Image	Obrázek
+Images (PNG, JPEG)	Obrázky (PNG, JPEG)
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje hardwarovou konfiguraci PLC z AutomationML (např. exportovanou z TIA Portal): stanice, moduly, adresy, podsítě, spojení portů a komentáře proměnných
 Inch	Palec
@@ -546,6 +547,7 @@ Not placed	Neumístěno
 Not rated	Nehodnoceno
 Not signed	Nepodepsáno
 Not tested	Nezkoušeno
+Not verified	Neověřeno
 Note	Poznámka
 Notes	Poznámky
 Number	Číslo
@@ -560,6 +562,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
+Open	Otevřené
 Open link	Otevřít odkaz
 Open the dialogs again that were open at exit in the reopened project	Ve znovu otevřeném projektu znovu otevřít dialogy otevřené při ukončení
 OpenECraft	OpenECraft
@@ -1050,6 +1053,7 @@ strip {} mm, {}	odizolovat {} mm, {}
 the disk is full	disk je plný
 the file exists already	soubor již existuje
 this is a folder	toto je složka
+unknown	neznámá
 yes	ano
 {} %	{} %
 {} (spare)	{} (rezerva)

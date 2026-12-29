@@ -1,0 +1,1 @@
+- **Macro projects:** a project marked as macro project (project property **Macro project**) generates its macros in one go: every macro box a window macro with its variant and representation type, every page with a **Macro: name** a page macro (**Insert › Generate macros**, `generate_macros`, `generate_macro_files`, `define_macro_box`).

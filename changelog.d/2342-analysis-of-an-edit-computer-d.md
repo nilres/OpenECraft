@@ -1,0 +1,1 @@
+- **Less work after an edit in large projects:** moving a symbol no longer goes through all routes of the panel layout to find that none changed, and another device tag reads the nets of the pages it touches again instead of those of every page (#2342).

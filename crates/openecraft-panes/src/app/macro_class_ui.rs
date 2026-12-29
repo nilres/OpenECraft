@@ -14,6 +14,7 @@ use openecraft_core::ops::Clip;
 use openecraft_core::symlib::{inputs, library_key, library_symbol};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu;
 use openecraft_ui::ui_kit::{card, card_header};
 
 /// A click or a field left in the lists of a macro; the numbers are places in its lists.
@@ -217,6 +218,8 @@ const CELL: f32 = 110.0;
 pub fn class_cards(ui: &mut egui::Ui, prj: &Project, m: &Macro, problems: &[String]) -> Vec<Change> {
     let id = egui::Id::unique(("macro_class", &m.name));
     let mut changes = Vec::new();
+    // Another macro may have a parameter of the same name.
+    let _parent = row_menu::within(("macro", &m.name));
     card(ui, |ui| {
         card_header(ui, tr("Parameters"));
         ui.weak(tr("Chosen when the macro is inserted, such as the number of outlets. A symbol input of the same name takes the value; the values of a list are separated by ;"));
@@ -253,6 +256,7 @@ fn parameters(ui: &mut egui::Ui, id: egui::Id, m: &Macro, changes: &mut Vec<Chan
         let id = id.with(("parameter", i));
         let mut set = |new: Parameter| left(changes, Change::SetParameter(i, new));
         let mut remove = false;
+        let menu = row_menu::begin(ui, ("parameter", &p.name));
         ui.horizontal_wrapped(|ui| {
             if let Some(name) = typed(ui, id.with("name"), &p.name, CELL, tr("Name")) {
                 set(Parameter { name, ..p.clone() });
@@ -279,6 +283,7 @@ fn parameters(ui: &mut egui::Ui, id: egui::Id, m: &Macro, changes: &mut Vec<Chan
             }
             remove = icons::button(ui, Icon::Delete, tr("Delete parameter")).clicked();
         });
+        menu.end(ui);
         if remove {
             changes.push(Change::RemoveParameter(i));
         }
@@ -314,9 +319,9 @@ fn value_cell(ui: &mut egui::Ui, id: egui::Id, p: &Parameter, value: Option<&str
     new.filter(|new| new.as_deref() != value)
 }
 
-/// A list with a header, of which only the visible rows are drawn.
-fn table(ui: &mut egui::Ui, id: egui::Id, titles: &[&str], widths: &[f32], rows: usize, mut row: impl FnMut(&mut egui::Ui, usize)) {
-    if rows == 0 {
+/// A list of `rows` with a header, of which only the visible ones are drawn.
+fn table<T: std::fmt::Debug>(ui: &mut egui::Ui, id: egui::Id, titles: &[&str], widths: &[f32], rows: &[T], mut row: impl FnMut(&mut egui::Ui, usize)) {
+    if rows.is_empty() {
         return;
     }
     let height = ui.spacing().interact_size.y;
@@ -326,9 +331,11 @@ fn table(ui: &mut egui::Ui, id: egui::Id, titles: &[&str], widths: &[f32], rows:
                 cell(ui, *width, |ui| ui.add(egui::Label::new(RichText::new(*title).strong()).truncate()));
             }
         });
-        egui::ScrollArea::vertical().id_salt(id.with("v")).max_height(12.0 * (height + ui.spacing().item_spacing.y)).show_rows(ui, height, rows, |ui, shown| {
+        egui::ScrollArea::vertical().id_salt(id.with("v")).max_height(12.0 * (height + ui.spacing().item_spacing.y)).show_rows(ui, height, rows.len(), |ui, shown| {
             for i in shown {
+                let menu = row_menu::begin(ui, ("macro class", row_menu::content(&rows[i])));
                 ui.horizontal(|ui| row(ui, i));
+                menu.end(ui);
             }
         });
     });
@@ -352,7 +359,7 @@ fn combinations(ui: &mut egui::Ui, id: egui::Id, m: &Macro, changes: &mut Vec<Ch
         }
     }
     let titles: Vec<&str> = columns.iter().map(|p| p.name.as_str()).chain([tr("Part")]).collect();
-    table(ui, id.with("combinations"), &titles, &vec![CELL; titles.len()], m.combinations.len(), |ui, row| {
+    table(ui, id.with("combinations"), &titles, &vec![CELL; titles.len()], &m.combinations, |ui, row| {
         let c = &m.combinations[row];
         for p in &columns {
             let id = id.with(("combination", row, &p.name));
@@ -418,7 +425,7 @@ fn offered(prj: &Project, m: &Macro, key: &str) -> Vec<String> {
 
 fn bindings(ui: &mut egui::Ui, id: egui::Id, prj: &Project, m: &Macro, changes: &mut Vec<Change>) {
     let widths = [1.5 * CELL, 2.0 * CELL, 3.0 * CELL];
-    table(ui, id.with("bindings"), &[tr("Object"), tr("Property"), tr("Expression")], &widths, m.bindings.len(), |ui, i| {
+    table(ui, id.with("bindings"), &[tr("Object"), tr("Property"), tr("Expression")], &widths, &m.bindings, |ui, i| {
         let (b, id) = (&m.bindings[i], id.with(("binding", i)));
         cell(ui, widths[0], |ui| {
             egui::ComboBox::from_id_salt(id.with("child")).width(widths[0]).truncate().selected_text(child_title(m, &b.child)).show_ui(ui, |ui| {

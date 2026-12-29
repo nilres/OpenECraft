@@ -139,7 +139,8 @@ fn edz_files_are_imported_with_their_pictures_and_macros() {
         w.push_archive_entry(sevenz_rust2::ArchiveEntry::new_file(name), Some(data)).unwrap();
     }
     let file = dir.join("logo.edz");
-    std::fs::write(&file, w.finish().unwrap().into_inner()).unwrap();
+    let edz = w.finish().unwrap().into_inner();
+    std::fs::write(&file, &edz).unwrap();
     let r = run(&mut s, "parts_import", json!({ "path": file.to_str().unwrap() })).unwrap();
     assert_eq!(r["imported"], 1);
     assert_eq!(r["attached"], json!([{ "number": "SIE.LOGO", "file": "logo.png" }, { "number": "SIE.LOGO", "file": "logo.ema" }]));
@@ -148,6 +149,14 @@ fn edz_files_are_imported_with_their_pictures_and_macros() {
     assert_eq!(logo.description, "Logic module");
     let files: Vec<(&str, AttachmentKind)> = logo.attachments.iter().map(|a| (a.name.as_str(), a.kind)).collect();
     assert_eq!(files, [("logo.png", AttachmentKind::Image), ("logo.ema", AttachmentKind::Other)]);
+    // Regression: the same EDZ file in a ZIP archive was taken for an enclosure package (#2379).
+    let mut zip = openecraft_core::zip::ZipWriter::new("2026-12-28");
+    zip.add("logo.edz", &edz);
+    let file = dir.join("logo_edz.zip");
+    std::fs::write(&file, zip.finish()).unwrap();
+    let srv = server();
+    let zipped = run(&mut session_with(&srv), "parts_import", json!({ "path": file.to_str().unwrap() })).unwrap();
+    assert_eq!((&zipped["imported"], &zipped["attached"]), (&r["imported"], &r["attached"]));
 }
 
 #[test]

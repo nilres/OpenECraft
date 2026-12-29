@@ -120,6 +120,24 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Kopie ohnehin aus diesen Ordnern übernimmt: Eine Verknüpfung zu einem Ordner, aus dem
   Projektordner hinaus oder ins Leere wird weggelassen, und die Antwort nennt sie in
   `left_out`. Dasselbe gilt für ein Archiv.
+- **Ein Projekt retten**: `rescue_project` speichert eine Kopie eines Projekts, das sich
+  nicht speichern oder öffnen lässt, weil es Zahlen enthält, die keine Datei aufnehmen
+  kann (NaN, unendlich, zu groß für das Feld). `--path <Datei>` nennt eine Projektdatei,
+  ein Archiv oder einen Projektordner, der sich nicht öffnen lässt; ohne die Angabe wird
+  das offene Projekt kopiert. Ohne `--output` listet es die Zahlen mit Feld und Objekt auf
+  und sagt, welche einen Wert brauchen (`needs_value`). Mit `--output <neue Datei>`
+  schreibt es die Kopie: Gezeichnete Positionen erhalten den Vorgabewert ihres Feldes,
+  ein fehlender Preis wird nicht gesetzt, und alle anderen Werte kommen aus
+  `--values '{"electrical.supply.voltage": 400}'`; ohne sie lehnt es ab und nennt die
+  Felder, es erfindet nie einen Wert. Wo `may_be_unknown` es zulässt, sagt `null`, dass
+  niemand den Wert kennt: Die Kopie behält dann einen Befund, der ihn nennt, bis er
+  eingegeben ist. Dass ein Grenzwert nicht gilt (ebenfalls `null`), sagt eine Person im
+  Editor. Änderungen im Journal eines Projektordners kommen mit; die nicht passen, werden
+  genannt. Die Projekteigenschaft `Replaced values` der Kopie
+  listet auf, was von wem und wann ersetzt oder eingegeben wurde. Das Original wird nur
+  gelesen. Eine Kopie, die eine freigegebene Revision, eine Genehmigung oder eine
+  Unterschrift ändern würde, macht eine Person im Editor; ein Wert, der für die
+  Sicherheitsprüfungen eingegeben wird, wird als Änderung eines Programms aufgezeichnet.
 - **Namen von Dateien aus einem Projektnamen**: Der Name eines Projekts (`new_project`,
   `set_project_info`) darf jedes Zeichen enthalten. Eine Datei oder ein Ordner, die nach
   einem Projekt benannt werden (Speichern unter, Exporte, der Vault, neue Projektordner
@@ -683,9 +701,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Werkzeug `replay_conflicts` listet sie je Objekt und Eigenschaft mit beiden Werten, und
   `take_replayed --take 0,2` übernimmt die Werte des Journals der genannten als einen Schritt
   (ohne `--take` behalten alle den Wert der Dateien); der Editor fragt dasselbe in
-  *Datei › Projektinformationen › Konflikte des Operationsjournals*. Die Konflikte warten nur,
-  solange das Projekt geöffnet ist: sind die Dateien geschrieben (der Editor schreibt sie bald nach
-  dem Öffnen), bleiben die Werte der Dateien. Ein zweiter Editor, der den Ordner öffnet,
+  *Datei › Projektinformationen › Konflikte des Operationsjournals*. Die Konflikte warten
+  in `journal/undecided.json` des Ordners, bis über sie entschieden ist, auch nach einem Absturz. Eine
+  Änderung, die auf Dateien eines anderen Programms noch einmal gemacht wird, wird nach deren
+  jetzigem Stand beurteilt: ein Schritt, der eine inzwischen freigegebene Seite oder etwas inzwischen
+  Geschütztes ändern würde, wird ganz ausgelassen. Der Schritt einer Person wartet mit dem Grund unter
+  den Konflikten; er kann übernommen werden, sobald die nächste Revision begonnen ist, und wartet
+  weiter, wenn andere übernommen werden. Der Schritt eines Agenten oder eines anderen Programms wird
+  abgelehnt und in einer Warnung genannt. Ein zweiter Editor, der den Ordner öffnet,
   tritt dem ersten auf dieselbe Weise bei und zeigt dessen Änderungen; schließt der erste,
   übernimmt der zweite den Ordner und sein Journal. `fold_journal` ist für den
   Pre-commit-Hook von git: Es bittet den Editor, sein Journal in die Dateien zu schreiben,

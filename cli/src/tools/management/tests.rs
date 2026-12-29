@@ -59,7 +59,7 @@ fn projects_are_archived_converted_and_verified() {
     let dir = temp_dir("mgmt-archive");
     let mut s = demo_session();
     let v = run(&mut s, "check_project_data", json!({})).unwrap();
-    assert_eq!(v["passed"], true);
+    assert_eq!((&v["findings"], &v["check_errors"]), (&json!([]), &json!(known_gaps(s.project().unwrap()).0)));
     s.edit("", |p| { p.devices.insert("-Q99".into(), Default::default()); }).unwrap();
     let v = run(&mut s, "check_project_data", json!({ "repair": true })).unwrap();
     assert_eq!(v["repaired"].as_array().unwrap().len(), 1);
@@ -1184,4 +1184,228 @@ fn compress_project_is_limited_to_a_structure() {
     let listed = run(&mut s, "compress_project", json!({ "within": "=Z9", "planning": true })).unwrap();
     assert_eq!((listed["removed"]["structure"].clone(), listed["dry_run"].clone()), (json!(["=Z9.OLD"]), json!(true)));
     assert!(run(&mut s, "compress_project", json!({ "within": "Z9" })).is_err());
+}
+
+/// A project file that cannot be opened is copied, and one already open that cannot be saved; nothing is made up, and the
+/// copy names who entered a value.
+#[test]
+fn a_project_with_numbers_no_file_can_hold_is_rescued_into_a_copy() {
+    let dir = temp_dir("rescue");
+    let file = |name: &str| dir.join(name).display().to_string();
+    let mut json: Value = serde_json::from_str(&openecraft_core::sample::demo_project().to_json()).unwrap();
+    json["electrical"]["supply"]["voltage"] = Value::Null;
+    json["pages"][1]["symbols"][0]["pos"]["x"] = Value::Null;
+    std::fs::write(dir.join("Plant.oec"), json.to_string()).unwrap();
+    let mut s = new_session();
+    let e = run(&mut s, "open_project", json!({ "path": file("Plant.oec"), "discard": true })).unwrap_err();
+    assert!(e.contains("pages[1].symbols[0].pos.x") || e.contains("electrical.supply.voltage"), "{e}");
+    let listed = run(&mut s, "rescue_project", json!({ "path": file("Plant.oec") })).unwrap();
+    let needs: Vec<&str> = listed["numbers"].as_array().unwrap().iter().filter(|n| n["needs_value"] == true).map(|n| n["field"].as_str().unwrap()).collect();
+    assert!(needs == ["electrical.supply.voltage"] && listed["numbers"].as_array().unwrap().len() == 2, "{listed}");
+    let e = run(&mut s, "rescue_project", json!({ "path": file("Plant.oec"), "output": file("Copy.oec") })).unwrap_err();
+    assert!(e.contains("electrical.supply.voltage") && !dir.join("Copy.oec").exists(), "{e}");
+    let e = run(&mut s, "rescue_project", json!({ "path": file("Plant.oec"), "output": file("Copy.oec"), "values": { "electrical.supply.voltage": "much" } })).unwrap_err();
+    assert!(e.contains("is no number") && !dir.join("Copy.oec").exists(), "{e}");
+    s.origin = openecraft_core::engine::Origin::Mcp;
+    let done = run(&mut s, "rescue_project", json!({ "path": file("Plant.oec"), "output": file("Copy.oec"), "values": { "electrical.supply.voltage": 400 } })).unwrap();
+    assert!(done["replaced"].as_array().unwrap().iter().any(|line| line.as_str().unwrap().contains("400, entered by MCP")), "{done}");
+    run(&mut s, "open_project", json!({ "path": file("Copy.oec"), "discard": true })).unwrap();
+    assert!(s.project().unwrap().info.properties["Replaced values"].contains("entered by MCP"));
+    assert!(run(&mut s, "rescue_project", json!({})).is_err(), "nothing to rescue");
+    // A limit that was lost is told by a person, unless it is given again; an unknown value stays a finding.
+    let mut json: Value = serde_json::from_str(&openecraft_core::sample::demo_project().to_json()).unwrap();
+    json["electrical"]["rule_sets"] = json!([{ "name": "Plant", "active": true, "limits": { "voltage_drop": null } }]);
+    json["electrical"]["supply"]["ik_min"] = Value::Null;
+    std::fs::write(dir.join("Limit.oec"), json.to_string()).unwrap();
+    let limit = "electrical.rule_sets[0].limits.voltage_drop";
+    let mut rescue = |to: &str, value: Value| run(&mut s, "rescue_project", json!({ "path": file("Limit.oec"), "output": file(to), "values": { limit: value, "electrical.supply.ik_min": null } }));
+    let e = rescue("Limits.oec", Value::Null).unwrap_err();
+    assert!(e.contains(limit) && openecraft_api::kind_of(&e) == openecraft_api::ErrorKind::Refused && !dir.join("Limits.oec").exists(), "{e}");
+    rescue("Limits.oec", json!(3)).unwrap();
+    let copy = openecraft_core::projects::peek_path(&dir.join("Limits.oec")).unwrap().0;
+    assert_eq!(copy.electrical.rule_sets[0].limits.voltage_drop, Some(3.0));
+    assert!(openecraft_core::numbers::problems(&copy)[0].message().contains("ik_min"));
+    // One that opens with a number too large for its field, whose save is refused.
+    let mut odd = openecraft_core::sample::demo_project();
+    let line = openecraft_core::parts::Prim2d::Line { a: [0.0; 2], b: [1.0, 77.125] };
+    odd.parts[0].model_2d = Some(openecraft_core::parts::Shared::new(openecraft_core::parts::Model2d { prims: vec![line], ..Default::default() }));
+    std::fs::write(dir.join("Odd.oec"), odd.to_json().replace("77.125", "1e39")).unwrap();
+    let opened = run(&mut s, "open_project", json!({ "path": file("Odd.oec"), "discard": true })).unwrap();
+    assert!(opened.to_string().contains("model_2d.prims[0].b[1]"), "{opened}");
+    let e = run(&mut s, "save_project", json!({ "path": file("Other.oec") })).unwrap_err();
+    assert!(e.contains("model_2d.prims[0].b[1]") && e.contains("rescue_project") && !dir.join("Other.oec").exists(), "{e}");
+    let args = json!({ "output": file("Second.oec") });
+    run(&mut s, "rescue_project", args.clone()).unwrap();
+    assert!(run(&mut s, "rescue_project", args).is_err(), "never over a file");
+    let copy = openecraft_core::projects::peek_path(&dir.join("Second.oec")).unwrap().0;
+    assert!(copy.checked_json().is_ok() && copy.parts[0].model_2d.is_some());
+}
+
+/// The project `prj` as a project file, a split project and a project folder below `dir`.
+fn in_every_form(dir: &Path, prj: &Project) -> Vec<PathBuf> {
+    let files: Vec<PathBuf> = ["file/p.oec", "split/p.oecp", "folder/p.oecproj"].iter().map(|f| dir.join(f)).collect();
+    for file in &files {
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        projects::write_new(file, prj, &Default::default(), &[]).unwrap();
+    }
+    files
+}
+
+/// The commands of the history of the project folder of `manifest`, with who made them.
+fn history_of(manifest: &Path) -> Vec<(String, openecraft_core::engine::Origin, String)> {
+    let segments = openecraft_core::store::journal_history::read(&openecraft_core::fsys::Native, manifest.parent().unwrap());
+    segments.iter().flat_map(|s| &s.lines).map(|l| (l.command.clone(), l.front_end, l.author.clone())).collect()
+}
+
+/// A project folder was read as a project file: "invalid type: integer `30`, expected struct Layout".
+#[test]
+fn a_batch_changes_project_folders_like_project_files() {
+    use openecraft_core::engine::Origin;
+    let dir = temp_dir("mgmt-batch-forms");
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.info.name = "Line A".into();
+    prj.info.properties.extend([("plant", "North"), ("hall", "7")].map(|(k, v)| (k.to_string(), v.to_string())));
+    let files = in_every_form(&dir, &prj);
+    let mut s = session();
+    s.set_author(Some("Ann".into()));
+    let pages: Vec<_> = files.iter().map(|f| projects::peek_path(f).unwrap().0.pages).collect();
+    let changes = [
+        (json!({ "set": { "creator": "NS" } }), "creator", "NS"),
+        (json!({ "remove": "hall" }), "hall", ""),
+        (json!({ "replace": "name", "find": "Line", "with": "Conveyor" }), "name", "Conveyor A"),
+        (json!({ "rename": { "plant": "site" } }), "site", "North"),
+    ];
+    for (i, (args, key, value)) in changes.into_iter().enumerate() {
+        // By the names of the files and by the folder they are in.
+        let named = match i % 2 {
+            0 => ("files", files.iter().map(|f| f.display().to_string()).collect::<Vec<_>>().join(";")),
+            _ => ("folder", dir.display().to_string()),
+        };
+        let mut args = args;
+        args[named.0] = json!(named.1);
+        let before: Vec<_> = files.iter().map(|f| relative_bytes(f.parent().unwrap())).collect();
+        args["dry_run"] = json!(true);
+        let dry = run(&mut s, "batch_project_properties", args.clone()).unwrap();
+        assert_eq!(files.iter().map(|f| relative_bytes(f.parent().unwrap())).collect::<Vec<_>>(), before, "a dry run writes nothing");
+        args["dry_run"] = json!(false);
+        let out = run(&mut s, "batch_project_properties", args.clone()).unwrap();
+        assert_eq!(out.as_array().unwrap().len(), 3, "{out}");
+        for (dry, done) in dry.as_array().unwrap().iter().zip(out.as_array().unwrap()) {
+            assert_eq!((&done["written"], &dry["written"]), (&json!(true), &json!(false)), "{done} {dry}");
+            assert_eq!(done["changes"], dry["changes"]);
+        }
+        for file in &files {
+            assert_eq!(projects::get(&projects::peek_path(file).unwrap().0, key), value, "{}", file.display());
+        }
+        assert_eq!(history_of(&files[2]), vec![("batch_project_properties".to_string(), Origin::Cli, "Ann".to_string()); i + 1]);
+        // Again: nothing to change, and no entry.
+        let again = run(&mut s, "batch_project_properties", args).unwrap();
+        assert!(again.as_array().unwrap().iter().all(|o| o["written"] == false && o.get("error").is_none()), "{again}");
+        assert_eq!(history_of(&files[2]).len(), i + 1);
+    }
+    for (file, pages) in files.iter().zip(pages) {
+        let now = projects::peek_path(file).unwrap().0;
+        assert!(now.pages == pages && projects::get(&now, "plant").is_empty(), "{}", file.display());
+    }
+}
+
+#[test]
+fn a_batch_signs_no_project_in_any_form() {
+    use openecraft_core::engine::Origin;
+    let dir = temp_dir("mgmt-batch-forms-signed");
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.info.properties.insert("signer".into(), "Anna".into());
+    let files = in_every_form(&dir, &prj);
+    let mut s = session();
+    for origin in [Origin::Mcp, Origin::Cli] {
+        s.origin = origin;
+        for change in [json!({ "set": { "project.approved_by": "Anna" } }), json!({ "rename": { "signer": "project.approved_by" } })] {
+            let before: Vec<_> = files.iter().map(|f| relative_bytes(f.parent().unwrap())).collect();
+            let mut args = change;
+            args["folder"] = json!(dir.display().to_string());
+            let out = run(&mut s, "batch_project_properties", args).unwrap();
+            assert_eq!(out.as_array().unwrap().len(), 3, "{out}");
+            for o in out.as_array().unwrap() {
+                assert_eq!(openecraft_api::kind_of(o["error"].as_str().unwrap()), openecraft_api::ErrorKind::Refused, "{o}");
+            }
+            assert_eq!(files.iter().map(|f| relative_bytes(f.parent().unwrap())).collect::<Vec<_>>(), before);
+        }
+    }
+}
+
+/// The folder an MCP server has open gets the batch as a step there; another program leaves it alone.
+#[test]
+fn a_batch_on_an_open_project_folder_is_a_step_of_it() {
+    use openecraft_core::engine::Origin;
+    let dir = temp_dir("mgmt-batch-open");
+    let file = in_every_form(&dir, &openecraft_core::sample::demo_project()).remove(2);
+    let args = |creator: &str| json!({ "files": file.display().to_string(), "set": { "creator": creator } });
+    let mut host = session();
+    (host.hosts, host.origin) = (true, Origin::Mcp);
+    host.open(file.to_str().unwrap()).unwrap();
+    assert!(host.is_host());
+    let was = host.project().unwrap().info.creator.clone();
+
+    let out = run(&mut session(), "batch_project_properties", args("Other")).unwrap();
+    assert_eq!(openecraft_api::kind_of(out[0]["error"].as_str().unwrap()), openecraft_api::ErrorKind::Locked, "{out}");
+
+    let out = run(&mut host, "batch_project_properties", args("NS")).unwrap();
+    assert_eq!(out[0]["written"], true, "{out}");
+    assert_eq!(host.project().unwrap().info.creator, "NS");
+    // The query looks at the open project, whose steps are not in the files yet.
+    let mut asked = args("NS");
+    asked["query"] = json!("creator=NS");
+    assert_eq!(run(&mut host, "batch_project_properties", asked).unwrap().as_array().unwrap().len(), 1);
+    let refused = run(&mut host, "batch_project_properties", json!({ "files": file.display().to_string(), "set": { "project.approved_by": "Anna" } })).unwrap();
+    assert_eq!(openecraft_api::kind_of(refused[0]["error"].as_str().unwrap()), openecraft_api::ErrorKind::Refused, "{refused}");
+    host.fold_now().unwrap();
+    assert_eq!(projects::peek_path(&file).unwrap().0.info.creator, "NS");
+    assert_eq!(history_of(&file).iter().map(|(c, o, _)| (c.as_str(), *o)).collect::<Vec<_>>(), [("batch_project_properties", Origin::Mcp)]);
+    assert!(host.undo().unwrap());
+    assert_eq!(host.project().unwrap().info.creator, was);
+}
+
+/// A batch on a project that holds a number no file can hold leaves every form of it as it was or readable: the file of the
+/// number is never written, and what is refused names the number.
+#[test]
+fn a_batch_makes_no_project_with_a_number_too_large_unreadable() {
+    let dir = temp_dir("mgmt-batch-too-large");
+    let mut prj = openecraft_core::sample::demo_project();
+    let line = openecraft_core::parts::Prim2d::Line { a: [0.0; 2], b: [1.0, 77.125] };
+    prj.parts[0].model_2d = Some(openecraft_core::parts::Shared::new(openecraft_core::parts::Model2d { prims: vec![line], ..Default::default() }));
+    let files = in_every_form(&dir, &prj);
+    std::fs::write(&files[0], prj.to_json().replace("77.125", "1e39")).unwrap();
+    let holding: Vec<PathBuf> = files[1..].iter().map(|file| {
+        let mut dirs = vec![file.parent().unwrap().to_path_buf()];
+        loop {
+            for path in std::fs::read_dir(dirs.pop().expect("a file holds the number")).unwrap().map(|e| e.unwrap().path()) {
+                if path.is_dir() {
+                    dirs.push(path);
+                } else if let Some(text) = std::fs::read_to_string(&path).ok().filter(|t| t.contains("77.125")) {
+                    std::fs::write(&path, text.replace("77.125", "1e39")).unwrap();
+                    return path;
+                }
+            }
+        }
+    }).collect();
+    let bytes = |path: &Path| std::fs::read(path).unwrap();
+    let before: Vec<_> = [&files[0], &holding[0], &holding[1]].map(|p| bytes(p)).into();
+    for open in [false, true] {
+        let mut s = session();
+        if open {
+            (s.hosts, s.origin) = (true, openecraft_core::engine::Origin::Mcp);
+            s.open(files[2].to_str().unwrap()).unwrap();
+        }
+        let creator = if open { "Open" } else { "Closed" };
+        let out = run(&mut s, "batch_project_properties", json!({ "folder": dir.display().to_string(), "set": { "creator": creator } })).unwrap();
+        assert_eq!(out.as_array().unwrap().len(), 3, "{out}");
+        let _ = s.fold_now();
+        assert_eq!([&files[0], &holding[0], &holding[1]].map(|p| bytes(p)).to_vec(), before);
+        for (file, done) in files.iter().zip(["file/p.oec", "split/p.oecp", "folder/p.oecproj"]) {
+            let done = out.as_array().unwrap().iter().find(|o| Path::new(o["file"].as_str().unwrap()).ends_with(done)).unwrap();
+            let now = projects::peek_path(file).unwrap_or_else(|e| panic!("{} cannot be opened: {e}", file.display())).0;
+            assert_eq!(now.info.creator == creator, done["written"] == true, "{done}");
+            assert!(done["written"] == true || done["error"].as_str().unwrap().contains("model_2d.prims[0].b[1]"), "{done}");
+        }
+    }
 }

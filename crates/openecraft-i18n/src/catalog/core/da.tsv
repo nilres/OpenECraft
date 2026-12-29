@@ -94,6 +94,7 @@ Accuracy	Nøjagtighed
 Accuracy class	Nøjagtighedsklasse
 Activate option {} first: it hides content of these pages	Aktivér først option {}: den skjuler indhold på disse sider
 Activate option {} in the target project first	Aktivér først option {} i målprojektet
+Active channel of a safety pair	Aktiv kanal i et sikkerhedspar
 Active representation types	Aktive repræsentationstyper
 Actuated by	Aktiveret af
 Actuation	Aktivering
@@ -1080,6 +1081,7 @@ Last inspection	Seneste inspektion
 Last revision	Seneste revision
 Latching	Låsende
 Latitude is within ±90° and longitude within ±180°	Breddegraden ligger inden for ±90° og længdegraden inden for ±180°
+Layout {}	Layout {}
 Lead time (days)	Leveringstid (dage)
 Leakage current	Lækstrøm
 Leakage line	Lækolieledning
@@ -1455,7 +1457,6 @@ Only revisions that are not released can be submitted	Kun revisioner, der ikke e
 Only symbols of the symbol library can be scaled	Kun symboler i symbolbiblioteket kan skaleres
 Only {}	Kun {}
 Only {} of {} items were sent: {} cannot be written ({})	Kun {} af {} elementer blev sendt: {} kan ikke skrives ({})
-Open	Åben
 Open area	Antipanikområde
 Open connection point {} ({})	Åbent tilslutningspunkt {} ({})
 Open connection points of terminals on a jumper	Åbne tilslutningspunkter på klemmer med lus
@@ -1957,6 +1958,8 @@ Safe torque off (STO)	Sikker momentfrakobling (STO)
 Safety	Sikkerhed
 Safety and security	Sikkerhed og sikring
 Safety category	Sikkerhedskategori
+Safety channel pair {} of card {} has no active point	Sikkerhedskanalparret {} på kort {} har intet aktivt punkt
+Safety channel pair {} of card {} has {} active points	Sikkerhedskanalparret {} på kort {} har {} aktive punkter
 Safety function {} has no subsystems	Sikkerhedsfunktionen {} har ingen delsystemer
 Safety function {} reaches PL {}, PL {} is required	Sikkerhedsfunktionen {} når PL {}, PL {} er påkrævet
 Safety function {}: {}	Sikkerhedsfunktion {}: {}
@@ -2059,6 +2062,7 @@ Signal name	Signalnavn
 Signed by	Underskrevet af
 Signed on	Underskrevet den
 Silencer	Lyddæmper
+Simulation {}, step {}: stopped within {}, the circuit and the program of the PLC have too much to compute; the steps after it are not played	Simulering {}, trin {}: stoppet i {}, kredsløbet og PLC-programmet har for meget at beregne; trinnene derefter afspilles ikke
 Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simulering {}, trin {}: strømmen for {} er {} A, forventet mindre end {} A
 Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simulering {}, trin {}: strømmen for {} er {} A, forventet mere end {} A
 Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simulering {}, trin {}: effekten for {} er {} W, forventet mindre end {} W
@@ -2069,6 +2073,7 @@ Simulation {}, step {}: {} cannot be operated by hand	Simulering {}, trin {}: {}
 Simulation {}, step {}: {} does not turn forward	Simulering {}, trin {}: {} drejer ikke forlæns
 Simulation {}, step {}: {} does not turn in reverse	Simulering {}, trin {}: {} drejer ikke baglæns
 Simulation {}, step {}: {} does not work, expected to work	Simulering {}, trin {}: {} er ikke i drift, forventet i drift
+Simulation {}, step {}: {} goes beyond the {} s a scenario may take; the steps from here on are not played	Simulering {}, trin {}: {} går ud over de {} s, som et scenarie må tage; trinnene herfra afspilles ikke
 Simulation {}, step {}: {} is not a device of the circuit	Simulering {}, trin {}: {} er ikke en enhed i kredsløbet
 Simulation {}, step {}: {} is off, expected on	Simulering {}, trin {}: {} er fra, forventet til
 Simulation {}, step {}: {} is on, expected off	Simulering {}, trin {}: {} er til, forventet fra
@@ -2269,6 +2274,7 @@ Texts of further placements dropped, as their functions have others: {}	Tekster 
 Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The DXF file contains nothing that can be imported	DXF-filen indeholder intet, der kan importeres
+The DXF file is incomplete: its end is missing	DXF-filen er ufuldstændig: dens slutning mangler
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet indeholder ingen enheder fra OpenECraft (objekter med egenskaben OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) bruges mere end én gang
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket indeholder ingen symboler
@@ -2306,6 +2312,7 @@ The demo project: PLC inputs and outputs, panel layout of the enclosure with rai
 The drawing has more than one symbol (block OEC_SYMBOL)	Tegningen har mere end ét symbol (blok OEC_SYMBOL)
 The drawing has more than {} MB	Tegningen er større end {} MB
 The drawing has more than {} objects	Tegningen har mere end {} objekter
+The drawing has more than {} points	Tegningen har mere end {} punkter
 The drawing of page {} cannot be read: {}	Tegningen på side {} kan ikke læses: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Tegningen på {} ark er større end sidens tegneområde: indstillingen til tilpasning formindsker den
 The drawing refers to the block {}, which it does not define	Tegningen henviser til blokken {}, som den ikke definerer
@@ -2368,6 +2375,7 @@ The missing history of {} library items was added to the master library	Den mang
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger
 The next free id is already in use	Det næste ledige id er allerede i brug
+The number of the simulation step is too large: {}	Tallet i simuleringstrinnet er for stort: {}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	Det nummereringsskema, der er valgt til revisionsindekset, findes ikke længere i nogen standard i projektet og gælder ikke: vælg et andet, eller gendan dets fil
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	Nummereringsskemaet for typen {} kommer fra standarden {}, længere nede i listen end {}
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Nummereringsskemaet for typen {} kommer fra standarden {}: for at ændre projektets eget skal du fjerne det fra standarden eller tage standarden ud af listen
@@ -2431,6 +2439,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The scale must be greater than 0	Målestokken skal være større end 0
 The scheme needs a name	Skemaet skal have et navn
 The separator of join stays its first argument	Separatoren for join forbliver dens første argument
+The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	Simuleringen stoppede ved {} s i trinnet {}: kredsløbet og PLC-programmet har for meget at beregne. Vent kortere tid, eller giv PLC'en en længere cyklus
 The slanted walls of {} rooms: they got corners at right angles	De skrå vægge i {} rum: de har fået retvinklede hjørner
 The subproject needs a name	Delprojektet skal have et navn
 The symbol has no connection points.	Symbolet har ingen tilslutningspunkter.
@@ -2654,6 +2663,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	De
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hvor {} ledninger, der ender på en henvisning, fortsætter: ingen henvisning på det andet ark peger tilbage
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Hvilken henvisning der fortsætter en ledning på det andet ark: {} par af henvisninger er forbundet i deres rækkefølge
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Hvem der godkendte den seneste revision (gennemgang); {rev.2.approved_by}: den før
+Whole drawing	Hele tegningen
 Width (mm)	Bredde (mm)
 Winding connection	Viklingskobling
 Wire assigned to unknown cable {}	Ledning tildelt ukendt kabel {}
@@ -2676,6 +2686,7 @@ Wiring machine job list (CSV)	Ordreliste til ledningsbearbejdningsmaskine (CSV)
 Wiring marks	Ledningsmarkeringer
 Wiring problem {} – {}: {}	Problem med ledningsføring {} – {}: {}
 With the reference drawings themselves (with reference)	Med selve referencetegningerne (med reference)
+With the step {} the simulated time is longer than the {} s one call or scenario may take	Med trinnet {} bliver den simulerede tid længere end de {} s, som ét kald eller scenarie må tage
 Within a suite, free-standing	Inde i en række, fritstående
 Within a suite, wall mounted	Inde i en række, vægmonteret
 Within a suite, wall mounted, roof covered	Inde i en række, vægmonteret, tag tildækket
@@ -2817,7 +2828,6 @@ yellow	gul
 {} and {} are not selective	{} og {} er ikke selektive
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} og {} har begge resultater i eftersyns- og afprøvningsrapporten; slet først resultaterne for den ene
 {} and {} join more than one connection	{} og {} forbinder mere end én forbindelse
-{} busbar systems have no short-circuit withstand data	{} samleskinnesystemer har ingen data for kortslutningsstyrke
 {} cannot be changed	{} kan ikke ændres
 {} cannot be removed	{} kan ikke fjernes
 {} cannot be renamed	{} kan ikke omdøbes
@@ -2930,7 +2940,6 @@ yellow	gul
 {} placed properties converted to property keys	{} placerede egenskaber konverteret til egenskabsnøgler
 {} planned devices are not in the schematic yet	{} planlagte enheder er endnu ikke i diagrammet
 {} poles	{} poler
-{} protective devices of the mains have no breaking capacity data	{} beskyttelsesenheder i forsyningsnettet har ingen data for brydeevne
 {} regions were left out: a region cannot belong to a model option	{} områder blev udeladt: et område kan ikke høre til en modelindstilling
 {} report references converted to report names	{} rapporthenvisninger konverteret til rapportnavne
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} revisionslinjer for bibliotekselementer kunne ikke skrives til projektmappens historik og blev opgivet

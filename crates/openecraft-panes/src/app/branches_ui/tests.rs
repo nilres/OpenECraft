@@ -36,6 +36,24 @@ fn questions_about_the_branches_of_a_project_do_not_go_to_another() {
     assert!(st.discard.is_some() && st.conflicts.is_some(), "the same project");
     st.follow(Some("b/b.oecproj".into()));
     assert!(st.open && st.discard.is_none() && st.conflicts.is_none());
+    st.again = Some("other".into());
+    st.follow(Some("a/a.oecproj".into()));
+    assert!(st.open && st.discard.is_some() && st.conflicts.is_some() && st.again.is_none(), "kept for its project");
+    st.keep_only(|of| of != Path::new("b/b.oecproj"));
+    st.follow(Some("b/b.oecproj".into()));
+    assert!(!st.asks(), "closed since");
+}
+
+/// The pane shows another project by the time a new branch is made.
+#[test]
+fn a_new_branch_has_the_name_it_was_asked_for_with() {
+    let mut s = folder("named");
+    let mut st = BranchesUi { new_name: "typed since".into(), ..Default::default() };
+    st.follow(s.branches_manifest());
+    st.new_name = "next".into();
+    let out = go_on(&mut s, &mut st, Act::Create("asked".into(), None));
+    assert!(out.errors.is_empty(), "{:?}", out.errors);
+    assert_eq!((s.branch_names(), st.new_name.as_str()), (vec!["asked".to_string()], "next"));
 }
 
 #[test]
@@ -243,4 +261,44 @@ fn the_sign_offs_of_a_branch_are_listed_before_the_merge() {
     p.click("Merge");
     assert!(p.click("Merge with these sign-offs").errors.is_empty());
     assert_eq!((description(&p.s), p.s.prj.inspection.header.signed_by.as_str()), ("Branch", "Anna"));
+}
+
+#[test]
+fn the_menu_of_a_branch_is_about_that_branch() {
+    use crate::test_steps::{choose, row_menu};
+    let mut s = branched("menu");
+    s.create_branch("c").unwrap();
+    let (mut st, ctx) = (BranchesUi::default(), egui::Context::default());
+    let mut pane = |ui: &mut egui::Ui| branches_pane(&mut s, &mut st, ui);
+    let menu = row_menu(&ctx, "c", 0, &mut pane);
+    assert!(["Show", "Review changes", "Merge", "Discard"].iter().all(|e| menu.iter().any(|t| t == e)), "{menu:?}");
+    let shown: Vec<_> = choose(&ctx, "Show", &mut pane).into_iter().filter_map(|out| out.switch).collect();
+    assert_eq!(shown, [Some("c".to_string())]);
+    row_menu(&ctx, "b", 0, &mut pane);
+    let reviewed: Vec<_> = choose(&ctx, "Review changes", &mut pane).into_iter().filter_map(|out| out.review).collect();
+    assert_eq!(reviewed, ["b"]);
+    row_menu(&ctx, "c", 0, &mut pane);
+    choose(&ctx, "Discard", &mut pane);
+    assert_eq!(st.discard.as_deref(), Some("c"), "asked about, not done yet");
+    assert_eq!(s.branch_names().len(), 2);
+}
+
+#[test]
+fn the_menu_of_a_held_section_releases_it() {
+    use crate::test_steps::{choose, row_menu};
+    let mut s = folder("held-menu");
+    let filter = format!("page.name = \"{}\"", s.prj.pages[0].name);
+    s.edit_typed(openecraft_core::engine::Origin::Editor, "test", |prj| {
+        let mut next = prj.clone();
+        next.forms.view_defs.push(openecraft_core::forms::ViewDef { name: "front".into(), filter: filter.clone(), working_section: true, ..Default::default() });
+        Ok(openecraft_core::engine::diff(prj, &next))
+    })
+    .unwrap();
+    s.create_subproject("sub", "front").unwrap();
+    assert_eq!(s.prj.held_sections().count(), 1);
+    let (mut st, ctx) = (BranchesUi::default(), egui::Context::default());
+    let mut pane = |ui: &mut egui::Ui| branches_pane(&mut s, &mut st, ui);
+    assert!(row_menu(&ctx, "The branch sub holds the working section front", 0, &mut pane).iter().any(|t| t == "Release section"));
+    assert!(choose(&ctx, "Release section", &mut pane).iter().all(|out| out.errors.is_empty()));
+    assert_eq!(s.prj.held_sections().count(), 0);
 }

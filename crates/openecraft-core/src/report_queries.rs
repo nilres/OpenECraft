@@ -8,7 +8,7 @@
 
 use crate::analysis::Analysis;
 use crate::ext::{Report, Slice};
-use crate::index::Index;
+use crate::index::{DeviceEntry, Index, Loc};
 use crate::model::forms::Forms;
 use crate::model::project_template::TemplateDefinition;
 use crate::model::standards::Standards;
@@ -40,7 +40,7 @@ pub enum Area {
     Pages,
     /// The project without its pages and sections, without what only presents it (info, the forms but
     /// the plot frames and the default frame, General's and those of the standards, report blocks, revisions, review, baselines, workflow,
-    /// templates, layers, subprojects, imported sources, check settings) and without the counter of new
+    /// templates, layers, subprojects, imported sources, check settings but the values a rescue copy lost) and without the counter of new
     /// ids: [`Reader::view`] gives these empty, but for the currency of the part prices. The plot frames stay: they place the cross references.
     Rest,
     /// `Analysis::netlist`.
@@ -80,6 +80,13 @@ pub enum Area {
     SentConnections,
     /// The nets of `Analysis::netlist` with the names of their points, as external plugins get them ([`sent`]).
     SentNets,
+    /// [`Area::Pages`] for a report that shows where a symbol is drawn only as its page reference (page, column, row):
+    /// symbols moved without a change of what they are connected to and where they are shown leave it as it is
+    /// ([`crate::netlist::pages_read_alike`]). A report that reads the nets or the connections declares them too.
+    /// Row targets by page and symbol id stay right; a report that gives a position in millimetres declares `Pages`.
+    PagesRead,
+    /// [`Area::Index`] for such a report: which functions a device has, in their order, without where they are drawn.
+    IndexRead,
 }
 
 /// The pages, the sections and the page types, one input.
@@ -112,7 +119,8 @@ fn rest(prj: &Project) -> Project {
     r.plot_table = None;
     r.subprojects = Default::default();
     r.import_sources.clear();
-    r.check_settings = Default::default();
+    // The values a rescue copy lost stay: a check tells of them.
+    r.check_settings = crate::model::checks::CheckSettings { unknown_values: std::mem::take(&mut r.check_settings.unknown_values), ..Default::default() };
     r.revision_marking = Default::default();
     r.next_id = 0;
     r
@@ -198,7 +206,7 @@ impl<'a> Reader<'a> {
         self.prj
     }
 
-    /// A project that has only the project `areas` ([`Area::Layout`], [`Area::Parts`], [`Area::Pages`],
+    /// A project that has only the project `areas` ([`Area::Layout`], [`Area::Parts`], [`Area::Pages`] or [`Area::PagesRead`],
     /// [`Area::Rest`], [`Area::Forms`], [`Area::Template`], [`Area::Info`] and [`Area::Printing`]): a report or check cannot read more than it
     /// declared, the rest is empty. [`Area::Rest`] has of the forms only the plot frames and the default frame:
     /// one that reads the title blocks, the report forms or the parameters of the template declares
@@ -218,7 +226,7 @@ impl<'a> Reader<'a> {
                     view.languages.source.clone_from(&self.prj.languages.source);
                     keep_currency(&mut view, self.prj);
                 }
-                Area::Pages => (view.pages, view.sections, view.page_types) = (self.prj.pages.clone(), self.prj.sections.clone(), self.prj.page_types.clone()),
+                Area::Pages | Area::PagesRead => (view.pages, view.sections, view.page_types) = (self.prj.pages.clone(), self.prj.sections.clone(), self.prj.page_types.clone()),
                 Area::Forms => (view.forms, view.standards) = (self.prj.forms.clone(), self.prj.standards.clone()),
                 Area::Template => view.template = self.prj.template.clone(),
                 Area::Info => view.info = self.prj.info.clone(),
@@ -228,7 +236,7 @@ impl<'a> Reader<'a> {
                     // The revision style and the numbering of the index may come from a standard.
                     view.standards = self.prj.standards.clone();
                 }
-                Area::Rest | Area::Netlist | Area::Open | Area::Connections | Area::Index | Area::Ends | Area::Routing | Area::Field | Area::Wiring | Area::OpenWires | Area::DuctFill | Area::Issues | Area::SentConnections | Area::SentNets => {}
+                Area::Rest | Area::Netlist | Area::Open | Area::Connections | Area::Index | Area::Ends | Area::Routing | Area::Field | Area::Wiring | Area::OpenWires | Area::DuctFill | Area::Issues | Area::SentConnections | Area::SentNets | Area::IndexRead => {}
             }
         }
         view
@@ -257,9 +265,9 @@ impl<'a> Reader<'a> {
         &self.an.connections
     }
 
-    /// The device index of the analysis.
+    /// The device index of the analysis, as [`Area::IndexRead`] when the report declares that.
     pub fn index(&self) -> &'a Index {
-        self.read(Area::Index);
+        self.read(if self.areas.contains(&Area::IndexRead) { Area::IndexRead } else { Area::Index });
         &self.an.index
     }
 
@@ -424,6 +432,8 @@ struct Copies {
     issues: Option<Arc<Vec<crate::issue::Issue>>>,
     sent_connections: Option<Arc<Vec<sent::Connection>>>,
     sent_nets: Option<Arc<Vec<sent::Net>>>,
+    pages_read: Option<Arc<Pages>>,
+    index_read: Option<Arc<Index>>,
 }
 
 /// What [`Area::Printing`] holds: the layers, the default layers, the revisions and their marking.
@@ -450,6 +460,33 @@ fn keep_shared<V: PartialEq>(held: &mut Option<Arc<V>>, now: &Arc<V>) -> bool {
     changed
 }
 
+/// The pages of `prj` for [`Area::PagesRead`]: true when they are not read like the held ones. The new ones are held either
+/// way, so the next comparison finds the pages by pointer.
+fn keep_read(held: &mut Option<Arc<Pages>>, prj: &Project, an: &Analysis) -> bool {
+    let alike = held.as_deref().is_some_and(|(pages, sections, types)| {
+        *sections == prj.sections && *types == prj.page_types && if formatted(prj) { *pages == prj.pages } else { crate::netlist::pages_read_alike(prj, &an.open, pages) }
+    });
+    *held = Some(Arc::new((prj.pages.clone(), prj.sections.clone(), prj.page_types.clone())));
+    !alike
+}
+
+/// The project has a property of devices with a format, which can show anything of a page (a column of the device list).
+fn formatted(prj: &Project) -> bool {
+    crate::schema::Schema::of(prj).all(crate::properties::ObjectClass::Device).any(|d| !d.builtin && !d.format.text.trim().is_empty())
+}
+
+/// The same devices and interruption points with the same functions in the same order, wherever they are drawn.
+fn index_reads_alike(a: &Index, b: &Index) -> bool {
+    let same = |a: &[Loc], b: &[Loc]| a.len() == b.len() && a.iter().zip(b).all(|(a, b)| (a.page, a.sym_id) == (b.page, b.sym_id));
+    let device = |a: &DeviceEntry, b: &DeviceEntry| {
+        let DeviceEntry { mains, auxs, others, plc_points, overviews, boxes } = a;
+        same(mains, &b.mains) && same(auxs, &b.auxs) && same(others, &b.others) && same(plc_points, &b.plc_points) && same(overviews, &b.overviews) && same(boxes, &b.boxes)
+    };
+    a.devices.len() == b.devices.len()
+        && a.devices.iter().zip(b.devices.iter()).all(|((x, a), (y, b))| x == y && device(a, b))
+        && a.interruptions.len() == b.interruptions.len()
+        && a.interruptions.iter().zip(b.interruptions.iter()).all(|((x, a), (y, b))| x == y && same(a, b))
+}
 
 /// The areas of a project and its analysis as inputs of a query database: each area is the input
 /// `area(n)`, a number raised whenever the area differs from the copy compared last.
@@ -468,6 +505,11 @@ impl Areas {
     /// issues of an analysis stay those of the project it was built from, also while report pages are
     /// generated into the project (`report_blocks::follow`).
     pub(crate) fn sync(&mut self, prj: &Project, an: &Analysis, areas: &[Area]) {
+        if areas.contains(&Area::PagesRead) {
+            // The pages are judged with the nets and the rest of this project. A change of those that goes back before a
+            // report asks for them must not be missed: they are compared whenever the pages are.
+            self.sync(prj, an, &[Area::Rest, Area::Open]);
+        }
         let c = &mut self.copies;
         for area in areas {
             if an.id != 0 && *area != Area::Issues && self.compared.insert(*area, an.id) == Some(an.id) {
@@ -506,6 +548,14 @@ impl Areas {
                 Area::Issues => keep(&mut c.issues, |v| *v == an.issues, || an.issues.clone()),
                 Area::SentConnections => keep_shared(&mut c.sent_connections, an.sent.connections(prj, an)),
                 Area::SentNets => keep_shared(&mut c.sent_nets, an.sent.nets(prj, an)),
+                Area::PagesRead => keep_read(&mut c.pages_read, prj, an),
+                Area::IndexRead => {
+                    let changed = c.index_read.as_deref().is_none_or(|held| !index_reads_alike(held, &an.index));
+                    if changed {
+                        c.index_read = Some(Arc::new(an.index.clone()));
+                    }
+                    changed
+                }
             };
             if new {
                 *self.numbers.entry(*area).or_default() += 1;

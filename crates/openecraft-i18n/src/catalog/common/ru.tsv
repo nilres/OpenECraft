@@ -320,6 +320,7 @@ Identifying letter	Буквенный код
 Illuminance of the ceiling	Освещённость потолка
 Illuminance of the walls	Освещённость стен
 Image	Изображение
+Images (PNG, JPEG)	Изображения (PNG, JPEG)
 Import	Импорт
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Импортирует аппаратную конфигурацию ПЛК из AutomationML (например, экспортированную из TIA Portal): станции, модули, адреса, подсети, соединения портов и комментарии тегов
 Inch	Дюйм
@@ -546,6 +547,7 @@ Not placed	Не размещено
 Not rated	Не оценивается
 Not signed	Не подписано
 Not tested	Не проверено
+Not verified	Не подтверждено
 Note	Примечание
 Notes	Примечания
 Number	Номер
@@ -560,6 +562,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
+Open	Открытые
 Open link	Открыть ссылку
 Open the dialogs again that were open at exit in the reopened project	Снова открывать в снова открытом проекте диалоги, открытые при выходе
 OpenECraft	OpenECraft
@@ -1050,6 +1053,7 @@ strip {} mm, {}	зачистить {} мм, {}
 the disk is full	диск заполнен
 the file exists already	файл уже существует
 this is a folder	это папка
+unknown	неизвестна
 yes	да
 {} %	{} %
 {} (spare)	{} (резерв)

@@ -314,6 +314,7 @@ Identifying letter	識別文字
 Illuminance of the ceiling	天井の照度
 Illuminance of the walls	壁の照度
 Image	画像
+Images (PNG, JPEG)	画像 (PNG、JPEG)
 Import	インポート
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML (例: TIA Portal からエクスポートしたもの) から PLC ハードウェア構成をインポートします: ステーション、モジュール、アドレス、サブネット、ポート接続、タグコメント
 Inch	インチ
@@ -538,6 +539,7 @@ Not placed	未配置
 Not rated	評価なし
 Not signed	未サイン
 Not tested	未試験
+Not verified	未検証
 Note	注記
 Notes	メモ
 Number	番号
@@ -552,6 +554,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	オン
 Only rows containing this text	このテキストを含む行のみ
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
+Open	未完了
 Open link	リンクを開く
 Open the dialogs again that were open at exit in the reopened project	再び開いたプロジェクトで終了時に開いていたダイアログを再び開く
 OpenECraft	OpenECraft

@@ -173,3 +173,19 @@ fn a_deleted_project_takes_its_copies_with_it() {
     assert!(!dir.join(DIR).join("Plant").exists() && dir.join(DIR).join("Other").exists());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn the_same_changed_files_are_kept_once_and_others_beside_them() {
+    let dir = temp_dir("changed");
+    let files = |text: &str| Files::from([("pages/1.json".to_string(), text.as_bytes().to_vec()), ("Plant.oecp".to_string(), b"index".to_vec())]);
+    // A copy that was stopped is no copy.
+    std::fs::create_dir_all(dir.join(DIR).join("Plant/incomplete.tmp/pages")).unwrap();
+    std::fs::write(dir.join(DIR).join("Plant/incomplete.tmp/pages/2.json"), "old").unwrap();
+    assert_eq!(keep_changed(&dir, "Plant", 7, &files("A")).unwrap(), ".backups/Plant/changed-7");
+    assert_eq!(keep_changed(&dir, "Plant", 7, &files("A")).unwrap(), ".backups/Plant/changed-7");
+    assert_eq!(keep_changed(&dir, "Plant", 7, &files("B")).unwrap(), ".backups/Plant/changed-7.1");
+    assert_eq!(copies(&dir), ["changed-7", "changed-7.1"]);
+    let copy = dir.join(DIR).join("Plant/changed-7");
+    assert_eq!((std::fs::read(copy.join("pages/1.json")).unwrap(), std::fs::read_dir(copy.join("pages")).unwrap().count()), (b"A".to_vec(), 1));
+    let _ = std::fs::remove_dir_all(&dir);
+}

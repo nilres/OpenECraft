@@ -4,7 +4,7 @@
 //! id counter, who created and last changed it, what it was copied from) in the data
 //! directory, and the folders the projects are sorted in (`folders.json`, [`Folders`]).
 //! A change writes only the files it concerns, each atomically. Before a save raises the file
-//! format of a project its files are kept ([`backup`]).
+//! format of a project its files are kept, and before one replaces files another program changed these are ([`backup`]).
 
 use crate::backup;
 use crate::folders::{self as tree, Folders};
@@ -204,7 +204,7 @@ impl Store {
     }
 
     /// Finishes the saves that are due at `now`, all steps at once.
-    #[cfg(test)]
+    #[cfg(all(test, windows))]
     pub fn retry_unfinished(&mut self, now: Instant) {
         for name in self.due_unfinished(now) {
             if let Some(write) = self.finishing(&name) {

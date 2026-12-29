@@ -28,6 +28,11 @@ fn one(part: Part, text: &str) {
     assert!(found.len() == 1 && found[0].contains(text), "{text}: {found:?}");
 }
 
+fn has(part: Part, text: &str) {
+    let found = problems(&part, &["ACME".into()], true);
+    assert!(found.iter().any(|f| f.contains(text)), "{text}: {found:?}");
+}
+
 #[test]
 fn a_complete_part_passes() {
     assert_eq!(problems(&good(), &[], true), Vec::<String>::new());
@@ -320,5 +325,80 @@ fn a_part_number_without_a_dot_needs_the_prefix_and_the_order_number() {
 fn the_findings_of_a_part_number_are_short() {
     for text in [PREFIX_MISMATCH, MISSING_ORDER, MISSING_TYPE, MISSING_TYPE_NO_ORDER, ORDER_TYPE, ORDER_MISMATCH, ORDER_NO_DOT_TYPE, ORDER_NO_DOT] {
         assert!(text.len() < 200, "{text}");
+    }
+}
+
+fn source(value: &str) -> crate::PartSource {
+    crate::PartSource { value: value.into(), source: "Specs".into(), url: "https://example.com/p".into(), retrieved: "2026-12-01".into(), ..Default::default() }
+}
+
+fn discrepancy(field: &str) -> crate::Discrepancy {
+    crate::Discrepancy { field: field.into(), reason: "The specs table is kept.".into(), sources: vec![source("A"), source("B")] }
+}
+
+fn with_discrepancy(d: crate::Discrepancy) -> Part {
+    Part { discrepancies: vec![d], ..good() }
+}
+
+#[test]
+fn a_complete_discrepancy_passes() {
+    let part = with_discrepancy(discrepancy("description"));
+    assert_eq!(problems(&part, &[], true), Vec::<String>::new());
+    assert_eq!(check_parts(std::slice::from_ref(&part), true), Vec::new());
+    let nested = with_discrepancy(discrepancy("mounting_data.hole_thread"));
+    assert_eq!(problems(&nested, &[], true), Vec::<String>::new());
+}
+
+#[test]
+fn discrepancy_errors_keep_the_part_out() {
+    one(with_discrepancy(crate::Discrepancy { field: String::new(), ..discrepancy("description") }), "no field");
+    one(with_discrepancy(crate::Discrepancy { field: "  ".into(), ..discrepancy("description") }), "no field");
+    has(with_discrepancy(crate::Discrepancy { field: "desc\nription".into(), ..discrepancy("description") }), "control character");
+    one(with_discrepancy(discrepancy("not_a_field")), "no field of a part");
+    let twice = Part { discrepancies: vec![discrepancy("description"), discrepancy("description")], ..good() };
+    one(twice, "given twice");
+    one(with_discrepancy(crate::Discrepancy { sources: Vec::new(), ..discrepancy("description") }), "no sources");
+    one(with_discrepancy(crate::Discrepancy { sources: vec![source(" ")], ..discrepancy("description") }), "no value");
+    one(with_discrepancy(crate::Discrepancy { sources: vec![crate::PartSource { value: "A\nB".into(), ..source("A") }], ..discrepancy("description") }), "control character");
+    one(with_discrepancy(crate::Discrepancy { sources: vec![crate::PartSource { source: "Sp\tecs".into(), ..source("A") }], ..discrepancy("description") }), "control character");
+    one(with_discrepancy(crate::Discrepancy { sources: vec![crate::PartSource { url: "ftp://example.com/a".into(), ..source("A") }], ..discrepancy("description") }), "source address");
+    one(with_discrepancy(crate::Discrepancy { sources: vec![crate::PartSource { archive_url: Some("javascript:alert(1)".into()), ..source("A") }], ..discrepancy("description") }), "source address");
+    let long = format!("https://example.com/{}", "a".repeat(crate::MAX_LINK_LEN));
+    one(with_discrepancy(crate::Discrepancy { sources: vec![crate::PartSource { url: long, ..source("A") }], ..discrepancy("description") }), "longer than");
+    let many = Part { discrepancies: (0..65).map(|_| discrepancy("description")).collect(), ..good() };
+    has(many, "more than 64 discrepancies");
+    let sources = crate::Discrepancy { sources: (0..65).map(|i| source(&format!("v{i}"))).collect(), ..discrepancy("description") };
+    one(with_discrepancy(sources), "more than 64 sources");
+    for part in [
+        with_discrepancy(crate::Discrepancy { field: String::new(), ..discrepancy("description") }),
+        with_discrepancy(discrepancy("not_a_field")),
+        with_discrepancy(crate::Discrepancy { sources: Vec::new(), ..discrepancy("description") }),
+    ] {
+        assert!(check_parts(std::slice::from_ref(&part), true).iter().any(|(_, f)| f.check == "part" && f.severity == Severity::Error));
+    }
+}
+
+#[test]
+fn discrepancy_warnings_are_reported() {
+    let no_reason = with_discrepancy(crate::Discrepancy { reason: "  ".into(), ..discrepancy("description") });
+    assert_eq!(problems(&no_reason, &[], true), Vec::<String>::new());
+    let found = check_parts(std::slice::from_ref(&no_reason), true);
+    assert_eq!(found.len(), 1);
+    assert_eq!((found[0].1.check, found[0].1.severity), ("part", Severity::Warning));
+    assert!(found[0].1.message.contains("no reason"), "{}", found[0].1.message);
+    assert!(warnings(&no_reason).iter().any(|w| w.contains("no reason")));
+
+    let bad_date = with_discrepancy(crate::Discrepancy { sources: vec![crate::PartSource { retrieved: "01.12.2026".into(), ..source("A") }], ..discrepancy("description") });
+    assert_eq!(problems(&bad_date, &[], true), Vec::<String>::new());
+    let found = check_parts(std::slice::from_ref(&bad_date), true);
+    assert_eq!(found.len(), 1);
+    assert_eq!(found[0].1.severity, Severity::Warning);
+    assert!(found[0].1.message.contains("YYYY-MM-DD"), "{}", found[0].1.message);
+}
+
+#[test]
+fn discrepancy_texts_are_listed() {
+    for text in [DISCREPANCY_FIELD, DISCREPANCY_FIELD_CONTROL, DISCREPANCY_FIELD_UNKNOWN, DISCREPANCY_FIELD_TWICE, DISCREPANCY_SOURCES, DISCREPANCY_VALUE, DISCREPANCY_VALUE_CONTROL, DISCREPANCY_SOURCE_CONTROL, DISCREPANCY_URL, DISCREPANCY_URL_LEN, DISCREPANCY_MANY, DISCREPANCY_SOURCES_MANY, DISCREPANCY_REASON, DISCREPANCY_DATE] {
+        assert!(TEXTS.contains(&text), "{text}");
     }
 }

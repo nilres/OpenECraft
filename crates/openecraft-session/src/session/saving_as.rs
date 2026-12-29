@@ -248,7 +248,8 @@ impl Session {
 
     /// Starts the Save as asked for once no fold is written and no edit is open.
     pub(super) fn start_save_as(&mut self) {
-        if self.folding.is_some() || self.has_open_ops() {
+        // The project leaves the folder once it is taken over.
+        if self.folding.is_some() || self.taking.is_some() || self.has_open_ops() {
             return;
         }
         let Some(mut due) = self.save_as_due.take() else { return };
@@ -325,7 +326,7 @@ impl Session {
         let job = runner.start("", move |_| {
             let (result, mut placed) = openecraft_i18n::with_lang(lang, || work(&mut writer));
             placed.kind = result.as_ref().err().map(|why| kind_of(why));
-            Folded { result: result.map(|_| None).map_err(Into::into), seq: None, writer, saved: false, kept: 0, held: None, failed: None, placed }
+            Folded { result: result.map(|_| None).map_err(Into::into), seq: None, writer, saved: false, kept: 0, held: None, failed: None, placed, stopped: false }
         });
         self.folding = Some(Folding::of_place(job, committed, self.history.rev, place));
         self.take_folded();
@@ -349,7 +350,8 @@ impl Session {
     /// Why the files another program changed could not be read.
     fn foreign_unread(&self) -> String {
         let file = self.stored_at.as_ref().map(|at| at.display().to_string()).or_else(|| self.file_name.clone()).unwrap_or_default();
-        self.save_error.clone().unwrap_or_else(|| openecraft_i18n::tr_fmt!("Cannot write {}: {}", file, openecraft_i18n::tr("another program changed it")))
+        // The first is told and gone once a frame has shown it.
+        self.save_error.clone().or_else(|| self.fold_error.clone()).unwrap_or_else(|| openecraft_i18n::tr_fmt!("Cannot write {}: {}", file, openecraft_i18n::tr("another program changed it")))
     }
 
     /// The manifest a Save as beside the window writes, until the project moved there.
@@ -535,7 +537,7 @@ impl Session {
     /// again and the changes made here since are made on it, as after a merge of git ([`Session::take_in_kept`]).
     fn keep_foreign(&mut self, written: Arc<Project>, wrote: &Written) {
         if wrote.foreign > 0 {
-            self.foreign = Some(Foreign { held: written, files: wrote.foreign, unread: true });
+            self.foreign = Some(Foreign { held: written, files: wrote.foreign, unread: true, met: false });
         }
     }
 
@@ -614,6 +616,11 @@ impl Session {
         }
         self.seen_file = None;
         self.attach(from, Some(base), resend);
+        // The conflicts that wait are asked for in the new folder too.
+        self.known.clear();
+        if let Err(e) = self.keep_undecided() {
+            self.replay_notes.push(e);
+        }
         // A folder this session wrote first is no older project.
         self.agree_raise();
         if touched && self.unhosted.is_none() {
@@ -644,7 +651,7 @@ impl Session {
     fn read_again(&mut self, files: usize) {
         let (Some(held), Some(manifest)) = (self.stored.clone(), self.stored_at.clone()) else { return };
         if self.guest.is_none() {
-            self.foreign = Some(Foreign { held, files, unread: true });
+            self.foreign = Some(Foreign { held, files, unread: true, met: false });
             return;
         }
         let dir = manifest.parent().unwrap_or(Path::new(""));

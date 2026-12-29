@@ -313,6 +313,7 @@ Identifying letter	식별 문자
 Illuminance of the ceiling	천장의 조도
 Illuminance of the walls	벽의 조도
 Image	이미지
+Images (PNG, JPEG)	이미지(PNG, JPEG)
 Import	가져오기
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML(예: TIA Portal에서 내보냄)에서 PLC 하드웨어 구성을 가져옵니다: 스테이션, 모듈, 주소, 서브넷, 포트 연결 및 태그 주석
 Inch	인치
@@ -537,6 +538,7 @@ Not placed	배치 안 됨
 Not rated	평가 안 함
 Not signed	서명 안 됨
 Not tested	시험 안 함
+Not verified	미검증
 Note	참고
 Notes	메모
 Number	번호
@@ -551,6 +553,7 @@ Older versions of OpenECraft, also those of colleagues, cannot open the upgraded
 On	켜기
 Only rows containing this text	이 텍스트가 포함된 행만
 Only web and e-mail addresses (http, https, mailto) are links	웹 주소와 이메일 주소(http, https, mailto)만 링크가 될 수 있습니다
+Open	미완료
 Open link	링크 열기
 Open the dialogs again that were open at exit in the reopened project	다시 연 프로젝트에서 종료 시 열려 있던 대화 상자 다시 열기
 OpenECraft	OpenECraft

@@ -1,0 +1,1 @@
+- **Open reports after a small move:** the device list, the bill of materials, the terminal diagram and the connection list are no longer made again when a symbol is moved, alone or with its wires, and stays at its place on the page as the reports show it.

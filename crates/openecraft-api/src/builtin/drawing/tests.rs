@@ -37,6 +37,10 @@ fn drawing_commands_make_only_typed_ops() {
     go(&mut prj, "align_items", json!({"page": pg, "ids": [sym, text], "align": "left"}));
     go(&mut prj, "bring_to_front", json!({"page": pg, "ids": [sym]}));
     go(&mut prj, "send_to_back", json!({"page": pg, "ids": [sym]}));
+    // A copy over it: a step passes only what overlaps.
+    go(&mut prj, "copy_items", json!({"page": pg, "ids": [sym], "dx": 2, "dy": 0}));
+    go(&mut prj, "bring_forward", json!({"page": pg, "ids": [sym]}));
+    go(&mut prj, "send_backward", json!({"page": pg, "ids": [sym]}));
     go(&mut prj, "add_cable_definition", json!({"page": pg, "points": [[50, 0], [50, 20]]}));
     go(&mut prj, "add_connection_definition", json!({"page": pg, "x": 70, "y": 10}));
     go(&mut prj, "place_definition_point", json!({"page": pg, "line": wire, "t": 0.25}));
@@ -3406,6 +3410,74 @@ fn one_macro_holds_four_representation_types_and_each_page_kind_draws_its_own() 
     assert!(run(&mut s, "insert_macro", json!({"macro": m})).is_err());
 }
 
+/// A macro project generates its macros (roadmap 4.3): two variants and a single-line type of a
+/// window macro from macro boxes and a page macro from a page with a macro name; the files equal
+/// the reference set of `generated_macros/`, and generating again gives the same files.
+#[test]
+fn a_macro_project_generates_its_macros_equal_to_the_reference_set() {
+    use crate::builtin::testing::{run, with_project};
+    let mut prj = Project::new_default();
+    for (name, description, kind) in [("2", "Single-line", PageKind::Overview), ("3", "Heater", PageKind::Schematic)] {
+        let id = prj.new_id();
+        let at = prj.pages.len();
+        ops::insert_page(&mut prj, at, Page::new(id, name, description, kind));
+    }
+    let pages: Vec<String> = prj.pages.iter().map(|p| p.name.clone()).collect();
+    let mut s = with_project(prj);
+    let place = |s: &mut crate::builtin::testing::Session, page: &str, symbol: &str, x: i32, tag: &str| {
+        run(s, "place_symbol", json!({"page": page, "symbol": symbol, "x": x, "y": 100, "tag": tag})).unwrap();
+        s.project().unwrap().pages.iter().find(|p| p.name == page).unwrap().symbols.last().unwrap().id
+    };
+    let a = place(&mut s, &pages[0], "motor3", 100, "-M1");
+    let b = place(&mut s, &pages[0], "lamp", 200, "-H1");
+    let c = place(&mut s, &pages[1], "motor3", 100, "-M1");
+    place(&mut s, &pages[2], "heater", 100, "-E1");
+    let generate = |s: &mut crate::builtin::testing::Session| run(s, "generate_macros", json!({}));
+    assert!(generate(&mut s).is_err(), "not a macro project yet");
+    run(&mut s, "set_properties", json!({"object": "project", "values": {"project.macro_project": "true"}})).unwrap();
+    run(&mut s, "set_properties", json!({"object": format!("page:{}", pages[2]), "values": {"page.macro_name": "Heater circuit"}})).unwrap();
+    run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [b], "name": "Motor", "variant": "B"})).unwrap();
+    run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [a], "name": "Motor"})).unwrap();
+    run(&mut s, "define_macro_box", json!({"page": pages[1], "ids": [c], "name": "Motor"})).unwrap();
+    assert!(run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [a], "name": "Motor", "representation": "pid"})).is_err());
+    let out = generate(&mut s).unwrap();
+    assert_eq!(out["macros"], json!(["Heater circuit", "Motor"]));
+    let lib: MacroLibrary = serde_json::from_value(out["library"].clone()).unwrap();
+    let motor = lib.get("Motor").unwrap();
+    assert_eq!(motor.variant_names(), ["A", "B"]);
+    assert_eq!(motor.representation_keys(), ["multi_line", "single_line"]);
+    assert_eq!(lib.get("Heater circuit").unwrap().kind, MacroKind::Page);
+    let files = macro_boxes::macro_files(&lib);
+    let reference = [("Heater circuit.json", include_str!("generated_macros/Heater circuit.json")), ("Motor.json", include_str!("generated_macros/Motor.json"))];
+    if std::env::var_os("OPENECRAFT_WRITE_REFERENCE").is_some() {
+        for (name, text) in &files {
+            std::fs::write(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/builtin/drawing/generated_macros").join(name), text).unwrap();
+        }
+    }
+    assert_eq!(files.len(), reference.len());
+    for ((name, text), (want, wanted)) in files.iter().zip(reference) {
+        assert_eq!(name, want);
+        assert_eq!(text.replace("\r\n", "\n"), wanted.replace("\r\n", "\n"), "{name} differs from the reference set (OPENECRAFT_WRITE_REFERENCE=1 writes it anew)");
+    }
+    assert_eq!(generate(&mut s).unwrap(), out);
+    // A second box of the same variant is refused.
+    run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [b], "name": "Motor"})).unwrap();
+    assert!(generate(&mut s).is_err());
+    // Nor is a box named as a page macro.
+    run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [b], "name": "Heater circuit"})).unwrap();
+    assert!(generate(&mut s).unwrap_err().contains("as a page macro and as a window macro"));
+}
+
+#[test]
+fn macros_whose_names_make_one_file_name_get_files_of_their_own() {
+    let mut lib = MacroLibrary::default();
+    for name in ["A/B", "A:B", "a_b"] {
+        lib.upsert(macros::Macro { name: name.into(), ..Default::default() });
+    }
+    let files: std::collections::BTreeSet<String> = macro_boxes::macro_files(&lib).into_iter().map(|(name, _)| name.to_lowercase()).collect();
+    assert_eq!(files.into_iter().collect::<Vec<_>>(), ["a_b.json", "a_b_2.json", "a_b_3.json"]);
+}
+
 #[test]
 fn copy_symbol_for_all_and_update_macro_leave_out_what_a_working_section_keeps() {
     use openecraft_core::macros::{self, MacroLibrary};
@@ -3798,4 +3870,87 @@ fn the_variants_and_value_sets_of_an_eplan_macro_are_inserted_by_value() {
     let prj = s.project().unwrap();
     let placed = &prj.pages[0].symbols[0];
     assert_eq!((placed.sym.as_str(), prj.devices[&placed.tag].parts[0].number.as_str()), ("user:ema:Motor:1:2", "P.1"));
+}
+
+/// Issue #2432: the commands snap to the grid size the page keeps, as the editor does.
+#[test]
+fn commands_place_and_move_on_the_grid_of_the_page() {
+    let mut s = new_session();
+    let at = |v: &Value| (v["x"].as_f64().unwrap(), v["y"].as_f64().unwrap());
+    let place = |s: &mut Session, tag: &str| at(&run(s, "place_symbol", json!({"page": "1", "symbol": "cb1", "x": 61.3, "y": 33.7, "tag": tag})).unwrap());
+    let delete = |s: &mut Session| {
+        let id = s.project().unwrap().pages[0].symbols.last().unwrap().id;
+        run(s, "delete_items", json!({"page": "1", "ids": [id]})).unwrap();
+    };
+    // Without a grid size of its own 4 mm; 0 takes the page's away again.
+    assert_eq!(place(&mut s, "-G1"), (60.0, 32.0));
+    delete(&mut s);
+    run(&mut s, "set_page", json!({"page": "1", "grid": 1})).unwrap();
+    assert_eq!(place(&mut s, "-G1"), (61.0, 34.0));
+    delete(&mut s);
+    run(&mut s, "set_page", json!({"page": "1", "grid": 0})).unwrap();
+    assert_eq!(place(&mut s, "-G1"), (60.0, 32.0));
+    delete(&mut s);
+    assert_eq!(at(&run(&mut s, "add_text", json!({"page": "1", "x": 61.3, "y": 33.7, "text": "T"})).unwrap()), (60.0, 32.0));
+
+    run(&mut s, "set_page", json!({"page": "1", "grid": 1})).unwrap();
+    let text = run(&mut s, "add_text", json!({"page": "1", "x": 61.3, "y": 33.7, "text": "T"})).unwrap();
+    assert_eq!(at(&text), (61.0, 34.0));
+    assert_eq!(at(&run(&mut s, "update_text", json!({"page": "1", "id": text["id"], "x": 70.8})).unwrap()), (71.0, 34.0));
+    let symbol = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "coil", "x": 101.2, "y": 99.4})).unwrap();
+    assert_eq!(at(&symbol), (101.0, 99.0));
+    assert_eq!(at(&run(&mut s, "update_symbol", json!({"page": "1", "id": symbol["id"], "x": 105.1, "y": 98.0})).unwrap()), (105.0, 98.0));
+    assert_eq!(at(&run(&mut s, "move_placement", json!({"id": symbol["id"], "x": 107.3, "y": 97.0})).unwrap()), (107.0, 97.0));
+    let moved = run(&mut s, "move_items", json!({"page": "1", "ids": [symbol["id"]], "dx": 2.2, "dy": -1})).unwrap();
+    assert_eq!((&moved["dx"], &moved["dy"]), (&json!(2.0), &json!(-1.0)));
+    let wire = run(&mut s, "add_wire", json!({"page": "1", "points": [[201.1, 50.9], [221.4, 50.9]]})).unwrap()["ids"][0].as_u64();
+    let shape = run(&mut s, "add_shape", json!({"page": "1", "kind": "line", "points": [[21.4, 200.6], [61.3, 200.6]]})).unwrap()["id"].as_u64();
+    let corner = run(&mut s, "add_corner", json!({"page": "1", "x": 250.6, "y": 61.3})).unwrap()["id"].as_u64();
+    let boxed = run(&mut s, "add_device_box", json!({"page": "1", "x": 300, "y": 100, "width": 40, "height": 40, "tag": "-A9"})).unwrap()["id"].clone();
+    run(&mut s, "update_device_box", json!({"page": "1", "id": boxed, "x": 301, "y": 102})).unwrap();
+    let page = &s.project().unwrap().pages[0];
+    let w = page.wires.iter().find(|w| Some(w.id) == wire).unwrap();
+    assert_eq!((w.a, w.b), (p(201.0, 51.0), p(221.0, 51.0)));
+    let line = page.graphics().shapes().iter().find(|x| Some(x.id) == shape).unwrap();
+    assert_eq!((line.a, line.b), (p(21.0, 201.0), p(61.0, 201.0)));
+    assert_eq!(page.junctions.iter().find(|j| Some(j.id) == corner).unwrap().pos, p(251.0, 61.0));
+    assert_eq!(page.symbols.iter().find(|x| Some(x.id) == boxed.as_u64()).unwrap().pos, p(301.0, 102.0));
+}
+
+/// Issue #2535: a symbol or text off the 4 mm grid stays where it is when a command changes something
+/// else, and in the direction a command does not name.
+#[test]
+fn a_change_without_a_position_moves_nothing_off_the_grid() {
+    let mut s = new_session();
+    run(&mut s, "set_page", json!({"page": "1", "grid": 1})).unwrap();
+    let coil = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "coil", "x": 101, "y": 99})).unwrap();
+    let text = run(&mut s, "add_text", json!({"page": "1", "x": 61, "y": 33, "text": "T"})).unwrap();
+    run(&mut s, "set_page", json!({"page": "1", "grid": 0})).unwrap();
+    let at = |v: &Value| (v["x"].as_f64().unwrap(), v["y"].as_f64().unwrap());
+    let change = |s: &mut Session, command: &str, v: Value| at(&run(s, command, v).unwrap());
+    assert_eq!(change(&mut s, "update_symbol", json!({"page": "1", "id": coil["id"], "tag": "-K7"})), (101.0, 99.0));
+    assert_eq!(change(&mut s, "update_symbol", json!({"page": "1", "id": coil["id"], "x": 121.3})), (120.0, 99.0));
+    assert_eq!(change(&mut s, "update_text", json!({"page": "1", "id": text["id"], "text": "U"})), (61.0, 33.0));
+    assert_eq!(change(&mut s, "update_text", json!({"page": "1", "id": text["id"], "y": 41.3})), (61.0, 40.0));
+}
+
+/// On a grid coarser than 4 mm wires still reach the connection points between its points, a row
+/// keeps its pitch and a change without a position moves nothing.
+#[test]
+fn a_coarse_page_grid_keeps_connections_rows_and_places() {
+    let mut s = new_session();
+    let coil = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "coil", "x": 100, "y": 100})).unwrap();
+    let pin = &coil["pins"][0];
+    run(&mut s, "set_page", json!({"page": "1", "grid": 16})).unwrap();
+    let (x, y) = (pin["x"].as_f64().unwrap(), pin["y"].as_f64().unwrap());
+    assert_ne!((x % 16.0, y % 16.0), (0.0, 0.0));
+    let wire = run(&mut s, "add_wire", json!({"page": "1", "points": [[x, y], [x, 16]]})).unwrap()["ids"][0].as_u64();
+    let page = &s.project().unwrap().pages[0];
+    let w = page.wires.iter().find(|w| Some(w.id) == wire).unwrap();
+    assert!([w.a, w.b].contains(&p(x as f32, y as f32)), "{w:?}");
+    let same = run(&mut s, "update_symbol", json!({"page": "1", "id": coil["id"], "function_text": "Pump"})).unwrap();
+    assert_eq!((&same["x"], &same["y"]), (&coil["x"], &coil["y"]));
+    let row = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "term", "x": 193, "y": 207, "count": 3, "pitch": 12})).unwrap();
+    let xs: Vec<f64> = row["symbols"].as_array().unwrap().iter().map(|v| v["x"].as_f64().unwrap()).collect();
+    assert_eq!((xs[1] - xs[0], xs[2] - xs[1]), (12.0, 12.0));
 }

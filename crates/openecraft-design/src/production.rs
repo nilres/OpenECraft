@@ -799,7 +799,18 @@ pub fn cross_section_mm2(s: &str) -> Option<f32> {
         let g = i.checked_sub(1).and_then(|j| gauge(words[j])).or_else(|| words.get(i + 1).and_then(|w| gauge(w)))?;
         return Some(crate::parts::awg_mm2(g));
     }
-    let num: String = lower.chars().take_while(|c| c.is_ascii_digit() || *c == '.' || *c == ',').collect();
+    // The conductors of a cable before the cross-section of one: "5G1.5", "3x1.5 mm²", "2 x 35". Conductors of
+    // different cross-sections ("3x120+70") have no single one.
+    let digits = |s: &str| s.chars().take_while(|c| c.is_ascii_digit() || *c == '.' || *c == ',').collect::<String>();
+    let mut num = digits(&lower);
+    let mut rest = lower[num.len()..].trim_start();
+    if let Some(one) = rest.strip_prefix(['g', 'x', '×']) {
+        num = digits(one.trim_start());
+        rest = one.trim_start()[num.len()..].trim_start();
+    }
+    if rest.contains('+') || rest.starts_with(['g', 'x', '×']) {
+        return None;
+    }
     let v: f32 = num.replace(',', ".").parse().ok()?;
     let v = if lower.contains("kcmil") || lower.contains("mcm") { v * 0.506_707 } else { v };
     (v > 0.0).then_some(v)
