@@ -348,6 +348,7 @@ impl App {
         for project in self.projects.orphans(&self.shell.windows) {
             self.shell.windows.open(&mut self.dock, crate::dock::Pane::Project(project));
         }
+        self.library_reads.take_back();
         self.stay();
     }
 
