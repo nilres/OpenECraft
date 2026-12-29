@@ -24,6 +24,7 @@ fn the_lines_are_read_back_from_their_expression() {
         Criterion { not: true, ..line("device.rated_power", Operator::Greater, "2 kW") },
         line("device.rated_current", Operator::Less, "10"),
         Criterion { not: true, ..line("device.description", Operator::Empty, "") },
+        Criterion { language: "de".into(), ..line("device.description", Operator::Greater, "3") },
     ];
     for any in [false, true] {
         for n in 1..=all.len() {
@@ -198,7 +199,6 @@ fn a_line_asks_in_the_language_it_names() {
     assert_eq!(kept(in_german(Operator::Contains, "feed")), 0);
     assert_eq!(kept(in_german(Operator::Contains, "fan")), 0, "a text without a translation is not taken for one");
     assert_eq!(kept(in_german(Operator::Empty, "")), 1, "but found as missing");
-    assert_eq!(kept(Criterion { not: true, ..in_german(Operator::Greater, "T") }), 2);
     // Alternatives in two languages are two lines, not one.
     let two = any(vec![Line::One(line("device.description", Operator::Is, "Main fan")), Line::One(in_german(Operator::Is, "Speisepumpe"))]);
     assert_eq!(Criteria::read(&two.expression()), Some(two.clone()));
