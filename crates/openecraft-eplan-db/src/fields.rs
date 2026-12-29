@@ -6,10 +6,14 @@ use crate::ObjectId;
 
 /// The field with the number and type of the record itself, which every list begins with.
 pub const OWN_ID: u16 = 60001;
-/// Parts the list, and ends a set of properties.
+/// Ends an object inside the list, and a set of properties.
 const BREAK: u16 = 0xFFFF;
-/// Ids of values with a length of their own (lists of points, references, solids).
-const SIZED: std::ops::Range<u16> = 890..920;
+/// Ids of long lists: they hold the high byte of the field number, the byte behind them the low one.
+const LISTS: std::ops::Range<u16> = 896..920;
+/// How deep objects may stand inside each other.
+const MAX_DEPTH: usize = 32;
+/// The most values a long list may have.
+const MAX_VALUES: usize = 1 << 20;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Field {
@@ -27,8 +31,7 @@ pub struct Property {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Value {
-    /// A number of one, two, four or eight bytes, as it stands there without a sign.
-    Whole(u64),
+    Whole(i64),
     Real(f64),
     Point([f64; 2]),
     Point3([f64; 3]),
@@ -41,7 +44,11 @@ pub enum Value {
     Properties(Vec<Property>),
     /// A property that stands in the list itself.
     Property(Property),
-    /// A value of a kind only its length is known of.
+    /// An object inside this one: its type and its fields.
+    Inside(u16, Vec<Field>),
+    /// Several values of one field. A short list is written as the field several times instead.
+    List(Vec<Value>),
+    /// Bytes of no known meaning.
     Data(Vec<u8>),
 }
 
@@ -83,7 +90,16 @@ impl<'a> Reader<'a> {
     }
 
     fn whole(&mut self, n: usize) -> Option<Value> {
-        Some(Value::Whole(self.take(n)?.iter().rev().fold(0, |v, b| v << 8 | u64::from(*b))))
+        let bytes = self.take(n)?;
+        let sign = if bytes.last()? & 0x80 == 0 { 0 } else { -1 };
+        Some(Value::Whole(bytes.iter().rev().fold(sign, |v, b| v << 8 | i64::from(*b))))
+    }
+
+    /// A number that is a whole one or a real one of four bytes: whole ones, small as they are, would be no usual real number.
+    fn either(&mut self) -> Option<Value> {
+        let bytes = self.array()?;
+        let real = f32::from_le_bytes(bytes);
+        Some(if real.is_normal() { Value::Real(f64::from(real)) } else { Value::Whole(i64::from(i32::from_le_bytes(bytes))) })
     }
 
     /// A text up to its closing zero.
@@ -115,9 +131,11 @@ impl<'a> Reader<'a> {
     /// The value of a field of type `kind`.
     fn value(&mut self, kind: u8) -> Option<Value> {
         match kind {
-            1 | 2 => self.whole(1),
-            3 | 13 => self.whole(2),
-            4 | 5 => self.whole(4),
+            1 => self.take(1).map(|b| Value::Whole(i64::from(b[0]))),
+            2 => self.whole(1),
+            3 => self.whole(2),
+            4 => self.whole(4),
+            5 => self.either(),
             8 => self.whole(8),
             6 => self.real().map(Value::Real),
             7 => Some(Value::Point([self.real()?, self.real()?])),
@@ -135,34 +153,75 @@ impl<'a> Reader<'a> {
             _ => None,
         }
     }
+
+    /// The values of the long list `id`, with the number of the field they belong to.
+    fn list(&mut self, id: u16, directory: &Directory) -> Option<(u16, Value)> {
+        let field = FIRST_FIELD + ((id - LISTS.start) << 8 | u16::from(self.take(1)?[0]));
+        let size = self.long()? as usize;
+        let mut inner = Reader { data: self.take(size)?, at: 0 };
+        let count = inner.long()? as usize;
+        let kind = directory.type_of(field)?;
+        if matches!(kind, 1 | 2) {
+            return (inner.data.len() == count.checked_add(4)?).then(|| (field, Value::Data(inner.data[4..].to_vec())));
+        }
+        if count > MAX_VALUES {
+            return None;
+        }
+        let values = (0..count).map(|_| inner.value(kind)).collect::<Option<Vec<_>>>()?;
+        (inner.at == inner.data.len()).then_some((field, Value::List(values)))
+    }
 }
+
+/// The type of a field that begins an object inside the list.
+const INSIDE: u8 = 13;
 
 /// The fields of a list, and where it stopped if a field is not known or cut off. What stands behind the end of a list is
 /// left from earlier and not read.
 pub(crate) fn read(data: &[u8], directory: &Directory) -> (Vec<Field>, Option<Stop>) {
     let mut r = Reader { data, at: 0 };
-    let mut out = Vec::new();
-    loop {
+    // The object read, outermost first: the field it stands in, its type and its fields.
+    let mut open: Vec<(u16, u16, Vec<Field>)> = vec![(0, 0, Vec::new())];
+    let close = |open: &mut Vec<(u16, u16, Vec<Field>)>| {
+        let done = open.pop().expect("the record itself is open");
+        match open.last_mut() {
+            Some(outer) => outer.2.push(Field { id: done.0, value: Value::Inside(done.1, done.2) }),
+            None => open.push(done),
+        }
+    };
+    let stop = loop {
         let at = r.at;
         let id = match r.word() {
-            Some(0) => return (out, None),
-            None => return (out, Some(Stop { at, field: 0, kind: None })),
-            Some(BREAK) => continue,
+            Some(0) => break None,
+            None => break Some(Stop { at, field: 0, kind: None }),
+            Some(BREAK) => {
+                close(&mut open);
+                continue;
+            }
             Some(id) => id,
         };
         let kind = directory.type_of(id);
-        let value = if SIZED.contains(&id) {
-            r.take(1).and_then(|_| r.long()).and_then(|n| r.take(n as usize)).map(|d| Value::Data(d.to_vec()))
+        let read = if LISTS.contains(&id) {
+            r.list(id, directory)
         } else if id < FIRST_FIELD {
-            r.property(id).map(Value::Property)
+            r.property(id).map(|p| (id, Value::Property(p)))
+        } else if kind == Some(INSIDE) {
+            if let Some(inside) = r.word().filter(|_| open.len() <= MAX_DEPTH) {
+                open.push((id, inside, Vec::new()));
+                continue;
+            }
+            None
         } else {
-            kind.and_then(|k| r.value(k))
+            kind.and_then(|k| r.value(k)).map(|v| (id, v))
         };
-        match value {
-            Some(value) => out.push(Field { id, value }),
-            None => return (out, Some(Stop { at, field: id, kind })),
+        match (read, open.last_mut()) {
+            (Some((id, value)), Some(object)) => object.2.push(Field { id, value }),
+            _ => break Some(Stop { at, field: id, kind }),
         }
+    };
+    while open.len() > 1 {
+        close(&mut open);
     }
+    (open.pop().map(|o| o.2).unwrap_or_default(), stop)
 }
 
 #[cfg(test)]

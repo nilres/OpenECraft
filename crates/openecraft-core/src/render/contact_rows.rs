@@ -129,6 +129,9 @@ pub(super) fn underlined(at: Option<&ArrangedText>, row: &ContactRow, o: &Contac
 pub(super) fn draw_reference(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<&ArrangedText>, q: P, reference: &(String, usize, u64), size: f32, anchor: Anchor) {
     let (text, page, id) = reference;
     arranged_text(d, prj, export, at, q, text, size, anchor, VAnchor::Middle, Ink::CrossRef);
+    if *id == 0 {
+        return;
+    }
     d.layer(at.map(|a| a.text.layer.as_str()).filter(|l| !l.is_empty()));
     d.link_symbol(*id);
     link_text(d, q, text, size, anchor, *page);

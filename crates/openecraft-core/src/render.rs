@@ -385,7 +385,7 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
     for cd in page.conn_defs.iter().filter(|c| !c.hidden && c.planned().is_none()) {
         d.item(Some(cd.id));
         let ink = if opts.selected.contains(&cd.id) { Ink::Selected } else { Ink::Line };
-        draw_conn_def(d, page, cd, ink);
+        draw_conn_def(d, prj, page, cd, ink);
     }
     for t in page.texts.iter().filter(|t| t.table.is_none() && shown(&t.layer)) {
         d.layer(Some(&t.layer));
@@ -769,12 +769,19 @@ fn symbol_with(d: &mut dyn Draw, j: &Junction, ink: Ink, symbol: bool, ring: boo
 /// Reach of the diagonal of a T-junction (mm).
 pub const JUNCTION_R: f32 = 2.0;
 
-/// Diamond on the wire and the defined values beside it.
-fn draw_conn_def(d: &mut dyn Draw, page: &Page, cd: &ConnDef, ink: Ink) {
+/// The mark on the wire ([`crate::model::WireSettings::point_mark`]) and the defined values beside it.
+fn draw_conn_def(d: &mut dyn Draw, prj: &Project, page: &Page, cd: &ConnDef, ink: Ink) {
+    use crate::model::PointMark;
     let q = cd.pos;
     let r = 0.9;
-    d.poly(&[q + p(0.0, -r), q + p(r, 0.0), q + p(0.0, r), q + p(-r, 0.0)], true, SYMBOL_W, ink, ink != Ink::Line);
     let text = crate::conndef::label(cd);
+    match prj.wire_settings.point_mark {
+        PointMark::Stroke => d.line(q + p(-r, r), q + p(r, -r), SYMBOL_W, ink, false),
+        PointMark::Dot => d.circle(q, r * 0.6, 0.0, ink, true),
+        // One without a value would not be seen, a chosen one not be found.
+        PointMark::None if !text.is_empty() && ink == Ink::Line => {}
+        PointMark::Diamond | PointMark::None => d.poly(&[q + p(0.0, -r), q + p(r, 0.0), q + p(0.0, r), q + p(-r, 0.0)], true, SYMBOL_W, ink, ink != Ink::Line),
+    }
     if text.is_empty() {
         return;
     }
@@ -2283,7 +2290,7 @@ pub struct ContactRow {
     pub drawn: Option<String>,
     pub left: String,
     pub right: String,
-    /// Its cross reference: text, page and symbol.
+    /// Its cross reference: text, page and symbol (0 for one in the main project of a subproject, which has no link).
     pub reference: Option<(String, usize, u64)>,
 }
 
@@ -2385,8 +2392,8 @@ fn pins_right(def: &SymbolDef, s: &SymbolInst) -> f32 {
 }
 
 /// The rows of the contact image of the main function `main`: its placed contacts and other auxiliary
-/// functions (`auxs`), these with their own symbol, then the unused contacts of its parts
-/// as reserve.
+/// functions (`auxs`), these with their own symbol, those in the main project of a subproject, then the unused
+/// contacts of its parts as reserve.
 fn contact_rows(prj: &Project, idx: &Index, page_i: usize, main: &SymbolInst, auxs: &[Loc], contacts_only: bool) -> Vec<ContactRow> {
     let mut rows = Vec::new();
     for loc in auxs {
@@ -2397,6 +2404,19 @@ fn contact_rows(prj: &Project, idx: &Index, page_i: usize, main: &SymbolInst, au
             Some(kind) => rows.push(ContactRow { drawn, ..contact_row(kind, &inst.pins, reference) }),
             None if contacts_only || !references::in_contact_image(prj, main, &def, inst) => {}
             None => rows.push(ContactRow { symbol: Some(inst.sym.clone()), drawn, ..contact_row(ContactKind::No, &inst.pins, reference) }),
+        }
+    }
+    // In a subproject those in the main project, which are no reserve.
+    let mut outside = references::external::contacts(prj, main);
+    for (contact, text) in &outside {
+        let Some(def) = prj.symbol(&contact.symbol) else { continue };
+        // It leads to no symbol.
+        let reference = Some((text.clone(), page_i, 0));
+        let drawn = crate::symlib::variants::contact_image_key(prj, &contact.symbol);
+        match def.contact_kind() {
+            Some(kind) => rows.push(ContactRow { drawn, ..contact_row(kind, &contact.pins, reference) }),
+            None if contacts_only => {}
+            None => rows.push(ContactRow { symbol: Some(contact.symbol.clone()), drawn, ..contact_row(ContactKind::No, &contact.pins, reference) }),
         }
     }
     // Unused contacts of the assigned parts (function templates) are shown as reserve.
@@ -2412,7 +2432,12 @@ fn contact_rows(prj: &Project, idx: &Index, page_i: usize, main: &SymbolInst, au
             FnKind::MainContacts3 | FnKind::MainContacts4 | FnKind::MainContact => ContactKind::MainNo,
             _ => continue,
         };
-        rows.push(contact_row(kind, &f.pin_list(), None));
+        let pins = f.pin_list();
+        if let Some(i) = outside.iter().position(|(c, _)| c.pins == pins) {
+            outside.swap_remove(i);
+            continue;
+        }
+        rows.push(contact_row(kind, &pins, None));
     }
     rows
 }

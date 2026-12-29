@@ -132,6 +132,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("jump", Kind::Str, tr_const!("Wires crossing without connection: none, arc, bridge or gap")),
             optional("jump_wire", Kind::Str, tr_const!("The wire that jumps: vertical or horizontal")),
             optional("tee", Kind::Str, tr_const!("T-connections: dot, large_dot or none")),
+            optional("point_mark", Kind::Str, tr_const!("Mark of connection definition points: diamond, stroke, dot or none (only their values)")),
             optional("reroute", Kind::Bool, tr_const!("Route the connections of moved items anew: shortest way with the fewest bends and crossings")),
             optional("warn_moved", Kind::Bool, tr_const!("Moving a device leaves its lines and lists a warning per line instead of reconnecting them with corners")),
             optional("source_by", Kind::Str, tr_const!("Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)")),
@@ -4062,6 +4063,9 @@ fn wire_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(k) = a.str("tee") {
         s.tee = TeeStyle::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown T-connection style: {}", k)))?;
     }
+    if let Some(k) = a.str("point_mark") {
+        s.point_mark = PointMark::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown mark of definition points: {}", k)))?;
+    }
     if let Some(v) = a.value("reroute").and_then(Value::as_bool) {
         s.reroute = v;
     }
@@ -4070,7 +4074,7 @@ fn wire_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
         openecraft_core::netlist::ends::align_routes(prj);
     }
     let s = &prj.wire_settings;
-    Ok(json!({ "jump": s.jump.key(), "jump_wire": s.jump_wire.key(), "tee": s.tee.key(), "reroute": s.reroute, "warn_moved": warn_moved, "source_by": s.source_by.key() }))
+    Ok(json!({ "jump": s.jump.key(), "jump_wire": s.jump_wire.key(), "tee": s.tee.key(), "point_mark": s.point_mark.key(), "reroute": s.reroute, "warn_moved": warn_moved, "source_by": s.source_by.key() }))
 }
 
 fn move_circuit_section(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -4120,7 +4124,12 @@ fn list_interruption_points(prj: &Project, a: &Args) -> Result<Value, String> {
         let sources = openecraft_core::references::star_sources(prj, &all);
         let points: Vec<Value> = all.iter().map(|l| {
             let targets: Vec<u64> = idx.interruption_targets(prj, key, l.sym_id).iter().map(|t| t.sym_id).collect();
-            json!({ "id": l.sym_id, "page": openecraft_core::structure::page_full_name(&prj.pages[l.page]), "reference": l.reference(prj), "star_source": sources.iter().any(|s| s.sym_id == l.sym_id), "targets": targets })
+            let mut point = json!({ "id": l.sym_id, "page": openecraft_core::structure::page_full_name(&prj.pages[l.page]), "reference": l.reference(prj), "star_source": sources.iter().any(|s| s.sym_id == l.sym_id), "targets": targets });
+            let outside: Vec<String> = symbol(l).map(|s| openecraft_core::references::external::shown(prj, s)).into_iter().flatten().map(|r| r.text).collect();
+            if !outside.is_empty() {
+                point["external"] = outside.into();
+            }
+            point
         }).collect();
         list.push(json!({ "name": name, "sorted": all.iter().filter_map(symbol).any(|s| !s.sort_key.is_empty()), "points": points }));
     }

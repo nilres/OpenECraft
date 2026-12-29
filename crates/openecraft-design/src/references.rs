@@ -1,5 +1,7 @@
 //! Live function references shared by property fields, drawing and extension queries.
 
+pub mod external;
+
 use crate::index::{DeviceEntry, Index, Loc, PlugPins};
 use crate::model::{CableDef, ContactImageForm, ContactImagePlace, Project, SymbolInst, DEFAULT_INTERRUPTION_TEXT};
 use crate::netlist::PinRef;
@@ -545,6 +547,7 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
             target.is_none_or(|(page, s)| representation::refers(prj, own, representation::placed_type(prj, page, s)))
         });
     }
+    external::add(prj, symbol, contacts, &mut refs);
     refs
 }
 
@@ -703,8 +706,12 @@ pub fn at_pin<'a>(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sy
     }
     let drawn = |s: &SymbolInst, named| if display(prj, s) == Display::Never { Vec::new() } else { mating_pins(prj, idx, page_i, s, kind, named) };
     let refs = drawn(symbol, true);
-    let refs = if !refs.is_empty() && before().is_some_and(|b| !drawn(b, true).is_empty()) { drawn(symbol, false) } else { refs };
-    manual(prj, def, symbol).into_iter().chain(refs).collect()
+    let outside = if display(prj, symbol) == Display::Never { Vec::new() } else { external::shown(prj, symbol) };
+    let before = if refs.is_empty() && outside.is_empty() { None } else { before() };
+    let refs = if !refs.is_empty() && before.is_some_and(|b| !drawn(b, true).is_empty()) { drawn(symbol, false) } else { refs };
+    let named = before.is_some_and(|b| !external::shown(prj, b).is_empty());
+    let outside = outside.into_iter().map(|r| if named { external::without_tag(r) } else { r });
+    manual(prj, def, symbol).into_iter().chain(refs).chain(outside).collect()
 }
 
 /// The placed pins of a plug by designation: its pages are read once for all pins that refer to it.

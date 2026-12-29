@@ -45,6 +45,38 @@ pub fn section_combo(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, n
     });
 }
 
+/// The enclosures of an export by their names, separated by commas: empty for all of them.
+pub fn enclosures_combo(ui: &mut egui::Ui, prj: &openecraft_core::model::Project, names: &mut String) {
+    let all = &prj.layout.enclosures;
+    let chosen = openecraft_core::exporters::chosen_enclosures(prj, names).ok().flatten().unwrap_or_default();
+    let shown = if names.is_empty() { tr("All enclosures") } else { names.as_str() };
+    egui::ComboBox::from_id_salt("export_enclosures").selected_text(shown.to_string()).width(320.0).truncate().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show_ui(ui, |ui| {
+        if ui.selectable_label(names.is_empty(), tr("All enclosures")).clicked() {
+            names.clear();
+        }
+        for (i, e) in all.iter().enumerate().filter(|(_, e)| !e.name.trim().is_empty()) {
+            let mut on = chosen.contains(&i);
+            if ui.checkbox(&mut on, &e.name).changed() {
+                *names = toggled(prj, &chosen, i, on);
+            }
+        }
+    });
+}
+
+/// The names of the enclosures `chosen` with the one at `i` switched `on` or off; those of the same name go with it.
+fn toggled(prj: &openecraft_core::model::Project, chosen: &[usize], i: usize, on: bool) -> String {
+    let all = &prj.layout.enclosures;
+    let mut names: Vec<&str> = Vec::new();
+    for (k, e) in all.iter().enumerate() {
+        let name = e.name.trim();
+        let picked = if name == all[i].name.trim() { on } else { chosen.contains(&k) };
+        if picked && !names.contains(&name) {
+            names.push(name);
+        }
+    }
+    names.join(", ")
+}
+
 /// What a reorganisation of the project folder did.
 pub struct Reorganized {
     /// The copy of the folder as it was.
@@ -155,3 +187,6 @@ impl CopyProject {
         openecraft_core::projects::file_name(&self.name, ext)
     }
 }
+
+#[cfg(test)]
+mod tests;

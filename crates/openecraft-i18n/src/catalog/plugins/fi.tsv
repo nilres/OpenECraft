@@ -1320,7 +1320,6 @@ Name of the revision the changes are marked since; empty: the last released one	
 Name of the revision; the last released one when left out	Revision nimi; ilman arvoa viimeisin julkaistu
 Name of the safety function to remove	Poistettavan turvatoiminnon nimi
 Name of the scenario	Skenaarion nimi
-Name of the scheme	Mallin nimi
 Name of the scheme (empty: the selected one)	Mallin nimi (tyhjä: valittu)
 Name of the segment	Segmentin nimi
 Name of the shield	Suojan nimi
@@ -1790,7 +1789,7 @@ Project reports	Projektin raportit
 Project statistics	Projektin tilastot
 Project templates	Projektimallit
 Project views	Projektin näkymät
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr), EPLAN-projektivientitiedostot (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr), EPLAN-projektivientitiedostot (.epj) ja varmuuskopiot (.zw1)
 Prompts	Kehotteet
 Property and function definitions, property values and placement schemes	Ominaisuus- ja toimintomäärittelyt, ominaisuusarvot ja sijoitteluskeemat
 Property arrangements nothing uses (default: true)	Ominaisuusasettelut, joita mikään ei käytä (oletus: true)

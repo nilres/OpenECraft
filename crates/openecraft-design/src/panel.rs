@@ -1145,9 +1145,14 @@ pub fn locate_symbol<'a>(prj:&'a Project,s:&crate::model::SymbolInst)->Option<(u
 /// The symbol without where and how large it is drawn: all of it the panel layout, the wiring and the routing read.
 pub fn undrawn(s: &crate::model::SymbolInst) -> crate::model::SymbolInst {
     let mut s = s.clone();
+    undraw(&mut s);
+    s
+}
+
+/// Makes `s` [`undrawn`].
+pub(crate) fn undraw(s: &mut crate::model::SymbolInst) {
     (s.pos, s.rot, s.mirror, s.size, s.label_place, s.xref_place) = (Default::default(), 0, false, None, None, None);
     s.outline.clear();
-    s
 }
 
 /// Whether two states of a page are the same to the panel layout: their symbols but for where they are drawn, and what

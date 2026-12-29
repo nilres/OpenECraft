@@ -488,6 +488,7 @@ Name (default: the name of the file)	Nome (padrão: o nome do arquivo)
 Name of the copy	Nome da cópia
 Name of the plot, e.g. the cadastral parcel	Nome do terreno, p. ex. o lote cadastral
 Name of the point, e.g. a survey point	Nome do ponto, p. ex. um marco topográfico
+Name of the scheme	Nome do esquema
 Name of the template	Nome do modelo
 Name of the title block	Nome do selo
 Net	Rede

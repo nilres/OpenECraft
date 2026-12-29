@@ -825,7 +825,6 @@ Name of the revision style; empty: the built-in style	Revisionsstilens namn; tom
 Name of the revision the changes are marked since; empty: the last released one	Namn på revisionen som ändringarna markeras sedan; tomt: den senast frisläppta
 Name of the safety function to remove	Namn på säkerhetsfunktionen som ska tas bort
 Name of the scenario	Scenariots namn
-Name of the scheme	Schemats namn
 Name of the scheme (empty: the selected one)	Schemats namn (tomt: det valda)
 Name of the segment	Segmentets namn
 Name of the title block (with page_type: empty removes the choice)	Namnrutans namn (med page_type: tomt tar bort valet)
@@ -1119,7 +1118,7 @@ Project reports	Projektrapporter
 Project statistics	Projektstatistik
 Project templates	Projektmallar
 Project views	Projektvyer
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projekt från andra program öppnade som projekt: Elektroplanung (.epr), EPLAN-projektexporter (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Projekt från andra program öppnade som projekt: Elektroplanung (.epr), EPLAN-projektexporter (.epj) och säkerhetskopior (.zw1)
 Prompts	Prompter
 Property and function definitions, property values and placement schemes	Egenskaps- och funktionsdefinitioner, egenskapsvärden och placeringsscheman
 Property key	Egenskapsnyckel

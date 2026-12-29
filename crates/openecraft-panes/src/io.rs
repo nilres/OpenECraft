@@ -97,8 +97,12 @@ pub enum Purpose {
     PdfComments,
     /// Pre-planning segments and devices (CSV, Excel).
     Preplanning,
+    /// Entries of the list of monitored parts (CSV, Excel): added to it, or (`true`) in its place.
+    MonitoredParts(bool),
     /// Check scheme (JSON): checks switched off and message levels.
     CheckScheme,
+    /// Filter schemes (JSON) of the navigators.
+    FilterSchemes,
     /// Settings scheme (JSON) of a project.
     SettingsScheme,
     /// Plot style table (.ctb, .stb) of AutoCAD.
@@ -149,7 +153,9 @@ impl FileKind for Purpose {
             Purpose::ChangeRequests => (tr("Change requests (CSV, JSON)"), &["csv", "json", "txt"]),
             Purpose::PdfComments => (tr("PDF with comments"), &["pdf"]),
             Purpose::Preplanning => (tr("Pre-planning (CSV, Excel)"), &["csv", "xlsx", "txt"]),
+            Purpose::MonitoredParts(_) => (tr("Monitored parts (CSV, Excel)"), &["csv", "xlsx", "txt"]),
             Purpose::CheckScheme => (tr("Check scheme (JSON)"), &["json"]),
+            Purpose::FilterSchemes => (tr("Filter schemes (JSON)"), &["json"]),
             Purpose::SettingsScheme => (tr("Settings scheme (JSON)"), &["json"]),
             Purpose::PlotStyles => (tr("Plot style table (CTB, STB)"), &["ctb", "stb"]),
             Purpose::Parts => (tr("Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)"), &["csv", "json", "xml", "txt", "edz", "zip"]),

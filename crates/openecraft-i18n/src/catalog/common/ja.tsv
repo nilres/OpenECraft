@@ -481,6 +481,7 @@ Name (default: the name of the file)	名前（既定：ファイル名）
 Name of the copy	コピーの名前
 Name of the plot, e.g. the cadastral parcel	敷地の名前（例：地番）
 Name of the point, e.g. a survey point	点の名前（例：測量点）
+Name of the scheme	スキームの名前
 Name of the template	テンプレートの名前
 Name of the title block	表題欄の名前
 Net	ネット

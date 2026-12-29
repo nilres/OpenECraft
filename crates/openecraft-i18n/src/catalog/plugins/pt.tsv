@@ -825,7 +825,6 @@ Name of the revision style; empty: the built-in style	Nome do estilo de revisão
 Name of the revision the changes are marked since; empty: the last released one	Nome da revisão desde a qual as alterações são marcadas; vazio: a última liberada
 Name of the safety function to remove	Nome da função de segurança a remover
 Name of the scenario	Nome do cenário
-Name of the scheme	Nome do esquema
 Name of the scheme (empty: the selected one)	Nome do esquema (vazio: o selecionado)
 Name of the segment	Nome do segmento
 Name of the title block (with page_type: empty removes the choice)	Nome do selo (com page_type: vazio remove a escolha)
@@ -1119,7 +1118,7 @@ Project reports	Relatórios do projeto
 Project statistics	Estatísticas do projeto
 Project templates	Modelos de projeto
 Project views	Vistas do projeto
-Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj)	Projetos de outros programas abertos como projeto: Elektroplanung (.epr), exportações de projeto EPLAN (.epj)
+Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN project exports (.epj) and backups (.zw1)	Projetos de outros programas abertos como projeto: Elektroplanung (.epr), exportações de projeto EPLAN (.epj) e backups (.zw1)
 Prompts	Prompts
 Property and function definitions, property values and placement schemes	Definições de propriedade e de função, valores de propriedade e esquemas de posicionamento
 Property key	Chave da propriedade

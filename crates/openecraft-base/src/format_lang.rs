@@ -37,6 +37,7 @@ mod parse;
 mod print;
 mod regex;
 mod replace;
+mod translation;
 mod rich;
 mod sets;
 mod value;

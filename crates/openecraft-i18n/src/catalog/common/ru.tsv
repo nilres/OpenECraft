@@ -488,6 +488,7 @@ Name (default: the name of the file)	Имя (по умолчанию: имя ф�
 Name of the copy	Имя копии
 Name of the plot, e.g. the cadastral parcel	Название участка, напр. кадастровый участок
 Name of the point, e.g. a survey point	Название точки, напр. геодезический пункт
+Name of the scheme	Имя схемы
 Name of the template	Имя шаблона
 Name of the title block	Имя основной надписи
 Net	Цепь

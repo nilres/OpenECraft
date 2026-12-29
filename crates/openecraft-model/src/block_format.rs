@@ -71,6 +71,8 @@ pub enum Dep {
     Hop(Node, String),
     /// The name a set shows of one of its elements.
     Label(Node),
+    /// The translation of a text into a language.
+    Translation(String, String),
     /// The classes of an object, which decide what its names mean.
     Classes(Object),
 }
@@ -1263,6 +1265,11 @@ impl Resolve for Reader<'_> {
 
     fn replacement(&mut self, table: &str, key: &str) -> Result<Option<String>, ResolveError> {
         tables::lookup(self.prj, table, key).map_err(|tables::NoTable| ResolveError::Unknown)
+    }
+
+    fn translation(&mut self, text: &str, language: &str) -> Option<String> {
+        self.depend(Dep::Translation(text.into(), language.into()));
+        self.prj.languages.in_language(text, language)
     }
 
     fn members(&mut self, from: Option<Elem>, steps: &[Step]) -> Result<Option<Vec<Elem>>, ResolveError> {

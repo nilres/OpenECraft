@@ -141,19 +141,21 @@ pub type XrefTargets = Vec<(String, usize, u64)>;
 
 /// The cross reference of an interruption point: its text, ink and one entry per
 /// counterpart, the text that names it, its page and its symbol (None for a point without name,
-/// or whose reference property field shows the references).
+/// or whose reference property field shows the references). In a subproject the text goes on with the counterparts
+/// in the main project, which have no entry.
 pub fn interruption_xref(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> Option<(String, Ink, XrefTargets)> {
     let key = s.interruption_key();
     if references::has_field(def, s) || !idx.interruptions.contains_key(&key) || references::display(prj, s) == references::Display::Never {
         return None;
     }
     let others: Vec<Loc> = idx.interruption_targets(prj, &key, s.id);
-    if others.is_empty() {
+    let outside = references::external::shown(prj, s);
+    if others.is_empty() && outside.is_empty() {
         return Some(("?".to_string(), Ink::Error, Vec::new()));
     }
     let texts = references::interruption_texts(prj, idx, page_i, s, &others);
     let targets: XrefTargets = others.iter().zip(texts).map(|(l, text)| (text, l.page, l.sym_id)).collect();
-    let txt = targets.iter().map(|t| t.0.as_str()).collect::<Vec<_>>().join(" ");
+    let txt = targets.iter().map(|t| t.0.as_str()).chain(outside.iter().map(|r| r.text.as_str())).collect::<Vec<_>>().join(" ");
     Some((txt, Ink::CrossRef, targets))
 }
 
@@ -190,7 +192,7 @@ pub(super) fn draw_xref(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: us
     if !d.links() {
         return;
     }
-    if let [(_, page, id)] = targets[..] {
+    if let Some((_, page, id)) = targets.first().filter(|t| t.0 == txt).cloned() {
         d.link_symbol(id);
         if xref.angle == 0.0 {
             link_text(d, q, &txt, SMALL_SIZE, xref.anchor, page);

@@ -24,6 +24,7 @@ fn the_lines_are_read_back_from_their_expression() {
         Criterion { not: true, ..line("device.rated_power", Operator::Greater, "2 kW") },
         line("device.rated_current", Operator::Less, "10"),
         Criterion { not: true, ..line("device.description", Operator::Empty, "") },
+        Criterion { language: "de".into(), ..line("device.description", Operator::Greater, "3") },
     ];
     for any in [false, true] {
         for n in 1..=all.len() {
@@ -171,4 +172,35 @@ fn a_value_is_taken_as_an_alternative_or_in_place_of_the_value() {
     let mut l = line("device.tag", Operator::Contains, "K");
     l.take("-Q1");
     assert_eq!(l.value, "-Q1");
+}
+
+#[test]
+fn a_line_asks_in_the_language_it_names() {
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.languages.source = "en".into();
+    prj.languages.targets = vec!["de".into()];
+    for (tag, text) in [("-K1", "Feed pump"), ("-Q1", "Main fan")] {
+        openecraft_core::properties::set(&mut prj, &openecraft_core::properties::Object::Device(tag.into()), "device.description", text).unwrap();
+    }
+    prj.languages.set("Feed pump", "de", "Speisepumpe");
+    let kept = |c: Criterion| {
+        let filter = all(vec![Line::One(line("device.tag", Operator::Is, "-K1; -Q1")), Line::One(c.clone())]).expression();
+        let read = Criteria::read(&filter).unwrap_or_else(|| panic!("{filter}"));
+        assert_eq!(read.lines[1], Line::One(c));
+        let def = ViewDef { name: "x".into(), root: ReportRoot::Device, filter, ..Default::default() };
+        let found = rows(&prj, &Index::build(&prj), &def).unwrap();
+        assert!(found.error.is_none() && !found.own_reads, "{:?}: the dictionary is no value of the device", found.error);
+        found.rows.len()
+    };
+    let in_german = |operator, value: &str| Criterion { language: "de".into(), ..line("device.description", operator, value) };
+    assert_eq!(kept(in_german(Operator::Contains, "speise")), 1);
+    assert_eq!(kept(in_german(Operator::Is, "Speise*; Lüfter")), 1);
+    assert_eq!(kept(in_german(Operator::Contains, "pump")), 1, "part of the translation too");
+    assert_eq!(kept(in_german(Operator::Contains, "feed")), 0);
+    assert_eq!(kept(in_german(Operator::Contains, "fan")), 0, "a text without a translation is not taken for one");
+    assert_eq!(kept(in_german(Operator::Empty, "")), 1, "but found as missing");
+    // Alternatives in two languages are two lines, not one.
+    let two = any(vec![Line::One(line("device.description", Operator::Is, "Main fan")), Line::One(in_german(Operator::Is, "Speisepumpe"))]);
+    assert_eq!(Criteria::read(&two.expression()), Some(two.clone()));
+    assert_eq!(two.languages(), ["de"]);
 }
