@@ -81,6 +81,10 @@ gewählten Verbindungen im Bereich Verbindungen; *(mehrere)* steht, wo sie sich 
 denen eine Verbindung ausgeführt ist, auch die aus ihrer Klasse, ihrem Potenzial oder dem Projekt. Die *Beschreibung* dort ist eine Bemerkung zur Verbindung,
 die Auswertungsformate zeigen können.
 
+**Nur die Leitungsnummer** in den Eigenschaften eines Verbindungsdefinitionspunkts (`number_only` der Befehle der Definitionspunkte) macht ihn zu einem
+Punkt allein für die Nummer: Seine anderen Werte entfallen, die Befehle lehnen neue ab, und die Leiter behalten ihre, auch die Kabelader. Eine
+Farbe, die im Bereich Verbindungen für die Verbindung eingegeben wird, kommt an einen anderen ihrer Punkte oder an einen neuen.
+
 Ein **Potenzialdefinitionspunkt** (*Einfügen › Potenzialdefinitionspunkt*, Symbol `pot_def`) sitzt auf einer Leitung und benennt das Potenzial
 ihres Netzes, auch wo an keinem Ende ein Potenzialsymbol steht. Ein Klick setzt einen mit dem Namen, den das Netz schon hat, oder einem freien (`P1`);
 Ziehen über mehrere Leitungen setzt auf jede einen. Die Verbindung zwischen den Geräten bleibt eine. Die Eigenschaften des Punkts, und jedes

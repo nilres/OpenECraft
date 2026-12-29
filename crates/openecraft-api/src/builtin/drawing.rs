@@ -1189,6 +1189,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             LINE_LAYER,
+            NUMBER_ONLY,
         ],
         run: |c, a| c.edit(|p| add_connection_definition(p, a)),
     },
@@ -1209,6 +1210,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             LINE_LAYER,
+            NUMBER_ONLY,
         ],
         run: |c, a| c.edit(|p| place_definition_point(p, a)),
     },
@@ -1225,6 +1227,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             LINE_LAYER,
+            NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| on_its_page!(c, a, place_definition_points),
@@ -1320,6 +1323,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             WIRE_PART,
             WIRE_LENGTH,
             LINE_LAYER,
+            NUMBER_ONLY,
             optional("description", Kind::Str, tr_const!("Description")),
         ],
         run: |c, a| c.edit(|p| update_definition_points(p, a)),
@@ -1437,6 +1441,7 @@ const MIRROR: Param = optional("mirror", Kind::Bool, tr_const!("Mirror the symbo
 const TAG: Param = optional("tag", Kind::Str, tr_const!("Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)"));
 
 const CLASS: Param = optional("class", Kind::Str, tr_const!("Connection class (empty = none): colour, cross-section and wire type where none is set"));
+const NUMBER_ONLY: Param = optional("number_only", Kind::Bool, tr_const!("The point gives the wire number only: it holds no other value and refuses them"));
 const WIRE_TYPE: Param = optional("wire_type", Kind::Str, tr_const!("Wire type, e.g. H07V-K"));
 const WIRE_PART: Param = optional("part", Kind::Str, tr_const!("Part number of the wire"));
 const WIRE_LENGTH: Param = optional("length", Kind::Num, tr_const!("Length of the connection in metres (0: not set)"));
@@ -4245,14 +4250,22 @@ fn point_change(prj: &Project, a: &Args) -> Result<conndef::Change, String> {
     })
 }
 
+/// Refuses values beside the number in `a` for a point that gives the number only.
+fn refuse_values(number_only: bool, a: &Args) -> Result<(), String> {
+    let given = ["color", "cross_section", "class", "wire_type", "part", "line_layer", "description"].iter().any(|n| a.str(n).is_some_and(|v| !v.trim().is_empty())) || num(a, "length").is_some_and(|l| l > 0.0);
+    if number_only && given { Err(tr("A connection definition point for the wire number only takes no other values").to_string()) } else { Ok(()) }
+}
+
 /// The wire type, the part, the length and the layer `a` gives, checked.
 fn wire_change(prj: &Project, a: &Args) -> Result<conndef::Change, String> {
     let length = num(a, "length").map(|l| l as f32);
     if length.is_some_and(|l| !(0.0..=conndef::MAX_LENGTH).contains(&l)) {
         return Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("The length of a connection is from 0 to {} m", conndef::MAX_LENGTH)));
     }
+    let number_only = a.value("number_only").and_then(Value::as_bool);
+    refuse_values(number_only == Some(true), a)?;
     let text = |name: &str| a.str(name).map(|v| v.trim().to_string());
-    Ok(conndef::Change { wire_type: text("wire_type"), part: text("part"), length, layer: line_layer_arg(prj, a)?, ..Default::default() })
+    Ok(conndef::Change { number_only, wire_type: text("wire_type"), part: text("part"), length, layer: line_layer_arg(prj, a)?, ..Default::default() })
 }
 
 fn place_definition_points(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -4269,6 +4282,7 @@ fn place_definition_points(prj: &mut Project, a: &Args) -> Result<Value, String>
     if ids.is_empty() {
         return Err(tr("The line crosses no wire").to_string());
     }
+    refuse_values(prj.pages[i].conn_defs.iter().any(|c| c.number_only && ids.contains(&c.id)), a)?;
     let points: Vec<Value> = prj.pages[i].conn_defs.iter().filter(|c| ids.contains(&c.id)).map(|c| json!({ "id": c.id, "line": c.line, "x": c.pos.x, "y": c.pos.y })).collect();
     Ok(json!({ "ids": ids, "points": points, "wires_changed": changed }))
 }
@@ -4418,6 +4432,7 @@ fn update_connections(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let mut changed = 0;
     for &(page, id) in &plans {
         if let Some(cd) = prj.pages[page].conn_defs.iter_mut().find(|c| c.id == id) {
+            refuse_values(cd.number_only, a)?;
             let was = cd.clone();
             change.put(cd);
             cd.fixed = !cd.number.is_empty();
@@ -4437,6 +4452,7 @@ fn update_definition_points(prj: &mut Project, a: &Args) -> Result<Value, String
     let change = point_change(prj, a)?;
     let open = openecraft_core::netlist::Netlist::build(prj, false);
     let changed = conndef::change_points(prj, &open, i, &ids, &change);
+    refuse_values(prj.pages[i].conn_defs.iter().any(|c| c.number_only && ids.contains(&c.id)), a)?;
     Ok(json!({ "ids": ids, "wires_changed": changed }))
 }
 
@@ -4465,6 +4481,7 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
             return Err(openecraft_core::model::released::Refusal::of(prj, [prj.pages[pi].id]).refuse());
         }
         let cd = prj.pages[pi].conn_defs.iter_mut().find(|c| same(c)).expect("found above");
+        refuse_values(wire.number_only.unwrap_or(cd.number_only), a)?;
         for (name, field) in [("number", &mut cd.number), ("color", &mut cd.color), ("cross_section", &mut cd.cross_section)] {
             if a.str(name).is_some() {
                 *field = text(name);
@@ -4504,6 +4521,9 @@ fn define_point(prj: &mut Project, i: usize, line: u64, pos: P, a: &Args) -> Res
         if let Some(v) = a.str(name) {
             *field = v.to_string();
         }
+    }
+    if cd.number_only {
+        cd.keep_number_only();
     }
     cd.id = prj.new_id();
     let id = cd.id;

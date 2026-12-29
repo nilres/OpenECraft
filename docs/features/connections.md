@@ -78,6 +78,10 @@ Wire type, part, length and layer are set for several connection definition poin
 the Connections pane; *(several)* stands where they differ. The pane shows the wire type and the part a connection is made with, also those it
 takes from its class, its potential or the project. The *Description* there is a remark on the connection, which report formats can show.
 
+**Only the wire number** in the properties of a connection definition point (`number_only` of the commands of the definition points) makes it a point for
+the number and nothing else: its other values go, the commands refuse new ones, and the wires keep theirs, the cable core too. A
+colour typed for the connection in the Connections pane goes to another of its points, or to a new one.
+
 A **potential definition point** (*Insert › Potential definition point*, symbol `pot_def`) sits on a wire and names the potential of its net,
 also where no potential symbol stands at an end. A click places one with the name the net has already, or a free one (`P1`); a drag across several
 wires places one on each. The connection between the devices stays one. The properties of the point, and of every potential symbol, define
