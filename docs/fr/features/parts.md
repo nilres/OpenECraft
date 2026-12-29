@@ -273,6 +273,7 @@ pièce.
   « Appliquer les désignations » (numéros des points de connexion issus de l'article) et
   le contrôle du projet (plus de fonctions placées que les articles n'en fournissent,
   articles manquants dans le projet).
+  Un symbole du projet compte comme le symbole intégré dont il est une copie, un contact dessiné soi-même comme un contact de son type.
 - **Sélection d'appareil en ligne de commande / MCP :** `select_part` fait d'un article
   l'article principal d'un appareil et associe ses modèles de fonction aux fonctions
   placées : une fonction garde le modèle de ses désignations de points de connexion,

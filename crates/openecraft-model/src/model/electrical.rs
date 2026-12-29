@@ -101,6 +101,10 @@ pub struct Supply {
     pub rated_current: f32,
     /// R/X ratio of the supply impedance behind `ik_max`.
     pub rx: f32,
+    /// TT system: resistance of the earth electrode and the protective conductor to the exposed parts (RA), Ω;
+    /// 0: not given.
+    #[serde(skip_serializing_if = "no_resistance")]
+    pub earth_resistance: f32,
     /// Transformer feeding the supply: its impedances replace `ik_max` and `ik_min`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub transformer: Option<Transformer>,
@@ -110,6 +114,10 @@ pub struct Supply {
     /// IT system with a distributed neutral: the second fault is checked at the
     /// line-to-earth voltage.
     pub neutral: bool,
+}
+
+fn no_resistance(r: &f32) -> bool {
+    *r == 0.0
 }
 
 /// Earthing system of the supply (IEC 60364-1).
@@ -145,6 +153,7 @@ impl Default for Supply {
             ik_min: 0.0,
             rated_current: 0.0,
             rx: 0.1,
+            earth_resistance: 0.0,
             transformer: None,
             motors: true,
             neutral: false,

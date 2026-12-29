@@ -73,8 +73,8 @@ Bottom	Boden	Fond	Fondo
 Bottom with removable gland plate	Boden mit abnehmbarer Flanschplatte	Fond avec plaque passe-câbles amovible	Fondo con placa pasacables desmontable
 Brake	Bremse	Frein	Freno
 Branches need a project folder	Zweige brauchen einen Projektordner	Les branches ont besoin d'un dossier de projet	Las ramas necesitan una carpeta de proyecto
-Breaking capacity	Schaltvermögen	Pouvoir de coupure	Poder de corte
-Breaking capacity of {} below the fault current at the origin	Schaltvermögen von {} unter dem Kurzschlussstrom am Speisepunkt	Pouvoir de coupure de {} inférieur au courant de défaut à l'origine	Poder de corte de {} inferior a la corriente de defecto en el origen
+Breaking capacity	Ausschaltvermögen	Pouvoir de coupure	Poder de corte
+Breaking capacity of {} below the fault current at the origin	Ausschaltvermögen von {} unter dem Kurzschlussstrom am Speisepunkt	Pouvoir de coupure de {} inférieur au courant de défaut à l'origine	Poder de corte de {} inferior a la corriente de defecto en el origen
 Bridge	Brücke	Pont	Puente
 Building	Gebäude	Bâtiment	Edificio
 Building (location, e.g. +B1)	Gebäude (Ort, z. B. +B1)	Bâtiment (emplacement, p. ex. +B1)	Edificio (ubicación, p. ej. +B1)
@@ -641,6 +641,7 @@ Not rated	Nicht bewertet	Non évalué	No evaluado
 Not signed	Nicht unterschrieben	Non signé	Sin firmar
 Not tested	Nicht geprüft	Non vérifié	No verificado
 Not valid answers of the wizard: {}	Keine gültigen Antworten des Assistenten: {}	Réponses de l'assistant non valides : {}	Respuestas del asistente no válidas: {}
+Not verified	Nicht nachgewiesen	Non vérifié	No verificado
 Note	Hinweis	Remarque	Nota
 Notes	Notizen	Notes	Notas
 Nothing changed since the last commit	Seit dem letzten Commit wurde nichts geändert	Rien n'a changé depuis le dernier commit	Nada cambió desde el último commit

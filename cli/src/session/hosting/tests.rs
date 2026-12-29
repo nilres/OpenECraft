@@ -907,7 +907,7 @@ fn a_step_the_agent_was_told_of_is_on_the_disk_without_a_guest() {
 
 #[test]
 fn a_hosted_folder_converted_in_place_takes_the_next_step_of_a_guest() {
-    let dir = temp_dir("hosting-convert");
+    let dir = temp_dir("hosting-convert-guest");
     let file = demo_folder(&dir);
     let mut s = mcp_on(&file);
     let mut editor = editor_on(&file);

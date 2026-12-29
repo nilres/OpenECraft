@@ -849,7 +849,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	A készülékek visszakerülnek az elhelyezendő készülékek közé
 Devices in the box: {}	Készülékek a keretben: {}
 Devices of a channel	Egy csatorna készülékei
-Devices of the second channel; empty = like the first	A második csatorna készülékei; üres = mint az első
 Devices of {}	{} eszközei
 Devices placed on the page get its structure; their tags are shown without it.	Az oldalon elhelyezett készülékek megkapják annak struktúráját; azonosítóik nélküle jelennek meg.
 Devices to place	Elhelyezendő készülékek
@@ -1453,6 +1452,7 @@ Inverter or charge controller (devices with PV input data)	Inverter vagy tölté
 Isolines	Izovonalak
 It stands through the working plane: the points in it are no part of the plane	A munkasíkon áthaladva áll: a benne lévő pontok nem tartoznak a síkhoz
 It takes the place of the bundled template of this name.	Az ilyen nevű mellékelt sablon helyébe lép.
+Item number	Tételszám
 Items copied: {}	Másolt elemek: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Másolt elemek: {} (kihagyott készülékek: {}, egy készüléket csak egyszer lehet elhelyezni)
 Items cut: {}	Kivágott elemek: {}

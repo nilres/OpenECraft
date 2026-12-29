@@ -388,9 +388,13 @@ fn zero_export(prj: &mut Project, section: u64) {
         g.w(x, y, x, 68.0);
         cross_section(&mut g, LINK);
     }
+    // The transformers sit in the distribution busbar after the strip.
     g.w(120.0, 76.0, 120.0, 112.0);
+    cross_section(&mut g, BUSBAR);
     g.path(&[(128.0, 76.0), (128.0, 80.0), (152.0, 80.0), (152.0, 136.0)]);
+    cross_section(&mut g, BUSBAR);
     g.path(&[(136.0, 76.0), (136.0, 84.0), (184.0, 84.0), (184.0, 160.0)]);
+    cross_section(&mut g, BUSBAR);
     transformers(&mut g, "-T5", "400/5 A");
     for (x, y, to) in [(120.0, 96.0, 300.0), (152.0, 100.0, 308.0), (184.0, 104.0, 316.0)] {
         g.path(&[(x, y), (to, y), (to, 116.0)]);

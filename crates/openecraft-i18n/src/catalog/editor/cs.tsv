@@ -848,7 +848,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Přístroje se vrátí mezi přístroje k umístění
 Devices in the box: {}	Přístroje v rámečku: {}
 Devices of a channel	Přístroje kanálu
-Devices of the second channel; empty = like the first	Přístroje druhého kanálu; prázdné = jako první
 Devices of {}	Zařízení {}
 Devices placed on the page get its structure; their tags are shown without it.	Přístroje umístěné na stránce převezmou její strukturu; jejich označení se zobrazují bez ní.
 Devices to place	Přístroje k umístění
@@ -1450,6 +1449,7 @@ Inverter or charge controller (devices with PV input data)	Střídač nebo regul
 Isolines	Izolinie
 It stands through the working plane: the points in it are no part of the plane	Prochází pracovní rovinou: body v něm nejsou součástí roviny
 It takes the place of the bundled template of this name.	Nahradí dodávanou šablonu tohoto názvu.
+Item number	Číslo položky
 Items copied: {}	Zkopírované prvky: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Zkopírované prvky: {} (vynechané přístroje: {}, přístroj se umisťuje jen jednou)
 Items cut: {}	Vyjmuté prvky: {}

@@ -94,6 +94,7 @@ Accuracy	Pontosság
 Accuracy class	Pontossági osztály
 Activate option {} first: it hides content of these pages	Először aktiválja a(z) {} opciót: az elrejti ezeknek az oldalaknak a tartalmát
 Activate option {} in the target project first	Először aktiválja a(z) {} opciót a célprojektben
+Active channel of a safety pair	Biztonsági pár aktív csatornája
 Active representation types	Aktív ábrázolástípusok
 Actuated by	Működteti
 Actuation	Működtetés
@@ -1952,6 +1953,8 @@ Safe torque off (STO)	Biztonságos nyomatékkikapcsolás (STO)
 Safety	Biztonság
 Safety and security	Biztonság és vagyonvédelem
 Safety category	Biztonsági kategória
+Safety channel pair {} of card {} has no active point	A(z) {1} kártya {0} biztonsági csatornapárjának nincs aktív pontja
+Safety channel pair {} of card {} has {} active points	A(z) {1} kártya {0} biztonsági csatornapárjának {2} aktív pontja van
 Safety function {} has no subsystems	A(z) {} biztonsági funkciónak nincsenek alrendszerei
 Safety function {} reaches PL {}, PL {} is required	A(z) {} biztonsági funkció PL {} szintet ér el, PL {} szükséges
 Safety function {}: {}	{} biztonsági funkció: {}
@@ -2818,7 +2821,6 @@ yellow	sárga
 {} and {} are not selective	{} és {} nem szelektív
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} és {} egyaránt rendelkezik eredményekkel az ellenőrzési és vizsgálati jegyzőkönyvben; először törölje az egyik eredményeit
 {} and {} join more than one connection	{} és {} több kapcsolatot is összeköt
-{} busbar systems have no short-circuit withstand data	{} gyűjtősínrendszernek nincs zárlatállósági adata
 {} cannot be changed	{} nem módosítható
 {} cannot be removed	{} nem távolítható el
 {} cannot be renamed	{} nem nevezhető át
@@ -2928,7 +2930,6 @@ yellow	sárga
 {} placed properties converted to property keys	{} elhelyezett tulajdonság tulajdonságkulccsá alakítva
 {} planned devices are not in the schematic yet	{} tervezett készülék még nem szerepel a kapcsolási rajzon
 {} poles	{} pólus
-{} protective devices of the mains have no breaking capacity data	A hálózat {} védőkészülékének nincs megszakítóképesség-adata
 {} regions were left out: a region cannot belong to a model option	Kihagyott tartományok: {}; egy tartomány nem tartozhat modellopcióhoz
 {} report references converted to report names	{} kimutatáshivatkozás kimutatásnévvé alakítva
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} könyvtárelem-revíziósort nem sikerült a projektmappa előzményeibe írni, ezért elvetettük őket

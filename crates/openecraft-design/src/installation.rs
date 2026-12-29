@@ -1601,8 +1601,8 @@ fn draw_into(prj: &mut Project, breaker: &str, item: u64, opts: &Options) -> Res
         .iter()
         .chain(std::iter::once(&tag))
         .filter_map(|t| {
-            let of_parts = || prj.devices.get(t)?.parts.iter().filter_map(|r| crate::sizing::parse_current(&find_part(prj, &r.number)?.current)).reduce(f32::max);
-            crate::ratings::own_current(prj, t).or_else(of_parts)
+            let of_parts = || prj.devices.get(t)?.parts.iter().filter_map(|r| crate::protection::stated_current(&*find_part(prj, &r.number)?)).reduce(f32::max);
+            crate::ratings::counted_current(prj, t).or_else(of_parts)
         })
         .fold(b.protection.rated, f32::max);
     let mm2 = size_for(prj, need);

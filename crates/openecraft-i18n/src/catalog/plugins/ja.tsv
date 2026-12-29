@@ -1226,7 +1226,7 @@ Run the check	チェックを実行
 Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	レポート定義を保存せずに実行します。フィルターが残す同じ種類のオブジェクトを並べ替え、書式ごとに 1 列で表示します
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Steps are commands of the plugins, add_page and set_project_info (without a logo file), not tools of the session such as undo or save_project	複数のコマンドを 1 つの変更として順に実行します。元に戻す手順は 1 つで、チェック、レポート、図面は最後に 1 回だけ更新されます。コマンドが失敗すると、バッチ全体が取り消され、エラーにその手順（0 から数えます）が示されます。手順にできるのはプラグインのコマンド、add_page、set_project_info（ロゴのファイルなし）で、undo や save_project などのセッションのツールは使えません
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	ページの SVG、HTML、PDF、DXF、DWG、製造リストと PLC リスト、ハーネスと PLC の交換ファイル、盤レイアウト 3D、翻訳辞書
-Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	追加または置換する安全機能 (名前で指定): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
+Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, identical, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	追加または置換する安全機能 (名前で指定): {name, description, required: A…E, subsystems: [{name, devices, channel2, identical, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
 Safety functions (ISO 13849-1) with the performance level reached; adds, replaces or removes one	達成されたパフォーマンスレベル付きの安全機能 (ISO 13849-1)。安全機能を追加、置換、または削除します
 Saves a page (type, plot frame, title block, structure, description, content) as a page template	ページ (タイプ、図枠、表題欄、構造、説明、内容) をページテンプレートとして保存します
 Saves items of an enclosure as a 3D macro of the project	エンクロージャーのアイテムをプロジェクトの 3D マクロとして保存します
@@ -1495,6 +1495,7 @@ The regions that contain a point or a symbol, innermost first, and the structure
 The replacement table {} is used by the format of {}: after this change no standard of the project would have it	置換テーブル {} は {} の書式で使用されています。この変更後はプロジェクトのどの規格にも存在しなくなります
 The report definition {} is used by {}: after this change no standard of the project would have it	レポート定義 {} は {} で使用されています。この変更後はプロジェクトのどの規格にも存在しなくなります
 The report scheme {} is used by {}: after this change no standard of the project would have it	レポートスキーム {} は {} で使用されています。この変更後はプロジェクトのどの規格にも存在しなくなります
+The report {} has no column with device tags	レポート {} にはデバイスタグの列がありません
 The rotation must be 0, 90, 180 or 270	回転は 0、90、180、270 のいずれかである必要があります
 The scheme names columns the report does not have: {}	スキームにレポートにない列が指定されています: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	順番どおりのセグメント: キー key (セグメント points は項目の接続点と比較されます)、表示名 name (既定: そのキーの同梱セグメントの名前)、新しい番号のステップ step (既定 1) を持つオブジェクト

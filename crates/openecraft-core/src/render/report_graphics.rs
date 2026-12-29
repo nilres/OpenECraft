@@ -22,6 +22,11 @@ fn cell(row: &[String], i: usize) -> &str {
     row.get(i).map(String::as_str).unwrap_or("")
 }
 
+/// How many rows from row `i` on are of the same device (first column).
+fn same_device(t: &PageTable, i: usize) -> usize {
+    (i..t.rows.len()).take_while(|&k| t.full_cell(k, 0) == t.full_cell(i, 0)).count()
+}
+
 /// Shortens a text to `max` characters (with an ellipsis).
 fn fit(s: &str, max: usize) -> String {
     if s.chars().count() > max && max > 1 {
@@ -32,12 +37,14 @@ fn fit(s: &str, max: usize) -> String {
 }
 
 /// Draws the connection targets of a terminal ("-F2:2, -K1:A1"): the devices of the
-/// project link to their page and stand in the colour of cross references.
-fn targets(d: &mut dyn Draw, t: &PageTable, pos: P, text: &str, h: Anchor) {
+/// project link to their page and stand in the colour of cross references. `full`: the
+/// targets with their full tags when the text shows them shortened.
+fn targets(d: &mut dyn Draw, t: &PageTable, pos: P, text: &str, full: Option<&str>, h: Anchor) {
     let tag = |s: &str| s.split([':', ' ']).next().unwrap_or("").to_string();
     let pages: Vec<(usize, &str, Option<usize>)> = {
         let mut at = 0;
-        text.split(", ").map(|s| { let o = (at, s, t.tag_pages.get(&tag(s)).copied()); at += s.chars().count() + 2; o }).collect()
+        let mut full = full.map(|f| f.split(", "));
+        text.split(", ").map(|s| { let o = (at, s, t.tag_pages.get(&tag(full.as_mut().map_or(s, |f| f.next().unwrap_or("")))).copied()); at += s.chars().count() + 2; o }).collect()
     };
     let linked = pages.iter().any(|(_, _, pg)| pg.is_some());
     d.text(pos, text, SIZE, h, VAnchor::Middle, if linked { Ink::CrossRef } else { Ink::Text });
@@ -135,11 +142,11 @@ fn terminal_diagram(d: &mut dyn Draw, t: &PageTable, frame: &PlotFrame) {
             notes.push([label, jumper, ext, int, loc, ft].iter().filter(|s| !s.is_empty()).copied().collect::<Vec<_>>().join("  "));
             continue;
         }
-        if cell(row, 0) != strip {
+        if t.full_cell(ri, 0) != strip {
             close_block(d, block.take(), last_bottom);
-            strip = cell(row, 0).to_string();
+            strip = t.full_cell(ri, 0).to_string();
             y += 2.0;
-            d.text(p(box_l, y + 2.5), &strip, 3.0, Anchor::Left, VAnchor::Middle, Ink::Text);
+            d.text(p(box_l, y + 2.5), cell(row, 0), 3.0, Anchor::Left, VAnchor::Middle, Ink::Text);
             y += 6.0;
         }
         let mid = y + ROW / 2.0;
@@ -186,8 +193,8 @@ fn terminal_diagram(d: &mut dyn Draw, t: &PageTable, frame: &PlotFrame) {
             d.circle(p(box_l, mid), 0.5, 0.0, Ink::Line, true);
             d.circle(p(box_r, mid), 0.5, 0.0, Ink::Line, true);
         }
-        targets(d, t, p(ext_r, mid), &fit(ext, ext_chars), Anchor::Right);
-        targets(d, t, p(int_l, mid), &fit(int, int_chars), Anchor::Left);
+        targets(d, t, p(ext_r, mid), &fit(ext, ext_chars), t.full_rows.get(ri).map(|r| cell(r, 4)), Anchor::Right);
+        targets(d, t, p(int_l, mid), &fit(int, int_chars), t.full_rows.get(ri).map(|r| cell(r, 5)), Anchor::Left);
         d.text(p(pot_x, mid), &fit(pot, 10), SIZE, Anchor::Left, VAnchor::Middle, Ink::Text);
         d.text(p(ft_l, mid), &fit(ft, ft_chars), SIZE, Anchor::Left, VAnchor::Middle, Ink::Text);
         if !loc.is_empty() {
@@ -288,10 +295,11 @@ pub(super) fn jumper_tracks(t: &PageTable) -> std::collections::HashMap<String, 
         if target.is_none() && !jumper.is_empty() {
             continue;
         }
-        let key = if cell(row, 9) == rail { format!("{}/{rail}", cell(row, 0)) } else if jumper.is_empty() { continue } else { format!("{}/{jumper}", cell(row, 0)) };
+        let strip = t.full_cell(ri, 0);
+        let key = if cell(row, 9) == rail { format!("{strip}/{rail}") } else if jumper.is_empty() { continue } else { format!("{strip}/{jumper}") };
         match spans.iter_mut().find(|s| s.0 == key) {
             Some(s) => s.3 = ri,
-            None => spans.push((key, cell(row, 0).to_string(), ri, ri)),
+            None => spans.push((key, strip.to_string(), ri, ri)),
         }
     }
     let mut out = std::collections::HashMap::new();
@@ -348,7 +356,7 @@ fn cable_diagram(d: &mut dyn Draw, t: &PageTable, frame: &PlotFrame) {
     let mut i = 0;
     while i < t.rows.len() {
         let tag = cell(&t.rows[i], 0).to_string();
-        let n = t.rows[i..].iter().take_while(|r| cell(r, 0) == tag).count();
+        let n = same_device(t, i);
         let band_top = y + 6.0;
         let band_bottom = band_top + n as f32 * ROW;
         let cs = cell(&t.rows[i], 6);
@@ -404,7 +412,7 @@ fn plug_diagram(d: &mut dyn Draw, t: &PageTable, frame: &PlotFrame) {
     let mut i = 0;
     while i < t.rows.len() {
         let plug = cell(&t.rows[i], 0).to_string();
-        let n = t.rows[i..].iter().take_while(|r| cell(r, 0) == plug).count();
+        let n = same_device(t, i);
         d.text(p(house_l, y + 4.0), &plug, 3.0, Anchor::Left, VAnchor::Middle, Ink::Text);
         let (h_top, h_bottom) = (y + 7.0, y + 7.0 + n as f32 * ROW);
         d.rect(p(house_l, h_top), p(house_r, h_bottom), SYMBOL_W * 2.0, Ink::Line, false);
@@ -459,7 +467,7 @@ fn plc_diagram(d: &mut dyn Draw, t: &PageTable, frame: &PlotFrame) {
     let mut i = 0;
     while i < t.rows.len() {
         let card = cell(&t.rows[i], 0).to_string();
-        let n = t.rows[i..].iter().take_while(|r| cell(r, 0) == card).count();
+        let n = same_device(t, i);
         d.text(p(mod_l, y + 4.0), &card, 3.0, Anchor::Left, VAnchor::Middle, Ink::Text);
         let (m_top, m_bottom) = (y + 7.0, y + 7.0 + n as f32 * ROW);
         d.rect(p(mod_l, m_top), p(mod_r, m_bottom), SYMBOL_W * 2.0, Ink::Line, false);

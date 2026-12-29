@@ -540,3 +540,6 @@
 540	project.part_currency
 541	part.erp_number
 542	part.pdm_number
+543	project.macro_project
+544	page.macro_name
+545	plc.active_channel

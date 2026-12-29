@@ -76,7 +76,7 @@ fn motor_protection_switches_take_their_auxiliary_switch_on_the_left() {
     // The demo's -Q1: the lateral auxiliary switch (9 mm) left of the switch (45 mm).
     let prj = openecraft_core::sample::demo_project();
     let a = assembly(&prj, "-Q1").unwrap();
-    assert_eq!((a.main.part.number.as_str(), a.main.at, a.w, a.d), ("GEN.MPS-2.5-4A", 9.0, 54.0, 97.0));
+    assert_eq!((a.main.part.number.as_str(), a.main.at, a.w, a.d), ("GEN.MPS-1.6-2.5A", 9.0, 54.0, 97.0));
     let (_, it) = openecraft_core::panel::locate(&prj, "-Q1").unwrap();
     assert_eq!(it.w, 54.0);
     let points = device_points(&prj, it);

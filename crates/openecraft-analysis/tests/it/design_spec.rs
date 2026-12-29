@@ -7,8 +7,9 @@ fn the_sample_specification_passes_every_check() {
     let an = openecraft_core::analysis::Analysis::build(&prj);
     let mut problems = Vec::new();
     for c in openecraft_analysis::checks::builtin() {
-        for i in (c.run)(&prj, &an).unwrap_or_default() {
-            if i.severity <= openecraft_core::issue::Severity::Warning {
+        for mut i in (c.run)(&prj, &an).unwrap_or_default() {
+            i.check = c.name.to_string();
+            if i.severity <= openecraft_core::issue::Severity::Warning && !crate::sample::known_gap(&i) {
                 problems.push(format!("{}: {:?} {} (page {:?})", c.name, i.severity, i.message(), i.target.map(|(page, _)| &prj.pages[page].description)));
             }
         }

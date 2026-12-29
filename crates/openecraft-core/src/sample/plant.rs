@@ -63,7 +63,7 @@ pub(super) fn project() -> Project {
             ("=SUP+CAB1-T1", &["GEN.PS-24DC-5A"]),
             ("=SUP+FLD-BP1", &["GEN.PT-10BAR-420"]),
             ("=SUP+FLD-X10", &["GEN.CON-M12-4"]),
-            ("=P1+CAB1-Q1", &["GEN.MPS-2.5-4A", "GEN.MPS-AUX-1NO1NC"]),
+            ("=P1+CAB1-Q1", &["GEN.MPS-1.6-2.5A", "GEN.MPS-AUX-1NO1NC"]),
             ("=P1+CAB1-Q2", &["GEN.CT-9A-24DC"]),
             ("=P1+CAB1-X1", &["GEN.TB-2.5", "GEN.TB-PE-2.5"]),
             ("=P1+CAB1-P1", &["GEN.LMP-RD-24"]),

@@ -128,6 +128,7 @@ pub(super) fn panel_legend(prj: &Project, idx: &Index) -> Table {
     cols.extend(part_cols.iter().map(|c| (c.0, c.1)));
     cols.extend([(tr_const!("Mounting"), 0.8), (tr_const!("Position (mm)"), 0.9), (tr_const!("Size (mm)"), 0.9), (tr_const!("Length (mm)"), 0.7)]);
     let mut t = Table::with_widths(&cols);
+    t.other_tag_columns = vec![2];
     let order = |a: &&openecraft_core::panel::PanelItem, b: &&openecraft_core::panel::PanelItem| a.face.order().cmp(&b.face.order()).then(a.y.round().total_cmp(&b.y.round())).then(a.x.total_cmp(&b.x));
     for e in &prj.layout.enclosures {
         // The devices, then the rails, ducts and busbars to cut to length with their
