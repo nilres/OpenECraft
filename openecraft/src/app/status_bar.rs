@@ -159,6 +159,7 @@ impl App {
                     }
                 }
                 self.update_status(ui);
+                self.library_read_status(ui);
                 for job in self.jobs_running() {
                     let progress = job.progress();
                     let text = if progress.label.is_empty() { job.label.clone() } else { format!("{}: {}", job.label, progress.label) };

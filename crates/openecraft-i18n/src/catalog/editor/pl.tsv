@@ -3169,6 +3169,7 @@ The labeling scheme comes from the standard {}: copy it to change it	Schemat ozn
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Ostatni zapis nie powiódł się: {}. Twoje zmiany nie są zapisane na serwerze projektów; automatyczny zapis ponowi próbę.
 The level whose rooms the lighting view shows, or all levels beside each other	Poziom, którego pomieszczenia pokazuje widok oświetlenia, lub wszystkie poziomy obok siebie
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Poziomy stron pogrupowanych według struktury: nawigator, zakładki PDF, spis treści i sortowanie. Bez poziomów strony są grupowane według całego oznaczenia.
+The library in {} was read. It is shown once the open dialog is closed	Biblioteka w {} została odczytana. Zostanie pokazana po zamknięciu otwartego okna dialogowego
 The light distribution of its part	Rozsył światła jej artykułu
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	Światło pomieszczeń jest obliczane w tle; do tego czasu widok oświetlenia pokazuje ich wcześniejsze wyniki.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	Światło pomieszczeń jest obliczane, gdy tylko się zmienią; podczas obliczania to zatrzymuje obliczanie, a potem uruchamia je ponownie dla pominiętych pomieszczeń
