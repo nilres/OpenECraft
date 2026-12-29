@@ -35,10 +35,12 @@ fn cells(r: &R) -> Option<[i64; 4]> {
 }
 
 impl Grid {
-    fn new(boxes: impl Iterator<Item = R>) -> Grid {
+    /// None: a thing without a box, which no search finds.
+    fn new(boxes: impl Iterator<Item = Option<R>>) -> Grid {
         let mut grid = Grid::default();
         for (i, r) in boxes.enumerate() {
             grid.len = i + 1;
+            let Some(r) = r else { continue };
             match cells(&r) {
                 Some([x0, x1, y0, y1]) => (x0..=x1).for_each(|x| (y0..=y1).for_each(|y| grid.cells.entry((x, y)).or_default().push(i))),
                 None => grid.everywhere.push(i),
@@ -110,7 +112,7 @@ impl<'a> Lookup<'a> {
                     r.extend(a);
                     r.extend(b);
                 });
-                r
+                Some(r)
             })
         };
         // The tolerance of the tests that follow.
@@ -123,7 +125,7 @@ impl<'a> Lookup<'a> {
         let (page, r) = (self.page, *r);
         let (grid, bounds) = self.kept.symbols_at.get_or_init(|| {
             let bounds: Vec<Option<R>> = page.symbols.iter().map(|s| Some(s.bounds(&*self.kept.symbols.get(&s.sym)?))).collect();
-            (Grid::new(bounds.iter().map(|b| b.unwrap_or(R::nothing()))), bounds)
+            (Grid::new(bounds.iter().copied()), bounds)
         });
         let near: Vec<(usize, R)> = grid.near(&r.expand(0.05)).into_iter().filter_map(|i| Some((i, bounds[i].filter(|b| b.overlaps(&r))?))).collect();
         near.into_iter().map(|(i, b)| (&page.symbols[i], b))

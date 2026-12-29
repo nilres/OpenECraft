@@ -4,7 +4,7 @@
 
 use openecraft_core::panel::EnclosureExt;
 use openecraft_core::panel::fastening::FasteningExt;
-use openecraft_core::panel::placement::AnchorExt;
+use openecraft_core::panel::placement::{AnchorExt, End};
 use openecraft_core::panel::macros::PanelMacroExt;
 use crate::builtin::common::{enclosure_index, int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
@@ -551,13 +551,14 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "arrange_panel_items",
-        help: tr_const!("Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern"),
+        help: tr_const!("Aligns items, spaces them evenly, packs them side by side, fits rails and cable ducts between their neighbours, lines devices up on a rail or copies items in a pattern"),
         params: &[
             param("enclosure", Kind::Str, ENCLOSURE),
             param("ids", Kind::Ids, IDS),
-            param("action", Kind::Str, tr_const!("left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, rotate, rail or pattern")),
+            param("action", Kind::Str, tr_const!("left, center_x, right, top, center_y, bottom, distribute_x, distribute_y, pack_left, pack_right, pack_top, pack_bottom (side by side to that end), fit (rails, cable ducts and busbars to the nearest duct or the edge at both ends), fit_left, fit_right, fit_top, fit_bottom (at that end only), length (one length for them), rotate, rail or pattern")),
             optional("rail", Kind::Int, tr_const!("Rail id (action rail)")),
-            optional("gap", Kind::Num, tr_const!("Gap between the devices on the rail in mm")),
+            optional("gap", Kind::Num, tr_const!("Gap in mm between the devices on the rail or the items packed, or before the duct or edge an item is fitted to")),
+            optional("length", Kind::Num, tr_const!("Length in mm (action length)")),
             optional("columns", Kind::Int, tr_const!("Columns of the pattern")),
             optional("rows", Kind::Int, tr_const!("Rows of the pattern")),
             optional("pitch_x", Kind::Num, tr_const!("Horizontal pitch of the pattern in mm")),
@@ -1831,6 +1832,18 @@ fn arranged(prj: &mut Project, a: &Args, ei: usize) -> Result<Value, String> {
     let e = &mut prj.layout.enclosures[ei];
     match action.as_str() {
         "rotate" => panel::rotate_items(e,&ids),
+        "length" => {
+            let length = num_in(a, "length", 1.0, NO_MAX)?.ok_or_else(|| tr("Give the length").to_string())?;
+            panel::placement::set_lengths(e, &ids, length);
+        }
+        other if other.starts_with("pack_") || other == "fit" || other.starts_with("fit_") => {
+            let gap = num_in(a, "gap", 0.0, 1000.0)?.unwrap_or(0.0);
+            let end = other.split_once('_').map(|(_, key)| End::ALL.into_iter().find(|x| x.key() == key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown action: {}", other)))).transpose()?;
+            match end {
+                Some(end) if other.starts_with("pack_") => panel::placement::pack(e, &ids, end, gap),
+                _ => drop(panel::placement::fit(e, &ids, &end.map_or(End::ALL.to_vec(), |x| vec![x]), gap)),
+            }
+        }
         "distribute_x" => panel::distribute(e, &ids, true),
         "distribute_y" => panel::distribute(e, &ids, false),
         "rail" => {

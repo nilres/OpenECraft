@@ -151,6 +151,11 @@ pub fn eplan_window_of(value: &serde_json::Value) -> Option<(crate::symlib::ema:
     Some((v, m))
 }
 
+/// The window macro of the variant the user made the default of the part, when it is one of several devices.
+pub fn chosen_window(part: &Part) -> Option<(crate::symlib::ema::Variant, Macro)> {
+    part.chosen_eplan_variant().and_then(eplan_window_of)
+}
+
 /// The macro library (stored with the application, like the parts database).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
@@ -566,6 +571,11 @@ impl MacroExt for Macro {
         }
         self.properties = taken.into_iter().cloned().collect();
     }
+}
+
+/// Whether the user is asked for the tags before `m` is inserted ([`ops::asks_for_tags`]), in any of its variants.
+pub fn asks_for_tags(prj: &Project, m: &Macro) -> bool {
+    std::iter::once(&m.clip).chain(m.variants.iter().map(|v| &v.clip)).any(|c| ops::asks_for_tags(prj, c))
 }
 
 /// The definitions of a macro that `prj` does not have yet.

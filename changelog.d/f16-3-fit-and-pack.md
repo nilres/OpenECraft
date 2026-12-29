@@ -1,0 +1,1 @@
+- **Fit rails and ducts, pack items:** the layout properties lengthen or shorten the selected rails, cable ducts and busbars to the nearest cable duct or the edge in one step, give them one length, and push items together to a side with a gap. `arrange_panel_items` has the actions `fit`, `length` and `pack_left`, `pack_right`, `pack_top`, `pack_bottom` (roadmap F16.3, #2525).

@@ -1,0 +1,1 @@
+- **Open terminals drawn in pieces:** every piece of an open terminal is drawn open, on screen and in the exports.

@@ -45,6 +45,7 @@ pub struct PageIndex {
     interruptions: BTreeMap<String, Vec<Loc>>,
     by_hand: BTreeMap<String, Vec<Loc>>,
     cable_lines: BTreeMap<String, Vec<Loc>>,
+    plc_overviews: BTreeMap<String, Vec<Loc>>,
 }
 
 static PAGE_INDEX: Query<PageKey, PageIndex> = Query { name: "page_index", run: page_index };
@@ -74,6 +75,8 @@ fn page_index(db: &Db, key: PageKey) -> Result<PageIndex, Error> {
             }
         } else if let Some(role) = device_role(scope, &def, s) {
             idx.devices.entry(s.tag.clone()).or_default().add(role, loc);
+        } else if super::overview_point(page, scope, &def, s) {
+            idx.plc_overviews.entry(s.tag.clone()).or_default().push(loc);
         }
     }
     Ok(idx)
@@ -106,6 +109,9 @@ fn add_page(idx: &mut Index, pi: usize, part: &PageIndex, only: Option<&str>) {
         }
         for (tag, locs) in &part.cable_lines {
             idx.cable_lines.entry(tag.clone()).or_default().extend(locs.iter().map(at));
+        }
+        for (tag, locs) in &part.plc_overviews {
+            idx.plc_overviews.entry(tag.clone()).or_default().extend(locs.iter().map(at));
         }
     }
     for (tag, d) in part.devices.iter().filter(|(t, _)| only.is_none_or(|o| o == t.as_str())) {
@@ -148,6 +154,7 @@ fn patch(idx: &mut Index, pi: usize, old: &PageIndex, new: &PageIndex, tags: &mu
         (&mut idx.interruptions, &old.interruptions, &new.interruptions),
         (&mut idx.by_hand, &old.by_hand, &new.by_hand),
         (&mut idx.cable_lines, &old.cable_lines, &new.cable_lines),
+        (&mut idx.plc_overviews, &old.plc_overviews, &new.plc_overviews),
     ] {
         for name in &both(old, new) {
             if old.get(name) != new.get(name) {

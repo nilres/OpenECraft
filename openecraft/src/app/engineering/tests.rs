@@ -69,8 +69,8 @@ fn the_values_typed_in_the_macro_list_survive_the_question_about_the_definitions
     app.insert_listed_macro(&ctx, 0);
     assert_eq!(app.session.history.rev, rev, "asking changes nothing");
     assert_eq!(app.eng.macro_values.get("NAME").map(String::as_str), Some("pump"));
-    let (m, _) = app.eng.accepting.take().expect("the question");
-    app.insert_macro_now(&ctx, m, true);
+    let (m, _, tags) = app.eng.accepting.take().expect("the question");
+    app.insert_macro_now(&ctx, m, true, tags);
     assert_eq!(app.session.history.rev, rev + 1, "definitions and page are one step");
     assert_eq!(app.session.prj.pages[app.session.page].description, "Control pump");
 }
@@ -120,7 +120,7 @@ fn the_tags_chosen_in_the_macro_list_go_with_a_window_and_a_page_macro() {
         app.session.page = 1;
     }
     // A macro of the Insert center has no list with the choice: what the project sets for pasting.
-    app.ask_macro_properties(app.macro_lib.macros[0].clone(), Vec::new(), Default::default());
+    app.ask_macro_properties(app.macro_lib.macros[0].clone(), Vec::new(), Default::default(), Default::default());
     assert_eq!(app.macro_tags().tags, PasteTags::New);
     app.session.prj.test_edit().device_tags.paste = PasteTags::Keep;
     assert_eq!(app.macro_tags().tags, PasteTags::Keep);
@@ -504,4 +504,46 @@ fn a_listed_variant_the_macro_of_the_standard_lacks_is_not_replaced_by_another_d
     let told = app.messages.len();
     app.insert_listed_macro(&ctx, 0);
     assert_eq!((app.editor.insert.is_none(), app.messages.len()), (true, told + 1));
+}
+
+#[test]
+fn a_macro_asks_for_the_tags_when_the_project_says_so() {
+    use super::super::numbering_ui::{Asked, PasteQuestion};
+    use openecraft_core::ops::PasteTags;
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    app.session.prj.test_edit().device_tags.paste_ask = true;
+    app.session.commit(true);
+    app.session.page = 1;
+    let page = macros::from_page(&app.session.prj.pages[1], "Page");
+    let window = macros::Macro { name: "Window".into(), kind: MacroKind::Window, ..page.clone() };
+    app.macro_lib.macros = vec![window.clone(), page];
+    let before = app.session.prj.clone();
+    let keep = |app: &mut App| PasteQuestion { tags: PasteTags::Keep, ..app.numbering_ui.paste.take().expect("asked") };
+    // A window macro of the list and one of the insert center hang at the pointer with the answer.
+    for listed in [true, false] {
+        app.editor.insert_macro = None;
+        if listed { app.insert_listed_macro(&ctx, 0) } else { assert!(app.arm_macro(&ctx, window.clone(), Default::default())) }
+        assert!(app.editor.insert_macro.is_none() && app.session.prj == before, "nothing before the answer");
+        let question = keep(&mut app);
+        assert!(matches!(&question.what, Asked::Macro { listed: l, .. } if *l == listed));
+        app.answer_paste(&ctx, &question);
+        assert!(app.editor.insert_macro.as_ref().unwrap().keeps_tags());
+    }
+    // A page macro goes in as answered.
+    app.insert_listed_macro(&ctx, 1);
+    assert!(app.session.prj == before);
+    let question = keep(&mut app);
+    app.answer_paste(&ctx, &question);
+    assert_eq!(app.session.prj.pages.len(), before.pages.len() + 1);
+    assert!(app.session.prj.pages[app.session.page].symbols.iter().any(|s| s.tag == "-K1"));
+    // The tags chosen beside the macro are the answer, and a macro without devices has nothing to ask.
+    app.eng.macro_tags = Some(PasteTags::New);
+    app.insert_listed_macro(&ctx, 0);
+    assert!(app.numbering_ui.paste.is_none() && !app.editor.insert_macro.as_ref().unwrap().keeps_tags());
+    app.eng.macro_tags = None;
+    app.macro_lib.macros[0].clip.symbols.iter_mut().for_each(|s| s.tag.clear());
+    app.insert_listed_macro(&ctx, 0);
+    assert!(app.numbering_ui.paste.is_none());
 }

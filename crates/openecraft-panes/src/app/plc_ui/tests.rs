@@ -91,3 +91,16 @@ fn the_menu_of_a_rack_is_not_for_the_rack_of_that_number_in_another_station() {
         assert_eq!(count(&shown_now(&ctx, &mut pane)), open - 1, "{entry}: the buttons of the pane stay, the menu does not");
     }
 }
+
+#[test]
+fn ports_managed_at_a_superior_device_follow_its_own() {
+    let (s, _) = rack();
+    let mut prj = s.prj.clone();
+    let port = |id: u64, device: &str| openecraft_core::plc_hw::BusPort { id, device: device.into(), name: "X1".into(), ..Default::default() };
+    prj.plc.ports = vec![port(21, "-A2"), port(22, "-T1"), port(23, "-A1")];
+    let order = |prj: &Project| ports_by_device(prj).into_iter().map(|i| prj.plc.ports[i].id).collect::<Vec<_>>();
+    assert_eq!(order(&prj), [21, 22, 23]);
+    let card = prj.plc_cards.get_mut("-A2").unwrap();
+    (card.on_head, card.ports_at_head) = (true, true);
+    assert_eq!(order(&prj), [23, 21, 22]);
+}

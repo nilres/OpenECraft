@@ -8868,6 +8868,48 @@
           "description": "Manual cross reference",
           "title": "function.manual_cross_reference"
         },
+        "0.576": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Marked for deletion",
+          "title": "plc.marked_for_deletion"
+        },
+        "0.577": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bool": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bool"
+              ],
+              "type": "object"
+            },
+            {
+              "$ref": "#/$defs/value"
+            }
+          ],
+          "description": "Marked for deletion",
+          "title": "device.marked_for_deletion"
+        },
         "0.76": {
           "anyOf": [
             {

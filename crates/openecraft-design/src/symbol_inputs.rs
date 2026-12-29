@@ -9,6 +9,7 @@ use openecraft_base::format_lang;
 use crate::issue::{Issue, Severity};
 use crate::model::{Project, SymbolInst};
 use crate::netlist::{pin_designation, Netlist, PinRef};
+use crate::props;
 use crate::symbols::Prim;
 use crate::symlib::inputs::{self, Values};
 pub use crate::symlib::inputs::{condition, set_condition};
@@ -149,37 +150,86 @@ pub fn make_symbol_variant(prj: &mut Project, key: &str, letter: Option<&str>, f
     change_variants(prj, key, |u| variants::make(u, letter, from, rot, mirror))
 }
 
-/// Removes the variant `letter` of the user symbol `key`. The symbols placed with it are drawn with the
+/// Removes the variant `gone` of the user symbol `key`. The symbols placed with it are drawn with the
 /// default one, their wires follow; refused when that one lacks a connection point with a wire.
-pub fn remove_symbol_variant(prj: &mut Project, key: &str, letter: &str) -> Result<(), String> {
-    change_variants(prj, key, |u| variants::remove(u, letter).map(|origin| ((), origin)))
+pub fn remove_symbol_variant(prj: &mut Project, key: &str, gone: &str) -> Result<(), String> {
+    let before: Vec<String> = prj.symbols.iter().find(|u| u.key == key).map(|u| variants::letters(u).to_vec()).unwrap_or_default();
+    change_variants(prj, key, |u| variants::remove(u, gone).map(|origin| ((), origin)))?;
+    // The arrangements of variants that are none any more: that of the drawing left is the symbol's.
+    let left = prj.symbols.iter().find(|u| u.key == key).map(|u| variants::letters(u).to_vec()).unwrap_or_default();
+    for letter in before.iter().filter(|l| !left.contains(l)) {
+        let own = prj.property_db.symbol_schemes.remove(&variants::named_key(key, letter));
+        if let Some(own) = own.filter(|_| left.is_empty() && !letter.eq_ignore_ascii_case(gone.trim())) {
+            prj.property_db.symbol_schemes.insert(key.to_string(), own);
+        }
+    }
+    Ok(())
 }
 
 /// Makes the variant `letter` the default of the user symbol `key`: the one new placements start with. The symbols
 /// placed keep the drawing they have, so those of the default before name it from now on; refused where one of them is
 /// on a released page.
 pub fn set_default_symbol_variant(prj: &mut Project, key: &str, letter: &str) -> Result<(), String> {
-    prj.refuse_shadowed("symbol", key)?;
-    let mut new = prj.symbols.iter().find(|u| u.key == key).ok_or_else(|| tr_fmt!("Unknown user symbol: {}", key))?.clone();
-    let before = variants::set_default(&mut new, letter)?;
+    let u = prj.symbols.iter().find(|u| u.key == key).ok_or_else(|| tr_fmt!("Unknown user symbol: {}", key))?.clone();
+    start_with(prj, vec![u], letter)
+}
+
+/// What [`set_default_library_variant`] did, as the keys of the symbols.
+#[derive(Debug, Default, PartialEq)]
+pub struct LibraryDefault {
+    pub changed: Vec<String>,
+    /// Those with drawn variants, but not this one: they keep their default.
+    pub without: Vec<String>,
+}
+
+/// Makes the variant `letter` the default of every symbol of the project's library `library` that has it, as
+/// [`set_default_symbol_variant`]; all of them or, where one is refused, none.
+pub fn set_default_library_variant(prj: &mut Project, library: &str, letter: &str) -> Result<LibraryDefault, String> {
+    let wanted = letter.trim().to_uppercase();
+    if !variants::LETTERS.contains(&wanted.as_str()) {
+        return Err(tr_fmt!("{} is no variant: the letters are A to H", letter));
+    }
+    let drawn = prj.symbols.iter().filter(|u| u.library.trim() == library.trim() && !variants::letters(u).is_empty());
+    let (has, without): (Vec<&UserSymbol>, Vec<&UserSymbol>) = drawn.partition(|u| variants::letters(u).contains(&wanted));
+    if has.is_empty() {
+        return Err(tr_fmt!("No symbol of the library {} has the variant {}", library, wanted));
+    }
+    let change: Vec<UserSymbol> = has.into_iter().filter(|u| variants::default_letter(u) != Some(wanted.as_str())).cloned().collect();
+    let keys = |list: &mut dyn Iterator<Item = &UserSymbol>| list.map(|u| u.key.clone()).collect();
+    let done = LibraryDefault { changed: keys(&mut change.iter()), without: keys(&mut without.into_iter()) };
+    start_with(prj, change, &wanted)?;
+    Ok(done)
+}
+
+/// Makes `letter` the default of the symbols `list` of the project; the placed ones keep their drawing.
+fn start_with(prj: &mut Project, list: Vec<UserSymbol>, letter: &str) -> Result<(), String> {
+    let mut new = BTreeMap::new();
+    for mut u in list {
+        prj.refuse_shadowed("symbol", &u.key)?;
+        let before = variants::set_default(&mut u, letter)?;
+        new.insert(u.key.clone(), (u, before));
+    }
     // A letter the symbol does not have draws the default, so that one is named for it too.
-    let kept = |s: &crate::model::SymbolInst| {
+    let kept = |s: &SymbolInst| {
+        let (u, before) = new.get(s.library_key())?;
         let values = inputs::values_of(&s.sym);
-        let named = values.get(variants::INPUT).map(|l| l.trim()).filter(|l| variants::letters(&new).iter().any(|has| has == l));
-        variants::key_of(&new, &s.sym, named.unwrap_or(&before))
+        let named = values.get(variants::INPUT).map(|l| l.trim()).filter(|l| variants::letters(u).iter().any(|has| has == l));
+        Some(variants::key_of(u, &s.sym, named.unwrap_or(before))).filter(|to| *to != s.sym)
     };
-    let released = prj.pages.iter().filter(|p| p.locked && p.symbols.iter().any(|s| s.library_key() == key && kept(s) != s.sym)).map(|p| p.id);
+    let released = prj.pages.iter().filter(|p| p.locked && p.symbols.iter().any(|s| kept(s).is_some())).map(|p| p.id);
     let refusal = crate::model::released::Refusal::of(prj, released.collect::<Vec<_>>());
     if !refusal.is_empty() {
         return Err(refusal.refuse());
     }
     prj.each_symbol_mut(&mut |s| {
-        if s.library_key() == key {
-            s.sym = kept(s);
+        if let Some(to) = kept(s) {
+            s.sym = to;
         }
     });
-    if let Some(u) = prj.symbols.iter_mut().find(|u| u.key == key) {
-        *u = new;
+    for u in prj.symbols.iter_mut() {
+        if let Some((to, _)) = new.remove(&u.key) {
+            *u = to;
+        }
     }
     Ok(())
 }
@@ -231,6 +281,8 @@ struct Change {
     old: Vec<P>,
     new: Vec<P>,
     labels: Vec<String>,
+    /// The arrangement a new placement had by the key of before, as its ID.
+    arranged: Option<String>,
 }
 
 /// Draws the placed symbols (page, id, new key) of the library symbol `old` with `new`, whose
@@ -289,7 +341,7 @@ fn planned(prj: &Project, placed: Vec<(usize, u64, String)>, old: &UserSymbol, n
         let map = matched(old, &was, new, &is, origin);
         lost.extend((0..was.len()).filter(|i| !map.contains(&Some(*i))).map(|pin| PinRef { page, sym, pin }));
         let at = |u: &UserSymbol, factor: f32| u.pins.iter().map(|x| s.pos + (x.pos * factor).transform(s.rot, s.mirror)).collect::<Vec<P>>();
-        changes.push(Change { page, id, map, old: at(&had, scale_of(&s.sym).1), new: at(&has, scale_of(&key).1), labels: has.pins.iter().map(|x| x.label.clone()).collect(), key });
+        changes.push(Change { page, id, map, old: at(&had, scale_of(&s.sym).1), new: at(&has, scale_of(&key).1), labels: has.pins.iter().map(|x| x.label.clone()).collect(), arranged: default_arrangement(prj, &s.sym), key });
     }
     (changes, lost)
 }
@@ -307,8 +359,31 @@ fn apply(prj: &mut Project, changes: Vec<Change>) -> Vec<(u32, String)> {
             gone.extend(s.map_points(c.old.len(), &c.map, &c.labels.iter().map(String::as_str).collect::<Vec<_>>()).into_iter().zip(went));
         }
         crate::ops::drop_misfits(prj, c.page, c.id);
+        arrange_as_variant(prj, c.page, c.id, c.arranged.as_deref());
     }
     gone
+}
+
+fn default_arrangement(prj: &Project, key: &str) -> Option<String> {
+    crate::properties::default_scheme(prj, key).map(|scheme| props::scheme_id(prj, scheme))
+}
+
+/// A symbol with the default arrangement `before` of its variant gets that of the variant it is drawn in now; the texts
+/// changed at it stay. One that was arranged otherwise is left as it is.
+fn arrange_as_variant(prj: &mut Project, page: usize, id: u64, before: Option<&str>) {
+    let Some(at) = prj.pages[page].symbols.iter().position(|s| s.id == id) else { return };
+    let mut s = prj.pages[page].symbols[at].clone();
+    let Some(now) = crate::properties::default_scheme(prj, &s.sym) else { return };
+    let now_id = props::scheme_id(prj, now);
+    if before == Some(now_id.as_str()) {
+        return;
+    }
+    if before.is_some_and(|b| b == s.scheme) {
+        props::place_again(&prj.symbol_table(), &mut s, now, &now_id);
+    } else if before.is_some() || !crate::properties::apply_default_scheme(prj, &mut s) {
+        return;
+    }
+    prj.pages[page].symbols[at] = s;
 }
 
 /// For each of the shown connection points `is` of `new` the place in `was` of the one of `old` it

@@ -188,3 +188,40 @@ fn the_example_template_does_what_the_iso_format_does() {
         assert_eq!(done(&a), done(&b), "{face:?} {tab_width}");
     }
 }
+
+/// The program that mills what stays of the holding tabs: it stops first, and cuts only where the first one lifted.
+#[test]
+fn a_rework_program_stops_and_cuts_the_tabs() {
+    use openecraft_core::manufacturing::template::EXAMPLE;
+    let mut prj = demo_project();
+    let mut it = openecraft_core::panel::new_cutout(&mut prj, 0, Face::Door, openecraft_core::geom::R::from_points(openecraft_core::geom::p(300.0, 600.0), openecraft_core::geom::p(500.0, 750.0)));
+    it.cutout.radius = 10.0;
+    prj.layout.enclosures[0].items.push(it);
+    let s = Strategy { tab_width: 2.0, ..Default::default() };
+    let machine = |id: &str| builtin().into_iter().find(|m| m.id == id).unwrap();
+    let iso = machine("drill_mill_iso");
+    let first = plan(&prj, 0, Face::Door, &iso, &s);
+    let rework = first.rework(&iso, "_rework").unwrap();
+    assert_eq!((rework.tabs(), rework.program.as_str()), (first.tabs(), "CAB1_door_rework"));
+    assert!(first.tabs() >= 4 && rework.milled < 0.2 * first.milled && rework.problems.is_empty());
+    let text = program(&rework, &iso);
+    let at = |s: &str| text.find(s).unwrap_or_else(|| panic!("{s} in {text}"));
+    assert!(at("M0 (REWORK") < at("M6"));
+    assert!(!text.contains("G81") && !text.contains("G84"));
+    let plunges = |t: &str| t.matches("G1 Z-").count();
+    assert_eq!(plunges(&text), first.tabs());
+    assert!(!program(&first, &iso).contains("REWORK"));
+    let tnc = machine("drill_mill_heidenhain");
+    let h = program(&rework, &tnc);
+    assert!(h.contains("STOP M0") && h.contains("BEGIN PGM CAB1_DOOR_REWORK MM"));
+    assert_eq!(h.matches("L Z-").count(), first.tabs());
+    // As a template: the same cuts; one without the stop is named.
+    let mut own = Machine { dialect: Dialect::Template, template: EXAMPLE.into(), ..iso.clone() };
+    let written = program(&rework, &own);
+    assert!(written.contains("M0 (REWORK") && plunges(&written) == first.tabs());
+    own.template = EXAMPLE.replace("[rework]", "[manual]").replacen("[manual]\nM0 (REWORK CUTS THE TABS: BREAK OUT OR HOLD THE PIECES FIRST)\n", "", 1);
+    assert!(first.rework(&own, "_r").unwrap().problems[0].contains("[rework]"));
+    // Nothing to rework: no tabs, or a list without paths.
+    assert!(plan(&prj, 0, Face::Door, &iso, &Strategy::default()).rework(&iso, "_rework").is_none());
+    assert!(first.rework(&machine("busbar_cnc"), "_rework").is_none());
+}

@@ -52,8 +52,8 @@ pub enum Step {
     AlignCoreLabels { page: usize, page_id: u64, definition: u64, before: bool, gap: f32 },
     /// Moves the items by a distance (mm), keeping their connections or not.
     MoveSelection { page: usize, page_id: u64, items: BTreeSet<u64>, by: (f32, f32), keep: bool },
-    /// Copies the items `count` times, each copy a distance (mm) further.
-    MultipleCopy { page: usize, page_id: u64, items: BTreeSet<u64>, count: usize, by: (f32, f32) },
+    /// Copies the items `count` times, each copy a distance (mm) further, with the tags as the rule says.
+    MultipleCopy { page: usize, page_id: u64, items: BTreeSet<u64>, count: usize, by: (f32, f32), tags: ops::PasteRule },
 }
 
 /// What a step did.
@@ -109,12 +109,12 @@ pub fn arrange_step(session: &mut Session, step: Step) -> Result<Done, String> {
                 Ok(())
             })?;
         }
-        Step::MultipleCopy { page, page_id, items, count, by } => {
+        Step::MultipleCopy { page, page_id, items, count, by, tags } => {
             finite(by)?;
             edit_copy(session, "multiple_copy", |prj| {
                 let items = present(prj, page, page_id, &items)?;
                 if !items.is_empty() {
-                    done = Done::Copied(arrange::multiple_copy(prj, page, &items, count, p(by.0, by.1)));
+                    done = Done::Copied(arrange::copy_to(prj, page, &items, page, count, p(by.0, by.1), tags));
                 }
                 Ok(())
             })?;

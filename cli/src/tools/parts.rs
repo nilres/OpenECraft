@@ -969,7 +969,9 @@ fn import(s: &mut Session, a: &Args) -> Result<Value, String> {
             import_article(s, article, PIECE, master.as_mut(), &mut found)?
         } else if openecraft_edz::package::is_zip(&content) {
             // The command line has no STEP reader: the model is attached as a file.
-            return import_package(s, openecraft_edz::package::read(&content, None)?);
+            let (edz, f) = read_with(&[], master.as_mut(), |m| openecraft_edz::zipped::read(&content, None, m))?;
+            add_found(&mut found, f);
+            import_package(s, edz)?
         } else if !openecraft_edz::is_edz(&content) {
             let result = s.server.import(content)?;
             return Ok(json!({ "imported": result.imported, "revision": result.revision }));

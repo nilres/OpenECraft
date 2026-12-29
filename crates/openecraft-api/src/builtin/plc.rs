@@ -206,6 +206,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("power_supply", Kind::Bool, tr_const!("The card is a power supply")),
             optional("bus_distributor", Kind::Bool, tr_const!("The card is a bus distribution device")),
             optional("on_head", Kind::Bool, tr_const!("The card is placed on or integrated in the head station of its rack")),
+            optional("ports_at_head", Kind::Bool, tr_const!("The bus ports of a card plugged into the head station of its rack are managed there")),
         ],
         run: set_plc_card,
     },
@@ -435,6 +436,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("text", Kind::Str, tr_const!("AutomationML content")),
             optional("dry_run", Kind::Bool, tr_const!("Only shows what would change")),
             optional("language", Kind::Str, tr_const!("Language of the project the function texts are in where the file does not say it (default: the source language)")).no_file(),
+            optional("mark_missing", Kind::Bool, tr_const!("Marks the cards of the stations and their points the file does not have for deletion; nothing is deleted")),
         ],
         run: import_automationml,
     },
@@ -505,7 +507,7 @@ pub fn description_json(d: &DeviceDescription) -> Value {
 
 /// The structure data of a card (F10.1): its roles and CPU, only those set, and its subdevices.
 fn structure_json(c: &openecraft_core::model::PlcCard, row: &mut Value) {
-    for (key, on) in [("cpu", c.cpu), ("bus_coupler", c.bus_coupler), ("power_supply", c.power_supply), ("bus_distributor", c.bus_distributor), ("on_head", c.on_head)] {
+    for (key, on) in [("cpu", c.cpu), ("bus_coupler", c.bus_coupler), ("power_supply", c.power_supply), ("bus_distributor", c.bus_distributor), ("on_head", c.on_head), ("ports_at_head", c.ports_at_head)] {
         if on {
             row[key] = true.into();
         }
@@ -573,6 +575,9 @@ pub fn hardware_json(prj: &Project) -> Value {
         "bus_ports": hw.ports.iter().map(|p| {
             let mut row = json!({ "device": p.device, "port": p.name, "kind": p.kind.key(), "network": if p.network_name.is_empty() { hw.bus_name(p.bus) } else { &p.network_name }, "address": p.address });
             net_json(&p.net, &mut row);
+            if let Some(head) = plc_hw::superior(prj, p.device.as_str()) {
+                row["managed_at"] = head.into();
+            }
             row
         }).collect::<Vec<_>>(),
         "connections": hw.connections.iter().map(|c| json!({ "network": if c.network_name.is_empty() { hw.bus_name(c.bus) } else { &c.network_name }, "a": hw.port_text(&c.a), "b": hw.port_text(&c.b), "cable": c.cable })).collect::<Vec<_>>(),
@@ -883,7 +888,7 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(d) = a.str("description") {
             c.description = d.trim().to_string();
         }
-        for (key, field) in [("cpu", &mut c.cpu), ("bus_coupler", &mut c.bus_coupler), ("power_supply", &mut c.power_supply), ("bus_distributor", &mut c.bus_distributor), ("on_head", &mut c.on_head)] {
+        for (key, field) in [("cpu", &mut c.cpu), ("bus_coupler", &mut c.bus_coupler), ("power_supply", &mut c.power_supply), ("bus_distributor", &mut c.bus_distributor), ("on_head", &mut c.on_head), ("ports_at_head", &mut c.ports_at_head)] {
             if let Some(v) = a.value(key).and_then(Value::as_bool) {
                 *field = v;
             }
@@ -1300,7 +1305,7 @@ fn remove_bus_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn port(prj: &Project, s: &str) -> Result<PortRef, String> {
     let (st, p) = s.split_once(':').ok_or_else(|| tr_fmt!("Port must be given as station:port: {}", s))?;
     let (st, p) = (st.trim(), p.trim());
-    prj.plc.find_port(st, p).ok_or_else(|| {
+    plc_hw::find_port(prj, st, p).ok_or_else(|| {
         let device = prj.plc.ports.iter().any(|d| d.device == st);
         crate::coded(crate::ErrorKind::NotFound, if device { tr_fmt!("Device {} has no bus port {}", st, p) } else { tr_fmt!("No station {}", st) })
     })
@@ -1356,15 +1361,15 @@ fn disconnect_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 /// With `dry_run` the rows of what the import would change (`interchange::Proposal`,
 /// applied as a whole), otherwise the import with the hardware after it.
 fn import_automationml(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    let language = a.str("language").unwrap_or_default();
+    let options = openecraft_aml::aml::ImportOptions { language: a.str("language").unwrap_or_default(), mark_missing: a.flag("mark_missing") };
     if a.flag("dry_run") {
-        let p = openecraft_aml::aml::propose_in(ctx.project(), a.req("text"), language)?;
+        let p = openecraft_aml::aml::propose_with(ctx.project(), a.req("text"), options)?;
         return serde_json::to_value(p).map_err(|e| e.to_string());
     }
     ctx.edit(|prj| {
-        let r = openecraft_aml::aml::import_in(prj, a.req("text"), language)?;
+        let r = openecraft_aml::aml::import_with(prj, a.req("text"), options)?;
         let mut v = hardware_json(prj);
-        v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "bus_ports": r.ports, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts, "recognized_by_id": r.recognized, "parts_not_found": r.missing_parts, "not_in_file": r.not_in_file, "translations": r.translations, "translations_not_taken": r.translations_kept, "languages_not_in_project": r.other_languages });
+        v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "bus_ports": r.ports, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts, "recognized_by_id": r.recognized, "parts_not_found": r.missing_parts, "not_in_file": r.not_in_file, "translations": r.translations, "translations_not_taken": r.translations_kept, "languages_not_in_project": r.other_languages, "marked_for_deletion": r.marked, "marks_taken_away": r.unmarked });
         Ok(v)
     })
 }

@@ -125,15 +125,37 @@ pub fn key_of(u: &UserSymbol, key: &str, letter: &str) -> String {
     inputs::with_values(key, &values)
 }
 
-/// Makes `letter` the variant a placement without a letter draws. Gives the one before.
-pub fn set_default(u: &mut UserSymbol, letter: &str) -> Result<String, String> {
+/// The variant of `u` a user names, in either case; refused for one it does not have and for the one that is never placed.
+pub fn placeable_letter(u: &UserSymbol, letter: &str) -> Result<String, String> {
     let letter = named(letter);
     if let Some(why) = refused(&u.inputs, &[(INPUT.to_string(), letter.clone())].into()) {
         return Err(why);
     }
-    if !letters(u).contains(&letter) {
-        return Err(tr_fmt!("The symbol has no variant {}", letter));
+    if letters(u).contains(&letter) { Ok(letter) } else { Err(tr_fmt!("The symbol has no variant {}", letter)) }
+}
+
+/// The library key `key` with the variant `letter` named, the default one too: what is kept for that variant alone goes by it.
+pub fn named_key(key: &str, letter: &str) -> String {
+    inputs::with_values(key, &[(INPUT.to_string(), letter.to_string())].into())
+}
+
+impl crate::model::Project {
+    /// The key what the variant the placed key `key` draws has of its own is kept under ([`named_key`]); none for a symbol
+    /// with one drawing.
+    pub fn variant_key(&self, key: &str) -> Option<String> {
+        let letter = letter_of(super::library_symbol(self, key)?, &inputs::values_of(key))?;
+        Some(named_key(super::library_key(key), letter))
     }
+
+    /// The keys a default of the placed key `key` is looked up by: that of its variant, then that of its symbol.
+    pub fn variant_and_library_key<'a>(&self, key: &'a str) -> (Option<String>, &'a str) {
+        (self.variant_key(key), super::library_key(key))
+    }
+}
+
+/// Makes `letter` the variant a placement without a letter draws. Gives the one before.
+pub fn set_default(u: &mut UserSymbol, letter: &str) -> Result<String, String> {
+    let letter = placeable_letter(u, letter)?;
     let before = default_letter(u).unwrap_or(LETTERS[0]).to_string();
     if let Some(input) = u.inputs.iter_mut().find(|i| is_variants(i)) {
         input.default = Some(letter);

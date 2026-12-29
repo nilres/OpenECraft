@@ -4,7 +4,15 @@ use openecraft_core::index::Index;
 use openecraft_core::forms::{ReportRoot, ViewDef};
 
 fn line(property: &str, operator: Operator, value: &str) -> Criterion {
-    Criterion { property: property.into(), operator, value: value.into(), not: false }
+    Criterion { property: property.into(), operator, value: value.into(), ..Default::default() }
+}
+
+fn all(lines: Vec<Line>) -> Criteria {
+    Criteria { lines, ..Default::default() }
+}
+
+fn any(lines: Vec<Line>) -> Criteria {
+    Criteria { any: true, ..all(lines) }
 }
 
 #[test]
@@ -20,7 +28,7 @@ fn the_lines_are_read_back_from_their_expression() {
     for any in [false, true] {
         for n in 1..=all.len() {
             for from in 0..=all.len() - n {
-                let c = Criteria { lines: all[from..from + n].to_vec(), any: any && n > 1 };
+                let c = Criteria { lines: all[from..from + n].iter().cloned().map(Line::One).collect(), any: any && n > 1, off: false };
                 let read = Criteria::read(&c.expression()).unwrap_or_else(|| panic!("{}", c.expression()));
                 assert_eq!(read, c, "{}", c.expression());
             }
@@ -31,14 +39,14 @@ fn the_lines_are_read_back_from_their_expression() {
 
 #[test]
 fn an_expression_that_is_no_lines_stays_one() {
-    for filter in ["count(device.parts) > 1", "device.tag & \"x\"", "if true { true }", "ilike(device.tag, \"a\") and (ilike(device.tag, \"b\") or is_empty(device.location))", "device.parts &"] {
+    for filter in ["count(device.parts) > 1", "device.tag & \"x\"", "if true { true }", "is_empty(device.tag) and (is_empty(device.location) or count(device.parts) > 1)", "false or is_empty(device.tag)", "device.parts &"] {
         assert_eq!(Criteria::read(filter), None, "{filter}");
     }
 }
 
 #[test]
 fn a_line_without_a_property_or_a_value_says_nothing() {
-    let c = Criteria { lines: vec![line("", Operator::Contains, "x"), line("device.tag", Operator::Contains, " "), line("device.tag", Operator::Is, "-K1")], any: false };
+    let c = all([line("", Operator::Contains, "x"), line("device.tag", Operator::Contains, " "), line("device.tag", Operator::Is, "-K1")].map(Line::One).to_vec());
     assert_eq!(c.expression(), "ilike(device.tag, \"-K1\")");
 }
 
@@ -48,7 +56,7 @@ fn the_lines_keep_the_devices_they_say() {
     openecraft_core::properties::set(&mut prj, &openecraft_core::properties::Object::Device("-K1".into()), "device.rated_voltage", "24").unwrap();
     openecraft_core::properties::set(&mut prj, &openecraft_core::properties::Object::Device("-Q1".into()), "device.rated_voltage", "400").unwrap();
     let kept = |lines: Vec<Criterion>, any| {
-        let def = ViewDef { name: "x".into(), root: ReportRoot::Device, filter: Criteria { lines, any }.expression(), ..Default::default() };
+        let def = ViewDef { name: "x".into(), root: ReportRoot::Device, filter: Criteria { lines: lines.into_iter().map(Line::One).collect(), any, off: false }.expression(), ..Default::default() };
         let found = rows(&prj, &Index::build(&prj), &def).unwrap();
         // Only a comparison may meet a value it cannot read, which is told.
         assert!(found.error.is_none() || def.filter.contains(" > "), "{}: {:?}", def.filter, found.error);
@@ -67,4 +75,58 @@ fn the_lines_keep_the_devices_they_say() {
     // Devices without the value, or with a range of a data sheet, do not count as greater.
     let greater = kept(vec![line("device.rated_voltage", Operator::Greater, "50 V")], false);
     assert!(greater.contains(&"-Q1".to_string()) && !greater.contains(&"-K1".to_string()) && greater.len() < everything);
+}
+
+#[test]
+fn brackets_and_lines_switched_off_are_read_back() {
+    let one = |tag: &str| Line::One(line("device.tag", Operator::Contains, tag));
+    let off = |tag: &str| Line::One(Criterion { off: true, ..line("device.tag", Operator::Contains, tag) });
+    let less = || Line::One(line("device.rated_voltage", Operator::Less, "50 V"));
+    for c in [
+        all(vec![one("a"), Line::Bracket(any(vec![one("b"), one("c")]))]),
+        all(vec![Line::Bracket(any(vec![one("a"), one("b")])), Line::Bracket(any(vec![one("c"), less()])), one("d")]),
+        any(vec![one("a"), Line::Bracket(all(vec![less(), Line::Bracket(any(vec![one("b"), one("c")]))]))]),
+        // A bracket joined as the lines around it stays one behind another line.
+        all(vec![one("a"), Line::Bracket(all(vec![one("b"), one("c")]))]),
+        all(vec![off("a")]),
+        all(vec![off("a"), one("b"), off("c")]),
+        any(vec![off("a"), one("b"), off("c")]),
+        any(vec![off("a"), off("b")]),
+        all(vec![Line::One(Criterion { off: true, not: true, ..line("device.rated_voltage", Operator::Less, "50 V") }), one("a")]),
+        any(vec![one("a"), Line::Bracket(all(vec![off("b"), off("c")]))]),
+        any(vec![one("a"), Line::Bracket(Criteria { off: true, ..all(vec![one("b"), off("c")]) })]),
+        all(vec![Line::Bracket(Criteria { off: true, ..any(vec![one("b"), one("c")]) })]),
+    ] {
+        let read = Criteria::read(&c.expression()).unwrap_or_else(|| panic!("{}", c.expression()));
+        assert_eq!(read, c, "{}", c.expression());
+    }
+    // A bracket of one line is that line.
+    assert_eq!(Criteria::read(&all(vec![one("a"), Line::Bracket(any(vec![one("b")]))]).expression()), Some(all(vec![one("a"), one("b")])));
+}
+
+#[test]
+fn brackets_count_as_one_line_and_lines_switched_off_have_no_say() {
+    let prj = openecraft_core::sample::demo_project();
+    let index = Index::build(&prj);
+    let tags = |c: Criteria| {
+        let def = ViewDef { name: "x".into(), root: ReportRoot::Device, filter: c.expression(), ..Default::default() };
+        let found = rows(&prj, &index, &def).unwrap();
+        assert!(found.error.is_none(), "{}: {:?}", def.filter, found.error);
+        found.rows.iter().map(|r| format!("{:?}", r.object)).collect::<Vec<_>>()
+    };
+    let is = |v: &str| line("device.tag", Operator::Is, v);
+    let off = |v: &str| Line::One(Criterion { off: true, ..is(v) });
+    let everything = tags(all(Vec::new()));
+    let (k1, q1) = (tags(all(vec![Line::One(is("-K1"))])), tags(all(vec![Line::One(is("-Q1"))])));
+    assert!(k1.len() == 1 && q1.len() == 1);
+    let either = || Line::Bracket(any(vec![Line::One(is("-K1")), Line::One(is("-Q1"))]));
+    let not_q1 = || Line::One(Criterion { not: true, ..is("-Q1") });
+    assert_eq!(tags(all(vec![not_q1(), either()])), k1);
+    assert_eq!(tags(any(vec![Line::One(is("-Q1")), Line::Bracket(all(vec![not_q1(), either()]))])).len(), 2);
+    for joined in [all, any] {
+        assert_eq!(tags(joined(vec![off("-Q1"), Line::One(is("-K1"))])), k1);
+        assert_eq!(tags(joined(vec![Line::Bracket(joined(vec![off("-Q1")])), Line::One(is("-K1"))])), k1, "a bracket without a line switched on");
+        assert_eq!(tags(joined(vec![Line::Bracket(Criteria { off: true, ..all(vec![Line::One(is("-Q1"))]) }), Line::One(is("-K1"))])), k1);
+        assert_eq!(tags(joined(vec![off("-Q1"), off("-K1")])), everything, "nothing is asked for");
+    }
 }

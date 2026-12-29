@@ -144,6 +144,15 @@ fn the_form_of_a_command_takes_the_page_and_the_selection() {
     assert_eq!(args["ids"], serde_json::json!([12, 14]));
 }
 
+#[test]
+fn a_form_leaves_out_empty_texts_but_no_password_of_spaces() {
+    use openecraft_api::params::{optional, Kind};
+    let params = [optional("pages", Kind::Str, ""), optional("password", Kind::Str, "")];
+    let given = |texts: [&str; 2]| serde_json::Value::Object(form_args(&params, &texts.map(String::from)).unwrap());
+    assert_eq!(given([" ", ""]), serde_json::json!({}));
+    assert_eq!(given(["", "  "]), serde_json::json!({ "password": "  " }));
+}
+
 /// The window opens under the pointer of a user who draws: a click right then allows nothing.
 #[test]
 fn a_click_right_after_the_question_of_a_script_opened_answers_nothing() {

@@ -262,6 +262,16 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   --only_kinds --only_items --with_enclosure --freeze`.
 - Jump between a device in the schematic and its place in the panel layout.
 
+## Arrange, pack and fit
+
+The layout properties of several selected items align them, space them evenly and **pack** them: side by
+side to the left, the right, the top or the bottom, with a gap. The outermost item at that end stays,
+and items in different rows are packed row by row. *Fit in* lengthens or shortens the selected rails,
+cable ducts and busbars at both ends to the nearest cable duct in their way, else to the edge, with a
+gap; what is mounted on them stays where it is. *Length* gives all of them one length. The command is
+`arrange_panel_items` with the actions `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`,
+`fit_left`, `fit_right`, `fit_top`, `fit_bottom` (one end only) and `length`.
+
 ## Collision and boundary checks
 
 Overlaps, outside the plate, too deep for the enclosure including a door clearance,
@@ -424,6 +434,14 @@ that it is as thick as the sheet. A quarter of a circle counts as an edge.
 Where only one or two tabs would hold a piece, each of their edges gets one more, so that it does not tilt. The plan and the pane count
 the tabs (`tabs`), which are removed by hand, and name a cutout that has no room for one. Nibbled
 cutouts get none.
+
+*Rework program* makes a second program for each one that leaves tabs (`machining_strategy
+rework=true`, `cnc_program rework=true`). It mills only where the tabs were, so that no rest of them has
+to be filed off. **It cuts the tabs, so a piece that is still in the
+sheet comes loose: break it out or hold it first.** The program stops for that before it starts, and the
+pane says it. Its
+name ends with `_rework`, or as you set it. A template needs a section `[rework]` with the stop, and the
+plan says when it has none. Punching machines and CSV lists have no rework.
 
 A machine whose control wants something else gets a program format of its own: *Own template* as its
 format (`set_cnc_machine dialect=template template="…"`), which starts with the ISO format as an

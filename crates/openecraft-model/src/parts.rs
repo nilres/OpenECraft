@@ -86,6 +86,8 @@ pub fn refresh_in_project(prj: &mut Project, new: &Part) -> bool {
             }
         }
     }
+    old.eplan_choices = old.eplan_choices.over(&new.eplan_choices);
+    old.drop_removed_eplan_variants();
     true
 }
 
