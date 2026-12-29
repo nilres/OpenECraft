@@ -209,7 +209,7 @@ pub struct Index {
     pub cable_lines: Shared<BTreeMap<String, Vec<Loc>>>,
     /// The PLC connection points on overview pages by the tag of their card: they belong to no device of the lists and
     /// checks, only the points of the schematic refer to them ([`crate::references`]).
-    pub plc_overviews: BTreeMap<String, Vec<Loc>>,
+    pub plc_overviews: Shared<BTreeMap<String, Vec<Loc>>>,
     /// Where the conductors of the interruption points of a page land, filled when a
     /// cross reference text asks for it: page -> symbol id -> (symbol index, pin)
     /// (see [`crate::references::landing`]).
