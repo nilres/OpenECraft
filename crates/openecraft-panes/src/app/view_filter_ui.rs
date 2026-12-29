@@ -1,4 +1,4 @@
-//! The filter of a navigator (F23.5): lines of property, operator and value, or an expression, stored with a
+//! The filter of a navigator (F23.5): lines of property, operator and value with brackets, or an expression, stored with a
 //! view of the project by the command `set_view_filter`.
 
 use super::pane_views;
@@ -10,7 +10,7 @@ use openecraft_core::model::Project;
 use openecraft_core::properties::ObjectClass;
 use openecraft_i18n::tr;
 use openecraft_ui::icons::{self, Icon};
-use openecraft_view::criteria::{Criteria, Criterion, Operator};
+use openecraft_view::criteria::{Criteria, Criterion, Line, Operator};
 use serde_json::json;
 
 /// The filter being edited, while its window is open.
@@ -44,7 +44,7 @@ impl ViewFilter {
         let text = read.is_none().then(|| def.filter.clone());
         let mut lines = read.unwrap_or_default();
         if lines.lines.is_empty() {
-            lines.lines.push(Criterion::default());
+            lines.lines.push(Line::One(Criterion::default()));
         }
         ViewFilter { def: def.clone(), lines, text, title: pane_views::title(def), copy: !prj.forms.view_defs.iter().any(|d| d.name == def.name), error: None }
     }
@@ -72,7 +72,7 @@ impl ViewFilter {
             ui.label(tr("The filter as an expression: true for the objects listed"));
             ui.add(egui::TextEdit::multiline(text).code_editor().desired_rows(3).desired_width(420.0));
         } else {
-            self.lines_ui(ui, prj);
+            lines_ui(ui, prj, classes(&self.def.root), &mut self.lines);
         }
         ui.horizontal(|ui| {
             let mut raw = self.text.is_some();
@@ -98,52 +98,74 @@ impl ViewFilter {
         }
         ui.button(tr("Save")).clicked()
     }
+}
 
-    fn lines_ui(&mut self, ui: &mut egui::Ui, prj: &Project) {
-        ui.horizontal(|ui| {
-            ui.radio_value(&mut self.lines.any, false, tr("All lines hold"));
-            ui.radio_value(&mut self.lines.any, true, tr("One line is enough"));
+/// The lines of a filter or a bracket, with the brackets in it.
+fn lines_ui(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClass], of: &mut Criteria) {
+    ui.horizontal(|ui| {
+        ui.radio_value(&mut of.any, false, tr("All lines hold"));
+        ui.radio_value(&mut of.any, true, tr("One line is enough"));
+    });
+    let mut gone = None;
+    for (i, l) in of.lines.iter_mut().enumerate() {
+        let deleted = ui.push_id(i, |ui| match l {
+            Line::One(c) => line_ui(ui, prj, classes, c),
+            Line::Bracket(c) => ui.horizontal_top(|ui| {
+                active(ui, &mut c.off);
+                ui.group(|ui| ui.vertical(|ui| lines_ui(ui, prj, classes, c)));
+                icons::button(ui, Icon::Delete, tr("Delete")).clicked()
+            }).inner,
         });
-        let mut gone = None;
-        let classes = classes(&self.def.root);
-        egui::Grid::new("view_filter").num_columns(5).striped(true).show(ui, |ui| {
-            for (i, l) in self.lines.lines.iter_mut().enumerate() {
-                ui.push_id(i, |ui| {
-                    ui.horizontal(|ui| {
-                        ui.add(egui::TextEdit::singleline(&mut l.property).hint_text(tr("Property")).desired_width(170.0));
-                        if !classes.is_empty() {
-                            if let Some(key) = key_picker(ui, prj, classes, false, "…") {
-                                l.property = key;
-                            }
-                        }
-                    });
-                });
-                ui.checkbox(&mut l.not, tr("not"));
-                egui::ComboBox::from_id_salt(("filter_operator", i)).selected_text(l.operator.title()).show_ui(ui, |ui| {
-                    for op in Operator::ALL {
-                        ui.selectable_value(&mut l.operator, op, op.title());
-                    }
-                });
-                let hint = match l.operator {
-                    Operator::Is => "K*; Q?",
-                    // A quantity compares with one of its unit only.
-                    Operator::Less | Operator::Greater => "2 kW",
-                    _ => "",
-                };
-                ui.add_enabled(l.operator != Operator::Empty, egui::TextEdit::singleline(&mut l.value).hint_text(hint).desired_width(120.0));
-                if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                    gone = Some(i);
-                }
-                ui.end_row();
-            }
-        });
-        if let Some(i) = gone {
-            self.lines.lines.remove(i);
-        }
-        if icons::text_button(ui, Icon::Plus, tr("Add line")).clicked() {
-            self.lines.lines.push(Criterion::default());
+        if deleted.inner {
+            gone = Some(i);
         }
     }
+    if let Some(i) = gone {
+        of.lines.remove(i);
+    }
+    ui.horizontal(|ui| {
+        if icons::text_button(ui, Icon::Plus, tr("Add line")).clicked() {
+            of.lines.push(Line::One(Criterion::default()));
+        }
+        if icons::text_button(ui, Icon::Plus, tr("Add bracket")).on_hover_text(tr("Further lines that count as one line here")).clicked() {
+            of.lines.push(Line::Bracket(Criteria { lines: vec![Line::One(Criterion::default())], any: !of.any, off: false }));
+        }
+    });
+}
+
+fn active(ui: &mut egui::Ui, off: &mut bool) {
+    let mut on = !*off;
+    ui.checkbox(&mut on, "").on_hover_text(tr("Switched off, the line stays in the filter without effect"));
+    *off = !on;
+}
+
+/// One line; true when it is to be deleted.
+fn line_ui(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClass], l: &mut Criterion) -> bool {
+    ui.horizontal(|ui| {
+        active(ui, &mut l.off);
+        ui.add_enabled_ui(!l.off, |ui| {
+            ui.add(egui::TextEdit::singleline(&mut l.property).hint_text(tr("Property")).desired_width(170.0));
+            if !classes.is_empty() {
+                if let Some(key) = key_picker(ui, prj, classes, false, "…") {
+                    l.property = key;
+                }
+            }
+            ui.checkbox(&mut l.not, tr("not"));
+            egui::ComboBox::from_id_salt("filter_operator").width(110.0).selected_text(l.operator.title()).show_ui(ui, |ui| {
+                for op in Operator::ALL {
+                    ui.selectable_value(&mut l.operator, op, op.title());
+                }
+            });
+            let hint = match l.operator {
+                Operator::Is => "K*; Q?",
+                // A quantity compares with one of its unit only.
+                Operator::Less | Operator::Greater => "2 kW",
+                _ => "",
+            };
+            ui.add_enabled(l.operator != Operator::Empty, egui::TextEdit::singleline(&mut l.value).hint_text(hint).desired_width(120.0));
+        });
+        icons::button(ui, Icon::Delete, tr("Delete")).clicked()
+    }).inner
 }
 
 #[cfg(test)]

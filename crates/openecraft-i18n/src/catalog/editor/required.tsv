@@ -273,6 +273,7 @@ Add accessory…	Zubehör hinzufügen…	Ajouter un accessoire…	Añadir acceso
 Add an AI service	KI-Dienst hinzufügen	Ajouter un service IA	Añadir un servicio de IA
 Add as a new machine	Als neue Maschine hinzufügen	Ajouter comme nouvelle machine	Añadir como máquina nueva
 Add binding	Bindung hinzufügen	Ajouter une liaison	Añadir enlace
+Add bracket	Klammer hinzufügen	Ajouter une parenthèse	Añadir paréntesis
 Add column	Spalte hinzufügen	Ajouter une colonne	Añadir columna
 Add combination	Kombination hinzufügen	Ajouter une combinaison	Añadir combinación
 Add control point	Stützpunkt hinzufügen	Ajouter un point de passage	Añadir punto de paso
@@ -2124,6 +2125,7 @@ Furniture and task areas	Möbel und Bereiche der Sehaufgabe	Mobilier et zones de
 Furniture, task areas and observers	Möbel, Bereiche der Sehaufgabe und Beobachter	Mobilier, zones de travail et observateurs	Mobiliario, áreas de tarea y observadores
 Further cables left out: {}	Weitere ausgelassene Kabel: {}	Autres câbles laissés de côté : {}	Otros cables omitidos: {}
 Further devices	Weitere Betriebsmittel	Autres appareils	Otros equipos
+Further lines that count as one line here	Weitere Zeilen, die hier als eine Zeile zählen	D'autres lignes qui comptent ici comme une seule	Más líneas que aquí cuentan como una sola
 Further pages of a group as subpages (60.1, 60.2)	Weitere Seiten einer Gruppe als Unterseiten (60.1, 60.2)	Autres pages d'un groupe comme sous-pages (60.1, 60.2)	Demás páginas de un grupo como subpáginas (60.1, 60.2)
 Further placement of the function on page {}	Weitere Platzierung der Funktion auf Seite {}	Placement supplémentaire de la fonction à la page {}	Colocación adicional de la función en la página {}
 Further project settings	Weitere Projekteinstellungen	Autres paramètres du projet	Más ajustes del proyecto
@@ -5100,6 +5102,7 @@ Switch the option on	Option einschalten	Activer l'option	Activar la opción
 Switch to it	Dorthin wechseln	Y passer	Cambiar a ella
 Switched off for this installation ({})	Für diese Installation abgeschaltet ({})	Désactivé pour cette installation ({})	Desactivado para esta instalación ({})
 Switched off on this computer ({})	Auf diesem Computer abgeschaltet ({})	Désactivé sur cet ordinateur ({})	Desactivado en este equipo ({})
+Switched off, the line stays in the filter without effect	Ausgeschaltet bleibt die Zeile ohne Wirkung im Filter	Désactivée, la ligne reste dans le filtre sans effet	Desactivada, la línea permanece en el filtro sin efecto
 Switched to the branch {}	Zum Zweig {} gewechselt	Passé à la branche {}	Se cambió a la rama {}
 Switched-off option	Ausgeschaltete Option	Option désactivée	Opción desactivada
 Switched-off options	Ausgeschaltete Optionen	Options désactivées	Opciones desactivadas
