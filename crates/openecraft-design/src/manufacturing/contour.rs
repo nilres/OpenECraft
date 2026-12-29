@@ -392,6 +392,15 @@ pub fn pieces(path: &[ContourMove], tabs: &[[f32; 2]]) -> Vec<Vec<ContourMove>> 
     v
 }
 
+/// The path only where `tabs` are: what a program for the rework of the holding tabs cuts.
+pub fn tab_pieces(path: &[ContourMove], tabs: &[[f32; 2]]) -> Vec<Vec<ContourMove>> {
+    let starts = std::iter::once(0.0).chain(tabs.iter().map(|t| t[1]));
+    let ends = tabs.iter().map(|t| t[0]).chain([length(path)]);
+    let rest: Vec<[f32; 2]> = starts.zip(ends).map(|(from, to)| [from, to]).collect();
+    // The start of the path is a piece without a length.
+    pieces(path, &rest).into_iter().filter(|p| length(p) > 1e-3).collect()
+}
+
 /// Hits of a punch along a path, at most `pitch` apart.
 pub fn hits(path: &[ContourMove], pitch: f32) -> Vec<P> {
     let mut v = Vec::new();

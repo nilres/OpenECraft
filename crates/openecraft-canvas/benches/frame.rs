@@ -47,8 +47,8 @@ const SCENARIOS: [&str; 5] = ["pan", "zoom", "scale", "drag", "pages"];
 /// `target`: the budget (60 fps: 16 ms per frame), only reported. `limit`: what CI enforces per
 /// size (1,000 pages, 5,000 pages, the big page), with the retained scene: a few times what a
 /// desktop measured, as CI runs on slower machines, and in milliseconds a page that is recorded in
-/// a pan or a zoom again still exceeds. The drag records the page in every frame, and its limits are
-/// still those of the painter.
+/// a pan or a zoom again still exceeds. The drag records an ordinary page in every frame, and its limits
+/// are still those of the painter; on the big page it shows a preview.
 struct Budget {
     name: &'static str,
     unit: &'static str,
@@ -59,12 +59,12 @@ struct Budget {
 /// The 95th percentile of the processor time of a frame of the canvas.
 const PAN: Budget = Budget { name: "pan, canvas", unit: "ms", target: Some(16.0), limit: [5.0, 5.0, 16.0] };
 const ZOOM: Budget = Budget { name: "zoom, canvas", unit: "ms", target: Some(16.0), limit: [5.0, 5.0, 30.0] };
-const DRAG: Budget = Budget { name: "drag, canvas", unit: "ms", target: Some(16.0), limit: [35.0, 35.0, 5_000.0] };
+const DRAG: Budget = Budget { name: "drag, canvas", unit: "ms", target: Some(16.0), limit: [35.0, 35.0, 120.0] };
 /// The session's commit and refresh of a drag frame. Nothing is committed or analysed while the mouse is
 /// down; the device index is brought up to date in place, a copy of it exceeds the limit on 5,000 pages.
 const DRAG_SESSION: Budget = Budget { name: "drag, session", unit: "ms", target: None, limit: [10.0, 10.0, 100.0] };
 /// Canvas and session of the same drag frame together: what the 60 fps of roadmap 1.4 are about.
-const DRAG_FRAME: Budget = Budget { name: "drag, whole frame", unit: "ms", target: Some(16.0), limit: [25.0, 25.0, 5_100.0] };
+const DRAG_FRAME: Budget = Budget { name: "drag, whole frame", unit: "ms", target: Some(16.0), limit: [25.0, 25.0, 220.0] };
 const SCALE: Budget = Budget { name: "scale 1/1.5, canvas", unit: "ms", target: Some(16.0), limit: [10.0, 10.0, 1_500.0] };
 /// The median of the bytes a pan frame uploads: the target of the retained scene is none of geometry.
 const PAN_BYTES: Budget = Budget { name: "pan, upload per frame,", unit: "KB", target: Some(0.0), limit: [2_000.0, 2_000.0, 100.0] };
@@ -280,15 +280,18 @@ fn drag(h: &mut Harness, n: usize) -> Frames {
     h.frame(vec![Event::PointerMoved(from)], 1.0, Some(false), None);
     h.frame(vec![button(from, true)], 1.0, Some(true), None);
     let step = h.ed.grid * h.ed.zoom;
+    let at_another_place = |h: &Harness| h.session.prj.pages[h.page].symbols.iter().any(|s| s.id == sym.id && s.pos != sym.pos);
     let (mut f, mut x, mut moved) = (Frames::default(), 0.0, false);
     for k in 0..n {
         x += if k / 30 % 2 == 0 { step } else { -step };
         h.frame(vec![Event::PointerMoved(from + vec2(x, 0.0))], 1.0, Some(true), Some(&mut f));
-        moved |= h.session.prj.pages[h.page].symbols.iter().any(|s| s.id == sym.id && s.pos != sym.pos);
+        moved |= at_another_place(h);
     }
     // The release commits the drag as one undo step and the analysis follows: part of the
     // scenario's session time.
     h.frame(vec![button(from + vec2(x, 0.0), false)], 1.0, Some(false), Some(&mut f));
+    // On the big page the move is written at the drop.
+    moved |= at_another_place(h);
     assert!(moved, "the drag did not move symbol {} at {:?} (zoom {}, grid {}, selection {:?})", sym.id, sym.pos, h.ed.zoom, h.ed.grid, h.ed.selection);
     f
 }

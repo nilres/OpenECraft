@@ -25,8 +25,10 @@ pub enum Kind {
     Edz,
     /// An EDZ file written as ZIP archive.
     EdzZip,
-    /// Another ZIP archive: the package of an enclosure configurator.
+    /// The ZIP package of an enclosure configurator.
     Package,
+    /// Another ZIP archive ([`crate::zipped`]).
+    Zip,
     EplanXml,
     Bmecat,
     Json,
@@ -41,7 +43,7 @@ impl Kind {
             return if bytes.starts_with(b"PK") { Kind::EdzZip } else { Kind::Edz };
         }
         if crate::package::is_zip(bytes) {
-            return Kind::Package;
+            return if crate::zipped::is_package(bytes) { Kind::Package } else { Kind::Zip };
         }
         let utf16 = bytes.starts_with(&[0xFF, 0xFE]) || bytes.starts_with(&[0xFE, 0xFF]);
         if bytes.is_empty() || (!utf16 && std::str::from_utf8(bytes).is_err()) {
@@ -66,6 +68,7 @@ impl Kind {
             Kind::Edz => tr("EDZ archive (7-Zip)").into(),
             Kind::EdzZip => tr("EDZ archive (ZIP)").into(),
             Kind::Package => tr("ZIP package of an enclosure configurator").into(),
+            Kind::Zip => tr("ZIP archive").into(),
             Kind::EplanXml => tr("EPLAN parts XML").into(),
             Kind::Bmecat => "BMEcat".into(),
             Kind::Json => "JSON".into(),
@@ -76,7 +79,7 @@ impl Kind {
 
     /// EPLAN data: its parts name the macros they are drawn with.
     fn eplan(self) -> bool {
-        matches!(self, Kind::Edz | Kind::EdzZip | Kind::Package | Kind::EplanXml)
+        matches!(self, Kind::Edz | Kind::EdzZip | Kind::Package | Kind::Zip | Kind::EplanXml)
     }
 }
 
@@ -390,7 +393,7 @@ fn file_details(name: &str, bytes: &[u8], kind: Kind) -> String {
                 let _ = writeln!(out, "- Archive: {error}");
             }
         },
-        Kind::Package => match openecraft_core::zip::read_zip(bytes) {
+        Kind::Package | Kind::Zip => match openecraft_core::zip::read_zip(bytes) {
             Ok(files) => archive_details(&mut out, &files),
             Err(error) => {
                 let _ = writeln!(out, "- Archive: {error}");

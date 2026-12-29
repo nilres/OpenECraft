@@ -1525,6 +1525,11 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         }
         v.extend(openecraft_core::strips::level_findings(prj, strip).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
     }
+    // A strip without data of its own can have distributed terminals too.
+    let drawn: std::collections::BTreeSet<&str> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.is_piece() && !prj.strips.contains_key(&s.tag)).map(|s| s.tag.as_str()).collect();
+    for strip in drawn {
+        v.extend(openecraft_core::strips::distributed::findings(prj, strip).into_iter().map(|(m, ids)| at_terminals(Severity::Warning, m, ids)));
+    }
     for (page, s) in openecraft_core::netlist::opened_terminals(prj) {
         let name = format!("{}:{}", s.tag, prj.terminal_key(s));
         v.push(openecraft_core::issue!(Severity::Info, Some((page, s.id)), "Terminal {} is open: its sides are separate nets; protection, cable sizing, loads and short circuit are calculated with it closed", name).discriminated("opened"));

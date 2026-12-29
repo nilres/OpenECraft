@@ -79,8 +79,9 @@ budget of a drag above, the canvas of a drag takes 5 ms on the 1,000 pages and 1
 entities, measured before it, a drag frame takes 223 s (258), and the page about as long to record once when it is opened. PR 5 is not needed for the memory of ordinary
 pages. After that the drag on the 100,000 entities no longer compares all pairs of wires in every step, and drawing a page
 finds the wires and symbols near a symbol through a lookup of the page (`model/lookup.rs`): the median canvas part of a
-frame went from 167 s (a busy Windows desktop) to 1.0 s (a Linux server). What is left is recording the whole page in every
-frame (PR 7). Still open of the plan: this drag under 16 ms, the GL test in both contexts, the GPU time in `frame_stats`.
+frame went from 167 s (a busy Windows desktop) to 1.0 s (a Linux server). Then PR 7 for large pages only: a move of a few
+items on a page of 5,000 objects or more is shown by a preview and written at the drop (`editor/preview.rs`): 14 to 18 ms on the
+Windows desktop. The first frame of the drag and the drop still take about a second there. Still open of the plan: the GL test in both contexts, the GPU time in `frame_stats`.
 
 ## Goal and done-when
 
@@ -399,7 +400,7 @@ done-when is measured here.
 
 **PR 7 (S, only if PR 6 misses the drag budget).** During a drag, record only the moving objects and their wires
 (`Opts::only`), the whole page again when the drag ends.
-Built before PR 6 as faster recording of the whole page instead (Status above).
+Built before PR 6 as faster recording of the whole page instead, and on large pages as a preview (Status above).
 
 ## Order and parallelism
 

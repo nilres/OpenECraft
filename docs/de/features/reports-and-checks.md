@@ -458,7 +458,10 @@ Texte hinzugefügt und gezogen werden.
 *Ansicht wählen › Filter…* listet nur die Objekte, deren Eigenschaften passen: Zeilen aus
 Eigenschaft, Operator (*enthält*, *ist* mit `*`, `?` und Alternativen wie `K*; Q?`, *kleiner
 als*, *größer als*, *ist leer*) und Wert, jede auch verneint, von denen alle oder eine
-zutreffen müssen. Eine eingebaute Ansicht wird als gefilterte Kopie im Projekt gespeichert. Ein
+zutreffen müssen. *Klammer hinzufügen* setzt weitere Zeilen an die Stelle einer Zeile, mit einer
+eigenen Wahl von allen oder einer, sodass sich `A and (B or C)` ausdrücken lässt. Das
+Kontrollkästchen vor einer Zeile oder Klammer schaltet sie aus; sie bleibt ohne Wirkung im
+Filter. Eine eingebaute Ansicht wird als gefilterte Kopie im Projekt gespeichert. Ein
 Filter, den die Zeilen nicht wiedergeben können, wird als Ausdruck bearbeitet. Befehl:
 `set_view_filter`.
 
