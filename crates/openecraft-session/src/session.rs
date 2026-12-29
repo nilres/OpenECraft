@@ -3960,7 +3960,7 @@ impl Session {
     /// Starts the checks of the analysis shown ([`Session::to_check`]). They cancel the checks of the analysis
     /// before and stop at their own next check once cancelled (a newer revision).
     fn check_beside(&mut self, runner: &Runner, of: tables::ToCheck) {
-        let tables::ToCheck { snapshot: (prj, mut cache, before), checks, reports, rev, lang, committed } = of;
+        let tables::ToCheck { snapshot: (prj, mut cache, before), checks, reports, rev, lang, committed, .. } = of;
         let job = move |ctx: &Ctx| {
             let mut checked = Checked { issues: Vec::new(), queries: CheckQueries::default(), rev, lang, noted: None };
             openecraft_i18n::with_lang(lang, || {
