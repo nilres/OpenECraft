@@ -2540,7 +2540,7 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
             // the 3D view lays what the automatic routing leads of it among the others.)
             let stacked = |h: &manual::Hand| (rules.fill_from_floor || manual::layer(&prj.layout, &job.key) != 0) && (0..=h.points.len()).any(|n| h.is_open(n));
             let others = laid.get(&leg.lineup).map_or(&[][..], |o| o);
-            let aside = Some(others).filter(|_| !stays && led_by_hand && !hand.is_some_and(stacked)).and_then(|others| {
+            let aside = (!stays && led_by_hand && !hand.is_some_and(stacked)).then_some(others).and_then(|others| {
                 let lain: Vec<(V3, V3, f32)> = others.iter().flat_map(|o| o.points.windows(2).map(|s| (s[0], s[1], o.half))).collect();
                 let clear = |way: &[V3], ends: [bool; 2]| space.line_clear(way, ends, &req);
                 let lane = bundles::on_free_lanes(&points, &before, &grid::corner_radii(&points, radius), job.diameter / 2.0, &lain, &space.channels(), &clear)?;

@@ -595,3 +595,25 @@ fn a_bend_beside_the_start_of_a_wire_needs_no_more_room_than_one_at_its_end() {
         }
     }
 }
+
+/// A wire led aslant through a cable duct right under its terminal, another duct above that: it runs straight from
+/// point to point whichever end it begins at, not round the terminal for the straight piece out of its first end.
+#[test]
+fn a_slanted_wire_runs_the_same_way_from_either_end() {
+    let mut prj = duct_frame();
+    let item = |id: u64, kind: ItemKind, z: f32, [x, y, w, h, d]: [f32; 5]| PanelItem { id, kind, x, y, z, w, h, d, ..Default::default() };
+    let e = &mut prj.layout.enclosures[0];
+    (e.mounting_origin, e.mounting_size) = (None, None);
+    let ducts = [(3, 300.0), (4, 170.0)].map(|(id, y)| item(id, ItemKind::Duct, 0.0, [100.0, y, 300.0, 40.0, 80.0]));
+    e.items = ducts.into_iter().chain([item(23, ItemKind::Device, 15.0, [130.0, 220.0, 50.0, 70.0, 35.0])]).collect();
+    let way = [[155.0, 285.0, 50.0], [150.0, 300.0, 80.0], [150.0, 340.0, 40.0], [155.0, 370.0, 60.0]];
+    let rules = RoutingRules::default();
+    let space = Space::build(&prj, &[0], &panel::positions(&prj.layout), &rules);
+    for order in [[0, 1, 2, 3], [3, 2, 1, 0]] {
+        let leave = |i: usize| if i == 0 { [0.0, 0.0, 1.0] } else { [0.0, -1.0, 0.0] };
+        let req = Request { kind: RouteKind::Wire, class: Default::default(), ignore: &[23], at: [way[order[0]], way[order[3]]], leave: [leave(order[0]), leave(order[3])], out: [0.0; 2], straight: [15.0; 2], area: 9.6, turn: 14.0, half: 1.75, avoid: &[] };
+        let stops = [1, 2].map(|k| Stop { number: k - 1, at: way[order[k]], slant: true, auto: false, joint: None });
+        let (l, radius) = Laying { space: &space, req: &req, radius: 14.0, rules: &rules, automatic: &rules, others: &[], ducts: None, door: [false; 2] }.best_through(req.at[0], req.at[1], &stops, [true, false], &[]).unwrap();
+        assert_eq!((radius, l.way.points), (14.0, order.map(|i| way[i]).to_vec()), "{order:?}");
+    }
+}

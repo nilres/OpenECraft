@@ -1715,8 +1715,7 @@ impl Laying<'_> {
             tight: bool,
             taken: f32,
         }
-        let start = self.req.straight[0];
-        let mut steps: Vec<Vec<Step>> = vec![ways[0].iter().enumerate().map(|(k, s)| Step { stretch: k, from: 0, cost: s.cost, tight: false, taken: start }).collect()];
+        let mut steps: Vec<Vec<Step>> = vec![ways[0].iter().enumerate().map(|(k, s)| Step { stretch: k, from: 0, cost: s.cost, tight: false, taken: 0.0 }).collect()];
         for i in 1..ways.len() {
             let mut row = Vec::new();
             let loops = |a: &Stretch, b: &Stretch| if self.back_over(a, b) { OVER_COST } else if self.crosses(a, b) { CROSS_COST } else { 0.0 };
@@ -1724,9 +1723,7 @@ impl Laying<'_> {
             for (k, s) in ways[i].iter().enumerate() {
                 let onto = steps[i - 1].iter().enumerate().map(|(from, t)| {
                     let (joint, taken) = self.joint(&ways[i - 1][t.stretch], s, Some(t.taken));
-                    // (Room for the straight piece out of the first end is worth having, but not the bend's.)
-                    let tight = joint >= TIGHT_COST && (i > 1 || self.joint(&ways[0][t.stretch], s, Some(0.0)).0 >= TIGHT_COST);
-                    Step { stretch: k, from, cost: t.cost + joint + s.cost + back(&ways[i - 1][t.stretch], s), tight, taken }
+                    Step { stretch: k, from, cost: t.cost + joint + s.cost + back(&ways[i - 1][t.stretch], s), tight: joint >= TIGHT_COST, taken }
                 });
                 // How much the next bend may take of a straight one depends on where it comes from.
                 if s.points.len() == 2 {
@@ -1851,7 +1848,12 @@ impl Laying<'_> {
     /// routing counts it there, what runs aslant or in a loop, and bends without room for their radius.
     fn lies(&self, points: &[V3]) -> f32 {
         let tight = if self.bends_fit(points, [None; 2]) { 0.0 } else { TIGHT_COST };
-        grid::length(points) + (self.automatic.free_factor - 1.0) * self.bare(points) + self.untidy(points) + tight
+        self.weighed(points) + self.untidy(points) + tight
+    }
+
+    /// How long a way counts for the automatic routing: outside of the cable ducts as many times as it does there.
+    fn weighed(&self, points: &[V3]) -> f32 {
+        grid::length(points) + (self.automatic.free_factor - 1.0) * self.bare(points)
     }
 
     /// How much (mm) of it leans over gently, but far, where no cable duct shows why: not by the hinge of a door.
@@ -1966,12 +1968,17 @@ impl Laying<'_> {
         // only for the room of a bend.
         let automatic = end[1] || stops.iter().any(|s| s.auto);
         let bare = full.as_ref().filter(|_| automatic && !round).map(|l| l.way.free + FAR_OUTSIDE);
+        // Nor one beside another route where it is longer to run in the cable ducts.
+        let in_ducts = full.as_ref().filter(|_| !beside.is_empty() && !round).map(|l| self.weighed(&l.way.points));
         let tighter = TIGHTER.iter().find_map(|share| {
             let radius = self.radius * share;
             let req = Request { turn: (self.space.cell * 0.5).max(radius), ..*self.req };
             let led = Laying { req: &req, radius, ..*self }.through(a, b, stops, end, beside)?;
             let better = most.map_or(stops.is_empty() || led.missed.len() < stops.len(), |l| l > DETOUR * grid::length(&led.way.points));
             if led.round && !round || bare.is_some_and(|free| led.way.free > free || led.missed.len() > full.as_ref().map_or(0, |f| f.missed.len())) {
+                return None;
+            }
+            if in_ducts.is_some_and(|full| full <= self.weighed(&led.way.points)) {
                 return None;
             }
             let direct = |f: &Led| round && !led.round && led.missed.len() <= f.missed.len() && grid::length(&led.way.points) < grid::length(&f.way.points);
@@ -2469,8 +2476,10 @@ impl Laying<'_> {
         if let Some(k) = on.filter(|_| asked || far && self.ducts.is_some()) {
             let (_, more, _, lane) = lanes.swap_remove(k);
             let anew = self.on_lane((a, b), ends, &Lane { open, neat: true, ..lane }).map(|(cost, points)| (cost + more, points));
-            // (Not asked for: the one of both that lies better.)
-            best = anew.filter(|w| asked || best.as_ref().is_none_or(|b| self.lies(&w.1) < self.lies(&b.1))).or(best);
+            // (Not asked for: the one of both that lies better, but not so much longer that it would be bent tighter instead.)
+            let direct = square(a, b).max(leader.length(a, b)) + 4.0 * self.radius;
+            let better = |w: &[V3], b: &[V3]| self.lies(w) < self.lies(b) && grid::length(w) <= DETOUR * direct.max(grid::length(b));
+            best = anew.filter(|w| asked || best.as_ref().is_none_or(|b| better(&w.1, &b.1))).or(best);
         }
         // In a cable duct with no lane left: with the others in it.
         let best = best.or_else(|| self.lane((nearest_on(&line, from), nearest_on(&line, to)), &line, [0.0; 3]).and_then(|l| self.on_lane((a, b), ends, &l)));
@@ -2688,6 +2697,7 @@ impl Laying<'_> {
             // (A little before the place asked for where there is no room for it.)
             let mut cuts = (0..if auto { JOINS } else { 1 }).map(|k| step * k as f32).take_while(|cut| *cut <= room.max(0.0));
             let turned = cuts.find_map(|cut| self.turned_round(i, q, &between(lane, cut, beside)).map(|way| (way.cost, way.points, cut)));
+            let turned = turned.filter(|t| way.as_ref().is_none_or(|w| self.bare(&t.1) + FAR_OUTSIDE < self.bare(&w.1)));
             way.into_iter().chain(turned).min_by(|a, b| weighed(a).total_cmp(&weighed(b)))
         } else {
             way
@@ -2717,9 +2727,11 @@ impl Laying<'_> {
                 way.points.reverse();
             }
             way.points.extend([out, at]);
-            Some(Stretch { cost: way.cost + 2.0 * least + SLANT_COST * e[2].abs(), ..way })
+            // (On the side where it does not cross the lane on its way back.)
+            let whole = grid::simplify(way.points.iter().chain(&lane[1..]).copied().collect());
+            Some((self.lies(&whole) + SLANT_COST * e[2].abs(), Stretch { cost: way.cost + 2.0 * least + SLANT_COST * e[2].abs(), ..way }))
         });
-        ways.min_by(|a, b| a.cost.total_cmp(&b.cost))
+        ways.min_by(|a, b| a.0.total_cmp(&b.0)).map(|w| w.1)
     }
 
     /// How far along `lane`, which begins outside of the cable ducts, it comes into one, and

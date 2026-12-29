@@ -691,6 +691,70 @@ fn a_wire_that_follows_up_to_a_place_comes_back_in_the_cable_duct() {
     }
 }
 
+/// A wire that follows another one goes no long way round through the cable ducts for a short piece in front of the
+/// devices: twice as long as straight there, it would be bent tighter for that.
+#[test]
+fn a_wire_that_follows_goes_no_long_way_round_for_the_cable_ducts() {
+    let (lead, key) = ("-T1:M|-K1:A2", "-K1:84|-A1:I0.2");
+    let mut prj = demo_project();
+    led_through(&mut prj, lead, &[(380.0, 730.0), (530.0, 612.0)]);
+    let an = Analysis::build(&prj);
+    manual::follow(&mut prj, &an.routing, &an.wiring, key, lead).unwrap();
+    let an = Analysis::build(&prj);
+    let it = an.routing.item(key).unwrap();
+    assert!(it.follows.is_some() && it.control_error.is_none() && it.length < 600.0, "{} mm {:?}: {:?}", it.length, it.control_error, it.points);
+}
+
+/// A wire that comes back along the cable duct from where it follows another one lies beside itself there, and it runs
+/// over the hinge to the place it follows from, not past that in the duct and back.
+#[test]
+fn a_wire_that_turns_round_does_not_run_through_itself() {
+    let at = |prj: &Project, on: Face, [x, y, z]: [f32; 3], auto: bool| ControlPoint { at: [x, y, z], on: Some(Surface::Face(on)), auto, ..plate(prj, x, y) };
+    let (door, back) = (Face::Door, Face::Plate);
+    type Place = (Face, [f32; 3]);
+    let laid = |lead: &str, through: &[Place], key: &str, followed: &[(&str, Place, Option<Place>)]| {
+        let mut prj = demo_project();
+        let points: Vec<ControlPoint> = through.iter().map(|p| at(&prj, p.0, p.1, true)).collect();
+        prj.edit_control(lead, |c| (c.points, c.auto_end) = (points, true));
+        for (n, (leader, from, to)) in followed.iter().enumerate() {
+            let (from, to) = (at(&prj, from.0, from.1, true), to.map(|p| at(&prj, p.0, p.1, false)));
+            let an = Analysis::build(&prj);
+            if n > 0 {
+                manual::follow_further(&mut prj, &an.routing, &an.wiring, key, leader, from, to).unwrap();
+                continue;
+            }
+            manual::follow(&mut prj, &an.routing, &an.wiring, key, leader).unwrap();
+            for (joint, place) in [(Joint::From, Some(from)), (Joint::To, to)] {
+                let an = Analysis::build(&prj);
+                manual::join(&mut prj, &an.routing, key, joint, place, 0).unwrap();
+            }
+        }
+        prj.edit_control(key, |c| c.auto_end = true);
+        Analysis::build(&prj).routing.item(key).unwrap().points.clone()
+    };
+    let one = "-T1:M|-K1:A2";
+    let two = ["-S3:13|-K1:13", "-K1:83|-S4:13"];
+    let three = "-K1:84|-A1:I0.2";
+    let ways = [
+        laid(one, &[(back, [529.0, 315.0, 25.8])], "-Q1:6|-K1:5", &[(one, (back, [461.7, 270.0, 30.3]), None)]),
+        laid(two[0], &[(door, [256.0, 292.0, 0.0]), (door, [100.0, 292.0, 0.0])], "-S4:14|-A1:I0.1", &[(two[0], (door, [315.0, 278.5, 0.0]), Some((door, [124.2, 292.0, 0.0]))), (two[1], (back, [20.0, 211.5, 25.0]), Some((back, [58.7, 270.0, 25.8])))]),
+        laid(three, &[(back, [20.0, 126.0, 0.0])], "-S1:11|-K1:53", &[(three, (back, [20.0, 378.4, 15.7]), Some((back, [20.0, 158.7, 0.5])))]),
+    ];
+    for (n, way) in ways.iter().enumerate() {
+        // Every few mm of it, how far along that is and where.
+        let mut along = 0.0;
+        let mut spots: Vec<(f32, V3)> = Vec::new();
+        for s in way.windows(2) {
+            let d = dist(s[0], s[1]);
+            let parts = (d / 3.0).ceil() as usize;
+            spots.extend((0..parts).map(|k| k as f32 / parts as f32).map(|t| (along + t * d, [0, 1, 2].map(|i| s[0][i] + t * (s[1][i] - s[0][i])))));
+            along += d;
+        }
+        let inside = spots.iter().filter(|a| spots.iter().any(|b| (a.0 - b.0).abs() > 40.0 && dist(a.1, b.1) < 2.5)).count();
+        assert!(inside < 3, "{n}: {} mm of it inside itself: {way:?}", 3 * inside);
+    }
+}
+
 /// The wires of the demo and their lengths (mm) before routes could be laid by hand.
 const DEMO_BEFORE: [(&str, f32); 26] = [
     ("-Q1:1|-F1:1", 768.8),
@@ -895,13 +959,13 @@ fn only_the_ends_of_wires_laid_by_hand_go_along_with_a_device() {
 /// A device or cable duct moved and moved back leaves the routes laid by hand as they were, also what they tell.
 #[test]
 fn a_route_laid_by_hand_goes_back_to_its_place_with_what_drove_it_away() {
-    let contactor = |i: &PanelItem| i.kind == ItemKind::Device && i.tag == "-K1";
-    let left = |i: &PanelItem| i.kind == ItemKind::Duct && i.h > i.w && i.x < 100.0;
-    let upper = |i: &PanelItem| i.kind == ItemKind::Duct && i.w > i.h && i.y == 250.0;
+    type Which = fn(&PanelItem) -> bool;
+    let contactor: Which = |i| i.kind == ItemKind::Device && i.tag == "-K1";
+    let left: Which = |i| i.kind == ItemKind::Duct && i.h > i.w && i.x < 100.0;
+    let upper: Which = |i| i.kind == ItemKind::Duct && i.w > i.h && i.y == 250.0;
     let out = [LEAD, FIRST, SECOND];
     let into = ["-Q1:2|-K1:1", "-Q1:4|-K1:3", "-Q1:6|-K1:5"];
-    let moves: [([&str; 3], (f32, f32), &dyn Fn(&PanelItem) -> bool, [f32; 2]); 3] =
-        [(out, (530.0, 500.0), &contactor, [20.0, 0.0]), (out, (20.0, 300.0), &left, [10.0, 0.0]), (into, (300.0, 500.0), &upper, [0.0, 12.0])];
+    let moves = [(out, (530.0, 500.0), contactor, [20.0, 0.0]), (out, (20.0, 300.0), left, [10.0, 0.0]), (into, (300.0, 500.0), upper, [0.0, 12.0])];
     for (keys, place, which, by) in moves {
         let mut prj = demo_project();
         let moved = prj.layout.enclosures[0].items.iter().position(which).unwrap();

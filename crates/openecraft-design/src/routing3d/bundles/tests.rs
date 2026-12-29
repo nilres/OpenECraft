@@ -918,3 +918,15 @@ fn a_turn_beside_others_by_the_wall_of_its_cable_duct_finds_its_lanes() {
     let (laid, _) = on_free_lanes(&way, &[], &[0.0, 16.0, 16.0, 0.0], 1.5, &lain, &[duct], &|_, _| true).unwrap();
     assert!(lain.iter().all(|w| crate::routing3d::grid::segment_gap(laid[1], laid[2], w.0, w.1).0 > 2.9), "{laid:?}");
 }
+
+/// A wire that turns round in a cable duct and comes back in its own place there, and once more after that: it lies
+/// beside itself each time.
+#[test]
+fn a_wire_back_and_forth_in_a_cable_duct_lies_beside_itself() {
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [300.0, 40.0, 30.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0, from_floor: true };
+    let way = [[0.0, 20.0, 12.0], [200.0, 20.0, 20.0], [200.0, 20.0, 6.0], [20.0, 20.0, 18.0], [20.0, 20.0, 6.0], [180.0, 20.0, 15.0]];
+    let (laid, _) = on_free_lanes(&way, &[], &[0.0; 6], 1.5, &[], &[duct], &|_, _| true).unwrap();
+    let along: Vec<(V3, V3, f32)> = laid.windows(2).filter(|s| dist(s[0], s[1]) > 100.0).map(|s| (s[0], s[1], 1.5)).collect();
+    assert_eq!(along.len(), 3, "{laid:?}");
+    assert!((0..3).all(|i| run_inside(along[i].0, along[i].1, 1.5, &along[..i]) == 0.0), "{laid:?}");
+}
