@@ -848,7 +848,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	Apparaten gaan terug naar de te plaatsen apparaten
 Devices in the box: {}	Apparaten in het kader: {}
 Devices of a channel	Apparaten van een kanaal
-Devices of the second channel; empty = like the first	Apparaten van het tweede kanaal; leeg = zoals het eerste
 Devices of {}	Apparaten van {}
 Devices placed on the page get its structure; their tags are shown without it.	Apparaten die op de pagina worden geplaatst, krijgen de structuur ervan; hun aanduidingen worden zonder die structuur getoond.
 Devices to place	Te plaatsen apparaten
@@ -1450,6 +1449,7 @@ Inverter or charge controller (devices with PV input data)	Omvormer of laadregel
 Isolines	Isolijnen
 It stands through the working plane: the points in it are no part of the plane	Het staat dwars door het werkvlak: de punten erin maken geen deel uit van het vlak
 It takes the place of the bundled template of this name.	Deze vervangt de meegeleverde sjabloon met deze naam.
+Item number	Itemnummer
 Items copied: {}	Gekopieerde elementen: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Gekopieerde elementen: {} (weggelaten apparaten: {}, een apparaat wordt maar één keer geplaatst)
 Items cut: {}	Geknipte elementen: {}
@@ -3186,6 +3186,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	De macro heeft handmatig gewijzigde waarden overschreven: {}
 The macro {} does not hold a whole page	Macro {} bevat geen hele pagina
 The main project is closed: nothing can be copied into it.	Het hoofdproject is gesloten: er kan niets naartoe worden gekopieerd.
+The merge or update of a branch of {} needs your answer in the Project branches pane	Het samenvoegen of bijwerken van een branch van {} heeft uw antwoord nodig in het paneel Project branches
 The messages are those of an earlier state: check the project again before exporting them	De meldingen zijn die van een eerdere toestand: controleer het project opnieuw voordat u ze exporteert
 The messages of the project check go along with the request	De meldingen van de projectcontrole gaan mee met de aanvraag
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Het midden van het aanzicht op de pagina in mm vanaf de linkerbovenhoek van het tekengebied; anders naast de andere aanzichten
@@ -3544,6 +3545,8 @@ What it may do	Wat hij mag doen
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Waarvoor zijn apparaten dienen (IEC 81346-2): geeft ze de letters van het schema van het project en laat de controle hun aanduidingen vergelijken
 What should be checked or changed?	Wat moet er worden gecontroleerd of gewijzigd?
 What the copy holds	Wat de kopie bevat
+What waited for the files of the project was not done: another project or branch is shown there now	Wat op de bestanden van het project wachtte, is niet uitgevoerd: daar wordt nu een ander project of een andere branch getoond
+What waited for the files of the project was not done: the window closes	Wat op de bestanden van het project wachtte, is niet uitgevoerd: het venster wordt gesloten
 What's new in OpenECraft {}	Nieuw in OpenECraft {}
 Wheel and touch	Wiel en aanraking
 Wheel: zoom · drag: move · click on a room: its floor plan	Wiel: zoomen · slepen: verplaatsen · klik op een ruimte: de plattegrond

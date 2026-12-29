@@ -1364,7 +1364,7 @@ impl DerivedKind {
             ],
             DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages"],
             DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place"],
-            DerivedKind::Safety => &["function", "subsystem", "kind", "category", "dc", "dc_text", "mttfd", "mttfd_text", "pfh", "pfh_text", "pl", "required", "result", "met"],
+            DerivedKind::Safety => &["function", "subsystem", "kind", "category", "dc", "dc_text", "mttfd", "mttfd_text", "pfh", "pfh_text", "pl", "required", "result", "met", "missing", "verdict"],
             DerivedKind::RuleCheck => &["set", "rule", "checked", "violations", "items"],
             // The cells of the report in its order (the tests by the keys of their fields), then the data behind them.
             DerivedKind::InspectionCircuit => &[
@@ -1557,7 +1557,6 @@ fn data_object<'a>(prj: &Project, obj: &'a Object, key: &str) -> std::borrow::Co
     }
 }
 
-#[cfg(test)]
 thread_local! {
     /// How often a read went through all symbols of a project on this thread.
     static WALKS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
@@ -1565,8 +1564,13 @@ thread_local! {
 
 /// Counts a read that goes through all symbols of a project, for the tests.
 fn walked() {
-    #[cfg(test)]
     WALKS.with(|n| n.set(n.get() + 1));
+}
+
+/// How often reads of properties and objects went through all symbols of a project on this thread, for tests that count
+/// the work of a report.
+pub fn walks() -> usize {
+    WALKS.with(std::cell::Cell::get)
 }
 
 /// The symbols of one project (page, position on it): of every device by tag (an empty list for a
@@ -1617,12 +1621,17 @@ fn kept_symbols<T>(prj: &Project, read: impl FnOnce(&DeviceSymbols) -> T) -> Opt
     })
 }
 
+/// The symbols of the devices of `prj` are kept ([`keep_device_symbols`]).
+pub fn device_symbols_kept(prj: &Project) -> bool {
+    kept_symbols(prj, |_| ()).is_some()
+}
+
 /// For a list that reads properties of every device or function of `prj`: until the result is dropped, they find
 /// the symbols of a device, a symbol by its id and a part by its number (on this thread) without going through all
 /// pages or parts for each.
 /// Already kept for `prj`, it keeps them as they are.
 pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
-    if kept_symbols(prj, |_| ()).is_some() {
+    if device_symbols_kept(prj) {
         return KeptDeviceSymbols { before: None, again: true, _lists: crate::block_format::lists::keep(prj) };
     }
     let table = prj.symbol_table();

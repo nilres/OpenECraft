@@ -1,4 +1,5 @@
 use super::super::tests::Pane;
+use super::super::{What, Wish};
 use super::*;
 use openecraft_core::model::Project;
 use openecraft_core::store::ProjectFolder;
@@ -305,4 +306,40 @@ fn the_commit_command_takes_the_edit_before_it_and_the_keys() {
     p.click("Commit");
     p.st.show_commit();
     assert!(p.shows("Nothing changed since the last commit") && !p.st.commit.focus);
+}
+
+/// Another program writes the folder: neither the state nor a commit waits for it on the window's thread. The commit is left to
+/// the editor and has the last edits then.
+#[test]
+fn a_commit_is_left_to_the_editor_while_the_folder_is_written() {
+    let Some(mut p) = pane("left") else { return };
+    allow(&mut p);
+    p.draw();
+    let first = said(&p, &["rev-parse", "HEAD"]);
+    p.s.set_runner(Some(Runner::new(|work: Work| drop(std::thread::spawn(work)), || {})));
+    let held = openecraft_core::store::fold::turn(&Native, &p.folder()).unwrap();
+    describe(&mut p, 1, "Written meanwhile");
+    p.frame(Vec::new(), false, "");
+    p.frame(Vec::new(), true, "");
+    assert!(p.st.at.is_none() && p.st.job.is_none(), "the state is read once the files are written");
+    (p.st.commit.message, p.st.commit.edited) = ("with the last edit".into(), true);
+    let mut out = GitOut::default();
+    p.st.wish(What::Commit(Act::Commit), &mut p.s, &mut out);
+    let wish = out.wish.expect("it waits");
+    p.draw();
+    assert!(p.st.waits && !p.st.commit.busy() && said(&p, &["rev-parse", "HEAD"]) == first);
+    drop(held);
+    let start = Instant::now();
+    while !p.s.settle(true, true) {
+        assert!(start.elapsed() < Duration::from_secs(30), "waited in vain");
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    p.s.stop_settling();
+    assert!(p.st.go_on(wish, &mut p.s) && !p.st.waits);
+    p.draw();
+    assert_ne!(said(&p, &["rev-parse", "HEAD"]), first);
+    assert!(said(&p, &["show", "HEAD"]).contains("Written meanwhile"));
+    // What was asked for another project is not done to this one.
+    let other = Wish(What::Commit(Act::Commit), PathBuf::from("elsewhere"));
+    assert!(!p.st.go_on(other, &mut p.s));
 }

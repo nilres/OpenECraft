@@ -204,7 +204,7 @@ impl Store {
     }
 
     /// Finishes the saves that are due at `now`, all steps at once.
-    #[cfg(test)]
+    #[cfg(all(test, windows))]
     pub fn retry_unfinished(&mut self, now: Instant) {
         for name in self.due_unfinished(now) {
             if let Some(write) = self.finishing(&name) {

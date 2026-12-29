@@ -823,7 +823,6 @@ Devices by their tags, separated by spaces: a motor that turns in reverse moves 
 Devices go back to the devices to place	장치는 배치할 장치로 돌아갑니다
 Devices in the box: {}	박스 내 장치: {}
 Devices of a channel	채널의 장치
-Devices of the second channel; empty = like the first	두 번째 채널의 장치. 비워 두면 첫 번째 채널과 같음
 Devices placed on the page get its structure; their tags are shown without it.	페이지에 배치된 장치는 페이지의 구조를 상속하며, 태그는 구조 없이 표시됩니다.
 Devices to place	배치할 장치
 Devices whose main function lies in the box take the identifiers set here; empty aspects are inherited from the page or an enclosing box.	주 기능이 박스 안에 있는 장치는 여기에서 설정한 식별자를 가집니다. 비어 있는 측면은 페이지 또는 바깥 박스에서 상속됩니다.
@@ -1410,6 +1409,7 @@ Inverter or charge controller (devices with PV input data)	인버터 또는 충�
 Isolines	등조도선
 It stands through the working plane: the points in it are no part of the plane	작업면을 관통해 서 있음: 그 안의 점은 작업면에 속하지 않습니다
 It takes the place of the bundled template of this name.	이 이름의 기본 제공 템플릿을 대신합니다.
+Item number	항목 번호
 Items copied: {}	복사한 요소: {}
 Items copied: {} (devices left out: {}, a device is placed once)	복사한 요소: {} (제외된 장치: {}, 장치는 한 번만 배치됩니다)
 Items cut: {}	잘라낸 요소: {}
@@ -3082,6 +3082,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	매크로가 직접 변경한 값을 덮어씁니다: {}
 The macro {} does not hold a whole page	매크로 {}에는 페이지 전체가 없습니다
 The main project is closed: nothing can be copied into it.	기본 프로젝트가 닫힘 상태입니다. 아무것도 복사할 수 없습니다.
+The merge or update of a branch of {} needs your answer in the Project branches pane	{}의 브랜치 병합 또는 업데이트는 Project branches 패널에서 답변이 필요합니다
 The messages are those of an earlier state: check the project again before exporting them	메시지는 이전 상태의 것입니다. 내보내기 전에 프로젝트를 다시 검사하십시오
 The messages of the project check go along with the request	프로젝트 검사 메시지를 요청과 함께 보냅니다
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	도면 영역 왼쪽 위 모서리로부터 페이지 위 뷰의 중심(mm). 그렇지 않으면 다른 뷰 옆
@@ -3429,6 +3430,8 @@ What it may do	허용되는 작업
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	장치의 용도(IEC 81346-2): 프로젝트 체계의 문자를 부여하고 검사에서 태그를 비교할 수 있게 합니다
 What should be checked or changed?	무엇을 검사하거나 변경해야 합니까?
 What the copy holds	사본에 포함되는 내용
+What waited for the files of the project was not done: another project or branch is shown there now	프로젝트 파일을 기다리던 작업이 실행되지 않았습니다: 지금은 다른 프로젝트 또는 브랜치가 표시되어 있습니다
+What waited for the files of the project was not done: the window closes	프로젝트 파일을 기다리던 작업이 실행되지 않았습니다: 창이 닫힙니다
 What's new in OpenECraft {}	OpenECraft {}의 새로운 기능
 Wheel and touch	휠 및 터치
 Wheel: zoom · drag: move · click on a room: its floor plan	휠: 확대/축소 · 끌기: 이동 · 실 클릭: 평면도

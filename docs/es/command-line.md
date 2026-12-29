@@ -660,9 +660,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   por objeto y propiedad con ambos valores, y `take_replayed --take 0,2` toma los valores del
   diario de los nombrados como un paso (sin `--take` todos conservan el valor de los
   archivos); el editor pregunta lo mismo en
-  *Archivo › Información del proyecto › Conflictos del diario de operaciones*. Los conflictos solo esperan
-  mientras el proyecto está abierto: una vez escritos los archivos (el editor los escribe poco
-  después de abrirlo), se mantienen los valores de los archivos. Un segundo editor que abre la
+  *Archivo › Información del proyecto › Conflictos del diario de operaciones*. Los conflictos esperan
+  en `journal/undecided.json` de la carpeta hasta que se decidan, también después de un fallo. Un
+  cambio que se hace de nuevo sobre archivos que otro programa cambió se juzga por lo que dicen
+  entonces: un paso que cambiaría una página liberada entretanto, o algo protegido entretanto, se
+  omite entero. El paso de una persona espera entre los conflictos con el motivo; se puede tomar una
+  vez iniciada la siguiente revisión, y sigue esperando cuando se toman otros. El paso de un agente
+  o de otro programa se rechaza y se nombra en una advertencia. Un segundo editor que abre la
   carpeta se une al primero de la misma manera y muestra sus cambios; cuando el primero se
   cierra, el segundo toma la carpeta y su diario. `fold_journal` es para el hook pre-commit de git: pide al editor que escriba su
   diario en los archivos y falla mientras haya cambios del diario que no estén en los

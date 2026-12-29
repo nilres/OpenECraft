@@ -289,12 +289,7 @@ impl App {
         if self.discard.pending().is_none() {
             return;
         }
-        // A project dropped onto a window: the question, a save and the replace are about
-        // the project of that window, though the question is answered in the main window.
-        if let Some(Replace::Dropped(project, ..)) = self.discard.pending() {
-            let project = *project;
-            self.bring_to_front(project);
-        }
+        self.show_asked();
         let saving = self.discard.saving();
         let close = matches!(self.discard.pending(), Some(Replace::Close { .. }));
         let names = self.unsaved_projects(close).iter().filter_map(|n| self.session_of(*n)).map(|s| s.prj.info.name.clone()).collect::<Vec<_>>().join(", ");
@@ -326,23 +321,48 @@ impl App {
             });
         });
         match answer {
-            Some(Some(true)) => {
-                self.discard.save();
-                let before = self.current;
-                for n in self.unsaved_projects(close) {
-                    self.activate(n);
-                    self.run(ctx, Cmd::Save);
-                }
-                self.activate(before);
-            }
+            Some(Some(true)) => self.save_asked(ctx, close),
             Some(Some(false)) => self.discard_changes(ctx, close),
             Some(None) => self.discard_cancelled(ctx),
             None => {}
         }
     }
 
+    /// A project dropped onto a window, or opened there: the question, a save and the replace are about the project of that
+    /// window, though the question is answered in the main window, which gets the focus.
+    fn show_asked(&mut self) {
+        if let Some(Replace::Dropped(project, ..) | Replace::Opened(project)) = self.discard.pending() {
+            let project = *project;
+            self.bring_to_front(project);
+        }
+    }
+
+    /// Save in the question about unsaved changes; `close`: of every project.
+    pub(super) fn save_asked(&mut self, ctx: &egui::Context, close: bool) {
+        self.show_asked();
+        self.discard.save();
+        let before = self.current;
+        for n in self.unsaved_projects(close) {
+            self.activate(n);
+            self.run(ctx, Cmd::Save);
+        }
+        self.activate(before);
+    }
+
+    /// The action behind that question runs once the save is made.
+    pub(super) fn go_on_after_save(&mut self, ctx: &egui::Context) {
+        if self.discard.saving() {
+            self.show_asked();
+        }
+        let close = matches!(self.discard.pending(), Some(Replace::Close { .. }));
+        if let Some(r) = self.discard.after_save(!self.unsaved_projects(close).is_empty(), self.saves_under_way()) {
+            self.perform(ctx, r);
+        }
+    }
+
     /// Discard changes in the question about unsaved changes; `close`: of every project.
     pub(super) fn discard_changes(&mut self, ctx: &egui::Context, close: bool) {
+        self.show_asked();
         for n in self.unsaved_projects(close) {
             self.with_project(n, |app| app.session.discard_unfolded());
         }
@@ -354,6 +374,7 @@ impl App {
     /// Cancel in the question about unsaved changes.
     pub(super) fn discard_cancelled(&mut self, ctx: &egui::Context) {
         self.discard.cancel();
+        self.opening = None;
         // What was read for the cancelled open belongs to no project.
         (self.opened, self.opened_file) = (None, None);
         // The start's project is not opened: its page waits no more.

@@ -1,0 +1,1 @@
+- **Item number in the symbol editor and the function definitions:** the item number of a project symbol and of a project function definition can be typed in their properties. The tooltip names the segments of the numbering scheme; a number that does not fit it or that another item has is refused with the reason, and an empty field takes the number back.

@@ -263,6 +263,28 @@ fn both_netlists_and_the_wire_ends_stay_the_same_arcs_while_they_are_equal() {
     assert_eq!(an.reports_computed(), 2);
 }
 
+/// A symbol that connects to nothing touches no route: what is to be routed is not even listed again.
+#[test]
+fn moving_a_symbol_that_connects_to_nothing_lists_no_route() {
+    let mut prj = crate::sample::demo_project();
+    let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
+    let id = prj.new_id();
+    prj.pages[page].symbols.push(crate::model::SymbolInst { id, sym: "intr".into(), pos: p(500.0, 300.0), label: "LONELY".into(), ..Default::default() });
+    let mut cache = QueryDb::default();
+    let first = cache.analyse(&prj);
+    assert!(!first.routing.items.is_empty());
+    let listed = cache.recomputed("route_jobs");
+    assert_eq!(listed, 1);
+    // Also beside the window, on a copy of the queries.
+    let mut beside = cache.clone();
+    prj.pages[page].symbols.last_mut().unwrap().pos.x += 20.0;
+    for cache in [&mut cache, &mut beside] {
+        let an = cache.analyse(&prj);
+        assert_eq!(cache.recomputed("route_jobs"), listed);
+        assert!(an.routing == first.routing && an.wiring == first.wiring);
+    }
+}
+
 /// A report counting the pages, its functions made anew (as a report source makes them) with `key`.
 fn counting_pages(key: u64) -> Report {
     Report {

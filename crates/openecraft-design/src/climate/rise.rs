@@ -164,7 +164,7 @@ impl Verification {
 
 /// Rated current of a part (`Rated current: 250 A`, otherwise its current), A.
 fn rated_current(part: &crate::parts::Part) -> Option<f32> {
-    part.tech_value("Rated current").and_then(crate::sizing::parse_current).or_else(|| crate::sizing::parse_current(&part.current)).filter(|c| *c > 0.0)
+    part.tech_value("Rated current").and_then(crate::sizing::parse_current).or_else(|| crate::ratings::stated_current(part)).filter(|c| *c > 0.0)
 }
 
 /// Permissible power loss of an enclosure part (W) and the temperature rise it holds
@@ -192,7 +192,7 @@ fn device_losses(prj: &Project, e: &Enclosure) -> (f32, f32, Option<f32>, Vec<St
     for super::PlacedLoss { tag, loss, parts } in super::placed_losses(prj, e) {
         // Every device counts with its rated current, also one without power loss data: the one set for it, else
         // those of its parts.
-        let own = crate::ratings::own_current(prj, tag);
+        let own = crate::ratings::counted_current(prj, tag);
         let rated_current = |p: &crate::parts::Part| own.or_else(|| rated_current(p));
         for i in parts.iter().filter_map(|(p, _)| rated_current(p)).chain(own.filter(|_| parts.is_empty())) {
             current = Some(current.map_or(i, |c| c.max(i)));

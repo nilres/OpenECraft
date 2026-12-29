@@ -6,7 +6,7 @@ mod conflicts;
 
 use self::conflicts::ConflictsUi;
 use super::commit::said;
-use super::{ask, place, Found, GitUi, Session};
+use super::{ask, place, Found, GitOut, GitUi, Session, What};
 use crate::app::plugins_ui::run_named;
 use openecraft_api::Plugins;
 use openecraft_git::clone::{without_sign_in, Address, Refused};
@@ -157,7 +157,7 @@ impl GitUi {
             if session.follows_host() {
                 return Err(tr("Another program has the project folder open and writes its files: pull there").into());
             }
-            // The edits of the last seconds are changes to commit first too.
+            // The edits of the last seconds are changes to commit first too ([`GitUi::wish`]).
             session.fold_committed();
             if session.dirty() {
                 return Err(tr("The last changes are not in the files of the project: save it and commit them, then pull").into());
@@ -201,7 +201,7 @@ impl GitUi {
     }
 
     /// Takes what became of a step, and goes on with a pull that has nothing to ask.
-    pub(super) fn follow_sync(&mut self, session: &mut Session, plugins: &Plugins, ui: &egui::Ui) {
+    pub(super) fn follow_sync(&mut self, session: &mut Session, plugins: &Plugins, ui: &egui::Ui, out: &mut GitOut) {
         let Some(outcome) = self.sync.running.as_ref().and_then(|running| running.job.take()) else { return };
         let act = self.sync.running.take().map_or(Act::Cancel, |running| running.act);
         // Read again, also after an error, which can come after a part of it.
@@ -232,7 +232,7 @@ impl GitUi {
                 let asks = ready.check.as_ref().is_some_and(|check| !check.as_ref().is_ok_and(Vec::is_empty));
                 self.sync.ready = Some(ready);
                 if !asks {
-                    self.sync_act(Act::Merge, session);
+                    self.wish(What::Sync(Act::Merge), session, out);
                 }
                 return;
             }

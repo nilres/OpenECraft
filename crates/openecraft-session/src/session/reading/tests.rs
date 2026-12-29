@@ -1,6 +1,7 @@
 use super::*;
 use crate::session::folding::{gated, manifest, names, rarely, rename_page, taken_in, threads, Gated};
 use openecraft_core::engine::{Origin, PropRef, Value};
+use openecraft_core::store::FolderStore;
 use std::time::{Duration, Instant};
 
 const PATIENCE: Duration = Duration::from_secs(30);
@@ -130,7 +131,7 @@ enum Way {
     Now,
 }
 
-/// The fold wrote all files but the one of the other program: what it wrote is no change of others.
+/// The fold wrote nothing: steps since, on what it would have written, are no change of others.
 #[test]
 fn steps_since_the_fold_on_what_it_wrote_are_kept_without_a_conflict() {
     for way in [Way::Job, Way::Window, Way::Now] {
@@ -151,7 +152,7 @@ fn steps_since_the_fold_on_what_it_wrote_are_kept_without_a_conflict() {
         s.commit(true);
         assert!(s.foreign.is_some());
         let files = on_disk(&gated);
-        assert_eq!((names(&files), files.pages[1].description.as_str()), (["Theirs", "Taken back"], "A"), "the fold wrote the other page");
+        assert_eq!((names(&files), files.pages[1].texts.iter().any(|t| t.id == id)), (["Theirs", was.as_str()], false), "the fold wrote nothing");
         gated.set(|g| g.stuck = true);
         s.serve_clients(true);
         assert!(s.reading.is_some());
@@ -259,31 +260,39 @@ fn before_the_project_is_left_the_files_of_others_are_read_beside_the_window() {
     assert_eq!((s.dirty(), names(&on_disk(&gated)), names(&s.prj)), (false, ["Theirs", "Meanwhile"], ["Theirs", "Meanwhile"]));
 }
 
+/// Another program renames the first page, and its file is cut short for now: returns it whole.
+fn cut_short(gated: &Gated, s: &Session) -> Vec<u8> {
+    rename_theirs(gated, s, 0);
+    let path = page_file(s, 0);
+    let whole = gated.fs.read(&path).unwrap();
+    gated.fs.write(&path, b"{").unwrap();
+    whole
+}
+
 /// Another program changes a second file after a fold: that file holds the state of this fold, the others that of the next one.
 #[test]
 fn a_file_changed_by_others_between_two_folds_is_compared_with_the_fold_that_wrote_it() {
     for taken_back in [false, true] {
         let (gated, mut s) = gated();
         rarely(&mut s);
-        rename_theirs(&gated, &s, 0);
+        let theirs = cut_short(&gated, &s);
         let was = s.prj.pages[1].description.clone();
         let describe = |s: &mut Session, page: usize, text: &str| {
             s.edit(Origin::Editor, "describe_page", |p| p.pages[page].description = text.into());
             s.commit(true);
         };
-        describe(&mut s, 0, "Ours");
         describe(&mut s, 2, "A");
         describe(&mut s, 1, "A");
-        s.fold_beside();
-        s.wait_folded();
-        s.take_folded();
-        assert!(s.foreign.as_ref().is_some_and(|foreign| !foreign.unread) && on_disk(&gated).pages[1].description == "A");
+        s.fold_now();
+        assert!(s.foreign.is_some());
+        gated.fs.write(&page_file(&s, 0), &theirs).unwrap();
+        assert_eq!(on_disk(&gated).pages[1].description, "A", "written beside the file that could not be read");
         rename_theirs(&gated, &s, 1);
         if taken_back { s.undo() } else { describe(&mut s, 1, "B") }
         describe(&mut s, 2, "B");
-        let writes = s.store_writes();
+        describe(&mut s, 0, "Ours");
         s.fold_now();
-        assert!(s.store_writes() > writes + 1 && s.foreign.is_none(), "once before the read, once after it");
+        assert!(s.foreign.is_none());
         let last = if taken_back { was.as_str() } else { "B" };
         for prj in [&on_disk(&gated), &s.prj.project] {
             assert_eq!((names(prj), prj.pages[0].description.as_str()), (["Theirs", "Theirs"], "Ours"));
@@ -299,17 +308,15 @@ fn what_others_made_of_the_last_fold_stays() {
     for put_back in [true, false] {
         let (gated, mut s) = gated();
         rarely(&mut s);
-        rename_theirs(&gated, &s, 0);
+        let theirs = cut_short(&gated, &s);
         let fold = |s: &mut Session, text: &str, id: Option<u64>| {
             s.edit(Origin::Editor, "describe_page", |p| {
-                (p.pages[0].description, p.pages[1].description) = (text.into(), text.into());
+                p.pages[1].description = text.into();
                 p.pages[1].texts.extend(id.map(|id| openecraft_core::model::TextItem { id, text: "Ours".into(), ..Default::default() }));
             });
             s.commit(true);
-            s.fold_beside();
-            s.wait_folded();
-            s.take_folded();
-            assert!(s.foreign.as_ref().is_some_and(|foreign| !foreign.unread));
+            s.fold_now();
+            assert!(s.foreign.is_some() && s.folded_rev == Some(s.history.rev), "written beside the file that cannot be read");
         };
         fold(&mut s, "A", None);
         let dir = manifest().parent().unwrap().to_path_buf();
@@ -317,6 +324,7 @@ fn what_others_made_of_the_last_fold_stays() {
         let first: Vec<_> = paths.map(|path| (gated.fs.read(&path).ok(), path)).collect();
         let id = s.prj.project.clone().new_id();
         fold(&mut s, "B", Some(id));
+        gated.fs.write(&page_file(&s, 0), &theirs).unwrap();
         assert_eq!(on_disk(&gated).pages[1].description, "B");
         for (old, path) in first {
             match old {
@@ -333,13 +341,13 @@ fn what_others_made_of_the_last_fold_stays() {
         for prj in [&on_disk(&gated), &s.prj.project] {
             let text = prj.pages[1].texts.iter().find(|t| t.id == id).map(|t| t.text.as_str());
             assert_eq!((prj.pages[1].description.as_str(), text), if put_back { ("A", None) } else { ("B", Some("Theirs")) });
-            assert_eq!((prj.pages[0].name.as_str(), prj.pages[0].description.as_str()), ("Theirs", "B"));
+            assert_eq!(prj.pages[0].name, "Theirs");
         }
         assert_eq!(s.replay_conflicts().len(), 0, "{put_back}");
     }
 }
 
-/// The fold keeps the file of a device both changed and writes that of another one, which is undone or changed while the files are read.
+/// The fold stops for the file of a device both changed; another one is undone or changed while the files are read.
 #[test]
 fn a_device_undone_while_the_file_of_another_is_read_stays_undone() {
     use openecraft_core::storage;
@@ -368,7 +376,7 @@ fn a_device_undone_while_the_file_of_another_is_read_stays_undone() {
         s.fold_beside();
         s.wait_folded();
         s.take_folded();
-        assert!(s.foreign.is_some() && on_disk(&gated).devices[&y].description == "B");
+        assert!(s.foreign.is_some() && on_disk(&gated).devices[&y].description == was);
         gated.set(|g| g.stuck = true);
         s.serve_clients(true);
         assert!(s.reading.is_some());
@@ -412,8 +420,9 @@ fn closing_waits_for_the_read_under_way() {
     for discard in [false, true] {
         let (gated, mut s) = gated();
         rarely(&mut s);
-        rename_theirs(&gated, &s, 0);
         rename_page(&mut s, 1, "Ours");
+        s.fold_now();
+        rename_theirs(&gated, &s, 0);
         assert!(s.save_beside());
         s.wait_folded();
         s.commit(true);
@@ -535,5 +544,103 @@ fn the_window_does_not_wait_for_the_lock_after_the_files_of_others_were_read() {
     drop(s);
     let files = load();
     assert_eq!((names(&files), files.pages[0].description.as_str()), (["Theirs", "Meanwhile"], "Ours"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Another program releases page `page` in the files.
+fn release_theirs(gated: &Gated, page: usize) {
+    let fs: Fs = gated.fs.clone();
+    let mut theirs = ProjectFolderStore::open_in(&fs, &manifest()).unwrap().peek().unwrap().project;
+    theirs.pages[page].locked = true;
+    let name = format!("pages/{}.json", theirs.pages[page].id);
+    fs.write(&manifest().with_file_name(&name), &openecraft_core::storage::split(&theirs).unwrap()[&name]).unwrap();
+}
+
+/// A Save beside the window over a page released meanwhile: the job judges the steps, also those made while it reads.
+#[test]
+fn a_step_on_a_page_released_meanwhile_is_left_out_by_the_job_too() {
+    let (gated, mut s) = gated();
+    rarely(&mut s);
+    let before = s.prj.pages[0].name.clone();
+    release_theirs(&gated, 0);
+    rename_page(&mut s, 0, "Ours");
+    rename_page(&mut s, 1, "Free");
+    assert!(s.save_beside());
+    s.wait_folded();
+    s.commit(true);
+    assert_eq!(names(&on_disk(&gated)), [before.as_str(), &openecraft_core::sample::demo_project().pages[1].name], "nothing is written before the steps are judged");
+    gated.set(|g| g.stuck = true);
+    s.serve_clients(true);
+    assert!(s.reading.is_some());
+    s.edit(Origin::Editor, "describe_page", |p| p.pages[0].description = "Meanwhile".into());
+    s.edit(Origin::Editor, "describe_page", |p| p.pages[1].description = "Free too".into());
+    s.commit(true);
+    gated.set(|g| g.stuck = false);
+    until_saved(&mut s);
+    assert_eq!((s.take_saved(), s.replay_conflicts().iter().filter(|c| c.step.is_some()).count()), (Some(true), 2));
+    for prj in [&on_disk(&gated), &s.prj.project] {
+        assert_eq!((names(prj), prj.pages[0].locked, prj.pages[1].description.as_str()), ([before.as_str(), "Free"], true, "Free too"));
+        assert_ne!(prj.pages[0].description, "Meanwhile");
+    }
+}
+
+/// A user who does not pause: the window makes the last changes again itself, and judges them.
+#[test]
+fn the_steps_of_a_user_who_does_not_pause_are_judged_by_the_window() {
+    let (gated, mut s) = gated();
+    rarely(&mut s);
+    let before = s.prj.pages[0].name.clone();
+    release_theirs(&gated, 0);
+    rename_page(&mut s, 1, "Free");
+    assert!(s.save_beside());
+    let start = Instant::now();
+    let mut n = 0;
+    while s.foreign.is_some() || !s.prj.pages[0].locked {
+        assert!(start.elapsed() < PATIENCE, "waited in vain");
+        if !s.prj.pages[0].locked {
+            rename_page(&mut s, 0, &format!("Ours {n}"));
+            n += 1;
+        }
+        s.wait_folded();
+        s.commit(true);
+        s.serve_clients(true);
+        if let Some(reading) = &s.reading {
+            reading.job.wait();
+        }
+    }
+    s.fold_now();
+    assert!(n > 0 && !s.replay_conflicts().is_empty());
+    assert_eq!((names(&s.prj), names(&on_disk(&gated))), ([before.as_str(), "Free"], [before.as_str(), "Free"]));
+}
+
+/// A split project read again after a save that kept files of others.
+#[test]
+fn a_split_project_read_after_its_save_leaves_a_released_page_as_it_is() {
+    let dir = std::env::temp_dir().join(format!("openecraft-session-kept-released-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let index = dir.join("p.oecp");
+    FolderStore::create(&index, &openecraft_core::sample::demo_project()).unwrap();
+    let (loaded, read) = FolderStore::read(&index).unwrap();
+    let mut s = Session::new(Project::default(), None);
+    s.replace(loaded.project, Some(index.display().to_string()), Some(read));
+    let before = s.prj.pages[0].name.clone();
+    let mut theirs = s.prj.project.clone();
+    theirs.pages[0].locked = true;
+    let name = format!("pages/{}.json", theirs.pages[0].id);
+    std::fs::write(dir.join(&name), &openecraft_core::storage::split(&theirs).unwrap()[&name]).unwrap();
+    // A step over the released page and another: the save writes neither.
+    let ops = [0, 1].map(|page| Op::Typed(openecraft_core::engine::TypedOp::set(&s.prj, s.prj.pages[page].id, PropRef::PageName, Value::Text("Both".into())).unwrap()));
+    s.edit_ops(Origin::Editor, "rename_pages", ops.to_vec()).unwrap();
+    assert!(FolderStore::save_to(&index, &s.prj, &mut s.tracked).is_err());
+    let now = FolderStore::read(&index).unwrap().0.project;
+    assert!(now.pages[0].name == before && now.pages[1].name != "Both", "no half of it");
+    // One beside it is saved, then the released page is read, and an edit of it made since waits.
+    s.undo();
+    rename_page(&mut s, 1, "Free");
+    let saved = FolderStore::save_to(&index, &s.prj, &mut s.tracked).unwrap();
+    s.saved_with_kept(saved.foreign);
+    rename_page(&mut s, 0, "Late");
+    s.take_in_kept().unwrap();
+    assert_eq!((names(&s.prj), s.prj.pages[0].locked, s.replay_conflicts().len()), ([before.as_str(), "Free"], true, 1));
     let _ = std::fs::remove_dir_all(&dir);
 }

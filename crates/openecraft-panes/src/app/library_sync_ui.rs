@@ -7,7 +7,7 @@
 //! of the folder. The choices ([`SyncDialog`]) are kept apart from the drawing. Desktop only:
 //! the browser has no folders yet. A row shows the fields the source changes in the item
 //! (roadmap 3.5 PR 2: the updates of a company's master library are offered with a diff). A
-//! master the project follows ([`follow`], roadmap 3.8) has its newer items taken before the dialog shows the rest.
+//! master the project follows ([`take_followed`], roadmap 3.8) has its newer items taken before the dialog shows the rest.
 //! A dialog is of one standard of the project (roadmap 3.6 PR 4), General or another, each with its own master.
 //! *Send back…* shows the other way in its place (`library_send_ui`).
 
@@ -44,16 +44,16 @@ pub struct SyncDialog {
     pub update_placements: bool,
     /// The row whose diff is shown, with its fields ([`library_sync::item_diff`]; none: not at hand).
     pub shown: Option<(String, Option<Vec<Field>>)>,
-    /// Its items are taken without asking ([`follow`]).
+    /// Its items are taken without asking ([`take_followed`]).
     unasked: bool,
 }
 
 impl SyncDialog {
     /// The plan of a sync of the items of `standard` of the session's project from `source` (a folder or a file in it).
     /// What the journal holds is folded into the folder first: the dates of the project's items
-    /// are those of its history.
+    /// are those of its history. The editor waits for the files before (`App::after_files`), as for all here that folds.
     pub fn read(fs: Fs, session: &mut Session, source: &Path, standard: &str) -> Result<SyncDialog, String> {
-        session.fold_now();
+        session.fold_settled();
         let folder = folder_of(session);
         let (source, ours, theirs) = library_sync::sides(&*fs, &session.prj, folder.as_deref(), source, standard)?;
         Ok(SyncDialog::planned(fs, folder, source, ours, theirs, session))
@@ -74,7 +74,7 @@ impl SyncDialog {
     /// The plan made again for the session's project as it is now, with the source as it was
     /// read: a master on a slow share is not read a second time.
     pub fn replan(self, session: &mut Session) -> Result<SyncDialog, String> {
-        session.fold_now();
+        session.fold_settled();
         let folder = folder_of(session);
         let ours = library_sync::our_side(&*self.fs, &session.prj, folder.as_deref(), self.theirs.standard())?;
         Ok(SyncDialog::planned(self.fs, folder, self.source, ours, self.theirs, session))
@@ -200,17 +200,16 @@ impl SyncDialog {
             }
             return Err(e);
         }
-        // Folded now, so that the sync's notes are written with its take.
-        session.fold_now();
+        // Folded now, so that the sync's notes are written with its take: beside the window.
+        session.fold_soon();
         Ok(n)
     }
 }
 
 /// The follow mode *apply* of a master library (roadmap 3.8): the rows of a sync of the session's
 /// project from `source` that are [`Row::followed`] taken without asking, as one undo step; gives
-/// the number taken and the plan of what is left, made again after the take from the source as
-/// it was read (the master is read once).
-pub fn follow(fs: Fs, session: &mut Session, source: &Path, standard: &str) -> Result<(usize, SyncDialog), String> {
+/// the number taken and the plan. After a take that is made again ([`SyncDialog::replan`]) once the files have it.
+pub fn take_followed(fs: Fs, session: &mut Session, source: &Path, standard: &str) -> Result<(usize, SyncDialog), String> {
     let mut d = SyncDialog::read(fs, session, source, standard)?;
     for r in &d.plan.rows {
         if let Some(c) = d.chosen.get_mut(&r.name()) {
@@ -222,9 +221,8 @@ pub fn follow(fs: Fs, session: &mut Session, source: &Path, standard: &str) -> R
     d.unasked = false;
     if n == 0 {
         d.reset();
-        return Ok((0, d));
     }
-    Ok((n, d.replan(session)?))
+    Ok((n, d))
 }
 
 /// A row is first chosen when the rule takes it by default or, changed on both sides, when the source's date is newer; one
