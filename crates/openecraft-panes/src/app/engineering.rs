@@ -219,7 +219,8 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     }
                     let box_data = &mut st.box_data;
                     let wanted = if boxes.len() > 1 { st.boxes_filter.trim().to_lowercase() } else { String::new() };
-                    egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
+                    // As high as an open form needs it: a menu would keep it at the height of the rows.
+                    egui::ScrollArea::vertical().max_height(320.0).min_scrolled_height(320.0).show(ui, |ui| {
                         for (pi, id, name, st) in &boxes {
                             let page = &session.prj.pages[*pi].name;
                             let (state, color) = match st {
