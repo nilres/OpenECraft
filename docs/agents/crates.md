@@ -21,6 +21,7 @@ What each crate holds. Extend the table when you add or layer a crate (`AGENTS.m
 | `openecraft-pdf` | `crates/openecraft-pdf` | PDF output (bookmarks, linked cross references, PDF/A, embedded fonts) and the comments read back from a PDF |
 | `openecraft-epr` | `crates/openecraft-epr` | Projects of Elektroplanung (.epr) read: the container, its records, symbols and floor plans |
 | `openecraft-epj` | `crates/openecraft-epj` | EPLAN project exports (.epj) read: the schematic pages with their devices, drawn with the symbols the export defines |
+| `openecraft-eplan-db` | `crates/openecraft-eplan-db` | The database of an EPLAN project (`.zw1`, `.edb`) read directly: C-ISAM tables, the description the database gives of itself, records and their fields; knows nothing of their meaning, writes nothing; no UI |
 | `openecraft-kicad` | `crates/openecraft-kicad` | Exchange with KiCad: netlists, boards as devices, symbol libraries |
 | `openecraft-freecad` | `crates/openecraft-freecad` | Exchange with FreeCAD: the panel layout as a macro, device positions read from a document |
 | `openecraft-aml` | `crates/openecraft-aml` | AutomationML exchange of the PLC hardware |

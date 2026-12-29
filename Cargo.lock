@@ -4540,6 +4540,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-eplan-db"
+version = "0.1.8"
+dependencies = [
+ "miniz_oxide 0.9.1",
+ "openecraft-i18n",
+ "sevenz-rust2",
+]
+
+[[package]]
 name = "openecraft-epr"
 version = "0.1.8"
 dependencies = [
