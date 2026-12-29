@@ -436,10 +436,11 @@ se añaden y se arrastran líneas, rectángulos y textos.
 operador (*contiene*, *es* con `*`, `?` y alternativas como `K*; Q?`, *menor que*, *mayor que*,
 *está vacío*) y valor, cada una también negada, de las que deben cumplirse todas o una. *Añadir
 paréntesis* pone más líneas en el lugar de una, con su propia elección de todas o una, de modo
-que se puede decir `A and (B or C)`. La casilla delante de una línea o de un paréntesis la
+que se puede decir `A and (B or C)`. *…* detrás del valor ofrece los valores que la propiedad tiene
+en el proyecto, con el número de objetos; *es* admite varios. La casilla delante de una línea o de un paréntesis la
 desactiva; permanece en el filtro sin efecto. Una
 vista integrada se guarda como copia filtrada en el proyecto. Un filtro que las líneas no pueden
-expresar se edita como expresión. Comando: `set_view_filter`.
+expresar se edita como expresión. Comandos: `set_view_filter`, `list_view_values`.
 
 ![La forma gráfica del diagrama de bornes con soportes finales, tapas finales y los destinos de cada borne](../../images/terminal-diagram.png)
 
@@ -548,7 +549,8 @@ comprobación *Sentidos de los puntos de interrupción*
 de un punto definido como entrante en la primera página de su nombre o como saliente en la
 última, y de uno cuya página siguiente (o anterior) del nombre no tiene ningún punto que entre
 (salga) allí; los puntos de la primera página cuentan como salientes y los de la última como
-entrantes, sea cual sea su flecha. Los puntos de interrupción sin contraparte y los símbolos no definidos los
+entrantes, sea cual sea su flecha, salvo si esa página tiene puntos de ambos sentidos: entonces un punto
+que sigue desde la última página aún no tiene contraparte. Los puntos de interrupción sin contraparte y los símbolos no definidos los
 notifica la comprobación *Dispositivos y puntos de conexión*.
 
 **Sintaxis de los identificadores de dispositivo** (`tag_syntax`). Unos ajustes fijan

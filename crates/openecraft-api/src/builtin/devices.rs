@@ -1223,6 +1223,7 @@ fn save_project_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         None => {
             prj.parts.push(part);
+            openecraft_core::model::unreadable::unknown::carry_to_copy(prj, &number);
             false
         }
     };

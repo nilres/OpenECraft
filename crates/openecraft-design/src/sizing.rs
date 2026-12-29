@@ -358,6 +358,37 @@ pub(crate) fn untold(prj: &Project, nl: &Netlist, s: &SymbolInst, turned: &FeedS
     })
 }
 
+/// The devices at a phase or a plus potential, over protective devices and contacts too, that a symbol of the project
+/// stands for whose kind nothing tells: no walk knows whether they protect, pass the current on or draw it. A function
+/// definition assigned settles it, a generic one too (the user says it is none of the kinds), and so does a stated
+/// consumption: that is a load.
+fn unknown_kinds(prj: &Project, nl: &Netlist) -> Vec<(IssueText, (usize, u64))> {
+    let own = |s: &SymbolInst| {
+        !s.tag.is_empty()
+            && !s.is_placement()
+            && prj.function_of(s).function_def.is_empty()
+            && kind_of(prj, s).is_none()
+            && prj.draws_own(s)
+            && prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. }))
+            && crate::ratings::consumption_at(prj, &s.tag, None).is_none()
+    };
+    let candidates: Vec<(usize, &SymbolInst)> =
+        prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).flat_map(|(pi, p)| p.symbols.iter().filter(|s| own(s)).map(move |s| (pi, s))).collect();
+    if candidates.is_empty() {
+        return Vec::new();
+    }
+    let live = crate::electrical::live(prj, nl);
+    let mut told = BTreeSet::new();
+    candidates
+        .into_iter()
+        .filter(|(_, s)| (0..s.pins.len()).any(|i| nl.pin_net.get(&(s.id, i)).is_some_and(|n| live.contains_key(n))) && told.insert(s.tag.as_str()))
+        .map(|(pi, s)| {
+            let text = tr_const!("{}: not verified, neither its symbol nor a function definition tells what kind of device it is: the calculations do not know whether it protects, switches or draws a current");
+            (IssueText::new(text, &[&s.tag]), (pi, s.id))
+        })
+        .collect()
+}
+
 /// The function definition of the symbol passes the current and has pairs of its own that
 /// do not fit it ([`crate::functions::fitting_pairs`]): they are not used.
 pub fn unfitting_pairs(prj: &Project, s: &SymbolInst) -> bool {
@@ -368,18 +399,18 @@ pub fn unfitting_pairs(prj: &Project, s: &SymbolInst) -> bool {
 /// the other end of the primary of a current transformer, a pair declared by the
 /// function definition ([`declared_partner`]).
 pub fn conductor_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
-    primary_partner(s, pin).or_else(|| declared_partner(prj, s, pin))
+    primary_partner(prj, s, pin).or_else(|| declared_partner(prj, s, pin))
 }
 
 /// [`partner_pin`] with the pairs declared by the function definition first.
 pub fn through_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
-    conductor_partner(prj, s, pin).or_else(|| partner_pin(s, pin))
+    conductor_partner(prj, s, pin).or_else(|| partner_pin(prj, s, pin))
 }
 
 /// Pin of the other side of a pass-through or protective device (1 ↔ 2, 3 ↔ 4 …),
 /// the other end of the primary of a current transformer.
-pub fn partner_pin(s: &SymbolInst, pin: usize) -> Option<usize> {
-    if let Some(j) = primary_partner(s, pin) {
+pub fn partner_pin(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
+    if let Some(j) = primary_partner(prj, s, pin) {
         return Some(j);
     }
     [designation_number, label_number].iter().find_map(|number| {
@@ -521,7 +552,7 @@ pub fn protected_nets(prj: &Project, nl: &Netlist, page: usize, sym: usize, turn
             if !passes_current(prj, other) {
                 continue;
             }
-            if let Some(&m) = partner_pin(other, p.pin).and_then(|j| nl.pin_net.get(&(other.id, j))) {
+            if let Some(&m) = partner_pin(prj, other, p.pin).and_then(|j| nl.pin_net.get(&(other.id, j))) {
                 todo.push(m);
             }
         }
@@ -1262,6 +1293,7 @@ pub fn problems(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection
         v.push(IssueText::new(tr_const!("{}: its socket outlets count once, with the largest, and at most with what the protective device in front leaves beside the other loads"), &[&d.cable]).issue(Severity::Info, None));
     }
     v.extend(assumed_feed(prj, nl, &cables, &turned).map(|text| text.issue(Severity::Info, None)));
+    v.extend(unknown_kinds(prj, nl).into_iter().map(|(text, target)| text.issue(Severity::Warning, Some(target))));
     v.extend(motors::problems(prj, nl, &overloads).into_iter().map(|(severity, text, target)| text.issue(severity, Some(target))));
     if prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).any(|s| is_protective(prj, s)) || cables.iter().any(|d| d.current.is_some()) {
         v.extend(assumed_conditions(prj).map(|text| text.issue(Severity::Info, None)));

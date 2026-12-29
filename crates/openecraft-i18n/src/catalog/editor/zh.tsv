@@ -381,7 +381,6 @@ Built-in style	内置样式
 Built-in title blocks are read only – use “Copy as new” to make your own.	内置标题栏为只读 – 使用“复制为新项”创建自己的标题栏。
 Bundle Ø	线束 Ø
 Bus	总线
-Bus system	总线系统
 Bus systems	总线系统
 Bus topology	总线拓扑
 Busbar systems in the duct and rail totals	在线槽和导轨汇总中包含母线系统
@@ -1005,7 +1004,6 @@ Empty: the title of the report	空：报表标题
 Enclosure system	机柜系统
 Enclosure {} added	已添加机柜 {}
 Enclosure {} added in room {}	已在房间 {1} 中添加机柜 {0}
-Enclosure {} kg, mounted parts {} kg	机柜 {} kg，安装的部件 {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	节点上的机柜 (+CAB1)、设备 (-M1) 和机器位置 (+M1)
 Enclosures and rooms	机柜和房间
 Enclosures, devices to place and placed devices	机柜、待放置和已放置的设备
@@ -1334,7 +1332,6 @@ Identifiers of the structure management	结构标识符管理的标识符
 Identifying letters	标识字母
 Illuminance outside	室外照度
 Image drawn when the part has no picture	部件没有图片时绘制的图像
-Images (PNG, JPEG)	图像（PNG、JPEG）
 Image…	图像…
 Import AutomationML…	导入 AutomationML…
 Import CSV / Excel…	导入 CSV / Excel…

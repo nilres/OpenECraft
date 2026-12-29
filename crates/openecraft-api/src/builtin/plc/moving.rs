@@ -12,7 +12,7 @@ pub(super) fn list(prj: &Project, a: &Args) -> Result<Value, String> {
     let card = a.str("card").map(str::trim).filter(|c| !c.is_empty());
     let places = moving::places(prj).into_iter().filter(|p| card.is_none_or(|c| p.card == c) && (!a.flag("free") || p.is_free()));
     Ok(places
-        .map(|p| json!({ "point": p.name(), "card": p.card, "designation": p.designation, "address": p.address, "channel": p.channel, "signal_type": p.signal, "symbolic": p.symbolic, "function_text": p.text, "symbol": p.symbol, "free": p.is_free() }))
+        .map(|p| json!({ "point": p.name(), "card": p.card, "designation": p.designation, "address": p.address, "channel": p.channel, "signal_type": p.signal, "fail_safe": p.is_fail_safe(), "symbolic": p.symbolic, "function_text": p.text, "symbol": p.symbol, "free": p.is_free() }))
         .collect())
 }
 

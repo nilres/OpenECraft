@@ -86,6 +86,28 @@ fn quoted(text: &str) -> String {
 }
 
 impl Criterion {
+    /// The alternatives of the operator *is*.
+    fn alternatives(&self) -> Vec<&str> {
+        self.value.split(';').map(str::trim).filter(|v| !v.is_empty()).collect()
+    }
+
+    /// Whether the line asks for `value`, one of the project ([`crate::values`]).
+    pub fn asks_for(&self, value: &str) -> bool {
+        if self.operator == Operator::Is { self.alternatives().contains(&pattern(value).as_str()) } else { self.value.trim() == value }
+    }
+
+    /// Asks for `value`, one of the project; *is* takes it as a further alternative, or gives it up.
+    pub fn take(&mut self, value: &str) {
+        self.value = if self.operator == Operator::Is {
+            let (new, had) = (pattern(value), self.asks_for(value));
+            let mut of = self.alternatives();
+            if had { of.retain(|v| *v != new) } else { of.push(&new) }
+            of.join("; ")
+        } else {
+            value.to_string()
+        };
+    }
+
     /// The line as an expression; `None` while it says nothing (no property, no value).
     fn expression(&self) -> Option<String> {
         let (p, v) = (self.property.trim(), self.value.trim());
@@ -95,7 +117,7 @@ impl Criterion {
         let bare = match self.operator {
             Operator::Contains => format!("contains(lower({p}), {})", quoted(&v.to_lowercase())),
             Operator::Is => {
-                let of: Vec<String> = v.split(';').map(str::trim).filter(|v| !v.is_empty()).map(|v| format!("ilike({p}, {})", quoted(v))).collect();
+                let of: Vec<String> = self.alternatives().into_iter().map(|v| format!("ilike({p}, {})", quoted(v))).collect();
                 match of.as_slice() {
                     [] => return None,
                     [one] => one.clone(),
@@ -142,6 +164,11 @@ impl Criterion {
             _ => None,
         }
     }
+}
+
+/// A value as a pattern of *is*: a semicolon separates patterns, `?` stands for it.
+fn pattern(value: &str) -> String {
+    value.trim().replace(';', "?")
 }
 
 /// A value to compare with: a number or a quantity as written (`2 kW`), else a text.

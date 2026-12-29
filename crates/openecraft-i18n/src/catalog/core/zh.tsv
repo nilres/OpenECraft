@@ -110,6 +110,7 @@ Align right	右对齐
 Align top	顶端对齐
 All aspects (with product)	所有方面（含产品）
 All devices of page {} are in the schematic already	页 {} 的所有设备都已在原理图中
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	即使链接的文件未收集到项目中：将其省略（默认：拒绝导出）
 Ammeter	电流表
 Ammeter, reactive current	电流表，无功电流
 Ampere	安
@@ -1022,6 +1023,7 @@ Last edited by	上次编辑者
 Last inspection	上次检验
 Latching	自锁
 Latitude is within ±90° and longitude within ±180°	纬度在 ±90° 以内，经度在 ±180° 以内
+Layout {}	布局 {}
 Lead time (days)	交货期（天）
 Leakage current	泄漏电流
 Leakage line	泄漏管路
@@ -1052,6 +1054,7 @@ Limit switch NO (NFPA)	限位开关 常开触点 (NFPA)
 Line reactor	进线电抗器
 Linear motor 3-phase	三相直线电机
 Lines of the type {} are drawn dashed.	类型为 {} 的线条绘制为虚线。
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	未收集到项目中的链接文件：{}。请先收集它们，或在不包含它们的情况下导出 (skip_missing)
 List of values	值列表
 Lists of devices outside the pages bound to the device of their tag	页面之外的设备列表已关联到其标识符对应的设备
 Literal braces	大括号（原义）
@@ -1438,6 +1441,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT 回路 {}：设备尚未�
 PCT loops	PCT 回路
 PDF document	PDF 文档
 PDF document (bookmarks, linked cross references)	PDF 文档（书签、链接的交叉引用）
+PDF document with its linked documents (ZIP)	PDF 文档及其链接的文档 (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM 文档和元数据 (JSON)
 PE	PE
@@ -2190,6 +2194,7 @@ Texts of further placements dropped, as their functions have others: {}	附加�
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The DXF file contains nothing that can be imported	DXF 文件中没有可导入的内容
+The DXF file is incomplete: its end is missing	DXF 文件不完整: 缺少结尾
 The ID {} ({}) is used more than once	ID {}（{}）被多次使用
 The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF 可以阅读、打印和复制，但不能更改或添加注释；这是阅读器遵守的规则，不是锁（不能与 pdfa 同时使用）
 The PDF has no pages that can be read	PDF 中没有可读取的页
@@ -2219,9 +2224,11 @@ The coordinates of the reference point {} are not valid	参考点 {} 的坐标�
 The corners of the plot boundary must be numbers	场地边界的角点必须是数字
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	场地的日光设定为某一时刻，但其参考点没有纬度和经度：无法确定太阳的位置
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	演示项目：PLC 输入和输出、带导轨、线槽和柜门设备的机柜布置、柜门线束和电机电缆。
+The drawing has more than {} points	图纸超过 {} 个点
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 页的图大于页的绘图区域：适合选项可将其缩小
 The embedded copy of the reference drawing is damaged	参考图纸的嵌入副本已损坏
 The embedded document {} is damaged	嵌入的文档 {} 已损坏
+The export lacks the linked file {}: it is not collected in the project	导出中缺少链接的文件 {}：它未收集到项目中
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	导出配置 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	观察者的眼睛至少距地面 300 mm，且位于天花板下方 {} mm 处
 The file is damaged or not a project of Elektroplanung	文件已损坏或不是 Elektroplanung 项目
@@ -2303,6 +2310,7 @@ The project cannot send its library items to its own folder	项目不能将其�
 The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
+The project has no linked files collected in it	项目中没有已收集的链接文件
 The project has no panel layout	项目没有安装板布局
 The project has no report blocks	项目中没有报表块
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	该项目的文件格式为 {}，由较新版本的 OpenECraft 写入；此版本（{}）最多可打开文件格式 {}。请更新 OpenECraft 以打开它。
@@ -2563,6 +2571,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	�
 Where {} wires that end on a reference continue: no reference of the other sheet points back	{} 根在引用处结束的导线在哪里继续：另一页没有指回的引用
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	另一页上哪个引用接续导线：{} 对引用已按顺序连接
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最新修订的批准者（审阅）；{rev.2.approved_by}：再前一次
+Whole drawing	整个图纸
 Winding connection	绕组接法
 Wire assigned to unknown cable {}	导线分配给了未知电缆 {}
 Wire colour GNYE is reserved for protective conductors ({})	导线颜色 GNYE 专用于保护导体（{}）

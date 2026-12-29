@@ -771,10 +771,10 @@ fn a_refused_follow_up_of_a_placing_changes_nothing() {
 #[test]
 fn a_part_that_cannot_be_assigned_is_told_and_the_symbol_stays_placed() {
     let (mut app, _, relay) = placing_app();
-    // A part of no finite price (an import before numbers were checked): the parts differ from themselves, so no op fits and
-    // the history takes no step while it is there; the follow-up is refused and told, the symbol stays placed.
+    // The part of the database has no finite price (an import before numbers were checked): the project takes no such number,
+    // the follow-up is refused and told, the symbol stays placed.
+    app.parts_db = PartsDb::new(vec![openecraft_core::parts::Part { number: "REL.1".into(), price: f32::NAN, ..Default::default() }]);
     let mut prj = (*app.session.prj).clone();
-    prj.parts.push(openecraft_core::parts::Part { number: "ODD.1".into(), price: f32::NAN, ..Default::default() });
     let symbols = prj.pages[0].symbols.clone();
     // Placed before the session is made: no step could record it.
     prj.pages[0].symbols.push(relay.clone());
@@ -974,7 +974,7 @@ fn a_project_chosen_while_the_last_folder_is_read_at_the_start_stays() {
     app.reopen_folder(&ctx, manifest.clone(), false);
     let mut linked = Project::new_with_id();
     linked.info.name = "Linked".into();
-    let mut app = app.open_shared(&ctx, Some(&openecraft_core::share::code(&linked)));
+    let mut app = app.open_shared(&ctx, Some(&openecraft_core::share::code(&linked).unwrap()));
     app.finish_reading(&ctx);
     assert_eq!(app.session.prj.info.name, "Linked");
     assert_eq!(app.session.file_name, None);

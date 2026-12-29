@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Erstat symboler samlet
 Bundle Ø	Bundt-Ø
 Bus	Bus
-Bus system	Bussystem
 Bus systems	Bussystemer
 Bus topology	Bustopologi
 Busbar systems in the duct and rail totals	Samleskinnesystemer i summerne for kanaler og skinner
@@ -1037,7 +1036,6 @@ Empty: the title of the report	Tom: rapportens titel
 Enclosure system	Kapslingssystem
 Enclosure {} added	Kapsling {} tilføjet
 Enclosure {} added in room {}	Kapsling {} tilføjet i rum {}
-Enclosure {} kg, mounted parts {} kg	Kapsling {} kg, monterede dele {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kapslinger (+CAB1), enheder (-M1) og maskinplaceringer (+M1) ved knuderne
 Enclosures and rooms	Kabinetter og rum
 Enclosures, devices to place and placed devices	Skabe, enheder der skal placeres og placerede enheder
@@ -1375,7 +1373,6 @@ Identifiers of the structure management	Betegnelser i strukturstyringen
 Identifying letters	Kendebogstaver
 Illuminance outside	Belysningsstyrke udenfor
 Image drawn when the part has no picture	Billede, der tegnes, når artiklen ikke har et billede
-Images (PNG, JPEG)	Billeder (PNG, JPEG)
 Image…	Billede…
 Import AutomationML…	Importér AutomationML…
 Import CSV / Excel…	Importér CSV / Excel…
@@ -3831,7 +3828,6 @@ taken over	overtaget
 the device before it	enheden før
 the project data (page list, devices, settings)	projektdataene (sideliste, enheder, indstillinger)
 then	så
-unknown	ukendt
 unsaved	ikke gemt
 used {} times	brugt {} gange
 value set…	værdisæt…

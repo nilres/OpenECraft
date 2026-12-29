@@ -2,7 +2,7 @@
 //! port of the device is that port, and a line between two of them is a bus connection of the PLC hardware.
 use crate::issue::{Issue, Severity};
 use crate::plc_hw::BusKind;
-use crate::model::plc_hw::{BusConnection, PortRef};
+use crate::model::plc_hw::{names_port, BusConnection, PortRef};
 use crate::model::*;
 use crate::netlist::{Connection, PinRef};
 use crate::symbols::Func;
@@ -17,11 +17,6 @@ pub struct DrawnLink {
     pub cable_tag: String,
     /// Page and symbol of the first port.
     pub at: (usize, u64),
-}
-
-/// Whether the connection point `designation` belongs to port `name`: it is the port, or one of its pins (`X1:3`).
-fn names_port(designation: &str, name: &str) -> bool {
-    !name.is_empty() && designation.strip_prefix(name).is_some_and(|rest| rest.is_empty() || rest.starts_with(':'))
 }
 
 /// The bus port a connection point stands for.

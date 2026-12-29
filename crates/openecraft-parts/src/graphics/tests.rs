@@ -266,3 +266,33 @@ fn svg_comments_selectors_and_measures_of_other_programs_do_not_break_the_readin
     assert_eq!(ends, [2.0, 3.0].map(|x| SvgShape::Prim(Prim2d::Line { a: [0.0, 0.0], b: [x, 0.0] })));
     assert_eq!(svg.elements[0].stroke.as_deref(), Some("red"));
 }
+
+#[test]
+fn a_front_view_is_turned_clockwise_and_scaled() {
+    let prims = vec![
+        Prim2d::Rect { min: [10.0, 20.0], max: [30.0, 60.0], fill: false },
+        Prim2d::Line { a: [10.0, 20.0], b: [30.0, 20.0] },
+        Prim2d::Circle { c: [15.0, 25.0], r: 2.0, fill: true },
+        Prim2d::Text { pos: [12.0, 50.0], text: "A1".into(), size: 5.0 },
+    ];
+    let mut m = Model2d::around(prims).unwrap();
+    assert_eq!((m.width, m.height), (20.0, 40.0));
+    let before = m.clone();
+    m.rotate90();
+    assert_eq!((m.width, m.height), (40.0, 20.0));
+    assert_eq!(m.prims[0], Prim2d::Rect { min: [0.0, 0.0], max: [40.0, 20.0], fill: false });
+    // The upper edge is the right one, the text stays about its middle.
+    assert_eq!(m.prims[1], Prim2d::Line { a: [40.0, 0.0], b: [40.0, 20.0] });
+    assert_eq!(m.prims[2], Prim2d::Circle { c: [35.0, 5.0], r: 2.0, fill: true });
+    let half = text_width("A1", 5.0) / 2.0;
+    assert_eq!(m.prims[3], Prim2d::Text { pos: [10.0 - half, 2.0 + half], text: "A1".into(), size: 5.0 });
+    (0..3).for_each(|_| m.rotate90());
+    assert_eq!(m, before);
+    m.scale(0.5);
+    assert_eq!((m.width, m.height, &m.prims[2]), (10.0, 20.0, &Prim2d::Circle { c: [2.5, 2.5], r: 1.0, fill: true }));
+
+    // Nothing with an extent, and measures JSON cannot hold.
+    assert!(Model2d::around(vec![Prim2d::Line { a: [0.0, 0.0], b: [5.0, 0.0] }]).is_none());
+    let line = Prim2d::Line { a: [0.0, 0.0], b: [5.0, 5.0] };
+    assert_eq!(Model2d::around(vec![line.clone(), Prim2d::Circle { c: [f32::INFINITY, 0.0], r: 1.0, fill: false }]).unwrap().prims, [line]);
+}

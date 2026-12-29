@@ -121,6 +121,8 @@ pub trait Draw {
     }
     /// Marks the area `min`..`max` as a hyperlink (PDF and SVG export).
     fn link_url(&mut self, _min: P, _max: P, _url: &str) {}
+    /// Marks the area as a link to the collected file `name` of the project (PDF export with its documents beside it).
+    fn link_document(&mut self, _min: P, _max: P, _name: &str) {}
     /// Draws a bitmap; back ends that cannot show it draw a frame with its name.
     fn image(&mut self, img: &ImageItem) {
         image_placeholder(self, img);

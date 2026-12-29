@@ -27,14 +27,15 @@ fn a_filtered_copy_of_a_built_in_view_is_one_step_and_the_pane_can_show_it() {
 
 #[test]
 fn an_expression_the_lines_cannot_say_is_edited_as_text() {
-    let prj = openecraft_core::sample::demo_project();
+    let plugins = Plugins::new(Vec::<String>::new());
+    let session = Session::new(openecraft_core::sample::demo_project(), None);
     let def = ViewDef { name: "x".into(), root: ReportRoot::Device, filter: "count(device.parts) > 1".into(), ..Default::default() };
-    let mut st = ViewFilter::new(&prj, &def);
+    let mut st = ViewFilter::new(&session.prj, &def);
     assert_eq!(st.text.as_deref(), Some("count(device.parts) > 1"));
     let ctx = egui::Context::default();
-    assert!(!click(&ctx, "As an expression", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &prj)));
+    assert!(!click(&ctx, "As an expression", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &session, &plugins)));
     assert!(st.text.is_some() && st.error.is_some());
-    assert!(click(&ctx, "Save", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &prj)));
+    assert!(click(&ctx, "Save", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &session, &plugins)));
 }
 
 #[test]
@@ -46,7 +47,7 @@ fn a_bracket_and_a_line_switched_off_are_kept_with_the_view() {
     let is = |v: &str| Line::One(Criterion { property: "device.tag".into(), operator: Operator::Is, value: v.into(), ..Default::default() });
     st.lines.lines[0] = is("-K*");
     let ctx = egui::Context::default();
-    click(&ctx, "Add bracket", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &session.prj));
+    click(&ctx, "Add bracket", egui::Modifiers::NONE, &mut |ui| st.ui(ui, &session, &plugins));
     let Line::Bracket(b) = &mut st.lines.lines[1] else { panic!("no bracket") };
     assert!(b.any && b.lines.len() == 1, "joined the other way, with a line to fill in");
     b.lines = vec![is("*1"), Line::One(Criterion { property: "device.location".into(), operator: Operator::Empty, ..Default::default() })];
@@ -55,4 +56,23 @@ fn a_bracket_and_a_line_switched_off_are_kept_with_the_view() {
     let name = st.save(&mut session, &plugins).unwrap();
     let def = session.prj.forms.view_defs.iter().find(|d| d.name == name).unwrap();
     assert_eq!(ViewFilter::new(&session.prj, def).lines, st.lines);
+}
+
+#[test]
+fn the_values_of_a_property_are_offered_and_taken_into_the_line() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    session.refresh(&plugins, false);
+    let def = ViewDef { name: "x".into(), root: ReportRoot::Device, filter: "ilike(device.tag, \"-Q1\")".into(), ..Default::default() };
+    let mut line = Criterion { property: "device.tag".into(), operator: Operator::Is, ..Default::default() };
+    let ctx = egui::Context::default();
+    let mut values = None;
+    for label in ["-K1 (1)", "-Q1 (1)"] {
+        click(&ctx, label, egui::Modifiers::NONE, &mut |ui| values_ui(ui, &mut Of { session: &session, plugins: &plugins, def: &def, values: &mut values }, &mut line));
+    }
+    assert_eq!(line.value, "-K1; -Q1", "the filter of the view leaves no value out");
+    // A value that is no property is an error, and the next property is read anew.
+    let mut of = Of { session: &session, plugins: &plugins, def: &def, values: &mut values };
+    assert!(of.values("device.no_such_property").is_err());
+    assert!(of.values("device.tag").as_ref().is_ok_and(|v| v.len() > 2));
 }
