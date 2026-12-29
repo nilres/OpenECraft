@@ -334,6 +334,11 @@ fn reading_the_folder_of_an_open_project_waits_for_its_fold() {
     assert_eq!(app.projects_ui.db.entries.iter().map(|e| e.name.as_str()).collect::<Vec<_>>(), ["Scanned"]);
     rename(&mut app.session, "Compared");
     app.file_loaded(&ctx, io::Loaded { name: path.clone(), purpose: Purpose::Compare, bytes: Vec::new(), folder: None, handle: None });
+    assert!(app.is_leaving(), "it waits beside the window");
+    while app.is_leaving() {
+        app.go_on_leaving(&ctx);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
     assert!(!app.session.is_folding());
     // Its window is not the one in front.
     app.open_project_window(Project::new_default(), None);

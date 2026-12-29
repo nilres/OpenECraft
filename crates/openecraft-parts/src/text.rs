@@ -2,31 +2,28 @@
 
 /// Comparison that orders "-K2" before "-K10".
 pub fn natural_cmp(a: &str, b: &str) -> std::cmp::Ordering {
-    fn chunks(s: &str) -> Vec<(bool, String)> {
-        let mut out: Vec<(bool, String)> = Vec::new();
-        for c in s.chars() {
-            let d = c.is_ascii_digit();
-            match out.last_mut() {
-                Some((ld, buf)) if *ld == d => buf.push(c),
-                _ => out.push((d, c.to_string())),
-            }
-        }
-        out
+    /// The digits or the other characters `s` starts with, whether they are digits, and what follows them. A digit
+    /// is one byte, so both ends are between characters.
+    fn chunk(s: &str) -> Option<(bool, &str, &str)> {
+        let digits = s.as_bytes().first()?.is_ascii_digit();
+        let end = s.bytes().position(|b| b.is_ascii_digit() != digits).unwrap_or(s.len());
+        Some((digits, &s[..end], &s[end..]))
     }
-    let (ca, cb) = (chunks(a), chunks(b));
-    for (x, y) in ca.iter().zip(cb.iter()) {
-        let ord = if x.0 && y.0 {
-            let nx: u64 = x.1.parse().unwrap_or(0);
-            let ny: u64 = y.1.parse().unwrap_or(0);
-            nx.cmp(&ny).then_with(|| x.1.cmp(&y.1))
-        } else {
-            x.1.cmp(&y.1)
+    // Sorting calls this for every pair it compares, so it copies nothing.
+    let (mut a, mut b) = (a, b);
+    loop {
+        let (x, y) = match (chunk(a), chunk(b)) {
+            (Some(x), Some(y)) => (x, y),
+            (x, y) => return x.is_some().cmp(&y.is_some()),
         };
+        let number = |s: &str| s.parse::<u64>().unwrap_or(0);
+        let by_value = if x.0 && y.0 { number(x.1).cmp(&number(y.1)) } else { std::cmp::Ordering::Equal };
+        let ord = by_value.then_with(|| x.1.cmp(y.1));
         if ord != std::cmp::Ordering::Equal {
             return ord;
         }
+        (a, b) = (x.2, y.2);
     }
-    ca.len().cmp(&cb.len())
 }
 
 /// A text split once for [`natural_cmp`]: sorting many texts by these keys gives the
