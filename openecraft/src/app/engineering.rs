@@ -237,6 +237,11 @@ impl App {
                 let ids: Vec<u64> = self.editor.selection.iter().copied().collect();
                 self.named_step(ctx, "set_macro_box_items", serde_json::json!({ "macro_box": id, if release { "release" } else { "add" }: ids }));
             }
+            Some(MacroAction::BoxData { id, data, description }) => {
+                let args = serde_json::json!({ "macro_box": id, "version": data.version, "source_project": data.source_project, "reference": data.reference, "description": description });
+                self.named_step(ctx, "set_macro_box_data", args);
+                self.eng.box_data = None;
+            }
             Some(MacroAction::RemoveBox(at)) => self.engineering_step(ctx, Step::RemoveBox(at)),
             Some(MacroAction::Export) => {
                 let json = serde_json::to_string_pretty(&self.macro_lib).unwrap_or_default();

@@ -4,7 +4,7 @@ use openecraft_core::macro_boxes::*;
 use openecraft_core::geom::p;
 
 use openecraft_core::macro_class::MacroClassExt;
-use openecraft_core::macros::{Macro, MacroExt, MacroLibrary};
+use openecraft_core::macros::{Macro, MacroData, MacroExt, MacroLibrary};
 
 use openecraft_core::model::Project;
 
@@ -390,4 +390,43 @@ fn the_box_of_a_generated_page_is_left_to_the_generator() {
     assert!(save_to_library(&mut prj, pi, id, &mut lib).is_err() && !remove(&mut prj, pi, id));
     assert_eq!(remove_empty(&mut prj), 0);
     assert!(prj == before && lib == library);
+}
+
+#[test]
+fn a_box_holds_the_version_and_the_source_of_its_macro() {
+    let (mut prj, mut lib) = setup();
+    let pi = prj.pages.len() - 1;
+    let data = |version: &str| MacroData { version: version.into(), source_project: "Standards".into(), reference: "D-17".into() };
+    let mut m = lib.get("Unit").unwrap().clone();
+    (m.data, m.description) = (data("1.0"), "Contactor".into());
+    lib.upsert(m.clone());
+    let ids = place(&mut prj, pi, &m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
+    let b = prj.pages[pi].macro_boxes[0].clone();
+    assert_eq!((&b.data, b.description.as_str()), (&data("1.0"), "Contactor"));
+    assert_eq!(state(&prj, &lib, &b), State::Current);
+    // Another version of the same content: the update writes it and leaves the items, also one changed by hand.
+    let symbol = prj.pages[pi].symbols.iter().position(|s| ids.contains(&s.id)).unwrap();
+    prj.pages[pi].symbols[symbol].function_text = "By hand".into();
+    (m.data, m.description) = (data("1.1"), "Contactor, new".into());
+    lib.upsert(m.clone());
+    assert_eq!(state(&prj, &lib, &b), State::Outdated);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    let b = prj.pages[pi].macro_boxes[0].clone();
+    assert_eq!((&b.data, b.description.as_str()), (&data("1.1"), "Contactor, new"));
+    assert_eq!(b.items.iter().copied().collect::<BTreeSet<_>>(), ids);
+    assert_eq!(prj.pages[pi].symbols[symbol].function_text, "By hand");
+    assert_eq!(state(&prj, &lib, &b), State::Current);
+    // New content comes with its version.
+    m.clip.symbols[0].function_text = "New".into();
+    m.data = data("2.0");
+    lib.upsert(m);
+    assert_eq!(update(&mut prj, &lib).updated, 1);
+    assert_eq!(prj.pages[pi].macro_boxes[0].data, data("2.0"));
+    // Saved back, the macro takes what the box states and keeps the rest.
+    let id = prj.pages[pi].macro_boxes[0].id;
+    set_data(&mut prj, pi, id, MacroData { version: "2.1".into(), ..Default::default() }, "Contactor".into()).unwrap();
+    save_to_library(&mut prj, pi, id, &mut lib).unwrap();
+    assert_eq!(lib.get("Unit").unwrap().data, data("2.1"));
+    assert_eq!(prj.pages[pi].macro_boxes[0].data, data("2.1"));
+    assert_eq!(state(&prj, &lib, &prj.pages[pi].macro_boxes[0]), State::Current);
 }
