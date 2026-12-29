@@ -234,6 +234,7 @@ to the front	앞쪽
 up	위
 up to {} mm²	최대 {} mm²
 {} (changed {})	{}({} 변경됨)
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{}에서 창을 그릴 수 없습니다: {}\n\n이 프로그램에는 OpenGL 2.0 이상이 필요합니다. 그래픽 카드 드라이버를 설치하거나 업데이트하십시오. 가상 머신에서는 3D 가속을 켜거나 Mesa와 같은 소프트웨어 OpenGL을 사용하십시오.
 {} catalogs	카탈로그 {}개
 {} changes of part {}	부품 {1}의 변경 {0}개
 {} connection points	연결 지점 {}개

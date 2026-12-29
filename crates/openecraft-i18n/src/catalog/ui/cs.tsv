@@ -245,6 +245,7 @@ to the front	dopředu
 up	nahoru
 up to {} mm²	do {} mm²
 {} (changed {})	{} (změněno {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} nemůže vykreslit své okno: {}\n\nProgram potřebuje OpenGL 2.0 nebo novější. Nainstalujte nebo aktualizujte ovladač grafické karty. Ve virtuálním počítači zapněte 3D akceleraci nebo použijte softwarové OpenGL, například Mesa.
 {} catalogs	Katalogy: {}
 {} changes of part {}	Změny artiklu {1}: {0}
 {} connection points	Přípojné body: {}

@@ -245,6 +245,7 @@ to the front	fremad
 up	op
 up to {} mm²	op til {} mm²
 {} (changed {})	{} (ændret {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} kan ikke tegne sit vindue: {}\n\nProgrammet kræver OpenGL 2.0 eller nyere. Installer eller opdater grafikkortets driver. Slå 3D-acceleration til i en virtuel maskine, eller brug et softwarebaseret OpenGL som Mesa.
 {} catalogs	{} kataloger
 {} changes of part {}	{} ændringer af artikel {}
 {} connection points	{} tilslutningspunkter

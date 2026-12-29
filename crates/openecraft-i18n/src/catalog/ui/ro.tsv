@@ -245,6 +245,7 @@ to the front	spre față
 up	în sus
 up to {} mm²	până la {} mm²
 {} (changed {})	{} (modificat {})
+{} cannot draw its window: {}\n\nThe program needs OpenGL 2.0 or newer. Install or update the driver of the graphics card. In a virtual machine, switch on 3D acceleration or use a software OpenGL such as Mesa.	{} nu își poate desena fereastra: {}\n\nProgramul necesită OpenGL 2.0 sau mai nou. Instalați sau actualizați driverul plăcii grafice. Într-o mașină virtuală, activați accelerarea 3D sau folosiți un OpenGL software, precum Mesa.
 {} catalogs	{} cataloage
 {} changes of part {}	{} modificări ale articolului {}
 {} connection points	{} puncte de conexiune
