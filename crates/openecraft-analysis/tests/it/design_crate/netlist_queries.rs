@@ -1224,12 +1224,19 @@ fn a_symbol_moved_with_its_wires_computes_no_connections_of_other_pages() {
     let (mut moves, mut of_potentials) = (0, 0);
     // The pages of the last copy of the demo.
     let schematics: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].kind == PageKind::Schematic).collect();
+    let mut kept_points = 0;
     for &at in schematics.iter().rev().take(3) {
         let on_page = owners_where(&prj, |n| n.wires.iter().any(|w| w.0 == at) || n.pins.iter().any(|p| p.page == at));
         let special: HashSet<u64> = prj.pages.iter().flat_map(|p| &p.wires).filter(|w| !w.cable.is_empty() || w.sets_values()).map(|w| w.id).collect();
         let read = owners_where(&prj, |n| n.wires.iter().any(|w| w.0 == at) && n.wires.iter().any(|w| special.contains(&w.1)));
         for si in 0..prj.pages[at].symbols.len() {
-            let after = moved_with_wires(&prj, at, si, if si % 2 == 0 { p(0.0, 2.0) } else { p(2.0, 0.0) });
+            let mut after = moved_with_wires(&prj, at, si, if si % 2 == 0 { p(0.0, 2.0) } else { p(2.0, 0.0) });
+            // As every step of the editor ends: a definition point beside its wire, which runs at an angle now, goes back
+            // onto it. Left there it would no longer count for its connection.
+            let beside = after.pages[at].conn_defs.clone();
+            openecraft_core::conndef::follow(&mut after, &prj, Some(&[prj.pages[at].id]));
+            let on = |pg: &Page| pg.conn_defs.iter().map(|c| pg.wires.iter().any(|w| w.id == c.line && c.lies_on(w))).collect::<Vec<bool>>();
+            assert_eq!(on(&after.pages[at]), on(&prj.pages[at]), "symbol {si} on page {at}: the points on their wires");
             // Moved onto another wire, or past another connection point of a net: other connections.
             if after.pages[at].wires == prj.pages[at].wires || legacy(&after) != before {
                 continue;
@@ -1243,12 +1250,13 @@ fn a_symbol_moved_with_its_wires_computes_no_connections_of_other_pages() {
             assert!(again <= read.len(), "symbol {si} on page {at}: {again} pages, wires with values are on {read:?}");
             assert_eq!(q.entries(), entries, "symbol {si} on page {at}");
             moves += 1;
+            kept_points += usize::from(beside.iter().zip(&after.pages[at].conn_defs).any(|(a, b)| a.pos != b.pos));
             let id = prj.pages[at].symbols[si].id;
             let far = before.1.nets.iter().any(|n| !n.fluid && owner(n) != at && n.pins.iter().any(|p| prj.pages[p.page].symbols[p.sym].id == id));
             of_potentials += usize::from(far && read.len() < on_page.len());
         }
     }
-    assert!(moves > 5 && of_potentials > 0, "{moves} moves, {of_potentials} of them on a net of another page");
+    assert!(moves > 5 && of_potentials > 0 && kept_points > 0, "{moves} moves, {of_potentials} of them on a net of another page, {kept_points} with a point that follows its wire");
 }
 
 /// Symbols moved with their wires at random, between edits of all that makes the connections read more of the drawing than
