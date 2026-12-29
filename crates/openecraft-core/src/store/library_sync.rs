@@ -613,6 +613,12 @@ fn project_file(fs: &dyn FileSystem, path: &Path) -> Option<Result<Project, Stri
 /// history) from `source` (a folder or a file in it): the source's folder, the project's side
 /// with its items as the project holds them now, and the source's side.
 pub fn sides(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: &Path, standard: &str) -> Result<(std::path::PathBuf, Side, Side), String> {
+    let (source_dir, theirs) = source_side(fs, source, standard)?;
+    Ok((source_dir, our_side(fs, prj, folder, standard)?, theirs))
+}
+
+/// The source's folder and side of [`sides`]: all that is read of the source, which may be on a slow share.
+pub fn source_side(fs: &dyn FileSystem, source: &Path, standard: &str) -> Result<(std::path::PathBuf, Side), String> {
     let (source_dir, theirs) = match project_file(fs, source) {
         Some(file) => (source.to_path_buf(), our_side(fs, &file?, None, standard)?),
         None => {
@@ -625,7 +631,7 @@ pub fn sides(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: 
     if !is_general(standard) && theirs.items.is_empty() && !theirs.history.items.values().flatten().any(|r| r.standard == standard) {
         return Err(tr_fmt!("{} holds no library items of the standard {} (no folder library/{})", source_dir.display(), standard, standard));
     }
-    Ok((source_dir, our_side(fs, prj, folder, standard)?, theirs))
+    Ok((source_dir, theirs))
 }
 
 /// The project's side of a sync: the items as the project `prj` holds them now, not as its folder

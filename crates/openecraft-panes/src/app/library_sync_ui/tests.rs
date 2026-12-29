@@ -7,7 +7,7 @@ use openecraft_core::store::{history, ProjectFolder};
 
 /// [`take_followed`] with the plan of what is left, made from the source as it was read: the master is read once.
 fn follow(fs: Fs, session: &mut Session, source: &Path, standard: &str) -> Result<(usize, SyncDialog), String> {
-    let (n, d) = take_followed(fs, session, source, standard)?;
+    let (n, d) = take_followed(Source::read(fs, source, standard)?, session)?;
     Ok((n, if n == 0 { d } else { d.replan(session)? }))
 }
 
