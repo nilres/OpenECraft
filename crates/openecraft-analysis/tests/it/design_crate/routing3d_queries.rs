@@ -334,6 +334,75 @@ fn the_routing_is_kept_when_a_device_it_does_not_read_gets_another_tag() {
     }
 }
 
+/// The terminals of a strip across busbars are solids the routes keep clear of, also those nothing is connected to: another
+/// one on the bars, or one less, is another routing although all that is to be routed is the same.
+#[test]
+fn a_terminal_that_comes_to_a_strip_on_busbars_or_leaves_it_has_the_routes_searched() {
+    use openecraft_core::routing3d::{analyse_cached, jobs, kept, Cache};
+    use std::sync::Arc;
+    fn add(prj: &mut Project, page: usize, tag: &str, label: &str) {
+        let id = prj.new_id();
+        let at = openecraft_core::geom::p(900.0 + 40.0 * prj.pages[page].symbols.len() as f32, 900.0);
+        let mut s = openecraft_core::model::SymbolInst { id, sym: "term".into(), label: label.into(), pos: at, ..Default::default() };
+        s.set_tag(tag);
+        prj.pages[page].symbols.push(s);
+        prj.sync_device_ids();
+    }
+    fn retag(prj: &mut Project, page: usize, from: &str, label: &str, to: &str) {
+        prj.pages[page].symbols.iter_mut().find(|s| s.tag == from && s.label == label).unwrap().set_tag(to);
+        prj.sync_device_ids();
+    }
+    let of = |prj: &Project| {
+        let (wiring, conns, open) = inputs(prj);
+        (wiring, Arc::new(conns), Arc::new(open))
+    };
+    // A strip of its own beside =NA+HV1-X31, across the same three bars, that nothing is connected to.
+    let mut start = openecraft_core::sample::example("industrial_main_distribution").unwrap();
+    let (ei, x31) = panel::locate(&start, "=NA+HV1-X31").map(|(ei, it)| (ei, it.clone())).unwrap();
+    let page = start.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "=NA+HV1-X31")).unwrap();
+    let mut strip = panel::PanelItem { id: start.new_id(), x: x31.x - 110.0, ..x31 };
+    strip.set_tag("-X97");
+    let item = strip.id;
+    start.layout.enclosures[ei].items.push(strip);
+    add(&mut start, page, "-X97", "1");
+    add(&mut start, page, "-X98", "2");
+    let on_bars = |prj: &Project| {
+        let it = prj.layout.enclosures[ei].items.iter().find(|i| i.id == item).unwrap();
+        panel::busbars::terminals_on_bars(prj, it).map_or(0, |t| t.len())
+    };
+    let mut two = start.clone();
+    add(&mut two, page, "-X98", "3");
+    let mut full = start.clone();
+    retag(&mut full, page, "-X98", "2", "-X97");
+
+    type Edit<'a> = (&'a str, &'a Project, [usize; 2], &'a dyn Fn(&mut Project));
+    let edits: [Edit; 5] = [
+        ("the only terminal of another strip comes to it", &start, [1, 2], &|prj| retag(prj, page, "-X98", "2", "-X97")),
+        ("one leaves it for a new strip", &full, [2, 1], &|prj| retag(prj, page, "-X97", "2", "-X98")),
+        ("a new one is placed", &start, [1, 2], &|prj| add(prj, page, "-X97", "3")),
+        // No name comes or goes, so nothing but the terminals tells it.
+        ("one of two comes to it", &two, [1, 2], &|prj| retag(prj, page, "-X98", "2", "-X97")),
+        ("a strip that is not placed gets another tag", &start, [1, 1], &|prj| retag(prj, page, "-X98", "2", "-X99")),
+    ];
+    for (name, before, terminals, edit) in edits {
+        let (wiring, conns, open) = of(before);
+        let to_route = jobs(before, &wiring, &conns, &open);
+        let mut cache = Cache::default();
+        analyse_cached(before, &mut wiring.clone(), &conns, &open, &mut cache, &|_, _| {});
+        let mut prj = before.clone();
+        edit(&mut prj);
+        assert_eq!([on_bars(before), on_bars(&prj)], terminals, "{name}: terminals on the bars");
+        let (now, conns, open) = of(&prj);
+        assert!(now == wiring && jobs(&prj, &now, &conns, &open) == to_route, "{name}: the same is to be routed");
+        let given = kept(&prj, &mut now.clone(), &conns, &open, &mut cache);
+        assert_eq!(given.is_some(), terminals[0] == terminals[1], "{name}");
+        let (mut held, mut anew) = (now.clone(), now);
+        let routing = analyse_cached(&prj, &mut held, &conns, &open, &mut cache, &|_, _| {});
+        assert!(routing == analyse_cached(&prj, &mut anew, &conns, &open, &mut Cache::default(), &|_, _| {}), "{name}: as routed anew");
+        assert!(held == anew, "{name}: the wires as routed anew");
+    }
+}
+
 #[test]
 fn the_routing_is_the_same_on_every_build() {
     let prj = split(&openecraft_core::sample::example("industrial_main_distribution").unwrap());
