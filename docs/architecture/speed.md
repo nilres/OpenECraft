@@ -108,6 +108,12 @@ without wires, leaves these areas as they are while it stays at its page referen
 everything on the page touches what it touched before. Then none of the four is made again. A property of devices with a
 format counts every move, as a format can read more. The symbol moved in the table above had no wires. Not timed yet.
 
+A tag is only a text on the wires. The panel queries (`analysis/queries.rs`) read the designations and the places of
+the wire ends 32 pages at a time, so a retagged symbol runs the pages it is on and the line-up it is wired in. Without
+wires it changes neither the wiring nor the wire ends; with wires their lists are joined again from the texts of the
+other pages. An enclosure is weighed again only when a page with one of its devices changes. Before, the steps `Wiring`
+and `Ducts` took 66 and 54 ms for a retag at 2,000 pages, against 4 and 3 ms for a move. Not timed yet.
+
 How the canvas meets them, as in a CAD program:
 
 - A retained GPU scene with instanced symbols and a glyph atlas, so a frame redraws only what changed.

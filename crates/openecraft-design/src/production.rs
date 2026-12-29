@@ -1389,7 +1389,12 @@ impl Ends {
     /// The ends of the connections of a project, cable cores included.
     pub fn new(prj: &Project, conns: &[crate::netlist::Connection]) -> Ends {
         let ends = Ends::of(conns.iter().filter(|c| c.joint.is_empty()).map(|c| (crate::netlist::pin_designation(prj, c.a), crate::netlist::pin_designation(prj, c.b), c.cross_section.clone())));
-        Ends { depths: crate::panel::opening_depths(prj, conns), ..ends }
+        ends.with_depths(crate::panel::opening_depths(prj, conns))
+    }
+
+    /// These ends with the depths of the openings of their connection points ([`crate::panel::opening_depths`]).
+    pub fn with_depths(self, depths: HashMap<String, f32>) -> Ends {
+        Ends { depths, ..self }
     }
 
     /// Depth of the opening of the connection point `at`, mm (0: not known).

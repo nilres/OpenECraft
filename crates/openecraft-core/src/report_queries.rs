@@ -542,7 +542,7 @@ impl Areas {
                 Area::Routing => keep(&mut c.routing, |v| *v == an.routing, || an.routing.clone()),
                 Area::Field => keep(&mut c.field, |v| *v == an.field, || an.field.clone()),
                 Area::Wiring => keep(&mut c.wiring, |v| *v == an.wiring, || an.wiring.clone()),
-                Area::OpenWires => keep(&mut c.open_wires, |v| *v == an.open_wires, || an.open_wires.clone()),
+                Area::OpenWires => keep_shared(&mut c.open_wires, &an.open_wires),
                 Area::DuctFill => keep(&mut c.duct_fill, |v| *v == an.duct_fill, || an.duct_fill.clone()),
                 Area::Issues => keep(&mut c.issues, |v| *v == an.issues, || an.issues.clone()),
                 Area::SentConnections => keep_shared(&mut c.sent_connections, an.sent.connections(prj, an)),
