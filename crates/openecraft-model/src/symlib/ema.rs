@@ -14,6 +14,7 @@ mod contact;
 pub mod definitions;
 pub mod placeholder;
 pub use placeholder::Placeholder;
+mod texts;
 pub mod transfer;
 pub use transfer::Transfer;
 
@@ -284,6 +285,7 @@ struct Reader<'a> {
     libraries: BTreeMap<&'a str, &'a str>,
     layers: BTreeMap<&'a str, &'a Element>,
     mappings: &'a [UserSymbol],
+    texts: Option<&'a definitions::Texts>,
     split_devices: bool,
     /// Project pages: every function is a device of its own, tagged by its designation
     /// when it has one; functions are never merged by tag.
@@ -847,10 +849,16 @@ impl Reader<'_> {
                 return Ok(());
             }
         }
+        if self.per_function && el.name == "O17" {
+            self.arranged_texts(el, f, initial_pins);
+        }
         for c in &el.children {
             if c.name == "S53x5" {
+                if self.per_function && el.name == "O17" {
+                    continue;
+                }
                 let pins = if el.name == "O17" { initial_pins..self.result.symbol.pins.len() } else { 0..0 };
-                self.property(el, c, f, pins);
+                self.property(el, c, c.attribute("A501").and_then(xy), f, pins);
             } else {
                 self.walk(c, f, depth + 1)?;
             }
@@ -865,7 +873,7 @@ impl Reader<'_> {
         }
     }
 
-    fn property(&mut self, owner: &Element, field: &Element, f: Frame, pins: std::ops::Range<usize>) {
+    fn property(&mut self, owner: &Element, field: &Element, pos: Option<P>, f: Frame, pins: std::ops::Range<usize>) {
         let native_pins = !pins.is_empty();
         if field.attribute("A406") == Some("1") {
             return;
@@ -873,8 +881,7 @@ impl Reader<'_> {
         let id = field.attribute("A771").unwrap_or("");
         let sub = field.attribute("A772").unwrap_or("0");
         let key = if sub == "0" { format!("P{id}") } else { format!("P{id}_{sub}") };
-        let pos = field.attribute("A501").and_then(xy);
-        let size = field.child("S54x505").and_then(|s| s.attribute("A961")).and_then(number).filter(|v| *v > 0.).unwrap_or(2.);
+        let size = self.text_size(field);
         // Native pin labels follow the instance and stay editable after placement, on the
         // side of the field (20036: the designation beside the point, as Festo's macros have it).
         if matches!(id, "20038" | "20036" | "20028") && native_pins && self.result.symbol.show_pin_labels {
@@ -991,6 +998,7 @@ pub fn decode_source(text: &str, source: Option<&str>, mappings: &[UserSymbol]) 
             name,
             identity: &identity,
             mappings,
+            texts: None,
             single_measurement: measurements.len() == 1,
             per_function: false,
             libraries: v.all("ESymLib").filter_map(|e| Some((e.attribute("ID")?, e.attribute("Name")?))).collect(),
@@ -1012,6 +1020,8 @@ pub struct Source<'a> {
     pub name: &'a str,
     pub identity: &'a str,
     pub mappings: &'a [UserSymbol],
+    /// Where the symbols of `mappings` put the texts of a function that has no places of its own for them.
+    pub texts: Option<&'a definitions::Texts>,
     pub single_measurement: bool,
     /// A project page: each function is a device of its own.
     pub per_function: bool,
@@ -1070,6 +1080,7 @@ pub fn decode_variant(v: &Element, source: &Source, which: Which) -> Result<Vari
         libraries: libraries.clone(),
         layers: source.layers.clone(),
         mappings,
+        texts: source.texts,
         split_devices: source.per_function || tags.len() > 1 || (native && !tags.is_empty()),
         per_function: source.per_function,
         result: Variant {
