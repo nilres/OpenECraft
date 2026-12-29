@@ -286,6 +286,8 @@ fn compare_edits(mut prj: Project, rounds: usize, seed: u64) -> (usize, usize) {
                 }
             }
         }
+        // The definition points go with their wires, as in every step of the editor.
+        openecraft_core::conndef::follow(&mut prj, &before, None);
         let ids = edited(&before, &prj);
         prj.sync_device_ids();
         // What the callers name pages for: no device row changed.
@@ -387,6 +389,18 @@ fn an_edit_beside_the_cables_builds_no_netlist() {
             now.pages[page].symbols.push(s);
         }), 0, "placed");
     }
+    // A push button moved with its two wires, whose numbers go along: the usual move.
+    let page = prj.pages.iter().rposition(|pg| pg.symbols.iter().any(|s| s.tag.ends_with("-S4"))).unwrap();
+    let button = prj.pages[page].symbols.iter().find(|s| s.tag.ends_with("-S4")).unwrap().id;
+    let dragged = |now: &mut Project| {
+        let sel = std::collections::BTreeSet::from([button]);
+        let ends = openecraft_core::ops::attached_wire_ends(&now.symbol_table(), &now.pages[page], &sel);
+        assert_eq!(ends.len(), 2);
+        openecraft_core::ops::translate(&mut now.pages[page], &sel, &ends, p(0.0, 2.0));
+        openecraft_core::conndef::follow(now, &prj, None);
+        assert_ne!(now.pages[page].conn_defs, prj.pages[page].conn_defs, "a number went with its wire");
+    };
+    assert_eq!(built(&prj, page, &dragged), 0, "moved with its wires");
     let page = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == "-M1") && pg.wires.iter().any(|w| !w.cable.is_empty())).unwrap();
     let motor = prj.pages[page].symbols.iter().position(|s| s.tag == "-M1").unwrap();
     let renamed = |now: &mut Project| now.pages[page].symbols[motor].set_tag("-M9");
