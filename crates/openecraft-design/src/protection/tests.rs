@@ -70,7 +70,9 @@ fn energy_let_through() {
     limited.let_through = Some(30000.0);
     assert_eq!(limited.energy(1000.0), Some(30000.0));
     let f = Protection::of_part(&part("X.F", "", "16 A", ""), FnKind::Fuse).unwrap();
-    assert!(f.energy(1000.0).is_some());
+    assert!(f.energy(100.0).is_some());
+    // Beyond its curve only its maker knows what it lets through.
+    assert_eq!(f.energy(1000.0), None);
     assert_eq!(f.energy(10.0), None);
 }
 
@@ -124,7 +126,7 @@ fn fuse_times_stay_within_their_curves() {
     assert!(f.beyond_curve(3958.9) && !f.beyond_curve(100.0));
     assert!(f.trip_time(100.0).1 > FUSE_MIN_TIME);
     assert_eq!(f.shortest_time(), Some(FUSE_MIN_TIME));
-    assert_eq!(f.energy(3958.9), Some(3958.9 * 3958.9 * FUSE_MIN_TIME));
+    assert_eq!(f.energy(3958.9), None);
     let am = Protection::of_part(&part("X.F", "Fuse 63 A aM", "63 A", ""), FnKind::Fuse3).unwrap();
     assert_eq!(am.trip_time(63.0 * 500.0), (0.0, FUSE_MIN_TIME));
     // Within the band the shortest time is the band's.

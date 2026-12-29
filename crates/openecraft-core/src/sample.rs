@@ -480,7 +480,7 @@ pub fn demo_project() -> Project {
         &mut prj,
         &db,
         &[
-            ("-Q1", &["GEN.MPS-2.5-4A", "GEN.MPS-AUX-1NO1NC"][..]),
+            ("-Q1", &["GEN.MPS-1.6-2.5A", "GEN.MPS-AUX-1NO1NC"][..]),
             ("-K1", &["GEN.CT-9A-24DC", "GEN.AUX-2NO2NC"]),
             ("-M1", &["GEN.MOT-0.75KW"]),
             ("-X1", &["GEN.TB-2.5", "GEN.TB-PE-2.5"]),

@@ -243,6 +243,11 @@ impl Tracked {
         self.index == index
     }
 
+    /// The folder of the project was moved: its index is `index` now.
+    pub fn move_to(&mut self, index: &Path) {
+        self.index = index.to_path_buf();
+    }
+
     /// The files another program had changed at the last save ([`Saved::foreign`]):
     /// what [`super::take_over`] takes from the project read again.
     pub fn foreign(&self) -> &BTreeSet<String> {
@@ -274,6 +279,13 @@ impl Tracked {
     /// [`Tracked::notes`], each told once.
     pub fn take_notes(&mut self) -> Vec<String> {
         std::mem::take(&mut self.notes)
+    }
+
+    /// The next save reads every file: a time and a size may be those of another content.
+    fn drop_times(&mut self) {
+        for stamp in self.files.values_mut() {
+            *stamp = Stamp { hash: std::mem::take(&mut stamp.hash), ..Stamp::default() };
+        }
     }
 
     /// Once [`recover`] ended a save that was pending: a file that is not as the save wrote it (another program's, or
@@ -476,16 +488,44 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
 
 /// [`save_tracked`] on the file system `fs`.
 pub(crate) fn save_tracked_in(fs: &dyn FileSystem, index: &Path, prj: &Project, tracked: &mut Option<Tracked>) -> Result<Saved, String> {
-    save_changes(fs, index, prj, tracked, false)
+    save_changes(fs, index, prj, tracked, None)
 }
 
 /// [`save_tracked_in`] for a project that counts before its files (the one of a project server): a file changed by both is
-/// replaced and named ([`Tracked::replaced`]); one only another program changed stays as it is.
-pub(crate) fn save_replacing_in(fs: &dyn FileSystem, index: &Path, prj: &Project, tracked: &mut Option<Tracked>) -> Result<Saved, String> {
-    save_changes(fs, index, prj, tracked, true)
+/// replaced and named ([`Tracked::replaced`]); one only another program changed stays as it is. `keep` gets the files to be
+/// replaced first.
+pub(crate) fn save_replacing_in(fs: &dyn FileSystem, index: &Path, prj: &Project, tracked: &mut Option<Tracked>, keep: Keep) -> Result<Saved, String> {
+    save_changes(fs, index, prj, tracked, Some(keep))
 }
 
-fn save_changes(fs: &dyn FileSystem, index: &Path, prj: &Project, tracked: &mut Option<Tracked>, replace: bool) -> Result<Saved, String> {
+/// Keeps the files a save is about to replace, by their paths in the folder of the project. After an error nothing is
+/// replaced or written.
+pub type Keep<'a> = &'a mut dyn FnMut(&Files) -> Result<(), String>;
+
+/// Gives `keep` the files `replaced` before a save replaces them.
+fn keep_replaced(fs: &dyn FileSystem, index: &Path, replaced: &BTreeSet<String>, keep: Option<Keep>) -> Result<(), String> {
+    let Some(keep) = keep.filter(|_| !replaced.is_empty()) else { return Ok(()) };
+    let theirs = as_they_are(fs, index, replaced)?;
+    if theirs.is_empty() { Ok(()) } else { keep(&theirs) }
+}
+
+/// The files `names` as they are now, by their paths in the folder; those another program removed are not among them.
+fn as_they_are(fs: &dyn FileSystem, index: &Path, names: &BTreeSet<String>) -> Result<Files, String> {
+    let mut files = Files::new();
+    for name in names {
+        let path = file_path(folder(index), index, name);
+        let content = match fs.read(&path) {
+            Ok(content) => content,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(e) => return Err(cannot_read(&path, &e)),
+        };
+        let shown = if name == INDEX { index.file_name().map(|n| n.to_string_lossy().into_owned()) } else { None };
+        files.insert(shown.unwrap_or_else(|| name.clone()), content);
+    }
+    Ok(files)
+}
+
+fn save_changes(fs: &dyn FileSystem, index: &Path, prj: &Project, tracked: &mut Option<Tracked>, replace: Option<Keep>) -> Result<Saved, String> {
     let mut notes = recover(fs, index)?;
     settled(fs, index, tracked, &notes)?;
     super::refuse_newer_index(fs.read(index).ok().as_deref())?;
@@ -596,7 +636,7 @@ fn save_changes(fs: &dyn FileSystem, index: &Path, prj: &Project, tracked: &mut 
     }
     let mut replaced = BTreeSet::new();
     if !both.is_empty() {
-        if !replace {
+        if replace.is_none() {
             return Err(changed_by_both(&both.iter().map(|(name, ..)| name.as_str()).collect::<Vec<_>>()));
         }
         // A page and its graphics are of one side: what is drawn of the other's page does not fit.
@@ -634,7 +674,15 @@ fn save_changes(fs: &dyn FileSystem, index: &Path, prj: &Project, tracked: &mut 
             None => removes.push(name.clone()),
         }
     }
-    let recorded = commit(fs, dir, index, &writes.iter().map(|(name, content, _)| (name.as_str(), *content)).collect::<Vec<_>>(), &removes)?;
+    keep_replaced(fs, index, &replaced, replace)?;
+    let contents: Vec<(&str, &[u8])> = writes.iter().map(|(name, content, _)| (name.as_str(), *content)).collect();
+    let recorded = match commit(fs, dir, index, &contents, &removes, Some(&disk)) {
+        Ok(recorded) => recorded,
+        Err(e) => {
+            tracked.iter_mut().for_each(Tracked::drop_times);
+            return Err(e);
+        }
+    };
     let (pending, mut unfinished) = Recorded::parts(recorded);
     for (name, file) in &mut unfinished {
         file.was = base.files.get(name).cloned();
@@ -740,7 +788,7 @@ pub(crate) fn commit_tracked_in(fs: &dyn FileSystem, index: &Path, write: &[&Fil
         removes.retain(|name| !embedded(name));
     }
     check_folder(fs, dir, index)?;
-    let (pending, mut unfinished) = Recorded::parts(commit(fs, dir, index, &writes, &removes)?);
+    let (pending, mut unfinished) = Recorded::parts(commit(fs, dir, index, &writes, &removes, None)?);
     for (name, file) in &mut unfinished {
         file.was = base.files.get(name).cloned();
     }
@@ -818,7 +866,7 @@ fn write_recorded(fs: &dyn FileSystem, index: &Path, files: &Files) -> Result<(u
     let changed = par_map(&candidates, differs);
     let writes: Vec<(&str, &[u8])> = candidates.iter().zip(changed).filter(|(_, changed)| *changed).map(|((name, content), _)| (name.as_str(), content.as_slice())).collect();
     let removes: Vec<String> = listed.iter().filter(|file| !files.contains_key(&file.name) && !stay.contains_key(&file.name)).map(|file| file.name.clone()).collect();
-    let pending = commit(fs, dir, index, &writes, &removes)?;
+    let pending = commit(fs, dir, index, &writes, &removes, None)?;
     if !removes.is_empty() {
         tidy(fs, dir);
     }
@@ -996,10 +1044,14 @@ impl Recorded {
 /// after a crash, or nothing. The index takes its place last. Once the journal of the step is on
 /// the disk the save counts: the answer then is why a file did not take its place, if one did not,
 /// and the next access finishes the step ([`recover`]).
-fn commit(fs: &dyn FileSystem, dir: &Path, index: &Path, writes: &[(&str, &[u8])], removes: &[String]) -> Result<Option<Recorded>, String> {
+///
+/// `seen` are the files the step was made for: when another program changed one of those it writes or removes since,
+/// nothing is written. Only what comes between this last look and the renames is not noticed.
+fn commit(fs: &dyn FileSystem, dir: &Path, index: &Path, writes: &[(&str, &[u8])], removes: &[String], seen: Option<&Table>) -> Result<Option<Recorded>, String> {
     if writes.is_empty() && removes.is_empty() {
         return Ok(None);
     }
+    refuse_loose_links(fs, dir, index, writes.iter().map(|(name, _)| *name))?;
     let folders: BTreeSet<PathBuf> = writes.iter().filter_map(|(name, _)| placed(fs, dir, index, name).parent().map(Path::to_path_buf)).collect();
     for folder in &folders {
         fs.create_dir_all(folder).map_err(|e| cannot_write(folder, &e))?;
@@ -1043,8 +1095,21 @@ fn commit(fs: &dyn FileSystem, dir: &Path, index: &Path, writes: &[(&str, &[u8])
         return Err(unstage(error));
     }
     let names: Vec<&str> = writes.iter().map(|(name, _)| *name).collect();
+    let as_seen = |name: &str, now: &str| -> Result<(), String> {
+        let was = seen.and_then(|seen| seen.get(name)).map(|stamp| stamp.hash.as_str()).filter(|hash| *hash != stamps::GONE).unwrap_or_default();
+        if seen.is_none() || embedded(name) || was == now {
+            return Ok(());
+        }
+        let text = tr_fmt!("{} was changed by another program while the project was saved: nothing was written", name);
+        Err(crate::error_kind::coded(crate::error_kind::ErrorKind::ChangedElsewhere, text))
+    };
     // One file needs no journal: it takes its place in one step.
     if writes.len() + removes.len() == 1 {
+        let one = names.first().copied().or(removes.first().map(String::as_str)).unwrap_or_default();
+        let path = if removes.is_empty() { placed(fs, dir, index, one) } else { file_path(dir, index, one) };
+        if seen.is_some() {
+            hash_of(fs, &path).and_then(|now| as_seen(one, &now)).map_err(unstage)?;
+        }
         return apply(fs, dir, index, &names, removes).map(|()| None).map_err(unstage);
     }
     // The names of the new files too: the journal counts on them.
@@ -1063,6 +1128,8 @@ fn commit(fs: &dyn FileSystem, dir: &Path, index: &Path, writes: &[(&str, &[u8])
             before: hashes(&before)?,
             removed: hashes(&gone)?,
         };
+        let now = entry.write.iter().zip(&entry.before).chain(entry.remove.iter().zip(&entry.removed));
+        now.into_iter().try_for_each(|(name, now)| as_seen(name, now))?;
         fsys::write_durable(fs, &path, &serde_json::to_vec(&entry).map_err(|e| e.to_string())?).map_err(|e| cannot_write(&path, &e))?;
         Ok(entry)
     };
@@ -1072,6 +1139,21 @@ fn commit(fs: &dyn FileSystem, dir: &Path, index: &Path, writes: &[(&str, &[u8])
         files.retain(|name, file| !file.is_in_place(fs, &placed(fs, dir, index, name), name).unwrap_or(false));
         Recorded { why, files }
     }))
+}
+
+/// Refuses to write the files `names` through a link to a file or folder outside the project that is not there: the write
+/// would make it. A link to one that is there is refused when the folder is listed ([`list`]).
+fn refuse_loose_links<'a>(fs: &dyn FileSystem, dir: &Path, index: &Path, names: impl Iterator<Item = &'a str>) -> Result<(), String> {
+    let mut looked = BTreeSet::new();
+    for name in names {
+        let path = file_path(dir, index, name);
+        for path in path.ancestors().take_while(|path| *path != dir) {
+            if looked.insert(path.to_path_buf()) && fs.link_target(path).is_some() && !fs.exists(path) && super::ends_outside(fs, dir, path) {
+                return Err(super::link_refused(fs, path));
+            }
+        }
+    }
+    Ok(())
 }
 
 /// The hash of the file `path`, empty when there is none.

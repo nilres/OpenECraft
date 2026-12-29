@@ -807,6 +807,7 @@ impl App {
             Cmd::InsertMacro => self.show_pane(Pane::Tool(ToolPane::Macros)),
             Cmd::SaveSelectionAsMacro => self.save_as_macro(false),
             Cmd::SavePageAsMacro => self.save_as_macro(true),
+            Cmd::GenerateMacros => self.generate_macros(ctx),
             Cmd::LineTool => self.set_tool(Tool::Line),
             Cmd::RectTool => self.set_tool(Tool::Rect),
             Cmd::CircleTool => self.set_tool(Tool::Circle),

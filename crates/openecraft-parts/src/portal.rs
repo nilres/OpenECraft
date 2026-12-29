@@ -896,9 +896,10 @@ pub struct PartUpdate {
 
 /// The server version of a part with the rated voltage and current of the local part
 /// where the server has none (a portal without technical data, such as the EPLAN Data
-/// Portal, publishes a new revision without them). The update check and the update
-/// both compare and replace with this version.
-fn inherit_rating(remote: &Part, local: &Part) -> Part {
+/// Portal, publishes a new revision without them) and with the symbol variants chosen
+/// and removed locally. The update check and the update both compare and replace with
+/// this version.
+fn keep_local(remote: &Part, local: &Part) -> Part {
     let mut part = remote.clone();
     if part.voltage.trim().is_empty() {
         part.voltage = local.voltage.clone();
@@ -906,6 +907,7 @@ fn inherit_rating(remote: &Part, local: &Part) -> Part {
     if part.current.trim().is_empty() {
         part.current = local.current.clone();
     }
+    part.keep_eplan_choices(local);
     part
 }
 
@@ -922,7 +924,7 @@ pub fn check_updates(local: &[Part], remote: &[Part]) -> Vec<PartUpdate> {
             None => {}
             Some(r) => {
                 let newer = l.revision == 0 || r.revision > l.revision;
-                if newer && content(l) != content(&inherit_rating(r, l)) {
+                if newer && content(l) != content(&keep_local(r, l)) {
                     let kind = match r.lifecycle {
                         Lifecycle::Active => UpdateKind::Changed,
                         Lifecycle::PhaseOut => UpdateKind::PhaseOut,
@@ -940,12 +942,13 @@ pub fn check_updates(local: &[Part], remote: &[Part]) -> Vec<PartUpdate> {
 /// Replaces the local parts that have an update with the server version. Returns the
 /// number of replaced parts; removed parts are kept. A rated voltage or current entered
 /// locally is kept where the server version has none (a portal without technical data,
-/// such as the EPLAN Data Portal, publishes a new revision without them).
+/// such as the EPLAN Data Portal, publishes a new revision without them), and so are the
+/// default and the removals among the symbol variants.
 pub fn apply_updates(local: &mut [Part], remote: &[Part], updates: &[PartUpdate]) -> usize {
     let mut n = 0;
     for u in updates.iter().filter(|u| u.kind != UpdateKind::Removed) {
         if let (Some(l), Some(r)) = (local.iter_mut().find(|p| p.number == u.number), remote.iter().find(|p| p.number == u.number)) {
-            *l = inherit_rating(r, l);
+            *l = keep_local(r, l);
             n += 1;
         }
     }

@@ -1,0 +1,108 @@
+{
+  "name": "Motor",
+  "category": "",
+  "description": "",
+  "kind": "Window",
+  "clip": {
+    "magic": "openecraft-clipboard-v1",
+    "function": "",
+    "location": "",
+    "symbols": [
+      {
+        "id": 4,
+        "sym": "motor3",
+        "pos": {
+          "x": 100.0,
+          "y": 100.0
+        },
+        "rot": 0,
+        "mirror": false,
+        "tag": "-M1",
+        "label": "",
+        "function_text": "",
+        "pins": [
+          "U1",
+          "V1",
+          "W1",
+          "PE"
+        ],
+        "block": 0
+      }
+    ],
+    "wires": [],
+    "texts": [],
+    "shapes": []
+  },
+  "page_description": "",
+  "value_sets": [],
+  "variants": [
+    {
+      "name": "B",
+      "description": "",
+      "clip": {
+        "magic": "openecraft-clipboard-v1",
+        "function": "",
+        "location": "",
+        "symbols": [
+          {
+            "id": 5,
+            "sym": "lamp",
+            "pos": {
+              "x": 200.0,
+              "y": 100.0
+            },
+            "rot": 0,
+            "mirror": false,
+            "tag": "-H1",
+            "label": "",
+            "function_text": "",
+            "pins": [
+              "X1",
+              "X2"
+            ],
+            "block": 0
+          }
+        ],
+        "wires": [],
+        "texts": [],
+        "shapes": []
+      },
+      "page_description": ""
+    }
+  ],
+  "representations": [
+    {
+      "kind": "single_line",
+      "clip": {
+        "magic": "openecraft-clipboard-v1",
+        "function": "",
+        "location": "",
+        "symbols": [
+          {
+            "id": 6,
+            "sym": "motor3",
+            "pos": {
+              "x": 100.0,
+              "y": 100.0
+            },
+            "rot": 0,
+            "mirror": false,
+            "tag": "-M1",
+            "label": "",
+            "function_text": "",
+            "pins": [
+              "U1",
+              "V1",
+              "W1",
+              "PE"
+            ],
+            "block": 0
+          }
+        ],
+        "wires": [],
+        "texts": [],
+        "shapes": []
+      }
+    }
+  ]
+}

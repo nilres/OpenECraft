@@ -189,6 +189,10 @@ fn nc_export() {
 fn wire_end_treatment() {
     assert_eq!(cross_section_mm2("1.5 mm²"), Some(1.5));
     assert_eq!(cross_section_mm2("2,5mm2"), Some(2.5));
+    // The cross-section of a conductor, not their number.
+    for (text, mm2) in [("5G1.5", Some(1.5)), ("3x1.5 mm²", Some(1.5)), ("2 x 35 mm²", Some(35.0)), ("4 × 2,5", Some(2.5)), ("3x120+70", None), ("2x3x1.5", None), ("5G", None)] {
+        assert_eq!(cross_section_mm2(text), mm2, "{text}");
+    }
     let t = end_treatment("1.5 mm²", true, FerruleCode::Din).unwrap();
     assert_eq!((t.strip, t.ferrule.unwrap().color, t.ferrule.unwrap().part), (8.0, "black", "GEN.FER-1.5"));
     assert_eq!(end_treatment("6 mm²", false, FerruleCode::Din).unwrap(), EndTreatment { kind: Termination::Bare, strip: 10.0, ferrule: None, crimp: None, shared: false });

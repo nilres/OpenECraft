@@ -690,3 +690,16 @@ fn the_card_point_command_makes_a_typed_step_that_undoes() {
     let prj = step(&p, &prj, "set_plc_card_point", json!({ "card": "-A3", "designation": "4", "signal_range": "24 V DC" }), true, &[]);
     step(&p, &prj, "set_plc_point", json!({ "symbol": 30, "signal_range": "0-20 mA" }), true, &[]);
 }
+
+#[test]
+fn the_active_point_of_a_safety_pair_is_set_and_listed() {
+    let mut s = card_with_templates();
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "signal_type": "F-DI" })).unwrap();
+    let p = point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31);
+    assert_eq!((p["fail_safe"].as_bool(), p["active"].as_bool()), (Some(true), Some(false)));
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "active": true })).unwrap();
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["active"], true);
+    run(&mut s, "set_plc_point", json!({ "symbol": 31, "active": false })).unwrap();
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 31)["active"], false);
+    assert_eq!(point(&run(&mut s, "get_plc_points", json!({})).unwrap(), 30)["fail_safe"], false);
+}

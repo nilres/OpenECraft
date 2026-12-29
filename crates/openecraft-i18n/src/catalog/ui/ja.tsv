@@ -60,6 +60,7 @@ Fits these parts	これらの部品に適合
 Floor mounting	床置き
 Front cutout	前面の切り欠き
 Front cutouts	前面の切り欠き
+Function type {}	機能タイプ {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	部品が提供する機能。デバイスの選択、接点イメージ (予備接点)、プロジェクトチェック、接続名称の割り当てに使用されます。名称はシンボルの接続順にスペース区切りで記載します。
 Generate from function template	機能テンプレートから生成
 Group by	グループ化
@@ -85,6 +86,7 @@ Loading favorites…	お気に入りを読み込んでいます…
 Loading the history…	履歴を読み込んでいます…
 Loading users…	ユーザーを読み込んでいます…
 Loading {}…	{} を読み込み中…
+Makes it the main function, which is placed when no variant is chosen	バリアントを選択しないときに配置される主機能にします
 Mark for adding to the parts database	部品データベースへの追加対象としてマーク
 Max. mm²	最大 mm²
 Min. mm²	最小 mm²
@@ -102,6 +104,7 @@ Open GitHub issue form	GitHub の Issue フォームを開く
 Open datasheet	データシートを開く
 Open in the browser	ブラウザーで開く
 OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft はトラッキングもアクセス解析も使用しません。プロジェクトはご自身が保存した場所にとどまり、OpenECraft の開発者には何も送信されません。
+Opens it in the symbol editor; a change shows on every placement in the project	シンボルエディターで開きます。変更はプロジェクト内のすべての配置に反映されます
 Opens your browser and copies the report for you to paste into the GitHub issue form.	ブラウザーを開き、GitHub の Issue フォームに貼り付けられるよう報告をコピーします。
 Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	報告を記入した状態でブラウザーを開き、報告をコピーします。GitHub で確認して送信してください。
 Outside the face	面の外側
@@ -143,6 +146,7 @@ Screenshot saved. Attach the PNG file in the GitHub issue form.	スクリーン�
 Select a part to see its details.	詳細を表示するには部品を選択してください。
 Select a row, then click into the view to place it.	行を選択し、ビュー内をクリックして配置してください。
 Server revision	サーバーのリビジョン
+Set as default	既定に設定
 Show everything (Home)	すべて表示 (Home)
 Signing out…	サインアウトしています…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Web ブラウザーで Cloudflare Access にサインインし、この Windows ユーザーのサインインを保存します。OpenECraft、コマンド ライン、MCP が使用します。サインアウトすると削除されます。
@@ -151,6 +155,8 @@ Stands on the floor of a room	部屋の床に設置
 Stands on the floor of a room, like pumps, tanks and compressors	ポンプ、タンク、コンプレッサーなど、部屋の床に設置
 Steps to reproduce (optional)	再現手順（任意）
 Successor {}	後継品 {}
+Symbol variants	シンボルバリアント
+Symbols already placed stay as they are; another import of the part does not bring the variant back	配置済みのシンボルはそのまま残ります。部品を再度インポートしてもバリアントは戻りません
 Take {} values from the technical data	技術データから {} 個の値を取り込む
 Technical details	技術情報
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D 正面図は盤の正面図と取付図ページで、3D モデルは盤の 3D ビューで使用されます。どちらも取付データ (幅 × 高さ × 奥行き) に合わせられます。
@@ -162,9 +168,11 @@ The one exception is the preset parts server: the public parts server of the Ope
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	部品マネージャーは Cookie を設定しません。サーバーのアドレスと設定はブラウザーのストレージに保持され、ブラウザーのサイトデータを消去すると削除されます。アクセストークンとパスワードは保存されません。
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	部品マネージャーはトラッキングもアクセス解析も使用しません。OpenECraft の開発者には何も送信されません。
 The parts server has no library {} yet	部品サーバーにはまだライブラリ {} がありません
+The project does not have this symbol yet: place the variant first	プロジェクトにこのシンボルがまだありません。先にバリアントを配置してください
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	報告にはバージョン、システム、開いているプロジェクトの項目数が含まれますが、プロジェクトの内容は含まれません。共有する前に詳細を確認してください。
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	スクリーンショットは自動では添付されません。コピーまたは保存してから、GitHub の Issue フォームに追加してください。
 The successor is not in this parts list	後継品がこの部品リストにありません
+The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	部品の EPLAN マクロのシンボルです。ここで設定または削除した内容は、部品を再度インポートしても保持されます。
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Web エディターは Cookie を設定しません。設定と作業を復元するためのデータはブラウザーのストレージに保持され、ブラウザーのサイトデータを消去すると削除されます。
 This part is an accessory	この部品はアクセサリです
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	更新を確認するため、設定で無効にしない限り、OpenECraft は起動時に GitHub に最新リリースを問い合わせます。このとき GitHub はコンピューターの IP アドレスを受け取ります。

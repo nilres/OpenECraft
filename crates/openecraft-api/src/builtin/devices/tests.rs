@@ -1194,6 +1194,55 @@ fn a_part_is_saved_in_the_project() {
 }
 
 #[test]
+fn the_symbol_variants_of_a_part_are_listed_chosen_and_removed() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::symlib::ema;
+    let macro_of = |label: &str| format!(r#"<EplanPxfRoot Name="Relay" Type="WindowMacro">
+        <MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0"><ESymLib ID="0" Name="SPECIAL"/><O4><O26><O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="3" A1383="7" A185="A1"><S61x183 A1061="1"/><S40x1201 A762="8/0"/></O17></O26></O4></MacroVariant>
+        <MacroVariant MacroFuncType="1" VariantId="1" ReferencePoint="0/0/0"><ESymLib ID="0" Name="SPECIAL"/><O4><O26><O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="3" A1383="7" A185="{label}"><S61x183 A1061="1"/><S40x1201 A762="8/0"/></O17></O26></O4></MacroVariant></EplanPxfRoot>"#);
+    let import = |label: &str| {
+        let variants = ema::decode(&macro_of(label)).unwrap();
+        parts::Part { number: "T.REL".into(), eplan_variants: variants.iter().map(|v| json!(v).into()).collect(), ..Default::default() }
+    };
+    let (p, mut prj) = setup();
+    prj.parts.push(import("B1"));
+    prj.normalize();
+    let page = prj.pages.iter().find(|p| p.is_editable()).unwrap().name.clone();
+    let mut s = with_project(prj.clone());
+    let list = |s: &mut Session| run(s, "list_part_variants", json!({ "part": "T.REL" })).unwrap()["variants"].as_array().unwrap().clone();
+    let all = list(&mut s);
+    let (first, second) = (all[0]["key"].as_str().unwrap().to_string(), all[1]["key"].as_str().unwrap().to_string());
+    assert_eq!(all.iter().map(|v| v["default"].as_bool().unwrap()).collect::<Vec<_>>(), [true, false]);
+
+    // The default is what `place_part` places; each change is one undo step.
+    let place = |prj: &Project| step(&p, prj, "place_part", json!({ "page": page, "part": "T.REL", "x": 100, "y": 100 }), true, &[]);
+    let placed = |prj: &Project, key: &str| prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.sym == key).count();
+    assert_eq!(placed(&place(&prj), &first), 1);
+    let prj = step(&p, &prj, "set_part_variant_default", json!({ "part": "T.REL", "variant": second }), true, &[]);
+    let prj = place(&prj);
+    assert_eq!((placed(&prj, &first), placed(&prj, &second)), (0, 1));
+
+    // A symbol placed keeps its definition when its variant goes.
+    let removed = step(&p, &prj, "remove_part_variant", json!({ "part": "T.REL", "variant": second }), true, &[]);
+    assert_eq!((&removed.pages, &removed.symbols), (&prj.pages, &prj.symbols));
+    assert!(removed.symbol(&second).is_some_and(|d| d.pins.len() == 1));
+    assert_eq!(placed(&place(&removed), &first), 1, "the main function is placed again");
+
+    // Another import brings the new graphics and keeps the choice, in a saved project too.
+    let mut again = Project::from_json(&removed.to_json()).unwrap();
+    assert!(parts::refresh_in_project(&mut again, &import("C1")));
+    assert_eq!(list(&mut with_project(again)).iter().map(|v| v["key"].as_str().unwrap()).collect::<Vec<_>>(), [first.as_str()]);
+
+    let mut s = with_project(removed.clone());
+    for (part, variant) in [("T.REL", second.as_str()), ("T.NONE", first.as_str())] {
+        for name in ["set_part_variant_default", "remove_part_variant"] {
+            assert!(run(&mut s, name, json!({ "part": part, "variant": variant })).is_err(), "{name} {part}");
+        }
+    }
+    assert_eq!(s.project().unwrap(), &removed);
+}
+
+#[test]
 fn a_part_of_the_project_is_deleted_only_when_nothing_uses_it() {
     use crate::builtin::step_testing::{refused, setup, step};
     let (p, mut prj) = setup();

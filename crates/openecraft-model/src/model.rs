@@ -172,7 +172,9 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// 2026.12.27 (the format 2026.12.24 of its development builds named after the release): line types of symbol graphics
 /// by name ([`crate::symbols::Dash`]), which 0.1.8 cannot read, and the outlines of device boxes
 /// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports, which it
-/// would drop on a save. 2026.12.22 names the device or cable of a
+/// would drop on a save, as it would the earth resistance of the supply ([`electrical::Supply::earth_resistance`]).
+/// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
+/// left out where they say nothing: 0.1.8 would read a missing category as category 3. 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
 /// and cable definitions, the layout, harnesses, side tables). The builds before would read the ids
 /// as no tag, so they refuse the file; every project is written in it. They would also drop the
@@ -4328,6 +4330,10 @@ impl Project {
     /// A symbol this project can place: a built-in one, drawn as the project's standards
     /// for symbols draw it, or one of its user symbols.
     pub fn symbol(&self, key: &str) -> Option<SymbolRef> {
+        // A placeholder that only keeps its place in a list, of which a page may have thousands.
+        if key.is_empty() {
+            return None;
+        }
         self.symbol_table().get(key)
     }
 

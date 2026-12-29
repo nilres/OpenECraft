@@ -60,6 +60,16 @@ box, or becomes a new page after `page` if it holds a whole page. Without a file
 `make_macro` returns a macro as JSON and `insert_macro` takes it, or a library, as
 text.
 
+**Macro projects:** a project whose project property **Macro project** is set holds
+macros to generate. Every macro box of a drawing page is a window macro, every page
+with the page property **Macro: name** a page macro; boxes of one name are its
+variants and its representation types (single-line from a box on an overview page or
+with `representation`). **Generate macros** (*Insert › Macros*) generates them all
+into the macro library; the command `generate_macros` returns them, the command line
+tool `generate_macro_files` (`folder`) writes one macro file per macro, and
+`define_macro_box` makes items of a page a box (`ids`, `name`, `variant`,
+`representation`). A variant or representation type defined twice is refused.
+
 **Representation types:** one macro can hold multi-line, single-line, panel layout
 and pre-planning items. Placed on an overview page it draws its single-line items, on
 a mounting layout its panel items, in a pre-planning segment it adds its planned

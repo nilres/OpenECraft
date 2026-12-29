@@ -60,6 +60,7 @@ Fits these parts	适配这些部件
 Floor mounting	落地安装
 Front cutout	前面板开孔
 Front cutouts	前面板开孔
+Function type {}	功能类型 {}
 Functions the part provides. Used for device selection, the contact image (reserve contacts), the project check and to assign connection designations. Designations are listed in symbol connection order, separated by blanks.	部件提供的功能。用于设备选择、触点映像（备用触点）、项目检查以及分配连接点标识。标识按符号连接点顺序列出，以空格分隔。
 Generate from function template	从功能模板生成
 Group by	分组依据
@@ -85,6 +86,7 @@ Loading favorites…	正在加载收藏夹…
 Loading the history…	正在加载历史记录…
 Loading users…	正在加载用户…
 Loading {}…	正在加载 {}…
+Makes it the main function, which is placed when no variant is chosen	将其设为主功能，未选择变体时放置它
 Mark for adding to the parts database	标记以添加到部件数据库
 Max. mm²	最大 mm²
 Min. mm²	最小 mm²
@@ -101,6 +103,7 @@ Open GitHub issue form	打开 GitHub 问题表单
 Open datasheet	打开数据表
 Open in the browser	在浏览器中打开
 OpenECraft uses no tracking and no analytics. Your projects stay where you save them; nothing is sent to the makers of OpenECraft.	OpenECraft 不使用跟踪，也不使用分析。您的项目保留在您保存它们的位置；不会向 OpenECraft 的开发者发送任何内容。
+Opens it in the symbol editor; a change shows on every placement in the project	在符号编辑器中打开；更改会显示在项目中的每个放置上
 Opens your browser and copies the report for you to paste into the GitHub issue form.	打开浏览器并复制报告，供您粘贴到 GitHub 的问题表单中。
 Opens your browser with the report filled in and copies it. Review and submit it on GitHub.	打开浏览器并填好报告，同时复制报告。请在 GitHub 上检查并提交。
 Outside the face	面外
@@ -142,6 +145,7 @@ Screenshot saved. Attach the PNG file in the GitHub issue form.	屏幕截图已�
 Select a part to see its details.	选择部件以查看其详细信息。
 Select a row, then click into the view to place it.	选择一行，然后在视图中单击以放置。
 Server revision	服务器修订
+Set as default	设为默认
 Show everything (Home)	显示全部 (Home)
 Signing out…	正在注销…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	在网页浏览器中使用 Cloudflare Access 登录，并为此 Windows 用户保存登录；OpenECraft、命令行和 MCP 会使用它。注销会将其删除。
@@ -150,6 +154,8 @@ Stands on the floor of a room	立于房间地面
 Stands on the floor of a room, like pumps, tanks and compressors	立于房间地面，如泵、储罐和压缩机
 Steps to reproduce (optional)	重现步骤（可选）
 Successor {}	后续产品 {}
+Symbol variants	符号变体
+Symbols already placed stay as they are; another import of the part does not bring the variant back	已放置的符号保持不变；再次导入部件不会恢复该变体
 Take {} values from the technical data	从技术数据中采用 {} 个值
 Technical details	技术信息
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D 正视图用于安装板正视图和安装布局页，3D 模型用于 3D 机柜视图。两者都会按安装数据（宽 × 高 × 深）调整。
@@ -161,9 +167,11 @@ The one exception is the preset parts server: the public parts server of the Ope
 The parts manager sets no cookies. It keeps the address of the server and your settings in the storage of your browser; clearing the site data of the browser removes them. The access token and your password are not stored.	部件管理器不设置任何 Cookie。它将服务器的地址和您的设置保存在浏览器的存储中；清除浏览器的网站数据会将其删除。访问令牌和您的密码不会被存储。
 The parts manager uses no tracking and no analytics; nothing is sent to the makers of OpenECraft.	部件管理器不使用跟踪，也不使用分析；不会向 OpenECraft 的开发者发送任何内容。
 The parts server has no library {} yet	零件服务器上还没有库 {}
+The project does not have this symbol yet: place the variant first	项目中还没有此符号：请先放置该变体
 The report includes the version, the system and counts of what the open project holds, but no project contents. Review the details before sharing them.	报告包含版本、系统以及打开的项目中各类内容的数量，但不包含项目内容。分享前请检查这些信息。
 The screenshot is not attached by itself: copy or save it, then add it to the GitHub issue form.	屏幕截图不会自动附加：请复制或保存它，然后将其添加到 GitHub 的问题表单中。
 The successor is not in this parts list	后续产品不在此部件列表中
+The symbols of the EPLAN macro of the part. What is set or removed here stays when the part is imported again.	部件的 EPLAN 宏中的符号。在此设置或删除的内容在再次导入部件时保持不变。
 The web editor sets no cookies. It keeps your settings and the data to restore your work in the storage of your browser; clearing the site data of the browser removes them.	Web 编辑器不设置任何 Cookie。它将您的设置和用于恢复工作的数据保存在浏览器的存储中；清除浏览器的网站数据会将其删除。
 This part is an accessory	此部件是附件
 To find updates, OpenECraft asks GitHub for the latest release when it starts, unless you switch that off in the settings; GitHub receives the IP address of your computer.	为了查找更新，OpenECraft 在启动时向 GitHub 查询最新版本，除非您在设置中将其关闭；GitHub 会收到您计算机的 IP 地址。

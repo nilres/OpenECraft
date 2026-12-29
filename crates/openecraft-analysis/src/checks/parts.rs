@@ -32,6 +32,20 @@ const PROPERTIES: &[&str] = &[
     tr_const!("Part {}: the part number '{}' starts or ends with blanks"),
     tr_const!("Part {}: the current '{}' is far above power over voltage (about {} A): an inrush current?"),
     tr_const!("Part {}: the part is an accessory and cannot have accessories of its own"),
+    tr_const!("Part {}: a discrepancy has no field"),
+    tr_const!("Part {}: the discrepancy field '{}' holds a control character"),
+    tr_const!("Part {}: the discrepancy field '{}' is no field of a part"),
+    tr_const!("Part {}: the discrepancy field '{}' is given twice"),
+    tr_const!("Part {}: the discrepancy of '{}' has no sources"),
+    tr_const!("Part {}: a source of the discrepancy '{}' has no value"),
+    tr_const!("Part {}: a source value of the discrepancy '{}' holds a control character"),
+    tr_const!("Part {}: the source of the discrepancy '{}' holds a control character"),
+    tr_const!("Part {}: the source address '{}' is no web address (http, https)"),
+    tr_const!("Part {}: a source address is longer than {} characters"),
+    tr_const!("Part {}: more than {} discrepancies"),
+    tr_const!("Part {}: the discrepancy of '{}' has more than {} sources"),
+    tr_const!("Part {}: the discrepancy of '{}' has no reason"),
+    tr_const!("Part {}: the retrieval date '{}' is no date (YYYY-MM-DD)"),
 ];
 
 /// The text of [`PROPERTIES`] for the text `template` of the quality gate; none for one that is not about a

@@ -123,3 +123,19 @@ fn a_part_is_not_merged_into_a_known_variant() {
     assert_eq!(merged.parts.len(), 1);
     assert_eq!((merged.parts[0].variant_of.as_str(), merged.parts[0].variant.as_str()), ("", ""), "no variant of itself");
 }
+
+fn claim(field: &str, value: &str) -> crate::Discrepancy {
+    crate::Discrepancy { field: field.into(), reason: "kept".into(), sources: vec![crate::PartSource { value: value.into(), ..Default::default() }] }
+}
+
+#[test]
+fn imported_discrepancies_replace_the_known_list_unless_empty() {
+    let known = Part { number: "A.1".into(), discrepancies: vec![claim("description", "old")], ..Default::default() };
+    let imported = Part { number: "A.1".into(), discrepancies: vec![claim("tech_data", "new")], ..Default::default() };
+    let merged = merge(&known, &imported);
+    assert_eq!(merged.discrepancies, imported.discrepancies);
+    let empty = Part { number: "A.1".into(), description: "kept".into(), ..Default::default() };
+    let merged = merge(&known, &empty);
+    assert_eq!(merged.discrepancies, known.discrepancies);
+    assert_eq!(merged.description, "kept");
+}

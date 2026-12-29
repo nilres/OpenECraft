@@ -1,0 +1,1 @@
+- **Change history pane:** *Project data › Change history* lists who changed what and when in a project folder (time, author, front end, command and operations of every change kept), for the whole project, the page shown, the selected object or a revision, and filtered by author; a click on a change shows its object.
