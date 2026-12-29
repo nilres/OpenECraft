@@ -94,6 +94,7 @@ Accuracy	Точність
 Accuracy class	Клас точності
 Activate option {} first: it hides content of these pages	Спочатку активуйте опцію {}: вона приховує вміст цих сторінок
 Activate option {} in the target project first	Спочатку активуйте опцію {} у цільовому проєкті
+Active channel of a safety pair	Активний канал пари безпеки
 Active representation types	Активні типи подання
 Actuated by	Приводиться в дію
 Actuation	Приведення в дію
@@ -1952,6 +1953,8 @@ Safe torque off (STO)	Безпечне вимкнення моменту (STO)
 Safety	Безпека
 Safety and security	Безпека та охорона
 Safety category	Категорія безпеки
+Safety channel pair {} of card {} has no active point	Пара каналів безпеки {} карти {} не має активної точки
+Safety channel pair {} of card {} has {} active points	Пара каналів безпеки {} карти {} має активних точок: {}
 Safety function {} has no subsystems	Функція безпеки {} не має підсистем
 Safety function {} reaches PL {}, PL {} is required	Функція безпеки {} досягає PL {}, потрібен PL {}
 Safety function {}: {}	Функція безпеки {}: {}
@@ -2818,7 +2821,6 @@ yellow	жовтий
 {} and {} are not selective	{} і {} не селективні
 {} and {} both have results in the inspection and test report; clear those of one of them first	{} і {} мають результати в протоколі огляду та випробувань; спочатку видаліть результати одного з них
 {} and {} join more than one connection	{} і {} з'єднують більше ніж одне з'єднання
-{} busbar systems have no short-circuit withstand data	{} систем збірних шин не мають даних про стійкість до короткого замикання
 {} cannot be changed	{} не можна змінити
 {} cannot be removed	{} не можна вилучити
 {} cannot be renamed	{} не можна перейменувати
@@ -2928,7 +2930,6 @@ yellow	жовтий
 {} placed properties converted to property keys	Розміщених властивостей, перетворених на ключі властивостей: {}
 {} planned devices are not in the schematic yet	Запланованих пристроїв, яких ще немає на схемі: {}
 {} poles	Полюсів: {}
-{} protective devices of the mains have no breaking capacity data	Захисних пристроїв мережі без даних про відключну здатність: {}
 {} regions were left out: a region cannot belong to a model option	Пропущено областей: {}; область не може належати до опції моделі
 {} report references converted to report names	Посилань на звіти, перетворених на назви звітів: {}
 {} revision lines of library items could not be written to the history of the project folder and were given up	{} рядків ревізій елементів бібліотеки не вдалося записати в історію теки проєкту, і їх відкинуто

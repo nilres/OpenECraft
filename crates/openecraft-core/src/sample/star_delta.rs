@@ -30,7 +30,7 @@ pub(super) fn project() -> Project {
         &db,
         &[
             ("-Q0", &["GEN.MS-3P-40A"][..]),
-            ("-Q1", &["GEN.MPS-4-6.3A", "GEN.MPS-AUX-1NO1NC"]),
+            ("-Q1", &["GEN.MPS-2.5-4A", "GEN.MPS-AUX-1NO1NC"]),
             ("-K1", &["GEN.CT-18A-24DC"]),
             ("-K2", &["GEN.CT-9A-24DC", "GEN.AUX-1NO1NC"]),
             ("-K3", &["GEN.CT-9A-24DC", "GEN.AUX-1NO1NC"]),

@@ -71,9 +71,7 @@ fn the_answer_of_the_importer_is_its_json_or_its_last_error() {
 fn an_upload_whose_import_cannot_start_fails_and_its_file_is_removed() {
     let dir = temp("fail");
     std::fs::create_dir_all(&dir).unwrap();
-    std::fs::write(dir.join("left-over.edz"), b"7z").unwrap();
     let uploads = Uploads::new(config(&dir)).unwrap();
-    assert!(!dir.join("left-over.edz").exists(), "files of an earlier run are removed");
     let (job, path) = uploads.begin("Pilz.edz", "admin");
     assert_eq!((job.id, job.state), (1, JobState::Uploading));
     std::fs::write(&path, b"7z").unwrap();
@@ -88,6 +86,26 @@ fn an_upload_whose_import_cannot_start_fails_and_its_file_is_removed() {
     assert!(job.error.contains("cannot start the importer"), "{}", job.error);
     assert_eq!(job.bytes, 2);
     assert!(!path.exists());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn only_uploads_of_an_earlier_run_are_removed_at_the_start() {
+    let dir = temp("left");
+    std::fs::create_dir_all(&dir).unwrap();
+    let others = ["Siemens.edz", "7.edz", "upload-007.edz", "upload-+7.edz", "upload-12.edz.bak", "upload-12.zip", "notes.txt", "upload-.edz"];
+    for name in others.iter().chain(&["upload-1.edz", "upload-42.edz"]) {
+        std::fs::write(dir.join(name), b"7z").unwrap();
+    }
+    let uploads = Uploads::new(config(&dir)).unwrap();
+    assert!(!dir.join("upload-1.edz").exists() && !dir.join("upload-42.edz").exists(), "uploads of an earlier run are removed");
+    for name in others {
+        assert!(dir.join(name).exists(), "{name} is not an upload");
+    }
+    // A file that came while the server runs is not written over.
+    std::fs::write(dir.join("upload-1.edz"), b"mine").unwrap();
+    let (job, path) = uploads.begin("Pilz.edz", "admin");
+    assert_eq!((job.id, path), (2, dir.join("upload-2.edz")));
     std::fs::remove_dir_all(dir).unwrap();
 }
 

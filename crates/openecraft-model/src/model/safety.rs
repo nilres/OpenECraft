@@ -18,11 +18,15 @@ pub struct Subsystem {
     pub name: String,
     /// Device tags of a channel.
     pub devices: Vec<super::device_ref::DeviceText>,
-    /// Device tags of the second channel of a redundant subsystem; empty: like the
-    /// first.
+    /// Device tags of the second channel of a redundant subsystem.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub channel2: Vec<super::device_ref::DeviceText>,
-    pub category: Category,
+    /// The second channel is identical to the first: its devices are installed twice.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub identical: bool,
+    /// `None`: not chosen yet.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub category: Option<Category>,
     /// Average diagnostic coverage, %; 0: from the `DC` of the devices.
     pub dc: f32,
     /// Operations per year (MTTFd from B10d).
@@ -33,12 +37,11 @@ pub struct Subsystem {
     pub ccf: bool,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Default)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Category {
     B,
     One,
     Two,
-    #[default]
     Three,
     Four,
 }
@@ -82,8 +85,12 @@ impl Pl {
     }
 
     pub fn parse(text: &str) -> Option<Pl> {
-        let t = text.trim().trim_start_matches("PL").trim().to_ascii_lowercase();
-        Pl::ALL.into_iter().find(|p| t.starts_with(p.title()))
+        // "PL e", "e (SIL 3)", "EN ISO 13849-1 PL c": the letter alone, after the word PL where there is one.
+        let t = text.trim().to_ascii_lowercase();
+        let t = t.rsplit_once("pl").map_or(t.as_str(), |x| x.1).trim_start_matches([' ', ':', '=']);
+        let rest = t.get(1..)?.trim_start();
+        let clear = rest.is_empty() || ["(", ",", ";", "cat", "sil"].iter().any(|x| rest.starts_with(x));
+        Pl::ALL.into_iter().find(|p| clear && t.starts_with(p.title()))
     }
 
     /// Safety integrity level of IEC 62061 with the same PFHd range.

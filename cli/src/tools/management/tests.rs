@@ -59,7 +59,7 @@ fn projects_are_archived_converted_and_verified() {
     let dir = temp_dir("mgmt-archive");
     let mut s = demo_session();
     let v = run(&mut s, "check_project_data", json!({})).unwrap();
-    assert_eq!(v["passed"], true);
+    assert_eq!((&v["findings"], &v["check_errors"]), (&json!([]), &json!(known_gaps(s.project().unwrap()).0)));
     s.edit("", |p| { p.devices.insert("-Q99".into(), Default::default()); }).unwrap();
     let v = run(&mut s, "check_project_data", json!({ "repair": true })).unwrap();
     assert_eq!(v["repaired"].as_array().unwrap().len(), 1);

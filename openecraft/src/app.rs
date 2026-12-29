@@ -112,6 +112,7 @@ mod git_ui;
 mod requests_ui;
 mod review_ui;
 mod revisions_ui;
+use openecraft_panes::app::history_ui;
 mod report_blocks_ui;
 use openecraft_panes::app::{report_designer_ui, working_sections_ui};
 mod symbol_editor;
@@ -413,6 +414,7 @@ pub struct App {
     library_masters: library_sync_ui::MasterTrust,
     requests_ui: requests_ui::RequestsUi,
     branches_ui: branches_ui::BranchesUi,
+    history_ui: history_ui::HistoryUi,
     /// The state of the git repository of the project (roadmap 3.29).
     git_ui: git_ui::GitUi,
     git_clone: git_ui::CloneUi,
@@ -882,6 +884,7 @@ impl App {
             library_masters: library_sync_ui::MasterTrust { trusted: trusted_masters, asking: Vec::new() },
             requests_ui: Default::default(),
             branches_ui: Default::default(),
+            history_ui: Default::default(),
             git_ui: git_ui::GitUi::with_answers(git_answers),
             git_clone: Default::default(),
             plugins,

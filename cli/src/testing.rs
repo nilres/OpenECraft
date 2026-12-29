@@ -278,6 +278,13 @@ pub fn session_with(server: &FakeServer) -> Session {
     Session::new(Server { endpoint: Endpoint { url: URL.into(), token: TOKEN.into() }, kind: PortalKind::OpenECraft, chosen: true, credentials: Box::new(NoCredentials), transport: Box::new(server.clone()) })
 }
 
+/// How many errors and warnings of the project are data the shipped parts do not state (`testkit::known_gap`).
+pub fn known_gaps(prj: &openecraft_core::model::Project) -> (usize, usize) {
+    let issues = openecraft_analysis::checked_analysis(prj).issues;
+    let of = |s| issues.iter().filter(|i| i.severity == s && openecraft_core::testkit::known_gap(i)).count();
+    (of(openecraft_core::issue::Severity::Error), of(openecraft_core::issue::Severity::Warning))
+}
+
 pub fn session() -> Session {
     session_with(&FakeServer::default())
 }

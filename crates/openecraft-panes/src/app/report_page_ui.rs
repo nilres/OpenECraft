@@ -47,7 +47,9 @@ pub fn report_info(prj: &Project, an: &Analysis, pi: usize) -> Option<ReportInfo
     let helpers = openecraft_core::report_blocks::helper_columns(kind);
     let cols = table.header_keys().into_iter().map(String::from).zip(table.header_texts().into_iter().map(String::from)).filter(|(k, _)| !helpers.contains(&k.as_str())).collect();
     let groups = openecraft_core::report_blocks::groups(&table, 0);
-    let example = table.tag_columns.iter().find_map(|&c| table.rows.iter().map(|r| r.get(c).map(String::as_str).unwrap_or("")).find(|t| t.starts_with(['=', '+', '-'])).map(String::from));
+    // The first tag of a cell, not an enclosure or a potential (`+CAB1`, `+24V`).
+    let tag = |cell: &str| cell.split([' ', ',']).find(|t| t.starts_with(['=', '+', '-']) && t.contains('-')).map(String::from);
+    let example = table.all_tag_columns().find_map(|c| table.rows.iter().find_map(|r| tag(r.get(c)?)));
     let block = openecraft_core::report_blocks::block_of(prj, pi).map(|i| &prj.report_blocks[i]).map(|b| (b.per_group, b.auto));
     let graphic_cols = openecraft_core::report_blocks::graphic_columns(kind).iter().map(|c| c.to_string()).collect();
     Some(ReportInfo {

@@ -12,7 +12,8 @@ which cite the public EPLAN help only. Issue #1784. Cited code is `master` at `1
 
 Written by Computer C.
 
-**State:** PR 1 open; PR 2 not started.
+**State:** PR 1 merged (#2067); PR 2 open. Left for a follow-up: safety pairs of channels of complete module
+symbols, and signal range in the AutomationML and assignment list exports.
 
 ## Done-when
 
@@ -37,10 +38,16 @@ navigator.
   channels of a card's device description and the missing channels of a symbol family; nothing keeps a point that
   has no symbol, and the open PLC templates of a card's part are not offered (`unplaced::device_functions` leaves
   PLC kinds out).
-- **Safety channels** (E-10-020): only the row `plc.fail_safe`; no pairs, no check.
-- **Supply points tied to channels** (E-10-076, E-10-155): F10.1 PR 2 gave supply points their function
-  definition group; no channel membership.
-- **Adoption of device tags** (E-10-024): not built for PLC points (no search direction).
+- **Safety channels** (E-10-020): PR 2. `plc::safety_pairs`: the fail-safe single points of a card (signal type
+  `F-DI` / `F-DO` or `plc.fail_safe`) that share a channel designation; `plc.active_channel` (545) marks the active
+  one; `terminal_strips_and_plc` reports a pair without an active point or with several, and `duplicate_symbols`
+  counts a pair once.
+- **Supply points tied to channels** (E-10-076, E-10-155): PR 2. A `power_supply` point without a channel
+  designation of its own takes that of the nearest I/O point of its card above it on its page
+  (`plc::supply_channels`).
+- **Adoption of device tags** (E-10-024): PR 2. A single PLC point placed takes the card of its device box, then
+  that of the PLC symbol in the search direction (`ops::adopted_tag`, group of PLC symbols, any letter), then the
+  card placed last; a module symbol keeps a tag of its own.
 - **Bus data on block properties** (E-10-009): belongs to [F10.3](../phase-4-parity/10-plc-bus.md#f10-3).
 
 ## Design
@@ -99,3 +106,4 @@ PR 2 needs PR 1. F10.4 (addressing) may make the signal type of a single-functio
 - A template pairs with a point of its kind (`plc_in` with a PLC input template): a point whose symbol has
   another direction than its template gets no data from it.
 - AutomationML and the assignment list exports do not write signal range yet.
+- Safety pairs are built from single points only: a channel of a complete module symbol has no active flag yet.

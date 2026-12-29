@@ -93,7 +93,7 @@ pub(crate) fn conductors(prj: &Project, nl: &Netlist) -> BTreeMap<usize, usize> 
 /// The two sides a device can have on the bars: the conductors of its feed side (odd
 /// designations, N; even ones of a device fed at them, `turned`) and of its outgoing
 /// side (N'). Terminals have one side. Each side with true for the outgoing one.
-fn sides(prj: &Project, nl: &Netlist, alias: &BTreeMap<usize, usize>, turned: &BTreeSet<u64>, tag: &str) -> Vec<(bool, BTreeSet<usize>)> {
+fn sides(prj: &Project, nl: &Netlist, alias: &BTreeMap<usize, usize>, turned: &crate::sizing::FeedSides, tag: &str) -> Vec<(bool, BTreeSet<usize>)> {
     let symbols: Vec<&SymbolInst> = prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).filter(|s| s.tag == tag).collect();
     let kind = |s: &SymbolInst| crate::functions::kind_of(prj, s);
     let canon = |n: usize| *alias.get(&n).unwrap_or(&n);

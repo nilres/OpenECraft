@@ -156,6 +156,24 @@ fn the_context_commands_of_the_area_are_typed() {
     assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
 }
 
+#[test]
+fn what_is_not_known_is_null_and_named_not_true() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let switch = prj.parts.iter_mut().find(|p| p.number == "GEN.MPS-1.6-2.5A").unwrap();
+    switch.tech_data = switch.tech_data.lines().filter(|l| !l.starts_with("Let-through energy")).collect::<Vec<_>>().join("\n");
+    let mut s = with_project(prj);
+    let sc = run(&mut s, "short_circuit", json!({})).unwrap();
+    assert_eq!(sc["supply_assumed"], true);
+    let q1 = sc["devices"].as_array().unwrap().iter().find(|d| d["device"] == "-Q1").unwrap();
+    // The motor protection switch does not state its let-through energy; its making capacity is derived.
+    assert_eq!((&q1["makes"], &q1["making_capacity_stated"], &q1["withstands"], &q1["result"]), (&json!(true), &json!(false), &Value::Null, &json!("not_verified")));
+    assert_eq!(q1["missing"], json!(["-Q1: not verified, let-through energy for cable -W1 missing"]));
+
+    let blank = json!({ "name": "SF1", "required": "C", "subsystems": [{ "name": "Output", "devices": ["-K1"], "operations": 1000.0 }] });
+    let r = run(&mut s, "safety_functions", json!({ "set": blank })).unwrap();
+    assert_eq!((&r[0]["result"], &r[0]["achieved"], &r[0]["subsystems"][0]["missing"]), (&json!("not_verified"), &Value::Null, &json!(["Output: category missing"])));
+}
+
 /// Read as infinity, such a number made a project that could not be opened again.
 #[test]
 fn a_supply_value_too_large_to_be_kept_is_refused() {

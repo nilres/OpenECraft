@@ -1120,6 +1120,8 @@ SPS-Anschlüsse und Antriebe (F10.1): `set_plc_point` setzt die Funktionsdefinit
 
 SPS-Kanäle (F10.2): `set_plc_point` setzt auch die Kanalbezeichnung eines Anschlusses (`channel`, die Eigenschaft `plc.channel_designation`), seinen Signaltyp (`signal_type`: `DI`, `DO`, `AI`, `AO`, `F-DI`, `F-DO` oder zwei davon wie `DI/DO` für einen Multifunktionsanschluss, `plc.signal_type`), seinen Signalbereich (`signal_range`, `plc.signal_range`) und seinen Datentyp (`data_type`, `plc.data_type`). Ein Anschluss ohne eigenen Wert zeigt den des Anschlusses, den seine Karte mit seiner Bezeichnung behält, dann den der Funktionsschablone des Artikels der Karte, die er füllt: Eine Schablone hat die optionalen Felder `channel`, `signal_type`, `signal_range` und `data_type`. `get_plc_points` gibt `signal_type`, `signal_range` und `placed` aus; ein Anschluss mit zwei Funktionen hat die Art beider (`DI/DO`), Richtung und Adresse bleiben die seines Symbols. `set_plc_card_point` behält einen Anschluss auf einer Karte ohne platziertes Symbol (`card`, `designation` eindeutig auf der Karte, Kanaldaten, `address`, `symbolic`, `comment`; `remove`): `get_plc_points` führt ihn mit `placed: false` auf, und die unplatzierten Funktionen bieten ihn an, bis ein Anschluss der Karte mit seiner Bezeichnung platziert ist. Die offenen SPS-Funktionen des Artikels einer Karte ohne Gerätebeschreibung werden dort ebenfalls angeboten, mit Kanal und Signalbereich.
 
+Sicherheitskanäle, Versorgungsanschlüsse und Übernahme des Kennzeichens (F10.2): Die fehlersicheren Anschlüsse einer Karte (Signaltyp `F-DI` oder `F-DO` oder die Eigenschaft `plc.fail_safe`) mit gleicher Kanalbezeichnung sind ein Sicherheitskanalpaar, dessen einer Anschluss der aktive ist (`set_plc_point` `active`, die Eigenschaft `plc.active_channel`); `get_plc_points` gibt `fail_safe` und `active` aus. `terminal_strips_and_plc` meldet ein Paar ohne aktiven Anschluss oder mit mehreren; die Anschlüsse eines Paars teilen ihre symbolische Adresse, die kein anderer Anschluss und kein anderes Paar verwenden darf. Ein Versorgungsanschluss (`power_supply`) ohne eigene Kanalbezeichnung zeigt den Kanal des nächsten E/A-Anschlusses seiner Karte über ihm auf seiner Seite. Ein einzelner SPS-Anschluss übernimmt beim Platzieren die Karte der Gerätebox, in der er liegt, dann die des SPS-Symbols in der Suchrichtung der Seite (`page.search_direction`, `project.search_direction`), dann die zuletzt platzierte Karte.
+
 Adressbereiche (`areas` eines Moduls in `get_plc_hardware`, als `I0:16`: Eingänge oder Ausgänge, Anfangsbyte, Größe in Bit) werden aus den Anfangsbytes und der Beschreibung einer Karte abgeleitet. `set_plc_card` nimmt `areas`, um sie zu speichern, was auch die Anfangsbytes setzt; ein neues Anfangsbyte verschiebt gespeicherte Bereiche mit, und ein leerer Text kehrt zu den abgeleiteten zurück. `plc_hardware` meldet zwei Karten eines Adressraums, deren Bereiche ein Bit teilen. `terminal_strips_and_plc` meldet eine symbolische Adresse, die von mehr als einem Punkt eines Adressraums verwendet wird, ohne Rücksicht auf Groß- und Kleinschreibung.
 
 Ein Antrieb, eine Ventilinsel oder ein Umrichter an einem Bus, der keine Station ist, hat eigene Busports (`bus_ports` in `get_plc_hardware`: Betriebsmittel, Port, Art, Bussystem, Adresse). `set_bus_port` legt einen an oder ändert ihn, `remove_bus_port` entfernt ihn mit seinen Verbindungen. `connect_ports` und `disconnect_port` nehmen einen Port als `station:port` oder `device:port`; ein Port ohne Bussystem kommt zu dem seiner Verbindung. `plc_hardware` prüft diese Betriebsmittel wie Stationen: eine doppelt verwendete Adresse, ein nicht verbundenes Betriebsmittel, ein Port einer anderen Busart. AutomationML-Dateien enthalten nur Stationen.
@@ -1195,6 +1197,14 @@ an seiner Stelle zeichnen.
 `place_cabinet_device` und `place_accessory` bringen die übrigen Elemente des 3D-Makros mit, in einer Gruppe mit dem
 platzierten Element, und geben sie als `macro_items` aus; ein erneut platziertes Gerät wird nur
 verschoben, auf derselben Fläche mit dem, was darauf montiert ist.
+
+`list_part_variants` gibt die Symbolvarianten aus, die ein EPLAN-Import einem Artikel des Projekts gegeben hat
+(`eplan_variants` der Artikeldaten): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`,
+`placeable`, `warnings`, `unresolved` und den `error` eines Makros, das nicht gelesen werden konnte.
+`set_part_variant_default` macht die `variant` mit diesem Schlüssel zu der, die `place_part` ohne `variant` platziert,
+`remove_part_variant` nimmt sie weg; beide antworten mit der Liste. Die Artikeldaten behalten die Wahl als
+`eplan_choices` (`default`, `removed`), damit ein weiterer Import sie nicht rückgängig macht. Die Funktionstypen der
+Varianten bleiben wie importiert.
 
 `place_part` und `assign_part` fügen das erforderliche Zubehör eines Artikels hinzu, den das Gerät
 noch nicht hatte, und geben das hinzugefügte als `accessories` und das noch wählbare als
@@ -1370,6 +1380,15 @@ oder ein Segment lehnt es ab. `representation` der Antwort nennt die platzierte 
 `set_macro_representation` gibt das Makro mit einer hinzugefügten Art aus Elementen
 einer Seite (`ids`), Elementen eines Montageplans oder den geplanten Betriebsmitteln
 eines `segment` zurück, ohne das Projekt zu ändern.
+
+In einem Makroprojekt (Projekteigenschaft `project.macro_project` auf `true`) macht
+`define_macro_box` Elemente einer Zeichnungsseite (`ids`) zu einem Makrokasten mit
+`name`, `variant` und `representation` (`multi_line` oder `single_line`, Standard die der
+Seite), und `generate_macros` gibt die Makros des Projekts zurück, ohne es zu ändern:
+jeder Makrokasten ein Fenstermakro, jede Seite mit `page.macro_name` ein Seitenmakro,
+Makrokästen eines Namens seine Varianten und Darstellungsarten (`macros`, `files`,
+`library`). Reihenfolge und Inhalt sind für dasselbe Projekt gleich. Das
+Kommandozeilenwerkzeug `generate_macro_files` schreibt die Dateien in `folder`.
 
 Ein Makro mit Parametern nimmt auch sie in `values` an, als Zeichenketten, Zahlen oder
 Wahrheitswerte, und `preset` nennt einen seiner Wertesätze. Werte, die keine Kombination des
