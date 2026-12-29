@@ -28,14 +28,21 @@ pub fn area_from(prj: &Project, strip: &str, id: u64) -> Result<Area, String> {
     Ok(found)
 }
 
-fn points(prj: &Project, s: &SymbolInst) -> usize {
-    prj.symbol(&s.sym).map_or(0, |d| d.pins.len())
+/// The connection points each of the drawings `drawn` of a terminal shows, by their places: all of them, but in one of
+/// several drawings that names some of its points only those (as [`super::distributed::findings`] reads them).
+fn points(prj: &Project, drawn: &[&SymbolInst]) -> Vec<Vec<usize>> {
+    let of = |s: &&SymbolInst| {
+        let all = 0..prj.symbol(&s.sym).map_or(0, |d| d.pins.len());
+        let named: Vec<usize> = all.clone().filter(|&i| s.pins.get(i).is_some_and(|p| !p.is_empty())).collect();
+        if drawn.len() > 1 && !named.is_empty() { named } else { all.collect() }
+    };
+    drawn.iter().map(of).collect()
 }
 
 /// What `area` needs of its part ([`Wanted::fits`]).
 pub fn wanted(prj: &Project, area: &Area) -> Wanted {
     let pieces = prj.pieces();
-    let of = |t: &Terminal| (t.key.clone(), drawings(prj, t, &pieces).iter().map(|s| points(prj, s)).sum(), is_pe_symbol(&symbol_of(prj, t).sym));
+    let of = |t: &Terminal| (t.key.clone(), points(prj, &drawings(prj, t, &pieces)).iter().map(Vec::len).sum(), is_pe_symbol(&symbol_of(prj, t).sym));
     Wanted { terminals: area.terminals.iter().map(of).collect() }
 }
 
@@ -83,14 +90,18 @@ pub fn take_points(prj: &mut Project, strip: &str, id: u64) -> Result<Vec<(u64, 
     let mut out = Vec::new();
     for (i, t) in area.filled().iter().enumerate() {
         let mut given = template_points(&part, i).into_iter();
-        let counts: Vec<usize> = drawings(prj, t, &pieces).iter().map(|s| points(prj, s)).collect();
-        if given.len() == 0 || counts.iter().sum::<usize>() != given.len() {
+        let shown = points(prj, &drawings(prj, t, &pieces));
+        if given.len() == 0 || shown.iter().map(Vec::len).sum::<usize>() != given.len() {
             continue;
         }
         let places = std::iter::once((t.page, t.sym)).chain(pieces.get(&t.id).into_iter().flatten().copied());
-        for ((page, sym), n) in places.zip(counts) {
-            let new: Vec<String> = given.by_ref().take(n).collect();
+        for ((page, sym), at) in places.zip(shown) {
             let s = if page == OFF_PAGE { prj.unplaced_function_mut(t.id).expect("a terminal of this project") } else { &mut prj.pages[page].symbols[sym] };
+            let mut new = s.pins.clone();
+            new.resize(new.len().max(at.last().map_or(0, |i| i + 1)), String::new());
+            for (i, point) in at.into_iter().zip(given.by_ref()) {
+                new[i] = point;
+            }
             if s.pins != new {
                 out.push((s.id, std::mem::replace(&mut s.pins, new)));
             }
