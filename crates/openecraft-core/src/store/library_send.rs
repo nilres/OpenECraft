@@ -744,15 +744,22 @@ fn clear<'a>(fs: &dyn FileSystem, files: impl Iterator<Item = &'a PathBuf>) {
 /// The two sides of a send of the items of `standard` of the project `prj` (in the folder `folder`) to the library in
 /// `target` (a folder or a file in it): the master's folder, the project's side and the master's.
 pub fn sides(fs: &dyn FileSystem, prj: &crate::model::Project, folder: Option<&Path>, target: &Path, standard: &str) -> Result<(PathBuf, Side, Side), String> {
+    let (target, master) = target_side(fs, folder, target, standard, &|| false)?;
+    Ok((target, library_sync::our_side(fs, prj, folder, standard)?, master))
+}
+
+/// The master's folder and side of [`sides`]: all that is read of the target, which may be on a slow share. `cancelled` as
+/// for [`library_sync::source_side`].
+pub fn target_side(fs: &dyn FileSystem, folder: Option<&Path>, target: &Path, standard: &str, cancelled: &dyn Fn() -> bool) -> Result<(PathBuf, Side), String> {
     // A sync also reads a project in one file; items are sent only into a folder.
     let target = library_sync::folder_of(fs, target)?;
-    let sides = library_sync::sides(fs, prj, folder, &target, standard)?;
+    let read = library_sync::source_side(fs, &target, standard, cancelled)?;
     let place = |dir: &Path| fs.canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf());
-    if folder.is_some_and(|own| place(own) == place(&sides.0)) {
+    if folder.is_some_and(|own| place(own) == place(&read.0)) {
         return Err(tr("The project cannot send its library items to its own folder").to_string());
     }
-    fits(fs, &sides.0)?;
-    Ok(sides)
+    fits(fs, &read.0)?;
+    Ok(read)
 }
 
 /// The answer of the tool `publish_library`: every item that is not the same on both sides with whether it was sent (in

@@ -310,7 +310,7 @@ pub(super) fn relay_ahead(prj: &Project, nl: &Netlist, p: PinRef, turned: &FeedS
     if !passes_current(prj, s) {
         return None;
     }
-    let n = *nl.pin_net.get(&(s.id, partner_pin(s, p.pin)?))?;
+    let n = *nl.pin_net.get(&(s.id, partner_pin(prj, s, p.pin)?))?;
     if !seen.insert(n) {
         return None;
     }

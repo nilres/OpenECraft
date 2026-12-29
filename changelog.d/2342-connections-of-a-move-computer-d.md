@@ -1,0 +1,1 @@
+- **Less work after a move in large projects:** a symbol moved with its wires has its connections looked at again on its own page, no longer through the whole project and every page of the potentials it is on (#2342).
