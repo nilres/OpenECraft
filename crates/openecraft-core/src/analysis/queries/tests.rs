@@ -87,6 +87,10 @@ fn a_field_network_is_planned_as_the_legacy_function_does() {
     assert_queries(&mut q, &prj, "field");
     let conns = conns_of(&prj);
     assert!(q.field(&prj, &conns).cable("-W1").is_some_and(|c| c.routed()));
+    // The mark is a property row: the plan follows it.
+    prj.put_cable_value("-W1", crate::model::Cable::FIXED_LENGTH, "true");
+    assert_queries(&mut q, &prj, "known length");
+    assert!(q.field(&prj, &conns).cable("-W1").is_some_and(|c| c.known.is_some()));
 }
 
 #[test]
