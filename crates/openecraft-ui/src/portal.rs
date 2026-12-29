@@ -12,7 +12,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::icons::{self, Icon};
 use openecraft_parts::api::{Accessories, PartQuery};
 use openecraft_parts::portal::{check_updates, lifecycle_from_key, top_group_from_key, Attachment, Catalog, Facet, HistoryEntry, Lifecycle, PartUpdate, SearchResult, Sort};
-use openecraft_parts::{date_from_unix, productgroups, Part, PRODUCT_GROUPS};
+use openecraft_parts::{date_from_unix, productgroups, Part};
 use std::collections::BTreeSet;
 
 /// Parts per result page.
@@ -316,12 +316,15 @@ fn attribute_value_text(value: &str) -> String {
 
 /// Group names are stored in English; known ones are shown translated.
 pub fn group_text(value: &str) -> String {
-    let own = PRODUCT_GROUPS.iter().flat_map(|(g, subs)| std::iter::once(*g).chain(subs.iter().copied()));
-    let eplan = productgroups::GROUPS.iter().chain(productgroups::SUBGROUPS).map(|(_, n)| *n);
-    match own.chain(eplan).find(|n| n.eq_ignore_ascii_case(value)) {
-        Some(n) => tr(n).to_string(),
-        None => value.to_string(),
-    }
+    let mut known = productgroups::known_groups().chain(productgroups::known_subgroups(""));
+    known.find(|n| n.eq_ignore_ascii_case(value)).map_or_else(|| value.to_string(), |n| tr(n).to_string())
+}
+
+/// The value stored for a typed group name: the first of the `known` English names shown as
+/// `text` in the user's language, else `text` as typed.
+pub fn stored_group(text: &str, mut known: impl Iterator<Item = &'static str>) -> String {
+    let typed = text.trim().to_lowercase();
+    known.find(|n| tr(n).to_lowercase() == typed).map_or_else(|| text.to_string(), str::to_string)
 }
 
 /// Translated text of a facet value.

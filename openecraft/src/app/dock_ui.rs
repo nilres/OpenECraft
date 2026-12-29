@@ -160,6 +160,7 @@ impl App {
             PaneRequest::Close(p) => dock::close(&mut self.dock, p),
             PaneRequest::Help(p) => self.help_for(p),
             PaneRequest::AddNew(p, new) => {
+                self.projects.open_for(new, self.current);
                 let tree = match host {
                     None => Some(&mut self.dock),
                     Some(id) => self.shell.windows.get_mut(id).map(|w| &mut w.tree),
@@ -622,6 +623,7 @@ impl App {
                 }
             }
             T::ReplayConflicts => {
+                super::windows::name_line(ui, self.name_among_others(self.current).as_deref());
                 let out = super::replay_ui::replay_pane(&mut self.session, &mut self.replay_ui, ui);
                 let ctx = ui.ctx().clone();
                 if let Some(n) = out.notice {

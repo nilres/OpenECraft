@@ -39,13 +39,17 @@ function partInput(f, kind, part, open) {
     // Text, so that both decimal separators work.
     case "number": case "int": return '<input id="' + id + '" inputmode="' + (kind === "int" ? "numeric" : "decimal") + '" value="' + esc(v === 0 ? "" : v) + '">';
     case "maker": return '<input id="' + id + '" list="pf-makers" value="' + esc(v) + '">';
-    case "group": case "subgroup": return '<input id="' + id + '" list="pf-' + kind + 's" value="' + esc(v) + '">';
+    case "group": case "subgroup": return '<input id="' + id + '" list="pf-' + kind + 's" value="' + esc(t(v)) + '">';
     case "catalog": return '<select id="' + id + '"><option value="">' + esc(t("Without catalog")) + "</option>" +
       open.map(c => '<option value="' + esc(c.id) + '"' + ((v || "").toLowerCase() === c.id.toLowerCase() ? " selected" : "") + ">" + esc(c.name + " (" + c.manufacturer + ")") + "</option>").join("") + "</select>";
     case "top_group": case "lifecycle": return '<select id="' + id + '">' + keys(kind).map(k => '<option value="' + esc(k) + '"' + (k === v ? " selected" : "") + ">" + esc(key(kind, k)) + "</option>").join("") + "</select>";
     default: return '<input id="' + id + '" value="' + esc(v) + '">';
   }
 }
+
+/// The value to store for the text `v` of a group field: the English name of a known group typed in the language of
+/// the page, `was` for the text it was shown as (two groups may have the same translation).
+function storedGroup(kind, v, was) { return v === t(was) ? was : T.keys["stored_" + kind + ":" + v.toLowerCase()] || v; }
 
 /// Values of the facets of all parts (manufacturers, groups), for suggestions.
 async function facetValues() {
@@ -83,7 +87,7 @@ async function partForm(p) {
   html += '<div class="box wide"><h3>' + esc(t("Links")) + '</h3><p class="muted">' + esc(t("Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current.")) + "</p>" +
     linksEditor("pf-links", part.links) + "</div>";
   html += '</div><div class="buttons sticky"><button class="primary">' + esc(t("Save")) + '</button><button type="button" id="pf-cancel">' + esc(t("Cancel")) + '</button><span id="pf-msg"></span></div></form>';
-  html += datalist("pf-makers", values.manufacturer.concat(Object.values(catalogManufacturers))) + datalist("pf-groups", values.group) + datalist("pf-subgroups", values.subgroup);
+  html += datalist("pf-makers", values.manufacturer.concat(Object.values(catalogManufacturers))) + datalist("pf-groups", values.group.map(t)) + datalist("pf-subgroups", values.subgroup.map(t));
   content(html);
   const el = id => document.getElementById(id);
   // Showing the part again also shows it when the address did not change.
@@ -99,7 +103,7 @@ async function partForm(p) {
     for (const [, fields] of PART_FIELDS) {
       for (const [f, , kind] of fields) {
         const v = el("pf-" + f).value;
-        next[f] = kind === "number" ? (parseFloat(String(v).replace(",", ".")) || 0) : kind === "int" ? Math.max(1, parseInt(v, 10) || 1) : kind === "area" ? v.trim() : v.trim();
+        next[f] = kind === "number" ? (parseFloat(String(v).replace(",", ".")) || 0) : kind === "int" ? Math.max(1, parseInt(v, 10) || 1) : kind === "group" || kind === "subgroup" ? storedGroup(kind, v.trim(), part[f] || "") : v.trim();
       }
     }
     next.links = readLinks("pf-links");

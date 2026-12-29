@@ -8,7 +8,7 @@ use std::collections::BTreeSet;
 
 use crate::geom::{p, P};
 use crate::model::{Page, Project, SymbolInst};
-use crate::symbols::SymbolDef;
+use crate::symbols::{Func, SymbolDef};
 
 /// Coordinates closer than this are one line, and a coordinate this close to the grid
 /// is on it.
@@ -107,6 +107,15 @@ impl SnapLines {
     pub fn snap_from(&self, d: P, points: &[P], grid: f32) -> P {
         let (xs, ys): (Vec<f32>, Vec<f32>) = points.iter().map(|q| (q.x, q.y)).unzip();
         p(nearest_from(&self.xs, d.x, &xs, grid), nearest_from(&self.ys, d.y, &ys, grid))
+    }
+
+    /// Where the symbol `inst` of `def` goes for the point `q`: from its connection points; one
+    /// without any, or a device connection point, snaps itself.
+    pub fn snap_symbol(&self, q: P, def: &SymbolDef, inst: &SymbolInst, grid: f32) -> P {
+        match pins_at_origin(def, inst) {
+            pins if pins.is_empty() || def.func == Func::Connection => self.snap(q, grid),
+            pins => self.snap_from(q, &pins, grid),
+        }
     }
 }
 
