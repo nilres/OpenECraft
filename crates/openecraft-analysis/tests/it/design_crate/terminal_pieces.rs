@@ -356,8 +356,10 @@ fn a_terminal_is_distributed_until_all_its_points_are_drawn() {
 fn a_piece_with_points_of_its_own_has_clamps_of_its_own() {
     let found = |prj: &Project, check: &str| -> Vec<String> { openecraft_analysis::checked_analysis(prj).issues.iter().filter(|i| i.check == check).map(|i| i.message()).collect() };
     let (mut prj, x1, _) = with_points("a b c d");
+    // Two wires at one point share a twin ferrule otherwise, which the check takes.
+    prj.layout.twin_ferrules = false;
     let page = prj.pages.len() - 1;
-    let piece = placement_ops::place(&mut prj, x1, page, "term", p(160.0, 40.0), 0, false).unwrap().id;
+    let piece = placement_ops::place(&mut prj, x1, page, "term", p(60.0, 40.0), 0, false).unwrap().id;
     let k3 = add(&mut prj, page, "coil", "-K3", "", 10.0);
     wire(&mut prj, page, (k3, 1), (piece, 0));
     prj.sync_device_ids();
