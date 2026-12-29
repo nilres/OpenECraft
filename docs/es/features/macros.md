@@ -56,6 +56,13 @@ con identificadores propios y un paso de deshacer propio. Tab (*Ajustes › Ataj
 siguiente, cuyo nombre aparece en la indicación; las variantes que no aceptan los valores dados se saltan. Esc o un clic
 derecho termina y selecciona la macro colocada en último lugar.
 
+**Objetos de una caja de macro**: con algo seleccionado en la página abierta, *Incluir la selección* en la lista **Cajas de macro (n)**
+lo incluye en una caja, y *Sacar la selección* lo libera; nada se mueve en la página. Un objeto está como máximo en una caja, y una
+caja nunca queda vacía. Lo que contiene una caja es lo que selecciona *Mostrar*, lo que toma al guardarla en la biblioteca y lo que
+sustituye una actualización. El campo sobre la lista la filtra por macro, página o estado. Comandos: `set_macro_box_items`
+(`macro_box`, `add`, `release`) y `remove_macro_boxes` (`macro_box`, `name` o `all`), que elimina cajas y deja sus elementos, para un
+proyecto que se vaya a entregar sin ellas.
+
 **Equipos que el proyecto ya tiene**: con *Identificadores nuevos* los equipos de una macro reciben los siguientes
 identificadores libres; con *Conservar los identificadores* sus funciones se unen al equipo del mismo identificador, una
 función principal más como función auxiliar, y el equipo conserva sus artículos y datos. Los cables reciben en ambos casos

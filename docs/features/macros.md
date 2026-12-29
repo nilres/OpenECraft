@@ -47,6 +47,12 @@ with device tags and an undo step of its own. Tab (*Settings › Keyboard shortc
 name of the variant in the hint; variants that do not take the values given are passed over. Esc or a right click finishes
 and selects the macro placed last.
 
+**Objects of a macro box**: with something selected on the open page, *Add selection* in the list **Macro boxes (n)** takes it into a
+box, and *Take selection out* releases it; nothing moves on the page. An object is in one box at most, and a box is never left empty.
+What a box holds is what *Show* selects, what saving it back takes, and what an update replaces. The field above the list
+filters it by macro, page or state. Commands: `set_macro_box_items` (`macro_box`, `add`, `release`), and `remove_macro_boxes`
+(`macro_box`, `name` or `all`), which removes boxes and leaves their items, for a project that is to be handed over without them.
+
 **Devices the project has already**: with *New tags* the devices of a macro get the next free tags; with *Keep the tags*
 its functions join the device of the same tag, a further main function of it as an auxiliary one, and the device keeps its
 parts and data. Cables get tags of their own either way. With *Tags to be numbered later* they get tags

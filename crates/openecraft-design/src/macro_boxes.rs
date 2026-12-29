@@ -657,6 +657,45 @@ pub fn save_to_library(prj: &mut Project, page_i: usize, id: u64, lib: &mut Macr
     Ok(!other)
 }
 
+/// Takes the items `add` of page `page_i` into the box `id`, out of any other box they are in, and the items `release` out of
+/// it; nothing moves on the page. Gives how many changed. Refused for the box of a generated page, for an item the page does not
+/// have and when nothing would be left in the box or in one the items come from.
+pub fn set_items(prj: &mut Project, page_i: usize, id: u64, add: &BTreeSet<u64>, release: &BTreeSet<u64>) -> Result<usize, String> {
+    let page = &prj.pages[page_i];
+    let b = page.macro_boxes.iter().find(|b| b.id == id).ok_or_else(|| tr("Unknown macro box").to_string())?;
+    if b.made_by.is_some() {
+        return Err(tr_fmt!("Page {} is generated and cannot be edited", page.name));
+    }
+    let there: BTreeSet<u64> = ops::all_ids(page).into_iter().collect();
+    if let Some(gone) = add.iter().chain(release).find(|i| !there.contains(i)) {
+        return Err(tr_fmt!("No item with id {} on page {}", gone, page.name));
+    }
+    let of_generated = |i: &u64| page.macro_boxes.iter().any(|x| x.made_by.is_some() && x.items.contains(i));
+    if add.iter().any(of_generated) {
+        return Err(tr_fmt!("Page {} is generated and cannot be edited", page.name));
+    }
+    let mut boxes = page.macro_boxes.clone();
+    let mut changed = 0;
+    for x in &mut boxes {
+        let mut items = x.items.clone();
+        items.retain(|i| if x.id == id { !release.contains(i) } else { !add.contains(i) });
+        if x.id == id {
+            let more: Vec<u64> = add.iter().filter(|i| !items.contains(i) && !release.contains(i)).copied().collect();
+            changed = x.items.len() - items.len() + more.len();
+            items.extend(more);
+        }
+        let had = x.items.iter().any(|i| there.contains(i));
+        if had && !items.iter().any(|i| there.contains(i)) {
+            return Err(tr_fmt!("Nothing would be left in the macro box of {}: remove the box instead", x.name));
+        }
+        x.items = items;
+    }
+    if boxes != prj.pages[page_i].macro_boxes {
+        prj.pages[page_i].macro_boxes = boxes;
+    }
+    Ok(changed)
+}
+
 /// Removes a box; its items stay on the page. That of a generated page stays too.
 pub fn remove(prj: &mut Project, page_i: usize, id: u64) -> bool {
     let before = prj.pages[page_i].macro_boxes.len();

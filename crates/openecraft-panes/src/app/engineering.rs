@@ -72,6 +72,8 @@ pub struct EngineeringUi {
     /// What working sections keep of the card shown, and of the macro boxes.
     pub card_kept: super::remote_ui::Answers,
     pub boxes_kept: super::remote_ui::Answers,
+    /// The text the list of the macro boxes is filtered by.
+    pub boxes_filter: String,
 }
 
 pub enum MacroAction {
@@ -83,6 +85,8 @@ pub enum MacroAction {
     GotoBox(usize, u64),
     SaveBox(steps::BoxAt),
     RemoveBox(steps::BoxAt),
+    /// The selection of the open page goes into the box, or out of it (`true`).
+    BoxItems { id: u64, release: bool },
 }
 
 /// What the window does after the Macros pane.
@@ -191,6 +195,10 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                     if boxes.is_empty() {
                         ui.weak(tr("Macros inserted from now on are recorded as macro boxes."));
                     }
+                    if boxes.len() > 1 {
+                        ui.add(egui::TextEdit::singleline(&mut st.boxes_filter).hint_text(tr("Filter…")).desired_width(200.0)).on_hover_text(tr("Macro, page or state"));
+                    }
+                    let wanted = if boxes.len() > 1 { st.boxes_filter.trim().to_lowercase() } else { String::new() };
                     egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
                         for (pi, id, name, st) in &boxes {
                             let page = &session.prj.pages[*pi].name;
@@ -199,6 +207,9 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                                 macro_boxes::State::Outdated => (tr("changed in the library"), crate::style::warning()),
                                 macro_boxes::State::Missing => (tr("not in the library"), crate::style::error()),
                             };
+                            if !wanted.is_empty() && ![name.as_str(), page.as_str(), state].iter().any(|t| t.to_lowercase().contains(&wanted)) {
+                                continue;
+                            }
                             ui.horizontal(|ui| {
                                 if icons::button(ui, Icon::Next, tr("Show")).clicked() {
                                     out.action = Some(MacroAction::GotoBox(*pi, *id));
@@ -221,6 +232,14 @@ pub fn macros_pane(session: &Session, lib: &mut MacroLibrary, st: &mut Engineeri
                                 }
                                 if icons::button(ui, Icon::Save, tr("Save the box content as the macro in the library")).clicked() {
                                     out.action = Some(MacroAction::SaveBox(at(*pi, *id)));
+                                }
+                                if selection && *pi == session.page {
+                                    if ui.small_button(tr("Add selection")).on_hover_text(tr("Take the selection into the macro box")).clicked() {
+                                        out.action = Some(MacroAction::BoxItems { id: *id, release: false });
+                                    }
+                                    if ui.small_button(tr("Take selection out")).on_hover_text(tr("Take the selection out of the macro box; its items stay on the page")).clicked() {
+                                        out.action = Some(MacroAction::BoxItems { id: *id, release: true });
+                                    }
                                 }
                                 if icons::button(ui, Icon::Close, tr("Remove the macro box (its items stay)")).clicked() {
                                     out.action = Some(MacroAction::RemoveBox(at(*pi, *id)));
