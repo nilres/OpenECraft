@@ -230,6 +230,8 @@ each core and `missing`.
 `cable.alternative_cross_section`. The cable in short comes from its data: `cable.size` (`4G1.5 mm²` with a protective core, else
 `4x1.5 mm²`), `cable.type_size` with the type before it unless the type names the size already, and `cable.size_length` and
 `cable.type_size_length` with the length in the unit of cable lengths. Without cores or a cross-section the size stays empty.
+The check *Alternative cross-section of cables* names a pair more than one AWG size apart, such as `16 AWG` beside `2.5 mm²`;
+a value that is no single size is reported as not verified.
 
 The *Rated voltage* of a cable is that of its part, or the one entered in the window *Cables* (`set_cable --voltage "300/500 V"`);
 of two values the one between the conductors counts. Choosing another part that states a voltage clears the entry. The check

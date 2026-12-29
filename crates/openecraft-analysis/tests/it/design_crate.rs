@@ -4,6 +4,7 @@ mod cable_numbering;
 mod cable_ends;
 mod cable_selection;
 mod cable_voltage;
+mod second_cross_section;
 mod cablegen;
 mod climate;
 mod conndef;

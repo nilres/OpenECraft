@@ -63,6 +63,7 @@ pub mod references;
 pub mod routing;
 pub mod routing3d;
 pub mod rules;
+pub mod second_cross_section;
 pub mod section_cut;
 pub mod shortcircuit;
 pub mod shortest;

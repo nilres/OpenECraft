@@ -248,6 +248,8 @@ vistas la leen como `cable.alternative_cross_section`. El cable en breve sale de
 conductor de protección, si no `4x1.5 mm²`), `cable.type_size` con el tipo delante salvo que este ya nombre el tamaño, y
 `cable.size_length` y `cable.type_size_length` con la longitud en la unidad de las longitudes de cables. Sin conductores o sin
 sección el tamaño queda vacío.
+La comprobación *Sección alternativa de los cables* nombra una pareja separada por más de un tamaño AWG, por ejemplo `16 AWG` junto a
+`2.5 mm²`; un valor que no es un tamaño único se indica como no verificado.
 
 La *Tensión nominal* de un cable es la de su artículo o la introducida en la ventana *Cables* (`set_cable --voltage "300/500 V"`);
 de dos valores cuenta la que hay entre los conductores. Elegir otro artículo que indica una tensión borra la entrada. La comprobación
