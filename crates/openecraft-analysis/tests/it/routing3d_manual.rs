@@ -1,7 +1,7 @@
 use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::model::routing3d::{ControlPoint, Joint, RouteKind, Surface};
 use openecraft_core::model::Project;
-use openecraft_core::panel::{self, EnclosureExt, Face, ItemKind};
+use openecraft_core::panel::{self, EnclosureExt, Face, ItemKind, PanelItem};
 use openecraft_core::parts::vec3::{add, dist, scale, sub, V3};
 use openecraft_core::routing3d::{controls, grid, manual, remove_control, RoutedItem};
 use openecraft_core::sample::demo_project;
@@ -864,26 +864,36 @@ fn only_the_ends_of_wires_laid_by_hand_go_along_with_a_device() {
     }
 }
 
-/// What is moved and moved back leaves the routes laid by hand as they were, also what they tell.
+/// A device or cable duct moved and moved back leaves the routes laid by hand as they were, also what they tell.
 #[test]
 fn a_route_laid_by_hand_goes_back_to_its_place_with_what_drove_it_away() {
-    let mut prj = demo_project();
-    let keys = [LEAD, FIRST, SECOND];
-    for key in keys {
-        led_through(&mut prj, key, &[(20.0, 480.0)]);
-    }
-    let state = |prj: &Project| {
-        let an = openecraft_analysis::checked_analysis(prj);
-        (keys.map(|key| an.routing.item(key).unwrap().points.clone()), an.routing.problems.iter().map(|p| p.message.clone()).collect::<Vec<_>>())
-    };
-    let was = state(&prj);
-    for (by, back) in [(25.0, false), (-25.0, true)] {
-        let an = Analysis::build(&prj);
-        manual::remember(&mut prj, &an.routing);
-        // The cable duct left of the devices, and the wires in it.
-        prj.layout.enclosures[0].items.iter_mut().find(|i| i.kind == ItemKind::Duct && i.h > i.w && i.x < 100.0).unwrap().x += by;
-        let now = state(&prj);
-        assert_eq!(now == was, back, "{was:?} {now:?}");
+    let contactor = |i: &PanelItem| i.kind == ItemKind::Device && i.tag == "-K1";
+    let left = |i: &PanelItem| i.kind == ItemKind::Duct && i.h > i.w && i.x < 100.0;
+    let upper = |i: &PanelItem| i.kind == ItemKind::Duct && i.w > i.h && i.y == 250.0;
+    let out = [LEAD, FIRST, SECOND];
+    let into = ["-Q1:2|-K1:1", "-Q1:4|-K1:3", "-Q1:6|-K1:5"];
+    let moves: [([&str; 3], (f32, f32), &dyn Fn(&PanelItem) -> bool, [f32; 2]); 3] =
+        [(out, (530.0, 500.0), &contactor, [20.0, 0.0]), (out, (20.0, 300.0), &left, [10.0, 0.0]), (into, (300.0, 500.0), &upper, [0.0, 12.0])];
+    for (keys, place, which, by) in moves {
+        let mut prj = demo_project();
+        let moved = prj.layout.enclosures[0].items.iter().position(which).unwrap();
+        for key in keys {
+            led_through(&mut prj, key, &[place]);
+        }
+        let state = |prj: &Project| {
+            let an = Analysis::build(prj);
+            keys.map(|key| an.routing.item(key).map(|i| (i.points.clone(), i.control_error.clone())))
+        };
+        let was = state(&prj);
+        for sign in [1.0, -1.0] {
+            let an = Analysis::build(&prj);
+            let before = manual::Before::of(&prj, 0).unwrap();
+            manual::remember(&mut prj, &an.routing);
+            let item = &mut prj.layout.enclosures[0].items[moved];
+            (item.x, item.y) = (item.x + sign * by[0], item.y + sign * by[1]);
+            manual::go_along(&mut prj, &an.routing, &before);
+        }
+        assert_eq!(state(&prj), was, "{keys:?} {place:?}");
     }
 }
 

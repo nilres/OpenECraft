@@ -2565,7 +2565,9 @@ fn route_reaching(prj: &Project, wiring: &mut [RoutedWire], mut jobs: Vec<Job>, 
                 tight.extend(&told.tight);
                 detours.extend(&told.detours);
                 followed |= told.beside;
-                hand_legs.push(HandLeg { points: relative(&points), free: space.way_along(points.clone(), &req).free, ..told });
+                // One that stays keeps its free length too: a cable duct moved and moved back changes nothing of it.
+                let free = if stays { told.free } else { space.way_along(points.clone(), &req).free };
+                hand_legs.push(HandLeg { points: relative(&points), free, ..told });
             }
             let radii = match tighter_bends.filter(|_| hand.is_some()) {
                 Some(least) => space.bend_radii(&points, least, radius, &req),

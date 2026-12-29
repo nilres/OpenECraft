@@ -2592,13 +2592,20 @@ impl Laying<'_> {
             let most = if auto || open { DETOUR } else { self.automatic.free_factor };
             for cut in (0..JOINS).map(|k| 0.5 * step * k as f32).chain(farther).filter(|cut| *cut <= room.max(0.0)) {
                 let at = between(lane, cut, beside);
-                let on = norm(sub(at[0], at[1]));
+                // (From a slanted stretch any way: the cable ducts lead on at right angles.)
+                let on = Some(norm(sub(at[0], at[1]))).filter(|on| auto || open || on.iter().any(|v| v.abs() > 0.98)).unwrap_or_default();
                 let way = if i == 0 { self.in_ducts_round(q, at[0], [true, false], [[0.0; 3], on], most) } else { self.in_ducts_round(at[0], q, [false, true], [on, [0.0; 3]], most) };
                 if let Some(mut way) = way {
                     if i == 1 {
                         way.points.reverse();
                     }
                     let clear = self.beside(&way.points) == Some(0.0);
+                    // Not with less room for its bends than straight on: aslant to the device it would be bent tighter for hardly less outside.
+                    let bent = grid::simplify(way.points.iter().chain(at.get(1)).copied().collect());
+                    let roomy = self.bends_fit(&bent, [None; 2]) && !(way.leans && self.bare(&way.points) + FAR_OUTSIDE > bare);
+                    if !(auto || open || direct.is_none() || roomy) {
+                        continue;
+                    }
                     if clear || best.is_none() {
                         best = Some((way.cost, way.points, cut));
                     }
