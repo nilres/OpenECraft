@@ -320,6 +320,7 @@ Identifying letter	Kódové písmeno
 Illuminance of the ceiling	Osvětlenost stropu
 Illuminance of the walls	Osvětlenost stěn
 Image	Obrázek
+Images (PNG, JPEG)	Obrázky (PNG, JPEG)
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje hardwarovou konfiguraci PLC z AutomationML (např. exportovanou z TIA Portal): stanice, moduly, adresy, podsítě, spojení portů a komentáře proměnných
 Inch	Palec
@@ -1052,6 +1053,7 @@ strip {} mm, {}	odizolovat {} mm, {}
 the disk is full	disk je plný
 the file exists already	soubor již existuje
 this is a folder	toto je složka
+unknown	neznámá
 yes	ano
 {} %	{} %
 {} (spare)	{} (rezerva)

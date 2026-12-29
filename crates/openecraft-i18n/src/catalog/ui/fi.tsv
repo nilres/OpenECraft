@@ -4,7 +4,7 @@
 (no product group)	(ei tuoteryhmää)
 (no supplier)	(ei toimittajaa)
 2D front view	2D-etunäkymä
-2D front view (SVG)	2D-etunäkymä (SVG)
+2D front view (SVG, DXF)	2D-etunäkymä (SVG, DXF)
 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D-malli (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	Asennuslevyn erillinen malli (kuten Rittalin CAD-mallien CAD_MPL-tiedosto): sen leveydestä ja korkeudesta tulee levyn koko, keskitettynä koteloon
 A short title for the problem (optional)	Lyhyt otsikko ongelmalle (valinnainen)
@@ -81,8 +81,9 @@ Group by	Ryhmittelyperuste
 Hides this form and takes a screenshot of the window as it is now	Piilottaa tämän lomakkeen ja ottaa kuvakaappauksen ikkunasta sellaisena kuin se nyt on
 Identifying letter of devices using this part (K, Q, S …)	Tätä osaa käyttävien laitteiden tunnuskirjain (K, Q, S …)
 Import LDT / IES…	Tuo LDT / IES…
+Import PNG / JPG…	Tuo PNG / JPG…
 Import STL / OBJ / STEP / IGES / IFC / JT…	Tuo STL / OBJ / STEP / IGES / IFC / JT…
-Import SVG…	Tuo SVG…
+Import SVG / DXF…	Tuo SVG / DXF…
 Import its model…	Tuo sen malli…
 In the door in front of the part when it is mounted on the mounting plate	Ovessa osan edessä, kun se on asennettu asennuslevylle
 In the door, when they differ from the cutouts	Ovessa, kun ne poikkeavat aukoista
@@ -136,6 +137,7 @@ Place by clicking into the view	Sijoita napsauttamalla näkymää
 Placing	Sijoittelu
 Plan symbol	Tasopiirrossymboli
 Prices / other	Hinnat / muut
+Product picture	Tuotekuva
 Remember sign-in	Muista kirjautuminen
 Remember token on this computer	Muista tunniste tällä tietokoneella
 Remove all	Poista kaikki
@@ -152,6 +154,7 @@ Reports are public. A GitHub account is needed to submit them.	Raportit ovat jul
 Restricted areas: {}	Kielletyt alueet: {}
 Retake screenshot	Ota kuvakaappaus uudelleen
 Review your report on GitHub and submit it there.	Tarkista raporttisi GitHubissa ja lähetä se siellä.
+Rotate 90°	Kierrä 90°
 Rotate 90°:	Kierrä 90°:
 Save screenshot…	Tallenna kuvakaappaus…
 Save the file	Tallenna tiedosto
@@ -161,6 +164,7 @@ Saved the library {}	Kirjasto {} tallennettu
 Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Tallentaa kirjautumisen turvallisesti tälle Windows-käyttäjälle; OpenECraft, komentorivi ja MCP käyttävät sitä. Uloskirjautuminen poistaa sen.
 Saving favorites…	Tallennetaan suosikkeja…
 Saving {}…	Tallennetaan {}…
+Scale to the width of the part	Skaalaa artikkelin leveyteen
 Scale ×	Mittakaava ×
 Screenshot (optional)	Kuvakaappaus (valinnainen)
 Screenshot copied. Paste it into the GitHub issue form.	Kuvakaappaus kopioitu. Liitä se GitHubin issue-lomakkeeseen.
@@ -188,6 +192,7 @@ The 2D front view is used in the panel front view and on mounting layout pages, 
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	Palvelimen osoite ja asetuksesi säilytetään käyttäjäkansiossasi tällä tietokoneella; käyttöoikeustokenia ja salasanaasi ei tallenneta.
 The base part is not in this parts list	Perusosa ei ole tässä osaluettelossa
 The base part, whose file keeps this part with only what differs. Where a field is that of the base, it follows the base.	Perusosa, jonka tiedosto säilyttää tästä osasta vain sen, mikä poikkeaa. Kenttä, joka on sama kuin perusosan, seuraa perusosaa.
+The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	Piirustus ({} × {} mm) poikkeaa asennustiedoista ({} × {} mm); se venytetään asennustietoihin.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	Editori muodostaa yhteyden vain määrittämiisi palvelimiin: osapalvelimet, projektipalvelimet, EPLAN Data Portal ja Autodesk Vault saavat pyyntösi, kirjautumisesi ja sen, mitä tallennat niihin. Niiden ylläpitäjillä on omat tietosuojaselosteensa.
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	Valmistajan tiedosto, jossa on valaisimen joka suuntaan lähettämä valo; valaistuslaskenta käyttää sitä
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	Malli ({} × {} × {}) poikkeaa asennustiedoista ({} × {} × {}); se venytetään asennustietojen mukaiseksi.
@@ -210,16 +215,19 @@ Touch (tablet)	Kosketus (tabletti)
 Turn the model so that its front faces the viewer (+Z) and its top is +Y	Käännä mallia niin, että sen etupuoli on katsojaan päin (+Z) ja yläpuoli on +Y
 Turn the view 90° to the left	Käännä näkymää 90° vasemmalle
 Turn the view 90° to the right	Käännä näkymää 90° oikealle
+Turns the front view clockwise	Kiertää etunäkymää myötäpäivään
 Uploaded {} parts, server revision {}	Ladattu palvelimelle {} osaa, palvelimen revisio {}
 Uploaded {} parts, server revision {}; not uploaded: {}	Lähetetty {} osaa, palvelinrevisio {}; lähettämättä: {}
 Uploading parts file…	Ladataan osatiedostoa palvelimelle…
 Uploading {} parts…	Ladataan {} osaa palvelimelle…
+Use drawing size as mounting data	Käytä piirustuksen kokoa asennustietoina
 Use generated connection points again	Käytä taas luotuja liitäntäpisteitä
 Use macros	Käytä makroja
 Use model size as mounting data	Käytä mallin kokoa asennustietoina
 Variant ID	Variantin tunnus
 Variant of	Muunnos osasta
 Variant rule	Varianttisääntö
+View of the drawing:	Piirustuksen näkymä:
 Voltage / current	Jännite / virta
 WALL	SEINÄ
 Wall mounting	Seinäasennus
@@ -239,6 +247,7 @@ changes with token	muutokset tokenilla
 created in your EPLAN account (ePulse)	luotu EPLAN-tililläsi (ePulse)
 down	alas
 e.g. 25.4 for models in inch, 1000 for models in metres	esim. 25,4 tuumamalleille, 1000 metrimalleille
+e.g. for a drawing in inch that names no unit	esim. tuumapiirustukselle, jossa ei ole yksikköä
 from {} mm²	alkaen {} mm²
 no 2D model	ei 2D-mallia
 no mounting data	ei asennustietoja
@@ -270,6 +279,7 @@ up to {} mm²	enintään {} mm²
 {} × {} mm, {} elements	{} × {} mm, {} elementtiä
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} elementtiä, osan EPLAN-makrosta
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} kolmiota
+{} – not imported: {}	{} – ei tuotu: {}
 {} – unreadable faces left out: {}	{} – lukukelvottomat pinnat jätetty pois: {}
 {} – {} mm²	{} – {} mm²
 {}, {} wires per connection point	{}, {} johtoa liitäntäpistettä kohti
@@ -277,6 +287,7 @@ up to {} mm²	enintään {} mm²
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: 3D-malli, jossa {} kolmiota ({} × {} × {} mm), määritetty kohteeseen {}
 {}: light distribution with {} lm assigned to {}	{}: valonjako, {} lm, liitetty osaan {}
 {}: mounting plate of {} × {} mm for {}	{}: asennuslevy {} × {} mm kohteelle {}
+{}: product picture assigned to {}	{}: tuotekuva liitetty kohteeseen {}
 {}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{}: malli ({} × {} × {} mm) ei mahdu kohteeseen {} sen asennuslevyksi
 ★ Favorites	★ Suosikit
 ★ Remove from favorites	★ Poista suosikeista

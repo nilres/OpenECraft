@@ -3,7 +3,7 @@
 (no product group)	(geen productgroep)
 (no supplier)	(geen leverancier)
 2D front view	2D-vooraanzicht
-2D front view (SVG)	2D-vooraanzicht (SVG)
+2D front view (SVG, DXF)	2D-vooraanzicht (SVG, DXF)
 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D-model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	Een apart model van de montageplaat (zoals het CAD_MPL-bestand van de CAD-modellen van Rittal): de breedte en hoogte ervan worden de maat van de plaat, gecentreerd in de behuizing
 A short title for the problem (optional)	Een korte titel voor het probleem (optioneel)
@@ -73,8 +73,9 @@ Group by	Groeperen op
 Hides this form and takes a screenshot of the window as it is now	Verbergt dit formulier en maakt een schermafbeelding van het venster zoals het nu is
 Identifying letter of devices using this part (K, Q, S …)	Kenletter van apparaten met dit artikel (K, Q, S …)
 Import LDT / IES…	LDT / IES importeren…
+Import PNG / JPG…	PNG / JPG importeren…
 Import STL / OBJ / STEP / IGES / IFC / JT…	STL / OBJ / STEP / IGES / IFC / JT importeren…
-Import SVG…	SVG importeren…
+Import SVG / DXF…	SVG / DXF importeren…
 Import its model…	Model ervan importeren…
 In the door in front of the part when it is mounted on the mounting plate	In de deur voor het artikel als het op de montageplaat is gemonteerd
 In the door, when they differ from the cutouts	In de deur, als ze afwijken van de uitsparingen
@@ -125,6 +126,7 @@ Personal access token	Persoonlijk toegangstoken
 Place by clicking into the view	Plaatsen door in de weergave te klikken
 Placing	Plaatsing
 Prices / other	Prijzen / overig
+Product picture	Productafbeelding
 Remember sign-in	Aanmelding onthouden
 Remove all	Alles verwijderen
 Remove picture	Afbeelding verwijderen
@@ -140,6 +142,7 @@ Reports are public. A GitHub account is needed to submit them.	Rapporten zijn op
 Restricted areas: {}	Verboden zones: {}
 Retake screenshot	Schermafbeelding opnieuw maken
 Review your report on GitHub and submit it there.	Controleer uw rapport op GitHub en verstuur het daar.
+Rotate 90°	90° draaien
 Rotate 90°:	90° draaien:
 Save screenshot…	Schermafbeelding opslaan…
 Save the file	Het bestand opslaan
@@ -148,6 +151,7 @@ Saved the library {}	Bibliotheek {} opgeslagen
 Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Slaat de aanmelding veilig op voor deze Windows-gebruiker; OpenECraft, de opdrachtregel en MCP gebruiken haar. Afmelden verwijdert haar.
 Saving favorites…	Favorieten opslaan…
 Saving {}…	{} opslaan…
+Scale to the width of the part	Schalen naar de breedte van het artikel
 Scale ×	Schaal ×
 Screenshot (optional)	Schermafbeelding (optioneel)
 Screenshot copied. Paste it into the GitHub issue form.	Schermafbeelding gekopieerd. Plak haar in het GitHub-issueformulier.
@@ -171,6 +175,7 @@ Take {} values from the technical data	{} waarden uit de technische gegevens ove
 Technical details	Technische gegevens
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	Het 2D-vooraanzicht wordt gebruikt in het vooraanzicht van de kast en op montageplanpagina's, het 3D-model in de 3D-kastweergave. Beide worden aangepast aan de montagegegevens (breedte × hoogte × diepte).
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	Het adres van de server en uw instellingen worden bewaard in uw gebruikersmap op deze computer; het toegangstoken en uw wachtwoord worden niet opgeslagen.
+The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	De tekening ({} × {} mm) wijkt af van de montagegegevens ({} × {} mm); ze wordt uitgerekt tot de montagegegevens.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	De editor maakt alleen verbinding met de servers die u instelt: artikelservers, projectservers, het EPLAN Data Portal en Autodesk Vault ontvangen uw verzoeken, uw aanmelding en wat u daar opslaat. De exploitanten daarvan hebben hun eigen privacyverklaringen.
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	Het bestand van de fabrikant met het licht dat een armatuur in elke richting uitstraalt; de lichtberekening gebruikt het
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	Het model ({} × {} × {}) wijkt af van de montagegegevens ({} × {} × {}); het wordt uitgerekt tot de montagegegevens.
@@ -191,13 +196,16 @@ Top group {}, product group {}, subgroup {}	Hoofdgroep {}, productgroep {}, subg
 Turn the model so that its front faces the viewer (+Z) and its top is +Y	Draai het model zodat de voorkant naar de kijker wijst (+Z) en de bovenkant +Y is
 Turn the view 90° to the left	Weergave 90° naar links draaien
 Turn the view 90° to the right	Weergave 90° naar rechts draaien
+Turns the front view clockwise	Draait het vooraanzicht met de klok mee
 Uploaded {} parts, server revision {}	{} artikelen geüpload, serverrevisie {}
 Uploading parts file…	Artikelbestand uploaden…
 Uploading {} parts…	{} artikelen uploaden…
+Use drawing size as mounting data	Tekeninggrootte als montagegegevens gebruiken
 Use generated connection points again	Weer gegenereerde aansluitpunten gebruiken
 Use macros	Macro's overnemen
 Use model size as mounting data	Modelgrootte als montagegegevens overnemen
 Variant rule	Variantregel
+View of the drawing:	Aanzicht van de tekening:
 Voltage / current	Spanning / stroom
 WALL	WAND
 Wall mounting	Wandmontage
@@ -217,6 +225,7 @@ changes with token	wijzigingen met token
 created in your EPLAN account (ePulse)	gemaakt in je EPLAN-account (ePulse)
 down	naar beneden
 e.g. 25.4 for models in inch, 1000 for models in metres	bijv. 25,4 voor modellen in inch, 1000 voor modellen in meter
+e.g. for a drawing in inch that names no unit	bijv. voor een tekening in inch zonder eenheid
 from {} mm²	vanaf {} mm²
 no 2D model	geen 2D-model
 no mounting data	geen montagegegevens
@@ -248,12 +257,14 @@ up to {} mm²	tot {} mm²
 {} × {} mm, {} elements	{} × {} mm, {} elementen
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} elementen, uit de EPLAN-macro van het artikel
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} driehoeken
+{} – not imported: {}	{} – niet geïmporteerd: {}
 {} – unreadable faces left out: {}	{} – onleesbare vlakken weggelaten: {}
 {}, {} wires per connection point	{}, {} draden per aansluitpunt
 {}: 2D front view with {} elements assigned to {}	{}: 2D-vooraanzicht met {} elementen toegewezen aan {}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: 3D-model met {} driehoeken ({} × {} × {} mm) toegewezen aan {}
 {}: light distribution with {} lm assigned to {}	{}: lichtverdeling met {} lm toegewezen aan {}
 {}: mounting plate of {} × {} mm for {}	{}: montageplaat van {} × {} mm voor {}
+{}: product picture assigned to {}	{}: productafbeelding toegewezen aan {}
 {}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{}: het model ({} × {} × {} mm) past niet als montageplaat in {}
 ★ Favorites	★ Favorieten
 ★ Remove from favorites	★ Verwijderen uit favorieten

@@ -381,7 +381,8 @@ may share a number (`&EFS/1`, `&EMA/1`). The check
 points run from page to page, about a point set to incoming on the first page of its name
 or to outgoing on the last, and about one whose next (or previous) page of the name has no
 point that comes in (goes out) there; the points of the first page count as going out and
-those of the last as coming in, whatever their arrows. Interruption points without a counterpart and
+those of the last as coming in, whatever their arrows, unless that page has points of both
+directions: then one that goes on from the last page has no counterpart yet. Interruption points without a counterpart and
 symbols that are not defined are reported by the check *Devices and connection points*.
 
 **Standards** (check `standards`): a project can look its plot frames, title blocks, report

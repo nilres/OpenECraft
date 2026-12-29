@@ -131,9 +131,10 @@ fn an_rcbo_protects_its_own_circuit() {
     assert_eq!(by("-F3").residual, None);
 }
 
-/// A symbol of the user is what its function definition says, not what its key is: without one
-/// it is no protective device, with that of a breaker a breaker, with that of an RCBO (or one
-/// of the project derived from it) the residual current device of its circuit.
+/// A symbol of the user is what its function definition says, not what its key is: with that of a breaker a breaker,
+/// with that of an RCBO (or one of the project derived from it) the residual current device of its circuit. Without one
+/// it is what it is a copy of, the residual current release left out (a protection nobody stated), and no protective
+/// device when it tells nothing.
 #[test]
 fn a_user_symbol_with_the_rcbo_definition_is_an_rcbo() {
     let mut k = Kit::new();
@@ -151,7 +152,12 @@ fn a_user_symbol_with_the_rcbo_definition_is_an_rcbo() {
     });
     k.part("-F2", FnKind::Breaker1, "1 2", |p| p.current = "10 A".into());
     let residual = |prj: &Project| circuits(prj, &Netlist::build(prj, true)).into_iter().map(|c| (c.device, c.residual)).collect::<Vec<_>>();
-    assert!(residual(&k.prj).is_empty());
+    assert_eq!(residual(&k.prj), [("-F1".to_string(), None), ("-F2".to_string(), None)]);
+    let mut silent = k.prj.clone();
+    let own = silent.symbols.iter_mut().find(|u| u.key == key).unwrap();
+    own.based_on.clear();
+    own.function_kind = None;
+    assert!(residual(&silent).is_empty());
     let d = openecraft_core::functions::derive(&k.prj, openecraft_core::functions::builtin_def("fn.rcbo2").unwrap());
     openecraft_core::functions::define(&mut k.prj, d).unwrap();
     for (def, ma) in [("fn.cb2", None), ("fn.rcbo2", Some(100.0)), ("user.rcbo2", Some(100.0))] {

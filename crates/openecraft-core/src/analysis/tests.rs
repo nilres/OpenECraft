@@ -189,10 +189,16 @@ fn the_connections_stay_the_same_arc_while_they_are_equal_and_a_report_that_read
     assert!(Arc::ptr_eq(&table, &again.report(&prj, ReportId::new("counting")).unwrap()));
     assert_eq!(again.reports_computed(), 1);
 
-    // A page edit the connections do not see: they are collected again, come out equal and stay the same `Arc`.
+    // A page edit the connections do not see ends at the page: they are not even collected again.
     let runs = cache.recomputed("connections");
     let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
     prj.pages[page].description.push('x');
+    let equal = analysed(&prj, &mut cache, &report);
+    assert_eq!(cache.recomputed("connections"), runs);
+    assert!(Arc::ptr_eq(&first.connections, &equal.connections));
+
+    // A potential no net has: they are collected again, come out equal and stay the same `Arc`.
+    prj.potentials.push(crate::potentials::PotentialDef { name: "UNUSED".into(), ..Default::default() });
     let equal = analysed(&prj, &mut cache, &report);
     assert!(cache.recomputed("connections") > runs, "the edit makes the query run");
     assert!(Arc::ptr_eq(&first.connections, &equal.connections));

@@ -1768,7 +1768,6 @@ Identifying letter: {}	Tunnuskirjain: {}
 Identifying letters	Tunnuskirjaimet
 Illuminance outside	Ulkoinen valaistusvoimakkuus
 Image drawn when the part has no picture	Kuva, joka piirretään, kun osalla ei ole kuvaa
-Images (PNG, JPEG)	Kuvat (PNG, JPEG)
 Image…	Kuva…
 Implicit junctions	Implisiittiset haaroitukset
 Import AutomationML…	Tuo AutomationML…
@@ -4797,7 +4796,6 @@ the device before it	edellinen laite
 the project data (page list, devices, settings)	projektin tiedot (sivuluettelo, laitteet, asetukset)
 then	niin
 transformer-rated	virtamuuntajamittaus
-unknown	tuntematon
 unsaved	tallentamaton
 used {} times	käytetty {} kertaa
 value set…	arvojoukko…

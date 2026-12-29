@@ -946,6 +946,14 @@ enthalten; eine nach ihm benannte Datei erhält `_` anstelle der Zeichen, die
 Dateisysteme ablehnen, und anstelle von `;` (`\ / : * ? " < > | ;`), und die
 Kommandozeile lehnt einen Namen für die Datei einer Kopie, der eines enthält, mit einer
 Liste dieser Zeichen ab. Nichts wird überschrieben.
+*Datei › Rettungskopie…* speichert eine Kopie eines Projekts, das sich nicht speichern
+oder öffnen lässt, weil es Zahlen enthält, die keine Datei aufnehmen kann (NaN,
+unendlich, zu groß für das Feld): das offene Projekt, sonst eine Datei, die Sie wählen;
+ein Projekt, das aus diesem Grund nicht geöffnet wird, bietet sie von selbst an.
+Gezeichnetes erhält den Vorgabewert seines Feldes, ein Wert, der „nicht gesetzt“ sein
+kann, wird nicht gesetzt, und nach jedem anderen Wert wird gefragt. Die Kopie listet das
+Ersetzte in ihrer Projekteigenschaft `Replaced values` auf; Kommandozeile:
+`rescue_project`.
 
 ## Speicherung
 

@@ -3,7 +3,7 @@
 (no product group)	(ingen produktgruppe)
 (no supplier)	(ingen leverandør)
 2D front view	2D-frontvisning
-2D front view (SVG)	2D-frontvisning (SVG)
+2D front view (SVG, DXF)	2D-frontvisning (SVG, DXF)
 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D-model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A separate model of the mounting plate (such as the CAD_MPL file of Rittal's CAD models): its width and height become the size of the plate, centred in the enclosure	En separat model af monteringspladen (som CAD_MPL-filen i Rittals CAD-modeller): dens bredde og højde bliver pladens størrelse, centreret i kapslingen
 A short title for the problem (optional)	En kort titel på problemet (valgfrit)
@@ -73,8 +73,9 @@ Group by	Gruppér efter
 Hides this form and takes a screenshot of the window as it is now	Skjuler denne formular og tager et skærmbillede af vinduet, som det ser ud nu
 Identifying letter of devices using this part (K, Q, S …)	Kendebogstav for enheder, der bruger denne artikel (K, Q, S …)
 Import LDT / IES…	Importér LDT / IES…
+Import PNG / JPG…	Importér PNG / JPG…
 Import STL / OBJ / STEP / IGES / IFC / JT…	Importér STL / OBJ / STEP / IGES / IFC / JT…
-Import SVG…	Importér SVG…
+Import SVG / DXF…	Importér SVG / DXF…
 Import its model…	Importér dens model…
 In the door in front of the part when it is mounted on the mounting plate	I døren foran artiklen, når den er monteret på monteringspladen
 In the door, when they differ from the cutouts	I døren, når de afviger fra udskæringerne
@@ -125,6 +126,7 @@ Personal access token	Personligt adgangstoken
 Place by clicking into the view	Placer ved at klikke i visningen
 Placing	Placering
 Prices / other	Priser / andet
+Product picture	Produktbillede
 Remember sign-in	Husk login
 Remove all	Fjern alle
 Remove picture	Fjern billede
@@ -140,6 +142,7 @@ Reports are public. A GitHub account is needed to submit them.	Rapporter er offe
 Restricted areas: {}	Spærrede områder: {}
 Retake screenshot	Tag skærmbilledet igen
 Review your report on GitHub and submit it there.	Gennemse din rapport på GitHub, og indsend den der.
+Rotate 90°	Drej 90°
 Rotate 90°:	Roter 90°:
 Save screenshot…	Gem skærmbilledet…
 Save the file	Gem filen
@@ -148,6 +151,7 @@ Saved the library {}	Biblioteket {} er gemt
 Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Gemmer login sikkert for denne Windows-bruger; OpenECraft, kommandolinjen og MCP bruger det. Log ud fjerner det.
 Saving favorites…	Gemmer favoritter…
 Saving {}…	Gemmer {}…
+Scale to the width of the part	Skalér til artiklens bredde
 Scale ×	Skala ×
 Screenshot (optional)	Skærmbillede (valgfrit)
 Screenshot copied. Paste it into the GitHub issue form.	Skærmbillede kopieret. Indsæt det i GitHubs issue-formular.
@@ -171,6 +175,7 @@ Take {} values from the technical data	Overtag {} værdier fra de tekniske data
 Technical details	Tekniske oplysninger
 The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth).	2D-frontvisningen bruges i tavlens frontvisning og på monteringslayoutsider, 3D-modellen i 3D-tavlevisningen. Begge tilpasses monteringsdataene (bredde × højde × dybde).
 The address of the server and your settings are kept in your user folder on this computer; the access token and your password are not stored.	Serverens adresse og dine indstillinger opbevares i din brugermappe på denne computer; adgangstokenet og din adgangskode gemmes ikke.
+The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	Tegningen ({} × {} mm) afviger fra monteringsdataene ({} × {} mm); den strækkes til monteringsdataene.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	Editoren opretter kun forbindelse til de servere, du konfigurerer: artikelservere, projektservere, EPLAN Data Portal og Autodesk Vault modtager dine forespørgsler, dit login og det, du gemmer på dem. Deres operatører har deres egne privatlivsmeddelelser.
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	Producentens fil med det lys, et armatur sender i hver retning; lysberegningen bruger den
 The model ({} × {} × {}) differs from the mounting data ({} × {} × {}); it is stretched to the mounting data.	Modellen ({} × {} × {}) afviger fra monteringsdataene ({} × {} × {}); den strækkes til monteringsdataene.
@@ -191,13 +196,16 @@ Top group {}, product group {}, subgroup {}	Hovedgruppe {}, produktgruppe {}, un
 Turn the model so that its front faces the viewer (+Z) and its top is +Y	Drej modellen, så forsiden vender mod beskueren (+Z), og oversiden er +Y
 Turn the view 90° to the left	Drej visningen 90° til venstre
 Turn the view 90° to the right	Drej visningen 90° til højre
+Turns the front view clockwise	Drejer frontvisningen med uret
 Uploaded {} parts, server revision {}	{} artikler uploadet, serverrevision {}
 Uploading parts file…	Uploader artikelfil…
 Uploading {} parts…	Uploader {} artikler…
+Use drawing size as mounting data	Brug tegningens størrelse som monteringsdata
 Use generated connection points again	Brug genererede tilslutningspunkter igen
 Use macros	Brug makroer
 Use model size as mounting data	Brug modelstørrelsen som monteringsdata
 Variant rule	Variantregel
+View of the drawing:	Tegningens visning:
 Voltage / current	Spænding / strøm
 WALL	VÆG
 Wall mounting	Vægmontage
@@ -217,6 +225,7 @@ changes with token	ændringer med token
 created in your EPLAN account (ePulse)	oprettet i din EPLAN-konto (ePulse)
 down	ned
 e.g. 25.4 for models in inch, 1000 for models in metres	f.eks. 25,4 for modeller i tommer, 1000 for modeller i meter
+e.g. for a drawing in inch that names no unit	f.eks. til en tegning i tommer uden angivet enhed
 from {} mm²	fra {} mm²
 no 2D model	ingen 2D-model
 no mounting data	ingen monteringsdata
@@ -248,12 +257,14 @@ up to {} mm²	op til {} mm²
 {} × {} mm, {} elements	{} × {} mm, {} elementer
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} elementer, fra artiklens EPLAN-makro
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} trekanter
+{} – not imported: {}	{} – ikke importeret: {}
 {} – unreadable faces left out: {}	{} – ulæselige flader udeladt: {}
 {}, {} wires per connection point	{}, {} ledninger pr. tilslutningspunkt
 {}: 2D front view with {} elements assigned to {}	{}: 2D-frontvisning med {} elementer tildelt {}
 {}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}	{}: 3D-model med {} trekanter ({} × {} × {} mm) tildelt {}
 {}: light distribution with {} lm assigned to {}	{}: lysfordeling med {} lm tildelt {}
 {}: mounting plate of {} × {} mm for {}	{}: monteringsplade på {} × {} mm til {}
+{}: product picture assigned to {}	{}: produktbillede tildelt {}
 {}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{}: modellen ({} × {} × {} mm) passer ikke ind i {} som dens monteringsplade
 ★ Favorites	★ Favoritter
 ★ Remove from favorites	★ Fjern fra favoritter

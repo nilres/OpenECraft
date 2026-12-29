@@ -197,7 +197,17 @@ used, so a large database opens quickly.
 
 ## Graphics and 3D models
 
-2D front view (SVG) and 3D model per part:
+*Graphics* tab of a part. **Product picture**: a PNG or JPEG file, kept as a small JPEG of at
+most 192 px, as the picture of an EDZ file is.
+
+**2D front view** (SVG or DXF): a DXF drawing in its unit (`$INSUNITS`), with its lines, arcs,
+circles, polylines, splines, block references, solid fills and texts; what lies on a hidden layer
+is left out. Where the file holds several views (the drawing, its layouts, its blocks), *View of the
+drawing* chooses one after the import. *Rotate 90°* turns the front view. A drawing of another size than the
+mounting data is stretched to it; *Scale to the width of the part* is for a drawing in another
+unit.
+
+**3D model**:
 
 - **STL**, **OBJ**;
 - **STEP**: solids and surface models of AP203 / AP214 / AP242 files, including

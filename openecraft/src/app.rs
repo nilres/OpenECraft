@@ -56,6 +56,7 @@ mod navigator;
 mod maintenance_ui;
 mod collected_files_ui;
 mod repair_ui;
+mod rescue_ui;
 mod numbering_ui;
 mod properties_panel;
 mod ribbon_ui;
@@ -451,6 +452,8 @@ pub struct App {
     recent: Vec<crate::recent::Recent>,
     /// File › Copy project: the number of the project it copies and the dialog.
     copy_project: Option<(u32, files::CopyProject)>,
+    /// File › Rescue copy: the project that is read or asked about.
+    rescue: Option<self::rescue_ui::Rescuing>,
     /// Files dropped onto a window of panes (none: the main window), opened after the frame
     /// (`App::open_dropped`), or once the project folder being read is read.
     window_drops: Vec<(Option<u32>, Vec<egui::DroppedFileHandle>)>,
@@ -904,6 +907,7 @@ impl App {
             tab_step: None,
             recent,
             copy_project: None,
+            rescue: None,
             window_drops: Vec::new(),
             settings: Default::default(),
             search: Default::default(),

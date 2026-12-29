@@ -2655,6 +2655,42 @@ fn a_project_changed_before_a_save_without_a_job_is_not_written_over() {
     let _ = std::fs::remove_dir_all(dir);
 }
 
+/// Save of a project in a file or folder, beside the window: a number no file can hold leaves the file as it was, and the
+/// message names it; Save as elsewhere makes no file either.
+#[test]
+fn a_save_beside_the_window_writes_no_number_no_file_can_hold() {
+    let (mut app, ctx, dir, folder) = app_with_folder("save-odd");
+    let single = dir.join("single.oec");
+    std::fs::write(&single, app.session.prj.checked_json().unwrap()).unwrap();
+    for file in [&folder, &single] {
+        let name = file.display().to_string();
+        let opened = io::open_project(&name, &std::fs::read(file).unwrap()).unwrap();
+        (app.opened, app.opened_file) = (opened.tracked, opened.seen);
+        app.replace_project(opened.project, Some(name));
+        app.session.sync(|prj| {
+            let mut prj = prj.clone();
+            prj.cables[0].length = f32::INFINITY;
+            prj
+        });
+        app.session.prj.test_edit().cables[0].description = "Beside it".into();
+        app.session.commit(true);
+        let told = app.messages.len();
+        app.save(&ctx, false);
+        app.finish_saves(&ctx);
+        let messages: Vec<&String> = app.messages[told..].iter().map(|m| &m.text).collect();
+        assert!(messages.iter().any(|m| m.contains("cables[0].length")) && app.session.dirty(), "{messages:?}");
+        let there = io::read_project(&file.display().to_string(), &std::fs::read(file).unwrap()).unwrap().0;
+        assert!(there.cables[0].length.is_finite() && there.cables[0].description != "Beside it");
+        for copy in [dir.join("other").join("other.oecproj"), dir.join("other.oec")] {
+            assert!(app.write_beside(&copy.display().to_string(), None));
+            app.finish_saves(&ctx);
+            assert!(!copy.exists() && app.session.file_name.as_deref() == file.to_str());
+        }
+    }
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Save again while the files the last one kept are read: it is made after the read, with what was edited since.
 #[test]
 fn a_save_while_the_files_of_others_are_read_follows_the_read() {
