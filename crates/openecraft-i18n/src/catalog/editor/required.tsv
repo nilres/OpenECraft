@@ -516,6 +516,7 @@ As an expression	Als Ausdruck	Comme expression	Como expresión
 As defined by the check	Wie von der Prüfung festgelegt	Comme défini par la vérification	Como lo define la comprobación
 As drawn	Wie gezeichnet	Tel que dessiné	Como está dibujada
 As drawn; a change is kept at a connection definition point on the net.	Wie gezeichnet; eine Änderung steht an einem Verbindungsdefinitionspunkt auf dem Netz.	Comme dessiné ; une modification est gardée à un point de définition de liaison sur le réseau.	Como está dibujado; un cambio se guarda en un punto de definición de conexión de la red.
+As entered	Wie eingegeben	Tel que saisi	Tal como se introdujo
 As files beside the drawing	Als Dateien neben der Zeichnung	En fichiers à côté du dessin	Como archivos junto al dibujo
 As in the project	Wie im Projekt	Comme dans le projet	Como en el proyecto
 As set all year	Ganzjährig wie eingestellt	Comme réglés toute l'année	Como ajustadas todo el año
@@ -2577,6 +2578,7 @@ Labels side by side	Etiketten nebeneinander	Étiquettes côte à côte	Etiquetas
 Ladder rungs	Leitersprossen	Barreaux d'échelle	Peldaños de escalera
 Landscape	Querformat	Paysage	Horizontal
 Language of the user interface	Sprache der Bedienoberfläche	Langue de l'interface	Idioma de la interfaz
+Language the text is asked for in; without a translation the line finds nothing	Sprache, in der der Text gesucht wird; ohne Übersetzung findet die Zeile nichts	Langue dans laquelle le texte est cherché ; sans traduction, la ligne ne trouve rien	Idioma en el que se busca el texto; sin traducción, la línea no encuentra nada
 Language-neutral	Sprachneutral	Neutre quant à la langue	Neutro en idioma
 Large dot	Großer Punkt	Gros point	Punto grande
 Larger texts and buttons for a touch screen at the workbench	Größere Texte und Schaltflächen für einen Touchscreen an der Werkbank	Textes et boutons plus grands pour un écran tactile à l'établi	Textos y botones más grandes para una pantalla táctil en el banco de trabajo

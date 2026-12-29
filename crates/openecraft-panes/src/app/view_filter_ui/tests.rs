@@ -76,3 +76,23 @@ fn the_values_of_a_property_are_offered_and_taken_into_the_line() {
     assert!(of.values("device.no_such_property").is_err());
     assert!(of.values("device.tag").as_ref().is_ok_and(|v| v.len() > 2));
 }
+
+#[test]
+fn a_line_offers_the_languages_of_the_project_and_the_values_in_its_own() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::sample::demo_project();
+    openecraft_core::properties::set(&mut prj, &openecraft_core::properties::Object::Device("-Q1".into()), "device.description", "Feed pump").unwrap();
+    prj.languages.targets = vec!["de".into()];
+    prj.languages.set("Feed pump", "de", "Speisepumpe");
+    let mut session = Session::new(prj, None);
+    session.refresh(&plugins, false);
+    let mut line = Criterion { property: "device.description".into(), operator: Operator::Is, ..Default::default() };
+    let ctx = egui::Context::default();
+    click(&ctx, "As entered", egui::Modifiers::NONE, &mut |ui| language_ui(ui, &session.prj, &mut line));
+    click(&ctx, &language_name("de"), egui::Modifiers::NONE, &mut |ui| language_ui(ui, &session.prj, &mut line));
+    assert_eq!(line.language, "de");
+    let def = ViewDef { name: "x".into(), root: ReportRoot::Device, ..Default::default() };
+    let mut values = None;
+    click(&ctx, "Speisepumpe (1)", egui::Modifiers::NONE, &mut |ui| values_ui(ui, &mut Of { session: &session, plugins: &plugins, def: &def, values: &mut values }, &mut line));
+    assert_eq!(line.value, "Speisepumpe");
+}

@@ -389,7 +389,9 @@ operator (*contains*, *is* with `*`, `?` and alternatives such as `K*; Q?`, *les
 *greater than*, *is empty*) and value, each also negated, of which all or one have to hold. *Add
 bracket* puts further lines in the place of one, with a choice of all or one of their own, so
 that `A and (B or C)` can be said. *…* after the value offers the values the property has in the
-project, with the number of objects; *is* takes several of them. The check box before a line or a bracket switches it off; it
+project, with the number of objects; *is* takes several of them. In a project with target languages a
+line can ask in one of them: it reads the translations of the dictionary, and *is empty* then finds
+the texts without one. The check box before a line or a bracket switches it off; it
 stays in the filter without effect. A
 built-in view is stored as a filtered copy in the project. A filter the lines cannot say is
 edited as an expression. Commands: `set_view_filter`, `list_view_values`.

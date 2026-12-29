@@ -436,7 +436,7 @@ fn reads_own(dep: &Dep, object: &Object) -> bool {
     matches!(object, Object::Device(_))
         && match dep {
             Dep::Value(o, _) | Dep::Own(o, _) | Dep::Classes(o) => o == object,
-            Dep::Element(..) | Dep::Hop(..) | Dep::Label(_) => false,
+            Dep::Element(..) | Dep::Hop(..) | Dep::Label(_) | Dep::Translation(..) => false,
         }
 }
 
