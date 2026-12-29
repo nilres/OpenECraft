@@ -701,4 +701,11 @@ pub(super) const ROWS: &[Row] = &[
     // What the last import of the PLC tool's data did not have any more (F10.7, `plc::marks`).
     r("plc.marked_for_deletion", tr_const!("Marked for deletion"), PlcPoint, Plc, Bool, ""),
     r("device.marked_for_deletion", tr_const!("Marked for deletion"), Device, Plc, Bool, ""),
+    // The data of the bus ports a function shows, to be written beside it (F10.3, `plc_hw::ports_shown`).
+    r("function.bus_system", tr_const!("Bus system"), Function, Plc, Text, "").ro(),
+    r("function.bus_network", tr_const!("Physical network"), Function, Plc, Text, "").ro(),
+    r("function.bus_address", tr_const!("Bus address"), Function, Plc, Text, "").ro(),
+    r("function.bus_subnet_mask", tr_const!("Subnet mask"), Function, Plc, Text, "").ro(),
+    r("function.bus_interface", tr_const!("Bus interface"), Function, Plc, Text, "").ro(),
+    r("function.bus_logical_network", tr_const!("Logical network"), Function, Plc, Text, "").ro(),
 ];

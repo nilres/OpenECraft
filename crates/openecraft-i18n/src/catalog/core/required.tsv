@@ -476,6 +476,7 @@ Bus connection to {}: the station does not exist	Busverbindung zu {}: Die Statio
 Bus connection {} - {}: a bus port was deleted	Busverbindung {} - {}: Ein Busport wurde gelöscht	Liaison bus {} - {} : un port de bus a été supprimé	Conexión de bus {} - {}: se eliminó un puerto de bus
 Bus connection {} - {}: cable {} does not exist	Busverbindung {} - {}: Kabel {} existiert nicht	Liaison bus {} - {} : le câble {} n'existe pas	Conexión de bus {} - {}: el cable {} no existe
 Bus current (mA)	Busstrom (mA)	Courant de bus (mA)	Corriente de bus (mA)
+Bus interface	Busschnittstelle	Interface de bus	Interfaz de bus
 Bus port {} exists more than once	Busport {} gibt es mehrfach	Le port de bus {} existe plusieurs fois	El puerto de bus {} existe más de una vez
 Bus port {}: bus system {} does not exist	Busport {}: Bussystem {} existiert nicht	Port de bus {} : le système de bus {} n'existe pas	Puerto de bus {}: el sistema de bus {} no existe
 Bus port {}: its bus system was deleted	Busport {}: Sein Bussystem wurde gelöscht	Port de bus {} : son système de bus a été supprimé	Puerto de bus {}: su sistema de bus se eliminó
@@ -2620,6 +2621,7 @@ Photoelectric sensor, diffuse, 4-wire	Reflexions-Lichttaster, 4-Leiter	Détecteu
 Photoelectric sensor, retro-reflective, 3-wire	Reflexions-Lichtschranke, 3-Leiter	Barrière photoélectrique reflex, 3 fils	Fotocélula réflex, 3 hilos
 Photoelectric sensor, retro-reflective, 4-wire	Reflexions-Lichtschranke, 4-Leiter	Barrière photoélectrique reflex, 4 fils	Fotocélula réflex, 4 hilos
 Photoresistor (LDR)	Fotowiderstand (LDR)	Photorésistance (LDR)	Fotorresistencia (LDR)
+Physical network	Physikalisches Netz	Réseau physique	Red física
 Pick two points apart and give their distance	Zwei getrennte Punkte wählen und ihren Abstand angeben	Choisissez deux points distincts et indiquez leur distance	Elija dos puntos separados e indique su distancia
 Pick-up power	Anzugsleistung	Puissance d'appel	Potencia de atracción
 Pick-up time	Anzugszeit	Temps de fermeture	Tiempo de conexión

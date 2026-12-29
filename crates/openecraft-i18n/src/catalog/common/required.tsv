@@ -95,6 +95,7 @@ Bundles	Bündel	Faisceaux	Haces
 Bus coupler	Buskoppler	Coupleur de bus	Acoplador de bus
 Bus distributor	Busverteiler	Répartiteur de bus	Distribuidor de bus
 Bus ports at the superior device	Busanschlüsse am übergeordneten Gerät	Ports de bus à l'appareil supérieur	Puertos de bus en el dispositivo superior
+Bus system	Bussystem	Système de bus	Sistema de bus
 Busbar	Sammelschiene	Barre de cuivre	Pletina
 Busbar holder	Sammelschienenhalter	Support de jeu de barres	Soporte de barras
 CPU	CPU	CPU	CPU
@@ -530,6 +531,7 @@ Location (+)	Einbauort (+)	Emplacement (+)	Ubicación (+)
 Location along the segment, 0 … 1	Position entlang des Segments, 0 … 1	Position le long du segment, 0 … 1	Posición a lo largo del segmento, 0 … 1
 Locked	Gesperrt	Verrouillé	Bloqueada
 Locked by {}	Gesperrt von {}	Verrouillé par {}	Bloqueado por {}
+Logical network	Logisches Netz	Réseau logique	Red lógica
 Logical network in the bus system, e.g. the master system	Logisches Netz im Bussystem, z. B. das Mastersystem	Réseau logique dans le système de bus, p. ex. le système maître	Red lógica en el sistema de bus, p. ej. el sistema maestro
 Logo	Logo	Logo	Logotipo
 Loop	Stelle	Boucle	Lazo
