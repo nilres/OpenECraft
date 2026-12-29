@@ -253,6 +253,10 @@ cores, without the protective conductor. Entering the cores as `2x2x0.5` does it
 (`Core pairs: 1 1 2 2`). The property *Core pairs* of the cable takes any other division. Each core shows its pair in the
 navigator, and the check `cable_cores` reports a pair with a single core.
 
+*Core pair* in the properties of a connection definition point (`pair` of its commands) names the pair its connection belongs to: Reassign cores,
+Collect connections and a definition line put it on a core of that pair only, and `cable_cores` reports a core of another pair. Left empty,
+any core will do.
+
 **Collect connections** in the same menu finds the wires beside a cable: connections on no cable, in no
 harness and no jumper, that run between the same two devices as a drawn connection of the cable. Each gets
 a free core that fits by the rules above; the connections the cable has stay on their cores. A connection

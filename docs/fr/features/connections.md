@@ -271,6 +271,10 @@ l'ordre des conducteurs, sans le conducteur de protection. Saisir les conducteur
 de câble dont les données les nomment (`Core pairs: 1 1 2 2`). La propriété *Paires de conducteurs* du câble accepte toute autre
 répartition. Chaque conducteur montre sa paire dans le navigateur, et la vérification `cable_cores` signale une paire d'un seul conducteur.
 
+*Paire de conducteurs* dans les propriétés d'un point de définition de liaison (`pair` de ses commandes) nomme la paire à laquelle appartient sa liaison :
+Réaffecter les conducteurs, Collecter les liaisons et une ligne de définition ne la mettent que sur un conducteur de cette paire, et `cable_cores`
+signale un conducteur d'une autre paire. Si le champ est vide, tout conducteur convient.
+
 **Collecter les liaisons** dans le même menu trouve les fils à côté d'un câble : les liaisons qui ne sont sur
 aucun câble, dans aucun faisceau et ne sont pas des ponts, et qui relient les deux mêmes appareils qu'une
 liaison dessinée du câble. Chacune reçoit un conducteur libre qui convient selon les règles ci-dessus ; les

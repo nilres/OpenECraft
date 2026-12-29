@@ -273,6 +273,10 @@ der Adern, ohne den Schutzleiter. Die Eingabe der Adern als `2x2x0.5` tut es auc
 (`Core pairs: 1 1 2 2`). Die Eigenschaft *Aderpaare* des Kabels nimmt jede andere Aufteilung an. Jede Ader zeigt ihr Paar im
 Navigator, und die Prüfung `cable_cores` meldet ein Paar mit nur einer Ader.
 
+*Aderpaar* in den Eigenschaften eines Verbindungsdefinitionspunkts (`pair` seiner Befehle) nennt das Paar, zu dem seine Verbindung gehört: Adern neu
+zuordnen, Verbindungen einsammeln und eine Definitionslinie legen sie nur auf eine Ader dieses Paars, und `cable_cores` meldet eine Ader eines
+anderen Paars. Bleibt das Feld leer, passt jede Ader.
+
 **Verbindungen einsammeln** im selben Menü findet die Drähte neben einem Kabel: Verbindungen, die auf keinem
 Kabel, in keinem Kabelbaum und keine Brücke sind und zwischen denselben zwei Geräten verlaufen wie eine
 gezeichnete Verbindung des Kabels. Jede erhält nach den Regeln oben eine passende freie Ader; die Verbindungen
