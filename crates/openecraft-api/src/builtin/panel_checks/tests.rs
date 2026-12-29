@@ -92,12 +92,20 @@ fn thermal_simulation() {
     assert!(devices.iter().any(|d| d["device"] == "-K1"), "{r:#}");
     assert!(devices.iter().all(|d| d["too_warm"] == false), "{r:#}");
     assert_eq!(r["model"], "enclosure");
+    let b = &r["balance"];
+    let sources: f64 = b["upper_w"].as_f64().unwrap() + b["lower_w"].as_f64().unwrap();
+    assert!(sources > 0.0 && b["difference_percent"].is_number() && b["limit_percent"] == 25.0, "{b:#}");
+    run(&p, &mut prj, "panel_rules", json!({ "loss_difference": 0 })).unwrap();
+    let r = run(&p, &mut prj, "panel_thermal", json!({ "enclosure": "+CAB1" })).unwrap();
+    assert_eq!(r["balance"]["state"], "not_checked");
+    assert!(run(&p, &mut prj, "panel_rules", json!({ "loss_difference": 101 })).is_err());
     // An open assembly: room air at the plate, no stratification.
     let e = prj.layout.enclosures.iter_mut().find(|e| e.name == "+CAB1").unwrap();
     e.kind = openecraft_core::panel::EnclosureKind::Assembly;
     let ambient = f64::from(e.climate.ambient_max);
     let r = run(&p, &mut prj, "panel_thermal", json!({ "enclosure": "+CAB1" })).unwrap();
     assert_eq!(r["model"], "open_assembly");
+    assert!(r["balance"].is_null());
     assert_eq!((r["mean_c"].as_f64(), r["top_c"].as_f64(), r["bottom_c"].as_f64()), (Some(ambient), Some(ambient), Some(ambient)));
 }
 

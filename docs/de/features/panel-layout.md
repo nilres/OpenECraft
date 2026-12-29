@@ -597,6 +597,15 @@ schwächen sie ab.
 
 ![Wärmekarte einer Montageplatte neben der Klimaberechnung des Gehäuses](../../images/heat-map.png)
 
+Die Aufbauprüfungen vergleichen auch die Verlustleistung der oberen und der unteren
+Hälfte des Gehäuses, gleich auf welcher Seite die Betriebsmittel sitzen; ein Betriebsmittel über der
+Mitte zählt nach seiner Höhe in beiden. Ein Unterschied ab 25 % ihrer Summe wird als
+*Ungleich* gemeldet, mit den Betriebsmitteln der Hälfte, die mehr abgibt. Der Grenzwert steht
+unter *Aufbauprüfungen* als *Hälften auseinander um weniger als*
+(`panel_rules --loss_difference 30`, 0: nicht geprüft). Ohne Verlustleistung, mit Betriebsmitteln
+ohne Daten oder mit einer zusätzlichen Verlustleistung, die keinen Platz hat, ist das
+Ergebnis *Nicht nachgewiesen* statt *Gleichmäßig*. `panel_thermal` nennt die Werte auch.
+
 ## Gewicht
 
 In den Gehäuseeigenschaften, *Gesamtgewicht*: das Gewicht der eigenen Teile des Gehäuses
