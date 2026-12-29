@@ -10,6 +10,8 @@ use std::path::Path;
 use std::sync::{Arc, Mutex};
 
 const ACME: &str = "acme";
+/// A standard without a master.
+const OTHER: &str = "other";
 
 /// The jobs started: none is over, as with a share that does not answer, before the test runs it.
 type Held = Arc<Mutex<Vec<openecraft_jobs::Work>>>;
@@ -53,8 +55,10 @@ fn folders(tag: &str) -> PathBuf {
     let _ = std::fs::remove_dir_all(&dir);
     let mut prj = openecraft_core::sample::demo_project();
     prj.symbols.push(UserSymbol { key: "user:x".into(), name: "X".into(), ..Default::default() });
-    prj.standards.order = vec![ACME.into()];
-    prj.standards.libraries.entry(ACME.into()).or_default().title_block.push(block("old"));
+    prj.standards.order = vec![ACME.into(), OTHER.into()];
+    for standard in [ACME, OTHER] {
+        prj.standards.libraries.entry(standard.into()).or_default().title_block.push(block("old"));
+    }
     for standard in [ACME, GENERAL] {
         prj.standards.masters.insert(standard.into(), dir.join(standard).display().to_string());
     }
@@ -409,7 +413,103 @@ fn a_folder_that_hangs_keeps_no_other_dialog_back() {
     assert_eq!((shown(&app), app.library_reads.list.len()), (None, 2));
     answer(&held);
     frames(&mut app, &ctx);
-    assert_eq!((shown(&app), app.library_sync.waiting.len(), app.library_reads.list.len()), (Some(GENERAL), 1, 0));
+    assert_eq!((shown(&app), app.library_sync.waiting.len(), app.library_reads.list.len()), (Some(ACME), 1, 0));
+    end(app, &dir);
+}
+
+fn takes_x(app: &App) -> Option<bool> {
+    let dialog = app.library_sync.dialog.as_ref()?;
+    dialog.rows().find(|r| r.name() == "symbol:user:x").map(|r| dialog.is_chosen(r))
+}
+
+/// What is read while the user works in the dialog of another standard or project waits until that one is closed.
+#[test]
+fn a_dialog_the_user_works_in_stays() {
+    let (mut app, ctx, dir, held) = app("stays");
+    opened(&mut app, &ctx, &held);
+    app.start_library_sync(&ctx, GENERAL, false);
+    frames(&mut app, &ctx);
+    answer(&held);
+    frames(&mut app, &ctx);
+    app.library_sync.dialog.as_mut().unwrap().choose("symbol:user:x", false);
+    // Another standard, asked for in the pane while this one is open, and what can be sent back.
+    app.start_library_sync(&ctx, ACME, false);
+    frames(&mut app, &ctx);
+    app.read_dialog_folder(&ctx, What::Send);
+    frames(&mut app, &ctx);
+    answer(&held);
+    frames(&mut app, &ctx);
+    app.messages.clear();
+    answer(&held);
+    frames(&mut app, &ctx);
+    let waits = |folder: &str| tr_fmt!("The library in {} was read. It is shown once the open dialog is closed", dir.join(folder).display());
+    assert_eq!((shown(&app), takes_x(&app), app.library_sync.send.is_some()), (Some(GENERAL), Some(false), true));
+    assert_eq!((app.library_sync.waiting.len(), told(&app, &waits(ACME))), (1, 1));
+    app.close_library_sync(&ctx);
+    frames(&mut app, &ctx);
+    assert_eq!((shown(&app), app.library_sync.send.is_some()), (Some(ACME), false), "told that it comes, so also with nothing to take");
+    app.close_library_sync(&ctx);
+    frames(&mut app, &ctx);
+    assert!(shown(&app).is_none());
+
+    // The same with a dialog of another project.
+    app.start_library_sync(&ctx, GENERAL, false);
+    frames(&mut app, &ctx);
+    answer(&held);
+    frames(&mut app, &ctx);
+    app.library_sync.dialog.as_mut().unwrap().choose("symbol:user:x", false);
+    let mut second = Project::new_with_id();
+    second.standards.masters.insert(GENERAL.into(), dir.join(GENERAL).display().to_string());
+    app.open_project_window(second, None);
+    let window = *app.projects.ids().last().unwrap();
+    app.bring_to_front(window);
+    frames(&mut app, &ctx);
+    app.start_library_sync(&ctx, GENERAL, false);
+    app.messages.clear();
+    while started(&held) > 0 {
+        answer(&held);
+        frames(&mut app, &ctx);
+    }
+    assert_eq!((app.current, app.library_sync.project, takes_x(&app)), (window, MAIN, Some(false)));
+    assert_eq!(told(&app, &waits(GENERAL)), 1);
+    app.bring_to_front(MAIN);
+    app.close_library_sync(&ctx);
+    frames(&mut app, &ctx);
+    assert_eq!((app.current, app.library_sync.project, shown(&app)), (MAIN, window, Some(GENERAL)));
+    end(app, &dir);
+}
+
+/// One click on Check reads the folder for all standards that name it: their dialogs come in the order of the standards.
+#[test]
+fn the_dialogs_of_one_check_come_in_the_order_of_the_standards() {
+    let (mut app, ctx, dir, held) = app("check");
+    app.library_masters = MasterTrust::default();
+    let master = dir.join(ACME).display().to_string();
+    edit_copy(&mut app.session, "set_library_master", |p| {
+        for standard in [ACME, OTHER, GENERAL] {
+            p.standards.masters.insert(standard.into(), master.clone());
+        }
+        Ok(())
+    })
+    .unwrap();
+    frames(&mut app, &ctx);
+    assert_eq!(app.library_masters.asking.iter().map(|(s, _)| s.as_str()).collect::<Vec<_>>(), [ACME, OTHER, GENERAL]);
+    openecraft_panes::test_steps::click(&egui::Context::default(), tr("Check master library"), |ui| {
+        app.dialogs.begin(false, &[]);
+        app.library_sync_window(ui.ctx());
+    });
+    frames(&mut app, &ctx);
+    for _ in 0..3 {
+        assert!(shown(&app).is_none() && started(&held) == 1, "one folder, one thread");
+        answer(&held);
+        frames(&mut app, &ctx);
+    }
+    for standard in [ACME, OTHER, GENERAL] {
+        assert_eq!(shown(&app), Some(standard));
+        app.close_library_sync(&ctx);
+        frames(&mut app, &ctx);
+    }
+    assert!(shown(&app).is_none() && app.library_reads.list.is_empty());
     end(app, &dir);
 }
 

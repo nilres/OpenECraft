@@ -3067,6 +3067,7 @@ The labeling scheme comes from the standard {}: copy it to change it	라벨링 �
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	마지막 저장 실패: {}. 변경 내용이 프로젝트 서버에 저장되지 않았습니다. 자동 저장이 다시 시도합니다.
 The level whose rooms the lighting view shows, or all levels beside each other	조명 보기가 방을 표시하는 레벨, 또는 모든 레벨을 나란히
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	구조별로 그룹화된 페이지의 레벨: 탐색기, PDF 책갈피, 목차 및 정렬. 레벨이 없으면 페이지는 전체 식별자별로 그룹화됩니다.
+The library in {} was read. It is shown once the open dialog is closed	{}의 라이브러리를 읽었습니다. 열려 있는 대화 상자를 닫으면 표시됩니다
 The light distribution of its part	부품의 배광
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	방의 빛은 백그라운드에서 계산됩니다. 그때까지 조명 보기는 이전 결과를 표시합니다.
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	방의 빛은 방이 바뀔 때마다 계산됩니다. 계산 중에는 이 버튼이 계산을 중지하고, 제외된 방에 대해 다시 시작합니다

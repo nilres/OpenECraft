@@ -464,16 +464,19 @@ fn the_dialogs_of_two_standards_come_one_after_the_other() {
     };
     let fs = openecraft_core::fsys::native;
     let mut ui = LibrarySyncUi::default();
-    for standard in ["iec", "acme"] {
-        ui.show(SyncDialog::read(fs(), &mut o, &master(standard), standard).unwrap());
+    for standard in ["acme", "iec"] {
+        assert_eq!(ui.show(SyncDialog::read(fs(), &mut o, &master(standard), standard).unwrap()), standard == "acme");
     }
     assert_eq!((ui.dialog.as_ref().unwrap().standard(), ui.waiting.len()), ("acme", 1));
     assert_eq!(ui.dialog.as_ref().unwrap().rows().map(Row::name).collect::<Vec<_>>(), ["acme:title_block:Client"]);
     assert_eq!(ui.dialog.as_mut().unwrap().apply(&mut o), Ok(1));
-    // The next is made again for the project with the take: it is not stale.
+    // The next is made again for the project with the take: it is not stale. What was chosen in it stays.
+    ui.waiting[0].choose("iec:title_block:Client", false);
     ui.next(&mut o);
-    assert_eq!(ui.dialog.as_ref().unwrap().standard(), "iec");
-    assert_eq!(ui.dialog.as_mut().unwrap().apply(&mut o), Ok(1));
+    let next = ui.dialog.as_mut().unwrap();
+    assert_eq!((next.standard(), next.taken()), ("iec", 0));
+    next.choose("iec:title_block:Client", true);
+    assert_eq!(next.apply(&mut o), Ok(1));
     ui.next(&mut o);
     assert!(ui.dialog.is_none() && ui.error.is_none());
     assert_eq!(o.prj.standards.libraries.keys().collect::<Vec<_>>(), ["acme", "iec"]);

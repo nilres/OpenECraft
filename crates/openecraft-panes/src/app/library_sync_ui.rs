@@ -77,6 +77,8 @@ pub struct SyncDialog {
     pub shown: Option<(String, Option<Vec<Field>>)>,
     /// Its items are taken without asking ([`take_followed`]).
     unasked: bool,
+    /// The user was told that it waits: it is shown even with nothing left to take.
+    promised: bool,
 }
 
 impl SyncDialog {
@@ -101,7 +103,7 @@ impl SyncDialog {
         let mut plan = library_sync::plan(&ours, &theirs);
         library_sync::ask_for_used(&session.prj, &ours, &theirs, &mut plan, &standards::moved);
         let chosen = plan.rows.iter().filter(|r| r.case.takeable()).map(|r| (r.name(), proposed(r))).collect();
-        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), update_placements: true, shown: None, unasked: false };
+        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), update_placements: true, shown: None, unasked: false, promised: false };
         let first = dialog.rows().find(|r| r.case == Case::SourceNewer).map(Row::name);
         dialog.show(first.as_deref());
         dialog
@@ -111,6 +113,22 @@ impl SyncDialog {
     /// read: a master on a slow share is not read a second time.
     pub fn replan(self, session: &mut Session) -> Result<SyncDialog, String> {
         SyncDialog::of(Source { fs: self.fs, folder: self.source, side: self.theirs }, session)
+    }
+
+    /// [`SyncDialog::replan`] for a dialog the user may have worked in: what the user chose stays, for the rows that are as
+    /// they were. The others start as the plan proposes them now.
+    fn replan_kept(self, session: &mut Session) -> Result<SyncDialog, String> {
+        let row = |r: &Row| (r.name(), r.project_hash.clone(), r.source_hash.clone(), r.uncertain.is_some());
+        let own = self.plan.rows.iter().filter(|r| r.case.takeable() && self.is_chosen(r) != proposed(r));
+        let own: Vec<_> = own.map(|r| (row(r), self.is_chosen(r))).collect();
+        let (update_placements, promised) = (self.update_placements, self.promised);
+        let mut next = self.replan(session)?;
+        (next.update_placements, next.promised) = (update_placements, promised);
+        let now: BTreeSet<_> = next.plan.rows.iter().map(row).collect();
+        for (r, take) in own.iter().filter(|(r, _)| now.contains(r)) {
+            next.choose(&r.0, *take);
+        }
+        Ok(next)
     }
 
     /// The standard whose items are synchronized.
@@ -359,15 +377,20 @@ pub struct LibrarySyncUi {
 }
 
 impl LibrarySyncUi {
-    /// Shows `dialog`, in the place of one of the same standard; the one of another standard comes after it.
-    pub fn show(&mut self, dialog: SyncDialog) {
-        self.waiting.retain(|d| d.standard() != dialog.standard());
-        if let Some(before) = self.dialog.replace(dialog) {
-            if self.dialog.as_ref().is_some_and(|d| d.standard() != before.standard()) {
-                self.waiting.push_front(before);
+    /// Shows `dialog`, in the place of one of the same standard. While one of another standard is shown, which the user may
+    /// be working in, it waits until that is closed; gives whether it is shown now.
+    pub fn show(&mut self, mut dialog: SyncDialog) -> bool {
+        if self.dialog.as_ref().is_some_and(|d| d.standard() != dialog.standard()) {
+            dialog.promised = true;
+            match self.waiting.iter_mut().find(|d| d.standard() == dialog.standard()) {
+                Some(before) => *before = dialog,
+                None => self.waiting.push_back(dialog),
             }
+            return false;
         }
-        (self.error, self.send) = (None, None);
+        self.waiting.retain(|d| d.standard() != dialog.standard());
+        (self.dialog, self.error, self.send) = (Some(dialog), None, None);
+        true
     }
 
     /// Shows what the project can send to the folder the dialog compares with.
@@ -417,13 +440,13 @@ impl LibrarySyncUi {
         self.error = Some(made.err().unwrap_or_else(|| super::stale_list().to_string()));
     }
 
-    /// Closes the dialog and shows the next one that waits, made again for the project as it is now; one with nothing
-    /// left to take is passed over.
+    /// Closes the dialog and shows the next one that waits, made again for the project as it is now with the choices the
+    /// user made in it; one with nothing left to take is passed over, unless the user was told that it comes.
     pub fn next(&mut self, session: &mut Session) {
         (self.dialog, self.error, self.send) = (None, None, None);
         while let Some(dialog) = self.waiting.pop_front() {
-            match dialog.replan(session) {
-                Ok(dialog) if dialog.rows().any(|r| r.case.takeable()) => {
+            match dialog.replan_kept(session) {
+                Ok(dialog) if dialog.promised || dialog.rows().any(|r| r.case.takeable()) => {
                     self.dialog = Some(dialog);
                     return;
                 }

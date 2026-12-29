@@ -302,14 +302,14 @@ impl App {
                 self.show_library_sync(ctx, &standard, read);
             }
             What::Send | What::Again => {
-                self.library_sync_of(self.current);
+                // Those of another project may be shown by now: they stay.
+                let of_project = if self.library_sync.project == self.current { Some(&mut self.library_sync) } else { self.library_syncs.get_mut(&self.current) };
                 // The dialog it was asked in may be closed, or be another one.
-                if self.library_sync.dialog.as_ref().is_some_and(|d| d.standard() == standard && d.source.display().to_string() == folder) {
-                    if what == What::Send {
-                        self.library_sync.open_send_to(source, &mut self.session);
-                    } else {
-                        self.library_sync.show_again(source, &mut self.session);
-                    }
+                let asked_in = of_project.filter(|ui| ui.dialog.as_ref().is_some_and(|d| d.standard() == standard && d.source.display().to_string() == folder));
+                match asked_in {
+                    Some(ui) if what == What::Send => ui.open_send_to(source, &mut self.session),
+                    Some(ui) => ui.show_again(source, &mut self.session),
+                    None => {}
                 }
             }
         }
@@ -378,8 +378,12 @@ impl App {
 
     /// [`App::start_library_sync`] as one of several of the click `click`.
     fn ask_library_sync(&mut self, ctx: &egui::Context, standard: &str, pick: bool, click: Option<u64>) {
-        self.library_sync_of(self.current);
-        let named = self.session.prj.standards.master(standard).filter(|_| !pick);
+        let named = self.session.prj.standards.master(standard).filter(|_| !pick).map(String::from);
+        let named = named.as_deref();
+        // Only the question for a master not trusted yet comes at once: the dialog of another project waits meanwhile.
+        if named.is_some_and(|master| !self.library_masters.trusted.contains(master)) {
+            self.library_sync_of(self.current);
+        }
         let master = self.library_masters.may_read(standard, named);
         if master.is_none() && named.is_some() {
             return;
@@ -390,11 +394,20 @@ impl App {
         ctx.request_repaint();
     }
 
+    /// Shows what a sync the user asked for brought. While the dialog of another standard or project is shown, which the user
+    /// may be working in, it waits until that is closed.
     fn show_library_sync(&mut self, ctx: &egui::Context, _standard: &str, read: Result<SyncDialog, String>) {
-        self.library_sync_of(self.current);
-        match read {
-            Ok(dialog) => self.library_sync.show(dialog),
-            Err(e) => self.notify_error(ctx, e),
+        let dialog = match read {
+            Ok(dialog) => dialog,
+            Err(e) => return self.notify_error(ctx, e),
+        };
+        if !self.library_sync_asks() {
+            self.library_sync_of(self.current);
+        }
+        let source = dialog.source.display().to_string();
+        let in_front = self.library_sync.project == self.current;
+        if !self.library_sync_waiting().show(dialog) || !in_front {
+            self.notify_ok(ctx, tr_fmt!("The library in {} was read. It is shown once the open dialog is closed", source));
         }
     }
 
@@ -456,7 +469,8 @@ impl App {
             self.library_masters.trust(&folder);
             self.library_reads.last += 1;
             let click = self.library_reads.last;
-            for standard in standards.iter().rev() {
+            // The first comes first, the others once it is closed.
+            for standard in &standards {
                 self.ask_library_sync(ctx, standard, false, Some(click));
             }
         } else if !open {

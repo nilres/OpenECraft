@@ -3070,6 +3070,7 @@ The labeling scheme comes from the standard {}: copy it to change it	ラベリ�
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	最後の保存に失敗しました: {}。変更はプロジェクトサーバーに保存されていません。自動保存が再試行します。
 The level whose rooms the lighting view shows, or all levels beside each other	照明ビューが部屋を表示するレベル、または全レベルを並べて
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	構造でグループ化したページのレベル: ナビゲーター、PDF ブックマーク、目次、並べ替え。レベルがない場合、ページは識別子全体でグループ化されます。
+The library in {} was read. It is shown once the open dialog is closed	{} のライブラリを読み込みました。開いているダイアログを閉じると表示されます
 The light distribution of its part	その部品の配光
 The light of the rooms is calculated in the background; until then the lighting view shows their earlier results.	部屋の光はバックグラウンドで計算されます。それまで照明ビューには以前の結果が表示されます。
 The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out	部屋が変更されるたびに光が計算されます。計算中にこれを押すと停止し、省かれた部屋について再開します
