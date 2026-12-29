@@ -201,9 +201,9 @@ impl Feed {
                 let line = on_line_side(other, p.pin, turned) == Some(true);
                 let through = if protective {
                     // The supply reaches a protective device at its line side; its load side is another feed.
-                    line.then(|| partner_pin(other, p.pin)).flatten()
+                    line.then(|| partner_pin(prj, other, p.pin)).flatten()
                 } else {
-                    conductor_partner(prj, other, p.pin).or_else(|| passes_current(prj, other).then(|| partner_pin(other, p.pin)).flatten())
+                    conductor_partner(prj, other, p.pin).or_else(|| passes_current(prj, other).then(|| partner_pin(prj, other, p.pin)).flatten())
                 };
                 let here = (p.page, p.sym);
                 let way = Way { relay: matches!(kind, Some(FnKind::Overload | FnKind::MotorProtection)).then_some(here), device: protective.then_some(here), switches: if switching(kind) { BTreeSet::from([other.tag.clone()]) } else { BTreeSet::new() } };

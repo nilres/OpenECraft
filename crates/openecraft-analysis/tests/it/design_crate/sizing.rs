@@ -208,10 +208,22 @@ fn a_device_fed_at_its_even_connection_points_protects_its_odd_ones() {
 
 #[test]
 fn the_primary_of_a_current_transformer_passes_the_current() {
+    let prj = Project::default();
     let ct = SymbolInst { sym: "ct".into(), pins: ["P1", "P2", "S1", "S2"].map(String::from).to_vec(), ..Default::default() };
-    assert_eq!((primary_partner(&ct, 0), primary_partner(&ct, 1), primary_partner(&ct, 2)), (Some(1), Some(0), None));
+    assert_eq!((primary_partner(&prj, &ct, 0), primary_partner(&prj, &ct, 1), primary_partner(&prj, &ct, 2)), (Some(1), Some(0), None));
     let cb = SymbolInst { sym: "cb1".into(), pins: vec!["1".into(), "2".into()], ..Default::default() };
-    assert_eq!(primary_partner(&cb, 0), None);
+    assert_eq!(primary_partner(&prj, &cb, 0), None);
+    // A copy of the symbol passes it too, one drawn with the secondary alone does not.
+    let mut own = Project::default();
+    let mut copy = openecraft_core::symlib::from_def(&own.symbol("ct").unwrap(), &own.symbols);
+    let placed = SymbolInst { sym: copy.key.clone(), ..ct.clone() };
+    own.symbols.push(copy.clone());
+    assert_eq!(primary_partner(&own, &placed, 0), Some(1));
+    copy.pins.drain(..2);
+    let mut own = Project::default();
+    own.symbols.push(copy);
+    let placed = SymbolInst { pins: vec!["S1".into(), "S2".into()], ..placed };
+    assert_eq!((own.symbol_kind(&placed.sym), primary_partner(&own, &placed, 0)), (Some(FnKind::CurrentTransformer), None));
     // The conductor behind the transformer is protected by the breaker before it.
     let (mut prj, _, _) = circuit("2.5 mm²", "2.5 mm²", "16 A");
     sym(&mut prj, "ct", 160.0, 120.0, "-T1", "");

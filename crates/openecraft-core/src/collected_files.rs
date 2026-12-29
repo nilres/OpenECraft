@@ -276,9 +276,19 @@ pub fn read(found: &Found, most: u64) -> Result<Document, String> {
 
 /// The collected file a link names (`document:<name>`).
 pub fn resolve<'a>(prj: &'a Project, link: &str) -> Option<&'a Document> {
-    let link = link.trim();
-    let name = link.get(..SCHEME.len()).filter(|s| s.eq_ignore_ascii_case(SCHEME)).map(|_| &link[SCHEME.len()..])?;
+    let name = openecraft_parts::collected_name(link)?;
     prj.collected_files.iter().find(|d| d.name == name)
+}
+
+/// The links of the project to files it does not hold: to a path, or to a collected file there is not.
+pub fn missing(prj: &Project) -> Vec<String> {
+    let lost = |link: &str| openecraft_parts::collected_name(link).is_some() && resolve(prj, link).is_none();
+    all(prj).into_keys().filter(|link| file_of(link).is_some() || lost(link)).map(str::to_string).collect()
+}
+
+/// The names of the collected files a link leads to.
+pub fn linked(prj: &Project) -> HashSet<&str> {
+    all(prj).into_keys().filter_map(|link| resolve(prj, link)).map(|d| d.name.as_str()).collect()
 }
 
 /// The places whose link names the collected file `name`.

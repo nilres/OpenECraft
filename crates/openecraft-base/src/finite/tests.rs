@@ -52,3 +52,13 @@ fn what_holds_such_a_number_already_may_keep_it_but_get_no_other() {
     let moved = [Part { at: [nan, 0.0], ..Part::default() }];
     assert_eq!(first_brought(Some(&other), &moved).as_deref(), Some("[0].at[0]"), "another field");
 }
+
+#[test]
+fn null_is_a_value_and_no_word() {
+    for text in ["null", "{\"a\":null}", "{\"a\": null}", "[null]", "[1,\n  null]"] {
+        assert!(holds_null(text), "{text}");
+    }
+    for text in ["{\"a\":\"von null an\"}", "{\"null\":1}", "\"null\"", "{\"a\":\"null\"}"] {
+        assert!(!holds_null(text), "{text}");
+    }
+}

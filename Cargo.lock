@@ -4540,6 +4540,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-eplan-db"
+version = "0.1.8"
+dependencies = [
+ "miniz_oxide 0.9.1",
+ "openecraft-i18n",
+ "sevenz-rust2",
+]
+
+[[package]]
 name = "openecraft-epr"
 version = "0.1.8"
 dependencies = [
@@ -4674,6 +4683,7 @@ dependencies = [
  "eframe",
  "egui",
  "egui_tiles",
+ "image",
  "log",
  "openecraft-aml",
  "openecraft-analysis",
@@ -4925,6 +4935,8 @@ dependencies = [
  "openecraft-base",
  "openecraft-client",
  "openecraft-core",
+ "openecraft-dxf",
+ "openecraft-edz",
  "openecraft-fonts",
  "openecraft-i18n",
  "openecraft-jt",

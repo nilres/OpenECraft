@@ -579,3 +579,16 @@ fn a_check_of_one_strip_names_its_jumpers_and_levels() {
         assert!(found.iter().all(|(m, _)| !m.starts_with(&format!("{other}:"))), "{found:?}");
     }
 }
+
+#[test]
+fn the_values_of_a_property_are_listed_for_the_objects_of_a_view() {
+    let mut prj = demo_project();
+    let all = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.tag" }), &mut NoFiles).unwrap();
+    let values = all["values"].as_array().unwrap().clone();
+    assert!(values.contains(&json!({ "value": "-Q1", "count": 1 })) && all["total"] == values.len(), "{all}");
+    let some = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.tag", "offset": 1, "limit": 2 }), &mut NoFiles).unwrap();
+    assert_eq!((some["values"].as_array().unwrap().as_slice(), &some["total"]), (&values[1..3], &all["total"]));
+    let unknown = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.nope" }), &mut NoFiles);
+    assert!(unknown.is_err());
+    assert!(run("list_view_values", Some(&mut prj), json!({ "view": "nope", "property": "device.tag" }), &mut NoFiles).unwrap_err().contains("nope"));
+}

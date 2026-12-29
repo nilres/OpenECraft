@@ -71,6 +71,9 @@ pub(super) fn show(session: &Session, form: &mut Form, ui: &mut egui::Ui, action
                 ui.label(tr("Target"));
                 choose(ui, "plcmoveto", &mut form.to, &targets(&all, &form.from[1], form.swap));
             });
+            if all.iter().any(|p| p.name() == form.from[1] && p.is_fail_safe()) {
+                ui.weak(tr("The point is fail-safe: only points of safety cards are offered as its target."));
+            }
             let mut channels = !form.alone;
             ui.horizontal_wrapped(|ui| {
                 ui.checkbox(&mut channels, tr("Whole channel")).on_hover_text(tr("The other points with the same channel designation move too"));

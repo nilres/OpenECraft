@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Înlocuire în masă a simbolurilor
 Bundle Ø	Ø mănunchi
 Bus	Magistrală
-Bus system	Sistem de magistrală
 Bus systems	Sisteme de magistrală
 Bus topology	Topologie de magistrală
 Busbar systems in the duct and rail totals	Sisteme de bare colectoare în totalurile canalelor și șinelor
@@ -1037,7 +1036,6 @@ Empty: the title of the report	Gol: titlul raportului
 Enclosure system	Sistem de carcase
 Enclosure {} added	Carcasa {} a fost adăugată
 Enclosure {} added in room {}	Carcasa {} a fost adăugată în încăperea {}
-Enclosure {} kg, mounted parts {} kg	Carcasă {} kg, piese montate {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Carcase (+CAB1), dispozitive (-M1) și locuri ale mașinilor (+M1) la noduri
 Enclosures and rooms	Carcase și încăperi
 Enclosures, devices to place and placed devices	Dulapuri, dispozitive de plasat și dispozitive plasate
@@ -1375,7 +1373,6 @@ Identifiers of the structure management	Identificatori ai gestionării structuri
 Identifying letters	Litere de identificare
 Illuminance outside	Iluminare exterioară
 Image drawn when the part has no picture	Imagine desenată când articolul nu are imagine
-Images (PNG, JPEG)	Imagini (PNG, JPEG)
 Image…	Imagine…
 Import AutomationML…	Import AutomationML…
 Import CSV / Excel…	Import CSV / Excel…
@@ -3830,7 +3827,6 @@ taken over	preluat
 the device before it	aparatul dinainte
 the project data (page list, devices, settings)	datele proiectului (lista de pagini, dispozitive, setări)
 then	atunci
-unknown	necunoscută
 unsaved	nesalvat
 used {} times	folosit de {} ori
 value set…	set de valori…

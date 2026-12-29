@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Hromadně nahradit symboly
 Bundle Ø	Ø svazku
 Bus	Sběrnice
-Bus system	Sběrnicový systém
 Bus systems	Sběrnicové systémy
 Bus topology	Topologie sběrnice
 Busbar systems in the duct and rail totals	Přípojnicové systémy v součtech kanálů a lišt
@@ -1037,7 +1036,6 @@ Empty: the title of the report	Prázdné: název výkazu
 Enclosure system	Systém skříní
 Enclosure {} added	Skříň {} přidána
 Enclosure {} added in room {}	Skříň {} přidána do místnosti {}
-Enclosure {} kg, mounted parts {} kg	Skříň {} kg, namontované díly {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Skříně (+CAB1), přístroje (-M1) a umístění strojů (+M1) v uzlech
 Enclosures and rooms	Rozvaděčové skříně a místnosti
 Enclosures, devices to place and placed devices	Skříně, přístroje k umístění a umístěné přístroje
@@ -1375,7 +1373,6 @@ Identifiers of the structure management	Identifikátory správy struktury
 Identifying letters	Identifikační písmena
 Illuminance outside	Venkovní osvětlenost
 Image drawn when the part has no picture	Obrázek vykreslený, když artikl nemá obrázek
-Images (PNG, JPEG)	Obrázky (PNG, JPEG)
 Image…	Obrázek…
 Import AutomationML…	Importovat AutomationML…
 Import CSV / Excel…	Importovat CSV / Excel…
@@ -3831,7 +3828,6 @@ taken over	převzato
 the device before it	předchozí přístroj
 the project data (page list, devices, settings)	data projektu (seznam stránek, přístroje, nastavení)
 then	pak
-unknown	neznámá
 unsaved	neuloženo
 used {} times	použito {}krát
 value set…	sada hodnot…
