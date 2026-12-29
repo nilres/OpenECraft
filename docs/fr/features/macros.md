@@ -62,6 +62,14 @@ enregistrement dans la bibliothèque prend et ce qu'une mise à jour remplace. L
 ou état. Commandes : `set_macro_box_items` (`macro_box`, `add`, `release`) et `remove_macro_boxes` (`macro_box`, `name` ou `all`),
 qui supprime des boîtes et laisse leurs éléments, pour un projet à remettre sans elles.
 
+**Données d'une macro** : la carte d'une macro a sa **Version**, son **Projet source** et sa **Source** (un numéro de plan, une fiche technique).
+Chaque boîte de macro les contient avec la description de sa macro, de sorte qu'elles sont connues aussi sans la bibliothèque. Une macro
+d'une autre version est *modifiée dans la bibliothèque* : la mise à jour écrit les nouvelles données et laisse les éléments quand le contenu est
+le même. *Données* dans la liste **Boîtes de macro (n)** modifie celles d'une boîte : dans un projet de macros, la macro générée à partir d'elle
+les reçoit, et enregistrer une boîte dans la bibliothèque les donne à sa macro. La mise à jour d'une macro placée les remplace par celles de sa
+macro. Commandes : `set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) et les mêmes paramètres de
+`define_macro_box`, `make_macro`, `define_macro` et `save_macro`.
+
 **Appareils que le projet a déjà** : avec *Nouveaux repères*, les appareils d'une macro reçoivent les prochains repères
 libres ; avec *Garder les repères*, ses fonctions rejoignent l'appareil du même repère, une fonction principale de plus comme
 fonction auxiliaire, et l'appareil garde ses articles et ses données. Les câbles reçoivent dans les deux cas leurs propres

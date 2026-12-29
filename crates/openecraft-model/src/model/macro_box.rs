@@ -1,6 +1,6 @@
 //! Data of `crate::macro_boxes` that the project file holds (see `docs/architecture.md`).
 
-use super::{macro_class::Children, options::Item, Page};
+use super::{macro_class::Children, macros::MacroData, options::Item, Page};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -42,6 +42,12 @@ pub struct MacroBox {
     /// Fingerprint of the macro content when it was placed or updated.
     #[serde(skip_serializing_if = "crate::model::stored_default")]
     pub source: u64,
+    /// Version and source of the macro when it was placed or updated; in a macro project what the macro made of the box gets.
+    #[serde(skip_serializing_if = "MacroData::is_empty")]
+    pub data: MacroData,
+    /// The description of the macro, likewise.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub description: String,
     /// The box of a generated page: its page macro with all its items. Only the generator changes it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub made_by: Option<MadeBy>,

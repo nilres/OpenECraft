@@ -58,9 +58,9 @@ ihren Artikelnummern; Artikel ohne Firma stehen zuletzt mit leerem Namen.
 Die *Baugruppenübersicht* (`assembly_overview`) listet die verwendeten Baugruppen mit ihren Bestandteilen in jeder Tiefe:
 wie viele eine Baugruppe hat und wie viele das Projekt braucht. Die *SPS-Kartenübersicht* (`plc_card_overview`) listet die
 Karten nach Station, Baugruppenträger und Steckplatz mit Artikel, gezeichneten Ein- und Ausgängen und den Bytes, die sie im
-Prozessabbild belegen. *Platzierte Makros* (`placed_macros`) listet die Fenstermakros auf den Seiten mit ihrer Variante und
-den Werten ihrer Platzhalter. Beschreibung und Wertesatz stehen nur bei Makros mit Parametern, die das Projekt aufbewahrt;
-bei den anderen bleiben beide leer. *Titelblatt* (`title_page`) listet die Daten des Projekts selbst: seine Eigenschaften mit
+Prozessabbild belegen. *Platzierte Makros* (`placed_macros`) listet die Fenstermakros auf den Seiten mit ihrer Variante, ihrer Version
+und den Werten ihrer Platzhalter. Der Wertesatz steht nur bei Makros mit Parametern, die das Projekt aufbewahrt;
+die Beschreibung ist die des Makros beim Platzieren oder Aktualisieren. *Titelblatt* (`title_page`) listet die Daten des Projekts selbst: seine Eigenschaften mit
 einem Wert (Name, Kunde, Anlage, Netz, Seitenzahl …) und die eigenen, keine Einstellungen. Das gezeichnete Deckblatt bleibt
 ein eigener Seitentyp.
 

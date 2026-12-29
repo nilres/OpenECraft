@@ -63,6 +63,14 @@ sustituye una actualización. El campo sobre la lista la filtra por macro, pági
 (`macro_box`, `add`, `release`) y `remove_macro_boxes` (`macro_box`, `name` o `all`), que elimina cajas y deja sus elementos, para un
 proyecto que se vaya a entregar sin ellas.
 
+**Datos de una macro**: la ficha de una macro tiene su **Versión**, su **Proyecto de origen** y su **Origen** (un número de plano, una hoja de datos).
+Cada caja de macro los contiene con la descripción de su macro, de modo que se conocen también sin la biblioteca. Una macro con otra versión
+está *modificada en la biblioteca*: la actualización escribe los datos nuevos y deja los elementos si el contenido es el mismo. *Datos* en la
+lista **Cajas de macro (n)** cambia los de una caja: en un proyecto de macros los recibe la macro generada a partir de ella, y guardar una caja en
+la biblioteca se los da a su macro. La actualización de una macro colocada los sustituye por los de su macro. Comandos: `set_macro_box_data`
+(`macro_box`, `version`, `source_project`, `reference`, `description`) y los mismos parámetros de `define_macro_box`, `make_macro`, `define_macro` y
+`save_macro`.
+
 **Equipos que el proyecto ya tiene**: con *Identificadores nuevos* los equipos de una macro reciben los siguientes
 identificadores libres; con *Conservar los identificadores* sus funciones se unen al equipo del mismo identificador, una
 función principal más como función auxiliar, y el equipo conserva sus artículos y datos. Los cables reciben en ambos casos

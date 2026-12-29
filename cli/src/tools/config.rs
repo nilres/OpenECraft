@@ -86,6 +86,9 @@ pub static TOOLS: &[Tool] = &[
             optional("variant", Kind::Str, tr_const!("Variant (default A): another variant of a macro of this name")),
             optional("category", Kind::Str, tr_const!("Category; \" / \" separates its levels, e.g. Motors / Star-delta")),
             optional("description", Kind::Str, tr_const!("Description (for a whole page: default the page description)")),
+            optional("version", Kind::Str, tr_const!("Version of the macro, e.g. 1.2")),
+            optional("source_project", Kind::Str, tr_const!("Project the macro was made in")),
+            optional("reference", Kind::Str, tr_const!("Source of the macro, e.g. a drawing number")),
         ],
         needs_project: true,
         run: save_macro,
@@ -267,6 +270,14 @@ fn save_macro(s: &mut Session, a: &Args) -> Result<Value, String> {
     let (kind, placeholders) = (kind_name(&m), m.placeholders());
     let existed = lib.get(name).is_some();
     let replaced = lib.upsert_variant(m, &variant);
+    // They are those of the macro, not of the variant: what is not given stays.
+    if let Some(m) = lib.macros.iter_mut().find(|m| m.name == name) {
+        for (key, field) in [("version", &mut m.data.version), ("source_project", &mut m.data.source_project), ("reference", &mut m.data.reference)] {
+            if let Some(v) = a.str(key) {
+                *field = v.trim().to_string();
+            }
+        }
+    }
     write_library(path, &lib)?;
     let variant = if variant.is_empty() { FIRST_VARIANT.to_string() } else { variant };
     Ok(json!({ "macro": name, "variant": variant, "kind": kind, "new_macro": !existed, "replaced": replaced, "placeholders": placeholders }))
@@ -283,6 +294,9 @@ fn list_macros(_: &mut Session, a: &Args) -> Result<Value, String> {
                 "category": m.category,
                 "number": openecraft_core::item_numbers::macro_number(&m.category, &m.name).map(|n| n.to_string()),
                 "description": m.description,
+                "version": m.data.version,
+                "source_project": m.data.source_project,
+                "reference": m.data.reference,
                 "kind": kind_name(m),
                 "variants": m.variant_names(),
                 "representations": m.representation_keys(),
