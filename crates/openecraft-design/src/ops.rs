@@ -1750,12 +1750,41 @@ fn open_tag(tag: &str, letter: &str, taken: &BTreeSet<String>, reserved: &mut BT
     n
 }
 
-/// Next free address of `card` for a new point of symbol `def`.
+/// The new tags of copied devices (`tags`: as they come to the target) that are nested in another one of them that
+/// gets a new tag: they follow it (`-A1` → `-A2` takes `-A1-K1` to `-A2-K1`). `numbered`: whether a device gets a new tag.
+pub fn renumber_nested(prj: &mut Project, tags: &BTreeSet<String>, numbered: impl Fn(&str) -> bool, existing: &BTreeSet<String>, reserved: &mut BTreeSet<String>, rename: &mut HashMap<String, String>) {
+    use crate::device_boxes::nested_in;
+    // The tag of a device comes before those nested in it.
+    for outer in tags {
+        let nested: Vec<&String> = tags.iter().filter(|t| nested_in(t, outer) && !rename.contains_key(*t)).collect();
+        if nested.is_empty() || (!rename.contains_key(outer) && !numbered(outer)) {
+            continue;
+        }
+        let new = rename.get(outer).cloned().unwrap_or_else(|| loop {
+            let new = new_tag(prj, outer, "", reserved);
+            let free = |t: &&String| {
+                let follows = format!("{new}{}", &t[outer.len()..]);
+                !existing.contains(&follows) && !reserved.contains(&follows)
+            };
+            if nested.iter().all(free) {
+                break new;
+            }
+        });
+        for t in nested {
+            let follows = format!("{new}{}", &t[outer.len()..]);
+            reserved.insert(follows.clone());
+            rename.insert(t.clone(), follows);
+        }
+        rename.insert(outer.clone(), new);
+    }
+}
+
 fn is_plc_address(prj: &Project, card: &str, text: &str) -> bool {
     let text = crate::plc_hw::standard(prj, card, text);
     crate::plc_hw::parse_address(&text).is_some() || crate::plc_hw::parse_word_address(&text).is_some()
 }
 
+/// Next free address of `card` for a new point of symbol `def`.
 fn next_plc_address(prj: &Project, def: &SymbolDef, card: &str) -> String {
     if crate::plc_hw::space::placed_without(prj) {
         return String::new();
@@ -1921,6 +1950,14 @@ pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl
     // a device of its own: with a tag that is taken it would join the bar there.
     if !clip.left_bar_points.is_empty() {
         continuing.extend(prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| clip.left_bar_points.contains(&s.id)).map(|s| s.tag.clone()));
+    }
+    if rule.tags == PasteTags::New {
+        let not_numbered = if rule.by_group { not_numbered(prj, clip, &place) } else { BTreeSet::new() };
+        let stays = |t: &String| continuing.contains(t) || not_numbered.contains(t);
+        let own_function = |s: &&SymbolInst| prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection | Func::Splice | Func::Busbar));
+        let numbered: BTreeSet<String> = clip.symbols.iter().filter(own_function).map(|s| place.tag(&s.tag)).filter(|t| existing.contains(t) && !stays(t)).collect();
+        let devices: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.tag.is_empty()).map(|s| place.tag(&s.tag)).filter(|t| !stays(t)).collect();
+        renumber_nested(prj, &devices, |t| numbered.contains(t), &existing, &mut reserved, &mut rename);
     }
     // The new ids by the ids of the clip (those of a clip from elsewhere may repeat).
     let mut new_ids: Vec<(u64, u64)> = Vec::new();
