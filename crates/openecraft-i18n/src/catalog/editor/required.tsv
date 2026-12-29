@@ -192,6 +192,7 @@ A part of the history is damaged or cannot be read, so who deleted an object is 
 A part on the rail beside a terminal, such as a partition or an end plate: a part of the project or of the built-in catalog, group Terminals	Ein Artikel auf der Schiene neben einer Klemme, etwa eine Trennwand oder ein Abschlussdeckel: ein Artikel des Projekts oder des eingebauten Katalogs, Gruppe Klemmen	Un article sur le rail à côté d’une borne, p. ex. une cloison ou un flasque d’extrémité : un article du projet ou du catalogue intégré, groupe Bornes	Un artículo en el carril junto a un borne, p. ej. una placa separadora o una tapa final: un artículo del proyecto o del catálogo integrado, grupo Bornes
 A picture kept in the form, e.g. the company logo	Ein im Formular gespeichertes Bild, z. B. das Firmenlogo	Une image conservée dans le formulaire, p. ex. le logo de l'entreprise	Una imagen guardada en el formulario, p. ej. el logotipo de la empresa
 A point on a wire that names the potential of its net; type, voltage, colour and the other values are set in its properties	Ein Punkt auf einer Leitung, der das Potenzial ihres Netzes benennt; Typ, Spannung, Farbe und die übrigen Werte stehen in seinen Eigenschaften	Un point sur un fil qui nomme le potentiel de son réseau ; type, tension, couleur et les autres valeurs se règlent dans ses propriétés	Un punto en un hilo que nombra el potencial de su red; tipo, tensión, color y los demás valores se ajustan en sus propiedades
+A point that shows no value always has a mark.	Ein Punkt, der keinen Wert zeigt, ist immer markiert.	Un point qui n'affiche aucune valeur a toujours une marque.	Un punto que no muestra ningún valor siempre tiene marca.
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Ein Profil ordnet die neutralen Felder den Spaltennamen eines bestimmten Systems zu (z. B. MATNR für die ERP-Nummer in SAP). Ohne Zuordnung werden übliche englische und deutsche Namen erkannt.	Un profil affecte les champs neutres aux noms de colonnes d'un système donné (p. ex. MATNR pour le numéro ERP dans SAP). Sans affectation, les noms courants en anglais et en allemand sont reconnus.	Un perfil asigna los campos neutros a los nombres de columna de un sistema concreto (p. ej. MATNR para el número ERP en SAP). Sin asignación se reconocen los nombres habituales en inglés y alemán.
 A profile needs a name that no other profile has	Ein Profil braucht einen Namen, den kein anderes Profil hat	Un profil a besoin d'un nom qu'aucun autre profil n'a	Un perfil necesita un nombre que ningún otro perfil tenga
 A program of the AI agent made {} changes; Undo takes them back in one step.	Ein Programm des KI-Agenten hat {} Änderungen gemacht; Rückgängig nimmt sie in einem Schritt zurück.	Un programme de l'agent IA a fait {} modifications ; Annuler les reprend en une étape.	Un programa del agente de IA hizo {} cambios; Deshacer los revierte en un solo paso.
@@ -1521,6 +1522,7 @@ Diameter	Durchmesser	Diamètre	Diámetro
 Diameter / bends	Durchmesser / Biegungen	Diamètre / coudes	Diámetro / curvas
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Durchmesser eines Runddrahts; 0: ein Flachband 30 x 3,5 mm	Diamètre d'un fil rond ; 0 : un feuillard 30 x 3,5 mm	Diámetro de un alambre redondo; 0: una pletina 30 x 3,5 mm
 Diameter of the rod	Durchmesser der Stange	Diamètre de la tige	Diámetro de la punta
+Diamond	Raute	Losange	Rombo
 Dictionary for translators: one column per language	Wörterbuch für Übersetzer: eine Spalte je Sprache	Dictionnaire pour les traducteurs : une colonne par langue	Diccionario para traductores: una columna por idioma
 Did not follow the new values, check them: {}	Nicht an die neuen Werte angepasst, bitte prüfen: {}	N’a pas suivi les nouvelles valeurs, à vérifier : {}	No siguió los nuevos valores, compruébelo: {}
 Differences	Unterschiede	Différences	Diferencias
@@ -2825,6 +2827,7 @@ Mark as not wirable; describe the problem in the note	Als nicht verdrahtbar mark
 Mark as numbered with PLC data	Als mit SPS-Daten nummeriert kennzeichnen	Marquer comme numéroté avec les données API	Marcar como numerado con datos del PLC
 Mark as open	Als offen markieren	Marquer comme ouvert	Marcar como pendiente
 Mark as wired	Als verdrahtet markieren	Marquer comme câblé	Marcar como cableado
+Mark of connection definition points	Markierung der Verbindungsdefinitionspunkte	Marque des points de définition de liaison	Marca de los puntos de definición de conexión
 Mark the row; with Shift all rows from the one marked last	Zeile markieren; mit Umschalt alle Zeilen ab der zuletzt markierten	Marquer la ligne ; avec Maj, toutes les lignes depuis la dernière marquée	Marcar la fila; con Mayús, todas las filas desde la última marcada
 Marked rows to the end	Markierte Zeilen ans Ende	Lignes marquées à la fin	Filas marcadas al final
 Marked rows to the start	Markierte Zeilen an den Anfang	Lignes marquées au début	Filas marcadas al principio
@@ -3215,6 +3218,7 @@ No longer in the project: take it out if it was wired	Nicht mehr im Projekt: aus
 No longer reported	Wird nicht mehr gemeldet	N'est plus signalé	Ya no se notifica
 No luminaire for the ceiling with a light distribution or a luminous flux is known	Es ist keine Deckenleuchte mit Lichtverteilung oder Lichtstrom bekannt	Aucun luminaire de plafond avec une distribution lumineuse ou un flux lumineux n'est connu	No se conoce ninguna luminaria de techo con distribución luminosa o flujo luminoso
 No macros yet. Select items in a schematic and save them as a macro.	Noch keine Makros. Wählen Sie Elemente in einem Schaltplan und speichern Sie sie als Makro.	Aucune macro pour l'instant. Sélectionnez des éléments dans un schéma et enregistrez-les comme macro.	Aún no hay macros. Selecciona elementos en un esquema y guárdalos como macro.
+No mark: only its values	Keine Markierung: nur die Werte	Aucune marque : seulement ses valeurs	Sin marca: solo sus valores
 No messages with these limits	Keine Meldungen mit diesen Einschränkungen	Aucun message avec ces limites	Ningún mensaje con estos límites
 No modules: plug in PLC cards of the schematic.	Keine Baugruppen: Stecken Sie SPS-Karten des Schaltplans.	Aucun module : insérez des cartes automate du schéma.	No hay módulos: inserte tarjetas PLC del esquema.
 No neighbour to adopt the tag from; it keeps the one it had	Kein Nachbar, von dem das Kennzeichen übernommen werden kann; das bisherige bleibt	Aucun voisin dont reprendre le repère ; il garde celui qu'il avait	No hay vecino del que adoptar el identificador; conserva el que tenía
@@ -4736,6 +4740,7 @@ Shielded drive cables	Geschirmte Antriebsleitungen	Câbles de variateur blindés
 Short circuit	Kurzschluss	Court-circuit	Cortocircuito
 Short circuit and selectivity	Kurzschluss und Selektivität	Court-circuit et sélectivité	Cortocircuito y selectividad
 Short circuit, selectivity, loads, EMC, functional safety and verification against rule sets	Kurzschluss, Selektivität, Lasten, EMV, funktionale Sicherheit und Prüfung gegen Regelwerke	Court-circuit, sélectivité, charges, CEM, sécurité fonctionnelle et vérification par rapport aux jeux de règles	Cortocircuito, selectividad, cargas, CEM, seguridad funcional y verificación frente a conjuntos de reglas
+Short stroke	Kurzer Strich	Trait court	Trazo corto
 Short-circuit currents	Kurzschlussströme	Courants de court-circuit	Corrientes de cortocircuito
 Short-circuit power of the network	Kurzschlussleistung des Netzes	Puissance de court-circuit du réseau	Potencia de cortocircuito de la red
 Shorten ferrule to {} mm	Aderendhülse auf {} mm kürzen	Raccourcir l'embout à {} mm	Acortar la puntera a {} mm

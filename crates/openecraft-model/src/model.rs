@@ -188,7 +188,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`SymbolInst::outline`]), what AI agents may change of the checks and the seals of inspection reports, the rules for the wiring order of nets
 /// ([`wiring_rules`]), the order a release keeps ([`revision::Revision::wiring`]) and what cables show as their ends
 /// ([`WireSettings::superior_ends`], [`Cable::connected_devices`]), the standard cable
-/// ([`WireSettings::standard_cable`]), the order of the cores ([`WireSettings::core_order`]) and the unit of cable lengths
+/// ([`WireSettings::standard_cable`]), the order of the cores ([`WireSettings::core_order`]), the mark of the connection
+/// definition points ([`WireSettings::point_mark`]) and the unit of cable lengths
 /// ([`WireSettings::cable_length_unit`]), which it would drop on a save, as it would the earth resistance of the supply
 /// ([`electrical::Supply::earth_resistance`]). A safety subsystem can be without a category and state an identical second
 /// channel ([`safety::Subsystem`]), both left out where they say nothing: 0.1.8 would read a missing category as category 3. 2026.12.22 names the device or cable of a
@@ -3535,6 +3536,18 @@ pub enum TeeStyle {
     None,
 }
 
+/// Mark of a connection definition point on its wire.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum PointMark {
+    #[default]
+    Diamond,
+    /// A short stroke across the wire.
+    Stroke,
+    Dot,
+    /// Its values alone; a point that shows none keeps the diamond.
+    None,
+}
+
 /// How wires cross and connect on the pages, and whether moving rearranges them.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
@@ -3545,6 +3558,9 @@ pub struct WireSettings {
     pub jump_wire: JumpWire,
     #[serde(skip_serializing_if = "is_zero")]
     pub tee: TeeStyle,
+    /// How connection definition points are marked (roadmap F06.5).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub point_mark: PointMark,
     /// A moved item's connections are routed anew (shortest way with the fewest bends
     /// and crossings) instead of stretching the wires.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -3674,6 +3690,7 @@ macro_rules! keyed {
 keyed!(JumpStyle { None => "none", Arc => "arc", Bridge => "bridge", Gap => "gap" });
 keyed!(JumpWire { Vertical => "vertical", Horizontal => "horizontal" });
 keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
+keyed!(PointMark { Diamond => "diamond", Stroke => "stroke", Dot => "dot", None => "none" });
 keyed!(SourceBy { Placement => "placement", TagOrder => "tag_order" });
 keyed!(CableLengthUnit { Metre => "m", Foot => "ft" });
 keyed!(CoreOrder { Drawing => "drawing", Source => "source", PlugPins => "plug_pins" });

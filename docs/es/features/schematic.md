@@ -760,9 +760,13 @@ cruce. *Conexiones › Cruces de cables…* fija ambos con una vista previa; el 
 guarda con el proyecto y en los esquemas de ajustes y se aplica por igual al lienzo y a
 la exportación PDF, SVG y DXF. Línea de comandos / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). El mismo
+`tee`: dot, large_dot, none; `point_mark`: diamond, stroke, dot, none; `reroute`; `source_by`: placement, tag_order). El mismo
 diálogo fija qué extremo de una conexión es su origen ([Origen y
 destino](connections.md#origen-y-destino)).
+
+El mismo diálogo fija la **marca de los puntos de definición de conexión**: un rombo, un trazo corto, un punto o ninguna marca,
+solo los valores junto al hilo. Un punto que no muestra ningún valor siempre tiene marca, y también uno seleccionado, para que
+se pueda encontrar.
 
 Un hilo que termina en el punto de conexión de un dispositivo pertenece a ese punto: un
 hilo que pasa por encima del punto no está conectado allí (ninguna conexión en T, ningún

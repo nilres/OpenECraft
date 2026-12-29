@@ -380,7 +380,7 @@ fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): 
     for cd in page.conn_defs.iter().filter(|c| !c.hidden && c.planned().is_none()) {
         d.item(Some(cd.id));
         let ink = if opts.selected.contains(&cd.id) { Ink::Selected } else { Ink::Line };
-        draw_conn_def(d, page, cd, ink);
+        draw_conn_def(d, prj, page, cd, ink);
     }
     for t in page.texts.iter().filter(|t| t.table.is_none() && shown(&t.layer)) {
         d.layer(Some(&t.layer));
@@ -761,12 +761,19 @@ fn symbol_with(d: &mut dyn Draw, j: &Junction, ink: Ink, symbol: bool, ring: boo
 /// Reach of the diagonal of a T-junction (mm).
 pub const JUNCTION_R: f32 = 2.0;
 
-/// Diamond on the wire and the defined values beside it.
-fn draw_conn_def(d: &mut dyn Draw, page: &Page, cd: &ConnDef, ink: Ink) {
+/// The mark on the wire ([`crate::model::WireSettings::point_mark`]) and the defined values beside it.
+fn draw_conn_def(d: &mut dyn Draw, prj: &Project, page: &Page, cd: &ConnDef, ink: Ink) {
+    use crate::model::PointMark;
     let q = cd.pos;
     let r = 0.9;
-    d.poly(&[q + p(0.0, -r), q + p(r, 0.0), q + p(0.0, r), q + p(-r, 0.0)], true, SYMBOL_W, ink, ink != Ink::Line);
     let text = crate::conndef::label(cd);
+    match prj.wire_settings.point_mark {
+        PointMark::Stroke => d.line(q + p(-r, r), q + p(r, -r), SYMBOL_W, ink, false),
+        PointMark::Dot => d.circle(q, r * 0.6, 0.0, ink, true),
+        // One without a value would not be seen, a chosen one not be found.
+        PointMark::None if !text.is_empty() && ink == Ink::Line => {}
+        PointMark::Diamond | PointMark::None => d.poly(&[q + p(0.0, -r), q + p(r, 0.0), q + p(0.0, r), q + p(-r, 0.0)], true, SYMBOL_W, ink, ink != Ink::Line),
+    }
     if text.is_empty() {
         return;
     }

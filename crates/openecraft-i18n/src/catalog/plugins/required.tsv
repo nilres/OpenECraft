@@ -1694,6 +1694,7 @@ Makes the side of each terminal of a strip the external one whose directly conne
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Macht die Verbindungen an den Pins eines Steckers zu Adern eines Flachbandkabels: Pin n erhält Ader n, wie bei Schneidklemmsteckern	Fait des fils aux broches d'un connecteur les conducteurs d'un câble plat (en nappe) : la broche n reçoit le conducteur n, comme sur les connecteurs IDC	Convierte los cables en los pines de un conector en conductores de un cable plano: el pin n recibe el conductor n, como en los conectores IDC
 Manufacturer to prefer	Bevorzugter Hersteller	Fabricant à privilégier	Fabricante preferido
 Manufacturing package (CNC programs, JSON)	Fertigungspaket (CNC-Programme, JSON)	Paquet de fabrication (programmes CN, JSON)	Paquete de fabricación (programas CNC, JSON)
+Mark of connection definition points: diamond, stroke, dot or none (only their values)	Markierung der Verbindungsdefinitionspunkte: diamond, stroke, dot oder none (nur ihre Werte)	Marque des points de définition de liaison : diamond, stroke, dot ou none (seulement leurs valeurs)	Marca de los puntos de definición de conexión: diamond, stroke, dot o none (solo sus valores)
 Mark what is numbered as numbered with PLC data (default true)	Das Nummerierte als mit SPS-Daten nummeriert kennzeichnen (Vorgabe: ja)	Marquer ce qui est numéroté comme numéroté avec les données API (par défaut : oui)	Marcar lo numerado como numerado con datos del PLC (por defecto: sí)
 Markers, comma separated: device, terminal, wire, cable (empty: all)	Beschriftungen, durch Komma getrennt: device, terminal, wire, cable (leer: alle)	Repères, séparés par des virgules : device, terminal, wire, cable (vide : tous)	Marcadores, separados por comas: device, terminal, wire, cable (vacío: todos)
 Marks a core of a cable as spare (reserved, not used) or clears the mark	Markiert eine Ader eines Kabels als Reserve (vorgehalten, nicht benutzt) oder entfernt die Markierung	Marque un conducteur d'un câble comme réserve (réservé, non utilisé) ou retire la marque	Marca un conductor de un cable como reserva (reservado, sin usar) o quita la marca
@@ -3658,6 +3659,7 @@ Unknown line medium: {}	Unbekanntes Leitungsmedium: {}	Milieu de ligne inconnu :
 Unknown line style: {}	Unbekannte Linienart: {}	Style de ligne inconnu : {}	Estilo de línea desconocido: {}
 Unknown line type: {}	Unbekannte Leitungsart: {}	Type de conduite inconnu : {}	Tipo de línea desconocido: {}
 Unknown machine kind {}	Unbekannte Maschinenart {}	Type de machine inconnu {}	Tipo de máquina desconocido {}
+Unknown mark of definition points: {}	Unbekannte Markierung der Definitionspunkte: {}	Marque des points de définition inconnue : {}	Marca de los puntos de definición desconocida: {}
 Unknown marker category: {}	Unbekannte Beschriftungsart: {}	Type de repère inconnu : {}	Tipo de marcador desconocido: {}
 Unknown material: {}	Unbekanntes Material: {}	Matériau inconnu : {}	Material desconocido: {}
 Unknown medium: {}	Unbekanntes Medium: {}	Fluide inconnu : {}	Medio desconocido: {}

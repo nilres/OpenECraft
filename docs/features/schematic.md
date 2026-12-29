@@ -690,9 +690,12 @@ dot, so that it never looks like a crossing. *Connections › Wire crossings…*
 both with a preview; the setting is saved with the project and in settings schemes
 and applies to the canvas and the PDF, SVG and DXF export alike. Command line / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). The same
+`tee`: dot, large_dot, none; `point_mark`: diamond, stroke, dot, none; `reroute`; `source_by`: placement, tag_order). The same
 dialog sets which end of a connection is its source ([Source and
 target](connections.md#source-and-target)).
+
+The same dialog sets the **mark of the connection definition points**: a diamond, a short stroke, a dot or no mark, only the
+values beside the wire. A point that shows no value always has a mark, and a selected point too, so that it can be found.
 
 A wire that ends on the connection point of a device belongs to that point: a wire
 running across the point is not connected there (no T-connection, no dot) unless a
