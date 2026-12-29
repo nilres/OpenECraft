@@ -129,6 +129,9 @@ pub struct Opts {
     /// The numbers of the connections of the page (`wirenum::numbers_drawn_by_page`), for what draws all pages; none:
     /// found for the page, which reads every page a potential on it runs over.
     pub numbers: Option<std::sync::Arc<wirenum::NumbersDrawn>>,
+    /// The colours of the wires of the page (`potentials::wire_colors`), for what draws a part of it; none: found for
+    /// the page.
+    pub wire_colors: Option<std::sync::Arc<std::collections::HashMap<u64, String>>>,
     /// Leave out the cross references: those of tag blocks and fields, of interruption
     /// points and the contact images.
     pub hide_cross_references: bool,
@@ -1252,10 +1255,17 @@ struct BranchInk {
 /// junction's point, so that the branch reads at a glance.
 fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, dots: &[P]) -> Vec<BranchInk> {
     let page = &prj.pages[page_i];
-    let colors = if prj.wire_colors && !opts.plain_wires && page.kind == PageKind::Schematic {
-        crate::potentials::wire_colors(prj, nets, open, Some(page_i))
-    } else {
-        Default::default()
+    let own;
+    let colors = match &opts.wire_colors {
+        Some(colors) => &**colors,
+        None => {
+            own = if prj.wire_colors && !opts.plain_wires && page.kind == PageKind::Schematic {
+                crate::potentials::wire_colors(prj, nets, open, Some(page_i))
+            } else {
+                Default::default()
+            };
+            &own
+        }
     };
     let palette = crate::potentials::Palette::of(prj);
     let style = &prj.wire_settings;

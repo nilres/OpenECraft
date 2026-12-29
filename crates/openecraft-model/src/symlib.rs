@@ -369,6 +369,15 @@ pub fn front_views() -> FrontViews {
     Box::new(move |part| cache.front_view(part))
 }
 
+/// Finds the drawing of a symbol variant (an entry of `Part::eplan_variants`) of the part with the given number.
+pub type VariantViews = Box<dyn Fn(&str, &openecraft_parts::Shared<serde_json::Value>) -> Option<openecraft_parts::Shared<openecraft_parts::Model2d>>>;
+
+/// The drawings of the symbol variants of parts for the part editor, fitted into `size`.
+pub fn variant_views(size: [f32; 2]) -> VariantViews {
+    let cache = front_view::FrontCache::default();
+    Box::new(move |number, variant| cache.drawing(number, variant, size))
+}
+
 /// The user symbols of one state of a project, their definitions by key and what was made from them.
 type Table = (crate::model::symlib::SymbolList, Defs, Arc<Made>);
 

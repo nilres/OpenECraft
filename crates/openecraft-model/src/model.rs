@@ -4330,6 +4330,10 @@ impl Project {
     /// A symbol this project can place: a built-in one, drawn as the project's standards
     /// for symbols draw it, or one of its user symbols.
     pub fn symbol(&self, key: &str) -> Option<SymbolRef> {
+        // A placeholder that only keeps its place in a list, of which a page may have thousands.
+        if key.is_empty() {
+            return None;
+        }
         self.symbol_table().get(key)
     }
 

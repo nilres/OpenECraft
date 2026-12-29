@@ -1196,6 +1196,13 @@ en su lugar.
 colocado, y los listan en `macro_items`; un dispositivo colocado de nuevo solo se mueve,
 en la misma cara con lo que está montado en él.
 
+`list_part_variants` da las variantes de símbolo que una importación de EPLAN dio a un artículo del proyecto
+(`eplan_variants` de los datos del artículo): `key`, `name`, `description`, `function_type`, `plc_channel`, `default`,
+`placeable`, `warnings`, `unresolved` y el `error` de una macro que no se pudo leer. `set_part_variant_default`
+convierte la `variant` de esa clave en la que `place_part` coloca sin `variant`, `remove_part_variant` la retira; ambos
+responden con la lista. Los datos del artículo guardan estas elecciones en `eplan_choices` (`default`, `removed`), para
+que otra importación no las deshaga. Los tipos de función de las variantes quedan como se importaron.
+
 `place_part` y `assign_part` añaden los accesorios obligatorios de un artículo que el dispositivo no
 tenía, y listan los añadidos en `accessories` y los que aún se pueden elegir en `offered_accessories`
 (también `select_part`). Una lista de accesorios compartida es un registro de artículo con
