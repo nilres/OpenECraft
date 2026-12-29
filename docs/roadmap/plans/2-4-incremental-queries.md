@@ -229,6 +229,10 @@ of each edit is the 3D routing.
 Since #2342 the nets of a page read the pages they run over instead of all pages, so an edit that leaves the netlists
 equal (another tag) cuts the nets of the pages owning a net on the edited page only; and the 3D routing is kept without
 listing its routes while the connections and the devices of the symbols are the same. Not timed yet.
+A copy of a database, made for every edit and once more for the checks, shares the inputs and results with the original
+in parts and blocks; a write copies the part it falls in (`openecraft-query`, `shared`). When a result was last found up to
+date changes with nearly every edit, so it stands in a list of its own, which a copy copies. A result that comes out equal
+with the same reads is not written. Not timed yet.
 Left: an edit that changes a netlist cuts the nets of all pages again; the places in the panel layout and the drawn
 routes are looked up for all pages when a page changes; a potential over every page is read whole for an edit of any of
 them; a net with a terminal on another block, a page with a cable per connection or an ID used twice still reads the
