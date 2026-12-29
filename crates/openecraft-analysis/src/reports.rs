@@ -152,15 +152,17 @@ pub fn builtin() -> Vec<Report> {
 /// [`openecraft_core::report_queries::Reader`]. A function gets a [`Reader::view`] of its areas, so a
 /// field it did not declare is empty and a test on the examples shows it.
 fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
-    use Area::{Connections, DuctFill, Ends, Field, Forms, Index, Info, Layout, Netlist, Open, OpenWires, Pages, Parts, Printing, Rest, Routing, Wiring};
+    use Area::{Connections, DuctFill, Ends, Field, Forms, Index, IndexRead, Info, Layout, Netlist, Open, OpenWires, Pages, PagesRead, Parts, Printing, Rest, Routing, Wiring};
     let layout_and_parts = |f: fn(&Project) -> Table| -> Option<(Vec<Area>, Arc<ReadsFn>)> { Some((vec![Layout, Parts], Arc::new(move |rd: &Reader| Ok(f(&rd.view(&[Layout, Parts])))))) };
     let project: [Area; 2] = [Pages, Rest];
+    // For a report that shows where a symbol is drawn only as its page reference: a small move does not make it again.
+    let read: [Area; 2] = [PagesRead, Rest];
     match k {
         ReportKind::RackElevation => layout_and_parts(rack_elevation),
         ReportKind::PvStrings => layout_and_parts(pv_strings),
         ReportKind::KnxDevices => Some((vec![Pages, Rest, Parts], Arc::new(|rd: &Reader| Ok(knx_devices(&rd.view(&[Pages, Rest, Parts])))))),
         ReportKind::Lighting => layout_and_parts(openecraft_core::lighting::report::table),
-        ReportKind::TerminalDiagram => Some((vec![Pages, Rest, Netlist, Open, Connections], Arc::new(move |rd: &Reader| Ok(terminal_diagram(&rd.view(&project), rd.netlist(), rd.open(), rd.connections()))))),
+        ReportKind::TerminalDiagram => Some((vec![PagesRead, Rest, Netlist, Open, Connections], Arc::new(move |rd: &Reader| Ok(terminal_diagram(&rd.view(&read), rd.netlist(), rd.open(), rd.connections()))))),
         ReportKind::CopperBars => layout_and_parts(copper_bars),
         ReportKind::CableSizing => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_sizing(&rd.view(&project), rd.connections()))))),
         ReportKind::ElectroFluid => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::electro_fluid(&rd.view(&project), rd.index()))))),
@@ -168,18 +170,18 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         // The scope of the caller is that of the project: the view needs its own, or every row adds up the columns of the
         // pages before it.
         ReportKind::ConnectionList => Some((
-            vec![Pages, Rest, Netlist, Open, Connections],
+            vec![PagesRead, Rest, Netlist, Open, Connections],
             Arc::new(move |rd: &Reader| {
-                let prj = rd.view(&project);
+                let prj = rd.view(&read);
                 Ok(openecraft_core::frame::with_column_offsets(&prj, || connection_list(&prj, rd.netlist(), rd.open(), rd.connections())))
             }),
         )),
         // The property columns read the project information when a format shows it (`project.name`).
         // The locations of the devices count the columns: a scope of its own, as for the connection list.
         ReportKind::DeviceList => Some((
-            vec![Pages, Rest, Info, Index],
+            vec![PagesRead, Rest, Info, IndexRead],
             Arc::new(move |rd: &Reader| {
-                let prj = rd.view(&[Pages, Rest, Info]);
+                let prj = rd.view(&[PagesRead, Rest, Info]);
                 Ok(openecraft_core::frame::with_column_offsets(&prj, || device_list(&prj, rd.index(), &openecraft_core::tables::ViewUnits::new())))
             }),
         )),
@@ -191,8 +193,8 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::PanelLegend => Some((vec![Rest, Index], Arc::new(|rd: &Reader| Ok(diagrams::panel_legend(&rd.view(&[Rest]), rd.index()))))),
         // The report forms name the part columns; the layout gives enclosures, rails and ducts, the wiring its ferrules.
         ReportKind::BillOfMaterials => Some((
-            vec![Pages, Rest, Layout, Parts, Forms, Index, Connections, Wiring],
-            Arc::new(move |rd: &Reader| Ok(bom(&rd.view(&[Pages, Rest, Layout, Parts, Forms]), rd.index(), rd.wiring(), rd.connections()))),
+            vec![PagesRead, Rest, Layout, Parts, Forms, IndexRead, Connections, Wiring],
+            Arc::new(move |rd: &Reader| Ok(bom(&rd.view(&[PagesRead, Rest, Layout, Parts, Forms]), rd.index(), rd.wiring(), rd.connections()))),
         )),
         ReportKind::CableOverview => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_overview(&rd.view(&project), rd.connections()))))),
         ReportKind::CableDiagram => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_diagram(&rd.view(&project), rd.connections()))))),
