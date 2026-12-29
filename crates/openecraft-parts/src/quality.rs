@@ -74,6 +74,20 @@ pub const TEXTS: &[&str] = &[
     ORDER_MISMATCH,
     ORDER_NO_DOT_TYPE,
     ORDER_NO_DOT,
+    DISCREPANCY_FIELD,
+    DISCREPANCY_FIELD_CONTROL,
+    DISCREPANCY_FIELD_UNKNOWN,
+    DISCREPANCY_FIELD_TWICE,
+    DISCREPANCY_SOURCES,
+    DISCREPANCY_VALUE,
+    DISCREPANCY_VALUE_CONTROL,
+    DISCREPANCY_SOURCE_CONTROL,
+    DISCREPANCY_URL,
+    DISCREPANCY_URL_LEN,
+    DISCREPANCY_MANY,
+    DISCREPANCY_SOURCES_MANY,
+    DISCREPANCY_REASON,
+    DISCREPANCY_DATE,
     TWICE,
     CASE,
     FILE_CLASH,
@@ -109,6 +123,20 @@ const ORDER_TYPE: &str = "the part number '{}' uses the type number '{}' instead
 const ORDER_MISMATCH: &str = "the part number '{}' has '{}' after the manufacturer prefix, not the order number '{}': change the number to '{}.{}'";
 const ORDER_NO_DOT_TYPE: &str = "the part number '{}' is the type number '{}' and has no manufacturer prefix: change the number to '{}.{}'";
 const ORDER_NO_DOT: &str = "the part number '{}' has no manufacturer prefix before the order number '{}': change the number to '{}.{}'";
+const DISCREPANCY_FIELD: &str = "a discrepancy has no field";
+const DISCREPANCY_FIELD_CONTROL: &str = "the discrepancy field '{}' holds a control character";
+const DISCREPANCY_FIELD_UNKNOWN: &str = "the discrepancy field '{}' is no field of a part";
+const DISCREPANCY_FIELD_TWICE: &str = "the discrepancy field '{}' is given twice";
+const DISCREPANCY_SOURCES: &str = "the discrepancy of '{}' has no sources";
+const DISCREPANCY_VALUE: &str = "a source of the discrepancy '{}' has no value";
+const DISCREPANCY_VALUE_CONTROL: &str = "a source value of the discrepancy '{}' holds a control character";
+const DISCREPANCY_SOURCE_CONTROL: &str = "the source of the discrepancy '{}' holds a control character";
+const DISCREPANCY_URL: &str = "the source address '{}' is no web address (http, https)";
+const DISCREPANCY_URL_LEN: &str = "a source address is longer than {} characters";
+const DISCREPANCY_MANY: &str = "more than {} discrepancies";
+const DISCREPANCY_SOURCES_MANY: &str = "the discrepancy of '{}' has more than {} sources";
+const DISCREPANCY_REASON: &str = "the discrepancy of '{}' has no reason";
+const DISCREPANCY_DATE: &str = "the retrieval date '{}' is no date (YYYY-MM-DD)";
 const TWICE: &str = "the part number '{}' is given twice";
 const CASE: &str = "the part number '{}' differs from '{}' only in case";
 const FILE_CLASH: &str = "the part numbers '{}' and '{}' would have the same file";
@@ -194,6 +222,7 @@ pub fn check_parts(parts: &[Part], shared: bool) -> Vec<(usize, Finding)> {
         if part.accessory && !part.accessories.is_empty() {
             out.push((i, Finding::new(Severity::Warning, "accessory", ACCESSORY_HOLDS, Vec::new())));
         }
+        out.extend(discrepancy_warnings(part).into_iter().map(|(text, args)| (i, Finding::new(Severity::Warning, "part", text, args))));
     }
     out
 }
@@ -218,9 +247,14 @@ fn spellings(parts: &[Part]) -> Vec<String> {
 
 /// Values of `part` that are plausible by their units but not together, in English: a current
 /// far above the highest power over the lowest voltage (the inrush current of a controller
-/// given as its current).
+/// given as its current), and discrepancies without a reason or with a retrieval date that
+/// is no calendar day.
 pub fn warnings(part: &Part) -> Vec<String> {
-    current_power(part).map(|args| fill(CURRENT_POWER, &args)).into_iter().collect()
+    current_power(part)
+        .map(|args| fill(CURRENT_POWER, &args))
+        .into_iter()
+        .chain(discrepancy_warnings(part).into_iter().map(|(text, args)| fill(text, &args)))
+        .collect()
 }
 
 /// The values of [`CURRENT_POWER`] when the current of `part` is far above its power over its
@@ -350,6 +384,76 @@ fn texts(part: &Part, manufacturers: &[String], shared: bool) -> Vec<(&'static s
         if let Some(archive) = link.archive() {
             if !crate::is_http_url(archive) {
                 out.push((ARCHIVE, vec![archive.to_string()]));
+            }
+        }
+    }
+    out.extend(discrepancy_problems(part));
+    out
+}
+
+/// Errors of the [`crate::Discrepancy`] list of `part`.
+fn discrepancy_problems(part: &Part) -> Vec<(&'static str, Vec<String>)> {
+    let mut out = Vec::new();
+    if part.discrepancies.len() > crate::MAX_DISCREPANCIES {
+        out.push((DISCREPANCY_MANY, vec![crate::MAX_DISCREPANCIES.to_string()]));
+    }
+    let mut seen = std::collections::BTreeSet::new();
+    for d in &part.discrepancies {
+        let field = d.field.trim();
+        if field.is_empty() {
+            out.push((DISCREPANCY_FIELD, Vec::new()));
+        }
+        if !field.is_empty() && d.field.chars().any(char::is_control) {
+            out.push((DISCREPANCY_FIELD_CONTROL, vec![d.field.clone()]));
+        }
+        if !field.is_empty() && !crate::is_part_field(field) {
+            out.push((DISCREPANCY_FIELD_UNKNOWN, vec![field.to_string()]));
+        }
+        if !field.is_empty() && !seen.insert(field.to_string()) {
+            out.push((DISCREPANCY_FIELD_TWICE, vec![field.to_string()]));
+        }
+        if d.sources.is_empty() {
+            out.push((DISCREPANCY_SOURCES, vec![field.to_string()]));
+        }
+        if d.sources.len() > crate::MAX_SOURCES {
+            out.push((DISCREPANCY_SOURCES_MANY, vec![field.to_string(), crate::MAX_SOURCES.to_string()]));
+        }
+        for s in &d.sources {
+            if s.value.trim().is_empty() {
+                out.push((DISCREPANCY_VALUE, vec![field.to_string()]));
+            } else if s.value.chars().any(char::is_control) {
+                out.push((DISCREPANCY_VALUE_CONTROL, vec![field.to_string()]));
+            }
+            if s.source.chars().any(char::is_control) {
+                out.push((DISCREPANCY_SOURCE_CONTROL, vec![field.to_string()]));
+            }
+            for url in [s.url.trim(), s.archive().unwrap_or("")] {
+                if url.is_empty() {
+                    continue;
+                }
+                if !crate::is_http_url(url) {
+                    out.push((DISCREPANCY_URL, vec![url.to_string()]));
+                } else if url.chars().count() > crate::MAX_LINK_LEN {
+                    out.push((DISCREPANCY_URL_LEN, vec![crate::MAX_LINK_LEN.to_string()]));
+                }
+            }
+        }
+    }
+    out
+}
+
+/// Warnings of the [`crate::Discrepancy`] list of `part`.
+fn discrepancy_warnings(part: &Part) -> Vec<(&'static str, Vec<String>)> {
+    let mut out = Vec::new();
+    for d in &part.discrepancies {
+        let field = d.field.trim();
+        if d.reason.trim().is_empty() {
+            out.push((DISCREPANCY_REASON, vec![field.to_string()]));
+        }
+        for s in &d.sources {
+            let retrieved = s.retrieved.trim();
+            if !retrieved.is_empty() && !crate::is_ymd(retrieved) {
+                out.push((DISCREPANCY_DATE, vec![retrieved.to_string()]));
             }
         }
     }

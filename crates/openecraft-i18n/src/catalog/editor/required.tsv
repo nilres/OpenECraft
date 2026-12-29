@@ -1746,7 +1746,6 @@ Edit in table…	In Tabelle bearbeiten…	Modifier dans un tableau…	Editar en 
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Bearbeitungsmodus: Gebäude im Lageplan an ihren Platz ziehen und drehen; ein Klick auf einen Raum öffnet ihn dann nicht mehr	Mode édition : faire glisser les bâtiments à leur place dans le plan de situation et les tourner ; un clic sur une pièce ne l'ouvre plus	Modo de edición: arrastre los edificios a su sitio en el plano de situación y gírelos; un clic en un local ya no lo abre
 Edit scheme…	Schema bearbeiten…	Modifier le schéma…	Editar esquema…
 Edit several identifiers	Mehrere Kennzeichen bearbeiten	Modifier plusieurs identificateurs	Editar varios identificadores
-Edit symbol	Symbol bearbeiten	Modifier le symbole	Editar símbolo
 Edit template	Vorlage bearbeiten	Modifier le modèle	Editar plantilla
 Edit the branch; the project waits unchanged	Den Zweig bearbeiten; das Projekt wartet unverändert	Modifier la branche ; le projet attend sans changement	Editar la rama; el proyecto espera sin cambios
 Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties.	Aderliste des Kabels bearbeiten oder anderes Kabel wählen, dann die gekreuzten Drähte zuordnen. Vorhandene Zuordnungen müssen ausdrücklich in den Drahteigenschaften geändert werden.	Modifiez la liste des conducteurs du câble ou sélectionnez un autre câble, puis affectez les fils croisés. Les affectations existantes doivent être modifiées explicitement dans les propriétés des fils.	Edite la lista de conductores del cable o seleccione otro cable y después asigne los hilos cruzados. Las asignaciones existentes deben modificarse expresamente en las propiedades de los hilos.
@@ -5996,7 +5995,6 @@ Unpin from the top of the list	Nicht mehr oben in der Liste anheften	Ne plus ép
 Unplaced ({})	Nicht platziert ({})	Non placés ({})	No colocados ({})
 Unplaced: not drawn yet	Unplatziert: noch nicht gezeichnet	Non placée : pas encore dessinée	Sin colocar: aún no dibujada
 Unreadable property values	Nicht lesbare Eigenschaftswerte	Valeurs de propriétés illisibles	Valores de propiedades ilegibles
-Unresolved placements ({})	Nicht aufgelöste Platzierungen ({})	Placements non résolus ({})	Colocaciones sin resolver ({})
 Unused schemes: {}	Nicht verwendete Schemas: {}	Schémas inutilisés : {}	Esquemas sin usar: {}
 Up	Oben	Haut	Arriba
 Up to eight drawings of the symbol with the same connection points; a key changes them while the symbol is placed. New graphics belong to the variant shown	Bis zu acht Zeichnungen des Symbols mit denselben Anschlüssen; eine Taste wechselt sie beim Platzieren. Neue Grafik gehört zur angezeigten Variante	Jusqu'à huit dessins du symbole avec les mêmes points de connexion ; une touche en change pendant le placement. Les nouveaux graphismes appartiennent à la variante affichée	Hasta ocho dibujos del símbolo con los mismos puntos de conexión; una tecla los cambia al colocarlo. Los gráficos nuevos pertenecen a la variante mostrada

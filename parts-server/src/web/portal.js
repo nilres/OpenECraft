@@ -138,6 +138,30 @@ function readLinks(id) {
   }).filter(l => l.url);
   return links.every(l => webLink(l.url) && (!l.archive_url || webLink(l.archive_url))) ? links : null;
 }
+/// Conflicting source claims of a part: the field, the reason its value is kept, and each source.
+function discrepancyRows(list) {
+  const items = (list || []).filter(d => d && String(d.field || "").trim());
+  if (!items.length) return "";
+  return "<dl>" + items.map(d => {
+    let html = "<dt>" + esc(String(d.field).trim()) + "</dt><dd>";
+    const reason = String(d.reason || "").trim();
+    if (reason) html += esc(t("Reason")) + ": " + esc(reason) + "<br>";
+    html += esc(t("Sources")) + ": ";
+    html += (d.sources || []).map(s => {
+      let line = esc(String(s.value || "").trim());
+      const source = String(s.source || "").trim();
+      if (source) line += " · " + esc(source);
+      const url = String(s.url || "").trim();
+      if (webLink(url)) line += ' · <a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(url) + '">' + esc(url) + "</a>";
+      const archive = String(s.archive_url || "").trim();
+      if (webLink(archive)) line += ' · <a href="' + esc(archive) + '" target="_blank" rel="noopener noreferrer" title="' + esc(archive) + '">' + esc(t("Archived copy")) + "</a>";
+      const retrieved = String(s.retrieved || "").trim();
+      if (retrieved) line += " · " + esc(retrieved);
+      return line;
+    }).join("<br>");
+    return html + "</dd>";
+  }).join("") + "</dl>";
+}
 function partLink(n) { return '<a href="#part=' + encodeURIComponent(n) + '">' + esc(n) + "</a>"; }
 /// Image files a catalog logo may be.
 const LOGO_TYPES = ".png,.jpg,.jpeg,.gif,.webp,.svg";
@@ -350,6 +374,7 @@ async function showPart(number) {
     ["Door cutout", cutout(md.door_cutout)], ["Cutout", cutout(md.cutout)]]));
   const relatedList = list => list.map(a => partLink(a.number) + (a.description ? ' <span class="muted">' + esc(a.description) + "</span>" : "")).join("<br>");
   html += box(t("Links"), rows(linkRows(allLinks(p))));
+  html += box(t("Source discrepancies"), discrepancyRows(p.discrepancies));
   html += box(t("Accessories"), rows([
     ["Accessory", p.accessory ? esc(t("Yes")) + " · " + esc(key("mount", p.accessory_mount || "Auto")) : ""],
     ["Accessories", relatedList(related.accessories || [])], ["Fits", relatedList(related.fits || [])]]));

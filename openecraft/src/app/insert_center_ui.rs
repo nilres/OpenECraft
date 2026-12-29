@@ -127,7 +127,10 @@ impl App {
             self.editor.cable_part = Some(number.into());
             return;
         }
-        let window = p.eplan_variants.iter().find(|v| key.is_some() && v["symbol"]["key"].as_str() == key).and_then(|v| openecraft_core::macros::eplan_window_of(v.as_ref()));
+        let window = match key {
+            Some(_) => p.eplan_variants.iter().find(|v| v["symbol"]["key"].as_str() == key).and_then(|v| openecraft_core::macros::eplan_window_of(v.as_ref())),
+            None => openecraft_core::macros::chosen_window(&p),
+        };
         if let Some((variant, m)) = window {
             // The device symbols too, and an older unedited definition is refreshed, as `install` does.
             if openecraft_core::symlib::ema::install_changes(&self.session.prj.symbols, std::slice::from_ref(&variant)) {
