@@ -268,7 +268,8 @@ fn update_device_box(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             // A box that only moves takes its points and their wires along.
             if (size.x - r.width()).abs() < 0.01 && (size.y - r.height()).abs() < 0.01 {
                 let sel = boxes::with_points(prj, i, &std::collections::BTreeSet::from([id]));
-                openecraft_core::routing::move_selection(prj, i, &sel, (min - r.min).snap(GRID));
+                let d = super::drawing::snapped_move(prj, i, &sel, min - r.min);
+                openecraft_core::routing::move_selection(prj, i, &sel, d);
             } else {
                 boxes::resize(prj, i, id, to)?;
             }

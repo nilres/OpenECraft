@@ -360,6 +360,133 @@ fn a_collected_datasheet_is_a_link_of_the_summary_in_the_editor_only() {
     assert!(height(&ctx) > without);
 }
 
+/// The part editor's General tab in one context, typed into like a user does.
+struct Typist {
+    ctx: egui::Context,
+    state: EditorState,
+    part: Part,
+}
+
+impl Typist {
+    fn new(group: &str, subgroup: &str) -> Typist {
+        Typist { ctx: egui::Context::default(), state: EditorState::default(), part: Part { group: group.into(), subgroup: subgroup.into(), ..Default::default() } }
+    }
+
+    /// One frame with `events`; every text painted in it.
+    fn frame(&mut self, events: Vec<egui::Event>) -> Vec<(String, egui::Rect)> {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1000.0, 1200.0))), events, ..Default::default() };
+        let known = KnownParts { numbers: Vec::new(), ..Default::default() };
+        let mut out = self.ctx.run_ui(input, |ui| {
+            part_editor(ui, &mut self.part, &mut self.state, &known, false);
+        });
+        out.textures_delta.clear();
+        out.shapes.iter().filter_map(|s| match &s.shape {
+            Shape::Text(t) => Some((t.galley.text().to_string(), t.visual_bounding_rect())),
+            _ => None,
+        }).collect()
+    }
+
+    fn shows(&mut self, text: &str) -> bool {
+        self.frame(Vec::new());
+        self.frame(Vec::new()).iter().any(|(t, _)| t == text)
+    }
+
+    fn click(&mut self, pos: Pos2) {
+        let button = |pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+        self.frame(vec![egui::Event::PointerMoved(pos)]);
+        self.frame(vec![button(true)]);
+        self.frame(vec![button(false)]);
+    }
+
+    /// Clicks into the field showing `text` and marks all of it.
+    fn enter(&mut self, text: &str) {
+        self.frame(Vec::new());
+        let at = self.frame(Vec::new()).into_iter().find(|(t, _)| t == text).unwrap_or_else(|| panic!("no field shows {text}")).1.center();
+        self.click(at);
+        self.key(egui::Key::A, egui::Modifiers::COMMAND);
+    }
+
+    fn key(&mut self, key: egui::Key, modifiers: egui::Modifiers) {
+        self.frame(vec![egui::Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers }]);
+    }
+
+    /// Types `text` a character a frame; the field shows what was typed after each.
+    fn types(&mut self, text: &str) {
+        let mut typed = String::new();
+        for c in text.chars() {
+            self.frame(vec![egui::Event::Text(c.to_string())]);
+            typed.push(c);
+            assert!(self.shows(&typed), "the field does not show {typed}");
+        }
+    }
+}
+
+#[test]
+fn the_group_fields_show_and_store_translated_names() {
+    with_lang(Lang::De, || {
+        let mut t = Typist::new("Terminals", "Feed-through terminal");
+        assert!(t.shows("Klemmen") && t.shows("Durchgangsklemme") && !t.shows("Terminals") && !t.shows("Feed-through terminal"));
+        assert_eq!((t.part.group.as_str(), t.part.subgroup.as_str()), ("Terminals", "Feed-through terminal"), "showing changes nothing");
+        // Switching the language shows the other name at once.
+        with_lang(Lang::Fr, || assert!(t.shows("Bornes") && !t.shows("Klemmen")));
+
+        // A German name is stored in English, in the letters typed until the field is left.
+        t.enter("Klemmen");
+        t.types("ventile");
+        assert_eq!(t.part.group, "Valves");
+        t.click(Pos2::new(900.0, 1100.0));
+        assert!(t.shows("Ventile") && !t.shows("ventile"));
+        // An English name on the way to another text does not turn into the German one.
+        t.enter("Ventile");
+        t.types("Valves XL");
+        assert_eq!(t.part.group, "Valves XL");
+        t.click(Pos2::new(900.0, 1100.0));
+        assert!(t.shows("Valves XL"));
+        // Pasted at once.
+        t.enter("Durchgangsklemme");
+        t.frame(vec![egui::Event::Paste("Endhalter".into())]);
+        assert_eq!(t.part.subgroup, "End bracket");
+    });
+}
+
+#[test]
+fn a_group_with_the_translation_of_another_keeps_its_name() {
+    with_lang(Lang::De, || {
+        let mut t = Typist::new("Protection devices", "");
+        t.enter("Schutzeinrichtungen");
+        t.key(egui::Key::End, egui::Modifiers::NONE);
+        t.frame(vec![egui::Event::Text("x".into())]);
+        assert_eq!(t.part.group, "Schutzeinrichtungenx");
+        t.key(egui::Key::Backspace, egui::Modifiers::NONE);
+        assert_eq!(t.part.group, "Protection devices");
+    });
+}
+
+#[test]
+fn the_filter_of_the_part_tree_shows_translated_groups() {
+    let part = Part { group: "Terminals".into(), ..Default::default() };
+    let mut filter = PartFilter { group: Some("Terminals".into()), top_group: Some(TopGroup::Fluid), ..Default::default() };
+    let ctx = egui::Context::default();
+    ctx.all_styles_mut(|s| s.animation_time = 0.0);
+    let mut frame = |events: Vec<egui::Event>| -> Vec<(String, Pos2)> {
+        let mut out = ctx.run_ui(egui::RawInput { events, ..Default::default() }, |ui| part_filter(ui, "t", &[&part], &mut filter));
+        out.textures_delta.clear();
+        out.shapes.iter().filter_map(|s| if let Shape::Text(t) = &s.shape { Some((t.galley.text().to_string(), t.visual_bounding_rect().center())) } else { None }).collect()
+    };
+    with_lang(Lang::De, || {
+        // The criteria are folded at the start.
+        frame(Vec::new());
+        let pos = frame(Vec::new()).into_iter().find(|(t, _)| t == tr("Filter criteria")).unwrap().1;
+        frame(vec![egui::Event::PointerMoved(pos)]);
+        for pressed in [true, false] {
+            frame(vec![egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() }]);
+        }
+        frame(Vec::new());
+        let texts = frame(Vec::new());
+        assert!(["Klemmen", tr(TopGroup::Fluid.title())].iter().all(|shown| texts.iter().any(|(t, _)| t == shown)), "{texts:?}");
+    });
+}
+
 #[test]
 fn the_graphics_tab_sets_the_default_symbol_variant_and_removes_others() {
     let entry = |key: &str| serde_json::json!({ "function_type": 1, "symbol": { "key": key, "name": key, "pins": [{ "label": "1" }] } }).into();
