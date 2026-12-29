@@ -28,8 +28,9 @@
 //!   the line-up and those the wires reach, so a move in another line-up does not run it.
 //!   `rerouted(k)` is its second pass, only run while a duct is overfull anywhere.
 //! - `tags_in(chunk)`: the pages of each device among those of the chunk; `tag_pages`: those of the devices on several
-//!   pages or placed in an enclosure; `pages_of(tag)`: those of one of them; `wire_pages(k)`: the pages the wiring of
-//!   line-up `k` reads.
+//!   pages or placed in an enclosure; `wire_pages(k)`: the pages the wiring of line-up `k` reads.
+//! - `ids_in(chunk)`, `symbol_pages`: the first page of each symbol ID, only asked for where a symbol names another by its
+//!   ID; `first_page(id)`: that of one ID.
 //! - `cable_classes(k)`: the classes of the cables with a core in line-up `k`, by which their cores choose a door
 //!   crossing; an edit of a net or a cable wires the line-up again for it only where a class changes.
 //! - `rules_of(k)`: the routing rules for the wires of line-up `k`, so that a rule wires its
@@ -98,7 +99,9 @@ const GROUPS: Query<(), Vec<Vec<usize>>> = Query { name: "groups", run: groups }
 const WIRE_CONNS: Query<u64, Wires> = Query { name: "wire_conns", run: wire_conns };
 const TAGS_IN: Query<u64, TagPages> = Query { name: "tags_in", run: tags_in };
 const TAG_PAGES: Query<(), TagPages> = Query { name: "tag_pages", run: tag_pages };
-const PAGES_OF: Query<String, BTreeSet<usize>> = Query { name: "pages_of", run: pages_of_tag };
+const IDS_IN: Query<u64, HashMap<u64, usize>> = Query { name: "ids_in", run: ids_in };
+const SYMBOL_PAGES: Query<(), HashMap<u64, usize>> = Query { name: "symbol_pages", run: symbol_pages };
+const FIRST_PAGE: Query<u64, Option<usize>> = Query { name: "first_page", run: first_page };
 const WIRE_PAGES: Query<u64, BTreeSet<usize>> = Query { name: "wire_pages", run: wire_pages };
 const RULES_OF: Query<u64, Vec<RouteRule>> = Query { name: "rules_of", run: rules_of };
 const CABLE_CLASSES: Query<u64, CableClasses> = Query { name: "cable_classes", run: cable_classes };
@@ -259,22 +262,38 @@ fn tag_pages(db: &Db, (): ()) -> Result<TagPages, Error> {
     Ok(lists.into_iter().filter(|(tag, pages)| listed(tag, pages)).map(|(tag, pages)| (tag.to_string(), pages.into_iter().flatten().copied().collect())).collect())
 }
 
-/// The pages of the device `tag` as `tag_pages` lists them, none for one it does not list.
-fn pages_of_tag(db: &Db, tag: String) -> Result<BTreeSet<usize>, Error> {
-    Ok(db.get(&TAG_PAGES, ())?.get(&tag).cloned().unwrap_or_default())
-}
-
-/// The symbol `id` of the device of `s`, a symbol of page `page`: the bottom terminal of its block or the function it is a
-/// further placement of. It is looked for on the pages of the device, not on all.
-fn of_device(db: &Db, page: usize, s: &SymbolInst, id: u64) -> Result<Option<SymbolInst>, Error> {
-    let listed = db.get(&PAGES_OF, s.tag.clone())?;
-    for i in listed.iter().copied().chain(listed.is_empty().then_some(page)) {
-        let page = db.input::<u64, Arc<Page>>("symbols", &(i as u64))?;
-        if let Some(found) = page.symbols.iter().find(|x| x.id == id) {
-            return Ok(Some(found.clone()).filter(|x| x.tag == s.tag));
+fn ids_in(db: &Db, chunk: u64) -> Result<HashMap<u64, usize>, Error> {
+    let first = chunk as usize * CHUNK;
+    let mut out = HashMap::new();
+    for i in first..count(db, "pages")?.min(first + CHUNK) {
+        for s in &db.input::<u64, Arc<Page>>("symbols", &(i as u64))?.symbols {
+            out.entry(s.id).or_insert(i);
         }
     }
-    Ok(None)
+    Ok(out)
+}
+
+fn symbol_pages(db: &Db, (): ()) -> Result<HashMap<u64, usize>, Error> {
+    let mut out = HashMap::new();
+    for chunk in chunks(db)? {
+        for (id, page) in db.get(&IDS_IN, chunk)?.iter() {
+            out.entry(*id).or_insert(*page);
+        }
+    }
+    Ok(out)
+}
+
+fn first_page(db: &Db, id: u64) -> Result<Option<usize>, Error> {
+    Ok(db.get(&SYMBOL_PAGES, ())?.get(&id).copied())
+}
+
+/// The symbol `id` if it is of the device of `s`: the bottom terminal of its block or the function it is a further placement
+/// of. The first symbol of the project with this ID counts, as in `Project::terminal_key` and `Project::function_of`: a
+/// file can hold an ID twice, which opening it does not heal.
+fn of_device(db: &Db, s: &SymbolInst, id: u64) -> Result<Option<SymbolInst>, Error> {
+    let Some(i) = *db.get(&FIRST_PAGE, id)? else { return Ok(None) };
+    let page = db.input::<u64, Arc<Page>>("symbols", &(i as u64))?;
+    Ok(page.symbols.iter().find(|x| x.id == id).filter(|x| x.tag == s.tag).cloned())
 }
 
 /// The symbols of the pages of the ends of `conns`.
@@ -298,6 +317,10 @@ fn device_pages(db: &Db, conns: &[Connection]) -> Result<BTreeSet<usize>, Error>
         // Symbols without a tag are no device; one can still name another by its ID.
         if !s.tag.is_empty() || s.block != 0 || s.is_placement() {
             pages.extend(of.get(&s.tag).into_iter().flatten());
+        }
+        // The first symbol with the ID it names, also where that is one of another device (`of_device`).
+        for id in [s.block, s.function].into_iter().filter(|id| *id != 0) {
+            pages.extend(*db.get(&FIRST_PAGE, id)?);
         }
     }
     Ok(pages)
@@ -333,7 +356,7 @@ fn placed_in(db: &Db, chunk: u64) -> Result<Vec<(usize, EndsAt)>, Error> {
     let at = |p: PinRef| -> Result<Option<usize>, Error> {
         let s = &pages[&p.page].symbols[p.sym];
         // A further placement stands where its function does (`Project::function_of`).
-        let function = if s.is_placement() { of_device(db, p.page, s, s.function)?.filter(|f| !f.is_placement()) } else { None };
+        let function = if s.is_placement() { of_device(db, s, s.function)?.filter(|f| !f.is_placement()) } else { None };
         Ok(host.items.locate(&host.prj, function.as_ref().unwrap_or(s)).map(|(ei, _)| ei))
     };
     mine.iter().map(|&n| Ok((n, (at(conns[n].a)?, at(conns[n].b)?)))).collect()
@@ -355,11 +378,11 @@ fn wire_texts(db: &Db, chunk: u64) -> Result<Vec<WireText>, Error> {
     let mine: Vec<(usize, &Connection)> = of.get(chunk as usize).into_iter().flatten().map(|&n| (n, &conns[n])).filter(|(_, c)| c.joint.is_empty()).collect();
     let (table, pages) = (db.input::<(), Project>("rest", &())?.symbol_table(), end_pages(db, mine.iter().map(|(_, c)| *c))?);
     let symbol = |p: PinRef| &pages[&p.page].symbols[p.sym];
-    // `netlist::pin_designation`, the terminal at the bottom of a block looked for among its strip (`Project::terminal_key`).
+    // `netlist::pin_designation`, the terminal at the bottom of a block found by its ID (`Project::terminal_key`).
     let text = |p: PinRef| -> Result<String, Error> {
         let s = symbol(p);
         let on_block = s.block != 0 && s.block != s.id && s.own_level().is_some();
-        let base = if on_block { of_device(db, p.page, s, s.block)? } else { None };
+        let base = if on_block { of_device(db, s, s.block)? } else { None };
         let key = || crate::model::terminal_blocks::key(s, base.as_ref().map(|b| b.label.as_str()));
         Ok(crate::netlist::pin_text(table.get(&s.sym).as_deref(), s, p.pin, key))
     };
@@ -542,28 +565,28 @@ fn wiring(db: &Db, (): ()) -> Result<Vec<RoutedWire>, Error> {
 /// [`panel::wire_connections`] gives them.
 fn open_wires(db: &Db, (): ()) -> Result<Vec<OpenWire>, Error> {
     let (groups, conns, raws) = (db.get(&GROUPS, ())?, db.input::<(), Conns>("conns", &())?, raws(db)?);
-    let mut open: Vec<(usize, OpenWire)> = Vec::new();
+    let mut left: HashMap<usize, &OpenWire> = HashMap::new();
     for (k, raw) in raws.iter().enumerate() {
-        open.extend(raw.wired.open_at.iter().map(|n| groups[k][*n]).zip(raw.wired.open.iter().cloned()));
+        left.extend(raw.wired.open_at.iter().map(|n| groups[k][*n]).zip(&raw.wired.open));
     }
     let (unplaced, texts) = (groups.get(raws.len()).map_or(&[][..], Vec::as_slice), all_wire_texts(db)?);
+    let mut open = Vec::new();
+    // Over all groups: two points of one device placed part by part can stand in different ones.
     let mut linked: HashSet<(&str, &str)> = HashSet::new();
-    for t in in_order(&texts).into_iter().filter(|t| unplaced.binary_search(&t.n).is_ok()) {
+    for t in in_order(&texts) {
         let (from, to) = (t.from.as_str(), t.to.as_str());
         let wired = match t.links {
             Links::Always => true,
             Links::Once => linked.insert((from.min(to), from.max(to))),
             Links::Never => false,
         };
-        if wired {
-            open.push((t.n, OpenWire { from: from.into(), to: to.into(), net: String::new(), potential: String::new(), number: conns[t.n].number.clone(), reason: panel::NOT_PLACED }));
+        let reason = if unplaced.binary_search(&t.n).is_ok() { Some(panel::NOT_PLACED) } else { left.get(&t.n).map(|w| w.reason) };
+        if let Some(reason) = reason.filter(|_| wired) {
+            let c = &conns[t.n];
+            open.push(OpenWire { from: from.into(), to: to.into(), net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason });
         }
     }
-    open.sort_by_key(|(n, _)| *n);
-    for (n, w) in &mut open {
-        (w.net, w.potential) = (conns[*n].net.clone(), conns[*n].potential.clone());
-    }
-    Ok(open.into_iter().map(|(_, w)| w).collect())
+    Ok(open)
 }
 
 fn ends(db: &Db, (): ()) -> Result<Ends, Error> {
