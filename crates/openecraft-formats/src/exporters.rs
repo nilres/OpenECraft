@@ -19,7 +19,8 @@ use openecraft_harness_formats::harness_export::{processing_text, Source};
 use openecraft_harness_formats::wire_machines::{self, Texts};
 use openecraft_harness_formats::wire_record::{self, Wires};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
-use openecraft_pdf::protect::{protect, Protection};
+use openecraft_pdf::linear::fast_web_view;
+use openecraft_pdf::protect::{protect, protect_for_web, Protection};
 
 const FILE: Param = optional("file", Kind::Str, tr_const!("File name written into the file header"));
 const PDFA: Param = optional("pdfa", Kind::Bool, tr_const!("PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)"));
@@ -52,6 +53,7 @@ const BOOKMARKS: Param = optional_values("bookmarks", tr_const!("Bookmarks by th
 const BOOKMARK_TEXT: Param = optional("bookmark_text", Kind::Str, tr_const!("Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)"));
 const READ_ONLY: Param = optional("read_only", Kind::Bool, tr_const!("The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)"));
 const PASSWORD: Param = optional("password", Kind::Str, tr_const!("Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)"));
+const FAST_WEB_VIEW: Param = optional("fast_web_view", Kind::Bool, tr_const!("Fast web view: a viewer shows the pages of a PDF on a web server without loading the whole file first"));
 const SKIP_MISSING: Param = optional("skip_missing", Kind::Bool, tr_const!("Also when linked files are not collected in the project: they are left out (default: the export is refused)"));
 const DEVICES: Param = optional("device_pages", Kind::Bool, tr_const!("A page for every device on the exported pages, after them: its properties, its parts and a link to every place it is drawn at"));
 const DEVICE_FILTER: Param = optional("device_filter", Kind::Str, tr_const!("Only the devices whose tag matches, with device_pages: * and ? as placeholders, several separated by commas, e.g. *-K*, =A1* (default: all)"));
@@ -67,17 +69,20 @@ fn naming<'a>(a: &'a Args) -> page_files::Naming<'a> {
     page_files::Naming { folders: a.flag("folders"), pattern: a.str("file_name").unwrap_or_default().trim() }
 }
 
-/// The document `pdf` makes, protected as the arguments `read_only` and `password` say.
-fn protected(a: &Args, pdf: impl FnOnce() -> Result<String, String>) -> Result<Export, String> {
+/// The document `pdf` makes, protected and in the order the arguments `read_only`, `password` and `fast_web_view` say.
+fn finished(a: &Args, pdf: impl FnOnce() -> Result<String, String>) -> Result<Export, String> {
     let protection = Protection { read_only: a.flag("read_only"), password: a.str("password").unwrap_or_default() };
+    let web = a.flag("fast_web_view");
     if protection.is_none() {
-        return pdf().map(Export::Text);
+        let pdf = pdf()?;
+        return if web { fast_web_view(&pdf).map(Export::Binary) } else { Ok(Export::Text(pdf)) };
     }
     if a.flag("pdfa") {
         return Err(tr("A PDF/A document takes neither a password nor read-only output").into());
     }
     protection.check()?;
-    protect(&pdf()?, protection).map(Export::Binary)
+    let write = if web { protect_for_web } else { protect };
+    write(&pdf()?, protection).map(Export::Binary)
 }
 
 /// The PDF document of the arguments `a`, with links to the collected files `documents` beside it.
@@ -319,20 +324,20 @@ fn entries() -> Vec<Exporter> {
         let (pages, mode) = (selected_pages(prj, a)?, output(a)?);
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "svg", naming(a), |page| Ok(openecraft_core::svg::page_svg_mode(prj, an, page, mode).into_bytes())).map(Export::Binary))
     })
-    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, JUMP_CHAIN, LANGUAGES, READ_ONLY, PASSWORD, REVISION_STYLE, REVISION_SINCE], |prj, an, a| protected(a, || pdf_document(prj, an, a, &[])))
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, JUMP_CHAIN, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE], |prj, an, a| finished(a, || pdf_document(prj, an, a, &[])))
     .own_languages()
     .exporter_with("pdf_zip", tr_const!("Pages as PDF documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, FOLDERS, FILE_NAME, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, READ_ONLY, PASSWORD, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, ..Default::default() };
         let pages = selected_pages(prj, a)?;
-        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "pdf", naming(a), |page| protected(a, || Ok(crate::pdf::document_pages_with(prj, an, &[page], options))).map(Export::into_bytes)).map(Export::Binary))
+        marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "pdf", naming(a), |page| finished(a, || Ok(crate::pdf::document_pages_with(prj, an, &[page], options))).map(Export::into_bytes)).map(Export::Binary))
     })
-    .exporter_with("pdf_documents", tr_const!("PDF document with its linked documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, JUMP_CHAIN, LANGUAGES, READ_ONLY, PASSWORD, REVISION_STYLE, REVISION_SINCE, SKIP_MISSING], |prj, an, a| {
+    .exporter_with("pdf_documents", tr_const!("PDF document with its linked documents (ZIP)"), "zip", true, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, JUMP_CHAIN, LANGUAGES, READ_ONLY, PASSWORD, FAST_WEB_VIEW, REVISION_STYLE, REVISION_SINCE, SKIP_MISSING], |prj, an, a| {
         let documents = page_files::documents(prj);
         let missing = collected_files::missing(prj);
         if !missing.is_empty() && !a.flag("skip_missing") {
             return Err(tr_fmt!("Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)", missing.join(", ")));
         }
-        let pdf = protected(a, || pdf_document(prj, an, a, &documents))?.into_bytes();
+        let pdf = finished(a, || pdf_document(prj, an, a, &documents))?.into_bytes();
         let mut left_out: Vec<String> = missing.iter().map(|link| tr_fmt!("The export lacks the linked file {}: it is not collected in the project", link)).collect();
         if documents.is_empty() && missing.is_empty() {
             left_out.push(tr("The project has no linked files collected in it").into());

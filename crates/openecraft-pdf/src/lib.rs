@@ -5,6 +5,7 @@ use openecraft_core::{geom, model, review};
 #[cfg(test)]
 use openecraft_core::sample;
 
+pub mod linear;
 pub mod pdf;
 pub mod pdf_comments;
 pub mod protect;
