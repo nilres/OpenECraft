@@ -584,7 +584,7 @@ fn longest_report_frame(s: &mut Session, plugins: &Plugins, edits: usize, on_wor
 /// The times of [`GOAL`] on the benchmark project of `pages` pages, as the editor works: a session with a runner and every
 /// check, the four reports asked for in every frame as their panes do. Each edit comes when the page and the reports of the
 /// one before are there; it cancels the checks that still run then, which are no part of the goal. With the times what the
-/// session did in them: the phases of its frames and of its job.
+/// session did in them: the phases of its frames and of its jobs.
 fn goal_ms(pages: usize) -> [([f64; 2], Steps); 3] {
     let plugins = Plugins::new(Vec::<String>::new());
     let mut s = Session::new(scale_project(pages), None);
@@ -606,8 +606,11 @@ fn goal_ms(pages: usize) -> [([f64; 2], Steps); 3] {
             let ops = at.ops(&s.prj, edit, round);
             jobs.try_iter().for_each(drop);
             let (ms, frames) = phases::measure(|| page_and_reports_ms(&mut s, &plugins, at.page, ops));
-            // The job tells its phases after it handed the analysis over; the checks have none.
-            let job = jobs.iter().find(|p| p.get("analysis").is_some()).expect("the job of the analysis");
+            // The jobs of the analysis and of the tables after it tell their phases once they are over; the checks have none.
+            let mut job = phases::Phases::default();
+            while ["analysis", "tables"].iter().any(|name| job.get(name).is_none()) {
+                jobs.recv().expect("the jobs").iter().for_each(|(name, time)| job.add(name, time));
+            }
             if round > 0 {
                 times.iter_mut().zip(ms).for_each(|(all, ms)| all.push(ms));
                 steps.add_phases(ms[1], &frames, &job);
