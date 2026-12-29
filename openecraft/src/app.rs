@@ -1561,7 +1561,7 @@ impl App {
         match self.backstage_page() {
             Some(page) => {
                 let fill = ui.visuals().panel_fill;
-                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.backstage_ui(ui, page));
+                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.backstage_ui(ui, page, idx));
             }
             None => {
                 let fill = ui.visuals().panel_fill;
