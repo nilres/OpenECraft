@@ -394,6 +394,38 @@ fn a_failed_table_and_one_with_an_undeclared_read_are_made_again_by_the_next_ana
 }
 
 #[test]
+fn a_failed_table_without_a_key_made_from_a_copy_is_not_made_again_for_the_analysis_shown() {
+    use crate::report_queries::Area;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    let prj = crate::sample::demo_project();
+    let id = ReportId::new("pages");
+    for (failed, area) in [(true, Area::Pages), (false, Area::Parts)] {
+        let made = Arc::new(AtomicUsize::new(0));
+        let tally = made.clone();
+        let report = Report {
+            key: None,
+            reads: Some(Arc::new(move |rd| {
+                tally.fetch_add(1, Ordering::Relaxed);
+                // It declares the pages only.
+                rd.view(&[area]);
+                Ok(Table { failed, ..Default::default() })
+            })),
+            ..counting_pages(1)
+        };
+        let mut cache = QueryDb::default();
+        for analyses in 1..=2 {
+            let mut shown = analysed(&prj, &mut cache, &report);
+            let table = shown.copy().compute_report(&prj, id).unwrap();
+            shown.put_report(table);
+            for _ in 0..2 {
+                assert_eq!(shown.report(&prj, id).unwrap().failed, failed);
+            }
+            assert_eq!(made.load(Ordering::Relaxed), analyses, "once for each analysis, failed: {failed}");
+        }
+    }
+}
+
+#[test]
 fn a_report_with_a_key_is_kept_although_its_functions_are_made_again() {
     let mut prj = crate::sample::demo_project();
     let mut cache = QueryDb::default();

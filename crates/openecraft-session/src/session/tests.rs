@@ -3239,6 +3239,61 @@ fn a_report_block_whose_tables_were_stopped_for_a_build_nobody_takes_gets_its_pa
     assert_eq!((of_block(&s), s.history.undo_steps()), (pages, steps));
 }
 
+/// A report that declares its reads and fails, as a plugin whose program does not answer; tells on which thread it ran.
+struct Unanswered(Calls);
+
+impl openecraft_api::Plugin for Unanswered {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "unanswered".into(), name: openecraft_api::Text::Borrowed("Unanswered"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let calls = self.0.clone();
+        reg.report("unanswered", "Unanswered", |_, _| Ok(Table::default()));
+        reg.reads(&[Area::Pages], None, move |_| {
+            calls.lock().unwrap().push((std::thread::current().id(), String::new()));
+            Ok(Table { failed: true, ..Default::default() })
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_report_that_failed_is_not_asked_again_by_the_window_after_a_setting_changed() {
+    use openecraft_core::settings::{stamp, with_levels, Levels, UNDO_STEPS};
+    let calls = Calls::default();
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&Unanswered(calls.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    let id = ReportId::new("unanswered");
+    let mut prj = demo_project();
+    let at = prj.pages.len();
+    let page = openecraft_core::ops::add_page(&mut prj, PageKind::Report(id), at);
+    let mut s = Session::new(prj, None);
+    s.page = page;
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    s.page = page;
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    calls.lock().unwrap().clear();
+    let before = stamp();
+    for (edits, name) in [(1, "First"), (2, "Second")] {
+        rename(&mut s, name);
+        s.refresh(&plugins, false);
+        settle(&mut s, &plugins, &queue);
+        assert!(drawn(&mut s, id).is_some());
+        let levels = Levels { user: [(UNDO_STEPS.to_string(), "4321".to_string())].into(), ..Default::default() };
+        with_levels(levels, || {
+            assert_ne!(stamp(), before, "the setting counts");
+            assert!(drawn(&mut s, id).is_some());
+        });
+        assert_eq!(calls.lock().unwrap().len(), edits, "asked once for each analysis");
+    }
+    let here = std::thread::current().id();
+    assert!(calls.lock().unwrap().iter().all(|(thread, _)| *thread != here));
+}
+
 /// Three reports that declare that they read the pages and show the description of the first one.
 struct Descriptions;
 

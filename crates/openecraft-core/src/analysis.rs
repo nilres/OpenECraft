@@ -478,12 +478,17 @@ impl Analysis {
         self.report_db.keep_last(id, &table);
         let Some(at) = self.reports.iter().position(|r| r.name == id.as_str()) else { return };
         let r = &mut self.reports[at];
-        // The queries hold the table of a report they tell by its functions.
-        if r.reads.is_some() && (r.key.is_none() || self.id == 0) {
+        // The queries hold the table of a report they tell by its functions, but one that failed or depends on every analysis
+        // only for the analysis that made it, which may be a copy: asked for again it would be made on the thread of the window.
+        let held = r.reads.is_some() && r.key.is_none();
+        if r.reads.is_some() && self.id == 0 || held && !table.failed && !every {
             return;
         }
         self.made.retain(|(name, _)| *name != id.as_str());
         self.made.push((id.as_str().to_string(), table.clone()));
+        if held {
+            return;
+        }
         let given = table.clone();
         r.run = Arc::new(move |_: &Project, _: &Analysis| Ok(Table::clone(&given)));
         if r.reads.is_none() {
