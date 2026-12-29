@@ -427,7 +427,7 @@ pub(crate) fn passed_through<E>(prj: &Project, nl: &Netlist, start: usize, names
 /// ([`crate::functions::pair_partner`]), else the other end of the primary of a current
 /// transformer, else the pole pairs of the built-in definitions ([`crate::functions::builtin_pole`]).
 pub fn potential_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
-    let pole = crate::functions::primary_partner(s, pin).or_else(|| crate::functions::builtin_pole(prj, s, pin));
+    let pole = crate::functions::primary_partner(prj, s, pin).or_else(|| crate::functions::builtin_pole(prj, s, pin));
     // Most connection points are no poles: the definition is looked up only for the others.
     if pole.is_none() && s.function_def.is_empty() && !s.is_placement() {
         return None;

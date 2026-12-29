@@ -608,8 +608,16 @@ einem Artikel, der nach Metern verkauft wird, sonst in Stücken der Länge des A
 Artikel ohne Gewicht und Elemente ohne Artikel zählen mit 0 kg und werden unter dem Wert
 aufgeführt, ebenso ein Gehäuse ohne Artikel. Das Gewicht wird neu berechnet, wenn sich ein Artikel eines Betriebsmittels
 im Gehäuse ändert. Der Befehl `enclosure_weight` liefert denselben Wert.
-Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter sowie die
-Drähte und Kabel darin werden nicht gezählt, und ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter und Schläuche
+werden nicht gezählt, und ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+
+Kupferschienen, die für das Gehäuse gefertigt werden, zählen mit ihrem Volumen ohne
+die Löcher. Verlegte Drähte und Kabel zählen mit ihrer Länge im
+Gehäuse: ein Draht mit dem Gewicht des Artikels, den sein Definitionspunkt nennt, ein Kabel
+mit seiner Eigenschaft *Kabelgewicht* (kg/km), sonst mit seinem Artikel. Das Gewicht eines Artikels,
+der nach Metern verkauft wird, ist das eines Meters. Nichts wird geschätzt: Drähte und Kabel
+ohne Gewicht zählen mit 0 kg, ihre Anzahl und Länge stehen unter dem Wert. Was nicht verlegt
+ist, wird nicht gezählt.
 
 ## Anreihungen
 

@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Sostituisci simboli in blocco
 Bundle Ø	Ø fascio
 Bus	Bus
-Bus system	Sistema bus
 Bus systems	Sistemi bus
 Bus topology	Topologia bus
 Busbar systems in the duct and rail totals	Sistemi di sbarre nei totali di canaline e guide
@@ -1037,7 +1036,6 @@ Empty: the title of the report	Vuoto: il titolo del report
 Enclosure system	Sistema di armadi
 Enclosure {} added	Armadio {} aggiunto
 Enclosure {} added in room {}	Armadio {} aggiunto nel locale {}
-Enclosure {} kg, mounted parts {} kg	Armadio {} kg, parti montate {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Armadi (+CAB1), dispositivi (-M1) e luoghi macchina (+M1) sui nodi
 Enclosures and rooms	Armadi e locali
 Enclosures, devices to place and placed devices	Armadi, dispositivi da posizionare e posizionati
@@ -1375,7 +1373,6 @@ Identifiers of the structure management	Identificatori della gestione strutture
 Identifying letters	Lettere identificative
 Illuminance outside	Illuminamento esterno
 Image drawn when the part has no picture	Immagine disegnata quando l'articolo non ha un'immagine
-Images (PNG, JPEG)	Immagini (PNG, JPEG)
 Image…	Immagine…
 Import AutomationML…	Importa AutomationML…
 Import CSV / Excel…	Importa CSV / Excel…
@@ -3831,7 +3828,6 @@ taken over	acquisito
 the device before it	l'apparecchio precedente
 the project data (page list, devices, settings)	i dati del progetto (elenco pagine, dispositivi, impostazioni)
 then	allora
-unknown	sconosciuta
 unsaved	non salvato
 used {} times	usato {} volte
 value set…	set di valori…

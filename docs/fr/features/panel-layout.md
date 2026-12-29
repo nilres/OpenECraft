@@ -602,8 +602,15 @@ poids et les éléments sans article comptent pour 0 kg et sont listés sous la 
 de même qu'une armoire sans article. Le
 poids est recalculé quand un article d'un appareil de l'armoire change. La commande
 `enclosure_weight` donne la même valeur. La visserie, les entretoises des rails, les
-supports de jeux de barres ainsi que les fils et câbles à l'intérieur ne sont pas comptés, et un appareil placé dans plusieurs
+supports de jeux de barres et les tuyaux ne sont pas comptés, et un appareil placé dans plusieurs
 armoires compte entièrement dans chacune.
+
+Les barres de cuivre fabriquées pour l'armoire comptent avec leur volume, sans
+leurs trous. Les fils et câbles routés comptent avec leur longueur dans l'armoire :
+un fil avec le poids de l'article que nomme son point de définition, un câble avec sa
+propriété *Poids du câble* (kg/km), sinon avec son article. Le poids d'un article vendu au mètre est
+celui d'un mètre. Rien n'est estimé : les fils et câbles sans poids comptent pour 0 kg, leur
+nombre et leur longueur figurent sous la valeur. Ce qui n'est pas routé n'est pas compté.
 
 ## Armoires juxtaposées
 

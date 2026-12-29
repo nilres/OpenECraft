@@ -557,7 +557,8 @@ quand les points d'interruption vont de page en page, d'un point défini comme e
 première page de son nom ou comme sortant sur la dernière, et d'un point dont la page
 suivante (ou précédente) du nom n'a aucun point qui y entre (en sort) ; les points de la
 première page comptent comme sortants et ceux de la dernière comme entrants, quelles que
-soient leurs flèches. Les points
+soient leurs flèches, sauf si cette page a des points des deux sens : un point qui continue
+après la dernière page n'a alors pas encore de correspondant. Les points
 d'interruption sans correspondant et les symboles non définis sont signalés par la
 vérification *Appareils et points de connexion*.
 

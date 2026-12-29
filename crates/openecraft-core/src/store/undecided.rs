@@ -2,6 +2,7 @@
 //! beside the journal, written when they are found, before the fold that counts their lines as done. They outlast a crash,
 //! and a version that does not know the file neither applies nor removes them.
 
+use crate::engine::journal;
 use crate::engine::replay::Conflict;
 use crate::fsys::FileSystem;
 use openecraft_i18n::{io_error, tr_fmt};
@@ -11,8 +12,8 @@ use std::path::Path;
 
 /// The file in the project folder.
 pub const FILE: &str = "journal/undecided.json";
-/// Where a file that cannot be read is kept.
-const DAMAGED: &str = "journal/undecided.damaged.json";
+/// Where a file that cannot be read is kept (`.json`, the next `-2.json`).
+const DAMAGED: &str = "journal/undecided.damaged";
 /// The version of the content.
 const VERSION: u32 = 1;
 
@@ -32,7 +33,7 @@ pub fn read(fs: &dyn FileSystem, dir: &Path) -> Result<Vec<Conflict>, String> {
         _ => {}
     }
     let bytes = fs.read(&path).map_err(|e| failed(io_error(&e)))?;
-    let content: Content<Vec<Conflict>> = serde_json::from_slice(&bytes).map_err(|e| failed(e.to_string()))?;
+    let content: Content<Vec<Conflict>> = journal::read_json(&bytes).map_err(|e| failed(e.to_string()))?;
     Ok(content.conflicts)
 }
 
@@ -61,7 +62,9 @@ fn write(fs: &dyn FileSystem, dir: &Path, conflicts: &[Conflict]) -> Result<(), 
     let path = dir.join(FILE);
     let failed = |e: io::Error| tr_fmt!("Cannot write {}: {}", path.display(), io_error(&e));
     if fs.exists(&path) && read(fs, dir).is_err() {
-        fs.rename(&path, &dir.join(DAMAGED)).map_err(failed)?;
+        // Beside those kept before.
+        let kept = (1..).map(|n| if n == 1 { format!("{DAMAGED}.json") } else { format!("{DAMAGED}-{n}.json") }).map(|name| dir.join(name)).find(|kept| !fs.exists(kept));
+        fs.rename(&path, &kept.expect("a free name")).map_err(failed)?;
     }
     if conflicts.is_empty() {
         return match fs.remove_file(&path) {
@@ -69,11 +72,11 @@ fn write(fs: &dyn FileSystem, dir: &Path, conflicts: &[Conflict]) -> Result<(), 
             _ => Ok(()),
         };
     }
-    let json = serde_json::to_vec(&Content { v: VERSION, conflicts }).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), e))?;
+    let json = journal::to_json(&Content { v: VERSION, conflicts: conflicts.to_vec() }).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), e))?;
     if let Some(parent) = path.parent() {
         fs.create_dir_all(parent).map_err(failed)?;
     }
-    fs.save(&path, &json).map_err(failed)
+    fs.save(&path, json.as_bytes()).map_err(failed)
 }
 
 #[cfg(test)]

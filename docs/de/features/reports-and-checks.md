@@ -583,7 +583,8 @@ Unterbrechungspunkte von Seite zu Seite laufen, vor einem Punkt, der auf der ers
 seines Namens als eingehend oder auf der letzten als ausgehend gesetzt ist, und vor einem,
 dessen nächste (oder vorige) Seite des Namens keinen Punkt hat, der dort eingeht (ausgeht);
 die Punkte der ersten Seite gelten als ausgehend und die der letzten als eingehend, wie auch
-immer ihre Pfeile zeigen.
+immer ihre Pfeile zeigen, außer wenn diese Seite Punkte beider Richtungen hat: Dann hat
+ein Punkt, der von der letzten Seite weitergeht, noch keine Gegenstelle.
 Unterbrechungspunkte ohne Gegenstelle und nicht definierte Symbole meldet die Prüfung
 *Geräte und Anschlüsse*.
 
