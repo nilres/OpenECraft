@@ -7,6 +7,7 @@ use super::circuit::{Circuit, Kind};
 use super::models::Model;
 use super::run::Run;
 use super::scenario::{self, rounded};
+use crate::ext::cancel::cancelled;
 use crate::issue::{Issue, Severity};
 use crate::model::simulation::Step;
 use crate::model::Project;
@@ -47,6 +48,9 @@ pub fn scenario_issues(prj: &Project, nl: &Netlist, models: &[Model]) -> Vec<Iss
     }
     let circuit = Circuit::build_with(prj, nl, models);
     let mut out = Vec::new();
+    if cancelled() {
+        return out;
+    }
     // The scenarios do not depend on each other: played side by side.
     let outcomes = crate::analysis::par_map(&prj.simulation.scenarios, |s| scenario::play(circuit.clone(), &s.steps));
     for (s, outcome) in prj.simulation.scenarios.iter().zip(&outcomes) {
@@ -64,7 +68,11 @@ pub fn motion_issues(prj: &Project, nl: &Netlist, models: &[Model]) -> Vec<Issue
     if prj.simulation.motions.is_empty() {
         return Vec::new();
     }
-    super::motion::issues(prj, &Circuit::build_with(prj, nl, models))
+    let circuit = Circuit::build_with(prj, nl, models);
+    if cancelled() {
+        return Vec::new();
+    }
+    super::motion::issues(prj, &circuit)
 }
 
 /// What is wrong with the program of the PLC: it cannot be read.
@@ -72,7 +80,11 @@ pub fn program_issues(prj: &Project, nl: &Netlist, models: &[Model]) -> Vec<Issu
     if prj.simulation.program.trim().is_empty() {
         return Vec::new();
     }
-    let run = Run::new(Circuit::build_with(prj, nl, models));
+    let circuit = Circuit::build_with(prj, nl, models);
+    if cancelled() {
+        return Vec::new();
+    }
+    let run = Run::new(circuit);
     run.plc().error().map(|e| crate::issue!(Severity::Error, None, "PLC program, line {}: {}", e.line.unwrap_or_default(), e.message)).into_iter().collect()
 }
 

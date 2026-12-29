@@ -386,6 +386,9 @@ pub fn overloads(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Overload> {
     // The cross-section of each net and what it carries: many devices protect the same nets.
     let mut sized: HashMap<usize, (String, Option<f32>)> = HashMap::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+        if crate::cancel::cancelled() {
+            break;
+        }
         for (si, s) in pg.symbols.iter().enumerate() {
             if !is_protective(prj, s) || s.tag.is_empty() {
                 continue;
@@ -436,6 +439,10 @@ pub fn cable_drops(prj: &Project, conns: &[Connection]) -> Vec<CableDrop> {
     let _kept = keep_symbols(prj);
     let mut out = Vec::new();
     for cable in &prj.cables {
+        // Every cable goes through all connections.
+        if crate::cancel::cancelled() {
+            break;
+        }
         let on: Vec<&Connection> = conns.iter().filter(|c| c.cable == cable.tag).collect();
         // The load: the device at the cable's ends with the highest rated current
         // (terminals, plugs, protective devices, meters and current transformers are no
