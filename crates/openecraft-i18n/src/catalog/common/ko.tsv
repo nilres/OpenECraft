@@ -61,6 +61,7 @@ Bridge	브리지
 Buildings	건물
 Built-in	기본 제공
 Built-in scheme: copy it to change it.	기본 제공 스키마: 변경하려면 복사하세요.
+Bundle	번들
 Bundles	번들
 Bus coupler	버스 커플러
 Busbar	부스바
@@ -971,6 +972,7 @@ Thermal	열
 Thickest sheet or bar, mm	최대 판금 또는 바 두께(mm)
 This page sets no cookies, uses no tracking and loads nothing from other servers.	이 페이지는 쿠키를 설정하지 않고, 추적을 사용하지 않으며, 다른 서버에서 아무것도 불러오지 않습니다.
 Thyristor, triac, transistor	사이리스터, 트라이액, 트랜지스터
+Tightening torque	조임 토크
 Time	시간
 Title	제목
 Title block	표제란

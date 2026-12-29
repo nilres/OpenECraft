@@ -724,6 +724,11 @@ impl Default for Part {
     }
 }
 
+/// A part of the catalog nobody makes (`GEN.`, "Generic"): its data are example values, not from a data sheet.
+pub fn is_invented(number: &str) -> bool {
+    number.starts_with("GEN.")
+}
+
 impl Part {
     /// Whether the record is a shared accessory list (`accessory_list`), not a part.
     pub fn is_accessory_list(&self) -> bool {

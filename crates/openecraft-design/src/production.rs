@@ -1549,9 +1549,8 @@ pub struct Twin {
 pub struct Ends {
     /// Connection point → (far end, cross-section) of each wire ending there.
     at: HashMap<String, Vec<(String, String)>>,
-    /// Depth of the openings of the connection points where known, mm
-    /// ([`crate::panel::opening_depths`]).
-    depths: HashMap<String, f32>,
+    /// The clamps of the connection points where their parts tell something about them ([`crate::panel::clamps`]).
+    clamps: HashMap<String, crate::panel::Clamp>,
     /// Connection point → (far end, what the class, the potential or the project says) of the wires with such a default.
     given: HashMap<String, Vec<(String, WireEnds)>>,
 }
@@ -1588,7 +1587,7 @@ impl Ends {
             given.entry(a.clone()).or_default().push((b.clone(), c.ends.clone()));
             given.entry(b).or_default().push((a, c.ends.clone()));
         }
-        Ends { depths: crate::panel::opening_depths(prj, conns), given, ..ends }
+        Ends { clamps: crate::panel::clamps(prj, conns), given, ..ends }
     }
 
     /// What the class, the potential or the project says about the end `at` of the wire to `to`.
@@ -1596,9 +1595,16 @@ impl Ends {
         self.given.get(at).and_then(|v| v.iter().find(|(o, _)| o == to)).map(|(_, e)| e.clone()).unwrap_or_default()
     }
 
-    /// Depth of the opening of the connection point `at`, mm (0: not known).
+    /// What is known of the clamp of the connection point `at`.
+    pub fn clamp(&self, at: &str) -> crate::panel::Clamp {
+        self.clamps.get(at).copied().unwrap_or_default()
+    }
+
+    /// Depth of the opening of the connection point `at`, mm (0: not known): where its part only tells how far a
+    /// conductor is stripped for it, that goes in.
     pub fn depth(&self, at: &str) -> f32 {
-        self.depths.get(at).copied().unwrap_or(0.0)
+        let clamp = self.clamp(at);
+        if clamp.depth > 0.0 { clamp.depth } else { clamp.strip }
     }
 
     /// The far ends and cross-sections of the wires at the connection point `at`.
@@ -1653,7 +1659,12 @@ impl Ends {
         let chosen = chosen_for(prj, at, to);
         // A termination chosen at the end brings its own stripping length.
         let strip = if chosen.is_none() { self.given(at, to).given.strip } else { 0.0 };
+        let clamp = self.clamp(at).strip;
         let fitted = |e: EndTreatment| {
+            // A bare conductor is stripped as its clamp wants it, a ferrule or terminal says it itself.
+            if clamp > 0.0 && e.ferrule.is_none() && e.crimp.is_none() {
+                return EndTreatment { strip: clamp, ..e }.for_opening(0.0, chosen);
+            }
             let e = e.for_opening(self.depth(at), chosen);
             if strip > 0.0 { EndTreatment { strip, ..e } } else { e }
         };

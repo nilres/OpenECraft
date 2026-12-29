@@ -11,7 +11,7 @@ references and report rows (links to pages left out are dropped); texts beyond L
 Greek or Cyrillic are written with an embedded subset of the Ubuntu font, searchable
 and copyable, on request scaled to a paper format with a margin (export options `paper` and `margin`, e.g. an A3
 project on A4; comments made on it are read back at their place), links that open with a zoom of your choice
-(`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`), in several languages of the project in one file
+(`zoom`: `page` or a percentage) and bookmarks by the page tree or per page type (`bookmarks`) with a text of your choice (`bookmark_text`, e.g. `{sheet} {page.description}`), in several languages of the project in one file
 (`languages`, e.g. `de, en`: all pages once per language, each language with its own bookmarks), on request with a page
 for every device after the drawings (`device_pages`: its properties, its parts and a link to every place it is drawn at; its
 main function in the drawing leads there; `device_filter` takes only the devices whose tag matches, e.g. `*-K*, =A1*`),

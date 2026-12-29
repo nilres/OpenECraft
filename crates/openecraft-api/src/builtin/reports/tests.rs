@@ -104,6 +104,25 @@ fn a_failing_report_page_command_changes_nothing_and_makes_no_step() {
     assert!(refused(&p, &prj, "continue_report_page", json!({ "page": "1" })).contains("no report page"));
 }
 
+/// The aspects of the device tags of a report that names none have no effect: refused, not stored.
+#[test]
+fn the_aspects_of_device_tags_are_refused_on_a_report_without_any() {
+    use crate::builtin::step_testing::refused;
+    use openecraft_core::model::{PageKind, ReportId, ReportKind};
+    let (p, mut prj) = with_report_page();
+    let page = prj.pages.len() - 1;
+    prj.pages[page].kind = PageKind::Report(ReportKind::CableTotals.into());
+    let args = |parts: &str| json!({ "page": "K9", "tag_parts": parts });
+    assert!(refused(&p, &prj, "set_report_page", args("product")).contains("device tags"));
+    // The full tags can always be asked for, and the columns of a report of a plugin are not known here.
+    let command = p.command("set_report_page").unwrap();
+    p.run(command, &mut prj.clone(), args("all").as_object().unwrap()).unwrap();
+    for kind in [ReportKind::BillOfMaterials.into(), ReportId::new("of_a_plugin")] {
+        prj.pages[page].kind = PageKind::Report(kind);
+        assert_eq!(p.run(command, &mut prj.clone(), args("product").as_object().unwrap()).unwrap()["tag_parts"], json!(["product"]));
+    }
+}
+
 #[test]
 fn the_context_commands_of_the_area_are_typed() {
     let p = crate::Plugins::new(Vec::<String>::new());

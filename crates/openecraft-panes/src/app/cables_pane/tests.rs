@@ -260,3 +260,36 @@ fn the_message_of_a_run_counts_the_cables_and_names_those_left_out() {
         assert!(text.ends_with("-W8: no\nFurther cables left out: 2"), "{text}");
     });
 }
+
+/// F09.10: a part that states no cores is said to be not verified; one the cable matches says nothing.
+#[test]
+fn the_pane_names_what_the_cable_lacks_of_its_part() {
+    assert_eq!(part_text(Some(&AgainstPart { in_part: vec![true], missing: Vec::new() })), None);
+    let (text, open) = part_text(Some(&AgainstPart { in_part: vec![false], missing: vec!["BU".into(), "GNYE".into()] })).unwrap();
+    assert!(!open && text.ends_with(": BU GNYE"), "{text}");
+    let (text, open) = part_text(None).unwrap();
+    assert!(open && text.contains("not verified"), "{text}");
+    // Kept for the cables with a part, anew after an edit.
+    let ctx = egui::Context::default();
+    let mut s = Session::new(sample::demo_project(), None);
+    let mut pane = CablesPane::default();
+    frame(&ctx, &mut pane, &mut s);
+    frame(&ctx, &mut pane, &mut s);
+    let with_part = s.prj.cables.iter().filter(|c| !c.part.is_empty()).count();
+    assert!(with_part > 0 && pane.drawn.parts.len() == with_part);
+    assert!(pane.drawn.parts.values().flatten().all(|a| a.missing.is_empty()), "the demo has the cores of its parts");
+}
+
+/// F09.10: missing data reads as not verified, never as enough.
+#[test]
+fn the_pane_says_whether_the_rated_voltage_suffices() {
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || {
+        let carried = cable_voltage::Carried { stated: Some(400.0), between: Some(400.0), connections: 1, ..Default::default() };
+        let of = |rated: Option<f32>, open: usize| CableVoltage { cable: 1, tag: "-W1".into(), text: "U".into(), of_part: false, rated, carried: cable_voltage::Carried { open, ..carried.clone() } };
+        assert_eq!(voltage_text(&of(Some(500.0), 0)).unwrap(), "Rated voltage U: enough for 400 V");
+        assert_eq!(voltage_text(&of(Some(300.0), 1)).unwrap(), "Rated voltage U: too low for 400 V");
+        assert!(voltage_text(&of(Some(500.0), 1)).unwrap().contains("not verified"));
+        assert!(voltage_text(&of(None, 0)).unwrap().contains("not verified"));
+        assert_eq!(voltage_text(&CableVoltage { carried: Default::default(), ..of(None, 0) }), None);
+    });
+}

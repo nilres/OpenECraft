@@ -97,6 +97,7 @@ Accuracy	Точність
 Accuracy class	Клас точності
 Activate option {} first: it hides content of these pages	Спочатку активуйте опцію {}: вона приховує вміст цих сторінок
 Activate option {} in the target project first	Спочатку активуйте опцію {} у цільовому проєкті
+Active channel of a safety pair	Активний канал пари безпеки
 Active representation types	Активні типи подання
 Actuated by	Приводиться в дію
 Actuation	Приведення в дію
@@ -220,7 +221,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Будівля (поверхи та приміщення як розташування)
 Building 1	Будівля 1
 Buildings, levels and shafts	Будівлі, поверхи та шахти
-Bundle	Пучок
 Bundle list	Перелік пучків
 Bundle {}	Джгут {}
 Bundle Ø {} mm	Ø джгута {} мм
@@ -1975,6 +1975,8 @@ Safe torque off (STO)	Безпечне вимкнення моменту (STO)
 Safety	Безпека
 Safety and security	Безпека та охорона
 Safety category	Категорія безпеки
+Safety channel pair {} of card {} has no active point	Пара каналів безпеки {} карти {} не має активної точки
+Safety channel pair {} of card {} has {} active points	Пара каналів безпеки {} карти {} має активних точок: {}
 Safety function {} has no subsystems	Функція безпеки {} не має підсистем
 Safety function {} reaches PL {}, PL {} is required	Функція безпеки {} досягає PL {}, потрібен PL {}
 Safety function {}: {}	Функція безпеки {}: {}
@@ -2290,6 +2292,7 @@ Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)
 Tessellation quality of imported 3D models	Якість тесселяції імпортованих 3D-моделей
 Text file	Текстовий файл
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Текст закладки кожної сторінки із заповнювачами основних написів, напр. {sheet} {page.description}; {prop:…} для будь-якої властивості сторінки або проєкту (типово: повна назва сторінки та опис)
 Text sizes are heights of the capitals (ISO 3098)	Розміри текстів є висотами великих літер (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Тексти додаткових розміщень видалено, бо їхні функції мають інші: {}
 Texts of symbols that show a parameter of the placed symbol	Тексти символів, що показують параметр розміщеного символу
@@ -2511,7 +2514,6 @@ Through-beam sensor, 3-wire	Однопроменевий датчик, 3-про�
 Through-beam sensor, 4-wire	Однопроменевий датчик, 4-провідний
 Through-beam transmitter	Однопроменевий датчик, передавач
 Thyristor	Тиристор
-Tightening torque	Момент затягування
 Tilted on a flat roof	З нахилом на плоскому даху
 Time a key point stays marked after the pointer left it	Час, протягом якого ключова точка залишається позначеною після відходу вказівника
 Time function	Функція часу
@@ -2619,6 +2621,7 @@ Unknown mounting point: {}	Невідома точка монтажу: {}
 Unknown object: {}	Невідомий об’єкт: {}
 Unknown order of the bookmarks: {}	Невідомий порядок закладок: {}
 Unknown placeholder {} in the file name	Невідомий заповнювач {} в імені файлу
+Unknown placeholder {} in the text of the bookmarks	Невідомий заповнювач {} у тексті закладок
 Unknown revision	Невідома ревізія
 Unknown settings level: {}	Невідомий рівень налаштувань: {}
 Unknown symbol '{}'	Невідомий символ '{}'

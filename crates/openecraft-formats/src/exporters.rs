@@ -34,6 +34,7 @@ const HARNESS_OPT: Param = optional("harness", Kind::Str, tr_const!("Harness tag
 const CONFIGURATION: Param = optional("configuration", Kind::Str, tr_const!("Only the stations of this configuration project, with what is on their bus systems (default: all)"));
 const APC_VERSION: Param = optional_values("version", tr_const!("Version of the application recommendation AR APC the file names: 1.0.0, 1.1.0, 1.2.0 (default) or 1.3.0"), &openecraft_aml::aml::VERSIONS);
 const PORT_LINKS: Param = optional("port_links", Kind::Bool, tr_const!("The connections from port to port (default true); false: only which devices are on a bus system"));
+const TEXT_LANGUAGE: Param = optional("language", Kind::Str, tr_const!("Language of the project the function texts have as their value (default: the source language); the others are beside it"));
 const ALL_SYMBOLS: Param = optional("all", Kind::Bool, tr_const!("All symbols of the library instead of those the project uses"));
 const REFERENCE: Param = optional("reference", Kind::Str, tr_const!("Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference"));
 const WITH_REFERENCE: Param = optional("with_reference", Kind::Bool, tr_const!("With the reference drawings themselves (with reference)"));
@@ -45,6 +46,7 @@ const PAPER: Param = optional_values("paper", tr_const!("Paper format every page
 const MARGIN: Param = optional("margin", Kind::Num, tr_const!("Margin around the page in mm, with paper (default: 10)"));
 const ZOOM: Param = optional("zoom", Kind::Str, tr_const!("What a link to a place on a page shows: keep (the zoom of the viewer, the default), page (the whole page) or a percentage of the size of the drawing, e.g. 200"));
 const BOOKMARKS: Param = optional_values("bookmarks", tr_const!("Bookmarks by the page tree (structure, the default) or in a group per page type (page_type)"), &crate::pdf::Bookmarks::NAMES);
+const BOOKMARK_TEXT: Param = optional("bookmark_text", Kind::Str, tr_const!("Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)"));
 const DEVICES: Param = optional("device_pages", Kind::Bool, tr_const!("A page for every device on the exported pages, after them: its properties, its parts and a link to every place it is drawn at"));
 const DEVICE_FILTER: Param = optional("device_filter", Kind::Str, tr_const!("Only the devices whose tag matches, with device_pages: * and ? as placeholders, several separated by commas, e.g. *-K*, =A1* (default: all)"));
 const JUMP_CHAIN: Param = optional("jump_chain", Kind::Bool, tr_const!("Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)"));
@@ -231,13 +233,14 @@ fn aml_options(a: &Args) -> openecraft_aml::aml::Options {
         configuration: a.str("configuration").unwrap_or_default().trim().to_string(),
         version: a.str("version").and_then(|v| VERSIONS.into_iter().find(|x| *x == v.trim())).unwrap_or(default.version),
         port_links: a.value("port_links").is_none() || a.flag("port_links"),
+        language: a.str("language").unwrap_or_default().to_string(),
     }
 }
 
 fn entries() -> Vec<Exporter> {
     let mut reg = Registry::default();
     reg
-    .exporter_with("aml", tr_const!("PLC hardware (AutomationML)"), "aml", false, vec![CONFIGURATION, APC_VERSION, PORT_LINKS], text(|prj, an, a| openecraft_aml::aml::export_with(prj, &an.netlist, &aml_options(a))))
+    .exporter_with("aml", tr_const!("PLC hardware (AutomationML)"), "aml", false, vec![CONFIGURATION, APC_VERSION, PORT_LINKS, TEXT_LANGUAGE], text(|prj, an, a| openecraft_aml::aml::export_with(prj, &an.netlist, &aml_options(a))))
     .exporter_with("kbl", tr_const!("Harness (KBL, VDA 4964)"), "kbl", false, vec![HARNESS_OPT], text(|prj, an, a| openecraft_harness_formats::kbl::export(prj, an, a.str("harness"))))
     .exporter_with("kbl_zip", tr_const!("All harnesses as KBL files (ZIP)"), "zip", true, vec![], |prj, an, _| {
         with_harnesses(prj)?;
@@ -273,9 +276,12 @@ fn entries() -> Vec<Exporter> {
         let (pages, mode) = (selected_pages(prj, a)?, output(a)?);
         marked(prj, an, a, |prj, an| page_files::zip(prj, &pages, "svg", naming(a), |page| Ok(openecraft_core::svg::page_svg_mode(prj, an, page, mode).into_bytes())).map(Export::Binary))
     })
-    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, DEVICES, DEVICE_FILTER, JUMP_CHAIN, LANGUAGES, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
-        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())?, devices: a.flag("device_pages").then(|| a.str("device_filter").unwrap_or_default().trim()), jump_chain: a.flag("jump_chain") };
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, WORKING_SECTION, PDFA, LAYERS, PAPER, MARGIN, OUTPUT, ZOOM, BOOKMARKS, BOOKMARK_TEXT, DEVICES, DEVICE_FILTER, JUMP_CHAIN, LANGUAGES, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
+        let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)?, paper: on_paper(a)?, zoom: crate::pdf::LinkZoom::parse(a.str("zoom").unwrap_or_default())?, bookmarks: crate::pdf::Bookmarks::parse(a.str("bookmarks").unwrap_or_default())?, bookmark_text: a.str("bookmark_text").unwrap_or_default().trim(), devices: a.flag("device_pages").then(|| a.str("device_filter").unwrap_or_default().trim()), jump_chain: a.flag("jump_chain") };
         let (pages, languages) = (selected_pages(prj, a)?, languages(prj, a)?);
+        if let Some(name) = page_files::unknown_placeholder(prj, options.bookmark_text) {
+            return Err(tr_fmt!("Unknown placeholder {} in the text of the bookmarks", name));
+        }
         if let Some(filter) = options.devices.filter(|f| !f.is_empty() && device_pages::devices(an, &pages, f).next().is_none()) {
             return Err(tr_fmt!("No device on the exported pages matches {}", filter));
         }

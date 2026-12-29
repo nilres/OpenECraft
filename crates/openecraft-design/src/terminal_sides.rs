@@ -17,11 +17,13 @@ pub struct ByLocation {
 /// what is connected directly counts, jumpers do not. `conns`: the connections of the project.
 pub fn by_location(prj: &Project, conns: &[Connection], strip: &str) -> ByLocation {
     let mut out = ByLocation::default();
+    let pieces = prj.pieces();
     for t in strips::all_terminals(prj, strip) {
         let away = |bottom: bool| {
-            let s = &prj.pages[t.page].symbols[t.sym];
-            let pins = prj.symbol(&s.sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
-            let at = |p: PinRef| (p.page, p.sym) == (t.page, t.sym) && pins.contains(&p.pin);
+            let side = |page: usize, sym: usize| prj.symbol(&prj.pages[page].symbols[sym].sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
+            // The terminal and its pieces.
+            let drawn: Vec<(usize, usize)> = std::iter::once((t.page, t.sym)).chain(pieces.get(&t.id).into_iter().flatten().copied()).collect();
+            let at = |p: PinRef| drawn.contains(&(p.page, p.sym)) && side(p.page, p.sym).contains(&p.pin);
             let home = rules::location(prj, PinRef { page: t.page, sym: t.sym, pin: 0 });
             let ends = conns.iter().filter(|c| c.joint.is_empty()).flat_map(|c| [(c.a, c.b), (c.b, c.a)]);
             let mut far = ends.filter(|(own, _)| at(*own)).map(|(_, other)| rules::location(prj, other));

@@ -10,6 +10,7 @@ pub mod bill;
 pub mod cable_ends;
 pub mod cable_numbering;
 pub mod cable_selection;
+pub mod cable_voltage;
 pub mod cabledef;
 pub mod cablegen;
 pub mod climate;

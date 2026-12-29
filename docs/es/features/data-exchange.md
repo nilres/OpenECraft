@@ -13,7 +13,7 @@ el turco, el griego o el cirílico, se escriben con un subconjunto incrustado de
 Ubuntu, de modo que se pueden buscar y copiar, si se desea escalado a un formato de papel con margen (opciones de exportación
 `paper` y `margin`, p. ej. un proyecto A3 en A4; los comentarios se leen de vuelta en su lugar), con enlaces que se
 abren con el zoom elegido (`zoom`: `page` o un porcentaje) y marcadores según el árbol de páginas o por tipo de página
-(`bookmarks`), en varios idiomas del proyecto en un archivo (`languages`, p. ej. `de, en`: todas las páginas una vez por
+(`bookmarks`) con un texto a su elección (`bookmark_text`, p. ej. `{sheet} {page.description}`), en varios idiomas del proyecto en un archivo (`languages`, p. ej. `de, en`: todas las páginas una vez por
 idioma, cada idioma con sus propios marcadores), si se desea con una página por dispositivo tras los dibujos
 (`device_pages`: sus propiedades, sus artículos y un enlace a cada lugar donde está dibujado; su función principal en el
 dibujo lleva allí; `device_filter` toma solo los dispositivos cuyo identificador coincide, p. ej. `*-K*, =A1*`),

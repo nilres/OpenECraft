@@ -97,6 +97,7 @@ Accuracy	Dokładność
 Accuracy class	Klasa dokładności
 Activate option {} first: it hides content of these pages	Najpierw aktywuj opcję {}: ukrywa ona zawartość tych stron
 Activate option {} in the target project first	Najpierw aktywuj opcję {} w projekcie docelowym
+Active channel of a safety pair	Aktywny kanał pary bezpieczeństwa
 Active representation types	Aktywne typy reprezentacji
 Actuated by	Uruchamiane przez
 Actuation	Uruchamianie
@@ -223,7 +224,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Budynek (kondygnacje i pomieszczenia jako miejsca montażu)
 Building 1	Budynek 1
 Buildings, levels and shafts	Budynki, kondygnacje i szyby
-Bundle	Wiązka
 Bundle list	Lista wiązek
 Bundle {}	Wiązka {}
 Bundle Ø {} mm	Ø wiązki {} mm
@@ -1992,6 +1992,8 @@ Safe torque off (STO)	Bezpieczne wyłączenie momentu (STO)
 Safety	Bezpieczeństwo
 Safety and security	Bezpieczeństwo i ochrona
 Safety category	Kategoria bezpieczeństwa
+Safety channel pair {} of card {} has no active point	Para kanałów bezpieczeństwa {} karty {} nie ma aktywnego punktu
+Safety channel pair {} of card {} has {} active points	Para kanałów bezpieczeństwa {} karty {} ma {} aktywne punkty
 Safety function {} has no subsystems	Funkcja bezpieczeństwa {} nie ma podsystemów
 Safety function {} reaches PL {}, PL {} is required	Funkcja bezpieczeństwa {} osiąga PL {}, wymagany jest PL {}
 Safety function {}: {}	Funkcja bezpieczeństwa {}: {}
@@ -2310,6 +2312,7 @@ Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)
 Tessellation quality of imported 3D models	Jakość teselacji importowanych modeli 3D
 Text file	Plik tekstowy
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Tekst zakładki każdej strony z symbolami zastępczymi tabliczek rysunkowych, np. {sheet} {page.description}; {prop:…} dla dowolnej właściwości strony lub projektu (domyślnie: pełna nazwa strony i opis)
 Text sizes are heights of the capitals (ISO 3098)	Rozmiary tekstów są wysokościami wielkich liter (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Teksty dodatkowych umieszczeń odrzucone, bo ich funkcje mają inne: {}
 Texts of symbols that show a parameter of the placed symbol	Teksty symboli pokazujące parametr umieszczonego symbolu
@@ -2534,7 +2537,6 @@ Through-beam sensor, 3-wire	Bariera jednodrożna, 3-przewodowa
 Through-beam sensor, 4-wire	Bariera jednodrożna, 4-przewodowa
 Through-beam transmitter	Nadajnik bariery jednodrożnej
 Thyristor	Tyrystor
-Tightening torque	Moment dokręcania
 Tilted on a flat roof	Pochylony na dachu płaskim
 Time a key point stays marked after the pointer left it	Czas, przez jaki punkt charakterystyczny pozostaje oznaczony po opuszczeniu go przez wskaźnik
 Time function	Funkcja czasowa
@@ -2642,6 +2644,7 @@ Unknown mounting point: {}	Nieznany punkt montażowy: {}
 Unknown object: {}	Nieznany obiekt: {}
 Unknown order of the bookmarks: {}	Nieznany układ zakładek: {}
 Unknown placeholder {} in the file name	Nieznany symbol zastępczy {} w nazwie pliku
+Unknown placeholder {} in the text of the bookmarks	Nieznany symbol zastępczy {} w tekście zakładek
 Unknown revision	Nieznana rewizja
 Unknown settings level: {}	Nieznany poziom ustawień: {}
 Unknown symbol '{}'	Nieznany symbol '{}'

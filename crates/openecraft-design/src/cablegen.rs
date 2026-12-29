@@ -119,7 +119,7 @@ fn qualifies(prj: &Project, c: &Connection, scope: &Scope) -> bool {
 /// The function the cable of `c` is for: the symbol at the end that is no terminal, where the
 /// other one is.
 fn function(prj: &Project, c: &Connection) -> u64 {
-    let [a, b] = [c.a, c.b].map(|at| (symbol(prj, at).id, crate::strips::is_terminal(prj, symbol(prj, at))));
+    let [a, b] = [c.a, c.b].map(|at| (symbol(prj, at).id, symbol(prj, at).is_piece() || crate::strips::is_terminal(prj, symbol(prj, at))));
     match (a, b) {
         ((_, true), (id, false)) | ((id, false), (_, true)) => id,
         _ => 0,

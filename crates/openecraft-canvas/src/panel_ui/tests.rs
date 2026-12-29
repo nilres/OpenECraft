@@ -4270,3 +4270,72 @@ fn the_shape_of_a_cutout_is_chosen_in_its_properties() {
     let it = prj.layout.enclosures[0].item(id).unwrap();
     assert!(it.round && it.cutout.is_upright() && it.w == 30.0 && it.center().dist(p(130.0, 215.0)) < 1e-3);
 }
+
+/// The equipment of the demo's cabinet in the 3D view of the assistants: solid items, items as glass.
+fn solid_and_glass(s: &scene3d::Scene3d) -> [std::collections::BTreeSet<u64>; 2] {
+    let items = |glass: bool| s.faces.iter().filter(|f| f.side().is_none_or(|k| s.sides[k].glass)).filter(|f| f.side().is_some() == glass).filter_map(|f| f.item()).map(|(_, id)| id).collect();
+    [items(false), items(true)]
+}
+
+#[test]
+fn the_assistants_show_the_rest_see_through_or_not_at_all() {
+    let prj = openecraft_core::sample::demo_project();
+    let an = Analysis::build(&prj);
+    let w = an.wiring.iter().find(|w| w.enclosure == 0 && w.items.0 != w.items.1).unwrap();
+    let mut ui = PanelUi { look_only: true, ..Default::default() };
+    ui.focus_wire(&prj, w);
+    let scene = |ui: &mut PanelUi| {
+        let shown = ui.shown_3d(&prj, 0);
+        ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown)
+    };
+    let all = solid_and_glass(&scene(&mut ui))[0].clone();
+    let ends = std::collections::BTreeSet::from([w.items.0, w.items.1]);
+    assert!(ends.is_subset(&all) && all.len() > ends.len());
+    ui.others = Others::SeeThrough;
+    let s = scene(&mut ui);
+    let [solid, glass] = solid_and_glass(&s);
+    assert_eq!((&solid, solid.union(&glass).cloned().collect()), (&ends, all.clone()));
+    assert!(!s.wires.is_empty(), "the wire");
+    // The current item of the mounting assistant.
+    let item = *all.iter().find(|id| !ends.contains(id)).unwrap();
+    ui.focus_item(&prj, 0, item);
+    assert_eq!(solid_and_glass(&scene(&mut ui))[0], [item].into());
+    ui.others = Others::Hidden;
+    assert_eq!(solid_and_glass(&scene(&mut ui)), [[item].into(), Default::default()]);
+    // The panel layout itself shows everything.
+    ui.look_only = false;
+    assert_eq!(solid_and_glass(&scene(&mut ui)), [all, Default::default()]);
+}
+
+#[test]
+fn a_held_view_stays_from_item_to_item() {
+    let mut prj = Project::default();
+    for (k, name) in ["+A", "+B"].into_iter().enumerate() {
+        let items = [100.0, 1800.0].into_iter().enumerate().map(|(i, y)| PanelItem { id: (10 * k + i + 1) as u64, x: 100.0, y, w: 40.0, h: 80.0, ..Default::default() }).collect::<Vec<_>>();
+        prj.layout.enclosures.push(Enclosure { id: 100 + k as u64, name: name.into(), width: 800.0 + 400.0 * k as f32, height: 2000.0, items, ..Default::default() });
+    }
+    let mut ui = PanelUi { hold_view: true, ..Default::default() };
+    ui.focus_item(&prj, 0, 1);
+    let cam = ui.cam.as_mut().expect("a new view frames the enclosure");
+    (cam.yaw, cam.dist) = (1.0, cam.dist / 3.0);
+    let seen = |ui: &PanelUi| ui.cam.as_ref().map(|c| (c.yaw, c.pitch, c.dist, c.target)).unwrap();
+    let held = seen(&ui);
+    ui.focus_item(&prj, 0, 2);
+    assert_eq!((seen(&ui), ui.selection.contains(&2)), (held, true));
+    // Another enclosure: seen from the same side, as a whole.
+    ui.focus_item(&prj, 1, 11);
+    let full = view3d::default_cam(&prj, &ui.shown_3d(&prj, 1));
+    assert_eq!(seen(&ui), (1.0, held.1, full.dist, full.target));
+    // Both are shown at once: nothing moves.
+    ui.show_site = true;
+    ui.reset_camera();
+    ui.focus_item(&prj, 1, 11);
+    let held = seen(&ui);
+    ui.focus_item(&prj, 0, 1);
+    assert_eq!(seen(&ui), held);
+    // Let go: the view turns to the item again.
+    ui.hold_view = false;
+    ui.cam.as_mut().unwrap().dist /= 3.0;
+    ui.focus_item(&prj, 0, 2);
+    assert_ne!(seen(&ui).3, held.3);
+}

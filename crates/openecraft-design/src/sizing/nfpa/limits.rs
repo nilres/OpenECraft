@@ -34,7 +34,7 @@ pub(super) enum Kind {
 }
 
 pub(super) fn kind(prj: &Project, symbol: &SymbolInst) -> Kind {
-    let parts = protective_parts(prj, &symbol.tag, Some(symbol));
+    let parts = named_parts(prj, &symbol.tag, Some(symbol), hand_set(prj, &symbol.tag));
     let class = |p: &Part| {
         let text = p.tech_value("Fuse class")?.to_ascii_uppercase().replace("CLASS", " ");
         let slow = !text.contains("NON") && (text.contains("DELAY") || text.contains("DUAL"));

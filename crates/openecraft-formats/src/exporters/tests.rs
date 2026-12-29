@@ -336,6 +336,8 @@ fn a_pdf_takes_the_zoom_of_links_and_the_order_of_bookmarks() {
     assert!(top(&run(json!({ "bookmarks": "page_type" })).unwrap()) < top(&run(json!({})).unwrap()));
     assert!(run(json!({ "zoom": "huge" })).is_err());
     assert!(run(json!({ "bookmarks": "colour" })).is_err());
+    assert!(run(json!({ "bookmark_text": "Sheet {sheet}" })).unwrap().contains("/Title (Sheet 2)"));
+    assert!(run(json!({ "bookmark_text": "{nothing}" })).unwrap_err().contains("{nothing}"));
     // The filter chooses among the pages of the devices; alone it makes none.
     let count = |a: Value| run(a).unwrap().matches("/Type /Page ").count();
     let (all, chosen) = (count(json!({ "device_pages": true })), count(json!({ "device_pages": true, "device_filter": "-K1, -M*" })));
@@ -404,6 +406,8 @@ fn a_pdf_holds_the_pages_once_per_language_with_bookmarks_for_each() {
         (e.run)(prj, &an, &Args(&args(json!({})))).unwrap().text().unwrap()
     });
     assert_eq!(run(json!({ "languages": "de" })).unwrap(), german);
+    let texts = run(json!({ "languages": "de, en", "bookmark_text": "No. {sheet} {page.description}" })).unwrap();
+    assert!(texts.contains("/Title (No. 1 Pumpwerk)") && texts.contains("/Title (No. 1 Pump station)"), "the text in both languages");
     assert_eq!(run(json!({ "languages": "" })).unwrap(), plain);
     assert_eq!(run(json!({ "languages": "de, es" })).unwrap_err(), "es is not a language of the project");
     // Together with other options.
