@@ -254,6 +254,8 @@ pub enum Step {
     /// Removes the part reference `id` with its accessories (roadmap 2.22).
     RemovePart { tag: String, id: u64 },
     AddAccessory { tag: String, number: String },
+    /// The terminals `ids` of the strip (none: all) take the part of the strip again, not one of their own.
+    StripPart { strip: String, ids: Option<Vec<u64>> },
     ApplyDesignations { tag: String },
     /// Runs the command `rename_symbol_device` of the devices plugin.
     RenameDevice { symbol: u64, tag: String },
@@ -514,6 +516,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
         })
         .map(|()| None),
         Step::AddAccessory { tag, number } => edit_copy(session, "add_device_accessory", |prj| parts::add_accessory(prj, parts_db, &tag, &number, 1).map(|_| ())).map(|()| None),
+        Step::StripPart { strip, ids } => super::super::windows::set_terminal_part(session, parts_db, &strip, ids.as_deref(), None),
         Step::ApplyDesignations { tag } => edit_copy(session, "apply_part_designations", |prj| {
             parts::apply_designations(prj, Some(parts_db), &tag);
             Ok(())

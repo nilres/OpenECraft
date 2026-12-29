@@ -461,9 +461,14 @@ pub fn fitting_pairs(prj: &Project, d: &FunctionDef) -> bool {
 }
 
 /// The other end of the primary of a current transformer (P1 ↔ P2): the conductor
-/// passes through it.
+/// passes through it. A symbol of the project may show the secondary alone or first (S1 S2, k l): no conductor.
 pub fn primary_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
-    (pin < 2 && s.pins.len() >= 2 && prj.symbol_kind(&s.sym) == Some(FnKind::CurrentTransformer)).then(|| 1 - pin)
+    if pin >= 2 || s.pins.len() < 2 || prj.symbol_kind(&s.sym) != Some(FnKind::CurrentTransformer) {
+        return None;
+    }
+    let def = prj.symbol(&s.sym)?;
+    let secondary = def.pins.iter().take(2).any(|p| p.label.starts_with(['S', 's', 'k', 'l']));
+    (!secondary).then(|| 1 - pin)
 }
 
 /// The other connection point of a pair the current passes through as the function
