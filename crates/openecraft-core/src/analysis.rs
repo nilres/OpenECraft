@@ -350,11 +350,12 @@ impl Analysis {
         }
     }
 
-    /// This analysis once more, with its `id`, on the same report queries: to make its tables on another thread while a
-    /// window shows it. Without the tables made so far.
+    /// This analysis once more on the same report queries: to make its tables on another thread while a window shows it.
+    /// Without the tables made so far. It has an `id` of its own: the queries compare what a report reads once for each
+    /// `id`, and the window may ask with a project that holds an edit still open.
     pub fn copy(&self) -> Analysis {
         Analysis {
-            id: self.id,
+            id: NEXT_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
             index: self.index.clone(),
             netlist: self.netlist.clone(),
             open: self.open.clone(),
@@ -385,7 +386,7 @@ impl Analysis {
     /// This analysis with the revision marks `changes` of a copy of its project that marks them otherwise (an export
     /// with a revision marking of its own): the rest as it is, the report tables made again from the copy.
     pub fn with_changes(&self, changes: Vec<crate::revision::PageChanges>) -> Analysis {
-        Analysis { id: NEXT_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed), changes, report_db: ReportDb::default(), harnesses: HarnessDb::default(), ..self.copy() }
+        Analysis { changes, report_db: ReportDb::default(), harnesses: HarnessDb::default(), ..self.copy() }
     }
 
     /// The cable and core of the wires of the page of index `page` ([`crate::netlist::wire_cores_on_page`]); the

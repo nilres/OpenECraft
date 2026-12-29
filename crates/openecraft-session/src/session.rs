@@ -3560,6 +3560,11 @@ impl Session {
         }
         if self.rebuilding.is_empty() {
             self.rebuilding_for = None;
+            // The build was not adopted and the analysis shown is current again (the language was switched there and back):
+            // it lacks the tables and the pages of the report blocks that were stopped for the build.
+            if self.making.is_owed() && self.analysis_current() {
+                self.invalidate();
+            }
         }
         self.take_tables();
         self.take_checked(plugins);

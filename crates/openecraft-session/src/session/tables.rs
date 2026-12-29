@@ -46,7 +46,8 @@ pub(super) struct Making {
     of: u64,
     /// Those not there yet.
     left: Vec<ReportId>,
-    /// The report blocks that follow the project are to get their pages once all are there.
+    /// The report blocks that follow the project are to get their pages once all are there. Kept when the job is stopped
+    /// for another build ([`Making::is_owed`]).
     follow: bool,
 }
 
@@ -59,7 +60,12 @@ impl Making {
         self.left.contains(&id)
     }
 
-    /// The analysis they are of is no longer that of the project: its successor makes them again.
+    /// The job was stopped for a build that was to bring them, and no analysis was adopted since.
+    pub(super) fn is_owed(&self) -> bool {
+        self.follow && self.is_over()
+    }
+
+    /// Nothing is made or owed any more: another analysis is shown, or all are there.
     pub(super) fn cancel(&mut self) {
         self.jobs.cancel(&());
         *self = Making::default();
@@ -182,9 +188,12 @@ impl Session {
         }
     }
 
-    /// The jobs making tables of the analysis shown stop.
+    /// The jobs making tables of the analysis shown stop. The pages of the report blocks stay owed until an analysis is
+    /// adopted: the build that is to bring it may end for a language or plugins that are no longer those of now.
     pub(super) fn stop_tables(&mut self) {
+        let follow = self.making.follow;
         self.making.cancel();
+        self.making.follow = follow;
         if let Ok(st) = self.reports.get_mut() {
             for (id, _) in std::mem::take(&mut st.running) {
                 st.jobs.cancel(&id);

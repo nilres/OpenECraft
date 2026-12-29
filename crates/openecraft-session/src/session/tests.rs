@@ -2267,6 +2267,7 @@ fn the_table_of_a_definition_on_the_page_shown_is_made_beside_the_window() {
     drain(&queue);
     assert_eq!(s.analysis.reports_computed(), before, "the build makes no table");
     s.refresh(&plugins, false);
+    assert_eq!(s.analysis.reports_computed(), before, "nor does the frame that shows it");
     drain(&queue);
     assert!(s.analysis.reports_computed() > before, "made by the job after it");
     settle(&mut s, &plugins, &queue);
@@ -3194,6 +3195,119 @@ fn a_report_block_gets_its_pages_after_the_tables_in_the_step_of_the_change() {
     rename(&mut s, "Edited meanwhile");
     settle(&mut s, &plugins, &queue);
     assert_eq!((of_block(&s), s.prj.info.name.as_str()), (pages, "Edited meanwhile"));
+}
+
+/// The language switched and switched back before the build for it was taken: that build is not adopted, and the block of the
+/// analysis shown still gets its pages.
+#[test]
+fn a_report_block_whose_tables_were_stopped_for_a_build_nobody_takes_gets_its_pages() {
+    use openecraft_core::model::ReportKind;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let at = s.prj.pages.len();
+    openecraft_core::ops::add_page(&mut s.prj.test_edit(), PageKind::Report(ReportKind::DeviceList.into()), at);
+    openecraft_core::report_blocks::continue_page(&mut s.prj.test_edit(), &s.analysis, at, true).unwrap();
+    s.commit(true);
+    s.refresh(&plugins, false);
+    s.commit(true);
+    let of_block = |s: &Session| s.prj.pages.iter().filter(|p| p.report.as_ref().is_some_and(|r| !r.block.is_empty())).count();
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    settle(&mut s, &plugins, &queue);
+    let pages = of_block(&s);
+    let last = s.prj.pages.iter().rposition(|p| p.report.as_ref().is_some_and(|r| !r.block.is_empty())).unwrap();
+    s.prj.test_edit().pages.remove(last);
+    s.commit(true);
+    let steps = s.history.undo_steps();
+    s.refresh(&plugins, false);
+    drain(&queue);
+    s.refresh(&plugins, false);
+    assert!(s.analysis_current() && !s.making.is_over(), "the analysis is shown, its tables are being made");
+    let (shown, now) = (s.analysis.id, openecraft_i18n::lang());
+    let other = if now == openecraft_i18n::Lang::De { openecraft_i18n::Lang::En } else { openecraft_i18n::Lang::De };
+    openecraft_i18n::with_lang(other, || s.refresh(&plugins, false));
+    assert!(s.making.is_over(), "stopped for the build in the other language");
+    drain(&queue);
+    s.refresh(&plugins, false);
+    assert!(s.analysis.id == shown && of_block(&s) == pages - 1, "that build was not adopted");
+    assert!(!s.reports_ready(&[]), "a print waits for the pages");
+    settle(&mut s, &plugins, &queue);
+    assert!(s.reports_ready(&[]));
+    assert_eq!((of_block(&s), s.history.undo_steps()), (pages, steps));
+}
+
+/// Three reports that declare that they read the pages and show the description of the first one.
+struct Descriptions;
+
+impl openecraft_api::Plugin for Descriptions {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "descriptions".into(), name: openecraft_api::Text::Borrowed("Descriptions"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        for name in ["in_a_pane", "on_a_page", "asked_later"] {
+            reg.report(name, "Descriptions", |_, _| Ok(Table::default()));
+            reg.reads(&[Area::Pages], None, |rd| {
+                let mut table = Table::new(["Description"]);
+                table.push(vec![rd.view(&[Area::Pages]).pages[0].description.clone()], None);
+                Ok(table)
+            });
+        }
+        Ok(())
+    }
+}
+
+/// The window draws a report page from a project with a description still being typed before the tables of the analysis are
+/// made, also after another job made one of the same pages: a table without the text is not kept for the pages with it.
+#[test]
+fn a_table_made_while_a_text_is_typed_is_not_taken_for_one_of_the_text() {
+    for another_job in [false, true] {
+        let mut plugins = Plugins::new(Vec::<String>::new());
+        plugins.add(&Descriptions, openecraft_api::Origin::BuiltIn).unwrap();
+        let [pane, page, later] = ["in_a_pane", "on_a_page", "asked_later"].map(ReportId::new);
+        let mut prj = demo_project();
+        let at = prj.pages.len();
+        openecraft_core::ops::add_page(&mut prj, PageKind::Report(page), at);
+        let mut s = Session::new(prj, None);
+        s.refresh(&plugins, false);
+        opened(&mut s, &plugins);
+        let (runner, queue) = queued();
+        s.set_runner(Some(runner));
+        s.threaded = false;
+        s.report(pane);
+        settle(&mut s, &plugins, &queue);
+        s.edit(openecraft_core::engine::Origin::default(), "describe_page", |p| p.pages[0].description = "Before".into());
+        s.refresh(&plugins, false);
+        // While it is built: to the report page, and a description typed, the field still focused.
+        s.page = at;
+        let mut next = Project::clone(&s.prj);
+        next.pages[0].description = "Typed".into();
+        let ops = openecraft_core::engine::diff(&s.prj, &next);
+        s.apply_typed(ops).unwrap();
+        drain(&queue);
+        s.refresh(&plugins, false);
+        assert!(s.analysis_current() && s.has_open_ops() && s.making.waits_for(pane) && !s.making.waits_for(page));
+        if another_job {
+            s.report(later);
+            let job = queue.lock().unwrap().pop().unwrap();
+            std::thread::spawn(job).join().unwrap();
+        }
+        // The page is drawn before the job starts, then the job makes the table of the pane.
+        assert!(drawn(&mut s, page).is_some());
+        drain(&queue);
+        s.refresh(&plugins, false);
+        assert!(s.report_current(pane));
+        assert_eq!(s.report(pane).unwrap().rows, [["Before"]], "of the project the analysis was built from");
+        assert!(s.commit(true));
+        s.refresh(&plugins, false);
+        settle(&mut s, &plugins, &queue);
+        assert!(s.report_current(pane) && s.reports_ready(&[pane]));
+        assert_eq!(s.report(pane).unwrap().rows, [["Typed"]], "another job: {another_job}");
+        assert_eq!(s.analysis.report(&s.prj, pane).unwrap().rows, [["Typed"]]);
+    }
 }
 
 /// The checks find the same whether the tables come before them or after, and what they found is kept for the results cache
