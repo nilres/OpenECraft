@@ -25,12 +25,13 @@ pub fn module_positions(prj: &Project, db: Option<&PartsDb>, tag: &str, number: 
     fn walk(prj: &Project, db: Option<&PartsDb>, tag: &str, number: &str, path: &mut Vec<String>, out: &mut Vec<ModulePosition>) {
         let Some(part) = find_part(prj, db, number) else { return };
         path.push(number.to_string());
-        for c in part.components.iter().filter(|c| !c.tag.is_empty() && !path.contains(&c.number)) {
+        for c in part.components.iter().filter(|c| !c.tag.is_empty()) {
+            if path.contains(&c.number) {
+                continue;
+            }
             let at = format!("{tag}{}", c.tag);
             out.push(ModulePosition { tag: at.clone(), number: c.number.clone(), count: pieces(c.quantity) });
-            if !path.contains(&c.number) {
-                walk(prj, db, &at, &c.number, path, out);
-            }
+            walk(prj, db, &at, &c.number, path, out);
         }
         path.pop();
     }

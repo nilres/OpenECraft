@@ -8,8 +8,7 @@ fn part(number: &str, of: &[(&str, &str, f32)]) -> Part {
 
 /// The starter `M` on `-A1`: a contactor, a breaker with two locks, the module `U` with a relay, and a loose screw.
 fn starter() -> Project {
-    let mut prj = Project::default();
-    prj.parts = vec![part("M", &[("-K1", "K", 1.0), ("-Q1", "Q", 1.0), ("-Q1", "LOCK", 1.5), ("-U1", "U", 1.0), ("", "SCREW", 4.0)]), part("U", &[("-K1", "R", 1.0)])];
+    let mut prj = Project { parts: vec![part("M", &[("-K1", "K", 1.0), ("-Q1", "Q", 1.0), ("-Q1", "LOCK", 1.5), ("-U1", "U", 1.0), ("", "SCREW", 4.0)]), part("U", &[("-K1", "R", 1.0)])], ..Default::default() };
     prj.parts.extend(["K", "Q", "LOCK", "R", "SCREW", "OTHER"].map(|n| part(n, &[])));
     give(&mut prj, "-A1", "M");
     prj
@@ -68,7 +67,6 @@ fn a_part_comes_with_the_module_only_at_its_device() {
 
 #[test]
 fn a_module_that_contains_itself_ends_there() {
-    let mut prj = Project::default();
-    prj.parts = vec![part("A", &[("-U1", "B", 1.0)]), part("B", &[("-U1", "A", 1.0)])];
+    let prj = Project { parts: vec![part("A", &[("-U1", "B", 1.0)]), part("B", &[("-U1", "A", 1.0)])], ..Default::default() };
     assert_eq!(module_positions(&prj, None, "-A1", "A").len(), 1);
 }
