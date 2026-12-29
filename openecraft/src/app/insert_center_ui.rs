@@ -86,16 +86,20 @@ impl App {
     }
 
     /// Puts a macro into the project or gets its window ready to be placed; `false` when it cannot be.
-    fn arm_macro(&mut self, ctx: &egui::Context, m: Macro, values: BTreeMap<String, String>) -> bool {
+    pub(super) fn arm_macro(&mut self, ctx: &egui::Context, m: Macro, values: BTreeMap<String, String>) -> bool {
+        self.ask_macro_tags(&m, &values, false) || self.arm_macro_as(ctx, m, values, self.session.prj.device_tags.paste_rule())
+    }
+
+    /// [`App::arm_macro`] with the tags as `tags` says.
+    pub(super) fn arm_macro_as(&mut self, ctx: &egui::Context, m: Macro, values: BTreeMap<String, String>, tags: openecraft_core::ops::PasteRule) -> bool {
         let page = self.session.page;
-        let tags = self.session.prj.device_tags.paste_rule();
         match insert_center_step(&mut self.session, Step::Macro(page, m.clone(), values.clone(), tags)) {
             Err(e) => {
                 self.notify_warning(ctx, e);
                 return false;
             }
             // The dialog asks, then inserts the macro like the macro list does.
-            Ok(Done::Missing(missing)) => self.ask_macro_properties(m, missing, values),
+            Ok(Done::Missing(missing)) => self.ask_macro_properties(m, missing, values, tags),
             Ok(Done::Page(at)) => self.goto_page(at, 0),
             Ok(_) if self.place_on_mounting(ctx, &m, &values) => {}
             Ok(_) => {

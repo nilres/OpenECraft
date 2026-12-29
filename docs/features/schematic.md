@@ -581,7 +581,8 @@ it. Commands: `device_tags` with `paste`; `copy_items` and `insert_macro` withou
 
 With *Ask at each paste, with this choice first* there, *Paste* and `Ctrl+V` ask which tags the devices get before
 anything is pasted. *Always paste this way in this project* takes the answer as the project's choice and ends the
-question. Macros and *Multiple copy…* do not ask. Command: `device_tags` with `paste_ask`; commands never ask.
+question. *Multiple copy…* and macros, those of the insert center too, ask in the same way, unless tags are chosen
+beside the macro. Command: `device_tags` with `paste_ask`; commands never ask.
 
 Terminals numbered with digits follow the same choice: with new tags they take the next free numbers of their strip, or
 those of the numbering scheme chosen under *Pasted terminals and pins*, which numbers the pins of a new plug too; with

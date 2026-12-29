@@ -6,13 +6,14 @@ use openecraft_api::Plugins;
 use openecraft_core::allocation::{DeviceTags, PasteTags, TagFormat};
 use openecraft_core::engine::{FieldValue, Op, Origin, TypedOp};
 use openecraft_core::geom::P;
+use openecraft_core::macros::Macro;
 use openecraft_core::model::Project;
 use openecraft_core::ops::Clip;
 use openecraft_core::numbering::{self, DeviceNumbering, PageNumbering};
 use openecraft_core::structure::{self, page_name::PageNameError};
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::json;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Default)]
 pub struct NumberingUi {
@@ -32,19 +33,33 @@ pub struct NumberingUi {
     pub paste: Option<PasteQuestion>,
 }
 
+/// What waits for the answer to the question.
+#[derive(Clone, Debug)]
+pub enum Asked {
+    Clip { clip: Box<Clip>, at: P },
+    /// A macro with its values; `listed`: from the Macros pane, else from the insert center.
+    Macro { m: Box<Macro>, values: BTreeMap<String, String>, listed: bool },
+    /// Multiple copy of items, each copy a distance (mm) further.
+    Copies { items: BTreeSet<u64>, count: usize, by: (f32, f32) },
+}
+
 /// The question at a paste (roadmap F25.8): what is pasted where, and the answer as chosen so far.
 #[derive(Clone, Debug)]
 pub struct PasteQuestion {
-    pub clip: Clip,
-    /// The id of the page and the point on it, both as they were when the paste was asked for.
+    pub what: Asked,
+    /// The id of the page as it was when the paste was asked for.
     pub page: u64,
-    pub at: P,
     pub tags: PasteTags,
     /// The project takes the answer for every paste and does not ask again.
     pub always: bool,
 }
 
 impl PasteQuestion {
+    /// The question on the page at row `page`, with the choice of the project first.
+    pub fn new(prj: &Project, page: usize, what: Asked) -> PasteQuestion {
+        PasteQuestion { what, page: prj.pages[page].id, tags: prj.device_tags.paste, always: false }
+    }
+
     /// The choices and buttons: true pastes, false cancels.
     pub fn ui(&mut self, ui: &mut egui::Ui) -> Option<bool> {
         for tags in PasteTags::ALL {
@@ -52,7 +67,11 @@ impl PasteQuestion {
         }
         ui.checkbox(&mut self.always, tr("Always paste this way in this project")).on_hover_text(tr("Device tags… switches the question on again."));
         ui.horizontal(|ui| {
-            let paste = ui.button(tr("Paste"));
+            let paste = ui.button(match self.what {
+                Asked::Clip { .. } => tr("Paste"),
+                Asked::Macro { .. } => tr("Insert"),
+                Asked::Copies { .. } => tr("Copy"),
+            });
             // Enter pastes.
             if ui.memory(|m| m.focused().is_none()) {
                 paste.request_focus();

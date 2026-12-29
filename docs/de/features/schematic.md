@@ -651,7 +651,8 @@ Kennzeichen. *Einfügen mit neuen Kennzeichen* und die beiden Befehle oben gehen
 
 Mit *Bei jedem Einfügen fragen, mit dieser Auswahl zuerst* fragen *Einfügen* und `Strg+V`, welche Kennzeichen die
 Betriebsmittel bekommen, bevor etwas eingefügt wird. *In diesem Projekt immer so einfügen* übernimmt die Antwort als
-Auswahl des Projekts und beendet die Frage. Makros und *Mehrfach kopieren…* fragen nicht. Befehl: `device_tags` mit
+Auswahl des Projekts und beendet die Frage. *Mehrfach kopieren…* und Makros, auch die
+des Einfügezentrums, fragen ebenso, wenn neben dem Makro keine Kennzeichen gewählt sind. Befehl: `device_tags` mit
 `paste_ask`; Befehle fragen nie.
 
 Klemmen mit Nummern folgen derselben Wahl: Bei neuen Kennzeichen bekommen sie die nächsten freien Nummern ihrer Leiste

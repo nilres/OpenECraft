@@ -738,6 +738,29 @@ fn a_paste_asks_for_the_tags_when_the_project_says_so() {
     assert_eq!(app.session.history.rev, rev);
 }
 
+#[test]
+fn a_multiple_copy_asks_for_the_tags_when_the_project_says_so() {
+    use super::super::numbering_ui::{Asked, PasteQuestion};
+    use openecraft_core::ops::PasteTags;
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    let (page, id) = app.session.prj.pages.iter().enumerate().find_map(|(i, p)| Some((i, p.symbols.iter().find(|s| s.tag == "-Q1")?.id))).unwrap();
+    app.session.page = page;
+    app.active_doc = Pane::Page;
+    app.session.prj.test_edit().device_tags.paste_ask = true;
+    app.session.commit(true);
+    app.editor.selection = [id].into();
+    (app.arrange_ui.count, app.arrange_ui.copy_by) = (2, (0., 300.));
+    let (before, rev) = (app.session.prj.clone(), app.session.history.rev);
+    app.copy_selection(&ctx);
+    assert!(app.session.prj == before, "nothing copied before the answer");
+    let question = app.numbering_ui.paste.take().expect("asked");
+    assert!(matches!(question.what, Asked::Copies { count: 2, .. }));
+    app.answer_paste(&ctx, &PasteQuestion { tags: PasteTags::Keep, ..question });
+    assert_eq!((app.editor.selection.len(), app.session.history.rev), (2, rev + 1), "one undo step");
+    let copies = app.session.prj.pages[page].symbols.iter().filter(|s| app.editor.selection.contains(&s.id));
+    assert!(copies.map(|s| s.tag.as_str()).eq(["-Q1", "-Q1"]));
+}
+
 /// A frame of 0.4 s of `pane` alone in the window with `events`.
 fn pane_frame(app: &mut App, ctx: &egui::Context, pane: Pane, events: Vec<egui::Event>) -> Vec<String> {
     app.session.commit(true);

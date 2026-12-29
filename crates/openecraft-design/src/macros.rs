@@ -573,6 +573,11 @@ impl MacroExt for Macro {
     }
 }
 
+/// Whether the user is asked for the tags before `m` is inserted ([`ops::asks_for_tags`]), in any of its variants.
+pub fn asks_for_tags(prj: &Project, m: &Macro) -> bool {
+    std::iter::once(&m.clip).chain(m.variants.iter().map(|v| &v.clip)).any(|c| ops::asks_for_tags(prj, c))
+}
+
 /// The definitions of a macro that `prj` does not have yet.
 pub fn missing_properties(prj: &Project, m: &Macro) -> Vec<crate::properties::PropDef> {
     m.properties.iter().filter(|d| !prj.property_db.properties.iter().any(|x| x.key == d.key)).cloned().collect()

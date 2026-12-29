@@ -649,7 +649,8 @@ nouveaux repères* et les deux commandes ci-dessus passent avant ce réglage. Co
 
 Avec *Demander à chaque collage, avec ce choix en premier*, *Coller* et `Ctrl+V` demandent quels repères les appareils
 reçoivent avant de coller quoi que ce soit. *Toujours coller ainsi dans ce projet* reprend la réponse comme choix du
-projet et met fin à la question. Les macros et *Copie multiple…* ne demandent rien. Commande : `device_tags` avec
+projet et met fin à la question. *Copie multiple…* et les macros, aussi celles du centre
+d'insertion, demandent de même, sauf si des repères sont choisis à côté de la macro. Commande : `device_tags` avec
 `paste_ask` ; les commandes ne demandent jamais.
 
 Les bornes numérotées suivent le même choix : avec de nouveaux repères, elles prennent les prochains numéros libres de

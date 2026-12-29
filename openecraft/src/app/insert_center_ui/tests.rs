@@ -286,7 +286,7 @@ fn the_accessories_of_a_part_come_with_its_macro_after_the_question_about_its_pr
     part_macros::set(part, Some(m)).unwrap();
     app.replace_project(prj, None);
     app.arm_part(&ctx, "Card", None);
-    let (m, _) = app.eng.accepting.take().expect("the question is open");
+    let (m, ..) = app.eng.accepting.take().expect("the question is open");
     assert!(m.clip.devices.values().any(|d| d.parts.iter().any(|r| r.number == "Cap")));
 }
 
@@ -342,8 +342,8 @@ fn a_preset_inserts_its_macro_with_its_values_also_after_the_question() {
     app.insert_entry(&ctx, preset);
     assert!(app.editor.insert.is_none());
     assert_eq!(app.eng.macro_sel.as_deref(), Some("Socket"), "the values are not those of the macro shown before");
-    let (m, _) = app.eng.accepting.take().expect("the question");
-    app.insert_macro_now(&ctx, m, true);
+    let (m, _, tags) = app.eng.accepting.take().expect("the question");
+    app.insert_macro_now(&ctx, m, true, tags);
     assert_eq!(app.editor.insert.as_ref().unwrap().symbols[0].sym, "inst_socket_outlet?outlets=3");
 }
 

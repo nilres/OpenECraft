@@ -644,7 +644,8 @@ numerar después. *Pegar con identificadores nuevos* y los dos comandos anterior
 
 Con *Preguntar en cada pegado, con esta opción primero*, *Pegar* y `Ctrl+V` preguntan qué identificadores reciben los
 dispositivos antes de pegar nada. *Pegar siempre así en este proyecto* toma la respuesta como opción del proyecto y pone
-fin a la pregunta. Las macros y *Copia múltiple…* no preguntan. Comando: `device_tags` con `paste_ask`; los comandos
+fin a la pregunta. *Copia múltiple…* y las macros, también las del centro de inserción, preguntan
+igual, salvo que se elijan identificadores junto a la macro. Comando: `device_tags` con `paste_ask`; los comandos
 nunca preguntan.
 
 Las bornas numeradas siguen la misma elección: con identificadores nuevos toman los siguientes números libres de su

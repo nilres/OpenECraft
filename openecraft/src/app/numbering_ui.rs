@@ -2,7 +2,10 @@ use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use openecraft_core::allocation::{DeviceGroup, Insertion, PasteRule, PasteTags, Reuse};
 use openecraft_core::numbering::{self, DEVICE_FORMATS};
+use openecraft_core::macros::{Macro, MacroKind};
+use openecraft_core::model::PageKind;
 use egui::RichText;
+use std::collections::BTreeMap;
 pub(crate) use openecraft_panes::app::numbering_ui::*;
 
 impl App {
@@ -39,7 +42,29 @@ impl App {
             self.goto_page(page, 0);
         }
         let rule = PasteRule { tags: question.tags, ..self.session.prj.device_tags.paste_rule() };
-        self.paste_clip(ctx, page, &question.clip, question.at, rule);
+        match question.what.clone() {
+            Asked::Clip { clip, at } => self.paste_clip(ctx, page, &clip, at, rule),
+            Asked::Macro { m, values, listed: true } => self.insert_macro_as(ctx, *m, values, rule),
+            Asked::Macro { m, values, listed: false } => {
+                self.arm_macro_as(ctx, *m, values, rule);
+            }
+            Asked::Copies { items, count, by } if self.page_editable() => self.multiple_copy(ctx, page, items, count, by, rule),
+            Asked::Copies { .. } => {}
+        }
+    }
+
+    /// Asks for the tags before the macro is inserted when the project says so; false when there is nothing to ask.
+    /// A mounting layout takes the panel layout of a window macro, which brings no tags.
+    pub(super) fn ask_macro_tags(&mut self, m: &Macro, values: &BTreeMap<String, String>, listed: bool) -> bool {
+        let page = self.session.page;
+        let Some(pg) = self.session.prj.pages.get(page) else { return false };
+        let panel = matches!(pg.kind, PageKind::Mounting(_)) && m.kind != MacroKind::Page;
+        if panel || !openecraft_core::macros::asks_for_tags(&self.session.prj, m) {
+            return false;
+        }
+        let what = Asked::Macro { m: Box::new(m.clone()), values: values.clone(), listed };
+        self.numbering_ui.paste = Some(PasteQuestion::new(&self.session.prj, page, what));
+        true
     }
 
     /// Opens the device numbering: the run starts from the format new devices get their tags by.
