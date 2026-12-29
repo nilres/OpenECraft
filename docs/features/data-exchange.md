@@ -16,7 +16,8 @@ project on A4; comments made on it are read back at their place), links that ope
 for every device after the drawings (`device_pages`: its properties, its parts and a link to every place it is drawn at; its
 main function in the drawing leads there; `device_filter` takes only the devices whose tag matches, e.g. `*-K*, =A1*`),
 on request with links through all places of a device (`jump_chain`: a click on the left third of a symbol leads to the next place,
-on the right third to the one before, in the middle to the main function), **DXF** and **DWG** (AutoCAD 2004 in
+on the right third to the one before, in the middle to the main function), on request read-only (`read_only`: readers refuse changes and comments, a rule and no lock) or with a password
+to open it (`password`: encrypted with AES-256; a saved export profile never keeps it), **DXF** and **DWG** (AutoCAD 2004 in
 millimetres, the same drawing: layers by kind, solid and dashed line types, the text
 style `OEC` in Arial) per page or all pages side by side, or as sheets (export option
 *Sheets*, `sheets`): a paper space layout per page, named after the page, with its

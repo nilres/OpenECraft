@@ -341,3 +341,14 @@ fn an_imported_part_of_a_plug_is_its_housing_and_not_its_contact() {
     apply(&mut prj, &p);
     assert_eq!(prj.devices["-X10"].parts.iter().map(|r| (r.number.as_str(), r.pins.len())).collect::<Vec<_>>(), [("T.HOUSING", 0), ("T.PIN", 1)]);
 }
+
+#[test]
+fn an_export_profile_keeps_no_password() {
+    let mut prj = Project::default();
+    let mut profile = ExportProfile { name: "Customer".into(), exporter: "pdf".into(), ..Default::default() };
+    profile.options.insert("password".into(), " ".into());
+    assert!(put_profile(&mut prj, profile.clone()).is_ok(), "an empty one is dropped");
+    profile.options.insert("password".into(), "secret".into());
+    assert!(put_profile(&mut prj, profile).is_err());
+    assert!(prj.integration.export_profiles[0].options.is_empty());
+}

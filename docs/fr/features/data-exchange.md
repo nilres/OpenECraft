@@ -20,6 +20,8 @@ après les dessins (`device_pages` : ses propriétés, ses articles et un lien v
 fonction principale dans le dessin y mène ; `device_filter` ne prend que les appareils dont le repère correspond, p. ex.
 `*-K*, =A1*`), sur demande avec des liens à travers tous les endroits d'un appareil (`jump_chain` : un clic sur le tiers
 gauche d'un symbole mène à l'endroit suivant, sur le tiers droit au précédent, au milieu à la fonction principale),
+sur demande en lecture seule (`read_only` : les lecteurs refusent les modifications et les commentaires, une règle et non un
+verrou) ou avec un mot de passe pour l'ouvrir (`password` : chiffré en AES-256 ; un profil d'export enregistré ne le garde jamais),
 **DXF** et **DWG** (AutoCAD 2004 en millimètres, le même dessin : calques par type,
 types de ligne continu et tireté, le style de texte `OEC` en Arial) par page ou
 toutes les pages côte à côte, ou en feuilles (option d'export *Sheets*, `sheets`) : une
