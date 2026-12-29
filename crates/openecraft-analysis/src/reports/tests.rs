@@ -1111,7 +1111,8 @@ fn the_device_list_after_an_edit_makes_the_rows_of_the_changed_devices_only() {
     let mut kept: Option<Kept> = None;
     let mut list = |prj: &Project, name: &str| {
         let idx = Index::build(prj);
-        let rest = Project { pages: Default::default(), ..prj.clone() };
+        // As the reports get it (`Area::Rest`): without the counter of new ids, which a new tag raises.
+        let rest = Project { pages: Default::default(), next_id: 0, ..prj.clone() };
         let before = MADE.get();
         let (table, now) = following(prj, &idx, Arc::new(rest), kept.take());
         let made = MADE.get() - before;
