@@ -17,6 +17,7 @@ pub mod machine_file;
 pub mod machines;
 pub mod nc_files;
 pub mod post;
+pub mod program_names;
 pub mod strategy;
 pub mod template;
 

@@ -119,7 +119,7 @@ fn qualifies(prj: &Project, c: &Connection, scope: &Scope) -> bool {
 /// The function the cable of `c` is for: the symbol at the end that is no terminal, where the
 /// other one is.
 fn function(prj: &Project, c: &Connection) -> u64 {
-    let [a, b] = [c.a, c.b].map(|at| (symbol(prj, at).id, crate::strips::is_terminal(prj, symbol(prj, at))));
+    let [a, b] = [c.a, c.b].map(|at| (symbol(prj, at).id, symbol(prj, at).is_piece() || crate::strips::is_terminal(prj, symbol(prj, at))));
     match (a, b) {
         ((_, true), (id, false)) | ((id, false), (_, true)) => id,
         _ => 0,
@@ -289,7 +289,7 @@ fn assign(prj: &mut Project, index: usize, keys: &[(ConnectionKey, bool)]) {
             names.insert(at, name.clone());
             name
         });
-        prj.cables[index].cores = names.join(" ");
+        prj.cables[index].order_cores(&names);
         for r in prj.cables[index].core_rows.iter_mut().filter(|r| r.connection == Some(*key)) {
             r.connection = None;
         }
@@ -303,7 +303,7 @@ fn assign(prj: &mut Project, index: usize, keys: &[(ConnectionKey, bool)]) {
         let cable = &mut prj.cables[index];
         cable.core_rows.retain(|r| r.connection.is_some() || r.spare || !r.color.is_empty() || !r.cross_section.is_empty());
         names.retain(|n| cable.core_row(n).is_some());
-        cable.cores = names.join(" ");
+        cable.order_cores(&names);
     }
 }
 

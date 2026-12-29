@@ -650,11 +650,13 @@ pub fn builtin_def(key: &str) -> Option<&'static PropDef> {
     crate::schema::builtin_by_name(key)
 }
 
-/// The scheme a new symbol of the variant `symbol` (library key) gets, by ID or name: the default
-/// of the variant, else the one of the first project function definition of that
+/// The scheme a new symbol placed as `symbol` gets, by ID or name: the default
+/// of its drawn variant, else that of the symbol, else the one of the first project function definition of that
 /// symbol that names a scheme (built-in definitions have none).
 pub fn default_scheme<'a>(prj: &'a Project, symbol: &str) -> Option<&'a crate::props::Scheme> {
-    let named = prj.property_db.symbol_schemes.get(symbol).and_then(|n| crate::props::scheme(prj, n));
+    let of = |key: &str| prj.property_db.symbol_schemes.get(key).and_then(|n| crate::props::scheme(prj, n));
+    let (variant, symbol) = prj.variant_and_library_key(symbol);
+    let named = variant.and_then(|key| of(&key)).or_else(|| of(symbol));
     let own = || prj.property_db.functions.iter().filter(|d| d.symbol == symbol && !d.scheme.is_empty()).find_map(|d| crate::props::scheme(prj, &d.scheme));
     named.or_else(own)
 }
@@ -665,7 +667,7 @@ pub fn apply_default_scheme(prj: &Project, s: &mut SymbolInst) -> bool {
     if !s.scheme.is_empty() || !s.props.is_empty() {
         return false;
     }
-    let Some(scheme) = default_scheme(prj, s.library_key()) else { return false };
+    let Some(scheme) = default_scheme(prj, &s.sym) else { return false };
     crate::props::apply_scheme(&prj.symbol_table(), s, scheme, &crate::props::scheme_id(prj, scheme));
     true
 }
@@ -1358,13 +1360,14 @@ impl DerivedKind {
             DerivedKind::Connection => &[
                 "number", "potential", "from", "to", "page", "color", "cross_section", "cable", "core", "wire_type", "key", "from_device", "to_device", "to_page",
                 "harness", "route_traced", "kind", "administration", "part", "length", "signal", "signal_potential", "color_name",
-                "net", "net_index", "from_termination", "to_termination", "from_termination_code", "to_termination_code", "from_strip", "to_strip", "from_end_part", "to_end_part", "description", "feedthroughs",
+                "net", "net_index", "from_termination", "to_termination", "from_termination_code", "to_termination_code", "from_strip", "to_strip", "from_end_part", "to_end_part", "description", "feedthroughs", "pair",
+                "from_torque", "to_torque",
             ],
             DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address", "listed", "type"],
             DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page", "plc_address"],
             DerivedKind::ConnectionPoint => &["device", "point", "function", "symbol", "target", "number", "cable", "core", "color", "cross_section", "page"],
             DerivedKind::CableCore => &[
-                "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
+                "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve", "pair",
             ],
             DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages", "listed"],
             DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place", "listed"],
@@ -1563,7 +1566,6 @@ fn data_object<'a>(prj: &Project, obj: &'a Object, key: &str) -> std::borrow::Co
     }
 }
 
-#[cfg(test)]
 thread_local! {
     /// How often a read went through all symbols of a project on this thread.
     static WALKS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
@@ -1571,8 +1573,13 @@ thread_local! {
 
 /// Counts a read that goes through all symbols of a project, for the tests.
 fn walked() {
-    #[cfg(test)]
     WALKS.with(|n| n.set(n.get() + 1));
+}
+
+/// How often reads of properties and objects went through all symbols of a project on this thread, for tests that count
+/// the work of a report.
+pub fn walks() -> usize {
+    WALKS.with(std::cell::Cell::get)
 }
 
 /// The symbols of one project (page, position on it): of every device by tag (an empty list for a
@@ -1623,12 +1630,17 @@ fn kept_symbols<T>(prj: &Project, read: impl FnOnce(&DeviceSymbols) -> T) -> Opt
     })
 }
 
+/// The symbols of the devices of `prj` are kept ([`keep_device_symbols`]).
+pub fn device_symbols_kept(prj: &Project) -> bool {
+    kept_symbols(prj, |_| ()).is_some()
+}
+
 /// For a list that reads properties of every device or function of `prj`: until the result is dropped, they find
 /// the symbols of a device, a symbol by its id and a part by its number (on this thread) without going through all
 /// pages or parts for each.
 /// Already kept for `prj`, it keeps them as they are.
 pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
-    if kept_symbols(prj, |_| ()).is_some() {
+    if device_symbols_kept(prj) {
         return KeptDeviceSymbols { before: None, again: true, _lists: crate::block_format::lists::keep(prj) };
     }
     let table = prj.symbol_table();
@@ -2873,6 +2885,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "cable.type" => c.cable_type.clone(),
                 "cable.description" => c.description.clone(),
                 "cable.cores" => c.cores.clone(),
+                "cable.core_pairs" => c.core_pairs.clone(),
                 "cable.core_count" => c.core_list().len().to_string(),
                 "cable.cross_section" => c.cross_section.clone(),
                 "cable.length" => if c.length == 0.0 { String::new() } else { num(c.length as f64) },
@@ -3156,8 +3169,13 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
                 "cable.cores" => {
                     let old = c.core_list();
                     c.cores = v.clone();
+                    // As typed in the editor (`enter_cores`): renamed cores keep their pairs, by their places.
+                    if c.core_list().len() != old.len() {
+                        c.core_pairs.clear();
+                    }
                     c.rename_core_rows(&old);
                 }
+                "cable.core_pairs" => c.set_pairs(v.split_whitespace()),
                 "cable.cross_section" => c.cross_section = v.clone(),
                 "cable.length" => c.length = f(),
                 "cable.part" => c.part = v.clone(),

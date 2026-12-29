@@ -873,7 +873,6 @@ Digits	Číslice
 Dimension	Kóta
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Směrovaný T-kus: kde se stýkají tři vodiče, určuje přístroj, od něhož vycházejí dva vodiče spojení, a pořadí jejich cílů
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Směrované křížení: spojuje dva vodiče, které se tam kříží; každý konec jeho čáry je zapojen nejprve rovně a pak napříč
-Direction in a chain	Směr v řetězu
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Směr severu sítě, proti směru hodinových ručiček při pohledu shora od zadní strany zařízení (-z)
 Direction of view	Směr pohledu
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Směr, kterým moduly míří, proti směru hodinových ručiček při pohledu shora (0: dopředu)
@@ -966,6 +965,7 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	Kreslit
 Drawing (DXF, DWG)	Výkres (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Kreslicí plocha {} x {} mm, šířka sloupce {} mm
 Drawing as new page	Výkres jako nová stránka
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Výkres nebo obrázek (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Výkresy a obrázky (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Kreslen jako spojovací bod; vedení zůstává
 Drawn form	Kreslený formulář
@@ -1098,6 +1098,10 @@ Export library…	Exportovat knihovnu…
 Export macros (JSON)…	Exportovat makra (JSON)…
 Export marking (CSV)…	Exportovat značení (CSV)…
 Export marking (Excel)…	Exportovat popisování (Excel)…
+Export profile	Profil exportu
+Export profile {} deleted	Profil exportu {} smazán
+Export profile {} saved	Profil exportu {} uložen
+Export profile {} saved, without the password	Profil exportu {} uložen, bez hesla
 Export settings…	Exportovat nastavení…
 Export symbol table (CSV)…	Exportovat tabulku symbolů (CSV)…
 Export the messages as CSV	Exportovat hlášení jako CSV
@@ -1209,7 +1213,6 @@ Freeze route	Zmrazit trasu
 From / to	Od / do
 From a region that contains it	Z oblasti, která jej obsahuje
 From a template file…	Ze souboru šablony…
-From drawing or image…	Z výkresu nebo obrázku…
 From row to row; 0: free of shade in winter	Od řady k řadě; 0: bez zastínění v zimě
 From the 3D routing	Z 3D trasování
 From the arrow	Podle šipky
@@ -1429,6 +1432,7 @@ In the middle of the first wire	Uprostřed prvního vodiče
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Uprostřed přední nebo pravé střešní plochy, na ploché střeše skloněné dopředu; přesuňte jej na místo
 In the project	V projektu
 In the structure of the current page	Ve struktuře aktuální stránky
+Include manually set numbers	Zahrnout ručně zadaná čísla
 Incoming point	Příchozí bod
 Increment	Krok
 Index	Index
@@ -1474,6 +1478,7 @@ Inverter or charge controller (devices with PV input data)	Střídač nebo regul
 Isolines	Izolinie
 It stands through the working plane: the points in it are no part of the plane	Prochází pracovní rovinou: body v něm nejsou součástí roviny
 It takes the place of the bundled template of this name.	Nahradí dodávanou šablonu tohoto názvu.
+Item number	Číslo položky
 Items copied: {}	Zkopírované prvky: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Zkopírované prvky: {} (vynechané přístroje: {}, přístroj se umisťuje jen jednou)
 Items cut: {}	Vyjmuté prvky: {}
@@ -1505,6 +1510,7 @@ Keep the luminaires on the ceiling	Ponechat svítidla na stropě
 Keep the values	Ponechat hodnoty
 Keep this route when recalculating, as long as it is still possible	Při přepočtu zachovat tuto trasu, dokud je to možné
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Ponechá stránku na místě: křížové odkazy a skoky z navigátorů otevírají cíl na druhé stránce
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Uloží nastavení pod tímto názvem místo těch, která má profil tohoto názvu; heslo se nikdy neukládá
 Kept changes	Uchované změny
 Kept in the settings file of the user and used by every project.	Uloženo v souboru nastavení uživatele a použito každým projektem.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Uloženo v souboru nastavení uživatele. Projekt může nastavit vlastní počet kroků zpět; jméno a poslední projekty jsou nastavení tohoto počítače.
@@ -2133,7 +2139,6 @@ Otherwise from the plant layout, or next to the other line-ups	Jinak z dispozice
 Out since {} (pages locked)	Vyčleněno od {} (stránky zamčeny)
 Outer diameter (e.g. 8 mm) or DN	Vnější průměr (např. 8 mm) nebo DN
 Outer walls	Vnější stěny
-Outgoing point	Odchozí bod
 Outlets	Zásuvky
 Outlets, switches, heating	Zásuvky, spínače, topení
 Outlines	Obrysy
@@ -3200,6 +3205,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Skříň stojí levou stranou u pravé strany zvolené skříně; vodiče mezi nimi vedou kabelovými průchodkami
 The enclosures bayed with this one beside it, as they stand in the line-up	Skříně přiřazené k této vedle ní, jak stojí v řadě
 The endpoint cannot start: {}	Koncový bod nelze spustit: {}
+The export profile {} belongs to another export: choose another name	Profil exportu {} patří k jinému exportu: zvolte jiný název
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Plocha rozváděče, se kterou je plech rovnoběžný: jeho poloha a vzdálenost se měří na této ploše a od ní
 The file could not be imported as parts.	Soubor se nepodařilo importovat jako artikly.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Soubor nemá žádný z formátů, ze kterých se artikly načítají: CSV, JSON, BMEcat, EPLAN XML, EDZ nebo balíček ZIP konfigurátoru skříní.
@@ -3249,6 +3255,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makro přepsalo ručně změněné hodnoty: {}
 The macro {} does not hold a whole page	Makro {} neobsahuje celou stránku
 The main project is closed: nothing can be copied into it.	Hlavní projekt je zavřený: nelze do něj nic kopírovat.
+The merge or update of a branch of {} needs your answer in the Project branches pane	Sloučení nebo aktualizace větve projektu {} čeká na vaši odpověď v panelu Project branches
 The messages are those of an earlier state: check the project again before exporting them	Zprávy odpovídají dřívějšímu stavu: před exportem projekt znovu zkontrolujte
 The messages of the project check go along with the request	Zprávy kontroly projektu se odešlou s požadavkem
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Střed pohledu na stránce v mm od levého horního rohu kreslicí plochy; jinak vedle ostatních pohledů
@@ -3368,6 +3375,7 @@ The service answered with an error: {}	Služba odpověděla chybou: {}
 The service cannot be reached: {}	Služba není dostupná: {}
 The service is busy or the limit of the account is reached ({}): {}	Služba je vytížená nebo byl dosažen limit účtu ({}): {}
 The service refused the key ({}): {}	Služba odmítla klíč ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Nastavení tohoto okna uložená v projektu pod názvem; Soubor › Export a příkazový řádek s nimi export provedou
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Podíl denního světla, který znečištění ponechá na skle oken: 0,9 pro okna, která se čistí, 1 pro čisté sklo
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Podíl tkaniny tvořený otvory: tam světlo prochází přímo, a slunce s ním
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Podíl hodin využití, v nichž samotné denní světlo dosáhne požadované osvětlenosti, v průměru přes pracovní rovinu
@@ -3455,7 +3463,7 @@ Timing diagram	Časový diagram
 Timing diagram (SVG)	Časový diagram (SVG)
 Title block by page type	Razítko podle typu stránky
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Razítko stránek s tímto rámečkem, které žádné nevybírají, např. užší pro A4 na výšku
-Title blocks and report schemes (JSON, DXF, DWG)	Razítka a schémata sestav (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Razítka a schémata sestav (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Rohová razítka, rámečky výkresů a šablony stránek
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Razítka, schémata sestav a rámečky sdílené všemi projekty na serveru dílů (Díly › Server dílů)
 Title or standard, e.g. VDE 0100-600	Název nebo norma, např. VDE 0100-600
@@ -3605,6 +3613,8 @@ What it may do	Co smí dělat
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	K čemu slouží jeho přístroje (IEC 81346-2): dává jim písmena schématu projektu a umožňuje kontrole porovnat jejich označení
 What should be checked or changed?	Co se má zkontrolovat nebo změnit?
 What the copy holds	Co kopie obsahuje
+What waited for the files of the project was not done: another project or branch is shown there now	To, co čekalo na soubory projektu, nebylo provedeno: nyní je tam zobrazen jiný projekt nebo jiná větev
+What waited for the files of the project was not done: the window closes	To, co čekalo na soubory projektu, nebylo provedeno: okno se zavírá
 What's new in OpenECraft {}	Novinky v OpenECraft {}
 Wheel and touch	Kolečko a dotyk
 Wheel: zoom · drag: move · click on a room: its floor plan	Kolečko: zoom · tažení: posun · klik na místnost: její půdorys

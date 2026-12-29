@@ -31,6 +31,7 @@ pub mod cable_selection_ui;
 pub mod cablegen_ui;
 pub mod cables_pane;
 pub mod cables_ui;
+pub mod carry_over;
 pub mod connections_pane;
 pub mod cable_rename;
 pub mod replace_symbol;
@@ -109,6 +110,7 @@ pub mod electrical_ui;
 pub mod inspection_ui;
 pub mod plc_ui;
 pub mod plugins_ui;
+pub mod export_profile_ui;
 pub mod records_ui;
 pub mod label_schemes_ui;
 pub mod machining_ui;
@@ -141,6 +143,7 @@ pub mod branches_ui;
 pub mod git_ui;
 pub mod requests_ui;
 pub mod review_ui;
+pub mod history_ui;
 pub mod revisions_ui;
 pub mod report_blocks_ui;
 pub mod report_designer_ui;
@@ -449,6 +452,8 @@ pub enum Replace {
     Shared(String),
     /// The copy of a project of the project server (`Remote::draft`), created and opened.
     Copy,
+    /// A project read already, over the one of the number, edited since the user agreed to leave it.
+    Opened(u32),
     /// A project file of the vault.
     Vault(Box<openecraft_client::vault::FileVersion>),
     /// The window closes; with `restart` the editor starts again, updated.

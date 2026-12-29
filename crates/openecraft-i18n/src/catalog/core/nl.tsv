@@ -27,6 +27,7 @@
 8 · Control cabinets in a line-up	8 · Schakelkasten in een rij
 9 · Electrical room	9 · Elektrische ruimte
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	Een PDF/A-document staat geen wachtwoord en geen alleen-lezen uitvoer toe
 A blind is lowered by 0 to 1 of its window	Een zonwering wordt 0 tot 1 van zijn raam neergelaten
 A checkpoint needs a name	Een controlepunt heeft een naam nodig
 A column of a view has only a header, a format and a width	Een kolom van een weergave heeft alleen een kop, een formaat en een breedte
@@ -97,6 +98,7 @@ Accuracy	Nauwkeurigheid
 Accuracy class	Nauwkeurigheidsklasse
 Activate option {} first: it hides content of these pages	Activeer eerst optie {}: deze verbergt inhoud van deze pagina's
 Activate option {} in the target project first	Activeer eerst optie {} in het doelproject
+Active channel of a safety pair	Actief kanaal van een veiligheidspaar
 Active representation types	Actieve weergavetypen
 Actuated by	Bediend door
 Actuation	Bediening
@@ -129,6 +131,7 @@ An address expected instead of {}	In plaats van {} wordt een adres verwacht
 An enclosure or panel item shows a tag other than the name of its device	Een behuizing of element toont een andere aanduiding dan de naam van zijn apparaat
 An escape route has at least two points	Een vluchtroute heeft minstens twee punten
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	Een vluchtroute is {} tot {} mm breed; een bredere is een open ruimte of meerdere routes
+An export profile cannot keep a password: everyone who opens the project could read it	Een exportprofiel kan geen wachtwoord bewaren: iedereen die het project opent zou het kunnen lezen
 An observer has to stand in the floor plan of {}	Een waarnemer moet in de plattegrond van {} staan
 An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
 Analog input module	Analoge ingangsmodule
@@ -222,7 +225,6 @@ Build the floor plans of the sheets as a building with levels and rooms in the l
 Building (levels and rooms as locations)	Gebouw (verdiepingen en ruimten als locaties)
 Building 1	Gebouw 1
 Buildings, levels and shafts	Gebouwen, verdiepingen en schachten
-Bundle	Bundel
 Bundle list	Bundellijst
 Bundle {}	Bundel {}
 Bundle Ø {} mm	Bundel-Ø {} mm
@@ -1191,6 +1193,7 @@ Maker's enclosure models	Behuizingsmodellen van de fabrikant
 Manage project access	Projecttoegang beheren
 Manifold	Verdeelblok
 Manual	Handleiding
+Manual cross reference	Handmatige kruisverwijzing
 Manual switch NC	Handschakelaar verbreekcontact
 Manual switch NC, latching	Handschakelaar verbreekcontact, vergrendelend
 Manual switch NO	Handschakelaar maakcontact
@@ -1328,6 +1331,7 @@ NO contact, on-delay KT (GOST)	Maakcontact, opkomvertraagd KT (GOST)
 NO contact, on-delay TLR (JIS)	Maakcontact, opkomvertraagd TLR (JIS)
 NO contact, timed closing (NFPA)	Maakcontact, vertraagd sluitend (NFPA)
 Nailboard {}	Spijkerbord {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	Naam van elk bestand met de plaatshouders van titelblokken, / tussen mappen, bijv. {page.function}/{page.name} {page.description}; {prop:…} voor elke eigenschap van de pagina of het project (standaard: de volledige paginanaam)
 Name written as creator and editor	Naam die als maker en bewerker wordt geschreven
 Names building level {}, which the files do not have	Noemt verdieping {}, die de bestanden niet hebben
 Names enclosure {}, which the files do not have	Noemt behuizing {}, die de bestanden niet hebben
@@ -1407,7 +1411,6 @@ Not a valid JSON file: {}	Geen geldig JSON-bestand: {}
 Not a valid KiCad file (line {})	Geen geldig KiCad-bestand (regel {})
 Not a valid project file: {}	Geen geldig projectbestand: {}
 Not a valid property library: {}	Geen geldige eigenschappenbibliotheek: {}
-Not a voltage in V: {}	Geen spanning in V: {}
 Not a wire colour code: {} (one to six letters, e.g. LBU)	Geen draadkleurcode: {} (één tot zes letters, bijv. LBU)
 Not actuated	Niet bediend
 Not an Excel workbook (.xlsx)	Geen Excel-werkmap (.xlsx)
@@ -1590,6 +1593,7 @@ Page {}: its enclosure no longer exists	Pagina {}: de behuizing ervan bestaat ni
 Page {}: mounting layout pages stay in the main project	Pagina {}: pagina's van de montagelay-out blijven in het hoofdproject
 Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: pagina's van de kastlay-out en van gebouwen blijven in hun project
 Page {}: unknown symbol {}	Pagina {}: onbekend symbool {}
+Pages as PDF documents (ZIP)	Pagina's als PDF-documenten (ZIP)
 Pages of subproject {} cannot be taken out again	Pagina's van deelproject {} kunnen niet opnieuw worden afgesplitst
 Panel 1	Kast 1
 Panel 2	Kast 2
@@ -1626,6 +1630,7 @@ Passing NO contact, both directions	Impulsmaakcontact, in beide richtingen
 Passing NO contact, on actuation	Impulsmaakcontact, bij bediening
 Passing NO contact, on release	Impulsmaakcontact, bij terugvallen
 Passive components	Passieve componenten
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	Wachtwoord waar een leesprogramma om vraagt voordat het de PDF opent, met letters, cijfers en tekens van het Engelse toetsenbord; het bestand wordt met AES-256 versleuteld (niet met pdfa)
 Performance level (PL)	Performance level (PL)
 Permitted (s)	Toegestaan (s)
 Phase (L)	Fasegeleider (L)
@@ -1979,6 +1984,8 @@ Safe torque off (STO)	Safe torque off (STO)
 Safety	Veiligheid
 Safety and security	Veiligheid en beveiliging
 Safety category	Veiligheidscategorie
+Safety channel pair {} of card {} has no active point	Veiligheidskanaalpaar {} van kaart {} heeft geen actief punt
+Safety channel pair {} of card {} has {} active points	Veiligheidskanaalpaar {} van kaart {} heeft {} actieve punten
 Safety function {} has no subsystems	Veiligheidsfunctie {} heeft geen subsystemen
 Safety function {} reaches PL {}, PL {} is required	Veiligheidsfunctie {} bereikt PL {}, PL {} is vereist
 Safety function {}: {}	Veiligheidsfunctie {}: {}
@@ -2294,6 +2301,7 @@ Termination (from)	Afwerking (van)
 Termination (to)	Afwerking (naar)
 Tessellation quality of imported 3D models	Tesselatiekwaliteit van geïmporteerde 3D-modellen
 Text file	Tekstbestand
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	Tekst van de bladwijzer van elke pagina met de plaatshouders van titelblokken, bijv. {sheet} {page.description}; {prop:…} voor elke eigenschap van de pagina of het project (standaard: de volledige paginanaam en de beschrijving)
 Text sizes are heights of the capitals (ISO 3098)	Tekstgrootten zijn hoogten van de hoofdletters (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Teksten van extra plaatsingen verwijderd, omdat hun functies andere hebben: {}
 Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen die een parameter van het geplaatste symbool tonen
@@ -2302,6 +2310,7 @@ The DXF file contains nothing that can be imported	Het DXF-bestand bevat niets w
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Het FreeCAD-document bevat geen apparaten van OpenECraft (objecten met de eigenschap OEC_Tag)
 The ID {} ({}) is used more than once	Het ID {} ({}) wordt meer dan eens gebruikt
 The KiCad symbol library has no symbols	De KiCad-symboolbibliotheek bevat geen symbolen
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	De PDF kan worden gelezen, afgedrukt en gekopieerd, maar niet gewijzigd of van opmerkingen voorzien; leesprogramma's houden zich aan deze regel, het is geen slot (niet met pdfa)
 The PDF has no pages that can be read	De PDF heeft geen leesbare pagina's
 The PLC has no input or output {}	De PLC heeft geen ingang of uitgang {}
 The SolidCraft design has no bodies	Het SolidCraft-ontwerp bevat geen lichamen
@@ -2424,6 +2433,7 @@ The pages were changed after the submission; submit the revision again	De pagina
 The pairs the current passes through name connection point {}, which the definition does not have	De paren waar de stroom doorheen gaat noemen aansluitpunt {}, dat de definitie niet heeft
 The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
 The part {} belongs in {}	Het artikel {} hoort in {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	Het wachtwoord van een PDF heeft maximaal 127 letters, cijfers en tekens van het Engelse toetsenbord
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
 The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	De perceelgrens is geen veelhoek: ze snijdt zichzelf of heeft minder dan drie hoeken
@@ -2518,7 +2528,6 @@ Through-beam sensor, 3-wire	Eenrichtingslichtsluis, 3-draads
 Through-beam sensor, 4-wire	Eenrichtingslichtsluis, 4-draads
 Through-beam transmitter	Eenrichtingslichtsluis zender
 Thyristor	Thyristor
-Tightening torque	Aanhaalmoment
 Tilted on a flat roof	Schuin op een plat dak
 Time a key point stays marked after the pointer left it	Tijd dat een sleutelpunt gemarkeerd blijft nadat de aanwijzer het verliet
 Time function	Tijdfunctie
@@ -2625,6 +2634,8 @@ Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
 Unknown mounting point: {}	Onbekend montagepunt: {}
 Unknown object: {}	Onbekend object: {}
 Unknown order of the bookmarks: {}	Onbekende volgorde van de bladwijzers: {}
+Unknown placeholder {} in the file name	Onbekende plaatshouder {} in de bestandsnaam
+Unknown placeholder {} in the text of the bookmarks	Onbekende plaatshouder {} in de tekst van de bladwijzers
 Unknown revision	Onbekende revisie
 Unknown settings level: {}	Onbekend instellingenniveau: {}
 Unknown symbol '{}'	Onbekend symbool '{}'

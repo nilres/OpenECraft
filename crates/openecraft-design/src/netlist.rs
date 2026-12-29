@@ -15,6 +15,8 @@ pub mod landing;
 pub use landing::landings;
 pub mod order;
 mod page_edit;
+mod read_alike;
+pub use read_alike::pages_read_alike;
 mod supply;
 pub(crate) use supply::{name_given, on_definition_point, on_potential_symbol};
 pub use supply::supply_connections;
@@ -261,6 +263,8 @@ struct PageScan {
     wires: Vec<(u64, usize)>,
     /// (strip, terminal designation) -> node
     terminals: Vec<((String, String), usize)>,
+    /// The connection points of the pieces of distributed terminals: (terminal, pin) -> node
+    pieces: Vec<((u64, usize), usize)>,
     /// (plug, pin designation) -> node; the points of a busbar under its tag and [`BAR`]
     plug_pins: Vec<((String, String), usize)>,
     /// `pot:` / `int:` names -> node
@@ -315,7 +319,7 @@ impl PageScan {
         // terminal jumper rail), as a potential definition point does; other pins need a wire end.
         for s in &page.symbols {
             let Some(def) = prj.symbol(&s.sym) else { continue };
-            if matches!(s.func(&def), Func::Overview | Func::Graphic) {
+            if s.unwired(&def) {
                 continue;
             }
             for i in (0..def.pins.len()).filter(|&i| def.pins[i].internal || s.sym == crate::symbols::POTENTIAL_POINT) {
@@ -341,7 +345,7 @@ impl PageScan {
         }
         for (si, s) in page.symbols.iter().enumerate() {
             let Some(def) = prj.symbol(&s.sym) else { continue };
-            if matches!(s.func(&def), Func::Overview | Func::Graphic) {
+            if s.unwired(&def) {
                 continue;
             }
             let mut nodes = Vec::new();
@@ -362,6 +366,11 @@ impl PageScan {
                         }
                     }
                 }
+            }
+            // A piece is joined to its terminal, which joins its sides, when the scans are joined.
+            if s.is_piece() {
+                scan.pieces.extend(nodes.iter().enumerate().map(|(i, &n)| ((s.function, i), n)));
+                continue;
             }
             for (x, y) in inner_links(&def, s, sides.joins(s)) {
                 uf.union(nodes[x], nodes[y]);
@@ -397,6 +406,9 @@ impl PageScan {
         for (_, _, n) in &mut scan.connection_points {
             *n = node(&mut uf, *n);
         }
+        for (_, n) in &mut scan.pieces {
+            *n = node(&mut uf, *n);
+        }
         for n in scan.terminals.iter_mut().chain(&mut scan.plug_pins).chain(&mut scan.device_pins).map(|(_, n)| n).chain(scan.named.iter_mut().map(|(_, n)| n)) {
             *n = node(&mut uf, *n);
         }
@@ -406,6 +418,29 @@ impl PageScan {
         }
         scan.nodes = local.len();
         scan
+    }
+}
+
+/// Joins the connection points of the pieces of distributed terminals to those of their terminals: each to the same
+/// one, a further one to the last.
+fn join_pieces(uf: &mut Uf, scans: &[(usize, &Arc<PageScan>, usize)]) {
+    let wanted: HashSet<u64> = scans.iter().flat_map(|(_, s, _)| s.pieces.iter().map(|((terminal, _), _)| *terminal)).collect();
+    if wanted.is_empty() {
+        return;
+    }
+    let mut of: HashMap<u64, BTreeMap<usize, usize>> = HashMap::new();
+    for (_, scan, first) in scans {
+        for &(id, pin, node) in scan.connection_points.iter().filter(|(id, ..)| wanted.contains(id)) {
+            of.entry(id).or_default().insert(pin, first + node);
+        }
+    }
+    for (_, scan, first) in scans {
+        for ((terminal, pin), node) in &scan.pieces {
+            let point = of.get(terminal).and_then(|pins| pins.get(pin).or_else(|| pins.values().last()));
+            if let Some(&point) = point {
+                uf.union(first + node, point);
+            }
+        }
     }
 }
 
@@ -512,7 +547,7 @@ fn device_points(prj: &Project, page: &Page) -> HashSet<(i64, i64)> {
     let mut points = HashSet::new();
     for s in &page.symbols {
         let Some(def) = prj.symbol(&s.sym) else { continue };
-        if matches!(s.func(&def), Func::Overview) || !def.func.has_tag() {
+        if s.unwired(&def) || !def.func.has_tag() {
             continue;
         }
         for (i, pin) in def.pins.iter().enumerate() {
@@ -703,6 +738,7 @@ impl Netlist {
                     uf.union(w[0], w[1]);
                 }
             }
+            join_pieces(&mut uf, &offsets);
             // PE terminals on the mounting rail of a board.
             for group in rails {
                 let nodes: Vec<usize> = group.iter().filter_map(|k| terminals.get(k).copied()).collect();
@@ -961,7 +997,9 @@ pub(crate) fn read_of(prj: &Project, nl: &Netlist, open: &Netlist, keep: impl Fn
 /// the cores of the wires, not at their ends) and is not read, unless the wires of its own name its cable and no core.
 // shortcut: parallel cores share a key (plan 2.20, question 9), so connections of a key held twice keep the cores of their wires; read the rows once the key has an occurrence.
 pub fn by_core_rows(prj: &Project, connections: &mut [Connection]) {
-    if prj.cables.iter().all(|c| c.core_rows.is_empty()) {
+    // The connections the rows name: the others are not looked up.
+    let named: HashSet<ConnectionKey> = prj.cables.iter().flat_map(|c| &c.core_rows).filter_map(|r| r.connection).collect();
+    if named.is_empty() {
         return;
     }
     let rows = {
@@ -970,15 +1008,15 @@ pub fn by_core_rows(prj: &Project, connections: &mut [Connection]) {
             drawn.entry((c.cable.as_str(), c.core.as_str())).or_default().insert(c.key);
         }
         // A connection whose wires name no core (their fields went onto the rows, PR 3b-2) reads its row.
-        let bare: HashSet<(ConnectionKey, &str)> = connections.iter().filter(|c| c.core.is_empty()).map(|c| (c.key, c.cable.as_str())).collect();
+        let bare: HashSet<(ConnectionKey, &str)> = connections.iter().filter(|c| c.core.is_empty() && named.contains(&c.key)).map(|c| (c.key, c.cable.as_str())).collect();
         crate::model::line::carried(&prj.cables, |cable, core, key| bare.contains(&(key, cable)) || drawn.get(&(cable, core)).is_none_or(|keys| keys.contains(&key)))
     };
     let mut keys: HashMap<ConnectionKey, usize> = HashMap::new();
-    for c in connections.iter() {
+    for c in connections.iter().filter(|c| named.contains(&c.key)) {
         *keys.entry(c.key).or_default() += 1;
     }
     // A connection of a key held twice whose wires name no core reads the row all the same.
-    for c in connections.iter_mut().filter(|c| keys[&c.key] == 1 || c.core.is_empty()) {
+    for c in connections.iter_mut().filter(|c| keys.get(&c.key).is_some_and(|n| *n == 1 || c.core.is_empty())) {
         if let Some(&(cable, core)) = rows.get(&c.key) {
             *c = Connection { cable: cable.into(), core: core.into(), ..c.clone() };
         }
@@ -1436,6 +1474,9 @@ fn net_connections(cx: &Ctx, net: &Net, passed: &mut HashMap<usize, Option<Strin
 /// The connections not drawn yet that pre-planned definition points name (F06.8): no
 /// wires, the values of the point. The first point of a connection names it.
 fn planned(prj: &Project, nl: &Netlist, joints: &crate::strips::Joints, assigned: &HashMap<ConnectionKey, String>, drawn: &[Connection]) -> Vec<Connection> {
+    if !prj.pages.iter().flat_map(|pg| &pg.conn_defs).any(|cd| cd.planned().is_some()) {
+        return Vec::new();
+    }
     let mut seen: HashSet<ConnectionKey> = drawn.iter().map(|c| c.key).collect();
     let mut out = Vec::new();
     for cd in prj.pages.iter().flat_map(|pg| &pg.conn_defs) {

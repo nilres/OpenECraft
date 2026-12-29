@@ -9,7 +9,7 @@ use crate::model::structure::Aspect;
 use crate::sections;
 use crate::device_kinds::{self, DeviceFunc, Kinds};
 use crate::structure::schemes::DeviceKind;
-use crate::symlib::Symbols;
+use crate::symlib::{stacked, Order, Symbols};
 use crate::symbols::{ContactKind, Func, PinKind, SymbolDef};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 pub use crate::model::ops::Clip;
@@ -25,6 +25,8 @@ pub struct PlaceCtx {
     pub plc_article: Option<String>,
     pub last_plug: Option<String>,
     pub last_bar: Option<String>,
+    /// Bundle of the last bundle connection point.
+    pub last_bundle: Option<String>,
     /// The tag was given (a tag typed for the insert, the command's `tag`): it wins over the
     /// search direction, and [`new_symbol`] marks no tag as given automatically.
     pub tag_given: bool,
@@ -52,6 +54,9 @@ impl PlaceCtx {
 
     pub fn remember(&mut self, prj: &Project, s: &SymbolInst) {
         let Some(def) = prj.symbol(&s.sym) else { return };
+        if let Some(bundle) = s.bundle().filter(|b| !b.is_empty()) {
+            self.last_bundle = Some(bundle.into());
+        }
         if s.tag.is_empty() {
             return;
         }
@@ -277,12 +282,13 @@ pub fn search_direction(prj: &Project, page: usize) -> Option<P> {
 }
 
 /// Functions that adopt a strip or tag, grouped: terminals join strips, plug pins plugs,
-/// the others devices.
+/// PLC points cards (F10.2, E-10-024), the others devices.
 fn adoption_group(f: Func) -> Option<u8> {
     match f {
         Func::Terminal => Some(0),
         Func::Plug(_) => Some(1),
         Func::Main { .. } | Func::Aux(_) | Func::Overview | Func::Auxiliary | Func::Connection => Some(2),
+        Func::Plc => Some(3),
         _ => None,
     }
 }
@@ -326,11 +332,13 @@ impl SearchMode {
 }
 
 /// The tag a function of `def` placed at `pos` adopts: that of the nearest function of its
-/// group and letter on the page whose outline the search direction from `pos` meets. In a device
-/// box only the functions in the same box count, then the tag of the box. `None` for a function that
-/// does not look; `Some(None)` when none lies that way (a new strip or device).
+/// group and letter on the page whose outline the search direction from `pos` meets (a PLC
+/// point: of any PLC symbol, whatever its letter). In a device box only the functions in the
+/// same box count, then the tag of the box. `None` for a function that does not look;
+/// `Some(None)` when none lies that way (a new strip or device).
 pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P, mode: SearchMode) -> Option<Option<String>> {
-    let group = adoption_group(def.func).filter(|_| !matches!(def.func, Func::Main { .. }))?;
+    // A main function and a PLC module, which is the card itself, keep tags of their own.
+    let group = adoption_group(def.func).filter(|_| !matches!(def.func, Func::Main { .. }) && def.plc_channels.is_empty())?;
     let dir = mode.direction(prj, page);
     if dir.is_none() && mode != SearchMode::BoxesOnly {
         return None;
@@ -344,7 +352,7 @@ pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P, mode: Se
             let b = s.bounds(&d);
             let distance = (s.pos.x - pos.x) * dir.x + (s.pos.y - pos.y) * dir.y;
             let across = if dir.x != 0.0 { (b.min.y..=b.max.y).contains(&pos.y) } else { (b.min.x..=b.max.x).contains(&pos.x) };
-            let fits = across && distance > 1e-3 && adoption_group(d.func) == Some(group) && crate::letter_codes::letter(prj, &d) == letter;
+            let fits = across && distance > 1e-3 && adoption_group(d.func) == Some(group) && (group == 3 || crate::letter_codes::letter(prj, &d) == letter);
             let inside = |b: &SymbolInst| !crate::device_boxes::is_box(s) && crate::device_boxes::box_at(prj, pg, s.pos).is_some_and(|o| o.id == b.id);
             (fits && around.is_none_or(inside)).then_some((distance, &s.tag))
         });
@@ -358,9 +366,13 @@ pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P, mode: Se
 /// search direction or for a function that adopts nothing.
 pub fn preview_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Option<String> {
     let adopted = adopted_tag(prj, page, def, pos, SearchMode::of(prj, &symbol_preview(prj, def)))?;
-    // A connection point in a device box takes the device of the box, as `new_symbol` gives it.
-    if let Some(tag) = crate::device_boxes::tag_at(prj, page, pos).filter(|_| def.func == Func::Connection) {
+    // A connection point or PLC point in a device box takes the device of the box, as `new_symbol` gives it.
+    if let Some(tag) = crate::device_boxes::tag_at(prj, page, pos).filter(|_| matches!(def.func, Func::Connection | Func::Plc)) {
         return Some(tag);
+    }
+    // A PLC point that finds no card that way joins the one placed last.
+    if def.func == Func::Plc && adopted.is_none() {
+        return None;
     }
     if adopted.is_none() && prj.device_tags.insertion_of(def, false) == Insertion::Empty && !matches!(def.func, Func::Terminal | Func::Plug(_) | Func::Splice | Func::Busbar) {
         return None;
@@ -447,10 +459,14 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
             s.label = next_plug_pin(prj, &s.tag, kind);
         }
         Func::Plc => {
+            // A point takes the card of the box it sits in, then of the PLC symbol in the search direction (E-10-024).
+            let adopted = if ctx.tag_given || !def.plc_channels.is_empty() { None } else {
+                crate::device_boxes::tag_at(prj, page, pos).or_else(|| adopted.clone().flatten())
+            };
             if let Some(c) = &def.plc_channel {
                 let previous = prj.latest_imported_card(&c.family, ctx.plc_article.as_deref())
                     .filter(|tag| !prj.channel_placed(tag, &c.family, c.input, c.index));
-                let found = ctx.last_plc.get(def.key).map(String::as_str).or(previous).map(str::to_owned);
+                let found = adopted.or_else(|| ctx.last_plc.get(def.key).cloned()).or_else(|| previous.map(str::to_owned));
                 s.set_tag(found.unwrap_or_else(|| new_tag(prj)));
                 crate::plc_hw::claim_start_bytes(prj, &s.tag, c.analog.is_some());
                 // A channel with a name of its own (`U1`) keeps it.
@@ -460,7 +476,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
                 s.set_tag(new_tag(prj));
                 s.label.clear();
             } else {
-                s.set_tag(ctx.last_plc.get(def.key).cloned().unwrap_or_else(|| new_tag(prj)));
+                s.set_tag(adopted.or_else(|| ctx.last_plc.get(def.key).cloned()).unwrap_or_else(|| new_tag(prj)));
                 let analog = def.analog_input();
                 crate::plc_hw::claim_start_bytes(prj, &s.tag, analog.is_some());
                 s.label = next_plc_address(prj, def, &s.tag);
@@ -473,6 +489,13 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
                 s.pins[0] = crate::device_boxes::designation_at(prj, page, pos, &s.tag);
             }
         }
+        Func::Interruption if def.key == crate::symbols::BUNDLE_POINT => {
+            // The bundle placed last, else that of the last point of the page, else a new one.
+            let here = prj.pages[page].symbols.iter().rev().filter_map(|o| o.bundle()).find(|b| !b.is_empty()).map(String::from);
+            let bundle = ctx.last_bundle.clone().or(here).unwrap_or_else(|| next_bundle(prj));
+            s.label = next_in_bundle(prj, &bundle);
+            s.set_bundle(bundle);
+        }
         Func::Potential | Func::Interruption | Func::Junction | Func::Graphic => {}
     }
     s.adopted = !s.tag.is_empty() && adopted.flatten().as_ref() == Some(&s.tag);
@@ -481,6 +504,50 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
     }
     crate::properties::apply_default_scheme(prj, &mut s);
     s
+}
+
+/// The bundles of the project with the numbers of their connection points.
+fn bundles(prj: &Project) -> BTreeMap<&str, Vec<&str>> {
+    let mut out: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
+    for s in prj.pages.iter().flat_map(|p| &p.symbols) {
+        if let Some(bundle) = s.bundle() {
+            out.entry(bundle).or_default().push(&s.label);
+        }
+    }
+    out
+}
+
+/// The first name `B1`, `B2` … no bundle has.
+fn next_bundle(prj: &Project) -> String {
+    let taken = bundles(prj);
+    (1..).map(|n| format!("B{n}")).find(|b| !taken.contains_key(b.as_str())).expect("a number without end")
+}
+
+/// The new names of the bundles of `clip` that would join one of the project that has nothing to do with them: a bundle with
+/// both of its ends, and one from a macro or another project. One end copied or cut in the project stays in its bundle.
+fn pasted_bundles(prj: &Project, clip: &Clip, tags: PasteTags) -> BTreeMap<String, String> {
+    let mut out = BTreeMap::new();
+    let names: BTreeSet<&str> = clip.symbols.iter().filter_map(|s| s.bundle()).filter(|b| !b.is_empty()).collect();
+    if names.is_empty() || tags == PasteTags::Keep {
+        return out;
+    }
+    let mut taken: BTreeSet<String> = bundles(prj).into_keys().map(String::from).collect();
+    let known: BTreeSet<u64> = clip.symbols.iter().map(|s| s.id).collect();
+    let from_here = |name: &str| prj.pages.iter().flat_map(|p| &p.symbols).any(|s| s.bundle() == Some(name) && (known.contains(&s.id) || clip.left_bundle_points.contains(&s.id)));
+    let new: Vec<&str> = names.iter().copied().filter(|n| taken.contains(*n) && !(clip.open_bundles.contains(*n) && from_here(n))).collect();
+    taken.extend(names.iter().map(|n| n.to_string()));
+    for name in new {
+        let free = (1..).map(|n| format!("B{n}")).find(|b| !taken.contains(b)).expect("a number without end");
+        taken.insert(free.clone());
+        out.insert(name.to_string(), free);
+    }
+    out
+}
+
+/// The number after the highest of the bundle `name`.
+pub fn next_in_bundle(prj: &Project, name: &str) -> String {
+    let highest = bundles(prj).get(name).into_iter().flatten().filter_map(|n| n.trim().parse::<u32>().ok()).max();
+    highest.map_or(1, |n| n.saturating_add(1)).to_string()
 }
 
 /// Places the scheme of a symbol again after its size changed.
@@ -1258,22 +1325,29 @@ pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
     page.regions.retain(|s| !sel.contains(&s.id));
 }
 
-/// Brings the placements `sel` (symbols, texts, pictures, shapes, dimensions) to the front
-/// of the others of their kind (`front`) or sends them to the back: items are drawn in the
-/// order of their list. Returns how many moved.
-pub fn restack(page: &mut Page, sel: &BTreeSet<u64>, front: bool) -> usize {
-    fn order<T>(items: &mut Vec<T>, id: impl Fn(&T) -> u64, sel: &BTreeSet<u64>, front: bool) -> usize {
-        let before: Vec<u64> = items.iter().map(&id).collect();
-        let (picked, rest): (Vec<T>, Vec<T>) = std::mem::take(items).into_iter().partition(|t| sel.contains(&id(t)));
-        *items = if front { rest.into_iter().chain(picked).collect() } else { picked.into_iter().chain(rest).collect() };
+/// Moves the placements `sel` (symbols, texts, pictures, shapes, dimensions) in the drawing order of
+/// their kind: to the front, to the back, or a step over or under the next one that overlaps them.
+/// Items are drawn in the order of their list. Returns how many moved.
+pub fn restack(symbols: &Symbols, page: &mut Page, sel: &BTreeSet<u64>, to: Order) -> usize {
+    fn order<T>(items: &mut Vec<T>, id: impl Fn(&T) -> u64, bounds: impl Fn(&T) -> Option<R>, sel: &BTreeSet<u64>, to: Order) -> usize {
+        let chosen: Vec<bool> = items.iter().map(|t| sel.contains(&id(t))).collect();
+        if !chosen.contains(&true) {
+            return 0;
+        }
+        let areas: Vec<Option<R>> = if matches!(to, Order::Forward | Order::Backward) { items.iter().map(bounds).collect() } else { Vec::new() };
+        let overlap = |i: usize, j: usize| matches!((&areas[i], &areas[j]), (Some(a), Some(b)) if a.overlaps(b));
+        let new = stacked(items.len(), |i| chosen[i], overlap, to);
+        let mut old: Vec<Option<T>> = std::mem::take(items).into_iter().map(Some).collect();
+        *items = new.iter().filter_map(|&i| old[i].take()).collect();
         // The selected items that changed their place.
-        before.iter().zip(items.iter()).filter(|(was, t)| sel.contains(&id(t)) && **was != id(t)).count()
+        new.iter().enumerate().filter(|&(at, &i)| chosen[i] && at != i).count()
     }
-    let mut n = order(&mut page.symbols, |s| s.id, sel, front) + order(&mut page.texts, |t| t.id, sel, front);
+    let mut n = order(&mut page.symbols, |s| s.id, |s| symbols.get(&s.sym).map(|d| s.bounds(&d)), sel, to);
+    n += order(&mut page.texts, |t| t.id, |t| Some(text_bounds(t)), sel, to);
     if selects_drawn(page, sel) {
-        n += order(page.graphics_mut().shapes_mut(), |s| s.id, sel, front);
-        n += order(page.graphics_mut().dimensions_mut(), |s| s.id, sel, front);
-        n += order(page.graphics_mut().images_mut(), |s| s.id, sel, front);
+        n += order(page.graphics_mut().shapes_mut(), |s| s.id, |s| Some(crate::graphics::shape_bounds(s)), sel, to);
+        n += order(page.graphics_mut().dimensions_mut(), |d| d.id, |d| Some(crate::graphics::dim_bounds(d)), sel, to);
+        n += order(page.graphics_mut().images_mut(), |i| i.id, |i| Some(crate::graphics::image_bounds(i)), sel, to);
     }
     n
 }
@@ -1384,6 +1458,8 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
         plc_stations: Vec::new(),
         left_auxiliary: BTreeSet::new(),
         left_bar_points: BTreeSet::new(),
+        open_bundles: BTreeSet::new(),
+        left_bundle_points: BTreeSet::new(),
         wires: page.wires.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         texts: page.texts.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         shapes: if drawn { page.graphics().shapes().iter().filter(|s| sel.contains(&s.id)).cloned().collect() } else { Vec::new() },
@@ -1409,6 +1485,16 @@ pub fn copy_with_data(prj: &Project, page_i: usize, sel: &BTreeSet<u64>) -> Clip
     crate::line::give_shown(prj, &mut clip.wires);
     let is_point = |s: &&SymbolInst| !s.tag.is_empty() && prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Busbar);
     let bars: BTreeSet<&str> = prj.pages[page_i].symbols.iter().filter(|s| sel.contains(&s.id)).filter(is_point).map(|s| s.tag.as_str()).collect();
+    let mut ends: BTreeMap<(&str, &str), usize> = BTreeMap::new();
+    for s in prj.pages[page_i].symbols.iter().filter(|s| sel.contains(&s.id)) {
+        if let Some(bundle) = s.bundle() {
+            *ends.entry((bundle, &s.label)).or_default() += 1;
+        }
+    }
+    clip.open_bundles = ends.into_iter().filter(|(_, n)| *n == 1).map(|((bundle, _), _)| bundle.to_string()).collect();
+    if !clip.open_bundles.is_empty() {
+        clip.left_bundle_points = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| !sel.contains(&s.id) && s.bundle().is_some_and(|b| clip.open_bundles.contains(b))).map(|s| s.id).collect();
+    }
     if !bars.is_empty() {
         clip.left_bar_points = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| !sel.contains(&s.id) && bars.contains(s.tag.as_str())).filter(is_point).map(|s| s.id).collect();
     }
@@ -1644,11 +1730,13 @@ fn joined_plugs(prj: &Project, clip: &Clip, place: &Rebase) -> BTreeSet<String> 
     pins.into_iter().filter(|(tag, pins)| fits(tag, pins)).map(|(tag, _)| tag).collect()
 }
 
-/// Next free tag with the letters of `tag` (`-X10` → `-X11`), reserved for the paste.
+/// Next free tag with the letters of `tag` (`-X10` → `-X11`), or with its number before the letters counted when the
+/// project says so (`-3M1` → `-4M1`), reserved for the paste.
 fn new_tag(prj: &mut Project, tag: &str, letter: &str, reserved: &mut BTreeSet<String>) -> String {
     let dt = crate::structure::Dt::parse(tag);
     let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| letter.to_string());
-    let n = prj.allocate_tag_reserved(&dt.structure(), &letter, reserved);
+    let by_prefix = prj.device_tags.paste_prefix.then(|| prj.allocate_prefix_reserved(&dt.structure(), &dt.name, reserved)).flatten();
+    let n = by_prefix.unwrap_or_else(|| prj.allocate_tag_reserved(&dt.structure(), &letter, reserved));
     reserved.insert(n.clone());
     n
 }
@@ -1748,7 +1836,7 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
 /// in; device tags of main functions that already exist get new numbers
 /// (consistently for coil + contacts). Owned cables keep their core assignments
 /// under fresh tags; wire numbers are not copied. Terminals and plug pins numbered
-/// with digits take the next free numbers, and the order, jumpers and levels of the
+/// with digits take the next free numbers, or those of the scheme the project names for a paste, and the order, jumpers and levels of the
 /// clip's strips and plugs follow them; a plug the target has already gets a new tag.
 /// Points on a PLC card the target has take its next free addresses; a new card is
 /// added with its data and station.
@@ -1772,6 +1860,12 @@ pub struct Pasted {
 /// [`paste`], telling which item became which and which tags changed.
 pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pasted {
     paste_as(prj, page_i, clip, at, PasteTags::New)
+}
+
+/// Whether the user is asked for the tags before `clip` is pasted: the project says so and the clip has devices or a bundle
+/// that gets a new name unless the tags are kept.
+pub fn asks_for_tags(prj: &Project, clip: &Clip) -> bool {
+    prj.device_tags.paste_ask && (clip.symbols.iter().any(|s| !s.tag.is_empty()) || !pasted_bundles(prj, clip, PasteTags::New).is_empty())
 }
 
 /// [`paste_mapped`] with the tags of the devices the target has already as `rule` says.
@@ -1855,6 +1949,7 @@ pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl
         PasteTags::New | PasteTags::Later if kept.is_empty() => BTreeSet::new(),
         _ => prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| !s.auxiliary && crate::placements::draws_main(prj, s)).map(|s| s.tag.clone()).collect(),
     };
+    let bundle_names = pasted_bundles(prj, clip, rule.tags);
     // Whether a pasted device gets a tag of its own: where the target has its tag, or always when it is numbered later.
     let own_tag = |tag: &String, there: &BTreeSet<String>, given: &BTreeSet<String>| match tags_of(tag) {
         PasteTags::New => there.contains(tag),
@@ -1866,6 +1961,9 @@ pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl
     let joins = joined_plugs(prj, clip, &place);
     let mut symbols_out = Vec::new();
     let mut terminal_numbers = PastedTerminals::default();
+    // The terminals and pins a scheme numbers once all are there.
+    let scheme = crate::model::member_numbering::for_paste(prj).filter(|_| rule.tags == PasteTags::New);
+    let mut by_scheme: Vec<u64> = Vec::new();
     // A plug is there with a placed pin or with a definition.
     let placed: BTreeSet<String> = prj.all_tags().into_iter().chain(prj.plugs.iter().filter(|(_, d)| d.definition.is_some()).map(|(t, _)| t.clone())).collect();
     // Tags and designations the clip's terminals, pins and PLC points got.
@@ -1902,17 +2000,18 @@ pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl
                         s.set_tag(n);
                     } else {
                         // The copy keeps the letters of its tag (`-Q1` → `-Q2`).
-                        let dt = crate::structure::Dt::parse(&s.tag);
-                        let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| def.letter.to_string());
-                        let n = prj.allocate_tag_reserved(&dt.structure(), &letter,&reserved);reserved.insert(n.clone());
+                        let n = new_tag(prj, &s.tag, def.letter, &mut reserved);
                         // Reserve the tag by temporarily recording it.
                         rename.insert(s.tag.clone(), n.clone());
                         s.set_tag(n);
                     }
                 }
-                Func::Terminal if s.label.chars().all(|c| c.is_ascii_digit()) => {
-                    s.label = terminal_numbers.number(prj, &s);
-                }
+                Func::Terminal if scheme.is_some() && tags == PasteTags::New => by_scheme.push(s.id),
+                Func::Terminal if s.label.chars().all(|c| c.is_ascii_digit()) => match tags {
+                    PasteTags::New => s.label = terminal_numbers.number(prj, &s),
+                    PasteTags::Keep => {}
+                    PasteTags::Later => s.label = "?".into(),
+                },
                 Func::Plug(kind) => {
                     // A plug is one device: a plug the target has already gets a new tag.
                     if own_tag(&s.tag, &placed, &given) && (tags == PasteTags::Later || !joins.contains(&s.tag)) && !continuing.contains(&s.tag) && !rename.contains_key(&s.tag) {
@@ -1922,8 +2021,17 @@ pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl
                         s.set_tag(n);
                     }
                     // The pins of a definition keep their designations: it comes with them, or they fill it.
-                    if clip.plugs.get(&clip_tag).is_none_or(|d| d.definition.is_none()) && !joins.contains(&s.tag) && s.label.chars().all(|c| c.is_ascii_digit()) {
-                        s.label = next_plug_pin(prj, &s.tag, kind);
+                    if tags != PasteTags::Keep && clip.plugs.get(&clip_tag).is_none_or(|d| d.definition.is_none()) && !joins.contains(&s.tag) {
+                        if scheme.is_some() && !placed.contains(&s.tag) {
+                            by_scheme.push(s.id);
+                        } else if s.label.chars().all(|c| c.is_ascii_digit()) {
+                            s.label = next_plug_pin(prj, &s.tag, kind);
+                        }
+                    }
+                }
+                Func::Interruption => {
+                    if let Some(name) = s.bundle().and_then(|b| bundle_names.get(b)).cloned() {
+                        s.set_bundle(name);
                     }
                 }
                 // Points on a card the target has already take its next free addresses.
@@ -1957,6 +2065,9 @@ pub fn paste_as(prj: &mut Project, page_i: usize, clip: &Clip, at: P, rule: impl
     paste_drawing_items(prj, page_i, clip, d, &cable_tags, &mut new_ids);
     prj.drop_unused_tags(numbering);
     prj.sync_device_ids();
+    if let Some(rule) = &scheme {
+        crate::member_numbers::number_pasted(prj, &by_scheme, rule);
+    }
     let mut renamed: Vec<(String, String)> = rename.into_iter().filter(|(from, to)| from != to).collect();
     renamed.sort();
     Pasted { items: new_ids.iter().map(|(_, id)| *id).collect(), ids: new_ids.into_iter().collect(), renamed }
@@ -2569,17 +2680,28 @@ fn edit_cable_references(prj:&mut Project,old:&str,new:&str) {
     });
 }
 
-/// Takes the catalog type, cores, cross section and declared outer diameter.
+/// Takes the catalog type, cores with their pairs, cross section and declared outer diameter.
 pub fn apply_cable_part(cable: &mut Cable, part: &Part) {
     cable.part = part.number.clone();
     cable.cable_type = part.type_number.clone();
     if let Some(cores) = part.tech_value("Cores") {
+        // Pairs typed by hand stay for a part that says nothing about them, as long as it has as many cores.
+        let same = cable.core_list().len() == cores.split_whitespace().count();
         cable.cores = cores.to_string();
+        match part.tech_value("Core pairs") {
+            Some(pairs) => cable.set_pairs(pairs.split_whitespace()),
+            None if !same => cable.core_pairs.clear(),
+            None => {}
+        }
     }
     if let Some(cs) = part.tech_value("Cross-section") {
         cable.cross_section = cs.to_string();
     }
     cable.diameter = part.dimension_mm("Outer diameter").filter(|d| *d > 0.0).unwrap_or(0.0);
+    // The rated voltage entered was that of the cable before; that of the part shows where none is entered.
+    if !part.voltage.trim().is_empty() {
+        cable.values.remove(Cable::RATED_VOLTAGE);
+    }
 }
 
 /// Retargets explicit function references that belonged only to this cable article.
@@ -2663,7 +2785,7 @@ pub fn move_cable_core(prj: &mut Project, tag: &str, core: &str, before: Option<
     let i = index(core)?;
     let at = before.map(index).transpose()?;
     if move_in_list(&mut cores, i, at) {
-        cable.cores = cores.join(" ");
+        cable.order_cores(&cores);
     }
     Ok(())
 }

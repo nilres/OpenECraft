@@ -10,7 +10,7 @@ use openecraft_api::Plugins;
 use openecraft_core::manufacturing::machines::{self, Dialect, Exception, Machine, MachineKind, Tool, ToolKind};
 use openecraft_core::manufacturing::machines::ToolExt;
 use openecraft_core::manufacturing::strategy::NextTool;
-use openecraft_core::manufacturing::{handoff, machine_file, post, strategy, template, Method, Strategy};
+use openecraft_core::manufacturing::{handoff, machine_file, post, program_names, strategy, template, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::panel::Face;
 use openecraft_core::production::nc_dxf::{self, NcDxf, ThreadCircle};
@@ -83,6 +83,8 @@ pub struct SheetRow {
     pub tabs: usize,
     /// Name and content of the program; none for a sheet without machining.
     pub program: Option<(String, String)>,
+    /// The one that mills what stays of the holding tabs, when the strategy asks for it.
+    pub rework: Option<(String, String)>,
 }
 
 /// What the pane asks of the app after drawing.
@@ -108,7 +110,7 @@ pub fn sheet_rows(prj: &Project, enc: usize) -> Vec<SheetRow> {
         .into_iter()
         .filter_map(|sheet| {
             let id = mf.machine_of(sheet.face).to_string();
-            let mut row = SheetRow { title: sheet.title(e), face: Some(sheet.face.key()).filter(|k| Face::from_key(k).is_some()), machine: id.clone(), operations: 0, time: 0.0, problems: Vec::new(), assumed: Vec::new(), left_out: Vec::new(), other_size: Vec::new(), tabs: 0, program: None };
+            let mut row = SheetRow { title: sheet.title(e), face: Some(sheet.face.key()).filter(|k| Face::from_key(k).is_some()), machine: id.clone(), operations: 0, time: 0.0, problems: Vec::new(), assumed: Vec::new(), left_out: Vec::new(), other_size: Vec::new(), tabs: 0, program: None, rework: None };
             match machines::get(prj, &id) {
                 Ok(m) => {
                     let plan = strategy::plan(prj, enc, sheet, &m, &mf.strategy);
@@ -117,9 +119,13 @@ pub fn sheet_rows(prj: &Project, enc: usize) -> Vec<SheetRow> {
                     }
                     if !plan.ops.is_empty() {
                         row.program = Some((post::file_name(&plan, &m), post::program(&plan, &m)));
+                        let rework = plan.rework(&m, &mf.strategy.rework_suffix).filter(|_| mf.strategy.rework);
+                        row.problems.extend(rework.iter().flat_map(|r| r.problems.clone()));
+                        row.rework = rework.map(|r| (post::file_name(&r, &m), post::program(&r, &m)));
                     }
                     (row.operations, row.time, row.tabs) = (plan.ops.len(), plan.time, plan.tabs());
-                    (row.problems, row.assumed, row.left_out, row.other_size) = (plan.problems, plan.assumed, plan.left_out, plan.other_size);
+                    row.problems.extend(plan.problems);
+                    (row.assumed, row.left_out, row.other_size) = ( plan.assumed, plan.left_out, plan.other_size);
                 }
                 Err(e) => row.problems.push(e),
             }
@@ -237,7 +243,7 @@ fn tool_title(k: ToolKind) -> &'static str {
 /// The arguments of `set_cnc_machine` that store `m`.
 pub fn machine_args(m: &Machine) -> Value {
     json!({
-        "id": m.id, "name": m.name, "kind": m.kind.key(), "dialect": m.dialect.key(), "tools": machines::tools_text(&m.tools), "exceptions": machines::exceptions_text(&m.exceptions), "template": m.template,
+        "id": m.id, "name": m.name, "kind": m.kind.key(), "dialect": m.dialect.key(), "tools": machines::tools_text(&m.tools), "exceptions": machines::exceptions_text(&m.exceptions), "template": m.template, "program_name": m.program_name,
         "area_x": m.area.0, "area_y": m.area.1, "max_thickness": m.max_thickness, "rapid": m.rapid, "feed": m.feed,
         "hit_time": m.hit_time, "tool_change": m.tool_change, "time_factor": m.time_factor,
     })
@@ -382,17 +388,17 @@ fn sheets_table(ui: &mut egui::Ui, rows: &[SheetRow], all: &[Machine], out: &mut
                 } else {
                     ui.colored_label(ui.visuals().warn_fg_color, r.problems.len().to_string()).on_hover_text(r.problems.join("\n"));
                 }
-                match &r.program {
-                    Some((file, content)) => {
-                        if ui.link(file).on_hover_text(tr("Save this program")).offered(tr("Save this program")).clicked() {
+                if r.program.is_none() {
+                    ui.label("–");
+                }
+                ui.horizontal(|ui| {
+                    for ((file, content), tip) in r.program.iter().map(|p| (p, tr("Save this program"))).chain(r.rework.iter().map(|p| (p, tr("Save the program that mills the holding tabs away once the pieces are broken out")))) {
+                        if ui.link(file).on_hover_text(tip).offered(tr("Save this program")).clicked() {
                             let ext = file.rsplit('.').next().unwrap_or_default();
                             out.save = Some((file.clone(), ext.into(), content.clone().into_bytes()));
                         }
                     }
-                    None => {
-                        ui.label("–");
-                    }
-                }
+                });
                 ui.end_row();
                 menu.end(ui);
             }
@@ -418,6 +424,9 @@ fn left_out(ui: &mut egui::Ui, rows: &[SheetRow]) {
         if r.tabs > 0 {
             any = true;
             ui.label(tr_fmt!("{}: {} holding tabs are left in the cutouts, to be removed by hand", r.title, r.tabs));
+            if let Some((file, _)) = &r.rework {
+                ui.colored_label(ui.visuals().warn_fg_color, format!("{file}: {}", tr("Cuts the holding tabs away: a piece that is still in the sheet comes loose, break it out or hold it first")));
+            }
         }
     }
     if !any {
@@ -479,13 +488,19 @@ fn strategy_row(ui: &mut egui::Ui, now: &Strategy, numbers: &mut Option<Strategy
             (g, tr("Length from which an edge of a cutout gets three holding tabs, mm")),
         ]
         .map(|(v, hint)| ui.add_enabled_ui(now.tab_width > 0.0, |ui| mm(ui, v)).inner.on_hover_text(hint));
-        let fields = [a, b, c, d, e, f, g];
+        let mut rework = now.rework;
+        if ui.add_enabled(now.tab_width > 0.0, egui::Checkbox::new(&mut rework, tr("Rework program"))).on_hover_text(tr("A second program for each one that leaves holding tabs: it mills what stays of them once the pieces are broken out")).changed() {
+            commands.push(("machining_strategy", json!({ "rework": rework })));
+        }
+        let end = egui::TextEdit::singleline(&mut s.rework_suffix).desired_width(70.0);
+        let h = ui.add_enabled(now.tab_width > 0.0 && rework, end).on_hover_text(tr("What the name of that second program ends with, e.g. _rework"));
+        let fields = [a, b, c, d, e, f, g, h];
         // A number is one step when it is let go or left, not one per pixel.
         if fields.iter().any(|r| r.drag_stopped() || r.lost_focus()) {
-            let stored = |s: &Strategy| (s.drill_max, s.tolerance, s.next_limit, s.tab_width, s.tabs_from);
+            let stored = |s: &Strategy| (s.drill_max, s.tolerance, s.next_limit, s.tab_width, s.tabs_from, s.rework_suffix.clone());
             if stored(&s) != stored(now) {
                 let [one, two, three] = s.tabs_from;
-                commands.push(("machining_strategy", json!({ "drill_max": s.drill_max, "tolerance": s.tolerance, "next_limit": s.next_limit, "tab_width": s.tab_width, "one_tab_from": one, "two_tabs_from": two, "three_tabs_from": three })));
+                commands.push(("machining_strategy", json!({ "drill_max": s.drill_max, "tolerance": s.tolerance, "next_limit": s.next_limit, "tab_width": s.tab_width, "one_tab_from": one, "two_tabs_from": two, "three_tabs_from": three, "rework_suffix": s.rework_suffix })));
             }
             *numbers = None;
         } else if fields.iter().any(|r| r.changed()) {
@@ -662,6 +677,9 @@ fn machine_editor(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, all: 
         ui.end_row();
         ui.label(tr("Thickest sheet or bar, mm"));
         mm(ui, &mut m.max_thickness);
+        ui.label(tr("Names of the programs"));
+        let list = program_names::PLACEHOLDERS.map(|k| format!("{{{k}}}")).join(", ");
+        ui.add(egui::TextEdit::singleline(&mut m.program_name).hint_text(program_names::DEFAULT)).on_hover_text(tr_fmt!("Placeholders: {}", list));
         ui.end_row();
     });
     if m.dialect == Dialect::Template {

@@ -449,6 +449,8 @@ fn arrangements_are_edited_together_defaulted_and_checked_for_use() {
     run(&mut s, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Idle" })).unwrap();
     assert!(run(&mut s, "list_unused_property_schemes", json!({})).unwrap().as_array().unwrap().is_empty());
     assert!(run(&mut s, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Nope" })).is_err());
+    let listed = run(&mut s, "list_property_schemes", json!({})).unwrap();
+    assert_eq!(listed.as_array().unwrap().iter().find(|x| x["name"] == "Idle").unwrap()["default_of"], json!(["motor3"]));
     run(&mut s, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Plate" })).unwrap();
 
     // A symbol placed now gets the default; the check lists what is left over.

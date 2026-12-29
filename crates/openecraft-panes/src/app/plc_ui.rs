@@ -21,6 +21,7 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 
 mod addressing;
+mod moving;
 mod numbering;
 mod schemes;
 
@@ -60,6 +61,7 @@ pub struct PlcUi {
     /// The address scheme shown.
     schemes: schemes::Form,
     numbering: numbering::Form,
+    moving: moving::Form,
     /// Start and step of the numbering of the slots of the rack table.
     pub number_start: u32,
     pub number_step: u32,
@@ -103,6 +105,8 @@ pub enum Action {
     NumberingScheme(Value),
     /// The arguments of `number_with_plc_data`; with `dry_run` its answer is shown as the preview.
     NumberPoints(Value),
+    /// The arguments of `move_plc_points`; with `dry_run` its answer is shown as the preview.
+    MovePoints(Value),
 }
 
 /// A choice of the racks of the station `st` for a card: its rack's ID in `rack` (0: none).
@@ -294,7 +298,10 @@ pub fn plc_hw_pane(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, 
                     plc_descriptions(&session.prj, ui, &mut actions);
                 }
                 Tab::Drives => plc_drives(&session.prj, ui),
-                Tab::Points => plc_kept_points(&session.prj, ui),
+                Tab::Points => {
+                    moving::show(session, &mut state.moving, ui, &mut actions);
+                    plc_kept_points(&session.prj, ui);
+                }
                 Tab::Numbering => numbering::show(session, &mut state.numbering, ui, &mut actions),
             });
         });
@@ -815,9 +822,13 @@ fn plc_device_ports(session: &mut Session, state: &mut PlcUi, ui: &mut egui::Ui,
                     ui.label(RichText::new(h).strong());
                 }
                 ui.end_row();
-                for p in &mut hw.ports {
+                for i in ports_by_device(&session.prj) {
+                    let p = &mut hw.ports[i];
                     let menu = row_menu::begin(ui, ("port", p.id));
-                    ui.label(p.device.as_str());
+                    match plc_hw::superior(&session.prj, p.device.as_str()) {
+                        Some(head) => ui.label(format!("{head} / {}", p.device.as_str())).on_hover_text(tr("Managed at the superior device")),
+                        None => ui.label(p.device.as_str()),
+                    };
                     ui.label(&p.name);
                     egui::ComboBox::from_id_salt(("plcportkind", p.id)).selected_text(p.kind.title()).show_ui(ui, |ui| {
                         for k in BusKind::ALL {
@@ -857,6 +868,29 @@ fn plc_device_ports(session: &mut Session, state: &mut PlcUi, ui: &mut egui::Ui,
             plc_open_edit(session, hw);
         }
     });
+}
+
+/// The bus ports of devices in the order they are shown: those managed at a superior device follow its own.
+fn ports_by_device(prj: &Project) -> Vec<usize> {
+    let key = |i: &usize| {
+        let device = prj.plc.ports[*i].device.as_str();
+        let head = plc_hw::superior(prj, device);
+        (head.unwrap_or(device).to_string(), head.is_some())
+    };
+    // A device keeps its place, at that of its first port.
+    let mut order: Vec<String> = Vec::new();
+    for i in 0..prj.plc.ports.len() {
+        let (device, _) = key(&i);
+        if !order.contains(&device) {
+            order.push(device);
+        }
+    }
+    let mut out: Vec<usize> = (0..prj.plc.ports.len()).collect();
+    out.sort_by_cached_key(|i| {
+        let (device, plugged) = key(i);
+        (order.iter().position(|d| *d == device), plugged)
+    });
+    out
 }
 
 /// Stations and devices of each bus system side by side with their ports and cables.
@@ -985,6 +1019,10 @@ pub fn plc_action(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, a
         Action::ExportAml => {
             session.analysis_now(plugins);
             let text = aml::export(&session.prj, &session.analysis.netlist);
+            let found = aml::problems(&session.prj, &session.analysis.netlist, &aml::Options::default()).unwrap_or_default();
+            if let Some(first) = found.first() {
+                out.told.push(Err(tr_fmt!("{} points to check in the exported file, the first: {}", found.len(), first.message())));
+            }
             out.export = Some((format!("{}.aml", session.prj.info.name), ("AutomationML", "aml"), text));
         }
         Action::ImportAml => out.open = Some(Purpose::Aml),
@@ -1003,6 +1041,7 @@ pub fn plc_action(session: &mut Session, plugins: &Plugins, state: &mut PlcUi, a
         Action::AddressScheme(args) => schemes::run(session, plugins, &mut state.schemes, args, out),
         Action::NumberingScheme(args) => numbering::save(session, plugins, &mut state.numbering, args, out),
         Action::NumberPoints(args) => numbering::run(session, plugins, &mut state.numbering, args, out),
+        Action::MovePoints(args) => moving::run(session, plugins, &mut state.moving, args, out),
         Action::AddressStation(args) => addressing::run(session, plugins, &mut state.addressing, args, out),
         Action::AddStation => {
             let name = (1..).map(|i| format!("PLC{i}")).find(|n| session.prj.plc.station(n).is_none()).unwrap();
@@ -1186,6 +1225,7 @@ pub fn plc_properties(prj: &Project, ui: &mut egui::Ui, tag: &str, out: &mut Edi
                 ("power_supply", card.power_supply, tr("Power supply")),
                 ("bus_distributor", card.bus_distributor, tr("Bus distributor")),
                 ("on_head", card.on_head, tr("On the head station")),
+                ("ports_at_head", card.ports_at_head, tr("Bus ports at the superior device")),
             ] {
                 ui.label(title);
                 let mut v = on;

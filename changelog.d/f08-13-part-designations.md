@@ -1,0 +1,1 @@
+- **Terminals named by their part:** a function template of a part can name the terminal that fills it (part editor, *Functions*, column *Terminal*), and *Number by rule…* gives these designations (*Designations of the parts*, `by_part`). Pins of a plug take those of its housings. The import of EPLAN parts now reads terminals as terminals, with their designations.

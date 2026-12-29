@@ -76,6 +76,8 @@ fn the_rules_for_the_ends_of_cables_are_one_step() {
     s.cable_ends.0.pop();
     s.superior_ends = true;
     s.core_order = CoreOrder::Source;
+    s.cable_length_unit = CableLengthUnit::Foot;
+    s.core_colors = CoreColors::Potential;
     open_wire_settings(&mut session, s.clone()).unwrap();
     session.commit(true);
     assert_eq!((session.history.rev, &session.prj.wire_settings.cable_ends), (rev + 1, &s.cable_ends));

@@ -677,9 +677,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `replay_conflicts` les liste par objet et propriété avec les deux valeurs, et
   `take_replayed --take 0,2` reprend les valeurs du journal de ceux nommés en une étape (sans
   `--take`, tous gardent la valeur des fichiers) ; l'éditeur demande la même chose dans
-  *Fichier › Informations sur le projet › Conflits du journal des transactions*. Les conflits n'attendent
-  que tant que le projet est ouvert : une fois les fichiers écrits (l'éditeur les écrit peu après
-  l'ouverture), les valeurs des fichiers restent. Un second éditeur qui ouvre le dossier rejoint le
+  *Fichier › Informations sur le projet › Conflits du journal des transactions*. Les conflits attendent
+  dans `journal/undecided.json` du dossier jusqu'à ce qu'ils soient tranchés, même après un plantage.
+  Une modification refaite sur des fichiers qu'un autre programme a modifiés est jugée d'après leur
+  état du moment : une étape qui modifierait une page libérée entre-temps, ou un élément protégé
+  entre-temps, est omise en entier. L'étape d'une personne attend parmi les conflits avec la raison ;
+  elle peut être reprise une fois la révision suivante commencée, et attend encore quand d'autres sont
+  reprises. L'étape d'un agent ou d'un autre programme est refusée et nommée dans un avertissement.
+  Un second éditeur qui ouvre le dossier rejoint le
   premier de la même façon et affiche ses modifications ; quand le premier se ferme, le
   second reprend le dossier et son journal.
   `fold_journal` sert au hook pre-commit de git : il demande à l'éditeur d'écrire son

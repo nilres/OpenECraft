@@ -8,7 +8,7 @@ use openecraft_core::allocation::{upgrade, DeviceGroup, DeviceTags, Insertion, P
 use openecraft_core::geom::p;
 use openecraft_core::index::Index;
 use openecraft_core::letter_codes;
-use openecraft_core::model::Project;
+use openecraft_core::model::{member_numbering, Project};
 use openecraft_core::numbering::{self, DeviceNumbering};
 use openecraft_core::ops;
 use openecraft_core::panel;
@@ -340,6 +340,24 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_part_macro,
     },
     CtxSpec {
+        name: "list_part_variants",
+        help: tr_const!("Lists the symbol variants an EPLAN import put on a part of the project: key, name, function type, PLC channel, whether it is the default, whether it can be placed, warnings and unresolved placements"),
+        params: &[param("part", Kind::Str, tr_const!("Part number"))],
+        run: |c, a| list_part_variants(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_part_variant_default",
+        help: tr_const!("Makes a symbol variant of a part of the project the main function: place_part without a variant places it. Another import of the part keeps it the default"),
+        params: &[param("part", Kind::Str, tr_const!("Part number")), param("variant", Kind::Str, tr_const!("Key of the symbol variant (list_part_variants)"))],
+        run: |c, a| change_part_variants(c, a, openecraft_core::parts::Part::set_default_eplan_variant),
+    },
+    CtxSpec {
+        name: "remove_part_variant",
+        help: tr_const!("Takes a symbol variant away from a part of the project; symbols already placed keep it, and another import of the part does not bring it back"),
+        params: &[param("part", Kind::Str, tr_const!("Part number")), param("variant", Kind::Str, tr_const!("Key of the symbol variant (list_part_variants)"))],
+        run: |c, a| change_part_variants(c, a, openecraft_core::parts::Part::remove_eplan_variant),
+    },
+    CtxSpec {
         name: "add_accessories",
         help: tr_const!("Adds the required accessories the parts of a device lack, each as an accessory of the part that requires it"),
         params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
@@ -471,6 +489,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("reuse", Kind::Str, tr_const!("never (a freed number is not given again) or fill_gaps (the lowest free number)")),
             optional_values("insertion", tr_const!("The tag of a symbol placed without one given: number (the next one, default), later (-K1?, to be numbered later) or empty (none; terminals, plugs, PLC cards, device boxes and placed parts are numbered all the same)"), &["number", "later", "empty"]),
             optional_values("paste", tr_const!("Devices the project has already when they are pasted, copied or come with a macro: new (tags of their own, default), keep (the functions join the device of the same tag) or later (devices of their own with -K1?, to be numbered later)"), &PasteTags::KEYS),
+            optional("paste_ask", Kind::Bool, tr_const!("The editor asks at each paste of devices whether it is new, keep or later, with paste as the first choice (default off). Commands never ask, they follow paste or their own tags")),
+            optional("paste_prefix", Kind::Bool, tr_const!("Number in front of the letters of a copy counted when its tag has one (-3M1 gives -4M1 instead of -M1; default off)")),
+            optional("member_scheme", Kind::Str, tr_const!("Numbering scheme (list_member_numberings) for pasted terminals and the pins of pasted plugs, where paste is new; empty: the next free numbers (default)")),
             optional("not_numbered", Kind::Str, tr_const!("Groups of devices that get no number when placed or pasted, separated by commas: general, fluid, boxes, terminals, plugs, plc; empty: all are numbered. Placed devices of these groups get a tag to be numbered later (-K1?), pasted ones keep theirs")),
         ],
         run: device_tags,
@@ -496,7 +517,7 @@ fn reuse_code(r: Reuse) -> &'static str {
 }
 
 fn device_tags_json(s: &DeviceTags) -> Value {
-    json!({ "by_format": s.by_format, "format": s.format, "letters": s.letters, "start": s.start, "step": s.step, "reuse": reuse_code(s.reuse), "insertion": s.insertion.key(), "paste": s.paste.key(), "not_numbered": s.not_numbered.iter().map(|g| g.key()).collect::<Vec<_>>() })
+    json!({ "by_format": s.by_format, "format": s.format, "letters": s.letters, "start": s.start, "step": s.step, "reuse": reuse_code(s.reuse), "insertion": s.insertion.key(), "paste": s.paste.key(), "paste_ask": s.paste_ask, "paste_prefix": s.paste_prefix, "not_numbered": s.not_numbered.iter().map(|g| g.key()).collect::<Vec<_>>(), "member_scheme": s.member_scheme })
 }
 
 fn device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -531,6 +552,21 @@ fn device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     }
     if let Some(v) = a.str("paste") {
         s.paste = PasteTags::from_key(v.trim()).ok_or_else(|| tr_fmt!("Unknown value for paste: {} (new, keep or later)", v))?;
+    }
+    if let Some(v) = a.value("paste_ask") {
+        s.paste_ask = v.as_bool().unwrap_or_default();
+    }
+    if let Some(v) = a.value("paste_prefix") {
+        s.paste_prefix = v.as_bool().unwrap_or_default();
+    }
+    if let Some(v) = a.str("member_scheme").map(str::trim) {
+        if !v.is_empty() {
+            let scheme = ctx.project().library_member_numbering(v).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no numbering scheme {}", v)))?;
+            if !member_numbering::serves_paste(&scheme.rule) {
+                return Err(tr_fmt!("The numbering scheme {} gives designations of a list or of the parts, which a paste cannot use", v));
+            }
+        }
+        s.member_scheme = v.into();
     }
     if let Some(v) = a.str("not_numbered") {
         let group = |k: &str| DeviceGroup::from_key(k).ok_or_else(|| tr_fmt!("Unknown group of devices: {} (general, fluid, boxes, terminals, plugs or plc)", k));
@@ -1021,6 +1057,29 @@ fn set_part_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let m = parts::project_part(prj, number).and_then(|p| openecraft_core::part_macros::of_part(&p));
         let items = m.as_ref().and_then(|m| m.panel(&Default::default())).map_or(0, |p| p.items.len());
         Ok(json!({ "part": number, "macro": m.as_ref().map(|m| &m.name), "symbols": m.as_ref().map_or(0, |m| m.clip.symbols.len()), "panel_items": items }))
+    })
+}
+
+fn list_part_variants(prj: &Project, a: &Args) -> Result<Value, String> {
+    let number = a.req("part").trim();
+    let part = parts::project_part(prj, number).ok_or_else(|| unknown_part(Some(prj), number, None))?;
+    Ok(json!({ "part": number, "variants": openecraft_core::parts::eplan_variants::list(&part) }))
+}
+
+/// Changes the symbol variants of a part of the project with `change`, a rule of `openecraft_parts::eplan_variants`
+/// the part editor uses too.
+fn change_part_variants(ctx: &mut Ctx, a: &Args, change: fn(&mut parts::Part, &str) -> bool) -> Result<Value, String> {
+    let (number, variant) = (a.req("part").trim(), a.req("variant").trim());
+    ctx.edit(|prj| {
+        // With what it inherits; its own record takes the choices only.
+        let mut part = parts::project_part(prj, number).ok_or_else(|| unknown_part(Some(prj), number, None))?.into_owned();
+        if !change(&mut part, variant) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Part {} has no symbol variant {} that can be used", number, variant)));
+        }
+        let own = prj.parts.iter_mut().find(|p| p.number == number).expect("found above");
+        own.eplan_choices = part.eplan_choices;
+        own.drop_removed_eplan_variants();
+        list_part_variants(prj, a)
     })
 }
 

@@ -13,6 +13,7 @@ A new page type needs the built-in type it is based on: {}	Een nieuw paginatype 
 A numbering scheme needs segments, each with a key of its own and a step of 1 or more	Een nummeringsschema heeft segmenten nodig, elk met een eigen sleutel en een stap van 1 of meer
 A page type key is lower case letters, digits and _: {}	Een sleutel van een paginatype bestaat uit kleine letters, cijfers en _: {}
 A page type that connects automatically must be analysed	Een paginatype dat automatisch verbindt, moet geanalyseerd worden
+A password in the options cannot begin or end with a space or have a comma at its end or two in a row	Een wachtwoord in de opties mag niet met een spatie beginnen of eindigen en geen komma aan het einde of twee komma's achter elkaar hebben
 A pipe run keeps its corners: remove it and add it anew	Een leidingtracé behoudt zijn hoeken: verwijder het en voeg het opnieuw toe
 A report definition named {} exists already	Er bestaat al een rapportdefinitie met de naam {}
 A routing rule needs a cable duct, routing path or door crossing to run through or to avoid	Een routeringsregel heeft een kabelgoot, routeringspad of deurovergang nodig om doorheen te lopen of te vermijden
@@ -63,7 +64,6 @@ Adds the symbols of a KiCad symbol library to the symbols of the project; symbol
 Adds, replaces or removes a profile: a connector with the column names the other system uses	Voegt een profiel toe, vervangt of verwijdert het: een connector met de kolomnamen die het andere systeem gebruikt
 After it instead of before	Erna in plaats van ervoor
 Air-termination rod: its name	Opvangstaaf: de naam
-Aligns items, spaces them evenly, lines devices up on a rail or copies items in a pattern	Lijnt elementen uit, verdeelt ze gelijkmatig, plaatst apparaten op een rij op een rail of kopieert elementen in een patroon
 Aligns symbols, texts and graphics to a common edge or centre; connected wire ends follow	Lijnt symbolen, teksten en grafiek uit op een gemeenschappelijke rand of middenlijn; aangesloten draadeinden volgen mee
 All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit	Alle punten van de hartlijn in de plattegrond van het gebouw (x, z in mm), van het begin tot de uitgang
 Allow renaming onto an identifier in use: both become one	Hernoemen naar een gebruikte aanduiding toestaan: beide worden één
@@ -347,7 +347,6 @@ Draw wires in their colour	Draden in hun kleur tekenen
 Draw wires to the connection points facing its free arms	Draden tekenen naar de aansluitpunten tegenover zijn vrije armen
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Tekenschaal: werkelijke lengte per millimeter op de pagina, bijv. 50 voor 1 : 50 (afmetingen van vormen, nieuwe maatvoeringen)
 Draws a circuit from a description on a new page	Tekent een stroomkring volgens een beschrijving op een nieuwe pagina
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Tekent een functie van een apparaat nog een keer, bijv. eenlijnig of op een overzichtspagina: het nieuwe symbool toont de gegevens ervan. Een functie die alleen eenlijnig is getekend, krijgt zo haar meerlijnige symbool. Het weergavetype volgt uit de pagina en het symbool. Met enclosure in plaats van page en symbol plaatst het het apparaat van een hoofdfunctie in de kastlay-out
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Tekent een pagina als SVG zoals de voorvertoning haar toont; opties: zwart-wit, gecentreerd op elementen, met de elementen van lagen die niet worden afgedrukt, zonder kruisverwijzingen (elk standaard uit)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Tekent een gebied met een omtrek van willekeurige vorm: de apparaten waarvan de hoofdfunctie erin ligt krijgen zijn structuuraanduidingen in plaats van die van de pagina
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Tekent een draad tussen twee aansluitpunten, bijv. -K1:A1 naar -S1:14 (#id:pin bij dubbelzinnige, de naam bij potentialen, 1, 2… bij punten zonder benaming)
@@ -447,7 +446,6 @@ Further device tags of the loop, separated by commas or blanks	Verdere apparaata
 Further parameters of the export as name=value, separated by commas (see list_exports), e.g. harness=-WH1	Verdere parameters van de export als naam=waarde, gescheiden door komma's (zie list_exports), bijv. harness=-WH1
 Fuse overview	Zekeringenoverzicht
 Gap between devices side by side	Afstand tussen apparaten naast elkaar
-Gap between the devices on the rail in mm	Tussenruimte tussen de apparaten op de rail in mm
 General always comes last: {}	General komt altijd als laatste: {}
 Generates a report as table	Genereert een rapport als tabel
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genereert een eenlijnschema van de vermogensapparaten van het schema die er nog geen hebben, op een nieuwe overzichtspagina na een pagina
@@ -478,7 +476,7 @@ Gives the item numbers of the project's symbols or function definitions a number
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Geeft het perceel een weerjaar voor het daglicht van de ruimtes over een jaar (calculate_daylight_year): de tekst van een weerbestand (EPW) met de straling van zon en hemel in elk van de 8760 uren van een jaar, of, waar geen bestand van de plaats beschikbaar is, een jaar samengesteld uit heldere, half bewolkte en bewolkte dagen op een breedtegraad en een lengtegraad, dat het weer van geen enkele plaats is. De verlichtingssterkte die de helft van de daglichturen van het jaar haalt wordt die van het perceel (set_daylight). Geeft het daglicht van het perceel met de plaats van het jaar, zijn zonuren en wat het een vlak op de grond toestuurt
 Greatest distance of the conductor holders, mm (default 1000)	Grootste afstand van de geleiderhouders, mm (standaard 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Grootste afstand van de dakhaken langs een rail (vrijstaand: van de palen langs een tafel) in mm
-Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Rastergrootte van de pagina in mm, een van de rastergroottes van de editor (Beeld › Rastergrootte), waarop de editor op die pagina vangt (alleen schema-, overzichts- en grafische pagina's); 0: geen eigen, de rastergrootte van de gebruiker geldt
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor and the commands snap to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies in the editor and 4 mm in the commands	Rastergrootte van de pagina in mm, een van de rastergroottes van de editor (Beeld › Rastergrootte), waarop de editor en de opdrachten op die pagina vangen (alleen schema-, overzichts- en grafische pagina's); 0: geen eigen, in de editor geldt de rastergrootte van de gebruiker, in de opdrachten 4 mm
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Groepeert elementen tot een samenstel dat samen wordt geselecteerd en verplaatst; zonder naam verlaten de elementen hun samenstellen
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Te genereren groepen, jokertekens toegestaan (-X*, -W1); leeg: alle
 Handle of the item: start (left or top edge), center (default) or end of the rail clip of a device; top_left, top, top_right, left, middle, right, bottom_left, bottom or bottom_right of its back; hole1, hole2 … for the drill holes of its part	Grijppunt van het element: start (linker- of bovenrand), center (standaard) of end van de railclip van een apparaat; top_left, top, top_right, left, middle, right, bottom_left, bottom of bottom_right van de achterkant; hole1, hole2 … voor de boorgaten van het artikel
@@ -584,7 +582,7 @@ Join the device of the new tag when it exists: functions, parts and data go to i
 Jumper number	Brugnummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Verbindingen behouden (standaard): aangesloten draden rekken mee, verplaatste draden blijven op de aansluitpunten en draden waar ze eindigen; false maakt ze los
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Beschermingsgraad behouden: warmtewisselaar of koelaggregaat in plaats van filterventilatoren
-Keep the position as given instead of rounding it to 4 mm	De positie laten zoals opgegeven in plaats van op 4 mm af te ronden
+Keep the position as given instead of rounding it to the grid of the page	De positie laten zoals opgegeven in plaats van op het raster van de pagina af te ronden
 Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Bewaart het hele project als controlepunt: vermeld en vergeleken met de revisies, zonder er een vrij te geven, pagina's te vergrendelen of een revisie-index te bezetten; met discard verwijdert het het controlepunt met die naam. Geeft de controlepunten weer
 Key figures of the project and a list of its device tags	Kengetallen van het project en een lijst van de apparaataanduidingen
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Kengetallen van het project: pagina's, symbolen, draden, apparaten, artikelen, kabels en controleresultaten
@@ -1037,6 +1035,7 @@ Part of the conductors (round wire; empty: generic)	Artikel van de geleiders (ro
 Part of the key or name	Deel van de sleutel of naam
 Part of the rod (empty: the one of its material and diameter)	Artikel van de staaf (leeg: dat van zijn materiaal en diameter)
 Part {} has no function with a symbol	Artikel {} heeft geen functie met symbool
+Part {} has no symbol variant {} that can be used	Artikel {} heeft geen bruikbare symboolvariant {}
 Parts phased out or discontinued	Uitlopende of niet meer leverbare artikelen
 Pass ids or pages	Geef ID's of pagina's op
 Path function text: function text of the functions in its column that have none	Padfunctietekst: functietekst van de functies in de kolom ervan die er geen hebben
@@ -1498,6 +1497,7 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	Het perceel heeft geen weerjaar (set_weather)
 The plugin program did not answer within {} s and was stopped	Het pluginprogramma heeft niet binnen {} s geantwoord en is gestopt
 The plugin program failed: {}	Het pluginprogramma is mislukt: {}
+The point is the active one of its safety channel pair	Het punt is het actieve van zijn veiligheidskanaalpaar
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	De punten van zijn hartlijn in de plattegrond van de ruimte (x, z in mm), van het begin tot de uitgang; zonder: van het midden van de ruimte tot zijn deur
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Het potentiaal loopt door de polen (1 naar 2, 3 naar 4, N naar N'): de draden erna krijgen zijn kleur en doorsnede; zonder opgave zoals het functiesjabloon het heeft
 The program as Structured Text	Het programma als gestructureerde tekst
@@ -1514,6 +1514,7 @@ The regions that contain a point or a symbol, innermost first, and the structure
 The replacement table {} is used by the format of {}: after this change no standard of the project would have it	De vervangingstabel {} wordt gebruikt door de opmaak van {}: na deze wijziging zou geen norm van het project deze hebben
 The report definition {} is used by {}: after this change no standard of the project would have it	De rapportdefinitie {} wordt gebruikt door {}: na deze wijziging zou geen norm van het project deze hebben
 The report scheme {} is used by {}: after this change no standard of the project would have it	Het rapportschema {} wordt gebruikt door {}: na deze wijziging zou geen norm van het project het hebben
+The report {} has no column with device tags	Het rapport {} heeft geen kolom met apparaataanduidingen
 The rotation must be 0, 90, 180 or 270	De draaiing moet 0, 90, 180 of 270 zijn
 The scheme names columns the report does not have: {}	Het schema noemt kolommen die het rapport niet heeft: {}
 The segments in their order: objects with a key (a segment points is compared with the connection points of the item), a name shown for it (default: that of the shipped segment of the key) and the step of new numbers (default 1)	De segmenten in hun volgorde: objecten met een sleutel key (een segment points wordt vergeleken met de aansluitpunten van het item), een getoonde naam name (standaard: die van het meegeleverde segment met de sleutel) en de stap step van nieuwe nummers (standaard 1)

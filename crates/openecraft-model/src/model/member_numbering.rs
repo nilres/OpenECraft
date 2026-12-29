@@ -43,6 +43,20 @@ pub fn remove(prj: &mut Project, name: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// The rule for what a paste brings, by the scheme the project names for it (`DeviceTags::member_scheme`): none without
+/// one, or with one that is gone or cannot serve.
+pub fn for_paste(prj: &Project) -> Option<Numbering> {
+    let name = &prj.device_tags.member_scheme;
+    let rule = &prj.library_member_numbering(name).filter(|_| !name.is_empty())?.rule;
+    serves_paste(rule).then(|| Numbering { open_only: false, keep_plc: false, sort: false, ..rule.clone() })
+}
+
+/// Whether a paste can be numbered by the rule: a list of designations is used up by the first one, and what is pasted
+/// fills no template yet.
+pub fn serves_paste(rule: &Numbering) -> bool {
+    rule.designations.is_empty() && !rule.by_part && rule.problem().is_none()
+}
+
 /// The sequence the numbers are given in.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -211,6 +225,9 @@ pub struct Numbering {
     /// Start, step, prefix, suffix, letters and gaps say nothing then. Empty: numbers.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub designations: Vec<String>,
+    /// The designations the function templates of the parts name for what fills them, before the list and the numbers.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub by_part: bool,
 }
 
 impl Default for Numbering {
@@ -230,6 +247,7 @@ impl Default for Numbering {
             fill_gaps: true,
             sort: false,
             designations: Vec::new(),
+            by_part: false,
         }
     }
 }

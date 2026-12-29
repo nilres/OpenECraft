@@ -8,6 +8,7 @@ fn shop_machine() -> Machine {
     m.dialect = Dialect::Template;
     m.template = "extension = mpf\n[drill]\nX{x} Y{y}\n".into();
     m.exceptions = vec![Exception { diameter: 4.1, tool: 4 }];
+    m.program_name = "{enclosure_number}{number:3}".into();
     m.time_factor = 1.15;
     m
 }
@@ -40,6 +41,7 @@ fn a_wrong_file_is_refused() {
     assert!(changed(|v| v["machine"]["tools"][0]["diameter"] = 0.into()).unwrap_err().contains("no size"));
     assert!(changed(|v| v["machine"]["tools"][1]["number"] = 1.into()).unwrap_err().contains("used twice"));
     assert!(changed(|v| v["machine"]["exceptions"][0]["tool"] = 99.into()).is_err());
+    assert!(changed(|v| v["machine"]["program_name"] = "same".into()).is_err());
     assert!(changed(|v| v["machine"]["template"] = "[drill]\nX{nothing}".into()).unwrap_err().contains("line 2"));
 }
 

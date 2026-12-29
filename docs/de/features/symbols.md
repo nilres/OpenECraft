@@ -80,9 +80,21 @@ bleiben. Befehle: `make_symbol_variant` und `remove_symbol_variant`.
 
 Bei gedrückter Strg-Taste bleibt das zu platzierende Symbol stehen, und der Zeiger um es herum wählt die Variante: die erste
 über ihm, die anderen im Uhrzeigersinn. *Als Standard* im Symboleditor bestimmt, mit welcher Variante eine neue Platzierung
-beginnt; die platzierten Symbole behalten die, mit der sie gezeichnet sind. Befehl: `set_default_symbol_variant`. Ein Rechtsklick
+beginnt; die platzierten Symbole behalten die, mit der sie gezeichnet sind. Befehl: `set_default_symbol_variant`. *Als Standard
+in der Bibliothek* tut es für alle Symbole der Bibliothek mit dieser Variante (`set_default_library_variant`). Ein Rechtsklick
 auf das Symbol im Einfügezentrum zeigt seine Varianten, und ein Klick auf eine platziert das Symbol darin. Der Symboleditor zeigt
 das nächste Symbol in derselben Variante oder meldet, dass es sie nicht hat.
+
+Ein Symbol kann außerdem eine Variante für **Kontaktspiegel** haben (*Neue Variante › Kontaktspiegel*). Der Kontaktspiegel einer
+Spule oder einer anderen Hauptfunktion zeichnet den Kontakt damit statt mit dem üblichen Zeichen: liegend, wie sie gezeichnet
+ist (der erste Anschlusspunkt links: *Um 270° gedreht* für einen stehenden Kontakt), die Mitte zwischen ihren Anschlusspunkten in der Zeile, verkleinert, wo sie zu groß ist. Auch eine Hilfsfunktion, die kein Kontakt ist,
+übernimmt sie. Sie zählt nicht zu den acht, wird nie platziert, und ihre Texte entfallen: Die Bezeichnungen kommen vom Kontakt. Ein nicht
+platzierter Kontakt eines Artikels behält das übliche Zeichen. Befehle: `make_symbol_variant` und `remove_symbol_variant` mit `image` als Variante.
+
+Jede Variante kann eine eigene **Eigenschaftsanordnung** haben (Symboleditor, *Eigenschaftsanordnung*; in den Eigenschaften eines
+platzierten Symbols *Standard für Variante*), ohne eigene hat sie die des Symbols. Eine neue Platzierung erhält sie. Ein platziertes
+Symbol mit der Standardanordnung seiner Variante übernimmt beim Wechsel der Variante die der anderen und behält die an ihm geänderten Texte;
+ein anders angeordnetes bleibt, wie es ist. Befehl: `set_default_property_scheme` mit der Variante im Schlüssel (`user:lamp?variant=B`).
 
 Die Liste der Normen des Projekts entscheidet, wie die mitgelieferten Symbole gezeichnet
 werden (Befehl `set_standards`, mit `--kind symbol` auch nur für Symbole): mit `ch` vorn
@@ -121,7 +133,7 @@ die Simulation sie wie zuvor behandeln. Für alle Platzierungen auf einmal liste
 die die Seiten verwenden: **In das Projekt kopieren und alle N Platzierungen bearbeiten** zeichnet jede von ihnen mit einer
 Kopie, ein Rückgängig-Schritt (`copy_symbol_for_all`); Platzierungen auf freigegebenen Seiten, auf Seiten, die ein anderer
 Benutzer hält, und auf Seiten, die ein Arbeitsabschnitt behält, bleiben, wie sie sind; der Editor nennt vorher, wie viele ein Abschnitt behält.
-**Aus Zeichnung oder Bild…** importiert eine Zeichnung (DXF, DWG, SVG) oder ein Bild (PNG, JPEG): ein Dialog
+**Importieren… › Zeichnung oder Bild (DXF, DWG, SVG, PNG, JPEG)…** importiert eine Zeichnung (DXF, DWG, SVG) oder ein Bild (PNG, JPEG): ein Dialog
 fragt nach der Größe (Maßstab, Breite oder Höhe; die Proportionen bleiben) und ob daraus ein neues, nach der Datei
 benanntes Symbol wird oder ob sie an das geöffnete angehängt wird. Ein Bild wird zu einem Bild von 40 mm Breite,
 wenn nichts anderes gewählt ist, eine Zeichnung zu ihren Linien, Formen und Texten; die linke obere
@@ -129,8 +141,8 @@ Ecke ist der Einfügepunkt, die Anschlusspunkte werden danach darauf gesetzt. De
 `create_symbol_from_image` tut dasselbe (nicht für DWG) mit einer eigenen Größe und benannten
 Anschlusspunkten (`pins` als `VIN:0,8;GND:40,8`, in mm von der linken oberen Ecke, y nach
 unten, im 4-mm-Raster, jeder mit eigenem Namen und eigenem Punkt); er antwortet mit dem,
-was dem Symbol noch fehlt. Gefüllte Formen einer Zeichnung bleiben nur gefüllt, wenn sie
-schwarz oder fast schwarz sind; hellere werden zu Umrissen. Eine Bilddatei darf bis zu
+was dem Symbol noch fehlt. Die Formen einer Zeichnung behalten
+ihre Farben, Linienbreiten und Linienarten. Eine Bilddatei darf bis zu
 4 MiB groß sein.
 **DXF:** *Exportieren… › Das ausgewählte Symbol als DXF-Zeichnung* schreibt das ganze
 Symbol für andere CAD-Programme: Linien, Umrisse, Kreise, Füllungen und Texte mit ihren Farben und
@@ -145,6 +157,18 @@ liest eine solche Zeichnung zurück, auch nach Änderungen in einem CAD-Programm
 Zeichnung jedes anderen Programms als Grafik eines neuen Symbols; enthält das geöffnete
 Symbol Objekte, fragt der Editor, ob die Zeichnung daran angehängt wird. Eine Zeichnung
 darf bis zu 5 MB und 50.000 Objekte haben.
+**SVG:** *Exportieren… › Das ausgewählte Symbol als SVG-Zeichnung* schreibt das Symbol für Zeichenprogramme
+und Webseiten, seine Bilder in der Datei. *Importieren… › Zeichnung oder Bild (DXF, DWG, SVG, PNG, JPEG)…* liest eine solche Zeichnung als ganzes
+Symbol zurück, mit Anschlusspunkten und Einstellungen, auch wenn ein anderes Programm sie geändert hat. Die Texte
+neben einem Anschlusspunkt sind seine Bezeichnung und seine Felder; wer sie ändert, ändert den Anschlusspunkt:
+`DESIGNATION_SIDE` (`auto`, `left`, `right`, `above`, `below`), `CONTACT_DIRECTION` (`all` oder einige von
+`up right down left`), `INTERNAL` (`yes`, `no`), `FLUID_PORT` (`none`, `supply`, `pressure`, `working`, `exhaust`,
+`return`, `pilot`, `suction`, `leakage`, `measuring`, `passage`) und `WHEN` (seine Bedingung). Eine kopierte Gruppe
+ist ein neuer Anschlusspunkt. Inkscape zeigt die Ebenen *Graphics*, *Bridges* und *Connection points*; eine Linie auf
+*Bridges* von einem Anschlusspunkt zu einem anderen ist eine Brücke. Mit *Rasterpunkte* kommt das
+Raster als gesperrte Ebene dazu, die nicht importiert wird.
+Aus anderen Zeichnungen
+kommen Verläufe als Umrisse; Transparenz, Filter und Masken werden nicht gelesen.
 Ein ausgewähltes Element zeigt **Griffe** wie die Formen einer Seite: die Ecken und
 Kantenmitten von Rechtecken, die Ecken von Bildern (das Seitenverhältnis bleibt), die
 Enden und Eckpunkte von Linien und Polylinien, Enden und Mitte eines Bogens, vier Punkte eines Kreises für seinen

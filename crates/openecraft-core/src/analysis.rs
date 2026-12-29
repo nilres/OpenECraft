@@ -169,10 +169,10 @@ impl QueryDb {
     }
 
     /// How often the query of this name ran its function since the first build (the
-    /// queries of the index, the netlists, the panels and the harnesses; names are unique), for tests
+    /// queries of the index, the netlists, the panels, the 3D routing and the harnesses; names are unique), for tests
     /// and the profile of the session.
     pub fn recomputed(&self, name: &str) -> usize {
-        self.queries.recomputed(name) + self.index.recomputed(name) + self.panels.recomputed(name) + self.harnesses.lock().map_or(0, |h| h.recomputed(name))
+        self.queries.recomputed(name) + self.index.recomputed(name) + self.panels.recomputed(name) + self.routing.recomputed(name) + self.harnesses.lock().map_or(0, |h| h.recomputed(name))
     }
 
     /// Another project comes: a report page of it does not show the last table of the one before ([`Analysis::behind`]).

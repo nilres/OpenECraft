@@ -1,7 +1,7 @@
 //! A machine as a file (JSON), to take its tools, exceptions and program format to another project.
 
 use super::machines::{Exception, Machine, Tool, ToolKind};
-use super::{machines, template};
+use super::{machines, program_names, template};
 use openecraft_i18n::{tr, tr_fmt};
 use serde_json::{json, Value};
 
@@ -58,12 +58,13 @@ pub fn check(m: &Machine) -> Result<(), String> {
         }
     }
     machines::check_exceptions(m)?;
+    program_names::check(m)?;
     template::check(m)
 }
 
 /// A machine that writes every setting there is.
 fn complete() -> Machine {
-    Machine { tools: vec![Tool::default()], exceptions: vec![Exception::default()], template: "-".into(), ..Default::default() }
+    Machine { tools: vec![Tool::default()], exceptions: vec![Exception::default()], template: "-".into(), program_name: "-".into(), ..Default::default() }
 }
 
 /// The keys of `v` that `known` does not have, each once; the entries of a list are compared with the first one known.

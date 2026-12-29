@@ -192,6 +192,13 @@ fn the_pane_counts_the_holding_tabs() {
     assert_eq!(tabs(&session), 0);
     one_step(&mut session, "machining_strategy", |s| run_named(s, &plugins, "machining_strategy", json!({ "tab_width": 2 })).unwrap());
     assert_eq!(tabs(&session), 4);
+    let rework = |s: &Session| sheet_rows(&s.prj, 0).into_iter().filter_map(|r| r.rework).collect::<Vec<_>>();
+    assert!(rework(&session).is_empty());
+    let (ctx, mut st) = (egui::Context::default(), MachiningUi::default());
+    one_step(&mut session, "machining_strategy", |s| click(&ctx, "Rework program", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    let [(name, content)] = &rework(&session)[..] else { panic!("one program") };
+    let made = handoff::programs(&session.prj, 0).unwrap().into_iter().find(|p| p.name == *name).unwrap();
+    assert_eq!((name.as_str(), content), ("CAB1_plate_rework.nc", &made.content));
 }
 
 #[test]
@@ -199,12 +206,16 @@ fn a_machine_with_a_template_is_stored_and_a_wrong_one_is_not() {
     let mut machine = machines::get(&demo_project(), "drill_mill_iso").unwrap();
     machine.dialect = machines::Dialect::Template;
     machine.template = "extension = mpf\n[drill]\nX{x} Y{y}\n".into();
+    machine.program_name = "{enclosure_number}{number:3}".into();
     assert_eq!(machine_problem(&machine), None);
     let mut session = Session::new(demo_project(), None);
     one_step(&mut session, "set_cnc_machine", |s| run_named(s, &plugins(), "set_cnc_machine", machine_args(&machine)).unwrap());
     assert_eq!(session.prj.layout.manufacturing.machines, [machine.clone()]);
     let plate = sheet_rows(&session.prj, 0).into_iter().find_map(|r| r.program).unwrap();
-    assert!(plate.0.ends_with(".mpf"), "{}", plate.0);
+    assert!(plate.0.starts_with("100") && plate.0.ends_with(".mpf"), "{}", plate.0);
+    machine.program_name = "{sheet}".into();
+    assert!(machine_problem(&machine).is_some());
+    machine.program_name.clear();
     machine.template = "[drill]\nX{z}\n".into();
     assert!(machine_problem(&machine).unwrap().contains("line 2"));
 }

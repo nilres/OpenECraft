@@ -873,7 +873,6 @@ Digits	Cifre
 Dimension	Målsætning
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Rettet T-stykke: hvor tre ledere mødes, angiver det den enhed, forbindelsens to ledere udgår fra, og rækkefølgen af deres mål
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Rettet krydsning: forbinder de to ledere, der krydser hinanden der; hver ende af dens linje forbindes først ligeud og derefter på tværs
-Direction in a chain	Retning i kæden
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Gitternords retning, mod uret set ovenfra fra anlæggets bagside (-z)
 Direction of view	Synsretning
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Retning, modulerne vender mod, mod uret set ovenfra (0: fremad)
@@ -966,6 +965,7 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	Tegn le
 Drawing (DXF, DWG)	Tegning (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Tegneområde {} x {} mm, kolonnebredde {} mm
 Drawing as new page	Tegning som ny side
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Tegning eller billede (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Tegninger og billeder (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Tegnes som et forbindelsespunkt; føringen bevares
 Drawn form	Tegnet formular
@@ -1098,6 +1098,10 @@ Export library…	Eksportér bibliotek…
 Export macros (JSON)…	Eksportér makroer (JSON)…
 Export marking (CSV)…	Eksportér mærkater (CSV)…
 Export marking (Excel)…	Eksportér mærkater (Excel)…
+Export profile	Eksportprofil
+Export profile {} deleted	Eksportprofilen {} er slettet
+Export profile {} saved	Eksportprofilen {} er gemt
+Export profile {} saved, without the password	Eksportprofilen {} er gemt, uden adgangskoden
 Export settings…	Eksportér indstillinger…
 Export symbol table (CSV)…	Eksportér symboltabel (CSV)…
 Export the messages as CSV	Eksportér meddelelserne som CSV
@@ -1209,7 +1213,6 @@ Freeze route	Fastlås føring
 From / to	Fra / til
 From a region that contains it	Fra et område, der indeholder det
 From a template file…	Fra en skabelonfil…
-From drawing or image…	Fra tegning eller billede…
 From row to row; 0: free of shade in winter	Fra række til række; 0: skyggefrit om vinteren
 From the 3D routing	Fra 3D-føringen
 From the arrow	Efter pilen
@@ -1429,6 +1432,7 @@ In the middle of the first wire	Midt på den første ledning
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Midt på den forreste eller højre tagflade, på fladt tag hældt fremad; flyt det til sin plads
 In the project	I projektet
 In the structure of the current page	I den aktuelle sides struktur
+Include manually set numbers	Medtag manuelt angivne numre
 Incoming point	Indgående punkt
 Increment	Trinstørrelse
 Index	Indeks
@@ -1474,6 +1478,7 @@ Inverter or charge controller (devices with PV input data)	Inverter eller ladere
 Isolines	Isolinjer
 It stands through the working plane: the points in it are no part of the plane	Det står gennem arbejdsplanet: punkterne i det er ikke en del af planet
 It takes the place of the bundled template of this name.	Den træder i stedet for den medfølgende skabelon med dette navn.
+Item number	Elementnummer
 Items copied: {}	Kopierede elementer: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Kopierede elementer: {} (udeladte enheder: {}, en enhed placeres kun én gang)
 Items cut: {}	Klippede elementer: {}
@@ -1505,6 +1510,7 @@ Keep the luminaires on the ceiling	Behold armaturerne på loftet
 Keep the values	Behold værdierne
 Keep this route when recalculating, as long as it is still possible	Bevar denne føring ved genberegning, så længe den stadig er mulig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Holder siden fast: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Gemmer indstillingerne under dette navn i stedet for dem, profilen med dette navn har; en adgangskode gemmes aldrig
 Kept changes	Gemte ændringer
 Kept in the settings file of the user and used by every project.	Gemmes i brugerens indstillingsfil og bruges af hvert projekt.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Gemmes i brugerens indstillingsfil. Et projekt kan angive sit eget antal fortryd-trin; navnet og de seneste projekter er indstillinger for denne computer.
@@ -2133,7 +2139,6 @@ Otherwise from the plant layout, or next to the other line-ups	Ellers fra anlæg
 Out since {} (pages locked)	Udtaget siden {} (sider låst)
 Outer diameter (e.g. 8 mm) or DN	Udvendig diameter (f.eks. 8 mm) eller DN
 Outer walls	Ydervægge
-Outgoing point	Udgående punkt
 Outlets	Stikkontakter
 Outlets, switches, heating	Udtag, afbrydere, varme
 Outlines	Omrids
@@ -3200,6 +3205,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin venstre side mod den valgtes højre side; ledninger føres mellem dem gennem kabelgennemføringer
 The enclosures bayed with this one beside it, as they stand in the line-up	Skabene, der er sammenbygget med dette, ved siden af det, som de står i rækken
 The endpoint cannot start: {}	Slutpunktet kan ikke starte: {}
+The export profile {} belongs to another export: choose another name	Eksportprofilen {} hører til en anden eksport: vælg et andet navn
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den flade på skabet, som pladen er parallel med: dens plads og afstand måles på og fra den flade
 The file could not be imported as parts.	Filen kunne ikke importeres som artikler.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har ingen af de formater, som artikler læses fra: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-pakken fra en kapslingskonfigurator.
@@ -3249,6 +3255,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makroen har overskrevet værdier, der var ændret i hånden: {}
 The macro {} does not hold a whole page	Makroen {} indeholder ikke en hel side
 The main project is closed: nothing can be copied into it.	Hovedprojektet er lukket: intet kan kopieres ind i det.
+The merge or update of a branch of {} needs your answer in the Project branches pane	Fletningen eller opdateringen af en gren i {} kræver dit svar i panelet Project branches
 The messages are those of an earlier state: check the project again before exporting them	Meddelelserne er fra en tidligere tilstand: kontrollér projektet igen, før du eksporterer dem
 The messages of the project check go along with the request	Projektkontrollens meddelelser følger med anmodningen
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Visningens midte på siden i mm fra tegneområdets øverste venstre hjørne; ellers ved siden af de andre visninger
@@ -3368,6 +3375,7 @@ The service answered with an error: {}	Tjenesten svarede med en fejl: {}
 The service cannot be reached: {}	Tjenesten kan ikke nås: {}
 The service is busy or the limit of the account is reached ({}): {}	Tjenesten er optaget, eller kontoens grænse er nået ({}): {}
 The service refused the key ({}): {}	Tjenesten afviste nøglen ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Indstillingerne i dette vindue, gemt i projektet under et navn; Filer › Eksport og kommandolinjen udfører eksporten med dem
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Den andel af dagslyset, som snavs efterlader på vinduernes glas: 0.9 for vinduer, der rengøres, 1 for rent glas
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Den andel af stoffet, der er åbninger: der går lyset lige igennem, og solen med det
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Den andel af brugstimerne, hvor dagslyset alene når den krævede belysningsstyrke, i middel over arbejdsplanet
@@ -3455,7 +3463,7 @@ Timing diagram	Tidsdiagram
 Timing diagram (SVG)	Tidsdiagram (SVG)
 Title block by page type	Tegningshoved pr. sidetype
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tegningshoved for sider med denne ramme, der ikke vælger et, f.eks. et smallere til A4 stående
-Title blocks and report schemes (JSON, DXF, DWG)	Tegningshoveder og rapportskemaer (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Tegningshoveder og rapportskemaer (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Tegningshoveder, plotrammer og sideskabeloner
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Tegningshoveder, rapportskemaer og tegningsrammer, som alle projekter deler på komponentserveren (Komponenter › Komponentserver)
 Title or standard, e.g. VDE 0100-600	Titel eller standard, f.eks. VDE 0100-600
@@ -3605,6 +3613,8 @@ What it may do	Hvad det må
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Hvad dets enheder er til (IEC 81346-2): giver dem bogstaverne fra projektets skema og lader kontrollen sammenligne deres mærkninger
 What should be checked or changed?	Hvad skal kontrolleres eller ændres?
 What the copy holds	Hvad kopien indeholder
+What waited for the files of the project was not done: another project or branch is shown there now	Det, der ventede på projektets filer, blev ikke udført: et andet projekt eller en anden gren vises der nu
+What waited for the files of the project was not done: the window closes	Det, der ventede på projektets filer, blev ikke udført: vinduet lukkes
 What's new in OpenECraft {}	Nyt i OpenECraft {}
 Wheel and touch	Hjul og berøring
 Wheel: zoom · drag: move · click on a room: its floor plan	Hjul: zoom · træk: flyt · klik på et rum: dets plantegning

@@ -297,6 +297,17 @@ los muestran.
   --only_kinds --only_items --with_enclosure --freeze`.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
 
+## Disponer, juntar y encajar
+
+Las propiedades del montaje de varios elementos seleccionados los alinean, los reparten por igual y los
+**juntan**: uno al lado del otro hacia la izquierda, la derecha, arriba o abajo, con una separación. El
+elemento más exterior de ese lado se queda, y los elementos de filas distintas se juntan fila por fila.
+*Encajar entre* alarga o acorta los carriles, canaletas y barras seleccionados en ambos extremos hasta la
+canaleta más cercana en su camino, o si no hasta el borde, con una separación; lo que está montado en ellos
+se queda donde está. *Longitud* da a todos una sola longitud. El comando es `arrange_panel_items` con las
+acciones `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`,
+`fit_bottom` (un solo extremo) y `length`.
+
 ## Comprobaciones de colisión y de límites
 
 Solapamientos, fuera de la placa, demasiado profundo para la envolvente incluida una
@@ -476,6 +487,13 @@ La herramienta se levanta sobre cada puente, que tiene por tanto el grosor de la
 círculo cuenta como un borde. Si solo uno o dos puentes sujetaran una pieza, cada uno de sus bordes recibe uno más, para que no se incline. El plan y el panel cuentan los puentes (`tabs`), que se quitan a mano, y
 nombran un recorte que no tiene sitio para uno. Los recortes punzonados no reciben ninguno.
 
+*Programa de repaso* hace un segundo programa para cada uno que deja puentes (`machining_strategy
+rework=true`, `cnc_program rework=true`). Fresa solo donde estaban los puentes, de modo que no queda
+ningún resto que limar. **Corta los puentes, así que una pieza que aún está en la chapa se suelta:
+sáquela o sujétela antes.** El programa se detiene para ello antes de empezar, y el panel lo dice. Su nombre termina en `_rework`, o como usted lo fije. Una plantilla necesita una sección
+`[rework]` con la parada, y el plan dice cuándo no la tiene. Las punzonadoras y las listas CSV no tienen
+repaso.
+
 Una máquina cuyo control pide otra cosa recibe su propio formato de programa: *Plantilla propia* como
 formato (`set_cnc_machine dialect=template template="…"`), que empieza con el formato ISO como ejemplo.
 La plantilla es un texto: ajustes (`extension`, `decimals`, `trailing_zeros`, `whole_point`,
@@ -491,6 +509,13 @@ el proyecto cuando se aplica. Si el proyecto tiene otra máquina del mismo id, s
 como máquina nueva* conserva ambas. Los comandos son la exportación `cnc_machine` e
 `import_cnc_machine`, que solo sustituye una máquina con `replace=true`. Los ajustes que esta versión no
 conoce se nombran y se omiten.
+
+*Nombres de los programas* de una máquina dice cómo se llaman sus archivos, para un control que solo
+admite nombres cortos o números (`set_cnc_machine program_name="{enclosure_number}{number:3}"`). Los
+marcadores son `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` y `{number}`,
+el lugar de la chapa en su armario; `{number:3}` tiene tres cifras. Un nombre debe distinguir los
+armarios y las chapas. Un programa Heidenhain lleva el mismo nombre en su texto, y una
+plantilla lo tiene como `{program}`.
 
 Para una máquina que lee un dibujo, *Datos CN en DXF y DWG* en la misma ventana fija la capa y
 el color del contorno, los taladros, las roscas, los espárragos soldados y los recortes. Un

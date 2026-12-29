@@ -1,0 +1,151 @@
+use super::*;
+use crate::geom::p;
+use crate::parts::{FunctionTemplate, PartRef};
+use std::cell::Cell;
+
+/// `n` circuits, each on a page of its own: +24V → breaker → cable → PLC card → valve; `direct`: the cable between the
+/// potential and the breaker.
+fn circuits(n: usize, direct: bool) -> Project {
+    let mut prj = Project::new_default();
+    for (number, kind, data) in [("CARD", FnKind::Generic, "Current consumption: 50 mA"), ("VALVE", FnKind::Valve, "Current consumption: 500 mA")] {
+        prj.parts.push(Part { number: number.into(), functions: vec![FunctionTemplate::new(kind, "")], tech_data: data.into(), ..Default::default() });
+    }
+    prj.parts.push(Part { number: "FUSE".into(), functions: vec![FunctionTemplate::new(FnKind::Breaker1, "1 2")], current: "6 A".into(), ..Default::default() });
+    let empty = prj.pages[0].clone();
+    for c in 0..n {
+        if c > 0 {
+            let mut page = empty.clone();
+            page.id = prj.new_id();
+            page.name = format!("{}", c + 1);
+            prj.pages.push(page);
+        }
+        let symbols = [("pot_24", 20.0, String::new(), "+24V", ""), ("cb1", 60.0, format!("-F{c}"), "", "FUSE"), ("plcbox_do8", 140.0, format!("-A{c}"), "", "CARD"), ("valve", 220.0, format!("-Y{c}"), "", "VALVE")];
+        for (key, y, tag, label, part) in symbols {
+            let id = prj.new_id();
+            let pins = prj.symbol(key).unwrap().pins.iter().map(|x| x.label.to_string()).collect();
+            if !part.is_empty() {
+                prj.devices.entry(tag.clone()).or_default().parts.push(PartRef { number: part.into(), count: 1, ..Default::default() });
+            }
+            prj.pages[c].symbols.push(SymbolInst { id, sym: key.into(), pos: p(60.0, y), tag, label: label.into(), pins, ..Default::default() });
+        }
+        let at = |prj: &Project, s: usize, pin: &str| {
+            let s = &prj.pages[c].symbols[s];
+            prj.symbol(&s.sym).unwrap().pin_world(s.pins.iter().position(|x| x == pin).unwrap(), s.pos, s.rot, s.mirror)
+        };
+        for (a, b, cable) in [((0, ""), (1, "1"), direct), ((1, "2"), (2, "L+"), !direct), ((2, "0"), (3, "A1"), false)] {
+            let mut w = Wire { id: prj.new_id(), a: at(&prj, a.0, a.1), b: at(&prj, b.0, b.1), ..Default::default() };
+            if cable {
+                w.set_cable(format!("-W{c}"));
+                w.core = "1".into();
+            }
+            prj.pages[c].wires.push(w);
+        }
+        let id = prj.new_id();
+        prj.cables.push(Cable { id, tag: format!("-W{c}"), cores: "1 2".into(), cross_section: "1.5 mm²".into(), length: 5.0, ..Default::default() });
+    }
+    prj
+}
+
+#[test]
+fn the_work_grows_with_the_project_not_with_its_square() {
+    for direct in [false, true] {
+        let steps = |n: usize| {
+            let prj = circuits(n, direct);
+            let conns = crate::netlist::connections(&prj, &Netlist::build(&prj, true), &Netlist::build(&prj, false));
+            STEPS.with(|s| s.set(0));
+            let drops = cable_drops(&prj, &conns);
+            // Straight on a potential of several pages the drawing does not tell the connections of the cable.
+            let right = |d: &CableDrop| if direct { d.untraced } else { d.current.is_some_and(|i| (i - 0.55).abs() < 0.001) };
+            assert!(drops.len() == n && drops.iter().all(right), "{:?}", drops[0]);
+            STEPS.with(Cell::get)
+        };
+        let (few, many) = (steps(10), steps(80));
+        // Ten points on a common net have nine connections.
+        assert!(few > 0 && many <= 9 * few, "{direct}: {few} steps for 10 circuits, {many} for 80");
+    }
+}
+
+#[test]
+fn the_fed_side_is_looked_for_on_the_page_not_on_the_net_of_all_pages() {
+    let steps = |n: usize| {
+        let prj = circuits(n, true);
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        let conns = crate::netlist::connections(&prj, &nl, &open);
+        let (joined, turned) = (Joined::new(&prj, &conns), fed_at_even(&prj, &nl));
+        let search = Search::new(&prj, &conns, &joined, &turned, &nl, &open);
+        STEPS.with(|s| s.set(0));
+        let on: Vec<&Connection> = conns.iter().filter(|c| !c.cable.is_empty()).collect();
+        on.iter().for_each(|c| _ = search.drawn_side(c));
+        (on.len(), STEPS.with(Cell::get))
+    };
+    let ((a, few), (b, many)) = (steps(10), steps(80));
+    // As much for each cable, however many pages have the potential.
+    assert!(a > 0 && few > 0 && many * a <= few * b, "{few} steps for {a} cables, {many} for {b}");
+}
+
+#[test]
+fn a_net_fed_by_many_supplies_is_walked_once() {
+    let steps = |n: usize| {
+        let mut prj = circuits(n, false);
+        for c in 0..n {
+            let pins = prj.symbol("psu").unwrap().pins.iter().map(|x| x.label.to_string()).collect();
+            let def = prj.symbol("psu").unwrap();
+            let plus = def.pins.iter().position(|x| x.label == "L+" || x.label == "+").unwrap();
+            // Its plus on the connection point of the potential of the page.
+            let pot = &prj.pages[c].symbols[0];
+            let (at, own) = (prj.symbol(&pot.sym).unwrap().pin_world(0, pot.pos, pot.rot, pot.mirror), def.pin_world(plus, p(300.0, 200.0), 0, false));
+            let id = prj.new_id();
+            prj.pages[c].symbols.push(SymbolInst { id, sym: "psu".into(), pos: p(300.0, 200.0), tag: format!("-T{c}"), pins, ..Default::default() });
+            let id = prj.new_id();
+            prj.pages[c].wires.push(Wire { id, a: at, b: own, ..Default::default() });
+        }
+        let nl = Netlist::build(&prj, true);
+        let plus = nl.nets.iter().find(|x| x.name == "+24V").unwrap();
+        assert!(plus.pins.len() >= 3 * n, "{} points on +24V for {n} supplies", plus.pins.len());
+        STEPS.with(|s| s.set(0));
+        fed_at_even(&prj, &nl);
+        STEPS.with(Cell::get)
+    };
+    let (few, many) = (steps(10), steps(80));
+    assert!(few > 0 && many <= 9 * few, "{few} steps for 10 supplies, {many} for 80");
+}
+
+#[test]
+fn a_motor_is_looked_up_once_not_in_all_symbols() {
+    let steps = |n: usize| {
+        let mut prj = Project::new_default();
+        prj.parts.push(Part { number: "MOTOR".into(), functions: vec![FunctionTemplate::new(FnKind::Motor3, "")], current: "3 A".into(), ..Default::default() });
+        prj.parts.push(Part { number: "SWITCH".into(), functions: vec![FunctionTemplate::new(FnKind::MotorProtection, "")], current: "2.5 - 4 A".into(), ..Default::default() });
+        for c in 0..n {
+            let x = 60.0 + 100.0 * c as f32;
+            for (key, y, tag, part) in [("mps3", 60.0, format!("-Q{c}"), "SWITCH"), ("motor3", 160.0, format!("-M{c}"), "MOTOR")] {
+                let id = prj.new_id();
+                let pins = prj.symbol(key).unwrap().pins.iter().map(|x| x.label.to_string()).collect();
+                prj.devices.entry(tag.clone()).or_default().parts.push(PartRef { number: part.into(), count: 1, ..Default::default() });
+                prj.pages[0].symbols.push(SymbolInst { id, sym: key.into(), pos: p(x, y), tag, pins, ..Default::default() });
+            }
+            let at = |s: usize, pin: &str| {
+                let s = &prj.pages[0].symbols[2 * c + s];
+                prj.symbol(&s.sym).unwrap().pin_world(s.pins.iter().position(|x| x == pin).unwrap(), s.pos, s.rot, s.mirror)
+            };
+            let (a, b) = (at(0, "2"), at(1, "U1"));
+            let id = prj.new_id();
+            prj.pages[0].wires.push(Wire { id, a, b, ..Default::default() });
+        }
+        let nl = Netlist::build(&prj, true);
+        STEPS.with(|s| s.set(0));
+        let found = motor_overloads(&prj, &nl);
+        assert!(found.len() == n && found.iter().all(|o| o.motors.len() == 1), "{found:?}");
+        let all = STEPS.with(Cell::get);
+        all - count_fed(&prj, &nl)
+    };
+    let (few, many) = (steps(10), steps(80));
+    assert!(few > 0 && many <= 9 * few, "{few} steps for 10 motors, {many} for 80");
+}
+
+/// The steps of [`fed_at_even`] alone.
+fn count_fed(prj: &Project, nl: &Netlist) -> usize {
+    let before = STEPS.with(Cell::get);
+    fed_at_even(prj, nl);
+    STEPS.with(Cell::get) - before
+}

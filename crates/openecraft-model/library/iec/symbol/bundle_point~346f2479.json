@@ -1,0 +1,52 @@
+{
+  "id": "73af60fee279d1621fa84e1f0997335a",
+  "name": "Bundle connection point",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "bundle_point",
+  "item": {
+    "name": "Bundle connection point",
+    "key": "bundle_point",
+    "library": "",
+    "letter": "",
+    "func": "Interruption",
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": false,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 0, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Field": {
+          "kind": "Label",
+          "pos": {"x": 1, "y": 0.6},
+          "size": 2.5,
+          "anchor": "Left"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 0},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "potentials"
+  }
+}

@@ -882,7 +882,6 @@ Digits	Basamak
 Dimension	Ölçü
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Yönlü T parçası: üç telin birleştiği yerde bağlantının iki telinin çıktığı cihazı ve hedeflerinin sırasını belirler
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Yönlü kesişme: orada kesişen iki teli bağlar; çizgisinin her ucu önce düz, sonra enine bağlanır
-Direction in a chain	Zincirdeki yön
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Grid kuzeyinin yönü, üstten bakıldığında tesisin arkasından (-z) saat yönünün tersine
 Direction of view	Bakış yönü
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Modüllerin baktığı yön, yukarıdan bakıldığında saat yönünün tersine (0: öne doğru)
@@ -975,13 +974,16 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	Telleri
 Drawing (DXF, DWG)	Çizim (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Çizim alanı {} x {} mm, sütun genişliği {} mm
 Drawing as new page	Yeni sayfa olarak çizim
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Çizim veya resim (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Çizimler ve resimler (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Bağlantı noktası olarak çizilir; yönlendirme kalır
 Drawn form	Çizilmiş form
 Draws chosen placements of a symbol throughout the project with another symbol in one undo step, without selecting them on the pages	Bir sembolün seçilen yerleşimlerini tüm projede sayfalarda seçmeden tek bir geri alma adımında başka bir sembolle çizer
 Draws the function of the selected symbol once more, e.g. on a single-line or overview page: the new symbol shows its data	Seçili sembolün fonksiyonunu bir kez daha çizer, örn. tek hatlı veya genel bakış sayfasında: yeni sembol onun verilerini gösterir
 Draws the pages and the 3D views with OpenGL 3 / WebGL 2, much faster for large pages and rooms; off: drawn by the processor	Sayfaları ve 3B görünümleri OpenGL 3 / WebGL 2 ile çizer, büyük sayfalarda ve odalarda çok daha hızlıdır; kapalı: işlemci çizer
+Draws the selected symbols, texts, pictures and shapes over the next one of their kind that overlaps them	Seçili sembolleri, metinleri, resimleri ve şekilleri kendi türünden, onlarla örtüşen bir sonrakinin üzerine çizer
 Draws the selected symbols, texts, pictures and shapes over the others of their kind	Seçili sembolleri, metinleri, resimleri ve şekilleri kendi türündeki diğerlerinin üzerine çizer
+Draws the selected symbols, texts, pictures and shapes under the next one of their kind that overlaps them	Seçili sembolleri, metinleri, resimleri ve şekilleri kendi türünden, onlarla örtüşen bir sonrakinin altına çizer
 Draws the selected symbols, texts, pictures and shapes under the others of their kind	Seçili sembolleri, metinleri, resimleri ve şekilleri kendi türündeki diğerlerinin altına çizer
 Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used	Tablo yerine şeridi klemensleri ve köprüleriyle, kabloları damarlarıyla veya bakır baraları atölye için çizer; formun sütunları kullanılmaz
 Draws the symbol larger or smaller; its texts keep their size and connected wires follow	Sembolü daha büyük veya küçük çizer; metinleri boyutunu korur ve bağlı teller onu izler
@@ -1108,6 +1110,10 @@ Export library…	Kütüphaneyi dışa aktar…
 Export macros (JSON)…	Makroları dışa aktar (JSON)…
 Export marking (CSV)…	İşaretlemeyi dışa aktar (CSV)…
 Export marking (Excel)…	Etiketlemeyi dışa aktar (Excel)…
+Export profile	Dışa aktarma profili
+Export profile {} deleted	{} dışa aktarma profili silindi
+Export profile {} saved	{} dışa aktarma profili kaydedildi
+Export profile {} saved, without the password	{} dışa aktarma profili parola olmadan kaydedildi
 Export settings…	Ayarları dışa aktar…
 Export symbol table (CSV)…	Sembol tablosunu dışa aktar (CSV)…
 Export the messages as CSV	Mesajları CSV olarak dışa aktar
@@ -1220,7 +1226,6 @@ Freeze route	Güzergâhı dondur
 From / to	Başlangıç / hedef
 From a region that contains it	Onu içeren bir bölgeden
 From a template file…	Bir şablon dosyasından…
-From drawing or image…	Çizimden veya resimden…
 From row to row; 0: free of shade in winter	Sıradan sıraya; 0: kışın gölgesiz
 From the 3D routing	3D güzergâhtan
 From the arrow	Oka göre
@@ -1441,6 +1446,7 @@ In the middle of the first wire	İlk telin ortasına
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Ön veya sağ çatı yüzeyinin ortasında, düz çatıda öne eğimli; yerine taşıyın
 In the project	Projede
 In the structure of the current page	Geçerli sayfanın yapısında
+Include manually set numbers	Manuel olarak ayarlanan numaraları dahil et
 Incoming point	Gelen nokta
 Increment	Artış
 Index	Dizin
@@ -1486,6 +1492,7 @@ Inverter or charge controller (devices with PV input data)	İnvertör veya şarj
 Isolines	İzoçizgiler
 It stands through the working plane: the points in it are no part of the plane	Çalışma düzleminden geçer: içindeki noktalar düzlemin parçası değildir
 It takes the place of the bundled template of this name.	Bu adlı birlikte gelen şablonun yerini alır.
+Item number	Öğe numarası
 Items copied: {}	Kopyalanan öğeler: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Kopyalanan öğeler: {} (atlanan cihazlar: {}, bir cihaz yalnızca bir kez yerleştirilir)
 Items cut: {}	Kesilen öğeler: {}
@@ -1517,6 +1524,7 @@ Keep the luminaires on the ceiling	Armatürleri tavanda tut
 Keep the values	Değerleri koru
 Keep this route when recalculating, as long as it is still possible	Yeniden hesaplarken, mümkün olduğu sürece bu güzergâhı koru
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Sayfayı yerinde tutar: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Ayarları bu adla, bu addaki profilin ayarlarının yerine saklar; parola hiçbir zaman saklanmaz
 Kept changes	Saklanan değişiklikler
 Kept in the settings file of the user and used by every project.	Kullanıcının ayar dosyasında tutulur ve her proje tarafından kullanılır.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Kullanıcının ayar dosyasında tutulur. Bir proje kendi geri alma adımı sayısını belirleyebilir; ad ve son projeler bu bilgisayarın ayarlarıdır.
@@ -2147,7 +2155,6 @@ Otherwise from the plant layout, or next to the other line-ups	Aksi halde tesis 
 Out since {} (pages locked)	{} tarihinden beri dışarıda (sayfalar kilitli)
 Outer diameter (e.g. 8 mm) or DN	Dış çap (ör. 8 mm) veya DN
 Outer walls	Dış duvarlar
-Outgoing point	Çıkan nokta
 Outlets	Prizler
 Outlets, switches, heating	Prizler, anahtarlar, ısıtma
 Outlines	Dış hatlar
@@ -2338,6 +2345,7 @@ Point	Nokta
 Point {}	Nokta {}
 Points	Noktalar
 Points of the centre line	Orta çizginin noktaları
+Points with the same name are connected	Aynı adlı noktalar bağlıdır
 Polygon	Çokgen
 Polyline	Çoklu çizgi
 Port	Bağlantı noktası
@@ -2693,6 +2701,7 @@ Run the simulation to record its timing diagram.	Zaman diyagramını kaydetmek i
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	PLC'nin girişlerini, çıkışlarını ve değişkenlerini izlemek ve elle ayarlamak için simülasyonu başlatın.
 Runs through {} points	{} noktadan geçer
 SVG drawing	SVG çizimi
+SVG import failed: {}	SVG içe aktarma başarısız: {}
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1 güvenlik fonksiyonları: bir kanalın cihazları, kategorisi, tanı kapsamı ve yıllık çalışma sayısıyla her alt sistem (giriş, mantık, çıkış). Cihazlar, parçalarının PL / PFHd, MTTFd veya B10d değerleriyle hesaba katılır.
 Same number for the same part	Aynı ürün için aynı numara
 Save a selection under this name with another variant to add one.	Varyant eklemek için bir seçimi bu adla ve başka bir varyantla kaydedin.
@@ -3084,6 +3093,7 @@ Switches to this workspace with its panes at their default places	Bu çalışma 
 Switches, push buttons and room thermostats	Anahtarlar, butonlar ve oda termostatları
 Symbol editor	Sembol düzenleyici
 Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)	Sembol kütüphanesi (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)
+Symbol library file…	Sembol kütüphanesi dosyası…
 Symbol to replace	Değiştirilecek sembol
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Bu sayfadaki semboller ve teller çizilir ancak değerlendirilmez (cihaz, bağlantı veya rapor yok).
 Symbols placed next get this device tag (contacts are numbered on)	Bundan sonra yerleştirilen semboller bu cihaz etiketini alır (kontaklar numaralandırılmaya devam eder)
@@ -3219,6 +3229,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Pano sol tarafıyla seçilen panonun sağ tarafına dayanır; teller aralarında kablo geçişlerinden geçer
 The enclosures bayed with this one beside it, as they stand in the line-up	Bu kabine yan yana eklenmiş kabinler, sırada durdukları gibi
 The endpoint cannot start: {}	Uç nokta başlatılamıyor: {}
+The export profile {} belongs to another export: choose another name	{} dışa aktarma profili başka bir dışa aktarmaya ait: başka bir ad seçin
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Sacın paralel olduğu pano yüzeyi: yeri ve uzaklığı bu yüzey üzerinde ve bu yüzeyden ölçülür
 The file could not be imported as parts.	Dosya parça olarak içe aktarılamadı.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Dosya, parçaların okunduğu biçimlerden hiçbiri değil: CSV, JSON, BMEcat, EPLAN XML, EDZ veya bir pano yapılandırıcısının ZIP paketi.
@@ -3268,6 +3279,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makro, elle değiştirilen değerlerin üzerine yazdı: {}
 The macro {} does not hold a whole page	{} makrosu sayfanın tamamını içermiyor
 The main project is closed: nothing can be copied into it.	Ana proje kapalı: içine hiçbir şey kopyalanamaz.
+The merge or update of a branch of {} needs your answer in the Project branches pane	{} projesindeki bir dalın birleştirilmesi veya güncellenmesi Project branches panelinde yanıtınızı bekliyor
 The messages are those of an earlier state: check the project again before exporting them	İletiler önceki bir duruma ait: dışa aktarmadan önce projeyi yeniden kontrol edin
 The messages of the project check go along with the request	Proje kontrolünün mesajları istekle birlikte gönderilir
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Görünüşün sayfadaki ortası, çizim alanının sol üst köşesinden mm cinsinden; aksi halde diğer görünüşlerin yanında
@@ -3284,6 +3296,7 @@ The nearest of 255 colours instead of the exact one; black and white become the 
 The new features of every version of OpenECraft, one page per version	OpenECraft'ın her sürümünün yeni özellikleri, sürüm başına bir sayfa
 The new symbol cuts {} wires	Yeni sembol {} teli kesiyor
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Sonraki tıklama veya yazılan nokta bu sayfanın temel noktası olur: durum çubuğu koordinatları ona göre gösterir ve yazılan x y ondan başlar; !x y sayfa noktası yazar
+The next point is placed with this type; placed points keep theirs · {} other type · {} turns it	Sonraki nokta bu tiple yerleştirilir; yerleştirilenler kendi tipini korur · {} öbür tip · {} döndürür
 The object belongs to option {}, which is switched off.	Nesne, kapalı olan {} seçeneğine ait.
 The object has changed in the meantime	Nesne bu arada değişti
 The open project already has your version	Açık projede zaten sizin sürümünüz var
@@ -3382,14 +3395,17 @@ The selected devices side by side on the selected rail, from its left end	Seçil
 The selected elements have different values; a click gives all of them the value of the first	Seçili elemanların değerleri farklı; tıklayınca hepsine ilkinin değeri verilir
 The selected objects have no property in common; choose one kind in the list above.	Seçili nesnelerin ortak özelliği yok; yukarıdaki listeden bir tür seçin.
 The selected symbol as DXF drawing	Seçili sembol DXF çizimi olarak
+The selected symbol as SVG drawing	Seçili sembol SVG çizimi olarak
 The selected title block as DWG drawing	Seçili antet DWG çizimi olarak
 The selected title block as DXF drawing	Seçili antet DXF çizimi olarak
+The selected title block as SVG drawing	Seçili antet SVG çizimi olarak
 The selection, or the whole page when nothing is selected	Seçim veya hiçbir şey seçili değilse tüm sayfa
 The service answered with an error ({}): {}	Hizmet bir hatayla yanıt verdi ({}): {}
 The service answered with an error: {}	Hizmet bir hatayla yanıt verdi: {}
 The service cannot be reached: {}	Hizmete ulaşılamıyor: {}
 The service is busy or the limit of the account is reached ({}): {}	Hizmet meşgul veya hesabın sınırına ulaşıldı ({}): {}
 The service refused the key ({}): {}	Hizmet anahtarı reddetti ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Bu pencerenin projede bir adla saklanan ayarları; Dosya › Dışa aktar ve komut satırı dışa aktarmayı bunlarla yapar
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Pencerelerin camındaki kirin bıraktığı gün ışığı payı: temizlenen pencereler için 0,9, temiz cam için 1
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Kumaşın açıklık olan payı: orada ışık düz devam eder, güneş de onunla birlikte
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Yalnızca gün ışığının gerekli aydınlık şiddetine ulaştığı kullanım saatlerinin payı, çalışma düzlemi üzerinde ortalama olarak
@@ -3477,7 +3493,7 @@ Timing diagram	Zaman diyagramı
 Timing diagram (SVG)	Zaman diyagramı (SVG)
 Title block by page type	Sayfa türüne göre antet
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Bu çerçeveye sahip ve antet seçmeyen sayfaların antedi, ör. A4 dikey için daha dar bir antet
-Title blocks and report schemes (JSON, DXF, DWG)	Antetler ve rapor şemaları (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Antetler ve rapor şemaları (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Antetler, çizim çerçeveleri ve sayfa şablonları
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Parça sunucusunda tüm projelerin paylaştığı antetler, rapor şemaları ve çizim çerçeveleri (Parçalar › Parça sunucusu)
 Title or standard, e.g. VDE 0100-600	Başlık veya standart, ör. VDE 0100-600
@@ -3628,6 +3644,8 @@ What it may do	Neler yapabilir
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Cihazlarının ne işe yaradığı (IEC 81346-2): onlara projenin şemasındaki harfleri verir ve kontrolün etiketlerini karşılaştırmasını sağlar
 What should be checked or changed?	Ne kontrol edilmeli veya değiştirilmeli?
 What the copy holds	Kopyanın içeriği
+What waited for the files of the project was not done: another project or branch is shown there now	Projenin dosyalarını bekleyen işlem yapılmadı: orada artık başka bir proje veya dal gösteriliyor
+What waited for the files of the project was not done: the window closes	Projenin dosyalarını bekleyen işlem yapılmadı: pencere kapanıyor
 What's new in OpenECraft {}	OpenECraft {} sürümündeki yenilikler
 Wheel and touch	Tekerlek ve dokunma
 Wheel: zoom · drag: move · click on a room: its floor plan	Tekerlek: yakınlaştır · sürükle: kaydır · odaya tıkla: kat planı
@@ -3795,6 +3813,7 @@ from the wire	telden
 given	verilmiş
 horizontal	yatay
 if	eğer
+incoming	gelen
 inherited	devralınır
 inherited from region {}	{} bölgesinden devralındı
 inherited from structure box {}	{} yapı kutusundan devralındı
@@ -3826,6 +3845,7 @@ not on it any more	artık üzerinde değil
 not translated into {}	{} diline çevrilmedi
 only here: taking over removes it	yalnızca burada: aktarmak onu kaldırır
 only there: taking over adds it	yalnızca orada: aktarmak onu ekler
+outgoing	giden
 own class	kendi sınıfı
 pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) sayfa 9'u 09 olarak, pad(n, 3) sayacı üç basamakla yazar.
 part number	parça numarası

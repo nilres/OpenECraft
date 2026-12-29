@@ -11,6 +11,7 @@ use crate::session::Session;
 use crate::style::Level;
 use openecraft_api::Plugins;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_core::model::Project;
 use openecraft_core::engine::Object;
 use openecraft_core::graphics::{self, DefaultLayers};
 use openecraft_core::index::{Index, Loc};
@@ -29,6 +30,99 @@ use egui::RichText;
 mod attrs;
 pub mod steps;
 use steps::{drawing_step, same, Done, Step};
+
+/// The field of the name of a point, or (`all`) of all points with it.
+fn name_id(point: u64, all: bool) -> egui::Id {
+    egui::Id::unique(("interruption_name", point, all))
+}
+
+/// A name that is handed over with Enter or when the field is left (Escape gives it up), and whether Enter was pressed.
+fn name_field(ui: &mut egui::Ui, point: u64, all: bool, current: &str, hint: &str) -> (Option<String>, bool) {
+    let id = name_id(point, all);
+    let kept = id.with("typed");
+    let mut text = ui.data(|d| d.get_temp::<String>(kept)).unwrap_or_else(|| current.to_string());
+    let field = ui.add(egui::TextEdit::singleline(&mut text).id(id).hint_text(hint).desired_width(120.0));
+    if field.changed() {
+        ui.data_mut(|d| d.insert_temp(kept, text));
+    }
+    if !field.lost_focus() {
+        // What was typed into a field that went away is not for the points selected next.
+        if !field.has_focus() {
+            ui.data_mut(|d| d.remove::<String>(kept));
+        }
+        return (None, false);
+    }
+    let typed = ui.data_mut(|d| d.remove_temp::<String>(kept));
+    let (escape, enter) = ui.input(|i| (i.key_pressed(egui::Key::Escape), i.key_pressed(egui::Key::Enter)));
+    (typed.filter(|t| !escape && t.trim() != current), enter)
+}
+
+/// A word as a label. The catalogs have "Incoming" as the infeed of a board, so the types are translated in lower case.
+fn capitalized(word: &str) -> String {
+    let mut chars = word.chars();
+    chars.next().map_or_else(String::new, |first| first.to_uppercase().chain(chars).collect())
+}
+
+/// The types of the interruption point in one row, each with its picture and name: the one that was clicked.
+fn point_types(ui: &mut egui::Ui, selected: impl Fn(bool) -> bool) -> Option<bool> {
+    let mut clicked = None;
+    for outgoing in [false, true] {
+        let picture = point_preview(ui, Some(outgoing), selected(outgoing));
+        let name = ui.selectable_label(selected(outgoing), capitalized(if outgoing { tr("outgoing") } else { tr("incoming") }));
+        if picture.clicked() || name.clicked() {
+            clicked = Some(outgoing);
+        }
+    }
+    clicked
+}
+
+/// The type of the interruption points `syms` of a page in one row, with a button that takes it away: the step to do.
+pub fn interruption_direction(ui: &mut egui::Ui, prj: &Project, pi: usize, syms: &[usize]) -> Option<Step> {
+    let page = &prj.pages[pi];
+    let directions: Vec<Option<bool>> = syms.iter().map(|&i| references::chain_direction(prj, &page.symbols[i])).collect();
+    let all = |d: Option<bool>| directions.iter().all(|own| *own == d);
+    let row = ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().item_spacing.x = 4.0;
+        let chosen = point_types(ui, |outgoing| all(Some(outgoing)));
+        if !all(None) && icons::button(ui, Icon::Undo, tr("From the arrow")).clicked() {
+            return Some("");
+        }
+        chosen.map(|outgoing| if outgoing { "Outgoing" } else { "Incoming" })
+    });
+    row.response.on_hover_text(tr("In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing."));
+    let rows = syms.iter().map(|&i| (i, page.symbols[i].id)).collect();
+    row.inner.map(|value| Step::InterruptionDirection(pi, rows, value.into()))
+}
+
+/// A type of the interruption point as a button: its arrow to the right, with a dot at the connection point and the
+/// conductor from it.
+fn point_preview(ui: &mut egui::Ui, outgoing: Option<bool>, selected: bool) -> egui::Response {
+    use openecraft_core::symbols::Prim;
+    let side = ui.spacing().interact_size.y + 4.0;
+    let k = side / 6.0;
+    let (resp, painter) = ui.allocate_painter(egui::vec2(9.0 * k, side), egui::Sense::click());
+    let stroke = if selected { ui.visuals().selection.stroke } else { ui.visuals().widgets.inactive.fg_stroke };
+    painter.rect_stroke(resp.rect, 3.0, stroke, egui::StrokeKind::Inside);
+    let Some(def) = openecraft_core::interruption::point_def(outgoing != Some(false)) else { return resp };
+    // The symbol runs down from its connection point; an incoming one lies left of it.
+    let along = if outgoing == Some(false) { -1.0 } else { 1.0 };
+    let at = |x: f32, y: f32| resp.rect.center() + egui::vec2(along * y * k, x * k);
+    let line = egui::Stroke::new(1.5, stroke.color);
+    painter.line_segment([at(0.0, -3.5), at(0.0, 0.0)], line);
+    for prim in &def.prims {
+        match prim {
+            Prim::Line { a, b, .. } => {
+                painter.line_segment([at(a.x, a.y), at(b.x, b.y)], line);
+            }
+            Prim::Poly { pts, .. } => {
+                painter.add(egui::Shape::convex_polygon(pts.iter().map(|q| at(q.x, q.y)).collect(), stroke.color, egui::Stroke::NONE));
+            }
+            _ => {}
+        }
+    }
+    painter.circle_filled(at(0.0, 0.0), 0.55 * k, stroke.color);
+    resp
+}
 
 /// A small T with the diagonal of a variant and the targets numbered as in the
 /// connection symbols of EPLAN (the source port has no number).
@@ -1090,7 +1184,7 @@ pub fn wire_ends(ui: &mut egui::Ui, session: &Session, wire: u64) -> Vec<EndChan
 
 impl PropertiesState<'_> {
     /// Runs the steps of a frame ([`drawing_steps`]), their messages for the window.
-    fn drawing_steps(&mut self, steps: Vec<Step>) -> Vec<Done> {
+    pub fn drawing_steps(&mut self, steps: Vec<Step>) -> Vec<Done> {
         drawing_steps(self.session, self.plugins, steps, &mut self.asked.messages)
     }
 
@@ -1400,6 +1494,20 @@ impl PropertiesState<'_> {
         self.editor.symbol_proto = j;
     }
 
+    /// The type of the interruption points the Place tool places next.
+    pub fn point_tool_properties(&mut self, ui: &mut egui::Ui) {
+        ui.label(RichText::new(tr("Interruption point")).strong());
+        if let Some(outgoing) = ui.horizontal_wrapped(|ui| point_types(ui, |outgoing| self.editor.place_outgoing == outgoing)).inner {
+            self.editor.place_outgoing = outgoing;
+        }
+        let keys = &self.editor.shortcuts;
+        ui.weak(tr_fmt!(
+            "The next point is placed with this type; placed points keep theirs · {} other type · {} turns it",
+            keys.text(crate::shortcuts::Action::NextRouting.id()),
+            keys.cmd_text(crate::commands::Cmd::Rotate)
+        ));
+    }
+
     /// Direction, variant (with a preview of each) and representation of a T-junction,
     /// the orientation of a corner, and the wires of their connection.
     fn junction_properties(&mut self, ui: &mut egui::Ui, id: u64) {
@@ -1462,10 +1570,24 @@ impl PropertiesState<'_> {
         egui::Grid::new("cdprops").num_columns(2).show(ui, |ui| {
             ui.label(tr("Wire number"));
             ui.horizontal(|ui| {
-                ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
+                let r = ui.add(egui::TextEdit::singleline(&mut cd.number).hint_text(tr("not numbered")).desired_width(90.0));
                 super::properties_panel::next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut cd.number);
+                super::carry_over::follow(ui, id, &before.number, &cd.number, &r);
             });
             ui.end_row();
+            ui.label("");
+            let hint = tr("The point gives the wire number only: its other values are taken off it, the wires keep theirs");
+            if ui.checkbox(&mut cd.number_only, tr("Only the wire number")).on_hover_text(hint).changed() {
+                if cd.number_only {
+                    cd.keep_number_only();
+                } else {
+                    conndef::adopt_core(&self.session.prj, &self.session.analysis.open, pi, &mut cd);
+                }
+            }
+            ui.end_row();
+            if cd.number_only {
+                return;
+            }
             ui.label(tr("Cable"));
             let shown = if cd.cable.is_empty() { "(none)".to_string() } else { cd.cable.clone() };
             egui::ComboBox::from_id_salt("cdcable").selected_text(shown).show_ui(ui, |ui| {
@@ -1491,6 +1613,7 @@ impl PropertiesState<'_> {
                 ui.end_row();
             }
         });
+        let carry = super::carry_over::offer(ui, self.session, id, &before.number);
         let taken = on_wire.and_then(|w| Some((existing_connection(ui, self.session, w)?, w)));
         let order = on_wire.and_then(|w| wiring_order(ui, self.session, w));
         let ends = on_wire.map_or_else(Vec::new, |w| wire_ends(ui, self.session, w));
@@ -1501,7 +1624,7 @@ impl PropertiesState<'_> {
         if let Some((connection, line)) = taken {
             steps.push(Step::UseConnection { connection, page: pi, line, t: before.t });
         }
-        steps.extend(order.map(|(name, args)| Step::Run(name, args)));
+        steps.extend(order.into_iter().chain(carry).map(|(name, args)| Step::Run(name, args)));
         steps.extend(merge.map(|w| Step::Run("merge_definition_points", serde_json::json!({ "wires": [w] }))));
         if !same(&cd, &before) {
             steps.push(Step::OpenConnDef { page: pi, before: Box::new(before), after: Box::new(cd) });
@@ -1631,6 +1754,42 @@ impl PropertiesState<'_> {
         self.drawing_steps(edits);
     }
 
+    /// The names of several interruption points: one field for all of them and one for each, from the top and from the
+    /// left. Enter goes on to the next.
+    pub fn interruption_names(&mut self, ui: &mut egui::Ui, pi: usize, syms: &[usize]) {
+        let page = &self.session.prj.pages[pi];
+        let mut points: Vec<(usize, &openecraft_core::model::SymbolInst)> = syms.iter().map(|&i| (i, &page.symbols[i])).collect();
+        points.sort_by(|(_, a), (_, b)| a.pos.y.total_cmp(&b.pos.y).then(a.pos.x.total_cmp(&b.pos.x)));
+        let names: Vec<String> = points.iter().map(|(_, s)| self.session.prj.function_of(s).label.clone()).collect();
+        let same = names.iter().all(|n| *n == names[0]);
+        let rows: Vec<(usize, u64)> = points.iter().map(|&(i, s)| (i, s.id)).collect();
+        let can = self.plugins.command("rename_interruption_points").is_some();
+        let mut step = None;
+        ui.label(RichText::new(tr("Name")).strong()).on_hover_text(tr("Points with the same name are connected"));
+        ui.add_enabled_ui(can, |ui| {
+            egui::Grid::new("point_names").num_columns(2).show(ui, |ui| {
+                ui.label(tr("All"));
+                let all = if same { names[0].as_str() } else { "" };
+                if let Some(name) = name_field(ui, rows[0].1, true, all, if same { "" } else { tr("(several)") }).0 {
+                    step = Some(Step::InterruptionName(pi, rows.clone(), name));
+                }
+                ui.end_row();
+                for (n, (row, name)) in rows.iter().zip(&names).enumerate() {
+                    ui.label((n + 1).to_string());
+                    let (typed, entered) = name_field(ui, row.1, false, name, "");
+                    if let Some(name) = typed {
+                        step = Some(Step::InterruptionName(pi, vec![*row], name));
+                    }
+                    if let Some(next) = rows.get(n + 1).filter(|_| entered) {
+                        ui.memory_mut(|m| m.request_focus(name_id(next.1, false)));
+                    }
+                    ui.end_row();
+                }
+            });
+        });
+        self.drawing_steps(step.into_iter().collect());
+    }
+
     /// Side of the name and cross reference of interruption points (`syms`: their
     /// indices on the page), and a reset of the texts placed by hand.
     pub fn interruption_texts(&mut self, ui: &mut egui::Ui, pi: usize, syms: &[usize]) {
@@ -1648,9 +1807,6 @@ impl PropertiesState<'_> {
         let mut reset = false;
         let mut turned = syms.iter().all(|&i| page.symbols[i].text_along);
         let mut turn = false;
-        let directions: Vec<Option<bool>> = syms.iter().map(|&i| references::chain_direction(&self.session.prj, &page.symbols[i])).collect();
-        let one_direction = directions.iter().all(|d| *d == directions[0]);
-        let mut direction = None;
         let can = self.plugins.command("place_interruption_texts").is_some();
         ui.separator();
         ui.add_enabled_ui(can, |ui| {
@@ -1681,38 +1837,13 @@ impl PropertiesState<'_> {
         } else if syms.len() == 1 {
             ui.weak(tr("Drag the name or the cross reference of the selected point to place it."));
         }
-        ui.horizontal(|ui| {
-            ui.label(tr("Direction in a chain")).on_hover_text(tr(
-                "In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.",
-            ));
-            let title = |d: Option<bool>| match d {
-                None => tr("From the arrow"),
-                Some(false) => tr("Incoming point"),
-                Some(true) => tr("Outgoing point"),
-            };
-            egui::ComboBox::from_id_salt("intr_direction").selected_text(if one_direction { title(directions[0]) } else { tr("(several)") }).show_ui(ui, |ui| {
-                for d in [None, Some(false), Some(true)] {
-                    if ui.selectable_label(one_direction && directions[0] == d, title(d)).clicked() {
-                        direction = Some(d);
-                    }
-                }
-            });
-        });
         let rows: Vec<(usize, u64)> = syms.iter().map(|&i| (i, page.symbols[i].id)).collect();
         let mut steps = Vec::new();
         if let Some(side) = chosen {
             steps.push(Step::InterruptionSide(pi, rows.clone(), side, reset));
         }
         if turn {
-            steps.push(Step::InterruptionAlong(pi, rows.clone(), turned));
-        }
-        if let Some(d) = direction {
-            let value = match d {
-                None => "",
-                Some(false) => "Incoming",
-                Some(true) => "Outgoing",
-            };
-            steps.push(Step::InterruptionDirection(pi, rows, value.into()));
+            steps.push(Step::InterruptionAlong(pi, rows, turned));
         }
         self.drawing_steps(steps);
     }
@@ -1880,7 +2011,7 @@ impl PropertiesState<'_> {
                 }
             }
             let (apply_scheme, save_scheme) = scheme_row(ui, self.plugins, s, &current, &schemes);
-            let make_default = default_button(ui, self.plugins, s);
+            let make_default = default_button(ui, self.plugins, &self.session.prj, s);
             let mut drop_scheme = None;
             if !unused.is_empty() {
                 egui::CollapsingHeader::new(tr_fmt!("Unused schemes: {}", unused.len())).id_salt("unused schemes").show(ui, |ui| {
@@ -1895,8 +2026,8 @@ impl PropertiesState<'_> {
                 });
             }
             // The schemes come after the symbol: they take it as drawn.
-            if make_default {
-                steps.push(Step::DefaultScheme(s.library_key().to_string(), s.scheme.clone()));
+            if let Some(key) = make_default {
+                steps.push(Step::DefaultScheme(key, s.scheme.clone()));
             }
             if let Some(name) = drop_scheme {
                 steps.push(Step::DropScheme(name));
@@ -1965,12 +2096,23 @@ fn scheme_row(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, s: &SymbolIn
     (apply, save)
 }
 
-/// The button that makes the scheme of a symbol the default of its kind; whether it was clicked.
-fn default_button(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, s: &SymbolInst) -> bool {
+/// The buttons that make the scheme of a symbol the default of its kind or of its drawn variant alone; the key of what was clicked.
+fn default_button(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, prj: &Project, s: &SymbolInst) -> Option<String> {
     let can = plugins.command("set_default_property_scheme").is_some();
-    ui.horizontal(|ui| {
+    ui.vertical(|ui| {
+        let mut clicked = None;
         let button = ui.add_enabled(!s.scheme.is_empty() && can, egui::Button::new(tr("Default for this symbol kind"))).on_hover_text(tr("New symbols of this kind get the properties of this scheme"));
-        command_hint(button, can).clicked()
+        if command_hint(button, can).clicked() {
+            clicked = Some(s.library_key().to_string());
+        }
+        if let Some(key) = prj.variant_key(&s.sym) {
+            let letter = openecraft_core::symlib::inputs::values_of(&key).remove(openecraft_core::symlib::variants::INPUT).unwrap_or_default();
+            let button = ui.add_enabled(!s.scheme.is_empty() && can, egui::Button::new(tr_fmt!("Default for variant {}", letter))).on_hover_text(tr("New symbols in this variant get the properties of this scheme, whatever the default of the symbol is"));
+            if command_hint(button, can).clicked() {
+                clicked = Some(key);
+            }
+        }
+        clicked
     })
     .inner
 }

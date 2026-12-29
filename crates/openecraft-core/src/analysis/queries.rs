@@ -392,8 +392,8 @@ fn wiring(db: &Db, (): ()) -> Result<(Vec<RoutedWire>, Vec<OpenWire>), Error> {
 fn ends(db: &Db, (): ()) -> Result<Ends, Error> {
     let conns = db.input::<(), Conns>("conns", &())?;
     let mut prj = project(db, &device_pages(db, &conns)?, None)?;
-    // The openings are those of the connection points of the parts of the devices (`panel::opening_depths`).
-    if panel::has_openings(&prj) {
+    // The clamps are those of the connection points of the parts of the devices (`panel::clamps`).
+    if panel::has_clamps(&prj) {
         all_rows(db, &mut prj)?;
     }
     Ok(Ends::new(&prj, &conns))
@@ -543,16 +543,7 @@ impl PanelQueries {
                 continue;
             }
             self.compared += 1;
-            let symbols: Vec<SymbolInst> = p
-                .symbols
-                .iter()
-                .map(|s| {
-                    let mut s = s.clone();
-                    (s.pos, s.rot, s.mirror, s.size, s.label_place, s.xref_place) = (Default::default(), 0, false, None, None, None);
-                    s.outline.clear();
-                    s
-                })
-                .collect();
+            let symbols: Vec<SymbolInst> = p.symbols.iter().map(panel::undrawn).collect();
             // With what tells whether its terminals count (`Project::analysed`).
             let mut page = Page::default();
             (page.kind, page.type_key, page.symbols) = (p.kind, p.type_key.clone(), symbols);

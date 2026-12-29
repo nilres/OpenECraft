@@ -197,7 +197,6 @@ set_comment_request	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
 set_comment_status	gap	reviews	crates/openecraft-panes/src/app/review_ui.rs
 set_floor_plan_area	command	set_floor_plan
 set_grid_connection	command	grid_settings
-set_interruption_direction	command	set_properties
 set_interruption_star	command	set_properties
 set_junction_routing	gap	not certain that update_connection_symbol covers it	crates/openecraft-panes/src/app/drawing_ui/steps.rs
 set_letter_codes	command	letter_schemes
@@ -249,6 +248,7 @@ crates/openecraft-canvas/src/editor.rs::place_row	command	place_symbol
 crates/openecraft-canvas/src/editor.rs::plan_page	gap	moves what an installation plan shows; not certain that set_panel_item covers every kind
 crates/openecraft-canvas/src/editor.rs::rotate_while_dragging	gap	as rotate
 crates/openecraft-canvas/src/editor.rs::select_mouse	command	move_items move_wire_end autoconnect
+crates/openecraft-canvas/src/editor.rs::settle	command	move_items
 crates/openecraft-canvas/src/editor/mounting.rs::drag_items	command	move_panel_items
 crates/openecraft-canvas/src/editor/mounting.rs::mounting_keys	command	move_panel_items delete_panel_items
 crates/openecraft-canvas/src/editor/mounting.rs::turn_mounted	command	arrange_panel_items

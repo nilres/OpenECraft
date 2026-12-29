@@ -8,7 +8,7 @@
 
 use crate::format_lang::Rich;
 use crate::params::{text, Text};
-use openecraft_i18n::{translate, Lang};
+use openecraft_i18n::{tr_const, translate, Lang};
 use std::borrow::Cow;
 
 /// The text of a cell with parts of its own look or link; the cell itself holds the plain text.
@@ -30,8 +30,11 @@ pub struct Table {
     pub targets: Vec<Option<(usize, u64)>>,
     /// The cells of each row that have parts; rows at the end may be missing.
     pub parts: Vec<Vec<CellParts>>,
-    /// Columns holding device tags (report pages may show only some of their aspects).
+    /// Columns holding device tags (report pages may show only some of their aspects). The first
+    /// one shown is where a row links on a report page.
     pub tag_columns: Vec<usize>,
+    /// Further columns holding device tags: the links of the rows do not depend on them.
+    pub other_tag_columns: Vec<usize>,
     /// Columns listing device tags (separated by blanks or commas) whose every tag links
     /// to the main function of its device on a report page; the rows then have no link.
     pub device_link_columns: Vec<usize>,
@@ -86,6 +89,11 @@ impl Table {
         }
     }
 
+    /// Every column holding device tags.
+    pub fn all_tag_columns(&self) -> impl Iterator<Item = usize> + '_ {
+        self.tag_columns.iter().chain(&self.other_tag_columns).copied()
+    }
+
     /// The cells of a row that have parts.
     pub fn parts_of(&self, row: usize) -> &[CellParts] {
         self.parts.get(row).map(Vec::as_slice).unwrap_or_default()
@@ -103,7 +111,7 @@ impl Table {
 
     /// The table without rows, with its tag, device link, tree, on-demand and unit columns (for tables built from it).
     pub fn clone_layout(&self) -> Table {
-        Table { tag_columns: self.tag_columns.clone(), device_link_columns: self.device_link_columns.clone(), tree_column: self.tree_column, on_demand: self.on_demand.clone(), units: self.units.clone(), ..Default::default() }
+        Table { tag_columns: self.tag_columns.clone(), other_tag_columns: self.other_tag_columns.clone(), device_link_columns: self.device_link_columns.clone(), tree_column: self.tree_column, on_demand: self.on_demand.clone(), units: self.units.clone(), ..Default::default() }
     }
 
     /// The headers in the current language.
@@ -151,13 +159,28 @@ impl Table {
     }
 }
 
+/// The columns with the lengths of cables in the two units a project can choose: one column with two headers.
+const LENGTHS: [[&str; 2]; 4] = [
+    [tr_const!("Length (m)"), tr_const!("Length (ft)")],
+    [tr_const!("Total length (m)"), tr_const!("Total length (ft)")],
+    [tr_const!("Longest cable (m)"), tr_const!("Longest cable (ft)")],
+    [tr_const!("Drum length (m)"), tr_const!("Drum length (ft)")],
+];
+
+/// The header of the same column in the other unit of cable lengths.
+pub fn other_unit(header: &str) -> Option<&'static str> {
+    LENGTHS.iter().find_map(|[m, ft]| if *m == header { Some(*ft) } else { (*ft == header).then_some(*m) })
+}
+
 /// True if a name stored in a form means this header: the key itself or one of its
-/// translations (forms written before the keys were stable hold translated names).
+/// translations (forms written before the keys were stable hold translated names), also
+/// that of the column in the other unit ([`other_unit`]), so that a form fits both.
 pub fn header_matches(header: &Text, name: &str) -> bool {
-    match header {
-        Cow::Borrowed(key) => *key == name || Lang::ALL.iter().any(|l| translate(key, *l) == name),
+    let means = |key: &'static str| key == name || Lang::ALL.iter().any(|l| translate(key, *l) == name);
+    (match header {
+        Cow::Borrowed(key) => means(key),
         Cow::Owned(s) => s == name,
-    }
+    }) || other_unit(header).is_some_and(means)
 }
 
 #[cfg(test)]

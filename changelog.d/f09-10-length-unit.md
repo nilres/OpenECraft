@@ -1,0 +1,1 @@
+- **Unit of cable lengths:** *Connections › Wire crossings…* chooses metres or feet for the lengths in the window *Cables* and in the reports of cables (overview, connections, totals with drums, sizing). Report forms made with one unit work with the other. The delivery length of a cable part may be given in feet (`500 ft`). On the command line and over MCP: `cable_length_unit`

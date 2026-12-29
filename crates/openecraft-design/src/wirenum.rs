@@ -49,15 +49,19 @@ pub fn through(prj: &Project, units: &[Cow<Net>]) -> Vec<Through> {
     if !prj.strips.values().any(|d| d.same_number) {
         return Vec::new();
     }
-    // (page, symbol) of a feed-through terminal -> the units at each of its connection points.
-    let mut at: HashMap<(usize, usize), HashMap<usize, Vec<usize>>> = HashMap::new();
+    let pieces = prj.pieces();
+    let all = prj.pages.iter().enumerate().filter(|_| !pieces.is_empty()).flat_map(|(pi, pg)| pg.symbols.iter().enumerate().map(move |(si, s)| (s.id, (pi, si))));
+    let distributed: HashMap<u64, (usize, usize)> = all.filter(|(id, _)| pieces.contains_key(id)).collect();
+    // (page, symbol) of a feed-through terminal -> the units at each of its connection points, those of its pieces too.
+    let mut at: HashMap<(usize, usize), HashMap<PinRef, Vec<usize>>> = HashMap::new();
     for (u, unit) in units.iter().enumerate() {
         for p in &unit.pins {
             let Some(s) = prj.pages.get(p.page).and_then(|pg| pg.symbols.get(p.sym)) else { continue };
-            if !prj.strips.get(&s.tag).is_some_and(|d| d.same_number) || !prj.symbol(&s.sym).is_some_and(|d| s.func(&d).is_feedthrough()) {
+            if !prj.strips.get(&s.tag).is_some_and(|d| d.same_number) || !prj.symbol(&s.sym).is_some_and(|d| s.passes_on(&d)) {
                 continue;
             }
-            let pin = at.entry((p.page, p.sym)).or_default().entry(p.pin).or_default();
+            let terminal = distributed.get(&s.function).copied().filter(|_| s.is_piece()).unwrap_or((p.page, p.sym));
+            let pin = at.entry(terminal).or_default().entry(*p).or_default();
             if !pin.contains(&u) {
                 pin.push(u);
             }
@@ -258,12 +262,17 @@ pub fn wires_of<'a>(prj: &'a Project, net: &Net) -> Vec<&'a Wire> {
 /// The wire segments `wires` of a net in its order. That is mostly the order on the pages, so that each is
 /// looked for after the one before: a potential has wires on every page and is read in every frame.
 pub(crate) fn found<'a, 'n>(prj: &'a Project, wires: &'n [(usize, u64)]) -> impl Iterator<Item = &'a Wire> + use<'a, 'n> {
-    let (mut page, mut next) = (usize::MAX, 0);
+    found_on(move |pi| &prj.pages[pi], wires)
+}
+
+/// [`found`] on the pages `page` gives by their index.
+pub(crate) fn found_on<'a, 'n, F: Fn(usize) -> &'a Page>(page: F, wires: &'n [(usize, u64)]) -> impl Iterator<Item = &'a Wire> + use<'a, 'n, F> {
+    let (mut on, mut next) = (usize::MAX, 0);
     wires.iter().filter_map(move |&(pi, id): &(usize, u64)| {
-        if pi != page {
-            (page, next) = (pi, 0);
+        if pi != on {
+            (on, next) = (pi, 0);
         }
-        let wires = &prj.pages[pi].wires;
+        let wires = &page(pi).wires;
         let at = (next.min(wires.len())..wires.len()).chain(0..next.min(wires.len())).find(|&i| wires[i].id == id)?;
         next = at + 1;
         Some(&wires[at])
@@ -836,6 +845,23 @@ pub fn next_free(prj: &Project, open: &Netlist, after: &str) -> String {
         }
         n = n.saturating_add(step);
     }
+}
+
+/// The connections that have the number `from` and would take `to` when it is carried over after a change by hand
+/// (roadmap F06.7), those of the wires `wires` only when given; and how many keep it because a wire of theirs is on a
+/// released page. Connections the numbering gives no number by the kind of their potential are left alone.
+pub fn carried(prj: &Project, open: &Netlist, bridged: &Netlist, from: &str, to: &str, wires: Option<&HashSet<u64>>) -> (Vec<Change>, usize) {
+    let points = crate::model::connection::Index::all(prj);
+    let skipped = |net: &Net| {
+        // A loose wire has no connection point and so no potential.
+        let potential = (!net.pins.is_empty()).then(|| potential_of(prj, net, bridged)).flatten();
+        let kind = potential.filter(|p| p.named).and_then(|p| prj.potential(&p.name)).map(|d| d.kind);
+        !net.fluid && kind.is_some_and(|k| prj.wire_numbering.skip_kinds.contains(&k))
+    };
+    let units = units(prj, open);
+    let found = units.iter().filter(|u| wires.is_none_or(|ids| u.wires.iter().any(|w| ids.contains(&w.1))) && number_in(prj, &points, u) == from && !skipped(u));
+    let (released, free): (Vec<_>, Vec<_>) = found.partition(|u| u.wires.iter().any(|w| prj.pages[w.0].locked));
+    (free.into_iter().map(|u| Change { wires: u.wires.clone(), old: from.to_string(), new: to.to_string() }).collect(), released.len())
 }
 
 /// Sets the number of a connection, by hand when `fixed`: on its definition points, placing

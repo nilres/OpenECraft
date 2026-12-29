@@ -37,6 +37,10 @@ fn drawing_commands_make_only_typed_ops() {
     go(&mut prj, "align_items", json!({"page": pg, "ids": [sym, text], "align": "left"}));
     go(&mut prj, "bring_to_front", json!({"page": pg, "ids": [sym]}));
     go(&mut prj, "send_to_back", json!({"page": pg, "ids": [sym]}));
+    // A copy over it: a step passes only what overlaps.
+    go(&mut prj, "copy_items", json!({"page": pg, "ids": [sym], "dx": 2, "dy": 0}));
+    go(&mut prj, "bring_forward", json!({"page": pg, "ids": [sym]}));
+    go(&mut prj, "send_backward", json!({"page": pg, "ids": [sym]}));
     go(&mut prj, "add_cable_definition", json!({"page": pg, "points": [[50, 0], [50, 20]]}));
     go(&mut prj, "add_connection_definition", json!({"page": pg, "x": 70, "y": 10}));
     go(&mut prj, "place_definition_point", json!({"page": pg, "line": wire, "t": 0.25}));
@@ -3530,6 +3534,74 @@ fn one_macro_holds_four_representation_types_and_each_page_kind_draws_its_own() 
     assert!(run(&mut s, "insert_macro", json!({"macro": m})).is_err());
 }
 
+/// A macro project generates its macros (roadmap 4.3): two variants and a single-line type of a
+/// window macro from macro boxes and a page macro from a page with a macro name; the files equal
+/// the reference set of `generated_macros/`, and generating again gives the same files.
+#[test]
+fn a_macro_project_generates_its_macros_equal_to_the_reference_set() {
+    use crate::builtin::testing::{run, with_project};
+    let mut prj = Project::new_default();
+    for (name, description, kind) in [("2", "Single-line", PageKind::Overview), ("3", "Heater", PageKind::Schematic)] {
+        let id = prj.new_id();
+        let at = prj.pages.len();
+        ops::insert_page(&mut prj, at, Page::new(id, name, description, kind));
+    }
+    let pages: Vec<String> = prj.pages.iter().map(|p| p.name.clone()).collect();
+    let mut s = with_project(prj);
+    let place = |s: &mut crate::builtin::testing::Session, page: &str, symbol: &str, x: i32, tag: &str| {
+        run(s, "place_symbol", json!({"page": page, "symbol": symbol, "x": x, "y": 100, "tag": tag})).unwrap();
+        s.project().unwrap().pages.iter().find(|p| p.name == page).unwrap().symbols.last().unwrap().id
+    };
+    let a = place(&mut s, &pages[0], "motor3", 100, "-M1");
+    let b = place(&mut s, &pages[0], "lamp", 200, "-H1");
+    let c = place(&mut s, &pages[1], "motor3", 100, "-M1");
+    place(&mut s, &pages[2], "heater", 100, "-E1");
+    let generate = |s: &mut crate::builtin::testing::Session| run(s, "generate_macros", json!({}));
+    assert!(generate(&mut s).is_err(), "not a macro project yet");
+    run(&mut s, "set_properties", json!({"object": "project", "values": {"project.macro_project": "true"}})).unwrap();
+    run(&mut s, "set_properties", json!({"object": format!("page:{}", pages[2]), "values": {"page.macro_name": "Heater circuit"}})).unwrap();
+    run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [b], "name": "Motor", "variant": "B"})).unwrap();
+    run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [a], "name": "Motor"})).unwrap();
+    run(&mut s, "define_macro_box", json!({"page": pages[1], "ids": [c], "name": "Motor"})).unwrap();
+    assert!(run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [a], "name": "Motor", "representation": "pid"})).is_err());
+    let out = generate(&mut s).unwrap();
+    assert_eq!(out["macros"], json!(["Heater circuit", "Motor"]));
+    let lib: MacroLibrary = serde_json::from_value(out["library"].clone()).unwrap();
+    let motor = lib.get("Motor").unwrap();
+    assert_eq!(motor.variant_names(), ["A", "B"]);
+    assert_eq!(motor.representation_keys(), ["multi_line", "single_line"]);
+    assert_eq!(lib.get("Heater circuit").unwrap().kind, MacroKind::Page);
+    let files = macro_boxes::macro_files(&lib);
+    let reference = [("Heater circuit.json", include_str!("generated_macros/Heater circuit.json")), ("Motor.json", include_str!("generated_macros/Motor.json"))];
+    if std::env::var_os("OPENECRAFT_WRITE_REFERENCE").is_some() {
+        for (name, text) in &files {
+            std::fs::write(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/builtin/drawing/generated_macros").join(name), text).unwrap();
+        }
+    }
+    assert_eq!(files.len(), reference.len());
+    for ((name, text), (want, wanted)) in files.iter().zip(reference) {
+        assert_eq!(name, want);
+        assert_eq!(text.replace("\r\n", "\n"), wanted.replace("\r\n", "\n"), "{name} differs from the reference set (OPENECRAFT_WRITE_REFERENCE=1 writes it anew)");
+    }
+    assert_eq!(generate(&mut s).unwrap(), out);
+    // A second box of the same variant is refused.
+    run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [b], "name": "Motor"})).unwrap();
+    assert!(generate(&mut s).is_err());
+    // Nor is a box named as a page macro.
+    run(&mut s, "define_macro_box", json!({"page": pages[0], "ids": [b], "name": "Heater circuit"})).unwrap();
+    assert!(generate(&mut s).unwrap_err().contains("as a page macro and as a window macro"));
+}
+
+#[test]
+fn macros_whose_names_make_one_file_name_get_files_of_their_own() {
+    let mut lib = MacroLibrary::default();
+    for name in ["A/B", "A:B", "a_b"] {
+        lib.upsert(macros::Macro { name: name.into(), ..Default::default() });
+    }
+    let files: std::collections::BTreeSet<String> = macro_boxes::macro_files(&lib).into_iter().map(|(name, _)| name.to_lowercase()).collect();
+    assert_eq!(files.into_iter().collect::<Vec<_>>(), ["a_b.json", "a_b_2.json", "a_b_3.json"]);
+}
+
 #[test]
 fn copy_symbol_for_all_and_update_macro_leave_out_what_a_working_section_keeps() {
     use openecraft_core::macros::{self, MacroLibrary};
@@ -3771,7 +3843,9 @@ fn variants_of_a_symbol_are_made_placed_changed_and_removed_by_commands() {
     let mut s = new_session();
     *s.project_mut().unwrap() = made.clone();
     let told = run(&mut s, "make_symbol_variant", json!({"symbol": "user:lamp", "variant": "D", "from": "B", "mirror": true})).unwrap();
-    assert_eq!(told, json!({"symbol": "user:lamp", "variant": "D", "key": "user:lamp?variant=D", "variants": ["A", "B", "D"], "default": "A"}));
+    assert_eq!(told, json!({"symbol": "user:lamp", "variant": "D", "key": "user:lamp?variant=D", "variants": ["A", "B", "D"], "default": "A", "contact_image": false}));
+    let told = run(&mut s, "make_symbol_variant", json!({"symbol": "user:lamp", "variant": "image", "from": "B"})).unwrap();
+    assert_eq!(told, json!({"symbol": "user:lamp", "variant": "image", "variants": ["A", "B", "D"], "default": "A", "contact_image": true}));
     let placed = step(&plugins, &made, "place_symbol", json!({"page": "1", "symbol": "user:lamp?variant=B", "x": 80, "y": 80, "tag": "-P1"}), true, &[page]);
     let lamp = placed.pages[0].symbols.last().unwrap();
     assert_eq!((lamp.sym.as_str(), &lamp.pins[..]), ("user:lamp?variant=B", &["X1".to_string(), "X2".to_string()][..]));
@@ -3781,6 +3855,24 @@ fn variants_of_a_symbol_are_made_placed_changed_and_removed_by_commands() {
     assert_eq!((removed.pages[0].symbols.last().unwrap().sym.as_str(), &removed.symbols[0]), ("user:lamp", &prj.symbols[0]));
     assert!(refused(&plugins, &placed, "remove_symbol_variant", json!({"symbol": "user:lamp", "variant": "A"})).contains('A'));
     assert!(refused(&plugins, &placed, "make_symbol_variant", json!({"symbol": "coil"})).contains("coil"));
+    // The one for contact images is never placed, whatever the command.
+    let image = step(&plugins, &placed, "make_symbol_variant", json!({"symbol": "user:lamp", "variant": "image"}), true, &[]);
+    let id = image.pages[0].symbols.last().unwrap().id;
+    let key = "user:lamp?variant=image";
+    for (command, args) in [
+        ("place_symbol", json!({"page": "1", "symbol": key, "x": 160, "y": 80})),
+        ("replace_symbol", json!({"id": id, "symbol": key})),
+        ("set_symbol_inputs", json!({"id": id, "values": {"variant": "image"}})),
+        ("set_default_symbol_variant", json!({"symbol": "user:lamp", "variant": "image"})),
+    ] {
+        assert!(refused(&plugins, &image, command, args).contains("contact image"), "{command}");
+    }
+    let library = image.symbols[0].library.clone();
+    let started = step(&plugins, &image, "set_default_library_variant", json!({"library": library, "variant": "b"}), true, &[page]);
+    assert_eq!(openecraft_core::symlib::variants::default_letter(&started.symbols[0]), Some("B"));
+    assert!(refused(&plugins, &image, "set_default_library_variant", json!({"library": library, "variant": "H"})).contains('H'));
+    let without = step(&plugins, &image, "remove_symbol_variant", json!({"symbol": "user:lamp", "variant": "image"}), true, &[]);
+    assert_eq!(without.symbols[0], placed.symbols[0]);
 }
 
 #[test]
@@ -4375,6 +4467,135 @@ fn the_wiring_order_goes_with_a_copy_of_its_devices() {
     assert!(orders[1].iter().all(|id| !orders[0].contains(id) && prj.pages[0].symbols.iter().any(|s| s.id == *id)), "{orders:?}");
 }
 
+/// A value typed for a connection of a cable in the list leaves its cable core where it is, also when the definition points
+/// are applied again.
+#[test]
+fn a_value_typed_for_a_connection_keeps_its_cable_core() {
+    let mut s = new_session();
+    for (symbol, tag, y) in [("no", "-S1", 40), ("coil", "-K1", 80)] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": 100, "y": y, "tag": tag })).unwrap();
+    }
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[100, 44], [100, 76]] })).unwrap()["ids"][0].clone();
+    run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "cable": "-W1", "core": "1" })).unwrap();
+    run(&mut s, "update_connections", json!({ "wires": [wire], "color": "RD" })).unwrap();
+    let shown = |prj: &Project| {
+        let an = openecraft_analysis::checked_analysis(prj);
+        let c = &an.connections[0];
+        [&c.color, &c.cable, &c.core].map(|v| v.to_string())
+    };
+    let mut prj = s.project().unwrap().clone();
+    assert_eq!(shown(&prj), ["RD", "-W1", "1"]);
+    openecraft_core::conndef::apply_all(&mut prj);
+    assert_eq!(shown(&prj), ["RD", "-W1", "1"]);
+}
+
+/// F06.5: a definition point for the number only gives its connection nothing else and refuses other values; those of
+/// the connection, its cable core too, stay as they are, and a list writes them to another point.
+#[test]
+fn a_definition_point_for_the_number_only_takes_no_other_value() {
+    let mut s = new_session();
+    for (symbol, tag, y) in [("no", "-S1", 40), ("coil", "-K1", 80)] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": 100, "y": y, "tag": tag })).unwrap();
+    }
+    let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[100, 44], [100, 76]] })).unwrap()["ids"][0].clone();
+    run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "color": "BU", "cable": "-W1", "core": "1" })).unwrap();
+    let place = |s: &mut Session, args: Value| {
+        let mut a = json!({ "page": "1", "line": wire, "t": 0.25 });
+        a.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+        run(s, "place_definition_point", a)
+    };
+    let refused = "A connection definition point for the wire number only takes no other values";
+    assert_eq!(place(&mut s, json!({ "number_only": true, "color": "RD" })).unwrap_err(), refused);
+    assert!(s.project().unwrap().pages[0].conn_defs.iter().all(|c| c.hidden));
+    let id = place(&mut s, json!({ "number_only": true, "number": "7" })).unwrap()["id"].as_u64().unwrap();
+    let point = |s: &Session, id: u64| s.project().unwrap().pages[0].conn_defs.iter().find(|c| c.id == id).unwrap().clone();
+    let p = point(&s, id);
+    assert_eq!((p.number.as_str(), p.number_only, p.color.as_str(), p.cable.as_str(), p.core.as_str()), ("7", true, "", "", ""));
+    let shown = |s: &mut Session| {
+        let r = run(s, "list_connections", json!({})).unwrap();
+        ["number", "color", "cable", "core"].map(|k| r[0][k].clone())
+    };
+    assert_eq!(shown(&mut s), ["7", "BU", "-W1", "1"].map(|v| json!(v)));
+
+    // Refused as a whole; the number is taken.
+    let update = |s: &mut Session, args: Value| {
+        let mut a = json!({ "page": "1", "ids": [id] });
+        a.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+        run(s, "update_definition_points", a)
+    };
+    for other in [json!({ "number": "9", "color": "RD" }), json!({ "length": 2 }), json!({ "part": "P-1" }), json!({ "description": "x" })] {
+        assert_eq!(update(&mut s, other).unwrap_err(), refused);
+        assert_eq!(point(&s, id), p);
+    }
+    update(&mut s, json!({ "number": "8" })).unwrap();
+    assert_eq!(shown(&mut s), ["8", "BU", "-W1", "1"].map(|v| json!(v)));
+
+    // The list gives the connection a colour at a point of its own.
+    run(&mut s, "update_connections", json!({ "wires": [wire], "color": "RD" })).unwrap();
+    assert_eq!(shown(&mut s), ["8", "RD", "-W1", "1"].map(|v| json!(v)));
+    assert_eq!(point(&s, id).color, "");
+    let other = s.project().unwrap().pages[0].conn_defs.iter().find(|c| c.color == "RD").unwrap().id;
+
+    // Merged with a point that says more, it says more too.
+    run(&mut s, "merge_definition_points", json!({ "wires": [wire] })).unwrap();
+    let left: Vec<_> = s.project().unwrap().pages[0].conn_defs.iter().filter(|c| !c.hidden).cloned().collect();
+    assert_eq!(left.iter().map(|c| (c.number.as_str(), c.color.as_str(), c.number_only)).collect::<Vec<_>>(), [("8", "RD", false)], "{other}");
+
+    // Switched on later, the values go off the point and the connection keeps them; switched off, it takes values again.
+    let id = left[0].id;
+    let set = |s: &mut Session, args: Value| {
+        let mut a = json!({ "page": "1", "ids": [id] });
+        a.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+        run(s, "update_definition_points", a).unwrap();
+    };
+    set(&mut s, json!({ "number_only": true }));
+    assert_eq!((point(&s, id).color.as_str(), shown(&mut s)), ("", ["8", "RD", "-W1", "1"].map(|v| json!(v))));
+    set(&mut s, json!({ "number_only": false, "color": "GN" }));
+    assert_eq!((point(&s, id).color.as_str(), shown(&mut s)), ("GN", ["8", "GN", "-W1", "1"].map(|v| json!(v))));
+}
+
+/// F06.5 beside F06.7, F09.1 and the standard cable: a carried number goes onto a point for the number only and it stays one;
+/// the cable crossed later gives such connections its cores, which are drawn in the colour the project says.
+#[test]
+fn a_point_for_the_number_only_leaves_the_core_to_the_cable() {
+    let mut s = new_session();
+    let (cable, cores) = openecraft_core::parts::catalog().iter().filter(|c| c.group == "Cables").find_map(|c| Some((c.number.clone(), c.tech_value("Cores")?.to_string()))).unwrap();
+    assert!(!cores.is_empty());
+    run(&mut s, "standard_cable", json!({ "part": cable })).unwrap();
+    let mut wires = Vec::new();
+    for (i, x) in [100, 140].into_iter().enumerate() {
+        for (symbol, tag, y) in [("no", format!("-S{i}"), 40), ("coil", format!("-K{i}"), 80)] {
+            run(&mut s, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": x, "y": y, "tag": tag })).unwrap();
+        }
+        let wire = run(&mut s, "add_wire", json!({ "page": "1", "points": [[x, 44], [x, 76]] })).unwrap()["ids"][0].clone();
+        run(&mut s, "place_definition_point", json!({ "page": "1", "line": wire, "t": 0.25, "number_only": true, "number": "5" })).unwrap();
+        wires.push(wire);
+    }
+    run(&mut s, "add_cable_definition", json!({ "page": "1", "points": [[90, 68], [150, 68]], "cable": "-W1" })).unwrap();
+    let shown = |s: &mut Session| {
+        let r = run(s, "list_connections", json!({})).unwrap();
+        r.as_array().unwrap().iter().map(|c| ["number", "cable", "core"].map(|k| c[k].as_str().unwrap().to_string())).collect::<Vec<_>>()
+    };
+    let before = shown(&mut s);
+    assert!(before.len() == 2 && before.iter().all(|c| c[0] == "5" && c[1] == "-W1" && !c[2].is_empty()) && before[0][2] != before[1][2], "{before:?}");
+    run(&mut s, "update_connections", json!({ "wires": [wires[0]], "number": "6" })).unwrap();
+    run(&mut s, "carry_over_wire_number", json!({ "from": "5", "to": "6" })).unwrap();
+    let after = shown(&mut s);
+    assert_eq!(after, before.iter().map(|c| ["6".to_string(), c[1].clone(), c[2].clone()]).collect::<Vec<_>>());
+    let points = |s: &Session| s.project().unwrap().pages[0].conn_defs.iter().filter(|c| !c.hidden).map(|c| (c.number.clone(), c.number_only, c.cable.clone(), c.color.clone())).collect::<Vec<_>>();
+    assert_eq!(points(&s), vec![("6".to_string(), true, String::new(), String::new()); 2]);
+    let drawn = |s: &Session| {
+        let prj = s.project().unwrap();
+        let nets = [true, false].map(|closed| openecraft_core::netlist::Netlist::build(prj, closed));
+        let colors = openecraft_core::potentials::wire_colors(prj, &nets[0], &nets[1], None);
+        wires.iter().map(|w| colors.get(&w.as_u64().unwrap()).cloned().unwrap_or_default()).collect::<Vec<_>>()
+    };
+    let own = drawn(&s);
+    assert!(own.iter().all(|c| !c.is_empty()) && own[0] != own[1], "{own:?}");
+    run(&mut s, "set_wire_colors", json!({ "cores": "potential" })).unwrap();
+    assert_ne!(drawn(&s), own);
+}
+
 /// F06.13: the points of a connection are joined in the one that counts first, which takes what only the others say; the
 /// connection keeps its values, and a point with a cable core of its own wire stays.
 #[test]
@@ -4496,6 +4717,60 @@ fn the_points_of_a_busbar_placed_one_after_another_need_no_designations() {
     assert_eq!(twice(s.project().unwrap()), ["1", "2", "3"].map(|n| format!("-X9: designation '{n}' used more than once")));
 }
 
+/// The wires of a bundle go in under a number and leave it under the same one (roadmap F06.10).
+#[test]
+fn the_wires_of_a_bundle_are_connected_by_their_numbers() {
+    let mut s = new_session();
+    let id = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().pages.push(openecraft_core::model::Page::new(id, "ZZ2", "", openecraft_core::model::PageKind::Schematic));
+    s.project_mut().unwrap().pages[0].wires.clear();
+    let row = |s: &mut Session, args: Value| run(s, "place_symbol", args).unwrap()["symbols"].as_array().unwrap().iter().map(|x| x["id"].as_u64().unwrap()).collect::<Vec<_>>();
+    let entry = row(&mut s, json!({ "page": "1", "symbol": "bundle_point", "x": 60, "y": 60, "count": 3, "pitch": 20 }));
+    let point = |s: &Session, id: u64| {
+        let x = s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).find(|x| x.id == id).unwrap().clone();
+        (x.bundle().unwrap().to_string(), x.label)
+    };
+    assert_eq!(entry.iter().map(|id| point(&s, *id)).collect::<Vec<_>>(), ["1", "2", "3"].map(|n| ("B1".to_string(), n.to_string())));
+    let other = row(&mut s, json!({ "page": "1", "symbol": "bundle_point", "bundle": "B7", "x": 60, "y": 200, "count": 1 }));
+    assert_eq!(point(&s, other[0]), ("B7".into(), "1".into()));
+    assert!(run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "bundle": "B1", "x": 200, "y": 200 })).is_err());
+    // A copy is the other end, on another page too.
+    run(&mut s, "copy_items", json!({ "page": "1", "ids": entry, "dx": 0, "dy": 60, "to_page": "ZZ2" })).unwrap();
+    let exit: Vec<u64> = s.project().unwrap().pages.iter().find(|p| p.name == "ZZ2").unwrap().symbols.iter().map(|x| x.id).collect();
+    assert_eq!(exit.iter().map(|id| point(&s, *id)).collect::<Vec<_>>(), entry.iter().map(|id| point(&s, *id)).collect::<Vec<_>>());
+    let mut coil = |page: &str, tag: &str, point: u64| {
+        let made = run(&mut s, "place_symbol", json!({ "page": page, "symbol": "coil", "x": 200, "y": 100, "tag": tag })).unwrap()["id"].as_u64().unwrap();
+        let prj = s.project().unwrap();
+        let at = |id: u64| {
+            let x = prj.pages.iter().flat_map(|p| &p.symbols).find(|x| x.id == id).unwrap();
+            let q = prj.symbol(&x.sym).unwrap().pin_world(0, x.pos, x.rot, x.mirror);
+            [q.x, q.y]
+        };
+        let points = json!([at(made), [at(made)[0], at(point)[1]], at(point)]);
+        run(&mut s, "add_wire", json!({ "page": page, "points": points })).unwrap();
+        made
+    };
+    let (a, b) = (coil("1", "-K71", entry[1]), coil("ZZ2", "-K72", exit[1]));
+    let ends: Vec<[u64; 2]> = run(&mut s, "list_connections", json!({})).unwrap().as_array().unwrap().iter().map(|c| [&c["from"], &c["to"]].map(|e| e["symbol"].as_u64().unwrap())).filter(|e| e.contains(&a) || e.contains(&b)).collect();
+    assert_eq!(ends.len(), 1, "one connection through the bundle: {ends:?}");
+    assert!(ends[0].contains(&a) && ends[0].contains(&b), "{ends:?}");
+    let nl = openecraft_core::netlist::Netlist::build(s.project().unwrap(), true);
+    let net = |id: u64| nl.connection_point_net.get(&(id, 0));
+    assert!(net(entry[1]) == net(exit[1]) && net(entry[0]) != net(entry[1]));
+    let found = |s: &Session| {
+        let an = openecraft_analysis::builtin_analysis(s.project().unwrap());
+        let check = openecraft_analysis::checks::builtin().into_iter().find(|c| c.name == "bundle_points").unwrap();
+        (check.run)(s.project().unwrap(), &an).unwrap().iter().map(|i| i.message()).collect::<Vec<_>>()
+    };
+    assert!(found(&s).is_empty(), "{:?}", found(&s));
+    // A third point of a number, and one in no bundle.
+    run(&mut s, "copy_items", json!({ "page": "1", "ids": [entry[0]], "dx": 0, "dy": 80 })).unwrap();
+    run(&mut s, "set_properties", json!({ "object": format!("function:{}", other[0]), "values": { "function.connection_scope": "" } })).unwrap();
+    let messages = found(&s);
+    assert_eq!(messages.len(), 2, "{messages:?}");
+    assert!(messages.iter().any(|m| m.contains("B1: 3 connection points have the number 1")) && messages.iter().any(|m| m.contains("is in no bundle")), "{messages:?}");
+}
+
 /// The first point of a bar names the other pages of the bar once each, and their points name the first.
 #[test]
 fn the_points_of_a_busbar_refer_to_its_first_and_back() {
@@ -4578,4 +4853,87 @@ fn a_splice_ends_wires_or_lets_a_conductor_through() {
     // A pair with a point the splice lacks is none.
     set(&mut s, "1:9");
     assert_eq!(listed(&mut s).len(), 3);
+}
+
+/// Issue #2432: the commands snap to the grid size the page keeps, as the editor does.
+#[test]
+fn commands_place_and_move_on_the_grid_of_the_page() {
+    let mut s = new_session();
+    let at = |v: &Value| (v["x"].as_f64().unwrap(), v["y"].as_f64().unwrap());
+    let place = |s: &mut Session, tag: &str| at(&run(s, "place_symbol", json!({"page": "1", "symbol": "cb1", "x": 61.3, "y": 33.7, "tag": tag})).unwrap());
+    let delete = |s: &mut Session| {
+        let id = s.project().unwrap().pages[0].symbols.last().unwrap().id;
+        run(s, "delete_items", json!({"page": "1", "ids": [id]})).unwrap();
+    };
+    // Without a grid size of its own 4 mm; 0 takes the page's away again.
+    assert_eq!(place(&mut s, "-G1"), (60.0, 32.0));
+    delete(&mut s);
+    run(&mut s, "set_page", json!({"page": "1", "grid": 1})).unwrap();
+    assert_eq!(place(&mut s, "-G1"), (61.0, 34.0));
+    delete(&mut s);
+    run(&mut s, "set_page", json!({"page": "1", "grid": 0})).unwrap();
+    assert_eq!(place(&mut s, "-G1"), (60.0, 32.0));
+    delete(&mut s);
+    assert_eq!(at(&run(&mut s, "add_text", json!({"page": "1", "x": 61.3, "y": 33.7, "text": "T"})).unwrap()), (60.0, 32.0));
+
+    run(&mut s, "set_page", json!({"page": "1", "grid": 1})).unwrap();
+    let text = run(&mut s, "add_text", json!({"page": "1", "x": 61.3, "y": 33.7, "text": "T"})).unwrap();
+    assert_eq!(at(&text), (61.0, 34.0));
+    assert_eq!(at(&run(&mut s, "update_text", json!({"page": "1", "id": text["id"], "x": 70.8})).unwrap()), (71.0, 34.0));
+    let symbol = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "coil", "x": 101.2, "y": 99.4})).unwrap();
+    assert_eq!(at(&symbol), (101.0, 99.0));
+    assert_eq!(at(&run(&mut s, "update_symbol", json!({"page": "1", "id": symbol["id"], "x": 105.1, "y": 98.0})).unwrap()), (105.0, 98.0));
+    assert_eq!(at(&run(&mut s, "move_placement", json!({"id": symbol["id"], "x": 107.3, "y": 97.0})).unwrap()), (107.0, 97.0));
+    let moved = run(&mut s, "move_items", json!({"page": "1", "ids": [symbol["id"]], "dx": 2.2, "dy": -1})).unwrap();
+    assert_eq!((&moved["dx"], &moved["dy"]), (&json!(2.0), &json!(-1.0)));
+    let wire = run(&mut s, "add_wire", json!({"page": "1", "points": [[201.1, 50.9], [221.4, 50.9]]})).unwrap()["ids"][0].as_u64();
+    let shape = run(&mut s, "add_shape", json!({"page": "1", "kind": "line", "points": [[21.4, 200.6], [61.3, 200.6]]})).unwrap()["id"].as_u64();
+    let corner = run(&mut s, "add_corner", json!({"page": "1", "x": 250.6, "y": 61.3})).unwrap()["id"].as_u64();
+    let boxed = run(&mut s, "add_device_box", json!({"page": "1", "x": 300, "y": 100, "width": 40, "height": 40, "tag": "-A9"})).unwrap()["id"].clone();
+    run(&mut s, "update_device_box", json!({"page": "1", "id": boxed, "x": 301, "y": 102})).unwrap();
+    let page = &s.project().unwrap().pages[0];
+    let w = page.wires.iter().find(|w| Some(w.id) == wire).unwrap();
+    assert_eq!((w.a, w.b), (p(201.0, 51.0), p(221.0, 51.0)));
+    let line = page.graphics().shapes().iter().find(|x| Some(x.id) == shape).unwrap();
+    assert_eq!((line.a, line.b), (p(21.0, 201.0), p(61.0, 201.0)));
+    assert_eq!(page.junctions.iter().find(|j| Some(j.id) == corner).unwrap().pos, p(251.0, 61.0));
+    assert_eq!(page.symbols.iter().find(|x| Some(x.id) == boxed.as_u64()).unwrap().pos, p(301.0, 102.0));
+}
+
+/// Issue #2535: a symbol or text off the 4 mm grid stays where it is when a command changes something
+/// else, and in the direction a command does not name.
+#[test]
+fn a_change_without_a_position_moves_nothing_off_the_grid() {
+    let mut s = new_session();
+    run(&mut s, "set_page", json!({"page": "1", "grid": 1})).unwrap();
+    let coil = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "coil", "x": 101, "y": 99})).unwrap();
+    let text = run(&mut s, "add_text", json!({"page": "1", "x": 61, "y": 33, "text": "T"})).unwrap();
+    run(&mut s, "set_page", json!({"page": "1", "grid": 0})).unwrap();
+    let at = |v: &Value| (v["x"].as_f64().unwrap(), v["y"].as_f64().unwrap());
+    let change = |s: &mut Session, command: &str, v: Value| at(&run(s, command, v).unwrap());
+    assert_eq!(change(&mut s, "update_symbol", json!({"page": "1", "id": coil["id"], "tag": "-K7"})), (101.0, 99.0));
+    assert_eq!(change(&mut s, "update_symbol", json!({"page": "1", "id": coil["id"], "x": 121.3})), (120.0, 99.0));
+    assert_eq!(change(&mut s, "update_text", json!({"page": "1", "id": text["id"], "text": "U"})), (61.0, 33.0));
+    assert_eq!(change(&mut s, "update_text", json!({"page": "1", "id": text["id"], "y": 41.3})), (61.0, 40.0));
+}
+
+/// On a grid coarser than 4 mm wires still reach the connection points between its points, a row
+/// keeps its pitch and a change without a position moves nothing.
+#[test]
+fn a_coarse_page_grid_keeps_connections_rows_and_places() {
+    let mut s = new_session();
+    let coil = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "coil", "x": 100, "y": 100})).unwrap();
+    let pin = &coil["pins"][0];
+    run(&mut s, "set_page", json!({"page": "1", "grid": 16})).unwrap();
+    let (x, y) = (pin["x"].as_f64().unwrap(), pin["y"].as_f64().unwrap());
+    assert_ne!((x % 16.0, y % 16.0), (0.0, 0.0));
+    let wire = run(&mut s, "add_wire", json!({"page": "1", "points": [[x, y], [x, 16]]})).unwrap()["ids"][0].as_u64();
+    let page = &s.project().unwrap().pages[0];
+    let w = page.wires.iter().find(|w| Some(w.id) == wire).unwrap();
+    assert!([w.a, w.b].contains(&p(x as f32, y as f32)), "{w:?}");
+    let same = run(&mut s, "update_symbol", json!({"page": "1", "id": coil["id"], "function_text": "Pump"})).unwrap();
+    assert_eq!((&same["x"], &same["y"]), (&coil["x"], &coil["y"]));
+    let row = run(&mut s, "place_symbol", json!({"page": "1", "symbol": "term", "x": 193, "y": 207, "count": 3, "pitch": 12})).unwrap();
+    let xs: Vec<f64> = row["symbols"].as_array().unwrap().iter().map(|v| v["x"].as_f64().unwrap()).collect();
+    assert_eq!((xs[1] - xs[0], xs[2] - xs[1]), (12.0, 12.0));
 }

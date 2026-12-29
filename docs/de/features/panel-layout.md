@@ -305,6 +305,17 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
   Schaltschrankaufbau.
 
+## Anordnen, zusammenschieben und einpassen
+
+Die Layouteigenschaften mehrerer gewählter Elemente richten sie aus, verteilen sie gleichmäßig und
+**schieben sie zusammen**: aneinander nach links, rechts, oben oder unten, mit einem Abstand. Das äußerste
+Element an diesem Ende bleibt, und Elemente verschiedener Reihen werden Reihe für Reihe zusammengeschoben.
+*Einpassen zwischen* verlängert oder kürzt die gewählten Schienen, Kabelkanäle und Sammelschienen an
+beiden Enden bis zum nächsten Kabelkanal in ihrem Weg, sonst bis zum Rand, mit einem Abstand; was auf ihnen
+montiert ist, bleibt, wo es ist. *Länge* gibt allen eine Länge. Der Befehl ist `arrange_panel_items` mit
+den Aktionen `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`, `fit_left`, `fit_right`,
+`fit_top`, `fit_bottom` (nur ein Ende) und `length`.
+
 ## Kollisions- und Grenzprüfungen
 
 Überlappungen, außerhalb der Platte, zu tief für das Gehäuse einschließlich eines
@@ -487,6 +498,14 @@ Das Werkzeug wird über jedem Steg abgehoben, er ist also so dick wie das Blech.
 Kreises zählt als Kante. Hielten nur ein oder zwei Stege ein Teil, erhält jede ihrer Kanten einen mehr, damit es nicht kippt. Der Plan und das Fenster zählen die Stege (`tabs`), die von Hand entfernt
 werden, und nennen einen Ausschnitt, der keinen Platz für einen hat. Genibbelte Ausschnitte erhalten keine.
 
+*Nacharbeitsprogramm* macht zu jedem Programm, das Haltestege lässt, ein zweites (`machining_strategy
+rework=true`, `cnc_program rework=true`). Es fräst nur dort, wo die Stege waren, sodass kein Rest von
+ihnen abzufeilen ist. **Es schneidet die Stege, sodass ein Teil, das noch im Blech ist, sich löst:
+Brechen Sie es vorher heraus oder halten Sie es.** Das Programm hält dafür an, bevor es beginnt, und das
+Fenster sagt es. Sein Name endet auf `_rework` oder wie Sie es festlegen. Eine Vorlage braucht einen Abschnitt
+`[rework]` mit dem Halt, und der Plan sagt, wenn sie keinen hat. Stanzmaschinen und CSV-Listen haben keine
+Nacharbeit.
+
 Eine Maschine, deren Steuerung etwas anderes verlangt, erhält ein eigenes Programmformat: *Eigene
 Vorlage* als Format (`set_cnc_machine dialect=template template="…"`), das mit dem ISO-Format als
 Beispiel beginnt. Die Vorlage ist ein Text: Einstellungen (`extension`, `decimals`, `trailing_zeros`,
@@ -502,6 +521,13 @@ zuerst gezeigt und ist im Projekt, sobald sie übernommen wird. Hat das Projekt 
 derselben ID, wird diese ersetzt, oder *Als neue Maschine hinzufügen* behält beide. Die Befehle sind der
 Export `cnc_machine` und `import_cnc_machine`, der eine Maschine nur mit `replace=true` ersetzt.
 Einstellungen, die diese Version nicht kennt, werden genannt und ausgelassen.
+
+*Namen der Programme* einer Maschine legen fest, wie ihre Dateien heißen, für eine Steuerung, die nur
+kurze Namen oder Nummern annimmt (`set_cnc_machine program_name="{enclosure_number}{number:3}"`). Die
+Platzhalter sind `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` und
+`{number}`, der Platz des Blechs in seinem Schrank; `{number:3}` hat drei Stellen. Ein Name muss
+Schränke und Bleche unterscheiden. Ein Heidenhain-Programm trägt denselben Namen im Text,
+und eine Vorlage hat ihn als `{program}`.
 
 Für eine Maschine, die eine Zeichnung liest, legt *NC-Daten als DXF und DWG* im selben Fenster
 den Layer und die Farbe der Kontur, der Bohrungen, der Gewinde, der Schweißbolzen und der

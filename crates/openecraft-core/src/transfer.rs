@@ -91,8 +91,9 @@ pub fn copies(kind: PageKind) -> bool {
 fn clip_for(from: &Project, page_i: usize, sel: &BTreeSet<u64>, to: &Project) -> Clip {
     let mut clip = ops::copy_with_data(from, page_i, sel);
     clip.symbol_defs.retain(|d| to.symbol(&d.key).is_none());
-    // The bars of the other project are others, also where a copy of it has points with the same ids.
+    // The bars and bundles of the other project are others, also where a copy of it has points with the same ids.
     clip.left_bar_points.clear();
+    clip.open_bundles.clear();
     clip
 }
 

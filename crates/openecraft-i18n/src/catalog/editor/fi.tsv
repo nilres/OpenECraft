@@ -1164,7 +1164,6 @@ Digits	Numeroita
 Dimension	Mitoitus
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Suunnattu T-haara: kohdassa, jossa kolme johdinta kohtaa, se määrää laitteen, josta liitoksen kaksi johdinta lähtevät, ja kohteiden järjestyksen
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Suunnattu risteys: yhdistää siinä risteävät kaksi johdinta; linjan kumpikin pää johdotetaan ensin suoraan ja sitten poikittain
-Direction in a chain	Suunta ketjussa
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Karttapohjoisen suunta vastapäivään ylhäältä katsottuna laitoksen takaosasta (-z)
 Direction of view	Katselusuunta
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Suunta, johon moduulit osoittavat, vastapäivään ylhäältä katsottuna (0: eteenpäin)
@@ -1276,6 +1275,7 @@ Draw with the graphics card	Piirrä näytönohjaimella
 Drawing (DXF, DWG)	Piirustus (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Piirustusalue {} x {} mm, sarakkeen leveys {} mm
 Drawing as new page	Piirustus uutena sivuna
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Piirustus tai kuva (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Piirustukset ja kuvat (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Piirretään liitospisteenä; reititys säilyy
 Drawn form	Piirretty lomake
@@ -1342,7 +1342,6 @@ Edit in table	Muokkaa taulukossa
 Edit in table…	Muokkaa taulukossa…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Muokkaustila: vedä rakennukset paikoilleen asemapiirroksessa ja käännä niitä; huoneen napsautus ei enää avaa sitä
 Edit scheme…	Muokkaa mallia…
-Edit symbol	Muokkaa symbolia
 Edit template	Muokkaa mallia
 Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties.	Muokkaa kaapelin johdinluetteloa tai valitse toinen kaapeli ja kohdista sitten ylitetyt johtimet. Aiemmat kohdistukset on muutettava erikseen johtimen ominaisuuksissa.
 Editable copy of this plot frame	Tämän piirustuskehyksen muokattava kopio
@@ -1444,6 +1443,10 @@ Export library…	Vie kirjasto…
 Export macros (JSON)…	Vie makrot (JSON)…
 Export marking (CSV)…	Vie merkinnät (CSV)…
 Export marking (Excel)…	Vie merkinnät (Excel)…
+Export profile	Vientiprofiili
+Export profile {} deleted	Vientiprofiili {} poistettu
+Export profile {} saved	Vientiprofiili {} tallennettu
+Export profile {} saved, without the password	Vientiprofiili {} tallennettu ilman salasanaa
 Export profiles of the project	Projektin vientiprofiilit
 Export settings…	Vie asetukset…
 Export symbol table (CSV)…	Vie symbolitaulukko (CSV)…
@@ -1592,7 +1595,6 @@ Freeze the value of the format as a value of its own	Kiinnitä muodon arvo omaks
 From / to	Mistä / mihin
 From a region that contains it	Sen sisältävältä alueelta
 From a template file…	Mallitiedostosta…
-From drawing or image…	Piirustuksesta tai kuvasta…
 From page	Sivulta
 From row to row; 0: free of shade in winter	Rivistä riviin; 0: varjoton talvella
 From the 3D routing	3D-reitityksestä
@@ -1863,6 +1865,7 @@ In the middle of the first wire	Ensimmäisen johdon keskelle
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Etu- tai oikean lappeen keskelle, tasakatolla eteenpäin kallistettuna; siirrä se paikalleen
 In the project	Projektissa
 In the structure of the current page	Nykyisen sivun rakenteessa
+Include manually set numbers	Sisällytä manuaalisesti asetetut numerot
 Incoming point	Tuleva piste
 Increment	Askel
 Index	Indeksi
@@ -1914,6 +1917,7 @@ Isolines	Isoviivat
 It runs with your rights and may reach machines on the network. Start it only if you trust its plugin.	Se toimii sinun oikeuksillasi ja voi tavoittaa verkon koneita. Käynnistä se vain, jos luotat sen laajennukseen.
 It stands through the working plane: the points in it are no part of the plane	Se seisoo työtason läpi: sen pisteet eivät kuulu tasoon
 It takes the place of the bundled template of this name.	Se korvaa tämännimisen mukana tulevan mallin.
+Item number	Nimikenumero
 Items changed on both sides without a history are dated by their files: check the proposal.	Molemmin puolin ilman historiaa muutetut kohteet on päivätty tiedostojensa mukaan: tarkista ehdotus.
 Items copied: {}	Kopioidut kohteet: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Kopioidut kohteet: {} (pois jätetyt laitteet: {}, laite sijoitetaan vain kerran)
@@ -1953,6 +1957,7 @@ Keep the values	Säilytä arvot
 Keep this route when recalculating, as long as it is still possible	Säilytä tämä reitti uudelleenlaskennassa niin kauan kuin se on mahdollista
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Tallentaa asetukset tällä nimellä samannimisen profiilin asetusten tilalle; salasanaa ei koskaan tallenneta
 Kept as	Säilytetty muodossa
 Kept changes	Säilytetyt muutokset
 Kept in the file and written back, but this version cannot show them	Säilytetään tiedostossa ja kirjoitetaan takaisin, mutta tämä versio ei voi näyttää niitä
@@ -2729,7 +2734,6 @@ Otherwise from the plant layout, or next to the other line-ups	Muuten laitoksen 
 Out since {} (pages locked)	Irrotettu {} alkaen (sivut lukittu)
 Outer diameter (e.g. 8 mm) or DN	Ulkohalkaisija (esim. 8 mm) tai DN
 Outer walls	Ulkoseinät
-Outgoing point	Lähtevä piste
 Outlets	Pistorasiat
 Outlets, switches, heating	Rasiat, kytkimet, lämmitys
 Outlines	Ääriviivat
@@ -4079,6 +4083,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kotelon vasen puoli on valitun kotelon oikeaa puolta vasten; johdot kulkevat niiden välillä kaapelin läpivientiaukkojen kautta
 The enclosures bayed with this one beside it, as they stand in the line-up	Tähän koteloon liitetyt kotelot sen vieressä, kuten ne seisovat rivissä
 The endpoint cannot start: {}	Päätepiste ei voi käynnistyä: {}
+The export profile {} belongs to another export: choose another name	Vientiprofiili {} kuuluu toiseen vientiin: valitse toinen nimi
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Kaapin pinta, jonka kanssa levy on yhdensuuntainen: sen paikka ja etäisyys mitataan sillä pinnalla ja siitä
 The file changes nothing	Tiedosto ei muuta mitään
 The file could not be imported as parts.	Tiedostoa ei voitu tuoda osina.
@@ -4148,6 +4153,7 @@ The macro {} uses {} property definitions the project does not have:	Makro {} k�
 The main project is closed: nothing can be copied into it.	Pääprojekti on suljettu: siihen ei voi kopioida mitään.
 The master library could not be read: {}	Pääkirjastoa ei voitu lukea: {}
 The master library has newer library items: check them before you synchronize	Pääkirjastossa on uudempia kirjastokohteita: tarkista ne ennen synkronointia
+The merge or update of a branch of {} needs your answer in the Project branches pane	Projektin {} haaran yhdistäminen tai päivitys odottaa vastaustasi paneelissa Project branches
 The messages are those of an earlier state: check the project again before exporting them	Viestit ovat aiemmasta tilasta: tarkista projekti uudelleen ennen niiden vientiä
 The messages of the project check go along with the request	Projektin tarkistuksen viestit lähetetään pyynnön mukana
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Näkymän keskikohta sivulla millimetreinä piirustusalueen vasemmasta yläkulmasta; muuten muiden näkymien vieressä
@@ -4312,6 +4318,7 @@ The service answered with an error: {}	Palvelu vastasi virheellä: {}
 The service cannot be reached: {}	Palveluun ei saada yhteyttä: {}
 The service is busy or the limit of the account is reached ({}): {}	Palvelu on varattu tai tilin raja on saavutettu ({}): {}
 The service refused the key ({}): {}	Palvelu hylkäsi avaimen ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Tämän ikkunan asetukset tallennettuina projektiin nimellä; Tiedosto › Vienti ja komentorivi tekevät viennin niillä
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Osuus päivänvalosta, jonka lika jättää ikkunoiden lasille: 0,9 puhdistetuille ikkunoille, 1 puhtaalle lasille
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Kankaan aukkojen osuus: siellä valo menee suoraan läpi, ja aurinko sen mukana
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Käyttötuntien osuus, jolloin pelkkä päivänvalo saavuttaa vaaditun valaistusvoimakkuuden, keskimäärin työtasolla
@@ -4415,7 +4422,7 @@ Title bar	Otsikkopalkki
 Title block by page type	Nimiö sivutyypin mukaan
 Title block height (mm)	Nimiön korkeus (mm)
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tämän kehyksen sivujen nimiö, kun ne eivät valitse omaa, esim. kapeampi A4-pystylle
-Title blocks and report schemes (JSON, DXF, DWG)	Otsikkotaulut ja raporttikaaviot (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Otsikkotaulut ja raporttikaaviot (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Nimiöt, piirustuskehykset ja sivumallit
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Kaikkien projektien jakamat nimiöt, raporttimallit ja piirustuskehykset osapalvelimella (Osat › Osapalvelin)
 Title or standard, e.g. VDE 0100-600	Otsikko tai standardi, esim. VDE 0100-600
@@ -4489,7 +4496,6 @@ Unlock all	Avaa kaikkien lukitus
 Unpin from the top of the list	Irrota luettelon alusta
 Unplaced ({})	Sijoittamattomat ({})
 Unreadable property values	Lukukelvottomat ominaisuusarvot
-Unresolved placements ({})	Selvittämättömät sijoitukset ({})
 Unused schemes: {}	Käyttämättömät mallit: {}
 Up	Ylös
 Update all	Päivitä kaikki
@@ -4602,6 +4608,8 @@ What it may do	Mitä se saa tehdä
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Mihin sen laitteet ovat (IEC 81346-2): antaa niille projektin skeeman kirjaimet ja antaa tarkistuksen verrata niiden tunnuksia
 What should be checked or changed?	Mitä pitäisi tarkistaa tai muuttaa?
 What the copy holds	Mitä kopio sisältää
+What waited for the files of the project was not done: another project or branch is shown there now	Projektin tiedostoja odottanutta toimintoa ei tehty: siinä näytetään nyt toista projektia tai haaraa
+What waited for the files of the project was not done: the window closes	Projektin tiedostoja odottanutta toimintoa ei tehty: ikkuna suljetaan
 What's new in OpenECraft {}	Uutta OpenECraftissa {}
 Wheel and touch	Rulla ja kosketus
 Wheel source	Vierityslähde

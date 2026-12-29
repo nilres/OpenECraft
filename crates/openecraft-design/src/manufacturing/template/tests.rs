@@ -43,6 +43,6 @@ fn a_wrong_template_names_its_line() {
 #[test]
 fn lines_are_numbered_and_ended_as_the_settings_say() {
     let m = Machine { dialect: Dialect::Template, template: "line_numbers = 10\nline_end = crlf\n[header]\n%\nA {{{SHEET}}} {enclosure}\n\nB\n\n[footer]\nM30\n%\n".into(), ..Default::default() };
-    let plan = Plan { enclosure: "+C1".into(), face: crate::panel::Face::Plate, leaf: None, sheet: "plate".into(), machine: String::new(), width: 100.0, height: 50.0, thickness: 2.0, ops: Vec::new(), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems: Vec::new(), assumed: Vec::new(), left_out: Vec::new(), other_size: Vec::new() };
+    let plan = Plan { enclosure: "+C1".into(), face: crate::panel::Face::Plate, leaf: None, sheet: "plate".into(), program: "C1_plate".into(), machine: String::new(), width: 100.0, height: 50.0, thickness: 2.0, ops: Vec::new(), travel: 0.0, milled: 0.0, tool_changes: 0, time: 0.0, problems: Vec::new(), assumed: Vec::new(), left_out: Vec::new(), other_size: Vec::new() };
     assert_eq!(program(&plan, &m), "%\r\nN10 A {PLATE} +C1\r\n\r\nN20 B\r\nN30 M30\r\n%\r\n");
 }

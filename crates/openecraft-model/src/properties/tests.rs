@@ -103,3 +103,15 @@ fn shared_properties_are_those_of_every_kind_with_the_value_all_have() {
     assert_eq!(value(&prj, "user.bay"), Some(Some("B1".into())));
     assert!(shared(&prj, &[]).is_empty());
 }
+
+/// As typing the cores: renamed ones keep their pairs by their places, another number of cores has none.
+#[test]
+fn another_number_of_cores_has_no_pairs() {
+    let mut prj = Project::default();
+    prj.cables.push(crate::model::Cable { tag: "-W1".into(), cores: "WH BN GN YE".into(), core_pairs: "1 1 2 2".into(), ..Default::default() });
+    let cable = Object::Cable("-W1".into());
+    set(&mut prj, &cable, "cable.cores", "1 2 3 4").unwrap();
+    assert_eq!(prj.cables[0].core_pairs, "1 1 2 2");
+    set(&mut prj, &cable, "cable.cores", "1 2 3").unwrap();
+    assert_eq!((prj.cables[0].cores.as_str(), prj.cables[0].core_pairs.as_str()), ("1 2 3", ""));
+}

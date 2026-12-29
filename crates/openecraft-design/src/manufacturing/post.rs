@@ -24,11 +24,15 @@ pub fn thread_pitch(thread: &str) -> f32 {
     }
 }
 
-/// File name of a program: `CAB1_plate.nc`, `CAB1_door_left.nc`.
-pub fn file_name(plan: &Plan, m: &Machine) -> String {
+/// The extension of the programs of a machine.
+pub fn extension(m: &Machine) -> String {
     let own = Some(m).filter(|m| m.dialect == Dialect::Template).and_then(|m| template::Template::parse(&m.template).ok());
-    let extension = own.as_ref().map_or(m.dialect.extension(), |t| &t.extension);
-    format!("{}_{}.{extension}", super::file_stem(&plan.enclosure), plan.sheet)
+    own.map_or_else(|| m.dialect.extension().to_string(), |t| t.extension)
+}
+
+/// File name of a program: `CAB1_plate.nc`, `CAB1_door_left.nc`, or as the machine names its programs.
+pub fn file_name(plan: &Plan, m: &Machine) -> String {
+    format!("{}.{}", plan.program, extension(m))
 }
 
 /// The program of a plan for its machine.
@@ -56,17 +60,25 @@ pub(super) fn speed(m: &Machine, n: u32) -> u32 {
     ((25_000.0 / (std::f32::consts::PI * d)) / 10.0).round() as u32 * 10
 }
 
-/// The path of the tool `n` in a milling operation, in pieces between its holding tabs.
-fn pieces(o: &Operation, m: &Machine, n: u32) -> Vec<Vec<ContourMove>> {
+/// The path of the tool `n` in a milling operation, in pieces between its holding tabs, or on them in a rework.
+pub(super) fn pieces(o: &Operation, m: &Machine, n: u32) -> Vec<Vec<ContourMove>> {
     let d = m.tool_by_number(n).map(|t| t.diameter).unwrap_or(0.0);
-    contour::pieces(&contour::tool_path(o, d).unwrap_or_default(), &o.tabs)
+    let path = contour::tool_path(o, d).unwrap_or_default();
+    if o.rework { contour::tab_pieces(&path, &o.tabs) } else { contour::pieces(&path, &o.tabs) }
 }
+
+/// What the control shows before the rework of the holding tabs.
+const REWORK_NOTE: &str = "REWORK CUTS THE TABS: BREAK OUT OR HOLD THE PIECES FIRST";
 
 fn iso(plan: &Plan, m: &Machine) -> String {
     let mut out = String::from("%\n");
     let _ = writeln!(out, "O0001 (OPENECRAFT {} {})", plan.enclosure, plan.sheet.to_uppercase());
     let _ = writeln!(out, "(SHEET {} X {} X {})", num(plan.width), num(plan.height), num(plan.thickness));
     out.push_str("G21 G90 G17 G40 G49 G80\nG0 Z50\n");
+    if plan.is_rework() {
+        // A piece still in the sheet comes loose when its last tab is cut: the operator decides how it is held.
+        let _ = writeln!(out, "M0 ({REWORK_NOTE})");
+    }
     let depth = num(-(plan.thickness + 1.0));
     let mut tool = None;
     let mut cycle = "";
@@ -159,10 +171,13 @@ fn iso(plan: &Plan, m: &Machine) -> String {
 
 fn heidenhain(plan: &Plan, m: &Machine) -> String {
     let mut lines: Vec<String> = Vec::new();
-    let pgm = super::file_stem(&format!("{}_{}", plan.enclosure, plan.sheet)).to_uppercase();
+    let pgm = super::file_stem(&plan.program).to_uppercase();
     lines.push(format!("BEGIN PGM {pgm} MM"));
     lines.push(format!("BLK FORM 0.1 Z X+0 Y+0 Z-{}", num(plan.thickness)));
     lines.push(format!("BLK FORM 0.2 X+{} Y+{} Z+0", num(plan.width), num(plan.height)));
+    if plan.is_rework() {
+        lines.push(format!("STOP M0 ; {REWORK_NOTE}"));
+    }
     let depth = num(plan.thickness + 1.0);
     let sign = |v: f32| if v < 0.0 { format!("-{}", num(-v)) } else { format!("+{}", num(v)) };
     let mut tool = None;

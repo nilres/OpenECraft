@@ -415,6 +415,83 @@ fn a_last_look_that_says_no_leaves_a_stopped_step_and_the_lines_of_the_journal()
     }
 }
 
+/// The Save as waits for a fold of the folder of before, and for files another program changed there: the look comes after
+/// both, and sees what was written to the place meanwhile.
+#[test]
+fn the_last_look_comes_after_the_fold_a_save_as_waits_for() {
+    // By what waits for it, or by the frames of the window alone.
+    for (foreign, frames) in [(false, false), (true, false), (false, true), (true, true)] {
+        let (gated, mut s) = gated();
+        rarely(&mut s);
+        occupied(&gated);
+        let files: Fs = gated.fs.clone();
+        let page = format!("pages/{}.json", demo_project().pages[0].id);
+        let own = s.prj.pages[0].name.clone();
+        if foreign {
+            let theirs = manifest().parent().unwrap().join(&page);
+            let old = String::from_utf8(files.read(&theirs).unwrap()).unwrap();
+            files.write(&theirs, old.replace(&format!("\"{own}\""), "\"Theirs\"").as_bytes()).unwrap();
+        }
+        // The fold is held at the gate; one that meets files of another program ends without a write, and these are to be read.
+        s.edit(Origin::Editor, "describe_page", |p| (0..2).for_each(|i| p.pages[i].description = "Ours".into()));
+        s.commit(true);
+        gated.set(|g| g.pass = Some(0));
+        let (seen, there) = (files.clone(), target().parent().unwrap().join(&page));
+        let look = move || if String::from_utf8(seen.read(&there).unwrap()).unwrap().contains("\"Other\"") { Ok(()) } else { Err("changed".to_string()) };
+        let path = target().display().to_string();
+        assert!(s.save_as_beside_if(&path, Some(Box::new(look))));
+        if foreign {
+            s.wait_folded();
+        } else {
+            assert!(gated.stopped(&s), "the fold comes first");
+        }
+        assert!(s.save_as_due.is_some(), "{foreign}: it waits");
+        let mut other = opened(&files, &target());
+        rename_page(&mut other, 0, "Newer");
+        other.fold_now();
+        drop(other);
+        gated.open();
+        let start = std::time::Instant::now();
+        while frames && s.saving_to().is_some() {
+            assert!(start.elapsed() < std::time::Duration::from_secs(30), "{foreign}: it never ends");
+            s.commit(true);
+            s.serve_clients(true);
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        if !frames {
+            s.finish_save_as();
+        }
+        assert_eq!(s.take_saved_as(), Some(Err("changed".into())), "{foreign}, {frames}");
+        s.finish_fold();
+        assert_eq!((load(&files, &target()).pages[0].name.as_str(), s.file_name.as_deref()), ("Newer", manifest().to_str()));
+        let name = if foreign { "Theirs" } else { &own };
+        for page in [&load(&files, &manifest()).pages[0], &s.prj.pages[0]] {
+            assert_eq!((page.name.as_str(), page.description.as_str()), (name, "Ours"), "{foreign}");
+        }
+        assert!(s.save_as_beside_if(&path, Some(Box::new(|| Ok(())))));
+        s.finish_save_as();
+        assert_eq!(s.take_saved_as(), Some(Ok(path)));
+        assert_eq!(load(&files, &target()).pages[0].name, name);
+    }
+}
+
+/// A frame told why the files of others cannot be read, and took it: a Save as that fails for them later says so too.
+#[test]
+fn a_save_as_gives_the_reason_the_files_of_others_were_not_read_for() {
+    let (gated, mut s) = unnamed(LONG, |g| g.frozen = true);
+    let theirs = manifest().parent().unwrap().join(format!("pages/{}.json", s.prj.pages[0].id));
+    gated.fs.write(&theirs, b"{").unwrap();
+    s.edit(Origin::Editor, "describe_page", |p| p.pages[0].description = "Ours".into());
+    s.commit(true);
+    s.fold_now();
+    let told = s.take_save_error().expect("the files cannot be read");
+    assert!(s.foreign.is_some() && s.is_saving() && !told.is_empty());
+    gated.set(|g| g.frozen = false);
+    assert!(s.finish_save_as());
+    let why = s.take_saved_as().unwrap().unwrap_err();
+    assert!(why.ends_with(&told), "{why}, told before: {told}");
+}
+
 /// The program ends at every change the job makes: the folder has the one project or the other.
 #[test]
 fn a_kill_at_any_change_of_a_save_over_a_project_leaves_one_of_them_whole() {
@@ -1093,4 +1170,21 @@ fn a_save_waits_for_the_turn_of_the_folder_beside_the_window() {
     let read = ProjectFolderStore::open(&manifest).unwrap().load().unwrap().project;
     assert_eq!(names(&read), ["First", "Second"]);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_conflicts_that_wait_go_along_into_the_new_folder() {
+    use openecraft_core::engine::replay::{Conflict, LeftOut};
+    let (gated, mut s) = gated();
+    let op = TypedOp::set(&s.prj, s.prj.pages[0].id, PropRef::PageName, Value::Text("Waits".into())).unwrap();
+    let step = LeftOut { command: "rename_page".into(), author: String::new(), reason: "Released".into(), ops: vec![op.clone()] };
+    s.replay_conflicts = vec![Conflict::left_out(1, 0, op, step)];
+    assert!(save_as(&mut s));
+    named(&mut s);
+    s.commit(true);
+    assert!(matches!(s.take_saved_as(), Some(Ok(_))));
+    std::mem::forget(s);
+    let files: Fs = gated.fs.clone();
+    assert_eq!(openecraft_core::store::undecided::read(&*files, target().parent().unwrap()).unwrap().len(), 1);
+    assert_eq!(opened(&files, &target()).replay_conflicts().len(), 1);
 }

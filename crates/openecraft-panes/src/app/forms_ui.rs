@@ -251,6 +251,8 @@ pub enum Action {
     Export,
     /// The title block shown as a drawing: DWG, else DXF.
     ExportDrawing { dwg: bool },
+    /// The title block shown as an SVG drawing.
+    ExportSvg,
     /// Load the company's form library of the parts server.
     LoadCompany,
     /// Store the project's own forms as the company's form library.
@@ -298,7 +300,7 @@ pub fn drag(ui: &mut egui::Ui, v: &mut f32, dv: impl FnOnce(egui::DragValue<'_>)
 
 /// Title of a column stored in a form (its key, or the name of an older file).
 pub fn title_of<'a>(column: &'a str, headers: &[&str], titles: &[&'a str]) -> &'a str {
-    headers.iter().position(|h| *h == column).map(|i| titles[i]).unwrap_or(column)
+    headers.iter().position(|h| *h == column || openecraft_core::table::other_unit(h) == Some(column)).map(|i| titles[i]).unwrap_or(column)
 }
 
 /// Shown columns in their order, then the hidden ones; with their widths. `headers`
@@ -1313,6 +1315,10 @@ fn title_block_tab(session: &mut Session, fu: &mut FormsUi, env: &FormsEnv, ui: 
                 }
                 if ui.button(tr("The selected title block as DWG drawing")).clicked() {
                     out.action = Some(Action::ExportDrawing { dwg: true });
+                    ui.close();
+                }
+                if ui.button(tr("The selected title block as SVG drawing")).clicked() {
+                    out.action = Some(Action::ExportSvg);
                     ui.close();
                 }
             });

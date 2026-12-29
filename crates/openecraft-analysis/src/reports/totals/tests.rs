@@ -1,5 +1,5 @@
 use super::*;
-use openecraft_core::model::Cable;
+use openecraft_core::model::{Cable, CableLengthUnit};
 use openecraft_core::panel::{Enclosure, PanelItem};
 use openecraft_core::parts::Part;
 
@@ -51,7 +51,21 @@ fn the_drums_to_order_are_counted_from_the_single_cables() {
     assert_eq!(drums("Stock length: 0,5 km", &[60.0, 0.0]), ["60.0", "500.0", "1 + ?"], "a cable without a length is no zero");
     assert_eq!(drums("Stock length: 100 m", &[0.0]), ["?", "100.0", "0 + ?"]);
     assert_eq!(drums("Stock length: 100 m", &[120.0]), ["120.0", "100.0", "2 (a cable is longer than the drum)"]);
-    assert_eq!(drums("Stock length: 100 ft", &[60.0]), ["60.0", "–", "–"]);
+    assert_eq!(drums("Stock length: 100 yd", &[60.0]), ["60.0", "–", "–"]);
+    assert_eq!(drums("Stock length: 500 ft", &[60.0, 100.0]), ["100.0", "152.4", "2"]);
+}
+
+/// F09.10: the totals in feet; what has no length stays open.
+#[test]
+fn the_totals_are_given_in_the_unit_of_the_project() {
+    let mut prj = Project::default();
+    prj.wire_settings.cable_length_unit = CableLengthUnit::Foot;
+    prj.parts.push(Part { number: "CAB".into(), quantity_unit: "m".into(), tech_data: "Stock length: 500 ft".into(), ..Default::default() });
+    prj.cables = [30.48, 60.96, 0.0].iter().enumerate().map(|(i, l)| cable(i as u64 + 1, "CAB", "", "1 2", "1.5", *l)).collect();
+    let t = cable_totals(&prj);
+    assert_eq!(t.header_texts()[4..7], ["Total length (ft)", "Longest cable (ft)", "Drum length (ft)"]);
+    assert_eq!(t.rows[0][4..], ["300.0 + ?", "200.0", "500.0", "1 + ?"]);
+    assert_eq!(t.rows[1][4], "300.0 + ?");
 }
 
 fn profile(id: u64, kind: ItemKind, part: &str, length: f32) -> PanelItem {

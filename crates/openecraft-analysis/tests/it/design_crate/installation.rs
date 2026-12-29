@@ -772,7 +772,10 @@ fn a_junction_box_passes_on_the_loads_behind_it() {
     let conns = openecraft_core::netlist::connections(&prj, &nl, &open);
     let d = openecraft_core::sizing::cable_drops(&prj, &conns).into_iter().find(|d| d.cable == to_box).unwrap();
     assert_eq!(d.load, s);
-    assert_eq!(d.current, Some(16.0));
+    // The outlet carries 16 A, the breaker in front lets 10 A through.
+    assert_eq!((d.current, openecraft_core::sizing::protective_current(&prj, &f2)), (Some(10.0), Some(10.0)));
+    // The wires of both cables are one net, but each states its source and target.
+    assert!(!d.untraced && d.carries == Some(true), "{d:?}");
 }
 
 #[test]
@@ -851,6 +854,34 @@ fn a_blind_switch_keeps_both_outputs() {
     assert_eq!(w.core_list().len(), 3);
 }
 
+/// The wires of the cables at a junction box are one net: which is which is told only between the ends each states.
+#[test]
+fn a_cable_at_a_junction_box_is_told_only_between_its_stated_ends() {
+    let (mut prj, ri) = room();
+    let f2 = f2(&prj);
+    let j = { let q = before_wall(&prj, ri, 0, 200.0); add_device(&mut prj, &f2, "GEN.JBOX-UP", ri, q, &Options::default()) }.unwrap();
+    let opts = Options { from: Some(j.clone()), ..Default::default() };
+    let s = { let q = before_wall(&prj, ri, 1, 200.0); add_device(&mut prj, &f2, "GEN.SOCKET-F-UP", ri, q, &opts) }.unwrap();
+    let to = |t: &str| prj.cables.iter().find(|c| c.own(&prj, "cable.target").is_some_and(|x| *x == *t)).unwrap().tag.clone();
+    let cables = [to(&j), to(&s)];
+    let drop = |prj: &Project, tag: &str| {
+        let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+        let conns = openecraft_core::netlist::connections(prj, &nl, &open);
+        openecraft_core::sizing::cable_drops(prj, &conns).into_iter().find(|d| d.cable == tag).unwrap()
+    };
+    let of = |tag: &String| openecraft_core::properties::Object::Cable(tag.clone());
+    for tag in &cables {
+        let d = drop(&prj, tag);
+        assert!(!d.untraced && d.load == s && d.current == Some(10.0) && d.carries == Some(true), "as placed: {d:?}");
+        for (key, value) in [("cable.target", "-X99"), ("cable.source", "-X99"), ("cable.target", ""), ("cable.source", "")] {
+            let mut other = prj.clone();
+            openecraft_core::properties::set(&mut other, &of(tag), key, value).unwrap();
+            let d = drop(&other, tag);
+            assert!(d.untraced && d.current.is_none() && d.carries.is_none() && d.drop.is_none(), "{tag} {key} {value:?}: {d:?}");
+        }
+    }
+}
+
 #[test]
 fn loads_pass_a_junction_box_only_downstream() {
     let (mut prj, ri) = room();
@@ -864,9 +895,9 @@ fn loads_pass_a_junction_box_only_downstream() {
     let conns = openecraft_core::netlist::connections(&prj, &nl, &open);
     let drops = openecraft_core::sizing::cable_drops(&prj, &conns);
     let to = |t: &String| prj.cables.iter().find(|c| c.own(&prj, "cable.target").is_some_and(|v| v == t.as_str())).unwrap().tag.clone();
-    // The light's cable carries no load of the socket; the box's feeder does.
+    // The light's cable carries no load of the socket; the box's feeder carries both.
     assert_ne!(drops.iter().find(|d| d.cable == to(&l)).unwrap().load, x);
-    assert_eq!(drops.iter().find(|d| d.cable == to(&j)).unwrap().load, x);
+    assert_eq!(drops.iter().find(|d| d.cable == to(&j)).unwrap().load, format!("{l}, {x}"));
 }
 
 #[test]

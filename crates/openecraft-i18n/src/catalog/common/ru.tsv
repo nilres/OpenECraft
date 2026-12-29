@@ -64,6 +64,7 @@ Building installation	Электроустановки зданий
 Buildings	Здания
 Built-in	Встроенная
 Built-in scheme: copy it to change it.	Встроенная схема: чтобы изменить, скопируйте её.
+Bundle	Пучок
 Bundles	Пучки
 Bus coupler	Шинный соединитель
 Busbar	Шина
@@ -986,6 +987,7 @@ Thermal	Тепловой режим
 Thickest sheet or bar, mm	Максимальная толщина листа или шины, мм
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Эта страница не устанавливает файлы cookie, не использует отслеживание и ничего не загружает с других серверов.
 Thyristor, triac, transistor	Тиристор, симистор, транзистор
+Tightening torque	Момент затяжки
 Time	Время
 Title	Заголовок
 Title block	Основная надпись

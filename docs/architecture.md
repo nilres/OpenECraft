@@ -202,7 +202,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    their data types from here and keep the logic.
 4. Evaluation of the model that everything else builds on: `planning` (the refinement of planned devices
    and the planning data that is completed, read by `maintenance` and `preplanning`; refers only to `model`
-   and `structure`), `index`, `references` (live function and discipline links), `netlist` (with
+   and `structure`), `index`, `references` (live function and discipline links), `interruption` (the types of the interruption point: their drawing and a change of the type), `netlist` (with
    `netlist::junctions`, the target tracing of directed T-junctions),
    `structure` (with `structure::segments`, the hidden id of every level of every structure identifier: `Structures::segments` holds one row per identifier with the full text, the file one row per level with its own text and the id of the level above, so a rename of `A1` changes one row; a row may carry a `sort_key`, its manual place among the identifiers of its level (`Structures::move_segment` keys a level at its first move, `Structures::sort` puts keyed rows first, `Structures::identifier_order` gives the page sorting (and so the page tree, whose groups follow the pages) and the device groups the same order; after the first move a move keys only the rows added to the level since, after the last key, so that later moves of different rows merge without conflict; `Structures::merge` takes the keys of a structure file only for a level the project does not have yet; a key read from a file that `sort_key::valid` refuses makes the next move key its level anew; a rename onto another level drops the key, and the typed rename refuses that case so that it stays an exact inverse; a file without keys reads and writes as before; known limit: two branches that each make the first move in one level holding different rows conflict in the merge driver); `Project::sync_structure_ids` keeps the rows in step with what pages, boxes, regions, report blocks, pre-planning, tags and further designations use and runs inside `sync_device_ids`; in the store form (file format 7: `Project::to_json`, `storage::split_since`, so archives, project folders and what the project server saves) a page, a structure box, a region, a report block and a pre-planning segment name their identifiers by the id of the row, `"function": {"id": 17}` (format 6 did it for pages and boxes, format 7 added blocks and segments, format 10 regions, written only for a project that holds them; older files keep their texts), so a rename changes one row and none of the structure fields of a page file (nor its device references: since format 2026.12.22 the store form names a device or cable by its ID and its tag is a row of `names` that names the level by its ID, plan 2.2b PR 5), while in memory they stay texts, the only copy, and the exchange form (clips, macros, templates, revision snapshots, baselines, what external plugins get) keeps texts too: `model::structure_refs` switches the form with thread-locals like `model::document`, a baseline or snapshot inside a store-form write keeps the texts of its time, both forms are read everywhere and the ids are resolved at the end of `Project::read_json`, an id without a row becomes the text `?<id>` that `verify` reports (pages with their structure boxes and regions, switched-off pages, report blocks and pre-planning segments); the base a commit compares with is checked against the files once after opening (`ProjectStore::pages_stale`: an older layout or format, rows that loading joined) and the first commit then writes every file; the merge driver restores rows a page names, as undefined rows; `take_over` renames the identifiers of the kept pages, report blocks and pre-planning segments by the rows of the other program; the structure part of a rename is one typed op, `TypedOp::RenameSegment { id, before, after }` (an exact inverse: Stale when the row does not hold `before`, Missing without the row, Invalid when a row or a text outside the renamed subtree is or lies under `after`; a merge is no such op; rows of parents a rename adds or drops are not part of it but come from the `sync_structure_ids` after the command, and undo and redo restore them exactly), implemented once in `model::structure_levels` (the one list of holders of level texts, `Project::rename_level`) because `engine` may only see `model`, and named in change sets by `ChangeSet::of_ops_in`; and with `structure::tag_fields`, the one list of the fields that hold a device or cable tag, a `tag:pin`, a route key or a structure identifier, which the renames of devices and structure levels go through; with the page aspects of a page designation such as the document
    kind), `sections` (page sections: tree, numbers in the page names), `page_tree`
@@ -668,11 +668,13 @@ measurement ×1.5 as work lands, never raised to make a change pass.
     cargo bench -p openecraft-analysis --bench speed -- goal     # the goal of phase 2 only
 
 Measures the goal of [phase 2](roadmap/phase-2-object-model.md) on 500 and 2,000 pages, in a session with a runner as the
-editor has it: the time from an edit (one symbol moved, one device retagged) until the visible page is drawn from the
-analysis of the edited project, and until the tables of four open reports (device list, bill of materials, terminal
-diagram, connection list) are of it as well. Target 100 ms for both. The checks of an edit run on beside it and are not
+editor has it: the time from an edit until the visible page is drawn from the analysis of the edited project, and until
+the tables of four open reports (device list, bill of materials, terminal diagram, connection list) are of it as well.
+Target 100 ms for both. The edits are a symbol moved that has no wires, a symbol moved with its wires, and a device
+retagged. The first is not the usual case: judge a move by the second. The checks of an edit run on beside it and are not
 waited for. Before that it prints where the time of each edit goes, step by step on one thread: the analysis with its own
-steps, each of the four reports and the page drawn. It runs only when named, also not in CI: opening the 2,000 pages runs every check once.
+steps, each of the four reports, how many of them were made again, and the page drawn. With the times of the session it
+prints what the session did in them, in the window and in its job (copies, hand-over, device index), and what is left. It runs only when named, also not in CI: opening the 2,000 pages runs every check once.
 
     cargo bench -p openecraft-analysis --bench speed -- block    # the block properties only
 
@@ -734,7 +736,7 @@ tessellated meshes) and the rebuilds of the font atlas. It draws the page from t
 editor does, whose bytes, draw calls and texts laid out it takes from `SceneStats`; `OEC_GPU_PAGES=0` measures the
 painter. A fifth scenario turns through 120 pages and back and prints the memory of the pages kept. The target is 16 ms per frame (60 fps) and no geometry
 uploaded while panning; the limits are a few times what a desktop measured with the retained scene, for the slower
-runners of CI, except those of the drag, which records the page in every frame. A page is recorded in about one look at its items: what a
+runners of CI, except those of the drag on the two projects, which records the page in every frame. A page is recorded in about one look at its items: what a
 symbol or wire needs of those around it comes from the lookup of the page (`openecraft-model` `model/lookup.rs`: by place, ID and
 tag), kept until the page or the symbol definitions change.
 The time of the graphics card is not measured: runners have none; the frame statistics of
@@ -778,6 +780,16 @@ language, the settings of the computer, and `render::Opts` (selection, highlight
 zoom, the pointer and the theme record nothing. **Whatever else `render` comes to read has to join `State`**, or a page
 stays as it was: debug builds record a kept page all the same and panic when it is another one, and
 `editor/tests.rs` compares the pictures after each kind of change with the painter's.
+A move of up to 500 items on a page of 5,000 symbols, wires and texts or more is not written before the drop
+(`editor/preview.rs`): writing, comparing and recording such a page takes about a second. Until then a small page
+holds what lies around the start of the move and around where it is now, `routing::Moving` moves the items on it, and
+its drawing before and after the move is compared (`scene2d/change.rs`). What differs is left out of the kept scene
+(`Scene::leave_out`) and drawn over it. The drop makes the whole move on the page in one step (`Editor::settle`),
+which gives what the single steps gave, as a move depends on where the items are and not on their way. A key
+settles the move first, and the rest of the drag is written step by step. When something else changes the project
+during the drag (another user of a shared project), the move goes on from the project as it is now
+(`Editor::follow_project`, by the numbers of `Editor::shown_state`); it ends without a write when another page is
+shown or the page cannot be changed any more.
 
     cargo bench -p openecraft-canvas --bench view3d            # the panel layout of 500 pages
     cargo bench -p openecraft-canvas --bench view3d -- 2000    # of another number of pages

@@ -83,7 +83,7 @@ pub use crossings::Crosser;
 pub use network::{Carried, Drawn, Network, Networks, PREFERRED};
 pub use route_rules::{Ruled, RuledWire, WireRules};
 pub use planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
-pub use points::{device_points, has_openings, nearest_exit, nozzles, opening_depths, point_of, PlacedPoint};
+pub use points::{clamps, device_points, has_clamps, nearest_exit, nozzles, point_of, Clamp, PlacedPoint};
 pub use rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
 pub use rooms::{
     add_inner_wall, add_opening, add_pipe_run, add_wall_profile, pipe_run_offset, pipe_run_on_face, PIPE_RUN_WIDTH, inner_sides, moved_corner, moved_inner_end, moved_inner_wall, remove_inner_wall, side, INNER_WALL, door_zone, opening_sill, set_opening, SLIDE_DEPTH, entries, entry_direction, entry_point, ENTRY_SILL, ENTRY_SIZE, DOOR_SIZE, WINDOW_SILL, WINDOW_SIZE, bounds, cabinet_problems, cabinets_in, check_outline, floor_cells, floor_footprint, floor_problems, footprint, inside_outline, mount_ok, mount_on_wall, moved_wall, new_room, normalize_outline, outline, room_face_from_key, room_face_key, room_face_title, room_faces,
@@ -1134,6 +1134,20 @@ fn locate_by<'a>(prj: &'a Project, tag: &str, find: &dyn Fn(&str) -> Option<(usi
 /// where its function is. For many symbols: [`DeviceItems::locate`].
 pub fn locate_symbol<'a>(prj:&'a Project,s:&crate::model::SymbolInst)->Option<(usize,&'a PanelItem)> {
     locate_symbol_by(prj,s,&|tag| device_items(&prj.layout).filter(|(_,it)|it.tag==tag).collect())
+}
+
+/// The symbol without where and how large it is drawn: all of it the panel layout, the wiring and the routing read.
+pub fn undrawn(s: &crate::model::SymbolInst) -> crate::model::SymbolInst {
+    let mut s = s.clone();
+    (s.pos, s.rot, s.mirror, s.size, s.label_place, s.xref_place) = (Default::default(), 0, false, None, None, None);
+    s.outline.clear();
+    s
+}
+
+/// Whether two states of a page are the same to the panel layout: their symbols but for where they are drawn, and what
+/// tells whether its terminals count ([`Project::analysed`]).
+pub fn same_devices(a: &crate::model::Page, b: &crate::model::Page) -> bool {
+    a.kind == b.kind && a.type_key == b.type_key && a.symbols.len() == b.symbols.len() && a.symbols.iter().zip(&b.symbols).all(|(a, b)| a == b || undrawn(a) == undrawn(b))
 }
 
 /// The device items of a layout with their enclosure, in their order.
@@ -2361,7 +2375,7 @@ fn wire_with(prj: &Project, conns: &[Connection], led: Option<&crate::model::rou
         let sb = &prj.pages[c.b.page].symbols[c.b.sym];
         let from = crate::netlist::pin_designation(prj, c.a);
         let to = crate::netlist::pin_designation(prj, c.b);
-        let terminal = |s: &crate::model::SymbolInst| prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
+        let terminal = |s: &crate::model::SymbolInst| s.is_piece() || prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
         let terminals = terminal(sa) && terminal(sb);
         // The same connection point, or two bridged inside the symbol: no wire. Two
         // points of one device (contacts of a contactor) are linked by a wire, once.

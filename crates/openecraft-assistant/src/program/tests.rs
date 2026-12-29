@@ -172,6 +172,45 @@ fn programs_are_found_in_the_folders_given() {
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
+fn agent_folder(name: &str) -> PathBuf {
+    let dir = std::env::temp_dir().join(format!("openecraft-agent-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    dir
+}
+
+#[test]
+fn the_file_with_the_token_is_for_its_owner_alone_and_removed_at_the_end() {
+    let dir = agent_folder("files");
+    // A folder open to others, with a file an editor that crashed left.
+    std::fs::create_dir_all(&dir).unwrap();
+    let l = launch(Kind::ClaudeCode, &setup(None, "")).unwrap();
+    let path = dir.join(&l.files[0].path);
+    std::fs::write(&path, "old").unwrap();
+    #[cfg(unix)]
+    for (p, mode) in [(&dir, 0o755), (&path, 0o644)] {
+        std::fs::set_permissions(p, std::os::unix::fs::PermissionsExt::from_mode(mode)).unwrap();
+    }
+    let written = write_files(&l.files, &dir).unwrap();
+    assert!(std::fs::read_to_string(&path).unwrap().contains("s3cret"));
+    #[cfg(unix)]
+    for (p, mode) in [(&dir, 0o700), (&path, 0o600)] {
+        use std::os::unix::fs::PermissionsExt;
+        assert_eq!(std::fs::metadata(p).unwrap().permissions().mode() & 0o777, mode, "{}", p.display());
+    }
+    drop(written);
+    assert!(!path.exists());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn no_token_stays_behind_when_the_program_does_not_start() {
+    let dir = agent_folder("no-start");
+    let l = launch(Kind::ClaudeCode, &setup(None, "")).unwrap();
+    assert!(Run::start(&dir.join("no-such-program"), &l, &dir, Arc::new(|| {})).is_err());
+    assert!(dir.is_dir() && !dir.join(&l.files[0].path).exists());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 /// Runs the agent program named by `OPENECRAFT_TEST_PROGRAM` (`claude`, `codex` or
 /// `gemini`, installed and signed in) on the demo project through an endpoint; skipped
 /// without it, as it uses the subscription of the account.
@@ -189,7 +228,7 @@ fn a_signed_in_program_uses_the_tools_of_the_endpoint() {
     let url = endpoint.url();
     let l = launch(kind, &Setup { url: &url, token: "test-token", model: &model, session: session.as_deref(), tag: "test", prompt: &input }).unwrap();
     let program = find("", &name).unwrap();
-    let run = Run::start(&program, &l, &folder(), Arc::new(|| {})).unwrap();
+    let run = Run::start(&program, &l, &agent_folder("signed-in"), Arc::new(|| {})).unwrap();
     let offer = Offer::core();
     let deadline = std::time::Instant::now() + Duration::from_secs(300);
     let mut calls = 0;

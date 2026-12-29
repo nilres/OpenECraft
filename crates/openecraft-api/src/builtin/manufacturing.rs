@@ -12,7 +12,7 @@ use crate::params::{optional, param, Args, Kind, Param};
 use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
 use crate::{Export, Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, program_names, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production::{self, nc_dxf, nc_dxf::{NcDxf, ThreadCircle}};
 use openecraft_core::exporters::HARNESSES;
@@ -124,6 +124,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("kind", Kind::Str, tr_const!("Kind: machining, punching or busbar")),
             optional("dialect", Kind::Str, tr_const!("Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)")),
             optional("template", Kind::Str, tr_const!("The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from")).no_file(),
+            optional("program_name", Kind::Str, tr_const!("How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}")).no_file(),
             optional("tools", Kind::Str, tr_const!("Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120")),
             optional("exceptions", Kind::Str, tr_const!("Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none")),
             optional("area_x", Kind::Num, tr_const!("Working area in x, mm")),
@@ -168,6 +169,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("one_tab_from", Kind::Num, tr_const!("Length from which an edge of a cutout gets one holding tab, mm")),
             optional("two_tabs_from", Kind::Num, tr_const!("Length from which an edge of a cutout gets two holding tabs, mm")),
             optional("three_tabs_from", Kind::Num, tr_const!("Length from which an edge of a cutout gets three holding tabs, mm")),
+            optional("rework", Kind::Bool, tr_const!("A second program for each one that leaves holding tabs: it mills what stays of them once the pieces are broken out")),
+            optional("rework_suffix", Kind::Str, tr_const!("What the name of that second program ends with, e.g. _rework")),
             optional("reset", Kind::Bool, tr_const!("Back to the default strategy first")),
         ],
         run: set_strategy,
@@ -202,7 +205,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "cnc_program",
         help: tr_const!("Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)"),
-        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("face", Kind::Str, SHEET), optional("machine", Kind::Str, MACHINE)],
+        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("face", Kind::Str, SHEET), optional("machine", Kind::Str, MACHINE), optional("rework", Kind::Bool, tr_const!("The program that mills what stays of the holding tabs once the pieces are broken out"))],
         run: |c, a| plan_json(c.project(), a, true),
     },
     CtxSpec {
@@ -410,6 +413,7 @@ fn machine_json(m: &Machine) -> Value {
         "tools": machines::tools_text(&m.tools),
         "exceptions": machines::exceptions_text(&m.exceptions),
         "template": m.template,
+        "program_name": m.program_name,
         "rapid": m.rapid,
         "feed": m.feed,
         "hit_time": m.hit_time,
@@ -465,11 +469,15 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.str("template") {
             m.template = v.to_string();
         }
+        if let Some(v) = a.str("program_name") {
+            m.program_name = v.trim().to_string();
+        }
         if m.dialect == machines::Dialect::Template && m.template.trim().is_empty() {
             m.template = template::EXAMPLE.into();
         }
         machines::check_exceptions(&m)?;
         template::check(&m)?;
+        program_names::check(&m)?;
         for (name, field) in [
             ("area_x", &mut m.area.0),
             ("area_y", &mut m.area.1),
@@ -541,6 +549,8 @@ fn strategy_json(prj: &Project) -> Value {
         "one_tab_from": s.tabs_from[0],
         "two_tabs_from": s.tabs_from[1],
         "three_tabs_from": s.tabs_from[2],
+        "rework": s.rework,
+        "rework_suffix": s.rework_suffix,
     })
 }
 
@@ -590,6 +600,16 @@ fn set_strategy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(v) = num_in(a, "next_limit", 0.0, 5.0)? {
             s.next_limit = v;
+        }
+        if a.value("rework").is_some() {
+            s.rework = a.flag("rework");
+        }
+        if let Some(v) = a.str("rework_suffix") {
+            let v = v.trim();
+            if !strategy::is_rework_suffix(v) {
+                return Err(tr_fmt!("The end \"{}\" of a name starts with a letter, _ or - and has only letters A to Z, digits, _ and -", v));
+            }
+            s.rework_suffix = v.into();
         }
         if let Some(v) = num_in(a, "tab_width", 0.0, 20.0)? {
             s.tab_width = v;
@@ -660,7 +680,11 @@ fn plan_json(prj: &Project, a: &Args, with_program: bool) -> Result<Value, Strin
     let sheet = production::sheet_from_key(&prj.layout.enclosures[enc], key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown face {}", key)))?;
     let id = a.str("machine").unwrap_or(prj.layout.manufacturing.machine_of(sheet.face)).to_string();
     let m = machines::get(prj, &id)?;
-    let plan = strategy::plan(prj, enc, sheet, &m, &prj.layout.manufacturing.strategy);
+    let s = &prj.layout.manufacturing.strategy;
+    let mut plan = strategy::plan(prj, enc, sheet, &m, s);
+    if with_program && a.flag("rework") {
+        plan = plan.rework(&m, &s.rework_suffix).ok_or_else(|| tr_fmt!("{} leaves no holding tabs there that a program could mill away", m.name))?;
+    }
     let mut counts = serde_json::Map::new();
     for o in &plan.ops {
         let n = counts.get(o.kind.key()).and_then(Value::as_u64).unwrap_or(0) + 1;
@@ -696,6 +720,9 @@ fn plan_json(prj: &Project, a: &Args, with_program: bool) -> Result<Value, Strin
     });
     if with_program {
         v["file"] = post::file_name(&plan, &m).into();
+        if plan.is_rework() {
+            v["warning"] = tr("Cuts the holding tabs away: a piece that is still in the sheet comes loose, break it out or hold it first").into();
+        }
         v["content"] = post::program(&plan, &m).into();
     } else {
         v["steps"] = plan
@@ -892,11 +919,15 @@ fn bar_program(prj: &Project, a: &Args) -> Result<Value, String> {
     let id = a.str("machine").unwrap_or(&prj.layout.manufacturing.bar_machine).to_string();
     let m = machines::get(prj, &id)?;
     let enc = a.str("enclosure").filter(|s| !s.is_empty());
-    if let Some(name) = enc {
-        mf::enclosure_index(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?;
-    }
+    let stem = match enc {
+        Some(name) => {
+            let i = mf::enclosure_index(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?;
+            program_names::name(prj, i, None, &m)
+        }
+        None => format!("{}_bars", mf::file_stem(&prj.info.name)),
+    };
     let (content, problems) = bars::program(prj, &m, enc);
-    let file = format!("{}_bars.{}", mf::file_stem(enc.unwrap_or(&prj.info.name)), m.dialect.extension());
+    let file = format!("{stem}.{}", m.dialect.extension());
     Ok(json!({ "machine": m.id, "file": file, "problems": problems, "content": content }))
 }
 

@@ -12,7 +12,7 @@ use openecraft_core::collab::ReadOnly;
 use openecraft_core::engine::{self, FieldValue, Op, TypedOp};
 use openecraft_core::model::*;
 use openecraft_core::wirenum::{Overwrite, Remove};
-use openecraft_core::{ops, parts::{self, PartsDb}, structure};
+use openecraft_core::{cable_voltage, ops, parts::{self, PartsDb}, structure};
 use serde_json::{json, Value};
 use std::sync::Arc;
 
@@ -89,6 +89,20 @@ struct PartChoices<'a> {
     no_new: Option<&'a str>,
 }
 
+/// The rated voltage entered at the cable; without one that of its part shows faintly.
+fn rated_voltage(ui: &mut egui::Ui, c: &mut Cable, prj: &Project) {
+    let mut text = c.values.get(cable_voltage::PROPERTY).cloned().unwrap_or_default();
+    let of_part = if text.is_empty() { cable_voltage::rating(prj, c).0 } else { "" };
+    let field = egui::TextEdit::singleline(&mut text).hint_text(of_part);
+    if ui.add_sized([80.0, ui.spacing().interact_size.y], field).on_hover_text(tr("Rated voltage of the cable where it is not that of its part, e.g. 300/500 V; empty: that of the part")).changed() {
+        if text.trim().is_empty() {
+            c.values.remove(cable_voltage::PROPERTY);
+        } else {
+            c.values.insert(cable_voltage::PROPERTY.into(), text);
+        }
+    }
+}
+
 /// The cells of the cable `c` in the row `i` whose data may change, from its type to its description.
 fn cable_fields(ui: &mut egui::Ui, i: usize, c: &mut Cable, sections: &[Arc<ReadOnly>], choices: &PartChoices, steps: &mut Vec<Step>) {
     ui.add_sized([120.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(&mut c.cable_type));
@@ -102,7 +116,12 @@ fn cable_fields(ui: &mut egui::Ui, i: usize, c: &mut Cable, sections: &[Arc<Read
         steps.push(Step::Cores(i, c.id, text));
     }
     ui.add_sized([70.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(&mut c.cross_section));
-    ui.add(egui::DragValue::new(&mut c.length).speed(0.5).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(" m"));
+    rated_voltage(ui, c, choices.prj);
+    let unit = choices.prj.wire_settings.cable_length_unit;
+    let mut length = unit.from_metres(c.length);
+    if super::forms_ui::drag(ui, &mut length, |d| d.speed(0.5).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(format!(" {}", unit.key()))).changed() {
+        c.length = unit.to_metres(length);
+    }
     if let Some(why) = kept(sections, |l| l.cable_part(&c.tag)) {
         ui.label(&c.part).on_hover_text(why);
     } else {
@@ -157,8 +176,8 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, sections: &[Arc<Re
         let prj = &session.prj;
         let choices = PartChoices { prj, parts: parts::group_choices(&prj.parts, Some(parts_db), "Cables"), no_new: kept(sections, |l| l.parts()) };
         egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-            openecraft_ui::ui_kit::table("cables").num_columns(10).spacing([8.0, 4.0]).show(ui, |ui| {
-                openecraft_ui::ui_kit::table_header(ui, &[tr("Cable"), tr("Type"), tr("Bus"), tr("Cores"), tr("Cross-section"), tr("Length"), tr("Part"), tr("Description"), tr("Used"), ""]);
+            openecraft_ui::ui_kit::table("cables").num_columns(11).spacing([8.0, 4.0]).show(ui, |ui| {
+                openecraft_ui::ui_kit::table_header(ui, &[tr("Cable"), tr("Type"), tr("Bus"), tr("Cores"), tr("Cross-section"), tr("Rated voltage"), tr("Length"), tr("Part"), tr("Description"), tr("Used"), ""]);
                 for (i, c) in cables.iter_mut().enumerate() {
                     let menu = row_menu::begin(ui, c.id);
                     let (row, name, gone) = (kept(sections, |l| l.cable(&c.tag)), kept(sections, |l| l.cable_name(&c.tag)), kept(sections, |l| l.cable_row(&c.tag)));
@@ -173,7 +192,7 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, sections: &[Arc<Re
                         }
                     });
                     if let Some(why) = row {
-                        for text in [c.cable_type.as_str(), c.bus.map_or("–", |b| b.title()), &c.cores, &c.cross_section, &format!("{} m", c.length), &c.part, &c.description] {
+                        for text in [c.cable_type.as_str(), c.bus.map_or("–", |b| b.title()), &c.cores, &c.cross_section, cable_voltage::rating(choices.prj, c).0, &format!("{} {}", choices.prj.wire_settings.cable_length_unit.from_metres(c.length), choices.prj.wire_settings.cable_length_unit.key()), &c.part, &c.description] {
                             ui.label(text).on_hover_text(why);
                         }
                     } else {

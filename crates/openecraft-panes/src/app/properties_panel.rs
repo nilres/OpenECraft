@@ -366,6 +366,9 @@ impl PropertiesState<'_> {
             if matches!(self.editor.tool, Tool::Junction(_)) {
                 ui_kit::card(ui, |ui| self.junction_tool_properties(ui));
                 ui.add_space(6.0);
+            } else if self.editor.places_point() {
+                ui_kit::card(ui, |ui| self.point_tool_properties(ui));
+                ui.add_space(6.0);
             }
             ui.weak(self.editor.hint());
             if let Some(variant) = self.editor.variant_hint(&self.session.prj) {
@@ -399,8 +402,17 @@ impl PropertiesState<'_> {
             let prj = &self.session.prj;
             let is_interruption = |s: &SymbolInst| prj.symbol(&s.sym).is_some_and(|d| d.func == Func::Interruption);
             let interruptions: Vec<usize> = prj.pages[pi].symbols.iter().enumerate().filter(|(_, s)| shown.contains(&s.id) && is_interruption(s)).map(|(i, _)| i).collect();
-            if !interruptions.is_empty() {
-                ui_kit::card(ui, |ui| self.interruption_texts(ui, pi, &interruptions));
+            // What only interruption points have is shown for them alone.
+            if !interruptions.is_empty() && interruptions.len() == shown.len() {
+                ui_kit::card(ui, |ui| {
+                    if let Some(step) = super::drawing_ui::interruption_direction(ui, &self.session.prj, pi, &interruptions) {
+                        self.drawing_steps(vec![step]);
+                    }
+                    if interruptions.len() > 1 {
+                        self.interruption_names(ui, pi, &interruptions);
+                    }
+                    self.interruption_texts(ui, pi, &interruptions);
+                });
             }
             // Last: the table is long.
             self.shared_properties(ui, pi, &shown, out);
@@ -686,6 +698,7 @@ impl PropertiesState<'_> {
             .then(|| openecraft_core::strips::terminals(&self.session.prj, &s.tag).into_iter().find(|t| t.id == s.id).map(|t| t.level))
             .flatten();
         let mut level_set: Option<u8> = None;
+        let mut direction = None;
         let mut typed: Option<String> = None;
         // A number left typed for another symbol goes to it first, not lost.
         if let Some((id, text)) = super::engineering::pending_number(ui, egui::Id::unique("terminal_number"), |id| id == s.id) {
@@ -721,6 +734,9 @@ impl PropertiesState<'_> {
         if tab == PropTab::Device {
             let can_assign = self.plugins.command("assign_function_definition").is_some();
             ui_kit::card(ui, |ui| {
+                if intr {
+                    direction = super::drawing_ui::interruption_direction(ui, &self.session.prj, pi, &[si]);
+                }
                 egui::Grid::new("sprops").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                     if def.func.has_tag() {
                         let (label, tip) = match def.func {
@@ -841,6 +857,7 @@ impl PropertiesState<'_> {
                         Func::Plug(_) => Some(tr("Pin")),
                         Func::Plc => Some(tr("Address")),
                         Func::Potential => Some(tr("Potential name")),
+                        Func::Interruption if s.bundle().is_some() => Some(tr("Number in the bundle")),
                         Func::Interruption => Some(tr("Name")),
                         _ => None,
                     };
@@ -900,6 +917,9 @@ impl PropertiesState<'_> {
                             out.steps.push(Step::Command { name: "set_properties", args: serde_json::json!({ "object": format!("function:{}", s.id), "values": values }) });
                         }
                         ui.end_row();
+                    }
+                    if let Some(step) = bundle_field(ui, &s, held.is_none()) {
+                        out.steps.push(step);
                     }
                     if let Some(step) = continuous_points(ui, &self.session.prj, &s, &def, can_assign) {
                         out.steps.push(step);
@@ -1009,6 +1029,9 @@ impl PropertiesState<'_> {
         // step: every change of it can change the blocks of the strip.
         if let Some(key) = typed {
             out.opens.push(Open::TerminalKey { page: page_id, symbol: s.id, tag: s.tag.clone(), key });
+        }
+        if let Some(step) = direction {
+            self.drawing_steps(vec![step]);
         }
         if let Some(level) = level_set {
             out.opens.push(Open::TerminalLevel { page: page_id, symbol: s.id, tag: s.tag.clone(), level });
@@ -1362,9 +1385,10 @@ impl PropertiesState<'_> {
             egui::Grid::new("wprops1").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 ui.label(tr("Wire number"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut number).hint_text(tr("not numbered")).desired_width(90.0))
+                    let r = ui.add(egui::TextEdit::singleline(&mut number).hint_text(tr("not numbered")).desired_width(90.0))
                         .on_hover_text(tr("Applies to all wires of this connection; automatic numbering keeps manual numbers"));
                     next_number_button(ui, &self.session.prj, &self.session.analysis.open, &mut number);
+                    super::carry_over::follow(ui, id, &number_now, &number, &r);
                     if manual {
                         ui.weak(tr("manual"));
                     }
@@ -1449,6 +1473,9 @@ impl PropertiesState<'_> {
         let w_after = WireFields::of(w);
         if !w_after.same(&w_before) {
             out.opens.push(Open::Wire { page: page_id, wire: id, before: Box::new(w_before), after: Box::new(w_after) });
+        }
+        if let Some((name, args)) = super::carry_over::offer(ui, self.session, id, &number_now) {
+            out.steps.push(Step::Command { name, args });
         }
         if number != number_now {
             if let Some(net) = &numbered {
@@ -1594,6 +1621,16 @@ fn function_name(prj: &Project, s: &SymbolInst) -> String {
     let f = prj.function_of(s);
     let pins = if s.pins.iter().all(String::is_empty) { &f.pins } else { &s.pins };
     if f.label.is_empty() { pins.join("-") } else { f.label.clone() }
+}
+
+/// The name of the bundle of a bundle connection point, taken on Enter.
+fn bundle_field(ui: &mut egui::Ui, s: &SymbolInst, can_change: bool) -> Option<Step> {
+    let bundle = s.bundle()?;
+    ui.label(tr("Bundle")).on_hover_text(tr("The point is connected with the one of the same number in this bundle, on any page"));
+    let typed = ui.add_enabled_ui(can_change, |ui| super::engineering::number_field(ui, egui::Id::unique("bundle_name"), s.id, bundle, 120.0)).inner;
+    ui.end_row();
+    let values = serde_json::json!({ openecraft_core::functions::CONNECTION_SCOPE: typed?.trim() });
+    Some(Step::Command { name: "set_properties", args: serde_json::json!({ "object": format!("function:{}", s.id), "values": values }) })
 }
 
 /// The choice which connection points of the splice `s` a conductor runs through uncut: none, one pair, or two of a splice of

@@ -1,7 +1,7 @@
 use super::*;
 use crate::engine::{ClientId, Origin};
 use crate::store::layout;
-use crate::store::local::{Host, Join, Request};
+use crate::store::local::{Host, Join, LeftOutStep, Request};
 use std::sync::atomic::AtomicUsize;
 use std::time::Instant;
 
@@ -136,8 +136,8 @@ fn a_change_of_whole_fields_or_a_guest_too_far_behind_reads_the_files() {
     let host = Host::start(crate::fsys::native(), &folder, 3, "a1b2", 4, "editor", Arc::new(|| {})).unwrap().unwrap();
     let Ok(Join::Joined(client)) = Client::join(&crate::fsys::Native, &folder) else { panic!("joins the host") };
     // Another epoch, or a number before what the host keeps: the files.
-    assert!(matches!(client.since(4, 0), Ok(Answer::Gap { epoch: 1, floor: 4 })));
-    assert!(matches!(client.since(3, 1), Ok(Answer::Gap { epoch: 1, floor: 4 })));
+    assert!(matches!(client.since(4, 0), Ok(Answer::Gap { epoch: 1, floor: 4, .. })));
+    assert!(matches!(client.since(3, 1), Ok(Answer::Gap { epoch: 1, floor: 4, .. })));
     host.publish(5, &txn("typed"));
     assert!(matches!(client.since(4, 1), Ok(Answer::Since { epoch: 1, txns }) if txns.len() == 1 && txns[0].0 == 5));
     assert!(host.has_guests());
@@ -145,7 +145,7 @@ fn a_change_of_whole_fields_or_a_guest_too_far_behind_reads_the_files() {
     assert!(matches!(client.since(5, 1), Ok(Answer::Since { txns, .. }) if txns.is_empty()));
     let whole = Txn::new(ClientId(3), Origin::Editor, "rebase", 7, vec![crate::engine::Op::ReplaceProject]);
     host.publish(6, &whole);
-    assert!(matches!(client.since(5, 1), Ok(Answer::Gap { epoch: 2, floor: 6 })), "a change without its values in the journal");
+    assert!(matches!(client.since(5, 1), Ok(Answer::Gap { epoch: 2, floor: 6, .. })), "a change without its values in the journal");
     drop(host);
     _ = std::fs::remove_dir_all(dir);
 }
@@ -352,4 +352,20 @@ fn a_guest_that_changed_nothing_yet_is_told_once_that_it_waits_and_that_it_was_d
     drop(guest);
     drop(host);
     _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn an_older_program_reads_the_answer_that_names_steps_left_out_and_the_other_way_round() {
+    /// The answer as the versions before know it.
+    #[derive(Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+    #[serde(rename_all = "snake_case")]
+    enum Before {
+        Gap { epoch: u64, floor: u64 },
+    }
+    let step = LeftOutStep { sent: "a-1".into(), reason: "Released".into() };
+    let new = serde_json::to_string(&Answer::Gap { epoch: 2, floor: 5, left_out: vec![step] }).unwrap();
+    assert_eq!(serde_json::from_str::<Before>(&new).unwrap(), Before::Gap { epoch: 2, floor: 5 });
+    let old = serde_json::to_string(&Before::Gap { epoch: 2, floor: 5 }).unwrap();
+    assert_eq!(serde_json::from_str::<Answer>(&old).unwrap(), Answer::Gap { epoch: 2, floor: 5, left_out: Vec::new() });
+    assert_eq!(serde_json::to_string(&Answer::Gap { epoch: 2, floor: 5, left_out: Vec::new() }).unwrap(), old, "nothing new without such a step");
 }

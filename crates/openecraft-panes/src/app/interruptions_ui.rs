@@ -159,7 +159,7 @@ impl InterruptionsPane {
         }
         let others = n.points.iter().filter(|p| chosen.contains(&p.at.sym_id)).count() < chosen.len();
         if others && !n.name.is_empty() && icons::button(ui, Icon::Interruption, tr("Give this name to the interruption points selected on the page")).clicked() {
-            asked.steps.push(Step::InterruptionName(chosen.to_vec(), Ok(n.name.clone())));
+            asked.steps.push(Step::NamePoints(chosen.to_vec(), Ok(n.name.clone())));
         }
         if n.by_hand && ui.add_enabled(can_sort, egui::Button::new(tr("Schematic order"))).offered(tr("Schematic order")).clicked() {
             asked.steps.push(Step::InterruptionOrder(n.points.iter().take(1).map(|p| p.at.sym_id).collect(), true));
@@ -183,7 +183,7 @@ fn point_line(ui: &mut egui::Ui, n: &Name, j: usize, can_sort: bool, chosen: &[u
     }
     let others: Vec<u64> = chosen.iter().copied().filter(|id| *id != p.at.sym_id).collect();
     if !others.is_empty() && icons::button(ui, Icon::Copy, tr("The interruption points selected on the page take the name, the function text and the properties of this one")).clicked() {
-        asked.steps.push(Step::InterruptionName(others, Err(p.at.sym_id)));
+        asked.steps.push(Step::NamePoints(others, Err(p.at.sym_id)));
     }
     if !n.ordered {
         return;

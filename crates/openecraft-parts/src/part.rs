@@ -1,6 +1,7 @@
 //! Part data: product groups, function templates, commercial / technical / mounting
 //! data and the parts database container.
 
+use crate::eplan_variants::EplanChoices;
 use crate::portal::{Attachment, Lifecycle};
 use crate::{AccessoryList, AccessoryMount, ConnectionPoint, Mesh3d, Model2d, MountingData, Shared};
 use serde::{Deserialize, Serialize};
@@ -369,6 +370,10 @@ pub struct FunctionTemplate {
     /// Data type of a PLC point, which sets its data length (BOOL, WORD, ...).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub data_type: String,
+    /// Designation of a terminal (`U1`, `PE`), given to the one that fills the template (F08.13). A pin of a plug has it
+    /// in `pins`.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub designation: String,
 }
 
 impl FunctionTemplate {
@@ -392,12 +397,13 @@ struct StoredTemplate {
     signal_type: String,
     signal_range: String,
     data_type: String,
+    designation: String,
 }
 
 impl From<StoredTemplate> for FunctionTemplate {
     fn from(t: StoredTemplate) -> FunctionTemplate {
-        let StoredTemplate { kind, pins, description, channel, signal_type, signal_range, data_type } = t;
-        FunctionTemplate { description, channel, signal_type, signal_range, data_type, ..FunctionTemplate::new(kind, &pins) }
+        let StoredTemplate { kind, pins, description, channel, signal_type, signal_range, data_type, designation } = t;
+        FunctionTemplate { description, channel, signal_type, signal_range, data_type, designation, ..FunctionTemplate::new(kind, &pins) }
     }
 }
 
@@ -483,6 +489,10 @@ pub struct Part {
     /// models, … ([`crate::LinkKind`]).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub links: Vec<crate::PartLink>,
+    /// Conflicting claims of several sources about a field; the part keeps the
+    /// canonical value in that field ([`crate::Discrepancy`]).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub discrepancies: Vec<crate::Discrepancy>,
     // Mounting
     pub width: f32,
     pub height: f32,
@@ -510,6 +520,9 @@ pub struct Part {
     /// Portable EPLAN representations including the native graphics and conversion diagnostics.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub eplan_variants: Vec<Shared<serde_json::Value>>,
+    /// The default and the removed ones of `eplan_variants`, which another import keeps.
+    #[serde(skip_serializing_if = "EplanChoices::is_empty")]
+    pub eplan_choices: EplanChoices,
     /// The maker's macro of the part (roadmap 4.5), a macro of this program (`openecraft_design::macros`)
     /// as JSON: what is drawn when the part is placed on a page and, as its panel layout
     /// representation, its 3D macro: the items that come with the part in an enclosure.
@@ -678,6 +691,7 @@ impl Default for Part {
             certificates: String::new(),
             datasheet: String::new(),
             links: Vec::new(),
+            discrepancies: Vec::new(),
             width: 0.0,
             height: 0.0,
             depth: 0.0,
@@ -690,6 +704,7 @@ impl Default for Part {
             source_data: None,
             eplan_macro: String::new(),
             eplan_variants: Vec::new(),
+            eplan_choices: EplanChoices::default(),
             native_macro: None,
             picture: String::new(),
             accessories: Vec::new(),
@@ -717,6 +732,11 @@ impl Default for Part {
             drive_device_type: String::new(),
         }
     }
+}
+
+/// A part of the catalog nobody makes (`GEN.`, "Generic"): its data are example values, not from a data sheet.
+pub fn is_invented(number: &str) -> bool {
+    number.starts_with("GEN.")
 }
 
 impl Part {

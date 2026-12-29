@@ -4,7 +4,7 @@
 
 use super::machines::{Machine, MachineKind, ToolExt};
 use super::strategy::{OpKind, Operation, Plan};
-use super::{contour, num, post};
+use super::{num, post};
 use crate::geom::P;
 use crate::model::manufacturing::Dialect;
 use openecraft_i18n::{tr, tr_fmt};
@@ -21,6 +21,9 @@ O0001 (OPENECRAFT {enclosure} {SHEET})
 (SHEET {width} X {height} X {thickness})
 G21 G90 G17 G40 G49 G80
 G0 Z50
+
+[rework]
+M0 (REWORK CUTS THE TABS: BREAK OUT OR HOLD THE PIECES FIRST)
 
 [tool]
 T{tool} M6 ({tool_name})
@@ -76,13 +79,14 @@ M30
 ";
 
 /// The placeholders of every section.
-pub const SHEET: &[&str] = &["enclosure", "sheet", "width", "height", "thickness", "depth"];
+pub const SHEET: &[&str] = &["enclosure", "sheet", "program", "width", "height", "thickness", "depth"];
 const TOOL: &[&str] = &["tool", "tool_name", "diameter", "speed", "feed", "plunge"];
 const PLACE: &[&str] = &["x", "y", "item", "seq"];
 
 /// The sections with the placeholders each has beside those of the sheet.
 pub const SECTIONS: &[(&str, &[&[&str]])] = &[
     ("header", &[]),
+    ("rework", &[]),
     ("tool", &[TOOL]),
     ("drill", &[TOOL, PLACE]),
     ("drill_next", &[TOOL, PLACE]),
@@ -261,6 +265,11 @@ impl Template {
         if self.plus_sign && !s.starts_with('-') { format!("+{s}") } else { s }
     }
 
+    /// Whether the template has this section.
+    pub fn has(&self, name: &str) -> bool {
+        self.section(name).is_some()
+    }
+
     /// The section an operation needs and the template does not have.
     pub fn missing(&self, o: &Operation) -> Option<&'static str> {
         let lacks = |name: &&'static str| self.section(name).is_none();
@@ -343,6 +352,7 @@ pub fn program(plan: &Plan, m: &Machine) -> String {
     let sheet = vec![
         ("enclosure", plan.enclosure.clone()),
         ("sheet", plan.sheet.clone()),
+        ("program", plan.program.clone()),
         ("width", t.number(plan.width)),
         ("height", t.number(plan.height)),
         ("thickness", t.number(plan.thickness)),
@@ -351,6 +361,9 @@ pub fn program(plan: &Plan, m: &Machine) -> String {
     let place = |o: &Operation, q: P| vec![("x", t.coordinate(q.x)), ("y", t.coordinate(plan.height - q.y)), ("item", o.item.to_string()), ("seq", o.seq.to_string())];
     let mut w = Writer { t: &t, sheet, out: Vec::new() };
     w.write("header", &[]);
+    if plan.is_rework() {
+        w.write("rework", &[]);
+    }
     let mut tool = None;
     let mut values: Values = Vec::new();
     // The section that ends the cycle under way.
@@ -405,7 +418,7 @@ pub fn program(plan: &Plan, m: &Machine) -> String {
                 }
             }
             OpKind::MillCircle { .. } | OpKind::MillRect { .. } | OpKind::MillContour { .. } => {
-                let pieces = contour::pieces(&contour::tool_path(o, diameter).unwrap_or_default(), &o.tabs);
+                let pieces = post::pieces(o, m, n);
                 for (i, path) in pieces.iter().enumerate() {
                     let start = place(o, path[0].to);
                     if i == 0 || !w.write("mill_lift", &[&start, &values]) {

@@ -1,14 +1,70 @@
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::allocation::{DeviceGroup, Insertion, PasteTags, Reuse};
+use openecraft_core::allocation::{DeviceGroup, Insertion, PasteRule, PasteTags, Reuse};
 use openecraft_core::numbering::{self, DEVICE_FORMATS};
+use openecraft_core::macros::{Macro, MacroKind};
+use openecraft_core::model::PageKind;
 use egui::RichText;
+use std::collections::BTreeMap;
 pub(crate) use openecraft_panes::app::numbering_ui::*;
 
 impl App {
     pub(super) fn numbering_windows(&mut self, ctx: &egui::Context) {
         self.device_numbering_window(ctx);
         self.page_numbering_window(ctx);
+        self.paste_question_window(ctx);
+    }
+
+    /// The question at a paste: which tags the pasted devices get.
+    fn paste_question_window(&mut self, ctx: &egui::Context) {
+        let Some(mut question) = self.numbering_ui.paste.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("Tags of the pasted devices"), "paste_question", None);
+        let mut open = !esc;
+        let mut answer = None;
+        window.open(&mut open).resizable(false).show(ctx, |ui| answer = question.ui(ui));
+        match answer {
+            Some(true) => self.answer_paste(ctx, &question),
+            None if open => self.numbering_ui.paste = Some(question),
+            _ => {}
+        }
+    }
+
+    /// Pastes as answered on the page the paste was asked for; nothing when that page is gone.
+    pub(super) fn answer_paste(&mut self, ctx: &egui::Context, question: &PasteQuestion) {
+        let Some(page) = self.session.prj.pages.iter().position(|p| p.id == question.page) else { return };
+        if question.always {
+            if let Err(e) = always_paste(&mut self.session, question.tags) {
+                self.notify_error(ctx, e);
+                return;
+            }
+        }
+        if page != self.session.page {
+            self.goto_page(page, 0);
+        }
+        let rule = PasteRule { tags: question.tags, ..self.session.prj.device_tags.paste_rule() };
+        match question.what.clone() {
+            Asked::Clip { clip, at } => self.paste_clip(ctx, page, &clip, at, rule),
+            Asked::Macro { m, values, listed: true } => self.insert_macro_as(ctx, *m, values, rule),
+            Asked::Macro { m, values, listed: false } => {
+                self.arm_macro_as(ctx, *m, values, rule);
+            }
+            Asked::Copies { items, count, by } if self.page_editable() => self.multiple_copy(ctx, page, items, count, by, rule),
+            Asked::Copies { .. } => {}
+        }
+    }
+
+    /// Asks for the tags before the macro is inserted when the project says so; false when there is nothing to ask.
+    /// A mounting layout takes the panel layout of a window macro, which brings no tags.
+    pub(super) fn ask_macro_tags(&mut self, m: &Macro, values: &BTreeMap<String, String>, listed: bool) -> bool {
+        let page = self.session.page;
+        let Some(pg) = self.session.prj.pages.get(page) else { return false };
+        let panel = matches!(pg.kind, PageKind::Mounting(_)) && m.kind != MacroKind::Page;
+        if panel || !openecraft_core::macros::asks_for_tags(&self.session.prj, m) {
+            return false;
+        }
+        let what = Asked::Macro { m: Box::new(m.clone()), values: values.clone(), listed };
+        self.numbering_ui.paste = Some(PasteQuestion::new(&self.session.prj, page, what));
+        true
     }
 
     /// Opens the device numbering: the run starts from the format new devices get their tags by.
@@ -167,7 +223,13 @@ impl App {
             for tags in PasteTags::ALL {
                 ui.radio_value(&mut t.draft.paste, tags, openecraft_panes::app::engineering::paste_tags_name(tags));
             }
+            ui.checkbox(&mut t.draft.paste_ask, tr("Ask at each paste, with this choice first"));
             ui.label(RichText::new(tr("The other paste commands and the choice beside a macro go before this setting.")).weak());
+            openecraft_ui::ui_kit::hairline(ui);
+            ui.checkbox(&mut t.draft.paste_prefix, tr("Count the number in front of the letters (-3M1 becomes -4M1)"));
+            ui.label(RichText::new(tr("For copies with new tags. Tags without such a number are numbered as before.")).weak());
+            // The answer to the question can be new tags whatever comes first.
+            ui.add_enabled_ui(t.draft.paste == PasteTags::New || t.draft.paste_ask, |ui| openecraft_panes::app::member_numbers_ui::paste_scheme(ui, &self.session.prj, &mut t.draft.member_scheme));
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
             ui.label(tr("Groups of devices numbered automatically"));

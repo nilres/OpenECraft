@@ -78,7 +78,7 @@ fn rule_args(rule: &Numbering) -> Value {
     json!({
         "start": rule.start, "step": rule.step, "prefix": rule.prefix, "suffix": rule.suffix, "sequence": rule.sequence.key(), "letters": rule.letters.key(),
         "n": rule.n.key(), "pe": rule.pe.key(), "open_only": rule.open_only, "keep_plc": rule.keep_plc, "fill_gaps": rule.fill_gaps, "sort": rule.sort,
-        "designations": rule.designations.join(",")
+        "designations": rule.designations.join(","), "by_part": rule.by_part
     })
 }
 
@@ -204,8 +204,26 @@ fn schemes_row(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, off: Opti
     out
 }
 
+/// The choice of the scheme pasted terminals and pins are numbered by; empty: the next free numbers.
+pub fn paste_scheme(ui: &mut egui::Ui, prj: &Project, scheme: &mut String) {
+    ui.horizontal_wrapped(|ui| {
+        ui.label(tr("Pasted terminals and pins"));
+        let next = tr("Next free numbers");
+        egui::ComboBox::from_id_salt("paste_scheme").selected_text(if scheme.is_empty() { next } else { scheme.as_str() }.to_string()).show_ui(ui, |ui| {
+            ui.selectable_value(scheme, String::new(), next);
+            for s in member_numbers::schemes(prj).into_iter().filter(|s| openecraft_core::model::member_numbering::serves_paste(&s.rule)) {
+                ui.selectable_value(scheme, s.name.clone(), &s.name);
+            }
+        });
+    });
+}
+
 /// The box that gives the designations of a list instead of numbers, and the list.
 fn list_row(ui: &mut egui::Ui, st: &mut NumberingUi) {
+    ui.checkbox(&mut st.rule.by_part, tr("Designations of the parts")).on_hover_text(tr("Those the function templates of the parts name; a row without one stays as it is"));
+    if st.rule.by_part {
+        return;
+    }
     let mut on = st.list.is_some();
     if ui.checkbox(&mut on, tr("Designations from a list")).on_hover_text(tr("The first one goes to the first row that is numbered; rows after the last one stay as they are")).changed() {
         st.list = on.then(String::new);
@@ -226,7 +244,7 @@ pub fn numbering_card(ui: &mut egui::Ui, prj: &Project, st: &mut NumberingUi, te
         openecraft_ui::ui_kit::card_header(ui, if terminals { tr("Number terminals") } else { tr("Number pins") });
         out = schemes_row(ui, prj, st, off);
         list_row(ui, st);
-        let numbers = st.list.is_none();
+        let numbers = st.list.is_none() && !st.rule.by_part;
         let rule = &mut st.rule;
         ui.add_enabled_ui(numbers, |ui| ui.horizontal_wrapped(|ui| {
             ui.label(tr("Start value"));

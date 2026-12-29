@@ -283,7 +283,7 @@ impl Person {
         while calm < 5 {
             assert!(start.elapsed() < Duration::from_secs(400), "it does not end: {:?}", self.texts);
             self.frame(Vec::new());
-            if self.running.load(Ordering::Acquire) > 0 || self.app.reading.is_some() || self.app.leaving.is_some() || self.app.session.opening().is_some() || !self.app.folders_settled() {
+            if self.running.load(Ordering::Acquire) > 0 || self.app.reading.is_some() || self.app.is_leaving() || self.app.session.is_folding() || !self.app.session.is_settled() || self.app.session.opening().is_some() || !self.app.folders_settled() {
                 calm = 0;
                 std::thread::sleep(Duration::from_millis(5));
             } else {

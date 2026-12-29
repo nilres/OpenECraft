@@ -272,7 +272,10 @@ created with *New project* (a project template carries its own).
 
 PLC inputs and outputs refer to the main function of their card, the PLC box or black
 box with the same tag (`/2.1`), and that main function lists them, as a main function
-lists its contacts; points without such a box refer to nothing.
+lists its contacts; points without such a box refer to nothing. A point on an overview page
+and the point of the schematic with the same card tag, function definition and connection
+point designation refer to each other; the address does not count. The table of the
+representation types switches these references off (multi-line and overview).
 
 A main function lists its auxiliary contacts, and its contact image shows them, in the
 order of the device definition: first the contacts the function templates of its parts
@@ -291,6 +294,21 @@ without a value of its own takes its device's (the properties
 function definition or the project). *Never* also leaves out the contact image of a main
 function and the cross reference of an interruption point. Commands:
 `set_cross_references --first_only`, `set_properties`.
+
+*Main functions refer to their devices in the panel layout* adds the page and column of the device on the mounting
+layout pages to the cross references of a main function; off in a new project. The prefix for pages of the panel layout
+(*Prefix by the kind of the target page*) marks these references, for example `%8.3`. Ctrl + click leads to the
+mounting layout page. Command: `set_cross_references --panel_layout true`.
+
+*The panel layout refers to the main functions* is the other direction: the legend of the mounting layout pages lists
+every device with a tag, those without a number after the numbered ones, each with page and column of its main
+functions. The columns of the legend are wider then, so the views can get a smaller scale. Command:
+`set_cross_references --panel_legend true`.
+
+*Manual cross reference* (`function.manual_cross_reference`) in the *Properties* tab of a function is a text of one or
+several lines written before the automatic cross references, for example the place in a document outside the project.
+It also shows where these are switched off with *Never*; an interruption point has its own text instead. Command:
+`set_properties`.
 
 *Which representation types refer to each other* is a table of the ways a function is drawn: a cleared box
 switches the cross references of functions drawn as its row (single-line, say) to those drawn as its column
@@ -368,6 +386,17 @@ point `1:a`). `{device.short}:{pin} {ref}` shows `-XD1:1:a /3.2`. A placeholder 
 a value takes the text up to the next one along, so that a point whose conductor reaches
 no device shows only `/3.2`. An interruption point can have a text of its own in its
 property *Cross reference text*. Command: `set_cross_references --interruption_text`.
+
+An interruption point is *incoming* or *outgoing*. The properties show both types as
+pictures, for the point being placed (Tab: the other type) and for placed ones, one or
+several at once. The shipped symbol draws them with a filled arrow in the direction of
+flow: an incoming point has its connection point at the tip of the arrow, an outgoing one
+behind it, so that an incoming point at the left end of a conductor and an outgoing one at
+its right end both point to the right and connect. Changing the type keeps name, wires and
+connection point. *From the arrow* takes the type away again. Command:
+`set_interruption_direction`.
+With several points selected, the properties give all of them one name or each its own
+(Enter: the next one). Command: `rename_interruption_points`.
 
 The name and the cross reference of an interruption point follow the arrow: for
 horizontal points the name above and the cross reference below the conductor, ending at
@@ -455,7 +484,9 @@ centres), *Distribute* (evenly, horizontally or vertically), *Move selection by�
 and *Multiple copy…* (n copies at a fixed distance, new tags and terminal numbers);
 attached wire ends follow. Commands: `align_items`, `distribute_items`, `copy_items`.
 *Home › Bring to front* and *Send to back* draw the selected symbols, texts, pictures and
-shapes over or under the others of their kind (commands `bring_to_front`, `send_to_back`).
+shapes over or under the others of their kind (commands `bring_to_front`, `send_to_back`); *Bring
+forward* and *Send backward* pass only the next one that overlaps them (`bring_forward`,
+`send_backward`). The context menu of the page has all four under *Order*.
 
 **Coordinates** (*Edit › Coordinates*): *Enter coordinates…* (F8) opens a small
 window while a placing or drawing tool, or *Set base point*, waits for a point on the page
@@ -548,10 +579,24 @@ Commands: `copy_items` with `tags` `later`, `renumber_devices` with `only_open`.
 (the default), keep the tags, or tags to be numbered later. *Paste with new tags* and the two commands above go before
 it. Commands: `device_tags` with `paste`; `copy_items` and `insert_macro` without `tags` follow it.
 
+With *Ask at each paste, with this choice first* there, *Paste* and `Ctrl+V` ask which tags the devices get before
+anything is pasted. *Always paste this way in this project* takes the answer as the project's choice and ends the
+question. *Multiple copy…* and macros, those of the insert center too, ask in the same way, unless tags are chosen
+beside the macro. Command: `device_tags` with `paste_ask`; commands never ask.
+
+Terminals numbered with digits follow the same choice: with new tags they take the next free numbers of their strip, or
+those of the numbering scheme chosen under *Pasted terminals and pins*, which numbers the pins of a new plug too; with
+the tags kept they keep their designations; to be numbered later they get a `?` in place of the number, which *Number by
+rule…* with *Only designations with ?* numbers. Command: `device_tags` with `member_scheme`.
+
 The same dialog switches the automatic numbering off for groups of devices: general devices, fluid devices, device
 boxes, terminal strips, plugs and PLC cards. A device of such a group keeps its tag when it is pasted and gets one to
 be numbered later (`-K1?`) when it is placed. *Paste with new tags* and the tags chosen beside a macro or in a command
 go before it. Command: `device_tags` with `not_numbered` (`general`, `fluid`, `boxes`, `terminals`, `plugs`, `plc`).
+
+Where tags carry a number in front of the letters (`-3M1`, `-1CR`), the same dialog can let copies with new tags count
+that number: `-3M1` becomes `-4M1` and `-3M2` beside it `-4M2`, instead of the next `-M` tag without it. Tags without
+such a number are numbered as before. Command: `device_tags` with `paste_prefix`.
 
 ## Texts
 

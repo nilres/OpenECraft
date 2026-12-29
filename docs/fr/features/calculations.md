@@ -8,8 +8,8 @@ Dimensionnement des conducteurs, court-circuit et coordination des protections, 
 protection – depuis son côté charge, à travers les contacts principaux et les relais de
 surcharge – doivent supporter son courant assigné (`Current` de l'article, la valeur
 haute d'une plage de réglage ; courant admissible selon le tableau 6, méthode B2) ;
-les câbles reçoivent leur chute de tension jusqu'à la charge de plus fort courant
-assigné à leurs extrémités (√3 pour trois conducteurs, cuivre à la température de
+les câbles reçoivent leur chute de tension jusqu'aux charges en aval
+(√3 pour trois conducteurs, cuivre à la température de
 service), rapport *Dimensionnement des câbles* ; le contrôle signale les fils et câbles
 trop fins (erreurs) et les chutes de tension supérieures à 5 %. Le courant admissible
 est corrigé selon la température ambiante, le groupement des circuits
@@ -25,7 +25,8 @@ points de connexion que leur définition de fonction indique (*Courant traversan
 `1:2 3:4 5:6 N:N'`) ; un compteur sur transformateurs n'en indique aucune. Le côté
 réseau d'un appareil est celui tourné vers l'alimentation : les repères impairs
 (1, 3, 5), les pairs (2, 4, 6) d'un appareil alimenté par ceux-ci, comme un
-interrupteur-sectionneur à fusibles monté à l'envers. Un
+interrupteur-sectionneur à fusibles monté à l'envers ; `L1` / `T1` et `1/L1` / `2/T1` valent 1
+et 2. Un appareil dont les repères n'indiquent aucun côté est *Non vérifié*. Un
 conducteur qui aboutit à un appareil de protection plus petit – une dérivation d'un
 jeu de barres vers un disjoncteur – est protégé contre les surcharges par cet appareil
 (IEC 60364-4-43, 433.2.2), sauf s'il alimente aussi un contact ou un interrupteur que ne
@@ -94,11 +95,46 @@ supérieur à 0 ; les calculs prennent alors celle de l'article. Quand les artic
 appareil n'ont pas de modèles de fonction, c'est son article principal qui protège ; le
 contrôle signale un appareil dessiné comme appareil de protection dont aucun article
 n'en est un avec un courant assigné.
-Un fusible et un disjoncteur de caractéristique B, C, D, K ou Z ne se règlent pas : ils
-gardent le courant assigné de leur article, et le contrôle signale un autre courant défini
-pour l'appareil.
-Lorsque l'article ne dit pas s'il est réglable (ni caractéristique, ni plage de réglage),
-le plus grand des deux courants compte, avec un message.
+
+**Un appareil de protection ou un relais de surcharge compte avec ce à quoi son article
+peut être réglé**, quoi que l'appareil indique comme *Réglage du courant* ou *Courant
+assigné* : un fusible et un disjoncteur de caractéristique B, C, D, K ou Z gardent le
+courant de l'article, une plage de réglage limite la valeur à ses extrémités, et le
+contrôle le dit. Lorsque l'article ne dit pas s'il est réglable (ni caractéristique, ni
+plage), le plus grand des deux courants compte. Lorsque l'article n'indique qu'un courant qui peut être le haut d'une
+plage (un déclencheur électronique, un relais) et que l'appareil indique moins, le résultat
+est *Non vérifié* : saisir la plage de réglage dans l'article, par exemple `100 - 250 A`.
+Un relais dont la plage finit en dessous du courant de son moteur est un avertissement. Les
+résultats qui reposent sur les valeurs d'exemple d'un article inventé (`GEN.…`) nomment
+l'article.
+Un courant de l'article se lit comme `63 A`, `3 x 63 A` ou une plage telle que `10 - 16 A`,
+`10...16 A` ou `10 to 16 A` ; un autre texte est signalé.
+
+**Les charges en aval d'un câble sont additionnées**, par conducteur et supposées en service
+en même temps, à travers les bornes, d'autres câbles, les contacts et les contacteurs ; une
+information les nomme et aucun facteur de simultanéité n'est appliqué. Un moteur atteint deux
+fois (inversion, étoile-triangle) compte une fois. Les contacteurs qui se verrouillent
+mutuellement ne sont pas reconnus : leurs moteurs sont additionnés. Des prises, la plus
+grande compte, au plus avec ce que l'appareil de protection en amont laisse à côté des autres
+charges. Chaque appareil atteint est jugé :
+il est compté, laisse passer le courant, ne consomme notoirement rien (parafoudre, entrée
+d'automate, voltmètre) ou est nommé comme *Non vérifié*. Un courant qui n'est qu'une limite
+supérieure – ce que des contacts supportent, ce qu'une alimentation fournit – est
+additionné aussi. Un appareil qui n'indique que ce que ses contacts supportent, ou une charge sans
+indication de sa consommation, ne fait échouer aucun câble : le résultat est *Non vérifié*,
+de même lorsque le dessin n'indique pas de quel côté un câble est alimenté. Ce qu'une carte
+d'automate ou un autre appareil alimente à ses autres points de connexion est ajouté à sa propre
+consommation ; si la carte a une seconde alimentation par un autre chemin, le câble est
+*Non vérifié*. Une alimentation, un transformateur et un convertisseur comptent avec leurs seules
+valeurs assignées. La tension d'une charge est celle entre ses propres points de connexion, à travers
+les appareils de protection et les contacts : phase et neutre comme le neutre l'indique, deux phases, plus et moins, ou
+le secondaire d'un transformateur. Avec la tension indiquée par ses données, la plus basse compte ; une charge soumise
+à plus que sa tension assignée est *Non vérifié*, de même qu'une puissance sans aucune tension. Un démarreur
+progressif compte avec le courant du moteur en aval.
+
+**Un relais de surcharge dans les enroulements d'un moteur étoile-triangle**, entre le
+contacteur de ligne et le moteur, conduit le courant assigné divisé par 1,73 et lui est
+comparé ; un relais en amont des contacteurs conduit le courant entier.
 
 ## Calculs électriques et vérification
 

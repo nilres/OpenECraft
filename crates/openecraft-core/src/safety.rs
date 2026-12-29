@@ -71,7 +71,7 @@ fn thousands(num: &str) -> Option<String> {
 pub const MISSION_TIME: f32 = 20.0;
 
 /// Reliability data of a device.
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 struct DeviceData {
     pl: Option<Pl>,
     pfh: Option<f32>,
@@ -79,11 +79,17 @@ struct DeviceData {
     b10d: Option<f32>,
     /// Diagnostic coverage, %.
     dc: Option<f32>,
+    /// An invented part gives some of it.
+    invented: Option<String>,
 }
 
 fn device_data(prj: &Project, tag: &str) -> DeviceData {
     let mut d = DeviceData::default();
     for p in crate::sizing::device_parts(prj, tag) {
+        let stated = ["PL", "PFHd", "MTTFd", "B10d", "DC"].iter().any(|k| p.tech_value(k).is_some());
+        if stated && crate::parts::is_invented(&p.number) {
+            d.invented.get_or_insert_with(|| p.number.clone());
+        }
         d.pl = d.pl.or_else(|| p.tech_value("PL").and_then(Pl::parse));
         d.pfh = d.pfh.or_else(|| p.tech_value("PFHd").and_then(|v| quantity(v, PER_HOUR)));
         d.mttfd = d.mttfd.or_else(|| p.tech_value("MTTFd").and_then(|v| quantity(v, YEARS)));
@@ -235,6 +241,9 @@ fn evaluate_subsystem(prj: &Project, s: &Subsystem) -> SubsystemResult {
                 continue;
             }
             let d = device_data(prj, tag);
+            if let Some(part) = &d.invented {
+                r.notes.push(IssueText::new(tr_const!("{}: calculated with the example values of the invented part {}"), &[&tag, part]));
+            }
             pfh = pfh.zip(d.pfh).map(|(a, b)| a + b);
             if let Some(pl) = d.pl.or_else(|| d.pfh.and_then(Pl::of_pfh)) {
                 r.elements.push(pl);

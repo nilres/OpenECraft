@@ -5,6 +5,9 @@
 //! of a variant the condition `variant = "B"` ([`super::inputs`]), so that everything that draws,
 //! checks or exports a symbol with inputs knows them: `user:contactor?variant=B`. An element
 //! without such a condition is there in every variant.
+//!
+//! Beside them a symbol can have a drawing for the contact images its device draws, the variant [`CONTACT_IMAGE`]: made,
+//! changed and removed as they are, never placed.
 
 use super::inputs::{self, condition, moved_fields, set_condition, Values};
 use super::{SymbolInput, UserPin, UserSymbol};
@@ -20,31 +23,79 @@ pub const INPUT: &str = "variant";
 /// The letters of the variants of a symbol.
 pub const LETTERS: [&str; 8] = ["A", "B", "C", "D", "E", "F", "G", "H"];
 
-fn is_variants(input: &SymbolInput) -> bool {
-    input.name == INPUT && input.kind == InputKind::Text && !input.values.is_empty() && input.values.iter().all(|v| LETTERS.contains(&v.as_str()))
+/// The variant drawn for the symbol in a contact image, the last of its variants.
+pub const CONTACT_IMAGE: &str = "image";
+
+/// The letters among the variants `values`, without the one for contact images.
+fn placeable(values: &[String]) -> &[String] {
+    match values {
+        [letters @ .., last] if last == CONTACT_IMAGE => letters,
+        letters => letters,
+    }
 }
 
-/// The letters of the variants of `u`; none for a symbol with one drawing.
+fn is_variants(input: &SymbolInput) -> bool {
+    let letters = placeable(&input.values);
+    input.name == INPUT && input.kind == InputKind::Text && !letters.is_empty() && letters.iter().all(|v| LETTERS.contains(&v.as_str()))
+}
+
+/// The letters of the variants of `u` that can be placed; none for a symbol with one drawing.
 pub fn letters(u: &UserSymbol) -> &[String] {
+    placeable(all(u))
+}
+
+/// The variants of `u`, the one for contact images among them.
+pub fn all(u: &UserSymbol) -> &[String] {
     u.inputs.iter().find(|i| is_variants(i)).map_or(&[], |i| &i.values)
+}
+
+/// Whether `u` has a drawing for contact images.
+pub fn has_contact_image(u: &UserSymbol) -> bool {
+    all(u).last().is_some_and(|v| v == CONTACT_IMAGE)
+}
+
+/// The key that draws the symbol placed as `key` in a contact image, with its other values and in its own size; none for a
+/// symbol without a variant for it.
+pub fn contact_image_key(prj: &crate::model::Project, key: &str) -> Option<String> {
+    super::library_symbol(prj, key).filter(|u| has_contact_image(u))?;
+    let mut values = inputs::values_of(key);
+    values.insert(INPUT.into(), CONTACT_IMAGE.into());
+    Some(inputs::with_values(super::library_key(key), &values))
+}
+
+/// Why the symbol `key` cannot be placed: its variant is the one for contact images.
+pub fn not_placeable(prj: &crate::model::Project, key: &str) -> Option<String> {
+    refused(&super::library_symbol(prj, key)?.inputs, &inputs::values_of(key))
+}
+
+/// A variant as a user names it: the letters in either case.
+fn named(name: &str) -> String {
+    let name = name.trim();
+    if name.eq_ignore_ascii_case(CONTACT_IMAGE) { CONTACT_IMAGE.into() } else { name.to_uppercase() }
+}
+
+/// Why `values` cannot be those of a placed symbol.
+pub(super) fn refused(inputs: &[SymbolInput], values: &Values) -> Option<String> {
+    let image = values.get(INPUT).is_some_and(|v| v.trim() == CONTACT_IMAGE) && inputs.iter().any(is_variants);
+    image.then(|| tr("The contact image variant is drawn in contact images and cannot be placed").to_string())
 }
 
 /// The variant a placement without a letter draws.
 pub fn default_letter(u: &UserSymbol) -> Option<&str> {
     let input = u.inputs.iter().find(|i| is_variants(i))?;
-    input.default.as_ref().filter(|d| input.values.contains(d)).or(input.values.first()).map(String::as_str)
+    input.default.as_ref().filter(|d| placeable(&input.values).contains(d)).or(input.values.first()).map(String::as_str)
 }
 
 /// The variant `values` draws of `u`: the default for a letter it does not have.
 pub fn letter_of<'a>(u: &'a UserSymbol, values: &Values) -> Option<&'a str> {
-    let own = values.get(INPUT).and_then(|v| letters(u).iter().find(|l| *l == v.trim()));
+    let own = values.get(INPUT).and_then(|v| all(u).iter().find(|l| *l == v.trim()));
     own.map(String::as_str).or_else(|| default_letter(u))
 }
 
 /// `values` without a letter the symbol does not have (any more): it draws its default.
 pub(super) fn settled(u: &UserSymbol, values: &Values) -> Option<Values> {
     let letter = values.get(INPUT)?;
-    let known = letters(u);
+    let known = all(u);
     if known.is_empty() || known.iter().any(|l| l == letter.trim()) {
         return None;
     }
@@ -57,9 +108,9 @@ pub(super) fn settled(u: &UserSymbol, values: &Values) -> Option<Values> {
 /// symbol without variants.
 pub fn next_key(prj: &crate::model::Project, key: &str) -> Option<String> {
     let u = super::library_symbol(prj, key)?;
-    let all = letters(u);
+    let letters = letters(u);
     let now = letter_of(u, &inputs::values_of(key))?;
-    let next = &all[(all.iter().position(|l| l == now)? + 1) % all.len()];
+    let next = &letters[letters.iter().position(|l| l == now).map_or(0, |i| i + 1) % letters.len()];
     Some(key_of(u, key, next))
 }
 
@@ -74,12 +125,37 @@ pub fn key_of(u: &UserSymbol, key: &str, letter: &str) -> String {
     inputs::with_values(key, &values)
 }
 
+/// The variant of `u` a user names, in either case; refused for one it does not have and for the one that is never placed.
+pub fn placeable_letter(u: &UserSymbol, letter: &str) -> Result<String, String> {
+    let letter = named(letter);
+    if let Some(why) = refused(&u.inputs, &[(INPUT.to_string(), letter.clone())].into()) {
+        return Err(why);
+    }
+    if letters(u).contains(&letter) { Ok(letter) } else { Err(tr_fmt!("The symbol has no variant {}", letter)) }
+}
+
+/// The library key `key` with the variant `letter` named, the default one too: what is kept for that variant alone goes by it.
+pub fn named_key(key: &str, letter: &str) -> String {
+    inputs::with_values(key, &[(INPUT.to_string(), letter.to_string())].into())
+}
+
+impl crate::model::Project {
+    /// The key what the variant the placed key `key` draws has of its own is kept under ([`named_key`]); none for a symbol
+    /// with one drawing.
+    pub fn variant_key(&self, key: &str) -> Option<String> {
+        let letter = letter_of(super::library_symbol(self, key)?, &inputs::values_of(key))?;
+        Some(named_key(super::library_key(key), letter))
+    }
+
+    /// The keys a default of the placed key `key` is looked up by: that of its variant, then that of its symbol.
+    pub fn variant_and_library_key<'a>(&self, key: &'a str) -> (Option<String>, &'a str) {
+        (self.variant_key(key), super::library_key(key))
+    }
+}
+
 /// Makes `letter` the variant a placement without a letter draws. Gives the one before.
 pub fn set_default(u: &mut UserSymbol, letter: &str) -> Result<String, String> {
-    let letter = letter.trim().to_uppercase();
-    if !letters(u).contains(&letter) {
-        return Err(tr_fmt!("The symbol has no variant {}", letter));
-    }
+    let letter = placeable_letter(u, letter)?;
     let before = default_letter(u).unwrap_or(LETTERS[0]).to_string();
     if let Some(input) = u.inputs.iter_mut().find(|i| is_variants(i)) {
         input.default = Some(letter);
@@ -89,7 +165,7 @@ pub fn set_default(u: &mut UserSymbol, letter: &str) -> Result<String, String> {
 
 /// The condition of an element without the variant it is bound to, and the letter of that one.
 pub fn split(when: &str) -> (&str, Option<&str>) {
-    let bound = |rest: &str| LETTERS.into_iter().find(|l| rest == format!("{INPUT} = \"{l}\""));
+    let bound = |rest: &str| LETTERS.into_iter().chain([CONTACT_IMAGE]).find(|l| rest == format!("{INPUT} = \"{l}\""));
     let when = when.trim();
     if let Some(letter) = bound(when) {
         return ("", Some(letter));
@@ -114,7 +190,7 @@ fn joined(base: &str, letter: &str) -> String {
 /// Binds the elements of `u` from the place `prims` / `pins` of their list on that have no
 /// condition to the variant `letter`: those just drawn while it is shown.
 pub fn bind_new(u: &mut UserSymbol, prims: usize, pins: usize, letter: &str) {
-    if !letters(u).iter().any(|l| l == letter) {
+    if !all(u).iter().any(|l| l == letter) {
         return;
     }
     for prim in u.prims.iter_mut().skip(prims).filter(|prim| !matches!(prim, Prim::When { .. })) {
@@ -170,7 +246,7 @@ fn separate(u: &mut UserSymbol, origin: &mut Vec<usize>) {
     let Some(first) = default_letter(u).map(str::to_string) else { return };
     let prims: Vec<usize> = (0..u.prims.len()).filter(|&i| split(&condition(&u.prims[i])).1.is_none()).collect();
     let pins: Vec<usize> = (0..u.pins.len()).filter(|&i| split(&u.pins[i].when).1.is_none()).collect();
-    for letter in letters(u).to_vec().iter().filter(|l| **l != first) {
+    for letter in all(u).to_vec().iter().filter(|l| **l != first) {
         let (drawn, bridged) = (u.prims.len(), u.bridges.len());
         let places = copy_into(u, &prims, &pins, letter, 0, false, origin);
         // What the variant had of its own names its own points now.
@@ -195,25 +271,25 @@ fn separate(u: &mut UserSymbol, origin: &mut Vec<usize>) {
 
 /// Makes the variant `letter` (none: the next free one) of `u` as a copy of the variant `from`
 /// (none: the default), mirrored and then turned by `rot` quarter turns. The first one makes the
-/// drawing there is variant A. Gives its letter and for each connection point the one of `u` before it stands for.
+/// drawing there is variant A; [`CONTACT_IMAGE`] is made when it is asked for only. Gives its letter and for each connection point the one of `u` before it stands for.
 pub fn make(u: &mut UserSymbol, letter: Option<&str>, from: Option<&str>, rot: u8, mirror: bool) -> Result<(String, Vec<usize>), String> {
     if !u.plc_channels.is_empty() {
         return Err(tr("A symbol with PLC channels has no variants: its channels name their connection points").to_string());
     }
-    let mut had = letters(u).to_vec();
+    let mut had = all(u).to_vec();
     if had.is_empty() {
         if u.inputs.iter().any(|i| i.name == INPUT) {
             return Err(tr_fmt!("The symbol has an input {} of its own; rename it first", INPUT));
         }
         had.push(LETTERS[0].to_string());
     }
-    let letter = match letter.map(|l| l.trim().to_uppercase()) {
-        Some(l) if !LETTERS.contains(&l.as_str()) => return Err(tr_fmt!("{} is no variant: the letters are A to H", l)),
+    let letter = match letter.map(named) {
+        Some(l) if l != CONTACT_IMAGE && !LETTERS.contains(&l.as_str()) => return Err(tr_fmt!("{} is no variant: the letters are A to H", l)),
         Some(l) if had.contains(&l) => return Err(tr_fmt!("The symbol has the variant {} already", l)),
         Some(l) => l,
         None => LETTERS.iter().find(|l| !had.iter().any(|h| h == **l)).ok_or_else(|| tr("The symbol has all eight variants").to_string())?.to_string(),
     };
-    let from = match from.map(|l| l.trim().to_uppercase()) {
+    let from = match from.map(named) {
         Some(l) if !had.contains(&l) => return Err(tr_fmt!("The symbol has no variant {}", l)),
         Some(l) => l,
         None => default_letter(u).unwrap_or(LETTERS[0]).to_string(),
@@ -237,8 +313,8 @@ pub fn make(u: &mut UserSymbol, letter: Option<&str>, from: Option<&str>, rot: u
 /// Removes the variant `letter` with its elements; with the last but one the symbol has one
 /// drawing again and no variants. Gives for each connection point left the one before it is.
 pub fn remove(u: &mut UserSymbol, letter: &str) -> Result<Vec<usize>, String> {
-    let letter = letter.trim().to_uppercase();
-    if !letters(u).contains(&letter) {
+    let letter = named(letter);
+    if !all(u).contains(&letter) {
         return Err(tr_fmt!("The symbol has no variant {}", letter));
     }
     if default_letter(u) == Some(letter.as_str()) {
@@ -255,7 +331,7 @@ pub fn remove(u: &mut UserSymbol, letter: &str) -> Result<Vec<usize>, String> {
     if let Some(input) = u.inputs.iter_mut().find(|i| is_variants(i)) {
         input.values.retain(|l| *l != letter);
     }
-    if let [last] = letters(u) {
+    if let [last] = all(u) {
         let last = last.clone();
         let freed = |when: &str| match split(when) {
             (base, Some(l)) if l == last => Some(base.to_string()),

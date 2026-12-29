@@ -70,6 +70,25 @@ pub(super) fn areas_of(prj: &Project, strip: &str, list: Vec<Terminal>) -> Vec<A
     out
 }
 
+/// The designations the function templates name for the terminals of `strip` that fill them, in strip order. An area
+/// without a part has the templates of the first terminal part of the strip that names one.
+pub fn designations(prj: &Project, strip: &str) -> Vec<Option<String>> {
+    let names = |part: &Part| -> Vec<Option<String>> {
+        part.functions.iter().filter(|f| f.kind == FnKind::Terminal).map(|f| Some(f.designation.trim().to_string()).filter(|d| !d.is_empty() && !d.contains(['@', '?', ',']))).collect()
+    };
+    let mut of_strip = super::terminal_parts(prj, strip).iter().map(|p| names(p)).find(|n| n.iter().any(Option::is_some)).unwrap_or_default().into_iter();
+    let mut out = Vec::new();
+    for a in areas(prj, strip) {
+        if a.part.is_empty() {
+            out.extend(a.terminals.iter().map(|_| of_strip.next().flatten()));
+        } else {
+            let mut own = part_by_number(prj, &a.part).map(|p| names(&p)).unwrap_or_default().into_iter();
+            out.extend(a.terminals.iter().map(|_| own.next().flatten()));
+        }
+    }
+    out
+}
+
 /// The part of a terminal that stands in an area with one.
 pub(super) struct Covered {
     pub main: u64,

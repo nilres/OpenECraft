@@ -239,7 +239,7 @@ pub fn stored(prj: &Project) -> Vec<Unplaced> {
 fn kept_pins(prj: &Project) -> HashMap<&str, Vec<(FnKind, Vec<String>)>> {
     let mut out: HashMap<&str, Vec<_>> = HashMap::new();
     for s in prj.unplaced_functions() {
-        if let Some(kind) = parts::kind_of_symbol(&s.sym) {
+        if let Some(kind) = prj.symbol_kind(&s.sym) {
             out.entry(s.tag.as_str()).or_default().push((kind, s.pins.clone()));
         }
     }

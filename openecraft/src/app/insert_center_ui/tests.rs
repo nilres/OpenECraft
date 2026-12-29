@@ -286,8 +286,28 @@ fn the_accessories_of_a_part_come_with_its_macro_after_the_question_about_its_pr
     part_macros::set(part, Some(m)).unwrap();
     app.replace_project(prj, None);
     app.arm_part(&ctx, "Card", None);
-    let (m, _) = app.eng.accepting.take().expect("the question is open");
+    let (m, ..) = app.eng.accepting.take().expect("the question is open");
     assert!(m.clip.devices.values().any(|d| d.parts.iter().any(|r| r.number == "Cap")));
+}
+
+/// The default the user chose among the symbol variants of a part is what the editor places, and
+/// the part editor opens its symbol (#1369).
+#[test]
+fn the_chosen_symbol_variant_of_a_part_is_placed_and_edited() {
+    let (mut app, ctx, _) = card_app();
+    let mut prj = app.session.prj.clone();
+    let part = prj.parts.iter_mut().find(|p| p.number == "Card").unwrap();
+    let mut other = part.eplan_variants[0].as_ref().clone();
+    other["function_type"] = 4.into();
+    other["symbol"]["key"] = "user:ema:Card:4:0".into();
+    other["symbol"]["plc_channel"] = serde_json::Value::Null;
+    part.eplan_variants.push(other.into());
+    assert!(part.set_default_eplan_variant("user:ema:Card:4:0"));
+    app.replace_project(prj, None);
+    app.arm_part(&ctx, "Card", None);
+    assert!(matches!(app.editor.tool, Tool::Place("user:ema:Card:4:0")));
+    app.parts_actions(&ctx, vec![crate::parts_ui::PartsAction::EditSymbol("user:ema:Card:4:0".into())]);
+    assert_eq!(app.symed.sel.as_deref(), Some("user:ema:Card:4:0"));
 }
 
 #[test]
@@ -322,8 +342,8 @@ fn a_preset_inserts_its_macro_with_its_values_also_after_the_question() {
     app.insert_entry(&ctx, preset);
     assert!(app.editor.insert.is_none());
     assert_eq!(app.eng.macro_sel.as_deref(), Some("Socket"), "the values are not those of the macro shown before");
-    let (m, _) = app.eng.accepting.take().expect("the question");
-    app.insert_macro_now(&ctx, m, true);
+    let (m, _, tags) = app.eng.accepting.take().expect("the question");
+    app.insert_macro_now(&ctx, m, true, tags);
     assert_eq!(app.editor.insert.as_ref().unwrap().symbols[0].sym, "inst_socket_outlet?outlets=3");
 }
 

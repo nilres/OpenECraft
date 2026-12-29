@@ -1,5 +1,5 @@
 //! The connection points joined with each other by connections, jumpers and terminals, neutral
-//! conductors left out.
+//! and minus conductors left out.
 
 use super::*;
 
@@ -16,13 +16,16 @@ pub(super) struct Joined<'a> {
     drawn: HashSet<&'a str>,
     /// The connection points of each busbar.
     bars: HashMap<&'a str, Vec<PinRef>>,
+    /// The points of the terminal at each point of a piece of it, and the other way round.
+    pieces: HashMap<PinRef, Vec<PinRef>>,
 }
 
 impl<'a> Joined<'a> {
     pub fn new(prj: &'a Project, conns: &[Connection]) -> Joined<'a> {
         let mut ends: HashMap<PinRef, Vec<PinRef>> = HashMap::new();
-        // The neutral joins every circuit: it does not lead to the loads of a cable.
-        let neutral = |name: &str| crate::potentials::net_kind(prj, name) == crate::model::potentials::PotentialKind::N;
+        // The neutral and the minus join every circuit: they do not lead to the loads of a cable.
+        use crate::model::potentials::PotentialKind::{DcMinus, N};
+        let neutral = |name: &str| matches!(crate::potentials::net_kind(prj, name), N | DcMinus);
         for k in conns.iter().filter(|k| !neutral(&k.net) && !neutral(&k.potential)) {
             ends.entry(k.a).or_default().push(k.b);
             ends.entry(k.b).or_default().push(k.a);
@@ -37,56 +40,62 @@ impl<'a> Joined<'a> {
                 bars.entry(s.tag.as_str()).or_default().extend((0..s.pins.len()).map(|pin| PinRef { page, sym, pin }));
             }
         }
-        Joined { prj, ends, named, drawn, bars }
+        Joined { prj, ends, named, drawn, bars, pieces: join_pieces(prj) }
     }
 
-    /// The drawing does not tell which connections the cable `tag` has (`on`: those it is taken to
+    /// The drawing does not tell which connections the cable has (`on`: those it is taken to
     /// have): a wire or a row of its cores names one and no connection does, or theirs run over wires of another cable.
-    pub fn untraced(&self, tag: &str, on: &[&Connection]) -> bool {
+    /// One between the source and the target the cable states (`place_installation`) is told.
+    pub fn untraced(&self, cable: &Cable, on: &[&Connection]) -> bool {
+        let tag = cable.tag.as_str();
+        if on.is_empty() {
+            return self.drawn.contains(tag);
+        }
         let other = |w: &(usize, u64)| self.named.get(w).is_some_and(|c| *c != tag);
-        if on.is_empty() { self.drawn.contains(tag) } else { on.iter().filter(|k| !crate::potentials::is_protective(self.prj, &k.net)).any(|k| k.wires.iter().any(other)) }
+        let stated = |key: &str| cable.own(self.prj, key).filter(|t| !t.is_empty());
+        let ends = stated("cable.source").zip(stated("cable.target"));
+        let told = |k: &Connection| {
+            let [a, b] = [k.a, k.b].map(|p| self.prj.pages[p.page].symbols[p.sym].tag.as_str());
+            ends.as_ref().is_some_and(|(s, t)| (a == s.as_ref() && b == t.as_ref()) || (b == s.as_ref() && a == t.as_ref()))
+        };
+        on.iter().filter(|k| !crate::potentials::is_protective(self.prj, &k.net)).any(|k| k.wires.iter().any(other) && !told(k))
     }
 
-    /// The connection points joined with `from`, itself left out and those of `seen`, which it extends.
-    pub fn reach(&self, from: PinRef, seen: &mut HashSet<PinRef>) -> Vec<PinRef> {
-        let mut out = Vec::new();
-        let mut todo = vec![from];
-        while let Some(p) = todo.pop() {
-            if !seen.insert(p) {
-                continue;
-            }
-            if p != from {
-                out.push(p);
-            }
-            todo.extend(self.ends.get(&p).into_iter().flatten());
-            let s = &self.prj.pages[p.page].symbols[p.sym];
-            let func = self.prj.symbol(&s.sym).map(|d| s.func(&d));
-            if func.is_some_and(Func::is_feedthrough) {
-                todo.extend((0..s.pins.len()).map(|pin| PinRef { pin, ..p }));
-            }
-            if let Some(bar) = self.bars.get(s.tag.as_str()).filter(|_| func == Some(Func::Busbar)) {
-                todo.extend(bar.iter().filter(|o| !seen.contains(o)));
-            }
-        }
-        out
+    /// The connection points a connection leads to from `p`.
+    pub fn next(&self, p: PinRef) -> &[PinRef] {
+        self.ends.get(&p).map_or(&[], |v| v)
     }
 
-    /// A protective device or a load of the mains joined with the ends of a cable, whose connections are
-    /// `on`, over terminals, contactors and switches.
-    pub fn load_of(&self, on: &[&Connection]) -> Option<String> {
-        let mut seen = HashSet::new();
-        let mut todo: Vec<PinRef> = on.iter().filter(|c| !crate::potentials::is_protective(self.prj, &c.net)).map(|c| c.a).collect();
-        while let Some(from) = todo.pop() {
-            for p in self.reach(from, &mut seen) {
-                let s = &self.prj.pages[p.page].symbols[p.sym];
-                let line = on_line_side(s, p.pin, &BTreeSet::new()) != Some(false);
-                if passes_current(self.prj, s) || conductor_partner(self.prj, s, p.pin).is_some() {
-                    todo.extend(through_partner(self.prj, s, p.pin).filter(|_| line && !neutral_pole(s, p.pin)).map(|pin| PinRef { pin, ..p }));
-                } else if (line && is_protective(self.prj, s)) || kind_of(self.prj, s).is_some_and(|k| crate::loads::MAINS_LOADS.contains(&k)) {
-                    return Some(s.tag.clone()).filter(|t| !t.is_empty());
-                }
+    /// The points of the pieces of the distributed terminal `p` is a point of, or those of the terminal of a piece.
+    pub fn pieces(&self, p: PinRef) -> &[PinRef] {
+        self.pieces.get(&p).map_or(&[], |v| v)
+    }
+
+    /// The other connection points of the busbar `p` is one of.
+    pub fn bar(&self, p: PinRef) -> &[PinRef] {
+        let s = &self.prj.pages[p.page].symbols[p.sym];
+        let busbar = || self.prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Busbar);
+        self.bars.get(s.tag.as_str()).filter(|_| busbar()).map_or(&[], |v| v)
+    }
+}
+
+/// The points of terminals and their pieces that are one: as the netlist joins them, which keeps the pieces apart where
+/// the sides of the terminals are.
+fn join_pieces(prj: &Project) -> HashMap<PinRef, Vec<PinRef>> {
+    let mut out: HashMap<PinRef, Vec<PinRef>> = HashMap::new();
+    let pieces = prj.pieces();
+    if pieces.is_empty() {
+        return out;
+    }
+    for (page, sym, s) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).flat_map(|(pi, p)| p.symbols.iter().enumerate().map(move |(si, s)| (pi, si, s))) {
+        for &(piece_page, piece) in pieces.get(&s.id).into_iter().flatten() {
+            for pin in 0..prj.pages[piece_page].symbols[piece].pins.len() {
+                let Some(last) = s.pins.len().checked_sub(1) else { continue };
+                let (own, there) = (PinRef { page, sym, pin: pin.min(last) }, PinRef { page: piece_page, sym: piece, pin });
+                out.entry(own).or_default().push(there);
+                out.entry(there).or_default().push(own);
             }
         }
-        None
     }
+    out
 }

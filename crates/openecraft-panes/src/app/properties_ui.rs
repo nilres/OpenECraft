@@ -163,6 +163,8 @@ pub enum Step {
     DeriveFunction(String),
     /// Removes the project function definition of the key.
     DeleteFunction(String),
+    /// Gives the project function definition of the key the item number (empty: takes it back).
+    Number(String, String),
     /// Gives the function definition of the key a default value of the property of the second key.
     AddDefault(String, String),
     /// Removes the default value of the property of the second key from the function definition of the key.
@@ -618,6 +620,19 @@ pub fn functions_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, ou
     });
 }
 
+/// The item number of a project item, a row of a grid with two columns: gives the number typed once the field is left,
+/// for the command `set_item_number`, which knows the numbers of the other items. The segments are the label's tooltip.
+pub fn number_row(ui: &mut egui::Ui, prj: &Project, kind: &str, key: &str, now: &str) -> Option<String> {
+    use openecraft_core::item_numbers;
+    let segments = item_numbers::applying(prj, kind).map(|s| s.segments.iter().map(item_numbers::segment_name).collect::<Vec<_>>().join(" . ")).unwrap_or_default();
+    ui.label(tr("Item number")).on_hover_text(segments);
+    let id = ui.scope_id().with(("item_number", kind, key));
+    let width = ui.available_width().clamp(60.0, 180.0);
+    let typed = super::symbol_inputs_ui::typed(ui, id, now, width, "");
+    ui.end_row();
+    typed
+}
+
 #[allow(clippy::too_many_lines)]
 pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out: &mut Out, commands: bool) {
     let Some(d) = functions::get(prj, &st.function).cloned() else {
@@ -682,6 +697,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
             ui.label(tr("Name"));
             ui.text_edit_singleline(&mut def.name);
             ui.end_row();
+            out.steps.extend(number_row(ui, prj, "function_definition", &d.key, &d.number).map(|n| Step::Number(d.key.clone(), n)));
             ui.label(tr("Category"));
             egui::ComboBox::from_id_salt("fn_cat").selected_text(def.category.title()).show_ui(ui, |ui| {
                 for c in FnCategory::ALL {
@@ -1587,6 +1603,9 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, st: &mut Proper
             if st.function == key {
                 st.function.clear();
             }
+        }
+        Step::Number(key, number) => {
+            super::plugins_ui::run_named(session, plugins, "set_item_number", serde_json::json!({ "kind": "function_definition", "key": key, "number": number }))?;
         }
         Step::AddDefault(function, key) => edit_copy(session, "add_function_default", |prj| {
             prj.property_db.functions.iter_mut().find(|d| d.key == function).ok_or_else(stale)?.defaults.entry(key).or_default();

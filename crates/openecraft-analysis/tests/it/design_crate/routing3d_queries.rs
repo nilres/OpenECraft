@@ -226,6 +226,51 @@ fn a_route_that_stays_as_it_is_stops_what_reads_its_length() {
     assert!(differs <= changed);
 }
 
+/// A symbol moved with its wires, moved off them or given another tag, one after the other: the routing is kept
+/// exactly where everything to be routed is the same, and for some of them that is told without listing it.
+#[test]
+fn the_routing_is_kept_while_what_is_routed_stays_the_same() {
+    use openecraft_core::ops;
+    use openecraft_core::routing3d::{analyse_cached, jobs, kept, Cache};
+    use std::sync::Arc;
+    let (mut spared, mut listed, mut other) = (0, 0, 0);
+    for key in ["pneumatic_press", "conveyor"] {
+        let start = openecraft_core::sample::example(key).unwrap();
+        let (wiring, conns, open) = inputs(&start);
+        let (conns, open) = (Arc::new(conns), Arc::new(open));
+        let before = jobs(&start, &wiring, &conns, &open);
+        let mut cache = Cache::default();
+        let routing = analyse_cached(&start, &mut wiring.clone(), &conns, &open, &mut cache, &|_, _| {});
+        assert_eq!(cache.recomputed("route_jobs"), 1, "{key}");
+        let symbols: Vec<(usize, usize)> = start.pages.iter().enumerate().flat_map(|(pi, pg)| (0..pg.symbols.len()).map(move |si| (pi, si))).step_by(5).collect();
+        for (n, (pi, si)) in symbols.into_iter().enumerate() {
+            let mut prj = start.clone();
+            match n % 4 {
+                3 => prj.pages[pi].symbols[si].set_tag("-Q987".to_string()),
+                2 => prj.pages[pi].symbols[si].pos.x += 10.0,
+                _ => {
+                    let sel = BTreeSet::from([prj.pages[pi].symbols[si].id]);
+                    let ends = ops::attached_wire_ends(&prj.symbol_table(), &prj.pages[pi], &sel);
+                    ops::translate(&mut prj.pages[pi], &sel, &ends, openecraft_core::geom::p(2.0, 0.0));
+                }
+            }
+            let (now, conns, open) = inputs(&prj);
+            let (conns, open) = (Arc::new(conns), Arc::new(open));
+            let same = now == wiring && jobs(&prj, &now, &conns, &open) == before;
+            let ran = cache.recomputed("route_jobs");
+            let given = kept(&prj, &mut now.clone(), &conns, &open, &mut cache);
+            assert_eq!(given.is_some(), same, "{key}: symbol {si} on page {pi}");
+            assert!(given.is_none_or(|r| r == routing), "{key}: symbol {si} on page {pi}");
+            match (same, cache.recomputed("route_jobs") - ran) {
+                (true, 0) => spared += 1,
+                (true, _) => listed += 1,
+                (false, _) => other += 1,
+            }
+        }
+    }
+    assert!(spared > 0, "kept without a list {spared}, after listing {listed}, not kept {other}");
+}
+
 #[test]
 fn the_routing_is_the_same_on_every_build() {
     let prj = split(&openecraft_core::sample::example("industrial_main_distribution").unwrap());

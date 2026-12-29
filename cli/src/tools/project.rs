@@ -106,7 +106,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "take_replayed",
-        help: tr_const!("Decides the conflicts of the replay of the operation journal (replay_conflicts): the ones picked take the journal's value as one step that can be undone, the others keep the files' value; the list is empty afterwards"),
+        help: tr_const!("Decides the conflicts of the replay of the operation journal (replay_conflicts): the ones picked take the journal's value as one step that can be undone, the others keep the files' value. A change of a released page cannot be taken before the next revision is started, and waits on when others are taken"),
         params: &[optional("take", Kind::Str, tr_const!("Indices of the conflicts that take the journal's value, separated by ','; none: all keep the files' value")).no_file()],
         needs_project: true,
         run: take_replayed,
@@ -448,7 +448,11 @@ fn replay_conflicts(s: &mut Session, _: &Args) -> Result<Value, String> {
         .into_iter()
         .map(|r| json!({ "index": r.index, "seq": r.seq, "object": r.subject, "property": r.property, "files": r.files, "journal": r.journal, "takes": r.takes }))
         .collect();
-    Ok(json!({ "conflicts": rows }))
+    let mut out = json!({ "conflicts": rows });
+    if s.follows_host() {
+        out["note"] = json!(tr("Another program has the project open and keeps its conflicts: list and decide them there"));
+    }
+    Ok(out)
 }
 
 fn take_replayed(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -465,7 +469,13 @@ fn take_replayed(s: &mut Session, a: &Args) -> Result<Value, String> {
     let picked: Vec<usize> = picked.into_iter().collect();
     let all = s.replay_conflicts().len();
     s.take_replayed(&picked)?;
-    Ok(json!({ "taken": picked.len(), "kept": all - picked.len() }))
+    let waiting = s.replay_conflicts().len();
+    let mut out = json!({ "taken": picked.len(), "kept": all - picked.len() - waiting });
+    // Of a released page, or a person's where an agent asks.
+    if waiting > 0 {
+        out["waiting"] = json!(waiting);
+    }
+    Ok(out)
 }
 
 fn undo(s: &mut Session, a: &Args) -> Result<Value, String> {

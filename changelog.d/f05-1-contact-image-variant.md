@@ -1,0 +1,1 @@
+- **Contact image variant of a symbol:** *New variant › Contact image* in the symbol editor makes a drawing that the contact image of a coil shows for the contact in place of the usual sign. Commands: `make_symbol_variant` and `remove_symbol_variant` with `image` as the variant.

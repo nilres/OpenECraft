@@ -84,6 +84,8 @@ pub enum Cmd {
     Rotate,
     Mirror,
     BringToFront,
+    BringForward,
+    SendBackward,
     SendToBack,
     Align,
     Distribute,
@@ -122,6 +124,7 @@ pub enum Cmd {
     InsertMacro,
     SaveSelectionAsMacro,
     SavePageAsMacro,
+    GenerateMacros,
     LineTool,
     RectTool,
     CircleTool,
@@ -291,6 +294,7 @@ pub enum Cmd {
     FieldWiring,
     Buildings,
     Revisions,
+    History,
     Compare,
     ChangeRequests,
     Branches,
@@ -548,6 +552,8 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::Rotate
             | Cmd::Mirror
             | Cmd::BringToFront
+            | Cmd::BringForward
+            | Cmd::SendBackward
             | Cmd::SendToBack
             | Cmd::MoveBy
             | Cmd::MultipleCopy
@@ -790,9 +796,13 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone")),
     d(C::Rotate, "rotate", tr_const!("Rotate"), I::Rotate).keys("R").canvas().tip(tr_const!("Rotate (selection or symbol being placed)")),
     d(C::Mirror, "mirror", tr_const!("Mirror"), I::Mirror).keys("M").canvas().tip(tr_const!("Mirror (selection or symbol being placed)")),
-    d(C::BringToFront, "bring_to_front", tr_const!("Bring to front"), I::ChevronUp)
+    d(C::BringToFront, "bring_to_front", tr_const!("Bring to front"), I::ToFront)
         .tip(tr_const!("Draws the selected symbols, texts, pictures and shapes over the others of their kind")),
-    d(C::SendToBack, "send_to_back", tr_const!("Send to back"), I::ChevronDown)
+    d(C::BringForward, "bring_forward", tr_const!("Bring forward"), I::ChevronUp)
+        .tip(tr_const!("Draws the selected symbols, texts, pictures and shapes over the next one of their kind that overlaps them")),
+    d(C::SendBackward, "send_backward", tr_const!("Send backward"), I::ChevronDown)
+        .tip(tr_const!("Draws the selected symbols, texts, pictures and shapes under the next one of their kind that overlaps them")),
+    d(C::SendToBack, "send_to_back", tr_const!("Send to back"), I::ToBack)
         .tip(tr_const!("Draws the selected symbols, texts, pictures and shapes under the others of their kind")),
     d(C::Align, "align", tr_const!("Align"), I::Align).menu(),
     d(C::Distribute, "distribute", tr_const!("Distribute"), I::Distribute).menu(),
@@ -850,6 +860,8 @@ pub static ALL: &[Def] = &[
     d(C::InsertMacro, "insert_macro", tr_const!("Macro…"), I::Macro),
     d(C::SaveSelectionAsMacro, "save_selection_as_macro", tr_const!("Save selection as macro…"), I::Save),
     d(C::SavePageAsMacro, "save_page_as_macro", tr_const!("Save page as macro…"), I::Save),
+    d(C::GenerateMacros, "generate_macros", tr_const!("Generate macros"), I::Macro)
+        .tip(tr_const!("Generate macros: every macro box and page macro of the macro project into the macro library")),
     d(C::LineTool, "line_tool", tr_const!("Line"), I::Line),
     d(C::RectTool, "rectangle_tool", tr_const!("Rectangle"), I::Rect),
     d(C::CircleTool, "circle_tool", tr_const!("Circle"), I::Circle),
@@ -1106,6 +1118,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::FieldWiring)
         .tip(tr_const!("Plant layout, route network, field cable planning, equipotential bonding and cable accessories")),
     d(C::Revisions, "revisions", tr_const!("Revisions"), I::Clock).tool(ToolPane::Revisions).tip(tr_const!("Revisions, approval and release")),
+    d(C::History, "history", tr_const!("Change history"), I::Clock)
+        .tool(ToolPane::History)
+        .tip(tr_const!("Who changed what and when: the history of the project folder by author, object, page and revision")),
     d(C::Compare, "compare", tr_const!("Compare and checkpoints"), I::Compare)
         .tool(ToolPane::Compare)
         .tip(tr_const!("Compare with a revision, a checkpoint or another project file and take differences over")),

@@ -130,6 +130,8 @@ pub struct SymbolEditor {
     pub drawing_ask: Option<DrawingAsk>,
     /// The symbol (key) with pictures waiting for the answer how its DXF drawing holds them.
     pub export_ask: Option<String>,
+    /// The symbol (key) to export as an SVG drawing, asked whether with the grid.
+    pub svg_ask: Option<String>,
     /// Pixels per millimetre.
     pub zoom: f32,
     /// Where the symbol origin lies from the middle of the canvas, in pixels.
@@ -372,7 +374,7 @@ pub fn list_groups(prj: &Project, counts: &std::collections::HashMap<String, usi
 
 impl Default for SymbolEditor {
     fn default() -> Self {
-        SymbolEditor { open: false, sel: None, tool: SymTool::Select, pen: Default::default(), start: None, points: Vec::new(), hit: None, group: Vec::new(), window: None, clip: None, snap: true, drag: None, grip: None, turning: None, texts: Default::default(), text: "Text".into(), picture_target: None, drawing_ask: None, export_ask: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false, copy_query: String::new(), copy_cache: None, filter: UsageFilter::All, list_query: String::new(), shown_frame: None, usage: None, ship: ShipForm::default(), preview: Default::default(), io_repeat: Default::default() }
+        SymbolEditor { open: false, sel: None, tool: SymTool::Select, pen: Default::default(), start: None, points: Vec::new(), hit: None, group: Vec::new(), window: None, clip: None, snap: true, drag: None, grip: None, turning: None, texts: Default::default(), text: "Text".into(), picture_target: None, drawing_ask: None, export_ask: None, svg_ask: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false, copy_query: String::new(), copy_cache: None, filter: UsageFilter::All, list_query: String::new(), shown_frame: None, usage: None, ship: ShipForm::default(), preview: Default::default(), io_repeat: Default::default() }
     }
 }
 
@@ -597,11 +599,15 @@ pub enum Step {
     Add { command: &'static str, symbol: Box<UserSymbol> },
     /// Changes the inputs of the symbol and the conditions of its elements, for all its placements.
     Inputs { key: String, change: Definition },
-    /// Makes a drawn variant of the symbol from its variant `from`, mirrored and turned by `rot` quarter turns.
-    MakeVariant { key: String, from: Option<String>, rot: u8, mirror: bool },
+    /// Makes the drawn variant `letter` (none: the next free one) of the symbol from its variant `from`, mirrored and turned by `rot` quarter turns.
+    MakeVariant { key: String, letter: Option<String>, from: Option<String>, rot: u8, mirror: bool },
     /// Removes a drawn variant of the symbol.
     RemoveVariant { key: String, letter: String },
     DefaultVariant { key: String, letter: String },
+    /// Makes a variant the default of all symbols of a library that have it.
+    LibraryVariant { library: String, letter: String },
+    /// Makes an arrangement (ID; empty: none) the default of the symbol or variant `key`.
+    Arrangement { key: String, scheme: String },
     /// Copies the built-in symbol `key` into the project, named `name`, and draws every placement of it with the copy,
     /// so that a change of the copy shows on all of them (`edit_builtin_symbol`, `ops::copy_symbol_for_all`).
     /// Placements on the pages `held` (ids: locked by other users of a shared project, or kept by working sections:
@@ -670,8 +676,14 @@ pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<(Op
             Ok(())
         })?,
         Step::Inputs { key, change } => super::edit_copy(session, "define_symbol_inputs", |prj| openecraft_core::symbol_inputs::define_symbol_inputs(prj, &key, &change))?,
-        Step::MakeVariant { key, from, rot, mirror } => super::edit_copy(session, "make_symbol_variant", |prj| openecraft_core::symbol_inputs::make_symbol_variant(prj, &key, None, from.as_deref(), rot, mirror).map(|_| ()))?,
+        Step::MakeVariant { key, letter, from, rot, mirror } => super::edit_copy(session, "make_symbol_variant", |prj| openecraft_core::symbol_inputs::make_symbol_variant(prj, &key, letter.as_deref(), from.as_deref(), rot, mirror).map(|_| ()))?,
         Step::DefaultVariant { key, letter } => super::edit_copy(session, "set_default_symbol_variant", |prj| openecraft_core::symbol_inputs::set_default_symbol_variant(prj, &key, &letter))?,
+        Step::LibraryVariant { library, letter } => super::edit_copy(session, "set_default_library_variant", |prj| {
+            let done = openecraft_core::symbol_inputs::set_default_library_variant(prj, &library, &letter)?;
+            told = Some(tr_fmt!("Default variant {} in the library {}: {} changed, {} without this variant", letter, library, done.changed.len(), done.without.len()));
+            Ok(())
+        })?,
+        Step::Arrangement { key, scheme } => super::edit_copy(session, "set_default_property_scheme", |prj| openecraft_core::props::set_default(prj, &key, &scheme).map(|_| ()))?,
         Step::RemoveVariant { key, letter } => super::edit_copy(session, "remove_symbol_variant", |prj| openecraft_core::symbol_inputs::remove_symbol_variant(prj, &key, &letter))?,
         Step::EditBuiltin { key, name, held, outside } => super::edit_copy(session, "edit_builtin_symbol", |prj| {
             let done = openecraft_core::ops::copy_symbol_for_all(prj, &key, &name, &held)?;
@@ -764,6 +776,8 @@ pub enum Action {
     Export,
     /// The symbol (key) as a DXF drawing.
     ExportDxf(String),
+    /// The symbol (key) as an SVG drawing.
+    ExportSvg(String),
     Place(String),
     /// The symbol at the row and its key.
     Duplicate(usize, String),
@@ -783,11 +797,18 @@ pub enum Action {
     EditFormat(String),
     /// Change the inputs of the selected symbol or the conditions of its elements.
     Inputs(Definition),
-    /// Make a variant of the selected symbol from the one shown, mirrored and turned by quarter turns.
-    MakeVariant(u8, bool),
+    /// Make a variant of the selected symbol from the one shown, mirrored and turned by quarter turns: the next free one or
+    /// the one named.
+    MakeVariant(Option<&'static str>, u8, bool),
     /// Delete the variant of the selected symbol.
     RemoveVariant(String),
     DefaultVariant(String),
+    /// Make the variant the default of the whole library (library, letter).
+    LibraryVariant(String, String),
+    /// Make an arrangement (ID; empty: none) the default of the symbol or the variant of this key.
+    Arrangement(String, String),
+    /// Give the symbol (key) the item number (empty: take it back).
+    Number(String, String),
 }
 
 /// Whether another symbol of the library of `u` has the name `name` (its key tells them apart, the lists show the
@@ -811,7 +832,9 @@ pub struct NameDraft {
 /// How long a name another symbol has stays in the field, to be changed, before it is dropped.
 pub const NAME_DRAFT_SECONDS: f64 = 3.0;
 
-pub fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) {
+/// The properties of the symbol, changed in `u`; gives its item number once another one was typed.
+pub fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) -> Option<String> {
+    let mut number = None;
     // A name another symbol of the library has is typed into a draft and not taken over ([`open_symbol`] refuses it
     // too); it stays [`NAME_DRAFT_SECONDS`] to be changed, then the name is what it was. A project read with such a
     // name is told.
@@ -846,6 +869,7 @@ pub fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) {
             }
         }
         ui.end_row();
+        number = super::properties_ui::number_row(ui, prj, "symbol", &u.key, &u.number);
         ui.label(tr("Library"));
         ui.add(openecraft_ui::ui_kit::text_field(ui, &mut u.library, width(ui))).on_hover_text(tr("Group in the symbol list, e.g. your company"));
         ui.end_row();
@@ -933,42 +957,102 @@ pub fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) {
     }
     ui.checkbox(&mut u.retired, tr("Retired: not offered for new placements")).on_hover_text(tr("The Insert center and Replace symbol no longer offer it. The pages that place it stay as they are and can still be copied and pasted."));
     ui.weak(tr_fmt!("Key: {}", u.key));
+    number
 }
 
 /// The drawn variants of the symbol: the one the canvas shows, a new one from it and its removal.
-pub fn variant_properties(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &UserSymbol) -> Option<Action> {
+pub fn variant_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEditor, u: &UserSymbol) -> Option<Action> {
     let mut action = None;
     let shown = variants::letter_of(u, &se.preview).map(str::to_string);
     ui.horizontal_wrapped(|ui| {
         ui.label(tr("Variants")).on_hover_text(tr("Up to eight drawings of the symbol with the same connection points; a key changes them while the symbol is placed. New graphics belong to the variant shown"));
-        for letter in variants::letters(u) {
+        for letter in variants::all(u) {
             let default = variants::default_letter(u) == Some(letter.as_str());
-            let name = if default { tr_fmt!("{} (default)", letter) } else { letter.clone() };
+            let name = match letter.as_str() {
+                variants::CONTACT_IMAGE => tr("Contact image").to_string(),
+                _ if default => tr_fmt!("{} (default)", letter),
+                _ => letter.clone(),
+            };
             if ui.selectable_label(shown.as_ref() == Some(letter), name).clicked() {
                 se.preview.insert(variants::INPUT.into(), letter.clone());
             }
         }
-        if variants::letters(u).len() < variants::LETTERS.len() {
+        let (more, no_image) = (variants::letters(u).len() < variants::LETTERS.len(), !variants::has_contact_image(u));
+        if more || no_image {
             ui.menu_button(tr("New variant"), |ui| {
-                for (title, rot, mirror) in NEW_VARIANT {
-                    if ui.button(tr(title)).clicked() {
-                        action = Some(Action::MakeVariant(rot, mirror));
-                        ui.close();
+                let mut turns = |ui: &mut egui::Ui, letter, hint: &str| {
+                    for (title, rot, mirror) in NEW_VARIANT {
+                        let mut button = ui.button(tr(title));
+                        if !hint.is_empty() {
+                            button = button.on_hover_text(hint);
+                        }
+                        if button.clicked() {
+                            action = Some(Action::MakeVariant(letter, rot, mirror));
+                            ui.close();
+                        }
                     }
+                };
+                if more {
+                    turns(ui, None, "");
+                }
+                if no_image {
+                    let hint = tr("Drawn for the symbol in the contact image of its device, lying as the contacts there with the first connection point on the left, and made smaller to fit; it is never placed");
+                    ui.menu_button(tr("Contact image"), |ui| turns(ui, Some(variants::CONTACT_IMAGE), hint));
                 }
             });
         }
-        if let Some(letter) = shown.filter(|l| variants::default_letter(u) != Some(l.as_str())) {
-            if ui.button(tr("Make default")).on_hover_text(tr("New placements start with this variant; the symbols placed keep the one they have")).clicked() {
+        if let Some(letter) = shown.clone().filter(|l| variants::default_letter(u) != Some(l.as_str())) {
+            let image = letter == variants::CONTACT_IMAGE;
+            let delete = if image { tr("Delete the contact image variant").to_string() } else { tr_fmt!("Delete variant {}", letter) };
+            if !image && ui.button(tr("Make default")).on_hover_text(tr("New placements start with this variant; the symbols placed keep the one they have")).clicked() {
                 action = Some(Action::DefaultVariant(letter));
-            } else if icons::button(ui, Icon::Delete, &tr_fmt!("Delete variant {}", letter)).clicked() {
+            } else if icons::button(ui, Icon::Delete, &delete).clicked() {
                 action = Some(Action::RemoveVariant(letter));
+            }
+        }
+        let starts_otherwise = |o: &UserSymbol, letter: &str| o.key != u.key && o.library.trim() == u.library.trim() && variants::default_letter(o) != Some(letter) && variants::letters(o).iter().any(|l| l == letter);
+        if let Some(letter) = shown.filter(|l| l != variants::CONTACT_IMAGE && prj.symbols.iter().any(|o| starts_otherwise(o, l))) {
+            let hint = tr("New placements of every symbol of this library that has the variant shown start with it; the symbols placed keep the one they have");
+            if ui.button(tr("Make default in the library")).on_hover_text(hint).clicked() {
+                action = Some(Action::LibraryVariant(u.library.clone(), letter));
             }
         }
     });
     if let Some((missing, drawn)) = missing_variant(u, &se.preview) {
-        ui.colored_label(openecraft_ui::style::warning(), tr_fmt!("The symbol has no variant {}; {} is shown", missing, drawn));
+        let told = if missing == variants::CONTACT_IMAGE { tr_fmt!("The symbol has no contact image variant; {} is shown", drawn) } else { tr_fmt!("The symbol has no variant {}; {} is shown", missing, drawn) };
+        ui.colored_label(openecraft_ui::style::warning(), told);
     }
+    action
+}
+
+/// The arrangement new placements of the variant shown get, or of a symbol with one drawing.
+pub fn arrangement_properties(ui: &mut egui::Ui, prj: &Project, se: &SymbolEditor, u: &UserSymbol) -> Option<Action> {
+    let shown = variants::letter_of(u, &se.preview);
+    if shown == Some(variants::CONTACT_IMAGE) {
+        return None;
+    }
+    let key = shown.map_or_else(|| u.key.clone(), |letter| variants::named_key(&u.key, letter));
+    let title = |key: &str| prj.property_db.symbol_schemes.get(key).and_then(|r| openecraft_core::props::scheme(prj, r)).map(|s| s.title());
+    let none = match shown {
+        Some(_) => tr_fmt!("As the symbol: {}", title(&u.key).unwrap_or_else(|| tr("None").to_string())),
+        None => tr("None").to_string(),
+    };
+    let now = title(&key);
+    let mut action = None;
+    ui.horizontal(|ui| {
+        ui.label(tr("Property arrangement")).on_hover_text(tr("New placements of the variant shown get the properties of this arrangement; one that has it and changes its variant gets that of the other"));
+        egui::ComboBox::from_id_salt("variant arrangement").width(150.0).truncate().selected_text(now.as_ref().unwrap_or(&none)).show_ui(ui, |ui| {
+            if ui.selectable_label(now.is_none(), &none).clicked() && now.is_some() {
+                action = Some(Action::Arrangement(key.clone(), String::new()));
+            }
+            for (id, name) in openecraft_core::props::choices(prj) {
+                let on = now.as_ref() == Some(&name);
+                if ui.selectable_label(on, name).clicked() && !on {
+                    action = Some(Action::Arrangement(key.clone(), id));
+                }
+            }
+        });
+    });
     action
 }
 
@@ -2092,6 +2176,12 @@ pub fn drawing_ask(ctx: &egui::Context, title: &str, pictures: bool, frame: bool
     export
 }
 
+/// The file name of the drawing of a symbol without its extension: a name such as "Motor 3/4" is no file name.
+pub fn drawing_stem(name: &str) -> String {
+    let stem: String = name.trim().chars().map(|c| if c.is_control() || "<>:\"/\\|?*".contains(c) { '_' } else { c }).collect();
+    if stem.is_empty() { "symbol".into() } else { stem }
+}
+
 /// The DXF drawing of a symbol with the files of its pictures, written as `choice` says.
 pub fn symbol_dxf_files(u: &UserSymbol, choice: DrawingExport, stem: &str, taken: &dyn Fn(&str, &[u8]) -> bool) -> Result<FileSet, String> {
     let pictures = if choice.pictures_inside { Vec::new() } else { openecraft_core::dxf::symbol_pictures(u, stem, taken) };
@@ -2116,6 +2206,8 @@ pub struct SymbolsOut {
     pub format: Option<String>,
     /// [`Action::EditBuiltin`]: the window knows the pages others hold.
     pub edit_builtin: Option<(String, String)>,
+    /// [`Action::Number`]: the window has the plugins, whose command `set_item_number` checks it.
+    pub number: Option<(String, String)>,
 }
 
 /// The Symbol editor pane. `drawing`: the choices of the last export as a drawing.
@@ -2124,6 +2216,14 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
     let mut out = SymbolsOut::default();
     if se.drawing_ask.is_some() {
         out.told.extend(drawing_import_ask(session, se, ui.ctx()));
+    }
+    if se.svg_ask.is_some() {
+        if let Some(export) = drawing_ask(ui.ctx(), tr("Symbol"), false, false, false, drawing) {
+            let key = se.svg_ask.take().filter(|_| export);
+            if let Some(u) = key.and_then(|key| session.prj.symbols.iter().find(|u| u.key == key)) {
+                out.export = Some((format!("{}.svg", drawing_stem(&u.name)), (tr("SVG drawing"), "svg"), openecraft_core::symbol_svg::symbol_svg(u, drawing.grid).into_bytes()));
+            }
+        }
     }
     if se.export_ask.is_some() {
         out.export_dxf = symbol_export_ask(&session.prj, se, drawing, ui.ctx());
@@ -2167,8 +2267,13 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
                     }
                     ui_kit::identity_header(ui, Icon::Symbol, &u.name, &tr_fmt!("Placed {}× in the project", usage), None, |_| ());
                     ui.weak(tr("Click an element in the drawing to edit it."));
-                    ui_kit::card(ui, |ui| symbol_properties(ui, prj, u));
-                    if let Some(a) = ui_kit::card(ui, |ui| variant_properties(ui, se, u)) {
+                    if let Some(n) = ui_kit::card(ui, |ui| symbol_properties(ui, prj, u)) {
+                        action = Some(Action::Number(u.key.clone(), n));
+                    }
+                    if let Some(a) = ui_kit::card(ui, |ui| {
+                        let of_variant = variant_properties(ui, prj, se, u);
+                        of_variant.or(arrangement_properties(ui, prj, se, u))
+                    }) {
                         action = Some(a);
                     }
                     if let Some(a) = ui_kit::card(ui, |ui| input_properties(ui, se, u)) {
@@ -2245,14 +2350,18 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
                     if copy.clicked() {
                         ui.memory_mut(|m| m.request_focus(search_id));
                     }
-                    if icons::text_button(ui, Icon::Image, tr("From drawing or image…")).on_hover_text(tr("Imports a drawing (DXF, DWG, SVG) or a picture (PNG, JPEG) in the size you choose, as a new symbol or into the open one; its connection points are added afterwards")).clicked() {
-                        action = Some(Action::FromImage);
-                    }
                 });
                 ui.horizontal(|ui| {
-                    if icons::text_button(ui, Icon::Upload, tr("Import…")).on_hover_text(tr("Merge a symbol library file")).clicked() {
-                        action = Some(Action::Import);
-                    }
+                    ui.menu_button(tr("Import…"), |ui| {
+                        if ui.button(tr("Symbol library file…")).on_hover_text(tr("Merge a symbol library file")).clicked() {
+                            action = Some(Action::Import);
+                            ui.close();
+                        }
+                        if ui.button(tr("Drawing or image (DXF, DWG, SVG, PNG, JPEG)…")).on_hover_text(tr("Imports a drawing (DXF, DWG, SVG) or a picture (PNG, JPEG) in the size you choose, as a new symbol or into the open one; its connection points are added afterwards")).clicked() {
+                            action = Some(Action::FromImage);
+                            ui.close();
+                        }
+                    });
                     ui.add_enabled_ui(!prj.symbols.is_empty(), |ui| {
                         ui.menu_button(tr("Export…"), |ui| {
                             if ui.button(tr("All user symbols as library file")).clicked() {
@@ -2261,7 +2370,11 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
                             }
                             let key = se.sel.clone().filter(|key| prj.symbols.iter().any(|u| &u.key == key));
                             if ui.add_enabled(key.is_some(), egui::Button::new(tr("The selected symbol as DXF drawing"))).clicked() {
-                                action = key.map(Action::ExportDxf);
+                                action = key.clone().map(Action::ExportDxf);
+                                ui.close();
+                            }
+                            if ui.add_enabled(key.is_some(), egui::Button::new(tr("The selected symbol as SVG drawing"))).clicked() {
+                                action = key.map(Action::ExportSvg);
                                 ui.close();
                             }
                         });
@@ -2371,6 +2484,7 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
             out.export = Some(("symbols.json".into(), (tr("OpenECraft symbol library"), "json"), json.into_bytes()));
         }
         Some(Action::ExportDxf(key)) => se.export_ask = Some(key),
+        Some(Action::ExportSvg(key)) => se.svg_ask = Some(key),
         Some(Action::Place(key)) => out.place = Some(key),
         Some(Action::SaveShipped(key)) => {
             let form = &se.ship;
@@ -2394,13 +2508,16 @@ pub fn symbol_editor_pane(session: &mut Session, se: &mut SymbolEditor, drawing:
         }
         Some(Action::FromImage) => out.open = Some(Purpose::SymbolImage),
         Some(Action::EditFormat(key)) => out.format = Some(key),
+        Some(Action::Number(key, number)) => out.number = Some((key, number)),
         Some(Action::Inputs(change)) => step = se.sel.clone().map(|key| Step::Inputs { key, change }),
-        Some(Action::MakeVariant(rot, mirror)) => {
+        Some(Action::MakeVariant(letter, rot, mirror)) => {
             let u = se.sel.as_ref().and_then(|key| session.prj.symbols.iter().find(|u| u.key == *key));
             let from = u.and_then(|u| variants::letter_of(u, &se.preview)).map(str::to_string);
-            step = se.sel.clone().map(|key| Step::MakeVariant { key, from, rot, mirror });
+            step = se.sel.clone().map(|key| Step::MakeVariant { key, letter: letter.map(str::to_string), from, rot, mirror });
         }
         Some(Action::DefaultVariant(letter)) => step = se.sel.clone().map(|key| Step::DefaultVariant { key, letter }),
+        Some(Action::LibraryVariant(library, letter)) => step = Some(Step::LibraryVariant { library, letter }),
+        Some(Action::Arrangement(key, scheme)) => step = Some(Step::Arrangement { key, scheme }),
         Some(Action::RemoveVariant(letter)) => step = se.sel.clone().map(|key| Step::RemoveVariant { key, letter }),
         None => {}
     }
@@ -2428,7 +2545,7 @@ pub fn symbol_step(session: &mut Session, se: &mut SymbolEditor, step: Step) -> 
         Step::MakeVariant { key, .. } | Step::RemoveVariant { key, .. } | Step::DefaultVariant { key, .. } => Some(key.clone()),
         _ => None,
     };
-    let letters = |session: &Session| variant.as_ref().and_then(|key| session.prj.symbols.iter().find(|u| u.key == *key)).map(|u| variants::letters(u).to_vec()).unwrap_or_default();
+    let letters = |session: &Session| variant.as_ref().and_then(|key| session.prj.symbols.iter().find(|u| u.key == *key)).map(|u| variants::all(u).to_vec()).unwrap_or_default();
     let had = letters(session);
     match run_step(session, step) {
         Ok((shown, told)) => {
