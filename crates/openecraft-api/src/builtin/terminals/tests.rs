@@ -1159,3 +1159,18 @@ fn a_terminal_drawn_once_more_is_a_piece_of_it() {
     let count = |i: usize| out["terminals"][i]["pieces"].as_array().unwrap().len();
     assert_eq!((count(0), count(1)), (1, 0));
 }
+
+/// Roadmap F08.9: the pieces of a terminal in a row, as one step; off the paper nothing is drawn.
+#[test]
+fn a_terminal_is_distributed_in_one_step() {
+    use crate::builtin::step_testing::{refused, step};
+    let (p, prj) = (crate::Plugins::new(Vec::<String>::new()), openecraft_core::sample::demo_project());
+    let t = strips::terminals(&prj, "-X1").remove(0);
+    let page = &prj.pages[t.page];
+    let args = |count: Value, x: i32| json!({ "id": t.id, "page": page.name, "x": x, "y": 20, "count": count });
+    let after = step(&p, &prj, "distribute_terminal", args(json!(3), 20), true, &[page.id]);
+    assert_eq!(strips::pieces(&after)[&t.id].len(), 3);
+    // The part of the demo names no connection points, so the number has to be given.
+    refused(&p, &prj, "distribute_terminal", args(Value::Null, 20));
+    refused(&p, &prj, "distribute_terminal", args(json!(90), 20));
+}

@@ -305,3 +305,20 @@ fn every_piece_of_an_open_terminal_is_drawn_open() {
     prj.pages[0].symbols[sym].opened = false;
     assert_eq!(lines(&prj), closed);
 }
+
+/// As many pieces as the connection points of the part take, or as many as are asked for.
+#[test]
+fn a_terminal_is_distributed_until_all_its_points_are_drawn() {
+    let (mut prj, x1, _) = with_points("a b c d e f g");
+    let row = |i: usize| Ok(p(20.0 + 20.0 * i as f32, 200.0));
+    let made = placement_ops::distribute(&mut prj, x1, 0, None, row).unwrap();
+    let pins: Vec<Vec<String>> = made.iter().map(|m| prj.pages[0].symbols.iter().find(|s| s.id == m.id).unwrap().pins.clone()).collect();
+    assert_eq!(pins, [["c", "d"], ["e", "f"], ["g", ""]]);
+    assert!(strips::distributed::open_points(&prj, x1).is_empty() && strips::distributed::findings(&prj, "-X1").is_empty());
+    assert!(placement_ops::distribute(&mut prj, x1, 0, None, row).is_err(), "nothing is left");
+    // A piece stands for its terminal; a number asks for more than the part names.
+    assert_eq!(placement_ops::distribute(&mut prj, made[0].id, 0, Some(2), |i| Ok(p(20.0 + 20.0 * i as f32, 240.0))).unwrap().len(), 2);
+    assert_eq!(strips::terminals(&prj, "-X1").len(), 1);
+    let k1 = prj.pages[0].symbols.iter().find(|s| s.tag == "-K1").unwrap().id;
+    assert!(placement_ops::distribute(&mut prj, k1, 0, Some(1), row).is_err());
+}

@@ -38,6 +38,11 @@ fn drawings<'a>(prj: &'a Project, t: &Terminal, of: &std::collections::HashMap<u
 /// The designations of the `count` connection points of a new piece of terminal `id`: the next ones of its part that
 /// nothing shows yet, empty where there are no more or the part names none.
 pub fn free_points(prj: &Project, id: u64, count: usize) -> Vec<String> {
+    open_points(prj, id).into_iter().chain(std::iter::repeat(String::new())).take(count).collect()
+}
+
+/// The connection points of the part of terminal `id` that neither it nor a piece shows, in the order of the part.
+pub fn open_points(prj: &Project, id: u64) -> Vec<String> {
     let tag = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).map(|s| s.tag.clone()).unwrap_or_default();
     let terminal = all_terminals(prj, &tag).into_iter().find(|t| t.id == id);
     let free = terminal.and_then(|t| {
@@ -46,7 +51,7 @@ pub fn free_points(prj: &Project, id: u64, count: usize) -> Vec<String> {
         let named = shown.iter().any(|p| !p.is_empty());
         template(prj, &t).filter(|_| named).map(|(_, points)| points.into_iter().filter(|p| !shown.contains(&p.as_str())).collect::<Vec<_>>())
     });
-    free.unwrap_or_default().into_iter().chain(std::iter::repeat(String::new())).take(count).collect()
+    free.unwrap_or_default()
 }
 
 /// What is wrong with the distributed terminals of `strip`, with the ids of their symbols: a connection point that two
