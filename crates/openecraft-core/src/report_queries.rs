@@ -816,7 +816,7 @@ impl ReportDb {
         for a in UNDECLARED.take() {
             s.undeclared.record(&r.name, a);
         }
-        table.ok().map(|t| Arc::clone(&t))
+        table.ok().map(|t| Arc::clone(&*t))
     }
 
     /// Runs `f` while the queries serve nobody else.
