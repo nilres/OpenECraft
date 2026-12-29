@@ -401,6 +401,7 @@ All installed plugins are up to date	Alle installierten Plugins sind aktuell	Tou
 All levels	Alle Ebenen	Tous les niveaux	Todos los niveles
 All levels of {}	Alle Ebenen von {}	Tous les niveaux de {}	Todos los niveles de {}
 All lines hold	Alle Zeilen treffen zu	Toutes les lignes sont vraies	Se cumplen todas las líneas
+All macro boxes	Alle Makrokästen	Toutes les boîtes de macro	Todas las cajas de macro
 All numbers	Alle Nummern	Tous les numéros	Todos los números
 All objects	Alle Objekte	Tous les objets	Todos los objetos
 All of the picture	Das ganze Bild	Toute l'image	Toda la imagen
@@ -3500,6 +3501,7 @@ One length for the rails, ducts and busbars selected	Eine Länge für die gewäh
 One level down	Eine Ebene tiefer	Un niveau plus bas	Un nivel más abajo
 One level up	Eine Ebene höher	Un niveau plus haut	Un nivel más arriba
 One line is enough	Eine Zeile genügt	Une ligne suffit	Basta una línea
+One name per line; * stands for any characters, ? for one. Empty: all	Ein Name pro Zeile; * steht für beliebige Zeichen, ? für eines. Leer: alle	Un nom par ligne ; * remplace des caractères quelconques, ? un seul. Vide : tous	Un nombre por línea; * representa cualquier carácter, ? uno solo. Vacío: todos
 One pattern in mm: above 0 a stroke, below 0 a gap, 0 a dot	Ein Muster in mm: über 0 ein Strich, unter 0 eine Lücke, 0 ein Punkt	Un motif en mm : au-dessus de 0 un trait, en dessous de 0 un espace, 0 un point	Un patrón en mm: por encima de 0 un trazo, por debajo de 0 un hueco, 0 un punto
 One row per label	Eine Zeile je Schild	Une ligne par repère	Una fila por etiqueta
 One step on every cable of the list below, as filtered; one undo step	Ein Schritt für jedes Kabel der Liste unten, wie gefiltert; ein Schritt für Rückgängig	Une étape sur chaque câble de la liste ci-dessous, selon le filtre ; une seule étape d'annulation	Un paso en cada cable de la lista de abajo, según el filtro; un solo paso de deshacer
@@ -3519,6 +3521,7 @@ Only how the lines are drawn while View › Wire colours is on. A colour set on 
 Only in the project	Nur im Projekt	Seulement dans le projet	Solo en el proyecto
 Only in the project: {}	Nur im Projekt: {}	Seulement dans le projet : {}	Solo en el proyecto: {}
 Only informs	Nur zur Information	Informatif seulement	Solo informativa
+Only macros with another version	Nur Makros mit anderer Version	Seulement les macros d'une autre version	Solo macros con otra versión
 Only messages about what is selected on the page and its devices	Nur Meldungen zu dem, was auf der Seite ausgewählt ist, und zu dessen Betriebsmitteln	Seulement les messages sur ce qui est sélectionné sur la page et ses appareils	Solo mensajes sobre lo seleccionado en la página y sus dispositivos
 Only messages of the current page	Nur Meldungen der aktuellen Seite	Seulement les messages de la page courante	Solo los mensajes de la página actual
 Only messages of this trade and of those that belong to none, such as pages and texts	Nur Meldungen dieses Gewerks und solche ohne Gewerk, etwa zu Seiten und Texten	Seulement les messages de ce métier et ceux qui n'appartiennent à aucun, comme les pages et les textes	Solo mensajes de este oficio y de los que no pertenecen a ninguno, como páginas y textos
@@ -6102,6 +6105,7 @@ Update its {} placements	Seine {} Platzierungen aktualisieren	Mettre à jour ses
 Update part links from Vault items	Artikelverknüpfungen aus Vault-Elementen aktualisieren	Mettre à jour les liens d'articles depuis les éléments Vault	Actualizar los vínculos de artículos desde elementos de Vault
 Update placed 3D macros	Platzierte 3D-Makros aktualisieren	Mettre à jour les macros 3D placées	Actualizar las macros 3D colocadas
 Update report blocks	Berichtsblöcke aktualisieren	Mettre à jour les blocs de rapport	Actualizar bloques de informe
+Update scheme	Aktualisierungsschema	Schéma de mise à jour	Esquema de actualización
 Update to {}	Auf {} aktualisieren	Mettre à jour vers {}	Actualizar a {}
 Update {} changed macros	{} geänderte Makros aktualisieren	Mettre à jour {} macros modifiées	Actualizar {} macros modificadas
 Updates	Updates	Mises à jour	Actualizaciones

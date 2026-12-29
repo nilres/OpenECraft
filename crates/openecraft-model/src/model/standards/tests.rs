@@ -36,6 +36,7 @@ fn library(text: &str) -> Library {
         "panel_label_scheme": [{ "name": "user:k", "rules": [{ "item": "duct", "format": text }] }],
         "address_scheme": [{ "name": "user:k", "input": text, "output": "Y{point}" }],
         "member_numbering": [{ "name": "user:k", "rule": { "prefix": text } }],
+        "macro_update_scheme": [{ "name": "user:k", "macros": [text] }],
         "plc_numbering_scheme": [{ "name": "user:k", "groups": [{ "of": "pins", "format": text }] }],
         "property_scheme": [{ "name": "user:k", "description": text }],
         "check_scheme": [{ "name": "user:k", "description": text }],
@@ -65,6 +66,7 @@ fn with_general(lib: Library) -> Project {
     prj.address_schemes = lib.address_scheme;
     prj.member_numberings = lib.member_numbering;
     prj.plc_numbering_schemes = lib.plc_numbering_scheme;
+    prj.macro_update_schemes = lib.macro_update_scheme;
     prj.layout.macros = lib.macros;
     prj.property_db.schemes = lib.property_scheme;
     prj.check_settings.schemes = lib.check_scheme;

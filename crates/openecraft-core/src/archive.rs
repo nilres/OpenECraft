@@ -44,8 +44,9 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// which version 22 would read without them; 24 the PLC address schemes (folder layout 33), which
 /// version 23 would read without them; 25 the numbering schemes of terminals and pins (folder layout 34),
 /// which version 24 would read without them; 26 the schemes of the numbering with PLC data (folder layout 35), which
-/// version 25 would read without them.
-pub const ARCHIVE_VERSION: u32 = 26;
+/// version 25 would read without them; 27 the update schemes of macros (folder layout 36), which version 26 would read
+/// without them.
+pub const ARCHIVE_VERSION: u32 = 27;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.

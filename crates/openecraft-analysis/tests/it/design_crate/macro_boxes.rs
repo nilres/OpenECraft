@@ -6,6 +6,7 @@ use openecraft_core::geom::p;
 use openecraft_core::macro_class::MacroClassExt;
 use openecraft_core::macros::{Macro, MacroData, MacroExt, MacroLibrary};
 
+use openecraft_core::model::macro_box::MacroUpdateScheme;
 use openecraft_core::model::Project;
 
 use openecraft_core::ops::{self, Clip};
@@ -429,4 +430,66 @@ fn a_box_holds_the_version_and_the_source_of_its_macro() {
     assert_eq!(lib.get("Unit").unwrap().data, data("2.1"));
     assert_eq!(prj.pages[pi].macro_boxes[0].data, data("2.1"));
     assert_eq!(state(&prj, &lib, &prj.pages[pi].macro_boxes[0]), State::Current);
+}
+
+/// Two macros on two pages, both changed in the library, one of them with a new version.
+fn two_outdated() -> (Project, MacroLibrary) {
+    let (mut prj, mut lib) = setup();
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "100", "Second", openecraft_core::model::PageKind::Schematic));
+    let unit = lib.get("Unit").unwrap().clone();
+    let mut other = unit.clone();
+    other.name = "Drive 5".into();
+    lib.upsert(other.clone());
+    let n = prj.pages.len();
+    for (page, m) in [(n - 2, &unit), (n - 1, &unit), (n - 1, &other)] {
+        place(&mut prj, page, m, &BTreeMap::new(), p(100.0, 100.0)).unwrap();
+    }
+    for m in &mut lib.macros {
+        m.clip.symbols[0].function_text = "New".into();
+    }
+    lib.macros.iter_mut().find(|m| m.name == "Drive 5").unwrap().data.version = "2".into();
+    (prj, lib)
+}
+
+#[test]
+fn an_update_by_a_scheme_takes_only_the_chosen_boxes() {
+    let (start, lib) = two_outdated();
+    let states = |prj: &Project| all(prj).into_iter().map(|(_, b)| state(prj, &lib, b) == State::Current).collect::<Vec<_>>();
+    assert_eq!(states(&start), [false, false, false]);
+    let names = |list: &[&str]| list.iter().map(|n| n.to_string()).collect::<Vec<_>>();
+    let scheme = |macros: &[&str], pages: &[&str], new_version| MacroUpdateScheme { name: "S".into(), macros: names(macros), pages: names(pages), new_version };
+    let cases = [
+        (scheme(&[], &[], false), [true, true, true]),
+        (scheme(&["drive*"], &[], false), [false, false, true]),
+        (scheme(&["Unit"], &["100"], false), [false, true, false]),
+        (scheme(&[], &["9?"], false), [true, false, false]),
+        (scheme(&[], &[], true), [false, false, true]),
+        (scheme(&["Unit"], &[], true), [false, false, false]),
+    ];
+    for (scheme, updated) in cases {
+        let mut prj = start.clone();
+        let done = update_except(&mut prj, &lib, Choice { name: None, scheme: Some(&scheme) }, &BTreeSet::new());
+        assert_eq!(states(&prj), updated, "{scheme:?}");
+        assert_eq!((done.updated, done.held), (updated.iter().filter(|u| **u).count(), 0));
+        // What is not chosen stays as it was.
+        for (page, (a, b)) in start.pages.iter().zip(&prj.pages).enumerate() {
+            assert!(a.macro_boxes.is_empty() || a != b || done.pages.iter().all(|p| *p != a.name), "page {page}");
+        }
+    }
+    // The name of a macro and a scheme together.
+    let mut prj = start.clone();
+    let pages = scheme(&[], &["100"], false);
+    update_except(&mut prj, &lib, Choice { name: Some("Unit"), scheme: Some(&pages) }, &BTreeSet::new());
+    assert_eq!(states(&prj), [false, true, false]);
+}
+
+#[test]
+fn a_scheme_for_some_pages_leaves_the_macros_the_project_keeps() {
+    let (kept, new) = (Macro { name: "Drive".into(), ..Default::default() }, Macro { name: "Drive".into(), data: MacroData { version: "2".into(), ..Default::default() }, ..Default::default() });
+    let takes = |scheme: &MacroUpdateScheme| Choice { name: None, scheme: Some(scheme) }.takes_macro(&kept, &new);
+    assert!(takes(&MacroUpdateScheme::default()));
+    assert!(takes(&MacroUpdateScheme { new_version: true, ..Default::default() }));
+    assert!(!takes(&MacroUpdateScheme { macros: vec!["Pump".into()], ..Default::default() }));
+    assert!(!takes(&MacroUpdateScheme { pages: vec!["1".into()], ..Default::default() }));
 }

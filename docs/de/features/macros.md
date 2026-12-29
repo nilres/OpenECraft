@@ -72,6 +72,13 @@ Makro, und das Zurückspeichern eines Kastens gibt sie seinem Makro. Die Aktuali
 seines Makros. Befehle: `set_macro_box_data` (`macro_box`, `version`, `source_project`, `reference`, `description`) und dieselben Parameter von
 `define_macro_box`, `make_macro`, `define_macro` und `save_macro`.
 
+**Aktualisierungsschemata**: Ein Schema hält fest, welche Makrokästen eine Aktualisierung nimmt: die Namen von Makros und von Seiten, einer
+pro Zeile, mit `*` für beliebige Zeichen und `?` für eines, und *Nur Makros mit anderer Version*. *Neues Schema…* und *Schema
+bearbeiten…* in der Liste **Makrokästen (n)** öffnen es; das dort gewählte Schema entscheidet, was *Geänderte Makros aktualisieren* nimmt,
+und *Alle Makrokästen* aktualisiert jeden geänderten. Was ein Schema auslässt, bleibt, wie es ist, und behält seinen Zustand. Die Schemata
+gehören dem Projekt und können aus einer Norm kommen. Befehle: `list_macro_update_schemes`, `set_macro_update_scheme` (`name`, `macros`,
+`pages`, `new_version`, `new_name`, `remove`) und `scheme` von `update_macro` und `update_macro_boxes`.
+
 **Betriebsmittel, die das Projekt schon hat**: Mit *Neue Kennzeichen* erhalten die Betriebsmittel eines Makros die nächsten
 freien Kennzeichen; mit *Kennzeichen behalten* kommen seine Funktionen zum Betriebsmittel mit demselben Kennzeichen, eine
 weitere Hauptfunktion als Hilfsfunktion, und das Betriebsmittel behält seine Artikel und Daten. Kabel erhalten in beiden
