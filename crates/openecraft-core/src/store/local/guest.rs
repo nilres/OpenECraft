@@ -47,6 +47,8 @@ pub enum Event {
     /// The project as the files hold it after a fold of the host, which holds every
     /// transaction up to `seq`: what the guest shows from now on.
     Reload { seq: u64, project: Box<Project> },
+    /// Steps the host had confirmed and left out since, of this guest or others. A [`Event::Reload`] without them follows.
+    LeftOut(Vec<super::LeftOutStep>),
     /// The host does not take the changes of this program, which could not write to the folder
     /// ([`Failed::NotAdmitted`]): the transaction of the first id and those sent after it are
     /// dropped, and a [`Event::Reload`] follows.
@@ -358,8 +360,11 @@ fn follow(link: &Link, stop: &AtomicBool) {
                     link.tell(Event::Txn { seq, txn });
                 }
             }
-            Ok(Answer::Gap { epoch: now, floor }) => {
+            Ok(Answer::Gap { epoch: now, floor, left_out }) => {
                 backoff = Duration::ZERO;
+                if !left_out.is_empty() {
+                    link.tell(Event::LeftOut(left_out));
+                }
                 let Some(seq) = link.tell_reload(stop) else { return };
                 (after, epoch) = (seq.max(floor), now);
             }

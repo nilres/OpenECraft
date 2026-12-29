@@ -13,6 +13,7 @@
 //! [`ProjectFolder::changed_since_fold`]: crate::store::ProjectFolder::changed_since_fold
 
 use super::journal::{self, segments};
+use super::redo;
 use super::Changeset;
 use crate::engine::journal::{Line, LineOp};
 use crate::engine::replay::{self, Report};
@@ -41,16 +42,22 @@ pub struct Pending {
     /// The lowest number not folded of the segments of sessions that run now
     /// ([`journal::is_live`]): left to their program, neither replayed nor dropped.
     live: Option<u64>,
+    /// The numbers of all lines read.
+    seqs: Vec<u64>,
+    /// What is not replayed: undecided conflicts, and the steps [`Pending::judge`] left out.
+    left: redo::Left,
 }
 
-/// The command of a line that holds the conflicts the user had not decided when the project was
-/// closed: no step of the history ([`crate::store::journal_history::past`]).
+/// The command of a line that holds the conflicts the user had not decided when a version before the file for them
+/// ([`super::undecided`]) closed the project: no step of the history ([`crate::store::journal_history::past`]).
 pub const UNDECIDED: &str = "undecided_conflicts";
 
 /// What [`Pending::replay`] did.
 #[derive(Clone, Debug, Default)]
 pub struct Replayed {
     pub report: Report,
+    /// The steps of programs that were refused.
+    pub refused: Vec<String>,
     /// The highest number replayed: a fold that records it or a higher one holds the lines.
     pub seq: u64,
     /// The segments read whole ([`drop_replayed`] after the fold).
@@ -99,13 +106,22 @@ pub fn pending_taken_over(fs: &dyn FileSystem, project_dir: &Path, from: &[(u16,
     }
     // In the order of their numbers; lines of one number from two sessions in the order of their segments.
     pending.lines.sort_by_key(|l| l.seq);
+    pending.seqs = pending.lines.iter().map(|l| l.seq).collect();
+    // Never made: where the files hold no other value a replay would.
+    for line in pending.lines.extract_if(.., |l| l.command == UNDECIDED) {
+        let conflict = |op| match op {
+            LineOp::Typed(op) => Some(replay::Conflict { seq: line.seq, target: String::new(), property: String::new(), ours: None, line: op, step: None, program: false }),
+            _ => None,
+        };
+        pending.left.conflicts.extend(line.ops.into_iter().filter_map(conflict));
+    }
     Ok(pending)
 }
 
 impl Pending {
-    /// No line to replay.
+    /// No line to replay and nothing left out.
     pub fn is_empty(&self) -> bool {
-        self.lines.is_empty()
+        self.lines.is_empty() && self.left.is_empty()
     }
 
     /// The segments to drop after the next fold, though no line is replayed (all are folded).
@@ -146,7 +162,21 @@ impl Pending {
 
     /// The highest number of the lines to replay; 0 without one.
     pub fn max_seq(&self) -> u64 {
-        self.lines.iter().map(|l| l.seq).max().unwrap_or(0)
+        self.seqs.iter().copied().max().unwrap_or(0)
+    }
+
+    /// Leaves only the lines a replay over `prj`, the project of files another program changed, may make now
+    /// ([`redo::judged`]).
+    pub fn judge(&mut self, prj: &Project, gate: &redo::Gate) {
+        redo::cancel(&mut self.lines);
+        let left = redo::judged(prj, &mut self.lines, gate);
+        self.left.conflicts.extend(left.conflicts);
+        self.left.refused.extend(left.refused);
+    }
+
+    /// Takes what is not replayed; the conflicts are as they were found ([`Report::settle`]).
+    pub fn take_left(&mut self) -> redo::Left {
+        std::mem::take(&mut self.left)
     }
 
     /// The lines to replay, by number.
@@ -156,7 +186,7 @@ impl Pending {
 
     /// The numbers of the lines to replay.
     pub fn seqs(&self) -> impl Iterator<Item = u64> + '_ {
-        self.lines.iter().map(|l| l.seq)
+        self.seqs.iter().copied()
     }
 
     /// Replays the lines over `prj` and keeps them: for every state of an undo history (a
@@ -173,10 +203,12 @@ impl Pending {
     /// since the last fold.
     pub fn replay(self, prj: &mut Project, foreign: bool) -> Replayed {
         let mut report = self.replay_over(prj);
+        let seq = self.max_seq();
+        report.conflicts.extend(self.left.conflicts);
         report.settle(prj);
         // Never a number at or above a line of a running session: a fold that records it would count that line as folded.
-        let seq = self.lines.iter().map(|l| l.seq).max().unwrap_or(0).min(self.live.map_or(u64::MAX, |first| first - 1));
-        Replayed { report, seq, segments: self.segments, errors: self.errors, foreign, live: self.live.is_some() }
+        let seq = seq.min(self.live.map_or(u64::MAX, |first| first - 1));
+        Replayed { report, seq, refused: self.left.refused, segments: self.segments, errors: self.errors, foreign, live: self.live.is_some() }
     }
 }
 
@@ -191,9 +223,7 @@ impl Replayed {
                 false => tr_fmt!("{} changes of the operation journal were not in the files yet: they were replayed", r.applied + r.merged),
             });
         }
-        if !r.conflicts.is_empty() {
-            notes.push(conflicts_note(r.conflicts.len()));
-        }
+        notes.extend(redo::notes(&r.conflicts, &self.refused));
         if r.lost > 0 {
             notes.push(tr_fmt!("{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values", r.lost));
         }
@@ -233,7 +263,7 @@ pub fn redo(files: &Project, before: &Project, now: &Project, seq: u64) -> (Proj
         let Some((at, theirs)) = engine::object::find(&next, object.id()) else { continue };
         // A new object under an id the files have for another one: never taken for the same, as a line replayed twice is.
         if theirs != *object && was.is_none_or(|was| theirs != **was) {
-            told.push(replay::Conflict { seq, target: object.id().to_string(), property: "id".into(), ours: None, line: op.clone() });
+            told.push(replay::Conflict { seq, target: object.id().to_string(), property: "id".into(), ours: None, line: op.clone(), step: None, program: false });
         }
         if was.is_some() {
             moved.push((at, theirs));
@@ -252,6 +282,32 @@ pub fn redo(files: &Project, before: &Project, now: &Project, seq: u64) -> (Proj
         }
     }
     (next, report)
+}
+
+/// `files` with the counters of the ids and the client number of the working copy `now`, which go on.
+pub(super) fn carried_on(files: &Project, now: &Project) -> Project {
+    let mut next = files.clone();
+    next.next_id = if next.client == now.client { next.next_id.max(now.next_id) } else { now.next_id };
+    next.client = now.client;
+    next.id_floor.0 = next.id_floor.0.max(now.id_floor.0);
+    if let Some(own) = now.clients.get(now.client).filter(|_| next.clients.get(now.client).is_none()) {
+        next.clients.add(own.clone());
+    }
+    next
+}
+
+/// The new objects of `lines` under an id the files have for another one: never taken for the same, as a line replayed
+/// twice is. One a line takes from another page is no new one.
+pub(super) fn taken(files: &Project, lines: &[Line], seq: u64) -> Vec<replay::Conflict> {
+    let ops = || lines.iter().flat_map(|line| &line.ops);
+    let moved: BTreeSet<u64> = ops().filter_map(|op| match op { LineOp::Typed(TypedOp::Delete { object, .. }) => Some(object.id()), _ => None }).collect();
+    let taken = |op: &LineOp| match op {
+        LineOp::Typed(create @ TypedOp::Create { object, .. }) if !moved.contains(&object.id()) && engine::object::find(files, object.id()).is_some_and(|(_, theirs)| theirs != *object) => {
+            Some(replay::Conflict { seq, target: object.id().to_string(), property: "id".into(), ours: None, line: create.clone(), step: None, program: false })
+        }
+        _ => None,
+    };
+    ops().filter_map(taken).collect()
 }
 
 /// An object moved from a page whose file the fold kept to one it wrote is on both in the files, wherever `now` has it: one copy
@@ -284,7 +340,7 @@ fn one_copy(files: &mut Project, before: &mut std::borrow::Cow<Project>, now: &P
         let conflict = changed.iter().any(|page| !is_here(page));
         if conflict {
             let line = place.map(|(at, object)| TypedOp::Create { at, object }).or_else(|| engine::object::find(before, id).map(|(at, object)| TypedOp::Delete { at, object }));
-            told.extend(line.map(|line| replay::Conflict { seq, target: id.to_string(), property: "place".into(), ours: None, line }));
+            told.extend(line.map(|line| replay::Conflict { seq, target: id.to_string(), property: "place".into(), ours: None, line, step: None, program: false }));
             settled.insert(id);
         }
         theirs.iter().filter(|page| Some(**page) != stays).for_each(|page| take(files, *page, id));

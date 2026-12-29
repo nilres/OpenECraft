@@ -5,7 +5,8 @@
 //! - Nothing is written into the folder from the start of the read until its result is in place (`Foreign::unread`): a read
 //!   makes the files known to the program, and a fold in between would take those of the other program for its own and
 //!   write over them.
-//! - A fold writes all files but those it keeps: every file is compared with what the last fold that wrote it left there
+//! - A fold that finds such files writes nothing: the steps are judged first. Only while they cannot be read does one write
+//!   what touches none of them, so every file is compared with what the last fold that wrote it left there
 //!   ([`super::Foreign::held`]).
 //! - A step made meanwhile is not in the result: a further job makes the changes again on the files read. After
 //!   [`REDONE`] of them the window does it, so that a user who does not pause is not kept from the files.
@@ -13,6 +14,7 @@
 
 use super::*;
 use openecraft_core::engine::replay::Report;
+use openecraft_core::store::redo;
 use openecraft_jobs::Handle;
 use std::path::PathBuf;
 
@@ -23,6 +25,8 @@ const REDONE: u32 = 3;
 pub(super) struct Files {
     pub(super) project: Arc<Project>,
     pub(super) tracked: Option<Tracked>,
+    /// How many of them another program changed.
+    pub(super) changed: usize,
 }
 
 /// The files with the changes made here.
@@ -30,6 +34,8 @@ pub(super) struct Read {
     pub(super) files: Files,
     pub(super) project: Project,
     pub(super) report: Report,
+    /// The steps of programs that may not go in now, and what guests are told.
+    pub(super) left: redo::Left,
     /// The revision of the session it has the changes of.
     pub(super) rev: u64,
 }
@@ -73,23 +79,30 @@ struct Changes {
     now: Arc<Project>,
     seq: u64,
     rev: u64,
+    /// The steps that made them, each judged by what the files say now ([`redo::redo`]).
+    steps: Vec<openecraft_core::engine::log::Entry>,
+    rights: openecraft_core::collab::Rights,
 }
 
 impl Changes {
     fn redo(&self, files: Files) -> Read {
-        let (project, report) = replay::redo(&files.project, &self.held, &self.now, self.seq);
-        Read { files, project, report, rev: self.rev }
+        let gate = |before: &Project, after: &mut Project, line: &openecraft_core::engine::journal::Line| gate(&self.rights, before, after, line);
+        let (project, report, left) = redo::redo(&files.project, &self.held, &self.now, self.seq, &self.steps, &gate);
+        Read { files, project, report, left, rev: self.rev }
     }
 }
 
 fn read(fs: &Fs, own_fs: bool, place: &Place) -> Result<Files, String> {
-    let (mut project, tracked) = match place {
-        Place::Folder(manifest) => (folding::open_folder(fs, manifest, own_fs)?.load()?.project, None),
-        Place::Split(index) => open_split(index).map(|(project, tracked)| (project, Some(tracked)))?,
+    let (mut project, tracked, changed) = match place {
+        Place::Folder(manifest) => {
+            let loaded = folding::open_folder(fs, manifest, own_fs)?.load()?;
+            (loaded.project, None, loaded.changed.len())
+        }
+        Place::Split(index) => open_split(index).map(|(project, tracked)| (project, Some(tracked), 0))?,
     };
     project.normalize();
     openecraft_core::line::migrate(&mut project);
-    Ok(Files { project: Arc::new(project), tracked })
+    Ok(Files { project: Arc::new(project), tracked, changed })
 }
 
 impl Session {
@@ -103,7 +116,12 @@ impl Session {
     fn changes_here(&self) -> Option<Changes> {
         let held = self.foreign.as_ref()?.held.clone();
         let seq = self.journal.as_ref().filter(|_| self.stored.is_some()).map_or(0, |j| j.seq());
-        Some(Changes { held, now: Arc::new(self.history.committed().clone()), seq, rev: self.history.rev })
+        Some(Changes { held, now: Arc::new(self.history.committed().clone()), seq, rev: self.history.rev, steps: redo::last_steps(self.history.log()), rights: self.rights.clone() })
+    }
+
+    /// The changes made here since `held` made again on `files`, those of the steps that may go in now ([`redo::redo`]).
+    pub(super) fn redo_on(&self, files: &Project, held: &Project, seq: u64) -> (Project, Report, redo::Left) {
+        redo::redo(files, held, self.history.committed(), seq, self.history.log().entries(), &|before, after, line| gate(&self.rights, before, after, line))
     }
 
     /// The files of others with the changes made here, read on this thread, or by the job that reads them already.
@@ -196,6 +214,9 @@ impl Session {
 
     /// The files could not be read: tried again after a wait. A Save that waits for them is told why.
     fn not_read(&mut self, why: String) {
+        if self.fold_beside_unreadable() {
+            return;
+        }
         self.retry_fold(why.clone());
         self.kept_over(Err(why.clone()));
         if std::mem::take(&mut self.save_due) {

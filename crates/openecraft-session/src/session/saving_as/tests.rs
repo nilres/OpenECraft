@@ -1155,3 +1155,20 @@ fn a_save_waits_for_the_turn_of_the_folder_beside_the_window() {
     assert_eq!(names(&read), ["First", "Second"]);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn the_conflicts_that_wait_go_along_into_the_new_folder() {
+    use openecraft_core::engine::replay::{Conflict, LeftOut};
+    let (gated, mut s) = gated();
+    let op = TypedOp::set(&s.prj, s.prj.pages[0].id, PropRef::PageName, Value::Text("Waits".into())).unwrap();
+    let step = LeftOut { command: "rename_page".into(), author: String::new(), reason: "Released".into(), ops: vec![op.clone()] };
+    s.replay_conflicts = vec![Conflict::left_out(1, 0, op, step)];
+    assert!(save_as(&mut s));
+    named(&mut s);
+    s.commit(true);
+    assert!(matches!(s.take_saved_as(), Some(Ok(_))));
+    std::mem::forget(s);
+    let files: Fs = gated.fs.clone();
+    assert_eq!(openecraft_core::store::undecided::read(&*files, target().parent().unwrap()).unwrap().len(), 1);
+    assert_eq!(opened(&files, &target()).replay_conflicts().len(), 1);
+}
