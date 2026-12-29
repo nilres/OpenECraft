@@ -1,0 +1,1 @@
+- **Names of the CNC programs:** a machine says how its programs are named, for controls that take only short names or numbers: `{enclosure_number}{number:3}` makes `1001.nc`. *Layout space › Machining › Machines and tools* and `set_cnc_machine program_name=…` set it; without it the names stay as they were (roadmap F26.2, #2430).

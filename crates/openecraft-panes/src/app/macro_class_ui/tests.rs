@@ -155,3 +155,51 @@ fn drawing_the_lists_changes_nothing_and_keeps_a_value_of_a_parameter_that_is_go
         }
     }
 }
+
+/// Draws the lists of `m` and makes their changes: the names of the parameters, the parts of the combinations and the
+/// expressions of the bindings after it.
+fn draw(m: &mut Macro, values: &mut Values, ui: &mut egui::Ui) -> [Vec<String>; 3] {
+    for c in class_cards(ui, &Project::default(), m, &[]) {
+        apply(m, values, &mut String::new(), c).unwrap();
+    }
+    [m.parameters.iter().map(|p| p.name.clone()).collect(), m.combinations.iter().map(|c| c.part.clone()).collect(), m.bindings.iter().map(|b| b.value.clone()).collect()]
+}
+
+/// [`socket`] with two parameters, combinations and bindings.
+fn two_of_each() -> Macro {
+    let mut m = socket();
+    let binding = Binding { child: String::new(), property: VARIANT.into(), value: "\"B\"".into() };
+    change(&mut m, vec![Change::AddParameter, Change::AddRow, Change::SetPart(1, "SO-2".into()), Change::SetValue(1, "outlets".into(), Some("3".into())), Change::AddBinding, Change::SetBinding(1, binding)]);
+    m
+}
+
+#[test]
+fn the_menu_of_a_row_acts_on_that_parameter_combination_or_binding() {
+    use crate::test_steps::{choose, row_menu};
+    let (ctx, mut m, mut values) = (egui::Context::default(), two_of_each(), Values::new());
+    let first = "outlets & \" outlets\"";
+    let mut pane = |ui: &mut egui::Ui| (draw(&mut m, &mut values, ui), values.get("outlets").cloned());
+    let left = |parameters: &[&str], parts: &[&str], bindings: &[&str]| [parameters, parts, bindings].map(|list| list.iter().map(|s| s.to_string()).collect::<Vec<_>>());
+    let (show, remove) = (tr("Show the macro with these values"), tr("Remove"));
+    assert_eq!(row_menu(&ctx, "SO-2", 0, &mut pane), [show, remove]);
+    let shown = choose(&ctx, show, &mut pane).pop().unwrap();
+    assert_eq!(shown, (left(&["outlets", "parameter1"], &["SO-1", "SO-2"], &[first, "\"B\""]), Some("3".to_string())));
+    assert_eq!(row_menu(&ctx, "SO-1", 0, &mut pane), [show, remove]);
+    assert_eq!(choose(&ctx, remove, &mut pane).pop().unwrap().0, left(&["outlets", "parameter1"], &["SO-2"], &[first, "\"B\""]));
+    assert_eq!(row_menu(&ctx, first, 0, &mut pane), [remove]);
+    assert_eq!(choose(&ctx, remove, &mut pane).pop().unwrap().0, left(&["outlets", "parameter1"], &["SO-2"], &["\"B\""]));
+    // The first text of this name is the field of the parameter, the next one the column of the combinations.
+    assert_eq!(row_menu(&ctx, "parameter1", 0, &mut pane), [tr("Delete parameter")]);
+    assert_eq!(choose(&ctx, tr("Delete parameter"), &mut pane).pop().unwrap().0, left(&["outlets"], &["SO-2"], &["\"B\""]));
+}
+
+#[test]
+fn the_menu_of_a_parameter_closes_when_another_macro_is_shown() {
+    use crate::test_steps::{row_menu, shown_now};
+    let (ctx, mut m, mut values) = (egui::Context::default(), two_of_each(), Values::new());
+    let delete = tr("Delete parameter");
+    assert_eq!(row_menu(&ctx, "outlets", 0, &mut |ui: &mut egui::Ui| draw(&mut m, &mut values, ui)), [delete]);
+    assert!(shown_now(&ctx, &mut |ui: &mut egui::Ui| draw(&mut m, &mut values, ui)).iter().any(|t| t == delete), "it stays open");
+    m.name = "Socket 2".into();
+    assert!(!shown_now(&ctx, &mut |ui: &mut egui::Ui| draw(&mut m, &mut values, ui)).iter().any(|t| t == delete));
+}

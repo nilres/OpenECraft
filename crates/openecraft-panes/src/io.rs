@@ -22,6 +22,8 @@ pub enum Purpose {
     Project,
     /// A project to open in a window of its own beside the open ones.
     ProjectInWindow,
+    /// A project that cannot be opened, to rescue into a copy.
+    Rescue,
     /// A project dropped onto the window of a project (its number): it replaces that
     /// project, whichever is in front when it has been read.
     Dropped(u32),
@@ -67,6 +69,8 @@ pub enum Purpose {
     DeviceDescription,
     /// Structure template (JSON) to apply to the project.
     StructureTemplate,
+    /// A CNC machine with its tools (JSON) for the machining of the panel layout.
+    CncMachine,
     /// A file to embed as a document page.
     Document,
     /// A bitmap to place on a page.
@@ -140,6 +144,7 @@ impl FileKind for Purpose {
             Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => (tr("OpenECraft project or archive"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
             Purpose::ProjectTemplate => (tr("OpenECraft project template"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
             Purpose::Compare | Purpose::Subproject => (tr("OpenECraft project"), &[PROJECT_EXT, INDEX_EXT, layout::EXT, "json"]),
+            Purpose::Rescue => (tr("OpenECraft project"), &[PROJECT_EXT, INDEX_EXT, layout::EXT, openecraft_core::archive::ARCHIVE_EXT, "json"]),
             Purpose::OutputTarget => (tr("OpenECraft project"), &[PROJECT_EXT, "json"]),
             Purpose::ChangeRequests => (tr("Change requests (CSV, JSON)"), &["csv", "json", "txt"]),
             Purpose::PdfComments => (tr("PDF with comments"), &["pdf"]),
@@ -152,8 +157,9 @@ impl FileKind for Purpose {
             Purpose::Macros => (tr("Macros (JSON, EMA, EDZ)"), &["json", "ema", "ems", "edz"]),
             Purpose::PlcTable => ("PLC assignment list (CSV, SDF)", &["csv", "txt", "sdf"]),
             Purpose::Symbols => (tr("Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ, DXF, DWG)"), &["json", "ema", "ems", "edz", "kicad_sym", "esl", "epj", "dxf", "dwg"]),
-            Purpose::Forms => (tr("Title blocks and report schemes (JSON, DXF, DWG)"), &["json", "dxf", "dwg"]),
+            Purpose::Forms => (tr("Title blocks and report schemes (JSON, DXF, DWG, SVG)"), &["json", "dxf", "dwg", "svg"]),
             Purpose::StructureTemplate => (tr("OpenECraft structure template (JSON)"), &["json"]),
+            Purpose::CncMachine => (tr("CNC machine (JSON)"), &["json"]),
             Purpose::PageTemplates => (tr("OpenECraft page templates (JSON)"), &["json"]),
             Purpose::RuleSets => (tr("OpenECraft rule sets (JSON)"), &["json"]),
             Purpose::PropertyLibrary => (tr("OpenECraft property library (JSON)"), &["json"]),
@@ -186,7 +192,7 @@ impl Purpose {
     pub fn default_folder(self) -> Option<&'static str> {
         use openecraft_core::settings::{LIBRARIES_FOLDER, PROJECTS_FOLDER, TEMPLATES_FOLDER};
         match self {
-            Purpose::Project | Purpose::ProjectInWindow | Purpose::Compare | Purpose::Subproject | Purpose::OutputTarget => Some(PROJECTS_FOLDER),
+            Purpose::Project | Purpose::ProjectInWindow | Purpose::Rescue | Purpose::Compare | Purpose::Subproject | Purpose::OutputTarget => Some(PROJECTS_FOLDER),
             Purpose::ProjectTemplate | Purpose::StructureTemplate | Purpose::PageTemplates | Purpose::Forms => Some(TEMPLATES_FOLDER),
             Purpose::Parts | Purpose::Macros | Purpose::Symbols | Purpose::RuleSets | Purpose::PropertyLibrary => Some(LIBRARIES_FOLDER),
             _ => None,
@@ -543,6 +549,12 @@ pub struct Saved {
 /// over gives its library revisions to `writer` (`store::history`), as a `save`. A project file another program changed
 /// since `seen` is written over only with `overwrite` ([`openecraft_core::seen_file::write`]).
 pub fn write_project(path: &str, prj: &Project, tracked: &mut Option<Tracked>, seen: &mut Option<SeenFile>, overwrite: bool, writer: Option<&mut Writer>) -> Result<Saved, String> {
+    write_project_at(path, prj, tracked, seen, overwrite, writer, None)
+}
+
+/// [`write_project`]; `replaces`: another project is there, which is written over once this last look allows it
+/// ([`ProjectFolderStore::replace_at`]; a file is looked at before its new content is written beside it).
+pub fn write_project_at(path: &str, prj: &Project, tracked: &mut Option<Tracked>, seen: &mut Option<SeenFile>, overwrite: bool, writer: Option<&mut Writer>, replaces: Option<layout::LastLook>) -> Result<Saved, String> {
     if layout::is_manifest(Path::new(path)) {
         let file = Path::new(path);
         let mut writer = writer;
@@ -553,10 +565,13 @@ pub fn write_project(path: &str, prj: &Project, tracked: &mut Option<Tracked>, s
             w.command = "save".into();
         }
         // A manifest that is not there yet makes a project folder.
-        let saved = ProjectFolderStore::save_to(file, prj, writer)?;
+        let saved = match replaces {
+            Some(look) => ProjectFolderStore::replace_at(file, prj, writer, look)?,
+            None => ProjectFolderStore::save_to(file, prj, writer)?,
+        };
         Ok(Saved { foreign: saved.foreign, note: None })
     } else {
-        write_file(path, prj, tracked, seen, overwrite, || Ok(()))
+        write_file(path, prj, tracked, seen, overwrite, || replaces.map_or(Ok(()), |look| look()))
     }
 }
 

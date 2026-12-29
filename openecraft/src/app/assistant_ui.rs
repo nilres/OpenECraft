@@ -309,6 +309,7 @@ impl App {
             self.save(ctx, false);
             // The agent may read the files next.
             self.finish_saves(ctx);
+            self.session.wait_for_host(std::time::Duration::from_secs(5));
         }
     }
 

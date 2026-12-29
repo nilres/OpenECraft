@@ -1,0 +1,1 @@
+- **Parts from ZIP downloads:** a ZIP archive with EDZ files, EPLAN parts XML, BMEcat, CSV or JSON files is imported as parts by what it holds, all parts of it at once; before, every ZIP archive was taken for the package of an enclosure configurator and refused. An archive with only EPLAN macros or without parts data says what it holds and what to import instead (#2379).

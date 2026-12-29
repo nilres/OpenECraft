@@ -38,7 +38,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("name", Kind::Str, tr_const!("Name of the view (list_views)")),
             optional("save_as", Kind::Str, tr_const!("Name the filtered view gets (snake_case); required for a built-in view, default: the view itself")),
             optional("title", Kind::Str, tr_const!("Title of the filtered view")),
-            optional("criteria", Kind::List, tr_const!("The lines: objects with property (e.g. device.location), operator (contains, is with * and ? and alternatives separated by semicolons, less, greater or empty), value and not")),
+            optional("criteria", Kind::List, tr_const!("The lines: objects with property (e.g. device.location), operator (contains, is with * and ? and alternatives separated by semicolons, less, greater or empty), value, not and off (kept without effect); an object with criteria (further lines), any and off is a bracket")),
             optional("any", Kind::Bool, tr_const!("One line is enough (default: all of them have to hold)")),
             optional("filter", Kind::Str, tr_const!("The filter as an expression of the format language instead of criteria; empty: everything is listed")),
         ],
@@ -70,7 +70,7 @@ fn set_view_filter(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         (Some(f), None) => f.trim().to_string(),
         (None, Some(lines)) => {
             let lines = serde_json::from_value(lines.clone()).map_err(|e| tr_fmt!("Invalid criteria: {}", e))?;
-            Criteria { lines, any: a.flag("any") }.expression()
+            Criteria { lines, any: a.flag("any"), off: false }.expression()
         }
         (None, None) => return Err(tr_fmt!("Missing parameter: {}", "criteria")),
     };

@@ -69,10 +69,44 @@ then took 36 s at 2,000 pages and 289 s at 5,000.
 Over their limit at 5,000 pages: the page drawn (limit 100 ms) and switched (250 ms) and the full checks (120 s).
 Both still grow faster than the project, for one cause of the benchmark projects: an interruption point names every
 point of its name, and the copies keep the names, so each one's cross reference has an entry for every copy
-(`interruption_xref`); the readability check draws every page with them (31 s of the checks at 2,000 pages). The
+(`interruption_xref`); the readability check draws every page with them (31 s of the checks at 2,000 pages). Since
+these times the references of a point look up the frame of the pages and the names once for all of them, and the
+places of their links are measured in one pass over the text instead of from its start for each (`Draw::measure_to`):
+on 2026-12-28 (release, no other build running) the page of the 2,000-page project took 14.9 to 16.4 ms to draw after
+an edit, 53.9 to 55.1 ms without the parts of #2342; 5,000 pages were not timed again. The
 terminal diagram and terminal strip overview reports and the inspection reports grow about with the square of the
 pages too (12 s, 9 s and 4 s at 2,000 pages). The nightly run skips no case: by these times both sizes should fit
 a runner of CI (4 cores, 16 GB), which no run has confirmed yet.
+
+The goal of phase 2, the page and four open reports (device list, bill of materials, terminal diagram, connection
+list) up to date after an edit, was measured on 2026-12-28 (Windows, release, nothing else running; `-- goal`). This is
+another state of the program than that of the times above, so compare only the two columns with each other. "After" has
+all changes of issue #2342 together: the terminal diagram, the strips and the feeds read the project once, both netlists
+are shared instead of copied, and the cross references of interruption points are cheaper to draw. It was joined with
+other pull requests that waited for their merge. The steps are timed one after the other on one thread, so they do not
+add up to the first two rows.
+
+| 2026-12-28 | 500 pages, before | after | 2,000 pages, before | after |
+| --- | --- | --- | --- | --- |
+| Symbol moved: page and reports up to date | 581 ms | 169 ms | 9,360 ms | 1,262 ms |
+| Device retagged: page and reports up to date | 610 ms | 202 ms | 9,572 ms | 1,474 ms |
+| Steps of the move: analysis | 29 ms | 26 ms | 206 ms | 154 ms |
+| Device list | 36 ms | 36 ms | 494 ms | 512 ms |
+| Bill of materials | 36 ms | 36 ms | 270 ms | 213 ms |
+| Terminal diagram | 361 ms | 20 ms | 8,488 ms | 126 ms |
+| Connection list | 9 ms | 9 ms | 48 ms | 49 ms |
+| Page drawn | 5.2 ms | 2.6 ms | 54 ms | 16 ms |
+
+The target of 100 ms is still missed at both sizes. The device list is now the largest step at 2,000 pages; it takes 14
+times as long for 4 times the pages. It looked for every device without data on the pages up to its first symbol, for
+property columns the project did not have, and sorted the tags four times. Since these times it does neither, and the
+natural order of texts (`natural_cmp`), by which the bill of materials sorts too, copies nothing; not timed again yet.
+
+A move is mostly not shown by these four reports: they name the page, the column and the row of a symbol. They declare the
+areas `PagesRead` and `IndexRead` instead of `Pages` and `Index` (`report_queries.rs`). A symbol moved with its wires, or one
+without wires, leaves these areas as they are while it stays at its page reference, in the same boxes and regions, and
+everything on the page touches what it touched before. Then none of the four is made again. A property of devices with a
+format counts every move, as a format can read more. The symbol moved in the table above had no wires. Not timed yet.
 
 How the canvas meets them, as in a CAD program:
 

@@ -5,6 +5,7 @@
 2D front view: {} elements	Vedere frontală 2D: {} elemente
 3D model: {} triangles, {} × {} × {} mm	Model 3D: {} triunghiuri, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Un identificator de catalog nu poate fi gol sau conține spații
+A confirmed save is not in the files yet, the server keeps trying: {}	O salvare confirmată nu este încă în fișiere, serverul încearcă în continuare: {}
 A directory id must not be empty or contain blanks or ':'	Id-ul unui serviciu de director nu poate fi gol și nu poate conține spații sau ':'
 A grant needs a user or a group	O atribuire are nevoie de un utilizator sau de o grupă
 A group name must not be empty or contain ':'	Numele unei grupe nu poate fi gol și nu poate conține ':'
@@ -13,6 +14,7 @@ A part number must not be empty or start or end with blanks	Numărul de articol 
 A project names who changed it last.	Un proiect indică cine l-a modificat ultima dată.
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Un rol este un set de drepturi. Atribuirile dau unui utilizator sau unui grup un rol pentru proiecte (* și ? ca metacaractere, * pentru toți); o atribuire de refuz retrage drepturile rolului, indiferent ce dau alte atribuiri.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Un rol este un set de drepturi. Atribuirile dau unui utilizator sau unui grup un rol pentru articolele unui producător (* și ? ca metacaractere, * pentru toți); o atribuire de refuz retrage drepturile rolului, indiferent ce dau alte atribuiri.
+A save failed, the stored project is unchanged: {}	O salvare a eșuat, proiectul salvat este neschimbat: {}
 A user name must not be empty or contain blanks	Un nume de utilizator nu poate fi gol sau conține spații
 A workspace named {} exists already	Există deja un spațiu de lucru numit {}
 A workspace needs a name	Un spațiu de lucru are nevoie de un nume
@@ -193,6 +195,8 @@ Feed-through terminal	Bornă de trecere
 Female insert	Inserție mamă
 Field distribution device	Distribuitor de câmp
 Files and history ({} files)	Fișiere și istoric ({} fișiere)
+Files another program changed and a save changed too are to be replaced by the project of the server: {}	Fișierele modificate de alt program și de o salvare vor fi înlocuite cu proiectul serverului: {}
+Files another program changed and a save changed too were replaced by the project of the server, also where a note before this one says that its version is kept: {}	Fișierele modificate de alt program și de o salvare au fost înlocuite cu proiectul serverului, chiar dacă o notă anterioară spune că versiunea lui este păstrată: {}
 Files larger than {} MB are not stored: {}	Fișierele mai mari de {} MB nu sunt stocate: {}
 Filter fan	Ventilator cu filtru
 Filter sessions…	Filtrare sesiuni…

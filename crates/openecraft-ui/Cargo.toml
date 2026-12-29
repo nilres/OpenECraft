@@ -14,6 +14,9 @@ serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 openecraft-base = { path = "../openecraft-base" }
 openecraft-client = { path = "../openecraft-client" }
+# DXF front views and product pictures of parts; the applications with this crate read EDZ files already.
+openecraft-dxf = { path = "../openecraft-dxf" }
+openecraft-edz = { path = "../openecraft-edz" }
 openecraft-parts = { path = "../openecraft-parts" }
 openecraft-step = { path = "../openecraft-step" }
 openecraft-jt = { path = "../openecraft-jt" }

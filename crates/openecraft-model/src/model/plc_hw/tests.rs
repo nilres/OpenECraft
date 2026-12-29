@@ -86,3 +86,13 @@ fn a_signal_type_names_one_or_two_functions() {
     assert_eq!(signal_functions("AI / AO"), [(true, true), (false, true)]);
     assert!(signal_functions("24 V DC").is_empty() && signal_functions("").is_empty());
 }
+
+#[test]
+fn a_subnet_mask_is_ones_followed_by_zeros() {
+    for mask in ["255.255.255.0", "255.255.0.0", "255.255.255.252", " 255.0.0.0 ", "255.255.255.255"] {
+        assert!(PortNet::is_mask(mask), "{mask}");
+    }
+    for text in ["255.0.255.0", "0.0.0.0", "255.255.255", "255.255.255.0.0", "255.255.256.0", "24", ""] {
+        assert!(!PortNet::is_mask(text), "{text}");
+    }
+}

@@ -69,6 +69,7 @@
 1 page copied to {}	1 sivu kopioitu kohteeseen {}
 1 page copied to {}, with 1 definition it lacked	1 sivu kopioitu kohteeseen {} sekä 1 puuttunut määritys
 1 page copied to {}, with {} definitions it lacked	1 sivu kopioitu kohteeseen {} sekä {} puuttunutta määritystä
+1 page created	1 sivu luotu
 1 page duplicated	1 sivu monistettu
 1 page gets a new name	1 sivu saa uuden nimen
 1 page pasted	1 sivu liitetty
@@ -136,7 +137,6 @@ A format that gives true for the objects listed; empty: all of them	Muoto, joka 
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Oven takana oleva kehys, joka kääntyy ulos saranoillaan: napsauta kaappia 3D-näkymässä (tai näytettyä pintaa), niin kehys lisätään; siirrä sitä sitten vetämällä kahvoista
 A further view of the model beside the others, at the same scale	Mallin uusi näkymä muiden viereen, samassa mittakaavassa
 A grid size the page keeps as its own; (your grid size): the page uses yours	Ruudukon koko, jonka sivu säilyttää omanaan; (oma ruudukon kokosi): sivu käyttää sinun kokoasi
-A heading cannot contain {}: {}	Otsikossa ei saa olla merkkiä {}: {}
 A hidden or locked layer cannot take new items	Piilotetulle tai lukitulle tasolle ei voi lisätä uusia kohteita
 A ladder diagram after NFPA 79: one ladder per column, its rows numbered down the first column, then down the next; cross references and device numbers name the rung	NFPA 79:n mukainen tikapuukaavio: yksi tikapuukaavio saraketta kohden, sen rivit numeroidaan ensin ensimmäisessä sarakkeessa alaspäin ja sitten seuraavassa; ristiviittaukset ja laitenumerot nimeävät askelman
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Suuri teksti jokaisen sivun poikki, esim. LUONNOS, kun revisiota valmistellaan; teksteissä voi olla paikkamerkkejä, tyhjä: ei leimaa.
@@ -528,7 +528,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Korvaa symbolit kerralla
 Bundle Ø	Nipun Ø
 Bus	Väylä
-Bus system	Väyläjärjestelmä
 Bus systems	Väyläjärjestelmät
 Bus topology	Väylätopologia
 Busbar systems in the duct and rail totals	Kokoojakiskojärjestelmät kourujen ja kiskojen summiin
@@ -687,6 +686,7 @@ Classification	Luokitus
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor ja muut agentit voivat käyttää editorissa avointa projektia Model Context Protocolin kautta. Siihen pääsevät vain tämän tietokoneen ohjelmat, joilla on tokeni.
 Claude subscription (Claude Code)	Claude-tilaus (Claude Code)
 Clear	Tyhjennä
+Clear fields	Tyhjennä kentät
 Clear the search	Tyhjennä haku
 Clear the value for the project	Poista projektin arvo
 Clearance	Vapaa etäisyys
@@ -851,6 +851,7 @@ Comparison scheme {}	Vertailukaavio {}
 Compartments: {}	Osastot: {}
 Complete harness data for machines and tools	Täydelliset johtosarjatiedot koneille ja työkaluille
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Täydellinen tunnus: {}\nTästä puuttuvat aspektit otetaan sivulta (=toiminto +sijainti) tai rakennelaatikosta, jossa symboli on.
+Completed planning data ({})	Valmiit suunnittelutiedot ({})
 Compress project	Pakkaa projekti
 Concrete base	Betonijalka
 Condition (OPTION=value & …)	Ehto (OPTION=arvo & …)
@@ -920,7 +921,6 @@ Copies the symbols of the plugins into the project library, where the Insert cen
 Copies to {}	Kopioi kohteeseen {}
 Copper busbar system: click start and end point	Kuparinen kokoojakiskojärjestelmä: napsauta alku- ja loppupistettä
 Copy	Kopioi
-Copy / cut / paste (devices get new tags)	Kopioi / leikkaa / liitä (laitteet saavat uudet tunnukset)
 Copy as new	Kopioi uutena
 Copy built-in…	Kopioi sisäinen…
 Copy into project and edit all {} placements	Kopioi projektiin ja muokkaa kaikkia {} sijoitusta
@@ -957,10 +957,12 @@ Create	Luo
 Create a building with rooms in the layout first.	Luo ensin asennustilaan rakennus, jossa on tiloja.
 Create an enclosure in the panel layout first.	Luo ensin kotelo kaappiasennuksessa.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Aloita asennuskuva luomalla kotelo tai tila (Asennustila › Uusi kotelo, Uusi tila).
+Create and continue	Luo ja jatka
 Create and open	Luo ja avaa
 Create bus cables	Luo väyläkaapelit
 Create checkpoint	Luo tarkistuspiste
 Create draft	Luo luonnos
+Create page	Luo sivu
 Create project	Luo projekti
 Create revision	Luo revisio
 Created	Luotu
@@ -1161,7 +1163,6 @@ Digits	Numeroita
 Dimension	Mitoitus
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Suunnattu T-haara: kohdassa, jossa kolme johdinta kohtaa, se määrää laitteen, josta liitoksen kaksi johdinta lähtevät, ja kohteiden järjestyksen
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Suunnattu risteys: yhdistää siinä risteävät kaksi johdinta; linjan kumpikin pää johdotetaan ensin suoraan ja sitten poikittain
-Direction in a chain	Suunta ketjussa
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Karttapohjoisen suunta vastapäivään ylhäältä katsottuna laitoksen takaosasta (-z)
 Direction of view	Katselusuunta
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Suunta, johon moduulit osoittavat, vastapäivään ylhäältä katsottuna (0: eteenpäin)
@@ -1273,6 +1274,7 @@ Draw with the graphics card	Piirrä näytönohjaimella
 Drawing (DXF, DWG)	Piirustus (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Piirustusalue {} x {} mm, sarakkeen leveys {} mm
 Drawing as new page	Piirustus uutena sivuna
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Piirustus tai kuva (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Piirustukset ja kuvat (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Piirretään liitospisteenä; reititys säilyy
 Drawn form	Piirretty lomake
@@ -1339,7 +1341,6 @@ Edit in table	Muokkaa taulukossa
 Edit in table…	Muokkaa taulukossa…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Muokkaustila: vedä rakennukset paikoilleen asemapiirroksessa ja käännä niitä; huoneen napsautus ei enää avaa sitä
 Edit scheme…	Muokkaa mallia…
-Edit symbol	Muokkaa symbolia
 Edit template	Muokkaa mallia
 Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties.	Muokkaa kaapelin johdinluetteloa tai valitse toinen kaapeli ja kohdista sitten ylitetyt johtimet. Aiemmat kohdistukset on muutettava erikseen johtimen ominaisuuksissa.
 Editable copy of this plot frame	Tämän piirustuskehyksen muokattava kopio
@@ -1366,7 +1367,6 @@ Enabled	Käytössä
 Enclosure system	Kotelojärjestelmä
 Enclosure {} added	Kotelo {} lisätty
 Enclosure {} added in room {}	Kotelo {} lisätty tilaan {}
-Enclosure {} kg, mounted parts {} kg	Kotelo {} kg, asennetut osat {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kotelot (+CAB1), laitteet (-M1) ja koneiden sijainnit (+M1) solmuissa
 Enclosures and rooms	Kotelot ja tilat
 Enclosures, devices to place and placed devices	Kaapit, sijoitettavat ja sijoitetut laitteet
@@ -1441,6 +1441,10 @@ Export library…	Vie kirjasto…
 Export macros (JSON)…	Vie makrot (JSON)…
 Export marking (CSV)…	Vie merkinnät (CSV)…
 Export marking (Excel)…	Vie merkinnät (Excel)…
+Export profile	Vientiprofiili
+Export profile {} deleted	Vientiprofiili {} poistettu
+Export profile {} saved	Vientiprofiili {} tallennettu
+Export profile {} saved, without the password	Vientiprofiili {} tallennettu ilman salasanaa
 Export profiles of the project	Projektin vientiprofiilit
 Export settings…	Vie asetukset…
 Export symbol table (CSV)…	Vie symbolitaulukko (CSV)…
@@ -1482,6 +1486,7 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Muiden järjestelmien tiedost
 File…	Tiedosto…
 Fill	Täytä
 Fill and stroke	Täyttö ja viiva
+Fill in the page names	Täytä sivujen nimet
 Fill the gaps of deleted devices	Täytä poistettujen laitteiden aukot
 Fill:	Täyttö:
 Filled	Täytetty
@@ -1588,7 +1593,6 @@ Freeze the value of the format as a value of its own	Kiinnitä muodon arvo omaks
 From / to	Mistä / mihin
 From a region that contains it	Sen sisältävältä alueelta
 From a template file…	Mallitiedostosta…
-From drawing or image…	Piirustuksesta tai kuvasta…
 From page	Sivulta
 From row to row; 0: free of shade in winter	Rivistä riviin; 0: varjoton talvella
 From the 3D routing	3D-reitityksestä
@@ -1791,7 +1795,6 @@ Identifying letter: {}	Tunnuskirjain: {}
 Identifying letters	Tunnuskirjaimet
 Illuminance outside	Ulkoinen valaistusvoimakkuus
 Image drawn when the part has no picture	Kuva, joka piirretään, kun osalla ei ole kuvaa
-Images (PNG, JPEG)	Kuvat (PNG, JPEG)
 Image…	Kuva…
 Implicit junctions	Implisiittiset haaroitukset
 Import AutomationML…	Tuo AutomationML…
@@ -1859,6 +1862,7 @@ In the middle of the first wire	Ensimmäisen johdon keskelle
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Etu- tai oikean lappeen keskelle, tasakatolla eteenpäin kallistettuna; siirrä se paikalleen
 In the project	Projektissa
 In the structure of the current page	Nykyisen sivun rakenteessa
+Include manually set numbers	Sisällytä manuaalisesti asetetut numerot
 Incoming point	Tuleva piste
 Increment	Askel
 Index	Indeksi
@@ -1910,6 +1914,7 @@ Isolines	Isoviivat
 It runs with your rights and may reach machines on the network. Start it only if you trust its plugin.	Se toimii sinun oikeuksillasi ja voi tavoittaa verkon koneita. Käynnistä se vain, jos luotat sen laajennukseen.
 It stands through the working plane: the points in it are no part of the plane	Se seisoo työtason läpi: sen pisteet eivät kuulu tasoon
 It takes the place of the bundled template of this name.	Se korvaa tämännimisen mukana tulevan mallin.
+Item number	Nimikenumero
 Items changed on both sides without a history are dated by their files: check the proposal.	Molemmin puolin ilman historiaa muutetut kohteet on päivätty tiedostojensa mukaan: tarkista ehdotus.
 Items copied: {}	Kopioidut kohteet: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Kopioidut kohteet: {} (pois jätetyt laitteet: {}, laite sijoitetaan vain kerran)
@@ -1949,6 +1954,7 @@ Keep the values	Säilytä arvot
 Keep this route when recalculating, as long as it is still possible	Säilytä tämä reitti uudelleenlaskennassa niin kauan kuin se on mahdollista
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Tallentaa asetukset tällä nimellä samannimisen profiilin asetusten tilalle; salasanaa ei koskaan tallenneta
 Kept as	Säilytetty muodossa
 Kept changes	Säilytetyt muutokset
 Kept in the file and written back, but this version cannot show them	Säilytetään tiedostossa ja kirjoitetaan takaisin, mutta tämä versio ei voi näyttää niitä
@@ -2126,6 +2132,7 @@ Machining	Koneistus
 Macro box	Makrolaatikko
 Macro boxes	Makrolaatikot
 Macro boxes ({})	Makrolaatikot ({})
+Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro tallennettiin vain projektiin: se on kiinnitetty kohteeseen General, ja makrokirjastossa on toinen samanniminen
 Macro saved to the library	Makro tallennettiin kirjastoon
 Macro {} inserted as page {}	Makro {} lisätty sivuksi {}
 Macro {} saved	Makro {} tallennettu
@@ -2346,6 +2353,8 @@ New page	Uusi sivu
 New page after the current one	Uusi sivu nykyisen jälkeen
 New page from template	Uusi sivu mallista
 New page in this section	Uusi sivu tähän osioon
+New page with properties	Uusi sivu ominaisuuksineen
+New page with properties…	Uusi sivu ominaisuuksineen…
 New pages for every group (strip, plug, cable, device …)	Uudet sivut jokaiselle ryhmälle (rima, pistoliitin, kaapeli, laite …)
 New partition	Uusi väliseinä
 New plate on stand-offs	Uusi levy välitapeilla
@@ -2391,6 +2400,7 @@ Newer in the source	Uudempi lähteessä
 Newer in the target	Uudempi kohdekansiossa
 Newer version: {}	Uudempi versio: {}
 Next free contact numbers on this device	Laitteen seuraavat vapaat kosketinnumerot
+Next free name	Seuraava vapaa nimi
 Next handle of the layout item being moved or placed	Siirrettävän tai sijoitettavan asennusosan seuraava tartuntapiste
 Next item	Seuraava kohde
 Next multiple of	Seuraava monikerta luvulle
@@ -2561,6 +2571,7 @@ Number cores	Numeroi johtimet
 Number devices	Numeroi laitteet
 Number of points	Pisteiden määrä
 Number prefix	Numeron etuliite
+Number the copies…	Numeroi kopiot…
 Number the legend	Numeroi selite
 Number the pages with every generation	Numeroi sivut jokaisella luontikerralla
 Number the rows as rungs	Numeroi rivit askelmina
@@ -2621,6 +2632,7 @@ Only the largest body	Vain suurin kappale
 Only when filled	Vain kun täytetty
 Only while the messages are of an earlier state and the project as it is now is analysed	Vain kun ilmoitukset ovat aiemmasta tilasta ja projekti nykyisessä muodossaan on analysoitu
 Only with {} connection points	Vain {} liitäntäpisteellä
+Only within the structure	Vain rakenteen sisällä
 Open a model view page first	Avaa ensin mallinäkymäsivu
 Open a specific project	Avaa tietty projekti
 Open and save shared projects, lock pages	Avaa ja tallenna jaettuja projekteja, lukitse sivuja
@@ -2719,7 +2731,6 @@ Otherwise from the plant layout, or next to the other line-ups	Muuten laitoksen 
 Out since {} (pages locked)	Irrotettu {} alkaen (sivut lukittu)
 Outer diameter (e.g. 8 mm) or DN	Ulkohalkaisija (esim. 8 mm) tai DN
 Outer walls	Ulkoseinät
-Outgoing point	Lähtevä piste
 Outlets	Pistorasiat
 Outlets, switches, heating	Rasiat, kytkimet, lämmitys
 Outlines	Ääriviivat
@@ -2919,6 +2930,7 @@ Placing symbols	Symbolien sijoittaminen
 Placing {}	Sijoitetaan {}
 Placing {} devices in a row	Sijoitetaan {} laitetta riviin
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Suunnittele laitteet yksinapaisessa kaaviossa, luo piirikaavio ja pidä molemmat synkronoituina
+Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Suunnitellut laitteet, jotka on tarkennettu niiden arvot sisältäväksi laitteeksi, sekä säiliöt ja segmentit, joissa ei ole muuta. Laitteet säilyvät; myös suunniteltu teho ja jännite poistuvat.
 Planning object	Suunnitteluobjekti
 Plant layout	Laitoksen sijoituskuva
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	Laitoksen sijoituskuva, reittiverkko, kenttäkaapelisuunnittelu, potentiaalintasaus ja kaapelitarvikkeet
@@ -3858,6 +3870,7 @@ Subproject {} inserted: {} pages replaced by {}	Aliprojekti {} liitettiin: {} si
 Subprojects	Aliprojektit
 Subsystem {}	Osajärjestelmä {}
 Subtotals	Välisummat
+Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Esimerkiksi =A1+CAB1 tai =A*, alemmat tasot mukaan lukien. Osilla, käännöksillä, ominaisuusasetteluilla ja sivukoodeilla ei ole paikkaa rakenteessa, joten ne säilyvät.
 Suggested texts	Ehdotetut tekstit
 Sum of the prices	Hintojen summa
 Sums the column in a row below the last row of the report	Laskee sarakkeen summan raportin viimeisen rivin alle
@@ -4067,6 +4080,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kotelon vasen puoli on valitun kotelon oikeaa puolta vasten; johdot kulkevat niiden välillä kaapelin läpivientiaukkojen kautta
 The enclosures bayed with this one beside it, as they stand in the line-up	Tähän koteloon liitetyt kotelot sen vieressä, kuten ne seisovat rivissä
 The endpoint cannot start: {}	Päätepiste ei voi käynnistyä: {}
+The export profile {} belongs to another export: choose another name	Vientiprofiili {} kuuluu toiseen vientiin: valitse toinen nimi
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Kaapin pinta, jonka kanssa levy on yhdensuuntainen: sen paikka ja etäisyys mitataan sillä pinnalla ja siitä
 The file changes nothing	Tiedosto ei muuta mitään
 The file could not be imported as parts.	Tiedostoa ei voitu tuoda osina.
@@ -4136,6 +4150,7 @@ The macro {} uses {} property definitions the project does not have:	Makro {} k�
 The main project is closed: nothing can be copied into it.	Pääprojekti on suljettu: siihen ei voi kopioida mitään.
 The master library could not be read: {}	Pääkirjastoa ei voitu lukea: {}
 The master library has newer library items: check them before you synchronize	Pääkirjastossa on uudempia kirjastokohteita: tarkista ne ennen synkronointia
+The merge or update of a branch of {} needs your answer in the Project branches pane	Projektin {} haaran yhdistäminen tai päivitys odottaa vastaustasi paneelissa Project branches
 The messages are those of an earlier state: check the project again before exporting them	Viestit ovat aiemmasta tilasta: tarkista projekti uudelleen ennen niiden vientiä
 The messages of the project check go along with the request	Projektin tarkistuksen viestit lähetetään pyynnön mukana
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Näkymän keskikohta sivulla millimetreinä piirustusalueen vasemmasta yläkulmasta; muuten muiden näkymien vieressä
@@ -4283,7 +4298,6 @@ The saved sign-in belongs to a different account. Sign in again.	Tallennettu kir
 The saved sign-in could not be checked. Check the connection or sign in with your password.	Tallennettua kirjautumista ei voitu tarkistaa. Tarkista yhteys tai kirjaudu salasanalla.
 The saved sign-in has expired or was revoked. Sign in again.	Tallennettu kirjautuminen on vanhentunut tai peruttu. Kirjaudu uudelleen.
 The saved sign-in was removed from this device.	Tallennettu kirjautuminen poistettiin tältä laitteelta.
-The scheme needs a column	Kaavio tarvitsee sarakkeen
 The second fault is checked at the line-to-earth voltage	Toinen vika tarkistetaan vaihe–maa-jännitteellä
 The selected device in the 3D view of its cabinet or room, seen from close by	Valittu laite keskuskaappinsa tai tilansa 3D-näkymässä lähietäisyydeltä
 The selected device in the layout of its cabinet or room	Valittu laite keskuskaappinsa tai tilansa asettelussa
@@ -4301,6 +4315,7 @@ The service answered with an error: {}	Palvelu vastasi virheellä: {}
 The service cannot be reached: {}	Palveluun ei saada yhteyttä: {}
 The service is busy or the limit of the account is reached ({}): {}	Palvelu on varattu tai tilin raja on saavutettu ({}): {}
 The service refused the key ({}): {}	Palvelu hylkäsi avaimen ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Tämän ikkunan asetukset tallennettuina projektiin nimellä; Tiedosto › Vienti ja komentorivi tekevät viennin niillä
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Osuus päivänvalosta, jonka lika jättää ikkunoiden lasille: 0,9 puhdistetuille ikkunoille, 1 puhtaalle lasille
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Kankaan aukkojen osuus: siellä valo menee suoraan läpi, ja aurinko sen mukana
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Käyttötuntien osuus, jolloin pelkkä päivänvalo saavuttaa vaaditun valaistusvoimakkuuden, keskimäärin työtasolla
@@ -4316,6 +4331,7 @@ The share of the working plane where the daylight alone is enough in at least ha
 The side of {} is open	Kohteen {} puoli on avoin
 The simulation is to start this program to reach a PLC outside it:	Simulaation tulee käynnistää tämä ohjelma tavoittaakseen ulkopuolisen PLC:n:
 The simulation is {} ms behind the clock	Simulaatio on {} ms jäljessä kelloa
+The standard {} has a macro of this name: that one is inserted.	Standardissa {} on tämänniminen makro: se lisätään.
 The standard {} has a template of this name: choose another name	Standardissa {} on tämänniminen malli: valitse toinen nimi
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Tallennuksen tila näkyy tilarivillä ja Projektipalvelin-ruudussa: tallennettu, ei vielä tallennettu, tallennetaan, odotetaan palvelinta, epäonnistui tai tallennettu osittain. Paikallista palautuskopiota pidetään lisäksi; se ei ole tallennus projektipalvelimelle.
 The states of the devices and the values at the probes over the time of the simulation	Laitteiden tilat ja mittauspisteiden arvot simulaation ajan kuluessa
@@ -4403,7 +4419,7 @@ Title bar	Otsikkopalkki
 Title block by page type	Nimiö sivutyypin mukaan
 Title block height (mm)	Nimiön korkeus (mm)
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Tämän kehyksen sivujen nimiö, kun ne eivät valitse omaa, esim. kapeampi A4-pystylle
-Title blocks and report schemes (JSON, DXF, DWG)	Otsikkotaulut ja raporttikaaviot (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Otsikkotaulut ja raporttikaaviot (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Nimiöt, piirustuskehykset ja sivumallit
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Kaikkien projektien jakamat nimiöt, raporttimallit ja piirustuskehykset osapalvelimella (Osat › Osapalvelin)
 Title or standard, e.g. VDE 0100-600	Otsikko tai standardi, esim. VDE 0100-600
@@ -4477,7 +4493,6 @@ Unlock all	Avaa kaikkien lukitus
 Unpin from the top of the list	Irrota luettelon alusta
 Unplaced ({})	Sijoittamattomat ({})
 Unreadable property values	Lukukelvottomat ominaisuusarvot
-Unresolved placements ({})	Selvittämättömät sijoitukset ({})
 Unused schemes: {}	Käyttämättömät mallit: {}
 Up	Ylös
 Update all	Päivitä kaikki
@@ -4515,9 +4530,7 @@ User defined property	Käyttäjän määrittämä ominaisuus
 User names, separated by commas	Käyttäjänimet pilkuin erotettuina
 User setting: the page of the target in projects created with New project	Käyttäjän asetus: kohteen sivu projekteissa, jotka luodaan komennolla Uusi projekti
 Value and unit	Arvo ja yksikkö
-Value set	Arvojoukko
 Value sets	Arvojoukot
-Values	Arvot
 Values (KEY=value; …)	Arvot (KEY=arvo; …)
 Values may be set for	Arvot voidaan asettaa kohteille
 Values separated by commas	Arvot pilkuilla erotettuina
@@ -4592,6 +4605,8 @@ What it may do	Mitä se saa tehdä
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Mihin sen laitteet ovat (IEC 81346-2): antaa niille projektin skeeman kirjaimet ja antaa tarkistuksen verrata niiden tunnuksia
 What should be checked or changed?	Mitä pitäisi tarkistaa tai muuttaa?
 What the copy holds	Mitä kopio sisältää
+What waited for the files of the project was not done: another project or branch is shown there now	Projektin tiedostoja odottanutta toimintoa ei tehty: siinä näytetään nyt toista projektia tai haaraa
+What waited for the files of the project was not done: the window closes	Projektin tiedostoja odottanutta toimintoa ei tehty: ikkuna suljetaan
 What's new in OpenECraft {}	Uutta OpenECraftissa {}
 Wheel and touch	Rulla ja kosketus
 Wheel source	Vierityslähde
@@ -4695,6 +4710,7 @@ Wrap width (mm)	Rivitysleveys (mm)
 Write cable lengths	Kirjoita kaapelipituudet
 Write the file for the other system; later imports detect conflicts against this export	Kirjoita tiedosto toista järjestelmää varten; myöhemmät tuonnit havaitsevat ristiriidat tätä vientiä vasten
 Writes the lengths of the cables of the circuits (of their 3D routes, estimated where not routed yet) into the cable list	Kirjoittaa virtapiirien kaapeleiden pituudet (niiden 3D-reiteistä, arvioituna jos ei vielä reititetty) kaapeliluetteloon
+Writes the names of the numbering into the table, where each can still be changed	Kirjoittaa numeroinnin nimet taulukkoon, jossa jokaista voi vielä muuttaa
 Writes the program into the project; a running simulation starts at rest with it	Kirjoittaa ohjelman projektiin; käynnissä oleva simulaatio alkaa sen kanssa uudelleen lepotilasta
 Writes the saved workspaces to a file for another computer	Kirjoittaa tallennetut työtilat tiedostoon toista tietokonetta varten
 Writing the cache of the project folder	Kirjoitetaan projektikansion välimuistia
@@ -4849,7 +4865,6 @@ the device before it	edellinen laite
 the project data (page list, devices, settings)	projektin tiedot (sivuluettelo, laitteet, asetukset)
 then	niin
 transformer-rated	virtamuuntajamittaus
-unknown	tuntematon
 unsaved	tallentamaton
 used {} times	käytetty {} kertaa
 value set…	arvojoukko…
@@ -5105,6 +5120,7 @@ x {} mm, z {} mm	x {} mm, z {} mm
 {} pages copied to {}	{} sivua kopioitu kohteeseen {}
 {} pages copied to {}, with 1 definition it lacked	{} sivua kopioitu kohteeseen {} sekä 1 puuttunut määritys
 {} pages copied to {}, with {} definitions it lacked	{} sivua kopioitu kohteeseen {} sekä {} puuttunutta määritystä
+{} pages created	{} sivua luotu
 {} pages duplicated	{} sivua monistettu
 {} pages generated	{} sivua luotiin
 {} pages generated; macros not found: {}	{} sivua luotiin; makroja ei löytynyt: {}

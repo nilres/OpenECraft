@@ -27,11 +27,15 @@ fn at_mm(x: f32) -> Value {
 /// strip overview shows it (`listed`).
 pub(super) fn strips(prj: &Project, nl: &Netlist, open: &Netlist) -> DerivedRows {
     let mut rows = Vec::new();
-    for strip in strips::strip_tags(prj) {
-        let terms = strips::terminals(prj, &strip);
-        let layout = strips::strip_layout(prj, &strip);
-        let spares = prj.strips.get(&strip).map_or(0, |d| d.spares as usize) + strips::unplaced_terminals(prj, &strip).len();
-        let connected = strips::rows(prj, &strip, nl, open).iter().filter(|r| r.terminal.is_some() && !(r.external.is_empty() && r.internal.is_empty())).count();
+    let tags = strips::strip_tags(prj);
+    // The pages and the nets are gone through once, not for every strip and terminal.
+    let _kept = strips::keep_strips(prj, &tags.iter().map(String::as_str).collect());
+    let mut targets = strips::NetTargets::new(prj, open);
+    for strip in &tags {
+        let terms = strips::terminals(prj, strip);
+        let layout = strips::strip_layout(prj, strip);
+        let spares = prj.strips.get(strip).map_or(0, |d| d.spares as usize) + strips::unplaced_terminals(prj, strip).len();
+        let connected = strips::rows_of(strip, nl, &mut targets).iter().filter(|r| r.terminal.is_some() && !(r.external.is_empty() && r.internal.is_empty())).count();
         let mut parts: BTreeMap<&str, usize> = BTreeMap::new();
         for e in layout.iter().filter(|e| !e.part.is_empty()) {
             *parts.entry(e.part.as_str()).or_default() += 1;
@@ -39,21 +43,21 @@ pub(super) fn strips(prj: &Project, nl: &Netlist, open: &Netlist) -> DerivedRows
         let parts: Vec<String> = parts.iter().map(|(p, n)| if *n > 1 { format!("{n}× {p}") } else { p.to_string() }).collect();
         let mut pages: Vec<String> = terms.iter().map(|t| prj.printed_page_name(t.page, &prj.pages[t.page].name)).collect();
         pages.dedup();
-        let enclosure = prj.layout.find_device(&strip).map(|(e, _)| prj.layout.enclosures[e].name.clone()).unwrap_or_default();
+        let enclosure = prj.layout.find_device(strip).map(|(e, _)| prj.layout.enclosures[e].name.clone()).unwrap_or_default();
         let length: f32 = layout.iter().map(|e| e.width).sum();
         let values = vec![
-            text_value(&strip),
-            text_value(&prj.devices.get(&strip).map(|d| d.description.clone()).unwrap_or_default()),
+            text_value(strip),
+            text_value(&prj.devices.get(strip).map(|d| d.description.clone()).unwrap_or_default()),
             text_value(&enclosure),
             count(terms.len() as f64),
             count(spares as f64),
             count(connected as f64),
-            count(strips::strip_jumpers(prj, &strip).len() as f64),
+            count(strips::strip_jumpers(prj, strip).len() as f64),
             measured(length, UnitGroup::Length, "mm"),
             text_value(&format!("{length:.1}")),
             text_value(&parts.join(", ")),
             text_value(&pages.join(", ")),
-            Value::Bool(prj.strip_listed(&strip, StripReport::TerminalStripOverview)),
+            Value::Bool(prj.strip_listed(strip, StripReport::TerminalStripOverview)),
         ];
         rows.push((values, terms.first().map(|t| (t.page, t.id))));
     }

@@ -16,10 +16,11 @@ impl App {
         // other than Select keeps its hint before what is under the pointer.
         let hint = if in_layout {
             // The panel layout: what the tool expects, then the position or the last message.
-            let tool = LAYOUT_TOOLS.iter().find(|c| self.cmd_checked(**c) == Some(true)).map(|c| tr(crate::commands::def(*c).tip)).unwrap_or("");
+            let tip = || LAYOUT_TOOLS.iter().find(|c| self.cmd_checked(**c) == Some(true)).map(|c| tr(crate::commands::def(*c).tip).to_string()).unwrap_or_default();
+            let tool = self.panel_ui.routing_step(&self.session.analysis).unwrap_or_else(tip);
             match (tool.is_empty(), self.panel_ui.status.is_empty()) {
                 (true, _) => self.panel_ui.status.clone(),
-                (false, true) => tool.to_string(),
+                (false, true) => tool,
                 (false, false) => format!("{}   |   {}", tool, self.panel_ui.status),
             }
         } else if in_lighting {
@@ -137,6 +138,17 @@ impl App {
                 // a local file, the project server or a local copy of a server project.
                 if !self.closed && self.source_segment(ui) {
                     self.show_pane(Pane::Tool(ToolPane::ProjectServer));
+                }
+                // An action waits for the project folders, perhaps for a share that does not answer: it can be taken back.
+                if self.is_waiting() {
+                    ui.weak(tr("Saving…"));
+                    if ui.small_button(tr("Cancel")).clicked() {
+                        self.take_back();
+                    }
+                } else if let Some(why) = self.session.not_saved().filter(|_| !self.closed) {
+                    // For as long as it lasts: the message of a save that failed goes with the next one.
+                    let color = crate::style::colors(self.dark).error;
+                    ui.label(RichText::new(tr("Changes not saved")).color(color)).on_hover_text(why);
                 }
                 ui.separator();
                 let lang = openecraft_i18n::lang();

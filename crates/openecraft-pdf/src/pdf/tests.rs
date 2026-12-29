@@ -727,7 +727,7 @@ fn mixed() -> Project {
     prj
 }
 
-fn on(paper: Paper, margin: f32) -> Options {
+fn on(paper: Paper, margin: f32) -> Options<'static> {
     Options { paper: Some(OnPaper::new(paper, margin).unwrap()), ..Default::default() }
 }
 
@@ -913,6 +913,26 @@ fn bookmarks_are_grouped_by_page_type() {
 }
 
 #[test]
+fn a_pattern_gives_the_texts_of_the_bookmarks() {
+    let mut prj = demo_project();
+    prj.info.properties.insert("lot".into(), "7".into());
+    for page in &mut prj.pages {
+        page.description.clear();
+    }
+    prj.pages[0].description = "Feed\nand drive".into();
+    let titles = |text| {
+        let pdf = export(&prj, Options { bookmark_text: text, ..Default::default() });
+        [0, 1].map(|i| page_title(&prj, i, text)).map(|t| (pdf.contains(&format!("/Title {}", text_string(&t))), t))
+    };
+    assert_eq!(titles("Lot {prop:lot}: {sheet}"), [(true, "Lot 7: 1".into()), (true, "Lot 7: 2".into())]);
+    // In one line; without a value the page has the bookmark it has without a pattern.
+    assert_eq!(titles("{page.description}"), [(true, "Feed and drive".into()), (true, prj.page_full_name(&prj.pages[1]))]);
+    // The groups by page type keep their names.
+    let pdf = export(&prj, Options { bookmark_text: "{sheet}", bookmarks: Bookmarks::PageType, ..Default::default() });
+    assert!(pdf.contains(&format!("/Title {} /Parent 4 0 R", text_string(&prj.page_type(&prj.pages[0]).title()))));
+}
+
+#[test]
 fn a_front_view_that_repeats_is_drawn_once_and_placed_at_every_device() {
     use openecraft_core::parts::{Model2d, Prim2d};
     let mut prj = demo_project();
@@ -1005,8 +1025,8 @@ fn a_comment_goes_to_the_page_it_was_made_on() {
 fn the_pages_of_the_devices_follow_with_links_both_ways() {
     let prj = demo_project();
     let an = openecraft_analysis::builtin_analysis(&prj);
-    let options = Options { devices: true, ..Default::default() };
-    let devices = device_pages::pages(&prj, &an, &(0..prj.pages.len()).collect::<Vec<_>>());
+    let options = Options { devices: Some(""), ..Default::default() };
+    let devices = device_pages::pages(&prj, &an, &(0..prj.pages.len()).collect::<Vec<_>>(), "");
     let (n, all) = (prj.pages.len(), prj.pages.len() + devices.len());
     let k1 = n + devices.iter().position(|d| d.tag == "-K1").unwrap();
     // The pages the links of page `k` of a PDF lead to.
@@ -1024,6 +1044,10 @@ fn the_pages_of_the_devices_follow_with_links_both_ways() {
     let back = targets(&pdf, k1);
     assert!(back.contains(&home) && e.auxs.iter().all(|l| back.contains(&l.page)), "and to every placement: {back:?}");
     assert!(pdf.contains("/Title (Devices)") && pdf.contains("/Title (-K1)"));
+    // Only the devices that match: the others have neither a page nor a link to one.
+    let chosen = document_pages_with(&prj, &an, &(0..n).collect::<Vec<_>>(), Options { devices: Some("-k1"), ..Default::default() });
+    assert_eq!(chosen.matches("/Type /Page ").count(), n + devices.iter().filter(|d| d.tag == "-K1").count());
+    assert!((0..n).flat_map(|i| targets(&chosen, i)).filter(|t| *t >= n).all(|t| t == n) && targets(&chosen, home).contains(&n));
     // In two languages each part has its own.
     let parts = ["A", "B"].map(|title| part(&prj, &an, &(0..n).collect::<Vec<_>>(), options, title.into())).into();
     let two = document_of_parts(&prj, parts, options);
@@ -1035,4 +1059,28 @@ fn the_pages_of_the_devices_follow_with_links_both_ways() {
     let done = crate::pdf_comments::import(&mut prj.clone(), noted.as_bytes(), "me", &[], "2026-12-28").unwrap();
     assert_eq!((done.comments, done.outside), (0, 1));
     assert!(!document_with(&prj, &an).contains("/Title (Devices)"));
+}
+
+/// The links over the parts of a long cross reference are placed with [`Draw::measure_to`]: the same places as
+/// each beginning measured alone, in Helvetica and in the font of a text Helvetica cannot show.
+#[test]
+fn the_beginnings_of_a_text_measured_at_once_are_as_wide_as_each_alone() {
+    let d = PdfDraw::default();
+    for text in ["/2.1 =A1+CAB1/13.4 /15.4", "Ω1/2.1 Ж/13.4 中/15.4", ""] {
+        let ends: Vec<usize> = text.char_indices().map(|(at, _)| at).chain([text.len()]).collect();
+        let alone: Vec<f32> = ends.iter().map(|&end| d.measure(&text[..end], text, 1.8)).collect();
+        assert_eq!(d.measure_to(text, &ends, 1.8), alone, "{text}");
+    }
+}
+
+#[test]
+fn a_chain_of_links_leads_on_within_a_page_too() {
+    let prj = demo_project();
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let e = &an.index.devices["-K1"];
+    let page = e.mains[0].page;
+    let count = |jump_chain: bool| document_pages_with(&prj, &an, &[page], Options { jump_chain, ..Default::default() }).matches("/Subtype /Link").count();
+    let areas = device_pages::links(&prj, &an, &[page], &[], true);
+    assert!(!areas[&page].is_empty());
+    assert_eq!(count(true) - count(false), areas[&page].len());
 }

@@ -61,7 +61,7 @@ fn feedthrough(prj: &Project, mates: &[(String, String)], pin: PinRef) -> Option
 
 /// The connection points the way goes on at behind `pin` of the function `s`: the pole that passes the potential on,
 /// else the other side of a contact, open or closed (relays, buttons, switches and sensors of two wires).
-fn through(prj: &Project, s: &SymbolInst, pin: usize) -> Vec<usize> {
+pub(crate) fn through(prj: &Project, s: &SymbolInst, pin: usize) -> Vec<usize> {
     if let Some(other) = potential_partner(prj, s, pin) {
         return vec![other];
     }
@@ -74,6 +74,20 @@ fn through(prj: &Project, s: &SymbolInst, pin: usize) -> Vec<usize> {
         3 if changeover => (0..3).filter(|&p| p != pin).collect(),
         _ => Vec::new(),
     }
+}
+
+/// The connection points each terminal and plug pin joins, by every one of them that a connection ends at.
+pub(crate) fn feedthroughs(prj: &Project, nl: &Netlist, connections: &[Connection]) -> HashMap<PinRef, Vec<PinRef>> {
+    let mates = plugs::coupled(prj);
+    let mut same: HashMap<(String, String, Option<usize>), Vec<PinRef>> = HashMap::new();
+    let mut seen = HashSet::new();
+    for pin in connections.iter().flat_map(|c| [c.a, c.b]).filter(|p| seen.insert(*p)) {
+        if let Some((tag, name)) = feedthrough(prj, &mates, pin) {
+            let s = &prj.pages[pin.page].symbols[pin.sym];
+            same.entry((tag, name, nl.pin_net.get(&(s.id, pin.pin)).copied())).or_default().push(pin);
+        }
+    }
+    same.into_values().flat_map(|all| all.iter().map(|p| (*p, all.clone())).collect::<Vec<_>>()).collect()
 }
 
 /// The ways through the project, each from its first connection to the last. Every connection is on one of them,

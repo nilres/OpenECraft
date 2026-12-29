@@ -257,7 +257,7 @@ pub fn units(prj: &Project, nl: &Netlist) -> Units {
         let Some(def) = prj.symbol(&s.sym) else { continue };
         let nets = (0..def.pins.len()).filter_map(|i| nl.pin_net.get(&(s.id, i)).map(|&n| canon(n)));
         if def.func == Func::Terminal {
-            terminals.entry((s.tag.clone(), s.label.clone())).or_default().extend(nets);
+            terminals.entry((s.tag.clone(), prj.function_of(s).label.clone())).or_default().extend(nets);
         } else if crate::functions::kind_of(prj, s).is_some_and(busbars::switches_power) {
             power.entry(s.tag.as_str()).or_default().extend(nets);
         }

@@ -5,6 +5,7 @@
 2D front view: {} elements	2D-frontvisning: {} elementer
 3D model: {} triangles, {} × {} × {} mm	3D-model: {} trekanter, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Et katalog-id må ikke være tomt eller indeholde mellemrum
+A confirmed save is not in the files yet, the server keeps trying: {}	En bekræftet lagring er endnu ikke i filerne, serveren prøver videre: {}
 A directory id must not be empty or contain blanks or ':'	Et katalogtjeneste-id må ikke være tomt eller indeholde mellemrum eller ':'
 A grant needs a user or a group	En tildeling kræver en bruger eller en gruppe
 A group name must not be empty or contain ':'	Et gruppenavn må ikke være tomt eller indeholde ':'
@@ -13,6 +14,7 @@ A part number must not be empty or start or end with blanks	Et artikelnummer må
 A project names who changed it last.	Et projekt angiver, hvem der sidst har ændret det.
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	En rolle er et sæt rettigheder. Tildelinger giver en bruger eller gruppe en rolle for projekter (* og ? som jokertegn, * for alle); en afvisende tildeling fjerner rollens rettigheder, uanset hvad andre tildelinger giver.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	En rolle er et sæt rettigheder. Tildelinger giver en bruger eller gruppe en rolle for en producents artikler (* og ? som jokertegn, * for alle); en afvisende tildeling fjerner rollens rettigheder, uanset hvad andre tildelinger giver.
+A save failed, the stored project is unchanged: {}	En lagring mislykkedes, det gemte projekt er uændret: {}
 A user name must not be empty or contain blanks	Et brugernavn må ikke være tomt eller indeholde mellemrum
 A workspace named {} exists already	Der findes allerede et arbejdsområde med navnet {}
 A workspace needs a name	Et arbejdsområde skal have et navn
@@ -193,6 +195,8 @@ Feed-through terminal	Gennemgangsklemme
 Female insert	Bøsningsindsats
 Field distribution device	Feltfordeler
 Files and history ({} files)	Filer og historik ({} filer)
+Files another program changed and a save changed too are to be replaced by the project of the server: {}	Filer, som både et andet program og en lagring havde ændret, bliver erstattet af serverens projekt: {}
+Files another program changed and a save changed too were replaced by the project of the server, also where a note before this one says that its version is kept: {}	Filer, som både et andet program og en lagring havde ændret, blev erstattet af serverens projekt, også hvor en tidligere note siger, at dets version beholdes: {}
 Files larger than {} MB are not stored: {}	Filer større end {} MB gemmes ikke: {}
 Filter fan	Filterventilator
 Filter sessions…	Filtrer sessioner…

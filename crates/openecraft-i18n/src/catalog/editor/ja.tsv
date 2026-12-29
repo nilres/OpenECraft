@@ -89,7 +89,6 @@ A format that gives true for the objects listed; empty: all of them	一覧に載
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	扉の後ろでヒンジを軸に開くフレーム: 3D ビューでキャビネット（または表示中の面）をクリックして取り付け、グリップをドラッグして移動します
 A further view of the model beside the others, at the same scale	他のビューの横に同じ縮尺でモデルのビューをもう一つ追加
 A grid size the page keeps as its own; (your grid size): the page uses yours	ページが独自に保持するグリッドサイズ。（あなたのグリッドサイズ）：ページはあなたのグリッドサイズを使用します
-A heading cannot contain {}: {}	見出しに {} は使えません: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	各ページに大きく表示する文字（例: リビジョン準備中の「ドラフト」）。プレースホルダーを使えます。空 = なし。
 A level on top of the highest one	最上階の上の階
 A local file opens locally, a server project is opened on the project server again	ローカルファイルはローカルで開き、サーバープロジェクトはプロジェクトサーバーで再度開きます
@@ -384,7 +383,6 @@ Built-in style	組み込みスタイル
 Built-in title blocks are read only – use “Copy as new” to make your own.	組み込みの表題欄は読み取り専用です。独自の表題欄を作成するには「新規としてコピー」を使用してください。
 Bundle Ø	束径
 Bus	バス
-Bus system	バスシステム
 Bus systems	バスシステム
 Bus topology	バストポロジー
 Busbar systems in the duct and rail totals	ダクトとレールの合計にブスバーシステムを含める
@@ -615,6 +613,7 @@ Compare with	比較対象
 Compare with a revision, a checkpoint or another project file and take differences over	リビジョン、チェックポイント、または別のプロジェクトファイルと比較して、相違点を反映します
 Comparison scheme {}	比較スキーム {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	完全なタグ: {}\nここで不足しているアスペクトは、ページ (=機能 +取付場所) またはシンボルがある構造ボックスから取得されます。
+Completed planning data ({})	完了した計画データ ({})
 Concrete base	コンクリート台座
 Condition (OPTION=value & …)	条件 (OPTION=値 & …)
 Conductive frame	導電性フレーム
@@ -664,7 +663,6 @@ Copies the symbols of the plugins into the project library, where the Insert cen
 Copies to {}	{} へコピーします
 Copper busbar system: click start and end point	銅ブスバーシステム: 始点と終点をクリック
 Copy	コピー
-Copy / cut / paste (devices get new tags)	コピー / 切り取り / 貼り付け (デバイスには新しいタグが付きます)
 Copy as new	新規としてコピー
 Copy built-in…	組み込みをコピー…
 Copy of	コピー元
@@ -845,7 +843,6 @@ Digits	桁数
 Dimension	寸法
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	方向付きT分岐：3本の接続線が交わる点で、接続の2本の線がどの機器から出るか、および目標の順序を指定します
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	方向付き交差：そこで交わる2本の接続線を接続します。線の各端はまず直進、次に横方向に配線されます
-Direction in a chain	チェーン内の方向
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	座標北の方向。上から見て設備の後方 (-z) から反時計回り
 Direction of view	視線の向き
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	モジュールが向く方向、上から見て反時計回り（0：前方）
@@ -938,6 +935,7 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	電線�
 Drawing (DXF, DWG)	図面 (DXF、DWG)
 Drawing area {} x {} mm, column width {} mm	描画領域 {} x {} mm、列幅 {} mm
 Drawing as new page	図面を新しいページとして
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	図面または画像 (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	図面と画像（DXF、DWG、SVG、PNG、JPEG）
 Drawn as a connection dot; the routing stays	接続点として描かれます。経路は保たれます
 Drawn form	描画フォーム
@@ -1008,7 +1006,6 @@ Empty: the title of the report	空: レポートのタイトル
 Enclosure system	エンクロージャーシステム
 Enclosure {} added	エンクロージャー {} を追加しました
 Enclosure {} added in room {}	部屋 {1} にエンクロージャー {0} を追加しました
-Enclosure {} kg, mounted parts {} kg	エンクロージャー {} kg、取り付けた部品 {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	ノードのエンクロージャー (+CAB1)、デバイス (-M1)、機械の取付場所 (+M1)
 Enclosures and rooms	筐体と部屋
 Enclosures, devices to place and placed devices	筐体、配置するデバイスと配置済みのデバイス
@@ -1066,6 +1063,10 @@ Export library…	ライブラリのエクスポート…
 Export macros (JSON)…	マクロをエクスポート (JSON)…
 Export marking (CSV)…	マーキングをエクスポート (CSV)…
 Export marking (Excel)…	マーキングのエクスポート (Excel)…
+Export profile	エクスポートプロファイル
+Export profile {} deleted	エクスポートプロファイル {} を削除しました
+Export profile {} saved	エクスポートプロファイル {} を保存しました
+Export profile {} saved, without the password	エクスポートプロファイル {} をパスワードなしで保存しました
 Export settings…	設定のエクスポート…
 Export symbol table (CSV)…	シンボルテーブルをエクスポート (CSV)…
 Export the messages as CSV	メッセージを CSV としてエクスポート
@@ -1173,7 +1174,6 @@ Freeze route	ルートを固定
 From / to	接続元 / 接続先
 From a region that contains it	それを含む領域から
 From a template file…	テンプレートファイルから…
-From drawing or image…	図面または画像から…
 From row to row; 0: free of shade in winter	列から列まで。0：冬に影ができない
 From the arrow	矢印に従う
 From the function definition	機能定義から
@@ -1335,7 +1335,6 @@ Identifiers of the structure management	構造管理の識別子
 Identifying letters	識別文字
 Illuminance outside	屋外照度
 Image drawn when the part has no picture	部品に画像がないときに描く画像
-Images (PNG, JPEG)	画像 (PNG、JPEG)
 Image…	画像…
 Import AutomationML…	AutomationML をインポート…
 Import CSV / Excel…	CSV / Excel のインポート…
@@ -1389,6 +1388,7 @@ In the middle of the first wire	最初の電線の中央
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	前面または右側の屋根面の中央、陸屋根では前方へ傾斜。所定の位置へ移動してください
 In the project	プロジェクト内
 In the structure of the current page	現在のページの構造内
+Include manually set numbers	手動で設定した番号を含める
 Incoming point	入力点
 Increment	増分
 Index	インデックス
@@ -1432,6 +1432,7 @@ Inverter or charge controller (devices with PV input data)	インバーターま
 Isolines	等値線
 It stands through the working plane: the points in it are no part of the plane	作業面を貫いて立っています: その中の点は作業面の一部ではありません
 It takes the place of the bundled template of this name.	この名前の組み込みテンプレートの代わりになります。
+Item number	項目番号
 Items copied: {}	コピーした要素: {}
 Items copied: {} (devices left out: {}, a device is placed once)	コピーした要素: {} (除外したデバイス: {}、デバイスは一度だけ配置されます)
 Items cut: {}	切り取った要素: {}
@@ -1462,6 +1463,7 @@ Keep the luminaires on the ceiling	照明器具を天井に残す
 Keep the values	値を保持
 Keep this route when recalculating, as long as it is still possible	再計算時も、可能な限りこのルートを維持します
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	ページをその場に保ちます：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	この名前で設定を保存し、同じ名前のプロファイルの設定を置き換えます。パスワードは保存されません
 Kept changes	保管された変更
 Kept in the settings file of the user and used by every project.	ユーザーの設定ファイルに保存され、すべてのプロジェクトで使用されます。
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	ユーザーの設定ファイルに保存されます。プロジェクトは独自の元に戻す手順の数を設定できます。名前と最近のプロジェクトはこのコンピューターの設定です。
@@ -1599,6 +1601,7 @@ Luminous flux this luminaire gives in emergency operation with an emergency unit
 Machining	加工
 Macro boxes	マクロボックス
 Macro boxes ({})	マクロボックス ({})
+Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	マクロはプロジェクトにのみ保存されました。General に固定されており、マクロライブラリには同じ名前の別のマクロがあります
 Macro saved to the library	マクロをライブラリに保存しました
 Macro {} inserted as page {}	マクロ {} をページ {} として挿入しました
 Macro {} saved	マクロ {} を保存しました
@@ -1977,6 +1980,7 @@ Only parts whose function template provides the device's main function	機能テ
 Only rows that pass all filters are shown	すべてのフィルターを満たす行のみが表示されます
 Only when filled	入力時のみ
 Only while the messages are of an earlier state and the project as it is now is analysed	メッセージが以前の状態のもので、プロジェクトの現在の状態が分析済みの場合のみ
+Only within the structure	この構造内のみ
 Open a specific project	特定のプロジェクトを開く
 Open and save shared projects, lock pages	共有プロジェクトを開いて保存し、ページをロックします
 Open archive…	アーカイブを開く…
@@ -2061,7 +2065,6 @@ Otherwise from the plant layout, or next to the other line-ups	それ以外の�
 Out since {} (pages locked)	{} から切り出し中 (ページはロック中)
 Outer diameter (e.g. 8 mm) or DN	外径 (例: 8 mm) または DN
 Outer walls	外壁
-Outgoing point	出力点
 Outlets	コンセント
 Outlets, switches, heating	コンセント、スイッチ、暖房
 Outlines	輪郭
@@ -2222,6 +2225,7 @@ Placing symbols	シンボルの配置
 Placing {}	{} を配置中
 Placing {} devices in a row	{} 台の機器を一列に配置中
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	単線結線図でデバイスを計画し、回路図を生成して両方を同期します
+Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	値を引き継いだデバイスに詳細化された計画デバイスと、他に何も含まないコンテナーとセグメント。デバイスは残りますが、計画した電力と電圧も削除されます。
 Plant layout	プラントレイアウト
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	プラントレイアウト、ルートネットワーク、フィールドケーブル計画、等電位ボンディング、ケーブル付属品
 Plant segments with planned devices before the schematic	回路図作成前の、計画済みデバイスを含むプラントセグメント
@@ -2932,6 +2936,7 @@ Subproject {} inserted: {} pages replaced by {}	サブプロジェクト {} を�
 Subprojects	サブプロジェクト
 Subsystem {}	サブシステム {}
 Subtotals	小計
+Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	例: =A1+CAB1 または =A*（下位レベルを含む）。部品、翻訳、プロパティの配置、ページコードは構造内に位置を持たないため、そのまま残ります。
 Suggested texts	推奨テキスト
 Sum of the prices	価格の合計
 Sums the column in a row below the last row of the report	レポートの最終行の下の行で列を合計します
@@ -3089,6 +3094,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	エンクロージャーの左側を選択したエンクロージャーの右側に接して設置します。電線はケーブル貫通口を通って両者の間を通ります
 The enclosures bayed with this one beside it, as they stand in the line-up	この盤に連結された盤を、列に並んでいるとおりに横に表示
 The endpoint cannot start: {}	エンドポイントを開始できません: {}
+The export profile {} belongs to another export: choose another name	エクスポートプロファイル {} は別のエクスポートのものです。別の名前を選んでください
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	板が平行になるエンクロージャーの面: 位置と距離はその面の上で、その面から測ります
 The file could not be imported as parts.	ファイルを部品としてインポートできませんでした。
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	このファイルは、部品を読み込める形式（CSV、JSON、BMEcat、EPLAN XML、EDZ、エンクロージャーコンフィギュレーターの ZIP パッケージ）のいずれでもありません。
@@ -3136,6 +3142,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	手動で変更した値がマクロによって上書きされました: {}
 The macro {} does not hold a whole page	マクロ {} はページ全体を含みません
 The main project is closed: nothing can be copied into it.	メインプロジェクトは閉じています。ここには何もコピーできません。
+The merge or update of a branch of {} needs your answer in the Project branches pane	{} のブランチの統合または更新には、Project branches パネルでの回答が必要です
 The messages are those of an earlier state: check the project again before exporting them	メッセージは以前の状態のものです。エクスポートする前にプロジェクトを再チェックしてください
 The messages of the project check go along with the request	プロジェクトチェックのメッセージがリクエストに添付されます
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	図面領域の左上隅からのページ上のビュー中心（mm）。指定しない場合は他のビューの横
@@ -3236,7 +3243,6 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	レベルの部屋とその照明器具、および計算された照度のマップ。天井の照明器具はここで移動します
 The rooms of the level side by side; click the level again for all of the plant	階の部屋を並べて表示。もう一度階をクリックすると設備全体
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	求められた照度と均斉度、および達成した値を持つ部屋。クリックすると部屋が表示されます
-The scheme needs a column	スキームには列が必要です
 The second fault is checked at the line-to-earth voltage	二重地絡は対地電圧でチェックされます
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	選択したデバイスをすべてのページで強調表示します: コイルとそのすべての接点、デバイスのその他の機能
 The selected devices side by side on the selected rail, from its left end	選択したデバイスを、選択したレール上に左端から並べて配置します
@@ -3248,6 +3254,7 @@ The service answered with an error: {}	サービスがエラーを返しまし�
 The service cannot be reached: {}	サービスに接続できません: {}
 The service is busy or the limit of the account is reached ({}): {}	サービスが混み合っているか、アカウントの上限に達しました ({}): {}
 The service refused the key ({}): {}	サービスがキーを拒否しました ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	このウィンドウの設定を名前を付けてプロジェクトに保存したもの。ファイル › エクスポートとコマンドラインはこの設定でエクスポートを実行します
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	窓のガラスに汚れが残す昼光の割合: 清掃される窓は 0.9、きれいなガラスは 1
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	生地の開口部の割合: そこを光がそのまま通り、太陽もそのまま通ります
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	昼光だけで必要照度に達する使用時間の割合、作業面の平均
@@ -3261,6 +3268,7 @@ The share of the light the slats reflect	スラットが反射する光の割合
 The share of the opening its frame and bars take	枠と桟が占める開口部の割合
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	使用時間の少なくとも半分で昼光だけで足りる作業面の割合
 The side of {} is open	{} の側面は開放されています
+The standard {} has a macro of this name: that one is inserted.	規格 {} に同じ名前のマクロがあります。挿入されるのはそのマクロです。
 The standard {} has a template of this name: choose another name	規格 {} にこの名前のテンプレートがあります。別の名前を選んでください
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存の状態はステータスバーとプロジェクトサーバーのペインに表示されます: 保存済み、未保存、保存中、サーバー待ち、失敗、一部保存。ローカル復元コピーは別に保持されますが、プロジェクトサーバーへの保存ではありません。
 The states of the devices and the values at the probes over the time of the simulation	シミュレーション時間に沿ったデバイスの状態と測定点の値
@@ -3334,7 +3342,7 @@ Timing diagram	タイムチャート
 Timing diagram (SVG)	タイムチャート (SVG)
 Title block by page type	ページの種類ごとの表題欄
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	この図枠で表題欄を選んでいないページの表題欄（例: A4 縦用の小さいもの）
-Title blocks and report schemes (JSON, DXF, DWG)	表題欄とレポート形式 (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	表題欄とレポート形式 (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	表題欄、図枠、ページテンプレート
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	部品サーバー上ですべてのプロジェクトが共有する表題欄、レポートスキーム、図枠（部品 › 部品サーバー）
 Title or standard, e.g. VDE 0100-600	タイトルまたは規格 (例: VDE 0100-600)
@@ -3419,9 +3427,7 @@ Used on {} of {} pages	{} / {} ページで使用
 User / group	ユーザー / グループ
 User defined property	ユーザー定義プロパティ
 User names, separated by commas	ユーザー名 (カンマ区切り)
-Value set	値セット
 Value sets	値セット
-Values	値
 Values (KEY=value; …)	値 (KEY=値; …)
 Values separated by commas	カンマ区切りの値
 Values without a property definition (free project properties, removed definitions)	プロパティ定義のない値 (フリーのプロジェクトプロパティ、削除された定義)
@@ -3484,6 +3490,8 @@ What it may do	許可される操作
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	そのデバイスの目的（IEC 81346-2）：プロジェクトの方式の英字を割り当て、チェックでタグを比較できるようにします
 What should be checked or changed?	何をチェックまたは変更しますか?
 What the copy holds	コピーの内容
+What waited for the files of the project was not done: another project or branch is shown there now	プロジェクトのファイルを待っていた操作は実行されませんでした: 現在は別のプロジェクトまたはブランチが表示されています
+What waited for the files of the project was not done: the window closes	プロジェクトのファイルを待っていた操作は実行されませんでした: ウィンドウを閉じます
 What's new in OpenECraft {}	OpenECraft {} の新機能
 Wheel and touch	ホイールとタッチ
 Wheel: zoom · drag: move · click on a room: its floor plan	ホイール：ズーム · ドラッグ：移動 · 部屋をクリック：その平面図

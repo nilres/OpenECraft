@@ -1,0 +1,1 @@
+- **Fixed:** Ctrl+V on a page follows the project's setting for the tags of pasted devices, as *Home › Clipboard › Paste* does. It always gave new tags before.

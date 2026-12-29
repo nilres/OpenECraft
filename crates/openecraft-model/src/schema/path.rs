@@ -496,10 +496,10 @@ fn signal_targets(prj: &Project, symbol: u64, pin: usize) -> Vec<Node> {
             let Some(d) = prj.symbol(&t.sym) else { continue };
             let func = t.func(&d);
             if func.is_feedthrough() || func == Func::Junction {
-                // To the other side of it, and to where the same terminal or the mated pin is drawn.
+                // To the other side of it, and to where the same terminal, the mated pin or another point of the busbar is drawn.
                 let mut sides = vec![(pi, ti, tp)];
-                if func.is_feedthrough() && !t.tag.is_empty() && !t.label.is_empty() {
-                    let same = |o: &crate::model::SymbolInst| o.label == t.label && prj.symbol(&o.sym).is_some_and(|d| std::mem::discriminant(&o.func(&d)) == std::mem::discriminant(&func));
+                if func.is_feedthrough() && !t.tag.is_empty() && (func == Func::Busbar || !t.label.is_empty()) {
+                    let same = |o: &crate::model::SymbolInst| (o.label == t.label || func == Func::Busbar) && prj.symbol(&o.sym).is_some_and(|d| std::mem::discriminant(&o.func(&d)) == std::mem::discriminant(&func));
                     for o in properties::placed_symbols(prj, &t.tag).into_iter().filter(|o| o.id != t.id && o.block == t.block && same(o)) {
                         if let Some((opi, _)) = properties::find_symbol(prj, o.id).filter(|(opi, _)| prj.analysed(&prj.pages[*opi])) {
                             let oi = prj.pages[opi].symbols.iter().position(|x| x.id == o.id).unwrap_or_default();

@@ -10,9 +10,10 @@ use openecraft_core::model::report_blocks::{PageTable, RowKind, RowMark};
 use openecraft_core::model::Project;
 use openecraft_core::table::Table;
 use openecraft_i18n::{tr, tr_fmt};
+use openecraft_ui::row_menu;
 
 /// The drawing of a form the editor changes.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum LayoutArea {
     #[default]
     Page,
@@ -219,6 +220,7 @@ pub fn layout_editor(ui: &mut egui::Ui, fu: &mut FormsUi, prj: &Project, page: u
                 fu.select(Some(i));
                 edit.clicked(true, "add_form_element");
             }
+            let _parent = row_menu::within(("layout row", area));
             if let Some(i) = item_list(ui, "layoutitems", items, fu.selected()) {
                 fu.select(Some(i));
             }

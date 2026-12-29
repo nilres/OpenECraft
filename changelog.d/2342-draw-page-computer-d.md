@@ -1,0 +1,1 @@
+- **Pages with long cross references draw faster:** the program looks up and measures less to show an interruption point that refers to hundreds of others. The drawing looks the same.

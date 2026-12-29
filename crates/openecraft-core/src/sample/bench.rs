@@ -143,14 +143,12 @@ pub fn scale_project(pages: usize) -> Project {
             p.id = prj.new_id();
             p.name = format!("{}.{n}", t.name);
             p.function = format!("C{n}");
+            // Everything on it, as with any copied page: an edit of an object whose id is there twice is refused.
+            crate::options::item_ids_mut(&mut p, |id| *id = prj.new_id());
             for s in &mut p.symbols {
-                s.id = prj.new_id();
                 if s.tag.starts_with('-') {
                     s.set_tag(format!("=C{n}{}", s.tag));
                 }
-            }
-            for w in &mut p.wires {
-                w.id = prj.new_id();
             }
             prj.pages.push(p);
         }

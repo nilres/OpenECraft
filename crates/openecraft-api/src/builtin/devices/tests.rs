@@ -1297,6 +1297,112 @@ fn copies_to_number_later_are_numbered_alone() {
     assert!(before.iter().all(|t| now.contains(t)) && now.len() == before.len() + 1 && !now.iter().any(|t| t.contains('?')));
 }
 
+/// F25.8: a device placed without a tag gets it from the offline run, each command being one undo step.
+#[test]
+fn a_device_placed_without_a_tag_is_numbered_later() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    let page = prj.pages[0].id;
+    refused(&p, &prj, "device_tags", json!({ "insertion": "never" }));
+    let prj = step(&p, &prj, "device_tags", json!({ "insertion": "empty" }), true, &[]);
+    let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 80, "y": 40 }), true, &[page]);
+    assert_eq!(prj.pages[0].symbols[0].tag, "");
+    let prj = step(&p, &prj, "renumber_devices", json!({ "untagged": true }), true, &[page]);
+    assert_eq!(prj.pages[0].symbols[0].tag, "-K1");
+}
+
+/// F25.8: copies and macros without a choice of their own follow the project, one given goes before it.
+#[test]
+fn copies_and_macros_follow_the_paste_setting_of_the_project() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    let page = prj.pages[0].id;
+    let mut prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 80, "y": 40 }), true, &[page]);
+    let id = prj.pages[0].symbols[0].id;
+    refused(&p, &prj, "device_tags", json!({ "paste": "other" }));
+    assert!(!serde_json::to_string(&prj.device_tags).unwrap().contains("paste"), "the default is not stored");
+    let window = serde_json::to_string(&openecraft_core::macros::capture(&prj, 0, Some(&[id].into()), "").unwrap()).unwrap();
+    let copy = json!({ "page": "1", "ids": [id], "dx": 0, "dy": 40 });
+    let insert = json!({ "page": "1", "macro": window, "x": 200, "y": 40 });
+    let last = |prj: &Project| prj.pages[0].symbols.last().unwrap().tag.clone();
+    for (paste, tag) in [("keep", "-K1"), ("later", "-K1?"), ("new", "-K2")] {
+        prj = step(&p, &prj, "device_tags", json!({ "paste": paste }), true, &[]);
+        assert_eq!(last(&step(&p, &prj, "copy_items", copy.clone(), true, &[page])), tag);
+        assert_eq!(last(&step(&p, &prj, "insert_macro", insert.clone(), true, &[page])), tag);
+        let mut given = copy.clone();
+        given["tags"] = json!("new");
+        assert_eq!(last(&step(&p, &prj, "copy_items", given, true, &[page])), "-K2", "{paste}: the choice given goes first");
+    }
+}
+
+/// F08.13: the project names a scheme of the library for pasted terminals; one it has not, or one with a list, is refused.
+#[test]
+fn the_scheme_for_pasted_terminals_is_one_of_the_library() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    refused(&p, &prj, "device_tags", json!({ "member_scheme": "Tens" }));
+    let prj = step(&p, &prj, "set_member_numbering", json!({ "name": "Tens", "start": 10 }), true, &[]);
+    let prj = step(&p, &prj, "set_member_numbering", json!({ "name": "Motor", "designations": "U1,V1,W1" }), true, &[]);
+    refused(&p, &prj, "device_tags", json!({ "member_scheme": "Motor" }));
+    let by_part = step(&p, &prj, "set_member_numbering", json!({ "name": "Motor", "designations": "", "by_part": true }), true, &[]);
+    refused(&p, &by_part, "device_tags", json!({ "member_scheme": "Motor" }));
+    let prj = step(&p, &prj, "device_tags", json!({ "member_scheme": "Tens" }), true, &[]);
+    assert_eq!(prj.device_tags.member_scheme, "Tens");
+    let prj = step(&p, &prj, "device_tags", json!({ "member_scheme": "" }), true, &[]);
+    assert!(!serde_json::to_string(&prj.device_tags).unwrap().contains("member_scheme"), "the default is not stored");
+}
+
+/// F25.8: the automatic numbering is switched off for groups of devices.
+#[test]
+fn groups_of_devices_are_left_out_of_the_automatic_numbering() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    let page = prj.pages[0].id;
+    let place = |prj: &Project, symbol: &str, x: i32| step(&p, prj, "place_symbol", json!({ "page": "1", "symbol": symbol, "x": x, "y": 40 }), true, &[page]);
+    let last = |prj: &Project| prj.pages[0].symbols.last().unwrap().tag.clone();
+    let prj = place(&prj, "coil", 80);
+    let id = prj.pages[0].symbols[0].id;
+    refused(&p, &prj, "device_tags", json!({ "not_numbered": "general, other" }));
+    assert!(!serde_json::to_string(&prj.device_tags).unwrap().contains("not_numbered"), "the default is not stored");
+    let off = step(&p, &prj, "device_tags", json!({ "not_numbered": "plugs, general" }), true, &[]);
+    assert_eq!(last(&place(&off, "coil", 160)), "-K1?");
+    assert_eq!(last(&place(&off, "term", 160)), "-X1");
+    let copy = json!({ "page": "1", "ids": [id], "dx": 0, "dy": 40 });
+    assert_eq!(last(&step(&p, &off, "copy_items", copy.clone(), true, &[page])), "-K1");
+    let mut given = copy;
+    given["tags"] = json!("new");
+    assert_eq!(last(&step(&p, &off, "copy_items", given, true, &[page])), "-K2", "the choice given goes first");
+    let on = step(&p, &off, "device_tags", json!({ "not_numbered": "" }), true, &[]);
+    assert_eq!(last(&place(&on, "coil", 160)), "-K2");
+}
+
+#[test]
+fn a_copy_counts_the_number_before_the_letters_by_the_setting() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, _) = setup();
+    let prj = Project::new_default();
+    let page = prj.pages[0].id;
+    let prj = step(&p, &prj, "place_symbol", json!({ "page": "1", "symbol": "coil", "tag": "-3M1", "x": 80, "y": 40 }), true, &[page]);
+    let copy = json!({ "page": "1", "ids": [prj.pages[0].symbols[0].id], "dx": 0, "dy": 40 });
+    let last = |prj: &Project| prj.pages[0].symbols.last().unwrap().tag.clone();
+    assert_eq!(last(&step(&p, &prj, "copy_items", copy.clone(), true, &[page])), "-M1");
+    assert!(!serde_json::to_string(&prj.device_tags).unwrap().contains("paste_prefix"), "the default is not stored");
+    let on = step(&p, &prj, "device_tags", json!({ "paste_prefix": true }), true, &[]);
+    let back: openecraft_core::allocation::DeviceTags = serde_json::from_str(&serde_json::to_string(&on.device_tags).unwrap()).unwrap();
+    assert!(back.paste_prefix, "read back");
+    // The question of the editor: stored, and no matter to a command.
+    assert!(!serde_json::to_string(&prj.device_tags).unwrap().contains("paste_ask"), "the default is not stored");
+    let asked = step(&p, &prj, "device_tags", json!({ "paste_ask": true }), true, &[]);
+    let back: openecraft_core::allocation::DeviceTags = serde_json::from_str(&serde_json::to_string(&asked.device_tags).unwrap()).unwrap();
+    assert!(back.paste_ask, "read back");
+    assert_eq!(last(&step(&p, &asked, "copy_items", copy.clone(), true, &[page])), "-M1");
+    assert_eq!(last(&step(&p, &on, "copy_items", copy, true, &[page])), "-4M1");
+}
+
 /// F04.4: a moved function adopts the tag of its new neighbour in the step of the move.
 #[test]
 fn a_moved_function_adopts_its_tag_again_by_every_command_that_moves_it() {
@@ -1506,4 +1612,86 @@ fn a_part_is_saved_in_the_project() {
     let own: Vec<_> = s.project().unwrap().parts.iter().filter(|p| p.number == "OWN.1").map(|p| p.description.clone()).collect();
     assert_eq!(own, ["Second"]);
     assert!(run(&mut s, "save_project_part", json!({ "part": { "number": " " } })).is_err());
+}
+
+/// Saved under a new number a part keeps the error of a value a rescue copy lost.
+#[test]
+fn a_part_saved_under_a_new_number_keeps_what_is_unknown_of_it() {
+    use openecraft_core::model::{checks::UnknownValue, unreadable::unknown};
+    let mut s = demo_session();
+    let mut part = s.project().unwrap().parts[0].clone();
+    let at = ["parts".to_string(), format!("number={}", part.number), "mounting_data".into(), "power_loss".into()];
+    let prj = s.project_mut().unwrap();
+    prj.parts[0].mounting_data.power_loss = 0.0;
+    prj.check_settings.unknown_values = vec![UnknownValue { at: at.into(), ..Default::default() }];
+    part.mounting_data.power_loss = 0.0;
+    part.number = "OWN.2".into();
+    run(&mut s, "save_project_part", json!({ "part": part })).unwrap();
+    assert_eq!(unknown::unknown(s.project().unwrap()).count(), 2);
+    // One of the same series that is entered in full stays without an error.
+    part.number = "OWN.3".into();
+    part.mounting_data.power_loss = 12.0;
+    run(&mut s, "save_project_part", json!({ "part": part })).unwrap();
+    assert_eq!(s.project().unwrap().check_settings.unknown_values.len(), 2);
+}
+
+#[test]
+fn the_symbol_variants_of_a_part_are_listed_chosen_and_removed() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::symlib::ema;
+    let macro_of = |label: &str| format!(r#"<EplanPxfRoot Name="Relay" Type="WindowMacro">
+        <MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0"><ESymLib ID="0" Name="SPECIAL"/><O4><O26><O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="3" A1383="7" A185="A1"><S61x183 A1061="1"/><S40x1201 A762="8/0"/></O17></O26></O4></MacroVariant>
+        <MacroVariant MacroFuncType="1" VariantId="1" ReferencePoint="0/0/0"><ESymLib ID="0" Name="SPECIAL"/><O4><O26><O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="3" A1383="7" A185="{label}"><S61x183 A1061="1"/><S40x1201 A762="8/0"/></O17></O26></O4></MacroVariant></EplanPxfRoot>"#);
+    let import = |label: &str| {
+        let variants = ema::decode(&macro_of(label)).unwrap();
+        parts::Part { number: "T.REL".into(), eplan_variants: variants.iter().map(|v| json!(v).into()).collect(), ..Default::default() }
+    };
+    let (p, mut prj) = setup();
+    prj.parts.push(import("B1"));
+    prj.normalize();
+    let page = prj.pages.iter().find(|p| p.is_editable()).unwrap().name.clone();
+    let mut s = with_project(prj.clone());
+    let list = |s: &mut Session| run(s, "list_part_variants", json!({ "part": "T.REL" })).unwrap()["variants"].as_array().unwrap().clone();
+    let all = list(&mut s);
+    let (first, second) = (all[0]["key"].as_str().unwrap().to_string(), all[1]["key"].as_str().unwrap().to_string());
+    assert_eq!(all.iter().map(|v| v["default"].as_bool().unwrap()).collect::<Vec<_>>(), [true, false]);
+
+    // The default is what `place_part` places; each change is one undo step.
+    let place = |prj: &Project| step(&p, prj, "place_part", json!({ "page": page, "part": "T.REL", "x": 100, "y": 100 }), true, &[]);
+    let placed = |prj: &Project, key: &str| prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.sym == key).count();
+    assert_eq!(placed(&place(&prj), &first), 1);
+    let prj = step(&p, &prj, "set_part_variant_default", json!({ "part": "T.REL", "variant": second }), true, &[]);
+    let prj = place(&prj);
+    assert_eq!((placed(&prj, &first), placed(&prj, &second)), (0, 1));
+
+    // A symbol placed keeps its definition when its variant goes.
+    let removed = step(&p, &prj, "remove_part_variant", json!({ "part": "T.REL", "variant": second }), true, &[]);
+    assert_eq!((&removed.pages, &removed.symbols), (&prj.pages, &prj.symbols));
+    assert!(removed.symbol(&second).is_some_and(|d| d.pins.len() == 1));
+    assert_eq!(placed(&place(&removed), &first), 1, "the main function is placed again");
+
+    // Another import brings the new graphics and keeps the choice, in a saved project too.
+    let mut again = Project::from_json(&removed.to_json()).unwrap();
+    assert!(parts::refresh_in_project(&mut again, &import("C1")));
+    assert_eq!(list(&mut with_project(again)).iter().map(|v| v["key"].as_str().unwrap()).collect::<Vec<_>>(), [first.as_str()]);
+
+    let mut s = with_project(removed.clone());
+    for (part, variant) in [("T.REL", second.as_str()), ("T.NONE", first.as_str())] {
+        for name in ["set_part_variant_default", "remove_part_variant"] {
+            assert!(run(&mut s, name, json!({ "part": part, "variant": variant })).is_err(), "{name} {part}");
+        }
+    }
+    assert_eq!(s.project().unwrap(), &removed);
+}
+
+#[test]
+fn a_part_of_the_project_is_deleted_only_when_nothing_uses_it() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, mut prj) = setup();
+    prj.parts.push(openecraft_core::parts::Part { number: "OWN.1".into(), ..Default::default() });
+    let after = step(&p, &prj, "delete_project_part", json!({ "part": "OWN.1" }), true, &[]);
+    assert_eq!(after.parts.len(), prj.parts.len() - 1);
+    let used = prj.devices.iter().find_map(|(_, d)| d.parts.first()).unwrap().number.clone();
+    assert!(refused(&p, &prj, "delete_project_part", json!({ "part": used })).contains("still used"));
+    assert!(refused(&p, &prj, "delete_project_part", json!({ "part": "own.1" })).contains("not in the project"));
 }

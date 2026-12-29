@@ -39,12 +39,37 @@ const HELVETICA_BOLD: [u16; 95] = [
 /// bold text) at the em size of the text ([`EM`] times the size), letters beyond ASCII as wide as the PDF export
 /// reckons them (the bundled fonts of other scripts one em).
 pub fn drawn_width(text: &str, size: f32, bold: bool) -> f32 {
+    text.chars().map(|c| letter_width(c, bold)).sum::<f32>() * size * EM / 1000.
+}
+
+/// Width of a letter as [`drawn_width`] counts it, in 1/1000 em.
+fn letter_width(c: char, bold: bool) -> f32 {
     let widths = if bold { &HELVETICA_BOLD } else { &HELVETICA };
-    text.chars().map(|c| match c {
+    match c {
         ' '..='~' => widths[c as usize - 32] as f32,
         c if (c as u32) < 0x2E80 => 556.,
         _ => 1000.,
-    }).sum::<f32>() * size * EM / 1000.
+    }
+}
+
+/// [`drawn_width`] of `text` up to each of the byte positions `ends` (rising), in one pass over the text.
+pub fn drawn_widths(text: &str, ends: &[usize], size: f32, bold: bool) -> Vec<f32> {
+    sums_to(text, ends, |c| letter_width(c, bold)).into_iter().map(|w| w * size * EM / 1000.).collect()
+}
+
+/// The sum of the widths `width` of the letters of `text` up to each of the byte positions `ends` (rising): added up
+/// from the start as for each part alone, so that the sums are the same to the bit.
+pub fn sums_to(text: &str, ends: &[usize], width: impl Fn(char) -> f32) -> Vec<f32> {
+    let mut letters = text.char_indices().peekable();
+    let mut sum = 0.0;
+    ends.iter()
+        .map(|&end| {
+            while let Some((_, c)) = letters.next_if(|&(at, _)| at < end) {
+                sum += width(c);
+            }
+            sum
+        })
+        .collect()
 }
 
 /// Conservative annotation width at the em size of the text. Wide ASCII glyphs

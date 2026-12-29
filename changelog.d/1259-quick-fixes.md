@@ -1,0 +1,2 @@
+- **More quick fixes for check messages:** right-click a message to delete a line or a connection definition point that belongs to nothing, an unused property arrangement, the unused one of two part numbers that differ only in upper and lower case, or old wiring and mounting marks; to give a page whose name is used twice the next free number; to turn the first or last interruption point round; and to add required accessories. Each is one undo step (#1259)
+- Command line and MCP server: `renumber_page`, `delete_project_part` and `delete_property_scheme` (#1259)

@@ -50,6 +50,7 @@
 1 page copied to {}	1 stránka zkopírována do {}
 1 page copied to {}, with 1 definition it lacked	1 stránka zkopírována do {} s 1 definicí, která tam chyběla
 1 page copied to {}, with {} definitions it lacked	1 stránka zkopírována do {} s definicemi, které tam chyběly ({})
+1 page created	Vytvořena 1 stránka
 1 project on the server	1 projekt na serveru
 1 rail	1 lišta
 1 reference drawing lost the link to its file: link it again.	1 referenční výkres ztratil odkaz na svůj soubor: propojte jej znovu.
@@ -90,7 +91,6 @@ A format that gives true for the objects listed; empty: all of them	Formát, kte
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Rám za dveřmi, který se vyklápí na závěsech: klikněte ve 3D pohledu na skříň (nebo na zobrazenou plochu), tím jej vložíte; pak jej přesunete tažením za úchyty
 A further view of the model beside the others, at the same scale	Další pohled na model vedle ostatních, ve stejném měřítku
 A grid size the page keeps as its own; (your grid size): the page uses yours	Velikost mřížky, kterou si stránka ponechá jako vlastní; (vaše velikost mřížky): stránka používá vaši
-A heading cannot contain {}: {}	Nadpis nesmí obsahovat {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Velký text přes každou stránku, např. NÁVRH, když se připravuje revize; texty přijímají zástupné symboly, prázdné: žádné razítko.
 A level on top of the highest one	Podlaží nad nejvyšším
 A local file opens locally, a server project is opened on the project server again	Místní soubor se otevře místně, projekt ze serveru se znovu otevře na serveru projektů
@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Hromadně nahradit symboly
 Bundle Ø	Ø svazku
 Bus	Sběrnice
-Bus system	Sběrnicový systém
 Bus systems	Sběrnicové systémy
 Bus topology	Topologie sběrnice
 Busbar systems in the duct and rail totals	Přípojnicové systémy v součtech kanálů a lišt
@@ -514,6 +513,7 @@ Class {}	Třída {}
 Classification	Klasifikace
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor a další agenti mohou používat projekt otevřený v editoru přes Model Context Protocol. Přístup mají jen programy na tomto počítači, které mají token.
 Clear	Vymazat
+Clear fields	Vymazat pole
 Clear the search	Vymazat hledání
 Clearance	Odstup
 Click	Klepnutí
@@ -631,6 +631,7 @@ Compare with a revision, a checkpoint or another project file and take differenc
 Comparison scheme {}	Schéma porovnání {}
 Compartments: {}	Oddíly: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Úplné označení: {}\nChybějící aspekty se převezmou ze stránky (=funkce +umístění) nebo z rámečku struktury, ve kterém symbol leží.
+Completed planning data ({})	Dokončená plánovací data ({})
 Concrete base	Betonový podstavec
 Condition (OPTION=value & …)	Podmínka (OPTION=hodnota & …)
 Conductive frame	Vodivý rám
@@ -681,7 +682,6 @@ Copies the symbols of the plugins into the project library, where the Insert cen
 Copies to {}	Zkopíruje do {}
 Copper busbar system: click start and end point	Měděný přípojnicový systém: klikněte na počáteční a koncový bod
 Copy	Kopírovat
-Copy / cut / paste (devices get new tags)	Kopírovat / vyjmout / vložit (přístroje dostanou nová označení)
 Copy as new	Kopírovat jako nové
 Copy built-in…	Kopírovat vestavěné…
 Copy of	Kopie projektu
@@ -708,9 +708,11 @@ Create	Vytvořit
 Create a building with rooms in the layout first.	Nejprve vytvořte v montážním prostoru budovu s místnostmi.
 Create an enclosure in the panel layout first.	Nejprve vytvořte skříň v rozvržení rozváděče.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Vytvořte skříň nebo místnost (Montážní prostor › Nová skříň, Nová místnost) a začněte s montážním uspořádáním.
+Create and continue	Vytvořit a pokračovat
 Create and open	Vytvořit a otevřít
 Create bus cables	Vytvořit sběrnicové kabely
 Create draft	Vytvořit koncept
+Create page	Vytvořit stránku
 Create revision	Vytvořit revizi
 Created	Vytvořeno
 Created on the server	Vytvořeno na serveru
@@ -870,7 +872,6 @@ Digits	Číslice
 Dimension	Kóta
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Směrovaný T-kus: kde se stýkají tři vodiče, určuje přístroj, od něhož vycházejí dva vodiče spojení, a pořadí jejich cílů
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Směrované křížení: spojuje dva vodiče, které se tam kříží; každý konec jeho čáry je zapojen nejprve rovně a pak napříč
-Direction in a chain	Směr v řetězu
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Směr severu sítě, proti směru hodinových ručiček při pohledu shora od zadní strany zařízení (-z)
 Direction of view	Směr pohledu
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Směr, kterým moduly míří, proti směru hodinových ručiček při pohledu shora (0: dopředu)
@@ -963,6 +964,7 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	Kreslit
 Drawing (DXF, DWG)	Výkres (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Kreslicí plocha {} x {} mm, šířka sloupce {} mm
 Drawing as new page	Výkres jako nová stránka
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Výkres nebo obrázek (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Výkresy a obrázky (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Kreslen jako spojovací bod; vedení zůstává
 Drawn form	Kreslený formulář
@@ -1034,7 +1036,6 @@ Empty: the title of the report	Prázdné: název výkazu
 Enclosure system	Systém skříní
 Enclosure {} added	Skříň {} přidána
 Enclosure {} added in room {}	Skříň {} přidána do místnosti {}
-Enclosure {} kg, mounted parts {} kg	Skříň {} kg, namontované díly {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Skříně (+CAB1), přístroje (-M1) a umístění strojů (+M1) v uzlech
 Enclosures and rooms	Rozvaděčové skříně a místnosti
 Enclosures, devices to place and placed devices	Skříně, přístroje k umístění a umístěné přístroje
@@ -1095,6 +1096,10 @@ Export library…	Exportovat knihovnu…
 Export macros (JSON)…	Exportovat makra (JSON)…
 Export marking (CSV)…	Exportovat značení (CSV)…
 Export marking (Excel)…	Exportovat popisování (Excel)…
+Export profile	Profil exportu
+Export profile {} deleted	Profil exportu {} smazán
+Export profile {} saved	Profil exportu {} uložen
+Export profile {} saved, without the password	Profil exportu {} uložen, bez hesla
 Export settings…	Exportovat nastavení…
 Export symbol table (CSV)…	Exportovat tabulku symbolů (CSV)…
 Export the messages as CSV	Exportovat hlášení jako CSV
@@ -1130,6 +1135,7 @@ File {}	Soubor {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Soubory jiných systémů (CSV, JSON, KiCad, FreeCAD)
 Fill	Vyplnit
 Fill and stroke	Výplň a tah
+Fill in the page names	Vyplnit názvy stránek
 Fill:	Výplň:
 Filled	Vyplněné
 Filled arrow	Vyplněná šipka
@@ -1205,7 +1211,6 @@ Freeze route	Zmrazit trasu
 From / to	Od / do
 From a region that contains it	Z oblasti, která jej obsahuje
 From a template file…	Ze souboru šablony…
-From drawing or image…	Z výkresu nebo obrázku…
 From row to row; 0: free of shade in winter	Od řady k řadě; 0: bez zastínění v zimě
 From the 3D routing	Z 3D trasování
 From the arrow	Podle šipky
@@ -1368,7 +1373,6 @@ Identifiers of the structure management	Identifikátory správy struktury
 Identifying letters	Identifikační písmena
 Illuminance outside	Venkovní osvětlenost
 Image drawn when the part has no picture	Obrázek vykreslený, když artikl nemá obrázek
-Images (PNG, JPEG)	Obrázky (PNG, JPEG)
 Image…	Obrázek…
 Import AutomationML…	Importovat AutomationML…
 Import CSV / Excel…	Importovat CSV / Excel…
@@ -1425,6 +1429,7 @@ In the middle of the first wire	Uprostřed prvního vodiče
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Uprostřed přední nebo pravé střešní plochy, na ploché střeše skloněné dopředu; přesuňte jej na místo
 In the project	V projektu
 In the structure of the current page	Ve struktuře aktuální stránky
+Include manually set numbers	Zahrnout ručně zadaná čísla
 Incoming point	Příchozí bod
 Increment	Krok
 Index	Index
@@ -1470,6 +1475,7 @@ Inverter or charge controller (devices with PV input data)	Střídač nebo regul
 Isolines	Izolinie
 It stands through the working plane: the points in it are no part of the plane	Prochází pracovní rovinou: body v něm nejsou součástí roviny
 It takes the place of the bundled template of this name.	Nahradí dodávanou šablonu tohoto názvu.
+Item number	Číslo položky
 Items copied: {}	Zkopírované prvky: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Zkopírované prvky: {} (vynechané přístroje: {}, přístroj se umisťuje jen jednou)
 Items cut: {}	Vyjmuté prvky: {}
@@ -1501,6 +1507,7 @@ Keep the luminaires on the ceiling	Ponechat svítidla na stropě
 Keep the values	Ponechat hodnoty
 Keep this route when recalculating, as long as it is still possible	Při přepočtu zachovat tuto trasu, dokud je to možné
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Ponechá stránku na místě: křížové odkazy a skoky z navigátorů otevírají cíl na druhé stránce
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Uloží nastavení pod tímto názvem místo těch, která má profil tohoto názvu; heslo se nikdy neukládá
 Kept changes	Uchované změny
 Kept in the settings file of the user and used by every project.	Uloženo v souboru nastavení uživatele a použito každým projektem.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Uloženo v souboru nastavení uživatele. Projekt může nastavit vlastní počet kroků zpět; jméno a poslední projekty jsou nastavení tohoto počítače.
@@ -1645,6 +1652,7 @@ Luminous flux this luminaire gives in emergency operation with an emergency unit
 Machining	Obrábění
 Macro boxes	Rámečky maker
 Macro boxes ({})	Rámečky maker ({})
+Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Makro uloženo jen do projektu: je připnuto ke General a knihovna maker má jiné makro tohoto názvu
 Macro saved to the library	Makro uloženo do knihovny
 Macro {} inserted as page {}	Makro {} vloženo jako stránka {}
 Macro {} saved	Makro {} uloženo
@@ -1822,6 +1830,8 @@ New page	Nová stránka
 New page after the current one	Nová stránka za aktuální
 New page from template	Nová stránka ze šablony
 New page in this section	Nová stránka v tomto oddílu
+New page with properties	Nová stránka s vlastnostmi
+New page with properties…	Nová stránka s vlastnostmi…
 New pages for every group (strip, plug, cable, device …)	Nové stránky pro každou skupinu (svorkovnice, konektor, kabel, přístroj …)
 New partition	Nová přepážka
 New plate on stand-offs	Nová deska na distančních sloupcích
@@ -1864,6 +1874,7 @@ Newer in the project	Novější v projektu
 Newer in the target	Novější v cíli
 Newer version: {}	Novější verze: {}
 Next free contact numbers on this device	Další volná čísla kontaktů na tomto přístroji
+Next free name	Další volný název
 Next handle of the layout item being moved or placed	Další úchopový bod přesouvaného nebo umísťovaného prvku rozvržení
 Next item	Další prvek
 Next multiple of	Další násobek
@@ -1994,6 +2005,7 @@ Number cores	Očíslovat žíly
 Number devices	Očíslovat přístroje
 Number of points	Počet bodů
 Number prefix	Předpona čísla
+Number the copies…	Číslovat kopie…
 Number the legend	Číslovat legendu
 Number the pages with every generation	Číslovat stránky při každém vytvoření
 Number wires	Očíslovat vodiče
@@ -2039,6 +2051,7 @@ Only rows that pass all filters are shown	Zobrazí se jen řádky, které splňu
 Only the largest body	Jen největší těleso
 Only when filled	Jen když je vyplněno
 Only while the messages are of an earlier state and the project as it is now is analysed	Jen dokud jsou hlášení z dřívějšího stavu a projekt v nynější podobě je analyzován
+Only within the structure	Pouze v rámci struktury
 Open a specific project	Otevřít určitý projekt
 Open and save shared projects, lock pages	Otevírat a ukládat sdílené projekty, zamykat stránky
 Open archive…	Otevřít archiv…
@@ -2123,7 +2136,6 @@ Otherwise from the plant layout, or next to the other line-ups	Jinak z dispozice
 Out since {} (pages locked)	Vyčleněno od {} (stránky zamčeny)
 Outer diameter (e.g. 8 mm) or DN	Vnější průměr (např. 8 mm) nebo DN
 Outer walls	Vnější stěny
-Outgoing point	Odchozí bod
 Outlets	Zásuvky
 Outlets, switches, heating	Zásuvky, spínače, topení
 Outlines	Obrysy
@@ -2289,6 +2301,7 @@ Placing symbols	Umístění symbolů
 Placing {}	Umísťování {}
 Placing {} devices in a row	Umísťování {} přístrojů v řadě
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Plánovat přístroje v jednopólovém schématu, generovat schéma zapojení a udržovat obě synchronizovaná
+Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Plánované přístroje zpřesněné na přístroj, který má jejich hodnoty, a kontejnery a segmenty, v nichž nic jiného není. Přístroje zůstanou; plánovaný výkon a napětí se odstraní také.
 Plant layout	Dispozice zařízení
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	Dispozice zařízení, síť tras, plánování polních kabelů, ochranné pospojování a kabelové příslušenství
 Plant segments with planned devices before the schematic	Segmenty zařízení s plánovanými přístroji před schématem zapojení
@@ -3026,6 +3039,7 @@ Subproject {} inserted: {} pages replaced by {}	Podprojekt {} vložen: {} strán
 Subprojects	Podprojekty
 Subsystem {}	Subsystém {}
 Subtotals	Mezisoučty
+Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Například =A1+CAB1 nebo =A*, včetně nižších úrovní. Díly, překlady, uspořádání vlastností a kódy stránek nemají ve struktuře místo, a proto zůstanou.
 Suggested texts	Navržené texty
 Sum of the prices	Součet cen
 Sums the column in a row below the last row of the report	Sečte sloupec v řádku pod posledním řádkem sestavy
@@ -3188,6 +3202,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Skříň stojí levou stranou u pravé strany zvolené skříně; vodiče mezi nimi vedou kabelovými průchodkami
 The enclosures bayed with this one beside it, as they stand in the line-up	Skříně přiřazené k této vedle ní, jak stojí v řadě
 The endpoint cannot start: {}	Koncový bod nelze spustit: {}
+The export profile {} belongs to another export: choose another name	Profil exportu {} patří k jinému exportu: zvolte jiný název
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Plocha rozváděče, se kterou je plech rovnoběžný: jeho poloha a vzdálenost se měří na této ploše a od ní
 The file could not be imported as parts.	Soubor se nepodařilo importovat jako artikly.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Soubor nemá žádný z formátů, ze kterých se artikly načítají: CSV, JSON, BMEcat, EPLAN XML, EDZ nebo balíček ZIP konfigurátoru skříní.
@@ -3237,6 +3252,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	Makro přepsalo ručně změněné hodnoty: {}
 The macro {} does not hold a whole page	Makro {} neobsahuje celou stránku
 The main project is closed: nothing can be copied into it.	Hlavní projekt je zavřený: nelze do něj nic kopírovat.
+The merge or update of a branch of {} needs your answer in the Project branches pane	Sloučení nebo aktualizace větve projektu {} čeká na vaši odpověď v panelu Project branches
 The messages are those of an earlier state: check the project again before exporting them	Zprávy odpovídají dřívějšímu stavu: před exportem projekt znovu zkontrolujte
 The messages of the project check go along with the request	Zprávy kontroly projektu se odešlou s požadavkem
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Střed pohledu na stránce v mm od levého horního rohu kreslicí plochy; jinak vedle ostatních pohledů
@@ -3344,7 +3360,6 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	Místnosti podlaží s jejich svítidly a vypočtená osvětlenost jako mapa; svítidla na stropě se přesouvají zde
 The rooms of the level side by side; click the level again for all of the plant	Místnosti podlaží vedle sebe; dalším kliknutím na podlaží celé zařízení
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	Místnosti s požadovanou a dosaženou osvětleností a rovnoměrností; kliknutí zobrazí místnost
-The scheme needs a column	Schéma potřebuje sloupec
 The second fault is checked at the line-to-earth voltage	Druhá porucha se kontroluje při napětí fáze proti zemi
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Vybraný přístroj se zvýrazní na všech stránkách: cívka se všemi svými kontakty, ostatní funkce přístroje
 The selected devices side by side on the selected rail, from its left end	Vybrané přístroje vedle sebe na vybrané liště, od jejího levého konce
@@ -3357,6 +3372,7 @@ The service answered with an error: {}	Služba odpověděla chybou: {}
 The service cannot be reached: {}	Služba není dostupná: {}
 The service is busy or the limit of the account is reached ({}): {}	Služba je vytížená nebo byl dosažen limit účtu ({}): {}
 The service refused the key ({}): {}	Služba odmítla klíč ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Nastavení tohoto okna uložená v projektu pod názvem; Soubor › Export a příkazový řádek s nimi export provedou
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Podíl denního světla, který znečištění ponechá na skle oken: 0,9 pro okna, která se čistí, 1 pro čisté sklo
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Podíl tkaniny tvořený otvory: tam světlo prochází přímo, a slunce s ním
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Podíl hodin využití, v nichž samotné denní světlo dosáhne požadované osvětlenosti, v průměru přes pracovní rovinu
@@ -3370,6 +3386,7 @@ The share of the light the slats reflect	Podíl světla, který lamely odrážej
 The share of the opening its frame and bars take	Podíl otvoru, který zabírá jeho rám a příčky
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Podíl pracovní roviny, kde samotné denní světlo stačí alespoň v polovině hodin využití
 The side of {} is open	Strana {} je otevřená
+The standard {} has a macro of this name: that one is inserted.	Norma {} má makro tohoto názvu: vloží se to z normy.
 The standard {} has a template of this name: choose another name	Norma {} má šablonu tohoto názvu: zvolte jiný název
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Stav uložení je vidět ve stavovém řádku a v panelu Projektový server: uloženo, ještě neuloženo, ukládání, čekání na server, nezdařilo se nebo uloženo částečně. Místní obnovovací kopie se vede navíc; není uložením na projektovém serveru.
 The states of the devices and the values at the probes over the time of the simulation	Stavy přístrojů a hodnoty v měřicích bodech v průběhu času simulace
@@ -3443,7 +3460,7 @@ Timing diagram	Časový diagram
 Timing diagram (SVG)	Časový diagram (SVG)
 Title block by page type	Razítko podle typu stránky
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Razítko stránek s tímto rámečkem, které žádné nevybírají, např. užší pro A4 na výšku
-Title blocks and report schemes (JSON, DXF, DWG)	Razítka a schémata sestav (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Razítka a schémata sestav (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Rohová razítka, rámečky výkresů a šablony stránek
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Razítka, schémata sestav a rámečky sdílené všemi projekty na serveru dílů (Díly › Server dílů)
 Title or standard, e.g. VDE 0100-600	Název nebo norma, např. VDE 0100-600
@@ -3530,9 +3547,7 @@ User / group	Uživatel / skupina
 User defined property	Uživatelsky definovaná vlastnost
 User names, separated by commas	Uživatelská jména oddělená čárkami
 User setting: the page of the target in projects created with New project	Uživatelské nastavení: stránka cíle v projektech vytvořených příkazem Nový projekt
-Value set	Sada hodnot
 Value sets	Sady hodnot
-Values	Hodnoty
 Values (KEY=value; …)	Hodnoty (KEY=hodnota; …)
 Values separated by commas	Hodnoty oddělené čárkami
 Values without a property definition (free project properties, removed definitions)	Hodnoty bez definice vlastnosti (volné vlastnosti projektu, odebrané definice)
@@ -3595,6 +3610,8 @@ What it may do	Co smí dělat
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	K čemu slouží jeho přístroje (IEC 81346-2): dává jim písmena schématu projektu a umožňuje kontrole porovnat jejich označení
 What should be checked or changed?	Co se má zkontrolovat nebo změnit?
 What the copy holds	Co kopie obsahuje
+What waited for the files of the project was not done: another project or branch is shown there now	To, co čekalo na soubory projektu, nebylo provedeno: nyní je tam zobrazen jiný projekt nebo jiná větev
+What waited for the files of the project was not done: the window closes	To, co čekalo na soubory projektu, nebylo provedeno: okno se zavírá
 What's new in OpenECraft {}	Novinky v OpenECraft {}
 Wheel and touch	Kolečko a dotyk
 Wheel: zoom · drag: move · click on a room: its floor plan	Kolečko: zoom · tažení: posun · klik na místnost: její půdorys
@@ -3684,6 +3701,7 @@ Workspaces for the schematic, the panel layout, the wiring and mounting assistan
 Workspaces imported: {}	Importované pracovní prostory: {}
 Wrap width (mm)	Šířka zalomení (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapsat soubor pro jiný systém; pozdější importy zjistí konflikty vůči tomuto exportu
+Writes the names of the numbering into the table, where each can still be changed	Zapíše názvy z číslování do tabulky, kde lze každý ještě změnit
 Writes the program into the project; a running simulation starts at rest with it	Zapíše program do projektu; běžící simulace s ním začne znovu v klidu
 Writes the saved workspaces to a file for another computer	Zapíše uložené pracovní prostory do souboru pro jiný počítač
 Writing the cache of the project folder	Zápis mezipaměti složky projektu
@@ -3810,7 +3828,6 @@ taken over	převzato
 the device before it	předchozí přístroj
 the project data (page list, devices, settings)	data projektu (seznam stránek, přístroje, nastavení)
 then	pak
-unknown	neznámá
 unsaved	neuloženo
 used {} times	použito {}krát
 value set…	sada hodnot…
@@ -4020,6 +4037,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages copied to {}	Stránky ({}) zkopírovány do {}
 {} pages copied to {}, with 1 definition it lacked	Stránky ({}) zkopírovány do {} s 1 definicí, která tam chyběla
 {} pages copied to {}, with {} definitions it lacked	Stránky ({}) zkopírovány do {} s definicemi, které tam chyběly ({})
+{} pages created	Vytvořené stránky: {}
 {} pages generated	Vygenerováno {} stránek
 {} pages generated; macros not found: {}	Vygenerováno {} stránek; makra nenalezena: {}
 {} pages get a new name	Nový název dostane {} stránek

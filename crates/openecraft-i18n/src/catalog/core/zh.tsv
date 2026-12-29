@@ -24,6 +24,7 @@
 8 · Control cabinets in a line-up	8 · 并柜排列的控制柜
 9 · Electrical room	9 · 电气室
 < 10	< 10
+A PDF/A document takes neither a password nor read-only output	PDF/A 文档既不允许密码也不允许只读输出
 A blind is lowered by 0 to 1 of its window	遮阳帘降下其窗户的 0 到 1
 A checkpoint needs a name	检查点需要名称
 A column of a view has only a header, a format and a width	视图的列只有标题、格式和宽度
@@ -109,6 +110,7 @@ Align right	右对齐
 Align top	顶端对齐
 All aspects (with product)	所有方面（含产品）
 All devices of page {} are in the schematic already	页 {} 的所有设备都已在原理图中
+Also when linked files are not collected in the project: they are left out (default: the export is refused)	即使链接的文件未收集到项目中：将其省略（默认：拒绝导出）
 Ammeter	电流表
 Ammeter, reactive current	电流表，无功电流
 Ampere	安
@@ -118,6 +120,7 @@ An address expected instead of {}	此处应为地址，而不是 {}
 An enclosure or panel item shows a tag other than the name of its device	机柜或布局元件显示的标识符与其设备名称不同
 An escape route has at least two points	疏散路线至少有两个点
 An escape route is {} to {} mm wide; a wider one is an open area or several routes	疏散路线宽 {} 至 {} mm；更宽的是开放区域或多条路线
+An export profile cannot keep a password: everyone who opens the project could read it	导出配置文件不能保存密码：任何打开项目的人都可以读到它
 An observer has to stand in the floor plan of {}	观察者必须位于 {} 的平面图内
 An option cannot hide all pages	选项不能隐藏所有页
 Analog input module	模拟量输入模块
@@ -203,7 +206,6 @@ Brought forward	承上页
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	将各页的平面图在布局空间中建成带楼层和房间的建筑，包括门和设备；这样的页成为其楼层的安装平面图页
 Building (levels and rooms as locations)	建筑（楼层和房间作为位置）
 Building 1	建筑 1
-Bundle	线缆束
 Bundle list	线缆束列表
 Bundle {}	线缆束 {}
 Bundle Ø {} mm	线束 Ø {} mm
@@ -705,6 +707,7 @@ Field segment {} is filled to {} % (allowed {} %)	布线段 {} 的填充率为 {
 Field segment {} refers to the missing node {}	布线段 {} 引用了不存在的节点 {}
 Fieldbus	现场总线
 File name written into the file header	写入文件头的文件名
+Files of a confirmed save were changed by another program before they took their place: its version is kept, the one of the save is not in the files: {}	已确认保存的文件在就位之前被其他程序更改：保留其版本，保存的版本不在文件中：{}
 Fill level (%)	填充率 (%)
 Filled area	填充区域
 Filter fan with outlet filter	带出风过滤器的过滤风扇
@@ -1020,6 +1023,7 @@ Last edited by	上次编辑者
 Last inspection	上次检验
 Latching	自锁
 Latitude is within ±90° and longitude within ±180°	纬度在 ±90° 以内，经度在 ±180° 以内
+Layout {}	布局 {}
 Lead time (days)	交货期（天）
 Leakage current	泄漏电流
 Leakage line	泄漏管路
@@ -1050,6 +1054,7 @@ Limit switch NO (NFPA)	限位开关 常开触点 (NFPA)
 Line reactor	进线电抗器
 Linear motor 3-phase	三相直线电机
 Lines of the type {} are drawn dashed.	类型为 {} 的线条绘制为虚线。
+Linked files that are not collected in the project: {}. Collect them first or export without them (skip_missing)	未收集到项目中的链接文件：{}。请先收集它们，或在不包含它们的情况下导出 (skip_missing)
 List of values	值列表
 Lists of devices outside the pages bound to the device of their tag	页面之外的设备列表已关联到其标识符对应的设备
 Literal braces	大括号（原义）
@@ -1080,7 +1085,10 @@ MTTFd	MTTFd
 Machine (example identifiers)	机器（示例标识符）
 Machine frame	机器框架
 Machine number	机器编号
+Macro {} comes from standard {}, further down the list than {}	宏 {} 来自标准 {}，在列表中位于 {} 之后
 Macro {} has no variant {}	宏 {} 没有变体 {}
+Macro {}: the project no longer has the macro this box was placed from. Update the box first	宏 {}：项目中已没有放置此宏框时所用的宏。请先更新该宏框
+Macro {}: the project no longer has the macro this box was placed from. Updating the box draws the one of the standard {} instead	宏 {}：项目中已没有放置此宏框时所用的宏。更新该宏框会改为绘制标准 {} 中的宏
 Magnetic sensor	磁性传感器
 Magnetic trip current	电磁脱扣电流
 Main bonding	主等电位联结
@@ -1243,6 +1251,7 @@ NO contact, on-delay KT (GOST)	常开触点，通电延时 KT (GOST)
 NO contact, on-delay TLR (JIS)	常开触点，通电延时 TLR (JIS)
 NO contact, timed closing (NFPA)	常开触点，延时闭合 (NFPA)
 Nailboard {}	钉板图 {}
+Name of every file with the placeholders of title blocks, / between folders, e.g. {page.function}/{page.name} {page.description}; {prop:…} for any property of the page or the project (default: the full page name)	每个文件的名称，使用标题栏的占位符，文件夹之间用 /，例如 {page.function}/{page.name} {page.description}；{prop:…} 用于页面或项目的任何属性（默认：完整页名）
 Name written as creator and editor	作为创建者和编辑者写入的名称
 Names building level {}, which the files do not have	引用了文件中不存在的楼层 {}
 Names enclosure {}, which the files do not have	引用了文件中不存在的机柜 {}
@@ -1373,7 +1382,6 @@ Only revisions that are not released can be submitted	只能提交尚未发布�
 Only symbols of the symbol library can be scaled	只能缩放符号库中的符号
 Only {}	仅 {}
 Only {} of {} items were sent: {} cannot be written ({})	仅发送了 {} 个条目，共 {} 个：无法写入 {} ({})
-Open	待完成
 Open area	开放区域
 Open connection point {} ({})	开放的连接点 {}（{}）
 OpenDocument file	OpenDocument 文件
@@ -1433,6 +1441,7 @@ PCT loop {}: devices not in the schematic yet: {}	PCT 回路 {}：设备尚未�
 PCT loops	PCT 回路
 PDF document	PDF 文档
 PDF document (bookmarks, linked cross references)	PDF 文档（书签、链接的交叉引用）
+PDF document with its linked documents (ZIP)	PDF 文档及其链接的文档 (ZIP)
 PDM	PDM
 PDM documents and metadata (JSON)	PDM 文档和元数据 (JSON)
 PE	PE
@@ -1490,6 +1499,7 @@ Page {}: its enclosure no longer exists	页 {}：其机柜已不存在
 Page {}: mounting layout pages stay in the main project	页 {}：安装布局页保留在主项目中
 Page {}: pages of the panel layout and of buildings stay in their project	页 {}：安装板布局页和建筑页保留在其项目中
 Page {}: unknown symbol {}	页 {}：未知符号 {}
+Pages as PDF documents (ZIP)	页面作为 PDF 文档 (ZIP)
 Pages of subproject {} cannot be taken out again	子项目 {} 的页不能再次移出
 Panel 1	机柜 1
 Panel 2	机柜 2
@@ -1523,6 +1533,7 @@ Passing NO contact, both directions	瞬时常开触点，双向
 Passing NO contact, on actuation	瞬时常开触点，动作时
 Passing NO contact, on release	瞬时常开触点，释放时
 Passive components	无源元件
+Password a reader asks for before it opens the PDF, in letters, digits and signs of the English keyboard; the file is encrypted with AES-256 (not with pdfa)	打开 PDF 前阅读器要求输入的密码，由英文键盘上的字母、数字和符号组成；文件使用 AES-256 加密（不能与 pdfa 同时使用）
 Performance level (PL)	性能等级 (PL)
 Permitted (s)	允许时间 (s)
 Phase (L)	相线 (L)
@@ -1549,6 +1560,7 @@ Pins	引脚
 Pipe	管道
 Piston diameter	活塞直径
 Piston rod diameter	活塞杆直径
+Placed macros	已放置的宏
 Planned	已计划
 Plant	工厂
 Plant number	工厂编号
@@ -1972,6 +1984,7 @@ Signal name	信号名称
 Signed by	签名人
 Signed on	签名日期
 Silencer	消声器
+Simulation {}, step {}: stopped within {}, the circuit and the program of the PLC have too much to compute; the steps after it are not played	仿真 {}，步骤 {}：停在 {}，电路和 PLC 程序的计算量过大；其后的步骤不再执行
 Simulation {}, step {}: the current of {} is {} A, expected less than {} A	仿真 {}，步骤 {}：{} 的电流为 {} A，预期小于 {} A
 Simulation {}, step {}: the current of {} is {} A, expected more than {} A	仿真 {}，步骤 {}：{} 的电流为 {} A，预期大于 {} A
 Simulation {}, step {}: the power of {} is {} W, expected less than {} W	仿真 {}，步骤 {}：{} 的功率为 {} W，预期小于 {} W
@@ -1982,6 +1995,7 @@ Simulation {}, step {}: {} cannot be operated by hand	仿真 {}，步骤 {}：{}
 Simulation {}, step {}: {} does not turn forward	仿真 {}，步骤 {}：{} 未正转
 Simulation {}, step {}: {} does not turn in reverse	仿真 {}，步骤 {}：{} 未反转
 Simulation {}, step {}: {} does not work, expected to work	仿真 {}，步骤 {}：{} 未工作，预期应工作
+Simulation {}, step {}: {} goes beyond the {} s a scenario may take; the steps from here on are not played	仿真 {}，步骤 {}：{} 超过了一个场景允许的 {} s；从此处起的步骤不再执行
 Simulation {}, step {}: {} is not a device of the circuit	仿真 {}，步骤 {}：{} 不是电路中的设备
 Simulation {}, step {}: {} is off, expected on	仿真 {}，步骤 {}：{} 为关，预期为开
 Simulation {}, step {}: {} is on, expected off	仿真 {}，步骤 {}：{} 为开，预期为关
@@ -2080,7 +2094,6 @@ Structure identifiers	结构标识符
 Structure overview	结构标识符概览
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 版的子类：-KF1 继电器、-QA1 接触器、-SF1 按钮
 Subgroup	子组
-Subnet mask	子网掩码
 Subproject {} is already out	子项目 {} 已移出
 Subproject {} is being edited outside (since {})	子项目 {} 正在外部编辑（自 {} 起）
 Subproject {} was not taken out of this project	子项目 {} 不是从此项目移出的
@@ -2175,12 +2188,15 @@ Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）
 Text file	文本文件
+Text of the bookmark of every page with the placeholders of title blocks, e.g. {sheet} {page.description}; {prop:…} for any property of the page or the project (default: the full page name and the description)	每页书签的文本，使用标题栏的占位符，例如 {sheet} {page.description}；{prop:…} 用于页面或项目的任何属性（默认：完整页名和描述）
 Text sizes are heights of the capitals (ISO 3098)	文本尺寸为大写字母高度 (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	附加放置的文本已丢弃, 因为其功能有其他文本: {}
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The DXF file contains nothing that can be imported	DXF 文件中没有可导入的内容
+The DXF file is incomplete: its end is missing	DXF 文件不完整: 缺少结尾
 The ID {} ({}) is used more than once	ID {}（{}）被多次使用
+The PDF can be read, printed and copied but not changed or commented; readers keep this rule, it is no lock (not with pdfa)	PDF 可以阅读、打印和复制，但不能更改或添加注释；这是阅读器遵守的规则，不是锁（不能与 pdfa 同时使用）
 The PDF has no pages that can be read	PDF 中没有可读取的页
 The PLC has no input or output {}	PLC 没有输入或输出 {}
 The answer is OK, Not OK or Not applicable, not {}	答案应为 OK、不合格或不适用，而不是 {}
@@ -2208,9 +2224,11 @@ The coordinates of the reference point {} are not valid	参考点 {} 的坐标�
 The corners of the plot boundary must be numbers	场地边界的角点必须是数字
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	场地的日光设定为某一时刻，但其参考点没有纬度和经度：无法确定太阳的位置
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	演示项目：PLC 输入和输出、带导轨、线槽和柜门设备的机柜布置、柜门线束和电机电缆。
+The drawing has more than {} points	图纸超过 {} 个点
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 页的图大于页的绘图区域：适合选项可将其缩小
 The embedded copy of the reference drawing is damaged	参考图纸的嵌入副本已损坏
 The embedded document {} is damaged	嵌入的文档 {} 已损坏
+The export lacks the linked file {}: it is not collected in the project	导出中缺少链接的文件 {}：它未收集到项目中
 The export profile {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	导出配置 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	观察者的眼睛至少距地面 300 mm，且位于天花板下方 {} mm 处
 The file is damaged or not a project of Elektroplanung	文件已损坏或不是 Elektroplanung 项目
@@ -2250,6 +2268,8 @@ The lock {} was left by a program that stopped and was taken over	锁 {} 由已�
 The loop does not end within a cycle	循环未在一个周期内结束
 The luminaire can hang 0 to {} mm below the ceiling	灯具可悬吊在天花板下方 0 到 {} mm
 The macro box has no items left	宏边框中已没有元素
+The macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The macro {} of the part has the name of another one in the standard {}: updating the macro boxes would replace its drawing	部件的宏 {} 与标准 {} 中的另一个宏同名：更新宏框会替换其图形
 The maintenance factor is above 0 and at most 1	维护系数大于 0 且至多为 1
 The matching key {} cannot be computed for {}: {}	匹配键 {} 无法为 {} 计算：{}
 The median illuminance outside is 0 or above	室外照度中位数为 0 或更大
@@ -2259,6 +2279,7 @@ The middle of the item would not be on its support	元件的中心将不在其�
 The middle of the task area has to lie in the floor plan of {}	任务区的中心必须位于 {} 的平面图内
 The missing history of {} library items was added to the master library	已将 {} 个库条目缺少的历史添加到主库
 The next free id is already in use	下一个空闲 ID 已被占用
+The number of the simulation step is too large: {}	仿真步骤中的数值过大：{}
 The numbering scheme chosen for the revision index is in no standard of the project any more and does not apply: choose another one, or restore its file	为修订索引选择的编号方案已不在项目的任何标准中，不再适用：请选择其他方案或恢复其文件
 The numbering scheme of the kind {} comes from standard {}, further down the list than {}	类型 {} 的编号方案来自标准 {}，在列表中位于 {} 之后
 The numbering scheme of the kind {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	类型 {} 的编号方案来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
@@ -2279,6 +2300,7 @@ The pages were changed after the submission; submit the revision again	提交后
 The pairs the current passes through name connection point {}, which the definition does not have	电流通过的连接点对中有定义没有的连接点 {}
 The part numbers {} differ only in case	部件编号 {} 仅大小写不同
 The part {} belongs in {}	部件 {} 应位于 {}
+The password of a PDF takes up to 127 letters, digits and signs of the English keyboard	PDF 的密码最多包含 127 个英文键盘上的字母、数字和符号
 The plot boundary crosses itself	场地边界自相交
 The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点
@@ -2288,6 +2310,7 @@ The project cannot send its library items to its own folder	项目不能将其�
 The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
+The project has no linked files collected in it	项目中没有已收集的链接文件
 The project has no panel layout	项目没有安装板布局
 The project has no report blocks	项目中没有报表块
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	该项目的文件格式为 {}，由较新版本的 OpenECraft 写入；此版本（{}）最多可打开文件格式 {}。请更新 OpenECraft 以打开它。
@@ -2319,6 +2342,7 @@ The scale must be greater than 0	比例必须大于 0
 The scheme has the column {} twice	方案中列 {} 出现两次
 The scheme needs a name	方案需要名称
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
+The simulation stopped at {} s in the step {}: the circuit and the program of the PLC have too much to compute. Wait for a shorter time or give the PLC a longer cycle	仿真在 {} s 时停在步骤 {}：电路和 PLC 程序的计算量过大。请缩短等待时间或加长 PLC 的周期
 The slanted walls of {} rooms: they got corners at right angles	{} 个房间的斜墙：已改为直角
 The subproject needs a name	子项目需要名称
 The symbol has no connection points.	该符号没有连接点。
@@ -2355,6 +2379,7 @@ This format needs a page	此格式需要一个页
 This is subproject {} of {}	这是 {1} 的子项目 {0}
 This project is not a subproject	此项目不是子项目
 Threads	螺纹
+Three links on every symbol: left to the next place of its device, right to the one before, in the middle to the main function, from there to the page of the device (with device_pages)	每个符号上有三个链接：左侧到其设备的下一个位置，右侧到上一个位置，中间到主功能，再从主功能到设备页（使用 device_pages 时）
 Through hole	通孔
 Through hole with nut	带螺母的通孔
 Through-beam receiver, 3-wire	对射式接收器，3 线制
@@ -2363,7 +2388,6 @@ Through-beam sensor, 3-wire	对射式传感器，3 线制
 Through-beam sensor, 4-wire	对射式传感器，4 线制
 Through-beam transmitter	对射式发射器
 Thyristor	晶闸管
-Tightening torque	拧紧力矩
 Tilted on a flat roof	平屋顶上倾斜安装
 Time a key point stays marked after the pointer left it	指针离开后关键点保持标记的时间
 Time function	时间功能
@@ -2384,6 +2408,7 @@ Timer relay coil, off-delay	时间继电器线圈，断电延时
 Timer relay coil, on-delay	时间继电器线圈，通电延时
 Title block {} comes from standard {}, further down the list than {}	标题栏 {} 来自标准 {}，在列表中位于 {} 之后
 Title blocks and report forms	标题栏和报表表单
+Title page	标题页
 To order	待订购
 To the left	向左
 To the right	向右
@@ -2466,6 +2491,8 @@ Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown mounting point: {}	未知的安装点：{}
 Unknown object: {}	未知对象：{}
 Unknown order of the bookmarks: {}	未知的书签排列：{}
+Unknown placeholder {} in the file name	文件名中有未知的占位符 {}
+Unknown placeholder {} in the text of the bookmarks	书签文本中有未知的占位符 {}
 Unknown revision	未知修订
 Unknown settings level: {}	未知的设置级别：{}
 Unknown symbol '{}'	未知符号“{}”
@@ -2544,6 +2571,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	�
 Where {} wires that end on a reference continue: no reference of the other sheet points back	{} 根在引用处结束的导线在哪里继续：另一页没有指回的引用
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	另一页上哪个引用接续导线：{} 对引用已按顺序连接
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最新修订的批准者（审阅）；{rev.2.approved_by}：再前一次
+Whole drawing	整个图纸
 Winding connection	绕组接法
 Wire assigned to unknown cable {}	导线分配给了未知电缆 {}
 Wire colour GNYE is reserved for protective conductors ({})	导线颜色 GNYE 专用于保护导体（{}）
@@ -2565,6 +2593,7 @@ Wiring machine job list (CSV)	导线加工机作业清单 (CSV)
 Wiring marks	接线标记
 Wiring problem {} – {}: {}	接线问题 {} – {}：{}
 With the reference drawings themselves (with reference)	包括参考图纸本身（含引用）
+With the step {} the simulated time is longer than the {} s one call or scenario may take	加上步骤 {}，仿真时间超过了一次调用或一个场景允许的 {} s
 Within a suite, free-standing	柜列中间，落地式
 Within a suite, wall mounted	柜列中间，壁挂式
 Within a suite, wall mounted, roof covered	柜列中间，壁挂式，顶部遮盖
@@ -2602,7 +2631,7 @@ coding key	编码键
 contains	包含
 cooling unit {} W	冷却装置 {} W
 cut from {} to {} poles	从 {} 极截短为 {} 极
-devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data	devices (默认), connections, terminals, cables, plugs, plc, pages, parts, inspection 或 inspection_data
+devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects	devices (默认), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data 或 objects
 direct (no ducts)	直接（无线槽）
 disturbing	干扰
 does not contain	不包含
@@ -2762,6 +2791,7 @@ yellow	黄色
 {} is no ID: an ID is a whole number of a client and a counter	{} 不是 ID：ID 是由客户端和计数器组成的整数
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面
 {} is no luminaire for the ceiling	{} 不是天花板灯具
+{} is no structure: enter it as =A1+CAB1	{} 不是结构：请按 =A1+CAB1 的形式输入
 {} is no valid name: letters, digits and _, not starting with a digit	{} 不是有效名称：只能使用字母、数字和 _，且不能以数字开头
 {} is not a busbar machine	{} 不是母线加工机
 {} is not a column of the report	{} 不是报表的列
@@ -2928,6 +2958,7 @@ yellow	黄色
 {}: not placed in the panel layout	{}：未在安装板布局中放置
 {}: only a single-line or overview symbol can be a further placement	{}: 只有单线符号或概览符号可以作为附加放置
 {}: only terminals on schematic pages have levels ({})	{}：只有原理图页上的端子才有层（{}）
+{}: open the project and save it before the folder is reorganised	{}：重新组织文件夹之前，请打开项目并保存
 {}: operations per year needed for the B10d of {}	{}：计算 {} 的 B10d 需要每年操作次数
 {}: part {} is not in the project parts	{}：部件 {} 不在项目部件中
 {}: part {} is not in the project parts (Parts management › synchronize)	{}：部件 {} 不在项目部件中（部件管理 › 同步）

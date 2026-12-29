@@ -1,6 +1,7 @@
 //! Project-wide find and replace window (Edit › Find, Ctrl+F).
 
 use openecraft_i18n::{tr, tr_fmt};
+use openecraft_ui::row_menu::{self, Offered};
 use crate::session::Session;
 use super::edit_copy;
 use crate::dock::{LeftTab, Pane, ToolPane};
@@ -238,6 +239,7 @@ fn hits_ui(ui: &mut egui::Ui, session: &Session, st: &mut FindUi) -> (Option<(us
             }
             let mut clicked = None;
             for (i, h) in st.hits.iter().enumerate() {
+                let menu = row_menu::begin(ui, (h.page, h.item, &h.text));
                 if h.key.is_empty() {
                     ui.label("");
                 } else {
@@ -258,7 +260,7 @@ fn hits_ui(ui: &mut egui::Ui, session: &Session, st: &mut FindUi) -> (Option<(us
                 let text = if shown { RichText::new(&h.text).strong() } else { RichText::new(&h.text) };
                 let row = match (page, h.page, pane_of(h.kind)) {
                     (Some((p, _)), ..) => {
-                        let link = ui.link(text);
+                        let link = ui.link(text).offered(tr("Show"));
                         if link.clicked() {
                             jump = Some((p, h.item));
                             clicked = Some(i);
@@ -266,7 +268,7 @@ fn hits_ui(ui: &mut egui::Ui, session: &Session, st: &mut FindUi) -> (Option<(us
                         link
                     }
                     (None, None, Some(pane)) => {
-                        let link = ui.link(text).on_hover_text(tr("Not on a page: shows it in its pane"));
+                        let link = ui.link(text).on_hover_text(tr("Not on a page: shows it in its pane")).offered(tr("Show"));
                         if link.clicked() {
                             show = Some(pane);
                         }
@@ -278,6 +280,7 @@ fn hits_ui(ui: &mut egui::Ui, session: &Session, st: &mut FindUi) -> (Option<(us
                     row.scroll_to_me(Some(egui::Align::Center));
                 }
                 ui.end_row();
+                menu.end(ui);
             }
             st.scroll = false;
             if clicked.is_some() {

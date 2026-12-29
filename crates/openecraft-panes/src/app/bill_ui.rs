@@ -7,6 +7,7 @@ use openecraft_analysis::bill::{groups, restarts, without_device, Group, GroupBy
 use openecraft_api::Plugins;
 use openecraft_i18n::{lang, tr, tr_fmt, Lang};
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu::{self, Offered};
 use openecraft_ui::part_editor::drag_row;
 use serde_json::json;
 
@@ -186,6 +187,7 @@ fn line_ui(ui: &mut egui::Ui, l: &Line, group: &str, typed_item: &mut Option<(St
     let item = l.item.map(|n| format!("{n}.   ")).unwrap_or_default();
     let head = format!("{item}{} {}   {}   {}", amount(l.quantity), l.unit, l.part, l.description);
     let mut numbered = None;
+    let menu = row_menu::begin(ui, ("bill line", group, &l.part));
     let r = egui::CollapsingHeader::new(head.trim_end()).id_salt(("bill_line", group, &l.part)).show(ui, |ui| {
         let data = [&l.manufacturer, &l.type_number].into_iter().filter(|t| !t.is_empty()).cloned().collect::<Vec<_>>().join(" · ");
         if !data.is_empty() {
@@ -204,6 +206,16 @@ fn line_ui(ui: &mut egui::Ui, l: &Line, group: &str, typed_item: &mut Option<(St
             ui.weak(tr_fmt!("Contains {} × {}", amount(*n), part));
         }
     });
+    // The entries of the first device, whose row is not drawn while the line is closed.
+    if let (None, Some(u)) = (&r.body_returned, l.uses.first()) {
+        if r.header_response.chosen(tr("Show")) {
+            out.jump = Some(u.tag.clone());
+        }
+        if u.index > 0 && r.header_response.chosen(tr("Replace the part…")) {
+            out.replace = Some((u.tag.clone(), l.part.clone()));
+        }
+    }
+    menu.end(ui);
     if !l.known {
         r.header_response.on_hover_text(tr("The project has no data of this part"));
     }
@@ -211,6 +223,7 @@ fn line_ui(ui: &mut egui::Ui, l: &Line, group: &str, typed_item: &mut Option<(St
 }
 
 fn use_ui(ui: &mut egui::Ui, l: &Line, u: &Use, typed: &mut Option<(String, usize, u32)>, done: &mut Option<(String, usize, u32)>, out: &mut BillOut) {
+    let menu = row_menu::begin(ui, ("use", &u.tag, u.index));
     ui.horizontal(|ui| {
         if u.index == 0 {
             ui.label(amount(u.quantity)).on_hover_text(tr("Counted from the terminal strip"));
@@ -232,13 +245,14 @@ fn use_ui(ui: &mut egui::Ui, l: &Line, u: &Use, typed: &mut Option<(String, usiz
                 ui.weak(format!("= {}", amount(u.quantity))).on_hover_text(tr("Counted once per terminal of the strip"));
             }
         }
-        if ui.link(RichText::new(&u.tag).monospace()).on_hover_text(tr("Shows the device")).clicked() {
+        if ui.link(RichText::new(&u.tag).monospace()).on_hover_text(tr("Shows the device")).offered(tr("Show")).clicked() {
             out.jump = Some(u.tag.clone());
         }
         if u.index > 0 && icons::button(ui, Icon::ReplaceSymbol, tr("Replace the part…")).clicked() {
             out.replace = Some((u.tag.clone(), l.part.clone()));
         }
     });
+    menu.end(ui);
 }
 
 #[cfg(test)]

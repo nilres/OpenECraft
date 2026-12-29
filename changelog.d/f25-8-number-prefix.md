@@ -1,0 +1,1 @@
+- **Copies that count the number in front of the letters:** *Device tags…* lets a copy of `-3M1` become `-4M1` instead of the next `-M` tag.

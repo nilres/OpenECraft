@@ -12,10 +12,13 @@
 //!   folder is no project and no other program opens it. Of one that could not be written whole, or named within a
 //!   minute, the files of the job are removed, no others, and the session stays where it was.
 //! - A folder that holds a project is saved over as one step (`store::fold`): a crash leaves the one or the other project.
+//!   The journal lines of the replaced project that no fold wrote end with that step (`ProjectFolder::save_over`).
 //!   What another program changes there before the project moved is read first ([`Seen`]).
 //! - The front end writes a file (it keeps the backup); its edits since stay unsaved. The job looks whether another program
 //!   changed the file since ([`Known`]) and then writes nothing: the front end asks ([`Session::take_file_changed`]).
 //! - A branch shown is written on as ever, and left once the project moves.
+//! - A session that follows a host stays its guest until the move. A host that goes meanwhile is followed or replaced
+//!   after it ([`Session::leave_guest`]).
 //! - Files another program changed in the folder of before are read first ([`Session::settle_foreign`]), so that the
 //!   new folder has them.
 //! - The session does not move while an edit is open, a job changes the files of its folder, or it
@@ -56,8 +59,7 @@ pub struct Known {
 /// after it. How many files of a split project another program changed and were kept, and what the user has to know.
 pub type WriteFile = Box<dyn FnOnce(&Path, &Project, &mut Known) -> Result<(usize, Option<String>), String> + Send>;
 
-/// Looks at the project in the place of a Save as in the job, right before it is written over; an error: it stays as it is.
-pub type LastLook = Box<dyn FnOnce() -> Result<(), String> + Send>;
+pub use openecraft_core::store::layout::LastLook;
 
 /// What the job of a Save as does.
 type Work = Box<dyn FnOnce(&mut Writer) -> (Result<(), String>, Written) + Send>;
@@ -142,6 +144,8 @@ impl Place {
         let fresh = &entries[entries.partition_point(|e| e.seq <= self.step)..];
         // The log starts anew with a replacement.
         self.gap |= last < self.step || fresh.first().is_some_and(|e| e.seq > self.step + 1);
+        // What other programs changed has no line with its values.
+        self.gap |= fresh.iter().any(|e| !local::sent(&e.txn));
         self.steps.extend(fresh.iter().map(|e| (e.seq, local::step_txn(e))));
         self.step = last;
     }
@@ -177,8 +181,8 @@ impl Session {
     /// moves there once the folder is written, and [`Session::take_saved_as`] tells what came of it.
     /// An edit still open is committed first, as for a Save. A folder that holds a project is saved over.
     /// False, with nothing done, where the caller has to save itself: without a runner, for another kind of
-    /// file or the project's own folder, for a session that follows a host, and where files of the folder have to be
-    /// read or written first.
+    /// file or the project's own folder, and where files of the folder have to be read or written first.
+    /// A session that follows a host stays its guest until then: the host gets the edits made meanwhile as ever.
     pub fn save_as_beside(&mut self, path: &str) -> bool {
         self.save_as_beside_if(path, None)
     }
@@ -186,8 +190,7 @@ impl Session {
     /// [`Session::save_as_beside`] with a last `look` at a project that is there already.
     pub fn save_as_beside_if(&mut self, path: &str, look: Option<LastLook>) -> bool {
         let manifest = PathBuf::from(path);
-        let own = [self.stored_at.clone(), self.branches_manifest()].iter().flatten().any(|at| *at == manifest);
-        if own || !layout::is_manifest(&manifest) || !self.may_save_as() {
+        if self.is_own_folder(&manifest) || !layout::is_manifest(&manifest) || !self.may_save_as() {
             return false;
         }
         let fs = self.place_files();
@@ -225,8 +228,8 @@ impl Session {
 
     fn may_save_as(&mut self) -> bool {
         self.take_merged();
-        let here = self.runner.is_some() && self.guest.is_none() && self.unhosted.is_none();
-        here && !self.files_held() && !self.lost && self.foreign.is_none() && !self.is_saving()
+        let here = self.runner.is_some() && self.unhosted.is_none();
+        here && !self.files_held() && !self.lost && self.foreign.is_none() && !self.saves_here()
     }
 
     /// `id`: the project ID of the place, if it has one.
@@ -245,7 +248,8 @@ impl Session {
 
     /// Starts the Save as asked for once no fold is written and no edit is open.
     pub(super) fn start_save_as(&mut self) {
-        if self.folding.is_some() || self.has_open_ops() {
+        // The project leaves the folder once it is taken over.
+        if self.folding.is_some() || self.taking.is_some() || self.has_open_ops() {
             return;
         }
         let Some(mut due) = self.save_as_due.take() else { return };
@@ -287,14 +291,11 @@ impl Session {
                 Box::new(move |_| (write_new(&folder, &manifest, &project).map(|_| ()), Written::default()))
             }
             Kind::Over(look) => {
-                let look = look.take();
+                let look = look.take().unwrap_or_else(|| Box::new(|| Ok(())));
                 Box::new(move |writer| {
-                    if let Err(why) = look.map_or(Ok(()), |look| look()) {
-                        return (Err(why), Written::default());
-                    }
                     writer.set_origin(Origin::Editor);
                     writer.command = "save".into();
-                    match open_folder(&fs, &manifest, own_fs).and_then(|mut folder| folder.save_with(&project, Some(writer))) {
+                    match open_folder(&fs, &manifest, own_fs).and_then(|mut folder| folder.save_over_if(&project, Some(writer), look)) {
                         Ok(saved) => (Ok(()), Written { foreign: saved.foreign, seen: Some(Seen::of(&*fs, &manifest)), ..Written::default() }),
                         Err(why) => (Err(why), Written::default()),
                     }
@@ -325,7 +326,7 @@ impl Session {
         let job = runner.start("", move |_| {
             let (result, mut placed) = openecraft_i18n::with_lang(lang, || work(&mut writer));
             placed.kind = result.as_ref().err().map(|why| kind_of(why));
-            Folded { result: result.map(|_| None).map_err(Into::into), seq: None, writer, saved: false, failed: None, placed }
+            Folded { result: result.map(|_| None).map_err(Into::into), seq: None, writer, saved: false, kept: 0, held: None, failed: None, placed, stopped: false }
         });
         self.folding = Some(Folding::of_place(job, committed, self.history.rev, place));
         self.take_folded();
@@ -349,7 +350,8 @@ impl Session {
     /// Why the files another program changed could not be read.
     fn foreign_unread(&self) -> String {
         let file = self.stored_at.as_ref().map(|at| at.display().to_string()).or_else(|| self.file_name.clone()).unwrap_or_default();
-        self.save_error.clone().unwrap_or_else(|| openecraft_i18n::tr_fmt!("Cannot write {}: {}", file, openecraft_i18n::tr("another program changed it")))
+        // The first is told and gone once a frame has shown it.
+        self.save_error.clone().or_else(|| self.fold_error.clone()).unwrap_or_else(|| openecraft_i18n::tr_fmt!("Cannot write {}: {}", file, openecraft_i18n::tr("another program changed it")))
     }
 
     /// The manifest a Save as beside the window writes, until the project moved there.
@@ -516,7 +518,7 @@ impl Session {
 
     /// What came of a save beside the window waits to be told ([`Session::take_saved`], [`Session::take_saved_as`]).
     pub fn save_untold(&self) -> bool {
-        self.saved_as.is_some() || self.saved_beside.is_some()
+        self.saved_as.is_some() || self.saved_beside.is_some() || matches!(self.kept, Some(reading::Kept::Over(..)))
     }
 
     /// The last Save as beside the window failed, and nobody took that yet ([`Session::take_saved_as`]).
@@ -535,7 +537,7 @@ impl Session {
     /// again and the changes made here since are made on it, as after a merge of git ([`Session::take_in_kept`]).
     fn keep_foreign(&mut self, written: Arc<Project>, wrote: &Written) {
         if wrote.foreign > 0 {
-            self.foreign = Some(Foreign { base: written, files: wrote.foreign, unread: true });
+            self.foreign = Some(Foreign { held: written, files: wrote.foreign, unread: true, met: false });
         }
     }
 
@@ -614,6 +616,11 @@ impl Session {
         }
         self.seen_file = None;
         self.attach(from, Some(base), resend);
+        // The conflicts that wait are asked for in the new folder too.
+        self.known.clear();
+        if let Err(e) = self.keep_undecided() {
+            self.replay_notes.push(e);
+        }
         // A folder this session wrote first is no older project.
         self.agree_raise();
         if touched && self.unhosted.is_none() {
@@ -625,7 +632,7 @@ impl Session {
             return;
         }
         // No state of the project is in the files; the fold compares the whole project.
-        self.saved = None;
+        (self.saved, self.lined) = (None, false);
         if self.guest.is_some() {
             return;
         }
@@ -642,9 +649,9 @@ impl Session {
     /// The files of the folder the project moved to may have changes of another program: they are read before a fold, or
     /// now for a session that follows it.
     fn read_again(&mut self, files: usize) {
-        let (Some(base), Some(manifest)) = (self.stored.clone(), self.stored_at.clone()) else { return };
+        let (Some(held), Some(manifest)) = (self.stored.clone(), self.stored_at.clone()) else { return };
         if self.guest.is_none() {
-            self.foreign = Some(Foreign { base, files, unread: true });
+            self.foreign = Some(Foreign { held, files, unread: true, met: false });
             return;
         }
         let dir = manifest.parent().unwrap_or(Path::new(""));

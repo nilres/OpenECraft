@@ -259,8 +259,17 @@ impl Draw for PlotDraw<'_> {
     fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
         self.inner.measure(part, text, size)
     }
+    fn measure_to(&self, text: &str, ends: &[usize], size: f32) -> Vec<f32> {
+        self.inner.measure_to(text, ends, size)
+    }
+    fn links(&self) -> bool {
+        self.inner.links()
+    }
     fn link_url(&mut self, min: P, max: P, url: &str) {
         self.inner.link_url(min, max, url);
+    }
+    fn link_document(&mut self, min: P, max: P, name: &str) {
+        self.inner.link_document(min, max, name);
     }
     fn image(&mut self, img: &crate::model::ImageItem) {
         self.inner.image(img);

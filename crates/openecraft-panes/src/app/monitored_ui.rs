@@ -6,6 +6,7 @@ use openecraft_analysis::monitored::{amount, compare, Monitor};
 use openecraft_api::Plugins;
 use openecraft_i18n::tr;
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu::{self, Offered};
 use serde_json::{json, Value};
 
 /// A field of an entry that is typed into.
@@ -71,12 +72,14 @@ pub fn monitored_pane(session: &mut Session, plugins: &Plugins, st: &mut Monitor
             egui::CollapsingHeader::new(tr("Used, but not on the list")).id_salt("unlisted").default_open(true).show(ui, |ui| {
                 egui::Grid::new("unlisted_parts").num_columns(3).striped(true).spacing([12.0, 4.0]).show(ui, |ui| {
                     for (part, used) in &found.unlisted {
+                        let menu = row_menu::begin(ui, ("unlisted", part));
                         ui.monospace(part);
                         ui.label(amount(*used));
-                        if ui.small_button(tr("Monitor")).on_hover_text(tr("Puts the part on the list with the number used")).clicked() {
+                        if ui.small_button(tr("Monitor")).on_hover_text(tr("Puts the part on the list with the number used")).offered(tr("Monitor")).clicked() {
                             asked = Some(("set_monitored_part", json!({ "part": part, "allowed": used.ceil().max(0.0) as u32 })));
                         }
                         ui.end_row();
+                        menu.end(ui);
                     }
                 });
             });
@@ -103,6 +106,7 @@ fn entries(ui: &mut egui::Ui, session: &Session, st: &mut MonitoredUi, found: &M
         }
         ui.end_row();
         for (i, e) in session.prj.monitored_parts.iter().enumerate() {
+            let menu = row_menu::begin(ui, ("monitored", row_menu::content(e)));
             let sum = found.of(&e.part);
             text_field(ui, &mut st.typed, i, Field::Part, &e.part, 170.0, &mut asked);
             let mut allowed = st.allowed.filter(|a| a.0 == i).map_or(e.allowed, |a| a.1);
@@ -133,6 +137,7 @@ fn entries(ui: &mut egui::Ui, session: &Session, st: &mut MonitoredUi, found: &M
                 asked = Some(("remove_monitored_part", json!({ "index": i + 1 })));
             }
             ui.end_row();
+            menu.end(ui);
         }
     });
     // The places after a removed entry have moved up.

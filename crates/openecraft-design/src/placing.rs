@@ -41,12 +41,12 @@ pub fn row(def: &SymbolDef, inst: &SymbolInst, to: P, area: R) -> Vec<P> {
 
 /// The tag the next symbol of a row, placed at `pos`, has to take: that of the `first` one, whose
 /// strip or device it belongs to. `None` when it finds its own: a device, a PLC card or a channel
-/// (the card may be full), a connection point in a device box, and without a tag `given` what the
+/// (the card may be full), a connection point or PLC point in a device box, and without a tag `given` what the
 /// search direction finds.
 pub fn next_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P, first: &str, given: bool) -> Option<String> {
     let own = match def.func {
         Func::Main { .. } => true,
-        Func::Plc => def.plc_channel.is_some() || !def.plc_channels.is_empty(),
+        Func::Plc => def.plc_channel.is_some() || !def.plc_channels.is_empty() || !given && device_boxes::tag_at(prj, page, pos).is_some(),
         Func::Connection if !given => device_boxes::tag_at(prj, page, pos).is_some(),
         _ => false,
     };

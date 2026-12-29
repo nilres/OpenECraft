@@ -1,0 +1,1 @@
+- **Terminal diagram, terminal strip overview and bill of materials faster in large projects:** these reports, and the search for the device upstream and the residual current device of each circuit, read the pages, the potentials and the connections once instead of once for every strip, terminal or device. The tables are the same.

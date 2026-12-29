@@ -5,6 +5,7 @@
 2D front view: {} elements	2D 正视图：{} 个元素
 3D model: {} triangles, {} × {} × {} mm	3D 模型：{} 个三角形，{} × {} × {} mm
 A catalog id must not be empty or contain blanks	目录标识不能为空，也不能包含空格
+A confirmed save is not in the files yet, the server keeps trying: {}	已确认的保存尚未写入文件，服务器会继续重试：{}
 A directory id must not be empty or contain blanks or ':'	目录服务 ID 不能为空，也不能包含空格或“:”
 A grant needs a user or a group	授权需要用户或组
 A group name must not be empty or contain ':'	组名不能为空，也不能包含“:”
@@ -13,6 +14,7 @@ A part number must not be empty or start or end with blanks	部件编号不能�
 A project names who changed it last.	项目会注明最后更改它的人。
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	角色是一组权限。授权为用户或组授予项目上的角色（* 和 ? 为通配符，* 表示全部）；拒绝授权会收回该角色的权限，无论其他授权给予什么。
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	角色是一组权限。授权为用户或组授予某个制造商的部件上的角色（* 和 ? 为通配符，* 表示全部）；拒绝授权会收回该角色的权限，无论其他授权给予什么。
+A save failed, the stored project is unchanged: {}	保存失败，已保存的项目未更改：{}
 A user name must not be empty or contain blanks	用户名不能为空，也不能包含空格
 A workspace named {} exists already	名为 {} 的工作区已存在
 A workspace needs a name	工作区需要一个名称
@@ -192,6 +194,8 @@ Feed-through terminal	直通端子
 Female insert	母头插芯
 Field distribution device	现场分配器
 Files and history ({} files)	文件和历史记录（{} 个文件）
+Files another program changed and a save changed too are to be replaced by the project of the server: {}	同时被其他程序和保存更改的文件将被服务器的项目替换：{}
+Files another program changed and a save changed too were replaced by the project of the server, also where a note before this one says that its version is kept: {}	同时被其他程序和保存更改的文件已被服务器的项目替换，即使之前的说明称保留其版本也是如此：{}
 Files larger than {} MB are not stored: {}	大于 {} MB 的文件不会保存：{}
 Filter fan	过滤风扇
 Filter sessions…	筛选会话…

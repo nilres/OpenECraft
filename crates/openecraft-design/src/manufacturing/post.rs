@@ -5,8 +5,9 @@
 
 use crate::manufacturing::machines::ToolExt;
 use super::machines::{Dialect, Machine};
-use super::num;
-use super::strategy::{OpKind, Plan};
+use super::{contour, num, template};
+use super::strategy::{OpKind, Operation, Plan};
+use crate::model::manufacturing::ContourMove;
 use crate::geom::P;
 use std::fmt::Write;
 
@@ -23,9 +24,15 @@ pub fn thread_pitch(thread: &str) -> f32 {
     }
 }
 
-/// File name of a program: `CAB1_plate.nc`, `CAB1_door_left.nc`.
+/// The extension of the programs of a machine.
+pub fn extension(m: &Machine) -> String {
+    let own = Some(m).filter(|m| m.dialect == Dialect::Template).and_then(|m| template::Template::parse(&m.template).ok());
+    own.map_or_else(|| m.dialect.extension().to_string(), |t| t.extension)
+}
+
+/// File name of a program: `CAB1_plate.nc`, `CAB1_door_left.nc`, or as the machine names its programs.
 pub fn file_name(plan: &Plan, m: &Machine) -> String {
-    format!("{}_{}.{}", super::file_stem(&plan.enclosure), plan.sheet, m.dialect.extension())
+    format!("{}.{}", plan.program, extension(m))
 }
 
 /// The program of a plan for its machine.
@@ -35,6 +42,7 @@ pub fn program(plan: &Plan, m: &Machine) -> String {
         Dialect::Heidenhain => heidenhain(plan, m),
         Dialect::Punch => punch(plan, m),
         Dialect::Csv => csv(plan, m),
+        Dialect::Template => template::program(plan, m),
     }
 }
 
@@ -47,16 +55,30 @@ fn tool_label(m: &Machine, n: u32) -> String {
 }
 
 /// Spindle speed for a tool (cutting speed 25 m/min for drills and mills).
-fn speed(m: &Machine, n: u32) -> u32 {
+pub(super) fn speed(m: &Machine, n: u32) -> u32 {
     let d = m.tool_by_number(n).map(|t| t.diameter).unwrap_or(5.0).max(1.0);
     ((25_000.0 / (std::f32::consts::PI * d)) / 10.0).round() as u32 * 10
 }
+
+/// The path of the tool `n` in a milling operation, in pieces between its holding tabs, or on them in a rework.
+pub(super) fn pieces(o: &Operation, m: &Machine, n: u32) -> Vec<Vec<ContourMove>> {
+    let d = m.tool_by_number(n).map(|t| t.diameter).unwrap_or(0.0);
+    let path = contour::tool_path(o, d).unwrap_or_default();
+    if o.rework { contour::tab_pieces(&path, &o.tabs) } else { contour::pieces(&path, &o.tabs) }
+}
+
+/// What the control shows before the rework of the holding tabs.
+const REWORK_NOTE: &str = "REWORK CUTS THE TABS: BREAK OUT OR HOLD THE PIECES FIRST";
 
 fn iso(plan: &Plan, m: &Machine) -> String {
     let mut out = String::from("%\n");
     let _ = writeln!(out, "O0001 (OPENECRAFT {} {})", plan.enclosure, plan.sheet.to_uppercase());
     let _ = writeln!(out, "(SHEET {} X {} X {})", num(plan.width), num(plan.height), num(plan.thickness));
     out.push_str("G21 G90 G17 G40 G49 G80\nG0 Z50\n");
+    if plan.is_rework() {
+        // A piece still in the sheet comes loose when its last tab is cut: the operator decides how it is held.
+        let _ = writeln!(out, "M0 ({REWORK_NOTE})");
+    }
     let depth = num(-(plan.thickness + 1.0));
     let mut tool = None;
     let mut cycle = "";
@@ -89,7 +111,7 @@ fn iso(plan: &Plan, m: &Machine) -> String {
                     let _ = writeln!(out, "X{x} Y{y}");
                 }
             }
-            OpKind::MillCircle { diameter } => {
+            OpKind::MillCircle { diameter } if o.tabs.is_empty() => {
                 if !cycle.is_empty() {
                     out.push_str("G80\n");
                     cycle = "";
@@ -98,7 +120,7 @@ fn iso(plan: &Plan, m: &Machine) -> String {
                 let start = num(o.pos.x + r);
                 let _ = writeln!(out, "G0 X{start} Y{y}\nG0 Z2\nG1 Z{depth} F{}\nG2 X{start} Y{y} I{} J0\nG0 Z50", num(m.feed / 2.0), num(-r));
             }
-            OpKind::MillRect { w, h } => {
+            OpKind::MillRect { w, h } if o.tabs.is_empty() => {
                 if !cycle.is_empty() {
                     out.push_str("G80\n");
                     cycle = "";
@@ -109,26 +131,32 @@ fn iso(plan: &Plan, m: &Machine) -> String {
                 let (x0, x1, y0, y1) = (num(o.pos.x - hw), num(o.pos.x + hw), num(cy - hh), num(cy + hh));
                 let _ = writeln!(out, "G0 X{x0} Y{y0}\nG0 Z2\nG1 Z{depth} F{}\nG1 X{x1} F{}\nY{y1}\nX{x0}\nY{y0}\nG0 Z50", num(m.feed / 2.0), num(m.feed));
             }
-            OpKind::MillContour { path, .. } => {
+            OpKind::MillCircle { .. } | OpKind::MillRect { .. } | OpKind::MillContour { .. } => {
                 if !cycle.is_empty() {
                     out.push_str("G80\n");
                     cycle = "";
                 }
-                let Some(start) = path.first() else { continue };
-                let (x, y) = xy(plan, start.to);
-                let _ = writeln!(out, "G0 X{x} Y{y}\nG0 Z2\nG1 Z{depth} F{}", num(m.feed / 2.0));
-                let mut feed = format!(" F{}", num(m.feed));
-                for w in path.windows(2) {
-                    let (from, to) = (w[0].to, w[1].to);
-                    let (x, y) = xy(plan, to);
-                    let _ = match w[1].centre {
-                        // The centre from the start of the arc.
-                        Some(c) => writeln!(out, "G{} X{x} Y{y} I{} J{}{feed}", if w[1].clockwise { 2 } else { 3 }, num(c.x - from.x), num(from.y - c.y)),
-                        None => writeln!(out, "G1 X{x} Y{y}{feed}"),
-                    };
-                    feed.clear();
+                let pieces = pieces(o, m, n);
+                for (i, path) in pieces.iter().enumerate() {
+                    let (x, y) = xy(plan, path[0].to);
+                    // Over a tab the tool stays low.
+                    let _ = if i == 0 { writeln!(out, "G0 X{x} Y{y}\nG0 Z2") } else { writeln!(out, "G0 Z2\nG0 X{x} Y{y}") };
+                    let _ = writeln!(out, "G1 Z{depth} F{}", num(m.feed / 2.0));
+                    let mut feed = format!(" F{}", num(m.feed));
+                    for w in path.windows(2) {
+                        let (from, to) = (w[0].to, w[1].to);
+                        let (x, y) = xy(plan, to);
+                        let _ = match w[1].centre {
+                            // The centre from the start of the arc.
+                            Some(c) => writeln!(out, "G{} X{x} Y{y} I{} J{}{feed}", if w[1].clockwise { 2 } else { 3 }, num(c.x - from.x), num(from.y - c.y)),
+                            None => writeln!(out, "G1 X{x} Y{y}{feed}"),
+                        };
+                        feed.clear();
+                    }
                 }
-                out.push_str("G0 Z50\n");
+                if !pieces.is_empty() {
+                    out.push_str("G0 Z50\n");
+                }
             }
             _ => {}
         }
@@ -143,10 +171,13 @@ fn iso(plan: &Plan, m: &Machine) -> String {
 
 fn heidenhain(plan: &Plan, m: &Machine) -> String {
     let mut lines: Vec<String> = Vec::new();
-    let pgm = super::file_stem(&format!("{}_{}", plan.enclosure, plan.sheet)).to_uppercase();
+    let pgm = super::file_stem(&plan.program).to_uppercase();
     lines.push(format!("BEGIN PGM {pgm} MM"));
     lines.push(format!("BLK FORM 0.1 Z X+0 Y+0 Z-{}", num(plan.thickness)));
     lines.push(format!("BLK FORM 0.2 X+{} Y+{} Z+0", num(plan.width), num(plan.height)));
+    if plan.is_rework() {
+        lines.push(format!("STOP M0 ; {REWORK_NOTE}"));
+    }
     let depth = num(plan.thickness + 1.0);
     let sign = |v: f32| if v < 0.0 { format!("-{}", num(-v)) } else { format!("+{}", num(v)) };
     let mut tool = None;
@@ -165,7 +196,7 @@ fn heidenhain(plan: &Plan, m: &Machine) -> String {
         let (x, y) = (o.pos.x, plan.height - o.pos.y);
         match &o.kind {
             OpKind::Drill { .. } | OpKind::Tap { .. } => lines.push(format!("L X{} Y{} R0 FMAX M99", sign(x), sign(y))),
-            OpKind::MillCircle { diameter } => {
+            OpKind::MillCircle { diameter } if o.tabs.is_empty() => {
                 let r = (diameter - m.tool_by_number(n).map(|t| t.diameter).unwrap_or(0.0)) / 2.0;
                 lines.push(format!("L X{} Y{} R0 FMAX", sign(x + r), sign(y)));
                 lines.push(format!("L Z-{depth} F{}", num(m.feed / 2.0)));
@@ -173,7 +204,7 @@ fn heidenhain(plan: &Plan, m: &Machine) -> String {
                 lines.push(format!("C X{} Y{} DR- F{}", sign(x + r), sign(y), num(m.feed)));
                 lines.push("L Z+50 R0 FMAX".into());
             }
-            OpKind::MillRect { w, h } => {
+            OpKind::MillRect { w, h } if o.tabs.is_empty() => {
                 let d = m.tool_by_number(n).map(|t| t.diameter).unwrap_or(0.0);
                 let (hw, hh) = ((w - d) / 2.0, (h - d) / 2.0);
                 lines.push(format!("L X{} Y{} R0 FMAX", sign(x - hw), sign(y - hh)));
@@ -184,23 +215,30 @@ fn heidenhain(plan: &Plan, m: &Machine) -> String {
                 lines.push(format!("L Y{}", sign(y - hh)));
                 lines.push("L Z+50 R0 FMAX".into());
             }
-            OpKind::MillContour { path, .. } => {
-                let Some(start) = path.first() else { continue };
+            OpKind::MillCircle { .. } | OpKind::MillRect { .. } | OpKind::MillContour { .. } => {
                 let at = |q: P| format!("X{} Y{}", sign(q.x), sign(plan.height - q.y));
-                lines.push(format!("L {} R0 FMAX", at(start.to)));
-                lines.push(format!("L Z-{depth} F{}", num(m.feed / 2.0)));
-                let mut feed = format!(" F{}", num(m.feed));
-                for step in &path[1..] {
-                    match step.centre {
-                        Some(c) => {
-                            lines.push(format!("CC {}", at(c)));
-                            lines.push(format!("C {} DR{}{feed}", at(step.to), if step.clockwise { "-" } else { "+" }));
-                        }
-                        None => lines.push(format!("L {}{feed}", at(step.to))),
+                let pieces = pieces(o, m, n);
+                for (i, path) in pieces.iter().enumerate() {
+                    if i > 0 {
+                        lines.push("L Z+2 R0 FMAX".into());
                     }
-                    feed.clear();
+                    lines.push(format!("L {} R0 FMAX", at(path[0].to)));
+                    lines.push(format!("L Z-{depth} F{}", num(m.feed / 2.0)));
+                    let mut feed = format!(" F{}", num(m.feed));
+                    for step in &path[1..] {
+                        match step.centre {
+                            Some(c) => {
+                                lines.push(format!("CC {}", at(c)));
+                                lines.push(format!("C {} DR{}{feed}", at(step.to), if step.clockwise { "-" } else { "+" }));
+                            }
+                            None => lines.push(format!("L {}{feed}", at(step.to))),
+                        }
+                        feed.clear();
+                    }
                 }
-                lines.push("L Z+50 R0 FMAX".into());
+                if !pieces.is_empty() {
+                    lines.push("L Z+50 R0 FMAX".into());
+                }
             }
             _ => {}
         }
@@ -243,7 +281,7 @@ fn punch(plan: &Plan, m: &Machine) -> String {
 
 /// Neutral operation list (one row per operation).
 fn csv(plan: &Plan, m: &Machine) -> String {
-    let mut out = String::from("Enclosure;Face;Machine;Seq;Item;Operation;Tool;X;Y;Diameter;Width;Height;Thread;Hits;Angle;Radius;Shape\n");
+    let mut out = String::from("Enclosure;Face;Machine;Seq;Item;Operation;Tool;X;Y;Diameter;Width;Height;Thread;Hits;Angle;Radius;Shape;Tabs\n");
     for o in &plan.ops {
         let (x, y) = xy(plan, o.pos);
         let tool = o.tool.map(|n| format!("T{n} {}", tool_label(m, n))).unwrap_or_default();
@@ -259,7 +297,8 @@ fn csv(plan: &Plan, m: &Machine) -> String {
             OpKind::MillContour { angle, radius, shape, .. } => (num(*angle), num(*radius), shape.key()),
             _ => (String::new(), String::new(), ""),
         };
-        let _ = writeln!(out, "{};{};{};{};{};{};{tool};{x};{y};{d};{w};{h};{thread};{hits};{angle};{radius};{shape}", plan.enclosure, plan.sheet, m.id, o.seq, o.item, o.kind.key());
+        let tabs = if o.tabs.is_empty() { String::new() } else { o.tabs.len().to_string() };
+        let _ = writeln!(out, "{};{};{};{};{};{};{tool};{x};{y};{d};{w};{h};{thread};{hits};{angle};{radius};{shape};{tabs}", plan.enclosure, plan.sheet, m.id, o.seq, o.item, o.kind.key());
     }
     out
 }
@@ -268,11 +307,17 @@ fn csv(plan: &Plan, m: &Machine) -> String {
 fn manual_comments(out: &mut String, plan: &Plan, fmt: impl Fn(&str) -> String) {
     for o in plan.ops.iter().filter(|o| o.tool.is_none()) {
         let (x, y) = xy(plan, o.pos);
-        let what = match &o.kind {
-            OpKind::Stud { thread } => format!("STUD {thread} X{x} Y{y}"),
-            OpKind::Manual { what } => format!("MANUAL {} X{x} Y{y}", what.replace('Ø', "D")),
-            _ => continue,
-        };
-        let _ = writeln!(out, "{}", fmt(&what));
+        if let Some(what) = manual_text(o, &x, &y) {
+            let _ = writeln!(out, "{}", fmt(&what));
+        }
+    }
+}
+
+/// What a program says of an operation that is not done on the machine.
+pub(super) fn manual_text(o: &Operation, x: &str, y: &str) -> Option<String> {
+    match &o.kind {
+        OpKind::Stud { thread } => Some(format!("STUD {thread} X{x} Y{y}")),
+        OpKind::Manual { what } => Some(format!("MANUAL {} X{x} Y{y}", what.replace('Ø', "D"))),
+        _ => None,
     }
 }

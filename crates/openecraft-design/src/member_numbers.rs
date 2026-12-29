@@ -3,208 +3,15 @@
 //! terminals of N and PE. [`plan_terminals`] and [`plan_pins`] say what would change, which the
 //! dialogs show; [`number_terminals`] and [`number_pins`] change it.
 
-use openecraft_base::enum_keys;
-use openecraft_i18n::{tr, tr_const, tr_fmt};
+use crate::model::plc_hw::numbering::is_numbered;
+use openecraft_i18n::tr_fmt;
 use crate::model::potentials::PotentialKind;
 use crate::model::*;
 use crate::netlist::{Connection, Netlist, PinRef};
 use crate::{plugs, strips};
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-/// The sequence the numbers are given in.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum Sequence {
-    /// That of the strip or plug.
-    #[default]
-    Order,
-    /// Page by page, from left to right and top to bottom; what is on no page yet comes last.
-    Page,
-    /// The lowest level of all blocks first, then the next one.
-    Level,
-    /// By the external cables and the order of their cores; what has no cable comes last.
-    Cable,
-}
-
-impl Sequence {
-    pub const ALL: [Sequence; 4] = [Sequence::Order, Sequence::Page, Sequence::Level, Sequence::Cable];
-    pub const KEYS: [&'static str; Self::ALL.len()] = enum_keys!(Self);
-
-    pub const fn key(self) -> &'static str {
-        match self {
-            Sequence::Order => "order",
-            Sequence::Page => "page",
-            Sequence::Level => "level",
-            Sequence::Cable => "cable",
-        }
-    }
-
-    pub fn title(self) -> &'static str {
-        tr(match self {
-            Sequence::Order => tr_const!("In the order shown"),
-            Sequence::Page => tr_const!("Page by page"),
-            Sequence::Level => tr_const!("Level by level"),
-            Sequence::Cable => tr_const!("By external cables"),
-        })
-    }
-}
-
-/// What becomes of a designation that is more than a number (`PE`, `4+`).
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum Letters {
-    /// It stays.
-    #[default]
-    Skip,
-    /// Its first number is replaced, the rest stays; one without a number gets one in front.
-    /// Terminals one after the other with the same number and different letters keep one number.
-    Keep,
-    /// The number takes its place.
-    Replace,
-}
-
-impl Letters {
-    pub const ALL: [Letters; 3] = [Letters::Skip, Letters::Keep, Letters::Replace];
-    pub const KEYS: [&'static str; Self::ALL.len()] = enum_keys!(Self);
-
-    pub const fn key(self) -> &'static str {
-        match self {
-            Letters::Skip => "skip",
-            Letters::Keep => "keep",
-            Letters::Replace => "replace",
-        }
-    }
-
-    pub fn title(self) -> &'static str {
-        tr(match self {
-            Letters::Skip => tr_const!("Leave these designations"),
-            Letters::Keep => tr_const!("Keep the letters, renew the number"),
-            Letters::Replace => tr_const!("Replace by the number"),
-        })
-    }
-}
-
-/// How the levels of a terminal block are counted.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum Levels {
-    /// Levels that share a designation keep sharing one, the others get their own.
-    #[default]
-    Designation,
-    /// One number for the block.
-    Block,
-    /// A number for every level.
-    Each,
-}
-
-impl Levels {
-    pub const ALL: [Levels; 3] = [Levels::Designation, Levels::Block, Levels::Each];
-    pub const KEYS: [&'static str; Self::ALL.len()] = enum_keys!(Self);
-
-    pub const fn key(self) -> &'static str {
-        match self {
-            Levels::Designation => "designation",
-            Levels::Block => "block",
-            Levels::Each => "each",
-        }
-    }
-
-    pub fn title(self) -> &'static str {
-        tr(match self {
-            Levels::Designation => tr_const!("One number per designation"),
-            Levels::Block => tr_const!("One number per block"),
-            Levels::Each => tr_const!("A number for every level"),
-        })
-    }
-}
-
-/// What becomes of the terminals or pins of a conductor (N, PE).
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum Conductor {
-    /// Numbered like the others.
-    #[default]
-    Number,
-    /// They keep their designation, and a number is left out for each.
-    Count,
-    /// They keep their designation and take no number.
-    Skip,
-}
-
-impl Conductor {
-    pub const ALL: [Conductor; 3] = [Conductor::Number, Conductor::Count, Conductor::Skip];
-    pub const KEYS: [&'static str; Self::ALL.len()] = enum_keys!(Self);
-
-    pub const fn key(self) -> &'static str {
-        match self {
-            Conductor::Number => "number",
-            Conductor::Count => "count",
-            Conductor::Skip => "skip",
-        }
-    }
-
-    pub fn title(self) -> &'static str {
-        tr(match self {
-            Conductor::Number => tr_const!("Number like the others"),
-            Conductor::Count => tr_const!("Leave, but count"),
-            Conductor::Skip => tr_const!("Leave out"),
-        })
-    }
-}
-
-/// The rule of a numbering. The default is 1, 2, 3 … in the order of the strip or plug.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Numbering {
-    pub start: u32,
-    pub step: u32,
-    pub prefix: String,
-    pub suffix: String,
-    pub sequence: Sequence,
-    pub letters: Letters,
-    pub levels: Levels,
-    pub n: Conductor,
-    pub pe: Conductor,
-    /// Only designations with a `?`, the place of a number not given yet.
-    pub open_only: bool,
-    /// Numbers below the highest one in use are taken when they are free; else the numbering
-    /// goes on after the highest number of what is not numbered.
-    pub fill_gaps: bool,
-    /// The strip or plug is sorted by its new designations; else everything keeps its place.
-    pub sort: bool,
-}
-
-impl Default for Numbering {
-    fn default() -> Self {
-        Numbering {
-            start: 1,
-            step: 1,
-            prefix: String::new(),
-            suffix: String::new(),
-            sequence: Sequence::Order,
-            letters: Letters::Skip,
-            levels: Levels::Designation,
-            n: Conductor::Number,
-            pe: Conductor::Number,
-            open_only: false,
-            fill_gaps: true,
-            sort: false,
-        }
-    }
-}
-
-/// The highest start and step; what is numbered with them stays far below the largest number.
-pub const MAX_NUMBER: u32 = 1_000_000;
-
-impl Numbering {
-    /// Why no numbering can be made by this rule.
-    pub fn problem(&self) -> Option<String> {
-        if self.step == 0 || self.step > MAX_NUMBER || self.start > MAX_NUMBER {
-            return Some(tr_fmt!("The start is 0 to {}, the step 1 to {}", MAX_NUMBER, MAX_NUMBER));
-        }
-        // `@` begins the level of a terminal key, `?` marks a designation without a number.
-        [&self.prefix, &self.suffix].iter().any(|t| t.contains(['@', '?', ','])).then(|| tr("The prefix and the suffix cannot contain @, ? or a comma").to_string())
-    }
-
-    fn designation(&self, number: u64, before: &str, after: &str) -> String {
-        format!("{}{before}{number}{after}{}", self.prefix, self.suffix)
-    }
-}
+pub use crate::model::member_numbering::{Conductor, Letters, Levels, Numbering, Sequence, MAX_NUMBER};
 
 /// A terminal or pin that gets another designation.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -238,20 +45,23 @@ fn parts(label: &str) -> (&str, &str, &str) {
 }
 
 /// The new designations of `items` in the sequence `order` (`None`: it stays). What stays keeps
-/// its designation to itself, and so do the designations `taken`: their numbers are left out.
-fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -> Vec<Option<String>> {
+/// its designation to itself, and so do the designations `taken`: their numbers are left out, and a list of
+/// designations that has one of them is refused.
+fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -> Result<Vec<Option<String>>, String> {
+    let listed = !rule.designations.is_empty();
+    let by_letters = if listed { Letters::Replace } else { rule.letters };
     // The designation without the prefix and suffix an earlier numbering gave it.
     let bare = |i: usize| {
         let label = items[i].label.as_str();
         label.strip_prefix(rule.prefix.as_str()).and_then(|l| l.strip_suffix(rule.suffix.as_str())).filter(|l| !l.is_empty()).unwrap_or(label)
     };
     let split: Vec<(&str, &str, &str)> = (0..items.len()).map(|i| parts(bare(i))).collect();
-    let letters = |i: usize| if rule.letters == Letters::Replace { ("", "") } else { (split[i].0, split[i].2) };
+    let letters = |i: usize| if by_letters == Letters::Replace { ("", "") } else { (split[i].0, split[i].2) };
     let numbered: Vec<bool> = (0..items.len())
         .map(|i| {
             let it = &items[i];
             let open = !rule.open_only || it.label.contains('?');
-            it.chosen && open && it.conductor == Conductor::Number && (rule.letters != Letters::Skip || letters(i) == ("", ""))
+            it.chosen && open && it.conductor == Conductor::Number && (by_letters != Letters::Skip || letters(i) == ("", ""))
         })
         .collect();
     // Two terminals have one designation only as levels of a block whose bottom one has it too.
@@ -274,7 +84,7 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
                 Levels::Designation => g.iter().any(|&m| items[m].block == items[i].block && items[m].label == items[i].label),
                 Levels::Each => false,
             };
-            let run = last && rule.levels != Levels::Each && rule.letters == Letters::Keep && !split[i].1.is_empty() && !split[i].1.contains('?') && g.last().is_some_and(|&m| split[m].1 == split[i].1);
+            let run = last && rule.levels != Levels::Each && by_letters == Letters::Keep && !split[i].1.is_empty() && !split[i].1.contains('?') && g.last().is_some_and(|&m| split[m].1 == split[i].1);
             (together || run) && g.iter().all(|&m| letters(m) != letters(i) || may_share(i, m))
         };
         let count = groups.len();
@@ -285,6 +95,20 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
     }
     let mut used: HashSet<String> = taken.iter().cloned().collect();
     used.extend((0..items.len()).filter(|&i| !numbered[i]).map(|i| items[i].label.clone()));
+    let mut out = vec![None; items.len()];
+    if listed {
+        // What the list has nothing for stays as it is.
+        used.extend(groups.iter().skip(rule.designations.len()).flatten().map(|&i| items[i].label.clone()));
+        for (group, new) in groups.iter().zip(&rule.designations).filter(|(g, _)| !g.is_empty()) {
+            if used.contains(new) {
+                return Err(tr_fmt!("The designation {} of the list is that of one that is not numbered", new));
+            }
+            for &i in group {
+                out[i] = Some(new.clone()).filter(|n| *n != items[i].label);
+            }
+        }
+        return Ok(out);
+    }
     let (step, mut number) = (u64::from(rule.step.max(1)), u64::from(rule.start));
     if !rule.fill_gaps {
         let highest = (0..items.len()).filter(|&i| !numbered[i]).filter_map(|i| split[i].1.parse::<u64>().ok()).filter(|n| *n <= u64::from(u32::MAX)).max();
@@ -292,7 +116,6 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
             number += ((h - number) / step + 1) * step;
         }
     }
-    let mut out = vec![None; items.len()];
     for group in &groups {
         let name = |number: u64, i: usize| rule.designation(number, letters(i).0, letters(i).1);
         while group.iter().any(|&i| used.contains(&name(number, i))) {
@@ -305,7 +128,27 @@ fn assign(items: &[Item], order: &[usize], taken: &[String], rule: &Numbering) -
         }
         number += step;
     }
-    out
+    Ok(out)
+}
+
+/// The designations `names` (`None`: none for it) for the `items` to be numbered. What stays keeps its designation to
+/// itself, as in [`assign`]: a name it has already, or that comes twice, is refused.
+fn by_name(items: &[Item], names: Vec<Option<String>>, taken: &[String], rule: &Numbering) -> Result<Vec<Option<String>>, String> {
+    let named: Vec<Option<String>> = items
+        .iter()
+        .zip(names)
+        .map(|(it, name)| name.filter(|_| it.chosen && it.conductor == Conductor::Number && (!rule.open_only || it.label.contains('?'))))
+        .collect();
+    let mut used: HashSet<&str> = taken.iter().map(String::as_str).chain(items.iter().zip(&named).filter(|(_, n)| n.is_none()).map(|(it, _)| it.label.as_str())).collect();
+    for (i, name) in named.iter().enumerate() {
+        let Some(name) = name else { continue };
+        // The levels of a block may share one.
+        let shared = (0..i).any(|k| items[k].block == items[i].block && items[k].level != items[i].level && named[k].as_ref() == Some(name));
+        if !used.insert(name) && !shared {
+            return Err(tr_fmt!("The parts give the designation {} more than once, or one that is not numbered has it; mark the rows to be numbered", name));
+        }
+    }
+    Ok(named.into_iter().zip(items).map(|(n, it)| n.filter(|n| *n != it.label)).collect())
 }
 
 /// The connection points where a cable lands, each with the place of the tag among the cables and
@@ -405,11 +248,11 @@ pub fn plan_terminals(prj: &Project, nl: &Netlist, conns: &[Connection], strip: 
             level: t.level,
             block,
             conductor: conductor(prj, nl, strips::symbol_at(prj, t.page, t.sym), rule),
-            chosen: only.is_empty() || only.contains(&t.id),
+            chosen: (only.is_empty() || only.contains(&t.id)) && !(rule.keep_plc && is_numbered(prj, strips::symbol_at(prj, t.page, t.sym))),
         })
         .collect();
     let places: Vec<(usize, usize, u8)> = list.iter().map(|t| (t.page, t.sym, t.level)).collect();
-    let new = assign(&items, &sequence(prj, conns, &places, rule.sequence), &[], rule);
+    let new = if rule.by_part { by_name(&items, strips::areas::designations(prj, strip), &[], rule)? } else { assign(&items, &sequence(prj, conns, &places, rule.sequence), &[], rule)? };
     Ok(list.into_iter().zip(new).filter_map(|(t, new)| new.map(|new| Change { symbols: vec![(t.page, t.sym, t.id)], old: t.label, new })).collect())
 }
 
@@ -425,14 +268,19 @@ fn relabel(prj: &mut Project, changes: &[Change]) {
 /// jumpers stay on their terminals, and so does the order unless the rule sorts it.
 pub fn number_terminals(prj: &mut Project, nl: &Netlist, conns: &[Connection], strip: &str, only: &[u64], rule: &Numbering) -> Result<Vec<Change>, String> {
     let changes = plan_terminals(prj, nl, conns, strip, only, rule)?;
+    put_terminals(prj, strip, &changes, rule.sort);
+    Ok(changes)
+}
+
+/// Gives the terminals of `strip` their new designations, in the order of these with `sort`, else in the order they had.
+pub(crate) fn put_terminals(prj: &mut Project, strip: &str, changes: &[Change], sort: bool) {
     let before = strips::all_terminals(prj, strip);
-    relabel(prj, &changes);
-    if rule.sort {
+    relabel(prj, changes);
+    if sort {
         strips::set_order(prj, strip, &[]);
     } else if strips::all_terminals(prj, strip).iter().map(|t| t.id).ne(before.iter().map(|t| t.id)) {
         strips::keep_order(prj, &before);
     }
-    Ok(changes)
 }
 
 /// The pins of `plug` that get another designation by `rule`, in plug order, as
@@ -462,7 +310,7 @@ pub fn plan_pins(prj: &Project, nl: &Netlist, conns: &[Connection], plug: &str, 
             level: 1,
             block: i,
             conductor: conductor(prj, nl, &prj.pages[all[0].page].symbols[all[0].sym], rule),
-            chosen: only.is_empty() || all.iter().any(|p| only.contains(&p.id)),
+            chosen: (only.is_empty() || all.iter().any(|p| only.contains(&p.id))) && !(rule.keep_plc && all.iter().any(|p| is_numbered(prj, &prj.pages[p.page].symbols[p.sym]))),
         })
         .collect();
     // Pins of a definition that no symbol shows have their designations too.
@@ -470,14 +318,48 @@ pub fn plan_pins(prj: &Project, nl: &Netlist, conns: &[Connection], plug: &str, 
     let theirs = plugs::mating(prj, plug).into_iter().flat_map(|other| plugs::designations(prj, &other).into_iter().chain(open(&other)).collect::<Vec<_>>());
     let taken: Vec<String> = theirs.chain(open(plug)).filter(|l| !pins.iter().any(|(label, _)| label == l)).collect();
     let places: Vec<(usize, usize, u8)> = pins.iter().map(|(_, all)| (all[0].page, all[0].sym, 1)).collect();
-    let new = assign(&items, &sequence(prj, conns, &places, rule.sequence), &taken, rule);
+    let new = if rule.by_part {
+        let mut names = plugs::part_designations(prj, plug).into_iter();
+        by_name(&items, items.iter().map(|_| names.next()).collect(), &taken, rule)?
+    } else {
+        assign(&items, &sequence(prj, conns, &places, rule.sequence), &taken, rule)?
+    };
     Ok(pins.into_iter().zip(new).filter_map(|((old, all), new)| new.map(|new| Change { symbols: all.iter().map(|p| (p.page, p.sym, p.id)).collect(), old, new })).collect())
+}
+
+/// Numbers the pasted terminals and pins `ids` by `rule`, each strip and plug by itself; what was there keeps its
+/// designation, and everything its place. N and PE are known by their symbols, as a paste is not wired yet.
+pub(crate) fn number_pasted(prj: &mut Project, ids: &[u64], rule: &Numbering) {
+    let mut tags: BTreeMap<(String, bool), Vec<u64>> = BTreeMap::new();
+    for s in prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| ids.contains(&s.id)) {
+        let terminal = prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == crate::symbols::Func::Terminal);
+        tags.entry((s.tag.clone(), terminal)).or_default().push(s.id);
+    }
+    for ((tag, terminal), ids) in tags {
+        let plan = if terminal { plan_terminals } else { plan_pins };
+        if let Ok(changes) = plan(prj, &Netlist::default(), &[], &tag, &ids, rule) {
+            relabel(prj, &changes);
+        }
+    }
+}
+
+/// The numbering schemes of the project and its standards by name.
+pub fn schemes(prj: &Project) -> Vec<&crate::model::member_numbering::MemberNumbering> {
+    let mut all = prj.resolved_items(crate::model::member_numbering::KIND, |s| s.member_numbering);
+    all.sort_by(|a, b| a.name.cmp(&b.name));
+    all
 }
 
 /// Numbers the pins of `plug` ([`plan_pins`]) and returns what changed. The pins of a coupled
 /// counterpart that mate with them take the same designations, so that they still mate.
 pub fn number_pins(prj: &mut Project, nl: &Netlist, conns: &[Connection], plug: &str, only: &[u64], rule: &Numbering) -> Result<Vec<Change>, String> {
     let changes = plan_pins(prj, nl, conns, plug, only, rule)?;
+    put_pins(prj, plug, &changes, rule.sort);
+    Ok(changes)
+}
+
+/// Gives the pins of `plug` and those that mate with them their new designations ([`number_pins`]).
+pub(crate) fn put_pins(prj: &mut Project, plug: &str, changes: &[Change], sort: bool) {
     let mate = plugs::mating(prj, plug);
     let mates: Vec<Change> = mate
         .iter()
@@ -485,7 +367,7 @@ pub fn number_pins(prj: &mut Project, nl: &Netlist, conns: &[Connection], plug: 
         .filter_map(|p| changes.iter().find(|c| c.old == p.label && !c.old.contains('?')).map(|c| Change { symbols: vec![(p.page, p.sym, p.id)], ..c.clone() }))
         .collect();
     let before: Vec<(&str, Vec<plugs::Pin>)> = std::iter::once(plug).chain(mate.as_deref()).map(|t| (t, plugs::pins(prj, t))).collect();
-    relabel(prj, &changes);
+    relabel(prj, changes);
     relabel(prj, &mates);
     // The pins of the definitions and the contacts on them are renamed with their symbols.
     let renamed: BTreeMap<String, String> = changes.iter().filter(|c| !c.old.contains('?')).map(|c| (c.old.clone(), c.new.clone())).collect();
@@ -493,13 +375,12 @@ pub fn number_pins(prj: &mut Project, nl: &Netlist, conns: &[Connection], plug: 
         crate::model::plugs::rename_all_defined(prj, tag, &renamed);
     }
     for (tag, before) in before {
-        if rule.sort {
+        if sort {
             plugs::sort(prj, tag);
         } else if plugs::pins(prj, tag).iter().map(|p| p.id).ne(before.iter().map(|p| p.id)) {
             plugs::keep_order(prj, &before);
         }
     }
-    Ok(changes)
 }
 
 #[cfg(test)]

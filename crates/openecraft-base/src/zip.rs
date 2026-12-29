@@ -103,11 +103,24 @@ pub fn read_entry(bytes: &[u8], wanted: &str) -> Result<Option<Vec<u8>>, String>
     Ok(read_zip_where(bytes, MAX_UNPACKED, &|name| name == wanted)?.into_iter().next().map(|(_, data)| data))
 }
 
-fn read_zip_limited(bytes: &[u8], limit: usize) -> Result<Vec<(String, Vec<u8>)>, String> {
+/// The names of the entries of a ZIP archive (folders end with `/`), nothing unpacked.
+pub fn names(bytes: &[u8]) -> Result<Vec<String>, String> {
+    let names = std::cell::RefCell::new(Vec::new());
+    read_zip_where(bytes, 0, &|name| {
+        names.borrow_mut().push(name.to_string());
+        false
+    })?;
+    Ok(names.into_inner())
+}
+
+/// The files of a ZIP archive that unpacks to at most `limit` bytes.
+pub fn read_zip_limited(bytes: &[u8], limit: usize) -> Result<Vec<(String, Vec<u8>)>, String> {
     read_zip_where(bytes, limit, &|_| true)
 }
 
-fn read_zip_where(bytes: &[u8], limit: usize, wanted: &dyn Fn(&str) -> bool) -> Result<Vec<(String, Vec<u8>)>, String> {
+/// The files whose names `wanted` accepts, at most `limit` bytes unpacked; the others are
+/// left packed.
+pub fn read_zip_where(bytes: &[u8], limit: usize, wanted: &dyn Fn(&str) -> bool) -> Result<Vec<(String, Vec<u8>)>, String> {
     let damaged = || tr("The archive is damaged").to_string();
     let u16_at = |i: usize| bytes.get(i..i + 2).map(|b| u16::from_le_bytes([b[0], b[1]])).ok_or_else(damaged);
     let u32_at = |i: usize| bytes.get(i..i + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]])).ok_or_else(damaged);

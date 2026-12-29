@@ -189,3 +189,37 @@ fn what_is_drawn_new_belongs_to_the_variant_shown() {
     bind_new(&mut u, prims, pins, "B");
     assert_eq!((condition(&u.prims[prims]).as_str(), u.pins[pins].when.as_str()), ("variant = \"B\"", "variant = \"B\""));
 }
+
+#[test]
+fn the_contact_image_variant_is_kept_apart_from_the_letters() {
+    let mut u = valve();
+    let (made, _) = make(&mut u, Some("Image"), None, 1, false).unwrap();
+    assert_eq!((made.as_str(), letters(&u).concat().as_str(), all(&u).len(), has_contact_image(&u)), (CONTACT_IMAGE, "A", 2, true));
+    assert_eq!(drawn(&u, &[]), drawn(&valve(), &[]), "a placement draws what it did");
+    assert_eq!(drawn(&u, &[(INPUT, CONTACT_IMAGE)]).pins[0].pos, p(8.0, 0.0));
+    assert_eq!(make(&mut u, None, None, 0, false).unwrap().0, "B", "the next free letter");
+    assert_eq!(all(&u).concat(), "ABimage");
+    for _ in 0..6 {
+        make(&mut u, None, None, 0, false).unwrap();
+    }
+    assert_eq!((letters(&u).len(), all(&u).len()), (8, 9), "it is none of the eight");
+    assert!(make(&mut u, None, None, 0, false).is_err() && make(&mut u, Some("image"), None, 0, false).is_err());
+    assert!(set_default(&mut u, "image").is_err());
+
+    let mut prj = crate::model::Project::default();
+    prj.symbols.push(u.clone());
+    let mut key = "user:valve?variant=H".to_string();
+    for _ in 0..8 {
+        key = next_key(&prj, &key).unwrap();
+        assert!(!key.contains(CONTACT_IMAGE), "{key}");
+    }
+    assert_eq!(contact_image_key(&prj, "user:valve?usb=true&variant=C@0.5").as_deref(), Some("user:valve?usb=true&variant=image"));
+    assert_eq!(contact_image_key(&prj, "coil"), None);
+    assert!(not_placeable(&prj, "user:valve?variant=image").is_some() && not_placeable(&prj, "user:valve?variant=B").is_none() && not_placeable(&prj, "coil").is_none());
+
+    // Alone beside the drawing there was, its removal gives that one back.
+    let mut u = valve();
+    make(&mut u, Some("image"), None, 1, false).unwrap();
+    remove(&mut u, "image").unwrap();
+    assert_eq!(u, valve());
+}

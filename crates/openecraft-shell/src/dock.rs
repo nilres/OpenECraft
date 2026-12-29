@@ -98,6 +98,9 @@ pub enum ToolPane {
     FieldWiring,
     Buildings,
     Revisions,
+    /// The audit of the history of the project folder: who changed what, per object, page and
+    /// revision (roadmap 4.12).
+    History,
     Compare,
     /// What importing a file of another system into the open project would change.
     ImportPreview,
@@ -160,7 +163,7 @@ pub enum ToolPane {
 }
 
 impl ToolPane {
-    #[cfg(test)]
+    /// Every tool; the tests of the editor go through them too.
     pub const ALL: &[ToolPane] = &[
         ToolPane::Start,
         ToolPane::Help,
@@ -184,6 +187,7 @@ impl ToolPane {
         ToolPane::FieldWiring,
         ToolPane::Buildings,
         ToolPane::Revisions,
+        ToolPane::History,
         ToolPane::Compare,
         ToolPane::ImportPreview,
         ToolPane::ReplayConflicts,
@@ -296,7 +300,6 @@ pub enum Area {
 
 impl Pane {
     /// Every pane (View › Panes groups them: `menu_groups`).
-    #[cfg(test)]
     pub fn all() -> Vec<Pane> {
         let mut v = vec![Pane::Page];
         v.extend(LeftTab::ALL.map(Pane::Navigator));
@@ -661,7 +664,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
             tr_const!("Project data"),
             tools(&[T::Reports, T::BillOfMaterials, T::MonitoredParts, T::ReportBlocks, T::ReportDesigner, T::Tables, T::ObjectTable, T::ImportPreview, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
         ),
-        (tr_const!("Revisions"), tools(&[T::Revisions, T::Compare, T::ChangeRequests, T::Branches, T::Git])),
+        (tr_const!("Revisions"), tools(&[T::Revisions, T::History, T::Compare, T::ChangeRequests, T::Branches, T::Git])),
         (tr_const!("Tools"), tools(&[T::ReplayConflicts, T::Assistant, T::Electrical, T::Simulation, T::Timing, T::PlcProgram, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),
         (tr_const!("Master data"), tools(&[T::SymbolEditor, T::BulkReplace, T::Forms, T::LibraryItems, T::Standards, T::Macros, T::Parts, T::DataPortal, T::PropertyDatabase])),
         (tr_const!("Plugins"), tools(&[T::Scripts, T::PluginCommands, T::PluginPanes, T::Plugins])),

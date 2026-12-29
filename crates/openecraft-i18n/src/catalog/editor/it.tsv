@@ -50,6 +50,7 @@
 1 page copied to {}	1 pagina copiata in {}
 1 page copied to {}, with 1 definition it lacked	1 pagina copiata in {}, con 1 definizione che gli mancava
 1 page copied to {}, with {} definitions it lacked	1 pagina copiata in {}, con {} definizioni che gli mancavano
+1 page created	1 pagina creata
 1 project on the server	1 progetto sul server
 1 rail	1 guida
 1 reference drawing lost the link to its file: link it again.	1 disegno di riferimento ha perso il collegamento al suo file: collegalo di nuovo.
@@ -90,7 +91,6 @@ A format that gives true for the objects listed; empty: all of them	Un formato c
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Telaio dietro la porta che ruota sulle cerniere: fare clic sull'armadio nella vista 3D (o sulla faccia mostrata) per inserirlo, quindi trascinare le maniglie per spostarlo
 A further view of the model beside the others, at the same scale	Un'ulteriore vista del modello accanto alle altre, alla stessa scala
 A grid size the page keeps as its own; (your grid size): the page uses yours	Una dimensione della griglia che la pagina mantiene come propria; (la tua dimensione della griglia): la pagina usa la tua
-A heading cannot contain {}: {}	Un'intestazione non può contenere {}: {}
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Un grande testo su ogni pagina, ad es. BOZZA mentre si prepara una revisione; i testi accettano segnaposto, vuoto: nessun timbro.
 A level on top of the highest one	Un piano sopra il più alto
 A local file opens locally, a server project is opened on the project server again	Un file locale si apre in locale, un progetto del server viene riaperto sul server dei progetti
@@ -394,7 +394,6 @@ Built-in title blocks are read only – use “Copy as new” to make your own.	
 Bulk replace symbols	Sostituisci simboli in blocco
 Bundle Ø	Ø fascio
 Bus	Bus
-Bus system	Sistema bus
 Bus systems	Sistemi bus
 Bus topology	Topologia bus
 Busbar systems in the duct and rail totals	Sistemi di sbarre nei totali di canaline e guide
@@ -514,6 +513,7 @@ Class {}	Classe {}
 Classification	Classificazione
 Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it.	Claude Code, Claude Desktop, VS Code, Cursor e altri agenti possono usare il progetto aperto nell'editor tramite il Model Context Protocol. Vi accedono solo i programmi di questo computer che hanno il token.
 Clear	Cancella
+Clear fields	Svuota i campi
 Clear the search	Cancella la ricerca
 Clearance	Distanza minima
 Click	Clic
@@ -631,6 +631,7 @@ Compare with a revision, a checkpoint or another project file and take differenc
 Comparison scheme {}	Schema di confronto {}
 Compartments: {}	Scomparti: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Sigla completa: {}\nGli aspetti mancanti qui vengono presi dalla pagina (=funzione +luogo) o dal riquadro di struttura in cui si trova il simbolo.
+Completed planning data ({})	Dati di pianificazione completati ({})
 Concrete base	Base in calcestruzzo
 Condition (OPTION=value & …)	Condizione (OPTION=valore & …)
 Conductive frame	Telaio conduttivo
@@ -681,7 +682,6 @@ Copies the symbols of the plugins into the project library, where the Insert cen
 Copies to {}	Copia in {}
 Copper busbar system: click start and end point	Sistema di sbarre in rame: fai clic sul punto iniziale e finale
 Copy	Copia
-Copy / cut / paste (devices get new tags)	Copia / taglia / incolla (i dispositivi ricevono nuove sigle)
 Copy as new	Copia come nuovo
 Copy built-in…	Copia integrato…
 Copy of	Copia di
@@ -708,9 +708,11 @@ Create	Crea
 Create a building with rooms in the layout first.	Creare prima un edificio con locali nello spazio di montaggio.
 Create an enclosure in the panel layout first.	Crea prima un armadio nel layout quadro.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Crea un armadio o un locale (Spazio di montaggio › Nuovo armadio, Nuovo locale) per iniziare il layout di montaggio.
+Create and continue	Crea e continua
 Create and open	Crea e apri
 Create bus cables	Crea cavi bus
 Create draft	Crea bozza
+Create page	Crea pagina
 Create revision	Crea revisione
 Created	Creato
 Created on the server	Creato sul server
@@ -870,7 +872,6 @@ Digits	Cifre
 Dimension	Quota
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Pezzo a T direzionato: dove si incontrano tre conduttori, indica il dispositivo da cui partono i due fili del collegamento e l'ordine dei loro obiettivi
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Incrocio direzionato: collega i due conduttori che vi si incrociano; ciascuna estremità della sua linea è cablata prima dritta e poi trasversalmente
-Direction in a chain	Direzione nella catena
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Direzione del nord della griglia, in senso antiorario visto dall'alto dal retro dell'impianto (-z)
 Direction of view	Direzione dello sguardo
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Direzione verso cui sono rivolti i moduli, in senso antiorario visto dall'alto (0: verso il davanti)
@@ -963,6 +964,7 @@ Draw wires in their colour (also in PDF and SVG); saved with the project	Disegna
 Drawing (DXF, DWG)	Disegno (DXF, DWG)
 Drawing area {} x {} mm, column width {} mm	Area di disegno {} x {} mm, larghezza colonna {} mm
 Drawing as new page	Disegno come nuova pagina
+Drawing or image (DXF, DWG, SVG, PNG, JPEG)…	Disegno o immagine (DXF, DWG, SVG, PNG, JPEG)…
 Drawings and images (DXF, DWG, SVG, PNG, JPEG)	Disegni e immagini (DXF, DWG, SVG, PNG, JPEG)
 Drawn as a connection dot; the routing stays	Disegnato come punto di collegamento; l'instradamento resta
 Drawn form	Modulo disegnato
@@ -1034,7 +1036,6 @@ Empty: the title of the report	Vuoto: il titolo del report
 Enclosure system	Sistema di armadi
 Enclosure {} added	Armadio {} aggiunto
 Enclosure {} added in room {}	Armadio {} aggiunto nel locale {}
-Enclosure {} kg, mounted parts {} kg	Armadio {} kg, parti montate {} kg
 Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Armadi (+CAB1), dispositivi (-M1) e luoghi macchina (+M1) sui nodi
 Enclosures and rooms	Armadi e locali
 Enclosures, devices to place and placed devices	Armadi, dispositivi da posizionare e posizionati
@@ -1095,6 +1096,10 @@ Export library…	Esporta libreria…
 Export macros (JSON)…	Esporta macro (JSON)…
 Export marking (CSV)…	Esporta marcatura (CSV)…
 Export marking (Excel)…	Esporta marcatura (Excel)…
+Export profile	Profilo di esportazione
+Export profile {} deleted	Profilo di esportazione {} eliminato
+Export profile {} saved	Profilo di esportazione {} salvato
+Export profile {} saved, without the password	Profilo di esportazione {} salvato, senza la password
 Export settings…	Esporta impostazioni…
 Export symbol table (CSV)…	Esporta tabella dei simboli (CSV)…
 Export the messages as CSV	Esporta i messaggi come CSV
@@ -1130,6 +1135,7 @@ File {}	File {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	File di altri sistemi (CSV, JSON, KiCad, FreeCAD)
 Fill	Compila
 Fill and stroke	Riempimento e contorno
+Fill in the page names	Compila i nomi di pagina
 Fill:	Riempimento:
 Filled	Pieno
 Filled arrow	Freccia piena
@@ -1205,7 +1211,6 @@ Freeze route	Congela percorso
 From / to	Da / a
 From a region that contains it	Da una regione che lo contiene
 From a template file…	Da un file modello…
-From drawing or image…	Da disegno o immagine…
 From row to row; 0: free of shade in winter	Da fila a fila; 0: senza ombra in inverno
 From the 3D routing	Dal percorso 3D
 From the arrow	Dalla freccia
@@ -1368,7 +1373,6 @@ Identifiers of the structure management	Identificatori della gestione strutture
 Identifying letters	Lettere identificative
 Illuminance outside	Illuminamento esterno
 Image drawn when the part has no picture	Immagine disegnata quando l'articolo non ha un'immagine
-Images (PNG, JPEG)	Immagini (PNG, JPEG)
 Image…	Immagine…
 Import AutomationML…	Importa AutomationML…
 Import CSV / Excel…	Importa CSV / Excel…
@@ -1425,6 +1429,7 @@ In the middle of the first wire	Al centro del primo conduttore
 In the middle of the front or right slope, on a flat roof tilted towards the front; move it to its place	Al centro della falda anteriore o destra, su un tetto piano inclinato verso il davanti; spostalo al suo posto
 In the project	Nel progetto
 In the structure of the current page	Nella struttura della pagina corrente
+Include manually set numbers	Includi i numeri impostati manualmente
 Incoming point	Punto entrante
 Increment	Incremento
 Index	Indice
@@ -1470,6 +1475,7 @@ Inverter or charge controller (devices with PV input data)	Inverter o regolatore
 Isolines	Isolinee
 It stands through the working plane: the points in it are no part of the plane	Attraversa il piano di lavoro: i punti al suo interno non fanno parte del piano
 It takes the place of the bundled template of this name.	Sostituisce il modello incluso con questo nome.
+Item number	Numero di elemento
 Items copied: {}	Elementi copiati: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Elementi copiati: {} (dispositivi esclusi: {}, un dispositivo si posiziona una sola volta)
 Items cut: {}	Elementi tagliati: {}
@@ -1501,6 +1507,7 @@ Keep the luminaires on the ceiling	Mantieni gli apparecchi di illuminazione a so
 Keep the values	Mantieni i valori
 Keep this route when recalculating, as long as it is still possible	Mantieni questo percorso durante il ricalcolo, finché è ancora possibile
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantiene la pagina dov'è: i riferimenti incrociati e i salti dai navigatori aprono la destinazione in una seconda pagina
+Keeps the settings under this name, instead of those the profile of this name has; a password is never kept	Salva le impostazioni con questo nome, al posto di quelle del profilo con questo nome; una password non viene mai salvata
 Kept changes	Modifiche conservate
 Kept in the settings file of the user and used by every project.	Salvato nel file delle impostazioni dell'utente e usato da ogni progetto.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Salvate nel file delle impostazioni dell'utente. Un progetto può impostare un proprio numero di passi di annullamento; il nome e i progetti recenti sono impostazioni di questo computer.
@@ -1645,6 +1652,7 @@ Luminous flux this luminaire gives in emergency operation with an emergency unit
 Machining	Lavorazione
 Macro boxes	Riquadri macro
 Macro boxes ({})	Riquadri macro ({})
+Macro saved in the project only: it is pinned to General, and the macro library has another one of this name	Macro salvata solo nel progetto: è fissata a General e la libreria macro ne ha un'altra con questo nome
 Macro saved to the library	Macro salvata nella libreria
 Macro {} inserted as page {}	Macro {} inserita come pagina {}
 Macro {} saved	Macro {} salvata
@@ -1822,6 +1830,8 @@ New page	Nuova pagina
 New page after the current one	Nuova pagina dopo quella corrente
 New page from template	Nuova pagina da modello
 New page in this section	Nuova pagina in questa sezione
+New page with properties	Nuova pagina con proprietà
+New page with properties…	Nuova pagina con proprietà…
 New pages for every group (strip, plug, cable, device …)	Nuove pagine per ogni gruppo (morsettiera, connettore, cavo, dispositivo …)
 New partition	Nuovo divisorio
 New plate on stand-offs	Nuova piastra su distanziali
@@ -1864,6 +1874,7 @@ Newer in the project	Più recente nel progetto
 Newer in the target	Più recente nella destinazione
 Newer version: {}	Versione più recente: {}
 Next free contact numbers on this device	Prossimi numeri di contatto liberi su questo dispositivo
+Next free name	Prossimo nome libero
 Next handle of the layout item being moved or placed	Punto di presa successivo dell'elemento del layout spostato o posizionato
 Next item	Elemento successivo
 Next multiple of	Multiplo successivo di
@@ -1994,6 +2005,7 @@ Number cores	Numera anime
 Number devices	Numera dispositivi
 Number of points	Numero di punti
 Number prefix	Prefisso numero
+Number the copies…	Numera le copie…
 Number the legend	Numera la legenda
 Number the pages with every generation	Numerare le pagine a ogni generazione
 Number wires	Numera conduttori
@@ -2039,6 +2051,7 @@ Only rows that pass all filters are shown	Vengono mostrate solo le righe che sod
 Only the largest body	Solo il corpo più grande
 Only when filled	Solo se compilato
 Only while the messages are of an earlier state and the project as it is now is analysed	Solo finché i messaggi sono di uno stato precedente e il progetto com'è ora è analizzato
+Only within the structure	Solo all'interno della struttura
 Open a specific project	Apri un progetto specifico
 Open and save shared projects, lock pages	Apri e salva progetti condivisi, blocca pagine
 Open archive…	Apri archivio…
@@ -2123,7 +2136,6 @@ Otherwise from the plant layout, or next to the other line-ups	Altrimenti dal la
 Out since {} (pages locked)	Estratto dal {} (pagine bloccate)
 Outer diameter (e.g. 8 mm) or DN	Diametro esterno (ad es. 8 mm) o DN
 Outer walls	Pareti esterne
-Outgoing point	Punto uscente
 Outlets	Prese
 Outlets, switches, heating	Prese, interruttori, riscaldamento
 Outlines	Contorni
@@ -2289,6 +2301,7 @@ Placing symbols	Posizionare simboli
 Placing {}	Posizionamento di {}
 Placing {} devices in a row	Posizionamento di {} apparecchi in fila
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Pianifica i dispositivi nello schema unifilare, genera lo schema e mantieni entrambi sincronizzati
+Planned devices refined into a device that has their values, and the containers and segments with nothing else in them. The devices stay; the planned power and voltage go too.	Dispositivi pianificati perfezionati in un dispositivo che ha i loro valori, e i contenitori e segmenti che non contengono altro. I dispositivi restano; vengono eliminate anche la potenza e la tensione pianificate.
 Plant layout	Layout dell'impianto
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	Layout dell'impianto, rete dei percorsi cavi, pianificazione dei cavi di campo, collegamento equipotenziale e accessori per cavi
 Plant segments with planned devices before the schematic	Segmenti dell'impianto con dispositivi pianificati prima dello schema
@@ -3026,6 +3039,7 @@ Subproject {} inserted: {} pages replaced by {}	Sottoprogetto {} inserito: {} pa
 Subprojects	Sottoprogetti
 Subsystem {}	Sottosistema {}
 Subtotals	Subtotali
+Such as =A1+CAB1 or =A*, with the levels below. Parts, translations, property arrangements and page codes have no place in the structure and stay then.	Ad esempio =A1+CAB1 o =A*, con i livelli inferiori. Articoli, traduzioni, disposizioni delle proprietà e codici di pagina non hanno un posto nella struttura e quindi restano.
 Suggested texts	Testi suggeriti
 Sum of the prices	Somma dei prezzi
 Sums the column in a row below the last row of the report	Somma la colonna in una riga sotto l'ultima riga del report
@@ -3188,6 +3202,7 @@ The enclosure or room shown (its name) and its view: a face, the floor plan or 3
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	L'armadio è posizionato con il lato sinistro contro il lato destro di quello scelto; i conduttori passano tra di essi attraverso passaggi cavi
 The enclosures bayed with this one beside it, as they stand in the line-up	Gli armadi accostati a questo al suo fianco, come stanno nella fila
 The endpoint cannot start: {}	L'endpoint non può avviarsi: {}
+The export profile {} belongs to another export: choose another name	Il profilo di esportazione {} appartiene a un'altra esportazione: scegliere un altro nome
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	La faccia dell'armadio a cui la lamiera è parallela: la sua posizione e la sua distanza si misurano su quella faccia e a partire da essa
 The file could not be imported as parts.	Non è stato possibile importare il file come articoli.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Il file non è in nessuno dei formati da cui si leggono gli articoli: CSV, JSON, BMEcat, XML EPLAN, EDZ o il pacchetto ZIP di un configuratore di armadi.
@@ -3237,6 +3252,7 @@ The macro library has no macro of a whole page (Macros › Save page as macro…
 The macro wrote over values changed by hand: {}	La macro ha sovrascritto valori modificati a mano: {}
 The macro {} does not hold a whole page	La macro {} non contiene una pagina intera
 The main project is closed: nothing can be copied into it.	Il progetto principale è chiuso: non è possibile copiarvi nulla.
+The merge or update of a branch of {} needs your answer in the Project branches pane	L'unione o l'aggiornamento di un ramo di {} richiede una risposta nel riquadro Project branches
 The messages are those of an earlier state: check the project again before exporting them	I messaggi sono quelli di uno stato precedente: verifica di nuovo il progetto prima di esportarli
 The messages of the project check go along with the request	I messaggi della verifica del progetto accompagnano la richiesta
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Il centro della vista sulla pagina in mm dall'angolo superiore sinistro dell'area di disegno; altrimenti accanto alle altre viste
@@ -3344,7 +3360,6 @@ The room or luminaire picked in the lighting view: use, required illuminance, wo
 The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here	I locali di un livello con i loro apparecchi di illuminazione e l'illuminamento calcolato come mappa; gli apparecchi di illuminazione a soffitto si spostano qui
 The rooms of the level side by side; click the level again for all of the plant	I locali del piano affiancati; clicca di nuovo sul piano per tutto l'impianto
 The rooms with the illuminance and uniformity asked for and reached; a click shows the room	I locali con l'illuminamento e l'uniformità richiesti e raggiunti; un clic mostra il locale
-The scheme needs a column	Lo schema richiede una colonna
 The second fault is checked at the line-to-earth voltage	Il secondo guasto viene verificato alla tensione fase-terra
 The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device	Il dispositivo selezionato è evidenziato in tutte le pagine: una bobina con tutti i suoi contatti, le altre funzioni del dispositivo
 The selected devices side by side on the selected rail, from its left end	I dispositivi selezionati affiancati sulla guida selezionata, a partire dalla sua estremità sinistra
@@ -3357,6 +3372,7 @@ The service answered with an error: {}	Il servizio ha risposto con un errore: {}
 The service cannot be reached: {}	Il servizio non è raggiungibile: {}
 The service is busy or the limit of the account is reached ({}): {}	Il servizio è occupato o è stato raggiunto il limite dell'account ({}): {}
 The service refused the key ({}): {}	Il servizio ha rifiutato la chiave ({}): {}
+The settings of this window kept in the project under a name; File › Export and the command line run the export with them	Le impostazioni di questa finestra, salvate nel progetto con un nome; File › Esportazione e la riga di comando eseguono l'esportazione con esse
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	La quota di luce diurna che la sporcizia lascia passare sul vetro delle finestre: 0,9 per finestre pulite regolarmente, 1 per vetro pulito
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	La quota del tessuto costituita da aperture: lì la luce prosegue dritta, e con essa il sole
 The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	La quota delle ore di utilizzo in cui la sola luce diurna raggiunge l'illuminamento richiesto, in media sul piano di lavoro
@@ -3370,6 +3386,7 @@ The share of the light the slats reflect	La quota di luce che le lamelle riflett
 The share of the opening its frame and bars take	La quota dell'apertura occupata dal suo telaio e dai suoi montanti
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	La quota del piano di lavoro in cui la sola luce diurna è sufficiente in almeno metà delle ore di utilizzo
 The side of {} is open	Il lato di {} è aperto
+The standard {} has a macro of this name: that one is inserted.	La norma {} ha una macro con questo nome: viene inserita quella.
 The standard {} has a template of this name: choose another name	La norma {} ha un modello con questo nome: scegli un altro nome
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lo stato del salvataggio è indicato nella barra di stato e nel riquadro Server di progetto: salvato, non ancora salvato, salvataggio in corso, in attesa del server, non riuscito o salvato in parte. La copia di ripristino locale viene tenuta in più; non è un salvataggio sul server di progetto.
 The states of the devices and the values at the probes over the time of the simulation	Gli stati dei dispositivi e i valori nei punti di misura lungo il tempo della simulazione
@@ -3443,7 +3460,7 @@ Timing diagram	Diagramma temporale
 Timing diagram (SVG)	Diagramma temporale (SVG)
 Title block by page type	Cartiglio per tipo di pagina
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Cartiglio delle pagine con questa cornice che non ne scelgono uno, ad es. uno più stretto per A4 verticale
-Title blocks and report schemes (JSON, DXF, DWG)	Cartigli e schemi di report (JSON, DXF, DWG)
+Title blocks and report schemes (JSON, DXF, DWG, SVG)	Cartigli e schemi di report (JSON, DXF, DWG, SVG)
 Title blocks, plot frames and page templates	Cartigli, cornici di stampa e modelli di pagina
 Title blocks, report schemes and plot frames shared by all projects on the parts server (Parts › Parts server)	Cartigli, schemi di report e cornici condivisi da tutti i progetti sul server articoli (Articoli › Server articoli)
 Title or standard, e.g. VDE 0100-600	Titolo o norma, ad es. VDE 0100-600
@@ -3530,9 +3547,7 @@ User / group	Utente / gruppo
 User defined property	Proprietà definita dall'utente
 User names, separated by commas	Nomi utente, separati da virgole
 User setting: the page of the target in projects created with New project	Impostazione utente: la pagina della destinazione nei progetti creati con Nuovo progetto
-Value set	Set di valori
 Value sets	Set di valori
-Values	Valori
 Values (KEY=value; …)	Valori (KEY=valore; …)
 Values separated by commas	Valori separati da virgole
 Values without a property definition (free project properties, removed definitions)	Valori senza definizione di proprietà (proprietà di progetto libere, definizioni rimosse)
@@ -3595,6 +3610,8 @@ What it may do	Che cosa può fare
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	A cosa servono i suoi dispositivi (IEC 81346-2): assegna loro le lettere dello schema del progetto e consente alla verifica di confrontarne le sigle
 What should be checked or changed?	Cosa deve essere verificato o modificato?
 What the copy holds	Cosa contiene la copia
+What waited for the files of the project was not done: another project or branch is shown there now	Ciò che attendeva i file del progetto non è stato eseguito: ora lì è mostrato un altro progetto o un altro ramo
+What waited for the files of the project was not done: the window closes	Ciò che attendeva i file del progetto non è stato eseguito: la finestra si chiude
 What's new in OpenECraft {}	Novità di OpenECraft {}
 Wheel and touch	Rotella e tocco
 Wheel: zoom · drag: move · click on a room: its floor plan	Rotella: zoom · trascinare: spostare · clic su un locale: la sua pianta
@@ -3684,6 +3701,7 @@ Workspaces for the schematic, the panel layout, the wiring and mounting assistan
 Workspaces imported: {}	Aree di lavoro importate: {}
 Wrap width (mm)	Larghezza di a capo (mm)
 Write the file for the other system; later imports detect conflicts against this export	Scrivi il file per l'altro sistema; le importazioni successive rilevano i conflitti rispetto a questa esportazione
+Writes the names of the numbering into the table, where each can still be changed	Scrive i nomi della numerazione nella tabella, dove ognuno può ancora essere modificato
 Writes the program into the project; a running simulation starts at rest with it	Scrive il programma nel progetto; una simulazione in corso riparte a riposo con esso
 Writes the saved workspaces to a file for another computer	Scrive le aree di lavoro salvate in un file per un altro computer
 Writing the cache of the project folder	Scrittura della cache della cartella del progetto
@@ -3810,7 +3828,6 @@ taken over	acquisito
 the device before it	l'apparecchio precedente
 the project data (page list, devices, settings)	i dati del progetto (elenco pagine, dispositivi, impostazioni)
 then	allora
-unknown	sconosciuta
 unsaved	non salvato
 used {} times	usato {} volte
 value set…	set di valori…
@@ -4020,6 +4037,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} pages copied to {}	{} pagine copiate in {}
 {} pages copied to {}, with 1 definition it lacked	{} pagine copiate in {}, con 1 definizione che gli mancava
 {} pages copied to {}, with {} definitions it lacked	{} pagine copiate in {}, con {} definizioni che gli mancavano
+{} pages created	{} pagine create
 {} pages generated	{} pagine generate
 {} pages generated; macros not found: {}	{} pagine generate; macro non trovate: {}
 {} pages get a new name	{} pagine ricevono un nuovo nome

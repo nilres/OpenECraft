@@ -58,9 +58,10 @@ un clic droit termine et sélectionne la macro placée en dernier.
 **Appareils que le projet a déjà** : avec *Nouveaux repères*, les appareils d'une macro reçoivent les prochains repères
 libres ; avec *Garder les repères*, ses fonctions rejoignent l'appareil du même repère, une fonction principale de plus comme
 fonction auxiliaire, et l'appareil garde ses articles et ses données. Les câbles reçoivent dans les deux cas leurs propres
-repères. Le choix se trouve à côté de *➕ Insérer* dans le volet Macros, revient aux nouveaux repères avec une autre macro et
-vaut pour les macros de fenêtre et de page sur les folios de schéma ; le centre d'insertion donne toujours de nouveaux
-repères. Commandes : `insert_macro` et `insert_library_macro` avec `tags` (`new` ou `keep`).
+repères. Avec *Repères à numéroter plus tard*, ils reçoivent des repères comme `-K1?`. Le choix se trouve à côté de
+*➕ Insérer* dans le volet Macros et vaut pour les macros de fenêtre et de page sur les folios de schéma. Avec une autre
+macro, il revient à ce que *Repères des appareils…* fixe pour le projet, que le centre d'insertion suit aussi.
+Commandes : `insert_macro` et `insert_library_macro` avec `tags` (`new`, `keep` ou `later`).
 
 **Macros 3D** de l'implantation : un ensemble inséré à partir d'une macro 3D la retient.
 Enregistrer de nouveau une macro 3D sous son nom (*Enregistrer comme macro 3D…*) ou une *Synchroniser la bibliothèque* qui la modifie
@@ -80,6 +81,18 @@ variante (`variant`) avec les valeurs des espaces réservés (`values`) : elle e
 placée en
 `x` / `y` comme boîte de macro, ou devient une nouvelle page après `page` si elle contient une page entière. Sans fichier, `make_macro` renvoie une macro en JSON et
 `insert_macro` la prend, ou une bibliothèque, sous forme de texte.
+
+**Projets de macros :** un projet dont la propriété de projet **Projet de macros**
+est activée contient des macros à générer. Chaque boîte de macro d'une page de dessin
+est une macro de fenêtre, chaque page avec la propriété de page **Macro : nom** une
+macro de page ; les boîtes d'un même nom sont ses variantes et ses types de
+représentation (unifilaire depuis une boîte sur une page de vue d'ensemble ou avec
+`representation`). **Générer les macros** (*Insertion › Macros*) les génère toutes
+dans la bibliothèque de macros ; la commande `generate_macros` les renvoie, l'outil de
+ligne de commande `generate_macro_files` (`folder`) écrit un fichier de macro par
+macro, et `define_macro_box` fait des éléments d'une page une boîte (`ids`, `name`,
+`variant`, `representation`). Une variante ou un type de représentation défini deux
+fois est refusé.
 
 **Types de représentation :** une macro peut contenir des éléments multifilaires,
 unifilaires, d'implantation et de préplanification. Placée sur une page de vue
@@ -160,12 +173,33 @@ pointeur sur ce texte montre les différences, tout comme `update_macro` avec `d
 (`differences`), qui ne change rien. La mise à jour reprend la nouvelle version dans le projet.
 Le projet garde aussi chaque macro qu'une configuration (ci-dessous) peut contenir.
 
+**Macros d'une norme** : une norme du projet peut contenir des macros de fenêtre et de page,
+trouvées par leur nom, p. ex. `motors/direct_on_line/3_kw`. La première norme de la liste qui a
+ce nom donne la macro, quel que soit le contenu de la bibliothèque de macros ; sans elle, c'est
+la macro de la bibliothèque, puis la copie que le projet garde. Le volet Macros, le centre
+d'insertion, le configurateur, la préplanification et les commandes l'insèrent tous ainsi, et
+`insert_macro` avec `name` seul n'a besoin d'aucune bibliothèque. Après un changement de la
+liste, les boîtes sont signalées comme modifiées dans la bibliothèque et la mise à jour leur
+donne la macro de la norme. Une boîte d'une telle macro n'est pas réenregistrée dans la
+bibliothèque. `copy_library_item` (`kind` `component_class`) copie dans une norme une macro à
+paramètres que le projet garde ; la synchronisation avec la bibliothèque maître de la norme
+apporte les siennes. C'est la copie du projet qui est copiée, pas la macro de la bibliothèque de
+macros : si celle-ci est plus récente, mettez d'abord les boîtes à jour, sinon elles reviennent à
+l'ancienne. Une macro sans paramètres n'est gardée dans un projet que pour une
+configuration (ci-dessous) ; toute autre n'entre dans une norme que comme fichier dans
+`library/<norme>/component_class/`. Les macros qu'une configuration contient sont trouvées dans
+le même ordre, et celle d'une norme n'est pas copiée à côté.
+
 Une boîte de macro placée garde les valeurs données, et `set_macro_values` les modifie sur place,
 la variante aussi : une prise simple devient triple avec USB et garde son repère d'appareil, ses
 fils et les textes modifiés à la main. Une page insérée depuis une macro avec des
 paramètres a aussi une boîte de macro. Seul ce que les valeurs changent est écrit, aussi par-dessus
 une modification manuelle, que la réponse nomme. La modification est refusée quand un fil qui
-n'est pas de la macro perdrait son point de connexion, et le message nomme le fil. La mise à jour
+n'est pas de la macro perdrait son point de connexion, et le message nomme le fil. Les valeurs
+changent selon la macro à partir de laquelle la boîte a été placée, même si une norme en a
+entre-temps une autre de ce nom ; si le projet n'a plus cette macro, la modification est refusée
+jusqu'à la mise à jour de la boîte. Celle-ci peut aussi être refusée, à cause d'un fil ou d'un élément
+désactivé, et nomme la raison : réglez-la d'abord, puis mettez à jour et modifiez les valeurs. La mise à jour
 procède de même quand la macro change ; une boîte dont la macro n'accepte plus les valeurs, ou
 que ses fils empêchent de changer, reste telle quelle et est nommée. Une entrée que la macro donne
 à un symbole se modifie dans la macro, pas dans le symbole. La vérification *Valeurs des macros

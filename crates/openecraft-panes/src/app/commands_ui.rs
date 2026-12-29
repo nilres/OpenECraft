@@ -12,7 +12,7 @@ use openecraft_ui::icons;
 fn function(cmd: Cmd) -> Option<FunctionRight> {
     use Cmd as C;
     Some(match cmd {
-        C::SaveAs | C::SaveAsSplit | C::SaveAsProjectTemplate | C::CopyProject | C::ShareLink | C::CheckInVault | C::ExportSettings | C::PrintAll | C::PrintPage | C::PdfInLanguage | C::LayoutNcData | C::WiringExport | C::SimulationExport => FunctionRight::Export,
+        C::SaveAs | C::SaveAsSplit | C::SaveAsProjectTemplate | C::CopyProject | C::RescueCopy | C::ShareLink | C::CheckInVault | C::ExportSettings | C::PrintAll | C::PrintPage | C::PdfInLanguage | C::LayoutNcData | C::WiringExport | C::SimulationExport => FunctionRight::Export,
         C::EditSymbol | C::CopySymbolToProject | C::SyncLibrary | C::AddPluginSymbols | C::SavePageAsTemplate | C::ImportSymbols | C::ImportPageTemplates | C::ImportPlotStyles => FunctionRight::EditLibrary,
         C::ImportParts => FunctionRight::EditParts,
         C::UpdateReportBlocks => FunctionRight::Generate,
@@ -26,7 +26,7 @@ fn changes_data(cmd: Cmd) -> bool {
     matches!(
         cmd,
         C::EditSymbol | C::SyncLibrary | C::AddPluginSymbols | C::SavePageAsTemplate | C::ImportSymbols | C::ImportPageTemplates | C::ImportPlotStyles | C::ImportSettings | C::ImportKicadBoard | C::ImportParts
-            | C::NewSchematicPage | C::NewPage | C::NewSubPage | C::NewSection | C::NewDocumentPage | C::DuplicatePage | C::PastePages | C::PastePagesAdapted | C::NewDevice | C::NewTerminalStrip | C::UpdateReportBlocks
+            | C::NewSchematicPage | C::NewPage | C::NewPageWithProperties | C::NewSubPage | C::NewSection | C::NewDocumentPage | C::DuplicatePage | C::PastePages | C::PastePagesAdapted | C::NewDevice | C::NewTerminalStrip | C::UpdateReportBlocks
             | C::LayoutMountingPage | C::LayoutDrillingPage | C::LayoutModelViewPage | C::NewEnclosure | C::NewRoom
             | C::LayoutRail | C::LayoutDuct | C::LayoutBusbar | C::LayoutCutout | C::LayoutPlatePlane | C::LayoutPartition | C::LayoutBarrier | C::LayoutSwingFrame | C::LayoutRoutingPath | C::LayoutReservation
             | C::LayoutRouteByHand | C::LayoutFollowRoute | C::LayoutSlantRoute | C::LayoutRouteAutomatically

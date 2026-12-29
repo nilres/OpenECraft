@@ -1,0 +1,1 @@
+- **Columns of the table of objects** can be moved to the left and right; a scheme keeps their order.

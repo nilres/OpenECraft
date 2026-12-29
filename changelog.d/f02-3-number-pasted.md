@@ -1,0 +1,1 @@
+- **Number pages while pasting them:** *Paste pages adapted…* fills in the page names of the copies by a start number, a step and the other settings of *Renumber pages*; each name can still be changed (`number` of `duplicate_pages` and `copy_pages_from_project`) ([#1239](https://github.com/nilres/OpenECraft/issues/1239)).

@@ -34,7 +34,7 @@ fn assert_changed(q: &mut PanelQueries, prj: &Project, changes: Option<&ChangeSe
     let (qw, qo) = q.wiring(prj, &conns);
     assert!(qw == wiring, "{what}: wiring");
     assert!(qo == open, "{what}: open wires");
-    assert!(q.ends(prj, &conns) == Ends::new(prj, &conns), "{what}: ends");
+    assert!(*q.ends(prj, &conns) == Ends::new(prj, &conns), "{what}: ends");
     assert!(q.field(prj, &conns) == field::plan(prj, &conns), "{what}: field plan");
     assert!(q.changes(prj) == crate::revision::pending(prj), "{what}: revision changes");
     let weights: Vec<_> = prj.layout.enclosures.iter().map(|e| panel::enclosure_weight(prj, e)).collect();
@@ -47,7 +47,7 @@ fn assert_analysis(q: &mut PanelQueries, prj: &Project, what: &str) {
     let contents = crate::routing3d::duct_contents(prj, &a.routing);
     assert!(q.duct_fill(prj, &a.wiring, &contents) == panel::duct_fill(prj, &a.wiring, &contents), "{what}: duct fill");
     assert!(a.duct_fill == panel::duct_fill(prj, &a.wiring, &contents), "{what}: analysis duct fill");
-    assert!(a.ends == Ends::new(prj, &a.connections), "{what}: analysis ends");
+    assert!(*a.ends == Ends::new(prj, &a.connections), "{what}: analysis ends");
 }
 
 #[test]
@@ -432,6 +432,10 @@ fn the_depth_of_an_opening_follows_the_parts_of_the_device() {
     after.devices.get_mut("-K1").unwrap().parts[0].number = "DEEP".into();
     assert_becomes(&mut q, &mut prj, after, "deep openings");
     assert!(q.ends(&prj, &[]) != before, "the depths are read");
+    let (deep, mut after) = (q.ends(&prj, &[]), prj.clone());
+    after.parts.iter_mut().find(|p| p.number == "DEEP").unwrap().connection_points.iter_mut().for_each(|c| (c.depth, c.min_torque) = (0.0, 0.8));
+    assert_becomes(&mut q, &mut prj, after, "torques alone");
+    assert!(q.ends(&prj, &[]) != deep, "the torques are read");
 }
 
 /// A strip weighs its end brackets unless they are left to the parts list, and only the terminals of analysed pages.

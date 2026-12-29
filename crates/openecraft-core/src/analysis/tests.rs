@@ -217,6 +217,74 @@ fn a_removed_wire_changes_the_connections_and_the_report_that_reads_them() {
     assert_ne!(before.rows, after.rows);
 }
 
+/// A report that reads both netlists and the wire ends, and counts them.
+fn counting_nets() -> Report {
+    use crate::report_queries::Area;
+    let count = |nl: &Netlist, open: &Netlist, ends: &crate::production::Ends| Table { rows: vec![[nl.nets.len(), open.nets.len(), ends.points().count()].map(|n| n.to_string()).to_vec()], ..Default::default() };
+    Report {
+        name: "nets".into(),
+        run: Arc::new(move |_, an| Ok(count(&an.netlist, &an.open, &an.ends))),
+        reads: Some(Arc::new(move |rd| Ok(count(rd.netlist(), rd.open(), rd.ends())))),
+        areas: vec![Area::Netlist, Area::Open, Area::Ends],
+        ..counting_connections()
+    }
+}
+
+#[test]
+fn both_netlists_and_the_wire_ends_stay_the_same_arcs_while_they_are_equal() {
+    let (mut prj, report) = (crate::sample::demo_project(), counting_nets());
+    let mut cache = QueryDb::default();
+    let first = analysed(&prj, &mut cache, &report);
+    let table = first.report(&prj, ReportId::new("nets")).unwrap();
+    assert!(!first.netlist.nets.is_empty() && !first.open.nets.is_empty() && first.ends.points().next().is_some());
+    let same = |an: &Analysis| [Arc::ptr_eq(&first.netlist, &an.netlist), Arc::ptr_eq(&first.open, &an.open), Arc::ptr_eq(&first.ends, &an.ends)];
+
+    // An edit of a page that changes no net: both netlists are put together again, come out equal and stay the same `Arc`s.
+    let runs = cache.recomputed("netlist");
+    let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && p.wires.len() > 1).unwrap();
+    prj.pages[page].description.push('x');
+    // Also beside the window, where the next analysis is built on a copy of the queries.
+    let mut beside = cache.clone();
+    for cache in [&mut cache, &mut beside] {
+        let an = analysed(&prj, cache, &report);
+        assert_eq!(cache.recomputed("netlist"), runs + 2, "the edit makes the query run, for each netlist");
+        assert_eq!(same(&an), [true; 3]);
+        assert!(Arc::ptr_eq(&table, &an.report(&prj, ReportId::new("nets")).unwrap()));
+        assert_eq!(an.reports_computed(), 1);
+    }
+
+    // A wire less: other netlists, those of a build without the queries, and the report follows.
+    prj.pages[page].wires.pop();
+    let an = analysed(&prj, &mut cache, &report);
+    assert_eq!(same(&an)[..2], [false; 2]);
+    assert!(*an.netlist == Netlist::build(&prj, true) && *an.open == Netlist::build(&prj, false));
+    assert!(*an.ends == crate::production::Ends::new(&prj, &an.connections));
+    an.report(&prj, ReportId::new("nets")).unwrap();
+    assert_eq!(an.reports_computed(), 2);
+}
+
+/// A symbol that connects to nothing touches no route: what is to be routed is not even listed again.
+#[test]
+fn moving_a_symbol_that_connects_to_nothing_lists_no_route() {
+    let mut prj = crate::sample::demo_project();
+    let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
+    let id = prj.new_id();
+    prj.pages[page].symbols.push(crate::model::SymbolInst { id, sym: "intr".into(), pos: p(500.0, 300.0), label: "LONELY".into(), ..Default::default() });
+    let mut cache = QueryDb::default();
+    let first = cache.analyse(&prj);
+    assert!(!first.routing.items.is_empty());
+    let listed = cache.recomputed("route_jobs");
+    assert_eq!(listed, 1);
+    // Also beside the window, on a copy of the queries.
+    let mut beside = cache.clone();
+    prj.pages[page].symbols.last_mut().unwrap().pos.x += 20.0;
+    for cache in [&mut cache, &mut beside] {
+        let an = cache.analyse(&prj);
+        assert_eq!(cache.recomputed("route_jobs"), listed);
+        assert!(an.routing == first.routing && an.wiring == first.wiring);
+    }
+}
+
 /// A report counting the pages, its functions made anew (as a report source makes them) with `key`.
 fn counting_pages(key: u64) -> Report {
     Report {

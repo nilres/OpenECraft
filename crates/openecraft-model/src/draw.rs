@@ -114,8 +114,15 @@ pub trait Draw {
     fn measure(&self, part: &str, _text: &str, size: f32) -> f32 {
         crate::text::drawn_width(part, size, false)
     }
+    /// [`Draw::measure`] of the beginnings of `text` up to the byte positions `ends` (rising), in one pass: a cross
+    /// reference to hundreds of points asks for hundreds. A back end with a `measure` of its own has its own here too.
+    fn measure_to(&self, text: &str, ends: &[usize], size: f32) -> Vec<f32> {
+        crate::text::drawn_widths(text, ends, size, false)
+    }
     /// Marks the area `min`..`max` as a hyperlink (PDF and SVG export).
     fn link_url(&mut self, _min: P, _max: P, _url: &str) {}
+    /// Marks the area as a link to the collected file `name` of the project (PDF export with its documents beside it).
+    fn link_document(&mut self, _min: P, _max: P, _name: &str) {}
     /// Draws a bitmap; back ends that cannot show it draw a frame with its name.
     fn image(&mut self, img: &ImageItem) {
         image_placeholder(self, img);

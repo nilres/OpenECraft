@@ -398,6 +398,11 @@ pub fn check_rating(key: &str, value: &str) -> Result<(), String> {
     }
 }
 
+/// Second voltage of a text: the output of "230 V AC / 24 V DC".
+pub fn output_voltage(text: &str) -> Option<f32> {
+    text.split_once('/').and_then(|(_, b)| parse_voltage(b.trim()))
+}
+
 /// First voltage value of a text ("400 V AC" → 400, "230 V AC / 24 V DC" → 230).
 pub fn parse_voltage(text: &str) -> Option<f32> {
     let start = text.find(|c: char| c.is_ascii_digit())?;

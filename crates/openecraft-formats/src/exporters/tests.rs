@@ -85,7 +85,7 @@ fn the_whole_list_keeps_the_order_of_file_export() {
     let names: Vec<String> = builtin().into_iter().map(|e| e.name).collect();
     let at = |n: &str| names.iter().position(|x| x == n).unwrap_or_else(|| panic!("{n}"));
     assert_eq!(names.len(), openecraft_core::exporters::builtin().len() + PLACES.len());
-    assert_eq!(&names[..14], ["svg", "png", "jpg", "bmp", "gif", "tiff", "png_zip", "svg_zip", "html", "pdf", "dxf", "dxf_zip", "dwg", "dwg_zip"]);
+    assert_eq!(&names[..16], ["svg", "png", "jpg", "bmp", "gif", "tiff", "png_zip", "svg_zip", "html", "pdf", "pdf_zip", "pdf_documents", "dxf", "dxf_zip", "dwg", "dwg_zip"]);
     assert_eq!(at("harness_jt"), at("harness_gltf") + 1);
     assert_eq!(at("lighting_report_pdf"), at("lighting_report") + 1);
     assert_eq!((at("lighting_stf"), at("lighting_ifc")), (at("lighting_report") + 2, at("lighting_report") + 3));
@@ -336,6 +336,53 @@ fn a_pdf_takes_the_zoom_of_links_and_the_order_of_bookmarks() {
     assert!(top(&run(json!({ "bookmarks": "page_type" })).unwrap()) < top(&run(json!({})).unwrap()));
     assert!(run(json!({ "zoom": "huge" })).is_err());
     assert!(run(json!({ "bookmarks": "colour" })).is_err());
+    assert!(run(json!({ "bookmark_text": "Sheet {sheet}" })).unwrap().contains("/Title (Sheet 2)"));
+    assert!(run(json!({ "bookmark_text": "{nothing}" })).unwrap_err().contains("{nothing}"));
+    // The filter chooses among the pages of the devices; alone it makes none.
+    let count = |a: Value| run(a).unwrap().matches("/Type /Page ").count();
+    let (all, chosen) = (count(json!({ "device_pages": true })), count(json!({ "device_pages": true, "device_filter": "-K1, -M*" })));
+    assert!(prj.pages.len() < chosen && chosen < all);
+    assert_eq!(count(json!({ "device_filter": "-K1" })), prj.pages.len());
+    assert!(run(json!({ "device_pages": true, "device_filter": "-NONE*" })).unwrap_err().contains("-NONE*"));
+    let links = |a: Value| run(a).unwrap().matches("/Subtype /Link").count();
+    assert!(links(json!({ "jump_chain": true })) > links(json!({})));
+}
+
+#[test]
+fn a_pdf_is_protected_and_so_is_each_of_an_archive() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let run = |name: &str, a: Value| {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(&prj, &an, &Args(&a)).map(|x| x.content.into_bytes())
+    };
+    let encrypted = |pdf: &[u8]| pdf.starts_with(b"%PDF-") && String::from_utf8_lossy(pdf).contains("/Encrypt ");
+    for arguments in [json!({ "pages": "1", "read_only": true }), json!({ "pages": "1", "password": "a" })] {
+        assert!(encrypted(&run("pdf", arguments.clone()).unwrap()));
+        let files = openecraft_core::zip::read_zip(&run("pdf_zip", arguments).unwrap()).unwrap();
+        assert!(files.len() == 1 && files.iter().all(|(_, pdf)| encrypted(pdf)));
+    }
+    assert!(!encrypted(&run("pdf", json!({ "pages": "1", "read_only": false, "password": "" })).unwrap()));
+    for refused in [json!({ "pdfa": true, "read_only": true }), json!({ "password": "ü" })] {
+        assert!(run("pdf", refused.clone()).is_err() && run("pdf_zip", refused).is_err());
+    }
+}
+
+/// F21.7: the password and the read-only mark are of the PDF; the documents beside it are as they were collected.
+#[test]
+fn a_protected_pdf_lies_beside_its_documents_as_they_are() {
+    let mut prj = demo_project();
+    prj.pages[0].texts.push(openecraft_core::model::TextItem { id: 90_000, text: "See".into(), link: "document:plan.pdf".into(), ..Default::default() });
+    prj.collected_files.push(openecraft_core::document::Document::new("plan.pdf", b"%PDF-1.4 plan"));
+    let an = Analysis::build(&prj);
+    let e = builtin().into_iter().find(|e| e.name == "pdf_documents").unwrap();
+    for arguments in [json!({ "pages": "1", "read_only": true }), json!({ "pages": "1", "password": "a" })] {
+        let files = openecraft_core::zip::read_zip(&(e.run)(&prj, &an, &Args(&args(arguments))).unwrap().into_bytes()).unwrap();
+        assert!(files.len() == 2 && String::from_utf8_lossy(&files[0].1).contains("/Encrypt "));
+        assert_eq!((files[1].0.as_str(), files[1].1.as_slice()), ("documents/plan.pdf", &b"%PDF-1.4 plan"[..]));
+    }
 }
 
 #[test]
@@ -396,6 +443,8 @@ fn a_pdf_holds_the_pages_once_per_language_with_bookmarks_for_each() {
         (e.run)(prj, &an, &Args(&args(json!({})))).unwrap().text().unwrap()
     });
     assert_eq!(run(json!({ "languages": "de" })).unwrap(), german);
+    let texts = run(json!({ "languages": "de, en", "bookmark_text": "No. {sheet} {page.description}" })).unwrap();
+    assert!(texts.contains("/Title (No. 1 Pumpwerk)") && texts.contains("/Title (No. 1 Pump station)"), "the text in both languages");
     assert_eq!(run(json!({ "languages": "" })).unwrap(), plain);
     assert_eq!(run(json!({ "languages": "de, es" })).unwrap_err(), "es is not a language of the project");
     // Together with other options.
@@ -420,4 +469,82 @@ fn the_wire_machine_lists_take_the_texts_to_print() {
         assert!(printed.contains("TextFrom") && printed.contains("to -"), "{name}: {printed}");
         assert!(run(json!({ "text_to": "{device}" })).unwrap_err().contains("{device}"), "{name}");
     }
+}
+
+#[test]
+fn every_archive_of_pages_takes_the_names_of_its_files() {
+    let mut prj = demo_project();
+    prj.pages.iter_mut().for_each(|page| page.function = "A1".into());
+    let an = openecraft_analysis::builtin_analysis(&prj);
+    let run = |name: &str, a: Value| {
+        let e = builtin().into_iter().find(|e| e.name == name).unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a).unwrap();
+        (e.run)(&prj, &an, &Args(&a)).map(|x| x.content.into_bytes())
+    };
+    for (name, ext) in [("png_zip", "png"), ("svg_zip", "svg"), ("pdf_zip", "pdf"), ("dxf_zip", "dxf"), ("dwg_zip", "dwg")] {
+        let files = openecraft_core::zip::read_zip(&run(name, json!({ "pages": "1-2", "file_name": "{page.function}/Sheet {sheet}" })).unwrap()).unwrap();
+        assert_eq!(files.iter().map(|f| f.0.clone()).collect::<Vec<_>>(), [format!("A1/Sheet 1.{ext}"), format!("A1/Sheet 2.{ext}")]);
+        assert!(run(name, json!({ "file_name": "{nothing}" })).unwrap_err().contains("{nothing}"));
+    }
+    // Each document has its page alone and is the one the export of that page gives.
+    let files = openecraft_core::zip::read_zip(&run("pdf_zip", json!({ "pages": "1-3", "paper": "A4" })).unwrap()).unwrap();
+    for (i, (name, pdf)) in files.iter().enumerate() {
+        assert!(*pdf == run("pdf", json!({ "pages": (i + 1).to_string(), "paper": "A4" })).unwrap(), "{name}");
+        assert_eq!(String::from_utf8_lossy(pdf).matches("/Type /Page ").count(), 1);
+    }
+}
+
+#[test]
+fn the_linked_documents_lie_beside_the_pdf_and_its_links_lead_to_them() {
+    use openecraft_core::document::Document;
+    let mut prj = demo_project();
+    prj.info.name = "Plant".into();
+    let links = ["document:plan ü.pdf", "Document:list(1).xlsx", "document:../../evil.pdf", "document:a.PDF", "document:A.pdf"];
+    for (i, link) in links.iter().enumerate() {
+        let text = openecraft_core::model::TextItem { id: 90_000 + i as u64, text: "See".into(), link: link.to_string(), ..Default::default() };
+        prj.pages[0].texts.push(text);
+    }
+    for name in ["plan ü.pdf", "list(1).xlsx", "../../evil.pdf", "a.PDF", "A.pdf", "unused.pdf"] {
+        prj.collected_files.push(Document::new(name, name.as_bytes()));
+    }
+    let run = |prj: &Project, a: Value| {
+        let an = Analysis::build(prj);
+        let e = builtin().into_iter().find(|e| e.name == "pdf_documents").unwrap();
+        let a = args(a);
+        openecraft_core::params::check(&e.params, &a)?;
+        (e.run)(prj, &an, &Args(&a))
+    };
+    let out = run(&prj, json!({ "pages": "1" })).unwrap();
+    assert!(out.left_out.is_empty());
+    let files = openecraft_core::zip::read_zip(&out.into_bytes()).unwrap();
+    let names: Vec<&str> = files.iter().map(|f| f.0.as_str()).collect();
+    assert_eq!((names.len(), names[0], names[1], names[2]), (6, "Plant.pdf", "documents/plan ü.pdf", "documents/list(1).xlsx"));
+    assert!(names[1..].iter().all(|n| n.matches('/').count() == 1 && !n.contains("/.")), "none leaves the folder: {names:?}");
+    assert_eq!(names.iter().map(|n| n.to_lowercase()).collect::<std::collections::HashSet<_>>().len(), 6, "none takes the place of another: {names:?}");
+    assert_eq!(files[1].1, "plan ü.pdf".as_bytes());
+    let pdf = String::from_utf8_lossy(&files[0].1).into_owned();
+    assert_eq!(pdf.matches("/S /GoToR").count(), 4);
+    assert!(pdf.contains("/S /URI /URI (documents/list%281%29.xlsx)") && !pdf.contains("/Launch"));
+    // The document alone has no such links: the files are not beside it.
+    let alone = builtin().into_iter().find(|e| e.name == "pdf").unwrap();
+    let alone = (alone.run)(&prj, &Analysis::build(&prj), &Args(&args(json!({ "pages": "1" })))).unwrap().text().unwrap();
+    assert!(!alone.contains("/GoToR") && !alone.contains("documents/"));
+    // What the project does not hold is named: refused, or told with the file.
+    prj.parts[0].datasheet = "sheets/motor.pdf".into();
+    prj.pages[0].texts[0].link = "document:lost.pdf".into();
+    let refused = run(&prj, json!({})).unwrap_err();
+    assert!(refused.contains("sheets/motor.pdf") && refused.contains("document:lost.pdf"), "{refused}");
+    let told = run(&prj, json!({ "pages": "1", "skip_missing": true })).unwrap().left_out;
+    assert!(told.len() == 2 && told.iter().any(|t| t.contains("sheets/motor.pdf")), "{told:?}");
+    prj.collected_files.clear();
+    let none = run(&prj, json!({ "pages": "1", "skip_missing": true })).unwrap();
+    assert_eq!(none.left_out.len(), 6, "{:?}", none.left_out);
+    assert_eq!(openecraft_core::zip::read_zip(&none.into_bytes()).unwrap().len(), 1);
+    // Nothing linked at all: the document alone, and the answer says so.
+    prj.parts[0].datasheet.clear();
+    prj.pages[0].texts.retain(|t| t.link.is_empty());
+    let nothing = run(&prj, json!({ "pages": "1" })).unwrap();
+    assert_eq!(nothing.left_out, ["The project has no linked files collected in it"]);
+    assert_eq!(openecraft_core::zip::read_zip(&nothing.into_bytes()).unwrap().len(), 1);
 }

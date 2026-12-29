@@ -101,6 +101,12 @@ fn font_of(primary: &'static Font<'static>, c: char, fallbacks: &[(u8, &'static 
     fallbacks.iter().find(|(_, f)| f.glyph(c) != 0).copied().unwrap_or((5, primary))
 }
 
+/// Width of a character in the font it is written with ([`font_of`]), in em.
+fn advance(primary: &'static Font<'static>, c: char, fallbacks: &[(u8, &'static Font<'static>)]) -> f32 {
+    let (_, font) = font_of(primary, c, fallbacks);
+    font.advance(font.glyph(c)) as f32 / font.units_per_em as f32
+}
+
 /// The text has characters Helvetica (WinAnsi) cannot show.
 fn needs_unicode(text: &str) -> bool {
     text.chars().any(|c| c != '?' && win_ansi(c) == b'?')
@@ -135,7 +141,7 @@ mod srgb;
 
 /// What the file is to be besides a drawing.
 #[derive(Clone, Copy, Debug, Default)]
-pub struct Options {
+pub struct Options<'a> {
     /// PDF/A-3b: embedded fonts, XMP metadata, sRGB output intent.
     pub pdfa: bool,
     /// Optional content groups (layers) a viewer can switch.
@@ -147,8 +153,15 @@ pub struct Options {
     /// What a viewer shows of a page a link to a place on it opens.
     pub zoom: LinkZoom,
     pub bookmarks: Bookmarks,
-    /// A page per device after the pages of the project ([`device_pages`]).
-    pub devices: bool,
+    /// The text of the bookmark of a page, with the placeholders of title blocks; empty: its full name and description.
+    pub bookmark_text: &'a str,
+    /// A page per device after the pages of the project ([`device_pages`]) for those whose tag matches (empty: all); none: no such pages.
+    pub devices: Option<&'a str>,
+    /// Every symbol leads to the other places of its device too ([`device_pages::links`]).
+    pub jump_chain: bool,
+    /// The collected files that lie beside the document: name and path from it, `/` between folders. A link to another
+    /// one is left out.
+    pub documents: &'a [(String, String)],
 }
 
 /// The zoom of links that lead to a place on a page.
@@ -282,6 +295,24 @@ fn win_ansi(c: char) -> u8 {
 }
 
 /// PDF string literal content.
+/// The action that opens the file at `path` from the document: a PDF in a window of the reader, anything else as a
+/// relative address, which the reader hands to the system. No action starts a program.
+fn open_file(path: &str) -> String {
+    if path.to_ascii_lowercase().ends_with(".pdf") {
+        let name: String = path.encode_utf16().map(|c| format!("{c:04X}")).collect();
+        return format!("<< /S /GoToR /F << /Type /Filespec /F ({}) /UF <FEFF{name}> >> /D [0 /Fit] /NewWindow true >>", pdf_string(path));
+    }
+    let mut url = String::new();
+    for b in path.bytes() {
+        if b.is_ascii_alphanumeric() || b"-._~/".contains(&b) {
+            url.push(b as char);
+        } else {
+            let _ = write!(url, "%{b:02X}");
+        }
+    }
+    format!("<< /S /URI /URI ({url}) >>")
+}
+
 fn pdf_string(text: &str) -> String {
     let mut out = String::new();
     for b in text.chars().map(win_ansi) {
@@ -430,6 +461,8 @@ pub struct PdfDraw {
     links: Vec<([f32; 4], usize, Option<P>)>,
     /// (rectangle in PDF units, URL) of the hyperlinks.
     urls: Vec<([f32; 4], String)>,
+    /// (rectangle in PDF units, name) of the links to collected files.
+    documents: Vec<([f32; 4], String)>,
     /// Bitmaps used by the page (`/Im0`, `/Im1` …).
     images: Vec<PdfImage>,
     /// Shapes the page repeats (`/V0`, `/V1` …): what tells them apart, their bounds in PDF units and their drawing.
@@ -469,10 +502,7 @@ impl PdfDraw {
             Some(f) => {
                 let fallbacks = fallbacks();
                 text.chars()
-                    .map(|c| {
-                        let (_, ff) = font_of(f, c, &fallbacks);
-                        ff.advance(ff.glyph(c)) as f32 / ff.units_per_em as f32
-                    })
+                    .map(|c| advance(f, c, &fallbacks))
                     .sum::<f32>()
                     * fs
                     / K
@@ -718,12 +748,26 @@ impl Draw for PdfDraw {
         self.width(part, &TextStyle::plain(size, Anchor::Left, VAnchor::Middle), self.font_for(text), false)
     }
 
+    /// As [`PdfDraw::width`] measures each beginning.
+    fn measure_to(&self, text: &str, ends: &[usize], size: f32) -> Vec<f32> {
+        let Some(f) = self.font_for(text) else {
+            return openecraft_core::text::drawn_widths(text, ends, size * K, false).into_iter().map(|w| w / K).collect();
+        };
+        let fs = font_size(&TextStyle::plain(size, Anchor::Left, VAnchor::Middle), Some(f), false);
+        let fallbacks = fallbacks();
+        openecraft_core::text::sums_to(text, ends, |c| advance(f, c, &fallbacks)).into_iter().map(|w| w * fs / K).collect()
+    }
+
     fn link_at(&mut self, min: P, max: P, page: usize, at: P) {
         self.links.push(([x(min.x), self.y(max.y), x(max.x), self.y(min.y)], page, Some(at)));
     }
 
     fn link_url(&mut self, min: P, max: P, url: &str) {
         self.urls.push(([x(min.x), self.y(max.y), x(max.x), self.y(min.y)], url.to_string()));
+    }
+
+    fn link_document(&mut self, min: P, max: P, name: &str) {
+        self.documents.push(([x(min.x), self.y(max.y), x(max.x), self.y(min.y)], name.to_string()));
     }
 
     fn image_quad(&mut self, img: &openecraft_core::model::ImageItem, corners: &[P; 4]) {
@@ -896,6 +940,15 @@ fn outline_nodes(prj: &Project, sel: &[usize]) -> Vec<Outline> {
         .iter()
         .flat_map(|g| if g.designation.is_empty() { group(prj, g, &place) } else { vec![Outline::Group(openecraft_core::page_tree::title(prj, g), group(prj, g, &place))] })
         .collect()
+}
+
+/// The text of the bookmark of page `i`, in one line: what `pattern` gives, without a value the full name and the description.
+fn page_title(prj: &Project, i: usize, pattern: &str) -> String {
+    let own = openecraft_core::forms::fill(pattern, prj, i).split_whitespace().collect::<Vec<_>>().join(" ");
+    if own.is_empty() {
+        return format!("{} {}", prj.page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string();
+    }
+    own
 }
 
 /// The bookmarks of the pages `sel` in a group per page type.
@@ -1098,8 +1151,8 @@ pub fn part(prj: &Project, an: &Analysis, sel: &[usize], options: Options, title
 fn part_in(prj: &Project, an: &Analysis, sel: &[usize], options: Options, title: String, opts: &dyn Fn(usize) -> Opts, over: &dyn Fn(&mut dyn Draw, usize)) -> Part {
     let Options { pdfa, layers, output, bookmarks, .. } = options;
     let idx = &an.index;
-    let devices = if options.devices { device_pages::pages(prj, an, sel) } else { Vec::new() };
-    let areas = device_pages::links(prj, an, &devices);
+    let devices = options.devices.map(|filter| device_pages::pages(prj, an, sel, filter)).unwrap_or_default();
+    let areas = device_pages::links(prj, an, sel, &devices, options.jump_chain);
     let mut pages: Vec<PdfDraw> = sel
         .iter()
         .map(|&i| {
@@ -1115,8 +1168,11 @@ fn part_in(prj: &Project, an: &Analysis, sel: &[usize], options: Options, title:
             d.leave();
             // Below the links of the drawing, which a large symbol (a card) surrounds.
             let drawn = std::mem::take(&mut d.links);
-            for (r, k) in areas.get(&i).into_iter().flatten() {
-                d.link(r.min, r.max, prj.pages.len() + k);
+            for (r, to) in areas.get(&i).into_iter().flatten() {
+                match to {
+                    device_pages::Target::Device(k) => d.link(r.min, r.max, prj.pages.len() + k),
+                    device_pages::Target::Place(page, at) => d.link_at(r.min, r.max, *page, *at),
+                }
             }
             d.links.extend(drawn);
             d
@@ -1139,7 +1195,7 @@ fn part_in(prj: &Project, an: &Analysis, sel: &[usize], options: Options, title:
     }
     let mut sizes: Vec<(f32, f32)> = sel.iter().map(|&i| openecraft_core::frame::of_page(prj, i)).map(|f| (f.width(), f.height())).collect();
     sizes.extend(devices.iter().map(|_| device_pages::SHEET));
-    let mut titles: Vec<String> = sel.iter().map(|&i| format!("{} {}", prj.page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string()).collect();
+    let mut titles: Vec<String> = sel.iter().map(|&i| page_title(prj, i, options.bookmark_text)).collect();
     titles.extend(devices.iter().map(|d| d.title()));
     let mut nodes = match bookmarks {
         Bookmarks::Structure => outline_nodes(prj, sel),
@@ -1191,6 +1247,7 @@ pub fn document_of_parts(prj: &Project, parts: Vec<Part>, options: Options) -> S
         titles,
         nodes,
         zoom: options.zoom,
+        documents: options.documents,
         shows: &shows,
         // The document through `with_graphics`: an export of the whole project. Only document
         // pages carry one, so no other page loads its drawn fields for it.
@@ -1239,6 +1296,7 @@ pub fn drawings(name: &str, pages: &[Drawing]) -> String {
         titles: pages.iter().map(|p| p.title.clone()).collect(),
         nodes: (0..pages.len()).map(Outline::Page).collect(),
         zoom: LinkZoom::Keep,
+        documents: &[],
         shows: &vec![None; pages.len()],
         attached: &|_, _| {},
     };
@@ -1262,6 +1320,8 @@ struct Sheets<'a> {
     titles: Vec<String>,
     nodes: Vec<Outline>,
     zoom: LinkZoom,
+    /// The collected files beside the document ([`Options::documents`]).
+    documents: &'a [(String, String)],
     /// The page of the project each page shows: a file it carries is written once.
     shows: &'a [Option<usize>],
     /// Hands over the file page `k` carries.
@@ -1270,7 +1330,7 @@ struct Sheets<'a> {
 
 /// The document of the drawn `pages`.
 fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> String {
-    let Sheets { name, sizes, ids, paper, titles, nodes, zoom, shows, attached } = sheets;
+    let Sheets { name, sizes, ids, paper, titles, nodes, zoom, documents, shows, attached } = sheets;
     let fits: Vec<Fit> = sizes.iter().map(|&(w, h)| paper.map_or(Fit { size: (w * K, h * K), scale: 1.0, left: 0.0, bottom: 0.0 }, |paper| paper.fit((w, h)))).collect();
     // Object numbers: 1 catalog, 2 page tree, 3 font (PDF/A: the metadata), 4 outline root, 5 info, then
     // per page: page, content, bookmark; then the link annotations.
@@ -1350,7 +1410,8 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
             annots.push(format!("{annot} 0 R"));
         });
         for (rect, target, at) in &d.links {
-            let Some(target) = Some(*target).filter(|t| *t != k && *t < n) else { continue };
+            // On the page itself only to another place there.
+            let Some(target) = Some(*target).filter(|t| (*t != k || at.is_some()) && *t < n) else { continue };
             let Some(rect) = link_area(k, rect) else { continue };
             // A point of the page in the upper left corner of the window, some room around it.
             let view = match at {
@@ -1379,6 +1440,16 @@ fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> St
                 rect[2],
                 rect[3],
                 pdf_string(url)
+            );
+            w.obj(next, &body);
+            annots.push(format!("{next} 0 R"));
+            next += 1;
+        }
+        for (rect, name) in &d.documents {
+            let (Some(rect), Some((_, path))) = (link_area(k, rect), documents.iter().find(|(n, _)| n == name)) else { continue };
+            let body = format!(
+                "<< /Type /Annot /Subtype /Link /Rect [{:.2} {:.2} {:.2} {:.2}] /Border [0 0 0]{flags} /A {} >>",
+                rect[0], rect[1], rect[2], rect[3], open_file(path)
             );
             w.obj(next, &body);
             annots.push(format!("{next} 0 R"));

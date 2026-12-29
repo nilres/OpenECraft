@@ -1,0 +1,1 @@
+- **Symbol variants:** with Ctrl held while a symbol is placed, the pointer around it chooses the drawn variant. *Make default* in the symbol editor says which variant new placements start with; the symbols placed stay as they are drawn. For scripts: `set_default_symbol_variant`.

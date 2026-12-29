@@ -305,6 +305,17 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
   Schaltschrankaufbau.
 
+## Anordnen, zusammenschieben und einpassen
+
+Die Layouteigenschaften mehrerer gewählter Elemente richten sie aus, verteilen sie gleichmäßig und
+**schieben sie zusammen**: aneinander nach links, rechts, oben oder unten, mit einem Abstand. Das äußerste
+Element an diesem Ende bleibt, und Elemente verschiedener Reihen werden Reihe für Reihe zusammengeschoben.
+*Einpassen zwischen* verlängert oder kürzt die gewählten Schienen, Kabelkanäle und Sammelschienen an
+beiden Enden bis zum nächsten Kabelkanal in ihrem Weg, sonst bis zum Rand, mit einem Abstand; was auf ihnen
+montiert ist, bleibt, wo es ist. *Länge* gibt allen eine Länge. Der Befehl ist `arrange_panel_items` mit
+den Aktionen `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`, `fit_left`, `fit_right`,
+`fit_top`, `fit_bottom` (nur ein Ende) und `length`.
+
 ## Kollisions- und Grenzprüfungen
 
 Überlappungen, außerhalb der Platte, zu tief für das Gehäuse einschließlich eines
@@ -467,10 +478,56 @@ unten). Die Kontur wird mit dem dicksten Werkzeug gefräst, das ganz an ihr entl
 jedes Werkzeug in einer spitzen Ecke oder engen Stelle etwas stehen lässt, sagt der Plan, wie
 viel; ein Ausschnitt, um den kein Werkzeug herumkommt, bleibt Handarbeit.
 
+Eine Bohrung ohne Bohrer oder Stempel ihrer Größe wird gefräst oder genibbelt oder bleibt
+Handarbeit. *Bohrungen ohne Werkzeug ihrer Größe* in der Strategie nimmt stattdessen das
+nächstkleinere oder nächstgrößere Werkzeug (`machining_strategy next_tool=bigger
+next_limit=0.3`), aber nicht für das Kernloch eines Gewindes und nicht für Ausschnitte.
+*Ausnahmen* einer Maschine sagen, welcher Bohrer oder runde Stempel einen Durchmesser macht
+(`set_cnc_machine exceptions="4.1 T4"`), auch ein Kernloch. Der Plan nennt jede Bohrung, die mit
+einer anderen Größe gemacht wird (`other_size`).
+
 Gedrehte Ausschnitte und solche mit runden Ecken werden entlang ihrer Kontur gefräst, mit dem
 dicksten Werkzeug, das in die Ecken passt; eine Stanzmaschine nibbelt sie mit einem runden
 Stempel oder nimmt den rechteckigen Stempel der Größe. Ist jedes Werkzeug für den Eckenradius
 zu dick, sagen der Plan und die Prüfung, welchen Radius die Ecken erhalten.
+
+Das Teil eines gefrästen Ausschnitts löst sich am Ende des Schnitts und kann das Werkzeug
+verklemmen. *Haltestege* in der Strategie halten es im Blech: Geben Sie ihre Breite an und die
+Längen, ab denen eine Kante einen, zwei oder drei erhält (`machining_strategy tab_width=2 one_tab_from=100`).
+Das Werkzeug wird über jedem Steg abgehoben, er ist also so dick wie das Blech. Ein Viertel eines
+Kreises zählt als Kante. Hielten nur ein oder zwei Stege ein Teil, erhält jede ihrer Kanten einen mehr, damit es nicht kippt. Der Plan und das Fenster zählen die Stege (`tabs`), die von Hand entfernt
+werden, und nennen einen Ausschnitt, der keinen Platz für einen hat. Genibbelte Ausschnitte erhalten keine.
+
+*Nacharbeitsprogramm* macht zu jedem Programm, das Haltestege lässt, ein zweites (`machining_strategy
+rework=true`, `cnc_program rework=true`). Es fräst nur dort, wo die Stege waren, sodass kein Rest von
+ihnen abzufeilen ist. **Es schneidet die Stege, sodass ein Teil, das noch im Blech ist, sich löst:
+Brechen Sie es vorher heraus oder halten Sie es.** Das Programm hält dafür an, bevor es beginnt, und das
+Fenster sagt es. Sein Name endet auf `_rework` oder wie Sie es festlegen. Eine Vorlage braucht einen Abschnitt
+`[rework]` mit dem Halt, und der Plan sagt, wenn sie keinen hat. Stanzmaschinen und CSV-Listen haben keine
+Nacharbeit.
+
+Eine Maschine, deren Steuerung etwas anderes verlangt, erhält ein eigenes Programmformat: *Eigene
+Vorlage* als Format (`set_cnc_machine dialect=template template="…"`), das mit dem ISO-Format als
+Beispiel beginnt. Die Vorlage ist ein Text: Einstellungen (`extension`, `decimals`, `trailing_zeros`,
+`whole_point`, `plus_sign`, `line_end`, `line_numbers`, `line_prefix`), dann ein Abschnitt mit Zeilen
+für jeden Schritt, etwa `[tool]`, `[drill]`, `[line]` oder `[footer]`, mit Platzhaltern wie `{x}`. Das
+Fenster zeigt die Abschnitte und ihre Platzhalter. Wofür eine Vorlage keinen Abschnitt hat, das bleibt
+der Handarbeit überlassen, und der Plan nennt es. Nichts prüft, ob die Maschine die Zeilen versteht:
+Probieren Sie eine neue Vorlage zuerst ohne Werkstück aus.
+
+*Maschine speichern…* schreibt eine Maschine mit ihren Werkzeugen, Ausnahmen und ihrem Programmformat
+in eine Datei, und *Maschine laden…* übernimmt sie in ein anderes Projekt. Die geladene Maschine wird
+zuerst gezeigt und ist im Projekt, sobald sie übernommen wird. Hat das Projekt eine andere Maschine
+derselben ID, wird diese ersetzt, oder *Als neue Maschine hinzufügen* behält beide. Die Befehle sind der
+Export `cnc_machine` und `import_cnc_machine`, der eine Maschine nur mit `replace=true` ersetzt.
+Einstellungen, die diese Version nicht kennt, werden genannt und ausgelassen.
+
+*Namen der Programme* einer Maschine legen fest, wie ihre Dateien heißen, für eine Steuerung, die nur
+kurze Namen oder Nummern annimmt (`set_cnc_machine program_name="{enclosure_number}{number:3}"`). Die
+Platzhalter sind `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` und
+`{number}`, der Platz des Blechs in seinem Schrank; `{number:3}` hat drei Stellen. Ein Name muss
+Schränke und Bleche unterscheiden. Ein Heidenhain-Programm trägt denselben Namen im Text,
+und eine Vorlage hat ihn als `{program}`.
 
 Für eine Maschine, die eine Zeichnung liest, legt *NC-Daten als DXF und DWG* im selben Fenster
 den Layer und die Farbe der Kontur, der Bohrungen, der Gewinde, der Schweißbolzen und der
@@ -551,8 +608,16 @@ einem Artikel, der nach Metern verkauft wird, sonst in Stücken der Länge des A
 Artikel ohne Gewicht und Elemente ohne Artikel zählen mit 0 kg und werden unter dem Wert
 aufgeführt, ebenso ein Gehäuse ohne Artikel. Das Gewicht wird neu berechnet, wenn sich ein Artikel eines Betriebsmittels
 im Gehäuse ändert. Der Befehl `enclosure_weight` liefert denselben Wert.
-Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter sowie die
-Drähte und Kabel darin werden nicht gezählt, und ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter und Schläuche
+werden nicht gezählt, und ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+
+Kupferschienen, die für das Gehäuse gefertigt werden, zählen mit ihrem Volumen ohne
+die Löcher. Verlegte Drähte und Kabel zählen mit ihrer Länge im
+Gehäuse: ein Draht mit dem Gewicht des Artikels, den sein Definitionspunkt nennt, ein Kabel
+mit seiner Eigenschaft *Kabelgewicht* (kg/km), sonst mit seinem Artikel. Das Gewicht eines Artikels,
+der nach Metern verkauft wird, ist das eines Meters. Nichts wird geschätzt: Drähte und Kabel
+ohne Gewicht zählen mit 0 kg, ihre Anzahl und Länge stehen unter dem Wert. Was nicht verlegt
+ist, wird nicht gezählt.
 
 ## Anreihungen
 
@@ -1929,8 +1994,8 @@ Koordinaten eines Gehäuses; eine Leitung als `from|to`, ihre Anschlusspunkte);
 automatische Verlegung; was von Hand verlegt ist, geht vor, und die anderen Wege machen
 Platz. Das gilt für Leitungen, Kabel, Pneumatikschläuche und Hydraulikrohre, in
 Schränken und in Räumen. *Layoutbereich › Verlegung › Von Hand verlegen* setzt die
-Stützpunkte nacheinander, in der Vorderansicht und in der 3D-Ansicht: Leitung, Kabel
-oder Schlauch auswählen (oder zuerst anklicken), dann die Flächen anklicken, über die der
+Stützpunkte nacheinander, in der Vorderansicht und in der 3D-Ansicht: zuerst Leitung, Kabel
+oder Schlauch auswählen, dann die Flächen anklicken, über die der
 Weg geht. Verlegt wird von dem Gerät aus, das den kürzeren Weg zum ersten Punkt
 hat, durch die Punkte in ihrer Reihenfolge und weiter zum anderen Gerät; die Zeile unten in
 der Ansicht nennt beide (*Start*, *Ziel*), und die Punkte zählen von diesem Gerät an. Zwischen den
@@ -1972,10 +2037,14 @@ oder Geräte an dessen beiden Enden. *Automatisch verlegen* entfernt sie alle.
 - **Zurück zur automatischen Verlegung:** *Layoutbereich › Verlegung › Automatisch
   verlegen* entfernt die Stützpunkte und die Folge-Beziehung.
 
-**Einer anderen Verlegung folgen.** *Layoutbereich › Verlegung › Verlegung folgen* (auch
-im Kontextmenü) legt die gewählte Leitung, das Kabel oder den Schlauch neben die
-angeklickte Verlegung: Sie geht zu ihr hinüber, läuft auf der nächsten freien Spur neben
-ihr und verlässt sie nahe ihrem eigenen Ende. Wird die andere anders verlegt, geht sie
+**Einer anderen Verlegung folgen.** *Layoutbereich › Verlegung › Einer Verbindung
+folgen* (auch im Kontextmenü und als Knopf der 3D-Ansicht) legt die gewählte Leitung, das Kabel
+oder den Schlauch neben eine andere Verlegung: die anklicken, der sie folgen soll, dann auf ihr die
+Stelle, an der sie zu ihr hinübergeht, und die Stelle, an der sie sie verlässt. Weitere Klicks lassen
+sie neben einer nächsten weiterlaufen. Strg+Klick lässt eine weitere Verlegung mitfolgen, die
+Rücktaste nimmt den letzten Klick zurück, Eingabe oder Esc beendet das Werkzeug. Die Verlegung läuft
+auf der nächsten freien Spur neben der anderen. Hinter der Stelle, an der sie sie verlässt, verlegt
+die Automatik weiter; ohne diese Stelle bleibt sie bis nahe an ihr eigenes Ende neben ihr. Wird die andere anders verlegt, geht sie
 mit. Eine Verlegung kann einer folgen, die selbst einer anderen folgt, aber nicht im
 Kreis. Wird die Verlegung gelöscht, der gefolgt
 wird, übernimmt die erste, die ihr folgte, ihre Stützpunkte, und die anderen folgen
@@ -2034,7 +2103,7 @@ angeklickte; *Automatisch* nimmt das zurück. Ein
 Kanal mit einem solchen Weg wird immer vom Boden her gefüllt. Jede Lage beginnt eine eigene Reihe, solange
 der Kanal für alle tief genug ist; in einem volleren Kanal bleibt nur die Reihenfolge. Die
 Lage gilt in allen Kanälen, durch die der Weg geht, und bleibt, wenn er anders verlegt
-wird. Wege mit Stützpunkten liegen dort, wo diese sind, und haben keine Lage. Befehl:
+wird. Ein von Hand verlegter Weg liegt dort, wohin ihn seine Stützpunkte oder die Verbindung führen, der er folgt; seine Lage gilt, wo die automatische Verlegung ihn legt: vor dem ersten Punkt, hinter dem letzten und ab der Stelle, an der er die andere Verbindung verlässt. Ein ganz geführter Weg hat keine Lage. Befehl:
 `stack_route` mit `place` (`bottom`, `top`, `under` oder `over` mit `other`, `automatic`).
 
 **Unterputz in Räumen.** Jedes Kabel, jeder Draht und jeder Schlauch wird in Räumen

@@ -5,6 +5,7 @@
 2D front view: {} elements	2D ön görünüm: {} öğe
 3D model: {} triangles, {} × {} × {} mm	3D model: {} üçgen, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Katalog kimliği boş olamaz veya boşluk içeremez
+A confirmed save is not in the files yet, the server keeps trying: {}	Onaylanmış bir kayıt henüz dosyalarda değil, sunucu denemeyi sürdürüyor: {}
 A directory id must not be empty or contain blanks or ':'	Dizin hizmeti kimliği boş olamaz, boşluk veya ':' içeremez
 A grant needs a user or a group	Bir yetki atamasının bir kullanıcıya veya gruba ihtiyacı vardır
 A group name must not be empty or contain ':'	Grup adı boş olamaz ve ':' içeremez
@@ -13,6 +14,7 @@ A part number must not be empty or start or end with blanks	Parça numarası bo�
 A project names who changed it last.	Bir proje, kendisini en son kimin değiştirdiğini belirtir.
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Rol, bir haklar kümesidir. Yetki atamaları bir kullanıcıya veya gruba projeler üzerinde bir rol verir (joker karakter olarak * ve ?, tümü için *); reddeden bir atama, diğer atamalar ne verirse versin rolün haklarını geri alır.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Rol, bir haklar kümesidir. Yetki atamaları bir kullanıcıya veya gruba bir üreticinin parçaları üzerinde bir rol verir (joker karakter olarak * ve ?, tümü için *); reddeden bir atama, diğer atamalar ne verirse versin rolün haklarını geri alır.
+A save failed, the stored project is unchanged: {}	Bir kayıt başarısız oldu, kayıtlı proje değişmedi: {}
 A user name must not be empty or contain blanks	Kullanıcı adı boş olamaz veya boşluk içeremez
 A workspace named {} exists already	{} adlı bir çalışma alanı zaten var
 A workspace needs a name	Bir çalışma alanının adı olmalıdır
@@ -193,6 +195,8 @@ Feed-through terminal	Geçiş klemensi
 Female insert	Dişi uç
 Field distribution device	Saha dağıtım cihazı
 Files and history ({} files)	Dosyalar ve geçmiş ({} dosya)
+Files another program changed and a save changed too are to be replaced by the project of the server: {}	Hem başka bir programın hem de bir kaydın değiştirdiği dosyalar sunucunun projesiyle değiştirilecek: {}
+Files another program changed and a save changed too were replaced by the project of the server, also where a note before this one says that its version is kept: {}	Hem başka bir programın hem de bir kaydın değiştirdiği dosyalar, önceki bir not onun sürümünün korunduğunu söylese bile, sunucunun projesiyle değiştirildi: {}
 Files larger than {} MB are not stored: {}	{} MB'tan büyük dosyalar kaydedilmez: {}
 Filter fan	Filtreli fan
 Filter sessions…	Oturumları filtrele…

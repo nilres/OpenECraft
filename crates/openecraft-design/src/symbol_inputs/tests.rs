@@ -259,6 +259,58 @@ fn a_placed_symbol_changes_its_variant_and_keeps_points_and_wires() {
 }
 
 #[test]
+fn another_default_variant_leaves_the_placed_symbols_as_they_are_drawn() {
+    let mut prj = project();
+    make_symbol_variant(&mut prj, "user:socket", None, None, 1, false).unwrap();
+    let drawn = |prj: &Project| prj.pages[0].symbols.iter().map(|s| prj.symbol(&s.sym).unwrap().pins.iter().map(|q| q.pos).collect::<Vec<_>>()).collect::<Vec<_>>();
+    let before = drawn(&prj);
+    set_default_symbol_variant(&mut prj, "user:socket", "b").unwrap();
+    assert_eq!(drawn(&prj), before);
+    let keys: Vec<&str> = prj.pages[0].symbols.iter().filter(|s| s.library_key() == "user:socket").map(|s| s.sym.as_str()).collect();
+    assert!(!keys.is_empty() && keys.iter().all(|k| k.contains("variant=A")), "{keys:?}");
+    // The former default can go now, the new one cannot.
+    assert!(remove_symbol_variant(&mut prj, "user:socket", "B").is_err());
+    set_default_symbol_variant(&mut prj, "user:socket", "A").unwrap();
+    assert!(prj.pages[0].symbols.iter().all(|s| !s.sym.contains("variant")), "the default is not named");
+    assert_eq!(drawn(&prj), before);
+    assert!(set_default_symbol_variant(&mut prj, "user:socket", "H").is_err());
+    prj.pages[0].locked = true;
+    let kept = prj.to_json();
+    assert!(set_default_symbol_variant(&mut prj, "user:socket", "B").is_err(), "a released page");
+    assert_eq!(prj.to_json(), kept);
+}
+
+#[test]
+fn a_library_starts_with_the_variant_its_symbols_have() {
+    let mut prj = project();
+    make_symbol_variant(&mut prj, "user:socket", None, None, 1, false).unwrap();
+    let base = prj.symbols[0].clone();
+    let copy = |key: &str, library: &str| crate::symlib::UserSymbol { key: key.into(), library: library.into(), ..base.clone() };
+    prj.symbols.push(copy("user:other", "Other"));
+    prj.symbols.push(copy("user:second", &base.library));
+    make_symbol_variant(&mut prj, "user:second", Some("C"), None, 2, false).unwrap();
+    let plain = crate::symlib::UserSymbol { inputs: Vec::new(), ..project().symbols[0].clone() };
+    prj.symbols.push(crate::symlib::UserSymbol { key: "user:plain".into(), library: base.library.clone(), ..plain });
+    let default = |prj: &Project, key: &str| crate::symlib::variants::default_letter(prj.symbols.iter().find(|u| u.key == key).unwrap()).map(str::to_string);
+    let drawn = |prj: &Project| prj.pages[0].symbols.iter().map(|s| prj.symbol(&s.sym).unwrap().pins.iter().map(|q| q.pos).collect::<Vec<_>>()).collect::<Vec<_>>();
+    let before = drawn(&prj);
+    let done = set_default_library_variant(&mut prj, &base.library, "b").unwrap();
+    assert_eq!(done, LibraryDefault { changed: vec!["user:socket".into(), "user:second".into()], without: Vec::new() });
+    assert_eq!(["user:socket", "user:second", "user:other", "user:plain"].map(|key| default(&prj, key)), [Some("B".into()), Some("B".into()), Some("A".into()), None]);
+    assert_eq!(drawn(&prj), before, "the symbols placed keep their drawing");
+    let done = set_default_library_variant(&mut prj, &base.library, "C").unwrap();
+    assert_eq!(done, LibraryDefault { changed: vec!["user:second".into()], without: vec!["user:socket".into()] });
+    for (library, letter) in [("Other", "C"), ("None", "A"), (base.library.as_str(), "image")] {
+        assert!(set_default_library_variant(&mut prj, library, letter).is_err(), "{library} {letter}");
+    }
+    // One released page refuses it for all.
+    prj.pages[0].locked = true;
+    let kept = prj.to_json();
+    assert!(set_default_library_variant(&mut prj, &base.library, "A").is_err());
+    assert_eq!(prj.to_json(), kept);
+}
+
+#[test]
 fn a_variant_without_a_wired_point_is_refused() {
     let mut prj = project();
     make_symbol_variant(&mut prj, "user:socket", None, None, 0, false).unwrap();

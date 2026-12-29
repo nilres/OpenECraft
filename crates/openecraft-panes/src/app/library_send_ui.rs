@@ -36,7 +36,7 @@ impl SendDialog {
     /// The plan of a send of the session's project to the folder the sync `dialog` compares with; none for the folder of
     /// the project itself.
     pub fn read(dialog: &SyncDialog, session: &mut Session) -> Result<SendDialog, String> {
-        session.fold_now();
+        session.fold_settled();
         let folder = folder_of(session);
         let (target, project, master) = library_send::sides(&**dialog.fs(), &session.prj, folder.as_deref(), &dialog.source, dialog.standard())?;
         let plan = library_send::plan(&project, &master);

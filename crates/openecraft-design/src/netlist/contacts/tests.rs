@@ -6,7 +6,7 @@ use crate::symlib::{UserPin,UserSymbol};
 
 /// The query databases of the netlists and, for the project handed in, the pages they scanned
 /// again (per netlist: the bridged one and the one with the sides apart).
-fn scanning(nq:&mut NetQueries,prj:&Project)->(Netlist,usize) {
+fn scanning(nq:&mut NetQueries,prj:&Project)->(std::sync::Arc<Netlist>,usize) {
     nq.sync(prj);let (nl,_)=nq.netlists(prj);(nl,nq.scanned()/2)
 }
 

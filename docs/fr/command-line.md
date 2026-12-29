@@ -117,6 +117,25 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   mène à un fichier que la copie prend de toute façon dans ces dossiers : un lien vers un
   dossier, hors du dossier de projet ou vers rien est laissé de côté, et la réponse le
   nomme dans `left_out`. Il en va de même pour une archive.
+- **Secourir un projet** : `rescue_project` enregistre une copie d'un projet qui ne peut
+  pas être enregistré ou ouvert parce qu'il contient des nombres qu'aucun fichier ne peut
+  contenir (NaN, infini, trop grand pour le champ). `--path <fichier>` désigne un fichier
+  de projet, une archive ou un dossier de projet qui ne peut pas être ouvert ; sans lui,
+  le projet ouvert est copié. Sans `--output`, il énumère les nombres avec leur champ et
+  leur objet et indique lesquels ont besoin d'une valeur (`needs_value`). Avec
+  `--output <nouveau fichier>`, il écrit la copie : les positions dessinées reçoivent la
+  valeur par défaut de leur champ, un prix manquant n'est pas défini, et toutes
+  les autres valeurs viennent de
+  `--values '{"electrical.supply.voltage": 400}'` ; sans elles, il refuse et nomme les
+  champs, il n'invente jamais de valeur. Là où `may_be_unknown` le permet, `null` dit que
+  personne ne connaît la valeur : la copie garde alors un constat qui la nomme jusqu'à sa
+  saisie. Qu'une limite ne s'applique pas (`null` aussi), c'est une personne qui le dit,
+  dans l'éditeur. Les modifications du journal d'un dossier de projet sont reprises ;
+  celles qui ne conviennent pas sont nommées. La propriété de projet `Replaced values` de la
+  copie énumère ce qui a été remplacé ou saisi, par qui et quand. L'original est
+  seulement lu. Une copie qui changerait une révision diffusée, une approbation ou une
+  signature est laissée à une personne, dans l'éditeur ; une valeur saisie pour les
+  contrôles de sécurité est enregistrée comme modifiée par un programme.
 - **Noms de fichiers tirés d'un nom de projet** : le nom d'un projet (`new_project`,
   `set_project_info`) peut contenir n'importe quel caractère. Un fichier ou un dossier
   nommé d'après un projet (Enregistrer sous, exports, le coffre, nouveaux dossiers de
@@ -402,7 +421,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   n'utilise, entrées du dictionnaire de textes disparus, dispositions des propriétés que
   rien n'utilise et valeurs de propriétés qu'aucune définition n'explique (y compris celles d'une version plus récente et de propriétés supprimées) ; `--dry_run
   false` les supprime en une seule étape d'annulation, et `--parts`, `--structure`,
-  `--translations`, `--schemes` et `--unknown false` laissent une catégorie de côté. Ce que
+  `--translations`, `--schemes` et `--unknown false` laissent une catégorie de côté. `--planning true` prend aussi les
+  données de planification achevées : les appareils planifiés affinés en un appareil qui a leurs valeurs, et les conteneurs et
+  segments qui ne contiennent rien d'autre ; les appareils restent, la puissance et la tension planifiées disparaissent aussi.
+  `--within =A1+CAB1` (ou `=A*`) limite la commande à ce qui se trouve dans cette structure : identifiants, données de
+  planification et valeurs de propriétés des pages, symboles, appareils et câbles. Les articles, traductions, dispositions des
+  propriétés et codes de page n'ont pas de place dans la structure et restent alors. Ce que
   montrent les pages d'une révision reste et est listé (`kept_for_revisions`).
   `remove_resolved_state` supprime les messages de contrôle acceptés auxquels plus aucun
   résultat des contrôles intégrés ne correspond (ceux des contrôles désactivés ou des
@@ -425,7 +449,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `reorganize_project` garde une copie du dossier de projet à côté
   (`<folder>.reorganized-<date>.bak`), réécrit chaque fichier dans l'organisation et le
   format actuels, supprime les fichiers des pages et enregistrements que le projet n'a plus
-  et exécute la vérification des données de `check_project_data`. Dans l'éditeur : Données
+  et exécute la vérification des données de `check_project_data`. Elle refuse un dossier dont le journal des opérations
+  contient encore des modifications : ouvrez d'abord le projet et enregistrez-le. Dans l'éditeur : Données
   de projet › Maintenance du projet.
 - Un **projet fractionné** conserve le projet sous forme de nombreux petits fichiers pour la
   gestion de versions (git) : l'index `<name>.oecp` avec, à côté de lui, un dossier `pages`
@@ -671,9 +696,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `replay_conflicts` les liste par objet et propriété avec les deux valeurs, et
   `take_replayed --take 0,2` reprend les valeurs du journal de ceux nommés en une étape (sans
   `--take`, tous gardent la valeur des fichiers) ; l'éditeur demande la même chose dans
-  *Fichier › Informations sur le projet › Conflits du journal des transactions*. Les conflits n'attendent
-  que tant que le projet est ouvert : une fois les fichiers écrits (l'éditeur les écrit peu après
-  l'ouverture), les valeurs des fichiers restent. Un second éditeur qui ouvre le dossier rejoint le
+  *Fichier › Informations sur le projet › Conflits du journal des transactions*. Les conflits attendent
+  dans `journal/undecided.json` du dossier jusqu'à ce qu'ils soient tranchés, même après un plantage.
+  Une modification refaite sur des fichiers qu'un autre programme a modifiés est jugée d'après leur
+  état du moment : une étape qui modifierait une page libérée entre-temps, ou un élément protégé
+  entre-temps, est omise en entier. L'étape d'une personne attend parmi les conflits avec la raison ;
+  elle peut être reprise une fois la révision suivante commencée, et attend encore quand d'autres sont
+  reprises. L'étape d'un agent ou d'un autre programme est refusée et nommée dans un avertissement.
+  Un second éditeur qui ouvre le dossier rejoint le
   premier de la même façon et affiche ses modifications ; quand le premier se ferme, le
   second reprend le dossier et son journal.
   `fold_journal` sert au hook pre-commit de git : il demande à l'éditeur d'écrire son

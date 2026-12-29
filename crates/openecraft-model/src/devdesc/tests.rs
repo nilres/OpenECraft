@@ -34,6 +34,24 @@ fn parts_of_the_catalog_give_descriptions() {
     assert_eq!(d.bus(), Some(BusKind::EtherCat));
 }
 
+/// The table of the bus systems is in the order of the kinds, every kind is found by its key and its name, and the kinds
+/// of older files are written as before.
+#[test]
+fn every_bus_kind_has_its_row_its_ports_and_its_key() {
+    for (i, k) in BusKind::ALL.into_iter().enumerate() {
+        assert_eq!((k as usize, BUS_KINDS[i].0), (i, k));
+        assert_eq!((BusKind::parse(k.key()), BusKind::parse(k.title())), (Some(k), Some(k)), "{k:?}");
+        assert!(!k.default_ports().is_empty() && !(k.ethernet() && k.line_bus()), "{k:?}");
+        assert_eq!(serde_json::from_value::<BusKind>(serde_json::to_value(k).unwrap()).unwrap(), k);
+    }
+    assert_eq!(BusKind::Other as usize + 1, BusKind::ALL.len());
+    let first: Vec<_> = BusKind::ALL[..6].iter().map(|k| serde_json::to_value(k).unwrap()).collect();
+    assert_eq!(first, ["Profinet", "EtherCat", "EthernetIp", "ProfibusDp", "ModbusTcp", "CanOpen"]);
+    assert_eq!(BusKind::parse("PROFIBUS"), Some(BusKind::ProfibusDp));
+    assert_eq!(BusKind::parse("SERCOS III"), Some(BusKind::SercosIii));
+    assert_eq!((BusKind::DeviceNet.cables_per_port(), BusKind::IoLink.cables_per_port()), (2, 1));
+}
+
 #[test]
 fn bus_kinds_and_module_kinds_parse() {
     assert_eq!(BusKind::parse("PROFINET"), Some(BusKind::Profinet));

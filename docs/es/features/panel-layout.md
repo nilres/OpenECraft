@@ -297,6 +297,17 @@ los muestran.
   --only_kinds --only_items --with_enclosure --freeze`.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
 
+## Disponer, juntar y encajar
+
+Las propiedades del montaje de varios elementos seleccionados los alinean, los reparten por igual y los
+**juntan**: uno al lado del otro hacia la izquierda, la derecha, arriba o abajo, con una separación. El
+elemento más exterior de ese lado se queda, y los elementos de filas distintas se juntan fila por fila.
+*Encajar entre* alarga o acorta los carriles, canaletas y barras seleccionados en ambos extremos hasta la
+canaleta más cercana en su camino, o si no hasta el borde, con una separación; lo que está montado en ellos
+se queda donde está. *Longitud* da a todos una sola longitud. El comando es `arrange_panel_items` con las
+acciones `pack_left`, `pack_right`, `pack_top`, `pack_bottom`, `fit`, `fit_left`, `fit_right`, `fit_top`,
+`fit_bottom` (un solo extremo) y `length`.
+
 ## Comprobaciones de colisión y de límites
 
 Solapamientos, fuera de la placa, demasiado profundo para la envolvente incluida una
@@ -457,10 +468,54 @@ herramienta más gruesa que lo recorre entero. Donde todas las herramientas deja
 esquina aguda o un lugar estrecho, el plan dice cuánto; un recorte que ninguna herramienta
 rodea se deja al trabajo manual.
 
+Un taladro sin broca o punzón de su tamaño se fresa o se mordisquea, o se deja al trabajo
+manual. *Taladros sin herramienta de su tamaño* en la estrategia toma en su lugar la herramienta
+menor o mayor siguiente (`machining_strategy next_tool=bigger next_limit=0.3`), pero no para el
+taladro previo de una rosca ni para los recortes. Las *Excepciones* de una máquina dicen qué broca
+o punzón redondo hace un diámetro (`set_cnc_machine exceptions="4.1 T4"`), también un taladro
+previo. El plan nombra cada taladro hecho con otro tamaño (`other_size`).
+
 Los recortes girados y los de esquinas redondeadas se fresan a lo largo de su contorno, con la
 herramienta más gruesa que entra en las esquinas; una punzonadora los mordisquea con un punzón
 redondo o toma el punzón rectangular del tamaño. Si todas las herramientas son demasiado
 gruesas para el radio de esquina, el plan y la comprobación dicen qué radio reciben.
+
+La pieza de un recorte fresado se suelta al final del corte y puede atascar la herramienta. Los
+*Puentes de sujeción* de la estrategia la mantienen en la chapa: indique su anchura y las longitudes a
+partir de las cuales un borde recibe uno, dos o tres (`machining_strategy tab_width=2 one_tab_from=100`).
+La herramienta se levanta sobre cada puente, que tiene por tanto el grosor de la chapa. Un cuarto de
+círculo cuenta como un borde. Si solo uno o dos puentes sujetaran una pieza, cada uno de sus bordes recibe uno más, para que no se incline. El plan y el panel cuentan los puentes (`tabs`), que se quitan a mano, y
+nombran un recorte que no tiene sitio para uno. Los recortes punzonados no reciben ninguno.
+
+*Programa de repaso* hace un segundo programa para cada uno que deja puentes (`machining_strategy
+rework=true`, `cnc_program rework=true`). Fresa solo donde estaban los puentes, de modo que no queda
+ningún resto que limar. **Corta los puentes, así que una pieza que aún está en la chapa se suelta:
+sáquela o sujétela antes.** El programa se detiene para ello antes de empezar, y el panel lo dice. Su nombre termina en `_rework`, o como usted lo fije. Una plantilla necesita una sección
+`[rework]` con la parada, y el plan dice cuándo no la tiene. Las punzonadoras y las listas CSV no tienen
+repaso.
+
+Una máquina cuyo control pide otra cosa recibe su propio formato de programa: *Plantilla propia* como
+formato (`set_cnc_machine dialect=template template="…"`), que empieza con el formato ISO como ejemplo.
+La plantilla es un texto: ajustes (`extension`, `decimals`, `trailing_zeros`, `whole_point`,
+`plus_sign`, `line_end`, `line_numbers`, `line_prefix`) y después una sección de líneas para cada paso,
+como `[tool]`, `[drill]`, `[line]` o `[footer]`, con marcadores como `{x}`. El panel muestra las
+secciones y sus marcadores. Aquello para lo que una plantilla no tiene sección se deja para hacer a
+mano, y el plan lo nombra. Nada comprueba si la máquina entiende las líneas: pruebe primero una
+plantilla nueva sin pieza.
+
+*Guardar máquina…* escribe una máquina con sus herramientas, excepciones y formato de programa en un
+archivo, y *Cargar máquina…* la toma en otro proyecto. La máquina cargada se muestra primero y está en
+el proyecto cuando se aplica. Si el proyecto tiene otra máquina del mismo id, se sustituye, o *Añadir
+como máquina nueva* conserva ambas. Los comandos son la exportación `cnc_machine` e
+`import_cnc_machine`, que solo sustituye una máquina con `replace=true`. Los ajustes que esta versión no
+conoce se nombran y se omiten.
+
+*Nombres de los programas* de una máquina dice cómo se llaman sus archivos, para un control que solo
+admite nombres cortos o números (`set_cnc_machine program_name="{enclosure_number}{number:3}"`). Los
+marcadores son `{project}`, `{revision}`, `{enclosure}`, `{sheet}`, `{enclosure_number}` y `{number}`,
+el lugar de la chapa en su armario; `{number:3}` tiene tres cifras. Un nombre debe distinguir los
+armarios y las chapas. Un programa Heidenhain lleva el mismo nombre en su texto, y una
+plantilla lo tiene como `{program}`.
 
 Para una máquina que lee un dibujo, *Datos CN en DXF y DWG* en la misma ventana fija la capa y
 el color del contorno, los taladros, las roscas, los espárragos soldados y los recortes. Un
@@ -543,9 +598,16 @@ para un artículo que se vende por metros, si no en piezas de la longitud del ar
 Los artículos sin peso y los elementos sin artículo cuentan como 0 kg y se enumeran bajo
 el valor, igual que una envolvente sin artículo. El peso se vuelve a calcular cuando cambia un artículo de un dispositivo de la
 envolvente. El comando `enclosure_weight` da el mismo valor. La tornillería, los
-separadores de los carriles, los soportes de las barras colectoras y los hilos y cables
-de su interior no se cuentan, y un
+separadores de los carriles, los soportes de las barras colectoras y los tubos
+no se cuentan, y un
 dispositivo colocado en varias envolventes cuenta entero en cada una.
+
+Las barras de cobre fabricadas para la envolvente cuentan con su volumen, sin sus
+taladros. Los hilos y cables tendidos cuentan con su longitud en la envolvente:
+un hilo con el peso del artículo que nombra su punto de definición, un cable con su propiedad
+*Peso del cable* (kg/km), si no con su artículo. El peso de un artículo que se vende por metros es el de
+un metro. Nada se estima: los hilos y cables sin peso cuentan como 0 kg, y su número y su
+longitud se muestran bajo el valor. Lo que no está tendido no se cuenta.
 
 ## Alineaciones
 
@@ -1925,8 +1987,8 @@ envolvente; un hilo por `from|to`, sus puntos de conexión); `list_routing` los 
 tiende el enrutado automático; lo tendido a mano va antes, y los demás recorridos hacen
 sitio. Esto vale para hilos, cables, mangueras neumáticas y tuberías hidráulicas, en
 armarios y en salas. *Espacio de montaje › Tendido › Enrutar a mano* pone los puntos de
-paso uno tras otro, en la vista frontal y en la vista 3D: seleccione el hilo, cable o
-tubo (o haga clic primero en él) y luego haga clic en las superficies por las que pasa. El
+paso uno tras otro, en la vista frontal y en la vista 3D: seleccione primero el hilo, cable o
+tubo y luego haga clic en las superficies por las que pasa. El
 recorrido se tiende desde el aparato cuyo camino hasta el primer punto es el más corto, por los
 puntos en su orden y hasta el otro aparato; la línea al pie de la vista nombra los dos (*Inicio*,
 *destino*), y los puntos se numeran desde ese aparato. Entre los puntos y a partir del último,
@@ -1969,9 +2031,13 @@ automáticamente* los quita todos.
   automáticamente* elimina los puntos de paso y lo que sigue el recorrido.
 
 **Seguir otro recorrido.** *Espacio de montaje › Tendido › Seguir un recorrido* (también
-en el menú contextual) tiende el hilo, cable o tubo seleccionado junto al que se hace
-clic: se acerca a él, va a su lado por el carril libre más cercano y lo deja cerca de su
-propio final. Cuando el otro se tiende de otra manera, lo acompaña. Un recorrido puede
+en el menú contextual y como botón de la vista 3D) tiende el hilo, cable o tubo seleccionado junto
+a otro: haga clic en el que debe seguir y luego, sobre este, en el lugar donde se acerca a él y en
+el lugar donde lo deja. Con más clics continúa junto a otro siguiente. Ctrl+clic hace que otro
+recorrido también siga, Retroceso deshace el último clic, Intro o Esc termina la herramienta. El
+recorrido va junto al otro por el carril libre más cercano. Después del lugar donde lo deja, el
+tendido automático sigue el camino; sin ese lugar permanece a su lado hasta cerca de su propio
+final. Cuando el otro se tiende de otra manera, lo acompaña. Un recorrido puede
 seguir a uno que a su vez sigue a otro, pero no en círculo. Cuando se elimina el recorrido seguido, el primero de los que lo seguían
 hereda sus puntos de paso y los demás siguen a ese; deshacer lo restablece todo. Un hilo
 que sigue a uno en las canaletas toma las mismas canaletas. *Seguir desde aquí* y *Seguir
@@ -2024,8 +2090,8 @@ del todo* o, con *Debajo de otro…*, debajo del que se haga clic a continuació
 *Automático* lo deshace. Una canaleta con un recorrido así se llena siempre desde
 su fondo. Cada capa empieza una fila propia mientras la canaleta sea lo bastante
 profunda para todas; en una canaleta más llena solo queda el orden. La capa vale en todas las canaletas por
-las que pasa el recorrido y se mantiene cuando se tiende de otra manera. Los recorridos con puntos de
-paso están donde están estos y no tienen capa. Comando: `stack_route` con `place`
+las que pasa el recorrido y se mantiene cuando se tiende de otra manera. Un recorrido tendido a mano
+está donde lo llevan sus puntos de paso o el recorrido al que sigue; su capa vale donde lo tiende el tendido automático: antes del primer punto, después del último y desde el lugar en que deja el recorrido seguido. Un recorrido guiado en todo su camino no tiene capa. Comando: `stack_route` con `place`
 (`bottom`, `top`, `under` u `over` con `other`, `automatic`).
 
 **Empotrado en las salas.** Cada cable, hilo y tubo se tiende en las salas *en

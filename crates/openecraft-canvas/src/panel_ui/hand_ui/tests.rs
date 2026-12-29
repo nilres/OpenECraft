@@ -181,21 +181,112 @@ fn a_route_follows_the_one_clicked() {
     b.key(Key::Enter, false);
     b.ui.select_key(&b.an, OTHER);
     b.ui.choose_tool(Tool::FollowRoute);
+    // The first click only selects the one to follow, the next one sets the start.
+    b.click(b.plate(150.0, 460.0));
+    assert!(b.points(OTHER).is_empty() && b.ui.open_leader().as_deref() == Some(LEAD), "{}", b.ui.status);
     b.click(b.plate(230.0, 460.0));
+    // The tool goes on: the next click is where it leaves it.
+    assert_eq!(b.ui.tool, Tool::FollowRoute);
+    b.key(Key::Enter, false);
     assert_eq!(b.ui.tool, Tool::Select);
     assert_eq!(b.an.routing.item(OTHER).unwrap().follows.as_deref(), Some(LEAD), "{}", b.ui.status);
     b.ui.select_key(&b.an, OTHER);
-    // It has no control points of its own to show.
-    assert!(b.ui.control_handles(&b.prj, &b.an).is_empty());
+    // It has no control points of its own to show, only where it goes over.
+    assert!(b.points(OTHER).iter().all(|p| p.joint.is_some()));
     let far = |b: &Bench, key: &str| b.an.routing.item(key).unwrap().points.iter().map(|q| q[0]).fold(0.0, f32::max);
+    let beside = |b: &Bench| (far(b, OTHER) - far(b, LEAD)).abs() < 15.0;
     let before = far(&b, LEAD);
-    assert!((far(&b, OTHER) - before).abs() < 15.0, "{before} {}", far(&b, OTHER));
+    assert!(beside(&b), "{before} {} {:?} {:?} {:?}", far(&b, OTHER), b.an.routing.item(LEAD).unwrap().points, b.an.routing.item(OTHER).unwrap().points, b.points(OTHER));
     // The one followed is moved: it goes along.
     b.prj.edit_control(LEAD, |c| c.points.iter_mut().skip(1).for_each(|p| p.at[0] = 400.0));
     b.route();
-    let after = far(&b, LEAD);
-    assert!(after - before > 80.0, "{before} {after}");
-    assert!((far(&b, OTHER) - after).abs() < 15.0, "{after} {}", far(&b, OTHER));
+    assert!(far(&b, LEAD) > before + 50.0, "{before} {}", far(&b, LEAD));
+    assert!(beside(&b), "{} {}", far(&b, LEAD), far(&b, OTHER));
+}
+
+/// A route added with Ctrl that cannot follow is left out, and what was clicked for the others stays.
+#[test]
+fn a_route_that_cannot_follow_too_is_left_out() {
+    let mut b = Bench::new(View::Front);
+    b.ui.select_key(&b.an, LEAD);
+    b.ui.choose_tool(Tool::RouteByHand);
+    b.click(b.plate(140.0, 460.0));
+    b.click(b.plate(300.0, 460.0));
+    b.key(Key::Enter, false);
+    b.ui.select_key(&b.an, OTHER);
+    b.ui.choose_tool(Tool::FollowRoute);
+    b.click(b.plate(200.0, 460.0));
+    b.click(b.plate(180.0, 460.0));
+    let before = manual::control(&b.prj.layout, OTHER);
+    assert!(before.is_some(), "{}", b.ui.status);
+    const GONE: &str = "-X99:1|-X99:2";
+    b.ui.follow_click(&mut CopyOnWrite::direct(&mut b.prj), &b.an, Some((GONE.into(), [0.0; 3])), true);
+    assert!(!b.ui.follows_now(GONE) && b.ui.follows_now(OTHER));
+    assert_eq!((manual::control(&b.prj.layout, OTHER), b.ui.open_leader().as_deref()), (before, Some(LEAD)));
+}
+
+/// One route, or several, beside one up to a place, further on beside another one; every click is
+/// taken back by Backspace.
+#[test]
+fn routes_follow_one_after_the_other_click_by_click() {
+    const SECOND: &str = "-K1:6|-X1:3";
+    const LAST: &str = "-K1:84|-A1:I0.2";
+    let mut b = Bench::new(View::Front);
+    for (key, points) in [(LEAD, &[(140.0, 460.0), (300.0, 460.0), (300.0, 560.0)][..]), (SECOND, &[(420.0, 460.0), (420.0, 560.0)])] {
+        b.ui.select_key(&b.an, key);
+        b.ui.choose_tool(Tool::RouteByHand);
+        for (x, y) in points {
+            b.click(b.plate(*x, *y));
+        }
+        b.key(Key::Enter, false);
+    }
+    let control = |b: &Bench, key: &str| b.prj.layout.control(key).filter(|c| c.follow.is_some() || !c.points.is_empty());
+    let leaders = |b: &Bench, key: &str| control(b, key).map_or(Vec::new(), |c| c.leaders().map(|l| l.to_string()).collect::<Vec<_>>());
+    assert!(control(&b, OTHER).is_none());
+    b.ui.select_key(&b.an, OTHER);
+    b.ui.choose_tool(Tool::FollowRoute);
+    // Each one is selected first: that changes nothing yet.
+    let clicks = [(200.0, 460.0, 0, 0), (180.0, 460.0, 1, 1), (270.0, 460.0, 1, 2), (420.0, 500.0, 1, 2), (420.0, 480.0, 2, 3), (420.0, 540.0, 2, 4)];
+    let mut before = vec![control(&b, OTHER)];
+    for (x, y, stretches, joints) in clicks {
+        b.click(b.plate(x, y));
+        let Some(c) = control(&b, OTHER) else {
+            assert_eq!(stretches, 0, "{x} {y}: {}", b.ui.status);
+            before.push(None);
+            continue;
+        };
+        assert_eq!((leaders(&b, OTHER).len(), c.points.iter().filter(|p| p.joint.is_some()).count()), (stretches, joints), "{x} {y}: {} {c:?}", b.ui.status);
+        let it = b.an.routing.item(OTHER).unwrap();
+        assert!(it.routed() && it.missed.is_empty(), "{x} {y}: {:?} {:?}", it.missed, it.control_error);
+        // Out of the cable duct to the one it follows in right angles.
+        assert!(!it.points.windows(2).any(|s| (0..2).all(|k| (s[1][k] - s[0][k]).abs() > 20.0)), "{x} {y}: {:?}", it.points);
+        before.push(Some(c));
+    }
+    assert_eq!(leaders(&b, OTHER), [LEAD, SECOND]);
+    while let Some(c) = before.pop() {
+        assert_eq!(control(&b, OTHER), c, "{}", before.len());
+        b.key(Key::Backspace, false);
+    }
+    // Undone in the editor, a click does not come back with the next one.
+    b.click(b.plate(200.0, 460.0));
+    b.click(b.plate(180.0, 460.0));
+    let one = b.prj.clone();
+    b.click(b.plate(270.0, 460.0));
+    b.prj = one;
+    b.route();
+    assert_eq!(b.ui.open_leader().as_deref(), Some(LEAD), "its end is set next");
+    b.click(b.plate(250.0, 460.0));
+    let to = b.points(OTHER);
+    assert!(to.len() == 2 && (to[1].at[0] - 250.0).abs() < 2.0, "{to:?}");
+    for _ in 0..3 {
+        b.key(Key::Backspace, false);
+    }
+    // Clicked with Ctrl another one follows too; both do so with the next click.
+    b.ui.hand.following.add(&b.prj, LAST.into());
+    b.click(b.plate(200.0, 460.0));
+    b.click(b.plate(180.0, 460.0));
+    b.click(b.plate(270.0, 460.0));
+    assert_eq!((leaders(&b, OTHER), leaders(&b, LAST)), (vec![LEAD.to_string()], vec![LEAD.to_string()]), "{}", b.ui.status);
 }
 
 #[test]
@@ -250,12 +341,18 @@ fn a_ray_catches_the_pointer_near_it() {
     let through = |_: Option<usize>, _: Option<usize>, q: V3| q;
     let space = |x: f32, y: f32| Space3d { to_view: &to_view, through: &through, door_angle: 0.0, shown: &[], screen: &screen, eye: [x, y, 1000.0], toward: [0.0, 0.0, -1.0] };
     let from = [100.0, 100.0, 20.0];
-    assert_eq!(space(203.0, 105.0).caught(from, pos2(203.0, 105.0)), Some((0, [203.0, 100.0, 20.0])));
-    assert_eq!(space(96.0, 300.0).caught(from, pos2(96.0, 300.0)), Some((1, [100.0, 300.0, 20.0])));
-    assert_eq!(space(200.0, 200.0).caught(from, pos2(200.0, 200.0)), None);
+    assert_eq!(space(203.0, 105.0).caught(from, false, pos2(203.0, 105.0)), Some((0, [203.0, 100.0, 20.0])));
+    assert_eq!(space(96.0, 300.0).caught(from, false, pos2(96.0, 300.0)), Some((1, [100.0, 300.0, 20.0])));
+    assert_eq!(space(200.0, 200.0).caught(from, false, pos2(200.0, 200.0)), None);
     // At the control point itself none is chosen yet.
-    assert_eq!(space(105.0, 100.0).caught(from, pos2(105.0, 100.0)), None);
+    assert_eq!(space(105.0, 100.0).caught(from, false, pos2(105.0, 100.0)), None);
     assert_eq!((caught_2d(pos2(0.0, 0.0), pos2(50.0, 5.0)), caught_2d(pos2(0.0, 0.0), pos2(3.0, -50.0)), caught_2d(pos2(0.0, 0.0), pos2(40.0, 40.0))), (Some(0), Some(1), None));
+    // Seen aslant, the ray towards the eye is one, too, but not on the door: its points stay on it.
+    let aslant = |v: V3| Some((pos2(v[0] + v[2], v[1] + v[2] / 2.0), 1000.0 - v[2]));
+    let space = Space3d { screen: &aslant, eye: [320.0 - 1000.0, 210.0 - 500.0, 1000.0], toward: [2.0 / 3.0, 1.0 / 3.0, -2.0 / 3.0], ..space(0.0, 0.0) };
+    let (axis, at) = space.caught(from, false, pos2(320.0, 210.0)).unwrap();
+    assert!(axis == 2 && dist(at, [100.0, 100.0, 220.0]) < 0.1, "{at:?}");
+    assert_eq!(space.caught(from, true, pos2(320.0, 210.0)), None);
 }
 
 #[test]
@@ -298,6 +395,51 @@ fn the_control_point_selected_is_not_carried_over_to_another_route() {
     assert_eq!(b.ui.hand.marker, Some(1));
     b.ui.select_route(&b.an, "-W2");
     assert_eq!(b.ui.hand.marker, None);
+}
+
+/// The status bar says which route is laid and what comes next, as long as the tool is on.
+#[test]
+fn the_step_of_the_tools_that_lay_routes_is_told() {
+    let mut b = Bench::new(View::Front);
+    let step = |b: &Bench| b.ui.routing_step(&b.an);
+    assert_eq!(step(&b), None);
+    b.ui.select_key(&b.an, OTHER);
+    b.ui.choose_tool(Tool::RouteByHand);
+    let first = step(&b).unwrap();
+    b.click(b.plate(420.0, 460.0));
+    let next = step(&b).unwrap();
+    assert!(first != next && next.contains("Start: "), "{first} {next}");
+    b.key(Key::Enter, false);
+    assert_eq!(step(&b), None);
+    b.ui.choose_tool(Tool::RouteByHand);
+    b.ui.select_key(&b.an, LEAD);
+    b.ui.choose_tool(Tool::FollowRoute);
+    // The one to follow, the start, the end, the next one.
+    let mut steps = vec![step(&b).unwrap()];
+    for (x, y) in [(420.0, 500.0), (420.0, 480.0), (250.0, 495.0)] {
+        b.click(b.plate(x, y));
+        steps.push(step(&b).unwrap());
+    }
+    for (step, says) in steps.iter().zip(["Select the one to follow", "Set the start point", "Set the end point", "Select the next one to follow"]) {
+        assert!(step.contains(says), "{says}: {steps:?} {}", b.ui.status);
+    }
+    b.ui.stop_hand();
+    assert_eq!(step(&b), None);
+}
+
+/// First the route, then the tool: without one selected the tools that lay routes are not offered.
+#[test]
+fn the_tools_that_lay_routes_need_one_selected() {
+    let mut b = Bench::new(View::Front);
+    assert!(!b.ui.can_lay());
+    b.ui.select_key(&b.an, OTHER);
+    assert!(b.ui.can_lay());
+    // Switched on it can be switched off again, whatever is selected.
+    b.ui.choose_tool(Tool::FollowRoute);
+    (b.ui.selected_wire, b.ui.selected_route) = (None, None);
+    assert!(b.ui.can_lay());
+    b.ui.stop_hand();
+    assert!(!b.ui.can_lay());
 }
 
 #[test]
@@ -471,4 +613,35 @@ fn control_points_on_the_door_are_not_moved_on_the_plate() {
     b.ui.choose_tool(Tool::RouteByHand);
     b.click(b.plate(140.0, 460.0));
     assert_eq!(b.ui.handles_2d(&b.prj, &b.an, 0).len(), 1);
+}
+
+/// While the tool `tool` is on in the 3D view a right click anywhere keeps the route it is for, and Esc closes the
+/// menu only.
+fn the_context_menu_leaves(tool: Tool) {
+    let mut b = Bench::new(View::ThreeD);
+    b.ui.select_key(&b.an, LEAD);
+    b.ui.choose_tool(tool.clone());
+    for (x, y) in (2..8).flat_map(|x| (2..9).map(move |y| (x as f32 * 100.0, y as f32 * 100.0))) {
+        let at = pos2(x, y);
+        let button = |pressed| egui::Event::PointerButton { pos: at, button: PointerButton::Secondary, pressed, modifiers: Default::default() };
+        for events in [vec![egui::Event::PointerMoved(at)], vec![button(true)], vec![button(false)], vec![]] {
+            b.frame(events);
+        }
+        assert!(egui::Popup::is_any_open(&b.ctx), "{at:?}");
+        assert_eq!(b.ui.control_key(&b.an).as_deref(), Some(LEAD), "{at:?}");
+        b.key(Key::Escape, false);
+        assert!(!egui::Popup::is_any_open(&b.ctx) && b.ui.tool == tool, "{at:?}");
+    }
+    b.key(Key::Escape, false);
+    assert!(b.ui.tool == Tool::Select);
+}
+
+#[test]
+fn the_context_menu_leaves_the_route_laid_by_hand() {
+    the_context_menu_leaves(Tool::RouteByHand);
+}
+
+#[test]
+fn the_context_menu_leaves_the_route_that_follows() {
+    the_context_menu_leaves(Tool::FollowRoute);
 }

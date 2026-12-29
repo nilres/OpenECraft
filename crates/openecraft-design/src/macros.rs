@@ -9,7 +9,7 @@ use openecraft_i18n::tr_fmt;
 use crate::macro_class::MacroClassExt;
 pub use crate::model::macros::{page_representation, Macro, MacroKind, MacroRepresentation, MacroVariant, ValueSet, FIRST_VARIANT, MULTI_LINE, PANEL_2D, PREPLANNING, REPRESENTATIONS, SINGLE_LINE};
 use crate::model::*;
-use crate::ops::{self, Clip, PasteTags};
+use crate::ops::{self, Clip, PasteRule, PasteTags};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -149,6 +149,11 @@ pub fn eplan_window_of(value: &serde_json::Value) -> Option<(crate::symlib::ema:
     let v: crate::symlib::ema::Variant = serde::Deserialize::deserialize(value).ok()?;
     let m = eplan_window(&v)?;
     Some((v, m))
+}
+
+/// The window macro of the variant the user made the default of the part, when it is one of several devices.
+pub fn chosen_window(part: &Part) -> Option<(crate::symlib::ema::Variant, Macro)> {
+    part.chosen_eplan_variant().and_then(eplan_window_of)
 }
 
 /// The macro library (stored with the application, like the parts database).
@@ -481,6 +486,8 @@ impl MacroExt for Macro {
 
     fn resolve(&self, values: &BTreeMap<String, String>) -> Clip {
         let mut clip = self.clip.clone();
+        clip.left_bar_points.clear();
+        clip.open_bundles.clear();
         for t in texts_mut(&mut clip) {
             *t = fill(t, values);
         }
@@ -564,6 +571,11 @@ impl MacroExt for Macro {
         }
         self.properties = taken.into_iter().cloned().collect();
     }
+}
+
+/// Whether the user is asked for the tags before `m` is inserted ([`ops::asks_for_tags`]), in any of its variants.
+pub fn asks_for_tags(prj: &Project, m: &Macro) -> bool {
+    std::iter::once(&m.clip).chain(m.variants.iter().map(|v| &v.clip)).any(|c| ops::asks_for_tags(prj, c))
 }
 
 /// The definitions of a macro that `prj` does not have yet.
@@ -656,9 +668,48 @@ pub fn kept<'a>(prj: &'a Project, name: &str) -> Option<&'a Macro> {
     prj.component_classes.iter().find(|m| m.name == name).map(|m| &**m)
 }
 
-/// Keeps the macro `m` in the project that uses it if it has parameters, in place of the one of its name.
+/// The library kind of the window and page macros (`openecraft_model::model::standards`).
+pub const LIBRARY_KIND: &str = "component_class";
+
+/// The macro `name` the standards of the project decide on, whatever the macro library holds: that of a standard
+/// other than General, or the one it is pinned to.
+pub fn of_standards<'a>(prj: &'a Project, name: &str) -> Option<&'a Macro> {
+    prj.resolve(LIBRARY_KIND, name).filter(|r| r.pinned || r.standard != standards::GENERAL)?;
+    prj.library_component_class(name)
+}
+
+/// The macro `name` the project has itself, whatever the macro library holds: that of its standards, else its copy.
+pub fn of_project<'a>(prj: &'a Project, name: &str) -> Option<&'a Macro> {
+    of_standards(prj, name).or_else(|| kept(prj, name))
+}
+
+/// The macro `name`, the one lookup of everything that inserts, updates or generates by name: that of the project's
+/// standards ([`of_standards`]), else that of the macro library `lib`, else the copy the project keeps ([`kept`]). The
+/// library comes before the copy, so that a macro changed there reaches the project that uses it.
+pub fn find<'a>(prj: &'a Project, lib: &'a MacroLibrary, name: &str) -> Option<&'a Macro> {
+    of_standards(prj, name).or_else(|| lib.get(name)).or_else(|| kept(prj, name))
+}
+
+/// Every macro that can be inserted, each as [`find`] gives it: those of `lib` in their order, then those only the
+/// project has.
+pub fn available<'a>(prj: &'a Project, lib: &'a MacroLibrary) -> Vec<&'a Macro> {
+    let own = prj.resolved_items(LIBRARY_KIND, |s| s.component_class);
+    if own.is_empty() {
+        return lib.macros.iter().collect();
+    }
+    let listed: BTreeSet<&str> = lib.macros.iter().map(|m| m.name.as_str()).collect();
+    // As `of_standards` tells, without looking every name up in every standard: panes ask for this each frame.
+    let general: BTreeSet<*const Macro> = prj.component_classes.iter().map(|m| std::ptr::from_ref(&**m)).collect();
+    let decided = |m: &&Macro| !general.contains(&std::ptr::from_ref(*m)) || prj.standards.pin(LIBRARY_KIND, &m.name) == Some(standards::GENERAL);
+    let first: BTreeMap<&str, &Macro> = own.iter().map(|m| &***m).filter(decided).map(|m| (m.name.as_str(), m)).collect();
+    let library = lib.macros.iter().map(|m| first.get(m.name.as_str()).copied().unwrap_or(m));
+    library.chain(own.into_iter().map(|m| &**m).filter(|m| !listed.contains(m.name.as_str()))).collect()
+}
+
+/// Keeps the macro `m` in the project that uses it if it has parameters, in place of the one of its name. One of
+/// another standard stays there alone, and a copy the project is pinned to is not replaced.
 pub fn keep(prj: &mut Project, m: &Macro) {
-    if m.is_class() {
+    if m.is_class() && of_standards(prj, &m.name).is_none() {
         put(prj, m);
     }
 }
@@ -673,8 +724,12 @@ pub fn as_kept(m: &Macro) -> Macro {
     m
 }
 
-/// Keeps the macro `m`, which has all its variants, in the project in place of the one of its name.
+/// Keeps the macro `m`, which has all its variants, in the project in place of the one of its name. One of another
+/// standard stays there alone: General's copy is the project's own.
 pub(crate) fn put(prj: &mut Project, m: &Macro) {
+    if prj.shadowed(LIBRARY_KIND, &m.name).is_some() {
+        return;
+    }
     let m = as_kept(m);
     match prj.component_classes.iter_mut().find(|k| k.name == m.name) {
         Some(k) if **k == m => {}
@@ -692,7 +747,7 @@ pub fn insert_page(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap
 }
 
 /// [`insert_page`] with the tags of the devices the project has already as `tags` says.
-pub fn insert_page_as(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>, tags: PasteTags) -> Result<usize, String> {
+pub fn insert_page_as(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>, tags: impl Into<PasteRule>) -> Result<usize, String> {
     let after_overview = prj.pages.get(after).is_some_and(|p| p.kind == PageKind::Overview);
     insert_drawing(prj, after, m, values, after_overview, tags)
 }
@@ -705,7 +760,7 @@ pub fn append_page(prj: &mut Project, m: &Macro, values: &BTreeMap<String, Strin
 }
 
 /// [`insert_page`] with the single-line drawing of the macro if it has one and `overview` asks for it.
-fn insert_drawing(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>, overview: bool, tags: PasteTags) -> Result<usize, String> {
+fn insert_drawing(prj: &mut Project, after: usize, m: &Macro, values: &BTreeMap<String, String>, overview: bool, tags: impl Into<PasteRule>) -> Result<usize, String> {
     let single = (overview || m.representation_key() == SINGLE_LINE).then(|| m.as_representation(SINGLE_LINE)).flatten();
     let kind = if single.is_some() { PageKind::Overview } else { PageKind::Schematic };
     let m = single.as_ref().unwrap_or(m);
@@ -723,7 +778,7 @@ pub fn insert_clip_page(prj: &mut Project, after: usize, clip: &Clip, page_descr
     clip_page(prj, after, clip, page_description, kind, PasteTags::New)
 }
 
-fn clip_page(prj: &mut Project, after: usize, clip: &Clip, page_description: &str, kind: PageKind, tags: PasteTags) -> usize {
+fn clip_page(prj: &mut Project, after: usize, clip: &Clip, page_description: &str, kind: PageKind, tags: impl Into<PasteRule>) -> usize {
     let at = (after + 1).min(prj.pages.len());
     let id = prj.new_id();
     let page = Page::new(id, &ops::next_page_name(prj, at), "", kind);
@@ -743,7 +798,7 @@ pub fn fill_page(prj: &mut Project, at: usize, clip: &Clip, page_description: &s
     fill_page_as(prj, at, clip, page_description, PasteTags::New);
 }
 
-fn fill_page_as(prj: &mut Project, at: usize, clip: &Clip, page_description: &str, tags: PasteTags) {
+fn fill_page_as(prj: &mut Project, at: usize, clip: &Clip, page_description: &str, tags: impl Into<PasteRule>) {
     let page = &mut prj.pages[at];
     page.description = page_description.into();
     clip.structure().apply_to(page);

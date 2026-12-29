@@ -29,7 +29,12 @@ impl Loc {
 
     /// Schematic order: page, column, top to bottom, left to right.
     pub fn order(&self, prj: &Project) -> (usize, usize, i64, i64) {
-        let col = crate::frame::page_frame(prj, self.page).column_index(self.pos);
+        self.order_in(&crate::frame::page_frame(prj, self.page))
+    }
+
+    /// [`Loc::order`] with the frame of its page.
+    fn order_in(&self, frame: &crate::frame::PlotFrame) -> (usize, usize, i64, i64) {
+        let col = frame.column_index(self.pos);
         (self.page, col, (self.pos.y * 10.0) as i64, (self.pos.x * 10.0) as i64)
     }
 }
@@ -167,24 +172,62 @@ impl PartialEq for TagPages {
     }
 }
 
+/// A map of the index, shared by its clones and copied by the first write while another one holds it: an [`IndexDb`]
+/// keeps the index it hands out, and a drag has one built in every frame.
+#[derive(Clone, Default, PartialEq)]
+pub struct Shared<T>(std::sync::Arc<T>);
+
+impl<T> std::ops::Deref for Shared<T> {
+    type Target = T;
+
+    fn deref(&self) -> &T {
+        &self.0
+    }
+}
+
+impl<T: Clone> std::ops::DerefMut for Shared<T> {
+    fn deref_mut(&mut self) -> &mut T {
+        std::sync::Arc::make_mut(&mut self.0)
+    }
+}
+
+impl<T: std::fmt::Debug> std::fmt::Debug for Shared<T> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Index {
-    pub devices: BTreeMap<String, DeviceEntry>,
-    pub interruptions: BTreeMap<String, Vec<Loc>>,
+    pub devices: Shared<BTreeMap<String, DeviceEntry>>,
+    pub interruptions: Shared<BTreeMap<String, Vec<Loc>>>,
     /// Those of the interruption points that were given a place among the points of their name
     /// ([`crate::references::set_order`]): the names not in here are in schematic order.
-    pub by_hand: BTreeMap<String, Vec<Loc>>,
+    pub by_hand: Shared<BTreeMap<String, Vec<Loc>>>,
     /// The definition lines of each cable by its tag, in the order of the pages: `sym_id` is the
     /// line, `pos` its left end (see [`crate::references::cable_lines`]).
-    pub cable_lines: BTreeMap<String, Vec<Loc>>,
+    pub cable_lines: Shared<BTreeMap<String, Vec<Loc>>>,
+    /// The PLC connection points on overview pages by the tag of their card: they belong to no device of the lists and
+    /// checks, only the points of the schematic refer to them ([`crate::references`]).
+    pub plc_overviews: Shared<BTreeMap<String, Vec<Loc>>>,
     /// Where the conductors of the interruption points of a page land, filled when a
     /// cross reference text asks for it: page -> symbol id -> (symbol index, pin)
     /// (see [`crate::references::landing`]).
     pub(crate) landings: Cache<usize, Landings>,
     /// The pins of the plugs a counterpart refers to, by the tag of the plug (see [`crate::references`]).
     pub(crate) plug_pins: Cache<String, PlugPins>,
+    /// Where the mounting layout pages show each device, worked out when a cross reference asks for it
+    /// ([`crate::references::panel_places`]).
+    pub(crate) panel_places: Cache<(), HashMap<String, Vec<Loc>>>,
+    /// Where the device tag lists show each device ([`crate::references::keep_list_places`]).
+    pub(crate) list_places: Cache<(), HashMap<String, Vec<Loc>>>,
     /// The pages of each tag, read when a contact image asks for them ([`Index::pages_of`]).
     tag_pages: TagPages,
+}
+
+/// Whether `s` is a PLC connection point on an overview page of cards.
+pub(crate) fn overview_point(page: &Page, scope: DeviceScope, def: &crate::symbols::SymbolDef, s: &SymbolInst) -> bool {
+    page.kind == crate::model::PageKind::Overview && scope == DeviceScope::Overviews && s.func(def) == Func::Plc && !s.tag.is_empty()
 }
 
 /// The cable definition lines of `page` with the tags of their cables, `Loc::page` 0.
@@ -232,6 +275,8 @@ impl Index {
                     }
                 } else if let Some(role) = device_role(scope, &def, s) {
                     idx.devices.entry(s.tag.clone()).or_default().add(role, loc);
+                } else if overview_point(page, scope, &def, s) {
+                    idx.plc_overviews.entry(s.tag.clone()).or_default().push(loc);
                 }
             }
         }
@@ -279,7 +324,8 @@ impl Index {
             InterruptionMode::Pairs | InterruptionMode::Chain => page == mine || Some(page) == before || Some(page) == after,
         };
         for on_page in all.chunk_by_mut(|a, b| a.page == b.page).filter(|c| c.len() > 1 && taken(c[0].page)) {
-            on_page.sort_by_cached_key(|l| l.order(prj));
+            let frame = crate::frame::page_frame(prj, on_page[0].page);
+            on_page.sort_by_cached_key(|l| l.order_in(&frame));
         }
         all
     }
@@ -319,7 +365,8 @@ impl Index {
 
 /// From page to page ([`InterruptionMode::Chain`]): the points of one name `all`, in their order, that the
 /// point `at` refers to, and whether they run the other way. The points of the first page go on and those of the
-/// last page come from before, whatever their arrows; the others go as [`outgoing`] says. A point goes on to the
+/// last page come from before, whatever their arrows, unless that page has points of both directions; the others go
+/// as [`outgoing`] says, and one that goes on from the last page has no counterpart yet. A point goes on to the
 /// next page of the name (comes from the previous one) and refers to the points there that come in (go out), or to
 /// all points there when none does (`false`). On one page the points refer to each other.
 pub fn chain_targets(prj: &Project, all: &[Loc], at: usize) -> (Vec<Loc>, bool) {
@@ -334,10 +381,20 @@ pub fn chain_targets(prj: &Project, all: &[Loc], at: usize) -> (Vec<Loc>, bool) 
     if first == last {
         return (all.iter().filter(|l| l.sym_id != all[at].sym_id).copied().collect(), true);
     }
-    let goes_on = |l: &Loc| if l.page == first { true } else if l.page == last { false } else { outgoing(prj, l) };
+    let both = |page: usize| {
+        let mut there = all.iter().filter(|l| l.page == page).map(|l| outgoing(prj, l));
+        there.next().is_some_and(|one| there.any(|other| other != one))
+    };
+    let (first_both, last_both) = (both(first), both(last));
+    let goes_on = |l: &Loc| match l.page {
+        page if page == first && !first_both => true,
+        page if page == last && !last_both => false,
+        _ => outgoing(prj, l),
+    };
     let forward = goes_on(&all[at]);
     let k = pages.iter().position(|p| *p == all[at].page).unwrap_or_default();
-    let page = if forward { pages[k + 1] } else { pages[k - 1] };
+    let next = if forward { pages.get(k + 1) } else { k.checked_sub(1).map(|k| &pages[k]) };
+    let Some(&page) = next else { return (Vec::new(), true) };
     let there: Vec<Loc> = all.iter().filter(|l| l.page == page).copied().collect();
     let ends: Vec<Loc> = there.iter().filter(|l| goes_on(l) != forward).copied().collect();
     if ends.is_empty() { (there, false) } else { (ends, true) }

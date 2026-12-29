@@ -1,0 +1,1 @@
+- **Fix all messages of a kind:** the Messages pane runs the quick fixes of all open messages of one kind as one undo step, and a message without a quick fix now says why it has none (#1259)

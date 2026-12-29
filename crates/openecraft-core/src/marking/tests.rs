@@ -224,3 +224,78 @@ fn a_label_shows_the_part_of_what_it_marks() {
     assert_eq!(written[1], [prj.cables[0].tag.as_str(), "CABLE-1", "Maker", "About CABLE-1"]);
     assert!(Column::ALL.into_iter().all(|c| Column::parse(c.code()) == Some(c)));
 }
+
+/// [`markers`] as it was before issue #2342, which went through all pages for every strip.
+fn markers_before(prj: &Project, idx: &Index, conns: &[Connection]) -> Vec<Marker> {
+    let s = &prj.marking;
+    let strip_tags = strips::strip_tags(prj);
+    let mut out = Vec::new();
+    // Many terminals and wires have the same part.
+    let mut known: HashMap<String, PartData> = HashMap::new();
+    let mut push = |category, material: &str, text: String, count, enclosure: &str, group: &str, part: &str| {
+        if !text.is_empty() {
+            let part = known.entry(part.to_string()).or_insert_with(|| PartData::of(prj, part)).clone();
+            out.push(Marker { category, material: material.into(), text, count, enclosure: enclosure.into(), group: group.into(), part });
+        }
+    };
+    for tag in idx.sorted_tags().into_iter().filter(|t| !strip_tags.contains(t)) {
+        let (enclosure, door) = placement(prj, tag);
+        let material = if door { &s.door_material } else { &s.device_material };
+        push(Category::Device, material, marked_tag(tag, &enclosure), 1, &enclosure, tag, crate::parts::main_part(prj, None, tag).unwrap_or_default());
+    }
+    for strip in &strip_tags {
+        let (enclosure, _) = placement(prj, strip);
+        push(Category::Terminal, &s.terminal_material, marked_tag(strip, &enclosure), 1, &enclosure, strip, "");
+        for e in strips::strip_layout(prj, strip) {
+            if let ElementKind::Terminal(label) | ElementKind::Spare(label) = e.kind {
+                push(Category::Terminal, &s.terminal_material, label, 1, &enclosure, strip, &e.part);
+            }
+        }
+    }
+    for c in conns.iter().filter(|c| c.cable.is_empty() && c.joint.is_empty()) {
+        let (from, to) = (pin_designation(prj, c.a), pin_designation(prj, c.b));
+        let tag = &prj.pages[c.a.page].symbols[c.a.sym].tag;
+        let (enclosure, _) = placement(prj, tag);
+        match s.wire_text {
+            WireText::Number => push(Category::Wire, &s.wire_material, c.number.clone(), 2, &enclosure, &c.number, &c.part),
+            WireText::Destination => {
+                let group = format!("{from} – {to}");
+                push(Category::Wire, &s.wire_material, to.clone(), 1, &enclosure, &group, &c.part);
+                push(Category::Wire, &s.wire_material, from.clone(), 1, &enclosure, &group, &c.part);
+            }
+        }
+    }
+    for c in &prj.cables {
+        push(Category::Cable, &s.cable_material, c.tag.clone(), 2, "", &c.tag, &c.part);
+    }
+    out
+}
+
+fn drawn_connections(prj: &Project) -> Vec<Connection> {
+    use crate::netlist::{connections, Netlist};
+    connections(prj, &Netlist::build(prj, true), &Netlist::build(prj, false))
+}
+
+#[test]
+fn the_markers_are_those_before_on_the_examples() {
+    let examples = crate::sample::EXAMPLES.iter().map(|e| (e.key, (e.build)()));
+    for (name, prj) in examples.chain([("scale", crate::sample::scale_project(40))]) {
+        let (idx, conns) = (Index::build(&prj), drawn_connections(&prj));
+        assert_eq!(markers(&prj, &idx, &conns), markers_before(&prj, &idx, &conns), "{name}");
+    }
+}
+
+/// Issue #2342: the bill of materials counts the markers, so every strip cost it a walk through all pages.
+#[test]
+fn the_markers_go_through_the_pages_as_often_for_many_strips_as_for_few() {
+    let walks = |pages: usize| {
+        let prj = crate::sample::scale_project(pages);
+        let (idx, conns) = (Index::build(&prj), drawn_connections(&prj));
+        let before = strips::walks();
+        assert!(!markers(&prj, &idx, &conns).is_empty());
+        (strips::strip_tags(&prj).len(), strips::walks() - before)
+    };
+    let ((few, small), (many, large)) = (walks(12), walks(48));
+    assert!(many > 2 * few, "{few} and {many} strips");
+    assert_eq!((small, large), (2, 2));
+}

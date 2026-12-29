@@ -158,7 +158,7 @@ pub(super) struct Feed {
 
 impl Feed {
     /// Behind symbol `sym` of page `page`, away from the supply.
-    pub fn new(prj: &Project, nl: &Netlist, tables: &Tables, (page, sym): At, turned: &BTreeSet<u64>) -> Feed {
+    pub fn new(prj: &Project, nl: &Netlist, tables: &Tables, (page, sym): At, turned: &FeedSides) -> Feed {
         let s = &prj.pages[page].symbols[sym];
         let mut entries: HashMap<usize, Vec<PinRef>> = HashMap::new();
         for pin in (0..s.pins.len()).filter(|&i| on_line_side(s, i, turned) == Some(false)) {
@@ -191,7 +191,7 @@ impl Feed {
                 };
                 if other.tag.is_empty() {
                     // Potentials and junctions feed nothing; a device nobody named may.
-                    if func.has_tag() && !func.is_feedthrough() {
+                    if func.has_tag() && !func.is_feedthrough() && !other.is_piece() {
                         at.entry(*p).or_default().unknown = true;
                     }
                     continue;
@@ -201,9 +201,9 @@ impl Feed {
                 let line = on_line_side(other, p.pin, turned) == Some(true);
                 let through = if protective {
                     // The supply reaches a protective device at its line side; its load side is another feed.
-                    line.then(|| partner_pin(other, p.pin)).flatten()
+                    line.then(|| partner_pin(prj, other, p.pin)).flatten()
                 } else {
-                    conductor_partner(prj, other, p.pin).or_else(|| passes_current(prj, other).then(|| partner_pin(other, p.pin)).flatten())
+                    conductor_partner(prj, other, p.pin).or_else(|| passes_current(prj, other).then(|| partner_pin(prj, other, p.pin)).flatten())
                 };
                 let here = (p.page, p.sym);
                 let way = Way { relay: matches!(kind, Some(FnKind::Overload | FnKind::MotorProtection)).then_some(here), device: protective.then_some(here), switches: if switching(kind) { BTreeSet::from([other.tag.clone()]) } else { BTreeSet::new() } };
@@ -231,7 +231,7 @@ impl Feed {
                     at.entry(*p).or_default().unknown = true;
                     continue;
                 }
-                let feedthrough = func.is_feedthrough() || !func.has_tag();
+                let feedthrough = other.is_piece() || func.is_feedthrough() || !func.has_tag();
                 let idle = matches!(kind, Some(FnKind::Terminal | FnKind::PlugPin | FnKind::SurgeProtection | FnKind::Meter | FnKind::CurrentTransformer));
                 if feedthrough || idle {
                     continue;

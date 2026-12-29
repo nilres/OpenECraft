@@ -49,9 +49,10 @@ and selects the macro placed last.
 
 **Devices the project has already**: with *New tags* the devices of a macro get the next free tags; with *Keep the tags*
 its functions join the device of the same tag, a further main function of it as an auxiliary one, and the device keeps its
-parts and data. Cables get tags of their own either way. The choice is beside *➕ Insert* in the Macros pane, goes back to
-new tags with another macro and applies to window and page macros on pages of the schematic; the Insert center always
-gives new tags. Commands: `insert_macro` and `insert_library_macro` with `tags` (`new` or `keep`).
+parts and data. Cables get tags of their own either way. With *Tags to be numbered later* they get tags
+such as `-K1?`. The choice is beside *➕ Insert* in the Macros pane and applies to window and page macros on pages of the
+schematic. With another macro it goes back to what *Device tags…* sets for the project, which the Insert center follows
+too. Commands: `insert_macro` and `insert_library_macro` with `tags` (`new`, `keep` or `later`).
 
 **3D macros** of the panel layout: an assembly inserted from a 3D macro remembers it.
 Saving a 3D macro again under its name (*Save as 3D macro…*)
@@ -70,6 +71,16 @@ in its `variant` with the placeholder `values`: it is placed at `x` / `y` as a m
 box, or becomes a new page after `page` if it holds a whole page. Without a file,
 `make_macro` returns a macro as JSON and `insert_macro` takes it, or a library, as
 text.
+
+**Macro projects:** a project whose project property **Macro project** is set holds
+macros to generate. Every macro box of a drawing page is a window macro, every page
+with the page property **Macro: name** a page macro; boxes of one name are its
+variants and its representation types (single-line from a box on an overview page or
+with `representation`). **Generate macros** (*Insert › Macros*) generates them all
+into the macro library; the command `generate_macros` returns them, the command line
+tool `generate_macro_files` (`folder`) writes one macro file per macro, and
+`define_macro_box` makes items of a page a box (`ids`, `name`, `variant`,
+`representation`). A variant or representation type defined twice is refused.
 
 **Representation types:** one macro can hold multi-line, single-line, panel layout
 and pre-planning items. Placed on an overview page it draws its single-line items, on
@@ -143,12 +154,32 @@ resting the pointer on that text lists the differences, and so does `update_macr
 `dry_run` (`differences`), which changes nothing. The update puts the new version into the project.
 The project also keeps every macro a configuration (below) can contain.
 
+**Macros of a standard**: a standard of the project can hold window and page macros, found by
+their names, e.g. `motors/direct_on_line/3_kw`. The first standard of the list that has the
+name gives the macro, whatever the macro library holds; without one it is the macro of the
+library, then the copy the project keeps. The Macros pane, the Insert center, the
+configurator, pre-planning and the commands all insert it that way, and `insert_macro` with
+`name` alone needs no library. After a change of the list the boxes are *changed in the
+library*, and *Update changed macros* gives them the macro of the standard. A box of such a
+macro is not saved back into the library. `copy_library_item` (`kind` `component_class`)
+copies a macro with parameters the project keeps into a standard, *Synchronize library*
+brings those of the master library of the standard. It copies the project's copy, not the macro of
+the macro library: when that is newer, update the boxes first, or they go back to the older one. A
+macro without parameters is kept in a
+project only for a configuration (below); any other gets into a standard only as a file in
+`library/<standard>/component_class/`.
+The macros a configuration contains are found in the same order, and one of a standard is not
+copied beside it.
+
 A placed macro box keeps the values that were given, and `set_macro_values` changes them in
 place, also the variant: a single socket outlet becomes a triple one with USB and keeps its
 device tag, its wires and the texts edited by hand. A page inserted from a macro with
 parameters has a macro box too. Only what the values change is written, over a change made
 by hand as well, which the answer lists. The change is refused when a wire that is not the
-macro's would lose its connection point, and the message names the wire. *Update changed macros*
+macro's would lose its connection point, and the message names the wire. The values change by the
+macro the box was placed from, also when a standard has another one of its name by now; when the
+project no longer has that macro, the change is refused until the box is updated. The update can be refused as well, for a wire or an item
+switched off, and names the reason: end that first, then update and change the values. *Update changed macros*
 works the same way when the macro changes; a box whose values the macro no longer takes, or
 whose wires stand in the way, is left as it is and named. An input that the macro gives a
 symbol is changed at the macro, not at the symbol. The check *Values of placed macros*

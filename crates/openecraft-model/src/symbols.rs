@@ -35,6 +35,21 @@ pub enum ContactKind {
 }
 
 impl ContactKind {
+    /// The kind of function a contact of this kind is; a main contact is one of one pole.
+    pub fn function(self) -> openecraft_parts::FnKind {
+        use openecraft_parts::FnKind;
+        match self {
+            ContactKind::No => FnKind::No,
+            ContactKind::Nc => FnKind::Nc,
+            ContactKind::Changeover => FnKind::Changeover,
+            ContactKind::MainNo => FnKind::MainContact,
+            ContactKind::NoOnDelay => FnKind::NoOnDelay,
+            ContactKind::NcOnDelay => FnKind::NcOnDelay,
+            ContactKind::NoOffDelay => FnKind::NoOffDelay,
+            ContactKind::NcOffDelay => FnKind::NcOffDelay,
+        }
+    }
+
     /// Contact without the delay: NO, NC, changeover or main contact.
     pub fn base(self) -> ContactKind {
         match self {
@@ -70,6 +85,9 @@ pub const DEVICE_BOX: &str = "devbox";
 pub const DEVICE_POINT: &str = "devconn";
 /// Symbol of a potential definition point: it sits on a wire and names the potential of its net.
 pub const POTENTIAL_POINT: &str = "pot_def";
+/// Symbol of a bundle connection point: an interruption point whose name is a number in a bundle
+/// ([`crate::model::SymbolInst::bundle`]).
+pub const BUNDLE_POINT: &str = "bundle_point";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Func {
@@ -102,6 +120,13 @@ pub enum Func {
     /// sits on), its connection point designation names the connection (`-A1:L`).
     /// Neither a main nor an auxiliary function; its connections are not joined.
     Connection,
+    /// Splice or line connector: a device wires end at, joined inside; each point is a connection of its own that the
+    /// potential passes through, but for those a conductor runs through uncut
+    /// ([`crate::model::SymbolInst::passages`], roadmap F06.10).
+    Splice,
+    /// Connection point of a busbar: every point with the tag of the bar, on any page, is joined with the others; each is a
+    /// connection of its own that the potential passes through (roadmap F06.10).
+    Busbar,
 }
 
 impl Func {
@@ -114,14 +139,14 @@ impl Func {
         matches!(self, Func::Interruption)
     }
 
-    /// Terminals and plug pins: their sides are separate connections that the
+    /// Terminals, plug pins, splices and busbar points: their sides are separate connections that the
     /// potential passes through.
     pub fn is_feedthrough(self) -> bool {
-        matches!(self, Func::Terminal | Func::Plug(_))
+        matches!(self, Func::Terminal | Func::Plug(_) | Func::Splice | Func::Busbar)
     }
 
     /// All functions a symbol can have (symbol editor).
-    pub const ALL: [Func; 22] = [
+    pub const ALL: [Func; 24] = [
         Func::Main { mirror: false },
         Func::Main { mirror: true },
         Func::Aux(ContactKind::No),
@@ -144,6 +169,8 @@ impl Func {
         Func::Junction,
         Func::Graphic,
         Func::Connection,
+        Func::Splice,
+        Func::Busbar,
     ];
 
     pub fn title(self) -> &'static str {
@@ -170,6 +197,8 @@ impl Func {
             Func::Junction => tr("Junction"),
             Func::Graphic => tr("Graphic (no electrical function)"),
             Func::Connection => tr("Device connection point"),
+            Func::Splice => tr("Splice or line connector"),
+            Func::Busbar => tr("Busbar connection point"),
         }
     }
 }

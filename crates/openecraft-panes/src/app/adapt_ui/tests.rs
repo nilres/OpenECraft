@@ -38,6 +38,24 @@ fn the_preview_follows_the_changes_and_names_what_is_wrong() {
 }
 
 #[test]
+fn a_numbering_fills_in_names_that_can_still_be_changed() {
+    let (mut state, target) = state();
+    let at = target.pages.len();
+    state.toggle_numbering(&target, at);
+    let opts = state.numbering.as_mut().unwrap();
+    let start = opts.start;
+    assert!(start > 1, "it goes on after the pages of the project");
+    opts.step = 10;
+    state.number(&target, at);
+    assert_eq!([&state.rows[0].name, &state.rows[1].name], [&start.to_string(), &(start + 10).to_string()]);
+    state.rows[1].name = "900".into();
+    let made = state.preview(&target, 0, at).clone().unwrap();
+    assert_eq!([made.pages[0].name.as_str(), made.pages[1].name.as_str()], [start.to_string().as_str(), "900"]);
+    state.toggle_numbering(&target, at);
+    assert!(state.numbering.is_none() && state.rows[1].name == "900", "closing the fields keeps the names");
+}
+
+#[test]
 fn drawing_the_dialog_changes_nothing() {
     let (mut state, target) = state();
     let rows = state.rows.clone();

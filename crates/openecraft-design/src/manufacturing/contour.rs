@@ -2,7 +2,7 @@
 //! cutouts and those with rounded corners.
 
 use crate::geom::{p, P};
-use crate::model::manufacturing::ContourMove;
+use crate::model::manufacturing::{ContourMove, OpKind, Operation};
 use crate::production::Opening;
 
 type Point = [f64; 2];
@@ -235,24 +235,178 @@ pub fn length(path: &[ContourMove]) -> f32 {
         .sum()
 }
 
+/// The point at the part `f` of the move `m` from `from`.
+fn part(from: P, m: &ContourMove, f: f32) -> P {
+    match m.centre {
+        Some(c) => {
+            let (s, cos) = (sweep(from, m, c) * f).sin_cos();
+            let d = from - c;
+            // Counter-clockwise with y down.
+            p(c.x + d.x * cos + d.y * s, c.y + d.y * cos - d.x * s)
+        }
+        None => from + (m.to - from) * f,
+    }
+}
+
+/// The path of the centre of a milling tool of diameter `d` in an operation, as the programs run it; none for other
+/// operations.
+pub fn tool_path(o: &Operation, d: f32) -> Option<Vec<ContourMove>> {
+    let line = |x: f32, y: f32| ContourMove { to: o.pos + p(x, y), centre: None, clockwise: false };
+    match &o.kind {
+        OpKind::MillCircle { diameter } => {
+            let r = (diameter - d) / 2.0;
+            let arc = |x: f32, y: f32| ContourMove { centre: Some(o.pos), clockwise: true, ..line(x, y) };
+            Some(vec![line(r, 0.0), arc(0.0, r), arc(-r, 0.0), arc(0.0, -r), arc(r, 0.0)])
+        }
+        OpKind::MillRect { w, h } => {
+            let (x, y) = ((w - d) / 2.0, (h - d) / 2.0);
+            Some(vec![line(-x, y), line(x, y), line(x, -y), line(-x, -y), line(-x, y)])
+        }
+        OpKind::MillContour { path, .. } => Some(path.clone()),
+        _ => None,
+    }
+}
+
+/// The edges of a path as stretches of it, from and to in mm: a straight run, an arc, or short runs that follow a
+/// curve, up to a quarter turn.
+fn edges(path: &[ContourMove]) -> Vec<[f32; 2]> {
+    // A sharper turn between two runs is a corner, degrees.
+    const CORNER: f32 = 30.0;
+    let mut v: Vec<[f32; 2]> = Vec::new();
+    let mut at = 0.0;
+    // The direction of the last straight run and how far its edge has turned.
+    let mut run: Option<(P, f32)> = None;
+    for w in path.windows(2) {
+        let end = at + length(w);
+        if w[1].centre.is_some() {
+            run = None;
+            v.push([at, end]);
+        } else {
+            let d = w[1].to - w[0].to;
+            let turn = run.map(|(b, turned)| {
+                let by = (b.x * d.y - b.y * d.x).atan2(b.x * d.x + b.y * d.y).to_degrees();
+                (by, turned + by)
+            });
+            match (turn.filter(|(by, all)| by.abs() <= CORNER && all.abs() <= 90.0), v.last_mut()) {
+                (Some((_, all)), Some(edge)) => {
+                    edge[1] = end;
+                    run = Some((d, all));
+                }
+                _ => {
+                    v.push([at, end]);
+                    run = Some((d, 0.0));
+                }
+            }
+        }
+        at = end;
+    }
+    v
+}
+
+/// The point `at` mm along a path.
+fn along(path: &[ContourMove], at: f32) -> P {
+    let mut left = at;
+    for w in path.windows(2) {
+        let long = length(w);
+        if left <= long {
+            return part(w[0].to, &w[1], left / long.max(1e-6));
+        }
+        left -= long;
+    }
+    path.last().map_or(P::default(), |m| m.to)
+}
+
+/// Where a tool of diameter `d` is lifted on its path so that holding tabs of `width` stay: one, two or three spread
+/// evenly on each edge at least as long as `from` says. The length of an edge is how far the tool cuts along
+/// it. An edge without room for its tabs gets fewer. A piece on only one or two tabs would tilt out of the sheet: then
+/// each of these edges gets one more. None: an edge is long enough, but no tab fits.
+pub fn tabs(path: &[ContourMove], d: f32, width: f32, from: [f32; 3]) -> Option<Vec<[f32; 2]>> {
+    let edges: Vec<([f32; 2], usize)> = edges(path)
+        .into_iter()
+        .map(|[start, end]| ([start, end], from.iter().filter(|f| end - start + d >= **f - 1e-3).count()))
+        .filter(|(_, most)| *most > 0)
+        .collect();
+    let v = spread(path, &edges, d, width);
+    if edges.is_empty() || v.len() > 2 {
+        return Some(v);
+    }
+    let more: Vec<_> = edges.iter().map(|(edge, most)| (*edge, most + 1)).collect();
+    Some(spread(path, &more, d, width)).filter(|v| !v.is_empty())
+}
+
+/// The tabs of each edge, as many as it says or as fit.
+fn spread(path: &[ContourMove], edges: &[([f32; 2], usize)], d: f32, width: f32) -> Vec<[f32; 2]> {
+    // At least this much is cut between two tabs, mm.
+    const CUT: f32 = 1.0;
+    let mut v = Vec::new();
+    for &([start, end], most) in edges {
+        let long = end - start;
+        for n in (1..=most).rev() {
+            let share = long / n as f32;
+            // The tool leaves its own width less than it is lifted for; on a curve the straight way across counts.
+            let lifted = |k: usize| {
+                let middle = start + share * (k as f32 + 0.5);
+                let mut half = (width + d) / 2.0;
+                while 2.0 * half + CUT <= share {
+                    let gap = [middle - half, middle + half];
+                    if along(path, gap[0]).dist(along(path, gap[1])) >= width + d - 1e-3 {
+                        return Some(gap);
+                    }
+                    half += 0.05;
+                }
+                None
+            };
+            if let Some(found) = (0..n).map(lifted).collect::<Option<Vec<_>>>() {
+                v.extend(found);
+                break;
+            }
+        }
+    }
+    v
+}
+
+/// The path without the stretches `tabs`: each piece begins with its start.
+pub fn pieces(path: &[ContourMove], tabs: &[[f32; 2]]) -> Vec<Vec<ContourMove>> {
+    let Some(first) = path.first() else { return Vec::new() };
+    let mut v = vec![vec![*first]];
+    let mut at = 0.0;
+    for w in path.windows(2) {
+        let long = length(w);
+        let end = at + long;
+        let here = |s: f32| part(w[0].to, &w[1], (s - at) / long.max(1e-6));
+        for [from, to] in tabs {
+            if (at..end).contains(from) {
+                let to = here(*from);
+                v.last_mut().unwrap().push(ContourMove { to, ..w[1] });
+            }
+            if (at..end).contains(to) {
+                v.push(vec![ContourMove { to: here(*to), centre: None, clockwise: false }]);
+            }
+        }
+        // Not on a tab.
+        if !tabs.iter().any(|[from, to]| *from < end && end <= *to) {
+            v.last_mut().unwrap().push(w[1]);
+        }
+        at = end;
+    }
+    v
+}
+
+/// The path only where `tabs` are: what a program for the rework of the holding tabs cuts.
+pub fn tab_pieces(path: &[ContourMove], tabs: &[[f32; 2]]) -> Vec<Vec<ContourMove>> {
+    let starts = std::iter::once(0.0).chain(tabs.iter().map(|t| t[1]));
+    let ends = tabs.iter().map(|t| t[0]).chain([length(path)]);
+    let rest: Vec<[f32; 2]> = starts.zip(ends).map(|(from, to)| [from, to]).collect();
+    // The start of the path is a piece without a length.
+    pieces(path, &rest).into_iter().filter(|p| length(p) > 1e-3).collect()
+}
+
 /// Hits of a punch along a path, at most `pitch` apart.
 pub fn hits(path: &[ContourMove], pitch: f32) -> Vec<P> {
     let mut v = Vec::new();
     for w in path.windows(2) {
-        let (from, to) = (w[0].to, w[1].to);
         let n = (length(w) / pitch).ceil().max(1.0) as usize;
-        for k in 0..n {
-            let f = k as f32 / n as f32;
-            v.push(match w[1].centre {
-                Some(c) => {
-                    let (s, cos) = (sweep(from, &w[1], c) * f).sin_cos();
-                    let d = from - c;
-                    // Counter-clockwise with y down.
-                    p(c.x + d.x * cos + d.y * s, c.y + d.y * cos - d.x * s)
-                }
-                None => p(from.x + (to.x - from.x) * f, from.y + (to.y - from.y) * f),
-            });
-        }
+        v.extend((0..n).map(|k| part(w[0].to, &w[1], k as f32 / n as f32)));
     }
     if v.is_empty() {
         v.extend(path.first().map(|m| m.to));

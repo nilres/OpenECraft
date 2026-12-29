@@ -259,7 +259,7 @@ fn a_point_placed_for_a_number_is_left_out() {
     let mut kit = points(&[920, 921, 922]);
     let (_, texts) = frame(&egui::Context::default(), Vec::new(), &mut |ui| pane(&mut kit, ui));
     assert!(texts.iter().any(|(t, _)| t == "Wire type"), "{texts:?}");
-    assert_eq!(kinds(page(&kit), &kit.editor.selection)["Connection definition point"], [920, 921]);
+    assert_eq!(kinds(&kit.session.prj, page(&kit), &kit.editor.selection)["Connection definition point"], [920, 921]);
 }
 
 #[test]
@@ -268,4 +268,26 @@ fn a_report_table_shares_its_layer_with_texts_and_has_no_letters_to_style() {
     let (_, texts) = frame(&egui::Context::default(), Vec::new(), &mut |ui| pane(&mut kit, ui));
     let has = |row: &str| texts.iter().any(|(t, _)| t == row);
     assert!(has("Layer") && has("Background") && !has("Bold"), "{texts:?}");
+}
+
+#[test]
+fn symbols_are_told_apart_and_show_only_what_all_of_them_have() {
+    let mut kit = kit(&[921, 922, 923]);
+    let page = kit.session.page;
+    let mut prj = kit.session.prj.clone();
+    let symbol = |id, sym: &str, x| SymbolInst { id, sym: sym.into(), pos: p(x, 200.0), label: "L1".into(), pins: vec![String::new(); 2], ..Default::default() };
+    prj.pages[page].symbols = vec![symbol(921, "coil", 20.0), symbol(922, "intr", 60.0), symbol(923, "intr", 90.0)];
+    let found = kinds(&prj, &prj.pages[page], &[921, 922, 923].into());
+    assert_eq!(found.len(), 2, "{found:?}");
+    assert_eq!(found[Func::Interruption.title()], [922, 923]);
+    let selection = kit.editor.selection.clone();
+    kit = PropertiesKit::new(prj, page);
+    kit.editor.selection = selection;
+    let ctx = egui::Context::default();
+    let shows = |kit: &mut PropertiesKit, text: &str| frame(&ctx, Vec::new(), &mut |ui| _ = pane(kit, ui)).1.iter().any(|(t, _)| t == text);
+    let direction = "Incoming";
+    // A coil has no direction; the points alone have.
+    assert!(!shows(&mut kit, direction));
+    kit.editor.selection = [922, 923].into();
+    assert!(shows(&mut kit, direction));
 }

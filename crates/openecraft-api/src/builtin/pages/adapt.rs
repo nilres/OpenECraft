@@ -3,6 +3,7 @@
 
 use super::*;
 use crate::params::Param;
+use openecraft_core::numbering::PageNumbering;
 use openecraft_core::structure::{PageAspectKind, PAGE_ASPECTS};
 use openecraft_core::transfer::{Adapt, PageAdapt};
 use std::collections::BTreeMap;
@@ -17,6 +18,48 @@ pub const ADAPT: Param = optional("adapt", Kind::List, tr_const!("Changes of sin
 pub const TAGS: Param = optional("tags", Kind::Object, tr_const!("Device tags of the copies: {\"tag in the source\": \"tag of the copy\"}, complete with their structure"));
 pub const OVERWRITE: Param = optional("overwrite", Kind::Bool, tr_const!("A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags"));
 pub const AUTOMATIC_NAMES: Param = optional("automatic_names", Kind::Bool, tr_const!("The copies get the next number after the highest one of their structure or section"));
+pub const NUMBER: Param = optional("number", Kind::Object, tr_const!("Numbers the copies: {start, step, per_structure, subpages, count_subpages, keep_interval, keep_text} as in renumber_pages, without a start from the next free number; names given in adapt stay"));
+
+/// What `number` takes.
+const NUMBER_KEYS: [&str; 7] = ["start", "step", "per_structure", "subpages", "count_subpages", "keep_interval", "keep_text"];
+
+/// Gives the copies the names of the numbering `number`, where none is given; `at` is their place in `to`.
+pub fn number(adapt: &mut Adapt, from: &Project, chosen: &[usize], to: &Project, at: usize, a: &Args) -> Result<(), String> {
+    let Some(value) = a.value("number").filter(|v| !v.is_null()) else { return Ok(()) };
+    let fields = value.as_object().ok_or_else(|| tr_fmt!("{} must be an object", "number"))?;
+    if let Some(key) = fields.keys().find(|k| !NUMBER_KEYS.contains(&k.as_str())) {
+        return Err(tr_fmt!("Unknown setting: {}", key));
+    }
+    let opts = numbering_of(&Args(fields), adapt.next_number(from, chosen, to, at))?;
+    let names = numbering::page_names(&adapt.copies_alone(from, chosen, to, at), &opts);
+    for (page, name) in adapt.pages.iter_mut().zip(names).filter(|(p, _)| p.name.as_deref().is_none_or(|n| n.trim().is_empty())) {
+        page.name = Some(name);
+    }
+    Ok(())
+}
+
+/// The settings of a page numbering among the arguments, without the pages it covers.
+pub(super) fn numbering_of(a: &Args, start: u32) -> Result<PageNumbering, String> {
+    let defaults = PageNumbering::default();
+    let start = a.int("start").unwrap_or(start.into());
+    let step = a.int("step").unwrap_or(defaults.step.into());
+    if !(0..=u32::MAX as i64).contains(&start) {
+        return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The first page number must not be negative").to_string()));
+    }
+    if !(1..=u32::MAX as i64).contains(&step) {
+        return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The counting step must be at least 1").to_string()));
+    }
+    Ok(PageNumbering {
+        start: start as u32,
+        step: step as u32,
+        per_structure: a.flag("per_structure"),
+        subpages: a.value("subpages").and_then(Value::as_bool).unwrap_or(defaults.subpages),
+        count_subpages: a.flag("count_subpages"),
+        keep_interval: a.flag("keep_interval"),
+        keep_text: a.flag("keep_text"),
+        ..defaults
+    })
+}
 
 /// The changes the arguments ask for on the way of the pages `chosen` of `from`, on top of `start`.
 pub fn adapt_of(from: &Project, chosen: &[usize], a: &Args, start: Adapt) -> Result<Adapt, String> {

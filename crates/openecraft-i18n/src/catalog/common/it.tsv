@@ -11,6 +11,7 @@
 3D routing	Instradamento 3D
 3D view	Vista 3D
 A connection class needs a name	Una classe di collegamento deve avere un nome
+A heading cannot contain {}: {}	Un'intestazione non può contenere {}: {}
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Un apparecchio di illuminazione è calcolato solo in base al suo flusso luminoso: assegnare una distribuzione luminosa al suo articolo
 A motion named {} already exists	Esiste già un movimento denominato {}
 A routing path needs {} points at least	Un percorso di instradamento richiede almeno {} punti
@@ -63,8 +64,10 @@ Building installation	Impianti negli edifici
 Buildings	Edifici
 Built-in	Predefinito
 Built-in scheme: copy it to change it.	Schema predefinito: copialo per modificarlo.
+Bundle	Fascio
 Bundles	Fasci
 Bus coupler	Accoppiatore bus
+Bus system	Sistema bus
 Busbar	Sbarra
 Busbar holder	Supporto per sbarre
 CPU	CPU
@@ -339,6 +342,7 @@ Identifying letter	Lettera identificativa
 Illuminance of the ceiling	Illuminamento del soffitto
 Illuminance of the walls	Illuminamento delle pareti
 Image	Immagine
+Images (PNG, JPEG)	Immagini (PNG, JPEG)
 Import	Importazione
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importa una configurazione hardware PLC da AutomationML (ad es. esportata da TIA Portal): stazioni, moduli, indirizzi, sottoreti, collegamenti delle porte e commenti delle variabili
 Inch	Pollice
@@ -596,6 +600,7 @@ Only rows containing this text	Solo righe che contengono questo testo
 Only the groups matching these patterns, e.g. -X* (separated by commas); empty: all	Solo i gruppi che corrispondono a questi modelli, ad es. -X* (separati da virgole); vuoto: tutti
 Only the rows that lead to an item of this page	Solo le righe che portano a un elemento di questa pagina
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
+Open	Aperto
 Open link	Apri collegamento
 Open the dialogs again that were open at exit in the reopened project	Riapri nel progetto riaperto le finestre di dialogo aperte all'uscita
 OpenECraft	OpenECraft
@@ -902,6 +907,7 @@ Stored scripts	Script memorizzati
 String	Stringa
 Strip	Morsettiera
 Structure	Struttura
+Subnet mask	Subnet mask
 Subproject name	Nome del sottoprogetto
 Subsystem	Sottosistema
 Successor	Successore
@@ -974,6 +980,7 @@ The reference drawing {} has no linked file	Il disegno di riferimento {} non ha 
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Il punto di riferimento del lotto non ha latitudine e longitudine: il sole non può essere collocato
 The required values are not reached	I valori richiesti non sono raggiunti
 The required values are reached	I valori richiesti sono raggiunti
+The scheme needs a column	Lo schema richiede una colonna
 The sign-in was cancelled	L'accesso è stato annullato
 The symbol is placed in the project	Il simbolo è utilizzato nel progetto
 The template has no parameter {}	Il modello non ha il parametro {}
@@ -982,6 +989,7 @@ Thermal	Termica
 Thickest sheet or bar, mm	Lamiera o barra più spessa, mm
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Questa pagina non imposta cookie, non usa tracciamento e non carica nulla da altri server.
 Thyristor, triac, transistor	Tiristore, triac, transistor
+Tightening torque	Coppia di serraggio
 Time	Tempo
 Title	Titolo
 Title block	Cartiglio
@@ -1047,6 +1055,8 @@ User name	Nome utente
 Users	Utenti
 VAT ID	Partita IVA
 Value	Valore
+Value set	Set di valori
+Values	Valori
 Variant	Variante
 Variant of the macro (default: its first)	Variante della macro (predefinito: la prima)
 Version	Versione
@@ -1110,6 +1120,7 @@ strip {} mm, {}	spelare {} mm, {}
 the disk is full	il disco è pieno
 the file exists already	il file esiste già
 this is a folder	è una cartella
+unknown	sconosciuta
 yes	sì
 {} %	{} %
 {} (spare)	{} (riserva)

@@ -11,7 +11,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 pub mod schemes;
 pub mod space;
 
-pub use crate::model::plc_hw::{Address, AddressArea, AreaSpace, BusConnection, CardPoint, BusPort, BusSystem, Configuration, Hardware, PointGroup, PortRef, Rack, Scheme, Station, StationKind, Subdevice, signal_functions, MAX_DRIVES, MAX_SUBDEVICES};
+pub use crate::model::plc_hw::{Address, AddressArea, AreaSpace, BusConnection, CardPoint, BusPort, BusSystem, PortNet, Configuration, Hardware, PointGroup, PortRef, Rack, Scheme, Station, StationKind, Subdevice, signal_functions, MAX_DRIVES, MAX_SUBDEVICES};
 
 /// Parses `I1.7`, `E1.7`, `%IX1.7`, `Q0.0`, `A0.0`, `%QX0.0`, `Local:3:I.Data.5`.
 pub fn parse_address(addr: &str) -> Option<Address> {
@@ -705,6 +705,28 @@ fn network_problems(hw: &Hardware, v: &mut Vec<Issue>) {
     }
 }
 
+/// The network data of stations and ports that cannot be right: a subnet mask that is none, two masters of one logical
+/// network of a bus system.
+fn port_net_problems(hw: &Hardware) -> Vec<Issue> {
+    let stations = hw.stations.iter().map(|s| (s.name.clone(), s.bus, &s.net));
+    let ports = hw.ports.iter().map(|p| (format!("{}:{}", p.device, p.name), p.bus, &p.net));
+    let mut v = Vec::new();
+    let mut masters = BTreeMap::<(u64, &str), String>::new();
+    for (name, bus, net) in stations.chain(ports) {
+        if !net.subnet_mask.is_empty() && !PortNet::is_mask(&net.subnet_mask) {
+            v.push(crate::issue!(Severity::Error, None, "{}: {} is no subnet mask", name, net.subnet_mask));
+        }
+        if !net.master || bus == 0 || net.logical_network.is_empty() {
+            continue;
+        }
+        match masters.get(&(bus, net.logical_network.as_str())) {
+            Some(other) => v.push(crate::issue!(Severity::Warning, None, "{} and {} are both master of the logical network {}", other, name, net.logical_network)),
+            None => _ = masters.insert((bus, net.logical_network.as_str()), name),
+        }
+    }
+    v
+}
+
 /// Consistency of the hardware configuration.
 pub fn problems(prj: &Project) -> Vec<Issue> {
     let hw = &prj.plc;
@@ -733,6 +755,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             v.push(crate::issue!(Severity::Warning, None, "Remote I/O {} has no controller", st.name));
         }
     }
+    v.extend(port_net_problems(hw));
     for card in crate::plc::cards(prj) {
         if !hw.stations.is_empty() && prj.plc_cards.get(&card).is_none_or(|d| d.station == 0 && d.station_name.is_empty()) {
             v.push(crate::issue!(Severity::Warning, None, "PLC card {} is not assigned to a station", card));
@@ -792,6 +815,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             }
         }
     }
+    v.extend(crate::plc::marks::problems(prj, &prj.symbol_table()));
     structure_problems(prj, &mut v);
     device_port_problems(prj, &mut v);
     network_problems(hw, &mut v);
@@ -911,6 +935,22 @@ pub fn rack_rows(prj: &Project, rack: u64) -> Vec<RackRow> {
         .collect()
 }
 
+/// The device the bus ports of `device` are managed at (F10.3): the head of the rack a card is plugged into, if the card
+/// says so.
+pub fn superior<'a>(prj: &'a Project, device: &str) -> Option<&'a str> {
+    let c = prj.plc_cards.get(device).filter(|c| c.ports_at_head && c.on_head && !c.is_head() && c.rack != 0)?;
+    prj.plc_cards.iter().find(|(_, o)| o.rack == c.rack && o.is_head()).map(|(tag, _)| tag.as_str())
+}
+
+/// The port `owner`:`port`, as [`Hardware::find_port`]; a port managed at the superior device also by the tag of that
+/// device, while only one plugged into it has a port of the name.
+pub fn find_port(prj: &Project, owner: &str, port: &str) -> Option<PortRef> {
+    prj.plc.find_port(owner, port).or_else(|| {
+        let mut found = prj.plc.ports.iter().filter(|p| p.name == port && superior(prj, p.device.as_str()) == Some(owner));
+        found.next().filter(|_| found.next().is_none()).map(|p| PortRef::of_device(p.id))
+    })
+}
+
 /// The roles of the structure data of a card (E-10-109), untranslated.
 pub fn roles(c: &PlcCard) -> Vec<&'static str> {
     [
@@ -919,6 +959,7 @@ pub fn roles(c: &PlcCard) -> Vec<&'static str> {
         (c.power_supply, tr_const!("Power supply")),
         (c.bus_distributor, tr_const!("Bus distributor")),
         (c.on_head, tr_const!("On the head station")),
+        (c.ports_at_head, tr_const!("Bus ports at the superior device")),
     ]
     .into_iter()
     .filter(|(on, _)| *on)
@@ -1002,6 +1043,9 @@ fn structure_problems(prj: &Project, v: &mut Vec<Issue>) {
     for (tag, c) in &prj.plc_cards {
         if c.on_head && !c.is_head() && (c.rack == 0 || !prj.plc_cards.values().any(|o| o.rack == c.rack && o.is_head())) {
             v.push(crate::issue!(Severity::Warning, None, "PLC card {} is placed on a head station its rack does not have", tag));
+        }
+        if c.ports_at_head && (!c.on_head || c.is_head()) {
+            v.push(crate::issue!(Severity::Warning, None, "PLC card {}: its bus ports are to be managed at the superior device, but it is not placed on a head station", tag));
         }
         for (i, s) in c.subdevices.iter().enumerate() {
             if !(1..=MAX_SUBDEVICES).contains(&s.index) {

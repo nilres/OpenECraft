@@ -361,9 +361,9 @@ fn palette(data: &[u8]) -> (Vec<[u8; 3]>, Vec<u32>) {
     (palette, table)
 }
 
-/// The pages as a ZIP archive with a picture each, named after the page.
-pub fn pictures_zip(prj: &Project, an: &Analysis, pages: &[usize], style: Style) -> Result<Vec<u8>, String> {
-    page_files::zip(prj, pages, style.format.key(), false, |page| picture(prj, an, page, style))
+/// The pages as a ZIP archive with a picture each.
+pub fn pictures_zip(prj: &Project, an: &Analysis, pages: &[usize], style: Style, naming: page_files::Naming) -> Result<Vec<u8>, String> {
+    page_files::zip(prj, pages, style.format.key(), naming, |page| picture(prj, an, page, style))
 }
 
 #[cfg(test)]

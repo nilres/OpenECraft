@@ -1,0 +1,1 @@
+- **Tags when pasting:** *Device tags…* sets for the project whether pasted and copied devices and those of macros get new tags, keep theirs or get tags to be numbered later. *Paste with new tags* always gives new ones, and the macro list offers tags to be numbered later too.

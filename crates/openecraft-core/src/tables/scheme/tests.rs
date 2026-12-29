@@ -107,3 +107,51 @@ fn a_file_with_foreign_headings_is_refused_without_its_scheme() {
     let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
     assert!(apply_file(&mut prj, &nl, &open, TableKind::Devices, text.as_bytes(), &|_, _, _, _| None).is_err());
 }
+
+fn columns(list: &[(&str, &str)]) -> Vec<(String, String)> {
+    list.iter().map(|(k, h)| (k.to_string(), h.to_string())).collect()
+}
+
+#[test]
+fn a_scheme_of_the_table_of_objects_is_an_export_profile_that_reads_back() {
+    let mut prj = demo_project();
+    let list = columns(&[("tag.letters", "Kind"), ("device.description", ""), ("tag.counter", "")]);
+    let p = object_profile(&prj, " Tags ", &list).unwrap();
+    crate::interchange::put_profile(&mut prj, p.clone()).unwrap();
+    assert_eq!(object_schemes(&prj).iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Tags"]);
+    assert_eq!(object_columns(&prj, &p).unwrap(), list);
+    // It is none of the tables with fixed rows, and one of those is none of the objects.
+    assert!(TableKind::ALL.into_iter().all(|k| schemes(&prj, k).is_empty()) && Scheme::of_profile(&prj, &p).is_err());
+    crate::interchange::put_profile(&mut prj, profile("Tag", "", "")).unwrap();
+    assert_eq!(object_schemes(&prj).len(), 1);
+    assert!(object_profile(&prj, "List", &list).is_err(), "that name is another table's");
+    for refused in [columns(&[]), columns(&[("nope.nope", "")]), columns(&[("tag.letters", "a;b")]), columns(&[("tag.letters", ""), ("tag.letters", "")])] {
+        assert!(object_profile(&prj, "New", &refused).is_err(), "{refused:?}");
+    }
+    assert!(object_profile(&prj, " ", &list).is_err());
+    // Saved again it keeps its language.
+    let mut german = p;
+    german.language = "de".into();
+    crate::interchange::put_profile(&mut prj, german).unwrap();
+    assert_eq!(object_profile(&prj, "Tags", &list[..1]).unwrap().language, "de");
+}
+
+#[test]
+fn the_export_of_the_table_of_objects_has_the_rows_with_a_column() {
+    let mut prj = demo_project();
+    prj.devices.entry("-K1".into()).or_default().description = "Contactor".into();
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let run = |list: &str| {
+        let args = serde_json::json!({ "table": "objects", "columns": list });
+        super::file(&prj, &nl, &open, &Args(args.as_object().unwrap())).map(|f| f.1)
+    };
+    let rows = run("device.description;tag.letters=Kind").unwrap();
+    assert_eq!(rows[0][0], "Key");
+    assert_eq!(rows[0][2], "Kind");
+    let k1 = rows.iter().find(|r| r[0] == "device:-K1").unwrap();
+    assert_eq!((k1[1].as_str(), k1[2].as_str()), ("Contactor", "K"));
+    assert!(rows.iter().any(|r| r[0].starts_with("function:")) && rows.iter().any(|r| r[0].starts_with("cable:")));
+    // Functions have no description of a device.
+    assert!(run("device.description").unwrap()[1..].iter().all(|r| r[0].starts_with("device:")));
+    assert!(run("").is_err() && run("nope").is_err());
+}

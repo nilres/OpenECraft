@@ -3,8 +3,9 @@
 //! pins, the definition of the plug with its pins and contacts.
 
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu::Offered;
 use openecraft_i18n::{tr, tr_fmt, Lang};
-use super::member_numbers_ui::{self, NumberingUi};
+use super::member_numbers_ui::{self, CardOut, NumberingUi};
 use super::pane_views::{self, PaneViews};
 use super::plc_pane::PlacesOut;
 use super::plug_sides_ui::{can_store, columns_menu, columns_of, Lines};
@@ -124,7 +125,8 @@ struct Clicks {
     sort: Option<SortBy>,
     /// Where the marked pins go.
     ends: Option<Move>,
-    number: bool,
+    /// What the numbering card asks for.
+    number: Option<CardOut>,
     /// The pin at a place among the placed ones moved by its arrows, up or down.
     moved: Option<(usize, bool)>,
 }
@@ -139,8 +141,10 @@ fn command_of(session: &Session, plug: &str, st: &NumberingUi, clicks: Clicks) -
     if let Some(to) = clicks.ends {
         return Some(("move_plug_pins", move_marked_args("plug", plug, &st.ids(), to)));
     }
-    if clicks.number {
-        return Some(("number_plug_pins", args("plug", plug, &st.ids(), &st.rule)));
+    match clicks.number {
+        Some(CardOut::Assign) => return Some(("number_plug_pins", args("plug", plug, &st.ids(), &st.rule))),
+        Some(CardOut::Scheme(args)) => return Some(("set_member_numbering", args)),
+        None => {}
     }
     let (i, up) = clicks.moved?;
     let (pin, before) = plugs::step(&session.prj, plug, i, up)?;
@@ -332,14 +336,14 @@ impl Shown {
         let tags = plugs::plug_tags(prj);
         let of = (prj.generation(), an.id, openecraft_i18n::lang(), plug.to_string(), columns.to_vec());
         let plug = if tags.iter().any(|t| t == plug) { plug.to_string() } else { tags.first().cloned().unwrap_or_default() };
-        let rows = plugs::rows(prj, &plug, &an.netlist, &an.open);
+        let rows = plugs::rows(prj, &plug, an.drawn(prj), &an.open);
         Shown {
             of,
             ids: rows.iter().filter_map(|r| r.pins.first()).map(|p| p.id).collect(),
             rows,
             lines: Lines::new(prj, columns, &openecraft_view::side_rows(prj, an, &plug)),
             order: plugs::designations(prj, &plug),
-            po: pinout::pinout(prj, &plug, &an.netlist, &an.open, &an.connections),
+            po: pinout::pinout(prj, &plug, an.drawn(prj), &an.open, &an.connections),
             capacity: plugs::capacity(prj, &plug),
             definition: plugs::definition(prj, &plug).cloned(),
             tags,
@@ -398,7 +402,7 @@ struct LinesOut {
 fn pin_lines(ui: &mut egui::Ui, shown: &Shown, columns: &[ReportColumn], st: &mut PlugsUi, no_move: &[Option<String>], sections: &[Arc<ReadOnly>]) -> LinesOut {
     let mut out = LinesOut::default();
     let (hovered, numbering) = (st.hover.as_deref(), &mut st.numbering);
-    super::plug_sides_ui::table(ui, "plugpins_scroll", columns, None, 108.0, shown.lines.sides.len(), &mut |ui, line, c| {
+    super::plug_sides_ui::table(ui, "plugpins_scroll", columns, None, 108.0, &shown.lines.sides, &mut |ui, line, c| {
         let s = &shown.lines.sides[line].row;
         // The plug coupled with this one can be in another working section.
         let shut = kept(sections, |l| l.device(&s.plug).or_else(|| l.symbols(&s.plug)));
@@ -432,7 +436,7 @@ fn pin_lines(ui: &mut egui::Ui, shown: &Shown, columns: &[ReportColumn], st: &mu
                     out.edit = Some(("set_plug_contacts", args));
                 }
             }
-            "plug.location" => super::plug_sides_ui::place_cell(ui, &shown.lines.sides[line], text, shut, &mut out.places),
+            "plug.location" => super::plug_sides_ui::place_cell(ui, &shown.lines.sides[line], text, shut, true, &mut out.places),
             _ => super::plug_sides_ui::text_cell(ui, text),
         }
     });
@@ -462,7 +466,7 @@ fn order_cell(ui: &mut egui::Ui, shown: &Shown, s: &plugs::SideRow, st: &mut Num
             }
         }
     }
-    if s.defined && ui.add_enabled_ui(shut.is_none(), |ui| icons::button(ui, Icon::Delete, tr("Remove the pin from the definition"))).inner.clicked() {
+    if s.defined && ui.add_enabled_ui(shut.is_none(), |ui| icons::button(ui, Icon::Delete, tr("Remove the pin from the definition"))).inner.refused(shut.unwrap_or_default()).clicked() {
         out.edit = Some(("remove_plug_pins", serde_json::json!({ "plug": s.plug, "pins": s.label })));
     }
 }
@@ -520,8 +524,8 @@ fn no_order(orders: &[Option<String>]) -> Option<&str> {
     orders.iter().skip(1).find_map(Option::as_deref)
 }
 
-/// The card that numbers the pins by rule; whether it is to be done.
-fn number_card(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, st: &mut NumberingUi, plug: &str, orders: &[Option<String>], sections: &[Arc<ReadOnly>]) -> bool {
+/// The card that numbers the pins by rule; what is to be done.
+fn number_card(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, st: &mut NumberingUi, plug: &str, orders: &[Option<String>], sections: &[Arc<ReadOnly>]) -> Option<CardOut> {
     let plan = |ids: &[u64], rule: &openecraft_core::member_numbers::Numbering| {
         if let Some(why) = no_order(orders).filter(|_| rule.sort) {
             return Err(why.to_string());
@@ -530,7 +534,7 @@ fn number_card(ui: &mut egui::Ui, session: &Session, plugins: &Plugins, st: &mut
         member_numbers_ui::open_changes(&session.prj, changes, sections)
     };
     let off = plugins.command("number_plug_pins").is_none().then(|| tr_fmt!("The plugin {} is switched off", tr("Plugs")));
-    member_numbers_ui::numbering_card(ui, st, false, off.as_deref(), plan)
+    member_numbers_ui::numbering_card(ui, &session.prj, st, false, off.as_deref(), plan)
 }
 
 /// `views`: the view chosen for the sides of the plugs, whose columns the pins are listed with; its filter and sorting are for
@@ -548,7 +552,7 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, views: &mut PaneView
     st.numbering.keep(&shown.ids);
     let shut = kept(sections, |l| l.device(&shown.plug).or_else(|| l.symbols(&shown.plug)));
     let highlight = st.hover.as_ref().and_then(|l| shown.po.pins.iter().position(|p| &p.label == l));
-    let (mut bar, mut number, mut chosen) = (ToolbarOut::default(), false, None);
+    let (mut bar, mut number, mut chosen) = (ToolbarOut::default(), None, None);
     let (mut lines, mut edit) = (LinesOut::default(), None);
     ui.scope(|ui| {
         edit = new_plug(ui, st);

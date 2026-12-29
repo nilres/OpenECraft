@@ -81,6 +81,10 @@ gewählten Verbindungen im Bereich Verbindungen; *(mehrere)* steht, wo sie sich 
 denen eine Verbindung ausgeführt ist, auch die aus ihrer Klasse, ihrem Potenzial oder dem Projekt. Die *Beschreibung* dort ist eine Bemerkung zur Verbindung,
 die Auswertungsformate zeigen können.
 
+**Nur die Leitungsnummer** in den Eigenschaften eines Verbindungsdefinitionspunkts (`number_only` der Befehle der Definitionspunkte) macht ihn zu einem
+Punkt allein für die Nummer: Seine anderen Werte entfallen, die Befehle lehnen neue ab, und die Leiter behalten ihre, auch die Kabelader. Eine
+Farbe, die im Bereich Verbindungen für die Verbindung eingegeben wird, kommt an einen anderen ihrer Punkte oder an einen neuen.
+
 Ein **Potenzialdefinitionspunkt** (*Einfügen › Potenzialdefinitionspunkt*, Symbol `pot_def`) sitzt auf einer Leitung und benennt das Potenzial
 ihres Netzes, auch wo an keinem Ende ein Potenzialsymbol steht. Ein Klick setzt einen mit dem Namen, den das Netz schon hat, oder einem freien (`P1`);
 Ziehen über mehrere Leitungen setzt auf jede einen. Die Verbindung zwischen den Geräten bleibt eine. Die Eigenschaften des Punkts, und jedes
@@ -91,6 +95,7 @@ das ganze Potenzial.
 Endenbehandlung (blank, Aderendhülse, Kabelschuh), die Länge der Aderendhülse und die Abisolierlänge, wie der Schaltschrankaufbau; die
 Verdrahtungsliste, die Dateien der Konfektioniermaschinen und die Stückliste übernehmen sie. Eine von Hand gesetzte Abisolierlänge, in ganzen Millimetern,
 bleibt bis *Zurücksetzen* oder bis zu einer anderen Endenbehandlung. Befehle: `set_termination`, `set_ferrule_length`, `set_stripping_length`.
+Ohne sie wird ein blankes Ende so weit abisoliert, wie es der Artikel seines Geräts für den Anschluss sagt ([Artikel](parts.md)), vor allen Vorgaben unten.
 
 Wo an einem Ende, seinem Anschluss und seinem Gerät nichts gewählt ist, zählen die **Vorgaben**: *Verbindungsenden* der Verbindungsklasse, dann des
 Potenzials (ein Signal nimmt die seines Potenzials), dann des Projekts, mit Endenbehandlung und Abisolierlänge. Eine Stufe, die eine Endenbehandlung
@@ -178,7 +183,7 @@ doppelt verwendet werden oder nicht im Kabel sind.
 
 Die Adern eines Kabels werden als Bezeichnungen mit Leerzeichen dazwischen eingegeben (`BN BK GY GNYE`)
 oder in Kurzform: `4x1.5` ergibt die Adern 1 bis 4 mit 1,5 mm², `4G1.5` drei Adern und den Schutzleiter
-GNYE, `2x2x0.5` zwei Paare, `3x14 AWG` eine Größe in AWG und `4G` nur die Adern. Die Leitungen bleiben
+GNYE, `2x2x0.5` zwei verseilte Paare, `3x14 AWG` eine Größe in AWG und `4G` nur die Adern. Die Leitungen bleiben
 auf den Adern an ihrer Stelle. Die Eingabetaste oder das Verlassen des Feldes übernimmt die Adern; eine
 Kurzform, die kein Kabel ergibt (`3x120+70`, `0x1.5`), wird mit dem Grund abgelehnt. `add_cable` und `set_cable` nehmen dasselbe in `cores`.
 
@@ -279,6 +284,15 @@ kreuzt. Ein anderer Name ist ein anderer Schirm; an der einzigen Linie eingegebe
 Name steht vor dem Anfang der Linie. Eine gekürzte Linie nimmt dem Schirm keine Ader. Die Prüfung der Kabeladern
 meldet einen Namen, zu dem das Kabel keinen Schirm hat, und eine gekreuzte Ader, die der Schirm nicht umfasst; der Befehl
 `show_shield` mit demselben Namen fügt die Ader hinzu.
+
+**Aderpaare** im selben Menü legt fest, welche Adern miteinander verseilt sind: paarweise oder in Sternvierern, in der Reihenfolge
+der Adern, ohne den Schutzleiter. Die Eingabe der Adern als `2x2x0.5` tut es auch, ebenso ein Kabelartikel, dessen Daten sie nennen
+(`Core pairs: 1 1 2 2`). Die Eigenschaft *Aderpaare* des Kabels nimmt jede andere Aufteilung an. Jede Ader zeigt ihr Paar im
+Navigator, und die Prüfung `cable_cores` meldet ein Paar mit nur einer Ader.
+
+*Aderpaar* in den Eigenschaften eines Verbindungsdefinitionspunkts (`pair` seiner Befehle) nennt das Paar, zu dem seine Verbindung gehört: Adern neu
+zuordnen, Verbindungen einsammeln und eine Definitionslinie legen sie nur auf eine Ader dieses Paars, und `cable_cores` meldet eine Ader eines
+anderen Paars. Bleibt das Feld leer, passt jede Ader.
 
 **Verbindungen einsammeln** im selben Menü findet die Drähte neben einem Kabel: Verbindungen, die auf keinem
 Kabel, in keinem Kabelbaum und keine Brücke sind und zwischen denselben zwei Geräten verlaufen wie eine
@@ -569,6 +583,36 @@ mit `autoconnect`, um die Leitungen zu zugewandten Anschlusspunkten zu zeichnen,
 `autoconnect`
 nimmt auch die IDs von Verbindungssymbolen.
 
+**Leiter durch einen Stromwandler**: Mit *Der Leiter läuft durch* in den Eigenschaften eines Stromwandlers (`function.conductor_passes`) läuft der Leiter
+seiner Primärseite in einem Stück durch ihn, wie bei einem Aufsteck- oder Schienenstromwandler. Die Verbindung geht dann vom Betriebsmittel davor zum
+Betriebsmittel dahinter, mit einer Nummer, einer Länge und zwei Leitungsenden; P1 und P2 zeigen nur, wo sie durchläuft. Potenziale, Strom und Schutz
+gehen durch wie bisher. `list_connections` und Auswertungsformate nennen die Wandler, durch die eine Verbindung läuft (`feedthroughs`), für alle, die nach der
+Liste verdrahten; wo sich mehrere Verbindungen die Leitungen eines Netzes teilen, wird keiner genannt. Ohne die Einstellung enden die Leitungen an P1 und P2.
+
+**Verbindungsverteiler und Leitungsverbinder** (Symbole *Verbindungsverteiler*, *Verbindungsverteiler, vier Anschlüsse* und *Leitungsverbinder* bei den
+Klemmen) sind Betriebsmittel mit Kennzeichen und Artikeln. Jede Leitung endet an ihnen und ist eine eigene Verbindung, während das Potenzial durchgeht,
+anders als bei einem T-Stück, das nur sagt, wie ein Netz verdrahtet ist. *Durchgehende Verbindungen* in den Eigenschaften eines Verteilers
+(`function.continuous_points`, z. B. `1:2`, oder `1:2 3:4` bei vier Anschlüssen) nennt die Anschlüsse, zwischen denen ein Leiter ungeschnitten durchläuft,
+wie bei einer Abzweigklemme auf einer Leitung: Das ist eine Verbindung mit einer Nummer und einer Länge, die Listen nennen den Verteiler als einen, durch den
+sie läuft (`feedthroughs`), und der Abzweig endet weiterhin am Verteiler.
+Die Prüfung *Durchgehende Verbindungen von Verbindungsverteilern* (`continuous_connections`) meldet ein Paar, an dem kein Leiter durchläuft, etwa eines mit
+einem Anschluss, den der Verteiler nicht hat.
+
+**Sammelschienen im Schaltplan** (Symbole *Sammelschienenanschluss*, mit einem oder zwei Anschlüssen) werden als einzelne Anschlüsse gezeichnet, wo eine Leitung
+auf die Schiene trifft, auf jeder Seite. Alle Anschlüsse mit dem Kennzeichen der Schiene sind ein Leiter: Potenzial und Signal an einem von ihnen liegen auch an
+den anderen, während jede Leitung an der Schiene eine eigene Verbindung mit Nummer und Länge ist. Die Anschlüsse brauchen keine Bezeichnungen; ein nach einem
+anderen platzierter Anschluss übernimmt das Kennzeichen der Schiene.
+Eine Kopie einiger Anschlüsse einer Schiene bleibt an ihr. Eine Kopie der ganzen Schiene und eine Schiene aus einem Makro oder einem anderen Projekt ist eine
+eigene mit dem nächsten freien Kennzeichen, wo ihres vergeben ist, damit sie sich nie ungefragt mit der anderen verbindet; ein mit *Kennzeichen behalten*
+eingefügtes Makro verbindet sie. Der erste Anschluss einer Schiene zeigt Querverweise auf die anderen Seiten der Schiene, und
+die Anschlüsse dort verweisen auf den ersten.
+
+**Bündel** zeichnen viele Leitungen als eine Linie: Jede Leitung geht an einem *Bündelanschluss* in das Bündel und verlässt es an einem anderen mit derselben
+Nummer. Beide zusammen sind eine Verbindung, auf einer Seite oder über mehrere. Ein neuer Anschluss nimmt das zuletzt platzierte Bündel und dessen nächste Nummer; der
+Name des Bündels und die Nummer stehen in den Eigenschaften. Für das andere Ende die Anschlüsse des einen kopieren: Die Kopien behalten Bündel und Nummern. Beide
+Enden zusammen kopiert und ein Bündel aus einem Makro bekommen einen eigenen Bündelnamen, wo ihrer vergeben ist. Die Linie des Bündels selbst wird als Grafik
+gezeichnet und verbindet nichts. Die Prüfung *Bündelanschlüsse* (`bundle_points`) meldet einen Anschluss in keinem Bündel und eine Nummer, die mehr als zwei Anschlüsse haben.
+
 ## Einen Ausschnitt trennen
 
 *Start › Ausschnitt trennen* schneidet die Auswahl aus und behält ihre Verbindungen: Jede Leitung, die den Ausschnitt verlässt, endet an einem
@@ -656,6 +700,8 @@ die Verbindungen nach Nummer; *Ansicht wählen* in seinem Menü (`⋯`) gruppier
 Ein Klick wählt eine Verbindung und zeigt sie, Strg fügt weitere hinzu und Umschalt einen Bereich; Nummer, Farbe, Querschnitt und Klasse über
 der Liste gehören zu den gewählten und werden für alle auf einmal geändert, auf ihren Definitionspunkten; eine Verbindung ohne Punkt
 erhält einen. Ein geleertes Feld entfernt den Wert wieder, sodass Klasse, Potenzial und Projekt gelten. Befehl: `update_connections`.
+Nachdem dort, in den Eigenschaften eines Leiters oder in denen eines Definitionspunkts eine Leitungsnummer geändert wurde, bietet der Editor an, die neue auch den anderen Verbindungen zu geben, die noch die alte haben
+(Befehl `carry_over_wire_number`); Verbindungen auf freigegebenen Seiten und die einer Potenzialart, die die Leitungsnummerierung auslässt, behalten ihre.
 **Unplatzierte Verbindungen** verbinden zwei Anschlüsse ohne Zeichnung: *Neue unplatzierte Verbindung* im Bereich oder
 `add_unplaced_connection`. Der Bereich zeigt sie kursiv, und die Listen und Auswertungen enthalten sie. Die später zwischen den zwei Anschlüssen
 gezeichnete Verbindung übernimmt ihre Werte, und die unplatzierte entfällt. *Platzierung löschen* im Menü einer gezeichneten Verbindung entfernt ihre Leitungen und
@@ -707,7 +753,7 @@ Wert des Rests), Zählerstellen und Schrittweite sowie Potenzialarten, die keine
 erhalten
 (z. B. PE). Befehle: `renumber_devices`, `renumber_pages`, `set_wire_numbering`.
 
-Die Seitennummerierung kann nur die im Navigator gewählten Seiten nehmen. *Abstände zwischen den Nummern beibehalten* verschiebt sie, wie sie sind: Aus den Seiten 1, 2, 3 und 8 werden ab 2 die Seiten 2, 3, 4 und 9, und die Schrittweite zählt nicht. *Text um die Nummern beibehalten* macht aus `E12b` `E5b` und lässt einer Seite ohne Nummer ihren Namen; sonst fällt der Text weg. Unterseiten bleiben bei der vorherigen Seite, werden für jede Seite ab 1 gezählt oder werden Seiten. `renumber_pages` nimmt `keep_interval`, `keep_text`, `count_subpages` und `subpages`; mit `dry_run` listet es nur die neuen Namen und die Konflikte auf.
+Die Seitennummerierung kann nur die im Navigator gewählten Seiten nehmen. *Abstände zwischen den Nummern beibehalten* verschiebt sie, wie sie sind: Aus den Seiten 1, 2, 3 und 8 werden ab 2 die Seiten 2, 3, 4 und 9, und die Schrittweite zählt nicht. *Text um die Nummern beibehalten* macht aus `E12b` `E5b` und lässt einer Seite ohne Nummer ihren Namen; sonst fällt der Text weg. Unterseiten bleiben bei der vorherigen Seite, werden für jede Seite ab 1 gezählt oder werden Seiten. Ein Name in der Liste lässt sich berichtigen, bevor die Seiten nummeriert werden; die Seiten danach werden wie ohne ihn gezählt, und *Berichtigte Namen verwerfen* nimmt wieder die Nummern. `renumber_pages` nimmt `keep_interval`, `keep_text`, `count_subpages`, `names` und `subpages`; mit `dry_run` listet es nur die neuen Namen und die Konflikte auf.
 
 Die Seitennummerierung führt die alten und neuen Namen auf; ein Name, den dann auch eine andere Seite derselben Kennzeichnung hat, etwa eine freigegebene oder eine nicht gewählte Seite, ist rot, und die Nummerierung wird abgelehnt, bis keiner übrig ist.
 
@@ -730,3 +776,12 @@ Kennzeichen wieder in Einklang mit ihren Plätzen. Einmal vergebene Nummern werd
 wieder vergeben, außer *Lücken gelöschter Betriebsmittel füllen* ist gewählt; jedes
 automatisch vergebene Kennzeichen wird im Verlauf markiert. Befehle: `device_tags`,
 `next_device_tag`.
+
+*Beim Platzieren eines Symbols* wählt zwischen einer Nummer, einem später zu nummerierenden Kennzeichen
+(`-K1?`, es wird keine Nummer verbraucht) und keinem Kennzeichen. Ohne Kennzeichen bleiben ein
+Betriebsmittel und seine Kontakte unbenannt; Klemmen, Stecker, Verbindungsverteiler, Sammelschienenanschlüsse, SPS-Karten, Gerätekästen und platzierte
+Artikel erhalten immer eines, ebenso ein Symbol, dessen Kennzeichen eingegeben wurde. *Betriebsmittel
+nummerieren…* mit *Auch Betriebsmittel ohne Kennzeichen* nummeriert die Hauptfunktionen ohne Kennzeichen
+auf den Schaltplanseiten; Kontakte ohne Kennzeichen behalten keines, da ihr Betriebsmittel nicht bekannt
+ist. Bis dahin nennt die Prüfung `open_tags` diese Betriebsmittel. Befehle: `device_tags` mit `insertion`,
+`renumber_devices` mit `untagged`.

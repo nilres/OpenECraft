@@ -33,10 +33,12 @@ pub mod library_watch;
 pub mod parts_folder;
 pub mod parts_index;
 pub mod parts_zip;
+pub mod redo;
 pub mod repair;
 pub mod replay;
 pub mod results;
 pub mod share;
+pub mod undecided;
 
 pub use crate::storage::folder::{Saved, Tracked};
 pub use archive_store::ArchiveStore;
@@ -220,7 +222,7 @@ impl Changeset {
     pub fn between_in(old: Option<&Project>, new: &Project, upgrade: bool, present: storage::Present) -> Result<Changeset, String> {
         let (changed, kept) = storage::split_since_in(new, old, upgrade, present)?;
         // shortcut: removed found by splitting all of old, O(project); `Changeset::touched_in` splits only what changed
-        let before = old.map(|old| storage::split_in(old, present)).transpose()?.unwrap_or_default();
+        let before = old.map(|old| storage::split_held(old, present)).transpose()?.unwrap_or_default();
         Ok(Changeset::assemble(old, new, changed, &kept, before, present))
     }
 
@@ -576,6 +578,18 @@ impl FolderStore {
     /// finished ([`Tracked::pending`]).
     pub fn save_recorded(index: &Path, prj: &Project, seen: &mut Option<Tracked>) -> Result<Saved, String> {
         folder::save_tracked_in(&fsys::Native, index, prj, seen)
+    }
+
+    /// [`FolderStore::save_recorded`] for the project of a server, which counts before its files: those changed by both are
+    /// replaced and named in `seen` ([`Tracked::replaced`]), after `keep` got them as they are. An error is never such a
+    /// file: nothing was written.
+    pub fn save_replacing(index: &Path, prj: &Project, seen: &mut Option<Tracked>, keep: folder::Keep) -> Result<Saved, String> {
+        folder::save_replacing_in(&fsys::Native, index, prj, seen, keep)
+    }
+
+    /// Finishes a save that is recorded only ([`Tracked::pending`]) without another one; after an error it still is.
+    pub fn finish_recorded(index: &Path, seen: &mut Option<Tracked>) -> Result<(), String> {
+        folder::finish_in(&fsys::Native, index, seen)
     }
 
     /// The project as [`ProjectStore::load`] reads it, without remembering its files for a save:

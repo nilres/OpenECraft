@@ -31,7 +31,7 @@ const SYSTEM: Param = optional("system", Kind::Str, tr_const!("System whose IDs 
 pub const HARNESSES: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: all harnesses)"));
 const SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Labeling scheme (default: the scheme selected in the project)"));
 const REPEAT: Param = optional("repeat", Kind::Int, tr_const!("Every label this often (default: as the scheme says)"));
-const TABLE: Param = optional("table", Kind::Str, tr_const!("devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data"));
+const TABLE: Param = optional("table", Kind::Str, tr_const!("devices (the default), connections, terminals, cables, plugs, plc, pages, parts, inspection, inspection_data or objects"));
 const TABLE_COLUMNS: Param = optional("columns", Kind::Str, tr_const!("Columns in their order, separated by ;, by name or property key, each with a heading of its own after = (default: all columns)"));
 const TABLE_INFORMATION: Param = optional("information", Kind::Str, tr_const!("Columns that only inform, separated by ;: a change of them in the file is not applied"));
 const TABLE_FILTER: Param = optional("filter", Kind::Str, tr_const!("Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW"));
@@ -162,7 +162,7 @@ fn selection(prj: &Project, a: &Args, charset: Charset) -> Result<Selection, Str
 fn plc(charset: Charset, f: fn(&Project, &Netlist, &Selection) -> String) -> impl Fn(&Project, &Analysis, &Args) -> Result<Exported, String> + Send + Sync + 'static {
     move |prj, an, a| {
         let what = selection(prj, a, charset.clone())?;
-        Ok(Exported { content: Export::Text(f(prj, &an.netlist, &what)), changed: crate::plc::changed_tags(prj, &an.netlist, &what) })
+        Ok(Exported { content: Export::Text(f(prj, &an.netlist, &what)), changed: crate::plc::changed_tags(prj, &an.netlist, &what), left_out: Vec::new() })
     }
 }
 
@@ -185,7 +185,7 @@ pub fn builtin() -> Vec<Exporter> {
     .exporter_with("plc_tia", tr_const!("PLC tag table for Siemens TIA Portal (Excel)"), "xlsx", true, vec![STATION], |prj, an, a| {
         let what = selection(prj, a, crate::plc::tia_charset())?;
         let content = Export::Binary(crate::xlsx::write(&[("PLC Tags".into(), crate::plc::tia_tags_in(prj, &an.netlist, &what))]));
-        Ok(Exported { content, changed: crate::plc::changed_tags(prj, &an.netlist, &what) })
+        Ok(Exported { content, changed: crate::plc::changed_tags(prj, &an.netlist, &what), left_out: Vec::new() })
     })
     .accepts(crate::plc::tia_charset())
     .exporter_with("plc_rockwell", tr_const!("PLC tags for Rockwell Studio 5000 (CSV)"), "csv", false, vec![STATION], plc(crate::plc::rockwell_charset(), crate::plc::rockwell_tags_in))
@@ -208,7 +208,7 @@ pub fn builtin() -> Vec<Exporter> {
         if let Some(p) = plugs.first().filter(|p| !crate::plugs::plug_tags(prj).contains(p)) {
             return Err(tr_fmt!("No plug {}", p));
         }
-        Ok(crate::pinout::svg(prj, &an.netlist, &an.open, &plugs))
+        Ok(crate::pinout::svg(prj, an.drawn(prj), &an.open, &plugs))
     }))
     .exporter_with("lighting_report", tr_const!("Lighting report: a sheet per room with the map of its illuminance (SVG)"), "svg", false, vec![ROOM], text(|prj, _, a| {
         let sheets = lighting_report::sheets_of(prj, a.str("room"))?;
@@ -232,11 +232,10 @@ pub fn builtin() -> Vec<Exporter> {
         Ok(Export::Binary(crate::marking::encode(&crate::marking::label_file(prj, an, &scheme, repeat)?, &scheme)?))
     })
     .exporter_with(scheme::XLSX, tr_const!("Table to edit in a spreadsheet (Excel), columns by a scheme"), "xlsx", true, table_params(), |prj, an, a| {
-        let s = scheme::Scheme::of_args(prj, a)?;
-        Ok(Export::Binary(crate::xlsx::write_exact(&[(s.kind.title().to_string(), s.export(prj, &an.netlist, &an.open)?)])))
+        Ok(Export::Binary(crate::xlsx::write_exact(&[scheme::file(prj, &an.netlist, &an.open, a)?])))
     })
     .exporter_with(scheme::CSV, tr_const!("Table to edit in a spreadsheet (CSV), columns by a scheme"), "csv", false, table_params(), text(|prj, an, a| {
-        Ok(crate::tables::csv(&scheme::Scheme::of_args(prj, a)?.export(prj, &an.netlist, &an.open)?))
+        Ok(crate::tables::csv(&scheme::file(prj, &an.netlist, &an.open, a)?.1))
     }))
     .exporter_with("device_list", tr_const!("Device list (CSV): tag, ID, description, part"), "csv", false, vec![SYSTEM], text(|prj, _, a| Ok(crate::interchange::device_list_csv(prj, a.str("system").unwrap_or_default()))))
     .exporter_with("dictionary", tr_const!("Translation dictionary (CSV)"), "csv", false, vec![], text(|prj, _, _| Ok(crate::translation::to_csv(prj))))

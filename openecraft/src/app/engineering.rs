@@ -11,9 +11,11 @@ use openecraft_core::macro_class::MacroClassExt;
 use openecraft_core::macros::{self, Macro, MacroExt, MacroKind};
 use openecraft_core::properties::PropDef;
 use openecraft_core::marking::{self, WireText};
+use openecraft_core::ops::PasteRule;
 use openecraft_core::parts;
 pub(crate) use openecraft_panes::app::engineering::*;
 use openecraft_panes::app::engineering::steps::{self, Open, Step};
+use std::collections::BTreeMap;
 
 mod representations;
 
@@ -32,34 +34,72 @@ impl App {
         self.eng.saving_variant.clear();
     }
 
+    /// The tags chosen for the macro in the list, else what the project sets for pasting.
+    fn macro_tags(&self) -> PasteRule {
+        self.eng.macro_tags.map_or_else(|| self.session.prj.device_tags.paste_rule(), Into::into)
+    }
+
+    /// Generates the macros of the macro project into the library (roadmap 4.3).
+    pub(super) fn generate_macros(&mut self, ctx: &egui::Context) {
+        let msg = match macro_boxes::generate(&self.session.prj) {
+            Ok(lib) => tr_fmt!("{} macros generated into the library", self.macro_lib.merge(lib)),
+            Err(e) => e,
+        };
+        self.notify(ctx, msg);
+    }
+
     /// Inserts the macro when the question about its property definitions is answered (`accept`: yes).
-    pub(super) fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro, accept: bool) {
+    pub(super) fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro, accept: bool, tags: PasteRule) {
+        let values = self.eng.macro_values.clone();
         if m.kind == MacroKind::Page {
             let page = self.session.page;
-            match insert_center_step(&mut self.session, InsertStep::InsertPage(page, m.clone(), self.eng.macro_values.clone(), self.eng.macro_tags, accept)) {
+            match insert_center_step(&mut self.session, InsertStep::InsertPage(page, m.clone(), values, tags, accept)) {
                 Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
                 Ok(_) => {}
                 Err(e) => self.notify_warning(ctx, e),
             }
         } else if accept {
             match insert_center_step(&mut self.session, InsertStep::TakeProperties(m.clone())) {
-                Ok(_) => self.window_macro_ready(ctx, m),
+                Ok(_) => self.window_macro_ready(ctx, m, values, tags),
                 Err(e) => self.notify_warning(ctx, e),
             }
         } else {
-            self.window_macro_ready(ctx, m);
+            self.window_macro_ready(ctx, m, values, tags);
         }
     }
 
-    /// Inserts the macro `i` of the library with the values typed in the list; the question about its property
-    /// definitions keeps them.
+    /// Inserts the macro `i` of the library, or the one the standards of the project have under its name, with the
+    /// values typed in the list; the question about its property definitions keeps them.
     fn insert_listed_macro(&mut self, ctx: &egui::Context, i: usize) {
-        let m = self.macro_lib.macros[i].with_variant(&self.eng.macro_variant).unwrap_or_else(|| self.macro_lib.macros[i].clone());
+        let listed = &self.macro_lib.macros[i];
+        let m = macros::find(&self.session.prj, &self.macro_lib, &listed.name).unwrap_or(listed);
+        // That of a standard may lack the variant chosen in the list.
+        let picked = macros::MacroLibrary { macros: vec![m.clone()] }.pick(None, &self.eng.macro_variant);
+        let m = match picked {
+            Ok(m) => m,
+            Err(e) => {
+                self.notify_warning(ctx, e);
+                return;
+            }
+        };
+        let values = self.eng.macro_values.clone();
+        // The tags chosen in the list are the answer.
+        if self.eng.macro_tags.is_none() && self.ask_macro_tags(&m, &values, true) {
+            return;
+        }
+        self.insert_macro_as(ctx, m, values, self.macro_tags());
+    }
+
+    /// Inserts a macro of the list with the tags as `tags` says.
+    pub(super) fn insert_macro_as(&mut self, ctx: &egui::Context, m: Macro, values: BTreeMap<String, String>, tags: PasteRule) {
         let page = self.session.page;
-        match insert_center_step(&mut self.session, InsertStep::Macro(page, m.clone(), self.eng.macro_values.clone(), self.eng.macro_tags)) {
-            Ok(Done::Missing(missing)) => self.eng.accepting = Some((m, missing)),
+        match insert_center_step(&mut self.session, InsertStep::Macro(page, m.clone(), values.clone(), tags)) {
+            Ok(Done::Missing(missing)) => {
+                self.eng.macro_values = values;
+                self.eng.accepting = Some((m, missing, tags));
+            }
             Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
-            Ok(_) => self.window_macro_ready(ctx, m),
+            Ok(_) => self.window_macro_ready(ctx, m, values, tags),
             Err(e) => self.notify_warning(ctx, e),
         }
     }
@@ -69,14 +109,14 @@ impl App {
         self.notify(ctx, tr_fmt!("Macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
     }
 
-    fn window_macro_ready(&mut self, ctx: &egui::Context, m: Macro) {
-        if self.place_on_mounting(ctx, &m, &self.eng.macro_values.clone()) {
+    fn window_macro_ready(&mut self, ctx: &egui::Context, m: Macro, values: BTreeMap<String, String>, tags: PasteRule) {
+        if self.place_on_mounting(ctx, &m, &values) {
             return;
         }
-        // The macro of the library has the other variants to change to while it is placed.
+        // The macro of the library or of a standard has the other variants to change to while it is placed.
         let variant = if m.is_class() { m.wanted.clone() } else { m.main_variant().to_string() };
-        let whole = self.macro_lib.get(&m.name).filter(|w| w.with_variant(&variant).as_ref() == Some(&m)).cloned().unwrap_or(m);
-        if let Err(e) = self.editor.start_macro(&self.session.prj, self.session.page, whole, &variant, self.eng.macro_values.clone(), self.eng.macro_tags) {
+        let whole = macros::find(&self.session.prj, &self.macro_lib, &m.name).filter(|w| w.with_variant(&variant).as_ref() == Some(&m)).cloned().unwrap_or(m);
+        if let Err(e) = self.editor.start_macro(&self.session.prj, self.session.page, whole, &variant, values, tags) {
             self.notify_warning(ctx, e);
             return;
         }
@@ -85,17 +125,17 @@ impl App {
 
     /// Opens the question about the missing definitions of a macro that is to be
     /// inserted with `values`; the macro list shows it, so they are not taken for those of another macro.
-    pub(super) fn ask_macro_properties(&mut self, m: Macro, missing: Vec<PropDef>, values: std::collections::BTreeMap<String, String>) {
+    pub(super) fn ask_macro_properties(&mut self, m: Macro, missing: Vec<PropDef>, values: BTreeMap<String, String>, tags: PasteRule) {
         self.eng.macro_sel = Some(m.name.clone());
         self.eng.macro_variant.clear();
         self.eng.macro_values = values;
         self.eng.macro_tags = Default::default();
-        self.eng.accepting = Some((m, missing));
+        self.eng.accepting = Some((m, missing, tags));
     }
 
     /// Asks whether the property definitions a macro brings along are taken over.
     pub(super) fn macro_properties_dialog(&mut self, ctx: &egui::Context) {
-        let Some((m, missing)) = &self.eng.accepting else { return };
+        let Some((m, missing, _)) = &self.eng.accepting else { return };
         let (mut yes, mut no, mut cancel) = (false, false, false);
         let (window, esc) = self.dialogs.window(ctx, tr("Property definitions of the macro"), "macro_properties", None);
         window.resizable(false).show(ctx, |ui| {
@@ -111,11 +151,11 @@ impl App {
             });
         });
         if yes || no || cancel || esc {
-            let Some((m, _)) = self.eng.accepting.take() else { return };
+            let Some((m, _, tags)) = self.eng.accepting.take() else { return };
             if cancel || esc {
                 return;
             }
-            self.insert_macro_now(ctx, m, yes);
+            self.insert_macro_now(ctx, m, yes, tags);
         }
     }
 
@@ -268,6 +308,24 @@ impl App {
         let made = args.and_then(|args| self.named_step(ctx, "generate_terminals", args)).is_some();
         if !(made || cancel || esc) {
             self.eng.generate = Some(dialog);
+        }
+    }
+
+    /// Optimize terminals drawn in pieces: the parts and what is kept.
+    pub(super) fn optimize_terminals_dialog(&mut self, ctx: &egui::Context) {
+        let Some(mut dialog) = self.eng.optimize.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("Optimize terminals drawn in pieces"), "optimize_terminals", None);
+        let (mut args, mut cancel) = (None, false);
+        window.resizable(false).show(ctx, |ui| {
+            args = dialog.ui(ui, &self.session.prj, self.session.prj.generation(), &self.plugins);
+            cancel = ui.button(tr("Cancel")).clicked();
+        });
+        let done = args.and_then(|args| self.named_step(ctx, "optimize_terminals", args));
+        if let Some(left) = done.as_ref().and_then(openecraft_panes::app::terminal_optimize_ui::left_out) {
+            self.notify(ctx, left);
+        }
+        if !(done.is_some() || cancel || esc) {
+            self.eng.optimize = Some(dialog);
         }
     }
 

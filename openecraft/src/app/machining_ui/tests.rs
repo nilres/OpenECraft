@@ -1,7 +1,7 @@
 use super::*;
 use crate::session::Session;
 use openecraft_api::Plugins;
-use openecraft_core::manufacturing::handoff;
+use openecraft_core::manufacturing::{handoff, machine_file};
 use openecraft_core::manufacturing::machines::{self, Tool, ToolKind};
 use openecraft_core::sample::demo_project;
 use openecraft_panes::app::plugins_ui::run_named;
@@ -136,7 +136,7 @@ fn only_a_saved_wire_list_counts_as_exported() {
     let out = no_step(&mut session, |s| click(&ctx, "Save new wires…", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
     assert_eq!((out.error, out.record_wires), (None, true), "{:?}, analysed: {}", st.wires, session.analysis_current());
     let (name, ext, content) = out.save.expect("a list");
-    assert_eq!((name.as_str(), ext), ("harness_processing.csv", "csv"));
+    assert_eq!((name.as_str(), ext.as_str()), ("harness_processing.csv", "csv"));
     let wires = String::from_utf8(content).unwrap().lines().count() - 1;
     let note = one_step(&mut session, "mark_wires_exported", |s| record_wires(s, &plugins).unwrap());
     assert_eq!(note, format!("{wires} wires recorded as exported"));
@@ -158,7 +158,7 @@ fn the_nc_settings_are_one_step_and_the_zip_uses_them() {
     assert!(st.nc.is_none());
     let out = no_step(&mut session, |x| click(&ctx, "Save all sheets as DXF…", |ui| machining_pane(x, &plugins, &mut st, 0, ui)));
     let (name, ext, zip) = out.save.expect("a ZIP file");
-    assert_eq!((name.as_str(), ext), ("nc_zip.zip", "zip"));
+    assert_eq!((name.as_str(), ext.as_str()), ("nc_zip.zip", "zip"));
     let files = openecraft_core::zip::read_zip(&zip).unwrap();
     let plate = &files.iter().find(|f| f.0 == "_CAB1-plate.dxf").expect("the plate").1;
     assert!(String::from_utf8_lossy(plate).contains("\nDRILL\n"));
@@ -169,4 +169,97 @@ fn the_nc_settings_are_one_step_and_the_zip_uses_them() {
     st.nc = Some(s);
     no_step(&mut session, |x| click(&ctx, "Apply", |ui| machining_pane(x, &plugins, &mut st, 0, ui)));
     assert!(st.nc.is_some());
+}
+
+#[test]
+fn an_exception_is_added_and_applied_with_the_machine() {
+    let mut session = Session::new(demo_project(), None);
+    let (plugins, ctx) = (plugins(), egui::Context::default());
+    let mut st = MachiningUi { machine: "drill_mill_iso".into(), ..Default::default() };
+    no_step(&mut session, |s| click(&ctx, "New exception", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(st.draft.as_ref().unwrap().exceptions.len(), 1);
+    let out = one_step(&mut session, "set_cnc_machine", |s| click(&ctx, "Apply", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(out.error, None);
+    assert_eq!(machines::get(&session.prj, "drill_mill_iso").unwrap().exceptions.len(), 1);
+}
+
+#[test]
+fn the_pane_counts_the_holding_tabs() {
+    let mut session = Session::new(demo_project(), None);
+    let plugins = plugins();
+    run_named(&mut session, &plugins, "place_cutout", json!({ "enclosure": "+CAB1", "x": 400, "y": 700, "width": 150, "height": 120 })).unwrap();
+    let tabs = |s: &Session| sheet_rows(&s.prj, 0).iter().map(|r| r.tabs).sum::<usize>();
+    assert_eq!(tabs(&session), 0);
+    one_step(&mut session, "machining_strategy", |s| run_named(s, &plugins, "machining_strategy", json!({ "tab_width": 2 })).unwrap());
+    assert_eq!(tabs(&session), 4);
+    let rework = |s: &Session| sheet_rows(&s.prj, 0).into_iter().filter_map(|r| r.rework).collect::<Vec<_>>();
+    assert!(rework(&session).is_empty());
+    let (ctx, mut st) = (egui::Context::default(), MachiningUi::default());
+    one_step(&mut session, "machining_strategy", |s| click(&ctx, "Rework program", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    let [(name, content)] = &rework(&session)[..] else { panic!("one program") };
+    let made = handoff::programs(&session.prj, 0).unwrap().into_iter().find(|p| p.name == *name).unwrap();
+    assert_eq!((name.as_str(), content), ("CAB1_plate_rework.nc", &made.content));
+}
+
+#[test]
+fn a_machine_with_a_template_is_stored_and_a_wrong_one_is_not() {
+    let mut machine = machines::get(&demo_project(), "drill_mill_iso").unwrap();
+    machine.dialect = machines::Dialect::Template;
+    machine.template = "extension = mpf\n[drill]\nX{x} Y{y}\n".into();
+    machine.program_name = "{enclosure_number}{number:3}".into();
+    assert_eq!(machine_problem(&machine), None);
+    let mut session = Session::new(demo_project(), None);
+    one_step(&mut session, "set_cnc_machine", |s| run_named(s, &plugins(), "set_cnc_machine", machine_args(&machine)).unwrap());
+    assert_eq!(session.prj.layout.manufacturing.machines, [machine.clone()]);
+    let plate = sheet_rows(&session.prj, 0).into_iter().find_map(|r| r.program).unwrap();
+    assert!(plate.0.starts_with("100") && plate.0.ends_with(".mpf"), "{}", plate.0);
+    machine.program_name = "{sheet}".into();
+    assert!(machine_problem(&machine).is_some());
+    machine.program_name.clear();
+    machine.template = "[drill]\nX{z}\n".into();
+    assert!(machine_problem(&machine).unwrap().contains("line 2"));
+}
+
+#[test]
+fn a_machine_of_a_file_is_a_draft_until_it_is_applied() {
+    let (plugins, ctx) = (plugins(), egui::Context::default());
+    let mut session = Session::new(demo_project(), None);
+    let mut machine = machines::get(&session.prj, "drill_mill_iso").unwrap();
+    let same = machine_file::write(&machine).unwrap();
+    machine.feed = 450.0;
+    let text = machine_file::write(&machine).unwrap();
+    let mut st = MachiningUi::default();
+    // What is there already as in the file is only told.
+    assert!(load_machine(&mut st, &session.prj, &same).unwrap().is_some());
+    assert_eq!(st.draft, None);
+    assert!(load_machine(&mut st, &session.prj, "{}").is_err());
+
+    // A changed one of the same id replaces it, or is added beside it.
+    assert_eq!(load_machine(&mut st, &session.prj, &text), Ok(None));
+    assert!(load_machine(&mut st, &session.prj, &text).is_err(), "a draft is not lost");
+    let draw = |st: &mut MachiningUi, s: &mut Session| texts(&ctx, |ui| assert_eq!(machining_pane(s, &plugins, st, 0, ui), MachiningOut::default()));
+    let shown = no_step(&mut session, |s| {
+        draw(&mut st, s);
+        draw(&mut st, s)
+    });
+    assert!(shown.iter().any(|t| t.starts_with("Replaces ")), "{shown:?}");
+    no_step(&mut session, |s| click(&ctx, "Add as a new machine", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(st.draft.as_ref().unwrap().id, "drill_mill_iso_2");
+    let shown = draw(&mut st, &mut session);
+    assert!(!shown.iter().any(|t| t.starts_with("Replaces ")), "{shown:?}");
+    one_step(&mut session, "set_cnc_machine", |s| click(&ctx, "Apply", |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    assert_eq!(session.prj.layout.manufacturing.machines, [machines::Machine { id: "drill_mill_iso_2".into(), ..machine }]);
+}
+
+#[test]
+fn the_machine_shown_is_saved_as_a_file() {
+    let (plugins, ctx) = (plugins(), egui::Context::default());
+    let mut session = Session::new(demo_project(), None);
+    let mut st = MachiningUi { machine: "punch_turret".into(), ..Default::default() };
+    let mut draw = |label: &str| no_step(&mut session, |s| click(&ctx, label, |ui| machining_pane(s, &plugins, &mut st, 0, ui)));
+    let (name, ext, content) = draw("Save machine…").save.unwrap();
+    assert_eq!((name.as_str(), ext.as_str()), ("punch_turret.json", "json"));
+    let read = machine_file::read(&String::from_utf8(content).unwrap()).unwrap();
+    assert_eq!(read.machine, machines::get(&demo_project(), "punch_turret").unwrap());
+    assert!(draw("Load machine…").load_machine);
 }

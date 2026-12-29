@@ -449,6 +449,8 @@ fn arrangements_are_edited_together_defaulted_and_checked_for_use() {
     run(&mut s, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Idle" })).unwrap();
     assert!(run(&mut s, "list_unused_property_schemes", json!({})).unwrap().as_array().unwrap().is_empty());
     assert!(run(&mut s, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Nope" })).is_err());
+    let listed = run(&mut s, "list_property_schemes", json!({})).unwrap();
+    assert_eq!(listed.as_array().unwrap().iter().find(|x| x["name"] == "Idle").unwrap()["default_of"], json!(["motor3"]));
     run(&mut s, "set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Plate" })).unwrap();
 
     // A symbol placed now gets the default; the check lists what is left over.
@@ -710,6 +712,9 @@ fn the_property_commands_make_typed_steps_that_undo() {
     c.step("reset_placed_property", json!({ "id": m2, "key": "device.rated_power" }));
     c.step("set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Plate" }));
     c.step("rename_property_scheme", json!({ "name": "Plate", "new_name": "Motor plate" }));
+    c.step("delete_property_scheme", json!({ "name": "Motor plate" }));
+    assert!(crate::builtin::step_testing::refused(&c.plugins, &c.prj, "delete_property_scheme", json!({ "name": "Motor plate" })).contains("Motor plate"));
+    assert!(c.prj.pages[0].symbols.iter().any(|s| !s.props.is_empty()), "the texts stay");
     c.covers(CTX_COMMANDS);
     // The commands that read make no step.
     let reads = [

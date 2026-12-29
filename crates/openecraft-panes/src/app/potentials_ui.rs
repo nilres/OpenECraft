@@ -3,6 +3,7 @@
 //! presets. Fields of the wire properties that fall back to these automatic values.
 
 use openecraft_ui::icons::{self, Icon};
+use openecraft_ui::row_menu;
 use openecraft_i18n::{tr, tr_fmt};
 use crate::session::Session;
 use super::remote_ui::{kept, kept_note};
@@ -252,6 +253,7 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                         let all: Vec<String> = prj.potentials.iter().map(|d| d.name.clone()).collect();
                         for (i, d) in prj.potentials.iter_mut().enumerate() {
                             let name = d.name.clone();
+                            let menu = row_menu::begin(ui, ("potential", row_menu::content(d)));
                             ui.add(egui::TextEdit::singleline(&mut d.name).desired_width(70.0));
                             if d.name != name {
                                 renamed = Some((name.clone(), d.name.clone()));
@@ -262,6 +264,7 @@ pub fn potentials_pane(session: &mut Session, sections: &[Arc<ReadOnly>], ui: &m
                                 steps.push(Step::Remove(i, d.name.clone()));
                             }
                             ui.end_row();
+                            menu.end(ui);
                         }
                     });
                 });
@@ -318,6 +321,7 @@ fn color_codes(ui: &mut egui::Ui, colors: &mut [ColorCode], uses: &[usize], step
             ui.end_row();
             let height = ui.spacing().interact_size.y;
             for (i, c) in colors.iter_mut().enumerate() {
+                let menu = row_menu::begin(ui, ("colour code", row_menu::content(c)));
                 ui.add_sized([60.0, height], egui::TextEdit::singleline(&mut c.code).hint_text(tr("e.g. LBU")));
                 ui.add_sized([140.0, height], egui::TextEdit::singleline(&mut c.name).hint_text(tr("e.g. light blue")));
                 ui.color_edit_button_srgb(&mut c.rgb);
@@ -330,6 +334,7 @@ fn color_codes(ui: &mut egui::Ui, colors: &mut [ColorCode], uses: &[usize], step
                     steps.push(Step::RemoveCode(i, c.code.clone()));
                 }
                 ui.end_row();
+                menu.end(ui);
             }
         });
     });

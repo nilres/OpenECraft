@@ -415,6 +415,233 @@ fn the_lines_after_a_cut_that_cannot_be_read_now_do_not_count() {
     assert_eq!(pending(&fs, &dir).unwrap().seqs().collect::<Vec<_>>(), [2]);
 }
 
+/// `base` with this description of its second page and a text on it, none without one.
+fn described(base: &Project, id: u64, description: &str, text: Option<&str>) -> Project {
+    let mut prj = base.clone();
+    prj.pages[1].description = description.into();
+    prj.pages[1].texts.extend(text.map(|text| crate::model::TextItem { id, text: text.into(), ..Default::default() }));
+    prj.fix_next_id();
+    prj
+}
+
+/// The table "Files another program changed" of `docs/architecture/storage.md`, row by row, for a value of a page and one of an object.
+#[test]
+fn what_the_files_hold_meets_what_was_changed_here_as_the_table_says() {
+    let base = demo_project();
+    let id = base.clone().new_id();
+    let rows = [
+        // Last written, in the files, here now: the result, a conflict.
+        ("B", "B", "B", "B", false),
+        ("B", "B", "C", "C", false),
+        ("B", "X", "B", "X", false),
+        // An older value of ours put back there on purpose.
+        ("B", "A", "B", "A", false),
+        ("B", "C", "C", "C", false),
+        ("B", "X", "C", "X", true),
+        ("B", "A", "C", "A", true),
+        // Taken back here.
+        ("B", "B", "A", "A", false),
+        ("B", "X", "A", "X", true),
+    ];
+    for (written, files, now, result, conflict) in rows {
+        for on_object in [false, true] {
+            let with = |value: &str| if on_object { described(&base, id, "", Some(value)) } else { described(&base, id, value, None) };
+            let mut files = with(files);
+            files.pages[0].name = "Theirs".into();
+            let (next, report) = redo(&files, &with(written), &with(now), 0);
+            let expected = with(result);
+            let row = format!("{written} {now} {result} {on_object}");
+            assert_eq!((&next.pages[1].description, &next.pages[1].texts), (&expected.pages[1].description, &expected.pages[1].texts), "{row}");
+            assert_eq!((next.pages[0].name.as_str(), report.conflicts.len()), ("Theirs", usize::from(conflict)), "{row}");
+        }
+    }
+    let objects = [
+        // Last written, in the files, here now: the result, a conflict.
+        (Some("A"), None, Some("A"), None, false),
+        (Some("A"), None, Some("B"), None, true),
+        (Some("A"), Some("A"), None, None, false),
+        (Some("A"), Some("X"), None, Some("X"), true),
+        (None, None, Some("A"), Some("A"), false),
+        (None, Some("X"), Some("A"), Some("X"), true),
+        (None, Some("A"), Some("A"), Some("A"), false),
+    ];
+    for (written, files, now, result, conflict) in objects {
+        let with = |text| described(&base, id, "", text);
+        let (next, report) = redo(&with(files), &with(written), &with(now), 0);
+        let row = format!("{written:?} {files:?} {now:?}");
+        assert_eq!(next.pages[1].texts, with(result).pages[1].texts, "{row}");
+        assert_eq!(report.conflicts.len(), usize::from(conflict), "{row}");
+    }
+}
+
+/// The files of the page `page`.
+fn files_of(prj: &Project, page: usize) -> BTreeSet<String> {
+    crate::storage::page_files(&format!("pages/{}.json", prj.pages[page].id)).into_iter().collect()
+}
+
+#[test]
+fn each_file_counts_as_the_last_fold_that_wrote_it_left_it() {
+    let base = demo_project();
+    let fold = |first: &str, second: &str, name: &str| {
+        let mut prj = base.clone();
+        (prj.pages[0].description, prj.pages[1].description, prj.info.name) = (first.into(), second.into(), name.into());
+        prj
+    };
+    let (one, two) = (fold("Ours", "A", "One"), fold("Ours", "B", "Two"));
+    let held = as_written(&base, &base, &one, &Changeset::between(Some(&base), &one).unwrap(), &files_of(&base, 0), &storage::nothing_present);
+    assert_eq!((&held.pages[0].description, held.pages[1].description.as_str(), held.info.name.as_str()), (&base.pages[0].description, "A", "One"));
+    let changes = Changeset::between(Some(&one), &two).unwrap();
+    let kept = files_of(&base, 1).into_iter().chain([crate::storage::INDEX.to_string()]).collect();
+    let after = as_written(&held, &one, &two, &changes, &kept, &storage::nothing_present);
+    assert_eq!((&after.pages[0].description, after.pages[1].description.as_str(), after.info.name.as_str()), (&base.pages[0].description, "A", "One"));
+    let after = as_written(&held, &one, &two, &changes, &BTreeSet::new(), &storage::nothing_present);
+    assert_eq!((&after.pages[0].description, after.pages[1].description.as_str(), after.info.name.as_str()), (&base.pages[0].description, "B", "Two"));
+}
+
+/// The page an object was moved to is gone in the files: a conflict, and the object stays where the files have it.
+#[test]
+fn a_move_to_a_page_another_program_deleted_is_told_and_loses_nothing() {
+    let base = demo_project();
+    let id = base.clone().new_id();
+    let text = crate::model::TextItem { id, text: "Moved".into(), ..Default::default() };
+    let with = |page: usize| {
+        let mut prj = base.clone();
+        prj.pages[page].texts.push(text.clone());
+        prj.fix_next_id();
+        prj
+    };
+    let mut files = with(0);
+    let gone = files.pages[1].id;
+    files.pages = files.pages.iter().filter(|pg| pg.id != gone).cloned().collect::<Vec<_>>().into();
+    let (next, report) = redo(&files, &with(0), &with(1), 0);
+    assert_eq!(report.conflicts.iter().map(|c| c.target.clone()).collect::<Vec<_>>(), [id.to_string()]);
+    assert_eq!(next.pages[0].texts, files.pages[0].texts);
+}
+
+/// A fold wrote the page an object was moved to and kept the one it came from, which another program changed. Since then it stayed
+/// there, was deleted or moved on.
+#[test]
+fn an_object_moved_from_a_page_the_fold_kept_is_on_one_page() {
+    let base = demo_project();
+    let id = base.clone().new_id();
+    for (from, to) in [(0, 1), (1, 0)] {
+        let with = |page: Option<usize>, text: &str| {
+            let mut prj = base.clone();
+            if let Some(page) = page {
+                prj.pages[page].texts.push(crate::model::TextItem { id, text: text.into(), ..Default::default() });
+            }
+            prj.fix_next_id();
+            prj
+        };
+        let (before, folded) = (with(Some(from), "Ours"), with(Some(to), "Ours"));
+        let changes = Changeset::between(Some(&before), &folded).unwrap();
+        let held = as_written(&before, &before, &folded, &changes, &files_of(&base, from), &storage::nothing_present);
+        assert_eq!(engine::id_count(&held, id), 2);
+        for (theirs, now) in ["Ours", "Theirs"].into_iter().flat_map(|theirs| [Some(to), None, Some(2)].map(|now| (theirs, now))) {
+            let mut files = folded.clone();
+            files.pages[from] = with(Some(from), theirs).pages[from].clone();
+            files.pages[from].name = "Theirs".into();
+            let (next, report) = redo(&files, &held, &with(now, "Ours"), 0);
+            let (page, conflicts) = if theirs == "Ours" { (now, 0) } else { (Some(from), 1) };
+            let on: Vec<(usize, &str)> = next.pages.iter().enumerate().flat_map(|(page, pg)| pg.texts.iter().filter(|t| t.id == id).map(move |t| (page, t.text.as_str()))).collect();
+            assert_eq!(on, page.map(|page| (page, theirs)).into_iter().collect::<Vec<_>>(), "{from} {theirs} {now:?}");
+            assert_eq!((report.conflicts.len(), next.pages[from].name.as_str()), (conflicts, "Theirs"), "{from} {theirs} {now:?}");
+        }
+    }
+}
+
+/// A drawing that is on disk is not loaded to see that one of its items is on another page too.
+#[test]
+fn an_item_drawn_on_two_pages_is_found_without_loading_them() {
+    struct Panics;
+    impl crate::model::page_graphics::GraphicsSource for Panics {
+        fn load(&self, page: u64, _hash: &str) -> Result<(crate::model::page_graphics::Drawing, String), String> {
+            panic!("the drawing of page {page} was loaded")
+        }
+    }
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    for pg in prj.pages.iter_mut().take(2) {
+        pg.graphics_mut().shapes_mut().push(crate::model::Shape { id, ..Default::default() });
+    }
+    let pages: BTreeSet<u64> = prj.pages[..2].iter().map(|pg| pg.id).collect();
+    for on_disk in 0..=2 {
+        let mut prj = prj.clone();
+        for pg in prj.pages.iter_mut().take(on_disk) {
+            let summary = pg.graphics().summary();
+            pg.put_on_disk(Arc::new(Panics), "h".into(), summary);
+        }
+        assert_eq!(on_pages(&prj).get(&id), Some(&pages), "{on_disk}");
+    }
+}
+
+/// The files of the split format that differ, the library items in files of their own.
+fn other_files(a: &Project, b: &Project) -> BTreeSet<String> {
+    let files = |prj: &Project| {
+        let mut files = storage::split(prj).unwrap();
+        library::extract(&mut files).unwrap();
+        files
+    };
+    let (a, b) = (files(a), files(b));
+    a.keys().chain(b.keys()).filter(|name| a.get(*name) != b.get(*name) && *name != storage::INDEX).cloned().collect()
+}
+
+/// Two devices of the project whose rows are in two group files.
+fn devices_apart(prj: &Project) -> (String, String) {
+    let path = |tag: &String| storage::device_path(prj.names.get(tag.as_str()).copied().unwrap());
+    let first = prj.devices.keys().next().unwrap().clone();
+    let other = prj.devices.keys().find(|tag| path(tag) != path(&first)).expect("a device in another group").clone();
+    (first, other)
+}
+
+/// A fold kept the file of one device and wrote that of another: each counts by its own file, also after the next fold.
+#[test]
+fn a_field_in_several_files_counts_file_by_file() {
+    let base = demo_project().complete().into_owned();
+    let (x, y) = devices_apart(&base);
+    let with = |on_x: &str, on_y: &str| {
+        let mut prj = base.clone();
+        prj.devices.get_mut(&x).unwrap().description = on_x.into();
+        prj.devices.get_mut(&y).unwrap().description = on_y.into();
+        prj
+    };
+    let was = |tag: &str| base.devices[tag].description.clone();
+    let mut folded = with("Ours", "B");
+    folded.devices.insert("-NEW901".into(), crate::model::DeviceData { description: "New".into(), ..Default::default() });
+    let folded = folded.complete().into_owned();
+    let kept = other_files(&base, &with("Ours", &was(&y)));
+    assert_eq!(kept.len(), 1);
+    let changes = Changeset::between(Some(&base), &folded).unwrap();
+    let held = as_written(&base, &base, &folded, &changes, &kept, &storage::nothing_present);
+    let row = |prj: &Project, tag: &str| prj.devices.get(tag).map(|row| row.description.clone());
+    assert_eq!([row(&held, &x), row(&held, &y), row(&held, "-NEW901")], [Some(was(&x)), Some("B".into()), Some("New".into())]);
+    let mut files = folded.clone();
+    files.devices.get_mut(&x).unwrap().description = "Theirs".into();
+    // Taken back here, the new device too; changed once more.
+    for (now, on_y) in [(with("Ours", &was(&y)), was(&y)), (with("Ours", "C"), "C".into())] {
+        let (next, report) = redo(&files, &held, &now, 0);
+        assert_eq!([row(&next, &x), row(&next, &y), row(&next, "-NEW901")], [Some("Theirs".into()), Some(on_y), None]);
+        assert_eq!(report.conflicts.len(), 1, "{:?}", report.conflicts);
+    }
+    // The next fold writes the other file again and keeps none: the change of the first device still is to be made.
+    let mut second = folded.clone();
+    second.devices.get_mut(&y).unwrap().description = "C".into();
+    let changes = Changeset::between(Some(&folded), &second).unwrap();
+    let held = as_written(&held, &folded, &second, &changes, &BTreeSet::new(), &storage::nothing_present);
+    assert_eq!([row(&held, &x), row(&held, &y)], [Some(was(&x)), Some("C".into())]);
+    // The parts, in library files.
+    let with = |parts: usize| {
+        let mut prj = base.clone();
+        prj.parts.iter_mut().take(parts).for_each(|part| part.description = "Ours".into());
+        prj
+    };
+    let folded = with(2);
+    let kept = other_files(&base, &with(1));
+    assert!(kept.iter().all(|name| name.starts_with("library/general/part/")), "{kept:?}");
+    let held = as_written(&base, &base, &folded, &Changeset::between(Some(&base), &folded).unwrap(), &kept, &storage::nothing_present);
+    assert_eq!((held.parts[0].description.clone(), held.parts[1].description.as_str()), (base.parts[0].description.clone(), "Ours"));
+}
+
 /// An external plugin counts the ids of its objects itself, so two programs may still give the same one.
 #[test]
 fn a_new_object_under_an_id_the_files_have_for_another_is_a_conflict() {

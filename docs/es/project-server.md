@@ -67,7 +67,13 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   (`<name>/<name>.oecp` con un archivo pequeño por página, dispositivo y artículo; se abre
   en el editor de escritorio y se puede mantener bajo control de versiones) junto a
   `<name>.state.json` (revisión, contador de identificadores, quién creó y modificó por
-  última vez el proyecto, los últimos 50 guardados: quién, cuándo y qué cambiaron) en el directorio de datos. Un guardado escribe solo los archivos que han cambiado. Los archivos de proyecto de versiones anteriores (`<name>.oec`) se convierten en el
+  última vez el proyecto, los últimos 50 guardados: quién, cuándo y qué cambiaron) en el directorio de datos. Un guardado escribe solo los archivos que han cambiado. Un archivo que otro programa ha cambiado entretanto
+  se queda como está hasta el próximo inicio del servidor, salvo que el guardado también lo cambie: entonces cuenta el proyecto del
+  servidor, el archivo se reemplaza y los administradores ven su nombre en la *Vista general* de la página web. Cuando un archivo no se
+  puede leer o escribir, el guardado falla y no se reemplaza nada: guarde de nuevo. Una página y su dibujo cuentan aquí como un solo archivo. Cuando otro programa
+  retiene un archivo de un guardado ya confirmado, el servidor lo intenta de nuevo por sí solo, primero a los 10 segundos y luego a intervalos crecientes de hasta 10 minutos. La *Vista general*
+  indica lo que aún no está en los archivos, lo que se reemplazó y lo que falló, cada cosa con su fecha, hasta que se reinicie
+  el servidor; el registro lo conserva. Los archivos de proyecto de versiones anteriores (`<name>.oec`) se convierten en el
   primer inicio y se conservan como `<name>.oec.bak`.
 - **Proyectos que el servidor no puede abrir:** un proyecto con archivos dañados, o de un formato de
   archivo más reciente, se omite al iniciar: el servidor deja sus archivos como están, mantiene
@@ -95,7 +101,14 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   servidor: ninguna lista, página o petición las muestra, solo llega a ellas quien puede
   leer el directorio de datos. Al eliminar un proyecto se eliminan también sus copias. Un
   administrador puede eliminar una copia que ya nadie necesite.
-- **Restaurar una copia así:** detenga el servidor, saque `<name>` y `<name>.state.json` del
+- **Archivos que otro programa cambió:** antes de que un guardado reemplace archivos así, el servidor los conserva tal como
+  están, con sus rutas, en `.backups/<name>/changed-<revision>/` en el directorio de datos (`<revision>` es la del guardado;
+  `changed-<revision>.1` cuando ese nombre contiene otros archivos). La *Vista general* indica el lugar y el tamaño. Si no se
+  puede hacer la copia, el guardado falla y no se reemplaza nada. Solo una versión escrita en el instante en que los archivos
+  ocupan su lugar se reemplaza sin copia. La copia solo contiene los archivos reemplazados, no es un
+  proyecto: para recuperar algo, compárelos con los del proyecto. El servidor no elimina ninguna de estas copias mientras
+  exista el proyecto: un administrador elimina las que nadie necesite.
+- **Restaurar una copia anterior a un nuevo formato de archivo:** detenga el servidor, saque `<name>` y `<name>.state.json` del
   directorio de datos, copie la carpeta `<name>` y el archivo `<name>.state.json` (si
   existe) de `.backups/<name>/format<N>/` al directorio de datos e inicie la versión del
   servidor que usaba antes. Faltarán entonces todos los cambios hechos desde la copia. La

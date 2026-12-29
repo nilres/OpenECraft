@@ -198,7 +198,7 @@ fn a_plug_coupled_to_its_counterpart_joins_the_potential_pin_by_pin() {
     // The queries of the editor join them too.
     let mut q = openecraft_core::netlist::queries::NetQueries::default();
     q.sync(&prj);
-    assert!(q.netlists(&prj).0 == nl);
+    assert!(*q.netlists(&prj).0 == nl);
     // A sort of the pins and a rename keep the coupling.
     move_pin(&mut prj, "-X2", "2", Some("1")).unwrap();
     sort(&mut prj, "-X2");
@@ -207,14 +207,14 @@ fn a_plug_coupled_to_its_counterpart_joins_the_potential_pin_by_pin() {
     assert_eq!(counterpart(&prj, "-X2").as_deref(), Some("-X4"));
     assert_eq!(net_name(&prj, w1), "+24V");
     q.sync(&prj);
-    assert!(q.netlists(&prj).0 == Netlist::build(&prj, true));
+    assert!(*q.netlists(&prj).0 == Netlist::build(&prj, true));
 
     assert_eq!(uncouple(&mut prj, "-X4").as_deref(), Some("-X2"));
     assert_eq!((counterpart(&prj, "-X2"), counterpart(&prj, "-X4")), (None, None));
     assert!(prj.plugs.get("-X2").is_none() && prj.plugs.get("-X4").is_none(), "empty rows go");
     assert_ne!(net_name(&prj, w1), "+24V");
     q.sync(&prj);
-    assert!(q.netlists(&prj).0 == Netlist::build(&prj, true));
+    assert!(*q.netlists(&prj).0 == Netlist::build(&prj, true));
     assert_eq!(uncouple(&mut prj, "-X4"), None);
 }
 

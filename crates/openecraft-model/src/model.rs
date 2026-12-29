@@ -24,6 +24,7 @@ pub const ISO_TEXT_HEIGHTS: &str = "project.iso_text_heights";
 /// Version of the project file format written by this program (see
 /// [`crate::archive::convert`]).
 pub mod address_schemes;
+pub mod member_numbering;
 pub mod allocation;
 mod station_cards;
 pub mod translation;
@@ -122,6 +123,7 @@ pub use contact_image::*;
 pub use reference_format::*;
 pub mod extra;
 pub mod page_graphics;
+pub mod unreadable;
 pub mod file_format;
 pub use file_format::FileFormat;
 pub use jumper_links::{JumperEnd, JumperLink};
@@ -190,7 +192,9 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// ([`WireSettings::superior_ends`], [`Cable::connected_devices`]), the standard cable
 /// ([`WireSettings::standard_cable`]), the order of the cores ([`WireSettings::core_order`]), the unit of cable lengths
 /// ([`WireSettings::cable_length_unit`]), the colour of cable cores ([`WireSettings::core_colors`]) and the names of
-/// drawn shields ([`CableDef::shield_name`]), which it would drop on a save. 2026.12.22 names the device or cable of a
+/// drawn shields ([`CableDef::shield_name`]), which it would drop on a save, as it would the earth resistance of the supply
+/// ([`electrical::Supply::earth_resistance`]). A safety subsystem can be without a category and state an identical second
+/// channel ([`safety::Subsystem`]), both left out where they say nothing: 0.1.8 would read a missing category as category 3. 2026.12.22 names the device or cable of a
 /// holder by its id in the store form (`{"id": 17}`, roadmap 2.2b PR 5c: symbols, wires, connection
 /// and cable definitions, the layout, harnesses, side tables). The builds before would read the ids
 /// as no tag, so they refuse the file; every project is written in it. They would also drop the
@@ -202,8 +206,6 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// type of its macro ([`macro_box::MacroBox::representation`], roadmap 4.2), which the builds before would drop,
 /// as they would the connection point a line was left from ([`MovedLine::symbol`], roadmap 1.25).
 /// A text of a symbol can have a width factor ([`crate::symbols::Prim::Text`], roadmap 1.22), left out when it is 1.
-/// A safety subsystem can be without a category and state an identical second channel ([`safety::Subsystem`]), both
-/// left out where they say nothing: the builds before would read a missing category as category 3.
 /// The project can hold files collected from its links ([`Project::collected_files`], roadmap 3.23), which the builds
 /// before would drop on a save, as they would the definition of a plug ([`plugs::PlugData::definition`]) and the pins a
 /// part is on ([`crate::parts::PartRef::pins`], roadmap F08.15). A page can have break points ([`JunctionKind::Break`], roadmap F06.1), a kind the
@@ -220,8 +222,12 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// A terminal strip can have entered accessories ([`StripData::accessories`], roadmap F08.4), which the builds before
 /// would drop on a save.
 /// A terminal can be drawn open ([`SymbolInst::opened`], roadmap F08.8), which the builds before would drop on a save.
+/// A terminal can be a main terminal with a part for its area ([`SymbolInst::area_start`], roadmap F08.5), which the
+/// builds before would drop on a save.
 /// A terminal can have its sides swapped ([`SymbolInst::sides_swapped`], roadmap F08.3), which the builds before would
 /// drop on a save.
+/// A terminal can be drawn in pieces ([`SymbolInst::piece`], roadmap F08.9), whose wires the builds before would take
+/// for open.
 /// A definition point can set the wire type, the part and the length of its connection ([`ConnDef`], roadmap F06.6),
 /// which the builds before would drop on a save, as they would the wire type and the part of a potential, a connection
 /// class and the project default ([`potentials::WireDefaults`], roadmap F06.4), that the default passes on
@@ -231,7 +237,15 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// potentials.
 /// The project can have display languages ([`translation::Languages::display`]) and a free text the languages it
 /// shows ([`TextItem::languages`], roadmap F22.3), both left out when not set.
+/// The bus systems have further kinds ([`devdesc::BusKind`], roadmap F10.3), which the builds before cannot read, and a
+/// station and a bus port network data ([`plc_hw::PortNet`]), and a card plugged into its head station bus ports managed
+/// there ([`PlcCard::ports_at_head`]), which they would drop on a save. The
+/// project has schemes of the numbering with PLC data ([`plc_hw::numbering`], F10.11) and a format of its own for the wire numbers at PLC points
+/// ([`WireNumbering::plc_format`]), which they would drop too.
 /// A part can have mounting points and a macro of its maker (roadmap 4.5), which the builds before would drop on a save.
+/// A CNC machine can have a program format of its own ([`manufacturing::Dialect::Template`], roadmap F26.5), which the
+/// builds before cannot read, and exceptions, names of its programs, the strategy a next tool, holding tabs and their rework, a cutout a shape
+/// ([`panel::CutoutForm`]), which they would drop on a save.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
@@ -393,6 +407,12 @@ pub struct Project {
     /// The PLC address schemes of the project (roadmap F10.4), named by [`plc_hw::Station::address_scheme`].
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub address_schemes: Vec<address_schemes::AddressScheme>,
+    /// The numbering rules of terminals and plug pins kept by a name (roadmap F08.13).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub member_numberings: Vec<member_numbering::MemberNumbering>,
+    /// The schemes of the numbering with the data of PLC points (roadmap F10.11).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub plc_numbering_schemes: Vec<plc_hw::numbering::PointNumbering>,
     /// The files collected from the links of the project (roadmap 3.23), each name once: a link `document:<name>`
     /// means the one of that name (`openecraft_core::collected_files`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -530,7 +550,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, panel_label_schemes, address_schemes, collected_files, monitored_parts, bill_numbers, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, scripts, numbering_schemes, comparison_schemes, panel_label_schemes, address_schemes, member_numberings, plc_numbering_schemes, collected_files, monitored_parts, bill_numbers, component_classes, record_kinds, records, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -576,6 +596,8 @@ impl Project {
             comparison_schemes: comparison_schemes.clone(),
             panel_label_schemes: panel_label_schemes.clone(),
             address_schemes: address_schemes.clone(),
+            member_numberings: member_numberings.clone(),
+            plc_numbering_schemes: plc_numbering_schemes.clone(),
             collected_files: collected_files.clone(),
             component_classes: component_classes.clone(),
             bill_numbers: bill_numbers.clone(),
@@ -666,6 +688,8 @@ impl Default for Project {
             comparison_schemes: Vec::new(),
             panel_label_schemes: Vec::new(),
             address_schemes: Vec::new(),
+            member_numberings: Vec::new(),
+            plc_numbering_schemes: Vec::new(),
             collected_files: Vec::new(),
             component_classes: Vec::new(),
             bill_numbers: Default::default(),
@@ -915,10 +939,14 @@ pub enum ReportKind {
     AssemblyOverview,
     /// The PLC cards with their place, the points used and the addresses they take.
     PlcCardOverview,
+    /// The macros placed on the pages with their variant and the values of their placeholders.
+    PlacedMacros,
+    /// The data of the project itself, for a title page.
+    TitlePage,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 68] = [
+    pub const ALL: [ReportKind; 70] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -987,6 +1015,8 @@ impl ReportKind {
         ReportKind::ConnectionTracking,
         ReportKind::AssemblyOverview,
         ReportKind::PlcCardOverview,
+        ReportKind::PlacedMacros,
+        ReportKind::TitlePage,
     ];
 
     /// English catalog key of the title.
@@ -1060,6 +1090,8 @@ impl ReportKind {
             ReportKind::ConnectionTracking => tr_const!("Connection tracking"),
             ReportKind::AssemblyOverview => tr_const!("Assembly overview"),
             ReportKind::PlcCardOverview => tr_const!("PLC card overview"),
+            ReportKind::PlacedMacros => tr_const!("Placed macros"),
+            ReportKind::TitlePage => tr_const!("Title page"),
         }
     }
 
@@ -1139,6 +1171,8 @@ impl ReportKind {
             ReportKind::ConnectionTracking => "connection_tracking",
             ReportKind::AssemblyOverview => "assembly_overview",
             ReportKind::PlcCardOverview => "plc_card_overview",
+            ReportKind::PlacedMacros => "placed_macros",
+            ReportKind::TitlePage => "title_page",
         }
     }
 
@@ -2028,6 +2062,13 @@ pub struct SymbolInst {
     /// shows nets sees it open; the calculations reckon with it closed (roadmap F08.8, `netlist::as_drawn`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub opened: bool,
+    /// Terminals: a main terminal, which begins an area of its strip that reaches to the next one (roadmap F08.5,
+    /// `strips::areas`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub area_start: bool,
+    /// Main terminals: number of the part of their area; empty: the parts of the strip.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub area_part: String,
     /// Terminals: external and internal side are the other way round than its strip says
     /// ([`StripData::external_below`], roadmap F08.3).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -2062,6 +2103,10 @@ pub struct SymbolInst {
     /// 2.19, [`crate::placements`]); 0: the symbol is a function itself.
     #[serde(skip_serializing_if = "is_zero")]
     pub function: u64,
+    /// A further placement of a terminal that shows some of its connection points at another place, wired there
+    /// (roadmap F08.9, [`SymbolInst::is_piece`]).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub piece: bool,
     /// A symbol of a main function that is not the main function of its device (roadmap 2.19,
     /// `set_main_function`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -2244,6 +2289,8 @@ impl SymbolInst {
 /// ([`SymbolInst::own_level`]); the check reports it. A whole number up to 255 is kept and
 /// saved as it was; one that does not fit (negative, larger, not a whole number) is held
 /// as 255 and left out when the project is saved.
+///
+/// Counted in [`BAD_LEVELS`], for the user.
 fn terminal_level<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<u8>, D::Error> {
     #[derive(serde::Deserialize)]
     #[serde(untagged)]
@@ -2253,17 +2300,26 @@ fn terminal_level<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<u8>, 
         Other(serde::de::IgnoredAny),
     }
     let raw: Option<Raw> = serde::Deserialize::deserialize(d)?;
+    let bad = || {
+        BAD_LEVELS.set(BAD_LEVELS.get() + 1);
+        Some(u8::MAX)
+    };
     let whole = |v: i64| match v {
         0 | 1 => None,
         2..=255 => Some(v as u8),
-        _ => Some(u8::MAX),
+        _ => bad(),
     };
     Ok(match raw {
         None => None,
         Some(Raw::Whole(v)) => whole(v),
         Some(Raw::Number(v)) if v.fract() == 0.0 && v.abs() < 1e15 => whole(v as i64),
-        Some(Raw::Number(_) | Raw::Other(_)) => Some(u8::MAX),
+        Some(Raw::Number(_) | Raw::Other(_)) => bad(),
     })
+}
+
+thread_local! {
+    /// The levels of terminals of the text being read that are none ([`terminal_level`]).
+    static BAD_LEVELS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
 /// Whether the level of a terminal symbol is left out of the project file: none, or one
@@ -2318,7 +2374,10 @@ impl Default for SymbolInst {
             sort_key: String::new(),
             block: 0,
             opened: false,
+            area_start: false,
+            area_part: String::new(),
             sides_swapped: false,
+            piece: false,
             template: 0,
             props: Vec::new(),
             scheme: String::new(),
@@ -2792,6 +2851,10 @@ pub struct Cable {
     /// Core designations separated by blanks, e.g. "BN BK GY GNYE" or "1 2 3 GNYE".
     #[serde(skip_serializing_if = "stored_default")]
     pub cores: String,
+    /// The twisted pair (or triple, or quad) of each core in the order of [`Self::cores`], separated by blanks, `-` for
+    /// a core of none, e.g. "1 1 2 2" ([`Self::pair_of`]).
+    #[serde(skip_serializing_if = "stored_default")]
+    pub core_pairs: String,
     #[serde(skip_serializing_if = "stored_default")]
     pub cross_section: String,
     /// Length in metres.
@@ -2984,6 +3047,10 @@ pub struct StripData {
     /// The lower side of the terminals is the external one in the reports instead of the upper side.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub external_below: bool,
+    /// The strip is one device: its main terminals ([`SymbolInst::area_start`]) begin no areas, and the parts are those of
+    /// the strip alone.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub no_main_terminals: bool,
     /// The reports the strip is left out of.
     #[serde(skip_serializing_if = "std::collections::BTreeSet::is_empty")]
     pub left_out: std::collections::BTreeSet<StripReport>,
@@ -3187,6 +3254,9 @@ pub struct PlcCard {
     /// Placed on or integrated in the head station of its rack, not beside it.
     #[serde(skip_serializing_if = "is_zero")]
     pub on_head: bool,
+    /// The bus ports of a card plugged into its head station are managed there, with those of the head (F10.3).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub ports_at_head: bool,
     /// Key of the card in the manual order of its rack (`sort_key`); empty: after the keyed ones, by slot.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub sort_key: String,
@@ -3298,7 +3368,7 @@ pub struct CrossRefs {
     #[serde(skip_serializing_if = "is_zero")]
     pub interruptions: InterruptionMode,
     /// Text of the cross references of interruption points, with placeholders
-    /// (`{ref}`, `{device}:{pin}`, see [`crate::references::interruption_text`]);
+    /// (`{ref}`, `{device}:{pin}`, see [`crate::references::interruption_texts`]);
     /// a point may have its own ([`crate::references::TEXT_PROPERTY`]).
     #[serde(skip_serializing_if = "is_default_interruption_text")]
     pub interruption_text: String,
@@ -3326,6 +3396,18 @@ pub struct CrossRefs {
     /// cross references (roadmap F07.1); empty: all that count for cross references do.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub unreferred: Vec<(String, String)>,
+    /// Main functions refer to the places of their device on the mounting layout pages (roadmap F07.5).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub panel_places: bool,
+    /// The mounting layout pages list their devices with the places of the main functions (roadmap F07.5).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub panel_mains: bool,
+    /// Main functions refer to the rows of their device in the device tag lists (roadmap F07.5).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub device_lists: bool,
+    /// With [`Self::device_lists`]: the auxiliary functions too.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub device_lists_auxs: bool,
     /// Further settings of how a reference is written (roadmap F07.4).
     #[serde(default, skip_serializing_if = "is_zero")]
     pub format: ReferenceFormat,
@@ -3349,6 +3431,10 @@ impl Default for CrossRefs {
             contact_image_options: ContactImageOptions::default(),
             first_only: false,
             unreferred: Vec::new(),
+            panel_places: false,
+            panel_mains: false,
+            device_lists: false,
+            device_lists_auxs: false,
             format: ReferenceFormat::default(),
         }
     }
@@ -3669,6 +3755,13 @@ pub struct WireNumbering {
     /// Connections of potentials of these kinds get no number (e.g. PE).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub skip_kinds: Vec<potentials::PotentialKind>,
+    /// Format of the connections at PLC inputs and outputs, whatever the scheme (roadmap F10.11): the placeholders
+    /// of the PLC point ([`plc_hw::numbering::FIELDS`]) and `{n}`; empty: they are numbered like all others.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub plc_format: String,
+    /// The format is also for the connections behind terminals, not only for the one at the PLC point.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub plc_net: bool,
 }
 
 fn one() -> u32 {
@@ -3681,7 +3774,7 @@ fn is_one(v: &u32) -> bool {
 
 impl Default for WireNumbering {
     fn default() -> Self {
-        WireNumbering { scheme: NumberScheme::Sequential, per: NumberPer::Connection, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, skip_kinds: Vec::new() }
+        WireNumbering { scheme: NumberScheme::Sequential, per: NumberPer::Connection, prefix: String::new(), start: 1, format: String::new(), digits: 0, step: 1, skip_kinds: Vec::new(), plc_format: String::new(), plc_net: false }
     }
 }
 
@@ -4206,6 +4299,9 @@ pub struct ConnDef {
     /// With `order`: the software worked it out ([`wiring_rules`]) and may do so again; one set by hand it leaves alone.
     #[serde(skip_serializing_if = "is_zero")]
     pub worked_out: bool,
+    /// It gives the number of its connection only and holds no other value ([`ConnDef::keep_number_only`]).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub number_only: bool,
     /// The number is set by hand: automatic numbering keeps it.
     #[serde(skip_serializing_if = "is_zero")]
     pub fixed: bool,
@@ -4235,6 +4331,9 @@ pub struct ConnDef {
     /// Layer whose colour, line type and line weight the connection is drawn with.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub layer: String,
+    /// Pair index of the cable cores the connection may be on ([`Cable::pair_of`]); empty: any.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub pair: String,
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty", serialize_with = "device_ref::pair::first", deserialize_with = "device_ref::pair::read_first")]
     pub cable: String,
@@ -4568,6 +4667,17 @@ impl ConnDef {
         self.cable_ref = Default::default();
     }
 
+    /// Makes it a point for the number only: every other value of its connection goes (a wiring order stays: it is of the net).
+    pub fn keep_number_only(&mut self) {
+        let c = std::mem::take(self);
+        *self = ConnDef {
+            id: c.id, pos: c.pos, line: c.line, t: c.t, targets: c.targets, from: c.from, to: c.to,
+            order: c.order, star: c.star, worked_out: c.worked_out,
+            number: c.number, fixed: c.fixed, hidden: c.hidden, number_only: true,
+            ..Default::default()
+        };
+    }
+
     /// Binds the point to the wire of `wires` under its place: its own line while it lies
     /// on it, else the first wire there. A point on no wire keeps its line (an orphan); a
     /// wire of no length holds none.
@@ -4732,6 +4842,10 @@ impl Project {
     /// A symbol this project can place: a built-in one, drawn as the project's standards
     /// for symbols draw it, or one of its user symbols.
     pub fn symbol(&self, key: &str) -> Option<SymbolRef> {
+        // A placeholder that only keeps its place in a list, of which a page may have thousands.
+        if key.is_empty() {
+            return None;
+        }
         self.symbol_table().get(key)
     }
 
@@ -4772,29 +4886,92 @@ impl Project {
 
     /// Reads a project file and prepares it for editing ([`Project::normalize`]).
     pub fn from_json(text: &str) -> Result<Project, String> {
-        let mut prj = Project::read_json(text)?;
+        Project::from_json_told(text).map(|(prj, _)| prj)
+    }
+
+    /// [`Project::from_json`], and what the user is to know of numbers the file holds that no project can
+    /// ([`Project::read_json_told`]).
+    pub fn from_json_told(text: &str) -> Result<(Project, Vec<String>), String> {
+        let (mut prj, notes) = Project::read_json_told(text)?;
         prj.normalize();
-        Ok(prj)
+        Ok((prj, notes))
     }
 
     /// The project of a file as it is written there, for a project handed on by the
     /// program itself. Read here, so that a crate reading projects does not get its
     /// own copy of the code for it.
     ///
-    /// An error names the place in the file (`pages[2].kind: …`): read a second time
+    /// An error names the place in the file (`pages[2].kind: …`) and the object there: read a second time
     /// with the path tracked, so that reading a valid file costs nothing more.
     pub fn read_json(text: &str) -> Result<Project, String> {
+        Project::read_json_told(text).map(|(prj, _)| prj)
+    }
+
+    /// [`Project::read_json`], and what the user is to know: the places read as "unknown" because the file holds no number
+    /// there ([`unreadable`]), and the first number too large for its field, which keeps the project from being saved.
+    pub fn read_json_told(text: &str) -> Result<(Project, Vec<String>), String> {
+        let mut notes = Vec::new();
+        let prj = match Project::parse_told(text) {
+            Ok((prj, told)) => {
+                notes = told;
+                prj
+            }
+            Err(error) => {
+                let Ok(mut project) = serde_json::from_str::<serde_json::Value>(text) else { return Err(error.message(None)) };
+                let set = unreadable::set_unknown(&mut project);
+                if set.is_empty() {
+                    return Err(error.message(Some(&project)));
+                }
+                notes.extend(set.iter().map(|place| tr_fmt!("The file holds no number for {}: read as 0 (unknown).", place)));
+                let (prj, told) = Project::parse_told(&project.to_string()).map_err(|e| e.message(Some(&project)))?;
+                notes.extend(told);
+                prj
+            }
+        };
+        if !unreadable::may_be_too_large(text) {
+            return Ok((prj, notes));
+        }
+        let prj = unreadable::written(&prj).into_owned();
+        if let Some(path) = crate::finite::first_not_finite(&prj) {
+            notes.push(unreadable::too_large(&prj, &path));
+        }
+        Ok((prj, notes))
+    }
+
+    /// [`Project::parse`], and what the file holds no value for: a limit is refused like a missing number, as a check would
+    /// pass without it; other optional values are read as not set and told.
+    fn parse_told(text: &str) -> Result<(Project, Vec<String>), unreadable::NotRead> {
+        BAD_LEVELS.set(0);
+        let prj = Project::parse(text)?;
+        let mut told = Vec::new();
+        let levels = BAD_LEVELS.take();
+        if levels > 0 {
+            told.push(tr_fmt!("The file holds {} terminal levels that are no level: they are left out when the project is saved.", levels));
+        }
+        if crate::finite::holds_null(text) {
+            if let Ok(project) = serde_json::from_str::<serde_json::Value>(text) {
+                let unset = unreadable::unset(&project, &prj);
+                if let Some(path) = unset.iter().find(|path| unreadable::is_limit(path)) {
+                    return Err(unreadable::NotRead { path: Some(path.clone()), error: "invalid type: null, expected a number".into() });
+                }
+                told.extend(unset.iter().map(|path| tr_fmt!("The file holds no value for {}: read as not set.", unreadable::place(&project, path))));
+            }
+        }
+        Ok((prj, told))
+    }
+
+    fn parse(text: &str) -> Result<Project, unreadable::NotRead> {
         device_ref::take_read_ids();
         // The pages of a file name their structure identifiers by row: resolved when the whole project is read.
         structure_refs::reading(
             || {
                 crate::phases::time("parse", || serde_json::from_str(text)).map_err(|e| {
                     let mut de = serde_json::Deserializer::from_str(text);
-                    let error = match serde_path_to_error::deserialize::<_, Project>(&mut de) {
-                        Err(at) if at.path().iter().next().is_some() => format!("{}: {}", at.path(), e),
-                        _ => e.to_string(),
+                    let path = match serde_path_to_error::deserialize::<_, Project>(&mut de) {
+                        Err(at) if at.path().iter().next().is_some() => Some(at.path().to_string()),
+                        _ => None,
                     };
-                    tr_fmt!("Not a valid project file: {}", error)
+                    unreadable::NotRead { path, error: e.to_string() }
                 })
             },
             |prj: &mut Project| crate::phases::time("resolve", || prj.resolve_references()),
@@ -4815,12 +4992,38 @@ impl Project {
     /// ([`structure_refs`]). Empty when the drawing of a page on disk cannot be read: a writer of
     /// a file takes [`Project::checked_json`].
     pub fn to_json(&self) -> String {
-        self.checked_json().unwrap_or_default()
+        self.json().unwrap_or_default()
     }
 
     /// [`Project::to_json`] for whoever writes it to a file, a server or a vault: an error naming
-    /// the page whose drawing cannot be read (`Page::graphics_checked`), never an empty text.
+    /// the page whose drawing cannot be read (`Page::graphics_checked`) or the number no file can hold
+    /// ([`unreadable`]), never an empty text or one that cannot be opened again.
     pub fn checked_json(&self) -> Result<String, String> {
+        let prj = unreadable::written(self);
+        let text = prj.json()?;
+        // The text is looked through first: a number that is not finite is written as `null`.
+        match crate::finite::holds_null(&text).then(|| unreadable::refused(&prj)).flatten() {
+            Some(why) => Err(why),
+            None => Ok(text),
+        }
+    }
+
+    /// The text of a project with numbers no file can hold, which only [`Project::from_json_with_odd`] reads; none when its
+    /// text cannot be made.
+    pub fn json_with_odd(&self) -> Option<String> {
+        unreadable::text_with_odd(self, &self.json().ok()?)
+    }
+
+    /// The project of [`Project::json_with_odd`]: those numbers are infinite.
+    pub fn from_json_with_odd(text: &str) -> Result<Project, String> {
+        let value: serde_json::Value = serde_json::from_str(text).map_err(|e| e.to_string())?;
+        device_ref::take_read_ids();
+        let mut prj: Project = structure_refs::reading(|| serde_json::from_value(value).map_err(|e| e.to_string()), |prj: &mut Project| prj.resolve_references())?;
+        prj.normalize();
+        Ok(prj)
+    }
+
+    fn json(&self) -> Result<String, String> {
         let prj = self.complete();
         let text = structure_refs::store_form(&structure_refs::Rows::of_project(&prj), || serde_json::to_string_pretty(&*prj)).map_err(|e| e.to_string())?;
         let (stored, written) = (format!("\"format\": {},", prj.format.number()), format!("\"format\": {},", prj.file_format().number()));
@@ -5065,6 +5268,8 @@ impl Project {
     /// designation alone for one on the block of a terminal with another designation
     /// (`1`, `1+`, `1-`), which it names alone.
     pub fn terminal_key(&self, s: &SymbolInst) -> String {
+        // A piece has the key of its terminal.
+        let s = if s.is_piece() { self.function_of(s) } else { s };
         let base = if s.block != 0 && s.own_level().is_some() { terminal_blocks::base(self, s) } else { None };
         terminal_blocks::key(s, base.map(|b| b.label.as_str()))
     }

@@ -1,0 +1,5 @@
+- **A route follows another one by clicks:** select a wire, cable or tube, choose *Follow a route* and click the route it is to follow, then the places where it goes over to it and where it leaves it; further clicks let it follow a next one. Backspace takes back click by click.
+- **Buttons for laying routes:** the row of buttons over the 3D view has one for *Route by hand* and one for following. They show which of the two is on, and a click ends it.
+- **Layers of routes laid by hand:** a route laid by hand or beside another one can be put to the bottom or the top of the cable ducts where the automatic routing lays it. Where its layer cannot be chosen, the context menu says why.
+- **Right angles in front of devices:** a route laid by hand comes to its device in right angles, bent tighter where there is little room, instead of aslant.
+- **Following a route that is moved:** where the one followed runs there and back through a cable duct, a route beside it goes along with all of it again when its control points are moved, and leaves the duct towards it in right angles instead of aslant.

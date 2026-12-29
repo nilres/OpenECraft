@@ -397,13 +397,14 @@ pub fn held(e: &io::Error) -> bool {
 /// on the disk. In a folder that lets this user make no file at all, it is written in place without a copy. An access
 /// list set on the file itself is not kept by a rename.
 pub fn save_file(path: &Path, bytes: &[u8]) -> io::Result<()> {
-    save_with(path, bytes, give_owner, rename_held, |_| Ok(()))
+    save_with(path, bytes, give_owner, rename_now, |_, _| Ok(()))
 }
 
-/// [`save_file`] that asks `ready` with the file it writes, links followed, when the new content is on the disk and is to
-/// take its place: after an error of it the file is as it was.
-pub fn save_file_if(path: &Path, bytes: &[u8], ready: impl FnOnce(&Path) -> io::Result<()>) -> io::Result<()> {
-    save_with(path, bytes, give_owner, rename_held, ready)
+/// [`save_file`] that asks `ready` with the file it writes, links followed, each time the new content is on the disk and is
+/// to take its place: before every try of the rename, and before the file is written in place. Then the file is open and
+/// locked, and `ready` gets it: on Windows nobody else reads it. After an error of `ready` the file is as it was.
+pub fn save_file_if(path: &Path, bytes: &[u8], ready: impl FnMut(&Path, Option<&mut std::fs::File>) -> io::Result<()>) -> io::Result<()> {
+    save_with(path, bytes, give_owner, rename_now, ready)
 }
 
 /// What the name of the temporary file of [`save_file`] begins with, before 16 digits and `.tmp`.
@@ -448,12 +449,12 @@ fn is_own(_: &std::fs::Metadata) -> bool {
     true
 }
 
-fn save_with(path: &Path, bytes: &[u8], own: impl FnOnce(&std::fs::File, &std::fs::Metadata) -> io::Result<()>, rename: impl FnOnce(&Path, &Path) -> io::Result<()>, ready: impl FnOnce(&Path) -> io::Result<()>) -> io::Result<()> {
+fn save_with(path: &Path, bytes: &[u8], own: impl FnOnce(&std::fs::File, &std::fs::Metadata) -> io::Result<()>, mut rename: impl FnMut(&Path, &Path) -> io::Result<Moved>, mut ready: impl FnMut(&Path, Option<&mut std::fs::File>) -> io::Result<()>) -> io::Result<()> {
     let path = &written_path(&Native, path);
     let old = std::fs::metadata(path).ok();
     if old.as_ref().is_some_and(|old| !old.is_file()) {
         // A device or a pipe takes no rename.
-        return ready(path).and_then(|()| std::fs::write(path, bytes));
+        return ready(path, None).and_then(|()| std::fs::write(path, bytes));
     }
     if old.is_some() {
         std::fs::OpenOptions::new().write(true).open(path)?;
@@ -469,7 +470,7 @@ fn save_with(path: &Path, bytes: &[u8], own: impl FnOnce(&std::fs::File, &std::f
     // Closed before it is renamed.
     let kept = match options.open(&tmp) {
         Ok(mut file) => io::Write::write_all(&mut file, bytes).map(|()| old.as_ref().map_or(Ok(()), |old| own(&file, old))),
-        Err(e) if old.is_some() && matches!(e.kind(), ErrorKind::PermissionDenied | ErrorKind::ReadOnlyFilesystem) => return ready(path).and_then(|()| write_in_place(path, bytes)),
+        Err(e) if old.is_some() && matches!(e.kind(), ErrorKind::PermissionDenied | ErrorKind::ReadOnlyFilesystem) => return write_in_place(path, bytes, |file| ready(path, Some(file))),
         Err(e) => return Err(e),
     };
     let kept = match kept.and_then(|kept| Native.flush(&tmp).map(|()| kept)) {
@@ -479,11 +480,26 @@ fn save_with(path: &Path, bytes: &[u8], own: impl FnOnce(&std::fs::File, &std::f
             return Err(e);
         }
     };
-    if let Err(e) = ready(path) {
-        let _ = std::fs::remove_file(&tmp);
-        return Err(e);
-    }
-    if let Err(e) = kept.and_then(|()| rename(&tmp, path)) {
+    let mut tries = 0;
+    let moved = loop {
+        // Another program may have written the file since the last try.
+        if let Err(e) = ready(path, None) {
+            let _ = std::fs::remove_file(&tmp);
+            return Err(e);
+        }
+        if let Err(e) = kept {
+            break Err(e);
+        }
+        match rename(&tmp, path) {
+            Ok(Moved::Yes) => break Ok(()),
+            Ok(Moved::Held(_)) if tries < HELD_TRIES => {
+                tries += 1;
+                std::thread::sleep(HELD_PAUSE);
+            }
+            Ok(Moved::Held(e)) | Err(e) => break Err(e),
+        }
+    };
+    if let Err(e) = moved {
         let Some(old) = old else {
             let _ = std::fs::remove_file(&tmp);
             return Err(e);
@@ -491,8 +507,12 @@ fn save_with(path: &Path, bytes: &[u8], own: impl FnOnce(&std::fs::File, &std::f
         let copy = keep_copy(&tmp, path, &old);
         // Its name too: a power cut while the file is written in part must not take the copy.
         let _ = Native.flush(parent_of(path));
-        write_in_place(path, bytes).map_err(|e| io::Error::other(tr_fmt!("{}; the new content is kept in {}", io_error(&e), copy.display())))?;
-        let _ = std::fs::remove_file(&copy);
+        let mut refused = false;
+        let written = write_in_place(path, bytes, |file| ready(path, Some(file)).inspect_err(|_| refused = true));
+        if refused || written.is_ok() {
+            let _ = std::fs::remove_file(&copy);
+        }
+        written.map_err(|e| if refused { e } else { io::Error::other(tr_fmt!("{}; the new content is kept in {}", io_error(&e), copy.display())) })?;
     }
     let _ = Native.flush(parent_of(path));
     remove_left(parent_of(path));
@@ -594,8 +614,9 @@ const LOCK_TRIES: u32 = 40;
 
 /// Writes over the existing file `path` and flushes it. It is cut to its new length last: a full disk refuses less.
 /// One writer at a time: the lock of the operating system is held meanwhile, and as a share may ignore it the file is
-/// read back. An error when it is not what was written.
-fn write_in_place(path: &Path, bytes: &[u8]) -> io::Result<()> {
+/// read back. An error when it is not what was written. `ready` is asked once the lock is held; after an error of it
+/// nothing is written.
+fn write_in_place(path: &Path, bytes: &[u8], ready: impl FnOnce(&mut std::fs::File) -> io::Result<()>) -> io::Result<()> {
     use io::{Read, Seek, Write};
     let mut file = std::fs::OpenOptions::new().read(true).write(true).open(path).or_else(|_| std::fs::OpenOptions::new().write(true).open(path))?;
     // Another save takes a moment; who holds the file longer has it open.
@@ -607,6 +628,8 @@ fn write_in_place(path: &Path, bytes: &[u8]) -> io::Result<()> {
             _ => break,
         }
     }
+    ready(&mut file)?;
+    file.rewind()?;
     file.write_all(bytes)?;
     file.set_len(bytes.len() as u64)?;
     Native.flush(path)?;
@@ -639,15 +662,23 @@ fn give_owner(_: &std::fs::File, _: &std::fs::Metadata) -> io::Result<()> {
     Ok(())
 }
 
+/// What came of a try to rename a file just written.
+enum Moved {
+    Yes,
+    /// Another program holds one of the files, for a moment perhaps.
+    Held(io::Error),
+}
+
+/// How often such a rename is tried again, and the pause before.
+const HELD_TRIES: u32 = 10;
+const HELD_PAUSE: Duration = Duration::from_millis(50);
+
 /// Renames a file just written: on Windows a virus scanner that reads it, or the file it replaces, refuses that for a moment.
-fn rename_held(from: &Path, to: &Path) -> io::Result<()> {
-    for _ in 0..10 {
-        match std::fs::rename(from, to) {
-            Err(e) if cfg!(windows) && held(&e) => std::thread::sleep(Duration::from_millis(50)),
-            done => return done,
-        }
+fn rename_now(from: &Path, to: &Path) -> io::Result<Moved> {
+    match std::fs::rename(from, to) {
+        Err(e) if cfg!(windows) && held(&e) => Ok(Moved::Held(e)),
+        done => done.map(|()| Moved::Yes),
     }
-    std::fs::rename(from, to)
 }
 
 /// The file a write of `path` changes: the target of a link, followed through links, so

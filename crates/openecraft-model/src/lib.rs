@@ -27,6 +27,7 @@ pub mod objectid;
 pub mod options;
 pub mod parts;
 pub mod placements;
+pub mod planning;
 pub mod points;
 pub mod properties;
 pub mod property_gallery;

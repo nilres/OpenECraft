@@ -2,6 +2,13 @@ use super::*;
 pub(crate) use openecraft_panes::app::git_ui::*;
 
 impl App {
+    /// Does what was asked for in the Git pane, whose files have the last edits now.
+    pub(super) fn git_wish(&mut self, ctx: &egui::Context, wish: Wish) {
+        if !self.git_ui.go_on(wish, &mut self.session) {
+            self.tell_dropped(ctx);
+        }
+    }
+
     /// File › Open project › Clone git repository: the dialog, and the project of the clone once it is there. The Git pane
     /// then offers what its repository lacks on this computer.
     pub(super) fn git_clone_window(&mut self, ctx: &egui::Context) {

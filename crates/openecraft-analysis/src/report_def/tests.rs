@@ -652,8 +652,15 @@ fn the_data_of_a_net_sorts_by_its_value_and_filters_the_same_in_every_language()
     }
 }
 
-/// The table a shipped definition has to give: that of the report function it replaced, from the same cells.
+/// The table a shipped definition has to give: that of the report function it replaced, with the tag columns of the
+/// definition, which the functions did not name.
 fn expected(prj: &Project, an: &Analysis, k: ReportKind) -> Table {
+    let other_tag_columns = shipped(k).columns.iter().enumerate().filter(|(_, c)| c.tags).map(|(i, _)| i).collect();
+    Table { other_tag_columns, ..function_table(prj, an, k) }
+}
+
+/// The table of the report function a shipped definition replaced, from the same cells.
+fn function_table(prj: &Project, an: &Analysis, k: ReportKind) -> Table {
     use crate::reports::{pct_loop_cells, plc_cells, tubing_cells};
     match k {
         ReportKind::PlcAssignment => {
@@ -1009,9 +1016,9 @@ fn field_routing() -> ReportDef {
         name: "field_routing".into(),
         root: ReportRoot::FieldCable,
         columns: vec![
-            col("Cable", "cable", 0.8),
-            col("From", "from", 1.0),
-            col("To", "to", 1.0),
+            ReportColumn { tags: true, ..col("Cable", "cable", 0.8) },
+            ReportColumn { tags: true, ..col("From", "from", 1.0) },
+            ReportColumn { tags: true, ..col("To", "to", 1.0) },
             col("Class", "class", 0.6),
             col("Route", "route", 2.6),
             col("Network (m)", "network_text", 0.7),
@@ -1792,7 +1799,7 @@ fn every_report_of_a_code_step_gives_the_table_of_its_function_and_reads_only_wh
     assert_eq!(without_rows, [ReportKind::InstallationCircuits, ReportKind::OptionsOverview], "the others have rows on some project");
 }
 
-/// The demo with a copper bar, two KNX devices and an assembly, which no example has.
+/// The demo with a copper bar, two KNX devices, an assembly and a placed macro, which no example has.
 fn bars_and_bus() -> Project {
     use openecraft_core::model::{DeviceData, PartRef};
     let mut prj = demo_project();
@@ -1805,6 +1812,10 @@ fn bars_and_bus() -> Project {
     let components = vec![openecraft_core::parts::Component { number: "GEN.KNX-PS-320".into(), quantity: 2.0 }];
     prj.parts.push(openecraft_core::parts::Part { number: "SET".into(), description: "Two in a set".into(), components, ..Default::default() });
     prj.devices.get_mut("-M1").unwrap().parts.push(PartRef { number: "SET".into(), count: 1, ..Default::default() });
+    let page = prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    let items = vec![prj.pages[page].symbols[0].id];
+    prj.component_classes.push(openecraft_core::macros::Macro { name: "Pump".into(), description: "Pump drive".into(), ..Default::default() }.into());
+    prj.pages[page].macro_boxes.push(openecraft_core::model::macro_box::MacroBox { id: 900_001, name: "Pump".into(), values: [("KW".to_string(), "1.5".to_string())].into(), items, ..Default::default() });
     prj
 }
 
@@ -2528,14 +2539,14 @@ fn a_connection_gives_its_wire_ends_and_its_place_in_the_net() {
     let change = openecraft_core::conndef::Change { description: Some("Twist with W2".into()), ..Default::default() };
     assert!(openecraft_core::conndef::set_values(&mut prj, &an.open, c.wires[0].1, &change));
     let an = Analysis::build(&prj);
-    let columns = ["from_termination", "from_termination_code", "to_termination_code", "from_strip", "net", "net_index", "from_end_part", "description"];
+    let columns = ["from_termination", "from_termination_code", "to_termination_code", "from_strip", "net", "net_index", "from_end_part", "description", "from_torque"];
     let def = ReportDef { columns: columns.map(|f| col("X", f, 1.0)).to_vec(), ..connection_list() };
     let rows = run(&prj, &an, &def).unwrap().rows;
     assert_eq!(rows[i][..5], ["Ring terminal", "ring", "ferrule", "9 mm", an.connections[i].net.as_str()]);
     let before = an.connections[..=i].iter().filter(|c| c.net == an.connections[i].net).count();
     assert_eq!(rows[i][5], before.to_string());
     assert!(!rows[i][6].is_empty());
-    assert_eq!(rows[i][7], "Twist with W2");
+    assert_eq!(rows[i][7..], ["Twist with W2", ""], "no part tells the torque");
 }
 
 /// F06.12: a net gives the frequency and the counter potentials of its potential.
@@ -2548,4 +2559,66 @@ fn a_net_gives_the_frequency_and_the_counter_potentials() {
     let def = ReportDef { root: ReportRoot::Net, filter: "name = \"L1\"".into(), columns: ["frequency", "counter_potentials", "signal_of"].map(|f| col("X", f, 1.0)).to_vec(), ..ReportDef::default() };
     let rows = run(&prj, &an, &def).unwrap().rows;
     assert_eq!(rows, [["50 Hz", "N, L2", ""]]);
+}
+
+/// The rows of the terminal strips as they were before issue #2342, which went through all pages several times for every
+/// strip and through the whole net for every connection point.
+fn strips_before(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<(Vec<Value>, Target)> {
+    use openecraft_core::strips as of;
+    let count = |n: usize| Value::Num(n as f64);
+    let mut rows = Vec::new();
+    for strip in of::strip_tags(prj) {
+        let terms = of::terminals(prj, &strip);
+        let layout = of::strip_layout(prj, &strip);
+        let spares = prj.strips.get(&strip).map_or(0, |d| d.spares as usize) + of::unplaced_terminals(prj, &strip).len();
+        let connected = of::rows(prj, &strip, nl, open).iter().filter(|r| r.terminal.is_some() && !(r.external.is_empty() && r.internal.is_empty())).count();
+        let mut parts: BTreeMap<&str, usize> = BTreeMap::new();
+        for e in layout.iter().filter(|e| !e.part.is_empty()) {
+            *parts.entry(e.part.as_str()).or_default() += 1;
+        }
+        let parts: Vec<String> = parts.iter().map(|(p, n)| if *n > 1 { format!("{n}× {p}") } else { p.to_string() }).collect();
+        let mut pages: Vec<String> = terms.iter().map(|t| prj.printed_page_name(t.page, &prj.pages[t.page].name)).collect();
+        pages.dedup();
+        let enclosure = prj.layout.find_device(&strip).map(|(e, _)| prj.layout.enclosures[e].name.clone()).unwrap_or_default();
+        let length: f32 = layout.iter().map(|e| e.width).sum();
+        let values = vec![
+            text_value(&strip),
+            text_value(&prj.devices.get(&strip).map(|d| d.description.clone()).unwrap_or_default()),
+            text_value(&enclosure),
+            count(terms.len()),
+            count(spares),
+            count(connected),
+            count(of::strip_jumpers(prj, &strip).len()),
+            measured(length, UnitGroup::Length, "mm"),
+            text_value(&format!("{length:.1}")),
+            text_value(&parts.join(", ")),
+            text_value(&pages.join(", ")),
+            Value::Bool(prj.strip_listed(&strip, openecraft_core::model::StripReport::TerminalStripOverview)),
+        ];
+        rows.push((values, terms.first().map(|t| (t.page, t.id))));
+    }
+    rows
+}
+
+#[test]
+fn the_terminal_strips_are_those_before_on_the_examples() {
+    let examples = EXAMPLES.iter().map(|e| (e.key, (e.build)()));
+    for (name, prj) in examples.chain([("scale", openecraft_core::sample::scale_project(40))]) {
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        assert_eq!(strips::strips(&prj, &nl, &open).rows, strips_before(&prj, &nl, &open), "{name}");
+    }
+}
+
+/// Issue #2342: every strip went through all pages, so the overview grew with the square of the project.
+#[test]
+fn the_terminal_strips_go_through_the_pages_as_often_for_many_strips_as_for_few() {
+    let walks = |pages: usize| {
+        let prj = openecraft_core::sample::scale_project(pages);
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        let before = openecraft_core::strips::walks();
+        (strips::strips(&prj, &nl, &open).rows.len(), openecraft_core::strips::walks() - before)
+    };
+    let ((few, small), (many, large)) = (walks(12), walks(48));
+    assert!(many > 2 * few, "{few} and {many} strips");
+    assert_eq!((small, large), (2, 2));
 }

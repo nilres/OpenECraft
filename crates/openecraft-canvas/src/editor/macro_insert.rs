@@ -7,7 +7,7 @@ use openecraft_core::macro_boxes;
 use openecraft_core::macro_class::{MacroClassExt, VARIANT};
 use openecraft_core::macros::{self, Macro};
 use openecraft_core::model::Project;
-use openecraft_core::ops::{self, Clip, PasteTags};
+use openecraft_core::ops::{self, Clip, PasteRule, PasteTags};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// The window macro `Tool::Insert` places.
@@ -21,7 +21,7 @@ pub struct MacroInsert {
     /// The variant drawn.
     variant: String,
     values: BTreeMap<String, String>,
-    tags: PasteTags,
+    tags: PasteRule,
     /// The items placed last, selected when the tool ends.
     pub(super) placed: BTreeSet<u64>,
 }
@@ -33,7 +33,7 @@ impl MacroInsert {
         let page = &prj.pages[page_i];
         let placing = whole.with_variant(variant).unwrap_or_else(|| whole.clone()).for_page(page);
         let placed = placing.placed(prj, &values)?;
-        let insert = MacroInsert { placing, representation: macros::page_representation(page), variant: placed.variant, values, tags: PasteTags::New, placed: BTreeSet::new(), whole };
+        let insert = MacroInsert { placing, representation: macros::page_representation(page), variant: placed.variant, values, tags: PasteTags::New.into(), placed: BTreeSet::new(), whole };
         Ok((insert, placed.clip))
     }
 
@@ -57,7 +57,7 @@ impl MacroInsert {
 
     /// The devices the project has already keep their tags: the functions of the macro join them.
     pub fn keeps_tags(&self) -> bool {
-        self.tags == PasteTags::Keep
+        self.tags.tags == PasteTags::Keep
     }
 
     /// The variant drawn, of a macro with several to choose from.
@@ -70,7 +70,7 @@ impl Editor {
     /// Hangs the window macro `whole` at the pointer in its variant `variant` (empty: its own) until the tool
     /// ends; every click places it once more, with the tags of the devices there already as `tags` says. Refused
     /// for values the macro does not take.
-    pub fn start_macro(&mut self, prj: &Project, page_i: usize, whole: Macro, variant: &str, values: BTreeMap<String, String>, tags: PasteTags) -> Result<(), String> {
+    pub fn start_macro(&mut self, prj: &Project, page_i: usize, whole: Macro, variant: &str, values: BTreeMap<String, String>, tags: PasteRule) -> Result<(), String> {
         let (insert, clip) = MacroInsert::new(prj, page_i, whole, variant, values)?;
         self.set_tool(Tool::Insert);
         self.insert = Some(clip);
@@ -112,7 +112,7 @@ impl Editor {
     /// anything else once.
     pub(super) fn place_insert(&mut self, prj: &mut Project, page_i: usize, at: P) {
         let Some(clip) = &self.insert else { return };
-        let tags = self.insert_macro.as_ref().map_or(PasteTags::New, |m| m.tags);
+        let tags = self.insert_macro.as_ref().map_or(PasteTags::New.into(), |m| m.tags);
         let ids = ops::paste_as(prj, page_i, clip, at, tags).items;
         let Some(m) = &mut self.insert_macro else {
             self.insert = None;

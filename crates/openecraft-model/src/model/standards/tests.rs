@@ -35,11 +35,14 @@ fn library(text: &str) -> Library {
         "comparison_scheme": [{ "name": "user:k", "kinds": [{ "kind": "cable", "keys": [{ "format": text }] }] }],
         "panel_label_scheme": [{ "name": "user:k", "rules": [{ "item": "duct", "format": text }] }],
         "address_scheme": [{ "name": "user:k", "input": text, "output": "Y{point}" }],
+        "member_numbering": [{ "name": "user:k", "rule": { "prefix": text } }],
+        "plc_numbering_scheme": [{ "name": "user:k", "groups": [{ "of": "pins", "format": text }] }],
         "property_scheme": [{ "name": "user:k", "description": text }],
         "check_scheme": [{ "name": "user:k", "description": text }],
         "revision_style": [{ "name": "user:k" }],
         "revision_index_scheme": [{ "name": "user:k" }],
         "symbol": [{ "key": "user:k", "name": text }],
+        "component_class": [{ "name": "user:k", "description": text }],
     });
     serde_json::from_value(value).unwrap()
 }
@@ -60,12 +63,15 @@ fn with_general(lib: Library) -> Project {
     prj.comparison_schemes = lib.comparison_scheme;
     prj.panel_label_schemes = lib.panel_label_scheme;
     prj.address_schemes = lib.address_scheme;
+    prj.member_numberings = lib.member_numbering;
+    prj.plc_numbering_schemes = lib.plc_numbering_scheme;
     prj.layout.macros = lib.macros;
     prj.property_db.schemes = lib.property_scheme;
     prj.check_settings.schemes = lib.check_scheme;
     prj.revision_marking.styles = lib.revision_style;
     prj.revision_marking.index_schemes = lib.revision_index_scheme;
     prj.symbols = lib.symbol;
+    prj.component_classes = lib.component_class;
     prj
 }
 
@@ -86,6 +92,8 @@ fn lookups_from(prj: &Project, standard: &str) {
     assert!(std::ptr::eq(prj.library_comparison_scheme("user:k").unwrap(), &s.comparison_scheme[0]));
     assert!(std::ptr::eq(prj.library_panel_label_scheme("user:k").unwrap(), &s.panel_label_scheme[0]));
     assert!(std::ptr::eq(prj.library_address_scheme("user:k").unwrap(), &s.address_scheme[0]));
+    assert!(std::ptr::eq(prj.library_component_class("user:k").unwrap(), &*s.component_class[0]));
+    assert!(std::ptr::eq(prj.library_member_numbering("user:k").unwrap(), &s.member_numbering[0]));
     assert!(std::ptr::eq(prj.resolved_items("labeling_scheme", |s| s.labeling_scheme)[0], &s.labeling_scheme[0]));
     assert!(std::ptr::eq(prj.resolved_items("macro", |s| s.macros)[0], &s.macros[0]));
     assert!(std::ptr::eq(prj.resolved_items("page_template", |s| s.page_template)[0], &s.page_template[0]));

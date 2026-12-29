@@ -2185,3 +2185,19 @@ async fn a_save_of_what_the_rights_on_a_section_set_back_is_made() {
         assert_eq!(serde_json::from_str::<Snapshot>(&text).unwrap().revision, opened.snapshot.revision);
     }
 }
+
+/// Something in the data directory that is no project of the server takes the name: said as a taken name, not as a fault.
+#[tokio::test]
+async fn a_name_the_data_directory_has_already_is_a_conflict() {
+    let dir = std::env::temp_dir().join(format!("openecraft-project-server-occupied-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let app = app_of(Store::open(&dir).unwrap(), None, true);
+    std::fs::write(dir.join("Plant"), "a file").unwrap();
+    let req = CreateRequest { name: "Plant".into(), user: "ben".into(), project: Project::default() };
+    let (status, text) = call(&app, "POST", "/api/v1/projects", None, serde_json::to_string(&req).unwrap()).await;
+    let answer: ApiError = serde_json::from_str(&text).unwrap();
+    assert_eq!((status, answer.code.as_deref()), (StatusCode::CONFLICT, Some(openecraft_parts::api::error_codes::NAME_CONFLICT)), "{text}");
+    assert!(answer.error.contains("something named 'Plant'"), "{text}");
+    assert_eq!(std::fs::read_to_string(dir.join("Plant")).unwrap(), "a file");
+    let _ = std::fs::remove_dir_all(&dir);
+}

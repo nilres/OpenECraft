@@ -124,7 +124,7 @@ fn a_branch_behind_its_pull_request_is_pulled() {
     p.click("Ask GitHub again");
     assert!(p.shows("#7 first") && p.shows(newer) && !p.shows("Push the branch") && !p.shows("The commit checked out here is not in the pull request yet"));
     assert_eq!(commit_of(&p.folder(), "HEAD").as_deref(), Ok(head.as_str()));
-    p.st.pull_act(Act::Pull, &mut p.s);
+    p.st.pull_act(Act::Pull, &mut p.s, &mut GitOut::default());
     (0..20).for_each(|_| _ = p.draw());
     assert_eq!(commit_of(&p.folder(), "HEAD").as_deref(), Ok(theirs.as_str()));
     assert!(p.shows("#7 first") && !p.shows(newer));

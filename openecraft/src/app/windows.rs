@@ -14,6 +14,13 @@ fn settled(ctx: &egui::Context, id: &str) -> bool {
     now - since >= ANSWER_AFTER
 }
 
+/// The project `name` a question is about ([`App::name_among_others`]), above it.
+pub(super) fn name_line(ui: &mut egui::Ui, name: Option<&str>) {
+    if let Some(name) = name {
+        ui.label(RichText::new(name).strong());
+    }
+}
+
 /// Who asks to join `project` and what the keys met say of it. What the other computer says of
 /// itself stands in fields of its own, each cut to one line, never in a sentence of this program:
 /// a name like "Ann, known since 2024" is not taken for what the program found out.
@@ -100,18 +107,20 @@ impl App {
 
     /// Asks what becomes of the text sizes of a project made before they were heights of the
     /// capitals (ISO 3098): the command `upgrade_text_heights`, one undoable step.
+    /// Asked in the main window for the project of any window: a click there brings the main project to the front.
     fn text_heights_window(&mut self, ctx: &egui::Context) {
-        if !self.text_heights.contains(&self.current) || self.upgrade.pending().is_some() {
+        let asked = self.text_heights.iter().copied().find(|n| self.session_of(*n).is_some());
+        let Some(project) = asked.filter(|_| self.upgrade.pending().is_none()) else { return };
+        // Only who may edit the project is asked: a viewer of a shared one, which is the main project, is not.
+        if project == crate::projects::MAIN && self.view_only() {
+            self.text_heights.remove(&project);
             return;
         }
-        // Only who may edit the project is asked: a viewer of a shared one is not.
-        if self.view_only() {
-            self.text_heights.remove(&self.current);
-            return;
-        }
+        let name = self.name_among_others(project);
         let mut mode = None;
         egui::Modal::new(egui::Id::unique("text_heights")).show(ctx, |ui| {
             ui.set_width(420.0);
+            name_line(ui, name.as_deref());
             ui.label(tr("This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?"));
             ui.add_space(8.0);
             if ui.button(tr("Scale to keep the printed height")).clicked() {
@@ -125,13 +134,20 @@ impl App {
             }
         });
         let Some(mode) = mode else { return };
-        self.text_heights.remove(&self.current);
+        self.text_heights.remove(&project);
         let Some(c) = self.plugins.command("upgrade_text_heights").cloned() else { return };
         let mut args = serde_json::Map::new();
         args.insert("mode".into(), mode.into());
-        if let Err(e) = self.session.run_command(&self.plugins, &c, openecraft_core::engine::Origin::Editor, &args) {
-            self.notify_error(ctx, e);
-        }
+        self.with_project(project, |app| {
+            if let Err(e) = app.session.run_command(&app.plugins, &c, openecraft_core::engine::Origin::Editor, &args) {
+                app.notify_error(ctx, e);
+            }
+        });
+    }
+
+    /// The name of the project a question is about, where more than one is open.
+    pub(super) fn name_among_others(&self, project: u32) -> Option<String> {
+        self.session_of(project).filter(|_| self.projects.ids().len() > 1).map(|s| s.prj.info.name.clone())
     }
 
     pub(super) fn closing_window(&mut self, ui: &mut egui::Ui) {
@@ -273,12 +289,7 @@ impl App {
         if self.discard.pending().is_none() {
             return;
         }
-        // A project dropped onto a window: the question, a save and the replace are about
-        // the project of that window, though the question is answered in the main window.
-        if let Some(Replace::Dropped(project, ..)) = self.discard.pending() {
-            let project = *project;
-            self.bring_to_front(project);
-        }
+        self.show_asked();
         let saving = self.discard.saving();
         let close = matches!(self.discard.pending(), Some(Replace::Close { .. }));
         let names = self.unsaved_projects(close).iter().filter_map(|n| self.session_of(*n)).map(|s| s.prj.info.name.clone()).collect::<Vec<_>>().join(", ");
@@ -310,23 +321,48 @@ impl App {
             });
         });
         match answer {
-            Some(Some(true)) => {
-                self.discard.save();
-                let before = self.current;
-                for n in self.unsaved_projects(close) {
-                    self.activate(n);
-                    self.run(ctx, Cmd::Save);
-                }
-                self.activate(before);
-            }
+            Some(Some(true)) => self.save_asked(ctx, close),
             Some(Some(false)) => self.discard_changes(ctx, close),
             Some(None) => self.discard_cancelled(ctx),
             None => {}
         }
     }
 
+    /// A project dropped onto a window, or opened there: the question, a save and the replace are about the project of that
+    /// window, though the question is answered in the main window, which gets the focus.
+    fn show_asked(&mut self) {
+        if let Some(Replace::Dropped(project, ..) | Replace::Opened(project)) = self.discard.pending() {
+            let project = *project;
+            self.bring_to_front(project);
+        }
+    }
+
+    /// Save in the question about unsaved changes; `close`: of every project.
+    pub(super) fn save_asked(&mut self, ctx: &egui::Context, close: bool) {
+        self.show_asked();
+        self.discard.save();
+        let before = self.current;
+        for n in self.unsaved_projects(close) {
+            self.activate(n);
+            self.run(ctx, Cmd::Save);
+        }
+        self.activate(before);
+    }
+
+    /// The action behind that question runs once the save is made.
+    pub(super) fn go_on_after_save(&mut self, ctx: &egui::Context) {
+        if self.discard.saving() {
+            self.show_asked();
+        }
+        let close = matches!(self.discard.pending(), Some(Replace::Close { .. }));
+        if let Some(r) = self.discard.after_save(!self.unsaved_projects(close).is_empty(), self.saves_under_way()) {
+            self.perform(ctx, r);
+        }
+    }
+
     /// Discard changes in the question about unsaved changes; `close`: of every project.
     pub(super) fn discard_changes(&mut self, ctx: &egui::Context, close: bool) {
+        self.show_asked();
         for n in self.unsaved_projects(close) {
             self.with_project(n, |app| app.session.discard_unfolded());
         }
@@ -338,6 +374,7 @@ impl App {
     /// Cancel in the question about unsaved changes.
     pub(super) fn discard_cancelled(&mut self, ctx: &egui::Context) {
         self.discard.cancel();
+        self.opening = None;
         // What was read for the cancelled open belongs to no project.
         (self.opened, self.opened_file) = (None, None);
         // The start's project is not opened: its page waits no more.
@@ -478,7 +515,9 @@ impl App {
     /// ([`openecraft_core::store::share::peer::Approvals`]). A window beside the work, which goes on:
     /// anybody who can read the share can ask.
     fn join_request_window(&mut self, ctx: &egui::Context) {
-        let Some(request) = self.session.join_requests().into_iter().next() else { return };
+        // Of any project open here, whichever is in front.
+        let first = |n: u32| self.session_of(n).and_then(|s| Some((n, s.join_requests().into_iter().next()?, s.prj.info.name.clone())));
+        let Some((project, request, name)) = self.projects.ids().iter().find_map(|n| first(*n)) else { return };
         // A request goes when its guest stops asking.
         ctx.request_repaint_after(std::time::Duration::from_secs(1));
         // A click meant for what was there before answers no request that just came.
@@ -486,7 +525,7 @@ impl App {
         let mut answer = None;
         egui::Window::new(tr("Request to join")).id(egui::Id::unique(("join_request", request.id()))).collapsible(false).resizable(false).show(ctx, |ui| {
             ui.set_width(420.0);
-            request_content(ui, &request, &self.session.prj.info.name);
+            request_content(ui, &request, &name);
             ui.add_space(4.0);
             ui.label(RichText::new(&request.code).monospace().size(22.0).strong());
             ui.weak(tr("The other computer shows the same code. Comparing it is optional."));
@@ -500,9 +539,10 @@ impl App {
                 }
             });
         });
+        let Some(session) = self.session_of(project) else { return };
         match answer.filter(|_| ready) {
-            Some(true) => _ = self.session.approve_join(&request),
-            Some(false) => _ = self.session.deny_join(&request),
+            Some(true) => _ = session.approve_join(&request),
+            Some(false) => _ = session.deny_join(&request),
             None => {}
         }
     }
@@ -511,14 +551,18 @@ impl App {
     /// keys met warn of ([`openecraft_core::store::share::peer::Recognition::host_warning`]). Only then: a
     /// host known or new is joined without a click. Cancel keeps it waiting.
     fn confirm_host_window(&mut self, ctx: &egui::Context) {
-        let Some(((host, recognition, code), edits)) = self.session.host_to_confirm() else { return };
-        let id = egui::Id::unique(("confirm_host", &host.key));
-        if ctx.data(|d| d.get_temp::<bool>(id)).unwrap_or(false) {
-            return;
-        }
+        // Of any project open here, but those the user cancelled it for.
+        let asked = self.projects.ids().iter().find_map(|n| {
+            let (seen, edits) = self.session_of(*n)?.host_to_confirm()?;
+            let id = egui::Id::unique(("confirm_host", &seen.0.key, *n));
+            (!ctx.data(|d| d.get_temp::<bool>(id)).unwrap_or(false)).then_some((*n, id, seen, edits))
+        });
+        let Some((project, id, (host, recognition, code), edits)) = asked else { return };
+        let name = self.name_among_others(project);
         let mut answer = None;
         let modal = egui::Modal::new(id.with("modal")).show(ctx, |ui| {
             ui.set_width(420.0);
+            name_line(ui, name.as_deref());
             ui.label(match (edits, code.is_empty()) {
                 (true, false) => tr_fmt!("Join {} ({}) as editor? Compare the code {} first.", host.user, host.computer, code),
                 (false, false) => tr_fmt!("Join {} ({}) as reader? Compare the code {} first.", host.user, host.computer, code),
@@ -548,7 +592,11 @@ impl App {
             answer = Some(false);
         }
         match answer {
-            Some(true) => self.session.confirm_host(&host.key),
+            Some(true) => {
+                if let Some(session) = self.session_of(project) {
+                    session.confirm_host(&host.key);
+                }
+            }
             Some(false) => ctx.data_mut(|d| {
                 d.insert_temp(id, true);
             }),
@@ -833,9 +881,14 @@ impl App {
                     d.take_part(&self.session.prj, &self.parts_db, &c.number);
                     return self.small_windows(ctx);
                 }
-                let done = match &c.replace {
-                    Some(old) => replace_part(&mut self.session, &self.parts_db, &c.tag, old, &c.number),
-                    None => assign_part(&mut self.session, &self.parts_db, &c.tag, &c.number, &c.accessories),
+                let done = match (&c.terminals, &c.replace) {
+                    (Some(t), _) => set_terminal_part(&mut self.session, &self.parts_db, &c.tag, t.ids.as_deref(), Some(&c.number)).map(|note| {
+                        if let Some(note) = note {
+                            self.notify_warning(ctx, note);
+                        }
+                    }),
+                    (None, Some(old)) => replace_part(&mut self.session, &self.parts_db, &c.tag, old, &c.number),
+                    (None, None) => assign_part(&mut self.session, &self.parts_db, &c.tag, &c.number, &c.accessories),
                 };
                 if let Err(e) = done {
                     self.notify_error(ctx, e);
@@ -866,15 +919,18 @@ impl App {
         self.bug_report_window(ctx);
         self.numbering_windows(ctx);
         self.adapt_pages_window(ctx);
+        self.new_page_window(ctx);
         self.view_filter_window(ctx);
         self.maintenance_window(ctx);
         self.arrange_windows(ctx);
         self.copied_folder_window(ctx);
         self.copy_project_window(ctx);
+        self.rescue_window(ctx);
         self.git_clone_window(ctx);
         self.save_macro_dialog(ctx);
         self.new_strip_dialog(ctx);
         self.generate_terminals_dialog(ctx);
+        self.optimize_terminals_dialog(ctx);
         self.generate_functions_dialog(ctx);
         self.macro_properties_dialog(ctx);
         self.save_template_window(ctx);

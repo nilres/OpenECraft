@@ -3,6 +3,7 @@
 
 use egui::{Color32, RichText};
 use openecraft_core::model::Project;
+use openecraft_core::numbering::{self, PageNumbering};
 use openecraft_core::structure::{self, Aspect, Dt, PAGE_ASPECTS};
 use openecraft_core::transfer::{self, Adapt, Folders, PageAdapt, Preview};
 use openecraft_i18n::{tr, tr_fmt};
@@ -30,6 +31,8 @@ pub struct AdaptPages {
     pub tags: BTreeMap<String, String>,
     pub overwrite: bool,
     pub automatic_names: bool,
+    /// How the copies are numbered; none while its fields are closed.
+    pub numbering: Option<PageNumbering>,
     start: Vec<Row>,
     /// Aspects shown: those of the target and those a page of the source has.
     aspects: Vec<Aspect>,
@@ -52,7 +55,7 @@ impl AdaptPages {
         }).collect();
         let used = target.structures.page_aspects();
         let aspects = Aspect::ALL.into_iter().filter(|a| used.contains(a) || rows.iter().any(|r| !r.structure.get(*a).is_empty())).collect();
-        AdaptPages { source, chosen, folders, start: rows.clone(), rows, tags: BTreeMap::new(), overwrite: false, automatic_names: false, aspects, preview: None }
+        AdaptPages { source, chosen, folders, start: rows.clone(), rows, tags: BTreeMap::new(), overwrite: false, automatic_names: false, numbering: None, aspects, preview: None }
     }
 
     /// The structures of the source again, also the aspects the target does not use.
@@ -65,6 +68,21 @@ impl AdaptPages {
         self.aspects = Aspect::ALL.into_iter().filter(|a| self.aspects.contains(a) || self.rows.iter().any(|r| !r.structure.get(*a).is_empty())).collect();
         self.tags.clear();
         (self.overwrite, self.automatic_names) = (false, false);
+    }
+
+    /// The settings of a numbering that goes on after the pages of the target, or none again.
+    pub fn toggle_numbering(&mut self, target: &Project, at: usize) {
+        self.numbering = match self.numbering {
+            Some(_) => None,
+            None => Some(PageNumbering { start: self.adapt().next_number(&self.source, &self.chosen, target, at), ..Default::default() }),
+        };
+    }
+
+    /// Writes the names the numbering gives into the rows, where they can be changed.
+    pub fn number(&mut self, target: &Project, at: usize) {
+        let Some(opts) = &self.numbering else { return };
+        let names = numbering::page_names(&self.adapt().copies_alone(&self.source, &self.chosen, target, at), opts);
+        self.rows.iter_mut().zip(names).for_each(|(row, name)| row.name = name);
     }
 
     /// The changes against the source.
@@ -169,6 +187,7 @@ pub fn adapt_pages(ui: &mut egui::Ui, state: &mut AdaptPages, target: &Project, 
         ui.checkbox(&mut state.automatic_names, tr("Automatic page names")).on_hover_text(tr("The copies get the next number after the highest one of their structure or section"));
         ui.checkbox(&mut state.overwrite, tr("Replace pages of the same name")).on_hover_text(tr("A copy replaces the page of the same name in its place; the devices drawn on that page keep their tags"));
     });
+    number_copies(ui, state, target, at);
     if let Some(preview) = shown.filter(|p| !p.tags.is_empty()) {
         let changed = preview.tags.iter().filter(|(a, b)| a != b).count();
         egui::CollapsingHeader::new(tr_fmt!("Device tags ({} of {} change)", changed, preview.tags.len())).id_salt("adapt_tags").show(ui, |ui| {
@@ -207,6 +226,23 @@ pub fn adapt_pages(ui: &mut egui::Ui, state: &mut AdaptPages, target: &Project, 
         }
     });
     action
+}
+
+/// The numbering of the copies: its settings, and the button that takes its names into the table.
+fn number_copies(ui: &mut egui::Ui, state: &mut AdaptPages, target: &Project, at: usize) {
+    if ui.add(egui::Button::new(tr("Number the copies…")).selected(state.numbering.is_some())).clicked() {
+        state.toggle_numbering(target, at);
+    }
+    let Some(opts) = &mut state.numbering else { return };
+    let mut take = false;
+    ui.indent("adapt_numbering", |ui| {
+        super::numbering_ui::count_fields(ui, opts);
+        ui.checkbox(&mut opts.per_structure, tr("Start again when the page structure changes"));
+        take = ui.button(tr("Fill in the page names")).on_hover_text(tr("Writes the names of the numbering into the table, where each can still be changed")).clicked();
+    });
+    if take {
+        state.number(target, at);
+    }
 }
 
 /// A text of the table; true when it was changed.

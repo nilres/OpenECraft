@@ -6,7 +6,7 @@ use openecraft_core::model::routing3d::Joint;
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::routing3d::RoutingPathExt;
 use openecraft_core::panel::EnclosureExt;
-use super::{PanelUi, PATH_COLOR, RESERVE_COLOR, wire_highlight};
+use super::{PanelUi, Tool, PATH_COLOR, RESERVE_COLOR, wire_highlight};
 use openecraft_core::geom::{p, P};
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, Enclosure, Face};
@@ -58,6 +58,8 @@ pub(super) struct RouteLine {
     pub looks: super::scene3d::Looks,
     /// Drawn as it is, not laid beside the others (the cores where a cable parts).
     pub as_is: bool,
+    /// The ways of its stretches that are laid beside the others all the same ([`super::open_ways`]).
+    pub open: Vec<Vec<[f32; 3]>>,
     /// Tied into bundles with the lines it runs together with: a wire or cable where
     /// there is no cable duct to lay it in ([`routing3d::ties_in`]).
     pub tied: bool,
@@ -206,10 +208,10 @@ fn ways_out(it: &openecraft_core::routing3d::RoutedItem, at: [Option<&[f32; 3]>;
     })
 }
 
-/// The keys of the routes laid by hand, drawn where their control points lie.
-fn laid_by_hand(prj: &Project, an: &Analysis) -> std::collections::HashSet<String> {
+/// The routes laid by hand, drawn where their control points lie.
+fn laid_by_hand(prj: &Project, an: &Analysis) -> std::collections::HashMap<String, routing3d::manual::Hand> {
     let hands = routing3d::manual::hands(&prj.layout, &|k| an.routing.item(k).is_some());
-    routing3d::manual::by_hand(&hands).map(|(k, _)| k.clone()).collect()
+    routing3d::manual::by_hand(&hands).map(|(k, h)| (k.clone(), h.clone())).collect()
 }
 
 /// What [`fan_out`] tells: the points of the cable's way it keeps, those it goes on with
@@ -881,10 +883,22 @@ impl PanelUi {
     /// The menu entries of the control points of a wire, cable or tube right-clicked
     /// ([`RouteMenu`]): add one where it was clicked, remove the one clicked or all.
     pub(super) fn control_menu(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, an: &Analysis) {
-        let Some(menu) = self.route_menu.clone() else { return };
-        if self.control_key(an).as_ref() != Some(&menu.key) {
+        if self.route_menu.clone().is_some_and(|menu| self.follow_mode_menu(ui, prj, an, &menu)) {
+            self.follow_entry(ui);
+            ui.separator();
             return;
         }
+        let key = self.control_key(an);
+        let Some(menu) = self.route_menu.clone().filter(|m| key.as_ref() == Some(&m.key)) else {
+            // Beside the route laid by hand, or that follows: to end that.
+            match self.tool {
+                Tool::RouteByHand => drop(self.lay_entry(ui)),
+                Tool::FollowRoute => self.follow_entry(ui),
+                _ => return,
+            }
+            ui.separator();
+            return;
+        };
         let add = ui.button(tr("Add control point")).on_hover_text(tr("Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything"));
         if add.clicked() {
             let automatic = routing3d::manual::hand_of(prj, &an.routing, &menu.key).is_none();
@@ -1063,7 +1077,7 @@ impl PanelUi {
             for path in &e.paths {
                 let selected = self.selected_object == Some(path.id);
                 let color = if path.face.is_some() { PIPE_COLOR } else { PATH_COLOR };
-                out.push(RouteLine { points: path.points.iter().map(|q| g(*q)).collect(), color, stripe: None, width: if selected { 3.0 } else { 1.5 }, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: selected, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default(), turns: Vec::new() });
+                out.push(RouteLine { points: path.points.iter().map(|q| g(*q)).collect(), color, stripe: None, width: if selected { 3.0 } else { 1.5 }, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: selected, target: RouteRef::None, looks: Default::default(), as_is: false, open: Vec::new(), tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default(), turns: Vec::new() });
             }
             for r in &e.reservations {
                 let color = match r.mode {
@@ -1087,7 +1101,7 @@ impl PanelUi {
                     ((0, 1, 0), (0, 1, 1)),
                     ((1, 1, 0), (1, 1, 1)),
                 ] {
-                    out.push(RouteLine { points: vec![c(s.0, s.1, s.2), c(t.0, t.1, t.2)], color, stripe: None, width: 1.0, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: RouteRef::None, looks: Default::default(), as_is: false, tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default(), turns: Vec::new() });
+                    out.push(RouteLine { points: vec![c(s.0, s.1, s.2), c(t.0, t.1, t.2)], color, stripe: None, width: 1.0, diameter: 0.0, bends: Vec::new(), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: RouteRef::None, looks: Default::default(), as_is: false, open: Vec::new(), tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0; 2], ends: Default::default(), turns: Vec::new() });
                 }
             }
         }
@@ -1158,7 +1172,8 @@ impl PanelUi {
                 let doors = [(0, s == 0), (1, s == last)].map(|(k, here)| turn_of(prj, it, k).filter(|_| here));
                 let on_door = [0, 1].map(|k| if doors[k].is_some() { it.on_door(&prj.layout, &pos, k) } else { Vec::new() });
                 let turned = doors.iter().any(Option::is_some);
-                let by_hand = by_hand.contains(&it.key);
+                let open: Vec<Vec<[f32; 3]>> = by_hand.get(&it.key).map(|h| routing3d::manual::open_ways(it, h)).unwrap_or_default().iter().map(|w| w.iter().map(|q| to_view(leg, *q)).collect()).collect();
+                let by_hand = by_hand.contains_key(&it.key);
                 let (rest, below) = if turned && !by_hand { ([0.0; 3], f32::INFINITY) } else { (rest, below) };
                 let tied = !turned && tied_on(prj, it, leg, diameter);
                 // The way out of the ends of the route (not where the cores part there).
@@ -1222,7 +1237,7 @@ impl PanelUi {
                 }
                 for (c, (pin, turn, bend)) in cores.into_iter().zip(core_pins) {
                     let (color, stripe, looks) = fan_look(prj, an, &it.key, &pin, (color, looks));
-                    out.push(RouteLine { turns: turn.map_or_else(Vec::new, |t| vec![t; c.len()]), bends: vec![bend; c.len()], points: c, color, stripe, width: width * 0.5, diameter: core_diameter(it, diameter), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: target.clone(), looks, as_is: true, tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0, core_end(prj, an, &it.key, &pin).inserted()], ends: [Default::default(), core_end(prj, an, &it.key, &pin)] });
+                    out.push(RouteLine { turns: turn.map_or_else(Vec::new, |t| vec![t; c.len()]), bends: vec![bend; c.len()], points: c, color, stripe, width: width * 0.5, diameter: core_diameter(it, diameter), rest: [0.0; 3], below: f32::INFINITY, on_top: false, target: target.clone(), looks, as_is: true, open: Vec::new(), tied: false, layer: 0, leave: [[0.0; 3]; 2], into: [0.0, core_end(prj, an, &it.key, &pin).inserted()], ends: [Default::default(), core_end(prj, an, &it.key, &pin)] });
                 }
                 let index = match joined {
                     Some((prev, index)) if prev + 1 == s => {
@@ -1251,6 +1266,7 @@ impl PanelUi {
                         }
                         line.points.extend(points);
                         line.bends.extend(bends);
+                        line.open.extend(open);
                         if line.rest == [0.0; 3] {
                             line.rest = rest;
                         }
@@ -1259,7 +1275,7 @@ impl PanelUi {
                         index
                     }
                     _ => {
-                        out.push(RouteLine { points, color, stripe, width, diameter, bends, rest, below, on_top: false, target: target.clone(), looks, as_is: by_hand, tied, layer: routing3d::manual::layer(&prj.layout, &it.key), leave, into, ends: ends.clone(), turns });
+                        out.push(RouteLine { points, color, stripe, width, diameter, bends, rest, below, on_top: false, target: target.clone(), looks, as_is: by_hand, open: open.clone(), tied, layer: routing3d::manual::layer(&prj.layout, &it.key), leave, into, ends: ends.clone(), turns });
                         out.len() - 1
                     }
                 };

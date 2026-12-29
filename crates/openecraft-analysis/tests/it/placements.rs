@@ -97,7 +97,7 @@ fn a_placement_joins_no_nets() {
     }
     let mut q = NetQueries::default();
     q.sync(&prj);
-    for (what, nl) in [("build", Netlist::build(&prj, true)), ("queries", q.netlists(&prj).0)] {
+    for (what, nl) in [("build", Netlist::build(&prj, true)), ("queries", Netlist::clone(&q.netlists(&prj).0))] {
         let on = |id: u64| nl.pin_net.keys().any(|(s, _)| *s == id);
         assert_eq!((on(FUNCTION), on(PLACEMENT)), (true, false), "{what}");
         assert!(!nl.unconnected.iter().any(|(_, s, _)| *s == PLACEMENT), "{what}: no open connection points");

@@ -17,7 +17,7 @@ interruptores-seccionadores, interruptores automáticos, diferenciales, guardamo
 relés de sobrecarga, motores y ventiladores CA / CC / EC, lámparas de señalización,
 luminarias (L, N, PE), balizas, sirenas, aparatos de medida indicadores, registradores e
 integradores, transformadores de corriente, transformadores monofásicos y trifásicos
-(grupos de conexión) y autotransformadores, rectificadores y convertidores, bornes,
+(grupos de conexión) y autotransformadores, rectificadores y convertidores, bornes, empalmes y conectores de hilo, conexiones de embarrado,
 entradas/salidas de PLC, potenciales, puntos de interrupción, y electrónica:
 resistencias, condensadores (también polarizados), diodos, diodos Zener y fotodiodos,
 LED, transistores NPN / PNP, MOSFET de canal N, tiristor, triac, termistor NTC,
@@ -82,6 +82,24 @@ Al colocar un símbolo, la tecla Tab (se cambia en *Atajos de teclado…*) recor
 de un símbolo colocado es un campo de sus propiedades: identificador, designaciones e hilos se
 conservan. Comandos: `make_symbol_variant` y `remove_symbol_variant`.
 
+Con Ctrl pulsado, el símbolo por colocar se queda en su sitio y el puntero alrededor elige la variante: la primera encima, las
+demás en sentido horario. *Predeterminar* en el editor de símbolos indica con qué variante empieza una nueva colocación; los
+símbolos colocados conservan aquella con la que están dibujados. Comando: `set_default_symbol_variant`. *Predeterminar
+en la biblioteca* lo hace para todos los símbolos de la biblioteca que tienen la variante (`set_default_library_variant`). Un clic derecho en el
+símbolo en el Centro de inserción muestra sus variantes, y un clic en una coloca el símbolo con ella. El editor de símbolos muestra el
+siguiente símbolo en la misma variante o avisa de que no la tiene.
+
+Un símbolo también puede tener una variante para **imágenes de contactos** (*Nueva variante › Imagen de contactos*). La imagen de contactos
+de una bobina u otra función principal dibuja el contacto con ella en lugar del signo habitual: tumbada, tal como se dibujó (su primer punto de conexión a la izquierda: *Girada 270°* para un contacto vertical), con el
+centro entre sus puntos de conexión en la fila y reducida donde es demasiado grande. Una función auxiliar que no es un contacto también la toma.
+No cuenta entre las ocho, nunca se coloca y sus textos se omiten: las designaciones vienen del contacto. Un contacto no colocado de un
+artículo conserva el signo habitual. Comandos: `make_symbol_variant` y `remove_symbol_variant` con `image` como variante.
+
+Cada variante puede tener su propia **disposición de propiedades** (editor de símbolos, *Disposición de propiedades*; en las propiedades de un
+símbolo colocado *Predeterminado para la variante*); sin una propia tiene la del símbolo. Una colocación nueva la recibe. Un símbolo colocado
+con la disposición predeterminada de su variante toma la de la otra al cambiar de variante y conserva los textos modificados en él; uno dispuesto
+de otro modo queda como está. Comando: `set_default_property_scheme` con la variante en la clave (`user:lamp?variant=B`).
+
 La lista de normas del proyecto decide cómo se dibujan los símbolos que se entregan
 (comando `set_standards`, también solo para los símbolos con `--kind symbol`): con `ch`
 delante, cada borne se dibuja cuadrado; con `nfpa`, las bobinas, contactos, pulsadores,
@@ -119,7 +137,7 @@ la simulación los tratan como antes. Para todas las colocaciones a la vez, el e
 que usan las páginas: **Copiar en el proyecto y editar las N colocaciones** las dibuja todas con una sola copia, en un solo paso
 de deshacer (`copy_symbol_for_all`); las colocaciones en páginas liberadas, en páginas que tiene otro usuario y en páginas que retiene una sección de trabajo se quedan como
 están; el editor dice antes cuántas retiene una sección.
-**Desde dibujo o imagen…** importa un dibujo (DXF, DWG, SVG) o una imagen (PNG, JPEG): un diálogo pregunta por su
+**Importar… › Dibujo o imagen (DXF, DWG, SVG, PNG, JPEG)…** importa un dibujo (DXF, DWG, SVG) o una imagen (PNG, JPEG): un diálogo pregunta por su
 tamaño (escala, ancho o alto; las proporciones se conservan) y si se convierte en un símbolo nuevo, con el nombre del
 archivo, o se añade al abierto. Una imagen se convierte en una imagen, de 40 mm de ancho si no se cambia, un dibujo
 en sus líneas, formas y textos; la esquina superior
@@ -127,9 +145,8 @@ izquierda es el punto de inserción, y los puntos de conexión se colocan despu�
 El comando `create_symbol_from_image` hace lo mismo (salvo para DWG) con un tamaño propio y puntos de
 conexión con nombre (`pins` como `VIN:0,8;GND:40,8`, en mm desde la esquina superior
 izquierda, y hacia abajo, en la rejilla de 4 mm, cada uno con un nombre y un punto
-propios); su respuesta indica lo que aún le falta al símbolo. Las formas rellenas de un
-dibujo solo siguen rellenas si son negras o casi negras; las más claras se convierten en
-contornos. Un archivo de imagen puede ocupar hasta 4 MiB.
+propios); su respuesta indica lo que aún le falta al símbolo. Las formas de un
+dibujo conservan sus colores, anchos y tipos de línea. Un archivo de imagen puede ocupar hasta 4 MiB.
 **DXF:** *Exportar… › El símbolo seleccionado como dibujo DXF* escribe el símbolo entero
 para otros programas CAD: líneas, contornos, círculos, rellenos y textos con sus colores y anchos
 de línea, un texto dinámico y cada fila de un bloque de atributos como un texto del tipo `<LABEL>`,
@@ -143,6 +160,17 @@ programa CAD: están en la capa bloqueada `OEC_GRID` y nunca se vuelven a leer.
 dibujo de cualquier otro programa como gráfico de un símbolo nuevo; si el símbolo abierto
 tiene objetos, el editor pregunta si se añade a él. Un dibujo puede tener hasta 5 MB y
 50.000 objetos.
+**SVG:** *Exportar… › El símbolo seleccionado como dibujo SVG* escribe el símbolo para programas de dibujo
+y páginas web, con sus imágenes en el archivo. *Importar… › Dibujo o imagen (DXF, DWG, SVG, PNG, JPEG)…* vuelve a leer ese dibujo como símbolo
+entero, con sus puntos de conexión y ajustes, también si otro programa lo ha cambiado. Los textos junto a un punto de
+conexión son su designación y sus campos; al cambiarlos cambia el punto de conexión: `DESIGNATION_SIDE` (`auto`,
+`left`, `right`, `above`, `below`), `CONTACT_DIRECTION` (`all` o algunos de `up right down left`), `INTERNAL` (`yes`,
+`no`), `FLUID_PORT` (`none`, `supply`, `pressure`, `working`, `exhaust`, `return`, `pilot`, `suction`, `leakage`,
+`measuring`, `passage`) y `WHEN` (su condición). Un grupo copiado es un punto de conexión nuevo.
+Inkscape muestra las capas *Graphics*, *Bridges* y *Connection points*; una línea en *Bridges* de un punto de conexión
+a otro es un puente. Con *Puntos de la cuadrícula* la exportación añade la cuadrícula en una capa bloqueada, que no se importa.
+De otros dibujos, los degradados llegan
+como contornos; la transparencia, los filtros y las máscaras no se leen.
 Un elemento seleccionado muestra **tiradores** como las formas de una página: las
 esquinas y los puntos medios de los bordes de los rectángulos, las esquinas de las
 imágenes (se conserva la relación de aspecto), los extremos y vértices de líneas y

@@ -2,6 +2,7 @@
 //! programs, drilling / milling / punching strategies, copper bars, the enclosure
 //! configurator, the hand-off of jobs to the machines and the production feedback.
 
+use openecraft_analysis::checks::unfixed;
 use openecraft_core::manufacturing::machines::ToolExt;
 use openecraft_core::manufacturing::bars::CopperBarExt;
 use openecraft_core::panel::EnclosureExt;
@@ -11,7 +12,7 @@ use crate::params::{optional, param, Args, Kind, Param};
 use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
 use crate::{Export, Info, Plugin, Text};
-use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machines, nc_files, post, strategy, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
+use openecraft_core::manufacturing::{self as mf, bar_dxf, bars, configurator, feedback, handoff, machine_file, machines, nc_files, post, program_names, strategy, strategy::NextTool, template, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
 use openecraft_core::model::Project;
 use openecraft_core::production::{self, nc_dxf, nc_dxf::{NcDxf, ThreadCircle}};
 use openecraft_core::exporters::HARNESSES;
@@ -52,7 +53,7 @@ impl Plugin for PanelManufacturing {
         reg.check("panel_manufacturing", tr_const!("Panel manufacturing"), |prj, _| Ok(issues(prj)))
             .check_reads(PROGRAM_READS, |rd| Ok(issues(&rd.view(PROGRAM_READS))))
             .check_trade("mechanical")
-            .explain(tr_const!("The machines cannot make a part of the enclosure as planned: a cutout, hole or copper bar does not fit the machine, its tools or the material, a program changed since it was handed off, or the workshop reported a problem. Fix: change the cutout or bar, choose another machine or tool, or hand off the changed program again."))
+            .explain(tr_const!("The machines cannot make a part of the enclosure as planned: a cutout, hole or copper bar does not fit the machine, its tools or the material, a program changed since it was handed off, or the workshop reported a problem. Fix: change the cutout or bar, choose another machine or tool, or hand off the changed program again.")).without_fix(unfixed::of("panel_manufacturing"))
             .report("cnc_operations", tr_const!("CNC operations"), |prj, _| operations_report(prj))
             .reads(PROGRAM_READS, None, |rd| operations_report(&rd.view(PROGRAM_READS)))
             .report("copper_bar_cutting", tr_const!("Copper bar cutting list"), |prj, _| Ok(cutting_report(prj)))
@@ -71,6 +72,10 @@ impl Plugin for PanelManufacturing {
             })
             .exporter_with("copper_bar_dxf_zip", tr_const!("All copper bars, flat patterns (DXF, ZIP)"), "zip", true, vec![optional("enclosure", Kind::Str, ENCLOSURE)], |prj, _, a| {
                 Ok(Export::Binary(bar_dxf::zip(prj, a.str("enclosure"))?))
+            })
+            .exporter_with("cnc_machine", tr_const!("CNC machine with its tools (JSON)"), "json", false, vec![optional("machine", Kind::Str, tr_const!("Machine id (default: the machine of the sheets)"))], |prj, _, a| {
+                let id = a.str("machine").map(str::trim).filter(|s| !s.is_empty()).unwrap_or(&prj.layout.manufacturing.sheet_machine);
+                Ok(Export::Text(machine_file::write(&machines::get(prj, id)?)?))
             })
             .exporter_with("nc_dxf", tr_const!("NC data of a sheet (DXF)"), "dxf", false, vec![ONE_ENCLOSURE, NC_SHEET], |prj, _, a| {
                 let (enc, sheet) = nc_sheet(prj, a)?;
@@ -117,8 +122,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("id", Kind::Str, tr_const!("Machine id (snake_case)")),
             optional("name", Kind::Str, tr_const!("Name of the machine")),
             optional("kind", Kind::Str, tr_const!("Kind: machining, punching or busbar")),
-            optional("dialect", Kind::Str, tr_const!("Program format: iso, heidenhain, punch or csv")),
+            optional("dialect", Kind::Str, tr_const!("Program format: iso, heidenhain, punch, csv or template (as the template of the machine says)")),
+            optional("template", Kind::Str, tr_const!("The program format template: settings, then sections of lines such as [header], [tool], [drill], [tap], [mill_start], [line], [arc_cw], [arc_ccw], [mill_end], [punch] and [footer] with placeholders in braces; empty: the ISO format to start from")).no_file(),
+            optional("program_name", Kind::Str, tr_const!("How the programs are named, without extension, with the placeholders {project}, {revision}, {enclosure}, {sheet}, {enclosure_number} and {number}; {number:4} has four digits; empty: {enclosure}_{sheet}")).no_file(),
             optional("tools", Kind::Str, tr_const!("Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120")),
+            optional("exceptions", Kind::Str, tr_const!("Diameters made with a drill or round punch of another size, e.g. 4.1 T4; 22 T116; empty: none")),
             optional("area_x", Kind::Num, tr_const!("Working area in x, mm")),
             optional("area_y", Kind::Num, tr_const!("Working area in y, mm")),
             optional("max_thickness", Kind::Num, tr_const!("Thickest sheet or bar, mm")),
@@ -130,6 +138,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("remove", Kind::Bool, tr_const!("Removes the machine from the project")),
         ],
         run: set_machine,
+    },
+    CtxSpec {
+        name: "import_cnc_machine",
+        help: tr_const!("Takes a machine with its tools, exceptions and program format from the file of the export cnc_machine into the project; settings of the file this version does not know are named in unknown"),
+        params: &[
+            param("text", Kind::Str, tr_const!("The content of the file (JSON)")).no_file(),
+            optional("id", Kind::Str, tr_const!("Another machine id (snake_case) than the one of the file, to have both")).no_file(),
+            optional("replace", Kind::Bool, tr_const!("Replaces the machine of the same id, which is refused otherwise")),
+        ],
+        run: import_machine,
     },
     CtxSpec {
         name: "machining_strategy",
@@ -145,6 +163,14 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("tolerance", Kind::Num, tr_const!("Largest difference between hole and tool, mm")),
             optional("nibble_overlap", Kind::Num, tr_const!("Overlap of nibbling hits (0 … 0.9)")),
             optional("optimize", Kind::Bool, tr_const!("Shortest path between the hits of a tool")),
+            optional("next_tool", Kind::Str, tr_const!("Holes without a tool of their size: none (milled, nibbled or left to the hand), smaller or bigger (the next drill or punch; not for threads)")),
+            optional("next_limit", Kind::Num, tr_const!("Largest difference of the next tool from the hole, mm")),
+            optional("tab_width", Kind::Num, tr_const!("Width of the holding tabs that keep the piece of a milled cutout in the sheet, mm; 0: none")),
+            optional("one_tab_from", Kind::Num, tr_const!("Length from which an edge of a cutout gets one holding tab, mm")),
+            optional("two_tabs_from", Kind::Num, tr_const!("Length from which an edge of a cutout gets two holding tabs, mm")),
+            optional("three_tabs_from", Kind::Num, tr_const!("Length from which an edge of a cutout gets three holding tabs, mm")),
+            optional("rework", Kind::Bool, tr_const!("A second program for each one that leaves holding tabs: it mills what stays of them once the pieces are broken out")),
+            optional("rework_suffix", Kind::Str, tr_const!("What the name of that second program ends with, e.g. _rework")),
             optional("reset", Kind::Bool, tr_const!("Back to the default strategy first")),
         ],
         run: set_strategy,
@@ -179,7 +205,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "cnc_program",
         help: tr_const!("Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)"),
-        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("face", Kind::Str, SHEET), optional("machine", Kind::Str, MACHINE)],
+        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("face", Kind::Str, SHEET), optional("machine", Kind::Str, MACHINE), optional("rework", Kind::Bool, tr_const!("The program that mills what stays of the holding tabs once the pieces are broken out"))],
         run: |c, a| plan_json(c.project(), a, true),
     },
     CtxSpec {
@@ -385,6 +411,9 @@ fn machine_json(m: &Machine) -> Value {
         "area": [m.area.0, m.area.1],
         "max_thickness": m.max_thickness,
         "tools": machines::tools_text(&m.tools),
+        "exceptions": machines::exceptions_text(&m.exceptions),
+        "template": m.template,
+        "program_name": m.program_name,
         "rapid": m.rapid,
         "feed": m.feed,
         "hit_time": m.hit_time,
@@ -434,6 +463,21 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.str("tools") {
             m.tools = machines::parse_tools(v)?;
         }
+        if let Some(v) = a.str("exceptions") {
+            m.exceptions = machines::parse_exceptions(v)?;
+        }
+        if let Some(v) = a.str("template") {
+            m.template = v.to_string();
+        }
+        if let Some(v) = a.str("program_name") {
+            m.program_name = v.trim().to_string();
+        }
+        if m.dialect == machines::Dialect::Template && m.template.trim().is_empty() {
+            m.template = template::EXAMPLE.into();
+        }
+        machines::check_exceptions(&m)?;
+        template::check(&m)?;
+        program_names::check(&m)?;
         for (name, field) in [
             ("area_x", &mut m.area.0),
             ("area_y", &mut m.area.1),
@@ -457,6 +501,35 @@ fn set_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn import_machine(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let machine_file::Read { mut machine, unknown } = machine_file::read(a.req("text"))?;
+    if let Some(id) = a.str("id").map(str::trim).filter(|s| !s.is_empty()) {
+        machine.id = id.to_string();
+    }
+    if !crate::is_snake_case(&machine.id) {
+        return Err(tr_fmt!("Machine id {} is not snake_case", machine.id));
+    }
+    let there = machines::find(ctx.project(), &machine.id);
+    let replaced = there.as_ref().is_some_and(|m| *m != machine);
+    if replaced && !a.flag("replace") {
+        return Err(tr_fmt!("There is another machine {} already: replace it, or give the new one another id", machine.id));
+    }
+    if there.is_none() || replaced {
+        ctx.edit(|prj| {
+            let own = &mut prj.layout.manufacturing.machines;
+            match own.iter_mut().find(|m| m.id == machine.id) {
+                Some(m) => *m = machine.clone(),
+                None => own.push(machine.clone()),
+            }
+            Ok(())
+        })?;
+    }
+    let mut v = machine_json(&machine);
+    v["replaced"] = replaced.into();
+    v["unknown"] = unknown.into();
+    Ok(v)
+}
+
 fn strategy_json(prj: &Project) -> Value {
     let m = &prj.layout.manufacturing;
     let s = &m.strategy;
@@ -470,6 +543,14 @@ fn strategy_json(prj: &Project) -> Value {
         "tolerance": s.tolerance,
         "nibble_overlap": s.nibble_overlap,
         "optimize": s.optimize,
+        "next_tool": s.next_tool.key(),
+        "next_limit": s.next_limit,
+        "tab_width": s.tab_width,
+        "one_tab_from": s.tabs_from[0],
+        "two_tabs_from": s.tabs_from[1],
+        "three_tabs_from": s.tabs_from[2],
+        "rework": s.rework,
+        "rework_suffix": s.rework_suffix,
     })
 }
 
@@ -513,6 +594,33 @@ fn set_strategy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if a.value("optimize").is_some() {
             s.optimize = a.flag("optimize");
+        }
+        if let Some(v) = a.str("next_tool") {
+            s.next_tool = NextTool::from_key(v).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown rule {}: none, smaller or bigger", v)))?;
+        }
+        if let Some(v) = num_in(a, "next_limit", 0.0, 5.0)? {
+            s.next_limit = v;
+        }
+        if a.value("rework").is_some() {
+            s.rework = a.flag("rework");
+        }
+        if let Some(v) = a.str("rework_suffix") {
+            let v = v.trim();
+            if !strategy::is_rework_suffix(v) {
+                return Err(tr_fmt!("The end \"{}\" of a name starts with a letter, _ or - and has only letters A to Z, digits, _ and -", v));
+            }
+            s.rework_suffix = v.into();
+        }
+        if let Some(v) = num_in(a, "tab_width", 0.0, 20.0)? {
+            s.tab_width = v;
+        }
+        for (key, from) in ["one_tab_from", "two_tabs_from", "three_tabs_from"].into_iter().zip(&mut s.tabs_from) {
+            if let Some(v) = num_in(a, key, 0.0, NO_MAX)? {
+                *from = v;
+            }
+        }
+        if !s.tabs_from.is_sorted() {
+            return Err(tr("The lengths for one, two and three holding tabs must not fall").to_string());
         }
         if let Some(v) = num_in(a, "drill_max", 0.0, NO_MAX)? {
             s.drill_max = v;
@@ -572,7 +680,11 @@ fn plan_json(prj: &Project, a: &Args, with_program: bool) -> Result<Value, Strin
     let sheet = production::sheet_from_key(&prj.layout.enclosures[enc], key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown face {}", key)))?;
     let id = a.str("machine").unwrap_or(prj.layout.manufacturing.machine_of(sheet.face)).to_string();
     let m = machines::get(prj, &id)?;
-    let plan = strategy::plan(prj, enc, sheet, &m, &prj.layout.manufacturing.strategy);
+    let s = &prj.layout.manufacturing.strategy;
+    let mut plan = strategy::plan(prj, enc, sheet, &m, s);
+    if with_program && a.flag("rework") {
+        plan = plan.rework(&m, &s.rework_suffix).ok_or_else(|| tr_fmt!("{} leaves no holding tabs there that a program could mill away", m.name))?;
+    }
     let mut counts = serde_json::Map::new();
     for o in &plan.ops {
         let n = counts.get(o.kind.key()).and_then(Value::as_u64).unwrap_or(0) + 1;
@@ -603,9 +715,14 @@ fn plan_json(prj: &Project, a: &Args, with_program: bool) -> Result<Value, Strin
         "problems": plan.problems,
         "assumed": plan.assumed,
         "left_out": plan.left_out,
+        "other_size": plan.other_size,
+        "tabs": plan.tabs(),
     });
     if with_program {
         v["file"] = post::file_name(&plan, &m).into();
+        if plan.is_rework() {
+            v["warning"] = tr("Cuts the holding tabs away: a piece that is still in the sheet comes loose, break it out or hold it first").into();
+        }
         v["content"] = post::program(&plan, &m).into();
     } else {
         v["steps"] = plan
@@ -802,11 +919,15 @@ fn bar_program(prj: &Project, a: &Args) -> Result<Value, String> {
     let id = a.str("machine").unwrap_or(&prj.layout.manufacturing.bar_machine).to_string();
     let m = machines::get(prj, &id)?;
     let enc = a.str("enclosure").filter(|s| !s.is_empty());
-    if let Some(name) = enc {
-        mf::enclosure_index(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?;
-    }
+    let stem = match enc {
+        Some(name) => {
+            let i = mf::enclosure_index(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No enclosure named {}", name)))?;
+            program_names::name(prj, i, None, &m)
+        }
+        None => format!("{}_bars", mf::file_stem(&prj.info.name)),
+    };
     let (content, problems) = bars::program(prj, &m, enc);
-    let file = format!("{}_bars.{}", mf::file_stem(enc.unwrap_or(&prj.info.name)), m.dialect.extension());
+    let file = format!("{stem}.{}", m.dialect.extension());
     Ok(json!({ "machine": m.id, "file": file, "problems": problems, "content": content }))
 }
 
