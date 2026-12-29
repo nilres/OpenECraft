@@ -647,7 +647,10 @@ conexión, desplazadas a lo largo de él, a su otro lado o fuera, junto al hilo,
 estorban los gráficos del símbolo, los hilos, los símbolos cercanos o los demás textos
 del símbolo. Arrastre una de un símbolo seleccionado para colocarla a mano, o elija
 izquierda, derecha, arriba o abajo para cada una en *Colocación de propiedades*;
-*Restablecer* la devuelve a la colocación automática. La colocación gira y se refleja
+*Restablecer* la devuelve a la colocación automática. En un lado elegido, una designación
+se desplaza a lo largo del trazo, hacia fuera del símbolo, lo justo para no tocar los
+gráficos del símbolo; una que haya arrastrado se queda exactamente donde la dejó. La
+colocación gira y se refleja
 con el símbolo y nunca mueve el punto de conexión. Comando:
 `place_pin_label`. La designación de un símbolo con un único punto de conexión (como un
 punto de conexión del dispositivo) se arrastra libremente y conserva su alineación.

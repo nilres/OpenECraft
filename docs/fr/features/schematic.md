@@ -655,7 +655,10 @@ connexion, déplacées le long de celui-ci, de l'autre côté ou à côté du fi
 graphiques du symbole, des fils, des symboles voisins ou les autres textes du symbole
 gênent. Faites-en glisser une d'un symbole sélectionné pour la placer à la main, ou
 choisissez gauche, droite, au-dessus ou en dessous pour chacune dans *Placement des
-propriétés* ; *Réinitialiser* la ramène au placement automatique. Le placement tourne et
+propriétés* ; *Réinitialiser* la ramène au placement automatique. Du côté choisi, une désignation est
+déplacée le long du trait, vers l'extérieur du symbole, juste assez pour dégager les
+graphiques du symbole ; une désignation que vous avez fait glisser reste exactement où vous
+l'avez posée. Le placement tourne et
 se reflète avec le symbole et ne déplace jamais le point de connexion. Commande :
 `place_pin_label`. La désignation d'un symbole à un seul point de connexion (tel qu'un
 point de connexion d'appareil) se glisse librement et garde son alignement.

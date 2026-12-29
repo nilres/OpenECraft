@@ -585,8 +585,9 @@ Connection point designations are placed beside the lead of their connection poi
 moved along it, to its other side or out beside the wire where the symbol's graphics,
 wires, nearby symbols or the symbol's other texts are in the way. Drag one of a
 selected symbol to place it by hand, or choose left, right, above or below for each
-in *Property placement*; *Reset* returns it to automatic placement. The placement
-turns and mirrors with the symbol and never moves the connection point. Command:
+in *Property placement*; *Reset* returns it to automatic placement. On a chosen side a
+designation is moved along the lead, out of the symbol, as far as it takes to clear the
+symbol's graphics; one you dragged stays exactly where you put it. The placement turns and mirrors with the symbol and never moves the connection point. Command:
 `place_pin_label`. The designation of a symbol with a single connection point (such as a
 device connection point) is dragged freely and keeps its alignment.
 

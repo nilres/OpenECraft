@@ -659,7 +659,10 @@ entlang, auf ihre andere Seite oder nach außen neben die Leitung verschoben, wo
 Grafik des Symbols, Leitungen, benachbarte Symbole oder die anderen Texte des Symbols im
 Weg sind. Eine Bezeichnung eines ausgewählten Symbols ziehen, um sie von Hand zu
 platzieren, oder in *Eigenschaftsplatzierung* für jede links, rechts, oben oder unten
-wählen; *Zurücksetzen* stellt die automatische Platzierung wieder her. Die Platzierung
+wählen; *Zurücksetzen* stellt die automatische Platzierung wieder her. Auf einer gewählten
+Seite rückt eine Bezeichnung an der Zuleitung entlang so weit aus dem Symbol heraus, bis
+sie dessen Grafik nicht mehr berührt; eine gezogene bleibt genau dort, wo sie abgelegt
+wurde. Die Platzierung
 dreht und spiegelt sich mit dem Symbol und verschiebt nie den Anschlusspunkt. Befehl:
 `place_pin_label`. Die Bezeichnung eines Symbols mit einem einzigen Anschlusspunkt (wie
 eines Geräteanschlusspunkts) wird frei gezogen und behält ihre Ausrichtung.
