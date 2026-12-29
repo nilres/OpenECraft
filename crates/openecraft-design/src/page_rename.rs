@@ -2,11 +2,12 @@
 //! get it with the functions on them, the rest of the project keeps the old one.
 //!
 //! A device whose functions all lie on these pages is renamed with all its data. One with functions on other
-//! pages is separated: the functions on these pages move to the device of the new tag, the others stay.
+//! pages is separated: the functions on these pages move to the device of the new tag, the others stay. A further
+//! placement of a function, such as a piece of a terminal, follows its function wherever it is drawn.
 
 use crate::model::released::Refusal;
 use crate::model::structure_levels::{page_aspect, page_aspect_mut};
-use crate::model::{Page, Project};
+use crate::model::{Page, Project, SymbolInst};
 use crate::ops;
 use crate::placement_ops;
 use crate::structure::{self, Aspect, PageAspectKind};
@@ -78,12 +79,19 @@ pub fn plan(prj: &Project, rename: &PageRename) -> Result<Plan, String> {
     plan_devices(prj, rename, &renamed, &mut out);
     plan_cables(prj, rename, &new, &mut out)?;
     let moved = |tag: &str| out.devices.iter().any(|(from, _)| from == tag) || out.cables.iter().any(|(_, from, _)| from == tag);
-    let released = Refusal::of(prj, prj.pages.iter().filter(|pg| out.pages.contains(&pg.id) || (rename.whole && tags_on(prj, pg).any(&moved))).map(|pg| pg.id));
+    let functions: BTreeSet<u64> = out.functions.iter().map(|(id, _)| *id).collect();
+    let changes = |pg: &Page| tags_on(prj, pg).any(&moved) || pg.symbols.iter().any(|s| functions.contains(&s.function));
+    let released = Refusal::of(prj, prj.pages.iter().filter(|pg| out.pages.contains(&pg.id) || changes(pg)).map(|pg| pg.id));
     if !released.is_empty() {
         return Err(released.refuse());
     }
     structure::refuse_pages_alike(prj, &renamed)?;
     Ok(out)
+}
+
+/// Whether `s` is a further placement of a function that has the tag for both.
+fn follows(prj: &Project, s: &SymbolInst) -> bool {
+    s.is_placement() && prj.function_place(s).is_some()
 }
 
 /// The devices of the symbols on the pages `renamed` gives.
@@ -94,7 +102,7 @@ fn plan_devices(prj: &Project, rename: &PageRename, renamed: &dyn Fn(&Page) -> O
     let mut staying: BTreeSet<&str> = BTreeSet::new();
     for pg in prj.pages.iter() {
         let page = renamed(pg);
-        for s in pg.symbols.iter().filter(|s| !s.tag.is_empty() && !s.is_cable_symbol()) {
+        for s in pg.symbols.iter().filter(|s| !s.tag.is_empty() && !s.is_cable_symbol() && !follows(prj, s)) {
             let new = page.as_ref().filter(|_| structure::Dt::parse(&s.tag).get(rename.aspect) == rename.old).map(|page| {
                 let tag = structure::complete_at(page, s.pos, &structure::relative_at(pg, s.pos, &s.tag));
                 prj.structures.identity(kinds.get(&s.tag), &tag)

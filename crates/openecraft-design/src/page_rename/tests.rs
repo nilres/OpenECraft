@@ -151,3 +151,23 @@ fn a_document_kind_changes_on_these_pages_alone() {
     assert_eq!(rename_code(&mut prj, &BTreeSet::from([1, 3]), kind, "EFS", "EMA"), Ok(2));
     assert_eq!(prj.pages.iter().map(|p| kind.of(p)).collect::<Vec<_>>(), ["EMA", "EFS", "EMA"]);
 }
+
+#[test]
+fn a_piece_of_a_terminal_follows_its_function_and_does_not_take_it_along() {
+    let mut prj = project();
+    // -X1:1 lies on the first page with a piece on the third, -X2:1 on the third with a piece on the first.
+    for (page, id, tag, function) in [(0, 110, "=A1+C1-X1", 0), (2, 310, "=A1+C1-X1", 110), (2, 311, "=A1+C1-X2", 0), (0, 111, "=A1+C1-X2", 311)] {
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "terminal".into(), tag: tag.into(), function, piece: function != 0, pos: p(id as f32, 80.0), ..Default::default() });
+    }
+    let step = rename(&[1], Aspect::Function, "A1", "A3");
+    let made = plan(&prj, &step).unwrap();
+    assert!(made.devices.contains(&("=A1+C1-X1".to_string(), "=A3+C1-X1".to_string())), "{made:?}");
+    assert!(made.devices.iter().chain(&made.separated).all(|(from, _)| from != "=A1+C1-X2"), "{made:?}");
+    let mut done = prj.clone();
+    apply(&mut done, &step, false).unwrap();
+    let tag = |id: u64| done.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).unwrap().tag.to_string();
+    assert_eq!([110, 310, 311, 111].map(tag), ["=A3+C1-X1", "=A3+C1-X1", "=A1+C1-X2", "=A1+C1-X2"]);
+    // The piece on the third page would get another tag.
+    prj.pages[2].locked = true;
+    assert!(plan(&prj, &step).is_err());
+}
