@@ -110,6 +110,7 @@ pub mod electrical_ui;
 pub mod inspection_ui;
 pub mod plc_ui;
 pub mod plugins_ui;
+pub mod export_profile_ui;
 pub mod records_ui;
 pub mod label_schemes_ui;
 pub mod machining_ui;

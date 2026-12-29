@@ -352,3 +352,16 @@ fn an_export_profile_keeps_no_password() {
     assert!(put_profile(&mut prj, profile).is_err());
     assert!(prj.integration.export_profiles[0].options.is_empty());
 }
+
+#[test]
+fn an_export_profile_keeps_the_empty_options_that_say_something() {
+    let mut prj = Project::default();
+    let options = [("style", ""), ("since", " "), ("page", ""), ("scale", "")].map(|(k, v)| (k.to_string(), v.to_string())).into();
+    put_profile(&mut prj, ExportProfile { name: "All".into(), exporter: "dxf".into(), options, ..Default::default() }).unwrap();
+    let p = &prj.integration.export_profiles[0];
+    assert_eq!(p.options.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect::<Vec<_>>(), [("page", ""), ("since", ""), ("style", "")]);
+    let params = ["page", "since", "style"].map(|n| openecraft_base::params::optional(n, openecraft_base::params::Kind::Str, ""));
+    let args = profile_args(p, &params).unwrap();
+    assert!(!args.contains_key("page"), "all pages: {args:?}");
+    assert_eq!((args["style"].as_str(), args["since"].as_str()), (Some(""), Some("")));
+}
