@@ -548,7 +548,8 @@ comprobación *Sentidos de los puntos de interrupción*
 de un punto definido como entrante en la primera página de su nombre o como saliente en la
 última, y de uno cuya página siguiente (o anterior) del nombre no tiene ningún punto que entre
 (salga) allí; los puntos de la primera página cuentan como salientes y los de la última como
-entrantes, sea cual sea su flecha. Los puntos de interrupción sin contraparte y los símbolos no definidos los
+entrantes, sea cual sea su flecha, salvo si esa página tiene puntos de ambos sentidos: entonces un punto
+que sigue desde la última página aún no tiene contraparte. Los puntos de interrupción sin contraparte y los símbolos no definidos los
 notifica la comprobación *Dispositivos y puntos de conexión*.
 
 **Sintaxis de los identificadores de dispositivo** (`tag_syntax`). Unos ajustes fijan

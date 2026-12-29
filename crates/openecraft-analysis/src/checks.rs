@@ -822,6 +822,14 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
             if let Some(l) = locs.iter().find(|l| idx.interruption_targets(prj, name, l.sym_id).is_empty()) {
                 v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
             }
+        } else if prj.xref.interruptions == InterruptionMode::Chain {
+            // A point that goes on from the last page, or comes in on the first; one set to that is a finding of `interruption_directions`.
+            let set = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).is_some_and(|s| openecraft_core::references::chain_direction(prj, s).is_some());
+            // The points between always have a page before and after them: a potential runs over every page.
+            let (first, last) = locs.iter().fold((usize::MAX, 0), |(a, b), l| (a.min(l.page), b.max(l.page)));
+            for l in locs.iter().filter(|l| (l.page == first || l.page == last) && !set(l) && idx.interruption_targets(prj, name, l.sym_id).is_empty()) {
+                v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
+            }
         }
     }
     for (pi, pg) in prj.pages.iter().enumerate() {
