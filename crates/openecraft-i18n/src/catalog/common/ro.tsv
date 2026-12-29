@@ -320,6 +320,7 @@ Identifying letter	Literă de identificare
 Illuminance of the ceiling	Iluminarea tavanului
 Illuminance of the walls	Iluminarea pereților
 Image	Imagine
+Images (PNG, JPEG)	Imagini (PNG, JPEG)
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importă o configurație hardware PLC din AutomationML (de ex. exportată din TIA Portal): stații, module, adrese, subrețele, conexiuni de porturi și comentarii ale variabilelor
 Inch	Țol
@@ -1052,6 +1053,7 @@ strip {} mm, {}	dezizolare {} mm, {}
 the disk is full	discul este plin
 the file exists already	fișierul există deja
 this is a folder	acesta este un folder
+unknown	necunoscută
 yes	da
 {} %	{} %
 {} (spare)	{} (rezervă)

@@ -1079,6 +1079,7 @@ Last inspection	Последняя проверка
 Last revision	Последняя ревизия
 Latching	С фиксацией
 Latitude is within ±90° and longitude within ±180°	Широта лежит в пределах ±90°, а долгота — в пределах ±180°
+Layout {}	Лист {}
 Lead time (days)	Срок поставки (дни)
 Leakage current	Ток утечки
 Leakage line	Дренажная линия
@@ -2270,6 +2271,7 @@ Texts of further placements dropped, as their functions have others: {}	Текс
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
 The DXF file contains nothing that can be imported	Файл DXF не содержит ничего, что можно импортировать
+The DXF file is incomplete: its end is missing	Файл DXF неполный: отсутствует его конец
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	В документе FreeCAD нет устройств OpenECraft (объектов со свойством OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) используется более одного раза
 The KiCad symbol library has no symbols	В библиотеке символов KiCad нет символов
@@ -2307,6 +2309,7 @@ The demo project: PLC inputs and outputs, panel layout of the enclosure with rai
 The drawing has more than one symbol (block OEC_SYMBOL)	В чертеже более одного символа (блок OEC_SYMBOL)
 The drawing has more than {} MB	Чертёж больше {} МБ
 The drawing has more than {} objects	В чертеже более {} объектов
+The drawing has more than {} points	Чертёж содержит более {} точек
 The drawing of page {} cannot be read: {}	Не удаётся прочитать чертёж страницы {}: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Чертёж больше области чертежа листа (листов: {}): параметр подгонки уменьшает его
 The drawing refers to the block {}, which it does not define	Чертёж ссылается на блок {}, который в нём не определён
@@ -2658,6 +2661,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Т
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Где продолжаются провода, заканчивающиеся на ссылке ({}): ни одна ссылка другого листа не указывает обратно
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Какая ссылка продолжает провод на другом листе: пар ссылок, соединённых по порядку: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Кто утвердил последнее изменение (проверка); {rev.2.approved_by}: предыдущее
+Whole drawing	Весь чертёж
 Width (mm)	Ширина (мм)
 Winding connection	Схема соединения обмоток
 Wire assigned to unknown cable {}	Провод назначен неизвестному кабелю {}

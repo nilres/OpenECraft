@@ -5,7 +5,7 @@
 use std::cell::Cell;
 
 thread_local! {
-    static COUNTS: Cell<Counts> = const { Cell::new(Counts { pages_compared: 0, pages_read: 0, projects_cloned: 0, pages_cloned: 0, fields_cloned: 0, rows_compared: 0, ids_synced: 0, ids_counted: 0, refs_settled: 0 }) };
+    static COUNTS: Cell<Counts> = const { Cell::new(Counts { pages_compared: 0, pages_read: 0, projects_cloned: 0, pages_cloned: 0, fields_cloned: 0, rows_compared: 0, ids_synced: 0, ids_counted: 0, refs_settled: 0, steps_searched: 0, cores_searched: 0 }) };
 }
 
 /// What was done since [`reset`] on this thread.
@@ -31,6 +31,11 @@ pub struct Counts {
     /// Walks of the whole project that settle the references to devices and cables (`Project::settle_device_refs`), as a
     /// step counts them.
     pub refs_settled: usize,
+    /// Steps whose objects were searched on every page, not on the pages the ops name alone (`Project::apply_step_on`).
+    pub steps_searched: usize,
+    /// Searches of the whole project, with its netlists, for cables that miss a cable gland after an edit
+    /// (`routing3d::glands::follow`).
+    pub cores_searched: usize,
 }
 
 fn update(f: impl FnOnce(&mut Counts)) {
@@ -84,4 +89,12 @@ pub fn counted_ids() {
 
 pub fn settled_refs() {
     update(|c| c.refs_settled += 1);
+}
+
+pub fn searched_step() {
+    update(|c| c.steps_searched += 1);
+}
+
+pub fn searched_cores() {
+    update(|c| c.cores_searched += 1);
 }

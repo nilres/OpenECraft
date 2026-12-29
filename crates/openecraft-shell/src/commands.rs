@@ -25,6 +25,7 @@ pub enum Cmd {
     SaveAsSplit,
     SaveAsProjectTemplate,
     CopyProject,
+    RescueCopy,
     ShareLink,
     CloseProject,
     CheckInVault,
@@ -667,6 +668,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones")),
     d(C::CopyProject, "copy_project", tr_const!("Copy project…"), I::Copy)
         .tip(tr_const!("Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages")),
+    d(C::RescueCopy, "rescue_copy", tr_const!("Rescue copy…"), I::Copy)
+        .tip(tr_const!("Saves a copy of a project that cannot be saved or opened because it holds numbers no file can hold: the open project, otherwise a file you choose")),
     d(C::ShareLink, "share_link", tr_const!("Copy share link"), I::Copy)
         .tip(tr_const!("Copies an address of the web editor that holds the whole project: whoever opens it sees the project in the browser, without a server or an account")),
     d(C::CloseProject, "close_project", tr_const!("Close project"), I::Close).keys("Ctrl+Shift+F4")

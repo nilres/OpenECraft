@@ -324,6 +324,7 @@ Identifying letter	Litera kodu
 Illuminance of the ceiling	Natężenie oświetlenia sufitu
 Illuminance of the walls	Natężenie oświetlenia ścian
 Image	Obraz
+Images (PNG, JPEG)	Obrazy (PNG, JPEG)
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje konfigurację sprzętową PLC z AutomationML (np. wyeksportowaną z TIA Portal): stacje, moduły, adresy, podsieci, połączenia portów i komentarze zmiennych
 Inch	Cal
@@ -1056,6 +1057,7 @@ strip {} mm, {}	odizolować {} mm, {}
 the disk is full	dysk jest pełny
 the file exists already	plik już istnieje
 this is a folder	to jest folder
+unknown	nieznana
 yes	tak
 {} %	{} %
 {} (spare)	{} (rezerwa)

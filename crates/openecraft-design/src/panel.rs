@@ -1057,6 +1057,12 @@ pub fn set_terminal_key(prj: &mut Project, tag: &str, id: u64, key: &str) -> Res
     refitting(prj, tag, |prj| crate::strips::set_key(prj, tag, id, key))
 }
 
+/// Gives terminals of strip `tag` a part ([`crate::strips::own_parts::set_part`]); the strip, if placed whole, takes
+/// the length of its blocks after it.
+pub fn set_terminal_part(prj: &mut Project, db: &crate::parts::PartsDb, tag: &str, ids: Option<&[u64]>, number: Option<&str>) -> Result<Vec<String>, String> {
+    refitting(prj, tag, |prj| crate::strips::own_parts::set_part(prj, db, tag, ids, number))
+}
+
 /// Gives terminal symbol `(page, sym)` of strip `tag` the designation `new` as the terminal
 /// strip window does ([`crate::strips::relabel`]); the strip, if placed whole, takes the
 /// length of its blocks after it.

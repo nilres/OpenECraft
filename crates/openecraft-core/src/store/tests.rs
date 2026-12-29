@@ -340,7 +340,7 @@ fn a_folder_commit_keeps_embedded_files_beside_changes_of_other_programs() {
 fn the_original_is_kept_under_a_name_of_its_own() {
     let dir = temp_dir("backup-names");
     let file = dir.join("old.oec");
-    let conv = Conversion { from: 0.into(), steps: Vec::new() };
+    let conv = Conversion { from: 0.into(), steps: Vec::new(), notes: Vec::new() };
     std::fs::write(&file, "now").unwrap();
     std::fs::write(dir.join("old.oec.format0.bak"), "another original").unwrap();
     // The bytes as they were read, not as the file is now.
@@ -352,7 +352,7 @@ fn the_original_is_kept_under_a_name_of_its_own() {
     assert_eq!(backup_path(&file, 0.into(), b"read").unwrap(), kept);
     assert_eq!(backup_original(&file, &conv, Some(b"read")).unwrap(), Some(kept));
     // Nothing converted: nothing read or written.
-    assert_eq!(backup_original(&dir.join("missing.oec"), &Conversion { from: crate::model::FORMAT, steps: Vec::new() }, None).unwrap(), None);
+    assert_eq!(backup_original(&dir.join("missing.oec"), &Conversion { from: crate::model::FORMAT, steps: Vec::new(), notes: Vec::new() }, None).unwrap(), None);
     // A file that is gone needs no copy; one that cannot be read refuses.
     assert_eq!(backup_original(&dir.join("missing.oec"), &conv, None).unwrap(), None);
     std::fs::create_dir_all(dir.join("folder.oec")).unwrap();

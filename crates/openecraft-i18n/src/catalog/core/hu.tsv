@@ -1079,6 +1079,7 @@ Last inspection	Utolsó felülvizsgálat
 Last revision	Utolsó revízió
 Latching	Reteszelő
 Latitude is within ±90° and longitude within ±180°	A szélesség ±90°, a hosszúság ±180° között van
+Layout {}	Elrendezés {}
 Lead time (days)	Szállítási idő (nap)
 Leakage current	Szivárgási áram
 Leakage line	Szivárgóolaj-vezeték
@@ -2269,6 +2270,7 @@ Texts of further placements dropped, as their functions have others: {}	További
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} 3D-makró a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The DXF file contains nothing that can be imported	A DXF-fájl nem tartalmaz importálható elemet
+The DXF file is incomplete: its end is missing	A DXF-fájl hiányos: a vége hiányzik
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	A FreeCAD-dokumentum nem tartalmaz OpenECraft-készülékeket (OEC_Tag tulajdonságú objektumokat)
 The ID {} ({}) is used more than once	A(z) {} ({}) azonosítót többször használják
 The KiCad symbol library has no symbols	A KiCad szimbólumkönyvtár nem tartalmaz szimbólumokat
@@ -2306,6 +2308,7 @@ The demo project: PLC inputs and outputs, panel layout of the enclosure with rai
 The drawing has more than one symbol (block OEC_SYMBOL)	A rajzban egynél több szimbólum van (OEC_SYMBOL blokk)
 The drawing has more than {} MB	A rajz nagyobb, mint {} MB
 The drawing has more than {} objects	A rajzban több mint {} objektum van
+The drawing has more than {} points	A rajz több mint {} pontot tartalmaz
 The drawing of page {} cannot be read: {}	A(z) {} oldal rajza nem olvasható: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} lap rajza nagyobb az oldal rajzterületénél: az illesztés opció lekicsinyíti
 The drawing refers to the block {}, which it does not define	A rajz a(z) {} blokkra hivatkozik, amelyet nem definiál
@@ -2657,6 +2660,7 @@ What the floor plan sheets draw beside their rooms, such as legends and notes	Am
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hol folytatódik {} hivatkozáson végződő vezeték: a másik lap egyik hivatkozása sem mutat vissza
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Melyik hivatkozás folytat egy vezetéket a másik lapon: {} hivatkozáspár a sorrendje szerint lett összekötve
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Ki hagyta jóvá az utolsó revíziót (ellenőrzés); {rev.2.approved_by}: az azt megelőzőt
+Whole drawing	Teljes rajz
 Width (mm)	Szélesség (mm)
 Winding connection	Tekercskapcsolás
 Wire assigned to unknown cable {}	A vezeték ismeretlen kábelhez van rendelve: {}

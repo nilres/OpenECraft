@@ -4,7 +4,7 @@
 (no product group)	(keine Produktgruppe)	(aucun groupe de produits)	(sin grupo de productos)
 (no supplier)	(kein Lieferant)	(aucun fournisseur)	(sin proveedor)
 2D front view	2D-Frontansicht	Vue de face 2D	Vista frontal 2D
-2D front view (SVG)	2D-Frontansicht (SVG)	Vue de face 2D (SVG)	Vista frontal 2D (SVG)
+2D front view (SVG, DXF)	2D-Frontansicht (SVG, DXF)	Vue de face 2D (SVG, DXF)	Vista frontal 2D (SVG, DXF)
 3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	3D-Modell (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	Modèle 3D (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)	Modelo 3D (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)
 A part that requires the list brings all its accessories; otherwise one of them has to be chosen	Ein Artikel, der die Liste erfordert, bringt ihr gesamtes Zubehör mit; sonst muss eines davon gewählt werden	Un article qui exige la liste apporte tous ses accessoires ; sinon il faut en choisir un	Un artículo que requiere la lista trae todos sus accesorios; si no, hay que elegir uno
 A project shows the texts in its language; without one those above.	Ein Projekt zeigt die Texte in seiner Sprache; ohne solche die obigen.	Un projet affiche les textes dans sa langue ; sinon ceux ci-dessus.	Un proyecto muestra los textos en su idioma; si no los hay, los de arriba.
@@ -88,8 +88,9 @@ How deep the opening for the conductor is from the connection point: a longer fe
 How far the wire is tilted to the front (one to the front: to the side it is turned to); negative: to the mounting surface	Wie weit die Leitung nach vorn gekippt ist (bei „nach vorne“: zu der Seite, zu der sie gedreht ist); negativ: zur Montagefläche	De combien le fil est incliné vers l'avant (pour « vers l'avant » : du côté vers lequel il est tourné) ; négatif : vers la surface de montage	Cuánto está inclinado el hilo hacia delante (si sale hacia delante: hacia el lado al que está girado); negativo: hacia la superficie de montaje
 Identifying letter of devices using this part (K, Q, S …)	Kennbuchstabe von Betriebsmitteln mit diesem Artikel (K, Q, S …)	Lettre d'identification des appareils utilisant cet article (K, Q, S …)	Letra identificativa de los dispositivos que usan este artículo (K, Q, S …)
 Import LDT / IES…	LDT / IES importieren…	Importer LDT / IES…	Importar LDT / IES…
+Import PNG / JPG…	PNG / JPG importieren…	Importer PNG / JPG…	Importar PNG / JPG…
 Import STL / OBJ / STEP / IGES / IFC / JT…	STL / OBJ / STEP / IGES / IFC / JT importieren…	Importer STL / OBJ / STEP / IGES / IFC / JT…	Importar STL / OBJ / STEP / IGES / IFC / JT…
-Import SVG…	SVG importieren…	Importer SVG…	Importar SVG…
+Import SVG / DXF…	SVG / DXF importieren…	Importer SVG / DXF…	Importar SVG / DXF…
 Import its model…	Ihr Modell importieren…	Importer son modèle…	Importar su modelo…
 Import macro…	Makro importieren…	Importer une macro…	Importar macro…
 In the door in front of the part when it is mounted on the mounting plate	In der Tür vor dem Artikel, wenn er auf der Montageplatte montiert ist	Dans la porte devant l'article lorsqu'il est monté sur la plaque de montage	En la puerta delante del artículo cuando está montado en la placa de montaje
@@ -151,6 +152,7 @@ Plain http:// goes only to this computer; every other server is reached over htt
 Plan symbol	Plansymbol	Symbole de plan	Símbolo de plano
 Prices / other	Preise / Sonstiges	Prix / divers	Precios / otros
 Prices of the lists in other currencies. No price is converted: a project shows a part without a price in its currency as not priced.	Preise der Listen in anderen Währungen. Kein Preis wird umgerechnet: Ein Projekt zeigt einen Artikel ohne Preis in seiner Währung als ohne Preis.	Prix des listes dans d'autres devises. Aucun prix n'est converti : un projet affiche un article sans prix dans sa devise comme sans prix.	Precios de las listas en otras monedas. Ningún precio se convierte: un proyecto muestra un artículo sin precio en su moneda como sin precio.
+Product picture	Produktbild	Image du produit	Imagen del producto
 Remember sign-in	Anmeldung speichern	Mémoriser la connexion	Recordar el inicio de sesión
 Remember token on this computer	Token auf diesem Computer speichern	Mémoriser le jeton sur cet ordinateur	Recordar el token en este equipo
 Remove all	Alle entfernen	Tout supprimer	Quitar todos
@@ -168,6 +170,7 @@ Require encryption	Verschlüsselung erzwingen	Exiger le chiffrement	Exigir cifra
 Restricted areas: {}	Sperrflächen: {}	Zones interdites : {}	Zonas restringidas: {}
 Retake screenshot	Bildschirmfoto neu aufnehmen	Reprendre la capture d'écran	Repetir la captura de pantalla
 Review your report on GitHub and submit it there.	Prüfen Sie Ihren Bericht auf GitHub und senden Sie ihn dort ab.	Vérifiez votre rapport sur GitHub et envoyez-le là-bas.	Revise su informe en GitHub y envíelo allí.
+Rotate 90°	Um 90° drehen	Pivoter de 90°	Girar 90°
 Rotate 90°:	Um 90° drehen:	Pivoter de 90° :	Girar 90°:
 Save screenshot…	Bildschirmfoto speichern…	Enregistrer la capture d'écran…	Guardar la captura de pantalla…
 Save the file	Datei speichern	Enregistrer le fichier	Guardar el archivo
@@ -177,6 +180,7 @@ Saved the library {}	Bibliothek {} gespeichert	Bibliothèque {} enregistrée	Bib
 Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Speichert die Anmeldung sicher für diesen Windows-Benutzer; OpenECraft, die Befehlszeile und MCP verwenden sie. Abmelden entfernt sie.	Enregistre la connexion de façon sécurisée pour cet utilisateur Windows ; OpenECraft, la ligne de commande et MCP l'utilisent. La déconnexion la supprime.	Guarda el inicio de sesión de forma segura para este usuario de Windows; OpenECraft, la línea de comandos y MCP lo usan. Cerrar la sesión lo elimina.
 Saving favorites…	Favoriten werden gespeichert…	Enregistrement des favoris…	Guardando favoritos…
 Saving {}…	{} wird gespeichert …	Enregistrement de {}…	Guardando {}…
+Scale to the width of the part	Auf die Breite des Artikels skalieren	Mettre à l'échelle de la largeur de l'article	Escalar al ancho del artículo
 Scale ×	Maßstab ×	Échelle ×	Escala ×
 Screenshot (optional)	Bildschirmfoto (optional)	Capture d'écran (facultatif)	Captura de pantalla (opcional)
 Screenshot copied. Paste it into the GitHub issue form.	Bildschirmfoto kopiert. Fügen Sie es in das GitHub-Formular ein.	Capture d'écran copiée. Collez-la dans le formulaire de ticket GitHub.	Captura de pantalla copiada. Péguela en el formulario de incidencia de GitHub.
@@ -205,6 +209,7 @@ The address of the server and your settings are kept in your user folder on this
 The archived copy needs a web address (http, https)	Die archivierte Kopie braucht eine Webadresse (http, https)	La copie archivée doit être une adresse web (http, https)	La copia archivada necesita una dirección web (http, https)
 The base part is not in this parts list	Der Basisartikel ist nicht in dieser Artikelliste	L'article de base n'est pas dans cette liste d'articles	El artículo base no está en esta lista de artículos
 The base part, whose file keeps this part with only what differs. Where a field is that of the base, it follows the base.	Der Basisartikel, dessen Datei diesen Artikel nur mit dem hält, was abweicht. Ein Feld, das gleich dem des Basisartikels ist, folgt ihm.	L'article de base, dont le fichier garde cet article avec seulement ce qui diffère. Un champ égal à celui de l'article de base le suit.	El artículo base, cuyo archivo guarda este artículo solo con lo que difiere. Un campo igual al del artículo base lo sigue.
+The drawing ({} × {} mm) differs from the mounting data ({} × {} mm); it is stretched to the mounting data.	Die Zeichnung ({} × {} mm) weicht von den Montagedaten ({} × {} mm) ab; sie wird auf die Montagedaten gestreckt.	Le dessin ({} × {} mm) diffère des données de montage ({} × {} mm) ; il est étiré aux données de montage.	El dibujo ({} × {} mm) difiere de los datos de montaje ({} × {} mm); se estira a los datos de montaje.
 The editor connects only to the servers you set up: parts servers, project servers, the EPLAN Data Portal and Autodesk Vault receive your requests, your sign-in and what you save to them. Their operators have privacy notices of their own.	Der Editor verbindet sich nur mit den Servern, die Sie einrichten: Artikelserver, Projektserver, das EPLAN Data Portal und Autodesk Vault erhalten Ihre Anfragen, Ihre Anmeldung und das, was Sie dort speichern. Deren Betreiber haben eigene Datenschutzerklärungen.	L'éditeur ne se connecte qu'aux serveurs que vous configurez : les serveurs d'articles, les serveurs de projets, l'EPLAN Data Portal et Autodesk Vault reçoivent vos requêtes, votre connexion et ce que vous y enregistrez. Leurs exploitants ont leurs propres déclarations de confidentialité.	El editor solo se conecta a los servidores que usted configura: los servidores de artículos, los servidores de proyectos, el EPLAN Data Portal y Autodesk Vault reciben sus solicitudes, su inicio de sesión y lo que guarda en ellos. Sus operadores tienen avisos de privacidad propios.
 The file does not hold exactly one window macro	Die Datei enthält nicht genau ein Fenstermakro	Le fichier ne contient pas exactement une macro de fenêtre	El archivo no contiene exactamente una macro de ventana
 The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it	Die Datei des Herstellers mit dem Licht, das eine Leuchte in jede Richtung abgibt; die Lichtberechnung verwendet sie	Le fichier du fabricant avec la lumière qu'un luminaire émet dans chaque direction ; le calcul d'éclairage l'utilise	El archivo del fabricante con la luz que una luminaria emite en cada dirección; el cálculo de iluminación lo utiliza
@@ -235,16 +240,19 @@ Turn the model so that its front faces the viewer (+Z) and its top is +Y	Drehe d
 Turn the view 90° to the left	Ansicht um 90° nach links drehen	Tourner la vue de 90° vers la gauche	Girar la vista 90° a la izquierda
 Turn the view 90° to the right	Ansicht um 90° nach rechts drehen	Tourner la vue de 90° vers la droite	Girar la vista 90° a la derecha
 Turned	Gedreht	Tourné	Girado
+Turns the front view clockwise	Dreht die Frontansicht im Uhrzeigersinn	Tourne la vue de face dans le sens horaire	Gira la vista frontal en sentido horario
 Uploaded {} parts, server revision {}	{} Artikel hochgeladen, Server-Revision {}	{} articles envoyés, révision du serveur {}	{} artículos subidos, revisión del servidor {}
 Uploaded {} parts, server revision {}; not uploaded: {}	{} Artikel hochgeladen, Serverrevision {}; nicht hochgeladen: {}	{} articles envoyés, révision du serveur {} ; non envoyés : {}	{} artículos subidos, revisión del servidor {}; no subidos: {}
 Uploading parts file…	Artikeldatei wird hochgeladen …	Envoi du fichier d'articles…	Subiendo archivo de artículos…
 Uploading {} parts…	{} Artikel werden hochgeladen …	Envoi de {} articles…	Subiendo {} artículos…
+Use drawing size as mounting data	Zeichnungsgröße als Montagedaten übernehmen	Utiliser la taille du dessin comme données de montage	Usar el tamaño del dibujo como datos de montaje
 Use generated connection points again	Wieder erzeugte Anschlüsse verwenden	Utiliser à nouveau les points de connexion générés	Volver a usar los puntos de conexión generados
 Use macros	Makros übernehmen	Utiliser les macros	Usar macros
 Use model size as mounting data	Modellgröße als Montagedaten übernehmen	Utiliser la taille du modèle comme données de montage	Usar el tamaño del modelo como datos de montaje
 Variant ID	Varianten-ID	ID de variante	ID de variante
 Variant of	Variante von	Variante de	Variante de
 Variant rule	Variantenregel	Règle de variante	Regla de variante
+View of the drawing:	Ansicht der Zeichnung:	Vue du dessin :	Vista del dibujo:
 Voltage / current	Spannung / Strom	Tension / courant	Tensión / corriente
 WALL	WAND	MUR	PARED
 Wall mounting	Wandmontage	Montage mural	Montaje mural
@@ -264,6 +272,7 @@ changes with token	Änderungen mit Token	modifications avec jeton	cambios con to
 created in your EPLAN account (ePulse)	in Ihrem EPLAN-Konto (ePulse) erstellt	créé dans votre compte EPLAN (ePulse)	creado en su cuenta EPLAN (ePulse)
 down	nach unten	vers le bas	hacia abajo
 e.g. 25.4 for models in inch, 1000 for models in metres	z. B. 25,4 für Modelle in Zoll, 1000 für Modelle in Metern	p. ex. 25,4 pour des modèles en pouces, 1000 pour des modèles en mètres	p. ej. 25,4 para modelos en pulgadas, 1000 para modelos en metros
+e.g. for a drawing in inch that names no unit	z. B. für eine Zeichnung in Zoll, die keine Einheit nennt	p. ex. pour un dessin en pouces qui n'indique pas d'unité	p. ej. para un dibujo en pulgadas que no indica unidad
 from {} mm²	ab {} mm²	à partir de {} mm²	desde {} mm²
 no 2D model	kein 2D-Modell	pas de modèle 2D	sin modelo 2D
 no mounting data	keine Montagedaten	pas de données de montage	sin datos de montaje
@@ -297,6 +306,7 @@ up to {} mm²	bis {} mm²	jusqu'à {} mm²	hasta {} mm²
 {} × {} mm, {} elements	{} × {} mm, {} Elemente	{} × {} mm, {} éléments	{} × {} mm, {} elementos
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} Elemente, aus dem EPLAN-Makro des Artikels	{} × {} mm, {} éléments, issus de la macro EPLAN de l'article	{} × {} mm, {} elementos, de la macro EPLAN del artículo
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} Dreiecke	{} × {} × {} mm, {} triangles	{} × {} × {} mm, {} triángulos
+{} – not imported: {}	{} – nicht importiert: {}	{} – non importé : {}	{} – no importado: {}
 {} – unreadable faces left out: {}	{} – nicht lesbare Flächen ausgelassen: {}	{} – faces illisibles omises : {}	{} – caras ilegibles omitidas: {}
 {} – {} mm²	{} – {} mm²	{} – {} mm²	{} – {} mm²
 {}, {} wires per connection point	{}, {} Leiter je Anschluss	{}, {} fils par point de connexion	{}, {} cables por punto de conexión
@@ -305,6 +315,7 @@ up to {} mm²	bis {} mm²	jusqu'à {} mm²	hasta {} mm²
 {}: light distribution with {} lm assigned to {}	{}: Lichtverteilung mit {} lm wurde {} zugewiesen	{} : distribution lumineuse de {} lm affectée à {}	{}: distribución luminosa de {} lm asignada a {}
 {}: macro {} assigned to {}	{}: Makro {} dem Artikel {} zugewiesen	{} : macro {} affectée à {}	{}: macro {} asignada a {}
 {}: mounting plate of {} × {} mm for {}	{}: Montageplatte von {} × {} mm für {}	{} : plaque de montage de {} × {} mm pour {}	{}: placa de montaje de {} × {} mm para {}
+{}: product picture assigned to {}	{}: Produktbild {} zugewiesen	{} : image du produit attribuée à {}	{}: imagen del producto asignada a {}
 {}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate	{}: Das Modell ({} × {} × {} mm) passt nicht als Montageplatte in {}	{} : le modèle ({} × {} × {} mm) ne tient pas dans {} comme plaque de montage	{}: el modelo ({} × {} × {} mm) no cabe en {} como su placa de montaje
 ★ Favorites	★ Favoriten	★ Favoris	★ Favoritos
 ★ Remove from favorites	★ Aus Favoriten entfernen	★ Retirer des favoris	★ Quitar de favoritos

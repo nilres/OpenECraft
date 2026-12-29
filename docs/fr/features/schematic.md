@@ -937,6 +937,14 @@ contenir n'importe quel caractère ; un fichier nommé d'après lui reçoit `_` 
 des caractères que les systèmes de fichiers refusent et de `;` (`\ / : * ? " < > | ;`),
 et la ligne de commande refuse un nom donné au fichier d'une copie qui en contient un,
 avec la liste de ces caractères. Rien n'est écrasé.
+*Fichier › Copie de secours…* enregistre une copie d'un projet qui ne peut pas être
+enregistré ou ouvert parce qu'il contient des nombres qu'aucun fichier ne peut contenir
+(NaN, infini, trop grand pour le champ) : le projet ouvert, sinon un fichier que vous
+choisissez ; un projet qui ne s'ouvre pas pour cette raison la propose de lui-même. Ce qui
+est dessiné reçoit la valeur par défaut de son champ, une valeur qui peut être « non
+définie » n'est pas définie, et toute autre valeur est demandée. La copie énumère ce qui a
+été remplacé dans sa propriété de projet `Replaced values` ; ligne de commande :
+`rescue_project`.
 
 ## Enregistrement
 
