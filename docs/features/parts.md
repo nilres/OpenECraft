@@ -110,6 +110,13 @@ used, so a large database opens quickly.
   `assembly_cycle` reports a part that contains itself through its assemblies. EPLAN XML
   and EDZ files give the components from `<assemblyposition>` and `<moduleposition>`
   (`count`); the EPLAN XML export writes them as `<assemblyposition>`.
+- **Modules**: an assembly whose components name devices is a module. Beside a component on the tab
+  *Accessories* stands the tag of its device within the module (`-K1`; CSV `NUM:2@-K1`, command
+  `set_part_components`). The macro of the part holds the device of the module (a device box `-A1`)
+  and the devices nested in it (`-A1-K1`). Placing the part gives each of them its part, also in a
+  module inside the module. The bill of materials counts these parts once, as components of the
+  module. The check `module_devices` names a nested device that is missing, has no part or has another
+  one; its quick fix (command `distribute_module`) gives the devices without a part theirs.
 - **Variants**: a part can be a variant of another (*Variant of* on the tab *Data portal*,
   `variant_of` in the part data, with the *Variant ID* `variant`). The file of the base part
   holds all its variants, each with its ID, its part number and only the fields that differ;

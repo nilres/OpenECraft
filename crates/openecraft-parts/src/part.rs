@@ -407,32 +407,41 @@ impl From<StoredTemplate> for FunctionTemplate {
     }
 }
 
-/// A part of an assembly with its quantity per assembly.
+/// A part of an assembly with its quantity per assembly. One that names a device makes the assembly a module
+/// (roadmap F04.13): the part is that of a device nested in the device of the module.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Component {
     pub number: String,
     pub quantity: f32,
+    /// The tag of the device within the module that has the part (`-K1` for `-A1-K1`); empty: a part of the assembly alone.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub tag: String,
 }
 
 impl Default for Component {
     fn default() -> Self {
-        Component { number: String::new(), quantity: 1.0 }
+        Component { number: String::new(), quantity: 1.0, tag: String::new() }
     }
 }
 
-/// `NUM:2|NUM2:1` (quantity 1 may be left out).
+/// `NUM:2|NUM2:1` (quantity 1 may be left out); the part of a device of a module with its tag: `NUM:2@-K1`.
 pub fn components_to_text(c: &[Component]) -> String {
-    c.iter().map(|c| if c.quantity == 1.0 { c.number.clone() } else { format!("{}:{}", c.number, c.quantity) }).collect::<Vec<_>>().join("|")
+    let count = |c: &Component| if c.quantity == 1.0 { c.number.clone() } else { format!("{}:{}", c.number, c.quantity) };
+    c.iter().map(|c| if c.tag.is_empty() { count(c) } else { format!("{}@{}", count(c), c.tag) }).collect::<Vec<_>>().join("|")
 }
 
 pub fn components_from_text(s: &str) -> Vec<Component> {
     s.split('|')
         .map(str::trim)
         .filter(|x| !x.is_empty())
-        .map(|x| match x.rsplit_once(':') {
-            Some((n, q)) if q.trim().replace(',', ".").parse::<f32>().is_ok_and(f32::is_finite) => Component { number: n.trim().to_string(), quantity: q.trim().replace(',', ".").parse().unwrap_or(1.0) },
-            _ => Component { number: x.to_string(), quantity: 1.0 },
+        .map(|x| {
+            // The tag starts with its dash, so that a part number with an @ stays whole.
+            let (x, tag) = x.rsplit_once("@-").map_or((x, String::new()), |(x, tag)| (x.trim(), format!("-{}", tag.trim())));
+            match x.rsplit_once(':') {
+                Some((n, q)) if q.trim().replace(',', ".").parse::<f32>().is_ok_and(f32::is_finite) => Component { number: n.trim().to_string(), quantity: q.trim().replace(',', ".").parse().unwrap_or(1.0), tag },
+                _ => Component { number: x.to_string(), quantity: 1.0, tag },
+            }
         })
         .collect()
 }

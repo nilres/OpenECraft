@@ -766,7 +766,7 @@ fn read_components(part: &mut Part, el: &Element, variant: Option<&Element>, num
             .filter_map(|p| {
                 let number = number_of(numbers, attr(p, "partnr")?.trim(), attr(p, "variant").unwrap_or_default());
                 let count = num(attr(p, "count"));
-                Some(Component { number, quantity: if count > 0.0 { count } else { 1.0 } })
+                Some(Component { number, quantity: if count > 0.0 { count } else { 1.0 }, ..Default::default() })
             })
             .filter(|c| !c.number.is_empty())
             .collect()

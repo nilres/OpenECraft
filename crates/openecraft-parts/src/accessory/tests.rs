@@ -41,7 +41,7 @@ fn mounts_read_keys_and_names() {
 
 #[test]
 fn a_list_fits_its_accessories_to_the_parts_that_refer_to_it() {
-    let list = Part { components: vec![crate::Component { number: "A".into(), quantity: 2.0 }], ..new_list("LIST.1".into(), "Contacts") };
+    let list = Part { components: vec![crate::Component { number: "A".into(), quantity: 2.0, ..Default::default() }], ..new_list("LIST.1".into(), "Contacts") };
     let parts = vec![part("M1", &["LIST.1"], &[]), part("M2", &["LIST.1"], &[]), part("M3", &[], &[]), part("A", &[], &[]), list];
     let find = |n: &str| parts.iter().find(|p| p.number == n);
     assert!(fits_with(&parts[3], &parts[0], &find) && !fits_with(&parts[3], &parts[2], &find) && !fits(&parts[3], &parts[0]));
@@ -58,7 +58,7 @@ fn a_list_fits_its_accessories_to_the_parts_that_refer_to_it() {
 fn a_list_is_kept_in_json_and_csv_and_a_part_of_an_older_file_is_none() {
     let old: Part = serde_json::from_str(r#"{"number":"A","accessories":["B"]}"#).unwrap();
     assert!(!old.is_accessory_list() && !serde_json::to_string(&old).unwrap().contains("accessory_list"));
-    let list = Part { accessory_list: AccessoryList::Complete, components: vec![crate::Component { number: "A".into(), quantity: 1.0 }], ..new_list("LIST.1".into(), "Contacts") };
+    let list = Part { accessory_list: AccessoryList::Complete, components: vec![crate::Component { number: "A".into(), quantity: 1.0, ..Default::default() }], ..new_list("LIST.1".into(), "Contacts") };
     let back: Part = serde_json::from_str(&serde_json::to_string(&list).unwrap()).unwrap();
     assert_eq!(back, list);
     let back = crate::from_csv(&crate::to_csv(&[list.clone(), old])).unwrap();

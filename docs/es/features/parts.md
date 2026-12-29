@@ -130,6 +130,14 @@ rápido.
   contiene a sí mismo a través de sus conjuntos. Los archivos XML de EPLAN y EDZ dan los
   componentes a partir de `<assemblyposition>` y `<moduleposition>` (`count`); la
   exportación XML de EPLAN los escribe como `<assemblyposition>`.
+- **Módulos**: un conjunto cuyos componentes nombran equipos es un módulo. Junto a un componente de la
+  pestaña *Accesorios* está el identificador de su equipo dentro del módulo (`-K1`; CSV `NUM:2@-K1`,
+  comando `set_part_components`). La macro del artículo contiene el equipo del módulo (una caja de
+  dispositivo `-A1`) y los equipos anidados en él (`-A1-K1`). Al colocarlo, cada uno recibe su artículo,
+  también en un módulo dentro del módulo. La lista de materiales cuenta estos artículos una vez, como
+  componentes del módulo. La comprobación `module_devices` nombra un equipo anidado que falta, no
+  tiene artículo o tiene otro; su corrección rápida (comando `distribute_module`) da el suyo a los
+  equipos sin artículo.
 - **Variantes**: un artículo puede ser una variante de otro (*Variante de* en la pestaña
   *Portal de datos*, `variant_of` en los datos del artículo, con la *ID de variante*
   `variant`). El archivo del artículo base contiene todas sus variantes, cada una con su ID,

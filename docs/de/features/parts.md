@@ -123,6 +123,14 @@ wird, so öffnet sich auch eine große Datenbank schnell.
   Baugruppen selbst enthält. EPLAN-XML- und EDZ-Dateien liefern die Komponenten aus
   `<assemblyposition>` und `<moduleposition>` (`count`); der EPLAN-XML-Export schreibt sie
   als `<assemblyposition>`.
+- **Module**: Eine Baugruppe, deren Komponenten Betriebsmittel nennen, ist ein Modul. Neben einer
+  Komponente steht auf der Registerkarte *Zubehör* das Kennzeichen ihres Betriebsmittels im Modul
+  (`-K1`; CSV `NUM:2@-K1`, Befehl `set_part_components`). Das Makro des Artikels enthält das
+  Betriebsmittel des Moduls (eine Gerätebox `-A1`) und die darin geschachtelten (`-A1-K1`). Beim
+  Platzieren erhält jedes davon seinen Artikel, auch in einem Modul im Modul. Die Stückliste zählt
+  diese Artikel einmal, als Komponenten des Moduls. Die Prüfung `module_devices` nennt ein
+  geschachteltes Betriebsmittel, das fehlt, keinen oder einen anderen Artikel hat; ihre Schnellkorrektur
+  (Befehl `distribute_module`) gibt den Betriebsmitteln ohne Artikel den ihren.
 - **Varianten**: Ein Artikel kann eine Variante eines anderen sein (*Variante von* auf der
   Registerkarte *Data Portal*, `variant_of` in den Artikeldaten, mit der *Varianten-ID*
   `variant`). Die Datei des Basisartikels enthält alle seine Varianten, jede mit ihrer ID,

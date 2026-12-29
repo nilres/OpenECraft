@@ -11,6 +11,8 @@ use std::sync::OnceLock;
 
 mod lists;
 pub use lists::*;
+mod modules;
+pub use modules::*;
 
 /// The built-in catalog, built once (reports look up wiring material in it).
 pub fn catalog() -> &'static [Part] {

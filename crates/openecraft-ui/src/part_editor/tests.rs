@@ -523,3 +523,8 @@ fn the_graphics_tab_sets_the_default_symbol_variant_and_removes_others() {
     click(&mut part, &mut state, "Remove", 0);
     assert_eq!((part.eplan_variants.len(), part.eplan_choices.removed.contains("first")), (1, true));
 }
+
+#[test]
+fn the_tag_of_a_device_of_a_module_gets_its_dash() {
+    assert_eq!(["K1", " -K1 ", "--F1-X2", "K 1:2|", "", "-"].map(module_tag), ["-K1", "-K1", "-F1-X2", "-K12", "", ""]);
+}

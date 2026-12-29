@@ -67,7 +67,7 @@ fn a_function_keeps_its_template_before_its_designations() {
 #[test]
 fn a_part_brings_its_assembly_into_the_project() {
     let mut db = PartsDb::default();
-    let part = |number: &str, of: &[&str]| Part { number: number.into(), components: of.iter().map(|n| Component { number: n.to_string(), quantity: 2.0 }).collect(), ..Default::default() };
+    let part = |number: &str, of: &[&str]| Part { number: number.into(), components: of.iter().map(|n| Component { number: n.to_string(), quantity: 2.0, ..Default::default() }).collect(), ..Default::default() };
     // A cycle (T.C names T.A again) ends where a part is already there.
     for p in [part("T.A", &["T.B"]), part("T.B", &["T.C"]), part("T.C", &["T.A"]), part("T.OTHER", &[])] {
         db.upsert(p);
@@ -167,7 +167,7 @@ fn the_channels_of_a_plc_card_pair_by_their_index() {
 #[test]
 fn a_part_already_in_the_project_still_brings_its_assembly() {
     let mut db = PartsDb::default();
-    let part = |number: &str, of: &[&str]| Part { number: number.into(), components: of.iter().map(|n| Component { number: n.to_string(), quantity: 2.0 }).collect(), ..Default::default() };
+    let part = |number: &str, of: &[&str]| Part { number: number.into(), components: of.iter().map(|n| Component { number: n.to_string(), quantity: 2.0, ..Default::default() }).collect(), ..Default::default() };
     for p in [part("T.B", &["T.C"]), part("T.C", &[])] {
         db.upsert(p);
     }
@@ -352,7 +352,7 @@ fn selecting_a_part_adds_its_required_accessories_unless_told_not_to() {
 /// Roadmap 2.22 PR 4: the components of an assembly at any depth, each with its way down.
 #[test]
 fn assembly_rows_name_the_assemblies_a_component_is_in() {
-    let part = |number: &str, of: &[(&str, f32)]| Part { number: number.into(), components: of.iter().map(|(n, q)| Component { number: n.to_string(), quantity: *q }).collect(), ..Default::default() };
+    let part = |number: &str, of: &[(&str, f32)]| Part { number: number.into(), components: of.iter().map(|(n, q)| Component { number: n.to_string(), quantity: *q, ..Default::default() }).collect(), ..Default::default() };
     let mut prj = Project::default();
     // Deeper than the eight levels the expansion used to stop at.
     for i in 0..12 {

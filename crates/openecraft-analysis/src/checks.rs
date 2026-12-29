@@ -40,7 +40,7 @@ fn quick_fix(text: &'static str, with: &[&String], command: &str, args: Value) -
 /// languages, settings), else the trade of what it checks.
 pub fn trade_of(check: &str) -> &'static str {
     match check {
-        "assembly_cycle" | "variant_cycle" | "part_number_case" | "part_number_twice" | "part_properties" | "part_system_numbers" | "accessories" | "required_accessories" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "structure" | "irregular_tags" | "tag_adoption" | "tag_syntax"
+        "assembly_cycle" | "variant_cycle" | "part_number_case" | "part_number_twice" | "part_properties" | "part_system_numbers" | "accessories" | "required_accessories" | "module_devices" | "main_functions" | "integration" | "foreign_keys" | "record_references" | "structure" | "irregular_tags" | "tag_adoption" | "tag_syntax"
         | "representation_types" | "page_numbers" | "letter_codes" | "translations" | "readability" | "moved_lines" | "expensive_formats" | "standards"
         | "property_arrangements" | "preplanning" | "plot_frame_areas" | "values_at_disallowed_levels" | "item_numbers" | "open_tags" | "bill_numbers" | "monitored_parts" | "symbol_inputs" | "macro_values" | "stacked_symbols" | "beside_the_frame" | "missing_forms" | "form_contents" => "",
         "mounting_pages" | "duct_fill" | "climate" | "temperature_rise" | "enclosure_models" | "separation" | "mounting_marks" | "routing_3d" | "route_rules" | "door_crossings" | "drilling_patterns" | "drilling_data" => "mechanical",
@@ -57,6 +57,7 @@ pub fn builtin() -> Vec<Check> {
         reading("jumpered_open_points", tr_const!("Open connection points of terminals on a jumper"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| open_points(prj, rd.netlist(), true)).explained(tr_const!("A terminal on a jumper has a connection point without a wire. The jumper connects the terminal, so the open point is often intended. Fix: connect the point if a wire is missing; otherwise nothing has to be done.")),
         reading("accessories", tr_const!("Part accessories"), &[Area::Pages, Area::Rest, Area::Template, Area::Index], |prj, rd| check_accessories(prj, rd.index())).explained(tr_const!("A device has an accessory that its parts do not list as fitting. It may belong to another part or a former one. Fix: choose an accessory that fits the part, or add it to the accessories of the part.")),
         reading("required_accessories", tr_const!("Required accessories"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_required_accessories(prj, rd.index())).explained(tr_const!("The part of a device names an accessory it cannot do without, and the device does not have it, so it is missing in the bill of materials. Fix: add the accessory to the device, or correct the accessories of the part.")),
+        reading("module_devices", tr_const!("Devices of modules"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_module_devices(prj, rd.index())).explained(tr_const!("The part of a device is a module that has parts for the devices nested in it, and one of these devices is missing, has no part or has another one. The bill of materials counts the parts of the module as the module has them. Fix: place the device in the device of the module, give it the part of the module, or correct the components of the module.")),
         reading("main_functions", tr_const!("Main functions"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_main_functions(prj, rd.index())).explained(tr_const!("The device is in the device list or the panel layout with a part that has a main function (a coil, a circuit breaker, a lamp), or it is drawn on an overview page, but its main function is drawn nowhere. An item of the panel layout and an overview only show a main function. Fix: place the main function on a schematic page or in the single-line diagram, or delete the device if it is not needed.")),
         Check::declared("assembly_cycle", tr_const!("Assemblies that contain themselves"), |prj| prj.parts.iter().map(|p| (p.number.clone(), assembly_components(prj, p))).collect::<Vec<_>>(), |parts| check_assembly_cycles(parts)).explained(tr_const!("A part is an assembly that contains itself, directly or through one of its components, so its components cannot be counted. Fix: remove the part from the components that lead back to it.")),
         Check::declared("variant_cycle", tr_const!("Part variants that are their own base"), |prj| prj.parts.iter().map(|p| (p.number.clone(), if p.inherits() { p.variant_of.clone() } else { String::new() })).collect::<Vec<_>>(), |parts| check_variant_cycles(parts)).explained(tr_const!("A part is a variant of a part that is, in the end, a variant of it, so there is no base whose data the variants take. Fix: clear the base of one of the parts named.")),
@@ -904,6 +905,31 @@ fn check_required_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
                     .fixed_by(quick_fix(tr_const!("Add the required accessories to {}"), &[tag], "add_accessories", json!({ "tag": tag }))),
             };
             issues.push(issue.discriminated(format!("{part} {number}")));
+        }
+    }
+    issues
+}
+
+/// The devices nested in the device of a module without the part the module has for them (roadmap F04.13).
+fn check_module_devices(prj: &Project, idx: &Index) -> Vec<Issue> {
+    use openecraft_core::parts::{module_gaps, GapReason};
+    // Most projects have no module: their devices are not walked.
+    if !prj.parts.iter().chain(openecraft_core::parts::catalog()).any(|p| p.components.iter().any(|c| !c.tag.is_empty())) {
+        return Vec::new();
+    }
+    let mut issues = Vec::new();
+    let there = |tag: &str| idx.devices.contains_key(tag) || prj.devices.contains_key(tag);
+    let target = |tag: &str| idx.devices.get(tag).and_then(|d| d.mains.first().or(d.auxs.first()).or(d.others.first())).map(|l| (l.page, l.sym_id));
+    for tag in prj.devices.keys() {
+        for gap in module_gaps(prj, None, tag, &there) {
+            let (nested, number) = (&gap.at.tag, &gap.at.number);
+            let issue = match gap.reason {
+                GapReason::NoDevice => openecraft_core::issue!(Severity::Warning, target(tag), "{}: the module has the part {} for {}, which is not in the project", tag, number, nested),
+                GapReason::NoPart => openecraft_core::issue!(Severity::Warning, target(nested), "{}: lacks the part {} of the module {}", nested, number, tag)
+                    .fixed_by(quick_fix(tr_const!("Give the devices of the module {} their parts"), &[tag], "distribute_module", json!({ "tag": tag }))),
+                GapReason::OtherPart => openecraft_core::issue!(Severity::Warning, target(nested), "{}: has another part than {} of the module {}", nested, number, tag),
+            };
+            issues.push(issue.discriminated(format!("{nested} {number}")));
         }
     }
     issues

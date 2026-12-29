@@ -211,7 +211,8 @@ pub const PROP_IDS_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// A report block can keep a page for an empty result ([`report_blocks::ReportBlock::empty_page`], roadmap 2.33).
 /// The parts can have position numbers of the bill of materials ([`Project::bill_numbers`], roadmap F13.13), which the
 /// builds before would drop on a save.
-/// It can have a list of monitored parts ([`Project::monitored_parts`], roadmap F04.13), which they would drop too.
+/// It can have a list of monitored parts ([`Project::monitored_parts`], roadmap F04.13), which they would drop too, as
+/// they would the device a component of a module belongs to ([`crate::parts::Component::tag`]).
 /// Functions can be kept unplaced ([`Project::unplaced_functions`], roadmap F04.12), which the builds before would drop on
 /// a save.
 /// A terminal strip can be left out of reports ([`StripData::left_out`], roadmap F08.1), which the builds before would

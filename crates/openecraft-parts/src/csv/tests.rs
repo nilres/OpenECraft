@@ -122,11 +122,11 @@ fn import_moves_technical_data_into_typed_fields() {
 #[test]
 fn assembly_components_in_csv() {
     let mut part = Part { number: "ASM.1".into(), ..Default::default() };
-    part.components = vec![crate::Component { number: "A".into(), quantity: 2.0 }, crate::Component { number: "B".into(), quantity: 1.0 }];
+    part.components = vec![crate::Component { number: "A".into(), quantity: 2.0, ..Default::default() }, crate::Component { number: "B".into(), quantity: 1.0, ..Default::default() }];
     let csv = to_csv(std::slice::from_ref(&part));
     assert!(csv.contains("A:2|B"));
     assert_eq!(from_csv(&csv).unwrap()[0].components, part.components);
-    assert_eq!(crate::components_from_text("X:1,5 | Y"), vec![crate::Component { number: "X".into(), quantity: 1.5 }, crate::Component { number: "Y".into(), quantity: 1.0 }]);
+    assert_eq!(crate::components_from_text("X:1,5 | Y"), vec![crate::Component { number: "X".into(), quantity: 1.5, ..Default::default() }, crate::Component { number: "Y".into(), quantity: 1.0, ..Default::default() }]);
 }
 
 #[test]

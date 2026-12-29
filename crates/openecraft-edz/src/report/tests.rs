@@ -92,7 +92,7 @@ fn the_facts_count_accessories_required_ones_and_components() {
         number: "A.2".into(),
         accessories: vec!["A.SUP".into(), "A.AUX".into()],
         required_accessories: vec!["A.SUP".into()],
-        components: vec![openecraft_parts::Component { number: "A.C".into(), quantity: 2.0 }],
+        components: vec![openecraft_parts::Component { number: "A.C".into(), quantity: 2.0, ..Default::default() }],
         ..Default::default()
     };
     let facts = PartFacts::of(&part, Kind::EplanXml, &no_front_views());

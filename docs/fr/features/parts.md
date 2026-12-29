@@ -130,6 +130,14 @@ l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre
   lui-même par ses ensembles. Les fichiers XML EPLAN et EDZ donnent les composants à partir
   de `<assemblyposition>` et `<moduleposition>` (`count`) ; l'export XML EPLAN les écrit
   comme `<assemblyposition>`.
+- **Modules** : un ensemble dont les composants nomment des appareils est un module. À côté d'un
+  composant de l'onglet *Accessoires* figure le repère de son appareil dans le module (`-K1` ; CSV
+  `NUM:2@-K1`, commande `set_part_components`). La macro de l'article contient l'appareil du module
+  (une boîte d'appareil `-A1`) et les appareils imbriqués (`-A1-K1`). Au placement, chacun reçoit son
+  article, aussi dans un module à l'intérieur du module. La nomenclature compte ces articles une fois,
+  comme composants du module. La vérification `module_devices` nomme un appareil imbriqué qui manque,
+  n'a pas d'article ou en a un autre ; sa correction rapide (commande `distribute_module`) donne le
+  leur aux appareils sans article.
 - **Variantes** : un article peut être une variante d'un autre (*Variante de* dans l'onglet
   *Portail de données*, `variant_of` dans les données de l'article, avec l'*ID de variante*
   `variant`). Le fichier de l'article de base contient toutes ses variantes, chacune avec son

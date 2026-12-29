@@ -49,7 +49,8 @@ impl BillRow {
 /// The parts of the devices of `scope` in the order of their tags, each followed by the
 /// components of its assembly: terminal strips count their terminal parts as often as their
 /// layout uses them ([`strips::device_parts`]); a device left out of the bill of materials, and a
-/// part an item or an enclosure of the panel layout stands for already, are left out.
+/// part an item or an enclosure of the panel layout stands for already, are left out. The parts a module has for
+/// the devices nested in its own are its components, not rows of these devices.
 pub fn bill_of_parts(prj: &Project, idx: &Index, scope: Scope) -> Vec<BillRow> {
     let physical: BTreeSet<(&str, &str)> = prj
         .layout
@@ -75,6 +76,7 @@ pub fn bill_of_parts(prj: &Project, idx: &Index, scope: Scope) -> Vec<BillRow> {
     tags.retain(|tag| !parts::excluded_from_bom(prj, tag));
     // Only what is listed is put in the order of the tags.
     tags.sort_by(|a, b| natural_cmp(a, b));
+    let listed: BTreeSet<&str> = tags.iter().map(|t| t.as_str()).collect();
     let empty = DeviceEntry::default();
     let strip_set: BTreeSet<&str> = tags.iter().filter(|tag| is_strip(prj, idx.devices.get(**tag).unwrap_or(&empty))).map(|tag| tag.as_str()).collect();
     // Their terminals are read from the pages once, not for every strip.
@@ -88,6 +90,12 @@ pub fn bill_of_parts(prj: &Project, idx: &Index, scope: Scope) -> Vec<BillRow> {
         }
         let device = prj.devices.id_of(tag).unwrap_or(0);
         for (row, part, quantity) in strips::device_part_rows(prj, tag, strip_set.contains(tag.as_str()), &|n| physical.contains(&(tag.as_str(), n))) {
+            // What a module brings for the device is a component of the module.
+            let with_module = parts::in_modules(prj, tag, &part, &|outer| listed.contains(outer)) as f32;
+            if with_module > 0.0 && quantity <= with_module {
+                continue;
+            }
+            let quantity = quantity - with_module;
             let components = parts::assembly_rows(prj, &part, quantity);
             out.push(BillRow { device, tag: tag.clone(), row, part, quantity, within: Vec::new() });
             out.extend(components.into_iter().map(|(within, part, quantity)| BillRow { device, tag: tag.clone(), row, part, quantity, within }));

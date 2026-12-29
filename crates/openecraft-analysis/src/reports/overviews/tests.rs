@@ -34,7 +34,7 @@ fn the_parts_list_has_the_lines_the_bill_of_materials_sums() {
 fn the_parts_list_shows_the_components_of_an_assembly_below_it() {
     use openecraft_core::parts::{Component, PartRef};
     let mut prj = demo_project();
-    prj.parts.push(Part { number: "SET".into(), supplier: "Shop".into(), components: vec![Component { number: "SCREW".into(), quantity: 4.0 }], ..Default::default() });
+    prj.parts.push(Part { number: "SET".into(), supplier: "Shop".into(), components: vec![Component { number: "SCREW".into(), quantity: 4.0, ..Default::default() }], ..Default::default() });
     let tag = prj.devices.keys().next().unwrap().clone();
     prj.devices.get_mut(&tag).unwrap().parts = vec![PartRef { number: "SET".into(), count: 2, ..Default::default() }];
     let t = report(&prj, ReportKind::DevicePartsList);
@@ -149,7 +149,7 @@ fn an_empty_project_gives_headers_only() {
 fn the_assembly_overview_lists_the_components_at_any_depth() {
     use openecraft_core::parts::Component;
     let mut prj = demo_project();
-    let part = |number: &str, components: &[(&str, f32)]| Part { number: number.into(), description: format!("About {number}"), components: components.iter().map(|(n, q)| Component { number: (*n).into(), quantity: *q }).collect(), ..Default::default() };
+    let part = |number: &str, components: &[(&str, f32)]| Part { number: number.into(), description: format!("About {number}"), components: components.iter().map(|(n, q)| Component { number: (*n).into(), quantity: *q, ..Default::default() }).collect(), ..Default::default() };
     prj.parts.extend([part("SET", &[("INNER", 2.0), ("SCREW", 4.0)]), part("INNER", &[("SCREW", 3.0)]), part("SCREW", &[])]);
     for tag in ["-M1", "-K1"] {
         prj.devices.get_mut(tag).unwrap().parts.push(openecraft_core::model::PartRef { number: "SET".into(), ..Default::default() });

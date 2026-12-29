@@ -63,7 +63,7 @@ fn a_variant_stands_for_its_base_in_the_macro_it_inherits() {
 #[test]
 fn what_the_part_consists_of_comes_with_its_macro() {
     let mut part = Part { number: "P".into(), required_accessories: vec!["A".into()], ..Default::default() };
-    part.components = vec![parts::Component { number: "C".into(), quantity: 2.0 }];
+    part.components = vec![parts::Component { number: "C".into(), quantity: 2.0, ..Default::default() }];
     set(&mut part, Some(window())).unwrap();
     let db = PartsDb::new(vec![part, Part { number: "C".into(), ..Default::default() }]);
     // The accessory is a part of the project alone.
@@ -92,4 +92,26 @@ fn as_many_items_are_billed_with_the_device_as_it_has() {
     let billed: Vec<_> = ids.iter().map(|id| prj.layout.enclosures[0].item(*id).unwrap()).map(|i| (i.part.as_str(), !i.bom_excluded)).collect();
     assert_eq!(billed, [("A", false), ("A", true), ("P", true)]);
     assert!(prj.parts.iter().any(|p| p.number == "A"));
+}
+
+#[test]
+fn placing_a_module_gives_its_devices_their_parts() {
+    // The box of the module is drawn after a device in it, which has a part of its own in the macro.
+    let symbol = |id, tag: &str| SymbolInst { id, sym: "coil".into(), tag: tag.into(), pos: crate::geom::p(20.0 * id as f32, 0.0), ..Default::default() };
+    let mut m = Macro { clip: Clip { symbols: vec![symbol(1, "-A1-K1"), symbol(2, "-A1"), symbol(3, "-A1-Q1")], ..Default::default() }, ..Default::default() };
+    m.clip.devices.entry("-A1-K1".into()).or_default().parts.push(PartRef { number: "OLD".into(), count: 1, ..Default::default() });
+    let of = |tag: &str, number: &str| parts::Component { number: number.into(), tag: tag.into(), ..Default::default() };
+    let mut part = Part { number: "M".into(), components: vec![of("-K1", "K"), of("-Q1", "Q"), of("-X9", "X")], ..Default::default() };
+    set(&mut part, Some(m)).unwrap();
+    let db = PartsDb::new([part].into_iter().chain(["K", "Q", "X"].map(|n| Part { number: n.into(), ..Default::default() })).collect());
+    let mut prj = Project::default();
+    let numbers = |prj: &Project, tag: &str| prj.devices[tag].parts.iter().map(|r| r.number.clone()).collect::<Vec<_>>();
+    let clip = schematic(&prj, &db, "M").unwrap().clip;
+    crate::ops::paste(&mut prj, 0, &clip, crate::geom::p(40.0, 40.0));
+    assert_eq!([numbers(&prj, "-A1"), numbers(&prj, "-A1-K1"), numbers(&prj, "-A1-Q1")], [["M"], ["K"], ["Q"]]);
+    assert!(!prj.devices.contains_key("-A1-X9"), "the macro has no such device");
+    assert!(["M", "K", "Q", "X"].iter().all(|n| prj.parts.iter().any(|p| p.number == *n)));
+    // The second one is a module of its own.
+    crate::ops::paste(&mut prj, 0, &clip, crate::geom::p(40.0, 120.0));
+    assert_eq!([numbers(&prj, "-A2"), numbers(&prj, "-A2-K1"), numbers(&prj, "-A2-Q1")], [["M"], ["K"], ["Q"]]);
 }

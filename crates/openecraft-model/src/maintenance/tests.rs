@@ -85,7 +85,7 @@ fn resolved_state_drops_only_orphaned_accepted_messages() {
 fn compress_keeps_parts_an_used_assembly_names() {
     let mut prj = Project::default();
     let comp = |n: &str| crate::model::Part { number: n.into(), ..Default::default() };
-    let asm = crate::model::Part { number: "ASM".into(), components: vec![openecraft_parts::Component { number: "C1".into(), quantity: 1.0 }], ..Default::default() };
+    let asm = crate::model::Part { number: "ASM".into(), components: vec![openecraft_parts::Component { number: "C1".into(), quantity: 1.0, ..Default::default() }], ..Default::default() };
     let c1 = crate::model::Part { number: "C1".into(), accessories: vec!["ACC".into()], successor: "C2".into(), ..Default::default() };
     prj.parts.extend([asm, c1, comp("ACC"), comp("C2"), comp("OLD")]);
     prj.report_blocks.push(Default::default());

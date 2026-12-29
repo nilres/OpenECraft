@@ -1271,6 +1271,13 @@ seiner Hauptzeile fehlen, als ihre Zubehörzeilen hinzu, außer die Einstellung
 `required_accessories` meldet einen Artikel ohne eines davon. `replace_part` und
 `replace_device_part` fügen die des neuen Artikels ebenso hinzu.
 
+Eine Komponente eines Artikels mit `tag` macht den Artikel zum Modul (Roadmap F04.13): `set_part_components` setzt die
+`components` eines Artikels des Projekts (Artikelnummern oder Objekte mit `part`, `quantity` und `tag`, dem
+Betriebsmittel im Modul). `place_part` gibt den Betriebsmitteln des Moduls ihre Artikel und listet als
+`open_module_parts` auf, was dem Makro fehlt; `distribute_module` macht das für ein vorhandenes Betriebsmittel (`tag`;
+mit `replace` auch dort, wo eines einen anderen Artikel hat) und liefert `assigned` und `open`, jeweils mit dem `reason`
+(`no_device`, `no_part`, `other_part`).
+
 `select_part` und `assign_part` eines Basisartikels nehmen seine Variante, deren `variant_rule` am
 Gerät zutrifft (Roadmap 4.4); `part` der Antwort von `select_part` ist der genommene Artikel. `select_variants`
 folgt den Regeln erneut für ein `tag` oder jedes Gerät und listet `changed` (`tag`, `old`, `part`) und

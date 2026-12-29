@@ -742,7 +742,7 @@ fn accessory_list_tab(ui: &mut egui::Ui, part: &mut Part, known: &KnownParts) {
         }
     });
     if let Some(n) = add {
-        part.components.push(Component { number: n, quantity: 1.0 });
+        part.components.push(Component { number: n, quantity: 1.0, ..Default::default() });
     }
 }
 
@@ -1032,13 +1032,17 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                 }
             }
             ui.separator();
-            ui.label(RichText::new(tr("Components (assembly)")).strong()).on_hover_text(tr("Parts this part is assembled from; the bill of materials lists them under it"));
+            ui.label(RichText::new(tr("Components (assembly)")).strong()).on_hover_text(tr("Parts this part is assembled from; the bill of materials lists them under it. With the tag of a device the part is a module: placing it gives the device its part"));
             let mut remove = None;
-            egui::Grid::new("pcomp").num_columns(3).spacing([8.0, 4.0]).show(ui, |ui| {
+            egui::Grid::new("pcomp").num_columns(4).spacing([8.0, 4.0]).show(ui, |ui| {
                 for (i, c) in part.components.iter_mut().enumerate() {
                     let known = all_numbers.contains(&c.number);
                     ui.label(RichText::new(&c.number).monospace().color(if known { ui.visuals().text_color() } else { Color32::from_rgb(220, 60, 60) }));
                     ui.add(egui::DragValue::new(&mut c.quantity).speed(0.1).range(0.0..=100000.0).clamp_existing_to_range(false).prefix("× "));
+                    let tag = ui.add(crate::ui_kit::text_field(ui, &mut c.tag, 90.0).hint_text("-K1")).on_hover_text(tr("Device of the module that has the part, with its tag in the macro of the module (-K1); empty: a part of the assembly alone"));
+                    if tag.lost_focus() {
+                        c.tag = module_tag(&c.tag);
+                    }
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
@@ -1051,13 +1055,13 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
             let mut add = None;
             egui::ComboBox::from_id_salt("comp").selected_text(tr("➕ Add component")).width(240.0).show_ui(ui, |ui| {
                 for n in all_numbers {
-                    if *n != part.number && !part.components.iter().any(|c| &c.number == n) && ui.selectable_label(false, n).clicked() {
+                    if *n != part.number && !part.components.iter().any(|c| &c.number == n && c.tag.is_empty()) && ui.selectable_label(false, n).clicked() {
                         add = Some(n.clone());
                     }
                 }
             });
             if let Some(n) = add {
-                part.components.push(Component { number: n, quantity: 1.0 });
+                part.components.push(Component { number: n, quantity: 1.0, ..Default::default() });
             }
         }
         PartTab::Connections => connections_tab(ui, part, &mut state.point, state.front_view.as_ref()),
@@ -1065,6 +1069,12 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
         PartTab::Portal => portal_tab(ui, part, all_numbers),
     });
     request
+}
+
+/// The tag of a device within a module as typed, with the dash it starts with.
+fn module_tag(typed: &str) -> String {
+    let own: String = typed.chars().filter(|c| !c.is_whitespace() && !matches!(c, ';' | '|' | ',' | ':' | '@')).collect();
+    if own.trim_matches('-').is_empty() { String::new() } else { format!("-{}", own.trim_start_matches('-')) }
 }
 
 /// What is typed in a [`group_field`] while it has the focus.

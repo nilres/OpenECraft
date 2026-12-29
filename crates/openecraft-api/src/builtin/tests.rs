@@ -1050,6 +1050,13 @@ fn projects_with_a_quick_fix() -> Vec<(&'static str, &'static str, openecraft_co
         let id = prj.new_id();
         prj.devices.entry("-ZZ-K1".into()).or_default().parts.push(PartRef { number: "ZZ.K".into(), id, ..Default::default() });
     });
+    add("a device of a module without its part", "module_devices", &|prj| {
+        let of = openecraft_core::parts::Component { number: "ZZ.R".into(), tag: "-K1".into(), ..Default::default() };
+        prj.parts.extend([Part { components: vec![of], ..part("ZZ.M") }, part("ZZ.R")]);
+        let id = prj.new_id();
+        prj.devices.entry("-ZZ1".into()).or_default().parts.push(PartRef { number: "ZZ.M".into(), id, ..Default::default() });
+        prj.devices.entry("-ZZ1-K1".into()).or_default().description = "Relay".into();
+    });
     add("a wiring mark without its wire", "wiring_marks", &|prj| {
         prj.wiring_marks.push(openecraft_core::model::wiring::WiringMark { from: "-ZZ1:1".into(), to: "-ZZ2:1".into(), ..Default::default() });
     });
