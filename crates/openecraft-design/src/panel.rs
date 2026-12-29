@@ -1166,12 +1166,17 @@ fn locate_symbol_by<'a>(prj:&'a Project,s:&crate::model::SymbolInst,items:&dyn F
         let matching:Vec<_>=all.iter().copied().filter(|(_,it)|selected.is_none_or(|part|part==it.part)).collect();
         return if matching.len()==1 {Some(matching[0])} else if all.len()==1 {Some(all[0])} else {None};
     }
-    let mut exact=all.iter().copied().filter(|(_,it)|it.terminal==s.label);
-    match (exact.next(),exact.next()) {
-        (None,_) => all.iter().copied().find(|(_,it)|it.terminal.is_empty()),
-        (Some(first),None) => Some(first),
-        _ => None,
+    // Under its own designation, else, on an upper level of a block, under the one of its base.
+    let base=crate::model::terminal_blocks::base(prj,s).map(|b|b.label.as_str());
+    for label in [Some(s.label.as_str()),base.filter(|l|!l.is_empty())].into_iter().flatten() {
+        let mut exact=all.iter().copied().filter(|(_,it)|it.terminal==label);
+        match (exact.next(),exact.next()) {
+            (None,_) => {}
+            (Some(first),None) => return Some(first),
+            _ => return None,
+        }
     }
+    all.iter().copied().find(|(_,it)|it.terminal.is_empty())
 }
 
 /// Devices with parts that are not placed in any enclosure yet, and fluid device
