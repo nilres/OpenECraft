@@ -38,7 +38,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("name", Kind::Str, tr_const!("Name of the view (list_views)")),
             optional("save_as", Kind::Str, tr_const!("Name the filtered view gets (snake_case); required for a built-in view, default: the view itself")),
             optional("title", Kind::Str, tr_const!("Title of the filtered view")),
-            optional("criteria", Kind::List, tr_const!("The lines: objects with property (e.g. device.location), operator (contains, is with * and ? and alternatives separated by semicolons, less, greater or empty), value, not and off (kept without effect); an object with criteria (further lines), any and off is a bracket")),
+            optional("criteria", Kind::List, tr_const!("The lines: objects with property (e.g. device.location), language (a language code of the project; default: the text as entered), operator (contains, is with * and ? and alternatives separated by semicolons, less, greater or empty), value, not and off (kept without effect); an object with criteria (further lines), any and off is a bracket")),
             optional("any", Kind::Bool, tr_const!("One line is enough (default: all of them have to hold)")),
             optional("filter", Kind::Str, tr_const!("The filter as an expression of the format language instead of criteria; empty: everything is listed")),
         ],
@@ -70,7 +70,11 @@ fn set_view_filter(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         (Some(f), None) => f.trim().to_string(),
         (None, Some(lines)) => {
             let lines = serde_json::from_value(lines.clone()).map_err(|e| tr_fmt!("Invalid criteria: {}", e))?;
-            Criteria { lines, any: a.flag("any"), off: false }.expression()
+            let criteria = Criteria { lines, any: a.flag("any"), off: false };
+            if let Some(code) = criteria.languages().into_iter().find(|l| !has_language(ctx.project(), l)) {
+                return Err(no_language(code));
+            }
+            criteria.expression()
         }
         (None, None) => return Err(tr_fmt!("Missing parameter: {}", "criteria")),
     };
@@ -88,6 +92,15 @@ fn set_view_filter(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let mut stored = store(ctx, def)?;
     stored["filter"] = filter.into();
     Ok(stored)
+}
+
+/// Whether the texts of the project are in this language or translated into it.
+pub(crate) fn has_language(prj: &openecraft_core::model::Project, code: &str) -> bool {
+    prj.languages.all().iter().any(|l| l == code)
+}
+
+pub(crate) fn no_language(code: &str) -> String {
+    crate::coded(crate::ErrorKind::NotFound, tr_fmt!("{} is no language of the project", code))
 }
 
 fn store(ctx: &mut Ctx, def: ViewDef) -> Result<Value, String> {

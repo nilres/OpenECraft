@@ -591,4 +591,11 @@ fn the_values_of_a_property_are_listed_for_the_objects_of_a_view() {
     let unknown = run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.nope" }), &mut NoFiles);
     assert!(unknown.is_err());
     assert!(run("list_view_values", Some(&mut prj), json!({ "view": "nope", "property": "device.tag" }), &mut NoFiles).unwrap_err().contains("nope"));
+    // In a language of the project, from its dictionary.
+    openecraft_core::properties::set(&mut prj, &openecraft_core::properties::Object::Device("-Q1".into()), "device.description", "Feed pump").unwrap();
+    prj.languages.targets = vec!["de".into()];
+    prj.languages.set("Feed pump", "de", "Speisepumpe");
+    let mut german = |language: &str| run("list_view_values", Some(&mut prj), json!({ "view": "devices_by_type", "property": "device.description", "language": language }), &mut NoFiles);
+    assert_eq!(german("de").unwrap()["values"].as_array().unwrap().iter().filter(|v| v["value"] == "Speisepumpe").count(), 1);
+    assert!(german("fr").unwrap_err().contains("fr"), "no language of the project");
 }

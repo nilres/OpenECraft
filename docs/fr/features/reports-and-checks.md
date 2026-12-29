@@ -438,7 +438,9 @@ lignes de propriété, d'opérateur (*contient*, *est* avec `*`, `?` et des alte
 `K*; Q?`, *inférieur à*, *supérieur à*, *est vide*) et de valeur, chacune aussi niée, dont
 toutes ou une seule doivent être vraies. *Ajouter une parenthèse* met d'autres lignes à la place d'une
 seule, avec leur propre choix de toutes ou d'une, ce qui permet de dire `A and (B or C)`. *…* après la valeur propose les valeurs que la propriété
-a dans le projet, avec le nombre d'objets ; *est* en prend plusieurs. La
+a dans le projet, avec le nombre d'objets ; *est* en prend plusieurs. Dans un
+projet avec des langues cibles, une ligne peut chercher dans l'une d'elles : elle lit les traductions du
+dictionnaire, et *est vide* trouve alors les textes sans traduction. La
 case devant une ligne ou une parenthèse la désactive ; elle reste dans le filtre sans effet.
 Une vue intégrée est enregistrée comme copie filtrée
 dans le projet. Un filtre que les lignes ne peuvent pas exprimer se modifie comme expression.

@@ -8,6 +8,7 @@ use openecraft_api::Plugins;
 use openecraft_core::forms::{ReportRoot, ViewDef};
 use openecraft_core::model::Project;
 use openecraft_core::properties::ObjectClass;
+use openecraft_core::translation::language_name;
 use openecraft_i18n::tr;
 use openecraft_ui::icons::{self, Icon};
 use openecraft_view::criteria::{Criteria, Criterion, Line, Operator};
@@ -181,6 +182,7 @@ fn line_ui(ui: &mut egui::Ui, at: &mut Of, l: &mut Criterion) -> bool {
                     l.property = key;
                 }
             }
+            language_ui(ui, &at.session.prj, l);
             ui.checkbox(&mut l.not, tr("not"));
             egui::ComboBox::from_id_salt("filter_operator").width(110.0).selected_text(l.operator.title()).show_ui(ui, |ui| {
                 for op in Operator::ALL {
@@ -200,6 +202,21 @@ fn line_ui(ui: &mut egui::Ui, at: &mut Of, l: &mut Criterion) -> bool {
     }).inner
 }
 
+/// The language of a line, in a project with several.
+fn language_ui(ui: &mut egui::Ui, prj: &Project, l: &mut Criterion) {
+    if prj.languages.targets.is_empty() && l.language.is_empty() {
+        return;
+    }
+    let shown = if l.language.is_empty() { tr("As entered").to_string() } else { language_name(&l.language) };
+    let of = egui::ComboBox::from_id_salt("filter_language").width(100.0).selected_text(shown).show_ui(ui, |ui| {
+        ui.selectable_value(&mut l.language, String::new(), tr("As entered"));
+        for code in &prj.languages.targets {
+            ui.selectable_value(&mut l.language, code.clone(), language_name(code));
+        }
+    });
+    of.response.on_hover_text(tr("Language the text is asked for in; without a translation the line finds nothing"));
+}
+
 /// The menu of the values the property of a line has in the project.
 fn values_menu(ui: &mut egui::Ui, at: &mut Of, l: &mut Criterion) {
     // Stays open while the filter is typed and for further alternatives.
@@ -212,7 +229,7 @@ fn values_ui(ui: &mut egui::Ui, at: &mut Of, l: &mut Criterion) {
     let id = ui.scope_id().with("value_filter");
     let mut typed: String = ui.data_mut(|d| d.get_temp(id)).unwrap_or_default();
     ui.add(egui::TextEdit::singleline(&mut typed).hint_text(tr("Filter")).desired_width(220.0));
-    match at.values(l.property.trim()) {
+    match at.values(&l.asked()) {
         Err(e) => {
             ui.colored_label(crate::style::error(), e);
         }

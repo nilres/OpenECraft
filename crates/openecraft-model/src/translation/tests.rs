@@ -477,3 +477,16 @@ fn a_part_text_at_a_symbol_is_the_one_the_part_has_in_each_display_language() {
     prj.languages.display.clear();
     assert_eq!(shown(&prj, "part.description", PropLanguages::Source), "Drive");
 }
+
+#[test]
+fn a_text_in_one_language_leaves_out_what_has_no_translation() {
+    let mut l = Languages { targets: vec!["de".into()], ..Default::default() };
+    l.set("Pump", "de", "Pumpe");
+    l.add_keep("ACME");
+    let de = |text: &str| l.in_language(text, "de");
+    assert_eq!(de("Pump").as_deref(), Some("Pumpe"));
+    assert_eq!(de("Pump\nFan\n24").as_deref(), Some("Pumpe\n24"));
+    assert_eq!(de("ACME").as_deref(), Some("ACME"), "not translated on purpose");
+    assert_eq!(de("Fan"), None);
+    assert_eq!(l.in_language("Fan", "en").as_deref(), Some("Fan"), "the source language");
+}

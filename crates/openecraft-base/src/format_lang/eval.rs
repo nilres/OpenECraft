@@ -94,6 +94,12 @@ pub trait Resolve {
     fn replacement(&mut self, _table: &str, _key: &str) -> Result<Option<String>, ResolveError> {
         Err(ResolveError::Unknown)
     }
+
+    /// The translation the model has of a text into a language (`translation(value, "de")`); `None`: it has
+    /// none, as a model without a dictionary always says.
+    fn translation(&mut self, _text: &str, _language: &str) -> Option<String> {
+        None
+    }
 }
 
 pub struct Options {
@@ -212,7 +218,7 @@ impl Eval<'_> {
             return Err(Fail::Error(tr_fmt!("Wrong number of values for {}", name)));
         }
         self.charge_steps((f.cost)(values))?;
-        if let Some(done) = super::regex::call(self, name, values).or_else(|| super::replace::call(self, name, values)) {
+        if let Some(done) = super::regex::call(self, name, values).or_else(|| super::replace::call(self, name, values)).or_else(|| super::translation::call(self, name, values)) {
             return done;
         }
         Ok((f.code)(values)?)

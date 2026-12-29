@@ -460,7 +460,9 @@ Eigenschaft, Operator (*enthält*, *ist* mit `*`, `?` und Alternativen wie `K*; 
 als*, *größer als*, *ist leer*) und Wert, jede auch verneint, von denen alle oder eine
 zutreffen müssen. *Klammer hinzufügen* setzt weitere Zeilen an die Stelle einer Zeile, mit einer
 eigenen Wahl von allen oder einer, sodass sich `A and (B or C)` ausdrücken lässt. *…* hinter dem Wert bietet die Werte an, die die
-Eigenschaft im Projekt hat, mit der Anzahl der Objekte; *ist* nimmt mehrere davon. Das
+Eigenschaft im Projekt hat, mit der Anzahl der Objekte; *ist* nimmt mehrere davon. In
+einem Projekt mit Zielsprachen kann eine Zeile in einer davon suchen: Sie liest die Übersetzungen des
+Wörterbuchs, und *ist leer* findet dann die Texte ohne Übersetzung. Das
 Kontrollkästchen vor einer Zeile oder Klammer schaltet sie aus; sie bleibt ohne Wirkung im
 Filter. Eine eingebaute Ansicht wird als gefilterte Kopie im Projekt gespeichert. Ein
 Filter, den die Zeilen nicht wiedergeben können, wird als Ausdruck bearbeitet. Befehle:

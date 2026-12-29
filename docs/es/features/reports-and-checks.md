@@ -437,7 +437,9 @@ operador (*contiene*, *es* con `*`, `?` y alternativas como `K*; Q?`, *menor que
 *está vacío*) y valor, cada una también negada, de las que deben cumplirse todas o una. *Añadir
 paréntesis* pone más líneas en el lugar de una, con su propia elección de todas o una, de modo
 que se puede decir `A and (B or C)`. *…* detrás del valor ofrece los valores que la propiedad tiene
-en el proyecto, con el número de objetos; *es* admite varios. La casilla delante de una línea o de un paréntesis la
+en el proyecto, con el número de objetos; *es* admite varios. En un proyecto con idiomas de
+destino, una línea puede buscar en uno de ellos: lee las traducciones del diccionario, y *está vacío*
+encuentra entonces los textos sin traducción. La casilla delante de una línea o de un paréntesis la
 desactiva; permanece en el filtro sin efecto. Una
 vista integrada se guarda como copia filtrada en el proyecto. Un filtro que las líneas no pueden
 expresar se edita como expresión. Comandos: `set_view_filter`, `list_view_values`.

@@ -483,7 +483,7 @@ impl Compiler<'_> {
                 code.push(Op::Call(name.into(), args.len()));
                 code.push(Op::Take);
                 // Only a call of a function of the table that takes plain values can be folded.
-                if find(name).is_some() && name != "text" && !super::regex::is_regex(name) && name != "replace" {
+                if find(name).is_some() && name != "text" && !super::regex::is_regex(name) && !matches!(name, "replace" | "translation") {
                     return self.folded(code);
                 }
             }
