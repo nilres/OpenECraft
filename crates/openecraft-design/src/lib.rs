@@ -75,6 +75,7 @@ pub mod structure_file;
 pub mod symbol_inputs;
 pub mod tag_form;
 pub mod terminal_join;
+pub mod terminal_optimize;
 pub mod terminal_sides;
 pub mod tracking;
 pub mod function_gen;
