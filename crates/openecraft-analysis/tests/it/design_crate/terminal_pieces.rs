@@ -268,9 +268,9 @@ fn the_wires_at_a_terminal_and_its_piece_are_counted_together() {
 
     // With a part that takes one wire at that side.
     let point = openecraft_core::parts::ConnectionPoint { pin: "1".into(), max_wires: 1, ..Default::default() };
-    prj.parts.push(openecraft_core::parts::Part { number: "ZZ.TERM".into(), connection_points: vec![point], ..Default::default() });
-    let x = prj.pages[0].symbols.iter_mut().find(|s| s.id == x1).unwrap();
-    x.values.insert("function.part_number".into(), "ZZ.TERM".into());
+    let functions = vec![openecraft_core::parts::FunctionTemplate::new(openecraft_core::parts::FnKind::Terminal, "1 2")];
+    prj.parts.push(openecraft_core::parts::Part { number: "ZZ.TERM".into(), functions, connection_points: vec![point], ..Default::default() });
+    prj.devices.entry("-X1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "ZZ.TERM".into(), count: 1, ..Default::default() });
     assert_eq!(found(&prj, "terminal_clamps"), []);
     assert_eq!(found(&prj, "clamp_wires"), [(Some((0, x1)), "-X1:1 (1): 2 wires end there, the connection point takes 1".to_string())]);
 }
