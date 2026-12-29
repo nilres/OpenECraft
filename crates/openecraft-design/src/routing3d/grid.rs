@@ -2985,7 +2985,7 @@ fn plan_distance(plan: &[[f32; 2]], q: [f32; 2]) -> f32 {
 
 /// The part `t0 .. t1` of the segment from `a` along `d` that lies beside the segment
 /// `p`–`q` (not beyond its ends), within `r` of it, if any.
-fn beside_segment(a: V3, d: V3, p: V3, q: V3, r: f32) -> Option<(f32, f32)> {
+pub(super) fn beside_segment(a: V3, d: V3, p: V3, q: V3, r: f32) -> Option<(f32, f32)> {
     let (on, l) = (sub(q, p), dist(p, q));
     if l < 1e-3 {
         return None;

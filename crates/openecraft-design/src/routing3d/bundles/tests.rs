@@ -930,3 +930,38 @@ fn a_wire_back_and_forth_in_a_cable_duct_lies_beside_itself() {
     assert_eq!(along.len(), 3, "{laid:?}");
     assert!((0..3).all(|i| run_inside(along[i].0, along[i].1, 1.5, &along[..i]) == 0.0), "{laid:?}");
 }
+
+/// Where the lanes of a wire into the next cable duct would meet under the floor, it takes others that meet above it,
+/// and does not stay inside those laid before it.
+#[test]
+fn lanes_that_meet_outside_of_the_cable_duct_give_way_to_others() {
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [300.0, 40.0, 40.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0, from_floor: true };
+    let way = [[0.0, 24.0, 16.0], [200.0, 24.0, 16.0], [206.0, 20.0, 3.0], [206.0, 20.0, 26.0], [0.0, 20.0, 26.0]];
+    let lain: Vec<(V3, V3, f32)> = way.windows(2).take(3).map(|s| (s[0], s[1], 1.5)).collect();
+    let above = |way: &[V3], _: [bool; 2]| way.iter().all(|q| q[2] >= 1.5);
+    let (laid, _) = on_free_lanes(&way, &[], &[0.0; 5], 1.5, &lain, &[duct], &above).unwrap();
+    assert!(above(&laid, [true; 2]), "{laid:?}");
+    assert!(laid.windows(2).filter(|s| dist(s[0], s[1]) > 100.0).all(|s| run_inside(s[0], s[1], 1.5, &lain) == 0.0), "{laid:?}");
+}
+
+/// A wire that has to leave its lane halfway goes over to the next free one where that does not lead it through those
+/// between the two.
+#[test]
+fn a_wire_changes_its_lane_beside_the_others_not_through_them() {
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [300.0, 40.0, 4.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 0.0, from_floor: true };
+    let way = [[0.0, 20.0, 2.0], [150.0, 20.0, 2.0], [300.0, 20.0, 2.0]];
+    let to_140 = [6.8, 10.1, 13.4, 16.7, 23.3, 26.6, 29.9, 33.2].map(|y| ([10.0, y, 2.0], [140.0, y, 2.0], 1.5));
+    let on = [(16.7, 200.0), (20.0, 170.0), (23.3, 170.0)].map(|(y, x)| ([x, y, 2.0], [260.0, y, 2.0], 1.5));
+    let lain: Vec<(V3, V3, f32)> = to_140.into_iter().chain(on).collect();
+    let (laid, _) = on_free_lanes(&way, &[], &[0.0; 3], 1.5, &lain, &[duct], &|_, _| true).unwrap();
+    assert!(laid.windows(2).all(|s| run_inside(s[0], s[1], 1.5, &lain) == 0.0), "{laid:?}");
+}
+
+/// A wire that runs in the wall of a cable duct, as another one laid before it, goes beside that one into the duct.
+#[test]
+fn a_wire_in_the_wall_of_a_cable_duct_lies_beside_the_one_there() {
+    let duct = Channel { inside: ([0.0, 0.0, 0.0], [300.0, 40.0, 30.0]), floor: [0.0, 0.0, 1.0], rim: 0.0, wall: 2.0, from_floor: true };
+    let way = [[0.0, -2.0, 15.0], [200.0, -2.0, 15.0]];
+    let (laid, _) = on_free_lanes(&way, &[], &[0.0; 2], 1.5, &[(way[0], way[1], 1.5)], &[duct], &|_, _| true).unwrap();
+    assert!(laid.windows(2).any(|s| dist(s[0], s[1]) > 150.0 && s[0][1] > 0.0 && s[1][1] > 0.0), "{laid:?}");
+}
