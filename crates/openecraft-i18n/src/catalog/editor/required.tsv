@@ -2254,6 +2254,7 @@ Guides (not imported)	Hilfslinien (nicht importiert)	Repères (non importés)	Gu
 HEATER=yes	HEIZUNG=ja	CHAUFFAGE=oui	CALEFACCION=si
 Half down	Halb unten	À moitié descendu	Bajada a la mitad
 Halfway up the front or right slope; move it to its place	Auf halber Höhe der vorderen oder rechten Dachfläche; an seinen Platz verschieben	À mi-hauteur du versant avant ou droit ; déplacez-la à sa place	A media altura del faldón delantero o derecho; muévala a su lugar
+Halves apart by less than	Hälften auseinander um weniger als	Écart des moitiés inférieur à	Diferencia de las mitades menor que
 Hand off as a job	Als Auftrag übergeben	Transmettre comme ordre	Entregar como orden
 Handed off as job {}	Als Auftrag {} übergeben	Transmis comme ordre {}	Entregado como orden {}
 Handle	Anfasspunkt	Point d'accroche	Punto de agarre
@@ -3376,7 +3377,9 @@ Not a symbol library: {}	Keine Symbolbibliothek: {}	Ce n'est pas une bibliothèq
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Nicht geändert, die Sperre wurde abgelehnt: {}. Ihre Fassung bleibt im Bereich Projektserver erhalten.	Non modifié, le verrou a été refusé : {}. Votre version est conservée dans le volet Serveur de projets.	No modificado, el bloqueo fue rechazado: {}. Su versión se conserva en el panel Servidor de proyectos.
 Not changed: {}	Nicht geändert: {}	Non modifié : {}	No modificado: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nicht geändert: {}. Ihre Fassung bleibt im Bereich Projektserver erhalten.	Non modifié : {}. Votre version est conservée dans le volet Serveur de projets.	No modificado: {}. Su versión se conserva en el panel Servidor de proyectos.
+Not checked	Nicht geprüft	Non contrôlé	No comprobado
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Noch nicht angeschlossen: kein Betriebsmittel, kein Kabel. Das Schutzorgan seines Stromkreises wählen.	Pas encore raccordé : aucun appareil, aucun câble. Choisissez l'appareil de protection de son circuit.	Aún no conectado: ningún equipo, ningún cable. Elija el dispositivo de protección de su circuito.
+Not counted, extra loss without a place: {} W	Nicht gezählt, zusätzliche Verlustleistung ohne Platz: {} W	Non compté, puissance supplémentaire sans place : {} W	Sin contar, potencia adicional sin lugar: {} W
 Not declared	Nicht angegeben	Non déclarée	No declarada
 Not every setting of the settings files of this computer could be read	Nicht jede Einstellung der Einstellungsdateien dieses Computers konnte gelesen werden	Tous les paramètres des fichiers de paramètres de cet ordinateur n'ont pas pu être lus	No se pudieron leer todos los ajustes de los archivos de ajustes de este equipo
 Not found: {}	Nicht gefunden: {}	Introuvable : {}	No encontrado: {}
@@ -4026,6 +4029,7 @@ Potentials a consumer on this one may also be connected to; the check reports a 
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	Leistung und Strom der Verbraucher des Netzes (Motoren, Antriebe, Heizungen, Netzgeräte, Transformatoren), die Last jedes Schutzorgans, der Bedarf mit Gleichzeitigkeitsfaktor und die Lastbilanz der Netzgeräte.	Puissance et courant des charges du réseau (moteurs, variateurs, chauffages, alimentations, transformateurs), charge de chaque appareil de protection, demande avec facteur de simultanéité et bilan de charge des alimentations.	Potencia y corriente de las cargas de la red (motores, accionamientos, calefactores, fuentes de alimentación, transformadores), carga de cada dispositivo de protección, demanda con factor de simultaneidad y balance de carga de las fuentes de alimentación.
 Power loss at 80 %	Verlustleistung bei 80 %	Puissance dissipée à 80 %	Pérdidas al 80 %
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Verlustleistung, die die Artikel nicht abdecken (technische Daten Power loss: 7.5 W)	Puissance dissipée non couverte par les articles (données techniques Power loss: 7.5 W)	Potencia disipada no cubierta por los artículos (datos técnicos Power loss: 7.5 W)
+Power loss: upper half {} W, lower half {} W	Verlustleistung: obere Hälfte {} W, untere Hälfte {} W	Puissance dissipée : moitié haute {} W, moitié basse {} W	Potencia disipada: mitad superior {} W, mitad inferior {} W
 Power: {} W	Leistung: {} W	Puissance : {} W	Potencia: {} W
 Pre-planning (CSV, Excel)	Vorplanung (CSV, Excel)	Préplanification (CSV, Excel)	Preplanificación (CSV, Excel)
 Prefix	Präfix	Préfixe	Prefijo
@@ -5725,6 +5729,7 @@ The point the item is held by when it is moved or mounted	Der Punkt, an dem das 
 The point's coordinates in the coordinate reference system	Die Koordinaten des Punkts im Koordinatenreferenzsystem	Les coordonnées du point dans le système de coordonnées de référence	Las coordenadas del punto en el sistema de referencia de coordenadas
 The post; its accessories are the table beams, rails and clamps	Der Pfosten; sein Zubehör sind Tischträger, Schienen und Klemmen	Le pieu ; ses accessoires sont les poutres de table, les rails et les brides	El poste; sus accesorios son las vigas de mesa, los perfiles y las grapas
 The postcode suggests {}	Die Postleitzahl deutet auf {}	Le code postal suggère {}	El código postal sugiere {}
+The power loss of the upper and the lower half may differ by less than this, in % of their sum; 0: not checked	Die Verlustleistung der oberen und der unteren Hälfte darf sich um weniger als diesen Wert unterscheiden, in % ihrer Summe; 0: nicht geprüft	La puissance dissipée des moitiés haute et basse doit différer de moins que cette valeur, en % de leur somme ; 0 : non contrôlé	La potencia disipada de las mitades superior e inferior debe diferir en menos de este valor, en % de su suma; 0: no comprobado
 The pre-planning plugin is switched off	Das Vorplanungs-Plugin ist ausgeschaltet	Le plugin de préplanification est désactivé	El plugin de preplanificación está desactivado
 The profile is not there any more	Das Profil ist nicht mehr vorhanden	Le profil n'existe plus	El perfil ya no existe
 The program changes the project no more until you let it in again	Das Programm ändert das Projekt nicht mehr, bis Sie es wieder zulassen	Le programme ne modifie plus le projet jusqu'à ce que vous l'admettiez de nouveau	El programa no cambia más el proyecto hasta que lo admita de nuevo
@@ -6120,6 +6125,8 @@ Undo brings the page back.	Rückgängig holt die Seite zurück.	Annuler rétabli
 Undo list	Rückgängig-Liste	Liste d'annulation	Lista de deshacer
 Undo the rest	Rest rückgängig machen	Annuler le reste	Deshacer el resto
 Undo {} steps	{} Schritte rückgängig	Annuler {} étapes	Deshacer {} pasos
+Unequal	Ungleich	Inégal	Desigual
+Unequal, but too little to matter	Ungleich, aber zu wenig, um ins Gewicht zu fallen	Inégal, mais trop faible pour compter	Desigual, pero demasiado poco para importar
 Unexpected answer of the service: {}	Unerwartete Antwort des Dienstes: {}	Réponse inattendue du service : {}	Respuesta inesperada del servicio: {}
 Ungroup	Gruppierung aufheben	Dissocier	Desagrupar
 Uninstall	Deinstallieren	Désinstaller	Desinstalar
